@@ -1,0 +1,43 @@
+//cpp
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
+#include "Ov007Display.h"
+#include "nitro/gx/gx_load.h"
+
+#include "nitro/os/cache.h"
+
+extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
+
+extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
+extern "C" void LayerSlot_UncoverSubScreen(void);
+
+/* For palette states 4..7, loads palette 2..5 into the sub BG palette, then
+ * copies row 0xc..0xf (0xc by default) of palette 1 into sub OBJ palette
+ * row 0xc and starts a screen fade into LayerSlot_UncoverSubScreen. */
+void LayerSlot_LoadThemePalette(void) {
+    Ov007Work *work = gMenuWork;
+    short st = work->paletteState->currentState;
+    Ov007Display *display = work->display;
+    int n = 0xc;
+    switch (st) {
+        case 4:
+            Palette_Load(display->palettes[2], 3, 0, 0);
+            break;
+        case 5:
+            Palette_Load(display->palettes[3], 3, 0, 0);
+            n = 0xd;
+            break;
+        case 6:
+            Palette_Load(display->palettes[4], 3, 0, 0);
+            n = 0xe;
+            break;
+        case 7:
+            Palette_Load(display->palettes[5], 3, 0, 0);
+            n = 0xf;
+            break;
+    }
+    const u16 *dst = display->palettes[1]->colors + n * 16;
+    DC_FlushRange(dst, 0x20);
+    GXS_LoadOBJPltt(dst, 0x180, 0x20);
+    RequestScreenFade(9, 2, LayerSlot_UncoverSubScreen);
+}

@@ -17,7 +17,7 @@ typedef struct Ov007BootArgs {
      * set), CleanupResources 2 */
     int status;
     /* 0x08: the sound-mode option, 0..2; func_ov007_020cc168 maps
-     * GetSoundMode 0/1/2 to 1/2/0, func_ov007_020b64a8 steps it and
+     * GetSoundMode 0/1/2 to 1/2/0, Settings_StepSoundMode steps it and
      * DrawSoundAndBacklightText shows its message */
     u8 soundModeItem;
     /* 0x09: the backlight setting (gBacklightEnabled); picks which of menu
@@ -49,23 +49,23 @@ typedef char
  * it is 0xac bytes in, but nothing in ov007 reads past messages. */
 typedef char Ov007BootArgs_size_must_be_0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 : -1];
 
-/* The 0x3c-byte record func_ov007_020b6a84 allocates (Ov007Work's
+/* The 0x3c-byte record Work_CreateSystems allocates (Ov007Work's
  * settings). */
 typedef struct Ov007Settings {
     Ov007BootArgs *bootArgs; /* 0x00: StartMenu's second argument */
     /* 0x04: per save file, its star total, -1 for an unused file
-     * (func_ov007_020aec00) */
+     * (FileSelect_CountStars) */
     s16 starCounts[3];
     char pad_0a[0x2d];
     /* 0x37 / 0x38: 1 when the owner's dispatcher (func_ov007_020cc600)
      * failed to read the save files (command 0x14) / the minigame data
-     * (0x15), as func_ov007_020b066c stores them */
+     * (0x15), as Title_Enter stores them */
     u8 filesFailed;
     u8 minigamesFailed;
     /* 0x39: MessageWindow_Open's kind, the window menu state 9 opens before
-     * the choice goes through (func_ov007_020b0834); 0 = none */
+     * the choice goes through (Title_UpdateDialog); 0 = none */
     u8 dialogKind;
-    u8 language; /* 0x3a: func_ov007_020b6a84 seeds it from the owner-info language */
+    u8 language; /* 0x3a: Work_CreateSystems seeds it from the owner-info language */
     char pad_3b;
 } Ov007Settings;
 

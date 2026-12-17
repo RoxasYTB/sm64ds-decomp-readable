@@ -400,7 +400,7 @@
     }
   ],
   "notes": [
-    "The .data and .rodata.menu stay as already claimed. BSS 0x0210345c..0x02104b98 is defined here. data_ov007_02103458 stays extern: it is a u16 and the next symbol is 4 bytes later.",
+    "The .data and .rodata.menu stay as already claimed. BSS 0x0210345c..0x02104b98 is defined here. gGlyphSheetFirstTile stays extern: it is a u16 and the next symbol is 4 bytes later.",
     "Folded from 27 sources (7 C, 20 C++). Their shadow layouts are merged: the window record gMessageWindow is one Ov007MessageWindow (it was an int array, a char array and three partial structs), the window's two sprites are Ov007Sprite (they were char *, int and two shadow structs), and the plane table gMenuTextPlanes is one s32 *[3] (it was spelled int, int [], int *[], u32 *[] and a three-int struct).",
     "The unit is compiled under one file-level #pragma opt_loop_invariants off, which func_ov007_020b8d48 needs (its glyph loop) and the other 26 functions tolerate; there is no per-function pragma bracket. func_ov007_020b8690 keeps the pragma-free null-guard shape from notes/mwccarm-codegen.md 6dh."
   ],

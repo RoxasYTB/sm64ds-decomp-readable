@@ -266,7 +266,7 @@
     "Historical text-only promotion evidence: overlay_100/overlay_102 remain two of the pre-existing `dsd check symbols` errors (absolute ARM9-main rows at 0x64/0x66 outside every module's sections) -- baseline errors, unchanged by this fold. The TU does not reference them: its overlay operands are the lcf-defined OVERLAY_100_ID / OVERLAY_102_ID linker constants, declared `extern int` locally exactly as src/game/stages/d_s_mb.cpp does.",
     "Current data ownership uses compiler-native RTTI, names and vtables plus a typed BaseSpawnInfo<dScDSMT_c> and int pending-music definition. The profile has priorities1 and3; factory remains manual construction with a typed return. Existing public numeric vtable aliases are zero-extra-storage identities. Native bindings are retained; no symbol-binding rewrite or integer vtable is introduced.",
     "classInit is now plain `return new dScDSMT_c;`, superseding the construction-bridge note above: mGraphCallback is a real graphCallback_c member, so the implicit constructor inlines its base-then-derived vptr pair and still calls the out-of-line _ZN10dFdDummy_cC1Ev for fader. It emits the _ZN8dScene_cD2Ev / _ZN7dBase_cD2Ev helpers, which are deadstripped exactly as in dScGameOver_c.",
-    "2026-11-18 in-TU pass: the scene's read-only data (node sprite table + its eight index arrays, item layout rows, selection table, palette indices) lives in d_s_dsmt.cpp's .rodata run 0x020ccb54..0x020ccc48; the menu hook table is .data.dsmtCallbacks. The eight index arrays keep their ROM data_ov007_ names and are file-scope constants whose manifest rows give their addresses, because mwccarm does not emit separate constants in declaration order; the production link reorders the emitted .rodata input sections by those addresses. The pending-music delay data_ov007_02104c28 stays ROM-owned: dsd sizes the section's last symbol to its end, and the source object is 2 bytes."
+    "2026-11-18 in-TU pass: the scene's read-only data (node sprite table + its eight index arrays, item layout rows, selection table, palette indices) lives in d_s_dsmt.cpp's .rodata run 0x020ccb54..0x020ccc48; the menu hook table is .data.dsmtCallbacks. The eight index arrays keep their ROM data_ov007_ names and are file-scope constants whose manifest rows give their addresses, because mwccarm does not emit separate constants in declaration order; the production link reorders the emitted .rodata input sections by those addresses. The pending-music delay gPendingMusicDelay stays ROM-owned: dsd sizes the section's last symbol to its end, and the source object is 2 bytes."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1070,28 +1070,28 @@
       "address": "0x020ccb7c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: nine Ov007NodeSprites rows read by func_ov007_020ade58, each animIndices word a real relocation to the arrays above."
+      "evidence": "Complete native object: nine Ov007NodeSprites rows read by ItemNode_Create, each animIndices word a real relocation to the arrays above."
     },
     {
       "symbol": "data_ov007_020ccbc4",
       "address": "0x020ccbc4",
       "size": "0x5a",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: nine Ov007ItemLayout rows func_ov007_020ade58 passes func_ov007_020aea6c."
+      "evidence": "Complete native object: nine Ov007ItemLayout rows ItemNode_Create passes Item_Create."
     },
     {
       "symbol": "data_ov007_020ccc20",
       "address": "0x020ccc20",
       "size": "0x24",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: the 3x3 selection-to-target item id table func_ov007_020af84c indexes."
+      "evidence": "Complete native object: the 3x3 selection-to-target item id table FileSelect_UpdateCopy indexes."
     },
     {
       "symbol": "data_ov007_020ccc44",
       "address": "0x020ccc44",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: the unselected/selected BG map palette indices func_ov007_020b1390 reads."
+      "evidence": "Complete native object: the unselected/selected BG map palette indices Settings_HighlightRow reads."
     }
   ]
 }

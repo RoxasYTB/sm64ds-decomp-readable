@@ -2,7 +2,7 @@
  *
  * The title menu's touch-panel record: once-per-frame sampling and button-like
  * press/release/drag state, plus its create, clear and destroy entry points.
- * The allocation tag "touch_panel" belongs to this unit. func_ov007_020c2090
+ * The allocation tag "touch_panel" belongs to this unit. Pad_ClearFrameCounts
  * begins the pad-record unit and is the end edge.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

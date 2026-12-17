@@ -8,14 +8,14 @@
  *
  * What the code does. A texture is one 0x2c-byte Ov007Texture record:
  * Texture_Create allocates and fills one from a BMD texture and
- * palette pair (func_ov007_020b2308), Texture_GetSizes working out its
+ * palette pair (Texture_CreateFromBmd), Texture_GetSizes working out its
  * texel and palette byte sizes, and FreeRecord frees one.
  * UploadToVram uploads a record's texels and palette into VRAM.
  * Each comes from a bump allocator over one region: four bss words hold
  * the next free texture slot (gTextureNextSlot) and the region's end
  * (gTextureRegionEnd), and the next free palette slot
  * (gPaletteNextSlot) and that region's end (gPaletteRegionEnd).
- * Texture_InitRegions (called from func_ov007_020bd4a0) sizes both regions
+ * Texture_InitRegions (called from Menu_InitVramAllocators) sizes both regions
  * from the VRAM banks mapped to texture and palette use and starts each
  * at the given offset; Texture_GetNextTextureSlot and Texture_GetNextPaletteSlot read the two next
  * slots back. BindTexImageParam and Texture_BindPalette bind a record for
@@ -23,12 +23,12 @@
  *
  * Edges: the four bss words 0x02104bdc..0x02104be8 are referenced by these
  * functions and nothing else in the overlay. BindTexImageParam and
- * Texture_BindPalette touch no data; their callers (func_ov007_020c4684,
- * func_ov007_020ca5f0) are outside the run, but both functions take the
+ * Texture_BindPalette touch no data; their callers (Sprite_DrawQuad,
+ * Mesh_Draw) are outside the run, but both functions take the
  * record the rest of the unit builds. The previous function,
- * func_ov007_020c13f4, is a callee of func_ov007_020c121c's module; the
- * next one, func_ov007_020c19cc, references no ov007 data and is called
- * only from func_ov007_020c4dfc / 020c4e98 / 020c4f50. Both edges are
+ * Cell_Free, is a callee of SpriteBank_Destroy's module; the
+ * next one, Stroke_DrawRibbon, references no ov007 data and is called
+ * only from Picker_DrawToLimit / 020c4e98 / 020c4f50. Both edges are
  * medium.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

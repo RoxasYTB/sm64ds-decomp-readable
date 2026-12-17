@@ -8,7 +8,7 @@
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous run 0x020c1db0..0x020c2090, 4 functions. Every function creates, clears, destroys or updates the same 0x44-byte Ov007Touch record; the allocation tag \"touch_panel\" is used only by Touch_Create.",
-    "end edge: func_ov007_020c2090 clears an Ov007Pad and begins the pad-input run. Start edge: unit020c1d78 ends before the first touch sampler."
+    "end edge: Pad_ClearFrameCounts clears an Ov007Pad and begins the pad-input run. Start edge: unit020c1d78 ends before the first touch sampler."
   ],
   "sections": [
     {

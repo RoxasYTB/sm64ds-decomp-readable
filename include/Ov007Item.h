@@ -6,19 +6,31 @@
 #include "Ov007OamNode.h"
 
 /* Reconstructed layouts and names, not recovered class identity: the ov007
- * menu's selectable items, all allocated by func_ov007_020aea6c. Two callers
- * build separate sets: func_ov007_020ade58 builds nine from
+ * menu's selectable items, all allocated by Item_Create. Two callers
+ * build separate sets: ItemNode_Create builds nine from
  * data_ov007_020ccbc4 with no hit box, each paired with its own OAM node;
- * func_ov007_020b4c04 builds 0x18 item views from gItemLayouts with
- * hit boxes, each paired with an Ov007Sprite. func_ov007_020ae834 ticks an
+ * ItemView_Create builds 0x18 item views from gItemLayouts with
+ * hit boxes, each paired with an Ov007Sprite. Item_UpdateState ticks an
  * item's state. */
 
-/* The 10-byte layout row an item points at (func_ov007_020ade58 passes
- * data_ov007_020ccbc4 + index * 10, func_ov007_020b4c04 gItemLayouts
- * + index * 10). func_ov007_020ae810 seeds the item position from home;
- * func_ov007_020aeb34 slides it by slide. */
+/* An item's own states (Ov007Item::state), stepped by Item_UpdateState. */
+enum ItemState {
+    ITEM_SHOWN = 0,
+    ITEM_HIDDEN = 1,
+    ITEM_PRESSED = 2,            /* just tapped (ItemView_Choose); left as is */
+    ITEM_SLIDE_IN = 3,           /* slides from its slide offset to its home */
+    ITEM_SLIDE_OUT = 4,          /* slides out, then hides */
+    ITEM_FADE_IN = 5,
+    ITEM_FADE_OUT = 6,
+    ITEM_SLIDE_OUT_AND_BACK = 7 /* slides out, then in again */
+};
+
+/* The 10-byte layout row an item points at (ItemNode_Create passes
+ * data_ov007_020ccbc4 + index * 10, ItemView_Create gItemLayouts
+ * + index * 10). Item_ResetPosition seeds the item position from home;
+ * Item_SetSlidePosition slides it by slide. */
 typedef struct Ov007ItemLayout {
-    u16 kind;   /* 0x0: func_ov007_020b5bf0 switches on it; func_ov007_020b44ec skips 0xa */
+    u16 kind;   /* 0x0: ItemView_UpdateLook switches on it; ItemView_Update skips 0xa */
     s16 homeX;  /* 0x2 */
     s16 homeY;  /* 0x4 */
     s16 slideX; /* 0x6 */
@@ -26,17 +38,17 @@ typedef struct Ov007ItemLayout {
 } Ov007ItemLayout;
 
 /* The 8-byte record of data_ov007_020ccb7c, one per menu item:
- * func_ov007_020ade58 reads the item's sprite bank and node animation count
- * (func_ov007_020c11ac) from it, and uses animIndices for the node's
+ * ItemNode_Create reads the item's sprite bank and node animation count
+ * (OamNode_Create) from it, and uses animIndices for the node's
  * per-animation entries in that bank. */
 typedef struct Ov007NodeSprites {
     u8 bank;      /* 0x00: index into the display's spriteBanks */
-    u8 animCount; /* 0x01: the node's animation count (func_ov007_020c11ac) */
+    u8 animCount; /* 0x01: the node's animation count (OamNode_Create) */
     char pad_02[2];
     const u8 *animIndices; /* 0x04: per animation, its index in the bank */
 } Ov007NodeSprites;
 
-/* The 0x14-byte touch rectangles func_ov007_020b4c04 points an item's
+/* The 0x14-byte touch rectangles ItemView_Create points an item's
  * hitBox at (gItemHitBoxes, gItemHitBoxesEs, ...): pixel offsets
  * from the sprite's screen position. No reader of the first word found. */
 typedef struct Ov007HitBox {
@@ -47,52 +59,52 @@ typedef struct Ov007HitBox {
     s32 maxY; /* 0x10 */
 } Ov007HitBox;
 
-/* The 0x2c-byte item func_ov007_020aea6c allocates. */
+/* The 0x2c-byte item Item_Create allocates. */
 typedef struct Ov007Item {
-    u16 id;     /* 0x00: func_ov007_020b4c04's index (func_ov007_020aea6c's first argument) */
-    s16 half02; /* 0x02: cleared by func_ov007_020aea6c; no reader found */
-    Ov007MenuState *state; /* 0x04: func_ov007_020c9388(1); ticked by func_ov007_020ae834 */
-    s32 posX;              /* 0x08: Q12; func_ov007_020ae810 seeds it from the layout's home */
+    u16 id;     /* 0x00: ItemView_Create's index (Item_Create's first argument) */
+    s16 half02; /* 0x02: cleared by Item_Create; no reader found */
+    Ov007MenuState *state; /* 0x04: MenuState_Create(1); ticked by Item_UpdateState */
+    s32 posX;              /* 0x08: Q12; Item_ResetPosition seeds it from the layout's home */
     s32 posY;              /* 0x0c: Q12 */
-    /* 0x10: Q12; func_ov007_020ae834 eases it in states 5/6, and the item is
+    /* 0x10: Q12; Item_UpdateState eases it in states 5/6, and the item is
      * selectable once it is fully faded in (>= 0x1000) */
     s32 fade;
-    /* 0x14: Q12; func_ov007_020ae834 eases it in states 3/4/7, and
-     * func_ov007_020aeb34 slides the item by its square */
+    /* 0x14: Q12; Item_UpdateState eases it in states 3/4/7, and
+     * Item_SetSlidePosition slides the item by its square */
     s32 slideOut;
-    s32 wiggleTimer;  /* 0x18: func_ov007_020ae834 counts it down */
-    s32 wiggleFrames; /* 0x1c: the wiggle's length; func_ov007_020ae2d0 arms 0x3c */
-    /* 0x20: shown. func_ov007_020add3c copies it to the OAM node's
-     * visible. Only while it is set does func_ov007_020b44ec run
-     * func_ov007_020b5bf0, ItemView_Draw draw the sprite and
-     * MeshScene_Update step the swing. func_ov007_020aea6c seeds it,
-     * func_ov007_020ae834 sets it on entry to states 0 and 3-7 and clears
-     * it on entry to state 1, and func_ov007_020ae2d0 toggles it for item 7 */
+    s32 wiggleTimer;  /* 0x18: Item_UpdateState counts it down */
+    s32 wiggleFrames; /* 0x1c: the wiggle's length; ItemNode_UpdateIdleEffects arms 0x3c */
+    /* 0x20: shown. ItemNode_Update copies it to the OAM node's
+     * visible. Only while it is set does ItemView_Update run
+     * ItemView_UpdateLook, ItemView_Draw draw the sprite and
+     * MeshScene_Update step the swing. Item_Create seeds it,
+     * Item_UpdateState sets it on entry to states 0 and 3-7 and clears
+     * it on entry to state 1, and ItemNode_UpdateIdleEffects toggles it for item 7 */
     s32 visible;
-    Ov007ItemLayout *layout; /* 0x24: func_ov007_020aea6c's second argument */
+    Ov007ItemLayout *layout; /* 0x24: Item_Create's second argument */
     Ov007HitBox *hitBox;     /* 0x28: its third */
 } Ov007Item;
 
-/* The 8-byte record func_ov007_020ade58 builds: an item and the OAM node
- * drawn for it. func_ov007_020b6d40 keeps nine in Ov007Work::itemNodes. */
+/* The 8-byte record ItemNode_Create builds: an item and the OAM node
+ * drawn for it. Work_CreateDisplay keeps nine in Ov007Work::itemNodes. */
 typedef struct Ov007ItemNode {
-    Ov007Item *item;    /* 0x00: func_ov007_020aea6c */
-    Ov007OamNode *node; /* 0x04: func_ov007_020c11ac; Sprite_SetAnimation's target */
+    Ov007Item *item;    /* 0x00: Item_Create */
+    Ov007OamNode *node; /* 0x04: OamNode_Create; Sprite_SetAnimation's target */
 } Ov007ItemNode;
 
 struct Ov007Sprite;
 struct Ov007Tween;
 
-/* The 0x1c-byte record func_ov007_020b4c04 returns (freed by
- * func_ov007_020b4bd4, stored in Ov007Work's itemViews by
- * func_ov007_020b693c): an item, its sprite, and the slide
- * func_ov007_020b5f64 moves it along, from slideFrom to slideTo by slideT. */
+/* The 0x1c-byte record ItemView_Create returns (freed by
+ * ItemView_Destroy, stored in Ov007Work's itemViews by
+ * Work_CreateItemViews): an item, its sprite, and the slide
+ * ItemView_UpdateFileSlot moves it along, from slideFrom to slideTo by slideT. */
 typedef struct Ov007ItemView {
     Ov007Item *item;               /* 0x00 */
-    struct Ov007Sprite *sprite;    /* 0x04: func_ov007_020c44e4 */
-    s32 pad_08;                    /* 0x08: cleared by func_ov007_020b4c04; no reader found */
+    struct Ov007Sprite *sprite;    /* 0x04: Sprite_Create */
+    s32 pad_08;                    /* 0x08: cleared by ItemView_Create; no reader found */
     s32 slideT;                    /* 0x0c: slideTween output, 0..0x1000 */
-    struct Ov007Tween *slideTween; /* 0x10: func_ov007_020c908c, bound to slideT */
+    struct Ov007Tween *slideTween; /* 0x10: Tween_Create, bound to slideT */
     s16 slideFromX;                /* 0x14 */
     s16 slideFromY;                /* 0x16 */
     s16 slideToX;                  /* 0x18 */

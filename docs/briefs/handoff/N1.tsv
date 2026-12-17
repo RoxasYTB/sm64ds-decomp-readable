@@ -1,0 +1,23 @@
+N5	ov007	0x020ccb7c	gItemNodeSprites	8-byte rows, one per OAM item node: sprite bank, animation count, animation indices (ItemNode_Create)
+N5	ov007	0x020ccbc4	gItemNodeLayouts	10-byte Ov007ItemLayout rows of the nine OAM item nodes (ItemNode_Create)
+N5	ov007	0x020ccc20	gFileCopyCommands	[source][target] file slots -> the MenuCommand that copies one save file onto another (FileSelect_UpdateCopy)
+N5	ov007	0x020ccc44	gSettingsRowPalettes	[2] BG palettes: [0] plain row, [1] highlighted row (Settings_HighlightRow)
+N5	ov007	0x020cc168	dScDSMT_c_FillBootArgs	proposed: fills the menu's Ov007BootArgs from the save files before StartMenu (one save slot at a time)
+N5	ov007	0x020cc600	DSMT_MenuCallback	the menu's command dispatcher (sound/backlight options, erase/copy files, music, read/save files); also: d_s_dsmt.cpp's header calls the scene the DS Multi-Play download-play host, but dScDSMT_c is the title demo + main menu (title_demo*.ncg/file_menu.ncg, StartFile A/B/C, VS, minigames)
+N5	ov007	0x02103290	gDsmtMenuHooks	the Ov007MenuHooks (alloc/free/file/sound hooks) dScDSMT_c hands StartMenu
+N8	main	0x0209b340	gDsmtBootArgs	the Ov007BootArgs the title menu fills and dScDSMT_c reads back (StartMenu's second argument)
+N8	main	0x02045d10	Vram_GetTex4x4TexelDataStart	returns sVramTex4x4TexelDataStart (Menu_InitVramAllocators)
+N8	main	0x02045cf0	Vram_GetPaletteStart	returns sVramPalStart (Menu_InitVramAllocators)
+N8	main	0x02046564	BMD_GetTransformBufferSize	proposed: byte size of a model's per-bone transform buffer (Ov007 Model_Create allocates it)
+N8	main	0x020462bc	BMD_GetBlendBufferSize	proposed: byte size of a model's blend buffer (Model_Create, when blending is on)
+N8	main	0x020462b4	Model_SetBlendBuffer	proposed: stores the blend buffer in the runtime model (Model_Init)
+N8	main	0x020462d0	RuntimeModel::Build	proposed: builds the runtime model from its BMD file and transform buffer (Dst.h; Model_Init)
+N8	main	0x0204531c	ModelComponents::BlendBones	proposed: blends the current pose into blendTransforms by a Q12 weight (Model_BlendPose)
+N8	main	0x02044dc4	ModelComponents::UpdateWeightedMatrices	proposed: rebuilds the weighted (skinning) matrices when the BMD has any (Model_Update)
+N10	main	0x020469e8	BTA_ApplyFrame	proposed: applies a texture SRT animation to a model at a frame (Model_StepAnims)
+N10	main	0x02046bbc	BTP_ApplyFrame	proposed: applies a texture pattern animation to a model at a frame (Model_StepAnims)
+N10	main	0x02046b64	BTA_BindToModel	proposed: resolves a texture SRT animation's material names against a BMD (Model_BindTexSrtAnims)
+N10	main	0x02046d50	BTP_BindToModel	proposed: resolves a texture pattern animation against a BMD (Model_BindTexPatternAnims)
+N10	itcm	0x01ffaa34	_ll_sdiv	the runtime's signed 64-bit division (src/_ll_sdiv.c); Picker_GetCenter halves a 64-bit sum with it
+N10	ov007	0x020c0078	Camera_LoadProjection	sets the viewport, loads the camera's perspective (PerspectiveW_) and stores it in matrix slot 0 (Camera_ApplyPreset, Camera_FrameItemViews)
+N9	ident	REG_VTX_XY	REG_VTX_XY	Stroke_DrawRibbon.cpp defines (*(volatile u32 *)0x04000494) itself: please add the VTX_XY geometry port to nitro/hw/registers.h so the literal can go
