@@ -8,7 +8,7 @@ extern void func_ov007_020c2390(Ov007Light *light);
 /* Builds hardware light `id`: white, enabled, shining from
  * data_ov007_020d7dac towards the origin. */
 Ov007Light *func_ov007_020c241c(int id) {
-    Ov007Light *light = func_ov007_020c3df4(0, sizeof(Ov007Light));
+    Ov007Light *light = MenuMem_Alloc(0, sizeof(Ov007Light));
     light->id = id;
     light->source = data_ov007_020d7dac;
     {

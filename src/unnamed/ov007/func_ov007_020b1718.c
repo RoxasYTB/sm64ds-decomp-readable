@@ -26,7 +26,7 @@
  * movge first and rotates the block's coloring.
  */
 
-extern int func_ov007_020bdeb0(int a);
+extern int MenuSound_Play(int a);
 extern void func_ov007_020b257c(void);
 extern void func_ov007_020b2454(void *a, void *b);
 extern void func_ov007_020bce70(short n, int frames);
@@ -47,9 +47,9 @@ void func_ov007_020b1718(void) {
         gMenuWork->states[2]->requestedState = 2;
 
     if (v == 0 && gMenuWork->figureIndex == 0)
-        func_ov007_020bdeb0(0x1c);
+        MenuSound_Play(0x1c);
     else if (v == 0 && gMenuWork->figureIndex == 1)
-        func_ov007_020bdeb0(0x1d);
+        MenuSound_Play(0x1d);
 
     mode = gMenuWork->transitionMode;
     switch (mode) {

@@ -31,10 +31,10 @@ struct dMap_c : dBase_c {
     s32 mPlayerIconY[4];                   /* 0x080 */
     /* Write-only: InitResources zeroes these four words and nothing in the
        class reads them, so no role can be named from the code. */
-    s32 unk_090;                        /* 0x090 */
-    s32 unk_094;                        /* 0x094 */
-    s32 unk_098;                        /* 0x098 */
-    s32 unk_09c;                        /* 0x09c */
+    s32 mUnk90;                        /* 0x090 */
+    s32 mUnk94;                        /* 0x094 */
+    s32 mUnk98;                        /* 0x098 */
+    s32 mUnk9c;                        /* 0x09c */
     s32 mStarIconX[12];                 /* 0x0a0 */
     s32 mStarIconY[12];                 /* 0x0d0 */
     s32 mCapIconX[9];                   /* 0x100 */
@@ -53,8 +53,8 @@ struct dMap_c : dBase_c {
        -0x2bc000/0/-0x2bc000 for another and zero otherwise, and nothing else
        writes it. Behavior copies it into mMapCenterWorld each frame. */
     Vector3 mMapOrigin; /* 0x1e0 */
-    /* Write-only, like unk_090..unk_09c: InitResources zeroes it. */
-    s32 unk_1ec;                      /* 0x1ec */
+    /* Write-only, like mUnk90..mUnk9c: InitResources zeroes it. */
+    s32 mUnk1ec;                      /* 0x1ec */
     s32 mCurrentScale;                      /* 0x1f0 */
     /* The map centre actually used this frame, in world coordinates. Behavior
        seeds it from mMapOrigin, converts the player's position through

@@ -4,7 +4,7 @@
 extern void func_ov007_020c9268(Ov007AnimPlayer *p);
 
 void *func_ov007_020c92ac(void) {
-    void *c = func_ov007_020c3df4(0, 0x1c);
+    void *c = MenuMem_Alloc(0, 0x1c);
     func_ov007_020c9268(c);
     return c;
 }
@@ -13,7 +13,7 @@ void *func_ov007_020c92ac(void) {
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
 void func_ov007_020c92a0(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 #pragma long_calls off
 

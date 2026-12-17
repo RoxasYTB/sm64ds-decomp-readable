@@ -58,7 +58,7 @@ void func_ov007_020b0da0(Ov007Figure *figure) {
                     if (y >= 0x40 && y <= 0x80) {
                         st->stateWork |= OV007_FIGURE_TOUCHED;
                         data_ov007_02103340 = ticks;
-                        func_ov007_020bdeb0(0x34);
+                        MenuSound_Play(0x34);
                         gMenuWork->itemNodes[8]->item->state->requestedState = 4;
                     }
                 }

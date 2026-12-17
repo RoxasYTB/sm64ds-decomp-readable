@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020bd9e4",
   "module": "ov007",
-  "source": "src/ui/menus/unit020bd9e4.cpp",
-  "promoted_source": "src/ui/menus/unit020bd9e4.cpp",
+  "source": "src/ui/menus/dsmt_menu_sound.cpp",
+  "promoted_source": "src/ui/menus/dsmt_menu_sound.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -30,49 +30,49 @@
   ],
   "functions": [
     {
-      "symbol": "func_ov007_020bd9e4",
+      "symbol": "MenuSound_StopAll",
       "address": "0x020bd9e4",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bd9e4.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "_Z19func_ov007_020bda38i",
+      "symbol": "_Z25MenuSound_UpdateTempoLoopi",
       "address": "0x020bda38",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bda38.c",
       "ordinal": 1
     },
     {
-      "symbol": "_Z19func_ov007_020bda8cii",
+      "symbol": "_Z30MenuSound_UpdateModulationLoopii",
       "address": "0x020bda8c",
       "size": "0x00000140",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bda8c.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_Z19func_ov007_020bdbccii",
+      "symbol": "_Z25MenuSound_UpdateSpeedLoopii",
       "address": "0x020bdbcc",
       "size": "0x00000260",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bdbcc.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_Z19func_ov007_020bde2ci",
+      "symbol": "_Z18MenuSound_KeepLoopi",
       "address": "0x020bde2c",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bde2c.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_Z19func_ov007_020bde70ii",
+      "symbol": "_Z14MenuSound_Stopii",
       "address": "0x020bde70",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bde70.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "func_ov007_020bdeb0",
+      "symbol": "MenuSound_Play",
       "address": "0x020bdeb0",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bdeb0.c",
@@ -100,7 +100,7 @@
       "ordinal": 9
     },
     {
-      "symbol": "_Z19func_ov007_020be098i",
+      "symbol": "_Z18MenuSound_StartSeqi",
       "address": "0x020be098",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be098.cpp",
@@ -109,19 +109,19 @@
   ],
   "data": [
     {
-      "symbol": "data_ov007_02103134",
+      "symbol": "gMenuSoundSeqIds",
       "address": "0x2103134",
       "size": "0xe4",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_ov007_02103218",
+      "symbol": "gMenuSoundHeapName",
       "address": "0x2103218",
       "size": "0x6",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_ov007_02103220",
+      "symbol": "gMenuSoundRequestHeapName",
       "address": "0x2103220",
       "size": "0x10",
       "binding": "STB_GLOBAL"
@@ -129,49 +129,49 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov007_02104ba4",
+      "symbol": "gSpeedLoopLoudFrames",
       "address": "0x02104ba4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "sound state word; single owner unit020bd9e4"
     },
     {
-      "symbol": "data_ov007_02104ba8",
+      "symbol": "gSpeedLoopQuietFrames",
       "address": "0x02104ba8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "sound state word; single owner unit020bd9e4"
     },
     {
-      "symbol": "data_ov007_02104bac",
+      "symbol": "gSpeedLoopUpdateCount",
       "address": "0x02104bac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "sound state word; single owner unit020bd9e4"
     },
     {
-      "symbol": "data_ov007_02104bb0",
+      "symbol": "gSpeedLoopInputY",
       "address": "0x02104bb0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "sound state word; single owner unit020bd9e4"
     },
     {
-      "symbol": "data_ov007_02104bb4",
+      "symbol": "gSpeedLoopInputX",
       "address": "0x02104bb4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "sound state word; single owner unit020bd9e4"
     },
     {
-      "symbol": "data_ov007_02104bb8",
+      "symbol": "gMenuSoundLoopRequests",
       "address": "0x02104bb8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "sound request table pointer; single owner unit020bd9e4"
     },
     {
-      "symbol": "data_ov007_02104bbc",
+      "symbol": "gMenuSoundHandles",
       "address": "0x02104bbc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -180,7 +180,7 @@
   ],
   "notes": [
     "BSS 0x02104ba4..0x02104bc0 is defined here. The .data sound table stays as already claimed.",
-    "Folded from 11 one-function sources. Their extern declarations disagreed on the type of data_ov007_02104bbc / data_ov007_02104bb8 and of the arm9 sound-handle helpers' first parameter; the unit declares them all int *."
+    "Folded from 11 one-function sources. Their extern declarations disagreed on the type of gMenuSoundHandles / gMenuSoundLoopRequests and of the arm9 sound-handle helpers' first parameter; the unit declares them all int *."
   ],
   "verification": {
     "round": "tools/match.py per function against the one unit source -- text-only, whole TU compiled",

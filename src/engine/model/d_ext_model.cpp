@@ -102,8 +102,8 @@ extern u8 sShadowModelsRendered;
  * symbols.txt rows for 0x020ad524/0x020ad560 sit past .bss and name nothing
  * the link defines. In overlay 0 both addresses fall inside asset path
  * strings, so the objects are overlay 1's .data. */
-extern BMD_File data_ov001_020ad524;
-extern BMD_File data_ov001_020ad560;
+extern BMD_File gShadowCubeModel;
+extern BMD_File gShadowCylinderModel;
 extern "C" {
 /* local extern: no header declares it; the shadow scale matrix */
 void func_0203c178(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
@@ -690,11 +690,11 @@ int dExtShadowModel_c::DoSetFile(char *file, int a, int b) {
 }
 
 int dExtShadowModel_c::InitCuboid() {
-    return SetFile(&data_ov001_020ad524, 1, -1);
+    return SetFile(&gShadowCubeModel, 1, -1);
 }
 
 int dExtShadowModel_c::InitCylinder() {
-    return SetFile(&data_ov001_020ad560, 1, -1);
+    return SetFile(&gShadowCylinderModel, 1, -1);
 }
 
 /* Reproduces 0x02015e64/0x58; the three scales are fx32 scalars. */

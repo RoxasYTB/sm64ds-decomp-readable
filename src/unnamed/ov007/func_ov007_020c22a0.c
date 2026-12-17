@@ -6,7 +6,7 @@ extern void func_ov007_020c22a0(Ov007Pad *pad);
 
 /* Allocates the pad record Ov007Work::pad points at and clears it. */
 Ov007Pad *func_ov007_020c2304(void) {
-    Ov007Pad *pad = func_ov007_020c3df4(data_ov007_0210324c, sizeof(Ov007Pad));
+    Ov007Pad *pad = MenuMem_Alloc(data_ov007_0210324c, sizeof(Ov007Pad));
     func_ov007_020c22a0(pad);
     return pad;
 }
@@ -15,7 +15,7 @@ Ov007Pad *func_ov007_020c2304(void) {
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
 void func_ov007_020c22f8(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 #pragma long_calls off
 

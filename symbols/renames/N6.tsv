@@ -1,0 +1,368 @@
+module	addr	old	new	evidence
+ov001	0x020aaf40	_Z19func_ov001_020aaf40v	_Z17CapIconMgr_Updatev	per-frame tick: flash countdown then DispatchVs/DispatchNoCap/Dispatch (body; called once per frame from dScStage_c)
+ov001	0x020ab2e4	_Z19func_ov001_020ab2e4v	_Z21CapIconMgr_ResetListsv	clears the three list heads, dispatch/request flags (0x10 if character unlocked), counts, flash timer
+ov001	0x020ab938	data_ov001_020ab938	gStarSelPlateMarkSelected	dScStarSel_c draws it over the selected plate (mSelectedPlate)
+ov001	0x020ab940	data_ov001_020ab940	gStarSelPlateMarkUnselected	dScStarSel_c draws it over the other plates
+ov001	0x020ab958	data_ov001_020ab958	gLifeIconYoshi	LIFE_ICONS[3], indexed by gSaveBlock.file.mCharacter (3 Yoshi), palette 0xd
+ov001	0x020ab968	data_ov001_020ab968	gLifeIconWario	LIFE_ICONS[2] (character 2 Wario), palette 0xc
+ov001	0x020ab988	data_ov001_020ab988	gLifeIconMario	LIFE_ICONS[0] (character 0 Mario), palette 0xa
+ov001	0x020ab9a8	data_ov001_020ab9a8	gLifeIconLuigi	LIFE_ICONS[1] (character 1 Luigi), palette 0xb
+ov001	0x020aba68	data_ov001_020aba68	gNumberSprite0	OAM::NUMBERS[0]: tile 0xc0, digit 0
+ov001	0x020aba60	data_ov001_020aba60	gNumberSprite1	OAM::NUMBERS[1]: tile 0xc1
+ov001	0x020aba58	data_ov001_020aba58	gNumberSprite2	OAM::NUMBERS[2]: tile 0xc2
+ov001	0x020aba50	data_ov001_020aba50	gNumberSprite3	OAM::NUMBERS[3]: tile 0xc3
+ov001	0x020aba48	data_ov001_020aba48	gNumberSprite4	OAM::NUMBERS[4]: tile 0xc4
+ov001	0x020aba40	data_ov001_020aba40	gNumberSprite5	OAM::NUMBERS[5]: tile 0xc5
+ov001	0x020aba38	data_ov001_020aba38	gNumberSprite6	OAM::NUMBERS[6]: tile 0xc6
+ov001	0x020aba30	data_ov001_020aba30	gNumberSprite7	OAM::NUMBERS[7]: tile 0xc7
+ov001	0x020aba28	data_ov001_020aba28	gNumberSprite8	OAM::NUMBERS[8]: tile 0xc8
+ov001	0x020aba20	data_ov001_020aba20	gNumberSprite9	OAM::NUMBERS[9]: tile 0xc9
+ov001	0x020aba18	data_ov001_020aba18	gNumberSprite0Pal8	OAM::NUMBERS[10]: digit 0 tile, OBJ palette 8
+ov001	0x020aba10	data_ov001_020aba10	gNumberSprite1Pal8	OAM::NUMBERS[11]: palette 8
+ov001	0x020aba08	data_ov001_020aba08	gNumberSprite2Pal8	OAM::NUMBERS[12]: palette 8
+ov001	0x020aba00	data_ov001_020aba00	gNumberSprite3Pal8	OAM::NUMBERS[13]: palette 8
+ov001	0x020ab9f8	data_ov001_020ab9f8	gNumberSprite4Pal8	OAM::NUMBERS[14]: palette 8
+ov001	0x020ab9f0	data_ov001_020ab9f0	gNumberSprite5Pal8	OAM::NUMBERS[15]: palette 8
+ov001	0x020ab9e8	data_ov001_020ab9e8	gNumberSprite6Pal8	OAM::NUMBERS[16]: palette 8
+ov001	0x020ab9e0	data_ov001_020ab9e0	gNumberSprite7Pal8	OAM::NUMBERS[17]: palette 8
+ov001	0x020ab9d8	data_ov001_020ab9d8	gNumberSprite8Pal8	OAM::NUMBERS[18]: palette 8
+ov001	0x020ab9d0	data_ov001_020ab9d0	gNumberSprite9Pal8	OAM::NUMBERS[19]: palette 8
+ov001	0x020abb18	data_ov001_020abb18	gStarSelPlateNumbers	dScStarSel_c draws entry i under plate i (OAM::Render at mPlateX[i], y 8)
+ov001	0x020abb10	data_ov001_020abb10	gStarSelPlateNumber1	gStarSelPlateNumbers[0], tile 0x77
+ov001	0x020abb08	data_ov001_020abb08	gStarSelPlateNumber2	gStarSelPlateNumbers[1], tile 0x78
+ov001	0x020abb00	data_ov001_020abb00	gStarSelPlateNumber3	gStarSelPlateNumbers[2], tile 0x79
+ov001	0x020abaf8	data_ov001_020abaf8	gStarSelPlateNumber4	gStarSelPlateNumbers[3], tile 0x7a
+ov001	0x020abaf0	data_ov001_020abaf0	gStarSelPlateNumber5	gStarSelPlateNumbers[4], tile 0x7b
+ov001	0x020abae8	data_ov001_020abae8	gStarSelPlateNumber6	gStarSelPlateNumbers[5], tile 0x7c
+ov001	0x020abae0	data_ov001_020abae0	gStarSelPlateNumber7	gStarSelPlateNumbers[6], tile 0x7d
+ov001	0x020abbb4	data_ov001_020abbb4	gStarSelBottomBarMainCourse	dScStarSel_c draws it at y 160 when the level is a main course (SublevelToLevel <= 0xe)
+ov001	0x020abbf4	data_ov001_020abbf4	gStarSelBottomBarSecretCourse	dScStarSel_c draws it at y 160 for the other levels (> 0xe)
+ov001	0x020abcb4	data_ov001_020abcb4	gStarSelCharSprites	dScStarSel_c character strip: [0..2] slot frames (mCharSprite), [3..5] the characters, [6..8] composites
+ov001	0x020abc4c	data_ov001_020abc4c	gStarSelCharSlot0	gStarSelCharSprites[0], picked by mCharSprite (the slot, not the character)
+ov001	0x020abc64	data_ov001_020abc64	gStarSelCharSlot1	gStarSelCharSprites[1]
+ov001	0x020abc7c	data_ov001_020abc7c	gStarSelCharSlot2	gStarSelCharSprites[2]
+ov001	0x020abc44	data_ov001_020abc44	gStarSelCharMario	gStarSelCharSprites[3] = [character 0 + 3], palette 0xa as gLifeIconMario
+ov001	0x020abc34	data_ov001_020abc34	gStarSelCharLuigi	gStarSelCharSprites[4] = [character 1 + 3], palette 0xb
+ov001	0x020abc3c	data_ov001_020abc3c	gStarSelCharWario	gStarSelCharSprites[5] = [character 2 + 3], palette 0xc
+ov001	0x020abc94	data_ov001_020abc94	gStarSelCharStrip1	gStarSelCharSprites[6]: one character + slot in one list
+ov001	0x020abcd8	data_ov001_020abcd8	gStarSelCharStrip2	gStarSelCharSprites[7]: two characters + slots in one list
+ov001	0x020abd18	data_ov001_020abd18	gStarSelCharStrip3	gStarSelCharSprites[8]: three characters + slots in one list
+ov001	0x020abd98	data_ov001_020abd98	gControllerModeTextsEs	dScStage_c draws [sSelectedControllerMode] when GetOwnerLanguage() == 5 (Spanish)
+ov001	0x020abf20	data_ov001_020abf20	gStandardModeTextEs	gControllerModeTextsEs[0], same slot as OAM::STANDARD_MODE_TEXT
+ov001	0x020abdd8	data_ov001_020abdd8	gTouchModeTextEs	gControllerModeTextsEs[1], same slot as OAM::TOUCH_MODE_TEXT
+ov001	0x020ac078	data_ov001_020ac078	gDualHandModeTextEs	gControllerModeTextsEs[2], same slot as OAM::DUAL_HAND_MODE_TEXT
+ov001	0x020abda8	data_ov001_020abda8	gControllerModePanelEs	gControllerModeTextsEs[3]: six 64x64 sprites, a 192x128 block; the other languages' tables stop at 3
+ov001	0x020ac218	data_ov001_020ac218	gControllerModeTextsIt	dScStage_c draws [sSelectedControllerMode] when GetOwnerLanguage() == 4 (Italian)
+ov001	0x020ac35c	data_ov001_020ac35c	gStandardModeTextIt	gControllerModeTextsIt[0]
+ov001	0x020ac224	data_ov001_020ac224	gTouchModeTextIt	gControllerModeTextsIt[1]
+ov001	0x020ac4ac	data_ov001_020ac4ac	gDualHandModeTextIt	gControllerModeTextsIt[2]
+ov001	0x020ac64c	data_ov001_020ac64c	gControllerModeTextsDe	dScStage_c draws [sSelectedControllerMode] when GetOwnerLanguage() == 3 (German)
+ov001	0x020ac658	data_ov001_020ac658	gStandardModeTextDe	gControllerModeTextsDe[0]
+ov001	0x020ac7e0	data_ov001_020ac7e0	gTouchModeTextDe	gControllerModeTextsDe[1]
+ov001	0x020ac980	data_ov001_020ac980	gDualHandModeTextDe	gControllerModeTextsDe[2]
+ov001	0x020acb68	data_ov001_020acb68	gControllerModeTextsFr	dScStage_c draws [sSelectedControllerMode] when GetOwnerLanguage() == 2 (French)
+ov001	0x020accfc	data_ov001_020accfc	gStandardModeTextFr	gControllerModeTextsFr[0]
+ov001	0x020acb74	data_ov001_020acb74	gTouchModeTextFr	gControllerModeTextsFr[1]
+ov001	0x020ace84	data_ov001_020ace84	gDualHandModeTextFr	gControllerModeTextsFr[2]
+ov001	0x020ab5f8	data_ov001_020ab5f8	gShadowCubeDisplayListIds	gShadowCubeBone's displayListIds (BMD_Bone +0x38)
+ov001	0x020ab5fc	data_ov001_020ab5fc	gShadowCubeMaterialIds	gShadowCubeBone's materialIds (BMD_Bone +0x34)
+ov001	0x020ab600	data_ov001_020ab600	gShadowCylinderTransformIds	gShadowCylinderDisplayList's transform id list (BMD_DisplayList +0x04)
+ov001	0x020ab604	data_ov001_020ab604	gShadowCubeTransformIds	gShadowCubeDisplayList's transform id list (BMD_DisplayList +0x04)
+ov001	0x020ab608	data_ov001_020ab608	gShadowCylinderMaterialIds	gShadowCylinderBone's materialIds (BMD_Bone +0x34)
+ov001	0x020ab60c	data_ov001_020ab60c	gShadowCylinderDisplayListIds	gShadowCylinderBone's displayListIds (BMD_Bone +0x38)
+ov001	0x020ab610	data_ov001_020ab610	gShadowCylinderDisplayListGroup	gShadowCylinderModel's displayListGroups: {1, gShadowCylinderDisplayList}
+ov001	0x020ab618	data_ov001_020ab618	gShadowCubeDisplayListGroup	gShadowCubeModel's displayListGroups: {1, gShadowCubeDisplayList}
+ov001	0x020ab620	data_ov001_020ab620	gShadowCubeDisplayList	BMD_DisplayList {1, ids, 0x70, gShadowCubeGxCommands}
+ov001	0x020ab630	data_ov001_020ab630	gShadowCylinderDisplayList	BMD_DisplayList {1, ids, 0x134, gShadowCylinderGxCommands}
+ov001	0x020ab640	data_ov001_020ab640	gShadowCubeGxCommands	0x70 bytes of packed GX commands (BEGIN_VTXS ...), the cube's geometry
+ov001	0x020ab6b0	data_ov001_020ab6b0	gShadowCylinderGxCommands	0x134 bytes of packed GX commands, the cylinder's geometry
+ov001	0x020ad49c	data_ov001_020ad49c	gShadowMaterialName	ROM string "mat_shadow", both shadow materials' name
+ov001	0x020ad4a8	data_ov001_020ad4a8	gShadowCubeBoneName	ROM string "shadow_cube"
+ov001	0x020ad4b4	data_ov001_020ad4b4	gShadowCylinderBoneName	ROM string "shadow_cylinder"
+ov001	0x020ad4c4	data_ov001_020ad4c4	gShadowCylinderMaterial	BMD_Material "mat_shadow" of gShadowCylinderModel
+ov001	0x020ad4f4	data_ov001_020ad4f4	gShadowCubeMaterial	BMD_Material "mat_shadow" of gShadowCubeModel
+ov001	0x020ad524	data_ov001_020ad524	gShadowCubeModel	BMD_File dExtShadowModel_c::InitCuboid binds; its one bone is "shadow_cube"
+ov001	0x020ad560	data_ov001_020ad560	gShadowCylinderModel	BMD_File dExtShadowModel_c::InitCylinder binds; its one bone is "shadow_cylinder"
+ov001	0x020ad59c	data_ov001_020ad59c	gShadowCubeBone	BMD_Bone named "shadow_cube" (gShadowCubeModel's bones)
+ov001	0x020ad5dc	data_ov001_020ad5dc	gShadowCylinderBone	BMD_Bone named "shadow_cylinder" (gShadowCylinderModel's bones)
+ov001	0x020ad640	data_ov001_020ad640	gShadowCylinderTransformBoneMap	bss: gShadowCylinderModel's transformBoneMap (BMD_File +0x2c)
+ov001	0x020ad644	data_ov001_020ad644	gShadowCubeTransformBoneMap	bss: gShadowCubeModel's transformBoneMap (BMD_File +0x2c)
+ov002	0x0210c208	data_ov002_0210c208	gMeterDecimalDivisors	{100, 10, 1}: dMeter_c::CalculateDigits divides by them
+ov002	0x0210c29c	data_ov002_0210c29c	gHealthMeterPaletteOffsets	indexed by gMeterShownHealth, offset into gHealthMeterPalettes for GX_LoadOBJPltt
+ov002	0x0210c310	data_ov002_0210c310	gHealthMeterPalettes	four 16-colour OBJ palettes the health meter loads by health shown
+ov007	0x020b283c	func_ov007_020b283c	FigureScene_Destroy	releases the model/animation files FigureScene_LoadModel loaded, frees model, both figures, the three quads; clears modelReady
+ov007	0x020b2998	func_ov007_020b2998	FigureScene_Create	builds the face model, figure/altFigure and three full-screen quads for gMenuWork->figureIndex, sets modelReady
+ov007	0x020b2bd4	_Z19func_ov007_020b2bd4ii	_Z21FigureScene_LoadModelii	loads face_demo_mario/yoshi.bmd (file-cache slot 1/2), its BCA and BTP sets and the overlay BTAs; returns the model
+ov007	0x020ccc48	data_ov007_020ccc48	gFaceDemoModelSlots	{1, 2}: file-cache slots of face_demo_mario.bmd and face_demo_yoshi.bmd, by figureIndex
+ov007	0x020ccc50	data_ov007_020ccc50	gScreenBlendColorsFrom	corner colours FigureScene_SetScreenBlend uses at t = 0
+ov007	0x020ccc5c	data_ov007_020ccc5c	gScreenBlendColorsTo	corner colours FigureScene_SetScreenBlend uses at t = 0x1000
+ov007	0x020ccc68	data_ov007_020ccc68	gFaceDemoAnimSlots	file-cache slots: [0..1] Mario/Yoshi BTPs (face_demo, blend, wait), [2..4] BCA sets (mario, yoshi, mario with blend_mario_f)
+ov007	0x02103348	data_ov007_02103348	gFaceDemoBcaFiles	bss: the three BCA files FigureScene_LoadModel loads (gFaceDemoAnimSlots[set + 2])
+ov007	0x02103354	data_ov007_02103354	gFaceDemoBtpFiles	bss: the three BTP files FigureScene_LoadModel loads (gFaceDemoAnimSlots[figureIndex])
+ov007	0x020d7ee8	data_ov007_020d7ee8	gFaceDemoBtaSets	[set][face_demo, blend, wait]: the overlay's BTA files FigureScene_LoadModel binds
+ov007	0x020cdb04	data_ov007_020cdb04	gFaceDemoMarioBta	gFaceDemoBtaSets[0][0] and [2][0]: 700 frames, materials m_eye_l/m_eye_r; slot of face_demo_mario
+ov007	0x020cd9b4	data_ov007_020cd9b4	gFaceDemoBlendMarioBta	gFaceDemoBtaSets[0][1]: 48 frames, m_eye_l/m_eye_r; slot of face_demo_blend_mario
+ov007	0x020cda14	data_ov007_020cda14	gFaceDemoBlendMarioFBta	gFaceDemoBtaSets[2][1]: 48 frames; slot of face_demo_blend_mario_f (figure 0, stroke stage 0)
+ov007	0x020cdabc	data_ov007_020cdabc	gFaceDemoWaitMarioBta	gFaceDemoBtaSets[0][2] and [2][2]: 2 frames; slot of face_demo_wait_mario
+ov007	0x020cda2c	data_ov007_020cda2c	gFaceDemoYoshiBta	gFaceDemoBtaSets[1][0]: 852 frames, materials nose/eye_L/eye_R; slot of face_demo_yoshi
+ov007	0x020cd9e4	data_ov007_020cd9e4	gFaceDemoBlendYoshiBta	gFaceDemoBtaSets[1][1]: 41 frames; slot of face_demo_blend_yoshi
+ov007	0x020cda5c	data_ov007_020cda5c	gFaceDemoWaitYoshiBta	gFaceDemoBtaSets[1][2]: 2 frames; slot of face_demo_wait_yoshi
+ov007	0x020ccd90	data_ov007_020ccd90	gFaceDemoMarioBtaScales	keyScales of gFaceDemoMarioBta
+ov007	0x020d147c	data_ov007_020d147c	gFaceDemoMarioBtaTranslations	keyTranslations of gFaceDemoMarioBta
+ov007	0x020ce8c4	data_ov007_020ce8c4	gFaceDemoMarioBtaMaterials	materialRecords of gFaceDemoMarioBta (m_eye_l, m_eye_r)
+ov007	0x020ccd5c	data_ov007_020ccd5c	gFaceDemoBlendMarioBtaScales	keyScales of gFaceDemoBlendMarioBta
+ov007	0x020ccd68	data_ov007_020ccd68	gFaceDemoBlendMarioBtaRotations	keyRotations of gFaceDemoBlendMarioBta
+ov007	0x020d042c	data_ov007_020d042c	gFaceDemoBlendMarioBtaTranslations	keyTranslations of gFaceDemoBlendMarioBta
+ov007	0x020ce6cc	data_ov007_020ce6cc	gFaceDemoBlendMarioBtaMaterials	materialRecords of gFaceDemoBlendMarioBta
+ov007	0x020ccd58	data_ov007_020ccd58	gFaceDemoBlendMarioFBtaScales	keyScales of gFaceDemoBlendMarioFBta
+ov007	0x020ccd7c	data_ov007_020ccd7c	gFaceDemoBlendMarioFBtaRotations	keyRotations of gFaceDemoBlendMarioFBta
+ov007	0x020ccdb8	data_ov007_020ccdb8	gFaceDemoBlendMarioFBtaTranslations	keyTranslations of gFaceDemoBlendMarioFBta
+ov007	0x020ce73c	data_ov007_020ce73c	gFaceDemoBlendMarioFBtaMaterials	materialRecords of gFaceDemoBlendMarioFBta
+ov007	0x020ccd60	data_ov007_020ccd60	gFaceDemoWaitMarioBtaScales	keyScales of gFaceDemoWaitMarioBta
+ov007	0x020ccdac	data_ov007_020ccdac	gFaceDemoWaitMarioBtaTranslations	keyTranslations of gFaceDemoWaitMarioBta
+ov007	0x020ce854	data_ov007_020ce854	gFaceDemoWaitMarioBtaMaterials	materialRecords of gFaceDemoWaitMarioBta
+ov007	0x020d072c	data_ov007_020d072c	gFaceDemoYoshiBtaScales	keyScales of gFaceDemoYoshiBta
+ov007	0x020d403c	data_ov007_020d403c	gFaceDemoYoshiBtaTranslations	keyTranslations of gFaceDemoYoshiBta
+ov007	0x020cf024	data_ov007_020cf024	gFaceDemoYoshiBtaMaterials	materialRecords of gFaceDemoYoshiBta (nose, eye_L, eye_R)
+ov007	0x020cfdec	data_ov007_020cfdec	gFaceDemoBlendYoshiBtaScales	keyScales of gFaceDemoBlendYoshiBta
+ov007	0x020d0194	data_ov007_020d0194	gFaceDemoBlendYoshiBtaTranslations	keyTranslations of gFaceDemoBlendYoshiBta
+ov007	0x020cf0cc	data_ov007_020cf0cc	gFaceDemoBlendYoshiBtaMaterials	materialRecords of gFaceDemoBlendYoshiBta
+ov007	0x020cd03c	data_ov007_020cd03c	gFaceDemoWaitYoshiBtaScales	keyScales of gFaceDemoWaitYoshiBta
+ov007	0x020cdb1c	data_ov007_020cdb1c	gFaceDemoWaitYoshiBtaTranslations	keyTranslations of gFaceDemoWaitYoshiBta
+ov007	0x020cf078	data_ov007_020cf078	gFaceDemoWaitYoshiBtaMaterials	materialRecords of gFaceDemoWaitYoshiBta
+ov007	0x020b2cdc	func_ov007_020b2cdc	Cursor_GetState	returns sCursor->state, the cursor's state machine
+ov007	0x020b2cf0	_Z19func_ov007_020b2cf0v	_Z11Cursor_Drawv	places the cursor sprite over the current item (mode offset, nudge ease) and draws it
+ov007	0x020b2e64	_Z19func_ov007_020b2e64P6TPData	_Z13Cursor_UpdateP6TPData	reads the d-pad with key repeat and A/START, ticks the cursor state, runs Cursor_UpdateState
+ov007	0x020b3050	_Z19func_ov007_020b3050v	_Z14Cursor_Destroyv	frees the cursor's state machine, sprite and record
+ov007	0x020b30b0	_Z19func_ov007_020b30b0v	_Z13Cursor_Createv	allocates sCursor (0x1c bytes), its state machine (initial 0xff) and sprite
+ov007	0x020d7dc0	data_ov007_020d7dc0	gCursorModeShadowPolygonIds	sprite shadowPolygonId per cursor mode (Cursor_SetSpriteMode)
+ov007	0x020d7dc8	data_ov007_020d7dc8	gCursorModeTextures	gMenuWork->textures index per cursor mode
+ov007	0x020d7dd0	data_ov007_020d7dd0	gCursorModeTexCoords	{texS, texT} per cursor mode
+ov007	0x020d7dd1	data_ov007_020d7dd1	gCursorModeTexCoordsT	texT column of gCursorModeTexCoords
+ov007	0x020d7ddc	data_ov007_020d7ddc	gCursorModeSizes	{width, height} per cursor mode
+ov007	0x020d7ddd	data_ov007_020d7ddd	gCursorModeSizesHeight	height column of gCursorModeSizes
+ov007	0x020d7de8	data_ov007_020d7de8	gCursorModeShadowOffsets	{x, y} shadow offset per cursor mode
+ov007	0x020d7dea	data_ov007_020d7dea	gCursorModeShadowOffsetsY	y column of gCursorModeShadowOffsets
+ov007	0x02103364	data_ov007_02103364	gCursorConfirmToggle	Cursor_Update flips it on each confirm (A/START)
+ov007	0x020b3edc	func_ov007_020b3edc	FileCache_Release	releases one file-cache slot through the release hook
+ov007	0x020b3f20	func_ov007_020b3f20	FileCache_Get	returns a slot, loading it on first use (LZ16 decompress, offset fix-up by file type)
+ov007	0x020b40c0	_Z19func_ov007_020b40c0v	_Z20FileCache_ReleaseAllv	releases all 0x2e slots and clears both hooks
+ov007	0x020b4100	_Z19func_ov007_020b4100ii	_Z14FileCache_Initii	empties the slots and installs the load/release hooks (Ov007MenuHooks fileLoad/fileRelease)
+ov007	0x020d7584	data_ov007_020d7584	gFileCacheFileIds	asset handle per slot: 1 face_demo_mario.bmd, 2 face_demo_yoshi.bmd, ... (InitializeAssetHandleTable)
+ov007	0x02103368	data_ov007_02103368	gFileCacheLoadHook	the file load hook FileCache_Init installs
+ov007	0x0210336c	data_ov007_0210336c	gFileCacheReleaseHook	the file release hook FileCache_Init installs
+ov007	0x02103370	data_ov007_02103370	gFileCacheSlots	the 0x2e loaded files, by slot
+ov007	0x020b413c	_Z19func_ov007_020b413cP13Ov007ItemViewi	_Z19ItemView_DrawNumberP13Ov007ItemViewi	draws a number (three digits) on a view's sprite with gMenuWork->numberSprites
+ov007	0x020b43dc	func_ov007_020b43dc	Choice_Open	opens the item 0x16/0x17 choice: word = 1, both items to state 3, MessageWindow_Open(kind)
+ov007	0x020b4438	func_ov007_020b4438	Choice_GetResult	the choice word (1 open, 2 item 0x16, 3 item 0x17), 0 while the message window is open
+ov007	0x020b4464	_Z19func_ov007_020b4464P13Ov007ItemViewP11Ov007Camera	_Z13ItemView_DrawP13Ov007ItemViewP11Ov007Camera	re-places a view's sprite if its item moved, then draws it while visible
+ov007	0x02103428	data_ov007_02103428	gChoiceState	1 while the 0x16/0x17 choice is open, 2 for item 0x16, 3 for item 0x17
+ov007	0x020d75e0	data_ov007_020d75e0	gNumberSpriteTexS	texS per number sprite (NumberSprite_Create)
+ov007	0x020d75e4	data_ov007_020d75e4	gNumberSpriteTexT	texT per number sprite
+ov007	0x020d75e8	data_ov007_020d75e8	gItemTexSFiles	texS of items 0..2 (texture 6)
+ov007	0x020d75f0	data_ov007_020d75f0	gNumberSpriteSizes	{width, height} per number sprite
+ov007	0x020d75f1	data_ov007_020d75f1	gNumberSpriteSizesHeight	height column of gNumberSpriteSizes
+ov007	0x020d75f8	data_ov007_020d75f8	gItemTexTFiles	texT of items 0..2
+ov007	0x020d7600	data_ov007_020d7600	gItemTexTModes	texT of items 3..6 (texture 1)
+ov007	0x020d7608	data_ov007_020d7608	gItemTexSModes	texS of items 3..6
+ov007	0x020d7610	data_ov007_020d7610	gDigitWidths	pixel width per digit, ItemView_DrawNumber
+ov007	0x020d761c	data_ov007_020d761c	gNumberSpritePositions	{x, y} screen position per number sprite
+ov007	0x020d761e	data_ov007_020d761e	gNumberSpritePositionsY	y column of gNumberSpritePositions
+ov007	0x020d7628	data_ov007_020d7628	gItemTexSPanel	texS of items 0xe..0x15 (texture 2)
+ov007	0x020d7638	data_ov007_020d7638	gItemTexTPanel	texT of items 0xe..0x15
+ov007	0x020d7648	data_ov007_020d7648	gItemDepths	sprite depth by gItemRows depthIndex
+ov007	0x020d7658	data_ov007_020d7658	gItem8HitBoxDe	item 8's hit box when settings->language is 3 (German)
+ov007	0x020d766c	data_ov007_020d766c	gItem8HitBoxIt	item 8's hit box when settings->language is 4 (Italian)
+ov007	0x020d7680	data_ov007_020d7680	gItemLayoutsEs	items 0..2's layout rows when settings->language is 5 (Spanish)
+ov007	0x020d76a0	data_ov007_020d76a0	gItemSpriteSizes	{width, height} by hit box index
+ov007	0x020d76a1	data_ov007_020d76a1	gItemSpriteSizesHeight	height column of gItemSpriteSizes
+ov007	0x020d76c0	data_ov007_020d76c0	gItemHitBoxesEs	items 1..2's hit boxes in Spanish (indexed hitBoxIndex - 1)
+ov007	0x020d76e8	data_ov007_020d76e8	gItemLayouts	the 0x18 items' layout rows (Ov007ItemLayout)
+ov007	0x020d77d8	data_ov007_020d77d8	gItemRows	per item id: hit box index, flags, sprite mode, depth index (Ov007ItemRow)
+ov007	0x020d77dc	data_ov007_020d77dc	gItemRowsFlags	flags column of gItemRows
+ov007	0x020d77e0	data_ov007_020d77e0	gItemRowsSpriteMode	spriteMode column of gItemRows
+ov007	0x020d77e1	data_ov007_020d77e1	gItemRowsDepthIndex	depthIndex column of gItemRows
+ov007	0x020d78f8	data_ov007_020d78f8	gItemHitBoxes	hit boxes by gItemRows hitBoxIndex
+ov007	0x020b6eb4	_Z19func_ov007_020b6eb4v	_Z18Menu_UpdateDisplayv	once the frame is ready: screen fade, queued capture and BG mode, Display_Upload, under a saved CP context
+ov007	0x020b6f4c	_Z19func_ov007_020b6f4cv	_Z13Menu_Shutdownv	fades out, tears every menu module down, returns the boot flags to hand back
+ov007	0x020b7040	func_ov007_020b7040	Menu_Draw	the frame's drawing (OAM), counts the frame, sets sFrameReady
+ov007	0x020b7090	_Z19func_ov007_020b7090tttti	_Z11Menu_Updatetttti	one frame of input and menu logic; returns the choice once made
+ov007	0x020b7138	_ZN14Ov007MenuHooks19func_ov007_020b7138EP13Ov007BootArgs	_ZN14Ov007MenuHooks9StartMenuEP13Ov007BootArgs	dScDSMT_c's entry: installs the hooks, builds every module, seeds the work block from the boot flags
+ov007	0x020b7658	_Z19func_ov007_020b7658P9Matrix4x3i	_Z24MenuEffect_UpdateAndDrawP9Matrix4x3i	updates the particle manager when asked, then draws it with the view matrix
+ov007	0x020b7690	_Z19func_ov007_020b7690i	_Z20MenuEffect_GetSystemi	returns particle system slot i
+ov007	0x020b76a0	func_ov007_020b76a0	MenuEffect_RemoveAll	removes both particle systems
+ov007	0x020b76c4	_Z19func_ov007_020b76c4i	_Z17MenuEffect_Removei	removes particle system slot i
+ov007	0x020b7708	_Z19func_ov007_020b7708iPv	_Z16MenuEffect_SpawniPv	spawns a particle system into an empty slot at pos
+ov007	0x020b7764	_Z19func_ov007_020b7764v	_Z18MenuEffect_Destroyv	releases file-cache slot 0x17 (mdst_kira1_spa.bin) and frees the effect heap
+ov007	0x020b77ac	func_ov007_020b77ac	MenuEffect_UploadVram	seeds the VRAM bump counters and uploads the manager's textures and palettes
+ov007	0x020b782c	_Z19func_ov007_020b782cv	_Z17MenuEffect_Createv	0x3c00-byte "Effect" block, particle manager over it, loads mdst_kira1_spa.bin (slot 0x17)
+ov007	0x020b78d0	_Z19func_ov007_020b78d0i	_Z16MenuEffect_Alloci	bump allocator over the effect block, the particle manager's allocator
+ov007	0x020b7914	_Z19func_ov007_020b7914jj	_Z27MenuEffect_AllocPaletteVramjj	SPLManager_UploadPalettesEx callback: bump from low or high end
+ov007	0x020b7948	_Z19func_ov007_020b7948jj	_Z27MenuEffect_AllocTextureVramjj	SPLManager_UploadTexturesEx callback: 4x4 texels from the low end, others from the high end
+ov007	0x02102dd0	data_ov007_02102dd0	gMenuEffectHeapName	"Effect", MenuEffect_Create's allocation tag
+ov007	0x02103434	data_ov007_02103434	gMenuEffectPaletteVramHigh	palette VRAM top, grows down (MenuEffect_AllocPaletteVram)
+ov007	0x02103438	data_ov007_02103438	gMenuEffectPaletteVramLow	palette VRAM bottom, grows up
+ov007	0x0210343c	data_ov007_0210343c	gMenuEffectTextureVramHigh	texture VRAM top, grows down (MenuEffect_AllocTextureVram)
+ov007	0x02103440	data_ov007_02103440	gMenuEffectTextureVramLow	texture VRAM bottom for 4x4 texels, grows up
+ov007	0x02103444	data_ov007_02103444	gMenuEffectHeapUsed	bytes MenuEffect_Alloc has handed out
+ov007	0x02103448	data_ov007_02103448	gMenuEffectHeap	the 0x3c00-byte effect block
+ov007	0x0210344c	data_ov007_0210344c	gMenuEffectManager	the menu's particle manager
+ov007	0x02103450	data_ov007_02103450	gMenuEffectSystems	the two particle system slots
+ov007	0x020b79c8	func_ov007_020b79c8	MessageWindow_IsShown	window state is OV007_WINDOW_SHOWN
+ov007	0x020b79e4	func_ov007_020b79e4	MessageWindow_IsOpen	window state is not OV007_WINDOW_CLOSED
+ov007	0x020b7a00	_Z19func_ov007_020b7a00v	_Z18MessageWindow_Drawv	draws the window fill then the frame
+ov007	0x020b7a34	_Z19func_ov007_020b7a34v	_Z21MessageWindow_GetKindv	returns the open window's message kind
+ov007	0x020b7d94	func_ov007_020b7d94	MessageWindow_Open	opens the window for a message kind: places, sizes and lays out the frame
+ov007	0x020b7eec	_ZN13Ov007BootArgs19func_ov007_020b7eecEv	_ZN13Ov007BootArgs25DrawSoundAndBacklightTextEv	draws the sound-mode option's message and the backlight on/off messages (0x1f51, 0x1f52)
+ov007	0x020b8690	_Z19func_ov007_020b8690v	_Z21MessageWindow_Destroyv	frees the window frame and fill sprites
+ov007	0x020b8714	_Z19func_ov007_020b8714iii	_Z20MessageWindow_Createiii	builds the window frame and fill sprites, keeps the camera and language
+ov007	0x020d7a34	data_ov007_020d7a34	gSlotHeadingGlyphs	slot-heading glyphs (MenuText_DrawSlotHeading)
+ov007	0x020d7a38	data_ov007_020d7a38	gDigitGlyphs	digit glyphs (MenuText_DrawNumber)
+ov007	0x020d7a44	data_ov007_020d7a44	gMenuFontPalette	font palette, 10 colours (MenuText_LoadFontPalette)
+ov007	0x020d7a50	data_ov007_020d7a50	gSoundModeMessageIds	message id per Ov007BootArgs soundModeItem
+ov007	0x020d7a5c	data_ov007_020d7a5c	gMenuTextPlaneSizes	the three character planes' sizes in bytes
+ov007	0x020d7a68	data_ov007_020d7a68	gMessageWindowMessageIds	message id per window kind
+ov007	0x020d7a84	data_ov007_020d7a84	gMessageWindowShowFrames	frames the shown state lasts per window kind; 0 stays open
+ov007	0x020d7aa0	data_ov007_020d7aa0	gGlyphKeepMasks	keep-masks per pixel offset in a tile (MenuText_DrawGlyph)
+ov007	0x020d7ac4	data_ov007_020d7ac4	gTextColorMasks	colour masks per text colour
+ov007	0x020d7b04	data_ov007_020d7b04	gMessageWindowFirstLines	first text line per window kind and language
+ov007	0x02102dd8	data_ov007_02102dd8	gMenuTextColor	current text colour, gTextColorMasks index
+ov007	0x02102ddc	data_ov007_02102ddc	gMessageWindow	the message window record (Ov007MessageWindow)
+ov007	0x02102df8	data_ov007_02102df8	gGlyphWidths	glyph advance widths in pixels
+ov007	0x02102ef8	data_ov007_02102ef8	gMessageBankName	the bank's name MenuText_Init passes to MessageBank_Bind
+ov007	0x0210345c	data_ov007_0210345c	gGlyphSheet	the glyph sheet, 4bpp tiles
+ov007	0x02103460	data_ov007_02103460	gMessageWindowFrame	the window frame sprite
+ov007	0x02103464	data_ov007_02103464	gMenuTextColumn	text cursor column in pixels
+ov007	0x02103468	data_ov007_02103468	gMenuTextLine	text cursor line in tile rows
+ov007	0x0210346c	data_ov007_0210346c	gMessageWindowFill	the window fill sprite
+ov007	0x02103470	data_ov007_02103470	gMessageWindowCamera	the camera the window is placed with
+ov007	0x02103474	data_ov007_02103474	gMenuTextLanguage	the language, column of gMessageWindowFirstLines
+ov007	0x02103478	data_ov007_02103478	gMenuTextPlanes	the three 4bpp character planes
+ov007	0x02103484	data_ov007_02103484	gMessageWindowFrameTiles	the frame's tile map (MessageWindow_LayoutFrame)
+ov007	0x02103998	data_ov007_02103998	gMenuTextSourceScreen	BG screen MenuText_GetSourceScreen returns
+ov007	0x02103f98	data_ov007_02103f98	gMenuTextSubScreen	BG screen MenuText_GetSubScreen returns
+ov007	0x02104598	data_ov007_02104598	gMenuTextMainScreen	BG screen MenuText_GetMainScreen returns
+ov007	0x020b8fd4	_Z19func_ov007_020b8fd4P11Ov007Camera	_Z23PickerScene_DrawSpritesP11Ov007Camera	places and draws the scene's sprites and the point-budget bar
+ov007	0x020b91b4	_Z19func_ov007_020b91b4v	_Z25PickerScene_UpdateDisplayv	runs the states[1] display machine and draws the picker
+ov007	0x020d7b54	data_ov007_020d7b54	gPickerScaleAnimPeriods	period per states[2] state (PickerScene_UpdateScaleAnim)
+ov007	0x020d7b60	data_ov007_020d7b60	gPickerParams	the touch picker's Ov007PickerParams (func_ov007_020c690c)
+ov007	0x020d7b80	data_ov007_020d7b80	gPickerSpringSets	spring constants, 0x18 bytes per sPickerScene->springSet
+ov007	0x020bd9e4	func_ov007_020bd9e4	MenuSound_StopAll	stops every playing sound handle with the fade argument
+ov007	0x020bda38	_Z19func_ov007_020bda38i	_Z25MenuSound_UpdateTempoLoopi	keeps loop 0x37 alive, tempo ratio and pitch from the value
+ov007	0x020bda8c	_Z19func_ov007_020bda8cii	_Z30MenuSound_UpdateModulationLoopii	keeps loop 0x36 alive, modulation depth/speed ramp in or out
+ov007	0x020bdbcc	_Z19func_ov007_020bdbccii	_Z25MenuSound_UpdateSpeedLoopii	keeps loop 0x35 alive, volume and pitch from the smoothed input speed
+ov007	0x020bde2c	_Z19func_ov007_020bde2ci	_Z18MenuSound_KeepLoopi	starts a looping sound if idle and sets its request flag
+ov007	0x020bde70	_Z19func_ov007_020bde70ii	_Z14MenuSound_Stopii	stops one sound handle
+ov007	0x020bdeb0	func_ov007_020bdeb0	MenuSound_Play	tail-call veneer to MenuSound_StartSeq, the menu's sound entry
+ov007	0x020be098	_Z19func_ov007_020be098i	_Z18MenuSound_StartSeqi	plays sound idx on its own handle (NNS_SndArcPlayerStartSeqArc)
+ov007	0x02103134	data_ov007_02103134	gMenuSoundSeqIds	sequence id per menu sound handle (0x39)
+ov007	0x02103218	data_ov007_02103218	gMenuSoundHeapName	"sound", MenuSound_Create's allocation tag
+ov007	0x02103220	data_ov007_02103220	gMenuSoundRequestHeapName	"sound request", MenuSound_Create's allocation tag
+ov007	0x02104ba4	data_ov007_02104ba4	gSpeedLoopLoudFrames	frames loud in a row (MenuSound_UpdateSpeedLoop)
+ov007	0x02104ba8	data_ov007_02104ba8	gSpeedLoopQuietFrames	frames quiet in a row
+ov007	0x02104bac	data_ov007_02104bac	gSpeedLoopUpdateCount	counts MenuSound_UpdateSpeedLoop calls
+ov007	0x02104bb0	data_ov007_02104bb0	gSpeedLoopInputY	smoothed input y
+ov007	0x02104bb4	data_ov007_02104bb4	gSpeedLoopInputX	smoothed input x
+ov007	0x02104bb8	data_ov007_02104bb8	gMenuSoundLoopRequests	request flags of loops 0x35..0x38
+ov007	0x02104bbc	data_ov007_02104bbc	gMenuSoundHandles	the 0x39 sound handles
+ov007	0x020be0dc	_Z19func_ov007_020be0dcv	_Z22ParticleSprites_Updatev	pins the group to the shown figure's bone 0, moves the sprites onto its particles
+ov007	0x020be3bc	_Z19func_ov007_020be3bcv	_Z26ParticleSprites_CopyAffinev	copies the sixteen affine matrices into the sub OAM buffer
+ov007	0x020be47c	_Z19func_ov007_020be47cv	_Z23ParticleSprites_Destroyv	frees the particle sprite group record
+ov007	0x020be50c	_Z19func_ov007_020be50cv	_Z22ParticleSprites_Createv	builds the sub-screen sprite group and fills the affine matrices
+ov007	0x020be684	_Z19func_ov007_020be684PvP16Ov007SpriteGroup	_Z30ParticleSprites_TrackParticlesPvP16Ov007SpriteGroup	moves each group item onto a tracked particle
+ov007	0x020be7a8	_Z19func_ov007_020be7a8PvPtS0_Pi	_Z31ParticleSprites_ProjectParticlePvPtS0_Pi	tracking callback: a particle's sub-screen pixel position
+ov007	0x020be850	_Z19func_ov007_020be850v	_Z15Figure_GetShownv	the figure whose particles show (figure or altFigure), or 0
+ov007	0x020be8b8	_Z19func_ov007_020be8b8v	_Z26ParticleSprites_InitAffinev	fills the sixteen OBJ affine matrices
+ov007	0x020be964	_ZN11Ov007Figure19func_ov007_020be964Ev	_ZN11Ov007Figure8HoldAnimEv	Ov007Figure: sets the model's bone animation state to 1 if 0, returns it
+ov007	0x020be980	_ZN11Ov007Figure19func_ov007_020be980Eii	_ZN11Ov007Figure9StartAnimEii	Ov007Figure: starts an animation on the model, makes it visible
+ov007	0x020be9ac	_ZN11Ov007Figure19func_ov007_020be9acEP10Ov007ModelPv	_ZN11Ov007Figure10PoseFigureEP10Ov007ModelPv	Ov007Figure: poses the model each frame, runs the update hook, aims particles
+ov007	0x020bea44	_ZN11Ov007Figure19func_ov007_020bea44Ev	_ZN11Ov007Figure13DestroyFigureEv	Ov007Figure: releases its star animation file and frees the record
+ov007	0x020beaa0	_Z19func_ov007_020beaa0ii	_Z13Figure_Createii	builds figure `index` around the model, loads its star animations
+ov007	0x020beb80	_ZN11Ov007Figure19func_ov007_020beb80Ev	_ZN11Ov007Figure12AimParticlesEv	Ov007Figure: aims its particle system along bone 0's motion
+ov007	0x020d7c58	data_ov007_020d7c58	gFigureSubScreenYOffsets	y added to a projected particle per figureIndex (ParticleSprites_ProjectParticle)
+ov007	0x020d7c5c	data_ov007_020d7c5c	gFigureStarAnimSlots	[figureIndex][index]: file-cache slot 11 face_demo_mariostar.bca, 12 small_yoshistar, 13 big_yoshistar
+ov007	0x02103230	data_ov007_02103230	gLastParticleIndex	the particle system index used last frame, -1 none
+ov007	0x02103234	data_ov007_02103234	gParticleSpritesHeapName	"2DEffect", ParticleSprites_Create's allocation tag
+ov007	0x020bed60	_Z19func_ov007_020bed60iii	_Z14MeshScene_Pokeiii	pushes the mesh point under a screen point, holds the waves 120 ticks
+ov007	0x020bee14	_Z19func_ov007_020bee14v	_Z14MeshScene_Drawv	draws the mesh with both materials
+ov007	0x020beeb0	func_ov007_020beeb0	MeshScene_Update	pokes, ripples the mesh, swings item sprites, blends material and light
+ov007	0x020bf304	func_ov007_020bf304	MeshScene_Destroy	tears the mesh scene down
+ov007	0x020bf428	func_ov007_020bf428	MeshScene_Create	builds the grid mesh, two materials, the wave and eight swings
+ov007	0x020bf57c	_Z19func_ov007_020bf57cP11Ov007Camerai	_Z19MeshScene_BindSwingP11Ov007Camerai	places swing idx on item view idx + 0xe's sprite and binds it to the mesh
+ov007	0x020bf630	_ZN9Ov007Mesh19func_ov007_020bf630EP11Ov007Cameraiii	_ZN9Ov007Mesh10PickVertexEP11Ov007Cameraiii	Ov007Mesh: index of the grid vertex under a screen point, or -1
+ov007	0x020bfbdc	_ZN11Ov007Camera19func_ov007_020bfbdcEv	_ZN11Ov007Camera20PlaceScreenFadeModelEv	Ov007Camera: places the screen-fade model in front of the camera
+ov007	0x020c1448	_ZN12Ov007Texture19func_ov007_020c1448Ejjjj	_ZN12Ov007Texture17BindTexImageParamEjjjj	Ov007Texture: writes TEXIMAGE_PARAM for drawing
+ov007	0x020c14b8	_ZN12Ov007Texture19func_ov007_020c14b8Ev	_ZN12Ov007Texture12UploadToVramEv	Ov007Texture: loads texels and palette into VRAM
+ov007	0x020c15ec	_ZN12Ov007Texture19func_ov007_020c15ecEv	_ZN12Ov007Texture11ClearRecordEv	Ov007Texture: clears every field
+ov007	0x020c1620	_ZN12Ov007Texture19func_ov007_020c1620Ev	_ZN12Ov007Texture10FreeRecordEv	Ov007Texture: frees the record
+ov007	0x020c17f4	_Z19func_ov007_020c17f4v	_Z26Texture_GetNextPaletteSlotv	returns the next free palette slot
+ov007	0x020c1804	_Z19func_ov007_020c1804v	_Z26Texture_GetNextTextureSlotv	returns the next free texture slot
+ov007	0x02104bdc	data_ov007_02104bdc	gTextureNextSlot	next free texture VRAM slot
+ov007	0x02104be0	data_ov007_02104be0	gPaletteRegionEnd	end of the palette VRAM region
+ov007	0x02104be4	data_ov007_02104be4	gTextureRegionEnd	end of the texture VRAM region
+ov007	0x02104be8	data_ov007_02104be8	gPaletteNextSlot	next free palette VRAM slot
+ov007	0x020c1d78	func_ov007_020c1d78	InputLock_Clear	clears input lock `index`
+ov007	0x020c1d8c	func_ov007_020c1d8c	InputLock_Set	sets input lock `index`
+ov007	0x020c1da0	_Z19func_ov007_020c1da0i	_Z15InputLock_IsSeti	reads input lock `index`
+ov007	0x020c1db0	func_ov007_020c1db0	Touch_Update	samples the touch panel once per frame: press, hold, release, drag
+ov007	0x020c2018	func_ov007_020c2018	Touch_Destroy	frees a touch record
+ov007	0x020c2024	func_ov007_020c2024	Touch_Reset	clears a touch record
+ov007	0x020c2068	func_ov007_020c2068	Touch_Create	allocates ("touch_panel") and clears a touch record
+ov007	0x02103240	data_ov007_02103240	gTouchHeapName	"touch_panel", Touch_Create's allocation tag
+ov007	0x020c3d1c	func_ov007_020c3d1c	MenuMem_Free	frees through the free hook
+ov007	0x020c3df4	func_ov007_020c3df4	MenuMem_Alloc	allocates through the alloc hook; the name tag is dropped
+ov007	0x02103254	data_ov007_02103254	gMenuFreeHook	free hook, MenuMem_DefaultFree until MenuMem_SetFreeHook
+ov007	0x02103258	data_ov007_02103258	gMenuAllocHook	alloc hook, MenuMem_DefaultAlloc until MenuMem_SetAllocHook
+ov007	0x02104c14	data_ov007_02104c14	gMenuMaxAllocSizeHook	MenuMem_GetMaxAllocSize's hook, 0 while unset
+ov007	0x020c86c4	func_ov007_020c86c4	Transition_Begin	state 1, t = 0, applies the effect's start registers
+ov007	0x020c8970	func_ov007_020c8970	Transition_Stop	veneer to Transition_Finish
+ov007	0x020c897c	func_ov007_020c897c	Transition_Finish	state 0, t = 0x1000, turns the effect's mosaic or blending off
+ov007	0x020c8ac0	func_ov007_020c8ac0	Transition_Clear	clears a transition record
+ov007	0x020c8b34	func_ov007_020c8b34	Transition_ApplyBrightness	blends master brightness from..to at t
+ov007	0x020c8bc8	func_ov007_020c8bc8	Transition_ApplyAlpha	blends BLDALPHA eva/evb from..to at t
+ov007	0x020c8c88	func_ov007_020c8c88	Transition_ApplyMosaic	blends the BG mosaic sizes from..to at t
+ov007	0x020c94a0	_Z19func_ov007_020c94a0ij	_Z19MessageBank_GetTextij	message index to the address of its text (INF1 offset into DAT1)
+ov007	0x020c94e4	_Z19func_ov007_020c94e4v	_Z18MessageBank_Unbindv	forgets the bound bank
+ov007	0x020c951c	_Z19func_ov007_020c951ciP11MessageBankPKc	_Z16MessageBank_BindiP11MessageBankPKc	binds a BMG-style bank, keeps its INF1 and DAT1 sections
+ov007	0x02104c18	data_ov007_02104c18	gMessageInfoEntries	the bound bank's INF1 entries
+ov007	0x02104c1c	data_ov007_02104c1c	gMessageInfo	the bound bank's INF1 header
+ov007	0x02104c20	data_ov007_02104c20	gMessageBank	the bound bank
+ov007	0x02104c24	data_ov007_02104c24	gMessageData	the bound bank's DAT1 payload
+ov007	0x020c9a84	_ZN10Ov007Swing19func_ov007_020c9a84EP7VecFx32PtS2_	_ZN10Ov007Swing15GetSpriteOffsetEP7VecFx32PtS2_	Ov007Swing: the item sprite's offset and tilt
+ov007	0x020c9c24	_ZN10Ov007Swing19func_ov007_020c9c24Ei	_ZN10Ov007Swing9StepSwingEi	Ov007Swing: one spring step
+ov007	0x020c9d90	_ZN10Ov007Swing19func_ov007_020c9d90EP9Ov007Mesh	_ZN10Ov007Swing10BindToMeshEP9Ov007Mesh	Ov007Swing: links the side points to the nearest mesh points
+ov007	0x020c9f10	_ZN10Ov007Swing19func_ov007_020c9f10EP7VecFx32ii	_ZN10Ov007Swing10PlaceSwingEP7VecFx32ii	Ov007Swing: places the anchor and side points
+ov007	0x020c9fa0	_ZN10Ov007Swing19func_ov007_020c9fa0Ev	_ZN10Ov007Swing9FreeSwingEv	Ov007Swing: frees the record and its point lists
+ov007	0x020ca010	_ZN16Ov007SwingParams19func_ov007_020ca010Ev	_ZN16Ov007SwingParams11CreateSwingEv	Ov007SwingParams: builds a swing from this template
+ov007	0x020ccc80	data_ov007_020ccc80	gFaceDemoBcaSlotSets	interior label &gFaceDemoAnimSlots[2]: the three BCA slot sets FigureScene_LoadModel indexes by set (reloc from 020b2990)
+move	-	src/ui/menus/unit020b2764.cpp	src/ui/menus/dsmt_figure_scene.cpp	
+move	-	src/ui/menus/unit020b2cdc.cpp	src/ui/menus/dsmt_cursor.cpp	
+move	-	src/ui/menus/unit020b3edc.cpp	src/ui/menus/dsmt_file_cache.cpp	
+move	-	src/ui/menus/unit020b413c.cpp	src/ui/menus/dsmt_item_view.cpp	
+move	-	src/ui/menus/unit020b6eb4.cpp	src/ui/menus/dsmt_menu_main.cpp	
+move	-	src/ui/menus/unit020b7658.cpp	src/ui/menus/dsmt_menu_effect.cpp	
+move	-	src/ui/menus/unit020b797c.cpp	src/ui/menus/dsmt_message_window.cpp	
+move	-	src/ui/menus/unit020b8f50.cpp	src/ui/menus/dsmt_picker_scene.cpp	
+move	-	src/ui/menus/unit020bd4e8.cpp	src/ui/menus/dsmt_menu_gfx.cpp	
+move	-	src/ui/menus/unit020bd9e4.cpp	src/ui/menus/dsmt_menu_sound.cpp	
+move	-	src/ui/menus/unit020be0dc.cpp	src/ui/menus/dsmt_figure.cpp	
+move	-	src/ui/menus/unit020bed60.cpp	src/ui/menus/dsmt_mesh_scene.cpp	
+move	-	src/ui/menus/unit020bf690.cpp	src/ui/menus/dsmt_screen_fade.cpp	
+move	-	src/ui/menus/unit020c1404.cpp	src/ui/menus/dsmt_texture.cpp	
+move	-	src/ui/menus/unit020c1d78.cpp	src/ui/menus/dsmt_input_lock.cpp	
+move	-	src/ui/menus/unit020c1db0.c	src/ui/menus/dsmt_touch.c	
+move	-	src/ui/menus/unit020c3ce4.cpp	src/ui/menus/dsmt_menu_mem.cpp	
+move	-	src/ui/menus/unit020c8498.c	src/ui/menus/dsmt_transition.c	
+move	-	src/ui/menus/unit020c94a0.cpp	src/ui/menus/dsmt_message_bank.cpp	
+move	-	src/ui/menus/unit020c9a84.cpp	src/ui/menus/dsmt_swing.cpp	
+move	-	src/ui/hud/oam_mode_text_1.cpp	src/ui/hud/oam_ctrl_mode_it.cpp	
+move	-	src/ui/hud/oam_mode_text_2.cpp	src/ui/hud/oam_ctrl_mode_de.cpp	
+move	-	src/ui/hud/oam_mode_text_3.cpp	src/ui/hud/oam_ctrl_mode_fr.cpp	
+type	-	unk62	mUnk62	dMeter_c +0x62: InitResources clears it, nothing reads it
+type	-	unk64	mUnk64	dMeter_c +0x64: InitResources seeds 0xb4, nothing reads it
+type	-	unk72	mUnk72	dMeter_c +0x72: cleared on the eight-health branch, nothing reads it
+type	-	unk_090	mUnk90	dMap_c +0x90: write-only (InitResources zeroes it)
+type	-	unk_094	mUnk94	dMap_c +0x94: write-only
+type	-	unk_098	mUnk98	dMap_c +0x98: write-only
+type	-	unk_1ec	mUnk1ec	dMap_c +0x1ec: write-only
+type	-	unk_09c	mUnk9c	dMap_c +0x9c: write-only (InitResources zeroes it)

@@ -169,7 +169,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov002_0210c208",
+      "symbol": "gMeterDecimalDivisors",
       "address": "0x0210c208",
       "size": "0x8",
       "evidence": "compiler-emitted object at its configured address"
@@ -211,7 +211,7 @@
       "evidence": "compiler-emitted object at its configured address"
     },
     {
-      "symbol": "data_ov002_0210c29c",
+      "symbol": "gHealthMeterPaletteOffsets",
       "address": "0x0210c29c",
       "size": "0x24",
       "evidence": "compiler-emitted object at its configured address"
@@ -225,7 +225,7 @@
       "evidence": "compiler storage includes the two-word vtable preamble; the configured public address point is eight bytes later"
     },
     {
-      "symbol": "data_ov002_0210c310",
+      "symbol": "gHealthMeterPalettes",
       "address": "0x0210c310",
       "size": "0x80",
       "evidence": "compiler-emitted object at its configured address"

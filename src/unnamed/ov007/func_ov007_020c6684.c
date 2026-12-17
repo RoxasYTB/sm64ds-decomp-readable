@@ -11,21 +11,21 @@ void func_ov007_020c2bf8(void* p);
  * points and the link between them, the stroke path, and the picker. */
 void func_ov007_020c6684(Ov007Picker *p) {
     func_ov007_020c6724(p, 1);
-    func_ov007_020c3d1c(p->groupPoints);
-    func_ov007_020c3d1c(p->groupPointCopies);
-    func_ov007_020c3d1c(p->groups);
-    func_ov007_020c3d1c(p->pointLists);
-    func_ov007_020c3d1c(p->headLinkGroups);
-    func_ov007_020c3d1c(p->tailLinkGroups);
-    func_ov007_020c3d1c(p->headLinkPoints);
-    func_ov007_020c3d1c(p->tailLinkPoints);
-    func_ov007_020c3d1c(p->groupLinks);
-    func_ov007_020c3d1c(p->headLinks);
-    func_ov007_020c3d1c(p->tailLinks);
+    MenuMem_Free(p->groupPoints);
+    MenuMem_Free(p->groupPointCopies);
+    MenuMem_Free(p->groups);
+    MenuMem_Free(p->pointLists);
+    MenuMem_Free(p->headLinkGroups);
+    MenuMem_Free(p->tailLinkGroups);
+    MenuMem_Free(p->headLinkPoints);
+    MenuMem_Free(p->tailLinkPoints);
+    MenuMem_Free(p->groupLinks);
+    MenuMem_Free(p->headLinks);
+    MenuMem_Free(p->tailLinks);
     func_ov007_020c8440(p->posPoint);
     func_ov007_020c8440(p->anchorPoint);
     func_ov007_020c8098(p->link);
     func_ov007_020c2bf8(p->path);
-    func_ov007_020c3d1c(p->pathPoints);
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p->pathPoints);
+    MenuMem_Free(p);
 }

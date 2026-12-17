@@ -1,10 +1,10 @@
 //cpp
-/* unit020b8f50 -- ov007 unit 0x020b8f50..0x020bbe60: 24 functions, .text only.
+/* dsmt_picker_scene -- ov007 unit 0x020b8f50..0x020bbe60: 24 functions, .text only.
  *
  * The title menu's drawing-board scene. ov007 is the title and file-select
  * menu program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI
- * or vtable, so no class name is claimed and the file keeps the unit<addr>
- * name.
+ * or vtable, so no class name is claimed; the file is named after
+ * its module.
  *
  * What the code does. PickerScene_Create builds the scene: the 0x4c-byte
  * scene record sPickerScene, the 0x14-byte sprite record
@@ -18,8 +18,8 @@
  * held buttons into squash, wobble and spin). PickerScene_UpdatePicker runs the
  * states[2] and states[3] animations (PickerScene_UpdateScaleAnim,
  * PickerScene_UpdateMoveAnim) and binds the picker's spring constants.
- * func_ov007_020b91b4 runs the states[1] display machine and draws the
- * picker; PickerScene_UpdateReplay replays a drawing; func_ov007_020b8fd4 places
+ * PickerScene_UpdateDisplay runs the states[1] display machine and draws the
+ * picker; PickerScene_UpdateReplay replays a drawing; PickerScene_DrawSprites places
  * and draws the scene's sprites and the point-budget bar. The five getters
  * at the bottom hand the menu states, the awaiting-tap flag and the idle
  * timeout to the rest of the menu.
@@ -31,9 +31,9 @@
  * file, the intact object ov007/AnimationPathSets that owns the portrait
  * stroke tables. The .rodata layout does not let one TU hold both: the
  * tables these functions read (0x020d7b54..0x020d7c28) lie between the
- * ones unit020b797c and func_ov007_020bd1c0 read, in text order, while
+ * ones dsmt_message_window and func_ov007_020bd1c0 read, in text order, while
  * the stroke counts at 0x020cdb34 lie inside the portrait coordinate
- * block that follows the .rodata unit020b2764's functions read. The
+ * block that follows the .rodata dsmt_figure_scene's functions read. The
  * previous function, MenuText_MessageIDToIndex, touches no data and is called
  * only by the module whose bss block ends at 0x02104b98.
  *
@@ -66,7 +66,7 @@
 /* sPickerSprites: the 0x14-byte sprite record. */
 typedef struct Ov007PickerSprites {
     /* 0x00, medium confidence: Q12; while it is <= 0x1000,
-     * func_ov007_020b8fd4 slides sprites[1] in along the intro's axis;
+     * PickerScene_DrawSprites slides sprites[1] in along the intro's axis;
      * PickerScene_UpdateIntro eases it up */
     s32 slideProgress;
     /* 0x04: func_ov007_020c44e4; [0] and [1] the board, [2] and [3] the
@@ -88,19 +88,19 @@ Ov007PickerSprites *sPickerSprites;
 extern s16 data_ov007_02104b98[];
 
 
-extern const u16 data_ov007_020d7b54[];
-extern const Ov007PickerParams data_ov007_020d7b60;
-extern const unsigned char data_ov007_020d7b80[];
+extern const u16 gPickerScaleAnimPeriods[];
+extern const Ov007PickerParams gPickerParams;
+extern const unsigned char gPickerSpringSets[];
 
 extern "C" void MTX_Rot22_(Matrix2x2 *mtx, fx32 sinVal, fx32 cosVal);
 extern "C" void func_ov007_020bbe60(int idx);
-extern void func_ov007_020bda38(int v);
-extern void func_ov007_020bda8c(int a, int b);
-extern void func_ov007_020bdbcc(int a0, int a1);
-extern void func_ov007_020bde2c(int idx);
-extern "C" int func_ov007_020bdeb0(int a);
+extern void MenuSound_UpdateTempoLoop(int v);
+extern void MenuSound_UpdateModulationLoop(int a, int b);
+extern void MenuSound_UpdateSpeedLoop(int a0, int a1);
+extern void MenuSound_KeepLoop(int idx);
+extern "C" int MenuSound_Play(int a);
 extern "C" void func_ov007_020bfe4c(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
-extern int func_ov007_020c1da0(int i);
+extern int InputLock_IsSet(int i);
 extern "C" int func_ov007_020c3ba8(int);
 extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
 extern "C" void func_ov007_020c4f50(void *c, int a1, int a2, int a3, int a4);
@@ -151,7 +151,7 @@ int PickerScene_UpdateReplay(int param) {
         *fp += r4;
     }
 
-    func_ov007_020bdbcc(4, 4);
+    MenuSound_UpdateSpeedLoop(4, 4);
 
     switch (param) {
     case 0: {
@@ -256,7 +256,7 @@ void PickerScene_HandleEditKeys(void) {
             if (pressed(pad, h, 0x200, 0x100)) {
                 PickerScene_SetDeform(1, 0, 0);
                 sPickerScene->springSet = 3;
-                func_ov007_020bdeb0(0x24);
+                MenuSound_Play(0x24);
             }
         }
     }
@@ -309,13 +309,13 @@ void PickerScene_HandleEditKeys(void) {
                 b -= ease;
             }
             func_ov007_020c55bc(s, a, b);
-            func_ov007_020bde2c(0x38);
+            MenuSound_KeepLoop(0x38);
         } else {
             h = pad->keys;
             if (pressed(pad, h, 0x40, 0x400) || pressed(pad, h, 0x80, 2)) {
                 PickerScene_SetDeform(0, 0, 0);
                 sPickerScene->springSet = 3;
-                func_ov007_020bdeb0(0x24);
+                MenuSound_Play(0x24);
             }
         }
     }
@@ -380,7 +380,7 @@ void PickerScene_HandleEditKeys(void) {
                     func_ov007_020c6174(sPickerScene->picker, dir2, 1);
                 }
             }
-            func_ov007_020bda38(amp);
+            MenuSound_UpdateTempoLoop(amp);
             sPickerScene->springSet = 2;
         } else {
             h = pad->keys;
@@ -433,7 +433,7 @@ void PickerScene_HandleDrawingKeys(void) {
             r3p->from = t;
             *r3p->out = r3p->from;
             r3p->to = ip;
-            func_ov007_020bdeb0(0x23);
+            MenuSound_Play(0x23);
         }
     } else if (((r2 & 2) && !(r4->prevKeys & 2)) || ((r2 & 0x80) && !(r4->prevKeys & 0x80))) {
         int r1;
@@ -463,7 +463,7 @@ void PickerScene_HandleDrawingKeys(void) {
             r3p->from = t;
             *r3p->out = r3p->from;
             r3p->to = ip;
-            func_ov007_020bdeb0(0x22);
+            MenuSound_Play(0x22);
         }
     }
 
@@ -477,10 +477,10 @@ void PickerScene_HandleDrawingKeys(void) {
         if (r3b != 0 || ((r1 & 0x200) && !(r2p->prevKeys & 0x200))) {
             if (sPickerSprites->sprites[1]->alpha == 0x1f000) {
                 sPickerScene->states[1]->requestedState = 3;
-                func_ov007_020bdeb0(0x29);
+                MenuSound_Play(0x29);
             } else {
                 sPickerScene->states[1]->requestedState = 4;
-                func_ov007_020bdeb0(0x2a);
+                MenuSound_Play(0x2a);
             }
         }
     }
@@ -491,7 +491,7 @@ void PickerScene_HandleDrawingKeys(void) {
             return;
     }
 
-    if (func_ov007_020c1da0(0) != 0)
+    if (InputLock_IsSet(0) != 0)
         return;
 
     {
@@ -514,7 +514,7 @@ void PickerScene_HandleDrawingKeys(void) {
             r5->totalPoints -= r5->groups[n - 1]->capacity;
             r5->groupCount--;
             sPickerScene->states[1]->requestedState = 6;
-            func_ov007_020bdeb0(0x20);
+            MenuSound_Play(0x20);
             return;
         }
         if (!((keys & 1) && !(r4->prevKeys & 1)) && !((keys & 0x10) && !(r4->prevKeys & 0x10)))
@@ -540,7 +540,7 @@ void PickerScene_HandleDrawingKeys(void) {
         r5->totalPoints += r5->groups[n]->capacity;
         r5->groupCount++;
         sPickerScene->states[1]->requestedState = 7;
-        func_ov007_020bdeb0(0x21);
+        MenuSound_Play(0x21);
     }
 }
 
@@ -560,7 +560,7 @@ void PickerScene_UpdateScaleAnim(void) {
 
     obj = sPickerScene->states[2];
     r5 = obj->stateTicks;
-    period = data_ov007_020d7b54[obj->currentState];
+    period = gPickerScaleAnimPeriods[obj->currentState];
     t = FX_ModS32(r5, period);
     phase = ProgressRatio(t, period);
 
@@ -601,7 +601,7 @@ void PickerScene_UpdateScaleAnim(void) {
         amt = (int)(((long long)v * (0x2000 - v)) >> 0xc) + 0x1000;
         func_ov007_020c55bc(r6, amt, amt);
         obj = sPickerScene->states[2];
-        if (r5 >= data_ov007_020d7b54[obj->currentState]) {
+        if (r5 >= gPickerScaleAnimPeriods[obj->currentState]) {
             obj->requestedState = 0;
         }
         if (phase <= 0x800) {
@@ -621,10 +621,10 @@ void PickerScene_UpdateScaleAnim(void) {
         if (d < 0) {
             return;
         }
-        if (d > data_ov007_020d7b54[sw] * 3) {
+        if (d > gPickerScaleAnimPeriods[sw] * 3) {
             return;
         }
-        p3 = data_ov007_020d7b54[3];
+        p3 = gPickerScaleAnimPeriods[3];
         m = FX_ModS32(d, p3);
         wobble = ProgressRatio(m, p3);
         {
@@ -739,7 +739,7 @@ void PickerScene_UpdatePicker(void) {
     PickerScene_UpdateScaleAnim();
     PickerScene_UpdateMoveAnim();
     sPickerScene->picker->springConstants =
-        (int *)(data_ov007_020d7b80 + sPickerScene->springSet * 0x18);
+        (int *)(gPickerSpringSets + sPickerScene->springSet * 0x18);
     func_ov007_020c5188(sPickerScene->picker, 0);
 }
 
@@ -792,7 +792,7 @@ int PickerScene_UpdateIntro(int t) {
         sPickerScene->springSet = 1;
         if (t == 0) {
             sPickerSprites->sprites[1]->alpha = 0x1f000;
-            func_ov007_020bdeb0(0x1b);
+            MenuSound_Play(0x1b);
         }
         *p2 = d / 2 - FX_MUL(ease, d);
         *p1 = *p2 - d * 2;
@@ -846,16 +846,16 @@ int PickerScene_UpdateIntro(int t) {
                 s16 c = data_ov007_02104b98[0];
                 if (c < 0) {
                     data_ov007_02104b98[0] = 0;
-                    func_ov007_020bdeb0(0x1e);
+                    MenuSound_Play(0x1e);
                 } else {
                     data_ov007_02104b98[0] = c + 1;
                     if (data_ov007_02104b98[0] >= 30) {
                         done = 1;
                     }
                 }
-                func_ov007_020bda8c(data_ov007_02104b98[0], 1);
+                MenuSound_UpdateModulationLoop(data_ov007_02104b98[0], 1);
             } else {
-                func_ov007_020bda8c(t, 0);
+                MenuSound_UpdateModulationLoop(t, 0);
             }
         }
         break;
@@ -902,7 +902,7 @@ int PickerScene_UpdateIntro(int t) {
             a -= v;
             b -= v;
             if (t == 81) {
-                func_ov007_020bdeb0(0x1f);
+                MenuSound_Play(0x1f);
             }
             sPickerScene->springSet = 5;
             sPickerSprites->sprites[1]->alpha = v * 0x1f;
@@ -935,7 +935,7 @@ int PickerScene_UpdateDrawing(void) {
     Ov007Touch *r4 = gMenuWork->touch;
 
     if (mgr->awaitingTap != 0 && r4->cur.touch != 0 && r4->prev.touch == 0 &&
-        r4->releasedFrames >= 1 && func_ov007_020c1da0(0) == 0) {
+        r4->releasedFrames >= 1 && InputLock_IsSet(0) == 0) {
         sPickerScene->awaitingTap = 0;
         func_ov007_020c6724(sPickerScene->picker, 0);
         sPickerScene->strokeCount = 0;
@@ -948,7 +948,7 @@ int PickerScene_UpdateDrawing(void) {
         else
             m->strokeTime += 0x1000;
     }
-    if (func_ov007_020c1da0(0) == 0) {
+    if (InputLock_IsSet(0) == 0) {
         Ov007PickerScene *r3 = sPickerScene;
         int st = r3->states[1]->currentState;
         if (st != 6 && st != 7 && r3->awaitingTap == 0) {
@@ -979,7 +979,7 @@ int PickerScene_UpdateDrawing(void) {
                 if (flag == 0) {
                     r5 = func_ov007_020c65bc(((Ov007PickerScene *)r3)->picker, x, y,
                                              ((Ov007PickerScene *)r3)->strokeTime >> 12);
-                    func_ov007_020bdbcc(r4->deltaX, r4->deltaY);
+                    MenuSound_UpdateSpeedLoop(r4->deltaX, r4->deltaY);
                 } else {
                     Ov007Touch *obj = gMenuWork->touch;
                     ((u32 *)obj)[11] = obj->flags | 1;
@@ -1062,7 +1062,7 @@ void PickerScene_UpdateEdit(void) {
 
     PickerScene_HandleEditKeys();
 
-    if (r4->cur.touch != 0 && r4->heldFrames >= 1 && func_ov007_020c1da0(0) == 0) {
+    if (r4->cur.touch != 0 && r4->heldFrames >= 1 && InputLock_IsSet(0) == 0) {
         Ov007Camera *camera;
         sPickerScene->springSet = 0;
         camera = gMenuWork->cameras[0];
@@ -1084,7 +1084,7 @@ void PickerScene_UpdateEdit(void) {
                     break;
                 }
             }
-            func_ov007_020bdeb0(s);
+            MenuSound_Play(s);
         }
     } else if (r4->releasedFrames == 0) {
         u32 t = r4->heldFrames;
@@ -1130,12 +1130,12 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     if (sPickerScene != 0)
         return;
 
-    sPickerScene = (Ov007PickerScene *)func_ov007_020c3df4(0, 0x4c);
-    sPickerSprites = (Ov007PickerSprites *)func_ov007_020c3df4(0, 0x14);
+    sPickerScene = (Ov007PickerScene *)MenuMem_Alloc(0, 0x4c);
+    sPickerSprites = (Ov007PickerSprites *)MenuMem_Alloc(0, 0x14);
 
     sPickerScene->picker =
-        func_ov007_020c690c(0xc8, 0x1f4, 0x1f4, gMenuWork->cameras[0], (void *)&data_ov007_020d7b60,
-                            (void *)data_ov007_020d7b80);
+        func_ov007_020c690c(0xc8, 0x1f4, 0x1f4, gMenuWork->cameras[0], (void *)&gPickerParams,
+                            (void *)gPickerSpringSets);
 
     sPickerScene->states[0] = (Ov007MenuState *)func_ov007_020c9388(0);
     sPickerScene->states[1] = (Ov007MenuState *)func_ov007_020c9388(-1);
@@ -1251,9 +1251,9 @@ extern "C" void PickerScene_Destroy(void) {
 
     func_ov007_020c44c4(sPickerSprites->sprites[2]);
     func_ov007_020c44c4(sPickerSprites->sprites[3]);
-    func_ov007_020c3d1c(sPickerScene);
+    MenuMem_Free(sPickerScene);
     sPickerScene = 0;
-    func_ov007_020c3d1c(sPickerSprites);
+    MenuMem_Free(sPickerSprites);
     sPickerSprites = 0;
 }
 
@@ -1298,7 +1298,8 @@ extern "C" void PickerScene_Update(void) {
     }
 }
 
-void func_ov007_020b91b4(void) {
+/* Runs the states[1] display machine and draws the picker. */
+void PickerScene_UpdateDisplay(void) {
     int r7;
     Ov007Picker *r6;
     int r5;
@@ -1427,7 +1428,8 @@ void func_ov007_020b91b4(void) {
     }
 }
 
-void func_ov007_020b8fd4(Ov007Camera *camera) {
+/* Places and draws the scene's sprites and the point-budget bar for `camera`. */
+void PickerScene_DrawSprites(Ov007Camera *camera) {
     int v;
     int mode;
     int d;
@@ -1541,12 +1543,12 @@ Ov007MenuState *PickerScene_GetMoveAnimState(void) {
     return sPickerScene->states[3];
 }
 
-extern const u16 data_ov007_020d7b54[6] = {
+extern const u16 gPickerScaleAnimPeriods[6] = {
     1, 160, 200, 60, 180, 1,
 };
-extern const Ov007PickerParams data_ov007_020d7b60 = {0x1000,     0x64, 0x4, 0x40,
+extern const Ov007PickerParams gPickerParams = {0x1000,     0x64, 0x4, 0x40,
                                                       0xffffffff, 0x0,  0x8, 0x333};
-extern const unsigned char data_ov007_020d7b80[168] = {
+extern const unsigned char gPickerSpringSets[168] = {
     0xe8, 0x3, 0x0, 0x0, 0x2c, 0x1, 0x0, 0x0, 0x8,  0x0, 0x0, 0x0, 0x4,  0x0, 0x0, 0x0,
     0xe8, 0x3, 0x0, 0x0, 0x32, 0x0, 0x0, 0x0, 0x64, 0x0, 0x0, 0x0, 0xa,  0x0, 0x0, 0x0,
     0x5,  0x0, 0x0, 0x0, 0x1,  0x0, 0x0, 0x0, 0x64, 0x0, 0x0, 0x0, 0xa,  0x0, 0x0, 0x0,

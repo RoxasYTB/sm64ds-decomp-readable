@@ -11,7 +11,7 @@
  * Ov007Camera.h. Only a pointer is held here, so the tag stays incomplete. */
 struct Ov007Camera;
 
-/* The 0x20-byte picker parameters, data_ov007_020d7b60
+/* The 0x20-byte picker parameters, gPickerParams
  * (PickerScene_Create passes it to func_ov007_020c690c). */
 typedef struct Ov007PickerParams {
     int pointMass; /* 0x00: Q12, each group's points (func_ov007_020c798c) */
@@ -50,7 +50,7 @@ typedef struct Ov007Picker {
     /* 0x18: three (stiffness, damping) pairs that func_ov007_020c5188 hands
      * to the spring steps: [0..1] func_ov007_020c7560 per point list, [2..3]
      * func_ov007_020c7b2c per groupLinks entry, [4..5] the same for
-     * headLinks/tailLinks. One six-int row of data_ov007_020d7b80
+     * headLinks/tailLinks. One six-int row of gPickerSpringSets
      * (PickerScene_UpdatePicker) */
     int *springConstants;
     Ov007PickerParams *params; /* 0x1c */

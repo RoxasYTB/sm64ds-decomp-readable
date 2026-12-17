@@ -1,21 +1,21 @@
 #include "Ov007Work.h"
 #include "Ov007Display.h"
 
-extern void func_ov007_020b283c(void);
-extern void func_ov007_020b76a0(void);
+extern void FigureScene_Destroy(void);
+extern void MenuEffect_RemoveAll(void);
 extern void func_ov007_020bcba8(int i);
 extern void func_ov007_020bca40(int i);
 extern void func_ov007_020bd1c0(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void func_ov007_020aec00(void);
-extern void func_ov007_020c1d78(int i);
+extern void InputLock_Clear(int i);
 
 void func_ov007_020af434(void) {
     Ov007BgLayer **layers;
     Ov007BgLayer *a;
     gMenuWork->callback(0x12);
-    func_ov007_020b283c();
-    func_ov007_020b76a0();
+    FigureScene_Destroy();
+    MenuEffect_RemoveAll();
     func_ov007_020bcba8(3);
     func_ov007_020bca40(3);
     func_ov007_020bd1c0(2);
@@ -32,5 +32,5 @@ void func_ov007_020af434(void) {
     a->scrollY = 0;
     a->fineScrollY = 0;
     a->fineScrollX = a->fineScrollY;
-    func_ov007_020c1d78(0);
+    InputLock_Clear(0);
 }

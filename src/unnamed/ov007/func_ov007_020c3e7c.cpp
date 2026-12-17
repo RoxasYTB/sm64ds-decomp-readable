@@ -12,8 +12,8 @@ void func_ov007_020c3e7c(Ov007SpriteGroup *grp) {
     for (i = 0; i < *grp->layout; i++) {
         func_ov007_020c40b4(grp->items[i]);
     }
-    func_ov007_020c3d1c(grp->items);
+    MenuMem_Free(grp->items);
     func_ov007_020c1180(grp->root);
     func_ov007_020c40b4(grp->extra);
-    func_ov007_020c3d1c(grp);
+    MenuMem_Free(grp);
 }

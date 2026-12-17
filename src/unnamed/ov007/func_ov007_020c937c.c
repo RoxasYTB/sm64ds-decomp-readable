@@ -5,5 +5,5 @@
 #pragma long_calls on
 
 void func_ov007_020c937c(void *state) {
-    func_ov007_020c3d1c(state);
+    MenuMem_Free(state);
 }

@@ -942,12 +942,12 @@ int dMap_c::InitResources() {
     mArrowMatrixB = 0;
     mArrowMatrixC = 0;
     mArrowMatrixD = 0x1000;
-    unk_1ec = 0;
+    mUnk1ec = 0;
     mArrowScale = 0x1000;
-    unk_090 = 0;
-    unk_094 = 0;
-    unk_098 = 0;
-    unk_09c = 0;
+    mUnk90 = 0;
+    mUnk94 = 0;
+    mUnk98 = 0;
+    mUnk9c = 0;
 
     mScale = func_0202a958();
     mScale = ((mMapWidth) << 12) / (mScale) / 10;

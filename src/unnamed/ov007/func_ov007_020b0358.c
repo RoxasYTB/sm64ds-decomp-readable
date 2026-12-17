@@ -1,11 +1,11 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 
-extern void func_ov007_020c1d8c(int i);
+extern void InputLock_Set(int i);
 extern void func_ov007_020bca40(int i);
 extern void func_ov007_020bcba8(int i);
-extern void func_ov007_020b283c(void);
-extern void func_ov007_020b76a0(void);
+extern void FigureScene_Destroy(void);
+extern void MenuEffect_RemoveAll(void);
 extern void func_ov007_020bd1c0(int i);
 extern Ov007MenuState *PickerScene_GetDisplayState(void);
 
@@ -24,7 +24,7 @@ void func_ov007_020b0358(void)
     case 0:
         if (r5 == 0) {
             b->pendingCapture = 1;
-            func_ov007_020c1d8c(0);
+            InputLock_Set(0);
             return;
         }
         if (r5 != 1)
@@ -48,8 +48,8 @@ void func_ov007_020b0358(void)
         int hit = 0;
         int st2;
         if (r5 == 0) {
-            func_ov007_020b283c();
-            func_ov007_020b76a0();
+            FigureScene_Destroy();
+            MenuEffect_RemoveAll();
             func_ov007_020bd1c0(1);
         }
         if (r5 == 40) {

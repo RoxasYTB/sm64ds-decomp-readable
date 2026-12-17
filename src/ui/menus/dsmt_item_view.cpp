@@ -1,9 +1,9 @@
 //cpp
-/* unit020b413c -- ov007 unit 0x020b413c..0x020b58e4: 13 functions, .text only.
+/* dsmt_item_view -- ov007 unit 0x020b413c..0x020b58e4: 13 functions, .text only.
  *
  * The title menu's items. ov007 is the title and file-select menu program
  * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so no
- * class name is claimed and the file keeps the unit<addr> name.
+ * class name is claimed and the file is named after its module.
  *
  * What the code does. Each menu item is an Ov007ItemView: the 0x2c-byte item
  * record func_ov007_020aea6c allocates and the sprite that places it.
@@ -16,29 +16,29 @@
  * ItemView_TryChoose selects an item once it is selectable, and
  * ItemView_HandleTouch does the same for a stylus press or hold.
  * ItemView_ResetSprite resets a view's sprite to its home point and
- * func_ov007_020b4464 re-places a sprite that moved.
+ * ItemView_Draw re-places a sprite that moved.
  * NumberSprite_Create builds the three number sprites (Ov007Work's
- * numberSprites) and func_ov007_020b413c draws a number with them on top
- * of a view's sprite. func_ov007_020b43dc and func_ov007_020b4438 set and
- * read the item-0x16/0x17 choice word, data_ov007_02103428.
+ * numberSprites) and ItemView_DrawNumber draws a number with them on top
+ * of a view's sprite. Choice_Open and Choice_GetResult set and
+ * read the item-0x16/0x17 choice word, gChoiceState.
  *
  * Edges. The .rodata tables the functions read interleave:
- * NumberSprite_Create reads data_ov007_020d75e0, 020d75e4, 020d75f0,
+ * NumberSprite_Create reads gNumberSpriteTexS, 020d75e4, 020d75f0,
  * 020d75f1, 020d761c and 020d761e, ItemView_Create reads 020d75e8,
- * 020d75f8, 020d7600 and 020d7608, and func_ov007_020b413c reads 020d7610.
+ * 020d75f8, 020d7600 and 020d7608, and ItemView_DrawNumber reads 020d7610.
  * A TU's .rodata is contiguous, so those three functions are one TU. The
- * bss word data_ov007_02103428 is referenced by func_ov007_020b43dc,
- * func_ov007_020b4438 and ItemView_UpdateChosen and nothing else, so they are
+ * bss word gChoiceState is referenced by Choice_Open,
+ * Choice_GetResult and ItemView_UpdateChosen and nothing else, so they are
  * one TU too. The two runs overlap and .text is contiguous per TU, so
  * 0x020b413c..0x020b58e4 is one unit. The previous function,
- * func_ov007_020b4100, ends unit020b3edc (bss 0x02103368..0x02103428). The
+ * FileCache_Init, ends dsmt_file_cache (bss 0x02103368..0x02103428). The
  * unit may run on past ItemView_UpdateChosen (ItemView_Update calls
  * func_ov007_020b58e4 and func_ov007_020b5bf0), but calls are not evidence,
  * so those stay one-function sources until a private data reference ties
  * them in.
  *
  * Code generation. The whole unit is compiled with opt_loop_invariants
- * off: func_ov007_020b413c's digit loop keeps &digit->screenX inside the
+ * off: ItemView_DrawNumber's digit loop keeps &digit->screenX inside the
  * loop only under it (four bytes short without), and the other twelve
  * functions compile the same either way. Each place where a shape is
  * load-bearing says so.
@@ -64,13 +64,13 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 
-/* The 0xc-byte item rows at data_ov007_020d77d8, one per item id.
- * symbols.txt also names the columns (data_ov007_020d77dc flags,
- * data_ov007_020d77e0 sprite mode, data_ov007_020d77e1 depth index).
+/* The 0xc-byte item rows at gItemRows, one per item id.
+ * symbols.txt also names the columns (gItemRowsFlags flags,
+ * gItemRowsSpriteMode sprite mode, gItemRowsDepthIndex depth index).
  * The flags: bit 0 never selectable, bit 1 selectable before the fade-in
  * ends. */
 typedef struct Ov007ItemRow {
-    s32 hitBoxIndex; /* into data_ov007_020d78f8; doubled, into the size pairs */
+    s32 hitBoxIndex; /* into gItemHitBoxes; doubled, into the size pairs */
     u32 flags;
     u8 spriteMode;
     u8 depthIndex;
@@ -79,34 +79,34 @@ typedef struct Ov007ItemRow {
 
 /* Which of items 0x16 / 0x17 was picked: 1 while the choice is open,
  * 2 for 0x16, 3 for 0x17. */
-int data_ov007_02103428;
+int gChoiceState;
 
-extern const Ov007ItemRow data_ov007_020d77d8[];
-extern const Ov007ItemLayout data_ov007_020d76e8[];
-extern const Ov007ItemLayout data_ov007_020d7680[];
-extern const Ov007HitBox data_ov007_020d78f8[];
-extern const Ov007HitBox data_ov007_020d76c0[];
-extern const Ov007HitBox data_ov007_020d7658;
-extern const Ov007HitBox data_ov007_020d766c;
+extern const Ov007ItemRow gItemRows[];
+extern const Ov007ItemLayout gItemLayouts[];
+extern const Ov007ItemLayout gItemLayoutsEs[];
+extern const Ov007HitBox gItemHitBoxes[];
+extern const Ov007HitBox gItemHitBoxesEs[];
+extern const Ov007HitBox gItem8HitBoxDe;
+extern const Ov007HitBox gItem8HitBoxIt;
 /* { width, height } per hit box; symbols.txt also names the height
- * column data_ov007_020d76a1. */
-extern const u8 data_ov007_020d76a0[][2];
-extern const s32 data_ov007_020d7648[];
-extern const u16 data_ov007_020d75e8[];
-extern const u16 data_ov007_020d75f8[];
-extern const u16 data_ov007_020d7608[];
-extern const u16 data_ov007_020d7600[];
-extern const u16 data_ov007_020d7628[];
-extern const u16 data_ov007_020d7638[];
+ * column gItemSpriteSizesHeight. */
+extern const u8 gItemSpriteSizes[][2];
+extern const s32 gItemDepths[];
+extern const u16 gItemTexSFiles[];
+extern const u16 gItemTexTFiles[];
+extern const u16 gItemTexSModes[];
+extern const u16 gItemTexTModes[];
+extern const u16 gItemTexSPanel[];
+extern const u16 gItemTexTPanel[];
 /* the number sprites' screen { x, y } and { width, height }, one row per
- * sprite. symbols.txt also names the second columns data_ov007_020d761e
- * and data_ov007_020d75f1. */
-extern const s16 data_ov007_020d761c[][2];
-extern const u8 data_ov007_020d75f0[][2];
-extern const u8 data_ov007_020d75e0[];
-extern const u8 data_ov007_020d75e4[];
+ * sprite. symbols.txt also names the second columns gNumberSpritePositionsY
+ * and gNumberSpriteSizesHeight. */
+extern const s16 gNumberSpritePositions[][2];
+extern const u8 gNumberSpriteSizes[][2];
+extern const u8 gNumberSpriteTexS[];
+extern const u8 gNumberSpriteTexT[];
 /* each digit's width in pixels */
-extern const unsigned char data_ov007_020d7610[];
+extern const unsigned char gDigitWidths[];
 
 extern "C" void func_ov007_020ae834(Ov007Item *item);
 extern "C" Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
@@ -119,14 +119,14 @@ extern "C" int func_ov007_020b6208(int id);
 extern "C" void func_ov007_020b63e4(Ov007ItemView *view);
 extern "C" void func_ov007_020b647c(int r0, int r1, short r2);
 extern "C" void func_ov007_020b64a8(int dir);
-extern "C" int func_ov007_020b79e4(void);
+extern "C" int MessageWindow_IsOpen(void);
 extern "C" void MessageWindow_Close(void);
-extern "C" void func_ov007_020b7d94(int kind);
+extern "C" void MessageWindow_Open(int kind);
 extern "C" Ov007MenuState *PickerScene_GetDisplayState(void);
 extern int PickerScene_IsAwaitingTap(void);
-extern "C" void func_ov007_020c1d78(int i);
-extern "C" void func_ov007_020c1d8c(int i);
-extern int func_ov007_020c1da0(int i);
+extern "C" void InputLock_Clear(int i);
+extern "C" void InputLock_Set(int i);
+extern int InputLock_IsSet(int i);
 extern int func_ov007_020c3598(int value, int count, char *digits, int base);
 extern "C" void func_ov007_020c9080(void *tween);
 extern "C" struct Ov007Tween *func_ov007_020c908c(s32 *out);
@@ -163,7 +163,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
     scale = 0x1000;
 
     if (t == 0) {
-        func_ov007_020c1d8c(0);
+        InputLock_Set(0);
         if (kind == 0) {
             func_ov007_020b647c(view->item->id, 0, 6);
             func_ov007_020b647c(view->item->id, 1, 6);
@@ -204,7 +204,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 break;
             }
             if (flag != 0) {
-                gMenuWork->settings->bootArgs->func_ov007_020b7eec();
+                gMenuWork->settings->bootArgs->DrawSoundAndBacklightText();
             }
         }
     }
@@ -353,10 +353,10 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         case 22:
         case 23:
             if (s == 0x16) {
-                data_ov007_02103428 = 2;
+                gChoiceState = 2;
                 gMenuWork->itemViews[0x17]->item->state->requestedState = 4;
             } else if (s == 0x17) {
-                data_ov007_02103428 = 3;
+                gChoiceState = 3;
                 gMenuWork->itemViews[0x16]->item->state->requestedState = 4;
             }
             MessageWindow_Close();
@@ -385,7 +385,7 @@ void ItemView_UpdateIdle(Ov007ItemView *view) {
         return;
     if (pad->prevKeys & 2)
         return;
-    if (func_ov007_020c1da0(0))
+    if (InputLock_IsSet(0))
         return;
     ItemView_TryChoose(view);
 }
@@ -396,11 +396,11 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     s32 hitBoxIndex;
     u8 t;
 
-    view = (Ov007ItemView *)func_ov007_020c3df4(0, 0x1c);
-    hitBoxIndex = data_ov007_020d77d8[id].hitBoxIndex;
-    view->item = func_ov007_020aea6c(id, (Ov007ItemLayout *)&data_ov007_020d76e8[id],
-                                     (Ov007HitBox *)&data_ov007_020d78f8[hitBoxIndex]);
-    view->sprite = func_ov007_020c44e4(data_ov007_020d77d8[view->item->id].spriteMode);
+    view = (Ov007ItemView *)MenuMem_Alloc(0, 0x1c);
+    hitBoxIndex = gItemRows[id].hitBoxIndex;
+    view->item = func_ov007_020aea6c(id, (Ov007ItemLayout *)&gItemLayouts[id],
+                                     (Ov007HitBox *)&gItemHitBoxes[hitBoxIndex]);
+    view->sprite = func_ov007_020c44e4(gItemRows[view->item->id].spriteMode);
     sprite = view->sprite;
     if (id == 0x15) {
         sprite->polygonId = 0x1c;
@@ -410,9 +410,9 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     sprite->texRepeat = 3;
     sprite->texFlip = 0;
     sprite->texColor0 = 1;
-    sprite->width = data_ov007_020d76a0[data_ov007_020d77d8[view->item->id].hitBoxIndex][0];
-    sprite->height = data_ov007_020d76a0[data_ov007_020d77d8[view->item->id].hitBoxIndex][1];
-    sprite->depth = data_ov007_020d7648[data_ov007_020d77d8[view->item->id].depthIndex];
+    sprite->width = gItemSpriteSizes[gItemRows[view->item->id].hitBoxIndex][0];
+    sprite->height = gItemSpriteSizes[gItemRows[view->item->id].hitBoxIndex][1];
+    sprite->depth = gItemDepths[gItemRows[view->item->id].depthIndex];
     view->pad_08 = 0;
     view->slideTween = func_ov007_020c908c(&view->slideT);
     view->slideT = 0;
@@ -423,11 +423,11 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
 
     if (id >= 0 && id <= 2) {
         sprite->frames[0] = gMenuWork->textures[6];
-        sprite->texS = data_ov007_020d75e8[id];
-        sprite->texT = data_ov007_020d75f8[id];
+        sprite->texS = gItemTexSFiles[id];
+        sprite->texT = gItemTexTFiles[id];
         if (gMenuWork->settings->language == 5) {
-            view->item->hitBox = (Ov007HitBox *)&data_ov007_020d76c0[hitBoxIndex - 1];
-            view->item->layout = (Ov007ItemLayout *)&data_ov007_020d7680[id];
+            view->item->hitBox = (Ov007HitBox *)&gItemHitBoxesEs[hitBoxIndex - 1];
+            view->item->layout = (Ov007ItemLayout *)&gItemLayoutsEs[id];
             if (id != 0) {
                 sprite->width = 72;
             } else {
@@ -436,8 +436,8 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
         }
     } else if (id >= 3 && id <= 6) {
         sprite->frames[0] = gMenuWork->textures[1];
-        sprite->texS = data_ov007_020d7608[id - 3];
-        sprite->texT = data_ov007_020d7600[id - 3];
+        sprite->texS = gItemTexSModes[id - 3];
+        sprite->texT = gItemTexTModes[id - 3];
     } else if (id >= 7 && id <= 0xd) {
         if (id == 7) {
             sprite->frames[0] = gMenuWork->textures[6];
@@ -458,14 +458,14 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
                 sprite->texS = 0;
                 sprite->texT = 0;
                 sprite->width = 80;
-                view->item->hitBox = (Ov007HitBox *)&data_ov007_020d7658;
+                view->item->hitBox = (Ov007HitBox *)&gItem8HitBoxDe;
                 break;
             case 4:
                 sprite->frames[0] = gMenuWork->textures[7];
                 sprite->texS = 0x50;
                 sprite->texT = 0;
                 sprite->width = 96;
-                view->item->hitBox = (Ov007HitBox *)&data_ov007_020d766c;
+                view->item->hitBox = (Ov007HitBox *)&gItem8HitBoxIt;
                 break;
             }
             break;
@@ -485,8 +485,8 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
         }
     } else if (id >= 0xe && id <= 0x15) {
         sprite->frames[0] = gMenuWork->textures[2];
-        sprite->texS = data_ov007_020d7628[id - 0xe];
-        sprite->texT = data_ov007_020d7638[id - 0xe];
+        sprite->texS = gItemTexSPanel[id - 0xe];
+        sprite->texT = gItemTexTPanel[id - 0xe];
     } else if (id >= 0x16 && id <= 0x17) {
         sprite->frames[0] = gMenuWork->textures[2];
         sprite->texS = (id - 0x16) * 0x48;
@@ -501,7 +501,7 @@ extern "C" void ItemView_Destroy(Ov007ItemView *view) {
     func_ov007_020c9080(view->slideTween);
     func_ov007_020aea4c(view->item);
     func_ov007_020c44c4(view->sprite);
-    func_ov007_020c3d1c(view);
+    MenuMem_Free(view);
 }
 
 /* Resets the view's sprite to unit scale, full alpha and white, sizes it
@@ -529,18 +529,18 @@ static inline int elem_selectable(Ov007ItemView *elem) {
     int gate2 = 0;
     int gate1 = 0;
     if (obj->state->currentState == 0) {
-        if (obj->fade >= 0x1000 || (data_ov007_020d77d8[elem->item->id].flags & 2))
+        if (obj->fade >= 0x1000 || (gItemRows[elem->item->id].flags & 2))
             gate1 = 1;
     }
     if (gate1) {
-        if (!(data_ov007_020d77d8[elem->item->id].flags & 1))
+        if (!(gItemRows[elem->item->id].flags & 1))
             gate2 = 1;
     }
     if (gate2) {
         int ok = 1;
-        if (func_ov007_020b79e4()) {
+        if (MessageWindow_IsOpen()) {
             int sub = 0;
-            if (func_ov007_020b79e4()) {
+            if (MessageWindow_IsOpen()) {
                 u16 id2 = elem->item->id;
                 /* NOT a plain `if (id2 == 0x16 || id2 == 0x17) sub = 1;`. That
                  * compiles four bytes short. */
@@ -579,7 +579,7 @@ static inline int IsFreshTap(Ov007Touch *tp) {
  * func_ov007_020aed98 calls this once per element per frame, for all 24
  * elements: ItemView_HandleTouch(work->itemViews[i], work->touch). self is
  * the element (an Ov007ItemView), touch is the Ov007Touch record that
- * func_ov007_020c1db0 maintains. A hit acts by calling
+ * Touch_Update maintains. A hit acts by calling
  * func_ov007_020b63e4, which parks the chosen item's id in chosenItemId.
  *
  * Two paths; the hold path runs only on frames the press gate stays shut:
@@ -619,7 +619,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
     Ov007Touch *tp = (Ov007Touch *)touch;
     int held = 0;
 
-    if (elem_selectable(elem) && func_ov007_020c1da0(0) == 0 && IsFreshTap(tp)) {
+    if (elem_selectable(elem) && InputLock_IsSet(0) == 0 && IsFreshTap(tp)) {
         int touching = tp->cur.touch;
         int pos_y = elem->sprite->screenY >> 12;
         int pos_x = elem->sprite->screenX >> 12;
@@ -658,7 +658,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
          * keep the item in a register for elem_selectable and drops 12 bytes. */
         u16 t0 = ((Ov007ItemView *)self)->item->id;
         if (t0 == 3 || t0 == 6) {
-            if (elem_selectable(elem) && func_ov007_020c1da0(0) == 0 && tp->cur.touch != 0 &&
+            if (elem_selectable(elem) && InputLock_IsSet(0) == 0 && tp->cur.touch != 0 &&
                 PickerScene_GetDisplayState()->currentState == 5 &&
                 PickerScene_IsAwaitingTap() == 0) {
                 int pos_y = elem->sprite->screenY >> 12;
@@ -691,7 +691,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
         if (st->requestedState == -1)
             return;
     }
-    func_ov007_020c1d78(0);
+    InputLock_Clear(0);
 }
 
 /* Selects the view's item (func_ov007_020b63e4) if it is selectable: the
@@ -703,18 +703,18 @@ void ItemView_TryChoose(Ov007ItemView *view) {
     int b6 = 0;
 
     if (p->state->currentState == 0) {
-        if (p->fade >= 0x1000 || (data_ov007_020d77d8[view->item->id].flags & 2))
+        if (p->fade >= 0x1000 || (gItemRows[view->item->id].flags & 2))
             b6 = 1;
     }
     if (b6) {
-        if (!(data_ov007_020d77d8[view->item->id].flags & 1))
+        if (!(gItemRows[view->item->id].flags & 1))
             t0 = 1;
     }
     if (t0) {
         int ok = 1;
-        if (func_ov007_020b79e4()) {
+        if (MessageWindow_IsOpen()) {
             int special = 0;
-            if (func_ov007_020b79e4()) {
+            if (MessageWindow_IsOpen()) {
                 unsigned short id2 = view->item->id;
                 int x = ok;
                 if (id2 != 0x16 && id2 != 0x17)
@@ -774,7 +774,7 @@ void ItemView_Update(Ov007ItemView *view) {
  * since the last frame the sprite is re-placed for `camera`
  * (func_ov007_020c4388); while the item is visible the sprite is drawn
  * (func_ov007_020c421c). */
-void func_ov007_020b4464(Ov007ItemView *view, Ov007Camera *camera) {
+void ItemView_Draw(Ov007ItemView *view, Ov007Camera *camera) {
     int changed;
     if (view->item->visible == 0) {
         return;
@@ -791,22 +791,22 @@ void func_ov007_020b4464(Ov007ItemView *view, Ov007Camera *camera) {
     func_ov007_020c421c(view->sprite);
 }
 
-/* The choice word data_ov007_02103428, or 0 while func_ov007_020b79e4
+/* The choice word gChoiceState, or 0 while MessageWindow_IsOpen
  * returns nonzero. */
-extern "C" int func_ov007_020b4438(void) {
-    if (func_ov007_020b79e4())
+extern "C" int Choice_GetResult(void) {
+    if (MessageWindow_IsOpen())
         return 0;
-    return data_ov007_02103428;
+    return gChoiceState;
 }
 
 /* Opens the 0x16 / 0x17 choice: sets the choice word to 1, requests state 3
  * on both items' views, then opens the message window for `kind` (9 or 0xc
- * at the callers) with func_ov007_020b7d94. */
-extern "C" void func_ov007_020b43dc(int kind) {
-    data_ov007_02103428 = 1;
+ * at the callers) with MessageWindow_Open. */
+extern "C" void Choice_Open(int kind) {
+    gChoiceState = 1;
     gMenuWork->itemViews[0x16]->item->state->requestedState = 3;
     gMenuWork->itemViews[0x17]->item->state->requestedState = 3;
-    func_ov007_020b7d94(kind);
+    MessageWindow_Open(kind);
 }
 
 /* Builds number sprite `index` (Ov007Work's numberSprites): a frame of
@@ -817,27 +817,27 @@ Ov007Sprite *NumberSprite_Create(int index) {
     Ov007Sprite *obj;
     gMenuWork->numberSprites[index] = func_ov007_020c44e4(1);
     obj = gMenuWork->numberSprites[index];
-    obj->screenX = data_ov007_020d761c[index][0] << 12;
-    obj->screenY = data_ov007_020d761c[index][1] << 12;
+    obj->screenX = gNumberSpritePositions[index][0] << 12;
+    obj->screenY = gNumberSpritePositions[index][1] << 12;
     obj->depth = 0x14;
-    obj->width = data_ov007_020d75f0[index][0];
-    obj->height = data_ov007_020d75f0[index][1];
+    obj->width = gNumberSpriteSizes[index][0];
+    obj->height = gNumberSpriteSizes[index][1];
     obj->frames[0] = gMenuWork->textures[2];
     obj->texRepeat = 3;
     obj->texFlip = 0;
     obj->texColor0 = 1;
-    obj->texS = data_ov007_020d75e0[index];
-    obj->texT = data_ov007_020d75e4[index];
+    obj->texS = gNumberSpriteTexS[index];
+    obj->texT = gNumberSpriteTexT[index];
     func_ov007_020c41dc(parent, obj, gMenuWork->cameras[1]);
     return obj;
 }
 
 /* Draws `number` (three digits, func_ov007_020c3598) on top of the view's
  * sprite: numberSprites[2] is stepped across the digits, each placed by its
- * width from data_ov007_020d7610 and given the digit's texel cell, and
+ * width from gDigitWidths and given the digit's texel cell, and
  * numberSprites[0] is drawn at the start of the run; a negative number draws
  * numberSprites[1] instead. Bracketed by a matrix push and pop. */
-void func_ov007_020b413c(Ov007ItemView *view, int number) {
+void ItemView_DrawNumber(Ov007ItemView *view, int number) {
     Ov007Sprite *lead;
     Ov007Sprite *digit;
     s16 baseS;
@@ -861,11 +861,11 @@ void func_ov007_020b413c(Ov007ItemView *view, int number) {
         func_ov007_020c3598(number, 3, digits, 0xa);
         for (i = 0; i < 3; i++) {
             if (digits[i] >= 0)
-                width += data_ov007_020d7610[digits[i]];
+                width += gDigitWidths[digits[i]];
         }
-        /* through a local: indexing data_ov007_020d7610 directly in the
+        /* through a local: indexing gDigitWidths directly in the
          * second loop re-lays it */
-        widths = (unsigned char *)data_ov007_020d7610;
+        widths = (unsigned char *)gDigitWidths;
         x = x + ((-width / 2) << 12);
         digit->screenX = x + 0xa000;
         d = &digits[2];
@@ -889,77 +889,77 @@ void func_ov007_020b413c(Ov007ItemView *view, int number) {
     G3_PopMtx(1);
 }
 
-extern const u8 data_ov007_020d75e0[4] = {
+extern const u8 gNumberSpriteTexS[4] = {
     0x0,
     0x0,
     0x10,
     0x0,
 };
-extern const u8 data_ov007_020d75e4[4] = {
+extern const u8 gNumberSpriteTexT[4] = {
     0xe8,
     0xd0,
     0xb8,
     0x0,
 };
-extern const u16 data_ov007_020d75e8[4] = {
+extern const u16 gItemTexSFiles[4] = {
     0x0,
     0x0,
     0x0,
     0x0,
 };
-extern const u8 data_ov007_020d75f0[4][2] = {
+extern const u8 gNumberSpriteSizes[4][2] = {
     24, 24, 72, 24, 16, 24, 0, 0,
 };
-extern const u16 data_ov007_020d75f8[4] = {
+extern const u16 gItemTexTFiles[4] = {
     0x28,
     0x0,
     0x50,
     0x0,
 };
-extern const u16 data_ov007_020d7600[4] = {
+extern const u16 gItemTexTModes[4] = {
     0x28,
     0x28,
     0x70,
     0x0,
 };
-extern const u16 data_ov007_020d7608[4] = {
+extern const u16 gItemTexSModes[4] = {
     0x28,
     0x0,
     0x0,
     0x0,
 };
-extern const unsigned char data_ov007_020d7610[12] = {
+extern const unsigned char gDigitWidths[12] = {
     15, 10, 15, 15, 15, 15, 15, 15, 15, 15, 0, 0,
 };
-extern const s16 data_ov007_020d761c[3][2] = {
+extern const s16 gNumberSpritePositions[3][2] = {
     0x0, 0x8, 0x0, 0x8, 0x0, 0x8,
 };
-extern const u16 data_ov007_020d7628[8] = {
+extern const u16 gItemTexSPanel[8] = {
     0x0, 0x48, 0x90, 0x0, 0x48, 0x90, 0x80, 0x0,
 };
-extern const u16 data_ov007_020d7638[8] = {
+extern const u16 gItemTexTPanel[8] = {
     0x0, 0x0, 0x0, 0x30, 0x30, 0x30, 0x58, 0x58,
 };
-extern const s32 data_ov007_020d7648[4] = {
+extern const s32 gItemDepths[4] = {
     -0x11fe,
     -0x20ff,
     -0x21fe,
     -0x22fd,
 };
-extern const Ov007HitBox data_ov007_020d7658 = {{0, 0, 0, 0}, -0x28, -0x10, 0x28, 0x10};
-extern const Ov007HitBox data_ov007_020d766c = {{0, 0, 0, 0}, -0x30, -0x10, 0x30, 0x10};
-extern const Ov007ItemLayout data_ov007_020d7680[3] = {
+extern const Ov007HitBox gItem8HitBoxDe = {{0, 0, 0, 0}, -0x28, -0x10, 0x28, 0x10};
+extern const Ov007HitBox gItem8HitBoxIt = {{0, 0, 0, 0}, -0x30, -0x10, 0x30, 0x10};
+extern const Ov007ItemLayout gItemLayoutsEs[3] = {
     0x0, 0x80, 0xa8, 0x0, 0x30, 0x0, 0x26, 0xa8, -0x50, 0x0, 0x0, 0xdb, 0xa8, 0x50, 0x0,
 };
-extern const u8 data_ov007_020d76a0[16][2] = {
+extern const u8 gItemSpriteSizes[16][2] = {
     0,  0,  128, 40, 64,  40, 40, 40, 80, 16, 40,  40, 32, 32, 64, 32,
     16, 16, 56,  32, 120, 32, 72, 48, 72, 40, 128, 40, 72, 40, 0,  0,
 };
-extern const Ov007HitBox data_ov007_020d76c0[2] = {
+extern const Ov007HitBox gItemHitBoxesEs[2] = {
     {{0, 0, 0, 0}, -0x34, -0x14, 0x34, 0x14},
     {{0, 0, 0, 0}, -0x24, -0x14, 0x24, 0x14},
 };
-extern const Ov007ItemLayout data_ov007_020d76e8[24] = {
+extern const Ov007ItemLayout gItemLayouts[24] = {
     0x0, 0x80, 0xa8, 0x0, 0x30,   0x0, 0x22, 0xa8, -0x48, 0x0,    0x0, 0xde, 0xa8, 0x48, 0x0,
     0x2, 0xe8, 0xa8, 0x0, 0x30,   0x2, 0xe8, 0xa8, 0x0,   0x30,   0x2, 0x80, 0xb4, 0x0,  0x30,
     0x2, 0x18, 0xa8, 0x0, 0x30,   0x6, 0xec, 0x14, 0x0,   -0x28,  0x7, 0x80, 0xa4, 0x0,  -0x100,
@@ -969,7 +969,7 @@ extern const Ov007ItemLayout data_ov007_020d76e8[24] = {
     0x4, 0x80, 0x72, 0x0, 0x12,   0x4, 0xce, 0x72, 0x0,   0x12,   0x3, 0xd8, 0x9e, 0x0,  0x0,
     0x3, 0x5c, 0x9e, 0x0, -0x12,  0x8, 0x5a, 0x80, 0x0,   0x20,   0x8, 0xa6, 0x80, 0x0,  0x20,
 };
-extern const Ov007ItemRow data_ov007_020d77d8[24] = {
+extern const Ov007ItemRow gItemRows[24] = {
     {0x1, 0x0, 0x1, 0x1, {0, 0}}, {0x2, 0x0, 0x1, 0x1, {0, 0}}, {0x2, 0x0, 0x1, 0x1, {0, 0}},
     {0x3, 0x0, 0x1, 0x1, {0, 0}}, {0x3, 0x0, 0x1, 0x1, {0, 0}}, {0x4, 0x1, 0x1, 0x1, {0, 0}},
     {0x3, 0x0, 0x1, 0x1, {0, 0}}, {0x6, 0x0, 0x1, 0x1, {0, 0}}, {0x7, 0x0, 0x1, 0x1, {0, 0}},
@@ -979,7 +979,7 @@ extern const Ov007ItemRow data_ov007_020d77d8[24] = {
     {0xc, 0x0, 0x1, 0x0, {0, 0}}, {0xc, 0x0, 0x1, 0x0, {0, 0}}, {0xc, 0x0, 0x1, 0x1, {0, 0}},
     {0xd, 0x0, 0x1, 0x1, {0, 0}}, {0xe, 0x0, 0x1, 0x0, {0, 0}}, {0xe, 0x0, 0x1, 0x0, {0, 0}},
 };
-extern const Ov007HitBox data_ov007_020d78f8[15] = {
+extern const Ov007HitBox gItemHitBoxes[15] = {
     {{0, 0, 0, 0}, 0x0, 0x0, 0x0, 0x0},       {{0, 0, 0, 0}, -0x38, -0x14, 0x38, 0x14},
     {{0, 0, 0, 0}, -0x20, -0x14, 0x20, 0x14}, {{0, 0, 0, 0}, -0x14, -0x14, 0x14, 0x14},
     {{0, 0, 0, 0}, -0x28, -0x8, 0x28, 0x8},   {{0, 0, 0, 0}, -0x14, -0x14, 0x14, 0x14},

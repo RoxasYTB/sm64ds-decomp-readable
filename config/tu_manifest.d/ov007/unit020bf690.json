@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020bf690",
   "module": "ov007",
-  "source": "src/ui/menus/unit020bf690.cpp",
-  "promoted_source": "src/ui/menus/unit020bf690.cpp",
+  "source": "src/ui/menus/dsmt_screen_fade.cpp",
+  "promoted_source": "src/ui/menus/dsmt_screen_fade.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -54,7 +54,7 @@
       "ordinal": 3
     },
     {
-      "symbol": "_ZN11Ov007Camera19func_ov007_020bfbdcEv",
+      "symbol": "_ZN11Ov007Camera20PlaceScreenFadeModelEv",
       "address": "0x020bfbdc",
       "size": "0x00000078",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bfbdc.cpp",

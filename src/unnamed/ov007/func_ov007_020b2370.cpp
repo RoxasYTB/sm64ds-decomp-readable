@@ -15,8 +15,8 @@ void func_ov007_020b2370(void) {
     Ov007Model *model = g->model;
     Ov007Figure **figures = &g->figure; /* figure, altFigure */
     func_ov007_020bc02c(model, &g->cameras[0]->viewMatrix);
-    figures[0]->func_ov007_020be9ac(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
-    figures[1]->func_ov007_020be9ac(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
+    figures[0]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
+    figures[1]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     {
         int t = gMenuWork->modelGrowth;
         long long v = ((long long)(0x1000 - t) << 8) + ((long long)t << 12);

@@ -1,8 +1,8 @@
 {
   "id": "ov007/unit020b8f50",
   "module": "ov007",
-  "source": "src/ui/menus/unit020b8f50.cpp",
-  "promoted_source": "src/ui/menus/unit020b8f50.cpp",
+  "source": "src/ui/menus/dsmt_picker_scene.cpp",
+  "promoted_source": "src/ui/menus/dsmt_picker_scene.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
@@ -73,14 +73,14 @@
       "ordinal": 5
     },
     {
-      "symbol": "_Z19func_ov007_020b8fd4P11Ov007Camera",
+      "symbol": "_Z23PickerScene_DrawSpritesP11Ov007Camera",
       "address": "0x020b8fd4",
       "size": "0x000001e0",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b8fd4.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "_Z19func_ov007_020b91b4v",
+      "symbol": "_Z25PickerScene_UpdateDisplayv",
       "address": "0x020b91b4",
       "size": "0x0000048c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b91b4.cpp",
@@ -202,19 +202,19 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_ov007_020d7b54",
+      "symbol": "gPickerScaleAnimPeriods",
       "address": "0x20d7b54",
       "size": "0xc",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_ov007_020d7b60",
+      "symbol": "gPickerParams",
       "address": "0x20d7b60",
       "size": "0x20",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_ov007_020d7b80",
+      "symbol": "gPickerSpringSets",
       "address": "0x20d7b80",
       "size": "0xa8",
       "binding": "STB_GLOBAL"

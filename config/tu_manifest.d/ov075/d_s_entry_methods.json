@@ -715,7 +715,7 @@
       "source": "0x0211c9d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov001_020acb68",
+      "symbol": "gControllerModeTextsFr",
       "addend": 0,
       "target_module": "ov001",
       "target_address": "0x020acb68"
@@ -725,7 +725,7 @@
       "source": "0x0211c9d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov001_020ac64c",
+      "symbol": "gControllerModeTextsDe",
       "addend": 0,
       "target_module": "ov001",
       "target_address": "0x020ac64c"
@@ -735,7 +735,7 @@
       "source": "0x0211c9d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov001_020ac218",
+      "symbol": "gControllerModeTextsIt",
       "addend": 0,
       "target_module": "ov001",
       "target_address": "0x020ac218"
@@ -745,7 +745,7 @@
       "source": "0x0211c9dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov001_020abd98",
+      "symbol": "gControllerModeTextsEs",
       "addend": 0,
       "target_module": "ov001",
       "target_address": "0x020abd98"

@@ -141,7 +141,7 @@ extern int data_ov002_0210a5a8[];
 extern int data_ov002_0210b498[];
 extern int data_ov002_0210bb7c[];
 extern int data_ov002_0210c084[];
-extern int data_ov002_0210c29c[];
+extern int gHealthMeterPaletteOffsets[];
 extern int data_ov002_0210d874[];
 extern int data_ov002_0210e150;
 extern int data_ov002_0210e154;
@@ -339,7 +339,7 @@ extern int func_ov007_020c3ba8(int);
    purpose: named, they renumbered compiler @NNN labels in this header's C++
    consumers, and the intact-TU stage refused ten or more actor TUs
    ("rename source @555 has 0 symbols"). */
-extern void *func_ov007_020c3df4(const char *, int);
+extern void *MenuMem_Alloc(const char *, int);
 /* Returns nothing: ov018 0x02111d18..0x02111d24 pops straight to bx lr with no
    r0 set. Definition in src/game/actors/d_a_pg_mthr.cpp. */
 extern int func_ov080_0212714c(void *, void *);
@@ -373,7 +373,7 @@ extern short gNumCoins[];
 extern short data_020a4bc0;
 extern short data_020a4bc4;
 extern const short data_ov002_020ff0d0[];
-extern short data_ov002_0210c310[];
+extern short gHealthMeterPalettes[];
 extern short data_ov002_02110af4;
 extern short data_ov003_020b1764[];
 extern short sMCarlo2Score;
@@ -677,9 +677,9 @@ extern void Trmp3DMario_ResetAll(unsigned int, int);
    now defines it, references the symbol, so the wrong declaration is
    dropped rather than corrected. */
 extern void Petal_ElemDtor();
-extern int func_ov007_020b7040(void);
-extern int func_ov007_020b7138(void *, void *);
-extern int func_ov007_020bdeb0(int);
+extern int Menu_Draw(void);
+extern int StartMenu(void *, void *);
+extern int MenuSound_Play(int);
 extern void func_ov007_020c39f8(void *, int, int, int);
 extern void func_ov007_020c7560(void *, int, int);
 extern void func_ov007_020c81a0(void *, int, int);
@@ -733,7 +733,7 @@ extern float data_ov074_02122e4c[];
 extern void *NNS_SndArcGetSeqArcParam(int, int);
 extern int func_ov007_020aebac(void);
 extern Matrix4x3 sDealerIdentityMtx;
-extern volatile unsigned short data_ov002_0210c208[];
+extern volatile unsigned short gMeterDecimalDivisors[];
 extern vu32 *sHanaBackgroundParts[];
 
 #ifdef __cplusplus
@@ -804,7 +804,7 @@ extern void UnloadSilverStarAndNumber(void);
 extern unsigned int func_02045a50(const void *, unsigned int);
 extern int func_ov002_020f02c8(int);
 extern int func_ov002_020f035c(u32, int);
-extern int func_ov007_020b6f4c(void);
+extern int Menu_Shutdown(void);
 extern int func_ov070_0211f0a4(struct daPropeller_Heyho_c *);
 extern void func_ov092_02131a88(char *);
 extern void func_ov100_0214344c(struct daWanwan2_c *);

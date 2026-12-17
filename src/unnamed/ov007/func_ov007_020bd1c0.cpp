@@ -19,16 +19,16 @@ extern "C" VecFx32 data_ov007_020d7c34[];
 extern "C" VecFx32 data_ov007_020d7c28;
 
 extern "C" void func_ov007_020bce70(short n, int m);
-extern "C" void *func_ov007_020b3f20(int idx);
+extern "C" void *FileCache_Get(int idx);
 extern "C" void func_ov007_020b22e0(void *tex, void *file, int i);
 extern "C" void func_ov007_020b1fa4(int self);
 extern "C" void func_ov007_020bd4a0(int r0);
-extern "C" void func_ov007_020b2998(void);
+extern "C" void FigureScene_Create(void);
 
-extern "C" void func_ov007_020b77ac(void);
+extern "C" void MenuEffect_UploadVram(void);
 extern "C" void PickerScene_Create(int a, int b);
-extern "C" void func_ov007_020bf428(void);
-extern "C" void func_ov007_020b3edc(int r0);
+extern "C" void MeshScene_Create(void);
+extern "C" void FileCache_Release(int r0);
 
 extern "C" void func_ov007_020bd1c0(int n) {
     int res = 0;
@@ -41,7 +41,7 @@ extern "C" void func_ov007_020bd1c0(int n) {
        identical), and C++ copies a VecFx32 memberwise (here and below). */
     *(Vector3Bits *)&gMenuWork->lights[0]->source = *(Vector3Bits *)&data_ov007_020d7c34[n];
 
-    h = func_ov007_020b3f20(0x16);
+    h = FileCache_Get(0x16);
     for (i = 0; i < 11; i++) {
         func_ov007_020b22e0(gMenuWork->textures[i], h, i);
     }
@@ -51,7 +51,7 @@ extern "C" void func_ov007_020bd1c0(int n) {
         if (t >= 0) {
             void *h2;
             res = t + 0x20;
-            h2 = func_ov007_020b3f20(res);
+            h2 = FileCache_Get(res);
             func_ov007_020b22e0(gMenuWork->textures[2], h2, 0);
             func_ov007_020b22e0(gMenuWork->textures[6], h2, 1);
         }
@@ -64,25 +64,25 @@ extern "C" void func_ov007_020bd1c0(int n) {
         *(Vector3Bits *)&gMenuWork->lights[1]->source = *(Vector3Bits *)&data_ov007_020d7c28;
         gMenuWork->lights[1]->color = 0x18c6;
         func_ov007_020bd4a0(0);
-        func_ov007_020b2998();
+        FigureScene_Create();
         gMenuWork->modelGrowth = 0;
-        gMenuWork->cameras[0]->func_ov007_020bfbdc();
+        gMenuWork->cameras[0]->PlaceScreenFadeModel();
         func_ov007_020bd4a0(1);
-        ((Ov007Texture *)gMenuWork->textures[8])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[7])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[6])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[9])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[10])->func_ov007_020c14b8();
-        func_ov007_020b77ac();
+        ((Ov007Texture *)gMenuWork->textures[8])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[7])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[6])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[9])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[10])->UploadToVram();
+        MenuEffect_UploadVram();
     } break;
     case 1:
         func_ov007_020b1fa4(2);
         func_ov007_020bd4a0(0);
-        gMenuWork->cameras[0]->func_ov007_020bfbdc();
+        gMenuWork->cameras[0]->PlaceScreenFadeModel();
         func_ov007_020bd4a0(1);
-        ((Ov007Texture *)gMenuWork->textures[1])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[3])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[4])->func_ov007_020c14b8();
+        ((Ov007Texture *)gMenuWork->textures[1])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[3])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[4])->UploadToVram();
         PickerScene_Create(gMenuWork->transitionMode, gMenuWork->figureIndex);
         break;
     case 2: {
@@ -90,17 +90,17 @@ extern "C" void func_ov007_020bd1c0(int n) {
         G3X_SetShading(GX_SHADING_HIGHLIGHT);
         func_ov007_020bce70(4, 0);
         func_ov007_020bd4a0(0);
-        gMenuWork->cameras[0]->func_ov007_020bfbdc();
+        gMenuWork->cameras[0]->PlaceScreenFadeModel();
         func_ov007_020bd4a0(1);
-        ((Ov007Texture *)gMenuWork->textures[2])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[0])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[10])->func_ov007_020c14b8();
-        func_ov007_020bf428();
+        ((Ov007Texture *)gMenuWork->textures[2])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[0])->UploadToVram();
+        ((Ov007Texture *)gMenuWork->textures[10])->UploadToVram();
+        MeshScene_Create();
     } break;
     }
 
-    func_ov007_020b3edc(0x16);
+    FileCache_Release(0x16);
     if (res != 0) {
-        func_ov007_020b3edc(res);
+        FileCache_Release(res);
     }
 }

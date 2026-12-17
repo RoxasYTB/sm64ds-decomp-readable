@@ -1,30 +1,30 @@
 //cpp
-/* unit020bf690 -- ov007 unit 0x020bf690..0x020bfd70: 7 functions, .text only.
+/* dsmt_screen_fade -- ov007 unit 0x020bf690..0x020bfd70: 7 functions, .text only.
  *
  * The title menu's screen fade. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
- * vtable, so no class name is claimed and the file keeps the unit<addr>
- * name.
+ * vtable, so no class name is claimed; the file is named after
+ * its module.
  *
  * What the code does. The fade is one 0x14-byte record, sScreenFade
  * (bss 0x02104bd8), holding a screen transition (Transition_Create's
  * Ov007Transition) and a full-screen model (menu file 0x24 built by
  * func_ov007_020bc6d4). ScreenFade_Create (called from the init
- * dispatcher, func_ov007_020b7138) builds both; ScreenFade_Destroy (called
- * from func_ov007_020b6f4c, which tears every menu module down) frees them.
+ * dispatcher, StartMenu) builds both; ScreenFade_Destroy (called
+ * from Menu_Shutdown, which tears every menu module down) frees them.
  * RequestScreenFade, which the rest of the menu calls, queues a fade kind
  * with its flags and end callback; ScreenFade_Update (called from
- * func_ov007_020b6eb4) starts a queued fade through ScreenFade_Start,
+ * Menu_UpdateDisplay) starts a queued fade through ScreenFade_Start,
  * which loads the kind's effect, curve and step into the transition, then
  * runs the transition one frame and, while flag 1 is set, scales the model
- * by its progress. func_ov007_020bfbdc places the model in front of a
+ * by its progress. PlaceScreenFadeModel places the model in front of a
  * camera and ScreenFade_Draw sizes it to fill that camera's view and
  * renders it while it is visible.
  *
  * Edges: the bss word 0x02104bd8 is referenced by these functions and
- * nothing else in the overlay. The previous function, func_ov007_020bf630,
+ * nothing else in the overlay. The previous function, PickVertex,
  * and the next one, func_ov007_020bfd70, reference no ov007 data; the next
- * one is called only from func_ov007_020be0dc / 020be7a0 (the module whose
+ * one is called only from ParticleSprites_Update / 020be7a0 (the module whose
  * bss block is 0x02104bc0), so the right edge is medium.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -33,8 +33,6 @@
  *
  * The ScreenFade_* names are coined from the bodies, after the module's
  * RequestScreenFade entry; ov007 records no names.
- * func_ov007_020bfbdc keeps its address name while a file another branch
- * holds calls it.
  */
 #include "types.h"
 #include "common.h"
@@ -66,14 +64,14 @@ typedef char Ov007Fade_size_must_be_0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
 Ov007Fade *sScreenFade;
 
 extern "C" void InitialiseVramGlobals(void);
-extern "C" void func_ov007_020b3edc(int size);
-extern "C" void *func_ov007_020b3f20(int idx);
+extern "C" void FileCache_Release(int size);
+extern "C" void *FileCache_Get(int idx);
 extern void func_ov007_020bbff0(Ov007Model *c);
 extern void func_ov007_020bc02c(Ov007Model *a, void *b);
 extern "C" void func_ov007_020bc47c(Ov007Model *thiz);
 extern void func_ov007_020bc53c(Ov007Model *p);
 extern "C" Ov007Model *func_ov007_020bc6d4(void *file, int flags);
-extern "C" int func_ov007_020bdeb0(int a);
+extern "C" int MenuSound_Play(int a);
 extern "C" void Transition_Update(Ov007Transition *tr);
 extern "C" void Transition_StartBackward(Ov007Transition *tr, int v);
 extern "C" void Transition_StartForward(Ov007Transition *tr, int v);
@@ -83,10 +81,10 @@ extern "C" Ov007Transition *Transition_Create(void);
 void ScreenFade_Create(void) {
     void *file;
 
-    sScreenFade = (Ov007Fade *)func_ov007_020c3df4(0, sizeof(Ov007Fade));
+    sScreenFade = (Ov007Fade *)MenuMem_Alloc(0, sizeof(Ov007Fade));
     sScreenFade->transition = Transition_Create();
     InitialiseVramGlobals();
-    file = func_ov007_020b3f20(0x24);
+    file = FileCache_Get(0x24);
     sScreenFade->model = func_ov007_020bc6d4(file, 0);
     sScreenFade->model->visible = 0;
     sScreenFade->request = 0;
@@ -95,7 +93,7 @@ void ScreenFade_Create(void) {
 }
 
 void ScreenFade_Destroy(void) {
-    func_ov007_020b3edc(0x24);
+    FileCache_Release(0x24);
 
     if (sScreenFade->transition != 0) {
         Transition_Destroy(sScreenFade->transition);
@@ -110,14 +108,14 @@ void ScreenFade_Destroy(void) {
     if (sScreenFade == 0)
         return;
 
-    func_ov007_020c3d1c(sScreenFade);
+    MenuMem_Free(sScreenFade);
     sScreenFade = 0;
 }
 
 /* Turns the model to face the screen and puts it 0x1064 in front of the
  * camera: the point (0, 0, -0x1064) taken back through the inverse of the
  * camera's view matrix. */
-void Ov007Camera::func_ov007_020bfbdc() {
+void Ov007Camera::PlaceScreenFadeModel() {
     Ov007Model *model = sScreenFade->model;
     Vector3 vec;
     Matrix4x3 mat;
@@ -274,9 +272,9 @@ void ScreenFade_Start(void) {
         parts->materials->specularEmission = color;
         sScreenFade->model->visible = 1;
         if (flags & 2) {
-            func_ov007_020bdeb0(0x30);
+            MenuSound_Play(0x30);
         } else {
-            func_ov007_020bdeb0(0x31);
+            MenuSound_Play(0x31);
         }
     } else {
         if (flags & 4) {

@@ -19,7 +19,7 @@ typedef struct Ov007PickerScene {
     /* 0x18, medium confidence: func_ov007_020c5d5c's sum of each group's
      * last progress threshold, i.e. the drawing's whole stroke time */
     int totalStrokeTime;
-    /* 0x1c: which six-int row of data_ov007_020d7b80 PickerScene_UpdatePicker
+    /* 0x1c: which six-int row of gPickerSpringSets PickerScene_UpdatePicker
      * installs as picker->springConstants */
     int springSet;
     /* 0x20: steps 0..4 each time the intro starts and picks its shape:

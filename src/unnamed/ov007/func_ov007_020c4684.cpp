@@ -46,7 +46,7 @@ extern "C" void func_ov007_020c4684(Ov007Sprite *s, u16 color, int alpha, int po
         tw = 8 << tex->sizeS;
         th = 8 << tex->sizeT;
     }
-    tex->func_ov007_020c1448(1, s->texRepeat, s->texFlip, s->texColor0);
+    tex->BindTexImageParam(1, s->texRepeat, s->texFlip, s->texColor0);
     Texture_BindPalette(tex);
     texW = tw;
     REG_POLYGON_ATTR = s->polygonAttr | 0x80 | (polygonId << 24) | (alpha << 16);

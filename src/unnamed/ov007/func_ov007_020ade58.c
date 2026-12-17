@@ -22,7 +22,7 @@ extern const Ov007NodeSprites data_ov007_020ccb7c[];
  * list (0, 1, 3-5; item 0 also gets a child node) or its main list (7, 8);
  * the nodes of items 2 and 6 go on neither list. */
 Ov007ItemNode *func_ov007_020ade58(int index) {
-    Ov007ItemNode *s = func_ov007_020c3df4(0, 8);
+    Ov007ItemNode *s = MenuMem_Alloc(0, 8);
     Ov007Display *r6 = gMenuWork->display;
     Ov007OamNode *r4;
     Ov007SpriteBank **sl;

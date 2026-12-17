@@ -5,7 +5,7 @@ extern void func_ov007_020c1048(Ov007OamList *list);
 
 /* Builds an empty OAM node list. */
 Ov007OamList *func_ov007_020c1068(void) {
-    Ov007OamList *list = func_ov007_020c3df4(0, sizeof(Ov007OamList));
+    Ov007OamList *list = MenuMem_Alloc(0, sizeof(Ov007OamList));
     func_ov007_020c1048(list);
     return list;
 }
@@ -15,7 +15,7 @@ Ov007OamList *func_ov007_020c1068(void) {
  * positional. */
 #pragma long_calls on
 void func_ov007_020c105c(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 #pragma long_calls off
 

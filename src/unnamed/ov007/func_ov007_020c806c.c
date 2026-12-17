@@ -6,7 +6,7 @@ extern void func_ov007_020c806c(void *c);
 
 /* Allocates a link and clears it (func_ov007_020c806c). */
 Ov007Link *func_ov007_020c80a4(void) {
-    Ov007Link *c = func_ov007_020c3df4(0, sizeof(Ov007Link));
+    Ov007Link *c = MenuMem_Alloc(0, sizeof(Ov007Link));
     func_ov007_020c806c(c);
     return c;
 }
@@ -15,7 +15,7 @@ Ov007Link *func_ov007_020c80a4(void) {
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
 void func_ov007_020c8098(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 #pragma long_calls off
 

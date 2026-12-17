@@ -9,7 +9,7 @@ extern void func_ov007_020ae810(Ov007Item *item);
  * slideOut at 0x1000, visible; then seeds its position from the
  * layout's home (func_ov007_020ae810). */
 Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
-    Ov007Item *item = func_ov007_020c3df4(0, sizeof(Ov007Item));
+    Ov007Item *item = MenuMem_Alloc(0, sizeof(Ov007Item));
     item->state = func_ov007_020c9388(1);
     item->id = id;
     item->half02 = 0;

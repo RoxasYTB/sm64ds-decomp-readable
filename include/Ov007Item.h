@@ -9,12 +9,12 @@
  * menu's selectable items, all allocated by func_ov007_020aea6c. Two callers
  * build separate sets: func_ov007_020ade58 builds nine from
  * data_ov007_020ccbc4 with no hit box, each paired with its own OAM node;
- * func_ov007_020b4c04 builds 0x18 item views from data_ov007_020d76e8 with
+ * func_ov007_020b4c04 builds 0x18 item views from gItemLayouts with
  * hit boxes, each paired with an Ov007Sprite. func_ov007_020ae834 ticks an
  * item's state. */
 
 /* The 10-byte layout row an item points at (func_ov007_020ade58 passes
- * data_ov007_020ccbc4 + index * 10, func_ov007_020b4c04 data_ov007_020d76e8
+ * data_ov007_020ccbc4 + index * 10, func_ov007_020b4c04 gItemLayouts
  * + index * 10). func_ov007_020ae810 seeds the item position from home;
  * func_ov007_020aeb34 slides it by slide. */
 typedef struct Ov007ItemLayout {
@@ -37,7 +37,7 @@ typedef struct Ov007NodeSprites {
 } Ov007NodeSprites;
 
 /* The 0x14-byte touch rectangles func_ov007_020b4c04 points an item's
- * hitBox at (data_ov007_020d78f8, data_ov007_020d76c0, ...): pixel offsets
+ * hitBox at (gItemHitBoxes, gItemHitBoxesEs, ...): pixel offsets
  * from the sprite's screen position. No reader of the first word found. */
 typedef struct Ov007HitBox {
     char pad_00[4];
@@ -64,8 +64,8 @@ typedef struct Ov007Item {
     s32 wiggleFrames; /* 0x1c: the wiggle's length; func_ov007_020ae2d0 arms 0x3c */
     /* 0x20: shown. func_ov007_020add3c copies it to the OAM node's
      * visible. Only while it is set does func_ov007_020b44ec run
-     * func_ov007_020b5bf0, func_ov007_020b4464 draw the sprite and
-     * func_ov007_020beeb0 step the swing. func_ov007_020aea6c seeds it,
+     * func_ov007_020b5bf0, ItemView_Draw draw the sprite and
+     * MeshScene_Update step the swing. func_ov007_020aea6c seeds it,
      * func_ov007_020ae834 sets it on entry to states 0 and 3-7 and clears
      * it on entry to state 1, and func_ov007_020ae2d0 toggles it for item 7 */
     s32 visible;

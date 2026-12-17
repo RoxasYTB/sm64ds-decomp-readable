@@ -11,7 +11,7 @@ void func_ov007_020c7368(Ov007Grid *grid) {
         func_ov007_020c78dc(grid->rowLists[i]);
     for (i = 0; i < grid->columns; i++)
         func_ov007_020c78dc(grid->columnLists[i]);
-    func_ov007_020c3d1c(grid->rowLists);
-    func_ov007_020c3d1c(grid->columnLists);
-    func_ov007_020c3d1c(grid);
+    MenuMem_Free(grid->rowLists);
+    MenuMem_Free(grid->columnLists);
+    MenuMem_Free(grid);
 }
