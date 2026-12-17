@@ -18,14 +18,17 @@
 
 baserom*
 extracted/
+/extracted
 build/
 
 
 # third-party binaries (not our code)
 tools/bin/
+/tools/bin
 
 # proprietary, non-redistributable toolchain
 tools/mwccarm/
+/tools/mwccarm
 license.dat
 
 # regenerable reference disassembly (derived from ROM)
@@ -121,3 +124,5 @@ Thumbs.db
 desktop.ini
 # machine-local build settings (build.sh sources it)
 local.env
+
+# agent worktrees link these three paths: without the trailing slash, so `git add -A` skips the links too
