@@ -403,8 +403,9 @@ D3 ov002 and the long tail. Byte-exact data checks plus the SHA-1.
 ## 4. Effort (rough)
 
 Measured: a cold `matching` build is 20 minutes on this machine under
-`slot.sh` (6 cores, nice 19; see "Step 0 result"); an incremental one is
-INCREMENTAL. Renames only recompile the files that use the symbol, but a
+`slot.sh` (6 cores, nice 19; see "Step 0 result"). The incremental time is
+measured in phase 1, and the fast check (phase 1, item 5) is what makes
+agent batches affordable. Renames only recompile the files that use the symbol, but a
 rename in a widely included header recompiles most of the tree.
 
 | Phase | Agent time | Calendar (6 agents, one build slot) | User time |
