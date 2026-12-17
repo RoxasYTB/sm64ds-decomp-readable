@@ -1,8 +1,8 @@
 {
   "id": "ov007/AnimationPathSets",
   "module": "ov007",
-  "source": "src/unnamed/ov007/func_ov007_020bbe60.c",
-  "promoted_source": "src/unnamed/ov007/func_ov007_020bbe60.c",
+  "source": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
+  "promoted_source": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "low",
@@ -244,7 +244,7 @@
       "symbol": "Portrait_LoadNextDrawing",
       "address": "0x020bbe60",
       "size": "0x138",
-      "legacy_source": "src/unnamed/ov007/func_ov007_020bbe60.c",
+      "legacy_source": "src/game/dsmt/menu/Portrait_LoadNextDrawing.c",
       "ordinal": 0
     }
   ],
