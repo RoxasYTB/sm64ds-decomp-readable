@@ -41,19 +41,20 @@
 #include "nitro/hw/mmap_tcm.h"
 
 #define OSi_HW_DTCM SDK_AUTOLOAD_DTCM_START
+#define REG_IPCSYNC_ADDR (HW_REG_BASE + 0x180) /* REG_IPCSYNC, as an address for ldr = */
 
 extern void func_02059d98(void *p, unsigned int n);
 
 asm void OSi_DoBoot(void)
 {
-    mov ip, #0x4000000
+    mov ip, #HW_REG_BASE
     str ip, [ip, #0x208]
     ldr r1, =OSi_HW_DTCM
     add r1, r1, #0x3fc0
     add r1, r1, #HW_DTCM_SYSRV_OFS_INTR_VECTOR
     mov r0, #0
     str r0, [r1]
-    ldr r1, =0x04000180
+    ldr r1, =REG_IPCSYNC_ADDR
 _wait_ack:
     ldrh r0, [r1]
     and r0, r0, #15
@@ -61,17 +62,17 @@ _wait_ack:
     bne _wait_ack
     mov r0, #0x100
     strh r0, [r1]
-    ldr r0, =0x027ffd9c
+    ldr r0, =HW_EXCP_VECTOR_MAIN
     ldr ip, [r0]
-    ldr r0, =0x027ffd80
+    ldr r0, =HW_BIOS_EXCP_STACK_MAIN
     mov r1, #0x80
     bl func_02059d98
-    ldr r0, =0x027ffd9c
+    ldr r0, =HW_EXCP_VECTOR_MAIN
     str ip, [r0]
-    ldr r0, =0x027fff80
+    ldr r0, =HW_PXI_SIGNAL_PARAM_ARM9
     mov r1, #0x80
     bl func_02059d98
-    ldr r1, =0x04000180
+    ldr r1, =REG_IPCSYNC_ADDR
 _wait_release:
     ldrh r0, [r1]
     and r0, r0, #15
@@ -79,7 +80,7 @@ _wait_release:
     beq _wait_release
     mov r0, #0
     strh r0, [r1]
-    ldr r3, =0x027ffe00
+    ldr r3, =HW_ROM_HEADER_BUF
     ldr ip, [r3, #0x24]
     mov lr, ip
     ldr r11, =OSi_HW_DTCM

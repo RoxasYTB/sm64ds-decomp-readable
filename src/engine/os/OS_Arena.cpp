@@ -9,16 +9,19 @@
  * 0x02058cd0 to OS_InitArena at 0x02058f28. Nothing calls
  * OS_AllocFromArenaHi, so the linker dropped it.
  *
- * The arena bounds live in the OSArenaInfo block shared with the ARM7:
- * lo[9] at 0x027ffda0 and hi[9] at 0x027ffdc4.
+ * The arena bounds live in the OSArenaInfo block shared with the ARM7
+ * (HW_ARENA_INFO_BUF): lo[9], then hi[9].
  *
  * This SDK is older than pret's. Its OS_InitArenaEx sets up the main-ex
  * arena only on an 8 MB console and opens protection region 1 over it; its
- * OS_GetInitArenaLo / OS_GetInitArenaHi return this game's fixed bounds.
+ * OS_GetInitArenaLo / OS_GetInitArenaHi return the bounds the hardware and the
+ * link give: fixed memory-map addresses, and the lcf's SDK_MAIN_ARENA_LO and
+ * SDK_SECTION_ARENA_*_START, where main and its overlays, the ITCM and the DTCM end.
  */
 #include "types.h"
 #include "nitro/os/protectionRegion.h"
 #include "nitro/hw/mmap_tcm.h"
+#include "nitro/hw/mmap_shared.h"
 #include "nitro/os/emulator.h"
 
 /* OSArenaId */
@@ -29,8 +32,11 @@
 #define OS_ARENA_SHARED 5
 #define OS_ARENA_WRAM_MAIN 6
 
-#define OSi_ARENA_LO ((unsigned int *)0x027ffda0)
-#define OSi_ARENA_HI ((unsigned int *)0x027ffdc4)
+/* This SDK's main arena ceiling (the game maps its DTCM at the same address). */
+#define OSi_MAIN_ARENA_HI_DEFAULT (HW_MAIN_MEM + 0x003c0000)
+
+#define OSi_ARENA_LO ((unsigned int *)HW_ARENA_INFO_BUF)
+#define OSi_ARENA_HI ((unsigned int *)(HW_ARENA_INFO_BUF + 9 * sizeof(unsigned int)))
 
 extern "C" {
 
@@ -38,6 +44,10 @@ extern "C" {
  * SDK_SYS_STACKSIZE = 0 and SDK_IRQ_STACKSIZE = 0x600). */
 extern void SDK_IRQ_STACKSIZE(void);
 extern void SDK_SYS_STACKSIZE(void);
+/* ...and the arena starts the LCF defines (tools/modbuild/lcfsyms.py). */
+extern void SDK_MAIN_ARENA_LO(void);
+extern void SDK_SECTION_ARENA_ITCM_START(void);
+extern void SDK_SECTION_ARENA_DTCM_START(void);
 
 extern unsigned int OSi_Initialized;
 
@@ -85,19 +95,19 @@ unsigned int OS_GetArenaLo(int id) {
 unsigned int OS_GetInitArenaHi(int id) {
     switch (id) {
     case OS_ARENA_MAIN:
-        return 0x23c0000;
+        return OSi_MAIN_ARENA_HI_DEFAULT;
     case OS_ARENA_MAINEX:
-        return 0x2700000;
+        return HW_MAIN_MEM_DEBUGGER;
     case OS_ARENA_ITCM:
-        return 0x2000000;
+        return HW_ITCM_END;
     case OS_ARENA_DTCM: {
         u32 irqStackLo = (u32)HW_DTCM_IRQ_STACK_END - (s32)SDK_IRQ_STACKSIZE;
         u32 sysStackLo;
 
         if (!(s32)SDK_SYS_STACKSIZE) {
             sysStackLo = HW_DTCM;
-            if (sysStackLo < 0x23c0020) {
-                sysStackLo = 0x23c0020;
+            if (sysStackLo < (u32)SDK_SECTION_ARENA_DTCM_START) {
+                sysStackLo = (u32)SDK_SECTION_ARENA_DTCM_START;
             }
         } else if ((s32)SDK_SYS_STACKSIZE < 0) {
             sysStackLo = HW_DTCM - (s32)SDK_SYS_STACKSIZE;
@@ -107,9 +117,9 @@ unsigned int OS_GetInitArenaHi(int id) {
         return sysStackLo;
     }
     case OS_ARENA_SHARED:
-        return 0x27ff800;
+        return HW_RED_RESERVED;
     case OS_ARENA_WRAM_MAIN:
-        return 0x37f8000;
+        return HW_WRAM;
     default:
         return 0;
     }
@@ -118,17 +128,17 @@ unsigned int OS_GetInitArenaHi(int id) {
 unsigned int OS_GetInitArenaLo(int id) {
     switch (id) {
     case OS_ARENA_MAIN:
-        return 0x214eaa0;
+        return (u32)SDK_MAIN_ARENA_LO;
     case OS_ARENA_MAINEX:
-        return 0x2400000;
+        return HW_MAIN_MEM_END;
     case OS_ARENA_ITCM:
-        return 0x1ffdf40;
+        return (u32)SDK_SECTION_ARENA_ITCM_START;
     case OS_ARENA_DTCM:
-        return 0x23c0020;
+        return (u32)SDK_SECTION_ARENA_DTCM_START;
     case OS_ARENA_SHARED:
-        return 0x27ff000;
+        return HW_MAIN_MEM_SHARED;
     case OS_ARENA_WRAM_MAIN:
-        return 0x37f8000;
+        return HW_WRAM;
     }
     return 0;
 }

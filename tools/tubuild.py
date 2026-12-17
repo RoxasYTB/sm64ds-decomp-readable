@@ -6106,6 +6106,10 @@ def cmd_linkcheck(args):
     if report["halfwordText"]["patchedObjects"]:
         print(f"      halfword: {report['halfwordText']['patchedObjects']} "
               f"contribution(s) extended to a word boundary")
+    # the boot code's link symbols, as rombuild.py adds them (tools/modbuild/lcfsyms.py)
+    sys.path.insert(0, str(REPO / "tools" / "modbuild"))
+    import lcfsyms as LCFSYMS
+    LCFSYMS.apply(scratch / "arm9.lcf")
     print("[5/8] mwldarm (scratch module link)")
     ok, out, dt = _run_dsd([*RB.launcher(), str(RB.MW / RB.LD_VERSION / "mwldarm.exe"),
                             *RB.LDFLAGS.split(), f"@{scratch / 'objects.txt'}",

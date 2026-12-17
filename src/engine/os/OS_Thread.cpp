@@ -55,6 +55,7 @@ extern "C" {
 /* NitroSDK linker constants: the address is the value (the LCF assigns
  * SDK_SYS_STACKSIZE = 0 and SDK_IRQ_STACKSIZE = 0x600). */
 extern void SDK_SYS_STACKSIZE(void);
+extern void SDK_SECTION_ARENA_DTCM_START(void); /* the lcf: where the DTCM autoload ends */
 extern void SDK_IRQ_STACKSIZE(void);
 
 OSSwitchThreadCallback OSi_SystemCallbackInSwitchThread;
@@ -143,7 +144,7 @@ void OS_InitThread(void) {
     OSi_ThreadInfo.current = &OSi_LauncherThread;
 
     if ((s32)SDK_SYS_STACKSIZE == 0) {
-        stackLo = 0x23c0020 - (s32)SDK_SYS_STACKSIZE;
+        stackLo = (u32)SDK_SECTION_ARENA_DTCM_START - (s32)SDK_SYS_STACKSIZE;
     } else {
         stackLo = HW_DTCM_SVC_STACK_END - (s32)SDK_IRQ_STACKSIZE - (s32)SDK_SYS_STACKSIZE;
     }

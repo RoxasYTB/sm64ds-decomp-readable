@@ -440,7 +440,7 @@ from:0x02113994 kind:load to:0x02010138 module:main
 from:0x02113998 kind:load to:0x02010134 module:main
 from:0x0211399c kind:load to:0x02010130 module:main
 from:0x021139a0 kind:load to:0x0201012c module:main
-from:0x021139a4 kind:load to:0x02115f84 module:overlays(62,64,65,66)
+from:0x021139a4 kind:load to:0x02115f84 module:overlay(64)
 from:0x021139a8 kind:load to:0x020100dc module:main
 from:0x021139ac kind:load to:0x02111680 module:overlay(27)
 from:0x021139b0 kind:load to:0x021116f0 module:overlay(27)

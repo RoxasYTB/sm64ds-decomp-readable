@@ -1,0 +1,16 @@
+# Words of the retail image that hold a value inside a module's address range
+# but are not pointers: the shift test (tools/modbuild/audit.py) checked each
+# one and keeps them out of its to-do list. REGION retail-address reason
+ARM9  0x02004ae8 BuildInfo's bss end, rewritten by dsd rom build from the ELF
+ARM9  0x0207c834 texture bytes (the false reloc to 0x02083620 was removed)
+ARM9  0x0207c888 texture bytes (the same texture)
+ARM9  0x02089654 KuppaScript bytecode operand
+ARM9  0x02089ba4 KuppaScript bytecode operand
+ARM9  0x02089f4c KuppaScript bytecode operand
+OV007 0x020f9a04 packed s16 pairs in a data table
+OV007 0x020f9a90 packed s16 pairs in a data table
+OV009 0x021135cc path nodes: s16 coordinates
+OV009 0x021136d4 path nodes: s16 coordinates
+OV009 0x021137f4 path nodes: s16 coordinates
+OV025 0x02112e6c path nodes: 0x0000, 0x0210 (s16)
+OV045 0x0211271c path nodes: 0x0000, 0x0210 (s16)

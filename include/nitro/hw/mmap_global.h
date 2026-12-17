@@ -40,6 +40,18 @@ extern u32 SDK_AUTOLOAD_DTCM_START[];
 #define HW_LCDC_VRAM_SIZE 0xa4000
 
 #define HW_MAIN_MEM  0x02000000
+/* The retail console's 4 MB end there; a development console's 8 MB reach the
+   debugger area, and the last 4 KB are shared with the ARM7 (mmap_shared.h). */
+#define HW_MAIN_MEM_END      (HW_MAIN_MEM + 0x00400000)
+#define HW_MAIN_MEM_DEBUGGER (HW_MAIN_MEM + 0x00700000)
+#define HW_MAIN_MEM_SHARED   (HW_MAIN_MEM + 0x007ff000)
+
+/* The ITCM (32 KB) as the ARM9 sees it, and the shared work RAM. */
+#define HW_ITCM      0x01ff8000
+#define HW_ITCM_SIZE 0x8000
+#define HW_ITCM_END  (HW_ITCM + HW_ITCM_SIZE)
+#define HW_WRAM      0x037f8000
+
 #define HW_REG_BASE  0x04000000
 #define HW_CTRDG_ROM 0x08000000
 
