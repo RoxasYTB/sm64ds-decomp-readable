@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern int StrokePath_IsGentleTurn(Ov007StrokePath *path, int idx, int v);
+extern int StrokePath_IsGentleTurn(Ov007StrokePath *path, int pointIndex, int maxDegrees);
 extern void StrokePath_RemovePoint(Ov007StrokePath *path, int idx);
 
 /* Straightens a planar path: walks its points and drops each one where the

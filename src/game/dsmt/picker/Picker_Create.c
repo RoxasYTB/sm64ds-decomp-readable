@@ -2,10 +2,10 @@
 #include "Ov007MenuMem.h"
 
 extern void Picker_Reset(void *self);
-extern Ov007Follower *Follower_Create(VecFx32 *picker, int q);
+extern Ov007Follower *Follower_Create(VecFx32 *target, int mass);
 extern Ov007Link *Link_Create(void);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern Ov007StrokePath *StrokePath_Create(int a, int b, int c);
+extern Ov007StrokePath *StrokePath_Create(int unused, int capacity, int ownsPoints);
 
 /* Allocates the 0xd0-byte picker and its per-group tables for maxGroups
  * strokes, resets it (Picker_Reset), builds the pos and anchor
@@ -14,8 +14,8 @@ extern Ov007StrokePath *StrokePath_Create(int a, int b, int c);
 Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
                                  struct Ov007Camera *camera, void *params, void *springConstants) {
     Ov007Picker *picker = MenuMem_Alloc(0, 0xd0);
-    int n4 = maxGroups << 2;
-    int n2;
+    int pointerTableSize = maxGroups << 2;
+    int indexTableSize;
     int i;
 
     picker->maxGroups = maxGroups;
@@ -24,21 +24,21 @@ Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
     picker->params = params;
     picker->camera = camera;
 
-    picker->groupPoints = MenuMem_Alloc(0, n4);
-    picker->groupPointCopies = MenuMem_Alloc(0, n4);
+    picker->groupPoints = MenuMem_Alloc(0, pointerTableSize);
+    picker->groupPointCopies = MenuMem_Alloc(0, pointerTableSize);
     picker->word30 = 0;
-    picker->groups = MenuMem_Alloc(0, n4);
-    picker->pointLists = MenuMem_Alloc(0, n4);
+    picker->groups = MenuMem_Alloc(0, pointerTableSize);
+    picker->pointLists = MenuMem_Alloc(0, pointerTableSize);
 
-    n2 = maxGroups << 1;
-    picker->headLinkGroups = MenuMem_Alloc(0, n2);
-    picker->tailLinkGroups = MenuMem_Alloc(0, n2);
-    picker->headLinkPoints = MenuMem_Alloc(0, n2);
-    picker->tailLinkPoints = MenuMem_Alloc(0, n2);
+    indexTableSize = maxGroups << 1;
+    picker->headLinkGroups = MenuMem_Alloc(0, indexTableSize);
+    picker->tailLinkGroups = MenuMem_Alloc(0, indexTableSize);
+    picker->headLinkPoints = MenuMem_Alloc(0, indexTableSize);
+    picker->tailLinkPoints = MenuMem_Alloc(0, indexTableSize);
 
-    picker->groupLinks = MenuMem_Alloc(0, n4);
-    picker->headLinks = MenuMem_Alloc(0, n4);
-    picker->tailLinks = MenuMem_Alloc(0, n4);
+    picker->groupLinks = MenuMem_Alloc(0, pointerTableSize);
+    picker->headLinks = MenuMem_Alloc(0, pointerTableSize);
+    picker->tailLinks = MenuMem_Alloc(0, pointerTableSize);
 
     Picker_Reset(picker);
 
@@ -50,12 +50,12 @@ Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
         picker->headLinkPoints[i] = picker->tailLinkPoints[i];
     }
 
-    picker->posPoint = Follower_Create(&picker->pos, 0xa000);
-    picker->anchorPoint = Follower_Create(&picker->anchorPos, 0x1000);
+    picker->posPoint = Follower_Create(&picker->pos, 10 << FX32_SHIFT);
+    picker->anchorPoint = Follower_Create(&picker->anchorPos, FX32_ONE);
     picker->link = Link_Create();
     Link_Connect(picker->link, picker->anchorPoint, picker->posPoint);
 
-    picker->path = StrokePath_Create(0, pathCapacity, 1);
+    picker->path = StrokePath_Create(OV007_PATH_PLANAR, pathCapacity, OV007_PATH_HAS_PROGRESS);
     picker->pathPoints = MenuMem_Alloc(0, pathCapacity * 0xc);
 
     Picker_Clear(picker, 1);

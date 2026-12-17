@@ -2,7 +2,7 @@
 #include "Ov007Picker.h"
 #include "Ov007MenuMem.h"
 
-extern int Picker_CountPoints(void *c);
+extern int Picker_CountPoints(void *picker);
 
 /* Loads a whole drawing into the picker as count committed strokes: resets
  * it (Picker_Clear), builds stroke i from the coordinate tables

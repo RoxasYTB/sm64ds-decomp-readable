@@ -1,63 +1,63 @@
 #include "Ov007Tween.h"
 
-extern void Tween_StepBlend(void *c);
+extern void Tween_StepBlend(void *tween);
 
 /* One frame of a scalar tween (modes as in Ov007Tween.h). Returns 1 once it
  * has arrived (state 3). */
-int Tween_Update(Ov007Tween *tw) {
-    s16 t;
-    int a;
-    int b;
+int Tween_Update(Ov007Tween *tween) {
+    s16 fraction;
+    int value;
+    int startValue;
     s32 *slot;
 
-    if (tw->state == 2) {
-        tw->state = 3;
-    } else if (tw->state == 1) {
-        switch (tw->mode) {
-        case 0:
-            t = tw->t;
-            a = tw->to;
-            b = tw->from;
-            if (t < 0x1000) {
-                if (t <= 0)
-                    a = b;
+    if (tween->state == TWEEN_ARRIVED) {
+        tween->state = TWEEN_DONE;
+    } else if (tween->state == TWEEN_RUNNING) {
+        switch (tween->mode) {
+        case TWEEN_BLEND:
+            fraction = tween->t;
+            value = tween->to;
+            startValue = tween->from;
+            if (fraction < FX32_ONE) {
+                if (fraction <= 0)
+                    value = startValue;
                 else
-                    a = (int)(((s64)(0x1000 - t) * b + (s64)t * a) >> 12);
+                    value = (int)(((s64)(FX32_ONE - fraction) * startValue + (s64)fraction * value) >> 12);
             }
-            slot = tw->out;
-            *slot = a;
-            Tween_StepBlend(tw);
+            slot = tween->out;
+            *slot = value;
+            Tween_StepBlend(tween);
             break;
-        case 1: {
-            int c;
+        case TWEEN_STEP: {
+            int current;
             int target;
-            int st;
-            int d;
-            int ad;
-            int sg;
-            int dn; /* stays a flag: setting tw->state inside the arm shrinks it (0xdc) */
+            int maxStep;
+            int offset;
+            int distance;
+            int direction;
+            int arrived; /* kept as a flag: setting the state inside the branch changes the code */
 
-            c = *tw->out;
-            target = tw->to;
-            st = tw->step;
-            d = target - c;
-            if (d >= 0)
-                ad = d;
+            current = *tween->out;
+            target = tween->to;
+            maxStep = tween->step;
+            offset = target - current;
+            if (offset >= 0)
+                distance = offset;
             else
-                ad = -d;
-            if (ad <= st) {
-                *tw->out = target;
-                dn = 1;
+                distance = -offset;
+            if (distance <= maxStep) {
+                *tween->out = target;
+                arrived = 1;
             } else {
-                if (d >= 0)
-                    sg = 1;
+                if (offset >= 0)
+                    direction = 1;
                 else
-                    sg = -1;
-                *tw->out = st * sg + c;
-                dn = 0;
+                    direction = -1;
+                *tween->out = maxStep * direction + current;
+                arrived = 0;
             }
-            if (dn != 0)
-                tw->state = 2;
+            if (arrived != 0)
+                tween->state = TWEEN_ARRIVED;
             break;
         }
         default:
@@ -65,7 +65,7 @@ int Tween_Update(Ov007Tween *tw) {
         }
     }
 
-    if (tw->state == 3)
+    if (tween->state == TWEEN_DONE)
         return 1;
     return 0;
 }

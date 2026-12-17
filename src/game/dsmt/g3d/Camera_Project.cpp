@@ -29,19 +29,22 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 
-void Camera_Project(Ov007Camera *cam, void *pos, int *outX, int *outY) {
-    Vector3 out;
-    MTX_MultVec43((Vector3 *)pos, &cam->viewMatrix, &out);
-    int z = out.z;
-    if (z < 0)
-        z = -z;
-    int ang = cam->fovy >> 4;
-    int sinv = FX_SinIdx(ang);
-    int cosv = FX_CosIdx(ang);
-    int r = FX_MUL(sinv, z);
-    int f = FX_Div(cosv, r);
-    int a = FX_MUL(f, out.y);
-    int b = FX_MUL(f, out.x);
-    outX[0] = ((b * 96) >> 0xc) + 128;
-    outY[0] = ((-a * 96) >> 0xc) + 96;
+/* Projects a world point onto the screen through the camera: returns its pixel
+ * column and row. The depth is read before the angle on purpose: that order
+ * is what gives the cartridge's register use. */
+void Camera_Project(Ov007Camera *camera, void *worldPos, int *outX, int *outY) {
+    Vector3 viewPos;
+    MTX_MultVec43((Vector3 *)worldPos, &camera->viewMatrix, &viewPos);
+    int depth = viewPos.z;
+    if (depth < 0)
+        depth = -depth;
+    int angleIndex = camera->fovy >> 4;
+    int sine = FX_SinIdx(angleIndex);
+    int cosine = FX_CosIdx(angleIndex);
+    int scaledDepth = FX_MUL(sine, depth);
+    int perspective = FX_Div(cosine, scaledDepth);
+    int viewY = FX_MUL(perspective, viewPos.y);
+    int viewX = FX_MUL(perspective, viewPos.x);
+    outX[0] = ((viewX * SCREEN_CENTER_Y) >> FX32_SHIFT) + SCREEN_CENTER_X;
+    outY[0] = ((-viewY * SCREEN_CENTER_Y) >> FX32_SHIFT) + SCREEN_CENTER_Y;
 }

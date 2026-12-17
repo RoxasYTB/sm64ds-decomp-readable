@@ -11,7 +11,7 @@ extern void SpriteItem_Reset(Ov007SpriteItem *item);
  * 256x192 screen, and hides it once it leaves. */
 void SpriteItem_CullOffscreen(Ov007SpriteItem *item) {
     s32 y;
-    s32 m;
+    s32 margin;
     s32 x;
     s32 inside;
     s32 insideX;
@@ -20,16 +20,16 @@ void SpriteItem_CullOffscreen(Ov007SpriteItem *item) {
     s32 visible;
 
     node = item->node;
-    m = item->margin;
+    margin = item->margin;
     x = node->x >> 12;
     inside = 0;
     insideX = 0;
-    negM = -m;
+    negM = -margin;
     y = node->y >> 12;
 
-    if (negM <= x && x <= m + 255)
+    if (negM <= x && x <= margin + 255)
         insideX = 1;
-    if (insideX && negM <= y && y <= m + 191)
+    if (insideX && negM <= y && y <= margin + 191)
         inside = 1;
 
     visible = node->visible;

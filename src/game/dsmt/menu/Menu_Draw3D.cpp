@@ -6,7 +6,7 @@
 #include "Ov007Camera.h"
 
 extern "C" void PaletteBuf_LoadToonTable(struct Ov007PaletteBuf *buf);
-extern void Camera_Load(int a);
+extern void Camera_Load(int screen);
 extern void PickerScene_DrawSprites(struct Ov007Camera *camera);
 extern void ItemView_DrawNumber(struct Ov007ItemView *view, int number);
 extern "C" void Title_DrawScreenSprites(void);
@@ -22,21 +22,21 @@ extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
 extern void Title_DrawModels(void);
 extern void ScreenFade_Draw(struct Ov007Camera *camera);
 
-/* The menu's per-frame 3D draw. Title_DrawScreenSprites and the model / figure
- * draw (Title_DrawModels) run only in main state 0, and in state 1 while
- * states[1] is in state 0. Per main state it also runs the picker's draws
- * (state 1 once states[1] reaches 2; states 2..4), or in state 5 draws the
- * three slot totals on item views 0xe..0x10; light 1 is set only in state
- * 0. */
+/* The menu's per-frame 3D draw. The title's screen sprites and models are
+ * drawn only on the title screen and on the first step of the picker entry.
+ * The picker is drawn on the picker screens (the entry from its third step);
+ * the file select draws each file's star total on its button; the second
+ * light is set only on the title screen. */
 void Menu_Draw3D(void) {
-    Ov007MenuState *s0;
-    Ov007MenuState *s1;
+    Ov007MenuState *screen;
+    Ov007MenuState *step;
     int i;
     int j;
     int drawModel = 1;
-    s0 = gMenuWork->states[STATES_SCREEN];
-    s1 = gMenuWork->states[STATES_STEP];
-    if (s0->currentState != 0 && (s0->currentState != 1 || s1->currentState != 0)) {
+    screen = gMenuWork->states[STATES_SCREEN];
+    step = gMenuWork->states[STATES_STEP];
+    if (screen->currentState != SCREEN_TITLE &&
+        (screen->currentState != SCREEN_PICKER_ENTRY || step->currentState != 0)) {
         drawModel = 0;
     }
     PaletteBuf_LoadToonTable(gMenuWork->paletteBufs[0]);
@@ -44,11 +44,11 @@ void Menu_Draw3D(void) {
     G3X_ResetMtxStack();
     G3X_SetClearColor(0x7fff, 0, 0x7fff, 0x3f, true);
     Camera_Load(1);
-    switch (s0->currentState) {
+    switch (screen->currentState) {
     case 0:
         break;
     case 1:
-        if (s1->currentState == 2) {
+        if (step->currentState == 2) {
             PickerScene_DrawSprites(gMenuWork->cameras[1]);
         }
         break;
@@ -58,8 +58,8 @@ void Menu_Draw3D(void) {
         PickerScene_DrawSprites(gMenuWork->cameras[1]);
         break;
     case 5:
-        for (i = 0xe; i <= 0x10; i++) {
-            s16 *total = &gMenuWork->settings->starCounts[i - 0xe];
+        for (i = BUTTON_FILE_A; i <= BUTTON_FILE_C; i++) {
+            s16 *total = &gMenuWork->settings->starCounts[i - BUTTON_FILE_A];
             ItemView_DrawNumber(gMenuWork->itemViews[i], *total);
         }
         break;
@@ -73,7 +73,7 @@ void Menu_Draw3D(void) {
     if (MessageWindow_GetKind() != 0) {
         MessageWindow_Draw();
     }
-    for (j = 0; j < 24; j++) {
+    for (j = 0; j < MENU_ITEM_VIEW_COUNT; j++) {
         ItemView_Draw(gMenuWork->itemViews[j], gMenuWork->cameras[1]);
     }
 
@@ -81,13 +81,13 @@ void Menu_Draw3D(void) {
     Camera_Load(0);
     Light_UpdateDirection(gMenuWork->lights[0]);
     Light_Load(gMenuWork->lights[0]);
-    switch (s0->currentState) {
+    switch (screen->currentState) {
     case 0:
         Light_UpdateDirection(gMenuWork->lights[1]);
         Light_Load(gMenuWork->lights[1]);
         break;
     case 1:
-        if (s1->currentState == 2) {
+        if (step->currentState == 2) {
             PickerScene_UpdateDisplay();
         }
         break;

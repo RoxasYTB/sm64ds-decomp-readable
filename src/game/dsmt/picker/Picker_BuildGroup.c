@@ -5,7 +5,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-/* Builds group `idx`'s spring chain: a point list over the stroke's points
+/* Builds group `groupIndex`'s spring chain: a point list over the stroke's points
  * (PointList_Create), each point's position (the stroke point
  * unprojected through the camera) and a copy of it, a link per point from
  * posPoint, and the head and tail links.
@@ -16,87 +16,89 @@
  * computed BEFORE the dx/dz differences: with the multiply after them the
  * compiler colours the two pointer loads the other way round and the whole
  * block moves. The per-point addresses stay int base + byte offset: char *
- * bases lengthen the function by 12 bytes. */
+ * bases lengthen the function by 12 bytes. flagsThenOffset is one variable on
+ * purpose: it holds the list flags, then the byte size, then the running byte
+ * offset, as the cartridge keeps all three in the same register. */
 
 extern int StrokePath_GetLength(Ov007StrokePath *path);
 extern Ov007Link *Link_Create(void);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern void Camera_Unproject(Ov007Camera *cam, int a, int b, int c, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
 
 extern Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
 extern void PointList_BindLinks(Ov007PointList *list);
 
-void Picker_BuildGroup(Ov007Picker *self, int idx) {
-    Ov007StrokePath *grp;
-    Ov007PickerParams *fp;
-    int flag;
+void Picker_BuildGroup(Ov007Picker *self, int groupIndex) {
+    Ov007StrokePath *stroke;
+    Ov007PickerParams *params;
+    int flagsThenOffset;
     int count;
     int i;
-    Ov007PointList *sb;
-    int scale;
-    int *px, *pz;
+    Ov007PointList *pointList;
+    int strokeLength;
+    int *xs, *ys;
     int last;
-    int dx, dz, proj, lensq;
-    Ov007PickerParams *owner;
+    int dx, dz, closeDistance, endGapSquared;
+    Ov007PickerParams *closeParams;
 
-    grp = self->groups[idx];
-    fp = self->params;
-    count = grp->pointCount;
-    flag = 1;
-    scale = StrokePath_GetLength(grp);
+    stroke = self->groups[groupIndex];
+    params = self->params;
+    count = stroke->pointCount;
+    flagsThenOffset = POINTLIST_OWNS_POINTS;
+    strokeLength = StrokePath_GetLength(stroke);
 
-    owner = self->params;
-    px = grp->xCoords;
-    pz = grp->yCoords;
+    closeParams = self->params;
+    xs = stroke->xCoords;
+    ys = stroke->yCoords;
     last = count - 1;
-    proj = FX_MUL(scale, owner->closeFactor);
-    dx = px[0] - px[last];
-    dz = pz[0] - pz[last];
-    lensq = FX_MUL(dx, dx) + FX_MUL(dz, dz);
-    if (FX_Sqrt(lensq) <= proj)
-        flag |= 2;
+    closeDistance = FX_MUL(strokeLength, closeParams->closeFactor);
+    dx = xs[0] - xs[last];
+    dz = ys[0] - ys[last];
+    endGapSquared = FX_MUL(dx, dx) + FX_MUL(dz, dz);
+    if (FX_Sqrt(endGapSquared) <= closeDistance)
+        flagsThenOffset |= POINTLIST_CLOSED;
 
     {
-        Ov007PointList *node = PointList_Create(2, grp->pointCount, fp->pointMass, flag);
-        flag = count * 0xc;
-        self->pointLists[idx] = node;
+        Ov007PointList *newList = PointList_Create(2, stroke->pointCount, params->pointMass, flagsThenOffset);
+        flagsThenOffset = count * 0xc;
+        self->pointLists[groupIndex] = newList;
     }
-    sb = self->pointLists[idx];
+    pointList = self->pointLists[groupIndex];
 
-    self->groupPoints[idx] = MenuMem_Alloc(0, flag);
-    self->groupPointCopies[idx] = MenuMem_Alloc(0, flag);
-    self->groupLinks[idx] = MenuMem_Alloc(0, count << 2);
+    self->groupPoints[groupIndex] = MenuMem_Alloc(0, flagsThenOffset);
+    self->groupPointCopies[groupIndex] = MenuMem_Alloc(0, flagsThenOffset);
+    self->groupLinks[groupIndex] = MenuMem_Alloc(0, count << 2);
 
     i = 0;
     if (count > 0) {
-        flag = 0;
+        flagsThenOffset = 0;
         do {
-            Ov007Link *p = Link_Create();
-            self->groupLinks[idx][i] = p;
-            Link_Connect(p, self->posPoint, sb->items[i]);
+            Ov007Link *newLink = Link_Create();
+            self->groupLinks[groupIndex][i] = newLink;
+            Link_Connect(newLink, self->posPoint, pointList->items[i]);
             {
-                int base = (int)self->groupPoints[idx];
-                sb->items[i]->target = (VecFx32 *)(base + flag);
+                int base = (int)self->groupPoints[groupIndex];
+                pointList->items[i]->target = (VecFx32 *)(base + flagsThenOffset);
             }
             {
                 Ov007Camera *camera = self->camera;
-                int base = (int)self->groupPoints[idx];
-                VecFx32 *out = (VecFx32 *)(base + flag);
-                Camera_Unproject(camera, grp->xCoords[i], grp->yCoords[i], -camera->distance, out);
+                int base = (int)self->groupPoints[groupIndex];
+                VecFx32 *out = (VecFx32 *)(base + flagsThenOffset);
+                Camera_Unproject(camera, stroke->xCoords[i], stroke->yCoords[i], -camera->distance, out);
             }
             {
-                int base_d = (int)self->groupPointCopies[idx];
-                int base_s = (int)self->groupPoints[idx];
-                VecFx32 *d = (VecFx32 *)(base_d + flag);
-                VecFx32 *s = (VecFx32 *)(base_s + flag);
-                flag += 0xc;
+                int copyBase = (int)self->groupPointCopies[groupIndex];
+                int pointBase = (int)self->groupPoints[groupIndex];
+                VecFx32 *copy = (VecFx32 *)(copyBase + flagsThenOffset);
+                VecFx32 *point = (VecFx32 *)(pointBase + flagsThenOffset);
+                flagsThenOffset += 0xc;
                 i++;
-                *d = *s;
+                *copy = *point;
             }
         } while (i < count);
     }
 
-    self->headLinks[idx] = Link_Create();
-    self->tailLinks[idx] = Link_Create();
-    PointList_BindLinks(sb);
+    self->headLinks[groupIndex] = Link_Create();
+    self->tailLinks[groupIndex] = Link_Create();
+    PointList_BindLinks(pointList);
 }

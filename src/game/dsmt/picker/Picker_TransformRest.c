@@ -2,13 +2,13 @@
 #include "Ov007Picker.h"
 #include "Matrix2x2.h"
 
-/* Applies the 2x2 Q12 matrix m to every rest point's x/y about restPos. */
-void Picker_TransformRest(char *obj, struct Matrix2x2 *m) {
-    Ov007Picker *self = (Ov007Picker *)obj;
+/* Applies a 2x2 fixed-point matrix to every rest point's x/y about restPos. */
+void Picker_TransformRest(char *picker, struct Matrix2x2 *matrix) {
+    Ov007Picker *self = (Ov007Picker *)picker;
     int i;
     int j;
     int restX, restY;
-    VecFx32 *e;
+    VecFx32 *rest;
     int x, y;
     int dx, dy;
 
@@ -20,16 +20,16 @@ void Picker_TransformRest(char *obj, struct Matrix2x2 *m) {
         j = 0;
         if ((int)self->groups[i]->pointCount > 0) {
             do {
-                e = &self->groupPointCopies[i][j];
+                rest = &self->groupPointCopies[i][j];
                 restX = self->restPos.x;
-                x = e->x;
+                x = rest->x;
                 restY = self->restPos.y;
-                y = e->y;
+                y = rest->y;
                 dx = x - restX;
                 dy = y - restY;
-                e->x = (FX_MUL(m->m00, dx) + FX_MUL(m->m01, dy)) + restX;
+                rest->x = (FX_MUL(matrix->m00, dx) + FX_MUL(matrix->m01, dy)) + restX;
                 j++;
-                e->y = (FX_MUL(m->m10, dx) + FX_MUL(m->m11, dy)) + self->restPos.y;
+                rest->y = (FX_MUL(matrix->m10, dx) + FX_MUL(matrix->m11, dy)) + self->restPos.y;
             } while (j < self->groups[i]->pointCount);
         }
         i++;

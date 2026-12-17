@@ -5,6 +5,6 @@
 #pragma long_calls on
 
 /* Frees a light (Light_Create's record). */
-void Light_Free(void *p) {
-    MenuMem_Free(p);
+void Light_Free(void *block) {
+    MenuMem_Free(block);
 }

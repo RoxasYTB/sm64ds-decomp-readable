@@ -11,9 +11,9 @@ extern void PickerScene_Destroy(void);
 extern void MeshScene_Destroy(void);
 extern void Menu_ResetVisit(void);
 extern void Menu_LoadScreenSet(int i);
-extern void Menu_ShowBgLayerSet(int i);
+extern void Menu_ShowBgLayerSet(int sel);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void Menu_SetupScene3D(int i);
+extern void Menu_SetupScene3D(int scene);
 extern void Title_ResetPanels(void);
 }
 
@@ -72,7 +72,7 @@ void Title_Enter(void) {
     else
         gMenuWork->nextFigureIndex = 0;
 
-    Menu_SetupScene3D(0);
+    Menu_SetupScene3D(SCENE3D_TITLE_FACE);
 
     gMenuWork->model->visible = 0;
     gMenuWork->figure->model->visible = 0;

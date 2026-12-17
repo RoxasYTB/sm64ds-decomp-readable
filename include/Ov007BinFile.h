@@ -37,7 +37,7 @@ typedef char Ov007BinFile_size_must_be_0x84[sizeof(Ov007BinFile) == 0x84 ? 1 : -
  * an entry of one of ov007's int tables (Work_CreateDisplay reads
  * gMenuCharacterFiles and its neighbours) or a cached file pointer cast to
  * int (Menu_LoadSubObjChars, from FileCache_Get). */
-void BinFile_Index(Ov007BinFile *f, int file);
+void BinFile_Index(Ov007BinFile *binFile, int file);
 
 #ifdef __cplusplus
 }

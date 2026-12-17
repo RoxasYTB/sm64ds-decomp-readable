@@ -16,14 +16,13 @@ static inline int ZDiff(int a, int b) {
     return a - b;
 }
 
-/* Computes the two triangular face normals of each heightfield cell. The
- * strength-reduction and loop-invariant brackets are byte-load-bearing:
- * with the typed vectors above, the respective bodies are 0x2d8, 0x288 and
- * 0x2d0 against the cartridge's 0x2b8. */
+/* Computes the two triangle normals of each cell of the height grid, the
+ * diagonal alternating with the row. The two pragmas are needed to match:
+ * without them the compiler reorders the loop. */
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 
-void Mesh_ComputeFaceNormals(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
+void Mesh_ComputeFaceNormals(Vector3_16 *out, int cellColumns, int cellRows, const VecFx32 *points, s16 cellWidth,
                          s16 cellHeight) {
     Vector3_16 *normal;
     int column;
@@ -42,11 +41,11 @@ void Mesh_ComputeFaceNormals(Vector3_16 *out, int w, int h, const VecFx32 *point
     const VecFx32 *currRight;
     const VecFx32 *nextRight;
 
-    pointStride = w + 1;
+    pointStride = cellColumns + 1;
     orientation = 1;
     normal = out;
     row = 0;
-    if (h > 0) {
+    if (cellRows > 0) {
         width = cellWidth;
         height = cellHeight;
         rowStart = 0;
@@ -60,48 +59,48 @@ void Mesh_ComputeFaceNormals(Vector3_16 *out, int w, int h, const VecFx32 *point
             curRow = points + rowStart;
             nextRow = points + (rowStart + pointStride);
             column = 0;
-            if (w > 0) {
+            if (cellColumns > 0) {
                 do {
                     currRight = curRow + 1;
                     nextRight = nextRow + 1;
                     if (orientation == 1) {
                         int zEast = currRight->z;
-                        int t = negWidth * ZDiff(nextRow->z, zEast);
-                        int d0 = ZDiff(curRow->z, zEast);
-                        normal[0].x = Fx12Round(-d0 * negHeight);
-                        normal[0].y = Fx12Round((d0 * halfNegWidth) - t);
+                        int firstCross = negWidth * ZDiff(nextRow->z, zEast);
+                        int firstRise = ZDiff(curRow->z, zEast);
+                        normal[0].x = Fx12Round(-firstRise * negHeight);
+                        normal[0].y = Fx12Round((firstRise * halfNegWidth) - firstCross);
                         normal[0].z = Fx12Round(negWidthHeight - halfNegWidth);
                         int zSouth = nextRow->z;
-                        int t2 = width * ZDiff(currRight->z, zSouth);
-                        int d1 = ZDiff(nextRight->z, zSouth);
-                        normal[1].x = Fx12Round(-d1 * height);
-                        normal[1].y = Fx12Round((d1 * halfWidth) - t2);
+                        int secondCross = width * ZDiff(currRight->z, zSouth);
+                        int secondRise = ZDiff(nextRight->z, zSouth);
+                        normal[1].x = Fx12Round(-secondRise * height);
+                        normal[1].y = Fx12Round((secondRise * halfWidth) - secondCross);
                         normal[1].z = Fx12Round(widthHeight - halfWidth);
                     } else {
                         int zSouth = nextRow->z;
-                        int t = width * ZDiff(curRow->z, zSouth);
-                        int d0 = ZDiff(nextRight->z, zSouth);
-                        normal[0].x = Fx12Round(-d0 * height);
-                        normal[0].y = Fx12Round((d0 * halfWidth) - t);
+                        int firstCross = width * ZDiff(curRow->z, zSouth);
+                        int firstRise = ZDiff(nextRight->z, zSouth);
+                        normal[0].x = Fx12Round(-firstRise * height);
+                        normal[0].y = Fx12Round((firstRise * halfWidth) - firstCross);
                         normal[0].z = Fx12Round(widthHeight - halfWidth);
                         int zEast = currRight->z;
-                        int t2 = negWidth * ZDiff(nextRight->z, zEast);
-                        int d1 = ZDiff(curRow->z, zEast);
-                        normal[1].x = Fx12Round(-d1 * negHeight);
-                        normal[1].y = Fx12Round((d1 * halfNegWidth) - t2);
+                        int secondCross = negWidth * ZDiff(nextRight->z, zEast);
+                        int secondRise = ZDiff(curRow->z, zEast);
+                        normal[1].x = Fx12Round(-secondRise * negHeight);
+                        normal[1].y = Fx12Round((secondRise * halfNegWidth) - secondCross);
                         normal[1].z = Fx12Round(negWidthHeight - halfNegWidth);
                     }
                     nextRow = nextRight;
                     curRow = currRight;
                     normal += 2;
                     column = column + 1;
-                } while (column < w);
+                } while (column < cellColumns);
             }
             orientation = -orientation;
             rowStart = rowStart + pointStride;
             row = row + 1;
-        } while (row < h);
+        } while (row < cellRows);
     }
-    Math_NormalizeVectors16(out, w * h * 2, 0);
+    Math_NormalizeVectors16(out, cellColumns * cellRows * 2, 0);
 }
 }

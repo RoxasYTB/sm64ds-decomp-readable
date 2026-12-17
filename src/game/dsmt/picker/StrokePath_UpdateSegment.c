@@ -18,9 +18,9 @@ void StrokePath_UpdateSegment(Ov007StrokePath *path, int n) {
         dy = 0;
         ang = 0;
     }
-    int a = FX_MUL(dy, dy);
-    int b = FX_MUL(dx, dx);
-    int len = FX_Sqrt(a + b);
+    int dySquared = FX_MUL(dy, dy);
+    int dxSquared = FX_MUL(dx, dx);
+    int len = FX_Sqrt(dySquared + dxSquared);
     path->segmentLengths[n] = len;
     path->segmentAngles[n] = -ang;
     if (n == 1) {

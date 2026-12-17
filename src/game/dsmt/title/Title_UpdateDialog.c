@@ -14,7 +14,7 @@ extern int MessageWindow_IsShown(void);
 extern int MenuSound_Play(int a);
 extern void MessageWindow_Close(void);
 extern int MessageWindow_IsOpen(void);
-extern void Menu_Choose(int a);
+extern void Menu_Choose(int choice);
 
 /* TITLE_DIALOG, the save-error dialog: opens the message window picked by
  * dialogKind. Once it is shown, any new key press or a fresh tap answers it:

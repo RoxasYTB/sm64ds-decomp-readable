@@ -3,101 +3,102 @@
 #include "nitro/fx/fx.h"
 #include "nitro/gx/g3imm_cmd.h"
 
-#define SEND_VTX(p) G3_Vtx((s16)((p)->x >> shift), (s16)((p)->y >> shift), (s16)((p)->z >> shift))
-#define SEND_NRM(q) G3_Normal((q)->x, (q)->y, (q)->z)
+#define SEND_VTX(point) G3_Vtx((s16)((point)->x >> shift), (s16)((point)->y >> shift), (s16)((point)->z >> shift))
+#define SEND_NRM(normal) G3_Normal((normal)->x, (normal)->y, (normal)->z)
 #define SEND_TEX(s, t) G3_TexCoord((s), (t))
 
 /* Texture-mapped triangle-strip emitter for the menu's backdrop mesh: one
  * strip per grid row, alternating direction each row. The per-column texcoord
- * offsets tu/tv are refreshed from the next row's normals as the row is walked,
+ * offsets texOffsetS/T are refreshed from the next row's normals as the row is walked,
  * so each vertex is emitted with its own row's perturbation. Sibling of
  * Mesh_EmitFlat (the untextured emitter). */
-void Mesh_EmitSmooth(VecFx32 *vtx, Vector3_16 *nrm, s32 *tu, s32 *tv, s32 w, s32 h, s32 u0,
-                         s32 v0, s32 du, s32 dv, s32 su, s32 sv, s32 shift) {
-    s32 i;
-    s32 dir;
-    s32 w1;
-    s32 v;
-    s32 ua;
-    s32 ub;
-    s32 rowbase;
-    s32 half;
-    s64 su64;
-    s64 sv64;
-    s32 vstride;
-    s32 voff;
-    Vector3_16 *n2;
-    s64 nx;
-    s64 ny;
-    s32 round;
-    s32 nstride;
-    s32 k;
-    Vector3_16 *n;
+void Mesh_EmitSmooth(VecFx32 *points, Vector3_16 *normals, s32 *texOffsetS, s32 *texOffsetT,
+                     s32 cellColumns, s32 cellRows, s32 texS, s32 texT, s32 texStepS, s32 texStepT,
+                     s32 texScaleS, s32 texScaleT, s32 shift) {
+    s32 row;
+    s32 direction;
+    s32 pointsPerRow;
+    s32 rowTexT;
+    s32 topTexS;
+    s32 bottomTexS;
+    s32 rowStart;
+    s32 halfStepS;
+    s64 texScaleS64;
+    s64 texScaleT64;
+    s32 rowBytes;
+    s32 pointOffset;
+    Vector3_16 *bottomNormal;
+    s64 normalX;
+    s64 normalY;
+    s32 rounding;
+    s32 normalRowBytes;
+    s32 column;
+    Vector3_16 *normal;
 
-    w1 = w + 1;
-    k = 0;
-    v = v0;
-    dir = 1;
-    if (w1 > 0) {
-        n = nrm;
+    pointsPerRow = cellColumns + 1;
+    column = 0;
+    rowTexT = texT;
+    direction = 1;
+    if (pointsPerRow > 0) {
+        normal = normals;
         do {
-            tu[k] = FX_MUL(n->x, su);
-            tv[k] = FX_MUL(n->y, sv);
-            k++;
-            n++;
-        } while (k < w1);
+            texOffsetS[column] = FX_MUL(normal->x, texScaleS);
+            texOffsetT[column] = FX_MUL(normal->y, texScaleT);
+            column++;
+            normal++;
+        } while (column < pointsPerRow);
     }
-    i = 0;
-    if (h > 0) {
-        nstride = w1 * sizeof(Vector3_16);
-        rowbase = i;
-        half = du / 2;
-        su64 = su;
-        sv64 = sv;
-        vstride = w1 * sizeof(VecFx32);
+    row = 0;
+    if (cellRows > 0) {
+        normalRowBytes = pointsPerRow * sizeof(Vector3_16);
+        rowStart = row;
+        halfStepS = texStepS / 2;
+        texScaleS64 = texScaleS;
+        texScaleT64 = texScaleT;
+        rowBytes = pointsPerRow * sizeof(VecFx32);
         do {
-            s32 j;
-            s32 oa;
-            s32 ob;
-            oa = (dir == 1) ? 0 : half;
-            ua = u0 + oa;
-            ob = (dir == 1) ? half : 0;
-            ub = u0 + ob;
+            s32 stripIndex;
+            s32 topOffsetS;
+            s32 bottomOffsetS;
+            topOffsetS = (direction == 1) ? 0 : halfStepS;
+            topTexS = texS + topOffsetS;
+            bottomOffsetS = (direction == 1) ? halfStepS : 0;
+            bottomTexS = texS + bottomOffsetS;
             G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
-            for (j = 0; j < w1; j++) {
-                s32 idx;
-                s32 vidx;
-                VecFx32 *p;
-                Vector3_16 *q;
-                VecFx32 *p2;
-                s32 t;
-                s32 t2;
-                idx = (dir == 1) ? j : (w1 - 1) - j;
-                vidx = idx + rowbase;
-                voff = vidx * sizeof(VecFx32);
-                p = (VecFx32 *)((u8 *)vtx + voff);
-                q = (Vector3_16 *)((u8 *)nrm + vidx * sizeof(Vector3_16));
-                n2 = (Vector3_16 *)((u8 *)q + nstride);
-                t = tv[idx];
-                SEND_TEX(ua + (tu[idx] + du * idx), t + v);
-                SEND_NRM(q);
-                SEND_VTX(p);
-                round = 0x800;
-                nx = n2->x;
-                tu[idx] = (s32)((nx * su64 + round) >> 12);
-                ny = n2->y;
-                tv[idx] = (s32)((ny * sv64 + round) >> 12);
-                t2 = tv[idx];
-                SEND_TEX(ub + (tu[idx] + du * idx), dv + (t2 + v));
-                SEND_NRM(n2);
-                p2 = (VecFx32 *)(vstride + (s32)p);
-                SEND_VTX(p2);
+            for (stripIndex = 0; stripIndex < pointsPerRow; stripIndex++) {
+                s32 stripColumn;
+                s32 pointIndex;
+                VecFx32 *top;
+                Vector3_16 *topNormal;
+                VecFx32 *bottom;
+                s32 topTexT;
+                s32 bottomTexT;
+                stripColumn = (direction == 1) ? stripIndex : (pointsPerRow - 1) - stripIndex;
+                pointIndex = stripColumn + rowStart;
+                pointOffset = pointIndex * sizeof(VecFx32);
+                top = (VecFx32 *)((u8 *)points + pointOffset);
+                topNormal = (Vector3_16 *)((u8 *)normals + pointIndex * sizeof(Vector3_16));
+                bottomNormal = (Vector3_16 *)((u8 *)topNormal + normalRowBytes);
+                topTexT = texOffsetT[stripColumn];
+                SEND_TEX(topTexS + (texOffsetS[stripColumn] + texStepS * stripColumn), topTexT + rowTexT);
+                SEND_NRM(topNormal);
+                SEND_VTX(top);
+                rounding = 0x800;
+                normalX = bottomNormal->x;
+                texOffsetS[stripColumn] = (s32)((normalX * texScaleS64 + rounding) >> 12);
+                normalY = bottomNormal->y;
+                texOffsetT[stripColumn] = (s32)((normalY * texScaleT64 + rounding) >> 12);
+                bottomTexT = texOffsetT[stripColumn];
+                SEND_TEX(bottomTexS + (texOffsetS[stripColumn] + texStepS * stripColumn), texStepT + (bottomTexT + rowTexT));
+                SEND_NRM(bottomNormal);
+                bottom = (VecFx32 *)(rowBytes + (s32)top);
+                SEND_VTX(bottom);
             }
             G3_End();
-            v += dv;
-            dir = -dir;
-            rowbase += w1;
-            i++;
-        } while (i < h);
+            rowTexT += texStepT;
+            direction = -direction;
+            rowStart += pointsPerRow;
+            row++;
+        } while (row < cellRows);
     }
 }

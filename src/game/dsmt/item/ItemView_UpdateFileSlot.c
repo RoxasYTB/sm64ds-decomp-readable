@@ -59,19 +59,19 @@ void ItemView_UpdateFileSlot(Ov007ItemView *view) {
         view->slideToX = x;
         view->slideToY = y;
         tween = view->slideTween;
-        tween->state = 1;
-        tween->mode = 1;
+        tween->state = TWEEN_RUNNING;
+        tween->mode = TWEEN_STEP;
         tween->t = 0;
         tween->step = 0xa0;
         tween->from = 0;
         *tween->out = tween->from;
         tween->to = 0x1000;
-    } else if (view->slideTween->state == 3) {
+    } else if (view->slideTween->state == TWEEN_DONE) {
         if (item->state->stateWork == 1)
             item->state->stateWork = 2;
     }
 
-    if (view->slideTween->state == 3)
+    if (view->slideTween->state == TWEEN_DONE)
         return;
 
     t = view->slideT;

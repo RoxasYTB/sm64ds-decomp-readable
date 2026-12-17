@@ -1,17 +1,17 @@
 #include "Ov007Display.h"
 #include "Ov007MenuMem.h"
 
-/* The per-record frees; the long-branch veneers (OamList_Free,
- * 020c05f8, 020c8b04, 020c3544, 020c338c, 020c0a9c) all tail-call the
- * menu's free hook, MenuMem_Free. */
-extern void OamList_Free(void *p);
-extern void BgList_Free(void *p);
-extern void Transition_Destroy(void *p);
-extern void CharRecord_Free(void *p);
-extern void Palette_Free(void *p);
-extern void SpriteBank_Destroy(void *p);
+/* The per-record frees (OamList_Free, BgList_Free, Transition_Destroy,
+ * CharRecord_Free, Palette_Free, BgLayer_Free) all end in the menu's free
+ * hook, MenuMem_Free. */
+extern void OamList_Free(void *block);
+extern void BgList_Free(void *block);
+extern void Transition_Destroy(void *block);
+extern void CharRecord_Free(void *block);
+extern void Palette_Free(void *block);
+extern void SpriteBank_Destroy(void *bank);
 extern void OamNode_Destroy(Ov007OamNode *node);
-extern void BgLayer_Free(void *p);
+extern void BgLayer_Free(void *block);
 
 /* Frees the display record and everything its tables hold. One untyped
  * `arr` walks all six tables: a typed local per table compiles to different

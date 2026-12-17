@@ -18,7 +18,7 @@ Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMass) {
     grid->columns = columns;
     grid->rows = rows;
     for (j = 0; j < rows; j++) {
-        grid->rowLists[j] = PointList_Create(springMode, columns, pointMass, 1);
+        grid->rowLists[j] = PointList_Create(springMode, columns, pointMass, POINTLIST_OWNS_POINTS);
     }
     for (i = 0; i < columns; i++) {
         grid->columnLists[i] = PointList_Create(springMode, rows, pointMass, 0);

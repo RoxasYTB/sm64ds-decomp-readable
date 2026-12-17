@@ -5,6 +5,6 @@
 // `ldr ip,[pc]; bx ip` absolute tail-call the ROM uses to reach the target.
 #pragma long_calls on
 
-void PaletteBuf_Free(void *p) {
-    MenuMem_Free(p);
+void PaletteBuf_Free(void *block) {
+    MenuMem_Free(block);
 }

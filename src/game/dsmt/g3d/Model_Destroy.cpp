@@ -2,7 +2,7 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
 
-extern "C" void AnimPlayer_Free(void *p);
+extern "C" void AnimPlayer_Free(void *animPlayer);
 
 /* Frees a model record: the four animation players go back through
    AnimPlayer_Free, the buffers and the record through

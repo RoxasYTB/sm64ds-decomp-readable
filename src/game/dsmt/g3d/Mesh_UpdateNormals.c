@@ -1,9 +1,9 @@
 #include "Ov007Mesh.h"
 
-extern void Mesh_ComputeFaceNormals(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
-                                s16 cellHeight);
-extern void Mesh_SumPointNormal(s16 *p, s16 *nrm, int w1, int h1, int x, int y);
-extern void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp);
+extern void Mesh_ComputeFaceNormals(Vector3_16 *out, int cellColumns, int cellRows, const VecFx32 *points,
+                                    s16 cellWidth, s16 cellHeight);
+extern void Mesh_SumPointNormal(s16 *sum, s16 *faceNormals, int cellColumns, int cellRows, int x, int y);
+extern void Math_NormalizeVectors16(Vector3_16 *vectors, int count, int clamp);
 
 /* Recomputes the mesh's normals: the face normals of every cell
  * (Mesh_ComputeFaceNormals), then each point's normal from the faces around it
@@ -12,17 +12,17 @@ extern void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp);
 void Mesh_UpdateNormals(Ov007Mesh *mesh) {
     int x, y;
     Ov007Grid *grid = mesh->grid;
-    int w1 = grid->columns - 1;
-    int h1 = grid->rows - 1;
-    Vector3_16 *p;
+    int cellColumns = grid->columns - 1;
+    int cellRows = grid->rows - 1;
+    Vector3_16 *pointNormal;
 
-    Mesh_ComputeFaceNormals(mesh->faceNormals, w1, h1, mesh->verts, mesh->cellWidth, mesh->cellHeight);
+    Mesh_ComputeFaceNormals(mesh->faceNormals, cellColumns, cellRows, mesh->verts, mesh->cellWidth, mesh->cellHeight);
 
-    p = mesh->vertexNormals;
+    pointNormal = mesh->vertexNormals;
     for (y = 0; y < mesh->grid->rows; y++) {
         for (x = 0; x < mesh->grid->columns; x++) {
-            Mesh_SumPointNormal((s16 *)p, (s16 *)mesh->faceNormals, w1, h1, x, y);
-            p++;
+            Mesh_SumPointNormal((s16 *)pointNormal, (s16 *)mesh->faceNormals, cellColumns, cellRows, x, y);
+            pointNormal++;
         }
     }
 

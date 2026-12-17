@@ -1,6 +1,6 @@
 #include "Ov007Picker.h"
 
-extern int Math_FindNearestPointXY(int *xs, int *ys, int n, int x, int y, int maxDist, int *dist);
+extern int Math_FindNearestPointXY(int *xs, int *ys, int count, int x, int y, int maxDist, int *dist);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 
 /* Ties each group's ends to the other groups: the head link joins its first
@@ -10,52 +10,52 @@ extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to
  * that distance, so each search narrows the next. */
 void Picker_TieGroupEnds(Ov007Picker *picker) {
     int i;
-    Ov007StrokePath *self;
+    Ov007StrokePath *stroke;
     int j;
-    int best1;
-    int best2;
+    int headPoint;
+    int tailPoint;
     Ov007StrokePath *other;
-    int bj1;
-    int bj2;
-    int d0;
-    int d1;
-    int res;
+    int headGroup;
+    int tailGroup;
+    int headDistance;
+    int tailDistance;
+    int nearest;
 
     for (i = 0; i < picker->groupCount; i++) {
-        self = picker->groups[i];
-        best1 = -1;
-        d0 = -1;
-        d1 = -1;
-        best2 = -1;
+        stroke = picker->groups[i];
+        headPoint = -1;
+        headDistance = -1;
+        tailDistance = -1;
+        tailPoint = -1;
         for (j = 0; j < picker->groupCount; j++) {
             other = picker->groups[j];
             if (i != j) {
-                res = Math_FindNearestPointXY(other->xCoords, other->yCoords, other->pointCount,
-                                          self->xCoords[0], self->yCoords[0], d0, &d0);
-                if (res != -1) {
-                    best1 = res;
-                    bj1 = j;
+                nearest = Math_FindNearestPointXY(other->xCoords, other->yCoords, other->pointCount,
+                                          stroke->xCoords[0], stroke->yCoords[0], headDistance, &headDistance);
+                if (nearest != -1) {
+                    headPoint = nearest;
+                    headGroup = j;
                 }
-                res = Math_FindNearestPointXY(other->xCoords, other->yCoords, other->pointCount,
-                                          self->xCoords[self->pointCount - 1],
-                                          self->yCoords[self->pointCount - 1], d1, &d1);
-                if (res != -1) {
-                    best2 = res;
-                    bj2 = j;
+                nearest = Math_FindNearestPointXY(other->xCoords, other->yCoords, other->pointCount,
+                                          stroke->xCoords[stroke->pointCount - 1],
+                                          stroke->yCoords[stroke->pointCount - 1], tailDistance, &tailDistance);
+                if (nearest != -1) {
+                    tailPoint = nearest;
+                    tailGroup = j;
                 }
             }
         }
-        if (best1 != -1) {
-            picker->headLinkGroups[i] = bj1;
-            picker->headLinkPoints[i] = best1;
+        if (headPoint != -1) {
+            picker->headLinkGroups[i] = headGroup;
+            picker->headLinkPoints[i] = headPoint;
             Link_Connect(picker->headLinks[i], picker->pointLists[i]->items[0],
-                                picker->pointLists[bj1]->items[best1]);
+                                picker->pointLists[headGroup]->items[headPoint]);
         }
-        if (best2 != -1) {
-            picker->tailLinkGroups[i] = bj2;
-            picker->tailLinkPoints[i] = best2;
-            Link_Connect(picker->tailLinks[i], picker->pointLists[i]->items[self->pointCount - 1],
-                                picker->pointLists[bj2]->items[best2]);
+        if (tailPoint != -1) {
+            picker->tailLinkGroups[i] = tailGroup;
+            picker->tailLinkPoints[i] = tailPoint;
+            Link_Connect(picker->tailLinks[i], picker->pointLists[i]->items[stroke->pointCount - 1],
+                                picker->pointLists[tailGroup]->items[tailPoint]);
         }
     }
 }

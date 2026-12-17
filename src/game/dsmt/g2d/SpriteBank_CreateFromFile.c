@@ -1,8 +1,8 @@
 /* Builds a sprite bank from a sprite file (Work_CreateDisplay builds six
  * into the display record's spriteBanks). The block index
  * BinFile_Index fills carries two counted lists, list A in
- * blockData[0] and list B in blockData[3] (index offsets 0x44 and 0x50),
- * each a count word followed by its entries; the bank SpriteBank_Create
+ * blockData[0] and list B in blockData[3], each a count word followed by
+ * its entries; the bank SpriteBank_Create
  * allocates carries the two output tables.
  *
  * The first pass walks list A, the cells. Each cell's header word gives
@@ -71,33 +71,33 @@ typedef char Ov007OamRecord_size_must_be_0x14[sizeof(Ov007OamRecord) == 0x14 ? 1
 extern Ov007SpriteBank *SpriteBank_Create(int cellCount, int animCount);
 extern void CellAnim_Alloc(Ov007CellAnim *anim, int frameCount, u16 offsetX, u16 offsetY);
 
-/* Builds a sprite bank from sprite file arg: cells, then cell animations. */
-Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
+
+Ov007SpriteBank *SpriteBank_CreateFromFile(int spriteFile) {
     Ov007SpriteBank *spriteBank;
     u32 i;
-    u32 nA;
-    u32 nB;
-    u32 cnt;
-    const char *name = 0;
+    u32 cellCount;
+    u32 animCount;
+    u32 oamCount;
+    const char *allocName = 0;
     GXOamAttr attrs;
     Ov007BinFile file;
     u32 j;
-    u8 *p;
+    u8 *cursor;
 
-    BinFile_Index(&file, arg);
-    nA = ((Ov007CountedList *)file.blockData[0])->count;
-    nB = ((Ov007CountedList *)file.blockData[3])->count;
-    spriteBank = SpriteBank_Create(nA, nB);
+    BinFile_Index(&file, spriteFile);
+    cellCount = ((Ov007CountedList *)file.blockData[0])->count;
+    animCount = ((Ov007CountedList *)file.blockData[3])->count;
+    spriteBank = SpriteBank_Create(cellCount, animCount);
 
-    p = &((Ov007CountedList *)file.blockData[0])->firstEntry;
-    for (i = 0; i < nA; i++) {
+    cursor = &((Ov007CountedList *)file.blockData[0])->firstEntry;
+    for (i = 0; i < cellCount; i++) {
         Ov007Cell *cell;
-        cnt = *p;
-        p = p + 4;
+        oamCount = *cursor;
+        cursor = cursor + 4;
         cell = &spriteBank->cells[i];
-        cell->oam = MenuMem_Alloc(name, cnt * 6);
-        cell->count = cnt;
-        for (j = 0; j < cnt; j++) {
+        cell->oam = MenuMem_Alloc(allocName, oamCount * 6);
+        cell->count = oamCount;
+        for (j = 0; j < oamCount; j++) {
             s16 x;
             u32 modeFlip;
             u32 shapeSize;
@@ -110,10 +110,10 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
             Ov007OamRecord *oamRecord;
             s16 y;
             u8 affineIndex;
-            oamRecord = (Ov007OamRecord *)p;
+            oamRecord = (Ov007OamRecord *)cursor;
             modeFlip = ((u32)oamRecord->affineMode << 8) | ((u32)oamRecord->hFlip << 28) | ((u32)oamRecord->vFlip << 29);
             shapeSize = ((u32)oamRecord->shape << 14) | ((u32)oamRecord->size << 30);
-            p = p + sizeof(Ov007OamRecord);
+            cursor = cursor + sizeof(Ov007OamRecord);
             palette = oamRecord->palette;
             tile = oamRecord->tile;
             affineIndex = oamRecord->affineIndex;
@@ -154,21 +154,21 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
     }
 
     {
-        u32 k;
+        u32 animIndex;
         Ov007CellAnim *anim;
-        u32 f;
+        u32 frameIndex;
         u32 frameCount;
-        p = &((Ov007CountedList *)file.blockData[3])->firstEntry;
-        for (k = 0; k < nB; k++) {
-            frameCount = ((Ov007CellAnimHeader *)p)->frameCount;
-            anim = &spriteBank->anims[k];
-            p = p + sizeof(Ov007CellAnimHeader);
+        cursor = &((Ov007CountedList *)file.blockData[3])->firstEntry;
+        for (animIndex = 0; animIndex < animCount; animIndex++) {
+            frameCount = ((Ov007CellAnimHeader *)cursor)->frameCount;
+            anim = &spriteBank->anims[animIndex];
+            cursor = cursor + sizeof(Ov007CellAnimHeader);
             CellAnim_Alloc(anim, frameCount, 0, 0);
-            for (f = 0; f < frameCount; f++) {
-                Ov007CellAnimFrame *frame = (Ov007CellAnimFrame *)p;
-                p = p + sizeof(Ov007CellAnimFrame);
-                anim->frames[f] = &spriteBank->cells[frame->cell];
-                anim->durations[f] = frame->duration;
+            for (frameIndex = 0; frameIndex < frameCount; frameIndex++) {
+                Ov007CellAnimFrame *frame = (Ov007CellAnimFrame *)cursor;
+                cursor = cursor + sizeof(Ov007CellAnimFrame);
+                anim->frames[frameIndex] = &spriteBank->cells[frame->cell];
+                anim->durations[frameIndex] = frame->duration;
             }
         }
     }

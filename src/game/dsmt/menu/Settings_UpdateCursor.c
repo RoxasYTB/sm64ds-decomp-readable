@@ -1,7 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
-extern void Settings_HighlightRow(int x);
+extern void Settings_HighlightRow(int mode);
 extern Ov007MenuState *Cursor_GetState(void);
 
 /* Once item view 8 is idle, hands chosenItemId to the cursor (items 10/11 as

@@ -19,6 +19,19 @@
 #define MENU_LAYER_SLOT_COUNT 8  /* one per BG layer */
 #define MENU_TEXTURE_COUNT 11
 
+/* File-cache slots (FileCache_Get): the BMD holding the menu's textures, and
+ * the first of the per-language BMDs (French, then German, Spanish, Italian)
+ * that replace textures 2 and 6. */
+#define FILE_SLOT_MENU_TEXTURES 0x16
+#define FILE_SLOT_FRENCH_TEXTURES 0x20
+
+/* The menu's 3D scenes (Menu_SetupScene3D). */
+enum MenuScene3D {
+    SCENE3D_TITLE_FACE = 0,
+    SCENE3D_PICKER = 1,
+    SCENE3D_MESH_BACKDROP = 2
+};
+
 /* The menu's own language numbering (Ov007Settings::language). */
 enum MenuLanguage {
     MENU_LANGUAGE_DEFAULT = 0,

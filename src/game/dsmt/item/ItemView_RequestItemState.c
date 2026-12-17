@@ -3,7 +3,7 @@
 #include "Ov007Item.h"
 
 /* Sends item view `index`'s item to `state`, unless `index` is the item `id`
- * itself (unit020b413c passes the tapped item's id). */
+ * itself (dsmt_item_view.cpp passes the tapped item's id). */
 void ItemView_RequestItemState(int id, int index, short state) {
     if (id == index)
         return;

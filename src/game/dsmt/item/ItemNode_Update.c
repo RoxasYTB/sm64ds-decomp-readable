@@ -6,7 +6,7 @@
 extern int ItemNode_PickNextState(Ov007ItemNode *self);
 extern void Item_UpdateState(Ov007Item *item);
 extern void ItemNode_UpdateIdleEffects(Ov007ItemNode *self);
-extern void ItemNode_PlayModeAnim(Ov007ItemNode *self);
+extern void ItemNode_PlayModeAnim(Ov007ItemNode *icon);
 extern void ItemNode_UpdateWiggle(Ov007ItemNode *self);
 
 /* Steps one item node a frame: ItemNode_PickNextState picks the item's next

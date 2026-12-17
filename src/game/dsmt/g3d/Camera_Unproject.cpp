@@ -7,24 +7,25 @@
 
 extern "C" {
 
-/* Unprojects the screen point (a, b), in 20.12 pixels, at depth c through
- * the camera's fovy and inverse view matrix. */
-void Camera_Unproject(Ov007Camera *cam, int a, int b, int c, VecFx32 *out) {
-    VecFx32 v;
-    Matrix4x3 inv;
-    int ang, sinv, cosv, ac, f1;
-    v.x = a - 0x80000;
-    v.y = -(b - 0x60000);
-    v.z = c;
-    ang = cam->fovy >> 4;
-    cosv = FX_CosIdx(ang);
-    sinv = FX_SinIdx(ang);
-    ac = c < 0 ? -c : c;
-    f1 = FX_Div(FX_MUL(sinv, ac), cosv);
-    v.x = FX_DivS32(FX_MUL(v.x, f1), 96);
-    v.y = FX_DivS32(FX_MUL(v.y, f1), 96);
-    MTX_Inverse43(&cam->viewMatrix, &inv);
-    /* Ov007Camera::viewMatrix, so its inverse, is still Matrix4x3 (#5207). */
-    MTX_MultVec43(&v, (MtxFx43 *)&inv, out);
+/* Turns the screen point (screenX, screenY), in fixed-point pixels, at the
+ * given depth back into a world point through the camera's field of view and
+ * inverse view matrix. */
+void Camera_Unproject(Ov007Camera *camera, int screenX, int screenY, int depth, VecFx32 *out) {
+    VecFx32 local;
+    Matrix4x3 inverseView;
+    int angleIndex, sine, cosine, absDepth, halfExtent;
+    local.x = screenX - (SCREEN_CENTER_X << FX32_SHIFT);
+    local.y = -(screenY - (SCREEN_CENTER_Y << FX32_SHIFT));
+    local.z = depth;
+    angleIndex = camera->fovy >> 4;
+    cosine = FX_CosIdx(angleIndex);
+    sine = FX_SinIdx(angleIndex);
+    absDepth = depth < 0 ? -depth : depth;
+    halfExtent = FX_Div(FX_MUL(sine, absDepth), cosine);
+    local.x = FX_DivS32(FX_MUL(local.x, halfExtent), SCREEN_CENTER_Y);
+    local.y = FX_DivS32(FX_MUL(local.y, halfExtent), SCREEN_CENTER_Y);
+    MTX_Inverse43(&camera->viewMatrix, &inverseView);
+
+    MTX_MultVec43(&local, (MtxFx43 *)&inverseView, out);
 }
 }

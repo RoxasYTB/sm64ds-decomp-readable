@@ -3,20 +3,20 @@
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
 
-extern "C" void Model_BuildMatrix(Ov007Model *m, void *other);
-extern void Model_StepAnims(Ov007Model *m);
-extern void Model_BlendPose(Ov007Model *m);
+extern "C" void Model_BuildMatrix(Ov007Model *model, void *other);
+extern void Model_StepAnims(Ov007Model *self);
+extern void Model_BlendPose(Ov007Model *self);
 void func_02044dc4(struct ModelComponents *model);
 
 /* One frame of the model: builds its matrix against the view matrix
  * `other`, steps its animations and skins it; at half rate with flags & 2 the
  * in-between frames average this pose with the next one. */
-void Model_Update(Ov007Model *m, void *other) {
-    struct ModelComponents *model = m->model;
+void Model_Update(Ov007Model *self, void *other) {
+    struct ModelComponents *model = self->model;
     int advance = 0;
 
-    if (m->flags & 2) {
-        Ov007AnimPlayer *animPlayer = m->boneAnim;
+    if (self->flags & 2) {
+        Ov007AnimPlayer *animPlayer = self->boneAnim;
         if (animPlayer != 0) {
             if (animPlayer->anim != -1) {
                 if (animPlayer->state == 0) {
@@ -27,21 +27,21 @@ void Model_Update(Ov007Model *m, void *other) {
         }
     }
 
-    Model_BuildMatrix(m, other);
-    if (m->animTick != 0) {
-        Model_StepAnims(m);
+    Model_BuildMatrix(self, other);
+    if (self->animTick != 0) {
+        Model_StepAnims(self);
         model->UpdateVertsUsingBones();
     } else if (advance != 0) {
-        Ov007AnimPlayer *o = m->boneAnim;
-        struct BCA_File **bones = m->boneAnims;
-        model->UpdateBones(bones[o->anim], (u16)(o->frame + 1));
-        model->transforms = m->nextTransforms;
+        Ov007AnimPlayer *boneAnim = self->boneAnim;
+        struct BCA_File **bones = self->boneAnims;
+        model->UpdateBones(bones[boneAnim->anim], (u16)(boneAnim->frame + 1));
+        model->transforms = self->nextTransforms;
         model->UpdateVertsUsingBones();
         unsigned int i = 0;
-        model->transforms = m->transforms;
+        model->transforms = self->transforms;
         while (i < model->modelFile->numBones) {
-            Matrix4x3 *a = &m->transforms[i];
-            Matrix4x3 *b = &m->nextTransforms[i];
+            Matrix4x3 *a = &self->transforms[i];
+            Matrix4x3 *b = &self->nextTransforms[i];
             a->r.m[0][0] = (a->r.m[0][0] + b->r.m[0][0]) / 2;
             a->r.m[0][1] = (a->r.m[0][1] + b->r.m[0][1]) / 2;
             a->r.m[0][2] = (a->r.m[0][2] + b->r.m[0][2]) / 2;
@@ -58,19 +58,19 @@ void Model_Update(Ov007Model *m, void *other) {
         }
     }
 
-    if (m->animTick != 0 || advance != 0) {
-        if (m->blendFrames > 0)
-            Model_BlendPose(m);
+    if (self->animTick != 0 || advance != 0) {
+        if (self->blendFrames > 0)
+            Model_BlendPose(self);
         if (model->modelFile->numWeightedMatrices != 0)
             func_02044dc4(model);
     }
 
     {
-        int flags = m->flags;
+        int flags = self->flags;
         if ((flags & 1) == 0) {
             if ((flags & 2) == 0)
                 return;
         }
-        m->animTick = m->animTick == 0;
+        self->animTick = self->animTick == 0;
     }
 }

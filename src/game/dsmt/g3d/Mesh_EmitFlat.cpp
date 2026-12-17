@@ -8,49 +8,49 @@
 
 /* Flat-shaded mesh emitter: two triangles per cell, each with its own face
  * normal, the diagonal alternating with the row. Sibling of Mesh_EmitSmooth. */
-void Mesh_EmitFlat(VecFx32 *vtx, Vector3_16 *nrm, s32 w, s32 h, s32 shift) {
-    s32 j, i;
-    s32 dir;
-    s32 w1;
-    s32 rowbase;
-    Vector3_16 *n;
-    Vector3_16 *n2;
-    VecFx32 *p00, *p10, *p01, *p11;
+void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColumns, s32 cellRows, s32 shift) {
+    s32 column, row;
+    s32 direction;
+    s32 pointsPerRow;
+    s32 rowStart;
+    Vector3_16 *normal;
+    Vector3_16 *secondNormal;
+    VecFx32 *topLeft, *bottomLeft, *topRight, *bottomRight;
 
     G3_Begin(GX_BEGIN_TRIANGLES);
-    w1 = w + 1;
-    dir = 1;
-    for (i = 0; i < h; i++) {
-        rowbase = i * w1;
-        n = nrm + i * w * 2;
-        for (j = 0; j < w; j++) {
-            p00 = vtx + (rowbase + j);
-            p10 = p00 + w1;
-            p01 = p00 + 1;
-            p11 = p10 + 1;
-            n2 = n + 1;
-            if (dir == 1) {
-                SEND_NRM(n);
-                SEND_VTX(p01);
-                SEND_VTX(p00);
-                SEND_VTX(p10);
-                SEND_NRM(n2);
-                SEND_VTX(p10);
-                SEND_VTX(p11);
-                SEND_VTX(p01);
-            } else if (dir == -1) {
-                SEND_NRM(n);
-                SEND_VTX(p10);
-                SEND_VTX(p11);
-                SEND_VTX(p00);
-                SEND_NRM(n2);
-                SEND_VTX(p01);
-                SEND_VTX(p00);
-                SEND_VTX(p11);
+    pointsPerRow = cellColumns + 1;
+    direction = 1;
+    for (row = 0; row < cellRows; row++) {
+        rowStart = row * pointsPerRow;
+        normal = faceNormals + row * cellColumns * 2;
+        for (column = 0; column < cellColumns; column++) {
+            topLeft = points + (rowStart + column);
+            bottomLeft = topLeft + pointsPerRow;
+            topRight = topLeft + 1;
+            bottomRight = bottomLeft + 1;
+            secondNormal = normal + 1;
+            if (direction == 1) {
+                SEND_NRM(normal);
+                SEND_VTX(topRight);
+                SEND_VTX(topLeft);
+                SEND_VTX(bottomLeft);
+                SEND_NRM(secondNormal);
+                SEND_VTX(bottomLeft);
+                SEND_VTX(bottomRight);
+                SEND_VTX(topRight);
+            } else if (direction == -1) {
+                SEND_NRM(normal);
+                SEND_VTX(bottomLeft);
+                SEND_VTX(bottomRight);
+                SEND_VTX(topLeft);
+                SEND_NRM(secondNormal);
+                SEND_VTX(topRight);
+                SEND_VTX(topLeft);
+                SEND_VTX(bottomRight);
             }
-            n += 2;
+            normal += 2;
         }
-        dir = -dir;
+        direction = -direction;
     }
     G3_End();
 }

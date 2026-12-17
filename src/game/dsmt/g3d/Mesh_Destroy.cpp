@@ -4,7 +4,7 @@
 
 /* Link_Free is a long-branch veneer to MenuMem_Free, the
  * free hook. */
-extern "C" void Link_Free(void *p);
+extern "C" void Link_Free(void *block);
 extern "C" void Grid_Destroy(Ov007Grid *grid);
 
 /* Frees the mesh Mesh_Create builds: its buffers, every cell link,

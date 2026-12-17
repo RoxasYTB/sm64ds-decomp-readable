@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 #include "Ov007Camera.h"
 
-extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
 
 /* Re-unprojects every committed stroke point through the camera, resets the
    live points to it, and puts pos back at its rest position. */

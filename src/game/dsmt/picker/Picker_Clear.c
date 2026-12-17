@@ -1,6 +1,6 @@
 #include "Ov007Picker.h"
 
-extern void StrokePath_Clear(void* a);
+extern void StrokePath_Clear(void* strokePath);
 
 /* Resets the picker: when flag is set frees every group slot
  * (Picker_FreeGroup), then clears the path and both counts. */

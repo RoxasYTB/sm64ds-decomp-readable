@@ -66,4 +66,17 @@ typedef char Ov007Link_size_must_be_0x18[sizeof(Ov007Link) == 0x18 ? 1 : -1];
 typedef char Ov007PointList_size_must_be_0x14[sizeof(Ov007PointList) == 0x14 ? 1 : -1];
 typedef char Ov007Grid_size_must_be_0x10[sizeof(Ov007Grid) == 0x10 ? 1 : -1];
 
+/* Ov007PointList flags. */
+enum PointListFlag {
+    POINTLIST_OWNS_POINTS = 1,
+    POINTLIST_CLOSED = 2
+};
+
+/* What Follower_PullToward did to the point. */
+enum FollowerPullResult {
+    PULL_OUT_OF_REACH = 0,
+    PULL_PULLED = 1,
+    PULL_SNAPPED = 2
+};
+
 #endif

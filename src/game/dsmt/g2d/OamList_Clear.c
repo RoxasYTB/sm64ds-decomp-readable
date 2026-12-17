@@ -14,8 +14,8 @@ Ov007OamList *OamList_Create(void) {
  * `ldr ip,[pc]; bx ip` absolute tail-call; bracketed because the pragma is
  * positional. */
 #pragma long_calls on
-void OamList_Free(void *p) {
-    MenuMem_Free(p);
+void OamList_Free(void *block) {
+    MenuMem_Free(block);
 }
 #pragma long_calls off
 

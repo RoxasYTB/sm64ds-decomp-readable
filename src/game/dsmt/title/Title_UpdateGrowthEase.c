@@ -1,7 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 
-extern int Title_GetGrowthEase(int x, int *out);
+extern int Title_GetGrowthEase(int frame, int *out);
 
 /* TITLE_GROWTH_EASE: shrinks the figure away over 60 frames
  * (Title_GetGrowthEase). */

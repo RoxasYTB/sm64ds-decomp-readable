@@ -28,11 +28,11 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     Ov007MenuState *itemState = item->state;
     int kind = itemLayout->kind;
     int id = item->id;
-    int ret = itemState->requestedState;
+    int nextState = itemState->requestedState;
     switch (layout) {
     case BUTTONS_HIDDEN:
         if (entering) {
-            ret = ITEM_HIDDEN;
+            nextState = ITEM_HIDDEN;
         }
         break;
 
@@ -41,16 +41,16 @@ int ItemView_PickItemState(Ov007ItemView *view) {
             int previous = buttons->previousState;
             if (previous == BUTTONS_SETTINGS) {
                 if (kind == 0) {
-                    ret = ITEM_SLIDE_IN;
+                    nextState = ITEM_SLIDE_IN;
                 } else if (kind == 7) {
-                    ret = ITEM_SLIDE_OUT;
+                    nextState = ITEM_SLIDE_OUT;
                 } else if (kind == 6) {
-                    ret = ITEM_FADE_IN;
+                    nextState = ITEM_FADE_IN;
                 }
             } else if ((kind == 0) || (kind == 6)) {
-                ret = ITEM_SHOWN;
+                nextState = ITEM_SHOWN;
             } else {
-                ret = ITEM_HIDDEN;
+                nextState = ITEM_HIDDEN;
             }
         }
         break;
@@ -58,12 +58,12 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_TITLE:
         if (entering) {
             if (kind == 0) {
-                ret = ITEM_SLIDE_IN;
+                nextState = ITEM_SLIDE_IN;
             } else if (kind == 6) {
                 item->fade = 0;
-                ret = ITEM_FADE_IN;
+                nextState = ITEM_FADE_IN;
             } else if (kind == 7) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             }
         }
         break;
@@ -71,7 +71,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_TITLE_LEAVE:
         if (entering) {
             if ((kind == 0) || (kind == 6)) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             }
         }
         break;
@@ -81,11 +81,11 @@ int ItemView_PickItemState(Ov007ItemView *view) {
             if (kind == 2) {
                 int mode = gMenuWork->transitionMode;
                 if (((mode == 1) && (id == BUTTON_PICKER_DRAW)) || ((mode == 0) && ((id == BUTTON_PICKER_SHOW) || (id == 5)))) {
-                    ret = ITEM_SLIDE_IN;
+                    nextState = ITEM_SLIDE_IN;
                 }
                 if (id == BUTTON_PICKER_EXIT) {
                     int nextFigure = work->nextFigureIndex;
-                    ret = ITEM_SLIDE_IN;
+                    nextState = ITEM_SLIDE_IN;
                     if (nextFigure == 1) {
                         view->sprite->texS = 0;
                     } else {
@@ -99,9 +99,9 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case 4:
         if (entering) {
             if (id == BUTTON_PICKER_SHOW) {
-                ret = ITEM_SHOWN;
+                nextState = ITEM_SHOWN;
             } else if (id == 5) {
-                ret = ITEM_SLIDE_IN;
+                nextState = ITEM_SLIDE_IN;
             }
         }
         break;
@@ -109,9 +109,9 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_PICKER_SHOW:
         if (entering) {
             if (id == BUTTON_PICKER_DRAW) {
-                ret = ITEM_SHOWN;
+                nextState = ITEM_SHOWN;
             } else if (id == 5) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             }
         }
         break;
@@ -119,7 +119,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case 6:
         if (entering) {
             if (kind == 2) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             }
         }
         break;
@@ -127,9 +127,9 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_SETTINGS:
         if (entering) {
             if (kind == 0) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             } else if (kind == 7) {
-                ret = ITEM_SLIDE_IN;
+                nextState = ITEM_SLIDE_IN;
             }
         }
         break;
@@ -139,14 +139,14 @@ int ItemView_PickItemState(Ov007ItemView *view) {
             int previousStep = gMenuWork->states[STATES_STEP]->previousState;
             if (previousStep < 0) {
                 if (kind == 3) {
-                    ret = ITEM_SHOWN;
+                    nextState = ITEM_SHOWN;
                 } else {
-                    ret = ITEM_HIDDEN;
+                    nextState = ITEM_HIDDEN;
                 }
             } else if (kind == 3) {
-                ret = (id != 0x15) ? (5) : (3);
+                nextState = (id != 0x15) ? (5) : (3);
             } else if (kind == 4) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             }
         }
         break;
@@ -154,18 +154,18 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_FILE_SLOTS:
         if (entering) {
             if (((u32)(id - BUTTON_FILE_A)) <= 2) {
-                ret = ITEM_FADE_OUT;
+                nextState = ITEM_FADE_OUT;
             } else if (id == 0x15) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             }
         } else if (buttonTicks == 1) {
             if (kind == 4) {
-                int t = buttons->previousState;
-                if (t == 8) {
-                    ret = ITEM_SLIDE_IN;
+                int previousButtons = buttons->previousState;
+                if (previousButtons == 8) {
+                    nextState = ITEM_SLIDE_IN;
                 } else {
                     item->fade = 0;
-                    ret = ITEM_FADE_IN;
+                    nextState = ITEM_FADE_IN;
                 }
             }
         }
@@ -178,9 +178,9 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_ERASE:
         if (entering) {
             if (kind == 4) {
-                ret = ITEM_SLIDE_OUT;
+                nextState = ITEM_SLIDE_OUT;
             } else if (((u32)(id - BUTTON_FILE_A)) <= 2) {
-                ret = ITEM_FADE_IN;
+                nextState = ITEM_FADE_IN;
             }
         }
         break;
@@ -188,11 +188,11 @@ int ItemView_PickItemState(Ov007ItemView *view) {
     case BUTTONS_RECORDS:
         if (entering) {
             if (((u32)(id - BUTTON_FILE_A)) <= 2) {
-                ret = ITEM_FADE_OUT;
+                nextState = ITEM_FADE_OUT;
             }
         }
         break;
     }
 
-    return ret;
+    return nextState;
 }

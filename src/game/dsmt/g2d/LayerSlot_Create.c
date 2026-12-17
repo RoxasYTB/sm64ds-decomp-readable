@@ -3,7 +3,7 @@
 #include "Ov007LayerSlot.h"
 #include "Ov007MenuMem.h"
 
-extern void *MenuState_Create(int a);
+extern void *MenuState_Create(int initialState);
 extern void *MenuText_GetMainScreen(void);
 extern void *MenuText_GetSourceScreen(void);
 extern void BgList_Append(Ov007BgList *list, Ov007BgLayer *layer);

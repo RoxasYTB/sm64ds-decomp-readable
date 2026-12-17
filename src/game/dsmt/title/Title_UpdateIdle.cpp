@@ -10,7 +10,7 @@
 #include "nitro/fx/fx_cp.h"
 
 extern "C" void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
-extern int InputLock_IsSet(int i);
+extern int InputLock_IsSet(int index);
 extern "C" void Menu_Choose(int choice);
 
 /* TITLE_IDLE: the title waits for a choice. Every 70 frames one of the four

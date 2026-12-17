@@ -5,6 +5,6 @@
 #pragma long_calls on
 
 /* Frees a palette record (Palette_Create's). */
-void Palette_Free(void *p) {
-    MenuMem_Free(p);
+void Palette_Free(void *block) {
+    MenuMem_Free(block);
 }

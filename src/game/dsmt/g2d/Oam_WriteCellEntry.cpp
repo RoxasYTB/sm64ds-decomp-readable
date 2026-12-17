@@ -14,7 +14,7 @@ extern unsigned short gObjWidthTable[][4];
 extern unsigned short gObjHeightTable[][4];
 
 /* Writes one cell OAM entry to dst at its offset plus (xoff, yoff): mirrors
- * a non-affine entry per `flip` (the d7d7c/d7d94 tables give the OBJ width
+ * a non-affine entry per `flip` (the gObjWidthTable/gObjHeightTable tables give the OBJ width
  * and height), sets the affine matrix when affineIdx >= 0, the priority
  * and the mosaic bit. */
 void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,

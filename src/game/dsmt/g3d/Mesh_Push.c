@@ -2,10 +2,10 @@
 
 /* Pushes grid point (i, j) along z, lerping pushMin..pushMax by t (Q12),
  * unless the point is held; MeshScene_Poke's pokes. */
-void Mesh_Push(Ov007Mesh *mesh, int i, int j, int t) {
+void Mesh_Push(Ov007Mesh *mesh, int i, int j, int strength) {
     Ov007Follower *lr;
     int lo, hi;
-    int val;
+    int push;
 
     lr = mesh->grid->rowLists[j]->items[i];
 
@@ -15,13 +15,13 @@ void Mesh_Push(Ov007Mesh *mesh, int i, int j, int t) {
     hi = mesh->params.pushMax;
     lo = mesh->params.pushMin;
 
-    if (t >= 0x1000) {
-        val = hi;
-    } else if (t <= 0) {
-        val = lo;
+    if (strength >= 0x1000) {
+        push = hi;
+    } else if (strength <= 0) {
+        push = lo;
     } else {
-        val = (((s64)(0x1000 - t) * lo + (s64)t * hi) >> 12);
+        push = (((s64)(0x1000 - strength) * lo + (s64)strength * hi) >> 12);
     }
 
-    lr->force.z += val;
+    lr->force.z += push;
 }

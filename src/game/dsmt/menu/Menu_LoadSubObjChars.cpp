@@ -7,8 +7,8 @@
 extern void CharRecord_Load(Ov007CharRecord *rec, int target, unsigned int offset);
 extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
 extern "C" void *FileCache_Get(int idx);
-extern "C" Ov007CharRecord *CharRecord_CreateFromFile(int x);
-extern "C" void CharRecord_Free(void *p);
+extern "C" Ov007CharRecord *CharRecord_CreateFromFile(int charFile);
+extern "C" void CharRecord_Free(void *block);
 extern "C" void FileCache_Release(int idx);
 
 typedef char Ov007Work_display_must_be_at_0x74[(int)&((Ov007Work *)0)->display == 0x74 ? 1 : -1];

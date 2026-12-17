@@ -3,9 +3,9 @@
 
 /* Sizes the character and palette tables (Work_CreateDisplay asks for 4
  * and 6), zeroed. */
-void Display_AllocCharsAndPalettes(Ov007Display *display, int a, int b) {
-    display->characterCount = a;
-    display->paletteCount = b;
-    display->characters = MenuMem_AllocClear(0, a * sizeof(Ov007CharRecord *));
-    display->palettes = MenuMem_AllocClear(0, b * sizeof(Ov007Palette *));
+void Display_AllocCharsAndPalettes(Ov007Display *display, int charCount, int paletteCount) {
+    display->characterCount = charCount;
+    display->paletteCount = paletteCount;
+    display->characters = MenuMem_AllocClear(0, charCount * sizeof(Ov007CharRecord *));
+    display->palettes = MenuMem_AllocClear(0, paletteCount * sizeof(Ov007Palette *));
 }

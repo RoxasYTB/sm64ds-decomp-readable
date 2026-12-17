@@ -8,35 +8,35 @@ extern "C" void func_020469e8(void *, void *, int);
 
 /* Ticks the model's bone, texture-sequence and texture-SRT players and
  * applies each one's current frame of its animation. */
-void Model_StepAnims(Ov007Model *m) {
-    void *model = m->model;
+void Model_StepAnims(Ov007Model *self) {
+    void *model = self->model;
     Ov007AnimPlayer *animPlayer;
-    short idx;
-    animPlayer = m->boneAnim;
+    short anim;
+    animPlayer = self->boneAnim;
     if (animPlayer) {
         AnimPlayer_Update(animPlayer);
-        animPlayer = m->boneAnim;
-        idx = animPlayer->anim;
-        if (idx != -1) {
-            ((ModelComponents *)model)->UpdateBones(m->boneAnims[idx], animPlayer->frame);
+        animPlayer = self->boneAnim;
+        anim = animPlayer->anim;
+        if (anim != -1) {
+            ((ModelComponents *)model)->UpdateBones(self->boneAnims[anim], animPlayer->frame);
         }
     }
-    animPlayer = m->texSeqAnim;
+    animPlayer = self->texSeqAnim;
     if (animPlayer) {
         AnimPlayer_Update(animPlayer);
-        animPlayer = m->texSeqAnim;
-        idx = animPlayer->anim;
-        if (idx != -1) {
-            func_02046bbc(model, m->texSeqAnims[idx], animPlayer->frame);
+        animPlayer = self->texSeqAnim;
+        anim = animPlayer->anim;
+        if (anim != -1) {
+            func_02046bbc(model, self->texSeqAnims[anim], animPlayer->frame);
         }
     }
-    animPlayer = m->texSrtAnim;
+    animPlayer = self->texSrtAnim;
     if (animPlayer) {
         AnimPlayer_Update(animPlayer);
-        animPlayer = m->texSrtAnim;
-        idx = animPlayer->anim;
-        if (idx != -1) {
-            func_020469e8(model, m->texSrtAnims[idx], animPlayer->frame);
+        animPlayer = self->texSrtAnim;
+        anim = animPlayer->anim;
+        if (anim != -1) {
+            func_020469e8(model, self->texSrtAnims[anim], animPlayer->frame);
         }
     }
 }

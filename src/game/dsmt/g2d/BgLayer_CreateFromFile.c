@@ -7,24 +7,28 @@
 typedef struct Ov007ScreenBlock {
     int width;  /* 0x00: in tiles; becomes the BG layer's width */
     int height; /* 0x04: in tiles */
-    int w8;
-    int wc;
+    int unused08;
+    int unused0c;
 } Ov007ScreenBlock;
+
+/* The whole screen, in 8-pixel tiles. */
+#define SCREEN_TILES_X 32
+#define SCREEN_TILES_Y 24
 
 extern Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 width, u16 height);
 
-/* Builds a BG layer around file a's screen (a blank 0x20 x 0x18-tile layer
- * when there is no file). */
-Ov007BgLayer *BgLayer_CreateFromFile(int a, int b, int c) {
-    Ov007ScreenBlock f;
+/* Builds a BG layer around a screen file's tile map (a blank full-screen
+ * layer when there is no file). */
+Ov007BgLayer *BgLayer_CreateFromFile(int screenFile, int bg, int priority) {
+    Ov007ScreenBlock header;
     Ov007BinFile file;
     Ov007ScreenBlock *screenBlock;
 
-    if (a == 0) {
-        return BgLayer_Create(0, b, c, 32, 24);
+    if (screenFile == 0) {
+        return BgLayer_Create(0, bg, priority, SCREEN_TILES_X, SCREEN_TILES_Y);
     }
-    BinFile_Index(&file, a);
+    BinFile_Index(&file, screenFile);
     screenBlock = (Ov007ScreenBlock *)file.blockData[0];
-    f = *screenBlock;
-    return BgLayer_Create(screenBlock + 1, b, c, (u16)f.width, (u16)f.height);
+    header = *screenBlock;
+    return BgLayer_Create(screenBlock + 1, bg, priority, (u16)header.width, (u16)header.height);
 }

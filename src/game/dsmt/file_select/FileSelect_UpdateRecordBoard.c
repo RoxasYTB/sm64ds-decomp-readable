@@ -4,7 +4,7 @@
 #include "Ov007Settings.h"
 #include "Ov007LayerSlot.h"
 
-extern int Tween_Update(void *p);
+extern int Tween_Update(void *tween);
 extern void InputLock_Clear(int i);
 extern void FileSelect_ResetSlotChoice(void);
 extern void MessageWindow_Open(int kind);
@@ -40,9 +40,9 @@ void FileSelect_UpdateRecordBoard(void) {
         }
         switch (step->stateWork) {
         case 0: {
-            int idx = gMenuWork->selectedSlot;
-            if (idx != -1) {
-                if (fileUsed[idx] != 0) {
+            int selectedSlot = gMenuWork->selectedSlot;
+            if (selectedSlot != -1) {
+                if (fileUsed[selectedSlot] != 0) {
                     step->requestedState = FILE_RECORDS_SHOW;
                 } else {
                     gMenuWork->selectedSlot = -1;
@@ -66,15 +66,15 @@ void FileSelect_UpdateRecordBoard(void) {
             gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS;
             MenuText_DrawRecordBoard(gMenuWork->selectedSlot, gMenuWork->settings,
                                      gMenuWork->recordBoardAlt);
-            tween0->state = 1;
-            tween0->mode = 1;
+            tween0->state = TWEEN_RUNNING;
+            tween0->mode = TWEEN_STEP;
             tween0->t = 0;
             tween0->step = 0;
             tween0->from = 0;
             *tween0->out = tween0->from;
             tween0->to = 0;
-            tween1->state = 1;
-            tween1->mode = 1;
+            tween1->state = TWEEN_RUNNING;
+            tween1->mode = TWEEN_STEP;
             tween1->t = 0;
             tween1->step = 0x2000;
             tween1->from = 0x30000;
@@ -107,8 +107,8 @@ void FileSelect_UpdateRecordBoard(void) {
         }
         if (ticks == 0) {
             InputLock_Set(0);
-            tween0->state = 1;
-            tween0->mode = 1;
+            tween0->state = TWEEN_RUNNING;
+            tween0->mode = TWEEN_STEP;
             tween0->t = 0;
             tween0->step = 0x3000;
             tween0->from = 0;
@@ -133,15 +133,15 @@ void FileSelect_UpdateRecordBoard(void) {
                         MenuText_DrawRecordBoard(gMenuWork->targetSlot, gMenuWork->settings,
                                                  gMenuWork->recordBoardAlt);
                         scrollLayers = 1;
-                        tween0->state = 1;
-                        tween0->mode = 1;
+                        tween0->state = TWEEN_RUNNING;
+                        tween0->mode = TWEEN_STEP;
                         tween0->t = 0;
                         tween0->step = 0x3000;
                         tween0->from = fromX;
                         *tween0->out = tween0->from;
                         tween0->to = 0;
-                        tween1->state = 1;
-                        tween1->mode = 1;
+                        tween1->state = TWEEN_RUNNING;
+                        tween1->mode = TWEEN_STEP;
                         tween1->t = 0;
                         tween1->step = 0x1000;
                         tween1->from = 0x1000;
@@ -173,8 +173,8 @@ void FileSelect_UpdateRecordBoard(void) {
             } else {
                 RequestScreenFade(8, 8, 0);
                 gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS_PICK;
-                tween1->state = 1;
-                tween1->mode = 1;
+                tween1->state = TWEEN_RUNNING;
+                tween1->mode = TWEEN_STEP;
                 tween1->t = 0;
                 tween1->step = 0x2000;
                 tween1->from = 0x1000;

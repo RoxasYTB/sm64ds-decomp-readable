@@ -19,8 +19,8 @@ Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 width, u16 
 /* Frees a BG layer. Long-branch veneer: long_calls emits the pooled `ldr ip,[pc]; bx ip`
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
-void BgLayer_Free(void *p) {
-    MenuMem_Free(p);
+void BgLayer_Free(void *block) {
+    MenuMem_Free(block);
 }
 #pragma long_calls off
 

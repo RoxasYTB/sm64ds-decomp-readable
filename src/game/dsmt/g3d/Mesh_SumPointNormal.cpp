@@ -3,68 +3,68 @@
 extern "C" {
 typedef short s16;
 
-/* Sums into p the face normals (nrm, two per cell) of the cells around grid
+/* Sums into `sum` the face normals (two per cell) of the cells around grid
  * point (x, y); which triangles touch it depends on the row's parity. */
-void Mesh_SumPointNormal(s16 *p, s16 *nrm, int w1, int h1, int x, int y) {
-    int even = (y & 1) == 0;
-    int k = y * w1 + x;
-    s16(*t)[3] = (s16(*)[3])nrm;
-    s16 *cell = t[2 * k];
-    s16(*tc)[3] = (s16(*)[3])cell;
+void Mesh_SumPointNormal(s16 *sum, s16 *faceNormals, int cellColumns, int cellRows, int x, int y) {
+    int evenRow = (y & 1) == 0;
+    int pointIndex = y * cellColumns + x;
+    s16(*faceTable)[3] = (s16(*)[3])faceNormals;
+    s16 *ownFaces = faceTable[2 * pointIndex];
+    s16(*facesHere)[3] = (s16(*)[3])ownFaces;
 
-    p[2] = 0;
-    p[1] = p[2];
-    p[0] = p[1];
+    sum[2] = 0;
+    sum[1] = sum[2];
+    sum[0] = sum[1];
 
     if (x > 0) {
         if (y > 0) {
-            s16 *a = tc[(-1 - w1) * 2];
-            if (even) {
-                p[0] += a[0] + a[3];
-                p[1] += a[1] + a[4];
-                p[2] += a[2] + a[5];
+            s16 *upLeftFaces = facesHere[(-1 - cellColumns) * 2];
+            if (evenRow) {
+                sum[0] += upLeftFaces[0] + upLeftFaces[3];
+                sum[1] += upLeftFaces[1] + upLeftFaces[4];
+                sum[2] += upLeftFaces[2] + upLeftFaces[5];
             } else {
-                p[0] += a[3];
-                p[1] += a[4];
-                p[2] += a[5];
+                sum[0] += upLeftFaces[3];
+                sum[1] += upLeftFaces[4];
+                sum[2] += upLeftFaces[5];
             }
         }
-        if (y < h1) {
-            s16 *b = tc[-2];
-            if (even) {
-                p[0] += b[0] + b[3];
-                p[1] += b[1] + b[4];
-                p[2] += b[2] + b[5];
+        if (y < cellRows) {
+            s16 *leftFaces = facesHere[-2];
+            if (evenRow) {
+                sum[0] += leftFaces[0] + leftFaces[3];
+                sum[1] += leftFaces[1] + leftFaces[4];
+                sum[2] += leftFaces[2] + leftFaces[5];
             } else {
-                p[0] += b[3];
-                p[1] += b[4];
-                p[2] += b[5];
+                sum[0] += leftFaces[3];
+                sum[1] += leftFaces[4];
+                sum[2] += leftFaces[5];
             }
         }
     }
 
-    if (x < w1) {
+    if (x < cellColumns) {
         if (y > 0) {
-            s16 *c = tc[(0 - w1) * 2];
-            if (!even) {
-                p[0] += c[3] + c[0];
-                p[1] += c[4] + c[1];
-                p[2] += c[5] + c[2];
+            s16 *upFaces = facesHere[(0 - cellColumns) * 2];
+            if (!evenRow) {
+                sum[0] += upFaces[3] + upFaces[0];
+                sum[1] += upFaces[4] + upFaces[1];
+                sum[2] += upFaces[5] + upFaces[2];
             } else {
-                p[0] += c[0];
-                p[1] += c[1];
-                p[2] += c[2];
+                sum[0] += upFaces[0];
+                sum[1] += upFaces[1];
+                sum[2] += upFaces[2];
             }
         }
-        if (y < h1) {
-            if (!even) {
-                p[0] += cell[3] + cell[0];
-                p[1] += cell[4] + cell[1];
-                p[2] += cell[5] + cell[2];
+        if (y < cellRows) {
+            if (!evenRow) {
+                sum[0] += ownFaces[3] + ownFaces[0];
+                sum[1] += ownFaces[4] + ownFaces[1];
+                sum[2] += ownFaces[5] + ownFaces[2];
             } else {
-                p[0] += cell[0];
-                p[1] += cell[1];
-                p[2] += cell[2];
+                sum[0] += ownFaces[0];
+                sum[1] += ownFaces[1];
+                sum[2] += ownFaces[2];
             }
         }
     }

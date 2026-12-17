@@ -24,7 +24,10 @@ typedef struct Ov007StrokePath {
 
 typedef char Ov007StrokePath_size_must_be_48[sizeof(Ov007StrokePath) == 0x30 ? 1 : -1];
 
-enum { OV007_PATH_PLANAR = 0, OV007_PATH_HAS_PROGRESS = 1 };
+/* representation: x/y coordinate arrays, or one VecFx32 per point */
+enum { OV007_PATH_PLANAR = 0, OV007_PATH_SPATIAL = 1 };
+/* flags */
+enum { OV007_PATH_HAS_PROGRESS = 1 };
 
 /* The builders: an empty planar path (StrokePath_CreatePlanar), then one filled
  * from int or byte coordinate tables. */

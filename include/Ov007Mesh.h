@@ -52,7 +52,7 @@ typedef struct Ov007Mesh {
 
 typedef char Ov007Mesh_size_must_be_0x38[sizeof(Ov007Mesh) == 0x38 ? 1 : -1];
 
-/* The 0x2c-byte texture record ClearRecord fills (see unit020c1404). */
+/* The 0x2c-byte texture record ClearRecord fills (see dsmt_texture.cpp). */
 struct Ov007Texture;
 
 /* The 0x34-byte material MeshMaterial_Create copies from a template

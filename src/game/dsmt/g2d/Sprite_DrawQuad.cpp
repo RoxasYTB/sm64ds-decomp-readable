@@ -3,8 +3,8 @@
 #include "Ov007Sprite.h"
 #include "Ov007Texture.h"
 #include "nitro/fx/fx.h"
-extern "C" void Texture_BindPalette(Ov007Texture *tex);
-extern "C" void Sprite_EmitCells(int width, int height, fx32 s0, fx32 t0, int repeatU,
+extern "C" void Texture_BindPalette(Ov007Texture *texture);
+extern "C" void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU,
                                     int repeatV, u16 *tilemap, int texWidth);
 extern "C" int gSpriteQuadScale;
 #include "nitro/gx/g3imm_cmd.h"
@@ -14,80 +14,80 @@ extern "C" int gSpriteQuadScale;
  * operands. */
 
 /* Draws the sprite's textured quad in `color` at `alpha` (0-31) with
- * polygon id `polygonId`, offset by `vec`; `flags` is the sprite's
+ * polygon id `polygonId`, moved by `offset`; `flags` is the sprite's
  * drawFlags for the plain pass (Sprite_Draw passes 0 for its
  * shadow pass). */
-extern "C" void Sprite_DrawQuad(Ov007Sprite *s, u16 color, int alpha, int polygonId, int flags,
-                                    s16 *vec) {
-    int tw = 0;
+extern "C" void Sprite_DrawQuad(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags,
+                                    s16 *offset) {
+    int texelWidth = 0;
     u16 *tilemap;
-    u16 repeatU = s->repeatU;
-    u16 repeatV = s->repeatV;
-    int s0 = s->texS << 12;
-    int th = 0;
-    int t0 = s->texT << 12;
-    Ov007Texture *tex;
-    int texW;
-    int w;
-    int h;
+    u16 repeatU = sprite->repeatU;
+    u16 repeatV = sprite->repeatV;
+    int texS = sprite->texS << 12;
+    int texelHeight = 0;
+    int texT = sprite->texT << 12;
+    Ov007Texture *texture;
+    int textureWidth;
+    int quadWidth;
+    int quadHeight;
     int useColors;
 
     if (flags & 8) {
-        tilemap = s->tilemap;
+        tilemap = sprite->tilemap;
     } else {
         tilemap = 0;
     }
     if (alpha == 0) {
         return;
     }
-    tex = (Ov007Texture *)s->frames[s->frame];
+    texture = (Ov007Texture *)sprite->frames[sprite->frame];
     G3_Color(color);
-    if (tex != 0) {
-        tw = 8 << tex->sizeS;
-        th = 8 << tex->sizeT;
+    if (texture != 0) {
+        texelWidth = 8 << texture->sizeS;
+        texelHeight = 8 << texture->sizeT;
     }
-    tex->BindTexImageParam(1, s->texRepeat, s->texFlip, s->texColor0);
-    Texture_BindPalette(tex);
-    texW = tw;
-    REG_POLYGON_ATTR = s->polygonAttr | 0x80 | (polygonId << 24) | (alpha << 16);
-    if (tex != 0) {
+    texture->BindTexImageParam(1, sprite->texRepeat, sprite->texFlip, sprite->texColor0);
+    Texture_BindPalette(texture);
+    textureWidth = texelWidth;
+    REG_POLYGON_ATTR = sprite->polygonAttr | 0x80 | (polygonId << 24) | (alpha << 16);
+    if (texture != 0) {
         if (repeatU == 1) {
-            tw = s->width;
+            texelWidth = sprite->width;
         }
         if (repeatV == 1) {
-            th = s->height;
+            texelHeight = sprite->height;
         }
     }
     G3_PushMtx();
-    w = s->worldWidth;
-    h = s->worldHeight;
-    G3_Translate(vec[0] + -w / 2, vec[1] + -h / 2, vec[2]);
-    G3_Scale(FX_MUL(w, gSpriteQuadScale), FX_MUL(h, gSpriteQuadScale), 0x1000);
+    quadWidth = sprite->worldWidth;
+    quadHeight = sprite->worldHeight;
+    G3_Translate(offset[0] + -quadWidth / 2, offset[1] + -quadHeight / 2, offset[2]);
+    G3_Scale(FX_MUL(quadWidth, gSpriteQuadScale), FX_MUL(quadHeight, gSpriteQuadScale), FX32_ONE);
     if (((flags & 1) == 0) && ((flags & 2) == 0)) {
-        Sprite_EmitCells(tw, th, s0, t0, repeatU, repeatV, tilemap, texW);
+        Sprite_EmitCells(texelWidth, texelHeight, texS, texT, repeatU, repeatV, tilemap, textureWidth);
     } else {
-        useColors = s->drawFlags & 2;
+        useColors = sprite->drawFlags & 2;
         G3_Begin(GX_BEGIN_QUADS);
         if (useColors) {
-            G3_Color(s->cornerColors[0]);
+            G3_Color(sprite->cornerColors[0]);
         }
-        G3_TexCoord(s0, t0);
-        G3_Vtx(0, 0x1000, 0);
+        G3_TexCoord(texS, texT);
+        G3_Vtx(0, FX32_ONE, 0);
         if (useColors) {
-            G3_Color(s->cornerColors[1]);
+            G3_Color(sprite->cornerColors[1]);
         }
-        G3_TexCoord(s0, (th << 12) * repeatV + t0);
+        G3_TexCoord(texS, (texelHeight << 12) * repeatV + texT);
         G3_VtxYZ(0, 0);
         if (useColors) {
-            G3_Color(s->cornerColors[2]);
+            G3_Color(sprite->cornerColors[2]);
         }
-        G3_TexCoord((tw << 12) * repeatU + s0, (th << 12) * repeatV + t0);
-        G3_VtxXZ(0x1000, 0);
+        G3_TexCoord((texelWidth << 12) * repeatU + texS, (texelHeight << 12) * repeatV + texT);
+        G3_VtxXZ(FX32_ONE, 0);
         if (useColors) {
-            G3_Color(s->cornerColors[3]);
+            G3_Color(sprite->cornerColors[3]);
         }
-        G3_TexCoord((tw << 12) * repeatU + s0, t0);
-        G3_VtxYZ(0x1000, 0);
+        G3_TexCoord((texelWidth << 12) * repeatU + texS, texT);
+        G3_VtxYZ(FX32_ONE, 0);
         G3_End();
     }
     G3_PopMtx(1);

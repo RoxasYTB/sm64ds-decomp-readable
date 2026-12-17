@@ -1,7 +1,7 @@
 #include "Ov007StrokePath.h"
 #include "Ov007Picker.h"
 
-extern void StrokePath_Clear(void *p);
+extern void StrokePath_Clear(void *strokePath);
 
 /* Commits the stroke being drawn as the next group (Picker_CommitStrokeAt) and
  * clears the path. Returns 0 when there is nothing to commit or no free

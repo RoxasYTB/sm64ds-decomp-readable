@@ -1,7 +1,7 @@
 #include "Ov007StrokePath.h"
 #include "nitro/mi/memory.h"
 
-extern Ov007StrokePath *StrokePath_Create(int a, int b, int cc);
+extern Ov007StrokePath *StrokePath_Create(int representation, int capacity, int flags);
 extern void StrokePath_UpdateSegments(Ov007StrokePath *path);
 extern void StrokePath_UpdateExtrema(Ov007StrokePath *path);
 

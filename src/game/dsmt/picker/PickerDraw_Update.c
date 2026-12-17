@@ -2,15 +2,15 @@
 #include "Ov007Work.h"
 #include "Ov007Item.h"
 
-/* Returns the picker scene's states[0] (unit020b8f50). */
+/* Returns the picker scene's main state (dsmt_picker_scene.cpp). */
 extern Ov007MenuState *PickerScene_GetMainState(void);
 extern void InputLock_Clear(int i);
 extern void PickerScene_Update(void);
 
-/* Screen 3 update: steps the picker alongside states[1]: in state 0 it starts the picker
- * (state 1) and leaves once the picker reaches state 2; in state 1 it moves
- * the picker to state 2 and, once the picker reaches state 3, sends item view
- * 3's item to state 2. Then PickerScene_Update. */
+/* Updates the picker draw screen, stepping the picker scene with it: the first
+ * step starts the picker (its state 1) and moves on once the picker reaches
+ * state 2; the second moves the picker to state 2 and, once it reaches
+ * state 3, presses the show button. Then PickerScene_Update. */
 void PickerDraw_Update(void) {
     Ov007MenuState *menuState = gMenuWork->states[STATES_STEP];
     int state = menuState->currentState;
@@ -35,7 +35,7 @@ void PickerDraw_Update(void) {
         }
         picker = PickerScene_GetMainState();
         if (picker->currentState == 3)
-            gMenuWork->itemViews[3]->item->state->requestedState = 2;
+            gMenuWork->itemViews[BUTTON_PICKER_SHOW]->item->state->requestedState = ITEM_PRESSED;
         break;
     }
     PickerScene_Update();

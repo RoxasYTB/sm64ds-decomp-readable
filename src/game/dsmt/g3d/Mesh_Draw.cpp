@@ -11,9 +11,11 @@
  * left, which is the z, y, x load order the ROM shows for the translate. */
 
 extern "C" void Texture_BindPalette(Ov007Texture *tex);
-extern void Mesh_EmitSmooth(VecFx32 *vtx, Vector3_16 *nrm, s32 *tu, s32 *tv, s32 w, s32 h,
-                                s32 u0, s32 v0, s32 du, s32 dv, s32 su, s32 sv, s32 shift);
-extern void Mesh_EmitFlat(VecFx32 *vtx, Vector3_16 *nrm, s32 w, s32 h, s32 shift);
+extern void Mesh_EmitSmooth(VecFx32 *points, Vector3_16 *normals, s32 *texOffsetS, s32 *texOffsetT,
+                            s32 cellColumns, s32 cellRows, s32 texS, s32 texT, s32 texStepS,
+                            s32 texStepT, s32 texScaleS, s32 texScaleT, s32 shift);
+extern void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColumns, s32 cellRows,
+                          s32 shift);
 
 /* Draws the mesh (sMeshScene[0]) with one of its materials
  * ([1] or [2]): sets the material's light colours, texture and polygon

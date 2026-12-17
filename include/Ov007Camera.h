@@ -5,6 +5,13 @@
 #include "math/Matrix.h"
 #include "Ov007Tween.h"
 
+/* The DS screen in pixels; the menu cameras project onto it about its centre,
+ * with half the screen height as the focal length. */
+#define SCREEN_WIDTH 256
+#define SCREEN_HEIGHT 192
+#define SCREEN_CENTER_X (SCREEN_WIDTH / 2)
+#define SCREEN_CENTER_Y (SCREEN_HEIGHT / 2)
+
 /* Reconstructed layout and name, not recovered class identity. The 0xd8-byte
  * camera Camera_Create allocates (one per screen, Ov007Work::cameras)
  * and Camera_Reset resets:

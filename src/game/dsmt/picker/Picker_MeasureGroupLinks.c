@@ -9,28 +9,28 @@ extern void PointList_RemeasureLinks(Ov007PointList *list);
  * (groupPointCopies): the head link from the group's first point to the
  * point headLinkGroups/headLinkPoints names, the tail link from its last
  * point. Without it, every link is measured between its followers. */
-void Picker_MeasureGroupLinks(Ov007Picker *t, int idx, int flag) {
+void Picker_MeasureGroupLinks(Ov007Picker *self, int groupIndex, int flag) {
     Ov007Link *link;
     if (flag) {
-        PointList_SetRestFromPoints(t->pointLists[idx], t->groupPointCopies[idx]);
-        if (t->groupCount <= 1)
+        PointList_SetRestFromPoints(self->pointLists[groupIndex], self->groupPointCopies[groupIndex]);
+        if (self->groupCount <= 1)
             return;
-        link = t->headLinks[idx];
-        VEC_Subtract(t->groupPointCopies[idx],
-                     &t->groupPointCopies[t->headLinkGroups[idx]][t->headLinkPoints[idx]], &link->dir);
+        link = self->headLinks[groupIndex];
+        VEC_Subtract(self->groupPointCopies[groupIndex],
+                     &self->groupPointCopies[self->headLinkGroups[groupIndex]][self->headLinkPoints[groupIndex]], &link->dir);
         link->length = VEC_Mag(&link->dir);
-        link = t->tailLinks[idx];
-        VEC_Subtract(&t->groupPointCopies[idx][t->groups[idx]->pointCount - 1],
-                     &t->groupPointCopies[t->tailLinkGroups[idx]][t->tailLinkPoints[idx]], &link->dir);
+        link = self->tailLinks[groupIndex];
+        VEC_Subtract(&self->groupPointCopies[groupIndex][self->groups[groupIndex]->pointCount - 1],
+                     &self->groupPointCopies[self->tailLinkGroups[groupIndex]][self->tailLinkPoints[groupIndex]], &link->dir);
         link->length = VEC_Mag(&link->dir);
     } else {
-        PointList_RemeasureLinks(t->pointLists[idx]);
-        if (t->groupCount <= 1)
+        PointList_RemeasureLinks(self->pointLists[groupIndex]);
+        if (self->groupCount <= 1)
             return;
-        link = t->headLinks[idx];
+        link = self->headLinks[groupIndex];
         VEC_Subtract(link->from->target, link->to->target, &link->dir);
         link->length = VEC_Mag(&link->dir);
-        link = t->tailLinks[idx];
+        link = self->tailLinks[groupIndex];
         VEC_Subtract(link->from->target, link->to->target, &link->dir);
         link->length = VEC_Mag(&link->dir);
     }

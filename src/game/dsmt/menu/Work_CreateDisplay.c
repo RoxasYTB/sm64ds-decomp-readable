@@ -8,14 +8,14 @@ extern int gMenuScreenFiles[];
 extern u8 gMenuBgLayerPlacement[][2];
 
 extern Ov007Display *Display_Create(int maskMain, int maskSub);
-extern void Display_AllocCharsAndPalettes(Ov007Display *d, int a, int b);
-extern Ov007CharRecord *CharRecord_CreateFromFile(int x);
-extern Ov007Palette *Palette_CreateFromFile(int x);
-extern void Display_AllocSpriteBanks(Ov007Display *d, int n);
-extern Ov007SpriteBank *SpriteBank_CreateFromFile(int arg);
+extern void Display_AllocCharsAndPalettes(Ov007Display *display, int charCount, int paletteCount);
+extern Ov007CharRecord *CharRecord_CreateFromFile(int charFile);
+extern Ov007Palette *Palette_CreateFromFile(int paletteFile);
+extern void Display_AllocSpriteBanks(Ov007Display *display, int count);
+extern Ov007SpriteBank *SpriteBank_CreateFromFile(int spriteFile);
 extern struct Ov007ItemNode *ItemNode_Create(int index);
-extern void Display_AllocBgLayers(Ov007Display *d, int n);
-extern Ov007BgLayer *BgLayer_CreateFromFile(int a, int b, int display);
+extern void Display_AllocBgLayers(Ov007Display *display, int count);
+extern Ov007BgLayer *BgLayer_CreateFromFile(int screenFile, int bg, int priority);
 extern struct Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer);
 
 /* Builds the display record and fills its tables: 4 character and 6

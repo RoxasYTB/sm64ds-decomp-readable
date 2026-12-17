@@ -14,8 +14,8 @@ Ov007Pad *Pad_Create(void) {
 /* Frees the pad record. Long-branch veneer: long_calls emits the pooled `ldr ip,[pc]; bx ip`
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
-void Pad_Free(void *p) {
-    MenuMem_Free(p);
+void Pad_Free(void *block) {
+    MenuMem_Free(block);
 }
 #pragma long_calls off
 

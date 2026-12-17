@@ -11,44 +11,44 @@
  * Sprite_SizeForCamera (world size), Sprite_LoadTransform (transform),
  * Sprite_Draw (draw + drop shadow) and Sprite_DrawQuad (quad). */
 typedef struct Ov007Sprite {
-    s32 drawFlags;   /* 0x00: c4684: 1|2 plain quad, 2 corner colours; c421c: 4 shadow; 8 tilemap */
-    s32 screenX;     /* 0x04: c4388 -> Camera_Unproject centres it on 0x80000 (128 px) */
-    s32 screenY;     /* 0x08: c4388 -> Camera_Unproject centres it on 0x60000 (96 px) */
-    u16 width;       /* 0x0c: pixels; c43bc scales it, c4684 uses it as the texel width */
+    s32 drawFlags;   /* 0x00: Sprite_DrawQuad: 1|2 plain quad, 2 corner colours; Sprite_Draw: 4 shadow; 8 tilemap */
+    s32 screenX;     /* 0x04: Sprite_PlaceInWorld -> Camera_Unproject centres it on 0x80000 (128 px) */
+    s32 screenY;     /* 0x08: Sprite_PlaceInWorld -> Camera_Unproject centres it on 0x60000 (96 px) */
+    u16 width;       /* 0x0c: pixels; Sprite_SizeForCamera scales it, Sprite_DrawQuad uses it as the texel width */
     u16 height;      /* 0x0e */
-    s32 depth;       /* 0x10: c4388 view z; c43bc scales width/height by |depth| */
-    VecFx32 pos;     /* 0x14: c4388 writes the world position, c42f8 translates by it */
-    s32 worldWidth;  /* 0x20: c43bc result; c4684 quad width */
+    s32 depth;       /* 0x10: Sprite_PlaceInWorld view z; Sprite_SizeForCamera scales width/height by |depth| */
+    VecFx32 pos;     /* 0x14: Sprite_PlaceInWorld writes the world position, Sprite_LoadTransform translates by it */
+    s32 worldWidth;  /* 0x20: Sprite_SizeForCamera result; Sprite_DrawQuad quad width */
     s32 worldHeight; /* 0x24 */
-    VecFx32 posOffset;   /* 0x28: c42f8 adds it to pos */
-    u16 rotX;            /* 0x34: c42f8 rotation angles */
+    VecFx32 posOffset;   /* 0x28: Sprite_LoadTransform adds it to pos */
+    u16 rotX;            /* 0x34: Sprite_LoadTransform rotation angles */
     u16 rotY;            /* 0x36 */
     u16 rotZ;            /* 0x38 */
     char pad_3a[2];      /* 0x3a */
-    s32 scaleX;          /* 0x3c: c42f8 MTX_SCALE */
+    s32 scaleX;          /* 0x3c: Sprite_LoadTransform MTX_SCALE */
     s32 scaleY;          /* 0x40 */
-    u16 color;           /* 0x44: c421c -> c4684 COLOR */
-    u16 cornerColors[4]; /* 0x46: c4684 per-vertex COLOR when drawFlags & 2 */
-    u8 polygonId;        /* 0x4e: c421c -> c4684 POLYGON_ATTR bits 24-29 */
+    u16 color;           /* 0x44: Sprite_Draw -> Sprite_DrawQuad COLOR */
+    u16 cornerColors[4]; /* 0x46: Sprite_DrawQuad per-vertex COLOR when drawFlags & 2 */
+    u8 polygonId;        /* 0x4e: Sprite_Draw -> Sprite_DrawQuad POLYGON_ATTR bits 24-29 */
     char pad_4f;         /* 0x4f */
-    s32 alpha;           /* 0x50: Q12; c421c passes (alpha >> 12) & 0xff as POLYGON_ATTR alpha */
-    s32 polygonAttr;     /* 0x54: c4684 ORs it into POLYGON_ATTR */
-    u16 frameCount;      /* 0x58: c44e4 sizes frames[] by it */
-    u16 frame;           /* 0x5a: c4684 draws frames[frame] */
+    s32 alpha;           /* 0x50: Q12; Sprite_Draw passes (alpha >> 12) & 0xff as POLYGON_ATTR alpha */
+    s32 polygonAttr;     /* 0x54: Sprite_DrawQuad ORs it into POLYGON_ATTR */
+    u16 frameCount;      /* 0x58: Sprite_Create sizes frames[] by it */
+    u16 frame;           /* 0x5a: Sprite_DrawQuad draws frames[frame] */
     void **frames;       /* 0x5c: texture records (mgr textures[] entries) */
-    u16 repeatU;         /* 0x60: c4684 texture repeat count; 1 means use width */
+    u16 repeatU;         /* 0x60: Sprite_DrawQuad texture repeat count; 1 means use width */
     u16 repeatV;         /* 0x62: 1 means use height */
     s32 texRepeat;       /* 0x64: BindTexImageParam `repeat` */
     s32 texFlip;         /* 0x68: BindTexImageParam `flip` */
     s32 texColor0;       /* 0x6c: BindTexImageParam `color0` */
-    s16 texS;            /* 0x70: c4684 texel origin */
+    s16 texS;            /* 0x70: Sprite_DrawQuad texel origin */
     s16 texT;            /* 0x72 */
-    s32 shadowScaleX;    /* 0x74: c421c second, black, offset pass: medium-confidence "shadow" */
+    s32 shadowScaleX;    /* 0x74: Sprite_Draw second, black, offset pass: medium-confidence "shadow" */
     s32 shadowScaleY;    /* 0x78 */
     u8 shadowAlphaDrop;  /* 0x7c: subtracted from the alpha for the shadow pass */
     u8 shadowPolygonId;  /* 0x7d */
-    VecFx16 shadowOffset; /* 0x7e: c421c passes it as the shadow pass's vector */
-    u16 *tilemap;        /* 0x84: c4684 tile map when drawFlags & 8 */
+    VecFx16 shadowOffset; /* 0x7e: Sprite_Draw passes it as the shadow pass's vector */
+    u16 *tilemap;        /* 0x84: Sprite_DrawQuad tile map when drawFlags & 8 */
 } Ov007Sprite;
 
 typedef char Ov007Sprite_size_must_be_0x88[sizeof(Ov007Sprite) == 0x88 ? 1 : -1];

@@ -2,7 +2,7 @@
 #include "Ov007MenuMem.h"
 
 extern void PointList_Clear(Ov007PointList *list);
-extern Ov007Follower *Follower_Create(VecFx32 *p, int q);
+extern Ov007Follower *Follower_Create(VecFx32 *target, int mass);
 extern Ov007Link *Link_Create(void);
 
 /* Builds a list of count points and the links between them. With flags bit
@@ -19,18 +19,18 @@ Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int f
     list->count = count;
     list->flags = flags;
     list->items = MenuMem_Alloc(0, list->count * 4);
-    if (list->flags & 1) {
+    if (list->flags & POINTLIST_OWNS_POINTS) {
         for (i = 0; i < list->count; i++)
             list->items[i] = Follower_Create(0, pointMass);
     }
     if (count > 1) {
-        int n;
+        int linkCount;
         if (list->count <= 1)
-            n = 0;
+            linkCount = 0;
         else
-            n = list->count - ((list->flags & 2) ? 0 : 1);
-        list->links = MenuMem_Alloc(0, n * 4);
-        for (i = 0; i < n; i++)
+            linkCount = list->count - ((list->flags & POINTLIST_CLOSED) ? 0 : 1);
+        list->links = MenuMem_Alloc(0, linkCount * 4);
+        for (i = 0; i < linkCount; i++)
             list->links[i] = Link_Create();
     }
     return list;

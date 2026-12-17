@@ -10,33 +10,33 @@ void StrokePath_Clear(Ov007StrokePath *strokePath) {
     strokePath->pointCount = 0;
     switch (strokePath->representation) {
     case OV007_PATH_PLANAR: {
-        volatile int a = 0;
-        MI_CpuFill32(strokePath->xCoords, a, strokePath->capacity << 2);
+        volatile int zero = 0;
+        MI_CpuFill32(strokePath->xCoords, zero, strokePath->capacity << 2);
         {
-            volatile int b = 0;
-            MI_CpuFill32(strokePath->yCoords, b, strokePath->capacity << 2);
+            volatile int zeroToo = 0;
+            MI_CpuFill32(strokePath->yCoords, zeroToo, strokePath->capacity << 2);
         }
         break;
     }
     case 1: {
-        volatile int a = 0;
-        MI_CpuFill32(strokePath->pointStorage, a, strokePath->capacity * 0xc);
+        volatile int zero = 0;
+        MI_CpuFill32(strokePath->pointStorage, zero, strokePath->capacity * 0xc);
         break;
     }
     }
     switch (strokePath->representation) {
     case OV007_PATH_PLANAR: {
-        volatile u16 a = 0;
-        MI_CpuFill16(strokePath->segmentAngles, a, strokePath->capacity << 1);
+        volatile u16 zero = 0;
+        MI_CpuFill16(strokePath->segmentAngles, zero, strokePath->capacity << 1);
     }
     case 1:
     default: {
-        volatile int b = 0;
-        MI_CpuFill32(strokePath->segmentLengths, b, strokePath->capacity << 2);
+        volatile int zeroToo = 0;
+        MI_CpuFill32(strokePath->segmentLengths, zeroToo, strokePath->capacity << 2);
     }
     }
     if (strokePath->flags & OV007_PATH_HAS_PROGRESS) {
-        volatile int a = 0;
-        MI_CpuFill32(strokePath->progressThresholds, a, strokePath->capacity << 2);
+        volatile int zero = 0;
+        MI_CpuFill32(strokePath->progressThresholds, zero, strokePath->capacity << 2);
     }
 }

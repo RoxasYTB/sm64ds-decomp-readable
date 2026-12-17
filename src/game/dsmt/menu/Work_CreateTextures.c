@@ -1,14 +1,13 @@
 #include "Ov007Work.h"
 
-extern void *FileCache_Get(int n);
-extern void *Texture_CreateFromBmd(void *a, int b);
+extern void *FileCache_Get(int slot);
+extern void *Texture_CreateFromBmd(void *bmd, int index);
 
-/* Builds the 11 textures of the BMD that FileCache_Get loads as file
- * 0x16. */
+/* Builds the menu's textures from the menu textures BMD. */
 void Work_CreateTextures(void) {
     int i;
-    void *n = FileCache_Get(0x16);
-    for (i = 0; i < 11; i++) {
-        gMenuWork->textures[i] = Texture_CreateFromBmd(n, i);
+    void *menuTextures = FileCache_Get(FILE_SLOT_MENU_TEXTURES);
+    for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
+        gMenuWork->textures[i] = Texture_CreateFromBmd(menuTextures, i);
     }
 }

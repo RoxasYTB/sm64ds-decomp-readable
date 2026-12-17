@@ -3,7 +3,7 @@
 
 extern "C" {
 
-void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
 
 /* Places a sprite in the world: unprojects its screen position at its depth
  * through the camera into pos. */

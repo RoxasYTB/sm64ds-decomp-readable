@@ -3,32 +3,31 @@
 #include "nitro/cp/sqrt.h"
 #include "math/CalcLib.h"
 
-/* recovered: shared common types */
-/* The index of the point of arr nearest target (squared distance), its
- * distance in *out when out is set; -1 when it lies beyond maxDist
- * (a negative maxDist accepts any). */
-extern "C" int Math_FindNearestPoint(VecFx32 *arr, int count, VecFx32 *target, int maxDist,
-                                   int *out) {
+/* The index of the point nearest target and its distance in *outDistance
+ * (when given); -1 when it is farther than maxDistance (a negative
+ * maxDistance accepts any distance). */
+extern "C" int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDistance,
+                                   int *outDistance) {
     VecFx32 diff;
-    long long d2;
+    long long distanceSquared;
     int i;
-    int bestIdx;
-    long long best = 0x7fffffffffffffffLL;
+    int nearest;
+    long long nearestSquared = 0x7fffffffffffffffLL;
     for (i = 0; i < count; i++) {
-        VEC_Subtract(arr, target, &diff);
-        d2 = (long long)diff.x * diff.x + (long long)diff.y * diff.y + (long long)diff.z * diff.z;
-        arr++;
-        if (d2 < best) {
-            bestIdx = i;
-            best = d2;
+        VEC_Subtract(points, target, &diff);
+        distanceSquared = (long long)diff.x * diff.x + (long long)diff.y * diff.y + (long long)diff.z * diff.z;
+        points++;
+        if (distanceSquared < nearestSquared) {
+            nearest = i;
+            nearestSquared = distanceSquared;
         }
     }
-    if (maxDist < 0 || (long long)maxDist * maxDist >= best) {
-        CP_SetSqrt64((u64)best << 2);
-        if (out != 0) {
-            *out = ((s32)CP_GetSqrtResult32() + 1) >> 1;
+    if (maxDistance < 0 || (long long)maxDistance * maxDistance >= nearestSquared) {
+        CP_SetSqrt64((u64)nearestSquared << 2);
+        if (outDistance != 0) {
+            *outDistance = ((s32)CP_GetSqrtResult32() + 1) >> 1;
         }
-        return bestIdx;
+        return nearest;
     }
     return -1;
 }

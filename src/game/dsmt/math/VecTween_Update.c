@@ -20,19 +20,19 @@ static inline int TweenLerp(int t, int from, int to) {
  * at most step. Returns 1 once it has arrived (state 3). */
 int VecTween_Update(Ov007VecTween *vecTween) {
     VecFx32 diff;
-    if (vecTween->state == 2) {
-        vecTween->state = 3;
+    if (vecTween->state == TWEEN_ARRIVED) {
+        vecTween->state = TWEEN_DONE;
     }
-    if (vecTween->state == 1) {
+    if (vecTween->state == TWEEN_RUNNING) {
         switch (vecTween->mode) {
-        case 0:
+        case TWEEN_BLEND:
             vecTween->out->x = TweenLerp(vecTween->t, vecTween->from.x, vecTween->to.x);
             vecTween->out->y = TweenLerp(vecTween->t, vecTween->from.y, vecTween->to.y);
             vecTween->out->z = TweenLerp(vecTween->t, vecTween->from.z, vecTween->to.z);
             Tween_StepBlend(vecTween);
             break;
 
-        case 1: {
+        case TWEEN_STEP: {
             VecFx32 *dst = vecTween->out;
             int step = vecTween->step;
             int ok; /* stays a flag: setting state inside the arm shrinks it (0x170) */
@@ -46,12 +46,12 @@ int VecTween_Update(Ov007VecTween *vecTween) {
                 ok = 0;
             }
             if (ok) {
-                vecTween->state = 2;
+                vecTween->state = TWEEN_ARRIVED;
             }
             break;
         }
         }
     }
 
-    return vecTween->state == 3;
+    return vecTween->state == TWEEN_DONE;
 }

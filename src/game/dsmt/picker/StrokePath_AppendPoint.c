@@ -1,11 +1,11 @@
 #include "Ov007StrokePath.h"
 #include "nitro/fx/fx.h"
 
-extern int StrokePath_AcceptsPoint(Ov007StrokePath *path, const VecFx32 *a, const VecFx32 *b,
-                               int minLen, int maxLen);
-extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int n);
-extern int StrokePath_IsGentleTurn(Ov007StrokePath *path, int idx, int angle);
-extern void StrokePath_RemovePoint(Ov007StrokePath *path, int idx);
+extern int StrokePath_AcceptsPoint(Ov007StrokePath *path, const VecFx32 *point, const VecFx32 *last,
+                                   int minLen, int maxLen);
+extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int pointIndex);
+extern int StrokePath_IsGentleTurn(Ov007StrokePath *path, int pointIndex, int maxDegrees);
+extern void StrokePath_RemovePoint(Ov007StrokePath *path, int pointIndex);
 
 /* Appends point (x, y) to a planar path when StrokePath_AcceptsPoint accepts its
  * distance from the last point, and computes its segment. If the path

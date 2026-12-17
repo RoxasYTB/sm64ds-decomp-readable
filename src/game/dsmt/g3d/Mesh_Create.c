@@ -19,18 +19,21 @@ extern void Mesh_UpdateNormals(Ov007Mesh *mesh);
  *
  * The link table holds one Ov007Link * per cell but is allocated
  * sizeof(Ov007Link) bytes per cell, six times what it uses. */
+/* The square root of 2 in fixed point. */
+#define FX_SQRT2 0x16a1
+
 Ov007Mesh *Mesh_Create(int columns, int rows, int width, Ov007MeshParams *params) {
-    int cellWidth, cellHeight, t, halfWidth, halfHeight, cellRows, cellColumns, j, i;
+    int cellWidth, cellHeight, diagonal, halfWidth, halfHeight, cellRows, cellColumns, j, i;
     Ov007Mesh *mesh;
 
     mesh = (Ov007Mesh *)MenuMem_Alloc(0, sizeof(Ov007Mesh));
     cellColumns = columns - 1;
     cellWidth = FX_DivS32(width, cellColumns);
-    t = FX_MUL(width, 0x16a1);
-    cellHeight = FX_DivS32(t / 2, cellColumns);
+    diagonal = FX_MUL(width, FX_SQRT2);
+    cellHeight = FX_DivS32(diagonal / 2, cellColumns);
     {
-        int n = columns - 1;
-        cellColumns = n;
+        int columnCells = columns - 1;
+        cellColumns = columnCells;
     }
     halfWidth = (cellWidth * cellColumns) / 2;
     cellRows = rows - 1;
@@ -73,7 +76,7 @@ Ov007Mesh *Mesh_Create(int columns, int rows, int width, Ov007MeshParams *params
                 if (cellColumns > 0) {
                     do {
                         int i2mod = i % 2;
-                        int t = i2mod;
+                        int diagonal = i2mod;
                         int i2p1 = i + 1;
                         int sum = j + columns;
                         if (i2mod == 0) {

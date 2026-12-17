@@ -1,40 +1,39 @@
 #include "Ov007MenuMem.h"
-
-
-
-struct S {
-    int state;        /* +0 */
+#include "Ov007StrokePath.h"
+struct StrokePathWords {
+    int representation; /* +0 */
     int flags;        /* +4 */
     int pad08;
     int pad0c;
     int pad10;
     int pad14;
-    void *p18;        /* +0x18 */
-    void *p1c;        /* +0x1c */
-    void *p20;        /* +0x20 */
-    void *p24;        /* +0x24 */
-    void *p28;        /* +0x28 */
-    void *p2c;        /* +0x2c */
+    void *segmentLengths;        /* +0x18 */
+    void *segmentAngles;        /* +0x1c */
+    void *progressThresholds;        /* +0x20 */
+    void *xCoords;        /* +0x24 */
+    void *yCoords;        /* +0x28 */
+    void *pointStorage;        /* +0x2c */
 };
 
-/* Frees a stroke path (struct S is Ov007StrokePath seen as words: p18
- * segmentLengths, p1c segmentAngles, p20 progressThresholds, p24/p28 x/yCoords,
- * p2c pointStorage): the tables its representation has, the thresholds when
- * flags & OV007_PATH_HAS_PROGRESS, then the path. */
-void StrokePath_Destroy(struct S *s)
+/* Frees a stroke path: the tables its representation keeps (separate x and
+ * y coordinates with angles for a planar path, else one point array), its
+ * segment lengths, its progress thresholds when it has them, then the path.
+ * The path is read through StrokePathWords, Ov007StrokePath's layout seen
+ * as plain words. */
+void StrokePath_Destroy(struct StrokePathWords *path)
 {
-    switch (s->state) {
-    case 0:
-        MenuMem_Free(s->p24);
-        MenuMem_Free(s->p28);
-        MenuMem_Free(s->p1c);
+    switch (path->representation) {
+    case OV007_PATH_PLANAR:
+        MenuMem_Free(path->xCoords);
+        MenuMem_Free(path->yCoords);
+        MenuMem_Free(path->segmentAngles);
         break;
-    case 1:
-        MenuMem_Free(s->p2c);
+    case OV007_PATH_SPATIAL:
+        MenuMem_Free(path->pointStorage);
         break;
     }
-    MenuMem_Free(s->p18);
-    if (s->flags & 1)
-        MenuMem_Free(s->p20);
-    MenuMem_Free(s);
+    MenuMem_Free(path->segmentLengths);
+    if (path->flags & OV007_PATH_HAS_PROGRESS)
+        MenuMem_Free(path->progressThresholds);
+    MenuMem_Free(path);
 }

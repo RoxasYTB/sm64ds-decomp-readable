@@ -21,27 +21,28 @@ typedef char Ov007CharBlock_size_must_be_0xc[sizeof(Ov007CharBlock) == 0xc ? 1 :
 
 extern Ov007CharRecord *CharRecord_Create(const void *tiles, int width, int height, int is8bpp);
 
-/* Builds the character record for file x: its tiles follow block 0's header. */
-Ov007CharRecord *CharRecord_CreateFromFile(int x) {
-    Ov007BinFile buf;
-    Ov007CharBlock *ip;
-    unsigned char a;
-    unsigned char b;
-    unsigned char c;
-    Bool d;
+/* Builds the character record of a character file (none for no file): its
+ * tiles follow block 0's header. */
+Ov007CharRecord *CharRecord_CreateFromFile(int charFile) {
+    Ov007BinFile binFile;
+    Ov007CharBlock *block;
+    unsigned char is8bppByte;
+    unsigned char width;
+    unsigned char height;
+    Bool is8bpp;
 
-    if (x == 0) {
+    if (charFile == 0) {
         return 0;
     }
-    BinFile_Index(&buf, x);
-    ip = (Ov007CharBlock *)buf.blockData[0];
-    a = ip->is8bpp;
-    b = ip->width;
-    c = ip->height;
-    if (a == 0) {
-        d = FALSE;
+    BinFile_Index(&binFile, charFile);
+    block = (Ov007CharBlock *)binFile.blockData[0];
+    is8bppByte = block->is8bpp;
+    width = block->width;
+    height = block->height;
+    if (is8bppByte == 0) {
+        is8bpp = FALSE;
     } else {
-        d = TRUE;
+        is8bpp = TRUE;
     }
-    return CharRecord_Create(ip + 1, b, c, d);
+    return CharRecord_Create(block + 1, width, height, is8bpp);
 }

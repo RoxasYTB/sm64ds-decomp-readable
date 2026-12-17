@@ -5,26 +5,26 @@
 extern "C" {
 extern void PointList_Destroy(Ov007PointList *list);
 /* A long-branch veneer to MenuMem_Free, the free hook. */
-extern void Link_Free(void *p);
+extern void Link_Free(void *block);
 extern void StrokePath_Destroy(void *path);
 }
 
-/* Frees committed group idx, if there is one: its point list, its points
+/* Frees a committed group, if there is one: its point list, its points
  * and their rest copies, its links, its stroke, its head and tail links. */
-extern "C" void Picker_FreeGroup(Ov007Picker *c, int idx) {
-    if (c->groups[idx] == 0)
+extern "C" void Picker_FreeGroup(Ov007Picker *self, int groupIndex) {
+    if (self->groups[groupIndex] == 0)
         return;
-    PointList_Destroy(c->pointLists[idx]);
-    MenuMem_Free(c->groupPoints[idx]);
-    MenuMem_Free(c->groupPointCopies[idx]);
+    PointList_Destroy(self->pointLists[groupIndex]);
+    MenuMem_Free(self->groupPoints[groupIndex]);
+    MenuMem_Free(self->groupPointCopies[groupIndex]);
     {
         int i;
-        for (i = 0; i < c->groups[idx]->pointCount; i++)
-            Link_Free(c->groupLinks[idx][i]);
+        for (i = 0; i < self->groups[groupIndex]->pointCount; i++)
+            Link_Free(self->groupLinks[groupIndex][i]);
     }
-    StrokePath_Destroy(c->groups[idx]);
-    MenuMem_Free(c->groupLinks[idx]);
-    Link_Free(c->headLinks[idx]);
-    Link_Free(c->tailLinks[idx]);
-    c->groups[idx] = 0;
+    StrokePath_Destroy(self->groups[groupIndex]);
+    MenuMem_Free(self->groupLinks[groupIndex]);
+    Link_Free(self->headLinks[groupIndex]);
+    Link_Free(self->tailLinks[groupIndex]);
+    self->groups[groupIndex] = 0;
 }

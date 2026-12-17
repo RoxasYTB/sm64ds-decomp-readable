@@ -34,7 +34,7 @@ typedef struct Ov007Pad {
 } Ov007Pad;
 
 /* The pad's inputLock word. Pad_Update clears bit 0, and the ov007 menu
- * (unit020b2cdc.cpp) sets it, by reading the word again through this
+ * (dsmt_cursor.cpp) sets it, by reading the word again through this
  * accessor: the cartridge reloads it after the earlier test has read it.
  * Measured in Pad_Update (#821 r20): `&= ~1` and its spellings are a word
  * longer, an (int) cast or int local on a plain read folds the reload into

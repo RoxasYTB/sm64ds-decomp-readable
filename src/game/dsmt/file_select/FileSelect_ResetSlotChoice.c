@@ -17,8 +17,8 @@ void FileSelect_ResetSlotChoice(void) {
     gMenuWork->recordBoardAlt = 0;
     gMenuWork->tweenOut[0] = 0x20000;
     gMenuWork->tweenOut[1] = 0x30000;
-    gMenuWork->tweens[0]->state = 0;
-    gMenuWork->tweens[1]->state = 0;
+    gMenuWork->tweens[0]->state = TWEEN_IDLE;
+    gMenuWork->tweens[1]->state = TWEEN_IDLE;
     BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
     BgLayer_Scroll(gMenuWork->layerSlots[7]->layer, 0, 0, 0);
 }

@@ -5,6 +5,6 @@
 #pragma long_calls on
 
 /* Frees a character record (CharRecord_Create's). */
-void CharRecord_Free(void *p) {
-    MenuMem_Free(p);
+void CharRecord_Free(void *block) {
+    MenuMem_Free(block);
 }

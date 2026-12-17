@@ -5,7 +5,7 @@
 
 extern int StrokePath_AppendPoint(Ov007StrokePath *path, int x, int y, int minLen, int maxLen,
                                int minTurn);
-extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
 
 /* Appends screen point (x, y), in pixels, to the stroke being drawn. When
  * StrokePath_AppendPoint takes it, the point gets `progress` as its progress
@@ -13,7 +13,7 @@ extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *
  * distance, into pathPoints. Returns 1 if the point was added, 0 if it was
  * refused and 2 once maxPoints is reached. */
 int Picker_AppendPoint(Ov007Picker *picker, int x, int y, int progress) {
-    int ret = 0;
+    int added = 0;
     Ov007StrokePath *path = picker->path;
     if (picker->totalPoints < picker->maxPoints) {
         int last = path->pointCount - 1;
@@ -25,10 +25,10 @@ int Picker_AppendPoint(Ov007Picker *picker, int x, int y, int progress) {
             picker->totalPoints++;
             Camera_Unproject(picker->camera, path->xCoords[idx], path->yCoords[idx],
                                 -picker->camera->distance, &picker->pathPoints[idx]);
-            ret = 1;
+            added = 1;
         }
     } else {
-        ret = 2;
+        added = 2;
     }
-    return ret;
+    return added;
 }

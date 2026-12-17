@@ -4,8 +4,8 @@
 extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAll(void);
 extern void Menu_LoadScreenSet(int i);
-extern void Menu_ShowBgLayerSet(int i);
-extern void Menu_SetupScene3D(int i);
+extern void Menu_ShowBgLayerSet(int sel);
+extern void Menu_SetupScene3D(int scene);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void FileSelect_CountStars(void);
 extern void InputLock_Clear(int i);
@@ -21,7 +21,7 @@ void FileSelect_Enter(void) {
     MenuEffect_RemoveAll();
     Menu_LoadScreenSet(3);
     Menu_ShowBgLayerSet(3);
-    Menu_SetupScene3D(2);
+    Menu_SetupScene3D(SCENE3D_MESH_BACKDROP);
     RequestScreenFade(1, 2, 0);
     FileSelect_CountStars();
     layers = gMenuWork->display->bgLayers;

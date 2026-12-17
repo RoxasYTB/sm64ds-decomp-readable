@@ -6,7 +6,7 @@
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x2c-byte texture record ClearRecord
  * fills and BindTexImageParam / Texture_BindPalette bind for drawing
- * (unit020c1404);
+ * (dsmt_texture.cpp);
  * Sprite_DrawQuad and Mesh_Draw read its size. */
 typedef struct Ov007Texture {
     /* 0x00: bit 0 = has texels (Texture_LoadTexels loads them),

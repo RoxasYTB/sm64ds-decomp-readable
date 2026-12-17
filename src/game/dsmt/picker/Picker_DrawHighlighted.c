@@ -1,23 +1,24 @@
 #include "Ov007StrokePath.h"
 #include "Ov007Picker.h"
 
-void Stroke_SetPolygonStyle(int r0, int r1);
-void Stroke_DrawRibbon(int count, VecFx32 *pts, int half, int t);
+void Stroke_SetPolygonStyle(int color, int alpha);
+void Stroke_DrawRibbon(int count, VecFx32 *points, int halfWidth, int lastFraction);
 
-/* Draws every committed stroke but group idx, and the stroke being drawn,
- * in full under the first style (Stroke_SetPolygonStyle(a2, a3)); then group
- * idx on top under the second (a5, a6). */
-void Picker_DrawHighlighted(Ov007Picker *self, int a1, int a2, int a3, int idx, unsigned short a5,
-                         int a6) {
+/* Draws every committed stroke but group `highlighted`, and the stroke being
+ * drawn, in the normal colour; then the highlighted group on top in its own
+ * colour. Strokes are ribbons `halfWidth` wide on each side. */
+void Picker_DrawHighlighted(Ov007Picker *self, int halfWidth, int color, int alpha, int highlighted,
+                         unsigned short highlightColor, int highlightAlpha) {
     int i;
-    VecFx32 **base;
-    base = self->groupPoints;
-    Stroke_SetPolygonStyle(a2, a3);
+    VecFx32 **groupPoints;
+    groupPoints = self->groupPoints;
+    Stroke_SetPolygonStyle(color, alpha);
     for (i = 0; i < self->groupCount; i++) {
-        if (i == idx) continue;
-        Stroke_DrawRibbon(self->groups[i]->pointCount, base[i], a1, 0x1000);
+        if (i == highlighted) continue;
+        Stroke_DrawRibbon(self->groups[i]->pointCount, groupPoints[i], halfWidth, FX32_ONE);
     }
-    Stroke_DrawRibbon(self->path->pointCount, self->pathPoints, a1, 0x1000);
-    Stroke_SetPolygonStyle(a5, a6);
-    Stroke_DrawRibbon(self->groups[idx]->pointCount, base[idx], a1, 0x1000);
+    Stroke_DrawRibbon(self->path->pointCount, self->pathPoints, halfWidth, FX32_ONE);
+    Stroke_SetPolygonStyle(highlightColor, highlightAlpha);
+    Stroke_DrawRibbon(self->groups[highlighted]->pointCount, groupPoints[highlighted], halfWidth,
+                      FX32_ONE);
 }

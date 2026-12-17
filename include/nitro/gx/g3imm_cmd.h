@@ -12,9 +12,8 @@
  * REG_* spelling of the SDK's reg_G3_*.
  *
  * Not in nitro/gx/g3imm.h: any function body there renumbers the pinned @NNN
- * of every file that includes it, ov075/d_s_entry_entry and
- * ov006/unit020cd744 among them (one added body moves both: measured with
- * tubuild verify). Only the files that issue these commands include this one.
+ * of every file that includes it, some of them in other overlays. Only the
+ * files that issue these commands include this one.
  *
  * The SDK's GXRgb is spelled u16 in G3_Color. */
 

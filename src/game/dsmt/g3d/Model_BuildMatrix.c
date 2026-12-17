@@ -1,7 +1,7 @@
 #include "types.h"
 #include "Ov007Model.h"
 #include "math/MtxStack.h"
-extern void Math_RotateZYX(void *mat, int a, int b, int c);
+extern void Math_RotateZYX(void *matrix, int angleX, int angleY, int angleZ);
 
 /* Builds the model's matrix: rotation, then pos as the translation, then
  * combined with `other` through MTX_Concat43. */

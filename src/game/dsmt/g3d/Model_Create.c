@@ -2,8 +2,8 @@
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
-extern int func_02046564(void *p);
-extern int func_020462bc(void *p);
+extern int func_02046564(void *modelFile);
+extern int func_020462bc(void *modelFile);
 extern void *AnimPlayer_Create(void);
 extern void Model_Init(Ov007Model *self);
 

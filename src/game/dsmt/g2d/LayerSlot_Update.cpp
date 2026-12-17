@@ -14,7 +14,7 @@
 
 extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
-extern "C" void BgScreen_Fill(void *a, int b, u16 c);
+extern "C" void BgScreen_Fill(void *screen, int rows, u16 tile);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void InputLock_Set(int a);
 extern void LayerSlot_LoadThemePalette(void);
@@ -43,14 +43,14 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
     case 1:
     case 6: {
         Ov007Item *item = gMenuWork->itemViews[8]->item;
-        s16 v = item->state->currentState;
-        if (v == 3 || v == 4) {
+        s16 itemState = item->state->currentState;
+        if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
             BgLayer_Scroll(slot->layer, 0, (item->posY >> 12) - item->layout->homeY, 0);
         }
         return;
     }
     case 5:
-        if (mainState->currentState != 5) {
+        if (mainState->currentState != SCREEN_FILE_SELECT) {
             return;
         }
         if (mainState->stateTicks == 0) {
@@ -67,14 +67,14 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
     case 2:
         switch (slot->state->currentState) {
         case 0: {
-            s16 menu;
-            if (mainState->currentState != 0) {
+            s16 titleStep;
+            if (mainState->currentState != SCREEN_TITLE) {
                 return;
             }
-            menu = menuState->currentState;
-            if (menu == 0xb && menuState->stateTicks == 0) {
+            titleStep = menuState->currentState;
+            if (titleStep == TITLE_OPENING && menuState->stateTicks == 0) {
                 slot->layer->priority = 3;
-            } else if (menu == 0xa && menuState->stateTicks == 0) {
+            } else if (titleStep == TITLE_SHORT_OPENING && menuState->stateTicks == 0) {
                 slot->layer->priority = 2;
                 slot->state->requestedState = 1;
             }
@@ -97,14 +97,14 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             /* ten turns over the step, dying away as (1 - progress)^4 */
             int progress = ProgressRatio(ticks, 80);
             u16 angle = FX_DivS32(FX_MUL(progress, 3600) << 16, 360);
-            int inv = 0x1000 - progress;
-            int amp = (fx32)(((fx64)inv * inv) >> FX32_SHIFT);
-            amp = (fx32)(((fx64)amp * amp) >> FX32_SHIFT);
-            if (amp < 0x50) {
-                amp = 0;
+            int remaining = FX32_ONE - progress;
+            int amplitude = (fx32)(((fx64)remaining * remaining) >> FX32_SHIFT);
+            amplitude = (fx32)(((fx64)amplitude * amplitude) >> FX32_SHIFT);
+            if (amplitude < 0x50) {
+                amplitude = 0;
             }
-            slot->layer->scrollY = FX_MUL(amp, FX_SinIdx(angle >> 4) * 25);
-            if (progress >= 0x1000) {
+            slot->layer->scrollY = FX_MUL(amplitude, FX_SinIdx(angle >> 4) * 25);
+            if (progress >= FX32_ONE) {
                 slot->state->requestedState = 0;
             }
             return;
@@ -112,10 +112,10 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
         case 2: {
             /* one turn over the step, from full height down to half */
             int progress = ProgressRatio(ticks, 8);
-            int inv = 0x1000 - progress;
-            int sq = (fx32)(((fx64)inv * inv) >> FX32_SHIFT);
+            int remaining = FX32_ONE - progress;
+            int remainingSquared = (fx32)(((fx64)remaining * remaining) >> FX32_SHIFT);
             u16 angle = (u32)(progress * 0xffff) >> 12;
-            slot->layer->scrollY = -FX_MUL(sq / 2 + 0x800, FX_SinIdx(angle >> 4));
+            slot->layer->scrollY = -FX_MUL(remainingSquared / 2 + 0x800, FX_SinIdx(angle >> 4));
             if (progress >= 0x1000) {
                 slot->state->requestedState = 0;
             }

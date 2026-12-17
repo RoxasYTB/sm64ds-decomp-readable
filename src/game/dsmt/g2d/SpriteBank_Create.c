@@ -11,19 +11,19 @@ Ov007SpriteBank *SpriteBank_Create(int cellCount, int animCount) {
     bank->cellCount = cellCount;
     bank->animCount = animCount;
     {
-        volatile int v1;
+        volatile int zero;
         int i;
         for (i = 0; i < cellCount; i++) {
-            v1 = 0;
-            MI_CpuFill32(&bank->cells[i], v1, sizeof(Ov007Cell));
+            zero = 0;
+            MI_CpuFill32(&bank->cells[i], zero, sizeof(Ov007Cell));
         }
     }
     {
-        volatile int v2;
+        volatile int zeroToo;
         int j;
         for (j = 0; j < animCount; j++) {
-            v2 = 0;
-            MI_CpuFill32(&bank->anims[j], v2, sizeof(Ov007CellAnim));
+            zeroToo = 0;
+            MI_CpuFill32(&bank->anims[j], zeroToo, sizeof(Ov007CellAnim));
         }
     }
     return bank;

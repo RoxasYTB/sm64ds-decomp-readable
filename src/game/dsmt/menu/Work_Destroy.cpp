@@ -6,12 +6,12 @@
 
 extern "C" void MenuState_Free(void *state);
 extern "C" void Camera_Destroy(struct Ov007Camera *cam);
-extern "C" void Light_Free(void *p);
-extern "C" void Touch_Destroy(void *p);
-extern "C" void Pad_Free(void *p);
-extern "C" void Tween_Free(void *p);
+extern "C" void Light_Free(void *block);
+extern "C" void Touch_Destroy(void *block);
+extern "C" void Pad_Free(void *block);
+extern "C" void Tween_Free(void *block);
 extern "C" void FileCache_Release(int a);
-extern "C" void PaletteBuf_Free(void *p);
+extern "C" void PaletteBuf_Free(void *block);
 extern "C" void ItemView_Destroy(struct Ov007ItemView *view);
 extern "C" void Work_DestroyDisplay(void);
 extern "C" void FigureScene_Destroy(void);
@@ -78,7 +78,7 @@ extern "C" void Work_Destroy(void) {
         }
     }
 
-    FileCache_Release(0x16);
+    FileCache_Release(FILE_SLOT_MENU_TEXTURES);
 
     if (gMenuWork->paletteState != 0) {
         MenuState_Free(gMenuWork->paletteState);

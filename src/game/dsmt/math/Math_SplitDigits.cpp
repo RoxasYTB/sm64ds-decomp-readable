@@ -1,31 +1,32 @@
 //cpp
 #include "nitro/fx/fx_cp.h"
 
-/* Splits val into n base-`base` digits, buf[0] the lowest; leading zeros
- * above buf[0] become -1. Returns the count of significant digits (0 for 0). */
-int Math_SplitDigits(int val, int n, char *buf, int base) {
-    int res = 0;
-    int fnd = 0;
-    int r7 = 1;
+/* Splits value into digitCount base-`base` digits, digits[0] the lowest;
+ * leading zeros above digits[0] become -1. Returns the count of significant
+ * digits (0 for 0). */
+int Math_SplitDigits(int value, int digitCount, char *digits, int base) {
+    int significant = 0;
+    int foundFirst = 0;
+    int placeValue = 1;
     int i;
-    for (i = 0; i < (n - 1); i++) {
-        r7 = r7 * base;
+    for (i = 0; i < (digitCount - 1); i++) {
+        placeValue = placeValue * base;
     }
 
-    for (i = 0; i < n; i++) {
-        int pos = (n - 1) - i;
-        buf[pos] = FX_DivS32(val, r7);
-        val -= r7 * buf[pos];
-        r7 = FX_DivS32(r7, base);
-        if (fnd == 0) {
-            if (buf[pos] != 0) {
-                fnd = 1;
-                res = pos + 1;
+    for (i = 0; i < digitCount; i++) {
+        int pos = (digitCount - 1) - i;
+        digits[pos] = FX_DivS32(value, placeValue);
+        value -= placeValue * digits[pos];
+        placeValue = FX_DivS32(placeValue, base);
+        if (foundFirst == 0) {
+            if (digits[pos] != 0) {
+                foundFirst = 1;
+                significant = pos + 1;
             } else if (pos > 0) {
-                buf[pos] = -1;
+                digits[pos] = -1;
             }
         }
     }
 
-    return res;
+    return significant;
 }
