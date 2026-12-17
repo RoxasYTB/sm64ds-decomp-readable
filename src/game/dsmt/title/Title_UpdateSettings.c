@@ -5,14 +5,14 @@ extern void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
 extern void Title_ResetPanels(void);
 extern void Settings_Open(void);
 
-/* On states[1]'s first tick: states[2] to state 0xe, Title_StartModelAnim(2,
- * 0, 8), item 9 as the chosen item and Title_ResetPanels; on its second
- * tick, Settings_Open. */
+/* TITLE_SETTINGS: on its first frame brings in the settings buttons and the
+ * figure's animation 2 and marks item 9 chosen; on the next, opens the
+ * settings panel. */
 void Title_UpdateSettings(void) {
-    Ov007Work *w = gMenuWork;
-    int ticks = w->states[1]->stateTicks;
+    Ov007Work *work = gMenuWork;
+    int ticks = work->states[STATES_STEP]->stateTicks;
     if (ticks == 0) {
-        w->states[2]->requestedState = 0xe;
+        work->states[STATES_BUTTONS]->requestedState = BUTTONS_SETTINGS;
         Title_StartModelAnim(2, 0, 8);
         gMenuWork->chosenItemId = 9;
         Title_ResetPanels();

@@ -4,38 +4,37 @@
 
 extern "C" void Menu_Choose(int);
 
-/* File slot `arg` was tapped. By the file select's states[1] state: in 0
- * it hands arg + 3 to Menu_Choose; in 3 it becomes the selected
- * slot, in 2 the target; in 7 the first tap selects, tapping the selection
- * again clears it and any other slot becomes the target; in 9 it selects
- * only when nothing is. */
-void FileSelect_OnSlotTapped(int arg){
-    Ov007Work *w = gMenuWork;
-    switch (w->states[1]->currentState) {
-    case 0:
-        Menu_Choose(arg + 3);
+/* File button `slot` was tapped. On the main file select it starts that
+ * file; on the record board it picks the board to show (or the next one);
+ * while copying the first tap picks the source, a second tap on it drops it
+ * and any other picks the target; while erasing it picks the file. */
+void FileSelect_OnSlotTapped(int slot){
+    Ov007Work *work = gMenuWork;
+    switch (work->states[STATES_STEP]->currentState) {
+    case FILE_ACTION_BUTTONS:
+        Menu_Choose(slot + MENU_CHOICE_FILE_A);
         break;
-    case 3:
-        w->selectedSlot = arg;
+    case FILE_RECORDS_PICK:
+        work->selectedSlot = slot;
         break;
-    case 2:
-        w->targetSlot = arg;
+    case FILE_RECORDS_WAIT:
+        work->targetSlot = slot;
         break;
-    case 7: {
-        int v = w->selectedSlot;
-        if (v == -1) {
-            w->selectedSlot = arg;
+    case FILE_COPY_PICK: {
+        int source = work->selectedSlot;
+        if (source == -1) {
+            work->selectedSlot = slot;
             return;
         }
-        if (arg == v)
-            w->selectedSlot = -1;
+        if (slot == source)
+            work->selectedSlot = -1;
         else
-            w->targetSlot = arg;
+            work->targetSlot = slot;
     }
     break;
-  case 9:
-      if (w->selectedSlot == -1)
-          w->selectedSlot = arg;
+  case FILE_ERASE_PICK:
+      if (work->selectedSlot == -1)
+          work->selectedSlot = slot;
       break;
   }
 }

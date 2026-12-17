@@ -28,8 +28,8 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
     Ov007MenuState *menuState;
     int ticks;
 
-    mainState = gMenuWork->states[0];
-    menuState = gMenuWork->states[1];
+    mainState = gMenuWork->states[STATES_SCREEN];
+    menuState = gMenuWork->states[STATES_STEP];
 
     if (slot->layer->visible == 0) {
         return;

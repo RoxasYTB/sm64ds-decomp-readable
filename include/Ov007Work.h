@@ -12,6 +12,23 @@
  * Each field below was named by the files that use it; where they agreed on
  * a name but not a type, the typed pointer is the one kept. Words no file
  * names stay padding. */
+/* How many of each the menu builds (Work_CreateDisplay, Work_CreateItemViews,
+ * Work_CreateTextures). */
+#define MENU_ITEM_VIEW_COUNT 24  /* the touchable buttons */
+#define MENU_ITEM_NODE_COUNT 9   /* the OAM-drawn items */
+#define MENU_LAYER_SLOT_COUNT 8  /* one per BG layer */
+#define MENU_TEXTURE_COUNT 11
+
+/* The menu's own language numbering (Ov007Settings::language). */
+enum MenuLanguage {
+    MENU_LANGUAGE_DEFAULT = 0,
+    MENU_LANGUAGE_ENGLISH = 1,
+    MENU_LANGUAGE_FRENCH = 2,
+    MENU_LANGUAGE_GERMAN = 3,
+    MENU_LANGUAGE_SPANISH = 4,
+    MENU_LANGUAGE_ITALIAN = 5
+};
+
 typedef struct Ov007Work {
     /* Menu_Draw adds one per drawn frame */
     int frameCount; /* 0x000 */
@@ -71,11 +88,11 @@ typedef struct Ov007Work {
     struct Ov007Tween *tweens[2]; /* 0x06c: Tween_Create */
     struct Ov007Display *display; /* 0x074: Display_Create's record */
     /* Work_CreateTextures builds them from the BMD textures */
-    void *textures[11]; /* 0x078 */
+    void *textures[MENU_TEXTURE_COUNT]; /* 0x078 */
     /* Work_CreateDisplay, one per ItemNode_Create */
-    struct Ov007ItemNode *itemNodes[9]; /* 0x0a4 */
+    struct Ov007ItemNode *itemNodes[MENU_ITEM_NODE_COUNT]; /* 0x0a4 */
     /* Work_CreateDisplay stores LayerSlot_Create(i, ...) for i = 0..7 */
-    struct Ov007LayerSlot *layerSlots[8]; /* 0x0c8 */
+    struct Ov007LayerSlot *layerSlots[MENU_LAYER_SLOT_COUNT]; /* 0x0c8 */
     /* Work_CreateSystems clears it and FigureScene_Create sets it once the
      * model and screen sprites are built; Figure_GetShown picks no
      * figure while it is 0 */
@@ -100,7 +117,7 @@ typedef struct Ov007Work {
      * corner-colour fill, [1] textured, [2] plain white */
     struct Ov007Sprite *screenSprites[3]; /* 0x108 */
     /* Work_CreateItemViews, one per func_ov007_020b4c04 */
-    struct Ov007ItemView *itemViews[0x18]; /* 0x114 */
+    struct Ov007ItemView *itemViews[MENU_ITEM_VIEW_COUNT]; /* 0x114 */
     /* medium confidence: func_ov007_020b42d8 builds them; ItemView_DrawNumber
      * draws a number with them */
     struct Ov007Sprite *numberSprites[3]; /* 0x174 */
@@ -110,6 +127,85 @@ typedef struct Ov007Work {
      * ov007 reads it, so it stays unnamed */
     int pad_184; /* 0x184 */
 } Ov007Work;
+
+/* The answers of the yes/no window (Choice_Open, Choice_GetResult). */
+enum ChoiceResult {
+    CHOICE_YES = 2,
+    CHOICE_NO = 3
+};
+
+/* A save-command answer (Ov007Work::callback, FileSelect_UpdateCopy and
+ * FileSelect_UpdateErase): 2 means the card failed, and the menu halts. */
+enum SaveResult {
+    SAVE_OK = 0,
+    SAVE_FAILED = 1,
+    SAVE_CARD_ERROR = 2
+};
+
+/* Ov007BootArgs::status: how the menu scene was entered. */
+enum BootStatus {
+    BOOT_STATUS_POWER_ON = 0,   /* first run since power-on */
+    BOOT_STATUS_SOFT_RESET = 1, /* dScDSMT_c::InitResources after a soft reset */
+    BOOT_STATUS_RETURNED = 2    /* the menu ran and was left (CleanupResources) */
+};
+
+/* The ids of the touchable buttons (Ov007Item::id of the item views), by
+ * what tapping them does (ItemView_HandleTouch). Ids left out have no
+ * clear role yet. */
+enum MenuButton {
+    BUTTON_FILE_SELECT = 0,    /* the title's main button */
+    BUTTON_VS = 1,
+    BUTTON_MINIGAMES = 2,
+    BUTTON_PICKER_SHOW = 3,    /* the title's face buttons */
+    BUTTON_PICKER_DRAW = 4,
+    BUTTON_PICKER_EXIT = 6,
+    BUTTON_SETTINGS = 7,
+    BUTTON_SOUND_PREVIOUS = 10, /* the settings' sound option arrows */
+    BUTTON_SOUND_NEXT = 11,
+    BUTTON_BACKLIGHT_ON = 12,
+    BUTTON_BACKLIGHT_OFF = 13,
+    BUTTON_FILE_A = 14,        /* B and C follow */
+    BUTTON_FILE_B = 15,
+    BUTTON_FILE_C = 16,
+    BUTTON_RECORDS = 17,
+    BUTTON_COPY = 18,
+    BUTTON_ERASE = 19,
+    BUTTON_BACK = 20
+};
+
+/* What the menu hands back to its scene (Ov007Work::pendingChoice, returned
+ * by Menu_Update once choiceReady is set). dScDSMT_c::Behavior starts the
+ * picked save file, the VS entry scene or the minigame menu. */
+enum MenuChoice {
+    MENU_CHOICE_NONE = 0,
+    MENU_CHOICE_FILE_A = 3,         /* start save file A; B and C follow */
+    MENU_CHOICE_FILE_B = 4,
+    MENU_CHOICE_FILE_C = 5,
+    MENU_CHOICE_VS = 6,             /* the scene loads the VS entry scene */
+    MENU_CHOICE_MINIGAMES = 7,      /* the scene opens the minigame menu */
+    MENU_CHOICE_REPLAY_OPENING = 8, /* the title idled out: replay the opening */
+    MENU_CHOICE_FILE_SELECT = 9     /* the title's main button: open the file select */
+};
+
+/* The commands the menu sends its scene through Ov007Work::callback
+ * (dScDSMT_c's DSMT_MenuCallback); the answer is 1 when a save access
+ * failed. */
+enum MenuCommand {
+    MENU_CMD_SOUND_OPTION_1 = 1, /* the settings' three sound options */
+    MENU_CMD_SOUND_OPTION_2 = 2,
+    MENU_CMD_SOUND_OPTION_3 = 3,
+    MENU_CMD_BACKLIGHT_ON = 4,
+    MENU_CMD_BACKLIGHT_OFF = 5,
+    MENU_CMD_ERASE_FILE_A = 8,   /* + slot: erase file A, B or C */
+    MENU_CMD_COPY_A_TO_B = 11,   /* 11..16: copy one file over another */
+    MENU_CMD_PLAY_TITLE_MUSIC = 17,
+    MENU_CMD_PLAY_FILE_SELECT_MUSIC = 18,
+    MENU_CMD_STOP_MUSIC = 19,
+    MENU_CMD_READ_FILES = 20,
+    MENU_CMD_READ_MINIGAME_DATA = 21,
+    MENU_CMD_ERASE_UNUSED_FILES = 22,
+    MENU_CMD_SAVE_MINIGAME_DATA = 23
+};
 
 typedef char Ov007Work_size_must_be_0x188[sizeof(Ov007Work) == 0x188 ? 1 : -1];
 

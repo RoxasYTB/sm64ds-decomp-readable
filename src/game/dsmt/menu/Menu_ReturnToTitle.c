@@ -2,8 +2,8 @@
 #include "Ov007Work.h"
 
 /* A screen-fade callback (FileSelect_UpdateLeave, PickerExit_Enter): queues
- * background mode 1 and sends states[0] to state 0. */
+ * background mode 1 and goes back to the title screen. */
 void Menu_ReturnToTitle(void) {
     gMenuWork->pendingBgMode = 1;
-    gMenuWork->states[0]->requestedState = 0;
+    gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_TITLE;
 }

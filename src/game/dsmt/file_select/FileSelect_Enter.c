@@ -10,13 +10,13 @@ extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void FileSelect_CountStars(void);
 extern void InputLock_Clear(int i);
 
-/* Enter handler of screen 5 (file select): starts music 0x38 (command 0x12),
- * frees the figure scene, loads screen set 3 and its layers, lights and fade,
- * totals the stars and zeroes the scroll of BG layers 6 and 7. */
+/* Enter handler of the file select: starts its music, frees the title's
+ * figure scene, loads screen set 3 with its layers, lights and fade-in,
+ * counts the stars and zeroes the scroll of BG layers 6 and 7. */
 void FileSelect_Enter(void) {
     Ov007BgLayer **layers;
-    Ov007BgLayer *a;
-    gMenuWork->callback(0x12);
+    Ov007BgLayer *layer;
+    gMenuWork->callback(MENU_CMD_PLAY_FILE_SELECT_MUSIC);
     FigureScene_Destroy();
     MenuEffect_RemoveAll();
     Menu_LoadScreenSet(3);
@@ -25,15 +25,15 @@ void FileSelect_Enter(void) {
     RequestScreenFade(1, 2, 0);
     FileSelect_CountStars();
     layers = gMenuWork->display->bgLayers;
-    a = layers[6];
-    a->scrollX = 0;
-    a->scrollY = 0;
-    a->fineScrollY = 0;
-    a->fineScrollX = a->fineScrollY;
-    a = layers[7];
-    a->scrollX = 0;
-    a->scrollY = 0;
-    a->fineScrollY = 0;
-    a->fineScrollX = a->fineScrollY;
+    layer = layers[6];
+    layer->scrollX = 0;
+    layer->scrollY = 0;
+    layer->fineScrollY = 0;
+    layer->fineScrollX = layer->fineScrollY;
+    layer = layers[7];
+    layer->scrollX = 0;
+    layer->scrollY = 0;
+    layer->fineScrollY = 0;
+    layer->fineScrollX = layer->fineScrollY;
     InputLock_Clear(0);
 }

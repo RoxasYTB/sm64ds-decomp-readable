@@ -8,31 +8,31 @@
 
 extern "C" {
 
-/* Item 1's wiggle: while its state is idle and wiggleTimer runs, posY swings
- * about the layout's home row on a sine that fades out with the remaining
+/* Item 1'item wiggle: while its state is idle and wiggleTimer runs, posY swings
+ * about the layout'item home row on remaining sine that fades out with the remaining
  * time. */
 void ItemNode_UpdateWiggle(Ov007ItemNode *self) {
-    Ov007Item *s = self->item;
-    if (s->id != 1)
+    Ov007Item *item = self->item;
+    if (item->id != 1)
         return;
-    if (s->state->currentState != 0)
+    if (item->state->currentState != ITEM_SHOWN)
         return;
-    int a = s->wiggleTimer;
-    if (a > 0) {
-        int b = s->wiggleFrames;
-        int d = b - a;
-        int r4;
-        r4 = ProgressRatio(d, b);
-        int t = ((r4 * (s->wiggleFrames * 45)) >> 0xc) << 0x10;
-        int r = FX_DivS32(t, 360);
-        int sv = FX_SinIdx((u16)r >> 4);
-        int inv = 0x1000 - r4;
-        int prod = FX_MUL(sv, inv);
-        int e = s->layout->homeY;
-        s->posY = (e << 0xc) + (prod << 2);
+    int remaining = item->wiggleTimer;
+    if (remaining > 0) {
+        int frames = item->wiggleFrames;
+        int elapsed = frames - remaining;
+        int progress;
+        progress = ProgressRatio(elapsed, frames);
+        int angle = ((progress * (item->wiggleFrames * 45)) >> 0xc) << 0x10;
+        int degrees = FX_DivS32(angle, 360);
+        int sine = FX_SinIdx((u16)degrees >> 4);
+        int fade = 0x1000 - progress;
+        int swing = FX_MUL(sine, fade);
+        int homeY = item->layout->homeY;
+        item->posY = (homeY << 0xc) + (swing << 2);
     } else {
-        int e = s->layout->homeY;
-        s->posY = e << 0xc;
+        int homeY = item->layout->homeY;
+        item->posY = homeY << 0xc;
     }
 }
 }

@@ -3,8 +3,9 @@
 
 extern int Title_GetGrowthEase(int x, int *out);
 
-/* Eases modelGrowth over states[1]'s ticks (Title_GetGrowthEase). */
+/* TITLE_GROWTH_EASE: shrinks the figure away over 60 frames
+ * (Title_GetGrowthEase). */
 int Title_UpdateGrowthEase(void) {
-    Ov007Work *w = gMenuWork;
-    return Title_GetGrowthEase(w->states[1]->stateTicks, &w->modelGrowth);
+    Ov007Work *work = gMenuWork;
+    return Title_GetGrowthEase(work->states[STATES_STEP]->stateTicks, &work->modelGrowth);
 }

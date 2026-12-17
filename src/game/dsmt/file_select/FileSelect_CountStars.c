@@ -2,27 +2,27 @@
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 
-/* Totals each save file's stars from the boot-args table: every course's
- * stars plus level 0x1d's. */
+/* Counts each save file's stars for its file button: the stars of the 15
+ * courses plus the castle's own (-1 for an empty file). */
 void FileSelect_CountStars(void) {
     Ov007Settings *settings;
     int i;
-    int sum;
-    int k;
+    int stars;
+    int course;
     i = 0;
     settings = gMenuWork->settings;
     for (; i < 3; i++) {
-        Ov007BootArgs *s = settings->bootArgs;
-        sum = 0;
-        if (s->fileUsed[i] != 0) {
-            for (k = 0; k < 15; k++) {
-                sum += s->otherStars[i][k];
-                sum += s->firstStar[i][k];
+        Ov007BootArgs *bootArgs = settings->bootArgs;
+        stars = 0;
+        if (bootArgs->fileUsed[i] != 0) {
+            for (course = 0; course < 15; course++) {
+                stars += bootArgs->otherStars[i][course];
+                stars += bootArgs->firstStar[i][course];
             }
-            sum += s->level1dStars[i];
+            stars += bootArgs->level1dStars[i];
         } else {
-            sum = -1;
+            stars = -1;
         }
-        settings->starCounts[i] = sum;
+        settings->starCounts[i] = stars;
     }
 }

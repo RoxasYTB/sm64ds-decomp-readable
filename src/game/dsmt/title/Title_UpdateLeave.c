@@ -5,16 +5,15 @@ extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void InputLock_Set(int i);
 extern void Title_OnLeaveFaded(void);
 
-/* On the first tick of states[1]'s state, fades out to Title_OnLeaveFaded:
- * fade 2 for pending choices 0xa and 0xb, fade 1 otherwise. Unless the
- * choice is 8 it also passes 0x13 to the work block's callback. */
+/* TITLE_LEAVE: on its first frame fades out to Title_OnLeaveFaded and,
+ * unless the opening is only being replayed, stops the music. */
 void Title_UpdateLeave(void) {
-    Ov007Work *w = gMenuWork;
-    if (w->states[1]->stateTicks != 0)
+    Ov007Work *work = gMenuWork;
+    if (work->states[STATES_STEP]->stateTicks != 0)
         return;
     {
-        int choice = w->pendingChoice;
-        if (choice == 8) {
+        int choice = work->pendingChoice;
+        if (choice == MENU_CHOICE_REPLAY_OPENING) {
             RequestScreenFade(1, 0, Title_OnLeaveFaded);
         } else {
             if (choice == 0xa || choice == 0xb) {
@@ -22,7 +21,7 @@ void Title_UpdateLeave(void) {
             } else {
                 RequestScreenFade(1, 0, Title_OnLeaveFaded);
             }
-            gMenuWork->callback(0x13);
+            gMenuWork->callback(MENU_CMD_STOP_MUSIC);
         }
     }
     InputLock_Set(0);

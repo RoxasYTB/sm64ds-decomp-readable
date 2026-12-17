@@ -2,10 +2,10 @@
 
 extern struct Ov007ItemView *ItemView_Create(int i);
 
-/* Builds the 0x18 item views. */
+/* Builds the menu's touchable buttons, one item view each. */
 void Work_CreateItemViews(void) {
     int i;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
         gMenuWork->itemViews[i] = ItemView_Create(i);
     }
 }

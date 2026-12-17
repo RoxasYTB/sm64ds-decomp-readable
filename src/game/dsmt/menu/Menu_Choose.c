@@ -4,32 +4,33 @@
 
 extern void MenuSound_StopAll(int);
 
-/* Records the menu choice and routes it: choice 9 after either read
- * failure, or 7 after the minigame one, first opens window 1 or 2 through
- * state 9; otherwise choices 3..5 go to state 0xb and the rest to state 6. */
+/* Records the menu choice and leaves for it: the file select after a failed
+ * save read, or the minigames after a failed minigame read, first shows the
+ * save-error dialog; a save file leaves through the file select's exit, any
+ * other choice through the title's. */
 void Menu_Choose(int choice) {
     Ov007Settings *settings = gMenuWork->settings;
     int filesFailed = (settings->filesFailed == 1);
     int minigamesFailed = (settings->minigamesFailed == 1);
     gMenuWork->pendingChoice = choice;
     MenuSound_StopAll(80);
-    if (choice == 9) {
+    if (choice == MENU_CHOICE_FILE_SELECT) {
         if (filesFailed != 0 || minigamesFailed != 0) {
             gMenuWork->settings->dialogKind = 1;
-            gMenuWork->states[1]->requestedState = 9;
+            gMenuWork->states[STATES_STEP]->requestedState = TITLE_DIALOG;
             return;
         }
     }
-    if (choice == 7) {
+    if (choice == MENU_CHOICE_MINIGAMES) {
         if (minigamesFailed != 0) {
             gMenuWork->settings->dialogKind = 2;
-            gMenuWork->states[1]->requestedState = 9;
+            gMenuWork->states[STATES_STEP]->requestedState = TITLE_DIALOG;
             return;
         }
     }
-    if ((unsigned int)(choice - 3) <= 2) {
-        gMenuWork->states[1]->requestedState = 0xb;
+    if ((unsigned int)(choice - MENU_CHOICE_FILE_A) <= 2) {
+        gMenuWork->states[STATES_STEP]->requestedState = FILE_LEAVE;
     } else {
-        gMenuWork->states[1]->requestedState = 6;
+        gMenuWork->states[STATES_STEP]->requestedState = TITLE_LEAVE;
     }
 }

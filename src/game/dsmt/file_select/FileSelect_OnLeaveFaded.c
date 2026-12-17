@@ -1,7 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 
-/* Sends states[1] to state 0xc. */
+/* The fade callback of FILE_LEAVE: the choice goes back to the scene. */
 void FileSelect_OnLeaveFaded(void) {
-    gMenuWork->states[1]->requestedState = 0xc;
+    gMenuWork->states[STATES_STEP]->requestedState = FILE_CHOICE_READY;
 }

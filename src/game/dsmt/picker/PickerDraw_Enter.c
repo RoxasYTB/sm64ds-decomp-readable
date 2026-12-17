@@ -9,16 +9,16 @@ extern void InputLock_Set(int i);
  * state 1, to 0 otherwise. */
 void PickerDraw_Enter(void) {
     Ov007Work *w = gMenuWork;
-    Ov007MenuState *s2 = w->states[2];
+    Ov007MenuState *s2 = w->states[STATES_BUTTONS];
 
     if (s2->currentState != 7 || w->transitionMode != 0)
         s2->requestedState = 4;
 
     w = gMenuWork;
-    if (w->states[0]->previousState != 1)
-        w->states[1]->currentState = 0;
+    if (w->states[STATES_SCREEN]->previousState != 1)
+        w->states[STATES_STEP]->currentState = 0;
     else
-        w->states[1]->currentState = 1;
+        w->states[STATES_STEP]->currentState = 1;
 
     InputLock_Set(0);
 }

@@ -16,29 +16,26 @@ extern void MessageWindow_Close(void);
 extern int MessageWindow_IsOpen(void);
 extern void Menu_Choose(int a);
 
-/* The title's states[1] state 9, the save-error dialog: on its first tick rebuilds layer slot 6's screen, opens the
- * settings' dialog window (MessageWindow_Open) and starts
- * Title_StartModelAnim(2, 0, 8). Once MessageWindow_IsShown reports it, a new
- * key press or a fresh tap answers it: a set filesFailed (only for pending
- * choice 9) / minigamesFailed is replaced with what the owner's commands
- * 0x16 (erase the files not in use) / 0x17 (save the minigame data) return,
- * and MessageWindow_Close runs; once MessageWindow_IsOpen reads 0 it
- * replays the pending choice (Menu_Choose). */
+/* TITLE_DIALOG, the save-error dialog: opens the message window picked by
+ * dialogKind. Once it is shown, any new key press or a fresh tap answers it:
+ * a failed file read (only on the way to the file select) erases the files
+ * not in use, a failed minigame read writes the minigame data afresh. When
+ * the window has closed, the pending choice is replayed. */
 void Title_UpdateDialog(void) {
-    if (gMenuWork->states[1]->stateTicks == 0) {
+    if (gMenuWork->states[STATES_STEP]->stateTicks == 0) {
         BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MessageWindow_Open(gMenuWork->settings->dialogKind);
         Title_StartModelAnim(2, 0, 8);
         InputLock_Set(0);
     }
 
-    switch (gMenuWork->states[1]->stateWork) {
+    switch (gMenuWork->states[STATES_STEP]->stateWork) {
     case 0:
         if (MessageWindow_IsShown() == 0)
             return;
         {
             Ov007Pad *pad = gMenuWork->pad;
-            if ((pad->keys & ~pad->prevKeys) == 0) {
+            if ((pad->keys & ~pad->prevKeys) == 0) { /* no key newly pressed */
                 Ov007Touch *touch = gMenuWork->touch;
                 if (touch->cur.touch == 0)
                     return;
@@ -54,17 +51,17 @@ void Title_UpdateDialog(void) {
             int minigamesFailed = (settings->minigamesFailed == 1);
             MenuSound_Play(0xc);
             if (filesFailed) {
-                if (gMenuWork->pendingChoice == 9) {
-                    int v = gMenuWork->callback(0x16);
-                    gMenuWork->settings->filesFailed = v;
+                if (gMenuWork->pendingChoice == MENU_CHOICE_FILE_SELECT) {
+                    int failed = gMenuWork->callback(MENU_CMD_ERASE_UNUSED_FILES);
+                    gMenuWork->settings->filesFailed = failed;
                 }
             }
             if (minigamesFailed) {
-                int v = gMenuWork->callback(0x17);
-                gMenuWork->settings->minigamesFailed = v;
+                int failed = gMenuWork->callback(MENU_CMD_SAVE_MINIGAME_DATA);
+                gMenuWork->settings->minigamesFailed = failed;
             }
             MessageWindow_Close();
-            gMenuWork->states[1]->stateWork = 1;
+            gMenuWork->states[STATES_STEP]->stateWork = 1;
         }
         return;
     case 1:

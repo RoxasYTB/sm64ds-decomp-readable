@@ -10,31 +10,31 @@ extern void ItemNode_PlayModeAnim(Ov007ItemNode *self);
 extern void ItemNode_UpdateWiggle(Ov007ItemNode *self);
 
 /* Steps one item node a frame: ItemNode_PickNextState picks the item's next
- * state, Item_UpdateState runs it, states 0 and 3 add their effects, and
+ * state, Item_UpdateState runs it, shown items run their idle effects, sliding-in ones their animation, and
  * the node follows the item's position and visibility, hidden once it is
  * at or above y = -0x64 (Q12). */
 void ItemNode_Update(Ov007ItemNode *self) {
-    int r = ItemNode_PickNextState(self);
-    self->item->state->requestedState = r;
+    int next = ItemNode_PickNextState(self);
+    self->item->state->requestedState = next;
     Item_UpdateState(self->item);
     switch (self->item->state->currentState) {
-    case 0:
+    case ITEM_SHOWN:
         ItemNode_UpdateIdleEffects(self);
         break;
-    case 1:
+    case ITEM_HIDDEN:
         break;
-    case 2:
+    case ITEM_PRESSED:
         break;
-    case 3:
+    case ITEM_SLIDE_IN:
         ItemNode_PlayModeAnim(self);
         break;
-    case 4:
+    case ITEM_SLIDE_OUT:
         break;
-    case 5:
+    case ITEM_FADE_IN:
         break;
-    case 6:
+    case ITEM_FADE_OUT:
         break;
-    case 7:
+    case ITEM_SLIDE_OUT_AND_BACK:
         break;
     }
     ItemNode_UpdateWiggle(self);

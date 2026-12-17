@@ -3,11 +3,11 @@
 
 extern void FileSelect_ResetSlotChoice(void);
 
-/* On the first tick of states[1]'s state: FileSelect_ResetSlotChoice, then
- * states[2] to state 9. FileSelect_ShowActionButtons is the same with state 8. */
+/* FILE_SLOTS: on its first frame clears the slot choice and switches the
+ * buttons to BUTTONS_FILE_SLOTS. */
 void FileSelect_ShowFileSlots(void) {
-    if (gMenuWork->states[1]->stateTicks != 0)
+    if (gMenuWork->states[STATES_STEP]->stateTicks != 0)
         return;
     FileSelect_ResetSlotChoice();
-    gMenuWork->states[2]->requestedState = 9;
+    gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_FILE_SLOTS;
 }

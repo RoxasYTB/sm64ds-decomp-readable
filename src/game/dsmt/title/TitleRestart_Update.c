@@ -1,8 +1,8 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 
-/* Screen 6 update: sends states[0] back to the title (0), whose enter
- * handler swaps the figure. */
+/* SCREEN_TITLE_RESTART: goes straight back to the title, whose enter
+ * handler swaps the figure and replays the opening. */
 void TitleRestart_Update(void) {
-    gMenuWork->states[0]->requestedState = 0;
+    gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_TITLE;
 }

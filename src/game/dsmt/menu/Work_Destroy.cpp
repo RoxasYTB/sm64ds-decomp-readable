@@ -1,4 +1,5 @@
 //cpp
+#include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007MenuMem.h"
 #include "Ov007Texture.h"
@@ -17,21 +18,21 @@ extern "C" void FigureScene_Destroy(void);
 extern "C" void PickerScene_Destroy(void);
 extern "C" void MeshScene_Destroy(void);
 
-/* Teardown of the gMenuWork manager. */
+/* Frees everything the menu built, then the work block itself. */
 extern "C" void Work_Destroy(void) {
     int i;
 
-    if (gMenuWork->states[0] != 0) {
-        MenuState_Free(gMenuWork->states[0]);
-        gMenuWork->states[0] = 0;
+    if (gMenuWork->states[STATES_SCREEN] != 0) {
+        MenuState_Free(gMenuWork->states[STATES_SCREEN]);
+        gMenuWork->states[STATES_SCREEN] = 0;
     }
-    if (gMenuWork->states[1] != 0) {
-        MenuState_Free(gMenuWork->states[1]);
-        gMenuWork->states[1] = 0;
+    if (gMenuWork->states[STATES_STEP] != 0) {
+        MenuState_Free(gMenuWork->states[STATES_STEP]);
+        gMenuWork->states[STATES_STEP] = 0;
     }
-    if (gMenuWork->states[2] != 0) {
-        MenuState_Free(gMenuWork->states[2]);
-        gMenuWork->states[2] = 0;
+    if (gMenuWork->states[STATES_BUTTONS] != 0) {
+        MenuState_Free(gMenuWork->states[STATES_BUTTONS]);
+        gMenuWork->states[STATES_BUTTONS] = 0;
     }
     if (gMenuWork->cameras[0] != 0) {
         Camera_Destroy(gMenuWork->cameras[0]);
@@ -70,7 +71,7 @@ extern "C" void Work_Destroy(void) {
         gMenuWork->settings = 0;
     }
 
-    for (i = 0; i < 11; i++) {
+    for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
         if (gMenuWork->textures[i] != 0) {
             ((Ov007Texture *)gMenuWork->textures[i])->FreeRecord();
             gMenuWork->textures[i] = 0;
@@ -91,7 +92,7 @@ extern "C" void Work_Destroy(void) {
         }
     }
 
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
         if (gMenuWork->itemViews[i] != 0) {
             ItemView_Destroy(gMenuWork->itemViews[i]);
             gMenuWork->itemViews[i] = 0;

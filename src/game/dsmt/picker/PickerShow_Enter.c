@@ -11,7 +11,7 @@ extern void InputLock_Clear(int i);
 void PickerShow_Enter(void) {
     Ov007MenuState *picker = PickerScene_GetMainState();
     picker->requestedState = 5;
-    if (gMenuWork->states[0]->previousState != 1)
-        gMenuWork->states[2]->requestedState = 5;
+    if (gMenuWork->states[STATES_SCREEN]->previousState != 1)
+        gMenuWork->states[STATES_BUTTONS]->requestedState = 5;
     InputLock_Clear(0);
 }

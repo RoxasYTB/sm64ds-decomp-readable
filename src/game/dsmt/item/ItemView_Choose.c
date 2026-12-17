@@ -6,17 +6,17 @@ extern void InputLock_Set(int i);
 
 void ItemView_Choose(Ov007ItemView *view);
 
-/* Chooses the item `view` shows (unit020b413c calls it on a tap): items 10
- * and 11 also send item view 9's item to state 2, item 9 sends item view
- * 11's. The item itself goes to state 2 and its id becomes chosenItemId. */
+/* A button was tapped (ItemView_HandleTouch): it shows pressed, as does its
+ * partner (the sound arrows press the sound row, the sound row presses the
+ * next arrow), input locks and its id becomes chosenItemId. */
 void ItemView_Choose(Ov007ItemView *view) {
     int id = view->item->id;
-    if (id == 10 || id == 11) {
-        gMenuWork->itemViews[9]->item->state->requestedState = 2;
+    if (id == BUTTON_SOUND_PREVIOUS || id == BUTTON_SOUND_NEXT) {
+        gMenuWork->itemViews[9]->item->state->requestedState = ITEM_PRESSED;
     } else if (id == 9) {
-        gMenuWork->itemViews[11]->item->state->requestedState = 2;
+        gMenuWork->itemViews[BUTTON_SOUND_NEXT]->item->state->requestedState = ITEM_PRESSED;
     }
     InputLock_Set(0);
-    view->item->state->requestedState = 2;
+    view->item->state->requestedState = ITEM_PRESSED;
     gMenuWork->chosenItemId = view->item->id;
 }

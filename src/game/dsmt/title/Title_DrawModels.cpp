@@ -5,23 +5,24 @@
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
 
-void Model_Update(Ov007Model *a, void *b);
-void Model_Render(Ov007Model *c);
+void Model_Update(Ov007Model *model, void *viewMatrix);
+void Model_Render(Ov007Model *model);
 
-/* Poses the manager model and both figures against camera 0's view matrix,
- * scales the model by modelGrowth, then renders all three. */
+/* Poses the title model and both figures against camera 0's view matrix,
+ * scales the model from 1/16 to full size by modelGrowth, then renders all
+ * three. */
 void Title_DrawModels(void) {
-    Ov007Work *g = gMenuWork;
-    Ov007Model *model = g->model;
-    Ov007Figure **figures = &g->figure; /* figure, altFigure */
-    Model_Update(model, &g->cameras[0]->viewMatrix);
+    Ov007Work *work = gMenuWork;
+    Ov007Model *model = work->model;
+    Ov007Figure **figures = &work->figure; /* figure, altFigure */
+    Model_Update(model, &work->cameras[0]->viewMatrix);
     figures[0]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     figures[1]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     {
-        int t = gMenuWork->modelGrowth;
-        long long v = ((long long)(0x1000 - t) << 8) + ((long long)t << 12);
-        int res = (v >> 12);
-        model->scale.z = res;
+        int growth = gMenuWork->modelGrowth;
+        long long scaled = ((long long)(0x1000 - growth) << 8) + ((long long)growth << 12);
+        int scale = (scaled >> 12);
+        model->scale.z = scale;
         model->scale.y = model->scale.z;
         model->scale.x = model->scale.y;
     }

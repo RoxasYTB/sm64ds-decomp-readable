@@ -17,25 +17,25 @@ extern void Menu_SetupScene3D(int i);
 extern void Title_ResetPanels(void);
 }
 
-/* Enter handler of screen 0 (the title): tears down the screen it came from
- * (at boot, reads the save files and minigame data), starts the opening
- * (states[1] 11), the intro after a soft reset (10) or the return fade (5),
- * and swaps in the other figure (Mario's / Yoshi's face). */
+/* Enter handler of the title screen: tears down the screen it came from
+ * (at boot, reads the save files and the minigame data instead), starts the
+ * full opening, the title call after a soft reset or the fade back in from
+ * another screen, and swaps in the other figure (Mario's / Yoshi's face). */
 void Title_Enter(void) {
-    switch (gMenuWork->states[0]->previousState) {
-    case 6:
+    switch (gMenuWork->states[STATES_SCREEN]->previousState) {
+    case SCREEN_TITLE_RESTART:
         FigureScene_Destroy();
         break;
-    case 4:
+    case SCREEN_PICKER_EXIT:
         PickerScene_Destroy();
         break;
-    case 5:
+    case SCREEN_FILE_SELECT:
         MeshScene_Destroy();
-        gMenuWork->callback(0x11);
+        gMenuWork->callback(MENU_CMD_PLAY_TITLE_MUSIC);
         break;
     default:
-        gMenuWork->settings->minigamesFailed = gMenuWork->callback(0x15);
-        gMenuWork->settings->filesFailed = gMenuWork->callback(0x14);
+        gMenuWork->settings->minigamesFailed = gMenuWork->callback(MENU_CMD_READ_MINIGAME_DATA);
+        gMenuWork->settings->filesFailed = gMenuWork->callback(MENU_CMD_READ_FILES);
         gMenuWork->settings->dialogKind = 0;
         break;
     }
@@ -45,24 +45,25 @@ void Title_Enter(void) {
     Menu_ShowBgLayerSet(0);
 
     {
-        Ov007Work *bb = gMenuWork;
-        if ((unsigned short)(short)(bb->states[0]->previousState - 4) <= 2) {
-            bb->states[1]->requestedState = 5;
+        Ov007Work *work = gMenuWork;
+        /* back from the picker exit, the file select or a restart */
+        if ((unsigned short)(short)(work->states[STATES_SCREEN]->previousState - SCREEN_PICKER_EXIT) <= 2) {
+            work->states[STATES_STEP]->requestedState = TITLE_RETURN;
         } else {
-            switch (bb->settings->bootArgs->status) {
-            case 0:
-            case 2:
-                bb->states[1]->requestedState = 0xb;
+            switch (work->settings->bootArgs->status) {
+            case BOOT_STATUS_POWER_ON:
+            case BOOT_STATUS_RETURNED:
+                work->states[STATES_STEP]->requestedState = TITLE_OPENING;
                 break;
-            case 1:
-                bb->states[1]->requestedState = 0xa;
+            case BOOT_STATUS_SOFT_RESET:
+                work->states[STATES_STEP]->requestedState = TITLE_SHORT_OPENING;
                 RequestScreenFade(3, 0xa, 0);
                 break;
             }
         }
     }
 
-    gMenuWork->states[2]->requestedState = 0;
+    gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_HIDDEN;
 
     gMenuWork->figureIndex = gMenuWork->nextFigureIndex;
 

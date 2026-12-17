@@ -20,7 +20,7 @@ typedef char
  * keep the tree's int return, so the results are cast here. */
 void PickerShow_Update(void) {
     int r6 = 0;
-    int n = gMenuWork->states[1]->stateTicks - 60;
+    int n = gMenuWork->states[STATES_STEP]->stateTicks - 60;
     if (n >= 0) {
         int rem = FX_ModS32(n, 240);
         int quo = FX_DivS32(n - rem, 240);
@@ -29,7 +29,7 @@ void PickerShow_Update(void) {
             p->wiggleFrames = 60;
             p->wiggleTimer = p->wiggleFrames;
         }
-        int r7 = gMenuWork->states[0]->previousState == 3;
+        int r7 = gMenuWork->states[STATES_SCREEN]->previousState == 3;
         if (PickerScene_IsIdle() != 0 && quo >= r7) {
             int a = -1, b = -1;
             PickerShow_PickAnims(quo, rem, &a, &b);

@@ -27,15 +27,15 @@
  * touched; while it rises it lifts quadratically to 30 units and clears the
  * hook at the top. The offset lands in bone 0's translation. */
 void Title_OpeningFigureHook(Ov007Figure *figure) {
-    Ov007Model *obj = figure->model;
-    Ov007MenuState *st = gMenuWork->states[1];
-    int ticks = st->stateTicks;
-    Matrix4x3 *mat = obj->model->transforms;
+    Ov007Model *model = figure->model;
+    Ov007MenuState *step = gMenuWork->states[STATES_STEP];
+    int ticks = step->stateTicks;
+    Matrix4x3 *bone = model->model->transforms;
     int noSaveFiles = Menu_IsFirstBootWithNoSave();
 
     if (ticks == 1) {
-        obj->visible = 1;
-        st->stateWork = OV007_FIGURE_SWAY;
+        model->visible = 1;
+        step->stateWork = OV007_FIGURE_SWAY;
         gOpeningTouchTick = 0;
         gOpeningRiseTick = 0;
         if (noSaveFiles == 0) {
@@ -44,66 +44,66 @@ void Title_OpeningFigureHook(Ov007Figure *figure) {
     }
 
     {
-        VecFx32 out;
-        out.y = 0;
-        out.x = 0;
-        out.z = 0;
+        VecFx32 offset;
+        offset.y = 0;
+        offset.x = 0;
+        offset.z = 0;
 
-        if (!(st->stateWork & OV007_FIGURE_TOUCHED) && ticks >= 4) {
+        if (!(step->stateWork & OV007_FIGURE_TOUCHED) && ticks >= 4) {
             Ov007Touch *touch = gMenuWork->touch;
             if (touch->cur.touch != 0) {
                 int x = touch->cur.x;
                 if (x >= 0x60 && x <= 0xa0) {
                     int y = touch->cur.y;
                     if (y >= 0x40 && y <= 0x80) {
-                        st->stateWork |= OV007_FIGURE_TOUCHED;
+                        step->stateWork |= OV007_FIGURE_TOUCHED;
                         gOpeningTouchTick = ticks;
                         MenuSound_Play(0x34);
-                        gMenuWork->itemNodes[8]->item->state->requestedState = 4;
+                        gMenuWork->itemNodes[8]->item->state->requestedState = ITEM_SLIDE_OUT;
                     }
                 }
             }
         }
 
-        if (st->stateWork & OV007_FIGURE_SWAY) {
+        if (step->stateWork & OV007_FIGURE_SWAY) {
             int bob, rock;
             /* The cartridge calls this once more and drops the result. */
             FX_ModS32(ticks, 40);
             bob = ProgressRatio(FX_ModS32(ticks, 40), 40);
-            out.y = FX_SinIdx((u16)((bob * 0xffff) >> 12) >> 4) >> 2;
+            offset.y = FX_SinIdx((u16)((bob * 0xffff) >> 12) >> 4) >> 2;
 
             rock = ProgressRatio(FX_ModS32(ticks, 160), 160);
-            MTX_Identity43_(mat);
+            MTX_Identity43_(bone);
             {
                 int swing = FX_SinIdx((u16)(((rock * 2 + 0x800) * 0xffff) >> 12) >> 4);
                 int reach = FX_SinIdx((u16)((rock * 0xffff) >> 12) >> 4);
                 int tilt = FX_MUL((reach + 0x2000) / 2, FX_MUL(swing, 0x82));
-                Math_RotateZYX(mat, 0, 0, (u16)(short)(0x3fff + ((tilt * 0x7fff) >> 12)));
+                Math_RotateZYX(bone, 0, 0, (u16)(short)(0x3fff + ((tilt * 0x7fff) >> 12)));
             }
 
-            if ((st->stateWork & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == 0x800)) {
+            if ((step->stateWork & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == 0x800)) {
                 gMenuWork->figure->update = 0;
             }
         }
 
-        if (st->stateWork & OV007_FIGURE_RISE) {
-            int diff = ticks - gOpeningRiseTick;
-            int ratio, sq;
+        if (step->stateWork & OV007_FIGURE_RISE) {
+            int sinceRise = ticks - gOpeningRiseTick;
+            int ratio, riseSquared;
             /* FX_Div here, not FX_DivS32: the rise calls the SDK's out-of-line divide. */
-            if (diff <= 0) {
+            if (sinceRise <= 0) {
                 ratio = 0;
-            } else if (diff >= 80) {
+            } else if (sinceRise >= 80) {
                 ratio = 0x1000;
             } else {
-                ratio = FX_Div(diff, 80);
+                ratio = FX_Div(sinceRise, 80);
             }
-            sq = (fx32)(((fx64)ratio * ratio) >> FX32_SHIFT);
-            out.y = sq * 30;
+            riseSquared = (fx32)(((fx64)ratio * ratio) >> FX32_SHIFT);
+            offset.y = riseSquared * 30;
             if (ratio >= 0x1000) {
                 gMenuWork->figure->update = 0;
             }
         }
 
-        mat->t = out;
+        bone->t = offset;
     }
 }

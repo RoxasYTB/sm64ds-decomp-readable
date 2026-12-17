@@ -15,46 +15,46 @@ extern void Display_AllocSpriteBanks(Ov007Display *d, int n);
 extern Ov007SpriteBank *SpriteBank_CreateFromFile(int arg);
 extern struct Ov007ItemNode *ItemNode_Create(int index);
 extern void Display_AllocBgLayers(Ov007Display *d, int n);
-extern Ov007BgLayer *BgLayer_CreateFromFile(int a, int b, int c);
+extern Ov007BgLayer *BgLayer_CreateFromFile(int a, int b, int display);
 extern struct Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer);
 
 /* Builds the display record and fills its tables: 4 character and 6
  * palette records, 6 sprite banks, 8 BG layers (one layer slot each), plus
  * the 9 item nodes. */
 void Work_CreateDisplay(void) {
-    Ov007Display *c;
+    Ov007Display *display;
     int i;
 
     gMenuWork->display = Display_Create(0x1f, 0x1f);
-    c = gMenuWork->display;
-    Display_AllocCharsAndPalettes(c, 4, 6);
+    display = gMenuWork->display;
+    Display_AllocCharsAndPalettes(display, 4, 6);
 
     for (i = 0; i < 4; i++) {
-        c->characters[i] = CharRecord_CreateFromFile(gMenuCharacterFiles[i]);
+        display->characters[i] = CharRecord_CreateFromFile(gMenuCharacterFiles[i]);
     }
 
     for (i = 0; i < 6; i++) {
-        c->palettes[i] = Palette_CreateFromFile(gMenuPaletteFiles[i]);
+        display->palettes[i] = Palette_CreateFromFile(gMenuPaletteFiles[i]);
         if (i >= 2 && i <= 5) {
-            c->palettes[i]->colorCount = 208;
+            display->palettes[i]->colorCount = 208;
         }
     }
 
-    Display_AllocSpriteBanks(c, 6);
+    Display_AllocSpriteBanks(display, 6);
 
     for (i = 0; i < 6; i++) {
-        c->spriteBanks[i] = SpriteBank_CreateFromFile(gMenuCellFiles[i]);
+        display->spriteBanks[i] = SpriteBank_CreateFromFile(gMenuCellFiles[i]);
     }
 
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
         gMenuWork->itemNodes[i] = ItemNode_Create(i);
     }
 
-    Display_AllocBgLayers(c, 8);
+    Display_AllocBgLayers(display, MENU_LAYER_SLOT_COUNT);
 
-    for (i = 0; i < 8; i++) {
-        c->bgLayers[i] = BgLayer_CreateFromFile(gMenuScreenFiles[i], gMenuBgLayerPlacement[i][0],
+    for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
+        display->bgLayers[i] = BgLayer_CreateFromFile(gMenuScreenFiles[i], gMenuBgLayerPlacement[i][0],
                                              gMenuBgLayerPlacement[i][1]);
-        gMenuWork->layerSlots[i] = LayerSlot_Create(i, c->bgLayers[i]);
+        gMenuWork->layerSlots[i] = LayerSlot_Create(i, display->bgLayers[i]);
     }
 }

@@ -8,15 +8,14 @@ extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int
 typedef char
     Ov007Work_selectedSlot_must_be_at_0x58[(int)&((Ov007Work *)0)->selectedSlot == 0x58 ? 1 : -1];
 
-/* ItemNode_Update calls this while the item is in state 3. On that
- * state's first tick, item 1 sets its node's animation to follow the mode
- * states[2] is in. */
+/* While an item node slides in: on the first frame, node 1 (the banner)
+ * shows the animation that matches the current button layout. */
 void ItemNode_PlayModeAnim(Ov007ItemNode *icon) {
     Ov007Item *item = icon->item;
     u16 id = item->id;
     int ticks = item->state->stateTicks;
-    Ov007Work *g = gMenuWork;
-    short mode = g->states[2]->currentState;
+    Ov007Work *work = gMenuWork;
+    short mode = work->states[STATES_BUTTONS]->currentState;
 
     if (id != 1)
         return;
@@ -24,40 +23,40 @@ void ItemNode_PlayModeAnim(Ov007ItemNode *icon) {
         return;
 
     switch (mode) {
-    case 3:
+    case BUTTONS_TITLE:
         Sprite_SetAnimation(icon->node, 0, 0, 0, 0);
         break;
-    case 14:
+    case BUTTONS_SETTINGS:
         Sprite_SetAnimation(icon->node, 3, 0, 0, 0);
         break;
     case 4:
         Sprite_SetAnimation(icon->node, 2, 0, 0, 0);
         break;
-    case 5:
+    case BUTTONS_PICKER_SHOW:
         Sprite_SetAnimation(icon->node, 1, 0, 0, 0);
         break;
-    case 7:
-        if (g->transitionMode == 1)
+    case BUTTONS_PICKER_ENTRY:
+        if (work->transitionMode == 1)
             Sprite_SetAnimation(icon->node, 1, 0, 0, 0);
         else
             Sprite_SetAnimation(icon->node, 2, 0, 0, 0);
         break;
-    case 8:
+    case BUTTONS_FILE_ACTIONS:
         Sprite_SetAnimation(icon->node, 4, 0, 0, 0);
         break;
-    case 9:
+    case BUTTONS_FILE_SLOTS:
         Sprite_SetAnimation(icon->node, 5, 0, 0, 0);
         break;
-    case 10:
+    case BUTTONS_RECORDS_PICK:
         Sprite_SetAnimation(icon->node, 6, 0, 0, 0);
         break;
-    case 12:
-        if (g->selectedSlot == -1)
+    case BUTTONS_COPY:
+        if (work->selectedSlot == -1)
             Sprite_SetAnimation(icon->node, 7, 0, 0, 0);
         else
             Sprite_SetAnimation(icon->node, 8, 0, 0, 0);
         break;
-    case 13:
+    case BUTTONS_ERASE:
         Sprite_SetAnimation(icon->node, 9, 0, 0, 0);
         break;
     }

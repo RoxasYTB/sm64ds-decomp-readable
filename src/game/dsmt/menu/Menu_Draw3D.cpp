@@ -34,8 +34,8 @@ void Menu_Draw3D(void) {
     int i;
     int j;
     int drawModel = 1;
-    s0 = gMenuWork->states[0];
-    s1 = gMenuWork->states[1];
+    s0 = gMenuWork->states[STATES_SCREEN];
+    s1 = gMenuWork->states[STATES_STEP];
     if (s0->currentState != 0 && (s0->currentState != 1 || s1->currentState != 0)) {
         drawModel = 0;
     }

@@ -4,8 +4,8 @@
 extern void InputLock_Clear(int i);
 
 /* The screen-fade callback Title_UpdateShortOpening and Title_UpdateReturn
- * install: sends states[1] to state 1 (the model grows in) and unlocks input. */
+ * install: the figure pops in (TITLE_GROW) and input unlocks. */
 void Title_OnFadedIn(void) {
-    gMenuWork->states[1]->requestedState = 1;
+    gMenuWork->states[STATES_STEP]->requestedState = TITLE_GROW;
     InputLock_Clear(0);
 }

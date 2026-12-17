@@ -6,11 +6,12 @@
 
 extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
-/* Picks the next state for one item node from the menu state and the item's
- * own state. */
+/* The state an item node asks for this frame: on the first frame of a new
+ * button layout, by the node's layout kind and id; otherwise it keeps its
+ * request. */
 int ItemNode_PickNextState(Ov007ItemNode *self) {
-    Ov007Work *g = gMenuWork;
-    Ov007MenuState *mode = g->states[2];
+    Ov007Work *work = gMenuWork;
+    Ov007MenuState *mode = work->states[STATES_BUTTONS];
     int modeTicks = mode->stateTicks;
     Ov007Item *item = self->item;
     int modeState = mode->currentState;
@@ -23,117 +24,117 @@ int ItemNode_PickNextState(Ov007ItemNode *self) {
     int ret = itemState->requestedState;
 
     switch (modeState) {
-    case 0:
+    case BUTTONS_HIDDEN:
         if (entering)
-            ret = 1;
+            ret = ITEM_HIDDEN;
         break;
-    case 1:
+    case BUTTONS_INITIAL:
         if (entering) {
             if (id == 1)
                 Sprite_SetAnimation(self->node, 0, 0, 0, 0);
         }
         break;
-    case 3:
+    case BUTTONS_TITLE:
         if (entering) {
             if (kind == 1)
-                ret = 7;
+                ret = ITEM_SLIDE_OUT_AND_BACK;
             else if (id == 7)
-                ret = 1;
+                ret = ITEM_HIDDEN;
         }
         break;
-    case 2:
+    case BUTTONS_TITLE_LEAVE:
         if (entering) {
             if (kind == 1) {
                 if (id != 2)
-                    ret = 4;
+                    ret = ITEM_SLIDE_OUT;
             }
         }
         break;
     case 4:
         if (entering) {
             if (kind == 1)
-                ret = 7;
+                ret = ITEM_SLIDE_OUT_AND_BACK;
         }
         break;
-    case 5:
+    case BUTTONS_PICKER_SHOW:
         if (entering) {
             if (kind == 1)
-                ret = 7;
+                ret = ITEM_SLIDE_OUT_AND_BACK;
         }
         break;
-    case 7:
+    case BUTTONS_PICKER_ENTRY:
         if (entering) {
             if (kind == 1)
-                ret = 3;
+                ret = ITEM_SLIDE_IN;
         }
         break;
     case 6:
         if (entering) {
             if (kind == 1)
-                ret = 4;
+                ret = ITEM_SLIDE_OUT;
         }
         break;
-    case 8:
+    case BUTTONS_FILE_ACTIONS:
         if (entering) {
-            short d = mode->previousState;
-            int t = (d == 1 || d == 3);
+            short previous = mode->previousState;
+            int fromTitle = (previous == BUTTONS_INITIAL || previous == BUTTONS_TITLE);
             if (kind == 1) {
-                if (t) {
+                if (fromTitle) {
                     if (id != 2) {
-                        ret = 0;
+                        ret = ITEM_SHOWN;
                         if (id == 1)
                             Sprite_SetAnimation(self->node, 4, 0, 0, 0);
                     } else
-                        ret = 1;
+                        ret = ITEM_HIDDEN;
                 } else
-                    ret = 7;
+                    ret = ITEM_SLIDE_OUT_AND_BACK;
             } else if (kind == 5) {
-                ret = 0;
+                ret = ITEM_SHOWN;
                 Sprite_SetAnimation(self->node, 0, 1, 0, 0);
             } else
-                ret = 1;
+                ret = ITEM_HIDDEN;
         }
         break;
-    case 9:
-    case 10:
-    case 13:
+    case BUTTONS_FILE_SLOTS:
+    case BUTTONS_RECORDS_PICK:
+    case BUTTONS_ERASE:
         if (entering) {
             if (kind == 1)
-                ret = 7;
+                ret = ITEM_SLIDE_OUT_AND_BACK;
         }
         break;
-    case 11:
+    case BUTTONS_RECORDS:
         if (kind == 1) {
             if (entering)
-                ret = 4;
+                ret = ITEM_SLIDE_OUT;
         }
         break;
-    case 12:
+    case BUTTONS_COPY:
         if (kind == 1) {
             if (entering)
-                ret = 7;
+                ret = ITEM_SLIDE_OUT_AND_BACK;
             else {
                 /* the ROM reloads the work pointer here */
-                Ov007Work *g2 = gMenuWork;
-                short menuState = g2->states[1]->currentState;
-                u8 nodeAnim = g2->itemNodes[1]->node->animIndex;
-                int x;
-                if (menuState != 7)
+                Ov007Work *work2 = gMenuWork;
+                short menuState = work2->states[STATES_STEP]->currentState;
+                u8 nodeAnim = work2->itemNodes[1]->node->animIndex;
+                int selected;
+                if (menuState != FILE_COPY_PICK)
                     break;
-                if (itemCurrent != 0)
+                if (itemCurrent != ITEM_SHOWN)
                     break;
-                x = g->selectedSlot;
-                if ((x != -1 && nodeAnim == 7) || (x == -1 && nodeAnim == 8))
-                    ret = 7;
+                selected = work->selectedSlot;
+                if ((selected != -1 && nodeAnim == 7) || (selected == -1 && nodeAnim == 8))
+                    ret = ITEM_SLIDE_OUT_AND_BACK;
             }
         }
         break;
-    case 14:
+    case BUTTONS_SETTINGS:
         if (entering) {
             if (kind == 1)
-                ret = 7;
+                ret = ITEM_SLIDE_OUT_AND_BACK;
             else if (id == 7)
-                ret = 0;
+                ret = ITEM_SHOWN;
         }
         break;
     }

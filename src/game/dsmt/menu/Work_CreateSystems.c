@@ -1,3 +1,4 @@
+#include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 #include "Ov007MenuMem.h"
@@ -12,13 +13,23 @@ extern void OS_GetOwnerInfo(unsigned char *dst);
 
 /* Builds the work block's state machines, cameras, lights, touch and pad
  * records, tweens and settings, and the menu language from the owner info. */
-void Work_CreateSystems(void) {
-    unsigned char buf[0x54];
-    int v;
+/* NitroSDK's OSLanguage values (nitro/os/common/ownerInfo.h). */
+enum {
+    OS_LANGUAGE_JAPANESE = 0,
+    OS_LANGUAGE_ENGLISH = 1,
+    OS_LANGUAGE_FRENCH = 2,
+    OS_LANGUAGE_GERMAN = 3,
+    OS_LANGUAGE_ITALIAN = 4,
+    OS_LANGUAGE_SPANISH = 5
+};
 
-    gMenuWork->states[0] = MenuState_Create(0);
-    gMenuWork->states[1] = MenuState_Create(-1);
-    gMenuWork->states[2] = MenuState_Create(1);
+void Work_CreateSystems(void) {
+    unsigned char ownerInfo[0x54];
+    int language;
+
+    gMenuWork->states[STATES_SCREEN] = MenuState_Create(0);
+    gMenuWork->states[STATES_STEP] = MenuState_Create(-1);
+    gMenuWork->states[STATES_BUTTONS] = MenuState_Create(1);
     gMenuWork->cameras[0] = Camera_Create();
     gMenuWork->cameras[1] = Camera_Create();
     gMenuWork->lights[0] = Light_Create(0);
@@ -31,29 +42,30 @@ void Work_CreateSystems(void) {
 
     gMenuWork->settings = MenuMem_Alloc(0, sizeof(Ov007Settings));
 
-    /* The owner-info language (0 Japanese ... 5 Spanish) to the menu's own
-     * numbering. */
-    OS_GetOwnerInfo(buf);
-    v = buf[0];
-    switch (v) {
-    case 0:
-    case 1:
-        gMenuWork->settings->language = 1;
+    /* The console's language (the owner info's first byte, NitroSDK
+     * OSLanguage order) to the menu's own numbering; Japanese reads as
+     * English on this cartridge. */
+    OS_GetOwnerInfo(ownerInfo);
+    language = ownerInfo[0];
+    switch (language) {
+    case OS_LANGUAGE_JAPANESE:
+    case OS_LANGUAGE_ENGLISH:
+        gMenuWork->settings->language = MENU_LANGUAGE_ENGLISH;
         break;
-    case 2:
-        gMenuWork->settings->language = 2;
+    case OS_LANGUAGE_FRENCH:
+        gMenuWork->settings->language = MENU_LANGUAGE_FRENCH;
         break;
-    case 3:
-        gMenuWork->settings->language = 3;
+    case OS_LANGUAGE_GERMAN:
+        gMenuWork->settings->language = MENU_LANGUAGE_GERMAN;
         break;
-    case 4:
-        gMenuWork->settings->language = 5;
+    case OS_LANGUAGE_ITALIAN:
+        gMenuWork->settings->language = MENU_LANGUAGE_ITALIAN;
         break;
-    case 5:
-        gMenuWork->settings->language = 4;
+    case OS_LANGUAGE_SPANISH:
+        gMenuWork->settings->language = MENU_LANGUAGE_SPANISH;
         break;
     default:
-        gMenuWork->settings->language = 0;
+        gMenuWork->settings->language = MENU_LANGUAGE_DEFAULT;
         break;
     }
     gMenuWork->modelReady = 0;

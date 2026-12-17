@@ -12,8 +12,8 @@ extern void OamNode_AddChild(Ov007OamNode *parent, Ov007OamNode *child);
 extern void OamList_Append(Ov007OamList *list, Ov007OamNode *node);
 extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
-/* data_ov007_020ccb7c: one 8-byte row per item. data_ov007_020ccb7d is
- * the same table's animCount byte, read by its own symbol. */
+/* One sprite row per item node (Ov007NodeSprites); the second symbol is the
+ * same table's animCount byte, which the code reads by its own name. */
 extern const Ov007NodeSprites data_ov007_020ccb7c[];
 
 /* Builds item node `index` (Work_CreateDisplay builds nine): the item, with
@@ -22,62 +22,62 @@ extern const Ov007NodeSprites data_ov007_020ccb7c[];
  * list (0, 1, 3-5; item 0 also gets a child node) or its main list (7, 8);
  * the nodes of items 2 and 6 go on neither list. */
 Ov007ItemNode *ItemNode_Create(int index) {
-    Ov007ItemNode *s = MenuMem_Alloc(0, 8);
-    Ov007Display *r6 = gMenuWork->display;
-    Ov007OamNode *r4;
-    Ov007SpriteBank **sl;
-    int sb;
+    Ov007ItemNode *itemNode = MenuMem_Alloc(0, 8);
+    Ov007Display *display = gMenuWork->display;
+    Ov007OamNode *oamNode;
+    Ov007SpriteBank **banks;
+    int anim;
 
-    s->item = Item_Create(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
-    r4 = OamNode_Create(data_ov007_020ccb7d[index * 8]);
-    s->node = r4;
+    itemNode->item = Item_Create(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
+    oamNode = OamNode_Create(data_ov007_020ccb7d[index * 8]);
+    itemNode->node = oamNode;
 
-    switch (s->item->id) {
+    switch (itemNode->item->id) {
     case 0:
-        OamNode_AddChild(r4, OamNode_Create(1));
-        OamList_Append(r6->oamListSub, r4);
-        r4->head->x = 0xe8000;
-        r4->priority = 1;
+        OamNode_AddChild(oamNode, OamNode_Create(1));
+        OamList_Append(display->oamListSub, oamNode);
+        oamNode->head->x = 0xe8000;
+        oamNode->priority = 1;
         break;
     case 1:
-        OamList_Append(r6->oamListSub, r4);
-        r4->priority = 0;
+        OamList_Append(display->oamListSub, oamNode);
+        oamNode->priority = 0;
         break;
     case 2:
-        r4->priority = 3;
+        oamNode->priority = 3;
         break;
     case 3:
     case 4:
     case 5:
-        OamList_Append(r6->oamListSub, r4);
-        r4->priority = 2;
+        OamList_Append(display->oamListSub, oamNode);
+        oamNode->priority = 2;
         break;
     case 7:
-        OamList_Append(r6->oamListMain, r4);
-        r4->priority = 1;
+        OamList_Append(display->oamListMain, oamNode);
+        oamNode->priority = 1;
         break;
     case 8:
-        OamList_Append(r6->oamListMain, r4);
-        r4->priority = 0;
+        OamList_Append(display->oamListMain, oamNode);
+        oamNode->priority = 0;
         break;
     }
 
-    sl = r6->spriteBanks;
-    for (sb = 0; sb < r4->animCount; sb++) {
-        u16 state = s->item->id;
-        const Ov007NodeSprites *entry = &data_ov007_020ccb7c[state];
-        int r7 = entry->bank;
+    banks = display->spriteBanks;
+    for (anim = 0; anim < oamNode->animCount; anim++) {
+        u16 id = itemNode->item->id;
+        const Ov007NodeSprites *entry = &data_ov007_020ccb7c[id];
+        int bank = entry->bank;
 
-        if (state == 1 && sb >= 4) {
-            r7 = 1;
-        } else if (state == 0) {
-            r4->head->anims[sb] = &sl[r7]->anims[entry->animIndices[sb]];
-            Sprite_SetAnimation(r4->head, 0, 0, 0, 0);
+        if (id == 1 && anim >= 4) {
+            bank = 1;
+        } else if (id == 0) {
+            oamNode->head->anims[anim] = &banks[bank]->anims[entry->animIndices[anim]];
+            Sprite_SetAnimation(oamNode->head, 0, 0, 0, 0);
         }
 
-        r4->anims[sb] = &sl[r7]->anims[entry->animIndices[sb]];
+        oamNode->anims[anim] = &banks[bank]->anims[entry->animIndices[anim]];
     }
 
-    Sprite_SetAnimation(s->node, 0, 0, 0, 0);
-    return s;
+    Sprite_SetAnimation(itemNode->node, 0, 0, 0, 0);
+    return itemNode;
 }

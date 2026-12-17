@@ -14,80 +14,79 @@ inline Ov007Item *view_item(Ov007ItemView *view) {
     return view->item;
 }
 
-/* The state the item view asks its item for. It is picked from the menu's
- * main state (states[2]) on that state's first tick (and on its second, in
- * state 9), the item's layout kind and its id. Otherwise the item keeps
- * its requested state. */
+/* The state a button asks for this frame: on the first frame of a new button
+ * layout (and the second, for the file buttons), by the button's layout kind
+ * and id; otherwise it keeps its request. */
 int ItemView_PickItemState(Ov007ItemView *view) {
-    Ov007Work *g = gMenuWork;
-    Ov007MenuState *b = gMenuWork->states[2];
-    int flag = b->stateTicks;
-    Ov007Item *a = view_item(view);
-    int sel = b->currentState;
-    Ov007ItemLayout *r3ptr = a->layout;
-    int r7 = flag == 0;
-    Ov007MenuState *c = a->state;
-    int lr_v = r3ptr->kind;
-    int ip_v = a->id;
-    int ret = c->requestedState;
-    switch (sel) {
-    case 0:
-        if (r7) {
-            ret = 1;
+    Ov007Work *work = gMenuWork;
+    Ov007MenuState *buttons = gMenuWork->states[STATES_BUTTONS];
+    int buttonTicks = buttons->stateTicks;
+    Ov007Item *item = view_item(view);
+    int layout = buttons->currentState;
+    Ov007ItemLayout *itemLayout = item->layout;
+    int entering = buttonTicks == 0;
+    Ov007MenuState *itemState = item->state;
+    int kind = itemLayout->kind;
+    int id = item->id;
+    int ret = itemState->requestedState;
+    switch (layout) {
+    case BUTTONS_HIDDEN:
+        if (entering) {
+            ret = ITEM_HIDDEN;
         }
         break;
 
-    case 1:
-        if (r7) {
-            int d = b->previousState;
-            if (d == 0xe) {
-                if (lr_v == 0) {
-                    ret = 3;
-                } else if (lr_v == 7) {
-                    ret = 4;
-                } else if (lr_v == 6) {
-                    ret = 5;
+    case BUTTONS_INITIAL:
+        if (entering) {
+            int previous = buttons->previousState;
+            if (previous == BUTTONS_SETTINGS) {
+                if (kind == 0) {
+                    ret = ITEM_SLIDE_IN;
+                } else if (kind == 7) {
+                    ret = ITEM_SLIDE_OUT;
+                } else if (kind == 6) {
+                    ret = ITEM_FADE_IN;
                 }
-            } else if ((lr_v == 0) || (lr_v == 6)) {
-                ret = 0;
+            } else if ((kind == 0) || (kind == 6)) {
+                ret = ITEM_SHOWN;
             } else {
-                ret = 1;
+                ret = ITEM_HIDDEN;
             }
         }
         break;
 
-    case 3:
-        if (r7) {
-            if (lr_v == 0) {
-                ret = 3;
-            } else if (lr_v == 6) {
-                a->fade = 0;
-                ret = 5;
-            } else if (lr_v == 7) {
-                ret = 4;
+    case BUTTONS_TITLE:
+        if (entering) {
+            if (kind == 0) {
+                ret = ITEM_SLIDE_IN;
+            } else if (kind == 6) {
+                item->fade = 0;
+                ret = ITEM_FADE_IN;
+            } else if (kind == 7) {
+                ret = ITEM_SLIDE_OUT;
             }
         }
         break;
 
-    case 2:
-        if (r7) {
-            if ((lr_v == 0) || (lr_v == 6)) {
-                ret = 4;
+    case BUTTONS_TITLE_LEAVE:
+        if (entering) {
+            if ((kind == 0) || (kind == 6)) {
+                ret = ITEM_SLIDE_OUT;
             }
         }
         break;
 
-    case 7:
-        if (r7) {
-            if (lr_v == 2) {
-                int e = gMenuWork->transitionMode;
-                if (((e == 1) && (ip_v == 4)) || ((e == 0) && ((ip_v == 3) || (ip_v == 5)))) {
-                    ret = 3;
+    case BUTTONS_PICKER_ENTRY:
+        if (entering) {
+            if (kind == 2) {
+                int mode = gMenuWork->transitionMode;
+                if (((mode == 1) && (id == BUTTON_PICKER_DRAW)) || ((mode == 0) && ((id == BUTTON_PICKER_SHOW) || (id == 5)))) {
+                    ret = ITEM_SLIDE_IN;
                 }
-                if (ip_v == 6) {
-                    int f = g->nextFigureIndex;
-                    ret = 3;
-                    if (f == 1) {
+                if (id == BUTTON_PICKER_EXIT) {
+                    int nextFigure = work->nextFigureIndex;
+                    ret = ITEM_SLIDE_IN;
+                    if (nextFigure == 1) {
                         view->sprite->texS = 0;
                     } else {
                         view->sprite->texS = 40;
@@ -98,98 +97,98 @@ int ItemView_PickItemState(Ov007ItemView *view) {
         break;
 
     case 4:
-        if (r7) {
-            if (ip_v == 3) {
-                ret = 0;
-            } else if (ip_v == 5) {
-                ret = 3;
+        if (entering) {
+            if (id == BUTTON_PICKER_SHOW) {
+                ret = ITEM_SHOWN;
+            } else if (id == 5) {
+                ret = ITEM_SLIDE_IN;
             }
         }
         break;
 
-    case 5:
-        if (r7) {
-            if (ip_v == 4) {
-                ret = 0;
-            } else if (ip_v == 5) {
-                ret = 4;
+    case BUTTONS_PICKER_SHOW:
+        if (entering) {
+            if (id == BUTTON_PICKER_DRAW) {
+                ret = ITEM_SHOWN;
+            } else if (id == 5) {
+                ret = ITEM_SLIDE_OUT;
             }
         }
         break;
 
     case 6:
-        if (r7) {
-            if (lr_v == 2) {
-                ret = 4;
+        if (entering) {
+            if (kind == 2) {
+                ret = ITEM_SLIDE_OUT;
             }
         }
         break;
 
-    case 14:
-        if (r7) {
-            if (lr_v == 0) {
-                ret = 4;
-            } else if (lr_v == 7) {
-                ret = 3;
+    case BUTTONS_SETTINGS:
+        if (entering) {
+            if (kind == 0) {
+                ret = ITEM_SLIDE_OUT;
+            } else if (kind == 7) {
+                ret = ITEM_SLIDE_IN;
             }
         }
         break;
 
-    case 8:
-        if (r7) {
-            int t = gMenuWork->states[1]->previousState;
-            if (t < 0) {
-                if (lr_v == 3) {
-                    ret = 0;
+    case BUTTONS_FILE_ACTIONS:
+        if (entering) {
+            int previousStep = gMenuWork->states[STATES_STEP]->previousState;
+            if (previousStep < 0) {
+                if (kind == 3) {
+                    ret = ITEM_SHOWN;
                 } else {
-                    ret = 1;
+                    ret = ITEM_HIDDEN;
                 }
-            } else if (lr_v == 3) {
-                ret = (ip_v != 0x15) ? (5) : (3);
-            } else if (lr_v == 4) {
-                ret = 4;
+            } else if (kind == 3) {
+                ret = (id != 0x15) ? (5) : (3);
+            } else if (kind == 4) {
+                ret = ITEM_SLIDE_OUT;
             }
         }
         break;
 
-    case 9:
-        if (r7) {
-            if (((u32)(ip_v - 0xe)) <= 2) {
-                ret = 6;
-            } else if (ip_v == 0x15) {
-                ret = 4;
+    case BUTTONS_FILE_SLOTS:
+        if (entering) {
+            if (((u32)(id - BUTTON_FILE_A)) <= 2) {
+                ret = ITEM_FADE_OUT;
+            } else if (id == 0x15) {
+                ret = ITEM_SLIDE_OUT;
             }
-        } else if (flag == 1) {
-            if (lr_v == 4) {
-                int t = b->previousState;
+        } else if (buttonTicks == 1) {
+            if (kind == 4) {
+                int t = buttons->previousState;
                 if (t == 8) {
-                    ret = 3;
+                    ret = ITEM_SLIDE_IN;
                 } else {
-                    a->fade = 0;
-                    ret = 5;
+                    item->fade = 0;
+                    ret = ITEM_FADE_IN;
                 }
             }
         }
         break;
 
-    case 10:
+    case BUTTONS_RECORDS_PICK:
 
-    case 12:
+    case BUTTONS_COPY:
 
-    case 13:
-        if (r7) {
-            if (lr_v == 4) {
-                ret = 4;
-            } else if (((u32)(ip_v - 0xe)) <= 2) {
-                ret = 5;
+    case BUTTONS_ERASE:
+        if (entering) {
+            if (kind == 4) {
+                ret = ITEM_SLIDE_OUT;
+            } else if (((u32)(id - BUTTON_FILE_A)) <= 2) {
+                ret = ITEM_FADE_IN;
             }
         }
         break;
 
-    case 11:
-        if (r7) {
-            if (((u32)(ip_v - 0xe)) <= 2) {
-                ret = 6;
+    case BUTTONS_RECORDS:
+        if (entering) {
+            if (((u32)(id - BUTTON_FILE_A)) <= 2) {
+                ret = ITEM_FADE_OUT;
             }
         }
         break;

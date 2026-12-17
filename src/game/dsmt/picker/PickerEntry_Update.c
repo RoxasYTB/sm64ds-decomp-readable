@@ -19,7 +19,7 @@ typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->tr
 void PickerEntry_Update(void)
 {
     Ov007Work *b = gMenuWork;
-    Ov007MenuState *s2 = b->states[1];
+    Ov007MenuState *s2 = b->states[STATES_STEP];
     int state = s2->currentState;
     int r5 = s2->stateTicks;
 
@@ -34,7 +34,7 @@ void PickerEntry_Update(void)
             return;
         b->pendingBgMode = 3;
         Menu_ShowBgLayerSet(1);
-        gMenuWork->states[1]->requestedState = 1;
+        gMenuWork->states[STATES_STEP]->requestedState = 1;
         return;
     case 1:
         if (r5 == 0) {
@@ -45,7 +45,7 @@ void PickerEntry_Update(void)
             return;
         b->pendingBgMode = 4;
         Menu_ShowBgLayerSet(2);
-        gMenuWork->states[1]->requestedState = 2;
+        gMenuWork->states[STATES_STEP]->requestedState = 2;
         return;
     case 2: {
         int hit = 0;
@@ -56,19 +56,19 @@ void PickerEntry_Update(void)
             Menu_SetupScene3D(1);
         }
         if (r5 == 40) {
-            gMenuWork->states[2]->requestedState = 7;
+            gMenuWork->states[STATES_BUTTONS]->requestedState = 7;
         }
         st2 = gMenuWork->transitionMode;
         switch (st2) {
         case 1:
             if (PickerScene_GetDisplayState()->currentState == 8) {
-                gMenuWork->states[0]->requestedState = 2;
+                gMenuWork->states[STATES_SCREEN]->requestedState = 2;
                 hit = 1;
             }
             break;
         case 0:
             if (PickerScene_GetDisplayState()->currentState == 5) {
-                gMenuWork->states[0]->requestedState = 3;
+                gMenuWork->states[STATES_SCREEN]->requestedState = 3;
                 hit = 1;
             }
             break;

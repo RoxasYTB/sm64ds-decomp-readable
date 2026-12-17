@@ -31,56 +31,56 @@ extern void LayerSlot_Update(struct Ov007LayerSlot *slot);
  * select, 6 title restart. */
 void Menu_UpdateScreens(void)
 {
-    Ov007Work *g = gMenuWork;
-    Ov007MenuState *r6 = g->states[0];
-    Ov007MenuState *r5 = g->states[1];
+    Ov007Work *work = gMenuWork;
+    Ov007MenuState *screen = work->states[STATES_SCREEN];
+    Ov007MenuState *step = work->states[STATES_STEP];
     int i;
 
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
         gMenuWork->itemViews[i]->ItemView_HandleTouch(gMenuWork->touch);
     }
 
     MessageWindow_Update();
-    MenuState_Update(r6);
+    MenuState_Update(screen);
 
-    if (r6->stateTicks == 0) {
-        MenuState_Init(r5, 0);
-        switch (r6->currentState) {
-        case 0: Title_Enter(); break;
-        case 2: PickerShow_Enter(); break;
-        case 3: PickerDraw_Enter(); break;
-        case 4: PickerExit_Enter(); break;
-        case 5: FileSelect_Enter(); break;
-        case 6: TitleRestart_Enter(); break;
+    if (screen->stateTicks == 0) {
+        MenuState_Init(step, 0);
+        switch (screen->currentState) {
+        case SCREEN_TITLE: Title_Enter(); break;
+        case SCREEN_PICKER_SHOW: PickerShow_Enter(); break;
+        case SCREEN_PICKER_DRAW: PickerDraw_Enter(); break;
+        case SCREEN_PICKER_EXIT: PickerExit_Enter(); break;
+        case SCREEN_FILE_SELECT: FileSelect_Enter(); break;
+        case SCREEN_TITLE_RESTART: TitleRestart_Enter(); break;
         }
     }
 
-    MenuState_Update(r5);
+    MenuState_Update(step);
 
-    if (r6->stateTicks == 0 || r5->stateTicks == 0) {
+    if (screen->stateTicks == 0 || step->stateTicks == 0) {
         Pad_ClearFrameCounts(gMenuWork->pad);
     }
 
-    switch (r6->currentState) {
-    case 0: Title_Update(); break;
-    case 1: PickerEntry_Update(); break;
-    case 2: PickerShow_Update(); break;
-    case 3: PickerDraw_Update(); break;
-    case 4: PickerExit_Update(); break;
-    case 5: FileSelect_Update(); break;
-    case 6: TitleRestart_Update(); break;
+    switch (screen->currentState) {
+    case SCREEN_TITLE: Title_Update(); break;
+    case SCREEN_PICKER_ENTRY: PickerEntry_Update(); break;
+    case SCREEN_PICKER_SHOW: PickerShow_Update(); break;
+    case SCREEN_PICKER_DRAW: PickerDraw_Update(); break;
+    case SCREEN_PICKER_EXIT: PickerExit_Update(); break;
+    case SCREEN_FILE_SELECT: FileSelect_Update(); break;
+    case SCREEN_TITLE_RESTART: TitleRestart_Update(); break;
     }
 
-    MenuState_Update(gMenuWork->states[2]);
+    MenuState_Update(gMenuWork->states[STATES_BUTTONS]);
 
     gMenuWork->chosenItemId = -1;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
         ItemView_Update(gMenuWork->itemViews[i]);
     }
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
         ItemNode_Update(gMenuWork->itemNodes[i]);
     }
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
         LayerSlot_Update(gMenuWork->layerSlots[i]);
     }
 }

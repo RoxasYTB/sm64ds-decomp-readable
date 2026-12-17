@@ -9,147 +9,147 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-/* states[1]'s state 4 on the main menu: leaving it (transitionMode).
- * Mode 1 (stylus tap) bounces modelGrowth back to 0x1000 over 12 frames and
- * ends when the model's bone animation reaches its end; mode 0 (B) holds the
- * animations, then zooms camera 0 onto the face (target x/y and distance
- * along a smoothstep-squared curve) and ends at frame 0x28. Then states[0]
- * goes to state 1; light 1 fades out and the screen quads blend back.
+/* TITLE_ZOOM: leaving the title for the face screens. After a stylus tap
+ * (transitionMode 1) the figure bounces back to full size over 12 frames and
+ * the zoom ends with its tap animation; after B (transitionMode 0) the
+ * animations hold and camera 0 glides onto the face (target and distance
+ * along a smoothstep-squared curve) for 40 frames. Then the picker entry
+ * screen starts; meanwhile light 1 fades out and the screen quads blend away.
  *
- * Codegen note: `r7val = v - 2; divisor = 0x28;` must be assigned BEFORE the
- * fx32 store block (the compiler sinks both defs to the block exit, ahead of
- * the predicated flag write); assigning them after the block instead lands the
- * movge first and rotates the block's coloring.
+ * Codegen note: `paletteFadeFrame = ticks - 2; blendFrames = 40;` must be
+ * assigned BEFORE the fx32 store block (the compiler sinks both defs to the
+ * block exit, ahead of the predicated flag write); assigning them after the
+ * block instead lands the movge first and rotates the block's coloring.
  */
 
-extern int MenuSound_Play(int a);
+extern int MenuSound_Play(int sound);
 extern void Title_HoldAnims(void);
-extern void Title_GetZoomTarget(void *a, void *b);
-extern void Menu_FadeToonPalette(short n, int frames);
-extern unsigned short Color_Blend(int t, int a, int b);
-extern void FigureScene_SetScreenBlend(int a);
+extern void Title_GetZoomTarget(void *target, void *distance);
+extern void Menu_FadeToonPalette(short palette, int frames);
+extern unsigned short Color_Blend(int ease, int from, int to);
+extern void FigureScene_SetScreenBlend(int blend);
 
 void Title_UpdateZoom(void) {
-    Ov007Model *F = gMenuWork->model;
-    int r7val;
-    int v;
-    int flag = 0;
-    int divisor;
+    Ov007Model *model = gMenuWork->model;
+    int paletteFadeFrame;
+    int ticks;
+    int done = 0;
+    int blendFrames;
     int mode;
 
-    v = gMenuWork->states[1]->stateTicks;
+    ticks = gMenuWork->states[STATES_STEP]->stateTicks;
 
-    if (v == 0)
-        gMenuWork->states[2]->requestedState = 2;
+    if (ticks == 0)
+        gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_TITLE_LEAVE;
 
-    if (v == 0 && gMenuWork->figureIndex == 0)
+    if (ticks == 0 && gMenuWork->figureIndex == 0)
         MenuSound_Play(0x1c);
-    else if (v == 0 && gMenuWork->figureIndex == 1)
+    else if (ticks == 0 && gMenuWork->figureIndex == 1)
         MenuSound_Play(0x1d);
 
     mode = gMenuWork->transitionMode;
     switch (mode) {
     case 1: {
-        Ov007AnimPlayer *F18 = F->boneAnim;
-        int q, r3, s;
-        Ov007AnimPlayer *F18b;
+        Ov007AnimPlayer *boneAnim = model->boneAnim;
+        int progress, curve, bounce;
+        Ov007AnimPlayer *tapAnim;
 
-        divisor = 30;
-        r7val = F18->frame - (F18->frameCount - 0x12);
+        blendFrames = 30;
+        paletteFadeFrame = boneAnim->frame - (boneAnim->frameCount - 0x12);
 
-        if (v < 12) {
-            q = ProgressRatio(v, 12);
-            r3 = q << 2;
+        if (ticks < 12) {
+            progress = ProgressRatio(ticks, 12);
+            curve = progress << 2;
 
-            if (r3 <= 0x1000)
-                s = FX_MUL(r3, 0x1000);
-            else if (r3 <= 0x3000)
-                s = FX_MUL((r3 - 0x1000), (-0x400)) + 0x1000;
+            if (curve <= 0x1000)
+                bounce = FX_MUL(curve, 0x1000);
+            else if (curve <= 0x3000)
+                bounce = FX_MUL((curve - 0x1000), (-0x400)) + 0x1000;
             else
-                s = (int)((((s64)1 - (r3 - 0x3000)) * 0x800) >> 12) + 0x800;
+                bounce = (int)((((s64)1 - (curve - 0x3000)) * 0x800) >> 12) + 0x800;
 
-            gMenuWork->modelGrowth = 0x1000 - (s >> 2);
+            gMenuWork->modelGrowth = 0x1000 - (bounce >> 2);
         } else {
             gMenuWork->modelGrowth = 0x1000;
         }
 
-        F18b = F->boneAnim;
-        if (F18b->anim != -1) {
-            if (F18b->frame == F18b->frameCount - 2) {
-                if (F18b->state == 0)
-                    F18b->state = 1;
-                flag = 1;
+        tapAnim = model->boneAnim;
+        if (tapAnim->anim != -1) {
+            if (tapAnim->frame == tapAnim->frameCount - 2) {
+                if (tapAnim->state == 0)
+                    tapAnim->state = 1;
+                done = 1;
             }
         }
         break;
     }
     case 0: {
-        Ov007Camera *m = gMenuWork->cameras[0];
-        int q, t, w, r3, u;
+        Ov007Camera *camera = gMenuWork->cameras[0];
+        int progress, ease, glideSquared, curve, glide;
 
-        if (v == 0) {
-            Ov007VecTween *d;
-            Ov007Tween *dd;
+        if (ticks == 0) {
+            Ov007VecTween *targetTween;
+            Ov007Tween *distanceTween;
             Title_HoldAnims();
-            d = m->targetTween;
-            d->to = m->target;
-            d = m->targetTween;
-            d->from = d->to;
-            m->distanceTween->to = m->distance;
-            dd = m->distanceTween;
-            dd->from = dd->to;
-            Title_GetZoomTarget(&m->targetTween->to, &m->distanceTween->to);
+            targetTween = camera->targetTween;
+            targetTween->to = camera->target;
+            targetTween = camera->targetTween;
+            targetTween->from = targetTween->to;
+            camera->distanceTween->to = camera->distance;
+            distanceTween = camera->distanceTween;
+            distanceTween->from = distanceTween->to;
+            Title_GetZoomTarget(&camera->targetTween->to, &camera->distanceTween->to);
         }
 
-        q = ProgressRatio(v, 30);
-        t = (int)(((s64)q * (0x2000 - q)) >> 12);
-        u = (int)(((s64)t * (0x2000 - t)) >> 12);
-        w = (int)(((s64)u * u) >> 12);
-        if (w >= 0x800)
-            r3 = 0x1000 - ((w - 0x800) << 1);
+        progress = ProgressRatio(ticks, 30);
+        ease = (int)(((s64)progress * (0x2000 - progress)) >> 12);
+        glide = (int)(((s64)ease * (0x2000 - ease)) >> 12);
+        glideSquared = (int)(((s64)glide * glide) >> 12);
+        if (glideSquared >= 0x800)
+            curve = 0x1000 - ((glideSquared - 0x800) << 1);
         else
-            r3 = w << 1;
+            curve = glideSquared << 1;
 
-        r7val = v - 2;
-        divisor = 40;
+        paletteFadeFrame = ticks - 2;
+        blendFrames = 40;
         {
-            int uu = (unsigned int)u;
-            m->target.x = (int)(((s64)(0x1000 - u) * m->targetTween->from.x +
-                                 (s64)uu * m->targetTween->to.x) >>
+            int eased = (unsigned int)glide;
+            camera->target.x = (int)(((s64)(0x1000 - glide) * camera->targetTween->from.x +
+                                 (s64)eased * camera->targetTween->to.x) >>
                                 12);
             {
-                Ov007VecTween *d2 = m->targetTween;
-                r3 = u - (int)(((s64)r3 * (0x2000 - r3)) >> 12);
-                m->target.y = (int)(((s64)(0x1000 - r3) * d2->from.y + (s64)r3 * d2->to.y) >> 12);
+                Ov007VecTween *tween = camera->targetTween;
+                curve = glide - (int)(((s64)curve * (0x2000 - curve)) >> 12);
+                camera->target.y = (int)(((s64)(0x1000 - curve) * tween->from.y + (s64)curve * tween->to.y) >> 12);
             }
-            q = (int)(((s64)u * (0x2000 - u)) >> 12);
-            m->distance = (int)(((s64)(0x1000 - q) * m->distanceTween->from +
-                                 (s64)q * m->distanceTween->to) >>
+            progress = (int)(((s64)glide * (0x2000 - glide)) >> 12);
+            camera->distance = (int)(((s64)(0x1000 - progress) * camera->distanceTween->from +
+                                 (s64)progress * camera->distanceTween->to) >>
                                 12);
         }
-        if (v >= 40)
-            flag = 1;
+        if (ticks >= 40)
+            done = 1;
         break;
     }
     }
 
-    if (flag != 0) {
+    if (done != 0) {
         gMenuWork->pendingBgMode = 2;
-        gMenuWork->states[0]->requestedState = 1;
+        gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_ENTRY;
     }
 
-    if (v >= 2 && r7val >= 0) {
-        int w;
-        int qq;
+    if (ticks >= 2 && paletteFadeFrame >= 0) {
+        int paletteTicks;
+        int fadeProgress;
         Menu_FadeToonPalette(2, 15);
-        w = gMenuWork->paletteState->stateTicks;
-        qq = ProgressRatio(w, 15);
-        gMenuWork->lights[1]->color = Color_Blend(qq, gMenuWork->lights[1]->color, 0);
+        paletteTicks = gMenuWork->paletteState->stateTicks;
+        fadeProgress = ProgressRatio(paletteTicks, 15);
+        gMenuWork->lights[1]->color = Color_Blend(fadeProgress, gMenuWork->lights[1]->color, 0);
     }
 
     {
-        int qq2;
-        qq2 = ProgressRatio(v, divisor);
-        FigureScene_SetScreenBlend(0x1000 - qq2);
+        int blendProgress;
+        blendProgress = ProgressRatio(ticks, blendFrames);
+        FigureScene_SetScreenBlend(0x1000 - blendProgress);
     }
 }

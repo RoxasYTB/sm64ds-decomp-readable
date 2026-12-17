@@ -7,17 +7,15 @@ extern void Camera_ApplyPreset(int preset);
 extern void FigureScene_SetScreenBlend(int x);
 extern void Title_OnFadedIn(void);
 
-/* Timed by states[1]'s ticks: at 0 it passes 0x11 to the work block's
- * callback; per figureIndex it calls MenuSound_Play at two ticks
- * (0x2b / 0x2d for figure 0, 0x2c / 0x2e for figure 1); at 0x3c it fades
- * to Title_OnFadedIn and applies camera preset 1, and at 0x3d it sets
- * the screen quads' corner colours to their end values
- * (FigureScene_SetScreenBlend(0x1000)). */
+/* TITLE_SHORT_OPENING, the title call: starts the title music and plays the
+ * figure's two voice clips (Mario's or Yoshi's); after one second it fades
+ * in to Title_OnFadedIn with the title camera and sets the screen quads to
+ * their end colours. */
 void Title_UpdateShortOpening(void) {
-    Ov007Work *w = gMenuWork;
-    int ticks = w->states[1]->stateTicks;
+    Ov007Work *work = gMenuWork;
+    int ticks = work->states[STATES_STEP]->stateTicks;
     if (ticks == 0) {
-        w->callback(0x11);
+        work->callback(MENU_CMD_PLAY_TITLE_MUSIC);
     }
     switch (gMenuWork->figureIndex) {
     case 0:

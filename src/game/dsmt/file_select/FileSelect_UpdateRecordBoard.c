@@ -15,56 +15,55 @@ extern void MenuText_DrawRecordBoard(int slot, void *records, int alt);
 extern void BgLayer_Scroll(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void MenuText_ScrollRecordBoard(int n);
 
-/* states[1]'s save-file states 2..6 (FileSelect_Update): 3 waits for a
- * slot to be picked (an unused one opens message 3), 4 draws the picked
- * file's record board (MenuText_DrawRecordBoard) and slides it in, 2 waits for
- * another slot, 5 slides over to it, 6 slides the board out. Tween 0 drives
- * the scroll of layers 6 and 7, tween 1 the board's (MenuText_ScrollRecordBoard). */
+/* The record-board steps of the file select: pick a file (an empty one says
+ * so), draw its record board and slide it in, then wait for another file and
+ * slide sideways over to its board, or slide the board out. Tween 0 drives
+ * the sideways scroll of BG layers 6 and 7, tween 1 the board's own scroll. */
 void FileSelect_UpdateRecordBoard(void) {
-    Ov007MenuState *menu = gMenuWork->states[1];
+    Ov007MenuState *step = gMenuWork->states[STATES_STEP];
     unsigned char *fileUsed = gMenuWork->settings->bootArgs->fileUsed;
-    int ticks = menu->stateTicks;
+    int ticks = step->stateTicks;
     Ov007Tween *tween0 = gMenuWork->tweens[0];
     Ov007Tween *tween1 = gMenuWork->tweens[1];
     int arrived0 = Tween_Update(tween0);
     int arrived1 = Tween_Update(tween1);
     int scrollLayers = (arrived0 == 0);
     int scrollBoard = (arrived1 == 0);
-    int st = menu->currentState;
+    int st = step->currentState;
 
     switch (st) {
-    case 3:
+    case FILE_RECORDS_PICK:
         if (ticks == 0) {
             InputLock_Clear(0);
             FileSelect_ResetSlotChoice();
-            gMenuWork->states[2]->requestedState = 0xa;
+            gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS_PICK;
         }
-        switch (menu->stateWork) {
+        switch (step->stateWork) {
         case 0: {
             int idx = gMenuWork->selectedSlot;
             if (idx != -1) {
                 if (fileUsed[idx] != 0) {
-                    menu->requestedState = 4;
+                    step->requestedState = FILE_RECORDS_SHOW;
                 } else {
                     gMenuWork->selectedSlot = -1;
                     MessageWindow_Open(3);
-                    menu->stateWork = 1;
+                    step->stateWork = 1;
                 }
             }
             break;
         }
         case 1:
             if (MessageWindow_IsOpen() == 0) {
-                menu->stateWork = 0;
+                step->stateWork = 0;
             }
             break;
         }
         break;
-    case 4:
+    case FILE_RECORDS_SHOW:
         if (ticks == 0) {
             InputLock_Set(0);
             RequestScreenFade(8, 0xa, 0);
-            gMenuWork->states[2]->requestedState = 0xb;
+            gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS;
             MenuText_DrawRecordBoard(gMenuWork->selectedSlot, gMenuWork->settings,
                                      gMenuWork->recordBoardAlt);
             tween0->state = 1;
@@ -82,10 +81,10 @@ void FileSelect_UpdateRecordBoard(void) {
             *tween1->out = tween1->from;
             tween1->to = 0x1000;
         } else if (arrived1 != 0) {
-            menu->requestedState = 2;
+            step->requestedState = FILE_RECORDS_WAIT;
         }
         break;
-    case 2:
+    case FILE_RECORDS_WAIT:
         if (ticks == 0) {
             InputLock_Clear(0);
         }
@@ -93,12 +92,12 @@ void FileSelect_UpdateRecordBoard(void) {
             int target = gMenuWork->targetSlot;
             if (target != -1) {
                 if (target != gMenuWork->selectedSlot) {
-                    menu->requestedState = 5;
+                    step->requestedState = FILE_RECORDS_SWITCH;
                 }
             }
         }
         break;
-    case 5: {
+    case FILE_RECORDS_SWITCH: {
         int fromX = 0x20000;
         int target = gMenuWork->targetSlot;
         int toX = -0x20000;
@@ -116,20 +115,20 @@ void FileSelect_UpdateRecordBoard(void) {
             *tween0->out = tween0->from;
             tween0->to = toX;
         } else if (arrived0 != 0) {
-            switch (menu->stateWork) {
+            switch (step->stateWork) {
             case 1:
                 gMenuWork->selectedSlot = target;
                 gMenuWork->targetSlot = -1;
-                menu->requestedState = 2;
+                step->requestedState = FILE_RECORDS_WAIT;
                 break;
             case 0:
             case 2:
                 if (fileUsed[target] != 0) {
                     if (MessageWindow_IsOpen() == 0) {
                         InputLock_Set(0);
-                        if (menu->stateWork == 2) {
+                        if (step->stateWork == 2) {
                             RequestScreenFade(8, 0xa, 0);
-                            gMenuWork->states[2]->requestedState = 0xb;
+                            gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS;
                         }
                         MenuText_DrawRecordBoard(gMenuWork->targetSlot, gMenuWork->settings,
                                                  gMenuWork->recordBoardAlt);
@@ -148,32 +147,32 @@ void FileSelect_UpdateRecordBoard(void) {
                         tween1->from = 0x1000;
                         *tween1->out = tween1->from;
                         tween1->to = 0x1000;
-                        menu->stateWork = 1;
+                        step->stateWork = 1;
                     }
                 } else {
                     int t;
                     RequestScreenFade(8, 8, 0);
-                    gMenuWork->states[2]->requestedState = 0xa;
+                    gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS_PICK;
                     t = gMenuWork->selectedSlot;
                     gMenuWork->selectedSlot = gMenuWork->targetSlot;
                     gMenuWork->targetSlot = t;
                     MessageWindow_Open(3);
                     BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
-                    menu->stateWork = 2;
+                    step->stateWork = 2;
                 }
                 break;
             }
         }
         break;
     }
-    case 6:
+    case FILE_RECORDS_HIDE:
         if (ticks == 0) {
             InputLock_Set(0);
-            if (menu->previousState == 3) {
-                menu->requestedState = 0;
+            if (step->previousState == FILE_RECORDS_PICK) {
+                step->requestedState = FILE_ACTION_BUTTONS;
             } else {
                 RequestScreenFade(8, 8, 0);
-                gMenuWork->states[2]->requestedState = 0xa;
+                gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS_PICK;
                 tween1->state = 1;
                 tween1->mode = 1;
                 tween1->t = 0;
@@ -183,16 +182,16 @@ void FileSelect_UpdateRecordBoard(void) {
                 tween1->to = 0x30000;
             }
         } else if (arrived1 != 0) {
-            if (menu->previousState == 2) {
-                menu->requestedState = 3;
+            if (step->previousState == FILE_RECORDS_WAIT) {
+                step->requestedState = FILE_RECORDS_PICK;
             } else {
-                menu->requestedState = 0;
+                step->requestedState = FILE_ACTION_BUTTONS;
             }
         }
         break;
     }
 
-    if (menu->currentState == 3)
+    if (step->currentState == FILE_RECORDS_PICK)
         return;
     if (MessageWindow_IsOpen() != 0)
         return;

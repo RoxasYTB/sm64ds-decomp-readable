@@ -22,26 +22,24 @@ extern "C" int MenuSound_Play(int idx);
 extern void MenuSound_Stop(int idx, int arg);
 extern "C" void Title_ResetPanels(void);
 
-/* states[1]'s state 11 (Title_Update), the figure's opening
- * animation. On its first tick it requests screen fade 4, applies camera
- * preset 4, installs Title_OpeningFigureHook as the figure's hook and starts
- * animation 1; with no save file in use the figure's scale follows the
- * animation's frames 0x10..0x14. Once save files exist, a new button press
- * or stylus tap from tick 4 skips to the end. 0x1f frames before the end it
- * requests fade 3, 6 before it hands over to state 10. */
+/* TITLE_OPENING, the figure's opening animation at boot: fades in, sets the
+ * opening camera, installs Title_OpeningFigureHook and starts animation 1;
+ * on a first boot with no save the figure also shrinks into place. Once a
+ * save exists, any new key or tap from frame 4 skips to the end. Near the end
+ * it fades and hands over to the title call (TITLE_SHORT_OPENING). */
 extern "C" void Title_UpdateOpening(void) {
     Ov007Model *model;
     int ticks;
     int done;
     int startFade;
     int noSaveFiles;
-    Ov007Work *g;
+    Ov007Work *work;
 
     done = 0;
     startFade = 0;
-    g = gMenuWork;
-    model = g->figure->model;
-    ticks = g->states[1]->stateTicks;
+    work = gMenuWork;
+    model = work->figure->model;
+    ticks = work->states[STATES_STEP]->stateTicks;
     noSaveFiles = Menu_IsFirstBootWithNoSave();
 
     if (ticks == 0) {
@@ -59,7 +57,7 @@ extern "C" void Title_UpdateOpening(void) {
     if (ticks == 1) {
         if (noSaveFiles != 0) {
             MenuSound_Play(0x32);
-            gMenuWork->itemNodes[8]->item->state->requestedState = 0;
+            gMenuWork->itemNodes[8]->item->state->requestedState = ITEM_SHOWN;
         } else {
             MenuSound_Play(0x33);
         }
@@ -106,10 +104,10 @@ extern "C" void Title_UpdateOpening(void) {
         return;
     }
     Title_ResetPanels();
-    gMenuWork->states[1]->requestedState = 0xA;
+    gMenuWork->states[STATES_STEP]->requestedState = TITLE_SHORT_OPENING;
     gMenuWork->figure->update = 0;
-    model->scale.z = 0x1000;
+    model->scale.z = FX32_ONE;
     model->scale.y = model->scale.z;
     model->scale.x = model->scale.y;
-    gMenuWork->itemNodes[8]->item->state->requestedState = 1;
+    gMenuWork->itemNodes[8]->item->state->requestedState = ITEM_HIDDEN;
 }

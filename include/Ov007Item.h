@@ -13,6 +13,18 @@
  * hit boxes, each paired with an Ov007Sprite. Item_UpdateState ticks an
  * item's state. */
 
+/* An item's own states (Ov007Item::state), stepped by Item_UpdateState. */
+enum ItemState {
+    ITEM_SHOWN = 0,
+    ITEM_HIDDEN = 1,
+    ITEM_PRESSED = 2,            /* just tapped (ItemView_Choose); left as is */
+    ITEM_SLIDE_IN = 3,           /* slides from its slide offset to its home */
+    ITEM_SLIDE_OUT = 4,          /* slides out, then hides */
+    ITEM_FADE_IN = 5,
+    ITEM_FADE_OUT = 6,
+    ITEM_SLIDE_OUT_AND_BACK = 7 /* slides out, then in again */
+};
+
 /* The 10-byte layout row an item points at (ItemNode_Create passes
  * data_ov007_020ccbc4 + index * 10, func_ov007_020b4c04 gItemLayouts
  * + index * 10). Item_ResetPosition seeds the item position from home;

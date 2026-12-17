@@ -12,7 +12,7 @@ extern void PickerScene_Update(void);
  * the picker to state 2 and, once the picker reaches state 3, sends item view
  * 3's item to state 2. Then PickerScene_Update. */
 void PickerDraw_Update(void) {
-    Ov007MenuState *s1 = gMenuWork->states[1];
+    Ov007MenuState *s1 = gMenuWork->states[STATES_STEP];
     int state = s1->currentState;
     int ticks = s1->stateTicks;
     Ov007MenuState *picker;
@@ -25,7 +25,7 @@ void PickerDraw_Update(void) {
         }
         picker = PickerScene_GetMainState();
         if (picker->currentState == 2)
-            gMenuWork->states[1]->requestedState = 1;
+            gMenuWork->states[STATES_STEP]->requestedState = 1;
         break;
     case 1:
         if (ticks == 0) {

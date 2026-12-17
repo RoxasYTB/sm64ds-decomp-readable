@@ -9,14 +9,14 @@ extern "C" {
 void MenuState_Update(Ov007MenuState *state) {
     s16 pending = state->requestedState;
 
-    if (pending != -1) {
+    if (pending != STATE_NONE) {
         s16 current = state->currentState;
 
         if (pending != current) {
             state->lastTickState = current;
             state->currentState = state->requestedState;
         }
-        state->requestedState = -1;
+        state->requestedState = STATE_NONE;
     }
 
     if (state->currentState != state->lastTickState) {
