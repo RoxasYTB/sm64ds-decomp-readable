@@ -61,7 +61,7 @@ typedef enum MbSegmentType {
 /* The SDK's function-local `static u8 update` in MB_RegisterFile. It is
  * held outside this TU: one byte, then alignment before mb_gameinfo.c's
  * .bss, which the TU build cannot claim yet. */
-extern u8 data_020a9d28;
+extern u8 gGameInfoSeqNoFixed;
 
 extern BOOL MBi_IsStarted(void);
 extern void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent);
@@ -290,7 +290,7 @@ BOOL MB_RegisterFile(MBGameRegistry *game_reg, const void *buf) {
     pPwork->fileinfo[fileID].game_info.fileNo = fileID;
 
     MB_AddGameInfo(&pPwork->fileinfo[fileID].game_info);
-    pPwork->fileinfo[fileID].game_info.seqNoFixed = data_020a9d28++;
+    pPwork->fileinfo[fileID].game_info.seqNoFixed = gGameInfoSeqNoFixed++;
     pPwork->fileinfo[fileID].gameinfo_child_bmp = MB_GAMEINFO_PARENT_FLAG;
     pPwork->fileinfo[fileID].src_adr = (u32 *)buf;
 

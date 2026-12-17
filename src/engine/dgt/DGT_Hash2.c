@@ -9,11 +9,11 @@
  * function skip each overlay-table entry's file_id (SHA1ProcessMessageBlock), and
  * return the previous setting. FS_AttachOverlayTable turns it on around the
  * overlay table's digest check. */
-int data_020a80c4;
+int sDgtOverlayTableMode;
 
 int DGT_SetOverlayTableMode(int flag) {
-    int prev = data_020a80c4;
-    data_020a80c4 = flag;
+    int prev = sDgtOverlayTableMode;
+    sDgtOverlayTableMode = flag;
     return prev;
 }
 
@@ -100,7 +100,7 @@ int SHA1Input(SHA1Context *context, const u8 *p, int count) {
 
 /* SHA-1 block transform (RFC 3174 SHA1ProcessMessageBlock), plus the
    SDK's overlay-table mode: while DGT_SetOverlayTableMode's flag
-   (data_020a80c4) is set, words 6 and 14 of the block (bytes 0x18 and 0x38)
+   (sDgtOverlayTableMode) is set, words 6 and 14 of the block (bytes 0x18 and 0x38)
    are zeroed for the transform and put back after it. Those are the file_id
    fields of the two 0x20-byte overlay-table entries a 64-byte block holds
    (FSOverlayInfoHeader, nitro/fs/overlay.h), so an overlay table's digest
@@ -120,7 +120,7 @@ typedef struct {
     unsigned int w[4];
 } T4;
 
-T4 data_0209a054 = {{0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6}};
+T4 sSha1KTable = {{0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6}};
 
 #define SHA1CircularShift(bits, word) (((word) << (bits)) | ((word) >> (32 - (bits))))
 
@@ -133,9 +133,9 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     unsigned int save[2];
     unsigned char *blk;
 
-    K = data_0209a054;
+    K = sSha1KTable;
     blk = context->Message_Block;
-    if (data_020a80c4 != 0) {
+    if (sDgtOverlayTableMode != 0) {
         save[0] = ((unsigned int *)blk)[6];
         save[1] = ((unsigned int *)blk)[14];
         ((unsigned int *)blk)[6] = 0;
@@ -202,7 +202,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     context->Intermediate_Hash[4] += E;
     context->Message_Block_Index = 0;
 
-    if (data_020a80c4 != 0) {
+    if (sDgtOverlayTableMode != 0) {
         ((unsigned int *)blk)[6] = save[0];
         ((unsigned int *)blk)[14] = save[1];
     }

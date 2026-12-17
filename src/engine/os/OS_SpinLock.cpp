@@ -21,7 +21,7 @@
 
 extern "C" {
 
-u32 data_020a6124; // OS_InitLock's isInitialized
+u32 sIsLockInitialized; // OS_InitLock's isInitialized
 
 // Run once from OS_Init. Takes the init word as ID 0x7e and waits for the
 // ARM7 to clear its extension field, marks every ARM9 lock ID free, clears the
@@ -33,10 +33,10 @@ void OS_InitLock(void)
     // Measured: the ROM passes the fill value through a stack slot.
     volatile u32 zero;
 
-    if (data_020a6124) {
+    if (sIsLockInitialized) {
         return;
     }
-    data_020a6124 = 1;
+    sIsLockInitialized = 1;
 
     lockp = (OSLockWord *)HW_INIT_LOCK_BUF;
     lockp->lockFlag = 0;

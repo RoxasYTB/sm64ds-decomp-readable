@@ -23,23 +23,23 @@ typedef struct {
 } GXTexStartAddr;
 
 extern int GXi_DmaId;                        // RENDER_DMA_CHANNEL: DMA channel number, -1 if none
-extern const u16 data_02086314[8];           // texture-palette LCDC block, by bank combination
-extern const GXTexStartAddr data_02086324[]; // texture blocks, by bank combination
+extern const u16 sTexPlttStartAddrTable[8];           // texture-palette LCDC block, by bank combination
+extern const GXTexStartAddr sTexStartAddrTable[]; // texture blocks, by bank combination
 
 extern "C" {
 
-u32 data_020a60ac; // texture slots' first LCDC block
-u32 data_020a60c0; // size of the first block
-u32 data_020a60bc; // texture slots' second LCDC block, 0 if contiguous
-u32 data_020a60b8; // texture banks taken by BeginLoadTex
-int data_020a60b4; // texture-palette banks taken by BeginLoadTexPltt
-u32 data_020a60b0; // texture-palette slots' LCDC block
+u32 sTexLCDCBlk1; // texture slots' first LCDC block
+u32 sSzTexBlk1; // size of the first block
+u32 sTexLCDCBlk2; // texture slots' second LCDC block, 0 if contiguous
+u32 sTex; // texture banks taken by BeginLoadTex
+int sTexPltt; // texture-palette banks taken by BeginLoadTexPltt
+u32 sTexPlttLCDCBlk; // texture-palette slots' LCDC block
 
 void GX_BeginLoadTex() {
-    data_020a60b8 = GX_ResetBankForTex();
-    data_020a60ac = data_02086324[data_020a60b8].blk1 << 12;
-    data_020a60bc = data_02086324[data_020a60b8].blk2 << 12;
-    data_020a60c0 = data_02086324[data_020a60b8].szBlk1 << 12;
+    sTex = GX_ResetBankForTex();
+    sTexLCDCBlk1 = sTexStartAddrTable[sTex].blk1 << 12;
+    sTexLCDCBlk2 = sTexStartAddrTable[sTex].blk2 << 12;
+    sSzTexBlk1 = sTexStartAddrTable[sTex].szBlk1 << 12;
 }
 
 // A copy that straddles the end of the first block is split into two. That
@@ -47,16 +47,16 @@ void GX_BeginLoadTex() {
 // through the GXi_ helpers, which would test it again before the second.
 void GX_LoadTex(const void *pSrc, u32 destSlotAddr, u32 szByte) {
     void *pLCDC;
-    if (data_020a60bc == 0) {
-        pLCDC = (void *)(data_020a60ac + destSlotAddr);
-    } else if (destSlotAddr + szByte < data_020a60c0) {
-        pLCDC = (void *)(data_020a60ac + destSlotAddr);
-    } else if (destSlotAddr >= data_020a60c0) {
-        pLCDC = (void *)(data_020a60bc + destSlotAddr - data_020a60c0);
+    if (sTexLCDCBlk2 == 0) {
+        pLCDC = (void *)(sTexLCDCBlk1 + destSlotAddr);
+    } else if (destSlotAddr + szByte < sSzTexBlk1) {
+        pLCDC = (void *)(sTexLCDCBlk1 + destSlotAddr);
+    } else if (destSlotAddr >= sSzTexBlk1) {
+        pLCDC = (void *)(sTexLCDCBlk2 + destSlotAddr - sSzTexBlk1);
     } else {
-        void *pLCDC2 = (void *)data_020a60bc;
-        u32 sz = data_020a60c0 - destSlotAddr;
-        pLCDC = (void *)(data_020a60ac + destSlotAddr);
+        void *pLCDC2 = (void *)sTexLCDCBlk2;
+        u32 sz = sSzTexBlk1 - destSlotAddr;
+        pLCDC = (void *)(sTexLCDCBlk1 + destSlotAddr);
         if (GXi_DmaId != GX_DMA_NOT_USE) {
             MI_DmaCopy32(GXi_DmaId, pSrc, pLCDC, sz);
             MI_DmaCopy32Async(GXi_DmaId, (const u8 *)pSrc + sz, pLCDC2, szByte - sz, 0, 0);
@@ -71,36 +71,36 @@ void GX_LoadTex(const void *pSrc, u32 destSlotAddr, u32 szByte) {
 
 void GX_EndLoadTex() {
     GXi_WaitDma(GXi_DmaId);
-    GX_SetBankForTex(data_020a60b8);
-    data_020a60ac = data_020a60bc = data_020a60c0 = 0;
-    data_020a60b8 = 0;
+    GX_SetBankForTex(sTex);
+    sTexLCDCBlk1 = sTexLCDCBlk2 = sSzTexBlk1 = 0;
+    sTex = 0;
 }
 
 void GX_BeginLoadTexPltt() {
-    data_020a60b4 = GX_ResetBankForTexPltt();
-    data_020a60b0 = data_02086314[data_020a60b4 >> 4] << 12;
+    sTexPltt = GX_ResetBankForTexPltt();
+    sTexPlttLCDCBlk = sTexPlttStartAddrTable[sTexPltt >> 4] << 12;
 }
 
 void GX_LoadTexPltt(const void *pSrc, u32 destSlotAddr, u32 szByte) {
-    GXi_DmaCopy32Async(GXi_DmaId, pSrc, (void *)(data_020a60b0 + destSlotAddr), szByte, 0, 0);
+    GXi_DmaCopy32Async(GXi_DmaId, pSrc, (void *)(sTexPlttLCDCBlk + destSlotAddr), szByte, 0, 0);
 }
 
 void GX_EndLoadTexPltt() {
     GXi_WaitDma(GXi_DmaId);
-    GX_SetBankForTexPltt(data_020a60b4);
-    data_020a60b4 = 0;
-    data_020a60b0 = 0;
+    GX_SetBankForTexPltt(sTexPltt);
+    sTexPltt = 0;
+    sTexPlttLCDCBlk = 0;
 }
 
 } // extern "C"
 /* Texture-palette VRAM bases, indexed by the bank nibble. */
-extern const u16 data_02086314[8] = {
+extern const u16 sTexPlttStartAddrTable[8] = {
     0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880,
 };
 
 /* Where each texture-bank combination's two slots live in LCDC space, in
    4 KiB units, indexed by GX_ResetBankForTex's result. */
-const GXTexStartAddr data_02086324[16] = {
+const GXTexStartAddr sTexStartAddrTable[16] = {
     {0x0000, 0x0000, 0x0000}, {0x6800, 0x0000, 0x0000}, {0x6820, 0x0000, 0x0000},
     {0x6800, 0x0000, 0x0000}, {0x6840, 0x0000, 0x0000}, {0x6800, 0x6840, 0x0020},
     {0x6820, 0x0000, 0x0000}, {0x6800, 0x0000, 0x0000}, {0x6860, 0x0000, 0x0000},

@@ -3,15 +3,17 @@
  * Second CP15 run: three unnamed p15 primitives plus the two MPU region-7
  * methods, not contiguous with the 0x02058bb0 body in CP15.cpp. The cstd tail
  * run begins at func_0206dab4, so this run is its own file. */
-// leftovers: the three func_0206da6x/94/9c primitives keep address names (no
-// recovered names exist). Every body is asm: mrc/mcr p15 is unreachable from
-// C, so the asm is the faithful source.
+// The three primitives have no caller and no recovered SDK names; they are
+// named for what their body does. Every body is asm: mrc/mcr p15 is
+// unreachable from C, so the asm is the faithful source.
 #include "types.h"
 
 extern "C" {
 // HAND-ASM PRIMITIVE: CP15 control-register primitive; mrc/mcr p15 are
 // unreachable from C, so the asm block is the source.
-asm int func_0206da64(void) {
+/* Set the protection-unit enable bit (c1 bit 0) and return its previous value;
+ * the `mov r0, #0` entry 8 bytes in clears it instead. Nothing calls either. */
+asm int CP15_EnableMPUGetPrev(void) {
     mov r0, #1
     b lbl
     mov r0, #0
@@ -29,11 +31,13 @@ lbl:
 
 // HAND-ASM PRIMITIVE: CP15 cache primitive; mrc p15 is unreachable from C, so
 // the asm block is the source.
-asm void func_0206da94(void) { mrc p15, 0, r0, c7, c10, 1; bx lr }
+/* An mrc on the c7,c10,1 (clean D-cache line) encoding. No caller. */
+asm void CP15_MrcCleanDCacheLine(void) { mrc p15, 0, r0, c7, c10, 1; bx lr }
 
 // HAND-ASM PRIMITIVE: CP15 cache primitive; mrc p15 is unreachable from C, so
 // the asm block is the source.
-asm void func_0206da9c(void) { mrc p15, 0, r0, c7, c6, 1; bx lr }
+/* An mrc on the c7,c6,1 (invalidate D-cache line) encoding. No caller. */
+asm void CP15_MrcInvalidateDCacheLine(void) { mrc p15, 0, r0, c7, c6, 1; bx lr }
 }
 
 #pragma push

@@ -138,7 +138,7 @@ extern PMiWork PMi_Work;
    halfword reply to SPI_PXI_COMMAND_PM_REG0VALUE..REG3VALUE through `buffer`
    and sets `flag`. This SDK has four slots, not the later five.
 
-   `buffer` also has its own symbol row, data_020a813c, because both of its
+   `buffer` also has its own symbol row, sPmRegisterBufferBuffer, because both of its
    accesses reach it at that address. As this struct's second field, mwcc
    folds the +4 into the pool literal and names PMi_RegisterBuffer with a RELA
    addend of 4, which resolves to the same 0x020a813c relocs.txt records. The

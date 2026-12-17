@@ -3,7 +3,7 @@
  * 0x0205865c..0x020587e4.
  *
  * OS_GetConsoleType works out once what the game runs on, caches it in
- * OSi_ConsoleTypeCache (data_0209a040) and returns it. The high nibble says
+ * OSi_ConsoleTypeCache (OSi_ConsoleTypeCache) and returns it. The high nibble says
  * which machine it is, the device bits say whether a development cartridge
  * is in the GBA slot, and the low bits give the main memory size.
  *
@@ -21,7 +21,7 @@
 
 extern "C" {
 
-int data_0209a040 = (int)OSi_CONSOLE_NOT_DETECT; /* OSi_ConsoleTypeCache */
+int OSi_ConsoleTypeCache = (int)OSi_CONSOLE_NOT_DETECT; /* OSi_ConsoleTypeCache */
 
 int OSi_GetDeviceType(void);
 int OSi_IsRunOnDebugger(void);
@@ -31,7 +31,7 @@ int OS_IsRunOnEmulator(void) {
 }
 
 u32 OS_GetConsoleType(void) {
-    if (data_0209a040 == (int)OSi_CONSOLE_NOT_DETECT) {
+    if (OSi_ConsoleTypeCache == (int)OSi_CONSOLE_NOT_DETECT) {
         int type = OSi_GetDeviceType();
 
         if (OS_IsRunOnEmulator())
@@ -43,9 +43,9 @@ u32 OS_GetConsoleType(void) {
         else
             type |= OS_CONSOLE_NITRO;
 
-        data_0209a040 = type | *(u16 *)HW_MMEMCHECKER_SUB;
+        OSi_ConsoleTypeCache = type | *(u16 *)HW_MMEMCHECKER_SUB;
     }
-    return data_0209a040;
+    return OSi_ConsoleTypeCache;
 }
 
 int OSi_GetDeviceType(void) {

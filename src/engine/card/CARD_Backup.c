@@ -9,7 +9,7 @@
  * ends through -- is out of line at the end of the file.
  *
  * mwccarm emits the bodies in reverse, so the ROM runs bottom-up:
- * func_02060364 at 0x02060364, CARDi_EndTask at 0x0206081c.
+ * CARDi_SelectBackupSpec at 0x02060364, CARDi_EndTask at 0x0206081c.
  */
 #include "types.h"
 #include "nitro/os/system.h"
@@ -22,16 +22,16 @@
    selected and its sector-size halfword. The remaining 0x18 bytes of the
    range have no reference in the ROM; one trailing array keeps the exact
    tiling through 0x020a8780, where card_rom.c's rom_stat starts. */
-struct CardBackupSpec *data_020a8760;
-unsigned int data_020a8764;
-unsigned int data_020a8768[6];
+struct CardBackupSpec *gCurrentBackupSpec;
+unsigned int sCurrentBackupAddrWidth;
+unsigned int sCardBackupUnused[6];
 
-void func_0206062c(CARDiCommon *p);
-void func_0206071c(CARDiCommon *p);
-void func_020607e8(CARDiCommon *p);
-struct CardBackupSpec *func_02060398(int arg);
-void func_02060364(int arg);
-extern const struct CardBackupSpec data_020867bc[];
+void CARDi_WriteAndVerifyBackupCore(CARDiCommon *p);
+void CARDi_ReadBackupCore(CARDiCommon *p);
+void CARDi_IdentifyBackupCore(CARDiCommon *p);
+struct CardBackupSpec *CARDi_FindBackupSpec(int arg);
+void CARDi_SelectBackupSpec(int arg);
+extern const struct CardBackupSpec sBackupSpecTable[];
 
 // @symbol CARDi_EndTask
 /* NitroSDK CARDi_EndTask: take the callback, clear the busy and task bits,
@@ -53,23 +53,23 @@ void CARDi_EndTask(CARDiCommon *p) {
     }
 }
 
-// @symbol func_020607e8
+// @symbol CARDi_IdentifyBackupCore
 /* The backup identify task CARD_IdentifyBackup runs: put the backup type
- * (CARD_GetCurrentBackupType, the first word of the spec func_02060364
+ * (CARD_GetCurrentBackupType, the first word of the spec CARDi_SelectBackupSpec
  * selected) in the request's type field, send CARD_REQ_IDENTIFY, then end
  * the task. */
-void func_020607e8(CARDiCommon *p) {
+void CARDi_IdentifyBackupCore(CARDiCommon *p) {
     p->cmd->type = CARD_GetCurrentBackupType();
     CARDi_Request(p, CARD_REQ_IDENTIFY, 1);
     CARDi_EndTask(p);
 }
 
-// @symbol func_0206071c
-/* The backup read task func_02060558 runs (the receive mode of pret's
+// @symbol CARDi_ReadBackupCore
+/* The backup read task CARDi_ReadBackup runs (the receive mode of pret's
  * CARDi_RequestStreamCommandCore): request up to a page from backup address
  * src into backup_cache_page_buf (CARD_REQ_READ_BACKUP), copy it out to dst,
  * and advance until len is 0 or a request fails; then end the task. */
-void func_0206071c(CARDiCommon *p) {
+void CARDi_ReadBackupCore(CARDiCommon *p) {
     u32 len;
 
     do {
@@ -91,13 +91,13 @@ void func_0206071c(CARDiCommon *p) {
     CARDi_EndTask(p);
 }
 
-// @symbol func_0206062c
-/* The backup write task func_02060484 runs (the send-and-verify mode of
+// @symbol CARDi_WriteAndVerifyBackupCore
+/* The backup write task CARDi_WriteAndVerifyBackup runs (the send-and-verify mode of
  * pret's CARDi_RequestStreamCommandCore): copy up to a page of the source
  * into backup_cache_page_buf, flush it, program it (CARD_REQ_PROGRAM_BACKUP,
  * 10 retries) and verify it, and advance until len is 0 or a request fails;
  * then end the task. */
-void func_0206062c(CARDiCommon *p) {
+void CARDi_WriteAndVerifyBackupCore(CARDiCommon *p) {
     do {
         u32 len = p->len;
         if (len > sizeof(p->backup_cache_page_buf))
@@ -119,13 +119,13 @@ void func_0206062c(CARDiCommon *p) {
     CARDi_EndTask(p);
 }
 
-// @symbol func_02060558
+// @symbol CARDi_ReadBackup
 /* The backup read request (NitroSDK card_backup.c; this older SDK has one
  * entry point per request where pret's has CARDi_RequestStreamCommand):
  * wait for the card to be free and claim it, record the transfer, then run
- * the read task func_0206071c, on the card thread if is_async. Synchronous
+ * the read task CARDi_ReadBackupCore, on the card thread if is_async. Synchronous
  * calls return whether the request succeeded. */
-int func_02060558(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async) {
+int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async) {
     CARDiCommon *const p = &cardi_common;
 
     {
@@ -142,22 +142,22 @@ int func_02060558(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg
     p->callback = callback;
     p->callback_arg = arg;
     if (is_async) {
-        CARDi_SetTask(func_0206071c);
+        CARDi_SetTask(CARDi_ReadBackupCore);
         return 1;
     }
     cardi_common.cur_th = OSi_ThreadInfo.current;
-    func_0206071c(p);
+    CARDi_ReadBackupCore(p);
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
 
-// @symbol func_02060484
+// @symbol CARDi_WriteAndVerifyBackup
 /* The backup write request (NitroSDK card_backup.c; this older SDK has one
  * entry point per request where pret's has CARDi_RequestStreamCommand):
  * write len bytes from RAM src to backup address dst. Wait for the card to
  * be free and claim it, record the transfer, then run the write task
- * func_0206062c, on the card thread if is_async. Synchronous calls return
+ * CARDi_WriteAndVerifyBackupCore, on the card thread if is_async. Synchronous calls return
  * whether the request succeeded. */
-int func_02060484(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
+int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
                   int is_async) {
     CARDiCommon *const p = &cardi_common;
 
@@ -175,35 +175,35 @@ int func_02060484(u32 dst, const void *src, u32 len, MIDmaCallback callback, voi
     p->callback = callback;
     p->callback_arg = arg;
     if (is_async) {
-        CARDi_SetTask(func_0206062c);
+        CARDi_SetTask(CARDi_WriteAndVerifyBackupCore);
         return 1;
     }
     cardi_common.cur_th = OSi_ThreadInfo.current;
-    func_0206062c(p);
+    CARDi_WriteAndVerifyBackupCore(p);
     return p->cmd->result == CARD_RESULT_SUCCESS;
 }
 
 // @symbol CARD_GetCurrentBackupType
 /* NitroSDK CARD_GetCurrentBackupType: word 0 of the selected backup spec
- * (data_020a8760; see CARD_GetBackupTotalSize). */
+ * (gCurrentBackupSpec; see CARD_GetBackupTotalSize). */
 int CARD_GetCurrentBackupType(void) {
-    return data_020a8760->type;
+    return gCurrentBackupSpec->type;
 }
 
 // @symbol CARD_GetBackupTotalSize
-/* NitroSDK CARD_GetBackupTotalSize: data_020a8760 is the backup spec
+/* NitroSDK CARD_GetBackupTotalSize: gCurrentBackupSpec is the backup spec
  * CARD_IdentifyBackup selected from the table at 0x020867bc ({type,
  * total_size, sect_size, ...}). */
 u32 CARD_GetBackupTotalSize(void) {
-    return data_020a8760->totalSize;
+    return gCurrentBackupSpec->totalSize;
 }
 
 // @symbol CARD_IdentifyBackup
 /* NitroSDK CARD_backup.c CARD_IdentifyBackup, an older revision than pret's
  * (no OS_Terminate or CARD_CheckEnabled, no read-back request, and no
  * result): wait for the card to be free and claim it, select the backup
- * spec for the type (func_02060364), clear the callback, then run the
- * identify task func_020607e8 on this thread. */
+ * spec for the type (CARDi_SelectBackupSpec), clear the callback, then run the
+ * identify task CARDi_IdentifyBackupCore on this thread. */
 void CARD_IdentifyBackup(int type) {
     CARDiCommon *const p = &cardi_common;
 
@@ -215,16 +215,17 @@ void CARD_IdentifyBackup(int type) {
         OS_RestoreInterrupts(mask);
     }
 
-    func_02060364(type);
+    CARDi_SelectBackupSpec(type);
     p->callback = 0;
     p->callback_arg = 0;
     cardi_common.cur_th = OSi_ThreadInfo.current;
-    func_020607e8(p);
+    CARDi_IdentifyBackupCore(p);
 }
 
-// @symbol func_02060398
-struct CardBackupSpec *func_02060398(int arg) {
-    const struct CardBackupSpec *p = data_020867bc;
+// @symbol CARDi_FindBackupSpec
+/* The backup spec table entry for this type, or 0 at the zero-type end. */
+struct CardBackupSpec *CARDi_FindBackupSpec(int arg) {
+    const struct CardBackupSpec *p = sBackupSpecTable;
     for (;;) {
         if (p->type == arg) {
             return (struct CardBackupSpec *)p;
@@ -236,16 +237,17 @@ struct CardBackupSpec *func_02060398(int arg) {
     }
 }
 
-// @symbol func_02060364
-void func_02060364(int arg) {
-    struct CardBackupSpec *p = func_02060398(arg);
-    data_020a8760 = p;
-    data_020a8764 = p->h0e;
+// @symbol CARDi_SelectBackupSpec
+/* Select the spec for this type and publish its address width. */
+void CARDi_SelectBackupSpec(int arg) {
+    struct CardBackupSpec *p = CARDi_FindBackupSpec(arg);
+    gCurrentBackupSpec = p;
+    sCurrentBackupAddrWidth = p->addrWidth;
 }
 
 /* The backup specs, one per CARD backup type this cartridge supports; the
    zero-type entry ends the table. */
-const struct CardBackupSpec data_020867bc[] = {
+const struct CardBackupSpec sBackupSpecTable[] = {
     {0x00000901, 0x00000200, {0x00, 0x02, 0x00, 0x00, 0x10, 0x00}, 0x0001, {0x4f}},
     {0x00000d01, 0x00002000, {0x00, 0x20, 0x00, 0x00, 0x20, 0x00}, 0x0002, {0x4f}},
     {0x00001202,

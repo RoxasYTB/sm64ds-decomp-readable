@@ -7,7 +7,7 @@
   "production_mode": "text-only",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One contiguous three-function output run, 0x0206ca7c..0x0206ccd8, bounded by the formatter helpers below and cstd3.cpp above. The two ring byte sinks are used only by the output callback func_0206cbc0, which cstd3 installs as the debug-print stream callback.",
+    "One contiguous three-function output run, 0x0206ca7c..0x0206ccd8, bounded by the formatter helpers below and cstd3.cpp above. The two ring byte sinks are used only by the output callback ISDi_WriteToDebugRing, which cstd3 installs as the debug-print stream callback.",
     "The object emits only text: there are no data, rodata or bss claims."
   ],
   "sections": [
@@ -19,21 +19,21 @@
   ],
   "functions": [
     {
-      "symbol": "func_0206ca7c",
+      "symbol": "ISDi_PutMainRingByte",
       "address": "0x0206ca7c",
       "size": "0x00000090",
       "legacy_source": "src/unnamed/arm9/0206/func_0206ca7c.c",
       "ordinal": 0
     },
     {
-      "symbol": "func_0206cb0c",
+      "symbol": "ISDi_PutCartridgeRingByte",
       "address": "0x0206cb0c",
       "size": "0x000000b4",
       "legacy_source": "src/unnamed/arm9/0206/func_0206cb0c.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_0206cbc0",
+      "symbol": "ISDi_WriteToDebugRing",
       "address": "0x0206cbc0",
       "size": "0x00000118",
       "legacy_source": "src/unnamed/arm9/0206/func_0206cbc0.c",
@@ -45,7 +45,7 @@
   "bss": [],
   "compiler_only_output": [],
   "notes": [
-    "func_0206ca7c is defined with its real struct Ring pointer type; func_0206cbc0 casts it to the generic byte-sink function-pointer type when selecting the main-memory ring."
+    "ISDi_PutMainRingByte is defined with its real struct Ring pointer type; ISDi_WriteToDebugRing casts it to the generic byte-sink function-pointer type when selecting the main-memory ring."
   ],
   "verification": {
     "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",

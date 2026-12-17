@@ -4,7 +4,7 @@
  * pret/pokediamond's NitroSDK OS_mutex.c has, in this order, OS_InitMutex,
  * OS_LockMutex, OS_UnlockMutex, OSi_UnlockAllMutex, OS_TryLockMutex,
  * OSi_EnqueueTail and OSi_DequeueItem. mwccarm defers the bodies and emits
- * them in reverse, so the ROM runs bottom-up: func_02058960 at 0x02058960,
+ * them in reverse, so the ROM runs bottom-up: OSi_DequeueHead at 0x02058960,
  * OS_InitMutex at 0x02058b9c.
  *
  * This SDK is older than pret's. Its thread queue is a 16-bit mask of thread
@@ -13,7 +13,8 @@
  * function of this file, taking the thread (pret's OSi_RemoveMutexLinkFromQueue
  * lives in OS_thread.c and takes the queue).
  *
- * leftovers: func_02058960 keeps its address name; no SDK source spells it.
+ * OSi_DequeueHead is named after its siblings OSi_EnqueueTail and
+ * OSi_DequeueItem: it pops the head of the thread's held-mutex list.
  */
 #include "nitro/os/system.h"
 #include "nitro/os/mutex.h"
@@ -22,7 +23,7 @@ extern "C" {
 
 void OSi_EnqueueTail(OSThread *thread, OSMutex *mutex);
 void OSi_DequeueItem(OSThread *thread, OSMutex *mutex);
-OSMutex *func_02058960(OSThread *thread);
+OSMutex *OSi_DequeueHead(OSThread *thread);
 
 void OS_InitMutex(OSMutex *mutex) {
     mutex->queue = 0;
@@ -69,7 +70,7 @@ void OS_UnlockMutex(OSMutex *mutex) {
 void OSi_UnlockAllMutex(OSThread *thread) {
     OSMutex *mutex;
     while (thread->mutexQueue.head != 0) {
-        mutex = func_02058960(thread);
+        mutex = OSi_DequeueHead(thread);
         mutex->count = 0;
         mutex->thread = 0;
         OS_WakeupThread(&mutex->queue);
@@ -121,7 +122,7 @@ void OSi_DequeueItem(OSThread *thread, OSMutex *mutex) {
 }
 
 /* Unlink and return the first mutex the thread holds. */
-OSMutex *func_02058960(OSThread *thread) {
+OSMutex *OSi_DequeueHead(OSThread *thread) {
     OSMutex *mutex = thread->mutexQueue.head;
     OSMutex *next = mutex->link.next;
     if (next == 0)

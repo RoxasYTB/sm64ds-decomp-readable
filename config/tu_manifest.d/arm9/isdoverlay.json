@@ -9,7 +9,7 @@
   "contiguous linker run: 0x0206cf98..0x0206d9cc, 6 functions, gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
   "FILE NAME: \"isdoverlay.c\" at 0x020868fc, the only source filename in the ROM (Nintendo's IS-Debugger SDK), is the FILE argument of every assert in the run. The assert expressions after it (0x0208690c..0x02086a30) are referenced from these six functions and nowhere else.",
   "REFERENCE ORDER: mwccarm emits .text in reverse source order, and the assert line numbers ascend the other way: func_0206d940 asserts at line 0x42, func_0206d8c4 at 0x55, _ISDbgLib_RegistOverlayInfo at 0x121..0x151, _ISDbgLib_UnregistOverlayInfo at 0x1a9..0x1ca.",
-  "CALL GRAPH AND DATA: func_0206d868/func_0206d890 (save and restore IRQ, FIQ and MPU region 7) and func_0206d8c4/func_0206d940 (delete and insert an entry) are called only by _ISDbgLib_UnregistOverlayInfo and _ISDbgLib_RegistOverlayInfo. Those two are the only readers of the table pointers data_020a9ec0; their outside callers are FS_EndOverlay (0x0205dd88) and FS_LoadOverlayImage (0x02018be4).",
+  "CALL GRAPH AND DATA: func_0206d868/func_0206d890 (save and restore IRQ, FIQ and MPU region 7) and func_0206d8c4/func_0206d940 (delete and insert an entry) are called only by _ISDbgLib_UnregistOverlayInfo and _ISDbgLib_RegistOverlayInfo. Those two are the only readers of the table pointers sIsdOverlayTables; their outside callers are FS_EndOverlay (0x0205dd88) and FS_LoadOverlayImage (0x02018be4).",
   "BOTTOM EDGE: func_0206cf7c (0x0206cf7c..0x0206cf98) tests the debugger flags word for the print helpers below it; it asserts nothing and nothing in the run calls it.",
   "TOP EDGE: func_0206d9cc and func_0206da18 are the hand-written IRQ primitives (IRQ::SetFIQState/SetIRQState entry labels inside them), and CP15 begins at 0x0206da64."
  ],
@@ -41,28 +41,28 @@
    "ordinal": 1
   },
   {
-   "symbol": "_ZNK13SavedIntState13func_0206d868Ev",
+   "symbol": "_ZNK13SavedIntState9LeaveEditEv",
    "address": "0x0206d868",
    "size": "0x00000028",
    "legacy_source": "src/unnamed/arm9/0206/func_0206d868.cpp",
    "ordinal": 2
   },
   {
-   "symbol": "_ZN13SavedIntState13func_0206d890Ev",
+   "symbol": "_ZN13SavedIntState9EnterEditEv",
    "address": "0x0206d890",
    "size": "0x00000034",
    "legacy_source": "src/unnamed/arm9/0206/func_0206d890.cpp",
    "ordinal": 3
   },
   {
-   "symbol": "_ZN12OverlayTable13func_0206d8c4Ej",
+   "symbol": "_ZN12OverlayTable10DeleteSlotEj",
    "address": "0x0206d8c4",
    "size": "0x0000007c",
    "legacy_source": "src/unnamed/arm9/0206/func_0206d8c4.cpp",
    "ordinal": 4
   },
   {
-   "symbol": "_ZN12OverlayTable13func_0206d940Ej",
+   "symbol": "_ZN12OverlayTable10InsertSlotEj",
    "address": "0x0206d940",
    "size": "0x0000008c",
    "legacy_source": "src/unnamed/arm9/0206/func_0206d940.cpp",
@@ -156,7 +156,7 @@
  "production_mode": "intact-object",
  "rodata": [
   {
-   "symbol": "data_020868fc",
+   "symbol": "sIsdOverlayFileName",
    "address": "0x020868fc",
    "size": "0x15c",
    "binding": "STB_GLOBAL",

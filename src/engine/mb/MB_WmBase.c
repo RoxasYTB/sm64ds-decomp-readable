@@ -20,7 +20,7 @@
  * MBi_CheckWmErrcode. mwccarm emits the bodies in reverse, and the ROM run,
  * read from the top down, is that order with the newer SDK's extras missing:
  * a reconstruction counterpart for every function here, the same body shape
- * for each, and MBi_SetMaxScanTime and func_0206881c the only two out of
+ * for each, and MBi_SetMaxScanTime and MBi_GetParentMaxSize the only two out of
  * place (they sit just above MBi_IsStarted). sWmWork (0x020a9db4), the
  * scan parameter (sScanParam, 0x020a9dc0) and the DMA channel
  * (sDmaNo, 0x020a9db0) are that file's statics; nothing outside this run
@@ -35,7 +35,8 @@
  * across versions; each one's comment says what differs. Where this SDK has
  * one function for the reconstruction's two, it takes the name its callers
  * use: MB_StartParent (with MBi_StartParentCore inside) and MBi_CommEnd (with
- * MBi_CallReset). Three getters have no counterpart and keep address names.
+ * MBi_CallReset). Three getters have no counterpart and are named for what
+ * they return (MBi_GetGgidLow, MBi_GetGgidHigh, MBi_GetParentMaxSize).
  *
  * This SDK is older than the reconstruction's. MB_Init takes the GGID in two
  * halves, resolves no MB_TGID_AUTO and sets no lifetimes or power-save flag,
@@ -67,10 +68,10 @@ extern WmWork *sWmWork;
 extern WMScanParam sScanParam;
 /* The smallest frame a parent sends (6), the SDK's MB_COMM_P_SENDLEN_MIN
  * side of MBi_SendMP. */
-extern u16 data_0209a08c[];
-int data_0209a088 = 6;
-u16 *data_0209a084 = data_0209a08c;
-u16 data_0209a08c[] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
+extern u16 sDefaultGameName[];
+int sMinParentSendSize = 6;
+u16 *sGameNameReadPtr = sDefaultGameName;
+u16 sDefaultGameName[] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
 
 /* nitro/math.h's round-up, which MB_Init uses to align the caller's work
  * buffer to a cache line before carving it. */
@@ -616,11 +617,11 @@ int MB_Init(void *work, const MBUserInfo *user, int ggid0, int ggid1, u16 tgid, 
         u16 *dst = (u16 *)wm->gname;
         int j = 0;
         do {
-            u16 *ptr = data_0209a084;
+            u16 *ptr = sGameNameReadPtr;
             if ((*ptr) == 0) {
                 break;
             }
-            data_0209a084 = ptr + 1;
+            sGameNameReadPtr = ptr + 1;
             j++;
             *(dst++) = *ptr;
         } while (j < 16);
@@ -802,7 +803,7 @@ int MBi_SetMPData(WMCallbackFunc callback, const u16 *sendData, u16 sendDataSize
  * (mode 2) through MBi_ChildCallback. On WM's OPERATING (2) it sets mpSending and
  * returns 0; any other code is returned as it is. Lead: the reconstruction's
  * has the same two cases, but this parent case first pads the size up to
- * data_0209a088 (6). */
+ * sMinParentSendSize (6). */
 int MBi_SendMP(const void *buf, int len, int pollbmp) {
     WmWork *hdr = sWmWork;
     u16 size = len;
@@ -814,8 +815,8 @@ int MBi_SendMP(const void *buf, int len, int pollbmp) {
     }
     switch (hdr->mode) {
     case 1:
-        if (size < data_0209a088) {
-            size = data_0209a088;
+        if (size < sMinParentSendSize) {
+            size = sMinParentSendSize;
         }
         if (hdr->mpContinuous == 0) {
             wait = 1000;
@@ -850,12 +851,12 @@ int MBi_SendMP(const void *buf, int len, int pollbmp) {
 /* parentParam.ggid[0]. Lead: the reconstruction's MBi_GetGgid returns the
  * whole u32; this SDK keeps the GGID as two u16s (WMParentParam) and has a
  * getter for each half, which the beacon senders pass to WM_SetGameInfo. */
-u16 func_020688e4(void) {
+u16 MBi_GetGgidLow(void) {
     return sWmWork->parentParam.ggid[0];
 }
 
-/* parentParam.ggid[1], the other half (see func_020688e4). */
-u16 func_020688cc(void) {
+/* parentParam.ggid[1], the other half (see MBi_GetGgidLow). */
+u16 MBi_GetGgidHigh(void) {
     return sWmWork->parentParam.ggid[1];
 }
 
@@ -880,7 +881,7 @@ void MBi_SetMaxScanTime(u16 time) {
 /* WmWork.parentMaxSize, the parent's MP send size (set by MB_SetParentCommParam).
  * MBi_CommParentCallback uses it to size the request record it clears for a
  * child. Lead: the reconstruction has no getter for p_sendlen. */
-int func_0206881c(void) {
+int MBi_GetParentMaxSize(void) {
     return sWmWork->parentMaxSize;
 }
 

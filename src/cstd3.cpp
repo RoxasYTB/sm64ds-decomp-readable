@@ -1,6 +1,6 @@
 //cpp
 /* arm9/cstd3 -- cstd::__assert plus the two card-wait register helpers at
- * .text 0x0206ccd8..0x0206ce90. The run is bounded by func_0206cbc0 ending
+ * .text 0x0206ccd8..0x0206ce90. The run is bounded by ISDi_WriteToDebugRing ending
  * at 0x0206ccd8 below and an undelinked ROM gap starting at 0x0206ce90
  * above; written in descending address order so reverse-source emission
  * lands the ROM-ascending run.
@@ -26,9 +26,9 @@ extern const char data_020868a0[52];
 extern const char data_020868d4[40];
 int func_0206cf7c(int mask);
 /* local extern: no header declares it; func_0206ccd8 formats through it */
-void func_0206a928(void *ctx, const char *fmt, void *ap);
+void ISDi_VFormat(void *ctx, const char *fmt, void *ap);
 /* local extern: no header declares it; func_0206ccd8 stores it as the print callback */
-void func_0206cbc0(struct Csl *sl, u8 *sb, int count);
+void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count);
 }
 void func_0206ccd8(const char *fmt, ...);
 
@@ -92,7 +92,7 @@ void __assert(const char *file, int line, const char *exp, int stop) {
 }
 
 /* The print helper __assert calls: card-wait gate, then formats the varargs
- * through func_0206a928 with a print-argument struct and the func_0206cbc0
+ * through ISDi_VFormat with a print-argument struct and the ISDi_WriteToDebugRing
  * console callback. The print struct stays function-local. Lowest address
  * in the TU, so it goes last for reverse-source emission. */
 void func_0206ccd8(const char *fmt, ...) {
@@ -104,10 +104,10 @@ void func_0206ccd8(const char *fmt, ...) {
         s.f0 = 0;
         s.f3 = 0;
         s.f1 = -1;
-        s.cb = (void *)func_0206cbc0;
+        s.cb = (void *)ISDi_WriteToDebugRing;
 
         p = (int *)(((int)&fmt) & ~3) + 1;
-        func_0206a928(&s, fmt, &p);
+        ISDi_VFormat(&s, fmt, &p);
     }
 }
 /* The fatal assert line. */

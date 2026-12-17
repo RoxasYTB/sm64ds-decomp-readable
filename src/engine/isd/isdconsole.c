@@ -1,5 +1,5 @@
 /* IS-NITRO debug console byte sinks and the formatter output callback.
- * func_0206ccd8 in cstd3.cpp installs func_0206cbc0 as the stream callback;
+ * func_0206ccd8 in cstd3.cpp installs ISDi_WriteToDebugRing as the stream callback;
  * it selects the cartridge or main-memory ring from the debugger flags. */
 #include "types.h"
 #include "nitro/hw/mmap_shared.h"
@@ -13,11 +13,14 @@ struct Ring {
     u16 pad;
     volatile u16 tail;
 };
+/* The head of the print stream func_0206ccd8 passes (cstd3.cpp): +0 is set to 0
+ * and not read here, maxLength is -1 (no limit), storedCount the bytes put in
+ * the ring, charCount every byte offered. */
 struct Csl {
     int f0;
-    int f4;
-    int f8;
-    int fc;
+    int maxLength;
+    int charCount;
+    int storedCount;
 };
 
 static inline int ReadByte(const void *a) {
@@ -33,13 +36,13 @@ void func_0206ce20(void *s);
 void func_0206cd9c(void *s);
 void func_0206ce90(u32 flags);
 /* Byte sink for the cartridge-slot debug ring. */
-void func_0206cb0c(void *obj, int val);
+void ISDi_PutCartridgeRingByte(void *obj, int val);
 /* Byte sink for the main-memory debug ring. */
-void func_0206ca7c(struct Ring *r, int val);
+void ISDi_PutMainRingByte(struct Ring *r, int val);
 /* Output callback: send a formatted chunk to the selected debug ring. */
-void func_0206cbc0(struct Csl *sl, u8 *sb, int count);
+void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count);
 
-void func_0206cbc0(struct Csl *sl, u8 *sb, int count) {
+void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
     struct DebuggerBlock *sh = (struct DebuggerBlock *)HW_ISD_RESERVED;
     void *base;
     void (*fn)(void *, int);
@@ -55,9 +58,9 @@ void func_0206cbc0(struct Csl *sl, u8 *sb, int count) {
     if (func_0206cf7c(0x20000) == 0)
         return;
     if (func_0206cf7c(1) != 0) {
-        fn = func_0206cb0c;
+        fn = ISDi_PutCartridgeRingByte;
     } else if (func_0206cf7c(4) != 0) {
-        fn = (void (*)(void *, int))func_0206ca7c;
+        fn = (void (*)(void *, int))ISDi_PutMainRingByte;
     }
     if (fn == 0)
         return;
@@ -67,16 +70,16 @@ void func_0206cbc0(struct Csl *sl, u8 *sb, int count) {
 
     if (sl != 0) {
         while (count-- != 0) {
-            if ((u32)sl->fc < (u32)(sl->f4 - 1)) {
+            if ((u32)sl->storedCount < (u32)(sl->maxLength - 1)) {
                 v = ReadByte(sb);
                 v = (u16)v;
                 fn(base, v & 0xff);
-                sl->fc += 1;
+                sl->storedCount += 1;
             }
             {
-                int t = sl->f8;
+                int t = sl->charCount;
                 sb += 1;
-                sl->f8 = t + 1;
+                sl->charCount = t + 1;
             }
         }
     }
@@ -85,7 +88,7 @@ void func_0206cbc0(struct Csl *sl, u8 *sb, int count) {
     func_0206ce90(lb[0]);
 }
 
-void func_0206cb0c(void *obj, int val) {
+void ISDi_PutCartridgeRingByte(void *obj, int val) {
     /* Kept (#821 r79): not probed as a launder: the head is rewritten until it reads back,
        which needs a volatile access to mean anything. */
     volatile u16 *self = obj;
@@ -113,7 +116,7 @@ void func_0206cb0c(void *obj, int val) {
     }
 }
 
-void func_0206ca7c(struct Ring *r, int val) {
+void ISDi_PutMainRingByte(struct Ring *r, int val) {
     struct DebuggerBlock *sh = (struct DebuggerBlock *)HW_ISD_RESERVED;
     u16 head = r->head;
     u16 next = (head + 1) & 0x3fff;

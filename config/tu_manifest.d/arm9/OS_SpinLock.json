@@ -162,7 +162,7 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_020a6124",
+      "symbol": "sIsLockInitialized",
       "address": "0x020a6124",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -174,7 +174,7 @@
   "notes": [
     "Hand-assembled, following arm9/MI_Memory and arm9/OS_Interrupt: tu_map cannot segment arm9/main.",
     "Every symbol was renamed from its func_ name to the SDK name in this change (symbols/actor_renames.tsv records the evidence).",
-    "Text-only: OS_InitLock's once-flag (pret's static isInitialized) stays the extern data_020a6124. The file claims no data.",
+    "Text-only: OS_InitLock's once-flag (pret's static isInitialized) stays the extern sIsLockInitialized. The file claims no data.",
     "OS_SpinWait (src/OS_SpinWait.c, os_system.c) and MI_SwapWord (src/MI_SwapWord.c, mi_swap.c) belong to other SDK files and stay their own sources."
   ],
   "verification": {

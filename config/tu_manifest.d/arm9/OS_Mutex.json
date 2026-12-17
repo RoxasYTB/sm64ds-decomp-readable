@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "One contiguous run of the Nitro SDK's os_mutex.c, 0x02058960..0x02058bb0: 8 functions, gapless in config/arm9/delinks.txt. pret/pokediamond's arm9/lib/NitroSDK/src/OS_mutex.c defines, in this order, OS_InitMutex, OS_LockMutex, OS_UnlockMutex, OSi_UnlockAllMutex, OS_TryLockMutex, OSi_EnqueueTail and OSi_DequeueItem. All seven are here, each identified by body.",
-    "Order: mwccarm emits deferred bodies in reverse. The ROM run is pret's source order reversed, OSi_DequeueItem at 0x02058988 and OS_InitMutex highest. Below OSi_DequeueItem, func_02058960 unlinks the first mutex a thread holds (pret's OSi_RemoveMutexLinkFromQueue does this from OS_thread.c, taking the queue); here it takes the thread and is the file's last function.",
+    "Order: mwccarm emits deferred bodies in reverse. The ROM run is pret's source order reversed, OSi_DequeueItem at 0x02058988 and OS_InitMutex highest. Below OSi_DequeueItem, OSi_DequeueHead unlinks the first mutex a thread holds (pret's OSi_RemoveMutexLinkFromQueue does this from OS_thread.c, taking the queue); here it takes the thread and is the file's last function.",
     "BOTTOM EDGE: OS_InitMessageQueue (0x02058940) closes os_message.c (arm9/OS_Message).",
     "TOP EDGE: DC_StoreAll (0x02058bb0) opens the cache primitives (arm9/CP15)."
   ],
@@ -20,7 +20,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_02058960",
+      "symbol": "OSi_DequeueHead",
       "address": "0x02058960",
       "size": "0x00000028",
       "legacy_source": "src/unnamed/arm9/0205/func_02058960.c",

@@ -4,7 +4,7 @@
  *
  * SNDi_SharedWork (data_020a7fc0) points at the SNDSharedWork block the ARM7
  * driver writes its status into. SND_CommandInit points it at
- * data_020a64e0 and SNDi_InitSharedWork clears it. The readers invalidate
+ * sSharedWork and SNDi_InitSharedWork clears it. The readers invalidate
  * the cache over the block before they read it.
  *
  * pret's pokediamond SND_work.c defines SND_GetPlayerStatus,

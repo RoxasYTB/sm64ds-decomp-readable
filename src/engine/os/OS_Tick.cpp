@@ -24,33 +24,33 @@ extern "C" {
 
 extern void OSi_SetTimerReserved(int timerNum);
 
-u16 data_020a6430;          /* OSi_UseTick */
-int data_020a6434;          /* OSi_NeedResetTimer */
-volatile u64 data_020a6438; /* OSi_TickCounter */
+u16 OSi_UseTick;          /* OSi_UseTick */
+int OSi_NeedResetTimer;          /* OSi_NeedResetTimer */
+volatile u64 OSi_TickCounter; /* OSi_TickCounter */
 
 void OSi_CountUpTick(void);
 
 void OS_InitTick(void) {
-    if (data_020a6430 != 0)
+    if (OSi_UseTick != 0)
         return;
-    data_020a6430 = 1;
+    OSi_UseTick = 1;
     OSi_SetTimerReserved(0);
-    data_020a6438 = 0;
+    OSi_TickCounter = 0;
     REG_TM0CNT_H = 0;
     REG_TM0CNT_L = 0;
     REG_TM0CNT_H = OSi_TICK_TIMERCONTROL;
     OS_SetIrqFunction(OS_IE_TIMER0, OSi_CountUpTick);
     OS_EnableIrqMask(OS_IE_TIMER0);
-    data_020a6434 = 0;
+    OSi_NeedResetTimer = 0;
 }
 
 void OSi_CountUpTick(void) {
-    data_020a6438++;
-    if (data_020a6434 != 0) {
+    OSi_TickCounter++;
+    if (OSi_NeedResetTimer != 0) {
         REG_TM0CNT_H = 0;
         REG_TM0CNT_L = 0;
         REG_TM0CNT_H = OSi_TICK_TIMERCONTROL;
-        data_020a6434 = 0;
+        OSi_NeedResetTimer = 0;
     }
     // OSi_CountUpTick is also the timer 0 OSIrqFunction (void(void)), so it
     // is cast to the callback type here, as in the SDK.
@@ -60,7 +60,7 @@ void OSi_CountUpTick(void) {
 long long OS_GetTick(void) {
     OSIntrMode saved = OS_DisableInterrupts();
     volatile u16 countL = REG_TM0CNT_L;
-    volatile u64 countH = data_020a6438 & 0xffffffffffffULL;
+    volatile u64 countH = OSi_TickCounter & 0xffffffffffffULL;
     if ((REG_IF & OS_IE_TIMER0) && !(countL & 0x8000))
         countH = countH + 1;
     OS_RestoreInterrupts(saved);

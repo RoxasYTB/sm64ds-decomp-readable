@@ -71,7 +71,7 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a054",
+      "symbol": "sSha1KTable",
       "address": "0x0209a054",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -80,7 +80,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_020a80c4",
+      "symbol": "sDgtOverlayTableMode",
       "address": "0x020a80c4",
       "size": "0x4",
       "binding": "STB_GLOBAL",

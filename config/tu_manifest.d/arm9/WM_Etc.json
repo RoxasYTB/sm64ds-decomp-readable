@@ -10,7 +10,7 @@
     "Order: mwccarm emits the bodies in reverse, so the source lists them from WM_SetGameInfo down to WM_MeasureChannel. Older SDK: pret's WM_SetEntry (below WM_MeasureChannel) and WM_SetWEPKeyEx / WM_SetWEPKey (above WM_SetGameInfo) are absent.",
     "Rewritten from ntrtwl/NitroSDK libraries/wm/src/wm_etc.c with the SDK's signatures, WMErrCode returns and WM_CHECK_RESULT shape; this older SDK's WM_SetGameInfo takes the GGID as two u16s (the multiboot parent passes parentParam.ggid[0] and [1]) and copies with MIi_CpuCopy32, WM_SetLifeTime takes no mpLifeTime, and WM_MeasureChannel writes its request into the command block, as WM_StartScan does.",
     "BOTTOM EDGE: WM_StartDataSharing (0x020631dc..0x020634fc), the highest function of wm_ds.c (arm9/WM_Ds).",
-    "TOP EDGE: func_02063718 at 0x02063718, the WBT library."
+    "TOP EDGE: WBTi_StartQueuedCommand at 0x02063718, the WBT library."
   ],
   "sections": [
     {
@@ -61,7 +61,7 @@
       "address": "0x020a9440",
       "size": "0x80",
       "binding": "STB_GLOBAL",
-      "evidence": "The SDK's `static u32 tmpUserGameInfoBuf[WM_SIZE_TEMP_USR_GAME_INFO_BUF / sizeof(u32)]` (128 bytes): WM_SetGameInfo copies the user game info into it, flushes it and sends its address to ARM7. WM_SetGameInfo is its only reference (config/arm9/relocs.txt). It was data_020a9440, unclaimed; the next .bss symbol is data_020a94c0. The source makes it static, as the SDK does; the binding rewrite below publishes it at its configured address."
+      "evidence": "The SDK's `static u32 tmpUserGameInfoBuf[WM_SIZE_TEMP_USR_GAME_INFO_BUF / sizeof(u32)]` (128 bytes): WM_SetGameInfo copies the user game info into it, flushes it and sends its address to ARM7. WM_SetGameInfo is its only reference (config/arm9/relocs.txt). It was data_020a9440, unclaimed; the next .bss symbol is sWbtBssTail. The source makes it static, as the SDK does; the binding rewrite below publishes it at its configured address."
     }
   ],
   "relocations": [],

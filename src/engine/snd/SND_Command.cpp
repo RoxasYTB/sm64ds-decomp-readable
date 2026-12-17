@@ -56,21 +56,21 @@ typedef struct {
 
 /* C linkage: a C++ definition of these POD objects emits an empty __sinit. */
 #pragma cplusplus off
-SNDCommand *data_020a6484; /* sFreeList */
-u32 data_020a6488;         /* sFinishedTag */
-SNDCommand *data_020a648c; /* sReserveList */
-SNDCommand *data_020a6490; /* sReserveListEnd */
-SNDCommand *data_020a6494; /* sFreeListEnd */
-s32 data_020a6498;         /* sWaitingCommandListQueueRead */
-s32 data_020a649c;         /* sWaitingCommandListQueueWrite */
-s32 data_020a64a0;         /* sWaitingCommandListCount */
-u32 data_020a64a4;         /* sCurrentTag */
-SNDCommand *data_020a64a8[SND_CMD_WAIT_QUEUE_COUNT + 1];
-SNDSharedWork data_020a64e0 __attribute__((aligned(32)));
-SNDCommand data_020a6760[SND_CMD_COUNT];
+SNDCommand *sSndFreeList; /* sFreeList */
+u32 sFinishedTag;         /* sFinishedTag */
+SNDCommand *sReserveList; /* sReserveList */
+SNDCommand *sReserveListEnd; /* sReserveListEnd */
+SNDCommand *sFreeListEnd; /* sFreeListEnd */
+s32 sWaitingCommandListQueueRead;         /* sWaitingCommandListQueueRead */
+s32 sWaitingCommandListQueueWrite;         /* sWaitingCommandListQueueWrite */
+s32 sWaitingCommandListCount;         /* sWaitingCommandListCount */
+u32 sCurrentTag;         /* sCurrentTag */
+SNDCommand *sWaitingCommandListQueue[SND_CMD_WAIT_QUEUE_COUNT + 1];
+SNDSharedWork sSharedWork __attribute__((aligned(32)));
+SNDCommand sCommandArray[SND_CMD_COUNT];
 #pragma cplusplus on
 
-extern SNDCommand data_020a7f48;     /* sCommandArray[SND_CMD_COUNT - 1] */
+extern SNDCommand sCommandArrayLast;     /* sCommandArray[SND_CMD_COUNT - 1] */
 extern SNDSharedWork *data_020a7fc0; /* SNDi_SharedWork */
 
 void SNDi_CallAlarmHandler(s32 idx);
@@ -96,21 +96,21 @@ void SND_CommandInit(void) {
 
     InitPXI();
 
-    data_020a6484 = data_020a6760;
+    sSndFreeList = sCommandArray;
     for (i = 0; i < SND_CMD_COUNT - 1; i++)
-        data_020a6760[i].next = &data_020a6760[i + 1];
-    data_020a6760[SND_CMD_COUNT - 1].next = 0;
-    data_020a6494 = &data_020a7f48;
+        sCommandArray[i].next = &sCommandArray[i + 1];
+    sCommandArray[SND_CMD_COUNT - 1].next = 0;
+    sFreeListEnd = &sCommandArrayLast;
 
-    data_020a648c = 0;
-    data_020a6490 = 0;
-    data_020a64a0 = 0;
-    data_020a6498 = 0;
-    data_020a649c = 0;
-    data_020a64a4 = 1;
-    data_020a6488 = 0;
+    sReserveList = 0;
+    sReserveListEnd = 0;
+    sWaitingCommandListCount = 0;
+    sWaitingCommandListQueueRead = 0;
+    sWaitingCommandListQueueWrite = 0;
+    sCurrentTag = 1;
+    sFinishedTag = 0;
 
-    data_020a7fc0 = &data_020a64e0;
+    data_020a7fc0 = &sSharedWork;
     SNDi_InitSharedWork(data_020a7fc0);
 
     cmd = SND_AllocCommand(SND_CMD_FLAG_BLOCK);
@@ -129,31 +129,31 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     s32 read;
 
     if (flags == SND_CMD_FLAG_NOBLOCK) {
-        if (SNDi_GetFinishedCommandTag() == data_020a6488)
+        if (SNDi_GetFinishedCommandTag() == sFinishedTag)
             return 0;
     } else {
-        while (SNDi_GetFinishedCommandTag() == data_020a6488) {
+        while (SNDi_GetFinishedCommandTag() == sFinishedTag) {
         }
     }
 
-    read = data_020a6498;
-    queueRead = data_020a64a8[read];
-    data_020a6498 = ++read;
+    read = sWaitingCommandListQueueRead;
+    queueRead = sWaitingCommandListQueue[read];
+    sWaitingCommandListQueueRead = ++read;
     if (read > SND_CMD_WAIT_QUEUE_COUNT)
-        data_020a6498 = 0;
+        sWaitingCommandListQueueRead = 0;
 
     cur = queueRead;
     while (cur->next != 0)
         cur = cur->next;
 
-    if (data_020a6494 != 0)
-        data_020a6494->next = queueRead;
+    if (sFreeListEnd != 0)
+        sFreeListEnd->next = queueRead;
     else
-        data_020a6484 = queueRead;
+        sSndFreeList = queueRead;
 
-    data_020a6494 = cur;
-    data_020a64a0--;
-    data_020a6488++;
+    sFreeListEnd = cur;
+    sWaitingCommandListCount--;
+    sFinishedTag++;
     return queueRead;
 }
 
@@ -191,48 +191,48 @@ SNDCommand *SND_AllocCommand(u32 flags) {
 }
 
 void SND_PushCommand(SNDCommand *cmd) {
-    if (data_020a6490 == 0) {
-        data_020a6490 = cmd;
-        data_020a648c = cmd;
+    if (sReserveListEnd == 0) {
+        sReserveListEnd = cmd;
+        sReserveList = cmd;
     } else {
-        data_020a6490->next = cmd;
-        data_020a6490 = cmd;
+        sReserveListEnd->next = cmd;
+        sReserveListEnd = cmd;
     }
 
     cmd->next = 0;
 }
 
 int SND_FlushCommand(u32 flags) {
-    if (data_020a648c == 0)
+    if (sReserveList == 0)
         return 1;
 
-    if (data_020a64a0 >= SND_CMD_WAIT_QUEUE_COUNT) {
+    if (sWaitingCommandListCount >= SND_CMD_WAIT_QUEUE_COUNT) {
         if (flags == SND_CMD_FLAG_NOBLOCK)
             return 0;
 
         do {
             SND_RecvCommandReply(SND_CMD_FLAG_BLOCK);
-        } while (data_020a64a0 >= SND_CMD_WAIT_QUEUE_COUNT);
+        } while (sWaitingCommandListCount >= SND_CMD_WAIT_QUEUE_COUNT);
     }
 
-    DC_FlushRange(data_020a6760, SND_CMD_COUNT * sizeof(SNDCommand));
+    DC_FlushRange(sCommandArray, SND_CMD_COUNT * sizeof(SNDCommand));
 
-    if (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)data_020a648c, FALSE) < 0) {
+    if (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)sReserveList, FALSE) < 0) {
         if (flags == SND_CMD_FLAG_NOBLOCK)
             return 0;
 
-        while (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)data_020a648c, FALSE) < 0) {
+        while (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)sReserveList, FALSE) < 0) {
         }
     }
 
-    data_020a64a8[data_020a649c] = data_020a648c;
-    if (++data_020a649c > SND_CMD_WAIT_QUEUE_COUNT)
-        data_020a649c = 0;
+    sWaitingCommandListQueue[sWaitingCommandListQueueWrite] = sReserveList;
+    if (++sWaitingCommandListQueueWrite > SND_CMD_WAIT_QUEUE_COUNT)
+        sWaitingCommandListQueueWrite = 0;
 
-    data_020a648c = 0;
-    data_020a6490 = 0;
-    data_020a64a0++;
-    data_020a64a4++;
+    sReserveList = 0;
+    sReserveListEnd = 0;
+    sWaitingCommandListCount++;
+    sCurrentTag++;
     return 1;
 }
 
@@ -258,30 +258,30 @@ void SND_WaitForCommandProc(u32 tag) {
 
 u32 SND_GetCurrentCommandTag(void) {
     u32 retval;
-    if (data_020a648c == 0)
-        retval = data_020a6488;
+    if (sReserveList == 0)
+        retval = sFinishedTag;
     else
-        retval = data_020a64a4;
+        retval = sCurrentTag;
     return retval;
 }
 
 int SND_IsFinishedCommandTag(u32 tag) {
-    if (tag > data_020a6488)
-        return tag - data_020a6488 >= 0x80000000;
+    if (tag > sFinishedTag)
+        return tag - sFinishedTag >= 0x80000000;
     else
-        return data_020a6488 - tag < 0x80000000;
+        return sFinishedTag - tag < 0x80000000;
 }
 
 s32 SND_CountFreeCommand(void) {
     s32 count = 0;
-    for (SNDCommand *cmd = data_020a6484; cmd != 0; cmd = cmd->next)
+    for (SNDCommand *cmd = sSndFreeList; cmd != 0; cmd = cmd->next)
         count++;
     return count;
 }
 
 s32 SND_CountReservedCommand(void) {
     s32 count = 0;
-    for (SNDCommand *cmd = data_020a648c; cmd != 0; cmd = cmd->next)
+    for (SNDCommand *cmd = sReserveList; cmd != 0; cmd = cmd->next)
         count++;
     return count;
 }
@@ -316,13 +316,13 @@ void RequestCommandProc(void) {
 }
 
 SNDCommand *AllocCommand(void) {
-    SNDCommand *retval = data_020a6484;
+    SNDCommand *retval = sSndFreeList;
     if (retval == 0)
         return 0;
 
-    data_020a6484 = retval->next;
-    if (data_020a6484 == 0)
-        data_020a6494 = 0;
+    sSndFreeList = retval->next;
+    if (sSndFreeList == 0)
+        sFreeListEnd = 0;
     return retval;
 }
 }

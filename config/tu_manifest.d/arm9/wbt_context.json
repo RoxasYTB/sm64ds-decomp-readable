@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "One contiguous internal WBT run, 0x02063718..0x02065050, 28 functions gapless in config/arm9/delinks.txt. NitroSDK libraries/wbt/src/meson.build lists exactly wbt_context.c before wbt_api.c; this run ends precisely where the public API run begins at 0x02065050.",
-    "The run contains the context protocol machine, receive bitmap helpers and packet writers used by the API half. Its three initialized words at 0x0209a064..0x0209a070 are the accepted block-value history owned by func_0206491c."
+    "The run contains the context protocol machine, receive bitmap helpers and packet writers used by the API half. Its three initialized words at 0x0209a064..0x0209a070 are the accepted block-value history owned by WBTi_ChooseSendSeqNo."
   ],
   "sections": [
     {
@@ -24,196 +24,196 @@
   ],
   "functions": [
     {
-      "symbol": "func_02063718",
+      "symbol": "WBTi_StartQueuedCommand",
       "address": "0x02063718",
       "size": "0x00000268",
       "legacy_source": "src/unnamed/arm9/0206/func_02063718.c",
       "ordinal": 0
     },
     {
-      "symbol": "func_02063980",
+      "symbol": "WBTi_ContinueCommand",
       "address": "0x02063980",
       "size": "0x00000164",
       "legacy_source": "src/unnamed/arm9/0206/func_02063980.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_02063ae4",
+      "symbol": "WBTi_TryResGetBlockInfo",
       "address": "0x02063ae4",
       "size": "0x000000e0",
       "legacy_source": "src/unnamed/arm9/0206/func_02063ae4.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_02063bc4",
+      "symbol": "WBTi_TryResGetBlock",
       "address": "0x02063bc4",
       "size": "0x00000178",
       "legacy_source": "src/unnamed/arm9/0206/func_02063bc4.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_02063d3c",
+      "symbol": "WBTi_TryResUserData",
       "address": "0x02063d3c",
       "size": "0x00000064",
       "legacy_source": "src/unnamed/arm9/0206/func_02063d3c.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_02063da0",
+      "symbol": "WBTi_TryResGetBlockDone",
       "address": "0x02063da0",
       "size": "0x00000068",
       "legacy_source": "src/unnamed/arm9/0206/func_02063da0.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_02063e08",
+      "symbol": "WBTi_TryResSync",
       "address": "0x02063e08",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0206/func_02063e08.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_02063ea8",
+      "symbol": "WBTi_ParsePacket",
       "address": "0x02063ea8",
       "size": "0x000005c8",
       "legacy_source": "src/unnamed/arm9/0206/func_02063ea8.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_02064470",
+      "symbol": "WBTi_NotifyCommandResponse",
       "address": "0x02064470",
       "size": "0x000000e4",
       "legacy_source": "src/unnamed/arm9/0206/func_02064470.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_02064554",
+      "symbol": "WBTi_NotifySystemCallback",
       "address": "0x02064554",
       "size": "0x00000120",
       "legacy_source": "src/unnamed/arm9/0206/func_02064554.c",
       "ordinal": 9
     },
     {
-      "symbol": "func_02064674",
+      "symbol": "WBTi_StorePacket",
       "address": "0x02064674",
       "size": "0x00000098",
       "legacy_source": "src/unnamed/arm9/0206/func_02064674.c",
       "ordinal": 10
     },
     {
-      "symbol": "func_0206470c",
+      "symbol": "WBTi_FindMissingPacket",
       "address": "0x0206470c",
       "size": "0x00000098",
       "legacy_source": "src/unnamed/arm9/0206/func_0206470c.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_020647a4",
+      "symbol": "WBTi_MarkPacketReceived",
       "address": "0x020647a4",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0206/func_020647a4.c",
       "ordinal": 12
     },
     {
-      "symbol": "func_020647d8",
+      "symbol": "WBTi_IsPacketReceived",
       "address": "0x020647d8",
       "size": "0x00000024",
       "legacy_source": "src/unnamed/arm9/0206/func_020647d8.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_020647fc",
+      "symbol": "WBTi_InitPacketBitmap",
       "address": "0x020647fc",
       "size": "0x0000008c",
       "legacy_source": "src/unnamed/arm9/0206/func_020647fc.c",
       "ordinal": 14
     },
     {
-      "symbol": "func_02064888",
+      "symbol": "WBTi_GetPacketData",
       "address": "0x02064888",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0206/func_02064888.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_0206491c",
+      "symbol": "WBTi_ChooseSendSeqNo",
       "address": "0x0206491c",
       "size": "0x0000010c",
       "legacy_source": "src/unnamed/arm9/0206/func_0206491c.c",
       "ordinal": 16
     },
     {
-      "symbol": "func_02064a28",
+      "symbol": "WBTi_WriteResUserDataPacket",
       "address": "0x02064a28",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/arm9/0206/func_02064a28.c",
       "ordinal": 17
     },
     {
-      "symbol": "func_02064a94",
+      "symbol": "WBTi_WriteReqUserDataPacket",
       "address": "0x02064a94",
       "size": "0x00000098",
       "legacy_source": "src/unnamed/arm9/0206/func_02064a94.c",
       "ordinal": 18
     },
     {
-      "symbol": "func_02064b2c",
+      "symbol": "WBTi_WriteResGetBlockDonePacket",
       "address": "0x02064b2c",
       "size": "0x00000080",
       "legacy_source": "src/unnamed/arm9/0206/func_02064b2c.c",
       "ordinal": 19
     },
     {
-      "symbol": "func_02064bac",
+      "symbol": "WBTi_WriteReqGetBlockDonePacket",
       "address": "0x02064bac",
       "size": "0x00000080",
       "legacy_source": "src/unnamed/arm9/0206/func_02064bac.c",
       "ordinal": 20
     },
     {
-      "symbol": "func_02064c2c",
+      "symbol": "WBTi_WriteResGetBlockInfoPacket",
       "address": "0x02064c2c",
       "size": "0x000000ac",
       "legacy_source": "src/unnamed/arm9/0206/func_02064c2c.c",
       "ordinal": 21
     },
     {
-      "symbol": "func_02064cd8",
+      "symbol": "WBTi_WriteReqGetBlockInfoPacket",
       "address": "0x02064cd8",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0206/func_02064cd8.c",
       "ordinal": 22
     },
     {
-      "symbol": "func_02064d6c",
+      "symbol": "WBTi_WriteResGetBlockPacket",
       "address": "0x02064d6c",
       "size": "0x000000ac",
       "legacy_source": "src/unnamed/arm9/0206/func_02064d6c.c",
       "ordinal": 23
     },
     {
-      "symbol": "func_02064e18",
+      "symbol": "WBTi_WriteReqGetBlockPacket",
       "address": "0x02064e18",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0206/func_02064e18.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_02064eac",
+      "symbol": "WBTi_WriteResSyncPacket",
       "address": "0x02064eac",
       "size": "0x000000a8",
       "legacy_source": "src/unnamed/arm9/0206/func_02064eac.c",
       "ordinal": 25
     },
     {
-      "symbol": "func_02064f54",
+      "symbol": "WBTi_WriteReqSyncPacket",
       "address": "0x02064f54",
       "size": "0x00000094",
       "legacy_source": "src/unnamed/arm9/0206/func_02064f54.c",
       "ordinal": 26
     },
     {
-      "symbol": "func_02064fe8",
+      "symbol": "WBTi_WriteReqWaitPacket",
       "address": "0x02064fe8",
       "size": "0x00000068",
       "legacy_source": "src/unnamed/arm9/0206/func_02064fe8.c",
@@ -222,21 +222,21 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a064",
+      "symbol": "sLastSentSeqNo",
       "address": "0x0209a064",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int, the block value last accepted for the current key"
     },
     {
-      "symbol": "data_0209a068",
+      "symbol": "sLastSentBlockId",
       "address": "0x0209a068",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int, the key the accepted-value history belongs to"
     },
     {
-      "symbol": "data_0209a06c",
+      "symbol": "sPrevSentSeqNo",
       "address": "0x0209a06c",
       "size": "0x4",
       "binding": "STB_GLOBAL",

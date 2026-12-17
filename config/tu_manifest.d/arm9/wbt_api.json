@@ -78,28 +78,28 @@
       "ordinal": 6
     },
     {
-      "symbol": "func_020653cc",
+      "symbol": "WBTi_MakeChildSendPacket",
       "address": "0x020653cc",
       "size": "0x00000104",
       "legacy_source": "src/unnamed/arm9/0206/func_020653cc.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_020654d0",
+      "symbol": "WBTi_ChildRecvPacket",
       "address": "0x020654d0",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/arm9/0206/func_020654d0.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_02065500",
+      "symbol": "WBTi_ParentRecvPacket",
       "address": "0x02065500",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/arm9/0206/func_02065500.c",
       "ordinal": 9
     },
     {
-      "symbol": "func_02065538",
+      "symbol": "WBTi_MakeParentSendPacket",
       "address": "0x02065538",
       "size": "0x0000019c",
       "legacy_source": "src/unnamed/arm9/0206/func_02065538.c",
@@ -190,91 +190,91 @@
       "ordinal": 22
     },
     {
-      "symbol": "func_02065a94",
+      "symbol": "WBTi_FindBlockInfo",
       "address": "0x02065a94",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0206/func_02065a94.c",
       "ordinal": 23
     },
     {
-      "symbol": "func_02065ad0",
+      "symbol": "WBTi_SetBlockInfoListHead",
       "address": "0x02065ad0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065ad0.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_02065ae0",
+      "symbol": "WBTi_GetBlockInfoListHead",
       "address": "0x02065ae0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065ae0.c",
       "ordinal": 25
     },
     {
-      "symbol": "func_02065af0",
+      "symbol": "WBTi_QueueCommand",
       "address": "0x02065af0",
       "size": "0x00000098",
       "legacy_source": "src/unnamed/arm9/0206/func_02065af0.cpp",
       "ordinal": 26
     },
     {
-      "symbol": "func_02065b88",
+      "symbol": "WBTi_GetQueuedCommand",
       "address": "0x02065b88",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0206/func_02065b88.c",
       "ordinal": 27
     },
     {
-      "symbol": "func_02065b94",
+      "symbol": "WBTi_GetWork",
       "address": "0x02065b94",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0206/func_02065b94.c",
       "ordinal": 28
     },
     {
-      "symbol": "func_02065ba0",
+      "symbol": "WBTi_SetOwnPacketSize",
       "address": "0x02065ba0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065ba0.c",
       "ordinal": 29
     },
     {
-      "symbol": "func_02065bb0",
+      "symbol": "WBTi_SetPeerPacketSize",
       "address": "0x02065bb0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065bb0.c",
       "ordinal": 30
     },
     {
-      "symbol": "func_02065bc0",
+      "symbol": "WBTi_GetOwnPacketSize",
       "address": "0x02065bc0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065bc0.c",
       "ordinal": 31
     },
     {
-      "symbol": "func_02065bd0",
+      "symbol": "WBTi_GetPeerPacketSize",
       "address": "0x02065bd0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065bd0.c",
       "ordinal": 32
     },
     {
-      "symbol": "func_02065be0",
+      "symbol": "WBTi_ResetCommandCounter",
       "address": "0x02065be0",
       "size": "0x00000014",
       "legacy_source": "src/unnamed/arm9/0206/func_02065be0.c",
       "ordinal": 33
     },
     {
-      "symbol": "func_02065bf4",
+      "symbol": "WBTi_NextCommandCounter",
       "address": "0x02065bf4",
       "size": "0x00000028",
       "legacy_source": "src/unnamed/arm9/0206/func_02065bf4.c",
       "ordinal": 34
     },
     {
-      "symbol": "func_02065c1c",
+      "symbol": "WBTi_GetCommandCounter",
       "address": "0x02065c1c",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0206/func_02065c1c.c",
@@ -283,14 +283,14 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a070",
+      "symbol": "sLastServedAid",
       "address": "0x0209a070",
       "size": "0x00000004",
       "binding": "STB_GLOBAL",
       "evidence": "int starting block index for the receive retry loop; ROM word 0x00000001, and the loop stores the index of the block that failed"
     },
     {
-      "symbol": "data_0209a074",
+      "symbol": "sOwnAid",
       "address": "0x0209a074",
       "size": "0x00000004",
       "binding": "STB_GLOBAL",
@@ -299,7 +299,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_020a94c0",
+      "symbol": "sWbtBssTail",
       "address": "0x020a94c0",
       "size": "0x00000f60",
       "binding": "STB_GLOBAL",
@@ -309,7 +309,7 @@
   "rodata": [],
   "compiler_only_output": [],
   "notes": [
-    "Hand-folded from the contiguous public-API shards, including the two-function WBT_GetOwnAid TU. Direct uses of the initialization word are written through the byte blob as *(int *)data_020a94c0 because the blob also carries WM and runtime state past the WBT prefix."
+    "Hand-folded from the contiguous public-API shards, including the two-function WBT_GetOwnAid TU. Direct uses of the initialization word are written through the byte blob as *(int *)sWbtBssTail because the blob also carries WM and runtime state past the WBT prefix."
   ],
   "verification": {
     "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",

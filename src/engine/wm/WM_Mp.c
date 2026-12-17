@@ -50,7 +50,7 @@ WMErrCode WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u
 /* MP parent only: send API 0x23 with one word. Later SDKs call 0x23
  * SET_MP_PARAMETER and send a whole parameter block; this SDK's id list is
  * not known that far. */
-WMErrCode func_0206259c(WMCallbackFunc callback, u32 param) {
+WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param) {
     WMErrCode result;
 
     (void)WM_GetSystemWork();

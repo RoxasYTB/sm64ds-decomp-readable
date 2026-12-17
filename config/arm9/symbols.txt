@@ -2419,7 +2419,7 @@ OS_IsRunOnEmulator kind:function(arm,size=0x8) addr:0x020587dc
 OS_ReceiveMessage kind:function(arm,size=0xb0) addr:0x020587e4
 OS_SendMessage kind:function(arm,size=0xac) addr:0x02058894
 OS_InitMessageQueue kind:function(arm,size=0x20) addr:0x02058940
-func_02058960 kind:function(arm,size=0x28) addr:0x02058960
+OSi_DequeueHead kind:function(arm,size=0x28) addr:0x02058960
 OSi_DequeueItem kind:function(arm,size=0x24) addr:0x02058988
 OSi_EnqueueTail kind:function(arm,size=0x28) addr:0x020589ac
 OS_TryLockMutex kind:function(arm,size=0x70) addr:0x020589d4
@@ -2699,16 +2699,16 @@ CARDi_LockResource kind:function(arm,size=0xa0) addr:0x02060188
 CARDi_SetTask kind:function(arm,size=0x94) addr:0x02060228
 CARDi_TaskThread kind:function(arm,size=0x54) addr:0x020602bc
 CARDi_OnFifoRecv kind:function(arm,size=0x54) addr:0x02060310
-func_02060364 kind:function(arm,size=0x34) addr:0x02060364
-func_02060398 kind:function(arm,size=0x30) addr:0x02060398
+CARDi_SelectBackupSpec kind:function(arm,size=0x34) addr:0x02060364
+CARDi_FindBackupSpec kind:function(arm,size=0x30) addr:0x02060398
 CARD_IdentifyBackup kind:function(arm,size=0x94) addr:0x020603c8
 CARD_GetBackupTotalSize kind:function(arm,size=0x14) addr:0x0206045c
 CARD_GetCurrentBackupType kind:function(arm,size=0x14) addr:0x02060470
-func_02060484 kind:function(arm,size=0xd4) addr:0x02060484
-func_02060558 kind:function(arm,size=0xd4) addr:0x02060558
-func_0206062c kind:function(arm,size=0xf0) addr:0x0206062c
-func_0206071c kind:function(arm,size=0xcc) addr:0x0206071c
-func_020607e8 kind:function(arm,size=0x34) addr:0x020607e8
+CARDi_WriteAndVerifyBackup kind:function(arm,size=0xd4) addr:0x02060484
+CARDi_ReadBackup kind:function(arm,size=0xd4) addr:0x02060558
+CARDi_WriteAndVerifyBackupCore kind:function(arm,size=0xf0) addr:0x0206062c
+CARDi_ReadBackupCore kind:function(arm,size=0xcc) addr:0x0206071c
+CARDi_IdentifyBackupCore kind:function(arm,size=0x34) addr:0x020607e8
 CARDi_EndTask kind:function(arm,size=0x74) addr:0x0206081c
 CARD_Init kind:function(arm,size=0x7c) addr:0x02060890
 CARD_WaitRomAsync kind:function(arm,size=0xc) addr:0x0206090c
@@ -2759,7 +2759,7 @@ WM_Disable kind:function(arm,size=0x48) addr:0x02062338
 WM_Enable kind:function(arm,size=0x6c) addr:0x02062380
 WM_SetMPDataToPort kind:function(arm,size=0x3c) addr:0x020623ec
 WM_SetMPDataToPortEx kind:function(arm,size=0x174) addr:0x02062428
-func_0206259c kind:function(arm,size=0x60) addr:0x0206259c
+WMi_SetMPParentFlag kind:function(arm,size=0x60) addr:0x0206259c
 WM_StartMPEx kind:function(arm,size=0x138) addr:0x020625fc
 WmGetSharedDataAddress kind:function(arm,size=0x44) addr:0x02062734
 WM_GetSharedDataAddress kind:function(arm,size=0x70) addr:0x02062778
@@ -2774,34 +2774,34 @@ WM_MeasureChannel kind:function(arm,size=0x78) addr:0x020634fc
 WM_SetLifeTime kind:function(arm,size=0x64) addr:0x02063574
 WM_SetBeaconIndication kind:function(arm,size=0x70) addr:0x020635d8
 WM_SetGameInfo kind:function(arm,size=0xd0) addr:0x02063648
-func_02063718 kind:function(arm,size=0x268) addr:0x02063718
-func_02063980 kind:function(arm,size=0x164) addr:0x02063980
-func_02063ae4 kind:function(arm,size=0xe0) addr:0x02063ae4
-func_02063bc4 kind:function(arm,size=0x178) addr:0x02063bc4
-func_02063d3c kind:function(arm,size=0x64) addr:0x02063d3c
-func_02063da0 kind:function(arm,size=0x68) addr:0x02063da0
-func_02063e08 kind:function(arm,size=0xa0) addr:0x02063e08
-func_02063ea8 kind:function(arm,size=0x5c8) addr:0x02063ea8
-func_02064470 kind:function(arm,size=0xe4) addr:0x02064470
-func_02064554 kind:function(arm,size=0x120) addr:0x02064554
-func_02064674 kind:function(arm,size=0x98) addr:0x02064674
-func_0206470c kind:function(arm,size=0x98) addr:0x0206470c
-func_020647a4 kind:function(arm,size=0x34) addr:0x020647a4
-func_020647d8 kind:function(arm,size=0x24) addr:0x020647d8
-func_020647fc kind:function(arm,size=0x8c) addr:0x020647fc
-func_02064888 kind:function(arm,size=0x94) addr:0x02064888
-func_0206491c kind:function(arm,size=0x10c) addr:0x0206491c
-func_02064a28 kind:function(arm,size=0x6c) addr:0x02064a28
-func_02064a94 kind:function(arm,size=0x98) addr:0x02064a94
-func_02064b2c kind:function(arm,size=0x80) addr:0x02064b2c
-func_02064bac kind:function(arm,size=0x80) addr:0x02064bac
-func_02064c2c kind:function(arm,size=0xac) addr:0x02064c2c
-func_02064cd8 kind:function(arm,size=0x94) addr:0x02064cd8
-func_02064d6c kind:function(arm,size=0xac) addr:0x02064d6c
-func_02064e18 kind:function(arm,size=0x94) addr:0x02064e18
-func_02064eac kind:function(arm,size=0xa8) addr:0x02064eac
-func_02064f54 kind:function(arm,size=0x94) addr:0x02064f54
-func_02064fe8 kind:function(arm,size=0x68) addr:0x02064fe8
+WBTi_StartQueuedCommand kind:function(arm,size=0x268) addr:0x02063718
+WBTi_ContinueCommand kind:function(arm,size=0x164) addr:0x02063980
+WBTi_TryResGetBlockInfo kind:function(arm,size=0xe0) addr:0x02063ae4
+WBTi_TryResGetBlock kind:function(arm,size=0x178) addr:0x02063bc4
+WBTi_TryResUserData kind:function(arm,size=0x64) addr:0x02063d3c
+WBTi_TryResGetBlockDone kind:function(arm,size=0x68) addr:0x02063da0
+WBTi_TryResSync kind:function(arm,size=0xa0) addr:0x02063e08
+WBTi_ParsePacket kind:function(arm,size=0x5c8) addr:0x02063ea8
+WBTi_NotifyCommandResponse kind:function(arm,size=0xe4) addr:0x02064470
+WBTi_NotifySystemCallback kind:function(arm,size=0x120) addr:0x02064554
+WBTi_StorePacket kind:function(arm,size=0x98) addr:0x02064674
+WBTi_FindMissingPacket kind:function(arm,size=0x98) addr:0x0206470c
+WBTi_MarkPacketReceived kind:function(arm,size=0x34) addr:0x020647a4
+WBTi_IsPacketReceived kind:function(arm,size=0x24) addr:0x020647d8
+WBTi_InitPacketBitmap kind:function(arm,size=0x8c) addr:0x020647fc
+WBTi_GetPacketData kind:function(arm,size=0x94) addr:0x02064888
+WBTi_ChooseSendSeqNo kind:function(arm,size=0x10c) addr:0x0206491c
+WBTi_WriteResUserDataPacket kind:function(arm,size=0x6c) addr:0x02064a28
+WBTi_WriteReqUserDataPacket kind:function(arm,size=0x98) addr:0x02064a94
+WBTi_WriteResGetBlockDonePacket kind:function(arm,size=0x80) addr:0x02064b2c
+WBTi_WriteReqGetBlockDonePacket kind:function(arm,size=0x80) addr:0x02064bac
+WBTi_WriteResGetBlockInfoPacket kind:function(arm,size=0xac) addr:0x02064c2c
+WBTi_WriteReqGetBlockInfoPacket kind:function(arm,size=0x94) addr:0x02064cd8
+WBTi_WriteResGetBlockPacket kind:function(arm,size=0xac) addr:0x02064d6c
+WBTi_WriteReqGetBlockPacket kind:function(arm,size=0x94) addr:0x02064e18
+WBTi_WriteResSyncPacket kind:function(arm,size=0xa8) addr:0x02064eac
+WBTi_WriteReqSyncPacket kind:function(arm,size=0x94) addr:0x02064f54
+WBTi_WriteReqWaitPacket kind:function(arm,size=0x68) addr:0x02064fe8
 WBT_MpChildRecvHook kind:function(arm,size=0x50) addr:0x02065050
 WBT_MpChildSendHook kind:function(arm,size=0x38) addr:0x020650a0
 WBT_MpParentRecvHook kind:function(arm,size=0x60) addr:0x020650d8
@@ -2809,10 +2809,10 @@ WBT_MpParentSendHook kind:function(arm,size=0x38) addr:0x02065138
 WBT_End kind:function(arm,size=0xc4) addr:0x02065170
 WBT_InitChild kind:function(arm,size=0xc8) addr:0x02065234
 WBT_InitParent kind:function(arm,size=0xd0) addr:0x020652fc
-func_020653cc kind:function(arm,size=0x104) addr:0x020653cc
-func_020654d0 kind:function(arm,size=0x30) addr:0x020654d0
-func_02065500 kind:function(arm,size=0x38) addr:0x02065500
-func_02065538 kind:function(arm,size=0x19c) addr:0x02065538
+WBTi_MakeChildSendPacket kind:function(arm,size=0x104) addr:0x020653cc
+WBTi_ChildRecvPacket kind:function(arm,size=0x30) addr:0x020654d0
+WBTi_ParentRecvPacket kind:function(arm,size=0x38) addr:0x02065500
+WBTi_MakeParentSendPacket kind:function(arm,size=0x19c) addr:0x02065538
 WBT_PutUserData kind:function(arm,size=0x5c) addr:0x020656d4
 WBT_GetBlock kind:function(arm,size=0x58) addr:0x02065730
 WBT_GetBlockInfo kind:function(arm,size=0x48) addr:0x02065788
@@ -2825,19 +2825,19 @@ WBT_CalcPacketbitmapSize kind:function(arm,size=0x54) addr:0x020659f8
 WBT_AidbitmapToAid kind:function(arm,size=0x28) addr:0x02065a4c
 WBT_GetOwnAid kind:function(arm,size=0x10) addr:0x02065a74
 WBT_SetOwnAid kind:function(arm,size=0x10) addr:0x02065a84
-func_02065a94 kind:function(arm,size=0x3c) addr:0x02065a94
-func_02065ad0 kind:function(arm,size=0x10) addr:0x02065ad0
-func_02065ae0 kind:function(arm,size=0x10) addr:0x02065ae0
-func_02065af0 kind:function(arm,size=0x98) addr:0x02065af0
-func_02065b88 kind:function(arm,size=0xc) addr:0x02065b88
-func_02065b94 kind:function(arm,size=0xc) addr:0x02065b94
-func_02065ba0 kind:function(arm,size=0x10) addr:0x02065ba0
-func_02065bb0 kind:function(arm,size=0x10) addr:0x02065bb0
-func_02065bc0 kind:function(arm,size=0x10) addr:0x02065bc0
-func_02065bd0 kind:function(arm,size=0x10) addr:0x02065bd0
-func_02065be0 kind:function(arm,size=0x14) addr:0x02065be0
-func_02065bf4 kind:function(arm,size=0x28) addr:0x02065bf4
-func_02065c1c kind:function(arm,size=0x10) addr:0x02065c1c
+WBTi_FindBlockInfo kind:function(arm,size=0x3c) addr:0x02065a94
+WBTi_SetBlockInfoListHead kind:function(arm,size=0x10) addr:0x02065ad0
+WBTi_GetBlockInfoListHead kind:function(arm,size=0x10) addr:0x02065ae0
+WBTi_QueueCommand kind:function(arm,size=0x98) addr:0x02065af0
+WBTi_GetQueuedCommand kind:function(arm,size=0xc) addr:0x02065b88
+WBTi_GetWork kind:function(arm,size=0xc) addr:0x02065b94
+WBTi_SetOwnPacketSize kind:function(arm,size=0x10) addr:0x02065ba0
+WBTi_SetPeerPacketSize kind:function(arm,size=0x10) addr:0x02065bb0
+WBTi_GetOwnPacketSize kind:function(arm,size=0x10) addr:0x02065bc0
+WBTi_GetPeerPacketSize kind:function(arm,size=0x10) addr:0x02065bd0
+WBTi_ResetCommandCounter kind:function(arm,size=0x14) addr:0x02065be0
+WBTi_NextCommandCounter kind:function(arm,size=0x28) addr:0x02065bf4
+WBTi_GetCommandCounter kind:function(arm,size=0x10) addr:0x02065c1c
 MBi_SetRecvBufferFromChild kind:function(arm,size=0x130) addr:0x02065c2c
 MBi_MakeParentSendBuffer kind:function(arm,size=0x88) addr:0x02065d5c
 MBi_ReceiveRequestDataPiece kind:function(arm,size=0xd4) addr:0x02065de4
@@ -2888,12 +2888,12 @@ MBi_ReadIconInfo kind:function(arm,size=0xb4) addr:0x020685cc
 MBi_MakeGameInfo kind:function(arm,size=0x11c) addr:0x02068680
 MBi_CheckWmErrcode kind:function(arm,size=0x5c) addr:0x0206879c
 MBi_IsStarted kind:function(arm,size=0x24) addr:0x020687f8
-func_0206881c kind:function(arm,size=0x18) addr:0x0206881c
+MBi_GetParentMaxSize kind:function(arm,size=0x18) addr:0x0206881c
 MBi_SetMaxScanTime kind:function(arm,size=0x10) addr:0x02068834
 MBi_GetAttribute kind:function(arm,size=0x70) addr:0x02068844
 MBi_GetTgid kind:function(arm,size=0x18) addr:0x020688b4
-func_020688cc kind:function(arm,size=0x18) addr:0x020688cc
-func_020688e4 kind:function(arm,size=0x18) addr:0x020688e4
+MBi_GetGgidHigh kind:function(arm,size=0x18) addr:0x020688cc
+MBi_GetGgidLow kind:function(arm,size=0x18) addr:0x020688e4
 MBi_SendMP kind:function(arm,size=0x12c) addr:0x020688fc
 MBi_SetMPData kind:function(arm,size=0x2c) addr:0x02068a28
 MB_End kind:function(arm,size=0x20) addr:0x02068a54
@@ -2921,19 +2921,19 @@ CTRDGi_PulledOutCallback kind:function(arm,size=0x60) addr:0x0206a634
 CTRDGi_CallbackForInitModuleInfo kind:function(arm,size=0x3c) addr:0x0206a694
 CTRDGi_InitModuleInfo kind:function(arm,size=0x1bc) addr:0x0206a6d0
 CTRDG_Init kind:function(arm,size=0x9c) addr:0x0206a88c
-func_0206a928 kind:function(arm,size=0x1360) addr:0x0206a928
-func_0206bc8c kind:function(arm,size=0x128) addr:0x0206bc8c
-func_0206bdb4 kind:function(arm,size=0x490) addr:0x0206bdb4
-func_0206c244 kind:function(arm,size=0x2d8) addr:0x0206c244
-func_0206c51c kind:function(arm,size=0x398) addr:0x0206c51c
-func_0206c8b4 kind:function(arm,size=0x58) addr:0x0206c8b4
-func_0206c90c kind:function(arm,size=0x30) addr:0x0206c90c
-func_0206c93c kind:function(arm,size=0xb8) addr:0x0206c93c
-func_0206c9f4 kind:function(arm,size=0x50) addr:0x0206c9f4
-func_0206ca44 kind:function(arm,size=0x38) addr:0x0206ca44
-func_0206ca7c kind:function(arm,size=0x90) addr:0x0206ca7c
-func_0206cb0c kind:function(arm,size=0xb4) addr:0x0206cb0c
-func_0206cbc0 kind:function(arm,size=0x118) addr:0x0206cbc0
+ISDi_VFormat kind:function(arm,size=0x1360) addr:0x0206a928
+ISDi_SoftDoubleLeadingDigit kind:function(arm,size=0x128) addr:0x0206bc8c
+ISDi_SoftDoubleDiv10 kind:function(arm,size=0x490) addr:0x0206bdb4
+ISDi_SoftDoubleMul10 kind:function(arm,size=0x2d8) addr:0x0206c244
+ISDi_SoftDoubleAdd kind:function(arm,size=0x398) addr:0x0206c51c
+ISDi_SoftDoubleExponent kind:function(arm,size=0x58) addr:0x0206c8b4
+ISDi_SoftDoubleSign kind:function(arm,size=0x30) addr:0x0206c90c
+ISDi_DivideByRadix kind:function(arm,size=0xb8) addr:0x0206c93c
+ISDi_WritePadding kind:function(arm,size=0x50) addr:0x0206c9f4
+ISDi_StrLen kind:function(arm,size=0x38) addr:0x0206ca44
+ISDi_PutMainRingByte kind:function(arm,size=0x90) addr:0x0206ca7c
+ISDi_PutCartridgeRingByte kind:function(arm,size=0xb4) addr:0x0206cb0c
+ISDi_WriteToDebugRing kind:function(arm,size=0x118) addr:0x0206cbc0
 _Z13func_0206ccd8PKcz kind:function(arm,size=0x6c) addr:0x0206ccd8
 _ZN4cstd8__assertEPKciS1_i kind:function(arm,size=0x58) addr:0x0206cd44
 func_0206cd9c kind:function(arm,size=0x84) addr:0x0206cd9c
@@ -2944,17 +2944,17 @@ func_0206cee0 kind:function(arm,size=0x9c) addr:0x0206cee0
 func_0206cf7c kind:function(arm,size=0x1c) addr:0x0206cf7c
 _ISDbgLib_UnregistOverlayInfo kind:function(arm,size=0x394) addr:0x0206cf98
 _ISDbgLib_RegistOverlayInfo kind:function(arm,size=0x53c) addr:0x0206d32c
-_ZNK13SavedIntState13func_0206d868Ev kind:function(arm,size=0x28) addr:0x0206d868
-_ZN13SavedIntState13func_0206d890Ev kind:function(arm,size=0x34) addr:0x0206d890
-_ZN12OverlayTable13func_0206d8c4Ej kind:function(arm,size=0x7c) addr:0x0206d8c4
-_ZN12OverlayTable13func_0206d940Ej kind:function(arm,size=0x8c) addr:0x0206d940
+_ZNK13SavedIntState9LeaveEditEv kind:function(arm,size=0x28) addr:0x0206d868
+_ZN13SavedIntState9EnterEditEv kind:function(arm,size=0x34) addr:0x0206d890
+_ZN12OverlayTable10DeleteSlotEj kind:function(arm,size=0x7c) addr:0x0206d8c4
+_ZN12OverlayTable10InsertSlotEj kind:function(arm,size=0x8c) addr:0x0206d940
 func_0206d9cc kind:function(arm,size=0x4c) addr:0x0206d9cc
 _ZN3IRQ11SetFIQStateEb kind:label(arm) addr:0x0206d9dc
 func_0206da18 kind:function(arm,size=0x4c) addr:0x0206da18
 _ZN3IRQ11SetIRQStateEb kind:label(arm) addr:0x0206da28
-func_0206da64 kind:function(arm,size=0x30) addr:0x0206da64
-func_0206da94 kind:function(arm,size=0x8) addr:0x0206da94
-func_0206da9c kind:function(arm,size=0x8) addr:0x0206da9c
+CP15_EnableMPUGetPrev kind:function(arm,size=0x30) addr:0x0206da64
+CP15_MrcCleanDCacheLine kind:function(arm,size=0x8) addr:0x0206da94
+CP15_MrcInvalidateDCacheLine kind:function(arm,size=0x8) addr:0x0206da9c
 _ZN4CP1517MPUGetDataRegion7Ev kind:function(arm,size=0x8) addr:0x0206daa4
 _ZN4CP1514MPUDataRegion7Ej kind:function(arm,size=0x8) addr:0x0206daac
 func_0206dab4 kind:function(arm,size=0x8) addr:0x0206dab4
@@ -3012,7 +3012,7 @@ __ull2dec kind:function(arm,size=0xd0) addr:0x02071510
 __rounddec kind:function(arm,size=0x64) addr:0x020715e0
 __dorounddecup kind:function(arm,size=0x54) addr:0x02071644
 __must_round kind:function(arm,size=0x70) addr:0x02071698
-func_02071708 kind:function(arm,size=0x7c) addr:0x02071708
+__count_trailing_zerol kind:function(arm,size=0x7c) addr:0x02071708
 _ExitProcess kind:function(arm,size=0xc) addr:0x02071784
 _ZN12ThrowContext13func_02071790EP14ActionIteratori kind:function(arm,size=0x30) addr:0x02071790
 __rethrow kind:function(arm,size=0x4c) addr:0x020717c0
@@ -3169,32 +3169,32 @@ data_02082714 kind:data(any) addr:0x02082714
 data_02082a34 kind:data(any) addr:0x02082a34
 data_02083620 kind:data(any) addr:0x02083620
 FX_AtanTable_ kind:data(any) addr:0x02086214
-data_02086314 kind:data(any) addr:0x02086314
-data_02086324 kind:data(any) addr:0x02086324
-data_02086326 kind:data(any) addr:0x02086326
-data_02086328 kind:data(any) addr:0x02086328
+sTexPlttStartAddrTable kind:data(any) addr:0x02086314
+sTexStartAddrTable kind:data(any) addr:0x02086324
+sTexStartAddrTableBlk2 kind:data(any) addr:0x02086326
+sTexStartAddrTableSzBlk1 kind:data(any) addr:0x02086328
 data_02086384 kind:data(any) addr:0x02086384
 data_02086484 kind:data(any) addr:0x02086484
 fsi_default_command kind:data(any) addr:0x02086758
 fsi_def_digest_key kind:data(any) addr:0x0208677c
-data_020867bc kind:data(any) addr:0x020867bc
+sBackupSpecTable kind:data(any) addr:0x020867bc
 MBi_defaultLoadSegList kind:data(any) addr:0x0208685c
 mbi_seg_header_default kind:data(any) addr:0x02086868
-data_02086880 kind:data(any) addr:0x02086880
-data_02086894 kind:data(any) addr:0x02086894
-data_0208689c kind:data(any) addr:0x0208689c
+sIsdPadSpaces kind:data(any) addr:0x02086880
+sIsdNullString kind:data(any) addr:0x02086894
+sIsdZeroString kind:data(any) addr:0x0208689c
 data_020868a0 kind:data(any) addr:0x020868a0
 data_020868d4 kind:data(any) addr:0x020868d4
-data_020868fc kind:data(any) addr:0x020868fc
-data_0208690c kind:data(any) addr:0x0208690c
-data_0208692c kind:data(any) addr:0x0208692c
-data_0208696c kind:data(any) addr:0x0208696c
-data_0208698c kind:data(any) addr:0x0208698c
-data_020869bc kind:data(any) addr:0x020869bc
-data_020869dc kind:data(any) addr:0x020869dc
-data_02086a08 kind:data(any) addr:0x02086a08
-data_02086a30 kind:data(any) addr:0x02086a30
-data_02086a58 kind:data(any) addr:0x02086a58
+sIsdOverlayFileName kind:data(any) addr:0x020868fc
+sIsdAssertVmaAtOrBelow kind:data(any) addr:0x0208690c
+sIsdAssertEndAboveVma kind:data(any) addr:0x0208692c
+sIsdAssertVmaEqual kind:data(any) addr:0x0208696c
+sIsdAssertSizeAboveWrap kind:data(any) addr:0x0208698c
+sIsdAssertSizeNonZero kind:data(any) addr:0x020869bc
+sIsdAssertSizeInRange kind:data(any) addr:0x020869dc
+sIsdAssertIndexBelowCount kind:data(any) addr:0x02086a08
+sIsdAssertIndexAtMostCount kind:data(any) addr:0x02086a30
+__msl_ctype_map kind:data(any) addr:0x02086a58
 __ptmf_null kind:data(any) addr:0x02086b58
 .p__sinit_d_camera.cpp kind:data(word) addr:0x02086b60
 .p__sinit_KuppaScript.cpp kind:data(word) addr:0x02086b64
@@ -4381,25 +4381,25 @@ GXi_DmaId kind:data(any) addr:0x02099fd0
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x02099fd4
 OS_IRQTable kind:data(any) addr:0x02099fe4
 OS_PutString kind:data(any) addr:0x0209a03c
-data_0209a040 kind:data(any) addr:0x0209a040
-data_0209a044 kind:data(byte[3]) addr:0x0209a044
-data_0209a048 kind:data(any) addr:0x0209a048
+OSi_ConsoleTypeCache kind:data(any) addr:0x0209a040
+sFsArchiveSeparator kind:data(byte[3]) addr:0x0209a044
+sFsRomArchiveName kind:data(any) addr:0x0209a048
 fsi_digest_key_ptr kind:data(any) addr:0x0209a04c
 fsi_digest_key_len kind:data(any) addr:0x0209a050
-data_0209a054 kind:data(any) addr:0x0209a054
-data_0209a064 kind:data(any) addr:0x0209a064
-data_0209a068 kind:data(any) addr:0x0209a068
-data_0209a06c kind:data(any) addr:0x0209a06c
-data_0209a070 kind:data(any) addr:0x0209a070
-data_0209a074 kind:data(any) addr:0x0209a074
+sSha1KTable kind:data(any) addr:0x0209a054
+sLastSentSeqNo kind:data(any) addr:0x0209a064
+sLastSentBlockId kind:data(any) addr:0x0209a068
+sPrevSentSeqNo kind:data(any) addr:0x0209a06c
+sLastServedAid kind:data(any) addr:0x0209a070
+sOwnAid kind:data(any) addr:0x0209a074
 prev_fid$305 kind:data(byte) addr:0x0209a078 local
 mbi_seg_header kind:data(any) addr:0x0209a07c
-data_0209a080 kind:data(any) addr:0x0209a080
-data_0209a084 kind:data(any) addr:0x0209a084
-data_0209a088 kind:data(any) addr:0x0209a088
-data_0209a08c kind:data(any) addr:0x0209a08c
-data_0209a0a0 kind:data(any) addr:0x0209a0a0
-data_0209a130 kind:data(any) addr:0x0209a130
+sMbRomArchiveName kind:data(any) addr:0x0209a080
+sGameNameReadPtr kind:data(any) addr:0x0209a084
+sMinParentSendSize kind:data(any) addr:0x0209a088
+sDefaultGameName kind:data(any) addr:0x0209a08c
+sIsdFormatActionTable kind:data(any) addr:0x0209a0a0
+sIsdFormatCharClassTable kind:data(any) addr:0x0209a130
 __files kind:data(any) addr:0x0209a330
 data_0209a414 kind:data(any) addr:0x0209a414
 data_0209a418 kind:data(any) addr:0x0209a418
@@ -4418,35 +4418,35 @@ data_0209a5e4 kind:data(any) addr:0x0209a5e4
 data_0209a5e8 kind:data(any) addr:0x0209a5e8
 data_0209a5ec kind:data(any) addr:0x0209a5ec
 data_0209a5f4 kind:data(any) addr:0x0209a5f4
-data_0209a5fc kind:data(any) addr:0x0209a5fc
-data_0209a600 kind:data(any) addr:0x0209a600
-data_0209a604 kind:data(any) addr:0x0209a604
-data_0209a60c kind:data(any) addr:0x0209a60c
+sInfUpperString kind:data(any) addr:0x0209a5fc
+sInfLowerString kind:data(any) addr:0x0209a600
+sNegNanUpperString kind:data(any) addr:0x0209a604
+sNegNanLowerString kind:data(any) addr:0x0209a60c
 data_0209a614 kind:data(any) addr:0x0209a614
 data_0209a618 kind:data(any) addr:0x0209a618
 data_0209a61c kind:data(any) addr:0x0209a61c
 random_next kind:data(any) addr:0x0209a624
-data_0209a628 kind:data(any) addr:0x0209a628 local
-data_0209a658 kind:data(any) addr:0x0209a658 local
-data_0209a680 kind:data(any) addr:0x0209a680 local
-data_0209a698 kind:data(any) addr:0x0209a698 local
-data_0209a6a8 kind:data(any) addr:0x0209a6a8 local
-data_0209a6b0 kind:data(any) addr:0x0209a6b0 local
-data_0209a6b8 kind:data(any) addr:0x0209a6b8 local
-data_0209a6c0 kind:data(any) addr:0x0209a6c0 local
-data_0209a6c8 kind:data(any) addr:0x0209a6c8 local
-data_0209a6cc kind:data(any) addr:0x0209a6cc local
-data_0209a6d0 kind:data(any) addr:0x0209a6d0 local
-data_0209a6d4 kind:data(any) addr:0x0209a6d4 local
-data_0209a6d8 kind:data(any) addr:0x0209a6d8 local
-data_0209a6dc kind:data(any) addr:0x0209a6dc local
-data_0209a6e0 kind:data(any) addr:0x0209a6e0 local
-data_0209a6e4 kind:data(any) addr:0x0209a6e4 local
-data_0209a6e8 kind:data(any) addr:0x0209a6e8 local
-data_0209a6ec kind:data(any) addr:0x0209a6ec local
-data_0209a6f0 kind:data(any) addr:0x0209a6f0 local
-data_0209a6f4 kind:data(any) addr:0x0209a6f4 local
-data_0209a6f8 kind:data(any) addr:0x0209a6f8 local
+sTwoExpNeg64Digits kind:data(any) addr:0x0209a628 local
+sTwoExpNeg53Digits kind:data(any) addr:0x0209a658 local
+sTwoExpNeg32Digits kind:data(any) addr:0x0209a680 local
+sTwoExpNeg16Digits kind:data(any) addr:0x0209a698 local
+sTwoExpNeg8Digits kind:data(any) addr:0x0209a6a8 local
+sTwoExpNeg7Digits kind:data(any) addr:0x0209a6b0 local
+sTwoExpNeg6Digits kind:data(any) addr:0x0209a6b8 local
+sTwoExpNeg5Digits kind:data(any) addr:0x0209a6c0 local
+sTwoExpNeg4Digits kind:data(any) addr:0x0209a6c8 local
+sTwoExpNeg3Digits kind:data(any) addr:0x0209a6cc local
+sTwoExpNeg2Digits kind:data(any) addr:0x0209a6d0 local
+sTwoExpNeg1Digits kind:data(any) addr:0x0209a6d4 local
+sTwoExp0Digits kind:data(any) addr:0x0209a6d8 local
+sTwoExp1Digits kind:data(any) addr:0x0209a6dc local
+sTwoExp2Digits kind:data(any) addr:0x0209a6e0 local
+sTwoExp3Digits kind:data(any) addr:0x0209a6e4 local
+sTwoExp4Digits kind:data(any) addr:0x0209a6e8 local
+sTwoExp5Digits kind:data(any) addr:0x0209a6ec local
+sTwoExp6Digits kind:data(any) addr:0x0209a6f0 local
+sTwoExp7Digits kind:data(any) addr:0x0209a6f4 local
+sTwoExp8Digits kind:data(any) addr:0x0209a6f8 local
 _ZSt8thandler kind:data(any) addr:0x0209a6fc
 _ZTISt9type_info kind:data(any) addr:0x0209a700
 _ZTIN3abi21__vmi_class_type_infoE kind:data(any) addr:0x0209a708
@@ -5116,40 +5116,40 @@ data_020a609a kind:bss addr:0x020a609a
 data_020a609c kind:bss addr:0x020a609c
 data_020a609e kind:bss addr:0x020a609e
 data_020a60a0 kind:bss addr:0x020a60a0
-data_020a60a4 kind:bss addr:0x020a60a4
-data_020a60a8 kind:bss addr:0x020a60a8
-data_020a60ac kind:bss addr:0x020a60ac
-data_020a60b0 kind:bss addr:0x020a60b0
-data_020a60b4 kind:bss addr:0x020a60b4
-data_020a60b8 kind:bss addr:0x020a60b8
-data_020a60bc kind:bss addr:0x020a60bc
-data_020a60c0 kind:bss addr:0x020a60c0
+sSubBGExtPltt kind:bss addr:0x020a60a4
+sSubOBJExtPltt kind:bss addr:0x020a60a8
+sTexLCDCBlk1 kind:bss addr:0x020a60ac
+sTexPlttLCDCBlk kind:bss addr:0x020a60b0
+sTexPltt kind:bss addr:0x020a60b4
+sTex kind:bss addr:0x020a60b8
+sTexLCDCBlk2 kind:bss addr:0x020a60bc
+sSzTexBlk1 kind:bss addr:0x020a60c0
 OSi_IrqCallbackInfo kind:bss addr:0x020a60c4
 data_020a60c8 kind:bss addr:0x020a60c8
 data_020a60cc kind:bss addr:0x020a60cc
 data_020a60f4 kind:bss addr:0x020a60f4
 data_020a60f8 kind:bss addr:0x020a60f8
 data_020a60fc kind:bss addr:0x020a60fc
-data_020a6124 kind:bss addr:0x020a6124
+sIsLockInitialized kind:bss addr:0x020a6124
 OSi_SystemCallbackInSwitchThread kind:bss addr:0x020a6128
 OSi_CurrentThreadPtr kind:bss addr:0x020a612c
 OSi_IsThreadInitialized kind:bss addr:0x020a6130
 OSi_ThreadInfo kind:bss addr:0x020a6134
-data_020a613c kind:bss addr:0x020a613c
-data_020a6148 kind:bss addr:0x020a6148
+gThreadInfoCurrent kind:bss addr:0x020a613c
+gThreadInfoEntry kind:bss addr:0x020a6148
 OSi_IdleThread kind:bss addr:0x020a6188
 OSi_LauncherThread kind:bss addr:0x020a621c
 OSi_IdleThreadStack kind:bss addr:0x020a62b0
 OSi_Initialized kind:bss addr:0x020a6378
 OSiHeapInfo kind:bss addr:0x020a637c
-data_020a63a0 kind:bss addr:0x020a63a0
-data_020a63a4 kind:bss addr:0x020a63a4
-data_020a63a8 kind:bss addr:0x020a63a8
-data_020a63ac kind:bss addr:0x020a63ac
+OSi_UserExceptionHandler kind:bss addr:0x020a63a0
+OSi_UserExceptionHandlerArg kind:bss addr:0x020a63a4
+OSi_DebuggerHandler kind:bss addr:0x020a63a8
+OSi_ExContext kind:bss addr:0x020a63ac
 data_020a642c kind:bss addr:0x020a642c
-data_020a6430 kind:bss addr:0x020a6430
-data_020a6434 kind:bss addr:0x020a6434
-data_020a6438 kind:bss addr:0x020a6438
+OSi_UseTick kind:bss addr:0x020a6430
+OSi_NeedResetTimer kind:bss addr:0x020a6434
+OSi_TickCounter kind:bss addr:0x020a6438
 OSi_UseAlarm kind:bss addr:0x020a6440
 OSi_AlarmQueue kind:bss addr:0x020a6444
 data_020a644c kind:bss addr:0x020a644c
@@ -5158,21 +5158,21 @@ OSi_IsInitReset kind:bss addr:0x020a6458
 OSi_IsResetOccurred kind:bss addr:0x020a645c
 MIi_GXDmaParams kind:bss addr:0x020a6460
 data_020a6480 kind:bss addr:0x020a6480
-data_020a6484 kind:bss addr:0x020a6484
-data_020a6488 kind:bss addr:0x020a6488
-data_020a648c kind:bss addr:0x020a648c
-data_020a6490 kind:bss addr:0x020a6490
-data_020a6494 kind:bss addr:0x020a6494
-data_020a6498 kind:bss addr:0x020a6498
-data_020a649c kind:bss addr:0x020a649c
-data_020a64a0 kind:bss addr:0x020a64a0
-data_020a64a4 kind:bss addr:0x020a64a4
-data_020a64a8 kind:bss addr:0x020a64a8
-data_020a64e0 kind:bss addr:0x020a64e0
-data_020a6760 kind:bss addr:0x020a6760
+sSndFreeList kind:bss addr:0x020a6484
+sFinishedTag kind:bss addr:0x020a6488
+sReserveList kind:bss addr:0x020a648c
+sReserveListEnd kind:bss addr:0x020a6490
+sFreeListEnd kind:bss addr:0x020a6494
+sWaitingCommandListQueueRead kind:bss addr:0x020a6498
+sWaitingCommandListQueueWrite kind:bss addr:0x020a649c
+sWaitingCommandListCount kind:bss addr:0x020a64a0
+sCurrentTag kind:bss addr:0x020a64a4
+sWaitingCommandListQueue kind:bss addr:0x020a64a8
+sSharedWork kind:bss addr:0x020a64e0
+sCommandArray kind:bss addr:0x020a6760
 data_020a7760 kind:bss addr:0x020a7760
-data_020a7f48 kind:bss addr:0x020a7f48
-data_020a7f60 kind:bss addr:0x020a7f60
+sCommandArrayLast kind:bss addr:0x020a7f48
+sCallbackTable kind:bss addr:0x020a7f60
 data_020a7fc0 kind:bss addr:0x020a7fc0
 FifoCtrlInit kind:bss addr:0x020a7fc4
 FifoRecvCallbackTable kind:bss addr:0x020a7fc8
@@ -5184,10 +5184,10 @@ fsi_default_dma_no kind:bss addr:0x020a8060
 fsi_ovt9 kind:bss addr:0x020a8064
 fsi_ovt7 kind:bss addr:0x020a806c
 fsi_arc_rom kind:bss addr:0x020a8074
-data_020a80c4 kind:bss addr:0x020a80c4
+sDgtOverlayTableMode kind:bss addr:0x020a80c4
 initial$180 kind:bss addr:0x020a80c8
 tpState kind:bss addr:0x020a80cc
-data_020a80e4 kind:bss addr:0x020a80e4
+sTpStateCalibrate kind:bss addr:0x020a80e4
 PMi_IsInit kind:bss addr:0x020a8104
 PMi_SyncFlag kind:bss addr:0x020a8108
 PMi_SleepEndFlag kind:bss addr:0x020a810c
@@ -5195,49 +5195,49 @@ PMi_LCDCount kind:bss addr:0x020a8110
 PMi_Work kind:bss addr:0x020a8114
 PMi_Mutex kind:bss addr:0x020a8124
 PMi_RegisterBuffer kind:bss addr:0x020a8138
-data_020a813c kind:bss addr:0x020a813c
+sPmRegisterBufferBuffer kind:bss addr:0x020a813c
 cardi_arg kind:bss addr:0x020a8160
 cardi_common kind:bss addr:0x020a8180
-data_020a81bc kind:bss addr:0x020a81bc
+sCardiCommonThread kind:bss addr:0x020a81bc
 cardi_thread_stack kind:bss addr:0x020a8360
-data_020a8760 kind:bss addr:0x020a8760
-data_020a8764 kind:bss addr:0x020a8764
-data_020a8768 kind:bss addr:0x020a8768
+gCurrentBackupSpec kind:bss addr:0x020a8760
+sCurrentBackupAddrWidth kind:bss addr:0x020a8764
+sCardBackupUnused kind:bss addr:0x020a8768
 rom_stat kind:bss addr:0x020a8780
-data_020a89a0 kind:bss addr:0x020a89a0
-data_020a89a4 kind:bss addr:0x020a89a4
+CARDi_IsPulledOutFlag kind:bss addr:0x020a89a0
+CARD_UserCallback kind:bss addr:0x020a89a4
 wmInitialized kind:bss addr:0x020a89a8
 wm9buf kind:bss addr:0x020a89ac
 bufMsgQ kind:bss addr:0x020a89b0
 bufMsg kind:bss addr:0x020a89c4
 cb_Port$157 kind:bss addr:0x020a89ec
-data_020a8a00 kind:bss addr:0x020a8a00
+sCbPortMacAddress kind:bss addr:0x020a8a00
 fifoBuf kind:bss addr:0x020a8a40
 tmpUserGameInfoBuf kind:bss addr:0x020a9440
-data_020a94c0 kind:bss addr:0x020a94c0
-data_020a94c4 kind:bss addr:0x020a94c4
-data_020a94c8 kind:bss addr:0x020a94c8
-data_020a94cc kind:bss addr:0x020a94cc
-data_020a94d0 kind:bss addr:0x020a94d0
-data_020a94d4 kind:bss addr:0x020a94d4
-data_020a9570 kind:bss addr:0x020a9570
-data_020a9d28 kind:bss addr:0x020a9d28
-data_020a9d2c kind:bss addr:0x020a9d2c
-data_020a9d40 kind:bss addr:0x020a9d40
-data_020a9d48 kind:bss addr:0x020a9d48
-data_020a9d4e kind:bss addr:0x020a9d4e
-data_020a9d50 kind:bss addr:0x020a9d50
+sWbtBssTail kind:bss addr:0x020a94c0
+sCommandCounter kind:bss addr:0x020a94c4
+sPeerPacketSize kind:bss addr:0x020a94c8
+sOwnPacketSize kind:bss addr:0x020a94cc
+sBlockInfoList kind:bss addr:0x020a94d0
+sWbtWork kind:bss addr:0x020a94d4
+sQueuedCommand kind:bss addr:0x020a9570
+gGameInfoSeqNoFixed kind:bss addr:0x020a9d28
+mbss kind:bss addr:0x020a9d2c
+bsendBuf kind:bss addr:0x020a9d40
+sBsendBufData kind:bss addr:0x020a9d48
+sBsendBufFixedData kind:bss addr:0x020a9d4e
+sBsendBufVolatMember kind:bss addr:0x020a9d50
 sDmaNo kind:bss addr:0x020a9db0
 sWmWork kind:bss addr:0x020a9db4
 mbc kind:bss addr:0x020a9db8
 sScanParam kind:bss addr:0x020a9dc0
 CTRDGi_Work kind:bss addr:0x020a9de0
-data_020a9de4 kind:bss addr:0x020a9de4
-data_020a9de8 kind:bss addr:0x020a9de8
-data_020a9dec kind:bss addr:0x020a9dec
-data_020a9e00 kind:bss addr:0x020a9e00
-data_020a9e04 kind:bss addr:0x020a9e04
-data_020a9ec0 kind:bss addr:0x020a9ec0
+sCtrdgModuleInfoInitialized kind:bss addr:0x020a9de4
+sCtrdgInitialized kind:bss addr:0x020a9de8
+CTRDG_UserCallback kind:bss addr:0x020a9dec
+sCtrdgHeader kind:bss addr:0x020a9e00
+sCtrdgHeaderLogo kind:bss addr:0x020a9e04
+sIsdOverlayTables kind:bss addr:0x020a9ec0
 __console_exit kind:bss addr:0x020a9ec8
 __stdio_exit kind:bss addr:0x020a9ecc
 __atexit_curr_func kind:bss addr:0x020a9ed0
@@ -5246,11 +5246,11 @@ __atexit_funcs kind:bss addr:0x020a9ed8
 __cs_id kind:bss addr:0x020a9fd8
 __cs_ref kind:bss addr:0x020a9ffc
 __cs kind:bss addr:0x020aa020
-data_020aa0ac kind:bss addr:0x020aa0ac
-data_020aa0d4 kind:bss addr:0x020aa0d4
-data_020aa1d4 kind:bss addr:0x020aa1d4
-data_020aa2d4 kind:bss addr:0x020aa2d4
+sSignalFuncsCriticalRegion kind:bss addr:0x020aa0ac
+stderr_buff kind:bss addr:0x020aa0d4
+stdout_buff kind:bss addr:0x020aa1d4
+stdin_buff kind:bss addr:0x020aa2d4
 signal_funcs kind:bss addr:0x020aa3d4
 __global_destructor_chain kind:bss addr:0x020aa3f0
-data_020aa3f4 kind:bss addr:0x020aa3f4
-data_020aa3f8 kind:bss addr:0x020aa3f8
+gSoftFpStatus kind:bss addr:0x020aa3f4
+gSoftFpHandlerTable kind:bss addr:0x020aa3f8

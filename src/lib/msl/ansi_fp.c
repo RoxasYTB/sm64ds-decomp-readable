@@ -33,7 +33,7 @@ extern double ldexp(double, int);
    the low end, then count the low set bits of the complemented byte.
    __num2dec_internal uses it to strip the significand's low zeros. The
    variadic signature keeps w0 in memory for the byte walk.
-   It keeps its address name. MSL's ansi_fp.c calls this one-word counter
+   It takes the name MSL's ansi_fp.c gives this one-word counter,
    __count_trailing_zerol (an out-of-line static in the Wind Waker decomp's
    copy, a static inline in Spirit Tracks' ARM copy) through an inline
    __count_trailing_zero(double) with this same low-word-first shape; the
@@ -41,8 +41,9 @@ extern double ldexp(double, int);
    instead, and the Advance Wars DS decomp calls it __cnt_trail_zeros. The
    algorithms differ: Wind Waker's halves a mask (16, 8, 4, 2, 1 bits),
    Spirit Tracks' is 32 - __cntlzw(~x & (x - 1)), and this one walks zero
-   bytes in memory. So the body does not confirm either name. */
-int func_02071708(int w0, ...) {
+   bytes in memory. The role and the call shape match; the body is this
+   copy's own. */
+int __count_trailing_zerol(int w0, ...) {
     unsigned char *p;
     int count;
     unsigned int c;
@@ -418,9 +419,9 @@ void __num2dec_internal(Decimal *d, double x) {
         mm = m;
         mp = (int *)&mm;
         if (mp[0] != 0)
-            nbits = func_02071708(mp[0]);
+            nbits = __count_trailing_zerol(mp[0]);
         else
-            nbits = func_02071708(mp[1] | 0x100000) + 0x20;
+            nbits = __count_trailing_zerol(mp[1] | 0x100000) + 0x20;
         k = 0x35 - nbits;
         __two_exp(&big, e - k);
         __ull2dec(&dec, ldexp(m, k));

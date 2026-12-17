@@ -1,0 +1,205 @@
+module	addr	old	new	evidence
+main	0x02058960	func_02058960	OSi_DequeueHead	os_mutex.c's head unlink beside OSi_EnqueueTail/OSi_DequeueItem: pops thread->mutexQueue.head for OSi_UnlockAllMutex
+main	0x02060364	func_02060364	CARDi_SelectBackupSpec	body: stores the spec CARDi_FindBackupSpec returns and its address width; CARD_IdentifyBackup calls it
+main	0x02060398	func_02060398	CARDi_FindBackupSpec	body: linear search of the backup spec table by type, zero type ends it
+main	0x02060484	func_02060484	CARDi_WriteAndVerifyBackup	body: request that runs the program+verify task (CARD_REQ_PROGRAM_BACKUP then verify); co-op: backup write
+main	0x02060558	func_02060558	CARDi_ReadBackup	body: request that runs the CARD_REQ_READ_BACKUP task
+main	0x0206062c	func_0206062c	CARDi_WriteAndVerifyBackupCore	card-thread task of CARDi_WriteAndVerifyBackup (SDK *Core task naming, as CARDi_RequestStreamCommandCore)
+main	0x0206071c	func_0206071c	CARDi_ReadBackupCore	card-thread task of CARDi_ReadBackup (SDK *Core task naming)
+main	0x020607e8	func_020607e8	CARDi_IdentifyBackupCore	CARD_IdentifyBackup's task: sends CARD_REQ_IDENTIFY (NitroSDK card_backup.c name)
+main	0x0206259c	func_0206259c	WMi_SetMPParentFlag	body: MP_PARENT-only API 0x23 with one word; the game toggles it 1/0 as child slots fill and free (co-op analysis). WM_SetEntry is absent from this SDK (WM_Etc.c) and SET_ENTRY is not 0x23, so descriptive
+main	0x02063718	func_02063718	WBTi_StartQueuedCommand	body: copies queued_cmd over cmd, new counter, writes its first request packet
+main	0x02063980	func_02063980	WBTi_ContinueCommand	body: next request packet of the running command (resend or next missing packet / GET_BLOCK_DONE)
+main	0x02063ae4	func_02063ae4	WBTi_TryResGetBlockInfo	body: answers a complete REQ_GET_BLOCKINFO record with a RES_GET_BLOCKINFO packet
+main	0x02063bc4	func_02063bc4	WBTi_TryResGetBlock	body: answers a complete REQ_GET_BLOCK record with one block packet (COMMON data or PREPARE_SEND_DATA)
+main	0x02063d3c	func_02063d3c	WBTi_TryResUserData	body: answers a complete REQ_USER_DATA record with RES_USER_DATA
+main	0x02063da0	func_02063da0	WBTi_TryResGetBlockDone	body: answers a complete REQ_GET_BLOCK_DONE record with RES_GET_BLOCK_DONE
+main	0x02063e08	func_02063e08	WBTi_TryResSync	body: answers a complete REQ_SYNC record with RES_SYNC (block count, packet sizes)
+main	0x02063ea8	func_02063ea8	WBTi_ParsePacket	body: field state machine over one peer packet into peer[aid]
+main	0x02064470	func_02064470	WBTi_NotifyCommandResponse	body: a peer answered the running command: clear its target bit, raise cmd.callback
+main	0x02064554	func_02064554	WBTi_NotifySystemCallback	body: raises system_cmd.callback with the peer's request (WBT_CMD_SYSTEM_CALLBACK)
+main	0x02064674	func_02064674	WBTi_StorePacket	body: copies packet idx (last one short) into the bitmap's receive buffer
+main	0x0206470c	func_0206470c	WBTi_FindMissingPacket	body: next packet whose bitmap bit is clear, wrapping; -1 when complete
+main	0x020647a4	func_020647a4	WBTi_MarkPacketReceived	body: sets the packet's bit, counts it
+main	0x020647d8	func_020647d8	WBTi_IsPacketReceived	body: tests the packet's bit
+main	0x020647fc	func_020647fc	WBTi_InitPacketBitmap	body: length, packet count, cursors, bitmap cleared
+main	0x02064888	func_02064888	WBTi_GetPacketData	body: address of packet idx of block id (an id < 1000 indexes the block list itself)
+main	0x0206491c	func_0206491c	WBTi_ChooseSendSeqNo	body: picks the packet to send, skipping the last two sent of the same block
+main	0x02064a28	func_02064a28	WBTi_WriteResUserDataPacket	body: writes command byte 11 (WBT_CMD_RES_USER_DATA) packet
+main	0x02064a94	func_02064a94	WBTi_WriteReqUserDataPacket	body: writes command byte 10 (WBT_CMD_REQ_USER_DATA) packet
+main	0x02064b2c	func_02064b2c	WBTi_WriteResGetBlockDonePacket	body: writes command byte 9 (WBT_CMD_RES_GET_BLOCK_DONE) packet
+main	0x02064bac	func_02064bac	WBTi_WriteReqGetBlockDonePacket	body: writes command byte 8 (WBT_CMD_REQ_GET_BLOCK_DONE) packet
+main	0x02064c2c	func_02064c2c	WBTi_WriteResGetBlockInfoPacket	body: writes command byte 7 (WBT_CMD_RES_GET_BLOCKINFO) packet
+main	0x02064cd8	func_02064cd8	WBTi_WriteReqGetBlockInfoPacket	body: writes command byte 6 (WBT_CMD_REQ_GET_BLOCKINFO) packet
+main	0x02064d6c	func_02064d6c	WBTi_WriteResGetBlockPacket	body: writes command byte 5 (WBT_CMD_RES_GET_BLOCK) packet
+main	0x02064e18	func_02064e18	WBTi_WriteReqGetBlockPacket	body: writes command byte 4 (WBT_CMD_REQ_GET_BLOCK) packet
+main	0x02064eac	func_02064eac	WBTi_WriteResSyncPacket	body: writes command byte 3 (WBT_CMD_RES_SYNC) packet
+main	0x02064f54	func_02064f54	WBTi_WriteReqSyncPacket	body: writes command byte 2 (WBT_CMD_REQ_SYNC) packet
+main	0x02064fe8	func_02064fe8	WBTi_WriteReqWaitPacket	body: writes command byte 1 (WBT_CMD_REQ_WAIT) packet
+main	0x020653cc	func_020653cc	WBTi_MakeChildSendPacket	WBT_MpChildSendHook's builder: responders for aid 0, running, queued, else WAIT
+main	0x020654d0	func_020654d0	WBTi_ChildRecvPacket	WBT_MpChildRecvHook's parse of the parent's packet (aid 0)
+main	0x02065500	func_02065500	WBTi_ParentRecvPacket	WBT_MpParentRecvHook's parse of a child's packet
+main	0x02065538	func_02065538	WBTi_MakeParentSendPacket	WBT_MpParentSendHook's builder: responders per child, running, queued, round-robin GET_BLOCK, else WAIT
+main	0x02065a94	func_02065a94	WBTi_FindBlockInfo	body: registered-block list search by id
+main	0x02065ad0	func_02065ad0	WBTi_SetBlockInfoListHead	body: stores the registered-block list head
+main	0x02065ae0	func_02065ae0	WBTi_GetBlockInfoListHead	body: returns the registered-block list head
+main	0x02065af0	func_02065af0	WBTi_QueueCommand	body: copies a WBTCommand into queued_cmd if initialized and free; WBT_RequestSync etc. call it
+main	0x02065b88	func_02065b88	WBTi_GetQueuedCommand	body: returns &queued_cmd
+main	0x02065b94	func_02065b94	WBTi_GetWork	body: returns the WBTWork
+main	0x02065ba0	func_02065ba0	WBTi_SetOwnPacketSize	WBT_SetPacketSize's send size less the header
+main	0x02065bb0	func_02065bb0	WBTi_SetPeerPacketSize	WBT_SetPacketSize's receive size less the header
+main	0x02065bc0	func_02065bc0	WBTi_GetOwnPacketSize	send packet payload size (packet writers, block data)
+main	0x02065bd0	func_02065bd0	WBTi_GetPeerPacketSize	receive packet payload size (packet bitmaps)
+main	0x02065be0	func_02065be0	WBTi_ResetCommandCounter	body: counter = 0
+main	0x02065bf4	func_02065bf4	WBTi_NextCommandCounter	body: counter++, skipping 0
+main	0x02065c1c	func_02065c1c	WBTi_GetCommandCounter	body: returns the command counter
+main	0x0206881c	func_0206881c	MBi_GetParentMaxSize	body: returns WmWork.parentMaxSize
+main	0x020688cc	func_020688cc	MBi_GetGgidHigh	body: returns parentParam.ggid[1]
+main	0x020688e4	func_020688e4	MBi_GetGgidLow	body: returns parentParam.ggid[0]
+main	0x0206a928	func_0206a928	ISDi_VFormat	IS-NITRO debug printf core: formats fmt/ap through the stream callback in 64-byte chunks
+main	0x0206bc8c	func_0206bc8c	ISDi_SoftDoubleLeadingDigit	body: leading decimal digit of a soft double
+main	0x0206bdb4	func_0206bdb4	ISDi_SoftDoubleDiv10	body: soft double divided by ten
+main	0x0206c244	func_0206c244	ISDi_SoftDoubleMul10	body: soft double times ten
+main	0x0206c51c	func_0206c51c	ISDi_SoftDoubleAdd	body: adds two non-negative soft doubles
+main	0x0206c8b4	func_0206c8b4	ISDi_SoftDoubleExponent	body: biased exponent of a soft double
+main	0x0206c90c	func_0206c90c	ISDi_SoftDoubleSign	body: sign bit of a soft double
+main	0x0206c93c	func_0206c93c	ISDi_DivideByRadix	body: x / base for base 2, 8, 10, 16
+main	0x0206c9f4	func_0206c9f4	ISDi_WritePadding	body: writes n spaces through the stream callback, 16 at a time
+main	0x0206ca44	func_0206ca44	ISDi_StrLen	body: strlen with halfword reads
+main	0x0206ca7c	func_0206ca7c	ISDi_PutMainRingByte	body: one byte into the main-memory debug ring
+main	0x0206cb0c	func_0206cb0c	ISDi_PutCartridgeRingByte	body: one byte into the cartridge-slot debug ring
+main	0x0206cbc0	func_0206cbc0	ISDi_WriteToDebugRing	body: stream callback sending a chunk to the selected debug ring
+main	0x0206d868	_ZNK13SavedIntState13func_0206d868Ev	_ZNK13SavedIntState9LeaveEditEv	body: restores MPU region 7, FIQ and IRQ saved by EnterEdit
+main	0x0206d890	_ZN13SavedIntState13func_0206d890Ev	_ZN13SavedIntState9EnterEditEv	body: disables IRQ/FIQ, opens MPU region 7, saves the previous states
+main	0x0206d8c4	_ZN12OverlayTable13func_0206d8c4Ej	_ZN12OverlayTable10DeleteSlotEj	asserts nIndex < m_nInfoCount; moves the entries above nIndex down
+main	0x0206d940	_ZN12OverlayTable13func_0206d940Ej	_ZN12OverlayTable10InsertSlotEj	asserts nIndex <= m_nInfoCount; opens a gap at nIndex
+main	0x0206da64	func_0206da64	CP15_EnableMPUGetPrev	body: sets c1 bit 0 (protection unit), returns the previous bit; no caller
+main	0x0206da94	func_0206da94	CP15_MrcCleanDCacheLine	body: mrc on the c7,c10,1 clean-line op; no caller
+main	0x0206da9c	func_0206da9c	CP15_MrcInvalidateDCacheLine	body: mrc on the c7,c6,1 invalidate-line op; no caller
+main	0x02071708	func_02071708	__count_trailing_zerol	MSL ansi_fp.c's one-word trailing-zero counter used by __num2dec_internal (Wind Waker / Spirit Tracks MSL name)
+main	0x02086314	data_02086314	sTexPlttStartAddrTable	NitroSDK GX_load3d.c name (pret)
+main	0x02086324	data_02086324	sTexStartAddrTable	NitroSDK GX_load3d.c name (pret)
+main	0x02086326	data_02086326	sTexStartAddrTableBlk2	interior label: sTexStartAddrTable[0].blk2 (pool literal of GX_BeginLoadTex)
+main	0x02086328	data_02086328	sTexStartAddrTableSzBlk1	interior label: sTexStartAddrTable[0].szBlk1 (pool literal of GX_BeginLoadTex)
+main	0x020867bc	data_020867bc	sBackupSpecTable	body: CARD backup spec table, zero-type terminated
+main	0x02086880	data_02086880	sIsdPadSpaces	ROM: sixteen spaces ISDi_WritePadding writes
+main	0x02086894	data_02086894	sIsdNullString	ROM: "(null)", %s fallback
+main	0x0208689c	data_0208689c	sIsdZeroString	ROM: "0", the float conversions' pad digit
+main	0x020868fc	data_020868fc	sIsdOverlayFileName	ROM: "isdoverlay.c", the assert FILE argument
+main	0x0208690c	data_0208690c	sIsdAssertVmaAtOrBelow	ROM: "pInfo->m_info[i].m_VMA <= nVMA"
+main	0x0208692c	data_0208692c	sIsdAssertEndAboveVma	ROM: "(u64)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > nVMA"
+main	0x0208696c	data_0208696c	sIsdAssertVmaEqual	ROM: "pInfo->m_info[i].m_VMA == nVMA"
+main	0x0208698c	data_0208698c	sIsdAssertSizeAboveWrap	ROM: "pInfo->m_info[i + j].m_SIZE > (u32)nWrapSize"
+main	0x020869bc	data_020869bc	sIsdAssertSizeNonZero	ROM: "pInfo->m_info[i + j].m_SIZE > 0"
+main	0x020869dc	data_020869dc	sIsdAssertSizeInRange	ROM: "pInfo->m_info[i + j].m_SIZE < 0xf0000000"
+main	0x02086a08	data_02086a08	sIsdAssertIndexBelowCount	ROM: "nIndex < pInfo->m_header.m_nInfoCount"
+main	0x02086a30	data_02086a30	sIsdAssertIndexAtMostCount	ROM: "nIndex <= pInfo->m_header.m_nInfoCount"
+main	0x02086a58	data_02086a58	__msl_ctype_map	MSL ctype table: digit 0x08, upper 0x200, tab 0x106 are MSL's __msl_* class bits
+main	0x0209a040	data_0209a040	OSi_ConsoleTypeCache	NitroSDK os_emulator.c name (pret)
+main	0x0209a044	data_0209a044	sFsArchiveSeparator	ROM: ":/", copied after the archive name
+main	0x0209a048	data_0209a048	sFsRomArchiveName	ROM: "rom", FS_RegisterArchiveName's name
+main	0x0209a054	data_0209a054	sSha1KTable	RFC 3174 SHA-1 round constants K
+main	0x0209a064	data_0209a064	sLastSentSeqNo	WBTi_ChooseSendSeqNo: last packet sent
+main	0x0209a068	data_0209a068	sLastSentBlockId	WBTi_ChooseSendSeqNo: block of the last packet sent
+main	0x0209a06c	data_0209a06c	sPrevSentSeqNo	WBTi_ChooseSendSeqNo: packet sent before the last
+main	0x0209a070	data_0209a070	sLastServedAid	WBTi_MakeParentSendPacket: child aid the GET_BLOCK round robin served last
+main	0x0209a074	data_0209a074	sOwnAid	WBT_SetOwnAid / WBT_GetOwnAid storage
+main	0x0209a080	data_0209a080	sMbRomArchiveName	ROM: "rom", MB file-info code's archive name
+main	0x0209a084	data_0209a084	sGameNameReadPtr	MBi_* parent setup: cursor over sDefaultGameName, stepped as gname is copied
+main	0x0209a088	data_0209a088	sMinParentSendSize	MBi_SendMP pads a parent send up to it (6)
+main	0x0209a08c	data_0209a08c	sDefaultGameName	ROM: u16 "multiboot", the WM gname
+main	0x0209a0a0	data_0209a0a0	sIsdFormatActionTable	ISDi_VFormat: action per parser state and char class
+main	0x0209a130	data_0209a130	sIsdFormatCharClassTable	ISDi_VFormat: char class per byte
+main	0x0209a5fc	data_0209a5fc	sInfUpperString	ROM: "INF"
+main	0x0209a600	data_0209a600	sInfLowerString	ROM: "inf"
+main	0x0209a604	data_0209a604	sNegNanUpperString	ROM: "-NAN"
+main	0x0209a60c	data_0209a60c	sNegNanLowerString	ROM: "-nan"
+main	0x0209a628	data_0209a628	sTwoExpNeg64Digits	ROM: __two_exp literal, digits of 2^-64
+main	0x0209a658	data_0209a658	sTwoExpNeg53Digits	ROM: __two_exp literal, digits of 2^-53
+main	0x0209a680	data_0209a680	sTwoExpNeg32Digits	ROM: __two_exp literal, digits of 2^-32
+main	0x0209a698	data_0209a698	sTwoExpNeg16Digits	ROM: __two_exp literal, digits of 2^-16
+main	0x0209a6a8	data_0209a6a8	sTwoExpNeg8Digits	ROM: __two_exp literal "390625"
+main	0x0209a6b0	data_0209a6b0	sTwoExpNeg7Digits	ROM: __two_exp literal "78125"
+main	0x0209a6b8	data_0209a6b8	sTwoExpNeg6Digits	ROM: __two_exp literal "15625"
+main	0x0209a6c0	data_0209a6c0	sTwoExpNeg5Digits	ROM: __two_exp literal "3125"
+main	0x0209a6c8	data_0209a6c8	sTwoExpNeg4Digits	ROM: __two_exp literal "625"
+main	0x0209a6cc	data_0209a6cc	sTwoExpNeg3Digits	ROM: __two_exp literal "125"
+main	0x0209a6d0	data_0209a6d0	sTwoExpNeg2Digits	ROM: __two_exp literal "25"
+main	0x0209a6d4	data_0209a6d4	sTwoExpNeg1Digits	ROM: __two_exp literal "5"
+main	0x0209a6d8	data_0209a6d8	sTwoExp0Digits	ROM: __two_exp literal "1"
+main	0x0209a6dc	data_0209a6dc	sTwoExp1Digits	ROM: __two_exp literal "2"
+main	0x0209a6e0	data_0209a6e0	sTwoExp2Digits	ROM: __two_exp literal "4"
+main	0x0209a6e4	data_0209a6e4	sTwoExp3Digits	ROM: __two_exp literal "8"
+main	0x0209a6e8	data_0209a6e8	sTwoExp4Digits	ROM: __two_exp literal "16"
+main	0x0209a6ec	data_0209a6ec	sTwoExp5Digits	ROM: __two_exp literal "32"
+main	0x0209a6f0	data_0209a6f0	sTwoExp6Digits	ROM: __two_exp literal "64"
+main	0x0209a6f4	data_0209a6f4	sTwoExp7Digits	ROM: __two_exp literal "128"
+main	0x0209a6f8	data_0209a6f8	sTwoExp8Digits	ROM: __two_exp literal "256"
+main	0x020a60a4	data_020a60a4	sSubBGExtPltt	NitroSDK GX_load2d.c name (pret)
+main	0x020a60a8	data_020a60a8	sSubOBJExtPltt	NitroSDK GX_load2d.c name (pret)
+main	0x020a60ac	data_020a60ac	sTexLCDCBlk1	NitroSDK GX_load3d.c name (pret)
+main	0x020a60b0	data_020a60b0	sTexPlttLCDCBlk	NitroSDK GX_load3d.c name (pret)
+main	0x020a60b4	data_020a60b4	sTexPltt	NitroSDK GX_load3d.c name (pret)
+main	0x020a60b8	data_020a60b8	sTex	NitroSDK GX_load3d.c name (pret)
+main	0x020a60bc	data_020a60bc	sTexLCDCBlk2	NitroSDK GX_load3d.c name (pret)
+main	0x020a60c0	data_020a60c0	sSzTexBlk1	NitroSDK GX_load3d.c name (pret)
+main	0x020a6124	data_020a6124	sIsLockInitialized	OS_InitLock's isInitialized (NitroSDK os_spinLock.c local static)
+main	0x020a613c	data_020a613c	gThreadInfoCurrent	interior label: &OSi_ThreadInfo.current (+0x08)
+main	0x020a6148	data_020a6148	gThreadInfoEntry	interior label: &OSi_ThreadInfo.entry (+0x14)
+main	0x020a63a0	data_020a63a0	OSi_UserExceptionHandler	NitroSDK os_exception.c name (pret)
+main	0x020a63a4	data_020a63a4	OSi_UserExceptionHandlerArg	NitroSDK os_exception.c name (pret)
+main	0x020a63a8	data_020a63a8	OSi_DebuggerHandler	NitroSDK os_exception.c name (pret)
+main	0x020a63ac	data_020a63ac	OSi_ExContext	NitroSDK os_exception.c name (pret)
+main	0x020a6430	data_020a6430	OSi_UseTick	NitroSDK os_tick.c name (pret)
+main	0x020a6434	data_020a6434	OSi_NeedResetTimer	NitroSDK os_tick.c name (pret)
+main	0x020a6438	data_020a6438	OSi_TickCounter	NitroSDK os_tick.c name (pret)
+main	0x020a6484	data_020a6484	sSndFreeList	NitroSDK SND_command.c sFreeList (pret); Snd prefix: sFreeList is SoundEngine.cpp's list
+main	0x020a6488	data_020a6488	sFinishedTag	NitroSDK SND_command.c name (pret)
+main	0x020a648c	data_020a648c	sReserveList	NitroSDK SND_command.c name (pret)
+main	0x020a6490	data_020a6490	sReserveListEnd	NitroSDK SND_command.c name (pret)
+main	0x020a6494	data_020a6494	sFreeListEnd	NitroSDK SND_command.c name (pret)
+main	0x020a6498	data_020a6498	sWaitingCommandListQueueRead	NitroSDK SND_command.c name (pret)
+main	0x020a649c	data_020a649c	sWaitingCommandListQueueWrite	NitroSDK SND_command.c name (pret)
+main	0x020a64a0	data_020a64a0	sWaitingCommandListCount	NitroSDK SND_command.c name (pret)
+main	0x020a64a4	data_020a64a4	sCurrentTag	NitroSDK SND_command.c name (pret)
+main	0x020a64a8	data_020a64a8	sWaitingCommandListQueue	NitroSDK SND_command.c name (pret)
+main	0x020a64e0	data_020a64e0	sSharedWork	NitroSDK SND_command.c name (pret)
+main	0x020a6760	data_020a6760	sCommandArray	NitroSDK SND_command.c name (pret)
+main	0x020a7f48	data_020a7f48	sCommandArrayLast	interior label: &sCommandArray[SND_CMD_COUNT - 1]
+main	0x020a7f60	data_020a7f60	sCallbackTable	NitroSDK SND_alarm.c name (pret)
+main	0x020a80c4	data_020a80c4	sDgtOverlayTableMode	DGT_SetOverlayTableMode's flag
+main	0x020a80e4	data_020a80e4	sTpStateCalibrate	interior label: &tpState.calibrate (TP_GetCalibratedPoint's pool)
+main	0x020a813c	data_020a813c	sPmRegisterBufferBuffer	interior label: &PMi_RegisterBuffer[0].buffer
+main	0x020a81bc	data_020a81bc	sCardiCommonThread	interior label: &cardi_common.thread (+0x3c)
+main	0x020a8760	data_020a8760	gCurrentBackupSpec	body: spec CARDi_SelectBackupSpec selected; CARD_GetCurrentBackupType reads word 0
+main	0x020a8764	data_020a8764	sCurrentBackupAddrWidth	spec +0x0e: 1, 2, 3 for 512 B / 8 KB EEPROM and 256 KB flash
+main	0x020a8768	data_020a8768	sCardBackupUnused	no reference in the ROM; tiles the range up to rom_stat
+main	0x020a89a0	data_020a89a0	CARDi_IsPulledOutFlag	NitroSDK card_pullOut.c name (pret)
+main	0x020a89a4	data_020a89a4	CARD_UserCallback	NitroSDK card_pullOut.c name (pret)
+main	0x020a8a00	data_020a8a00	sCbPortMacAddress	interior label: &cb_Port.macAddress (+0x14)
+main	0x020a94c0	data_020a94c0	sWbtBssTail	the terminal .bss object; word 0 is WBT's initialized flag
+main	0x020a94c4	data_020a94c4	sCommandCounter	WBTi_*CommandCounter storage
+main	0x020a94c8	data_020a94c8	sPeerPacketSize	WBTi_*PeerPacketSize storage
+main	0x020a94cc	data_020a94cc	sOwnPacketSize	WBTi_*OwnPacketSize storage
+main	0x020a94d0	data_020a94d0	sBlockInfoList	WBTi_*BlockInfoListHead storage
+main	0x020a94d4	data_020a94d4	sWbtWork	WBTi_GetWork's WBTWork
+main	0x020a9570	data_020a9570	sQueuedCommand	interior label: sWbtWork.queued_cmd
+main	0x020a9d28	data_020a9d28	gGameInfoSeqNoFixed	MB_RegisterFile: next seqNoFixed given to a file's game info
+main	0x020a9d2c	data_020a9d2c	mbss	NitroSDK mb_gameinfo.c's MbBeaconSendStatus
+main	0x020a9d40	data_020a9d40	bsendBuf	NitroSDK mb_gameinfo.c's beacon send buffer
+main	0x020a9d48	data_020a9d48	sBsendBufData	interior label: &bsendBuf.data (+0x08)
+main	0x020a9d4e	data_020a9d4e	sBsendBufFixedData	interior label: bsendBuf.data.fixed.data (+0x0e)
+main	0x020a9d50	data_020a9d50	sBsendBufVolatMember	interior label: bsendBuf.data.volat.member (+0x10)
+main	0x020a9de4	data_020a9de4	sCtrdgModuleInfoInitialized	CTRDGi_InitModuleInfo's done flag
+main	0x020a9de8	data_020a9de8	sCtrdgInitialized	CTRDG_Init's done flag
+main	0x020a9dec	data_020a9dec	CTRDG_UserCallback	NitroSDK ctrdg_proc.c pulled-out callback (as card_pullOut.c's CARD_UserCallback)
+main	0x020a9e00	data_020a9e00	sCtrdgHeader	copy of the cartridge CTRDGHeader
+main	0x020a9e04	data_020a9e04	sCtrdgHeaderLogo	interior label: &sCtrdgHeader.nintendoLogo (+0x04)
+main	0x020a9ec0	data_020a9ec0	sIsdOverlayTables	the debugger's two overlay tables, one per processor
+main	0x020aa0ac	data_020aa0ac	sSignalFuncsCriticalRegion	interior label: &__cs[signal_funcs_access] (7 * 0x14), raise's pool
+main	0x020aa0d4	data_020aa0d4	stderr_buff	MSL ansi_files.c name (stderr's FILE buffer)
+main	0x020aa1d4	data_020aa1d4	stdout_buff	MSL ansi_files.c name (stdout's FILE buffer)
+main	0x020aa2d4	data_020aa2d4	stdin_buff	MSL ansi_files.c name (stdin's FILE buffer)
+main	0x020aa3f4	data_020aa3f4	gSoftFpStatus	soft-float status word func_0207322c returns
+main	0x020aa3f8	data_020aa3f8	gSoftFpHandlerTable	soft-float exception handler table func_02073238 returns
+type	-	h0e	addrWidth	spec +0x0e is 1, 2, 3 for 512 B / 8 KB EEPROM and 256 KB flash: the address width in bytes

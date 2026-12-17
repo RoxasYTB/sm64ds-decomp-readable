@@ -21,7 +21,7 @@
  *   MBi_MakeGameInfo, read top to bottom. This file keeps the source order.
  *   Lego Star Wars II's symbols.txt has the same thirteen names in the
  *   same order (0x020daa6c..0x020db2a8).
- * - The send status data_020a9d2c and the beacon buffer data_020a9d40
+ * - The send status mbss and the beacon buffer bsendBuf
  *   are used by these functions and by no other code.
  * - Bottom edge: MBi_BlockHeaderEnd (mb_common.c: cache flush, then
  *   MBi_SendMP) is not game record code. The SDK file's other functions (MB_DeleteGameInfo and the
@@ -44,8 +44,8 @@
 #include "nitro/wm/wm_api.h"
 
 /* local extern: MI_Memory.c's asm fills and copies; no header declares them. */
-extern u16 func_020688e4(void);
-extern u16 func_020688cc(void);
+extern u16 MBi_GetGgidLow(void);
+extern u16 MBi_GetGgidHigh(void);
 extern u16 MBi_GetTgid(void);
 extern u8 MBi_GetAttribute(void);
 
@@ -90,10 +90,10 @@ typedef struct MbBeacon {
 
 typedef char MbBeacon_size_must_be_0x70[sizeof(MbBeacon) == 0x70 ? 1 : -1];
 
-extern MbBeaconSendStatus data_020a9d2c;
-/* data_020a9d40 must be the struct object itself: reached through a cast
+extern MbBeaconSendStatus mbss;
+/* bsendBuf must be the struct object itself: reached through a cast
  * (or a local pointer) the beacon stores reorder. */
-extern MbBeacon data_020a9d40;
+extern MbBeacon bsendBuf;
 
 void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent);
 int MBi_ReadIconInfo(const char *filePathp, char *iconp, int char_flag);
@@ -216,9 +216,9 @@ int mystrlen(const u16 *str) {
  * record ends the list. MB_RegisterFile adds each registered file's record
  * this way. */
 void MB_AddGameInfo(MBGameInfo *n) {
-    MBGameInfo *p = data_020a9d2c.gameInfoListTop;
+    MBGameInfo *p = mbss.gameInfoListTop;
     if (p == 0) {
-        data_020a9d2c.gameInfoListTop = n;
+        mbss.gameInfoListTop = n;
     } else {
         while (p->nextp != 0) {
             p = p->nextp;
@@ -238,9 +238,9 @@ void MB_AddGameInfo(MBGameInfo *n) {
  * such hook, because its MBi_SendVolatBeacon calls no callback, so there is
  * nothing to clear. */
 void MB_InitSendGameInfoStatus(void) {
-    data_020a9d2c.gameInfoListTop = 0;
-    data_020a9d2c.nowGameInfop = 0;
-    data_020a9d2c.state = 1;
+    mbss.gameInfoListTop = 0;
+    mbss.nowGameInfop = 0;
+    mbss.state = 1;
     MBi_ClearSendStatus();
 }
 
@@ -248,11 +248,11 @@ void MB_InitSendGameInfoStatus(void) {
  * 0xd..0x11 of the send status. Called when MBi_ReadyBeaconSendStatus picks the next
  * record and from MB_InitSendGameInfoStatus. */
 void MBi_ClearSendStatus(void) {
-    data_020a9d2c.seqNoFixed = 0;
-    data_020a9d2c.seqNoVolat = 0;
-    data_020a9d2c.fragmentNo = 0;
-    data_020a9d2c.fragmentMaxNum = 0;
-    data_020a9d2c.beaconNo = 0;
+    mbss.seqNoFixed = 0;
+    mbss.seqNoVolat = 0;
+    mbss.fragmentNo = 0;
+    mbss.fragmentMaxNum = 0;
+    mbss.beaconNo = 0;
 }
 
 /* NitroSDK MB_SendGameInfoBeacon: run the beacon send state machine until
@@ -263,7 +263,7 @@ void MBi_ClearSendStatus(void) {
  * on each BEACON_SENT (0x1c). */
 void MB_SendGameInfoBeacon(void) {
     for (;;) {
-        switch (data_020a9d2c.state) {
+        switch (mbss.state) {
         case 0:
         case 1:
             if (MBi_ReadyBeaconSendStatus() != 0)
@@ -305,23 +305,23 @@ void MB_SendGameInfoBeacon(void) {
  * the ROM's `beq` over a lone `mov r1, r0`. A plain `if (q != 0) sel = q;`
  * predicates into `movne` instead (notes/mwccarm-codegen.md 6u). */
 int MBi_ReadyBeaconSendStatus(void) {
-    MBGameInfo *sel = data_020a9d2c.gameInfoListTop;
+    MBGameInfo *sel = mbss.gameInfoListTop;
     MBGameInfo *p;
     MBGameInfo *res;
 
     if (sel == 0)
         return 0;
 
-    p = data_020a9d2c.nowGameInfop;
+    p = mbss.nowGameInfop;
     if (p == 0 || (p = p->nextp) == 0)
         res = sel;
     else
         res = p;
-    data_020a9d2c.nowGameInfop = res;
+    mbss.nowGameInfop = res;
 
     MBi_ClearSendStatus();
-    data_020a9d2c.seqNoVolat = data_020a9d2c.nowGameInfop->seqNoVolat;
-    data_020a9d2c.state = 2;
+    mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
+    mbss.state = 2;
     return 1;
 }
 
@@ -332,61 +332,61 @@ int MBi_ReadyBeaconSendStatus(void) {
  * (MBi_SendFixedBeacon). Then go to state 3. */
 void MBi_InitSendFixedBeacon(void) {
     MBGameInfo *p;
-    if (data_020a9d2c.state != 2)
+    if (mbss.state != 2)
         return;
-    p = data_020a9d2c.nowGameInfop;
+    p = mbss.nowGameInfop;
     if (p->dataAttr == 0) {
-        data_020a9d2c.fragmentMaxNum = 9;
-        data_020a9d2c.srcp = (u8 *)p;
+        mbss.fragmentMaxNum = 9;
+        mbss.srcp = (u8 *)p;
     } else {
-        data_020a9d2c.fragmentMaxNum = 4;
-        data_020a9d2c.srcp = (u8 *)&p->fixed.parent;
+        mbss.fragmentMaxNum = 4;
+        mbss.srcp = (u8 *)&p->fixed.parent;
     }
-    data_020a9d2c.state = 3;
+    mbss.state = 3;
 }
 
 /* NitroSDK MBi_SendFixedBeacon, beacon send state 3: copy the next 0x62-byte
  * piece of the record's fixed part into the beacon, zero-filling a short
  * last piece, stamp the record's attributes and the checksum, and set the
  * beacon. After the last piece go to state 4. Newer SDKs take ggid, tgid
- * and attr as parameters. This one reads them itself (func_020688e4,
- * func_020688cc, MBi_GetTgid, MBi_GetAttribute). */
+ * and attr as parameters. This one reads them itself (MBi_GetGgidLow,
+ * MBi_GetGgidHigh, MBi_GetTgid, MBi_GetAttribute). */
 void MBi_SendFixedBeacon(void) {
     volatile u16 v;
 
     {
-        u8 *p = (u8 *)data_020a9d2c.nowGameInfop;
-        u8 *cur = data_020a9d2c.srcp;
+        u8 *p = (u8 *)mbss.nowGameInfop;
+        u8 *cur = mbss.srcp;
         unsigned lim = (unsigned)p + 0x358;
         unsigned nxt = (unsigned)cur + 0x62;
         if (nxt <= lim) {
-            data_020a9d40.data.fixed.size = 0x62;
+            bsendBuf.data.fixed.size = 0x62;
         } else {
-            data_020a9d40.data.fixed.size = (u8)(lim - (unsigned)cur);
+            bsendBuf.data.fixed.size = (u8)(lim - (unsigned)cur);
             v = 0;
-            MI_CpuFill16(data_020a9d40.data.fixed.data + data_020a9d40.data.fixed.size, v,
-                         0x62 - data_020a9d40.data.fixed.size);
+            MI_CpuFill16(bsendBuf.data.fixed.data + bsendBuf.data.fixed.size, v,
+                         0x62 - bsendBuf.data.fixed.size);
         }
     }
-    MI_CpuCopy16(data_020a9d2c.srcp, data_020a9d40.data.fixed.data, data_020a9d40.data.fixed.size);
+    MI_CpuCopy16(mbss.srcp, bsendBuf.data.fixed.data, bsendBuf.data.fixed.size);
 
-    data_020a9d40.data.fixed.fragmentNo = data_020a9d2c.fragmentNo;
-    data_020a9d40.data.fixed.fragmentMaxNum = data_020a9d2c.fragmentMaxNum;
-    data_020a9d40.dataAttr = data_020a9d2c.nowGameInfop->dataAttr;
-    data_020a9d40.seqNoFixed = data_020a9d2c.nowGameInfop->seqNoFixed;
-    data_020a9d40.seqNoVolat = data_020a9d2c.seqNoVolat;
-    data_020a9d40.ggid = data_020a9d2c.nowGameInfop->ggid;
-    data_020a9d40.fileNo = data_020a9d2c.nowGameInfop->fileNo;
-    data_020a9d40.beaconNo = data_020a9d2c.beaconNo++;
-    data_020a9d40.data.fixed.sum = 0;
-    data_020a9d40.data.fixed.sum = MBi_calc_cksum(&data_020a9d40.data.fixed.sum, 0x68);
+    bsendBuf.data.fixed.fragmentNo = mbss.fragmentNo;
+    bsendBuf.data.fixed.fragmentMaxNum = mbss.fragmentMaxNum;
+    bsendBuf.dataAttr = mbss.nowGameInfop->dataAttr;
+    bsendBuf.seqNoFixed = mbss.nowGameInfop->seqNoFixed;
+    bsendBuf.seqNoVolat = mbss.seqNoVolat;
+    bsendBuf.ggid = mbss.nowGameInfop->ggid;
+    bsendBuf.fileNo = mbss.nowGameInfop->fileNo;
+    bsendBuf.beaconNo = mbss.beaconNo++;
+    bsendBuf.data.fixed.sum = 0;
+    bsendBuf.data.fixed.sum = MBi_calc_cksum(&bsendBuf.data.fixed.sum, 0x68);
 
-    if (++data_020a9d2c.fragmentNo < data_020a9d2c.fragmentMaxNum)
-        data_020a9d2c.srcp += 0x62;
+    if (++mbss.fragmentNo < mbss.fragmentMaxNum)
+        mbss.srcp += 0x62;
     else
-        data_020a9d2c.state = 4;
+        mbss.state = 4;
 
-    WM_SetGameInfo(0, (u16 *)&data_020a9d40, 0x70, func_020688e4(), func_020688cc(), MBi_GetTgid(),
+    WM_SetGameInfo(0, (u16 *)&bsendBuf, 0x70, MBi_GetGgidLow(), MBi_GetGgidHigh(), MBi_GetTgid(),
                    (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
 }
 
@@ -396,9 +396,9 @@ void MBi_SendFixedBeacon(void) {
  * to state 5. The state loop calls it, and MBi_SendVolatBeacon calls it again
  * when that latched copy goes stale. */
 void MBi_InitSendVolatBeacon(void) {
-    data_020a9d2c.nowGameInfop->volat.broadcastedPlayerFlag = 1;
-    data_020a9d2c.seqNoVolat = data_020a9d2c.nowGameInfop->seqNoVolat;
-    data_020a9d2c.state = 5;
+    mbss.nowGameInfop->volat.broadcastedPlayerFlag = 1;
+    mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
+    mbss.state = 5;
 }
 
 /* NitroSDK MBi_SendVolatBeacon, beacon send state 5: fill the beacon with
@@ -422,36 +422,36 @@ void MBi_SendVolatBeacon(void) {
     u16 c;
     u8 seq;
 
-    if (data_020a9d2c.seqNoVolat != data_020a9d2c.nowGameInfop->seqNoVolat) {
+    if (mbss.seqNoVolat != mbss.nowGameInfop->seqNoVolat) {
         MBi_InitSendVolatBeacon();
     }
 
-    ptr = data_020a9d2c.nowGameInfop;
-    data_020a9d40.dataAttr = 2;
-    data_020a9d40.seqNoFixed = ptr->seqNoFixed;
-    data_020a9d40.seqNoVolat = data_020a9d2c.seqNoVolat;
-    data_020a9d40.ggid = ptr->ggid;
-    data_020a9d40.fileNo = ptr->fileNo;
-    seq = data_020a9d2c.beaconNo;
-    data_020a9d2c.beaconNo = seq + 1;
-    data_020a9d40.beaconNo = seq;
-    data_020a9d40.data.volat.nowPlayerNum = ptr->volat.nowPlayerNum;
-    data_020a9d40.data.volat.nowPlayerFlag = ptr->volat.nowPlayerFlag;
-    data_020a9d40.data.volat.changePlayerFlag = ptr->volat.changePlayerFlag;
+    ptr = mbss.nowGameInfop;
+    bsendBuf.dataAttr = 2;
+    bsendBuf.seqNoFixed = ptr->seqNoFixed;
+    bsendBuf.seqNoVolat = mbss.seqNoVolat;
+    bsendBuf.ggid = ptr->ggid;
+    bsendBuf.fileNo = ptr->fileNo;
+    seq = mbss.beaconNo;
+    mbss.beaconNo = seq + 1;
+    bsendBuf.beaconNo = seq;
+    bsendBuf.data.volat.nowPlayerNum = ptr->volat.nowPlayerNum;
+    bsendBuf.data.volat.nowPlayerFlag = ptr->volat.nowPlayerFlag;
+    bsendBuf.data.volat.changePlayerFlag = ptr->volat.changePlayerFlag;
 
     zero = 0;
-    MI_CpuFill16(data_020a9d40.data.volat.member, zero, 0x58);
+    MI_CpuFill16(bsendBuf.data.volat.member, zero, 0x58);
 
-    ptr = data_020a9d2c.nowGameInfop;
+    ptr = mbss.nowGameInfop;
     mask = ptr->volat.broadcastedPlayerFlag ^ ptr->volat.nowPlayerFlag;
     count = 0;
-    dst = data_020a9d40.data.volat.member[0];
+    dst = bsendBuf.data.volat.member[0];
     for (i = 0; i < 15; i++) {
         if (mask & (2 << i)) {
-            MI_CpuCopy16(&data_020a9d2c.nowGameInfop->volat.member[i], dst, 0x16);
+            MI_CpuCopy16(&mbss.nowGameInfop->volat.member[i], dst, 0x16);
             count++;
             dst += 0x16;
-            data_020a9d2c.nowGameInfop->volat.broadcastedPlayerFlag |= 2 << i;
+            mbss.nowGameInfop->volat.broadcastedPlayerFlag |= 2 << i;
             if (count == 4) {
                 break;
             }
@@ -459,20 +459,20 @@ void MBi_SendVolatBeacon(void) {
     }
 
     if (count < 4) {
-        data_020a9d40.data.volat.member[count][0] &= ~0xf0;
+        bsendBuf.data.volat.member[count][0] &= ~0xf0;
     }
 
-    data_020a9d40.data.volat.sum = 0;
-    data_020a9d40.data.volat.sum = MBi_calc_cksum(&data_020a9d40.data.volat.sum, 0x68);
+    bsendBuf.data.volat.sum = 0;
+    bsendBuf.data.volat.sum = MBi_calc_cksum(&bsendBuf.data.volat.sum, 0x68);
 
-    ptr = data_020a9d2c.nowGameInfop;
+    ptr = mbss.nowGameInfop;
     if (ptr->volat.broadcastedPlayerFlag == ptr->volat.nowPlayerFlag) {
-        data_020a9d2c.state = 1;
+        mbss.state = 1;
     }
 
-    a = func_020688e4();
-    b = func_020688cc();
+    a = MBi_GetGgidLow();
+    b = MBi_GetGgidHigh();
     c = MBi_GetTgid();
-    WM_SetGameInfo(0, (u16 *)&data_020a9d40, 0x70, a, b, c,
+    WM_SetGameInfo(0, (u16 *)&bsendBuf, 0x70, a, b, c,
                    (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
 }

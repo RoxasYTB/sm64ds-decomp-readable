@@ -46,21 +46,21 @@ enum {
 extern void __num2dec(void *f, double x, void *d);
 extern int func_01ff9e2c(double a, double b);
 extern double fabs(double x);
-extern const unsigned short data_02086a58[132];
+extern const unsigned short __msl_ctype_map[132];
 extern char data_0209a5ec[];
 extern char data_0209a5f4[];
 /* The four specials whose sizes ascend. The signed forms on either side
    are shorter or longer and would sort out of address order. */
-char data_0209a5fc[4] = "INF";
-char data_0209a600[4] = "inf";
-char data_0209a604[8] = "-NAN";
-char data_0209a60c[8] = "-nan";
+char sInfUpperString[4] = "INF";
+char sInfLowerString[4] = "inf";
+char sNegNanUpperString[8] = "-NAN";
+char sNegNanLowerString[8] = "-nan";
 extern char data_0209a614[];
 extern char data_0209a618[];
 extern char data_0209a61c[];
 
-#define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (data_02086a58[c] & 0x200))
-#define isdigit_(c) ((c) < 0 || (c) >= 128 ? 0 : data_02086a58[c] & 8)
+#define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (__msl_ctype_map[c] & 0x200))
+#define isdigit_(c) ((c) < 0 || (c) >= 128 ? 0 : __msl_ctype_map[c] & 8)
 
 unsigned char *parse_format(unsigned char *format_string, char **arg, print_format *format);
 char *long2str(long num, char *buff_end, print_format format);
@@ -511,18 +511,18 @@ char *double2hex(double x, char *buff_end, print_format format) {
         } else {
             p = buff_end - 4;
             if (code == 'A')
-                strcpy(p, data_0209a5fc);
+                strcpy(p, sInfUpperString);
             else
-                strcpy(p, data_0209a600);
+                strcpy(p, sInfLowerString);
         }
         return p;
     } else if (dec.sig.text[0] == 'N') {
         if (dec.sgn) {
             p = buff_end - 5;
             if (code == 'A')
-                strcpy(p, data_0209a604);
+                strcpy(p, sNegNanUpperString);
             else
-                strcpy(p, data_0209a60c);
+                strcpy(p, sNegNanLowerString);
         } else {
             p = buff_end - 4;
             if (code == 'A')
@@ -718,9 +718,9 @@ char *float2str(double x, char *buff_end, print_format format) {
         } else {
             p = (unsigned char *)buff_end - 4;
             if (ISUPPER(code))
-                strcpy((char *)p, data_0209a5fc);
+                strcpy((char *)p, sInfUpperString);
             else
-                strcpy((char *)p, data_0209a600);
+                strcpy((char *)p, sInfLowerString);
         }
         return (char *)p;
 
@@ -728,9 +728,9 @@ char *float2str(double x, char *buff_end, print_format format) {
         if (dec.sign) {
             p = (unsigned char *)buff_end - 5;
             if (ISUPPER(code))
-                strcpy((char *)p, data_0209a604);
+                strcpy((char *)p, sNegNanUpperString);
             else
-                strcpy((char *)p, data_0209a60c);
+                strcpy((char *)p, sNegNanLowerString);
         } else {
             p = (unsigned char *)buff_end - 4;
             if (ISUPPER(code))
@@ -883,7 +883,7 @@ char *float2str(double x, char *buff_end, print_format format) {
     return (char *)p;
 }
 
-const unsigned short data_02086a58[132] = {
+const unsigned short __msl_ctype_map[132] = {
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0106, 0x0104, 0x0104,
     0x0104, 0x0104, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004,
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0142, 0x00d0, 0x00d0, 0x00d0,
