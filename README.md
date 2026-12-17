@@ -22,15 +22,24 @@ You need, none of it in git:
 
 - your own EU dump at the repo root, `Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds`
   (SHA-1 `1367529f2cb23e76ef295cb1727333ae8f0a6cd7`);
-- the toolchain in `tools/mwccarm/` and `tools/bin/` (dsd 0.11.0), see [CONTRIBUTING.md](CONTRIBUTING.md);
+- the toolchain in `tools/mwccarm/` and `tools/bin/` (dsd 0.11.0), see [notes/setup-mwccarm.md](notes/setup-mwccarm.md);
 - Wine (the compiler must run under Wine: wibo changes some `switch` codegen);
 - your own ARM7 BIOS dump, for the cartridge's secure-area CRC.
 
 ```sh
 python tools/unpack.py "Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds"
 tools/bin/dsd.exe rom extract -r "Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds" -o extracted/dsd
-SM64DS_ARM7_BIOS=path/to/bios7.bin ./build.sh matching
+cp local.env.example local.env      # Wine, Python, ARM7 BIOS paths (git-ignored)
+./build.sh matching                 # full gate, ~20 min cold
 # ... SHA-1 1367529f2cb23e76ef295cb1727333ae8f0a6cd7 PASS (retail EU)
+./build.sh check                    # incremental, for renames and moves
 ```
+
+## Renaming
+
+`tools/readable/rename.py` renames a symbol by module and address everywhere it is
+spelled (symbols, config, sources, C++ mangling), moves files, and keeps a ledger of
+every rename with its evidence. `tools/readable/owners.py` splits the tree between the
+naming briefs in [docs/briefs/](docs/briefs/). The plan is in [PLAN.md](PLAN.md).
 
 No ROM and no Nintendo assets are in this repository.

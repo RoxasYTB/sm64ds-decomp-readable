@@ -11,7 +11,7 @@ import subprocess
 VERSION = "0.11.0"
 VERSION_OUTPUT = f"ds-decomp-cli {VERSION}"
 VERSION_TIMEOUT_SECONDS = 10
-SETUP_URL = "https://github.com/tangosdev/sm64ds-decomp/blob/main/CONTRIBUTING.md#first-time-setup"
+SETUP_URL = "notes/setup-mwccarm.md"
 
 
 class DsdPinError(RuntimeError):
@@ -22,7 +22,7 @@ def _refusal(path, actual):
     return DsdPinError(
         f"dsd preflight: expected {VERSION_OUTPUT} at {path}; actual {actual}. "
         f"Install the pinned dsd {VERSION} binary for your platform; "
-        f"see CONTRIBUTING.md#first-time-setup ({SETUP_URL}).")
+        f"see README.md ({SETUP_URL}).")
 
 
 def check(path):

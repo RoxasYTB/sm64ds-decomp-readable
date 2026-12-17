@@ -1455,7 +1455,13 @@ def main():
                     help="production-build one partitioned-link-verified manifest TU: "
                          "compile it once, substitute its exact derived text objects, "
                          "and link its licensed reduced non-text object (repeatable)")
+    ap.add_argument("--fast", action="store_true",
+                    help="readable fork: skip the strict stock control (a second, "
+                         "ROM-gap build that the intact-TU gates compare against). "
+                         "build.sh check uses it; the retail SHA-1 is the gate instead")
     args = ap.parse_args()
+    if args.fast:
+        os.environ["SM64DS_FAST_CHECK"] = "1"   # read by tubuild in the compile workers
     if args.partitioned_tu and args.profile != "stock":
         ap.error("--partitioned-tu currently supports only the stock profile")
     if args.partitioned_tu and args.no_check:
@@ -1594,7 +1600,10 @@ def main():
         report["intactTus"] = sorted(entry.get("id", source)
                                      for source, entry in intact_tus.items())
         intact_link_verification = None
-        if intact_tus and args.profile == "stock":
+        if intact_tus and args.profile == "stock" and args.fast:
+            report["intactTuStockVerification"] = {
+                "status": "skipped", "reason": "--fast: the retail SHA-1 is the gate"}
+        elif intact_tus and args.profile == "stock":
             import tu_production as ITP
             try:
                 intact_link_verification = ITP.prepare_intact_link_verification(

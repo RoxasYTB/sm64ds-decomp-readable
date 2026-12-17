@@ -191,7 +191,7 @@ Evidence for a name, best first: ROM strings (RTTI, debug names, actor
 debug table), NitroSDK/pret, the co-op's comments and code
 (`~/Projets/sm64ds-coop/mods`, `include/coop.h`), callers and behavior,
 community references (CREDITS.md). Each rename records its evidence in one
-line in `symbols/readable_renames.tsv` (`module addr old new evidence`).
+line of its brief's ledger, `symbols/renames/Nk.tsv` (`module addr old new evidence`).
 
 **Hazard: overlays share addresses.** `0x020ad660` is a different function
 in ov000, ov002, ov003, ov004 and ov007. Renames are keyed by
@@ -208,38 +208,43 @@ Each phase ends with the same verification unless it says otherwise:
 # PASS = 1367529f2cb23e76ef295cb1727333ae8f0a6cd7
 ```
 
-### Phase 1: tooling (serial, before any naming)
+### Phase 1: tooling (done, see "Phase 1 result")
 
-1. `build.sh matching` (exists after step 0) plus `build.sh check` = incremental build + SHA-1.
-2. Key `build/objcache` on the launcher too, or refuse to build if the
-   launcher is not Wine (removes the wibo trap).
-3. `tools/readable/rename.py MODULE ADDR NEW_NAME [--why EVIDENCE]`: one
-   rename applied everywhere (`symbols.txt`, `src/`, `include/`, TU
-   manifests, `nearmiss/`, `symbols/*.tsv`), mangling handled for C++
-   (`_ZN7daPly_c19func_ov002_020cb474Ev` → `_ZN7daPly_c9StWalkEndEv`),
-   appended to `symbols/readable_renames.tsv`. A batch mode reads a TSV.
-4. `tools/readable/inventory.py` (exists): the progress metric. Each phase
-   reports before/after numbers.
-5. A fast check for agents: compile what changed, link, package, SHA-1,
-   without the upstream analysis passes (they take most of the 20 min).
-   The full `build.sh matching` stays the merge gate.
-6. `tools/readable/addr_comments.py`: rewrites `0x0203c538` in comments to
-   the symbol name when it is an exact symbol (module-aware), lists the rest.
+1. `build.sh matching` (full gate) and `build.sh check` (incremental: object cache,
+   link, ROM, SHA-1, no strict control and no ROM-data measurement; refuses a drop in
+   the source-built function count since the last `matching` PASS, because a missing
+   source falls back to retail bytes and keeps the SHA-1 identical). Machine paths in a
+   git-ignored `local.env`.
+2. `build/objcache` does not key on the launcher: `build.sh` wipes `build/` when the
+   launcher changes, and only ever uses Wine.
+3. `tools/readable/rename.py`: a symbol by MODULE and ADDRESS, everywhere it is spelled
+   (`symbols.txt`, every config file, `src/`, `include/`, comments), C++ mangling
+   handled, RTTI class names and ROM-filled placeholders refused; `--ident` for types
+   and fields, `--move` for files (`git mv` + every path), `--batch` (all rows or none),
+   `--replay` (re-apply a ledger to a file after a merge conflict), `--owner Nk`.
+   Ledger per brief in `symbols/renames/Nk.tsv`. Round trip tested: rename and back
+   gives an identical tree.
+4. `tools/readable/owners.py`: one owner per source file, header and symbol, so ten
+   agents never edit the same thing; `tools/readable/worktree.sh Nk` sets up a brief's
+   worktree.
+5. `tools/readable/inventory.py`: the progress metric.
+6. Tooling cut down to what the build imports: 328 upstream files removed (non-build
+   tools, tests, ghidra/permuter/trace, generated `docs/`, `tangos.json`); the 49
+   modules the build reaches stay. Upstream contributor docs are in `notes/upstream/`.
 
-Verification: matching SHA-1; `rename.py` round trip (rename and back gives
-an identical tree).
+Left for later: `addr_comments.py` (address comments to symbol names) moves to phase 4.
 
 ### Phase 2: naming chunks (parallel)
 
 Briefs are in section 3. Each chunk owns a set of files: it names the
 symbols *defined* in its files and lets `rename.py` rewrite their uses
 everywhere. Because the symbols are disjoint, two chunks never rename the
-same thing. Conflicts are only textual (two renames on the same line) and a
-rebase settles them.
+same thing. Conflicts are only textual (two renames on the same line): take one
+side and replay the other brief's ledger on that file (`rename.py --replay`).
 
-Workflow per chunk: own git worktree and branch, `rename.py` batches, the
-build check after each batch, one signed commit per batch. Merge in a queue:
-rebase, matching check, fast-forward. Heavy builds go through
+Workflow per chunk: own git worktree and branch (`tools/readable/worktree.sh Nk`),
+`rename.py` batches, `build.sh check` after each batch, one signed commit per batch.
+Merge in a queue: merge, `build.sh matching`, push. Heavy builds go through
 `~/Projets/sm64ds-video-next/tools/slot.sh`, one at a time, so with 6
 agents the build queue sets the pace. Agents batch 50-200 renames per build.
 
@@ -327,68 +332,24 @@ today), and its build becomes `build.sh mod` plus its own `mods/`.
 
 ## 3. Briefs for parallel agents
 
-Each brief is self-contained. Common rules for all of them:
+The naming briefs are files, one per agent: [docs/briefs/](docs/briefs/) N1-N10. Each
+one is self-contained (scope, evidence, convention, tools, build command, commit rules).
+Ownership is mechanical, from `tools/readable/owners.py`:
 
-- Work in your own worktree: `git -C ~/Projets/sm64ds-decomp-readable worktree add ../sdr-<chunk> -b names/<chunk>`.
-- Toolchain: Wine launcher only (`./build.sh matching` sets it). Never wibo
-  for verification. Heavy builds through `~/Projets/sm64ds-video-next/tools/slot.sh`.
-- Rename with `tools/readable/rename.py` (module + address), never with a
-  blind sed. Record evidence in `symbols/readable_renames.tsv`.
-- Never rename a class that has RTTI (`_ZTS…` in symbols.txt). Never change
-  a type in a naming chunk.
-- Stay in your files: rename only symbols whose home (delinks range) is in
-  your files, plus the members of your classes.
-- Verification, after every batch: `./build.sh matching` must print
-  `SHA-1 1367529f2cb23e76ef295cb1727333ae8f0a6cd7 PASS`. Commit signed
-  (`git commit -S`), no AI co-author line. Report the inventory before/after:
-  `python tools/readable/inventory.py --json out.json`.
-- Done = no `func_`/`data_` left that your files define, or a list of the
-  ones you could not name and why.
+| brief | scope |
+|---|---|
+| N1 | ov007, the `dScDSMT_c` scene (`src/unnamed/ov007/` -> `src/game/dsmt/`) |
+| N2 | the player (`src/game/player/`, `daPly_c`, ov002 gap data) |
+| N3 | actors that are not `d_a_obj_*` |
+| N4 | object actors `d_a_obj_*` |
+| N5 | stages, scenes, file system (ov000, ov003, stage overlays) |
+| N6 | UI: menus and HUD (ov001) |
+| N7 | minigames (ov004-ov006) |
+| N8 | game engine and actor runtime |
+| N9 | NitroSDK and libraries (itcm/dtcm) |
+| N10 | main-module game code (`src/` root, `src/unnamed/arm9/` -> `src/system/`, main gap data) |
 
-**N1 - DSMT scene (ov007).** Files: `src/unnamed/ov007/` (313 files),
-`include/` headers of `dScDSMT_c` and the `Ov007*` classes. 328 functions,
-461 data. Also move the files out of `unnamed/` to `src/ui/dsmt/` (paths in
-`delinks.txt`, no byte change). Evidence: the touch-screen title and menu
-behavior, `mods/d_s_dsmt.cpp` in the co-op.
-
-**N2 - Player (`daPly_c`, ov002).** Files: `src/game/player/`,
-`include/daPly_c.h`. 99 functions, 1,013 data (state objects, tables).
-Evidence: the co-op knows this best (`mods/d_a_ply_methods.cpp`,
-`mods/extra/coop_*.cpp`, comments like `data_ov002_0211013c /* St_Walk */`).
-State objects take their handler's name.
-
-**N3 - Actors A-M** and **N4 - Actors N-Z.** Files: `src/game/actors/d_a_[a-m]*`
-and `[n-z]*` + their headers. 73 functions, 1,919 data between them (state
-tables, profile data, model/anim file ids). Evidence: actor debug names
-(`symbols/actor_debug_names.tsv`), profiles (`symbols/profile_reconstruction_*`),
-`symbols/overlay_actors.md`.
-
-**N5 - Stages and file ids.** Files: `src/game/stages/` (3,880 data, mostly
-per-level map tables), `src/runtime/filesystem/` (2,058 file-id entries).
-Names come from the level and file names (`extracted/dsd/files` paths, the
-level list). Mostly mechanical, so a script with a review is better than by
-hand.
-
-**N6 - UI.** Files: `src/ui/menus/`, `src/ui/hud/`. 105 functions, 209 data.
-Evidence: the co-op's menu work (`menu_edit/`, `mods/d_meter.cpp`, `d_map.cpp`).
-
-**N7 - Minigames.** Files: `src/minigames/`. 710 data. Minigame names are in
-the profile table (`MG_*`).
-
-**N8 - Game engine.** Files: `src/engine/{collision,model,animation,particle,sound,heap,save,oam,path,view,graph}`
-and `src/runtime/actor/`. 246 functions, 145 data.
-
-**N9 - NitroSDK and libs.** Files: `src/engine/{os,fx,gx,card,fs,mi,spi,pxi,wm,wbt,mb,cp,cp15,ctrdg,snd,isd,dgt,link}`,
-`src/lib/`. 159 functions, 229 data. Names come from pret (pokediamond,
-pokeheartgold NitroSDK) and NitroSDK headers. Almost no judgment needed.
-
-**N10 - Core main.** Files: `src/*.c|cpp` (root), `src/unnamed/arm9/`. 222
-functions, 224 data. Move files out of `unnamed/` as they get names.
-
-**N11 - Address comments** (after phase 1's tool): all of `src/` and
-`include/`, comments only. 5,445 addresses → symbol names; what cannot be
-resolved gets a short description instead. Any chunk can run it on its own
-files; N11 sweeps up at the end.
+Address comments (the former N11) go with phase 4.
 
 **T1-T4 - Struct typing** (phase 3, after the N chunk of the same files):
 T1 player + `dActor_c` family headers, T2 actors, T3 engine/collision
@@ -412,7 +373,6 @@ rename in a widely included header recompiles most of the tree.
 |---|---|---|---|
 | 1 tooling | 1-2 days | 1-2 days (serial) | review rename.py |
 | 2 naming N1-N10 | ~12-18 agent-days | 4-6 days | spot-check names, ~1 h per chunk |
-| N11 comments | 1-2 days | 1 day | - |
 | 3 types T1-T4 | 8-15 agent-days | 1-2 weeks | the struct choices that matter to mods |
 | 4 addresses | 1-2 days | 1-2 days | - |
 | 5 data D1-D3 | 2-4 agent-weeks | 1-2 weeks | low |
@@ -452,20 +412,14 @@ diagrams in motion, code shown as large-font diffs.
 
 ---
 
-## 6. Open decisions for the user
+## 6. Decisions (user, 2026-12-17)
 
-1. **How far to rename.** Proposed: all placeholders (`func_`/`data_`/`pad`/
-   `unk`), plus upstream names that are wrong. Not proposed: renaming
-   RTTI classes (impossible while matching) or restyling names that are
-   already good.
-2. **Upstream tracking.** After phase 2 this tree no longer merges with
-   tangosdev. Proposed: no tracking, port specific fixes by hand.
-3. **File moves** (`unnamed/` → real domains): byte-neutral, but they make
-   git history harder to follow. Proposed: yes, in the same chunk as the names.
-4. **Toolchain in the repo**: keep the upstream ~380 tools (gates, CI for a
-   fleet we do not have) or cut down to what `matching`/`mod` need. Proposed:
-   cut down in phase 1, keep the rest under `tools/upstream/`.
-5. **Public release**: stays private until the video (decided).
+1. Rename every placeholder and every wrong name; never the class names stored in the
+   ROM (RTTI).
+2. No tracking of tangosdev from here on.
+3. Files move out of `unnamed/` into real folders, in the same brief as their names.
+4. The upstream tooling is cut down to what the build needs (phase 1, done).
+5. Private until the video; the user makes it public himself.
 
 ---
 

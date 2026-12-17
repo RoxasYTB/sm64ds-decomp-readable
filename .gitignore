@@ -119,3 +119,5 @@ venv/
 .vs/
 Thumbs.db
 desktop.ini
+# machine-local build settings (build.sh sources it)
+local.env
