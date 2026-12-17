@@ -95,7 +95,7 @@ matching|check|mod|shift)
         if [[ "${sha}" == "${RETAIL_SHA1}" ]]; then
             echo "SHA-1 ${sha} (${rom}: identical to retail EU, nothing moved)"
         else
-            echo "SHA-1 ${sha} (${rom}: no byte contract; boot test: tools/modbuild/boottest.sh)"
+            echo "SHA-1 ${sha} (${rom}: no byte contract, boot it to test it)"
         fi
         exit 0
     fi
