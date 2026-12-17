@@ -44,6 +44,7 @@ Byte-neutral by construction for names. The proof is still the build:
     ./build.sh check     (incremental)        ./build.sh matching     (full gate)
 """
 import argparse
+import functools
 import os
 import pathlib
 import re
@@ -62,6 +63,10 @@ TEXT_SUFFIXES = {".c", ".cpp", ".h", ".hpp", ".inc", ".s", ".txt", ".json", ".js
 
 
 COMMENT = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/', re.S)
+# Maximal identifier runs. Every match of word_re(w), of rewrite_config's token pattern
+# and of a --move path starts and ends on such a run boundary, so "the file holds the
+# run" is a superset filter for "the pattern can match in the file" (Plan.index).
+RUN = re.compile(r"[A-Za-z0-9_]+")
 
 
 class RenameError(Exception):
@@ -81,15 +86,18 @@ def module_dir(module):
     raise RenameError(f"unknown module {module!r} (main, itcm, dtcm, ov000..ov102)")
 
 
+@functools.lru_cache(maxsize=None)
 def all_symbol_files():
-    return [CFG / "symbols.txt", CFG / "itcm" / "symbols.txt", CFG / "dtcm" / "symbols.txt",
-            *sorted((CFG / "overlays").glob("ov*/symbols.txt"))]
+    return (CFG / "symbols.txt", CFG / "itcm" / "symbols.txt", CFG / "dtcm" / "symbols.txt",
+            *sorted((CFG / "overlays").glob("ov*/symbols.txt")))
 
 
 # --- Itanium mangling: just enough to find and swap one identifier component --------
 
+@functools.lru_cache(maxsize=None)
 def components(mangled):
-    """[(start, end, name)] of the length-prefixed source names in a mangled symbol."""
+    """[(start, end, name)] of the length-prefixed source names in a mangled symbol.
+    Memoised (pure in its argument; callers only iterate the result)."""
     out, i, n = [], 0, len(mangled)
     while i < n:
         if mangled[i].isdigit() and (i == 0 or not mangled[i - 1].isdigit()):
@@ -104,7 +112,7 @@ def components(mangled):
                     i = j + ln
                     continue
         i += 1
-    return out
+    return tuple(out)
 
 
 def leaf_identifier(symbol):
@@ -161,30 +169,89 @@ def swap_component(symbol, old, new):
 
 # --- the tree ------------------------------------------------------------------------
 
+@functools.lru_cache(maxsize=None)
 def source_files():
     data = REPO / "src" / "data"
+    out = []
     for root in ("src", "include"):
         for p in (REPO / root).rglob("*"):
             if p.is_file() and p.suffix in (".c", ".cpp", ".h", ".hpp", ".inc", ".s") \
                     and data not in p.parents:
-                yield p
+                out.append(p)
+    return tuple(out)
 
 
+@functools.lru_cache(maxsize=None)
 def config_files():
-    for p in (REPO / "config").rglob("*"):
-        if p.is_file() and p.suffix in TEXT_SUFFIXES and p.name != "symbols.txt":
-            yield p
+    return tuple(p for p in (REPO / "config").rglob("*")
+                 if p.is_file() and p.suffix in TEXT_SUFFIXES and p.name != "symbols.txt")
+
+
+MOVE_ROOTS = ("config", "src", "include", "notes")
+
+
+@functools.lru_cache(maxsize=None)
+def move_files():
+    """Every file --move rewrites paths in, in its scan order."""
+    return tuple(p for root in MOVE_ROOTS for p in (REPO / root).rglob("*")
+                 if p.is_file() and p.suffix in TEXT_SUFFIXES)
+
+
+@functools.lru_cache(maxsize=None)
+def cartridge_text():
+    return (REPO / "tools" / "cartridge_resources.py").read_text(encoding="utf-8")
+
+
+def _parse_symbols(text, f):
+    rows = []
+    for i, line in enumerate(text.splitlines()):
+        m = SYMLINE.match(line)
+        if m:
+            rows.append((f, i, m[1], int(m[3], 16)))
+    return rows
+
+
+class SymbolFile:
+    """One symbols.txt as the plan has it: rows in line order, plus lookups that answer
+    the same questions as a scan of the rows, in the same order."""
+
+    def __init__(self, text, f):
+        self.text = text
+        self.rows = _parse_symbols(text, f)
+        self.words = {}      # identifier -> [row] whose base name or a component is it
+        self.by_addr = {}    # address -> [row]
+        self.rtti = set()    # components of the _ZTS/_ZTI rows
+        for r in self.rows:
+            name = r[2]
+            for w in {name.split("$", 1)[0], *(c[2] for c in components(name))}:
+                self.words.setdefault(w, []).append(r)
+            self.by_addr.setdefault(r[3], []).append(r)
+            if name.startswith(("_ZTS", "_ZTI")):
+                self.rtti.update(c[2] for c in components(name))
+
+
+def symbol_files(plan):
+    """[SymbolFile] in all_symbol_files() order; a file is re-parsed only when the
+    plan's text for it changed."""
+    out = []
+    for f in all_symbol_files():
+        text = plan.text(f)
+        cached = plan.symcache.get(f)
+        if cached is None or cached.text is not text:
+            cached = SymbolFile(text, f)
+            plan.symcache[f] = cached
+        out.append(cached)
+    return out
+
+
+def symbols_using(plan, word):
+    """Every row whose base name or a mangled component is `word`, in row order."""
+    return [r for sf in symbol_files(plan) for r in sf.words.get(word, ())]
 
 
 def load_symbols(plan):
     """[(path, lineno, name, addr)] for every symbol of every module, as the plan has them."""
-    rows = []
-    for f in all_symbol_files():
-        for i, line in enumerate(plan.text(f).splitlines()):
-            m = SYMLINE.match(line)
-            if m:
-                rows.append((f, i, m[1], int(m[3], 16)))
-    return rows
+    return [r for sf in symbol_files(plan) for r in sf.rows]
 
 
 def word_re(word):
@@ -200,6 +267,10 @@ class Plan:
         self.edits = {}      # path -> new text
         self.moves = []      # (src, dst)
         self.cache = {}
+        self.symcache = {}   # symbols.txt -> (text, rows)
+        self.codecache = {}  # path -> (text, text without comments)
+        self.index = None    # identifier run -> {path}, over move_files(); superset, grows only
+        self.indexed = None  # the files the index covers
 
     def text(self, path):
         if path in self.edits:
@@ -211,11 +282,46 @@ class Plan:
 
     def code(self, path):
         """The text without its comments (string literals kept), for collision checks."""
-        return COMMENT.sub(lambda m: m[0] if m[0][0] == '"' else " ", self.text(path))
+        text = self.text(path)
+        cached = self.codecache.get(path)
+        if cached is None or cached[0] is not text:
+            cached = (text, COMMENT.sub(lambda m: m[0] if m[0][0] == '"' else " ", text))
+            self.codecache[path] = cached
+        return cached[1]
 
-    def put(self, path, text):
+    def _build_index(self):
+        self.index, self.indexed = {}, set()
+        for p in (*move_files(), *source_files(), *config_files()):
+            if p in self.indexed:
+                continue
+            self.indexed.add(p)
+            for run in set(RUN.findall(self.text(p))):
+                self.index.setdefault(run, set()).add(p)
+
+    def holding(self, run):
+        """Files of the index whose text may hold the identifier run `run`."""
+        if self.index is None:
+            self._build_index()
+        return self.index.get(run, set())
+
+    def candidates(self, files, run):
+        """`files` (in their order) that can match a pattern bounded by `run`. Files the
+        index does not cover are always kept, so this only ever drops certain misses."""
+        if self.index is None:
+            self._build_index()
+        hold = self.index.get(run, set())
+        return [p for p in files if p in hold or p not in self.indexed]
+
+    def put(self, path, text, added=None):
+        """`added`: the replacement strings this edit introduced (their runs are the only
+        new runs the text can have); None re-reads every run of the new text."""
         if text != self.text(path):
             self.edits[path] = text
+            if self.index is not None and path in self.indexed:
+                runs = (set(RUN.findall(text)) if added is None
+                        else {r for a in added for r in RUN.findall(a)})
+                for run in runs:
+                    self.index.setdefault(run, set()).add(path)
 
     def apply(self):
         for path, text in self.edits.items():
@@ -229,7 +335,9 @@ class Plan:
         return len(self.edits), len(self.moves)
 
 
-def rtti_components(symbols):
+def rtti_components(symbols, plan=None):
+    if plan is not None:     # same set, from the per-file census
+        return set().union(*(sf.rtti for sf in symbol_files(plan)))
     out = set()
     for _f, _i, name, _a in symbols:
         if name.startswith(("_ZTS", "_ZTI")):
@@ -240,14 +348,16 @@ def rtti_components(symbols):
 def check_new(new, symbols, plan, allow_word=False):
     if not IDENT.match(new):
         raise RenameError(f"{new!r} is not a C identifier")
-    for _f, _i, name, _a in symbols:
-        if name.split("$", 1)[0] == new or any(c[2] == new for c in components(name)):
-            raise RenameError(f"{new!r} already names a symbol ({name})")
+    # `symbols` is load_symbols(plan) taken before this row edited anything, so the
+    # plan's per-file census answers the same scan: the first row, in order, using it.
+    first = symbols_using(plan, new)
+    if first:
+        raise RenameError(f"{new!r} already names a symbol ({first[0][2]})")
     if not allow_word:
         # In code, not in comments: the evidence comment next to a placeholder often
         # spells the very name it should get (`data_ov002_0211013c /* St_Walk */`).
         rx = word_re(new)
-        for p in source_files():
+        for p in plan.candidates(source_files(), new):
             if rx.search(plan.text(p)) and rx.search(plan.code(p)):
                 raise RenameError(f"{new!r} already appears in {p.relative_to(REPO)}")
 
@@ -255,12 +365,12 @@ def check_new(new, symbols, plan, allow_word=False):
 def rewrite_sources(plan, old, new, files):
     rx = word_re(old)
     n = 0
-    targets = files if files is not None else list(source_files())
+    targets = files if files is not None else plan.candidates(source_files(), old)
     for p in targets:
         t = plan.text(p)
         t2, k = rx.subn(new, t)
         if k:
-            plan.put(p, t2)
+            plan.put(p, t2, (new,))
             n += k
     return n
 
@@ -272,11 +382,21 @@ def rewrite_config(plan, renames):
     rx = re.compile(r"(?<![A-Za-z0-9_$/])(" + "|".join(re.escape(k) for k in sorted(renames, key=len, reverse=True))
                     + r")(?![A-Za-z0-9_]|\.(?:c|cpp|h|o)\b)")
     n = 0
-    for p in config_files():
+    files = config_files()
+    for key in renames:
+        lead = RUN.match(key)
+        if lead is None:
+            break
+    else:
+        if plan.index is None:
+            plan._build_index()
+        hold = set().union(*(plan.holding(RUN.match(k)[0]) for k in renames))
+        files = [p for p in files if p in hold or p not in plan.indexed]
+    for p in files:
         t = plan.text(p)
         t2, k = rx.subn(lambda m: renames[m[1]], t)
         if k:
-            plan.put(p, t2)
+            plan.put(p, t2, tuple(renames.values()))
             n += k
     return n
 
@@ -307,7 +427,9 @@ def resolve_files(files):
 def rename_symbol(plan, module, addr, new, old_name=None, files=None, why=""):
     mdir = module_dir(module)
     symbols = load_symbols(plan)
-    here = [r for r in symbols if r[0] == mdir / "symbols.txt" and r[3] == addr]
+    target = mdir / "symbols.txt"
+    here = [r for sf, f in zip(symbol_files(plan), all_symbol_files()) if f == target
+            for r in sf.by_addr.get(addr, ())]
     if old_name:
         here = [r for r in here if r[2] == old_name]
     if not here:
@@ -317,7 +439,7 @@ def rename_symbol(plan, module, addr, new, old_name=None, files=None, why=""):
                           f"({', '.join(r[2] for r in here)}): pass --old")
     sym_file, lineno, old_sym, _ = here[0]
     src = OWN.source_at(module.lower().replace("arm9", "main"), addr)
-    cart = (REPO / "tools" / "cartridge_resources.py").read_text(encoding="utf-8")
+    cart = cartridge_text()
     if re.search(r'\("' + re.escape(old_sym) + r'", 0x', cart):
         src = "src/data (tools/cartridge_resources.py)"
     if src and src.startswith("src/data"):
@@ -327,12 +449,11 @@ def rename_symbol(plan, module, addr, new, old_name=None, files=None, why=""):
     if old_sym.startswith(("_ZTV", "_ZTS", "_ZTI", "_ZThn", "_ZTv")):
         raise RenameError(f"{old_sym} is a vtable/RTTI record: rename its class (--ident)")
     old = leaf_identifier(old_sym)
-    if old in rtti_components(symbols):
+    if old in rtti_components(symbols, plan):
         raise RenameError(f"{old!r} is part of an RTTI name (stored in the ROM): not renamable")
     if old == new:
         raise RenameError("same name")
-    users = [r for r in symbols if r[2] != old_sym and
-             (r[2].split("$", 1)[0] == old or any(c[2] == old for c in components(r[2])))]
+    users = [r for r in symbols_using(plan, old) if r[2] != old_sym]
     unique = not users
     if not unique and files is None:
         raise RenameError(f"{old!r} is also used by {len(users)} other symbol(s) "
@@ -342,7 +463,7 @@ def rename_symbol(plan, module, addr, new, old_name=None, files=None, why=""):
     lines = plan.text(sym_file).splitlines(keepends=True)
     m = SYMLINE.match(lines[lineno].rstrip("\n"))
     lines[lineno] = new_sym + lines[lineno][len(m[1]):]
-    plan.put(sym_file, "".join(lines))
+    plan.put(sym_file, "".join(lines), (new_sym,))
     ncfg = rewrite_config(plan, {old_sym: new_sym} if old_sym != old else {old: new})
     nsrc = rewrite_sources(plan, old, new, None if unique else resolve_files(files))
     ledger(plan, [module, f"0x{addr:08x}", old_sym, new_sym, why])
@@ -353,11 +474,13 @@ def rename_ident(plan, old, new, files=None, why=""):
     symbols = load_symbols(plan)
     if not IDENT.match(old):
         raise RenameError(f"{old!r} is not an identifier")
-    if old in rtti_components(symbols):
+    if old in rtti_components(symbols, plan):
         raise RenameError(f"{old!r} is part of an RTTI name (stored in the ROM): not renamable")
     check_new(new, symbols, plan, allow_word=False)
     rx = word_re(old)
-    headers = [p for p in (REPO / "include").rglob("*") if p.is_file() and rx.search(plan.text(p))]
+    headers = [p for p in plan.candidates([p for p in (REPO / "include").rglob("*")
+                                           if p.is_file()], old)
+               if rx.search(plan.text(p))]
     if files is None and len(headers) > 1:
         raise RenameError(f"{old!r} is spelled in {len(headers)} headers "
                           f"({', '.join(p.name for p in headers[:5])}...): pass --files")
@@ -380,7 +503,7 @@ def rename_ident(plan, old, new, files=None, why=""):
         lines = plan.text(f).splitlines(keepends=True)
         for i, name, new_name in rows:
             lines[i] = new_name + lines[i][len(name):]
-        plan.put(f, "".join(lines))
+        plan.put(f, "".join(lines), tuple(new_name for _i, _n, new_name in rows))
     ncfg = rewrite_config(plan, renames)
     nsrc = rewrite_sources(plan, old, new, resolve_files(files))
     ledger(plan, ["type", "-", old, new, why])
@@ -408,15 +531,13 @@ def move_file(plan, src, dst):
         raise RenameError("keep the extension (.c is C, .cpp is C++)")
     rx = re.compile(r"(?<![A-Za-z0-9_./])" + re.escape(rs) + r"(?![A-Za-z0-9_])")
     n = 0
-    roots = [REPO / "config", REPO / "src", REPO / "include", REPO / "notes"]
-    for root in roots:
-        for p in root.rglob("*"):
-            if p.is_file() and p.suffix in TEXT_SUFFIXES:
-                t = plan.text(p)
-                t2, k = rx.subn(rd, t)
-                if k:
-                    plan.put(p, t2)
-                    n += k
+    lead = max(RUN.findall(rs), key=len)   # every run of the path is a whole run in text
+    for p in plan.candidates(move_files(), lead):
+        t = plan.text(p)
+        t2, k = rx.subn(rd, t)
+        if k:
+            plan.put(p, t2, (rd,))
+            n += k
     plan.moves.append((s, d))
     ledger(plan, ["move", "-", rs, rd, ""])
     return f"move {rs} -> {rd}  ({n} path reference(s))"
