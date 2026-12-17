@@ -26,6 +26,7 @@
 #include "nitro/os/interrupt.h"
 #include "nitro/os/thread.h" /* OSi_ThreadInfo, the thread scheduler head */
 #include "nitro/hw/armArch.h"
+#include "nitro/hw/mmap_global.h"
 
 extern "C" {
 extern OSThreadQueue OSi_IrqThreadQueue; /* in DTCM: threads waiting on an interrupt */
@@ -36,7 +37,7 @@ void OS_IrqHandler_ThreadSwitch(void);
 asm void OS_IrqHandler(void)
 {
     stmdb sp!, {lr}
-    mov ip, #0x04000000
+    mov ip, #HW_REG_BASE
     add ip, ip, #0x210
     ldr r1, [ip, #-8]
     cmp r1, #0

@@ -15,6 +15,7 @@
  * The three asm functions read their frame through ip and switch processor
  * modes; the SDK writes them as asm, and they stay asm here.
  */
+#include "nitro/hw/mmap_shared.h"
 #include "types.h"
 #include "nitro/hw/mmap_tcm.h"
 #include "nitro/os/protectionUnit.h"
@@ -62,9 +63,10 @@ typedef struct OSiExContext {
 
 typedef char OSiExContext_size_must_be_0x80[sizeof(OSiExContext) == 0x80 ? 1 : -1];
 
-/* The debugger's exception vector slot in the shared work area. A debugger
- * that owns exceptions leaves a main-RAM handler address there. */
-#define HW_EXCP_VECTOR_BUF_FOR_DEBUGGER 0x027ffd9c
+/* The debugger's exception vector slot in the shared work area
+ * (HW_EXCP_VECTOR_MAIN). A debugger that owns exceptions leaves a main-RAM
+ * handler address there. */
+#define HW_EXCP_VECTOR_BUF_FOR_DEBUGGER HW_EXCP_VECTOR_MAIN
 
 extern "C" {
 

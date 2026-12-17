@@ -11964,8 +11964,6 @@ from:0x02075710 kind:load to:0x0210e3a0 module:overlay(2)
 from:0x02075714 kind:load to:0x0211094c module:overlay(2)
 from:0x02075718 kind:load to:0x0211095c module:overlay(2)
 from:0x0207571c kind:load to:0x0210d9a8 module:overlay(2)
-from:0x0207c834 kind:load to:0x02083620 module:main
-from:0x0207c888 kind:load to:0x02083620 module:main
 from:0x02082178 kind:load to:0x02099f30 module:main
 from:0x0208217c kind:load to:0x02099f78 module:main
 from:0x02082180 kind:load to:0x02099f40 module:main
