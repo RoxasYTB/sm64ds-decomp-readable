@@ -652,7 +652,7 @@ from:0x02115a5c kind:load to:0x02011214 module:main
 from:0x02115a60 kind:load to:0x02111624 module:overlay(30)
 from:0x02115a64 kind:load to:0x02010fd4 module:main
 from:0x02115a68 kind:load to:0x02010fc8 module:main
-from:0x02115a6c kind:load to:0x02127124 module:overlays(78,80)
+from:0x02115a6c kind:load to:0x02127124 module:overlay(80)
 from:0x02115a70 kind:load to:0x02010f78 module:main
 from:0x02115a74 kind:load to:0x02010f6c module:main
 from:0x02115a78 kind:load to:0x02043ac0 module:main
@@ -670,7 +670,7 @@ from:0x02115aa4 kind:load to:0x02010140 module:main
 from:0x02115aa8 kind:load to:0x0201013c module:main
 from:0x02115aac kind:load to:0x02010138 module:main
 from:0x02115ab0 kind:load to:0x02010134 module:main
-from:0x02115ab4 kind:load to:0x02127058 module:overlays(78,80)
+from:0x02115ab4 kind:load to:0x02127058 module:overlay(80)
 from:0x02115ab8 kind:load to:0x0201012c module:main
 from:0x02115abc kind:load to:0x02010124 module:main
 from:0x02115ac0 kind:load to:0x020100dc module:main

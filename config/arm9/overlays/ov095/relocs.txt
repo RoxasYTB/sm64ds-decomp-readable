@@ -304,7 +304,7 @@ from:0x021374e0 kind:load to:0x021377a8 module:overlay(95)
 from:0x021374e4 kind:load to:0x02111b14 module:overlays(8,13,17,23,24,33,41,43,45,47,52,53,54,55,56)
 from:0x021374e8 kind:load to:0x021377b8 module:overlay(95)
 from:0x021374ec kind:load to:0x021377c0 module:overlay(95)
-from:0x021374f0 kind:load to:0x02112ba8 module:overlay(35)
+from:0x021374f0 kind:load to:0x02112ba8 module:overlays(9,10,18,19,22,24,25,27,32,35,36,45,60)
 from:0x021374f8 kind:load to:0x021373c0 module:overlay(95)
 from:0x021374fc kind:load to:0x02135b74 module:overlay(95)
 from:0x02137500 kind:load to:0x02011268 module:main

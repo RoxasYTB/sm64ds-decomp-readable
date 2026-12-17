@@ -1105,7 +1105,7 @@ from:0x0211eafc kind:load to:0x02010124 module:main
 from:0x0211eb00 kind:load to:0x020100dc module:main
 from:0x0211eb04 kind:load to:0x0209a764 module:main
 from:0x0211eb08 kind:load to:0x0211eb1c module:overlay(63)
-from:0x0211eb0c kind:load to:0x02114874 module:overlays(14,15,16,20,21,34)
+from:0x0211eb0c kind:load to:0x02114874 module:overlay(20)
 from:0x0211eb10 kind:load to:0x0211ef60 module:overlay(63)
 from:0x0211eb14 kind:load to:0x0211ef58 module:overlay(63)
 from:0x0211eb18 kind:load to:0x0211ec98 module:overlay(63)
