@@ -4,8 +4,8 @@
 extern void Tween_Reset(void *p);
 /* Allocates a vector tween bound to out, as Tween_Create does a scalar one. */
 Ov007VecTween *VecTween_Create(VecFx32 *out) {
-    Ov007VecTween *o = MenuMem_AllocClear(0, sizeof(Ov007VecTween));
-    o->out = out;
-    Tween_Reset(o);
-    return o;
+    Ov007VecTween *vecTween = MenuMem_AllocClear(0, sizeof(Ov007VecTween));
+    vecTween->out = out;
+    Tween_Reset(vecTween);
+    return vecTween;
 }

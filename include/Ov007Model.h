@@ -48,21 +48,21 @@ typedef struct Ov007AnimPlayer {
 typedef struct Ov007Model {
     struct ModelComponents *model; /* 0x00: Model_Create builds it from the BMD file */
     /* 0x04: the pose model->transforms points at (one matrix per bone);
-     * func_02046564-sized, as dExtSimpleModel_c's transformsBuf */
+     * sized like dExtSimpleModel_c's transformsBuf */
     union Matrix4x3 *transforms;
     /* 0x08: flags & 2 only: the next frame's pose; on in-between frames
      * Model_Update averages it into transforms */
     union Matrix4x3 *nextTransforms;
-    /* 0x0c: flags & 4 only; func_020462bc-sized, as dExtBlendAnmModel_c's */
+    /* 0x0c: flags & 4 only; sized like dExtBlendAnmModel_c's */
     void *blendBuffer;
     s32 numBoneAnims;              /* 0x10 */
     struct BCA_File **boneAnims;   /* 0x14: boneAnim->anim indexes it (UpdateBones) */
     Ov007AnimPlayer *boneAnim;     /* 0x18 */
     s32 numTexSrtAnims;            /* 0x1c */
-    struct BTA_File **texSrtAnims; /* 0x20: func_020469e8, dExtAnmTexSRT_c */
+    struct BTA_File **texSrtAnims; /* 0x20: bound as dExtAnmTexSRT_c binds them */
     Ov007AnimPlayer *texSrtAnim;   /* 0x24 */
     s32 numTexSeqAnims;            /* 0x28 */
-    struct BTP_File **texSeqAnims; /* 0x2c: func_02046bbc, dExtAnmTexPat_c */
+    struct BTP_File **texSeqAnims; /* 0x2c: bound as dExtAnmTexPat_c binds them */
     Ov007AnimPlayer *texSeqAnim;   /* 0x30 */
     Vector3 pos;   /* 0x34: Model_BuildMatrix copies it into the matrix translation */
     Vector3 scale; /* 0x40: ModelComponents::Render's scale (Model_Render) */
@@ -75,8 +75,8 @@ typedef struct Ov007Model {
     union Matrix4x3 matrix;
     /* 0x84, medium confidence: one word per BMD material, allocated by
      * Model_Create; Model_Init copies each material's +0x1c
-     * into it, the word func_02044b30 writes to REG_TEXIMAGE_PARAM
-     * (0x040004a8). Nothing in ov007 reads it back; Model_Destroy
+     * into it, the word ModelComponents writes to REG_TEXIMAGE_PARAM when it
+     * binds the material. Nothing in ov007 reads it back; Model_Destroy
      * frees it. */
     s32 *materialTexParams;
     /* 0x88: flags & 4 only; Model_BlendPose's cross-fade source pose */

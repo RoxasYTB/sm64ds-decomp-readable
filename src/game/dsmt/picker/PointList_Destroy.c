@@ -8,22 +8,22 @@ extern void Link_Free(void *p);
 
 /* Frees a point list: its own followers (flags bit 0) and the items array,
  * then its links and the links array, then the list itself. */
-void PointList_Destroy(Ov007PointList *c) {
+void PointList_Destroy(Ov007PointList *pointList) {
     int i;
-    if (c->flags & 1) {
-        for (i = 0; i < c->count; i++)
-            Follower_Free(c->items[i]);
+    if (pointList->flags & 1) {
+        for (i = 0; i < pointList->count; i++)
+            Follower_Free(pointList->items[i]);
     }
-    MenuMem_Free(c->items);
-    if (c->count > 1) {
+    MenuMem_Free(pointList->items);
+    if (pointList->count > 1) {
         int m;
-        if (c->count <= 1)
+        if (pointList->count <= 1)
             m = 0;
         else
-            m = c->count - ((c->flags & 2) ? 0 : 1);
+            m = pointList->count - ((pointList->flags & 2) ? 0 : 1);
         for (i = 0; i < m; i++)
-            Link_Free(c->links[i]);
-        MenuMem_Free(c->links);
+            Link_Free(pointList->links[i]);
+        MenuMem_Free(pointList->links);
     }
-    MenuMem_Free(c);
+    MenuMem_Free(pointList);
 }

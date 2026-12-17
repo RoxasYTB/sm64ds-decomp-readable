@@ -20,9 +20,9 @@ void PointList_RemeasureLinks(Ov007PointList *list) {
     case 2:
     case 3:
         for (i = 0; i < cnt; i++) {
-            Ov007Link *e = list->links[i];
-            VEC_Subtract(e->from->target, e->to->target, &e->dir);
-            e->length = VEC_Mag(&e->dir);
+            Ov007Link *link = list->links[i];
+            VEC_Subtract(link->from->target, link->to->target, &link->dir);
+            link->length = VEC_Mag(&link->dir);
         }
         break;
     }

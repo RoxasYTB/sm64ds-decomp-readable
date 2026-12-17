@@ -9,7 +9,7 @@ void Picker_ScaleLinkDirs(struct Ov007Picker *self, int m1, int m2) {
     int restX, restY;
     int x, y;
     int dx, dy;
-    struct Ov007Link *p;
+    struct Ov007Link *link;
     int *q;
     long long M1, M2;
 
@@ -24,8 +24,8 @@ void Picker_ScaleLinkDirs(struct Ov007Picker *self, int m1, int m2) {
         j = 0;
         if (self->pointLists[i]->count > 0) {
             do {
-                p = self->groupLinks[i][j];
-                q = &p->dir.x;
+                link = self->groupLinks[i][j];
+                q = &link->dir.x;
                 restX = self->restPos.x;
                 restY = self->restPos.y;
                 x = self->groupPointCopies[i][j].x;

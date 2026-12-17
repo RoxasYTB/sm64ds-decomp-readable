@@ -26,9 +26,9 @@ void PointList_SetRestFromPoints(Ov007PointList *list, VecFx32 *rest) {
             return;
         do {
             int j = (i < list->count - 1) ? i + 1 : 0;
-            Ov007Link *e = list->links[i];
-            VEC_Subtract(&rest[i], &rest[j], &e->dir);
-            e->length = VEC_Mag(&e->dir);
+            Ov007Link *link = list->links[i];
+            VEC_Subtract(&rest[i], &rest[j], &link->dir);
+            link->length = VEC_Mag(&link->dir);
             i++;
         } while (i < cnt);
         break;

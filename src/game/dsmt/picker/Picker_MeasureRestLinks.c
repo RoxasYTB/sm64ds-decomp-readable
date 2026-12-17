@@ -6,28 +6,28 @@
  * (flag 2). */
 void Picker_MeasureRestLinks(Ov007Picker *self, int idx, int flag) {
     int i;
-    Ov007Link *e;
+    Ov007Link *link;
 
     switch (flag) {
     case 0:
         for (i = 0; i < self->groups[idx]->pointCount; i++) {
-            e = self->groupLinks[idx][i];
-            VEC_Subtract(&self->restPos, &self->groupPointCopies[idx][i], &e->dir);
-            e->length = VEC_Mag(&e->dir);
+            link = self->groupLinks[idx][i];
+            VEC_Subtract(&self->restPos, &self->groupPointCopies[idx][i], &link->dir);
+            link->length = VEC_Mag(&link->dir);
         }
         break;
     case 1:
         for (i = 0; i < self->groups[idx]->pointCount; i++) {
-            e = self->groupLinks[idx][i];
-            VEC_Subtract(e->from->target, e->to->target, &e->dir);
-            e->length = VEC_Mag(&e->dir);
+            link = self->groupLinks[idx][i];
+            VEC_Subtract(link->from->target, link->to->target, &link->dir);
+            link->length = VEC_Mag(&link->dir);
         }
         break;
     case 2:
         for (i = 0; i < self->groups[idx]->pointCount; i++) {
-            e = self->groupLinks[idx][i];
-            VEC_Subtract(&self->restPos, &self->groupPoints[idx][i], &e->dir);
-            e->length = VEC_Mag(&e->dir);
+            link = self->groupLinks[idx][i];
+            VEC_Subtract(&self->restPos, &self->groupPoints[idx][i], &link->dir);
+            link->length = VEC_Mag(&link->dir);
         }
         break;
     }

@@ -79,10 +79,10 @@ void Picker_BuildGroup(Ov007Picker *self, int idx) {
                 sb->items[i]->target = (VecFx32 *)(base + flag);
             }
             {
-                Ov007Camera *a8 = self->camera;
+                Ov007Camera *camera = self->camera;
                 int base = (int)self->groupPoints[idx];
                 VecFx32 *out = (VecFx32 *)(base + flag);
-                Camera_Unproject(a8, grp->xCoords[i], grp->yCoords[i], -a8->distance, out);
+                Camera_Unproject(camera, grp->xCoords[i], grp->yCoords[i], -camera->distance, out);
             }
             {
                 int base_d = (int)self->groupPointCopies[idx];

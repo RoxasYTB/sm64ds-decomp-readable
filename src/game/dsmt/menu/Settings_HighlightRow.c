@@ -13,45 +13,45 @@ extern void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
  * no item) on layer slot 1 and moves the cursor item node 7 beside it, or
  * (mode 3) beside item view 8. */
 void Settings_HighlightRow(int mode) {
-    Ov007Work *g = gMenuWork;
-    Ov007BgLayer *p6 = g->layerSlots[1]->layer;
-    Ov007Item *p5 = g->itemNodes[7]->item;
+    Ov007Work *work = gMenuWork;
+    Ov007BgLayer *bgLayer = work->layerSlots[1]->layer;
+    Ov007Item *item = work->itemNodes[7]->item;
     int v;
     /* Recolours rows 4-5, 10-11 and 14-15 of the 32-tile-wide source map from
-     * column 3: the selected mode's rows get palette data_ov007_020ccc44[1], the
-     * others data_ov007_020ccc44[0]. */
+     * column 3: the selected option's rows get the highlight palette, the
+     * others the plain one. */
     v = data_ov007_020ccc44[mode == 0];
-    BgScreen_SetPalette((u16 *)p6->source + 4 * 32 + 3, 32, v);
-    BgScreen_SetPalette((u16 *)p6->source + 5 * 32 + 3, 32, v);
+    BgScreen_SetPalette((u16 *)bgLayer->source + 4 * 32 + 3, 32, v);
+    BgScreen_SetPalette((u16 *)bgLayer->source + 5 * 32 + 3, 32, v);
     v = data_ov007_020ccc44[mode == 1];
-    BgScreen_SetPalette((u16 *)p6->source + 10 * 32 + 3, 32, v);
-    BgScreen_SetPalette((u16 *)p6->source + 11 * 32 + 3, 32, v);
+    BgScreen_SetPalette((u16 *)bgLayer->source + 10 * 32 + 3, 32, v);
+    BgScreen_SetPalette((u16 *)bgLayer->source + 11 * 32 + 3, 32, v);
     v = data_ov007_020ccc44[mode == 2];
-    BgScreen_SetPalette((u16 *)p6->source + 14 * 32 + 3, 32, v);
-    BgScreen_SetPalette((u16 *)p6->source + 15 * 32 + 3, 32, v);
-    BgLayer_Scroll(p6, 0, 0, 0);
+    BgScreen_SetPalette((u16 *)bgLayer->source + 14 * 32 + 3, 32, v);
+    BgScreen_SetPalette((u16 *)bgLayer->source + 15 * 32 + 3, 32, v);
+    BgLayer_Scroll(bgLayer, 0, 0, 0);
     switch (mode) {
     case 0: {
-        Ov007ItemLayout *q = p5->layout;
-        p5->posX = q->homeX << 12;
-        p5->posY = 0x28000;
+        Ov007ItemLayout *itemLayout = item->layout;
+        item->posX = itemLayout->homeX << 12;
+        item->posY = 0x28000;
         break;
     }
 
     case 1: {
-        Ov007ItemLayout *q = p5->layout;
-        p5->posX = q->homeX << 12;
-        p5->posY = 0x58000;
+        Ov007ItemLayout *itemLayout = item->layout;
+        item->posX = itemLayout->homeX << 12;
+        item->posY = 0x58000;
         break;
     }
 
     case 3: {
-        Ov007ItemView *r2 = gMenuWork->itemViews[8];
-        unsigned int o = r2->sprite->width;
+        Ov007ItemView *itemView = gMenuWork->itemViews[8];
+        unsigned int o = itemView->sprite->width;
         o = o >> 1;
         o = o + 12;
-        p5->posX = r2->item->posX - (o << 12);
-        p5->posY = 0xa2000;
+        item->posX = itemView->item->posX - (o << 12);
+        item->posY = 0xa2000;
         break;
     }
     }

@@ -4,15 +4,15 @@
 
 /* One damped Euler step on the z axis, the z-only form of
  * Follower_IntegrateXYZ: a is the damping factor, s the step shift. */
-void Follower_IntegrateZ(Ov007Follower *f, int a, int s) {
-    if (!(f->flags & 1)) {
-        if (f->invMass == 0x1000) {
-            f->velocity.z += (f->force.z - FX_MUL(a, f->velocity.z)) >> s;
+void Follower_IntegrateZ(Ov007Follower *follower, int a, int s) {
+    if (!(follower->flags & 1)) {
+        if (follower->invMass == 0x1000) {
+            follower->velocity.z += (follower->force.z - FX_MUL(a, follower->velocity.z)) >> s;
         } else {
-            f->force.z -= FX_MUL(a, f->velocity.z);
-            f->velocity.z += FX_MUL(f->force.z, (f->invMass >> s));
+            follower->force.z -= FX_MUL(a, follower->velocity.z);
+            follower->velocity.z += FX_MUL(follower->force.z, (follower->invMass >> s));
         }
-        f->target->z += f->velocity.z >> s;
+        follower->target->z += follower->velocity.z >> s;
     }
-    f->force.z = 0;
+    follower->force.z = 0;
 }

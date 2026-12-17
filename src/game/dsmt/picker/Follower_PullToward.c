@@ -6,24 +6,24 @@
 /* Pulls follower f toward target. Within snapRadius it snaps onto target,
  * its velocity and force cleared (returns 2). Within reach, a force of
  * strength pull along the offset is added (returns 1). Otherwise returns 0. */
-int Follower_PullToward(Ov007Follower *f, VecFx32 *target, int pull, int reach, int snapRadius) {
+int Follower_PullToward(Ov007Follower *follower, VecFx32 *target, int pull, int reach, int snapRadius) {
     int dx, dy, sum, spd, ratio;
     s64 sdx, sdy;
 
-    dx = target->x - f->target->x;
-    dy = target->y - f->target->y;
+    dx = target->x - follower->target->x;
+    dy = target->y - follower->target->y;
     sum = FX_MUL(dx, dx) + FX_MUL(dy, dy);
     sdx = dx;
     sdy = dy;
 
     if (sum <= FX_MUL(snapRadius, snapRadius)) {
-        f->force.z = 0;
-        f->force.y = f->force.z;
-        f->force.x = f->force.y;
-        f->velocity.z = f->force.x;
-        f->velocity.y = f->velocity.z;
-        f->velocity.x = f->velocity.y;
-        *f->target = *target;
+        follower->force.z = 0;
+        follower->force.y = follower->force.z;
+        follower->force.x = follower->force.y;
+        follower->velocity.z = follower->force.x;
+        follower->velocity.y = follower->velocity.z;
+        follower->velocity.x = follower->velocity.y;
+        *follower->target = *target;
         return 2;
     }
 
@@ -31,8 +31,8 @@ int Follower_PullToward(Ov007Follower *f, VecFx32 *target, int pull, int reach, 
         spd = FX_Sqrt(sum);
         ratio = FX_Div(pull, spd);
 
-        f->force.x += FX_MUL(ratio, sdx);
-        f->force.y += FX_MUL(ratio, sdy);
+        follower->force.x += FX_MUL(ratio, sdx);
+        follower->force.y += FX_MUL(ratio, sdy);
         return 1;
     }
     return 0;

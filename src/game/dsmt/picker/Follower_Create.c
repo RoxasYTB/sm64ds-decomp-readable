@@ -8,12 +8,12 @@ extern void Follower_Clear(void *o);
  * invMass is its fixed-point reciprocal (FX_Inv), 0x1000 directly
  * for q = 1.0. */
 Ov007Follower *Follower_Create(VecFx32 *p, int q) {
-    Ov007Follower *f = MenuMem_Alloc(0, sizeof(Ov007Follower));
-    Follower_Clear(f);
-    f->target = p;
+    Ov007Follower *follower = MenuMem_Alloc(0, sizeof(Ov007Follower));
+    Follower_Clear(follower);
+    follower->target = p;
     if (q == 0x1000)
-        f->invMass = 0x1000;
+        follower->invMass = 0x1000;
     else
-        f->invMass = FX_Inv(q);
-    return f;
+        follower->invMass = FX_Inv(q);
+    return follower;
 }

@@ -12,7 +12,7 @@ extern void StrokePath_UpdateExtrema(Ov007StrokePath *path);
  * (Picker_BuildGroup). */
 void Picker_CommitStrokeAt(Ov007Picker *self, int idx) {
     Ov007StrokePath *src;
-    Ov007StrokePath *d;
+    Ov007StrokePath *strokePath;
     int check;
 
     Picker_FreeGroup(self, idx);
@@ -20,12 +20,12 @@ void Picker_CommitStrokeAt(Ov007Picker *self, int idx) {
     src = self->path;
     self->groups[idx] = StrokePath_CopyRange(src, 0, src->pointCount - 1);
 
-    d = self->groups[idx];
+    strokePath = self->groups[idx];
     check = self->params->mergeAngle;
     if (check >= 0) {
-        StrokePath_Straighten(d, check);
-        StrokePath_UpdateSegments(d);
-        StrokePath_UpdateExtrema(d);
+        StrokePath_Straighten(strokePath, check);
+        StrokePath_UpdateSegments(strokePath);
+        StrokePath_UpdateExtrema(strokePath);
     }
 
     Picker_BuildGroup(self, idx);

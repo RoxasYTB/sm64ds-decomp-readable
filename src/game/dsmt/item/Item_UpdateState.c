@@ -27,22 +27,22 @@ extern void Item_ResetPosition(Ov007Item *item);
 extern void Item_SetSlidePosition(Ov007Item *item, int t);
 
 void Item_UpdateState(Ov007Item *item) {
-    Ov007MenuState *s = item->state;
+    Ov007MenuState *menuState = item->state;
     int state;
     int ticks;
     int st;
     int flag;
 
-    state = s->currentState;
-    if ((state == 0 && s->requestedState == 3) || (state == 1 && s->requestedState == 4)) {
-        s->requestedState = -1;
-    } else if (state == 1 && s->requestedState == 7) {
-        s->requestedState = 3;
+    state = menuState->currentState;
+    if ((state == 0 && menuState->requestedState == 3) || (state == 1 && menuState->requestedState == 4)) {
+        menuState->requestedState = -1;
+    } else if (state == 1 && menuState->requestedState == 7) {
+        menuState->requestedState = 3;
     }
 
-    MenuState_Update(s);
-    ticks = s->stateTicks;
-    st = s->currentState;
+    MenuState_Update(menuState);
+    ticks = menuState->stateTicks;
+    st = menuState->currentState;
     if (ticks == 0)
         item->wiggleTimer = 0;
 

@@ -6,64 +6,64 @@
  * null) and the defaults: unit scale, white, opaque, polygon id 0x23, shadow
  * pass id 0x24 at 25 less alpha. */
 Ov007Sprite *Sprite_Create(int count) {
-    Ov007Sprite *p = MenuMem_Alloc(0, 0x88);
+    Ov007Sprite *sprite = MenuMem_Alloc(0, 0x88);
     int i;
 
-    p->frame = 0;
-    p->frameCount = count;
-    p->frames = MenuMem_Alloc(0, count << 2);
+    sprite->frame = 0;
+    sprite->frameCount = count;
+    sprite->frames = MenuMem_Alloc(0, count << 2);
     for (i = 0; i < count; i++) {
-        p->frames[i] = 0;
+        sprite->frames[i] = 0;
     }
 
-    p->drawFlags = 0;
-    p->repeatV = 1;
-    p->repeatU = p->repeatV;
-    p->screenY = 0;
-    p->screenX = p->screenY;
-    p->height = 0;
-    p->width = p->height;
+    sprite->drawFlags = 0;
+    sprite->repeatV = 1;
+    sprite->repeatU = sprite->repeatV;
+    sprite->screenY = 0;
+    sprite->screenX = sprite->screenY;
+    sprite->height = 0;
+    sprite->width = sprite->height;
 
     {
         VecFx32 z3 = {0, 0, 0};
-        p->pos = z3;
+        sprite->pos = z3;
 
-        p->worldHeight = 0;
-        p->worldWidth = p->worldHeight;
-        p->scaleY = 0x1000;
-        p->scaleX = p->scaleY;
-        p->rotZ = 0;
-        p->rotY = p->rotZ;
-        p->rotX = p->rotY;
+        sprite->worldHeight = 0;
+        sprite->worldWidth = sprite->worldHeight;
+        sprite->scaleY = 0x1000;
+        sprite->scaleX = sprite->scaleY;
+        sprite->rotZ = 0;
+        sprite->rotY = sprite->rotZ;
+        sprite->rotX = sprite->rotY;
 
         {
             VecFx32 z3b = {0, 0, 0};
-            p->posOffset = z3b;
+            sprite->posOffset = z3b;
         }
     }
 
-    p->cornerColors[3] = 0x7fff;
-    p->cornerColors[2] = p->cornerColors[3];
-    p->cornerColors[1] = p->cornerColors[2];
-    p->cornerColors[0] = p->cornerColors[1];
-    p->color = 0x7fff;
-    p->polygonId = 0x23;
-    p->alpha = 0x1f000;
-    p->texRepeat = 3;
-    p->texFlip = 0;
-    p->texColor0 = 0;
-    p->texT = 0;
-    p->texS = p->texT;
-    p->polygonAttr = 0;
-    p->shadowScaleY = 0x1000;
-    p->shadowScaleX = p->shadowScaleY;
-    p->shadowAlphaDrop = 25;
-    p->shadowPolygonId = 0x24;
+    sprite->cornerColors[3] = 0x7fff;
+    sprite->cornerColors[2] = sprite->cornerColors[3];
+    sprite->cornerColors[1] = sprite->cornerColors[2];
+    sprite->cornerColors[0] = sprite->cornerColors[1];
+    sprite->color = 0x7fff;
+    sprite->polygonId = 0x23;
+    sprite->alpha = 0x1f000;
+    sprite->texRepeat = 3;
+    sprite->texFlip = 0;
+    sprite->texColor0 = 0;
+    sprite->texT = 0;
+    sprite->texS = sprite->texT;
+    sprite->polygonAttr = 0;
+    sprite->shadowScaleY = 0x1000;
+    sprite->shadowScaleX = sprite->shadowScaleY;
+    sprite->shadowAlphaDrop = 25;
+    sprite->shadowPolygonId = 0x24;
 
     {
         VecFx16 zero = {0, 0, 0};
-        p->shadowOffset = zero;
+        sprite->shadowOffset = zero;
     }
-    p->tilemap = 0;
-    return p;
+    sprite->tilemap = 0;
+    return sprite;
 }

@@ -51,8 +51,8 @@ void Picker_Simulate(char *sb, int shift) {
             fp = start_fp;
             if (self->groupCount > 0) {
                 do {
-                    Ov007PointList *r5 = self->pointLists[fp];
-                    PointList_StepSprings(r5, self->springConstants[0], self->springConstants[1]);
+                    Ov007PointList *pointList = self->pointLists[fp];
+                    PointList_StepSprings(pointList, self->springConstants[0], self->springConstants[1]);
                     if (fp >= 1) {
                         Link_SpringXY(self->headLinks[fp], self->springConstants[4],
                                             self->springConstants[5]);
@@ -60,9 +60,9 @@ void Picker_Simulate(char *sb, int shift) {
                                             self->springConstants[5]);
                     }
                     r8 = start_r8;
-                    if (r5->count > 0) {
+                    if (pointList->count > 0) {
                         do {
-                            Ov007Follower *node = r5->items[r8];
+                            Ov007Follower *node = pointList->items[r8];
                             Link_SpringXY(self->groupLinks[fp][r8], self->springConstants[2],
                                                 self->springConstants[3]);
                             Follower_IntegrateXY(node, damping, p);
@@ -87,7 +87,7 @@ void Picker_Simulate(char *sb, int shift) {
                                 }
                             }
                             r8++;
-                        } while (r8 < r5->count);
+                        } while (r8 < pointList->count);
                     }
                     fp++;
                 } while (fp < self->groupCount);

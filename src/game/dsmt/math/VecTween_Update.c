@@ -18,27 +18,27 @@ static inline int TweenLerp(int t, int from, int to) {
 /* One frame of a vector tween: mode 0 blends *out from `from` to `to` by t
  * (then steps t, Tween_StepBlend), mode 1 moves *out toward `to` by
  * at most step. Returns 1 once it has arrived (state 3). */
-int VecTween_Update(Ov007VecTween *o) {
+int VecTween_Update(Ov007VecTween *vecTween) {
     VecFx32 diff;
-    if (o->state == 2) {
-        o->state = 3;
+    if (vecTween->state == 2) {
+        vecTween->state = 3;
     }
-    if (o->state == 1) {
-        switch (o->mode) {
+    if (vecTween->state == 1) {
+        switch (vecTween->mode) {
         case 0:
-            o->out->x = TweenLerp(o->t, o->from.x, o->to.x);
-            o->out->y = TweenLerp(o->t, o->from.y, o->to.y);
-            o->out->z = TweenLerp(o->t, o->from.z, o->to.z);
-            Tween_StepBlend(o);
+            vecTween->out->x = TweenLerp(vecTween->t, vecTween->from.x, vecTween->to.x);
+            vecTween->out->y = TweenLerp(vecTween->t, vecTween->from.y, vecTween->to.y);
+            vecTween->out->z = TweenLerp(vecTween->t, vecTween->from.z, vecTween->to.z);
+            Tween_StepBlend(vecTween);
             break;
 
         case 1: {
-            VecFx32 *dst = o->out;
-            int step = o->step;
+            VecFx32 *dst = vecTween->out;
+            int step = vecTween->step;
             int ok; /* stays a flag: setting state inside the arm shrinks it (0x170) */
-            VEC_Subtract(&o->to, dst, &diff);
+            VEC_Subtract(&vecTween->to, dst, &diff);
             if (VEC_Mag(&diff) <= step) {
-                *dst = o->to;
+                *dst = vecTween->to;
                 ok = 1;
             } else {
                 VEC_Normalize(&diff, &diff);
@@ -46,12 +46,12 @@ int VecTween_Update(Ov007VecTween *o) {
                 ok = 0;
             }
             if (ok) {
-                o->state = 2;
+                vecTween->state = 2;
             }
             break;
         }
         }
     }
 
-    return o->state == 3;
+    return vecTween->state == 3;
 }

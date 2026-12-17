@@ -15,28 +15,28 @@ extern "C" void LayerSlot_UncoverSubScreen(void);
  * copies row 0xc..0xf (0xc by default) of palette 1 into sub OBJ palette
  * row 0xc and starts a screen fade into LayerSlot_UncoverSubScreen. */
 void LayerSlot_LoadThemePalette(void) {
-    Ov007Work *g = gMenuWork;
-    short st = g->paletteState->currentState;
-    Ov007Display *r5 = g->display;
+    Ov007Work *work = gMenuWork;
+    short st = work->paletteState->currentState;
+    Ov007Display *display = work->display;
     int n = 0xc;
     switch (st) {
         case 4:
-            Palette_Load(r5->palettes[2], 3, 0, 0);
+            Palette_Load(display->palettes[2], 3, 0, 0);
             break;
         case 5:
-            Palette_Load(r5->palettes[3], 3, 0, 0);
+            Palette_Load(display->palettes[3], 3, 0, 0);
             n = 0xd;
             break;
         case 6:
-            Palette_Load(r5->palettes[4], 3, 0, 0);
+            Palette_Load(display->palettes[4], 3, 0, 0);
             n = 0xe;
             break;
         case 7:
-            Palette_Load(r5->palettes[5], 3, 0, 0);
+            Palette_Load(display->palettes[5], 3, 0, 0);
             n = 0xf;
             break;
     }
-    const u16 *dst = r5->palettes[1]->colors + n * 16;
+    const u16 *dst = display->palettes[1]->colors + n * 16;
     DC_FlushRange(dst, 0x20);
     GXS_LoadOBJPltt(dst, 0x180, 0x20);
     RequestScreenFade(9, 2, LayerSlot_UncoverSubScreen);

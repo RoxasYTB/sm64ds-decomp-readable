@@ -1,6 +1,5 @@
-/* PickerExit_Update @ 0x20aef78 (ov007) -- tail-call veneer to PickerScene_Update (0x20b9640).
- * ldr ip, [pc]; bx ip; .word 0x20b9640
- */
+/* SCREEN_PICKER_EXIT's update: the picker scene keeps running while the
+ * screen fades out (a plain tail call to PickerScene_Update). */
 extern void PickerScene_Update(void);
 
 void PickerExit_Update(void) {

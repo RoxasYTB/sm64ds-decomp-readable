@@ -11,38 +11,38 @@ extern void Model_Init(Ov007Model *self);
  * texture word per material, the pose buffers the flags ask for, and no
  * animations bound yet; then Model_Init sets it up. */
 Ov007Model *Model_Create(struct BMD_File *file, int flags) {
-    Ov007Model *m;
+    Ov007Model *model;
     struct ModelComponents *mc;
     int n;
 
-    m = MenuMem_Alloc(0, sizeof(Ov007Model));
-    m->model = MenuMem_Alloc(0, sizeof(struct ModelComponents));
-    mc = m->model;
-    m->materialTexParams = MenuMem_Alloc(0, file->numMaterials << 2);
-    m->flags = flags;
-    m->numBoneAnims = 0;
-    m->boneAnims = 0;
-    m->boneAnim = 0;
-    m->numTexSrtAnims = 0;
-    m->texSrtAnims = 0;
-    m->texSrtAnim = 0;
-    m->numTexSeqAnims = 0;
-    m->texSeqAnims = 0;
-    m->texSeqAnim = 0;
+    model = MenuMem_Alloc(0, sizeof(Ov007Model));
+    model->model = MenuMem_Alloc(0, sizeof(struct ModelComponents));
+    mc = model->model;
+    model->materialTexParams = MenuMem_Alloc(0, file->numMaterials << 2);
+    model->flags = flags;
+    model->numBoneAnims = 0;
+    model->boneAnims = 0;
+    model->boneAnim = 0;
+    model->numTexSrtAnims = 0;
+    model->texSrtAnims = 0;
+    model->texSrtAnim = 0;
+    model->numTexSeqAnims = 0;
+    model->texSeqAnims = 0;
+    model->texSeqAnim = 0;
     n = func_02046564(file);
-    m->transforms = MenuMem_Alloc(0, n);
-    if (m->flags & 2)
-        m->nextTransforms = MenuMem_Alloc(0, n);
+    model->transforms = MenuMem_Alloc(0, n);
+    if (model->flags & 2)
+        model->nextTransforms = MenuMem_Alloc(0, n);
     else
-        m->nextTransforms = 0;
-    if (m->flags & 4) {
-        m->blendBuffer = MenuMem_Alloc(0, func_020462bc(file));
-        m->blendAnim = AnimPlayer_Create();
+        model->nextTransforms = 0;
+    if (model->flags & 4) {
+        model->blendBuffer = MenuMem_Alloc(0, func_020462bc(file));
+        model->blendAnim = AnimPlayer_Create();
     } else {
-        m->blendBuffer = 0;
-        m->blendAnim = 0;
+        model->blendBuffer = 0;
+        model->blendAnim = 0;
     }
     mc->modelFile = file;
-    Model_Init(m);
-    return m;
+    Model_Init(model);
+    return model;
 }

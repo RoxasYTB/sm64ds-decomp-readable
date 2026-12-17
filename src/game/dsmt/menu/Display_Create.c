@@ -9,26 +9,26 @@ extern Ov007BgList *BgList_Create(int engines, int mask);
  * engine (each with its own layer mask) and two cleared 128-entry OAM
  * buffers; every table starts empty. */
 Ov007Display *Display_Create(int maskMain, int maskSub) {
-    Ov007Display *d = MenuMem_Alloc(0, sizeof(Ov007Display));
-    d->oamMain = MenuMem_Alloc(0, 0x400);
-    d->oamSub = MenuMem_Alloc(0, 0x400);
-    Oam_ClearEntries((int(*)[2])d->oamMain, 128);
-    Oam_ClearEntries((int(*)[2])d->oamSub, 128);
-    d->oamListMain = OamList_Create();
-    d->oamListSub = OamList_Create();
-    d->bgListMain = BgList_Create(1, maskMain);
-    d->bgListSub = BgList_Create(2, maskSub);
-    d->transitionCount = 0;
-    d->transitions = 0;
-    d->characterCount = 0;
-    d->characters = 0;
-    d->paletteCount = 0;
-    d->palettes = 0;
-    d->spriteBankCount = 0;
-    d->spriteBanks = 0;
-    d->oamNodeCount = 0;
-    d->oamNodes = 0;
-    d->bgLayerCount = 0;
-    d->bgLayers = 0;
-    return d;
+    Ov007Display *display = MenuMem_Alloc(0, sizeof(Ov007Display));
+    display->oamMain = MenuMem_Alloc(0, 0x400);
+    display->oamSub = MenuMem_Alloc(0, 0x400);
+    Oam_ClearEntries((int(*)[2])display->oamMain, 128);
+    Oam_ClearEntries((int(*)[2])display->oamSub, 128);
+    display->oamListMain = OamList_Create();
+    display->oamListSub = OamList_Create();
+    display->bgListMain = BgList_Create(1, maskMain);
+    display->bgListSub = BgList_Create(2, maskSub);
+    display->transitionCount = 0;
+    display->transitions = 0;
+    display->characterCount = 0;
+    display->characters = 0;
+    display->paletteCount = 0;
+    display->palettes = 0;
+    display->spriteBankCount = 0;
+    display->spriteBanks = 0;
+    display->oamNodeCount = 0;
+    display->oamNodes = 0;
+    display->bgLayerCount = 0;
+    display->bgLayers = 0;
+    return display;
 }

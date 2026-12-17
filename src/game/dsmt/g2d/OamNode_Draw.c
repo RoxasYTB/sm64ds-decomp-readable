@@ -1,7 +1,4 @@
-/* OamNode_Draw at 0x020c0b78
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov007).
- */
+
 #include "Ov007OamNode.h"
 #include "nitro/gx/gxcommon.h"
 

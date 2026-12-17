@@ -1,30 +1,30 @@
 #include "Ov007Picker.h"
 
-extern void Picker_SnapshotRest(Ov007Picker *c);
-extern void Picker_TieGroupEnds(Ov007Picker *c);
+extern void Picker_SnapshotRest(Ov007Picker *picker);
+extern void Picker_TieGroupEnds(Ov007Picker *picker);
 
 /* Rebuilds the picker's links from its rest points (Picker_SnapshotRest,
  * Picker_TieGroupEnds, Picker_MeasureAllRestLinks, Picker_MeasureAllLinks), then
  * stops every point and clears posOffset. */
-void Picker_RebuildLinks(Ov007Picker *c) {
+void Picker_RebuildLinks(Ov007Picker *picker) {
     int i, j;
-    Picker_SnapshotRest(c);
-    Picker_TieGroupEnds(c);
-    Picker_MeasureAllRestLinks(c, 0);
-    Picker_MeasureAllLinks(c, 1);
-    for (i = 0; i < c->groupCount; i++) {
-        Ov007PointList *in = c->pointLists[i];
+    Picker_SnapshotRest(picker);
+    Picker_TieGroupEnds(picker);
+    Picker_MeasureAllRestLinks(picker, 0);
+    Picker_MeasureAllLinks(picker, 1);
+    for (i = 0; i < picker->groupCount; i++) {
+        Ov007PointList *in = picker->pointLists[i];
         for (j = 0; j < in->count; j++) {
-            Ov007Follower *o = in->items[j];
-            o->force.z = 0;
-            o->force.y = o->force.z;
-            o->force.x = o->force.y;
-            o->velocity.z = o->force.x;
-            o->velocity.y = o->velocity.z;
-            o->velocity.x = o->velocity.y;
+            Ov007Follower *follower = in->items[j];
+            follower->force.z = 0;
+            follower->force.y = follower->force.z;
+            follower->force.x = follower->force.y;
+            follower->velocity.z = follower->force.x;
+            follower->velocity.y = follower->velocity.z;
+            follower->velocity.x = follower->velocity.y;
         }
     }
-    c->posOffset.z = 0;
-    c->posOffset.y = c->posOffset.z;
-    c->posOffset.x = c->posOffset.y;
+    picker->posOffset.z = 0;
+    picker->posOffset.y = picker->posOffset.z;
+    picker->posOffset.x = picker->posOffset.y;
 }

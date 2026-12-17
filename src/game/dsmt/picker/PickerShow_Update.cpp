@@ -25,9 +25,9 @@ void PickerShow_Update(void) {
         int rem = FX_ModS32(n, 240);
         int quo = FX_DivS32(n - rem, 240);
         if (rem == 0) {
-            Ov007Item *p = gMenuWork->itemNodes[1]->item;
-            p->wiggleFrames = 60;
-            p->wiggleTimer = p->wiggleFrames;
+            Ov007Item *item = gMenuWork->itemNodes[1]->item;
+            item->wiggleFrames = 60;
+            item->wiggleTimer = item->wiggleFrames;
         }
         int r7 = gMenuWork->states[STATES_SCREEN]->previousState == 3;
         if (PickerScene_IsIdle() != 0 && quo >= r7) {

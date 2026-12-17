@@ -3,8 +3,8 @@
 #include "Ov007Model.h"
 
 /* Renders the model with its matrix and scale while it is visible. */
-void Model_Render(Ov007Model *m) {
-    if (m->visible == 0)
+void Model_Render(Ov007Model *model) {
+    if (model->visible == 0)
         return;
-    m->model->Render(&m->matrix, &m->scale);
+    model->model->Render(&model->matrix, &model->scale);
 }

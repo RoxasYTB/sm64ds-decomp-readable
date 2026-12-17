@@ -8,15 +8,15 @@ extern void StrokePath_Clear(void *p);
  * group, 2 when this commit used the last group, else 1. */
 int Picker_CommitStroke(Ov007Picker *self) {
     int status = 1;
-    Ov007StrokePath *obj = self->path;
-    if (obj->pointCount == 0 || self->groupCount >= self->maxGroups) {
+    Ov007StrokePath *strokePath = self->path;
+    if (strokePath->pointCount == 0 || self->groupCount >= self->maxGroups) {
         status = 0;
     } else {
         Picker_CommitStrokeAt(self, self->groupCount);
         self->groupCount++;
         if (self->groupCount >= self->maxGroups)
             status = 2;
-        StrokePath_Clear(obj);
+        StrokePath_Clear(strokePath);
     }
     return status;
 }

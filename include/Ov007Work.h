@@ -53,7 +53,7 @@ typedef struct Ov007Work {
     /* the 0x3c-byte record Work_CreateSystems allocates */
     struct Ov007Settings *settings; /* 0x028 */
     /* StartMenu takes it from its caller's argument record:
-     * dScDSMT_c's command dispatcher func_ov007_020cc600. Commands 1-3 set
+     * dScDSMT_c's command dispatcher DSMT_MenuCallback. Commands 1-3 set
      * the sound mode, 4/5 the backlight, 8-10 erase a save file, 11-16 copy
      * one, 17-19 change or stop the music, 0x14/0x15 read the save files /
      * minigame data, 0x16 erases the files not in use, 0x17 saves the
@@ -79,7 +79,7 @@ typedef struct Ov007Work {
      * FileSelect_UpdateCopy indexes data_ov007_020ccc20[selectedSlot][targetSlot] */
     int selectedSlot; /* 0x058 */
     int targetSlot;   /* 0x05c */
-    /* FileSelect_UpdateRecordBoard passes it as func_ov007_020b8188's `alt`: the
+    /* FileSelect_UpdateRecordBoard passes it as MenuText_DrawRecordBoard's `alt`: the
      * record board's second heading is 0x1f62 when it is set, else 0x1f58.
      * FileSelect_ResetSlotChoice zeroes it; no ov007 writer sets it. */
     int recordBoardAlt; /* 0x060 */
@@ -116,9 +116,9 @@ typedef struct Ov007Work {
     /* the three full-screen quads FigureScene_Create builds: [0] a
      * corner-colour fill, [1] textured, [2] plain white */
     struct Ov007Sprite *screenSprites[3]; /* 0x108 */
-    /* Work_CreateItemViews, one per func_ov007_020b4c04 */
+    /* Work_CreateItemViews, one per ItemView_Create */
     struct Ov007ItemView *itemViews[MENU_ITEM_VIEW_COUNT]; /* 0x114 */
-    /* medium confidence: func_ov007_020b42d8 builds them; ItemView_DrawNumber
+    /* medium confidence: NumberSprite_Create builds them; ItemView_DrawNumber
      * draws a number with them */
     struct Ov007Sprite *numberSprites[3]; /* 0x174 */
     /* the id of the item chosen this frame, -1 = none */

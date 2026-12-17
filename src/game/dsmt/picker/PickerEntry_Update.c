@@ -18,21 +18,21 @@ typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->tr
  * state (8 after a tap, 5 after a button) to go to screen 2 or 3. */
 void PickerEntry_Update(void)
 {
-    Ov007Work *b = gMenuWork;
-    Ov007MenuState *s2 = b->states[STATES_STEP];
-    int state = s2->currentState;
-    int r5 = s2->stateTicks;
+    Ov007Work *work = gMenuWork;
+    Ov007MenuState *menuState = work->states[STATES_STEP];
+    int state = menuState->currentState;
+    int r5 = menuState->stateTicks;
 
     switch (state) {
     case 0:
         if (r5 == 0) {
-            b->pendingCapture = 1;
+            work->pendingCapture = 1;
             InputLock_Set(0);
             return;
         }
         if (r5 != 1)
             return;
-        b->pendingBgMode = 3;
+        work->pendingBgMode = 3;
         Menu_ShowBgLayerSet(1);
         gMenuWork->states[STATES_STEP]->requestedState = 1;
         return;
@@ -43,7 +43,7 @@ void PickerEntry_Update(void)
         }
         if (r5 != 1)
             return;
-        b->pendingBgMode = 4;
+        work->pendingBgMode = 4;
         Menu_ShowBgLayerSet(2);
         gMenuWork->states[STATES_STEP]->requestedState = 2;
         return;

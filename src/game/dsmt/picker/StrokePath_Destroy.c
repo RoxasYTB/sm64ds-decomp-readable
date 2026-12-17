@@ -1,9 +1,6 @@
 #include "Ov007MenuMem.h"
 
-/* StrokePath_Destroy at 0x020c2bf8
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov007).
- */
+
 
 struct S {
     int state;        /* +0 */

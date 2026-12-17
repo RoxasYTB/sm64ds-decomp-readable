@@ -20,9 +20,9 @@ typedef char Ov007Work_display_must_be_at_0x74[(int)&((Ov007Work *)0)->display =
  * 0x2000 bytes to the main OBJ characters, then frees the record and
  * releases the slot. */
 void Menu_LoadSubObjChars(int idx) {
-    Ov007Display *s = gMenuWork->display;
-    CharRecord_Load(s->characters[idx], 5, 0);
-    Palette_Load(s->palettes[1], 2, 0, 0);
+    Ov007Display *display = gMenuWork->display;
+    CharRecord_Load(display->characters[idx], 5, 0);
+    Palette_Load(display->palettes[1], 2, 0, 0);
 
     int k = gMenuWork->settings->language - 2;
     if (k < 0)

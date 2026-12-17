@@ -1,23 +1,23 @@
 #include "Ov007Picker.h"
 #include "Ov007Camera.h"
 
-extern void Camera_Unproject(Ov007Camera *o, int x, int y, int z, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
 
 /* Re-unprojects every committed stroke point through the camera, resets the
    live points to it, and puts pos back at its rest position. */
-void Picker_ResetPoints(Ov007Picker *c) {
+void Picker_ResetPoints(Ov007Picker *picker) {
     int i;
-    for (i = 0; i < c->groupCount; i++) {
+    for (i = 0; i < picker->groupCount; i++) {
         int j;
-        for (j = 0; j < c->groups[i]->pointCount; j++) {
-            Ov007Camera *o = c->camera;
-            Ov007StrokePath *group = c->groups[i];
-            Camera_Unproject(o, group->xCoords[j], group->yCoords[j], -o->distance,
-                                &c->groupPointCopies[i][j]);
-            c->groupPoints[i][j] = c->groupPointCopies[i][j];
+        for (j = 0; j < picker->groups[i]->pointCount; j++) {
+            Ov007Camera *camera = picker->camera;
+            Ov007StrokePath *group = picker->groups[i];
+            Camera_Unproject(camera, group->xCoords[j], group->yCoords[j], -camera->distance,
+                                &picker->groupPointCopies[i][j]);
+            picker->groupPoints[i][j] = picker->groupPointCopies[i][j];
         }
     }
-    c->pos = c->restPos;
-    c->hitGroup = c->hitIndex = -1;
-    c->hitOffset.x = c->hitOffset.y = c->hitOffset.z = 0;
+    picker->pos = picker->restPos;
+    picker->hitGroup = picker->hitIndex = -1;
+    picker->hitOffset.x = picker->hitOffset.y = picker->hitOffset.z = 0;
 }

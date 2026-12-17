@@ -1,6 +1,4 @@
-/* SpriteBank_CreateFromFile -- ov007 0x020c9688, 0x300 bytes.
- *
- * Builds a sprite bank from a sprite file (Work_CreateDisplay builds six
+/* Builds a sprite bank from a sprite file (Work_CreateDisplay builds six
  * into the display record's spriteBanks). The block index
  * BinFile_Index fills carries two counted lists, list A in
  * blockData[0] and list B in blockData[3] (index offsets 0x44 and 0x50),
@@ -75,7 +73,7 @@ extern void CellAnim_Alloc(Ov007CellAnim *anim, int frameCount, u16 offsetX, u16
 
 /* Builds a sprite bank from sprite file arg: cells, then cell animations. */
 Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
-    Ov007SpriteBank *s;
+    Ov007SpriteBank *spriteBank;
     u32 i;
     u32 nA;
     u32 nB;
@@ -89,14 +87,14 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
     BinFile_Index(&file, arg);
     nA = ((Ov007CountedList *)file.blockData[0])->count;
     nB = ((Ov007CountedList *)file.blockData[3])->count;
-    s = SpriteBank_Create(nA, nB);
+    spriteBank = SpriteBank_Create(nA, nB);
 
     p = &((Ov007CountedList *)file.blockData[0])->firstEntry;
     for (i = 0; i < nA; i++) {
         Ov007Cell *cell;
         cnt = *p;
         p = p + 4;
-        cell = &s->cells[i];
+        cell = &spriteBank->cells[i];
         cell->oam = MenuMem_Alloc(name, cnt * 6);
         cell->count = cnt;
         for (j = 0; j < cnt; j++) {
@@ -109,22 +107,22 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
             u8 mosaic;
             u8 colorMode;
             u32 palette;
-            Ov007OamRecord *r;
+            Ov007OamRecord *oamRecord;
             s16 y;
             u8 affineIndex;
-            r = (Ov007OamRecord *)p;
-            modeFlip = ((u32)r->affineMode << 8) | ((u32)r->hFlip << 28) | ((u32)r->vFlip << 29);
-            shapeSize = ((u32)r->shape << 14) | ((u32)r->size << 30);
+            oamRecord = (Ov007OamRecord *)p;
+            modeFlip = ((u32)oamRecord->affineMode << 8) | ((u32)oamRecord->hFlip << 28) | ((u32)oamRecord->vFlip << 29);
+            shapeSize = ((u32)oamRecord->shape << 14) | ((u32)oamRecord->size << 30);
             p = p + sizeof(Ov007OamRecord);
-            palette = r->palette;
-            tile = r->tile;
-            affineIndex = r->affineIndex;
-            colorMode = r->colorMode;
-            mosaic = r->mosaic;
-            objMode = r->objMode;
-            priority = r->priority;
-            y = r->y;
-            x = r->x;
+            palette = oamRecord->palette;
+            tile = oamRecord->tile;
+            affineIndex = oamRecord->affineIndex;
+            colorMode = oamRecord->colorMode;
+            mosaic = oamRecord->mosaic;
+            objMode = oamRecord->objMode;
+            priority = oamRecord->priority;
+            y = oamRecord->y;
+            x = oamRecord->x;
             if (modeFlip == 0x100 || modeFlip == 0x300) {
                 if (objMode == 3) {
                     attrs.attr01 = modeFlip | ((shapeSize | ((y & 0xff) | (affineIndex << 25) |
@@ -163,16 +161,16 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int arg) {
         p = &((Ov007CountedList *)file.blockData[3])->firstEntry;
         for (k = 0; k < nB; k++) {
             frameCount = ((Ov007CellAnimHeader *)p)->frameCount;
-            anim = &s->anims[k];
+            anim = &spriteBank->anims[k];
             p = p + sizeof(Ov007CellAnimHeader);
             CellAnim_Alloc(anim, frameCount, 0, 0);
             for (f = 0; f < frameCount; f++) {
                 Ov007CellAnimFrame *frame = (Ov007CellAnimFrame *)p;
                 p = p + sizeof(Ov007CellAnimFrame);
-                anim->frames[f] = &s->cells[frame->cell];
+                anim->frames[f] = &spriteBank->cells[frame->cell];
                 anim->durations[f] = frame->duration;
             }
         }
     }
-    return s;
+    return spriteBank;
 }

@@ -1,7 +1,7 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
 
-extern void AnimPlayer_Reset(Ov007AnimPlayer *p);
+extern void AnimPlayer_Reset(Ov007AnimPlayer *animPlayer);
 
 /* Allocates an animation player and resets it (AnimPlayer_Reset). */
 void *AnimPlayer_Create(void) {
@@ -14,8 +14,8 @@ void *AnimPlayer_Create(void) {
  * Long-branch veneer: long_calls emits the pooled `ldr ip,[pc]; bx ip`
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
-void AnimPlayer_Free(void *p) {
-    MenuMem_Free(p);
+void AnimPlayer_Free(void *animPlayer) {
+    MenuMem_Free(animPlayer);
 }
 #pragma long_calls off
 
@@ -25,14 +25,14 @@ void AnimPlayer_Free(void *p) {
  * animation) and AnimPlayer_Update (which ticks one). */
 /* Resets a player: stopped (state 2), one-shot, no animation, at frame 0.
  */
-void AnimPlayer_Reset(Ov007AnimPlayer *p) {
-    p->state = 2;
-    p->loopMode = 0;
-    p->flags = 1;
-    p->anim = -1;
-    p->prevAnim = -1;
-    p->frame = 0;
-    p->frameCount = 0;
-    p->framePos = 0;
-    p->speed = 0;
+void AnimPlayer_Reset(Ov007AnimPlayer *animPlayer) {
+    animPlayer->state = 2;
+    animPlayer->loopMode = 0;
+    animPlayer->flags = 1;
+    animPlayer->anim = -1;
+    animPlayer->prevAnim = -1;
+    animPlayer->frame = 0;
+    animPlayer->frameCount = 0;
+    animPlayer->framePos = 0;
+    animPlayer->speed = 0;
 }

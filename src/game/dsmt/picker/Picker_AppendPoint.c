@@ -12,19 +12,19 @@ extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *
  * threshold and is unprojected through the camera, at the camera's
  * distance, into pathPoints. Returns 1 if the point was added, 0 if it was
  * refused and 2 once maxPoints is reached. */
-int Picker_AppendPoint(Ov007Picker *p, int x, int y, int progress) {
+int Picker_AppendPoint(Ov007Picker *picker, int x, int y, int progress) {
     int ret = 0;
-    Ov007StrokePath *path = p->path;
-    if (p->totalPoints < p->maxPoints) {
+    Ov007StrokePath *path = picker->path;
+    if (picker->totalPoints < picker->maxPoints) {
         int last = path->pointCount - 1;
-        Ov007PickerParams *params = p->params;
+        Ov007PickerParams *params = picker->params;
         if (StrokePath_AppendPoint(path, x << 12, y << 12, params->minLen, params->maxLen,
                                 params->minTurn) != 0) {
             int idx = last + 1;
             path->progressThresholds[idx] = progress;
-            p->totalPoints++;
-            Camera_Unproject(p->camera, path->xCoords[idx], path->yCoords[idx],
-                                -p->camera->distance, &p->pathPoints[idx]);
+            picker->totalPoints++;
+            Camera_Unproject(picker->camera, path->xCoords[idx], path->yCoords[idx],
+                                -picker->camera->distance, &picker->pathPoints[idx]);
             ret = 1;
         }
     } else {

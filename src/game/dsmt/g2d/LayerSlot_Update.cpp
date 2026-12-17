@@ -42,10 +42,10 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
     switch (slot->kind) {
     case 1:
     case 6: {
-        Ov007Item *obj = gMenuWork->itemViews[8]->item;
-        s16 v = obj->state->currentState;
+        Ov007Item *item = gMenuWork->itemViews[8]->item;
+        s16 v = item->state->currentState;
         if (v == 3 || v == 4) {
-            BgLayer_Scroll(slot->layer, 0, (obj->posY >> 12) - obj->layout->homeY, 0);
+            BgLayer_Scroll(slot->layer, 0, (item->posY >> 12) - item->layout->homeY, 0);
         }
         return;
     }

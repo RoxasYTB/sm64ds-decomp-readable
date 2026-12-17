@@ -2,18 +2,18 @@
 
 /* Indexes a Nitro binary file: records its header and each block's header
  * and data pointer in f. */
-void BinFile_Index(Ov007BinFile *f, int file) {
+void BinFile_Index(Ov007BinFile *binFile, int file) {
     Ov007BinFileHeader *base;
     int i;
 
-    f->header = (Ov007BinFileHeader *)file;
-    base = f->header;
+    binFile->header = (Ov007BinFileHeader *)file;
+    base = binFile->header;
     file += sizeof(*base);
     for (i = 0; i < base->dataBlocks; i++) {
-        Ov007BinBlockHeader *q;
-        f->blocks[i] = (Ov007BinBlockHeader *)file;
-        q = f->blocks[i];
-        f->blockData[i] = (void *)(file + sizeof(*q));
-        file += q->size;
+        Ov007BinBlockHeader *binBlockHeader;
+        binFile->blocks[i] = (Ov007BinBlockHeader *)file;
+        binBlockHeader = binFile->blocks[i];
+        binFile->blockData[i] = (void *)(file + sizeof(*binBlockHeader));
+        file += binBlockHeader->size;
     }
 }

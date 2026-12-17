@@ -4,30 +4,30 @@
  * posOffset zero, an empty bounds rectangle, no hit and no limit. */
 void Picker_Reset(char *o)
 {
-    Ov007Picker *p = (Ov007Picker *)o;
+    Ov007Picker *picker = (Ov007Picker *)o;
     VecFx32 zero;
     VecFx32 *tp;
-    p->mode = 1;
-    p->word00 = 0;
-    p->pos.z = 0;
-    p->pos.y = p->pos.z;
-    p->pos.x = p->pos.y;
-    p->posOffset.z = 0;
-    p->posOffset.y = p->posOffset.z;
-    p->posOffset.x = p->posOffset.y;
-    p->restPos = p->pos;
-    p->anchorPos = p->pos;
+    picker->mode = 1;
+    picker->word00 = 0;
+    picker->pos.z = 0;
+    picker->pos.y = picker->pos.z;
+    picker->pos.x = picker->pos.y;
+    picker->posOffset.z = 0;
+    picker->posOffset.y = picker->posOffset.z;
+    picker->posOffset.x = picker->posOffset.y;
+    picker->restPos = picker->pos;
+    picker->anchorPos = picker->pos;
     tp = (VecFx32 *)(&zero);
     tp->x = 0;
     tp->y = 0;
     tp->z = 0;
-    p->boundsMax = *tp;
-    p->boundsMin = p->boundsMax;
-    p->hitIndex = -1;
-    p->hitGroup = p->hitIndex;
-    p->hitOffset.z = 0;
-    p->hitOffset.y = p->hitOffset.z;
-    p->hitOffset.x = p->hitOffset.y;
-    p->limitGroup = 0;
-    p->limitIndex = 0;
+    picker->boundsMax = *tp;
+    picker->boundsMin = picker->boundsMax;
+    picker->hitIndex = -1;
+    picker->hitGroup = picker->hitIndex;
+    picker->hitOffset.z = 0;
+    picker->hitOffset.y = picker->hitOffset.z;
+    picker->hitOffset.x = picker->hitOffset.y;
+    picker->limitGroup = 0;
+    picker->limitIndex = 0;
 }

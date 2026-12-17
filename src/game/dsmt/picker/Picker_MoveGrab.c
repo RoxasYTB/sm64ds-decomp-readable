@@ -5,46 +5,46 @@
  * cleared and its x/y set. Then mode 0 moves pos to src, mode 1 moves it
  * to src plus hitOffset clamped to the bounds on x and y, and mode 2 moves
  * anchorPos to src. */
-void Picker_MoveGrab(Ov007Picker *s, VecFx32 *src) {
+void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
     int i;
     int j;
-    Ov007Follower *f;
+    Ov007Follower *follower;
     VecFx32 *vec;
     int mode;
     VecFx32 *dst;
     VecFx32 *min;
     VecFx32 *max;
 
-    i = s->hitGroup;
+    i = picker->hitGroup;
     if (i == -1)
         return;
-    j = s->hitIndex;
+    j = picker->hitIndex;
     if (j == -1)
         return;
 
-    f = s->pointLists[i]->items[j];
-    vec = f->target;
+    follower = picker->pointLists[i]->items[j];
+    vec = follower->target;
 
-    f->force.z = 0;
-    f->force.y = f->force.z;
-    f->force.x = f->force.y;
-    f->velocity.z = f->force.x;
-    f->velocity.y = f->velocity.z;
-    f->velocity.x = f->velocity.y;
+    follower->force.z = 0;
+    follower->force.y = follower->force.z;
+    follower->force.x = follower->force.y;
+    follower->velocity.z = follower->force.x;
+    follower->velocity.y = follower->velocity.z;
+    follower->velocity.x = follower->velocity.y;
 
     vec->x = src->x;
     vec->y = src->y;
 
-    mode = s->mode;
+    mode = picker->mode;
     switch (mode) {
     case 0:
-        s->pos = *src;
+        picker->pos = *src;
         break;
     case 1:
-        dst = &s->pos;
-        min = &s->boundsMin;
-        max = &s->boundsMax;
-        VEC_Add(src, &s->hitOffset, dst);
+        dst = &picker->pos;
+        min = &picker->boundsMin;
+        max = &picker->boundsMax;
+        VEC_Add(src, &picker->hitOffset, dst);
         if (min->x > dst->x)
             dst->x = min->x;
         if (max->x < dst->x)
@@ -55,7 +55,7 @@ void Picker_MoveGrab(Ov007Picker *s, VecFx32 *src) {
             dst->y = max->y;
         break;
     case 2:
-        s->anchorPos = *src;
+        picker->anchorPos = *src;
         break;
     }
 }

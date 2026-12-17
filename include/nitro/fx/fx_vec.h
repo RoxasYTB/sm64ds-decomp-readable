@@ -3,7 +3,7 @@
 
 /*
  * NitroSDK's vector library (nitro/fx/fx_vec.h, libraries/fx/src/fx_vec.c),
- * arm9 .text 0x02053274..0x020538b8, under the SDK's own signatures.
+ * under the SDK's own signatures.
  *
  * These take the SDK's VecFx32 / VecFx16. In C++ the game's Vector3 derives
  * from VecFx32 (include/types.h), so a Vector3 * converts to a VecFx32 * and

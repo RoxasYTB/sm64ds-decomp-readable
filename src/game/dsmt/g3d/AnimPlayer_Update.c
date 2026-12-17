@@ -3,20 +3,20 @@
 /* Advances a player one tick. While playing, speed moves framePos; past
  * either end loopMode decides: one-shot stops, wrap jumps to the other end,
  * ping-pong negates speed and clamps. frame always follows framePos. */
-void AnimPlayer_Update(Ov007AnimPlayer *p) {
-    if (p->anim == -1)
+void AnimPlayer_Update(Ov007AnimPlayer *animPlayer) {
+    if (animPlayer->anim == -1)
         return;
     {
-        int flags = p->flags;
+        int flags = animPlayer->flags;
         if ((flags & 1) == 0) {
-            int last = (p->frameCount - 1) << 12;
+            int last = (animPlayer->frameCount - 1) << 12;
             int hit = 0; /* 1 ran below 0, 2 ran past the last frame */
-            switch (p->state) {
+            switch (animPlayer->state) {
             case 0:
-                p->framePos += p->speed;
-                if (p->framePos > last)
+                animPlayer->framePos += animPlayer->speed;
+                if (animPlayer->framePos > last)
                     hit = 2;
-                else if (p->framePos < 0)
+                else if (animPlayer->framePos < 0)
                     hit = 1;
                 break;
             case 1:
@@ -25,9 +25,9 @@ void AnimPlayer_Update(Ov007AnimPlayer *p) {
                 break;
             }
             if (hit != 0) {
-                switch (p->loopMode) {
+                switch (animPlayer->loopMode) {
                 case 0:
-                    p->state = 2;
+                    animPlayer->state = 2;
                     break;
                 case 1:
                     if (hit == 1)
@@ -36,16 +36,16 @@ void AnimPlayer_Update(Ov007AnimPlayer *p) {
                         hit = 1;
                     break;
                 case 2:
-                    p->speed *= -1;
+                    animPlayer->speed *= -1;
                     break;
                 }
                 if (hit == 1)
                     last = 0;
-                p->framePos = last;
+                animPlayer->framePos = last;
             }
         } else {
-            p->flags = flags & ~1;
+            animPlayer->flags = flags & ~1;
         }
     }
-    p->frame = p->framePos >> 12;
+    animPlayer->frame = animPlayer->framePos >> 12;
 }

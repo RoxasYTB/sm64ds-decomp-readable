@@ -10,28 +10,28 @@ extern void PointList_RemeasureLinks(Ov007PointList *list);
  * point headLinkGroups/headLinkPoints names, the tail link from its last
  * point. Without it, every link is measured between its followers. */
 void Picker_MeasureGroupLinks(Ov007Picker *t, int idx, int flag) {
-    Ov007Link *e;
+    Ov007Link *link;
     if (flag) {
         PointList_SetRestFromPoints(t->pointLists[idx], t->groupPointCopies[idx]);
         if (t->groupCount <= 1)
             return;
-        e = t->headLinks[idx];
+        link = t->headLinks[idx];
         VEC_Subtract(t->groupPointCopies[idx],
-                     &t->groupPointCopies[t->headLinkGroups[idx]][t->headLinkPoints[idx]], &e->dir);
-        e->length = VEC_Mag(&e->dir);
-        e = t->tailLinks[idx];
+                     &t->groupPointCopies[t->headLinkGroups[idx]][t->headLinkPoints[idx]], &link->dir);
+        link->length = VEC_Mag(&link->dir);
+        link = t->tailLinks[idx];
         VEC_Subtract(&t->groupPointCopies[idx][t->groups[idx]->pointCount - 1],
-                     &t->groupPointCopies[t->tailLinkGroups[idx]][t->tailLinkPoints[idx]], &e->dir);
-        e->length = VEC_Mag(&e->dir);
+                     &t->groupPointCopies[t->tailLinkGroups[idx]][t->tailLinkPoints[idx]], &link->dir);
+        link->length = VEC_Mag(&link->dir);
     } else {
         PointList_RemeasureLinks(t->pointLists[idx]);
         if (t->groupCount <= 1)
             return;
-        e = t->headLinks[idx];
-        VEC_Subtract(e->from->target, e->to->target, &e->dir);
-        e->length = VEC_Mag(&e->dir);
-        e = t->tailLinks[idx];
-        VEC_Subtract(e->from->target, e->to->target, &e->dir);
-        e->length = VEC_Mag(&e->dir);
+        link = t->headLinks[idx];
+        VEC_Subtract(link->from->target, link->to->target, &link->dir);
+        link->length = VEC_Mag(&link->dir);
+        link = t->tailLinks[idx];
+        VEC_Subtract(link->from->target, link->to->target, &link->dir);
+        link->length = VEC_Mag(&link->dir);
     }
 }

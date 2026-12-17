@@ -18,13 +18,13 @@ extern Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 widt
 Ov007BgLayer *BgLayer_CreateFromFile(int a, int b, int c) {
     Ov007ScreenBlock f;
     Ov007BinFile file;
-    Ov007ScreenBlock *p;
+    Ov007ScreenBlock *screenBlock;
 
     if (a == 0) {
         return BgLayer_Create(0, b, c, 32, 24);
     }
     BinFile_Index(&file, a);
-    p = (Ov007ScreenBlock *)file.blockData[0];
-    f = *p;
-    return BgLayer_Create(p + 1, b, c, (u16)f.width, (u16)f.height);
+    screenBlock = (Ov007ScreenBlock *)file.blockData[0];
+    f = *screenBlock;
+    return BgLayer_Create(screenBlock + 1, b, c, (u16)f.width, (u16)f.height);
 }

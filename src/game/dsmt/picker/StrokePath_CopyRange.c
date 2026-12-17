@@ -9,24 +9,24 @@ extern void StrokePath_UpdateExtrema(Ov007StrokePath *path);
  * representation and flags (StrokePath_Create), then recomputes its
  * segments and extrema. */
 Ov007StrokePath *StrokePath_CopyRange(Ov007StrokePath *src, int start, int end) {
-    Ov007StrokePath *d;
+    Ov007StrokePath *strokePath;
     int n;
     n = end - start + 1;
-    d = StrokePath_Create(src->representation, n, src->flags);
-    d->pointCount = n;
+    strokePath = StrokePath_Create(src->representation, n, src->flags);
+    strokePath->pointCount = n;
     switch (src->representation) {
     case OV007_PATH_PLANAR:
-        MI_CpuCopy32(src->xCoords + start, d->xCoords, n << 2);
-        MI_CpuCopy32(src->yCoords + start, d->yCoords, n << 2);
+        MI_CpuCopy32(src->xCoords + start, strokePath->xCoords, n << 2);
+        MI_CpuCopy32(src->yCoords + start, strokePath->yCoords, n << 2);
         break;
     case 1:
-        MI_CpuCopy32((char *)src->pointStorage + start * 0xc, d->pointStorage, n * 0xc);
+        MI_CpuCopy32((char *)src->pointStorage + start * 0xc, strokePath->pointStorage, n * 0xc);
         break;
     }
     if (src->flags & OV007_PATH_HAS_PROGRESS) {
-        MI_CpuCopy32(src->progressThresholds + start, d->progressThresholds, n << 2);
+        MI_CpuCopy32(src->progressThresholds + start, strokePath->progressThresholds, n << 2);
     }
-    StrokePath_UpdateSegments(d);
-    StrokePath_UpdateExtrema(d);
-    return d;
+    StrokePath_UpdateSegments(strokePath);
+    StrokePath_UpdateExtrema(strokePath);
+    return strokePath;
 }

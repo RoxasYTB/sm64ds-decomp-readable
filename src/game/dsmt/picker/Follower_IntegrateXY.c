@@ -3,21 +3,21 @@
 
 /* One damped Euler step in x and y, as Follower_IntegrateZ does z:
  * damping is the factor, shift the step shift. Force is cleared either way. */
-void Follower_IntegrateXY(Ov007Follower *f, int damping, int shift) {
-    if (!(f->flags & 1)) {
-        if (f->invMass == 0x1000) {
-            f->velocity.x += (f->force.x - FX_MUL(damping, f->velocity.x)) >> shift;
-            f->velocity.y += (f->force.y - FX_MUL(damping, f->velocity.y)) >> shift;
+void Follower_IntegrateXY(Ov007Follower *follower, int damping, int shift) {
+    if (!(follower->flags & 1)) {
+        if (follower->invMass == 0x1000) {
+            follower->velocity.x += (follower->force.x - FX_MUL(damping, follower->velocity.x)) >> shift;
+            follower->velocity.y += (follower->force.y - FX_MUL(damping, follower->velocity.y)) >> shift;
         } else {
-            f->force.x -= FX_MUL(damping, f->velocity.x);
-            f->force.y -= FX_MUL(damping, f->velocity.y);
-            f->velocity.x += FX_MUL(f->force.x, (f->invMass >> shift));
-            f->velocity.y += FX_MUL(f->force.y, (f->invMass >> shift));
+            follower->force.x -= FX_MUL(damping, follower->velocity.x);
+            follower->force.y -= FX_MUL(damping, follower->velocity.y);
+            follower->velocity.x += FX_MUL(follower->force.x, (follower->invMass >> shift));
+            follower->velocity.y += FX_MUL(follower->force.y, (follower->invMass >> shift));
         }
-        f->target->x += f->velocity.x >> shift;
-        f->target->y += f->velocity.y >> shift;
+        follower->target->x += follower->velocity.x >> shift;
+        follower->target->y += follower->velocity.y >> shift;
     }
 
-    f->force.y = 0;
-    f->force.x = f->force.y;
+    follower->force.y = 0;
+    follower->force.x = follower->force.y;
 }

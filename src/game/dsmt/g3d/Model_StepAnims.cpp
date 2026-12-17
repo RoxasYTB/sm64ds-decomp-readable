@@ -10,33 +10,33 @@ extern "C" void func_020469e8(void *, void *, int);
  * applies each one's current frame of its animation. */
 void Model_StepAnims(Ov007Model *m) {
     void *model = m->model;
-    Ov007AnimPlayer *p;
+    Ov007AnimPlayer *animPlayer;
     short idx;
-    p = m->boneAnim;
-    if (p) {
-        AnimPlayer_Update(p);
-        p = m->boneAnim;
-        idx = p->anim;
+    animPlayer = m->boneAnim;
+    if (animPlayer) {
+        AnimPlayer_Update(animPlayer);
+        animPlayer = m->boneAnim;
+        idx = animPlayer->anim;
         if (idx != -1) {
-            ((ModelComponents *)model)->UpdateBones(m->boneAnims[idx], p->frame);
+            ((ModelComponents *)model)->UpdateBones(m->boneAnims[idx], animPlayer->frame);
         }
     }
-    p = m->texSeqAnim;
-    if (p) {
-        AnimPlayer_Update(p);
-        p = m->texSeqAnim;
-        idx = p->anim;
+    animPlayer = m->texSeqAnim;
+    if (animPlayer) {
+        AnimPlayer_Update(animPlayer);
+        animPlayer = m->texSeqAnim;
+        idx = animPlayer->anim;
         if (idx != -1) {
-            func_02046bbc(model, m->texSeqAnims[idx], p->frame);
+            func_02046bbc(model, m->texSeqAnims[idx], animPlayer->frame);
         }
     }
-    p = m->texSrtAnim;
-    if (p) {
-        AnimPlayer_Update(p);
-        p = m->texSrtAnim;
-        idx = p->anim;
+    animPlayer = m->texSrtAnim;
+    if (animPlayer) {
+        AnimPlayer_Update(animPlayer);
+        animPlayer = m->texSrtAnim;
+        idx = animPlayer->anim;
         if (idx != -1) {
-            func_020469e8(model, m->texSrtAnims[idx], p->frame);
+            func_020469e8(model, m->texSrtAnims[idx], animPlayer->frame);
         }
     }
 }

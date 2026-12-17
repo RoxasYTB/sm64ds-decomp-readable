@@ -16,64 +16,64 @@ extern void BgLayer_Free(void *p);
 /* Frees the display record and everything its tables hold. One untyped
  * `arr` walks all six tables: a typed local per table compiles to different
  * register choices in six words. */
-void Display_Destroy(Ov007Display *d) {
+void Display_Destroy(Ov007Display *display) {
     void **arr;
     int i;
 
-    MenuMem_Free(d->oamMain);
-    MenuMem_Free(d->oamSub);
-    OamList_Free(d->oamListMain);
-    OamList_Free(d->oamListSub);
-    BgList_Free(d->bgListMain);
-    BgList_Free(d->bgListSub);
+    MenuMem_Free(display->oamMain);
+    MenuMem_Free(display->oamSub);
+    OamList_Free(display->oamListMain);
+    OamList_Free(display->oamListSub);
+    BgList_Free(display->bgListMain);
+    BgList_Free(display->bgListSub);
 
-    if (d->transitionCount > 0) {
-        arr = (void **)d->transitions;
-        for (i = 0; i < d->transitionCount; i++)
+    if (display->transitionCount > 0) {
+        arr = (void **)display->transitions;
+        for (i = 0; i < display->transitionCount; i++)
             if (arr[i])
                 Transition_Destroy(arr[i]);
         MenuMem_Free(arr);
     }
 
-    if (d->characterCount > 0) {
-        arr = (void **)d->characters;
-        for (i = 0; i < d->characterCount; i++)
+    if (display->characterCount > 0) {
+        arr = (void **)display->characters;
+        for (i = 0; i < display->characterCount; i++)
             if (arr[i])
                 CharRecord_Free(arr[i]);
         MenuMem_Free(arr);
     }
 
-    if (d->paletteCount > 0) {
-        arr = (void **)d->palettes;
-        for (i = 0; i < d->paletteCount; i++)
+    if (display->paletteCount > 0) {
+        arr = (void **)display->palettes;
+        for (i = 0; i < display->paletteCount; i++)
             if (arr[i])
                 Palette_Free(arr[i]);
         MenuMem_Free(arr);
     }
 
-    if (d->spriteBankCount > 0) {
-        arr = (void **)d->spriteBanks;
-        for (i = 0; i < d->spriteBankCount; i++)
+    if (display->spriteBankCount > 0) {
+        arr = (void **)display->spriteBanks;
+        for (i = 0; i < display->spriteBankCount; i++)
             if (arr[i])
                 SpriteBank_Destroy(arr[i]);
         MenuMem_Free(arr);
     }
 
-    if (d->oamNodeCount > 0) {
-        arr = (void **)d->oamNodes;
-        for (i = 0; i < d->oamNodeCount; i++)
+    if (display->oamNodeCount > 0) {
+        arr = (void **)display->oamNodes;
+        for (i = 0; i < display->oamNodeCount; i++)
             if (arr[i])
                 OamNode_Destroy(arr[i]);
         MenuMem_Free(arr);
     }
 
-    if (d->bgLayerCount > 0) {
-        arr = (void **)d->bgLayers;
-        for (i = 0; i < d->bgLayerCount; i++)
+    if (display->bgLayerCount > 0) {
+        arr = (void **)display->bgLayers;
+        for (i = 0; i < display->bgLayerCount; i++)
             if (arr[i])
                 BgLayer_Free(arr[i]);
         MenuMem_Free(arr);
     }
 
-    MenuMem_Free(d);
+    MenuMem_Free(display);
 }

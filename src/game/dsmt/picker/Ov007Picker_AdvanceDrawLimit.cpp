@@ -14,7 +14,7 @@ static inline int GetProgressThreshold(const Ov007StrokePath *path, int k) {
 }
 
 int Ov007Picker::AdvanceDrawLimit(int x) {
-    Ov007StrokePath *obj;
+    Ov007StrokePath *strokePath;
     int i;
     int j;
     int *arr;
@@ -22,31 +22,31 @@ int Ov007Picker::AdvanceDrawLimit(int x) {
     limitFraction = 0x1000;
     i = limitGroup;
     if (i < groupCount) {
-        obj = groups[i];
+        strokePath = groups[i];
         j = limitIndex;
-        if (x >= GetProgressThreshold(obj, j)) {
+        if (x >= GetProgressThreshold(strokePath, j)) {
             for (;;) {
                 limitIndex += 1;
                 j = limitIndex;
-                if (j >= obj->pointCount) {
+                if (j >= strokePath->pointCount) {
                     limitGroup += 1;
                     {
                         int cnt = groupCount;
                         if (limitGroup >= cnt) {
                             limitGroup = cnt;
-                            limitIndex = obj->pointCount;
+                            limitIndex = strokePath->pointCount;
                             return 2;
                         }
                     }
                     limitIndex = 0;
                     return 1;
                 }
-                if (x < GetProgressThreshold(obj, j))
+                if (x < GetProgressThreshold(strokePath, j))
                     break;
             }
         }
         if (j > 0) {
-            arr = obj->progressThresholds;
+            arr = strokePath->progressThresholds;
             d = arr[j] - x;
             den = arr[j] - arr[j - 1];
             if (den == 0)

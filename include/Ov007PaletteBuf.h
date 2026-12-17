@@ -9,7 +9,7 @@
  * keeps three in paletteBufs. PaletteBuf_Reload copies 0x40 bytes of
  * colours from source into colors, or clears them when source is 0;
  * PaletteBuf_Blend blends two buffers' colours into a third and
- * PaletteBuf_LoadToonTable hands colors to func_020555a4 as the toon table. */
+ * PaletteBuf_LoadToonTable hands colors to G3X_SetToonTable as the toon table. */
 typedef struct Ov007PaletteBuf {
     const void *source; /* 0x00 */
     u16 colors[0x20];   /* 0x04 */

@@ -7,33 +7,33 @@ extern "C" void AnimPlayer_Free(void *p);
 /* Frees a model record: the four animation players go back through
    AnimPlayer_Free, the buffers and the record through
    MenuMem_Free. */
-void Model_Destroy(Ov007Model *m) {
-    if (m->boneAnim) {
-        AnimPlayer_Free(m->boneAnim);
-        m->boneAnim = 0;
+void Model_Destroy(Ov007Model *model) {
+    if (model->boneAnim) {
+        AnimPlayer_Free(model->boneAnim);
+        model->boneAnim = 0;
     }
-    if (m->texSrtAnim) {
-        AnimPlayer_Free(m->texSrtAnim);
-        m->texSrtAnim = 0;
+    if (model->texSrtAnim) {
+        AnimPlayer_Free(model->texSrtAnim);
+        model->texSrtAnim = 0;
     }
-    if (m->texSeqAnim) {
-        AnimPlayer_Free(m->texSeqAnim);
-        m->texSeqAnim = 0;
+    if (model->texSeqAnim) {
+        AnimPlayer_Free(model->texSeqAnim);
+        model->texSeqAnim = 0;
     }
-    if (m->blendAnim) {
-        AnimPlayer_Free(m->blendAnim);
-        m->blendAnim = 0;
+    if (model->blendAnim) {
+        AnimPlayer_Free(model->blendAnim);
+        model->blendAnim = 0;
     }
-    if (m->blendBuffer) {
-        MenuMem_Free(m->blendBuffer);
-        m->blendBuffer = 0;
+    if (model->blendBuffer) {
+        MenuMem_Free(model->blendBuffer);
+        model->blendBuffer = 0;
     }
-    if (m->nextTransforms) {
-        MenuMem_Free(m->nextTransforms);
-        m->nextTransforms = 0;
+    if (model->nextTransforms) {
+        MenuMem_Free(model->nextTransforms);
+        model->nextTransforms = 0;
     }
-    MenuMem_Free(m->materialTexParams);
-    MenuMem_Free(m->transforms);
-    MenuMem_Free(m->model);
-    MenuMem_Free(m);
+    MenuMem_Free(model->materialTexParams);
+    MenuMem_Free(model->transforms);
+    MenuMem_Free(model->model);
+    MenuMem_Free(model);
 }

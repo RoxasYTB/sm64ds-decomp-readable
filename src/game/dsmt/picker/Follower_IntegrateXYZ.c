@@ -3,21 +3,21 @@
 
 /* One damped Euler step in x, y and z, the 3D form of Follower_IntegrateXY;
  * here the direct path replaces velocity with the damped force. */
-void Follower_IntegrateXYZ(Ov007Follower *f, int damping, int shift) {
-    if ((f->flags & 1) == 0) {
-        VEC_MultAdd(-damping, &f->velocity, &f->force, &f->force);
-        if (f->invMass == 0x1000) {
-            f->velocity.x = f->force.x >> shift;
-            f->velocity.y = f->force.y >> shift;
-            f->velocity.z = f->force.z >> shift;
+void Follower_IntegrateXYZ(Ov007Follower *follower, int damping, int shift) {
+    if ((follower->flags & 1) == 0) {
+        VEC_MultAdd(-damping, &follower->velocity, &follower->force, &follower->force);
+        if (follower->invMass == 0x1000) {
+            follower->velocity.x = follower->force.x >> shift;
+            follower->velocity.y = follower->force.y >> shift;
+            follower->velocity.z = follower->force.z >> shift;
         } else {
-            VEC_MultAdd(f->invMass >> shift, &f->force, &f->velocity, &f->velocity);
+            VEC_MultAdd(follower->invMass >> shift, &follower->force, &follower->velocity, &follower->velocity);
         }
-        f->target->x += f->velocity.x >> shift;
-        f->target->y += f->velocity.y >> shift;
-        f->target->z += f->velocity.z >> shift;
+        follower->target->x += follower->velocity.x >> shift;
+        follower->target->y += follower->velocity.y >> shift;
+        follower->target->z += follower->velocity.z >> shift;
     }
-    f->force.z = 0;
-    f->force.y = f->force.z;
-    f->force.x = f->force.y;
+    follower->force.z = 0;
+    follower->force.y = follower->force.z;
+    follower->force.x = follower->force.y;
 }
