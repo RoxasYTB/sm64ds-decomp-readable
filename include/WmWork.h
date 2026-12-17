@@ -67,7 +67,7 @@ typedef struct WmStartConnectCallback {
  *   scanContinue    cleared by MBi_CommEnd; scanning stops when 0
  *   scanNextChannel when set, changeScanChannel steps WMScanParam.channel
  *   uname, gname    MB_Init (MB_Init) copies the MBUserInfo name and
- *                   its static L"multiboot" (data_0209a084, stepped as it is
+ *                   its static L"multiboot" (sGameNameReadPtr, stepped as it is
  *                   read) into them; its loops run up to 10 and 16 halfwords,
  *                   so the user name can overrun into gname
  *   status.mp_flag  MBi_ParentCallback starts MP on CONNECTED while it is 0

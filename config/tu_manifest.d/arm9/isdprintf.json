@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "One contiguous ten-function run, 0x0206a928..0x0206ca7c, bounded by CTRDG_Proc below and the debug-console output sink run above. The formatter calls the soft-double, radix, padding and string helpers; those helpers have no consumers outside this run.",
-    "The run owns the contiguous rodata at 0x02086880..0x020868a0: the shared sixteen-space padding table read by func_0206c9f4 and the formatter's null/zero strings. Folding removes the previous split in which func_0206a928 had to host data_02086880 for another shard."
+    "The run owns the contiguous rodata at 0x02086880..0x020868a0: the shared sixteen-space padding table read by ISDi_WritePadding and the formatter's null/zero strings. Folding removes the previous split in which ISDi_VFormat had to host sIsdPadSpaces for another shard."
   ],
   "sections": [
     {
@@ -29,70 +29,70 @@
   ],
   "functions": [
     {
-      "symbol": "func_0206a928",
+      "symbol": "ISDi_VFormat",
       "address": "0x0206a928",
       "size": "0x00001360",
       "legacy_source": "src/unnamed/arm9/0206/func_0206a928.c",
       "ordinal": 0
     },
     {
-      "symbol": "func_0206bc8c",
+      "symbol": "ISDi_SoftDoubleLeadingDigit",
       "address": "0x0206bc8c",
       "size": "0x00000128",
       "legacy_source": "src/unnamed/arm9/0206/func_0206bc8c.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_0206bdb4",
+      "symbol": "ISDi_SoftDoubleDiv10",
       "address": "0x0206bdb4",
       "size": "0x00000490",
       "legacy_source": "src/unnamed/arm9/0206/func_0206bdb4.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_0206c244",
+      "symbol": "ISDi_SoftDoubleMul10",
       "address": "0x0206c244",
       "size": "0x000002d8",
       "legacy_source": "src/unnamed/arm9/0206/func_0206c244.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_0206c51c",
+      "symbol": "ISDi_SoftDoubleAdd",
       "address": "0x0206c51c",
       "size": "0x00000398",
       "legacy_source": "src/unnamed/arm9/0206/func_0206c51c.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_0206c8b4",
+      "symbol": "ISDi_SoftDoubleExponent",
       "address": "0x0206c8b4",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/arm9/0206/func_0206c8b4.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_0206c90c",
+      "symbol": "ISDi_SoftDoubleSign",
       "address": "0x0206c90c",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/arm9/0206/func_0206c90c.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_0206c93c",
+      "symbol": "ISDi_DivideByRadix",
       "address": "0x0206c93c",
       "size": "0x000000b8",
       "legacy_source": "src/unnamed/arm9/0206/func_0206c93c.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_0206c9f4",
+      "symbol": "ISDi_WritePadding",
       "address": "0x0206c9f4",
       "size": "0x00000050",
       "legacy_source": "src/unnamed/arm9/0206/func_0206c9f4.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_0206ca44",
+      "symbol": "ISDi_StrLen",
       "address": "0x0206ca44",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/arm9/0206/func_0206ca44.c",
@@ -101,30 +101,30 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a0a0",
+      "symbol": "sIsdFormatActionTable",
       "address": "0x0209a0a0",
       "size": "0x90",
       "binding": "STB_GLOBAL",
-      "evidence": "Eight parser-state rows of nine class actions. func_0206a928 indexes it as data_0209a0a0[state - 1][cls]."
+      "evidence": "Eight parser-state rows of nine class actions. ISDi_VFormat indexes it as sIsdFormatActionTable[state - 1][cls]."
     },
     {
-      "symbol": "data_0209a130",
+      "symbol": "sIsdFormatCharClassTable",
       "address": "0x0209a130",
       "size": "0x200",
       "binding": "STB_GLOBAL",
-      "evidence": "Class of each byte. func_0206a928 indexes it by the current character."
+      "evidence": "Class of each byte. ISDi_VFormat indexes it by the current character."
     }
   ],
   "rodata": [
     {
-      "symbol": "data_02086880",
+      "symbol": "sIsdPadSpaces",
       "address": "0x02086880",
       "size": "0x00000014",
       "binding": "STB_GLOBAL",
-      "evidence": "Sixteen spaces plus padding; func_0206c9f4 copies them through the stream callback in chunks for field-width padding."
+      "evidence": "Sixteen spaces plus padding; ISDi_WritePadding copies them through the stream callback in chunks for field-width padding."
     },
     {
-      "symbol": "data_02086894",
+      "symbol": "sIsdNullString",
       "address": "0x02086894",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
@@ -134,7 +134,7 @@
   "bss": [],
   "compiler_only_output": [],
   "notes": [
-    "#pragma defer_codegen off is load-bearing: it makes the opt_common_subs off/on brackets positional and emits the functions in ROM-ascending source order. func_0206a928's symbol size is 0x1360 and its section carries the final zero pad word through the range end at 0x0206bc8c."
+    "#pragma defer_codegen off is load-bearing: it makes the opt_common_subs off/on brackets positional and emits the functions in ROM-ascending source order. ISDi_VFormat's symbol size is 0x1360 and its section carries the final zero pad word through the range end at 0x0206bc8c."
   ],
   "verification": {
     "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",

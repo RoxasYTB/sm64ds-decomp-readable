@@ -28,7 +28,7 @@
 
 extern "C" {
 
-char data_0209a048[] = "rom";
+char sFsRomArchiveName[] = "rom";
 
 /* The ROM archive state (private/fs_rom.h): the DMA channel and card lock
    reads use, the two overlay tables, and the archive itself. */
@@ -101,7 +101,7 @@ void FSi_InitRom(u32 default_dma_no) {
         const CARDRomRegion *const fat = CARD_GetRomRegionFAT();
 
         FS_InitArchive(&fsi_arc_rom);
-        FS_RegisterArchiveName(&fsi_arc_rom, data_0209a048, 3);
+        FS_RegisterArchiveName(&fsi_arc_rom, sFsRomArchiveName, 3);
 
         if (fnt->offset == 0xffffffff || fnt->offset == 0 || fat->offset == 0xffffffff ||
             fat->offset == 0) {

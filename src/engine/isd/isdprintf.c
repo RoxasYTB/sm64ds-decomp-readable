@@ -65,12 +65,12 @@ static inline u64 shr_n_add(u64 x, int n, int *pj) {
 }
 
 /* Action for each parser state and class, then the class of each byte. */
-u16 data_0209a0a0[8][9] = {
+u16 sIsdFormatActionTable[8][9] = {
     0, 2, 3, 1, 4, 0, 2, 6, 7, 0, 2, 3, 0, 4, 0, 2, 6, 7, 0, 3, 3, 0, 4, 0,
     0, 6, 7, 0, 5, 5, 0, 0, 0, 0, 6, 7, 0, 5, 5, 0, 0, 0, 0, 6, 7, 0, 0, 0,
     0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-u16 data_0209a130[0x100] = {
+u16 sIsdFormatCharClassTable[0x100] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     6, 0, 0, 6, 0, 3, 0, 0, 0, 0, 5, 6, 0, 6, 4, 0, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 8, 8, 8, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0,
@@ -80,32 +80,32 @@ u16 data_0209a130[0x100] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
-extern const char data_02086880[20];
-extern const char data_02086894[12];
+extern const char sIsdPadSpaces[20];
+extern const char sIsdNullString[12];
 
-void func_0206a928(struct Stream *ctx, const char *fmt, int **ap);
+void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap);
 /* Extract the leading decimal digit from a positive soft-double. */
-int func_0206bc8c(u64 d);
+int ISDi_SoftDoubleLeadingDigit(u64 d);
 /* Divide a soft-double by ten; mode 0 is the comparison form. */
-u64 func_0206bdb4(u64 d, int mode);
-u64 func_0206c244(u64 d);
+u64 ISDi_SoftDoubleDiv10(u64 d, int mode);
+u64 ISDi_SoftDoubleMul10(u64 d);
 /* Add two non-negative soft-doubles. */
-u64 func_0206c51c(u64 a, u64 b);
+u64 ISDi_SoftDoubleAdd(u64 a, u64 b);
 /* Read the biased exponent from a soft-double bit pattern. */
-int func_0206c8b4(u64 x);
+int ISDi_SoftDoubleExponent(u64 x);
 /* Read the sign bit from a soft-double bit pattern. */
-int func_0206c90c(u64 x);
+int ISDi_SoftDoubleSign(u64 x);
 /* Divide by the small radixes used by the formatter. */
-unsigned int func_0206c93c(unsigned int x, unsigned int base);
+unsigned int ISDi_DivideByRadix(unsigned int x, unsigned int base);
 /* Write field-padding spaces through the output callback. */
-void func_0206c9f4(struct Stream *s, unsigned int n);
+void ISDi_WritePadding(struct Stream *s, unsigned int n);
 /* strlen for the formatter's byte-oriented string accesses. */
-int func_0206ca44(const char *s);
+int ISDi_StrLen(const char *s);
 
 /* Format one variadic debug message in 64-byte chunks. */
 /* Load-bearing: this body's retail instruction selection leaves common subexpressions in place. */
 #pragma opt_common_subs off
-void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
+void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap) {
     int conv;
     int isg;
     int npfx;
@@ -185,8 +185,8 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
             continue;
         }
 
-        cls = data_0209a130[c] & 0xff;
-        act = data_0209a0a0[state - 1][cls] & 0xff;
+        cls = sIsdFormatCharClassTable[c] & 0xff;
+        act = sIsdFormatActionTable[state - 1][cls] & 0xff;
         switch (act) {
         case 0:
             break;
@@ -303,17 +303,17 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
             *ap += 1;
             s = (char *)(*ap)[-1];
             if (s == 0)
-                s = data_02086894;
-            len = func_0206ca44(s);
+                s = sIsdNullString;
+            len = ISDi_StrLen(s);
             left = flags & 1;
             if (!left) {
                 if (len < width)
-                    func_0206c9f4(ctx, width - len);
+                    ISDi_WritePadding(ctx, width - len);
             }
             ctx->fn(ctx, s, len);
             if (left) {
                 if (len < width)
-                    func_0206c9f4(ctx, width - len);
+                    ISDi_WritePadding(ctx, width - len);
             }
             break;
         }
@@ -375,7 +375,7 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
                 else if (prec > 58)
                     prec = 58;
                 while (prec-- > 0 || n != 0) {
-                    q = func_0206c93c(n, radix);
+                    q = ISDi_DivideByRadix(n, radix);
                     dig = n - q * radix + '0';
                     if (dig > '9')
                         dig += letteroff;
@@ -435,10 +435,10 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
                 }
                 len = buf + 63 - p;
                 if (w > 0 && !(flags & 5))
-                    func_0206c9f4(ctx, w);
+                    ISDi_WritePadding(ctx, w);
                 ctx->fn(ctx, p + 1, len);
                 if (w > 0 && (flags & 1))
-                    func_0206c9f4(ctx, w);
+                    ISDi_WritePadding(ctx, w);
                 break;
             }
         case 8:
@@ -473,16 +473,16 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
             v = d;
             if (width > 60)
                 fwidth = 60;
-            if (func_0206c8b4(v) < 0x3ff) {
+            if (ISDi_SoftDoubleExponent(v) < 0x3ff) {
                 exp = 0;
-                while (func_0206c8b4(v) < 0x3ff) {
-                    v = func_0206c244(v);
+                while (ISDi_SoftDoubleExponent(v) < 0x3ff) {
+                    v = ISDi_SoftDoubleMul10(v);
                     exp--;
                 }
-            } else if (func_0206c8b4(func_0206bdb4(v, 0)) >= 0x3ff) {
+            } else if (ISDi_SoftDoubleExponent(ISDi_SoftDoubleDiv10(v, 0)) >= 0x3ff) {
                 exp = 0;
-                while (func_0206c8b4(func_0206bdb4(v, 0)) >= 0x3ff) {
-                    v = func_0206bdb4(v, 1);
+                while (ISDi_SoftDoubleExponent(ISDi_SoftDoubleDiv10(v, 0)) >= 0x3ff) {
+                    v = ISDi_SoftDoubleDiv10(v, 1);
                     exp++;
                 }
             } else {
@@ -519,8 +519,8 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
                 d = v;
             r = 0x4014000000000000ULL;
             for (fi = 0; fi <= nfrac; fi++)
-                r = func_0206bdb4(r, 1);
-            d = func_0206c51c(d, r);
+                r = ISDi_SoftDoubleDiv10(r, 1);
+            d = ISDi_SoftDoubleAdd(d, r);
             if (e8 <= 1) {
                 if (isg == 0 || exp != 0) {
                     if (exp >= 0) {
@@ -530,8 +530,8 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
                         epos = 0;
                     }
                     for (j = 0; j < 3; j++) {
-                        ech = exp - func_0206c93c(exp, 10) * 10 + '0';
-                        exp = func_0206c93c(exp, 10);
+                        ech = exp - ISDi_DivideByRadix(exp, 10) * 10 + '0';
+                        exp = ISDi_DivideByRadix(exp, 10);
                         WRITE8(fp, ech);
                         fp--;
                         ndig++;
@@ -548,8 +548,8 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
             v2 = d;
             k = 0;
             while (nfrac > 0) {
-                v2 = func_0206c244(v2);
-                ch = (u8)(func_0206bc8c(v2) + '0');
+                v2 = ISDi_SoftDoubleMul10(v2);
+                ch = (u8)(ISDi_SoftDoubleLeadingDigit(v2) + '0');
                 b = frac + k;
                 WRITE8(b, ch);
                 if (READ8(b) < '0') {
@@ -580,22 +580,22 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
             lim = 58 - prec;
             while (exp > lim) {
                 nz++;
-                d = func_0206bdb4(d, 1);
+                d = ISDi_SoftDoubleDiv10(d, 1);
                 exp--;
             }
-            ch = (u8)(func_0206bc8c(d) + '0');
+            ch = (u8)(ISDi_SoftDoubleLeadingDigit(d) + '0');
             if (ch < '0')
                 ch = '0';
-            d = func_0206bdb4(d, 0);
+            d = ISDi_SoftDoubleDiv10(d, 0);
             c = (u8)ch;
             WRITE8(fp, c);
             fp--;
             ndig++;
-            while (func_0206c8b4(d) >= 0x3ff) {
-                ch = (u8)(func_0206bc8c(d) + '0');
+            while (ISDi_SoftDoubleExponent(d) >= 0x3ff) {
+                ch = (u8)(ISDi_SoftDoubleLeadingDigit(d) + '0');
                 if (ch < '0')
                     ch = '0';
-                d = func_0206bdb4(d, 0);
+                d = ISDi_SoftDoubleDiv10(d, 0);
                 c = (u8)ch;
                 WRITE8(fp, c);
                 fp--;
@@ -631,12 +631,12 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
             }
             len = buf + 63 - fp;
             if (fwidth > 0 && !(flags & 5))
-                func_0206c9f4(ctx, fwidth);
+                ISDi_WritePadding(ctx, fwidth);
             while (len > 0) {
                 fp++;
                 if (READ8(fp) == '.') {
                     while (nz > 0) {
-                        ctx->fn(ctx, data_02086894 + 8, 1);
+                        ctx->fn(ctx, sIsdNullString + 8, 1);
                         nz--;
                     }
                 }
@@ -644,7 +644,7 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
                 len--;
             }
             if (fwidth > 0 && (flags & 1))
-                func_0206c9f4(ctx, fwidth);
+                ISDi_WritePadding(ctx, fwidth);
             break;
         }
         state = 0;
@@ -652,10 +652,10 @@ void func_0206a928(struct Stream *ctx, const char *fmt, int **ap) {
     if (nbuf != 0)
         ctx->fn(ctx, buf, nbuf);
 }
-/* Load-bearing: restoring the default here keeps func_0206bdb4's retail body. */
+/* Load-bearing: restoring the default here keeps ISDi_SoftDoubleDiv10's retail body. */
 #pragma opt_common_subs on
 
-int func_0206bc8c(u64 d) {
+int ISDi_SoftDoubleLeadingDigit(u64 d) {
     unsigned digit;
     int max;
     int j;
@@ -668,7 +668,7 @@ int func_0206bc8c(u64 d) {
     int count;
     char *q;
 
-    exp = func_0206c8b4(d);
+    exp = ISDi_SoftDoubleExponent(d);
     mant = 0;
     q = (char *)(&d);
     q = pad(q, 6);
@@ -697,7 +697,7 @@ int func_0206bc8c(u64 d) {
     return digit;
 }
 
-u64 func_0206bdb4(u64 d, int mode) {
+u64 ISDi_SoftDoubleDiv10(u64 d, int mode) {
     int sign;
     int exp;
     u64 m;
@@ -719,8 +719,8 @@ u64 func_0206bdb4(u64 d, int mode) {
     u64 s;
     int b;
 
-    sign = func_0206c90c(d);
-    exp = func_0206c8b4(d);
+    sign = ISDi_SoftDoubleSign(d);
+    exp = ISDi_SoftDoubleExponent(d);
     m = 0;
     q = (char *)(&d);
     q = pad(q, 6);
@@ -833,7 +833,7 @@ u64 func_0206bdb4(u64 d, int mode) {
 /* Multiply a soft-double by ten. */
 /* Load-bearing: this body's retail instruction selection leaves common subexpressions in place; later bodies are unaffected. */
 #pragma opt_common_subs off
-u64 func_0206c244(u64 d) {
+u64 ISDi_SoftDoubleMul10(u64 d) {
     int sign;
     int exp;
     int i;
@@ -845,8 +845,8 @@ u64 func_0206c244(u64 d) {
     char *q;
     char *p;
 
-    sign = func_0206c90c(d);
-    exp = func_0206c8b4(d);
+    sign = ISDi_SoftDoubleSign(d);
+    exp = ISDi_SoftDoubleExponent(d);
     {
         u64 *pm = &mant;
         *pm = 0;
@@ -894,7 +894,7 @@ u64 func_0206c244(u64 d) {
     return out;
 }
 
-u64 func_0206c51c(u64 a, u64 b) {
+u64 ISDi_SoftDoubleAdd(u64 a, u64 b) {
     int tmp;
     int expb;
     int i;
@@ -909,11 +909,11 @@ u64 func_0206c51c(u64 a, u64 b) {
     int exp;
 
     {
-        tmp = func_0206c8b4(a);
+        tmp = ISDi_SoftDoubleExponent(a);
         manta = 0;
         exp = tmp;
     }
-    expb = func_0206c8b4(b);
+    expb = ISDi_SoftDoubleExponent(b);
     mantb = 0;
     q = (char *)(&a);
     q = pad(q, 6);
@@ -987,7 +987,7 @@ u64 func_0206c51c(u64 a, u64 b) {
     return out;
 }
 
-int func_0206c8b4(u64 x) {
+int ISDi_SoftDoubleExponent(u64 x) {
     int hi, lo;
 
     hi = ReadByteExp((u8 *)&x + 7);
@@ -996,7 +996,7 @@ int func_0206c8b4(u64 x) {
     return ((hi & 0x7f) << 4) + (lo >> 4);
 }
 
-int func_0206c90c(u64 x) {
+int ISDi_SoftDoubleSign(u64 x) {
     char *q = (char *)&x + 7;
     int hi;
     if ((int)q & 1)
@@ -1006,7 +1006,7 @@ int func_0206c90c(u64 x) {
     return hi & 0x80;
 }
 
-unsigned int func_0206c93c(unsigned int x, unsigned int base) {
+unsigned int ISDi_DivideByRadix(unsigned int x, unsigned int base) {
     unsigned int q, lo, hi;
     switch (base) {
     case 2:
@@ -1031,17 +1031,17 @@ unsigned int func_0206c93c(unsigned int x, unsigned int base) {
     return 0;
 }
 
-void func_0206c9f4(struct Stream *self, unsigned int n) {
+void ISDi_WritePadding(struct Stream *self, unsigned int n) {
     while (n != 0) {
         int chunk = 16;
         if (n < 16)
             chunk = n;
-        self->fn(self, data_02086880, chunk);
+        self->fn(self, sIsdPadSpaces, chunk);
         n -= chunk;
     }
 }
 
-int func_0206ca44(const char *s) {
+int ISDi_StrLen(const char *s) {
     unsigned p = (unsigned)s;
     int count = 0;
     while (ReadByteStr((const void *)p) != 0) {
@@ -1051,12 +1051,12 @@ int func_0206ca44(const char *s) {
     return count;
 }
 
-/* Sixteen spaces: func_0206c9f4 writes them through the stream callback up
+/* Sixteen spaces: ISDi_WritePadding writes them through the stream callback up
    to 16 bytes at a time to pad fields to width. */
-const char data_02086880[20] = "                ";
+const char sIsdPadSpaces[20] = "                ";
 
 /* The printf %s fallback for a null argument, then the single-character
    zero string the float conversions pad with, at +8. */
-const char data_02086894[12] = {
+const char sIsdNullString[12] = {
     '(', 'n', 'u', 'l', 'l', ')', 0, 0, '0', 0, 0, 0,
 };

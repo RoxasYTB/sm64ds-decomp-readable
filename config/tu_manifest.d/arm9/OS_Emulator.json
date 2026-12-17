@@ -55,7 +55,7 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a040",
+      "symbol": "OSi_ConsoleTypeCache",
       "address": "0x0209a040",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -68,7 +68,7 @@
   "notes": [
     "Hand-assembled, following arm9/FS_Rom: tu_map cannot segment arm9/main.",
     "func_0205865c and func_02058690 were renamed OSi_IsRunOnDebugger and OSi_GetDeviceType from their bodies in this change. symbols/actor_renames.tsv records the evidence. OS_IsRunOnEmulator was named the same way earlier, in batch 31.",
-    "Text-only. data_0209a040 (OSi_ConsoleTypeCache) keeps its address name and owner."
+    "Text-only. OSi_ConsoleTypeCache (OSi_ConsoleTypeCache) keeps its address name and owner."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

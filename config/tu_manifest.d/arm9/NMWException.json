@@ -10,7 +10,7 @@
     "DATA: the word at 0x0209a6fc holds 0x02073220 (dthandler) in the ROM and is read by terminate, the only code in the tree that refers to it. MSL's NMWException.cp declares `static terminate_handler thandler = dthandler;` beside dthandler and terminate, so the three belong to one file.",
     "SOURCE ORDER: mwccarm emits .text in reverse source order; MSL defines dthandler before terminate, and dthandler sits above terminate here.",
     "BOTTOM EDGE: __register_global_object (0x020731dc), which MSL keeps in global_destructor_chain.c and Spirit Tracks' decomp gives a file of its own with __global_destructor_chain's .bss.",
-    "TOP EDGE: func_0207322c (0x0207322c) returns the address of the soft-float status word data_020aa3f4, which is not exception-handling code."
+    "TOP EDGE: func_0207322c (0x0207322c) returns the address of the soft-float status word gSoftFpStatus, which is not exception-handling code."
   ],
   "sections": [
     {

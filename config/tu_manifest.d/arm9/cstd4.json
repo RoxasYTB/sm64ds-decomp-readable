@@ -255,7 +255,7 @@
       "source": "0x0209a34c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020aa2d4",
+      "symbol": "stdin_buff",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020aa2d4"
@@ -265,7 +265,7 @@
       "source": "0x0209a354",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020aa2d4",
+      "symbol": "stdin_buff",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020aa2d4"
@@ -305,7 +305,7 @@
       "source": "0x0209a398",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020aa1d4",
+      "symbol": "stdout_buff",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020aa1d4"
@@ -315,7 +315,7 @@
       "source": "0x0209a3a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020aa1d4",
+      "symbol": "stdout_buff",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020aa1d4"
@@ -355,7 +355,7 @@
       "source": "0x0209a3e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020aa0d4",
+      "symbol": "stderr_buff",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020aa0d4"
@@ -365,7 +365,7 @@
       "source": "0x0209a3ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020aa0d4",
+      "symbol": "stderr_buff",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020aa0d4"

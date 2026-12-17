@@ -239,14 +239,14 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_020a60a4",
+      "symbol": "sSubBGExtPltt",
       "address": "0x020a60a4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "BG ext-palette bank saved across BeginLoadBG"
     },
     {
-      "symbol": "data_020a60a8",
+      "symbol": "sSubOBJExtPltt",
       "address": "0x020a60a8",
       "size": "0x4",
       "binding": "STB_GLOBAL",

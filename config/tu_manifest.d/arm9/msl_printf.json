@@ -73,28 +73,28 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a5fc",
+      "symbol": "sInfUpperString",
       "address": "0x0209a5fc",
       "size": "0x4",
       "evidence": "Positive infinity spelling.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209a600",
+      "symbol": "sInfLowerString",
       "address": "0x0209a600",
       "size": "0x4",
       "evidence": "Positive infinity spelling, lower case.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209a604",
+      "symbol": "sNegNanUpperString",
       "address": "0x0209a604",
       "size": "0x8",
       "evidence": "Negative NaN spelling.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209a60c",
+      "symbol": "sNegNanLowerString",
       "address": "0x0209a60c",
       "size": "0x8",
       "evidence": "Negative NaN spelling, lower case.",
@@ -104,7 +104,7 @@
   "bss": [],
   "rodata": [
     {
-      "symbol": "data_02086a58",
+      "symbol": "__msl_ctype_map",
       "address": "0x02086a58",
       "size": "0x00000108",
       "binding": "STB_GLOBAL",

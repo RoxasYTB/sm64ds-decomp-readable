@@ -7,8 +7,8 @@
  * mwccarm emits .text in reverse source order, so the file reads from the
  * top of the run down: init, set callback, terminate, IRQ handler.
  *
- * leftovers: the pulled-out flag and the callback word (data_020a89a0,
- * data_020a89a4) keep their address names.
+ * The pulled-out flag and the callback word carry pret's card_pullOut.c
+ * names, CARDi_IsPulledOutFlag and CARD_UserCallback.
  */
 #include "nitro/os/system.h"
 #include "nitro/os/interrupt.h"
@@ -24,8 +24,8 @@ void GameCardIREQMCHandler(void);
 }
 
 extern "C" {
-extern u8 data_020a89a0[];         /* set once the card has been pulled */
-extern CARDPulledOutCallback data_020a89a4; /* nonzero return: terminate */
+extern u8 CARDi_IsPulledOutFlag[];         /* set once the card has been pulled */
+extern CARDPulledOutCallback CARD_UserCallback; /* nonzero return: terminate */
 }
 
 extern "C" {
@@ -40,7 +40,7 @@ void CARD_InitPulledOutCallback(void) {
 
 // Register the game's pull-out callback.
 void CARD_SetPulledOutCallback(CARDPulledOutCallback callback) {
-    data_020a89a4 = callback;
+    CARD_UserCallback = callback;
 }
 
 // Tell the ARM7 the card is gone, then stop for good.
@@ -56,9 +56,9 @@ namespace IRQ {
 
 // The card interrupt: flag it, then terminate unless the callback says no.
 void GameCardIREQMCHandler() {
-    CARDPulledOutCallback callback = data_020a89a4;
+    CARDPulledOutCallback callback = CARD_UserCallback;
     int result = 1;
-    *(int *)data_020a89a0 = result;
+    *(int *)CARDi_IsPulledOutFlag = result;
     if (callback)
         result = callback();
     if (result == 0)
@@ -69,5 +69,5 @@ void GameCardIREQMCHandler() {
 }
 
 /* The pulled-out flag and the game callback word after it. One object;
-   data_020a89a4 is an interior label. */
-u8 data_020a89a0[8];
+   CARD_UserCallback is an interior label. */
+u8 CARDi_IsPulledOutFlag[8];

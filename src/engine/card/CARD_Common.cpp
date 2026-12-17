@@ -40,13 +40,13 @@ extern "C" {
 
 /* The file's bss, in the SDK's own layout: the request block ARM7 reads
  * and answers in, the card common state, then the card thread's 0x400-byte
- * stack, whose top is the first word past it (data_020a8760's address). */
+ * stack, whose top is the first word past it (gCurrentBackupSpec's address). */
 CARDiCommandArg cardi_arg;
 CARDiCommon cardi_common;
 u32 cardi_thread_stack[0x100];
 /* The word just past cardi_thread_stack: its address is the stack's top. */
 struct CardBackupSpec;
-extern struct CardBackupSpec *data_020a8760;
+extern struct CardBackupSpec *gCurrentBackupSpec;
 
 typedef int BOOL;
 
@@ -150,7 +150,7 @@ void CARDi_InitCommon(void) {
     p->lock_queue = 0;
     p->busy_q = 0;
     p->priority = CARD_THREAD_PRIORITY_DEFAULT;
-    OS_CreateThread(&p->thread, CARDi_TaskThread, 0, &data_020a8760, 0x400, p->priority);
+    OS_CreateThread(&p->thread, CARDi_TaskThread, 0, &gCurrentBackupSpec, 0x400, p->priority);
     OS_WakeupThreadDirect(&p->thread);
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_FS, CARDi_OnFifoRecv);
 }

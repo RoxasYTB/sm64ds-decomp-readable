@@ -30,24 +30,24 @@ extern "C" {
 /* sCallbackTable: eight {callback, argument, id} rows. C linkage so mwcc
  * does not emit an empty __sinit for this zero-filled POD array. */
 #pragma cplusplus off
-AlarmCallback data_020a7f60[SND_ALARM_COUNT];
+AlarmCallback sCallbackTable[SND_ALARM_COUNT];
 #pragma cplusplus on
 
 void SND_AlarmInit(void) {
     for (s32 i = 0; i < SND_ALARM_COUNT; i++) {
-        data_020a7f60[i].cb = 0;
-        data_020a7f60[i].data = 0;
-        data_020a7f60[i].id = 0;
+        sCallbackTable[i].cb = 0;
+        sCallbackTable[i].data = 0;
+        sCallbackTable[i].id = 0;
     }
 }
 
 void SNDi_IncAlarmId(u32 idx) {
-    AlarmCallback *ac = &data_020a7f60[idx];
+    AlarmCallback *ac = &sCallbackTable[idx];
     ac->id++;
 }
 
 u8 SNDi_SetAlarmHandler(u32 idx, SNDAlarmCallback cb, void *data) {
-    AlarmCallback *ac = &data_020a7f60[idx];
+    AlarmCallback *ac = &sCallbackTable[idx];
     ac->cb = cb;
     ac->data = data;
     ac->id++;
@@ -55,7 +55,7 @@ u8 SNDi_SetAlarmHandler(u32 idx, SNDAlarmCallback cb, void *data) {
 }
 
 void SNDi_CallAlarmHandler(s32 idx) {
-    AlarmCallback *ac = &data_020a7f60[idx & 0xff];
+    AlarmCallback *ac = &sCallbackTable[idx & 0xff];
     if (((idx >> 8) & 0xff) != ac->id)
         return;
     if (ac->cb == 0)

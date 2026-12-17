@@ -71,28 +71,28 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_020a63a0",
+      "symbol": "OSi_UserExceptionHandler",
       "address": "0x020a63a0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "OSi_UserExceptionHandler"
     },
     {
-      "symbol": "data_020a63a4",
+      "symbol": "OSi_UserExceptionHandlerArg",
       "address": "0x020a63a4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "argument passed with the user handler"
     },
     {
-      "symbol": "data_020a63a8",
+      "symbol": "OSi_DebuggerHandler",
       "address": "0x020a63a8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "OSi_DebuggerHandler"
     },
     {
-      "symbol": "data_020a63ac",
+      "symbol": "OSi_ExContext",
       "address": "0x020a63ac",
       "size": "0x80",
       "binding": "STB_GLOBAL",
@@ -104,7 +104,7 @@
   "notes": [
     "Hand-assembled, following arm9/OS_Thread and arm9/OS_Arena: tu_map cannot segment arm9/main.",
     "Every symbol was renamed from its func_ name to the SDK name in this change (symbols/actor_renames.tsv records the evidence).",
-    "Text-only: OSi_UserExceptionHandler (data_020a63a0), its arg (data_020a63a4), OSi_DebuggerHandler (data_020a63a8) and OSi_ExContext (data_020a63ac) stay externs. The file claims no data."
+    "Text-only: OSi_UserExceptionHandler (OSi_UserExceptionHandler), its arg (OSi_UserExceptionHandlerArg), OSi_DebuggerHandler (OSi_DebuggerHandler) and OSi_ExContext (OSi_ExContext) stay externs. The file claims no data."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

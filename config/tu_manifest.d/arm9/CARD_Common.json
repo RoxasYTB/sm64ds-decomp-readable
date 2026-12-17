@@ -116,7 +116,7 @@
       "address": "0x020a8180",
       "size": "0x1e0",
       "binding": "STB_GLOBAL",
-      "evidence": "NitroSDK CARDiCommon (card_common.c), this SDK's 0x1e0 layout ending in backup_cache_page_buf; data_020a81bc is an interior label. Every function in the run reads it through cardi_common."
+      "evidence": "NitroSDK CARDiCommon (card_common.c), this SDK's 0x1e0 layout ending in backup_cache_page_buf; sCardiCommonThread is an interior label. Every function in the run reads it through cardi_common."
     },
     {
       "symbol": "cardi_thread_stack",
@@ -131,7 +131,7 @@
   "notes": [
     "Hand-assembled, following arm9/MI_Memory, arm9/OS_SpinLock and arm9/CTRDG_Common: tu_map cannot segment arm9/main.",
     "Every symbol was renamed from its func_ name to the SDK name in this change (symbols/actor_renames.tsv records the evidence).",
-    "Text-only: cardi_common (cardi_common), cardi_arg (cardi_arg) and cardi_thread_stack (ends at data_020a8760) stay externs. The file claims no data.",
+    "Text-only: cardi_common (cardi_common), cardi_arg (cardi_arg) and cardi_thread_stack (ends at gCurrentBackupSpec) stay externs. The file claims no data.",
     "CARDi_LockResource / CARDi_UnlockResource are static in pret; here they keep external linkage like every other arm9 symbol, and they stay out of line either way."
   ],
   "verification": {

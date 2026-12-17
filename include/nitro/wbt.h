@@ -58,9 +58,9 @@ typedef struct WBTBlockInfo {
     u8 user_id[WBT_USER_ID_LEN]; /* 0x08 */
 } WBTBlockInfo;
 
-/* A node of the registered-block list whose head func_02065ae0 returns
- * (data_020a94d0). WBT_RegisterBlock appends one, WBT_UnregisterBlock unlinks
- * one by id, WBT_NumOfRegisteredBlock counts them, and func_02065a94 searches
+/* A node of the registered-block list whose head WBTi_GetBlockInfoListHead returns
+ * (sBlockInfoList). WBT_RegisterBlock appends one, WBT_UnregisterBlock unlinks
+ * one by id, WBT_NumOfRegisteredBlock counts them, and WBTi_FindBlockInfo searches
  * the list by id. */
 typedef struct WBTBlockInfoList {
     WBTBlockInfo data_info;        /* 0x00 */

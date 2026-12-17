@@ -1,0 +1,7 @@
+N10	main	0x0209a5ec	sNegInfUpperString	ROM "-INF", MSL printf.c float2str/double2hex literal (siblings sInfUpperString.. named by N9)
+N10	main	0x0209a5f4	sNegInfLowerString	ROM "-inf", MSL printf.c literal
+N10	main	0x0209a614	sNanUpperString	ROM "NAN", MSL printf.c literal
+N10	main	0x0209a618	sNanLowerString	ROM "nan", MSL printf.c literal
+N10	main	0x0209a61c	sHexZeroString	ROM "0x0p0", MSL printf.c double2hex result for 0.0
+N10	main	0x020a7fc0	SNDi_SharedWork	NitroSDK SND_work.c name (pret); SND_Command.cpp and SND_Work.cpp already comment it so
+N10	main	0x0207322c	__rt_fp_status_addr	ARM C library runtime: returns the address of the soft-float status word (gSoftFpStatus); __ieee_status reads it

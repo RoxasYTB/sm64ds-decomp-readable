@@ -8,9 +8,9 @@
   "boundary_evidence": [
     "contiguous linker run: 0x0206a600..0x0206a928, 5 functions, gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all marked `complete`).",
     "REFERENCE ORDER: pret's pokediamond has the Nitro SDK's ctrdg_proc.c as CTRDG_proc.s, whose functions run, by address, CTRDGi_CallbackForSetPhi, CTRDG_TerminateForPulledOut, CTRDGi_PulledOutCallback, CTRDGi_CallbackForInitModuleInfo, CTRDGi_InitModuleInfo, CTRDG_Init. This run is the same list in the same order without CTRDGi_CallbackForSetPhi; each member has its counterpart's body shape, and CTRDGi_CallbackForInitModuleInfo and CTRDG_Init match theirs statement for statement.",
-    "DATA: that file's .bss in pret runs InitModuleInfo's flag, CallbackForSetPhi's flag, CTRDG_Init's flag, isOnTerminate, the pulled-out hook, then the header copy. Here, with the two words only the newer code uses gone, it is data_020a9de4 (the flag func_0206a6d0 sets), data_020a9de8 (CTRDG_Init's), data_020a9dec (the hook func_0206a634 calls and CTRDG_Init clears) and data_020a9e00 (the header copy func_0206a6d0 fills).",
+    "DATA: that file's .bss in pret runs InitModuleInfo's flag, CallbackForSetPhi's flag, CTRDG_Init's flag, isOnTerminate, the pulled-out hook, then the header copy. Here, with the two words only the newer code uses gone, it is sCtrdgModuleInfoInitialized (the flag func_0206a6d0 sets), sCtrdgInitialized (CTRDG_Init's), CTRDG_UserCallback (the hook func_0206a634 calls and CTRDG_Init clears) and sCtrdgHeader (the header copy func_0206a6d0 fills).",
     "BOTTOM EDGE: CTRDGi_InitCommon (0x0206a5c0..0x0206a600) is the top of ctrdg_common.c (arm9/CTRDG_Common).",
-    "TOP EDGE: func_0206a928 (0x0206a928, 0x1360 bytes) is a formatted-output routine, not cartridge code."
+    "TOP EDGE: ISDi_VFormat (0x0206a928, 0x1360 bytes) is a formatted-output routine, not cartridge code."
   ],
   "sections": [
     {

@@ -89,7 +89,7 @@
       "ordinal": 8
     },
     {
-      "symbol": "func_02071708",
+      "symbol": "__count_trailing_zerol",
       "address": "0x02071708",
       "size": "0x0000007c",
       "legacy_source": "src/unnamed/arm9/0207/func_02071708.c",
@@ -98,147 +98,147 @@
   ],
   "data": [
     {
-      "symbol": "data_0209a628",
+      "symbol": "sTwoExpNeg64Digits",
       "address": "0x0209a628",
       "size": "0x2e",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"542101086242...\""
     },
     {
-      "symbol": "data_0209a658",
+      "symbol": "sTwoExpNeg53Digits",
       "address": "0x0209a658",
       "size": "0x27",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"111022302462...\""
     },
     {
-      "symbol": "data_0209a680",
+      "symbol": "sTwoExpNeg32Digits",
       "address": "0x0209a680",
       "size": "0x18",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"232830643653...\""
     },
     {
-      "symbol": "data_0209a698",
+      "symbol": "sTwoExpNeg16Digits",
       "address": "0x0209a698",
       "size": "0xd",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"152587890625\""
     },
     {
-      "symbol": "data_0209a6a8",
+      "symbol": "sTwoExpNeg8Digits",
       "address": "0x0209a6a8",
       "size": "0x7",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"390625\""
     },
     {
-      "symbol": "data_0209a6b0",
+      "symbol": "sTwoExpNeg7Digits",
       "address": "0x0209a6b0",
       "size": "0x6",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"78125\""
     },
     {
-      "symbol": "data_0209a6b8",
+      "symbol": "sTwoExpNeg6Digits",
       "address": "0x0209a6b8",
       "size": "0x6",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"15625\""
     },
     {
-      "symbol": "data_0209a6c0",
+      "symbol": "sTwoExpNeg5Digits",
       "address": "0x0209a6c0",
       "size": "0x5",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"3125\""
     },
     {
-      "symbol": "data_0209a6c8",
+      "symbol": "sTwoExpNeg4Digits",
       "address": "0x0209a6c8",
       "size": "0x4",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"625\""
     },
     {
-      "symbol": "data_0209a6cc",
+      "symbol": "sTwoExpNeg3Digits",
       "address": "0x0209a6cc",
       "size": "0x4",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"125\""
     },
     {
-      "symbol": "data_0209a6d0",
+      "symbol": "sTwoExpNeg2Digits",
       "address": "0x0209a6d0",
       "size": "0x3",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"25\""
     },
     {
-      "symbol": "data_0209a6d4",
+      "symbol": "sTwoExpNeg1Digits",
       "address": "0x0209a6d4",
       "size": "0x2",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"5\" (also its odd-n factor)"
     },
     {
-      "symbol": "data_0209a6d8",
+      "symbol": "sTwoExp0Digits",
       "address": "0x0209a6d8",
       "size": "0x2",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"1\""
     },
     {
-      "symbol": "data_0209a6dc",
+      "symbol": "sTwoExp1Digits",
       "address": "0x0209a6dc",
       "size": "0x2",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"2\" (also its odd-n factor)"
     },
     {
-      "symbol": "data_0209a6e0",
+      "symbol": "sTwoExp2Digits",
       "address": "0x0209a6e0",
       "size": "0x2",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"4\""
     },
     {
-      "symbol": "data_0209a6e4",
+      "symbol": "sTwoExp3Digits",
       "address": "0x0209a6e4",
       "size": "0x2",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"8\""
     },
     {
-      "symbol": "data_0209a6e8",
+      "symbol": "sTwoExp4Digits",
       "address": "0x0209a6e8",
       "size": "0x3",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"16\""
     },
     {
-      "symbol": "data_0209a6ec",
+      "symbol": "sTwoExp5Digits",
       "address": "0x0209a6ec",
       "size": "0x3",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"32\""
     },
     {
-      "symbol": "data_0209a6f0",
+      "symbol": "sTwoExp6Digits",
       "address": "0x0209a6f0",
       "size": "0x3",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"64\""
     },
     {
-      "symbol": "data_0209a6f4",
+      "symbol": "sTwoExp7Digits",
       "address": "0x0209a6f4",
       "size": "0x4",
       "binding": "STB_LOCAL",
       "evidence": "__two_exp's digit-string literal \"128\""
     },
     {
-      "symbol": "data_0209a6f8",
+      "symbol": "sTwoExp8Digits",
       "address": "0x0209a6f8",
       "size": "0x4",
       "binding": "STB_LOCAL",
@@ -251,114 +251,114 @@
   "defined_symbol_renames": [
     {
       "from": "@408",
-      "to": "data_0209a628",
+      "to": "sTwoExpNeg64Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @409: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@409",
-      "to": "data_0209a658",
+      "to": "sTwoExpNeg53Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @410: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@410",
-      "to": "data_0209a680",
+      "to": "sTwoExpNeg32Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @411: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@411",
-      "to": "data_0209a698",
+      "to": "sTwoExpNeg16Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @412: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@412",
-      "to": "data_0209a6a8",
+      "to": "sTwoExpNeg8Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @413: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@413",
-      "to": "data_0209a6b0",
+      "to": "sTwoExpNeg7Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @414: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@414",
-      "to": "data_0209a6b8",
+      "to": "sTwoExpNeg6Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @415: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@415",
-      "to": "data_0209a6c0",
+      "to": "sTwoExpNeg5Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @416: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@416",
-      "to": "data_0209a6c8",
+      "to": "sTwoExpNeg4Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @417: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@417",
-      "to": "data_0209a6cc",
+      "to": "sTwoExpNeg3Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @418: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@418",
-      "to": "data_0209a6d0",
+      "to": "sTwoExpNeg2Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @419: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@419",
-      "to": "data_0209a6d4",
+      "to": "sTwoExpNeg1Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @420: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@420",
-      "to": "data_0209a6d8",
+      "to": "sTwoExp0Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @421: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@421",
-      "to": "data_0209a6dc",
+      "to": "sTwoExp1Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @422: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@422",
-      "to": "data_0209a6e0",
+      "to": "sTwoExp2Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @423: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@423",
-      "to": "data_0209a6e4",
+      "to": "sTwoExp3Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @424: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@424",
-      "to": "data_0209a6e8",
+      "to": "sTwoExp4Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @425: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@425",
-      "to": "data_0209a6ec",
+      "to": "sTwoExp5Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @426: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@426",
-      "to": "data_0209a6f0",
+      "to": "sTwoExp6Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @427: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@427",
-      "to": "data_0209a6f4",
+      "to": "sTwoExp7Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @428: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     },
     {
       "from": "@428",
-      "to": "data_0209a6f8",
+      "to": "sTwoExp8Digits",
       "evidence": "compiler string literal: mwcc numbers __two_exp's literals @409..@429 in source order, and those numbers are already defined by overlay symbols.txt rows, so every literal keeps its configured address name | Re-keyed from @429: dropping __timesdec's laundered exponent pointer renumbers the literals -1 (measured)"
     }
   ],
   "notes": [
     "Hand-assembled, not generated by `tubuild.py create`: tu_map cannot segment arm9/main. The schema follows arm9/MI_Memory.",
     "C bodies are deferred and emitted in reverse, so the source reads top-down in the reverse of ROM order.",
-    "Text-only: the digit tables __two_exp reads (data_0209a628..data_0209a6f8) stay extern."
+    "Text-only: the digit tables __two_exp reads (sTwoExpNeg64Digits..sTwoExp8Digits) stay extern."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

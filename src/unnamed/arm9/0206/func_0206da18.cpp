@@ -2,7 +2,7 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive:
 // IRQ/CPSR control -- IRQ-disable (I bit, 0x80) toggle with dual entry points
 // and an indirect literal-pool jump to the shared body). No C to decompile to.
-// Per asm policy. Sibling of matched func_0206da64 (CP15 variant).
+// Per asm policy. Sibling of matched CP15_EnableMPUGetPrev (CP15 variant).
 // The shared body starts at +0x18. mwccarm rejects a local label as an `ldr =`
 // operand ("illegal constant expression"), so the literal names it as an offset
 // from this function's own symbol; the word resolves to 0x0206da30 in the link.

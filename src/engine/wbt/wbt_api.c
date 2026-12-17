@@ -7,104 +7,117 @@
 #include "nitro/wbt.h"
 #include "private/arm9_wbt.h"
 
-/* data_020a94c0 is the terminal ARM9 .bss blob below; these labels are
+/* sWbtBssTail is the terminal ARM9 .bss blob below; these labels are
  * interior views of it which the linker script also exposes to other TUs. */
 typedef struct {
     int initialized;
     u8 rest[0xf5c];
 } WbtBssBlob;
 
-extern WbtBssBlob data_020a94c0;
-extern u8 data_020a94c4;
-extern s16 data_020a94c8;
-extern s16 data_020a94cc;
-extern WBTBlockInfoList *data_020a94d0;
-extern WBTWork data_020a94d4;
-extern WBTCommand data_020a9570;
+extern WbtBssBlob sWbtBssTail;
+extern u8 sCommandCounter;
+extern s16 sPeerPacketSize;
+extern s16 sOwnPacketSize;
+extern WBTBlockInfoList *sBlockInfoList;
+extern WBTWork sWbtWork;
+extern WBTCommand sQueuedCommand;
 
-void func_02063ea8(WBTWork *work, int a, int b, int c);
-int func_02064fe8(void *dst, unsigned short b, char c);
+void WBTi_ParsePacket(WBTWork *work, int a, int b, int c);
+int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c);
 
-WBTBlockInfoList *func_02065a94(int key);
-void func_02065ad0(WBTBlockInfoList *list);
-WBTBlockInfoList *func_02065ae0(void);
-int func_02065af0(WBTCommand *thiz);
-WBTCommand *func_02065b88(void);
-WBTWork *func_02065b94(void);
-void func_02065ba0(int v);
-void func_02065bb0(int v);
-int func_02065bc0(void);
-int func_02065bd0(void);
-void func_02065be0(void);
-void func_02065bf4(void);
-int func_02065c1c(void);
+WBTBlockInfoList *WBTi_FindBlockInfo(int key);
+void WBTi_SetBlockInfoListHead(WBTBlockInfoList *list);
+WBTBlockInfoList *WBTi_GetBlockInfoListHead(void);
+int WBTi_QueueCommand(WBTCommand *thiz);
+WBTCommand *WBTi_GetQueuedCommand(void);
+WBTWork *WBTi_GetWork(void);
+void WBTi_SetOwnPacketSize(int v);
+void WBTi_SetPeerPacketSize(int v);
+int WBTi_GetOwnPacketSize(void);
+int WBTi_GetPeerPacketSize(void);
+void WBTi_ResetCommandCounter(void);
+void WBTi_NextCommandCounter(void);
+int WBTi_GetCommandCounter(void);
 
-int func_02065c1c(void) {
-    return data_020a94c4;
+/* The counter the next started command takes. */
+int WBTi_GetCommandCounter(void) {
+    return sCommandCounter;
 }
 
-void func_02065bf4(void) {
-    data_020a94c4++;
-    if (data_020a94c4 == 0) {
-        data_020a94c4++;
+/* Step the command counter, skipping 0. */
+void WBTi_NextCommandCounter(void) {
+    sCommandCounter++;
+    if (sCommandCounter == 0) {
+        sCommandCounter++;
     }
 }
 
-void func_02065be0(void) {
-    data_020a94c4 = 0;
+/* Reset the command counter. */
+void WBTi_ResetCommandCounter(void) {
+    sCommandCounter = 0;
 }
 
-int func_02065bd0(void) {
-    return data_020a94c8;
+/* Receive payload size per packet (WBT_SetPacketSize's recv size less the header). */
+int WBTi_GetPeerPacketSize(void) {
+    return sPeerPacketSize;
 }
 
-int func_02065bc0(void) {
-    return data_020a94cc;
+/* Send payload size per packet (WBT_SetPacketSize's send size less the header). */
+int WBTi_GetOwnPacketSize(void) {
+    return sOwnPacketSize;
 }
 
-void func_02065bb0(int v) {
-    data_020a94c8 = v;
+/* Set the receive payload size per packet. */
+void WBTi_SetPeerPacketSize(int v) {
+    sPeerPacketSize = v;
 }
 
-void func_02065ba0(int v) {
-    data_020a94cc = v;
+/* Set the send payload size per packet. */
+void WBTi_SetOwnPacketSize(int v) {
+    sOwnPacketSize = v;
 }
 
-WBTWork *func_02065b94(void) {
-    return &data_020a94d4;
+/* The library's WBTWork. */
+WBTWork *WBTi_GetWork(void) {
+    return &sWbtWork;
 }
 
-WBTCommand *func_02065b88(void) {
-    return &data_020a9570;
+/* The queued command slot. */
+WBTCommand *WBTi_GetQueuedCommand(void) {
+    return &sQueuedCommand;
 }
 
-int func_02065af0(WBTCommand *thiz) {
+/* Copy a command into the queued slot; 0 if WBT is not initialized or the slot is taken. */
+int WBTi_QueueCommand(WBTCommand *thiz) {
     OSIntrMode saved = OS_DisableInterrupts();
     WBTCommand *r;
-    if (data_020a94c0.initialized != 1) {
+    if (sWbtBssTail.initialized != 1) {
         OS_RestoreInterrupts(saved);
         return 0;
     }
-    r = func_02065b88();
+    r = WBTi_GetQueuedCommand();
     if (r == 0 || r->command != WBT_CMD_REQ_NONE) {
         OS_RestoreInterrupts(saved);
         return 0;
     }
-    MI_CpuCopy32(thiz, &data_020a9570, 0x9c);
+    MI_CpuCopy32(thiz, &sQueuedCommand, 0x9c);
     OS_RestoreInterrupts(saved);
     return 1;
 }
 
-WBTBlockInfoList *func_02065ae0(void) {
-    return data_020a94d0;
+/* Head of the registered-block list. */
+WBTBlockInfoList *WBTi_GetBlockInfoListHead(void) {
+    return sBlockInfoList;
 }
 
-void func_02065ad0(WBTBlockInfoList *list) {
-    data_020a94d0 = list;
+/* Set the head of the registered-block list. */
+void WBTi_SetBlockInfoListHead(WBTBlockInfoList *list) {
+    sBlockInfoList = list;
 }
 
-WBTBlockInfoList *func_02065a94(int key) {
-    WBTBlockInfoList *p = func_02065ae0();
+/* The registered block with this id, or 0. */
+WBTBlockInfoList *WBTi_FindBlockInfo(int key) {
+    WBTBlockInfoList *p = WBTi_GetBlockInfoListHead();
     while (p != 0) {
         if (p->data_info.id == key)
             return p;
@@ -113,17 +126,17 @@ WBTBlockInfoList *func_02065a94(int key) {
     return 0;
 }
 
-int data_0209a074 = -1;
+int sOwnAid = -1;
 
 /* NitroSDK WBT_SetOwnAid and WBT_GetOwnAid: this console's aid, 0 on the
  * parent (WBT_InitParent), -1 before a child has one (WBT_InitChild,
  * WBT_End). */
 void WBT_SetOwnAid(int aid) {
-    data_0209a074 = aid;
+    sOwnAid = aid;
 }
 
 int WBT_GetOwnAid(void) {
-    return data_0209a074;
+    return sOwnAid;
 }
 
 int WBT_AidbitmapToAid(u16 aid_bmp) {
@@ -135,24 +148,24 @@ int WBT_AidbitmapToAid(u16 aid_bmp) {
 }
 
 int WBT_CalcPacketbitmapSize(int a) {
-    int d = func_02065bd0();
+    int d = WBTi_GetPeerPacketSize();
     int n = (a % d != 0 ? 1 : 0) + a / d;
     int r = (n & 0x1f ? 1 : 0) + (n >> 5);
     return r << 2;
 }
 
 int WBT_SetPacketSize(int a, int b) {
-    int x = func_02065b94()->cmd.command;
+    int x = WBTi_GetWork()->cmd.command;
     if (x == WBT_CMD_REQ_GET_BLOCK || x == WBT_CMD_REQ_GET_BLOCKINFO)
         return 0;
-    func_02065ba0(a - 0xe);
-    func_02065bb0(b - 0xe);
+    WBTi_SetOwnPacketSize(a - 0xe);
+    WBTi_SetPeerPacketSize(b - 0xe);
     return 1;
 }
 
 int WBT_NumOfRegisteredBlock(void) {
     int n = 0;
-    WBTBlockInfoList *p = func_02065ae0();
+    WBTBlockInfoList *p = WBTi_GetBlockInfoListHead();
     if (p != 0) {
         do {
             p = p->next;
@@ -165,10 +178,10 @@ int WBT_NumOfRegisteredBlock(void) {
 int WBT_RegisterBlock(WBTBlockInfoList *block_info_list, u32 block_id, const void *user_id,
                       const void *data_ptr, int data_size, u16 permission_bmp) {
     OSIntrMode irq = OS_DisableInterrupts();
-    if (func_02065ae0() == 0) {
-        func_02065ad0(block_info_list);
+    if (WBTi_GetBlockInfoListHead() == 0) {
+        WBTi_SetBlockInfoListHead(block_info_list);
     } else {
-        WBTBlockInfoList *p = func_02065ae0();
+        WBTBlockInfoList *p = WBTi_GetBlockInfoListHead();
         WBTBlockInfoList *nx = p->next;
         if (nx != 0) {
             do {
@@ -195,7 +208,7 @@ int WBT_RegisterBlock(WBTBlockInfoList *block_info_list, u32 block_id, const voi
 
 WBTBlockInfoList *WBT_UnregisterBlock(u32 block_id) {
     OSIntrMode saved = (0, OS_DisableInterrupts());
-    WBTBlockInfoList *head = func_02065ae0();
+    WBTBlockInfoList *head = WBTi_GetBlockInfoListHead();
     WBTBlockInfoList *cur;
     WBTBlockInfoList *prev;
     if (head == 0) {
@@ -203,7 +216,7 @@ WBTBlockInfoList *WBT_UnregisterBlock(u32 block_id) {
         return 0;
     }
     if (head->data_info.id == block_id) {
-        func_02065ad0(head->next);
+        WBTi_SetBlockInfoListHead(head->next);
         OS_RestoreInterrupts(saved);
         return head;
     }
@@ -230,7 +243,7 @@ void WBT_RequestSync(u16 target_bmp, WBTCallback callback) {
     cmd.command = WBT_CMD_REQ_SYNC;
     cmd.target_bmp = target_bmp;
     cmd.callback = callback;
-    func_02065af0(&cmd);
+    WBTi_QueueCommand(&cmd);
 }
 
 /* NitroSDK WBT_GetBlockInfo: WBT_GetBlock's REQ_GET_BLOCK built as
@@ -245,7 +258,7 @@ void WBT_GetBlockInfo(u16 target_bmp, int index, const void *recv_buf_table, WBT
     cmd.u.get.block_id = index;
     cmd.u.get.recv_data_size = sizeof(WBTBlockInfo);
     MI_CpuCopy32(recv_buf_table, cmd.u.get.recv_buf_table, sizeof(cmd.u.get.recv_buf_table));
-    func_02065af0(&cmd);
+    WBTi_QueueCommand(&cmd);
 }
 
 /* NitroSDK WBT_GetBlock: queue a REQ_GET_BLOCK command asking the peers
@@ -261,7 +274,7 @@ void WBT_GetBlock(u16 target_bmp, u32 block_id, const void *recv_buf_table, u32 
     cmd.u.get.recv_data_size = recv_size;
     MI_CpuCopy32(recv_buf_table, cmd.u.get.recv_buf_table, sizeof(cmd.u.get.recv_buf_table));
     MI_CpuCopy32(pkt_bmp_table, cmd.u.get.pkt_bmp_table, sizeof(cmd.u.get.pkt_bmp_table));
-    func_02065af0(&cmd);
+    WBTi_QueueCommand(&cmd);
 }
 
 /* NitroSDK WBT_PutUserData: queue a REQ_USER_DATA command that sends the
@@ -276,108 +289,114 @@ int WBT_PutUserData(u16 target_bmp, const void *data, s32 size, WBTCallback call
     cmd.callback = callback;
     MI_CpuCopy8(data, cmd.u.user_data.data, size);
     cmd.u.user_data.size = (u8)size;
-    return func_02065af0(&cmd);
+    return WBTi_QueueCommand(&cmd);
 }
 
-int data_0209a070 = 1;
+int sLastServedAid = 1;
 
-int func_02065538(void *buf, int size) {
+/* Parent's packet for one MP send: replies to each child in aid order, the
+ * running and queued commands, then a round-robin block packet; else WAIT. */
+int WBTi_MakeParentSendPacket(void *buf, int size) {
     int r;
     int i;
-    WBTWork *work = func_02065b94();
+    WBTWork *work = WBTi_GetWork();
 
     for (i = 1; i < 16; i++) {
-        r = func_02063d3c(work, i, buf, size);
+        r = WBTi_TryResUserData(work, i, buf, size);
         if (r)
             return r;
     }
 
     for (i = 1; i < 16; i++) {
-        r = func_02063e08(work, i, buf, size);
+        r = WBTi_TryResSync(work, i, buf, size);
         if (r)
             return r;
     }
 
     for (i = 1; i < 16; i++) {
-        r = func_02063ae4(work, i, buf, size);
+        r = WBTi_TryResGetBlockInfo(work, i, buf, size);
         if (r)
             return r;
     }
 
     for (i = 1; i < 16; i++) {
-        r = func_02063da0(work, i, buf, size);
+        r = WBTi_TryResGetBlockDone(work, i, buf, size);
         if (r)
             return r;
     }
 
-    r = func_02063980(work, buf, size);
+    r = WBTi_ContinueCommand(work, buf, size);
     if (r)
         return r;
 
-    r = func_02063718(work, buf, size);
+    r = WBTi_StartQueuedCommand(work, buf, size);
     if (r)
         return r;
 
-    i = data_0209a070;
+    i = sLastServedAid;
     do {
         i = i + 1;
         if (i > 0xf) {
             i = 1;
         }
-        r = func_02063bc4(work, i, buf, size);
+        r = WBTi_TryResGetBlock(work, i, buf, size);
         if (r) {
-            data_0209a070 = i;
+            sLastServedAid = i;
             return r;
         }
-    } while (i != data_0209a070);
+    } while (i != sLastServedAid);
 
-    return func_02064fe8(buf, 0xfffe, 0);
+    return WBTi_WriteReqWaitPacket(buf, 0xfffe, 0);
 }
 
-void func_02065500(int a, int b, int c) {
+/* Parse a child's packet (aid, buffer, size). */
+void WBTi_ParentRecvPacket(int a, int b, int c) {
     if (c <= 0)
         return;
-    func_02063ea8(func_02065b94(), a, b, c);
+    WBTi_ParsePacket(WBTi_GetWork(), a, b, c);
 }
 
-void func_020654d0(int a, int b) {
-    func_02063ea8(func_02065b94(), 0, a, b);
+/* Parse the parent's packet (aid 0). */
+void WBTi_ChildRecvPacket(int a, int b) {
+    WBTi_ParsePacket(WBTi_GetWork(), 0, a, b);
 }
 
-int func_020653cc(void *buf, int size) {
+/* Child's packet for one MP send: replies to the parent, the running and
+ * queued commands; else WAIT. */
+int WBTi_MakeChildSendPacket(void *buf, int size) {
     int r;
-    WBTWork *work = func_02065b94();
-    r = func_02063d3c(work, 0, buf, size);
+    WBTWork *work = WBTi_GetWork();
+    r = WBTi_TryResUserData(work, 0, buf, size);
     if (r)
         return r;
-    r = func_02063e08(work, 0, buf, size);
+    r = WBTi_TryResSync(work, 0, buf, size);
     if (r)
         return r;
-    r = func_02063ae4(work, 0, buf, size);
+    r = WBTi_TryResGetBlockInfo(work, 0, buf, size);
     if (r)
         return r;
-    r = func_02063da0(work, 0, buf, size);
+    r = WBTi_TryResGetBlockDone(work, 0, buf, size);
     if (r)
         return r;
-    r = func_02063bc4(work, 0, buf, size);
+    r = WBTi_TryResGetBlock(work, 0, buf, size);
     if (r)
         return r;
-    r = func_02063980(work, buf, size);
+    r = WBTi_ContinueCommand(work, buf, size);
     if (r)
         return r;
-    r = func_02063718(work, buf, size);
+    r = WBTi_StartQueuedCommand(work, buf, size);
     if (r)
         return r;
-    return func_02064fe8(buf, 0xffff, 0);
+    return WBTi_WriteReqWaitPacket(buf, 0xffff, 0);
 }
 
 /* NitroSDK WBT_InitParent(send_packet_size, recv_packet_size, callback): once
- * (data_020a94c0), store 0 through WBT_SetOwnAid (a child stores -1), reset
- * the running and system commands of the WBTWork that func_02065b94 returns,
+ * (sWbtBssTail), store 0 through WBT_SetOwnAid (a child stores -1), reset
+ * the running and system commands of the WBTWork that WBTi_GetWork returns,
  * make callback the system command's callback, forget each peer's last
- * command counter, queue an empty command (func_02065af0 copies its 0x9c
+ * command counter, queue an empty command (WBTi_QueueCommand copies its 0x9c
  * bytes into queued_cmd), and set the two packet sizes less the 0xe-byte
- * header (func_02065ba0, func_02065bb0). func_02040c34 passes the file-share
+ * header (WBTi_SetOwnPacketSize, WBTi_SetPeerPacketSize). func_02040c34 passes the file-share
  * packet sizes and WFSi_OnParentSystemCallback, the file-share parent's callback. */
 void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback callback) {
     OSIntrMode saved = OS_DisableInterrupts();
@@ -385,14 +404,14 @@ void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback call
     WBTWork *work;
     WBTCommand cmd;
 
-    if (data_020a94c0.initialized == 1) {
+    if (sWbtBssTail.initialized == 1) {
         OS_RestoreInterrupts(saved);
         return;
     }
-    data_020a94c0.initialized = 1;
+    sWbtBssTail.initialized = 1;
     WBT_SetOwnAid(0);
-    func_02065ad0(0);
-    work = func_02065b94();
+    WBTi_SetBlockInfoListHead(0);
+    work = WBTi_GetWork();
     work->cmd.command = WBT_CMD_REQ_NONE;
     work->cmd.target_bmp = 0;
     work->cmd.peer_bmp = 0;
@@ -407,10 +426,10 @@ void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback call
         i++;
     } while (i < 16);
     cmd.command = WBT_CMD_REQ_NONE;
-    func_02065af0(&cmd);
-    func_02065be0();
-    func_02065ba0(send_packet_size - 0xe);
-    func_02065bb0(recv_packet_size - 0xe);
+    WBTi_QueueCommand(&cmd);
+    WBTi_ResetCommandCounter();
+    WBTi_SetOwnPacketSize(send_packet_size - 0xe);
+    WBTi_SetPeerPacketSize(recv_packet_size - 0xe);
     OS_RestoreInterrupts(saved);
 }
 
@@ -424,14 +443,14 @@ void WBT_InitChild(WBTCallback callback) {
     WBTWork *work;
     WBTCommand cmd;
 
-    if (data_020a94c0.initialized == 1) {
+    if (sWbtBssTail.initialized == 1) {
         OS_RestoreInterrupts(saved);
         return;
     }
-    data_020a94c0.initialized = 1;
+    sWbtBssTail.initialized = 1;
     WBT_SetOwnAid(-1);
-    func_02065ad0(0);
-    work = func_02065b94();
+    WBTi_SetBlockInfoListHead(0);
+    work = WBTi_GetWork();
     work->cmd.command = WBT_CMD_REQ_NONE;
     work->cmd.target_bmp = 0;
     work->cmd.peer_bmp = 0;
@@ -444,33 +463,33 @@ void WBT_InitChild(WBTCallback callback) {
         work->peer[i].last_cmd_counter = 0;
     }
     cmd.command = WBT_CMD_REQ_NONE;
-    func_02065af0(&cmd);
-    func_02065be0();
-    func_02065ba0(0);
-    func_02065bb0(0);
+    WBTi_QueueCommand(&cmd);
+    WBTi_ResetCommandCounter();
+    WBTi_SetOwnPacketSize(0);
+    WBTi_SetPeerPacketSize(0);
     OS_RestoreInterrupts(saved);
 }
 
 /* NitroSDK WBT_End: the teardown twin of WBT_InitParent (WBT_InitParent) and
- * WBT_InitChild (WBT_InitChild). Once initialized (data_020a94c0), clear the
+ * WBT_InitChild (WBT_InitChild). Once initialized (sWbtBssTail), clear the
  * flag, store -1 through WBT_SetOwnAid (the parent stores 0 there, a child -1),
- * reset the running and system commands of the WBTWork that func_02065b94
+ * reset the running and system commands of the WBTWork that WBTi_GetWork
  * returns, forget each peer's last command counter, queue an empty command
- * (func_02065af0 copies its 0x9c bytes into queued_cmd) and set both packet
- * sizes (func_02065ba0, func_02065bb0) to -1. */
+ * (WBTi_QueueCommand copies its 0x9c bytes into queued_cmd) and set both packet
+ * sizes (WBTi_SetOwnPacketSize, WBTi_SetPeerPacketSize) to -1. */
 void WBT_End(void) {
     OSIntrMode saved = OS_DisableInterrupts();
     WBTWork *work;
     int i;
     WBTCommand cmd;
-    if (data_020a94c0.initialized == 0) {
+    if (sWbtBssTail.initialized == 0) {
         OS_RestoreInterrupts(saved);
         return;
     }
-    data_020a94c0.initialized = 0;
+    sWbtBssTail.initialized = 0;
     WBT_SetOwnAid(-1);
-    func_02065ad0(0);
-    work = func_02065b94();
+    WBTi_SetBlockInfoListHead(0);
+    work = WBTi_GetWork();
     work->cmd.command = WBT_CMD_REQ_NONE;
     work->cmd.target_bmp = 0;
     work->cmd.peer_bmp = 0;
@@ -483,22 +502,22 @@ void WBT_End(void) {
         work->peer[i].last_cmd_counter = 0;
     }
     cmd.command = WBT_CMD_REQ_NONE;
-    func_02065af0(&cmd);
-    func_02065be0();
-    func_02065ba0(-1);
-    func_02065bb0(-1);
+    WBTi_QueueCommand(&cmd);
+    WBTi_ResetCommandCounter();
+    WBTi_SetOwnPacketSize(-1);
+    WBTi_SetPeerPacketSize(-1);
     OS_RestoreInterrupts(saved);
 }
 
 /* The tail of the ARM9 .bss: the WBT child-thread state at the base, then a
    WM block and newlib's __cs/__atexit/signal state. One object so the
    configured interior labels keep their addresses. */
-WbtBssBlob data_020a94c0;
+WbtBssBlob sWbtBssTail;
 
 int WBT_MpParentSendHook(void *sendbuf, int send_size) {
     unsigned short r = 0;
     if (send_size > 0 && sendbuf != 0) {
-        r = func_02065538(sendbuf, send_size);
+        r = WBTi_MakeParentSendPacket(sendbuf, send_size);
     }
     return r;
 }
@@ -510,7 +529,7 @@ void WBT_MpParentRecvHook(int a, int b, int c) {
         return;
     if (b == 0xffff)
         return;
-    func_02065500(c, a, b);
+    WBTi_ParentRecvPacket(c, a, b);
 }
 
 /* No return statement when there is no room or no buffer: the ROM returns
@@ -520,7 +539,7 @@ void WBT_MpParentRecvHook(int a, int b, int c) {
  * otherwise takes; WBT_MpParentSendHook returns 0 on the same path. */
 int WBT_MpChildSendHook(void *sendbuf, int send_size) {
     if (send_size > 0 && sendbuf != 0)
-        return func_020653cc(sendbuf, send_size);
+        return WBTi_MakeChildSendPacket(sendbuf, send_size);
 }
 
 void WBT_MpChildRecvHook(int a, int b) {
@@ -530,5 +549,5 @@ void WBT_MpChildRecvHook(int a, int b) {
         return;
     if (b == 0xffff)
         return;
-    func_020654d0(a, b);
+    WBTi_ChildRecvPacket(a, b);
 }

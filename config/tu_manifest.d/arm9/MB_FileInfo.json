@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "One contiguous run of the Nitro SDK's mb_fileinfo.c, 0x0206736c..0x02067ee4: 10 functions, gapless in config/arm9/delinks.txt. Each is identified by its body against ntrtwl/NitroSDK libraries/mb/src/mb_fileinfo.c, and seven of the ten compile byte-identical from the SDK's own text (IsAbleToLoad, MBi_IsAbleToRecv, MBi_get_blockinfo, MBi_MakeBlockInfoTable, MBi_SetSegmentInfo, MBi_ReadSegmentHeader, MBi_MakeDownloadFileInfo); MB_GetSegmentLength, MB_ReadSegment and MB_RegisterFile are the same functions before the SDK added the segment cache.",
     "Order: mwccarm emits the bodies in reverse. The SDK's file order of the surviving functions is MB_GetSegmentLength, MB_ReadSegment, MBi_ReadSegmentHeader, MB_RegisterFile, MBi_MakeDownloadFileInfo, MBi_SetSegmentInfo, MBi_MakeBlockInfoTable, MBi_get_blockinfo, MBi_IsAbleToRecv, IsAbleToLoad, and the ROM holds exactly that reversed. MB_UnregisterFile and MBi_get_blocknum, which sit between them in the SDK, are absent: nothing calls them.",
-    "DATA: .rodata 0x0208685c..0x02086880 is MBi_defaultLoadSegList {MB_SEG_ROMHEADER, MB_SEG_ARM9STATIC, MB_SEG_ARM7STATIC} = {2, 0, 1} and mbi_seg_header_default {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}}, the SDK's two file-scope constants in its order; .data 0x0209a07c..0x0209a084 is mbi_seg_header (= 0x02086868, &mbi_seg_header_default) and MB_ReadSegment's \"rom\" literal. MB_RegisterFile's function-local `static u8 update` is data_020a9d28, the first byte of mb_gameinfo.c's .bss neighbourhood; it stays outside this claim (see notes).",
+    "DATA: .rodata 0x0208685c..0x02086880 is MBi_defaultLoadSegList {MB_SEG_ROMHEADER, MB_SEG_ARM9STATIC, MB_SEG_ARM7STATIC} = {2, 0, 1} and mbi_seg_header_default {{0x4000, 0x1000}, {0x7000, 0x1000}, {0, 0}}, the SDK's two file-scope constants in its order; .data 0x0209a07c..0x0209a084 is mbi_seg_header (= 0x02086868, &mbi_seg_header_default) and MB_ReadSegment's \"rom\" literal. MB_RegisterFile's function-local `static u8 update` is gGameInfoSeqNoFixed, the first byte of mb_gameinfo.c's .bss neighbourhood; it stays outside this claim (see notes).",
     "BOTTOM EDGE: MB_ReadMultiBootParentBssDesc (0x020672d0) is mb_child.c's. TOP EDGE: MBi_calc_cksum (0x02067ee4) is mb_common.c's (arm9/MB_Common, src/engine/mb/MB_Common.c)."
   ],
   "sections": [
@@ -109,7 +109,7 @@
       "evidence": "the SDK's file-scope `static const CARDRomRegion *mbi_seg_header = mbi_seg_header_default` (its word is 0x02086868)"
     },
     {
-      "symbol": "data_0209a080",
+      "symbol": "sMbRomArchiveName",
       "address": "0x0209a080",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -185,7 +185,7 @@
       "evidence": "static in the SDK; published global at 0x02067b68 for symbols.txt"
     },
     {
-      "symbol": "data_0209a080",
+      "symbol": "sMbRomArchiveName",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "the renamed \"rom\" literal is the last local in the symbol table, after the statics this TU publishes; ELF needs every local before every nonlocal and the rewrite does not reorder, so the literal is published global at its configured address too (bytes and relocations unchanged)"
@@ -194,7 +194,7 @@
   "defined_symbol_renames": [
     {
       "from": "@608",
-      "to": "data_0209a080",
+      "to": "sMbRomArchiveName",
       "evidence": "compiler string literal: mwcc numbers MB_ReadSegment's \"rom\" @608 (re-measured from MB_FileInfo.o, re-keyed by address, once nitro/mi/memory.h, nitro/mb/mb.h and nitro/fs/archive.h together replaced the file's local declarations; #5352 alone measured @590 and the mb.h change alone @610), and the literal keeps its configured address name"
     }
   ],
@@ -203,7 +203,7 @@
     "Built as C, like the SDK and the other mb TUs (MB_GameInfo.c). The SDK's constants and MbSegmentType are mb_fileinfo.c's and mb_child.h's own and stay in the source; the shared types (MB_CommPWork, MbParentFile, MB_BlockInfoTable, MBDownloadFileInfo, MBGameRegistry, RomHeaderView) are in include/private.",
     "This SDK is older than the ntrtwl/NitroSDK copy: no segment cache (MBiCacheList), so MB_GetSegmentLength is the header, authentication code and two static modules with no minimum, MB_ReadSegment reads both modules whole and the authentication code after them, MB_RegisterFile passes that code's address to MBi_MakeDownloadFileInfo as a third argument, and MB_ReadSegment does not patch _start_AutoloadDoneCallback.",
     "MB_ReadSegment's own-binary path writes the 16 MiB default into the ROM header at HW_ROM_HEADER_BUF itself (the later SDK keeps it in a local).",
-    "MB_RegisterFile's sequence counter is the SDK's function-local `static u8 update` at 0x020a9d28 (one byte, then three bytes of alignment before mb_gameinfo.c's mbss at 0x020a9d2c). The source names it data_020a9d28 as an extern: dsd sizes a .bss symbol to the next symbol (0x4), while tubuild requires the object's .bss contribution (0x1) to fill the claim, so the one-byte static cannot be owned until tubuild accepts trailing .bss alignment."
+    "MB_RegisterFile's sequence counter is the SDK's function-local `static u8 update` at 0x020a9d28 (one byte, then three bytes of alignment before mb_gameinfo.c's mbss at 0x020a9d2c). The source names it gGameInfoSeqNoFixed as an extern: dsd sizes a .bss symbol to the next symbol (0x4), while tubuild requires the object's .bss contribution (0x1) to fill the claim, so the one-byte static cannot be owned until tubuild accepts trailing .bss alignment."
   ],
   "production_mode": "intact-object",
   "verification": {

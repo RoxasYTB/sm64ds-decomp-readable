@@ -83,7 +83,7 @@
    "src/runtime/actor/d_actor.cpp": ["return:void *"],
    "src/unnamed/arm9/0201/func_0201a054.cpp": ["return:void *"]
   },
-  "data_020a94c0": {
+  "sWbtBssTail": {
    "src/WBT_InitChild.cpp": ["return:int"],
    "src/WBT_InitParent.cpp": ["return:int"],
    "src/unnamed/arm9/0206/func_02065af0.cpp": ["return:int"]

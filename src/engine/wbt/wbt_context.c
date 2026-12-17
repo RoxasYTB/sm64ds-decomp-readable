@@ -6,50 +6,52 @@
 #include "private/arm9_wbt.h"
 #include "nitro/wbt.h"
 
-int func_02063718(WBTWork *work, void *buf, int size);
-int func_02063980(WBTWork *work, void *buf, int size);
-int func_02063ae4(WBTWork *work, int idx, void *buf, int size);
-int func_02063bc4(WBTWork *work, int idx, void *buf, int size);
-int func_02063d3c(WBTWork *work, int aid, void *buf, int size);
-int func_02063da0(WBTWork *work, int idx, void *buf, int size);
-int func_02063e08(WBTWork *work, int aid, void *buf, int size);
-int func_02063ea8(WBTWork *work, int aid, int buf, int size);
-void func_02064470(WBTWork *self, int r1, int r2);
-void func_02064554(WBTWork *work, int sel, int idx, s16 a3);
-int func_02064674(WBTPacketBitmap *pkt_bmp, int idx, const void *dst);
-int func_0206470c(WBTPacketBitmap *pkt_bmp);
-void func_020647a4(WBTPacketBitmap *pkt_bmp, int value);
-int func_020647d8(WBTPacketBitmap *p, int i);
-void func_020647fc(WBTPacketBitmap *pkt, int length, unsigned int *bitmap, unsigned char *buffer);
-char *func_02064888(unsigned int id, int idx);
-int func_0206491c(unsigned int key, int val);
-int func_02064a28(unsigned char *dst, unsigned short v, unsigned char b);
-int func_02064a94(unsigned char *dst, unsigned short a1, unsigned char a2, const void *a3,
+int WBTi_StartQueuedCommand(WBTWork *work, void *buf, int size);
+int WBTi_ContinueCommand(WBTWork *work, void *buf, int size);
+int WBTi_TryResGetBlockInfo(WBTWork *work, int idx, void *buf, int size);
+int WBTi_TryResGetBlock(WBTWork *work, int idx, void *buf, int size);
+int WBTi_TryResUserData(WBTWork *work, int aid, void *buf, int size);
+int WBTi_TryResGetBlockDone(WBTWork *work, int idx, void *buf, int size);
+int WBTi_TryResSync(WBTWork *work, int aid, void *buf, int size);
+int WBTi_ParsePacket(WBTWork *work, int aid, int buf, int size);
+void WBTi_NotifyCommandResponse(WBTWork *self, int r1, int r2);
+void WBTi_NotifySystemCallback(WBTWork *work, int sel, int idx, s16 a3);
+int WBTi_StorePacket(WBTPacketBitmap *pkt_bmp, int idx, const void *dst);
+int WBTi_FindMissingPacket(WBTPacketBitmap *pkt_bmp);
+void WBTi_MarkPacketReceived(WBTPacketBitmap *pkt_bmp, int value);
+int WBTi_IsPacketReceived(WBTPacketBitmap *p, int i);
+void WBTi_InitPacketBitmap(WBTPacketBitmap *pkt, int length, unsigned int *bitmap, unsigned char *buffer);
+char *WBTi_GetPacketData(unsigned int id, int idx);
+int WBTi_ChooseSendSeqNo(unsigned int key, int val);
+int WBTi_WriteResUserDataPacket(unsigned char *dst, unsigned short v, unsigned char b);
+int WBTi_WriteReqUserDataPacket(unsigned char *dst, unsigned short a1, unsigned char a2, const void *a3,
                   unsigned char a4);
-int func_02064b2c(unsigned char *dst, unsigned short b, int c, int d);
-int func_02064bac(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3);
-int func_02064c2c(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n);
-int func_02064cd8(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
+int WBTi_WriteResGetBlockDonePacket(unsigned char *dst, unsigned short b, int c, int d);
+int WBTi_WriteReqGetBlockDonePacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3);
+int WBTi_WriteResGetBlockInfoPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n);
+int WBTi_WriteReqGetBlockInfoPacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
                   unsigned int a4);
-int func_02064d6c(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n);
-int func_02064e18(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
+int WBTi_WriteResGetBlockPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n);
+int WBTi_WriteReqGetBlockPacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
                   unsigned int a4);
-int func_02064eac(unsigned char *dst, unsigned short a1, unsigned char a2, short a3, int a4,
+int WBTi_WriteResSyncPacket(unsigned char *dst, unsigned short a1, unsigned char a2, short a3, int a4,
                   int a5);
-int func_02064f54(unsigned char *dst, unsigned short b, unsigned char c, int d, int e);
-int func_02064fe8(void *dst, unsigned short b, char c);
+int WBTi_WriteReqSyncPacket(unsigned char *dst, unsigned short b, unsigned char c, int d, int e);
+int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c);
 
 /* wbt_api.c's half of the library. */
-WBTBlockInfoList *func_02065a94(int key);
-WBTBlockInfoList *func_02065ae0(void);
-void func_02065ba0(int v);
-void func_02065bb0(int v);
-int func_02065bc0(void);
-int func_02065bd0(void);
-void func_02065bf4(void);
-int func_02065c1c(void);
+WBTBlockInfoList *WBTi_FindBlockInfo(int key);
+WBTBlockInfoList *WBTi_GetBlockInfoListHead(void);
+void WBTi_SetOwnPacketSize(int v);
+void WBTi_SetPeerPacketSize(int v);
+int WBTi_GetOwnPacketSize(void);
+int WBTi_GetPeerPacketSize(void);
+void WBTi_NextCommandCounter(void);
+int WBTi_GetCommandCounter(void);
 
-int func_02064fe8(void *dst, unsigned short b, char c) {
+/* Write a REQ_WAIT: command, target bitmap, counter. The idle packet.
+ * Returns the packet length. */
+int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c) {
     char *p;
     char *q;
     unsigned char one = 1;
@@ -62,7 +64,9 @@ int func_02064fe8(void *dst, unsigned short b, char c) {
     return q + 1 - dst;
 }
 
-int func_02064f54(unsigned char *dst, unsigned short b, unsigned char c, int d, int e) {
+/* Write a REQ_SYNC: command, targets, counter, own then peer packet size.
+ * Returns the packet length. */
+int WBTi_WriteReqSyncPacket(unsigned char *dst, unsigned short b, unsigned char c, int d, int e) {
     unsigned char tag = 2;
     short val = b;
     unsigned char *p1, *p2, *p3, *p4;
@@ -78,7 +82,9 @@ int func_02064f54(unsigned char *dst, unsigned short b, unsigned char c, int d, 
     return (p4 + 2) - dst;
 }
 
-int func_02064eac(unsigned char *dst, unsigned short a1, unsigned char a2, short a3, int a4,
+/* Write a RES_SYNC: command, targets, counter, block count, own then peer packet size.
+ * Returns the packet length. */
+int WBTi_WriteResSyncPacket(unsigned char *dst, unsigned short a1, unsigned char a2, short a3, int a4,
                   int a5) {
     unsigned char hdr = 3;
     unsigned short s = a1;
@@ -97,7 +103,9 @@ int func_02064eac(unsigned char *dst, unsigned short a1, unsigned char a2, short
     return (p5 + 2) - dst;
 }
 
-int func_02064e18(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
+/* Write a REQ_GET_BLOCK: command, targets, counter, block id, packet number.
+ * Returns the packet length. */
+int WBTi_WriteReqGetBlockPacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
                   unsigned int a4) {
     unsigned char hdr = 4;
     unsigned short s = a1;
@@ -114,7 +122,9 @@ int func_02064e18(unsigned char *dst, unsigned short a1, unsigned char a2, unsig
     return (p4 + 4) - dst;
 }
 
-int func_02064d6c(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
+/* Write a RES_GET_BLOCK: command, targets, counter, block id, packet number, n payload bytes.
+ * Returns the packet length. */
+int WBTi_WriteResGetBlockPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
     u32 len;
     u8 kind = 5;
     u16 a16 = a;
@@ -134,7 +144,9 @@ int func_02064d6c(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
     return (p5 + len) - dst;
 }
 
-int func_02064cd8(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
+/* Write a REQ_GET_BLOCKINFO: command, targets, counter, list index, packet number.
+ * Returns the packet length. */
+int WBTi_WriteReqGetBlockInfoPacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
                   unsigned int a4) {
     unsigned char hdr = 6;
     unsigned short s = a1;
@@ -151,7 +163,9 @@ int func_02064cd8(unsigned char *dst, unsigned short a1, unsigned char a2, unsig
     return (p4 + 4) - dst;
 }
 
-int func_02064c2c(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
+/* Write a RES_GET_BLOCKINFO: command, targets, counter, list index, packet number, n payload bytes.
+ * Returns the packet length. */
+int WBTi_WriteResGetBlockInfoPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
     u32 len;
     u8 kind = 7;
     u16 a16 = a;
@@ -171,7 +185,9 @@ int func_02064c2c(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
     return (p5 + len) - dst;
 }
 
-int func_02064bac(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3) {
+/* Write a REQ_GET_BLOCK_DONE: command, targets, counter, block id.
+ * Returns the packet length. */
+int WBTi_WriteReqGetBlockDonePacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3) {
     unsigned char hdr = 8;
     unsigned short s = a1;
     unsigned char *p1, *p2, *p3;
@@ -185,7 +201,9 @@ int func_02064bac(unsigned char *dst, unsigned short a1, unsigned char a2, unsig
     return (p3 + 4) - dst;
 }
 
-int func_02064b2c(unsigned char *dst, unsigned short b, int c, int d) {
+/* Write a RES_GET_BLOCK_DONE: command, targets, counter, block id.
+ * Returns the packet length. */
+int WBTi_WriteResGetBlockDonePacket(unsigned char *dst, unsigned short b, int c, int d) {
     unsigned char tag = 9;
     short val = b;
     unsigned char *c1, *c2, *c3;
@@ -199,7 +217,9 @@ int func_02064b2c(unsigned char *dst, unsigned short b, int c, int d) {
     return c3 + 4 - dst;
 }
 
-int func_02064a94(unsigned char *dst, unsigned short a1, unsigned char a2, const void *a3,
+/* Write a REQ_USER_DATA: command, targets, counter, size, the 9 user-data bytes.
+ * Returns the packet length. */
+int WBTi_WriteReqUserDataPacket(unsigned char *dst, unsigned short a1, unsigned char a2, const void *a3,
                   unsigned char a4) {
     unsigned char hdr = 10;
     unsigned short s = a1;
@@ -216,7 +236,9 @@ int func_02064a94(unsigned char *dst, unsigned short a1, unsigned char a2, const
     return (p4 + 9) - dst;
 }
 
-int func_02064a28(unsigned char *dst, unsigned short v, unsigned char b) {
+/* Write a RES_USER_DATA: command, targets, counter.
+ * Returns the packet length. */
+int WBTi_WriteResUserDataPacket(unsigned char *dst, unsigned short v, unsigned char b) {
     unsigned char tag = 0xb;
     short val = v;
     unsigned char *c1, *c2;
@@ -228,27 +250,30 @@ int func_02064a28(unsigned char *dst, unsigned short v, unsigned char b) {
     return c2 + 1 - dst;
 }
 
-int data_0209a064 = -1;
-int data_0209a068 = -1;
-int data_0209a06c = -1;
+int sLastSentSeqNo = -1;
+int sLastSentBlockId = -1;
+int sPrevSentSeqNo = -1;
 
-int func_0206491c(unsigned int key, int val) {
+/* The packet of block key to send for a request of packet val: for the block
+ * sent last, step past the last two packets sent (wrapping, three tries). Block
+ * list indexes (key < 1000) pass through; -1 for an unknown block. */
+int WBTi_ChooseSendSeqNo(unsigned int key, int val) {
     int n;
     WBTBlockInfoList *node;
     int q;
 
-    node = func_02065ae0();
+    node = WBTi_GetBlockInfoListHead();
     if (key < 0x3e8)
         return val;
 
     while (node != 0) {
         if (node->data_info.id == key) {
-            if (key == data_0209a068) {
+            if (key == sLastSentBlockId) {
                 n = 0;
-                while (val == data_0209a064 || val == data_0209a06c) {
+                while (val == sLastSentSeqNo || val == sPrevSentSeqNo) {
                     val += 1;
-                    q = func_02065bc0();
-                    q = (node->data_info.block_size + q - 1) / func_02065bc0();
+                    q = WBTi_GetOwnPacketSize();
+                    q = (node->data_info.block_size + q - 1) / WBTi_GetOwnPacketSize();
                     q -= 1;
                     if (val > q)
                         val = 0;
@@ -258,9 +283,9 @@ int func_0206491c(unsigned int key, int val) {
                 }
             }
 
-            data_0209a068 = key;
-            data_0209a06c = data_0209a064;
-            data_0209a064 = val;
+            sLastSentBlockId = key;
+            sPrevSentSeqNo = sLastSentSeqNo;
+            sLastSentSeqNo = val;
             return val;
         }
         node = node->next;
@@ -269,14 +294,16 @@ int func_0206491c(unsigned int key, int val) {
     return -1;
 }
 
-char *func_02064888(unsigned int id, int idx) {
-    WBTBlockInfoList *node = func_02065ae0();
+/* Address of packet idx of block id: in a COMMON block's data, or, for a list
+ * index (id < 1000), in that list node itself (the GET_BLOCKINFO payload). */
+char *WBTi_GetPacketData(unsigned int id, int idx) {
+    WBTBlockInfoList *node = WBTi_GetBlockInfoListHead();
 
     if (id < 0x3e8) {
         unsigned int i = 0;
         for (;;) {
             if (i == id)
-                return (char *)node + idx * func_02065bc0();
+                return (char *)node + idx * WBTi_GetOwnPacketSize();
             i++;
             if (node != 0)
                 node = node->next;
@@ -288,7 +315,7 @@ char *func_02064888(unsigned int id, int idx) {
     while (node != 0) {
         if (node->data_info.id == id) {
             char *base = node->data_ptr;
-            return base + idx * func_02065bc0();
+            return base + idx * WBTi_GetOwnPacketSize();
         }
         node = node->next;
     }
@@ -299,8 +326,8 @@ char *func_02064888(unsigned int id, int idx) {
 /* NitroSDK WBT: reset one peer's packet bitmap for a transfer of length
  * bytes into buffer: the packet count (length over the packet size,
  * rounded up), zeroed cursors, then the bitmap words cleared. */
-void func_020647fc(WBTPacketBitmap *pkt, int length, unsigned int *bitmap, unsigned char *buffer) {
-    int d = func_02065bd0();
+void WBTi_InitPacketBitmap(WBTPacketBitmap *pkt, int length, unsigned int *bitmap, unsigned char *buffer) {
+    int d = WBTi_GetPeerPacketSize();
     int r;
     pkt->length = length;
     pkt->next = 0;
@@ -313,18 +340,18 @@ void func_020647fc(WBTPacketBitmap *pkt, int length, unsigned int *bitmap, unsig
     MI_CpuClear8(bitmap, r);
 }
 
-/* Whether packet i is marked received in the bitmap (func_020647a4 sets the
+/* Whether packet i is marked received in the bitmap (WBTi_MarkPacketReceived sets the
  * bit). */
-int func_020647d8(WBTPacketBitmap *p, int i) {
+int WBTi_IsPacketReceived(WBTPacketBitmap *p, int i) {
     int w = p->bitmap[i >> 5];
     i = 1 << (i & 0x1f);
     return (w & i) != 0;
 }
 
 /* Mark packet value received: count it, remember it as the latest, and set
- * its bit. func_02063ea8 calls it once func_02064674 has copied the packet
+ * its bit. WBTi_ParsePacket calls it once WBTi_StorePacket has copied the packet
  * into the buffer. */
-void func_020647a4(WBTPacketBitmap *pkt_bmp, int value) {
+void WBTi_MarkPacketReceived(WBTPacketBitmap *pkt_bmp, int value) {
     pkt_bmp->recv_count += 1;
     pkt_bmp->current = value;
 
@@ -334,7 +361,7 @@ void func_020647a4(WBTPacketBitmap *pkt_bmp, int value) {
 /* The next packet pkt_bmp still lacks, searching on from the one received
  * last (current) and wrapping at count; it is kept in next and returned, or
  * -1 once every bit is set. */
-int func_0206470c(WBTPacketBitmap *pkt_bmp) {
+int WBTi_FindMissingPacket(WBTPacketBitmap *pkt_bmp) {
     int idx = pkt_bmp->current + 1;
     int start;
     int bit;
@@ -374,8 +401,10 @@ fail:
     return -1;
 }
 
-int func_02064674(WBTPacketBitmap *pkt_bmp, int idx, const void *dst) {
-    int n = func_02065bd0();
+/* Copy packet idx (the last one may be short) from dst into the bitmap's
+ * receive buffer; 0 if idx is past the packet count. */
+int WBTi_StorePacket(WBTPacketBitmap *pkt_bmp, int idx, const void *dst) {
+    int n = WBTi_GetPeerPacketSize();
     int cnt = pkt_bmp->count;
     unsigned char *base = pkt_bmp->buffer;
     if (idx < cnt) {
@@ -400,10 +429,10 @@ int func_02064674(WBTPacketBitmap *pkt_bmp, int idx, const void *dst) {
  * fields, and `sel` is the peer's command type (PREPARE_SEND_DATA is always
  * raised). The block's command is SYSTEM_CALLBACK.
  *
- * The 0x68-byte per-peer record (peer[], +0x1d4) holds what func_02063ea8
+ * The 0x68-byte per-peer record (peer[], +0x1d4) holds what WBTi_ParsePacket
  * parsed out of that peer's packet; its fields are named after the callback
  * fields they feed. The views are in private/arm9_wbt.h. */
-void func_02064554(WBTWork *work, int sel, int idx, s16 a3) {
+void WBTi_NotifySystemCallback(WBTWork *work, int sel, int idx, s16 a3) {
     WBTPeerRecord *c = &work->peer[idx];
     WBTCommand *o = &work->system_cmd;
 
@@ -451,7 +480,7 @@ void func_02064554(WBTWork *work, int sel, int idx, s16 a3) {
  * event r1. When the reply carries the command's counter, drop the peer from
  * target_bmp, copy RES_SYNC's sync sizes out of the peer's record and raise the
  * command's callback; once no target is left the command slot is cleared. */
-void func_02064470(WBTWork *self, int r1, int r2) {
+void WBTi_NotifyCommandResponse(WBTWork *self, int r1, int r2) {
     WBTPeerRecord *e = &self->peer[r2];
     unsigned short mask = 1 << r2;
 
@@ -509,9 +538,9 @@ static inline int IsTargeted(u16 bmp) {
  * command the list count (4), packet sizes (5), block id (7), sequence number
  * (8), user-data size (10) and the payload address (9). state goes 1 while
  * parsing and 2 once the record is complete. The record's recv is the
- * per-peer packet bitmap that func_020647d8 / func_02064674 / func_020647a4
+ * per-peer packet bitmap that WBTi_IsPacketReceived / WBTi_StorePacket / WBTi_MarkPacketReceived
  * test, store and mark. The views are in private/arm9_wbt.h. */
-int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
+int WBTi_ParsePacket(WBTWork *work, int aid, int buf, int size) {
     int consumed;
     int field;
     WBTPeerRecord *peer;
@@ -562,7 +591,7 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                     break;
                 case 11:
                     if (work->cmd.command == 0xA) {
-                        func_02064470(work, cmd, aid);
+                        WBTi_NotifyCommandResponse(work, cmd, aid);
                     }
                     return consumed;
                 case 10:
@@ -589,7 +618,7 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                 break;
             case 9:
                 peer->user_data = cur;
-                func_02064554(work, peer->command, aid, 0);
+                WBTi_NotifySystemCallback(work, peer->command, aid, 0);
                 peer->state = 2;
                 return consumed + 9;
             case 4:
@@ -605,22 +634,22 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                 MI_CpuCopy8(cur, &peer->peer_packet_size, 2);
                 MI_CpuCopy8(cur + 2, &peer->my_packet_size, 2);
                 if (WBT_GetOwnAid() != 0) {
-                    func_02065ba0(peer->my_packet_size);
-                    func_02065bb0(peer->peer_packet_size);
+                    WBTi_SetOwnPacketSize(peer->my_packet_size);
+                    WBTi_SetPeerPacketSize(peer->peer_packet_size);
                 }
                 cmd = peer->command;
                 switch (cmd) {
                 case 2:
-                    func_02064554(work, cmd, aid, 0);
+                    WBTi_NotifySystemCallback(work, cmd, aid, 0);
                     peer->state = 2;
                     return consumed + 4;
                 case 3:
                     if (work->cmd.command == 2) {
-                        func_02064470(work, cmd, aid);
+                        WBTi_NotifyCommandResponse(work, cmd, aid);
                     }
                     return consumed + 4;
                 default:
-                    func_02064554(work, 0xF, aid, 3);
+                    WBTi_NotifySystemCallback(work, 0xF, aid, 3);
                     return consumed + 4;
                 }
             }
@@ -632,17 +661,17 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                 consumed += 4;
                 switch (cmd) {
                 case 8:
-                    func_02064554(work, cmd, aid, 0);
+                    WBTi_NotifySystemCallback(work, cmd, aid, 0);
                     peer->state = 2;
                     return consumed;
                 case 9: {
                     int cur_cmd = work->cmd.command;
                     if (cur_cmd == 4) {
                         if (work->cmd.u.get.block_id == peer->block_id) {
-                            func_02064470(work, 5, aid);
+                            WBTi_NotifyCommandResponse(work, 5, aid);
                         }
                     } else if (cur_cmd == 6 && work->cmd.u.get.block_id == peer->block_id) {
-                        func_02064470(work, 7, aid);
+                        WBTi_NotifyCommandResponse(work, 7, aid);
                     }
                     return consumed;
                 }
@@ -657,7 +686,7 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                 case 1:
                 case 2:
                 case 3:
-                    func_02064554(work, 0xF, aid, 3);
+                    WBTi_NotifySystemCallback(work, 0xF, aid, 3);
                     break;
                 }
                 break;
@@ -681,11 +710,11 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                     if ((cur_cmd == 4 || cur_cmd == 6) &&
                         peer->block_id == work->cmd.u.get.block_id &&
                         (work->cmd.target_bmp & (u16)(1 << aid)) &&
-                        func_020647d8(&recv->pkt_bmp, peer->seq_no) == 0) {
-                        if (func_02064674(&recv->pkt_bmp, peer->seq_no, peer->user_data) == 1) {
-                            func_020647a4(&recv->pkt_bmp, peer->seq_no);
+                        WBTi_IsPacketReceived(&recv->pkt_bmp, peer->seq_no) == 0) {
+                        if (WBTi_StorePacket(&recv->pkt_bmp, peer->seq_no, peer->user_data) == 1) {
+                            WBTi_MarkPacketReceived(&recv->pkt_bmp, peer->seq_no);
                         } else {
-                            func_02064554(work, 0xF, aid, 6);
+                            WBTi_NotifySystemCallback(work, 0xF, aid, 6);
                         }
                     }
                     return consumed;
@@ -695,7 +724,7 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
                 case 1:
                 case 2:
                 case 3:
-                    func_02064554(work, 0xF, aid, 3);
+                    WBTi_NotifySystemCallback(work, 0xF, aid, 3);
                     break;
                 }
                 break;
@@ -703,16 +732,17 @@ int func_02063ea8(WBTWork *work, int aid, int buf, int size) {
             default:
             case 0:
             case 6:
-                func_02064554(work, 0xF, aid, 4);
+                WBTi_NotifySystemCallback(work, 0xF, aid, 4);
                 break;
             }
         } while (consumed < size);
     }
-    func_02064554(work, 0xF, aid, 5);
+    WBTi_NotifySystemCallback(work, 0xF, aid, 5);
     return consumed;
 }
 
-int func_02063e08(WBTWork *work, int aid, void *buf, int size) {
+/* Reply RES_SYNC to peer aid's complete REQ_SYNC, and consume the record. */
+int WBTi_TryResSync(WBTWork *work, int aid, void *buf, int size) {
     WBTPeerRecord *peer;
     unsigned short mask;
     int a, b, c, r;
@@ -722,18 +752,18 @@ int func_02063e08(WBTWork *work, int aid, void *buf, int size) {
     mask = (1 << aid);
     if (peer->state == 2 && peer->command == WBT_CMD_REQ_SYNC) {
         a = WBT_NumOfRegisteredBlock();
-        b = func_02065bc0();
-        c = func_02065bd0();
-        r = func_02064eac(buf, mask, peer->cmd_counter, a, b, c);
+        b = WBTi_GetOwnPacketSize();
+        c = WBTi_GetPeerPacketSize();
+        r = WBTi_WriteResSyncPacket(buf, mask, peer->cmd_counter, a, b, c);
         peer->state = 1;
     }
     return r;
 }
 
 /* NitroSDK WBT: when peer[idx]'s parsed record is a complete
- * REQ_GET_BLOCK_DONE, write the RES_GET_BLOCK_DONE reply (func_02064b2c) for that peer's bit, command counter and block id,
+ * REQ_GET_BLOCK_DONE, write the RES_GET_BLOCK_DONE reply (WBTi_WriteResGetBlockDonePacket) for that peer's bit, command counter and block id,
  * and mark the record consumed. */
-int func_02063da0(WBTWork *work, int idx, void *buf, int size) {
+int WBTi_TryResGetBlockDone(WBTWork *work, int idx, void *buf, int size) {
     WBTPeerRecord *e;
     unsigned short bit;
     int r;
@@ -742,19 +772,20 @@ int func_02063da0(WBTWork *work, int idx, void *buf, int size) {
     r = 0;
     if (e->state == 2) {
         if (e->command == WBT_CMD_REQ_GET_BLOCK_DONE) {
-            r = func_02064b2c(buf, bit, e->cmd_counter, e->block_id);
+            r = WBTi_WriteResGetBlockDonePacket(buf, bit, e->cmd_counter, e->block_id);
             e->state = 1;
         }
     }
     return r;
 }
 
-int func_02063d3c(WBTWork *work, int aid, void *buf, int size) {
+/* Reply RES_USER_DATA to peer aid's complete REQ_USER_DATA, and consume the record. */
+int WBTi_TryResUserData(WBTWork *work, int aid, void *buf, int size) {
     WBTPeerRecord *peer = &work->peer[aid];
     unsigned short mask = (1 << aid);
     int ret = 0;
     if (peer->state == 2 && peer->command == WBT_CMD_REQ_USER_DATA) {
-        ret = func_02064a28(buf, mask, peer->cmd_counter);
+        ret = WBTi_WriteResUserDataPacket(buf, mask, peer->cmd_counter);
         peer->state = 1;
     }
     return ret;
@@ -762,10 +793,10 @@ int func_02063d3c(WBTWork *work, int aid, void *buf, int size) {
 
 /* NitroSDK WBT: answer a peer's completed GET_BLOCK request (REQ_GET_BLOCK)
  * with one packet of the block. A COMMON block's packet comes straight from
- * the registered data (func_02064888); a USER block's comes from the
+ * the registered data (WBTi_GetPacketData); a USER block's comes from the
  * application, through a PREPARE_SEND_DATA (0xd) system callback on
  * system_cmd. Views are private/arm9_wbt.h's. */
-int func_02063bc4(WBTWork *work, int idx, void *buf, int size) {
+int WBTi_TryResGetBlock(WBTWork *work, int idx, void *buf, int size) {
     int r6 = 0;
     WBTCommand *sys = &work->system_cmd;
     WBTPeerRecord *e = &work->peer[idx];
@@ -776,25 +807,25 @@ int func_02063bc4(WBTWork *work, int idx, void *buf, int size) {
         else
             r7 = 1;
         if (e->command == WBT_CMD_REQ_GET_BLOCK) {
-            WBTBlockInfoList *node = func_02065a94(e->block_id);
+            WBTBlockInfoList *node = WBTi_FindBlockInfo(e->block_id);
             if (node != 0) {
-                int v = func_0206491c(e->block_id, e->seq_no);
+                int v = WBTi_ChooseSendSeqNo(e->block_id, e->seq_no);
                 if (node->block_type == WBT_BLOCK_LIST_TYPE_COMMON) {
-                    char *data = func_02064888(e->block_id, v);
+                    char *data = WBTi_GetPacketData(e->block_id, v);
                     if (data == 0) {
-                        r6 = func_02064d6c(buf, r7, e->cmd_counter, e->block_id, e->seq_no, 0, 0);
+                        r6 = WBTi_WriteResGetBlockPacket(buf, r7, e->cmd_counter, e->block_id, e->seq_no, 0, 0);
                     } else {
-                        r6 = func_02064d6c(buf, r7, e->cmd_counter, e->block_id, v, data,
-                                           func_02065bc0());
+                        r6 = WBTi_WriteResGetBlockPacket(buf, r7, e->cmd_counter, e->block_id, v, data,
+                                           WBTi_GetOwnPacketSize());
                     }
                 } else if (node->block_type == WBT_BLOCK_LIST_TYPE_USER) {
                     sys->u.prepare_send_data.block_id = e->block_id;
                     sys->u.prepare_send_data.block_seq_no = v;
-                    sys->u.prepare_send_data.own_packet_size = func_02065bc0();
+                    sys->u.prepare_send_data.own_packet_size = WBTi_GetOwnPacketSize();
                     sys->u.prepare_send_data.data_ptr = 0;
-                    func_02064554(work, WBT_CMD_PREPARE_SEND_DATA, idx, 0);
+                    WBTi_NotifySystemCallback(work, WBT_CMD_PREPARE_SEND_DATA, idx, 0);
                     if (sys->u.prepare_send_data.data_ptr != 0) {
-                        r6 = func_02064d6c(buf, r7, e->cmd_counter,
+                        r6 = WBTi_WriteResGetBlockPacket(buf, r7, e->cmd_counter,
                                            sys->u.prepare_send_data.block_id,
                                            sys->u.prepare_send_data.block_seq_no,
                                            sys->u.prepare_send_data.data_ptr,
@@ -808,7 +839,9 @@ int func_02063bc4(WBTWork *work, int idx, void *buf, int size) {
     return r6;
 }
 
-int func_02063ae4(WBTWork *work, int idx, void *buf, int size) {
+/* Reply one packet of the asked block-list entry to peer idx's complete
+ * REQ_GET_BLOCKINFO, and consume the record. */
+int WBTi_TryResGetBlockInfo(WBTWork *work, int idx, void *buf, int size) {
     WBTPeerRecord *e = &work->peer[idx];
     int r7 = 0;
     if (e->state == 2) {
@@ -818,13 +851,13 @@ int func_02063ae4(WBTWork *work, int idx, void *buf, int size) {
         else
             r5 = 1;
         if (e->command == WBT_CMD_REQ_GET_BLOCKINFO) {
-            int r8 = func_0206491c(e->block_id, e->seq_no);
-            char *data = func_02064888(e->block_id, r8);
+            int r8 = WBTi_ChooseSendSeqNo(e->block_id, e->seq_no);
+            char *data = WBTi_GetPacketData(e->block_id, r8);
             if (data == 0) {
-                r7 = func_02064c2c(buf, r5, e->cmd_counter, e->block_id, e->seq_no, 0, 0);
+                r7 = WBTi_WriteResGetBlockInfoPacket(buf, r5, e->cmd_counter, e->block_id, e->seq_no, 0, 0);
             } else {
-                int t = func_02065bc0();
-                r7 = func_02064c2c(buf, r5, e->cmd_counter, e->block_id, r8, data, t);
+                int t = WBTi_GetOwnPacketSize();
+                r7 = WBTi_WriteResGetBlockInfoPacket(buf, r5, e->cmd_counter, e->block_id, r8, data, t);
             }
             e->state = 1;
         }
@@ -835,18 +868,18 @@ int func_02063ae4(WBTWork *work, int idx, void *buf, int size) {
 /* NitroSDK WBT: write the running command's next request packet into buf.
  * SYNC and USER_DATA resend the request. GET_BLOCK and GET_BLOCKINFO ask each
  * target peer for the next packet its receive bitmap still lacks
- * (func_0206470c), or send it REQ_GET_BLOCK_DONE (func_02064bac) once none
+ * (WBTi_FindMissingPacket), or send it REQ_GET_BLOCK_DONE (WBTi_WriteReqGetBlockDonePacket) once none
  * is missing. The receive state steps a whole peer record at a time, as in
- * func_02063718: indexing work->peer[i] swaps two loop registers, and
+ * WBTi_StartQueuedCommand: indexing work->peer[i] swaps two loop registers, and
  * stepping a WBTPeerRecord pointer adds 0x24 before each call. */
-int func_02063980(WBTWork *work, void *buf, int size) {
+int WBTi_ContinueCommand(WBTWork *work, void *buf, int size) {
     int ret = 0;
     int i;
 
     switch (work->cmd.command) {
     case WBT_CMD_REQ_SYNC:
-        ret = func_02064f54(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter, func_02065bc0(),
-                            func_02065bd0());
+        ret = WBTi_WriteReqSyncPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter, WBTi_GetOwnPacketSize(),
+                            WBTi_GetPeerPacketSize());
         break;
     case WBT_CMD_REQ_GET_BLOCK:
     case WBT_CMD_REQ_GET_BLOCKINFO: {
@@ -854,17 +887,17 @@ int func_02063980(WBTWork *work, void *buf, int size) {
         for (i = 0; i < 16; i++, recv = (WBTPeerRecv *)((char *)recv + sizeof(WBTPeerRecord))) {
             int bit = 1 << i;
             if (work->cmd.target_bmp & (u16)bit) {
-                int v = func_0206470c(&recv->pkt_bmp);
+                int v = WBTi_FindMissingPacket(&recv->pkt_bmp);
                 if (v == -1) {
                     ret =
-                        func_02064bac(buf, bit, work->cmd.my_cmd_counter, work->cmd.u.get.block_id);
+                        WBTi_WriteReqGetBlockDonePacket(buf, bit, work->cmd.my_cmd_counter, work->cmd.u.get.block_id);
                 } else {
                     u16 mask = work->cmd.target_bmp;
                     if (work->cmd.command == WBT_CMD_REQ_GET_BLOCK)
-                        ret = func_02064e18(buf, mask, work->cmd.my_cmd_counter,
+                        ret = WBTi_WriteReqGetBlockPacket(buf, mask, work->cmd.my_cmd_counter,
                                             work->cmd.u.get.block_id, v);
                     else
-                        ret = func_02064cd8(buf, mask, work->cmd.my_cmd_counter,
+                        ret = WBTi_WriteReqGetBlockInfoPacket(buf, mask, work->cmd.my_cmd_counter,
                                             work->cmd.u.get.block_id, v);
                 }
                 if (ret != 0)
@@ -874,7 +907,7 @@ int func_02063980(WBTWork *work, void *buf, int size) {
         break;
     }
     case WBT_CMD_REQ_USER_DATA:
-        ret = func_02064a94(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
+        ret = WBTi_WriteReqUserDataPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
                             work->cmd.u.user_data.data, work->cmd.u.user_data.size);
         break;
     }
@@ -891,7 +924,7 @@ int func_02063980(WBTWork *work, void *buf, int size) {
  * tables, GET_BLOCKINFO into the peer record's own bitmap words.
  * The WBTCommand / WBTWork views are in private/arm9_wbt.h. */
 
-int func_02063718(WBTWork *work, void *buf, int size) {
+int WBTi_StartQueuedCommand(WBTWork *work, void *buf, int size) {
     int t;
     int ret = 0;
     WBTCommand *st = (WBTCommand *)((long long)(unsigned int)&work->queued_cmd);
@@ -902,15 +935,15 @@ int func_02063718(WBTWork *work, void *buf, int size) {
         return ret;
     if (st->command == WBT_CMD_REQ_NONE)
         return ret;
-    func_02065bf4();
-    t = func_02065c1c();
+    WBTi_NextCommandCounter();
+    t = WBTi_GetCommandCounter();
     switch (st->command) {
     case WBT_CMD_REQ_SYNC:
         MI_CpuCopy32(st, &work->cmd, sizeof(WBTCommand));
         work->cmd.my_cmd_counter = t;
-        ret = func_02065bc0();
-        b = func_02065bd0();
-        ret = func_02064f54(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter, ret, b);
+        ret = WBTi_GetOwnPacketSize();
+        b = WBTi_GetPeerPacketSize();
+        ret = WBTi_WriteReqSyncPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter, ret, b);
         break;
     case WBT_CMD_REQ_GET_BLOCKINFO:
         MI_CpuCopy32(st, &work->cmd, sizeof(WBTCommand));
@@ -918,14 +951,14 @@ int func_02063718(WBTWork *work, void *buf, int size) {
         recv = &work->peer[0].recv;
         for (i = 0; i < 16; i++, recv = (WBTPeerRecv *)((char *)recv + sizeof(WBTPeerRecord))) {
             if ((work->cmd.target_bmp >> i) & 1)
-                func_020647fc(&recv->pkt_bmp, work->cmd.u.get.recv_data_size, recv->blockinfo_bits,
+                WBTi_InitPacketBitmap(&recv->pkt_bmp, work->cmd.u.get.recv_data_size, recv->blockinfo_bits,
                               work->cmd.u.get.recv_buf_table[i]);
         }
         if (((WBTCommand *)((unsigned int)&work->queued_cmd))->command == WBT_CMD_REQ_GET_BLOCK)
-            ret = func_02064e18(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
+            ret = WBTi_WriteReqGetBlockPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
                                 work->cmd.u.get.block_id, 0);
         else
-            ret = func_02064cd8(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
+            ret = WBTi_WriteReqGetBlockInfoPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
                                 work->cmd.u.get.block_id, 0);
         break;
     case WBT_CMD_REQ_GET_BLOCK:
@@ -934,20 +967,20 @@ int func_02063718(WBTWork *work, void *buf, int size) {
         recv = &work->peer[0].recv;
         for (i = 0; i < 16; i++, recv = (WBTPeerRecv *)((char *)recv + sizeof(WBTPeerRecord))) {
             if ((work->cmd.target_bmp >> i) & 1)
-                func_020647fc(&recv->pkt_bmp, work->cmd.u.get.recv_data_size,
+                WBTi_InitPacketBitmap(&recv->pkt_bmp, work->cmd.u.get.recv_data_size,
                               work->cmd.u.get.pkt_bmp_table[i], work->cmd.u.get.recv_buf_table[i]);
         }
         if (((WBTCommand *)((unsigned int)&work->queued_cmd))->command == WBT_CMD_REQ_GET_BLOCK)
-            ret = func_02064e18(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
+            ret = WBTi_WriteReqGetBlockPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
                                 work->cmd.u.get.block_id, 0);
         else
-            ret = func_02064cd8(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
+            ret = WBTi_WriteReqGetBlockInfoPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
                                 work->cmd.u.get.block_id, 0);
         break;
     case WBT_CMD_REQ_USER_DATA:
         MI_CpuCopy32(st, &work->cmd, sizeof(WBTCommand));
         work->cmd.my_cmd_counter = t;
-        ret = func_02064a94(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
+        ret = WBTi_WriteReqUserDataPacket(buf, work->cmd.target_bmp, work->cmd.my_cmd_counter,
                             work->cmd.u.user_data.data, work->cmd.u.user_data.size);
         break;
     }

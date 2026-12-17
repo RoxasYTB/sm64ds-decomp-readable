@@ -79,7 +79,7 @@ typedef struct FSiSyncReadParam {
 } FSiSyncReadParam;
 
 int FSi_TranslateCommand(FSFile *p_file, int command);
-char data_0209a044[] = ":/";
+char sFsArchiveSeparator[] = ":/";
 
 void FSi_ReadTable(FSiSyncReadParam *p, void *dst, u32 len);
 void FSi_SeekDirDirect(FSFile *p_dir, u32 id);
@@ -454,7 +454,7 @@ int FSi_GetPathCommand(FSFile *p_file) {
 
             MI_CpuCopy8(p_arc->name.ptr, buf, nb);
             pos += nb;
-            MI_CpuCopy8(data_0209a044, buf + pos, 2);
+            MI_CpuCopy8(sFsArchiveSeparator, buf + pos, 2);
         }
 
         /* The rest is written backwards from the end of the buffer. */

@@ -3,22 +3,22 @@
 
 /* The WBT (wireless block transfer) library's own work area: the running,
  * queued and system commands and one parse record per peer, as the library
- * in the 0x0206 cluster (func_02063718 .. func_02065b94) lays them out in
+ * in the 0x0206 cluster (WBTi_StartQueuedCommand .. WBTi_GetWork) lays them out in
  * this SDK revision. The SDK's public types and API (WBTCommand,
  * WBTCommandType, WBTCallback, WBT_*) are in nitro/wbt.h. */
 
 #include "nitro/wbt.h"
 
-/* func_020647fc fills it: length, packet count, three cursors, then the
+/* WBTi_InitPacketBitmap fills it: length, packet count, three cursors, then the
  * bitmap words and the receive buffer. */
 typedef struct WBTPacketBitmap {
     int length; /* 0x00 */
     int count;  /* 0x04 */
-    int next;   /* 0x08 -- the missing packet func_0206470c found last */
-    /* 0x0c -- the packet func_020647a4 marked last; func_0206470c
+    int next;   /* 0x08 -- the missing packet WBTi_FindMissingPacket found last */
+    /* 0x0c -- the packet WBTi_MarkPacketReceived marked last; WBTi_FindMissingPacket
      * searches on from it */
     int current;
-    /* 0x10 -- packets marked so far: func_020647a4 counts each one */
+    /* 0x10 -- packets marked so far: WBTi_MarkPacketReceived counts each one */
     int recv_count;
     unsigned int *bitmap;  /* 0x14 */
     unsigned char *buffer; /* 0x18 */
@@ -30,8 +30,8 @@ typedef struct WBTPeerRecv {
     unsigned int blockinfo_bits[10]; /* 0x1c -- GET_BLOCKINFO's bitmap words */
 } WBTPeerRecv;
 
-/* What func_02063ea8 parsed out of one peer's packet. cmd_counter is the
- * peer's command counter; last_cmd_counter is the one func_02064554 already
+/* What WBTi_ParsePacket parsed out of one peer's packet. cmd_counter is the
+ * peer's command counter; last_cmd_counter is the one WBTi_NotifySystemCallback already
  * reported, so a repeat is dropped. */
 typedef struct WBTPeerRecord {
     unsigned char state;            /* 0x00 -- 1 parsing, 2 complete */
@@ -60,29 +60,29 @@ typedef struct WBTWork {
     WBTPeerRecord peer[16]; /* 0x1d4 -- indexed by aid */
 } WBTWork;
 
-/* The send-packet builders. WBT_MpParentSendHook runs func_02065538 and
- * WBT_MpChildSendHook runs func_020653cc. Each offers the send buffer in
+/* The send-packet builders. WBT_MpParentSendHook runs WBTi_MakeParentSendPacket and
+ * WBT_MpChildSendHook runs WBTi_MakeChildSendPacket. Each offers the send buffer in
  * turn to the responders to a peer's completed request (USER_DATA
- * func_02063d3c, SYNC func_02063e08, GET_BLOCKINFO func_02063ae4,
- * GET_BLOCK_DONE func_02063da0, GET_BLOCK func_02063bc4), to the running
- * command (func_02063980) and to the queued one (func_02063718), returns the
+ * WBTi_TryResUserData, SYNC WBTi_TryResSync, GET_BLOCKINFO WBTi_TryResGetBlockInfo,
+ * GET_BLOCK_DONE WBTi_TryResGetBlockDone, GET_BLOCK WBTi_TryResGetBlock), to the running
+ * command (WBTi_ContinueCommand) and to the queued one (WBTi_StartQueuedCommand), returns the
  * length of the first packet one of them writes, and with none written has
- * func_02064fe8 write a WAIT packet. Every builder takes the buffer and its
+ * WBTi_WriteReqWaitPacket write a WAIT packet. Every builder takes the buffer and its
  * size, as the SDK's later WBTi_TryCreateResponse and WBTi_CheckRequest do
  * (wbt_context.c); this revision's builders do not read the size, but their
  * callers pass it. Parameters unnamed. */
 #ifdef __cplusplus
 extern "C" {
 #endif
-int func_02065538(void *, int);
-int func_020653cc(void *, int);
-int func_02063d3c(WBTWork *, int, void *, int);
-int func_02063e08(WBTWork *, int, void *, int);
-int func_02063ae4(WBTWork *, int, void *, int);
-int func_02063da0(WBTWork *, int, void *, int);
-int func_02063bc4(WBTWork *, int, void *, int);
-int func_02063980(WBTWork *, void *, int);
-int func_02063718(WBTWork *, void *, int);
+int WBTi_MakeParentSendPacket(void *, int);
+int WBTi_MakeChildSendPacket(void *, int);
+int WBTi_TryResUserData(WBTWork *, int, void *, int);
+int WBTi_TryResSync(WBTWork *, int, void *, int);
+int WBTi_TryResGetBlockInfo(WBTWork *, int, void *, int);
+int WBTi_TryResGetBlockDone(WBTWork *, int, void *, int);
+int WBTi_TryResGetBlock(WBTWork *, int, void *, int);
+int WBTi_ContinueCommand(WBTWork *, void *, int);
+int WBTi_StartQueuedCommand(WBTWork *, void *, int);
 #ifdef __cplusplus
 }
 #endif

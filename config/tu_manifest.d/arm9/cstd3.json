@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x0206ccd8..0x0206ce90, 4 function(s), gapless in config/arm9/delinks.txt (marked `complete`).",
-    "TOP EDGE: func_0206cbc0 (0x0206cbc0..0x0206ccd8) ends exactly where the run begins -- an unnamed helper the print helper stores as its callback; the grow stops before it. BOTTOM EDGE: an undelinked ROM gap begins at 0x0206ce90; the next delinked entry is func_0206da64 (0x0206da64..0x0206da94).",
+    "TOP EDGE: ISDi_WriteToDebugRing (0x0206cbc0..0x0206ccd8) ends exactly where the run begins -- an unnamed helper the print helper stores as its callback; the grow stops before it. BOTTOM EDGE: an undelinked ROM gap begins at 0x0206ce90; the next delinked entry is CP15_EnableMPUGetPrev (0x0206da64..0x0206da94).",
     "CLASS-LOCAL COMPLETE: the run is cstd::__assert plus the two card-wait register helpers func_0206cd9c/func_0206ce20 that share its 'struct S' state; the division-unit cstd TU (arm9/cstd) and square-root TU (arm9/cstd2) are not contiguous with it, so this is its own original file -- a TU claims one contiguous .text span."
   ],
   "sections": [

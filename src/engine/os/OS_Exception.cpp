@@ -68,10 +68,10 @@ typedef char OSiExContext_size_must_be_0x80[sizeof(OSiExContext) == 0x80 ? 1 : -
 
 extern "C" {
 
-u32 data_020a63a8;                /* OSi_DebuggerHandler */
-void *data_020a63a4;              /* OSi_UserExceptionHandlerArg */
-OSExceptionHandler data_020a63a0; /* OSi_UserExceptionHandler */
-OSiExContext data_020a63ac;       /* OSi_ExContext */
+u32 OSi_DebuggerHandler;                /* OSi_DebuggerHandler */
+void *OSi_UserExceptionHandlerArg;              /* OSi_UserExceptionHandlerArg */
+OSExceptionHandler OSi_UserExceptionHandler; /* OSi_UserExceptionHandler */
+OSiExContext OSi_ExContext;       /* OSi_ExContext */
 
 void OSi_ExceptionHandler(void);
 void OSi_GetAndDisplayContext(void);
@@ -81,28 +81,28 @@ void OSi_DisplayExContext(void);
 void OS_InitException(void) {
     u32 debugger = *(u32 *)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER;
     if (debugger >= 0x2600000 && debugger < 0x2800000)
-        data_020a63a8 = debugger;
+        OSi_DebuggerHandler = debugger;
     else
-        data_020a63a8 = 0;
-    if (data_020a63a8 == 0 || (OS_GetConsoleType() & OS_CONSOLE_ISDEBUGGER) == 0) {
+        OSi_DebuggerHandler = 0;
+    if (OSi_DebuggerHandler == 0 || (OS_GetConsoleType() & OS_CONSOLE_ISDEBUGGER) == 0) {
         /* HW_EXCP_VECTOR_BUF is in DTCM, so the store goes through the
          * linker's DTCM base: a pool word of base + 0x3000, then #0xfdc. */
         *(void **)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER = (void *)OSi_ExceptionHandler;
         *(void **)HW_EXCP_VECTOR_BUF = (void *)OSi_ExceptionHandler;
     }
-    data_020a63a0 = 0;
+    OSi_UserExceptionHandler = 0;
 }
 
 void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg) {
-    data_020a63a0 = handler;
-    data_020a63a4 = arg;
+    OSi_UserExceptionHandler = handler;
+    OSi_UserExceptionHandlerArg = arg;
 }
 
 /* Run the debugger's handler if there is one. Otherwise save r0-r3, sp and
  * lr below the end of ITCM, record the context on an abort (mode 0x17) or an
  * undefined instruction (0x1b), and halt. */
 asm void OSi_ExceptionHandler(void) {
-    ldr ip, =data_020a63a8
+    ldr ip, =OSi_DebuggerHandler
     ldr ip, [ip]
     cmp ip, #0
     movne lr, pc
@@ -122,7 +122,7 @@ Lnot_abt:
     bne Lafter
     bl OSi_GetAndDisplayContext
 Lafter:
-    ldr ip, =data_020a63a8
+    ldr ip, =OSi_DebuggerHandler
     ldr ip, [ip]
     cmp ip, #0
 Lspin1:
@@ -149,7 +149,7 @@ asm void OSi_GetAndDisplayContext(void) {
  * r4-r11, the CP15 and exception-mode words, and the banked sp, lr and spsr
  * of the mode that faulted. */
 asm void OSi_SetExContext(void) {
-    ldr r1, =data_020a63ac
+    ldr r1, =OSi_ExContext
     mrs r2, cpsr
     str r2, [r1, #0x74]
     str r0, [r1, #0x6c]
@@ -189,7 +189,7 @@ asm void OSi_SetExContext(void) {
 /* Call the user's exception handler in system mode (0x9f) on the current
  * stack, with the protection unit on. */
 void OSi_DisplayExContext(void) {
-    if (data_020a63a0 == 0)
+    if (OSi_UserExceptionHandler == 0)
         return;
     asm {
         mov r0, sp
@@ -198,7 +198,7 @@ void OSi_DisplayExContext(void) {
         mov sp, r0
     }
     OS_EnableProtectionUnit();
-    data_020a63a0((u32)&data_020a63ac, data_020a63a4);
+    OSi_UserExceptionHandler((u32)&OSi_ExContext, OSi_UserExceptionHandlerArg);
     OS_DisableProtectionUnit();
 }
 }
