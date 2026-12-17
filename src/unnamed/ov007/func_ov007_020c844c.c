@@ -2,14 +2,14 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c83fc(void *o);
+extern void Follower_Clear(void *o);
 
 /* Builds a follower that moves the Q12 position at p, with mass q (Q12):
  * invMass is its fixed-point reciprocal (FX_Inv), 0x1000 directly
  * for q = 1.0. */
-Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q) {
+Ov007Follower *Follower_Create(VecFx32 *p, int q) {
     Ov007Follower *f = MenuMem_Alloc(0, sizeof(Ov007Follower));
-    func_ov007_020c83fc(f);
+    Follower_Clear(f);
     f->target = p;
     if (q == 0x1000)
         f->invMass = 0x1000;

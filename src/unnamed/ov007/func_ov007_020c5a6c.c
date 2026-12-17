@@ -1,20 +1,20 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-int func_ov007_020c30ac(VecFx32 *arr, int count, VecFx32 *target, int arg4, int *out);
+int Math_FindNearestPoint(VecFx32 *arr, int count, VecFx32 *target, int arg4, int *out);
 
 /* Picks the stroke point nearest target over every group (with flag set,
    only points before limitGroup/limitIndex). Mode 0 then moves pos onto it,
    mode 1 keeps the offset from it to pos, and mode 2 moves anchorPos onto
    it, keeping pos's z, and re-measures `link`. */
-void func_ov007_020c5a6c(Ov007Picker *self, VecFx32 *target, int flag) {
+void Picker_Grab(Ov007Picker *self, VecFx32 *target, int flag) {
     self->hitGroup = self->hitIndex = -1;
 
     int i;
     int carry = -1;
     int out;
     for (i = 0; i < self->groupCount; i++) {
-        int best = func_ov007_020c30ac(self->groupPoints[i], self->groups[i]->pointCount, target,
+        int best = Math_FindNearestPoint(self->groupPoints[i], self->groups[i]->pointCount, target,
                                        carry, &out);
         /* The ROM tests flag twice (cmp r7,#0 / beq twice), so the
            redundant `flag != 0` stays. */
@@ -35,7 +35,7 @@ void func_ov007_020c5a6c(Ov007Picker *self, VecFx32 *target, int flag) {
     switch (self->mode) {
     case 0:
         self->pos = *hit->target;
-        func_ov007_020c64c4(self, 1);
+        Picker_MeasureAllRestLinks(self, 1);
         break;
     case 1:
         VEC_Subtract(&self->pos, hit->target, &self->hitOffset);

@@ -51,8 +51,8 @@
 
 /* sCursor: the 0x1c-byte cursor Cursor_Create allocates. */
 typedef struct Ov007Cursor {
-    Ov007MenuState *state; /* 0x00: func_ov007_020c9388(0xff); Cursor_Update ticks it */
-    Ov007Sprite *sprite;   /* 0x04: func_ov007_020c44e4(1) */
+    Ov007MenuState *state; /* 0x00: MenuState_Create(0xff); Cursor_Update ticks it */
+    Ov007Sprite *sprite;   /* 0x04: Sprite_Create(1) */
     /* 0x08: Cursor_UpdateMode's sprite mode, 0..5; 2 picks the second
      * move sound in Cursor_NextState */
     int mode;
@@ -89,10 +89,10 @@ extern short gCursorModeShadowOffsetsY[];
 extern "C" int MessageWindow_IsOpen(void);
 extern "C" int MenuSound_Play(int a);
 extern int InputLock_IsSet(int i);
-extern "C" void func_ov007_020c2090(Ov007Pad *pad);
-extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
-extern "C" void func_ov007_020c937c(void *state);
-extern "C" void *func_ov007_020c9388(int initialState);
+extern "C" void Pad_ClearFrameCounts(Ov007Pad *pad);
+extern "C" void MenuState_Update(Ov007MenuState *state);
+extern "C" void MenuState_Free(void *state);
+extern "C" void *MenuState_Create(int initialState);
 
 /* Writes a stylus touch at the current item's position, in pixels: touch
  * down, both axes valid. */
@@ -135,7 +135,7 @@ void Cursor_GetModeOffset(int mode, s16 *dx, s16 *dy) {
 /* Sets up `sprite` as entry idx of the gCursorModeShadowPolygonIds..
  * gCursorModeShadowOffsetsY tables: its texture, texel origin, pixel size, shadow
  * polygon id and shadow offset, and its depth; then sizes it in world space
- * through camera 1 (func_ov007_020c43bc). */
+ * through camera 1 (Sprite_SizeForCamera). */
 void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx) {
     sprite->frames[0] = gMenuWork->textures[gCursorModeTextures[idx]];
     sprite->texS = gCursorModeTexCoords[idx * 2];
@@ -149,7 +149,7 @@ void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx) {
         sprite->depth = -0x10c0;
     else
         sprite->depth = 0xffffef38;
-    func_ov007_020c43bc(sprite, gMenuWork->cameras[1]);
+    Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
 }
 
 /* Maps the cursor state to a sprite mode (0..5) and re-dresses the sprite;
@@ -474,7 +474,7 @@ void Cursor_UpdateState(void) {
                         Ov007Pad *o = gMenuWork->pad;
                         o->inputLock = Pad_GetInputLock(o) | 1;
                     }
-                    func_ov007_020c2090(gMenuWork->pad);
+                    Pad_ClearFrameCounts(gMenuWork->pad);
                 }
                 if (gMenuWork->states[1]->requestedState == -1)
                     sCursor->state->requestedState = Cursor_NextState();
@@ -638,8 +638,8 @@ void Cursor_Create(void) {
     if (sCursor != 0)
         return;
     sCursor = (Ov007Cursor *)MenuMem_Alloc(0, 0x1c);
-    sCursor->state = (Ov007MenuState *)func_ov007_020c9388(0xff);
-    sCursor->sprite = func_ov007_020c44e4(1);
+    sCursor->state = (Ov007MenuState *)MenuState_Create(0xff);
+    sCursor->sprite = Sprite_Create(1);
     sCursor->mode = 1;
     sCursor->dirPressed = -1;
     sCursor->confirm = 0;
@@ -658,8 +658,8 @@ void Cursor_Create(void) {
 void Cursor_Destroy(void) {
     if (sCursor == 0)
         return;
-    func_ov007_020c937c(sCursor->state);
-    func_ov007_020c44c4(sCursor->sprite);
+    MenuState_Free(sCursor->state);
+    Sprite_Destroy(sCursor->sprite);
     MenuMem_Free(sCursor);
     sCursor = 0;
 }
@@ -706,7 +706,7 @@ void Cursor_Update(TPData *sample) {
             accept = 1;
     }
     sCursor->confirm = accept;
-    func_ov007_020c92d0(sCursor->state);
+    MenuState_Update(sCursor->state);
 
     if (sCursor->state->currentState != 0xff) {
         Cursor_UpdateState();
@@ -761,8 +761,8 @@ void Cursor_Draw(void) {
     }
     sCursor->sprite->screenX = easeX + (x << 12);
     sCursor->sprite->screenY = easeY + (y << 12);
-    func_ov007_020c4388(sCursor->sprite, gMenuWork->cameras[1]);
-    func_ov007_020c421c(sCursor->sprite);
+    Sprite_PlaceInWorld(sCursor->sprite, gMenuWork->cameras[1]);
+    Sprite_Draw(sCursor->sprite);
 }
 
 /* The cursor's state machine. */

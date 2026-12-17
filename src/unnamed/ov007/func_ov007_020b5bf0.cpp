@@ -10,9 +10,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
-extern "C" void func_ov007_020b5f64(Ov007ItemView *view);
-extern "C" int func_ov007_020c8f98(struct Ov007Tween *tw);
+extern "C" unsigned short Color_Blend(int t, int a, int b);
+extern "C" void ItemView_UpdateFileSlot(Ov007ItemView *view);
+extern "C" int Tween_Update(struct Ov007Tween *tw);
 
 /* One frame of a menu item's look. Kind 0 items wiggle: rotZ follows a
  * sine at 72 degrees per frame, decaying over wiggleFrames, 4 degrees deep
@@ -24,8 +24,8 @@ extern "C" int func_ov007_020c8f98(struct Ov007Tween *tw);
  * buttons: the one that would change the setting (item 0xc, turn on, while
  * backlightOn is clear; 0xd, turn off, while it is set) always, and item 9
  * and the button for the current setting only in state 2. Items 0xe..0x10
- * also run func_ov007_020b5f64, and the slide tween steps. */
-void func_ov007_020b5bf0(Ov007ItemView *view) {
+ * also run ItemView_UpdateFileSlot, and the slide tween steps. */
+void ItemView_UpdateLook(Ov007ItemView *view) {
     Ov007Item *item = view->item;
     int dims = 0;
     int fades = 0;
@@ -130,13 +130,13 @@ void func_ov007_020b5bf0(Ov007ItemView *view) {
             } else if (level <= 0) {
                 view->sprite->color = 0x4210;
             } else {
-                view->sprite->color = func_ov007_020c3be0(level, 0x4210, 0x7fff);
+                view->sprite->color = Color_Blend(level, 0x4210, 0x7fff);
             }
         }
     }
 
     if ((u32)(u16)(item->id + 0xfff2) <= 2u) {
-        func_ov007_020b5f64(view);
+        ItemView_UpdateFileSlot(view);
     }
-    func_ov007_020c8f98(view->slideTween);
+    Tween_Update(view->slideTween);
 }

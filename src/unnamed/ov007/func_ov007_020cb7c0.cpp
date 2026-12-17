@@ -3,7 +3,7 @@
 #include "nitro/fx/fx.h"
 
 extern "C" {
-extern void func_ov007_020c368c(Vector3_16 *vectors, int count, int clamp);
+extern void Math_NormalizeVectors16(Vector3_16 *vectors, int count, int clamp);
 
 /* Fixed-point rounding after the cross-product multiplies. */
 static inline s16 Fx12Round(int x) {
@@ -23,7 +23,7 @@ static inline int ZDiff(int a, int b) {
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 
-void func_ov007_020cb7c0(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
+void Mesh_ComputeFaceNormals(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
                          s16 cellHeight) {
     Vector3_16 *normal;
     int column;
@@ -102,6 +102,6 @@ void func_ov007_020cb7c0(Vector3_16 *out, int w, int h, const VecFx32 *points, s
             row = row + 1;
         } while (row < h);
     }
-    func_ov007_020c368c(out, w * h * 2, 0);
+    Math_NormalizeVectors16(out, w * h * 2, 0);
 }
 }

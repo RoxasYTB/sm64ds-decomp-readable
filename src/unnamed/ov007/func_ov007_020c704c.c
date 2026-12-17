@@ -6,7 +6,7 @@
 /* Pulls follower f toward target. Within snapRadius it snaps onto target,
  * its velocity and force cleared (returns 2). Within reach, a force of
  * strength pull along the offset is added (returns 1). Otherwise returns 0. */
-int func_ov007_020c704c(Ov007Follower *f, VecFx32 *target, int pull, int reach, int snapRadius) {
+int Follower_PullToward(Ov007Follower *f, VecFx32 *target, int pull, int reach, int snapRadius) {
     int dx, dy, sum, spd, ratio;
     s64 sdx, sdy;
 

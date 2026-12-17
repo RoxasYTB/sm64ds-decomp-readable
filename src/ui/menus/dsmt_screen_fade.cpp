@@ -9,7 +9,7 @@
  * What the code does. The fade is one 0x14-byte record, sScreenFade
  * (bss 0x02104bd8), holding a screen transition (Transition_Create's
  * Ov007Transition) and a full-screen model (menu file 0x24 built by
- * func_ov007_020bc6d4). ScreenFade_Create (called from the init
+ * Model_Create). ScreenFade_Create (called from the init
  * dispatcher, StartMenu) builds both; ScreenFade_Destroy (called
  * from Menu_Shutdown, which tears every menu module down) frees them.
  * RequestScreenFade, which the rest of the menu calls, queues a fade kind
@@ -23,7 +23,7 @@
  *
  * Edges: the bss word 0x02104bd8 is referenced by these functions and
  * nothing else in the overlay. The previous function, PickVertex,
- * and the next one, func_ov007_020bfd70, reference no ov007 data; the next
+ * and the next one, Camera_Project, reference no ov007 data; the next
  * one is called only from ParticleSprites_Update / 020be7a0 (the module whose
  * bss block is 0x02104bc0), so the right edge is medium.
  *
@@ -66,11 +66,11 @@ Ov007Fade *sScreenFade;
 extern "C" void InitialiseVramGlobals(void);
 extern "C" void FileCache_Release(int size);
 extern "C" void *FileCache_Get(int idx);
-extern void func_ov007_020bbff0(Ov007Model *c);
-extern void func_ov007_020bc02c(Ov007Model *a, void *b);
-extern "C" void func_ov007_020bc47c(Ov007Model *thiz);
-extern void func_ov007_020bc53c(Ov007Model *p);
-extern "C" Ov007Model *func_ov007_020bc6d4(void *file, int flags);
+extern void Model_Render(Ov007Model *c);
+extern void Model_Update(Ov007Model *a, void *b);
+extern "C" void Model_Init(Ov007Model *thiz);
+extern void Model_Destroy(Ov007Model *p);
+extern "C" Ov007Model *Model_Create(void *file, int flags);
 extern "C" int MenuSound_Play(int a);
 extern "C" void Transition_Update(Ov007Transition *tr);
 extern "C" void Transition_StartBackward(Ov007Transition *tr, int v);
@@ -85,7 +85,7 @@ void ScreenFade_Create(void) {
     sScreenFade->transition = Transition_Create();
     InitialiseVramGlobals();
     file = FileCache_Get(0x24);
-    sScreenFade->model = func_ov007_020bc6d4(file, 0);
+    sScreenFade->model = Model_Create(file, 0);
     sScreenFade->model->visible = 0;
     sScreenFade->request = 0;
     sScreenFade->flags = 0;
@@ -101,7 +101,7 @@ void ScreenFade_Destroy(void) {
     }
 
     if (sScreenFade->model != 0) {
-        func_ov007_020bc53c(sScreenFade->model);
+        Model_Destroy(sScreenFade->model);
         sScreenFade->model = 0;
     }
 
@@ -120,7 +120,7 @@ void Ov007Camera::PlaceScreenFadeModel() {
     Vector3 vec;
     Matrix4x3 mat;
 
-    func_ov007_020bc47c(model);
+    Model_Init(model);
     model->rotX = FX_DivS32(0x5a0000, 360);
     model->visible = 0;
 
@@ -146,8 +146,8 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     fx32 extent = FX_Div(scaled, cosScaled);
     model->scale.z = FX_Div(extent, 0x5000);
     model->scale.x = model->scale.z;
-    func_ov007_020bc02c(model, &cam->viewMatrix);
-    func_ov007_020bbff0(model);
+    Model_Update(model, &cam->viewMatrix);
+    Model_Render(model);
 }
 
 /* Queues fade kind `kind` (1..9, see ScreenFade_Start) with flags and

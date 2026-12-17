@@ -18,7 +18,7 @@
  * these three functions and nothing else in the overlay. It sits in link
  * order between the bss words dsmt_texture's functions use
  * (0x02104bdc..0x02104be8) and the one dsmt_menu_mem's use (0x02104c14). The
- * neighbours func_ov007_020c19cc and Touch_Update (the touch-record
+ * neighbours Stroke_DrawRibbon and Touch_Update (the touch-record
  * update) reference none of it.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

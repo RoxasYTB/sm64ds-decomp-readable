@@ -6,41 +6,41 @@
 extern const Ov007ItemLayout data_ov007_020ccbc4[];
 extern const u8 data_ov007_020ccb7d[];
 
-extern Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
-extern Ov007OamNode *func_ov007_020c11ac(int n);
-extern void func_ov007_020c10b0(Ov007OamNode *parent, Ov007OamNode *child);
-extern void func_ov007_020c0af4(Ov007OamList *list, Ov007OamNode *node);
+extern Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
+extern Ov007OamNode *OamNode_Create(int n);
+extern void OamNode_AddChild(Ov007OamNode *parent, Ov007OamNode *child);
+extern void OamList_Append(Ov007OamList *list, Ov007OamNode *node);
 extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
 /* data_ov007_020ccb7c: one 8-byte row per item. data_ov007_020ccb7d is
  * the same table's animCount byte, read by its own symbol. */
 extern const Ov007NodeSprites data_ov007_020ccb7c[];
 
-/* Builds item node `index` (func_ov007_020b6d40 builds nine): the item, with
+/* Builds item node `index` (Work_CreateDisplay builds nine): the item, with
  * its layout row from data_ov007_020ccbc4 and no hit box, and its OAM node
  * with its animations. By item id the node goes on the display's sub OAM
  * list (0, 1, 3-5; item 0 also gets a child node) or its main list (7, 8);
  * the nodes of items 2 and 6 go on neither list. */
-Ov007ItemNode *func_ov007_020ade58(int index) {
+Ov007ItemNode *ItemNode_Create(int index) {
     Ov007ItemNode *s = MenuMem_Alloc(0, 8);
     Ov007Display *r6 = gMenuWork->display;
     Ov007OamNode *r4;
     Ov007SpriteBank **sl;
     int sb;
 
-    s->item = func_ov007_020aea6c(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
-    r4 = func_ov007_020c11ac(data_ov007_020ccb7d[index * 8]);
+    s->item = Item_Create(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
+    r4 = OamNode_Create(data_ov007_020ccb7d[index * 8]);
     s->node = r4;
 
     switch (s->item->id) {
     case 0:
-        func_ov007_020c10b0(r4, func_ov007_020c11ac(1));
-        func_ov007_020c0af4(r6->oamListSub, r4);
+        OamNode_AddChild(r4, OamNode_Create(1));
+        OamList_Append(r6->oamListSub, r4);
         r4->head->x = 0xe8000;
         r4->priority = 1;
         break;
     case 1:
-        func_ov007_020c0af4(r6->oamListSub, r4);
+        OamList_Append(r6->oamListSub, r4);
         r4->priority = 0;
         break;
     case 2:
@@ -49,15 +49,15 @@ Ov007ItemNode *func_ov007_020ade58(int index) {
     case 3:
     case 4:
     case 5:
-        func_ov007_020c0af4(r6->oamListSub, r4);
+        OamList_Append(r6->oamListSub, r4);
         r4->priority = 2;
         break;
     case 7:
-        func_ov007_020c0af4(r6->oamListMain, r4);
+        OamList_Append(r6->oamListMain, r4);
         r4->priority = 1;
         break;
     case 8:
-        func_ov007_020c0af4(r6->oamListMain, r4);
+        OamList_Append(r6->oamListMain, r4);
         r4->priority = 0;
         break;
     }

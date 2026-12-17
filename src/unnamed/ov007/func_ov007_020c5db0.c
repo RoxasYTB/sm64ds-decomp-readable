@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 
 /* The point total over the stroke being drawn and every committed group. */
-int func_ov007_020c5db0(Ov007Picker *c) {
+int Picker_CountPoints(Ov007Picker *c) {
     int i;
     int total;
     int count;

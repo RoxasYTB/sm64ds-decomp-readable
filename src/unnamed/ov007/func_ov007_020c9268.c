@@ -1,29 +1,29 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c9268(Ov007AnimPlayer *p);
+extern void AnimPlayer_Reset(Ov007AnimPlayer *p);
 
-void *func_ov007_020c92ac(void) {
+void *AnimPlayer_Create(void) {
     void *c = MenuMem_Alloc(0, 0x1c);
-    func_ov007_020c9268(c);
+    AnimPlayer_Reset(c);
     return c;
 }
 
 /* Long-branch veneer: long_calls emits the pooled `ldr ip,[pc]; bx ip`
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
-void func_ov007_020c92a0(void *p) {
+void AnimPlayer_Free(void *p) {
     MenuMem_Free(p);
 }
 #pragma long_calls off
 
-/* The 0x1c-byte animation player func_ov007_020c92ac allocates and this
+/* The 0x1c-byte animation player AnimPlayer_Create allocates and this
  * function resets. state, anim, frame and frameCount are named as in
- * func_ov007_020bc02c; the rest from func_ov007_020c9214 (which starts an
- * animation) and func_ov007_020c9110 (which ticks one). */
+ * Model_Update; the rest from AnimPlayer_Start (which starts an
+ * animation) and AnimPlayer_Update (which ticks one). */
 /* Resets a player: stopped (state 2), one-shot, no animation, at frame 0.
  */
-void func_ov007_020c9268(Ov007AnimPlayer *p) {
+void AnimPlayer_Reset(Ov007AnimPlayer *p) {
     p->state = 2;
     p->loopMode = 0;
     p->flags = 1;

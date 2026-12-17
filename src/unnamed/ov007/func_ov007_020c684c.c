@@ -2,7 +2,7 @@
 
 /* Resets the picker to drag mode at the origin: pos, restPos, anchorPos and
  * posOffset zero, an empty bounds rectangle, no hit and no limit. */
-void func_ov007_020c684c(char *o)
+void Picker_Reset(char *o)
 {
     Ov007Picker *p = (Ov007Picker *)o;
     VecFx32 zero;

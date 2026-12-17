@@ -5,30 +5,30 @@
 #include "Ov007Settings.h"
 #include "Ov007Camera.h"
 
-extern "C" void func_ov007_020c93b4(struct Ov007PaletteBuf *buf);
-extern void func_ov007_020b2160(int a);
+extern "C" void PaletteBuf_LoadToonTable(struct Ov007PaletteBuf *buf);
+extern void Camera_Load(int a);
 extern void PickerScene_DrawSprites(struct Ov007Camera *camera);
 extern void ItemView_DrawNumber(struct Ov007ItemView *view, int number);
-extern "C" void func_ov007_020b2728(void);
+extern "C" void Title_DrawScreenSprites(void);
 extern int MessageWindow_GetKind(void);
 extern void MessageWindow_Draw(void);
 extern void ItemView_Draw(struct Ov007ItemView *view, struct Ov007Camera *camera);
 extern void Cursor_Draw(void);
-extern "C" void func_ov007_020c2390(struct Ov007Light *light);
-extern "C" void func_ov007_020c232c(struct Ov007Light *light);
+extern "C" void Light_UpdateDirection(struct Ov007Light *light);
+extern "C" void Light_Load(struct Ov007Light *light);
 extern void PickerScene_UpdateDisplay(void);
 extern void MeshScene_Draw(void);
 extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
-extern void func_ov007_020b2370(void);
+extern void Title_DrawModels(void);
 extern void ScreenFade_Draw(struct Ov007Camera *camera);
 
-/* The menu's per-frame 3D draw. func_ov007_020b2728 and the model / figure
- * draw (func_ov007_020b2370) run only in main state 0, and in state 1 while
+/* The menu's per-frame 3D draw. Title_DrawScreenSprites and the model / figure
+ * draw (Title_DrawModels) run only in main state 0, and in state 1 while
  * states[1] is in state 0. Per main state it also runs the picker's draws
  * (state 1 once states[1] reaches 2; states 2..4), or in state 5 draws the
  * three slot totals on item views 0xe..0x10; light 1 is set only in state
  * 0. */
-void func_ov007_020bcf90(void) {
+void Menu_Draw3D(void) {
     Ov007MenuState *s0;
     Ov007MenuState *s1;
     int i;
@@ -39,11 +39,11 @@ void func_ov007_020bcf90(void) {
     if (s0->currentState != 0 && (s0->currentState != 1 || s1->currentState != 0)) {
         drawModel = 0;
     }
-    func_ov007_020c93b4(gMenuWork->paletteBufs[0]);
+    PaletteBuf_LoadToonTable(gMenuWork->paletteBufs[0]);
     G3X_Reset();
     G3X_ResetMtxStack();
     G3X_SetClearColor(0x7fff, 0, 0x7fff, 0x3f, true);
-    func_ov007_020b2160(1);
+    Camera_Load(1);
     switch (s0->currentState) {
     case 0:
         break;
@@ -68,7 +68,7 @@ void func_ov007_020bcf90(void) {
     }
 
     if (drawModel != 0) {
-        func_ov007_020b2728();
+        Title_DrawScreenSprites();
     }
     if (MessageWindow_GetKind() != 0) {
         MessageWindow_Draw();
@@ -78,13 +78,13 @@ void func_ov007_020bcf90(void) {
     }
 
     Cursor_Draw();
-    func_ov007_020b2160(0);
-    func_ov007_020c2390(gMenuWork->lights[0]);
-    func_ov007_020c232c(gMenuWork->lights[0]);
+    Camera_Load(0);
+    Light_UpdateDirection(gMenuWork->lights[0]);
+    Light_Load(gMenuWork->lights[0]);
     switch (s0->currentState) {
     case 0:
-        func_ov007_020c2390(gMenuWork->lights[1]);
-        func_ov007_020c232c(gMenuWork->lights[1]);
+        Light_UpdateDirection(gMenuWork->lights[1]);
+        Light_Load(gMenuWork->lights[1]);
         break;
     case 1:
         if (s1->currentState == 2) {
@@ -105,7 +105,7 @@ void func_ov007_020bcf90(void) {
 
     MenuEffect_UpdateAndDraw(&gMenuWork->cameras[0]->viewMatrix, 1);
     if (drawModel != 0) {
-        func_ov007_020b2370();
+        Title_DrawModels();
     }
     ScreenFade_Draw(gMenuWork->cameras[0]);
 }

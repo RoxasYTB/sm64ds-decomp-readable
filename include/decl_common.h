@@ -246,8 +246,8 @@ extern int data_ov006_021421b4;
    which declares both with the recovered pointer type, so no declaration
    belongs here either. */
 extern int data_ov007_02103260;
-extern int data_ov007_02103340;
-extern int data_ov007_02103344;
+extern int gOpeningTouchTick;
+extern int gOpeningRiseTick;
 extern int data_ov014_02114700[];
 extern struct CLPS_Block data_ov016_02113bac;
 extern struct CLPS_Block data_ov018_02112f48;
@@ -334,7 +334,7 @@ extern int Trmp3DMario_InitPool(unsigned char *, int);
 /* The former func_ov006_020f9000..020f9f40 range is owned by the real
    dScMgMCarlo2_c / dMgMCarlo2CardObj_c classes. Every caller is in that
    original TU, so none of those private members belongs in this header. */
-extern int func_ov007_020c3ba8(int);
+extern int Math_Random(int);
 /* ov007's allocator: (name, size). The parameters stay unnamed here on
    purpose: named, they renumbered compiler @NNN labels in this header's C++
    consumers, and the intact-TU stage refused ten or more actor TUs
@@ -505,7 +505,7 @@ extern unsigned short gKuppaScriptFrame;
 extern unsigned short data_ov002_0210abb8[];
 extern unsigned short data_ov002_0210c088[];
 extern unsigned short sHanaSpinAngle[];
-extern unsigned short data_ov007_02104c28;
+extern unsigned short gPendingMusicDelay;
 extern void ChangeArea(int);
 extern void CleanCommonModelDataArr(void);
 extern int CopyTexPalFromLevelModel(void *);
@@ -680,11 +680,11 @@ extern void Petal_ElemDtor();
 extern int Menu_Draw(void);
 extern int StartMenu(void *, void *);
 extern int MenuSound_Play(int);
-extern void func_ov007_020c39f8(void *, int, int, int);
-extern void func_ov007_020c7560(void *, int, int);
-extern void func_ov007_020c81a0(void *, int, int);
-extern void func_ov007_020c831c(void *, int, int);
-extern void func_ov007_020c92d0(struct Ov007MenuState *);
+extern void Math_RotateZYX(void *, int, int, int);
+extern void PointList_StepSprings(void *, int, int);
+extern void Follower_IntegrateXY(void *, int, int);
+extern void Follower_IntegrateXYZ(void *, int, int);
+extern void MenuState_Update(struct Ov007MenuState *);
 /* No longer defined (now daObjRc_Tikuwa_c::StoodOnCallback); kept because its
    three named parameters hold @NNN numbers in every includer. */
 extern void func_ov036_02111cc4(void *dBgW, void *self, void *clsn);
@@ -731,7 +731,7 @@ extern struct CLPS_Block *data_ov065_0211cd68[];
 extern void *data_ov065_0211cfd8[];
 extern float data_ov074_02122e4c[];
 extern void *NNS_SndArcGetSeqArcParam(int, int);
-extern int func_ov007_020aebac(void);
+extern int Menu_IsFirstBootWithNoSave(void);
 extern Matrix4x3 sDealerIdentityMtx;
 extern volatile unsigned short gMeterDecimalDivisors[];
 extern vu32 *sHanaBackgroundParts[];

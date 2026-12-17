@@ -12,7 +12,7 @@ extern "C" {
     } \
   } while (0)
 
-unsigned short func_ov007_020c3be0(int t, int a, int b) {
+unsigned short Color_Blend(int t, int a, int b) {
     int rr, gg, bb;
     BLEND(rr, t, a, b, 0x1f, 0);
     BLEND(gg, t, a, b, 0x3e0, 5);

@@ -3,7 +3,7 @@
 #include "Matrix2x2.h"
 
 /* Applies the 2x2 Q12 matrix m to every rest point's x/y about restPos. */
-void func_ov007_020c5490(char *obj, struct Matrix2x2 *m) {
+void Picker_TransformRest(char *obj, struct Matrix2x2 *m) {
     Ov007Picker *self = (Ov007Picker *)obj;
     int i;
     int j;

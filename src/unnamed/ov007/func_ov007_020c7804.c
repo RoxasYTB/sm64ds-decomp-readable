@@ -1,10 +1,10 @@
 #include "Ov007Spring.h"
 
-extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 
 /* Binds each link i to points i and i + 1 (the last wraps to point 0 when
- * the list is closed), for the four spring modes func_ov007_020c7560 runs. */
-void func_ov007_020c7804(Ov007PointList *list) {
+ * the list is closed), for the four spring modes PointList_StepSprings runs. */
+void PointList_BindLinks(Ov007PointList *list) {
     int count = list->count;
     int n;
     int i;
@@ -26,7 +26,7 @@ void func_ov007_020c7804(Ov007PointList *list) {
                 j = i + 1;
             else
                 j = 0;
-            func_ov007_020c8010(list->links[i], list->items[i], list->items[j]);
+            Link_Connect(list->links[i], list->items[i], list->items[j]);
         }
         break;
     default:

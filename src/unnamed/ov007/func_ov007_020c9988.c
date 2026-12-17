@@ -7,17 +7,17 @@ typedef struct Ov007PaletteBlock {
     int dims[2]; /* 0x00 */
 } Ov007PaletteBlock;
 
-extern Ov007Palette *func_ov007_020c3398(const void *colors, int colorCount);
+extern Ov007Palette *Palette_Create(const void *colors, int colorCount);
 
 /* Builds the palette record for file x: its colours follow block 0's
  * header. */
-Ov007Palette *func_ov007_020c9988(int x) {
+Ov007Palette *Palette_CreateFromFile(int x) {
     Ov007BinFile buf;
     Ov007PaletteBlock *block;
     if (x == 0) {
         return 0;
     }
-    func_ov007_020c9a2c(&buf, x);
+    BinFile_Index(&buf, x);
     block = (Ov007PaletteBlock *)buf.blockData[0];
-    return func_ov007_020c3398(block + 1, (unsigned short)(block->dims[0] * block->dims[1]));
+    return Palette_Create(block + 1, (unsigned short)(block->dims[0] * block->dims[1]));
 }

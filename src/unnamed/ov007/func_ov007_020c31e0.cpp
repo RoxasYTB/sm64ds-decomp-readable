@@ -7,7 +7,7 @@ inline s64 inline_fn(int value) {
     return (s64)value;
 }
 
-int func_ov007_020c31e0(int *xa, int *xb, int n, int cx, int qy, int maxr, int *out) {
+int Math_FindNearestPointXY(int *xa, int *xb, int n, int cx, int qy, int maxr, int *out) {
     int i;
     int best = -1;
     s64 bestd = 0x7fffffffffffffffLL;

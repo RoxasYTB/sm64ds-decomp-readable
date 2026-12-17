@@ -22,7 +22,7 @@
  * Edges: the bss word 0x02103430 is referenced by these five functions and
  * nothing else in the overlay, and the range is the one build/tu_map.json
  * cuts between its unattributed ov007 units 0x020ad660..0x020b6eb4 and
- * 0x020b72a0..0x020cc028. The previous function, func_ov007_020b6d40, is one
+ * 0x020b72a0..0x020cc028. The previous function, Work_CreateDisplay, is one
  * of the init dispatcher's builders; the next, Display_Upload, is the
  * display hook Menu_UpdateDisplay calls.
  *
@@ -51,23 +51,23 @@
 int sFrameReady;
 
 void func_02045d9c(void);
-extern void func_ov007_020aed98(void);
+extern void Menu_UpdateScreens(void);
 extern void Cursor_Update(TPData *sample);
 extern void Cursor_Destroy(void);
 extern void Cursor_Create(void);
 extern void FileCache_ReleaseAll(void);
 extern void FileCache_Init(int a, int b);
-extern "C" void func_ov007_020b6544(void);
-extern "C" void func_ov007_020b65e0(void);
+extern "C" void Menu_ResetVisit(void);
+extern "C" void Work_Destroy(void);
 extern "C" void Work_Create(void);
-extern void func_ov007_020b6c54(void);
+extern void Menu_Init3DEngine(void);
 extern "C" void Display_Upload(void);
 extern void MenuEffect_Destroy(void);
 extern void MenuEffect_Create(void);
 extern void MessageWindow_Destroy(void);
 extern void MessageWindow_Create(int a0, int a1, int a2);
 extern void Display_DrawOam(Ov007Display *d);
-extern void func_ov007_020bcf90(void);
+extern void Menu_Draw3D(void);
 extern void MenuGfx_StartCapture(void);
 extern void MenuGfx_InitSubEngine(void);
 extern void MenuGfx_InitMainEngine(void);
@@ -83,18 +83,18 @@ extern void ScreenFade_Destroy(void);
 extern void ScreenFade_Create(void);
 extern "C" void Touch_Update(Ov007Touch *touch, TPData *sample);
 extern "C" void Pad_Update(struct Ov007Pad *pad, void *src);
-extern void func_ov007_020c3bc8(void);
+extern void Menu_StampDataMagic(void);
 
 /* Brings the menu up: installs the caller's hooks, builds every module, seeds the work block from the boot flags. */
 int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     int flags;
 
     sFrameReady = 0;
-    func_ov007_020b6c54();
+    Menu_Init3DEngine();
     MenuMem_SetAllocHook(this->alloc);
     MenuMem_SetFreeHook(this->free);
     MenuMem_SetMaxAllocSizeHook(this->query);
-    func_ov007_020c3bc8();
+    Menu_StampDataMagic();
     FileCache_Init(this->fileLoad, this->fileRelease);
     MenuGfx_ResetVram();
     MenuGfx_InitMainEngine();
@@ -116,7 +116,7 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     MenuEffect_Create();
     ScreenFade_Create();
     ParticleSprites_Create();
-    func_ov007_020b6544();
+    Menu_ResetVisit();
     flags = bootArgs->bootFlags;
     gMenuWork->nextFigureIndex = flags & 1;
     gMenuWork->strokeStage[0] = (flags & 6) >> 1;
@@ -139,7 +139,7 @@ int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     Cursor_Update(&sample);
     Touch_Update(gMenuWork->touch, &sample);
     MenuSound_UpdateLoops();
-    func_ov007_020aed98();
+    Menu_UpdateScreens();
     if (gMenuWork->choiceReady != 0 || gMenuWork->pendingChoice == 1)
         choice = gMenuWork->pendingChoice;
     return choice;
@@ -147,7 +147,7 @@ int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
 
 /* The frame's drawing: the menu's 3D and OAM; then the frame counts as ready. */
 extern "C" int Menu_Draw(void) {
-    func_ov007_020bcf90();
+    Menu_Draw3D();
     Display_DrawOam(gMenuWork->display);
     gMenuWork->frameCount++;
     sFrameReady = 1;
@@ -171,7 +171,7 @@ int Menu_Shutdown(void) {
         G2_SetBlendBrightness(0x20, -16);
         G2S_SetBlendBrightness(0x20, -16);
     }
-    func_ov007_020b65e0();
+    Work_Destroy();
     Cursor_Destroy();
     MenuEffect_Destroy();
     MenuSound_Destroy();

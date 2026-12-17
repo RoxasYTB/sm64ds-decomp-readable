@@ -5,16 +5,16 @@
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
 
-void func_ov007_020bc02c(Ov007Model *a, void *b);
-void func_ov007_020bbff0(Ov007Model *c);
+void Model_Update(Ov007Model *a, void *b);
+void Model_Render(Ov007Model *c);
 
 /* Poses the manager model and both figures against camera 0's view matrix,
  * scales the model by modelGrowth, then renders all three. */
-void func_ov007_020b2370(void) {
+void Title_DrawModels(void) {
     Ov007Work *g = gMenuWork;
     Ov007Model *model = g->model;
     Ov007Figure **figures = &g->figure; /* figure, altFigure */
-    func_ov007_020bc02c(model, &g->cameras[0]->viewMatrix);
+    Model_Update(model, &g->cameras[0]->viewMatrix);
     figures[0]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     figures[1]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     {
@@ -25,7 +25,7 @@ void func_ov007_020b2370(void) {
         model->scale.y = model->scale.z;
         model->scale.x = model->scale.y;
     }
-    func_ov007_020bbff0(model);
-    func_ov007_020bbff0(figures[0]->model);
-    func_ov007_020bbff0(figures[1]->model);
+    Model_Render(model);
+    Model_Render(figures[0]->model);
+    Model_Render(figures[1]->model);
 }

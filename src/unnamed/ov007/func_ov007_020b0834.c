@@ -6,29 +6,29 @@
 #include "Ov007LayerSlot.h"
 #include "Ov007Pad.h"
 
-extern void func_ov007_020c0638(struct Ov007BgLayer *layer, int x, int y, u16 tile);
+extern void BgLayer_Scroll(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void MessageWindow_Open(int kind);
-extern void func_ov007_020b2614(int anim, int startFrame, int fadeFrames);
+extern void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
 extern void InputLock_Set(int i);
 extern int MessageWindow_IsShown(void);
 extern int MenuSound_Play(int a);
 extern void MessageWindow_Close(void);
 extern int MessageWindow_IsOpen(void);
-extern void func_ov007_020aec94(int a);
+extern void Menu_Choose(int a);
 
 /* Main state 9: on its first tick rebuilds layer slot 6's screen, opens the
  * settings' dialog window (MessageWindow_Open) and starts
- * func_ov007_020b2614(2, 0, 8). Once MessageWindow_IsShown reports it, a new
+ * Title_StartModelAnim(2, 0, 8). Once MessageWindow_IsShown reports it, a new
  * key press or a fresh tap answers it: a set filesFailed (only for pending
  * choice 9) / minigamesFailed is replaced with what the owner's commands
  * 0x16 (erase the files not in use) / 0x17 (save the minigame data) return,
  * and MessageWindow_Close runs; once MessageWindow_IsOpen reads 0 it
- * replays the pending choice (func_ov007_020aec94). */
-void func_ov007_020b0834(void) {
+ * replays the pending choice (Menu_Choose). */
+void Title_UpdateDialog(void) {
     if (gMenuWork->states[1]->stateTicks == 0) {
-        func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+        BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MessageWindow_Open(gMenuWork->settings->dialogKind);
-        func_ov007_020b2614(2, 0, 8);
+        Title_StartModelAnim(2, 0, 8);
         InputLock_Set(0);
     }
 
@@ -70,7 +70,7 @@ void func_ov007_020b0834(void) {
     case 1:
         if (MessageWindow_IsOpen() != 0)
             return;
-        func_ov007_020aec94(gMenuWork->pendingChoice);
+        Menu_Choose(gMenuWork->pendingChoice);
         return;
     }
 }

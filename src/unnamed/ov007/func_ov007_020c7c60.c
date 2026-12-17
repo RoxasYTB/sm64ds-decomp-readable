@@ -2,10 +2,10 @@
 #include "nitro/fx/fx_vec.h"
 #include "Ov007Spring.h"
 
-/* func_ov007_020c7560's spring step that holds the link's rest offset: pulls
+/* PointList_StepSprings's spring step that holds the link's rest offset: pulls
  * from - to towards dir with `stiffness` (into each end's force, opposite
  * signs), then damps each end's velocity by `damping`. */
-void func_ov007_020c7c60(Ov007Link *link, int stiffness, int damping) {
+void Link_SpringToOffset(Ov007Link *link, int stiffness, int damping) {
     VecFx32 d2, scaled, d1;
     int m, s;
 

@@ -1,13 +1,13 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Re-measures every group's rest links (func_ov007_020c6314 with `b`); in
+/* Re-measures every group's rest links (Picker_MeasureRestLinks with `b`); in
  * link mode also drops the anchor onto pos and re-measures `link`. */
-void func_ov007_020c64c4(Ov007Picker *self, int b) {
+void Picker_MeasureAllRestLinks(Ov007Picker *self, int b) {
     Ov007Link *link;
     int i;
     for (i = 0; i < self->groupCount; i++) {
-        func_ov007_020c6314(self, i, b);
+        Picker_MeasureRestLinks(self, i, b);
     }
     if (self->mode != 2)
         return;

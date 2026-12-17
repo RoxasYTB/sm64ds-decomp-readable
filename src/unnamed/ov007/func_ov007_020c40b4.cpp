@@ -2,10 +2,10 @@
 #include "Ov007SpriteGroup.h"
 #include "Ov007MenuMem.h"
 
-extern "C" void func_ov007_020c1180(Ov007OamNode *node);
+extern "C" void OamNode_Destroy(Ov007OamNode *node);
 
-/* Frees a func_ov007_020c40d4 record and its node. */
-void func_ov007_020c40b4(Ov007SpriteItem *item) {
-    func_ov007_020c1180(item->node);
+/* Frees a SpriteItem_Create record and its node. */
+void SpriteItem_Destroy(Ov007SpriteItem *item) {
+    OamNode_Destroy(item->node);
     MenuMem_Free(item);
 }

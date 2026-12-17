@@ -4,9 +4,9 @@
 #include "Ov007Texture.h"
 #include "nitro/fx/fx.h"
 extern "C" void Texture_BindPalette(Ov007Texture *tex);
-extern "C" void func_ov007_020c49bc(int width, int height, fx32 s0, fx32 t0, int repeatU,
+extern "C" void Sprite_EmitCells(int width, int height, fx32 s0, fx32 t0, int repeatU,
                                     int repeatV, u16 *tilemap, int texWidth);
-extern "C" int data_ov007_0210325c;
+extern "C" int gSpriteQuadScale;
 #include "nitro/gx/g3imm_cmd.h"
 
 /* The NitroSDK immediate-mode commands evaluate their arguments right to
@@ -15,9 +15,9 @@ extern "C" int data_ov007_0210325c;
 
 /* Draws the sprite's textured quad in `color` at `alpha` (0-31) with
  * polygon id `polygonId`, offset by `vec`; `flags` is the sprite's
- * drawFlags for the plain pass (func_ov007_020c421c passes 0 for its
+ * drawFlags for the plain pass (Sprite_Draw passes 0 for its
  * shadow pass). */
-extern "C" void func_ov007_020c4684(Ov007Sprite *s, u16 color, int alpha, int polygonId, int flags,
+extern "C" void Sprite_DrawQuad(Ov007Sprite *s, u16 color, int alpha, int polygonId, int flags,
                                     s16 *vec) {
     int tw = 0;
     u16 *tilemap;
@@ -62,9 +62,9 @@ extern "C" void func_ov007_020c4684(Ov007Sprite *s, u16 color, int alpha, int po
     w = s->worldWidth;
     h = s->worldHeight;
     G3_Translate(vec[0] + -w / 2, vec[1] + -h / 2, vec[2]);
-    G3_Scale(FX_MUL(w, data_ov007_0210325c), FX_MUL(h, data_ov007_0210325c), 0x1000);
+    G3_Scale(FX_MUL(w, gSpriteQuadScale), FX_MUL(h, gSpriteQuadScale), 0x1000);
     if (((flags & 1) == 0) && ((flags & 2) == 0)) {
-        func_ov007_020c49bc(tw, th, s0, t0, repeatU, repeatV, tilemap, texW);
+        Sprite_EmitCells(tw, th, s0, t0, repeatU, repeatV, tilemap, texW);
     } else {
         useColors = s->drawFlags & 2;
         G3_Begin(GX_BEGIN_QUADS);

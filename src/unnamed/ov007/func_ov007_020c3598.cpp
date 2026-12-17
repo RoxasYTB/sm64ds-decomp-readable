@@ -1,7 +1,7 @@
 //cpp
 #include "nitro/fx/fx_cp.h"
 
-int func_ov007_020c3598(int val, int n, char *buf, int base) {
+int Math_SplitDigits(int val, int n, char *buf, int base) {
     int res = 0;
     int fnd = 0;
     int r7 = 1;

@@ -10,10 +10,10 @@ static inline int HasOamFlip(int mode, int axis) {
 }
 // Retain the configured address-named export while its callers are reconstructed.
 extern "C" {
-extern unsigned short data_ov007_020d7d7c[][4];
-extern unsigned short data_ov007_020d7d94[][4];
+extern unsigned short gObjWidthTable[][4];
+extern unsigned short gObjHeightTable[][4];
 
-void func_ov007_020c0eb0(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
+void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
                          unsigned char prio, int flip, int mosaic, int affineIdx) {
     unsigned short attr0;
     unsigned short attr1;
@@ -39,11 +39,11 @@ void func_ov007_020c0eb0(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, in
 
     if (!(attr0 & 0x100) && flip != 0) {
         if (HasOamFlip(flip, FLIP_HORIZONTAL)) {
-            x = -(x + data_ov007_020d7d7c[shape][size]);
+            x = -(x + gObjWidthTable[shape][size]);
             attr1 = (attr1 & ~0x1000) | (~attr1 & 0x1000);
         }
         if (HasOamFlip(flip, FLIP_VERTICAL)) {
-            y = -(y + data_ov007_020d7d94[shape][size]);
+            y = -(y + gObjHeightTable[shape][size]);
             attr1 = (attr1 & ~0x2000) | (~attr1 & 0x2000);
         }
     }

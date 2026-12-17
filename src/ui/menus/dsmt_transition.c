@@ -3,7 +3,7 @@
  * The title menu's screen-transition engine. A transition record is created
  * empty, configured by its callers, started forwards or backwards, advanced
  * one frame at a time, and finally freed; the unnamed helpers are its start,
- * stop, clear and per-effect appliers. func_ov007_020c8de0 begins the vector
+ * stop, clear and per-effect appliers. VecTween_Update begins the vector
  * tween unit and is the end edge.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

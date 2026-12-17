@@ -2,7 +2,7 @@
 #include "Ov007Tween.h"
 #include "nitro/fx/fx_vec.h"
 
-extern void func_ov007_020c90c0(void *self);
+extern void Tween_StepBlend(void *self);
 
 /* from at t <= 0, to at t >= 0x1000, between them the Q12 blend */
 static inline int TweenLerp(int t, int from, int to) {
@@ -16,9 +16,9 @@ static inline int TweenLerp(int t, int from, int to) {
 }
 
 /* One frame of a vector tween: mode 0 blends *out from `from` to `to` by t
- * (then steps t, func_ov007_020c90c0), mode 1 moves *out toward `to` by
+ * (then steps t, Tween_StepBlend), mode 1 moves *out toward `to` by
  * at most step. Returns 1 once it has arrived (state 3). */
-int func_ov007_020c8de0(Ov007VecTween *o) {
+int VecTween_Update(Ov007VecTween *o) {
     VecFx32 diff;
     if (o->state == 2) {
         o->state = 3;
@@ -29,7 +29,7 @@ int func_ov007_020c8de0(Ov007VecTween *o) {
             o->out->x = TweenLerp(o->t, o->from.x, o->to.x);
             o->out->y = TweenLerp(o->t, o->from.y, o->to.y);
             o->out->z = TweenLerp(o->t, o->from.z, o->to.z);
-            func_ov007_020c90c0(o);
+            Tween_StepBlend(o);
             break;
 
         case 1: {

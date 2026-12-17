@@ -1,0 +1,846 @@
+module	addr	old	new	evidence
+ov007	0x020ad660	_Z19func_ov007_020ad660P14Ov007LayerSlot	_Z16LayerSlot_UpdateP14Ov007LayerSlot	per-frame BG layer slot: slots 1/6 follow item view 8's slide, 5 covers the sub screen, 2 shakes/bounces (body)
+ov007	0x020ada70	_Z19func_ov007_020ada70v	_Z26LayerSlot_LoadThemePalettev	loads palette 2..5 by palette state 4..7 into the sub BG palette and the matching OBJ row, then fades (body)
+ov007	0x020adb84	func_ov007_020adb84	LayerSlot_UncoverSubScreen	fills layer slot 5's screen with the blank tile 0x300 and marks it for upload (fade callback)
+ov007	0x020adbc8	func_ov007_020adbc8	LayerSlot_Destroy	frees the slot's screen buffer (kinds 1, 5), its state and the record
+ov007	0x020adc08	func_ov007_020adc08	LayerSlot_Create	builds slot `type` around a BG layer and links it into the main or sub list
+ov007	0x020add3c	func_ov007_020add3c	ItemNode_Update	per-frame item node: next state, state step, effects, follows the item's position
+ov007	0x020ade14	func_ov007_020ade14	ItemNode_Destroy	frees an item node: child sprite, item, OAM node, record
+ov007	0x020ade58	func_ov007_020ade58	ItemNode_Create	builds item node `index`: item, layout row, OAM node, display list
+ov007	0x020ae070	func_ov007_020ae070	ItemNode_PlayModeAnim	item 1 on entering state 3: sets its node's animation by states[2]'s mode
+ov007	0x020ae2d0	func_ov007_020ae2d0	ItemNode_UpdateIdleEffects	per item id: bob (0), periodic wiggle (1), visibility (7)
+ov007	0x020ae454	func_ov007_020ae454	ItemNode_UpdateWiggle	item 1's decaying sine wiggle around its home row
+ov007	0x020ae558	func_ov007_020ae558	ItemNode_PickNextState	next state from the menu state and the item's own state
+ov007	0x020ae810	func_ov007_020ae810	Item_ResetPosition	puts the item at its layout row's home position
+ov007	0x020ae834	func_ov007_020ae834	Item_UpdateState	per-frame item state step: show/hide, slide 3/4/7, fade 5/6
+ov007	0x020aea4c	func_ov007_020aea4c	Item_Destroy	frees an item's state then the record
+ov007	0x020aea6c	func_ov007_020aea6c	Item_Create	allocates an item with id, layout row and hit box
+ov007	0x020aeaec	func_ov007_020aeaec	Item_GetStateProgress	Q12 progress of the current state between ticks lo and hi
+ov007	0x020aeb34	func_ov007_020aeb34	Item_SetSlidePosition	home position plus the slide offset scaled by t
+ov007	0x020aebac	func_ov007_020aebac	Menu_IsFirstBootWithNoSave	1 when no save file is in use and the boot status is 0
+ov007	0x020aec00	func_ov007_020aec00	FileSelect_CountStars	totals each save file's stars from the boot-args table
+ov007	0x020aec94	func_ov007_020aec94	Menu_Choose	records the menu choice and routes it to the dialog or the exit states
+ov007	0x020aed98	_Z19func_ov007_020aed98v	_Z18Menu_UpdateScreensv	one frame of menu logic: touches, message window, states[0] screen machine, items, layer slots
+ov007	0x020aef78	func_ov007_020aef78	PickerExit_Update	screen 4 update: tail call to PickerScene_Update
+ov007	0x020aef84	_Z19func_ov007_020aef84v	_Z16PickerExit_Enterv	screen 4 enter: locks input, fades out to Menu_ReturnToTitle
+ov007	0x020aefb4	_Z19func_ov007_020aefb4v	_Z17PickerShow_Updatev	screen 2 update: idle show of the drawing, periodic wiggle, random anims
+ov007	0x020af0e4	func_ov007_020af0e4	PickerShow_Enter	screen 2 enter: picker states[0]/[2] to state 5
+ov007	0x020af12c	func_ov007_020af12c	PickerDraw_Update	screen 3 update: steps the picker alongside states[1]
+ov007	0x020af1f4	func_ov007_020af1f4	PickerDraw_Enter	screen 3 enter
+ov007	0x020af260	_Z19func_ov007_020af260iiPiS_	_Z20PickerShow_PickAnimsiiPiS_	chooses the scale/move animations of the idle show by cycle % 8, some random
+ov007	0x020af34c	func_ov007_020af34c	Menu_OpenFileSelect	queues BG mode 6 and sends states[0] to 5 (file select)
+ov007	0x020af390	func_ov007_020af390	FileSelect_Update	screen 5 update: runs states[1]'s handler, then MeshScene_Update
+ov007	0x020af434	func_ov007_020af434	FileSelect_Enter	screen 5 enter: music, screen set 3, layers, star totals
+ov007	0x020af4dc	func_ov007_020af4dc	FileSelect_UpdateLeave	file select state 11: fades out after 0x1e ticks
+ov007	0x020af580	func_ov007_020af580	FileSelect_OnLeaveFaded	fade callback: states[1] to 12 (choice ready)
+ov007	0x020af59c	func_ov007_020af59c	FileSelect_UpdateErase	file select states 9/10: pick a file, confirm, erase (command 8 + slot)
+ov007	0x020af84c	func_ov007_020af84c	FileSelect_UpdateCopy	file select states 7/8: pick source and target, copy
+ov007	0x020afc44	func_ov007_020afc44	FileSelect_UpdateRecordBoard	file select states 2..6: pick a file and slide its record board
+ov007	0x020b01a4	func_ov007_020b01a4	FileSelect_ShowFileSlots	file select state 1: resets the slot choice, buttons to layout state 9 (file slots shown)
+ov007	0x020b01f4	func_ov007_020b01f4	FileSelect_ShowActionButtons	file select state 0: resets the slot choice, buttons to layout state 8
+ov007	0x020b0244	func_ov007_020b0244	FileSelect_ResetSlotChoice	clears selected/target slot, parks the tweens, scrolls layers 6/7 home
+ov007	0x020b0324	func_ov007_020b0324	TitleRestart_Update	screen 6 update: back to the title
+ov007	0x020b0340	func_ov007_020b0340	TitleRestart_Enter	screen 6 enter: clears the pending choice
+ov007	0x020b0358	func_ov007_020b0358	PickerEntry_Update	screen 1: from the title into the picker
+ov007	0x020b0520	func_ov007_020b0520	Menu_ReturnToTitle	fade callback: BG mode 1, states[0] to 0
+ov007	0x020b0548	func_ov007_020b0548	Title_Update	screen 0 update: runs states[1]'s handler
+ov007	0x020b066c	_Z19func_ov007_020b066cv	_Z11Title_Enterv	screen 0 enter: tears down the previous screen, swaps the figure, loads the title
+ov007	0x020b0834	func_ov007_020b0834	Title_UpdateDialog	title state 9: the save-error dialog window
+ov007	0x020b0a20	func_ov007_020b0a20	Title_UpdateOpening	title state 11: the figure's opening animation (opening_star.bca)
+ov007	0x020b0da0	func_ov007_020b0da0	Title_OpeningFigureHook	figure hook during the opening: sway, touch, rise
+ov007	0x020b10dc	func_ov007_020b10dc	Title_UpdateShortOpening	title state 10: short opening (sounds, then fade to state 1)
+ov007	0x020b11bc	func_ov007_020b11bc	Title_UpdateSettings	title state 8: opens the settings panel
+ov007	0x020b1224	func_ov007_020b1224	Settings_UpdateCursor	forwards the chosen settings item to the cursor and highlights its row
+ov007	0x020b12e8	func_ov007_020b12e8	Settings_Open	draws row highlight 0 and the sound/backlight header
+ov007	0x020b131c	func_ov007_020b131c	Title_ResetPanels	resets the scroll of layer slots 6 and 1
+ov007	0x020b1390	func_ov007_020b1390	Settings_HighlightRow	recolours the rows of the selected setting and moves the arrow item
+ov007	0x020b155c	func_ov007_020b155c	Title_UpdateLeave	title state 6: fades out to Title_OnLeaveFaded
+ov007	0x020b1604	func_ov007_020b1604	Title_OnLeaveFaded	fade callback: routes the pending choice
+ov007	0x020b166c	func_ov007_020b166c	Title_UpdateReturn	title state 5: fades back to the growth state
+ov007	0x020b16f0	func_ov007_020b16f0	Title_OnFadedIn	fade callback: states[1] to 1
+ov007	0x020b1718	func_ov007_020b1718	Title_UpdateZoom	title state 4: zooms into the picker or the file select
+ov007	0x020b1b4c	func_ov007_020b1b4c	Title_UpdateGrowthEase	title state 3: eases modelGrowth
+ov007	0x020b1b70	func_ov007_020b1b70	Title_UpdateWait	title state 2: nothing to do
+ov007	0x020b1b74	func_ov007_020b1b74	Title_UpdateGrow	title state 1: the model pops in (modelGrowth)
+ov007	0x020b1cf0	func_ov007_020b1cf0	Title_UpdateIdle	title state 0: idle wiggles, waits for a tap or a button
+ov007	0x020b1f2c	func_ov007_020b1f2c	Title_GetGrowthEase	1 - x^4 ease over 60 ticks
+ov007	0x020b1fa4	func_ov007_020b1fa4	Camera_ApplyPreset	camera presets 1..4 of camera 0
+ov007	0x020b20e8	func_ov007_020b20e8	Camera_FrameItemViews	resets camera 1 and frames the item views
+ov007	0x020b2160	_Z19func_ov007_020b2160i	_Z11Camera_Loadi	loads camera `mode`'s projection and view into the geometry engine
+ov007	0x020b22e0	func_ov007_020b22e0	Texture_BindBmdRecord	points a menu texture at a BMD texture/palette record
+ov007	0x020b2308	func_ov007_020b2308	Texture_CreateFromBmd	builds a menu texture from a BMD file record
+ov007	0x020b2370	_Z19func_ov007_020b2370v	_Z16Title_DrawModelsv	poses and renders the menu model and both figures
+ov007	0x020b2454	func_ov007_020b2454	Title_GetZoomTarget	the zoom-in target for the button exit
+ov007	0x020b257c	func_ov007_020b257c	Title_HoldAnims	holds the menu model's animations, stops the figures'
+ov007	0x020b2614	func_ov007_020b2614	Title_StartModelAnim	starts animation `anim` of the menu model (bone, pattern, SRT)
+ov007	0x020b2728	func_ov007_020b2728	Title_DrawScreenSprites	draws the three screen sprites with shadows
+ov007	0x020b58e4	func_ov007_020b58e4	ItemView_PickItemState	the state the view asks its item for, from states[2]
+ov007	0x020b5bf0	_Z19func_ov007_020b5bf0P13Ov007ItemView	_Z19ItemView_UpdateLookP13Ov007ItemView	one frame of the item's wiggle, alpha and colour
+ov007	0x020b5f64	func_ov007_020b5f64	ItemView_UpdateFileSlot	slides a file slot to its position for the file select state
+ov007	0x020b6134	_Z19func_ov007_020b6134i	_Z23FileSelect_OnSlotTappedi	file slot `slot` was tapped
+ov007	0x020b6208	func_ov007_020b6208	ItemView_PlayChooseSound	plays the sound for choosing item `code`
+ov007	0x020b63e4	func_ov007_020b63e4	ItemView_Choose	chooses the item the view shows
+ov007	0x020b647c	func_ov007_020b647c	ItemView_RequestItemState	sends item view `index`'s item to `state`
+ov007	0x020b64a8	func_ov007_020b64a8	Settings_StepSoundMode	steps the sound mode and redraws the header
+ov007	0x020b6544	func_ov007_020b6544	Menu_ResetVisit	resets the per-visit state and re-aims camera 1
+ov007	0x020b65e0	func_ov007_020b65e0	Work_Destroy	teardown of gMenuWork
+ov007	0x020b693c	func_ov007_020b693c	Work_CreateItemViews	builds the 0x18 item views
+ov007	0x020b697c	func_ov007_020b697c	Work_CreateTextures	builds the 11 BMD textures of file 0x16
+ov007	0x020b69c4	func_ov007_020b69c4	Work_CreatePalettes	figure slots, stroke stages, palette state and buffers
+ov007	0x020b6a84	func_ov007_020b6a84	Work_CreateSystems	state machines, cameras, lights, touch, pad, tweens, settings
+ov007	0x020b6c54	_Z19func_ov007_020b6c54v	_Z17Menu_Init3DEnginev	3D engine setup: anti-aliasing, blending, toon shading
+ov007	0x020b6cd0	func_ov007_020b6cd0	Work_DestroyDisplay	frees item nodes, layer slots and the display record
+ov007	0x020b6d40	func_ov007_020b6d40	Work_CreateDisplay	builds the display record and its tables from the embedded files
+ov007	0x020b72d8	func_ov007_020b72d8	Display_AllocBgLayers	sizes the BG layer table
+ov007	0x020b72fc	func_ov007_020b72fc	Display_AllocSpriteBanks	sizes the sprite-bank table
+ov007	0x020b7320	func_ov007_020b7320	Display_AllocCharsAndPalettes	sizes the character and palette tables
+ov007	0x020b7364	func_ov007_020b7364	Display_ApplyBgLists	applies the main and sub BG layer lists
+ov007	0x020b7384	func_ov007_020b7384	Display_CopyOamBuffers	copies both OAM buffers into OAM
+ov007	0x020b73b4	func_ov007_020b73b4	Display_Destroy	frees the display record and its tables
+ov007	0x020b7594	func_ov007_020b7594	Display_Create	builds the display record
+ov007	0x020bbe60	func_ov007_020bbe60	Portrait_LoadNextDrawing	loads the figure's next portrait drawing into the picker
+ov007	0x020bbf98	func_ov007_020bbf98	Model_SetLightMask	sets the light-enable bits on every material
+ov007	0x020bbff0	_Z19func_ov007_020bbff0P10Ov007Model	_Z12Model_RenderP10Ov007Model	renders the model while visible
+ov007	0x020bc02c	_Z19func_ov007_020bc02cP10Ov007ModelPv	_Z12Model_UpdateP10Ov007ModelPv	one frame: matrix, animations, skinning
+ov007	0x020bc2e4	func_ov007_020bc2e4	Model_StartTexPatternAnim	starts texture-pattern (BTP) animation i
+ov007	0x020bc32c	func_ov007_020bc32c	Model_StartTexSrtAnim	starts texture-SRT (BTA) animation i
+ov007	0x020bc374	func_ov007_020bc374	Model_CrossFadeBoneAnim	starts bone animation i, cross-fading from the current one
+ov007	0x020bc3dc	func_ov007_020bc3dc	Model_StartBoneAnim	starts bone (BCA) animation i
+ov007	0x020bc434	func_ov007_020bc434	Model_ResetPlacement	pos, rotation 0, scale 1
+ov007	0x020bc47c	func_ov007_020bc47c	Model_Init	binds the file, loads textures, resets the placement
+ov007	0x020bc53c	_Z19func_ov007_020bc53cP10Ov007Model	_Z13Model_DestroyP10Ov007Model	frees the four players, buffers and record
+ov007	0x020bc5fc	func_ov007_020bc5fc	Model_BindTexPatternAnims	binds n BTP files
+ov007	0x020bc658	func_ov007_020bc658	Model_BindTexSrtAnims	binds n BTA files
+ov007	0x020bc6b4	func_ov007_020bc6b4	Model_BindBoneAnims	binds n BCA files
+ov007	0x020bc6d4	func_ov007_020bc6d4	Model_Create	allocates a model record for a BMD file
+ov007	0x020bc7dc	_Z19func_ov007_020bc7dcP10Ov007Model	_Z15Model_BlendPoseP10Ov007Model	blends the cross-fade pose in
+ov007	0x020bc894	_Z19func_ov007_020bc894P10Ov007Model	_Z15Model_StepAnimsP10Ov007Model	ticks the three players and applies their frames
+ov007	0x020bc968	func_ov007_020bc968	Model_BuildMatrix	rotation, translation, concat with the view
+ov007	0x020bca40	func_ov007_020bca40	Menu_ShowBgLayerSet	shows/hides a set of the eight BG layers
+ov007	0x020bcba8	func_ov007_020bcba8	Menu_LoadScreenSet	loads screen set `idx`'s graphics
+ov007	0x020bcdb8	_Z19func_ov007_020bcdb8i	_Z20Menu_LoadSubObjCharsi	loads character record idx into the sub OBJ, plus the language's
+ov007	0x020bce70	func_ov007_020bce70	Menu_FadeToonPalette	fades the toon table to palette n over `frames`
+ov007	0x020bcf90	_Z19func_ov007_020bcf90v	_Z11Menu_Draw3Dv	the menu's per-frame 3D draw
+ov007	0x020bd1c0	func_ov007_020bd1c0	Menu_SetupScene3D	sets up 3D scene n (title face, picker, mesh)
+ov007	0x020bd4a0	func_ov007_020bd4a0	Menu_InitVramAllocators	phase 0 resets the VRAM allocators, phase 1 starts the menu's regions
+ov007	0x020bfd70	_Z19func_ov007_020bfd70P11Ov007CameraPvPiS2_	_Z14Camera_ProjectP11Ov007CameraPvPiS2_	world point to screen pixels
+ov007	0x020bfe4c	func_ov007_020bfe4c	Camera_Unproject	screen point at depth to world
+ov007	0x020bff38	func_ov007_020bff38	Camera_StepTweens	steps the camera tweens that are running
+ov007	0x020bffb8	func_ov007_020bffb8	Camera_PlaceEyeOnOrbit	eye from distance, elevation, azimuth around the target
+ov007	0x020c0128	func_ov007_020c0128	Camera_Reset	default camera
+ov007	0x020c020c	func_ov007_020c020c	Camera_Destroy	frees a camera and its tweens
+ov007	0x020c023c	func_ov007_020c023c	Camera_Create	allocates a camera and binds its tweens
+ov007	0x020c0288	func_ov007_020c0288	BgScreen_SetPalette	sets the palette bits of count screen entries
+ov007	0x020c02d8	func_ov007_020c02d8	BgScreen_Fill	fills rows of a BG screen with one tile
+ov007	0x020c0308	_Z19func_ov007_020c0308Ptii	_Z25BgScreen_FillTileSequencePtii	fills rows with tiles 0, 1, 2...
+ov007	0x020c0354	func_ov007_020c0354	Oam_ClearEntries	zeroes count eight-byte OAM entries
+ov007	0x020c0384	func_ov007_020c0384	BgList_Append	appends a layer to a BG list
+ov007	0x020c03b0	func_ov007_020c03b0	BgList_Apply	shows the list's layers on its engines
+ov007	0x020c05e4	func_ov007_020c05e4	BgList_Clear	empties a BG list
+ov007	0x020c05f8	func_ov007_020c05f8	BgList_Free	frees a BG list (veneer to MenuMem_Free)
+ov007	0x020c0604	func_ov007_020c0604	BgList_Create	builds an empty BG list
+ov007	0x020c0638	func_ov007_020c0638	BgLayer_Scroll	rebuilds the layer's screen scrolled to (x, y)
+ov007	0x020c076c	func_ov007_020c076c	BgLayer_Upload	uploads a dirty screen and writes the scroll registers
+ov007	0x020c0a44	func_ov007_020c0a44	BgLayer_Reset	resets a BG layer
+ov007	0x020c0a9c	func_ov007_020c0a9c	BgLayer_Free	frees a BG layer
+ov007	0x020c0aa8	func_ov007_020c0aa8	BgLayer_Create	allocates a BG layer
+ov007	0x020c0af4	func_ov007_020c0af4	OamList_Append	appends a node to an OAM list
+ov007	0x020c0b20	func_ov007_020c0b20	OamList_Draw	draws an OAM list into an OAM buffer
+ov007	0x020c0b78	func_ov007_020c0b78	OamNode_Draw	draws a node and its subtree
+ov007	0x020c0d70	func_ov007_020c0d70	OamNode_StepAnim	steps the node's cell animation one tick
+ov007	0x020c0eb0	func_ov007_020c0eb0	Oam_WriteCellEntry	writes one cell OAM entry with offset, flip, affine, priority, mosaic
+ov007	0x020c1048	func_ov007_020c1048	OamList_Clear	empties an OAM list
+ov007	0x020c105c	func_ov007_020c105c	OamList_Free	frees an OAM list
+ov007	0x020c1068	func_ov007_020c1068	OamList_Create	builds an empty OAM list
+ov007	0x020c10b0	func_ov007_020c10b0	OamNode_AddChild	appends a child node
+ov007	0x020c10ec	func_ov007_020c10ec	OamNode_Reset	resets an OAM node
+ov007	0x020c1180	func_ov007_020c1180	OamNode_Destroy	frees a node and its animation table
+ov007	0x020c11ac	func_ov007_020c11ac	OamNode_Create	allocates a node with n animations
+ov007	0x020c121c	func_ov007_020c121c	SpriteBank_Destroy	frees a sprite bank
+ov007	0x020c12ac	func_ov007_020c12ac	SpriteBank_Create	allocates a sprite bank
+ov007	0x020c1384	func_ov007_020c1384	CellAnim_Free	frees a cell animation's tables
+ov007	0x020c13a4	func_ov007_020c13a4	CellAnim_Alloc	allocates a cell animation's tables
+ov007	0x020c13f4	func_ov007_020c13f4	Cell_Free	frees a cell's OAM attribute list
+ov007	0x020c19cc	func_ov007_020c19cc	Stroke_DrawRibbon	draws a ribbon along a point path as a quad strip
+ov007	0x020c2090	func_ov007_020c2090	Pad_ClearFrameCounts	zeroes the held/released frame counts
+ov007	0x020c22a0	func_ov007_020c22a0	Pad_Clear	clears the pad record
+ov007	0x020c22f8	func_ov007_020c22f8	Pad_Free	frees the pad record
+ov007	0x020c2304	func_ov007_020c2304	Pad_Create	allocates the pad record
+ov007	0x020c232c	func_ov007_020c232c	Light_Load	loads an enabled light into the geometry engine
+ov007	0x020c2390	func_ov007_020c2390	Light_UpdateDirection	direction from the light's two points
+ov007	0x020c2410	func_ov007_020c2410	Light_Free	frees a light
+ov007	0x020c241c	func_ov007_020c241c	Light_Create	builds hardware light `id`
+ov007	0x020c249c	func_ov007_020c249c	StrokePath_GetLength	sum of the segment lengths
+ov007	0x020c24d0	func_ov007_020c24d0	StrokePath_RemovePoint	removes point idx
+ov007	0x020c25fc	func_ov007_020c25fc	StrokePath_AppendPoint	appends a point when its distance is accepted
+ov007	0x020c26fc	func_ov007_020c26fc	StrokePath_UpdateExtrema	indices of the smallest/largest X and Y
+ov007	0x020c27b4	func_ov007_020c27b4	StrokePath_UpdateSegments	recomputes every segment
+ov007	0x020c281c	func_ov007_020c281c	StrokePath_Straighten	drops points where the path turns gently
+ov007	0x020c28ac	func_ov007_020c28ac	StrokePath_Clear	clears the path for reuse
+ov007	0x020c29b4	func_ov007_020c29b4	StrokePath_Init	clears a new path
+ov007	0x020c2a04	func_ov007_020c2a04	StrokePath_CopyRange	copies points start..end into a new path
+ov007	0x020c2acc	func_ov007_020c2acc	StrokePath_CreateFromBytes	planar path from byte coordinate tables
+ov007	0x020c2b38	func_ov007_020c2b38	StrokePath_CreateFromInts	planar path from int coordinate tables
+ov007	0x020c2b9c	func_ov007_020c2b9c	StrokePath_CreatePlanar	empty planar path with room for pointCount points
+ov007	0x020c2bf8	func_ov007_020c2bf8	StrokePath_Destroy	frees a path and its tables
+ov007	0x020c2c68	func_ov007_020c2c68	StrokePath_Create	allocates a path of a representation and capacity
+ov007	0x020c2d44	func_ov007_020c2d44	StrokePath_UpdateSegment	length and angle of segment n
+ov007	0x020c2dfc	func_ov007_020c2dfc	StrokePath_IsGentleTurn	whether the path turns by less than v degrees at idx - 1
+ov007	0x020c2e90	func_ov007_020c2e90	StrokePath_AcceptsPoint	whether a point may follow the last one
+ov007	0x020c2f14	func_ov007_020c2f14	Math_GetPointBounds	bounding box of a point array
+ov007	0x020c3054	func_ov007_020c3054	Math_FindMinMaxIndices	indices of the smallest and largest of n ints
+ov007	0x020c30ac	func_ov007_020c30ac	Math_FindNearestPoint	index of the point nearest a target
+ov007	0x020c31e0	func_ov007_020c31e0	Math_FindNearestPointXY	nearest point on separate x/y arrays
+ov007	0x020c32e8	_Z19func_ov007_020c32e8P12Ov007Paletteiji	_Z12Palette_LoadP12Ov007Paletteiji	loads a palette record into palette RAM
+ov007	0x020c338c	func_ov007_020c338c	Palette_Free	frees a palette record
+ov007	0x020c3398	func_ov007_020c3398	Palette_Create	allocates a palette record
+ov007	0x020c33d0	_Z19func_ov007_020c33d0P15Ov007CharRecordij	_Z15CharRecord_LoadP15Ov007CharRecordij	copies a character record's tiles to VRAM
+ov007	0x020c3544	func_ov007_020c3544	CharRecord_Free	frees a character record
+ov007	0x020c3550	func_ov007_020c3550	CharRecord_Create	allocates a character record
+ov007	0x020c3598	_Z19func_ov007_020c3598iiPci	_Z16Math_SplitDigitsiiPci	splits a value into base-`base` digits
+ov007	0x020c368c	func_ov007_020c368c	Math_NormalizeVectors16	normalises Vector3_16s with the hardware divider/sqrt
+ov007	0x020c39f8	func_ov007_020c39f8	Math_RotateZYX	mat = mat * RotZ * RotY * RotX
+ov007	0x020c3abc	func_ov007_020c3abc	Math_RotateXYZ33	3x3: out = out * RotX * RotY * RotZ
+ov007	0x020c3ba8	func_ov007_020c3ba8	Math_Random	pseudo-random value in [0, n)
+ov007	0x020c3bc8	_Z19func_ov007_020c3bc8v	_Z19Menu_StampDataMagicv	replaces the .data magic word 0x98765432 with 0x12345678
+ov007	0x020c3be0	func_ov007_020c3be0	Color_Blend	blends two BGR555 colours
+ov007	0x020c3e7c	_Z19func_ov007_020c3e7cP16Ov007SpriteGroup	_Z19SpriteGroup_DestroyP16Ov007SpriteGroup	frees a sprite group
+ov007	0x020c3ee8	func_ov007_020c3ee8	SpriteGroup_AddToList	appends the group's root to an OAM list
+ov007	0x020c3f00	func_ov007_020c3f00	SpriteGroup_Create	builds a sprite group for a layout
+ov007	0x020c3fe4	func_ov007_020c3fe4	SpriteItem_CullOffscreen	hides the item once it leaves the screen
+ov007	0x020c4090	func_ov007_020c4090	SpriteItem_Reset	resets a sprite item
+ov007	0x020c40b4	_Z19func_ov007_020c40b4P15Ov007SpriteItem	_Z18SpriteItem_DestroyP15Ov007SpriteItem	frees a sprite item
+ov007	0x020c40d4	func_ov007_020c40d4	SpriteItem_Create	allocates a sprite item
+ov007	0x020c4128	func_ov007_020c4128	Sprite_DrawRelative	draws a sprite relative to a parent sprite
+ov007	0x020c41dc	func_ov007_020c41dc	Sprite_SizeRelative	sizes a sprite as if at base's depth
+ov007	0x020c421c	func_ov007_020c421c	Sprite_Draw	draws a sprite and its drop shadow
+ov007	0x020c42f8	func_ov007_020c42f8	Sprite_LoadTransform	translate, rotate, scale
+ov007	0x020c4388	func_ov007_020c4388	Sprite_PlaceInWorld	unprojects the screen position into pos
+ov007	0x020c43bc	func_ov007_020c43bc	Sprite_SizeForCamera	world size of the sprite for the camera
+ov007	0x020c44c4	_Z19func_ov007_020c44c4P11Ov007Sprite	_Z14Sprite_DestroyP11Ov007Sprite	frees a sprite
+ov007	0x020c44e4	func_ov007_020c44e4	Sprite_Create	allocates a sprite with `count` frames
+ov007	0x020c4684	func_ov007_020c4684	Sprite_DrawQuad	draws the sprite's textured quad
+ov007	0x020c49bc	func_ov007_020c49bc	Sprite_EmitCells	one quad per 8x8 texel cell
+ov007	0x020c4dfc	func_ov007_020c4dfc	Picker_DrawToLimit	draws the strokes up to the draw limit
+ov007	0x020c4e98	func_ov007_020c4e98	Picker_DrawHighlighted	draws every stroke, group idx on top in a second style
+ov007	0x020c4f50	func_ov007_020c4f50	Picker_DrawAll	draws every stroke in full
+ov007	0x020c4fcc	func_ov007_020c4fcc	Stroke_SetPolygonStyle	untextured stroke polygons in a colour and alpha
+ov007	0x020c5188	func_ov007_020c5188	Picker_Simulate	one spring simulation frame of the drawing
+ov007	0x020c5490	func_ov007_020c5490	Picker_TransformRest	applies a 2x2 matrix to the rest points
+ov007	0x020c55bc	func_ov007_020c55bc	Picker_ScaleLinkDirs	sets link directions to scaled rest offsets
+ov007	0x020c56bc	func_ov007_020c56bc	Picker_JitterLinks	random jitter of the rest offsets
+ov007	0x020c5854	func_ov007_020c5854	Picker_PullToward	eases pos and pulls every point toward a target
+ov007	0x020c5948	func_ov007_020c5948	Picker_MoveGrab	moves the grabbed point
+ov007	0x020c5a6c	func_ov007_020c5a6c	Picker_Grab	picks the stroke point nearest the target
+ov007	0x020c5c14	func_ov007_020c5c14	Picker_GetCenter	centre of the points' bounding box
+ov007	0x020c5d5c	func_ov007_020c5d5c	Picker_SumProgress	sum of each group's last progress threshold
+ov007	0x020c5db0	func_ov007_020c5db0	Picker_CountPoints	point total over the stroke and the groups
+ov007	0x020c5dec	func_ov007_020c5dec	Picker_ResetPoints	re-unprojects every point and resets pos
+ov007	0x020c5ef0	func_ov007_020c5ef0	Picker_RebuildLinks	rebuilds links from the rest points
+ov007	0x020c5fc8	func_ov007_020c5fc8	Picker_MeasureBlendedLinks	re-measures group idx's links at a blended pose
+ov007	0x020c6174	func_ov007_020c6174	Picker_MeasureGroupLinks	re-measures group idx's links, head and tail
+ov007	0x020c62cc	func_ov007_020c62cc	Picker_MeasureAllLinks	re-measures every group's links
+ov007	0x020c6314	func_ov007_020c6314	Picker_MeasureRestLinks	re-measures group idx's rest links
+ov007	0x020c64c4	func_ov007_020c64c4	Picker_MeasureAllRestLinks	re-measures every group's rest links
+ov007	0x020c6550	func_ov007_020c6550	Picker_CommitStroke	commits the stroke being drawn as the next group
+ov007	0x020c65bc	func_ov007_020c65bc	Picker_AppendPoint	appends a screen point to the stroke being drawn
+ov007	0x020c6684	func_ov007_020c6684	Picker_Destroy	frees the picker
+ov007	0x020c6724	func_ov007_020c6724	Picker_Clear	frees the groups and clears the path
+ov007	0x020c6784	func_ov007_020c6784	Picker_LoadDrawing	loads a whole drawing as committed strokes
+ov007	0x020c684c	func_ov007_020c684c	Picker_Reset	resets the picker to drag mode at the origin
+ov007	0x020c690c	func_ov007_020c690c	Picker_Create	allocates the picker
+ov007	0x020c6af0	func_ov007_020c6af0	Picker_SnapshotRest	copies the live points into the rest copies
+ov007	0x020c6b58	func_ov007_020c6b58	Picker_TieGroupEnds	ties each group's ends to the nearest other group
+ov007	0x020c6d20	func_ov007_020c6d20	Picker_CommitStrokeAt	commits the stroke as group idx
+ov007	0x020c6d90	func_ov007_020c6d90	Picker_FreeGroup	frees committed group idx
+ov007	0x020c6e68	func_ov007_020c6e68	Picker_BuildGroup	builds group idx's points, point list and links
+ov007	0x020c704c	func_ov007_020c704c	Follower_PullToward	pulls a follower toward a target
+ov007	0x020c71c0	func_ov007_020c71c0	Grid_IntegrateZ	integrates every grid point along z
+ov007	0x020c7240	func_ov007_020c7240	Grid_StepSprings	spring step along rows and columns
+ov007	0x020c72d0	func_ov007_020c72d0	Grid_BindLinks	binds the links of rows and columns
+ov007	0x020c7348	func_ov007_020c7348	Grid_Clear	clears a grid
+ov007	0x020c7368	func_ov007_020c7368	Grid_Destroy	frees a grid
+ov007	0x020c73f0	func_ov007_020c73f0	Grid_Create	builds a columns x rows grid
+ov007	0x020c7504	func_ov007_020c7504	PointList_Integrate	integrates every point of the list
+ov007	0x020c7560	func_ov007_020c7560	PointList_StepSprings	one spring step over every link
+ov007	0x020c7694	func_ov007_020c7694	PointList_SetRestFromPoints	rest offsets and lengths from rest points
+ov007	0x020c775c	func_ov007_020c775c	PointList_RemeasureLinks	re-measures each link between its followers
+ov007	0x020c7804	func_ov007_020c7804	PointList_BindLinks	binds each link to points i and i + 1
+ov007	0x020c78b0	func_ov007_020c78b0	PointList_Clear	clears a new point list
+ov007	0x020c78dc	func_ov007_020c78dc	PointList_Destroy	frees a point list
+ov007	0x020c798c	func_ov007_020c798c	PointList_Create	builds a list of points and links
+ov007	0x020c7a84	func_ov007_020c7a84	Link_SpringZ	damped spring along z
+ov007	0x020c7b2c	func_ov007_020c7b2c	Link_SpringXY	damped spring in x and y
+ov007	0x020c7c60	func_ov007_020c7c60	Link_SpringToOffset	spring holding the rest offset
+ov007	0x020c7d60	func_ov007_020c7d60	Link_SpringToLength	spring holding the rest length
+ov007	0x020c8010	func_ov007_020c8010	Link_Connect	links two followers
+ov007	0x020c806c	func_ov007_020c806c	Link_Clear	zeroes a link
+ov007	0x020c8098	func_ov007_020c8098	Link_Free	frees a link
+ov007	0x020c80a4	func_ov007_020c80a4	Link_Create	allocates a link
+ov007	0x020c80c8	func_ov007_020c80c8	Follower_IntegrateZ	damped Euler step on z
+ov007	0x020c81a0	func_ov007_020c81a0	Follower_IntegrateXY	damped Euler step in x and y
+ov007	0x020c831c	func_ov007_020c831c	Follower_IntegrateXYZ	damped Euler step in x, y, z
+ov007	0x020c83fc	func_ov007_020c83fc	Follower_Clear	clears a follower
+ov007	0x020c8440	func_ov007_020c8440	Follower_Free	frees a follower
+ov007	0x020c844c	func_ov007_020c844c	Follower_Create	builds a follower over a position
+ov007	0x020c8de0	func_ov007_020c8de0	VecTween_Update	one frame of a vector tween
+ov007	0x020c8f58	func_ov007_020c8f58	VecTween_Free	frees a vector tween
+ov007	0x020c8f64	func_ov007_020c8f64	VecTween_Create	allocates a vector tween
+ov007	0x020c8f98	func_ov007_020c8f98	Tween_Update	one frame of a scalar tween
+ov007	0x020c9080	func_ov007_020c9080	Tween_Free	frees a scalar tween
+ov007	0x020c908c	func_ov007_020c908c	Tween_Create	allocates a scalar tween
+ov007	0x020c90c0	func_ov007_020c90c0	Tween_StepBlend	mode 0 step of t
+ov007	0x020c90f8	func_ov007_020c90f8	Tween_Reset	resets a tween
+ov007	0x020c9110	func_ov007_020c9110	AnimPlayer_Update	advances a player one tick
+ov007	0x020c9214	func_ov007_020c9214	AnimPlayer_Start	starts animation `anim`
+ov007	0x020c9268	func_ov007_020c9268	AnimPlayer_Reset	resets a player
+ov007	0x020c92a0	func_ov007_020c92a0	AnimPlayer_Free	frees a player
+ov007	0x020c92ac	func_ov007_020c92ac	AnimPlayer_Create	allocates a player
+ov007	0x020c92d0	func_ov007_020c92d0	MenuState_Update	consumes a request, detects entry, advances the timer
+ov007	0x020c934c	_Z19func_ov007_020c934cP14Ov007MenuStatei	_Z14MenuState_InitP14Ov007MenuStatei	seeds the state so the first update enters initialState
+ov007	0x020c937c	func_ov007_020c937c	MenuState_Free	frees a state record
+ov007	0x020c9388	func_ov007_020c9388	MenuState_Create	allocates a state record
+ov007	0x020c93b4	func_ov007_020c93b4	PaletteBuf_LoadToonTable	hands the buffer's colours to G3X_SetToonTable
+ov007	0x020c93c4	func_ov007_020c93c4	PaletteBuf_Blend	blends all 32 colours
+ov007	0x020c940c	func_ov007_020c940c	PaletteBuf_Reload	reloads the colours from the source
+ov007	0x020c9460	func_ov007_020c9460	PaletteBuf_Free	frees a palette buffer
+ov007	0x020c946c	func_ov007_020c946c	PaletteBuf_Create	allocates a palette buffer
+ov007	0x020c95fc	func_ov007_020c95fc	BgLayer_CreateFromFile	BG layer around an embedded screen file
+ov007	0x020c9688	func_ov007_020c9688	SpriteBank_CreateFromFile	sprite bank from a cell (NCER) file
+ov007	0x020c9988	func_ov007_020c9988	Palette_CreateFromFile	palette record from a palette (NCLR) file
+ov007	0x020c99d8	func_ov007_020c99d8	CharRecord_CreateFromFile	character record from a character (NCGR) file
+ov007	0x020c9a2c	func_ov007_020c9a2c	BinFile_Index	indexes a Nitro binary file's blocks
+ov007	0x020ca1d4	_Z19func_ov007_020ca1d4P13Ov007MeshWaveP9Ov007Mesh	_Z15MeshWave_UpdateP13Ov007MeshWaveP9Ov007Mesh	one tick of a mesh wave
+ov007	0x020ca26c	_Z19func_ov007_020ca26cP13Ov007MeshWave	_Z16MeshWave_DestroyP13Ov007MeshWave	frees a mesh wave
+ov007	0x020ca2a8	_Z19func_ov007_020ca2a8P19Ov007MeshWaveParams	_Z15MeshWave_CreateP19Ov007MeshWaveParams	allocates a mesh wave
+ov007	0x020ca308	_Z19func_ov007_020ca308P13Ov007MeshWaveP9Ov007Meshi	_Z13MeshWave_StepP13Ov007MeshWaveP9Ov007Meshi	steps wave i over the mesh
+ov007	0x020ca578	func_ov007_020ca578	Mesh_Push	pushes grid point (i, j) along z
+ov007	0x020ca5f0	func_ov007_020ca5f0	Mesh_Draw	draws the mesh with a material
+ov007	0x020ca86c	_Z19func_ov007_020ca86cP7VecFx32P10Vector3_16iii	_Z13Mesh_EmitFlatP7VecFx32P10Vector3_16iii	flat-shaded triangles, face normals
+ov007	0x020caeac	_Z19func_ov007_020caeacP7VecFx32P10Vector3_16PiS3_iiiiiiiii	_Z15Mesh_EmitSmoothP7VecFx32P10Vector3_16PiS3_iiiiiiiii	textured triangle strips, point normals
+ov007	0x020cb3dc	func_ov007_020cb3dc	Mesh_UpdateNormals	face then point normals
+ov007	0x020cb4b0	func_ov007_020cb4b0	Mesh_SumPointNormal	sums the face normals around a grid point
+ov007	0x020cb7c0	func_ov007_020cb7c0	Mesh_ComputeFaceNormals	face normals of every cell
+ov007	0x020cba78	func_ov007_020cba78	Mesh_StepSprings	one spring step of the mesh
+ov007	0x020cbb04	_Z19func_ov007_020cbb04P9Ov007Mesh	_Z12Mesh_DestroyP9Ov007Mesh	frees the mesh
+ov007	0x020cbbb0	func_ov007_020cbbb0	Mesh_Create	builds a columns x rows mesh
+ov007	0x020cbf8c	func_ov007_020cbf8c	MeshMaterial_Create	allocates a material
+ov007	0x020c5014	_ZN11Ov007Picker19func_ov007_020c5014Ei	_ZN11Ov007Picker16AdvanceDrawLimitEi	moves the draw limit forward to replay progress x; 0 inside a group, 1 next group, 2 done (body)
+ov007	0x020c510c	_ZN11Ov007Picker19func_ov007_020c510cEv	_ZN11Ov007Picker17UpdateClampBoundsEv	unprojects the camera's screen rectangle into boundsMin/boundsMax (body)
+ov007	0x020d7a24	data_ov007_020d7a24	gMenuBgLayerPlacement	(BG number, priority) of each of the eight BG layers (Work_CreateDisplay)
+ov007	0x020d7c28	data_ov007_020d7c28	gTitleLight1Source	source point of light 1 in the title scene (Menu_SetupScene3D)
+ov007	0x020d7c34	data_ov007_020d7c34	gSceneLight0Sources	source point of light 0 per 3D scene (Menu_SetupScene3D)
+ov007	0x020d7c6c	data_ov007_020d7c6c	gParticleSpriteLayout	sprite group layout of the figure's particle sprites (dsmt_figure.cpp)
+ov007	0x020d7c9c	data_ov007_020d7c9c	gMeshWaveTemplate	Ov007MeshWaveParams template of the file-select mesh wave (MeshScene_Create)
+ov007	0x020d7cb0	data_ov007_020d7cb0	gMeshTemplate	Ov007MeshParams template of the file-select mesh (MeshScene_Create)
+ov007	0x020d7cc8	data_ov007_020d7cc8	gMeshSwingTemplate	Ov007SwingParams template of the mesh scene's swings (MeshScene_Create)
+ov007	0x020d7cf8	data_ov007_020d7cf8	gMeshMaterialTemplates	the two Ov007MeshMaterial templates of the mesh scene
+ov007	0x020d7d60	data_ov007_020d7d60	gMeshDrawOrigin	point the mesh is drawn in front of (MeshScene_Draw)
+ov007	0x020d7d6c	data_ov007_020d7d6c	gBgMaskBits	layer-mask bit of BG0..BG3 (BgList_Apply): 1, 2, 4, 8
+ov007	0x020d7d7c	data_ov007_020d7d7c	gObjWidthTable	OBJ width in pixels by [shape][size] (Oam_WriteCellEntry's horizontal flip)
+ov007	0x020d7d94	data_ov007_020d7d94	gObjHeightTable	OBJ height in pixels by [shape][size] (Oam_WriteCellEntry's vertical flip)
+ov007	0x020d7dac	data_ov007_020d7dac	gLightDefaultSource	default light source point (Light_Create): (0, 0, 1.0)
+ov007	0x020d7e28	data_ov007_020d7e28	gMenuCharacterFiles	the four embedded character (NCGR) files Work_CreateDisplay loads
+ov007	0x020d7e38	data_ov007_020d7e38	gMenuPaletteFiles	the six embedded palette (NCLR) files Work_CreateDisplay loads
+ov007	0x020d7e50	data_ov007_020d7e50	gMenuCellFiles	the six embedded cell (NCER) files Work_CreateDisplay loads
+ov007	0x020d7ec8	data_ov007_020d7ec8	gMenuScreenFiles	the embedded screen (NSCR) file of each BG layer, 0 = blank layer
+ov007	0x020d87b8	data_ov007_020d87b8	gBtmIconCellFile	embedded NCER; its LINK block names ..\Character\btm_icon.ncg
+ov007	0x020d8914	data_ov007_020d8914	gTitleDemoCellFile	embedded NCER; LINK ..\Character\title_demo.ncg
+ov007	0x020d8a8c	data_ov007_020d8a8c	gMenuPaletteFile1	embedded NCLR, gMenuPaletteFiles[1]
+ov007	0x020d8cb8	data_ov007_020d8cb8	gMenuPaletteFile2	embedded NCLR, gMenuPaletteFiles[2]
+ov007	0x020d8ee4	data_ov007_020d8ee4	gMenuPaletteFile3	embedded NCLR, gMenuPaletteFiles[3]
+ov007	0x020d9110	data_ov007_020d9110	gMenuPaletteFile4	embedded NCLR, gMenuPaletteFiles[4]
+ov007	0x020d933c	data_ov007_020d933c	gMenuPaletteFile5	embedded NCLR, gMenuPaletteFiles[5]
+ov007	0x020d9568	data_ov007_020d9568	gMenuPaletteFile0	embedded NCLR, gMenuPaletteFiles[0]
+ov007	0x020d9794	data_ov007_020d9794	gTitleDemoLangCellFile	embedded NCER; LINK ..\Character\_EU\title_demo_I.ncg (language variant)
+ov007	0x020d9ec0	data_ov007_020d9ec0	gFileMenuCellFile	embedded NCER; LINK ..\Character\file_menu.ncg
+ov007	0x020da744	data_ov007_020da744	gFileMenuUCellFile	embedded NCER; LINK ..\Character\file_menu_U.ncg
+ov007	0x020db0ac	data_ov007_020db0ac	gTitleDemoUCellFile	embedded NCER; LINK ..\Character\title_demo_U.ncg
+ov007	0x020dbdbc	data_ov007_020dbdbc	gCastle00ScreenFile	embedded NSCR; LINK ..\Character\castle00.ncg
+ov007	0x020dd6c8	data_ov007_020dd6c8	gTitleDemoMainScreenFile	embedded NSCR; LINK ..\Character\title_demo_main.ncg (layer 2)
+ov007	0x020defdc	data_ov007_020defdc	gTitleDemoMainScreenFile2	embedded NSCR; LINK ..\Character\title_demo_main.ncg (layer 3)
+ov007	0x020e08f0	data_ov007_020e08f0	gTouchSelectScreenFile	embedded NSCR; LINK ..\Character\touch_select_4bit.ncg
+ov007	0x020e2204	data_ov007_020e2204	gTitleDemoFileMenuCharFile1	embedded NCGR; LINK ..\ColorPalette\title_demo_file_menu.ncl
+ov007	0x020e6478	data_ov007_020e6478	gTitleDemoFileMenuCharFile2	embedded NCGR; LINK ..\ColorPalette\title_demo_file_menu.ncl
+ov007	0x020ea6ec	data_ov007_020ea6ec	gTitleDemoMainCharFile	embedded NCGR (0x8270 bytes); LINK ..\ColorPalette\title_demo_main_U.ncl
+ov007	0x020f295c	data_ov007_020f295c	gCastle00CharFile	embedded NCGR (0x10468 bytes); LINK ..\ColorPalette\castle00.ncl
+ov007	0x02102dc4	data_ov007_02102dc4	gWorkHeapName	ROM string "global data", the work block's allocation name (Work_Create)
+ov007	0x02102f28	data_ov007_02102f28	gToonPalettes	32-colour toon tables, 0x40 bytes each (Menu_FadeToonPalette)
+ov007	0x0210324c	data_ov007_0210324c	gPadHeapName	ROM string "pad", the pad record's allocation name (Pad_Create)
+ov007	0x02103250	data_ov007_02103250	gDataMagicWord	.data word 0x98765432 that Menu_StampDataMagic overwrites; nothing reads it
+ov007	0x0210325c	data_ov007_0210325c	gSpriteQuadScale	Q12 1.0 scale of the sprite quad (Sprite_DrawQuad)
+ov007	0x02103340	data_ov007_02103340	gOpeningTouchTick	tick the figure was touched during the opening (Title_OpeningFigureHook)
+ov007	0x02103344	data_ov007_02103344	gOpeningRiseTick	tick the figure started rising during the opening (Title_OpeningFigureHook)
+ov007	0x02104b98	data_ov007_02104b98	gPickerAllSnappedFrames	frames since every stroke point snapped to the target, -1 before (dsmt_picker_scene.cpp)
+ov007	0x02104c28	data_ov007_02104c28	gPendingMusicDelay	frames before dScDSMT_c::Behavior applies the pending music (d_s_dsmt.cpp)
+ov007	0x02103458	data_ov007_02103458	gGlyphSheetFirstTile	N6 handoff: the glyph sheet's first tile (dsmt_message_window.cpp)
+ov007	0x02104bc4	data_ov007_02104bc4	gFigureStarAnimFiles	N6 handoff: [index][2] files Figure_Create loads (opening_star(_short).bca)
+ov007	0x020cccd4	data_ov007_020cccd4	gFaceDemoWaitYoshiBtaRotations	N6 handoff: keyRotations of gFaceDemoWaitYoshiBta
+ov007	0x020cccd8	data_ov007_020cccd8	gFaceDemoMarioBtaRotations	N6 handoff: keyRotations of gFaceDemoMarioBta
+ov007	0x020ccce8	data_ov007_020ccce8	gFaceDemoYoshiBtaRotations	N6 handoff: keyRotations of gFaceDemoYoshiBta
+ov007	0x020cccf0	data_ov007_020cccf0	gFaceDemoWaitMarioBtaRotations	N6 handoff: keyRotations of gFaceDemoWaitMarioBta
+ov007	0x020cccf8	data_ov007_020cccf8	gFaceDemoBlendYoshiBtaRotations	N6 handoff: keyRotations of gFaceDemoBlendYoshiBta
+ov007	0x020d7e00	data_ov007_020d7e00	gFaceDemoNoseMaterialName	N6 handoff: ROM string "nose", Yoshi face BTA material
+ov007	0x020d7e08	data_ov007_020d7e08	gFaceDemoEyeLMaterialName	N6 handoff: ROM string "eye_L", Yoshi face BTA material
+ov007	0x020d7e10	data_ov007_020d7e10	gFaceDemoEyeRMaterialName	N6 handoff: ROM string "eye_R", Yoshi face BTA material
+ov007	0x020d7e18	data_ov007_020d7e18	gFaceDemoMarioEyeLMaterialName	N6 handoff: ROM string "m_eye_l", Mario face BTA material
+ov007	0x020d7e20	data_ov007_020d7e20	gFaceDemoMarioEyeRMaterialName	N6 handoff: ROM string "m_eye_r", Mario face BTA material
+ov007	0x020cf700	data_ov007_020cf700	gMarioDrawing1PointCounts	points per stroke of portrait drawing 0 (figure 0, stage 0); plotted: Mario
+ov007	0x020d7ffc	data_ov007_020d7ffc	gMarioDrawing1StrokeXs	stroke x-coordinate tables of portrait drawing 0
+ov007	0x020d8074	data_ov007_020d8074	gMarioDrawing1StrokeYs	stroke y-coordinate tables of portrait drawing 0
+ov007	0x020d80ec	data_ov007_020d80ec	gMarioDrawing1StrokeProgress	stroke replay-progress tables of portrait drawing 0
+ov007	0x020cfa70	data_ov007_020cfa70	gMarioDrawing2PointCounts	points per stroke of portrait drawing 1 (figure 0, stage 1); plotted: Mario
+ov007	0x020d8464	data_ov007_020d8464	gMarioDrawing2StrokeXs	stroke x-coordinate tables of portrait drawing 1
+ov007	0x020d84ec	data_ov007_020d84ec	gMarioDrawing2StrokeYs	stroke y-coordinate tables of portrait drawing 1
+ov007	0x020d8574	data_ov007_020d8574	gMarioDrawing2StrokeProgress	stroke replay-progress tables of portrait drawing 1
+ov007	0x020cfb84	data_ov007_020cfb84	gMarioDrawing3PointCounts	points per stroke of portrait drawing 2 (figure 0, stage 2); plotted: Mario
+ov007	0x020d85fc	data_ov007_020d85fc	gMarioDrawing3StrokeXs	stroke x-coordinate tables of portrait drawing 2
+ov007	0x020d8690	data_ov007_020d8690	gMarioDrawing3StrokeYs	stroke y-coordinate tables of portrait drawing 2
+ov007	0x020d8724	data_ov007_020d8724	gMarioDrawing3StrokeProgress	stroke replay-progress tables of portrait drawing 2
+ov007	0x020cef80	data_ov007_020cef80	gYoshiDrawing1PointCounts	points per stroke of portrait drawing 3 (figure 1, stage 0); plotted: Yoshi
+ov007	0x020d7f0c	data_ov007_020d7f0c	gYoshiDrawing1StrokeXs	stroke x-coordinate tables of portrait drawing 3
+ov007	0x020d7f5c	data_ov007_020d7f5c	gYoshiDrawing1StrokeYs	stroke y-coordinate tables of portrait drawing 3
+ov007	0x020d7fac	data_ov007_020d7fac	gYoshiDrawing1StrokeProgress	stroke replay-progress tables of portrait drawing 3
+ov007	0x020cf96c	data_ov007_020cf96c	gYoshiDrawing2PointCounts	points per stroke of portrait drawing 4 (figure 1, stage 1); plotted: Yoshi
+ov007	0x020d82e4	data_ov007_020d82e4	gYoshiDrawing2StrokeXs	stroke x-coordinate tables of portrait drawing 4
+ov007	0x020d8364	data_ov007_020d8364	gYoshiDrawing2StrokeYs	stroke y-coordinate tables of portrait drawing 4
+ov007	0x020d83e4	data_ov007_020d83e4	gYoshiDrawing2StrokeProgress	stroke replay-progress tables of portrait drawing 4
+ov007	0x020cf8ec	data_ov007_020cf8ec	gYoshiDrawing3PointCounts	points per stroke of portrait drawing 5 (figure 1, stage 2); plotted: Yoshi
+ov007	0x020d8164	data_ov007_020d8164	gYoshiDrawing3StrokeXs	stroke x-coordinate tables of portrait drawing 5
+ov007	0x020d81e4	data_ov007_020d81e4	gYoshiDrawing3StrokeYs	stroke y-coordinate tables of portrait drawing 5
+ov007	0x020d8264	data_ov007_020d8264	gYoshiDrawing3StrokeProgress	stroke replay-progress tables of portrait drawing 5
+ov007	0x020cd4d4	data_ov007_020cd4d4	gMarioDrawing1Stroke00X	portrait drawing 0 stroke 0 X table (first drawing that uses it)
+ov007	0x020cd268	data_ov007_020cd268	gMarioDrawing1Stroke01X	portrait drawing 0 stroke 1 X table (first drawing that uses it)
+ov007	0x020cd154	data_ov007_020cd154	gMarioDrawing1Stroke02X	portrait drawing 0 stroke 2 X table (first drawing that uses it)
+ov007	0x020cd574	data_ov007_020cd574	gMarioDrawing1Stroke03X	portrait drawing 0 stroke 3 X table (first drawing that uses it)
+ov007	0x020ccf94	data_ov007_020ccf94	gMarioDrawing1Stroke04X	portrait drawing 0 stroke 4 X table (first drawing that uses it)
+ov007	0x020cd04c	data_ov007_020cd04c	gMarioDrawing1Stroke05X	portrait drawing 0 stroke 5 X table (first drawing that uses it)
+ov007	0x020ce5c8	data_ov007_020ce5c8	gMarioDrawing1Stroke06X	portrait drawing 0 stroke 6 X table (first drawing that uses it)
+ov007	0x020cd664	data_ov007_020cd664	gMarioDrawing1Stroke07X	portrait drawing 0 stroke 7 X table (first drawing that uses it)
+ov007	0x020cd4f4	data_ov007_020cd4f4	gMarioDrawing1Stroke08X	portrait drawing 0 stroke 8 X table (first drawing that uses it)
+ov007	0x020cd178	data_ov007_020cd178	gMarioDrawing1Stroke09X	portrait drawing 0 stroke 9 X table (first drawing that uses it)
+ov007	0x020cd334	data_ov007_020cd334	gMarioDrawing1Stroke10X	portrait drawing 0 stroke 10 X table (first drawing that uses it)
+ov007	0x020cd2b0	data_ov007_020cd2b0	gMarioDrawing1Stroke11X	portrait drawing 0 stroke 11 X table (first drawing that uses it)
+ov007	0x020cdb4c	data_ov007_020cdb4c	gMarioDrawing1Stroke12X	portrait drawing 0 stroke 12 X table (first drawing that uses it)
+ov007	0x020cd2c8	data_ov007_020cd2c8	gMarioDrawing1Stroke13X	portrait drawing 0 stroke 13 X table (first drawing that uses it)
+ov007	0x020cd354	data_ov007_020cd354	gMarioDrawing1Stroke14X	portrait drawing 0 stroke 14 X table (first drawing that uses it)
+ov007	0x020ccd54	data_ov007_020ccd54	gMarioDrawing1Stroke15X	portrait drawing 0 stroke 15 X table (first drawing that uses it)
+ov007	0x020ccd00	data_ov007_020ccd00	gMarioDrawing1Stroke16X	portrait drawing 0 stroke 16 X table (first drawing that uses it)
+ov007	0x020cd2ec	data_ov007_020cd2ec	gMarioDrawing1Stroke17X	portrait drawing 0 stroke 17 X table (first drawing that uses it)
+ov007	0x020cd374	data_ov007_020cd374	gMarioDrawing1Stroke18X	portrait drawing 0 stroke 18 X table (first drawing that uses it)
+ov007	0x020ccd08	data_ov007_020ccd08	gMarioDrawing1Stroke19X	portrait drawing 0 stroke 19 X table (first drawing that uses it)
+ov007	0x020ced00	data_ov007_020ced00	gMarioDrawing1Stroke20X	portrait drawing 0 stroke 20 X table (first drawing that uses it)
+ov007	0x020cd538	data_ov007_020cd538	gMarioDrawing1Stroke21X	portrait drawing 0 stroke 21 X table (first drawing that uses it)
+ov007	0x020cd880	data_ov007_020cd880	gMarioDrawing1Stroke22X	portrait drawing 0 stroke 22 X table (first drawing that uses it)
+ov007	0x020cce9c	data_ov007_020cce9c	gMarioDrawing1Stroke23X	portrait drawing 0 stroke 23 X table (first drawing that uses it)
+ov007	0x020ccfcc	data_ov007_020ccfcc	gMarioDrawing1Stroke24X	portrait drawing 0 stroke 24 X table (first drawing that uses it)
+ov007	0x020ccccc	data_ov007_020ccccc	gMarioDrawing1Stroke25X	portrait drawing 0 stroke 25 X table (first drawing that uses it)
+ov007	0x020cccdc	data_ov007_020cccdc	gMarioDrawing1Stroke26X	portrait drawing 0 stroke 26 X table (first drawing that uses it)
+ov007	0x020ccf64	data_ov007_020ccf64	gMarioDrawing1Stroke27X	portrait drawing 0 stroke 27 X table (first drawing that uses it)
+ov007	0x020ccf34	data_ov007_020ccf34	gMarioDrawing1Stroke28X	portrait drawing 0 stroke 28 X table (first drawing that uses it)
+ov007	0x020ccd1c	data_ov007_020ccd1c	gMarioDrawing1Stroke29X	portrait drawing 0 stroke 29 X table (first drawing that uses it)
+ov007	0x020cd4e4	data_ov007_020cd4e4	gMarioDrawing1Stroke00Y	portrait drawing 0 stroke 0 Y table (first drawing that uses it)
+ov007	0x020cd274	data_ov007_020cd274	gMarioDrawing1Stroke01Y	portrait drawing 0 stroke 1 Y table (first drawing that uses it)
+ov007	0x020cd160	data_ov007_020cd160	gMarioDrawing1Stroke02Y	portrait drawing 0 stroke 2 Y table (first drawing that uses it)
+ov007	0x020cd588	data_ov007_020cd588	gMarioDrawing1Stroke03Y	portrait drawing 0 stroke 3 Y table (first drawing that uses it)
+ov007	0x020ccf8c	data_ov007_020ccf8c	gMarioDrawing1Stroke04Y	portrait drawing 0 stroke 4 Y table (first drawing that uses it)
+ov007	0x020cd054	data_ov007_020cd054	gMarioDrawing1Stroke05Y	portrait drawing 0 stroke 5 Y table (first drawing that uses it)
+ov007	0x020ce5fc	data_ov007_020ce5fc	gMarioDrawing1Stroke06Y	portrait drawing 0 stroke 6 Y table (first drawing that uses it)
+ov007	0x020cd678	data_ov007_020cd678	gMarioDrawing1Stroke07Y	portrait drawing 0 stroke 7 Y table (first drawing that uses it)
+ov007	0x020cd504	data_ov007_020cd504	gMarioDrawing1Stroke08Y	portrait drawing 0 stroke 8 Y table (first drawing that uses it)
+ov007	0x020cd184	data_ov007_020cd184	gMarioDrawing1Stroke09Y	portrait drawing 0 stroke 9 Y table (first drawing that uses it)
+ov007	0x020cd344	data_ov007_020cd344	gMarioDrawing1Stroke10Y	portrait drawing 0 stroke 10 Y table (first drawing that uses it)
+ov007	0x020cd2bc	data_ov007_020cd2bc	gMarioDrawing1Stroke11Y	portrait drawing 0 stroke 11 Y table (first drawing that uses it)
+ov007	0x020cdb64	data_ov007_020cdb64	gMarioDrawing1Stroke12Y	portrait drawing 0 stroke 12 Y table (first drawing that uses it)
+ov007	0x020cd2d4	data_ov007_020cd2d4	gMarioDrawing1Stroke13Y	portrait drawing 0 stroke 13 Y table (first drawing that uses it)
+ov007	0x020cd364	data_ov007_020cd364	gMarioDrawing1Stroke14Y	portrait drawing 0 stroke 14 Y table (first drawing that uses it)
+ov007	0x020ccd0c	data_ov007_020ccd0c	gMarioDrawing1Stroke15Y	portrait drawing 0 stroke 15 Y table (first drawing that uses it)
+ov007	0x020ccce0	data_ov007_020ccce0	gMarioDrawing1Stroke16Y	portrait drawing 0 stroke 16 Y table (first drawing that uses it)
+ov007	0x020cd2f8	data_ov007_020cd2f8	gMarioDrawing1Stroke17Y	portrait drawing 0 stroke 17 Y table (first drawing that uses it)
+ov007	0x020cd314	data_ov007_020cd314	gMarioDrawing1Stroke18Y	portrait drawing 0 stroke 18 Y table (first drawing that uses it)
+ov007	0x020ccd3c	data_ov007_020ccd3c	gMarioDrawing1Stroke19Y	portrait drawing 0 stroke 19 Y table (first drawing that uses it)
+ov007	0x020ced50	data_ov007_020ced50	gMarioDrawing1Stroke20Y	portrait drawing 0 stroke 20 Y table (first drawing that uses it)
+ov007	0x020cd524	data_ov007_020cd524	gMarioDrawing1Stroke21Y	portrait drawing 0 stroke 21 Y table (first drawing that uses it)
+ov007	0x020cd68c	data_ov007_020cd68c	gMarioDrawing1Stroke22Y	portrait drawing 0 stroke 22 Y table (first drawing that uses it)
+ov007	0x020cceb4	data_ov007_020cceb4	gMarioDrawing1Stroke23Y	portrait drawing 0 stroke 23 Y table (first drawing that uses it)
+ov007	0x020ccfe4	data_ov007_020ccfe4	gMarioDrawing1Stroke24Y	portrait drawing 0 stroke 24 Y table (first drawing that uses it)
+ov007	0x020cccf4	data_ov007_020cccf4	gMarioDrawing1Stroke25Y	portrait drawing 0 stroke 25 Y table (first drawing that uses it)
+ov007	0x020cccd0	data_ov007_020cccd0	gMarioDrawing1Stroke26Y	portrait drawing 0 stroke 26 Y table (first drawing that uses it)
+ov007	0x020ccf5c	data_ov007_020ccf5c	gMarioDrawing1Stroke27Y	portrait drawing 0 stroke 27 Y table (first drawing that uses it)
+ov007	0x020ccfb4	data_ov007_020ccfb4	gMarioDrawing1Stroke28Y	portrait drawing 0 stroke 28 Y table (first drawing that uses it)
+ov007	0x020ccd44	data_ov007_020ccd44	gMarioDrawing1Stroke29Y	portrait drawing 0 stroke 29 Y table (first drawing that uses it)
+ov007	0x020ce9f4	data_ov007_020ce9f4	gMarioDrawing1Stroke00Progress	portrait drawing 0 stroke 0 Progress table (first drawing that uses it)
+ov007	0x020ce4d4	data_ov007_020ce4d4	gMarioDrawing1Stroke01Progress	portrait drawing 0 stroke 1 Progress table (first drawing that uses it)
+ov007	0x020ce2f4	data_ov007_020ce2f4	gMarioDrawing1Stroke02Progress	portrait drawing 0 stroke 2 Progress table (first drawing that uses it)
+ov007	0x020ceafc	data_ov007_020ceafc	gMarioDrawing1Stroke03Progress	portrait drawing 0 stroke 3 Progress table (first drawing that uses it)
+ov007	0x020cde1c	data_ov007_020cde1c	gMarioDrawing1Stroke04Progress	portrait drawing 0 stroke 4 Progress table (first drawing that uses it)
+ov007	0x020ce034	data_ov007_020ce034	gMarioDrawing1Stroke05Progress	portrait drawing 0 stroke 5 Progress table (first drawing that uses it)
+ov007	0x020cfe94	data_ov007_020cfe94	gMarioDrawing1Stroke06Progress	portrait drawing 0 stroke 6 Progress table (first drawing that uses it)
+ov007	0x020cecb4	data_ov007_020cecb4	gMarioDrawing1Stroke07Progress	portrait drawing 0 stroke 7 Progress table (first drawing that uses it)
+ov007	0x020cea34	data_ov007_020cea34	gMarioDrawing1Stroke08Progress	portrait drawing 0 stroke 8 Progress table (first drawing that uses it)
+ov007	0x020ce31c	data_ov007_020ce31c	gMarioDrawing1Stroke09Progress	portrait drawing 0 stroke 9 Progress table (first drawing that uses it)
+ov007	0x020ce630	data_ov007_020ce630	gMarioDrawing1Stroke10Progress	portrait drawing 0 stroke 10 Progress table (first drawing that uses it)
+ov007	0x020ce504	data_ov007_020ce504	gMarioDrawing1Stroke11Progress	portrait drawing 0 stroke 11 Progress table (first drawing that uses it)
+ov007	0x020cf2e4	data_ov007_020cf2e4	gMarioDrawing1Stroke12Progress	portrait drawing 0 stroke 12 Progress table (first drawing that uses it)
+ov007	0x020ce534	data_ov007_020ce534	gMarioDrawing1Stroke13Progress	portrait drawing 0 stroke 13 Progress table (first drawing that uses it)
+ov007	0x020ce664	data_ov007_020ce664	gMarioDrawing1Stroke14Progress	portrait drawing 0 stroke 14 Progress table (first drawing that uses it)
+ov007	0x020cd2e0	data_ov007_020cd2e0	gMarioDrawing1Stroke15Progress	portrait drawing 0 stroke 15 Progress table (first drawing that uses it)
+ov007	0x020ccffc	data_ov007_020ccffc	gMarioDrawing1Stroke16Progress	portrait drawing 0 stroke 16 Progress table (first drawing that uses it)
+ov007	0x020ce564	data_ov007_020ce564	gMarioDrawing1Stroke17Progress	portrait drawing 0 stroke 17 Progress table (first drawing that uses it)
+ov007	0x020ce698	data_ov007_020ce698	gMarioDrawing1Stroke18Progress	portrait drawing 0 stroke 18 Progress table (first drawing that uses it)
+ov007	0x020cd22c	data_ov007_020cd22c	gMarioDrawing1Stroke19Progress	portrait drawing 0 stroke 19 Progress table (first drawing that uses it)
+ov007	0x020d0060	data_ov007_020d0060	gMarioDrawing1Stroke20Progress	portrait drawing 0 stroke 20 Progress table (first drawing that uses it)
+ov007	0x020cea74	data_ov007_020cea74	gMarioDrawing1Stroke21Progress	portrait drawing 0 stroke 21 Progress table (first drawing that uses it)
+ov007	0x020ceda0	data_ov007_020ceda0	gMarioDrawing1Stroke22Progress	portrait drawing 0 stroke 22 Progress table (first drawing that uses it)
+ov007	0x020cd99c	data_ov007_020cd99c	gMarioDrawing1Stroke23Progress	portrait drawing 0 stroke 23 Progress table (first drawing that uses it)
+ov007	0x020cdf94	data_ov007_020cdf94	gMarioDrawing1Stroke24Progress	portrait drawing 0 stroke 24 Progress table (first drawing that uses it)
+ov007	0x020ccfdc	data_ov007_020ccfdc	gMarioDrawing1Stroke25Progress	portrait drawing 0 stroke 25 Progress table (first drawing that uses it)
+ov007	0x020ccfec	data_ov007_020ccfec	gMarioDrawing1Stroke26Progress	portrait drawing 0 stroke 26 Progress table (first drawing that uses it)
+ov007	0x020cdd3c	data_ov007_020cdd3c	gMarioDrawing1Stroke27Progress	portrait drawing 0 stroke 27 Progress table (first drawing that uses it)
+ov007	0x020cdd58	data_ov007_020cdd58	gMarioDrawing1Stroke28Progress	portrait drawing 0 stroke 28 Progress table (first drawing that uses it)
+ov007	0x020cd220	data_ov007_020cd220	gMarioDrawing1Stroke29Progress	portrait drawing 0 stroke 29 Progress table (first drawing that uses it)
+ov007	0x020cd924	data_ov007_020cd924	gMarioDrawing2Stroke00X	portrait drawing 1 stroke 0 X table (first drawing that uses it)
+ov007	0x020cd100	data_ov007_020cd100	gMarioDrawing2Stroke01X	portrait drawing 1 stroke 1 X table (first drawing that uses it)
+ov007	0x020cce1c	data_ov007_020cce1c	gMarioDrawing2Stroke02X	portrait drawing 1 stroke 2 X table (first drawing that uses it)
+ov007	0x020cce6c	data_ov007_020cce6c	gMarioDrawing2Stroke03X	portrait drawing 1 stroke 3 X table (first drawing that uses it)
+ov007	0x020cccfc	data_ov007_020cccfc	gMarioDrawing2Stroke04X	portrait drawing 1 stroke 4 X table (first drawing that uses it)
+ov007	0x020cd474	data_ov007_020cd474	gMarioDrawing2Stroke05X	portrait drawing 1 stroke 5 X table (first drawing that uses it)
+ov007	0x020cd1c0	data_ov007_020cd1c0	gMarioDrawing2Stroke06X	portrait drawing 1 stroke 6 X table (first drawing that uses it)
+ov007	0x020ccdb0	data_ov007_020ccdb0	gMarioDrawing2Stroke07X	portrait drawing 1 stroke 7 X table (first drawing that uses it)
+ov007	0x020cccbc	data_ov007_020cccbc	gMarioDrawing2Stroke08X	portrait drawing 1 stroke 8 X table (first drawing that uses it)
+ov007	0x020ccfbc	data_ov007_020ccfbc	gMarioDrawing2Stroke09X	portrait drawing 1 stroke 9 X table (first drawing that uses it)
+ov007	0x020ccefc	data_ov007_020ccefc	gMarioDrawing2Stroke10X	portrait drawing 1 stroke 10 X table (first drawing that uses it)
+ov007	0x020cdb7c	data_ov007_020cdb7c	gMarioDrawing2Stroke11X	portrait drawing 1 stroke 11 X table (first drawing that uses it)
+ov007	0x020cdbb4	data_ov007_020cdbb4	gMarioDrawing2Stroke12X	portrait drawing 1 stroke 12 X table (first drawing that uses it)
+ov007	0x020ccd2c	data_ov007_020ccd2c	gMarioDrawing2Stroke13X	portrait drawing 1 stroke 13 X table (first drawing that uses it)
+ov007	0x020cd8ac	data_ov007_020cd8ac	gMarioDrawing2Stroke14X	portrait drawing 1 stroke 14 X table (first drawing that uses it)
+ov007	0x020cd298	data_ov007_020cd298	gMarioDrawing2Stroke15X	portrait drawing 1 stroke 15 X table (first drawing that uses it)
+ov007	0x020cce74	data_ov007_020cce74	gMarioDrawing2Stroke16X	portrait drawing 1 stroke 16 X table (first drawing that uses it)
+ov007	0x020cd954	data_ov007_020cd954	gMarioDrawing2Stroke17X	portrait drawing 1 stroke 17 X table (first drawing that uses it)
+ov007	0x020cd118	data_ov007_020cd118	gMarioDrawing2Stroke18X	portrait drawing 1 stroke 18 X table (first drawing that uses it)
+ov007	0x020ccd94	data_ov007_020ccd94	gMarioDrawing2Stroke19X	portrait drawing 1 stroke 19 X table (first drawing that uses it)
+ov007	0x020cd434	data_ov007_020cd434	gMarioDrawing2Stroke20X	portrait drawing 1 stroke 20 X table (first drawing that uses it)
+ov007	0x020cd9cc	data_ov007_020cd9cc	gMarioDrawing2Stroke21X	portrait drawing 1 stroke 21 X table (first drawing that uses it)
+ov007	0x020cde54	data_ov007_020cde54	gMarioDrawing2Stroke22X	portrait drawing 1 stroke 22 X table (first drawing that uses it)
+ov007	0x020ce22c	data_ov007_020ce22c	gMarioDrawing2Stroke23X	portrait drawing 1 stroke 23 X table (first drawing that uses it)
+ov007	0x020cd6c8	data_ov007_020cd6c8	gMarioDrawing2Stroke24X	portrait drawing 1 stroke 24 X table (first drawing that uses it)
+ov007	0x020cd208	data_ov007_020cd208	gMarioDrawing2Stroke25X	portrait drawing 1 stroke 25 X table (first drawing that uses it)
+ov007	0x020cd324	data_ov007_020cd324	gMarioDrawing2Stroke26X	portrait drawing 1 stroke 26 X table (first drawing that uses it)
+ov007	0x020cd19c	data_ov007_020cd19c	gMarioDrawing2Stroke27X	portrait drawing 1 stroke 27 X table (first drawing that uses it)
+ov007	0x020ce074	data_ov007_020ce074	gMarioDrawing2Stroke28X	portrait drawing 1 stroke 28 X table (first drawing that uses it)
+ov007	0x020cde94	data_ov007_020cde94	gMarioDrawing2Stroke29X	portrait drawing 1 stroke 29 X table (first drawing that uses it)
+ov007	0x020cd5d8	data_ov007_020cd5d8	gMarioDrawing2Stroke30X	portrait drawing 1 stroke 30 X table (first drawing that uses it)
+ov007	0x020ccca4	data_ov007_020ccca4	gMarioDrawing2Stroke31X	portrait drawing 1 stroke 31 X table (first drawing that uses it)
+ov007	0x020ccca8	data_ov007_020ccca8	gMarioDrawing2Stroke32X	portrait drawing 1 stroke 32 X table (first drawing that uses it)
+ov007	0x020ccd04	data_ov007_020ccd04	gMarioDrawing2Stroke33X	portrait drawing 1 stroke 33 X table (first drawing that uses it)
+ov007	0x020cd93c	data_ov007_020cd93c	gMarioDrawing2Stroke00Y	portrait drawing 1 stroke 0 Y table (first drawing that uses it)
+ov007	0x020cd0f4	data_ov007_020cd0f4	gMarioDrawing2Stroke01Y	portrait drawing 1 stroke 1 Y table (first drawing that uses it)
+ov007	0x020cce84	data_ov007_020cce84	gMarioDrawing2Stroke02Y	portrait drawing 1 stroke 2 Y table (first drawing that uses it)
+ov007	0x020ccde4	data_ov007_020ccde4	gMarioDrawing2Stroke03Y	portrait drawing 1 stroke 3 Y table (first drawing that uses it)
+ov007	0x020ccce4	data_ov007_020ccce4	gMarioDrawing2Stroke04Y	portrait drawing 1 stroke 4 Y table (first drawing that uses it)
+ov007	0x020cd444	data_ov007_020cd444	gMarioDrawing2Stroke05Y	portrait drawing 1 stroke 5 Y table (first drawing that uses it)
+ov007	0x020cd1b4	data_ov007_020cd1b4	gMarioDrawing2Stroke06Y	portrait drawing 1 stroke 6 Y table (first drawing that uses it)
+ov007	0x020ccd80	data_ov007_020ccd80	gMarioDrawing2Stroke07Y	portrait drawing 1 stroke 7 Y table (first drawing that uses it)
+ov007	0x020cccc8	data_ov007_020cccc8	gMarioDrawing2Stroke08Y	portrait drawing 1 stroke 8 Y table (first drawing that uses it)
+ov007	0x020ccfd4	data_ov007_020ccfd4	gMarioDrawing2Stroke09Y	portrait drawing 1 stroke 9 Y table (first drawing that uses it)
+ov007	0x020cceec	data_ov007_020cceec	gMarioDrawing2Stroke10Y	portrait drawing 1 stroke 10 Y table (first drawing that uses it)
+ov007	0x020cdb98	data_ov007_020cdb98	gMarioDrawing2Stroke11Y	portrait drawing 1 stroke 11 Y table (first drawing that uses it)
+ov007	0x020cdbd0	data_ov007_020cdbd0	gMarioDrawing2Stroke12Y	portrait drawing 1 stroke 12 Y table (first drawing that uses it)
+ov007	0x020ccd14	data_ov007_020ccd14	gMarioDrawing2Stroke13Y	portrait drawing 1 stroke 13 Y table (first drawing that uses it)
+ov007	0x020cd894	data_ov007_020cd894	gMarioDrawing2Stroke14Y	portrait drawing 1 stroke 14 Y table (first drawing that uses it)
+ov007	0x020cd1fc	data_ov007_020cd1fc	gMarioDrawing2Stroke15Y	portrait drawing 1 stroke 15 Y table (first drawing that uses it)
+ov007	0x020ccdcc	data_ov007_020ccdcc	gMarioDrawing2Stroke16Y	portrait drawing 1 stroke 16 Y table (first drawing that uses it)
+ov007	0x020cd96c	data_ov007_020cd96c	gMarioDrawing2Stroke17Y	portrait drawing 1 stroke 17 Y table (first drawing that uses it)
+ov007	0x020cd10c	data_ov007_020cd10c	gMarioDrawing2Stroke18Y	portrait drawing 1 stroke 18 Y table (first drawing that uses it)
+ov007	0x020ccd88	data_ov007_020ccd88	gMarioDrawing2Stroke19Y	portrait drawing 1 stroke 19 Y table (first drawing that uses it)
+ov007	0x020cd384	data_ov007_020cd384	gMarioDrawing2Stroke20Y	portrait drawing 1 stroke 20 Y table (first drawing that uses it)
+ov007	0x020cd984	data_ov007_020cd984	gMarioDrawing2Stroke21Y	portrait drawing 1 stroke 21 Y table (first drawing that uses it)
+ov007	0x020cde74	data_ov007_020cde74	gMarioDrawing2Stroke22Y	portrait drawing 1 stroke 22 Y table (first drawing that uses it)
+ov007	0x020ce254	data_ov007_020ce254	gMarioDrawing2Stroke23Y	portrait drawing 1 stroke 23 Y table (first drawing that uses it)
+ov007	0x020cd6dc	data_ov007_020cd6dc	gMarioDrawing2Stroke24Y	portrait drawing 1 stroke 24 Y table (first drawing that uses it)
+ov007	0x020cd28c	data_ov007_020cd28c	gMarioDrawing2Stroke25Y	portrait drawing 1 stroke 25 Y table (first drawing that uses it)
+ov007	0x020cd304	data_ov007_020cd304	gMarioDrawing2Stroke26Y	portrait drawing 1 stroke 26 Y table (first drawing that uses it)
+ov007	0x020cd1a8	data_ov007_020cd1a8	gMarioDrawing2Stroke27Y	portrait drawing 1 stroke 27 Y table (first drawing that uses it)
+ov007	0x020ce098	data_ov007_020ce098	gMarioDrawing2Stroke28Y	portrait drawing 1 stroke 28 Y table (first drawing that uses it)
+ov007	0x020cdeb4	data_ov007_020cdeb4	gMarioDrawing2Stroke29Y	portrait drawing 1 stroke 29 Y table (first drawing that uses it)
+ov007	0x020cd59c	data_ov007_020cd59c	gMarioDrawing2Stroke30Y	portrait drawing 1 stroke 30 Y table (first drawing that uses it)
+ov007	0x020cccb0	data_ov007_020cccb0	gMarioDrawing2Stroke31Y	portrait drawing 1 stroke 31 Y table (first drawing that uses it)
+ov007	0x020cccc0	data_ov007_020cccc0	gMarioDrawing2Stroke32Y	portrait drawing 1 stroke 32 Y table (first drawing that uses it)
+ov007	0x020cccec	data_ov007_020cccec	gMarioDrawing2Stroke33Y	portrait drawing 1 stroke 33 Y table (first drawing that uses it)
+ov007	0x020cf1d0	data_ov007_020cf1d0	gMarioDrawing2Stroke00Progress	portrait drawing 1 stroke 0 Progress table (first drawing that uses it)
+ov007	0x020ce1b8	data_ov007_020ce1b8	gMarioDrawing2Stroke01Progress	portrait drawing 1 stroke 1 Progress table (first drawing that uses it)
+ov007	0x020cd858	data_ov007_020cd858	gMarioDrawing2Stroke02Progress	portrait drawing 1 stroke 2 Progress table (first drawing that uses it)
+ov007	0x020cd86c	data_ov007_020cd86c	gMarioDrawing2Stroke03Progress	portrait drawing 1 stroke 3 Progress table (first drawing that uses it)
+ov007	0x020cd064	data_ov007_020cd064	gMarioDrawing2Stroke04Progress	portrait drawing 1 stroke 4 Progress table (first drawing that uses it)
+ov007	0x020ce938	data_ov007_020ce938	gMarioDrawing2Stroke05Progress	portrait drawing 1 stroke 5 Progress table (first drawing that uses it)
+ov007	0x020ce448	data_ov007_020ce448	gMarioDrawing2Stroke06Progress	portrait drawing 1 stroke 6 Progress table (first drawing that uses it)
+ov007	0x020cd514	data_ov007_020cd514	gMarioDrawing2Stroke07Progress	portrait drawing 1 stroke 7 Progress table (first drawing that uses it)
+ov007	0x020ccd64	data_ov007_020ccd64	gMarioDrawing2Stroke08Progress	portrait drawing 1 stroke 8 Progress table (first drawing that uses it)
+ov007	0x020cdf54	data_ov007_020cdf54	gMarioDrawing2Stroke09Progress	portrait drawing 1 stroke 9 Progress table (first drawing that uses it)
+ov007	0x020cdaec	data_ov007_020cdaec	gMarioDrawing2Stroke10Progress	portrait drawing 1 stroke 10 Progress table (first drawing that uses it)
+ov007	0x020cf344	data_ov007_020cf344	gMarioDrawing2Stroke11Progress	portrait drawing 1 stroke 11 Progress table (first drawing that uses it)
+ov007	0x020cf3a8	data_ov007_020cf3a8	gMarioDrawing2Stroke12Progress	portrait drawing 1 stroke 12 Progress table (first drawing that uses it)
+ov007	0x020cd2a4	data_ov007_020cd2a4	gMarioDrawing2Stroke13Progress	portrait drawing 1 stroke 13 Progress table (first drawing that uses it)
+ov007	0x020cefd0	data_ov007_020cefd0	gMarioDrawing2Stroke14Progress	portrait drawing 1 stroke 14 Progress table (first drawing that uses it)
+ov007	0x020ce474	data_ov007_020ce474	gMarioDrawing2Stroke15Progress	portrait drawing 1 stroke 15 Progress table (first drawing that uses it)
+ov007	0x020cd6a0	data_ov007_020cd6a0	gMarioDrawing2Stroke16Progress	portrait drawing 1 stroke 16 Progress table (first drawing that uses it)
+ov007	0x020cf228	data_ov007_020cf228	gMarioDrawing2Stroke17Progress	portrait drawing 1 stroke 17 Progress table (first drawing that uses it)
+ov007	0x020ce27c	data_ov007_020ce27c	gMarioDrawing2Stroke18Progress	portrait drawing 1 stroke 18 Progress table (first drawing that uses it)
+ov007	0x020cd4a4	data_ov007_020cd4a4	gMarioDrawing2Stroke19Progress	portrait drawing 1 stroke 19 Progress table (first drawing that uses it)
+ov007	0x020ce704	data_ov007_020ce704	gMarioDrawing2Stroke20Progress	portrait drawing 1 stroke 20 Progress table (first drawing that uses it)
+ov007	0x020cf284	data_ov007_020cf284	gMarioDrawing2Stroke21Progress	portrait drawing 1 stroke 21 Progress table (first drawing that uses it)
+ov007	0x020cf688	data_ov007_020cf688	gMarioDrawing2Stroke22Progress	portrait drawing 1 stroke 22 Progress table (first drawing that uses it)
+ov007	0x020cfcac	data_ov007_020cfcac	gMarioDrawing2Stroke23Progress	portrait drawing 1 stroke 23 Progress table (first drawing that uses it)
+ov007	0x020cedf0	data_ov007_020cedf0	gMarioDrawing2Stroke24Progress	portrait drawing 1 stroke 24 Progress table (first drawing that uses it)
+ov007	0x020ce4a4	data_ov007_020ce4a4	gMarioDrawing2Stroke25Progress	portrait drawing 1 stroke 25 Progress table (first drawing that uses it)
+ov007	0x020ce594	data_ov007_020ce594	gMarioDrawing2Stroke26Progress	portrait drawing 1 stroke 26 Progress table (first drawing that uses it)
+ov007	0x020ce3c4	data_ov007_020ce3c4	gMarioDrawing2Stroke27Progress	portrait drawing 1 stroke 27 Progress table (first drawing that uses it)
+ov007	0x020cf9ec	data_ov007_020cf9ec	gMarioDrawing2Stroke28Progress	portrait drawing 1 stroke 28 Progress table (first drawing that uses it)
+ov007	0x020cf778	data_ov007_020cf778	gMarioDrawing2Stroke29Progress	portrait drawing 1 stroke 29 Progress table (first drawing that uses it)
+ov007	0x020ceb40	data_ov007_020ceb40	gMarioDrawing2Stroke30Progress	portrait drawing 1 stroke 30 Progress table (first drawing that uses it)
+ov007	0x020ccda4	data_ov007_020ccda4	gMarioDrawing2Stroke31Progress	portrait drawing 1 stroke 31 Progress table (first drawing that uses it)
+ov007	0x020ccda0	data_ov007_020ccda0	gMarioDrawing2Stroke32Progress	portrait drawing 1 stroke 32 Progress table (first drawing that uses it)
+ov007	0x020cd004	data_ov007_020cd004	gMarioDrawing2Stroke33Progress	portrait drawing 1 stroke 33 Progress table (first drawing that uses it)
+ov007	0x020cd5b0	data_ov007_020cd5b0	gMarioDrawing3Stroke00X	portrait drawing 2 stroke 0 X table (first drawing that uses it)
+ov007	0x020ccf54	data_ov007_020ccf54	gMarioDrawing3Stroke01X	portrait drawing 2 stroke 1 X table (first drawing that uses it)
+ov007	0x020cce14	data_ov007_020cce14	gMarioDrawing3Stroke02X	portrait drawing 2 stroke 2 X table (first drawing that uses it)
+ov007	0x020cd424	data_ov007_020cd424	gMarioDrawing3Stroke03X	portrait drawing 2 stroke 3 X table (first drawing that uses it)
+ov007	0x020ccf04	data_ov007_020ccf04	gMarioDrawing3Stroke04X	portrait drawing 2 stroke 4 X table (first drawing that uses it)
+ov007	0x020ccd50	data_ov007_020ccd50	gMarioDrawing3Stroke05X	portrait drawing 2 stroke 5 X table (first drawing that uses it)
+ov007	0x020cd124	data_ov007_020cd124	gMarioDrawing3Stroke06X	portrait drawing 2 stroke 6 X table (first drawing that uses it)
+ov007	0x020ccf44	data_ov007_020ccf44	gMarioDrawing3Stroke07X	portrait drawing 2 stroke 7 X table (first drawing that uses it)
+ov007	0x020cd034	data_ov007_020cd034	gMarioDrawing3Stroke08X	portrait drawing 2 stroke 8 X table (first drawing that uses it)
+ov007	0x020cd718	data_ov007_020cd718	gMarioDrawing3Stroke09X	portrait drawing 2 stroke 9 X table (first drawing that uses it)
+ov007	0x020cdc24	data_ov007_020cdc24	gMarioDrawing3Stroke10X	portrait drawing 2 stroke 10 X table (first drawing that uses it)
+ov007	0x020cd830	data_ov007_020cd830	gMarioDrawing3Stroke11X	portrait drawing 2 stroke 11 X table (first drawing that uses it)
+ov007	0x020cd8c4	data_ov007_020cd8c4	gMarioDrawing3Stroke12X	portrait drawing 2 stroke 12 X table (first drawing that uses it)
+ov007	0x020ccea4	data_ov007_020ccea4	gMarioDrawing3Stroke13X	portrait drawing 2 stroke 13 X table (first drawing that uses it)
+ov007	0x020ccd30	data_ov007_020ccd30	gMarioDrawing3Stroke14X	portrait drawing 2 stroke 14 X table (first drawing that uses it)
+ov007	0x020cd414	data_ov007_020cd414	gMarioDrawing3Stroke15X	portrait drawing 2 stroke 15 X table (first drawing that uses it)
+ov007	0x020ccff4	data_ov007_020ccff4	gMarioDrawing3Stroke16X	portrait drawing 2 stroke 16 X table (first drawing that uses it)
+ov007	0x020cd754	data_ov007_020cd754	gMarioDrawing3Stroke17X	portrait drawing 2 stroke 17 X table (first drawing that uses it)
+ov007	0x020cded4	data_ov007_020cded4	gMarioDrawing3Stroke18X	portrait drawing 2 stroke 18 X table (first drawing that uses it)
+ov007	0x020ccd20	data_ov007_020ccd20	gMarioDrawing3Stroke19X	portrait drawing 2 stroke 19 X table (first drawing that uses it)
+ov007	0x020cdc5c	data_ov007_020cdc5c	gMarioDrawing3Stroke20X	portrait drawing 2 stroke 20 X table (first drawing that uses it)
+ov007	0x020cd3e4	data_ov007_020cd3e4	gMarioDrawing3Stroke21X	portrait drawing 2 stroke 21 X table (first drawing that uses it)
+ov007	0x020cd614	data_ov007_020cd614	gMarioDrawing3Stroke22X	portrait drawing 2 stroke 22 X table (first drawing that uses it)
+ov007	0x020cd088	data_ov007_020cd088	gMarioDrawing3Stroke23X	portrait drawing 2 stroke 23 X table (first drawing that uses it)
+ov007	0x020ccfa4	data_ov007_020ccfa4	gMarioDrawing3Stroke24X	portrait drawing 2 stroke 24 X table (first drawing that uses it)
+ov007	0x020ce0bc	data_ov007_020ce0bc	gMarioDrawing3Stroke25X	portrait drawing 2 stroke 25 X table (first drawing that uses it)
+ov007	0x020cd0dc	data_ov007_020cd0dc	gMarioDrawing3Stroke26X	portrait drawing 2 stroke 26 X table (first drawing that uses it)
+ov007	0x020cd54c	data_ov007_020cd54c	gMarioDrawing3Stroke27X	portrait drawing 2 stroke 27 X table (first drawing that uses it)
+ov007	0x020cd63c	data_ov007_020cd63c	gMarioDrawing3Stroke28X	portrait drawing 2 stroke 28 X table (first drawing that uses it)
+ov007	0x020ccdec	data_ov007_020ccdec	gMarioDrawing3Stroke29X	portrait drawing 2 stroke 29 X table (first drawing that uses it)
+ov007	0x020ccedc	data_ov007_020ccedc	gMarioDrawing3Stroke30X	portrait drawing 2 stroke 30 X table (first drawing that uses it)
+ov007	0x020cd0e8	data_ov007_020cd0e8	gMarioDrawing3Stroke31X	portrait drawing 2 stroke 31 X table (first drawing that uses it)
+ov007	0x020ccf84	data_ov007_020ccf84	gMarioDrawing3Stroke32X	portrait drawing 2 stroke 32 X table (first drawing that uses it)
+ov007	0x020cced4	data_ov007_020cced4	gMarioDrawing3Stroke33X	portrait drawing 2 stroke 33 X table (first drawing that uses it)
+ov007	0x020cd3f4	data_ov007_020cd3f4	gMarioDrawing3Stroke34X	portrait drawing 2 stroke 34 X table (first drawing that uses it)
+ov007	0x020cd044	data_ov007_020cd044	gMarioDrawing3Stroke35X	portrait drawing 2 stroke 35 X table (first drawing that uses it)
+ov007	0x020cccc4	data_ov007_020cccc4	gMarioDrawing3Stroke36X	portrait drawing 2 stroke 36 X table (first drawing that uses it)
+ov007	0x020cd5c4	data_ov007_020cd5c4	gMarioDrawing3Stroke00Y	portrait drawing 2 stroke 0 Y table (first drawing that uses it)
+ov007	0x020ccf24	data_ov007_020ccf24	gMarioDrawing3Stroke01Y	portrait drawing 2 stroke 1 Y table (first drawing that uses it)
+ov007	0x020cce94	data_ov007_020cce94	gMarioDrawing3Stroke02Y	portrait drawing 2 stroke 2 Y table (first drawing that uses it)
+ov007	0x020cd3b4	data_ov007_020cd3b4	gMarioDrawing3Stroke03Y	portrait drawing 2 stroke 3 Y table (first drawing that uses it)
+ov007	0x020ccf0c	data_ov007_020ccf0c	gMarioDrawing3Stroke04Y	portrait drawing 2 stroke 4 Y table (first drawing that uses it)
+ov007	0x020ccd34	data_ov007_020ccd34	gMarioDrawing3Stroke05Y	portrait drawing 2 stroke 5 Y table (first drawing that uses it)
+ov007	0x020cd130	data_ov007_020cd130	gMarioDrawing3Stroke06Y	portrait drawing 2 stroke 6 Y table (first drawing that uses it)
+ov007	0x020ccf4c	data_ov007_020ccf4c	gMarioDrawing3Stroke07Y	portrait drawing 2 stroke 7 Y table (first drawing that uses it)
+ov007	0x020cd00c	data_ov007_020cd00c	gMarioDrawing3Stroke08Y	portrait drawing 2 stroke 8 Y table (first drawing that uses it)
+ov007	0x020cd72c	data_ov007_020cd72c	gMarioDrawing3Stroke09Y	portrait drawing 2 stroke 9 Y table (first drawing that uses it)
+ov007	0x020cdc40	data_ov007_020cdc40	gMarioDrawing3Stroke10Y	portrait drawing 2 stroke 10 Y table (first drawing that uses it)
+ov007	0x020cd740	data_ov007_020cd740	gMarioDrawing3Stroke11Y	portrait drawing 2 stroke 11 Y table (first drawing that uses it)
+ov007	0x020cd8dc	data_ov007_020cd8dc	gMarioDrawing3Stroke12Y	portrait drawing 2 stroke 12 Y table (first drawing that uses it)
+ov007	0x020ccec4	data_ov007_020ccec4	gMarioDrawing3Stroke13Y	portrait drawing 2 stroke 13 Y table (first drawing that uses it)
+ov007	0x020ccd4c	data_ov007_020ccd4c	gMarioDrawing3Stroke14Y	portrait drawing 2 stroke 14 Y table (first drawing that uses it)
+ov007	0x020cd3c4	data_ov007_020cd3c4	gMarioDrawing3Stroke15Y	portrait drawing 2 stroke 15 Y table (first drawing that uses it)
+ov007	0x020cd014	data_ov007_020cd014	gMarioDrawing3Stroke16Y	portrait drawing 2 stroke 16 Y table (first drawing that uses it)
+ov007	0x020cd768	data_ov007_020cd768	gMarioDrawing3Stroke17Y	portrait drawing 2 stroke 17 Y table (first drawing that uses it)
+ov007	0x020cdef4	data_ov007_020cdef4	gMarioDrawing3Stroke18Y	portrait drawing 2 stroke 18 Y table (first drawing that uses it)
+ov007	0x020ccd38	data_ov007_020ccd38	gMarioDrawing3Stroke19Y	portrait drawing 2 stroke 19 Y table (first drawing that uses it)
+ov007	0x020cdc78	data_ov007_020cdc78	gMarioDrawing3Stroke20Y	portrait drawing 2 stroke 20 Y table (first drawing that uses it)
+ov007	0x020cd3d4	data_ov007_020cd3d4	gMarioDrawing3Stroke21Y	portrait drawing 2 stroke 21 Y table (first drawing that uses it)
+ov007	0x020cd628	data_ov007_020cd628	gMarioDrawing3Stroke22Y	portrait drawing 2 stroke 22 Y table (first drawing that uses it)
+ov007	0x020cd0c4	data_ov007_020cd0c4	gMarioDrawing3Stroke23Y	portrait drawing 2 stroke 23 Y table (first drawing that uses it)
+ov007	0x020ccf3c	data_ov007_020ccf3c	gMarioDrawing3Stroke24Y	portrait drawing 2 stroke 24 Y table (first drawing that uses it)
+ov007	0x020ce0e0	data_ov007_020ce0e0	gMarioDrawing3Stroke25Y	portrait drawing 2 stroke 25 Y table (first drawing that uses it)
+ov007	0x020cd0d0	data_ov007_020cd0d0	gMarioDrawing3Stroke26Y	portrait drawing 2 stroke 26 Y table (first drawing that uses it)
+ov007	0x020cd560	data_ov007_020cd560	gMarioDrawing3Stroke27Y	portrait drawing 2 stroke 27 Y table (first drawing that uses it)
+ov007	0x020cd650	data_ov007_020cd650	gMarioDrawing3Stroke28Y	portrait drawing 2 stroke 28 Y table (first drawing that uses it)
+ov007	0x020ccdd4	data_ov007_020ccdd4	gMarioDrawing3Stroke29Y	portrait drawing 2 stroke 29 Y table (first drawing that uses it)
+ov007	0x020ccee4	data_ov007_020ccee4	gMarioDrawing3Stroke30Y	portrait drawing 2 stroke 30 Y table (first drawing that uses it)
+ov007	0x020cd0a0	data_ov007_020cd0a0	gMarioDrawing3Stroke31Y	portrait drawing 2 stroke 31 Y table (first drawing that uses it)
+ov007	0x020ccf7c	data_ov007_020ccf7c	gMarioDrawing3Stroke32Y	portrait drawing 2 stroke 32 Y table (first drawing that uses it)
+ov007	0x020ccef4	data_ov007_020ccef4	gMarioDrawing3Stroke33Y	portrait drawing 2 stroke 33 Y table (first drawing that uses it)
+ov007	0x020cd404	data_ov007_020cd404	gMarioDrawing3Stroke34Y	portrait drawing 2 stroke 34 Y table (first drawing that uses it)
+ov007	0x020cd01c	data_ov007_020cd01c	gMarioDrawing3Stroke35Y	portrait drawing 2 stroke 35 Y table (first drawing that uses it)
+ov007	0x020cccb8	data_ov007_020cccb8	gMarioDrawing3Stroke36Y	portrait drawing 2 stroke 36 Y table (first drawing that uses it)
+ov007	0x020ceb88	data_ov007_020ceb88	gMarioDrawing3Stroke00Progress	portrait drawing 2 stroke 0 Progress table (first drawing that uses it)
+ov007	0x020cddac	data_ov007_020cddac	gMarioDrawing3Stroke01Progress	portrait drawing 2 stroke 1 Progress table (first drawing that uses it)
+ov007	0x020cd6f0	data_ov007_020cd6f0	gMarioDrawing3Stroke02Progress	portrait drawing 2 stroke 2 Progress table (first drawing that uses it)
+ov007	0x020ce7ac	data_ov007_020ce7ac	gMarioDrawing3Stroke03Progress	portrait drawing 2 stroke 3 Progress table (first drawing that uses it)
+ov007	0x020cd9fc	data_ov007_020cd9fc	gMarioDrawing3Stroke04Progress	portrait drawing 2 stroke 4 Progress table (first drawing that uses it)
+ov007	0x020cd238	data_ov007_020cd238	gMarioDrawing3Stroke05Progress	portrait drawing 2 stroke 5 Progress table (first drawing that uses it)
+ov007	0x020ce2a4	data_ov007_020ce2a4	gMarioDrawing3Stroke06Progress	portrait drawing 2 stroke 6 Progress table (first drawing that uses it)
+ov007	0x020cddc8	data_ov007_020cddc8	gMarioDrawing3Stroke07Progress	portrait drawing 2 stroke 7 Progress table (first drawing that uses it)
+ov007	0x020cdfd4	data_ov007_020cdfd4	gMarioDrawing3Stroke08Progress	portrait drawing 2 stroke 8 Progress table (first drawing that uses it)
+ov007	0x020cee40	data_ov007_020cee40	gMarioDrawing3Stroke09Progress	portrait drawing 2 stroke 9 Progress table (first drawing that uses it)
+ov007	0x020cf474	data_ov007_020cf474	gMarioDrawing3Stroke10Progress	portrait drawing 2 stroke 10 Progress table (first drawing that uses it)
+ov007	0x020cee90	data_ov007_020cee90	gMarioDrawing3Stroke11Progress	portrait drawing 2 stroke 11 Progress table (first drawing that uses it)
+ov007	0x020cf120	data_ov007_020cf120	gMarioDrawing3Stroke12Progress	portrait drawing 2 stroke 12 Progress table (first drawing that uses it)
+ov007	0x020cda44	data_ov007_020cda44	gMarioDrawing3Stroke13Progress	portrait drawing 2 stroke 13 Progress table (first drawing that uses it)
+ov007	0x020cd250	data_ov007_020cd250	gMarioDrawing3Stroke14Progress	portrait drawing 2 stroke 14 Progress table (first drawing that uses it)
+ov007	0x020ce7e4	data_ov007_020ce7e4	gMarioDrawing3Stroke15Progress	portrait drawing 2 stroke 15 Progress table (first drawing that uses it)
+ov007	0x020cdff4	data_ov007_020cdff4	gMarioDrawing3Stroke16Progress	portrait drawing 2 stroke 16 Progress table (first drawing that uses it)
+ov007	0x020ceee0	data_ov007_020ceee0	gMarioDrawing3Stroke17Progress	portrait drawing 2 stroke 17 Progress table (first drawing that uses it)
+ov007	0x020cf7f4	data_ov007_020cf7f4	gMarioDrawing3Stroke18Progress	portrait drawing 2 stroke 18 Progress table (first drawing that uses it)
+ov007	0x020cd25c	data_ov007_020cd25c	gMarioDrawing3Stroke19Progress	portrait drawing 2 stroke 19 Progress table (first drawing that uses it)
+ov007	0x020cf4dc	data_ov007_020cf4dc	gMarioDrawing3Stroke20Progress	portrait drawing 2 stroke 20 Progress table (first drawing that uses it)
+ov007	0x020ce81c	data_ov007_020ce81c	gMarioDrawing3Stroke21Progress	portrait drawing 2 stroke 21 Progress table (first drawing that uses it)
+ov007	0x020cec1c	data_ov007_020cec1c	gMarioDrawing3Stroke22Progress	portrait drawing 2 stroke 22 Progress table (first drawing that uses it)
+ov007	0x020ce128	data_ov007_020ce128	gMarioDrawing3Stroke23Progress	portrait drawing 2 stroke 23 Progress table (first drawing that uses it)
+ov007	0x020cdde4	data_ov007_020cdde4	gMarioDrawing3Stroke24Progress	portrait drawing 2 stroke 24 Progress table (first drawing that uses it)
+ov007	0x020cfaf8	data_ov007_020cfaf8	gMarioDrawing3Stroke25Progress	portrait drawing 2 stroke 25 Progress table (first drawing that uses it)
+ov007	0x020ce14c	data_ov007_020ce14c	gMarioDrawing3Stroke26Progress	portrait drawing 2 stroke 26 Progress table (first drawing that uses it)
+ov007	0x020ceab8	data_ov007_020ceab8	gMarioDrawing3Stroke27Progress	portrait drawing 2 stroke 27 Progress table (first drawing that uses it)
+ov007	0x020cec68	data_ov007_020cec68	gMarioDrawing3Stroke28Progress	portrait drawing 2 stroke 28 Progress table (first drawing that uses it)
+ov007	0x020cd790	data_ov007_020cd790	gMarioDrawing3Stroke29Progress	portrait drawing 2 stroke 29 Progress table (first drawing that uses it)
+ov007	0x020cdaa4	data_ov007_020cdaa4	gMarioDrawing3Stroke30Progress	portrait drawing 2 stroke 30 Progress table (first drawing that uses it)
+ov007	0x020ce170	data_ov007_020ce170	gMarioDrawing3Stroke31Progress	portrait drawing 2 stroke 31 Progress table (first drawing that uses it)
+ov007	0x020cde00	data_ov007_020cde00	gMarioDrawing3Stroke32Progress	portrait drawing 2 stroke 32 Progress table (first drawing that uses it)
+ov007	0x020cdad4	data_ov007_020cdad4	gMarioDrawing3Stroke33Progress	portrait drawing 2 stroke 33 Progress table (first drawing that uses it)
+ov007	0x020ce88c	data_ov007_020ce88c	gMarioDrawing3Stroke34Progress	portrait drawing 2 stroke 34 Progress table (first drawing that uses it)
+ov007	0x020ce014	data_ov007_020ce014	gMarioDrawing3Stroke35Progress	portrait drawing 2 stroke 35 Progress table (first drawing that uses it)
+ov007	0x020ccd98	data_ov007_020ccd98	gMarioDrawing3Stroke36Progress	portrait drawing 2 stroke 36 Progress table (first drawing that uses it)
+ov007	0x020cdccc	data_ov007_020cdccc	gYoshiDrawing1Stroke00X	portrait drawing 3 stroke 0 X table (first drawing that uses it)
+ov007	0x020cd394	data_ov007_020cd394	gYoshiDrawing1Stroke01X	portrait drawing 3 stroke 1 X table (first drawing that uses it)
+ov007	0x020cce7c	data_ov007_020cce7c	gYoshiDrawing1Stroke02X	portrait drawing 3 stroke 2 X table (first drawing that uses it)
+ov007	0x020cd074	data_ov007_020cd074	gYoshiDrawing1Stroke03X	portrait drawing 3 stroke 3 X table (first drawing that uses it)
+ov007	0x020ccd74	data_ov007_020ccd74	gYoshiDrawing1Stroke04X	portrait drawing 3 stroke 4 X table (first drawing that uses it)
+ov007	0x020ccd10	data_ov007_020ccd10	gYoshiDrawing1Stroke05X	portrait drawing 3 stroke 5 X table (first drawing that uses it)
+ov007	0x020cd5ec	data_ov007_020cd5ec	gYoshiDrawing1Stroke06X	portrait drawing 3 stroke 6 X table (first drawing that uses it)
+ov007	0x020cd13c	data_ov007_020cd13c	gYoshiDrawing1Stroke07X	portrait drawing 3 stroke 7 X table (first drawing that uses it)
+ov007	0x020ce974	data_ov007_020ce974	gYoshiDrawing1Stroke08X	portrait drawing 3 stroke 8 X table (first drawing that uses it)
+ov007	0x020cd1cc	data_ov007_020cd1cc	gYoshiDrawing1Stroke09X	portrait drawing 3 stroke 9 X table (first drawing that uses it)
+ov007	0x020cd0ac	data_ov007_020cd0ac	gYoshiDrawing1Stroke10X	portrait drawing 3 stroke 10 X table (first drawing that uses it)
+ov007	0x020cdf14	data_ov007_020cdf14	gYoshiDrawing1Stroke11X	portrait drawing 3 stroke 11 X table (first drawing that uses it)
+ov007	0x020cd464	data_ov007_020cd464	gYoshiDrawing1Stroke12X	portrait drawing 3 stroke 12 X table (first drawing that uses it)
+ov007	0x020cd1e4	data_ov007_020cd1e4	gYoshiDrawing1Stroke13X	portrait drawing 3 stroke 13 X table (first drawing that uses it)
+ov007	0x020cd8f4	data_ov007_020cd8f4	gYoshiDrawing1Stroke14X	portrait drawing 3 stroke 14 X table (first drawing that uses it)
+ov007	0x020cdc94	data_ov007_020cdc94	gYoshiDrawing1Stroke15X	portrait drawing 3 stroke 15 X table (first drawing that uses it)
+ov007	0x020cce64	data_ov007_020cce64	gYoshiDrawing1Stroke16X	portrait drawing 3 stroke 16 X table (first drawing that uses it)
+ov007	0x020cd7b8	data_ov007_020cd7b8	gYoshiDrawing1Stroke17X	portrait drawing 3 stroke 17 X table (first drawing that uses it)
+ov007	0x020cce24	data_ov007_020cce24	gYoshiDrawing1Stroke18X	portrait drawing 3 stroke 18 X table (first drawing that uses it)
+ov007	0x020ccd78	data_ov007_020ccd78	gYoshiDrawing1Stroke19X	portrait drawing 3 stroke 19 X table (first drawing that uses it)
+ov007	0x020cdce8	data_ov007_020cdce8	gYoshiDrawing1Stroke00Y	portrait drawing 3 stroke 0 Y table (first drawing that uses it)
+ov007	0x020cd3a4	data_ov007_020cd3a4	gYoshiDrawing1Stroke01Y	portrait drawing 3 stroke 1 Y table (first drawing that uses it)
+ov007	0x020ccddc	data_ov007_020ccddc	gYoshiDrawing1Stroke02Y	portrait drawing 3 stroke 2 Y table (first drawing that uses it)
+ov007	0x020cd06c	data_ov007_020cd06c	gYoshiDrawing1Stroke03Y	portrait drawing 3 stroke 3 Y table (first drawing that uses it)
+ov007	0x020ccdb4	data_ov007_020ccdb4	gYoshiDrawing1Stroke04Y	portrait drawing 3 stroke 4 Y table (first drawing that uses it)
+ov007	0x020ccd48	data_ov007_020ccd48	gYoshiDrawing1Stroke05Y	portrait drawing 3 stroke 5 Y table (first drawing that uses it)
+ov007	0x020cd600	data_ov007_020cd600	gYoshiDrawing1Stroke06Y	portrait drawing 3 stroke 6 Y table (first drawing that uses it)
+ov007	0x020cd148	data_ov007_020cd148	gYoshiDrawing1Stroke07Y	portrait drawing 3 stroke 7 Y table (first drawing that uses it)
+ov007	0x020ce9b4	data_ov007_020ce9b4	gYoshiDrawing1Stroke08Y	portrait drawing 3 stroke 8 Y table (first drawing that uses it)
+ov007	0x020cd1d8	data_ov007_020cd1d8	gYoshiDrawing1Stroke09Y	portrait drawing 3 stroke 9 Y table (first drawing that uses it)
+ov007	0x020cd0b8	data_ov007_020cd0b8	gYoshiDrawing1Stroke10Y	portrait drawing 3 stroke 10 Y table (first drawing that uses it)
+ov007	0x020cdf34	data_ov007_020cdf34	gYoshiDrawing1Stroke11Y	portrait drawing 3 stroke 11 Y table (first drawing that uses it)
+ov007	0x020cd454	data_ov007_020cd454	gYoshiDrawing1Stroke12Y	portrait drawing 3 stroke 12 Y table (first drawing that uses it)
+ov007	0x020cd1f0	data_ov007_020cd1f0	gYoshiDrawing1Stroke13Y	portrait drawing 3 stroke 13 Y table (first drawing that uses it)
+ov007	0x020cd90c	data_ov007_020cd90c	gYoshiDrawing1Stroke14Y	portrait drawing 3 stroke 14 Y table (first drawing that uses it)
+ov007	0x020cdcb0	data_ov007_020cdcb0	gYoshiDrawing1Stroke15Y	portrait drawing 3 stroke 15 Y table (first drawing that uses it)
+ov007	0x020ccdc4	data_ov007_020ccdc4	gYoshiDrawing1Stroke16Y	portrait drawing 3 stroke 16 Y table (first drawing that uses it)
+ov007	0x020cd7cc	data_ov007_020cd7cc	gYoshiDrawing1Stroke17Y	portrait drawing 3 stroke 17 Y table (first drawing that uses it)
+ov007	0x020cce4c	data_ov007_020cce4c	gYoshiDrawing1Stroke18Y	portrait drawing 3 stroke 18 Y table (first drawing that uses it)
+ov007	0x020ccd6c	data_ov007_020ccd6c	gYoshiDrawing1Stroke19Y	portrait drawing 3 stroke 19 Y table (first drawing that uses it)
+ov007	0x020cf5ac	data_ov007_020cf5ac	gYoshiDrawing1Stroke00Progress	portrait drawing 3 stroke 0 Progress table (first drawing that uses it)
+ov007	0x020ce774	data_ov007_020ce774	gYoshiDrawing1Stroke01Progress	portrait drawing 3 stroke 1 Progress table (first drawing that uses it)
+ov007	0x020cd704	data_ov007_020cd704	gYoshiDrawing1Stroke02Progress	portrait drawing 3 stroke 2 Progress table (first drawing that uses it)
+ov007	0x020cdfb4	data_ov007_020cdfb4	gYoshiDrawing1Stroke03Progress	portrait drawing 3 stroke 3 Progress table (first drawing that uses it)
+ov007	0x020cd484	data_ov007_020cd484	gYoshiDrawing1Stroke04Progress	portrait drawing 3 stroke 4 Progress table (first drawing that uses it)
+ov007	0x020cd214	data_ov007_020cd214	gYoshiDrawing1Stroke05Progress	portrait drawing 3 stroke 5 Progress table (first drawing that uses it)
+ov007	0x020cebd0	data_ov007_020cebd0	gYoshiDrawing1Stroke06Progress	portrait drawing 3 stroke 6 Progress table (first drawing that uses it)
+ov007	0x020ce2cc	data_ov007_020ce2cc	gYoshiDrawing1Stroke07Progress	portrait drawing 3 stroke 7 Progress table (first drawing that uses it)
+ov007	0x020cff64	data_ov007_020cff64	gYoshiDrawing1Stroke08Progress	portrait drawing 3 stroke 8 Progress table (first drawing that uses it)
+ov007	0x020ce3f0	data_ov007_020ce3f0	gYoshiDrawing1Stroke09Progress	portrait drawing 3 stroke 9 Progress table (first drawing that uses it)
+ov007	0x020ce104	data_ov007_020ce104	gYoshiDrawing1Stroke10Progress	portrait drawing 3 stroke 10 Progress table (first drawing that uses it)
+ov007	0x020cf870	data_ov007_020cf870	gYoshiDrawing1Stroke11Progress	portrait drawing 3 stroke 11 Progress table (first drawing that uses it)
+ov007	0x020ce8fc	data_ov007_020ce8fc	gYoshiDrawing1Stroke12Progress	portrait drawing 3 stroke 12 Progress table (first drawing that uses it)
+ov007	0x020ce41c	data_ov007_020ce41c	gYoshiDrawing1Stroke13Progress	portrait drawing 3 stroke 13 Progress table (first drawing that uses it)
+ov007	0x020cf178	data_ov007_020cf178	gYoshiDrawing1Stroke14Progress	portrait drawing 3 stroke 14 Progress table (first drawing that uses it)
+ov007	0x020cf544	data_ov007_020cf544	gYoshiDrawing1Stroke15Progress	portrait drawing 3 stroke 15 Progress table (first drawing that uses it)
+ov007	0x020cd7a4	data_ov007_020cd7a4	gYoshiDrawing1Stroke16Progress	portrait drawing 3 stroke 16 Progress table (first drawing that uses it)
+ov007	0x020cef30	data_ov007_020cef30	gYoshiDrawing1Stroke17Progress	portrait drawing 3 stroke 17 Progress table (first drawing that uses it)
+ov007	0x020cd7f4	data_ov007_020cd7f4	gYoshiDrawing1Stroke18Progress	portrait drawing 3 stroke 18 Progress table (first drawing that uses it)
+ov007	0x020cd4b4	data_ov007_020cd4b4	gYoshiDrawing1Stroke19Progress	portrait drawing 3 stroke 19 Progress table (first drawing that uses it)
+ov007	0x020cdd74	data_ov007_020cdd74	gYoshiDrawing2Stroke20X	portrait drawing 4 stroke 20 X table (first drawing that uses it)
+ov007	0x020ce36c	data_ov007_020ce36c	gYoshiDrawing2Stroke21X	portrait drawing 4 stroke 21 X table (first drawing that uses it)
+ov007	0x020cdbec	data_ov007_020cdbec	gYoshiDrawing2Stroke22X	portrait drawing 4 stroke 22 X table (first drawing that uses it)
+ov007	0x020ccd18	data_ov007_020ccd18	gYoshiDrawing2Stroke23X	portrait drawing 4 stroke 23 X table (first drawing that uses it)
+ov007	0x020cccac	data_ov007_020cccac	gYoshiDrawing2Stroke24X	portrait drawing 4 stroke 24 X table (first drawing that uses it)
+ov007	0x020ccda8	data_ov007_020ccda8	gYoshiDrawing2Stroke25X	portrait drawing 4 stroke 25 X table (first drawing that uses it)
+ov007	0x020ccebc	data_ov007_020ccebc	gYoshiDrawing2Stroke26X	portrait drawing 4 stroke 26 X table (first drawing that uses it)
+ov007	0x020ccf14	data_ov007_020ccf14	gYoshiDrawing2Stroke27X	portrait drawing 4 stroke 27 X table (first drawing that uses it)
+ov007	0x020cce2c	data_ov007_020cce2c	gYoshiDrawing2Stroke28X	portrait drawing 4 stroke 28 X table (first drawing that uses it)
+ov007	0x020cce0c	data_ov007_020cce0c	gYoshiDrawing2Stroke29X	portrait drawing 4 stroke 29 X table (first drawing that uses it)
+ov007	0x020ccd84	data_ov007_020ccd84	gYoshiDrawing2Stroke30X	portrait drawing 4 stroke 30 X table (first drawing that uses it)
+ov007	0x020ccd40	data_ov007_020ccd40	gYoshiDrawing2Stroke31X	portrait drawing 4 stroke 31 X table (first drawing that uses it)
+ov007	0x020cdd90	data_ov007_020cdd90	gYoshiDrawing2Stroke20Y	portrait drawing 4 stroke 20 Y table (first drawing that uses it)
+ov007	0x020ce398	data_ov007_020ce398	gYoshiDrawing2Stroke21Y	portrait drawing 4 stroke 21 Y table (first drawing that uses it)
+ov007	0x020cdc08	data_ov007_020cdc08	gYoshiDrawing2Stroke22Y	portrait drawing 4 stroke 22 Y table (first drawing that uses it)
+ov007	0x020ccd28	data_ov007_020ccd28	gYoshiDrawing2Stroke23Y	portrait drawing 4 stroke 23 Y table (first drawing that uses it)
+ov007	0x020cccb4	data_ov007_020cccb4	gYoshiDrawing2Stroke24Y	portrait drawing 4 stroke 24 Y table (first drawing that uses it)
+ov007	0x020ccd8c	data_ov007_020ccd8c	gYoshiDrawing2Stroke25Y	portrait drawing 4 stroke 25 Y table (first drawing that uses it)
+ov007	0x020ccecc	data_ov007_020ccecc	gYoshiDrawing2Stroke26Y	portrait drawing 4 stroke 26 Y table (first drawing that uses it)
+ov007	0x020cceac	data_ov007_020cceac	gYoshiDrawing2Stroke27Y	portrait drawing 4 stroke 27 Y table (first drawing that uses it)
+ov007	0x020cce04	data_ov007_020cce04	gYoshiDrawing2Stroke28Y	portrait drawing 4 stroke 28 Y table (first drawing that uses it)
+ov007	0x020cce3c	data_ov007_020cce3c	gYoshiDrawing2Stroke29Y	portrait drawing 4 stroke 29 Y table (first drawing that uses it)
+ov007	0x020ccd9c	data_ov007_020ccd9c	gYoshiDrawing2Stroke30Y	portrait drawing 4 stroke 30 Y table (first drawing that uses it)
+ov007	0x020ccd24	data_ov007_020ccd24	gYoshiDrawing2Stroke31Y	portrait drawing 4 stroke 31 Y table (first drawing that uses it)
+ov007	0x020cf618	data_ov007_020cf618	gYoshiDrawing2Stroke20Progress	portrait drawing 4 stroke 20 Progress table (first drawing that uses it)
+ov007	0x020cfd44	data_ov007_020cfd44	gYoshiDrawing2Stroke21Progress	portrait drawing 4 stroke 21 Progress table (first drawing that uses it)
+ov007	0x020cf40c	data_ov007_020cf40c	gYoshiDrawing2Stroke22Progress	portrait drawing 4 stroke 22 Progress table (first drawing that uses it)
+ov007	0x020cd244	data_ov007_020cd244	gYoshiDrawing2Stroke23Progress	portrait drawing 4 stroke 23 Progress table (first drawing that uses it)
+ov007	0x020ccd70	data_ov007_020ccd70	gYoshiDrawing2Stroke24Progress	portrait drawing 4 stroke 24 Progress table (first drawing that uses it)
+ov007	0x020cd494	data_ov007_020cd494	gYoshiDrawing2Stroke25Progress	portrait drawing 4 stroke 25 Progress table (first drawing that uses it)
+ov007	0x020cda74	data_ov007_020cda74	gYoshiDrawing2Stroke26Progress	portrait drawing 4 stroke 26 Progress table (first drawing that uses it)
+ov007	0x020cda8c	data_ov007_020cda8c	gYoshiDrawing2Stroke27Progress	portrait drawing 4 stroke 27 Progress table (first drawing that uses it)
+ov007	0x020cd77c	data_ov007_020cd77c	gYoshiDrawing2Stroke28Progress	portrait drawing 4 stroke 28 Progress table (first drawing that uses it)
+ov007	0x020cd7e0	data_ov007_020cd7e0	gYoshiDrawing2Stroke29Progress	portrait drawing 4 stroke 29 Progress table (first drawing that uses it)
+ov007	0x020cd4c4	data_ov007_020cd4c4	gYoshiDrawing2Stroke30Progress	portrait drawing 4 stroke 30 Progress table (first drawing that uses it)
+ov007	0x020cd280	data_ov007_020cd280	gYoshiDrawing2Stroke31Progress	portrait drawing 4 stroke 31 Progress table (first drawing that uses it)
+ov007	0x020ce1dc	data_ov007_020ce1dc	gYoshiDrawing3Stroke20X	portrait drawing 5 stroke 20 X table (first drawing that uses it)
+ov007	0x020cce5c	data_ov007_020cce5c	gYoshiDrawing3Stroke21X	portrait drawing 5 stroke 21 X table (first drawing that uses it)
+ov007	0x020cce34	data_ov007_020cce34	gYoshiDrawing3Stroke22X	portrait drawing 5 stroke 22 X table (first drawing that uses it)
+ov007	0x020cd05c	data_ov007_020cd05c	gYoshiDrawing3Stroke23X	portrait drawing 5 stroke 23 X table (first drawing that uses it)
+ov007	0x020cd07c	data_ov007_020cd07c	gYoshiDrawing3Stroke24X	portrait drawing 5 stroke 24 X table (first drawing that uses it)
+ov007	0x020ccf6c	data_ov007_020ccf6c	gYoshiDrawing3Stroke25X	portrait drawing 5 stroke 25 X table (first drawing that uses it)
+ov007	0x020ccdfc	data_ov007_020ccdfc	gYoshiDrawing3Stroke26X	portrait drawing 5 stroke 26 X table (first drawing that uses it)
+ov007	0x020cd190	data_ov007_020cd190	gYoshiDrawing3Stroke27X	portrait drawing 5 stroke 27 X table (first drawing that uses it)
+ov007	0x020cd024	data_ov007_020cd024	gYoshiDrawing3Stroke28X	portrait drawing 5 stroke 28 X table (first drawing that uses it)
+ov007	0x020ccf74	data_ov007_020ccf74	gYoshiDrawing3Stroke29X	portrait drawing 5 stroke 29 X table (first drawing that uses it)
+ov007	0x020ccdf4	data_ov007_020ccdf4	gYoshiDrawing3Stroke30X	portrait drawing 5 stroke 30 X table (first drawing that uses it)
+ov007	0x020ccf2c	data_ov007_020ccf2c	gYoshiDrawing3Stroke31X	portrait drawing 5 stroke 31 X table (first drawing that uses it)
+ov007	0x020ce204	data_ov007_020ce204	gYoshiDrawing3Stroke20Y	portrait drawing 5 stroke 20 Y table (first drawing that uses it)
+ov007	0x020cce44	data_ov007_020cce44	gYoshiDrawing3Stroke21Y	portrait drawing 5 stroke 21 Y table (first drawing that uses it)
+ov007	0x020cce8c	data_ov007_020cce8c	gYoshiDrawing3Stroke22Y	portrait drawing 5 stroke 22 Y table (first drawing that uses it)
+ov007	0x020cd02c	data_ov007_020cd02c	gYoshiDrawing3Stroke23Y	portrait drawing 5 stroke 23 Y table (first drawing that uses it)
+ov007	0x020cd094	data_ov007_020cd094	gYoshiDrawing3Stroke24Y	portrait drawing 5 stroke 24 Y table (first drawing that uses it)
+ov007	0x020ccfac	data_ov007_020ccfac	gYoshiDrawing3Stroke25Y	portrait drawing 5 stroke 25 Y table (first drawing that uses it)
+ov007	0x020cce54	data_ov007_020cce54	gYoshiDrawing3Stroke26Y	portrait drawing 5 stroke 26 Y table (first drawing that uses it)
+ov007	0x020cd16c	data_ov007_020cd16c	gYoshiDrawing3Stroke27Y	portrait drawing 5 stroke 27 Y table (first drawing that uses it)
+ov007	0x020ccfc4	data_ov007_020ccfc4	gYoshiDrawing3Stroke28Y	portrait drawing 5 stroke 28 Y table (first drawing that uses it)
+ov007	0x020ccf9c	data_ov007_020ccf9c	gYoshiDrawing3Stroke29Y	portrait drawing 5 stroke 29 Y table (first drawing that uses it)
+ov007	0x020ccdbc	data_ov007_020ccdbc	gYoshiDrawing3Stroke30Y	portrait drawing 5 stroke 30 Y table (first drawing that uses it)
+ov007	0x020ccf1c	data_ov007_020ccf1c	gYoshiDrawing3Stroke31Y	portrait drawing 5 stroke 31 Y table (first drawing that uses it)
+ov007	0x020cfc18	data_ov007_020cfc18	gYoshiDrawing3Stroke20Progress	portrait drawing 5 stroke 20 Progress table (first drawing that uses it)
+ov007	0x020cd808	data_ov007_020cd808	gYoshiDrawing3Stroke21Progress	portrait drawing 5 stroke 21 Progress table (first drawing that uses it)
+ov007	0x020cd81c	data_ov007_020cd81c	gYoshiDrawing3Stroke22Progress	portrait drawing 5 stroke 22 Progress table (first drawing that uses it)
+ov007	0x020ce054	data_ov007_020ce054	gYoshiDrawing3Stroke23Progress	portrait drawing 5 stroke 23 Progress table (first drawing that uses it)
+ov007	0x020ce194	data_ov007_020ce194	gYoshiDrawing3Stroke24Progress	portrait drawing 5 stroke 24 Progress table (first drawing that uses it)
+ov007	0x020cde38	data_ov007_020cde38	gYoshiDrawing3Stroke25Progress	portrait drawing 5 stroke 25 Progress table (first drawing that uses it)
+ov007	0x020cd844	data_ov007_020cd844	gYoshiDrawing3Stroke26Progress	portrait drawing 5 stroke 26 Progress table (first drawing that uses it)
+ov007	0x020ce344	data_ov007_020ce344	gYoshiDrawing3Stroke27Progress	portrait drawing 5 stroke 27 Progress table (first drawing that uses it)
+ov007	0x020cdf74	data_ov007_020cdf74	gYoshiDrawing3Stroke28Progress	portrait drawing 5 stroke 28 Progress table (first drawing that uses it)
+ov007	0x020cdd04	data_ov007_020cdd04	gYoshiDrawing3Stroke29Progress	portrait drawing 5 stroke 29 Progress table (first drawing that uses it)
+ov007	0x020cd6b4	data_ov007_020cd6b4	gYoshiDrawing3Stroke30Progress	portrait drawing 5 stroke 30 Progress table (first drawing that uses it)
+ov007	0x020cdd20	data_ov007_020cdd20	gYoshiDrawing3Stroke31Progress	portrait drawing 5 stroke 31 Progress table (first drawing that uses it)

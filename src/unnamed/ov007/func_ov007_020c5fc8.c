@@ -9,7 +9,7 @@
  * (weight t, Q12) and groupPointCopies: x and y blended, z from the copies.
  * Each link gets the offset between consecutive blended points as its dir,
  * and that offset's length. */
-void func_ov007_020c5fc8(Ov007Picker *self, int idx, int t) {
+void Picker_MeasureBlendedLinks(Ov007Picker *self, int idx, int t) {
     int i;
     int inv;
     VecFx32 cur;

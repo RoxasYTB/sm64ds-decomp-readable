@@ -2,7 +2,7 @@
 #include "Ov007Model.h"
 
 /* Resets the placement: pos and rotation 0, scale 1 (Q12). */
-void func_ov007_020bc434(Ov007Model *m) {
+void Model_ResetPlacement(Ov007Model *m) {
     m->pos.z = 0;
     m->pos.y = m->pos.z;
     m->pos.x = m->pos.y;

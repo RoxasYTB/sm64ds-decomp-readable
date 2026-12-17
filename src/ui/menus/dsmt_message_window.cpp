@@ -94,7 +94,7 @@ extern s32 gMenuTextColor;                /* text colour: gTextColorMasks index 
 extern Ov007MessageWindow gMessageWindow; /* the window */
 extern u8 gGlyphWidths[];               /* glyph widths in pixels */
 extern char gMessageBankName[];             /* the bank's name, passed to the binder */
-extern u16 data_ov007_02103458;          /* the glyph sheet's first tile; 2 bytes, next symbol +4 */
+extern u16 gGlyphSheetFirstTile;          /* the glyph sheet's first tile; 2 bytes, next symbol +4 */
 u32 *gGlyphSheet;                /* the glyph sheet, 4bpp tiles */
 Ov007Sprite *gMessageWindowFrame;        /* the window frame */
 s32 gMenuTextColumn;                 /* text cursor: column in pixels */
@@ -120,10 +120,10 @@ extern const u32 gTextColorMasks[];  /* colour masks per text colour */
 extern const u8 gMessageWindowFirstLines[80]; /* first text line per kind and language */
 
 extern "C" int MenuSound_Play(int sound);
-extern void func_ov007_020c0308(unsigned short *dst, int b, int c);
+extern void BgScreen_FillTileSequence(unsigned short *dst, int b, int c);
 extern "C" void InputLock_Clear(int i);
 extern "C" void InputLock_Set(int i);
-extern int func_ov007_020c3598(int value, int count, char *digits, int base);
+extern int Math_SplitDigits(int value, int count, char *digits, int base);
 extern int MessageBank_GetText(int unused, unsigned int messageIndex);
 extern void MessageBank_Unbind(void);
 /* local extern: the definition (dsmt_message_bank.cpp) takes two parameters;
@@ -198,7 +198,7 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     row = glyph >> 5;
     col = glyph - (row << 5);
     tile = (col + (row << 6));
-    t = (data_ov007_02103458 + tile);
+    t = (gGlyphSheetFirstTile + tile);
 
     q = pos >> 3;
     rem = pos - (q << 3);
@@ -315,7 +315,7 @@ void MenuText_DrawNumber(int plane, int value) {
     int count;
     char *p;
     saved = gMenuTextColumn;
-    count = func_ov007_020c3598(value, 3, buf, 10);
+    count = Math_SplitDigits(value, 3, buf, 10);
     p = buf + 2;
     for (i = 2; i >= 0; i--) {
         if (*p >= 0)
@@ -392,10 +392,10 @@ void MessageWindow_LayoutFrame(void) {
     gMessageWindowFill->width = (gMessageWindowFrame->width - 2);
     gMessageWindowFill->height = (gMessageWindowFrame->height - 2);
 
-    func_ov007_020c43bc(gMessageWindowFill, gMessageWindowCamera);
-    func_ov007_020c4388(gMessageWindowFill, gMessageWindowCamera);
-    func_ov007_020c43bc(gMessageWindowFrame, gMessageWindowCamera);
-    func_ov007_020c4388(gMessageWindowFrame, gMessageWindowCamera);
+    Sprite_SizeForCamera(gMessageWindowFill, gMessageWindowCamera);
+    Sprite_PlaceInWorld(gMessageWindowFill, gMessageWindowCamera);
+    Sprite_SizeForCamera(gMessageWindowFrame, gMessageWindowCamera);
+    Sprite_PlaceInWorld(gMessageWindowFrame, gMessageWindowCamera);
 }
 
 /* Starts the window for message kind `kind` in state `state` and clears
@@ -423,13 +423,13 @@ void MessageWindow_SetClosed(void) {
  * the window to closed. */
 void MessageWindow_Create(int camera, int texture, int language) {
     if (gMessageWindowFill == 0 && gMessageWindowFrame == 0) {
-        gMessageWindowFill = func_ov007_020c44e4(1);
+        gMessageWindowFill = Sprite_Create(1);
         gMessageWindowFill->depth = 0xffffec04;
         gMessageWindowFill->alpha = 0x18000;
         gMessageWindowFill->drawFlags |= 1;
         gMessageWindowFill->polygonId = 0x1d;
         gMessageWindowFill->polygonAttr = 0x800;
-        gMessageWindowFrame = func_ov007_020c44e4(1);
+        gMessageWindowFrame = Sprite_Create(1);
         gMessageWindowFrame->depth = 0xffffec04;
         gMessageWindowFrame->polygonId = 0x1e;
         gMessageWindowFrame->texColor0 = 1;
@@ -452,18 +452,18 @@ void MessageWindow_Destroy(void) {
     // propagation, so both addresses load before the zero (ROM: zero in r0,
     // baseTile in r1, sheet in r2). notes/mwccarm-codegen.md 6dh.
     u32 **sheet = &gGlyphSheet;
-    u16 *baseTile = &data_ov007_02103458;
+    u16 *baseTile = &gGlyphSheetFirstTile;
     if (sheet != 0 && baseTile != 0) {
         *sheet = 0;
         *baseTile = 0;
     }
     MessageBank_Unbind();
     if (gMessageWindowFill != 0) {
-        func_ov007_020c44c4(gMessageWindowFill);
+        Sprite_Destroy(gMessageWindowFill);
         gMessageWindowFill = 0;
     }
     if (gMessageWindowFrame != 0) {
-        func_ov007_020c44c4(gMessageWindowFrame);
+        Sprite_Destroy(gMessageWindowFrame);
         gMessageWindowFrame = 0;
     }
 }
@@ -477,7 +477,7 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
                    void *bank) {
     MessageBank_Bind(0, (struct MessageBank *)bank, gMessageBankName);
 
-    data_ov007_02103458 = baseTile;
+    gGlyphSheetFirstTile = baseTile;
     gGlyphSheet = (u32 *)sheet;
     gMenuTextColumn = 0;
     gMenuTextLine = 0;
@@ -502,7 +502,7 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
         MI_CpuFillFast(gMenuTextPlanes[2], v3, gMenuTextPlaneSizes[2]);
     }
 
-    func_ov007_020c0308(gMenuTextSourceScreen, 0x18, 0xf);
+    BgScreen_FillTileSequence(gMenuTextSourceScreen, 0x18, 0xf);
     MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextMainScreen, 0x600);
     MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextSubScreen, 0x600);
 
@@ -654,8 +654,8 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
  * and 0xc, swapped when backlightOn is clear. */
 void Ov007BootArgs::DrawSoundAndBacklightText() {
     int r;
-    func_ov007_020c0308(gMenuTextSourceScreen, 0x18, 0xf);
-    func_ov007_020c0308(gMenuTextMainScreen, 0x18, 0xf);
+    BgScreen_FillTileSequence(gMenuTextSourceScreen, 0x18, 0xf);
+    BgScreen_FillTileSequence(gMenuTextMainScreen, 0x18, 0xf);
     {
         volatile int z = 0;
         MI_CpuFillFast(gMenuTextPlanes[0], z, gMenuTextPlaneSizes[0]);
@@ -846,8 +846,8 @@ int MessageWindow_GetKind(void) {
 
 /* Draws the window: the fill, then the frame. */
 void MessageWindow_Draw(void) {
-    func_ov007_020c421c(gMessageWindowFill);
-    func_ov007_020c421c(gMessageWindowFrame);
+    Sprite_Draw(gMessageWindowFill);
+    Sprite_Draw(gMessageWindowFrame);
 }
 
 /* Nonzero unless the window is closed. */

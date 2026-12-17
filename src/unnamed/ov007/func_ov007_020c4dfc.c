@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 
-extern void func_ov007_020c4fcc(int color, int alpha);
-extern void func_ov007_020c19cc(int count, VecFx32 *pts, int half, int t);
+extern void Stroke_SetPolygonStyle(int color, int alpha);
+extern void Stroke_DrawRibbon(int count, VecFx32 *pts, int half, int t);
 
 /* The group the draw limit stops in. Read through this accessor, the
  * loop test loads limitGroup on every pass and the tail test loads it
@@ -14,18 +14,18 @@ static inline int GetLimitGroup(const Ov007Picker *picker) {
 }
 
 /* Draws the committed strokes up to the draw limit through
- * func_ov007_020c19cc, under the style func_ov007_020c4fcc(color, alpha)
+ * Stroke_DrawRibbon, under the style Stroke_SetPolygonStyle(color, alpha)
  * sets: each whole group before limitGroup at full progress, then
  * limitGroup itself cut at limitIndex points and limitFraction. */
-void func_ov007_020c4dfc(Ov007Picker *self, int half, int color, int alpha) {
+void Picker_DrawToLimit(Ov007Picker *self, int half, int color, int alpha) {
     int i;
 
-    func_ov007_020c4fcc(color, alpha);
+    Stroke_SetPolygonStyle(color, alpha);
     for (i = 0; i < GetLimitGroup(self); i++) {
-        func_ov007_020c19cc(self->groups[i]->pointCount, self->groupPoints[i], half, 0x1000);
+        Stroke_DrawRibbon(self->groups[i]->pointCount, self->groupPoints[i], half, 0x1000);
     }
     if (self->limitGroup < self->groupCount) {
-        func_ov007_020c19cc(self->limitIndex, self->groupPoints[self->limitGroup], half,
+        Stroke_DrawRibbon(self->limitIndex, self->groupPoints[self->limitGroup], half,
                             self->limitFraction);
     }
 }

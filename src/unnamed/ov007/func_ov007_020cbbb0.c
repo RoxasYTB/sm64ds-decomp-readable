@@ -4,11 +4,11 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-extern Ov007Grid *func_ov007_020c73f0(int springMode, int columns, int rows, int pointMass);
-extern Ov007Link *func_ov007_020c80a4(void);
-extern void func_ov007_020c72d0(Ov007Grid *grid);
-extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern void func_ov007_020cb3dc(Ov007Mesh *mesh);
+extern Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMass);
+extern Ov007Link *Link_Create(void);
+extern void Grid_BindLinks(Ov007Grid *grid);
+extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern void Mesh_UpdateNormals(Ov007Mesh *mesh);
 
 /* Builds a columns x rows mesh `width` wide, centred on the origin, every
  * point at the template's rest z. Rows are cellHeight apart (width *
@@ -19,7 +19,7 @@ extern void func_ov007_020cb3dc(Ov007Mesh *mesh);
  *
  * The link table holds one Ov007Link * per cell but is allocated
  * sizeof(Ov007Link) bytes per cell, six times what it uses. */
-Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, Ov007MeshParams *params) {
+Ov007Mesh *Mesh_Create(int columns, int rows, int width, Ov007MeshParams *params) {
     int cellWidth, cellHeight, t, halfWidth, halfHeight, cellRows, cellColumns, j, i;
     Ov007Mesh *mesh;
 
@@ -44,7 +44,7 @@ Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, Ov007MeshParams
     mesh->cellHeight = cellHeight;
     mesh->cellLinks =
         (Ov007Link **)MenuMem_Alloc(0, cellColumns * sizeof(Ov007Link) * cellRows);
-    mesh->grid = func_ov007_020c73f0(3, columns, rows, params->pointMass);
+    mesh->grid = Grid_Create(3, columns, rows, params->pointMass);
 
     for (i = 0; i < rows; i++) {
         for (j = 0; j < columns; j++) {
@@ -54,7 +54,7 @@ Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, Ov007MeshParams
             elem->z = params->restZ;
             mesh->grid->rowLists[i]->items[j]->target = elem;
             if (j < cellColumns && i < cellRows) {
-                mesh->cellLinks[i * cellColumns + j] = func_ov007_020c80a4();
+                mesh->cellLinks[i * cellColumns + j] = Link_Create();
             }
             if (j == 0 || j == columns - 1 || i == 0 || i == rows - 1) {
                 mesh->grid->rowLists[i]->items[j]->flags |= 1;
@@ -62,7 +62,7 @@ Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, Ov007MeshParams
         }
     }
 
-    func_ov007_020c72d0(mesh->grid);
+    Grid_BindLinks(mesh->grid);
 
     {
         i = 0;
@@ -82,14 +82,14 @@ Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, Ov007MeshParams
                             Ov007Link *link = links[sum];
                             Ov007Follower *ea = g->rowLists[i]->items[j + 1];
                             Ov007Follower *eb = g->rowLists[i2p1]->items[j];
-                            func_ov007_020c8010(link, ea, eb);
+                            Link_Connect(link, ea, eb);
                         } else {
                             Ov007Grid *g = mesh->grid;
                             Ov007Link **links = mesh->cellLinks;
                             Ov007Link *link = links[sum];
                             Ov007Follower *ea = g->rowLists[i]->items[j];
                             Ov007Follower *eb = g->rowLists[i2p1]->items[j + 1];
-                            func_ov007_020c8010(link, ea, eb);
+                            Link_Connect(link, ea, eb);
                         }
                         j++;
                     } while (j < cellColumns);
@@ -101,6 +101,6 @@ Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, Ov007MeshParams
     }
 
     mesh->params = *params;
-    func_ov007_020cb3dc(mesh);
+    Mesh_UpdateNormals(mesh);
     return mesh;
 }

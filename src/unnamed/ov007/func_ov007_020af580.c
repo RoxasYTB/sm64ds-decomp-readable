@@ -2,6 +2,6 @@
 #include "Ov007Work.h"
 
 /* Sends states[1] to state 0xc. */
-void func_ov007_020af580(void) {
+void FileSelect_OnLeaveFaded(void) {
     gMenuWork->states[1]->requestedState = 0xc;
 }

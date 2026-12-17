@@ -3,7 +3,7 @@
 #include "math/ProgressRatio.h"
 
 extern "C" {
-int func_ov007_020b1f2c(int x, int *out) {
+int Title_GetGrowthEase(int x, int *out) {
     if (x >= 0 && x <= 60) {
         int r;
         r = ProgressRatio(x, 60);

@@ -2,13 +2,13 @@
 #include "Ov007MenuState.h"
 #include "Ov007Item.h"
 /* Per-frame state step for a menu item. Before ticking the item's state
- * (func_ov007_020c92d0) it retires requests: request 3 while idle or request
+ * (MenuState_Update) it retires requests: request 3 while idle or request
  * 4 while in state 1 becomes -1, request 7 in state 1 becomes 3. On the frame
  * a state is entered (stateTicks == 0) the wiggle timer is cleared and the
  * state drives the item: 0 shows it; 1 hides it, resets fade to 0x1000 and
- * slideOut to 0 and re-seeds the position through func_ov007_020ae810; 3/4/7
+ * slideOut to 0 and re-seeds the position through Item_ResetPosition; 3/4/7
  * show it and ease slideOut toward the end chosen by the state (3 opens) over
- * 15 frames, feed its square to func_ov007_020aeb34, and request 0 when fully
+ * 15 frames, feed its square to Item_SetSlidePosition, and request 0 when fully
  * open (slideOut 0), or 1 (3 for state 7) when fully closed (slideOut
  * 0x1000); 5/6 show it and ease fade
  * over 20 frames the same way and request 0 at the far end. The wiggle timer
@@ -21,12 +21,12 @@
  * one OR so the request-0 store is emitted once; the function is void.
  */
 
-extern void func_ov007_020c92d0(Ov007MenuState *state);
-extern int func_ov007_020aeaec(Ov007Item *item, int flag, int lo, int hi);
-extern void func_ov007_020ae810(Ov007Item *item);
-extern void func_ov007_020aeb34(Ov007Item *item, int t);
+extern void MenuState_Update(Ov007MenuState *state);
+extern int Item_GetStateProgress(Ov007Item *item, int flag, int lo, int hi);
+extern void Item_ResetPosition(Ov007Item *item);
+extern void Item_SetSlidePosition(Ov007Item *item, int t);
 
-void func_ov007_020ae834(Ov007Item *item) {
+void Item_UpdateState(Ov007Item *item) {
     Ov007MenuState *s = item->state;
     int state;
     int ticks;
@@ -40,7 +40,7 @@ void func_ov007_020ae834(Ov007Item *item) {
         s->requestedState = 3;
     }
 
-    func_ov007_020c92d0(s);
+    MenuState_Update(s);
     ticks = s->stateTicks;
     st = s->currentState;
     if (ticks == 0)
@@ -56,7 +56,7 @@ void func_ov007_020ae834(Ov007Item *item) {
             item->fade = 0x1000;
             item->slideOut = 0;
             item->visible = 0;
-            func_ov007_020ae810(item);
+            Item_ResetPosition(item);
         }
         break;
     case 2:
@@ -67,10 +67,10 @@ void func_ov007_020ae834(Ov007Item *item) {
         flag = st == 3;
         if (ticks == 0)
             item->visible = 1;
-        item->slideOut = func_ov007_020aeaec(item, flag, 0, 15);
+        item->slideOut = Item_GetStateProgress(item, flag, 0, 15);
         {
             int t = item->slideOut;
-            func_ov007_020aeb34(item, (int)(((long long)t * t) >> 12));
+            Item_SetSlidePosition(item, (int)(((long long)t * t) >> 12));
         }
         if (flag && item->slideOut == 0) {
             item->state->requestedState = 0;
@@ -94,7 +94,7 @@ void func_ov007_020ae834(Ov007Item *item) {
             item->state->requestedState = 0;
             break;
         }
-        item->fade = func_ov007_020aeaec(item, flag == 0, 0, 20);
+        item->fade = Item_GetStateProgress(item, flag == 0, 0, 20);
         break;
     }
 

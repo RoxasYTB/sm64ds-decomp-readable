@@ -6,14 +6,14 @@
 
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x88-byte screen-space textured quad that
- * func_ov007_020c44e4 allocates and initialises and func_ov007_020c44c4 frees.
- * Field roles come from its readers: func_ov007_020c4388 (screen -> world),
- * func_ov007_020c43bc (world size), func_ov007_020c42f8 (transform),
- * func_ov007_020c421c (draw + drop shadow) and func_ov007_020c4684 (quad). */
+ * Sprite_Create allocates and initialises and Sprite_Destroy frees.
+ * Field roles come from its readers: Sprite_PlaceInWorld (screen -> world),
+ * Sprite_SizeForCamera (world size), Sprite_LoadTransform (transform),
+ * Sprite_Draw (draw + drop shadow) and Sprite_DrawQuad (quad). */
 typedef struct Ov007Sprite {
     s32 drawFlags;   /* 0x00: c4684: 1|2 plain quad, 2 corner colours; c421c: 4 shadow; 8 tilemap */
-    s32 screenX;     /* 0x04: c4388 -> func_ov007_020bfe4c centres it on 0x80000 (128 px) */
-    s32 screenY;     /* 0x08: c4388 -> func_ov007_020bfe4c centres it on 0x60000 (96 px) */
+    s32 screenX;     /* 0x04: c4388 -> Camera_Unproject centres it on 0x80000 (128 px) */
+    s32 screenY;     /* 0x08: c4388 -> Camera_Unproject centres it on 0x60000 (96 px) */
     u16 width;       /* 0x0c: pixels; c43bc scales it, c4684 uses it as the texel width */
     u16 height;      /* 0x0e */
     s32 depth;       /* 0x10: c4388 view z; c43bc scales width/height by |depth| */
@@ -59,19 +59,19 @@ extern "C" {
 
 struct Ov007Camera;
 
-Ov007Sprite *func_ov007_020c44e4(int frameCount);
-void func_ov007_020c4388(Ov007Sprite *sprite, struct Ov007Camera *camera);
-void func_ov007_020c43bc(Ov007Sprite *sprite, struct Ov007Camera *camera);
-void func_ov007_020c42f8(Ov007Sprite *sprite);
-void func_ov007_020c421c(Ov007Sprite *sprite);
-void func_ov007_020c41dc(Ov007Sprite *base, Ov007Sprite *sprite, struct Ov007Camera *camera);
-void func_ov007_020c4128(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera);
-void func_ov007_020c4684(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags,
+Ov007Sprite *Sprite_Create(int frameCount);
+void Sprite_PlaceInWorld(Ov007Sprite *sprite, struct Ov007Camera *camera);
+void Sprite_SizeForCamera(Ov007Sprite *sprite, struct Ov007Camera *camera);
+void Sprite_LoadTransform(Ov007Sprite *sprite);
+void Sprite_Draw(Ov007Sprite *sprite);
+void Sprite_SizeRelative(Ov007Sprite *base, Ov007Sprite *sprite, struct Ov007Camera *camera);
+void Sprite_DrawRelative(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera);
+void Sprite_DrawQuad(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags,
                          s16 *vec);
 
 #ifdef __cplusplus
 }
-void func_ov007_020c44c4(Ov007Sprite *sprite);
+void Sprite_Destroy(Ov007Sprite *sprite);
 #endif
 
 #endif

@@ -5,11 +5,11 @@
 #include "nitro/fx/fx.h"
 
 /* Reconstructed layout and name, not recovered class identity. A scalar tween
- * that drives one s32 through `out`: func_ov007_020c908c allocates the 0x1c
- * bytes and binds `out`, func_ov007_020c90f8 clears the first four fields, and
- * func_ov007_020c8f98 updates it once per frame. The 0x2c-byte vector tween
- * that func_ov007_020c8f64 allocates (updated by func_ov007_020c8de0) shares
- * this prefix through func_ov007_020c90f8 and func_ov007_020c90c0. */
+ * that drives one s32 through `out`: Tween_Create allocates the 0x1c
+ * bytes and binds `out`, Tween_Reset clears the first four fields, and
+ * Tween_Update updates it once per frame. The 0x2c-byte vector tween
+ * that VecTween_Create allocates (updated by VecTween_Update) shares
+ * this prefix through Tween_Reset and Tween_StepBlend. */
 typedef struct Ov007Tween {
     s32 state; /* 0x00 -- 0 idle (c90f8); callers set 1 to start; c90c0 and c8f98's
                 *         mode 1 set 2 on arrival; c8f98 turns 2 into 3 and returns 1 */
@@ -23,11 +23,11 @@ typedef struct Ov007Tween {
 
 typedef char Ov007Tween_size_must_be_0x1c[sizeof(Ov007Tween) == 0x1c ? 1 : -1];
 
-/* The 0x2c-byte vector tween func_ov007_020c8f64 allocates and
- * func_ov007_020c8de0 updates: Ov007Tween's first five fields, then the
+/* The 0x2c-byte vector tween VecTween_Create allocates and
+ * VecTween_Update updates: Ov007Tween's first five fields, then the
  * from/to vectors in place of the scalars. Mode 0 blends each component from
  * `from` to `to` by t; mode 1 moves *out toward `to` by at most `step`.
- * The vectors are the SDK's VecFx32: on arrival func_ov007_020c8de0 copies
+ * The vectors are the SDK's VecFx32: on arrival VecTween_Update copies
  * `to` into *out as one ldm/stm block, a C struct copy, where the game's
  * Vector3 always copies word by word. */
 typedef struct Ov007VecTween {

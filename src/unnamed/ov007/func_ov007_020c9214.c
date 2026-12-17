@@ -2,8 +2,8 @@
 
 /* Starts animation `anim` (frameCount frames long) at startFrame: playing,
  * with the old animation kept in prevAnim and the start frame held for one
- * func_ov007_020c9110 tick. */
-void func_ov007_020c9214(Ov007AnimPlayer *p, short anim, int loopMode, short frameCount,
+ * AnimPlayer_Update tick. */
+void AnimPlayer_Start(Ov007AnimPlayer *p, short anim, int loopMode, short frameCount,
                          int startFrame, int speed) {
     p->state = 0;
     p->loopMode = loopMode;

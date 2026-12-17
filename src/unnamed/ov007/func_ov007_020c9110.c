@@ -3,7 +3,7 @@
 /* Advances a player one tick. While playing, speed moves framePos; past
  * either end loopMode decides: one-shot stops, wrap jumps to the other end,
  * ping-pong negates speed and clamps. frame always follows framePos. */
-void func_ov007_020c9110(Ov007AnimPlayer *p) {
+void AnimPlayer_Update(Ov007AnimPlayer *p) {
     if (p->anim == -1)
         return;
     {

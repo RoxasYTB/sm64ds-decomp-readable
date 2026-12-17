@@ -4,6 +4,6 @@
  * Keep the long-call veneer: retail uses an absolute pooled tail branch. */
 #pragma long_calls on
 
-void func_ov007_020c937c(void *state) {
+void MenuState_Free(void *state) {
     MenuMem_Free(state);
 }

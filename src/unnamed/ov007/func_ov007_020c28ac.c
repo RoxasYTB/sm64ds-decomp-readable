@@ -6,7 +6,7 @@
  * for its capacity -- the planar coordinates or the 12-byte point storage,
  * the segment angles (planar only) and lengths, and the progress thresholds
  * when the path has them. */
-void func_ov007_020c28ac(Ov007StrokePath *c) {
+void StrokePath_Clear(Ov007StrokePath *c) {
     c->pointCount = 0;
     switch (c->representation) {
     case OV007_PATH_PLANAR: {

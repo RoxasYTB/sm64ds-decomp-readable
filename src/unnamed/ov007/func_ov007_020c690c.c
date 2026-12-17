@@ -1,17 +1,17 @@
 #include "Ov007Picker.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c684c(void *self);
-extern Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q);
-extern Ov007Link *func_ov007_020c80a4(void);
-extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern Ov007StrokePath *func_ov007_020c2c68(int a, int b, int c);
+extern void Picker_Reset(void *self);
+extern Ov007Follower *Follower_Create(VecFx32 *p, int q);
+extern Ov007Link *Link_Create(void);
+extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern Ov007StrokePath *StrokePath_Create(int a, int b, int c);
 
 /* Allocates the 0xd0-byte picker and its per-group tables for maxGroups
- * strokes, resets it (func_ov007_020c684c), builds the pos and anchor
+ * strokes, resets it (Picker_Reset), builds the pos and anchor
  * followers joined by `link`, and a stroke path of pathCapacity points;
- * func_ov007_020c6724 then clears the groups. */
-Ov007Picker *func_ov007_020c690c(int maxGroups, int maxPoints, int pathCapacity,
+ * Picker_Clear then clears the groups. */
+Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
                                  struct Ov007Camera *camera, void *params, void *springConstants) {
     Ov007Picker *p = MenuMem_Alloc(0, 0xd0);
     int n4 = maxGroups << 2;
@@ -40,7 +40,7 @@ Ov007Picker *func_ov007_020c690c(int maxGroups, int maxPoints, int pathCapacity,
     p->headLinks = MenuMem_Alloc(0, n4);
     p->tailLinks = MenuMem_Alloc(0, n4);
 
-    func_ov007_020c684c(p);
+    Picker_Reset(p);
 
     for (i = 0; i < maxGroups; i++) {
         p->groups[i] = 0;
@@ -50,14 +50,14 @@ Ov007Picker *func_ov007_020c690c(int maxGroups, int maxPoints, int pathCapacity,
         p->headLinkPoints[i] = p->tailLinkPoints[i];
     }
 
-    p->posPoint = func_ov007_020c844c(&p->pos, 0xa000);
-    p->anchorPoint = func_ov007_020c844c(&p->anchorPos, 0x1000);
-    p->link = func_ov007_020c80a4();
-    func_ov007_020c8010(p->link, p->anchorPoint, p->posPoint);
+    p->posPoint = Follower_Create(&p->pos, 0xa000);
+    p->anchorPoint = Follower_Create(&p->anchorPos, 0x1000);
+    p->link = Link_Create();
+    Link_Connect(p->link, p->anchorPoint, p->posPoint);
 
-    p->path = func_ov007_020c2c68(0, pathCapacity, 1);
+    p->path = StrokePath_Create(0, pathCapacity, 1);
     p->pathPoints = MenuMem_Alloc(0, pathCapacity * 0xc);
 
-    func_ov007_020c6724(p, 1);
+    Picker_Clear(p, 1);
     return p;
 }

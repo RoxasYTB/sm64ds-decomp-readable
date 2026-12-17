@@ -4,22 +4,22 @@
 
 /* "global data": the heap name MenuMem_Alloc is handed (and does not
  * forward) */
-extern char data_ov007_02102dc4[];
+extern char gWorkHeapName[];
 
-extern void func_ov007_020b6a84(void);
-extern void func_ov007_020b697c(void);
-extern void func_ov007_020b69c4(void);
-extern void func_ov007_020b693c(void);
-extern void func_ov007_020b6d40(void);
+extern void Work_CreateSystems(void);
+extern void Work_CreateTextures(void);
+extern void Work_CreatePalettes(void);
+extern void Work_CreateItemViews(void);
+extern void Work_CreateDisplay(void);
 
 /* Allocates the work block and builds its parts: the settings, textures,
  * palettes, item views and item nodes. */
 void Work_Create(void) {
-    gMenuWork = MenuMem_Alloc(data_ov007_02102dc4, sizeof(Ov007Work));
-    func_ov007_020b6a84();
-    func_ov007_020b697c();
-    func_ov007_020b69c4();
-    func_ov007_020b693c();
-    func_ov007_020b6d40();
+    gMenuWork = MenuMem_Alloc(gWorkHeapName, sizeof(Ov007Work));
+    Work_CreateSystems();
+    Work_CreateTextures();
+    Work_CreatePalettes();
+    Work_CreateItemViews();
+    Work_CreateDisplay();
     gMenuWork->pad_184 = 0;
 }

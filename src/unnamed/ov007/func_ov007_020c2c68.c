@@ -1,16 +1,16 @@
 #include "Ov007StrokePath.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c29b4(Ov007StrokePath *path);
-extern void func_ov007_020c28ac(void* c);
+extern void StrokePath_Init(Ov007StrokePath *path);
+extern void StrokePath_Clear(void* c);
 
 /* Allocates a stroke path of representation a with room for b points:
  * planar paths get their X/Y coordinate and segment-angle arrays, the
  * alternate one its 12-byte point storage; every path gets segment lengths,
  * and progress thresholds when flags has OV007_PATH_HAS_PROGRESS. */
-Ov007StrokePath *func_ov007_020c2c68(int a, int b, int cc) {
+Ov007StrokePath *StrokePath_Create(int a, int b, int cc) {
     Ov007StrokePath *path = MenuMem_Alloc(0, 0x30);
-    func_ov007_020c29b4(path);
+    StrokePath_Init(path);
     path->representation = a;
     path->flags = cc;
     path->capacity = b;
@@ -28,6 +28,6 @@ Ov007StrokePath *func_ov007_020c2c68(int a, int b, int cc) {
     if (path->flags & OV007_PATH_HAS_PROGRESS) {
         path->progressThresholds = MenuMem_Alloc(0, b << 2);
     }
-    func_ov007_020c28ac(path);
+    StrokePath_Clear(path);
     return path;
 }

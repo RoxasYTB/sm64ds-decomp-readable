@@ -29,7 +29,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 
-void func_ov007_020bfd70(Ov007Camera *cam, void *pos, int *outX, int *outY) {
+void Camera_Project(Ov007Camera *cam, void *pos, int *outX, int *outY) {
     Vector3 out;
     MTX_MultVec43((Vector3 *)pos, &cam->viewMatrix, &out);
     int z = out.z;

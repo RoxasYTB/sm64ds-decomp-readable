@@ -3,14 +3,14 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-extern void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping);
-extern void func_ov007_020c7b2c(struct Ov007Link *link, int stiffness, int damping);
-extern void func_ov007_020c81a0(Ov007Follower *f, int damping, int shift);
-extern void func_ov007_020c831c(Ov007Follower *f, int damping, int shift);
+extern void PointList_StepSprings(Ov007PointList *list, int stiffness, int damping);
+extern void Link_SpringXY(struct Ov007Link *link, int stiffness, int damping);
+extern void Follower_IntegrateXY(Ov007Follower *f, int damping, int shift);
+extern void Follower_IntegrateXYZ(Ov007Follower *f, int damping, int shift);
 
 #define DIVR(x) FX_MUL(x, -1000)
 
-void func_ov007_020c5188(char *sb, int shift) {
+void Picker_Simulate(char *sb, int shift) {
     Ov007Picker *self = (Ov007Picker *)sb;
     int p;
     int oc;
@@ -47,20 +47,20 @@ void func_ov007_020c5188(char *sb, int shift) {
             if (self->groupCount > 0) {
                 do {
                     Ov007PointList *r5 = self->pointLists[fp];
-                    func_ov007_020c7560(r5, self->springConstants[0], self->springConstants[1]);
+                    PointList_StepSprings(r5, self->springConstants[0], self->springConstants[1]);
                     if (fp >= 1) {
-                        func_ov007_020c7b2c(self->headLinks[fp], self->springConstants[4],
+                        Link_SpringXY(self->headLinks[fp], self->springConstants[4],
                                             self->springConstants[5]);
-                        func_ov007_020c7b2c(self->tailLinks[fp], self->springConstants[4],
+                        Link_SpringXY(self->tailLinks[fp], self->springConstants[4],
                                             self->springConstants[5]);
                     }
                     r8 = start_r8;
                     if (r5->count > 0) {
                         do {
                             Ov007Follower *node = r5->items[r8];
-                            func_ov007_020c7b2c(self->groupLinks[fp][r8], self->springConstants[2],
+                            Link_SpringXY(self->groupLinks[fp][r8], self->springConstants[2],
                                                 self->springConstants[3]);
-                            func_ov007_020c81a0(node, damping, p);
+                            Follower_IntegrateXY(node, damping, p);
                             {
                                 VecFx32 *pt = node->target;
                                 if (min->x > pt->x) {
@@ -91,8 +91,8 @@ void func_ov007_020c5188(char *sb, int shift) {
                 self->posPoint->force.z = v18;
                 self->posPoint->force.y = self->posPoint->force.z;
                 self->posPoint->force.x = self->posPoint->force.y;
-                func_ov007_020c7b2c(self->link, 0xbb8, v1c);
-                func_ov007_020c831c(self->posPoint, v20, p);
+                Link_SpringXY(self->link, 0xbb8, v1c);
+                Follower_IntegrateXYZ(self->posPoint, v20, p);
             }
             oc++;
         } while (oc < count);

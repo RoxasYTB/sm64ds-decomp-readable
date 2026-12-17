@@ -1,7 +1,7 @@
 #include "Ov007BgLayer.h"
 
 /* Appends layer to the list. */
-void func_ov007_020c0384(Ov007BgList *list, Ov007BgLayer *layer) {
+void BgList_Append(Ov007BgList *list, Ov007BgLayer *layer) {
     if (list->head == 0) {
         list->tail = layer;
         list->head = list->tail;

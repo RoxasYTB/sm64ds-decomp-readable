@@ -18,7 +18,7 @@
  * advances the counter and fades the target through FigureScene_SetScreenBlend.
  *
  * Left raw: the manager's +0xec (0 or 1; picks the sound and, in
- * func_ov007_020b1fa4, the camera preset), with no role to name.
+ * Camera_ApplyPreset, the camera preset), with no role to name.
  *
  * Codegen note: `r7val = v - 2; divisor = 0x28;` must be assigned BEFORE the
  * fx32 store block (the compiler sinks both defs to the block exit, ahead of
@@ -27,13 +27,13 @@
  */
 
 extern int MenuSound_Play(int a);
-extern void func_ov007_020b257c(void);
-extern void func_ov007_020b2454(void *a, void *b);
-extern void func_ov007_020bce70(short n, int frames);
-extern unsigned short func_ov007_020c3be0(int t, int a, int b);
+extern void Title_HoldAnims(void);
+extern void Title_GetZoomTarget(void *a, void *b);
+extern void Menu_FadeToonPalette(short n, int frames);
+extern unsigned short Color_Blend(int t, int a, int b);
 extern void FigureScene_SetScreenBlend(int a);
 
-void func_ov007_020b1718(void) {
+void Title_UpdateZoom(void) {
     Ov007Model *F = gMenuWork->model;
     int r7val;
     int v;
@@ -94,7 +94,7 @@ void func_ov007_020b1718(void) {
         if (v == 0) {
             Ov007VecTween *d;
             Ov007Tween *dd;
-            func_ov007_020b257c();
+            Title_HoldAnims();
             d = m->targetTween;
             d->to = m->target;
             d = m->targetTween;
@@ -102,7 +102,7 @@ void func_ov007_020b1718(void) {
             m->distanceTween->to = m->distance;
             dd = m->distanceTween;
             dd->from = dd->to;
-            func_ov007_020b2454(&m->targetTween->to, &m->distanceTween->to);
+            Title_GetZoomTarget(&m->targetTween->to, &m->distanceTween->to);
         }
 
         q = ProgressRatio(v, 30);
@@ -145,10 +145,10 @@ void func_ov007_020b1718(void) {
     if (v >= 2 && r7val >= 0) {
         int w;
         int qq;
-        func_ov007_020bce70(2, 15);
+        Menu_FadeToonPalette(2, 15);
         w = gMenuWork->paletteState->stateTicks;
         qq = ProgressRatio(w, 15);
-        gMenuWork->lights[1]->color = func_ov007_020c3be0(qq, gMenuWork->lights[1]->color, 0);
+        gMenuWork->lights[1]->color = Color_Blend(qq, gMenuWork->lights[1]->color, 0);
     }
 
     {

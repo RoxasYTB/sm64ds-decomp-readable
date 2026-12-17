@@ -5,7 +5,7 @@
 #include "Ov007Model.h"
 #include "nitro/fx/fx_vec.h"
 
-void func_ov007_020b2454(Vector3 *out, Vector3 *r1) {
+void Title_GetZoomTarget(Vector3 *out, Vector3 *r1) {
     int w;
     struct Ov007Work *m;
     Matrix4x3 *in;

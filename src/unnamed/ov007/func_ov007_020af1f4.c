@@ -6,7 +6,7 @@ extern void InputLock_Set(int i);
 /* Sends states[2] to state 4 unless it is in state 7 with no transition
  * mode, then sets states[1]'s current state to 1 when states[0] came from
  * state 1, to 0 otherwise. */
-void func_ov007_020af1f4(void) {
+void PickerDraw_Enter(void) {
     Ov007Work *w = gMenuWork;
     Ov007MenuState *s2 = w->states[2];
 

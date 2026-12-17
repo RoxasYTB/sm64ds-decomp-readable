@@ -11,7 +11,7 @@ extern void PickerScene_Update(void);
  * (state 1) and leaves once the picker reaches state 2; in state 1 it moves
  * the picker to state 2 and, once the picker reaches state 3, sends item view
  * 3's item to state 2. Then PickerScene_Update. */
-void func_ov007_020af12c(void) {
+void PickerDraw_Update(void) {
     Ov007MenuState *s1 = gMenuWork->states[1];
     int state = s1->currentState;
     int ticks = s1->stateTicks;

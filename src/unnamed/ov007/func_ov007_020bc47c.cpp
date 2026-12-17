@@ -4,13 +4,13 @@
 
 #include "Dst.h"
 void func_020462b4(int *p, int v);
-extern "C" void func_ov007_020bc434(Ov007Model *m);
+extern "C" void Model_ResetPlacement(Ov007Model *m);
 
 /* Binds the model's file, loads its textures and palettes unless flags & 8,
    resets the placement, snapshots each BMD material's +0x1c word (no name in
    BMD_File.h's pad) into materialTexParams, and shows the model with no
    cross-fade running. */
-extern "C" void func_ov007_020bc47c(Ov007Model *self) {
+extern "C" void Model_Init(Ov007Model *self) {
     ModelComponents *m = self->model;
 
     if ((self->flags & 8) == 0) {
@@ -20,7 +20,7 @@ extern "C" void func_ov007_020bc47c(Ov007Model *self) {
     if ((self->flags & 4) != 0) {
         func_020462b4((int *)m, (int)self->blendBuffer);
     }
-    func_ov007_020bc434(self);
+    Model_ResetPlacement(self);
 
     {
         int cnt = self->model->modelFile->numMaterials;

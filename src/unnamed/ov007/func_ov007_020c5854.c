@@ -1,6 +1,6 @@
 #include "Ov007Picker.h"
 
-extern int func_ov007_020c704c(Ov007Follower *f, VecFx32 *target, int pull, int reach,
+extern int Follower_PullToward(Ov007Follower *f, VecFx32 *target, int pull, int reach,
                                int snapRadius);
 
 inline long long mul_add(long long a, int b, long long c) {
@@ -9,9 +9,9 @@ inline long long mul_add(long long a, int b, long long c) {
 
 /* Eases the picker's pos x/y toward target by scale (Q12) and sets its z,
  * then pulls every point of every group toward target with
- * func_ov007_020c704c: a point within snapRadius snaps onto it, one within
+ * Follower_PullToward: a point within snapRadius snaps onto it, one within
  * reach is pulled with strength pull. Returns how many points snapped. */
-int func_ov007_020c5854(Ov007Picker *self, VecFx32 *target, int pull, int snapRadius, int reach,
+int Picker_PullToward(Ov007Picker *self, VecFx32 *target, int pull, int snapRadius, int reach,
                         int scale) {
     long long v;
     int i, j, cnt = 0;
@@ -25,7 +25,7 @@ int func_ov007_020c5854(Ov007Picker *self, VecFx32 *target, int pull, int snapRa
         j = 0;
         if (self->pointLists[i]->count > 0) {
             do {
-                if (func_ov007_020c704c(self->pointLists[i]->items[j], target, pull, reach,
+                if (Follower_PullToward(self->pointLists[i]->items[j], target, pull, reach,
                                         snapRadius) == 2)
                     cnt++;
                 j++;

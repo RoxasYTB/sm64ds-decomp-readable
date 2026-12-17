@@ -1,10 +1,10 @@
 #include "Ov007StrokePath.h"
 
-extern void func_ov007_020c3054(int *arr, int n, int *pmin, int *pmax);
+extern void Math_FindMinMaxIndices(int *arr, int n, int *pmin, int *pmax);
 
 /* Recomputes the stroke path's extrema: clears both index triples, then for a
  * planar path stores the indices of its smallest and largest X and Y. */
-void func_ov007_020c26fc(Ov007StrokePath *path) {
+void StrokePath_UpdateExtrema(Ov007StrokePath *path) {
     int mn0 = 0, mn1 = 0, mx0 = 0, mx1 = 0;
     path->minPointIndices[0] = path->minPointIndices[1] = path->minPointIndices[2] = 0;
     path->maxPointIndices[0] = path->maxPointIndices[1] = path->maxPointIndices[2] = 0;
@@ -14,8 +14,8 @@ void func_ov007_020c26fc(Ov007StrokePath *path) {
             return;
         return;
     }
-    func_ov007_020c3054(path->xCoords, path->pointCount, &mn0, &mx0);
-    func_ov007_020c3054(path->yCoords, path->pointCount, &mn1, &mx1);
+    Math_FindMinMaxIndices(path->xCoords, path->pointCount, &mn0, &mx0);
+    Math_FindMinMaxIndices(path->yCoords, path->pointCount, &mn1, &mx1);
     path->minPointIndices[0] = mn0;
     path->minPointIndices[1] = mn1;
     path->maxPointIndices[0] = mx0;

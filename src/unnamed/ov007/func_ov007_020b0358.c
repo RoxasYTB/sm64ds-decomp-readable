@@ -2,18 +2,18 @@
 #include "Ov007Work.h"
 
 extern void InputLock_Set(int i);
-extern void func_ov007_020bca40(int i);
-extern void func_ov007_020bcba8(int i);
+extern void Menu_ShowBgLayerSet(int i);
+extern void Menu_LoadScreenSet(int i);
 extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAll(void);
-extern void func_ov007_020bd1c0(int i);
+extern void Menu_SetupScene3D(int i);
 extern Ov007MenuState *PickerScene_GetDisplayState(void);
 
 typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->transitionMode == 0x20
                                                           ? 1
                                                           : -1];
 
-void func_ov007_020b0358(void)
+void PickerEntry_Update(void)
 {
     Ov007Work *b = gMenuWork;
     Ov007MenuState *s2 = b->states[1];
@@ -30,18 +30,18 @@ void func_ov007_020b0358(void)
         if (r5 != 1)
             return;
         b->pendingBgMode = 3;
-        func_ov007_020bca40(1);
+        Menu_ShowBgLayerSet(1);
         gMenuWork->states[1]->requestedState = 1;
         return;
     case 1:
         if (r5 == 0) {
-            func_ov007_020bcba8(2);
+            Menu_LoadScreenSet(2);
             return;
         }
         if (r5 != 1)
             return;
         b->pendingBgMode = 4;
-        func_ov007_020bca40(2);
+        Menu_ShowBgLayerSet(2);
         gMenuWork->states[1]->requestedState = 2;
         return;
     case 2: {
@@ -50,7 +50,7 @@ void func_ov007_020b0358(void)
         if (r5 == 0) {
             FigureScene_Destroy();
             MenuEffect_RemoveAll();
-            func_ov007_020bd1c0(1);
+            Menu_SetupScene3D(1);
         }
         if (r5 == 40) {
             gMenuWork->states[2]->requestedState = 7;

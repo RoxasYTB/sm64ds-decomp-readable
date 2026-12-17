@@ -7,7 +7,7 @@
  * after its module.
  *
  * What the code does. The module owns one 0x30-byte record,
- * sMeshScene (Ov007MeshScene): a grid mesh (func_ov007_020cbbb0),
+ * sMeshScene (Ov007MeshScene): a grid mesh (Mesh_Create),
  * two materials it is drawn with, a wave that ripples it, and eight swings,
  * one per menu item, that tie item sprites to the mesh.
  * MeshScene_Create builds it and MeshScene_Destroy tears it down;
@@ -48,41 +48,41 @@
 /* sMeshScene: the 0x30-byte record MeshScene_Create allocates
  * and fills; medium-confidence name. The slot names follow their builders. */
 typedef struct Ov007MeshScene {
-    Ov007Mesh *mesh;                 /* 0x00: func_ov007_020cbbb0 */
+    Ov007Mesh *mesh;                 /* 0x00: Mesh_Create */
     Ov007MeshMaterial *materials[2]; /* 0x04: MeshScene_Draw draws the mesh with each */
-    Ov007MeshWave *wave;             /* 0x0c: func_ov007_020ca2a8 */
+    Ov007MeshWave *wave;             /* 0x0c: MeshWave_Create */
     Ov007Swing *swings[8];           /* 0x10: CreateSwing, one per item */
 } Ov007MeshScene;
 
 typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
 Ov007MeshScene *sMeshScene;
-extern VecFx32 data_ov007_020d7d60;
-extern Ov007MeshParams data_ov007_020d7cb0;
+extern VecFx32 gMeshDrawOrigin;
+extern Ov007MeshParams gMeshTemplate;
 extern u8 data_ov007_020d7c98[];
-extern Ov007MeshWaveParams data_ov007_020d7c9c;
-extern Ov007SwingParams data_ov007_020d7cc8;
-extern Ov007MeshMaterial data_ov007_020d7cf8[2];
+extern Ov007MeshWaveParams gMeshWaveTemplate;
+extern Ov007SwingParams gMeshSwingTemplate;
+extern Ov007MeshMaterial gMeshMaterialTemplates[2];
 
 extern "C" Ov007MenuState *Cursor_GetState(void);
 extern Ov007Sprite *NumberSprite_Create(int index);
-extern "C" void func_ov007_020bce70(short n, int frames);
-extern "C" void func_ov007_020bfe4c(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+extern "C" void Menu_FadeToonPalette(short n, int frames);
+extern "C" void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
 extern int InputLock_IsSet(int i);
-extern "C" int func_ov007_020c30ac(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
-extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
-extern void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh);
-extern void func_ov007_020ca26c(Ov007MeshWave *wave);
-extern Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params);
-extern "C" void func_ov007_020ca578(Ov007Mesh *mesh, int i, int j, int t);
-extern "C" void func_ov007_020ca5f0(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
+extern "C" int Math_FindNearestPoint(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
+extern "C" unsigned short Color_Blend(int t, int a, int b);
+extern void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh);
+extern void MeshWave_Destroy(Ov007MeshWave *wave);
+extern Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params);
+extern "C" void Mesh_Push(Ov007Mesh *mesh, int i, int j, int t);
+extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
                                     int scaleZ, int smooth);
-extern "C" void func_ov007_020cb3dc(Ov007Mesh *mesh);
-extern "C" void func_ov007_020cba78(Ov007Mesh *mesh, int shift);
-extern void func_ov007_020cbb04(Ov007Mesh *mesh);
-extern "C" Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width,
+extern "C" void Mesh_UpdateNormals(Ov007Mesh *mesh);
+extern "C" void Mesh_StepSprings(Ov007Mesh *mesh, int shift);
+extern void Mesh_Destroy(Ov007Mesh *mesh);
+extern "C" Ov007Mesh *Mesh_Create(int columns, int rows, int width,
                                           Ov007MeshParams *params);
-extern "C" Ov007MeshMaterial *func_ov007_020cbf8c(Ov007MeshMaterial *src);
+extern "C" Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src);
 
 /* Defined below, after their callers (ROM order). */
 void MeshScene_Poke(int x, int y, int strength);
@@ -90,14 +90,14 @@ extern "C" void MeshScene_Update(void);
 
 /* Picks the grid point of the mesh under screen point (x, y): the point is
  * unprojected through the camera at the camera's depth, then
- * func_ov007_020c30ac finds the mesh vertex nearest it. Returns its index,
+ * Math_FindNearestPoint finds the mesh vertex nearest it. Returns its index,
  * or -1. */
 int Ov007Mesh::PickVertex(Ov007Camera *camera, int x, int y, int maxDist) {
     VecFx32 local;
-    func_ov007_020bfe4c(camera, x << 0xc, y << 0xc, -camera->distance, &local);
+    Camera_Unproject(camera, x << 0xc, y << 0xc, -camera->distance, &local);
     {
         Ov007Grid *grid = this->grid;
-        return func_ov007_020c30ac(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
+        return Math_FindNearestPoint(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
     }
 }
 
@@ -111,8 +111,8 @@ void MeshScene_BindSwing(Ov007Camera *camera, int idx) {
 
     Ov007Sprite buf = *e;
     buf.depth = -camera->distance;
-    func_ov007_020c43bc(&buf, camera);
-    func_ov007_020c4388(&buf, camera);
+    Sprite_SizeForCamera(&buf, camera);
+    Sprite_PlaceInWorld(&buf, camera);
     swing->PlaceSwing(&buf.pos, buf.worldWidth, buf.worldHeight);
     swing->BindToMesh(sMeshScene->mesh);
 }
@@ -131,22 +131,22 @@ extern "C" void MeshScene_Create(void) {
         return;
 
     sMeshScene = (Ov007MeshScene *)MenuMem_Alloc(0, sizeof(Ov007MeshScene));
-    sMeshScene->mesh = func_ov007_020cbbb0(15, 14, 0x6000, &data_ov007_020d7cb0);
+    sMeshScene->mesh = Mesh_Create(15, 14, 0x6000, &gMeshTemplate);
 
-    w = data_ov007_020d7cf8;
+    w = gMeshMaterialTemplates;
     bp = data_ov007_020d7c98;
     for (i = 0; i < 2; i++) {
-        ret = func_ov007_020cbf8c(w);
+        ret = MeshMaterial_Create(w);
         w++;
         sMeshScene->materials[i] = ret;
         sMeshScene->materials[i]->texture = (struct Ov007Texture *)gMenuWork->textures[*bp];
         bp++;
     }
 
-    sMeshScene->wave = func_ov007_020ca2a8(&data_ov007_020d7c9c);
+    sMeshScene->wave = MeshWave_Create(&gMeshWaveTemplate);
 
     for (i = 0; i < 8; i++) {
-        sMeshScene->swings[i] = data_ov007_020d7cc8.CreateSwing();
+        sMeshScene->swings[i] = gMeshSwingTemplate.CreateSwing();
         MeshScene_BindSwing(gMenuWork->cameras[0], i);
     }
 
@@ -173,7 +173,7 @@ extern "C" void MeshScene_Destroy(void) {
     {
         Ov007Mesh *mesh = g->mesh;
         if (mesh != 0) {
-            func_ov007_020cbb04(mesh);
+            Mesh_Destroy(mesh);
             sMeshScene->mesh = 0;
         }
     }
@@ -181,7 +181,7 @@ extern "C" void MeshScene_Destroy(void) {
     {
         Ov007MeshWave *wave = sMeshScene->wave;
         if (wave != 0) {
-            func_ov007_020ca26c(wave);
+            MeshWave_Destroy(wave);
             sMeshScene->wave = 0;
         }
     }
@@ -199,7 +199,7 @@ extern "C" void MeshScene_Destroy(void) {
 
     for (i = 0; i <= 2; i++) {
         if (gMenuWork->numberSprites[i] != 0) {
-            func_ov007_020c44c4(gMenuWork->numberSprites[i]);
+            Sprite_Destroy(gMenuWork->numberSprites[i]);
             gMenuWork->numberSprites[i] = 0;
         }
     }
@@ -255,8 +255,8 @@ void MeshScene_Update(void) {
         }
     }
 
-    func_ov007_020ca1d4(sMeshScene->wave, mesh);
-    func_ov007_020cba78(mesh, 2);
+    MeshWave_Update(sMeshScene->wave, mesh);
+    Mesh_StepSprings(mesh, 2);
 
     for (int i = 0; i < 8; i++) {
         Ov007Swing *swing = sMeshScene->swings[i];
@@ -311,7 +311,7 @@ void MeshScene_Update(void) {
         break;
     }
 
-    func_ov007_020bce70(palette, fadeFrames);
+    Menu_FadeToonPalette(palette, fadeFrames);
 
     {
         Ov007MeshMaterial *mat = sMeshScene->materials[1];
@@ -319,8 +319,8 @@ void MeshScene_Update(void) {
         u16 *diffuse = &mat->diffuse;
         u16 *ambient = &mat->ambient;
         int ratio = ProgressRatio(ticks, fadeFrames);
-        *diffuse = func_ov007_020c3be0(ratio, *diffuse, diffuseTarget);
-        *ambient = func_ov007_020c3be0(ratio, *ambient, ambientTarget);
+        *diffuse = Color_Blend(ratio, *diffuse, diffuseTarget);
+        *ambient = Color_Blend(ratio, *ambient, ambientTarget);
     }
 
     {
@@ -336,23 +336,23 @@ void MeshScene_Update(void) {
             ratio = ProgressRatio(fileState->stateTicks, 30);
         }
         gMenuWork->lights[0]->color =
-            func_ov007_020c3be0(ratio, gMenuWork->lights[0]->color, color);
+            Color_Blend(ratio, gMenuWork->lights[0]->color, color);
     }
 }
 
 /* Draws the mesh twice, once with each material, 0x200 and 0x400 in front
- * of the template point data_ov007_020d7d60. */
+ * of the template point gMeshDrawOrigin. */
 void MeshScene_Draw(void) {
-    VecFx32 v = data_ov007_020d7d60;
+    VecFx32 v = gMeshDrawOrigin;
     v.z += 0x200;
-    func_ov007_020ca5f0(sMeshScene->mesh, sMeshScene->materials[0], &v, 0x3e8, 1);
-    func_ov007_020cb3dc(sMeshScene->mesh);
+    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[0], &v, 0x3e8, 1);
+    Mesh_UpdateNormals(sMeshScene->mesh);
     v.z += 0x200;
-    func_ov007_020ca5f0(sMeshScene->mesh, sMeshScene->materials[1], &v, 0x3e8, 1);
+    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[1], &v, 0x3e8, 1);
 }
 
 /* Pokes the mesh at screen point (x, y): PickVertex picks the
- * grid point under it through the camera, func_ov007_020ca578 pushes that
+ * grid point under it through the camera, Mesh_Push pushes that
  * point with that strength, and the waves hold off for 0x78 ticks. */
 void MeshScene_Poke(int x, int y, int strength) {
     Ov007Mesh *mesh = sMeshScene->mesh;
@@ -363,7 +363,7 @@ void MeshScene_Poke(int x, int y, int strength) {
     {
         int m = FX_ModS32(res, mesh->grid->columns);
         int d = FX_DivS32(res, mesh->grid->columns);
-        func_ov007_020ca578(mesh, m, d, strength);
+        Mesh_Push(mesh, m, d, strength);
     }
     sMeshScene->wave->delay = 120;
 }

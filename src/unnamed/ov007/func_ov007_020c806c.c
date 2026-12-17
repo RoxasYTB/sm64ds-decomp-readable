@@ -2,24 +2,24 @@
 #include "nitro/mi/memory.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c806c(void *c);
+extern void Link_Clear(void *c);
 
-/* Allocates a link and clears it (func_ov007_020c806c). */
-Ov007Link *func_ov007_020c80a4(void) {
+/* Allocates a link and clears it (Link_Clear). */
+Ov007Link *Link_Create(void) {
     Ov007Link *c = MenuMem_Alloc(0, sizeof(Ov007Link));
-    func_ov007_020c806c(c);
+    Link_Clear(c);
     return c;
 }
 
 /* Long-branch veneer: long_calls emits the pooled `ldr ip,[pc]; bx ip`
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
-void func_ov007_020c8098(void *p) {
+void Link_Free(void *p) {
     MenuMem_Free(p);
 }
 #pragma long_calls off
 
-void func_ov007_020c806c(void *c) {
+void Link_Clear(void *c) {
     volatile int li = 0;
     MI_CpuFill32(c, li, 0x18);
 }

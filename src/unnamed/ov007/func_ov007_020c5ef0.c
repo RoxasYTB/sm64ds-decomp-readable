@@ -1,17 +1,17 @@
 #include "Ov007Picker.h"
 
-extern void func_ov007_020c6af0(Ov007Picker *c);
-extern void func_ov007_020c6b58(Ov007Picker *c);
+extern void Picker_SnapshotRest(Ov007Picker *c);
+extern void Picker_TieGroupEnds(Ov007Picker *c);
 
-/* Rebuilds the picker's links from its rest points (func_ov007_020c6af0,
- * func_ov007_020c6b58, func_ov007_020c64c4, func_ov007_020c62cc), then
+/* Rebuilds the picker's links from its rest points (Picker_SnapshotRest,
+ * Picker_TieGroupEnds, Picker_MeasureAllRestLinks, Picker_MeasureAllLinks), then
  * stops every point and clears posOffset. */
-void func_ov007_020c5ef0(Ov007Picker *c) {
+void Picker_RebuildLinks(Ov007Picker *c) {
     int i, j;
-    func_ov007_020c6af0(c);
-    func_ov007_020c6b58(c);
-    func_ov007_020c64c4(c, 0);
-    func_ov007_020c62cc(c, 1);
+    Picker_SnapshotRest(c);
+    Picker_TieGroupEnds(c);
+    Picker_MeasureAllRestLinks(c, 0);
+    Picker_MeasureAllLinks(c, 1);
     for (i = 0; i < c->groupCount; i++) {
         Ov007PointList *in = c->pointLists[i];
         for (j = 0; j < in->count; j++) {

@@ -7,16 +7,16 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-extern "C" int func_ov007_020c3ba8(int);
-extern "C" void *func_ov007_020c9388(int initialState);
-extern "C" void func_ov007_020c937c(void *state);
-extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
+extern "C" int Math_Random(int);
+extern "C" void *MenuState_Create(int initialState);
+extern "C" void MenuState_Free(void *state);
+extern "C" void MenuState_Update(Ov007MenuState *state);
 
 /* Steps wave i over the mesh: while it holds a line and keepChance wins it
  * adds a travelling sine to the z force of every point on that line;
  * otherwise, once any idle time is served, it re-rolls to idle or to a
  * random line. */
-void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
+void MeshWave_Step(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     Ov007MenuState *state;
     Ov007MeshWaveParams *params;
     int line;
@@ -36,7 +36,7 @@ void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     amplitude = params->amplitude;
 
     if (state->stateTicks == 0)
-        wave->waves[i]->stateTicks = func_ov007_020c3ba8(60);
+        wave->waves[i]->stateTicks = Math_Random(60);
     ticks = wave->waves[i]->stateTicks;
 
     if (i == 0 || i == 2) {
@@ -51,7 +51,7 @@ void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
 
     if (line >= 0 && line < lines) {
         int keep = params->keepChance;
-        if (func_ov007_020c3ba8(10000) <= keep * 10 - 1) {
+        if (Math_Random(10000) <= keep * 10 - 1) {
             u16 base;
             u16 step = (u16)FX_DivS32(spread, count);
             base = (u16)(ticks * speed);
@@ -76,21 +76,21 @@ void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     }
     {
         int idle = params->idleChance;
-        if (func_ov007_020c3ba8(10000) <= idle * 10 - 1) {
+        if (Math_Random(10000) <= idle * 10 - 1) {
             wave->waves[i]->requestedState = -1;
             return;
         }
     }
-    wave->waves[i]->requestedState = func_ov007_020c3ba8(lines);
+    wave->waves[i]->requestedState = Math_Random(lines);
 }
 
 /* Allocates a mesh wave over the template params: four idle waves
- * (func_ov007_020c9388(-2)), no delay. */
-Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params) {
+ * (MenuState_Create(-2)), no delay. */
+Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params) {
     Ov007MeshWave *wave = (Ov007MeshWave *)MenuMem_Alloc(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < 4; i++) {
-        wave->waves[i] = (Ov007MenuState *)func_ov007_020c9388(-2);
+        wave->waves[i] = (Ov007MenuState *)MenuState_Create(-2);
     }
     wave->params = params;
     wave->delay = 0;
@@ -99,26 +99,26 @@ Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params) {
 }
 
 /* Frees a mesh wave and its four wave states. */
-void func_ov007_020ca26c(Ov007MeshWave *wave) {
+void MeshWave_Destroy(Ov007MeshWave *wave) {
     int i;
     for (i = 0; i < 4; i++) {
-        func_ov007_020c937c(wave->waves[i]);
+        MenuState_Free(wave->waves[i]);
     }
     MenuMem_Free(wave);
 }
 
 /* One tick of a mesh wave over mesh: once the delay has run out, ticks the
- * four wave states and steps waves 0 and 1 (func_ov007_020ca308); counts
+ * four wave states and steps waves 0 and 1 (MeshWave_Step); counts
  * frame up every call. */
-void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh) {
+void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh) {
     int i;
     if (wave->delay <= 0) {
         for (i = 0; i < 4; i++) {
-            func_ov007_020c92d0(wave->waves[i]);
+            MenuState_Update(wave->waves[i]);
             switch (i) {
             case 0:
             case 1:
-                func_ov007_020ca308(wave, mesh, i);
+                MeshWave_Step(wave, mesh, i);
                 break;
             case 2:
             case 3:

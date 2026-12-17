@@ -3,24 +3,24 @@
 
 extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAll(void);
-extern void func_ov007_020bcba8(int i);
-extern void func_ov007_020bca40(int i);
-extern void func_ov007_020bd1c0(int i);
+extern void Menu_LoadScreenSet(int i);
+extern void Menu_ShowBgLayerSet(int i);
+extern void Menu_SetupScene3D(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void func_ov007_020aec00(void);
+extern void FileSelect_CountStars(void);
 extern void InputLock_Clear(int i);
 
-void func_ov007_020af434(void) {
+void FileSelect_Enter(void) {
     Ov007BgLayer **layers;
     Ov007BgLayer *a;
     gMenuWork->callback(0x12);
     FigureScene_Destroy();
     MenuEffect_RemoveAll();
-    func_ov007_020bcba8(3);
-    func_ov007_020bca40(3);
-    func_ov007_020bd1c0(2);
+    Menu_LoadScreenSet(3);
+    Menu_ShowBgLayerSet(3);
+    Menu_SetupScene3D(2);
     RequestScreenFade(1, 2, 0);
-    func_ov007_020aec00();
+    FileSelect_CountStars();
     layers = gMenuWork->display->bgLayers;
     a = layers[6];
     a->scrollX = 0;

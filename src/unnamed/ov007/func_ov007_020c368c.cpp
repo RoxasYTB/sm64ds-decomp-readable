@@ -11,7 +11,7 @@ extern "C" {
    why the first length is set up before the loop and the last one is consumed
    after it. */
 
-void func_ov007_020c368c(Vector3_16 *v, int count, int clamp) {
+void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
     int i;
     s64 len2;
     Vector3_16 *next;

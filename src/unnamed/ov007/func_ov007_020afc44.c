@@ -4,30 +4,30 @@
 #include "Ov007Settings.h"
 #include "Ov007LayerSlot.h"
 
-extern int func_ov007_020c8f98(void *p);
+extern int Tween_Update(void *p);
 extern void InputLock_Clear(int i);
-extern void func_ov007_020b0244(void);
+extern void FileSelect_ResetSlotChoice(void);
 extern void MessageWindow_Open(int kind);
 extern int MessageWindow_IsOpen(void);
 extern void InputLock_Set(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void MenuText_DrawRecordBoard(int slot, void *records, int alt);
-extern void func_ov007_020c0638(struct Ov007BgLayer *layer, int x, int y, u16 tile);
+extern void BgLayer_Scroll(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void MenuText_ScrollRecordBoard(int n);
 
-/* states[1]'s save-file states 2..6 (func_ov007_020af390): 3 waits for a
+/* states[1]'s save-file states 2..6 (FileSelect_Update): 3 waits for a
  * slot to be picked (an unused one opens message 3), 4 draws the picked
  * file's record board (MenuText_DrawRecordBoard) and slides it in, 2 waits for
  * another slot, 5 slides over to it, 6 slides the board out. Tween 0 drives
  * the scroll of layers 6 and 7, tween 1 the board's (MenuText_ScrollRecordBoard). */
-void func_ov007_020afc44(void) {
+void FileSelect_UpdateRecordBoard(void) {
     Ov007MenuState *menu = gMenuWork->states[1];
     unsigned char *fileUsed = gMenuWork->settings->bootArgs->fileUsed;
     int ticks = menu->stateTicks;
     Ov007Tween *tween0 = gMenuWork->tweens[0];
     Ov007Tween *tween1 = gMenuWork->tweens[1];
-    int arrived0 = func_ov007_020c8f98(tween0);
-    int arrived1 = func_ov007_020c8f98(tween1);
+    int arrived0 = Tween_Update(tween0);
+    int arrived1 = Tween_Update(tween1);
     int scrollLayers = (arrived0 == 0);
     int scrollBoard = (arrived1 == 0);
     int st = menu->currentState;
@@ -36,7 +36,7 @@ void func_ov007_020afc44(void) {
     case 3:
         if (ticks == 0) {
             InputLock_Clear(0);
-            func_ov007_020b0244();
+            FileSelect_ResetSlotChoice();
             gMenuWork->states[2]->requestedState = 0xa;
         }
         switch (menu->stateWork) {
@@ -158,7 +158,7 @@ void func_ov007_020afc44(void) {
                     gMenuWork->selectedSlot = gMenuWork->targetSlot;
                     gMenuWork->targetSlot = t;
                     MessageWindow_Open(3);
-                    func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+                    BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
                     menu->stateWork = 2;
                 }
                 break;
@@ -197,9 +197,9 @@ void func_ov007_020afc44(void) {
     if (MessageWindow_IsOpen() != 0)
         return;
     if (scrollLayers != 0) {
-        func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
+        BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
                             0);
-        func_ov007_020c0638(gMenuWork->layerSlots[7]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
+        BgLayer_Scroll(gMenuWork->layerSlots[7]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
                             0);
     }
     if (scrollBoard == 0)

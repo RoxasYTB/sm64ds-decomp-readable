@@ -2,15 +2,15 @@
 #include "Ov007Item.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c1180(Ov007OamNode *node);
-extern void func_ov007_020aea4c(Ov007Item *item);
+extern void OamNode_Destroy(Ov007OamNode *node);
+extern void Item_Destroy(Ov007Item *item);
 
-/* Frees an item node: for item 0 the child sprite func_ov007_020ade58 gave
+/* Frees an item node: for item 0 the child sprite ItemNode_Create gave
  * it, then the item, the sprite node and the record. */
-void func_ov007_020ade14(Ov007ItemNode *in) {
+void ItemNode_Destroy(Ov007ItemNode *in) {
     if (in->item->id == 0)
-        func_ov007_020c1180(in->node->head);
-    func_ov007_020aea4c(in->item);
-    func_ov007_020c1180(in->node);
+        OamNode_Destroy(in->node->head);
+    Item_Destroy(in->item);
+    OamNode_Destroy(in->node);
     MenuMem_Free(in);
 }

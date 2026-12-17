@@ -11,20 +11,20 @@ typedef struct Ov007ScreenBlock {
     int wc;
 } Ov007ScreenBlock;
 
-extern Ov007BgLayer *func_ov007_020c0aa8(void *screen, int bg, int priority, u16 width, u16 height);
+extern Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 width, u16 height);
 
 /* Builds a BG layer around file a's screen (a blank 0x20 x 0x18-tile layer
  * when there is no file). */
-Ov007BgLayer *func_ov007_020c95fc(int a, int b, int c) {
+Ov007BgLayer *BgLayer_CreateFromFile(int a, int b, int c) {
     Ov007ScreenBlock f;
     Ov007BinFile file;
     Ov007ScreenBlock *p;
 
     if (a == 0) {
-        return func_ov007_020c0aa8(0, b, c, 32, 24);
+        return BgLayer_Create(0, b, c, 32, 24);
     }
-    func_ov007_020c9a2c(&file, a);
+    BinFile_Index(&file, a);
     p = (Ov007ScreenBlock *)file.blockData[0];
     f = *p;
-    return func_ov007_020c0aa8(p + 1, b, c, (u16)f.width, (u16)f.height);
+    return BgLayer_Create(p + 1, b, c, (u16)f.width, (u16)f.height);
 }

@@ -3,7 +3,7 @@
 
 /* Sets each point's link direction to its rest offset from restPos, scaled
  * by m1 on x and m2 on y (Q12). */
-void func_ov007_020c55bc(struct Ov007Picker *self, int m1, int m2) {
+void Picker_ScaleLinkDirs(struct Ov007Picker *self, int m1, int m2) {
     int i;
     int j;
     int restX, restY;

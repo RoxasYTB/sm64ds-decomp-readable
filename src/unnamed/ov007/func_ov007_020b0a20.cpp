@@ -12,24 +12,24 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-extern "C" int func_ov007_020aebac(void);
+extern "C" int Menu_IsFirstBootWithNoSave(void);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern "C" void func_ov007_020b1fa4(int preset);
-extern "C" void func_ov007_020b0da0(Ov007Figure *figure);
-extern "C" void func_ov007_020c0638(void *layer, int x, int y, unsigned short tile);
+extern "C" void Camera_ApplyPreset(int preset);
+extern "C" void Title_OpeningFigureHook(Ov007Figure *figure);
+extern "C" void BgLayer_Scroll(void *layer, int x, int y, unsigned short tile);
 extern void MenuText_ClearMainPlane(void);
 extern "C" int MenuSound_Play(int idx);
 extern void MenuSound_Stop(int idx, int arg);
-extern "C" void func_ov007_020b131c(void);
+extern "C" void Title_ResetPanels(void);
 
-/* states[1]'s state 11 (func_ov007_020b0548), the figure's opening
+/* states[1]'s state 11 (Title_Update), the figure's opening
  * animation. On its first tick it requests screen fade 4, applies camera
- * preset 4, installs func_ov007_020b0da0 as the figure's hook and starts
+ * preset 4, installs Title_OpeningFigureHook as the figure's hook and starts
  * animation 1; with no save file in use the figure's scale follows the
  * animation's frames 0x10..0x14. Once save files exist, a new button press
  * or stylus tap from tick 4 skips to the end. 0x1f frames before the end it
  * requests fade 3, 6 before it hands over to state 10. */
-extern "C" void func_ov007_020b0a20(void) {
+extern "C" void Title_UpdateOpening(void) {
     Ov007Model *model;
     int ticks;
     int done;
@@ -42,17 +42,17 @@ extern "C" void func_ov007_020b0a20(void) {
     g = gMenuWork;
     model = g->figure->model;
     ticks = g->states[1]->stateTicks;
-    noSaveFiles = func_ov007_020aebac();
+    noSaveFiles = Menu_IsFirstBootWithNoSave();
 
     if (ticks == 0) {
         RequestScreenFade(4, 6, 0);
-        func_ov007_020b1fa4(4);
-        gMenuWork->figure->update = func_ov007_020b0da0;
+        Camera_ApplyPreset(4);
+        gMenuWork->figure->update = Title_OpeningFigureHook;
         gMenuWork->figure->StartAnim(1, 0);
         gMenuWork->figure->HoldAnim();
-        func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+        BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MenuText_ClearMainPlane();
-        model->scale.z = (func_ov007_020aebac() == 0) ? 0xDAC : 0x1770;
+        model->scale.z = (Menu_IsFirstBootWithNoSave() == 0) ? 0xDAC : 0x1770;
         model->scale.y = model->scale.z;
         model->scale.x = model->scale.y;
     }
@@ -105,7 +105,7 @@ extern "C" void func_ov007_020b0a20(void) {
     if (done == 0) {
         return;
     }
-    func_ov007_020b131c();
+    Title_ResetPanels();
     gMenuWork->states[1]->requestedState = 0xA;
     gMenuWork->figure->update = 0;
     model->scale.z = 0x1000;

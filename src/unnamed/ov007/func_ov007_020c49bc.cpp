@@ -5,7 +5,7 @@
 
 extern "C" {
 
-/* Fills the unit square func_ov007_020c4684 has scaled onto a sprite with one
+/* Fills the unit square Sprite_DrawQuad has scaled onto a sprite with one
  * quad per 8x8-texel cell, top row first. Without a tile map the texture runs
  * on from (s0, t0), each cell advancing repeatU texels across and repeatV
  * down, and every row is its own QUADS list. With one, each cell draws the
@@ -16,7 +16,7 @@ extern "C" {
  * tree's fx32 is an `int`, and here the difference reaches the code: with an
  * int dx the compiler turns the right edge dx * (col + 1) into a second running
  * sum beside the left edge's, and the cartridge multiplies it out per cell. */
-void func_ov007_020c49bc(int width, int height, fx32 s0, fx32 t0, int repeatU, int repeatV,
+void Sprite_EmitCells(int width, int height, fx32 s0, fx32 t0, int repeatU, int repeatV,
                          u16 *tilemap, int texWidth) {
     int cols = width >> 3;
     int rows = height >> 3;

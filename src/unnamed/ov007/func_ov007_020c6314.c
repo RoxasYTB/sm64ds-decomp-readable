@@ -4,7 +4,7 @@
 /* Re-measures group idx's links: from restPos to each rest point (flag 0),
  * between their own end points (flag 1), or from restPos to each live point
  * (flag 2). */
-void func_ov007_020c6314(Ov007Picker *self, int idx, int flag) {
+void Picker_MeasureRestLinks(Ov007Picker *self, int idx, int flag) {
     int i;
     Ov007Link *e;
 

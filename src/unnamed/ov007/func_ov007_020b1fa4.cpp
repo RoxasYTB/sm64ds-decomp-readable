@@ -5,14 +5,14 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 
-extern "C" void func_ov007_020c0128(Ov007Camera *cam);
-extern "C" void func_ov007_020bffb8(Ov007Camera *cam);
+extern "C" void Camera_Reset(Ov007Camera *cam);
+extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 extern void func_ov007_020c0078(Ov007Camera *cam);
 
-/* preset: 1 (func_ov007_020b10dc), 4 (func_ov007_020b0a20), 2 and 3. */
-extern "C" void func_ov007_020b1fa4(int preset) {
+/* preset: 1 (Title_UpdateShortOpening), 4 (Title_UpdateOpening), 2 and 3. */
+extern "C" void Camera_ApplyPreset(int preset) {
     Ov007Camera *cam = gMenuWork->cameras[0];
-    func_ov007_020c0128(cam);
+    Camera_Reset(cam);
     switch (preset) {
     case 1:
         switch (gMenuWork->figureIndex) {
@@ -41,7 +41,7 @@ extern "C" void func_ov007_020b1fa4(int preset) {
         cam->fovy = (short)FX_DivS32(0xf0000, 360);
         break;
     }
-    func_ov007_020bffb8(cam);
+    Camera_PlaceEyeOnOrbit(cam);
     G3i_LookAt_(&cam->eye, &cam->up, &cam->target, true, &cam->viewMatrix);
     func_ov007_020c0078(cam);
     gMenuWork->cameraPreset = preset;

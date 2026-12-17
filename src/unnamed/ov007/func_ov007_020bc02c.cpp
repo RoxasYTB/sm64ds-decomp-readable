@@ -3,12 +3,12 @@
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
 
-extern "C" void func_ov007_020bc968(Ov007Model *m, void *other);
-extern void func_ov007_020bc894(Ov007Model *m);
-extern void func_ov007_020bc7dc(Ov007Model *m);
+extern "C" void Model_BuildMatrix(Ov007Model *m, void *other);
+extern void Model_StepAnims(Ov007Model *m);
+extern void Model_BlendPose(Ov007Model *m);
 void func_02044dc4(struct ModelComponents *model);
 
-void func_ov007_020bc02c(Ov007Model *m, void *other) {
+void Model_Update(Ov007Model *m, void *other) {
     struct ModelComponents *model = m->model;
     int advance = 0;
 
@@ -24,9 +24,9 @@ void func_ov007_020bc02c(Ov007Model *m, void *other) {
         }
     }
 
-    func_ov007_020bc968(m, other);
+    Model_BuildMatrix(m, other);
     if (m->animTick != 0) {
-        func_ov007_020bc894(m);
+        Model_StepAnims(m);
         model->UpdateVertsUsingBones();
     } else if (advance != 0) {
         Ov007AnimPlayer *o = m->boneAnim;
@@ -57,7 +57,7 @@ void func_ov007_020bc02c(Ov007Model *m, void *other) {
 
     if (m->animTick != 0 || advance != 0) {
         if (m->blendFrames > 0)
-            func_ov007_020bc7dc(m);
+            Model_BlendPose(m);
         if (model->modelFile->numWeightedMatrices != 0)
             func_02044dc4(model);
     }

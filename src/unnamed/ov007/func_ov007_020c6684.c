@@ -3,14 +3,14 @@
 #include "Ov007Picker.h"
 #include "Ov007MenuMem.h"
 
-void func_ov007_020c8440(void* p);
-void func_ov007_020c8098(void* p);
-void func_ov007_020c2bf8(void* p);
+void Follower_Free(void* p);
+void Link_Free(void* p);
+void StrokePath_Destroy(void* p);
 
-/* Frees the picker func_ov007_020c690c built: its per-group tables, the two
+/* Frees the picker Picker_Create built: its per-group tables, the two
  * points and the link between them, the stroke path, and the picker. */
-void func_ov007_020c6684(Ov007Picker *p) {
-    func_ov007_020c6724(p, 1);
+void Picker_Destroy(Ov007Picker *p) {
+    Picker_Clear(p, 1);
     MenuMem_Free(p->groupPoints);
     MenuMem_Free(p->groupPointCopies);
     MenuMem_Free(p->groups);
@@ -22,10 +22,10 @@ void func_ov007_020c6684(Ov007Picker *p) {
     MenuMem_Free(p->groupLinks);
     MenuMem_Free(p->headLinks);
     MenuMem_Free(p->tailLinks);
-    func_ov007_020c8440(p->posPoint);
-    func_ov007_020c8440(p->anchorPoint);
-    func_ov007_020c8098(p->link);
-    func_ov007_020c2bf8(p->path);
+    Follower_Free(p->posPoint);
+    Follower_Free(p->anchorPoint);
+    Link_Free(p->link);
+    StrokePath_Destroy(p->path);
     MenuMem_Free(p->pathPoints);
     MenuMem_Free(p);
 }

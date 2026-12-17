@@ -1,14 +1,14 @@
-/* func_ov007_020c0b78 at 0x020c0b78
+/* OamNode_Draw at 0x020c0b78
  *
  * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov007).
  */
 #include "Ov007OamNode.h"
 #include "nitro/gx/gxcommon.h"
 
-extern void func_ov007_020c0eb0(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
+extern void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
                                 unsigned char prio, int flip, int mosaic, int affineIdx);
-extern void func_ov007_020c0d70(Ov007OamNode *node, Ov007CellAnim *anim);
-extern int func_ov007_020c0b78(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
+extern void OamNode_StepAnim(Ov007OamNode *node, Ov007CellAnim *anim);
+extern int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
                                unsigned char priorityIn, int mosaicIn, int slot);
 
 /* Draws `node` and its subtree into OAM buffer `oam` from `slot` on: the
@@ -17,7 +17,7 @@ extern int func_ov007_020c0b78(GXOamAttr *oam, Ov007OamNode *node, int x, int y,
  * ancestor are visible (shownIn), takes the parent's priority unless that is
  * > 3, and is mosaic when it or an ancestor is. Returns the next free
  * slot. */
-int func_ov007_020c0b78(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
+int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
                         unsigned char priorityIn, int mosaicIn, int slot) {
     int shown, mosaic, screenX, screenY;
     unsigned char priority = priorityIn;
@@ -45,21 +45,21 @@ int func_ov007_020c0b78(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int sh
                 int i;
                 Ov007Cell *cell = anim->frames[node->frame];
                 for (i = 0; i < cell->count; i++) {
-                    func_ov007_020c0eb0(&oam[slot], &cell->oam[i], (screenX >> 12) + anim->offsetX,
+                    Oam_WriteCellEntry(&oam[slot], &cell->oam[i], (screenX >> 12) + anim->offsetX,
                                         (screenY >> 12) + anim->offsetY, priority, node->flip,
                                         mosaic, node->affineIndex);
                     slot++;
                 }
-                func_ov007_020c0d70(node, anim);
+                OamNode_StepAnim(node, anim);
             }
         }
     }
 
     if (node->next)
-        slot = func_ov007_020c0b78(oam, node->next, x, y, shownIn, priorityIn, mosaicIn, slot);
+        slot = OamNode_Draw(oam, node->next, x, y, shownIn, priorityIn, mosaicIn, slot);
     if (node->head)
         slot =
-            func_ov007_020c0b78(oam, node->head, screenX, screenY, shown, priority, mosaic, slot);
+            OamNode_Draw(oam, node->head, screenX, screenY, shown, priority, mosaic, slot);
 
     return slot;
 }

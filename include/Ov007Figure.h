@@ -19,13 +19,13 @@ struct Ov007Figure {
      * MenuEffect_GetSystem, the particle system lookup */
     u8 particleIndex;
     char pad_03;
-    struct Ov007Model *model; /* 0x04: func_ov007_020bc6d4 */
+    struct Ov007Model *model; /* 0x04: Model_Create */
     /* 0x08: bone 0's yaw, from FX_Atan2 (atan2) of its third rotation
      * row; AimParticles refreshes it on the stepped frames */
     int yaw;
     Vector3 prevPos; /* 0x0c: bone 0's translation on the last stepped frame */
     /* 0x18: the per-frame hook PoseFigure calls while it is set;
-     * func_ov007_020b0a20 installs func_ov007_020b0da0 there, which clears
+     * Title_UpdateOpening installs Title_OpeningFigureHook there, which clears
      * it when its motion ends */
     void (*update)(Ov007Figure *);
 #ifdef __cplusplus

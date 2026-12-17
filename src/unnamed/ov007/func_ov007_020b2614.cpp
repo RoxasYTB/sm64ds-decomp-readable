@@ -3,10 +3,10 @@
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
 
-extern "C" void func_ov007_020bc374(Ov007Model *m, int i, int startFrame, int fadeFrames);
-extern "C" void func_ov007_020bc3dc(Ov007Model *m, int i, int startFrame);
-extern "C" void func_ov007_020bc2e4(Ov007Model *m, int i, int startFrame);
-extern "C" void func_ov007_020bc32c(Ov007Model *m, int i, int startFrame);
+extern "C" void Model_CrossFadeBoneAnim(Ov007Model *m, int i, int startFrame, int fadeFrames);
+extern "C" void Model_StartBoneAnim(Ov007Model *m, int i, int startFrame);
+extern "C" void Model_StartTexPatternAnim(Ov007Model *m, int i, int startFrame);
+extern "C" void Model_StartTexSrtAnim(Ov007Model *m, int i, int startFrame);
 
 /* Starts animation `anim` of the menu model at startFrame: the bone
  * animation, cross-faded over fadeFrames when that is positive and
@@ -14,16 +14,16 @@ extern "C" void func_ov007_020bc32c(Ov007Model *m, int i, int startFrame);
  * texture-pattern and texture-SRT animations. Animation 0 also starts
  * animation 0 on both figures; any other holds theirs
  * (HoldAnim). */
-extern "C" void func_ov007_020b2614(int anim, int startFrame, int fadeFrames) {
+extern "C" void Title_StartModelAnim(int anim, int startFrame, int fadeFrames) {
     if (fadeFrames > 0) {
-        func_ov007_020bc374(gMenuWork->model, anim, startFrame, fadeFrames);
+        Model_CrossFadeBoneAnim(gMenuWork->model, anim, startFrame, fadeFrames);
     } else {
-        func_ov007_020bc3dc(gMenuWork->model, anim, startFrame);
+        Model_StartBoneAnim(gMenuWork->model, anim, startFrame);
         gMenuWork->model->visible = 1;
         gMenuWork->model->animTick = 1;
     }
-    func_ov007_020bc2e4(gMenuWork->model, anim, startFrame);
-    func_ov007_020bc32c(gMenuWork->model, anim, startFrame);
+    Model_StartTexPatternAnim(gMenuWork->model, anim, startFrame);
+    Model_StartTexSrtAnim(gMenuWork->model, anim, startFrame);
     if (anim == 0) {
         gMenuWork->figure->StartAnim(0, startFrame);
         gMenuWork->altFigure->StartAnim(0, startFrame);

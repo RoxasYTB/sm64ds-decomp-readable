@@ -4,7 +4,7 @@
 
 /* Totals each save file's stars from the boot-args table: every course's
  * stars plus level 0x1d's. */
-void func_ov007_020aec00(void) {
+void FileSelect_CountStars(void) {
     Ov007Settings *settings;
     int i;
     int sum;

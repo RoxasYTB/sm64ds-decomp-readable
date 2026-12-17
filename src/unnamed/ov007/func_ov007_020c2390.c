@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_vec.h"
 
 /* Rederives the light's direction from its two points. */
-void func_ov007_020c2390(Ov007Light *light) {
+void Light_UpdateDirection(Ov007Light *light) {
     VecFx32 v;
     VEC_Subtract(&light->target, &light->source, &v);
     VEC_Normalize(&v, &v);

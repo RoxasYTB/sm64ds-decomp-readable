@@ -2,13 +2,13 @@
 #include "nitro/gx/gx_bgcnt.h"
 
 /* Per BG, its bit in Ov007BgList.mask. */
-extern int data_ov007_020d7d6c[];
-extern void func_ov007_020c076c(Ov007BgLayer *layer, int engines);
+extern int gBgMaskBits[];
+extern void BgLayer_Upload(Ov007BgLayer *layer, int engines);
 
 /* Shows the list's layers on its engines: for each BG, the first listed
  * layer with a valid BG and priority that is visible and in the mask is
- * uploaded (func_ov007_020c076c) and its priority written into BGnCNT. */
-void func_ov007_020c03b0(Ov007BgList *list) {
+ * uploaded (BgLayer_Upload) and its priority written into BGnCNT. */
+void BgList_Apply(Ov007BgList *list) {
     Ov007BgLayer *layers[4];
     int shown[4];
     Ov007BgLayer **pa;
@@ -45,8 +45,8 @@ void func_ov007_020c03b0(Ov007BgList *list) {
         pri = node->priority;
         if (bg >= 0 && bg <= 3 && pri >= 0 && pri <= 3 && shown[bg] == 0) {
             layers[bg] = node;
-            if (node->visible == 1 && (mask & data_ov007_020d7d6c[bg]) != 0) {
-                func_ov007_020c076c(node, list->engines);
+            if (node->visible == 1 && (mask & gBgMaskBits[bg]) != 0) {
+                BgLayer_Upload(node, list->engines);
                 if (toMain) {
                     switch (bg) {
                     case 0:

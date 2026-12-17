@@ -4,21 +4,21 @@
 #include "nitro/os/system.h"
 
 extern void InputLock_Clear(int i);
-extern void func_ov007_020b0244(void);
+extern void FileSelect_ResetSlotChoice(void);
 extern void MessageWindow_Open(int kind);
 extern void Choice_Open(int kind);
 extern int MessageWindow_IsOpen(void);
 extern int Choice_GetResult(void);
 extern void InputLock_Set(int i);
 extern int MessageWindow_IsShown(void);
-extern void func_ov007_020aec00(void);
+extern void FileSelect_CountStars(void);
 
-/* states[1]'s erase states (func_ov007_020af390): 9 waits for a slot to
+/* states[1]'s erase states (FileSelect_Update): 9 waits for a slot to
  * be picked (an unused one opens message 3, a used one opens the two-way
  * choice with message 0xc, Choice_Open; answer 2 goes on, 3
  * cancels), 10 erases it through the owner's command 8 + slot, re-sums the
- * star totals (func_ov007_020aec00) and shows the outcome. */
-void func_ov007_020af59c(void) {
+ * star totals (FileSelect_CountStars) and shows the outcome. */
+void FileSelect_UpdateErase(void) {
     Ov007Work *w = gMenuWork;
     Ov007MenuState *menu = w->states[1];
     int state = menu->currentState;
@@ -29,7 +29,7 @@ void func_ov007_020af59c(void) {
     case 9:
         if (ticks == 0) {
             InputLock_Clear(0);
-            func_ov007_020b0244();
+            FileSelect_ResetSlotChoice();
             gMenuWork->states[2]->requestedState = 0xd;
         }
         switch (menu->stateWork) {
@@ -80,7 +80,7 @@ void func_ov007_020af59c(void) {
             gMenuWork->selectedSlot = -1;
             switch (r) {
             case 0:
-                func_ov007_020aec00();
+                FileSelect_CountStars();
                 menu->stateWork = 1;
                 return;
             case 1:

@@ -13,7 +13,7 @@ static inline int GetProgressThreshold(const Ov007StrokePath *path, int k) {
     return path->progressThresholds[k];
 }
 
-int Ov007Picker::func_ov007_020c5014(int x) {
+int Ov007Picker::AdvanceDrawLimit(int x) {
     Ov007StrokePath *obj;
     int i;
     int j;

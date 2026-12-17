@@ -32,7 +32,7 @@
  * and nothing else in the overlay. The .rodata tables put the figure
  * functions in the same unit: gFigureStarAnimSlots (DestroyFigure,
  * Figure_Create) lies between gFigureSubScreenYOffsets
- * (ParticleSprites_Update, ParticleSprites_ProjectParticle) and data_ov007_020d7c6c
+ * (ParticleSprites_Update, ParticleSprites_ProjectParticle) and gParticleSpriteLayout
  * (ParticleSprites_Create), and one unit's .rodata is contiguous.
  * Figure_Create alone uses the bss array 0x02104bc4..0x02104bd4,
  * right after 0x02104bc0. AimParticles references no ov007 data; its
@@ -68,7 +68,7 @@
  * move, which C++ keeps for a struct with an array member. */
 /* Kept (#821 r72): no C++ spelling of three named ints (VecFx32, Vector3, a
    plain or tagged struct, a temporary) copies memory to memory with ldm/stm;
-   the same copy compiled as C does (measured on func_ov007_020c5dec). */
+   the same copy compiled as C does (measured on Picker_ResetPoints). */
 typedef struct Vec3Words {
     fx32 w[3];
 } Vec3Words;
@@ -140,7 +140,7 @@ typedef char
 Ov007ParticleSprites *sParticleSprites;
 extern int gLastParticleIndex;
 extern char gParticleSpritesHeapName[]; /* "2DEffect" */
-extern int data_ov007_020d7c6c;
+extern int gParticleSpriteLayout;
 extern const u16 gFigureSubScreenYOffsets[];
 
 extern "C" void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
@@ -149,23 +149,23 @@ extern "C" void func_0204dc84(char *self);
 extern "C" void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
                                     int frame);
 extern void *MenuEffect_GetSystem(int i);
-extern void func_ov007_020bfd70(struct Ov007Camera *cam, void *pos, int *outX, int *outY);
-extern void func_ov007_020c3e7c(Ov007SpriteGroup *grp);
-extern "C" void func_ov007_020c3ee8(Ov007SpriteGroup *grp, Ov007OamList *list);
-extern "C" Ov007SpriteGroup *func_ov007_020c3f00(int *layout, int extraAnims);
-extern "C" void func_ov007_020c3fe4(Ov007SpriteItem *item);
+extern void Camera_Project(struct Ov007Camera *cam, void *pos, int *outX, int *outY);
+extern void SpriteGroup_Destroy(Ov007SpriteGroup *grp);
+extern "C" void SpriteGroup_AddToList(Ov007SpriteGroup *grp, Ov007OamList *list);
+extern "C" Ov007SpriteGroup *SpriteGroup_Create(int *layout, int extraAnims);
+extern "C" void SpriteItem_CullOffscreen(Ov007SpriteItem *item);
 
 /* the figure and its files */
 extern const int gFigureStarAnimSlots[2][2]; /* [figureIndex][index]: animation file */
-extern void *data_ov007_02104bc4[2][2];
+extern void *gFigureStarAnimFiles[2][2];
 extern "C" void FileCache_Release(int idx);
 extern "C" void *FileCache_Get(int idx);
-extern "C" int func_ov007_020aebac(void);
-extern void func_ov007_020bc02c(Ov007Model *model, void *viewMatrix);
-extern "C" void func_ov007_020bc3dc(void *model, int anim, int a2);
-extern void func_ov007_020bc53c(Ov007Model *model);
-extern "C" void func_ov007_020bc6b4(Ov007Model *model, void *files, int count);
-extern "C" Ov007Model *func_ov007_020bc6d4(void *file, int flags);
+extern "C" int Menu_IsFirstBootWithNoSave(void);
+extern void Model_Update(Ov007Model *model, void *viewMatrix);
+extern "C" void Model_StartBoneAnim(void *model, int anim, int a2);
+extern void Model_Destroy(Ov007Model *model);
+extern "C" void Model_BindBoneAnims(Ov007Model *model, void *files, int count);
+extern "C" Ov007Model *Model_Create(void *file, int flags);
 
 /* Points the figure's particle system along bone 0's motion: on the frames
  * the model steps, refreshes the figure's yaw and remembered position; while
@@ -228,10 +228,10 @@ void Ov007Figure::AimParticles() {
 }
 
 /* Builds figure `index` (0 the figure, 1 the second) for the work block's
- * figureIndex: makes the model from file 3, then hands func_ov007_020bc6b4
+ * figureIndex: makes the model from file 3, then hands Model_BindBoneAnims
  * two animation files to bind to it -- the figure's own from
  * gFigureStarAnimSlots and a shared one (0xe, or 0xf when
- * func_ov007_020aebac returns 0). */
+ * Menu_IsFirstBootWithNoSave returns 0). */
 Ov007Figure *Figure_Create(int index, int figureIndex) {
     Ov007Figure *fig;
     void *file;
@@ -245,14 +245,14 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
     fig->particleIndex = (int)((index == 0) ? (char *)0 : (char *)1);
 
     file = FileCache_Get(3);
-    data_ov007_02104bc4[index][0] = FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
-    data_ov007_02104bc4[index][1] = FileCache_Get(func_ov007_020aebac() != 0 ? 0xe : 0xf);
+    gFigureStarAnimFiles[index][0] = FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
+    gFigureStarAnimFiles[index][1] = FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? 0xe : 0xf);
 
     flags = 2;
     if (index == 1)
         flags |= 8;
-    fig->model = func_ov007_020bc6d4(file, flags);
-    func_ov007_020bc6b4(fig->model, data_ov007_02104bc4[index], 2);
+    fig->model = Model_Create(file, flags);
+    Model_BindBoneAnims(fig->model, gFigureStarAnimFiles[index], 2);
 
     fig->yaw = 0;
     fig->prevPos.z = 0;
@@ -270,7 +270,7 @@ void Ov007Figure::DestroyFigure() {
     FileCache_Release(gFigureStarAnimSlots[this->figureIndex][this->index]);
     FileCache_Release(0xe);
     if (this->model != 0) {
-        func_ov007_020bc53c(this->model);
+        Model_Destroy(this->model);
         this->model = 0;
     }
     MenuMem_Free(this);
@@ -299,7 +299,7 @@ void Ov007Figure::PoseFigure(Ov007Model *owner, void *viewMatrix) {
             m->visible = 0;
     }
 
-    func_ov007_020bc02c(this->model, viewMatrix);
+    Model_Update(this->model, viewMatrix);
     if (this->update != 0)
         this->update(this);
     AimParticles();
@@ -307,7 +307,7 @@ void Ov007Figure::PoseFigure(Ov007Model *owner, void *viewMatrix) {
 
 /* Starts animation `anim` on the figure's model and shows it. */
 void Ov007Figure::StartAnim(int anim, int a2) {
-    func_ov007_020bc3dc(this->model, anim, a2);
+    Model_StartBoneAnim(this->model, anim, a2);
     this->model->visible = 1;
     this->model->animTick = 1;
 }
@@ -372,7 +372,7 @@ void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned s
     int x;
     int y;
 
-    func_ov007_020bfd70(gMenuWork->cameras[0], pos, &x, &y);
+    Camera_Project(gMenuWork->cameras[0], pos, &x, &y);
 
     if (gMenuWork->cameraPreset == 4) {
         y = y + 331;
@@ -413,7 +413,7 @@ void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
         item->node->priority = rec->priority;
         item->node->affineIndex = (rec->lifeScale << 4) >> 12;
         if (rec->particle != 0)
-            func_ov007_020c3fe4(item);
+            SpriteItem_CullOffscreen(item);
     }
 }
 
@@ -429,12 +429,12 @@ void ParticleSprites_Create(void) {
     banks = gMenuWork->display->spriteBanks;
 
     sParticleSprites = (Ov007ParticleSprites *)MenuMem_Alloc(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = func_ov007_020c3f00(&data_ov007_020d7c6c, 2);
+    sParticleSprites->group = SpriteGroup_Create(&gParticleSpriteLayout, 2);
 
     sParticleSprites->tracking = (TrackingRecord *)MenuMem_Alloc(
-        gParticleSpritesHeapName, data_ov007_020d7c6c * sizeof(TrackingRecord));
+        gParticleSpritesHeapName, gParticleSpriteLayout * sizeof(TrackingRecord));
 
-    func_ov007_020c3ee8(sParticleSprites->group, gMenuWork->display->oamListSub);
+    SpriteGroup_AddToList(sParticleSprites->group, gMenuWork->display->oamListSub);
 
     for (i = 0; i < sParticleSprites->group->layout[0]; i++) {
         item = sParticleSprites->group->items[i];
@@ -461,7 +461,7 @@ void ParticleSprites_Destroy(void) {
         sParticleSprites->tracking = 0;
     }
     if (sParticleSprites->group != 0) {
-        func_ov007_020c3e7c(sParticleSprites->group);
+        SpriteGroup_Destroy(sParticleSprites->group);
         sParticleSprites->group = 0;
     }
     MenuMem_Free(sParticleSprites);
@@ -533,7 +533,7 @@ int ParticleSprites_Update(void) {
         }
 
         pos = &Bone0(fig)->t;
-        func_ov007_020bfd70(gMenuWork->cameras[0], pos, &screenX, &screenY);
+        Camera_Project(gMenuWork->cameras[0], pos, &screenX, &screenY);
 
         if (gMenuWork->cameraPreset == 4)
             screenY += 331;
@@ -587,7 +587,7 @@ int ParticleSprites_Update(void) {
             q->visible = 0;
     }
 
-    func_ov007_020c3fe4(sParticleSprites->group->extra);
+    SpriteItem_CullOffscreen(sParticleSprites->group->extra);
 
     shown = node->visible;
     if (shown != 0 && modelVisible != 0)

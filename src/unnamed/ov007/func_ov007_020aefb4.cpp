@@ -5,7 +5,7 @@
 #include "nitro/fx/fx_cp.h"
 
 extern int PickerScene_IsIdle(void);
-extern void func_ov007_020af260(int, int, int *, int *);
+extern void PickerShow_PickAnims(int, int, int *, int *);
 extern Ov007MenuState *PickerScene_GetScaleAnimState(void);
 extern Ov007MenuState *PickerScene_GetMoveAnimState(void);
 extern "C" void PickerScene_Update(void);
@@ -14,11 +14,11 @@ typedef char
     Ov007Work_itemNodes_must_be_at_0xa4[(int)&((Ov007Work *)0)->itemNodes == 0xa4 ? 1 : -1];
 
 /* Every 0xf0 ticks of states[1], from tick 0x3c on, re-arms item node 1's
- * 0x3c-frame wiggle; func_ov007_020af260 picks the state requests below.
+ * 0x3c-frame wiggle; PickerShow_PickAnims picks the state requests below.
  * PickerScene_GetScaleAnimState and PickerScene_GetMoveAnimState return the picker scene's
  * states[2] and states[3] (sPickerScene's words [3] and [4]); their externs
  * keep the tree's int return, so the results are cast here. */
-void func_ov007_020aefb4(void) {
+void PickerShow_Update(void) {
     int r6 = 0;
     int n = gMenuWork->states[1]->stateTicks - 60;
     if (n >= 0) {
@@ -32,7 +32,7 @@ void func_ov007_020aefb4(void) {
         int r7 = gMenuWork->states[0]->previousState == 3;
         if (PickerScene_IsIdle() != 0 && quo >= r7) {
             int a = -1, b = -1;
-            func_ov007_020af260(quo, rem, &a, &b);
+            PickerShow_PickAnims(quo, rem, &a, &b);
             if (a != -1)
                 PickerScene_GetScaleAnimState()->requestedState = (short)a;
             if (b != -1)

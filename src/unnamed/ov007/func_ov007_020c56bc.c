@@ -1,14 +1,14 @@
 #include "Ov007Picker.h"
 
-extern int func_ov007_020c3ba8(int n);
+extern int Math_Random(int n);
 
 /* Jitters the rest offsets (dir x/y) of the groups' per-point links. Each
- * link is picked with chance percent / 100 (func_ov007_020c3ba8(1000) <
+ * link is picked with chance percent / 100 (Math_Random(1000) <
  * percent * 10) and given an offset in [-rangeX, rangeX) x [-rangeY,
  * rangeY), times scale. mode 0 sets dir to it, 1 adds it to dir, 2 sets dir
  * to it plus restPos minus the point's rest copy (groupPointCopies). The
  * rest copy is reached by byte offset: indexing it does not match. */
-void func_ov007_020c56bc(char *sl, int mode, int percent, int rangeX, int rangeY, int scale) {
+void Picker_JitterLinks(char *sl, int mode, int percent, int rangeX, int rangeY, int scale) {
     Ov007Picker *self = (Ov007Picker *)sl;
     int i, j;
     int threshold, minX, spanX, minY, spanY;
@@ -33,10 +33,10 @@ void func_ov007_020c56bc(char *sl, int mode, int percent, int rangeX, int rangeY
             do {
                 int dy;
 
-                if (func_ov007_020c3ba8(1000) <= threshold) {
+                if (Math_Random(1000) <= threshold) {
                     dir = &self->groupLinks[i][j]->dir;
-                    dx = scale * (minX + func_ov007_020c3ba8(spanX));
-                    dy = scale * (minY + func_ov007_020c3ba8(spanY));
+                    dx = scale * (minX + Math_Random(spanX));
+                    dy = scale * (minY + Math_Random(spanY));
 
                     switch (mode) {
                     case 0:

@@ -7,7 +7,7 @@ extern void InputLock_Clear(int i);
 
 /* Sends the picker's states[0] to state 5, and states[2] too unless
  * states[0] came from state 1. */
-void func_ov007_020af0e4(void) {
+void PickerShow_Enter(void) {
     Ov007MenuState *picker = PickerScene_GetMainState();
     picker->requestedState = 5;
     if (gMenuWork->states[0]->previousState != 1)

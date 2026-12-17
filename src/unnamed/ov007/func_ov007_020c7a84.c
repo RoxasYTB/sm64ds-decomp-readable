@@ -2,11 +2,11 @@
 #include "nitro/fx/fx.h"
 #include "Ov007Spring.h"
 
-/* func_ov007_020c7560's mode 3: a damped spring along z only. The z offset
+/* PointList_StepSprings's mode 3: a damped spring along z only. The z offset
  * of from - to past dir.z, times stiffness (Q12), pulls it back toward
  * dir.z: from gets -stiffness * (offset - dir.z) and to the opposite. Each
  * end is damped by its own z velocity times damping. */
-void func_ov007_020c7a84(Ov007Link *link, int stiffness, int damping) {
+void Link_SpringZ(Ov007Link *link, int stiffness, int damping) {
     Ov007Follower *a = link->from;
     int t = a->target->z - link->to->target->z - link->dir.z;
     int m1 = FX_MUL(stiffness, t);

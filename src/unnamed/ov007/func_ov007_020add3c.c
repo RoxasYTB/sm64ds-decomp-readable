@@ -3,30 +3,30 @@
 #include "Ov007OamNode.h"
 #include "Ov007Item.h"
 
-extern int func_ov007_020ae558(Ov007ItemNode *self);
-extern void func_ov007_020ae834(Ov007Item *item);
-extern void func_ov007_020ae2d0(Ov007ItemNode *self);
-extern void func_ov007_020ae070(Ov007ItemNode *self);
-extern void func_ov007_020ae454(Ov007ItemNode *self);
+extern int ItemNode_PickNextState(Ov007ItemNode *self);
+extern void Item_UpdateState(Ov007Item *item);
+extern void ItemNode_UpdateIdleEffects(Ov007ItemNode *self);
+extern void ItemNode_PlayModeAnim(Ov007ItemNode *self);
+extern void ItemNode_UpdateWiggle(Ov007ItemNode *self);
 
-/* Steps one item node a frame: func_ov007_020ae558 picks the item's next
- * state, func_ov007_020ae834 runs it, states 0 and 3 add their effects, and
+/* Steps one item node a frame: ItemNode_PickNextState picks the item's next
+ * state, Item_UpdateState runs it, states 0 and 3 add their effects, and
  * the node follows the item's position and visibility, hidden once it is
  * at or above y = -0x64 (Q12). */
-void func_ov007_020add3c(Ov007ItemNode *self) {
-    int r = func_ov007_020ae558(self);
+void ItemNode_Update(Ov007ItemNode *self) {
+    int r = ItemNode_PickNextState(self);
     self->item->state->requestedState = r;
-    func_ov007_020ae834(self->item);
+    Item_UpdateState(self->item);
     switch (self->item->state->currentState) {
     case 0:
-        func_ov007_020ae2d0(self);
+        ItemNode_UpdateIdleEffects(self);
         break;
     case 1:
         break;
     case 2:
         break;
     case 3:
-        func_ov007_020ae070(self);
+        ItemNode_PlayModeAnim(self);
         break;
     case 4:
         break;
@@ -37,7 +37,7 @@ void func_ov007_020add3c(Ov007ItemNode *self) {
     case 7:
         break;
     }
-    func_ov007_020ae454(self);
+    ItemNode_UpdateWiggle(self);
     self->node->x = self->item->posX;
     self->node->y = self->item->posY;
     self->node->visible = self->item->visible;

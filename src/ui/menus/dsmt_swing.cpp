@@ -15,8 +15,8 @@
  * once; GetSpriteOffset turns it into the item sprite's offset and tilt.
  *
  * Edges: these six are the overlay's only functions that take an
- * Ov007Swing. func_ov007_020c9a2c before them parses a binary file
- * (Ov007BinFile) and func_ov007_020ca1d4 after them starts the mesh-wave
+ * Ov007Swing. BinFile_Index before them parses a binary file
+ * (Ov007BinFile) and MeshWave_Update after them starts the mesh-wave
  * functions.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -33,20 +33,20 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 
-extern "C" int func_ov007_020c30ac(VecFx32 *points, int count, VecFx32 *target, int maxDist,
+extern "C" int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDist,
                                    int *outDist);
-extern "C" void func_ov007_020c7504(Ov007PointList *list, int damping, int shift);
-extern "C" void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping);
-extern "C" void func_ov007_020c7804(Ov007PointList *list);
-extern "C" void func_ov007_020c78dc(void *p);
-extern "C" Ov007PointList *func_ov007_020c798c(int springMode, int count, int pointMass, int flags);
-extern "C" void func_ov007_020c7a84(Ov007Link *link, int stiffness, int damping);
-extern "C" void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern "C" void func_ov007_020c8098(void *p);
-extern "C" Ov007Link *func_ov007_020c80a4(void);
-extern "C" void func_ov007_020c80c8(Ov007Follower *f, int damping, int shift);
-extern "C" void func_ov007_020c8440(void *p);
-extern "C" Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q);
+extern "C" void PointList_Integrate(Ov007PointList *list, int damping, int shift);
+extern "C" void PointList_StepSprings(Ov007PointList *list, int stiffness, int damping);
+extern "C" void PointList_BindLinks(Ov007PointList *list);
+extern "C" void PointList_Destroy(void *p);
+extern "C" Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
+extern "C" void Link_SpringZ(Ov007Link *link, int stiffness, int damping);
+extern "C" void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern "C" void Link_Free(void *p);
+extern "C" Ov007Link *Link_Create(void);
+extern "C" void Follower_IntegrateZ(Ov007Follower *f, int damping, int shift);
+extern "C" void Follower_Free(void *p);
+extern "C" Ov007Follower *Follower_Create(VecFx32 *p, int q);
 
 /* The ROM copies a VecFx32 here as a block move (ldm/stm). The C++ front end
    copies VecFx32, and any struct of three named ints, member by member; a
@@ -55,7 +55,7 @@ extern "C" Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q);
 #include "Vector3Bits.h"
 /* Kept (#821 r72): no C++ spelling of three named ints (VecFx32, Vector3, a
    plain or tagged struct, a temporary) copies memory to memory with ldm/stm;
-   the same copy compiled as C does (measured on func_ov007_020c5dec). */
+   the same copy compiled as C does (measured on Picker_ResetPoints). */
 
 /* *dst = *src, as the block move. */
 static inline void CopyVec3(VecFx32 *dst, const VecFx32 *src) {
@@ -67,7 +67,7 @@ static inline void CopyVec3(VecFx32 *dst, const VecFx32 *src) {
    constructor the zero-initialised locals store differently from the ROM's. */
 /* Ov007Swing's side point positions (0x20 xPointPos, 0x38 yPointPos) as
    block-copy rows. Copying into swing->xPointPos[j] through a cast pointer
-   shares its address with the func_ov007_020c844c argument; the ROM forms
+   shares its address with the Follower_Create argument; the ROM forms
    the copy's address from the swing plus a fixed offset, as a member
    access does. */
 struct SwingSideRows {
@@ -94,7 +94,7 @@ Ov007Swing *Ov007SwingParams::CreateSwing() {
     /* A temporary, not a named zero: the ROM gives it the frame's last slot. */
     (Vector3Bits &)swing->anchor = Vector3Bits();
     swing->chainPositions = (VecFx32 *)MenuMem_Alloc(0, chainLength * sizeof(VecFx32));
-    swing->chain = func_ov007_020c798c(2, this->chainLength, this->chainPointMass, 1);
+    swing->chain = PointList_Create(2, this->chainLength, this->chainPointMass, 1);
     chain = swing->chain;
     for (i = 0; i < this->chainLength; i++) {
         VecFx32 v = {0, 0, 0};
@@ -102,7 +102,7 @@ Ov007Swing *Ov007SwingParams::CreateSwing() {
         CopyVec3(&swing->chainPositions[i], &v);
         chain->items[i]->target = &swing->chainPositions[i];
     }
-    func_ov007_020c7804(chain);
+    PointList_BindLinks(chain);
     chain->items[0]->flags |= 1;
     for (j = 0; j < 2; j++) {
         {
@@ -115,26 +115,26 @@ Ov007Swing *Ov007SwingParams::CreateSwing() {
             b.y = j << 12;
             ((SwingSideRows *)swing)->y[j] = (Vector3Bits &)b;
         }
-        swing->xPoints[j] = func_ov007_020c844c(&swing->xPointPos[j], this->sidePointMass);
-        swing->yPoints[j] = func_ov007_020c844c(&swing->yPointPos[j], this->sidePointMass);
-        swing->xLinks[j] = func_ov007_020c80a4();
-        swing->yLinks[j] = func_ov007_020c80a4();
+        swing->xPoints[j] = Follower_Create(&swing->xPointPos[j], this->sidePointMass);
+        swing->yPoints[j] = Follower_Create(&swing->yPointPos[j], this->sidePointMass);
+        swing->xLinks[j] = Link_Create();
+        swing->yLinks[j] = Link_Create();
     }
     return swing;
 }
 
-/* Frees the swing: its side points (func_ov007_020c8440) and links
- * (func_ov007_020c8098), the chain (func_ov007_020c78dc), the chain's
+/* Frees the swing: its side points (Follower_Free) and links
+ * (Link_Free), the chain (PointList_Destroy), the chain's
  * positions and the swing itself. */
 void Ov007Swing::FreeSwing() {
     int i;
     for (i = 0; i < 2; i++) {
-        func_ov007_020c8440(this->xPoints[i]);
-        func_ov007_020c8440(this->yPoints[i]);
-        func_ov007_020c8098(this->xLinks[i]);
-        func_ov007_020c8098(this->yLinks[i]);
+        Follower_Free(this->xPoints[i]);
+        Follower_Free(this->yPoints[i]);
+        Link_Free(this->xLinks[i]);
+        Link_Free(this->yLinks[i]);
     }
-    func_ov007_020c78dc(this->chain);
+    PointList_Destroy(this->chain);
     MenuMem_Free(this->chainPositions);
     MenuMem_Free(this);
 }
@@ -171,11 +171,11 @@ void Ov007Swing::BindToMesh(Ov007Mesh *mesh) {
 
     count = mesh->grid->columns * mesh->grid->rows;
     this->mesh = mesh;
-    this->meshPoint = func_ov007_020c30ac(mesh->verts, count, &this->anchor, -1, 0);
+    this->meshPoint = Math_FindNearestPoint(mesh->verts, count, &this->anchor, -1, 0);
 
     for (i = 0; i < 2; i++) {
-        nearestX = func_ov007_020c30ac(mesh->verts, count, &this->xPointPos[i], -1, 0);
-        nearestY = func_ov007_020c30ac(mesh->verts, count, &this->yPointPos[i], -1, 0);
+        nearestX = Math_FindNearestPoint(mesh->verts, count, &this->xPointPos[i], -1, 0);
+        nearestY = Math_FindNearestPoint(mesh->verts, count, &this->yPointPos[i], -1, 0);
 
         grid = mesh->grid;
         column = FX_ModS32(nearestX, grid->columns);
@@ -183,7 +183,7 @@ void Ov007Swing::BindToMesh(Ov007Mesh *mesh) {
         point = grid->rowLists[row]->items[column];
         oldZ = point->target->z;
         point->target->z = mesh->params.restZ;
-        func_ov007_020c8010(this->xLinks[i], this->xPoints[i], point);
+        Link_Connect(this->xLinks[i], this->xPoints[i], point);
         point->target->z = oldZ;
 
         grid = mesh->grid;
@@ -192,7 +192,7 @@ void Ov007Swing::BindToMesh(Ov007Mesh *mesh) {
         point = grid->rowLists[row]->items[column];
         oldZ = point->target->z;
         point->target->z = mesh->params.restZ;
-        func_ov007_020c8010(this->yLinks[i], this->yPoints[i], point);
+        Link_Connect(this->yLinks[i], this->yPoints[i], point);
         point->target->z = oldZ;
     }
 }
@@ -206,12 +206,12 @@ void Ov007Swing::StepSwing(int shift) {
     s16 nx, ny;
 
     for (i = 0; i < 2; i++) {
-        func_ov007_020c7a84(this->xLinks[i], this->params->sideStiffness,
+        Link_SpringZ(this->xLinks[i], this->params->sideStiffness,
                             this->params->sideDamping);
-        func_ov007_020c80c8(this->xPoints[i], 0, shift);
-        func_ov007_020c7a84(this->yLinks[i], this->params->sideStiffness,
+        Follower_IntegrateZ(this->xPoints[i], 0, shift);
+        Link_SpringZ(this->yLinks[i], this->params->sideStiffness,
                             this->params->sideDamping);
-        func_ov007_020c80c8(this->yPoints[i], 0, shift);
+        Follower_IntegrateZ(this->yPoints[i], 0, shift);
     }
 
     normal = &this->mesh->vertexNormals[this->meshPoint];
@@ -229,8 +229,8 @@ void Ov007Swing::StepSwing(int shift) {
     this->chain->items[0]->target->x = FX_MUL(nx, this->params->normalScale);
     this->chain->items[0]->target->y = FX_MUL(ny, this->params->normalScale);
 
-    func_ov007_020c7560(this->chain, this->params->chainStiffness, this->params->chainDamping);
-    func_ov007_020c7504(this->chain, 0, shift);
+    PointList_StepSprings(this->chain, this->params->chainStiffness, this->params->chainDamping);
+    PointList_Integrate(this->chain, 0, shift);
 }
 
 /* a * b in 20.12 fixed point, truncated. */

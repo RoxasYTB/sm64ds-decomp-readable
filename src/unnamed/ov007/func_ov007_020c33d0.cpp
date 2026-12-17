@@ -5,7 +5,7 @@
 /* Copies a character record's tiles to `offset` in one VRAM target: 0..4
  * the main engine's OBJ, BG0, BG1, BG2 and BG3 characters, 5..9 the sub
  * engine's. */
-void func_ov007_020c33d0(Ov007CharRecord *rec, int target, unsigned int offset) {
+void CharRecord_Load(Ov007CharRecord *rec, int target, unsigned int offset) {
     unsigned int tileSize = rec->is8bpp == 0 ? 0x20 : 0x40;
     unsigned int size = (unsigned int)rec->width * rec->height * tileSize;
     switch (target) {

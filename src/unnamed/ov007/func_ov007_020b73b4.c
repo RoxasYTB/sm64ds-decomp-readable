@@ -1,31 +1,31 @@
 #include "Ov007Display.h"
 #include "Ov007MenuMem.h"
 
-/* The per-record frees; the long-branch veneers (func_ov007_020c105c,
+/* The per-record frees; the long-branch veneers (OamList_Free,
  * 020c05f8, 020c8b04, 020c3544, 020c338c, 020c0a9c) all tail-call the
  * menu's free hook, MenuMem_Free. */
-extern void func_ov007_020c105c(void *p);
-extern void func_ov007_020c05f8(void *p);
+extern void OamList_Free(void *p);
+extern void BgList_Free(void *p);
 extern void Transition_Destroy(void *p);
-extern void func_ov007_020c3544(void *p);
-extern void func_ov007_020c338c(void *p);
-extern void func_ov007_020c121c(void *p);
-extern void func_ov007_020c1180(Ov007OamNode *node);
-extern void func_ov007_020c0a9c(void *p);
+extern void CharRecord_Free(void *p);
+extern void Palette_Free(void *p);
+extern void SpriteBank_Destroy(void *p);
+extern void OamNode_Destroy(Ov007OamNode *node);
+extern void BgLayer_Free(void *p);
 
 /* Frees the display record and everything its tables hold. One untyped
  * `arr` walks all six tables: a typed local per table compiles to different
  * register choices in six words. */
-void func_ov007_020b73b4(Ov007Display *d) {
+void Display_Destroy(Ov007Display *d) {
     void **arr;
     int i;
 
     MenuMem_Free(d->oamMain);
     MenuMem_Free(d->oamSub);
-    func_ov007_020c105c(d->oamListMain);
-    func_ov007_020c105c(d->oamListSub);
-    func_ov007_020c05f8(d->bgListMain);
-    func_ov007_020c05f8(d->bgListSub);
+    OamList_Free(d->oamListMain);
+    OamList_Free(d->oamListSub);
+    BgList_Free(d->bgListMain);
+    BgList_Free(d->bgListSub);
 
     if (d->transitionCount > 0) {
         arr = (void **)d->transitions;
@@ -39,7 +39,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         arr = (void **)d->characters;
         for (i = 0; i < d->characterCount; i++)
             if (arr[i])
-                func_ov007_020c3544(arr[i]);
+                CharRecord_Free(arr[i]);
         MenuMem_Free(arr);
     }
 
@@ -47,7 +47,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         arr = (void **)d->palettes;
         for (i = 0; i < d->paletteCount; i++)
             if (arr[i])
-                func_ov007_020c338c(arr[i]);
+                Palette_Free(arr[i]);
         MenuMem_Free(arr);
     }
 
@@ -55,7 +55,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         arr = (void **)d->spriteBanks;
         for (i = 0; i < d->spriteBankCount; i++)
             if (arr[i])
-                func_ov007_020c121c(arr[i]);
+                SpriteBank_Destroy(arr[i]);
         MenuMem_Free(arr);
     }
 
@@ -63,7 +63,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         arr = (void **)d->oamNodes;
         for (i = 0; i < d->oamNodeCount; i++)
             if (arr[i])
-                func_ov007_020c1180(arr[i]);
+                OamNode_Destroy(arr[i]);
         MenuMem_Free(arr);
     }
 
@@ -71,7 +71,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         arr = (void **)d->bgLayers;
         for (i = 0; i < d->bgLayerCount; i++)
             if (arr[i])
-                func_ov007_020c0a9c(arr[i]);
+                BgLayer_Free(arr[i]);
         MenuMem_Free(arr);
     }
 

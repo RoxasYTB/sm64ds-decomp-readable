@@ -18,7 +18,7 @@ extern void G3_MultTransMtx33(int *a, int *v);
  * (0, half) and (0, -half). The last point is placed `t` (Q12) of the way
  * from the point before it, 0x1000 being the point itself. A one-point path
  * draws a single square at that point. */
-void func_ov007_020c19cc(int count, VecFx32 *pts, int half, int t) {
+void Stroke_DrawRibbon(int count, VecFx32 *pts, int half, int t) {
     int z;
     int nh;
     u32 upperXY;

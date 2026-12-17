@@ -3,13 +3,13 @@
 
 /* The free veneers that sit just ahead of each tween's allocator; both
  * reach the free hook MenuMem_Free with the pointer still in r0. */
-extern void func_ov007_020c8f58(void *p);
-extern void func_ov007_020c9080(void *p);
+extern void VecTween_Free(void *p);
+extern void Tween_Free(void *p);
 
 /* Frees a camera and its three tweens. */
-void func_ov007_020c020c(Ov007Camera *cam) {
-    func_ov007_020c8f58(cam->eyeTween);
-    func_ov007_020c8f58(cam->targetTween);
-    func_ov007_020c9080(cam->distanceTween);
+void Camera_Destroy(Ov007Camera *cam) {
+    VecTween_Free(cam->eyeTween);
+    VecTween_Free(cam->targetTween);
+    Tween_Free(cam->distanceTween);
     MenuMem_Free(cam);
 }

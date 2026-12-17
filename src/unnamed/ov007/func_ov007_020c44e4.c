@@ -2,7 +2,7 @@
 #include "decl_common.h"
 #include "Ov007Sprite.h"
 
-Ov007Sprite *func_ov007_020c44e4(int count) {
+Ov007Sprite *Sprite_Create(int count) {
     Ov007Sprite *p = MenuMem_Alloc(0, 0x88);
     int i;
 
