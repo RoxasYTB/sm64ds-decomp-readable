@@ -620,8 +620,48 @@ def prefix_storage_license(
     )
 
 
+_POPULATION = {}   # readable fork: resolved root -> (file signature, census)
+_REFS = {}         # (id(relocations), module) -> (relocations, refs)
+
+
 def config_population(config_root):
-    """Complete configured identity/relocation census for a particular link tree."""
+    """Complete configured identity/relocation census for a particular link tree.
+
+    readable fork: memoised per process on the symbols.txt/relocs.txt files' paths,
+    sizes and mtimes. verify_owned_sections reached it once per terminal claim and
+    re-read ~900,000 relocation rows each time (~4 s a call). Callers only read it."""
+    root = pathlib.Path(config_root).resolve()
+    files = sorted(root.rglob("symbols.txt")) + sorted(root.rglob("relocs.txt"))
+    signature = tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f in files)
+    cached = _POPULATION.get(root)
+    if cached is not None and cached[0] == signature:
+        return cached[1]
+    census = _config_population(config_root)
+    _POPULATION[root] = (signature, census)
+    return census
+
+
+def _module_refs(relocations, module):
+    """finalize_layout's per-module view of every configured relocation, memoised."""
+    key = (id(relocations), module)
+    cached = _REFS.get(key)
+    if cached is not None and cached[0] is relocations:
+        return cached[1]
+    refs = [
+        dict(
+            site=row["site"] if row["module"] == module else -8,
+            size=row["size"],
+            target=row["target"]
+            if module in row["targetModules"] or "none" in row["targetModules"]
+            else -8,
+        )
+        for row in relocations
+    ]
+    _REFS[key] = (relocations, refs)
+    return refs
+
+
+def _config_population(config_root):
     import tubuild as TB
 
     root = pathlib.Path(config_root)
@@ -725,16 +765,7 @@ def finalize_layout(entry, claim, layout, config_root, target_reader, population
         raise ValueError("terminal fill requires one logical module section")
     _, symbols, relocations = population or config_population(config_root)
     selected = [row for row in symbols if row["module"] == module]
-    refs = [
-        dict(
-            site=row["site"] if row["module"] == module else -8,
-            size=row["size"],
-            target=row["target"]
-            if module in row["targetModules"] or "none" in row["targetModules"]
-            else -8,
-        )
-        for row in relocations
-    ]
+    refs = _module_refs(relocations, module)
     start, end = integer(claim["start"]), integer(claim["end"])
     emitted_end = start + len(layout["bytes"])
     amount = terminal_extent(claim, emitted_end)

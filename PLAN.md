@@ -363,11 +363,11 @@ D3 ov002 and the long tail. Byte-exact data checks plus the SHA-1.
 
 ## 4. Effort (rough)
 
-Measured: a cold `matching` build is 20 minutes on this machine under
-`slot.sh` (6 cores, nice 19; see "Step 0 result"). The incremental time is
-measured in phase 1, and the fast check (phase 1, item 5) is what makes
-agent batches affordable. Renames only recompile the files that use the symbol, but a
-rename in a widely included header recompiles most of the tree.
+Measured under `slot.sh` (6 cores, nice 19, machine shared with video renders):
+cold `matching` 20 min, warm `matching` 6-8 min, `check` 1.5 min when nothing
+recompiles and ~4 min after a rename in `daPly_c.h` (215 files recompile). See
+"Phase 1 result". Renames only recompile the files that spell the name or include
+the header it is in.
 
 | Phase | Agent time | Calendar (6 agents, one build slot) | User time |
 |---|---|---|---|
@@ -439,3 +439,26 @@ SHA-1 1367529f2cb23e76ef295cb1727333ae8f0a6cd7 PASS (retail EU)
 The 1,199 s (20 min) include the strict stock control (a second link of
 the tree with the 447 intact TUs demoted to ROM bytes, ~5 min) and a cold
 compile of all 1,142 sources. The control is cached once it has passed.
+
+## Phase 1 result
+
+2026-12-17, under `slot.sh`, Wine, `-j 12`, every run ending in
+`SHA-1 1367529f2cb23e76ef295cb1727333ae8f0a6cd7 PASS (retail EU)`:
+
+| run | time |
+|---|---|
+| `matching`, cold (step 0) | 1,199 s |
+| `matching`, warm, strict control regenerated (config or tools changed) | 376-470 s |
+| `check`, nothing to recompile, before the prepared-object cache | 216-223 s |
+| `check`, nothing to recompile | 89-97 s |
+| `check` after 2 renames, one in `daPly_c.h` (215 files recompile) | 230 s |
+
+Where a no-change `check` spends its time: preflight and layout gate 5 s, dsd
+delink + lcf 11 s, compile 3 s (all prepared-cache hits), link preparation ~55 s
+(initialized-boundary proof ~35 s, lcf interior rows ~20 s), mwldarm 13-15 s, ROM
+6 s. The link preparation is upstream's and is next in line if `check` needs to get
+faster.
+
+Round trip: `rename.py` there and back leaves an identical tree (git diff empty),
+including through `--replay` on a source file and on a `symbols.txt`.
+

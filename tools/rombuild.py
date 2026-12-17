@@ -1713,6 +1713,7 @@ def main():
         if defined_interior:
             print(f"      lcf: defined {len(defined_interior)} interior row(s) at their ROM "
                   f"address ({', '.join(n for n, _a in defined_interior)})")
+        t_li = time.monotonic() - t_prep - t_ib
         data_provenance_snapshot = None
         if data_provenance_plan:
             try:
@@ -1729,7 +1730,7 @@ def main():
             print(f"      halfword: {report['halfwordText']['patchedObjects']} "
                   f"contribution(s) extended to a word boundary")
         print(f"      link preparation {time.monotonic() - t_prep:.1f}s "
-              f"(initialized boundaries {t_ib:.1f}s)")
+              f"(initialized boundaries {t_ib:.1f}s, lcf interior {t_li:.1f}s)")
         print("[4/6] mwldarm")
         run([*launcher(), str(MW / LD_VERSION / "mwldarm.exe"), *LDFLAGS.split(),
              f"@{BUILD / 'objects.txt'}", str(BUILD / "arm9.lcf"),
