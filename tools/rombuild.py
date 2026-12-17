@@ -42,6 +42,7 @@ import os
 import pathlib
 import re
 import shutil
+import time
 import subprocess
 import sys
 import tempfile
@@ -466,6 +467,28 @@ def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None
     if plan.get("kind") == OI.NOT_A_FUNCTION:
         return None          # nothing to reduce; other gates judge this file
     return plan.get("error")
+
+
+def _prepared_key(object_key, rel, syms, compiler_only, intact_tus, init_srcs):
+    """readable fork, `build.sh check` only: the key of an object AFTER _retarget,
+    _isolate and _empty_table. Those are deterministic in the raw object (its cache
+    key) and this file's slice of the policies, so a renamed symbol elsewhere in the
+    tree no longer re-runs ~100 ms of ELF surgery on every one of the 1,142 objects.
+    `matching` never uses it: there every object is prepared from the raw cache entry,
+    as upstream does. The SHA-1 against retail is the gate either way."""
+    norm = rel.replace("\\", "/")
+    digest = hashlib.sha256()
+    for part in ("readable-prep-1", object_key, norm,
+                 json.dumps((syms or {}).get(rel), sort_keys=True, default=str),
+                 json.dumps((compiler_only or {}).get(norm), sort_keys=True, default=str),
+                 json.dumps((intact_tus or {}).get(norm), sort_keys=True, default=str),
+                 str(bool(init_srcs and rel in init_srcs))):
+        digest.update(part.encode() + b"\0")
+    return digest.hexdigest()
+
+
+def _prepared_path(cache, key):
+    return pathlib.Path(cache.root) / "prepared" / key[:2] / f"{key}.o"
 
 
 def _retarget(obj, rel, init_srcs):
@@ -1323,6 +1346,15 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
            if cache and cache.enabled else None)
     if key is not None:
         deps = cache.manifest(key)
+        prep = None
+        if deps is not None and os.environ.get("SM64DS_FAST_CHECK") == "1" \
+                and data_sink is None:
+            prep = _prepared_path(cache, _prepared_key(
+                cache.object_key(key, deps), rel, syms, compiler_only, intact_tus,
+                init_srcs))
+            if prep.is_file():
+                shutil.copyfile(prep, obj)
+                return rel, None, "hit"
         if deps is not None and cache.fetch(cache.object_key(key, deps), obj):
             err = _retarget(obj, rel, init_srcs)
             if err:
@@ -1333,6 +1365,11 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
             err = _empty_table(rel, obj)
             if err:
                 return rel, err, "error"
+            if prep is not None:
+                prep.parent.mkdir(parents=True, exist_ok=True)
+                tmp = prep.with_suffix(f".{os.getpid()}.tmp")
+                shutil.copyfile(obj, tmp)
+                os.replace(tmp, prep)
             return rel, None, "hit"
 
     # -MD makes mwccarm write out the headers it actually read, which is what lets the
@@ -1632,6 +1669,7 @@ def main():
             print(f"      pinned {vers[stem]:<12} {stem}  (not enrolled - pin inert)")
         failures = []
         outcomes = {}
+        t_cc = time.monotonic()
         if srcs:
             inputs = {"vers": vers, "init_srcs": init_srcs, "syms": syms,
                       "compiler_only": compiler_only, "intact_tus": intact_tus,
@@ -1654,17 +1692,20 @@ def main():
         report["objectCache"]["tuDerived"] = outcomes.get("tu-derived", 0)
         if cache.enabled:
             print(f"      {outcomes.get('hit', 0)} reused from cache, "
-                  f"{report['objectCache']['compiled']} compiled"
+                  f"{report['objectCache']['compiled']} compiled "
+                  f"({time.monotonic() - t_cc:.1f}s)"
                   + (f", {outcomes.get('tu-derived', 0)} prepared from merged TU(s)"
                      if outcomes.get("tu-derived") else ""))
             if outcomes.get("miss") or outcomes.get("uncacheable"):
                 cache.prune(args.cache_max_mb * 1024 * 1024)
         report["phases"].append("mwccarm")
 
+        t_prep = time.monotonic()
         try:
             boundaries = IB.link_plan(list(intact_tus.values()), BUILD / "objects.txt",
                                       BUILD / "arm9.lcf", config_root)
             report["initializedBoundaries"] = boundaries
+            t_ib = time.monotonic() - t_prep
             defined_interior = LI.patch(BUILD / "arm9.lcf", BUILD / "objects.txt", config_root,
                                         initialized_prefixes=boundaries["prefixes"])
         except (OSError, KeyError, TypeError, ValueError) as exc:
@@ -1687,6 +1728,8 @@ def main():
         if report["halfwordText"]["patchedObjects"]:
             print(f"      halfword: {report['halfwordText']['patchedObjects']} "
                   f"contribution(s) extended to a word boundary")
+        print(f"      link preparation {time.monotonic() - t_prep:.1f}s "
+              f"(initialized boundaries {t_ib:.1f}s)")
         print("[4/6] mwldarm")
         run([*launcher(), str(MW / LD_VERSION / "mwldarm.exe"), *LDFLAGS.split(),
              f"@{BUILD / 'objects.txt'}", str(BUILD / "arm9.lcf"),

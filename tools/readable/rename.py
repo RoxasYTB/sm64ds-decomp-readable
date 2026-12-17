@@ -61,6 +61,9 @@ TEXT_SUFFIXES = {".c", ".cpp", ".h", ".hpp", ".inc", ".s", ".txt", ".json", ".js
                  ".tsv", ".yaml", ".yml", ".lcf"}
 
 
+COMMENT = re.compile(r'"(?:\\.|[^"\\\n])*"|//[^\n]*|/\*.*?\*/', re.S)
+
+
 class RenameError(Exception):
     pass
 
@@ -206,6 +209,10 @@ class Plan:
                                 if path.exists() else "")
         return self.cache[path]
 
+    def code(self, path):
+        """The text without its comments (string literals kept), for collision checks."""
+        return COMMENT.sub(lambda m: m[0] if m[0][0] == '"' else " ", self.text(path))
+
     def put(self, path, text):
         if text != self.text(path):
             self.edits[path] = text
@@ -237,9 +244,11 @@ def check_new(new, symbols, plan, allow_word=False):
         if name.split("$", 1)[0] == new or any(c[2] == new for c in components(name)):
             raise RenameError(f"{new!r} already names a symbol ({name})")
     if not allow_word:
+        # In code, not in comments: the evidence comment next to a placeholder often
+        # spells the very name it should get (`data_ov002_0211013c /* St_Walk */`).
         rx = word_re(new)
         for p in source_files():
-            if rx.search(plan.text(p)):
+            if rx.search(plan.text(p)) and rx.search(plan.code(p)):
                 raise RenameError(f"{new!r} already appears in {p.relative_to(REPO)}")
 
 
