@@ -1731,6 +1731,11 @@ def main():
                   f"contribution(s) extended to a word boundary")
         print(f"      link preparation {time.monotonic() - t_prep:.1f}s "
               f"(initialized boundaries {t_ib:.1f}s, lcf interior {t_li:.1f}s)")
+        # the boot code's link symbols (SDK_MAIN_ARENA_LO and friends): retail values
+        # here, layout-following ones in the mod target (tools/modbuild/lcfsyms.py)
+        sys.path.insert(0, str(REPO / "tools" / "modbuild"))
+        import lcfsyms as LCFSYMS
+        LCFSYMS.apply(BUILD / "arm9.lcf")
         print("[4/6] mwldarm")
         run([*launcher(), str(MW / LD_VERSION / "mwldarm.exe"), *LDFLAGS.split(),
              f"@{BUILD / 'objects.txt'}", str(BUILD / "arm9.lcf"),

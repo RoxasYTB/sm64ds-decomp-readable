@@ -7,7 +7,17 @@
 #   and the ROM-data measurement; it also refuses a drop in the number of source-built
 #   functions since the last `matching` PASS (a missing file falls back to retail
 #   bytes and keeps the SHA-1 identical, so the SHA-1 alone cannot see it).
-# build.sh mod: not yet (PLAN.md phase 6).
+# build.sh mod [--prepared]: the relocatable ROM (PLAN.md phase 6), build/sm64ds-mod.nds.
+#   The same compile and objects as `check`, then tools/modbuild/modbuild.py links them
+#   by position (relative pins, overlays at retail + D) instead of at retail addresses.
+#   With nothing changed, its ROM is the retail one too (the SHA-1 is printed).
+# build.sh shift [KINDS] [--pad N] [--prepared]: the shift test, build/sm64ds-shift.nds.
+#   Inserts N bytes (default 0x40) where nothing expects them (KINDS: text = main
+#   .text after the boot code, ov = every overlay's .text, data = .data/.bss of every
+#   module; default text,ov,data), links relocatably, and prints what still assumes a
+#   fixed address (tools/modbuild/audit.py): absolute pins, source literals,
+#   unattributed relocations, and the words that kept their retail value.
+#   --prepared reuses the objects of the last build (no rombuild run).
 #
 # Needs (none of it is in git): the EU dump at the repo root, tools/mwccarm/ and
 # tools/bin/ (dsd 0.11.0), extracted/ (tools/unpack.py + dsd rom extract), Wine,
@@ -31,7 +41,7 @@ RETAIL_SHA1=1367529f2cb23e76ef295cb1727333ae8f0a6cd7
 target="${1:-matching}"; shift || true
 
 case "${target}" in
-matching|check)
+matching|check|mod|shift)
     WINE="${SM64DS_WINE:-$(command -v wine || true)}"
     PY="${SM64DS_PYTHON:-python3}"
     [[ -x "${WINE}" ]] || { echo "!! no wine (set SM64DS_WINE)" >&2; exit 1; }
@@ -57,6 +67,37 @@ matching|check)
     # and the build waits forever on a compile that has already exited.
     "${WINE}" cmd /c exit </dev/null >/dev/null 2>&1 || true
     t0=$(date +%s)
+    if [[ "${target}" == mod || "${target}" == shift ]]; then
+        kinds=""; pad=(); prepared=0
+        while (( $# )); do
+            case "$1" in
+            --prepared) prepared=1 ;;
+            --pad) pad=(--pad "$2"); shift ;;
+            *) kinds="$1" ;;
+            esac
+            shift
+        done
+        if (( ! prepared )); then
+            "${PY}" tools/rombuild.py -j "${JOBS:-$(( $(nproc) * 2 ))}" --fast --no-data-check \
+                --no-check --no-rom
+        fi
+        if [[ "${target}" == mod ]]; then
+            "${PY}" tools/modbuild/modbuild.py
+            rom=build/sm64ds-mod.nds
+        else
+            "${PY}" tools/modbuild/modbuild.py --shift "${kinds:-text,ov,data}" "${pad[@]}"
+            "${PY}" tools/modbuild/audit.py
+            rom=build/sm64ds-shift.nds
+        fi
+        sha=$(sha1sum "${rom}" | cut -d' ' -f1)
+        echo "build time $(( $(date +%s) - t0 )) s"
+        if [[ "${sha}" == "${RETAIL_SHA1}" ]]; then
+            echo "SHA-1 ${sha} (${rom}: identical to retail EU, nothing moved)"
+        else
+            echo "SHA-1 ${sha} (${rom}: no byte contract; boot test: tools/modbuild/boottest.sh)"
+        fi
+        exit 0
+    fi
     fast=(); [[ "${target}" == check ]] && fast=(--fast --no-data-check)
     rm -f build/sm64ds.nds
     "${PY}" tools/rombuild.py -j "${JOBS:-$(( $(nproc) * 2 ))}" "${fast[@]}" "$@"
@@ -68,8 +109,6 @@ matching|check)
     "${PY}" tools/readable/passcount.py "${target}" || exit 1
     echo "SHA-1 ${sha} PASS (retail EU)"
     ;;
-mod)
-    echo "mod target: not yet, see PLAN.md phase 6" >&2; exit 2 ;;
 *)
-    echo "usage: $0 matching|check|mod [rombuild args]" >&2; exit 2 ;;
+    echo "usage: $0 matching|check [rombuild args] | mod [--prepared] | shift [KINDS] [--pad N] [--prepared]" >&2; exit 2 ;;
 esac
