@@ -128,6 +128,7 @@ def main():
         """dsd saw a pointer there (relocs.txt), or the value is a symbol's address."""
         return addr in froms.get(region, ()) or v in starts or (v & 1 and v - 1 in starts)
 
+    checked = not_pointers()
     counts = collections.Counter()
     stuck = []
     for region in ref.bins:
@@ -160,6 +161,8 @@ def main():
                                       "ambiguous: " + ", ".join(f"0x{x:08x}" for x in sorted(e))))
                 elif w == e:
                     counts["moved"] += 1
+                elif w == v and ptr and addr in checked.get(region, ()):
+                    counts["checked"] += 1      # config/modbuild/not-pointers.txt
                 elif w == v and ptr:
                     counts["stuck"] += 1
                     stuck.append((region, keys[k][0], keys[k][1], addr, v, f"want 0x{e:08x}"))
@@ -197,7 +200,8 @@ def main():
     print(f"  ambiguous relocs in gaps    {gap_amb} (module:overlays(...) from cartridge bytes); "
           f"broken in this layout: {counts['ambiguousBroken']}")
     print(f"  address words, moved image  {counts['moved']} moved, {counts['stuck']} stuck at their retail value "
-          f"(+{counts['stuckData']} address-like data with no symbol there), {counts['other']} other, "
+          f"(+{counts['checked']} checked not pointers, +{counts['stuckData']} address-like data with no symbol there), "
+          f"{counts['other']} other, "
           f"ambiguous pointers {counts['ambiguousOk']} ok / {counts['ambiguousBroken']} broken")
     for (r, o, s, a, v, n) in stuck[:args.list]:
         print(f"    stuck {r:5s} retail 0x{a:08x} {o}({s}): 0x{v:08x} {n}")
@@ -205,6 +209,16 @@ def main():
         print(f"    ... {len(stuck) - args.list} more in {args.json}")
     if by_obj:
         print("  stuck words by object: " + ", ".join(f"{k} {v}" for k, v in by_obj.most_common(12)))
+
+
+def not_pointers():
+    """{REGION: {retail addresses}} of config/modbuild/not-pointers.txt."""
+    out = {}
+    for l in (REPO / "config" / "modbuild" / "not-pointers.txt").read_text(encoding="utf-8").splitlines():
+        p = l.split()
+        if p and not p[0].startswith("#"):
+            out.setdefault(p[0], set()).add(int(p[1], 16))
+    return out
 
 
 def reloc_froms():

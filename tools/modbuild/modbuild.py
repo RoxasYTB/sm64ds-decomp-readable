@@ -132,10 +132,11 @@ def parents_of(lcf_text):
 
 def insert_padding(text, kinds, pad):
     """`. = . + pad;` where nothing in the retail ROM expects bytes:
-       text: in main's .text right after the boot objects (init_cp15, the last
-             crt0 object: the entry point and the secure area stay put), and
-       ov:   at the start of every overlay's .text,
-       data: at the start of main's .data and .bss and of every overlay's."""
+       text:   in main's .text right after the boot objects (init_cp15, the last
+               crt0 object: the entry point and the secure area stay put),
+       data:   at the start of main's .data and .bss,
+       ov:     at the start of every overlay's .text,
+       ovdata: at the start of every overlay's .data and .bss."""
     n = 0
     lines = text.split("\n")
     out = []
@@ -147,7 +148,9 @@ def insert_padding(text, kinds, pad):
             hit = True
         if "ov" in kinds and re.fullmatch(r"OV\d{3}_TEXT_START = \.;", s):
             hit = True
-        if "data" in kinds and re.fullmatch(r"(ARM9|OV\d{3})_(DATA|BSS)_START = \.;", s):
+        if "data" in kinds and re.fullmatch(r"ARM9_(DATA|BSS)_START = \.;", s):
+            hit = True
+        if "ovdata" in kinds and re.fullmatch(r"OV\d{3}_(DATA|BSS)_START = \.;", s):
             hit = True
         if hit:
             out.append(f"        . = . + 0x{pad:x};")
@@ -289,13 +292,13 @@ def make_rom(final, rom_out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--shift", default="", help="comma list: text, ov, data (the shift test)")
+    ap.add_argument("--shift", default="", help="comma list: text, data, ov, ovdata (the shift test)")
     ap.add_argument("--pad", type=lambda x: int(x, 0), default=0x40)
     ap.add_argument("--rom-out")
     ap.add_argument("--report", default=str(MOD / "report.json"))
     args = ap.parse_args()
     kinds = {k for k in args.shift.split(",") if k}
-    unknown = kinds - {"text", "ov", "data"}
+    unknown = kinds - {"text", "data", "ov", "ovdata"}
     if unknown:
         ap.error(f"unknown --shift kinds {sorted(unknown)}")
     rom_out = pathlib.Path(args.rom_out or (BUILD / ("sm64ds-shift.nds" if kinds else "sm64ds-mod.nds")))

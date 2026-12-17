@@ -13,10 +13,11 @@
 #   With nothing changed, its ROM is the retail one too (the SHA-1 is printed).
 # build.sh shift [KINDS] [--pad N] [--prepared]: the shift test, build/sm64ds-shift.nds.
 #   Inserts N bytes (default 0x40) where nothing expects them (KINDS: text = main
-#   .text after the boot code, ov = every overlay's .text, data = .data/.bss of every
-#   module; default text,ov,data), links relocatably, and prints what still assumes a
-#   fixed address (tools/modbuild/audit.py): absolute pins, source literals,
-#   unattributed relocations, and the words that kept their retail value.
+#   .text after the boot code, data = main .data/.bss, ov = every overlay's .text,
+#   ovdata = every overlay's .data/.bss; default all four), links relocatably, and
+#   prints what still assumes a fixed address (tools/modbuild/audit.py): absolute
+#   pins, source literals, unattributed relocations, and the words that kept their
+#   retail value.
 #   --prepared reuses the objects of the last build (no rombuild run).
 #
 # Needs (none of it is in git): the EU dump at the repo root, tools/mwccarm/ and
@@ -85,7 +86,7 @@ matching|check|mod|shift)
             "${PY}" tools/modbuild/modbuild.py
             rom=build/sm64ds-mod.nds
         else
-            "${PY}" tools/modbuild/modbuild.py --shift "${kinds:-text,ov,data}" "${pad[@]}"
+            "${PY}" tools/modbuild/modbuild.py --shift "${kinds:-text,data,ov,ovdata}" "${pad[@]}"
             "${PY}" tools/modbuild/audit.py
             rom=build/sm64ds-shift.nds
         fi
