@@ -6245,9 +6245,13 @@ def cmd_linkcheck(args):
                                 str(scratch / "final_link.o"), "--config",
                                 str(profile["configYaml"])], "dsd rom config")
         if ok:
+            # readable fork: the two container facts dsd drops (tools/readable/romfix.py)
+            sys.path.insert(0, str(REPO / "tools" / "readable"))
+            import romfix as _ROMFIX
+            _ROMFIX.restore_overlay_signing(scratch / "build")
             ok, out, dt2 = _run_dsd([str(RB.DSD), "rom", "build", "--config",
                                      str(scratch / "build" / "rom_config.yaml"),
-                                     "--rom", str(rom_out)], "dsd rom build",
+                                     "--rom", str(rom_out), *_ROMFIX.bios_args()], "dsd rom build",
                                     quiet_patterns=("Compressing arm9 overlay",))
             dt += dt2
         rom_ok = ok
@@ -6257,6 +6261,12 @@ def cmd_linkcheck(args):
             print(f"      ok ({dt:.1f}s) -> {rom_out.relative_to(REPO).as_posix()}  "
                   f"{rom_out.stat().st_size} bytes  sha256 {digest}")
             report["rom"] = {"bytes": rom_out.stat().st_size, "sha256": digest}
+            retail = REPO / "Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds"
+            if retail.is_file():
+                report["rom"]["matchesRetailRom"] = (
+                    hashlib.sha256(retail.read_bytes()).hexdigest() == digest)
+                print(f"      vs the retail EU ROM: "
+                      f"{'IDENTICAL' if report['rom']['matchesRetailRom'] else 'DIFFERS'}")
             stock = REPO / "build" / "sm64ds.nds"
             if stock.is_file():
                 same = hashlib.sha256(stock.read_bytes()).hexdigest() == digest

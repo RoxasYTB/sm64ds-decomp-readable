@@ -219,6 +219,7 @@ def prepare_intact_link_verification(entries, jobs=4):
             f"admitted={sorted(admitted_module_sets)!r}, "
             f"control={json.dumps(diagnostics, sort_keys=True)}")
     if baseline["matchesStockRom"] is not True \
+            and baseline.get("matchesRetailRom") is not True \
             and admitted_roms != {baseline["romSha256"]}:
         raise ProductionTuError(
             "strict post-promotion control has no same-worker stock-ROM comparison "
@@ -308,6 +309,9 @@ def _strict_baseline(expected_intact=None):
         "symbolErrors": sorted(set(base_errors)),
         "romSha256": rom["sha256"],
         "matchesStockRom": compared,
+        # readable fork: a control ROM byte-identical to the retail cartridge is the
+        # strongest same-worker proof there is (tools/readable/romfix.py)
+        "matchesRetailRom": rom.get("matchesRetailRom"),
         "moduleSetSha256": module_set_sha,
     }
 

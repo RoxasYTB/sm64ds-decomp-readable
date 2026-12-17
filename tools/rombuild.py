@@ -1756,10 +1756,16 @@ def main():
             print("[5/6] dsd rom config + rom build")
             run([str(DSD), "rom", "config", "--elf", str(BUILD / "final_link.o"),
                  "--config", str(config_yaml)], "dsd rom config")
+            # readable fork: the two container facts dsd drops (tools/readable/romfix.py)
+            sys.path.insert(0, str(REPO / "tools" / "readable"))
+            import romfix as ROMFIX
+            ROMFIX.restore_overlay_signing(BUILD / "build")
             cmd = [str(DSD), "rom", "build", "--config",
                    str(BUILD / "build" / "rom_config.yaml"), "--rom", rom_out]
             if args.arm7_bios:
                 cmd += ["--arm7-bios", args.arm7_bios]
+            else:
+                cmd += ROMFIX.bios_args()
             run(cmd, "dsd rom build", quiet_patterns=("Compressing arm9 overlay",))
             print(f"      -> {rom_out}")
             report["phases"].append("dsd rom build")

@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# build.sh matching [rombuild args]: the EU ROM, byte for byte, then its SHA-1 check.
+# build.sh mod: not yet (PLAN.md phase 6).
+#
+# Needs (none of it is in git): the EU dump at the repo root, tools/mwccarm/ and
+# tools/bin/ (dsd 0.11.0), extracted/ (tools/unpack.py + dsd rom extract), Wine,
+# and your own ARM7 BIOS for the secure-area CRC (tools/readable/romfix.py).
+#   SM64DS_WINE      wine binary            (default: wine on PATH)
+#   WINEPREFIX       its prefix             (default: Wine's own)
+#   SM64DS_PYTHON    python with ndspy, capstone, pyelftools (default: python3)
+#   SM64DS_ARM7_BIOS ARM7 BIOS dump, 16 KiB (required for a SHA-1 match)
+#   JOBS             parallel compiles      (default: 2 x nproc)
+#
+# The compiler runs under Wine, never wibo: wibo changes how mwccarm b56 lowers
+# some switch statements (PLAN.md, step 0). build/objcache does not key on the
+# launcher, so this script wipes build/ when the launcher changes.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+RETAIL="Super Mario 64 DS (Europe) (En,Fr,De,Es,It).nds"
+RETAIL_SHA1=1367529f2cb23e76ef295cb1727333ae8f0a6cd7
+target="${1:-matching}"; shift || true
+
+case "${target}" in
+matching)
+    WINE="${SM64DS_WINE:-$(command -v wine || true)}"
+    PY="${SM64DS_PYTHON:-python3}"
+    [[ -x "${WINE}" ]] || { echo "!! no wine (set SM64DS_WINE)" >&2; exit 1; }
+    [[ -f "${RETAIL}" ]] || { echo "!! no EU dump at the repo root: ${RETAIL}" >&2; exit 1; }
+    [[ -f "${SM64DS_ARM7_BIOS:-}" ]] || echo "!! SM64DS_ARM7_BIOS not set: the header CRCs, so the SHA-1, will differ" >&2
+    export WINEDEBUG=-all SM64DS_WINE="${WINE}"
+    export MWCCARM_LAUNCHER="${PWD}/tools/readable/wine-launch.sh"
+    mkdir -p build
+    if [[ -f build/.launcher && "$(cat build/.launcher)" != "${WINE}" ]]; then
+        echo "launcher changed: wiping build/ (the object cache does not key on it)"
+        rm -rf build && mkdir -p build
+    fi
+    echo "${WINE}" > build/.launcher
+    # A build fills src/data/arm9/* with ROM bytes in place and restores them at exit
+    # (tools/cartridge_resources.py). A killed build leaves them filled: restore here
+    # and on any exit, so ROM data can never be committed.
+    restore_placeholders() { git diff --quiet -- src/data/arm9 || git checkout -- src/data/arm9; }
+    restore_placeholders
+    trap restore_placeholders EXIT
+    "$(dirname "${WINE}")/wineserver" -p60 2>/dev/null || true
+    # Boot the prefix's services now, with no pipe attached. Otherwise the first
+    # compiles start them, they inherit that compile's stdout pipe and keep it open,
+    # and the build waits forever on a compile that has already exited.
+    "${WINE}" cmd /c exit </dev/null >/dev/null 2>&1 || true
+    t0=$(date +%s)
+    "${PY}" tools/rombuild.py -j "${JOBS:-$(( $(nproc) * 2 ))}" "$@"
+    sha=$(sha1sum build/sm64ds.nds | cut -d' ' -f1)
+    echo "build time $(( $(date +%s) - t0 )) s"
+    if [[ "${sha}" == "${RETAIL_SHA1}" ]]; then
+        echo "SHA-1 ${sha} PASS (retail EU)"
+    else
+        echo "SHA-1 ${sha} FAIL (retail EU is ${RETAIL_SHA1})"; exit 1
+    fi
+    ;;
+mod)
+    echo "mod target: not yet, see PLAN.md phase 6" >&2; exit 2 ;;
+*)
+    echo "usage: $0 matching|mod [rombuild args]" >&2; exit 2 ;;
+esac
