@@ -131,6 +131,7 @@ def main():
     checked = not_pointers()
     counts = collections.Counter()
     stuck = []
+    others = []
     for region in ref.bins:
         a_img, b_img = ref.image(region), new.image(region)
         if not a_img or not b_img:
@@ -144,7 +145,7 @@ def main():
                 v = struct.unpack_from("<I", a_img, addr - a0)[0]
                 if not (0x01FF8000 <= v < 0x023C4000):
                     continue
-                e = expected(v, region)
+                e = expected(v, froms.get(region, {}).get(addr) or region)
                 if e is None or e == v:
                     continue
                 nb = ns[k] + addr - lo - b0
@@ -154,6 +155,9 @@ def main():
                 ptr = pointer_like(region, addr, v)
                 if isinstance(e, frozenset):
                     if not ptr:
+                        continue
+                    if addr in checked.get(region, ()):
+                        counts["checked"] += 1
                         continue
                     counts["ambiguousOk" if w in e else "ambiguousBroken"] += 1
                     if w not in e:
@@ -169,7 +173,8 @@ def main():
                 elif w == v:
                     counts["stuckData"] += 1    # address-like, but no symbol there: data
                 else:
-                    counts["other"] += 1
+                    counts["other"] += 1        # moved, but not by its own module's shift
+                    others.append((region, keys[k][0], keys[k][1], addr, v, f"now 0x{w:08x}, want 0x{e:08x}"))
 
     # the static parts of the list
     sites, comments = srcaddr.scan()
@@ -184,6 +189,8 @@ def main():
         "words": dict(counts),
         "stuck": [dict(region=r, obj=o, sec=s, retail=f"0x{a:08x}", value=f"0x{v:08x}", note=n)
                   for r, o, s, a, v, n in stuck],
+        "other": [dict(region=r, obj=o, sec=s, retail=f"0x{a:08x}", value=f"0x{v:08x}", note=n)
+                  for r, o, s, a, v, n in others],
     }
     pathlib.Path(args.json).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
 
@@ -205,6 +212,8 @@ def main():
           f"ambiguous pointers {counts['ambiguousOk']} ok / {counts['ambiguousBroken']} broken")
     for (r, o, s, a, v, n) in stuck[:args.list]:
         print(f"    stuck {r:5s} retail 0x{a:08x} {o}({s}): 0x{v:08x} {n}")
+    for (r, o, s, a, v, n) in others[:args.list]:
+        print(f"    other {r:5s} retail 0x{a:08x} {o}({s}): 0x{v:08x} {n}")
     if len(stuck) > args.list:
         print(f"    ... {len(stuck) - args.list} more in {args.json}")
     if by_obj:
@@ -222,13 +231,19 @@ def not_pointers():
 
 
 def reloc_froms():
-    """{REGION: {retail from addresses}}: where relocs.txt says a pointer is."""
+    """{REGION: {retail from address: target region or None}}: where relocs.txt
+    says a pointer is, and into which module when it names one."""
     root = REPO / "config" / "arm9"
     out = {}
     for m, region in [(root, "ARM9"), (root / "itcm", "ITCM"), (root / "dtcm", "DTCM")] + \
             [(p, p.name.upper()) for p in sorted((root / "overlays").iterdir())]:
-        out[region] = {int(x, 16) for x in re.findall(r"^from:0x(\w+)", (m / "relocs.txt").read_text(
-            encoding="utf-8"), re.M)}
+        rows = {}
+        for a, mod in re.findall(r"^from:0x(\w+) .*module:(\S+)", (m / "relocs.txt").read_text(
+                encoding="utf-8"), re.M):
+            o = re.fullmatch(r"overlay\((\d+)\)", mod)
+            rows[int(a, 16)] = f"OV{int(o[1]):03d}" if o else {"main": "ARM9", "itcm": "ITCM",
+                                                              "dtcm": "DTCM"}.get(mod)
+        out[region] = rows
     return out
 
 
