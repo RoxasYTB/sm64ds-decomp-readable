@@ -96,7 +96,7 @@ Ov007SpriteBank *func_ov007_020c9688(int arg) {
         cnt = *p;
         p = p + 4;
         cell = &s->cells[i];
-        cell->oam = func_ov007_020c3df4(name, cnt * 6);
+        cell->oam = MenuMem_Alloc(name, cnt * 6);
         cell->count = cnt;
         for (j = 0; j < cnt; j++) {
             s16 x;

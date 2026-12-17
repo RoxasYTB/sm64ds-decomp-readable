@@ -1,4 +1,4 @@
-/* unit020c1db0 -- ov007 unit 0x020c1db0..0x020c2090: 4 functions, .text + .data.
+/* dsmt_touch -- ov007 unit 0x020c1db0..0x020c2090: 4 functions, .text + .data.
  *
  * The title menu's touch-panel record: once-per-frame sampling and button-like
  * press/release/drag state, plus its create, clear and destroy entry points.
@@ -14,18 +14,20 @@
 #include "Ov007Touch.h"
 #include "Ov007MenuMem.h"
 
-extern char data_ov007_02103240[];
-void func_ov007_020c2024(Ov007Touch *t);
+extern char gTouchHeapName[];
+void Touch_Reset(Ov007Touch *t);
 
-// @symbol func_ov007_020c2068
-Ov007Touch *func_ov007_020c2068(void) {
-    Ov007Touch *t = func_ov007_020c3df4(data_ov007_02103240, sizeof(Ov007Touch));
-    func_ov007_020c2024(t);
+/* Allocates ("touch_panel") and clears a touch record. */
+// @symbol Touch_Create
+Ov007Touch *Touch_Create(void) {
+    Ov007Touch *t = MenuMem_Alloc(gTouchHeapName, sizeof(Ov007Touch));
+    Touch_Reset(t);
     return t;
 }
 
-// @symbol func_ov007_020c2024
-void func_ov007_020c2024(Ov007Touch *t) {
+/* Clears a touch record's counters, points and flags. */
+// @symbol Touch_Reset
+void Touch_Reset(Ov007Touch *t) {
     t->heldFrames = 0;
     t->releasedFrames = 0;
     t->countdown = 0;
@@ -39,13 +41,15 @@ void func_ov007_020c2024(Ov007Touch *t) {
     t->pad_40 = -1;
 }
 
-// @symbol func_ov007_020c2018
-void func_ov007_020c2018(void *p) {
-    func_ov007_020c3d1c(p);
+/* Frees a touch record. */
+// @symbol Touch_Destroy
+void Touch_Destroy(void *p) {
+    MenuMem_Free(p);
 }
 
-// @symbol func_ov007_020c1db0
-void func_ov007_020c1db0(Ov007Touch *a, TPData *b) {
+/* Samples the touch panel (or takes `b`) once per frame and updates press, hold, release and drag. */
+// @symbol Touch_Update
+void Touch_Update(Ov007Touch *a, TPData *b) {
     a->prev = a->cur;
     a->cur = a->raw;
     if (b == 0) {
@@ -120,4 +124,4 @@ void func_ov007_020c1db0(Ov007Touch *a, TPData *b) {
         a->countdown = 0;
 }
 
-char data_ov007_02103240[] = "touch_panel";
+char gTouchHeapName[] = "touch_panel";

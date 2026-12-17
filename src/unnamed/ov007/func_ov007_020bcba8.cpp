@@ -5,11 +5,11 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 
-extern "C" void *func_ov007_020b3f20(int n);
+extern "C" void *FileCache_Get(int n);
 extern void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1,
                           int plane2, void *bank);
 extern void func_ov007_020c32e8(Ov007Palette *pal, int target, unsigned int row, int skip);
-extern "C" void func_ov007_020b3edc(int r0);
+extern "C" void FileCache_Release(int r0);
 extern void func_ov007_020bcdb8(int idx);
 extern void func_ov007_020c33d0(Ov007CharRecord *rec, int target, unsigned int offset);
 extern void MenuText_LoadFontPalette(void);
@@ -27,7 +27,7 @@ extern "C" void func_ov007_020bcba8(int idx) {
     case 0:
         return;
     case 1: {
-        void *sheet = func_ov007_020b3f20(0x25);
+        void *sheet = FileCache_Get(0x25);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
         void *messages = g->settings->bootArgs->messages;
@@ -36,17 +36,17 @@ extern "C" void func_ov007_020bcba8(int idx) {
 
         GX_LoadOBJ(s->characters[1]->tiles, 0, 0x2000);
         func_ov007_020c32e8(s->palettes[1], 0, 0, 0);
-        GX_LoadOBJ(func_ov007_020b3f20(0x2c), 0x2000, 0x2000);
+        GX_LoadOBJ(FileCache_Get(0x2c), 0x2000, 0x2000);
         /* file 0x2d is 16-colour rows; its row 6 becomes OBJ palette 15 */
-        GX_LoadOBJPltt(((const u16(*)[16])func_ov007_020b3f20(0x2d))[6], 0x1e0, 0x20);
-        func_ov007_020b3edc(0x2c);
-        func_ov007_020b3edc(0x2d);
+        GX_LoadOBJPltt(((const u16(*)[16])FileCache_Get(0x2d))[6], 0x1e0, 0x20);
+        FileCache_Release(0x2c);
+        FileCache_Release(0x2d);
 
         langFile = gMenuWork->settings->language + 0x25;
-        GX_LoadBG3Char(func_ov007_020b3f20(langFile), 0, 0x4000);
-        GX_LoadBGPltt(func_ov007_020b3f20(0x2b), 0, 0x200);
-        func_ov007_020b3edc(langFile);
-        func_ov007_020b3edc(0x2b);
+        GX_LoadBG3Char(FileCache_Get(langFile), 0, 0x4000);
+        GX_LoadBGPltt(FileCache_Get(0x2b), 0, 0x200);
+        FileCache_Release(langFile);
+        FileCache_Release(0x2b);
 
         func_ov007_020bcdb8(1);
         func_ov007_020c33d0(s->characters[0], 8, 0);
@@ -54,7 +54,7 @@ extern "C" void func_ov007_020bcba8(int idx) {
         MenuText_LoadFontPalette();
     } break;
     case 3: {
-        void *sheet = func_ov007_020b3f20(0x25);
+        void *sheet = FileCache_Get(0x25);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
         int mainBg3 = (int)G2_GetBG3CharPtr();

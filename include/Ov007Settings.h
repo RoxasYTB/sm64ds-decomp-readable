@@ -5,20 +5,20 @@
 
 /* Reconstructed names and layout, not an original class identity. */
 
-/* func_ov007_020b7138's second argument: dScDSMT_c's byte-packed
+/* StartMenu's second argument: dScDSMT_c's byte-packed
  * download-play table (data_0209b340). dScDSMT_c fills it before the menu
  * starts (func_ov007_020cc168, one save slot at a time) and reads bootFlags
  * back when it ends. */
 typedef struct Ov007BootArgs {
     /* 0x00: bit 0 picks the first figure, bits 1-2 and 3-4 the two stroke
-     * stages (func_ov007_020b7138); func_ov007_020b6f4c's on the way out */
+     * stages (StartMenu); Menu_Shutdown's on the way out */
     int bootFlags;
     /* 0x04: dScDSMT_c::InitResources stores 1 here (when gSoftResetPending is
      * set), CleanupResources 2 */
     int status;
     /* 0x08: the sound-mode option, 0..2; func_ov007_020cc168 maps
      * GetSoundMode 0/1/2 to 1/2/0, func_ov007_020b64a8 steps it and
-     * func_ov007_020b7eec shows its message */
+     * DrawSoundAndBacklightText shows its message */
     u8 soundModeItem;
     /* 0x09: the backlight setting (gBacklightEnabled); picks which of menu
      * items 0xc and 0xd is live */
@@ -38,7 +38,7 @@ typedef struct Ov007BootArgs {
      * message file Message.cpp reads */
     void *messages;
 #ifdef __cplusplus
-    void func_ov007_020b7eec();
+    void DrawSoundAndBacklightText();
 #endif
 } Ov007BootArgs;
 
@@ -52,7 +52,7 @@ typedef char Ov007BootArgs_size_must_be_0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 :
 /* The 0x3c-byte record func_ov007_020b6a84 allocates (Ov007Work's
  * settings). */
 typedef struct Ov007Settings {
-    Ov007BootArgs *bootArgs; /* 0x00: func_ov007_020b7138's second argument */
+    Ov007BootArgs *bootArgs; /* 0x00: StartMenu's second argument */
     /* 0x04: per save file, its star total, -1 for an unused file
      * (func_ov007_020aec00) */
     s16 starCounts[3];
@@ -62,7 +62,7 @@ typedef struct Ov007Settings {
      * (0x15), as func_ov007_020b066c stores them */
     u8 filesFailed;
     u8 minigamesFailed;
-    /* 0x39: func_ov007_020b7d94's kind, the window menu state 9 opens before
+    /* 0x39: MessageWindow_Open's kind, the window menu state 9 opens before
      * the choice goes through (func_ov007_020b0834); 0 = none */
     u8 dialogKind;
     u8 language; /* 0x3a: func_ov007_020b6a84 seeds it from the owner-info language */
@@ -71,17 +71,17 @@ typedef struct Ov007Settings {
 
 typedef char Ov007Settings_size_must_be_0x3c[sizeof(Ov007Settings) == 0x3c ? 1 : -1];
 
-/* func_ov007_020b7138's first argument: the hooks dScDSMT_c hands the menu
+/* StartMenu's first argument: the hooks dScDSMT_c hands the menu
  * (data_ov007_02103290). */
 struct Ov007MenuHooks {
     int alloc;               /* 0x00: installed by MenuMem_SetAllocHook */
     int free;                /* 0x04: MenuMem_SetFreeHook */
     int query;               /* 0x08: MenuMem_SetMaxAllocSizeHook */
-    int fileLoad;            /* 0x0c: func_ov007_020b4100 */
-    int fileRelease;         /* 0x10: func_ov007_020b4100 */
+    int fileLoad;            /* 0x0c: FileCache_Init */
+    int fileRelease;         /* 0x10: FileCache_Init */
     int (*callback)(int id); /* 0x14: becomes the work block's callback */
 #ifdef __cplusplus
-    int func_ov007_020b7138(Ov007BootArgs *bootArgs);
+    int StartMenu(Ov007BootArgs *bootArgs);
 #endif
 };
 

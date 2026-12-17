@@ -1,9 +1,9 @@
 //cpp
-/* unit020bd4e8 -- ov007 unit 0x020bd4e8..0x020bd9e4: 5 functions, .text only.
+/* dsmt_menu_gfx -- ov007 unit 0x020bd4e8..0x020bd9e4: 5 functions, .text only.
  *
  * The title menu's display-engine setup helpers. They carry no state: each
  * programs the main/sub graphics engines, VRAM banks, background modes or
- * capture registers that the menu work dispatcher in unit020b6eb4 calls.
+ * capture registers that the menu work dispatcher in dsmt_menu_main calls.
  * ov007 records no original file or class name for the group, so the file
  * keeps the unit<addr> name.
  *

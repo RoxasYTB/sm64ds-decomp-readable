@@ -157,10 +157,10 @@ extern int gGlobalTimer;
 extern u8 gVsExitingCourse;
 extern u8 gMeterCounterSlideState;
 extern u8 gZoomButtonActiveTimer;
-extern OamAttr *data_ov001_020abd98[];
-extern OamAttr *data_ov001_020ac218[];
-extern OamAttr *data_ov001_020ac64c[];
-extern OamAttr *data_ov001_020acb68[];
+extern OamAttr *gControllerModeTextsEs[];
+extern OamAttr *gControllerModeTextsIt[];
+extern OamAttr *gControllerModeTextsDe[];
+extern OamAttr *gControllerModeTextsFr[];
 }
 
 /* The level-state globals the stage's free functions below read and write: the
@@ -1284,22 +1284,22 @@ void dScStage_c::PS_Render() {
             OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0);
         }
         if (GetOwnerLanguage() == 5) {
-            OAM::Render(0, data_ov001_020abd98[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
+            OAM::Render(0, gControllerModeTextsEs[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
         if (GetOwnerLanguage() == 4) {
-            OAM::Render(0, data_ov001_020ac218[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
+            OAM::Render(0, gControllerModeTextsIt[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
         if (GetOwnerLanguage() == 3) {
-            OAM::Render(0, data_ov001_020ac64c[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
+            OAM::Render(0, gControllerModeTextsDe[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
         if (GetOwnerLanguage() == 2) {
-            OAM::Render(0, data_ov001_020acb68[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
+            OAM::Render(0, gControllerModeTextsFr[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
@@ -3939,7 +3939,7 @@ void dScStage_c::OnPendingDestroy() {
 
 void func_020391f0(void);
 extern "C" void func_0203083c(void);
-void func_ov001_020aaf40(void);
+void CapIconMgr_Update(void);
 int dScStage_c::Render() {
     if (((gVsExitScreenActive | (gGamePaused | data_0209f20c)) & 0xff) == 0) {
         StageArea *area = mAreas;
@@ -3978,7 +3978,7 @@ int dScStage_c::Render() {
         }
     }
     dCc_c::Process();
-    func_ov001_020aaf40();
+    CapIconMgr_Update();
     {
         int positionXor = 0;
         int wingBits = 0;
@@ -4523,7 +4523,7 @@ int LoadArchive(int idx);
 int func_020308a8(void);
 void func_0203b9b4(int *p, int v);
 }
-void func_ov001_020ab2e4(void);
+void CapIconMgr_ResetLists(void);
 
 int dScStage_c::InitResources() {
 
@@ -4675,7 +4675,7 @@ int dScStage_c::InitResources() {
                 data_0209f3e8[i] = 0;
             }
         }
-        func_ov001_020ab2e4();
+        CapIconMgr_ResetLists();
         {
             int i;
             for (i = 0; i < 8; i++) {

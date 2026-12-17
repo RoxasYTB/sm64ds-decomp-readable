@@ -9,7 +9,7 @@ extern void func_ov007_020c937c(void *state);
 void func_ov007_020adbc8(Ov007LayerSlot *slot) {
     unsigned char kind = slot->kind;
     if (kind == 1 || kind == 5)
-        func_ov007_020c3d1c(slot->layer->screen);
+        MenuMem_Free(slot->layer->screen);
     func_ov007_020c937c(slot->state);
-    func_ov007_020c3d1c(slot);
+    MenuMem_Free(slot);
 }

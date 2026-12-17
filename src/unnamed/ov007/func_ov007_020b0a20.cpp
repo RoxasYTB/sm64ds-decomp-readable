@@ -18,8 +18,8 @@ extern "C" void func_ov007_020b1fa4(int preset);
 extern "C" void func_ov007_020b0da0(Ov007Figure *figure);
 extern "C" void func_ov007_020c0638(void *layer, int x, int y, unsigned short tile);
 extern void MenuText_ClearMainPlane(void);
-extern "C" int func_ov007_020bdeb0(int idx);
-extern void func_ov007_020bde70(int idx, int arg);
+extern "C" int MenuSound_Play(int idx);
+extern void MenuSound_Stop(int idx, int arg);
 extern "C" void func_ov007_020b131c(void);
 
 /* states[1]'s state 11 (func_ov007_020b0548), the figure's opening
@@ -48,8 +48,8 @@ extern "C" void func_ov007_020b0a20(void) {
         RequestScreenFade(4, 6, 0);
         func_ov007_020b1fa4(4);
         gMenuWork->figure->update = func_ov007_020b0da0;
-        gMenuWork->figure->func_ov007_020be980(1, 0);
-        gMenuWork->figure->func_ov007_020be964();
+        gMenuWork->figure->StartAnim(1, 0);
+        gMenuWork->figure->HoldAnim();
         func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MenuText_ClearMainPlane();
         model->scale.z = (func_ov007_020aebac() == 0) ? 0xDAC : 0x1770;
@@ -58,10 +58,10 @@ extern "C" void func_ov007_020b0a20(void) {
     }
     if (ticks == 1) {
         if (noSaveFiles != 0) {
-            func_ov007_020bdeb0(0x32);
+            MenuSound_Play(0x32);
             gMenuWork->itemNodes[8]->item->state->requestedState = 0;
         } else {
-            func_ov007_020bdeb0(0x33);
+            MenuSound_Play(0x33);
         }
     }
     if (ticks == 30) {
@@ -69,7 +69,7 @@ extern "C" void func_ov007_020b0a20(void) {
     }
     if (gMenuWork->figure->update == 0) {
         if (model->boneAnim->state != 0) {
-            gMenuWork->figure->func_ov007_020be980(1, 0);
+            gMenuWork->figure->StartAnim(1, 0);
         } else if (noSaveFiles != 0) {
             /* scale falls from 0x1770 to 0xdac over frames 0x10..0x14 */
             int shrink = RangeRatio(model->boneAnim->frame, 0x10, 0x14);
@@ -92,11 +92,11 @@ extern "C" void func_ov007_020b0a20(void) {
         done = 1;
         startFade = 1;
         if (noSaveFiles != 0) {
-            func_ov007_020bde70(0x32, 0x1E);
+            MenuSound_Stop(0x32, 0x1E);
         } else {
-            func_ov007_020bde70(0x33, 0x1E);
+            MenuSound_Stop(0x33, 0x1E);
         }
-        gMenuWork->figure->func_ov007_020be964();
+        gMenuWork->figure->HoldAnim();
         model->boneAnim->framePos = (model->boneAnim->frameCount - 1) << 12;
     }
     if (startFade != 0) {

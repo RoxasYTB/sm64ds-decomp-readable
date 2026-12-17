@@ -15,10 +15,10 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     struct ModelComponents *mc;
     int n;
 
-    m = func_ov007_020c3df4(0, sizeof(Ov007Model));
-    m->model = func_ov007_020c3df4(0, sizeof(struct ModelComponents));
+    m = MenuMem_Alloc(0, sizeof(Ov007Model));
+    m->model = MenuMem_Alloc(0, sizeof(struct ModelComponents));
     mc = m->model;
-    m->materialTexParams = func_ov007_020c3df4(0, file->numMaterials << 2);
+    m->materialTexParams = MenuMem_Alloc(0, file->numMaterials << 2);
     m->flags = flags;
     m->numBoneAnims = 0;
     m->boneAnims = 0;
@@ -30,13 +30,13 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     m->texSeqAnims = 0;
     m->texSeqAnim = 0;
     n = func_02046564(file);
-    m->transforms = func_ov007_020c3df4(0, n);
+    m->transforms = MenuMem_Alloc(0, n);
     if (m->flags & 2)
-        m->nextTransforms = func_ov007_020c3df4(0, n);
+        m->nextTransforms = MenuMem_Alloc(0, n);
     else
         m->nextTransforms = 0;
     if (m->flags & 4) {
-        m->blendBuffer = func_ov007_020c3df4(0, func_020462bc(file));
+        m->blendBuffer = MenuMem_Alloc(0, func_020462bc(file));
         m->blendAnim = func_ov007_020c92ac();
     } else {
         m->blendBuffer = 0;

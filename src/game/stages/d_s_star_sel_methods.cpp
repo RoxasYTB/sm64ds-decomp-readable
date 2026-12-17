@@ -61,12 +61,12 @@ extern s8 gNextSublevel;
 extern s32 gGlobalTimer;
 extern u8 data_02092128[];
 extern signed char gNumLives;
-extern OamAttr data_ov001_020ab938;
-extern OamAttr data_ov001_020ab940;
-extern OamAttr *data_ov001_020abb18[];
-extern OamAttr *data_ov001_020abcb4[];
-extern OamAttr data_ov001_020abbb4[];
-extern OamAttr data_ov001_020abbf4[];
+extern OamAttr gStarSelPlateMarkSelected;
+extern OamAttr gStarSelPlateMarkUnselected;
+extern OamAttr *gStarSelPlateNumbers[];
+extern OamAttr *gStarSelCharSprites[];
+extern OamAttr gStarSelBottomBarMainCourse[];
+extern OamAttr gStarSelBottomBarSecretCourse[];
 /* SaveData::IsCharacterUnlocked was declared three ways across the legacy
  * shards -- `int (unsigned int)`, the same with the parameter named, and
  * `u32 (u32)`. u32 IS unsigned int here, so the parameter type never
@@ -421,12 +421,12 @@ s32 dScStarSel_c::Render() {
         for (i = 0; i < mPlateCount; i++) {
             if ((mPlateMask >> i) & 1) {
                 if (i == mSelectedPlate) {
-                    OAM::RenderSub(&data_ov001_020ab938, mPlateX[i], 24);
+                    OAM::RenderSub(&gStarSelPlateMarkSelected, mPlateX[i], 24);
                 } else {
-                    OAM::RenderSub(&data_ov001_020ab940, mPlateX[i], 24);
+                    OAM::RenderSub(&gStarSelPlateMarkUnselected, mPlateX[i], 24);
                 }
             }
-            OAM::Render(0, data_ov001_020abb18[i], mPlateX[i], 8, -1, -1, 0);
+            OAM::Render(0, gStarSelPlateNumbers[i], mPlateX[i], 8, -1, -1, 0);
         }
 
         if (mCursorShown != 0) {
@@ -511,24 +511,24 @@ s32 dScStarSel_c::Render() {
                     if (mAnimMode == 2) {
                         if (i == GetCursorCharacter()) {
                             if (mAnimFlip == 0) {
-                                OAM::Render(1, data_ov001_020abcb4[i + 3], mCharX[i], mCharY[i], -1,
+                                OAM::Render(1, gStarSelCharSprites[i + 3], mCharX[i], mCharY[i], -1,
                                             -1, mIconScaleX, mIconScaleY, 0, -1);
-                                OAM::Render(1, data_ov001_020abcb4[mCharSprite[i]], mCharX[i],
+                                OAM::Render(1, gStarSelCharSprites[mCharSprite[i]], mCharX[i],
                                             mCharY[i], -1, -1, mIconScaleX, mIconScaleY, 0, -1);
                             } else {
                                 OAM::Render(
-                                    1, data_ov001_020abcb4[mCharSprite[i ^ ((i != 0) ? 3 : 0)]],
+                                    1, gStarSelCharSprites[mCharSprite[i ^ ((i != 0) ? 3 : 0)]],
                                     mCharX[i], mCharY[i], -1, -1, mIconScaleX, mIconScaleY, 0, -1);
                             }
                         } else if (mIdleIconScale != 0) {
-                            OAM::Render(1, data_ov001_020abcb4[i + 3], mCharX[i], mCharY[i], -1, -1,
+                            OAM::Render(1, gStarSelCharSprites[i + 3], mCharX[i], mCharY[i], -1, -1,
                                         mIdleIconScale, mIdleIconScale, 0, -1);
-                            OAM::Render(1, data_ov001_020abcb4[mCharSprite[i]], mCharX[i],
+                            OAM::Render(1, gStarSelCharSprites[mCharSprite[i]], mCharX[i],
                                         mCharY[i], -1, -1, mIdleIconScale, mIdleIconScale, 0, -1);
                         }
                     } else {
-                        OAM::RenderSub(data_ov001_020abcb4[i + 3], mCharX[i], pressY + mCharY[i]);
-                        OAM::RenderSub(data_ov001_020abcb4[mCharSprite[i]], mCharX[i],
+                        OAM::RenderSub(gStarSelCharSprites[i + 3], mCharX[i], pressY + mCharY[i]);
+                        OAM::RenderSub(gStarSelCharSprites[mCharSprite[i]], mCharX[i],
                                        pressY + mCharY[i]);
                     }
                 }
@@ -538,9 +538,9 @@ s32 dScStarSel_c::Render() {
 
         if (mStripMode <= 1 || gSaveBlock.file.mCharacter != 3) {
             if (SublevelToLevel(gNextSublevel) <= 0xe) {
-                OAM::RenderSub(data_ov001_020abbb4, 128, (mPromptYOffset >> 8) + 160);
+                OAM::RenderSub(gStarSelBottomBarMainCourse, 128, (mPromptYOffset >> 8) + 160);
             } else {
-                OAM::RenderSub(data_ov001_020abbf4, 128, (mPromptYOffset >> 8) + 160);
+                OAM::RenderSub(gStarSelBottomBarSecretCourse, 128, (mPromptYOffset >> 8) + 160);
             }
         }
     }

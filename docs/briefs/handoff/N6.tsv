@@ -1,0 +1,12 @@
+N1	ov007	0x02103458	gGlyphSheetFirstTile	the glyph sheet's first tile; MenuText_DrawGlyph adds it to the glyph index (src/ui/menus/dsmt_message_window.cpp)
+N1	ov007	0x02104bc4	gFigureStarAnimFiles	[index][2] files Figure_Create loads: gFigureStarAnimSlots entry and opening_star(_short).bca (slot 0xe/0xf)
+N1	ov007	0x020cccd4	gFaceDemoWaitYoshiBtaRotations	keyRotations of gFaceDemoWaitYoshiBta (dsmt_figure_scene.cpp)
+N1	ov007	0x020cccd8	gFaceDemoMarioBtaRotations	keyRotations of gFaceDemoMarioBta
+N1	ov007	0x020ccce8	gFaceDemoYoshiBtaRotations	keyRotations of gFaceDemoYoshiBta
+N1	ov007	0x020cccf0	gFaceDemoWaitMarioBtaRotations	keyRotations of gFaceDemoWaitMarioBta
+N1	ov007	0x020cccf8	gFaceDemoBlendYoshiBtaRotations	keyRotations of gFaceDemoBlendYoshiBta
+N1	ov007	0x020d7e00	gFaceDemoNoseMaterialName	ROM string "nose", Yoshi face BTA material
+N1	ov007	0x020d7e08	gFaceDemoEyeLMaterialName	ROM string "eye_L", Yoshi face BTA material
+N1	ov007	0x020d7e10	gFaceDemoEyeRMaterialName	ROM string "eye_R", Yoshi face BTA material
+N1	ov007	0x020d7e18	gFaceDemoMarioEyeLMaterialName	ROM string "m_eye_l", Mario face BTA material
+N1	ov007	0x020d7e20	gFaceDemoMarioEyeRMaterialName	ROM string "m_eye_r", Mario face BTA material

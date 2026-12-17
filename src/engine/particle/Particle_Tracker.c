@@ -49,7 +49,7 @@ typedef struct ParticleElement ParticleElement;
 typedef struct TrackingRecord TrackingRecord;
 
 /* One 0xc-byte tracking record (dPa_c's edStarKiraCallback_c::trackingRecords,
- * func_ov007_020be684's TrackingRecord): the callback writes the particle's
+ * ParticleSprites_TrackParticles's TrackingRecord): the callback writes the particle's
  * 2D point into screenX/screenY and a 20.12 scale this function multiplies
  * by the particle's remaining life into lifeScale. */
 struct TrackingRecord {

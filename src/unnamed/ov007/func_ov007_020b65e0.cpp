@@ -6,16 +6,16 @@
 extern "C" void func_ov007_020c937c(void *state);
 extern "C" void func_ov007_020c020c(struct Ov007Camera *cam);
 extern "C" void func_ov007_020c2410(void *p);
-extern "C" void func_ov007_020c2018(void *p);
+extern "C" void Touch_Destroy(void *p);
 extern "C" void func_ov007_020c22f8(void *p);
 extern "C" void func_ov007_020c9080(void *p);
-extern "C" void func_ov007_020b3edc(int a);
+extern "C" void FileCache_Release(int a);
 extern "C" void func_ov007_020c9460(void *p);
 extern "C" void ItemView_Destroy(struct Ov007ItemView *view);
 extern "C" void func_ov007_020b6cd0(void);
-extern "C" void func_ov007_020b283c(void);
+extern "C" void FigureScene_Destroy(void);
 extern "C" void PickerScene_Destroy(void);
-extern "C" void func_ov007_020bf304(void);
+extern "C" void MeshScene_Destroy(void);
 
 /* Teardown of the gMenuWork manager. */
 extern "C" void func_ov007_020b65e0(void) {
@@ -50,7 +50,7 @@ extern "C" void func_ov007_020b65e0(void) {
         gMenuWork->lights[1] = 0;
     }
     if (gMenuWork->touch != 0) {
-        func_ov007_020c2018(gMenuWork->touch);
+        Touch_Destroy(gMenuWork->touch);
         gMenuWork->touch = 0;
     }
     if (gMenuWork->pad != 0) {
@@ -66,18 +66,18 @@ extern "C" void func_ov007_020b65e0(void) {
         gMenuWork->tweens[1] = 0;
     }
     if (gMenuWork->settings != 0) {
-        func_ov007_020c3d1c(gMenuWork->settings);
+        MenuMem_Free(gMenuWork->settings);
         gMenuWork->settings = 0;
     }
 
     for (i = 0; i < 11; i++) {
         if (gMenuWork->textures[i] != 0) {
-            ((Ov007Texture *)gMenuWork->textures[i])->func_ov007_020c1620();
+            ((Ov007Texture *)gMenuWork->textures[i])->FreeRecord();
             gMenuWork->textures[i] = 0;
         }
     }
 
-    func_ov007_020b3edc(0x16);
+    FileCache_Release(0x16);
 
     if (gMenuWork->paletteState != 0) {
         func_ov007_020c937c(gMenuWork->paletteState);
@@ -99,14 +99,14 @@ extern "C" void func_ov007_020b65e0(void) {
     }
 
     func_ov007_020b6cd0();
-    func_ov007_020b283c();
+    FigureScene_Destroy();
     PickerScene_Destroy();
-    func_ov007_020bf304();
+    MeshScene_Destroy();
 
     if (gMenuWork == 0) {
         return;
     }
 
-    func_ov007_020c3d1c(gMenuWork);
+    MenuMem_Free(gMenuWork);
     gMenuWork = 0;
 }

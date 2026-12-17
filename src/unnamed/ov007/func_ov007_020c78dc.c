@@ -2,7 +2,7 @@
 #include "Ov007MenuMem.h"
 
 /* func_ov007_020c8440 and func_ov007_020c8098 are long-branch veneers to
- * func_ov007_020c3d1c, the free hook. */
+ * MenuMem_Free, the free hook. */
 extern void func_ov007_020c8440(void *p);
 extern void func_ov007_020c8098(void *p);
 
@@ -14,7 +14,7 @@ void func_ov007_020c78dc(Ov007PointList *c) {
         for (i = 0; i < c->count; i++)
             func_ov007_020c8440(c->items[i]);
     }
-    func_ov007_020c3d1c(c->items);
+    MenuMem_Free(c->items);
     if (c->count > 1) {
         int m;
         if (c->count <= 1)
@@ -23,7 +23,7 @@ void func_ov007_020c78dc(Ov007PointList *c) {
             m = c->count - ((c->flags & 2) ? 0 : 1);
         for (i = 0; i < m; i++)
             func_ov007_020c8098(c->links[i]);
-        func_ov007_020c3d1c(c->links);
+        MenuMem_Free(c->links);
     }
-    func_ov007_020c3d1c(c);
+    MenuMem_Free(c);
 }

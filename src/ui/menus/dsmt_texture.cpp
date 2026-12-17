@@ -1,28 +1,28 @@
 //cpp
-/* unit020c1404 -- ov007 unit 0x020c1404..0x020c19cc: 13 functions, .text only.
+/* dsmt_texture -- ov007 unit 0x020c1404..0x020c19cc: 13 functions, .text only.
  *
  * The title menu's textures. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
- * vtable, so no class name is claimed and the file keeps the unit<addr>
- * name.
+ * vtable, so no class name is claimed; the file is named after
+ * its module.
  *
  * What the code does. A texture is one 0x2c-byte Ov007Texture record:
  * Texture_Create allocates and fills one from a BMD texture and
  * palette pair (func_ov007_020b2308), Texture_GetSizes working out its
- * texel and palette byte sizes, and func_ov007_020c1620 frees one.
- * func_ov007_020c14b8 uploads a record's texels and palette into VRAM.
+ * texel and palette byte sizes, and FreeRecord frees one.
+ * UploadToVram uploads a record's texels and palette into VRAM.
  * Each comes from a bump allocator over one region: four bss words hold
- * the next free texture slot (data_ov007_02104bdc) and the region's end
- * (data_ov007_02104be4), and the next free palette slot
- * (data_ov007_02104be8) and that region's end (data_ov007_02104be0).
+ * the next free texture slot (gTextureNextSlot) and the region's end
+ * (gTextureRegionEnd), and the next free palette slot
+ * (gPaletteNextSlot) and that region's end (gPaletteRegionEnd).
  * Texture_InitRegions (called from func_ov007_020bd4a0) sizes both regions
  * from the VRAM banks mapped to texture and palette use and starts each
- * at the given offset; func_ov007_020c1804 and 020c17f4 read the two next
- * slots back. func_ov007_020c1448 and Texture_BindPalette bind a record for
+ * at the given offset; Texture_GetNextTextureSlot and Texture_GetNextPaletteSlot read the two next
+ * slots back. BindTexImageParam and Texture_BindPalette bind a record for
  * drawing, writing its TEXIMAGE_PARAM and PLTT_BASE.
  *
  * Edges: the four bss words 0x02104bdc..0x02104be8 are referenced by these
- * functions and nothing else in the overlay. func_ov007_020c1448 and
+ * functions and nothing else in the overlay. BindTexImageParam and
  * Texture_BindPalette touch no data; their callers (func_ov007_020c4684,
  * func_ov007_020ca5f0) are outside the run, but both functions take the
  * record the rest of the unit builds. The previous function,
@@ -36,8 +36,7 @@
  * first here and the functions come out in ROM order.
  *
  * The Texture_ names are coined from the
- * bodies, after the in-tree Ov007Texture (include/Ov007Texture.h); the
- * other six keep their address names for now.
+ * bodies, after the in-tree Ov007Texture (include/Ov007Texture.h).
  */
 #include "types.h"
 #include "nitro/gx/gx_vramcnt.h"
@@ -47,10 +46,10 @@
 #include "nitro/os/system.h"
 #include "Ov007MenuMem.h"
 
-u32 data_ov007_02104bdc; /* next free texture slot */
-u32 data_ov007_02104be0; /* end of the palette region */
-u32 data_ov007_02104be4; /* end of the texture region */
-u32 data_ov007_02104be8; /* next free palette slot */
+u32 gTextureNextSlot; /* next free texture slot */
+u32 gPaletteRegionEnd; /* end of the palette region */
+u32 gTextureRegionEnd; /* end of the texture region */
+u32 gPaletteNextSlot; /* next free palette slot */
 
 void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSize, u32 *plttSize);
 
@@ -62,17 +61,17 @@ void Texture_ResetRegions(void) {
     int texBanks = GX_GetBankForTex();
     int plttBanks = GX_GetBankForTexPltt();
 
-    data_ov007_02104bdc = 0;
-    data_ov007_02104be4 = 0;
-    data_ov007_02104be8 = 0;
-    data_ov007_02104be0 = 0;
+    gTextureNextSlot = 0;
+    gTextureRegionEnd = 0;
+    gPaletteNextSlot = 0;
+    gPaletteRegionEnd = 0;
 
     switch (texBanks) {
     case 1:
     case 2:
     case 4:
     case 8:
-        data_ov007_02104be4 = 0x20000;
+        gTextureRegionEnd = 0x20000;
         break;
     case 3:
     case 5:
@@ -80,16 +79,16 @@ void Texture_ResetRegions(void) {
     case 9:
     case 10:
     case 12:
-        data_ov007_02104be4 = 0x40000;
+        gTextureRegionEnd = 0x40000;
         break;
     case 7:
     case 11:
     case 13:
     case 14:
-        data_ov007_02104be4 = 0x60000;
+        gTextureRegionEnd = 0x60000;
         break;
     case 15:
-        data_ov007_02104be4 = 0x80000;
+        gTextureRegionEnd = 0x80000;
         break;
     }
 
@@ -98,19 +97,19 @@ void Texture_ResetRegions(void) {
         break;
     case 0x20:
     case 0x40:
-        data_ov007_02104be0 = 0x4000;
+        gPaletteRegionEnd = 0x4000;
         break;
     case 0x60:
-        data_ov007_02104be0 = 0x8000;
+        gPaletteRegionEnd = 0x8000;
         break;
     case 0x10:
-        data_ov007_02104be0 = 0x10000;
+        gPaletteRegionEnd = 0x10000;
         break;
     case 0x30:
-        data_ov007_02104be0 = 0x14000;
+        gPaletteRegionEnd = 0x14000;
         break;
     case 0x70:
-        data_ov007_02104be0 = 0x18000;
+        gPaletteRegionEnd = 0x18000;
         break;
     }
 }
@@ -118,18 +117,18 @@ void Texture_ResetRegions(void) {
 /* Sizes both regions and starts them at the given VRAM offsets. */
 void Texture_InitRegions(int textureOffset, int paletteOffset) {
     Texture_ResetRegions();
-    data_ov007_02104bdc = textureOffset;
-    data_ov007_02104be8 = paletteOffset;
+    gTextureNextSlot = textureOffset;
+    gPaletteNextSlot = paletteOffset;
 }
 
 /* The next free texture slot. */
-int func_ov007_020c1804(void) {
-    return data_ov007_02104bdc;
+int Texture_GetNextTextureSlot(void) {
+    return gTextureNextSlot;
 }
 
 /* The next free palette slot. */
-int func_ov007_020c17f4(void) {
-    return data_ov007_02104be8;
+int Texture_GetNextPaletteSlot(void) {
+    return gPaletteNextSlot;
 }
 
 /* Texel and palette byte sizes of a width x height texture of format fmt
@@ -179,10 +178,10 @@ void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSi
  * colours at plttSrc. */
 Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int plttSrc,
                              unsigned short plttColorCount) {
-    Ov007Texture *tex = (Ov007Texture *)func_ov007_020c3df4(0, sizeof(Ov007Texture));
+    Ov007Texture *tex = (Ov007Texture *)MenuMem_Alloc(0, sizeof(Ov007Texture));
     int width = 8 << sizeS;
     int height = 8 << sizeT;
-    tex->func_ov007_020c15ec();
+    tex->ClearRecord();
     tex->fmt = fmt;
     tex->texSrc = (const void *)texSrc;
     tex->sizeS = sizeS;
@@ -201,13 +200,13 @@ Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int pltt
  * pooled `ldr ip,[pc]; bx ip` form; bracketed because the pragma is
  * positional. */
 #pragma long_calls on
-void Ov007Texture::func_ov007_020c1620() {
-    func_ov007_020c3d1c(this);
+void Ov007Texture::FreeRecord() {
+    MenuMem_Free(this);
 }
 #pragma long_calls off
 
 /* Clears a texture record. */
-void Ov007Texture::func_ov007_020c15ec() {
+void Ov007Texture::ClearRecord() {
     this->flags = 0;
     this->fmt = 0;
     this->texSrc = 0;
@@ -227,13 +226,13 @@ void Texture_LoadTexels(Ov007Texture *tex) {
     if (!(tex->flags & 1))
         return;
 
-    if (data_ov007_02104bdc + tex->texSize <= data_ov007_02104be4) {
+    if (gTextureNextSlot + tex->texSize <= gTextureRegionEnd) {
         GX_BeginLoadTex();
-        GX_LoadTex(tex->texSrc, data_ov007_02104bdc, tex->texSize);
+        GX_LoadTex(tex->texSrc, gTextureNextSlot, tex->texSize);
         GX_EndLoadTex();
 
-        tex->texAddr = data_ov007_02104bdc;
-        data_ov007_02104bdc += tex->texSize;
+        tex->texAddr = gTextureNextSlot;
+        gTextureNextSlot += tex->texSize;
     } else {
         OS_Terminate();
     }
@@ -245,20 +244,20 @@ void Texture_LoadPalette(Ov007Texture *tex) {
     if (!(tex->flags & 2))
         return;
 
-    if (data_ov007_02104be8 + tex->plttSize <= data_ov007_02104be0) {
+    if (gPaletteNextSlot + tex->plttSize <= gPaletteRegionEnd) {
         GX_BeginLoadTexPltt();
-        GX_LoadTexPltt(tex->plttSrc, data_ov007_02104be8, tex->plttSize);
+        GX_LoadTexPltt(tex->plttSrc, gPaletteNextSlot, tex->plttSize);
         GX_EndLoadTexPltt();
 
-        tex->plttAddr = data_ov007_02104be8;
-        data_ov007_02104be8 += tex->plttSize;
+        tex->plttAddr = gPaletteNextSlot;
+        gPaletteNextSlot += tex->plttSize;
     } else {
         OS_Terminate();
     }
 }
 
 /* Loads a record's texels and palette into VRAM. */
-void Ov007Texture::func_ov007_020c14b8() {
+void Ov007Texture::UploadToVram() {
     Texture_LoadTexels(this);
     Texture_LoadPalette(this);
 }
@@ -266,7 +265,7 @@ void Ov007Texture::func_ov007_020c14b8() {
 /* Binds a record's texels for drawing: TEXIMAGE_PARAM gets its VRAM slot,
  * format and size with the given coordinate source (texGen), repeat, flip
  * and colour-0 bits. No record selects no texture. */
-void Ov007Texture::func_ov007_020c1448(u32 texGen, u32 repeat, u32 flip, u32 color0) {
+void Ov007Texture::BindTexImageParam(u32 texGen, u32 repeat, u32 flip, u32 color0) {
     if (this != 0) {
         G3_TexImageParam((GXTexFmt)this->fmt, (GXTexGen)texGen, (GXTexSizeS)this->sizeS,
                          (GXTexSizeT)this->sizeT, (GXTexRepeat)repeat, (GXTexFlip)flip,

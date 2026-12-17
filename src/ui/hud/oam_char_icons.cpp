@@ -5,35 +5,35 @@
 #include "OAM.h"
 
 extern "C" {
-extern OamAttr data_ov001_020abcd8[];
-extern OamAttr data_ov001_020abd18[];
+extern OamAttr gStarSelCharStrip2[];
+extern OamAttr gStarSelCharStrip3[];
 }
 extern "C" {
-OamAttr data_ov001_020abc44 = {0x00f0, 0x41f8, 0xa01a, 0xffff};
-OamAttr data_ov001_020abc34 = {0x00f0, 0x41f8, 0xb01c, 0xffff};
-OamAttr data_ov001_020abc3c = {0x00f0, 0x41f8, 0xc01e, 0xffff};
-OamAttr data_ov001_020abc7c[] = {{0x00e8, 0x81e8, 0x9014, 0x0000},
+OamAttr gStarSelCharMario = {0x00f0, 0x41f8, 0xa01a, 0xffff};
+OamAttr gStarSelCharLuigi = {0x00f0, 0x41f8, 0xb01c, 0xffff};
+OamAttr gStarSelCharWario = {0x00f0, 0x41f8, 0xc01e, 0xffff};
+OamAttr gStarSelCharSlot2[] = {{0x00e8, 0x81e8, 0x9014, 0x0000},
                                  {0x80e8, 0x8008, 0x9018, 0x0000},
                                  {0x0008, 0x41f8, 0x9096, 0xffff}};
-OamAttr data_ov001_020abc4c[] = {{0x00e8, 0x81e8, 0x9008, 0x0000},
+OamAttr gStarSelCharSlot0[] = {{0x00e8, 0x81e8, 0x9008, 0x0000},
                                  {0x80e8, 0x8008, 0x900c, 0x0000},
                                  {0x0008, 0x41f8, 0x908a, 0xffff}};
-OamAttr data_ov001_020abc64[] = {{0x00e8, 0x81e8, 0x900e, 0x0000},
+OamAttr gStarSelCharSlot1[] = {{0x00e8, 0x81e8, 0x900e, 0x0000},
                                  {0x80e8, 0x8008, 0x9012, 0x0000},
                                  {0x0008, 0x41f8, 0x9090, 0xffff}};
-OamAttr data_ov001_020abc94[] = {{0x00c0, 0x41f8, 0xa01a, 0x0000},
+OamAttr gStarSelCharStrip1[] = {{0x00c0, 0x41f8, 0xa01a, 0x0000},
                                  {0x00b8, 0x81e8, 0x9008, 0x0000},
                                  {0x80b8, 0x8008, 0x900c, 0x0000},
                                  {0x00d8, 0x41f8, 0x908a, 0xffff}};
-OamAttr *data_ov001_020abcb4[] = {data_ov001_020abc4c,  data_ov001_020abc64,  data_ov001_020abc7c,
-                                  &data_ov001_020abc44, &data_ov001_020abc34, &data_ov001_020abc3c,
-                                  data_ov001_020abc94,  data_ov001_020abcd8,  data_ov001_020abd18};
-OamAttr data_ov001_020abcd8[] = {
+OamAttr *gStarSelCharSprites[] = {gStarSelCharSlot0,  gStarSelCharSlot1,  gStarSelCharSlot2,
+                                  &gStarSelCharMario, &gStarSelCharLuigi, &gStarSelCharWario,
+                                  gStarSelCharStrip1,  gStarSelCharStrip2,  gStarSelCharStrip3};
+OamAttr gStarSelCharStrip2[] = {
     {0x00c0, 0x41d8, 0xb01c, 0x0000}, {0x00b8, 0x81c8, 0x900e, 0x0000},
     {0x80b8, 0x81e8, 0x9012, 0x0000}, {0x00d8, 0x41d8, 0x9090, 0x0000},
     {0x00c0, 0x4018, 0xc01e, 0x0000}, {0x00b8, 0x8008, 0x9014, 0x0000},
     {0x80b8, 0x8028, 0x9018, 0x0000}, {0x00d8, 0x4018, 0x9096, 0xffff}};
-OamAttr data_ov001_020abd18[] = {
+OamAttr gStarSelCharStrip3[] = {
     {0x00c0, 0x41f8, 0xa01a, 0x0000}, {0x00b8, 0x81e8, 0x9008, 0x0000},
     {0x80b8, 0x8008, 0x900c, 0x0000}, {0x00d8, 0x41f8, 0x908a, 0x0000},
     {0x00d8, 0x41b0, 0xb01c, 0x0000}, {0x00d0, 0x81a0, 0x900e, 0x0000},

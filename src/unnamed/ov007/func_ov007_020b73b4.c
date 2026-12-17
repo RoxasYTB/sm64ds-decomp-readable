@@ -3,7 +3,7 @@
 
 /* The per-record frees; the long-branch veneers (func_ov007_020c105c,
  * 020c05f8, 020c8b04, 020c3544, 020c338c, 020c0a9c) all tail-call the
- * menu's free hook, func_ov007_020c3d1c. */
+ * menu's free hook, MenuMem_Free. */
 extern void func_ov007_020c105c(void *p);
 extern void func_ov007_020c05f8(void *p);
 extern void Transition_Destroy(void *p);
@@ -20,8 +20,8 @@ void func_ov007_020b73b4(Ov007Display *d) {
     void **arr;
     int i;
 
-    func_ov007_020c3d1c(d->oamMain);
-    func_ov007_020c3d1c(d->oamSub);
+    MenuMem_Free(d->oamMain);
+    MenuMem_Free(d->oamSub);
     func_ov007_020c105c(d->oamListMain);
     func_ov007_020c105c(d->oamListSub);
     func_ov007_020c05f8(d->bgListMain);
@@ -32,7 +32,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         for (i = 0; i < d->transitionCount; i++)
             if (arr[i])
                 Transition_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->characterCount > 0) {
@@ -40,7 +40,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         for (i = 0; i < d->characterCount; i++)
             if (arr[i])
                 func_ov007_020c3544(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->paletteCount > 0) {
@@ -48,7 +48,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         for (i = 0; i < d->paletteCount; i++)
             if (arr[i])
                 func_ov007_020c338c(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->spriteBankCount > 0) {
@@ -56,7 +56,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         for (i = 0; i < d->spriteBankCount; i++)
             if (arr[i])
                 func_ov007_020c121c(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->oamNodeCount > 0) {
@@ -64,7 +64,7 @@ void func_ov007_020b73b4(Ov007Display *d) {
         for (i = 0; i < d->oamNodeCount; i++)
             if (arr[i])
                 func_ov007_020c1180(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->bgLayerCount > 0) {
@@ -72,8 +72,8 @@ void func_ov007_020b73b4(Ov007Display *d) {
         for (i = 0; i < d->bgLayerCount; i++)
             if (arr[i])
                 func_ov007_020c0a9c(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
-    func_ov007_020c3d1c(d);
+    MenuMem_Free(d);
 }

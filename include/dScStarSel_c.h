@@ -101,7 +101,7 @@ struct dScStarSel_c : dScene_c {
     u8 mCharY[3]; /* 0x128 */
     /* Runtime (EU, blinded 8/12; both pairs hit): screen y of the face. */
     u8 mFaceY;         /* 0x12b */
-    u8 mCharSprite[3]; /* 0x12c -- index into data_ov001_020abcb4 */
+    u8 mCharSprite[3]; /* 0x12c -- index into gStarSelCharSprites */
     u8 pad_12f;
     /* InitResources counts the unlocked characters into it; 4 = the fixed
        order in sStarSelectCharacterOrder. Runtime (EU, blinded 11/11): 2

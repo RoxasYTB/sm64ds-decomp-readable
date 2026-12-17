@@ -23,5 +23,5 @@ extern "C" void func_ov007_020b64a8(int step) {
         gMenuWork->callback(3);
         break;
     }
-    gMenuWork->settings->bootArgs->func_ov007_020b7eec();
+    gMenuWork->settings->bootArgs->DrawSoundAndBacklightText();
 }

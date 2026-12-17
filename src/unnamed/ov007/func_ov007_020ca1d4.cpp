@@ -87,7 +87,7 @@ void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
 /* Allocates a mesh wave over the template params: four idle waves
  * (func_ov007_020c9388(-2)), no delay. */
 Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params) {
-    Ov007MeshWave *wave = (Ov007MeshWave *)func_ov007_020c3df4(0, sizeof(Ov007MeshWave));
+    Ov007MeshWave *wave = (Ov007MeshWave *)MenuMem_Alloc(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < 4; i++) {
         wave->waves[i] = (Ov007MenuState *)func_ov007_020c9388(-2);
@@ -104,7 +104,7 @@ void func_ov007_020ca26c(Ov007MeshWave *wave) {
     for (i = 0; i < 4; i++) {
         func_ov007_020c937c(wave->waves[i]);
     }
-    func_ov007_020c3d1c(wave);
+    MenuMem_Free(wave);
 }
 
 /* One tick of a mesh wave over mesh: once the delay has run out, ticks the

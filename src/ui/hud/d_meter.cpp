@@ -170,7 +170,7 @@ extern "C" BaseSpawnInfo<dMeter_c> g_profile_METER = {
 
 /* Place values CalculateDigits divides by. Volatile so each iteration reloads
    the divisor instead of folding it across the division call. */
-extern "C" volatile unsigned short data_ov002_0210c208[4] = {100, 10, 1, 0};
+extern "C" volatile unsigned short gMeterDecimalDivisors[4] = {100, 10, 1, 0};
 
 OamAttr *OAM::HEALTH_METERS[9] = {
     &OAM::HEALTH_METER_0, &OAM::HEALTH_METER_1, &OAM::HEALTH_METER_2,
@@ -212,11 +212,11 @@ OamAttr *OAM::HEALTH_METERS_FR_IT[9] = {
 };
 
 /* Palette-bank offsets indexed by the health shown. */
-extern "C" int data_ov002_0210c29c[9] = {
+extern "C" int gHealthMeterPaletteOffsets[9] = {
     0x30, 0x30, 0x30, 0x20, 0x20, 0x10, 0x10, 0, 0,
 };
 
-extern "C" short data_ov002_0210c310[64] = {
+extern "C" short gHealthMeterPalettes[64] = {
     0x2ebf, 0x29f1, 0x2884, 0x3cc3, 0x60c1, 0x6ce1, 0x5942, 0x7d01, 0x6d61, 0x7d61, 0x79a1,
     0x7e01, 0x7e61, 0x7ec1, 0x7fe5, 0x7fec, 0x2ebf, 0x29aa, 0x04e1, 0x0501, 0x0541, 0x09a2,
     0x0e23, 0x0681, 0x0aa4, 0x06e1, 0x0b22, 0x0761, 0x07a1, 0x07c1, 0x07e1, 0x1b87, 0x2ebf,
@@ -334,8 +334,8 @@ int dMeter_c::InitResources() {
         Deallocate(h);
     }
 
-    unk62 = 0;
-    unk64 = 0xB4;
+    mUnk62 = 0;
+    mUnk64 = 0xB4;
     mVsTimerY = 0xA;
     if (IsVsMode()) {
         if (gCurrentSublevel == 0x33)
@@ -373,7 +373,7 @@ int dMeter_c::InitResources() {
     gMeterShownHealth = gPlayers[gLocalPlayerId]->GetHealth();
     if (gMeterShownHealth == 8) {
         mHealthMeterY = -0x18;
-        unk72 = 0;
+        mUnk72 = 0;
         mHealthMeterState = 0;
     } else {
         mHealthMeterY = 0x18;
@@ -720,7 +720,7 @@ void dMeter_c::RenderHealthMeter() {
         OAM::Render(0, &OAM::HEALTH_METER_BG, 0x80, mHealthMeterY, -1, 1, 0x1000, 0x1000, 0, -1);
     }
 
-    GX_LoadOBJPltt(&data_ov002_0210c310[data_ov002_0210c29c[gMeterShownHealth]], 0x60, 0x20);
+    GX_LoadOBJPltt(&gHealthMeterPalettes[gHealthMeterPaletteOffsets[gMeterShownHealth]], 0x60, 0x20);
 }
 
 /* ROM ordinal 11 -- dMeter_c::UpdateVsTimer(), 0x020fce9c, size 0x150 */
@@ -1096,21 +1096,21 @@ void dMeter_c::RenderLifeCount() {
  * it forces the 100/10/1 loads to be re-read per iteration instead of folded
  * into immediates, which is what makes this a loop at all.
  * r63: a plain or const table keeps the divisor in a register across the
- * division call, so the modulo's reload of data_ov002_0210c208[i] is lost
+ * division call, so the modulo's reload of gMeterDecimalDivisors[i] is lost
  * (0x94 against 0x8c).
  */
 void dMeter_c::CalculateDigits(unsigned short value) {
     int flag = 0;
     int i;
     for (i = 0; i < 3; i++) {
-        int digit = value / data_ov002_0210c208[i];
+        int digit = value / gMeterDecimalDivisors[i];
         if (digit == 0 && flag == 0 && i != 2) {
             mDigits[i] = -1;
         } else {
             mDigits[i] = digit;
             flag = 1;
         }
-        value = value % data_ov002_0210c208[i];
+        value = value % gMeterDecimalDivisors[i];
     }
 }
 

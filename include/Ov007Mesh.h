@@ -46,13 +46,13 @@ typedef struct Ov007Mesh {
     int *texOffsetS;           /* 0x30: func_ov007_020caeac's per-column tu scratch */
     int *texOffsetT;           /* 0x34: its tv scratch */
 #ifdef __cplusplus
-    int func_ov007_020bf630(struct Ov007Camera *camera, int x, int y, int maxDist);
+    int PickVertex(struct Ov007Camera *camera, int x, int y, int maxDist);
 #endif
 } Ov007Mesh;
 
 typedef char Ov007Mesh_size_must_be_0x38[sizeof(Ov007Mesh) == 0x38 ? 1 : -1];
 
-/* The 0x2c-byte texture record func_ov007_020c15ec fills (see unit020c1404). */
+/* The 0x2c-byte texture record ClearRecord fills (see unit020c1404). */
 struct Ov007Texture;
 
 /* The 0x34-byte material func_ov007_020cbf8c copies from a template
@@ -66,8 +66,8 @@ typedef struct Ov007MeshMaterial {
     s32 warpT;       /* 0x10: likewise for y and cellHeight */
     s32 tilesS;      /* 0x14: texture widths across the mesh */
     s32 tilesT;      /* 0x18: texture heights down it */
-    s32 texRepeat;   /* 0x1c: func_ov007_020c1448 `repeat` */
-    s32 texColor0;   /* 0x20: func_ov007_020c1448 `color0` */
+    s32 texRepeat;   /* 0x1c: BindTexImageParam `repeat` */
+    s32 texColor0;   /* 0x20: BindTexImageParam `color0` */
     s32 alpha;       /* 0x24: POLYGON_ATTR bits 16-20; 0x1f = opaque */
     u16 diffuse;     /* 0x28: DIF_AMB low half; 0x7fff = white */
     u16 ambient;     /* 0x2a: DIF_AMB high half */

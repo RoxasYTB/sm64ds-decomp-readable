@@ -1,12 +1,12 @@
 /* func_ov007_020b6208 at 0x020b6208
  * Maps an input code to a result code via a jump-table switch, then tail-calls
- * func_ov007_020bdeb0 with it.
+ * MenuSound_Play with it.
  */
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 
-extern int func_ov007_020bdeb0(int a);
+extern int MenuSound_Play(int a);
 
 int func_ov007_020b6208(int code)
 {
@@ -98,5 +98,5 @@ int func_ov007_020b6208(int code)
     }
     }
 
-    return func_ov007_020bdeb0(r1);
+    return MenuSound_Play(r1);
 }

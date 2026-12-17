@@ -2,7 +2,7 @@
 #include "Ov007Work.h"
 #include "Ov007MenuMem.h"
 
-/* "global data": the heap name func_ov007_020c3df4 is handed (and does not
+/* "global data": the heap name MenuMem_Alloc is handed (and does not
  * forward) */
 extern char data_ov007_02102dc4[];
 
@@ -15,7 +15,7 @@ extern void func_ov007_020b6d40(void);
 /* Allocates the work block and builds its parts: the settings, textures,
  * palettes, item views and item nodes. */
 void Work_Create(void) {
-    gMenuWork = func_ov007_020c3df4(data_ov007_02102dc4, sizeof(Ov007Work));
+    gMenuWork = MenuMem_Alloc(data_ov007_02102dc4, sizeof(Ov007Work));
     func_ov007_020b6a84();
     func_ov007_020b697c();
     func_ov007_020b69c4();

@@ -24,16 +24,16 @@ void func_ov007_020c2bf8(struct S *s)
 {
     switch (s->state) {
     case 0:
-        func_ov007_020c3d1c(s->p24);
-        func_ov007_020c3d1c(s->p28);
-        func_ov007_020c3d1c(s->p1c);
+        MenuMem_Free(s->p24);
+        MenuMem_Free(s->p28);
+        MenuMem_Free(s->p1c);
         break;
     case 1:
-        func_ov007_020c3d1c(s->p2c);
+        MenuMem_Free(s->p2c);
         break;
     }
-    func_ov007_020c3d1c(s->p18);
+    MenuMem_Free(s->p18);
     if (s->flags & 1)
-        func_ov007_020c3d1c(s->p20);
-    func_ov007_020c3d1c(s);
+        MenuMem_Free(s->p20);
+    MenuMem_Free(s);
 }

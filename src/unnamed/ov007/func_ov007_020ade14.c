@@ -12,5 +12,5 @@ void func_ov007_020ade14(Ov007ItemNode *in) {
         func_ov007_020c1180(in->node->head);
     func_ov007_020aea4c(in->item);
     func_ov007_020c1180(in->node);
-    func_ov007_020c3d1c(in);
+    MenuMem_Free(in);
 }

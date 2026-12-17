@@ -88,11 +88,11 @@ typedef struct Ov007Model {
     char pad_90[4];
     /* 0x94: func_ov007_020bbff0 renders the model only while it is nonzero.
      * Set by func_ov007_020bc47c (when it binds the model's file),
-     * func_ov007_020be980 (with the animation), func_ov007_020b2614,
+     * StartAnim (with the animation), func_ov007_020b2614,
      * func_ov007_020b0da0 (when states[1]'s stateTicks is 1) and
      * ScreenFade_Start (show). Cleared by func_ov007_020b066c,
-     * func_ov007_020be9ac, the fade's constructor ScreenFade_Create,
-     * func_ov007_020bfbdc, ScreenFade_Start (hide) and
+     * PoseFigure, the fade's constructor ScreenFade_Create,
+     * PlaceScreenFadeModel, ScreenFade_Start (hide) and
      * ScreenFade_Update (at the end of the transition) */
     s32 visible;
     /* 0x98: 1 on the frames that step the animations; with flags & 3 it

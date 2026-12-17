@@ -7,18 +7,18 @@
 
 extern "C" void func_ov007_020c93b4(struct Ov007PaletteBuf *buf);
 extern void func_ov007_020b2160(int a);
-extern void func_ov007_020b8fd4(struct Ov007Camera *camera);
-extern void func_ov007_020b413c(struct Ov007ItemView *view, int number);
+extern void PickerScene_DrawSprites(struct Ov007Camera *camera);
+extern void ItemView_DrawNumber(struct Ov007ItemView *view, int number);
 extern "C" void func_ov007_020b2728(void);
-extern int func_ov007_020b7a34(void);
-extern void func_ov007_020b7a00(void);
-extern void func_ov007_020b4464(struct Ov007ItemView *view, struct Ov007Camera *camera);
-extern void func_ov007_020b2cf0(void);
+extern int MessageWindow_GetKind(void);
+extern void MessageWindow_Draw(void);
+extern void ItemView_Draw(struct Ov007ItemView *view, struct Ov007Camera *camera);
+extern void Cursor_Draw(void);
 extern "C" void func_ov007_020c2390(struct Ov007Light *light);
 extern "C" void func_ov007_020c232c(struct Ov007Light *light);
-extern void func_ov007_020b91b4(void);
-extern void func_ov007_020bee14(void);
-extern void func_ov007_020b7658(Matrix4x3 *viewMatrix, int update);
+extern void PickerScene_UpdateDisplay(void);
+extern void MeshScene_Draw(void);
+extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
 extern void func_ov007_020b2370(void);
 extern void ScreenFade_Draw(struct Ov007Camera *camera);
 
@@ -49,18 +49,18 @@ void func_ov007_020bcf90(void) {
         break;
     case 1:
         if (s1->currentState == 2) {
-            func_ov007_020b8fd4(gMenuWork->cameras[1]);
+            PickerScene_DrawSprites(gMenuWork->cameras[1]);
         }
         break;
     case 2:
     case 3:
     case 4:
-        func_ov007_020b8fd4(gMenuWork->cameras[1]);
+        PickerScene_DrawSprites(gMenuWork->cameras[1]);
         break;
     case 5:
         for (i = 0xe; i <= 0x10; i++) {
             s16 *total = &gMenuWork->settings->starCounts[i - 0xe];
-            func_ov007_020b413c(gMenuWork->itemViews[i], *total);
+            ItemView_DrawNumber(gMenuWork->itemViews[i], *total);
         }
         break;
     case 6:
@@ -70,14 +70,14 @@ void func_ov007_020bcf90(void) {
     if (drawModel != 0) {
         func_ov007_020b2728();
     }
-    if (func_ov007_020b7a34() != 0) {
-        func_ov007_020b7a00();
+    if (MessageWindow_GetKind() != 0) {
+        MessageWindow_Draw();
     }
     for (j = 0; j < 24; j++) {
-        func_ov007_020b4464(gMenuWork->itemViews[j], gMenuWork->cameras[1]);
+        ItemView_Draw(gMenuWork->itemViews[j], gMenuWork->cameras[1]);
     }
 
-    func_ov007_020b2cf0();
+    Cursor_Draw();
     func_ov007_020b2160(0);
     func_ov007_020c2390(gMenuWork->lights[0]);
     func_ov007_020c232c(gMenuWork->lights[0]);
@@ -88,22 +88,22 @@ void func_ov007_020bcf90(void) {
         break;
     case 1:
         if (s1->currentState == 2) {
-            func_ov007_020b91b4();
+            PickerScene_UpdateDisplay();
         }
         break;
     case 2:
     case 3:
     case 4:
-        func_ov007_020b91b4();
+        PickerScene_UpdateDisplay();
         break;
     case 5:
-        func_ov007_020bee14();
+        MeshScene_Draw();
         break;
     case 6:
         break;
     }
 
-    func_ov007_020b7658(&gMenuWork->cameras[0]->viewMatrix, 1);
+    MenuEffect_UpdateAndDraw(&gMenuWork->cameras[0]->viewMatrix, 1);
     if (drawModel != 0) {
         func_ov007_020b2370();
     }

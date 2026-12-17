@@ -9,9 +9,9 @@ extern Ov007BgList *func_ov007_020c0604(int engines, int mask);
  * engine (each with its own layer mask) and two cleared 128-entry OAM
  * buffers; every table starts empty. */
 Ov007Display *func_ov007_020b7594(int maskMain, int maskSub) {
-    Ov007Display *d = func_ov007_020c3df4(0, sizeof(Ov007Display));
-    d->oamMain = func_ov007_020c3df4(0, 0x400);
-    d->oamSub = func_ov007_020c3df4(0, 0x400);
+    Ov007Display *d = MenuMem_Alloc(0, sizeof(Ov007Display));
+    d->oamMain = MenuMem_Alloc(0, 0x400);
+    d->oamSub = MenuMem_Alloc(0, 0x400);
     func_ov007_020c0354((int(*)[2])d->oamMain, 128);
     func_ov007_020c0354((int(*)[2])d->oamSub, 128);
     d->oamListMain = func_ov007_020c1068();

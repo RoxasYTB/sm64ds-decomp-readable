@@ -38,9 +38,9 @@ typedef struct Ov007Sprite {
     void **frames;       /* 0x5c: texture records (mgr textures[] entries) */
     u16 repeatU;         /* 0x60: c4684 texture repeat count; 1 means use width */
     u16 repeatV;         /* 0x62: 1 means use height */
-    s32 texRepeat;       /* 0x64: func_ov007_020c1448 `repeat` */
-    s32 texFlip;         /* 0x68: func_ov007_020c1448 `flip` */
-    s32 texColor0;       /* 0x6c: func_ov007_020c1448 `color0` */
+    s32 texRepeat;       /* 0x64: BindTexImageParam `repeat` */
+    s32 texFlip;         /* 0x68: BindTexImageParam `flip` */
+    s32 texColor0;       /* 0x6c: BindTexImageParam `color0` */
     s16 texS;            /* 0x70: c4684 texel origin */
     s16 texT;            /* 0x72 */
     s32 shadowScaleX;    /* 0x74: c421c second, black, offset pass: medium-confidence "shadow" */

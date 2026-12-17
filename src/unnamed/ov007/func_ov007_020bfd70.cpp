@@ -10,7 +10,7 @@
  * on the screen: x times 0x60 about the 0x80 centre column, y negated about the 0x60
  * centre row.
  *
- * Both callers (func_ov007_020be0dc, func_ov007_020be7a8) pass the manager's
+ * Both callers (ParticleSprites_Update, ParticleSprites_ProjectParticle) pass the manager's
  * cameras[0].
  *
  * ONE SPELLING IS LOAD-BEARING and it is a declaration RANK, not a type (notes 6cc/6k):

@@ -1,5 +1,5 @@
 //cpp
-/* unit020b797c -- ov007 unit 0x020b797c..0x020b8f50: 27 functions, .text only.
+/* dsmt_message_window -- ov007 unit 0x020b797c..0x020b8f50: 27 functions, .text only.
  *
  * The title menu's message window and its text renderer. ov007 is the title
  * and file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it
@@ -8,10 +8,10 @@
  *
  * What the code does. The text renderer draws a string of the menu's
  * message bank into one of three 4bpp character planes
- * (data_ov007_02103478[0..2]) one glyph at a time: MenuText_DrawGlyph blits
+ * (gMenuTextPlanes[0..2]) one glyph at a time: MenuText_DrawGlyph blits
  * one 8x16 glyph of the glyph sheet at the cursor (column
- * data_ov007_02103464 in pixels, line data_ov007_02103468 in tile rows) in
- * the current colour (data_ov007_02102dd8) and advances the cursor by the
+ * gMenuTextColumn in pixels, line gMenuTextLine in tile rows) in
+ * the current colour (gMenuTextColor) and advances the cursor by the
  * glyph's width; MenuText_RepeatGlyph repeats one glyph, MenuText_DrawString
  * draws a 0xff-terminated string (0xfd breaks the line) left-aligned,
  * centred or right-aligned, MenuText_DrawNumber draws a number of up to
@@ -19,17 +19,17 @@
  * MenuText_MessageIDToIndex maps a message id to the bank's message index
  * through the arm9 range table at data_0208eeec. MenuText_Init binds the
  * bank, the glyph sheet and the planes and lays out the three BG screens
- * (data_ov007_02103998 / 02103f98 / 02104598, which MenuText_GetSourceScreen
+ * (gMenuTextSourceScreen / 02103f98 / 02104598, which MenuText_GetSourceScreen
  * / GetSubScreen / GetMainScreen hand out); MenuText_LoadFontPalette loads
  * the font palette.
  *
  * The message window is two Ov007Sprites, a tiled frame and a translucent
- * fill, built by func_ov007_020b8714 and freed by func_ov007_020b8690.
- * func_ov007_020b7d94 opens it for a message kind (placing and sizing the
+ * fill, built by MessageWindow_Create and freed by MessageWindow_Destroy.
+ * MessageWindow_Open opens it for a message kind (placing and sizing the
  * frame, MessageWindow_LayoutFrame laying out the frame's tile map),
  * MessageWindow_Update runs it each frame (grow, hold, show, shrink) and
  * draws the message once the window is nearly open, MessageWindow_Close
- * starts closing it and func_ov007_020b7a00 draws it. func_ov007_020b7eec
+ * starts closing it and MessageWindow_Draw draws it. DrawSoundAndBacklightText
  * draws the file-select header and MenuText_DrawRecordBoard the record board;
  * MenuText_ScrollRecordBoard scrolls the record board through planes 0 and 1.
  *
@@ -37,9 +37,9 @@
  * 0x02103f98 and 0x02104598, the .data words 0x02102dd8..0x02102ef8 and the
  * .rodata tables 0x020d7a34..0x020d7b04 are referenced by functions in
  * 0x020b797c..0x020b8ec0 and by nothing else in the overlay. The previous
- * function, func_ov007_020b7948, ends unit020b7658 (bss
+ * function, MenuEffect_AllocTextureVram, ends dsmt_menu_effect (bss
  * 0x02103434..0x02103458). MenuText_MessageIDToIndex touches no overlay
- * data; it sits between this block's last user and unit020b8f50, whose start
+ * data; it sits between this block's last user and dsmt_picker_scene, whose start
  * edge leaves it out, and every caller of it is here.
  *
  * Code generation. Each place where a shape is load-bearing says so.
@@ -63,14 +63,14 @@
 enum Ov007MessageWindowState {
     OV007_WINDOW_OPENING = 0, /* scale grows to 0x1000 */
     OV007_WINDOW_HOLDING = 1, /* kinds 1, 2, 6..8: wait 60 frames before showing */
-    OV007_WINDOW_SHOWN = 2,   /* closes itself after data_ov007_020d7a84[kind] frames, if set */
+    OV007_WINDOW_SHOWN = 2,   /* closes itself after gMessageWindowShowFrames[kind] frames, if set */
     OV007_WINDOW_CLOSING = 3, /* scale shrinks to 0 */
     OV007_WINDOW_CLOSED = 4
 };
 
-/* The window record at data_ov007_02102ddc. */
+/* The window record at gMessageWindow. */
 typedef struct Ov007MessageWindow {
-    s32 kind;      /* 0x00: the message kind func_ov007_020b7d94 opened */
+    s32 kind;      /* 0x00: the message kind MessageWindow_Open opened */
     s32 state;     /* 0x04: Ov007MessageWindowState */
     s32 timer;     /* 0x08: frames in the holding / shown state */
     s32 scale;     /* 0x0c: Q12 open amount, 0..0x1000 */
@@ -90,53 +90,53 @@ typedef struct Ov007MessageRange {
 
 extern Ov007MessageRange data_0208eeec[];
 
-extern s32 data_ov007_02102dd8;                /* text colour: data_ov007_020d7ac4 index */
-extern Ov007MessageWindow data_ov007_02102ddc; /* the window */
-extern u8 data_ov007_02102df8[];               /* glyph widths in pixels */
-extern char data_ov007_02102ef8[];             /* the bank's name, passed to the binder */
+extern s32 gMenuTextColor;                /* text colour: gTextColorMasks index */
+extern Ov007MessageWindow gMessageWindow; /* the window */
+extern u8 gGlyphWidths[];               /* glyph widths in pixels */
+extern char gMessageBankName[];             /* the bank's name, passed to the binder */
 extern u16 data_ov007_02103458;          /* the glyph sheet's first tile; 2 bytes, next symbol +4 */
-u32 *data_ov007_0210345c;                /* the glyph sheet, 4bpp tiles */
-Ov007Sprite *data_ov007_02103460;        /* the window frame */
-s32 data_ov007_02103464;                 /* text cursor: column in pixels */
-s32 data_ov007_02103468;                 /* text cursor: line in tile rows */
-Ov007Sprite *data_ov007_0210346c;        /* the window fill */
-struct Ov007Camera *data_ov007_02103470; /* the camera the window is placed with */
-s32 data_ov007_02103474;                 /* the language: column of data_ov007_020d7b04 */
-u32 *data_ov007_02103478[3];             /* the three character planes */
-u16 data_ov007_02103484[650];            /* the frame's tile map */
-u16 data_ov007_02103998[768];            /* BG screen, 32x24 */
-u16 data_ov007_02103f98[768];            /* BG screen copy */
-u16 data_ov007_02104598[768];            /* BG screen copy */
+u32 *gGlyphSheet;                /* the glyph sheet, 4bpp tiles */
+Ov007Sprite *gMessageWindowFrame;        /* the window frame */
+s32 gMenuTextColumn;                 /* text cursor: column in pixels */
+s32 gMenuTextLine;                 /* text cursor: line in tile rows */
+Ov007Sprite *gMessageWindowFill;        /* the window fill */
+struct Ov007Camera *gMessageWindowCamera; /* the camera the window is placed with */
+s32 gMenuTextLanguage;                 /* the language: column of gMessageWindowFirstLines */
+u32 *gMenuTextPlanes[3];             /* the three character planes */
+u16 gMessageWindowFrameTiles[650];            /* the frame's tile map */
+u16 gMenuTextSourceScreen[768];            /* BG screen, 32x24 */
+u16 gMenuTextSubScreen[768];            /* BG screen copy */
+u16 gMenuTextMainScreen[768];            /* BG screen copy */
 
-extern const u8 data_ov007_020d7a34[];   /* slot-heading glyphs */
-extern const u8 data_ov007_020d7a38[];   /* digit glyphs */
-extern const u16 data_ov007_020d7a44[];  /* font palette, 10 colours */
-extern const s32 data_ov007_020d7a50[];  /* file-select header messages */
-extern const s32 data_ov007_020d7a5c[3]; /* plane sizes in bytes */
-extern const u16 data_ov007_020d7a68[];  /* message per window kind */
-extern const s16 data_ov007_020d7a84[];  /* shown-state frames per window kind; 0 stays open */
-extern const u32 data_ov007_020d7aa0[];  /* keep-masks per pixel offset in a tile */
-extern const u32 data_ov007_020d7ac4[];  /* colour masks per text colour */
-extern const u8 data_ov007_020d7b04[80]; /* first text line per kind and language */
+extern const u8 gSlotHeadingGlyphs[];   /* slot-heading glyphs */
+extern const u8 gDigitGlyphs[];   /* digit glyphs */
+extern const u16 gMenuFontPalette[];  /* font palette, 10 colours */
+extern const s32 gSoundModeMessageIds[];  /* file-select header messages */
+extern const s32 gMenuTextPlaneSizes[3]; /* plane sizes in bytes */
+extern const u16 gMessageWindowMessageIds[];  /* message per window kind */
+extern const s16 gMessageWindowShowFrames[];  /* shown-state frames per window kind; 0 stays open */
+extern const u32 gGlyphKeepMasks[];  /* keep-masks per pixel offset in a tile */
+extern const u32 gTextColorMasks[];  /* colour masks per text colour */
+extern const u8 gMessageWindowFirstLines[80]; /* first text line per kind and language */
 
-extern "C" int func_ov007_020bdeb0(int sound);
+extern "C" int MenuSound_Play(int sound);
 extern void func_ov007_020c0308(unsigned short *dst, int b, int c);
-extern "C" void func_ov007_020c1d78(int i);
-extern "C" void func_ov007_020c1d8c(int i);
+extern "C" void InputLock_Clear(int i);
+extern "C" void InputLock_Set(int i);
 extern int func_ov007_020c3598(int value, int count, char *digits, int base);
-extern int func_ov007_020c94a0(int unused, unsigned int messageIndex);
-extern void func_ov007_020c94e4(void);
-/* local extern: the definition (unit020c94a0.cpp) takes two parameters;
+extern int MessageBank_GetText(int unused, unsigned int messageIndex);
+extern void MessageBank_Unbind(void);
+/* local extern: the definition (dsmt_message_bank.cpp) takes two parameters;
  * this call passes the bank's name as a third, which retail never reads. */
 struct MessageBank;
-extern void func_ov007_020c951c(int unused, struct MessageBank *bank, const char *name);
+extern void MessageBank_Bind(int unused, struct MessageBank *bank, const char *name);
 
 extern "C" void MessageWindow_Close(void);
 void MenuText_ClearMainPlane(void);
 
 /* Glyph `glyph`'s advance in pixels; 0x4d is the 4-pixel space. */
 static inline int GlyphWidth(int glyph) {
-    return glyph == 0x4d ? 4 : data_ov007_02102df8[glyph];
+    return glyph == 0x4d ? 4 : gGlyphWidths[glyph];
 }
 
 /* Returns the message index for message id `id`. */
@@ -175,12 +175,12 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     int q, rem;
     int shift;
 
-    pal = data_ov007_02102dd8;
+    pal = gMenuTextColor;
     if (glyph == 0xf0 || glyph == 0xee)
         pal = 0xd;
 
     if (glyph == 0x4d) {
-        data_ov007_02103464 += 4;
+        gMenuTextColumn += 4;
         return;
     }
 
@@ -190,8 +190,8 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     if (glyph == 1)
         adj += 2;
     w -= adj;
-    pos = data_ov007_02103464 + adj;
-    data_ov007_02103464 = pos;
+    pos = gMenuTextColumn + adj;
+    gMenuTextColumn = pos;
     if (pos >= 256 - w)
         return;
 
@@ -203,21 +203,21 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     q = pos >> 3;
     rem = pos - (q << 3);
 
-    dst = data_ov007_02103478[plane] + (q + data_ov007_02103468 * 32) * 8;
-    src = data_ov007_0210345c + t * 8;
+    dst = gMenuTextPlanes[plane] + (q + gMenuTextLine * 32) * 8;
+    src = gGlyphSheet + t * 8;
 
     shift = rem * 4;
-    palmask = data_ov007_020d7ac4[pal];
+    palmask = gTextColorMasks[pal];
 
     for (i = 0; i < 16; i++) {
         u32 s = *src++ & palmask;
-        *dst = (*dst & data_ov007_020d7aa0[rem]) | (s << shift);
+        *dst = (*dst & gGlyphKeepMasks[rem]) | (s << shift);
         if (rem != 0) {
             /* Both halves index the const keep-mask table directly; the
                compiler shares the one load. A `mask` local hoists the
                complement out of the loop instead (0x174). */
             u32 *d2 = (dst + 8);
-            *d2 = (*d2 & ~data_ov007_020d7aa0[rem]) | (s >> (32 - shift));
+            *d2 = (*d2 & ~gGlyphKeepMasks[rem]) | (s >> (32 - shift));
         }
         dst++;
         if (i == 7) {
@@ -226,7 +226,7 @@ void MenuText_DrawGlyph(int plane, int glyph) {
         }
     }
 
-    data_ov007_02103464 += w;
+    gMenuTextColumn += w;
 }
 
 /* Draws glyph `glyph` `n` times. */
@@ -258,7 +258,7 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
     newline = 1;
     cont = 1;
     flush = 0;
-    x0 = data_ov007_02103464;
+    x0 = gMenuTextColumn;
 
     do {
         c = *s;
@@ -285,13 +285,13 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
         if (flush) {
             switch (mode) {
             case 1:
-                data_ov007_02103464 = x0;
+                gMenuTextColumn = x0;
                 break;
             case 0:
-                data_ov007_02103464 = x0 - width / 2;
+                gMenuTextColumn = x0 - width / 2;
                 break;
             case 2:
-                data_ov007_02103464 = x0 - width;
+                gMenuTextColumn = x0 - width;
                 break;
             }
             for (i = 0; i < n; i++)
@@ -299,8 +299,8 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
             flush = 0;
         }
         if (newline) {
-            data_ov007_02103464 = x0;
-            data_ov007_02103468 += 2;
+            gMenuTextColumn = x0;
+            gMenuTextLine += 2;
         }
         s++;
     } while (cont);
@@ -314,15 +314,15 @@ void MenuText_DrawNumber(int plane, int value) {
     int saved;
     int count;
     char *p;
-    saved = data_ov007_02103464;
+    saved = gMenuTextColumn;
     count = func_ov007_020c3598(value, 3, buf, 10);
     p = buf + 2;
     for (i = 2; i >= 0; i--) {
         if (*p >= 0)
-            MenuText_DrawGlyph(plane, data_ov007_020d7a38[*p]);
+            MenuText_DrawGlyph(plane, gDigitGlyphs[*p]);
         p--;
     }
-    data_ov007_02103464 = saved + count * 7;
+    gMenuTextColumn = saved + count * 7;
 }
 
 /* Draws the heading of save slot `slot`: message 0x1f63 and the slot's
@@ -332,11 +332,11 @@ void MenuText_DrawSlotHeading(int plane, int slot) {
 
     if (slot >= 0) {
         msg = MenuText_MessageIDToIndex(0x1f63);
-        msg = func_ov007_020c94a0(0, msg);
+        msg = MessageBank_GetText(0, msg);
         MenuText_DrawString(plane, (u8 *)msg, 1);
 
-        data_ov007_02103464 = data_ov007_02103464 + 4;
-        MenuText_DrawGlyph(plane, data_ov007_020d7a34[slot]);
+        gMenuTextColumn = gMenuTextColumn + 4;
+        MenuText_DrawGlyph(plane, gSlotHeadingGlyphs[slot]);
     } else {
         MenuText_RepeatGlyph(plane, 0x47, 5);
     }
@@ -358,113 +358,113 @@ void MessageWindow_LayoutFrame(void) {
     int row;
 
     {
-        Ov007Sprite *frame = data_ov007_02103460;
+        Ov007Sprite *frame = gMessageWindowFrame;
         w = frame->width >> 3;
         h = frame->height >> 3;
     }
 
     v0 = 0xffff;
-    MI_CpuFill16(data_ov007_02103484, v0, (w * h) << 1);
+    MI_CpuFill16(gMessageWindowFrameTiles, v0, (w * h) << 1);
     v1 = 1;
-    MI_CpuFill16(data_ov007_02103484, v1, w << 1);
+    MI_CpuFill16(gMessageWindowFrameTiles, v1, w << 1);
     v2 = 9;
     botrow = (h - 1) * w;
-    MI_CpuFill16(data_ov007_02103484 + botrow, v2, w << 1);
+    MI_CpuFill16(gMessageWindowFrameTiles + botrow, v2, w << 1);
 
     i = 0;
     if (h > 0) {
         row = 0;
         do {
-            data_ov007_02103484[row] = 4;
-            data_ov007_02103484[(int)(((long long)row)) + w - 1] = 6;
+            gMessageWindowFrameTiles[row] = 4;
+            gMessageWindowFrameTiles[(int)(((long long)row)) + w - 1] = 6;
             i++;
             row += w;
         } while (i < h);
     }
 
-    data_ov007_02103484[0] = 0;
-    data_ov007_02103484[w - 1] = 2;
-    data_ov007_02103484[botrow] = 8;
-    data_ov007_02103484[(unsigned int)w * h - 1] = 0xa;
+    gMessageWindowFrameTiles[0] = 0;
+    gMessageWindowFrameTiles[w - 1] = 2;
+    gMessageWindowFrameTiles[botrow] = 8;
+    gMessageWindowFrameTiles[(unsigned int)w * h - 1] = 0xa;
 
-    data_ov007_0210346c->screenX = data_ov007_02103460->screenX;
-    data_ov007_0210346c->screenY = data_ov007_02103460->screenY;
-    data_ov007_0210346c->width = (data_ov007_02103460->width - 2);
-    data_ov007_0210346c->height = (data_ov007_02103460->height - 2);
+    gMessageWindowFill->screenX = gMessageWindowFrame->screenX;
+    gMessageWindowFill->screenY = gMessageWindowFrame->screenY;
+    gMessageWindowFill->width = (gMessageWindowFrame->width - 2);
+    gMessageWindowFill->height = (gMessageWindowFrame->height - 2);
 
-    func_ov007_020c43bc(data_ov007_0210346c, data_ov007_02103470);
-    func_ov007_020c4388(data_ov007_0210346c, data_ov007_02103470);
-    func_ov007_020c43bc(data_ov007_02103460, data_ov007_02103470);
-    func_ov007_020c4388(data_ov007_02103460, data_ov007_02103470);
+    func_ov007_020c43bc(gMessageWindowFill, gMessageWindowCamera);
+    func_ov007_020c4388(gMessageWindowFill, gMessageWindowCamera);
+    func_ov007_020c43bc(gMessageWindowFrame, gMessageWindowCamera);
+    func_ov007_020c4388(gMessageWindowFrame, gMessageWindowCamera);
 }
 
 /* Starts the window for message kind `kind` in state `state` and clears
  * plane 0. */
 void MessageWindow_Start(int kind, int state) {
     volatile int z = 0;
-    data_ov007_02102ddc.state = state;
-    data_ov007_02102ddc.kind = kind;
-    data_ov007_02102ddc.timer = 0;
-    data_ov007_02102ddc.scale = 0;
-    data_ov007_02102ddc.textDrawn = 0;
-    MI_CpuFillFast(data_ov007_02103478[0], z, data_ov007_020d7a5c[0]);
-    func_ov007_020c1d8c(0);
+    gMessageWindow.state = state;
+    gMessageWindow.kind = kind;
+    gMessageWindow.timer = 0;
+    gMessageWindow.scale = 0;
+    gMessageWindow.textDrawn = 0;
+    MI_CpuFillFast(gMenuTextPlanes[0], z, gMenuTextPlaneSizes[0]);
+    InputLock_Set(0);
 }
 
 /* Marks the window closed. */
 void MessageWindow_SetClosed(void) {
-    data_ov007_02102ddc.kind = 0;
-    data_ov007_02102ddc.state = OV007_WINDOW_CLOSED;
-    func_ov007_020c1d78(0);
+    gMessageWindow.kind = 0;
+    gMessageWindow.state = OV007_WINDOW_CLOSED;
+    InputLock_Clear(0);
 }
 
 /* Builds the window's sprites once (the fill: plain translucent quad; the
- * frame: tiled from data_ov007_02103484 with texture `texture`) and resets
+ * frame: tiled from gMessageWindowFrameTiles with texture `texture`) and resets
  * the window to closed. */
-void func_ov007_020b8714(int camera, int texture, int language) {
-    if (data_ov007_0210346c == 0 && data_ov007_02103460 == 0) {
-        data_ov007_0210346c = func_ov007_020c44e4(1);
-        data_ov007_0210346c->depth = 0xffffec04;
-        data_ov007_0210346c->alpha = 0x18000;
-        data_ov007_0210346c->drawFlags |= 1;
-        data_ov007_0210346c->polygonId = 0x1d;
-        data_ov007_0210346c->polygonAttr = 0x800;
-        data_ov007_02103460 = func_ov007_020c44e4(1);
-        data_ov007_02103460->depth = 0xffffec04;
-        data_ov007_02103460->polygonId = 0x1e;
-        data_ov007_02103460->texColor0 = 1;
-        data_ov007_02103460->drawFlags |= 8;
-        data_ov007_02103460->tilemap = data_ov007_02103484;
-        *data_ov007_02103460->frames = (void *)texture;
+void MessageWindow_Create(int camera, int texture, int language) {
+    if (gMessageWindowFill == 0 && gMessageWindowFrame == 0) {
+        gMessageWindowFill = func_ov007_020c44e4(1);
+        gMessageWindowFill->depth = 0xffffec04;
+        gMessageWindowFill->alpha = 0x18000;
+        gMessageWindowFill->drawFlags |= 1;
+        gMessageWindowFill->polygonId = 0x1d;
+        gMessageWindowFill->polygonAttr = 0x800;
+        gMessageWindowFrame = func_ov007_020c44e4(1);
+        gMessageWindowFrame->depth = 0xffffec04;
+        gMessageWindowFrame->polygonId = 0x1e;
+        gMessageWindowFrame->texColor0 = 1;
+        gMessageWindowFrame->drawFlags |= 8;
+        gMessageWindowFrame->tilemap = gMessageWindowFrameTiles;
+        *gMessageWindowFrame->frames = (void *)texture;
     }
-    data_ov007_02103470 = (struct Ov007Camera *)camera;
-    data_ov007_02102ddc.kind = 0;
-    data_ov007_02102ddc.state = OV007_WINDOW_CLOSED;
-    data_ov007_02102ddc.timer = 0;
-    data_ov007_02102ddc.scale = 0;
-    data_ov007_02102ddc.textDrawn = 0;
-    data_ov007_02103474 = language;
+    gMessageWindowCamera = (struct Ov007Camera *)camera;
+    gMessageWindow.kind = 0;
+    gMessageWindow.state = OV007_WINDOW_CLOSED;
+    gMessageWindow.timer = 0;
+    gMessageWindow.scale = 0;
+    gMessageWindow.textDrawn = 0;
+    gMenuTextLanguage = language;
 }
 
 /* Unbinds the glyph sheet and the bank and frees the window's sprites. */
-void func_ov007_020b8690(void) {
+void MessageWindow_Destroy(void) {
     // The guard folds away, but it keeps sheet and baseTile alive through
     // propagation, so both addresses load before the zero (ROM: zero in r0,
     // baseTile in r1, sheet in r2). notes/mwccarm-codegen.md 6dh.
-    u32 **sheet = &data_ov007_0210345c;
+    u32 **sheet = &gGlyphSheet;
     u16 *baseTile = &data_ov007_02103458;
     if (sheet != 0 && baseTile != 0) {
         *sheet = 0;
         *baseTile = 0;
     }
-    func_ov007_020c94e4();
-    if (data_ov007_0210346c != 0) {
-        func_ov007_020c44c4(data_ov007_0210346c);
-        data_ov007_0210346c = 0;
+    MessageBank_Unbind();
+    if (gMessageWindowFill != 0) {
+        func_ov007_020c44c4(gMessageWindowFill);
+        gMessageWindowFill = 0;
     }
-    if (data_ov007_02103460 != 0) {
-        func_ov007_020c44c4(data_ov007_02103460);
-        data_ov007_02103460 = 0;
+    if (gMessageWindowFrame != 0) {
+        func_ov007_020c44c4(gMessageWindowFrame);
+        gMessageWindowFrame = 0;
     }
 }
 
@@ -475,36 +475,36 @@ void func_ov007_020b8690(void) {
  * argument. */
 void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1, int plane2,
                    void *bank) {
-    func_ov007_020c951c(0, (struct MessageBank *)bank, data_ov007_02102ef8);
+    MessageBank_Bind(0, (struct MessageBank *)bank, gMessageBankName);
 
     data_ov007_02103458 = baseTile;
-    data_ov007_0210345c = (u32 *)sheet;
-    data_ov007_02103464 = 0;
-    data_ov007_02103468 = 0;
+    gGlyphSheet = (u32 *)sheet;
+    gMenuTextColumn = 0;
+    gMenuTextLine = 0;
 
-    data_ov007_02102dd8 = 0xe;
+    gMenuTextColor = 0xe;
 
-    data_ov007_02103478[0] = (u32 *)plane0;
-    data_ov007_02103478[1] = (u32 *)plane1;
-    data_ov007_02103478[2] = (u32 *)plane2;
+    gMenuTextPlanes[0] = (u32 *)plane0;
+    gMenuTextPlanes[1] = (u32 *)plane1;
+    gMenuTextPlanes[2] = (u32 *)plane2;
 
     {
         volatile int v1 = 0;
-        MI_CpuFillFast(data_ov007_02103478[0], v1, data_ov007_020d7a5c[0]);
+        MI_CpuFillFast(gMenuTextPlanes[0], v1, gMenuTextPlaneSizes[0]);
     }
     {
         volatile int v2 = 0;
-        MI_CpuFillFast(data_ov007_02103478[1], v2, data_ov007_020d7a5c[1]);
+        MI_CpuFillFast(gMenuTextPlanes[1], v2, gMenuTextPlaneSizes[1]);
     }
 
     if (plane2 != 0) {
         volatile int v3 = 0;
-        MI_CpuFillFast(data_ov007_02103478[2], v3, data_ov007_020d7a5c[2]);
+        MI_CpuFillFast(gMenuTextPlanes[2], v3, gMenuTextPlaneSizes[2]);
     }
 
-    func_ov007_020c0308(data_ov007_02103998, 0x18, 0xf);
-    MI_CpuCopyFast(data_ov007_02103998, data_ov007_02104598, 0x600);
-    MI_CpuCopyFast(data_ov007_02103998, data_ov007_02103f98, 0x600);
+    func_ov007_020c0308(gMenuTextSourceScreen, 0x18, 0xf);
+    MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextMainScreen, 0x600);
+    MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextSubScreen, 0x600);
 
     MessageWindow_Start(0, OV007_WINDOW_CLOSED);
     MenuText_ClearMainPlane();
@@ -512,20 +512,20 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
 
 /* Loads the font palette into both engines' BG palettes. */
 void MenuText_LoadFontPalette(void) {
-    GX_LoadBGPltt(data_ov007_020d7a44, 0x1f6, 0xa);
-    GXS_LoadBGPltt(data_ov007_020d7a44, 0x1f6, 0xa);
+    GX_LoadBGPltt(gMenuFontPalette, 0x1f6, 0xa);
+    GXS_LoadBGPltt(gMenuFontPalette, 0x1f6, 0xa);
 }
 
 extern "C" void *MenuText_GetMainScreen(void) {
-    return data_ov007_02104598;
+    return gMenuTextMainScreen;
 }
 
 extern "C" void *MenuText_GetSubScreen(void) {
-    return data_ov007_02103f98;
+    return gMenuTextSubScreen;
 }
 
 extern "C" void *MenuText_GetSourceScreen(void) {
-    return data_ov007_02103998;
+    return gMenuTextSourceScreen;
 }
 
 /* Draws the record board of save slot `slot` into plane 2 (ov007 0x020b8188,
@@ -552,17 +552,17 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
     int base15;
 
     zero = 0;
-    MI_CpuFillFast(data_ov007_02103478[2], zero, data_ov007_020d7a5c[2]);
+    MI_CpuFillFast(gMenuTextPlanes[2], zero, gMenuTextPlaneSizes[2]);
     base15 = slot * 0xf;
-    data_ov007_02102dd8 = 0xe;
+    gMenuTextColor = 0xe;
 
     boardLine = 0;
     cursorLine = 0;
     for (; boardLine < 18; boardLine++) {
-        data_ov007_02103468 = cursorLine;
+        gMenuTextLine = cursorLine;
         switch (boardLine) {
         case 0:
-            data_ov007_02103464 = 0x5d;
+            gMenuTextColumn = 0x5d;
             MenuText_DrawSlotHeading(2, slot);
             MenuText_DrawGlyph(2, 0x4d);
             MenuText_DrawGlyph(2, 0x4d);
@@ -571,24 +571,24 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
             MenuText_DrawNumber(2, ((Ov007Settings *)records)->starCounts[slot]);
             break;
         case 1:
-            data_ov007_02103464 = 0x30;
-            MenuText_DrawString(2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x1f57)),
+            gMenuTextColumn = 0x30;
+            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f57)),
                                 1);
             if (alt != 0) {
-                data_ov007_02103464 = 0xc0;
+                gMenuTextColumn = 0xc0;
                 MenuText_DrawString(
-                    2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x1f62)), 1);
+                    2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f62)), 1);
             } else {
-                data_ov007_02103464 = 0xc0;
+                gMenuTextColumn = 0xc0;
                 MenuText_DrawString(
-                    2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x1f58)), 1);
+                    2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f58)), 1);
             }
             break;
         case 0x11:
-            data_ov007_02103464 = 0xc;
-            MenuText_DrawString(2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x13b0)),
+            gMenuTextColumn = 0xc;
+            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x13b0)),
                                 1);
-            data_ov007_02103464 = 0x9c;
+            gMenuTextColumn = 0x9c;
             MenuText_DrawGlyph(2, 0xf0);
             MenuText_DrawGlyph(2, 0xef);
             MenuText_DrawNumber(2, ((Ov007Settings *)records)->bootArgs->level1dStars[slot]);
@@ -601,14 +601,14 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
             b8 = m[0x11];
             bc = m[0x3e];
             b10 = m[0x6b];
-            data_ov007_02103464 = 6;
-            MenuText_DrawString(2, (u8 *)func_ov007_020c94a0(0, row), 1);
-            data_ov007_02103464 = 0x9c;
+            gMenuTextColumn = 6;
+            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, row), 1);
+            gMenuTextColumn = 0x9c;
             MenuText_DrawGlyph(2, 0xf0);
             MenuText_DrawGlyph(2, 0xef);
             b8 = (b8 >= 8) ? 7 : b8;
             MenuText_DrawNumber(2, b8);
-            data_ov007_02103464 = 0xc0;
+            gMenuTextColumn = 0xc0;
             MenuText_DrawGlyph(2, 0xee);
             MenuText_DrawGlyph(2, 0xef);
             MenuText_DrawNumber(2, bc);
@@ -631,20 +631,20 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
         b = 0x24 - a;
         if (b >= 0x17)
             b = 0x16;
-        MI_CpuCopyFast(data_ov007_02103478[2], data_ov007_02103478[1] + n * 0x100, a * 0x400);
+        MI_CpuCopyFast(gMenuTextPlanes[2], gMenuTextPlanes[1] + n * 0x100, a * 0x400);
         z1 = 0;
-        MI_CpuFillFast(data_ov007_02103478[1], z1, n * 0x400);
-        MI_CpuCopyFast(data_ov007_02103478[2] + a * 0x100, data_ov007_02103478[0] + 0x100,
+        MI_CpuFillFast(gMenuTextPlanes[1], z1, n * 0x400);
+        MI_CpuCopyFast(gMenuTextPlanes[2] + a * 0x100, gMenuTextPlanes[0] + 0x100,
                        b * 0x400);
         z2 = 0;
-        MI_CpuFillFast(data_ov007_02103478[0] + (b + 1) * 0x100, z2, (0x17 - b) * 0x400);
+        MI_CpuFillFast(gMenuTextPlanes[0] + (b + 1) * 0x100, z2, (0x17 - b) * 0x400);
     } else {
         int a = n - 0x16;
         z4 = 0;
-        MI_CpuFillFast(data_ov007_02103478[1], z4, data_ov007_020d7a5c[1]);
+        MI_CpuFillFast(gMenuTextPlanes[1], z4, gMenuTextPlaneSizes[1]);
         z3 = 0;
-        MI_CpuFillFast(data_ov007_02103478[0], z3, a * 0x400);
-        MI_CpuCopyFast(data_ov007_02103478[2], data_ov007_02103478[0] + a * 0x100,
+        MI_CpuFillFast(gMenuTextPlanes[0], z3, a * 0x400);
+        MI_CpuCopyFast(gMenuTextPlanes[2], gMenuTextPlanes[0] + a * 0x100,
                        (0x17 - a) * 0x400);
     }
 }
@@ -652,47 +652,47 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
 /* Draws the file-select header into plane 0 from the boot arguments: the
  * message for soundModeItem, then messages 0x1f51 and 0x1f52 in colours 0xb
  * and 0xc, swapped when backlightOn is clear. */
-void Ov007BootArgs::func_ov007_020b7eec() {
+void Ov007BootArgs::DrawSoundAndBacklightText() {
     int r;
-    func_ov007_020c0308(data_ov007_02103998, 0x18, 0xf);
-    func_ov007_020c0308(data_ov007_02104598, 0x18, 0xf);
+    func_ov007_020c0308(gMenuTextSourceScreen, 0x18, 0xf);
+    func_ov007_020c0308(gMenuTextMainScreen, 0x18, 0xf);
     {
         volatile int z = 0;
-        MI_CpuFillFast(data_ov007_02103478[0], z, data_ov007_020d7a5c[0]);
+        MI_CpuFillFast(gMenuTextPlanes[0], z, gMenuTextPlaneSizes[0]);
     }
-    data_ov007_02102dd8 = 0xb;
-    data_ov007_02103464 = 0xac;
-    data_ov007_02103468 = 4;
-    r = MenuText_MessageIDToIndex(data_ov007_020d7a50[this->soundModeItem]);
-    r = func_ov007_020c94a0(0, r);
+    gMenuTextColor = 0xb;
+    gMenuTextColumn = 0xac;
+    gMenuTextLine = 4;
+    r = MenuText_MessageIDToIndex(gSoundModeMessageIds[this->soundModeItem]);
+    r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
-    data_ov007_02103464 = 0x8c;
-    data_ov007_02103468 = 0xa;
+    gMenuTextColumn = 0x8c;
+    gMenuTextLine = 0xa;
     if (this->backlightOn != 0) {
-        data_ov007_02102dd8 = 0xb;
+        gMenuTextColor = 0xb;
     } else {
-        data_ov007_02102dd8 = 0xc;
+        gMenuTextColor = 0xc;
     }
     r = MenuText_MessageIDToIndex(0x1f51);
-    r = func_ov007_020c94a0(0, r);
+    r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
-    data_ov007_02103464 = 0xcc;
-    data_ov007_02103468 = 0xa;
-    r = data_ov007_02102dd8;
+    gMenuTextColumn = 0xcc;
+    gMenuTextLine = 0xa;
+    r = gMenuTextColor;
     if (r == 0xb) {
-        data_ov007_02102dd8 = 0xc;
+        gMenuTextColor = 0xc;
     } else {
-        data_ov007_02102dd8 = 0xb;
+        gMenuTextColor = 0xb;
     }
     r = MenuText_MessageIDToIndex(0x1f52);
-    r = func_ov007_020c94a0(0, r);
+    r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
 }
 
 /* Opens the window for message kind `kind` (0 opens nothing): places and
  * sizes the frame for the kind, picks the first text line for the kind and
  * language, and lays the frame out. */
-extern "C" void func_ov007_020b7d94(int kind) {
+extern "C" void MessageWindow_Open(int kind) {
     switch (kind) {
     case 0:
         return;
@@ -701,32 +701,32 @@ extern "C" void func_ov007_020b7d94(int kind) {
     case 6:
     case 7:
     case 8:
-        data_ov007_02103460->screenX = 0x80000;
-        data_ov007_02103460->screenY = 0x62000;
-        data_ov007_02103460->width = 192;
-        data_ov007_02103460->height = 88;
+        gMessageWindowFrame->screenX = 0x80000;
+        gMessageWindowFrame->screenY = 0x62000;
+        gMessageWindowFrame->width = 192;
+        gMessageWindowFrame->height = 88;
         break;
     case 3:
     case 4:
     case 5:
     case 10:
     case 11:
-        data_ov007_02103460->screenX = 0x80000;
-        data_ov007_02103460->screenY = 0x5a000;
-        data_ov007_02103460->width = 192;
-        data_ov007_02103460->height = 64;
-        data_ov007_02102ddc.textLine = 0xa;
+        gMessageWindowFrame->screenX = 0x80000;
+        gMessageWindowFrame->screenY = 0x5a000;
+        gMessageWindowFrame->width = 192;
+        gMessageWindowFrame->height = 64;
+        gMessageWindow.textLine = 0xa;
         break;
     case 9:
     case 12:
-        data_ov007_02103460->screenX = 0x80000;
-        data_ov007_02103460->screenY = 0x6e000;
-        data_ov007_02103460->width = 200;
-        data_ov007_02103460->height = 104;
-        data_ov007_02102ddc.textLine = 0xa;
+        gMessageWindowFrame->screenX = 0x80000;
+        gMessageWindowFrame->screenY = 0x6e000;
+        gMessageWindowFrame->width = 200;
+        gMessageWindowFrame->height = 104;
+        gMessageWindow.textLine = 0xa;
         break;
     }
-    data_ov007_02102ddc.textLine = ((const u8(*)[6])data_ov007_020d7b04)[kind][data_ov007_02103474];
+    gMessageWindow.textLine = ((const u8(*)[6])gMessageWindowFirstLines)[kind][gMenuTextLanguage];
     MessageWindow_Start(kind, OV007_WINDOW_OPENING);
     MessageWindow_LayoutFrame();
 }
@@ -741,77 +741,77 @@ static inline int MulFx(int a, int b) {
  * a sound); closing, it wipes the message below 0xaf0 and shrinks to closed.
  * Both sprites are scaled by scale * (2 - scale), an ease-out. */
 void MessageWindow_Update(void) {
-    switch (data_ov007_02102ddc.state) {
+    switch (gMessageWindow.state) {
     case OV007_WINDOW_OPENING:
-        if (data_ov007_02102ddc.textDrawn == 0) {
-            if (data_ov007_02102ddc.scale == 0) {
+        if (gMessageWindow.textDrawn == 0) {
+            if (gMessageWindow.scale == 0) {
                 volatile int zero;
                 zero = 0;
-                MI_CpuFillFast(data_ov007_02103478[0], zero, data_ov007_020d7a5c[0]);
-            } else if (data_ov007_02102ddc.scale >= 0xAF0) {
-                data_ov007_02102dd8 = 0xF;
-                data_ov007_02103464 = 0x80;
-                data_ov007_02103468 = data_ov007_02102ddc.textLine;
+                MI_CpuFillFast(gMenuTextPlanes[0], zero, gMenuTextPlaneSizes[0]);
+            } else if (gMessageWindow.scale >= 0xAF0) {
+                gMenuTextColor = 0xF;
+                gMenuTextColumn = 0x80;
+                gMenuTextLine = gMessageWindow.textLine;
                 MenuText_DrawString(0,
-                                    (u8 *)func_ov007_020c94a0(
+                                    (u8 *)MessageBank_GetText(
                                         0, MenuText_MessageIDToIndex(
-                                               data_ov007_020d7a68[data_ov007_02102ddc.kind])),
+                                               gMessageWindowMessageIds[gMessageWindow.kind])),
                                     0);
-                data_ov007_02102ddc.textDrawn = 1;
-                if (data_ov007_02102ddc.kind == 5) {
-                    func_ov007_020bdeb0(0x10);
-                } else if (data_ov007_02102ddc.kind == 0xB) {
-                    func_ov007_020bdeb0(0x11);
+                gMessageWindow.textDrawn = 1;
+                if (gMessageWindow.kind == 5) {
+                    MenuSound_Play(0x10);
+                } else if (gMessageWindow.kind == 0xB) {
+                    MenuSound_Play(0x11);
                 }
             }
         }
-        data_ov007_02102ddc.scale += 0x100;
-        if (data_ov007_02102ddc.scale > 0x1000) {
-            data_ov007_02102ddc.scale = 0x1000;
-            if (data_ov007_02102ddc.kind == 1 || data_ov007_02102ddc.kind == 2 ||
-                data_ov007_02102ddc.kind == 6 || data_ov007_02102ddc.kind == 7 ||
-                data_ov007_02102ddc.kind == 8) {
-                data_ov007_02102ddc.state = OV007_WINDOW_HOLDING;
+        gMessageWindow.scale += 0x100;
+        if (gMessageWindow.scale > 0x1000) {
+            gMessageWindow.scale = 0x1000;
+            if (gMessageWindow.kind == 1 || gMessageWindow.kind == 2 ||
+                gMessageWindow.kind == 6 || gMessageWindow.kind == 7 ||
+                gMessageWindow.kind == 8) {
+                gMessageWindow.state = OV007_WINDOW_HOLDING;
             } else {
-                data_ov007_02102ddc.state = OV007_WINDOW_SHOWN;
+                gMessageWindow.state = OV007_WINDOW_SHOWN;
             }
         }
         break;
     case OV007_WINDOW_HOLDING:
-        data_ov007_02102ddc.timer += 1;
-        if (data_ov007_02102ddc.timer >= 60) {
-            data_ov007_02102ddc.timer = 0;
-            data_ov007_02102ddc.state = OV007_WINDOW_SHOWN;
+        gMessageWindow.timer += 1;
+        if (gMessageWindow.timer >= 60) {
+            gMessageWindow.timer = 0;
+            gMessageWindow.state = OV007_WINDOW_SHOWN;
         }
         break;
     case OV007_WINDOW_SHOWN:
-        if (data_ov007_02102ddc.timer == 0 &&
-            (data_ov007_02102ddc.kind == 9 || data_ov007_02102ddc.kind == 0xC)) {
-            func_ov007_020c1d78(0);
+        if (gMessageWindow.timer == 0 &&
+            (gMessageWindow.kind == 9 || gMessageWindow.kind == 0xC)) {
+            InputLock_Clear(0);
         }
         {
-            short shownFrames = data_ov007_020d7a84[data_ov007_02102ddc.kind];
+            short shownFrames = gMessageWindowShowFrames[gMessageWindow.kind];
             if (shownFrames > 0) {
-                data_ov007_02102ddc.timer += 1;
-                if (data_ov007_02102ddc.timer >= shownFrames) {
+                gMessageWindow.timer += 1;
+                if (gMessageWindow.timer >= shownFrames) {
                     MessageWindow_Close();
                 }
             }
         }
         break;
     case OV007_WINDOW_CLOSING:
-        if (data_ov007_02102ddc.kind == 9 || data_ov007_02102ddc.kind == 0xC) {
-            func_ov007_020c1d8c(0);
+        if (gMessageWindow.kind == 9 || gMessageWindow.kind == 0xC) {
+            InputLock_Set(0);
         }
-        if (data_ov007_02102ddc.textDrawn != 0 && data_ov007_02102ddc.scale <= 0xAF0) {
+        if (gMessageWindow.textDrawn != 0 && gMessageWindow.scale <= 0xAF0) {
             volatile int zero;
             zero = 0;
-            data_ov007_02102ddc.textDrawn = 0;
-            MI_CpuFillFast(data_ov007_02103478[0], zero, data_ov007_020d7a5c[0]);
+            gMessageWindow.textDrawn = 0;
+            MI_CpuFillFast(gMenuTextPlanes[0], zero, gMenuTextPlaneSizes[0]);
         }
-        data_ov007_02102ddc.scale -= 0x100;
-        if (data_ov007_02102ddc.scale < 0) {
-            data_ov007_02102ddc.scale = 0;
+        gMessageWindow.scale -= 0x100;
+        if (gMessageWindow.scale < 0) {
+            gMessageWindow.scale = 0;
             MessageWindow_SetClosed();
         }
         break;
@@ -820,94 +820,97 @@ void MessageWindow_Update(void) {
         break;
     }
 
-    if (data_ov007_02102ddc.scale > 0) {
-        int t = data_ov007_02102ddc.scale;
+    if (gMessageWindow.scale > 0) {
+        int t = gMessageWindow.scale;
         int ease = MulFx(t, 0x2000 - t);
-        data_ov007_0210346c->scaleX = data_ov007_0210346c->scaleY = ease;
-        data_ov007_02103460->scaleX = data_ov007_02103460->scaleY = ease;
+        gMessageWindowFill->scaleX = gMessageWindowFill->scaleY = ease;
+        gMessageWindowFrame->scaleX = gMessageWindowFrame->scaleY = ease;
     } else {
-        data_ov007_0210346c->scaleX = data_ov007_0210346c->scaleY = 0;
-        data_ov007_02103460->scaleX = data_ov007_02103460->scaleY = 0;
+        gMessageWindowFill->scaleX = gMessageWindowFill->scaleY = 0;
+        gMessageWindowFrame->scaleX = gMessageWindowFrame->scaleY = 0;
     }
 }
 
 /* Starts closing the window. */
 void MessageWindow_Close(void) {
-    int kind = data_ov007_02102ddc.kind;
-    data_ov007_02102ddc.state = OV007_WINDOW_CLOSING;
-    data_ov007_02102ddc.timer = data_ov007_020d7a84[kind];
-    data_ov007_02102ddc.scale = 0x1000;
+    int kind = gMessageWindow.kind;
+    gMessageWindow.state = OV007_WINDOW_CLOSING;
+    gMessageWindow.timer = gMessageWindowShowFrames[kind];
+    gMessageWindow.scale = 0x1000;
 }
 
-int func_ov007_020b7a34(void) {
-    return data_ov007_02102ddc.kind;
+/* The message kind the window was opened for. */
+int MessageWindow_GetKind(void) {
+    return gMessageWindow.kind;
 }
 
 /* Draws the window: the fill, then the frame. */
-void func_ov007_020b7a00(void) {
-    func_ov007_020c421c(data_ov007_0210346c);
-    func_ov007_020c421c(data_ov007_02103460);
+void MessageWindow_Draw(void) {
+    func_ov007_020c421c(gMessageWindowFill);
+    func_ov007_020c421c(gMessageWindowFrame);
 }
 
-extern "C" int func_ov007_020b79e4(void) {
-    return data_ov007_02102ddc.state != OV007_WINDOW_CLOSED;
+/* Nonzero unless the window is closed. */
+extern "C" int MessageWindow_IsOpen(void) {
+    return gMessageWindow.state != OV007_WINDOW_CLOSED;
 }
 
-extern "C" int func_ov007_020b79c8(void) {
-    return data_ov007_02102ddc.state == OV007_WINDOW_SHOWN;
+/* Nonzero while the window is fully open and showing its message. */
+extern "C" int MessageWindow_IsShown(void) {
+    return gMessageWindow.state == OV007_WINDOW_SHOWN;
 }
 
 /* Clears plane 0. */
 void MenuText_ClearMainPlane(void) {
     volatile int x = 0;
-    MI_CpuFillFast(data_ov007_02103478[0], x, data_ov007_020d7a5c[0]);
-    data_ov007_02102ddc.pad_14 = 0;
+    MI_CpuFillFast(gMenuTextPlanes[0], x, gMenuTextPlaneSizes[0]);
+    gMessageWindow.pad_14 = 0;
 }
 
-extern const u8 data_ov007_020d7a34[4] = {
+extern const u8 gSlotHeadingGlyphs[4] = {
     10,
     11,
     12,
     0,
 };
-extern const u8 data_ov007_020d7a38[12] = {
+extern const u8 gDigitGlyphs[12] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0,
 };
-extern const u16 data_ov007_020d7a44[6] = {
+extern const u16 gMenuFontPalette[6] = {
     0x111, 0x68, 0x57ff, 0x7fff, 0x0, 0x0,
 };
-extern const s32 data_ov007_020d7a50[3] = {
+extern const s32 gSoundModeMessageIds[3] = {
     8016,
     8014,
     8015,
 };
-extern const s32 data_ov007_020d7a5c[3] = {
+extern const s32 gMenuTextPlaneSizes[3] = {
     0x6000,
     0x6000,
     0x9000,
 };
-extern const u16 data_ov007_020d7a68[14] = {
+extern const u16 gMessageWindowMessageIds[14] = {
     0, 8040, 8041, 8042, 8044, 8045, 8072, 8073, 8074, 8043, 8047, 8048, 8046, 0,
 };
-extern const s16 data_ov007_020d7a84[14] = {
+extern const s16 gMessageWindowShowFrames[14] = {
     0, -1, -1, 70, 60, 70, -1, -1, -1, -1, 60, 70, -1, 0,
 };
-extern const u32 data_ov007_020d7aa0[9] = {
+extern const u32 gGlyphKeepMasks[9] = {
     0x0, 0xf, 0xff, 0xfff, 0xffff, 0xfffff, 0xffffff, 0xfffffff, 0xffffffff,
 };
-extern const u32 data_ov007_020d7ac4[16] = {
+extern const u32 gTextColorMasks[16] = {
     0x0,        0x11111111, 0x22222222, 0x33333333, 0x44444444, 0x55555555, 0x66666666, 0x77777777,
     0x88888888, 0x99999999, 0xaaaaaaaa, 0xbbbbbbbb, 0xcccccccc, 0xdddddddd, 0xeeeeeeee, 0xffffffff,
 };
-extern const u8 data_ov007_020d7b04[80] = {
+extern const u8 gMessageWindowFirstLines[80] = {
     0,  0,  0,  0,  0,  0,  10, 10, 10, 9,  10, 10, 10, 10, 9,  9,  10, 9,  10, 10,
     10, 10, 10, 9,  10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
     10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9,  10, 10,
     10, 10, 10, 10, 10, 9,  10, 10, 10, 10, 10, 10, 10, 10, 10, 9,  10, 10, 0,  0,
 };
-s32 data_ov007_02102dd8 = 14;
-Ov007MessageWindow data_ov007_02102ddc = {0x0, 0x4, 0x0, 0x0, 0x0, 0xffffffff, 0x0};
-u8 data_ov007_02102df8[256] = {
+s32 gMenuTextColor = 14;
+Ov007MessageWindow gMessageWindow = {0x0, 0x4, 0x0, 0x0, 0x0, 0xffffffff, 0x0};
+u8 gGlyphWidths[256] = {
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 4, 6, 6, 5, 6, 6, 6, 6, 7, 6, 6, 6, 6, 6,
     6, 6, 6, 6, 5, 5, 7, 4, 8, 3, 6, 6, 3, 5, 5, 5, 5, 5, 6, 6, 5, 2, 5, 5, 4, 6, 5, 5, 5, 5, 5, 5,
     5, 5, 6, 6, 6, 6, 5, 6, 3, 3, 3, 3, 7, 6, 6, 0, 7, 0, 3, 6, 6, 9, 6, 6, 6, 9, 6, 5, 7, 0, 6, 0,
@@ -917,7 +920,7 @@ u8 data_ov007_02102df8[256] = {
     5, 6, 5, 5, 5, 6, 5, 6, 5, 5, 5, 5, 5, 6, 5, 6, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 7, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
 };
-char data_ov007_02102ef8[48] = {
+char gMessageBankName[48] = {
     0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x20, 0x64, 0x61, 0x74, 0x61, 0x00, 0x00, 0x00, 0x00,
     0x4e, 0x43, 0x43, 0x4c, 0xff, 0xfe, 0x00, 0x01, 0x2c, 0x02, 0x00, 0x00, 0x10, 0x00, 0x02, 0x00,
     0x50, 0x41, 0x4c, 0x54, 0x10, 0x02, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,

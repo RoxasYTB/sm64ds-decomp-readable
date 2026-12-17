@@ -1,5 +1,5 @@
 //cpp
-/* unit020b2764 -- ov007 unit 0x020b2764..0x020b2cdc: 4 functions, .text only.
+/* dsmt_figure_scene -- ov007 unit 0x020b2764..0x020b2cdc: 4 functions, .text only.
  *
  * The title menu's figure scene: the work block's model, its two figures
  * and the three full-screen quads drawn with them. ov007
@@ -7,38 +7,38 @@
  * dScDSMT_c it has no ROM RTTI or vtable, so no class name is claimed and
  * the file keeps the unit<addr> name.
  *
- * What the code does. func_ov007_020b2998 builds the scene for the work
+ * What the code does. FigureScene_Create builds the scene for the work
  * block's figureIndex: it tears down the previous one
- * (func_ov007_020b283c), loads the model (func_ov007_020b2bd4), builds
- * figure and altFigure around it (func_ov007_020beaa0), and builds the
- * three screenSprites, then sets modelReady. func_ov007_020b2bd4 loads the
+ * (FigureScene_Destroy), loads the model (FigureScene_LoadModel), builds
+ * figure and altFigure around it (Figure_Create), and builds the
+ * three screenSprites, then sets modelReady. FigureScene_LoadModel loads the
  * model's file and its two sets of three animation files through the file
- * cache (func_ov007_020b3f20), builds the 0xa0-byte model record
+ * cache (FileCache_Get), builds the 0xa0-byte model record
  * (func_ov007_020bc6d4) and binds the animation sets to it.
- * func_ov007_020b283c releases those files and frees everything
- * func_ov007_020b2998 built. FigureScene_SetScreenBlend sets the corner colours
+ * FigureScene_Destroy releases those files and frees everything
+ * FigureScene_Create built. FigureScene_SetScreenBlend sets the corner colours
  * of screenSprites[0] and [1] for a Q12 blend and fades [1]'s alpha with
  * it; the transition functions (func_ov007_020b10dc, func_ov007_020b166c,
  * func_ov007_020b1718) call it.
  *
- * Which files are loaded: data_ov007_020ccc48[figureIndex] is the model's
- * file; data_ov007_020ccc68[figureIndex] and data_ov007_020ccc68[set + 2]
- * hold the two sets of three animation files, and data_ov007_020d7ee8[set] a
+ * Which files are loaded: gFaceDemoModelSlots[figureIndex] is the model's
+ * file; gFaceDemoAnimSlots[figureIndex] and gFaceDemoAnimSlots[set + 2]
+ * hold the two sets of three animation files, and gFaceDemoBtaSets[set] a
  * third set of three already in the overlay. set is figureIndex, except
  * that figure 0 at strokeStage 0 uses set 2.
  *
  * Edges: the .rodata tables of the four functions are interleaved, and one
- * unit's .rodata is contiguous: data_ov007_020ccc48 (func_ov007_020b283c,
- * func_ov007_020b2bd4) lies before data_ov007_020ccc50 and
- * data_ov007_020ccc5c (FigureScene_SetScreenBlend), and those before
- * data_ov007_020ccc68 (func_ov007_020b283c,
- * func_ov007_020b2bd4). func_ov007_020b2998 references no ov007 data; it is
- * the one caller of func_ov007_020b2bd4 and builds what func_ov007_020b283c
- * frees. func_ov007_020b2bd4 alone uses the bss words
- * 0x02103348..0x02103360, which end where unit020b2cdc's (0x02103360)
+ * unit's .rodata is contiguous: gFaceDemoModelSlots (FigureScene_Destroy,
+ * FigureScene_LoadModel) lies before gScreenBlendColorsFrom and
+ * gScreenBlendColorsTo (FigureScene_SetScreenBlend), and those before
+ * gFaceDemoAnimSlots (FigureScene_Destroy,
+ * FigureScene_LoadModel). FigureScene_Create references no ov007 data; it is
+ * the one caller of FigureScene_LoadModel and builds what FigureScene_Destroy
+ * frees. FigureScene_LoadModel alone uses the bss words
+ * 0x02103348..0x02103360, which end where dsmt_cursor's (0x02103360)
  * begin. The previous function, func_ov007_020b2728, draws a quad
  * (func_ov007_020c421c) and references no ov007 data, so it is left out;
- * the next one, func_ov007_020b2cdc, starts unit020b2cdc.
+ * the next one, Cursor_GetState, starts dsmt_cursor.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written
@@ -47,9 +47,9 @@
  * The callees' declarations keep their definitions' spellings (most are
  * still one-function files taking ints and char *), so the typed values
  * are cast where they are handed over.
- * FigureScene_SetScreenBlend's name is coined from its body (the file has
- * no struct of its own; FigureScene_ is coined from this banner); the
- * other three keep their address names for now.
+ * The FigureScene_ names are coined from the bodies (the file has no
+ * struct of its own). The face_demo_* file names are the ROM's
+ * (data/DSMT/, through gFileCacheFileIds).
  */
 #include "types.h"
 #include "Ov007Sprite.h"
@@ -66,19 +66,19 @@ typedef struct Ov007CornerPair {
     u16 inner;
 } Ov007CornerPair;
 
-extern const int data_ov007_020ccc48[2];             /* [figureIndex]: model file */
-extern const Ov007CornerPair data_ov007_020ccc50[3]; /* colours at blend 0 */
-extern const Ov007CornerPair data_ov007_020ccc5c[3]; /* colours at blend 0x1000 */
-extern const int data_ov007_020ccc68[][3]; /* [figureIndex] and [set + 2]: animation files */
+extern const int gFaceDemoModelSlots[2];             /* [figureIndex]: model file */
+extern const Ov007CornerPair gScreenBlendColorsFrom[3]; /* colours at blend 0 */
+extern const Ov007CornerPair gScreenBlendColorsTo[3]; /* colours at blend 0x1000 */
+extern const int gFaceDemoAnimSlots[][3]; /* [figureIndex] and [set + 2]: animation files */
 /* The three sets of three portable BTA files the model binds directly: the
    record and the arrays its key ranges index. */
-extern const BTA_File data_ov007_020cd9b4;
-extern const BTA_File data_ov007_020cd9e4;
-extern const BTA_File data_ov007_020cda14;
-extern const BTA_File data_ov007_020cda2c;
-extern const BTA_File data_ov007_020cda5c;
-extern const BTA_File data_ov007_020cdabc;
-extern const BTA_File data_ov007_020cdb04;
+extern const BTA_File gFaceDemoBlendMarioBta;
+extern const BTA_File gFaceDemoBlendYoshiBta;
+extern const BTA_File gFaceDemoBlendMarioFBta;
+extern const BTA_File gFaceDemoYoshiBta;
+extern const BTA_File gFaceDemoWaitYoshiBta;
+extern const BTA_File gFaceDemoWaitMarioBta;
+extern const BTA_File gFaceDemoMarioBta;
 extern "C" char data_ov007_020d7e00[]; /* "nose" */
 extern "C" char data_ov007_020d7e08[]; /* "eye_L" */
 extern "C" char data_ov007_020d7e10[]; /* "eye_R" */
@@ -89,77 +89,77 @@ extern "C" u16 data_ov007_020cccd8[];
 extern "C" u16 data_ov007_020ccce8[];
 extern "C" u16 data_ov007_020cccf0[];
 extern "C" u16 data_ov007_020cccf8[];
-extern "C" const fx32 data_ov007_020ccd58[1] = {
+extern "C" const fx32 gFaceDemoBlendMarioFBtaScales[1] = {
     0x1000,
 };
-extern "C" const fx32 data_ov007_020ccd5c[1] = {
+extern "C" const fx32 gFaceDemoBlendMarioBtaScales[1] = {
     0x1000,
 };
-extern "C" const fx32 data_ov007_020ccd60[1] = {
+extern "C" const fx32 gFaceDemoWaitMarioBtaScales[1] = {
     0x1000,
 };
-extern "C" const u16 data_ov007_020ccd68[2] = {
+extern "C" const u16 gFaceDemoBlendMarioBtaRotations[2] = {
     0x0,
     0xffc5,
 };
-extern "C" const u16 data_ov007_020ccd7c[2] = {
+extern "C" const u16 gFaceDemoBlendMarioFBtaRotations[2] = {
     0x0,
     0xffc5,
 };
-extern "C" const fx32 data_ov007_020ccd90[1] = {
+extern "C" const fx32 gFaceDemoMarioBtaScales[1] = {
     0x1000,
 };
-extern "C" const fx32 data_ov007_020ccdac[1] = {
+extern "C" const fx32 gFaceDemoWaitMarioBtaTranslations[1] = {
     0x0,
 };
-extern "C" const fx32 data_ov007_020ccdb8[1] = {
+extern "C" const fx32 gFaceDemoBlendMarioFBtaTranslations[1] = {
     0x0,
 };
-extern "C" const fx32 data_ov007_020cd03c[2] = {
+extern "C" const fx32 gFaceDemoWaitYoshiBtaScales[2] = {
     0xfc3,
     0x1000,
 };
-extern "C" const fx32 data_ov007_020cdb1c[6] = {
+extern "C" const fx32 gFaceDemoWaitYoshiBtaTranslations[6] = {
     -0x333, 0x0, 0x7f6, -0x13f, -0x534, 0xab,
 };
-extern "C" const BTAMaterialRecord data_ov007_020ce6cc[2] = {
+extern "C" const BTAMaterialRecord gFaceDemoBlendMarioBtaMaterials[2] = {
     {0xffff, 0, data_ov007_020d7e18, {1, 0}, {1, 0}, {1, 0}, {48, 0}, {48, 48}},
     {0xffff, 0, data_ov007_020d7e20, {1, 0}, {1, 0}, {1, 1}, {48, 96}, {48, 144}},
 };
-extern "C" const BTAMaterialRecord data_ov007_020ce73c[2] = {
+extern "C" const BTAMaterialRecord gFaceDemoBlendMarioFBtaMaterials[2] = {
     {0xffff, 0, data_ov007_020d7e18, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
     {0xffff, 0, data_ov007_020d7e20, {1, 0}, {1, 0}, {1, 1}, {1, 0}, {1, 0}},
 };
-extern "C" const BTAMaterialRecord data_ov007_020ce854[2] = {
+extern "C" const BTAMaterialRecord gFaceDemoWaitMarioBtaMaterials[2] = {
     {0xffff, 0, data_ov007_020d7e18, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
     {0xffff, 0, data_ov007_020d7e20, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 0}},
 };
-extern "C" const BTAMaterialRecord data_ov007_020ce8c4[2] = {
+extern "C" const BTAMaterialRecord gFaceDemoMarioBtaMaterials[2] = {
     {0xffff, 0, data_ov007_020d7e18, {1, 0}, {1, 0}, {1, 0}, {700, 0}, {700, 700}},
     {0xffff, 0, data_ov007_020d7e20, {1, 0}, {1, 0}, {1, 0}, {700, 1400}, {700, 2100}},
 };
-extern "C" const BTAMaterialRecord data_ov007_020cf024[3] = {
+extern "C" const BTAMaterialRecord gFaceDemoYoshiBtaMaterials[3] = {
     {0xffff, 0, data_ov007_020d7e00, {852, 0}, {852, 0}, {1, 0}, {1, 0}, {1, 1}},
     {0xffff, 0, data_ov007_020d7e08, {1, 0}, {1, 0}, {1, 0}, {852, 2}, {852, 854}},
     {0xffff, 0, data_ov007_020d7e10, {1, 0}, {1, 0}, {1, 0}, {852, 1706}, {852, 2558}},
 };
-extern "C" const BTAMaterialRecord data_ov007_020cf078[3] = {
+extern "C" const BTAMaterialRecord gFaceDemoWaitYoshiBtaMaterials[3] = {
     {0xffff, 0, data_ov007_020d7e00, {1, 0}, {1, 0}, {1, 0}, {1, 0}, {1, 1}},
     {0xffff, 0, data_ov007_020d7e08, {1, 1}, {1, 1}, {1, 0}, {1, 2}, {1, 3}},
     {0xffff, 0, data_ov007_020d7e10, {1, 1}, {1, 1}, {1, 0}, {1, 4}, {1, 5}},
 };
-extern "C" const BTAMaterialRecord data_ov007_020cf0cc[3] = {
+extern "C" const BTAMaterialRecord gFaceDemoBlendYoshiBtaMaterials[3] = {
     {0xffff, 0, data_ov007_020d7e00, {41, 0}, {41, 0}, {1, 0}, {1, 0}, {1, 1}},
     {0xffff, 0, data_ov007_020d7e08, {1, 41}, {1, 41}, {1, 0}, {41, 2}, {41, 43}},
     {0xffff, 0, data_ov007_020d7e10, {1, 41}, {1, 41}, {1, 0}, {41, 84}, {41, 125}},
 };
-extern "C" const fx32 data_ov007_020cfdec[42] = {
+extern "C" const fx32 gFaceDemoBlendYoshiBtaScales[42] = {
     0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3,  0xfc3, 0xfad,
     0xf73, 0xf1a, 0xeac, 0xe2e, 0xda9, 0xd23, 0xca6, 0xc37, 0xbde,  0xba4, 0xb8f,
     0xbad, 0xbff, 0xc77, 0xd0a, 0xda9, 0xe48, 0xedb, 0xf53, 0xfa5,  0xfc3, 0xfc3,
     0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0xfc3, 0x1000,
 };
-extern "C" const fx32 data_ov007_020d0194[166] = {
+extern "C" const fx32 gFaceDemoBlendYoshiBtaTranslations[166] = {
     -0x333, 0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x2c,   0xa3,   0x156,  0x233,
     0x32b,  0x42c,  0x525,  0x607,  0x6c0,  0x73f,  0x78e,  0x7c3,  0x7e2,  0x7f2,  0x7f6,  0x7f6,
@@ -175,7 +175,7 @@ extern "C" const fx32 data_ov007_020d0194[166] = {
     0x1b,   0x39,   0x5c,   0x83,   0xaa,   0xce,   0xeb,   0xff,   0x106,  0xfd,   0xe6,   0xcb,
     0xb5,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,   0xab,
 };
-extern "C" const fx32 data_ov007_020d042c[192] = {
+extern "C" const fx32 gFaceDemoBlendMarioBtaTranslations[192] = {
     0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,
     0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x0,   0x13,  0x46,  0x91,  0xeb,  0x14c, 0x1aa,
     0x1fd, 0x23d, 0x26e, 0x299, 0x2bc, 0x2d7, 0x2e9, 0x2ef, 0x2ef, 0x2ef, 0x2ef, 0x2ef, 0x2ef,
@@ -192,7 +192,7 @@ extern "C" const fx32 data_ov007_020d042c[192] = {
     0x7a,  0x9b,  0xbc,  0xe2,  0x10f, 0x13d, 0x166, 0x183, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e,
     0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e, 0x18e,
 };
-extern "C" const fx32 data_ov007_020d072c[852] = {
+extern "C" const fx32 gFaceDemoYoshiBtaScales[852] = {
     0x1000, 0x1000, 0x1000, 0xfff, 0xfff, 0xffe, 0xffe, 0xffd, 0xffc, 0xffb, 0xffa, 0xff9, 0xff8,
     0xff6,  0xff5,  0xff4,  0xff2, 0xff1, 0xfef, 0xfee, 0xfec, 0xfea, 0xfe8, 0xfe7, 0xfe5, 0xfe3,
     0xfe1,  0xfe0,  0xfde,  0xfdc, 0xfda, 0xfd9, 0xfd7, 0xfd5, 0xfd4, 0xfd2, 0xfd1, 0xfcf, 0xfce,
@@ -260,7 +260,7 @@ extern "C" const fx32 data_ov007_020d072c[852] = {
     0xe7c,  0xe7c,  0xe7c,  0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c, 0xe7c,
     0xe7c,  0xe7c,  0xe7c,  0xe7c, 0xe7c, 0xe7c, 0xe7c,
 };
-extern "C" const fx32 data_ov007_020d147c[2800] = {
+extern "C" const fx32 gFaceDemoMarioBtaTranslations[2800] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x11,   0x40,   0x84,
@@ -496,7 +496,7 @@ extern "C" const fx32 data_ov007_020d147c[2800] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0x0,    0x0,
 };
-extern "C" const fx32 data_ov007_020d403c[3410] = {
+extern "C" const fx32 gFaceDemoYoshiBtaTranslations[3410] = {
     -0x333, 0x0,    0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,
     0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,
     0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,  0x45a,
@@ -783,23 +783,23 @@ extern "C" const fx32 data_ov007_020d403c[3410] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,
 };
-extern const BTA_File *data_ov007_020d7ee8[3][3]; /* [set]: animation data in the overlay */
-void *data_ov007_02103348[3];                     /* data_ov007_020ccc68[set + 2], loaded */
-void *data_ov007_02103354[3];                     /* data_ov007_020ccc68[figureIndex], loaded */
+extern const BTA_File *gFaceDemoBtaSets[3][3]; /* [set]: animation data in the overlay */
+void *gFaceDemoBcaFiles[3];                     /* gFaceDemoAnimSlots[set + 2], loaded */
+void *gFaceDemoBtpFiles[3];                     /* gFaceDemoAnimSlots[figureIndex], loaded */
 
-extern "C" void func_ov007_020b3edc(int idx);
-extern "C" void *func_ov007_020b3f20(int idx);
-extern void func_ov007_020b7708(int idx, void *pos);
+extern "C" void FileCache_Release(int idx);
+extern "C" void *FileCache_Get(int idx);
+extern void MenuEffect_Spawn(int idx, void *pos);
 extern "C" void func_ov007_020bbf98(Ov007Model *model, unsigned int lights);
 extern void func_ov007_020bc53c(Ov007Model *model);
 extern "C" void func_ov007_020bc5fc(Ov007Model *model, void *files, int count);
 extern "C" void func_ov007_020bc658(Ov007Model *model, void *files, int count);
 extern "C" void func_ov007_020bc6b4(Ov007Model *model, void *files, int count);
 extern "C" Ov007Model *func_ov007_020bc6d4(void *bmd, int flags);
-extern Ov007Figure *func_ov007_020beaa0(int index, int figureIndex);
+extern Ov007Figure *Figure_Create(int index, int figureIndex);
 extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
 
-extern "C" void func_ov007_020b283c(void);
+extern "C" void FigureScene_Destroy(void);
 
 /* Loads figure figureIndex's model at the given stroke stage and returns
  * its model record: the model file, the two sets of three animation files
@@ -807,7 +807,7 @@ extern "C" void func_ov007_020b283c(void);
  * set bound with func_ov007_020bc658. SetAmbient and SetPolygonMode then
  * set 0x3def and 2 (toon) on every material and func_ov007_020bbf98 sets 3 in each
  * one's low four bits. */
-Ov007Model *func_ov007_020b2bd4(int figureIndex, int stage) {
+Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
     void *file;
     Ov007Model *model;
     int i, set;
@@ -817,18 +817,18 @@ Ov007Model *func_ov007_020b2bd4(int figureIndex, int stage) {
         set = 2;
     else
         set = figureIndex;
-    file = func_ov007_020b3f20(data_ov007_020ccc48[figureIndex]);
-    setFiles = (&data_ov007_020ccc68[2])[set];
-    figureFiles = data_ov007_020ccc68[figureIndex];
+    file = FileCache_Get(gFaceDemoModelSlots[figureIndex]);
+    setFiles = (&gFaceDemoAnimSlots[2])[set];
+    figureFiles = gFaceDemoAnimSlots[figureIndex];
     for (i = 0; i < 3; i++) {
-        data_ov007_02103348[i] = func_ov007_020b3f20(setFiles[i]);
-        data_ov007_02103354[i] = func_ov007_020b3f20(figureFiles[i]);
+        gFaceDemoBcaFiles[i] = FileCache_Get(setFiles[i]);
+        gFaceDemoBtpFiles[i] = FileCache_Get(figureFiles[i]);
     }
     ((BMD_File *)file)->func_02044efc();
     model = func_ov007_020bc6d4(file, 6);
-    func_ov007_020bc6b4(model, data_ov007_02103348, 3);
-    func_ov007_020bc5fc(model, data_ov007_02103354, 3);
-    func_ov007_020bc658(model, data_ov007_020d7ee8[set], 3);
+    func_ov007_020bc6b4(model, gFaceDemoBcaFiles, 3);
+    func_ov007_020bc5fc(model, gFaceDemoBtpFiles, 3);
+    func_ov007_020bc658(model, gFaceDemoBtaSets[set], 3);
     model->model->SetAmbient(0x3def);
     model->model->SetPolygonMode(2);
     func_ov007_020bbf98(model, 3);
@@ -839,19 +839,19 @@ Ov007Model *func_ov007_020b2bd4(int figureIndex, int stage) {
  * sets modelReady. The three quads cover the screen at 256 x 256 pixels on
  * camera 1, each a little nearer than the last: [0] a corner-colour fill,
  * [1] textures[9] tiled four times across, [2] plain white. */
-extern "C" void func_ov007_020b2998(void) {
+extern "C" void FigureScene_Create(void) {
     int i;
     Ov007Sprite *sprite;
     Vector3 pos;
 
-    func_ov007_020b283c();
+    FigureScene_Destroy();
     gMenuWork->model =
-        func_ov007_020b2bd4(gMenuWork->figureIndex, gMenuWork->strokeStage[gMenuWork->figureIndex]);
-    gMenuWork->figure = func_ov007_020beaa0(0, gMenuWork->figureIndex);
-    gMenuWork->altFigure = func_ov007_020beaa0(1, gMenuWork->figureIndex);
+        FigureScene_LoadModel(gMenuWork->figureIndex, gMenuWork->strokeStage[gMenuWork->figureIndex]);
+    gMenuWork->figure = Figure_Create(0, gMenuWork->figureIndex);
+    gMenuWork->altFigure = Figure_Create(1, gMenuWork->figureIndex);
     pos.x = pos.y = pos.z = 0;
-    func_ov007_020b7708(0, &pos);
-    func_ov007_020b7708(1, &pos);
+    MenuEffect_Spawn(0, &pos);
+    MenuEffect_Spawn(1, &pos);
     gMenuWork->modelGrowth = 0x1000;
     for (i = 0; i < 3; i++) {
         gMenuWork->screenSprites[i] = func_ov007_020c44e4(1);
@@ -890,12 +890,12 @@ extern "C" void func_ov007_020b2998(void) {
     gMenuWork->modelReady = 1;
 }
 
-/* Tears down what func_ov007_020b2998 built, if modelReady is set: releases
- * the files func_ov007_020b2bd4 loaded and frees the model, both figures
+/* Tears down what FigureScene_Create built, if modelReady is set: releases
+ * the files FigureScene_LoadModel loaded and frees the model, both figures
  * and the three quads. It indexes both animation sets by set; for set 2
- * data_ov007_020ccc68[2] is the set the load took from (&data_ov007_020ccc68[2])[0],
- * where the load used data_ov007_020ccc68[0]. */
-void func_ov007_020b283c(void) {
+ * gFaceDemoAnimSlots[2] is the set the load took from (&gFaceDemoAnimSlots[2])[0],
+ * where the load used gFaceDemoAnimSlots[0]. */
+void FigureScene_Destroy(void) {
     int figureIndex;
     int set;
     int stage;
@@ -908,13 +908,13 @@ void func_ov007_020b283c(void) {
     set = figureIndex;
     if (figureIndex == 0 && stage == 0)
         set = 2;
-    func_ov007_020b3edc(data_ov007_020ccc48[figureIndex]);
+    FileCache_Release(gFaceDemoModelSlots[figureIndex]);
     {
-        const int *setFiles = (&data_ov007_020ccc68[2])[set];
-        const int *figureFiles = data_ov007_020ccc68[set];
+        const int *setFiles = (&gFaceDemoAnimSlots[2])[set];
+        const int *figureFiles = gFaceDemoAnimSlots[set];
         for (i = 0; i < 3; i++) {
-            func_ov007_020b3edc(setFiles[i]);
-            func_ov007_020b3edc(figureFiles[i]);
+            FileCache_Release(setFiles[i]);
+            FileCache_Release(figureFiles[i]);
         }
     }
 
@@ -923,11 +923,11 @@ void func_ov007_020b283c(void) {
         gMenuWork->model = 0;
     }
     if (gMenuWork->figure != 0) {
-        gMenuWork->figure->func_ov007_020bea44();
+        gMenuWork->figure->DestroyFigure();
         gMenuWork->figure = 0;
     }
     if (gMenuWork->altFigure != 0) {
-        gMenuWork->altFigure->func_ov007_020bea44();
+        gMenuWork->altFigure->DestroyFigure();
         gMenuWork->altFigure = 0;
     }
     for (i = 0; i < 3; i++) {
@@ -946,7 +946,7 @@ static inline int MulFx(int a, int b) {
 }
 
 /* Blends the corner colours of screenSprites[0] and [1] from
- * data_ov007_020ccc50 (t = 0) to data_ov007_020ccc5c (t = 0x1000), and
+ * gScreenBlendColorsFrom (t = 0) to gScreenBlendColorsTo (t = 0x1000), and
  * fades [1]'s alpha along a curve: 31 (of 31) at either end, 16 at
  * t = 0x800. */
 extern "C" void FigureScene_SetScreenBlend(int t) {
@@ -957,10 +957,10 @@ extern "C" void FigureScene_SetScreenBlend(int t) {
     for (i = 0; i < 2; i++) {
         sprite = gMenuWork->screenSprites[i];
         sprite->cornerColors[3] =
-            func_ov007_020c3be0(t, data_ov007_020ccc50[i].outer, data_ov007_020ccc5c[i].outer);
+            func_ov007_020c3be0(t, gScreenBlendColorsFrom[i].outer, gScreenBlendColorsTo[i].outer);
         sprite->cornerColors[0] = sprite->cornerColors[3];
         sprite->cornerColors[2] =
-            func_ov007_020c3be0(t, data_ov007_020ccc50[i].inner, data_ov007_020ccc5c[i].inner);
+            func_ov007_020c3be0(t, gScreenBlendColorsFrom[i].inner, gScreenBlendColorsTo[i].inner);
         sprite->cornerColors[1] = sprite->cornerColors[2];
         if (i == 1) {
             int ramp = (t >= 0x800) ? falling : rising;
@@ -970,92 +970,92 @@ extern "C" void FigureScene_SetScreenBlend(int t) {
     }
 }
 
-extern const int data_ov007_020ccc48[2] = {
+extern const int gFaceDemoModelSlots[2] = {
     1,
     2,
 };
-extern const Ov007CornerPair data_ov007_020ccc50[3] = {
+extern const Ov007CornerPair gScreenBlendColorsFrom[3] = {
     0x5fbf, 0x6bff, 0x537d, 0x579e, 0x0, 0x0,
 };
-extern const Ov007CornerPair data_ov007_020ccc5c[3] = {
+extern const Ov007CornerPair gScreenBlendColorsTo[3] = {
     0x7d8a, 0x7fd5, 0x69a4, 0x6b2b, 0x0, 0x0,
 };
-extern const int data_ov007_020ccc68[5][3] = {
+extern const int gFaceDemoAnimSlots[5][3] = {
     16, 17, 18, 19, 20, 21, 4, 5, 7, 8, 9, 10, 4, 6, 7,
 };
-extern const BTA_File data_ov007_020cd9b4 = {
+extern const BTA_File gFaceDemoBlendMarioBta = {
     0x30,
     0,
-    (fx32 *)data_ov007_020ccd5c,
-    (u16 *)data_ov007_020ccd68,
-    (fx32 *)data_ov007_020d042c,
+    (fx32 *)gFaceDemoBlendMarioBtaScales,
+    (u16 *)gFaceDemoBlendMarioBtaRotations,
+    (fx32 *)gFaceDemoBlendMarioBtaTranslations,
     2,
     0,
-    (BTAMaterialRecord *)data_ov007_020ce6cc,
+    (BTAMaterialRecord *)gFaceDemoBlendMarioBtaMaterials,
 };
-extern const BTA_File data_ov007_020cd9e4 = {
+extern const BTA_File gFaceDemoBlendYoshiBta = {
     0x29,
     0,
-    (fx32 *)data_ov007_020cfdec,
+    (fx32 *)gFaceDemoBlendYoshiBtaScales,
     data_ov007_020cccf8,
-    (fx32 *)data_ov007_020d0194,
+    (fx32 *)gFaceDemoBlendYoshiBtaTranslations,
     3,
     0,
-    (BTAMaterialRecord *)data_ov007_020cf0cc,
+    (BTAMaterialRecord *)gFaceDemoBlendYoshiBtaMaterials,
 };
-extern const BTA_File data_ov007_020cda14 = {
+extern const BTA_File gFaceDemoBlendMarioFBta = {
     0x30,
     0,
-    (fx32 *)data_ov007_020ccd58,
-    (u16 *)data_ov007_020ccd7c,
-    (fx32 *)data_ov007_020ccdb8,
+    (fx32 *)gFaceDemoBlendMarioFBtaScales,
+    (u16 *)gFaceDemoBlendMarioFBtaRotations,
+    (fx32 *)gFaceDemoBlendMarioFBtaTranslations,
     2,
     0,
-    (BTAMaterialRecord *)data_ov007_020ce73c,
+    (BTAMaterialRecord *)gFaceDemoBlendMarioFBtaMaterials,
 };
-extern const BTA_File data_ov007_020cda2c = {
+extern const BTA_File gFaceDemoYoshiBta = {
     0x354,
     0,
-    (fx32 *)data_ov007_020d072c,
+    (fx32 *)gFaceDemoYoshiBtaScales,
     data_ov007_020ccce8,
-    (fx32 *)data_ov007_020d403c,
+    (fx32 *)gFaceDemoYoshiBtaTranslations,
     3,
     0,
-    (BTAMaterialRecord *)data_ov007_020cf024,
+    (BTAMaterialRecord *)gFaceDemoYoshiBtaMaterials,
 };
-extern const BTA_File data_ov007_020cda5c = {
+extern const BTA_File gFaceDemoWaitYoshiBta = {
     2,
     0,
-    (fx32 *)data_ov007_020cd03c,
+    (fx32 *)gFaceDemoWaitYoshiBtaScales,
     data_ov007_020cccd4,
-    (fx32 *)data_ov007_020cdb1c,
+    (fx32 *)gFaceDemoWaitYoshiBtaTranslations,
     3,
     0,
-    (BTAMaterialRecord *)data_ov007_020cf078,
+    (BTAMaterialRecord *)gFaceDemoWaitYoshiBtaMaterials,
 };
-extern const BTA_File data_ov007_020cdabc = {
+extern const BTA_File gFaceDemoWaitMarioBta = {
     2,
     0,
-    (fx32 *)data_ov007_020ccd60,
+    (fx32 *)gFaceDemoWaitMarioBtaScales,
     data_ov007_020cccf0,
-    (fx32 *)data_ov007_020ccdac,
+    (fx32 *)gFaceDemoWaitMarioBtaTranslations,
     2,
     0,
-    (BTAMaterialRecord *)data_ov007_020ce854,
+    (BTAMaterialRecord *)gFaceDemoWaitMarioBtaMaterials,
 };
-extern const BTA_File data_ov007_020cdb04 = {
+extern const BTA_File gFaceDemoMarioBta = {
     0x2bc,
     0,
-    (fx32 *)data_ov007_020ccd90,
+    (fx32 *)gFaceDemoMarioBtaScales,
     data_ov007_020cccd8,
-    (fx32 *)data_ov007_020d147c,
+    (fx32 *)gFaceDemoMarioBtaTranslations,
     2,
     0,
-    (BTAMaterialRecord *)data_ov007_020ce8c4,
+    (BTAMaterialRecord *)gFaceDemoMarioBtaMaterials,
 };
 
-const BTA_File *data_ov007_020d7ee8[3][3] = {
-    {&data_ov007_020cdb04, &data_ov007_020cd9b4, &data_ov007_020cdabc},
-    {&data_ov007_020cda2c, &data_ov007_020cd9e4, &data_ov007_020cda5c},
-    {&data_ov007_020cdb04, &data_ov007_020cda14, &data_ov007_020cdabc},
+const BTA_File *gFaceDemoBtaSets[3][3] = {
+    {&gFaceDemoMarioBta, &gFaceDemoBlendMarioBta, &gFaceDemoWaitMarioBta},
+    {&gFaceDemoYoshiBta, &gFaceDemoBlendYoshiBta, &gFaceDemoWaitYoshiBta},
+    {&gFaceDemoMarioBta, &gFaceDemoBlendMarioFBta, &gFaceDemoWaitMarioBta},
 };
