@@ -132,6 +132,7 @@ def main():
     counts = collections.Counter()
     stuck = []
     others = []
+    risky = []
     for region in ref.bins:
         a_img, b_img = ref.image(region), new.image(region)
         if not a_img or not b_img:
@@ -159,9 +160,10 @@ def main():
                     if addr in checked.get(region, ()):
                         counts["checked"] += 1
                         continue
-                    counts["ambiguousOk" if w in e else "ambiguousBroken"] += 1
-                    if w not in e:
-                        stuck.append((region, keys[k][0], keys[k][1], addr, v,
+                    # the overlays it may point into moved apart: right only if the
+                    # one the delinker bound it to is the one loaded
+                    counts["ambiguousAtRisk" if w in e else "ambiguousBroken"] += 1
+                    (risky if w in e else stuck).append((region, keys[k][0], keys[k][1], addr, v,
                                       "ambiguous: " + ", ".join(f"0x{x:08x}" for x in sorted(e))))
                 elif w == e:
                     counts["moved"] += 1
@@ -189,6 +191,8 @@ def main():
         "words": dict(counts),
         "stuck": [dict(region=r, obj=o, sec=s, retail=f"0x{a:08x}", value=f"0x{v:08x}", note=n)
                   for r, o, s, a, v, n in stuck],
+        "atRisk": [dict(region=r, obj=o, sec=s, retail=f"0x{a:08x}", value=f"0x{v:08x}", note=n)
+                   for r, o, s, a, v, n in risky],
         "other": [dict(region=r, obj=o, sec=s, retail=f"0x{a:08x}", value=f"0x{v:08x}", note=n)
                   for r, o, s, a, v, n in others],
     }
@@ -209,13 +213,17 @@ def main():
     print(f"  address words, moved image  {counts['moved']} moved, {counts['stuck']} stuck at their retail value "
           f"(+{counts['checked']} checked not pointers, +{counts['stuckData']} address-like data with no symbol there), "
           f"{counts['other']} other, "
-          f"ambiguous pointers {counts['ambiguousOk']} ok / {counts['ambiguousBroken']} broken")
+          f"ambiguous pointers between overlays that moved apart: {counts['ambiguousAtRisk']} at risk, "
+          f"{counts['ambiguousBroken']} broken")
     for (r, o, s, a, v, n) in stuck[:args.list]:
         print(f"    stuck {r:5s} retail 0x{a:08x} {o}({s}): 0x{v:08x} {n}")
     for (r, o, s, a, v, n) in others[:args.list]:
         print(f"    other {r:5s} retail 0x{a:08x} {o}({s}): 0x{v:08x} {n}")
     if len(stuck) > args.list:
         print(f"    ... {len(stuck) - args.list} more in {args.json}")
+    risk_by = collections.Counter(f"{r}:{o}" for r, o, *_ in risky)
+    if risk_by:
+        print("  at-risk pointers by object: " + ", ".join(f"{k} {v}" for k, v in risk_by.most_common(12)))
     if by_obj:
         print("  stuck words by object: " + ", ".join(f"{k} {v}" for k, v in by_obj.most_common(12)))
 
