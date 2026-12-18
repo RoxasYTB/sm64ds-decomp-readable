@@ -13,6 +13,7 @@
  * dScStage_c::LoadClsnAndObjects.
  */
 #include "KuppaScript.h"
+#include "GameMode.h"
 #include "ProfileId.h"
 #include "decl_common.h"
 
@@ -454,7 +455,8 @@ static inline int IsGameMode(int mode) {
 
 /* Game mode 0 with bit 0x80 of the current file's flags2 clear. */
 static inline int IntroAllowed() {
-    return IsGameMode(0) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
+    return IsGameMode(GAME_MODE_ADVENTURE) &&
+           (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
 }
 
 /* Spawn simple actors, or hand a minimap-change sentinel to
@@ -512,7 +514,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
 
         int savedCharacter = gSaveBlock.file.mCharacter;
         int playerCharacter = gPlayerCharacters[playerIndex];
-        if (IsGameMode(1)) {
+        if (IsGameMode(GAME_MODE_VS)) {
             savedCharacter = 3;
             playerCharacter = 3;
         }
@@ -534,7 +536,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
 
     gCamera = (dCamera_c *)dBase_c::Spawn(PROFILE_CAMERA, gCurrentScene, cameraParam, 0);
 
-    if (IsGameMode(2))
+    if (IsGameMode(GAME_MODE_CASTLE_FALL))
         return;
 
     if (entranceKind >= 19)
@@ -717,7 +719,7 @@ void dScStage_c::LoadClsnAndObjects(LVL_Overlay &overlay, u32 entranceIndex,
     int continuedKuppaScript = KuppaScript::ContinueIfNecessary();
     bool playIntro = IntroAllowed() && continuedKuppaScript == 0;
 
-    if (!IsGameMode(2)) {
+    if (!IsGameMode(GAME_MODE_CASTLE_FALL)) {
         dBase_c::Spawn(PROFILE_MAP, gCurrentScene, 0, 0);
         if (!playIntro)
             dBase_c::Spawn(PROFILE_METER, gCurrentScene, 0, 0);

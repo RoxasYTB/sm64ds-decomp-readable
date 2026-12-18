@@ -25,6 +25,7 @@
  */
 
 #include "dScTitle_c.h"
+#include "GameMode.h"
 #include "ProfileId.h"
 #include "SpawnInfo.h"
 #include "decl_common.h"
@@ -250,7 +251,7 @@ s32 dScTitle_c::Behavior() {
             dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0);
             Sound::StopLoadedMusic_Layer1(60);
         } else {
-            gGameMode = 0;
+            gGameMode = GAME_MODE_ADVENTURE;
             LoadLevelNoReturn(t, sTitleLevelEntries[i].entranceID, 1, 0);
             SetPlayerGlobals();
             SetNumPlayers(1);

@@ -43,6 +43,7 @@
 #pragma defer_codegen off
 
 #include "types.h"
+#include "GameMode.h"
 #include "ProfileId.h"
 #include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
@@ -1424,7 +1425,7 @@ void dScEntry_c::LoadCourseResources(int course) {
     }
     LoadArchive(selectedArchive);
     previousHeap->SetDefault();
-    gGameMode = 1;
+    gGameMode = GAME_MODE_VS;
     PreloadLevelOverlays(sVsCourseSublevels[course]);
 }
 

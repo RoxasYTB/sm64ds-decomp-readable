@@ -38,6 +38,7 @@
 enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
 
 #include "KuppaScript.h"
+#include "GameMode.h"
 #include "ProfileId.h"
 #include "nitro/os/ownerInfo.h"
 #include "Sublevel.h"
@@ -585,7 +586,7 @@ extern int gRunningKuppaScript;
    (PrepareVsMode) and 2 in the castle-fall cutscene. These int-returning
    predicates are what make the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode() {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsGameMode(int mode) {
@@ -594,7 +595,7 @@ static inline int IsGameMode(int mode) {
 
 /* gGameMode 2 is the cutscene of Mario falling into the castle. */
 static inline int IsCastleFallCutsceneRunning() {
-    return gGameMode == 2;
+    return gGameMode == GAME_MODE_CASTLE_FALL;
 }
 
 static inline int IsKuppaScriptRunning() {
@@ -2828,7 +2829,7 @@ void dScStage_c::PS_Init() {
     if (specialPauseState != 0) {
         sNextPauseState = 7;
     } else {
-        if (gGameMode == 1)
+        if (gGameMode == GAME_MODE_VS)
             isVsMode = 1;
         if (isVsMode != 0 && data_0209fc68 == 0) {
             sNextPauseState = 4;
@@ -3654,7 +3655,7 @@ void StartMinigameMenu(u8 returnToRecRoom) {
 /* Set up VS mode: mark the game mode, initialise the player globals, start
    the scene fade, then reset the save data to its defaults. */
 void PrepareVsMode(void) {
-    gGameMode = 1;
+    gGameMode = GAME_MODE_VS;
     SetPlayerGlobals();
     dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
     SaveData::SetDefaultValues(&gSaveBlock.file);
@@ -3669,7 +3670,7 @@ extern "C" void ContinueAfterGameOver(void) {
    player globals, copy the current character to gPlayerCharacters, one player,
    clear the star/level flags, then start the scene fade. */
 extern "C" void StartFile(s8 levelID, u8 entranceID) {
-    gGameMode = 0;
+    gGameMode = GAME_MODE_ADVENTURE;
     LoadLevelNoReturn(levelID, entranceID, 1, LEVEL_RETURN_NONE);
     SetPlayerGlobals();
     gPlayerCharacters[0] = gSaveBlock.file.mCharacter;
@@ -4723,9 +4724,9 @@ int dScStage_c::InitResources() {
                 int idx = 0;
                 s8 *p1 = gNumRedCoins;
                 s8 *vsStars = gNumStageStars;
-                /* Sampled once, before the loop: IsVsMode() here, or IsGameMode(1)
+                /* Sampled once, before the loop: IsVsMode() here, or IsGameMode(GAME_MODE_VS)
                    tested inside the loop, is 12 bytes short or 12 long. */
-                int vsModeCounters = IsGameMode(1);
+                int vsModeCounters = IsGameMode(GAME_MODE_VS);
                 u8 loadMode = sReturnState;
                 do {
                     if (vsModeCounters || (isBossFight == 0 && loadMode != LEVEL_RETURN_EXIT)) {
@@ -4871,7 +4872,7 @@ int dScStage_c::InitResources() {
         }
 
         G2_SetBG0Priority(2);
-        LoadGraphics2D(gGameMode == 1, gCurrentSublevel);
+        LoadGraphics2D(gGameMode == GAME_MODE_VS, gCurrentSublevel);
 
         {
             u32 i;
@@ -5036,7 +5037,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadFont3D();
     }
 
-    if (IsGameMode(0) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
+    if (IsGameMode(GAME_MODE_ADVENTURE) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
         !IsKuppaScriptRunning()) {
         G2S_SetBG0Priority(0);
         G2S_BG0Mosaic(0);
