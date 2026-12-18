@@ -580,6 +580,8 @@ extern dFdBrightness_c *gSceneFader;
 extern dFdColor_c gSceneColorFader;
 }
 
+/* Per frame of the star select: the touch and button picks of the star plates and the
+ * character, then the fade into the course. */
 s32 dScStarSel_c::Behavior() {
     u8 hit;
     int pressed;
@@ -875,6 +877,8 @@ extern u8 gSubScreenLayers;
 }
 int IsStarCollected(int, int);
 
+/* Loads the star select: the course's star plates, the collected stars, the character
+ * pick and the screens. */
 s32 dScStarSel_c::InitResources() {
     void *file;
     s32 starNo;

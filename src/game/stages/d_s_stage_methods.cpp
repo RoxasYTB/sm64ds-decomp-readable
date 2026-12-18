@@ -592,6 +592,7 @@ static inline int IsGameMode(int mode) {
     return gGameMode == mode;
 }
 
+/* gGameMode 2 is the cutscene of Mario falling into the castle. */
 static inline int IsCastleFallCutsceneRunning() {
     return gGameMode == 2;
 }
@@ -664,8 +665,8 @@ void SetTeleportDestObjs(void *table, int count);
 void SetViewObjs(void *table, int count);
 void SetTouchScreenDelay(void);
 void ResetInput(void);
-int IsLevelTinyHugeIslandOutside(int level);
-int IsLevelInsideCastle(int level);
+int IsLevelTinyHugeIslandOutside(int sublevel);
+int IsLevelInsideCastle(int sublevel);
 int GetSoundGroupID(int group, int sub);
 void PreloadLevelOverlays(int levelID);
 s8 GetLevelPart(s32 level);
@@ -705,6 +706,7 @@ void SetMusic(u32 player, u32 music);
  * dScStage_c is dScene_c. One definition emits both. */
 dScStage_c::~dScStage_c() {}
 
+/* Per frame of the VS exit screen: the button highlight and wait timers, then its steps. */
 void dScStage_c::VE_Update() {
     u8 t = sMenuHighlightDelay;
     u8 t2;
@@ -785,6 +787,7 @@ void dScStage_c::VE_Update() {
     }
     }
 }
+/* Opens the VS exit screen: its text, two buttons and the backgrounds it draws on. */
 void dScStage_c::VE_Init() {
     unsigned int a;
     unsigned int b;
@@ -813,6 +816,8 @@ void dScStage_c::VE_Init() {
     G2_SetBlendBrightness(a | 0x20, -7);
     G2S_SetBlendBrightness(b | 0x20, -7);
 }
+/* Draws the bouncing arrows on the bottom screen: three while paused menus allow
+ * it or in the touch-arrow mode, otherwise the two at the screen edges. */
 void dScStage_c::RenderBouncingArrows() {
     int arrowY;
     unsigned char paused;
@@ -832,6 +837,7 @@ void dScStage_c::RenderBouncingArrows() {
         OAM::Render(0, OAM::BOUNCING_ARROW, 244, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
     }
 }
+/* Draws the level clear screen: the cycling message palette and the course clear text. */
 void dScStage_c::LC_Render() {
     sLevelClearPaletteTimer = sLevelClearPaletteTimer + gFrameStep;
     if (sLevelClearPaletteTimer >= 12)
@@ -890,6 +896,7 @@ void dScStage_c::LC_Render() {
     if (gLevelClearStep == 3)
         RenderBouncingArrows();
 }
+/* Per frame of the level clear screen: the button timers, then its steps. */
 void dScStage_c::LC_Update() {
     if (sMenuHighlightDelay != 0) {
         sMenuHighlightDelay = sMenuHighlightDelay - gFrameStep;
@@ -1111,6 +1118,8 @@ void dScStage_c::LC_Update() {
  * the ROM forms gControllerInputs[i] with mla. Looping to the cached player
  * count 0x450. */
 #pragma opt_strength_reduction off
+/* Turns camera taps on the touch screen into camera button presses, per player,
+ * when no menu or screen is open. */
 void dScStage_c::CheckCameraInput() {
     ControllerInput *cam = gControllerInputs;
     if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 && data_0209d660 == 0) {
@@ -1205,6 +1214,7 @@ void dScStage_c::CheckCameraInput() {
     }
 }
 #pragma opt_strength_reduction on
+/* Draws num with up to three 9-pixel-wide digits, without leading zeros. */
 void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
     int leading = 0;
     Matrix2x2 *mtx = 0;
@@ -1224,6 +1234,7 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
         num = num % sDecimalDivisors[i];
     }
 }
+/* Draws the pause screen: the arrows, the VS pause banner or the course's star list. */
 void dScStage_c::PS_Render() {
     if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != 0xb &&
         sPauseState != 0xe && sPauseState != 0xf && (sPauseState < 7U || sPauseState > 8U)) {
@@ -1441,6 +1452,7 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
         }
     }
 }
+/* Highlights the selected button of the two-button save menu (all plain when b). */
 void dScStage_c::PS_UpdateSaveMenu(bool b) {
     u16 v;
     int i;
@@ -1467,6 +1479,7 @@ void dScStage_c::PS_UpdateSaveMenu(bool b) {
         }
     }
 }
+/* Repaints the options menu: the flashing sound box, then the selected rows. */
 void dScStage_c::PS_UpdateOptionsMenu() {
     int i;
     int j;
@@ -1509,6 +1522,7 @@ void dScStage_c::PS_UpdateOptionsMenu() {
         }
     }
 }
+/* Highlights the selected one of the sNumMenuButtons menu buttons (all plain when b). */
 void dScStage_c::UpdateMenuButtons(bool b) {
     int i;
     for (i = 0; i < sNumMenuButtons; i++) {
@@ -1573,6 +1587,7 @@ static inline int IsTouchPressed(u8 held, u8 slot) {
    brings PS_Update to its 0x30ac but 916 words off, against 765 for the nested ifs without the
    pragma. */
 #pragma opt_common_subs off
+/* Per frame of the pause screen: the arrow, sound-box and highlight timers, then its states. */
 void dScStage_c::PS_Update() {
     u8 found;
     u8 changed;
@@ -2840,6 +2855,8 @@ int IsActorOnCurrentMinimap(int x) {
     return 0;
 }
 
+/* Whether a button of the local player's controller mode is pressed, outside every
+ * menu and screen. */
 extern "C" int IsButtonInputValid(void) {
     int mode;
     int val;
@@ -2924,6 +2941,7 @@ void StartExitCharacterWipe(void) {
     StartExitFaderWipe(sCharacterExitWipes[gSaveBlock.file.mCharacter]);
 }
 
+/* Starts exit wipe index (sWipes) as the scene fader. */
 extern "C" void StartExitFaderWipe(int index) {
     dFdWipe_c *f = &sWipes[index];
     dScene_c::SetFaders(f);
@@ -2999,6 +3017,7 @@ void StartCannonViewWipe(void) {
     gInCannonView = 1;
 }
 
+/* Sends the player into Big Boo's Haunt, star 0. */
 void EnterBigBoosHaunt(void) {
     LoadLevel(SUBLEVEL_TERESA_HOUSE, 0, 0, 0, 0);
 }
@@ -3031,12 +3050,14 @@ void ExitLevel(void) {
     StartExitCharacterWipe();
 }
 
+/* Leaves the level the way back: the return sublevel and entrance (sLevelReturnTable,
+ * or the castle grounds), else the castle grounds entrance 13. */
 void SetNextLevel(int arg) {
     int v = gCurrentSublevel;
     unsigned int i;
     struct LevelReturnEntry *p;
 
-    if (v == 0x22) {
+    if (v == SUBLEVEL_RAINBOW_MARIO) {
         if (arg != 1) {
             gReturnSublevel = 1;
             gReturnEntranceId = 0xa;
@@ -3067,6 +3088,8 @@ void SetNextLevel(int arg) {
     sReturnState = arg;
 }
 
+/* Picks star 1 for the next sublevel unless it is a course with star select, the
+ * VS mode, or the star is already 1. */
 void SetNextStar(void) {
     int level = SublevelToLevel(gNextSublevel);
     if (gNextStarId == 1)
@@ -3094,6 +3117,7 @@ extern "C" void DeathTable_ClearBit(s32 id) {
     table[word] = table[word] & bitMask;
 }
 
+/* Marks actor id as dead in the current level part's death table. */
 void DeathTable_SetBit(s32 id) {
     if (id < 0)
         return;
@@ -3105,6 +3129,7 @@ void DeathTable_SetBit(s32 id) {
     table[word] = val | bitMask;
 }
 
+/* Whether actor id is marked dead in the current level part's death table. */
 u32 DeathTable_GetBit(s32 id) {
     if (id < 0)
         return 0;
@@ -3120,20 +3145,24 @@ u32 DeathTable_GetBit(s32 id) {
    table sEventFlags. */
 namespace Event {
 
+/* Clears event flag bit. */
 s32 ClearBit(u32 bit) {
     return sEventFlags &= ~(1 << bit);
 }
 
+/* Sets event flag bit. */
 void SetBit(u32 bit) {
     sEventFlags |= 1 << bit;
 }
 
+/* Reads event flag bit. */
 s32 GetBit(u32 bit) {
     return sEventFlags & (1 << bit);
 }
 
 }
 
+/* Draws the VS "new star appeared" banner while its timer runs, blinking. */
 void dScStage_c::RenderVsModeNewStar() {
     u16 timer = sVsNewStarTimer;
     if (timer == 0)
@@ -3168,6 +3197,7 @@ extern "C" void ShowVsNewStarBanner(void) {
     sVsNewStarSoundPlayed = 0;
 }
 
+/* Draws the VS "get the star" countdown once every player has entered the level. */
 void dScStage_c::RenderVsModeCountdown() {
     int count = 0;
     int i;
@@ -3210,6 +3240,7 @@ void dScStage_c::RenderVsModeCountdown() {
         OAM::Render(0, &OAM::VS_GO, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
+/* The stars all players have collected in this VS round. */
 extern "C" s32 NumVsStarsObtained(void) {
     int i = 1;
     signed char sum = gNumStageStars[0];
@@ -3225,6 +3256,7 @@ extern "C" s32 NumVsStarsObtained(void) {
     return sum;
 }
 
+/* Gives player idx delta VS stars. */
 void GiveVsStars(int idx, int delta) {
     gNumStageStars[idx] += delta;
 }
@@ -3247,6 +3279,7 @@ void ClearSpikeBomb(int idx) {
         gSpikeBombs[idx] = 0;
 }
 
+/* Records a spike bomb in the first free slot of eight; -1 when all are taken. */
 extern "C" int AddSpikeBomb(dActor_c *p) {
     int i;
     for (i = 0; i < 8; i++) {
@@ -3258,27 +3291,33 @@ extern "C" int AddSpikeBomb(dActor_c *p) {
     return -1;
 }
 
+/* Records the actor and type of star marker i. */
 void SetStarMarker(int i, dActor_c *actor, int markerType) {
     STAR_MARKERS[i] = actor;
     gStarMarkerTypes[i] = markerType;
 }
 
+/* Opens the cannon of the current sublevel. */
 extern "C" void OpenCannonInCurLevel(void) {
     OpenCannonInLevel(gCurrentSublevel);
 }
 
+/* Whether the cannon of the current sublevel is open. */
 extern "C" int IsCannonOpenInCurLevel(void) {
     return IsCannonOpenInLevel(gCurrentSublevel);
 }
 
+/* Saves star starID of the current sublevel as collected. */
 void CollectStarInCurLevel(s32 starID) {
     CollectStarInLevel(gCurrentSublevel, starID);
 }
 
+/* Whether star starID of the current sublevel is collected. */
 s32 IsStarCollectedInCurLevel(s32 starID) {
     return IsStarCollectedInLevel(gCurrentSublevel, starID);
 }
 
+/* The red coins all players have collected. */
 signed char NumRedCoins(void) {
     int i = 1;
     signed char sum = gNumRedCoins[0];
@@ -3294,6 +3333,7 @@ signed char NumRedCoins(void) {
     return sum;
 }
 
+/* Gives player i amt red coins, kept between 0 and 99. */
 int GiveRedCoins(int i, int amt) {
     signed char *p = &gNumRedCoins[i];
     gNumRedCoins[i] = (gNumRedCoins[i] + amt);
@@ -3311,6 +3351,7 @@ int GiveRedCoins(int i, int amt) {
     return v;
 }
 
+/* The coins all players have collected. */
 short NumCoins(void) {
     int i = 1;
     int n = gNumPlayers;
@@ -3325,6 +3366,7 @@ short NumCoins(void) {
     return sum;
 }
 
+/* Gives player idx amount coins, kept between 0 and 255. */
 void GiveCoins(int idx, int amount) {
     short *p = gNumCoins;
     short cur = p[idx];
@@ -3371,6 +3413,7 @@ void InitControllerMode(int idx, u8 val) {
         gSaveBlock.file.controllerMode = val;
 }
 
+/* Sets the local player's controller mode, in the input state and the save file. */
 void SetControllerMode(unsigned char mode) {
     gControllerInputs[gActivePlayerSlot].mode = mode;
     gSaveBlock.file.controllerMode = mode;
@@ -3401,10 +3444,12 @@ int GetLevelMinimapScale(void) {
     return sLevelInfo->minimapScale;
 }
 
+/* The level's minimap palette file. */
 int GetMinimapPaletteFile(void) {
     return sLevelInfo->minimapPaletteFile;
 }
 
+/* The level's minimap tile file. */
 int GetMinimapTilesFile(void) {
     return sLevelInfo->minimapTilesFile;
 }
@@ -3425,6 +3470,7 @@ struct MinimapChangeNode {
     struct MinimapChangeNode *next; /* 0x0c */
 };
 
+/* Adds a minimap change at height val to area idx's list, kept highest first. */
 void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
     struct MinimapChangeNode *nn = (MinimapChangeNode *)::operator new(sizeof(MinimapChangeNode));
     StageArea *e = &sStageAreas[idx];
@@ -3458,18 +3504,22 @@ void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
     }
 }
 
+/* Hides area idx. */
 void HideArea(int idx) {
     sStageAreas[idx].mShowing = 0;
 }
 
+/* Shows area idx. */
 void ShowArea(int idx) {
     sStageAreas[idx].mShowing = 1;
 }
 
+/* Whether area idx is shown. */
 unsigned char IsAreaShowing(int idx) {
     return sStageAreas[idx].mShowing;
 }
 
+/* Hides the current area and shows areaID. */
 extern "C" void ChangeArea(int areaID) {
     if (gCurrentAreaId >= 0)
         HideArea(gCurrentAreaId);
@@ -3477,6 +3527,7 @@ extern "C" void ChangeArea(int areaID) {
     ShowArea(areaID);
 }
 
+/* Gives delta lives, kept between 0 and 100. */
 extern "C" void GiveLives(int delta) {
     int v = gNumLives + delta;
     if (v < 0)
@@ -3535,6 +3586,7 @@ void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnE
     }
 }
 
+/* LoadLevel with no way back: clears the return and checkpoint sublevels. */
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode) {
     LoadLevel(levelID, entranceID, starID, loadMode, -1);
     gReturnSublevel = -1;
@@ -3609,14 +3661,17 @@ extern "C" void StartFile(s8 levelID, u8 entranceID) {
     dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
 }
 
+/* Whether the level starts with the far camera (bit 0 of its camera flags). */
 int StartWithFarCamera(void) {
     return (sLevelInfo->cameraFlags & 1) != 0;
 }
 
+/* The star camera setting idx: one nibble of gStarCameraSettings. */
 unsigned char GetStarCameraSetting(int idx) {
     return (gStarCameraSettings >> (idx * 4)) & 0xf;
 }
 
+/* The minimap scale of minimap idx, 0xa00 when it has none. */
 int GetMinimapScale(int idx) {
     if (idx >= 0) {
         if (idx < sNumMinimapScaleObjs)
@@ -3666,11 +3721,13 @@ int GetMinimapID(dActor_c *actor, int arg) {
     return sLevelInfo->entries[idx].minimapId;
 }
 
+/* Records the level's minimap tile objects. */
 void SetMinimapTileObjs(u16 *table, int count) {
     gMinimapTileObjs = table;
     gNumMinimapTileObjs = count;
 }
 
+/* Records the level's fog objects. */
 void SetFogObjs(char *table, int count) {
     sFogObjs = table;
     sNumFogObjs = count;
@@ -3681,10 +3738,12 @@ struct ObjTeleport {
     int a;
     int b;
 };
+/* Teleport destination i of the level. */
 struct ObjTeleport *GetTeleportDestObj(int i) {
     return (ObjTeleport *)sTeleportDestObjs + i;
 }
 
+/* Records the level's teleport destinations. */
 void SetTeleportDestObjs(void *table, int count) {
     sTeleportDestObjs = table;
     sNumTeleportDestObjs = count;
@@ -3694,15 +3753,18 @@ void SetTeleportDestObjs(void *table, int count) {
 struct ViewObj {
     unsigned char d[0xe];
 };
+/* View object idx of the level. */
 struct ViewObj *GetViewObj(int idx) {
     return &((ViewObj *)sViewObjs)[idx];
 }
 
+/* Records the level's view objects. */
 void SetViewObjs(void *table, int count) {
     sViewObjs = table;
     gNumViewObjs = count;
 }
 
+/* Records the level's entrance table. */
 void LVL_Overlay::StandardEntry::SetEntranceObjs(int count) {
     sEntranceObjs = this;
     sNumEntranceObjs = count;
@@ -3743,6 +3805,8 @@ struct LocalModelComponents {
     Component *components; // offset 0x4
 };
 
+/* Before the translucent pass: marks the materials of the shown areas by whether
+ * they are opaque. */
 void dScStage_c::RenderModelTransparent() {
     ModelComponents *components = &mModel.data;
     BMD_Bone *bone = components->modelFile->bones;
@@ -3765,6 +3829,7 @@ void dScStage_c::RenderModelTransparent() {
     mModel.Render(&sStageModelScale);
 }
 
+/* Draws the shown areas of the level model. */
 void dScStage_c::RenderModel() {
     ModelComponents *components = &mModel.data;
     BMD_Bone *bone = components->modelFile->bones;
@@ -3844,6 +3909,7 @@ struct Arg {
     struct TexPalEntry *entries; /* 0x04 */
 };
 
+/* Points a model's textures and palettes at the level model's copies of the same name. */
 extern "C" int CopyTexPalFromLevelModel(void *p) {
     struct Arg *arg = (struct Arg *)p;
     struct Arg *level = (struct Arg *)sLevelModelData;
@@ -3880,6 +3946,7 @@ extern "C" int CopyTexPalFromLevelModel(void *p) {
     return ret;
 }
 
+/* Loads the texture animation of each area that has one. */
 void dScStage_c::LoadTextureTransformers() {
     struct LevelTexAnim *entry = sLevelInfo->entries;
     StageArea *area = mAreas;
@@ -3896,6 +3963,7 @@ void dScStage_c::LoadTextureTransformers() {
     }
 }
 
+/* Loads the level model and sets up its materials. */
 void dScStage_c::LoadModel() {
     mModel.LoadAndSetFile(sLevelInfo->modelFile, 1, -1);
     BMD_File *modelFile;
@@ -3920,6 +3988,8 @@ void dScStage_c::LoadModel() {
     sLevelModelData = (int)components;
 }
 
+/* Sets the fog: the Castle 2F endless-stairs fog when active, else the level's fog,
+ * its underwater variant when the camera is underwater. */
 void dScStage_c::RenderFog() {
     Fog *fog = 0;
     if (gCurrentSublevel == SUBLEVEL_CASTLE_2F)
@@ -3998,6 +4068,7 @@ void dScStage_c::OnPendingDestroy() {
 void func_020391f0(void);
 extern "C" void func_0203083c(void);
 void CapIconMgr_Update(void);
+/* Draws the stage: area texture animations, particles, fog, skybox and level model. */
 int dScStage_c::Render() {
     if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) {
         StageArea *area = mAreas;
@@ -4089,6 +4160,7 @@ static inline u32 MaskOff(u32 x, u32 m) {
     return x & ~m;
 }
 
+/* Per frame of the stage: input, pause and menus, scripts, messages and level changes. */
 int dScStage_c::Behavior() {
     gActorUpdateMask = gNextActorUpdateMask;
     CheckCameraInput();
@@ -4237,6 +4309,8 @@ int dScStage_c::Behavior() {
     return 1;
 }
 
+/* Clears every player's input during cutscenes, before the intro is done, or while a
+ * Kuppa script runs; otherwise reads the touch screen. */
 void dScStage_c::CheckInput() {
     if (!IsVsMode()) {
         if (IsCastleFallCutsceneRunning() || !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
@@ -4421,6 +4495,7 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     }
 }
 
+/* Holds every player's touch-screen input for 5 frames. */
 void SetTouchScreenDelay(void) {
     ControllerInput *p = gControllerInputs;
     int i;
@@ -4430,6 +4505,7 @@ void SetTouchScreenDelay(void) {
     }
 }
 
+/* Clears every player's input but keeps the controller mode. */
 void ResetInput(void) {
     ControllerInput *p = gControllerInputs;
     int i;
@@ -4460,6 +4536,7 @@ static inline void DestroyVirt(void **o) {
         ((void (*)(void *))((void **)o[0])[1])(o);
 }
 
+/* Releases what the stage loaded: common models, voices, scripts, skybox and level. */
 int dScStage_c::CleanupResources() {
     u32 fileIndex;
 
@@ -4584,6 +4661,7 @@ void func_0203b9b4(int *p, int v);
 }
 void CapIconMgr_ResetLists(void);
 
+/* Loads the stage: players, overlays, level data, models, sound and the 2D screens. */
 int dScStage_c::InitResources() {
 
     if (mWaitingForLoad == 0) {
@@ -4900,6 +4978,7 @@ void SetSubBg1Offset(int a, int b);
 void SetSubBg2Offset(int a, int b);
 }
 
+/* Sets up the 2D layers: font, bottom screen backgrounds and the menu graphics. */
 void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     char *screenMap;
     char *subBg2Screen;
@@ -5071,16 +5150,20 @@ bool dScStage_c::BeforeInitResources() {
     return ResetFadersAndSound();
 }
 
-int IsLevelTinyHugeIslandOutside(int level) {
-    return level == 0x18 || level == 0x19;
+/* Whether sublevel is one of Tiny-Huge Island's two outside sides. */
+int IsLevelTinyHugeIslandOutside(int sublevel) {
+    return sublevel == SUBLEVEL_TIBI_DEKA_D || sublevel == SUBLEVEL_TIBI_DEKA_T;
 }
 
-int IsLevelInsideCastle(int level) {
-    if (level == 2 || level == 4 || level == 5 || level == 0x32)
+/* Whether sublevel is inside the castle: ground floor, basement, upper floors or the rec room. */
+int IsLevelInsideCastle(int sublevel) {
+    if (sublevel == SUBLEVEL_CASTLE_1F || sublevel == SUBLEVEL_CASTLE_B1 ||
+        sublevel == SUBLEVEL_CASTLE_2F || sublevel == SUBLEVEL_PLAYROOM)
         return 1;
     return 0;
 }
 
+/* The sound group of sublevel group; Bob-omb Battlefield has its own for stars 1, 2, 4. */
 int GetSoundGroupID(int group, int sub) {
     unsigned char v = sStageSoundGroups[group * 3];
     if (group != 6)
@@ -5097,6 +5180,7 @@ int GetSoundGroupID(int group, int sub) {
  * UnloadLevelOverlays(int). */
 extern "C" void UnloadOverlay(int ovID);
 
+/* Unloads the level overlay and the object overlays of levelID. */
 void UnloadLevelOverlays(int levelID) {
     if (sLoadedLevelOverlay != -1) {
         UnloadOverlay(sLoadedLevelOverlay);
@@ -5113,6 +5197,7 @@ void PreloadLevelOverlays(int levelID) {
     sLevelOverlaysPreloaded = 1;
 }
 
+/* Loads the level overlay and the object overlays of level (or checks the preloaded one). */
 void LoadLevelOverlays(int level) {
     if (sLevelOverlaysPreloaded) {
         if (sLoadedLevelOverlay != sLevelOverlayIds[level])
@@ -5128,6 +5213,8 @@ void LoadLevelOverlays(int level) {
     LoadOrUnloadObjectOverlays(LoadOverlay, level);
 }
 
+/* Loads or unloads, through fn, the actor-bank overlays sublevel idx uses and the
+ * Bowser fight and common overlays. */
 void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
     unsigned int i;
     if (IsVsMode())
@@ -5140,7 +5227,7 @@ void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
             }
         }
     }
-    if (idx == 0x24 || idx == 0x26 || idx == 0x28) {
+    if (idx == SUBLEVEL_KOOPA1_BOSS || idx == SUBLEVEL_KOOPA2_BOSS || idx == SUBLEVEL_KOOPA3_BOSS) {
         fn((int)&OVERLAY_60_ID);
         return;
     }

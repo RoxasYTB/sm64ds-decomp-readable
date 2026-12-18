@@ -3858,3 +3858,6 @@ ov075	0x0211d740	data_ov075_0211d740	sBacklightCaptionHalfExtentsByLanguage	icon
 ov075	0x0211d754	data_ov075_0211d754	sCenterButtonHalfExtentsByLanguage	icon type 11: the bottom button at x 128, y 168 in both settings screens, width per language
 ov075	0x0211b5d4	data_ov075_0211b5d4	sLeftButtonXByLanguage	x of the icon type 12 button left of the centre one (y 168), where the selection cursor goes too
 ov075	0x0211d920	data_ov075_0211d920	sEntryPlayerSyncBehaviorStep	the behavior slot of sEntryPlayerSyncSteps (interior label)
+main	0x0209444c	data_0209444c	sMultibootObjPalette	OBJ palette 0 of both screens in the multiboot scene (dScMB_c::InitResources)
+main	0x0209446c	data_0209446c	sMultibootObjTilesLz	LZ16-compressed OBJ tiles the multiboot scene puts from tile 0x94 (dScMB_c::InitResources)
+main	0x020945d0	data_020945d0	sMultibootObjPalette5	the main screen OBJ palette 5 of the multiboot scene (dScMB_c::InitResources)

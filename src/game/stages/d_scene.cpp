@@ -54,10 +54,12 @@ extern u8 gSoftResetPending;
 /* The fader the scene change runs, installed by SetFaders. */
 dFdBrightness_c *gSceneFader;
 /* The scene SetSceneToSpawn queued, with gNextSceneParam its spawn
-   parameter. 0x187 means none: SpawnIfNecessary stores it once it has
+   parameter. NO_SCENE_PENDING means none: SpawnIfNecessary stores it once it has
    spawned the queued scene, and BeforeBehavior fades the running scene out
    while any other value is pending. */
 extern u16 gNextSceneId;
+/* One past the last profile id: no scene is queued. */
+#define NO_SCENE_PENDING PROFILE_COUNT
 
 extern void func_02023544(void);
 
@@ -81,6 +83,8 @@ extern int func_02013edc(s32 sceneID, s32 param, int a);
 dFdColor_c gSceneColorFader;
 dFdBrightness_c gSoftResetBrightnessFader;
 
+/* Puts the display hardware in a known state: both screens powered, banks off,
+ * 2D mode, layers and blending cleared. */
 void dScene_c::ResetHardwareRegisters()
 {
     Matrix2x2 m = data_02092668;
@@ -204,6 +208,7 @@ void DisableAllBanks() {
 }
 }
 
+/* Hands the VRAM banks out for the stage: textures, palettes, both screens' BG and OBJ. */
 void dScStage_c::SetVramBanks() {
     GX::DisableAllBanks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
@@ -215,6 +220,7 @@ void dScStage_c::SetVramBanks() {
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
 }
 
+/* Resets the display, then sets up the 3D engine: one white light from above and front. */
 void dScene_c::Initialise3dGraphics()
 {
     ResetHardwareRegisters();
@@ -227,6 +233,7 @@ void dScene_c::Initialise3dGraphics()
     ::Initialise3dGraphics(0);
 }
 
+/* Makes this the current scene, with the color fader and no soft reset fade. */
 bool dScene_c::ResetFadersAndSound()
 {
     gCurrentScene = this;
@@ -238,6 +245,7 @@ bool dScene_c::ResetFadersAndSound()
     return 1;
 }
 
+/* Scene setup before InitResources: faders, then the 3D engine. */
 bool dScene_c::BeforeInitResources()
 {
     if (!ResetFadersAndSound())
@@ -246,11 +254,13 @@ bool dScene_c::BeforeInitResources()
     return true;
 }
 
+/* Nothing beyond dBase_c's. */
 void dScene_c::AfterInitResources(u32 vfSuccess)
 {
     dBase_c::AfterInitResources(vfSuccess);
 }
 
+/* Before CleanupResources: the fBase_c checks, then func_02011974. */
 int dScene_c::BeforeCleanupResources()
 {
     if (!fBase_c::BeforeCleanupResources())
@@ -259,6 +269,7 @@ int dScene_c::BeforeCleanupResources()
     return 1;
 }
 
+/* After a successful cleanup (2), allows the next scene to spawn. */
 void dScene_c::AfterCleanupResources(u32 vfSuccess)
 {
     if (vfSuccess == 2)
@@ -270,13 +281,15 @@ static inline int IsActorID(fBase_c *base, int id) {
     return base->actorID == id;
 }
 
+/* Before Behavior: runs a pending soft reset, and fades the scene out while another
+ * scene is queued. */
 int dScene_c::BeforeBehavior()
 {
     if (!fBase_c::BeforeBehavior())
         return 0;
 
     if (gSoftResetPending != 0) {
-        if (IsActorID(gCurrentScene, 0)) {
+        if (IsActorID(gCurrentScene, PROFILE_BOOT)) {
             func_02023544();
         } else {
             if (gSoftResetFader == 0) {
@@ -292,7 +305,7 @@ int dScene_c::BeforeBehavior()
         }
     }
 
-    if (gNextSceneId != 0x187) {
+    if (gNextSceneId != NO_SCENE_PENDING) {
         if (gSceneFader->IsAtStart() != 0) {
             gSceneFader->SetForwardTime(30, 0);
         } else if (gSceneFader->IsAtEnd() != 0) {
@@ -315,21 +328,25 @@ int dScene_c::BeforeBehavior()
     }
 }
 
+/* Nothing beyond fBase_c's. */
 void dScene_c::AfterBehavior(u32 vfSuccess)
 {
     fBase_c::AfterBehavior(vfSuccess);
 }
 
+/* Nothing beyond fBase_c's. */
 int dScene_c::BeforeRender()
 {
     return fBase_c::BeforeRender() != 0;
 }
 
+/* Nothing beyond fBase_c's. */
 void dScene_c::AfterRender(u32 vfSuccess)
 {
     fBase_c::AfterRender(vfSuccess);
 }
 
+/* Queues scene sceneID with param; 0 when it is already the queued one. */
 int dScene_c::SetSceneToSpawn(u32 sceneID, u32 param)
 {
     if (sceneID != gNextSceneId) {
@@ -340,36 +357,40 @@ int dScene_c::SetSceneToSpawn(u32 sceneID, u32 param)
     return 0;
 }
 
+/* Queues scene sceneID and sets the color its fade goes through. */
 void dScene_c::StartSceneFade(u32 sceneID, u32 param, u16 fadeColor)
 {
     if (SetSceneToSpawn(sceneID, param))
         gSceneColorFader.color = fadeColor;
 }
 
+/* Queues the boot scene, or the multiboot scene when func_0203d9b4 is 0. */
 void dScene_c::PrepareToSpawnBoot()
 {
     if (func_0203d9b4())
-        gNextSceneId = 0;
+        gNextSceneId = PROFILE_BOOT;
     else
-        gNextSceneId = 0x168;
+        gNextSceneId = PROFILE_MULTIBOOT;
     data_02092660 = 0;
 }
 
+/* Spawns the queued scene once the previous one is gone; returns it, or 0. */
 int dScene_c::SpawnIfNecessary()
 {
     u16 sceneID;
-    if (data_02092660 != 0 || (sceneID = gNextSceneId) == 0x187)
+    if (data_02092660 != 0 || (sceneID = gNextSceneId) == NO_SCENE_PENDING)
         return 0;
     {
         int spawned = func_02013edc(sceneID, gNextSceneParam, 1);
         if (spawned == 0)
             return 0;
-        gNextSceneId = 0x187;
+        gNextSceneId = NO_SCENE_PENDING;
         data_02092660 = 1;
         return spawned;
     }
 }
 
+/* Installs fader as the scene fader, starting it where the previous one stands. */
 void dScene_c::SetFaders(dFdBrightness_c *fader)
 {
     if (gSceneFader) {
@@ -383,6 +404,7 @@ void dScene_c::SetFaders(dFdBrightness_c *fader)
     data_0209d4ac = fader;
 }
 
+/* Installs the color fader, stopped. */
 void dScene_c::SetAndStopColorFader()
 {
     SetFaders(&gSceneColorFader);

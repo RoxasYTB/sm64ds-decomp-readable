@@ -134,19 +134,19 @@
   ],
   "data": [
     {
-      "symbol": "data_0209444c",
+      "symbol": "sMultibootObjPalette",
       "address": "0x0209444c",
       "size": "0x20",
       "evidence": "OBJ palette loaded by InitResources at offset 0 and 0xa0"
     },
     {
-      "symbol": "data_0209446c",
+      "symbol": "sMultibootObjTilesLz",
       "address": "0x0209446c",
       "size": "0x164",
       "evidence": "LZ16 OBJ tile blob decompressed by InitResources"
     },
     {
-      "symbol": "data_020945d0",
+      "symbol": "sMultibootObjPalette5",
       "address": "0x020945d0",
       "size": "0x20",
       "evidence": "OBJ palette loaded by InitResources at offset 0xa0"

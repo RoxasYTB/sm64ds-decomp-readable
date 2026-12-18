@@ -4248,9 +4248,9 @@ _ZTVN7dScMB_c15graphCallback_cE kind:data(any) addr:0x02094390
 _ZTSN7dScMB_c15graphCallback_cE kind:data(any) addr:0x020943a0
 _ZTV7dScMB_c kind:data(any) addr:0x020943c4
 data_0209440c kind:data(any) addr:0x0209440c
-data_0209444c kind:data(any) addr:0x0209444c
-data_0209446c kind:data(any) addr:0x0209446c
-data_020945d0 kind:data(any) addr:0x020945d0
+sMultibootObjPalette kind:data(any) addr:0x0209444c
+sMultibootObjTilesLz kind:data(any) addr:0x0209446c
+sMultibootObjPalette5 kind:data(any) addr:0x020945d0
 data_020945f0 kind:data(any) addr:0x020945f0
 data_02094be4 kind:data(any) addr:0x02094be4
 data_020951c4 kind:data(any) addr:0x020951c4

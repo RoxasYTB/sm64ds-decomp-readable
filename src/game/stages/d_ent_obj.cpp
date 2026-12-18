@@ -743,6 +743,7 @@ void dEntObj_c::SetCamera() {
     gClipper.Func_020156DC(0x1555, 0x105b, 0x1000, 0x1388000);
 }
 
+/* Releases the models and animations InitResources loaded. */
 int dEntObj_c::CleanupResources() {
     CleanCommonModelDataArr();
     sEntObjYoshiModel.Release();
@@ -776,6 +777,7 @@ int dEntObj_c::CleanupResources() {
     return 1;
 }
 
+/* Draws the stage model, shadows, particles, the four figures and the arrow. */
 int dEntObj_c::Render() {
     mModel.Render(0);
     dExtShadowModel_c::RenderAll();
@@ -795,6 +797,8 @@ int dEntObj_c::Render() {
     return 1;
 }
 
+/* Per frame: moves the four figures, puts back those that fell off, and notes when
+ * all have reached the exits. */
 int dEntObj_c::Behavior() {
     if (mSuspended == 0) {
         int i;
@@ -839,6 +843,8 @@ int dEntObj_c::Behavior() {
     return 1;
 }
 
+/* Loads the entry stage model, the arrow (not on the results screen) and the Yoshi
+ * models and animations, then places the four figures. */
 int dEntObj_c::InitResources() {
     int i;
     int kind;

@@ -22,6 +22,7 @@
 #include "dScMB_c.h"
 #include "ProfileId.h"
 #include "nitro/hw/registers.h"
+#include "nitro/hw/mmap_global.h"
 #include "AsyncJob.h"
 #include "decl_common.h"
 #include "Heap.h"
@@ -35,12 +36,12 @@
 #include "nitro/mi/memory.h"
 
 extern "C" {
-/* Multiboot OBJ palette and LZ16 tile blob. */
-u8 data_0209444c[32] = {
+/* The multiboot scene's OBJ graphics: palettes 0 and 5 and the LZ16 tiles. */
+u8 sMultibootObjPalette[32] = {
     0x7f, 0x1a, 0x00, 0x00, 0x9c, 0x7f, 0xb5, 0x7e, 0x31, 0x7e, 0xac, 0x7d, 0x28, 0x7d, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-u8 data_0209446c[356] = {
+u8 sMultibootObjTilesLz[356] = {
     0x10, 0x40, 0x05, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4f, 0x44, 0x44, 0x44, 0x82, 0x10, 0x07,
     0x5f, 0x55, 0x55, 0x55, 0x5f, 0x00, 0x05, 0x5f, 0x63, 0x4f, 0x00, 0x03, 0x10, 0x07, 0xf5, 0x55,
     0x55, 0x10, 0x17, 0x00, 0x1e, 0x74, 0xf4, 0x10, 0x07, 0x00, 0x1e, 0x00, 0x11, 0x66, 0x20, 0x03,
@@ -65,7 +66,7 @@ u8 data_0209446c[356] = {
     0xd1, 0xf0, 0x01, 0xf0, 0x01, 0xa0, 0xff, 0xf8, 0xf0, 0x7f, 0xa0, 0x7f, 0x73, 0xeb, 0x10, 0x03,
     0xd0, 0x7f, 0x00, 0x00,
 };
-u8 data_020945d0[32] = {
+u8 sMultibootObjPalette5[32] = {
     0x44, 0x76, 0xff, 0x02, 0x7f, 0x1e, 0x7b, 0x18, 0x7f, 0x39, 0xff, 0x7f, 0x9c, 0x73, 0xd6, 0x5a,
     0xc6, 0x18, 0x00, 0x00, 0x00, 0x00, 0xc7, 0x26, 0x67, 0x06, 0x8c, 0x31, 0x00, 0x00, 0x00, 0x00,
 };
@@ -123,6 +124,8 @@ void dScMB_c::graphCallback_c::Init(void *owner) {
     callback->mUnusedFlag = 0;
 }
 
+/* Each frame: the fader, then the waiting text on both screens, spinning, then still
+ * for 120 frames. */
 int dScMB_c::graphCallback_c::GraphCallback3() {
     if (mOwner != 0) {
         ((dScMB_c *)mOwner)->UpdateFader();
@@ -175,10 +178,12 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
     return 1;
 }
 
+/* Nothing on this graph stage. */
 int dScMB_c::graphCallback_c::GraphCallback2() {
     return 0;
 }
 
+/* Nothing on this graph stage. */
 int dScMB_c::graphCallback_c::GraphCallback0() {
     return 0;
 }
@@ -190,16 +195,20 @@ void dScMB_c::UpdateFader() {
     fader.AdvanceFade();
 }
 
+/* Unregisters the graph callback and stops the color fader. */
 s32 dScMB_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
     return 1;
 }
 
+/* Everything is drawn by the graph callback. */
 s32 dScMB_c::Render() {
     return 1;
 }
 
+/* Steps of the multiboot download: show the waiting text, load the resources in a
+ * job, wait for the session, then fade to the VS entry scene; gives up after 5400 frames. */
 s32 dScMB_c::Behavior() {
     switch (mStep) {
     case 0:
@@ -265,6 +274,7 @@ s32 dScMB_c::Behavior() {
     return 1;
 }
 
+/* The download job: the archives, the text, the VS overlays and their heaps. */
 void LoadMultiBootResources(int unused) {
     LoadArchive(0);
     mHeap::Heap_t *heap = (mHeap::Heap_t *)func_0201a458();
@@ -281,6 +291,7 @@ void LoadMultiBootResources(int unused) {
     sPrevHeap->SetDefault();
 }
 
+/* Sets up both screens for the waiting text: backgrounds, palettes and OBJ tiles. */
 s32 dScMB_c::InitResources() {
     volatile u16 fillMain;
     volatile u16 fillSub;
@@ -300,15 +311,15 @@ s32 dScMB_c::InitResources() {
     G2S_BG1Mosaic(0);
 
     fillMain = 0xffff;
-    MI_CpuFill16((char *)0x5000000, fillMain, 2);
+    MI_CpuFill16((char *)HW_BG_PLTT, fillMain, 2);
     fillSub = 0xffff;
-    MI_CpuFill16((char *)0x5000400, fillSub, 2);
+    MI_CpuFill16((char *)HW_DB_BG_PLTT, fillSub, 2);
 
     /* From OBJ tile 0x94 onwards; a 4bpp tile is 0x20 bytes. */
-    DecompressLZ16(&data_0209446c, (u8 *)G2_GetOBJCharPtr() + 0x94 * 0x20);
-    GX_LoadOBJPltt(&data_0209444c, 0, 0x20);
-    GX_LoadOBJPltt(&data_020945d0, 0xa0, 0x20);
-    GXS_LoadOBJPltt(&data_0209444c, 0, 0x20);
+    DecompressLZ16(&sMultibootObjTilesLz, (u8 *)G2_GetOBJCharPtr() + 0x94 * 0x20);
+    GX_LoadOBJPltt(&sMultibootObjPalette, 0, 0x20);
+    GX_LoadOBJPltt(&sMultibootObjPalette5, 0xa0, 0x20);
+    GXS_LoadOBJPltt(&sMultibootObjPalette, 0, 0x20);
 
     G2_SetBG1Priority(0);
     G2S_SetBG1Priority(0);
@@ -336,6 +347,7 @@ s32 dScMB_c::InitResources() {
     return 1;
 }
 
+/* The MULTIBOOT profile's factory. */
 void *dScMB_c_classInit(void) {
     return new dScMB_c;
 }

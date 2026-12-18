@@ -546,14 +546,17 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
     StartEntranceFaderWipe(wipeType);
 }
 
+/* Records the level's path node table. */
 void LoadPathNodeObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     PathPtr::SetNodeTable(table.entries);
 }
 
+/* Records the level's path table. */
 void LoadPathObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     PathPtr::SetPathTable((PathDef *)table.entries, table.count);
 }
 
+/* Records the level's view objects. */
 void LoadViewObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetViewObjs(table.entries, table.count);
 }
@@ -572,10 +575,12 @@ void LoadTeleportSourceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 p
     }
 }
 
+/* Records the level's teleport destinations; the WARPKUN sources read them. */
 void LoadTeleportDestObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetTeleportDestObjs(table.entries, table.count);
 }
 
+/* Records the level's fog objects. */
 void LoadFogObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetFogObjs((char *)table.entries, table.count);
 }
@@ -629,10 +634,12 @@ void LoadExitObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     }
 }
 
+/* Records the level's minimap tile objects. */
 void LoadMinimapTileObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetMinimapTileObjs((unsigned short *)table.entries, table.count);
 }
 
+/* Records the level's minimap scale objects. */
 void LoadMinimapScaleObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetMinimapScaleObjs((short *)table.entries, table.count);
 }

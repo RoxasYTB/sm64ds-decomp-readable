@@ -282,6 +282,7 @@ extern dScEntry_c::StepSet sEntryRecruitSteps;
 extern dScEntry_c::StepSet sEntryQuitSteps;
 extern const short sLeftButtonXByLanguage[6];
 
+/* Counts each player's round wins and marks the players with the most. */
 void dScEntry_c::TallyRoundWinners() {
     int max;
     u8 b;
@@ -400,6 +401,7 @@ void dScEntry_c::TallyRoundWinners() {
     } while (i < 4);
 }
 
+/* Loads the results screen: the top and bottom graphics, palettes and the player figures. */
 s32 dScEntry_c::InitResultResources() {
     int k;
     void *pltt;
@@ -502,6 +504,7 @@ s32 dScEntry_c::InitResultResources() {
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum EntryAssetId { ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN = 0x025e };
 
+/* Loads the entry screen and picks its first steps: recruiting, or the player select. */
 s32 dScEntry_c::InitEntryResources() {
     void *pltt;
     int mode;
@@ -545,6 +548,7 @@ s32 dScEntry_c::InitEntryResources() {
     return 1;
 }
 
+/* Leaves the settings for the settings sync (host) or the course select, after 20 frames. */
 void dScEntry_c::LeaveSettings() {
     if (data_0209fc68) {
         ChangeStepsAfterDelay(&sEntrySettingsSyncSteps, 20);
@@ -553,6 +557,7 @@ void dScEntry_c::LeaveSettings() {
     }
 }
 
+/* Starts the VS match on the picked course. */
 void dScEntry_c::StartMatch() {
     PrepareVsMode();
     u8 course = data_0209b2e4;
@@ -576,6 +581,7 @@ int dScEntry_c::ArePlayersReadyForRematch() {
     return 1;
 }
 
+/* Whether every connected player is ready. */
 int dScEntry_c::ArePlayersReady() {
     int player = 0;
     u8 *active = data_0209fc5c;
@@ -593,6 +599,8 @@ int dScEntry_c::ArePlayersReady() {
     return 1;
 }
 
+/* Whether player (the local one when negative) pressed a confirm button; other buttons
+ * play the error sound. */
 int dScEntry_c::CheckMenuConfirm(int player) {
     u16 pressed;
     if (player >= 0)
@@ -607,6 +615,7 @@ int dScEntry_c::CheckMenuConfirm(int player) {
     return 0;
 }
 
+/* Clears the round wins, the match records and the picked course. */
 void dScEntry_c::ResetMatchRecords() {
     int i;
     for (i = 0; i < 4; i++) {
@@ -616,6 +625,7 @@ void dScEntry_c::ResetMatchRecords() {
     data_0209b2e4 = 0;
 }
 
+/* Waits until every player is ready, then moves on to the course select. */
 void dScEntry_c::UpdateSettingsSync() {
     if (IsGoSignalRaised()) {
         ClearLocalPlayerReady();
@@ -633,6 +643,7 @@ void dScEntry_c::UpdateSettingsSync() {
     RaiseGoSignal();
 }
 
+/* Shows the waiting message and marks the local player ready. */
 void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~1;
@@ -644,6 +655,7 @@ void dScEntry_c::EnterSettingsSync() {
     func_02012790(0x120);
 }
 
+/* Draws the selection cursor and the bobbing arrows of the sound settings. */
 void dScEntry_c::RenderSoundSettings() {
     unsigned char idx = mSelectedIcon;
     int cursorX, cursorY;
@@ -665,6 +677,7 @@ void dScEntry_c::RenderSoundSettings() {
     OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
+/* Per frame of the sound settings: leave, or change the sound mode and the backlight. */
 void dScEntry_c::UpdateSoundSettings() {
     int w = GetLocalPlayerId();
     int dir;
@@ -756,6 +769,7 @@ void dScEntry_c::UpdateSoundSettings() {
     }
 }
 
+/* Opens the sound settings: the option screen, its text and the icons. */
 void dScEntry_c::EnterSoundSettings() {
     sEntryGraphCallback.QueueBg2Screen(LoadFile(sOptionScreenFiles[GetLanguageIndex()]));
 
@@ -792,6 +806,7 @@ void dScEntry_c::EnterSoundSettings() {
 
 #undef SH
 
+/* Draws the controller mode text and the selection cursor of the control settings. */
 void dScEntry_c::RenderControlSettings() {
     int *tbl = sControllerModeTextsByLanguage[GetLanguageIndex()];
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
@@ -810,6 +825,7 @@ void dScEntry_c::RenderControlSettings() {
     OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 }
 
+/* Per frame of the control settings: keep the picked mode and leave, or move the cursor. */
 void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
@@ -885,6 +901,7 @@ void dScEntry_c::UpdateControlSettings() {
     }
 }
 
+/* Opens the control settings: one icon per controller mode, then the two bottom buttons. */
 void dScEntry_c::EnterControlSettings() {
     int i;
     int r;
@@ -931,6 +948,7 @@ void dScEntry_c::EnterControlSettings() {
     ClearLocalPlayerReady();
 }
 
+/* Shows the quit message on the bottom screen. */
 void dScEntry_c::EnterQuitMessage() {
     gMainScreenLayers =
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
@@ -943,6 +961,7 @@ void dScEntry_c::EnterQuitMessage() {
     mStepDelay = 2;
 }
 
+/* Fades back to the main menu once the delay runs out. */
 void dScEntry_c::UpdateQuit() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
@@ -952,6 +971,7 @@ void dScEntry_c::UpdateQuit() {
     data_02092778 = 1;
 }
 
+/* Unloads the VS overlays before quitting. */
 void dScEntry_c::EnterQuit() {
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     mStepDelay = 20;
@@ -961,10 +981,11 @@ void dScEntry_c::EnterQuit() {
 
 static inline unsigned IsMode6(dScEntry_c *scene) {
     /* materialized: returning the comparison directly shrinks the caller (0x15c) */
-    unsigned dok = (scene->actorID == 6);
+    unsigned dok = (scene->actorID == PROFILE_ENTRY);
     return dok;
 }
 
+/* Per frame of the quit prompt: yes quits, no goes back. */
 void dScEntry_c::UpdateQuitConfirm() {
     int id;
 
@@ -1005,13 +1026,14 @@ void dScEntry_c::UpdateQuitConfirm() {
  * is one aggregate copy, which keeps both loads ahead of the flag
  * read-modify-write. */
 static inline int IsEntryScene(const dScEntry_c *scene) {
-    return scene->actorID == 6;
+    return scene->actorID == PROFILE_ENTRY;
 }
 
 static inline int IsResultScene(const dScEntry_c *scene) {
-    return scene->actorID == 7;
+    return scene->actorID == PROFILE_RESULT;
 }
 
+/* Opens the quit prompt, with the don't-save text of the entry or the results screen. */
 void dScEntry_c::EnterQuitConfirm() {
     void *fh;
 
@@ -1033,6 +1055,7 @@ void dScEntry_c::EnterQuitConfirm() {
     mIcons[1].Place(8, 0, 176, 168);
 }
 
+/* Waits for every player to choose a rematch, then starts it. */
 void dScEntry_c::UpdateRematchSync() {
     if (data_0209fc58 != 0) {
         ClearLocalPlayerReadyForRematch();
@@ -1058,6 +1081,7 @@ void dScEntry_c::UpdateRematchSync() {
     RaiseGoSignal();
 }
 
+/* Shows the waiting message and marks the local player ready for a rematch. */
 void dScEntry_c::EnterRematchSync() {
     gSubScreenLayers &= ~1;
     sEntryGraphCallback.SetBg2ScreenBase(6);
@@ -1131,6 +1155,7 @@ void dScEntry_c::RenderWinCounts() {
     }
 }
 
+/* Per frame of the rematch prompt: yes waits for the others, no goes to the quit prompt. */
 void dScEntry_c::UpdateRematchPrompt() {
     int id;
     if (data_0209fc58 != 0) {
@@ -1185,6 +1210,7 @@ void dScEntry_c::EnterRematchPrompt() {
     Sound::LoadAndSetMusic_Layer1(0x4c);
 }
 
+/* Draws the results: the title, every score and the win or lose text. */
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
     OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -1230,6 +1256,7 @@ void dScEntry_c::RenderResults() {
     func_0202048c(&mOamAnimations[1], 128, 136);
 }
 
+/* Per frame of the results: waits for the go signal or the timer, then the rematch prompt. */
 void dScEntry_c::UpdateResults() {
     int id;
     int acc;
@@ -1295,6 +1322,7 @@ void dScEntry_c::UpdateResults() {
     }
 }
 
+/* Opens the results: the win or lose screen and its animations, for 600 frames. */
 void dScEntry_c::EnterResults() {
     int id;
 
@@ -1344,6 +1372,7 @@ void dScEntry_c::ArmLinkHandshake() {
 }
 
 
+/* Per frame of the match loading: loads the course, then waits for every station. */
 void dScEntry_c::UpdateMatchLoading() {
     if (mSawLoadSignal == 0) {
         if (func_0203d8fc() != 0)
@@ -1379,6 +1408,8 @@ void dScEntry_c::UpdateMatchLoading() {
     mBehaviorStep = 0;
 }
 
+/* Loads the archive of the picked course, unloads the other course archives and
+ * preloads the course's overlays. */
 void dScEntry_c::LoadCourseResources(int course) {
     mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
     LoadArchive(7);
@@ -1395,6 +1426,7 @@ void dScEntry_c::LoadCourseResources(int course) {
     PreloadLevelOverlays(sVsCourseSublevels[course]);
 }
 
+/* Opens the match loading: the figures walk out and the load takes 240 frames at most. */
 void dScEntry_c::EnterMatchLoading() {
     mEntObj->SendPlayersToExits();
     mStepDelay = 240;
@@ -1405,10 +1437,12 @@ void dScEntry_c::EnterMatchLoading() {
     func_0203d918();
 }
 
+/* Draws the course select title. */
 void dScEntry_c::RenderCourseSelectTitle() {
     OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
+/* Per frame of the course select: follows the host's pick and its go signal. */
 void dScEntry_c::UpdateCourseSelect() {
     if (func_0203d974() && GetParentCourseIndex() != data_0209b2e4) {
         data_0209b2e4 = GetParentCourseIndex();
@@ -1477,6 +1511,7 @@ void dScEntry_c::UpdateCourseSelect() {
     }
 }
 
+/* Opens the course select: its screens, message and one icon per course. */
 void dScEntry_c::EnterCourseSelect() {
     int index;
     int x;
@@ -1514,6 +1549,7 @@ void dScEntry_c::EnterCourseSelect() {
     ClearGoSignal();
 }
 
+/* Per frame of the player select intro: the figures walk to their slots, then the select. */
 void dScEntry_c::UpdatePlayerSelectIntro() {
     if (func_0203d974()) {
         if (!mPlayerSelectReady) {
@@ -1546,6 +1582,7 @@ void dScEntry_c::UpdatePlayerSelectIntro() {
     RaiseGoSignal();
 }
 
+/* Opens the player select: its backgrounds and the panel of the local station. */
 void dScEntry_c::EnterPlayerSelectIntro() {
     int row;
     int col;
@@ -1579,6 +1616,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     func_02012790(0x122);
 }
 
+/* Per frame of the player sync: waits for every station, 900 frames at most. */
 void dScEntry_c::UpdatePlayerSync() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
 
@@ -1628,6 +1666,7 @@ void dScEntry_c::UpdatePlayerSync() {
         data_0209fc54 = 1;
 }
 
+/* Opens the player sync: the waiting screen on the stations that are not the host. */
 void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
     if (func_0203d974()) {
@@ -1645,6 +1684,7 @@ void dScEntry_c::EnterPlayerSync() {
     mWaiting.syncTicks = 0;
 }
 
+/* Draws the waiting text, its glyphs waving one after another. */
 void dScEntry_c::RenderWaitingText() {
     OamAttr *glyph = data_0208a0f8[GetLanguageIndex()];
 
@@ -1872,6 +1912,7 @@ void dScEntry_c::EnterRecruit() {
     mWaiting.waveDelay = 120;
 }
 
+/* One step of the fade out, every other frame; at full brightness the pending steps start. */
 void dScEntry_c::UpdateStepFadeOut() {
     ++mFadeTick;
     if (mFadeTick & 1)
@@ -1884,6 +1925,7 @@ void dScEntry_c::UpdateStepFadeOut() {
     SetSteps(mPendingSteps);
 }
 
+/* Starts the fade out from brightness 0. */
 void dScEntry_c::EnterStepFadeOut() {
     G2_BlendNone();
     G2S_SetBlendBrightness(0x1d, 0);
@@ -1891,6 +1933,7 @@ void dScEntry_c::EnterStepFadeOut() {
     mFadeTick = 0;
 }
 
+/* Counts the step delay down, then starts the pending steps. */
 void dScEntry_c::UpdateStepDelay() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
@@ -1904,6 +1947,7 @@ static inline int HasConnectionError() {
     return data_0209fc68 == 6;
 }
 
+/* A player left: hides the screens, shows who left and resumes with resumeSteps. */
 void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     u8 activePeerMask;
     u8 *peerActive;
@@ -1973,6 +2017,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     mIconCount = 0;
 }
 
+/* Fades out, then runs steps; the current render step stays during the fade. */
 void dScEntry_c::ChangeStepsWithFade(const StepSet *steps) {
     mPendingSteps = steps;
     Step render = mRenderStep;
@@ -1980,6 +2025,7 @@ void dScEntry_c::ChangeStepsWithFade(const StepSet *steps) {
     mRenderStep = render;
 }
 
+/* Waits delay frames, then runs steps; the current render step stays meanwhile. */
 void dScEntry_c::ChangeStepsAfterDelay(const StepSet *steps, s32 delay) {
     mPendingSteps = steps;
     mStepDelay = delay;
@@ -1988,6 +2034,7 @@ void dScEntry_c::ChangeStepsAfterDelay(const StepSet *steps, s32 delay) {
     mRenderStep = render;
 }
 
+/* Switches to steps and runs its enter step. */
 void dScEntry_c::SetSteps(const StepSet *steps) {
     mEnterStep = steps->enter;
     mBehaviorStep = steps->behavior;
@@ -2165,6 +2212,7 @@ bool dScEntry_c::BeforeInitResources() {
     return ResetFadersAndSound();
 }
 
+/* The RESULT profile's factory: the results screen is a dScEntry_c too. */
 void *dScEntry_c_classInit_RESULT(void) {
     return new dScEntry_c;
 }

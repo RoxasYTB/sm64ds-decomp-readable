@@ -107,10 +107,12 @@ void *DSMT_MenuAlloc(u32 size) {
     return Memory::defaultHeapPtr->Allocate(size);
 }
 
+/* The menu's free hook. */
 void DSMT_MenuFree(void *ptr) {
     Memory::defaultHeapPtr->_Deallocate(ptr);
 }
 
+/* The menu's largest-allocation hook. */
 void DSMT_MenuMaxAllocSize(void) {
     Memory::defaultHeapPtr->MaxAllocationUnitSize();
 }
@@ -118,9 +120,11 @@ void DSMT_MenuMaxAllocSize(void) {
 /* File-op veneers: `#pragma long_calls` emits the pooled absolute tail call. */
 #pragma long_calls on
 extern "C" void *LoadFile(int);
+/* The menu's file loading hook. */
 void *DSMT_MenuLoadFile(int fileId) {
     return LoadFile(fileId);
 }
+/* The menu's file release hook. */
 void DSMT_MenuReleaseFile(void *file) {
     Deallocate(file);
 }

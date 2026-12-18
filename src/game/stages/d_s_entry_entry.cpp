@@ -26,6 +26,7 @@ enum EntryMeshFileId {
 /* ROM order: the ENTRY factory, then EntryMesh. */
 #pragma defer_codegen off
 
+/* The ENTRY profile's factory. */
 void *dScEntry_c_classInit_ENTRY(void) {
     return new dScEntry_c;
 }

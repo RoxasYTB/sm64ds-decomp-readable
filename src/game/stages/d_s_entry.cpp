@@ -208,6 +208,8 @@ void dScEntry_c::icon_c::Render() {
     OAM ::RenderSub((OamAttr *)sprite, xy[0], xy[1]);
 }
 
+/* A course icon (type 13) slides up while its course is picked and down otherwise,
+ * taking the new pick once out of sight. */
 void dScEntry_c::icon_c::Behavior() {
     if (unk_01c == 0xd) {
         if (unk_020 == data_0209b2e4) {
@@ -251,11 +253,13 @@ void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     }
 }
 
+/* Ties the callback to scene and its BG2 screen base. */
 void dScEntry_c::graphCallback_c::Init(dScEntry_c *scene, int screenBase) {
     entryScene = scene;
     bg2ScreenBase = screenBase;
 }
 
+/* Sets the bottom screen's BG2 screen base. */
 void dScEntry_c::graphCallback_c::SetBg2ScreenBase(int screenBase) {
     bg2ScreenBase = screenBase;
 }
@@ -267,6 +271,8 @@ void dScEntry_c::graphCallback_c::QueueBg2Screen(void *screen) {
         compressedBg2Screen = screen;
 }
 
+/* On the graph's second stage: sets the BG2 screen base, unpacks a queued BG2 screen
+ * and draws the scene's icons. */
 int dScEntry_c::graphCallback_c::GraphCallback2() {
     u16 value = (u16)(REG_DB_BG2CNT & ~0x1f00);
     REG_DB_BG2CNT = value | (bg2ScreenBase << 8);
@@ -331,6 +337,7 @@ static inline void SetPalette(u16 *entry, u16 pal) {
     *entry = (*entry & 0xfff) | (u16)(pal << 12);
 }
 
+/* Paints the border of player slot slot in its station's palette, dimmer when dim. */
 void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
     int players = data_0209fc50;
     u16 *map = (u16 *)G2_GetBG1ScrPtr();
@@ -395,6 +402,7 @@ static inline int EntryPlayerIndex(int slot) {
     return func_02030958(slot);
 }
 
+/* Draws every player's icon and score below the figures. */
 void dScEntry_c::RenderPlayerScores() {
     int count = data_0209fc50;
     int stride;
