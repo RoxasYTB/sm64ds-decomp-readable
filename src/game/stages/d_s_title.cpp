@@ -26,6 +26,7 @@
 
 #include "dScTitle_c.h"
 #include "GameMode.h"
+#include "Sublevel.h"
 #include "ProfileId.h"
 #include "SpawnInfo.h"
 #include "decl_common.h"
@@ -87,27 +88,69 @@ struct TitleLevelEntry {
 };
 typedef char TitleLevelEntry_size_must_be_0x08[sizeof(TitleLevelEntry) == 0x08 ? 1 : -1];
 
+/* The two entries of the list that are not levels. */
+#define TITLE_ENTRY_MINIGAME (-1)
+#define TITLE_ENTRY_VS       (-2)
+/* sTitleLevelEntries' length: the 52 sublevels and the two entries above. */
+#define TITLE_LEVEL_COUNT 54
+
 /* Displayed strings retain their exact cartridge spelling. The compiler owns
  * the literal pool; the manifest binds its generated names to address labels. */
 extern const TitleLevelEntry sTitleLevelEntries[] = {
-    {"Test Map", 0, 0},        {"Main Castle Map", 1, 0}, {"Castle 1F", 2, 0},
-    {"Main Garden Map", 3, 0}, {"Castle B1", 4, 0},       {"Castle 2F", 5, 0},
-    {"BombHei Map", 6, 0},     {"Battan King Map", 7, 0}, {"Kaizoku Irie", 8, 0},
-    {"Kaizoku Ship", 9, 0},    {"Snow Mt", 10, 0},        {"Snow Slider", 11, 0},
-    {"Teresa House", 12, 0},   {"Cave", 13, 0},           {"Fire Land", 14, 0},
-    {"Fire Mt", 15, 0},        {"Desert Land", 16, 0},    {"Desert Py", 17, 0},
-    {"Water Land", 18, 0},     {"Snow Land", 19, 0},      {"Snow Kama", 20, 0},
-    {"Water City", 21, 0},     {"Hight Mt", 22, 0},       {"High Slider", 23, 0},
-    {"Tibi Deka D", 24, 0},    {"Tibi Deka T", 25, 0},    {"Tibi Deka In", 26, 0},
-    {"Clock Tower", 27, 0},    {"Rainbow Cruise", 28, 0}, {"Peach Slider Map", 29, 0},
-    {"Suisou", 30, 0},         {"Habatake", 31, 0},       {"Horisoko", 32, 0},
-    {"Metal Switch", 33, 0},   {"Rainbow Mario", 34, 0},  {"Koopa1 Map", 35, 0},
-    {"Koopa1 Boss", 36, 0},    {"Koopa2 Map", 37, 0},     {"Koopa2 Boss", 38, 0},
-    {"Koopa3 Map", 39, 0},     {"Koopa3 Boss", 40, 0},    {"Onimasu Test Map", 41, 0},
-    {"Vs Cross", 42, 0},       {"Vs Island", 43, 0},      {"Ex Mario Map", 44, 0},
-    {"Ex Mario Boss", 45, 0},  {"Ex Luigi Map", 46, 0},   {"Ex Luigi Boss", 47, 0},
-    {"Ex Wario Map", 48, 0},   {"Ex Wario Boss", 49, 0},  {"Play Room", 50, 0},
-    {"Vs Main", 51, 0},        {"VS Entry", -2, 0},       {"Mini Game", -1, 0},
+    {"Test Map", SUBLEVEL_TEST_MAP, 0},
+    {"Main Castle Map", SUBLEVEL_MAIN_CASTLE, 0},
+    {"Castle 1F", SUBLEVEL_CASTLE_1F, 0},
+    {"Main Garden Map", SUBLEVEL_MAIN_GARDEN, 0},
+    {"Castle B1", SUBLEVEL_CASTLE_B1, 0},
+    {"Castle 2F", SUBLEVEL_CASTLE_2F, 0},
+    {"BombHei Map", SUBLEVEL_BOMBHEI_MAP, 0},
+    {"Battan King Map", SUBLEVEL_BATTAN_KING_MAP, 0},
+    {"Kaizoku Irie", SUBLEVEL_KAIZOKU_IRIE, 0},
+    {"Kaizoku Ship", SUBLEVEL_KAIZOKU_SHIP, 0},
+    {"Snow Mt", SUBLEVEL_SNOW_MT, 0},
+    {"Snow Slider", SUBLEVEL_SNOW_SLIDER, 0},
+    {"Teresa House", SUBLEVEL_TERESA_HOUSE, 0},
+    {"Cave", SUBLEVEL_CAVE, 0},
+    {"Fire Land", SUBLEVEL_FIRE_LAND, 0},
+    {"Fire Mt", SUBLEVEL_FIRE_MT, 0},
+    {"Desert Land", SUBLEVEL_DESERT_LAND, 0},
+    {"Desert Py", SUBLEVEL_DESERT_PY, 0},
+    {"Water Land", SUBLEVEL_WATER_LAND, 0},
+    {"Snow Land", SUBLEVEL_SNOW_LAND, 0},
+    {"Snow Kama", SUBLEVEL_SNOW_KAMA, 0},
+    {"Water City", SUBLEVEL_WATER_CITY, 0},
+    {"Hight Mt", SUBLEVEL_HIGH_MT, 0},
+    {"High Slider", SUBLEVEL_HIGH_SLIDER, 0},
+    {"Tibi Deka D", SUBLEVEL_TIBI_DEKA_D, 0},
+    {"Tibi Deka T", SUBLEVEL_TIBI_DEKA_T, 0},
+    {"Tibi Deka In", SUBLEVEL_TIBI_DEKA_IN, 0},
+    {"Clock Tower", SUBLEVEL_CLOCK_TOWER, 0},
+    {"Rainbow Cruise", SUBLEVEL_RAINBOW_CRUISE, 0},
+    {"Peach Slider Map", SUBLEVEL_PEACH_SLIDER, 0},
+    {"Suisou", SUBLEVEL_SUISOU, 0},
+    {"Habatake", SUBLEVEL_HABATAKE, 0},
+    {"Horisoko", SUBLEVEL_HORISOKO, 0},
+    {"Metal Switch", SUBLEVEL_METAL_SWITCH, 0},
+    {"Rainbow Mario", SUBLEVEL_RAINBOW_MARIO, 0},
+    {"Koopa1 Map", SUBLEVEL_KOOPA1_MAP, 0},
+    {"Koopa1 Boss", SUBLEVEL_KOOPA1_BOSS, 0},
+    {"Koopa2 Map", SUBLEVEL_KOOPA2_MAP, 0},
+    {"Koopa2 Boss", SUBLEVEL_KOOPA2_BOSS, 0},
+    {"Koopa3 Map", SUBLEVEL_KOOPA3_MAP, 0},
+    {"Koopa3 Boss", SUBLEVEL_KOOPA3_BOSS, 0},
+    {"Onimasu Test Map", SUBLEVEL_TEST_MAP_B, 0},
+    {"Vs Cross", SUBLEVEL_VS_CROSS, 0},
+    {"Vs Island", SUBLEVEL_VS_ISLAND, 0},
+    {"Ex Mario Map", SUBLEVEL_EX_M_MAP, 0},
+    {"Ex Mario Boss", SUBLEVEL_EX_MARIO, 0},
+    {"Ex Luigi Map", SUBLEVEL_EX_L_MAP, 0},
+    {"Ex Luigi Boss", SUBLEVEL_EX_LUIGI, 0},
+    {"Ex Wario Map", SUBLEVEL_EX_W_MAP, 0},
+    {"Ex Wario Boss", SUBLEVEL_EX_WARIO, 0},
+    {"Play Room", SUBLEVEL_PLAYROOM, 0},
+    {"Vs Main", SUBLEVEL_VS_MAIN, 0},
+    {"VS Entry", TITLE_ENTRY_VS, 0},
+    {"Mini Game", TITLE_ENTRY_MINIGAME, 0},
 };
 }
 
@@ -244,10 +287,10 @@ s32 dScTitle_c::Behavior() {
         func_02012790(1);
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
-        if (t == -1 || IsTouchStarted()) {
+        if (t == TITLE_ENTRY_MINIGAME || IsTouchStarted()) {
             dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
             Sound::StopLoadedMusic_Layer1(60);
-        } else if (t == -2) {
+        } else if (t == TITLE_ENTRY_VS) {
             dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
             Sound::StopLoadedMusic_Layer1(60);
         } else {
@@ -256,7 +299,7 @@ s32 dScTitle_c::Behavior() {
             SetPlayerGlobals();
             SetNumPlayers(1);
             dScene_c::StartSceneFade(PROFILE_STAR_SELECT, 0, FADE_COLOR_BLACK);
-            gSceneColorFader.color = 0x7fff;
+            gSceneColorFader.color = FADE_COLOR_WHITE;
         }
     } else {
         u16 v = data_020a0e58[0].held;
@@ -264,7 +307,7 @@ s32 dScTitle_c::Behavior() {
             int h = data_020a0e58[0].pressed & 0x40;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
-                gTitleCursor += 53;
+                gTitleCursor += TITLE_LEVEL_COUNT - 1;
                 func_02012790(0);
             }
         } else if (v & 0x80) {
@@ -277,7 +320,7 @@ s32 dScTitle_c::Behavior() {
         }
     }
 
-    gTitleCursor = gTitleCursor % 54;
+    gTitleCursor = gTitleCursor % TITLE_LEVEL_COUNT;
     DecIfAbove0_Short(&mRepeatDelay);
     this->TitleScrollLevelList();
     return 1;
