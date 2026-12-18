@@ -1,6 +1,6 @@
 //cpp
 /* The cartridge library's ARM7 handshake (the Nitro SDK's ctrdg_proc.c),
- * arm9 .text 0x0206a600..0x0206a928.
+ * arm9 .text.
  *
  * CTRDG_Init brings up the CTRDG PXI channel, then CTRDGi_InitModuleInfo reads the
  * cartridge's module information with CTRDGi_CallbackForInitModuleInfo as
@@ -32,6 +32,7 @@
 #include "nitro/mi/memory.h"
 #include "nitro/os/system.h"
 #include "nitro/hw/registers.h"
+#include "nitro/hw/mmap_global.h"
 #include "nitro/mi/dma.h"
 
 /* NitroSDK's inline IME helpers (os/common/interrupt.h): each returns the
@@ -110,7 +111,7 @@ void CTRDGi_InitModuleInfo(void) {
     flag = ((int)REG_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(sp + 2);
     REG_EXMEMCNT &= ~0x8000;
-    MI_DmaCopy16(0, (void *)0x8000080, (void *)((char *)&sCtrdgHeader + 0x80), 0x40);
+    MI_DmaCopy16(0, (void *)(HW_CTRDG_ROM + 0x80), (void *)((char *)&sCtrdgHeader + 0x80), 0x40);
     REG_EXMEMCNT = (REG_EXMEMCNT & ~0x8000) | (flag << 15);
     CTRDGi_RestoreAccessCycle(sp + 2);
     CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, sp);

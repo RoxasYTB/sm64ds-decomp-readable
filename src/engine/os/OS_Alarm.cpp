@@ -1,13 +1,13 @@
 //cpp
-/* OS alarms (the Nitro SDK's os_alarm.c), arm9 .text 0x02059824..0x02059cb4.
+/* OS alarms (the Nitro SDK's os_alarm.c), arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_alarm.c defines, in this order:
  * OSi_SetTimer, OS_InitAlarm, OS_IsAlarmAvailable, OS_CreateAlarm,
  * OSi_InsertAlarm, OS_SetAlarm, OS_CancelAlarm, OSi_AlarmHandler (asm) and
  * OSi_ArrangeTimer. mwccarm emits an asm function where it stands and
  * defers the C bodies, which come out in reverse. So OSi_AlarmHandler opens
- * the run at 0x02059824, and the C bodies follow from OSi_ArrangeTimer up to
- * OSi_SetTimer at 0x02059c18.
+ * the run, and the C bodies follow from OSi_ArrangeTimer up to
+ * OSi_SetTimer.
  *
  * Alarms sit in one queue sorted by fire tick. Timer 1 counts down to the
  * head alarm; its IRQ runs OSi_ArrangeTimer, which fires every alarm that is
@@ -22,9 +22,7 @@
 #include "nitro/os/interrupt_check.h"
 #include "nitro/os/alarm.h"
 #include "nitro/os/tick.h"
-
-#define REG_TM1CNT_L (*(volatile u16 *)0x04000104)
-#define REG_TM1CNT_H (*(volatile u16 *)0x04000106)
+#include "nitro/hw/registers.h"
 
 #define OSi_TICK_TIMERCONTROL 0xc1 /* enable, IRQ, prescaler /64 */
 

@@ -5,7 +5,7 @@
  * pret/pokediamond's NitroSDK OS_tick.c defines, in this order: OS_InitTick,
  * OS_IsTickAvailable, OSi_CountUpTick, OS_GetTick and OS_GetTickLo. mwccarm
  * defers C bodies and emits them in reverse, so the ROM runs bottom-up from
- * OS_GetTickLo at 0x02059640 to OS_InitTick at 0x02059788. Nothing calls
+ * OS_GetTickLo to OS_InitTick. Nothing calls
  * OS_IsTickAvailable, so the linker dropped it.
  *
  * Timer 0 counts at the system clock / 64. Its overflow IRQ increments the
@@ -15,8 +15,6 @@
 #include "nitro/os/system.h"
 #include "nitro/os/interrupt.h"
 #include "nitro/hw/registers.h"
-
-#define REG_TM0CNT_H (*(volatile u16 *)0x04000102)
 
 #define OSi_TICK_TIMERCONTROL 0xc1 /* enable, IRQ, prescaler /64 */
 
