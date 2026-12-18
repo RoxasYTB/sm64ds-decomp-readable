@@ -51,7 +51,7 @@
       "end": "0x02139dc4"
     },
     {
-      "name": ".data.data_ov006_02139df4",
+      "name": ".data.sCupSelectHudSprite",
       "input_section": ".data",
       "start": "0x02139df4",
       "end": "0x02139e0c"
@@ -87,79 +87,79 @@
       "end": "0x0213a284"
     },
     {
-      "name": ".data.data_ov006_02139dc4",
+      "name": ".data.sCupFrameSprite0",
       "input_section": ".data",
       "start": "0x02139dc4",
       "end": "0x02139dd4"
     },
     {
-      "name": ".data.data_ov006_02139dd4",
+      "name": ".data.sCupFrameSprite1",
       "input_section": ".data",
       "start": "0x02139dd4",
       "end": "0x02139de4"
     },
     {
-      "name": ".data.data_ov006_02139de4",
+      "name": ".data.sCupFrameSprite2",
       "input_section": ".data",
       "start": "0x02139de4",
       "end": "0x02139df4"
     },
     {
-      "name": ".data.data_ov006_02139e0c",
+      "name": ".data.sCupFrameSprite3",
       "input_section": ".data",
       "start": "0x02139e0c",
       "end": "0x02139e2c"
     },
     {
-      "name": ".data.data_ov006_02139e2c",
+      "name": ".data.sCupFrameSprite4",
       "input_section": ".data",
       "start": "0x02139e2c",
       "end": "0x02139e4c"
     },
     {
-      "name": ".data.data_ov006_02139e74",
+      "name": ".data.sCupFrameSprite5",
       "input_section": ".data",
       "start": "0x02139e74",
       "end": "0x02139e9c"
     },
     {
-      "name": ".data.data_ov006_02139fdc",
+      "name": ".data.sCupFrameSprite6",
       "input_section": ".data",
       "start": "0x02139fdc",
       "end": "0x0213a01c"
     },
     {
-      "name": ".data.data_ov006_0213a01c",
+      "name": ".data.sCupFrameSprite7",
       "input_section": ".data",
       "start": "0x0213a01c",
       "end": "0x0213a064"
     },
     {
-      "name": ".data.data_ov006_0213a064",
+      "name": ".data.sCupFrameSprite8",
       "input_section": ".data",
       "start": "0x0213a064",
       "end": "0x0213a0ac"
     },
     {
-      "name": ".data.data_ov006_0213a0ac",
+      "name": ".data.sCupFrameSprite9",
       "input_section": ".data",
       "start": "0x0213a0ac",
       "end": "0x0213a0f4"
     },
     {
-      "name": ".data.data_ov006_0213a0f4",
+      "name": ".data.sCupFrameSprite10",
       "input_section": ".data",
       "start": "0x0213a0f4",
       "end": "0x0213a13c"
     },
     {
-      "name": ".data.data_ov006_0213a13c",
+      "name": ".data.sCupFrameSprite11",
       "input_section": ".data",
       "start": "0x0213a13c",
       "end": "0x0213a18c"
     },
     {
-      "name": ".data.data_ov006_0213a18c",
+      "name": ".data.sCupFrameSprite12",
       "input_section": ".data",
       "start": "0x0213a18c",
       "end": "0x0213a1ec"
@@ -553,7 +553,7 @@
       "address_point_bias": "0x8"
     },
     {
-      "symbol": "data_ov006_02139df4",
+      "symbol": "sCupSelectHudSprite",
       "address": "0x02139df4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -609,91 +609,91 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02139dc4",
+      "symbol": "sCupFrameSprite0",
       "address": "0x02139dc4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Two OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[1]/[2] frames."
     },
     {
-      "symbol": "data_ov006_02139dd4",
+      "symbol": "sCupFrameSprite1",
       "address": "0x02139dd4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Two OamAttr entries ending at the attr3 0xffff terminator; the rest pose in five anim tables."
     },
     {
-      "symbol": "data_ov006_02139de4",
+      "symbol": "sCupFrameSprite2",
       "address": "0x02139de4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Two OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[1]/[2] frames."
     },
     {
-      "symbol": "data_ov006_02139e0c",
+      "symbol": "sCupFrameSprite3",
       "address": "0x02139e0c",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "Four OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[4]/[5]/[6] frames."
     },
     {
-      "symbol": "data_ov006_02139e2c",
+      "symbol": "sCupFrameSprite4",
       "address": "0x02139e2c",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "Four OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[4]/[6] frames."
     },
     {
-      "symbol": "data_ov006_02139e74",
+      "symbol": "sCupFrameSprite5",
       "address": "0x02139e74",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "Five OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[0]/[1]/[2] frames."
     },
     {
-      "symbol": "data_ov006_02139fdc",
+      "symbol": "sCupFrameSprite6",
       "address": "0x02139fdc",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "Eight OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[3]/[4] frames."
     },
     {
-      "symbol": "data_ov006_0213a01c",
+      "symbol": "sCupFrameSprite7",
       "address": "0x0213a01c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "Nine OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[6] reveal frames."
     },
     {
-      "symbol": "data_ov006_0213a064",
+      "symbol": "sCupFrameSprite8",
       "address": "0x0213a064",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "Nine OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[6] reveal frames."
     },
     {
-      "symbol": "data_ov006_0213a0ac",
+      "symbol": "sCupFrameSprite9",
       "address": "0x0213a0ac",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "Nine OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[6] reveal frames."
     },
     {
-      "symbol": "data_ov006_0213a0f4",
+      "symbol": "sCupFrameSprite10",
       "address": "0x0213a0f4",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "Nine OamAttr entries ending at the attr3 0xffff terminator; sCupAnimTable[6] reveal frames."
     },
     {
-      "symbol": "data_ov006_0213a13c",
+      "symbol": "sCupFrameSprite11",
       "address": "0x0213a13c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
       "evidence": "Ten OamAttr entries ending at the attr3 0xffff terminator (the 0x0213a17c boundary lies inside the list); sCupAnimTable[1]/[2] frames."
     },
     {
-      "symbol": "data_ov006_0213a18c",
+      "symbol": "sCupFrameSprite12",
       "address": "0x0213a18c",
       "size": "0x60",
       "binding": "STB_GLOBAL",
@@ -894,7 +894,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139df4",
+          "section": ".data.sCupSelectHudSprite",
           "start": "0x02139df4",
           "end": "0x02139e0c",
           "differingBytes": 0,
@@ -936,91 +936,91 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139dc4",
+          "section": ".data.sCupFrameSprite0",
           "start": "0x02139dc4",
           "end": "0x02139dd4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139dd4",
+          "section": ".data.sCupFrameSprite1",
           "start": "0x02139dd4",
           "end": "0x02139de4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139de4",
+          "section": ".data.sCupFrameSprite2",
           "start": "0x02139de4",
           "end": "0x02139df4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139e0c",
+          "section": ".data.sCupFrameSprite3",
           "start": "0x02139e0c",
           "end": "0x02139e2c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139e2c",
+          "section": ".data.sCupFrameSprite4",
           "start": "0x02139e2c",
           "end": "0x02139e4c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139e74",
+          "section": ".data.sCupFrameSprite5",
           "start": "0x02139e74",
           "end": "0x02139e9c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139fdc",
+          "section": ".data.sCupFrameSprite6",
           "start": "0x02139fdc",
           "end": "0x0213a01c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a01c",
+          "section": ".data.sCupFrameSprite7",
           "start": "0x0213a01c",
           "end": "0x0213a064",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a064",
+          "section": ".data.sCupFrameSprite8",
           "start": "0x0213a064",
           "end": "0x0213a0ac",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a0ac",
+          "section": ".data.sCupFrameSprite9",
           "start": "0x0213a0ac",
           "end": "0x0213a0f4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a0f4",
+          "section": ".data.sCupFrameSprite10",
           "start": "0x0213a0f4",
           "end": "0x0213a13c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a13c",
+          "section": ".data.sCupFrameSprite11",
           "start": "0x0213a13c",
           "end": "0x0213a18c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a18c",
+          "section": ".data.sCupFrameSprite12",
           "start": "0x0213a18c",
           "end": "0x0213a1ec",
           "differingBytes": 0,
@@ -1140,7 +1140,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139df4",
+            "section": ".data.sCupSelectHudSprite",
             "original": [
               5
             ],
@@ -1194,7 +1194,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139dc4",
+            "section": ".data.sCupFrameSprite0",
             "original": [
               87
             ],
@@ -1203,7 +1203,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139dd4",
+            "section": ".data.sCupFrameSprite1",
             "original": [
               88
             ],
@@ -1212,7 +1212,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139de4",
+            "section": ".data.sCupFrameSprite2",
             "original": [
               89
             ],
@@ -1221,7 +1221,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139e0c",
+            "section": ".data.sCupFrameSprite3",
             "original": [
               90
             ],
@@ -1230,7 +1230,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139e2c",
+            "section": ".data.sCupFrameSprite4",
             "original": [
               91
             ],
@@ -1239,7 +1239,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139e74",
+            "section": ".data.sCupFrameSprite5",
             "original": [
               92
             ],
@@ -1248,7 +1248,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139fdc",
+            "section": ".data.sCupFrameSprite6",
             "original": [
               93
             ],
@@ -1257,7 +1257,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a01c",
+            "section": ".data.sCupFrameSprite7",
             "original": [
               94
             ],
@@ -1266,7 +1266,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a064",
+            "section": ".data.sCupFrameSprite8",
             "original": [
               95
             ],
@@ -1275,7 +1275,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a0ac",
+            "section": ".data.sCupFrameSprite9",
             "original": [
               96
             ],
@@ -1284,7 +1284,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a0f4",
+            "section": ".data.sCupFrameSprite10",
             "original": [
               97
             ],
@@ -1293,7 +1293,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a13c",
+            "section": ".data.sCupFrameSprite11",
             "original": [
               98
             ],
@@ -1302,7 +1302,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a18c",
+            "section": ".data.sCupFrameSprite12",
             "original": [
               99
             ],
@@ -2311,7 +2311,7 @@
       "source": "0x02139db4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139fdc",
+      "symbol": "sCupFrameSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139fdc"
@@ -2321,7 +2321,7 @@
       "source": "0x02139dbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e74",
+      "symbol": "sCupFrameSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e74"
@@ -2331,7 +2331,7 @@
       "source": "0x02139e6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dd4",
+      "symbol": "sCupFrameSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dd4"
@@ -2341,7 +2341,7 @@
       "source": "0x02139e64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e0c",
+      "symbol": "sCupFrameSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e0c"
@@ -2351,7 +2351,7 @@
       "source": "0x02139e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e2c",
+      "symbol": "sCupFrameSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e2c"
@@ -2361,7 +2361,7 @@
       "source": "0x02139e54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a18c",
+      "symbol": "sCupFrameSprite12",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a18c"
@@ -2371,7 +2371,7 @@
       "source": "0x02139e4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139fdc",
+      "symbol": "sCupFrameSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139fdc"
@@ -2381,7 +2381,7 @@
       "source": "0x02139ebc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dd4",
+      "symbol": "sCupFrameSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dd4"
@@ -2391,7 +2391,7 @@
       "source": "0x02139eb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139de4",
+      "symbol": "sCupFrameSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139de4"
@@ -2401,7 +2401,7 @@
       "source": "0x02139eac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dc4",
+      "symbol": "sCupFrameSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dc4"
@@ -2411,7 +2411,7 @@
       "source": "0x02139ea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a13c",
+      "symbol": "sCupFrameSprite11",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a13c"
@@ -2421,7 +2421,7 @@
       "source": "0x02139e9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e74",
+      "symbol": "sCupFrameSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e74"
@@ -2431,7 +2431,7 @@
       "source": "0x02139ee4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e74",
+      "symbol": "sCupFrameSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e74"
@@ -2441,7 +2441,7 @@
       "source": "0x02139edc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a13c",
+      "symbol": "sCupFrameSprite11",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a13c"
@@ -2451,7 +2451,7 @@
       "source": "0x02139ed4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dc4",
+      "symbol": "sCupFrameSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dc4"
@@ -2461,7 +2461,7 @@
       "source": "0x02139ecc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139de4",
+      "symbol": "sCupFrameSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139de4"
@@ -2471,7 +2471,7 @@
       "source": "0x02139ec4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dd4",
+      "symbol": "sCupFrameSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dd4"
@@ -2481,7 +2481,7 @@
       "source": "0x0213a26c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a01c",
+      "symbol": "sCupFrameSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a01c"
@@ -2491,7 +2491,7 @@
       "source": "0x0213a264",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a064",
+      "symbol": "sCupFrameSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a064"
@@ -2501,7 +2501,7 @@
       "source": "0x0213a25c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a0ac",
+      "symbol": "sCupFrameSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a0ac"
@@ -2511,7 +2511,7 @@
       "source": "0x0213a254",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a0f4",
+      "symbol": "sCupFrameSprite10",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a0f4"
@@ -2521,7 +2521,7 @@
       "source": "0x0213a24c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a0ac",
+      "symbol": "sCupFrameSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a0ac"
@@ -2531,7 +2531,7 @@
       "source": "0x0213a244",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a064",
+      "symbol": "sCupFrameSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a064"
@@ -2541,7 +2541,7 @@
       "source": "0x0213a23c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a01c",
+      "symbol": "sCupFrameSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a01c"
@@ -2551,7 +2551,7 @@
       "source": "0x0213a234",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a064",
+      "symbol": "sCupFrameSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a064"
@@ -2561,7 +2561,7 @@
       "source": "0x0213a22c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a0ac",
+      "symbol": "sCupFrameSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a0ac"
@@ -2571,7 +2571,7 @@
       "source": "0x0213a224",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a0f4",
+      "symbol": "sCupFrameSprite10",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a0f4"
@@ -2581,7 +2581,7 @@
       "source": "0x0213a21c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a0ac",
+      "symbol": "sCupFrameSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a0ac"
@@ -2591,7 +2591,7 @@
       "source": "0x0213a214",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a064",
+      "symbol": "sCupFrameSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a064"
@@ -2601,7 +2601,7 @@
       "source": "0x0213a20c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a01c",
+      "symbol": "sCupFrameSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a01c"
@@ -2611,7 +2611,7 @@
       "source": "0x0213a204",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a18c",
+      "symbol": "sCupFrameSprite12",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a18c"
@@ -2621,7 +2621,7 @@
       "source": "0x0213a1fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e2c",
+      "symbol": "sCupFrameSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e2c"
@@ -2631,7 +2631,7 @@
       "source": "0x0213a1f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e0c",
+      "symbol": "sCupFrameSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e0c"
@@ -2641,7 +2641,7 @@
       "source": "0x0213a1ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dd4",
+      "symbol": "sCupFrameSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dd4"
@@ -2651,7 +2651,7 @@
       "source": "0x0213a27c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e0c",
+      "symbol": "sCupFrameSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e0c"
@@ -2661,7 +2661,7 @@
       "source": "0x0213a274",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dd4",
+      "symbol": "sCupFrameSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dd4"

@@ -360,7 +360,7 @@
       "source": "0x0213c5e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bcaa0",
+      "symbol": "sMgMenuScreenEnglish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020bcaa0"
@@ -370,7 +370,7 @@
       "source": "0x0213c5ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bdccc",
+      "symbol": "sMgMenuScreenSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020bdccc"
@@ -380,7 +380,7 @@
       "source": "0x0213c5f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bd074",
+      "symbol": "sMgMenuScreenFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020bd074"
@@ -390,7 +390,7 @@
       "source": "0x0213c5f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020be34c",
+      "symbol": "sMgMenuScreenGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020be34c"
@@ -400,7 +400,7 @@
       "source": "0x0213c5f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bd698",
+      "symbol": "sMgMenuScreenItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020bd698"

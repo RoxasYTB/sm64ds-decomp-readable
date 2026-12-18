@@ -1,7 +1,7 @@
 //cpp
 /* Boom-box minigame. Each round deals mNotes on the touch screen; a touch
  * plays that pitch and pops icons in mPops. The class is a
- * dScMgSingle3DBase_c (its RTTI is at 0x0213f6e4).
+ * dScMgSingle3DBase_c.
  *
  * The compiler emits .text in reverse source order, so the functions run
  * here from the highest address down. Do not reorder.
@@ -607,12 +607,6 @@ void dScMgSound_c::Note_StateWait(int slot) {
     Sound::PlayBank2_2D(0x201);
 }
 
-/* Advances one note slot's animation. When the slot's last frame is
-   reached its note goes on mQueue and is played; mPattern and IsAltVariant
-   choose between func_02012790, the bank handle mBank and
-   Sound::PlayBank2_2D.
-   SpawnPops is passed `idx` even though it is already in r1:
-   dropping it changes the register allocation of the queue block. */
 void dScMgSound_c::Note_StateOpening(int idx) {
     u8 note;
     u8 pattern;

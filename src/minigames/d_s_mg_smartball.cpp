@@ -7,10 +7,6 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
  * balls, mushrooms, holes, propellers, pipes, piranhas, push switches, the
  * spring, the slot machine, the scoreboard and the wing.
  *
- * ROM evidence: _ZTS 0x0213ec7c, _ZTI 0x0213ec28, _ZTV 0x0213eefc; the
- * destructor is the key function, D1 at 0x0210d740 and D0 at 0x0210d7e0.
- * defer_codegen stays off so the destructor is emitted at its definition.
- *
  * SaveSnapshot and RestoreInitial are coined names for slots 0 and 2.
  * Comments marked "Leftover" name a spelling the cartridge's bytes require. */
 
@@ -127,15 +123,15 @@ int GetGameLanguage(void);
 int Mg_GetTopRecord(void);
 void Mg_DrawTopRightCounter(int a0, int a1);
 void Mg_DrawTopLeftCounter(int self);
-extern OamAttr *data_ov006_02138ae0[];
+extern OamAttr *sSmartballTallySprites[];
 extern OamAttr **sSmartballTextSpritesByLanguage[];
 extern int sSmartballCellScores[];
-extern OamAttr *data_ov006_02137a78[];
-extern OamAttr *data_ov006_02137a6c[];
+extern OamAttr *sSmartballDokanTallySprites[];
+extern OamAttr *sSmartballAnaTallySprites[];
 extern OamAttr *sSmartballTimerSprite[];
 extern OamAttr *sSmartballTimerSpriteAlt[];
 extern OamAttr *sSmartballMarkerSprites[];
-extern OamAttr *data_ov006_02137a60[];
+extern OamAttr *sSmartballDustSprites[];
 extern OamAttr *sSmartballSideSprites[];
 extern OamAttr *sSmartballSideSpritesAlt[];
 void FreeGfxSlotsById(int a);
@@ -4389,7 +4385,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Cells row. */
         if (mCellTally > 0) {
-            Mg_RenderSpriteBoth(data_ov006_02138ae0[0], 48, xpos, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballTallySprites[0], 48, xpos, -1, -1);
             Mg_DrawNumber(0x80, xpos, 0x64, 0, 0, 1, 0);
             i = GetGameLanguage();
             Mg_RenderSpriteBoth(sSmartballTextSpritesByLanguage[i][21], 144, xpos, -1, -1);
@@ -4403,7 +4399,7 @@ s32 dScMgSmartball_c::Render() {
         limit = col * 20;
         for (row = 0; row < 4; row++) {
             if (mResultTimer >= limit && mLineTally[row] > 0) {
-                Mg_RenderSpriteBoth(data_ov006_02138ae0[row + 1], 48, xpos, -1, -1);
+                Mg_RenderSpriteBoth(sSmartballTallySprites[row + 1], 48, xpos, -1, -1);
                 val = sSmartballCellScores[row];
                 Mg_DrawNumber(0x80, xpos, val, 0, 0, 1, 0);
                 i = GetGameLanguage();
@@ -4432,7 +4428,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Pipes. */
         if (mDokanTally > 0 && mResultTimer >= col * 20) {
-            Mg_RenderSpriteBoth(data_ov006_02137a78[0], 48, xpos, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballDokanTallySprites[0], 48, xpos, -1, -1);
             Mg_DrawNumber(0x80, xpos, 0xbb8, 0, 0, 1, 0);
             i = GetGameLanguage();
             Mg_RenderSpriteBoth(sSmartballTextSpritesByLanguage[i][21], 144, xpos, -1, -1);
@@ -4444,7 +4440,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Holes. */
         if (mAnaTally > 0 && mResultTimer >= col * 20) {
-            Mg_RenderSpriteBoth(data_ov006_02137a6c[0], 48, xpos, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballAnaTallySprites[0], 48, xpos, -1, -1);
             Mg_DrawNumber(0x80, xpos, 0x7d0, 0, 0, 1, 0);
             i = GetGameLanguage();
             Mg_RenderSpriteBoth(sSmartballTextSpritesByLanguage[i][21], 144, xpos, -1, -1);
@@ -4494,7 +4490,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Bingos. */
         if (mBingoTally > 0 && mResultTimer >= col * 20) {
-            Mg_RenderSpriteBoth(data_ov006_02138ae0[5], 48, xpos, -1, -1);
+            Mg_RenderSpriteBoth(sSmartballTallySprites[5], 48, xpos, -1, -1);
             Mg_DrawNumber(0x80, xpos, 0x2710, 0, 0, 1, 0);
             i = GetGameLanguage();
             Mg_RenderSpriteBoth(sSmartballTextSpritesByLanguage[i][21], 144, xpos, -1, -1);
@@ -4599,7 +4595,7 @@ s32 dScMgSmartball_c::Render() {
                 int idx = mDustAge[slot] / 5;
                 if (idx > 3)
                     idx = 2;
-                Mg_RenderSpriteBoth(data_ov006_02137a60[idx], mDustPos[slot].x >> 12,
+                Mg_RenderSpriteBoth(sSmartballDustSprites[idx], mDustPos[slot].x >> 12,
                                     mDustPos[slot].y >> 12, -1, 0);
             }
         }

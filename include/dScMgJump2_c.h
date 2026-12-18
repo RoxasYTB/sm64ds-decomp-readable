@@ -1,21 +1,4 @@
-/* class dScMgJump2_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgJump2_c : dScMgD3DBase_c, single edge, offset 0 (build/rtti.json).
- * Its own vtable is ov006:0x0213ccfc.
- *
- * SIZE 0x5a78 -- AND ITS FACTORY USED TO CARRY ANOTHER CLASS'S NAME ENTIRELY.
- * The allocation lives in `dScMgJump2_c_classInit` (ov006:0x020efaf0, renamed from
- * the mangled `_ZN8PathLift17BaseInitResourcesEv`, which was neither a PathLift
- * method nor a BaseInitResources): its body is `operator new(0x5a78)`,
- * dScMgBase_c's constructor, dScMgD3DBase_c's vtable, mParticle, then THIS
- * class's vtable and every member below. A real `PathLift` class does exist --
- * in ov002, `_ZN8PathLiftD1Ev` and friends at 0x020ef320..0x020eff18 -- so the
- * old name was matched across an OVERLAY BOUNDARY at a near-identical address,
- * not a coined one like MgBounceAndPounce was. Renamed to the fallback
- * `<ClassName>_Spawn` convention (compare daObjEmmLog_c_classInit): no game object
- * name is known for this minigame, unlike dScMgJump_c's own factory
- * dScMgJump_c_classInit.
- *
- * Every member the factory builds is typed: mPlayers (dMgJump3DMario_c[3],
+/* Every member the factory builds is typed: mPlayers (dMgJump3DMario_c[3],
  * named by the ROM's own RTTI), mHeyhos (Heyho[6]), mPopups (Jump2Popup[0x10])
  * and mModel, in the factory's construction order. The ROM destructor tears
  * them down in exact reverse -- mModel first, then mPopups, mHeyhos and
@@ -26,10 +9,6 @@
  * THE DESTRUCTOR IS DEFINED IN THE CLASS BODY, for the emission-order reason
  * spelled out at the definition below. No separate operator delete is needed:
  * dScMgD3DBase_c, the immediate base, provides one.
- *
- * SM64DS RTTI names the implementation dScMgJump2_c. The reconstructed factory
- * dScMgJump2_c_classInit (historical alias dScMgJump2_c_Spawn) installs this class's
- * cartridge vtable for the MG_JUMP2 registry profile.
  */
 #ifndef DSCMGJUMP2_C_H
 #define DSCMGJUMP2_C_H
@@ -40,19 +19,6 @@
 #include "Jump2Popup.h"
 
 struct dScMgJump2_c : dScMgD3DBase_c {
-    /* DEFINED IN THE CLASS BODY, DELIBERATELY -- not a style choice.
-       D1 sits at 0x020eebe8, BELOW D0 at 0x020eec9c. An out-of-line member
-       definition makes mwccarm 2004/b56 emit the destructor group as
-       D0-then-D1 plus a homeless D2, and a single translation unit covering
-       the whole .text run 0x020eebe8..0x020efc0c cannot then be linked: the
-       functions are not emitted in ROM address order. Defining it here emits
-       D1 before D0, emits no D2 at all, and costs nothing else -- it is still
-       the same body, and it is still not inlined into callers because a
-       virtual destructor is always reached through the vtable.
-       It does give up the key function: with this inline, the first virtual
-       DECLARED but not defined here is StartRound below, which lives in
-       src/minigames/d_s_mg_jump2.cpp, so _ZTV12dScMgJump2_c is still emitted
-       by that one translation unit and by no other. */
     virtual ~dScMgJump2_c() {}
     virtual void StartRound(int arg);  /* slot 18 */
     virtual int CanEndState(int mode); /* slot 19 */
@@ -91,9 +57,9 @@ struct dScMgJump2_c : dScMgD3DBase_c {
        Signatures are include/fBase_c.h's and include/dScMgBase_c.h's own,
        copied unchanged. --- */
     s32 InitResources();    /* slot 0 -- src/minigames/d_s_mg_jump2.cpp */
-    s32 CleanupResources(); /* slot 3 -- ov006 0x020ef110 */
-    s32 Behavior();         /* slot 6 -- ov006 0x020ef3e0 */
-    s32 Render();           /* slot 9 -- ov006 0x020ef148 */
+    s32 CleanupResources();
+    s32 Behavior();
+    s32 Render();
 };
 
 typedef char dScMgJump2_c_size_must_be_0x5a78[sizeof(dScMgJump2_c) == 0x5a78 ? 1 : -1];

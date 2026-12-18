@@ -12,8 +12,7 @@
  * thirteen animation slots resolve (tools/asset_catalog.py) to
  * MG/luigi_d_wait, shuffle_start, shuffle, deal_start, deal, deal_end,
  * deal_end2, deal_wait, throw, win_start, win, win_end and lose.bca.
- * The constructor and destructor are the class's own (ov006 0x020c1d80 and
- * 0x020c1c64, in src/minigames/unit020bfec0.cpp), so the scenes hold a typed
+ * The constructor and destructor are the class's own, so the scenes hold a typed
  * Dealer member and the compiler builds and tears it down. Its methods are the
  * game's state machine: Idle/Shuffle/Deal/Reveal/Swap/Lose/Win. */
 struct Dealer {

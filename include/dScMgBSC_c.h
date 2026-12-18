@@ -9,39 +9,11 @@
  * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
  * same record the card, roulette and memory scenes embed there.
  *
- * THE CARD TABLE at 0x51a8, 2 elements of 8 bytes, spelled as two s32
- * positions per card now that this class's own state handlers name the
- * shape: StateDealCards starts each card at x = 0x80000, y = -0x40000
- * (0x021250e4). StateMoveCards approaches the chosen card's y toward
- * 0x90000 and the other card's y toward 0x30000 (0x02124e1c).
- * StateWaitDeal runs both halves through
- * Math_Function_0203b14c as coordinates (0x02124fd8), and Render reads
- * them back with `>> 12` for the dMeter_c -- 1:4096 fixed-point screen
- * positions, spelled s32 like the camera fields in
- * dScMgSingle3DBase_c.h. Each card is a Vector2 (include/Vector2.h): the
- * ROM builds and destroys the pair through that type's arm9 structors,
- * func_0203d738 and Vector2::~Vector2, and this TU's manifest
- * discards its own inline copies of them as duplicates of those bodies.
- *
  * OWN TAIL, 0x51b8..0x51d0, all named: mState is the state number that
- * indexes the member-pointer state table sBSCStateTable (filled at
- * startup by __sinit_ov006_0213326c from the fourteen pair globals at
- * 0x0213fd0c..0x0213fd84); the state handlers below are that table's
+ * indexes the member-pointer state table sBSCStateTable; the state handlers below are that table's
  * entries. mStateTimer, mChosenCard, mOtherCard, mCardsDealt, mCardValue,
  * mCardFrame and mRevealTick are the deal/reveal/judge working state
  * those handlers read and write.
- *
- * THE DESTRUCTOR IS DEFINED INLINE, in the class body, and the ROM's own
- * layout is the evidence for it. This class is a leaf with no RTTI
- * descendants, so nothing forces the choice from below -- but _ZN10dScMgBSC_cD1Ev
- * sits at 0x02124908 and _ZN10dScMgBSC_cD0Ev at 0x0212497c, D1 first. An
- * out-of-line destructor does not produce that order: mwcc emits the
- * synthesized D0 ahead of the written D1, which is backwards from the
- * cartridge. Inline in the class body, the destructor cannot be the key
- * function, so InitResources (the next virtual declared, and non-inline)
- * becomes it; that TU emits _ZTV10dScMgBSC_c, whose slots 16 and 17 odr-use
- * D1 then D0, and the pair comes out in exactly the cartridge's order. Same
- * mechanism as dScMgSingle3DBase_c one level up -- see that header's note.
  *
  * The destructor's body is empty: the compiler tears down mCardPos
  * (__cxa_vec_cleanup with Vector2's destructor) and then mDealer, the
@@ -61,9 +33,9 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
        Re-overrides of slots fBase_c already owns, NOT new virtuals: the
        table stays the base's width and no field moves. Declared AFTER the
        destructor so the destructor is still the first virtual declared. */
-    virtual s32 InitResources(); /* slot 0 -- ov006 0x0212551c */
-    virtual s32 Behavior();      /* slot 6 -- ov006 0x021254c0 */
-    virtual s32 Render();        /* slot 9 -- ov006 0x021253bc */
+    virtual s32 InitResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
 
     /* --- event handlers, this class's vtable slots 18/19/21 ---
        Named from the table (tools/rtti_vtables.py --own dScMgBSC_c), under
@@ -79,9 +51,9 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
        base's measured int (its ov004 base body ends `return 1;`).
        Slot 21 is also declared by dScMgBase_c, so OnDealDone is a
        void override. */
-    virtual void StartRound(int mode); /* slot 18 -- ov006 0x02125364 */
-    virtual s32 CanEndState(int mode); /* slot 19 -- ov006 0x0212527c */
-    virtual void OnDealDone();         /* slot 21 -- ov006 0x02125248 */
+    virtual void StartRound(int mode);
+    virtual s32 CanEndState(int mode);
+    virtual void OnDealDone();
 
     enum State {
         STATE_DEAL_CARDS = 0,
@@ -104,22 +76,22 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
        Fourteen entries of the member-pointer table sBSCStateTable,
        indexed by mState and dispatched from Behavior. The names are
        coined from what each state does: the ROM's own symbols here are
-       address-only (func_ov006_02124a04 and friends), so no recovered
+       address-only, so no recovered
        spelling exists to confirm or contradict them. States 7 and 8
        share StateTableReaction, 9 and 10 share StateWaitTable, 12 and 13
        share StateDone -- that pairing is the table's own, read off
        __sinit_ov006_0213326c's copy of the fourteen pair globals. */
-    void StateDealCards();     /* mState 0      -- ov006 0x021250e4 */
-    void StateWaitDeal();      /* mState 1      -- ov006 0x02124fd8 */
-    void StateChooseCard();    /* mState 2      -- ov006 0x02124ec4 */
-    void StateMoveCards();     /* mState 3      -- ov006 0x02124e1c */
-    void StateWaitMove();      /* mState 4      -- ov006 0x02124dc0 */
-    void StateRevealCards();   /* mState 5      -- ov006 0x02124cb4 */
-    void StateJudgeCards();    /* mState 6      -- ov006 0x02124bb4 */
-    void StateTableReaction(); /* mState 7, 8   -- ov006 0x02124b58 */
-    void StateWaitTable();     /* mState 9, 10  -- ov006 0x02124ae4 */
-    void StateReturnCards();   /* mState 11     -- ov006 0x02124a08 */
-    void StateDone();          /* mState 12, 13 -- ov006 0x02124a04 */
+    void StateDealCards();
+    void StateWaitDeal();
+    void StateChooseCard();
+    void StateMoveCards();
+    void StateWaitMove();
+    void StateRevealCards();
+    void StateJudgeCards();
+    void StateTableReaction();
+    void StateWaitTable();
+    void StateReturnCards();
+    void StateDone();
 
     Dealer mDealer;      /* 0x4f38 */
     Vector2 mCardPos[2]; /* 0x51a8 -- 1:4096 screen positions, see the banner */

@@ -8,7 +8,7 @@
    loaded from the file table and drawn as a list of OAM records. The class
    name MgBanner is the one its constructor and destructor symbols carry; the
    real class is not recovered. Its handlers and constructor are defined in
-   src/minigames/unit020b2c84.cpp; dScMgBase_c's unit draws, updates and frees
+   src/minigames/d_mg_banner.cpp; dScMgBase_c's unit draws, updates and frees
    the three records. */
 struct MgBanner;
 typedef void (MgBanner::*ElemFn)();

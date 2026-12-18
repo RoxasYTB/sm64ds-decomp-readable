@@ -15,10 +15,6 @@
    own -- accessed via raw offsets on a char* cast of `this` (0xa4, 0xc0,
    0xc3, 0xc4 all touched here, all already dScMgBase_c's own, same as
    dScMgPachinko2_c's).
- *
- * SM64DS RTTI names the implementation dScMgPachinko_c. The reconstructed factory
- * dScMgPachinko_c_classInit (historical alias MgBobOmbSquad_Spawn) installs this class's
- * cartridge vtable for the MG_PACHINKO registry profile.
  */
 /* One pachinko ball on the board, 0x38 bytes, thirty of them at 0x4660. */
 struct dScMgPachinko_ball {
@@ -229,9 +225,6 @@ struct dScMgPachinko_c : dScMgBase_c {
     virtual s32 Render();         /* slot 9 */
     virtual void StartRound(int arg);               /* slot 18 */
 
-    /* Members in ROM order, 0x020fa7b8..0x020feba8, between D0 and StartRound.
-       The *_State* handlers are the targets of the five pointer-to-member
-       state tables. */
     void Deco_DrawAll();
     void Deco_UpdateAll();
     void Deco_ShowAll();

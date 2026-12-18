@@ -1,34 +1,4 @@
 //cpp
-/*
- * dMgTrmpln2Mario_c and dMgTrmpln3DMario_c: the player-controlled Marios of
- * Trampoline2 and Trampoline, and the two jumper adapters the drawn TrmpLines
- * bounce (dMgTrmpRingObjAdapter_c / dMgTrmpObjAdapter_c). 88 functions,
- * ov006 .text 0x020c8dd4..0x020cd744, plus the unit's __sinit.
- *
- * ROM evidence: _ZTI17dMgTrmpln2Mario_c 0x0213b250 and
- * _ZTI18dMgTrmpln3DMario_c 0x0213b244 sit beside the adapters' typeinfos;
- * D1 0x020ca604 / 0x020ccfc8, constructors 0x020ca78c / 0x020cd12c. GetPos is
- * each class's key function, so this file emits both vtables and typeinfos and
- * the manifest discards the vtables against the cartridge's copies. mState is
- * a pointer to a state member; every `&C::StateX` this file takes is an
- * eight-byte {handler, 0} .data literal, and the cartridge keeps the unit's 38
- * of them at 0x0213b0f4..0x0213b22c with _ZTI19dMgTrmpObjAdapter_c among them.
- * Functions are in ROM order under defer_codegen off; do not reorder.
- *
- * Leftovers: the pool walkers (Trmp2Mario_*All, MoveToStart, PlaceAtStart,
- * InitPool, Hide and the Trmp3DMario_* equivalents) are module-level free
- * functions called from d_s_mg_trampoline{,2}.cpp and walk the pool by byte
- * offset, so they keep their char* pool and the MARIO2/MARIO3D view macro.
- * Their C-linkage declarations live in dMgTrmplnShared.h, which the scenes
- * include too; this file defines them without a linkage wrapper.
- * Trmp3DMario_EnterWalkIn is dMgTrmpln3DMario_c's method. IsOffstage is the
- * scene's free entry point for one Mario and takes a dMgTrmpln3DMario_c *.
- * Helper prototypes with no owning header (Puff_*, Sound_PlayBank1Panned,
- * TrmpFx_Spawn, Vec3_MulScalar) stay TU-local until include/ owns them;
- * TrmpItem::UpdateWithJumper and
- * func_0203cd80 come from their headers, and VEC_Add/Subtract/DotProduct from
- * math/CalcLib.h.
- */
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
@@ -135,8 +105,8 @@ extern int sTrmpMariosInPlay;
 extern int sTrmpMariosOnLedges;
 extern int sTrmpGoalSlotCursor;
 extern int sTrmpItemHitsOff;
-extern int data_ov006_02140598;
-extern int data_ov006_0214053c;
+extern int sTrmp2MissTally;
+extern int sTrmp2JumpOffSpeed;
 extern void *sTrmpJumpers[];
 extern void *sTrmp2MarioPtrs[];
 extern int sTrmpAnyOnLedge[];
@@ -605,7 +575,7 @@ void dMgTrmpln2Mario_c::StateMissed() {
     mTimer--;
     if (mTimer == 0) {
         Puff_Spawn(mScreenPos[0], 0xc0);
-        data_ov006_02140598 = data_ov006_02140598 - 1;
+        sTrmp2MissTally = sTrmp2MissTally - 1;
         ApproachLinear(sTrmp2Lives, 0, 1);
         Sound::PlayBank2_2D(0x130);
         Clear();
@@ -926,7 +896,7 @@ void Trmp2Mario_ResetAll(u32) {
     int off;
     Trmp2Mario_SetTuning(0x1000);
     sTrmp2Lives = 3;
-    data_ov006_02140598 = 0;
+    sTrmp2MissTally = 0;
     sTrmpItemHitsOff = 0;
     if (sTrmp2MarioTarget > 0) {
         i = 0;
@@ -948,7 +918,7 @@ void Trmp2Mario_SetTuning(int a) {
     v = FX_Sqrt(a);
     sTrmp2FallSpeed = FX_MUL(v, -0x1c00);
     sTrmp2GravityStep = FX_MUL(a, 0xc0);
-    data_ov006_0214053c = FX_MUL(v, 0xe00);
+    sTrmp2JumpOffSpeed = FX_MUL(v, 0xe00);
     sTrmpSpeedScale = FX_MUL(v, 0x5800);
     sTrmp2RiseSpeedMax = FX_MUL(v, 0x6000);
     sTrmp2DriftScale = FX_MUL(v, 0x180);
@@ -1009,8 +979,6 @@ void dMgTrmpln3DMario_c::UpdateMatrix() {
     mAnmModel.mat4x3 = gScratchMtx;
 }
 
-/* The ROM relocates this call to 0x020cb134 (the 3D ApplyGravity); a byte
-       compare cannot see the difference because a bl is a wildcarded reloc. */
 void dMgTrmpln3DMario_c::Update() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
@@ -2054,24 +2022,24 @@ int sTrmpGoalSlotCursor;
 int sTrmpComboCount;
 int sTrmpMariosInPlay;
 int sTrmp3DMarioCount;
-int data_ov006_02140598;
+int sTrmp2MissTally;
 int sTrmpItemHitsOff;
 int sTrmp2MarioTarget;
 int sTrmp2MarioCount;
 
 /* Tuning words copied into the pools at startup. Address order is not
  * declaration order: mwcc sorts equal sizes with a heapsort. */
-extern const volatile int data_ov006_0212dff8 = 0x6000;
-extern const volatile int data_ov006_0212dffc = 0xc00;
-extern const volatile int data_ov006_0212e000 = -0x2400;
-extern const volatile int data_ov006_0212e004 = 0x5400;
-extern const volatile int data_ov006_0212e008 = 0x4800;
-extern const volatile int data_ov006_0212e00c = 0xc0;
-extern const volatile int data_ov006_0212e010 = -0x1c00;
-extern const volatile int data_ov006_0212e014 = 0x5800;
-extern const volatile int data_ov006_0212e018 = 0xe00;
-extern const volatile int data_ov006_0212e01c = 0x180;
-extern const volatile int data_ov006_0212e020 = 0xe0;
+extern const volatile int sTrmp2RiseSpeedMaxDefault = 0x6000;
+extern const volatile int sTrmp3DJumpOffSpeedDefault = 0xc00;
+extern const volatile int sTrmp3DFallSpeedDefault = -0x2400;
+extern const volatile int sTrmp3DHardBounceScaleDefault = 0x5400;
+extern const volatile int sTrmp3DBounceScaleDefault = 0x4800;
+extern const volatile int sTrmp2GravityStepDefault = 0xc0;
+extern const volatile int sTrmp2FallSpeedDefault = -0x1c00;
+extern const volatile int sTrmpSpeedScaleDefault = 0x5800;
+extern const volatile int sTrmp2JumpOffSpeedDefault = 0xe00;
+extern const volatile int sTrmp2DriftScaleDefault = 0x180;
+extern const volatile int sTrmp3DGravityStepDefault = 0xe0;
 extern const volatile int sTrmpRowBaseHeights[2] = {0x28000, -0x98000};
 
 ModelFileA sTrmpMarioModelFile(0x216);
@@ -2090,29 +2058,29 @@ AnimFile sTrmpMarioStruggleAnimFile(0x80a4);
 AnimFile sTrmpMarioSdownAnimFile(0x8092);
 
 int sTrmpRowHeights[2] = {sTrmpRowBaseHeights[0], sTrmpRowBaseHeights[1]};
-int sTrmp3DFallSpeed = data_ov006_0212e000;
-int sTrmp3DGravityStep = data_ov006_0212e020;
-int sTrmp3DJumpOffSpeed = data_ov006_0212dffc;
-int sTrmp3DBounceScale = data_ov006_0212e008;
-int sTrmp3DHardBounceScale = data_ov006_0212e004;
+int sTrmp3DFallSpeed = sTrmp3DFallSpeedDefault;
+int sTrmp3DGravityStep = sTrmp3DGravityStepDefault;
+int sTrmp3DJumpOffSpeed = sTrmp3DJumpOffSpeedDefault;
+int sTrmp3DBounceScale = sTrmp3DBounceScaleDefault;
+int sTrmp3DHardBounceScale = sTrmp3DHardBounceScaleDefault;
 
 TrmpGoal sTrmpGoalSlots(-0x50000, 0x100000, 0, 0);
-TrmpGoal data_ov006_02140784(-0x30000, 0x100000, 0);
-TrmpGoal data_ov006_02140790(0x10000, 0x100000, 0);
-TrmpGoal data_ov006_0214079c(0x10000, 0x100000, 0);
-TrmpGoal data_ov006_021407a8(0x30000, 0x100000, 0);
-TrmpGoal data_ov006_021407b4(0x50000, 0x100000, 0);
+TrmpGoal sTrmpGoalSlot1(-0x30000, 0x100000, 0);
+TrmpGoal sTrmpGoalSlot2(0x10000, 0x100000, 0);
+TrmpGoal sTrmpGoalSlot3(0x10000, 0x100000, 0);
+TrmpGoal sTrmpGoalSlot4(0x30000, 0x100000, 0);
+TrmpGoal sTrmpGoalSlot5(0x50000, 0x100000, 0);
 
-int sTrmp2FallSpeed = data_ov006_0212e010;
-int sTrmp2GravityStep = data_ov006_0212e00c;
-int data_ov006_0214053c = data_ov006_0212e018;
-int sTrmpSpeedScale = data_ov006_0212e014;
-int sTrmp2RiseSpeedMax = data_ov006_0212dff8;
-int sTrmp2DriftScale = data_ov006_0212e01c;
+int sTrmp2FallSpeed = sTrmp2FallSpeedDefault;
+int sTrmp2GravityStep = sTrmp2GravityStepDefault;
+int sTrmp2JumpOffSpeed = sTrmp2JumpOffSpeedDefault;
+int sTrmpSpeedScale = sTrmpSpeedScaleDefault;
+int sTrmp2RiseSpeedMax = sTrmp2RiseSpeedMaxDefault;
+int sTrmp2DriftScale = sTrmp2DriftScaleDefault;
 
-TrmpGoal data_ov006_021407c0(-0x50000, 0x100000, 0, 0);
-TrmpGoal data_ov006_021407cc(-0x30000, 0x100000, 0);
-TrmpGoal data_ov006_021407d8(0x10000, 0x100000, 0);
-TrmpGoal data_ov006_021407e4(0x10000, 0x100000, 0);
-TrmpGoal data_ov006_021407f0(0x30000, 0x100000, 0);
-TrmpGoal data_ov006_021407fc(0x50000, 0x100000, 0);
+TrmpGoal sTrmp2GoalSlots(-0x50000, 0x100000, 0, 0);
+TrmpGoal sTrmp2GoalSlot1(-0x30000, 0x100000, 0);
+TrmpGoal sTrmp2GoalSlot2(0x10000, 0x100000, 0);
+TrmpGoal sTrmp2GoalSlot3(0x10000, 0x100000, 0);
+TrmpGoal sTrmp2GoalSlot4(0x30000, 0x100000, 0);
+TrmpGoal sTrmp2GoalSlot5(0x50000, 0x100000, 0);

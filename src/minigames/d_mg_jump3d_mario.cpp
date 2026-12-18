@@ -14,14 +14,6 @@
  * decl_common.h is left out because four of the data symbols here collide
  * with its spellings.
  *
- * ov006 0x020c6f8c..0x020c8a30 (.text), 40 functions. The first twelve are
- * the helpers the owning scenes call: a tuning-word rescale
- * (Jump3D_SetTuning), the draw/update/reset/init loops over the
- * three-Mario array and its small state accessors (0x020c70d0..0x020c7574).
- * They share the .data tuning words at 0213b008..0213b01c and the bss
- * window at 02140400.. with the members below, which is what puts them in
- * this TU. They were one-function shards, one per function.
- *
  * leftovers:
  * - The helper functions and data_ov006_ tables have no header or name yet.
  * - The int* zeroing of Mtx in Draw and the `int t` temp in LoadResources
@@ -99,12 +91,12 @@ char *sJump3DMarioPool;
 extern char *sJumpAdapters[];
 
 /* Input gate, spin phase and the model sprite list Draw hands OAM::Render. */
-u8 data_ov006_02140400;
+u8 sJump3DInputEnabled;
 u16 sJump3DSpinAngle;
 extern struct MgCamera *sMgMainCamera;
 extern MgCamera *sMgCurCamera;
-extern "C" OamAttr data_ov006_02134d20[1];
-OamAttr *data_ov006_02134d1c = data_ov006_02134d20;
+extern "C" OamAttr sJump3DMarkerOam[1];
+OamAttr *sJump3DMarkerSprite = sJump3DMarkerOam;
 
 extern fBase_c *gCurrentScene;
 
@@ -117,8 +109,6 @@ void Puff_DrawAll(void);
 void Puff_UpdateAll(void);
 void Puff_ClearAll(int a, OamAttr **b);
 
-/* Rescales the six tuning words at 0213b008..0213b01c from one input,
- * clamped to 0x3000. */
 void Jump3D_SetTuning(int a) {
     int b;
     if (a > 0x3000) a = 0x3000;
@@ -171,11 +161,11 @@ extern "C" void Jump3D_Arrange(u32 a0, u32 a1)
 }
 
 void Jump3D_DisableInput(void) {
-    data_ov006_02140400 = 0;
+    sJump3DInputEnabled = 0;
 }
 
 void Jump3D_EnableInput(void) {
-    data_ov006_02140400 = 1;
+    sJump3DInputEnabled = 1;
 }
 
 void Jump3D_RestoreCount(void) {
@@ -418,7 +408,7 @@ void dMgJump3DMario_c::Draw()
     if (mVisible == 0)
         return;
 
-    if (data_ov006_02140400 != 0) {
+    if (sJump3DInputEnabled != 0) {
         Camera_ProjectToScreen16(sMgCurCamera, &mPos, screen);
 
         wave = FX_SinIdx(sJump3DSpinAngle >> 4);
@@ -433,7 +423,7 @@ void dMgJump3DMario_c::Draw()
         mp[0] = 0; mp[1] = 0; mp[2] = 0; mp[3] = 0;
         mtx.m11 = scaleY;
         mtx.m00 = scaleX;
-        OAM::Render(false, data_ov006_02134d1c, screen[0], screen[1], -1, -1, &mtx);
+        OAM::Render(false, sJump3DMarkerSprite, screen[0], screen[1], -1, -1, &mtx);
     }
 
     mAnmModel.Render(&sJump3DMarioScale);
@@ -921,6 +911,6 @@ ModelFileA gMarioModelMgModelFile(534);
 
 /* The one sprite record Draw hands OAM::Render for the shadow; attr3 == 0xffff
    ends the list. */
-OamAttr data_ov006_02134d20[1] = {
+OamAttr sJump3DMarkerOam[1] = {
     {0x00f8, 0x41f8, 0x001e, 0xffff},
 };

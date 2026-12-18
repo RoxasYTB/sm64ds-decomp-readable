@@ -1,15 +1,10 @@
 //cpp
-/**
+/* *
  * Coincentration. Twenty-four coins fall into the blocks. A coin
  * keeps bouncing until it has bounced as many times as it is worth,
  * then sits and pops that value. Sparkles burst off it. The moneybag
  * hops down six stages and drops off the bottom. Phase 5 is the
  * result: a countdown, then this score against the other player's.
- *
- * This file is the whole ov006 unit 0x020dbe40..0x020de988: 63
- * functions in ROM order, from the destructor through InitResources to
- * the registry factory dScMgCoin_c_classInit. The destructor is the key
- * function, so the vtable and RTTI are emitted here too.
  *
  * The functions from Coin_StateWaitTouch up, and the three below
  * Bag_StateBounceDown, came from one-function files. Their bodies are
@@ -23,7 +18,6 @@
  * 02141810 and the blocks' at 02141840) are {pmf, delta} records on
  * dScMgCoin_c. They are defined here, and the TU's static initialiser
  * fills them from the pointer-to-member constants at data_ov006_0213be**.
- *
  */
 
 // Every helper reads the scene through plain members. The caption and the
@@ -229,7 +223,7 @@ extern void func_020127a4(int a, int b, int c, int d);
 
 /* The per-state handler tables: {pmf, delta} records indexed by the
    record's own state byte. mwcc emits each &dScMgCoin_c:: initializer as
-   its own 8-byte {fn, 0} .data constant (0x0213be44..0x0213bf0c) and
+   its own 8-byte {fn, 0} .data constant and
    __sinit_d_s_mg_coin.cpp copies it into the table. The definitions are
    in the order the initialiser fills them. */
 typedef void (dScMgCoin_c::*CoinPmf)(int);
@@ -1456,10 +1450,6 @@ inline dScMgCoin_c::dScMgCoin_c() {
     func_0203b9b4(&mSeed, 1);
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgCoin_c through RTTI,
- * allocation size, vtable identity, and the MG_COIN registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgCoincentration_Spawn. */
 void *dScMgCoin_c_classInit() {
     return new dScMgCoin_c;
 }

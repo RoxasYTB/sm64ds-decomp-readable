@@ -182,10 +182,6 @@ int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
    empty body, in declaration order. */
 TrmpItem::TrmpItem() {}
 
-/* `new dScMgTrampoline2_c` reproduces it: the inline dScMgD3DBase_c
-   constructor (dScMgBase_c's C2, its vtable, mDrawSubScreen, the empty loop
-   over the two cameras, mParticle), then this class's vtable and the six
-   element arrays. Historical alias: MgTrampolineTerror_Spawn. */
 dScMgTrampoline2_c *dScMgTrampoline2_c_classInit(void) {
     return new dScMgTrampoline2_c;
 }

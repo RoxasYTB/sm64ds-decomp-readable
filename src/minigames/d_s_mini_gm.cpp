@@ -1,5 +1,5 @@
 //cpp
-/**
+/* *
  * Minigame-select scene.
  *
  * Four character tabs of nine icons on the top screen; the sub screen
@@ -10,31 +10,6 @@
  *
  * dScMiniGm_c_classInit is reconstructed (RTTI dScMiniGm_c, MINIGAME
  * registry). Retail does not store that spelling.
- *
- * deslop
- * Leftover: helpers stay func_ov005_* offset soup. This TU's Behavior
- *   and Render call them. Naming belongs with recovered members, not
- *   coined here.
- * Leftover: func_02013568 / func_02013580 / func_02013598 /
- *   func_020135d0 / IsMinigameUnlocked are arm9 save-table helpers. This
- *   TU's InitResources, IsUnlocked, IsNew,
- *   ClearNew, GetRecord, SetRecord
- *   call them; GetSaveTable reads the table's save-slot byte
- *   and hands it over. Naming belongs in arm9.
- * Leftover: func_02012790 is still the linker name of Sound::Play2D(2,
- *   id). This TU's Behavior and tap handlers (UpdateGameSelect /
- *   UpdatePageArrows / UpdateExitButton / UpdateGroupTabs)
- *   call it. Naming belongs in arm9.
- * Leftover: Disable3dEngines / func_020233f4 are arm9 graphics-setup
- *   tails. This TU's InitResources calls them.
- * Leftover: _ZTV11dScMiniGm_c is emitted by the key function. The
- *   public symbol is eight bytes into that storage, between the
- *   screen offsets and the menu rows, so a second array under the
- *   same name would be a duplicate definition. sMiniGmSaveTable is
- *   the first row's sceneParam at sMiniGmRows + 4.
- * Leftover: g_profile_MINIGAME lives outside this TU (S14).
- * Leftover: inline destructor (out-of-line emits D0 before D1 plus a
- *   homeless D2).
  */
 
 #include "dScMiniGm_c.h"

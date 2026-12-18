@@ -1,10 +1,5 @@
 //cpp
-/* Tamaire (scene 0x171, profile MG_TAMAIRE): dScMgPachinko2_c, the whole
- * class in one translation unit. 74 functions, .text 0x020ff420..0x0210428c:
- * the destructor pair, 67 members, StartRound, Render, Behavior,
- * InitResources and the factory.
- *
- * The destructor is declared first in the class header, so this TU owns the
+/* The destructor is declared first in the class header, so this TU owns the
  * key function and emits dScMgPachinko2_c's vtable and RTTI; the ROM's own
  * copies live in ov006 .data, and these are discarded at link time.
  *
@@ -2411,10 +2406,6 @@ s32 dScMgPachinko2_c::InitResources() {
     return 1;
 }
 
-/* `new` inlines the constructor: fBase_c::operator new for the 0x567c
-   bytes, dScMgBase_c's C2, then this class's vtable. The classInit
-   spelling follows later EAD lineage; the historical alias is
-   MgLakituLaunch_Spawn. */
 dScMgPachinko2_c *dScMgPachinko2_c_classInit(void) {
     return new dScMgPachinko2_c;
 }

@@ -1,106 +1,14 @@
 //cpp
-/* unit020b2c84 -- the 44 functions of the ov004 linker unit 0x020b2c84..0x020b4aa4.
+/* The minigame banners ("Start!", "Time Over", "Game Over"...): the three
+ * MgBanner records in gMgBanners and the 29 files they show.
+ * Mg_LoadBannerFiles loads the files for the game language; Banner_Init
+ * decompresses one into a graphics slot and sets up a banner to show it. Each
+ * banner then runs the setup, behavior and render handlers of its style
+ * (spin, drop, wave, squeeze, fall, pop-spin, press, zoom, slide-in) and draws
+ * its graphic as a list of OAM records.
  *
- * This is the unlabelled run between the end of dScMgBase_c's unit and the unit
- * that starts at 0x020b4aa4. No class label, RTTI record or vtable falls in it,
- * so the file keeps the unit<addr> name. What the functions do, from their
- * bodies: the first group manages a table of 29 loaded files (Mg_FreeBannerFiles
- * frees them, Mg_LoadBannerFiles loads them by language, Banner_Init
- * decompresses one into a graphics slot and sets up an MgBanner to show it), and
- * the rest are the behavior and render handlers of MgBanner, the 0x134-byte record
- * of which gMgBanners holds three. An MgBanner draws its graphic as a
- * list of OAM records; its behavior moves it toward mTargetX/mTargetY or
- * animates it against mTimer.
- *
- * Edges. 0x020b2c84 is the first function after func_ov004_020b2c80, the last
- * of the three destructor helpers (func_ov004_020b2c58, func_ov004_020b2c7c,
- * func_ov004_020b2c80) that __sinit_ov004_020b948c registers for the preceding
- * unit; those stay with dScMgBase_c. 0x020b4aa4 is the next function after
- * _ZN8MgBannerD1Ev, the last of the three destructor helpers
- * (_ZN8MgBannerC1Ev, __arraydtor$954, _ZN8MgBannerD1Ev) that
- * __sinit_ov004_020b955c registers for this unit's static array at
- * gMgBanners; __arraydtor$954 runs __cxa_vec_cleanup over it.
- * Data. Besides the anonymous initializer template of Mg_LoadBannerFiles's local
- * array at 0x020bc6e8 (0xe8 bytes) and the {0x380, 0x300, 0x340} slot table at
- * 0x020bc27c, the unit owns the banner graphics: 141 OAM sprite lists at
- * 0x020ba034..0x020bbf4c and the 141 pointer cells naming them at
- * 0x020b9e00..0x020ba034, among which the 29 English cells sit. Everything else
- * it touches is reached by extern.
- *
- * Emission order. `#pragma defer_codegen off` is load-bearing here: with codegen
- * deferred mwccarm emits the functions' sections in reverse source order
- * (measured: Mg_FreeBannerFiles comes out last), and the ROM has them
- * ascending. Source is therefore ROM-ascending.
- *
- * The bodies were matched as one-function C or C++ sources. The entry points
- * dScMgBase_c's unit calls (Banner_Init, Banner_Update, Banner_Draw,
- * Banner_Free, Banner_Press, Banner_IsPressFinished) stay free functions; the
- * handlers the per-style tables hold are MgBanner methods.
- *
- * Numbered names. mwccarm numbers its generated names from one counter that
- * every named parameter (prototypes included), local and temporary before a
- * definition advances. The array gMgBanners at the end of the file
- * gets an __arraydtor$N thunk and an @N registration node (the manifest's
- * defined_symbol_renames hold the current N); symbols.txt names the thunk
- * __arraydtor$954, and the manifest renames both onto their configured
- * names, so an edit here that moves the count re-keys those two rows. The
- * two function-local Vector2 statics (MgBanner::StartWaveBurst,
- * MgBanner::SetupZoomBurst) are renamed the same way, onto the ov004 .bss names
- * at 0x020bf3ec..0x020bf41c that this unit owns.
- *
- * Member pointers. The setup, behavior and render handlers are MgBanner
- * methods, and the handlers and the three per-style tables name them as
- * &MgBanner::handler. mwccarm emits each such use as its own {function, 0}
- * .data constant, which is the run of 37 pmf_Banner_* records at
- * 0x020bc154..0x020bc27c just below this unit's .data; __ptmf_null is
- * the null member pointer the tables copy.
- *
- * Retired one-function sources (ROM address order):
- *   0x020b2c84  Mg_FreeBannerFiles
- *   0x020b2cb8  Mg_LoadBannerFiles
- *   0x020b3194  Banner_Free
- *   0x020b31b4  Banner_Draw
- *   0x020b321c  Banner_Update
- *   0x020b3278  Banner_Init
- *   0x020b35d8  Banner_DrawLevelNumber
- *   0x020b3698  Banner_SetupNone
- *   0x020b369c  Banner_DrawSpin
- *   0x020b37c4  Banner_UpdateSpin
- *   0x020b37f0  Banner_StartSpin
- *   0x020b3834  Banner_UpdateDrop
- *   0x020b3888  Banner_SetupDrop
- *   0x020b38ac  Banner_DrawWave
- *   0x020b3978  Banner_UpdateWave
- *   0x020b39a4  Banner_StartWaveBurst
- *   0x020b3b38  Banner_DrawSqueeze
- *   0x020b3c58  Banner_UpdateFall
- *   0x020b3c9c  Banner_SetupFall
- *   0x020b3cb8  Banner_DrawPopSpinA
- *   0x020b3e9c  Banner_DrawPopSpinB
- *   0x020b4080  Banner_UpdatePopSpin
- *   0x020b40ac  Banner_SetupPopSpin
- *   0x020b40c0  Banner_IsPressFinished
- *   0x020b410c  Banner_DrawPressed
- *   0x020b4214  Banner_UpdatePressed
- *   0x020b422c  Banner_Press
- *   0x020b42c0  Banner_DrawPlain
- *   0x020b433c  Banner_SetupZoom
- *   0x020b4360  Banner_DrawZoomA
- *   0x020b45c0  Banner_DrawZoomB
- *   0x020b4820  Banner_UpdateZoom
- *   0x020b484c  Banner_SetupZoomBurst
- *   0x020b49b8  Banner_UpdateSlideFromRight
- *   0x020b49e4  Banner_SetupSlideFromRight
- *   0x020b49f0  Banner_UpdateSlideFromLeft
- *   0x020b4a1c  Banner_SetupSlideFromLeft
- *   0x020b4a28  Banner_UpdateSlideFromBottom
- *   0x020b4a40  Banner_SetupSlideFromBottom
- *   0x020b4a4c  Banner_UpdateSlideFromTop
- *   0x020b4a64  Banner_SetupSlideFromTop
- *   0x020b4a70  _ZN8MgBannerC1Ev
- *   0x020b4a7c  __arraydtor$954
- *   0x020b4aa0  _ZN8MgBannerD1Ev
- */
+ * `#pragma defer_codegen off` keeps the functions in source order, which is
+ * the cartridge's order. */
 
 #pragma defer_codegen off
 
@@ -1160,13 +1068,7 @@ void Mg_FreeBannerFiles(void) {
 
 void Mg_LoadBannerFiles(void) {
     int i;
-    /* The ROM's template for this array is at 0x020bc6e8 and is all zero except
-       entry 1. What stood here was 29 invented pairs {1,100}, {2,101} ... {29,128};
-       none of them were ever compared to anything, because mwccarm puts a local
-       initializer in an anonymous .rodata object (`@7`) that objisolate drops and
-       match.py wildcards the relocation to.
-
-       It matters for exactly one entry. Every index except 1 is overwritten below
+    /*       It matters for exactly one entry. Every index except 1 is overwritten below
        before the loop reads it -- entry 1 is not, so its initial value is live, and
        it was wrong. Entry 1 is GIVE UP (handle 0x140, msg_give_up_ncg): the one
        banner with no per-language files. */
@@ -1910,7 +1812,7 @@ extern "C" {
 extern ElemFn __ptmf_null; /* the null member pointer */
 }
 
-namespace s20b955c {
+namespace StaticInitExterns {
 extern "C" {
 MgBanner gMgBanners[3];
 }

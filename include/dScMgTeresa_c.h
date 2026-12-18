@@ -23,10 +23,6 @@
    dScMgBase_c's own 0x4660 are INHERITED, not this class's own -- accessed
    via raw offsets on a char* cast of `this` (0xb4 touched here, already
    dScMgBase_c's own).
- *
- * SM64DS RTTI names the implementation dScMgTeresa_c. The reconstructed factory
- * dScMgTeresa_c_classInit (historical alias MgHideAndBooSeek_Spawn) installs this class's
- * cartridge vtable for the MG_TERESA registry profile.
  */
 struct dScMgTeresa_c : dScMgBase_c {
     /* One of the 16 small Boos (0x24 bytes; the big Boo is a separate
@@ -257,7 +253,7 @@ struct dScMgTeresa_c : dScMgBase_c {
     s32 pad_4bfc;
     s32 pad_4c00;
     u8 pad_4c04[0x4];
-    s32 mRubSound; /* 0x4c08 -- the rub sound's handle; func_02012468 takes it back */
+    s32 mRubSound;
     /* Scene_StateRoundEnd's and Scene_StateResult's delay: CheckRoundEnd and
        Scene_StateRoundEnd load 0x60 on entering scene states 3 and 4, and each
        state counts it down before it moves on. */

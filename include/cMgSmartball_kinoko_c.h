@@ -1,10 +1,4 @@
-/* class cMgSmartball_kinoko_c, real ROM name confirmed by tools/rtti_extract.py
- * (build/rtti.json). Own vtable ov006:0x0213ed88, RTTI ov006:0x0213ec10
- * (_ZTI21cMgSmartball_kinoko_c), _ZTS21cMgSmartball_kinoko_c ov006:0x0213ee80.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x40, from operator new(0x40) in dScMgSmartball_c::SpawnObjects. Base ends at
+/* SIZE 0x40, from operator new(0x40) in dScMgSmartball_c::SpawnObjects. Base ends at
  * 0x34, so this class adds 0x0c bytes -- one of the smallest children.
  *
  * FIELD EVIDENCE. SaveSnapshot and Update

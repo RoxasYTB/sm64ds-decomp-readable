@@ -19,29 +19,15 @@
  * that address genuinely is Render (confirmed by vtable slot identity and
  * by matching every sibling's Render shape).
  *
- * Behavior (ov006:0x0210c9e0..0x0210d1fc, 0x81c bytes) is byte-exact since
+ * Behavior is byte-exact since
  * 2026-10-12. The 19-word residue that notes/mwccarm-codegen.md section 6cm
  * banked as a compiler floor was a source-shape artefact: the draft named
  * the object two ways (members and a char* with literal offsets), and that
  * is what made 2004/b56 fold the hoisted touch-record address. Spelled
  * through members alone it reproduces the cartridge.
  *
- * The DECLARATION is nevertheless required, and an earlier revision of this
- * banner was wrong to say otherwise. It claimed "this class's own vtable
- * data, data_ov006_0213eb40, is never compiler-emitted either -- only
- * aliased -- so the real ROM vtable word for slot 6 is untouched". That
- * stopped being true once the destructor became this class's key function:
- * _ZTV12dScMgSlot1_c IS emitted, from src/minigames/d_s_mg_slots.cpp, and
- * tools/romdata_check.py byte-compares it against the cartridge. With
- * Behavior undeclared mwcc wrote dScMgBase_c's own body (0x020b0618) into
- * slot 6 where the cartridge holds 0x0210c9e0, and the whole table scored
- * DIFFERS. Declaring it, and naming the ROM body in ov006/symbols.txt so the
- * slot has a symbol to point at, fixes that word without touching a byte of
- * code: the matching 0x81c-byte Behavior body is now enrolled.
- *
  * THE EMBEDDED SUBOBJECT AT 0x4660. build/rtti.json proves the distinct
- * nested class `dScMgSlot1_c::betIcon_c` (N12dScMgSlot1_c9betIcon_cE,
- * ov006:0x0213e594) single-inherits dThIcon_c at offset zero. The ROM's two
+ * nested class `dScMgSlot1_c::betIcon_c` single-inherits dThIcon_c at offset zero. The ROM's two
  * vtable entries identify the inherited interface as Behavior then Render;
  * betIcon_c overrides both. Constructor and destructor code establish the
  * ordinary base-then-derived / derived-then-base vtable write order, while
@@ -73,14 +59,6 @@
  * overlays -- a shared, fixed collision-event slot pair used across both the
  * dActor_c and dScene_c branches, not a coincidence of numbering.
  *
- * THE SIGNATURES ARE NOT dActor_c.h's, whatever this banner used to say.  Both
- * were copied from include/dActor_c.h's slots 27/28 back when nothing in this
- * branch declared them, and both have now come off.  Slot 27's `daPly_c &` went
- * when the base declared 27: neither body reads a second argument register.
- * Slot 28's `dActor_c &other` goes in this commit, on dScMgBase_c's evidence
- * alone -- its body at ov004:0x020af04c writes r1 (`add r1, r4, #0x4000`)
- * before it ever reads it and touches no other argument register.
- *
  * That last one is measured ONCE, not twice, and the difference is worth
  * keeping in view.  At slot 27 this class's own override corroborated the
  * base: it zeroed r0/r1 for SetSubBg1Offset before doing anything else.  The
@@ -88,17 +66,6 @@
  * a second argument would ride through r1 untouched and leave no trace either
  * way.  What the cartridge does gate is that the two declarations AGREE, and
  * romdata_check is the gate that sees it.
- *
- * THE MISLANDING THIS PARAGRAPH USED TO DESCRIBE IS FIXED.  Declaring
- * dScMgBase_c's slot 26 fixed half of it and slot 27 -- this commit -- fixed
- * the rest.  Before slot 26 these two took the compiler's 26 and 27 and wrote
- * 0x0210c4dc and 0x0210c4b8 where the cartridge holds 0x0210c674 (this class's
- * real slot-18 body) and 0x020b2994 (the base's CanEndState), and
- * _ZTV12dScMgSlot1_c scored DIFFERS on those two words.  It scores PARTIAL now
- * -- byte-exact for every word it emits.  That was the first DIFFERS the
- * slot-by-slot keystone campaign CLOSED rather than widened, and it was closed
- * by a change in a DIFFERENT header, which is the whole reason romdata_check
- * runs on every slot of this campaign: rombuild was green before and after.
  *
  * OpenMenu became a genuine override when the base declared slot 27,
  * and CloseMenu becomes one here.  dScMgBase_c now declares 18
@@ -118,10 +85,6 @@
  * Slots 29-35 add no virtual to this class, so the trap cannot recur HERE.  It
  * recurs anywhere else a descendant declared a base slot early, which is the
  * one thing to check before declaring each of the seven that remain.
- *
- * SM64DS RTTI names the implementation dScMgSlot1_c. The reconstructed factory
- * dScMgSlot1_c_classInit (historical alias func_ov006_0210d6b8) installs this class's
- * cartridge vtable for the MG_SLOT1 registry profile.
  */
 #ifndef DSCMGSLOT1_C_H
 #define DSCMGSLOT1_C_H
@@ -169,7 +132,7 @@ struct dScMgSlot1_c : dScMgBase_c {
     dScMgSlot1_c();
     virtual ~dScMgSlot1_c();
     virtual s32 InitResources(); /* slot  0 */
-    virtual s32 Behavior();      /* slot  6 -- ov006 0x0210c9e0, byte-exact */
+    virtual s32 Behavior();
     virtual s32 Render();        /* slot  9 */
     /* All three override dScMgBase_c -- slots 18, 27 and 28 -- so the base
        fixes every index below and declaration order no longer decides any of

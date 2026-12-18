@@ -13,8 +13,7 @@ struct WalkPath;
  * games (the dealer embeds one at +0xdc, which fixes the 0xf8 size): a Toad,
  * whose files resolve (tools/asset_catalog.py) to MG/kino_d.bmd, kino_wait.bca
  * and kino_walk.bca. The name is coined. The constructor and destructor are
- * the class's own (ov006 0x020c0a48 and 0x020c09f8, in
- * src/minigames/unit020bfec0.cpp), so Dealer's own constructor and destructor
+ * the class's own, so Dealer's own constructor and destructor
  * build and tear it down as a member. Its methods are defined there too.
  * Unnamed regions are touched in one place at most, or sit inside an embedded
  * object. */
@@ -53,8 +52,6 @@ struct MascotWalker {
     Vector3 mDir;   /* 0xd4 -- unit vector toward the next point */
     s32 mPathPoint; /* 0xe0 -- the point being walked to */
     s32 mPathIndex; /* 0xe4 -- which of the four paths, cycling */
-    /* Load copies data_020a0edc's x/y/z into 0xe8/0xea/0xec, the same start
-       rotation Dealer::Load copies into Dealer::mRot. */
     s16 mAngleX;      /* 0xe8 */
     s16 mAngleY;      /* 0xea -- eased toward mTargetAngle */
     s16 mAngleZ;      /* 0xec */

@@ -5,55 +5,39 @@
 #include "dExtAnmModel_c.h"
 #include "dMgTrmpObjAdapter_c.h"
 
-/* dMgTrmpln2Mario_c, the Mario of Trampoline2 (ROM RTTI _ZTI17dMgTrmpln2Mario_c;
- * constructor 0x020ca78c, D1 0x020ca604; 0xdc bytes, the stride of
- * dScMgTrampoline2_c::mMarios).
- *
- * Built on dMgTrmpRingObjAdapter_c (its vtable 0x0213b2e0 ends in
- * dMgTrmpRingObjAdapter_c::Clear), which holds the jumper fields the drawn line
- * writes (TrmpLine_PushJumper in unit020cd744.cpp, whose `Cannon` view has the
- * same prefix). The constructor, the non-virtual destructor and the four slot
- * overrides are the class's own, out of line in
- * src/minigames/d_mg_trmpln2_mario.cpp; GetPos, the first declared, is the key
- * function, so that file emits this vtable and typeinfo. Every state handler
- * and helper that receives the record in r0 is a member below; only the
- * module-level pool walkers stay free. The handler pointers the cartridge's
- * state records hold are {code, 0} pairs, i.e. member pointers with no
- * this-adjustment. Unnamed regions are read or written by one site at most, or
- * sit inside an embedded object; pad_68 is only ever stored 0 (two sites, no
- * reader). */
+/* dMgTrmpln2Mario_c, the Mario of Trampoline2. */
 struct dMgTrmpln2Mario_c : dMgTrmpRingObjAdapter_c {
     dMgTrmpln2Mario_c();
     ~dMgTrmpln2Mario_c();
 
-    virtual Vector3 *GetPos();      /* 0x020c8e88 */
-    virtual Vector3 *GetPrevPos();  /* 0x020c8e80 */
-    virtual Vector3 *GetVelocity(); /* 0x020c8dd4 */
-    virtual int IsActive();         /* 0x020c8ddc -- neither missed nor hidden */
+    virtual Vector3 *GetPos();
+    virtual Vector3 *GetPrevPos();
+    virtual Vector3 *GetVelocity();
+    virtual int IsActive();
 
     /* out of line, in ROM order */
-    void Render();                     /* 0x020c8e90 */
-    void UpdateMatrix();               /* 0x020c8ecc */
-    void Update();                     /* 0x020c8f20 -- dispatch, gravity, trail */
-    void ApplyGravity();               /* 0x020c9024 */
-    void StateKnockedOut();            /* 0x020c905c */
-    void EnterByKind();                /* 0x020c9098 */
-    void StateBounce();                /* 0x020c91ac */
-    void BounceOffLineA();             /* 0x020c94e0 */
-    void StateWallBounce();            /* 0x020c97bc */
-    void BounceOffLineB();             /* 0x020c9aa0 */
-    void EnterBounce();                /* 0x020c9c8c */
-    void StateRespawnWait();           /* 0x020c9d7c */
-    void EnterRespawnWait();           /* 0x020c9e7c */
-    void StateMissed();                /* 0x020c9efc */
-    void EnterMissed();                /* 0x020c9fe4 */
-    void StateFall();                  /* 0x020ca070 */
-    void EnterFall();                  /* 0x020ca2ec */
-    void StateAppearWait();            /* 0x020ca310 */
-    void EnterAppearWait(short timer); /* 0x020ca374 */
-    void StateHidden();                /* 0x020ca39c */
-    void EnterHidden();                /* 0x020ca3a8 */
-    int Load();                        /* 0x020ca430 -- anim banks, then hidden */
+    void Render();
+    void UpdateMatrix();
+    void Update();
+    void ApplyGravity();
+    void StateKnockedOut();
+    void EnterByKind();
+    void StateBounce();
+    void BounceOffLineA();
+    void StateWallBounce();
+    void BounceOffLineB();
+    void EnterBounce();
+    void StateRespawnWait();
+    void EnterRespawnWait();
+    void StateMissed();
+    void EnterMissed();
+    void StateFall();
+    void EnterFall();
+    void StateAppearWait();
+    void EnterAppearWait(short timer);
+    void StateHidden();
+    void EnterHidden();
+    int Load();
 
     Vector3 mPos;           /* 0x24 */
     Vector3 mPrevPos;       /* 0x30 -- mPos before this frame's move */

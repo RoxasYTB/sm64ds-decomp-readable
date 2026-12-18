@@ -7,15 +7,6 @@
  *
  * A bomb is sorted once dropped in its pen: x under 0x40 or over 0xc0, y
  * between 0x40 and 0x80.
- *
- * This TU is the class's whole linker unit: 81 functions, .text
- * 0x020d5a54..0x020d95a4. It opens with the destructor, which the header
- * declares first and out of line, so this file is the key function and
- * emits the vtable and the RTTI chain. Then come the unnamed helpers and
- * round states, StartRound, Render, Behavior and InitResources, and it
- * closes with the registry factory dScMgBomroom_c_classInit. Functions run
- * in ROM order under
- * `#pragma defer_codegen off`; do not reorder.
  */
 
 // leftovers: the roaming steps read the table into a block-scoped fx16
@@ -2049,10 +2040,6 @@ s32 dScMgBomroom_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgBomroom_c through RTTI,
- * allocation size, vtable identity, and the MG_BOMROOM registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgSortOrSplode_Spawn. */
 void *dScMgBomroom_c_classInit() {
     return new dScMgBomroom_c;
 }
@@ -2104,5 +2091,4 @@ extern "C" PMF sBomroomTopDoorStateTable[4] = {
     &dScMgBomroom_c::TopDoor_StateClosing,
 };
 
-/* sCardSwapRequested at +4, data_ov006_02141770 at +8. */
 int sCardSelectLocked[3];

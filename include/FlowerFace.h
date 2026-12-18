@@ -7,14 +7,12 @@
 
 /* FlowerFace, Yoshi in the "loves me, loves me not" flower game, and the 22
  * petals that fall off the flower, animated by the two classes' methods in
- * src/minigames/unit020bfec0.cpp. Both names are
+ * src/minigames/d_mg_hosts.cpp. Both names are
  * coined. The files resolve (tools/asset_catalog.py) to MG/yoshi_model.bmd,
  * the petal MG/f_parts.bmd, and MG/yoshi_wait, yoshi_pick, yoshi_like and
- * yoshi_hate.bca. The constructors and destructors are the classes' own
- * (FlowerFace: ov006 0x020c3f54 and 0x020c3e70; FallingPetal: 0x020c402c and
- * 0x020c3e54), so the flower scene holds a typed FlowerFace member and the
+ * yoshi_hate.bca. The constructors and destructors are the classes' own, so the flower scene holds a typed FlowerFace member and the
  * compiler builds the petal array. Their methods are defined in
- * src/minigames/unit020bfec0.cpp. */
+ * src/minigames/d_mg_hosts.cpp. */
 struct FallingPetal {
     FallingPetal();
     ~FallingPetal();

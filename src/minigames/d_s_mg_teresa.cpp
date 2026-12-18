@@ -2,15 +2,11 @@
 /* Hide and Boo Seek. The player watches the Boo cross the room, the lights
  * go out, and they rub the Touch Screen to uncover every hiding Boo. The
  * first 15 rounds give three seconds; after that the clock is two. This
- * file is all 82 functions of dScMgTeresa_c's ov006 unit (.text
- * 0x0211cbd0..0x021207dc): the big Boo's flight, the countdown and the
+ * file is all 82 functions of dScMgTeresa_c's ov006 unit: the big Boo's flight, the countdown and the
  * reveal sprites, the 16 hiding Boos (spawn, flight, wall bounce, fade and
  * the touch test against the rubbed-out BG0 tiles), the scene states, and
  * the class's own overrides, and last the factory dScMgTeresa_c_classInit.
  * Below it is dScMgSound_c.
- *
- * _ZTS13dScMgTeresa_c 0x0213f9c0. _ZTI13dScMgTeresa_c 0x0213f9b4.
- * _ZTV13dScMgTeresa_c 0x0213fa0c.
  *
  * Nothing in the ROM names the helpers, so the members keep their
  * func_ov006_ names. InitResources, Behavior, Render and StartRound were
@@ -24,15 +20,6 @@
  * it, its function stops matching. The destructor is out of line, so it is
  * the key function and this file emits the vtable and RTTI for the whole
  * base chain.
- *
- * The four PMF state tables dispatch on this class: the big Boo's flight
- * at sTeresaBigBooStateTable (9 states by BigBoo::state), the reveal pair at
- * sTeresaRevealStateTable (5 states by mReveal[0].state), the 16-Boo rows at
- * sTeresaBooStateTable (8 states), and the scene table sTeresaSceneStateTable
- * (5 no-argument states by mSceneState). The tables are initialized from
- * &dScMgTeresa_c:: member pointers: mwcc emits each one as its own 8-byte
- * {fn, 0} .data constant and __sinit_d_s_mg_teresa.cpp copies it into the
- * table, as the cartridge does from 0x0213f8d4..0x0213f9b4.
  */
 
 // leftovers:
@@ -2365,10 +2352,6 @@ s32 dScMgTeresa_c::InitResources()
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgTeresa_c through RTTI,
- * allocation size, vtable identity, and the MG_TERESA registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgHideAndBooSeek_Spawn. */
 void *dScMgTeresa_c_classInit() {
     return new dScMgTeresa_c;
 }

@@ -788,7 +788,7 @@
       "evidence": "Five signed pixel offsets stepped by the shake timer divided by 8."
     },
     {
-      "symbol": "data_ov006_0212ed00",
+      "symbol": "sPanelLoseShakeOffsets",
       "address": "0x0212ed00",
       "size": "0x14",
       "evidence": "Five signed pixel offsets for the lose-try shake."
@@ -807,7 +807,7 @@
       "address": "0x021427d4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
-      "evidence": "six sprite handles; the initializer copies data_ov006_02136cf0[3] then data_ov006_02136d1c[3] into it"
+      "evidence": "six sprite handles; the initializer copies sPanelFace0Sprites[3] then sPanelFace1Sprites[3] into it"
     },
     {
       "symbol": "sPanelBannerStateTable",
@@ -1791,7 +1791,7 @@
       "source": "0x0213222c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136cf0",
+      "symbol": "sPanelFace0Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136cf0"
@@ -1801,7 +1801,7 @@
       "source": "0x02132230",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136d1c",
+      "symbol": "sPanelFace1Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136d1c"

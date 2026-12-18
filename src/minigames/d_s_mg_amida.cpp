@@ -1,18 +1,5 @@
 //cpp
-/* dScMgAmida_c -- the ladder-lottery (Amida) minigame, ov006, 28 functions
- * (.text 0x020d1018..0x020d5a54).
- *
- * This file is the class's whole ov006 unit, in ROM order, lowest address
- * first, under `#pragma defer_codegen off`: from the destructor pair at
- * 0x020d1018 to dScMgAmida_c_Piece's constructor, the piece array's element
- * constructor.
- * The previous unit ends at 0x020d1018 with TrmpLine_Reset, and
- * dScMgBomroom_c's D1 starts the next at 0x020d5a54. tu_map stops this unit
- * at 0x020d5974; the relocation census in the manifest shows that the
- * factory and the piece constructor above it belong to it too. The destructor
- * is the key function, so this file also emits the vtable and RTTI.
- * The native profile, tables and metadata now own .data 0x0213b814..0x0213b9ac.
- * This production assignment does not establish the original source-file cut.
+/* dScMgAmida_c -- the ladder-lottery (Amida) minigame, ov006, 28 functions.
  *
  * The fifteen functions below Amida_RestoreBgChars came from one-function
  * files. Their bodies are kept as they matched there, with these changes:

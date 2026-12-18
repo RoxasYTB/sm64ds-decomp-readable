@@ -24,10 +24,6 @@ struct dScMgSingle3DBase_c : dScMgBase_c {
        and typeinfo in src/minigames/d_s_mg_single3d_base.cpp. */
     virtual ~dScMgSingle3DBase_c() {}
 
-    /* Overrides of dScMgBase_c virtuals, in vtable order; dScMgBase_c has
-       its own bodies at all six slots, 26 and 33 included. This class adds
-       no virtual, so its vtable is dScMgBase_c's 36 slots, and the compiler
-       emits all 36, matching the ROM's table at ov006:0x0213e448. */
     virtual void AfterInitResources(u32 vfSuccess); /* slot  2 */
     virtual void AfterCleanupResources(u32 vfSuccess); /* slot  5 */
     virtual int  BeforeBehavior();                  /* slot  7 */
@@ -35,11 +31,6 @@ struct dScMgSingle3DBase_c : dScMgBase_c {
     virtual int  GetDisplayMode();      /* slot 26 */
     virtual void InitEngines();                          /* slot 33 */
 
-    /* DO NOT restyle the `offset 0xNN` comment below into this
-     * tree's usual hex-comment form: check_header_offsets.py's DATA_SIZE
-     * precompute cannot parse the mParticle line and stops at
-     * the last field it CAN parse, which silently undercounts every derived
-     * class's field offsets. MEASURED -- see notes/minigame-provenance.md. */
     /* 0x4660..0x471c is one MgCamera: 0x4660 + 0xbc = 0x471c, where
      * mParticle starts. The scenes pass &mCamera to the Camera_* routines. */
     MgCamera mCamera;                 /* offset 0x4660 */

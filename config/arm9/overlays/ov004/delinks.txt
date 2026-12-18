@@ -96,7 +96,7 @@ src/minigames/d_s_mg_base.cpp:
     .data.bannerArmed start:0x020bc150 end:0x020bc154
     .bss start:0x020beb60 end:0x020bf3ec
 
-src/minigames/unit020b2c84.cpp:
+src/minigames/d_mg_banner.cpp:
     complete
     .text start:0x020b2c84 end:0x020b4aa4
     .init start:0x020b955c end:0x020b9ad0
@@ -157,7 +157,7 @@ src/minigames/unit020b2c84.cpp:
     .data.sMgMsgFullHouseFrenchSprite0 start:0x20ba034 end:0x20bbf4c
     .bss start:0x020bf3ec end:0x020bf9e4
 
-src/minigames/unit020b4aa4.cpp:
+src/minigames/d_mg_coins.cpp:
     complete
     .text start:0x020b4aa4 end:0x020b67e8
     .init start:0x020b9ad0 end:0x020b9b24

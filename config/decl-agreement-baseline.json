@@ -24,7 +24,7 @@
    "src/__register_global_object.c": ["return:DestructorChain *"]
   },
   "__ptmf_null": {
-   "src/minigames/unit020b2c84.cpp": ["return:ElemFn"]
+   "src/minigames/d_mg_banner.cpp": ["return:ElemFn"]
   },
   "data_02092114": {
    "src/game/player/d_a_ply_methods.cpp": ["return:signed char"],
@@ -71,12 +71,12 @@
    "src/game/actors/d_a_mugen_bgm.cpp": ["return:Vector3"],
    "src/game/actors/d_a_star_gate.cpp": ["return:Vector3"],
    "src/minigames/d_mg_trmpln2_mario.cpp": ["return:Vector3"],
-   "src/minigames/unit020bfec0.cpp": ["return:Vector3"],
-   "src/minigames/unit020cd744.cpp": ["return:Vector3"]
+   "src/minigames/d_mg_hosts.cpp": ["return:Vector3"],
+   "src/minigames/d_mg_trmp_lines.cpp": ["return:Vector3"]
   },
   "data_020a0edc": {
    "src/game/actors/d_a_obj_hatena_block.cpp": ["return:char []"],
-   "src/minigames/unit020bfec0.cpp": ["return:Vector3_16"]
+   "src/minigames/d_mg_hosts.cpp": ["return:Vector3_16"]
   },
   "data_020a4bb8": {
    "src/runtime/actor/ActorBase.cpp": ["return:fBaseActorInfo * *"],

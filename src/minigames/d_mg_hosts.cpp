@@ -1,34 +1,9 @@
 //cpp
-/* ov006 0x020bfec0..0x020c4048, the overlay's first linker unit: the card
- * games' dealer and the Toad that walks his table, the presenter face of the
- * cup and sound games, the flower game's Yoshi and its falling petals, and
- * the camera preset each of those scenes starts from.
- *
- * No RTTI, vtable or static initialiser names a type in this run, so every
- * record name here is coined. The records' model members are real
- * dExtSimpleModel_c / dExtAnmModel_c / dExtBlendAnmModel_c members, and each
- * record's constructor and destructor sit at its own ROM address, so the
- * compiler builds and tears its members down.
- *
- * leftovers:
- * - The record and method names are coined: the ROM carries no symbol table
- *   for this run.
- * - Measured shapes kept for the bytes they produce: FallingPetal::Draw
- *   stores its scale z, y, x.
- * - Presenter::Draw's material table stays an int* view: the scrolled words
- *   are fields of the runtime material record (MaterialState, still local to
- *   src/engine/model/ModelComponents.cpp), not of BMD_Material. Dealer::Draw fills its lamp array through a
- *   walking pointer with an if/else body (indexing or a value-select moves
- *   three words).
- * - FallingPetal::Update copy-initialises its scratch Quaternion from the
- *   identity: copy-init of a POD is one 16-byte block move, where assigning
- *   it to a Quaternion declared at the top scalarises (0x180 against 0x16c).
- *   The arm9 quaternion helpers still take int *, so the scratch pair is
- *   cast at those calls.
- * - Camera_ProjectToScreen / Camera_ProjectToScreen16 keep `void *pos`
- *   because the scene callers hand them a VecFx32* position and their own
- *   screen output pairs.
- */
+/* The hosts of the card, cup, sound and flower minigames: the card games'
+ * dealer and the Toad that walks his table (MascotWalker), the presenter face
+ * of the cup and sound games, the flower game's Yoshi (FlowerFace) and its
+ * falling petals, and the minigame camera helpers. The cartridge names none of these
+ * records, so every type name here is descriptive. */
 
 #include "types.h"
 #include "dFdBrightness_c.h"
@@ -81,7 +56,7 @@ void func_0203cebc(void *, void *, void *, void *);
 }
 
 /* The overlay's own identity matrix, which the flower model loads. */
-Matrix4x3 data_ov006_0213aee8 = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
+Matrix4x3 sFlowerFaceInitialMatrix = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
 /* The scene-shared start position and rotation of the dealer and the walker. */
 extern Vector3 data_020a0ebc;
@@ -213,7 +188,7 @@ void FlowerFace::Draw() {
     mModel.func_02016a14(0x2bff);
     mModel.func_02016a04(0x1211);
 
-    mModel.mat4x3 = data_ov006_0213aee8;
+    mModel.mat4x3 = sFlowerFaceInitialMatrix;
 
     mModel.Render(0);
 
@@ -233,9 +208,7 @@ int FlowerFace::IsIdle() {
     return mState == &FlowerFace::StateIdle;
 }
 
-/* Camera_InitFlowerView at 0x020c3b2c
- *
- * MgCamera preset: sets the look-at point, position and fov angle, then
+/* MgCamera preset: sets the look-at point, position and fov angle, then
  * tail-calls Camera_UpdateMatrices. Sibling of Camera_InitPresenterView.
  */
 
@@ -748,9 +721,7 @@ void Presenter::UpdateMatrix() {
     mFace.mat4x3 = gScratchMtx;
 }
 
-/* Camera_InitPresenterView at 0x020c225c
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov006).
+/* Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov006).
  */
 
 void Camera_InitPresenterView(MgCamera *camera) {
@@ -800,8 +771,6 @@ void Mascot::Update() {
     mModel.Advance();
 }
 
-/* The render is dExtSimpleModel_c's own, called directly: 0x02016b78, not dExtBlendAnmModel_c's
-   slot 5. */
 void Mascot::Draw() {
     if (mLooking != 0) {
         s16 horzAngle = Vec3_HorzAngle(&mPos, &mLookTarget);
@@ -858,9 +827,7 @@ void Mascot::StopLooking() {
     mLooking = 0;
 }
 
-/* Camera_InitSlotsView at 0x020c1eb4
- *
- * MgCamera preset: sets the look-at point, position and fov angle, then
+/* MgCamera preset: sets the look-at point, position and fov angle, then
  * tail-calls Camera_UpdateMatrices. Sibling of Camera_InitPresenterView.
  */
 
@@ -1298,9 +1265,7 @@ void Dealer::ResetMatrices() {
     mTable.mat4x3 = identity;
 }
 
-/* Camera_InitDealerView at 0x020c0aa8
- *
- * MgCamera preset: sets the look-at point, position and fov angle, then
+/* MgCamera preset: sets the look-at point, position and fov angle, then
  * tail-calls Camera_UpdateMatrices. Sibling of Camera_InitPresenterView.
  */
 
@@ -1387,7 +1352,7 @@ void MascotWalker::Update() {
 void MascotWalker::Draw() {
     UpdateMatrix();
     mShadow.InitModel(&mModel.mat4x3, 0x3c000, 0x14000, 0x3c000, 0xc);
-    /* dExtSimpleModel_c's own render, called directly (0x02016b78), as Mascot::Draw does. */
+    /* dExtSimpleModel_c's own render, called directly, as Mascot::Draw does. */
     mModel.dExtSimpleModel_c::Render(0);
 }
 
@@ -1521,9 +1486,7 @@ void MascotWalker::StatePause() {
     mState = &MascotWalker::StateWalk;
 }
 
-/* Camera_UpdateMatrices at 0x020c0134
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov006).
+/* Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov006).
  */
 
 void Camera_UpdateMatrices(MgCamera *camera) {

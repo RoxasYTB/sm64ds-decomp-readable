@@ -1,21 +1,10 @@
 //cpp
 /* Bob-omb Squad. The player aims a Bob-omb with the stylus and fires it
  * up the board; a shot that reaches a target knocks the balls loose.
- * 76 functions (.text 0x020fa75c..0x020ff420), the class's whole linker
+ * 76 functions, the class's whole linker
  * unit, closing with its factory dScMgPachinko_c_classInit. Below it is the
  * pair-match card game (d_s_mg_m_carlo2.cpp); above it is the next class's
  * destructor.
- *
- * _ZTS15dScMgPachinko_c 0x0213d960. _ZTI15dScMgPachinko_c 0x0213d948.
- * _ZTV15dScMgPachinko_c 0x0213d9cc. The destructor is the key function:
- * D1 at 0x020fa75c, D0 at 0x020fa780, no D2.
- *
- * The 30 functions from 0x020fc8c0 up were folded in from one-function
- * sources. The ball drawer at 0x020fc8c0 was the last to match: its
- * products go through FX_Mul, under opt_prelinearize off. 0x020fcb4c,
- * 0x020fdaf0 and 0x020fe394 depend on spellings that look interchangeable
- * (declaration order, which of two locals is read first); each one is
- * noted at its function.
  *
  * Functions run in ROM order here, lowest address first, under `#pragma
  * defer_codegen off`. Do not reorder.
@@ -134,11 +123,11 @@ extern const unsigned char sPachinkoPipeRiseStartFrames[4] = {4, 5, 6, 0};
 extern const unsigned char sPachinkoPipeSinkStartFrames[4] = {6, 5, 4, 0};
 extern const unsigned char sPachinkoPipeRiseFrames[8] = {0, 1, 2, 3, 2, 1, 0, 0};
 extern const unsigned char sPachinkoPipeSinkFrames[8] = {7, 8, 9, 10, 9, 8, 0, 0};
-extern const int data_ov006_0212eb24[2] = {0x38, 0xc8};
+extern const int sPachinkoPipeStartX[2] = {0x38, 0xc8};
 extern const int sPachinkoPipeKinds[2] = {1, 2};
 extern const u8 sPachinkoPipeIdleFrames[8] = {11, 12, 13, 14, 15, 14, 13, 12};
 extern const u8 sPachinkoPipeIdleTimes[8] = {4, 2, 3, 2, 4, 2, 3, 2};
-extern const s32 data_ov006_0212eb44[3] = {0x30, 0x70, 0xb0};
+extern const s32 sPachinkoDecoRowX[3] = {0x30, 0x70, 0xb0};
 extern const int sPachinkoPipeRiseStops[4] = {0x10, 0x94, 0x20, 0xa4};
 extern const s32 sPachinkoPipeSinkStops[4] = {0x6c, 0xf0, 0x5c, 0xe0};
 extern const int sPachinkoTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
@@ -185,7 +174,7 @@ void dScMgPachinko_c::Deco_UpdateAll() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        mRow[i].x = (data_ov006_0212eb44[i] << 12) - mBg[0].x;
+        mRow[i].x = (sPachinkoDecoRowX[i] << 12) - mBg[0].x;
         mRow[i].y = -mBg[0].y;
         if (mRow[i].dir != 0) {
             mRow[i].angle -= 0x40;
@@ -209,7 +198,7 @@ void dScMgPachinko_c::Deco_ShowAll() {
         if (mRow[i].active == 0) {
             mRow[i].active = 1;
             mRow[i].visible = 1;
-            mRow[i].x = (data_ov006_0212eb44[i] << 12) - mBg[0].x;
+            mRow[i].x = (sPachinkoDecoRowX[i] << 12) - mBg[0].x;
             mRow[i].y = -mBg[0].y;
             mRow[i].unk12 = 0;
             mRow[i].angle = 0;
@@ -301,7 +290,7 @@ void dScMgPachinko_c::Bg_StateWaiting(int idx) {
     Deco_ShowAll();
 }
 
-/* Dispatches through sPachinkoBgStateTable (0x02142604). */
+/* Dispatches through sPachinkoBgStateTable. */
 void dScMgPachinko_c::Bg_Update() {
     if (mBg[0].active) {
         (this->*sPachinkoBgStateTable[mBg[0].state])(0);
@@ -512,7 +501,7 @@ void dScMgPachinko_c::Flyer_StateWaiting(int idx) {
     mFlyer[idx].vy = 0x2000;
 }
 
-/* Dispatches through sPachinkoFlyerStateTable (0x0214266c). */
+/* Dispatches through sPachinkoFlyerStateTable. */
 void dScMgPachinko_c::Flyer_Update() {
     if (mFlyer[0].active == 0)
         return;
@@ -1022,7 +1011,7 @@ void dScMgPachinko_c::Pipe_StatePick(int n) {
     mPipe[n].visible = 1;
 }
 
-/* Dispatches through sPachinkoPipeStateTable (0x02142624). */
+/* Dispatches through sPachinkoPipeStateTable. */
 void dScMgPachinko_c::Pipe_UpdateAll() {
     int i;
     for (i = 0; i < 2; i++) {
@@ -1041,7 +1030,7 @@ void dScMgPachinko_c::Pipe_ResetAll() {
         mPipe[i].phase = 0;
         mPipe[i].sprite = 0;
         mPipe[i].timer = 0;
-        mPipe[i].x = data_ov006_0212eb24[i] << 12;
+        mPipe[i].x = sPachinkoPipeStartX[i] << 12;
         mPipe[i].y = 0x68000;
         mPipe[i].vel = 0;
         mPipe[i].velY = 0;
@@ -2224,10 +2213,6 @@ s32 dScMgPachinko_c::InitResources()
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgPachinko_c through RTTI,
- * allocation size, vtable identity, and the MG_PACHINKO registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgBobOmbSquad_Spawn. */
 void *dScMgPachinko_c_classInit() {
     return new dScMgPachinko_c;
 }

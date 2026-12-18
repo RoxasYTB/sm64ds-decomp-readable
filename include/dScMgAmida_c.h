@@ -27,14 +27,7 @@ typedef char dScMgAmida_c_Piece_size_must_be_0x18[sizeof(dScMgAmida_c_Piece) == 
    gap there, mwcc gives IsVariant2 an earlier slot and Render grows by 0xc.
 
    AfterCleanupResources returns early when vfSuccess != 2, which skips
-   the base-class call as well. That is what the ROM does. Keep it.
-
-   Slot 35 is declared and renamed now -- `IsAltVariant`, this class's override
-   at ov006:0x020d1170.  Nothing in THIS class calls it, which is why it was
-   left alone for so long; the thirteen call sites are in four other leaves
-   (dScMgCoin_c, dScMgPanel_c, dScMgSound_c, dScMgSnowball_c), each asking the
-   question of itself.  This class narrows the base's `(param1 & 0xff) != 0`
-   to `== 1`. */
+   the base-class call as well. That is what the ROM does. Keep it. */
 struct dScMgAmida_c : dScMgBase_c {
     /* A touch-screen cell, x then y.  ALL THREE SPECIAL MEMBERS ARE
        LOAD-BEARING, measured on the pen handler HandlePen under

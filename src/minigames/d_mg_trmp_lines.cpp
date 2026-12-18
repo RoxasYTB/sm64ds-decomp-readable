@@ -1,26 +1,11 @@
 //cpp
-/* The ov006 stylus-drawn trampolines, 0x020cd744..0x020d1018.
+/* The Trampoline minigames' stylus-drawn trampolines and floating rings.
+ * Each line slot in sTrmpLines is a 4x4 patch of positions and normals built
+ * from the stroke the player draws; Trampoline 2's rings are TrmpItem records.
+ * The per-record helpers are methods of TrmpItem and TrmpLine; the pool
+ * walkers are static members.
  *
- * A line slot is a 4x4 patch: positions at +0x5c, normals at +0x1dc, packed
- * normals at +0x2dc. Four 0x32c-byte slots live in sTrmpLines. Trampoline2's
- * floating rings are 0x1d0-byte TrmpItem records in the scene's array at
- * sTrmpItems. No RTTI names a type in this run. The per-record helpers are
- * methods of TrmpItem and TrmpLine (include/TrmpItem.h, include/TrmpLine.h);
- * the pool walkers are static members.
- *
- * `#pragma defer_codegen off` keeps the bodies in ROM-ascending order. The file
- * owns its static initializer, its .ctor word and its .bss: the line slots, the
- * three ring model handles, the counters, sTrmp2MarioPtrs (read only by
- * d_mg_trmpln2_mario) and the function-local unit vectors.
- *
- * Leftovers:
- * - TrmpItem::Init's fifth parameter is short: retail's callee loads it with
- *   ldrsh, and TrmpItem::Spawn takes the scene tables' short motion type, so
- *   the call passes the value without a narrowing step.
- * - Vector3 locals emit an empty destructor, licensed as a deadstrip duplicate
- *   of arm9:0x020072c0. TrmpLine::Build's never-written stack slot is held by
- *   Spare4, whose empty destructor is deadstripped as compiler-only output.
- */
+ * `#pragma defer_codegen off` keeps the bodies in the cartridge's order. */
 
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -48,9 +33,6 @@
 
 #pragma defer_codegen off
 
-/* The jumper a line bounces: a trampoline Mario, read through the five virtual
-   slots of the vtable at 0x0213b2c4 (dMgTrmpl3DMario_c) or 0x0213b2e0
-   (dMgTrmpln2Mario_c). Only the consumed prefix is described. */
 struct TrampolineObjectCallbacks {
     virtual Vector3 *GetPos();
     virtual Vector3 *GetPrevPos();

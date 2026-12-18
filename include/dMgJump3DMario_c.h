@@ -29,10 +29,6 @@
  * deadstrip-duplicate. */
 
 struct dMgJump3DMario_c;
-/* The state handler at +0x3c. Formed over the INCOMPLETE class on purpose:
- * mwccarm picks the pointer-to-member representation from the completeness at
- * the typedef, and incomplete is the ROM's 8-byte {code, adjustment} form --
- * the fifteen records at ov006 0x0213b020..0x0213b098. */
 typedef void (dMgJump3DMario_c::*Jump3DState)();
 
 struct dMg3DHeyhoObjAdapter_c {
@@ -69,16 +65,6 @@ struct dMg3DHeyhoObjAdapter_c {
  * spelling. `State*` is a handler the object dispatches to through mState;
  * `Enter*` is a member whose measured effect includes installing one:
  *
- *   StateDamp     <- 0x0213b030, written by EnterDamp
- *   StateHold     <- 0x0213b028, written by EnterHold
- *   StateMove     <- 0x0213b020, written by EnterMove
- *   StateFallOut  <- 0x0213b090, written by StartFallOut
- *   StateRiseOut  <- 0x0213b080, written by StartRiseOut
- *   StateBounce   <- 0x0213b060 (EnterBounce) and 0x0213b078 (EnterHit)
- *   StateWindUp   <- 0x0213b050, written by StartWindUp
- *   StateIdle     <- 0x0213b040, 0x0213b048 and 0x0213b058
- *   StateRespawn  <- 0x0213b038 (EnterRespawn) and 0x0213b088
- *
  * Eight further members keep the address as the method name
  * (UpdateModelMatrix, Draw, Update,
  * StartFallOut, StartRiseOut, StartWindUp,
@@ -95,29 +81,29 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     virtual void *GetVelocity(); /* slot 1 */
     virtual int IsLaunched();    /* slot 2 */
 
-    void UpdateModelMatrix(); /* 0x020c76e0 */
-    void Draw(); /* 0x020c7734 */
-    void Update(); /* 0x020c7860 */
-    void StateDamp();    /* 0x020c78ec */
-    void EnterDamp();    /* 0x020c79a8 */
-    void StateHold();    /* 0x020c7a30 */
-    void EnterHold();    /* 0x020c7ba4 */
-    void StateMove();    /* 0x020c7c68 */
-    void EnterMove();    /* 0x020c802c */
-    void StateFallOut(); /* 0x020c8048 */
-    void StartFallOut(); /* 0x020c8084 */
-    void StateRiseOut(); /* 0x020c814c */
-    void StartRiseOut(); /* 0x020c81e0 */
-    void EnterHit();     /* 0x020c8270 */
-    void StateBounce();  /* 0x020c833c */
-    void EnterBounce();  /* 0x020c85a0 */
-    void StateWindUp();  /* 0x020c85bc */
-    void StartWindUp(int timer); /* 0x020c862c */
-    void StateIdle();    /* 0x020c864c */
-    void HideAndIdle(); /* 0x020c8658 */
-    void StateRespawn(); /* 0x020c8680 */
-    void EnterRespawn(); /* 0x020c8768 */
-    int LoadResources(); /* 0x020c87d0 */
+    void UpdateModelMatrix();
+    void Draw();
+    void Update();
+    void StateDamp();
+    void EnterDamp();
+    void StateHold();
+    void EnterHold();
+    void StateMove();
+    void EnterMove();
+    void StateFallOut();
+    void StartFallOut();
+    void StateRiseOut();
+    void StartRiseOut();
+    void EnterHit();
+    void StateBounce();
+    void EnterBounce();
+    void StateWindUp();
+    void StartWindUp(int timer);
+    void StateIdle();
+    void HideAndIdle();
+    void StateRespawn();
+    void EnterRespawn();
+    int LoadResources();
 
     dExtAnmModel_c mAnmModel; /* 0x4c */
     u8 unk_0b0[0x08];     /* 0xb0 -- untouched by every member; proven only by sizeof */

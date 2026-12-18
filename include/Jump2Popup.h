@@ -19,7 +19,7 @@ struct Jump2PopupLink {
  * its methods' mangled names (_ZN10Jump2Popup5SpawnEiii and kin) are this
  * tree's. Fields are read back from what src/minigames/d_s_mg_jump2.cpp does
  * with them. The constructor and destructor are empty and out of line in that
- * file (ROM 0x020efc08 and 0x020eed64, one `bx lr` each), which is what both
+ * file, which is what both
  * scenes' __cxa_vec_ctor / __cxa_vec_cleanup calls register. */
 struct Jump2Popup : Jump2PopupLink {
     Jump2Popup();

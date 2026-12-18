@@ -1,17 +1,9 @@
-/* class dScMgSlot3_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgSlot3_c : dScMgSingle3DBase_c, single edge, offset 0
- * (build/rtti.json). Its own vtable sits at ov006:0x0213eaa8 -- that word
- * is the vptr value, and the RTTI pointer one word below it is
- * _ZTI12dScMgSlot3_c, which is what ties the table to this class rather
- * than to a neighbour.
- *
- * SIZE 0x5044, from the factory's own `_ZN7fBase_cnwEm(0x5044)`
+/* SIZE 0x5044, from the factory's own `_ZN7fBase_cnwEm(0x5044)`
  * (dScMgSlot3_c_classInit in src/minigames/d_s_mg_slots.cpp). The evidenced field span stops at 0x5043,
  * so the trailing byte is alignment, not unclaimed space.
  *
  * MASCOT at 0x4f38: Toad at the table, a typed Mascot member
- * (include/Mascot.h). Mascot's own constructor and destructor (ov006
- * 0x020c221c and 0x020c21e4) build and tear it down as part of this class's,
+ * (include/Mascot.h). Mascot's own constructor and destructor build and tear it down as part of this class's,
  * and this class's Load, Behavior and Render call its Load, Update and
  * Draw. Its size is bounded by what follows it, and that bound is 0xac, not
  * the 0xb8 the first draft of this
@@ -34,8 +26,7 @@
  * its own. Its definition in src/minigames/d_s_mg_slots.cpp emits both
  * destructor variants. No separate operator delete is needed --
  * dScMgBase_c, two levels up, already provides one. The constructor is
- * inline in that file, so the factory dScMgSlot3_c_classInit (historical
- * alias func_ov006_0210c120), a plain `new dScMgSlot3_c`, holds it.
+ * inline in that file, so the factory dScMgSlot3_c_classInit, a plain `new dScMgSlot3_c`, holds it.
  *
  * SM64DS RTTI names the implementation dScMgSlot3_c.
  */
@@ -48,18 +39,6 @@ struct dScMgSlot3_c : dScMgSingle3DBase_c {
     dScMgSlot3_c();
     virtual ~dScMgSlot3_c();
 
-    /* This class's own overrides, read off the ROM's vtable: the slots where the
-       table differs from dScMgSingle3DBase_c's. The ones recovered off this
-       class's own matched files are spelled WITHOUT the `virtual` keyword, the
-       way include/daObjMarioCap_c.h and include/daObjRc_Dorifu_c.h spell
-       theirs; the ones carrying a slot-number marker came from the
-       dScMgBase_c slot campaign and keep that campaign's spelling, which
-       includes the keyword. Either way an override of a virtual an ancestor
-       already declares is implicitly virtual, so each reuses an existing slot
-       and adds no field, and the 0x5044 assert below still holds. The
-       destructor above is declared first and out of line, so it stays this
-       class's key function; the production TU owns the compiler-emitted
-       _ZTV12dScMgSlot3_c. */
     s32 InitResources();                  /* slot  0 */
     virtual void StartRound(int arg);     /* slot 18 */
     virtual void SaveScreenForMenu();     /* slot 29 */

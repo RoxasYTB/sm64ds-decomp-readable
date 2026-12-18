@@ -67,8 +67,8 @@ extern int data_ov006_02141770;
 extern const Five sCardHandOrder;
 extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern void Mg_DrawScoreTally(void *a0, int a1, int a2, int a3);
-extern "C" OamAttr data_ov006_0213402c[];
-OamAttr *data_ov006_02134028 = data_ov006_0213402c;
+extern "C" OamAttr sCardPayoutOverlayOam[];
+OamAttr *sCardPayoutOverlaySprite = sCardPayoutOverlayOam;
 extern void Mg_SaveRecordPair(int a0, int a1);
 extern void Mg_ShowBanner(int a0, int a1, int a2, int a3, int a4, s16 a5);
 extern void Mg_SubmitScore(int v);
@@ -92,8 +92,7 @@ extern void LoadCard2SubBg3(void *);
 /* `new` inlines the implicit constructor: the base chain, this class's
    vptr, mDealer, then the two hands through __cxa_vec_ctor. The two card
    classes' implicit constructors are generated here, as the ROM's
-   _ZN12dMgCardObj_cC1Ev (0x020dbe30) and _ZN17dMgDilarCardObj_cC1Ev
-   (0x020dbe14), the last two functions of the run. */
+   _ZN12dMgCardObj_cC1Ev and _ZN17dMgDilarCardObj_cC1Ev, the last two functions of the run. */
 void *dScMgCard_c_classInit() {
     return new dScMgCard_c;
 }
@@ -136,7 +135,7 @@ s32 dScMgCard_c::InitResources()
     G2S_BlendNone();
 
     {
-        OamAttrTmpl *entry = (OamAttrTmpl *)data_ov006_02134028;
+        OamAttrTmpl *entry = (OamAttrTmpl *)sCardPayoutOverlaySprite;
         u16 last;
         do {
             entry->attr0 = (entry->attr0 & ~0xc00) | 0x400;
@@ -658,7 +657,7 @@ s32 dScMgCard_c::Render()
             y += 0x10;
         }
 
-        RenderOamMainScreen(data_ov006_02134028, 40, 56, -1, -1);
+        RenderOamMainScreen(sCardPayoutOverlaySprite, 40, 56, -1, -1);
     }
 
     DrawCredits(0xc, 0xc, 0);
@@ -1516,8 +1515,7 @@ dMgCardObj_c::~dMgCardObj_c() {}
 #pragma pop
 
 /* The destructor is DEFINED INLINE in include/dScMgCard_c.h. mwcc emits the
- * D1/D0 pair at ROM ordinals 1 and 2 (0x020d95a4 size 0x94, 0x020d9638 size
- * 0xa8) from the vtable slots that name them, in cartridge order -- written
+ * D1/D0 pair at ROM ordinals 1 and 2 from the vtable slots that name them, in cartridge order -- written
  * out of line here it emitted D0 ahead of D1 and rombuild's fail-closed
  * isolate refused the TU. The header's own banner carries the full reason. */
 
@@ -1532,7 +1530,7 @@ OamAttr *sCardObjSprites[15] = {sMgCardSprites[0],   sMgCardSprites[1],   sMgCar
 
 /* The card-table templates Init rewrites in place: attr0's shape field to 1
    and attr2's palette bank to 0, walking until attr3 == 0xffff. */
-OamAttr data_ov006_0213402c[8] = {
+OamAttr sCardPayoutOverlayOam[8] = {
     {0x00cc, 0xc1dc, 0x0008, 0x0000}, {0x80cc, 0x401c, 0x0010, 0x0000},
     {0x80ec, 0x401c, 0x0090, 0x0000}, {0x400c, 0xc1dc, 0x0108, 0x0000},
     {0x800c, 0x401c, 0x0110, 0x0000}, {0x402c, 0x41dc, 0x0188, 0x0000},

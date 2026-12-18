@@ -1,7 +1,6 @@
 //cpp
 /* The flower-petal minigame scene ("loves me, loves me not"): the player drags
- * petals off a flower with the stylus while a face watches. 11 functions
- * (.text 0x0212a554..0x0212b890, to the end of ov006's code), closing with
+ * petals off a flower with the stylus while a face watches. 11 functions, closing with
  * the factory and the petal record's empty constructor.
  *
  * `#pragma defer_codegen off` carries the codegen: functions are emitted in
@@ -19,7 +18,7 @@
  * at link.
  *
  * The FlowerFace and FallingPetal methods live in
- * src/minigames/unit020bfec0.cpp.
+ * src/minigames/d_mg_hosts.cpp.
  */
 
 #include "dScMgFlower_c.h"
@@ -550,10 +549,6 @@ s32 dScMgFlower_c::InitResources() {
  * constructors. */
 inline dScMgFlower_c::dScMgFlower_c() {}
 
-/* Reconstructed source-style name: SM64DS proves dScMgFlower_c through RTTI,
- * allocation size, vtable identity, and the MG_FLOWER registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: func_ov006_0212b7f8. */
 void *dScMgFlower_c_classInit() {
     return new dScMgFlower_c;
 }

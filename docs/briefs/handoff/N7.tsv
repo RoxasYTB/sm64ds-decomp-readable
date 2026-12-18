@@ -1,0 +1,12 @@
+N8	main	0x02012790	Sound_PlayBank2_2D	returns Sound::Play2D(2, id), the C twin of Sound::PlayBank2_2D; 75 minigame calls
+N8	main	0x0201277c	Sound_PlayBank3_2D	returns Sound::Play2D(3, id), the C twin of Sound::PlayBank3_2D
+N8	main	0x020126e8	Sound_PanFromScreenX	maps an fx32 screen x to a pan 0x1a..0x66 (x * 0x4c / 0x100000 + 0x1a, clamped); its callers pass a sprite x
+N8	main	0x02012718	Sound_PlayBank2AtX	plays bank-2 sound `id` with the pan Sound_PanFromScreenX(x) gives; 90 minigame calls
+N8	main	0x020126ac	Sound_PlayBank2Ex	forwards its five arguments to func_020127ec with bank 2 (the bank-2 form of the full play call)
+N8	main	0x02013580	SaveData_GetMgRecord	returns data_0209caf4[table][index], the minigame record words; Mg_GetSavedRecord0/1 read records through it
+N8	main	0x02013568	SaveData_SetMgRecord	stores data_0209caf4[table][index] = value; Mg_SaveRecordPair writes records through it
+N8	main	0x02012174	Sound_PlayCharVoice2D	Sound::Play2D(1, b + data_02075250[a]): the 2D form of Sound::PlayCharVoice
+N8	main	0x02016a14	SetDiffuse	dExtSimpleModel_c member, body data.SetDiffuse(color)
+N8	main	0x02016a04	SetAmbient	dExtSimpleModel_c member, body data.SetAmbient(color)
+N8	main	0x020169f4	SetEmission	dExtSimpleModel_c member, body data.SetEmission(color)
+N8	main	0x020169d8	SetMaterialEmission	dExtSimpleModel_c member, body data.SetMaterialEmission(value, index)

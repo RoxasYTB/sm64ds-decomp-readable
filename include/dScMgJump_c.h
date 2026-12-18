@@ -1,8 +1,4 @@
-/* class dScMgJump_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgJump_c : dScMgD3DBase_c, single edge, offset 0 (build/rtti.json).
- * Its own vtable is ov006:0x0213cbe4.
- *
- * SIZE 0x5834, the allocation dScMgJump_c_classInit (`return new
+/* SIZE 0x5834, the allocation dScMgJump_c_classInit (`return new
  * dScMgJump_c;`) makes. THAT FACTORY IS THIS CLASS'S, despite its
  * name: it writes dScMgD3DBase_c's vtable, then THIS class's, and
  * everything it builds after that derived vptr store belongs here. The
@@ -35,10 +31,6 @@
  * THE DESTRUCTOR IS DEFINED IN THE CLASS BODY, for the emission-order reason
  * spelled out at the definition below. No separate operator delete is needed:
  * dScMgD3DBase_c, the immediate base, provides one.
- *
- * SM64DS RTTI names the implementation dScMgJump_c. The reconstructed factory
- * dScMgJump_c_classInit (historical alias MgBounceAndPounce_Spawn) installs this class's
- * cartridge vtable for the MG_JUMP registry profile.
  */
 #ifndef DSCMGJUMP_C_H
 #define DSCMGJUMP_C_H
@@ -48,21 +40,6 @@
 #include "Heyho.h"
 
 struct dScMgJump_c : dScMgD3DBase_c {
-    /* DEFINED IN THE CLASS BODY, DELIBERATELY -- not a style choice.
-       D1 sits at 0x020edec0, BELOW D0 at 0x020edf54. An out-of-line member
-       definition makes mwccarm 2004/b56 emit the destructor group as
-       D0-then-D1 plus a homeless D2, and the single translation unit that
-       covers the .text run 0x020edec0..0x020ee994 cannot then be linked: the
-       functions are not emitted in ROM address order. Defining it here emits
-       D1 before D0, emits no D2 at all -- and no D2 exists anywhere in the
-       cartridge -- and costs nothing else. It is still the same body, and it
-       is still not inlined into callers, because a virtual destructor is
-       always reached through the vtable. Nothing derives from this class, so
-       no descendant's own destructor is affected either way.
-       It does give up the key function: with this inline, the first virtual
-       DECLARED but not defined here is InitResources below, which lives in
-       src/minigames/d_s_mg_jump_methods.cpp, so _ZTV11dScMgJump_c is emitted by that one
-       translation unit and by no other. */
     virtual ~dScMgJump_c() {}
 
     /* This class's own overrides, read off the ROM's vtable: the slots where the

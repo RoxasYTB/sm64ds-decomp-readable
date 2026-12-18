@@ -1150,3 +1150,223 @@ ov006	0x0213fe58	data_ov006_0213fe58	sBscCardSprite12	sprite (OAM list) at +48 o
 ov006	0x0213fe68	data_ov006_0213fe68	sBscCardSprite1	sprite (OAM list) at +4 of sBscCardSprites
 ov006	0x021427ac	data_ov006_021427ac	sPanelPuzzle3	element at +12 of sPanelPuzzles
 ov006	0x02142804	data_ov006_02142804	sPanelPuzzle7	element at +28 of sPanelPuzzles
+ov006	0x0212dff8	data_ov006_0212dff8	sTrmp2RiseSpeedMaxDefault	initial value of sTrmp2RiseSpeedMax (__sinit copies it)
+ov006	0x0212dffc	data_ov006_0212dffc	sTrmp3DJumpOffSpeedDefault	initial value of sTrmp3DJumpOffSpeed
+ov006	0x0212e000	data_ov006_0212e000	sTrmp3DFallSpeedDefault	initial value of sTrmp3DFallSpeed
+ov006	0x0212e004	data_ov006_0212e004	sTrmp3DHardBounceScaleDefault	initial value of sTrmp3DHardBounceScale
+ov006	0x0212e008	data_ov006_0212e008	sTrmp3DBounceScaleDefault	initial value of sTrmp3DBounceScale
+ov006	0x0212e00c	data_ov006_0212e00c	sTrmp2GravityStepDefault	initial value of sTrmp2GravityStep
+ov006	0x0212e010	data_ov006_0212e010	sTrmp2FallSpeedDefault	initial value of sTrmp2FallSpeed
+ov006	0x0212e014	data_ov006_0212e014	sTrmpSpeedScaleDefault	initial value of sTrmpSpeedScale
+ov006	0x0212e018	data_ov006_0212e018	sTrmp2JumpOffSpeedDefault	initial value of sTrmp2JumpOffSpeed
+ov006	0x0212e01c	data_ov006_0212e01c	sTrmp2DriftScaleDefault	initial value of sTrmp2DriftScale
+ov006	0x0212e020	data_ov006_0212e020	sTrmp3DGravityStepDefault	initial value of sTrmp3DGravityStep
+ov006	0x0214053c	data_ov006_0214053c	sTrmp2JumpOffSpeed	Trmp2Mario_SetTuning scales it like sTrmp3DJumpOffSpeed (0xe00 vs 0xc00), same slot after fall speed and gravity
+ov006	0x02140598	data_ov006_02140598	sTrmp2MissTally	reset to 0 by Trmp2Mario_ResetAll, minus 1 per missed Mario (StateMissed), never read
+ov006	0x02140784	data_ov006_02140784	sTrmpGoalSlot1	goal slot 1 after sTrmpGoalSlots (indexed &sTrmpGoalSlots + i), x -0x30000
+ov006	0x02140790	data_ov006_02140790	sTrmpGoalSlot2	goal slot 2, x 0x10000
+ov006	0x0214079c	data_ov006_0214079c	sTrmpGoalSlot3	goal slot 3, x 0x10000
+ov006	0x021407a8	data_ov006_021407a8	sTrmpGoalSlot4	goal slot 4, x 0x30000
+ov006	0x021407b4	data_ov006_021407b4	sTrmpGoalSlot5	goal slot 5, x 0x50000
+ov006	0x021407c0	data_ov006_021407c0	sTrmp2GoalSlots	second goal slot set built after the Trmp2 tuning values, same x as sTrmpGoalSlots; only __sinit touches it
+ov006	0x021407cc	data_ov006_021407cc	sTrmp2GoalSlot1	slot 1 of sTrmp2GoalSlots
+ov006	0x021407d8	data_ov006_021407d8	sTrmp2GoalSlot2	slot 2 of sTrmp2GoalSlots
+ov006	0x021407e4	data_ov006_021407e4	sTrmp2GoalSlot3	slot 3 of sTrmp2GoalSlots
+ov006	0x021407f0	data_ov006_021407f0	sTrmp2GoalSlot4	slot 4 of sTrmp2GoalSlots
+ov006	0x021407fc	data_ov006_021407fc	sTrmp2GoalSlot5	slot 5 of sTrmp2GoalSlots
+ov004	0x020bcaa0	data_ov004_020bcaa0	sMgMenuScreenEnglish	entry 0 (English) of sMgMenuScreenByLanguage and sD3DSubScreenBgByLanguage
+ov004	0x020bdccc	data_ov004_020bdccc	sMgMenuScreenSpanish	entry 1 (Spanish) of sMgMenuScreenByLanguage
+ov004	0x020bd074	data_ov004_020bd074	sMgMenuScreenFrench	entry 2 (French) of sMgMenuScreenByLanguage
+ov004	0x020be34c	data_ov004_020be34c	sMgMenuScreenGerman	entry 3 (German) of sMgMenuScreenByLanguage
+ov004	0x020bd698	data_ov004_020bd698	sMgMenuScreenItalian	entry 4 (Italian) of sMgMenuScreenByLanguage
+ov004	0x020bea14	data_ov004_020bea14	sMgSparkleSourceSprites	the five one-entry sprites DrawSparkle interleaves into sMgSparkleSprites
+ov006	0x021400fc	data_ov006_021400fc	sSnowballSnowmanHeadBmdPath	ROM string "/MG/snowman_head.bmd", loaded into mBallBmd
+ov006	0x0212f3ac	data_ov006_0212f3ac	sSnowballBitBResumeStates	BitB_StatePause picks the next drift state from it at random
+ov006	0x0212f3b0	data_ov006_0212f3b0	sSnowballBitAResumeStates	BitA_StatePause picks the next drift state from it at random
+ov006	0x0212f3b4	data_ov006_0212f3b4	sSnowballBitKinds	Bit_PickKind: kind 1, or 2 one time in 8
+ov006	0x0212e504	data_ov006_0212e504	sCurling2SeedStoneX	x of stones 5..10 in SeedStones
+ov006	0x0212e51c	data_ov006_0212e51c	sCurling2SeedStoneY	y of stones 5..10 in SeedStones (minus 0x20, negated)
+ov006	0x0212ed00	data_ov006_0212ed00	sPanelLoseShakeOffsets	sub BG0 offset per 8 frames of the losing-try shake
+ov006	0x02136cf0	data_ov006_02136cf0	sPanelFace0Sprites	first sprite triple of sPanelSprites (goalFace 0, frames 0..2)
+ov006	0x02136d1c	data_ov006_02136d1c	sPanelFace1Sprites	second sprite triple of sPanelSprites (goalFace 1)
+ov006	0x02136de8	data_ov006_02136de8	sPanelFlipCountdownSprites	DrawHud slide step 4: indexed by mSlideLeft, the flip count counting down
+ov006	0x02140400	data_ov006_02140400	sJump3DInputEnabled	Jump3D_EnableInput sets 1, Jump3D_DisableInput 0; Draw shows the spinning marker only then
+ov006	0x02134d1c	data_ov006_02134d1c	sJump3DMarkerSprite	spinning sprite Draw renders above each Mario while input is enabled
+ov006	0x02134d20	data_ov006_02134d20	sJump3DMarkerOam	OAM list of sJump3DMarkerSprite
+ov006	0x02139df4	data_ov006_02139df4	sCupSelectHudSprite	drawn at (0x92, 0x20) in StateSelect and StateResult
+ov006	0x02139dc4	data_ov006_02139dc4	sCupFrameSprite0	cup animation frame (ROM order) used by sCupAnim1/2
+ov006	0x02139dd4	data_ov006_02139dd4	sCupFrameSprite1	cup animation frame, last of sCupAnim1, first of sCupAnim2/5/6
+ov006	0x02139de4	data_ov006_02139de4	sCupFrameSprite2	cup animation frame
+ov006	0x02139e0c	data_ov006_02139e0c	sCupFrameSprite3	cup animation frame
+ov006	0x02139e2c	data_ov006_02139e2c	sCupFrameSprite4	cup animation frame
+ov006	0x02139e74	data_ov006_02139e74	sCupFrameSprite5	cup animation frame, the whole of sCupAnim0
+ov006	0x02139fdc	data_ov006_02139fdc	sCupFrameSprite6	cup animation frame, the whole of sCupAnim3
+ov006	0x0213a01c	data_ov006_0213a01c	sCupFrameSprite7	cup animation frame
+ov006	0x0213a064	data_ov006_0213a064	sCupFrameSprite8	cup animation frame
+ov006	0x0213a0ac	data_ov006_0213a0ac	sCupFrameSprite9	cup animation frame
+ov006	0x0213a0f4	data_ov006_0213a0f4	sCupFrameSprite10	cup animation frame
+ov006	0x0213a13c	data_ov006_0213a13c	sCupFrameSprite11	cup animation frame
+ov006	0x0213a18c	data_ov006_0213a18c	sCupFrameSprite12	cup animation frame
+ov006	0x0212eb24	data_ov006_0212eb24	sPachinkoPipeStartX	x of the two pipes in Pipe_ResetAll
+ov006	0x0212eb44	data_ov006_0212eb44	sPachinkoDecoRowX	x of the three deco rows (Deco_UpdateAll, Deco_ShowAll)
+ov006	0x02138c18	data_ov006_02138c18	sRouletteStopTileMarkerSprite	blinks over the stop tile while the spin is stopped
+ov006	0x0213e2e0	data_ov006_0213e2e0	sRouletteCameraPresetFov	mCamera.mFovAngle per camera preset (u16 per preset)
+ov006	0x0213e34c	data_ov006_0213e34c	sRouletteCameraPresetPosX	camera x per preset, stride 0xc
+ov006	0x0213e350	data_ov006_0213e350	sRouletteCameraPresetPosY	camera y per preset, stride 0xc
+ov006	0x0213e354	data_ov006_0213e354	sRouletteCameraPresetPosZ	camera z per preset, stride 0xc
+ov006	0x0213e370	data_ov006_0213e370	sRouletteCameraPresetLookAtX	camera look-at x per preset, stride 0xc
+ov006	0x0213e374	data_ov006_0213e374	sRouletteCameraPresetLookAtY	camera look-at y per preset, stride 0xc
+ov006	0x0213e378	data_ov006_0213e378	sRouletteCameraPresetLookAtZ	camera look-at z per preset, stride 0xc
+ov006	0x0213e5dc	data_ov006_0213e5dc	sSlot3MatchMarkerSprite	blinks under the row whose stopped reels show the win symbol
+ov006	0x0213e948	data_ov006_0213e948	sSlot3ReelStepByStoppedCount	reel step per frame, [stopped reel count * 3 + reel]
+ov006	0x0213c954	data_ov006_0213c954	sHanaStartCredits	mCredits at the start of the Hanachan game (10)
+ov006	0x021374b8	data_ov006_021374b8	sWigglerSprite0	entry 0 of sWigglerSprites
+ov006	0x021374bc	data_ov006_021374bc	sWigglerSprite0Oam	OAM list of sWigglerSprite0
+ov006	0x021374c4	data_ov006_021374c4	sWigglerSprite1	entry 1 of sWigglerSprites
+ov006	0x021374c8	data_ov006_021374c8	sWigglerSprite1Oam	OAM list of sWigglerSprite1
+ov006	0x021374ac	data_ov006_021374ac	sWigglerSprite2	entry 2 of sWigglerSprites
+ov006	0x021374b0	data_ov006_021374b0	sWigglerSprite2Oam	OAM list of sWigglerSprite2
+ov006	0x021374e8	data_ov006_021374e8	sWigglerSprite3	entry 3 of sWigglerSprites
+ov006	0x021374f4	data_ov006_021374f4	sWigglerSprite4	entry 4 of sWigglerSprites
+ov006	0x021374f8	data_ov006_021374f8	sWigglerSprite4Oam	OAM list of sWigglerSprite4
+ov006	0x021403b8	data_ov006_021403b8	sHeyhoTakenRows	rows already given to the extra Heyhos in Heyho_SpawnAll, so each picks a fresh one
+ov006	0x02137a60	data_ov006_02137a60	sSmartballDustSprites	dust puff frames, by age / 5
+ov006	0x02137a6c	data_ov006_02137a6c	sSmartballAnaTallySprites	result screen icon of the hole tally (mAnaTally)
+ov006	0x02137a78	data_ov006_02137a78	sSmartballDokanTallySprites	result screen icon of the pipe tally (mDokanTally)
+ov006	0x02138ae0	data_ov006_02138ae0	sSmartballTallySprites	result screen icons: [0] cell tally, [1..4] line tallies
+ov006	0x0213aee8	data_ov006_0213aee8	sFlowerFaceInitialMatrix	FlowerFace::Draw sets mModel's matrix from it
+ov006	0x0213c85c	data_ov006_0213c85c	sEsp3DModelHomeMatrix	dMg3DEspModel_c::ResetTransform; identity rotation at (0x8c, 0x8c, 0x40)
+ov006	0x02133f24	data_ov006_02133f24	sEsp3DCardFaceSprites	RenderCards: the sprite of each card by mFace
+ov006	0x02133f80	data_ov006_02133f80	sEsp3DCardFace0Oam	entry 0 of sEsp3DCardFaceSprites
+ov006	0x02133f68	data_ov006_02133f68	sEsp3DCardFace1Oam	entry 1 of sEsp3DCardFaceSprites
+ov006	0x02133f50	data_ov006_02133f50	sEsp3DCardFace2Oam	entry 2 of sEsp3DCardFaceSprites
+ov006	0x02133f38	data_ov006_02133f38	sEsp3DCardFace3Oam	entry 3 of sEsp3DCardFaceSprites
+ov006	0x02133f98	data_ov006_02133f98	sEsp3DCardFace4Oam	entry 4 of sEsp3DCardFaceSprites
+ov006	0x0213c818	data_ov006_0213c818	sEsp3DCardLayoutByCount	DealCards: card x/y list for n cards at [n - 2]
+ov006	0x0212e57c	data_ov006_0212e57c	sEsp3DSlotTypes	SlotSetup picks mType from it at random
+ov006	0x0212e58c	data_ov006_0212e58c	sEsp3DRowStartTimers	SpawnRows: each row's starting mTimer (0, 17, 34)
+ov006	0x02134028	data_ov006_02134028	sCardPayoutOverlaySprite	translucent sprite drawn at (40, 56) over the payout rows
+ov006	0x0213402c	data_ov006_0213402c	sCardPayoutOverlayOam	OAM list of sCardPayoutOverlaySprite
+type	-	Ent_8e10	EspCardOamAttr	OAM attribute triple of a card face (attr0..attr3, 0xffff ends the list)
+ov004	0x020be9ec	data_ov004_020be9ec	sMgSparkleSourceSprite4	sprite (OAM list) at +16 of sMgSparkleSourceSprites
+ov004	0x020be9f4	data_ov004_020be9f4	sMgSparkleSourceSprite3	sprite (OAM list) at +12 of sMgSparkleSourceSprites
+ov004	0x020be9fc	data_ov004_020be9fc	sMgSparkleSourceSprite2	sprite (OAM list) at +8 of sMgSparkleSourceSprites
+ov004	0x020bea04	data_ov004_020bea04	sMgSparkleSourceSprite1	sprite (OAM list) at +4 of sMgSparkleSourceSprites
+ov004	0x020bea0c	data_ov004_020bea0c	sMgSparkleSourceSprite0	sprite (OAM list) at +0 of sMgSparkleSourceSprites
+ov006	0x02136ce0	data_ov006_02136ce0	sPanelFace0Sprite2	sprite (OAM list) at +8 of sPanelFace0Sprites
+ov006	0x02136ce8	data_ov006_02136ce8	sPanelFace0Sprite0	sprite (OAM list) at +0 of sPanelFace0Sprites
+ov006	0x02136cfc	data_ov006_02136cfc	sPanelFace0Sprite1	sprite (OAM list) at +4 of sPanelFace0Sprites
+ov006	0x02136d0c	data_ov006_02136d0c	sPanelFace1Sprite2	sprite (OAM list) at +8 of sPanelFace1Sprites
+ov006	0x02136d14	data_ov006_02136d14	sPanelFace1Sprite0	sprite (OAM list) at +0 of sPanelFace1Sprites
+ov006	0x02136d28	data_ov006_02136d28	sPanelFace1Sprite1	sprite (OAM list) at +4 of sPanelFace1Sprites
+ov006	0x02136d98	data_ov006_02136d98	sPanelFlipCountdownSprite4	sprite (OAM list) at +16 of sPanelFlipCountdownSprites
+ov006	0x02136da8	data_ov006_02136da8	sPanelFlipCountdownSprite3	sprite (OAM list) at +12 of sPanelFlipCountdownSprites
+ov006	0x02136db8	data_ov006_02136db8	sPanelFlipCountdownSprite2	sprite (OAM list) at +8 of sPanelFlipCountdownSprites
+ov006	0x02136dc8	data_ov006_02136dc8	sPanelFlipCountdownSprite1	sprite (OAM list) at +4 of sPanelFlipCountdownSprites
+ov006	0x02136dd8	data_ov006_02136dd8	sPanelFlipCountdownSprite0	sprite (OAM list) at +0 of sPanelFlipCountdownSprites
+ov006	0x02137a48	data_ov006_02137a48	sSmartballDustSprite2	sprite (OAM list) at +8 of sSmartballDustSprites
+ov006	0x02137a50	data_ov006_02137a50	sSmartballDustSprite1	sprite (OAM list) at +4 of sSmartballDustSprites
+ov006	0x02137a58	data_ov006_02137a58	sSmartballDustSprite0	sprite (OAM list) at +0 of sSmartballDustSprites
+ov006	0x02137a70	data_ov006_02137a70	sSmartballAnaTallySprite0	sprite (OAM list) at +0 of sSmartballAnaTallySprites
+ov006	0x02137a7c	data_ov006_02137a7c	sSmartballDokanTallySprite0	sprite (OAM list) at +0 of sSmartballDokanTallySprites
+ov006	0x02138ad0	data_ov006_02138ad0	sSmartballTallySprite5	sprite (OAM list) at +20 of sSmartballTallySprites
+ov006	0x02138ad8	data_ov006_02138ad8	sSmartballTallySprite0	sprite (OAM list) at +0 of sSmartballTallySprites
+ov006	0x02138af8	data_ov006_02138af8	sSmartballTallySprite1	sprite (OAM list) at +4 of sSmartballTallySprites
+ov006	0x02138b28	data_ov006_02138b28	sSmartballTallySprite4	sprite (OAM list) at +16 of sSmartballTallySprites
+ov006	0x02138b60	data_ov006_02138b60	sSmartballTallySprite2	sprite (OAM list) at +8 of sSmartballTallySprites
+ov006	0x02138b98	data_ov006_02138b98	sSmartballTallySprite3	sprite (OAM list) at +12 of sSmartballTallySprites
+ov006	0x02138c1c	data_ov006_02138c1c	sRouletteStopTileMarkerOam	OAM list of the sprite at +0 of sRouletteStopTileMarkerSprite
+ov006	0x0213c6d4	data_ov006_0213c6d4	sEsp3DCardLayout2Cards	card x/y list DealCards uses for 2 cards (sEsp3DCardLayoutByCount[0])
+ov006	0x0213c7bc	data_ov006_0213c7bc	sEsp3DCardLayout3Cards	card x/y list DealCards uses for 3 cards (sEsp3DCardLayoutByCount[1])
+ov006	0x0213c7e4	data_ov006_0213c7e4	sEsp3DCardLayout4Cards	card x/y list DealCards uses for 4 cards (sEsp3DCardLayoutByCount[2])
+ov006	0x0213c804	data_ov006_0213c804	sEsp3DCardLayout5Cards	card x/y list DealCards uses for 5 cards (sEsp3DCardLayoutByCount[3])
+ov006	0x0213c82c	data_ov006_0213c82c	sEsp3DCardLayout6Cards	card x/y list DealCards uses for 6 cards (sEsp3DCardLayoutByCount[4])
+type	-	s20ad674	GetGameLanguageExterns	holds the extern declarations GetGameLanguage uses; the old name spelled its address
+type	-	s20ad79c	Mg_SaveRecordPairExterns	holds the extern declarations Mg_SaveRecordPair uses; the old name spelled its address
+type	-	s20ad878	Mg_GetSavedRecord1Externs	holds the extern declarations Mg_GetSavedRecord1 uses; the old name spelled its address
+type	-	s20ad8b8	Mg_GetSavedRecord0Externs	holds the extern declarations Mg_GetSavedRecord0 uses; the old name spelled its address
+type	-	s20ad90c	Mg_CommitRecordsExterns	holds the extern declarations Mg_CommitRecords uses; the old name spelled its address
+type	-	s20ad940	RankSessionBestExterns	holds the extern declarations dScMgBase_c::RankSessionBest uses; the old name spelled its address
+type	-	s20ada20	Mg_ClearNewRecordFlagExterns	holds the extern declarations Mg_ClearNewRecordFlag uses; the old name spelled its address
+type	-	s20ada40	Mg_SetSessionBestExterns	holds the extern declarations Mg_SetSessionBest uses; the old name spelled its address
+type	-	s20adafc	Mg_GetSessionBestExterns	holds the extern declarations Mg_GetSessionBest uses; the old name spelled its address
+type	-	s20adb1c	Mg_SubmitScoreExterns	holds the extern declarations Mg_SubmitScore uses; the old name spelled its address
+type	-	s20adbc0	Mg_GetSubmittedScoreExterns	holds the extern declarations Mg_GetSubmittedScore uses; the old name spelled its address
+type	-	s20adbe0	Mg_IsNewRecordExterns	holds the extern declarations Mg_IsNewRecord uses; the old name spelled its address
+type	-	s20adc00	Mg_SetTopRecordExterns	holds the extern declarations Mg_SetTopRecord uses; the old name spelled its address
+type	-	s20adc1c	Mg_GetTopRecordExterns	holds the extern declarations Mg_GetTopRecord uses; the old name spelled its address
+type	-	s20adc4c	Mg_GetWorkBufferExterns	holds the extern declarations Mg_GetWorkBuffer uses; the old name spelled its address
+type	-	s20adc5c	Ov004_DeallocateExterns	holds the extern declarations Ov004_Deallocate uses; the old name spelled its address
+type	-	s20adc68	Ov004_LoadFileExterns	holds the extern declarations Ov004_LoadFile uses; the old name spelled its address
+type	-	s20adc74	Ov004_LoadFileByPathExterns	holds the extern declarations Ov004_LoadFileByPath uses; the old name spelled its address
+type	-	s20adc80	DrawFlyToExterns	holds the extern declarations MgFx::DrawFlyTo uses; the old name spelled its address
+type	-	s20adcc8	DrawSparkleExterns	holds the extern declarations MgFx::DrawSparkle uses; the old name spelled its address
+type	-	s20add88	Mg_DrawFxExterns	holds the extern declarations Mg_DrawFx uses; the old name spelled its address
+type	-	s20addcc	UpdateFlyToExterns	holds the extern declarations MgFx::UpdateFlyTo uses; the old name spelled its address
+type	-	s20adf2c	Mg_UpdateFxExterns	holds the extern declarations Mg_UpdateFx uses; the old name spelled its address
+type	-	s20adf70	Mg_InitFxExterns	holds the extern declarations Mg_InitFx uses; the old name spelled its address
+type	-	s20adfc4	Mg_SpawnFxExterns	holds the extern declarations Mg_SpawnFx uses; the old name spelled its address
+type	-	s20ae1a8	Mg_GetScoringModeExterns	holds the extern declarations Mg_GetScoringMode uses; the old name spelled its address
+type	-	s20ae1cc	Mg_GetMusicModeExterns	holds the extern declarations Mg_GetMusicMode uses; the old name spelled its address
+type	-	s20ae1f0	Mg_GetMusicTrackExterns	holds the extern declarations Mg_GetMusicTrack uses; the old name spelled its address
+type	-	s20ae20c	Mg_RestoreMusicExterns	holds the extern declarations Mg_RestoreMusic uses; the old name spelled its address
+type	-	s20ae274	Mg_PlayJingleExterns	holds the extern declarations Mg_PlayJingle uses; the old name spelled its address
+type	-	s20ae2c8	Mg_StartMusicExterns	holds the extern declarations Mg_StartMusic uses; the old name spelled its address
+type	-	s20ae330	Mg_InitMusicExterns	holds the extern declarations Mg_InitMusic uses; the old name spelled its address
+type	-	s20ae858	DrawMenuExterns	holds the extern declarations dScMgBase_c::DrawMenu uses; the old name spelled its address
+type	-	s20aea30	Mg_DrawSpriteListExterns	holds the extern declarations Mg_DrawSpriteList uses; the old name spelled its address
+type	-	s20aea78	Mg_DrawSpriteListEntryExterns	holds the extern declarations Mg_DrawSpriteListEntry uses; the old name spelled its address
+type	-	s20af04c	CloseMenuExterns	holds the extern declarations dScMgBase_c::CloseMenu uses; the old name spelled its address
+type	-	s20af094	SaveScreenForMenuExterns	holds the extern declarations dScMgBase_c::SaveScreenForMenu uses; the old name spelled its address
+type	-	s20af5e0	Mg_CopySpriteListExterns	holds the extern declarations Mg_CopySpriteList uses; the old name spelled its address
+type	-	s20af68c	Hud_RenderSpriteExterns	holds the extern declarations Hud_RenderSprite uses; the old name spelled its address
+type	-	s20af770	Mg_RenderSubSpriteScaledExterns	holds the extern declarations Mg_RenderSubSpriteScaled uses; the old name spelled its address
+type	-	s20af868	Mg_RenderSubSpritePalMtxExterns	holds the extern declarations Mg_RenderSubSpritePalMtx uses; the old name spelled its address
+type	-	s20af948	Mg_RenderSubSpriteMtxExterns	holds the extern declarations Mg_RenderSubSpriteMtx uses; the old name spelled its address
+type	-	s20afa20	RenderOamMainScreenExterns	holds the extern declarations RenderOamMainScreen uses; the old name spelled its address
+type	-	s20afb20	Mg_RenderMainSpriteScaledExterns	holds the extern declarations Mg_RenderMainSpriteScaled uses; the old name spelled its address
+type	-	s20afc18	Mg_RenderMainSpritePalMtxExterns	holds the extern declarations Mg_RenderMainSpritePalMtx uses; the old name spelled its address
+type	-	s20afcf8	DrawOamSpriteExterns	holds the extern declarations DrawOamSprite uses; the old name spelled its address
+type	-	s20afdd0	Mg_RenderSpriteBothExterns	holds the extern declarations Mg_RenderSpriteBoth uses; the old name spelled its address
+type	-	s20aff38	Mg_RenderSpriteBothScaledExterns	holds the extern declarations Mg_RenderSpriteBothScaled uses; the old name spelled its address
+type	-	s20b0104	RenderOamBothScreensExterns	holds the extern declarations RenderOamBothScreens uses; the old name spelled its address
+type	-	s20b023c	Mg_RenderSpriteBothPalMtxExterns	holds the extern declarations Mg_RenderSpriteBothPalMtx uses; the old name spelled its address
+type	-	s20b0380	Mg_RenderSpriteBothMtxExterns	holds the extern declarations Mg_RenderSpriteBothMtx uses; the old name spelled its address
+type	-	s20b04c0	Mg_GetTopScreenYOffsetExterns	holds the extern declarations Mg_GetTopScreenYOffset uses; the old name spelled its address
+type	-	s20b04d0	Mg_SetTopScreenYOffsetExterns	holds the extern declarations Mg_SetTopScreenYOffset uses; the old name spelled its address
+type	-	s20b0a38	Mg_ResumeSharedStateExterns	holds the extern declarations Mg_ResumeSharedState uses; the old name spelled its address
+type	-	s20b0a54	Mg_SetSharedStateExterns	holds the extern declarations Mg_SetSharedState uses; the old name spelled its address
+type	-	s20b0aa0	FreeGfxSlotsByIdExterns	holds the extern declarations FreeGfxSlotsById uses; the old name spelled its address
+type	-	s20b0b1c	Mg_CheckBannerButtonExterns	holds the extern declarations Mg_CheckBannerButton uses; the old name spelled its address
+type	-	s20b0cac	Mg_ShowBannerExterns	holds the extern declarations Mg_ShowBanner uses; the old name spelled its address
+type	-	s20b0d30	Mg_ResetOverlaysExterns	holds the extern declarations Mg_ResetOverlays uses; the old name spelled its address
+type	-	s20b0d8c	DrawBlinkSpriteExterns	holds the extern declarations dScMgBase_c::DrawBlinkSprite uses; the old name spelled its address
+type	-	s20b0de0	DrawPromptExterns	holds the extern declarations dScMgBase_c::DrawPrompt uses; the old name spelled its address
+type	-	s20b0e84	DrawTallyExterns	holds the extern declarations dScMgBase_c::DrawTally uses; the old name spelled its address
+type	-	s20b1710	DrawRecordRowExterns	holds the extern declarations dScMgBase_c::DrawRecordRow uses; the old name spelled its address
+type	-	s20b19f0	Mg_DrawTopLeftCounterExterns	holds the extern declarations Mg_DrawTopLeftCounter uses; the old name spelled its address
+type	-	s20b1a5c	Mg_DrawTopRightCounterExterns	holds the extern declarations Mg_DrawTopRightCounter uses; the old name spelled its address
+type	-	s20b1aec	Mg_GetLevelExterns	holds the extern declarations Mg_GetLevel uses; the old name spelled its address
+type	-	s20b1b08	Mg_LoseCreditsExterns	holds the extern declarations Mg_LoseCredits uses; the old name spelled its address
+type	-	s20b1b40	Mg_GainCreditsExterns	holds the extern declarations Mg_GainCredits uses; the old name spelled its address
+type	-	s20b1c68	Mg_RenderSpriteOnMtxExterns	holds the extern declarations Mg_RenderSpriteOnMtx uses; the old name spelled its address
+type	-	s20b1cf0	Mg_RenderSpriteOnExterns	holds the extern declarations Mg_RenderSpriteOn uses; the old name spelled its address
+type	-	s20b1d60	Mg_RenderSpriteOnNoMtxExterns	holds the extern declarations Mg_RenderSpriteOnNoMtx uses; the old name spelled its address
+type	-	s20b1de8	Mg_DrawCreditsIconExterns	holds the extern declarations Mg_DrawCreditsIcon uses; the old name spelled its address
+type	-	s20b1e44	Mg_DrawTopCenterCounterExterns	holds the extern declarations Mg_DrawTopCenterCounter uses; the old name spelled its address
+type	-	s20b1ea4	Mg_DrawNumberExterns	holds the extern declarations Mg_DrawNumber uses; the old name spelled its address
+type	-	s20b2220	Mg_DrawNumberRotatedExterns	holds the extern declarations Mg_DrawNumberRotated uses; the old name spelled its address
+type	-	s20b2444	Mg_DrawBigNumberExterns	holds the extern declarations Mg_DrawBigNumber uses; the old name spelled its address
+type	-	s20b2574	Mg_DrawStockCounterExterns	holds the extern declarations Mg_DrawStockCounter uses; the old name spelled its address
+type	-	s20b265c	InitEnginesExterns	holds the extern declarations dScMgBase_c::InitEngines uses; the old name spelled its address
+type	-	s20b27f4	InitMainScreenBgExterns	holds the extern declarations dScMgBase_c::InitMainScreenBg uses; the old name spelled its address
+type	-	s20b2880	InitSubScreenBgExterns	holds the extern declarations dScMgBase_c::InitSubScreenBg uses; the old name spelled its address
+type	-	s20b290c	Mg_ResetBgOffsetsExterns	holds the extern declarations Mg_ResetBgOffsets uses; the old name spelled its address
+type	-	s20b2980	Mg_DisableAllBanksExterns	holds the extern declarations Mg_DisableAllBanks uses; the old name spelled its address
+type	-	s20b2adc	dScMgBase_cExterns	holds the extern declarations dScMgBase_c uses; the old name spelled its address
+type	-	s20b955c	StaticInitExterns	holds the extern declarations StaticInit uses; the old name spelled its address
+move	-	src/minigames/unit020b2c84.cpp	src/minigames/d_mg_banner.cpp	
+move	-	src/minigames/unit020b4aa4.cpp	src/minigames/d_mg_coins.cpp	
+move	-	src/minigames/unit020bfec0.cpp	src/minigames/d_mg_hosts.cpp	
+move	-	src/minigames/unit020c8a30.cpp	src/minigames/d_mg_puff.cpp	
+move	-	src/minigames/unit020cd744.cpp	src/minigames/d_mg_trmp_lines.cpp	

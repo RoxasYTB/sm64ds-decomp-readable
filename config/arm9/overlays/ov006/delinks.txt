@@ -3,10 +3,10 @@
     .rodata.coin_tables start:0x0212e308 end:0x0212e450 kind:rodata align:4
     .rodata.gap0 start:0x0212e450 end:0x0212e574 kind:rodata align:4
     .rodata.sD3DSoundPanOffsets start:0x0212e574 end:0x0212e57c kind:rodata align:4
-    .rodata.data_ov006_0212e57c start:0x0212e57c end:0x0212e580 kind:rodata align:4
+    .rodata.sEsp3DSlotTypes start:0x0212e57c end:0x0212e580 kind:rodata align:4
     .rodata.gap1 start:0x0212e580 end:0x0212e588 kind:rodata align:4
     .rodata.sEsp3DCardsPerDifficulty start:0x0212e588 end:0x0212e58c kind:rodata align:4
-    .rodata.data_ov006_0212e58c start:0x0212e58c end:0x0212e594 kind:rodata align:4
+    .rodata.sEsp3DRowStartTimers start:0x0212e58c end:0x0212e594 kind:rodata align:4
     .rodata.sEsp3DResultSfx start:0x0212e594 end:0x0212e5a8 kind:rodata align:4
     .rodata.gap2 start:0x0212e5a8 end:0x0212e80c kind:rodata align:4
     .rodata.sHanaRoundPatterns start:0x0212e80c end:0x0212e820 kind:rodata align:4
@@ -97,15 +97,15 @@
     .data.sCoinValuesSprite0 start:0x02133f08 end:0x02133f10 kind:data align:4
     .data.sCoinValuesSprites start:0x02133f10 end:0x02133f18 kind:data align:4
     .data.gap5 start:0x02133f18 end:0x02133f24 kind:data align:4
-    .data.data_ov006_02133f24 start:0x02133f24 end:0x02133f38 kind:data align:4
-    .data.data_ov006_02133f38 start:0x02133f38 end:0x02133f50 kind:data align:4
-    .data.data_ov006_02133f50 start:0x02133f50 end:0x02133f68 kind:data align:4
-    .data.data_ov006_02133f68 start:0x02133f68 end:0x02133f80 kind:data align:4
-    .data.data_ov006_02133f80 start:0x02133f80 end:0x02133f98 kind:data align:4
-    .data.data_ov006_02133f98 start:0x02133f98 end:0x02133fb0 kind:data align:4
+    .data.sEsp3DCardFaceSprites start:0x02133f24 end:0x02133f38 kind:data align:4
+    .data.sEsp3DCardFace3Oam start:0x02133f38 end:0x02133f50 kind:data align:4
+    .data.sEsp3DCardFace2Oam start:0x02133f50 end:0x02133f68 kind:data align:4
+    .data.sEsp3DCardFace1Oam start:0x02133f68 end:0x02133f80 kind:data align:4
+    .data.sEsp3DCardFace0Oam start:0x02133f80 end:0x02133f98 kind:data align:4
+    .data.sEsp3DCardFace4Oam start:0x02133f98 end:0x02133fb0 kind:data align:4
     .data.gap6 start:0x02133fb0 end:0x02134028 kind:data align:4
-    .data.data_ov006_02134028 start:0x02134028 end:0x0213402c kind:data align:4
-    .data.data_ov006_0213402c start:0x0213402c end:0x0213406c kind:data align:4
+    .data.sCardPayoutOverlaySprite start:0x02134028 end:0x0213402c kind:data align:4
+    .data.sCardPayoutOverlayOam start:0x0213402c end:0x0213406c kind:data align:4
     .data.sCardHudSprites start:0x0213406c end:0x02134074 kind:data align:4
     .data.sCardHudSprite0 start:0x02134074 end:0x02134124 kind:data align:4
     .data.sCardHudSprite1 start:0x02134124 end:0x021341d4 kind:data align:4
@@ -168,8 +168,8 @@
     .data.sPuffItalianSprite0 start:0x02134cc8 end:0x02134ce0 kind:data align:4
     .data.sPuffItalianSprite2 start:0x02134ce0 end:0x02134cf8 kind:data align:4
     .data.gap14 start:0x02134cf8 end:0x02134d1c kind:data align:4
-    .data.data_ov006_02134d1c start:0x02134d1c end:0x02134d20 kind:data align:4
-    .data.data_ov006_02134d20 start:0x02134d20 end:0x02134d28 kind:data align:4
+    .data.sJump3DMarkerSprite start:0x02134d1c end:0x02134d20 kind:data align:4
+    .data.sJump3DMarkerOam start:0x02134d20 end:0x02134d28 kind:data align:4
     .data.sTrmpPuffItalian start:0x02134d28 end:0x02134d34 kind:data align:4
     .data.sTrmpPuffGerman start:0x02134d34 end:0x02134d40 kind:data align:4
     .data.sTrmpPuffEnglish start:0x02134d40 end:0x02134d4c kind:data align:4
@@ -237,15 +237,15 @@
     .data.sEsp3DAnimSetRowsSprites start:0x02136e38 end:0x02136e3c kind:data align:4
     .data.sEsp3DAnimSetRowsSprite0 start:0x02136e3c end:0x02136e44 kind:data align:4
     .data.gap24 start:0x02136e44 end:0x021374ac kind:data align:4
-    .data.data_ov006_021374ac start:0x021374ac end:0x021374b0 kind:data align:4
-    .data.data_ov006_021374b0 start:0x021374b0 end:0x021374b8 kind:data align:4
-    .data.data_ov006_021374b8 start:0x021374b8 end:0x021374bc kind:data align:4
-    .data.data_ov006_021374bc start:0x021374bc end:0x021374c4 kind:data align:4
-    .data.data_ov006_021374c4 start:0x021374c4 end:0x021374c8 kind:data align:4
-    .data.data_ov006_021374c8 start:0x021374c8 end:0x021374d0 kind:data align:4
+    .data.sWigglerSprite2 start:0x021374ac end:0x021374b0 kind:data align:4
+    .data.sWigglerSprite2Oam start:0x021374b0 end:0x021374b8 kind:data align:4
+    .data.sWigglerSprite0 start:0x021374b8 end:0x021374bc kind:data align:4
+    .data.sWigglerSprite0Oam start:0x021374bc end:0x021374c4 kind:data align:4
+    .data.sWigglerSprite1 start:0x021374c4 end:0x021374c8 kind:data align:4
+    .data.sWigglerSprite1Oam start:0x021374c8 end:0x021374d0 kind:data align:4
     .data.gap27 start:0x021374d0 end:0x021374f4 kind:data align:4
-    .data.data_ov006_021374f4 start:0x021374f4 end:0x021374f8 kind:data align:4
-    .data.data_ov006_021374f8 start:0x021374f8 end:0x02137500 kind:data align:4
+    .data.sWigglerSprite4 start:0x021374f4 end:0x021374f8 kind:data align:4
+    .data.sWigglerSprite4Oam start:0x021374f8 end:0x02137500 kind:data align:4
     .data.gap28 start:0x02137500 end:0x02137590 kind:data align:4
     .data.sHanaWigglerFieldSprite1 start:0x02137590 end:0x02137598 kind:data align:4
     .data.sHanaWigglerFieldSprite0 start:0x02137598 end:0x021375a0 kind:data align:4
@@ -273,24 +273,24 @@
     .data.gap33 start:0x02138d28 end:0x02139db4 kind:data align:4
     .data.sCupAnim3 start:0x02139db4 end:0x02139dbc kind:data align:4
     .data.sCupAnim0 start:0x02139dbc end:0x02139dc4 kind:data align:4
-    .data.data_ov006_02139dc4 start:0x02139dc4 end:0x02139dd4 kind:data align:4
-    .data.data_ov006_02139dd4 start:0x02139dd4 end:0x02139de4 kind:data align:4
-    .data.data_ov006_02139de4 start:0x02139de4 end:0x02139df4 kind:data align:4
-    .data.data_ov006_02139df4 start:0x02139df4 end:0x02139e0c kind:data align:4
-    .data.data_ov006_02139e0c start:0x02139e0c end:0x02139e2c kind:data align:4
-    .data.data_ov006_02139e2c start:0x02139e2c end:0x02139e4c kind:data align:4
+    .data.sCupFrameSprite0 start:0x02139dc4 end:0x02139dd4 kind:data align:4
+    .data.sCupFrameSprite1 start:0x02139dd4 end:0x02139de4 kind:data align:4
+    .data.sCupFrameSprite2 start:0x02139de4 end:0x02139df4 kind:data align:4
+    .data.sCupSelectHudSprite start:0x02139df4 end:0x02139e0c kind:data align:4
+    .data.sCupFrameSprite3 start:0x02139e0c end:0x02139e2c kind:data align:4
+    .data.sCupFrameSprite4 start:0x02139e2c end:0x02139e4c kind:data align:4
     .data.sCupAnim4 start:0x02139e4c end:0x02139e74 kind:data align:4
-    .data.data_ov006_02139e74 start:0x02139e74 end:0x02139e9c kind:data align:4
+    .data.sCupFrameSprite5 start:0x02139e74 end:0x02139e9c kind:data align:4
     .data.sCupAnim1 start:0x02139e9c end:0x02139ec4 kind:data align:4
     .data.sCupAnim2 start:0x02139ec4 end:0x02139eec kind:data align:4
     .data.gap37 start:0x02139eec end:0x02139fdc kind:data align:4
-    .data.data_ov006_02139fdc start:0x02139fdc end:0x0213a01c kind:data align:4
-    .data.data_ov006_0213a01c start:0x0213a01c end:0x0213a064 kind:data align:4
-    .data.data_ov006_0213a064 start:0x0213a064 end:0x0213a0ac kind:data align:4
-    .data.data_ov006_0213a0ac start:0x0213a0ac end:0x0213a0f4 kind:data align:4
-    .data.data_ov006_0213a0f4 start:0x0213a0f4 end:0x0213a13c kind:data align:4
-    .data.data_ov006_0213a13c start:0x0213a13c end:0x0213a18c kind:data align:4
-    .data.data_ov006_0213a18c start:0x0213a18c end:0x0213a1ec kind:data align:4
+    .data.sCupFrameSprite6 start:0x02139fdc end:0x0213a01c kind:data align:4
+    .data.sCupFrameSprite7 start:0x0213a01c end:0x0213a064 kind:data align:4
+    .data.sCupFrameSprite8 start:0x0213a064 end:0x0213a0ac kind:data align:4
+    .data.sCupFrameSprite9 start:0x0213a0ac end:0x0213a0f4 kind:data align:4
+    .data.sCupFrameSprite10 start:0x0213a0f4 end:0x0213a13c kind:data align:4
+    .data.sCupFrameSprite11 start:0x0213a13c end:0x0213a18c kind:data align:4
+    .data.sCupFrameSprite12 start:0x0213a18c end:0x0213a1ec kind:data align:4
     .data.sCupAnim6 start:0x0213a1ec end:0x0213a274 kind:data align:4
     .data.sCupAnim5 start:0x0213a274 end:0x0213a284 kind:data align:4
     .data.gap38 start:0x0213a284 end:0x0213a5f4 kind:data align:4
@@ -349,7 +349,7 @@
     .data.pmf_PresenterMiss start:0x0213adf0 end:0x0213ae00 kind:data align:4
     .data.gap45c start:0x0213ae00 end:0x0213aec0 kind:data align:4
     .data.pmf_FlowerFace start:0x0213aec0 end:0x0213aee8 kind:data align:4
-    .data.data_ov006_0213aee8 start:0x0213aee8 end:0x0213af18 kind:data align:4
+    .data.sFlowerFaceInitialMatrix start:0x0213aee8 end:0x0213af18 kind:data align:4
     .data.pmf_Heyho start:0x0213af18 end:0x0213afd0 kind:data align:4
     .data.gap46 start:0x0213afd0 end:0x0213b008 kind:data align:4
     .data.sJump3DBounceVy start:0x0213b008 end:0x0213b00c kind:data align:4
@@ -394,7 +394,7 @@
     .data.sPanelPuzzleYMode2 start:0x0213e1fc end:0x0213e244 kind:data align:4
     .data start:0x0213e244 end:0x021402e0 kind:data align:4
     .bss        start:0x021402e0 end:0x021430a0 kind:bss align:32
-src/minigames/unit020bfec0.cpp:
+src/minigames/d_mg_hosts.cpp:
     complete
     .text start:0x020bfec0 end:0x020c4048
     .bss start:0x021402e0 end:0x021402fc
@@ -409,7 +409,7 @@ src/minigames/unit020bfec0.cpp:
     .data.pmf_PresenterWin start:0x0213ade0 end:0x0213ade8
     .data.pmf_PresenterMiss start:0x0213adf0 end:0x0213ae00
     .data.pmf_FlowerFace start:0x0213aec0 end:0x0213aee8
-    .data.data_ov006_0213aee8 start:0x0213aee8 end:0x0213af18
+    .data.sFlowerFaceInitialMatrix start:0x0213aee8 end:0x0213af18
     .rodata.before_coin_tables start:0x0212b890 end:0x0212b8ac
 
 src/minigames/d_mg3d_heyho_obj_adapter.cpp:
@@ -427,8 +427,8 @@ src/minigames/d_mg_jump3d_mario.cpp:
     .init start:0x0212f52c end:0x0212f660
     .ctor start:0x02133570 end:0x02133574
     .bss start:0x02140400 end:0x021404c4
-    .data.data_ov006_02134d1c start:0x02134d1c end:0x02134d20
-    .data.data_ov006_02134d20 start:0x02134d20 end:0x02134d28
+    .data.sJump3DMarkerSprite start:0x02134d1c end:0x02134d20
+    .data.sJump3DMarkerOam start:0x02134d20 end:0x02134d28
     .data.sJump3DBounceVy start:0x0213b008 end:0x0213b00c
     .data.sJump3DRiseVy start:0x0213b00c end:0x0213b010
     .data.sJump3DFallSpeed start:0x0213b010 end:0x0213b014
@@ -439,7 +439,7 @@ src/minigames/d_mg_jump3d_mario.cpp:
     .data.sJump3DAnimTable start:0x0213b098 end:0x0213b0a4
     .rodata.before_coin_tables start:0x0212ddd0 end:0x0212dff8
 
-src/minigames/unit020c8a30.cpp:
+src/minigames/d_mg_puff.cpp:
     complete
     .text start:0x020c8a30 end:0x020c8dd4
     .init start:0x0212f660 end:0x0212f6b4
@@ -477,7 +477,7 @@ src/minigames/d_mg_trmpln2_mario.cpp:
     .data.sTrmpBounceAnimTable start:0x0213b22c end:0x0213b238
     .rodata.before_coin_tables start:0x0212dff8 end:0x0212e044
 
-src/minigames/unit020cd744.cpp:
+src/minigames/d_mg_trmp_lines.cpp:
     complete
     .text start:0x020cd744 end:0x020d1018
     .init start:0x0212fc7c end:0x0212fd48
@@ -544,8 +544,8 @@ src/minigames/d_s_mg_card.cpp:
     .init start:0x021300b0 end:0x0213014c
     .ctor start:0x02133584 end:0x02133588
     .bss start:0x02141774 end:0x021417b0
-    .data.data_ov006_02134028 start:0x02134028 end:0x0213402c
-    .data.data_ov006_0213402c start:0x0213402c end:0x0213406c
+    .data.sCardPayoutOverlaySprite start:0x02134028 end:0x0213402c
+    .data.sCardPayoutOverlayOam start:0x0213402c end:0x0213406c
     .data.sCardHudSprites start:0x0213406c end:0x02134074
     .data.sCardHudSprite0 start:0x02134074 end:0x02134124
     .data.sCardHudSprite1 start:0x02134124 end:0x021341d4
@@ -594,23 +594,23 @@ src/minigames/d_s_mg_cup.cpp:
     .data.w13b814 start:0x0213bfe0 end:0x0213c1e4
     .data.sCupAnim3 start:0x02139db4 end:0x02139dbc
     .data.sCupAnim0 start:0x02139dbc end:0x02139dc4
-    .data.data_ov006_02139dc4 start:0x02139dc4 end:0x02139dd4
-    .data.data_ov006_02139dd4 start:0x02139dd4 end:0x02139de4
-    .data.data_ov006_02139de4 start:0x02139de4 end:0x02139df4
-    .data.data_ov006_02139df4 start:0x02139df4 end:0x02139e0c
-    .data.data_ov006_02139e0c start:0x02139e0c end:0x02139e2c
-    .data.data_ov006_02139e2c start:0x02139e2c end:0x02139e4c
+    .data.sCupFrameSprite0 start:0x02139dc4 end:0x02139dd4
+    .data.sCupFrameSprite1 start:0x02139dd4 end:0x02139de4
+    .data.sCupFrameSprite2 start:0x02139de4 end:0x02139df4
+    .data.sCupSelectHudSprite start:0x02139df4 end:0x02139e0c
+    .data.sCupFrameSprite3 start:0x02139e0c end:0x02139e2c
+    .data.sCupFrameSprite4 start:0x02139e2c end:0x02139e4c
     .data.sCupAnim4 start:0x02139e4c end:0x02139e74
-    .data.data_ov006_02139e74 start:0x02139e74 end:0x02139e9c
+    .data.sCupFrameSprite5 start:0x02139e74 end:0x02139e9c
     .data.sCupAnim1 start:0x02139e9c end:0x02139ec4
     .data.sCupAnim2 start:0x02139ec4 end:0x02139eec
-    .data.data_ov006_02139fdc start:0x02139fdc end:0x0213a01c
-    .data.data_ov006_0213a01c start:0x0213a01c end:0x0213a064
-    .data.data_ov006_0213a064 start:0x0213a064 end:0x0213a0ac
-    .data.data_ov006_0213a0ac start:0x0213a0ac end:0x0213a0f4
-    .data.data_ov006_0213a0f4 start:0x0213a0f4 end:0x0213a13c
-    .data.data_ov006_0213a13c start:0x0213a13c end:0x0213a18c
-    .data.data_ov006_0213a18c start:0x0213a18c end:0x0213a1ec
+    .data.sCupFrameSprite6 start:0x02139fdc end:0x0213a01c
+    .data.sCupFrameSprite7 start:0x0213a01c end:0x0213a064
+    .data.sCupFrameSprite8 start:0x0213a064 end:0x0213a0ac
+    .data.sCupFrameSprite9 start:0x0213a0ac end:0x0213a0f4
+    .data.sCupFrameSprite10 start:0x0213a0f4 end:0x0213a13c
+    .data.sCupFrameSprite11 start:0x0213a13c end:0x0213a18c
+    .data.sCupFrameSprite12 start:0x0213a18c end:0x0213a1ec
     .data.sCupAnim6 start:0x0213a1ec end:0x0213a274
     .data.sCupAnim5 start:0x0213a274 end:0x0213a284
 
@@ -647,9 +647,9 @@ src/minigames/d_mg3d_esp_anim_set.cpp:
     .init start:0x02130a08 end:0x02130df8
     .ctor start:0x0213359c end:0x021335a0
     .bss start:0x02141e54 end:0x02142018
-    .rodata.data_ov006_0212e57c start:0x0212e57c end:0x0212e580
+    .rodata.sEsp3DSlotTypes start:0x0212e57c end:0x0212e580
     .rodata.sEsp3DCardsPerDifficulty start:0x0212e588 end:0x0212e58c
-    .rodata.data_ov006_0212e58c start:0x0212e58c end:0x0212e594
+    .rodata.sEsp3DRowStartTimers start:0x0212e58c end:0x0212e594
     .rodata.sEsp3DResultSfx start:0x0212e594 end:0x0212e5a8
     .data.gap54 start:0x0213c844 end:0x0213c954
     .data.sEsp3DAnimSetSlotsSprite7 start:0x021339fc end:0x02133a04
@@ -661,12 +661,12 @@ src/minigames/d_mg3d_esp_anim_set.cpp:
     .data.sEsp3DAnimSetSlotsSprite1 start:0x02133a2c end:0x02133a34
     .data.sEsp3DAnimSetSlotsSprite0 start:0x02133a34 end:0x02133a3c
     .data.sEsp3DAnimSetSlotsSprites start:0x02133a3c end:0x02133a5c
-    .data.data_ov006_02133f24 start:0x02133f24 end:0x02133f38
-    .data.data_ov006_02133f38 start:0x02133f38 end:0x02133f50
-    .data.data_ov006_02133f50 start:0x02133f50 end:0x02133f68
-    .data.data_ov006_02133f68 start:0x02133f68 end:0x02133f80
-    .data.data_ov006_02133f80 start:0x02133f80 end:0x02133f98
-    .data.data_ov006_02133f98 start:0x02133f98 end:0x02133fb0
+    .data.sEsp3DCardFaceSprites start:0x02133f24 end:0x02133f38
+    .data.sEsp3DCardFace3Oam start:0x02133f38 end:0x02133f50
+    .data.sEsp3DCardFace2Oam start:0x02133f50 end:0x02133f68
+    .data.sEsp3DCardFace1Oam start:0x02133f68 end:0x02133f80
+    .data.sEsp3DCardFace0Oam start:0x02133f80 end:0x02133f98
+    .data.sEsp3DCardFace4Oam start:0x02133f98 end:0x02133fb0
     .data.sEsp3DAnimSetRowsSprites start:0x02136e38 end:0x02136e3c
     .data.sEsp3DAnimSetRowsSprite0 start:0x02136e3c end:0x02136e44
     .data.pmf_Esp3D_a start:0x0213c6c4 end:0x0213c6d4
@@ -684,17 +684,17 @@ src/minigames/d_s_mg_hanachan_methods.cpp:
     .bss start:0x02142018 end:0x02142044
     .rodata.sHanaRoundPatterns start:0x0212e80c end:0x0212e820
     .rodata.sHanaFieldWigglerCounts start:0x0212e820 end:0x0212e848
-    .data.data_ov006_021374ac start:0x021374ac end:0x021374b0
-    .data.data_ov006_021374b8 start:0x021374b8 end:0x021374bc
-    .data.data_ov006_021374c4 start:0x021374c4 end:0x021374c8
-    .data.data_ov006_021374f4 start:0x021374f4 end:0x021374f8
+    .data.sWigglerSprite2 start:0x021374ac end:0x021374b0
+    .data.sWigglerSprite0 start:0x021374b8 end:0x021374bc
+    .data.sWigglerSprite1 start:0x021374c4 end:0x021374c8
+    .data.sWigglerSprite4 start:0x021374f4 end:0x021374f8
     .data.sHanaWigglerFieldSprites start:0x021375a0 end:0x021375a8
     .data.sHanaWigglerTargetSprites start:0x021375c0 end:0x021375cc
     .data.sHanaBackgroundPartsB start:0x021375dc end:0x021375e4
-    .data.data_ov006_021374b0 start:0x021374b0 end:0x021374b8
-    .data.data_ov006_021374bc start:0x021374bc end:0x021374c4
-    .data.data_ov006_021374c8 start:0x021374c8 end:0x021374d0
-    .data.data_ov006_021374f8 start:0x021374f8 end:0x02137500
+    .data.sWigglerSprite2Oam start:0x021374b0 end:0x021374b8
+    .data.sWigglerSprite0Oam start:0x021374bc end:0x021374c4
+    .data.sWigglerSprite1Oam start:0x021374c8 end:0x021374d0
+    .data.sWigglerSprite4Oam start:0x021374f8 end:0x02137500
     .data.sHanaWigglerFieldSprite1 start:0x02137590 end:0x02137598
     .data.sHanaWigglerFieldSprite0 start:0x02137598 end:0x021375a0
     .data.sHanaWigglerTargetSprite2 start:0x021375a8 end:0x021375b0

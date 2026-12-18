@@ -40,7 +40,7 @@
       "end": "0x0213c954"
     },
     {
-      "name": ".rodata.data_ov006_0212e57c",
+      "name": ".rodata.sEsp3DSlotTypes",
       "input_section": ".rodata",
       "start": "0x0212e57c",
       "end": "0x0212e580"
@@ -52,7 +52,7 @@
       "end": "0x0212e58c"
     },
     {
-      "name": ".rodata.data_ov006_0212e58c",
+      "name": ".rodata.sEsp3DRowStartTimers",
       "input_section": ".rodata",
       "start": "0x0212e58c",
       "end": "0x0212e594"
@@ -118,37 +118,37 @@
       "end": "0x02133a5c"
     },
     {
-      "name": ".data.data_ov006_02133f24",
+      "name": ".data.sEsp3DCardFaceSprites",
       "input_section": ".data",
       "start": "0x02133f24",
       "end": "0x02133f38"
     },
     {
-      "name": ".data.data_ov006_02133f38",
+      "name": ".data.sEsp3DCardFace3Oam",
       "input_section": ".data",
       "start": "0x02133f38",
       "end": "0x02133f50"
     },
     {
-      "name": ".data.data_ov006_02133f50",
+      "name": ".data.sEsp3DCardFace2Oam",
       "input_section": ".data",
       "start": "0x02133f50",
       "end": "0x02133f68"
     },
     {
-      "name": ".data.data_ov006_02133f68",
+      "name": ".data.sEsp3DCardFace1Oam",
       "input_section": ".data",
       "start": "0x02133f68",
       "end": "0x02133f80"
     },
     {
-      "name": ".data.data_ov006_02133f80",
+      "name": ".data.sEsp3DCardFace0Oam",
       "input_section": ".data",
       "start": "0x02133f80",
       "end": "0x02133f98"
     },
     {
-      "name": ".data.data_ov006_02133f98",
+      "name": ".data.sEsp3DCardFace4Oam",
       "input_section": ".data",
       "start": "0x02133f98",
       "end": "0x02133fb0"
@@ -740,42 +740,42 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133f24",
+      "symbol": "sEsp3DCardFaceSprites",
       "address": "0x02133f24",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133f38",
+      "symbol": "sEsp3DCardFace3Oam",
       "address": "0x02133f38",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133f50",
+      "symbol": "sEsp3DCardFace2Oam",
       "address": "0x02133f50",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133f68",
+      "symbol": "sEsp3DCardFace1Oam",
       "address": "0x02133f68",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133f80",
+      "symbol": "sEsp3DCardFace0Oam",
       "address": "0x02133f80",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133f98",
+      "symbol": "sEsp3DCardFace4Oam",
       "address": "0x02133f98",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -992,7 +992,7 @@
       "evidence": "compiler PMF literal for &dScMg3DEsp_c::Results (0x020e989c), emitted by __sinit_d_mg3d_esp_anim_set.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
-      "symbol": "data_ov006_0213c85c",
+      "symbol": "sEsp3DModelHomeMatrix",
       "address": "0x0213c85c",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1215,7 +1215,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov006_0212e57c",
+      "symbol": "sEsp3DSlotTypes",
       "address": "0x0212e57c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1229,7 +1229,7 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0212e58c",
+      "symbol": "sEsp3DRowStartTimers",
       "address": "0x0212e58c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1401,7 +1401,7 @@
           "firstDiff": null
         },
         {
-          "section": ".rodata.data_ov006_0212e57c",
+          "section": ".rodata.sEsp3DSlotTypes",
           "start": "0x0212e57c",
           "end": "0x0212e580",
           "differingBytes": 0,
@@ -1415,7 +1415,7 @@
           "firstDiff": null
         },
         {
-          "section": ".rodata.data_ov006_0212e58c",
+          "section": ".rodata.sEsp3DRowStartTimers",
           "start": "0x0212e58c",
           "end": "0x0212e594",
           "differingBytes": 0,
@@ -1492,42 +1492,42 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f24",
+          "section": ".data.sEsp3DCardFaceSprites",
           "start": "0x02133f24",
           "end": "0x02133f38",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f38",
+          "section": ".data.sEsp3DCardFace3Oam",
           "start": "0x02133f38",
           "end": "0x02133f50",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f50",
+          "section": ".data.sEsp3DCardFace2Oam",
           "start": "0x02133f50",
           "end": "0x02133f68",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f68",
+          "section": ".data.sEsp3DCardFace1Oam",
           "start": "0x02133f68",
           "end": "0x02133f80",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f80",
+          "section": ".data.sEsp3DCardFace0Oam",
           "start": "0x02133f80",
           "end": "0x02133f98",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f98",
+          "section": ".data.sEsp3DCardFace4Oam",
           "start": "0x02133f98",
           "end": "0x02133fb0",
           "differingBytes": 0,
@@ -1683,7 +1683,7 @@
             ]
           },
           {
-            "section": ".rodata.data_ov006_0212e57c",
+            "section": ".rodata.sEsp3DSlotTypes",
             "original": [
               101
             ],
@@ -1701,7 +1701,7 @@
             ]
           },
           {
-            "section": ".rodata.data_ov006_0212e58c",
+            "section": ".rodata.sEsp3DRowStartTimers",
             "original": [
               122
             ],
@@ -1800,7 +1800,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f24",
+            "section": ".data.sEsp3DCardFaceSprites",
             "original": [
               130
             ],
@@ -1809,7 +1809,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f38",
+            "section": ".data.sEsp3DCardFace3Oam",
             "original": [
               128
             ],
@@ -1818,7 +1818,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f50",
+            "section": ".data.sEsp3DCardFace2Oam",
             "original": [
               127
             ],
@@ -1827,7 +1827,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f68",
+            "section": ".data.sEsp3DCardFace1Oam",
             "original": [
               126
             ],
@@ -1836,7 +1836,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f80",
+            "section": ".data.sEsp3DCardFace0Oam",
             "original": [
               125
             ],
@@ -1845,7 +1845,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f98",
+            "section": ".data.sEsp3DCardFace4Oam",
             "original": [
               129
             ],
@@ -3356,51 +3356,51 @@
       "target_address": "0x02133a34"
     },
     {
-      "section": ".data.data_ov006_02133f24",
+      "section": ".data.sEsp3DCardFaceSprites",
       "source": "0x02133f34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f98",
+      "symbol": "sEsp3DCardFace4Oam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f98"
     },
     {
-      "section": ".data.data_ov006_02133f24",
+      "section": ".data.sEsp3DCardFaceSprites",
       "source": "0x02133f30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f38",
+      "symbol": "sEsp3DCardFace3Oam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f38"
     },
     {
-      "section": ".data.data_ov006_02133f24",
+      "section": ".data.sEsp3DCardFaceSprites",
       "source": "0x02133f2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f50",
+      "symbol": "sEsp3DCardFace2Oam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f50"
     },
     {
-      "section": ".data.data_ov006_02133f24",
+      "section": ".data.sEsp3DCardFaceSprites",
       "source": "0x02133f28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f68",
+      "symbol": "sEsp3DCardFace1Oam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f68"
     },
     {
-      "section": ".data.data_ov006_02133f24",
+      "section": ".data.sEsp3DCardFaceSprites",
       "source": "0x02133f24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f80",
+      "symbol": "sEsp3DCardFace0Oam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f80"

@@ -2,12 +2,6 @@
 /* dScMgRoulette_c -- Mushroom Roulette. Racers are dealt onto a spinning
  * board, the countdown runs, and each racer is paid by the tile it stops on.
  *
- * _ZTS15dScMgRoulette_c 0x0213e30c. _ZTI15dScMgRoulette_c 0x0213e300.
- * _ZTV15dScMgRoulette_c 0x0213e39c. The destructor is inline in the
- * header: D1 at 0x0210788c, D0 at 0x02107920, no D2. InitResources is the
- * key function.
- * 40 functions, .text 0x0210788c..0x0210a400.
- *
  * Functions are in reverse ROM order; do not reorder.
  */
 
@@ -114,8 +108,8 @@ void Mg_DrawNumberRotated(int, int, int, int, int, int, u16);
 
 int sRouletteResultsTimer;
 int sRouletteResultIndex = -1;
-/* Yaw for camera presets 1..3, stored as bytes so preset * 2 is a byte offset. */
-char data_ov006_0213e2e0[8] = {0x00, 0x08, 0x00, 0x08, 0x00, 0x10, 0x00, 0x00};
+/* Field of view of camera presets 1..3 (u16 each, read at preset * 2). */
+char sRouletteCameraPresetFov[8] = {0x00, 0x08, 0x00, 0x08, 0x00, 0x10, 0x00, 0x00};
 RouletteStrip *sRouletteStrips[4];
 void *sRouletteLandedRacer;
 extern int gGlobalTimer;
@@ -461,7 +455,7 @@ s32 dScMgRoulette_c::Render() {
             if (mPhase < 8) {
                 if (gGlobalTimer & 8) {
                     s16 idx = mBoard.mStopTile;
-                    Hud_RenderSprite(data_ov006_02138c18, sRouletteTiles[idx].x >> 12,
+                    Hud_RenderSprite(sRouletteStopTileMarkerSprite, sRouletteTiles[idx].x >> 12,
                                      sRouletteTiles[idx].y >> 12, -1, 1);
                 }
             }
@@ -485,19 +479,19 @@ s32 dScMgRoulette_c::Render() {
         s16 preset = mCameraPreset;
         if (preset != 0) {
             int off = preset * 0xc;
-            s16 angle = *(s16 *)(data_ov006_0213e2e0 + preset * 2);
+            s16 angle = *(s16 *)(sRouletteCameraPresetFov + preset * 2);
             {
-                int d1 = *(int *)(data_ov006_0213e354 + off);
-                int b1 = *(int *)(data_ov006_0213e350 + off);
-                int a1 = *(int *)(data_ov006_0213e34c + off);
+                int d1 = *(int *)(sRouletteCameraPresetPosZ + off);
+                int b1 = *(int *)(sRouletteCameraPresetPosY + off);
+                int a1 = *(int *)(sRouletteCameraPresetPosX + off);
                 mCamera.mPos.x = a1;
                 mCamera.mPos.y = b1;
                 mCamera.mPos.z = d1;
             }
             {
-                int f2 = *(int *)(data_ov006_0213e378 + off);
-                int e2 = *(int *)(data_ov006_0213e374 + off);
-                int d2 = *(int *)(data_ov006_0213e370 + off);
+                int f2 = *(int *)(sRouletteCameraPresetLookAtZ + off);
+                int e2 = *(int *)(sRouletteCameraPresetLookAtY + off);
+                int d2 = *(int *)(sRouletteCameraPresetLookAtX + off);
                 mCamera.mLookAt.x = d2;
                 mCamera.mLookAt.y = e2;
                 mCamera.mLookAt.z = f2;
@@ -1322,7 +1316,3 @@ void RouletteResults_Draw(void) {
    its address. */
 RouletteRacer::~RouletteRacer() {}
 
-/* The destructor pair, D1 at 0x0210788c and D0 at 0x02107920, is not
-   defined here. It is declared inline as the class's first member in
-   dScMgRoulette_c.h: that is the only form that makes the compiler emit D1
-   below D0 with no D2, as the cartridge has them. */

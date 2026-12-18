@@ -1,8 +1,8 @@
 {
   "id": "ov006/unit020bfec0",
   "module": "ov006",
-  "source": "src/minigames/unit020bfec0.cpp",
-  "promoted_source": "src/minigames/unit020bfec0.cpp",
+  "source": "src/minigames/d_mg_hosts.cpp",
+  "promoted_source": "src/minigames/d_mg_hosts.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -93,7 +93,7 @@
       "end": "0x0213aee8"
     },
     {
-      "name": ".data.data_ov006_0213aee8",
+      "name": ".data.sFlowerFaceInitialMatrix",
       "input_section": ".data",
       "start": "0x0213aee8",
       "end": "0x0213af18"
@@ -991,7 +991,7 @@
       "evidence": "compiler PMF literal for &FlowerFace::StateIdle (0x020c3ad8), emitted by FlowerFace::IsIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
-      "symbol": "data_ov006_0213aee8",
+      "symbol": "sFlowerFaceInitialMatrix",
       "address": "0x0213aee8",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1225,7 +1225,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aee8",
+          "section": ".data.sFlowerFaceInitialMatrix",
           "start": "0x0213aee8",
           "end": "0x0213af18",
           "differingBytes": 0,
@@ -1406,7 +1406,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aee8",
+            "section": ".data.sFlowerFaceInitialMatrix",
             "original": [
               68
             ],

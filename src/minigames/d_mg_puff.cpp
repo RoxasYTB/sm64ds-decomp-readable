@@ -1,19 +1,9 @@
 //cpp
-/* ov006 sprite pool, 0x020c8a30..0x020c8dd4.
- *
- * Three 0x20-byte Puff records at sPuffs. Jump, Jump2, Trampoline and
- * Trampoline2 reset the pool through Puff_ClearAll; dMgJump3DMario_c and
- * the Trampoline Mario unit claim records through Puff_Spawn.
- * No RTTI or vtable, so the record name is coined and the C entries keep
- * the names their callers use. Draw, Update and Clear act on one record and
- * are its members; the pool entries call them on each of sPuffs.
- *
- * The file defines the pool. mwcc builds sPuffs in this file's static
- * initializer (retail 0x0212f660) with __cxa_vec_ctor and registers the
- * array destructor __arraydtor, which it emits after the initializer.
- * The record's constructor and destructor are inline, so their used bodies
- * come after __arraydtor as on the cartridge (D1 0x020c8dcc, C1 0x020c8dd0).
- */
+/* The puff pool: three Puff records in sPuffs, the little smoke puffs of
+ * the Jump and Trampoline minigames. Those scenes reset the pool through
+ * Puff_ClearAll; dMgJump3DMario_c and the Trampoline Marios claim a puff
+ * through Puff_Spawn. Draw, Update and Clear act on one record; the pool
+ * functions call them on each puff. */
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/Approach.h"
