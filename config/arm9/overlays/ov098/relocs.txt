@@ -502,7 +502,7 @@ from:0x0213be94 kind:arm_call to:0x02037388 module:main
 from:0x0213bf00 kind:load to:0x0210da38 module:overlay(2)
 from:0x0213bf04 kind:load to:0x0213c91c module:overlay(98)
 from:0x0213bf18 kind:arm_call to:0x02043444 module:main
-from:0x0213bf24 kind:arm_call to:0x020aed98 module:overlays(2,7)
+from:0x0213bf24 kind:arm_call to:0x020aed98 module:overlay(2)
 from:0x0213bf34 kind:arm_call to:0x020149c8 module:main
 from:0x0213bf3c kind:arm_call to:0x02037430 module:main
 from:0x0213bf44 kind:arm_call to:0x02016d58 module:main

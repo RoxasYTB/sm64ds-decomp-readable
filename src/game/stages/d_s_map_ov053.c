@@ -65,16 +65,16 @@ extern char data_ov053_021123bc[12];
 extern Area sExMarioAreas;
 extern StandardEntry sExMarioArea0Objects[1];
 extern StandardEntry sExMarioEntrances[1];
-extern BMA_File data_ov053_021123f4;
-extern BTA_File data_ov053_02112404;
+extern BMA_File gKurikingMaterialAnimationFile;
+extern BTA_File gKurikingAngerTexSrtAnimation;
 extern BTA_File sExMarioArea0TexAnim;
-extern BTA_File data_ov053_02112434;
-extern BTA_File data_ov053_0211244c;
-extern BTA_File data_ov053_02112464;
+extern BTA_File gKurikingSerchWaitTexSrtAnimation;
+extern BTA_File gKurikingDamageTexSrtAnimation;
+extern BTA_File gKurikingDownStartTexSrtAnimation;
 extern ObjSubTable sExMarioObjSubTables[3];
-extern BTA_File data_ov053_02112494;
-extern BTA_File data_ov053_021124ac;
-extern BTA_File data_ov053_021124c4;
+extern BTA_File gKurikingUnplayedTexSrtAnimation;
+extern BTA_File gKurikingWalkTexSrtAnimation;
+extern BTA_File gKurikingDownTexSrtAnimation;
 extern ViewEntry sExMarioViews[2];
 extern LevelRec sExMarioLevelInfo;
 extern CLPS_Block64 sExMarioClps;
@@ -136,14 +136,14 @@ StandardEntry sExMarioEntrances[1] = {
     {0x0000, 0x0000, 0x03e8, 0x0546, 0x0000, (s16)0x8000, 0x0000, 0x0578},
 };
 
-BMA_File data_ov053_021123f4 = {90, 0, (u8 *)&data_ov053_0211194c[0],
+BMA_File gKurikingMaterialAnimationFile = {90, 0, (u8 *)&data_ov053_0211194c[0],
                                 1,  0, (BMAMaterialRecord *)&data_ov053_02111384[0]};
 
 StandardEntry sExMarioArea0Objects[1] = {
     {0x0012, 0x0000, 0x012c, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-BTA_File data_ov053_02112404 = {75,
+BTA_File gKurikingAngerTexSrtAnimation = {75,
                                 0,
                                 (fx32 *)&data_ov053_021111d8[0],
                                 (u16 *)&data_ov053_021111a4[0],
@@ -161,7 +161,7 @@ BTA_File sExMarioArea0TexAnim = {181,
                                 0,
                                 (BTAMaterialRecord *)&sExMarioArea0TexAnimMaterials[0]};
 
-BTA_File data_ov053_02112434 = {90,
+BTA_File gKurikingSerchWaitTexSrtAnimation = {90,
                                 0,
                                 (fx32 *)&data_ov053_021111d4[0],
                                 (u16 *)&data_ov053_021111b8[0],
@@ -170,7 +170,7 @@ BTA_File data_ov053_02112434 = {90,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021111fc[0]};
 
-BTA_File data_ov053_0211244c = {44,
+BTA_File gKurikingDamageTexSrtAnimation = {44,
                                 0,
                                 (fx32 *)&data_ov053_021111d0[0],
                                 (u16 *)&data_ov053_021111a8[0],
@@ -179,7 +179,7 @@ BTA_File data_ov053_0211244c = {44,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_02111234[0]};
 
-BTA_File data_ov053_02112464 = {30,
+BTA_File gKurikingDownStartTexSrtAnimation = {30,
                                 0,
                                 (fx32 *)&data_ov053_021111c0[0],
                                 (u16 *)&data_ov053_021111bc[0],
@@ -194,7 +194,7 @@ ObjSubTable sExMarioObjSubTables[3] = {
     {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExMarioEntrances[0]},
 };
 
-BTA_File data_ov053_02112494 = {63,
+BTA_File gKurikingUnplayedTexSrtAnimation = {63,
                                 0,
                                 (fx32 *)&data_ov053_021111dc[0],
                                 (u16 *)&data_ov053_021111b0[0],
@@ -203,7 +203,7 @@ BTA_File data_ov053_02112494 = {63,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021112a4[0]};
 
-BTA_File data_ov053_021124ac = {30,
+BTA_File gKurikingWalkTexSrtAnimation = {30,
                                 0,
                                 (fx32 *)&data_ov053_021111c4[0],
                                 (u16 *)&data_ov053_021111ac[0],
@@ -212,7 +212,7 @@ BTA_File data_ov053_021124ac = {30,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_0211134c[0]};
 
-BTA_File data_ov053_021124c4 = {8,
+BTA_File gKurikingDownTexSrtAnimation = {8,
                                 0,
                                 (fx32 *)&data_ov053_021111c8[0],
                                 (u16 *)&data_ov053_021111a0[0],

@@ -107,4 +107,4 @@ from:0x02111c64 kind:load to:0x02010130 module:main
 from:0x02111c68 kind:load to:0x0201012c module:main
 from:0x02111c6c kind:load to:0x02010124 module:main
 from:0x02111c70 kind:load to:0x020100dc module:main
-from:0x02111c74 kind:load to:0x020ee55c module:overlays(2,7)
+from:0x02111c74 kind:load to:0x020ee55c module:overlay(2)

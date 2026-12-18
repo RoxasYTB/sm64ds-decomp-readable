@@ -964,7 +964,7 @@
       "kind": "load",
       "symbol": "_ZN16daObjFallBlock_c15OnHitByMegaCharER7daPly_c",
       "addend": 0,
-      "target_module": "overlays(6,98)",
+      "target_module": "ov098",
       "target_address": "0x0213a284"
     },
     {
@@ -974,7 +974,7 @@
       "kind": "load",
       "symbol": "_ZN16daObjFallBlock_c6RenderEv",
       "addend": 0,
-      "target_module": "overlays(6,98)",
+      "target_module": "ov098",
       "target_address": "0x0213a314"
     },
     {
@@ -984,7 +984,7 @@
       "kind": "load",
       "symbol": "_ZN16daObjFallBlock_c8BehaviorEv",
       "addend": 0,
-      "target_module": "overlays(6,98)",
+      "target_module": "ov098",
       "target_address": "0x0213a36c"
     },
     {
@@ -994,7 +994,7 @@
       "kind": "load",
       "symbol": "_ZN16daObjFallBlock_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(6,98)",
+      "target_module": "ov098",
       "target_address": "0x0213a17c"
     },
     {

@@ -914,7 +914,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     },
     {
@@ -1004,7 +1004,7 @@
       "kind": "load",
       "symbol": "data_ov064_0211bbac",
       "addend": 0,
-      "target_module": "overlays(64,65)",
+      "target_module": "ov064",
       "target_address": "0x0211bbac"
     }
   ],

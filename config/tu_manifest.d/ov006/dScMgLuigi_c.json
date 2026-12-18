@@ -3047,7 +3047,7 @@
       "kind": "load",
       "symbol": "_ZN11dScMgBase_c12IsAltVariantEv",
       "addend": 0,
-      "target_module": "overlays(2,3,4,7)",
+      "target_module": "ov004",
       "target_address": "0x020ad660"
     }
   ]
