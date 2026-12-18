@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_SNOW_MT_ALL_BMD = 0x07bf,
+    ASSET_SNOW_MT_KCL = 0x07bd,
+    ASSET_SNOW_MT_ICG_BIN = 0x07c0,
+    ASSET_SNOW_MT_ICL_BIN = 0x07c1,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -341,10 +350,10 @@ FogEntry sSnowMtTeleportSources[2] = {
 
 LevelRec sSnowMtLevelInfo = {(struct CLPS_Block *)&sSnowMtClps,
                                 (struct ObjTable *)&sSnowMtObjTable,
-                                0x07bf,
-                                0x07bd,
-                                0x07c0,
-                                0x07c1,
+                                ASSET_SNOW_MT_ALL_BMD,
+                                ASSET_SNOW_MT_KCL,
+                                ASSET_SNOW_MT_ICG_BIN,
+                                ASSET_SNOW_MT_ICL_BIN,
                                 (struct Area *)&sSnowMtAreas,
                                 0x01,
                                 0x00,

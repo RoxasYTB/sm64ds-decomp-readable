@@ -49,6 +49,15 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum StarSelFileId {
+    FILE_OBJ_STAR_BMD = 0x8015,
+    FILE_OBJ_STAR_KARA_BMD = 0x8017,
+};
+
 extern "C" {
 extern unsigned char sStarSelectCharacterOrder[];
 extern unsigned short sStarSelectDecimalDivisors[];
@@ -916,8 +925,8 @@ s32 dScStarSel_c::InitResources() {
     GXS_DispOn();
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
-    models[0].LoadAndSetFile(0x8015, 1, -1);
-    models[1].LoadAndSetFile(0x8017, 1, -1);
+    models[0].LoadAndSetFile(FILE_OBJ_STAR_BMD, 1, -1);
+    models[1].LoadAndSetFile(FILE_OBJ_STAR_KARA_BMD, 1, -1);
     G2_SetBG0Priority(2);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_SetBG3Priority(0);

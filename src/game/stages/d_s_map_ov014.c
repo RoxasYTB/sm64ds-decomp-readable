@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_BOMBHEI_MAP_ALL_BMD = 0x06e5,
+    ASSET_BOMBHEI_MAP_KCL = 0x06e3,
+    ASSET_BOMBHEI_MAP_ICG_BIN = 0x06e6,
+    ASSET_BOMBHEI_MAP_ICL_BIN = 0x06e7,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern u16 sBombheiMapMinimapTiles[1];
@@ -82,10 +91,10 @@ struct PathDef sBombheiMapPaths[4] = {{0x0000, 0x0008, 0x00ff, 0x00ff, 0x007f},
 
 LevelRec sBombheiMapLevelInfo = {(struct CLPS_Block *)&sBombheiMapClps,
                                 (struct ObjTable *)&sBombheiMapObjTable,
-                                0x06e5,
-                                0x06e3,
-                                0x06e6,
-                                0x06e7,
+                                ASSET_BOMBHEI_MAP_ALL_BMD,
+                                ASSET_BOMBHEI_MAP_KCL,
+                                ASSET_BOMBHEI_MAP_ICG_BIN,
+                                ASSET_BOMBHEI_MAP_ICL_BIN,
                                 (struct Area *)&sBombheiMapAreas[0],
                                 0x0001,
                                 0x0000,

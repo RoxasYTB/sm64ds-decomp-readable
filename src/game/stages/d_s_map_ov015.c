@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_BATTAN_KING_MAP_ALL_BMD = 0x06e0,
+    ASSET_BATTAN_KING_MAP_KCL = 0x06de,
+    ASSET_BATTAN_KING_MAP_ICG_BIN = 0x06e1,
+    ASSET_BATTAN_KING_MAP_ICL_BIN = 0x06e2,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 extern const u16 sBattanKingMapArea0TexAnimRotations[1];
@@ -64,10 +73,10 @@ u16 sBattanKingMapMinimapTiles[1] = {0x06df};
 
 LevelRec sBattanKingMapLevelInfo = {(struct CLPS_Block *)&sBattanKingMapClps,
                                 (struct ObjTable *)&sBattanKingMapObjTable,
-                                0x06e0,
-                                0x06de,
-                                0x06e1,
-                                0x06e2,
+                                ASSET_BATTAN_KING_MAP_ALL_BMD,
+                                ASSET_BATTAN_KING_MAP_KCL,
+                                ASSET_BATTAN_KING_MAP_ICG_BIN,
+                                ASSET_BATTAN_KING_MAP_ICL_BIN,
                                 (struct Area *)&sBattanKingMapAreas,
                                 0x01,
                                 0x00,

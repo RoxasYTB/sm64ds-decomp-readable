@@ -6,6 +6,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_SNOW_KAMA_ALL_BMD = 0x07b5,
+    ASSET_SNOW_KAMA_KCL = 0x07b3,
+    ASSET_SNOW_KAMA_ICG_BIN = 0x07b6,
+    ASSET_SNOW_KAMA_ICL_BIN = 0x07b7,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -77,10 +86,10 @@ BTA_File sSnowKamaArea0TexAnim = {0x005b,
 
 LevelRec sSnowKamaLevelInfo = {(struct CLPS_Block *)&sSnowKamaClps,
                                 (struct ObjTable *)&sSnowKamaObjTable,
-                                0x07b5,
-                                0x07b3,
-                                0x07b6,
-                                0x07b7,
+                                ASSET_SNOW_KAMA_ALL_BMD,
+                                ASSET_SNOW_KAMA_KCL,
+                                ASSET_SNOW_KAMA_ICG_BIN,
+                                ASSET_SNOW_KAMA_ICL_BIN,
                                 (struct Area *)&sSnowKamaAreas[0],
                                 0x01,
                                 0x00,

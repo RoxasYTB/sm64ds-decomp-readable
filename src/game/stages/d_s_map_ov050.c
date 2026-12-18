@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    FILE_VS_CROSS_ALL_BMD = 0x9402,
+    FILE_VS_CROSS_KCL = 0x9400,
+    FILE_VS_CROSS_ICG_BIN = 0x9403,
+    FILE_VS_CROSS_ICL_BIN = 0x9404,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -50,10 +59,10 @@ PathNode sVsCrossPathNodes[4] = {
 
 LevelRec sVsCrossLevelInfo = {(struct CLPS_Block *)&sVsCrossClps,
                                 (struct ObjTable *)&sVsCrossObjTable,
-                                0x9402,
-                                0x9400,
-                                0x9403,
-                                0x9404,
+                                FILE_VS_CROSS_ALL_BMD,
+                                FILE_VS_CROSS_KCL,
+                                FILE_VS_CROSS_ICG_BIN,
+                                FILE_VS_CROSS_ICL_BIN,
                                 (struct Area *)&sVsCrossAreas[0],
                                 0x01,
                                 0x00,

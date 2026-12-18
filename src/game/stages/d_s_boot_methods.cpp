@@ -33,6 +33,20 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "private/controller_input.h"
 #include "nitro/pad/pad.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum BootFileId {
+    FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN = 0x9803,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN = 0xa00d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN = 0xa40d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN = 0xa80d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN = 0xac0d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN = 0xb00d,
+};
+
 extern "C" {
 extern dFdBrightness_c *gSceneFader;
 /* Whether the boot job InitResources starts has finished. d_s_boot's own
@@ -201,23 +215,24 @@ s32 dScBoot_c::Behavior() {
                     void *palette;
 
                     if (GetOwnerLanguage() == 5) {
-                        langFileID = 0xb00d;
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN;
                     } else if (GetOwnerLanguage() == 4) {
-                        langFileID = 0xac0d;
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN;
                     } else if (GetOwnerLanguage() == 3) {
-                        langFileID = 0xa80d;
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN;
                     } else if (GetOwnerLanguage() == 2) {
-                        langFileID = 0xa40d;
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN;
                     } else {
-                        langFileID = 0xa00d;
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN;
                     }
                     LoadCompressedFileAt(langFileID, G2S_GetBG1CharPtr());
-                    palette = LoadFile(0x9807);
+                    palette = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
                     GXS_LoadBGPltt(palette, 0, 0x1c0);
                     Deallocate(palette);
                     LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN,
                                          G2S_GetBG1ScrPtr());
-                    LoadCompressedFileAt(0x9803, (char *)G2S_GetBG1ScrPtr() + 0x800);
+                    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN,
+                                         (char *)G2S_GetBG1ScrPtr() + 0x800);
                     Message::DisplayBootConfirmText(0x29a);
                     mSelectedButton = 1;
                     UpdateButtonPalettes();

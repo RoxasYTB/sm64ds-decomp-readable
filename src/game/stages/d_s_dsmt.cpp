@@ -83,7 +83,7 @@ FileSaveData *DSMT_GetFileBuffer(int slot);
 void DSMT_SetFileBuffers(FileSaveData *files);
 int DSMT_SetPendingMusic(int musicId, unsigned int delayFrames);
 void DSMT_UpdateBootArgs(u32 saveSlot);
-int Menu_Update(u16 a0, u16 a1, u16 a2, u16 a3, int arg4);
+int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys);
 int Menu_UpdateDisplay(void);
 int IsStarCollected(int course, int star);
 void StartMinigameMenu(u8 returnToRecRoom);

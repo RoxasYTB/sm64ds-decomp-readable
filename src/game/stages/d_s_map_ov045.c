@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KOOPA2_MAP_ALL_BMD = 0x0782,
+    ASSET_KOOPA2_MAP_KCL = 0x077a,
+    ASSET_KOOPA2_MAP_ICG_BIN = 0x0783,
+    ASSET_KOOPA2_MAP_ICL_BIN = 0x0784,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 /* The fixed 0x20-byte collision-property record the platform actors hand to
@@ -129,10 +138,10 @@ BTA_File sKoopa2MapArea0TexAnim = {0x00c8,
 
 LevelRec sKoopa2MapLevelInfo = {(struct CLPS_Block *)&sKoopa2MapClps,
                                 &sKoopa2MapObjTable,
-                                0x0782,
-                                0x077a,
-                                0x0783,
-                                0x0784,
+                                ASSET_KOOPA2_MAP_ALL_BMD,
+                                ASSET_KOOPA2_MAP_KCL,
+                                ASSET_KOOPA2_MAP_ICG_BIN,
+                                ASSET_KOOPA2_MAP_ICL_BIN,
                                 &sKoopa2MapAreas[0],
                                 0x01,
                                 0x00,

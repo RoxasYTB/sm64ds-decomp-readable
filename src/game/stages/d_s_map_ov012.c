@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_CASTLE_B1_ALL_BMD = 0x0703,
+    ASSET_CASTLE_B1_KCL = 0x06fd,
+    ASSET_CASTLE_B1_ICG_BIN = 0x0704,
+    ASSET_CASTLE_B1_ICL_BIN = 0x0705,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sObjC0WaterTexAnimRotations[1];
@@ -168,10 +177,10 @@ BTA_File sCastleB1Area2TexAnim = {0x005b,
 
 LevelRec sCastleB1LevelInfo = {(struct CLPS_Block *)&sCastleB1Clps,
                                 (struct ObjTable *)&sCastleB1ObjTable,
-                                0x0703,
-                                0x06fd,
-                                0x0704,
-                                0x0705,
+                                ASSET_CASTLE_B1_ALL_BMD,
+                                ASSET_CASTLE_B1_KCL,
+                                ASSET_CASTLE_B1_ICG_BIN,
+                                ASSET_CASTLE_B1_ICL_BIN,
                                 (struct Area *)&sCastleB1Areas[0],
                                 0x0005,
                                 0x0000,

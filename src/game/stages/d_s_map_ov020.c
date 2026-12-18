@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_TERESA_HOUSE_ALL_BMD = 0x07d2,
+    ASSET_TERESA_HOUSE_KCL = 0x07cc,
+    ASSET_TERESA_HOUSE_ICG_BIN = 0x07d3,
+    ASSET_TERESA_HOUSE_ICL_BIN = 0x07d4,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -186,10 +195,10 @@ const BTAMaterialRecord sTeresaHouseArea2TexAnimMaterials[1] = {
 
 LevelRec sTeresaHouseLevelInfo = {(struct CLPS_Block *)&sTeresaHouseClps,
                                 (ObjTable *)&sTeresaHouseObjTable,
-                                0x07d2,
-                                0x07cc,
-                                0x07d3,
-                                0x07d4,
+                                ASSET_TERESA_HOUSE_ALL_BMD,
+                                ASSET_TERESA_HOUSE_KCL,
+                                ASSET_TERESA_HOUSE_ICG_BIN,
+                                ASSET_TERESA_HOUSE_ICL_BIN,
                                 (Area *)&sTeresaHouseAreas[0],
                                 0x07,
                                 0x00,

@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_SNOW_SLIDER_ALL_BMD = 0x07c4,
+    ASSET_SNOW_SLIDER_KCL = 0x07c2,
+    ASSET_SNOW_SLIDER_ICG_BIN = 0x07c5,
+    ASSET_SNOW_SLIDER_ICL_BIN = 0x07c6,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -269,10 +278,10 @@ StandardEntry sSnowSliderArea0Star4Objects[1] = {
 
 LevelRec sSnowSliderLevelInfo = {(struct CLPS_Block *)&sSnowSliderClps,
                                 (struct ObjTable *)&sSnowSliderObjTable,
-                                0x07c4,
-                                0x07c2,
-                                0x07c5,
-                                0x07c6,
+                                ASSET_SNOW_SLIDER_ALL_BMD,
+                                ASSET_SNOW_SLIDER_KCL,
+                                ASSET_SNOW_SLIDER_ICG_BIN,
+                                ASSET_SNOW_SLIDER_ICL_BIN,
                                 (struct Area *)&sSnowSliderAreas,
                                 0x01,
                                 0x00,

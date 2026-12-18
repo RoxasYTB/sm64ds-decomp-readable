@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_RAINBOW_CRUISE_ALL_BMD = 0x07ab,
+    ASSET_RAINBOW_CRUISE_KCL = 0x07a9,
+    ASSET_RAINBOW_CRUISE_ICG_BIN = 0x07ac,
+    ASSET_RAINBOW_CRUISE_ICL_BIN = 0x07ad,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -77,10 +86,10 @@ ObjSubTable sRainbowCruiseArea0ObjSubTables[3] = {
 LevelRec sRainbowCruiseLevelInfo = {
     (struct CLPS_Block *)&sRainbowCruiseClps,
     &sRainbowCruiseObjTable,
-    0x07ab,
-    0x07a9,
-    0x07ac,
-    0x07ad,
+    ASSET_RAINBOW_CRUISE_ALL_BMD,
+    ASSET_RAINBOW_CRUISE_KCL,
+    ASSET_RAINBOW_CRUISE_ICG_BIN,
+    ASSET_RAINBOW_CRUISE_ICL_BIN,
     (struct Area *)&sRainbowCruiseAreas[0],
     0x01,
     0x01,

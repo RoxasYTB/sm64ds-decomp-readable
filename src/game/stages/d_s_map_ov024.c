@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_DESERT_LAND_ALL_BMD = 0x0713,
+    ASSET_DESERT_LAND_KCL = 0x0711,
+    ASSET_DESERT_LAND_ICG_BIN = 0x0714,
+    ASSET_DESERT_LAND_ICL_BIN = 0x0715,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sTorTexAnimRotations[1];
@@ -303,10 +312,10 @@ ExitEntry sDesertLandExits[2] = {
 
 LevelRec sDesertLandLevelInfo = {(struct CLPS_Block *)&sDesertLandClps,
                                 (struct ObjTable *)&sDesertLandObjTable,
-                                0x0713,
-                                0x0711,
-                                0x0714,
-                                0x0715,
+                                ASSET_DESERT_LAND_ALL_BMD,
+                                ASSET_DESERT_LAND_KCL,
+                                ASSET_DESERT_LAND_ICG_BIN,
+                                ASSET_DESERT_LAND_ICL_BIN,
                                 (struct Area *)&sDesertLandAreas[0],
                                 0x0001,
                                 0x0000,

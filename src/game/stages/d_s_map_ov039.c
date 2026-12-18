@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_HABATAKE_ALL_BMD = 0x074d,
+    ASSET_HABATAKE_KCL = 0x074b,
+    ASSET_HABATAKE_ICG_BIN = 0x074e,
+    ASSET_HABATAKE_ICL_BIN = 0x074f,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -65,10 +74,10 @@ ObjSubTable sHabatakeArea0ObjSubTables[2] = {
 
 LevelRec sHabatakeLevelInfo = {(struct CLPS_Block *)&sHabatakeClps,
                                 (struct ObjTable *)&sHabatakeObjTable,
-                                0x074d,
-                                0x074b,
-                                0x074e,
-                                0x074f,
+                                ASSET_HABATAKE_ALL_BMD,
+                                ASSET_HABATAKE_KCL,
+                                ASSET_HABATAKE_ICG_BIN,
+                                ASSET_HABATAKE_ICL_BIN,
                                 (struct Area *)&sHabatakeAreas[0],
                                 0x01,
                                 0x00,

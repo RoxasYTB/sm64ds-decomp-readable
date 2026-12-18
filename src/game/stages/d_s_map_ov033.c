@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_TIBI_DEKA_T_ALL_BMD = 0x07ea,
+    ASSET_TIBI_DEKA_T_KCL = 0x07e8,
+    ASSET_TIBI_DEKA_T_ICG_BIN = 0x07eb,
+    ASSET_TIBI_DEKA_T_ICL_BIN = 0x07ec,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 extern const u16 sObjTtWaterTexAnimRotations[2];
@@ -190,10 +199,10 @@ BTA_File sObjTtWaterTexAnim = {0x005b,
 
 LevelRec sTibiDekaTLevelInfo = {(struct CLPS_Block *)&sTibiDekaTClps,
                                 (struct ObjTable *)&sTibiDekaTObjTable,
-                                0x07ea,
-                                0x07e8,
-                                0x07eb,
-                                0x07ec,
+                                ASSET_TIBI_DEKA_T_ALL_BMD,
+                                ASSET_TIBI_DEKA_T_KCL,
+                                ASSET_TIBI_DEKA_T_ICG_BIN,
+                                ASSET_TIBI_DEKA_T_ICL_BIN,
                                 (struct Area *)&sTibiDekaTAreas,
                                 0x01,
                                 0x00,

@@ -3852,3 +3852,9 @@ ov075	0x0211d014	data_ov075_0211d014	sWinTextSpritesFr	sWinTextSpritesByLanguage
 ov075	0x0211d0c4	data_ov075_0211d0c4	sWinTextSpritesDe	sWinTextSpritesByLanguage[2] (German)
 ov075	0x0211cda4	data_ov075_0211cda4	sWinTextSpritesIt	sWinTextSpritesByLanguage[3] (Italian)
 ov075	0x0211d2ac	data_ov075_0211d2ac	sWinTextSpritesEs	sWinTextSpritesByLanguage[4] (Spanish)
+ov075	0x0211d948	data_ov075_0211d948	sIconHalfExtents	half extents of the entry icons, one row per icon type (dScEntry_c::icon_c::Place)
+ov075	0x0211d72c	data_ov075_0211d72c	sSoundCaptionHalfExtentsByLanguage	icon type 5: the caption of the sound-mode row (y 56, EnterSoundSettings), width per language
+ov075	0x0211d740	data_ov075_0211d740	sBacklightCaptionHalfExtentsByLanguage	icon type 6: the caption of the backlight row (y 104, EnterSoundSettings), width per language
+ov075	0x0211d754	data_ov075_0211d754	sCenterButtonHalfExtentsByLanguage	icon type 11: the bottom button at x 128, y 168 in both settings screens, width per language
+ov075	0x0211b5d4	data_ov075_0211b5d4	sLeftButtonXByLanguage	x of the icon type 12 button left of the centre one (y 168), where the selection cursor goes too
+ov075	0x0211d920	data_ov075_0211d920	sEntryPlayerSyncBehaviorStep	the behavior slot of sEntryPlayerSyncSteps (interior label)

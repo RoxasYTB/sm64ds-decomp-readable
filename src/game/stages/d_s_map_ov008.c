@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_TEST_MAP_ALL_BMD = 0x07d7,
+    ASSET_TEST_MAP_KCL = 0x07d5,
+    ASSET_TEST_MAP_ICG_BIN = 0x07d8,
+    ASSET_TEST_MAP_ICL_BIN = 0x07d9,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -62,10 +71,10 @@ struct PathDef sTestMapPaths[3] = {
 
 LevelRec sTestMapLevelInfo = {(struct CLPS_Block *)&sTestMapClps,
                                 (struct ObjTable *)&sTestMapObjTable,
-                                0x07d7,
-                                0x07d5,
-                                0x07d8,
-                                0x07d9,
+                                ASSET_TEST_MAP_ALL_BMD,
+                                ASSET_TEST_MAP_KCL,
+                                ASSET_TEST_MAP_ICG_BIN,
+                                ASSET_TEST_MAP_ICL_BIN,
                                 (struct Area *)&sTestMapAreas,
                                 0x01,
                                 0x01,

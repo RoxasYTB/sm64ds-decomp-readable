@@ -5,6 +5,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_SUISOU_ALL_BMD = 0x07c9,
+    ASSET_SUISOU_KCL = 0x07c7,
+    ASSET_SUISOU_ICG_BIN = 0x07ca,
+    ASSET_SUISOU_ICL_BIN = 0x07cb,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -51,10 +60,10 @@ u8 sSuisouFog[16] = {
 
 LevelRec sSuisouLevelInfo = {(struct CLPS_Block *)&sSuisouClps,
                                 (struct ObjTable *)&sSuisouObjTable,
-                                0x07c9,
-                                0x07c7,
-                                0x07ca,
-                                0x07cb,
+                                ASSET_SUISOU_ALL_BMD,
+                                ASSET_SUISOU_KCL,
+                                ASSET_SUISOU_ICG_BIN,
+                                ASSET_SUISOU_ICL_BIN,
                                 (struct Area *)&sSuisouAreas[0],
                                 0x01,
                                 0x00,

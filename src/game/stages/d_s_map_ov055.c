@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_EX_LUIGI_ALL_BMD = 0x0720,
+    ASSET_EX_LUIGI_KCL = 0x071e,
+    ASSET_EX_LUIGI_ICG_BIN = 0x0721,
+    ASSET_EX_LUIGI_ICL_BIN = 0x0722,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 extern u16 sExLuigiMinimapTiles[1];
@@ -60,10 +69,10 @@ ViewEntry sExLuigiViews[2] = {
 
 LevelRec sExLuigiLevelInfo = {(struct CLPS_Block *)&sExLuigiClps,
                                 &sExLuigiObjTable,
-                                0x0720,
-                                0x071e,
-                                0x0721,
-                                0x0722,
+                                ASSET_EX_LUIGI_ALL_BMD,
+                                ASSET_EX_LUIGI_KCL,
+                                ASSET_EX_LUIGI_ICG_BIN,
+                                ASSET_EX_LUIGI_ICL_BIN,
                                 &sExLuigiAreas[0],
                                 0x01,
                                 0x00,

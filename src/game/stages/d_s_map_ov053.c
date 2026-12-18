@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_EX_MARIO_ALL_BMD = 0x072e,
+    ASSET_EX_MARIO_KCL = 0x072c,
+    ASSET_EX_MARIO_ICG_BIN = 0x072f,
+    ASSET_EX_MARIO_ICL_BIN = 0x0730,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -229,10 +238,10 @@ ViewEntry sExMarioViews[2] = {
 
 LevelRec sExMarioLevelInfo = {(struct CLPS_Block *)&sExMarioClps,
                                 (struct ObjTable *)&sExMarioObjTable,
-                                0x072e,
-                                0x072c,
-                                0x072f,
-                                0x0730,
+                                ASSET_EX_MARIO_ALL_BMD,
+                                ASSET_EX_MARIO_KCL,
+                                ASSET_EX_MARIO_ICG_BIN,
+                                ASSET_EX_MARIO_ICL_BIN,
                                 (struct Area *)&sExMarioAreas,
                                 0x01,
                                 0x01,

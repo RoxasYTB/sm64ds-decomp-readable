@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_HORISOKO_ALL_BMD = 0x075c,
+    ASSET_HORISOKO_KCL = 0x075a,
+    ASSET_HORISOKO_ICG_BIN = 0x075d,
+    ASSET_HORISOKO_ICL_BIN = 0x075e,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -60,10 +69,10 @@ PathNode sHorisokoPathNodes[4] = {
 
 LevelRec sHorisokoLevelInfo = {(struct CLPS_Block *)&sHorisokoClps,
                                 (struct ObjTable *)&sHorisokoObjTable,
-                                0x075c,
-                                0x075a,
-                                0x075d,
-                                0x075e,
+                                ASSET_HORISOKO_ALL_BMD,
+                                ASSET_HORISOKO_KCL,
+                                ASSET_HORISOKO_ICG_BIN,
+                                ASSET_HORISOKO_ICL_BIN,
                                 (struct Area *)&sHorisokoAreas[0],
                                 0x01,
                                 0x01,

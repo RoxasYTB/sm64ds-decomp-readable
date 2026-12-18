@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_RAINBOW_MARIO_ALL_BMD = 0x07b0,
+    ASSET_RAINBOW_MARIO_KCL = 0x07ae,
+    ASSET_RAINBOW_MARIO_ICG_BIN = 0x07b1,
+    ASSET_RAINBOW_MARIO_ICL_BIN = 0x07b2,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -51,10 +60,10 @@ ObjSubTable sRainbowMarioArea0ObjSubTables[2] = {
 
 LevelRec sRainbowMarioLevelInfo = {(struct CLPS_Block *)&sRainbowMarioClps,
                                 (struct ObjTable *)&sRainbowMarioObjTable,
-                                0x07b0,
-                                0x07ae,
-                                0x07b1,
-                                0x07b2,
+                                ASSET_RAINBOW_MARIO_ALL_BMD,
+                                ASSET_RAINBOW_MARIO_KCL,
+                                ASSET_RAINBOW_MARIO_ICG_BIN,
+                                ASSET_RAINBOW_MARIO_ICL_BIN,
                                 (struct Area *)&sRainbowMarioAreas[0],
                                 0x01,
                                 0x00,

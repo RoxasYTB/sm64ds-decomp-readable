@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_WATER_LAND_ALL_BMD = 0x07f5,
+    ASSET_WATER_LAND_KCL = 0x07f3,
+    ASSET_WATER_LAND_ICG_BIN = 0x07f6,
+    ASSET_WATER_LAND_ICL_BIN = 0x07f7,
+};
+
 /* The compiler buckets globals by ascending sizeof and emits each bucket in
  * its own order; the definitions below are arranged so the emitted object
  * file's section order equals the ROM's address order.
@@ -170,10 +179,10 @@ StandardEntry sWaterLandArea0Star4Objects[1] = {
 LevelRec sWaterLandLevelInfo = {
     (struct CLPS_Block *)&sWaterLandClps,
     &sWaterLandObjTable,
-    0x07f5,
-    0x07f3,
-    0x07f6,
-    0x07f7,
+    ASSET_WATER_LAND_ALL_BMD,
+    ASSET_WATER_LAND_KCL,
+    ASSET_WATER_LAND_ICG_BIN,
+    ASSET_WATER_LAND_ICL_BIN,
     &sWaterLandAreas[0],
     0x02,
     0x00,

@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KOOPA3_MAP_ALL_BMD = 0x0792,
+    ASSET_KOOPA3_MAP_KCL = 0x078a,
+    ASSET_KOOPA3_MAP_ICG_BIN = 0x0793,
+    ASSET_KOOPA3_MAP_ICL_BIN = 0x0794,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -80,10 +89,10 @@ PathNode sKoopa3MapPathNodes[4] = {
 
 LevelRec sKoopa3MapLevelInfo = {(struct CLPS_Block *)&sKoopa3MapClps,
                                 &sKoopa3MapObjTable,
-                                0x0792,
-                                0x078a,
-                                0x0793,
-                                0x0794,
+                                ASSET_KOOPA3_MAP_ALL_BMD,
+                                ASSET_KOOPA3_MAP_KCL,
+                                ASSET_KOOPA3_MAP_ICG_BIN,
+                                ASSET_KOOPA3_MAP_ICL_BIN,
                                 &sKoopa3MapAreas[0],
                                 0x01,
                                 0x00,

@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_DESERT_PY_ALL_BMD = 0x071b,
+    ASSET_DESERT_PY_KCL = 0x0716,
+    ASSET_DESERT_PY_ICG_BIN = 0x071c,
+    ASSET_DESERT_PY_ICL_BIN = 0x071d,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sDesertPyArea0TexAnimRotations[1];
@@ -139,10 +148,10 @@ Area sDesertPyAreas[2] = {
 
 LevelRec sDesertPyLevelInfo = {(struct CLPS_Block *)&sDesertPyClps,
                                 (struct ObjTable *)&sDesertPyObjTable,
-                                0x071b,
-                                0x0716,
-                                0x071c,
-                                0x071d,
+                                ASSET_DESERT_PY_ALL_BMD,
+                                ASSET_DESERT_PY_KCL,
+                                ASSET_DESERT_PY_ICG_BIN,
+                                ASSET_DESERT_PY_ICL_BIN,
                                 (struct Area *)&sDesertPyAreas[0],
                                 0x0002,
                                 0x0000,

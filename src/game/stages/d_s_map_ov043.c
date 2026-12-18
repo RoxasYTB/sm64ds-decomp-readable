@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KOOPA1_MAP_ALL_BMD = 0x0772,
+    ASSET_KOOPA1_MAP_KCL = 0x076f,
+    ASSET_KOOPA1_MAP_ICG_BIN = 0x0773,
+    ASSET_KOOPA1_MAP_ICL_BIN = 0x0774,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -59,10 +68,10 @@ ExitEntry sKoopa1MapExits[1] = {
 LevelRec sKoopa1MapLevelInfo = {
     (struct CLPS_Block *)&sKoopa1MapClps,
     &sKoopa1MapObjTable,
-    0x0772,
-    0x076f,
-    0x0773,
-    0x0774,
+    ASSET_KOOPA1_MAP_ALL_BMD,
+    ASSET_KOOPA1_MAP_KCL,
+    ASSET_KOOPA1_MAP_ICG_BIN,
+    ASSET_KOOPA1_MAP_ICL_BIN,
     (struct Area *)&sKoopa1MapAreas[0],
     0x01,
     0x00,

@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    FILE_VS_ISLAND_ALL_BMD = 0x8c02,
+    FILE_VS_ISLAND_KCL = 0x8c00,
+    FILE_VS_ISLAND_ICG_BIN = 0x8c03,
+    FILE_VS_ISLAND_ICL_BIN = 0x8c04,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -87,10 +96,10 @@ const BTAMaterialRecord sVsIslandArea0TexAnimMaterials[1] = {{0xffff,
 
 LevelRec sVsIslandLevelInfo = {(struct CLPS_Block *)&sVsIslandClps,
                                 (struct ObjTable *)&sVsIslandObjTable,
-                                0x8c02,
-                                0x8c00,
-                                0x8c03,
-                                0x8c04,
+                                FILE_VS_ISLAND_ALL_BMD,
+                                FILE_VS_ISLAND_KCL,
+                                FILE_VS_ISLAND_ICG_BIN,
+                                FILE_VS_ISLAND_ICL_BIN,
                                 (struct Area *)&sVsIslandAreas[0],
                                 0x01,
                                 0x00,

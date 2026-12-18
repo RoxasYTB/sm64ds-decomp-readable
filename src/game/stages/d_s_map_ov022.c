@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_FIRE_LAND_ALL_BMD = 0x0742,
+    ASSET_FIRE_LAND_KCL = 0x0740,
+    ASSET_FIRE_LAND_ICG_BIN = 0x0743,
+    ASSET_FIRE_LAND_ICL_BIN = 0x0744,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sFireLandArea0TexAnimRotations[1];
@@ -139,10 +148,10 @@ PathNode sFireLandPathNodes[4] = {{0x044c, 0x0000, (s16)0xee6c},
 
 LevelRec sFireLandLevelInfo = {(struct CLPS_Block *)&sFireLandClps,
                                 (struct ObjTable *)&sFireLandObjTable,
-                                0x0742,
-                                0x0740,
-                                0x0743,
-                                0x0744,
+                                ASSET_FIRE_LAND_ALL_BMD,
+                                ASSET_FIRE_LAND_KCL,
+                                ASSET_FIRE_LAND_ICG_BIN,
+                                ASSET_FIRE_LAND_ICL_BIN,
                                 (struct Area *)&sFireLandAreas[0],
                                 0x0001,
                                 0x0000,

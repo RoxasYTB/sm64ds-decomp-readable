@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_CAVE_ALL_BMD = 0x0709,
+    ASSET_CAVE_KCL = 0x0706,
+    ASSET_CAVE_ICG_BIN = 0x070a,
+    ASSET_CAVE_ICL_BIN = 0x070b,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 extern u16 sCaveMinimapTiles[2];
@@ -203,10 +212,10 @@ BTA_File sCaveArea5TexAnim = {0x00b5,
 
 LevelRec sCaveLevelInfo = {(struct CLPS_Block *)&sCaveClps,
                                 (struct ObjTable *)&sCaveObjTable,
-                                0x0709,
-                                0x0706,
-                                0x070a,
-                                0x070b,
+                                ASSET_CAVE_ALL_BMD,
+                                ASSET_CAVE_KCL,
+                                ASSET_CAVE_ICG_BIN,
+                                ASSET_CAVE_ICL_BIN,
                                 (struct Area *)&sCaveAreas,
                                 0x08,
                                 0x00,

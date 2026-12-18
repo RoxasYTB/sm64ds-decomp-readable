@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KAIZOKU_SHIP_ALL_BMD = 0x0766,
+    ASSET_KAIZOKU_SHIP_KCL = 0x0764,
+    ASSET_KAIZOKU_SHIP_ICG_BIN = 0x0767,
+    ASSET_KAIZOKU_SHIP_ICL_BIN = 0x0768,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -84,10 +93,10 @@ BTA_File sObjKsWaterTexAnim = {
 LevelRec sKaizokuShipLevelInfo = {
     (struct CLPS_Block *)&sKaizokuShipClps,
     &sKaizokuShipObjTable,
-    0x0766,
-    0x0764,
-    0x0767,
-    0x0768,
+    ASSET_KAIZOKU_SHIP_ALL_BMD,
+    ASSET_KAIZOKU_SHIP_KCL,
+    ASSET_KAIZOKU_SHIP_ICG_BIN,
+    ASSET_KAIZOKU_SHIP_ICL_BIN,
     &sKaizokuShipAreas[0],
     0x01,
     0x00,

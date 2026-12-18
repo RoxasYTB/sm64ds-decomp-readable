@@ -45,6 +45,35 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum EntObjFileId {
+    FILE_Y_HEAD_EAT_BCA = 0x8043,
+    FILE_Y_RUN_BCA = 0x8048,
+    FILE_Y_TX_SLEEP_WAIT_BTP = 0x804e,
+    FILE_Y_TX_WAIT_BTP = 0x804f,
+    FILE_Y_WAIT_BCA = 0x8050,
+    FILE_Y_WALK_BCA = 0x8051,
+    FILE_JUMP_BCA = 0x8078,
+    FILE_YOSHI_HEAD_BMD = 0x80c2,
+    FILE_YOSHI_MODEL_BMD = 0x80c4,
+    FILE_ARROW_BCA = 0x8416,
+    FILE_ARROW_BMD = 0x8417,
+    FILE_Y_VS_HAND_UP_BCA = 0x8419,
+    FILE_Y_VS_HANDUP_WAIT_BCA = 0x841a,
+    FILE_Y_VS_LOSE_A_BCA = 0x841b,
+    FILE_Y_VS_LOSE_B_BCA = 0x841c,
+    FILE_Y_VS_LOSE_C_BCA = 0x841d,
+    FILE_Y_VS_WAIT_1P_BCA = 0x841e,
+    FILE_Y_VS_WAIT_2P_BCA = 0x8420,
+    FILE_Y_VS_WAIT_3P_BCA = 0x8422,
+    FILE_Y_VS_WAIT_4P_BCA = 0x8424,
+    FILE_Y_VS_WIN_WAIT_BCA = 0x8426,
+    FILE_E3_START_MAP_R00_BMD = 0x9c05,
+};
+
 struct BTP_File;
 
 namespace Particle {
@@ -922,28 +951,28 @@ UnknownVsPlayer::UnknownVsPlayer() {}
 /* The twenty-two file-scope resource handles, in retail initializer order:
    four model files, sixteen animation files, then two texture-sequence
    files. */
-ModelFile sE3StartMapR00Model(0x9c05);
-ModelFile sArrowModel(0x8417);
-AnimFile sArrowAnim(0x8416);
-ModelFile sEntObjYoshiModel(0x80c4);
-ModelFile sEntObjYoshiHeadModel(0x80c2);
-AnimFile sEntObjYHeadEatAnim(0x8043);
-AnimFile sEntObjYVsWait1PAnim(0x841e);
-AnimFile sEntObjYVsWait2PAnim(0x8420);
-AnimFile sEntObjYVsWait3PAnim(0x8422);
-AnimFile sEntObjYVsWait4PAnim(0x8424);
-AnimFile sEntObjYVsHandUpAnim(0x8419);
-AnimFile sEntObjYVsHandupWaitAnim(0x841a);
-AnimFile sEntObjYVsWinWaitAnim(0x8426);
-AnimFile sEntObjYVsLoseAAnim(0x841b);
-AnimFile sEntObjYVsLoseBAnim(0x841c);
-AnimFile sEntObjYVsLoseCAnim(0x841d);
-AnimFile sEntObjYWaitAnim(0x8050);
-AnimFile sEntObjYWalkAnim(0x8051);
-AnimFile sEntObjYRunAnim(0x8048);
-AnimFile sEntObjJumpAnim(0x8078);
-TexSeqFile sEntObjYTxWaitTexSeq(0x804f);
-TexSeqFile sEntObjYTxSleepWaitTexSeq(0x804e);
+ModelFile sE3StartMapR00Model(FILE_E3_START_MAP_R00_BMD);
+ModelFile sArrowModel(FILE_ARROW_BMD);
+AnimFile sArrowAnim(FILE_ARROW_BCA);
+ModelFile sEntObjYoshiModel(FILE_YOSHI_MODEL_BMD);
+ModelFile sEntObjYoshiHeadModel(FILE_YOSHI_HEAD_BMD);
+AnimFile sEntObjYHeadEatAnim(FILE_Y_HEAD_EAT_BCA);
+AnimFile sEntObjYVsWait1PAnim(FILE_Y_VS_WAIT_1P_BCA);
+AnimFile sEntObjYVsWait2PAnim(FILE_Y_VS_WAIT_2P_BCA);
+AnimFile sEntObjYVsWait3PAnim(FILE_Y_VS_WAIT_3P_BCA);
+AnimFile sEntObjYVsWait4PAnim(FILE_Y_VS_WAIT_4P_BCA);
+AnimFile sEntObjYVsHandUpAnim(FILE_Y_VS_HAND_UP_BCA);
+AnimFile sEntObjYVsHandupWaitAnim(FILE_Y_VS_HANDUP_WAIT_BCA);
+AnimFile sEntObjYVsWinWaitAnim(FILE_Y_VS_WIN_WAIT_BCA);
+AnimFile sEntObjYVsLoseAAnim(FILE_Y_VS_LOSE_A_BCA);
+AnimFile sEntObjYVsLoseBAnim(FILE_Y_VS_LOSE_B_BCA);
+AnimFile sEntObjYVsLoseCAnim(FILE_Y_VS_LOSE_C_BCA);
+AnimFile sEntObjYWaitAnim(FILE_Y_WAIT_BCA);
+AnimFile sEntObjYWalkAnim(FILE_Y_WALK_BCA);
+AnimFile sEntObjYRunAnim(FILE_Y_RUN_BCA);
+AnimFile sEntObjJumpAnim(FILE_JUMP_BCA);
+TexSeqFile sEntObjYTxWaitTexSeq(FILE_Y_TX_WAIT_BTP);
+TexSeqFile sEntObjYTxSleepWaitTexSeq(FILE_Y_TX_SLEEP_WAIT_BTP);
 
 /* The entry-stage object's base profile: the factory, then the same priority
    in both halfwords. */

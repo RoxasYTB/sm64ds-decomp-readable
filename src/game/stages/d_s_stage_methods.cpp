@@ -89,6 +89,49 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #include "msl/string.h"
 #include "nitro/mi/memory.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum StageFileId {
+    FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
+    FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN = 0x9802,
+    FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN = 0x9803,
+    FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN = 0x9804,
+    FILE_D_2D_TOUCH_AREA_MODEAB_NSC_BIN = 0x9805,
+    FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN = 0x9806,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN = 0x9808,
+    FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN = 0x9809,
+    FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN = 0x980a,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN = 0x980b,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN = 0xa001,
+    FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN = 0xa009,
+    FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN = 0xa00b,
+    FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN = 0xa00d,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN = 0xa00f,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN = 0xa401,
+    FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN = 0xa409,
+    FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN = 0xa40b,
+    FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN = 0xa40d,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN = 0xa40f,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN = 0xa801,
+    FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN = 0xa809,
+    FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN = 0xa80b,
+    FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN = 0xa80d,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN = 0xa80f,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN = 0xac01,
+    FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN = 0xac09,
+    FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN = 0xac0b,
+    FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN = 0xac0d,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN = 0xac0f,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN = 0xb001,
+    FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN = 0xb009,
+    FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN = 0xb00b,
+    FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN = 0xb00d,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN = 0xb00f,
+};
+
 struct OamAttr;
 
 /* Definition order is the static-init order. The callback's implicit
@@ -588,7 +631,7 @@ void DeathTable_SetBit(s32 id);
 u32 DeathTable_GetBit(s32 id);
 void GiveVsStars(int idx, int delta);
 void ClearSpikeBomb(int idx);
-void SetStarMarker(int i, dActor_c *actor, int v2);
+void SetStarMarker(int i, dActor_c *actor, int markerType);
 void CollectStarInCurLevel(s32 starID);
 s32 IsStarCollectedInCurLevel(s32 starID);
 signed char NumRedCoins(void);
@@ -768,22 +811,22 @@ void dScStage_c::VE_Init() {
     G2S_SetBlendBrightness(b | 0x20, -7);
 }
 void dScStage_c::RenderBouncingArrows() {
-    int r4;
-    unsigned char A;
+    int arrowY;
+    unsigned char paused;
     if (gFrameStep == 1) {
-        r4 = (gGlobalTimer & 0x10) ? 0xae : 0xb0;
+        arrowY = (gGlobalTimer & 0x10) ? 0xae : 0xb0;
     } else {
-        r4 = (gGlobalTimer & 8) ? 0xae : 0xb0;
+        arrowY = (gGlobalTimer & 8) ? 0xae : 0xb0;
     }
-    A = gGamePaused;
-    if ((A == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
-        (A != 0 && (unsigned char)(sPauseState + 0xf7) <= 2u)) {
-        OAM::Render(0, OAM::BOUNCING_ARROW, 64, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 128, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 192, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+    paused = gGamePaused;
+    if ((paused == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
+        (paused != 0 && (unsigned char)(sPauseState + 0xf7) <= 2u)) {
+        OAM::Render(0, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
     } else {
-        OAM::Render(0, OAM::BOUNCING_ARROW, 12, r4, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 244, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 12, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, 244, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
     }
 }
 void dScStage_c::LC_Render() {
@@ -1977,27 +2020,37 @@ void dScStage_c::PS_Update() {
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         if (sPausedWithSelect != 0) {
             if (GetOwnerLanguage() == 5) {
-                LoadCompressedFileAt(0xb001, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else if (GetOwnerLanguage() == 4) {
-                LoadCompressedFileAt(0xac01, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else if (GetOwnerLanguage() == 3) {
-                LoadCompressedFileAt(0xa801, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else if (GetOwnerLanguage() == 2) {
-                LoadCompressedFileAt(0xa401, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else {
-                LoadCompressedFileAt(0xa001, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             }
         } else {
             if (GetOwnerLanguage() == 5) {
-                LoadCompressedFileAt(0xb009, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else if (GetOwnerLanguage() == 4) {
-                LoadCompressedFileAt(0xac09, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else if (GetOwnerLanguage() == 3) {
-                LoadCompressedFileAt(0xa809, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else if (GetOwnerLanguage() == 2) {
-                LoadCompressedFileAt(0xa409, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             } else {
-                LoadCompressedFileAt(0xa009, G2S_GetBG1ScrPtr());
+                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+                                     G2S_GetBG1ScrPtr());
             }
         }
         sMenuButtonTileOffsets[0] = 0x80;
@@ -2160,14 +2213,14 @@ void dScStage_c::PS_Update() {
             }
         } else {
             int t = 0;
-            u8 a0 = gTouchInfo[slot].held;
-            if (a0 != 0) {
+            u8 touchHeld = gTouchInfo[slot].held;
+            if (touchHeld != 0) {
                 if (gTouchInfo[slot].edge != 0)
                     t = 1;
             }
             if ((t != 0 && relx < firstw && (u8)(ty - 152) < 32) ||
-                (sPausedWithSelect == 0 && IsTouchPressed(a0, slot) && (u8)(tx - 216) < 32 &&
-                 (u8)(ty - 152) < 32) ||
+                (sPausedWithSelect == 0 && IsTouchPressed(touchHeld, slot) &&
+                 (u8)(tx - 216) < 32 && (u8)(ty - 152) < 32) ||
                 IsButtonInputValid() != 0) {
                 if (relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32 &&
                     IsButtonInputValid() != 0) {
@@ -3202,9 +3255,9 @@ extern "C" int AddSpikeBomb(dActor_c *p) {
     return -1;
 }
 
-void SetStarMarker(int i, dActor_c *actor, int v2) {
+void SetStarMarker(int i, dActor_c *actor, int markerType) {
     STAR_MARKERS[i] = actor;
-    gStarMarkerTypes[i] = v2;
+    gStarMarkerTypes[i] = markerType;
 }
 
 extern "C" void OpenCannonInCurLevel(void) {
@@ -4858,21 +4911,21 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     if (vsMode == 0) {
         LoadFont(0);
         if (GetOwnerLanguage() == 5) {
-            LoadCompressedFileAt(0xb00f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
         } else if (GetOwnerLanguage() == 4) {
-            LoadCompressedFileAt(0xac0f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
         } else if (GetOwnerLanguage() == 3) {
-            LoadCompressedFileAt(0xa80f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
         } else if (GetOwnerLanguage() == 2) {
-            LoadCompressedFileAt(0xa40f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
         } else {
-            LoadCompressedFileAt(0xa00f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
         }
-        LoadFileAt(0x980b, (void *)HW_BG_PLTT);
+        LoadFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
         screenMap = (char *)G2_GetBG2ScrPtr();
-        LoadCompressedFileAt(0x9808, screenMap);
-        LoadCompressedFileAt(0x9809, screenMap + 0x800);
-        LoadCompressedFileAt(0x980a, screenMap + 0x1000);
+        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, screenMap);
+        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screenMap + 0x800);
+        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screenMap + 0x1000);
         LoadControllerModeText(0x280);
     } else {
         LoadFont3D();
@@ -4925,62 +4978,67 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
                           GX_BG_CHARBASE_0x00000);
 
     if (GetOwnerLanguage() == 5) {
-        LoadCompressedFileAt(0xb00d, G2S_GetBG0CharPtr());
+        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN, G2S_GetBG0CharPtr());
     } else if (GetOwnerLanguage() == 4) {
-        LoadCompressedFileAt(0xac0d, G2S_GetBG0CharPtr());
+        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN, G2S_GetBG0CharPtr());
     } else if (GetOwnerLanguage() == 3) {
-        LoadCompressedFileAt(0xa80d, G2S_GetBG0CharPtr());
+        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN, G2S_GetBG0CharPtr());
     } else if (GetOwnerLanguage() == 2) {
-        LoadCompressedFileAt(0xa40d, G2S_GetBG0CharPtr());
+        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN, G2S_GetBG0CharPtr());
     } else {
-        LoadCompressedFileAt(0xa00d, G2S_GetBG0CharPtr());
+        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN, G2S_GetBG0CharPtr());
     }
 
-    LoadFileAt(0x9807, (void *)HW_DB_BG_PLTT);
+    LoadFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN, (void *)HW_DB_BG_PLTT);
     screenMap = (char *)G2S_GetBG1ScrPtr();
-    LoadCompressedFileAt(0x9804, screenMap + 0x800);
-    LoadCompressedFileAt(0x9803, screenMap + 0x1000);
+    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screenMap + 0x800);
+    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screenMap + 0x1000);
 
     if (GetOwnerLanguage() == 5) {
-        LoadCompressedFileAt(0xb009, screenMap + 0x1800);
-        LoadCompressedFileAt(0xb00b, screenMap + 0x2000);
+        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+                             screenMap + 0x1800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screenMap + 0x2000);
     } else if (GetOwnerLanguage() == 4) {
-        LoadCompressedFileAt(0xac09, screenMap + 0x1800);
-        LoadCompressedFileAt(0xac0b, screenMap + 0x2000);
+        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+                             screenMap + 0x1800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screenMap + 0x2000);
     } else if (GetOwnerLanguage() == 3) {
-        LoadCompressedFileAt(0xa809, screenMap + 0x1800);
-        LoadCompressedFileAt(0xa80b, screenMap + 0x2000);
+        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+                             screenMap + 0x1800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screenMap + 0x2000);
     } else if (GetOwnerLanguage() == 2) {
-        LoadCompressedFileAt(0xa409, screenMap + 0x1800);
-        LoadCompressedFileAt(0xa40b, screenMap + 0x2000);
+        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+                             screenMap + 0x1800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screenMap + 0x2000);
     } else {
-        LoadCompressedFileAt(0xa009, screenMap + 0x1800);
-        LoadCompressedFileAt(0xa00b, screenMap + 0x2000);
+        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+                             screenMap + 0x1800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN, screenMap + 0x2000);
     }
 
     subBg2Screen = (char *)G2S_GetBG2ScrPtr();
-    LoadCompressedFileAt(0x9805, subBg2Screen);
-    LoadCompressedFileAt(0x9806, subBg2Screen + 0x1000);
+    LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEAB_NSC_BIN, subBg2Screen);
+    LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, subBg2Screen + 0x1000);
 
     if (vsMode != 0) {
         if (data_0209fc68 != 0) {
             return;
         }
         if (GetOwnerLanguage() == 5) {
-            LoadCompressedFileAt(0xb00f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
         } else if (GetOwnerLanguage() == 4) {
-            LoadCompressedFileAt(0xac0f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
         } else if (GetOwnerLanguage() == 3) {
-            LoadCompressedFileAt(0xa80f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
         } else if (GetOwnerLanguage() == 2) {
-            LoadCompressedFileAt(0xa40f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
         } else {
-            LoadCompressedFileAt(0xa00f, G2_GetBG2CharPtr());
+            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
         }
-        LoadFileAt(0x980b, (void *)HW_BG_PLTT);
+        LoadFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
         LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
                              (char *)G2_GetBG2ScrPtr() + 0x1800);
-        LoadCompressedFileAt(0x9801, screenMap + 0x2800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN, screenMap + 0x2800);
         return;
     }
 
@@ -4991,7 +5049,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x1800);
         LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
                              (char *)G2_GetBG2ScrPtr() + 0x2800);
-        LoadCompressedFileAt(0x9802, screenMap + 0x2800);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, screenMap + 0x2800);
         return;
     }
 
@@ -5142,18 +5200,18 @@ extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
 extern ModelFile data_ov002_0210d9a8;
 extern SharedFilePtr *const sStageCommonModelFiles[12] = {
-    &gCoinYellowPoly4ModelFile,  // 0x8006
-    &gCoinYellowPoly32ModelFile, // 0x8005
-    &gCoinRedPoly4ModelFile,     // 0x8008
-    &gCoinRedPoly32ModelFile,    // 0x8007
-    &data_ov002_0210da40,        // 0x8011
-    &data_ov002_0210d9a0,        // 0x8010
-    &data_ov002_0210d9c0,        // 0x8014
-    &data_ov002_0210e7d8,        // 0x80c1
-    &data_ov002_0210e3a0,        // 0x80c0
-    &gPowerStarModelFile,        // 0x8015
-    &gTransparentStarModelFile,  // 0x8017
-    &data_ov002_0210d9a8,        // 0x8009
+    &gCoinYellowPoly4ModelFile,  // data/normal_obj/coin/coin_poly4.bmd
+    &gCoinYellowPoly32ModelFile, // data/normal_obj/coin/coin_poly32.bmd
+    &gCoinRedPoly4ModelFile,     // data/normal_obj/coin/coin_red_poly4.bmd
+    &gCoinRedPoly32ModelFile,    // data/normal_obj/coin/coin_red_poly32.bmd
+    &data_ov002_0210da40,        // data/normal_obj/obj_mario_cap/mario_cap.bmd
+    &data_ov002_0210d9a0,        // data/normal_obj/obj_mario_cap/luigi_cap.bmd
+    &data_ov002_0210d9c0,        // data/normal_obj/obj_mario_cap/wario_cap.bmd
+    &data_ov002_0210e7d8,        // data/player/yoshi_egg.bmd
+    &data_ov002_0210e3a0,        // data/player/yoshi_cube_egg.bmd
+    &gPowerStarModelFile,        // data/normal_obj/star/obj_star.bmd
+    &gTransparentStarModelFile,  // data/normal_obj/star/obj_star_kara.bmd
+    &data_ov002_0210d9a8,        // data/normal_obj/number/number.bmd
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},

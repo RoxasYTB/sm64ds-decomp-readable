@@ -104,6 +104,62 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum EntryFileId {
+    FILE_D_2D_BATTLE_BTM_RESULTS_LOSES_NSC_BIN = 0x8401,
+    FILE_D_2D_BATTLE_BTM_RESULTS_NCG_BIN = 0x8402,
+    FILE_D_2D_BATTLE_BTM_RESULTS_NCL_BIN = 0x8403,
+    FILE_D_2D_BATTLE_BTM_RESULTS_WINS_NSC_BIN = 0x8404,
+    FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NCL_BIN = 0x8406,
+    FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN = 0x8407,
+    FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN = 0x8409,
+    FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_NSC_BIN = 0x840a,
+    FILE_D_2D_BATTLE_PLAYER_SELECT_BG2_NSC_BIN = 0x840b,
+    FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN = 0x840c,
+    FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN = 0x840d,
+    FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN = 0x840e,
+    FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN = 0x840f,
+    FILE_D_2D_BATTLE_UPR_4VS_WINNER_NSC_BIN = 0x8410,
+    FILE_D_2D_BATTLE_UPR_4VS_WINNER_TRANSLUCENT_NSC_BIN = 0x8411,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_NCL_BIN = 0x8412,
+    FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCG_BIN = 0x8413,
+    FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCL_BIN = 0x8414,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCL_BIN = 0x8415,
+    FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
+    FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN = 0x9802,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN = 0x980b,
+    FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_FGIS_NSC_BIN = 0x980c,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN = 0xa001,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ENG = 0xa002,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_E_NSC_BIN = 0xa005,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ENG = 0xa006,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ENG = 0xa008,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN = 0xa401,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_FRA = 0xa402,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_F_NSC_BIN = 0xa405,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_FRA = 0xa406,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_FRA = 0xa408,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN = 0xa801,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_GER = 0xa802,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_G_NSC_BIN = 0xa805,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_GER = 0xa806,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_GER = 0xa808,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN = 0xac01,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ITA = 0xac02,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_I_NSC_BIN = 0xac05,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ITA = 0xac06,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ITA = 0xac08,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN = 0xb001,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_SPA = 0xb002,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_S_NSC_BIN = 0xb005,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_SPA = 0xb006,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_SPA = 0xb008,
+};
+
 extern "C" int func_0203d974(void);
 extern "C" int func_0203d890(void);
 extern "C" u32 LoadCompressedFileAt(int, void *);
@@ -120,7 +176,7 @@ extern u8 data_0208f274;
 extern OamAttr *data_0208a0f8[];
 extern dScEntry_c::StepSet sEntryPlayerSyncSteps;
 // Behavior slot of the player-sync step set, at sEntryPlayerSyncSteps + 8.
-extern dScEntry_c::Step data_ov075_0211d920;
+extern dScEntry_c::Step sEntryPlayerSyncBehaviorStep;
 extern dScEntry_c::StepSet sEntrySoloStartSteps;
 extern dScEntry_c::StepSet sEntryQuitConfirmSteps;
 extern OamAttr *sRecruitTextSpritesByLanguage[];
@@ -222,7 +278,7 @@ extern dScEntry_c::StepSet sEntrySettingsSyncSteps;
 extern dScEntry_c::StepSet sEntryRematchSyncSteps;
 extern dScEntry_c::StepSet sEntryRecruitSteps;
 extern dScEntry_c::StepSet sEntryQuitSteps;
-extern const short data_ov075_0211b5d4[6];
+extern const short sLeftButtonXByLanguage[6];
 
 void dScEntry_c::TallyRoundWinners() {
     int max;
@@ -360,21 +416,21 @@ s32 dScEntry_c::InitResultResources() {
                      GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
     G2_BG1Mosaic(0);
 
-    LoadCompressedFileAt(0x8413, G2_GetBG2CharPtr());
-    pltt = LoadFile(0x8414);
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCG_BIN, G2_GetBG2CharPtr());
+    pltt = LoadFile(FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCL_BIN);
     GX_LoadBGPltt(pltt, 0, 0x1c0);
     Deallocate(pltt);
 
     n = data_0209fc50;
     if (n == 2) {
-        id0 = 0x840c;
-        id1 = 0x840d;
+        id0 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN;
+        id1 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else if (n == 3) {
-        id0 = 0x840e;
-        id1 = 0x840f;
+        id0 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN;
+        id1 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else {
-        id0 = 0x8410;
-        id1 = 0x8411;
+        id0 = FILE_D_2D_BATTLE_UPR_4VS_WINNER_NSC_BIN;
+        id1 = FILE_D_2D_BATTLE_UPR_4VS_WINNER_TRANSLUCENT_NSC_BIN;
     }
     LoadCompressedFileAt(id0, G2_GetBG1ScrPtr());
     LoadCompressedFileAt(id1, G2_GetBG2ScrPtr());
@@ -389,16 +445,16 @@ s32 dScEntry_c::InitResultResources() {
     }
 
     LoadCompressedFileAt(sResultsTopCharFiles[GetLanguageIndex()], G2_GetOBJCharPtr());
-    pltt = LoadFile(0x8415);
+    pltt = LoadFile(FILE_D_2D_BATTLE_UPR_RESULTS_NCL_BIN);
     GX_LoadOBJPltt(pltt, 0, 0x140);
     Deallocate(pltt);
 
     G2_SetBG1Priority(2);
     SetBg1Offset(0, 0);
-    LoadCompressedFileAt(0x8402, G2S_GetOBJCharPtr());
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_NCG_BIN, G2S_GetOBJCharPtr());
     LoadCompressedFileAt(sResultsBottomCharFiles[GetLanguageIndex()],
                          (u8 *)G2S_GetOBJCharPtr() + 0x6000);
-    pltt = LoadFile(0x8403);
+    pltt = LoadFile(FILE_D_2D_BATTLE_BTM_RESULTS_NCL_BIN);
     GXS_LoadOBJPltt(pltt, 0, 0x200);
     Deallocate(pltt);
 
@@ -458,11 +514,11 @@ s32 dScEntry_c::InitEntryResources() {
     }
     LoadCompressedFileAt(sCoursePlayerSelectCharFiles[GetLanguageIndex()], G2_GetOBJCharPtr());
 
-    pltt = LoadFile(0x8412);
+    pltt = LoadFile(FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_NCL_BIN);
     GX_LoadOBJPltt(pltt, 0, 0xc0);
     Deallocate(pltt);
 
-    pltt = LoadFile(0x980b);
+    pltt = LoadFile(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN);
     GX_LoadBGPltt(pltt, 0, 0xc0);
     Deallocate(pltt);
 
@@ -588,16 +644,16 @@ void dScEntry_c::EnterSettingsSync() {
 
 void dScEntry_c::RenderSoundSettings() {
     unsigned char idx = mSelectedIcon;
-    int a1, a2;
+    int cursorX, cursorY;
     if (idx < 2) {
-        a2 = (short)(idx * 48 + 56);
-        a1 = 14;
+        cursorY = (short)(idx * 48 + 56);
+        cursorX = 14;
     } else {
         int j = GetLanguageIndex();
-        a1 = data_ov075_0211b5d4[j];
-        a2 = 168;
+        cursorX = sLeftButtonXByLanguage[j];
+        cursorY = 168;
     }
-    OAM::RenderSub(sSelectionCursorSprite, a1, a2);
+    OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 
     /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
@@ -708,8 +764,8 @@ void dScEntry_c::EnterSoundSettings() {
 
     mSelectedIcon = 0;
 
-    mIcons[6].Place(5, 0, data_ov075_0211d72c[GetLanguageIndex()].w + 8, 56);
-    mIcons[7].Place(6, 0, data_ov075_0211d740[GetLanguageIndex()].w + 8, 104);
+    mIcons[6].Place(5, 0, sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 56);
+    mIcons[7].Place(6, 0, sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 104);
     mIcons[8].Place(0xc, 0, 86, 168);
     mIcons[2].Place(1, 0, 172, 56);
     mIcons[0].Place(3, 0, 100, 56);
@@ -739,17 +795,17 @@ void dScEntry_c::RenderControlSettings() {
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
     OAM::Render(false, attr, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
 
-    int a1, a2;
+    int cursorX, cursorY;
     unsigned char idx = mSelectedIcon;
     if (idx < 3) {
-        a2 = (short)(idx * 40 + 48);
-        a1 = 38;
+        cursorY = (short)(idx * 40 + 48);
+        cursorX = 38;
     } else {
         int j = GetLanguageIndex();
-        a1 = data_ov075_0211b5d4[j];
-        a2 = 168;
+        cursorX = sLeftButtonXByLanguage[j];
+        cursorY = 168;
     }
-    OAM::RenderSub(sSelectionCursorSprite, a1, a2);
+    OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 }
 
 void dScEntry_c::UpdateControlSettings() {
@@ -849,7 +905,7 @@ void dScEntry_c::EnterControlSettings() {
     mIcons[3].Place(0xb, 0, 128, 168);
 
     r = GetLanguageIndex();
-    mIcons[4].Place(0xc, 0, data_ov075_0211b5d4[r], 168);
+    mIcons[4].Place(0xc, 0, sLeftButtonXByLanguage[r], 168);
 
     mIconCount = 5;
     gSubScreenLayers &= ~5;
@@ -962,7 +1018,7 @@ void dScEntry_c::EnterQuitConfirm() {
         Message::DisplayDontSaveTextVS(0x19);
     } else {
         gSubScreenLayers = gSubScreenLayers & ~4;
-        fh = LoadFile(0x9802);
+        fh = LoadFile(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(fh);
         Message::DisplayDontSaveTextVS(0x16);
         gSubScreenLayers = gSubScreenLayers | 4;
@@ -1105,8 +1161,9 @@ void dScEntry_c::UpdateRematchPrompt() {
 void dScEntry_c::EnterRematchPrompt() {
     gSubScreenLayers &= ~5;
     sEntryGraphCallback.SetBg2ScreenBase(1);
-    sEntryGraphCallback.QueueBg2Screen(LoadFile(0x9801));
-    LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
+    sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN));
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
+                         G2S_GetBG3ScrPtr());
     Message::DisplayVsExitText(0x1f);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
@@ -1245,12 +1302,12 @@ void dScEntry_c::EnterResults() {
     mStepWork[1] = 0;
 
     if (data_0209b2f0[id] != 0) {
-        LoadCompressedFileAt(0x8404, G2S_GetBG3ScrPtr());
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_WINS_NSC_BIN, G2S_GetBG3ScrPtr());
         mOamAnimations[0].Init((int *)&sWinnerOamAnim0, 1, 1, 1, 1);
         mOamAnimations[1].Init((int *)&sWinnerOamAnim1, 1, 0, 0, 0);
         mOamAnimations[2].Init((int *)&sWinnerOamAnim2, 1, 1, 1, 1);
     } else {
-        LoadCompressedFileAt(0x8401, G2S_GetBG3ScrPtr());
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_LOSES_NSC_BIN, G2S_GetBG3ScrPtr());
         mOamAnimations[0].Init(&sLoserOamAnim0, 1, 1, 1, 1);
         mOamAnimations[1].Init(&sLoserOamAnim1, 1, 0, 0, 0);
         mOamAnimations[2].Init(&sLoserOamAnim2, 1, 0, 0, 0);
@@ -1426,8 +1483,9 @@ void dScEntry_c::EnterCourseSelect() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~5;
     sEntryGraphCallback.SetBg2ScreenBase(1);
-    sEntryGraphCallback.QueueBg2Screen(LoadFile(0x8409));
-    LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
+    sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN));
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
+                         G2S_GetBG3ScrPtr());
 
     if (func_0203d9b4() != 0)
         Message::DisplayMessageVS(0x205, 0xb0, 0x21, -1);
@@ -1493,10 +1551,10 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     u32 palette;
     gSubScreenLayers &= ~5;
     if (GetLanguageIndex() == 0)
-        LoadCompressedFileAt(0x840a, G2S_GetBG2ScrPtr());
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_NSC_BIN, G2S_GetBG2ScrPtr());
     else
-        LoadCompressedFileAt(0x980c, G2S_GetBG2ScrPtr());
-    LoadCompressedFileAt(0x840b, G2S_GetBG3ScrPtr());
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_FGIS_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG2_NSC_BIN, G2S_GetBG3ScrPtr());
 
     // Color the 9-by-10 tile panel for this player's wireless station.
     tiles = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + 11 * 32 + 11;
@@ -1572,7 +1630,7 @@ void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
     if (func_0203d974()) {
         gSubScreenLayers &= ~5;
-        void *screen = LoadFile(0x8409);
+        void *screen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(screen);
         Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
         gSubScreenLayers |= 5;
@@ -1646,7 +1704,7 @@ void dScEntry_c::UpdateSessionStart() {
 }
 
 /* Enter step of the session start steps: the waiting screen InitResources
-   loaded (file 0x8409) goes to BG2. */
+   loaded (FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN) goes to BG2. */
 void dScEntry_c::EnterSessionStart() {
     mEntObj->WalkPlayersToSlots();
     gSubScreenLayers &= ~5;
@@ -1863,7 +1921,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         sEntryGraphCallback.SetBg2ScreenBase(5);
         func_02030a78();
         {
-            if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == data_ov075_0211d920) {
+            if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
                 if (GetOwnerLanguage() == 3)
                     Message::DisplayMessageVS(0xa5, 0xb0, 0x15, -1);
                 else
@@ -2019,12 +2077,12 @@ s32 dScEntry_c::InitResources() {
     }
 
     {
-        void *paletteData = LoadFile(0x9807);
+        void *paletteData = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
         GXS_LoadBGPltt(paletteData, 0, 0xe0);
         Deallocate(paletteData);
     }
     {
-        void *paletteData = LoadFile(0x8406);
+        void *paletteData = LoadFile(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NCL_BIN);
         GXS_LoadBGPltt(paletteData, 0xe0, 0x120);
         Deallocate(paletteData);
     }
@@ -2061,7 +2119,7 @@ s32 dScEntry_c::InitResources() {
             InitEntryResources();
             if (param1 == 0) {
                 if (func_0203da3c() == 0) {
-                    data_0209b2e8 = LoadFile(0x8409);
+                    data_0209b2e8 = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
                     UnloadArchive(0);
                     func_02030aa4(3);
                 }
@@ -2146,10 +2204,34 @@ OamAttr sSelectionCursorSprite[1] = {
 
 OamAttr *sRecruitTextSpritesByLanguage[5] = {data_02098be8, data_02098c98, data_02098dd8, data_02098ef8,
                                    data_020990f8};
-int sResultsBottomCharFiles[5] = {0xa002, 0xa402, 0xa802, 0xac02, 0xb002};
-int sResultsTopCharFiles[5] = {0xa008, 0xa408, 0xa808, 0xac08, 0xb008};
-int sCoursePlayerSelectCharFiles[5] = {0xa006, 0xa406, 0xa806, 0xac06, 0xb006};
-int sPlayModeSelectScreenFiles[5] = {0xa001, 0xa401, 0xa801, 0xac01, 0xb001};
+int sResultsBottomCharFiles[5] = {
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ENG,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_FRA,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_GER,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ITA,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_SPA,
+};
+int sResultsTopCharFiles[5] = {
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ENG,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_FRA,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_GER,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ITA,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_SPA,
+};
+int sCoursePlayerSelectCharFiles[5] = {
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ENG,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_FRA,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_GER,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ITA,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_SPA,
+};
+int sPlayModeSelectScreenFiles[5] = {
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+};
 int *sControllerModeTextsByLanguage[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, (int *)gControllerModeTextsFr,
                                (int *)gControllerModeTextsDe, (int *)gControllerModeTextsIt,
                                (int *)gControllerModeTextsEs};
@@ -2157,7 +2239,13 @@ OamAttr *sLoseTextSpritesByLanguage[5] = {sLoseTextSpritesEn, sLoseTextSpritesFr
                                    sLoseTextSpritesIt, sLoseTextSpritesEs};
 OamAttr *sWinTextSpritesByLanguage[5] = {sWinTextSpritesEn, sWinTextSpritesFr, sWinTextSpritesDe,
                                    sWinTextSpritesIt, sWinTextSpritesEs};
-int sOptionScreenFiles[5] = {0xa005, 0xa405, 0xa805, 0xac05, 0xb005};
+int sOptionScreenFiles[5] = {
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_E_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_F_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_G_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_I_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_S_NSC_BIN,
+};
 
 EntryAnim sWinnerOamAnim0 = {sWinnerOamAnim0Frames, 5};
 EntryAnim sWinnerOamAnim1 = {sWinnerOamAnim1Frames, 3};

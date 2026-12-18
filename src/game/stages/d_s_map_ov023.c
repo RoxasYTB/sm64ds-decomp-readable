@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_FIRE_MT_ALL_BMD = 0x0748,
+    ASSET_FIRE_MT_KCL = 0x0745,
+    ASSET_FIRE_MT_ICG_BIN = 0x0749,
+    ASSET_FIRE_MT_ICL_BIN = 0x074a,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -95,10 +104,10 @@ ObjSubTable sFireMtObjSubTables[7] = {
 
 LevelRec sFireMtLevelInfo = {(struct CLPS_Block *)&sFireMtClps,
                                 (struct ObjTable *)&sFireMtObjTable,
-                                0x0748,
-                                0x0745,
-                                0x0749,
-                                0x074a,
+                                ASSET_FIRE_MT_ALL_BMD,
+                                ASSET_FIRE_MT_KCL,
+                                ASSET_FIRE_MT_ICG_BIN,
+                                ASSET_FIRE_MT_ICL_BIN,
                                 (struct Area *)&sFireMtAreas,
                                 0x01,
                                 0x00,

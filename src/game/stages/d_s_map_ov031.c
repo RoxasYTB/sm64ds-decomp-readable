@@ -7,6 +7,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_HIGH_SLIDER_ALL_BMD = 0x0757,
+    ASSET_HIGH_SLIDER_KCL = 0x0755,
+    ASSET_HIGH_SLIDER_ICG_BIN = 0x0758,
+    ASSET_HIGH_SLIDER_ICL_BIN = 0x0759,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -57,10 +66,10 @@ Area sHighSliderAreas[1] = {
 
 LevelRec sHighSliderLevelInfo = {(struct CLPS_Block *)&sHighSliderClps,
                                 (struct ObjTable *)&sHighSliderObjTable,
-                                0x0757,
-                                0x0755,
-                                0x0758,
-                                0x0759,
+                                ASSET_HIGH_SLIDER_ALL_BMD,
+                                ASSET_HIGH_SLIDER_KCL,
+                                ASSET_HIGH_SLIDER_ICG_BIN,
+                                ASSET_HIGH_SLIDER_ICL_BIN,
                                 (struct Area *)&sHighSliderAreas[0],
                                 0x01,
                                 0x00,

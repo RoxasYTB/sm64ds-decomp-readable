@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_CLOCK_TOWER_ALL_BMD = 0x070e,
+    ASSET_CLOCK_TOWER_KCL = 0x070c,
+    ASSET_CLOCK_TOWER_ICG_BIN = 0x070f,
+    ASSET_CLOCK_TOWER_ICL_BIN = 0x0710,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 extern const u16 data_ov035_02111bd0[2];
@@ -149,10 +158,10 @@ BTA_File data_ov035_021120a4 = {0x005b,
 
 LevelRec sClockTowerLevelInfo = {(struct CLPS_Block *)&sClockTowerClps,
                                 (struct ObjTable *)&sClockTowerObjTable,
-                                0x070e,
-                                0x070c,
-                                0x070f,
-                                0x0710,
+                                ASSET_CLOCK_TOWER_ALL_BMD,
+                                ASSET_CLOCK_TOWER_KCL,
+                                ASSET_CLOCK_TOWER_ICG_BIN,
+                                ASSET_CLOCK_TOWER_ICL_BIN,
                                 (struct Area *)&sClockTowerAreas,
                                 0x01,
                                 0x00,

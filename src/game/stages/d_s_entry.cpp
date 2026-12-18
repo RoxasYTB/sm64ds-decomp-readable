@@ -233,20 +233,20 @@ void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     if (type == 5) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
-        dThIcon_c::Place(touchKind, x, y, data_ov075_0211d72c[widthLanguage].w,
-                         data_ov075_0211d72c[heightLanguage].h);
+        dThIcon_c::Place(touchKind, x, y, sSoundCaptionHalfExtentsByLanguage[widthLanguage].w,
+                         sSoundCaptionHalfExtentsByLanguage[heightLanguage].h);
     } else if (type == 6) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
-        dThIcon_c::Place(touchKind, x, y, data_ov075_0211d740[widthLanguage].w,
-                         data_ov075_0211d740[heightLanguage].h);
+        dThIcon_c::Place(touchKind, x, y, sBacklightCaptionHalfExtentsByLanguage[widthLanguage].w,
+                         sBacklightCaptionHalfExtentsByLanguage[heightLanguage].h);
     } else if (type == 0xb) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
-        dThIcon_c::Place(touchKind, x, y, data_ov075_0211d754[widthLanguage].w,
-                         data_ov075_0211d754[heightLanguage].h);
+        dThIcon_c::Place(touchKind, x, y, sCenterButtonHalfExtentsByLanguage[widthLanguage].w,
+                         sCenterButtonHalfExtentsByLanguage[heightLanguage].h);
     } else {
-        dThIcon_c::Place(touchKind, x, y, data_ov075_0211d948[type].w, data_ov075_0211d948[type].h);
+        dThIcon_c::Place(touchKind, x, y, sIconHalfExtents[type].w, sIconHalfExtents[type].h);
     }
 }
 
@@ -603,18 +603,18 @@ extern dScEntry_c::Step sUpdateStepDelayStep;
 extern dScEntry_c::Step sUpdateSessionStartStep;
 
 dScEntry_c::graphCallback_c sEntryGraphCallback;
-extern "C" EntryPair data_ov075_0211d948[14] __attribute__((aligned(4))) = {
+extern "C" EntryPair sIconHalfExtents[14] __attribute__((aligned(4))) = {
     EntryPair(0x80, 0x10), EntryPair(0x3c, 0x10), EntryPair(0x1c, 0x10), EntryPair(8, 0x10),
     EntryPair(8, 0x10),    EntryPair(0x20, 0x10), EntryPair(0x30, 0x10), EntryPair(0x20, 0x20),
     EntryPair(0x28, 0x10), EntryPair(0x58, 0x10), EntryPair(0x78, 0x10), EntryPair(0x20, 0x10),
     EntryPair(0xa, 0x10),  EntryPair(0, 0)};
-extern "C" EntryPair data_ov075_0211d72c[5] __attribute__((aligned(4))) = {
+extern "C" EntryPair sSoundCaptionHalfExtentsByLanguage[5] __attribute__((aligned(4))) = {
     EntryPair(0x20, 0x10), EntryPair(0x18, 0x10), EntryPair(0x1c, 0x10), EntryPair(0x1c, 0x10),
     EntryPair(0x20, 0x10)};
-extern "C" EntryPair data_ov075_0211d740[5] __attribute__((aligned(4))) = {
+extern "C" EntryPair sBacklightCaptionHalfExtentsByLanguage[5] __attribute__((aligned(4))) = {
     EntryPair(0x30, 0x10), EntryPair(0x30, 0x10), EntryPair(0x30, 0x10), EntryPair(0x30, 0x10),
     EntryPair(0x18, 0x10)};
-extern "C" EntryPair data_ov075_0211d754[5] __attribute__((aligned(4))) = {
+extern "C" EntryPair sCenterButtonHalfExtentsByLanguage[5] __attribute__((aligned(4))) = {
     EntryPair(0x20, 0x10), EntryPair(0x20, 0x10), EntryPair(0x28, 0x10), EntryPair(0x20, 0x10),
     EntryPair(0x30, 0x10)};
 
@@ -656,4 +656,4 @@ extern "C" s8 sVsCourseSublevels[4] = {0x33, 0x2b, 0x1d, 0x2a};
 
 /* X the language tag is drawn at, indexed by language. Read-only, so the
    compiler files it in .rodata where the cartridge keeps it. */
-extern "C" const s16 data_ov075_0211b5d4[6] = {0x56, 0x56, 0x4e, 0x56, 0x46, 0x00};
+extern "C" const s16 sLeftButtonXByLanguage[6] = {0x56, 0x56, 0x4e, 0x56, 0x46, 0x00};

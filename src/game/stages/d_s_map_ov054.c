@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_EX_L_MAP_ALL_BMD = 0x0729,
+    ASSET_EX_L_MAP_KCL = 0x0723,
+    ASSET_EX_L_MAP_ICG_BIN = 0x072a,
+    ASSET_EX_L_MAP_ICL_BIN = 0x072b,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -113,10 +122,10 @@ SimpleEntry sExLMapArea1SimpleObjects[3] = {
 
 LevelRec sExLMapLevelInfo = {(struct CLPS_Block *)&sExLMapClps,
                                 (struct ObjTable *)&sExLMapObjTable,
-                                0x0729,
-                                0x0723,
-                                0x072a,
-                                0x072b,
+                                ASSET_EX_L_MAP_ALL_BMD,
+                                ASSET_EX_L_MAP_KCL,
+                                ASSET_EX_L_MAP_ICG_BIN,
+                                ASSET_EX_L_MAP_ICL_BIN,
                                 (struct Area *)&sExLMapAreas[0],
                                 0x05,
                                 0x00,

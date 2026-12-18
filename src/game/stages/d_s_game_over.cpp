@@ -56,6 +56,25 @@ enum dScGameOver_c_AssetId {
 #include "dFdBrightness_c.h"
 #include "Sound.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum GameOverFileId {
+    FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_GAME_OVER_BG_E_NCG_BIN = 0xa00c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN = 0xa00d,
+    FILE_D_2D_GAME_OVER_BG_F_NCG_BIN = 0xa40c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN = 0xa40d,
+    FILE_D_2D_GAME_OVER_BG_G_NCG_BIN = 0xa80c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN = 0xa80d,
+    FILE_D_2D_GAME_OVER_BG_I_NCG_BIN = 0xac0c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN = 0xac0d,
+    FILE_D_2D_GAME_OVER_BG_S_NCG_BIN = 0xb00c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN = 0xb00d,
+};
+
 /* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
 
 /* Native scene data: prompt selection and the animated GAME OVER sprites. */
@@ -184,15 +203,15 @@ s32 dScGameOver_c::InitResources() {
     SetBg2Offset(0, 0);
 
     if (GetOwnerLanguage() == 5) {
-        f = LoadFile(0xb00c);
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_S_NCG_BIN);
     } else if (GetOwnerLanguage() == 4) {
-        f = LoadFile(0xac0c);
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_I_NCG_BIN);
     } else if (GetOwnerLanguage() == 3) {
-        f = LoadFile(0xa80c);
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_G_NCG_BIN);
     } else if (GetOwnerLanguage() == 2) {
-        f = LoadFile(0xa40c);
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_F_NCG_BIN);
     } else {
-        f = LoadFile(0xa00c);
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_E_NCG_BIN);
     }
     DecompressLZ16(f, G2_GetBG2CharPtr());
     Deallocate(f);
@@ -238,24 +257,24 @@ s32 dScGameOver_c::InitResources() {
     SetSubBg1Offset(0, 0);
 
     if (GetOwnerLanguage() == 5) {
-        f = LoadFile(0xb00d);
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN);
     } else if (GetOwnerLanguage() == 4) {
-        f = LoadFile(0xac0d);
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN);
     } else if (GetOwnerLanguage() == 3) {
-        f = LoadFile(0xa80d);
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN);
     } else if (GetOwnerLanguage() == 2) {
-        f = LoadFile(0xa40d);
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN);
     } else {
-        f = LoadFile(0xa00d);
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN);
     }
     DecompressLZ16(f, G2S_GetBG1CharPtr());
     Deallocate(f);
 
-    f = LoadFile(0x9807);
+    f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
     GXS_LoadBGPltt(f, 0, 0x200);
     Deallocate(f);
 
-    f = LoadFile(0x9801);
+    f = LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN);
     DecompressLZ16(f, G2S_GetBG1ScrPtr());
     Deallocate(f);
 

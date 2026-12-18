@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_CASTLE_1F_ALL_BMD = 0x06f0,
+    ASSET_CASTLE_1F_KCL = 0x06e8,
+    ASSET_CASTLE_1F_ICG_BIN = 0x06f1,
+    ASSET_CASTLE_1F_ICL_BIN = 0x06f2,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern u32 sCastle1fStarCamera[1];
@@ -118,10 +127,10 @@ struct PathDef sCastle1fPaths[3] = {{0x0000, 0x000e, 0x00ff, 0x00ff, 0x00ff},
 
 LevelRec sCastle1fLevelInfo = {(struct CLPS_Block *)&sCastle1fClps,
                                 (struct ObjTable *)&sCastle1fObjTable,
-                                0x06f0,
-                                0x06e8,
-                                0x06f1,
-                                0x06f2,
+                                ASSET_CASTLE_1F_ALL_BMD,
+                                ASSET_CASTLE_1F_KCL,
+                                ASSET_CASTLE_1F_ICG_BIN,
+                                ASSET_CASTLE_1F_ICL_BIN,
                                 (struct Area *)&sCastle1fAreas[0],
                                 0x0008,
                                 0x0000,

@@ -1336,7 +1336,7 @@
       "source": "0x0211c324",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d948"
@@ -1366,7 +1366,7 @@
       "source": "0x0211c330",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 4,
       "target_module": "ov075",
       "target_address": "0x0211d94c"
@@ -1386,7 +1386,7 @@
       "source": "0x0211c338",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 8,
       "target_module": "ov075",
       "target_address": "0x0211d950"
@@ -1406,7 +1406,7 @@
       "source": "0x0211c340",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 12,
       "target_module": "ov075",
       "target_address": "0x0211d954"
@@ -1426,7 +1426,7 @@
       "source": "0x0211c348",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 16,
       "target_module": "ov075",
       "target_address": "0x0211d958"
@@ -1446,7 +1446,7 @@
       "source": "0x0211c350",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 20,
       "target_module": "ov075",
       "target_address": "0x0211d95c"
@@ -1466,7 +1466,7 @@
       "source": "0x0211c358",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 24,
       "target_module": "ov075",
       "target_address": "0x0211d960"
@@ -1486,7 +1486,7 @@
       "source": "0x0211c360",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 28,
       "target_module": "ov075",
       "target_address": "0x0211d964"
@@ -1506,7 +1506,7 @@
       "source": "0x0211c368",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 32,
       "target_module": "ov075",
       "target_address": "0x0211d968"
@@ -1526,7 +1526,7 @@
       "source": "0x0211c370",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 36,
       "target_module": "ov075",
       "target_address": "0x0211d96c"
@@ -1546,7 +1546,7 @@
       "source": "0x0211c378",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 40,
       "target_module": "ov075",
       "target_address": "0x0211d970"
@@ -1566,7 +1566,7 @@
       "source": "0x0211c380",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 44,
       "target_module": "ov075",
       "target_address": "0x0211d974"
@@ -1586,7 +1586,7 @@
       "source": "0x0211c388",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 48,
       "target_module": "ov075",
       "target_address": "0x0211d978"
@@ -1606,7 +1606,7 @@
       "source": "0x0211c390",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "addend": 52,
       "target_module": "ov075",
       "target_address": "0x0211d97c"
@@ -1626,7 +1626,7 @@
       "source": "0x0211c398",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d72c",
+      "symbol": "sSoundCaptionHalfExtentsByLanguage",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d72c"
@@ -1646,7 +1646,7 @@
       "source": "0x0211c3a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d72c",
+      "symbol": "sSoundCaptionHalfExtentsByLanguage",
       "addend": 4,
       "target_module": "ov075",
       "target_address": "0x0211d730"
@@ -1666,7 +1666,7 @@
       "source": "0x0211c3a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d72c",
+      "symbol": "sSoundCaptionHalfExtentsByLanguage",
       "addend": 8,
       "target_module": "ov075",
       "target_address": "0x0211d734"
@@ -1686,7 +1686,7 @@
       "source": "0x0211c3b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d72c",
+      "symbol": "sSoundCaptionHalfExtentsByLanguage",
       "addend": 12,
       "target_module": "ov075",
       "target_address": "0x0211d738"
@@ -1706,7 +1706,7 @@
       "source": "0x0211c3b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d72c",
+      "symbol": "sSoundCaptionHalfExtentsByLanguage",
       "addend": 16,
       "target_module": "ov075",
       "target_address": "0x0211d73c"
@@ -1726,7 +1726,7 @@
       "source": "0x0211c3c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d740",
+      "symbol": "sBacklightCaptionHalfExtentsByLanguage",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d740"
@@ -1746,7 +1746,7 @@
       "source": "0x0211c3c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d740",
+      "symbol": "sBacklightCaptionHalfExtentsByLanguage",
       "addend": 4,
       "target_module": "ov075",
       "target_address": "0x0211d744"
@@ -1766,7 +1766,7 @@
       "source": "0x0211c3d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d740",
+      "symbol": "sBacklightCaptionHalfExtentsByLanguage",
       "addend": 8,
       "target_module": "ov075",
       "target_address": "0x0211d748"
@@ -1786,7 +1786,7 @@
       "source": "0x0211c3d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d740",
+      "symbol": "sBacklightCaptionHalfExtentsByLanguage",
       "addend": 12,
       "target_module": "ov075",
       "target_address": "0x0211d74c"
@@ -1806,7 +1806,7 @@
       "source": "0x0211c3e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d740",
+      "symbol": "sBacklightCaptionHalfExtentsByLanguage",
       "addend": 16,
       "target_module": "ov075",
       "target_address": "0x0211d750"
@@ -1826,7 +1826,7 @@
       "source": "0x0211c3e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d754",
+      "symbol": "sCenterButtonHalfExtentsByLanguage",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d754"
@@ -1846,7 +1846,7 @@
       "source": "0x0211c3f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d754",
+      "symbol": "sCenterButtonHalfExtentsByLanguage",
       "addend": 4,
       "target_module": "ov075",
       "target_address": "0x0211d758"
@@ -1866,7 +1866,7 @@
       "source": "0x0211c3f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d754",
+      "symbol": "sCenterButtonHalfExtentsByLanguage",
       "addend": 8,
       "target_module": "ov075",
       "target_address": "0x0211d75c"
@@ -1886,7 +1886,7 @@
       "source": "0x0211c400",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d754",
+      "symbol": "sCenterButtonHalfExtentsByLanguage",
       "addend": 12,
       "target_module": "ov075",
       "target_address": "0x0211d760"
@@ -1906,7 +1906,7 @@
       "source": "0x0211c408",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d754",
+      "symbol": "sCenterButtonHalfExtentsByLanguage",
       "addend": 16,
       "target_module": "ov075",
       "target_address": "0x0211d764"
@@ -3753,21 +3753,21 @@
       "evidence": "dScEntry_c::graphCallback_c constructed by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d72c",
+      "symbol": "sSoundCaptionHalfExtentsByLanguage",
       "address": "0x0211d72c",
       "size": "0x00000014",
       "binding": "STB_GLOBAL",
       "evidence": "EntryPair width/height group constructed by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d740",
+      "symbol": "sBacklightCaptionHalfExtentsByLanguage",
       "address": "0x0211d740",
       "size": "0x00000014",
       "binding": "STB_GLOBAL",
       "evidence": "EntryPair width/height group constructed by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d754",
+      "symbol": "sCenterButtonHalfExtentsByLanguage",
       "address": "0x0211d754",
       "size": "0x00000014",
       "binding": "STB_GLOBAL",
@@ -3914,7 +3914,7 @@
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d948",
+      "symbol": "sIconHalfExtents",
       "address": "0x0211d948",
       "size": "0x00000038",
       "binding": "STB_GLOBAL",
@@ -4285,7 +4285,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov075_0211b5d4",
+      "symbol": "sLeftButtonXByLanguage",
       "address": "0x0211b5d4",
       "size": "0xc",
       "binding": "STB_GLOBAL",

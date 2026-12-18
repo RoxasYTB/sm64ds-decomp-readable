@@ -176,10 +176,10 @@ struct EntryPair {
     EntryPair(int pw, int ph) : w((short)pw), h((short)ph) {}
     ~EntryPair();
 };
-extern "C" EntryPair data_ov075_0211d948[];
-extern "C" EntryPair data_ov075_0211d72c[];
-extern "C" EntryPair data_ov075_0211d740[];
-extern "C" EntryPair data_ov075_0211d754[];
+extern "C" EntryPair sIconHalfExtents[];
+extern "C" EntryPair sSoundCaptionHalfExtentsByLanguage[];
+extern "C" EntryPair sBacklightCaptionHalfExtentsByLanguage[];
+extern "C" EntryPair sCenterButtonHalfExtentsByLanguage[];
 
 struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
     void *compressedBg2Screen; /* 0x04 */

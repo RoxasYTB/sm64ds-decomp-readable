@@ -7,6 +7,14 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. This test map has no minimap: both
+ * minimap ids are 0. */
+enum {
+    ASSET_TEST_MAP_B_ALL_BMD = 0x07db,
+    ASSET_TEST_MAP_B_KCL = 0x07da,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -41,8 +49,8 @@ ObjSubTable sTestMapBObjSubTables[3] = {
 
 LevelRec sTestMapBLevelInfo = {(struct CLPS_Block *)&sTestMapBClps,
                                 (struct ObjTable *)&sTestMapBObjTable,
-                                0x07db,
-                                0x07da,
+                                ASSET_TEST_MAP_B_ALL_BMD,
+                                ASSET_TEST_MAP_B_KCL,
                                 0x0000,
                                 0x0000,
                                 (struct Area *)&sTestMapBAreas[0],

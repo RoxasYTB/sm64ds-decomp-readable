@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_PLAYROOM_ALL_BMD = 0x07a6,
+    ASSET_PLAYROOM_KCL = 0x07a4,
+    ASSET_PLAYROOM_ICG_BIN = 0x07a7,
+    ASSET_PLAYROOM_ICL_BIN = 0x07a8,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -67,10 +76,10 @@ PathNode sPlayroomPathNodes[3] = {
 
 LevelRec sPlayroomLevelInfo = {(struct CLPS_Block *)&sPlayroomClps,
                                 (struct ObjTable *)&sPlayroomObjTable,
-                                0x07a6,
-                                0x07a4,
-                                0x07a7,
-                                0x07a8,
+                                ASSET_PLAYROOM_ALL_BMD,
+                                ASSET_PLAYROOM_KCL,
+                                ASSET_PLAYROOM_ICG_BIN,
+                                ASSET_PLAYROOM_ICL_BIN,
                                 (struct Area *)&sPlayroomAreas[0],
                                 0x03,
                                 0x00,

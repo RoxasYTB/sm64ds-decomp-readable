@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_WATER_CITY_ALL_BMD = 0x07f0,
+    ASSET_WATER_CITY_KCL = 0x07ed,
+    ASSET_WATER_CITY_ICG_BIN = 0x07f1,
+    ASSET_WATER_CITY_ICL_BIN = 0x07f2,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -157,10 +166,10 @@ const BTAMaterialRecord sObjWcMizuTexAnimMaterials[1] = {{0xffff,
 
 LevelRec sWaterCityLevelInfo = {(struct CLPS_Block *)&sWaterCityClps,
                                 (struct ObjTable *)&sWaterCityObjTable,
-                                0x07f0,
-                                0x07ed,
-                                0x07f1,
-                                0x07f2,
+                                ASSET_WATER_CITY_ALL_BMD,
+                                ASSET_WATER_CITY_KCL,
+                                ASSET_WATER_CITY_ICG_BIN,
+                                ASSET_WATER_CITY_ICL_BIN,
                                 (struct Area *)&sWaterCityAreas[0],
                                 0x02,
                                 0x00,

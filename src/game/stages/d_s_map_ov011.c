@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_MAIN_GARDEN_ALL_BMD = 0x079c,
+    ASSET_MAIN_GARDEN_KCL = 0x079a,
+    ASSET_MAIN_GARDEN_ICG_BIN = 0x079d,
+    ASSET_MAIN_GARDEN_ICL_BIN = 0x079e,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -86,10 +95,10 @@ const BTAMaterialRecord sMainGardenArea0TexAnimMaterials[1] = {{0xffff,
 
 LevelRec sMainGardenLevelInfo = {(struct CLPS_Block *)&sMainGardenClps,
                                 (struct ObjTable *)&sMainGardenObjTable,
-                                0x079c,
-                                0x079a,
-                                0x079d,
-                                0x079e,
+                                ASSET_MAIN_GARDEN_ALL_BMD,
+                                ASSET_MAIN_GARDEN_KCL,
+                                ASSET_MAIN_GARDEN_ICG_BIN,
+                                ASSET_MAIN_GARDEN_ICL_BIN,
                                 (struct Area *)&sMainGardenAreas[0],
                                 0x01,
                                 0x00,

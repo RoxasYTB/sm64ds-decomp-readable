@@ -5,6 +5,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    FILE_PEACH_SLIDER_ALL_BMD = 0x9002,
+    FILE_PEACH_SLIDER_KCL = 0x9000,
+    FILE_PEACH_SLIDER_ICG_BIN = 0x9003,
+    FILE_PEACH_SLIDER_ICL_BIN = 0x9004,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -42,10 +51,10 @@ Area sPeachSliderAreas[1] = {
 
 LevelRec sPeachSliderLevelInfo = {(struct CLPS_Block *)&sPeachSliderClps,
                                 (struct ObjTable *)&sPeachSliderObjTable,
-                                0x9002,
-                                0x9000,
-                                0x9003,
-                                0x9004,
+                                FILE_PEACH_SLIDER_ALL_BMD,
+                                FILE_PEACH_SLIDER_KCL,
+                                FILE_PEACH_SLIDER_ICG_BIN,
+                                FILE_PEACH_SLIDER_ICL_BIN,
                                 (struct Area *)&sPeachSliderAreas[0],
                                 0x01,
                                 0x00,

@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_EX_M_MAP_ALL_BMD = 0x0733,
+    ASSET_EX_M_MAP_KCL = 0x0731,
+    ASSET_EX_M_MAP_ICG_BIN = 0x0734,
+    ASSET_EX_M_MAP_ICL_BIN = 0x0735,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -66,10 +75,10 @@ const BTAMaterialRecord sExMMapArea0TexAnimMaterials[1] = {{0xffff,
                                                    {0x00b5, 0x0001}}};
 LevelRec sExMMapLevelInfo = {(struct CLPS_Block *)&sExMMapClps,
                                 (struct ObjTable *)&sExMMapObjTable,
-                                0x0733,
-                                0x0731,
-                                0x0734,
-                                0x0735,
+                                ASSET_EX_M_MAP_ALL_BMD,
+                                ASSET_EX_M_MAP_KCL,
+                                ASSET_EX_M_MAP_ICG_BIN,
+                                ASSET_EX_M_MAP_ICL_BIN,
                                 (struct Area *)&sExMMapAreas[0],
                                 0x01,
                                 0x00,

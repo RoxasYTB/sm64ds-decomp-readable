@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KAIZOKU_IRIE_ALL_BMD = 0x0761,
+    ASSET_KAIZOKU_IRIE_KCL = 0x075f,
+    ASSET_KAIZOKU_IRIE_ICG_BIN = 0x0762,
+    ASSET_KAIZOKU_IRIE_ICL_BIN = 0x0763,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
 extern const fx32 sKaizokuIrieArea0TexAnimScales[1];
@@ -127,10 +136,10 @@ BTA_File sKaizokuIrieArea0TexAnim = {0x005b,
 
 LevelRec sKaizokuIrieLevelInfo = {(struct CLPS_Block *)&sKaizokuIrieClps,
                                 (struct ObjTable *)&sKaizokuIrieObjTable,
-                                0x0761,
-                                0x075f,
-                                0x0762,
-                                0x0763,
+                                ASSET_KAIZOKU_IRIE_ALL_BMD,
+                                ASSET_KAIZOKU_IRIE_KCL,
+                                ASSET_KAIZOKU_IRIE_ICG_BIN,
+                                ASSET_KAIZOKU_IRIE_ICL_BIN,
                                 (struct Area *)&sKaizokuIrieAreas,
                                 0x01,
                                 0x00,

@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_METAL_SWITCH_ALL_BMD = 0x07a1,
+    ASSET_METAL_SWITCH_KCL = 0x079f,
+    ASSET_METAL_SWITCH_ICG_BIN = 0x07a2,
+    ASSET_METAL_SWITCH_ICL_BIN = 0x07a3,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -86,10 +95,10 @@ ViewEntry sMetalSwitchViews[2] = {
 
 LevelRec sMetalSwitchLevelInfo = {(struct CLPS_Block *)&sMetalSwitchClps,
                                 (struct ObjTable *)&sMetalSwitchObjTable,
-                                0x07a1,
-                                0x079f,
-                                0x07a2,
-                                0x07a3,
+                                ASSET_METAL_SWITCH_ALL_BMD,
+                                ASSET_METAL_SWITCH_KCL,
+                                ASSET_METAL_SWITCH_ICG_BIN,
+                                ASSET_METAL_SWITCH_ICL_BIN,
                                 (struct Area *)&sMetalSwitchAreas[0],
                                 0x01,
                                 0x00,

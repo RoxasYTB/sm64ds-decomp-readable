@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_CASTLE_2F_ALL_BMD = 0x06fa,
+    ASSET_CASTLE_2F_KCL = 0x06f3,
+    ASSET_CASTLE_2F_ICG_BIN = 0x06fb,
+    ASSET_CASTLE_2F_ICL_BIN = 0x06fc,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -82,10 +91,10 @@ ExitEntry sCastle2fExits[12] = {
 
 LevelRec sCastle2fLevelInfo = {(struct CLPS_Block *)&sCastle2fClps,
                                 (struct ObjTable *)&sCastle2fObjTable,
-                                0x06fa,
-                                0x06f3,
-                                0x06fb,
-                                0x06fc,
+                                ASSET_CASTLE_2F_ALL_BMD,
+                                ASSET_CASTLE_2F_KCL,
+                                ASSET_CASTLE_2F_ICG_BIN,
+                                ASSET_CASTLE_2F_ICL_BIN,
                                 (struct Area *)&sCastle2fAreas,
                                 0x07,
                                 0x00,

@@ -6,6 +6,15 @@
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_TIBI_DEKA_IN_ALL_BMD = 0x07e5,
+    ASSET_TIBI_DEKA_IN_KCL = 0x07e1,
+    ASSET_TIBI_DEKA_IN_ICG_BIN = 0x07e6,
+    ASSET_TIBI_DEKA_IN_ICL_BIN = 0x07e7,
+};
+
 /* Definition order is what makes the size-sort ties match address order. */
 
 extern ObjTable sTibiDekaInArea0ObjTable;
@@ -46,10 +55,10 @@ ObjSubTable sTibiDekaInArea0ObjSubTables[3] = {
 LevelRec sTibiDekaInLevelInfo = {
     (struct CLPS_Block *)&sTibiDekaInClps,
     &sTibiDekaInObjTable,
-    0x07e5,
-    0x07e1,
-    0x07e6,
-    0x07e7,
+    ASSET_TIBI_DEKA_IN_ALL_BMD,
+    ASSET_TIBI_DEKA_IN_KCL,
+    ASSET_TIBI_DEKA_IN_ICG_BIN,
+    ASSET_TIBI_DEKA_IN_ICL_BIN,
     &sTibiDekaInAreas,
     1,
     1,

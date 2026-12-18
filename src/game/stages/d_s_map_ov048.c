@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KOOPA3_BOSS_ALL_BMD = 0x0787,
+    ASSET_KOOPA3_BOSS_KCL = 0x0785,
+    ASSET_KOOPA3_BOSS_ICG_BIN = 0x0788,
+    ASSET_KOOPA3_BOSS_ICL_BIN = 0x0789,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -94,10 +103,10 @@ const BTAMaterialRecord sFRingTexAnimMaterials[1] = {{0xffff,
 
 LevelRec sKoopa3BossLevelInfo = {(struct CLPS_Block *)&sKoopa3BossClps,
                                 (struct ObjTable *)&sKoopa3BossObjTable,
-                                0x0787,
-                                0x0785,
-                                0x0788,
-                                0x0789,
+                                ASSET_KOOPA3_BOSS_ALL_BMD,
+                                ASSET_KOOPA3_BOSS_KCL,
+                                ASSET_KOOPA3_BOSS_ICG_BIN,
+                                ASSET_KOOPA3_BOSS_ICL_BIN,
                                 (struct Area *)&sKoopa3BossAreas[0],
                                 0x01,
                                 0x00,

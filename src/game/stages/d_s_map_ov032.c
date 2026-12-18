@@ -8,6 +8,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_TIBI_DEKA_D_ALL_BMD = 0x07de,
+    ASSET_TIBI_DEKA_D_KCL = 0x07dc,
+    ASSET_TIBI_DEKA_D_ICG_BIN = 0x07df,
+    ASSET_TIBI_DEKA_D_ICL_BIN = 0x07e0,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -140,10 +149,10 @@ const BTAMaterialRecord sObjTdWaterTexAnimMaterials[1] = {{0xffff,
 
 LevelRec sTibiDekaDLevelInfo = {(struct CLPS_Block *)&sTibiDekaDClps,
                                 (struct ObjTable *)&sTibiDekaDObjTable,
-                                0x07de,
-                                0x07dc,
-                                0x07df,
-                                0x07e0,
+                                ASSET_TIBI_DEKA_D_ALL_BMD,
+                                ASSET_TIBI_DEKA_D_KCL,
+                                ASSET_TIBI_DEKA_D_ICG_BIN,
+                                ASSET_TIBI_DEKA_D_ICL_BIN,
                                 (struct Area *)&sTibiDekaDAreas[0],
                                 0x01,
                                 0x00,

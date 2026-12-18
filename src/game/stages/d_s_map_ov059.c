@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    FILE_VS_MAIN_ALL_BMD = 0x8802,
+    FILE_VS_MAIN_KCL = 0x8800,
+    FILE_VS_MAIN_ICG_BIN = 0x8803,
+    FILE_VS_MAIN_ICL_BIN = 0x8804,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
@@ -82,10 +91,10 @@ BTA_File sVsMainArea0TexAnim = {0x005b,
 
 LevelRec sVsMainLevelInfo = {(struct CLPS_Block *)&sVsMainClps,
                                 (struct ObjTable *)&sVsMainObjTable,
-                                0x8802,
-                                0x8800,
-                                0x8803,
-                                0x8804,
+                                FILE_VS_MAIN_ALL_BMD,
+                                FILE_VS_MAIN_KCL,
+                                FILE_VS_MAIN_ICG_BIN,
+                                FILE_VS_MAIN_ICL_BIN,
                                 (struct Area *)&sVsMainAreas[0],
                                 0x01,
                                 0x00,

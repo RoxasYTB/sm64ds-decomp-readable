@@ -7,6 +7,15 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_SNOW_LAND_ALL_BMD = 0x07ba,
+    ASSET_SNOW_LAND_KCL = 0x07b8,
+    ASSET_SNOW_LAND_ICG_BIN = 0x07bb,
+    ASSET_SNOW_LAND_ICL_BIN = 0x07bc,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sSnowLandArea0TexAnimRotations[1];
@@ -125,10 +134,10 @@ BTA_File sSnowLandArea0TexAnim = {0x005b,
 
 LevelRec sSnowLandLevelInfo = {(struct CLPS_Block *)&sSnowLandClps,
                                 (struct ObjTable *)&sSnowLandObjTable,
-                                0x07ba,
-                                0x07b8,
-                                0x07bb,
-                                0x07bc,
+                                ASSET_SNOW_LAND_ALL_BMD,
+                                ASSET_SNOW_LAND_KCL,
+                                ASSET_SNOW_LAND_ICG_BIN,
+                                ASSET_SNOW_LAND_ICL_BIN,
                                 (struct Area *)&sSnowLandAreas[0],
                                 0x0001,
                                 0x0000,
