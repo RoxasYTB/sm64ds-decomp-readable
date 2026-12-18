@@ -49,7 +49,7 @@ struct dScMgBomroom_Bomb {
 struct dScMgBomroom_Slot {
     s32 x;            /* +0x00 -- fx32 */
     s32 y;            /* +0x04 -- fx32 */
-    u16 timer;        /* +0x08 -- frame counter, see Marker_UpdateAll/020d61dc */
+    u16 timer;        /* +0x08 -- frame counter, see Marker_UpdateAll/PenGate_StateOpening */
     u8  unk_0a[0x2];
     u8  state;        /* +0x0c -- PMF-table index (markers: animating flag) */
     u8  gate;         /* +0x0d -- dispatch gate (markers: drawn/active) */

@@ -108,7 +108,7 @@ int *MenuSound_UpdateLoops(void) {
                 NNS_SndPlayerStopSeq(&gMenuSoundHandles[sound], 1);
                 /* Never true (i is a loop index, 0..3): the reset of
                  * MenuSound_UpdateSpeedLoop's smoothed input looks meant for
-                 * sound 0x35. The ROM keeps the test; without it 020bdebc
+                 * sound 0x35. The ROM keeps the test; without it MenuSound_UpdateLoops
                  * does not match. */
                 if (i == 0x35) {
                     gSpeedLoopInputX = 0;

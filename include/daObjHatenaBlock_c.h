@@ -23,7 +23,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
        by UpdateDropShadow. DropShadowScaleXYZ takes this pairing. 0x3ac + 0x30 = 0x3dc. */
     Matrix4x3 mShadowMat;             /* 0x3ac */
     /* Bounce squash Y added onto mPos.y when writing the model/collider
-       translation (UpdateModelMatrix / 02149e38 / 021498e0). fx32:
+       translation (UpdateModelMatrix / UpdateMeshCollider / UpdateBouncing). fx32:
        0x1000 = 1 unit. */
     s32 mBounceYOffs;                 /* 0x3dc */
     s32 mHomePosY; /* 0x3e0 -- mPos.y at InitResources; Behavior clamps mPos.y up to it after UpdatePos (not while POPPED) */
@@ -98,9 +98,9 @@ struct daObjHatenaBlock_c : dBgActor_c {
        sHatenaBlockStates. ChangeState stores the index and runs the
        row's enter routine; CallStateUpdate (the top of Behavior) runs its
        update routine. Rows, read from the ROM:
-         IDLE     enter 02149d80  update 02149ccc
-         BOUNCING enter 02149c78  update 021498e0
-         POPPED   enter 021498c4  update 02149878
+         IDLE     EnterIdle      UpdateIdle
+         BOUNCING EnterBouncing  UpdateBouncing
+         POPPED   EnterPopped    UpdatePopped
        The names are descriptive, taken from what the routines do; the ROM
        stores none. */
     enum State {

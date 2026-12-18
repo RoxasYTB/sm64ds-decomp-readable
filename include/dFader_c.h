@@ -31,9 +31,9 @@
  * Read the vtable at _ZTV8dFader_c and the table is unambiguous, because eight of
  * its ten words are zero:
  *
- *     0208eafc  0201786c  _ZN8dFader_cD1Ev          slot 0
- *     0208eb00  02017848  _ZN8dFader_cD0Ev          slot 1
- *     0208eb04..0208eb20  00000000               slots 2..9, all null
+ *     slot 0      _ZN8dFader_cD1Ev
+ *     slot 1      _ZN8dFader_cD0Ev
+ *     slots 2..9  all null
  *
  * A null slot is a pure virtual, so dFader_c is ABSTRACT and declares eight of
  * them -- which is why nothing in the ROM ever instantiates one. The names and

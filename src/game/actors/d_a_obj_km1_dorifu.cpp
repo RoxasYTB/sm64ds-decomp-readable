@@ -13,7 +13,8 @@
  * The five-entry table is defined in this TU (retail places it
  * after the profile, before the vtable).
  *
- * The ten file handles at 02112658..021126a8 are defined here too;
+ * The ten file handles (gKm1Dorifu0ModelFile .. gKm1Dorifu4CollisionFile) are
+ * defined here too;
  * mwcc emits __sinit_d_a_obj_km1_dorifu.cpp from the definitions at the
  * bottom (retail initializer order, file IDs 0x649..0x652).
  *

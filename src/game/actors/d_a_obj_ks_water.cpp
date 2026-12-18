@@ -18,7 +18,7 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
  * first and emits no D2 body.
  *
  * What stays:
- * - gKsMizuCollisionFile / 02111c88 KCL / BMD handles; this TU constructs them,
+ * - gKsMizuCollisionFile / gKsMizuModelFile KCL / BMD handles; this TU constructs them,
  *   overlay .bss owns them. The BTA file and CLPS block it consumes live in
  *   the stage-map TU d_s_map_ov017.c.
  * - no daPly_c.h.

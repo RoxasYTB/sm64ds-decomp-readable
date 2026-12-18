@@ -13,7 +13,7 @@
  * - dBgW::SetBeforeClsnCallback: InitResources stores dBgW::UpdatePosWithTransform on
  *   mMeshCollider.
  * - dBgW::SetClipRadius: Behavior sets the collider range to 0x100000.
- * - gWcObj04ModelFile / 02114324 are this TU's BMD/KCL file handles;
+ * - gWcObj04ModelFile / gWcObj04CollisionFile are this TU's BMD/KCL file handles;
  *   sObjWcObj04Clps, the CLPS block, is defined in the stage-map TU
  *   (d_s_map_ov029.c).
  * - S14: g_profile_WC_OBJ04 stays outside the licensed .text.

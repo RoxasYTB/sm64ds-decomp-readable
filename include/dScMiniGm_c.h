@@ -17,8 +17,8 @@ struct dScMiniGm_c : dScene_c {
                                     InitResources zeroes it and nothing else
                                     writes it, so every game starts at 0. */
     s32 unk_060;                 /* 0x060 -- write-only: InitResources zeroes it */
-    s32 mGfxSlot;                /* 0x064 -- 020c16e4 walks 0..9 for char/palette dest */
-    s32 mGfxSlots[9];            /* 0x068 -- 020c16e4 writes, 020c1688 reads as palette dest */
+    s32 mGfxSlot;                /* 0x064 -- LoadGroupIcons walks 0..9 for char/palette dest */
+    s32 mGfxSlots[9];            /* 0x068 -- LoadGroupIcons writes, LoadIconPalette reads as palette dest */
     s32 mArrowBobPhase;          /* 0x08c */
     s32 mPrevPageTimer;          /* 0x090 */
     s32 mNextPageTimer;          /* 0x094 */

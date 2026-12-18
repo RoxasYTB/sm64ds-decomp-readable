@@ -15,7 +15,7 @@
  * Menu_Shutdown, which tears every menu module down) releases file
  * 0x17 and frees the block.
  * MenuEffect_UploadVram seeds the four counters gMenuEffectPaletteVramHigh..
- * 02103440 and installs MenuEffect_AllocTextureVram / MenuEffect_AllocPaletteVram as manager
+ * gMenuEffectTextureVramLow and installs MenuEffect_AllocTextureVram / MenuEffect_AllocPaletteVram as manager
  * callbacks; each callback returns one counter and moves it by its
  * argument. MenuEffect_Spawn spawns a system into an empty slot,
  * MenuEffect_Remove / MenuEffect_RemoveAll remove one or both, MenuEffect_GetSystem returns a slot and

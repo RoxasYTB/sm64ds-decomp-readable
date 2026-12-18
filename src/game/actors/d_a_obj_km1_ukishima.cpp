@@ -14,7 +14,7 @@
  * tools/rombuild.py refuses the object outright when the emitted order and the
  * ROM's disagree.
  *
- * What stays: gKm1UkishimaCollisionFile / 021125e8 are this overlay's KCL/BMD
+ * What stays: gKm1UkishimaCollisionFile / gKm1UkishimaModelFile are this overlay's KCL/BMD
  *   handles. sObjKm1UkishimaClps is the CLPS block in overlay .data this
  *   TU does not own.
  * What stays: inline destructor (out-of-line emits D0 before D1).

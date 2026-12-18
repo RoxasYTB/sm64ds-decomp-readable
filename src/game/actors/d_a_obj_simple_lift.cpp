@@ -82,7 +82,7 @@ enum daObjSimpleLift_c_ActorId {
 
 /* Per-variant asset row: the model file, the collision file and the CLPS block,
  * indexed by mVariant. Heading offsets and travel times are sSimpleLiftAngleOffsets /
- * 02134504. */
+ * sSimpleLiftMoveTimers. */
 struct SimpleLiftAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;

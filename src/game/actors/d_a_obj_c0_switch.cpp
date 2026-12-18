@@ -28,7 +28,7 @@
  * Notes:
  * - dBgW_KcMbg::SetFile and dBgActor_c::IsClsnInRange are header member
  *   calls; their fixed-point parameters are fx32, a plain s32.
- * - gC0SwitchModelFile / 021124a0 are this overlay's BMD/KCL handles,
+ * - gC0SwitchModelFile / gC0SwitchCollisionFile are this overlay's BMD/KCL handles,
  *   defined here. sObjC0SwitchClps is the CLPS block this TU does
  *   not own. gSaveBlock is an arm9 shared-flags global.
  */

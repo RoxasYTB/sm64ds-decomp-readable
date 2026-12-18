@@ -24,7 +24,7 @@
  * Edges: the bss word is referenced by these functions and
  * nothing else in the overlay. The previous function, PickVertex,
  * and the next one, Camera_Project, reference no ov007 data; the next
- * one is called only from ParticleSprites_Update / 020be7a0 (the module whose
+ * one is called only from ParticleSprites_Update (the module whose
  * bss block is sParticleSprites), so the right edge is medium.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

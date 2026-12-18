@@ -1,7 +1,7 @@
 //cpp
 /* What stays:
  * - FX_SinCosTable_ is the sine table. gCurrentStarId is the star index.
- * - sKiFuneCollisionFiles, 021136e4 and 021149d4 are the file and CLPS
+ * - sKiFuneCollisionFiles, sKiFuneModelFiles and sKiFuneClpsBlocks are the file and CLPS
  *   tables, indexed by mModelIndex.
  * - UpdateModelMatrix is a coined name; the ROM records none.
  *

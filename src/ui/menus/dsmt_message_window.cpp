@@ -19,7 +19,7 @@
  * MenuText_MessageIDToIndex maps a message id to the bank's message index
  * through the arm9 range table at sObjectMessageRanges. MenuText_Init binds the
  * bank, the glyph sheet and the planes and lays out the three BG screens
- * (gMenuTextSourceScreen / 02103f98 / 02104598, which MenuText_GetSourceScreen
+ * (gMenuTextSourceScreen / gMenuTextSubScreen / gMenuTextMainScreen, which MenuText_GetSourceScreen
  * / GetSubScreen / GetMainScreen hand out); MenuText_LoadFontPalette loads
  * the font palette.
  *

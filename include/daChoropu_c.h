@@ -41,8 +41,8 @@ enum {
 };
 
 /* mState indexes the six-row table sChoropuStates, which __sinit_ov080_021278c0
- * fills from six pointer-to-member records in .data (rows in this order:
- * data_ov080_02127fa0, 02127f88, 02127fa8, 02127f80, 02127f98, 02127f90). Each record
+ * fills from six pointer-to-member records in .data (stored in another
+ * order than the rows). Each record
  * holds the update handler's address and a zero word. The names say what the
  * handler does; they are not labels recovered from the cartridge.
  *

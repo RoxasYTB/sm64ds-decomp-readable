@@ -22,7 +22,7 @@
  * share.
  */
 struct dScGameOver_c : dScene_c {
-    s16 mGlyphX[8];      /* 0x050 -- per-glyph x; UpdateIntro slides it to the 020b1774 target */
+    s16 mGlyphX[8];      /* 0x050 -- per-glyph x; UpdateIntro slides it to the sGameOverGlyphTargetX target */
     s16 mGlyphY[8];      /* 0x060 -- per-glyph y; fixed 0x60, read by Render */
     u16 mGlyphDelay[8];  /* 0x070 -- per-glyph drop-in delay; counted down by UpdateIntro */
     s16 mGlyphUnused[8]; /* 0x080 -- the fourth per-glyph array, zeroed by

@@ -35,7 +35,7 @@
  *
  * What stays: Matrix4x3_FromRotationXYZExt has no shared header; declared
  *   locally like every other caller.
- * What stays: gRcBurankoCollisionFile / 02114028 are this overlay's KCL/BMD
+ * What stays: gRcBurankoCollisionFile / gRcBurankoModelFile are this overlay's KCL/BMD
  *   handles; sObjRcBurankoClps is the CLPS block. This TU consumes them,
  *   overlay .bss/.data owns them.
  * What stays: g_profile_RC_BURANKO lives outside this TU (S14).

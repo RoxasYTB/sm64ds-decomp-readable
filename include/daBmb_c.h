@@ -26,7 +26,7 @@
  * SIZE IS THE ROM'S OWN, not a rounded-up field span: `daBmb_c_classInit` calls
  * `fBase_c::operator new(1024)` -- 0x400 -- and stores `_ZTV7daBmb_c`,
  * so that literal IS this class's sizeof. Particle handles at 0x3f8 / 0x3fc
- * are written and read (0214b53c).
+ * are written and read (UpdateAttachedPose).
  *
  * THE NAME IS THE CARTRIDGE'S OWN. ov102 holds the bytes
  * "7daBmb_c\0" -- the length-prefixed mangled type name -- and _ZTI7daBmb_c
@@ -52,22 +52,22 @@ struct daBmb_c : dEnemyBase_c {
     dBgCh_Actr                 mWithMeshClsn;         /* 0x144 */
     dExtAnmModel_c mAnmModel;                         /* 0x300 */
     dExtShadowModel_c                  mShadowModel;          /* 0x364 */
-    /* 0214b988 stores ClosestPlayer here after the notice-angle test;
-       0214ad14 stores it unconditionally. Arm 0 chases this pointer. */
+    /* NoticePlayer stores ClosestPlayer here after the notice-angle test;
+       ChaseClosestPlayer stores it unconditionally. Arm 0 chases this pointer. */
     daPly_c *mChasePlayer; /* 0x38c */
-    /* The daPly_c carrying this Bob-omb, or 0. 0214b53c passes it to
-       UpdateCarry and calls IsFrontSliding / LostGrabbedObject; 0214ae1c
-       calls DropActor and Hurt, then clears it; 0214b3f0 sets it and
-       0214b3b8 clears it. InitResources zeroes it. */
+    /* The daPly_c carrying this Bob-omb, or 0. UpdateAttachedPose passes it to
+       UpdateCarry and calls IsFrontSliding / LostGrabbedObject; Explode
+       calls DropActor and Hurt, then clears it; PickUp sets it and
+       Throw clears it. InitResources zeroes it. */
     daPly_c *mCarrier; /* 0x390 */
     /* The shadow's matrix. InitResources copies IDENTITY_MATRIX4X3 here.
-       0214b444 writes the translation at [9..11] before the shadow drop. */
+       UpdateShadow writes the translation at [9..11] before the shadow drop. */
     Matrix4x3 mMatrix;                                  /* 0x394 */
     Vector3 mHomePos;                                   /* 0x3c4 */
     /* UpdateCarry offset. Zeroed when the Bob-omb is not in a player's hand. */
     s32                          mCarryOff[3];          /* 0x3d0 */
     /* Behavior skips the body at 5, the egg hand-off is 4, the wall bounce
-       is allowed only at 0. 0214b03c dispatches arms 0..5. */
+       is allowed only at 0. UpdateState dispatches arms 0..5. */
     s32                          mState;                /* 0x3dc */
     /* Hurt damage: the third argument of the daPly_c::Hurt calls in
        Explode. InitResources stores 2. ov078/daBombking_c
@@ -76,9 +76,9 @@ struct daBmb_c : dEnemyBase_c {
     /* Sound::PlayLong handle for the fuse tick. */
     u32                          mFuseSound;            /* 0x3e4 */
     u16                          mTurnTimer;            /* 0x3e8 */
-    /* Fuse countdown. 0214b384 only shortens it; 0214b248 explodes at 1. */
+    /* Fuse countdown. LightFuse only shortens it; UpdateFuse explodes at 1. */
     u16                          mFuse;                 /* 0x3ea */
-    /* Half-angle window. 0214b988 will not chase a player outside it.
+    /* Half-angle window. NoticePlayer will not chase a player outside it.
        InitResources stores 0x2000. */
     u16                          mNoticeAngle;          /* 0x3ec */
     /* State1 walks mPrevAngle.y toward this. beb4 adds a random kick when

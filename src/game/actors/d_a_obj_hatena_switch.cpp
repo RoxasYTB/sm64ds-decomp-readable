@@ -14,7 +14,7 @@
  * HATENA_SWITCH registry). Retail does not store that spelling. Historical
  * alias QuestionSwitch_Spawn.
  *
- * What stays: gHatenaSwitchStaticClps / 0210d774 are CLPS blocks this TU does
+ * What stays: gHatenaSwitchStaticClps / gHatenaSwitchMovingClps are CLPS blocks this TU does
  *   not own.
  * What stays: gSaveBlock / gMsgChoiceResult / gMsgBoxOpen are arm9
  *   scratch/save globals.

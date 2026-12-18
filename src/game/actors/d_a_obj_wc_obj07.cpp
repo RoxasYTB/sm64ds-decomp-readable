@@ -12,8 +12,8 @@
  * WC_UKISIMA registry). Retail does not store that spelling.
  *
  * The CLPS block is sObjWcObj07Clps, defined in the stage-map TU
- * (d_s_map_ov029.c). The start-angle slot 02113fc4 sits 4 bytes before
- * this class's typeinfo at 02113fc8.
+ * (d_s_map_ov029.c). The start-angle slot sWcObj07SpinStep sits 4 bytes before
+ * this class's typeinfo at _ZTI15daObjWc_Obj07_c.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */

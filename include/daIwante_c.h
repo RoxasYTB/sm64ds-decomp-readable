@@ -73,9 +73,9 @@ struct daIwante_c : dBgActor_c {
        the message before the fight and the one after it. */
     daPly_c *mTalkPlayer; /* 0x490 */
     /* Per-state scratch; most enter handlers clear both (the dormant enter
-       handler does nothing). mStateWork0: attacking-hand toggle (02118cdc),
+       handler does nothing). mStateWork0: attacking-hand toggle (BodyPattern4Execute),
        stomp count (pattern 8), 20-frame stand-down counter (pattern 5),
-       rise-started flag. mStateWork1: ShowMessage latch (0211903c),
+       rise-started flag. mStateWork1: ShowMessage latch (BodyTalkExecute),
        hit-volume-armed flag (BeginVulnerable). */
     s32 mStateWork0;                                        /* 0x494 */
     s32 mStateWork1;                                        /* 0x498 */

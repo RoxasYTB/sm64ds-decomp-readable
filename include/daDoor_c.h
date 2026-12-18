@@ -162,7 +162,7 @@ struct daDoor_c : dActor_c {
        (include/daStarGate_c.h), the adjacent ov100 class whose state machine
        is the same 0x10 two-PTMF record driven the same way, and each name is
        earned from the body in src/game/actors/d_a_door.cpp. Nine state
-       records, so a state with two entry points (021488f4 and 02148914 share
+       records, so a state with two entry points (sOpenCloseState and sOpenCloseNearEndState share
        one Main) carries two Inits.
 
        The helpers after the states are coined from their bodies.
@@ -171,20 +171,20 @@ struct daDoor_c : dActor_c {
        The four static *KuppaMsgBgm members time sub sequence 0x24, which
        the ROM's sound_data.sdat names NCS_BGM_KUPPAMSG: the music Bowser's
        locked-door and castle-entry messages play over. */
-    int St_CharIntro_Main(int p);                   /* state 021488a4 execute */
-    int St_Wait_Main(int a1);                       /* state 02148924 execute */
-    int St_CharChange_Main(daPly_c *pl);            /* state 02148904 execute */
-    void St_CharChange_Init(daPly_c *r1);           /* state 02148904 enter */
-    int St_OpenClose_Main(daPly_c *player);         /* states 021488f4/02148914 execute */
-    int St_OpenClose_InitNearEnd();                 /* state 02148914 enter */
-    int St_OpenClose_Init(daPly_c *pl, int unused); /* state 021488f4 enter */
-    int St_UnlockingWithKey_Main(daPly_c *a2);      /* state 021488e4 execute */
-    int St_UnlockingWithKey_Init(daPly_c *p);       /* state 021488e4 enter */
-    int St_UnlockingWithStar_Main(daPly_c *a2);     /* state 021488d4 execute */
-    int St_UnlockingWithStar_Init();                /* state 021488d4 enter */
-    int St_TalkingToPlayer_Main(daPly_c *r1);       /* state 021488c4 execute */
-    int St_TalkingToPlayer_Init();                  /* state 021488c4 enter */
-    int St_StayClosed_Main(daPly_c *b);             /* state 021488b4 execute */
+    int St_CharIntro_Main(int p);                   /* state sCharIntroState execute */
+    int St_Wait_Main(int a1);                       /* state sWaitState execute */
+    int St_CharChange_Main(daPly_c *pl);            /* state sCharChangeState execute */
+    void St_CharChange_Init(daPly_c *r1);           /* state sCharChangeState enter */
+    int St_OpenClose_Main(daPly_c *player);         /* states sOpenCloseState/sOpenCloseNearEndState execute */
+    int St_OpenClose_InitNearEnd();                 /* state sOpenCloseNearEndState enter */
+    int St_OpenClose_Init(daPly_c *pl, int unused); /* state sOpenCloseState enter */
+    int St_UnlockingWithKey_Main(daPly_c *a2);      /* state sUnlockingWithKeyState execute */
+    int St_UnlockingWithKey_Init(daPly_c *p);       /* state sUnlockingWithKeyState enter */
+    int St_UnlockingWithStar_Main(daPly_c *a2);     /* state sUnlockingWithStarState execute */
+    int St_UnlockingWithStar_Init();                /* state sUnlockingWithStarState enter */
+    int St_TalkingToPlayer_Main(daPly_c *r1);       /* state sTalkingToPlayerState execute */
+    int St_TalkingToPlayer_Init();                  /* state sTalkingToPlayerState enter */
+    int St_StayClosed_Main(daPly_c *b);             /* state sStayClosedState execute */
     static int IsKuppaMsgBgmOver();                 /* message music done, volumes back */
     static int FadeOutKuppaMsgBgm();                /* end the message music */
     static int UpdateKuppaMsgBgm();                 /* keep it playing while timed */

@@ -57,7 +57,7 @@ enum daObjEwbIce_c_AssetId {
 
 struct CLPS_Block;
 
-/* Column of the 0xc-stride file table. 021231bc / 021231c0 / 021231c4 are
+/* Column of the 0xc-stride file table. sEwbIceModelColumn / sEwbIceCollisionColumn / sEwbIceClpsColumn are
    the model, collision and CLPS of row 0; each symbol is its own column. */
 struct EwbIceFileSlot {
     SharedFilePtr *file;

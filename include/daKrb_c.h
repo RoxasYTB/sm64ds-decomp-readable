@@ -156,7 +156,7 @@ struct daKrb_c : dCapEnemy_c {
        spawn parameter 0xeeee or 0xeeef, keeps the king's uniqueID in
        mTargetUniqueID and walks toward a spot GoombaSpawnPos derives from
        the king and mMinionIndex. The per-type tables at
-       sHurtDamageByType..02130268 are indexed by this value. */
+       sHurtDamageByType up to sRunSpeedByType are indexed by this value. */
     enum GoombaType {
         GOOMBA_SMALL = 0,
         GOOMBA_NORMAL = 1,

@@ -331,7 +331,8 @@ extern int Presenter_Destruct(char *);
 extern int FlowerFace_IsIdle(char *);
 extern int Trmp2Mario_InitPool(void *, int);
 extern int Trmp3DMario_InitPool(unsigned char *, int);
-/* The former dScMgMCarlo2_c::UpdateBoard..020f9f40 range is owned by the real
+/* The former range from dScMgMCarlo2_c::UpdateBoard up to
+   dMgMCarlo2CardObj_c::Init is owned by the real
    dScMgMCarlo2_c / dMgMCarlo2CardObj_c classes. Every caller is in that
    original TU, so none of those private members belongs in this header. */
 extern int Math_Random(int);

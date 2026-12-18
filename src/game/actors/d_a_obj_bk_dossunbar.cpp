@@ -17,13 +17,14 @@
  * - mSpeed.x is dActor_c's X speed (velocity at 0xa4/a8/ac),
  *   not a field of this class.
  * - Resource table is two { model, KCL, CLPS } rows, one six-pointer
- *   array at 02114534. A typed ResourceDescriptor[2] size-DIFF Init
+ *   array at sBkDossunbarFiles. A typed ResourceDescriptor[2] size-DIFF Init
  *   and changes reloc destinations.
  *   sinit file IDs 0x58b / 0x58c / 0x58d / 0x58e. The registry profiles
  *   g_profile_BK_DOSSUNBAR_L / _S remain outside the owned ranges.
  * - dBgW_Kc::SetDepthByDir / SetDepthDir are the mesh collider's ITCM
  *   depth policy (flag +0x35 / vec at +0x38). dBgW::SetBeforeClsnCallback stores the BeforeClsn
- *   callback; 020396d0 and Math_Function_0203b0fc / 0203b14c names
+ *   callback; dBgW_Kc::SetDepthDirMinDot and the Math_Function_0203b0fc /
+ *   Math_Function_0203b14c names
  *   belong with those callees.
  */
 

@@ -35,8 +35,8 @@ struct dScMgHanachan_c : dScMgBase_c {
     Phase mPhase;    /* 0x4660 */
     s32 mDelay;      /* 0x4668 frames before the prompt */
     s32 mPhaseTimer; /* 0x466c per-phase countdown: 0x4b0 at play start
-                            (020ed81c), 0xb4 in 020ed300; Render and
-                            020ed34c key the hit/miss beats off 0x5a/0x8a */
+                            (BeginPlay), 0xb4 in BeginResultWait; Render and
+                            Phase_Result key the hit/miss beats off 0x5a/0x8a */
     s32 mTimeLeft;   /* 0x4670 seconds left */
     s32 mTimeTick;   /* 0x4674 counts down one second */
     /* Descriptive record names; the ROM supplies the field layout, not names.

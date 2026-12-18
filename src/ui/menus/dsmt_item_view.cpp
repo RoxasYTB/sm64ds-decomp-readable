@@ -23,9 +23,9 @@
  * read the item-0x16/0x17 choice word, gChoiceState.
  *
  * Edges. The .rodata tables the functions read interleave:
- * NumberSprite_Create reads gNumberSpriteTexS, 020d75e4, 020d75f0,
- * 020d75f1, 020d761c and 020d761e, ItemView_Create reads 020d75e8,
- * 020d75f8, 020d7600 and 020d7608, and ItemView_DrawNumber reads 020d7610.
+ * NumberSprite_Create reads gNumberSpriteTexS, gNumberSpriteTexT, gNumberSpriteSizes,
+ * gNumberSpriteSizesHeight, gNumberSpritePositions and gNumberSpritePositionsY, ItemView_Create reads gItemTexSFiles,
+ * gItemTexTFiles, gItemTexTModes and gItemTexSModes, and ItemView_DrawNumber reads gDigitWidths.
  * A TU's .rodata is contiguous, so those three functions are one TU. The
  * bss word gChoiceState is referenced by Choice_Open,
  * Choice_GetResult and ItemView_UpdateChosen and nothing else, so they are

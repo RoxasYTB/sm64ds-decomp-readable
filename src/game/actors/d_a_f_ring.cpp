@@ -5,7 +5,7 @@
  * - gKpaShwaveModelFile / gKpaShwaveAnimationFile / gKpaShwaveTextureSequenceFile are the model, animation and
  *   texture-sequence handles. LoadFile takes the handle and SetAnim /
  *   Prepare read its filePtr.
- * - sFRingMatAnim / 021115f4 are the BMA and BTA this TU's
+ * - sFRingMatAnim / sFRingTexAnim are the BMA and BTA this TU's
  *   dExtAnmMaterial_c::Prepare and dExtAnmTexSRT_c::Prepare load. They sit
  *   in the level overlay; only ov048 has an animation record at both words.
  */

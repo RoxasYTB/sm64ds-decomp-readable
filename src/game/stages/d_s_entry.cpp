@@ -23,9 +23,10 @@
  *   case 13. Naming belongs in arm9.
  * Leftover: ApproachLinear2 stays mangled. No header. This TU's
  *   icon_c::Behavior.
- * Leftover: sChoiceIconSprites / 0211c720 / 0211c730 / 0211c954 are
- *   OAM. 0211d72c / 0211d72e / 0211d740 / 0211d742 / 0211d754 /
- *   0211d756 / 0211d948 / 0211d94a are language- or type-indexed
+ * Leftover: sChoiceIconSprites / sLeftArrowSprite / sRightArrowSprite / sCharacterIconSprites are
+ *   OAM. sSoundCaptionHalfExtentsByLanguage, sBacklightCaptionHalfExtentsByLanguage,
+ *   sCenterButtonHalfExtentsByLanguage and sIconHalfExtents (each with a second,
+ *   unnamed label inside it) are language- or type-indexed
  *   width/height pairs (4-byte stride). Their BSS remains external. The
  *   sprite templates and pointer lists now have native definitions below;
  *   original artwork names are still unknown.
