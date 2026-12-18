@@ -1178,3 +1178,17 @@ ov002	0x0210bc88	data_ov002_0210bc88	gDemoAnimEntries	the animation table of daD
 ov002	0x0210895c	data_ov002_0210895c	daObjAbuku_c_vtblHeader	the two words before _ZTV12daObjAbuku_c: offset to top 0 and &_ZTI12daObjAbuku_c
 ov002	0x0210af68	data_ov002_0210af68	dPathLiftActor_c_vtblHeader	the two words before _ZTV16dPathLiftActor_c: offset to top 0 and &_ZTI16dPathLiftActor_c
 ov002	0x0210bce8	data_ov002_0210bce8	daDemo_anmModel_frameCtrlVtbl	the destructor slots of anmModel_c's dExtFrameCtrl_c base (+0x50): the _ZThn80_ D1 and D0 thunks
+ov002	0x0210d6dc	data_ov002_0210d6dc	gWRingBta	a BTA_File: 120 frames, keyScales gWRingBtaScales, keyRotations gWRingBtaRotations, keyTranslations gWRingBtaTranslations, one material record gWRingBtaMaterials (layout include/private/BTA_File.h; same form as gFaceDemoMarioBta); daWater_Ring_c::InitResources binds it to gWRingModelFile, the water ring's texture scroll
+ov002	0x02100360	data_ov002_02100360	gWRingBtaScales	gWRingBta's keyScales: the one key 0x1000 (scale 1.0)
+ov002	0x0210035c	data_ov002_0210035c	gWRingBtaRotations	gWRingBta's keyRotations: the one key 0
+ov002	0x02100380	data_ov002_02100380	gWRingBtaTranslations	gWRingBta's keyTranslations: 120 fx32 keys 0, 0x22, 0x44 ... 0xfde, a texture scrolling once over the animation
+ov002	0x02100364	data_ov002_02100364	gWRingBtaMaterials	gWRingBta's material record: name gWRingMaterialName, constant scale and rotation, 120 translation keys
+ov002	0x0210d6d0	data_ov002_0210d6d0	gWRingMaterialName	the string "mat_w_ring", gWRingBtaMaterials' material name
+ov002	0x0210c3a0	data_ov002_0210c3a0	gMessageChoiceCursor	one OamAttr, tile 0x1c8 palette 14; Message2/Message3 draw it at the selected choice (the stick's left/right toggles it), alternating every 16 frames with gMessageChoiceCursorBlink
+ov002	0x0210c3a8	data_ov002_0210c3a8	gMessageChoiceCursorBlink	the same sprite as gMessageChoiceCursor (tile 0x1c8) in palette 15: the other half of the choice cursor's 16-frame blink
+ov002	0x0210c398	data_ov002_0210c398	gMessageWaitMarker	one OamAttr, tile 0x1e6 palette 15; Message2/Message3 blink it after the text while the message waits for a button (the state that advances on IsButtonInputValid), when the text colour index is 0
+ov002	0x0210c390	data_ov002_0210c390	gMessageWaitMarkerTinted	the same sprite as gMessageWaitMarker (tile 0x1e6) in palette 14, drawn instead of it when the text colour index (the one that picks the glyph mask) is not 0
+ov002	0x0210d794	data_ov002_0210d794	gBlockLClps	CLPS block (magic CLPS, one entry) in gBigBrickBlockAssets row 0, with files 1108/1109 = normal_obj/obj_block/broken_block_l.bmd/.kcl: actors BLOCK_L, DP_BLOCK_L, SW_BLOCK_L (daObjBlockL_c::InitResources variant 0)
+ov002	0x0210d8f4	data_ov002_0210d8f4	gBlockLLClps	CLPS block in gBigBrickBlockAssets row 1, with files 1110/1111 = obj_block/broken_block_ll.bmd/.kcl: actor BLOCK_LL (variant 1)
+ov002	0x0210d854	data_ov002_0210d854	gBoxSwitchClps	CLPS block in gSwitchResources entry 0, with ASSET_OBJ_BOX_SWITCH_BMD/KCL (daObjSwitch_c, not the star switch)
+ov002	0x0210d894	data_ov002_0210d894	gStarSwitchClps	CLPS block in gSwitchResources entry 1, with ASSET_OBJ_STAR_SWITCH_BMD/KCL (daObjSwitch_c for actor 0xc, IsStarSwitch)
