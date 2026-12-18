@@ -1,5 +1,5 @@
 //cpp
-/* cstd::atan2(int, int) at 0x0203b4dc.
+/* cstd::atan2(int, int).
  *
  * N64 SM64's atan2s (sm64/src/engine/math_util.c) in fixed point with its two
  * arguments swapped: atan2(a, b) here is atan2s(b, a) there. Each octant

@@ -19,7 +19,7 @@
  * those headers' field names -- dCc_c's hitFlags/otherOwner/pushback, fBase_c's
  * MarkForDestruction, SharedFilePtr's Release. sActorList, the global actor
  * list, is defined here as ActorList (a coined name); the list helpers
- * func_0203b244 and func_0203b27c take its address and stay free C functions.
+ * LinkedList_PushBack and LinkedList_Remove take its address and stay free C functions.
  *
  * Measured spellings kept for the bytes:
  * - The constructor runs an unreachable Vector3s[2], which odr-uses
@@ -63,7 +63,7 @@ extern Vector3 *data_0209b460;
 extern const Vector3_16 *data_0209b45c;
 extern "C" {
 /* local extern: no header declares it. */
-int func_0203b244(void *list, void *node);
+int LinkedList_PushBack(void *list, void *node);
 /* Death-table id staged for the constructor, then the cached farthest and
    closest player distances. The halfword is followed by two zero pad bytes. */
 s16 data_0208e378 = -1;
@@ -79,7 +79,7 @@ extern unsigned char gGameMode;
 
 /* The global actor list: every dActor_c links its mActorListNode into it. The
    inline constructor empties it (mwcc emits __sinit_d_actor.cpp for that);
-   func_0203b244 links a node and func_0203b27c unlinks one. */
+   LinkedList_PushBack links a node and LinkedList_Remove unlinks one. */
 struct ActorList {
     fLiNdBa_c *first;
     fLiNdBa_c *last;
@@ -98,7 +98,7 @@ static inline int IsGameMode(int mode) {
 /* Constructor first in source: reverse emission puts C1/C2 above the
    destructor. Both variants are this one body. */
 dActor_c::dActor_c() : mActorListNode(this) {
-    func_0203b244(&sActorList, &mActorListNode);
+    LinkedList_PushBack(&sActorList, &mActorListNode);
     {
         Vector3 *spawnPos = data_0209b460;
         if (spawnPos) {
@@ -147,7 +147,7 @@ dActor_c::dActor_c() : mActorListNode(this) {
 }
 
 dActor_c::~dActor_c() {
-    func_0203b27c(&sActorList, &mActorListNode);
+    LinkedList_Remove(&sActorList, &mActorListNode);
 }
 
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {

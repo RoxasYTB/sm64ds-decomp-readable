@@ -1978,10 +1978,10 @@ src/func_0203ad44.c	PURE-C	arm9				1		None		-
 src/func_0203ad54.c	PURE-C	arm9				1		None		-
 src/func_0203ad6c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203ad84.c	PURE-C	arm9				1		None		-
-src/func_0203b20c.c	PURE-C	arm9				1		None		-
-src/func_0203b244.c	PURE-C	arm9				1		None		-
-src/func_0203b27c.c	PURE-C	arm9				1		None		-
-src/func_0203b2ec.c	PURE-C	arm9				1		None		-
+src/system/list/LinkedList_PushFront.c	PURE-C	arm9				1		None		-
+src/system/list/LinkedList_PushBack.c	PURE-C	arm9				1		None		-
+src/system/list/LinkedList_Remove.c	PURE-C	arm9				1		None		-
+src/system/list/LinkedList_InsertAfter.c	PURE-C	arm9				1		None		-
 src/func_0203b3c0.c	PURE-C	arm9				1		None		-
 src/func_0203b438.c	PURE-C	arm9				1		None		-
 src/system/timer/ResetGlobalTimers.c	PURE-C	arm9				1		None		-
@@ -2095,7 +2095,7 @@ src/unnamed/arm9/0204/func_02047144.c	WEAK-refs-only	arm9				1		None		-
 src/func_020471ac.c	WEAK-refs-only	arm9				1		None		-
 src/system/model/Matrix4x3_AddScaledProduct.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02047910.c	PURE-C	arm9				1		None		-
-src/func_02048234.c	PURE-C	arm9				1		None		-
+src/system/math/Matrix4x3_FromScaleRotationTranslation.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048ed4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048ef4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048f04.c	PURE-C	arm9				1		None		-

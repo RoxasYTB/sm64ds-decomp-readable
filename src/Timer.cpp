@@ -1,7 +1,7 @@
 //cpp
 /* leftovers:
  * #pragma defer_codegen off stays. It emits .text in source order, which is
- * the ROM order 0x02019584..0x02019664. OS_GetTick is the SDK tick read
+ * the ROM order. OS_GetTick is the SDK tick read
  * (timer 0 at 0x4000100 plus the counter at OSi_TickCounter).
  */
 /* Timer: arm9 stopwatch. mTime is the start tick while running and the

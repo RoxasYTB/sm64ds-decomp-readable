@@ -1,4 +1,4 @@
-/* __register_global_object at 0x020731dc -- the C++ runtime (MSL's
+/* __register_global_object -- the C++ runtime (MSL's
  * global_destructor_chain.c). Every static initializer, and every
  * function-local static on first use, calls it after constructing an object
  * with a destructor, passing the object, the destructor and a 12-byte .bss

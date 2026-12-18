@@ -4,7 +4,7 @@
 
 extern "C" {
 
-/* OS_Terminate (0x02019740): the stop every failed check ends in.
+/* OS_Terminate: the stop every failed check ends in.
  *
  * The name is the link's. NitroSDK library code -- CARD, CTRDG, FS, OS_Alarm,
  * OS_Reset, TP, WM -- calls this function where a FINALROM build expands
@@ -18,7 +18,7 @@ extern "C" {
    declares it. */
 extern void GameExceptionHandler(u32 context, void *arg);
 
-extern u8 data_0209d4d8; // 0x0209d4d8
+extern u8 data_0209d4d8;
 
 void OS_Terminate(void) {
     OS_DisableInterrupts();

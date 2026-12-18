@@ -1,5 +1,5 @@
 //cpp
-/* CPU-state primitives (SDK os_system.c), .text 0x02059d08..0x02059d8c.
+/* CPU-state primitives (SDK os_system.c).
  * HAND-ASM PRIMITIVE: mrs/msr read and write CPSR state, and mcr p15 drives
  * the coprocessor. No C construct compiles to either, so the asm blocks are
  * the faithful source.

@@ -102,7 +102,7 @@ extern s8 gCurrentSublevel;                /* current level */
 extern u8 gCurrentStarId;
 extern u8 gShowTouchScreenArrows;
 extern u8 gShowRedCoinMarkers;
-extern u8  data_0209d660;               /* nonzero while a message box is open */
+extern u8  gMsgBoxOpen;               /* nonzero while a message box is open */
 extern u8  data_0209d6bc;               /* message box page state */
 extern s16 gCurrentMsgId;               /* message on screen */
 
@@ -499,7 +499,7 @@ void daRedBombhei_c::UpdateTalk() {
         break;
     }
 
-    if (data_0209d660 == 0)
+    if (gMsgBoxOpen == 0)
         return;
 
     if (data_0209d6bc == 9) {

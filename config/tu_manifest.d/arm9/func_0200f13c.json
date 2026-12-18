@@ -75,7 +75,7 @@
   ],
   "data": [
     {
-      "symbol": "data_0208a0e0",
+      "symbol": "gLocalPlayerCount",
       "address": "0x0208a0e0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -96,35 +96,35 @@
       "evidence": "OamAttr*[5]: per-language OAM templates the entry and download-play scenes print with, indexed by GetLanguageIndex"
     },
     {
-      "symbol": "data_0208a10c",
+      "symbol": "gTouchSelectCharFiles",
       "address": "0x0208a10c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "u32[5]: per-language sub BG2 character file IDs MultiplayerScreens_LoadSubGraphics loads"
     },
     {
-      "symbol": "data_0208a120",
+      "symbol": "gBattlePlayerSelectCharFiles",
       "address": "0x0208a120",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "u32[5]: per-language sub OBJ character file IDs MultiplayerScreens_LoadMainGraphics loads"
     },
     {
-      "symbol": "data_0208a134",
+      "symbol": "gBattleResultsBgCharFiles",
       "address": "0x0208a134",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "u32[5]: per-language sub BG3 character file IDs MultiplayerScreens_LoadSubGraphics loads at +0x6000"
     },
     {
-      "symbol": "data_0208a148",
+      "symbol": "gPlayModeSelectCharFiles",
       "address": "0x0208a148",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "u32[5]: per-language main BG2 character file IDs MultiplayerScreens_LoadMainGraphics loads"
     },
     {
-      "symbol": "data_0208a15c",
+      "symbol": "gTopScreenIconCharFiles",
       "address": "0x0208a15c",
       "size": "0x14",
       "binding": "STB_GLOBAL",

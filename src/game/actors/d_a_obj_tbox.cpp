@@ -11,7 +11,7 @@
 // Notes:
 // - func_02012790 (Sound.h) and func_02012694 keep their linker names. State0
 //   calls them with a sound id, and the second also takes a position.
-// - data_ov002_0210d9a8 and data_ov002_0210da38 are ov002 handles this TU
+// - gNumberModelFile and gAbukuModelFile are ov002 handles this TU
 //   borrows.
 // - g_profile_TREASURE_BOX stays at 0x0211c4e8, outside this text span.
 
@@ -35,8 +35,8 @@ void func_02012694(u32 code, const Vector3 *pos);
 extern daObjTbox_c::StateFunc data_ov064_0211c98c[][2];
 extern ModelFile data_ov064_0211c96c;
 extern AnimFile data_ov064_0211c964;
-extern ModelFile data_ov002_0210d9a8;
-extern ModelFile data_ov002_0210da38;
+extern ModelFile gNumberModelFile;
+extern ModelFile gAbukuModelFile;
 
 /* TREASURE_BOX factory. */
 daObjTbox_c *daObjTbox_c_classInit() {
@@ -44,8 +44,8 @@ daObjTbox_c *daObjTbox_c_classInit() {
 }
 
 int daObjTbox_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov064_0211c96c), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov064_0211c964), 0x40000000, 0x1000, 0);
     mCylinder.Init(this, 0x96000, 0x96000, 0x200004, 0);
@@ -76,8 +76,8 @@ int daObjTbox_c::Render() {
 int daObjTbox_c::CleanupResources() {
     data_ov064_0211c96c.Release();
     data_ov064_0211c964.Release();
-    data_ov002_0210d9a8.Release();
-    data_ov002_0210da38.Release();
+    gNumberModelFile.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 

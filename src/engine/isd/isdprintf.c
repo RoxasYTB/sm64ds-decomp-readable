@@ -1,5 +1,5 @@
 /* IS-NITRO debug printf: the formatter core, its soft-double helpers, and
- * the small integer/string output helpers. func_0206ccd8 in cstd3.cpp is the
+ * the small integer/string output helpers. Isd_AssertPrintf in cstd3.cpp is the
  * variadic entry point; isdconsole.c provides the byte sink callback. The
  * defer_codegen pragma is load-bearing: it makes the opt_common_subs brackets
  * positional and emits the functions in this source order. */

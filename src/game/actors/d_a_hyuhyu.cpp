@@ -31,7 +31,7 @@
  *
  * Notes:
  * - data_ov091_02135674 / 0213567c / 02135684 are this overlay's BMD and
- *   two BCA handles; data_ov002_0210da40 / 0210d9a0 /
+ *   two BCA handles; gMarioCapModelFile / 0210d9a0 /
  *   0210d9c0 are shared ov002 files the cloud also claims. symbols.txt has
  *   no recovered names for any of them.
  * - KillByAttack (fire hit), func_02012694 (sound at a
@@ -61,9 +61,9 @@ enum d_a_hyuhyu_AssetId {
 struct BCA_File;
 struct BMD_File;
 
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern daHyuhyu_c_State data_ov091_021356b0; /* cloud: blowing */
 extern daHyuhyu_c_State data_ov091_021356c0; /* gust: flying */
 extern daHyuhyu_c_State data_ov091_021356d0; /* cloud: waiting */
@@ -142,9 +142,9 @@ int daHyuhyu_c::InitResources() {
     }
     mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200002, 0x4a010);
     mFlags = 0x10000000;
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov091_02135674), 1, -1);
     dExtFrameCtrl_c::LoadFile(data_ov091_0213567c);
     dExtFrameCtrl_c::LoadFile(data_ov091_02135684);
@@ -212,9 +212,9 @@ void daHyuhyu_c::OnPendingDestroy() {}
 int daHyuhyu_c::CleanupResources() {
     if (mVariant == 1)
         return 1;
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     data_ov091_02135674.Release();
     data_ov091_0213567c.Release();
     data_ov091_02135684.Release();

@@ -60,7 +60,7 @@
  *   spawn parameters handed to the prizes (STAR |0x40, COIN 2, BOMBHEI 4);
  *   what dBgActor_c::IsClsnInRange's two arguments and
  *   the two mesh-collider words poked in Behavior are; the files loaded at
- *   gFeatherModelFile and data_ov002_0210d9a0 / 0210d9c0 / 0210da40; why
+ *   gFeatherModelFile and gLuigiCapModelFile / 0210d9c0 / 0210da40; why
  *   the hitter's param1 picks the prize column (it is clamped to 0..3 and
  *   the table has no column names); and why a lost cap swaps the prize for a
  *   BOMBHEI.
@@ -167,13 +167,13 @@ extern dCamera_c *gCamera;
 extern char data_020a0edc[];
 
 /* The ov002 model-file handles (src/ov002_handles.cpp defines all of them). */
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern ModelFile gOneUpMushroomModelFile;
 extern ModelFile gBombheiModelFile;
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gScaleUpKinokoModelFile;
-extern ModelFile data_ov002_0210da40;
+extern ModelFile gMarioCapModelFile;
 extern ModelFile gFeatherModelFile;
 extern ModelFile gPFlowerOpenModelFile;
 extern ModelFile gPFlowerCloseModelFile;
@@ -310,17 +310,17 @@ int daObjHatenaBlock_c::InitResources()
         break;
     case 3:   /* CAP_BLOCK_M */
         modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7f0);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
+        dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 5:   /* CAP_BLOCK_L */
         modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7d8);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
+        dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 4:   /* CAP_BLOCK_W */
         modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7e0);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+        dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     }
@@ -510,17 +510,17 @@ int daObjHatenaBlock_c::CleanupResources()
         break;
     case 3:   /* CAP_BLOCK_M */
         data_ov102_0214e7f0.Release();
-        data_ov002_0210da40.Release();
+        gMarioCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
     case 5:   /* CAP_BLOCK_L */
         data_ov102_0214e7d8.Release();
-        data_ov002_0210d9a0.Release();
+        gLuigiCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
     case 4:   /* CAP_BLOCK_W */
         data_ov102_0214e7e0.Release();
-        data_ov002_0210d9c0.Release();
+        gWarioCapModelFile.Release();
         gBombheiModelFile.Release();
     }
     data_ov102_0214e7d0.Release();

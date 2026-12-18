@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _dsub at 0x01ff8e10 (ITCM), also known as func_01ff8e10 -- double-precision subtract. The
+// _dsub (ITCM), also known as func_01ff8e10 -- double-precision subtract. The
 // compiler emits a call to this for every `-` on a double; it is the toolchain's own
 // runtime, shipped as assembly, and there is no C source for it in the game. The name is
 // the one mwccarm 2004/b56 itself emits for `double - double` (`bl _dsub`, checked by
@@ -12,22 +12,22 @@
 // sign bits into `ip`; same sign here means an effective magnitude SUBTRACT, so it falls
 // straight into this function's own core (right after the header, no branch taken).
 // Differing signs mean an effective magnitude ADD, so the taken branch tail-jumps into
-// `_dadd` (0x01ff8000, four rows up) at ITS magnitude-add core, `_dadd_core` (0x01ff8010,
-// _dadd's header +0x10). `_dadd` symmetrically tail-jumps back into this function's own
-// core, `_dsub_core` (0x01ff8e20, this function's header +0x10), on ITS differing-sign
+// `_dadd` (four rows up) at ITS magnitude-add core, `_dadd_core`
+// (_dadd's header +0x10). `_dadd` symmetrically tail-jumps back into this function's own
+// core, `_dsub_core` (this function's header +0x10), on ITS differing-sign
 // path. A live entry into the middle of a sibling function's body -- and each function
 // is, in turn, the other's continuation -- is not something any C construct can express.
 // config/arm9/itcm/symbols.txt carries `_dadd_core` and `_dsub_core` as the two label
 // aliases this cross-linkage needs.
 //
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
-// matching trap is enabled, leaves through func_0206dd7c or func_0206dcd4 with a packed
+// matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
 // exception code -- the same helpers _dadd and func_01ff8708 (_dmul) use, confirming this
 // is one hand-written runtime block, not compiled C.
 
 extern unsigned int *__rt_fp_status_addr(void);
-extern double func_0206dd7c(double a, int op);
-extern double func_0206dcd4(double a, double b, int op);
+extern double SoftFp_TrapDoubleUnary(double a, int op);
+extern double SoftFp_TrapDoubleDoubleResult(double a, double b, int op);
 extern void _dadd_core(void);
 
 asm double _dsub(double a, double b)
@@ -396,14 +396,14 @@ _L52c:
     ldmia sp!, {r0, r1, r2, r3}
     ldr ip, =0x04000092
     stmdb sp!, {ip}
-    bl func_0206dcd4
+    bl SoftFp_TrapDoubleDoubleResult
     add sp, sp, #4
     ldmia sp!, {r4, lr}
     bx lr
 _L548:
     add sp, sp, #0x10
     ldr r2, =0x40000092
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr
 }

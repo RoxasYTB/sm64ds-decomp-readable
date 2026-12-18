@@ -5,7 +5,7 @@
 // Per asm policy. Sibling of matched CP15_EnableMPUGetPrev (CP15 variant).
 // The shared body starts at +0x18. mwccarm rejects a local label as an `ldr =`
 // operand ("illegal constant expression"), so the literal names it as an offset
-// from this function's own symbol; the word resolves to 0x0206d9e4 in the link.
+// from this function's own symbol.
 
 // The C++ entry point IRQ::SetFIQState(bool) is the `ldr`/`bx` at +0x10; the
 // link defines it at its ROM address. The block itself keeps C linkage under its

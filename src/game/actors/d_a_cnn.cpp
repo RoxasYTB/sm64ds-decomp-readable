@@ -43,7 +43,7 @@
  *   ROM's 0x1c frame. The smoke rotation is read as three u16 words: copied
  *   as a Vector3_16 the compiler loads it with ldrsh, the ROM with ldrh.
  * Leftover: the water bomb's model file handles (data_ov098_0213c91c,
- *   d_a_wbm.cpp's; data_ov002_0210da38, ov002's) and the particle rotation
+ *   d_a_wbm.cpp's; gAbukuModelFile, ov002's) and the particle rotation
  *   (data_ov098_0213c63c) are unnamed rows this TU does not own;
  *   func_ov002_020df300 / daPly_c::TryEnterCannonState is an unnamed
  *   daPly_c helper.
@@ -71,7 +71,7 @@ typedef void (daCnn_c::*State)();
 /* The two models the water bomb loads (d_a_wbm.cpp defines
    data_ov098_0213c91c), which InitResources preloads for the bombs it fires. */
 extern ModelFile data_ov098_0213c91c;
-extern ModelFile data_ov002_0210da38;
+extern ModelFile gAbukuModelFile;
 /* The smoke particles' base rotation, x/y/z. */
 extern u16 data_ov098_0213c63c[3];
 
@@ -151,7 +151,7 @@ int daCnn_c::InitResources() {
     }
 
     dExtSimpleModel_c::LoadFile(data_ov098_0213c91c);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     return 1;
 }
 
@@ -180,7 +180,7 @@ int daCnn_c::Render() {
 int daCnn_c::CleanupResources() {
     data_ov098_0213c8e8.Release();
     data_ov098_0213c91c.Release();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 

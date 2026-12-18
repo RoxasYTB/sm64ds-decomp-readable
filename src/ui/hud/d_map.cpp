@@ -84,7 +84,7 @@ extern u8 gShowRedCoinMarkers;
    CapIconMgr_SetMapIconShown), and the character it shows (0 M, 1 L, 2 W). */
 extern u8 gMapCapIconShown[];
 extern u8 gMapCapIconCharacters[];
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern s32 gGlobalTimer;
 extern dFdBrightness_c *gSceneFader;
 extern dCamera_c *gCamera;
@@ -513,7 +513,7 @@ int dMap_c::Render() {
             if (this->mStarKeyBlinkTimer >= 5)
                 this->mStarKeyBlinkTimer = 0;
             if (this->mStarKeyMapID >= 0) {
-                if (data_0209d660 == 0 || !(gGlobalTimer & 8)) {
+                if (gMsgBoxOpen == 0 || !(gGlobalTimer & 8)) {
                     int sel = this->mStarKeyBlinkTimer < 2;
                     OAM::Render(true, OAM::MM_STAR_KEYS[sel], this->mStarKeyIconX,
                                 this->mStarKeyIconY, -1, 2, 0);
@@ -564,7 +564,7 @@ s32 dMap_c::Behavior() {
 
         flagsOr = gGamePaused | data_0209f20c | gVsExitScreenActive;
         if (!(u8)flagsOr && gNextSublevel < 0 && data_0209f204 == 0 && gVsExitingCourse == 0 &&
-            data_0209d660 == 0 &&
+            gMsgBoxOpen == 0 &&
             ((touching = data_0209f498[gActivePlayerSlot].touching) != 0 ||
              this->mTouchCircleTimer != 0)) {
             gSubScreenLayers |= 4;
@@ -609,7 +609,7 @@ s32 dMap_c::Behavior() {
                 if ((u16)this->mAngle >= 0x8000)
                     gMapIntroRotating = 0;
             }
-        } else if (data_0209d660 == 0 && !(cam->mFlags & 0xc000) && !(cam->mFlags & 8)) {
+        } else if (gMsgBoxOpen == 0 && !(cam->mFlags & 0xc000) && !(cam->mFlags & 8)) {
             this->mAngle = (cam->mAngleY & 0xffe0);
         }
         /* The camera's target player is what the map follows. */
@@ -626,7 +626,7 @@ s32 dMap_c::Behavior() {
                     gMapIntroRotating = 1;
                 }
             }
-        } else if (data_0209d660 != 0) {
+        } else if (gMsgBoxOpen != 0) {
             if (this->mInvScale < 0xbb8)
                 this->mInvScale += 0x1c;
         } else if (this->mTargetInvScale > this->mInvScale) {

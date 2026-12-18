@@ -154,7 +154,7 @@ extern "C" unsigned int func_0201277c(unsigned int id);
 extern signed char gCurrentSublevel; /* LEVEL_ID */
 extern u8 gShowRaceTimer;            /* nonzero: dMeter_c draws the race timer */
 void func_02012694(u32 a, const Vector3 *b);
-extern u8 data_0209d684;            /* MESSAGE_RESULT: which answer the player picked (1 or 2) */
+extern u8 gMsgChoiceResult;            /* MESSAGE_RESULT: which answer the player picked (1 or 2) */
 extern Timer gRaceTimer;            /* TIME_TIMER: the course timer */
 /* The existing C initializer erases pointer slots to integers. Keep the
    evidenced actor view here; repairing the shared initializer is separate. */
@@ -385,13 +385,13 @@ void daRNk_c::StateShowInitText() {
         if (this->mPlayer->GetTalkState() != 2)
             return;
         if (this->mIsTalkingToMario != 0) {
-            if (data_0209d684 == 1) {
+            if (gMsgChoiceResult == 1) {
                 this->mState = daRNk_c::STATE_RACE;
                 this->mStateTimer = 50; /* 50 frames; nothing in STATE_RACE reads it */
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
                 this->unk_3aa = 0;
                 this->mIsTalkingToMario = 0;
-            } else if (data_0209d684 == 2) {
+            } else if (gMsgChoiceResult == 2) {
                 this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
                 this->mStateTimer = 60; /* 60 frames before he speaks again */
                 this->mPlayer->HasFinishedTalking();

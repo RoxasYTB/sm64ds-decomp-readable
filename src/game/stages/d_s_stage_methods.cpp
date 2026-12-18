@@ -141,7 +141,7 @@ extern u16 data_020755cc[];
 extern u16 data_020755c0[];
 extern u16 data_020755c4[];
 extern s16 data_020756d0[];
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 /* The main engine's enabled layers, the same byte for DISPCNT bits 8..12:
    CommitDisplayState commits it every VBlank. BG0 is the 3D scene, BG3 the message
    text and OBJ the top-screen sprites. */
@@ -228,7 +228,7 @@ extern s8 data_0207576a[];
 extern const OvTbl sActorBankOverlayIds[];
 extern const int sLevelOverlayIds[];
 extern const unsigned char sLevelActorBanks[][7];
-extern u8 data_0208a0e0;
+extern u8 gLocalPlayerCount;
 /* Where the stage goes next. Each destination is a sublevel, an entrance
    and a star; the crash screen prints the current three as "StageNo",
    "PlayerID" (the entrance) and "LayerNo" (the star), and gCurrentAreaId as
@@ -294,7 +294,7 @@ static u8 sNumEntranceObjs;
 /* Set when the pause was opened with SELECT rather than START. */
 static u8 sPausedWithSelect;
 /* How many players this stage runs with: InitResources copies it from
-   data_0208a0e0 (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
+   gLocalPlayerCount (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
    the player loops run to it. */
 u8 gNumPlayers;
 u8 gCurrentStarId;
@@ -1067,7 +1067,7 @@ void dScStage_c::LC_Update() {
 #pragma opt_strength_reduction off
 void dScStage_c::CheckCameraInput() {
     ControllerInput *cam = data_0209f498;
-    if ((u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 && data_0209d660 == 0) {
+    if ((u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 && gMsgBoxOpen == 0) {
         int i = 0;
         int n1 = gNumPlayers;
         if (n1 > 0) {
@@ -4138,7 +4138,7 @@ int dScStage_c::Behavior() {
         u32 pi = gActivePlayerSlot;
         u16 h1 = gPadData[pi].held;
         if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (gPadData[pi].pressed & 8) == 0) &&
-            data_0209d660 == 0 && gTransitionFader == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
+            gMsgBoxOpen == 0 && gTransitionFader == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
             (u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 &&
             MaskOff(gNextActorUpdateMask, 0) == 0) {
             int isVsMode = IsVsMode();
@@ -4181,7 +4181,7 @@ int dScStage_c::Behavior() {
 void dScStage_c::CheckInput() {
     if (!IsVsMode()) {
         if (IsCastleFallCutsceneRunning() || !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
-            (data_0209d660 == 0 && IsKuppaScriptRunning())) {
+            (gMsgBoxOpen == 0 && IsKuppaScriptRunning())) {
             {
                 ControllerInput *control = data_0209f498;
                 int playerIndex;
@@ -4214,7 +4214,7 @@ void dScStage_c::CheckInput() {
         u32 held = gPadData[playerIndex].held;
         u32 pressed = gPadData[playerIndex].pressed;
         u8 touched = gTouchInfo[playerIndex].held;
-        if ((touched != 0 && data_0209d660 != 0) || (*playerInputState != 1 && touched != 0)) {
+        if ((touched != 0 && gMsgBoxOpen != 0) || (*playerInputState != 1 && touched != 0)) {
             control->touching = 1;
             DecIfAbove0_Byte(&control->cnt);
             {
@@ -4535,7 +4535,7 @@ int dScStage_c::InitResources() {
         }
         dScene_c::Initialise3dGraphics();
         Enable3dEngines();
-        gNumPlayers = data_0208a0e0;
+        gNumPlayers = gLocalPlayerCount;
         gLocalPlayerId = GetLocalPlayerId();
         ResetInput();
         gGamePaused = 0;
@@ -5133,27 +5133,27 @@ extern ModelFile gCoinYellowPoly4ModelFile;
 extern ModelFile gCoinYellowPoly32ModelFile;
 extern ModelFile gCoinRedPoly4ModelFile;
 extern ModelFile gCoinRedPoly32ModelFile;
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern ModelFile data_ov002_0210e7d8;
 extern ModelFile data_ov002_0210e3a0;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern SharedFilePtr *const data_020756f0[12] = {
     &gCoinYellowPoly4ModelFile,  // 0x8006
     &gCoinYellowPoly32ModelFile, // 0x8005
     &gCoinRedPoly4ModelFile,     // 0x8008
     &gCoinRedPoly32ModelFile,    // 0x8007
-    &data_ov002_0210da40,        // 0x8011
-    &data_ov002_0210d9a0,        // 0x8010
-    &data_ov002_0210d9c0,        // 0x8014
+    &gMarioCapModelFile,        // 0x8011
+    &gLuigiCapModelFile,        // 0x8010
+    &gWarioCapModelFile,        // 0x8014
     &data_ov002_0210e7d8,        // 0x80c1
     &data_ov002_0210e3a0,        // 0x80c0
     &gPowerStarModelFile,        // 0x8015
     &gTransparentStarModelFile,  // 0x8017
-    &data_ov002_0210d9a8,        // 0x8009
+    &gNumberModelFile,        // 0x8009
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},

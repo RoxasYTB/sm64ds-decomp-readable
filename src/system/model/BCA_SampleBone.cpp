@@ -60,7 +60,7 @@ typedef struct {
 extern B3 data_02099f80;
 extern const struct B3c data_02099f84;
 
-int func_020457f0(int v, int idx, int shift, int flag, int *tbl) {
+int BCA_InterpolateTrack(int v, int idx, int shift, int flag, int *tbl) {
     B3 buf;
     int rem;
     int hi;
@@ -96,7 +96,7 @@ int func_020457f0(int v, int idx, int shift, int flag, int *tbl) {
     return lo;
 }
 
-unsigned short func_020456a0(int a0, int a1, int shift, int a3, short *tbl) {
+unsigned short BCA_InterpolateAngle(int a0, int a1, int shift, int a3, short *tbl) {
     int i, frac;
     short lo, hi, srange, sfrac;
     struct B3c buf;
@@ -135,7 +135,7 @@ unsigned short func_020456a0(int a0, int a1, int shift, int a3, short *tbl) {
     return (unsigned short)((lo * srange + hi * sfrac) >> shift);
 }
 
-void func_0204547c(Ctx *ctx, Src *s, int a2, Dst *d) {
+void BCA_SampleBone(Ctx *ctx, Src *s, int a2, Dst *d) {
     u16 v = ctx->h2;
 
     d->f18 = 0;
@@ -151,16 +151,16 @@ void func_0204547c(Ctx *ctx, Src *s, int a2, Dst *d) {
         d->f10 = 0x1000;
         d->f14 = 0x1000;
     } else {
-        d->fC = func_020457f0(v, a2, s->b0, s->b1, ctx->p8 + s->h2);
-        d->f10 = func_020457f0(v, a2, s->b4, s->b5, ctx->p8 + s->h6);
-        d->f14 = func_020457f0(v, a2, s->b8, s->b9, ctx->p8 + s->hA);
+        d->fC = BCA_InterpolateTrack(v, a2, s->b0, s->b1, ctx->p8 + s->h2);
+        d->f10 = BCA_InterpolateTrack(v, a2, s->b4, s->b5, ctx->p8 + s->h6);
+        d->f14 = BCA_InterpolateTrack(v, a2, s->b8, s->b9, ctx->p8 + s->hA);
     }
 
-    d->h1A = func_020456a0(v, a2, s->bC, s->bD, ctx->pC + s->hE) << 4;
-    d->h1C = func_020456a0(v, a2, s->b10, s->b11, ctx->pC + s->h12) << 4;
-    d->h1E = func_020456a0(v, a2, s->b14, s->b15, ctx->pC + s->h16) << 4;
+    d->h1A = BCA_InterpolateAngle(v, a2, s->bC, s->bD, ctx->pC + s->hE) << 4;
+    d->h1C = BCA_InterpolateAngle(v, a2, s->b10, s->b11, ctx->pC + s->h12) << 4;
+    d->h1E = BCA_InterpolateAngle(v, a2, s->b14, s->b15, ctx->pC + s->h16) << 4;
 
-    d->f20 = func_020457f0(v, a2, s->b18, s->b19, ctx->p10 + s->h1A);
-    d->f24 = func_020457f0(v, a2, s->b1C, s->b1D, ctx->p10 + s->h1E);
-    d->f28 = func_020457f0(v, a2, s->b20, s->b21, ctx->p10 + s->h22);
+    d->f20 = BCA_InterpolateTrack(v, a2, s->b18, s->b19, ctx->p10 + s->h1A);
+    d->f24 = BCA_InterpolateTrack(v, a2, s->b1C, s->b1D, ctx->p10 + s->h1E);
+    d->f28 = BCA_InterpolateTrack(v, a2, s->b20, s->b21, ctx->p10 + s->h22);
 }

@@ -826,3 +826,91 @@ main	0x0209a5f4	data_0209a5f4	sNegInfLowerString	MSL printf.c literal (N9 handof
 main	0x0209a614	data_0209a614	sNanUpperString	MSL printf.c literal (N9 handoff)
 main	0x0209a618	data_0209a618	sNanLowerString	MSL printf.c literal (N9 handoff)
 main	0x0209a61c	data_0209a61c	sHexZeroString	MSL printf.c double2hex result for 0.0 (N9 handoff)
+move	-	src/func_02048234.c	src/system/math/Matrix4x3_FromScaleRotationTranslation.c	
+move	-	src/func_020471ac.cpp	src/system/model/BMD_FindTexture.cpp	
+move	-	src/func_020458a8.cpp	src/system/math/Matrix3x3_NormalizeRows.cpp	
+move	-	src/func_0203b20c.c	src/system/list/LinkedList_PushFront.c	
+move	-	src/func_0203b244.c	src/system/list/LinkedList_PushBack.c	
+move	-	src/func_0203b27c.c	src/system/list/LinkedList_Remove.c	
+move	-	src/func_0203b2ec.c	src/system/list/LinkedList_InsertAfter.c	
+move	-	src/func_0204547c.cpp	src/system/model/BCA_SampleBone.cpp	
+move	-	src/func_ov007_020c0078.cpp	src/Camera_LoadProjection.cpp	
+ov002	0x0210da40	data_ov002_0210da40	gMarioCapModelFile	file 0x8011 = arc0 data/normal_obj/obj_mario_cap/mario_cap.bmd (NARC FNT)
+ov002	0x0210d9a0	data_ov002_0210d9a0	gLuigiCapModelFile	file 0x8010 = arc0 data/normal_obj/obj_mario_cap/luigi_cap.bmd (NARC FNT)
+ov002	0x0210d9c0	data_ov002_0210d9c0	gWarioCapModelFile	file 0x8014 = arc0 data/normal_obj/obj_mario_cap/wario_cap.bmd (NARC FNT)
+ov002	0x0210d9a8	data_ov002_0210d9a8	gNumberModelFile	file 0x8009 = arc0 data/normal_obj/number/number.bmd (NARC FNT)
+ov002	0x0210da38	data_ov002_0210da38	gAbukuModelFile	file 0x8004 = arc0 data/enemy/water_bomb/abuku.bmd (NARC FNT)
+ov002	0x0210d9f0	data_ov002_0210d9f0	gKokutenModelFile	file 0x9c0c = ar1 data/normal_obj/obj_kokuten/obj_kokuten.bmd (NARC FNT)
+ov002	0x020ad660	_ZN12dEnemyBase_c19func_ov002_020ad660EP10dBgCh_ActrP17dExtSimpleModel_ci	_ZN12dEnemyBase_c24UpdateKillByWallOrGroundEP10dBgCh_ActrP17dExtSimpleModel_ci	death state 8: like UpdateKillByInvincibleChar, ends on the wall or ground test (body)
+ov002	0x020f035c	_Z19func_ov002_020f035cji	_Z13Slope_IsSteepji	floor normal Y at most the slope threshold of surface class sel (body; daPly_c.h)
+ov002	0x020f030c	_Z19func_ov002_020f030ci	_Z24Slope_GetSlideLossFactori	slide loss factor per surface class (body; daPly_c.h)
+ov002	0x020f02c8	_Z19func_ov002_020f02c8i	_Z19Slope_GetSlideAcceli	slide acceleration per surface class (body; daPly_c.h)
+ov007	0x020c0078	_Z19func_ov007_020c0078P11Ov007Camera	_Z21Camera_LoadProjectionP11Ov007Camera	viewport, perspective into projMatrix, store to matrix slot 0 (body; N1 handoff)
+main	0x0201787c	_ZN13SharedFilePtr13func_0201787cEv	_ZN13SharedFilePtr14LoadBmdRebasedEv	BMD LoadFile that rebases but neither registers nor trims (body)
+main	0x020179b4	_ZN13SharedFilePtr13func_020179b4EP11dExtModel_ci	_ZN13SharedFilePtr14SetModelFileOfEP11dExtModel_ci	loads a BMD through the handle and gives it to a dExtModel_c (body)
+main	0x02017c24	_ZN13SharedFilePtr13func_02017c24Ev	_ZN13SharedFilePtr8FreeFileEv	frees the file once the last holder lets go (body)
+main	0x02017e0c	_ZN13SharedFilePtr13func_02017e0cEj	_ZN13SharedFilePtr10InitHandleEj	stamps a fresh handle: no file, no holders, the FAT id (body)
+main	0x020441bc	_ZN11ProcessList13func_020441bcEi	_ZN11ProcessList15GetLoopProcNameEi	the frame-loop phase name the crash screen prints (body)
+main	0x02082178	data_02082178	sLoopProcNames	the phase name table GetLoopProcName indexes
+main	0x020441cc	_ZN11ProcessTree5Thing13func_020441ccEv	_ZN11ProcessTree5Thing12RunCallbacksEv	walks the process tree calling the callback on each owner (body)
+main	0x0204424c	_ZN17LifecycleSequence13func_0204424cEv	_ZN17LifecycleSequence11StepPendingEv	steps a pending sequence once, 0 while pending (body)
+main	0x02044284	_ZN17LifecycleSequence13func_02044284Ei	_ZN17LifecycleSequence10RunEntriesEi	runs table entries while each returns 2 (body)
+main	0x02044334	_ZN17LifecycleSequence13func_02044334Ev	_ZN17LifecycleSequence11UndoStartedEv	slot 3 on each entry already run, newest first (body)
+main	0x02099f48	data_02099f48	gExecuteProcessFunction	m_executeManage's callback constant (fListNode.cpp)
+main	0x02099f50	data_02099f50	gDeleteProcessFunction	m_deleteManage's callback constant (fListNode.cpp)
+main	0x02099f60	data_02099f60	gConnectProcessFunction	m_connectManage's callback constant (fListNode.cpp)
+main	0x02099f68	data_02099f68	gDrawProcessFunction	m_drawManage's callback constant (fListNode.cpp)
+main	0x02099f70	data_02099f70	gCreateProcessFunction	m_createManage's callback constant (fListNode.cpp)
+main	0x0206ccd8	_Z13func_0206ccd8PKcz	_Z16Isd_AssertPrintfPKcz	the print helper __assert calls (body; pokeemerald AGBPrintf twin)
+main	0x0206ce20	func_0206ce20	Isd_BeginBusAccess	saves EXMEMCNT and the debugger bus mirror before a debugger access (body)
+main	0x0206cd9c	func_0206cd9c	Isd_EndBusAccess	restores what Isd_BeginBusAccess saved (body)
+main	0x020868a0	data_020868a0	sAssertFailedFormat	ROM "ASSERTION FAILED  FILE=[%s] LINE=[%d]  EXP=[%s]"
+main	0x020868d4	data_020868d4	sAssertWarningFormat	ROM "WARING FILE=[%s] LINE=[%d]  EXP=[%s]"
+main	0x0206dab4	func_0206dab4	AtomicSwap	swp: stores value, returns the old word (body)
+main	0x0206de14	func_0206de14	SoftFp_DispatchTrap	picks the soft-float exception handler by flags bits 26-30 (body)
+main	0x0206dc7c	func_0206dc7c	SoftFp_TrapDoubleFloatResult	two doubles in, float result through SoftFp_DispatchTrap (body)
+main	0x0206dcd4	func_0206dcd4	SoftFp_TrapDoubleDoubleResult	two doubles in, double result through SoftFp_DispatchTrap (body)
+main	0x0206dd30	func_0206dd30	SoftFp_TrapFloatFloatResult	two floats in, float result through SoftFp_DispatchTrap (body)
+main	0x0206dd7c	func_0206dd7c	SoftFp_TrapDoubleUnary	one double through SoftFp_DispatchTrap (body)
+main	0x0206ddcc	func_0206ddcc	SoftFp_TrapFloatUnary	one float through SoftFp_DispatchTrap (body)
+main	0x02048234	func_02048234	Matrix4x3_FromScaleRotationTranslation	builds a 4x3 matrix from three scales, three angles and a translation (body)
+main	0x020471ac	func_020471ac	BMD_FindTexture	index of the BMD texture named name (body)
+main	0x020458a8	func_020458a8	Matrix3x3_NormalizeRows	normalizes each row vector (body)
+main	0x0203b20c	func_0203b20c	LinkedList_PushFront	links n in front of the list head (body)
+main	0x0203b244	func_0203b244	LinkedList_PushBack	links n after the list tail (body)
+main	0x0203b27c	func_0203b27c	LinkedList_Remove	unlinks n (body)
+main	0x0203b2ec	func_0203b2ec	LinkedList_InsertAfter	links p after n, PushFront when n is null (body)
+main	0x0204547c	_Z13func_0204547cP3CtxP3SrciP3Dst	_Z14BCA_SampleBoneP3CtxP3SrciP3Dst	per-bone BCA sampler: scale, rotation, translation tracks at a frame (body; BCA_File.h)
+main	0x020457f0	_Z13func_020457f0iiiiPi	_Z20BCA_InterpolateTrackiiiiPi	one BCA value track at a frame, linear between keys (body)
+main	0x020456a0	_Z13func_020456a0iiiiPs	_Z20BCA_InterpolateAngleiiiiPs	one BCA angle track at a frame, wraps at a full turn (body)
+main	0x0209d660	data_0209d660	gMsgBoxOpen	a message box is open (coop: this console's own)
+main	0x0209d664	data_0209d664	gMsgDialogueActive	nonzero while a dialogue box is up (Message2.cpp)
+main	0x0209d66c	data_0209d66c	gMsgScriptCloseRequest	KuppaScript sets it to close the open message
+main	0x0209d670	data_0209d670	gMsgClosing	set when the box closes (choice confirmed, timer ran out; coop: its close request)
+main	0x0209d684	data_0209d684	gMsgChoiceResult	1 + the chosen answer's index (d_a_r_nk: which answer the player picked)
+main	0x0209d654	data_0209d654	gMsgSaving	set while the saving message runs (UpdateMessage, DisplaySaving)
+main	0x0209d67c	data_0209d67c	gMsgAutoCloseTimer	counts down by gFrameStep, then the box closes (UpdateMessage)
+main	0x0209d680	data_0209d680	gMsgOpenAnimStep	box opening animation step (Message2.cpp)
+main	0x0209d698	data_0209d698	gLoadedFontKind	LoadFont's argument: 0 main BG3, 1 sub BG1, 2 3D font
+main	0x0209d6f4	data_0209d6f4	gMsgTextCursor	the text cursor (Message.cpp comment)
+main	0x0209d6f8	data_0209d6f8	gMsgFontWorkBuffer	the font characters LoadFont kind 2 put in the work buffer
+main	0x0209d710	data_0209d710	gMsgCharWidths	width of each laid-out character of the line
+main	0x0209d6a4	data_0209d6a4	gMsgCharCount	index into gMsgCharWidths
+main	0x0209d74c	data_0209d74c	gMsgGlyphBuffer	the 0xf00-byte tile buffer the line is composed into
+main	0x0209d704	data_0209d704	gMsgGlyphCount	index into gMsgGlyphBuffer
+main	0x0208ee64	data_0208ee64	sDecimalPlaceValues	100, 10, 1: the decimal number printer's divisors (Message2.cpp)
+main	0x0208ee6c	data_0208ee6c	sStarGlyphPairs	star-glyph pairs AddCharPair emits (Message2.cpp)
+main	0x0208ee74	data_0208ee74	sDigitGlyphs	digit glyphs the decimal prints index (Message2.cpp)
+main	0x0208ee8c	data_0208ee8c	sGlyphRowLowMasks	growing low-nibble masks for the glyph blit (Message2.cpp)
+main	0x0208eeac	data_0208eeac	sGlyphRowHighMasks	the complement masks for the glyph blit (Message2.cpp)
+main	0x0208eecc	data_0208eecc	sTextColorMasks	text colour mask per gMsgBoxStyle (Message.cpp comment)
+main	0x02075b14	data_02075b14	sJapaneseGlyphToUnicode	UTF-16 code per glyph, Japanese set: DrawPlayerNameVS searches it for the owner name's characters
+main	0x02075d14	data_02075d14	sLatinGlyphToUnicode	UTF-16 code per glyph, Latin set (same search)
+main	0x02092818	data_02092818	gVsPlayerNameGlyphs	the owner name converted to glyphs (DrawPlayerNameVS)
+main	0x0209fca0	data_0209fca0	gVsPlayerNameLength	the owner name's length (DrawPlayerNameVS)
+main	0x0208a0e0	data_0208a0e0	gLocalPlayerCount	the player count SetNumPlayers stores (gNumPlayers is another byte)
+main	0x0208a10c	data_0208a10c	gTouchSelectCharFiles	per-language d_2d_touch_select_4bit_?_ncg.bin (cee..ces 0x?00d, NARC FNT): sub BG2 characters
+main	0x0208a120	data_0208a120	gBattlePlayerSelectCharFiles	per-language d_2d_battle_btm_course_player_select_EU_ncg.bin (0x?000): sub OBJ characters
+main	0x0208a134	data_0208a134	gBattleResultsBgCharFiles	per-language d_2d_battle_course_player_select_results_BG_ncg.bin (0x?004): sub BG3 characters
+main	0x0208a148	data_0208a148	gPlayModeSelectCharFiles	per-language d_2d_upr_play_mode_select_?_ncg.bin (0x?00f): main BG2 characters
+main	0x0208a15c	data_0208a15c	gTopScreenIconCharFiles	per-language d_2d_upr_icon_?_ncg.bin (0x?00e): main OBJ characters

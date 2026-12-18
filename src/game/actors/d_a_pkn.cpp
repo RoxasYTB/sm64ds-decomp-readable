@@ -56,7 +56,7 @@ AnimFile data_ov084_02130df4(ASSET_PAKKUN_SLEEP_LOOP_BCA); /* idle animation */
 AnimFile data_ov084_02130e04(ASSET_PAKKUN_FIRE_BCA);       /* spit animation */
 AnimFile data_ov084_02130e1c(ASSET_PAKKUN_FIRE_ED_BCA);    /* post-spit animation */
 
-extern ModelFile data_ov002_0210da38; /* BUBBLE_MODEL_PTR -- sleep bubble, shared out of ov002 */
+extern ModelFile gAbukuModelFile; /* BUBBLE_MODEL_PTR -- sleep bubble, shared out of ov002 */
 
 /* Six animation handles, held indirectly: the table is pointers, not objects. */
 extern SharedFilePtr *const data_ov084_021302f4[6];
@@ -129,10 +129,10 @@ int daPkn_c::InitResources()
         dExtFrameCtrl_c::LoadFile(*data_ov084_021302f4[i]);
     LoadBlueCoinModel();
     dExtSimpleModel_c::LoadFile(data_ov084_02130dfc);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     if (mAnmModel.SetFile((BMD_File *)data_ov084_02130dfc.filePtr, 1, -1) == 0)
         return 0;
-    if (mModel.SetFile((BMD_File *)data_ov002_0210da38.filePtr, 1, -1) == 0)
+    if (mModel.SetFile((BMD_File *)gAbukuModelFile.filePtr, 1, -1) == 0)
         return 0;
     mdCcAc_c1.Init(this, 0x32000, 0x64000, 0x200004, 0x423e0);
     mdCcAc_c2.Init(this, 0x82000, 0x64000, 2, 0x423e0);
@@ -261,7 +261,7 @@ int daPkn_c::CleanupResources()
     for (i = 0; i < 6; i++)
         data_ov084_021302f4[i]->Release();
     UnloadBlueCoinModel();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 

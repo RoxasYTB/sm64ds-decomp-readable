@@ -200,8 +200,8 @@ void daMip_c::UpdateGrab()
    Message::DisplaySaving, then Released. */
 int daMip_c::StateSaveTalkMain()
 {
-    extern unsigned char data_0209d684;
-    extern unsigned char data_0209d660;
+    extern unsigned char gMsgChoiceResult;
+    extern unsigned char gMsgBoxOpen;
     extern MipStatePair data_ov085_021306bc;
 
     daPly_c *player = mSaveTalkPlayer;
@@ -212,7 +212,7 @@ int daMip_c::StateSaveTalkMain()
     mTargetAngY = Vec3_HorzAngle(&mPos, &player->mPos);
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
 
-    gb = data_0209d684;
+    gb = gMsgChoiceResult;
     vec = mPos;
     vec.y += 0x3c000;
 
@@ -225,7 +225,7 @@ int daMip_c::StateSaveTalkMain()
         }
         break;
     case 1:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             if (gb == 1) {
                 func_02012790(0x5e);
                 Message::DisplaySaving(0x295);
@@ -239,7 +239,7 @@ int daMip_c::StateSaveTalkMain()
         }
         break;
     case 2:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             player->mStateFlags &= ~0x800;
             Message::EndTalk();
             SetState(&data_ov085_021306bc);
@@ -394,7 +394,7 @@ int daMip_c::StateCaughtMain()
     extern MipStatePair data_ov085_021306cc;
     extern MipStatePair data_ov085_021306bc;
     extern MipStatePair data_ov085_0213068c;
-    extern u8 data_0209d660;
+    extern u8 gMsgBoxOpen;
     extern u8 data_0209d6bc;
 
     daPly_c *pl;
@@ -500,7 +500,7 @@ int daMip_c::StateCaughtMain()
         return 1;
 
     if (pl->GetTalkState() != -1) {
-        if (data_0209d660 != 0 && data_0209d6bc == 9 &&
+        if (gMsgBoxOpen != 0 && data_0209d6bc == 9 &&
             (mRabbitId == 7 || func_02013890(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
             Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
         }

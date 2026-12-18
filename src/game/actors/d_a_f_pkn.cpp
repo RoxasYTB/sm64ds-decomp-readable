@@ -104,7 +104,7 @@ void SetStarMarker(int i, dActor_c *self, int v);
 
 extern ModelFile data_ov084_02130dfc;              /* the plant's model */
 extern SharedFilePtr *const data_ov084_021302f4[]; /* the six shared animation handles */
-extern ModelFile data_ov002_0210da38;              /* the sleep-bubble model, out of ov002 */
+extern ModelFile gAbukuModelFile;              /* the sleep-bubble model, out of ov002 */
 extern AnimFile data_ov084_02130df4;               /* idle animation */
 extern AnimFile data_ov084_02130e04;               /* spit animation */
 extern AnimFile data_ov084_02130e14;               /* grow-in lunge animation */
@@ -619,7 +619,7 @@ int daFPkn_c::CleanupResources()
     data_ov084_02130dfc.Release();
     for (int i = 0; i < 6; i++)
         data_ov084_021302f4[i]->Release();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     UnloadBlueCoinModel();
     return 1;
 }
@@ -699,7 +699,7 @@ int daFPkn_c::InitResources()
     for (i = 0; i < 6; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov084_021302f4[i]);
 
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     LoadBlueCoinModel();
 
     mAnmModel.SetAnim((BCA_File *)data_ov084_02130df4.filePtr, 0x40000000, 0x1000, 0);

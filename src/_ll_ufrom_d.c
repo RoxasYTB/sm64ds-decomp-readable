@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ll_ufrom_d at 0x01ff859c (ITCM), formerly catalogued as func_01ff859c -- double to unsigned
+// _ll_ufrom_d (ITCM), formerly catalogued as func_01ff859c -- double to unsigned
 // 64-bit integer conversion. Toolchain runtime, shipped as assembly; there is no C source
 // for it in the game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for
 // `(unsigned long long)d` (checked by compiling that expression). The unsigned reading is
@@ -15,10 +15,10 @@
 // Anything shifted out makes the conversion inexact, which is handled the same way as in
 // the rest of the block: read the FP status word through __rt_fp_status_addr, set the inexact
 // flag, and check the enable bits, with the trapping and out-of-range paths leaving
-// through func_0206dd7c carrying a packed exception code (0x04c000f8 / 0x40c000f8).
+// through SoftFp_TrapDoubleUnary carrying a packed exception code (0x04c000f8 / 0x40c000f8).
 
 extern unsigned int *__rt_fp_status_addr(void);
-extern double func_0206dd7c(double a, int op);
+extern double SoftFp_TrapDoubleUnary(double a, int op);
 
 asm long long _ll_ufrom_d(double x)
 {
@@ -107,13 +107,13 @@ _L108:
 _L138:
     ldr r2, =0x04c000f8
     stmdb sp!, {lr}
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {lr}
     bx lr
 _L14c:
     ldr r2, =0x40c000f8
     stmdb sp!, {lr}
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {lr}
     bx lr
 }

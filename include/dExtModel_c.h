@@ -64,7 +64,7 @@ struct BCA_File;
 /* One 0x34-byte runtime bone, the pose record ModelComponents::bones points
    at (one per BMD_Bone; BMD_File.h's 0x40-byte file record is a different
    type). func_020462d0 builds each from its file bone, the BCA sampler
-   func_0204547c overwrites the pose every frame, and func_02045074 turns it
+   BCA_SampleBone overwrites the pose every frame, and func_02045074 turns it
    into the bone's matrix. Visible to the C section below as well. */
 struct ModelBone {
     u8 pad_00[0xc];
@@ -74,10 +74,10 @@ struct ModelBone {
     s32 scaleZ;
     /* 0x18 - nonzero when this bone or an ancestor carries a scale.
        func_020462d0 sets it from the file scale (any axis not 0x1000) and
-       func_0204547c from the BCA's scale tracks; each pass then ORs in the
+       BCA_SampleBone from the BCA's scale tracks; each pass then ORs in the
        parent's (func_020462d0 itself, func_020453c0 after sampling).
        func_02045074 builds the matrix without scale when it is 0, and
-       func_0204488c passes a scaled bone's matrix through func_020458a8
+       func_0204488c passes a scaled bone's matrix through Matrix3x3_NormalizeRows
        before drawing */
     u16 scaled;
     /* 0x1a - binary angles, the file bone's << 4; read with ldrh */

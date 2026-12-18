@@ -24,7 +24,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_0206dab4",
+      "symbol": "AtomicSwap",
       "address": "0x0206dab4",
       "size": "0x00000008",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dab4.c",
@@ -59,42 +59,42 @@
       "ordinal": 4
     },
     {
-      "symbol": "func_0206dc7c",
+      "symbol": "SoftFp_TrapDoubleFloatResult",
       "address": "0x0206dc7c",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dc7c.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_0206dcd4",
+      "symbol": "SoftFp_TrapDoubleDoubleResult",
       "address": "0x0206dcd4",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dcd4.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_0206dd30",
+      "symbol": "SoftFp_TrapFloatFloatResult",
       "address": "0x0206dd30",
       "size": "0x0000004c",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dd30.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_0206dd7c",
+      "symbol": "SoftFp_TrapDoubleUnary",
       "address": "0x0206dd7c",
       "size": "0x00000050",
       "legacy_source": "src/unnamed/arm9/0206/func_0206dd7c.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_0206ddcc",
+      "symbol": "SoftFp_TrapFloatUnary",
       "address": "0x0206ddcc",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0206/func_0206ddcc.c",
       "ordinal": 9
     },
     {
-      "symbol": "func_0206de14",
+      "symbol": "SoftFp_DispatchTrap",
       "address": "0x0206de14",
       "size": "0x00000100",
       "legacy_source": "src/unnamed/arm9/0206/func_0206de14.c",

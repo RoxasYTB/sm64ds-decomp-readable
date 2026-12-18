@@ -20,16 +20,16 @@ ModelFile gCoinBluePoly32ModelFile(0x9c06);
 ModelFile gFeatherModelFile(0x800c);
 ModelFile gPFlowerCloseModelFile(0x0483);
 ModelFile gPFlowerOpenModelFile(0x0484);
-ModelFile data_ov002_0210da40(0x8011);
-ModelFile data_ov002_0210d9a0(0x8010);
-ModelFile data_ov002_0210d9c0(0x8014);
-ModelFile data_ov002_0210d9a8(0x8009);
+ModelFile gMarioCapModelFile(0x8011);
+ModelFile gLuigiCapModelFile(0x8010);
+ModelFile gWarioCapModelFile(0x8014);
+ModelFile gNumberModelFile(0x8009);
 ModelFile gSilverNumberModelFile(0x800b);
 TexSeqFile gNumberTextureSequenceFile(0x800a);
 TexSeqFile gSNumberTextureSequenceFile(0x0453); /* s_number.btp, the silver digits */
-ModelFile data_ov002_0210da38(0x8004);
+ModelFile gAbukuModelFile(0x8004);
 ModelFile gWRingModelFile(0x04aa);
-ModelFile data_ov002_0210d9f0(0x9c0c);
+ModelFile gKokutenModelFile(0x9c0c);
 
 /* First function in ov002. It lives in this file so the TU has a .text section:
  * the handles' initializer is renamed from .text to .init, and a TU with no
@@ -45,7 +45,7 @@ ModelFile data_ov002_0210d9f0(0x9c0c);
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-int dEnemyBase_c::func_ov002_020ad660(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
+int dEnemyBase_c::UpdateKillByWallOrGround(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
     Vector3 v;
 
     if (mDeathState != 8)

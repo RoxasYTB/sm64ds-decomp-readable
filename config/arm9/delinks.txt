@@ -652,19 +652,19 @@ src/Math_Function_0203b14c.c:
     complete
     .text start:0x0203b14c end:0x0203b20c
 
-src/func_0203b20c.c:
+src/system/list/LinkedList_PushFront.c:
     complete
     .text start:0x0203b20c end:0x0203b244
 
-src/func_0203b244.c:
+src/system/list/LinkedList_PushBack.c:
     complete
     .text start:0x0203b244 end:0x0203b27c
 
-src/func_0203b27c.c:
+src/system/list/LinkedList_Remove.c:
     complete
     .text start:0x0203b27c end:0x0203b2ec
 
-src/func_0203b2ec.c:
+src/system/list/LinkedList_InsertAfter.c:
     complete
     .text start:0x0203b2ec end:0x0203b358
 
@@ -887,10 +887,10 @@ src/engine/model/ModelComponents.cpp:
     .rodata start:0x02082190 end:0x020821c0
     .data start:0x02099f88 end:0x02099fa4
 
-src/func_0204547c.cpp:
+src/system/model/BCA_SampleBone.cpp:
     complete
     .text start:0x0204547c end:0x020458a8
-src/func_020458a8.cpp:
+src/system/math/Matrix3x3_NormalizeRows.cpp:
     complete
     .text start:0x020458a8 end:0x020458e0
 
@@ -938,7 +938,7 @@ src/system/model/BMD_FindPalette.cpp:
     complete
     .text start:0x02047144 end:0x020471ac
 
-src/func_020471ac.cpp:
+src/system/model/BMD_FindTexture.cpp:
     complete
     .text start:0x020471ac end:0x02047218
 
@@ -950,7 +950,7 @@ src/system/model/Matrix4x3_Blend.cpp:
     complete
     .text start:0x02047910 end:0x02048234
 
-src/func_02048234.c:
+src/system/math/Matrix4x3_FromScaleRotationTranslation.c:
     complete
     .text start:0x02048234 end:0x02048528
 

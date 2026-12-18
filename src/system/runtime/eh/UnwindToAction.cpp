@@ -1,8 +1,8 @@
 /* Load-bearing: the ROM build passes -Cpp_exceptions off, and the
-   .exceptix record at 0x02073928 (UnwindToAction, length 0x88c)
+   .exceptix record (UnwindToAction, length 0x88c)
    exists only because this pragma turns exceptions back on. */
 #pragma exceptions on
-/* UnwindToAction @ 0x02072168 (arm9, size 0x88c)   [mwccarm 1.2/base, 1.2/sp2, 1.2/sp2p3, 2004/b56]
+/* UnwindToAction   [mwccarm 1.2/base, 1.2/sp2, 1.2/sp2p3, 2004/b56]
  * C++ exception unwinder: interprets a function's exception-action table, running
  * the destructors of everything live in the frame, until it reaches `end`. (An
  * earlier banner called it a wireless bytecode VM and a sibling of MBi_ChildCallback;
@@ -15,7 +15,7 @@
  * 0x80 ends the list (s->mAction = 0); cases 0xc/0xf return when they reach `end`.
  *
  * EXTENT: the compiled object is 0x88c bytes and is byte-identical to the ROM over
- * 0x02072168..0x020729f4. The final 12 bytes are func_020729e8, the severed epilogue
+ *. The final 12 bytes are func_020729e8, the severed epilogue
  * the symbol table had split off (notes/mwccarm-codegen.md 9a(3)); the symbol map
  * now merges the pair (UnwindToAction size 0x88c) and this file is the source of
  * the full extent.

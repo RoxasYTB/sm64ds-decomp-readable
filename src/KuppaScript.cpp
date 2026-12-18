@@ -1,9 +1,8 @@
 //cpp
 /* The Kuppa script interpreter: the cutscene sequencer behind the intro, the
  * castle-fall scene, the star-get camera moves, the ending flight and the
- * staff roll. One TU: arm9 .text 0x0200e494..0x0200f0bc, its static
- * initializer (.init 0x02073e6c), the scripts (.data 0x0208751c..0x0208a0e0)
- * and the state in .bss 0x0209b270..0x0209b2e4.
+ * staff roll. One TU: its .text, its static
+ * initializer, the scripts in .data and the state in .bss.
  *
  * A script is a run of variable-length command records, ended by a record
  * of size 0:
@@ -37,7 +36,7 @@
  * reproduces retail's .bss but not its .data, so the manifest places each
  * .data object at its retail address. The original order is not
  * recoverable. gRunningKuppaScript and gSavedKuppaScript are not here:
- * they sit in a second .bss run (0x0209fc48), apart from this file's
+ * they sit in a second .bss run, apart from this file's
  * other state, and one object cannot place a definition in two runs. By
  * link order that run is d_view.cpp's.
  *
@@ -110,7 +109,7 @@ extern u32 gNextActorUpdateMask;       /* NEXT_ACTOR_UPDATE_FLAGS */
 extern dFdBrightness_c *gTransitionFader; /* KS_FADER */
 extern dFdBrightness_c *gSceneFader;   /* SCENE_FADER */
 extern u8 gMainScreenLayers;           /* TOP_SCREEN_RELATED */
-extern u8 data_0209d66c;               /* set to close the open message */
+extern u8 gMsgScriptCloseRequest;               /* set to close the open message */
 extern s8 gNextSublevel;               /* NEXT_LEVEL_ID */
 extern PadData gPadData[];        /* BUTTON_INPUT_ARR, one per player */
 extern dCamera_c *gCamera;             /* CAMERA */
@@ -4664,7 +4663,7 @@ void KuppaScript::Process() {
                         first = 0x16;
                     Message::OpenMessage(first);
                 } else if (last == frame) {
-                    data_0209d66c = 1;
+                    gMsgScriptCloseRequest = 1;
                 }
             } else if (command == KS_LOAD_LEVEL) {
                 LoadLevelNoReturn((s8)s[6], s[7], (s8)s[8], 0);

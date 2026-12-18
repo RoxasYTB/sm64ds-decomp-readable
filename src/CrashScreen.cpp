@@ -133,7 +133,7 @@ void ShowCrashScreen(void) {
 
     rr = fManager_c::m_nowLoopProc;
     if (rr != 0 && rr < 6)
-        nds_printf(scr + 0xc0, sCrashLoopProcFormat, rr, ProcessList::func_020441bc(rr));
+        nds_printf(scr + 0xc0, sCrashLoopProcFormat, rr, ProcessList::GetLoopProcName(rr));
 
     hp = (data_020a4b68 != 0) ? ((fLiNdBaPr_c *)data_020a4b68)->owner->actorID : *&gCurrentSpawnID;
     if (hp != 0xffff) {

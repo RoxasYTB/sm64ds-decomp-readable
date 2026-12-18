@@ -33,7 +33,7 @@
  *   eyekun_dead.bca. gEyknCloseTextureSequenceFile and
  *   gEyknOpenTextureSequenceFile load the close/open BTP animations.
  *   gEyknDeathAnimationFilePtr and gEyknTextureSequenceFiles hold the
- *   readonly resource pointers. data_ov002_0210da38 is ov002's shared
+ *   readonly resource pointers. gAbukuModelFile is ov002's shared
  *   sleep-bubble model.
  * - gCurrentSublevel is the current sublevel. 0x2e maps through
  *   SUBLEVEL_LEVEL_TABLE to course 19, which is not BBH's entrance
@@ -92,7 +92,7 @@ int AngleDiff(int a, int b);
 
 /* Sine and cosine pairs indexed by (angle >> 4) * 2. */
 extern s8 gCurrentSublevel; /* current sublevel id */
-extern ModelFile data_ov002_0210da38; /* sleep-bubble model, out of ov002 */
+extern ModelFile gAbukuModelFile; /* sleep-bubble model, out of ov002 */
 extern SharedFilePtr *const gEyknTextureSequenceFiles[2] = {&gEyknCloseTextureSequenceFile,
                                                             &gEyknOpenTextureSequenceFile};
 extern SharedFilePtr *const gEyknDeathAnimationFilePtr = &gEyknDeathAnimationFile;
@@ -623,7 +623,7 @@ void daEykn_c::SetState(int state)
 s32 daEykn_c::CleanupResources()
 {
     UnloadBlueCoinModel();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     gEyknModelFile.Release();
     for (s32 i = 0; i < 2; ++i) {
         gEyknTextureSequenceFiles[i]->Release();
@@ -662,7 +662,7 @@ s32 daEykn_c::InitResources()
     BMD_File *bmd;
     LoadBlueCoinModel();
 
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     bmd = dExtSimpleModel_c::LoadFile(gEyknModelFile);
     (&mAnmModel)->SetFile(bmd, 1, 1);
 

@@ -107,7 +107,7 @@ extern dCamera_c *gCamera;
 extern ControllerInput data_0209f498[];
 extern int gFrameStep;
 extern u32 gNextActorUpdateMask;
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern signed char gNumStageStars[];
 extern unsigned char gGameMode;
 extern unsigned char gPrevReturnState;
@@ -1030,7 +1030,7 @@ void dMeter_c::RenderCameraButtons() {
 
     if (mode == 0)
         return;
-    if (data_0209d660 != 0)
+    if (gMsgBoxOpen != 0)
         return;
 
     int y = (mode == 1) ? 0xa5 : 0x85;

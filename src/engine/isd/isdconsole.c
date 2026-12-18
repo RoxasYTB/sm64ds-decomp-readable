@@ -1,5 +1,5 @@
 /* IS-NITRO debug console byte sinks and the formatter output callback.
- * func_0206ccd8 in cstd3.cpp installs ISDi_WriteToDebugRing as the stream callback;
+ * Isd_AssertPrintf in cstd3.cpp installs ISDi_WriteToDebugRing as the stream callback;
  * it selects the cartridge or main-memory ring from the debugger flags. */
 #include "types.h"
 #include "nitro/hw/mmap_shared.h"
@@ -13,7 +13,7 @@ struct Ring {
     u16 pad;
     volatile u16 tail;
 };
-/* The head of the print stream func_0206ccd8 passes (cstd3.cpp): +0 is set to 0
+/* The head of the print stream Isd_AssertPrintf passes (cstd3.cpp): +0 is set to 0
  * and not read here, maxLength is -1 (no limit), storedCount the bytes put in
  * the ring, charCount every byte offered. */
 struct Csl {
@@ -32,8 +32,8 @@ static inline int ReadByte(const void *a) {
 
 int Isd_IsDebuggerFlagSet(int mask);
 void Isd_LockCartridge(void *c);
-void func_0206ce20(void *s);
-void func_0206cd9c(void *s);
+void Isd_BeginBusAccess(void *s);
+void Isd_EndBusAccess(void *s);
 void Isd_UnlockCartridge(u32 flags);
 /* Byte sink for the cartridge-slot debug ring. */
 void ISDi_PutCartridgeRingByte(void *obj, int val);
@@ -66,7 +66,7 @@ void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
         return;
 
     Isd_LockCartridge(lb);
-    func_0206ce20(la);
+    Isd_BeginBusAccess(la);
 
     if (sl != 0) {
         while (count-- != 0) {
@@ -84,7 +84,7 @@ void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
         }
     }
 
-    func_0206cd9c(la);
+    Isd_EndBusAccess(la);
     Isd_UnlockCartridge(lb[0]);
 }
 

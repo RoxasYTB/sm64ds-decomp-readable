@@ -13,7 +13,7 @@ extern void OSi_DoBoot(void);
 extern vu16 OSi_IsResetOccurred;
 extern void OSReadROMArea(u32 src, void *dst, int len);
 
-/* OS_ResetSystem at 0x01ffdd98 (ITCM) -- NitroSDK soft reset, with OSi_DoResetSystem
+/* OS_ResetSystem (ITCM) -- NitroSDK soft reset, with OSi_DoResetSystem
  * inlined. Identified against pret/pokediamond's OS_reset.c, whose OS_ResetSystem and
  * OSi_DoResetSystem run the same steps in the same order:
  *   - a multiboot child cannot reset (MB_IsMultiBootChild), and this SDK calls
@@ -45,7 +45,7 @@ void OS_ResetSystem(u32 resetArg) {
     OSi_DoBoot();
 }
 
-/* OSi_ReloadRomData at 0x01ffdd08 (ITCM) -- NitroSDK os_reset.c. Re-reads the ARM9 and
+/* OSi_ReloadRomData (ITCM) -- NitroSDK os_reset.c. Re-reads the ARM9 and
  * ARM7 binaries from the card into the RAM the boot loader put them in, using the rom
  * offset / ram address / size fields of the cartridge header copy at HW_ROM_HEADER_BUF.
  * Card offsets below 0x8000 are the header and the secure area, which the page-read

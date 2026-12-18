@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _fadd at 0x01ff9378 (ITCM), also known as func_01ff9378 -- single-precision float add.
+// _fadd (ITCM), also known as func_01ff9378 -- single-precision float add.
 // Toolchain runtime, shipped as assembly; there is no C source for it in the game. The name
 // is the one mwccarm 2004/b56 itself emits a `bl` to for `float + float` (checked by
 // compiling that expression). It agrees with the `_fadd_core` label at this function's
@@ -12,25 +12,25 @@
 // this is _dadd's single-precision twin: the entry XORs the two sign bits, same sign
 // falls into this function's own magnitude-ADD core, differing signs tail-jump into
 // `func_01ffa594` (the float-subtract primitive, three rows down) at ITS magnitude-
-// subtract core, `_fsub_core` (0x01ffa5a8, that function's header +0x14).
-// `func_01ffa594` tail-jumps back the same way into `_fadd_core` (0x01ff938c, this
+// subtract core, `_fsub_core` (that function's header +0x14).
+// `func_01ffa594` tail-jumps back the same way into `_fadd_core` (this
 // function's header +0x14) on its own differing-sign path -- each function is the
 // other's continuation on that path, which no C construct can express (there is no way
 // to jump into another function's interior and keep executing with its register state).
 // Each function also pushes a small literal (1 here, 2 in func_01ffa594) that is later
-// OR'd into the packed exception code func_0206ddcc/func_0206dd30 receive, tagging which
+// OR'd into the packed exception code SoftFp_TrapFloatUnary/func_0206dd30 receive, tagging which
 // of the two operations raised the trap -- another thing a plain C signature cannot do.
 // config/arm9/itcm/symbols.txt carries `_fadd_core` and `_fsub_core` as the two label
 // aliases this cross-linkage needs.
 //
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and leaves
-// through func_0206ddcc or func_0206dd30 with a packed exception code -- the same kind of
+// through SoftFp_TrapFloatUnary or SoftFp_TrapFloatFloatResult with a packed exception code -- the same kind of
 // helper the double-precision primitives use, confirming this is one hand-written
 // runtime block, not compiled C.
 
 extern unsigned int *__rt_fp_status_addr(void);
-extern float func_0206ddcc(float a, int op);
-extern float func_0206dd30(float a, float b, int op);
+extern float SoftFp_TrapFloatUnary(float a, int op);
+extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
 extern void _fsub_core(void);
 
 asm float _fadd(float a, float b)
@@ -315,7 +315,7 @@ _L3f0:
     sub r0, r0, #0x60000000
     stmdb sp!, {lr}
     mov r1, #0x10000001
-    bl func_0206ddcc
+    bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L40c:
@@ -324,7 +324,7 @@ _L40c:
     add r0, r0, #0x1f000000
     stmdb sp!, {lr}
     mov r1, #0x10000001
-    bl func_0206ddcc
+    bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L42c:
@@ -332,14 +332,14 @@ _L42c:
     stmdb sp!, {lr}
     mov ip, #0x4000000
     orr r2, r2, ip
-    bl func_0206dd30
+    bl SoftFp_TrapFloatFloatResult
     ldmia sp!, {lr}
     bx lr
 _L448:
     add sp, sp, #0xc
     stmdb sp!, {lr}
     mov r1, #0x40000001
-    bl func_0206ddcc
+    bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 }

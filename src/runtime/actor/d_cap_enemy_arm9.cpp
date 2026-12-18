@@ -33,7 +33,7 @@ extern "C" {
 extern SharedFilePtr *data_ov002_020ff028[];
 
 extern unsigned char gGameMode;
-extern unsigned char data_0208a0e0;
+extern unsigned char gLocalPlayerCount;
 extern daPly_c *gPlayers[];
 }
 
@@ -253,7 +253,7 @@ int dCapEnemy_c::func_02005e28()
     int i;
     int n;
     if (IsVsMode()) {
-        n = data_0208a0e0;
+        n = gLocalPlayerCount;
         for (i = 0; i < n; i++) {
             daPly_c *p = gPlayers[i];
             if (p != 0) {

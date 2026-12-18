@@ -45,7 +45,7 @@
 struct OamAttr;
 
 extern "C" {
-/* The renderer's state words at 0x0209fc6c: glyph counts, column and row
+/* The renderer's state words: glyph counts, column and row
    trackers, the cursor position (fc78, fc9c, fcdc) and flags (fc94); then
    the three s16s, the pointer and scalar words, the per-glyph width table
    fd20 and the 0xf00-byte tile buffer fd5c the text is composed into. */
@@ -62,7 +62,7 @@ u8 data_0209fc90;
 u8 data_0209fc94;
 u8 data_0209fc98;
 u8 data_0209fc9c;
-u8 data_0209fca0;
+u8 gVsPlayerNameLength;
 u8 data_0209fca4;
 u8 data_0209fca8;
 u8 data_0209fcac;
@@ -113,7 +113,7 @@ extern int data_02092d3c[328];
 extern int data_0209325c[344];
 extern int data_020937bc[368];
 extern int data_02093d7c[376];
-extern const u16 data_02075b14[256] = {
+extern const u16 sJapaneseGlyphToUnicode[256] = {
     0xff10, 0xff11, 0xff12, 0xff13, 0xff14, 0xff15, 0xff16, 0xff17, 0xff18, 0xff19, 0xff21, 0xff22,
     0xff23, 0xff24, 0xff25, 0xff26, 0xff27, 0xff28, 0xff29, 0xff2a, 0xff2b, 0xff2c, 0xff2d, 0xff2e,
     0xff2f, 0xff30, 0xff31, 0xff32, 0xff33, 0xff34, 0xff35, 0xff36, 0xff37, 0xff38, 0xff39, 0xff3a,
@@ -137,7 +137,7 @@ extern const u16 data_02075b14[256] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000,
 };
-extern const u16 data_02075d14[256] = {
+extern const u16 sLatinGlyphToUnicode[256] = {
     0x0030, 0x0031, 0x0032, 0x0033, 0x0034, 0x0035, 0x0036, 0x0037, 0x0038, 0x0039, 0x0041, 0x0042,
     0x0043, 0x0044, 0x0045, 0x0046, 0x0047, 0x0048, 0x0049, 0x004a, 0x004b, 0x004c, 0x004d, 0x004e,
     0x004f, 0x0050, 0x0051, 0x0052, 0x0053, 0x0054, 0x0055, 0x0056, 0x0057, 0x0058, 0x0059, 0x005a,
@@ -164,7 +164,7 @@ extern const u16 data_02075d14[256] = {
 /* Declared before the place-value row: equal size 8 emits in reverse. */
 u8 data_02092810[8] __attribute__((aligned(2))) = {242, 244, 246, 248, 250, 252, 254, 0};
 u16 data_02092808[4] = {100, 10, 1, 0};
-u8 data_02092818[12] = {
+u8 gVsPlayerNameGlyphs[12] = {
     0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0,
 };
 u8 data_02092824[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
@@ -241,16 +241,16 @@ void Message::LoadPlayerNameVS(int arg) {
     u16 val;
     p = func_0203d8a0(data_0209fc84);
     i = 0;
-    data_0209fca0 = p->nameLength;
-    n = data_0209fca0;
+    gVsPlayerNameLength = p->nameLength;
+    n = gVsPlayerNameLength;
     if (n <= 0) {
         return;
     }
-    out = data_02092818;
+    out = gVsPlayerNameGlyphs;
     do {
         val = p->name[i];
         j = 0;
-        while (CharDiffers(data_02075b14[j], val) && CharDiffers(data_02075d14[j], val) &&
+        while (CharDiffers(sJapaneseGlyphToUnicode[j], val) && CharDiffers(sLatinGlyphToUnicode[j], val) &&
                j < 256) {
             j++;
         }
@@ -346,13 +346,13 @@ void Message::AddNumberVS(void) {
     case 1:
         LoadPlayerNameVS(-1);
         n2 = 0;
-        if ((int)data_0209fca0 > 0) {
-            u8 *pp = data_02092818;
+        if ((int)gVsPlayerNameLength > 0) {
+            u8 *pp = gVsPlayerNameGlyphs;
             do {
                 Message::AddCharVS(*pp);
                 n2++;
                 pp++;
-            } while (n2 < data_0209fca0);
+            } while (n2 < gVsPlayerNameLength);
         }
         break;
     }
@@ -545,14 +545,14 @@ void Message::DrawGlyphRunVS(int sl) {
             if (param == 1 && val == 1) {
                 LoadPlayerNameVS(m);
                 i = z;
-                if (i < data_0209fca0) {
-                    u8 *p = data_02092818;
+                if (i < gVsPlayerNameLength) {
+                    u8 *p = gVsPlayerNameGlyphs;
                     do {
                         BlitGlyphVS(sl, *p, acc, (void *)base);
                         acc = (acc + data_0208f174[*p]) & 0xff;
                         p++;
                         i++;
-                    } while (i < data_0209fca0);
+                    } while (i < gVsPlayerNameLength);
                 }
             }
             data_0209fd0c = data_0209fd0c + data_0209fd0c[1];
@@ -1086,7 +1086,7 @@ void Message::UpdateVS(void) {
     }
 }
 
-/* Splits the VS-mode text blob at 0x0209fd14 into the four pointers the renderer
+/* Splits the VS-mode text blob into the four pointers the renderer
  * reads. The blob's own header carries the offset from its second section to the
  * third, so only three of the four are fixed strides:
  *
@@ -1233,14 +1233,14 @@ void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
     cnt = (unsigned char)((a1 - (old + 7) / 8) >> 1);
     data_0209fc88 = old + acc;
     i = 0;
-    if (i < data_0209fca0) {
-        p = data_02092818;
+    if (i < gVsPlayerNameLength) {
+        p = gVsPlayerNameGlyphs;
         do {
             BlitGlyphVS(0, *p, acc, (void *)base);
             acc = (acc + data_0208f174[*p]) & 0xff;
             p++;
             i++;
-        } while (i < data_0209fca0);
+        } while (i < gVsPlayerNameLength);
     }
 
     scr += cnt;
@@ -1335,18 +1335,18 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
             return;
         LoadPlayerNameVS(0);
         data_0209fc7c = ((256 - data_0209fc88) >> 1);
-        n = data_0209fca0;
+        n = gVsPlayerNameLength;
         data_0209fccc = data_0209fc7c & 7;
         data_0209fc88 = 0;
         data_0209fcd8 = 0;
         i = 0;
         if (n > 0) {
-            p = data_02092818;
+            p = gVsPlayerNameGlyphs;
             do {
                 Message::AddCharVS(*p);
                 i++;
                 p++;
-            } while (i < data_0209fca0);
+            } while (i < gVsPlayerNameLength);
         }
         data_0209fc78 = (arg0 * 0x18 + data_0209fcdc);
         {
@@ -1379,19 +1379,19 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
         sv2 = 0x2ff;
         MI_CpuFill16(d, sv2, 0x80);
         LoadPlayerNameVS(0);
-        n = data_0209fca0;
+        n = gVsPlayerNameLength;
         data_0209fc7c = 4;
         data_0209fccc = 4;
         data_0209fc88 = 0;
         data_0209fcd8 = 0;
         i = 0;
         if (n > 0) {
-            p = data_02092818;
+            p = gVsPlayerNameGlyphs;
             do {
                 Message::AddCharVS(*p);
                 i++;
                 p++;
-            } while (i < data_0209fca0);
+            } while (i < gVsPlayerNameLength);
         }
         data_0209fc78 = (arg1 * 0x18 + data_0209fcdc);
         {
@@ -1919,14 +1919,20 @@ void Message::OpenMessageVS(int msgID) {
     GX_SetVisiblePlane(gMainScreenLayers);
 }
 
+/* The two EUR font character files in c2d.narc. */
+enum LoadFont3D_ArchivedFile {
+    ASSET_D_2D_MARIO_3DFONT_16_16_PAL_NCG_BIN = 0x980d,
+    ASSET_D_2D_MARIO_3DFONT_PAL_NCG_BIN = 0x980e,
+};
+
 void LoadFont3D(void) {
     void *r5;
     void *r4;
 
-    r5 = LoadFile(0x980e);
+    r5 = LoadFile(ASSET_D_2D_MARIO_3DFONT_PAL_NCG_BIN);
     MI_CpuCopy32(r5, G2_GetBG3CharPtr(), 0x4000);
 
-    r4 = LoadFile(0x980d);
+    r4 = LoadFile(ASSET_D_2D_MARIO_3DFONT_16_16_PAL_NCG_BIN);
     DecompressLZ16(r4, (u8 *)G2_GetBG3CharPtr() + 0x8000);
 
     Deallocate(r4);

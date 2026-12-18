@@ -6,7 +6,7 @@
  * The file takes the class name already used in the tree (include/dExtModel_c.h),
  * per Juan 2026-10-11.
  *
- * SCOPE: func_02044334 above Render stays out (a different object, PURE-C).
+ * SCOPE: UndoStarted above Render stays out (a different object, PURE-C).
  * func_020453c0 is the bone-tree walk UpdateBones forwards to. Next above is
  * func_0204547c.c, a dExtSimpleModel_c leftover, and it stays out.
  *
@@ -48,7 +48,7 @@
  *   read it through the local Node view (0x40 bytes, BMD_Bone's stride, so
  *   the child/sibling slots fa/fc step it as `n + n->fa`); BMD_Bone does not
  *   name the id and the parent/child/sibling offsets yet.
- * - func_020453c0 passes func_0204547c the bone's BCA_File track record; the
+ * - func_020453c0 passes BCA_SampleBone the bone's BCA_File track record; the
  *   int casts at that call fit the local extern's spelling, which is a banked
  *   declaration disagreement with the Ctx/Src definition.
  * - func_02044b30's halfSizes[] is block-copied from data_02099f94 (the
@@ -131,7 +131,7 @@ struct MaterialState {
 };
 
 extern "C" {
-void func_02048234(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty,
+void Matrix4x3_FromScaleRotationTranslation(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty,
                    int tz);
 void Matrix4x3_AddScaledProduct(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
 void Matrix4x3_Blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
@@ -140,10 +140,10 @@ void Matrix4x3_Blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, i
 struct Ctx;
 struct Src;
 struct Dst;
-void func_0204547c(Ctx *a, Src *b, int c, Dst *elem);
+void BCA_SampleBone(Ctx *a, Src *b, int c, Dst *elem);
 extern "C" {
 void MTX_Scale43_(Mtx43 *m, int x, int y, int z);
-void func_020458a8(void *src, void *dst);
+void Matrix3x3_NormalizeRows(void *src, void *dst);
 void G3_MultMtx33(void *m);
 }
 
@@ -168,7 +168,7 @@ void MTX_Copy33To44_(void *a, void *b);
 
 
 /* Bone-tree walk at 0x020453c0. UpdateBones forwards here. Samples each
- * bone's pose with func_0204547c (which stays out) from the model's
+ * bone's pose with BCA_SampleBone (which stays out) from the model's
  * animation, or from the bone's own override once one is met, ORs in the
  * parent's scaled flag, and recurses on the node's child and sibling slots. */
 void ModelComponents::func_020453c0(BMD_Bone *fileBone, BCA_File *file, int frame) {
@@ -180,7 +180,7 @@ void ModelComponents::func_020453c0(BMD_Bone *fileBone, BCA_File *file, int fram
         anim = bone->anim;
         frame = bone->animFrame;
     }
-    func_0204547c((Ctx *)anim, (Src *)&anim->boneTracks[idx], frame, (Dst *)bone);
+    BCA_SampleBone((Ctx *)anim, (Src *)&anim->boneTracks[idx], frame, (Dst *)bone);
     bone->scaled |= bone[node->f8].scaled;
     if (node->fa != 0)
         func_020453c0(fileBone + node->fa, anim, frame);
@@ -244,7 +244,7 @@ void ModelComponents::func_02045074(BMD_Bone *fileBone) {
         func_02045178(&m, bone->rotX, bone->rotY, bone->rotZ, bone->transX, bone->transY,
                       bone->transZ);
     } else {
-        func_02048234(&m, bone->scaleX, bone->scaleY, bone->scaleZ, bone->rotX, bone->rotY,
+        Matrix4x3_FromScaleRotationTranslation(&m, bone->scaleX, bone->scaleY, bone->scaleZ, bone->rotX, bone->rotY,
                       bone->rotZ, bone->transX, bone->transY, bone->transZ);
     }
     MTX_Concat43(&m, &transforms[a + n->f8], &transforms[a]);
@@ -268,7 +268,7 @@ void func_02044f74(void *g, struct Node *n)
 {
     Matrix4x3 m;
     s16 a = n->f0;
-    func_02048234(&m, n->f10, n->f14, n->f18, (u16)((unsigned)n->f1c << 4),
+    Matrix4x3_FromScaleRotationTranslation(&m, n->f10, n->f14, n->f18, (u16)((unsigned)n->f1c << 4),
                   (u16)((unsigned)n->f1e << 4), (u16)((unsigned)n->f20 << 4), n->f24, n->f28,
                   n->f2c);
     {
@@ -455,7 +455,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
 
             check = bones[fp_index].scaled;
             if (check) {
-                func_020458a8(partMtx, (struct Matrix3x3_Vecs *)&M);
+                Matrix3x3_NormalizeRows(partMtx, (struct Matrix3x3_Vecs *)&M);
                 G3_MultMtx33(&M);
                 lastMat = &M;
             } else {
@@ -570,7 +570,7 @@ void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *sc
                     m.r[0].y = t;
                     m.r[1].z = 0;
                 }
-                func_020458a8(&m, out);
+                Matrix3x3_NormalizeRows(&m, out);
                 G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
                 G3_Identity();
                 G3_MultMtx33(out);

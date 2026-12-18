@@ -3,7 +3,7 @@
 #include "math/Matrix.h"
 typedef long long s64;
 
-void func_02048234(Matrix4x3 *out, int sa, int sb, int sc, unsigned short ax, unsigned short ay,
+void Matrix4x3_FromScaleRotationTranslation(Matrix4x3 *out, int sa, int sb, int sc, unsigned short ax, unsigned short ay,
                    unsigned short az, int tx, int ty, int tz) {
     int ia = ax >> 4;
     int ib = ay >> 4;

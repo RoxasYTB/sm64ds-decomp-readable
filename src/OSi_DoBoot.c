@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// OSi_DoBoot at 0x01ffdb28 (ITCM) -- NitroSDK, the last step of OS_ResetSystem (see
+// OSi_DoBoot (ITCM) -- NitroSDK, the last step of OS_ResetSystem (see
 // src/OSi_ReloadRomData.c): after OSi_ReloadRomData has reloaded both binaries off the
 // card, this hands off to the freshly loaded ARM9 image and never returns. The SDK ships
 // it as an asm function in OS_reset.c. pret/pokediamond's copy has the same shape: IME
@@ -89,7 +89,7 @@ _wait_release:
     bx ip
 }
 
-/* OSReadROMArea at 0x01ffdbd8 (ITCM) -- NitroSDK os_reset.c's static
+/* OSReadROMArea (ITCM) -- NitroSDK os_reset.c's static
  * OSi_ReadCardRom32: a blocking, polled read of [src, src + len) from the card
  * into dst, for OSi_ReloadRomData (src/OSi_ReloadRomData.c).
  *

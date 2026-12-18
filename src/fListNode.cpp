@@ -2,7 +2,6 @@
 /* List-node destructors, the frame loop over the process lists
  * (fManager_c::mainLoop, include/fManager_c.h), and the pending
  * lifecycle-sequence helpers fBase_c calls during cleanup.
- * arm9 .text 0x020440e8..0x020443c8.
  *
  * leftovers:
  * - defer_codegen is off for the whole file, so definitions run low
@@ -34,7 +33,7 @@ char sLoopProcNameDelete[8] = "DELETE";
 char sLoopProcNameCreate[8] = "CREATE";
 extern char sLoopProcNameExecute[8], sLoopProcNameConnect[8];
 
-extern const char *const data_02082178[6] = {
+extern const char *const sLoopProcNames[6] = {
     sLoopProcNameNull, sLoopProcNameConnect, sLoopProcNameCreate, sLoopProcNameExecute, sLoopProcNameDelete, sLoopProcNameDraw,
 };
 
@@ -56,7 +55,7 @@ fLiNdBa_c::~fLiNdBa_c() {
 }
 
 /* The process tree's sentinel: the root scene node, then the callback
- * func_020441cc runs on each node's owner. */
+ * RunCallbacks runs on each node's owner. */
 namespace ProcessTree {
 struct Thing {
     fBase_c::SceneNode *head;          // 0
@@ -66,7 +65,7 @@ struct Thing {
         callback = p;
         head = 0;
     }
-    int func_020441cc();
+    int RunCallbacks();
 };
 }
 
@@ -76,16 +75,16 @@ struct Thing {
  * copying them is not a constant expression, so mwcc emits __sinit_fListNode.cpp
  * (was the handwritten __sinit_02075154) in this definition order. No destructor
  * is registered. */
-extern fBase_c::ProcessFunction data_02099f60;
-extern fBase_c::ProcessFunction data_02099f70, data_02099f48, data_02099f68, data_02099f50;
+extern fBase_c::ProcessFunction gConnectProcessFunction;
+extern fBase_c::ProcessFunction gCreateProcessFunction, gExecuteProcessFunction, gDrawProcessFunction, gDeleteProcessFunction;
 
 #include "fManager_c.h"
 
-ProcessTree::Thing fManager_c::m_connectManage(data_02099f60);
-ProcessList fManager_c::m_createManage(data_02099f70);
-ProcessList fManager_c::m_executeManage(data_02099f48);
-ProcessList fManager_c::m_drawManage(data_02099f68);
-ProcessList fManager_c::m_deleteManage(data_02099f50);
+ProcessTree::Thing fManager_c::m_connectManage(gConnectProcessFunction);
+ProcessList fManager_c::m_createManage(gCreateProcessFunction);
+ProcessList fManager_c::m_executeManage(gExecuteProcessFunction);
+ProcessList fManager_c::m_drawManage(gDrawProcessFunction);
+ProcessList fManager_c::m_deleteManage(gDeleteProcessFunction);
 
 /* One frame: walk each process list, recording the phase in m_nowLoopProc
  * while it runs. */
@@ -99,14 +98,14 @@ void fManager_c::mainLoop() {
     m_nowLoopProc = DRAW;
     ((Absorb02043fdc::ProcessListDescriptor *)&m_drawManage)->func_02043fdc();
     m_nowLoopProc = CONNECT;
-    m_connectManage.func_020441cc();
+    m_connectManage.RunCallbacks();
     m_nowLoopProc = NONE;
 }
 
 /* Table entry for frame-loop phase i (fManager_c::m_nowLoopProc). The crash screen
  * prints it. */
-const char *ProcessList::func_020441bc(int i) {
-    return data_02082178[i];
+const char *ProcessList::GetLoopProcName(int i) {
+    return sLoopProcNames[i];
 }
 
 /* ActorBase_SceneNode.cpp defines the method. The return type is not in the mangled name. */
@@ -117,7 +116,7 @@ struct TreeNd {
 namespace ProcessTree {
 /* Walk a tree list, calling the descriptor's callback on each owner.
  * Unlike func_02043fdc, it does not set data_020a4b68. */
-int Thing::func_020441cc() {
+int Thing::RunCallbacks() {
     fBase_c::SceneNode *node;
     if (callback == 0)
         return 1;
@@ -152,15 +151,15 @@ struct LifecycleSequence {
     s16 f10;    // 0x10
     s16 f12;    // 0x12
 
-    int func_02044284(int flag);
-    int func_0204424c();
-    void func_02044334();
+    int RunEntries(int flag);
+    int StepPending();
+    void UndoStarted();
 };
 
 /* Step a pending sequence once. Returns 0 while it is still pending. */
-int LifecycleSequence::func_0204424c() {
+int LifecycleSequence::StepPending() {
     if (state == 1)
-        state = func_02044284(0);
+        state = RunEntries(0);
     if (state == 1)
         return 0;
     return 1;
@@ -168,7 +167,7 @@ int LifecycleSequence::func_0204424c() {
 
 /* Run table entries from idx while each returns state 2. With flag == 0,
  * run at most one. */
-int LifecycleSequence::func_02044284(int flag) {
+int LifecycleSequence::RunEntries(int flag) {
     void **arr = this->arr;
     s16 i;
 
@@ -192,7 +191,7 @@ int LifecycleSequence::func_02044284(int flag) {
 
 /* Drain a started sequence: call slot 3 on each entry already run, newest
  * first. */
-void LifecycleSequence::func_02044334() {
+void LifecycleSequence::UndoStarted() {
     if (arr == 0)
         return;
     if (state == 0)

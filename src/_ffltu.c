@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ffltu at 0x01ffa440 (ITCM), formerly catalogued as func_01ffa440 -- unsigned 32-bit integer to
+// _ffltu (ITCM), formerly catalogued as func_01ffa440 -- unsigned 32-bit integer to
 // float conversion. Toolchain runtime, shipped as assembly; there is no C source for it in
 // the game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(float)u` on
 // an unsigned (checked by compiling that expression).
@@ -19,7 +19,7 @@
 // range on instructions that are unreachable from func_01ffa4bc's own entry: the
 // assembler laid this routine's two out-of-line tails out inside its neighbour.
 // 0x01ffa538 is the `add r0, r0, #1; bx lr` round-away-from-zero tail, and 0x01ffa558 is
-// the enabled-trap exit that leaves through func_0206ddcc with the packed exception code
+// the enabled-trap exit that leaves through SoftFp_TrapFloatUnary with the packed exception code
 // 0x40000308. No C construct expresses a jump into another function's interior, so both
 // are named by their addresses and branched to as externs -- the same idea `_fadd_core`
 // and `_fsub_core` use to tie _fadd and _fsub together, but without a

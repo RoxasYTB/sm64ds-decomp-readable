@@ -77,7 +77,7 @@ extern const WbmCarryOffset data_ov098_0213bf60[4] = {
 
 extern "C" {
 /* dExtSimpleModel_c files: the fragment's, which the other variants load too. */
-extern ModelFile data_ov002_0210da38;
+extern ModelFile gAbukuModelFile;
 /* The five fragments' launch angles. */
 extern const u16 data_ov098_0213bf90[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000};
 }
@@ -118,13 +118,13 @@ int daWbm_c::InitResources()
 
     if (mVariant == 2)
     {
-        bmd = dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+        bmd = dExtSimpleModel_c::LoadFile(gAbukuModelFile);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
             return 0;
     }
     else
     {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+        dExtSimpleModel_c::LoadFile(gAbukuModelFile);
         bmd = dExtSimpleModel_c::LoadFile(data_ov098_0213c91c);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
             return 0;
@@ -214,9 +214,9 @@ int daWbm_c::Render()
 int daWbm_c::CleanupResources()
 {
     if (mVariant == 2) {
-        data_ov002_0210da38.Release();
+        gAbukuModelFile.Release();
     } else {
-        data_ov002_0210da38.Release();
+        gAbukuModelFile.Release();
         data_ov098_0213c91c.Release();
     }
     return 1;

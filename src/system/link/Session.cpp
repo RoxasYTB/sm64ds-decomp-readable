@@ -15,7 +15,7 @@
 
 extern "C" {
 
-/* The link session's state block at 0x0209fc50: present slots (fc5c, fc5d
+/* The link session's state block: present slots (fc5c, fc5d
    interior), re-ranked slots (fc64), player count (fc50), disconnect bits
    (fc58), a second state word (fc60) and the session state machine
    (fc68) the per-frame dispatcher Session_Update calls through

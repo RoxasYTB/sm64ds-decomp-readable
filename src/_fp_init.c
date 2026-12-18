@@ -1,13 +1,13 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _fp_init at 0x01ffafd4 (ITCM) -- resets the floating-point runtime state that the
-// soft-float block above it (0x01ff8000-0x01ffafd0: the double add/multiply, the float
+// _fp_init (ITCM) -- resets the floating-point runtime state that the
+// soft-float block above it: the double add/multiply, the float
 // and double conversions, and the integer division helpers) reads and updates.
 //
 // It zeroes the status word __rt_fp_status_addr points at (the word __ieee_status and
 // __fp_status rewrite), then the five words at +4..+0x14 of the block SoftFp_GetHandlerTable
 // points at; word +0 is left alone. Those five words are the exception handlers
-// src/cstd4.cpp's func_0206de14 dispatches through, one per bit of 26-30 in its flags
+// src/cstd4.cpp's SoftFp_DispatchTrap dispatches through, one per bit of 26-30 in its flags
 // argument (0x04000000 -> +4 ... 0x40000000 -> +0x14), so this leaves the status clear
 // and no handler installed.
 //

@@ -101,7 +101,7 @@ void func_ov002_020c3f18(daPly_c *player);
 
 /* globals */
 extern dCamera_c *gCamera;                  /* the camera object */
-extern u8             data_0209d66c;
+extern u8             gMsgScriptCloseRequest;
 extern u8             data_0209d6bc;
 extern u8 gShowTouchScreenArrows;
 extern s8 gCurrentSublevel;
@@ -353,13 +353,13 @@ int daC_Jugem_c::StateGuideMain()
         (p)->StartOpeningWakeUp();
         break;
     case 40:
-        data_0209d66c = 1;
+        gMsgScriptCloseRequest = 1;
         break;
     case 140:
         Message::OpenMessage(3);
         break;
     case 238:
-        data_0209d66c = 1;
+        gMsgScriptCloseRequest = 1;
         break;
     case 240: {
         s16 a = mSavedAngleY;
@@ -462,7 +462,7 @@ int daC_Jugem_c::StateArriveMain()
         p->mMuteSleepVoice = 0;
         break;
     case 180:
-        data_0209d66c = 1;
+        gMsgScriptCloseRequest = 1;
         break;
     case 210:
         SetState(data_ov085_021307b0);

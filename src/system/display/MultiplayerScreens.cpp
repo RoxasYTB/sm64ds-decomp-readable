@@ -1,6 +1,6 @@
 //cpp
 /* The localized 2D graphics loaders and their shared language/player-count
- * state, .text 0x0200f0bc..0x0200f470. GetLanguageIndex indexes every
+ * state. GetLanguageIndex indexes every
  * per-language table here. MultiplayerScreens_LoadSubGraphics fills the sub engine's BG2/BG3
  * characters and screens and MultiplayerScreens_LoadMainGraphics the main engine's BG2 plus both
  * engines' OBJ characters after MultiplayerScreens_SetUpDisplay has set up the banks and BG
@@ -41,9 +41,23 @@ struct OamAttr;
 extern struct OamAttr data_02098b58[], data_02098d20[], data_02098e60[], data_02098fa0[],
     data_02099068[];
 
+/* The archived files these loaders read (en1.narc from 0x8400, c2d.narc from 0x9800). */
+enum MultiplayerScreensFile {
+    ASSET_D_2D_BATTLE_BTM_COURSE_PLAYER_SELECT_NCL_BIN = 0x8400,
+    ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG2_NCG_BIN = 0x8405,
+    ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN = 0x8407,
+    ASSET_D_2D_BATTLE_FRAMEWORK_WAITING_MIDDLE_NSC_BIN = 0x8408,
+    ASSET_D_2D_BATTLE_FRAMEWORK_LINKING_ERROR_NSC_BIN = 0x9800,
+    ASSET_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN = 0x9802,
+    ASSET_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN = 0x9808,
+    ASSET_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN = 0x9809,
+    ASSET_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN = 0x980a,
+    ASSET_D_2D_UPR_ICON_P_NCL_BIN = 0x980f,
+};
+
 /* Player count. Callers store one byte; the next object is word-aligned,
    so the three bytes after it stay 0. */
-unsigned char data_0208a0e0 = 1;
+unsigned char gLocalPlayerCount = 1;
 
 /* Per-language file pointers, then OAM templates, indexed by GetLanguageIndex(). */
 void *data_0208a0e4[5] = {
@@ -54,11 +68,11 @@ struct OamAttr *data_0208a0f8[5] = {
 };
 
 /* Per-language file IDs, indexed by GetLanguageIndex(). */
-u32 data_0208a10c[5] = {0xa00d, 0xa40d, 0xa80d, 0xac0d, 0xb00d}; /* sub BG2 characters */
-u32 data_0208a120[5] = {0xa000, 0xa400, 0xa800, 0xac00, 0xb000}; /* sub OBJ characters */
-u32 data_0208a134[5] = {0xa004, 0xa404, 0xa804, 0xac04, 0xb004}; /* sub BG3 characters at +0x6000 */
-u32 data_0208a148[5] = {0xa00f, 0xa40f, 0xa80f, 0xac0f, 0xb00f}; /* main BG2 characters */
-u32 data_0208a15c[5] = {0xa00e, 0xa40e, 0xa80e, 0xac0e, 0xb00e}; /* main OBJ characters */
+u32 gTouchSelectCharFiles[5] = {0xa00d, 0xa40d, 0xa80d, 0xac0d, 0xb00d}; /* sub BG2 characters */
+u32 gBattlePlayerSelectCharFiles[5] = {0xa000, 0xa400, 0xa800, 0xac00, 0xb000}; /* sub OBJ characters */
+u32 gBattleResultsBgCharFiles[5] = {0xa004, 0xa404, 0xa804, 0xac04, 0xb004}; /* sub BG3 characters at +0x6000 */
+u32 gPlayModeSelectCharFiles[5] = {0xa00f, 0xa40f, 0xa80f, 0xac0f, 0xb00f}; /* main BG2 characters */
+u32 gTopScreenIconCharFiles[5] = {0xa00e, 0xa40e, 0xa80e, 0xac0e, 0xb00e}; /* main OBJ characters */
 
 /* Both empty in this build. BeginFrame calls FrameStartHookStub every frame,
    after OAM::Reset; InitDisplayEngines calls DisplayInitHookStub last. */
@@ -67,7 +81,7 @@ void DisplayInitHookStub(void) {}
 void FrameStartHookStub(void) {}
 
 void SetNumPlayers(int n) {
-    data_0208a0e0 = n;
+    gLocalPlayerCount = n;
     Session_SeatLocalPlayers(n);
 }
 
@@ -113,39 +127,38 @@ void MultiplayerScreens_SetUpDisplay(void) {
 }
 
 /* Loads the sub-engine BG graphics: per-language BG2 characters (and BG3
- * characters at +0x6000), file 0x8405 at BG3 characters +0x3000, files
- * 0x9802, 0x9800 and 0x8408 into BG2 screen memory at +0x800, +0x2000 and
- * +0x2800, and file 0x8407 as BG3's screen. */
+ * characters at +0x6000), the results BG2 characters at BG3 characters
+ * +0x3000, the no-save, linking-error and waiting screens into BG2 screen
+ * memory, and the results BG screen as BG3's screen. */
 void MultiplayerScreens_LoadSubGraphics(void) {
     s32 idx;
     idx = GetLanguageIndex();
-    LoadCompressedFileAt(data_0208a10c[idx], G2S_GetBG2CharPtr());
+    LoadCompressedFileAt(gTouchSelectCharFiles[idx], G2S_GetBG2CharPtr());
     idx = GetLanguageIndex();
-    LoadCompressedFileAt(data_0208a134[idx], (char *)G2S_GetBG3CharPtr() + 0x6000);
-    LoadCompressedFileAt(0x8405, (char *)G2S_GetBG3CharPtr() + 0x3000);
-    LoadCompressedFileAt(0x9802, (char *)G2S_GetBG2ScrPtr() + 0x800);
-    LoadCompressedFileAt(0x9800, (char *)G2S_GetBG2ScrPtr() + 0x2000);
-    LoadCompressedFileAt(0x8408, (char *)G2S_GetBG2ScrPtr() + 0x2800);
-    LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
+    LoadCompressedFileAt(gBattleResultsBgCharFiles[idx], (char *)G2S_GetBG3CharPtr() + 0x6000);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG2_NCG_BIN, (char *)G2S_GetBG3CharPtr() + 0x3000);
+    LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + 0x800);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_LINKING_ERROR_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + 0x2000);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_WAITING_MIDDLE_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + 0x2800);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN, G2S_GetBG3ScrPtr());
 }
 
-/* Loads the main-engine BG2 graphics (language-specific characters and the
- * three screens 0x9808..0x980a), main OBJ characters at 0x2000 into OBJ VRAM
- * (0x06400000) with palette file 0x980f, and sub OBJ characters at 0x800
- * into sub OBJ VRAM (0x06600000) with palette file 0x8400. dScMB_c runs
- * MultiplayerScreens_LoadSubGraphics just before it. */
+/* Loads the main-engine BG2 graphics (per-language characters and the three
+ * play-mode select screens), the top-screen icons into main OBJ VRAM with the
+ * icon palette, and the player-select characters into sub OBJ VRAM with their
+ * palette. dScMB_c runs MultiplayerScreens_LoadSubGraphics just before it. */
 void MultiplayerScreens_LoadMainGraphics(void) {
     s32 i = GetLanguageIndex();
-    LoadCompressedFileAt(data_0208a148[i], G2_GetBG2CharPtr());
-    LoadCompressedFileAt(0x9808, G2_GetBG2ScrPtr());
-    LoadCompressedFileAt(0x9809, (char *)G2_GetBG2ScrPtr() + 0x800);
-    LoadCompressedFileAt(0x980a, (char *)G2_GetBG2ScrPtr() + 0x1000);
-    LoadCompressedFileAt(data_0208a15c[GetLanguageIndex()], (u8 *)G2_GetOBJCharPtr() + 0x2000);
-    void *p = LoadFile(0x980f);
+    LoadCompressedFileAt(gPlayModeSelectCharFiles[i], G2_GetBG2CharPtr());
+    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, G2_GetBG2ScrPtr());
+    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x800);
+    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x1000);
+    LoadCompressedFileAt(gTopScreenIconCharFiles[GetLanguageIndex()], (u8 *)G2_GetOBJCharPtr() + 0x2000);
+    void *p = LoadFile(ASSET_D_2D_UPR_ICON_P_NCL_BIN);
     GX_LoadOBJPltt(p, 0x120, 0xe0);
     Deallocate(p);
-    LoadCompressedFileAt(data_0208a120[GetLanguageIndex()], (u8 *)G2S_GetOBJCharPtr() + 0x800);
-    void *q = LoadFile(0x8400);
+    LoadCompressedFileAt(gBattlePlayerSelectCharFiles[GetLanguageIndex()], (u8 *)G2S_GetOBJCharPtr() + 0x800);
+    void *q = LoadFile(ASSET_D_2D_BATTLE_BTM_COURSE_PLAYER_SELECT_NCL_BIN);
     GXS_LoadOBJPltt(q, 0, 0x200);
     Deallocate(q);
 }

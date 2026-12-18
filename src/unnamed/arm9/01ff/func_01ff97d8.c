@@ -1,26 +1,26 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// func_01ff97d8 at 0x01ff97d8 (ITCM) -- not one routine but the soft-float runtime's
+// func_01ff97d8 (ITCM) -- not one routine but the soft-float runtime's
 // comparison entries, 0xb6c bytes laid end to end and transcribed as one asm block.
 // Counting every entry that starts right after an unconditional return: thirteen float
-// compares (0x01ff97d8..0x01ff9b98, each opening with `mov r3, #0xff000000` and a
+// compares (each opening with `mov r3, #0xff000000` and a
 // `cmp r3, rN, lsl #1` NaN test on a single-precision word) and thirteen double compares
-// (0x01ff9b98..0x01ffa344, opening with `mov r12, #0x200000`, the same test on the high
+// (opening with `mov r12, #0x200000`, the same test on the high
 // word of a pair). The first entry is a three-way compare that returns 0, 1 or 2; the
 // others are the ==, !=, <, <= ... predicates the compiler calls for float and double
 // comparisons. config/arm9/itcm/symbols.txt names four of the interior entries
-// (func_01ff98f4, func_01ff99a4, _deq at 0x01ff9d40, func_01ff9e2c); the lcf defines them
+// (func_01ff98f4, func_01ff99a4, _deq, func_01ff9e2c); the lcf defines them
 // inside this block's object. Splitting the block into one source per entry is matching
 // work that has not been done.
 //
 // Every NaN path reads the FP status word through __rt_fp_status_addr and sets bit 0 (the
 // invalid-operation flag, the same bit _ll_ufrom_d sets on overflow); when that trap is
-// enabled the routine leaves through func_0206dd30 or func_0206dc7c carrying a packed
+// enabled the routine leaves through SoftFp_TrapFloatFloatResult or SoftFp_TrapDoubleFloatResult carrying a packed
 // exception code.
 
 extern unsigned int *__rt_fp_status_addr(void);
-extern float func_0206dd30(float a, float b, int op);
-extern float func_0206dc7c(double a, double b, int op);
+extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
+extern float SoftFp_TrapDoubleFloatResult(double a, double b, int op);
 
 asm double func_01ff97d8(double a, double b)
 {
@@ -815,13 +815,13 @@ _Lb30:
 _Lb38:
     stmdb sp!, {lr}
     ldr r2, =0x04000049
-    bl func_0206dd30
+    bl SoftFp_TrapFloatFloatResult
     ldmia sp!, {lr}
     bx lr
 _Lb4c:
     ldr ip, =0x040000c9
     stmdb sp!, {r12}
-    bl func_0206dc7c
+    bl SoftFp_TrapDoubleFloatResult
     add sp, sp, #8
     ldmia sp!, {lr}
     bx lr

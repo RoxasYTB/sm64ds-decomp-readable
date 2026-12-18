@@ -107,7 +107,7 @@ extern void hold_d_a_btn(void *mc, void *kcl, void *mtx, int fix, s16 s, void *c
 
 /* ---- data ---- */
 extern unsigned int gNextActorUpdateMask;
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern u8 gNumPlayers;
 extern u8 gCurrentStarId;
 extern signed char gCurrentSublevel;
@@ -498,12 +498,12 @@ void daBtn_c::UpdateWaiting() {
             }
             break;
         case 3:
-            if (data_0209d660 != 0) {
+            if (gMsgBoxOpen != 0) {
                 mSubState++;
             }
             break;
         case 4:
-            if (data_0209d660 == 0) {
+            if (gMsgBoxOpen == 0) {
                 Sound::LoadAndSetMusic_Layer3(0x2d);
                 func_02011d38();
                 Message::EndTalk();

@@ -130,7 +130,7 @@ extern const char sIsdAssertIndexAtMostCount[40];
 
 extern int DisableIrqGetPrevious(void); /* IRQ::SetIRQState(false) entry */
 extern int DisableFiqGetPrevious(void); /* IRQ::SetFIQState(false) entry */
-extern u32 func_0206dab4(u32 value, void *lock);
+extern u32 AtomicSwap(u32 value, void *lock);
 
 /* Open a gap at nIndex: move entries nIndex.. up one and count one more. */
 void OverlayTable::InsertSlot(u32 nIndex) {
@@ -201,7 +201,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
         return 1;
 
     (&state)->EnterEdit();
-    while (func_0206dab4(0x80, &pInfo->m_header.lock) != 0) {
+    while (AtomicSwap(0x80, &pInfo->m_header.lock) != 0) {
     }
 
     pInfo->m_header.flags |= 2;
@@ -348,7 +348,7 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
         return 1;
 
     (&state)->EnterEdit();
-    while (func_0206dab4(0x80, &pInfo->m_header.lock) != 0) {
+    while (AtomicSwap(0x80, &pInfo->m_header.lock) != 0) {
     }
 
     pInfo->m_header.flags |= 2;

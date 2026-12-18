@@ -1,18 +1,18 @@
 //cpp
-// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record at 0x02073994 (length 0xa8) exists only because this pragma turns exceptions back on for this file.
+// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record (length 0xa8) exists only because this pragma turns exceptions back on for this file.
 #pragma exceptions on
 
-// The whole family is source-built now: __cxa_vec_cleanup at 0x0207328c, this one,
-// __cxa_vec_ctor at 0x020733a8, __cxa_vec_new and DestroyPartialArray.
+// The whole family is source-built now: __cxa_vec_cleanup, this one,
+// __cxa_vec_ctor, __cxa_vec_new and DestroyPartialArray.
 //
 // MSL C++ runtime array-destroy-with-rethrow helper, the sibling of
-// __cxa_vec_cleanup at 0x0207328c. Runs `dtor` over the `n` elements of `size`
+// __cxa_vec_cleanup. Runs `dtor` over the `n` elements of `size`
 // bytes in reverse order; if an element destructor throws, the handler
 // destroys whatever is left below it and rethrows, and a second throw from
 // that cleanup goes to the terminate path. The compiler places the handler
-// out of line at 0x0207335c, which the symbol table had split off as its own
+// out of line, which the symbol table had split off as its own
 // function, and emits the matching .exception / .exceptix unwind records; the
-// cartridge's .exceptix entry at 0x02073994 declares the length as 0xa8, so
+// cartridge's .exceptix entry declares the length as 0xa8, so
 // the whole range plus both unwind entries come from this one function.
 //
 // The two nested catch contexts are why the frame is 0x30 rather than

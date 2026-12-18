@@ -128,7 +128,7 @@ extern int gLevelMaxY;
 extern short gPlayerHealth[];
 extern int gSubVolume;
 extern Timer gRaceTimer;
-extern unsigned char data_0209d660;
+extern unsigned char gMsgBoxOpen;
 extern u8 gReturnEntranceId;
 extern u8 data_0209f20c;
 extern unsigned char gGameMode;
@@ -749,11 +749,11 @@ static inline int IsBeingEaten(dActor_c *actor) {
  * CalcLib.h overload takes the game's Vector3, casts it at the call. */
 VecFx32 data_ov002_0210a590 = {0, -0xcd000, 0x19a000};
 extern "C" {
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9a8;
-extern ModelFile data_ov002_0210d9c0;
-extern ModelFile data_ov002_0210da38;
-extern ModelFile data_ov002_0210da40;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gNumberModelFile;
+extern ModelFile gWarioCapModelFile;
+extern ModelFile gAbukuModelFile;
+extern ModelFile gMarioCapModelFile;
 extern int data_ov002_0210f92c[];
 extern int data_ov055_02111b64;
 extern int data_ov055_02111b6c;
@@ -779,7 +779,7 @@ extern "C" void *func_0203564c(void *);
 extern void func_02035798(dBgCh_Actr *, int);
 extern "C" int func_02037e20(int *);
 extern "C" void func_0203db0c(int idx, unsigned short val);
-extern int func_ov002_020f035c(unsigned int sel, int r1);
+extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 extern "C" int GiveHealth(int, int);
 extern "C" void GiveLives(int);
@@ -954,7 +954,7 @@ extern TexSeqFile data_ov002_0210eca8;
 extern TexSeqFile data_ov002_0210ecb8;
 }
 
-extern int func_ov002_020f030c(int sel);
+extern int Slope_GetSlideLossFactor(int sel);
 extern "C" {
 extern void func_ov002_020d7430(daPly_c &player);
 extern void func_ov002_020e6b74(void *model, int *saved);
@@ -970,7 +970,7 @@ extern u8 gShowTouchScreenArrows;
 extern void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
 extern u8 NumStars(void);
 
-extern int func_ov002_020f02c8(int sel);
+extern int Slope_GetSlideAccel(int sel);
 extern "C" {
 extern int AngleDiff(int a, int b);
 extern struct S18a data_0209f4a4[];
@@ -2981,7 +2981,7 @@ int daPly_c::ApplySlopeAccel() {
     }
 
     sel = GetFloorClass();
-    ret = func_ov002_020f035c(sel, mFloorNormal.y);
+    ret = Slope_IsSteep(sel, mFloorNormal.y);
     if (ret == 0)
         return ret;
 
@@ -3083,10 +3083,10 @@ int daPly_c::func_ov002_020c06fc(int arg) {
         b = FX_SinCosTable_[j];
     }
 
-    t = func_ov002_020f030c(this->GetFloorClass());
+    t = Slope_GetSlideLossFactor(this->GetFloorClass());
     t = t + FX_MUL(data_0209f498[gActivePlayerSlot].mag, FX_MUL(a, 0x52));
 
-    v = func_ov002_020f02c8(this->GetFloorClass());
+    v = Slope_GetSlideAccel(this->GetFloorClass());
     {
         int j = ((u16)mPrevAngle.y >> 4) * 2;
         spd = this->mHorzSpeed;
@@ -3178,7 +3178,7 @@ int daPly_c::func_ov002_020c06fc(int arg) {
         if (s < 0)
             s = -s;
         if (s < arg) {
-            if (func_ov002_020f035c(this->GetFloorClass(), this->mFloorNormal.y) == 0) {
+            if (Slope_IsSteep(this->GetFloorClass(), this->mFloorNormal.y) == 0) {
                 this->mHorzSpeed = 0;
                 return 0;
             }
@@ -4684,7 +4684,7 @@ int daPly_c::UpdateEvent() {
         mEventStep++;
         break;
     case 3:
-        if (data_0209d660 != 0) {
+        if (gMsgBoxOpen != 0) {
             break;
         }
         mEventStep++;
@@ -4929,7 +4929,7 @@ int daPly_c::St_Talk_Main() {
         }
         break;
     case 2:
-        if (data_0209d660 != 0)
+        if (gMsgBoxOpen != 0)
             break;
         switch (mStateArg & 3) {
         case 0:
@@ -6848,7 +6848,7 @@ int daPly_c::func_ov002_020c8540() {
         }
     } else {
         char* o;
-        if (data_0209d660 != 0) return 1;
+        if (gMsgBoxOpen != 0) return 1;
         gNextActorUpdateMask &= ~0x800000;
         mFlags &= ~0x800000;
         o = (char *)mTalkActor;
@@ -7168,11 +7168,11 @@ int daPly_c::func_ov002_020c9128() {
     return 0;
 }
 
-/* NoControl step 0x15: holds while a message is up (data_0209d660), then clears the actor-update
+/* NoControl step 0x15: holds while a message is up (gMsgBoxOpen), then clears the actor-update
  * flag 0x800000 and, when the anim ends, returns to the swim or walk state. */
 int daPly_c::WaitNoControlMessage() {
     extern int gNextActorUpdateMask;
-    if (data_0209d660 != 0) return 1;
+    if (gMsgBoxOpen != 0) return 1;
     mFlags &= ~0x800000;
     gNextActorUpdateMask &= ~0x800000;
     if (this->FinishedAnim()) {
@@ -12048,7 +12048,7 @@ int daPly_c::UpdateWalkingSpeed() {
                 }
             }
         }
-        if (func_ov002_020f035c(GetFloorClass(), mFloorNormal.y) != 0) {
+        if (Slope_IsSteep(GetFloorClass(), mFloorNormal.y) != 0) {
             acc = 0x1000;
         }
         targetYaw = mDesiredAngleY;
@@ -17481,7 +17481,7 @@ int daPly_c::St_Owl_Main() {
     case 2:
         mHorzSpeed = 0;
         mSpeed.y = mHorzSpeed;
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             mStateStep = 3;
             gCamera->SetCarriedState(mPlayerNo);
         }
@@ -19308,9 +19308,9 @@ int daPly_c::CleanupResources() {
     data_ov002_0210e8d0.Release();
     data_ov002_0210ebd8.Release();
     if (!IsVsMode()) {
-        data_ov002_0210d9a8.Release();
+        gNumberModelFile.Release();
         data_ov002_02110aa4.Release();
-        data_ov002_0210da38.Release();
+        gAbukuModelFile.Release();
         gBMarioStartAnimationFile.Release();
         gNCarryPoseAnimationFile.Release();
         data_ov002_0210e7e8.Release();
@@ -19361,11 +19361,11 @@ int daPly_c::CleanupResources() {
     if (mLoadedResourceFlags & 1)
         UnloadSilverStarAndNumber();
     if (mLoadedResourceFlags & 2)
-        data_ov002_0210da40.Release();
+        gMarioCapModelFile.Release();
     if (mLoadedResourceFlags & 4)
-        data_ov002_0210d9a0.Release();
+        gLuigiCapModelFile.Release();
     if (mLoadedResourceFlags & 8)
-        data_ov002_0210d9c0.Release();
+        gWarioCapModelFile.Release();
     if (mLoadedResourceFlags & 0x10)
         UnloadKeyModels(mKeyModelId);
     if (!IsVsMode()) {
@@ -20284,15 +20284,15 @@ void daPly_c::func_ov002_020e5948() {
         if (a != b) {
         switch (b) {
         case 0:
-            dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
+            dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
             mLoadedResourceFlags |= 2;
             break;
         case 1:
-            dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
+            dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
             mLoadedResourceFlags |= 4;
             break;
         case 2:
-            dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+            dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
             mLoadedResourceFlags |= 8;
             break;
         }
@@ -20328,7 +20328,7 @@ void daPly_c::func_ov002_020e5948() {
 
     if (!IsVsMode()) {
         dExtFrameCtrl_c::LoadFile(gBMarioStartAnimationFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+        dExtSimpleModel_c::LoadFile(gNumberModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_02110aa4);
         dExtFrameCtrl_c::LoadFile(gNCarryPoseAnimationFile);
         dExtAnmTexPat_c::LoadFile(data_ov002_0210e7e8);
@@ -20430,7 +20430,7 @@ void daPly_c::func_ov002_020e5948() {
 
     if (!IsVsMode()) {
         mModels.mSleepBubbleModel = new dExtSimpleModel_c;
-        mModels.mSleepBubbleModel->SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210da38), 1, -1);
+        mModels.mSleepBubbleModel->SetFile(dExtSimpleModel_c::LoadFile(gAbukuModelFile), 1, -1);
 
         if (gCurrentSublevel != 2 && gCurrentSublevel != 5 && gCurrentSublevel != 4) {
             mLoadedResourceFlags |= 0x20;

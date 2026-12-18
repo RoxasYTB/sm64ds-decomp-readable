@@ -145,7 +145,7 @@ extern const s16 data_ov063_0211e1e4[4] = {235, 220, 221, 222};
 extern const s16 data_ov063_0211e1c0[4] = {0x380, 0x240, 0x180, 0x0};
 extern const int data_ov063_0211e1d0[3] = {0x1000, 0xfa0, 0xee0};
 extern int gMusicVolume;
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern TrsAngleTable sBooHitRotations;
 }
 void func_02012694(unsigned int a, const Vector3 *p);
@@ -1760,7 +1760,7 @@ void daTrs_c::UpdateDefeated() {
     }
 
     case 2:
-        if (data_0209d660 != 0)
+        if (gMsgBoxOpen != 0)
             return;
         func_0201267c(0xd5, &this->mCamSpacePos);
         if (this->mBigBooID != 0) {

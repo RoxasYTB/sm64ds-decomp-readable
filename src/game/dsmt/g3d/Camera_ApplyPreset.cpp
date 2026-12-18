@@ -7,7 +7,7 @@
 
 extern "C" void Camera_Reset(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
-extern void func_ov007_020c0078(Ov007Camera *cam);
+extern void Camera_LoadProjection(Ov007Camera *cam);
 
 /* Resets camera 0 and frames the figure for `preset`, then rebuilds its
  * view matrix and records cameraPreset. */
@@ -45,6 +45,6 @@ extern "C" void Camera_ApplyPreset(int preset) {
     }
     Camera_PlaceEyeOnOrbit(cam);
     G3i_LookAt_(&cam->eye, &cam->up, &cam->target, true, &cam->viewMatrix);
-    func_ov007_020c0078(cam);
+    Camera_LoadProjection(cam);
     gMenuWork->cameraPreset = preset;
 }

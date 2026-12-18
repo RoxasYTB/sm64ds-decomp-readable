@@ -40,7 +40,7 @@ enum daDpLift_c_AssetId { ASSET_DP_LIFT_BMD = 0x05e1, ASSET_DP_LIFT_KCL = 0x05e2
  * This TU's two handles are defined at the end of this file so the
  * constructors do not enter .text. */
 extern ModelFile data_ov025_02113ae0;
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gKokutenModelFile;
 extern ClsnFile data_ov025_02113ad8;
 
 extern CLPS_Block data_ov025_02112d08;
@@ -48,7 +48,7 @@ extern CLPS_Block data_ov025_02112d08;
 daDpLift_c::~daDpLift_c() {}
 
 s32 daDpLift_c::CleanupResources() {
-    data_ov002_0210d9f0.Release();
+    gKokutenModelFile.Release();
     data_ov025_02113ae0.Release();
     data_ov025_02113ad8.Release();
     return 1;
@@ -119,7 +119,7 @@ s32 daDpLift_c::Behavior() {
 
 s32 daDpLift_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov025_02113ae0), 1, -1);
-    mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0), 1, -1);
+    mModel2.SetFile(dExtSimpleModel_c::LoadFile(gKokutenModelFile), 1, -1);
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov025_02113ad8);

@@ -1,5 +1,5 @@
 //cpp
-/* The 2-vector library (arm9 0x0203d388..0x0203d738): the members of Vector2
+/* The 2-vector library (arm9): the members of Vector2
    (include/Vector2.h) the cartridge links as one translation unit.
 
    Source order is the reverse of the ROM's: mwccarm emits one .text section

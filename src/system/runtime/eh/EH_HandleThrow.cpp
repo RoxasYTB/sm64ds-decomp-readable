@@ -1,5 +1,5 @@
 /* Load-bearing: the ROM build passes -Cpp_exceptions off, and the
-   .exceptix record at 0x020738ec (EH_HandleThrow, length 0xe4)
+   .exceptix record (EH_HandleThrow, length 0xe4)
    exists only because this pragma turns exceptions back on. */
 #pragma exceptions on
 #include "private/arm9_action_walk.h"

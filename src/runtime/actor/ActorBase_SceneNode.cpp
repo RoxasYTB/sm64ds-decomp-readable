@@ -5,7 +5,7 @@
  * Six functions, written in descending address order because mwccarm emits
  * .text in reverse source order: the two members, the tree's add and remove,
  * and its two pre-order walk steps. Every one works the node's
- * parent/child/prev/next links. Below the run, func_0203b2ec and its
+ * parent/child/prev/next links. Below the run, LinkedList_InsertAfter and its
  * neighbours are two-word list primitives, a different node shape. Reset
  * clears the four links and deliberately leaves the owner back-pointer at
  * +0x10 alone; fBase_c's own constructor writes that one (see the Manager
@@ -140,7 +140,7 @@ int Node::func_0203b3c0(struct Node *n) {
 }
 
 /* The two pre-order walk steps over the same links, at the bottom of the
- * run. fBase_c::checkChildProcessCreateState (ActorBase.cpp) and ProcessTree::Thing::func_020441cc
+ * run. fBase_c::checkChildProcessCreateState (ActorBase.cpp) and ProcessTree::Thing::RunCallbacks
  * (fListNode.cpp) walk the scene tree with them. NSMBW's c_tree.cpp has
  * cTreeNd_c::getTreeNext and getTreeNextNotChild with the same two bodies,
  * last in a file whose six functions (ctor, forcedClear, addTreeNode,

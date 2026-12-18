@@ -162,7 +162,7 @@ extern "C" {
 extern u8 gCollectedStarId;
 extern u8 gNewStarCollected;
 extern s16 gNumCoins[];
-extern u8 data_0209d684;
+extern u8 gMsgChoiceResult;
 }
 
 extern "C" s16 GetAngleToCamera(int i);
@@ -171,7 +171,7 @@ extern u8 *gVsStarSpawnOrder;
 }
 
 extern "C" {
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern s8 gNumStageStars[];
 extern signed char gNumStageStars[];
 }
@@ -182,7 +182,7 @@ extern ModelFile data_ov002_0211092c;
 extern ModelFile data_ov002_0211093c;
 extern AnimFile data_ov002_02110924;
 extern AnimFile data_ov002_02110964;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern int data_ov002_0210aa0c[3];
 extern StateHandler data_ov002_021109d8[];
 extern u8 gCurrentStarId;
@@ -570,7 +570,7 @@ int daStarBase_c::InitResources()
     }
 
     if (mState != 0) {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+        dExtSimpleModel_c::LoadFile(gNumberModelFile);
         if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211092c), 1, 0x19) == 0) {
             return 0;
         }
@@ -797,7 +797,7 @@ int daStarBase_c::CleanupResources()
 {
     if (mState != 0) {
         data_ov002_0211092c.Release();
-        data_ov002_0210d9a8.Release();
+        gNumberModelFile.Release();
     } else {
         data_ov002_0211093c.Release();
     }
@@ -1327,7 +1327,7 @@ void daStar_c::StateCollectTalk() {
 LA:
         if (mBits.answer == 0) {
             u16 *starFlags = &mStarFlags;
-            *starFlags = (*starFlags & ~0xc00) | ((data_0209d684 & 3) << 10);
+            *starFlags = (*starFlags & ~0xc00) | ((gMsgChoiceResult & 3) << 10);
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
@@ -1368,7 +1368,7 @@ LA:
 /* STATE_SAVE_MESSAGE: walks the save prompt one mTalkStep at a time. Step 2
  * waits for the talk to end (answer 1 shows saving message 0x295 and goes to
  * 3, answer 2 ends the talk and skips to 4), 3 and 5 wait for the message box
- * to close (data_0209d660), 4 asks ShowStarCountMessage whether there is more
+ * to close (gMsgBoxOpen), 4 asks ShowStarCountMessage whether there is more
  * to say, and 6 hides the star and finishes the collection. Kind 9 keeps
  * adjusting the music. */
 void daStar_c::StateSaveMessage() {
@@ -1396,7 +1396,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case 3:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             mTalkStep++;
         }
         break;
@@ -1408,7 +1408,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case 5:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             Message::EndTalk();
             mTalkStep++;
         }
@@ -1834,7 +1834,7 @@ int daStar_c::Collect(daPly_c *player) {
             }
         }
         StopMotion();
-        data_0209d684 = 0;
+        gMsgChoiceResult = 0;
         return 1;
     }
     return 0;

@@ -7,12 +7,12 @@ struct L {
     struct N *tail;
 };
 
-extern int func_0203b20c(struct L *l, struct N *n);
+extern int LinkedList_PushFront(struct L *l, struct N *n);
 
-int func_0203b2ec(struct L *l, struct N *p, struct N *n) {
+int LinkedList_InsertAfter(struct L *l, struct N *p, struct N *n) {
     struct N *t;
     if (n == 0)
-        return func_0203b20c(l, p);
+        return LinkedList_PushFront(l, p);
     if (p != 0) {
         p->next = n->next;
         p->prev = n;

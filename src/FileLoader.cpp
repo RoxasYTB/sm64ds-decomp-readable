@@ -1,7 +1,7 @@
 //cpp
 /* Game file management: the loaded-overlay slots, the LZ-tagged file
  * loaders, and the thirteen-NARC archive table machinery. One contiguous
- * run 0x02017e60..0x02018aa4, gapless in config/arm9/delinks.txt between
+ * run, gapless in config/arm9/delinks.txt between
  * SharedFilePtr and InitFileSystem. mwccarm emits deferred bodies in reverse
  * source order, so the definitions run ROM-descending: the asset-handle
  * table allocator first, the overlay-slot reset last. */

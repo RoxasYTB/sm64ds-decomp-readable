@@ -51,7 +51,7 @@ void CardPulledOutThread(void *arg) {
 }
 
 /* The thread and its stack reuse the 0x4000-byte sin/cos table
-   FX_SinCosTable_ (0x02082214..0x02086214), which ends where FX_AtanTable_
+   FX_SinCosTable_, which ends where FX_AtanTable_
    begins: the OSThread takes the table's top 0x94 bytes and its
    0x3f6c-byte stack runs down from there to the table's start. */
 extern "C" int OnCardPulledOut(void) {

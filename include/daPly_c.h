@@ -167,7 +167,7 @@ struct daPly_c : dActor_c {
            exactly at mSleepBubbleModel; mAnimation2 at 0x1c4 was its dExtFrameCtrl_c base. */
         dExtAnmModel_c mAnmModel2; /* 0x174 */
         /* func_ov002_020e5948 news a 0x50-byte dExtSimpleModel_c here (_ZN17dExtSimpleModel_cC1Ev) and SetFiles it
-           from data_ov002_0210da38 (file 0x8004, the bubble d_a_pkn also sleeps
+           from gAbukuModelFile (file 0x8004, the bubble d_a_pkn also sleeps
            with); func_ov002_020e444c places it in front of the face, Render draws
            it at mSleepBubbleScale while HasSleepBubble (Yoshi, sleep stage 2)
            holds, and CleanupResources deletes it. */
@@ -246,7 +246,7 @@ struct daPly_c : dActor_c {
      * (0x020c16ec) at 0x020c1768 / 0x020c1770 / 0x020c1778, sourced
      * from SurfaceInfo::CopyNormalTo (func_02037dcc). 0x554 and 0x55c were
      * marked padding until those stores were disassembled.
-     * mFloorNormal.y is the slope-test input: func_ov002_020f035c compares it
+     * mFloorNormal.y is the slope-test input: Slope_IsSteep compares it
      * against a per-floor-class cosine threshold. */
     Vector3 mFloorNormal; /* 0x554 */
     /* Wall normal, fx12, and the exact counterpart of the floor normal above.
@@ -338,9 +338,9 @@ struct daPly_c : dActor_c {
      * exact even where the meaning is not yet known.
      *
      * mFloorClass is the slipperiness class, 0..5. It drives five separate
-     * tables: the slope threshold (func_ov002_020f035c), slope accel
-     * (ApplySlopeAccel), slide accel (func_ov002_020f02c8), slide loss
-     * factor (func_ov002_020f030c) and slope decel (GetSlopeDecel).
+     * tables: the slope threshold (Slope_IsSteep), slope accel
+     * (ApplySlopeAccel), slide accel (Slope_GetSlideAccel), slide loss
+     * factor (Slope_GetSlideLossFactor) and slope decel (GetSlopeDecel).
      * It is the DS equivalent of N64's SURFACE_CLASS_*, but authored per
      * triangle in the collision data rather than derived from a surface ID.
      * NOTE the latch at 0x020c1738: if mFloorClass is already 1 the function

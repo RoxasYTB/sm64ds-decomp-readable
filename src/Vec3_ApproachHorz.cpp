@@ -11,7 +11,7 @@
 #include "Short2.h"
 
 /* The TU's two Short2 statics come first: their registration is the first user
-   of ~Short2(), so the destructor (0x0203b98c) is the first function mwccarm
+   of ~Short2(), so the destructor is the first function mwccarm
    emits and the last in ROM order. data_020a0dbc is defined before
    data_020a0db8 because the initializer stores them in that order (and the
    .bss lays them out in reverse). */

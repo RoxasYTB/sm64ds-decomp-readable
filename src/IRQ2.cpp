@@ -35,7 +35,6 @@ extern u8 gVBlankHandlerInstalled;
 }
 extern void CommitDisplayState(void);
 
-// 0x0201a534 (0x98)
 namespace IRQ {
 
 void VBlankHandler(void) {
@@ -53,7 +52,6 @@ void VBlankHandler(void) {
 }
 }
 
-// 0x0201a4e4 (0x50)
 void InstallVBlankHandler(void) {
     gVBlankThreadQueue = 0;
     gFrameThreadQueue = 0;
@@ -61,13 +59,11 @@ void InstallVBlankHandler(void) {
     gVBlankHandlerInstalled = 1;
 }
 
-// 0x0201a4d0 (0x14)
 /* Sleep until the next VBlank. */
 extern "C" void WaitForVBlank(void) {
     OS_SleepThread(&gVBlankThreadQueue);
 }
 
-// 0x0201a4bc (0x14)
 /* The main loops' frame wait (RunMainLoop and RunLinkErrorLoop raise
  * gWaitingForFrame around it). */
 extern "C" void WaitForNextFrame(void) {

@@ -1,6 +1,6 @@
 /* OS_SpinWait (the Nitro SDK's os_system.c): burns about `cycles` CPU cycles,
  * four per loop pass. It is the last function of that SDK file (pret's
- * OS_system.c lines up with 0x02059d08..0x02059d98 8 for 8); the rest is
+ * OS_system.c lines up 8 for 8); the rest is
  * src/IRQ3.cpp.
  *
  * HAND-ASM PRIMITIVE: bhs reads the CARRY flag, which is a property of the

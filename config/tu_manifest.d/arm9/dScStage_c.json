@@ -3314,7 +3314,7 @@
       "source": "0x02075700",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210da40",
+      "symbol": "gMarioCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210da40"
@@ -3324,7 +3324,7 @@
       "source": "0x02075704",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9a0",
+      "symbol": "gLuigiCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9a0"
@@ -3334,7 +3334,7 @@
       "source": "0x02075708",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9c0",
+      "symbol": "gWarioCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9c0"
@@ -3384,7 +3384,7 @@
       "source": "0x0207571c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9a8",
+      "symbol": "gNumberModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9a8"

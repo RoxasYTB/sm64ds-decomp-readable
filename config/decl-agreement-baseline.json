@@ -38,7 +38,7 @@
    "src/system/thread/AsyncJob_IsDone.cpp": ["return:OSThread"],
    "src/system/thread/AsyncJob_Start.cpp": ["return:OSThread"]
   },
-  "data_0209d6f4": {
+  "gMsgTextCursor": {
    "src/Message2.cpp": ["return:unsigned char *"]
   },
   "data_0209e660": {

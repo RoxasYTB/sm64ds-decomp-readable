@@ -184,7 +184,7 @@ struct dEnemyBase_c : dActor_c {
            background-actor form of the same operation and ends in the same
            parameter. */
     void KillByInvincibleChar(const Vector3_16 &spin_, daPly_c &player_, fx32 unused_);
-    int func_ov002_020ad660(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags);
+    int UpdateKillByWallOrGround(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags);
     /* Death. KillByAttack starts the death mDeathState selects, through
        the eight start handlers in sEnemyDeathStartFuncs; UpdateDeath runs one of
        the per-frame handlers in sEnemyDeathFuncs each frame. */

@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _fsub at 0x01ffa594 (ITCM), also known as func_01ffa594 -- single-precision float
+// _fsub (ITCM), also known as func_01ffa594 -- single-precision float
 // subtract. Toolchain runtime, shipped as assembly; there is no C source for it in the
 // game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `float - float`
 // (checked by compiling that expression). It agrees with the `_fsub_core` label at this
@@ -12,8 +12,8 @@
 // bits; same sign here means an effective magnitude SUBTRACT, so it falls into this
 // function's own core. Differing signs mean an effective magnitude ADD, so the taken
 // branch tail-jumps into `func_01ff9378` at ITS magnitude-add core, `_fadd_core`
-// (0x01ff938c, that function's header +0x14); `func_01ff9378` tail-jumps back into this
-// function's own core, `_fsub_core` (0x01ffa5a8, this function's header +0x14), on its
+// (that function's header +0x14); `func_01ff9378` tail-jumps back into this
+// function's own core, `_fsub_core` (this function's header +0x14), on its
 // own differing-sign path -- each function is, in turn, the other's continuation, which
 // no C construct can express. It also pushes the literal 2 (func_01ff9378 pushes 1) that
 // later gets OR'd into the packed exception code, tagging which operation raised the
@@ -21,12 +21,12 @@
 // label aliases this cross-linkage needs.
 //
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and leaves
-// through func_0206ddcc or func_0206dd30 with a packed exception code, the same helpers
+// through SoftFp_TrapFloatUnary or SoftFp_TrapFloatFloatResult with a packed exception code, the same helpers
 // func_01ff9378 uses, confirming this is one hand-written runtime block, not compiled C.
 
 extern unsigned int *__rt_fp_status_addr(void);
-extern float func_0206ddcc(float a, int op);
-extern float func_0206dd30(float a, float b, int op);
+extern float SoftFp_TrapFloatUnary(float a, int op);
+extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
 extern void _fadd_core(void);
 
 asm float _fsub(float a, float b)
@@ -319,7 +319,7 @@ _L414:
     add sp, sp, #0xc
     stmdb sp!, {lr}
     mov r1, #0x40000002
-    bl func_0206ddcc
+    bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L42c:
@@ -327,7 +327,7 @@ _L42c:
     stmdb sp!, {lr}
     mov ip, #0x4000000
     orr r2, r2, ip
-    bl func_0206dd30
+    bl SoftFp_TrapFloatFloatResult
     ldmia sp!, {lr}
     bx lr
 }

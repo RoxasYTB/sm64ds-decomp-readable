@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _u32_div_f at 0x01ffadf0 (ITCM), also known as __aeabi_uidiv -- the unsigned 32-bit
+// _u32_div_f (ITCM), also known as __aeabi_uidiv -- the unsigned 32-bit
 // integer divide the compiler emits a call to for every `/` and `%` on unsigned ints.
 // It is part of the toolchain's own runtime, shipped as assembly; there is no C for it
 // in the game's sources, and nothing in the ROM calls it by a C signature.

@@ -68,14 +68,14 @@ struct N {
 }
 extern "C" {
 
-extern int  func_0203b27c(void *list, void *node);
-extern int  func_0203b20c(void *list, void *node);
-extern int  func_0203b244(void *list, void *node);
+extern int  LinkedList_Remove(void *list, void *node);
+extern int  LinkedList_PushFront(void *list, void *node);
+extern int  LinkedList_PushBack(void *list, void *node);
 }
 
 extern "C" {
 
-extern int  func_0203b2ec(void *l, void *n, void *p);
+extern int  LinkedList_InsertAfter(void *l, void *n, void *p);
 }
 
 void *data_020a4b68;
@@ -97,8 +97,8 @@ u32 fBase_c::m_tmpCtParam;
 void *fBase_c::m_tmpCtConnectParent;
 
 struct LifecycleSequence {
-    int func_0204424c();
-    void func_02044334();
+    int StepPending();
+    void UndoStarted();
 };
 
 /* Heap's methods and fields come from include/Heap.h. The heap locals stay
@@ -170,12 +170,12 @@ int Absorb0204405c::L::func_0204405c(void *nodep) {
     if (n == 0)
         return 0;
     if (node == 0)
-        return func_0203b244(l, n);
+        return LinkedList_PushBack(l, n);
     if (node->GetPriority() > n->GetPriority())
-        return func_0203b2ec(l, n, 0);
+        return LinkedList_InsertAfter(l, n, 0);
     while ((next = node->next) != 0 && next->GetPriority() <= n->GetPriority())
         node = next;
-    return func_0203b2ec(l, n, node);
+    return LinkedList_InsertAfter(l, n, node);
 }
 
 /* Process lists hold real actor-owned nodes. Each descriptor's callback is
@@ -312,7 +312,7 @@ void fBase_c::AfterInitResources(u32 vfSuccess)
 {
     if (vfSuccess != 2)
         return;
-    func_0203b27c(&fManager_c::m_createManage, &manager.behaviorNode);
+    LinkedList_Remove(&fManager_c::m_createManage, &manager.behaviorNode);
     if (IsNowLoopProc(fManager_c::EXECUTE)) {
         mDeferExecute = 1;
         return;
@@ -331,7 +331,7 @@ s32 fBase_c::CleanupResources()
 /* vtable slot 4. Wait for pending lifecycle work and remaining scene children. */
 int fBase_c::BeforeCleanupResources()
 {
-    if ((lifecycleState != 0 && ((LifecycleSequence *)lifecycleState)->func_0204424c() == 0) ||
+    if ((lifecycleState != 0 && ((LifecycleSequence *)lifecycleState)->StepPending() == 0) ||
         manager.sceneNode.child != 0)
         return 0;
     return 1;
@@ -346,11 +346,11 @@ void fBase_c::AfterCleanupResources(u32 vfSuccess)
         return;
     ((Absorb0203b3c0::Node *)&fManager_c::m_connectManage)
         ->func_0203b3c0((Absorb0203b3c0::Node *)&manager.sceneNode);
-    func_0203b27c(&fManager_c::m_deleteManage, &manager.behaviorNode);
+    LinkedList_Remove(&fManager_c::m_deleteManage, &manager.behaviorNode);
     if (heap)
         ((Heap *)heap)->_Destroy();
     if (lifecycleState)
-        ((LifecycleSequence *)lifecycleState)->func_02044334();
+        ((LifecycleSequence *)lifecycleState)->UndoStarted();
     this->~fBase_c();   /* vtable+0x40 = slot 16 = D1 */
     Memory::Deallocate(this, GAME_HEAP_PTR);
 }
@@ -403,7 +403,7 @@ void fBase_c::OnPendingDestroy()
 /* Reconcile list membership, inherited pause flags and pending destruction.
  * Scene children link through SceneNode::next, and each node names its
  * actor owner. The process tree calls this through the ProcessFunction
- * constant data_02099f60, with every process in r0. NSMBW's connectProc
+ * constant gConnectProcessFunction, with every process in r0. NSMBW's connectProc
  * has the same three arms: a delete request, the parent's pause flags,
  * then a changed priority or a deferred create/execute. */
 int fBase_c::connectProc() {
@@ -411,12 +411,12 @@ int fBase_c::connectProc() {
         fBase_c::SceneNode *it;
         shouldBeKilled = 0;
         if (IsAliveState(aliveState)) {
-            func_0203b27c(&fManager_c::m_executeManage, &manager.behaviorNode);
-            func_0203b27c(&fManager_c::m_drawManage, &manager.renderNode);
+            LinkedList_Remove(&fManager_c::m_executeManage, &manager.behaviorNode);
+            LinkedList_Remove(&fManager_c::m_drawManage, &manager.renderNode);
         } else {
-            func_0203b27c(&fManager_c::m_createManage, &manager.behaviorNode);
+            LinkedList_Remove(&fManager_c::m_createManage, &manager.behaviorNode);
         }
-        func_0203b20c(&fManager_c::m_deleteManage, &manager.behaviorNode);
+        LinkedList_PushFront(&fManager_c::m_deleteManage, &manager.behaviorNode);
         aliveState = 2;
         for (it = manager.sceneNode.child; it != 0; it = it->next) {
             it->owner->MarkForDestruction();
@@ -440,7 +440,7 @@ int fBase_c::connectProc() {
                 fLiNdBaPr_c *n = (&manager.behaviorNode);
                 if (PriorityChanged(n)) {
                     fLiNdBaPr_c *m;
-                    func_0203b27c(&fManager_c::m_executeManage, &manager.behaviorNode);
+                    LinkedList_Remove(&fManager_c::m_executeManage, &manager.behaviorNode);
                     m = (&manager.behaviorNode);
                     m->currentPriority = m->nextPriority;
                     ((Absorb0204405c::L *)&fManager_c::m_executeManage)->func_0204405c(m);
@@ -450,7 +450,7 @@ int fBase_c::connectProc() {
                 fLiNdBaPr_c *n = (&manager.renderNode);
                 if (PriorityChanged(n)) {
                     fLiNdBaPr_c *m;
-                    func_0203b27c(&fManager_c::m_drawManage, &manager.renderNode);
+                    LinkedList_Remove(&fManager_c::m_drawManage, &manager.renderNode);
                     m = (&manager.renderNode);
                     m->currentPriority = m->nextPriority;
                     ((Absorb0204405c::L *)&fManager_c::m_drawManage)->func_0204405c(m);
@@ -459,7 +459,7 @@ int fBase_c::connectProc() {
         } else if (!IsDyingState(state)) {
             if (mDeferRetryCreate != 0) {
                 mDeferRetryCreate = 0;
-                func_0203b244(&fManager_c::m_createManage, &manager.behaviorNode);
+                LinkedList_PushBack(&fManager_c::m_createManage, &manager.behaviorNode);
             } else if (mDeferExecute != 0) {
                 mDeferExecute = 0;
                 ((Absorb0204405c::L *)&fManager_c::m_executeManage)
@@ -674,14 +674,14 @@ void fBase_c::runCreate() {
         mDeferRetryCreate = 1;
         return;
     }
-    func_0203b244(&fManager_c::m_createManage, &manager.behaviorNode);
+    LinkedList_PushBack(&fManager_c::m_createManage, &manager.behaviorNode);
 }
 
 /* The four Process wrappers below 0x020433b8. Each runs Process with one
  * triple of fBase_c member-function pointers from .data; the triples are
  * ROM-owned constants defined below. The wrappers are fBase_c members:
  * the process lists call them through the ProcessFunction constants
- * data_02099f70, f50, f48 and f68. Each triple's vtable offsets pick one
+ * gCreateProcessFunction, f50, f48 and f68. Each triple's vtable offsets pick one
  * do/before/after group (0/4/8, 0xc/0x10/0x14, 0x18/0x1c/0x20,
  * 0x24/0x28/0x2c), so the wrappers are NSMBW's createPack, deletePack,
  * executePack and drawPack. */

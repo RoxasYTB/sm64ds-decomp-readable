@@ -1,6 +1,6 @@
 //cpp
 /* arm9/SharedFilePtr -- the shared file handle, its card loader, and the
- * per-format LoadFile wrappers built on it. .text 0x0201787c..0x02017e60.
+ * per-format LoadFile wrappers built on it.
  *
  * A SharedFilePtr is an eight-byte handle to one file that several actors
  * share: the first LoadFile reads the file in, later ones only count
@@ -15,7 +15,7 @@
  * gives an empty body over a base: push {r4, lr} / mov r4, r0 / bl <base> /
  * mov r0, r4 -- the constructor returns `this` and enters the base's C2, the
  * destructor enters its D2. The file ID rides in r1 untouched down to
- * func_02017e0c. mwcc emits all four variants of each; the ones the cartridge
+ * InitHandle. mwcc emits all four variants of each; the ones the cartridge
  * does not carry are deadstripped compiler output in the manifest.
  *
  * Layout: +0x0 u16 fileID, +0x2 u8 numRefs, +0x4 void *filePtr, as
@@ -60,7 +60,7 @@ int myFS_ReadFile(void *a, void *b, int c);
 unsigned int TrimModelFile(void *file);
 
 SharedFilePtr::SharedFilePtr(unsigned int id) {
-    func_02017e0c(id);
+    InitHandle(id);
 }
 
 /* Publishes the file ID, like every entry point; freeing is Release's job. */
@@ -70,7 +70,7 @@ SharedFilePtr::~SharedFilePtr() {
 
 /* Stamps a fresh handle: no file, no holders, and the FAT file ID that
    GetAssetFileID resolves from the overlay-0 file ID. */
-void SharedFilePtr::func_02017e0c(unsigned int id) {
+void SharedFilePtr::InitHandle(unsigned int id) {
     filePtr = 0;
     numRefs = 0;
     fileID = GetAssetFileID(id);
@@ -140,7 +140,7 @@ void *SharedFilePtr::Load() {
 }
 
 /* Frees the file once the last holder lets go. */
-void SharedFilePtr::func_02017c24() {
+void SharedFilePtr::FreeFile() {
     gLastUsedFileID = fileID;
     Memory::Deallocate(filePtr);
     filePtr = 0;
@@ -176,7 +176,7 @@ void SharedFilePtr::Release() {
     if (numRefs != 0)
         return;
 
-    func_02017c24();
+    FreeFile();
 }
 
 ClsnFile::ClsnFile(unsigned int id) : SharedFilePtr(id) {}
@@ -226,7 +226,7 @@ ModelFileA::~ModelFileA() {}
 
 /* Loads a BMD through the handle and gives it to a dExtModel_c. If SetFile
    refuses it, the reference is handed back. */
-int SharedFilePtr::func_020179b4(dExtModel_c *model, int arg) {
+int SharedFilePtr::SetModelFileOf(dExtModel_c *model, int arg) {
     int result = 0;
     if (model) {
         BMD_File *file = dExtSimpleModel_c::LoadFile(*this);
@@ -279,7 +279,7 @@ ModelFileB::~ModelFileB() {}
 
 /* A BMD LoadFile that rebases the file but, unlike dExtSimpleModel_c::LoadFile, neither
    registers it in the common model data array nor trims its allocation. */
-void *SharedFilePtr::func_0201787c() {
+void *SharedFilePtr::LoadBmdRebased() {
     BMD_File *loaded;
     LoadFile();
     loaded = (BMD_File *)filePtr;

@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ffix at 0x01ffa344 (ITCM), also known as func_01ffa344 -- float to signed 32-bit integer
+// _ffix (ITCM), also known as func_01ffa344 -- float to signed 32-bit integer
 // conversion. Toolchain runtime, shipped as assembly; there is no C source for it in the
 // game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(int)f` (checked
 // by compiling that expression). The signed reading is in the body: the 0x9e bias (127 +
@@ -11,14 +11,14 @@
 // runtime primitive rather than something a compiler emits: when bits are shifted out it
 // reads the FP status word through __rt_fp_status_addr, sets the inexact flag, and consults the
 // enable and rounding-mode bits before deciding whether to round the result up -- and the
-// out-of-range and enabled-exception paths hand off to func_0206ddcc with a packed
+// out-of-range and enabled-exception paths hand off to SoftFp_TrapFloatUnary with a packed
 // exception code (0x04c00048 / 0x40c00048) in r1.
 //
 // It keeps live values across those calls by pushing the argument registers themselves
 // (`stmdb sp!, {r0, r1, r3, ip, lr}`), a register set no compiler prologue saves.
 
 extern unsigned int *__rt_fp_status_addr(void);
-extern float func_0206ddcc(float a, int op);
+extern float SoftFp_TrapFloatUnary(float a, int op);
 
 asm int _ffix(int bits)
 {
@@ -79,13 +79,13 @@ _L0c0:
 _L0cc:
     ldr r1, =0x04c00048
     stmdb sp!, {lr}
-    bl func_0206ddcc
+    bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L0e0:
     ldr r1, =0x40c00048
     stmdb sp!, {lr}
-    bl func_0206ddcc
+    bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 }

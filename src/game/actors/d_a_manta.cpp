@@ -62,7 +62,7 @@ enum {
 
 extern ModelFile data_ov090_02134524;
 extern ModelFile gWRingModelFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern AnimFile data_ov090_0213452c;
 extern unsigned char gGameMode;
 
@@ -229,7 +229,7 @@ void daManta_c::UpdateModelAndRingPos() {
 int daManta_c::CleanupResources() {
     data_ov090_02134524.Release();
     gWRingModelFile.Release();
-    data_ov002_0210d9a8.Release();
+    gNumberModelFile.Release();
     data_ov090_0213452c.Release();
     return 1;
 }
@@ -298,7 +298,7 @@ static inline int IsGameMode(int mode) {
 int daManta_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov090_02134524), 1, -1);
     dExtSimpleModel_c::LoadFile(gWRingModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
     dExtFrameCtrl_c::LoadFile(data_ov090_0213452c);
 
     mPathID = param1 & 0xff;

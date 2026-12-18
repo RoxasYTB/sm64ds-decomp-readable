@@ -2,7 +2,7 @@
 #define TYPEINFO_H
 
 /* The cartridge keeps the canonical RTTI names and records for this hierarchy
- * at 0x0209a700..0x0209a7d7. Their typeinfo records prove the inheritance below:
+ * at. Their typeinfo records prove the inheritance below:
  * both single- and multiple-inheritance descriptors derive directly from
  * __class_type_info, which in turn derives from std::type_info.
  *

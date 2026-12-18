@@ -1,6 +1,6 @@
 struct N { struct N* prev; struct N* next; };
 struct L { struct N* head; struct N* tail; };
-int func_0203b244(struct L* l, struct N* n){
+int LinkedList_PushBack(struct L* l, struct N* n){
     struct N* old;
     if (n != 0){
         old = l->tail;
