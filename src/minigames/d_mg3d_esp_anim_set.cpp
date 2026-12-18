@@ -106,13 +106,13 @@ void DecompressLZ16(void *src, void *dst);
 extern BMA_File sEsp3DMaterialAnim;
 
 extern "C" {
-extern fx32 data_ov006_0212e584[];
-extern u16 data_ov006_0212e580[];
-extern fx32 data_ov006_0212e62c[];
-extern BTAMaterialRecord data_ov006_0212e5a8[];
+extern fx32 sEsp3DTextureAnimKeyScales[];
+extern u16 sEsp3DTextureAnimKeyRotations[];
+extern fx32 sEsp3DTextureAnimKeyTranslations[];
+extern BTAMaterialRecord sEsp3DTextureAnimMaterialRecords[];
 }
-BTA_File sEsp3DTextureAnim = {120, 0, data_ov006_0212e584, data_ov006_0212e580, data_ov006_0212e62c,
-                              1,   0, data_ov006_0212e5a8};
+BTA_File sEsp3DTextureAnim = {120, 0, sEsp3DTextureAnimKeyScales, sEsp3DTextureAnimKeyRotations, sEsp3DTextureAnimKeyTranslations,
+                              1,   0, sEsp3DTextureAnimMaterialRecords};
 
 extern unsigned char gMainScreenLayers;
 
@@ -448,17 +448,17 @@ void dScMg3DEsp_c::UpdateFlash() {
     (this->*s3DEspFlashTable[idx])();
 }
 
-OamAttr data_ov006_02133a34[1] = {{0x00fc, 0x01fc, 0x010c, 0xffff}};
-OamAttr data_ov006_02133a2c[1] = {{0x00fb, 0x01fc, 0x00ec, 0xffff}};
-OamAttr data_ov006_02133a24[1] = {{0x00fc, 0x01fc, 0x00cc, 0xffff}};
-OamAttr data_ov006_02133a1c[1] = {{0x00f8, 0x41f8, 0x008c, 0xffff}};
-OamAttr data_ov006_02133a14[1] = {{0x00f8, 0x41f8, 0x0006, 0xffff}};
-OamAttr data_ov006_02133a0c[1] = {{0x00f8, 0x41f8, 0x0004, 0xffff}};
-OamAttr data_ov006_02133a04[1] = {{0x00f8, 0x41f8, 0x0002, 0xffff}};
-OamAttr data_ov006_021339fc[1] = {{0x00f8, 0x41f8, 0x0000, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite0[1] = {{0x00fc, 0x01fc, 0x010c, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite1[1] = {{0x00fb, 0x01fc, 0x00ec, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite2[1] = {{0x00fc, 0x01fc, 0x00cc, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite3[1] = {{0x00f8, 0x41f8, 0x008c, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite4[1] = {{0x00f8, 0x41f8, 0x0006, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite5[1] = {{0x00f8, 0x41f8, 0x0004, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite6[1] = {{0x00f8, 0x41f8, 0x0002, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite7[1] = {{0x00f8, 0x41f8, 0x0000, 0xffff}};
 OamAttr *sEsp3DAnimSetSlotsSprites[] = {
-    data_ov006_02133a34, data_ov006_02133a2c, data_ov006_02133a24, data_ov006_02133a1c,
-    data_ov006_02133a14, data_ov006_02133a0c, data_ov006_02133a04, data_ov006_021339fc,
+    sEsp3DAnimSetSlotsSprite0, sEsp3DAnimSetSlotsSprite1, sEsp3DAnimSetSlotsSprite2, sEsp3DAnimSetSlotsSprite3,
+    sEsp3DAnimSetSlotsSprite4, sEsp3DAnimSetSlotsSprite5, sEsp3DAnimSetSlotsSprite6, sEsp3DAnimSetSlotsSprite7,
 };
 
 void dScMg3DEsp_c::RenderSlots() {
@@ -627,8 +627,8 @@ void dScMg3DEsp_c::ResetSlots() {
     }
 }
 
-OamAttr data_ov006_02136e3c[1] = {{0x00e0, 0xc1e0, 0x1040, 0xffff}};
-OamAttr *sEsp3DAnimSetRowsSprites = data_ov006_02136e3c;
+OamAttr sEsp3DAnimSetRowsSprite0[1] = {{0x00e0, 0xc1e0, 0x1040, 0xffff}};
+OamAttr *sEsp3DAnimSetRowsSprites = sEsp3DAnimSetRowsSprite0;
 
 void dScMg3DEsp_c::RenderRows()
 {

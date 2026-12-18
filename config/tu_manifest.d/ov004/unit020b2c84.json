@@ -35,7 +35,7 @@
       "end": "0x020bc7d0"
     },
     {
-      "name": ".data.data_ov004_020b9e00",
+      "name": ".data.sMgMsgThreeCardSpritesFrench",
       "input_section": ".data",
       "start": "0x20b9e00",
       "end": "0x20b9e50"
@@ -47,7 +47,7 @@
       "end": "0x20b9e54"
     },
     {
-      "name": ".data.data_ov004_020b9e54",
+      "name": ".data.sMgMsgLevelClearSpritesSpanish",
       "input_section": ".data",
       "start": "0x20b9e54",
       "end": "0x20b9e70"
@@ -59,7 +59,7 @@
       "end": "0x20b9e74"
     },
     {
-      "name": ".data.data_ov004_020b9e74",
+      "name": ".data.sMgMsgDislikeSpritesSpanish",
       "input_section": ".data",
       "start": "0x20b9e74",
       "end": "0x20b9e78"
@@ -77,7 +77,7 @@
       "end": "0x20b9e80"
     },
     {
-      "name": ".data.data_ov004_020b9e80",
+      "name": ".data.sMgMsgOnePairSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9e80",
       "end": "0x20b9e8c"
@@ -95,7 +95,7 @@
       "end": "0x20b9e94"
     },
     {
-      "name": ".data.data_ov004_020b9e94",
+      "name": ".data.sMgMsgGameOverSpritesFrench",
       "input_section": ".data",
       "start": "0x20b9e94",
       "end": "0x20b9e98"
@@ -107,7 +107,7 @@
       "end": "0x20b9e9c"
     },
     {
-      "name": ".data.data_ov004_020b9e9c",
+      "name": ".data.sMgMsgLevelSpritesItalian",
       "input_section": ".data",
       "start": "0x20b9e9c",
       "end": "0x20b9ea4"
@@ -125,7 +125,7 @@
       "end": "0x20b9eac"
     },
     {
-      "name": ".data.data_ov004_020b9eac",
+      "name": ".data.sMgMsgHateSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9eac",
       "end": "0x20b9eb8"
@@ -143,7 +143,7 @@
       "end": "0x20b9ec0"
     },
     {
-      "name": ".data.data_ov004_020b9ec0",
+      "name": ".data.sMgMsgLikeSpritesFrench",
       "input_section": ".data",
       "start": "0x20b9ec0",
       "end": "0x20b9ed4"
@@ -155,7 +155,7 @@
       "end": "0x20b9ed8"
     },
     {
-      "name": ".data.data_ov004_020b9ed8",
+      "name": ".data.sMgMsgPerfectSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9ed8",
       "end": "0x20b9ee4"
@@ -173,7 +173,7 @@
       "end": "0x20b9eec"
     },
     {
-      "name": ".data.data_ov004_020b9eec",
+      "name": ".data.sMgMsgGameOverSpritesSpanish",
       "input_section": ".data",
       "start": "0x20b9eec",
       "end": "0x20b9ef0"
@@ -185,7 +185,7 @@
       "end": "0x20b9ef4"
     },
     {
-      "name": ".data.data_ov004_020b9ef4",
+      "name": ".data.sMgMsgGameOverSpritesItalian",
       "input_section": ".data",
       "start": "0x20b9ef4",
       "end": "0x20b9efc"
@@ -197,7 +197,7 @@
       "end": "0x20b9f00"
     },
     {
-      "name": ".data.data_ov004_020b9f00",
+      "name": ".data.sMgMsgHiScoreSpritesItalian",
       "input_section": ".data",
       "start": "0x20b9f00",
       "end": "0x20b9f0c"
@@ -209,7 +209,7 @@
       "end": "0x20b9f10"
     },
     {
-      "name": ".data.data_ov004_020b9f10",
+      "name": ".data.sMgMsgGoalSpritesSpanish",
       "input_section": ".data",
       "start": "0x20b9f10",
       "end": "0x20b9f2c"
@@ -221,7 +221,7 @@
       "end": "0x20b9f30"
     },
     {
-      "name": ".data.data_ov004_020b9f30",
+      "name": ".data.sMgMsgYouWinSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9f30",
       "end": "0x20b9f54"
@@ -233,7 +233,7 @@
       "end": "0x20b9f58"
     },
     {
-      "name": ".data.data_ov004_020b9f58",
+      "name": ".data.sMgMsgHiScoreSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9f58",
       "end": "0x20b9f5c"
@@ -251,7 +251,7 @@
       "end": "0x20b9f64"
     },
     {
-      "name": ".data.data_ov004_020b9f64",
+      "name": ".data.sMgMsgQuitSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9f64",
       "end": "0x20b9f78"
@@ -269,7 +269,7 @@
       "end": "0x20b9f80"
     },
     {
-      "name": ".data.data_ov004_020b9f80",
+      "name": ".data.sMgMsgGoalSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9f80",
       "end": "0x20b9f88"
@@ -281,7 +281,7 @@
       "end": "0x20b9f8c"
     },
     {
-      "name": ".data.data_ov004_020b9f8c",
+      "name": ".data.sMgMsgPerfectSpritesSpanish",
       "input_section": ".data",
       "start": "0x20b9f8c",
       "end": "0x20b9fa0"
@@ -293,7 +293,7 @@
       "end": "0x20b9fa4"
     },
     {
-      "name": ".data.data_ov004_020b9fa4",
+      "name": ".data.sMgMsgGameOverSpritesGerman",
       "input_section": ".data",
       "start": "0x20b9fa4",
       "end": "0x20b9fc8"
@@ -305,7 +305,7 @@
       "end": "0x20b9fcc"
     },
     {
-      "name": ".data.data_ov004_020b9fcc",
+      "name": ".data.sMgMsgHateSpritesSpanish",
       "input_section": ".data",
       "start": "0x20b9fcc",
       "end": "0x20b9fd8"
@@ -317,7 +317,7 @@
       "end": "0x20b9fdc"
     },
     {
-      "name": ".data.data_ov004_020b9fdc",
+      "name": ".data.sMgMsgTooBadSpritesFrench",
       "input_section": ".data",
       "start": "0x20b9fdc",
       "end": "0x20b9ffc"
@@ -329,7 +329,7 @@
       "end": "0x20ba000"
     },
     {
-      "name": ".data.data_ov004_020ba000",
+      "name": ".data.sMgMsgYouWinSpritesFrench",
       "input_section": ".data",
       "start": "0x20ba000",
       "end": "0x20ba010"
@@ -341,13 +341,13 @@
       "end": "0x20ba014"
     },
     {
-      "name": ".data.data_ov004_020ba014",
+      "name": ".data.sMgMsgFiveCardSpritesSpanish",
       "input_section": ".data",
       "start": "0x20ba014",
       "end": "0x20ba034"
     },
     {
-      "name": ".data.data_ov004_020ba034",
+      "name": ".data.sMgMsgFullHouseFrenchSprite0",
       "input_section": ".data",
       "start": "0x20ba034",
       "end": "0x20bbf4c"
@@ -1279,1771 +1279,1771 @@
       "evidence": "address of the English sprite list"
     },
     {
-      "symbol": "data_ov004_020b9e00",
+      "symbol": "sMgMsgThreeCardSpritesFrench",
       "address": "0x20b9e00",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba944"
     },
     {
-      "symbol": "data_ov004_020b9e04",
+      "symbol": "sMgMsgFullHouseSpritesItalian",
       "address": "0x20b9e04",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba074"
     },
     {
-      "symbol": "data_ov004_020b9e08",
+      "symbol": "sMgMsgTwoPairSpritesGerman",
       "address": "0x20b9e08",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba914"
     },
     {
-      "symbol": "data_ov004_020b9e0c",
+      "symbol": "sMgMsgDrawSpritesSpanish",
       "address": "0x20b9e0c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bae8c"
     },
     {
-      "symbol": "data_ov004_020b9e10",
+      "symbol": "sMgMsgLikeSpritesItalian",
       "address": "0x20b9e10",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba5cc"
     },
     {
-      "symbol": "data_ov004_020b9e14",
+      "symbol": "sMgMsgFourCardSpritesSpanish",
       "address": "0x20b9e14",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba974"
     },
     {
-      "symbol": "data_ov004_020b9e18",
+      "symbol": "sMgMsgLevelClearSpritesGerman",
       "address": "0x20b9e18",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb5e4"
     },
     {
-      "symbol": "data_ov004_020b9e1c",
+      "symbol": "sMgMsgLevelClearSpritesItalian",
       "address": "0x20b9e1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba8e4"
     },
     {
-      "symbol": "data_ov004_020b9e20",
+      "symbol": "sMgMsgTwoPairSpritesItalian",
       "address": "0x20b9e20",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbb1c"
     },
     {
-      "symbol": "data_ov004_020b9e24",
+      "symbol": "sMgMsgTwoPairSpritesSpanish",
       "address": "0x20b9e24",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb9bc"
     },
     {
-      "symbol": "data_ov004_020b9e28",
+      "symbol": "sMgMsgLikeSpritesGerman",
       "address": "0x20b9e28",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba2b4"
     },
     {
-      "symbol": "data_ov004_020b9e2c",
+      "symbol": "sMgMsgFourCardSpritesFrench",
       "address": "0x20b9e2c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba5a4"
     },
     {
-      "symbol": "data_ov004_020b9e30",
+      "symbol": "sMgMsgFourCardSpritesItalian",
       "address": "0x20b9e30",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20badac"
     },
     {
-      "symbol": "data_ov004_020b9e34",
+      "symbol": "sMgMsgLikeSpritesSpanish",
       "address": "0x20b9e34",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba2f4"
     },
     {
-      "symbol": "data_ov004_020b9e38",
+      "symbol": "sMgMsgLevelClearSpritesFrench",
       "address": "0x20b9e38",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bac94"
     },
     {
-      "symbol": "data_ov004_020b9e3c",
+      "symbol": "sMgMsgOnePairSpritesItalian",
       "address": "0x20b9e3c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba884"
     },
     {
-      "symbol": "data_ov004_020b9e40",
+      "symbol": "sMgMsgOnePairSpritesSpanish",
       "address": "0x20b9e40",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba8b4"
     },
     {
-      "symbol": "data_ov004_020b9e44",
+      "symbol": "sMgMsgTwoPairSpritesFrench",
       "address": "0x20b9e44",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baccc"
     },
     {
-      "symbol": "data_ov004_020b9e48",
+      "symbol": "sMgMsgQuitSpritesSpanish",
       "address": "0x20b9e48",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba57c"
     },
     {
-      "symbol": "data_ov004_020b9e4c",
+      "symbol": "sMgMsgSuperEsperSpritesSpanish",
       "address": "0x20b9e4c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb50c"
     },
     {
-      "symbol": "data_ov004_020b9e54",
+      "symbol": "sMgMsgLevelClearSpritesSpanish",
       "address": "0x20b9e54",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba254"
     },
     {
-      "symbol": "data_ov004_020b9e58",
+      "symbol": "sMgMsgOnePairSpritesFrench",
       "address": "0x20b9e58",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba854"
     },
     {
-      "symbol": "data_ov004_020b9e5c",
+      "symbol": "sMgMsgThreeCardSpritesItalian",
       "address": "0x20b9e5c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bad3c"
     },
     {
-      "symbol": "data_ov004_020b9e60",
+      "symbol": "sMgMsgThreeCardSpritesSpanish",
       "address": "0x20b9e60",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba2d4"
     },
     {
-      "symbol": "data_ov004_020b9e64",
+      "symbol": "sMgMsgWhereSpritesItalian",
       "address": "0x20b9e64",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bba14"
     },
     {
-      "symbol": "data_ov004_020b9e68",
+      "symbol": "sMgMsgTooBadSpritesItalian",
       "address": "0x20b9e68",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20babb4"
     },
     {
-      "symbol": "data_ov004_020b9e6c",
+      "symbol": "sMgMsgTooBadSpritesSpanish",
       "address": "0x20b9e6c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb75c"
     },
     {
-      "symbol": "data_ov004_020b9e74",
+      "symbol": "sMgMsgDislikeSpritesSpanish",
       "address": "0x20b9e74",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba3d4"
     },
     {
-      "symbol": "data_ov004_020b9e80",
+      "symbol": "sMgMsgOnePairSpritesGerman",
       "address": "0x20b9e80",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba554"
     },
     {
-      "symbol": "data_ov004_020b9e84",
+      "symbol": "sMgMsgQuitSpritesItalian",
       "address": "0x20b9e84",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba234"
     },
     {
-      "symbol": "data_ov004_020b9e88",
+      "symbol": "sMgMsgTooBadSpritesGerman",
       "address": "0x20b9e88",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba704"
     },
     {
-      "symbol": "data_ov004_020b9e94",
+      "symbol": "sMgMsgGameOverSpritesFrench",
       "address": "0x20b9e94",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb2ac"
     },
     {
-      "symbol": "data_ov004_020b9e9c",
+      "symbol": "sMgMsgLevelSpritesItalian",
       "address": "0x20b9e9c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bac5c"
     },
     {
-      "symbol": "data_ov004_020b9ea0",
+      "symbol": "sMgMsgFiveCardSpritesItalian",
       "address": "0x20b9ea0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bae54"
     },
     {
-      "symbol": "data_ov004_020b9eac",
+      "symbol": "sMgMsgHateSpritesGerman",
       "address": "0x20b9eac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba154"
     },
     {
-      "symbol": "data_ov004_020b9eb0",
+      "symbol": "sMgMsgNoPairSpritesItalian",
       "address": "0x20b9eb0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb85c"
     },
     {
-      "symbol": "data_ov004_020b9eb4",
+      "symbol": "sMgMsgTimeOverSpritesFrench",
       "address": "0x20b9eb4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb90c"
     },
     {
-      "symbol": "data_ov004_020b9ec0",
+      "symbol": "sMgMsgLikeSpritesFrench",
       "address": "0x20b9ec0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba274"
     },
     {
-      "symbol": "data_ov004_020b9ec4",
+      "symbol": "sMgMsgTimeOverSpritesItalian",
       "address": "0x20b9ec4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbb7c"
     },
     {
-      "symbol": "data_ov004_020b9ec8",
+      "symbol": "sMgMsgWhereSpritesGerman",
       "address": "0x20b9ec8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb964"
     },
     {
-      "symbol": "data_ov004_020b9ecc",
+      "symbol": "sMgMsgLevelSpritesSpanish",
       "address": "0x20b9ecc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba52c"
     },
     {
-      "symbol": "data_ov004_020b9ed0",
+      "symbol": "sMgMsgStartSpritesGerman",
       "address": "0x20b9ed0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baf6c"
     },
     {
-      "symbol": "data_ov004_020b9ed8",
+      "symbol": "sMgMsgPerfectSpritesGerman",
       "address": "0x20b9ed8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb0ac"
     },
     {
-      "symbol": "data_ov004_020b9edc",
+      "symbol": "sMgMsgLevelSpritesFrench",
       "address": "0x20b9edc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba7f4"
     },
     {
-      "symbol": "data_ov004_020b9ee0",
+      "symbol": "sMgMsgFourCardSpritesGerman",
       "address": "0x20b9ee0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb22c"
     },
     {
-      "symbol": "data_ov004_020b9eec",
+      "symbol": "sMgMsgGameOverSpritesSpanish",
       "address": "0x20b9eec",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb36c"
     },
     {
-      "symbol": "data_ov004_020b9ef4",
+      "symbol": "sMgMsgGameOverSpritesItalian",
       "address": "0x20b9ef4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb32c"
     },
     {
-      "symbol": "data_ov004_020b9ef8",
+      "symbol": "sMgMsgFullHouseSpritesSpanish",
       "address": "0x20b9ef8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba094"
     },
     {
-      "symbol": "data_ov004_020b9f00",
+      "symbol": "sMgMsgHiScoreSpritesItalian",
       "address": "0x20b9f00",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba9d4"
     },
     {
-      "symbol": "data_ov004_020b9f04",
+      "symbol": "sMgMsgLevelSpritesGerman",
       "address": "0x20b9f04",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba504"
     },
     {
-      "symbol": "data_ov004_020b9f08",
+      "symbol": "sMgMsgStartSpritesFrench",
       "address": "0x20b9f08",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb47c"
     },
     {
-      "symbol": "data_ov004_020b9f10",
+      "symbol": "sMgMsgGoalSpritesSpanish",
       "address": "0x20b9f10",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba0f4"
     },
     {
-      "symbol": "data_ov004_020b9f14",
+      "symbol": "sMgMsgEsperSpritesFrench",
       "address": "0x20b9f14",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baa34"
     },
     {
-      "symbol": "data_ov004_020b9f18",
+      "symbol": "sMgMsgYouWinSpritesItalian",
       "address": "0x20b9f18",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bafec"
     },
     {
-      "symbol": "data_ov004_020b9f1c",
+      "symbol": "sMgMsgResultHiScoreSpritesItalian",
       "address": "0x20b9f1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba644"
     },
     {
-      "symbol": "data_ov004_020b9f20",
+      "symbol": "sMgMsgResultHiScoreSpritesSpanish",
       "address": "0x20b9f20",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baa64"
     },
     {
-      "symbol": "data_ov004_020b9f24",
+      "symbol": "sMgMsgRetrySpritesGerman",
       "address": "0x20b9f24",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bad74"
     },
     {
-      "symbol": "data_ov004_020b9f28",
+      "symbol": "sMgMsgWhereSpritesFrench",
       "address": "0x20b9f28",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbac4"
     },
     {
-      "symbol": "data_ov004_020b9f30",
+      "symbol": "sMgMsgYouWinSpritesGerman",
       "address": "0x20b9f30",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbdec"
     },
     {
-      "symbol": "data_ov004_020b9f34",
+      "symbol": "sMgMsgRetrySpritesFrench",
       "address": "0x20b9f34",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bad04"
     },
     {
-      "symbol": "data_ov004_020b9f38",
+      "symbol": "sMgMsgPerfectSpritesFrench",
       "address": "0x20b9f38",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bab0c"
     },
     {
-      "symbol": "data_ov004_020b9f3c",
+      "symbol": "sMgMsgRetrySpritesItalian",
       "address": "0x20b9f3c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bade4"
     },
     {
-      "symbol": "data_ov004_020b9f40",
+      "symbol": "sMgMsgYouWinSpritesSpanish",
       "address": "0x20b9f40",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baa9c"
     },
     {
-      "symbol": "data_ov004_020b9f44",
+      "symbol": "sMgMsgDrawSpritesItalian",
       "address": "0x20b9f44",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba9a4"
     },
     {
-      "symbol": "data_ov004_020b9f48",
+      "symbol": "sMgMsgHateSpritesFrench",
       "address": "0x20b9f48",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba114"
     },
     {
-      "symbol": "data_ov004_020b9f4c",
+      "symbol": "sMgMsgNoPairSpritesGerman",
       "address": "0x20b9f4c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba674"
     },
     {
-      "symbol": "data_ov004_020b9f50",
+      "symbol": "sMgMsgTimeOverSpritesGerman",
       "address": "0x20b9f50",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbe5c"
     },
     {
-      "symbol": "data_ov004_020b9f58",
+      "symbol": "sMgMsgHiScoreSpritesGerman",
       "address": "0x20b9f58",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb62c"
     },
     {
-      "symbol": "data_ov004_020b9f64",
+      "symbol": "sMgMsgQuitSpritesGerman",
       "address": "0x20b9f64",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bac24"
     },
     {
-      "symbol": "data_ov004_020b9f68",
+      "symbol": "sMgMsgWhereSpritesSpanish",
       "address": "0x20b9f68",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbecc"
     },
     {
-      "symbol": "data_ov004_020b9f6c",
+      "symbol": "sMgMsgDrawSpritesGerman",
       "address": "0x20b9f6c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbcac"
     },
     {
-      "symbol": "data_ov004_020b9f70",
+      "symbol": "sMgMsgGoalSpritesFrench",
       "address": "0x20b9f70",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baad4"
     },
     {
-      "symbol": "data_ov004_020b9f74",
+      "symbol": "sMgMsgQuitSpritesFrench",
       "address": "0x20b9f74",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bab7c"
     },
     {
-      "symbol": "data_ov004_020b9f80",
+      "symbol": "sMgMsgGoalSpritesGerman",
       "address": "0x20b9f80",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba0d4"
     },
     {
-      "symbol": "data_ov004_020b9f84",
+      "symbol": "sMgMsgStartSpritesItalian",
       "address": "0x20b9f84",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba6a4"
     },
     {
-      "symbol": "data_ov004_020b9f8c",
+      "symbol": "sMgMsgPerfectSpritesSpanish",
       "address": "0x20b9f8c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb12c"
     },
     {
-      "symbol": "data_ov004_020b9f90",
+      "symbol": "sMgMsgThreeCardSpritesGerman",
       "address": "0x20b9f90",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb1ec"
     },
     {
-      "symbol": "data_ov004_020b9f94",
+      "symbol": "sMgMsgPerfectSpritesItalian",
       "address": "0x20b9f94",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb0ec"
     },
     {
-      "symbol": "data_ov004_020b9f98",
+      "symbol": "sMgMsgHiScoreSpritesFrench",
       "address": "0x20b9f98",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbd14"
     },
     {
-      "symbol": "data_ov004_020b9f9c",
+      "symbol": "sMgMsgDislikeSpritesGerman",
       "address": "0x20b9f9c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba394"
     },
     {
-      "symbol": "data_ov004_020b9fa4",
+      "symbol": "sMgMsgGameOverSpritesGerman",
       "address": "0x20b9fa4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb2ec"
     },
     {
-      "symbol": "data_ov004_020b9fa8",
+      "symbol": "sMgMsgEsperSpritesSpanish",
       "address": "0x20b9fa8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb6bc"
     },
     {
-      "symbol": "data_ov004_020b9fac",
+      "symbol": "sMgMsgResultHiScoreSpritesFrench",
       "address": "0x20b9fac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbbdc"
     },
     {
-      "symbol": "data_ov004_020b9fb0",
+      "symbol": "sMgMsgHateSpritesItalian",
       "address": "0x20b9fb0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba194"
     },
     {
-      "symbol": "data_ov004_020b9fb4",
+      "symbol": "sMgMsgHiScoreSpritesSpanish",
       "address": "0x20b9fb4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baa04"
     },
     {
-      "symbol": "data_ov004_020b9fb8",
+      "symbol": "sMgMsgSuperEsperSpritesItalian",
       "address": "0x20b9fb8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb8b4"
     },
     {
-      "symbol": "data_ov004_020b9fbc",
+      "symbol": "sMgMsgFullHouseSpritesFrench",
       "address": "0x20b9fbc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba034"
     },
     {
-      "symbol": "data_ov004_020b9fc0",
+      "symbol": "sMgMsgGoalSpritesItalian",
       "address": "0x20b9fc0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba794"
     },
     {
-      "symbol": "data_ov004_020b9fc4",
+      "symbol": "sMgMsgNoPairSpritesSpanish",
       "address": "0x20b9fc4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba054"
     },
     {
-      "symbol": "data_ov004_020b9fcc",
+      "symbol": "sMgMsgHateSpritesSpanish",
       "address": "0x20b9fcc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba1b4"
     },
     {
-      "symbol": "data_ov004_020b9fd0",
+      "symbol": "sMgMsgFiveCardSpritesGerman",
       "address": "0x20b9fd0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba61c"
     },
     {
-      "symbol": "data_ov004_020b9fd4",
+      "symbol": "sMgMsgSuperEsperSpritesGerman",
       "address": "0x20b9fd4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bbd7c"
     },
     {
-      "symbol": "data_ov004_020b9fdc",
+      "symbol": "sMgMsgTooBadSpritesFrench",
       "address": "0x20b9fdc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baf34"
     },
     {
-      "symbol": "data_ov004_020b9fe0",
+      "symbol": "sMgMsgDrawSpritesFrench",
       "address": "0x20b9fe0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bae1c"
     },
     {
-      "symbol": "data_ov004_020b9fe4",
+      "symbol": "sMgMsgLoveSpritesItalian",
       "address": "0x20b9fe4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba374"
     },
     {
-      "symbol": "data_ov004_020b9fe8",
+      "symbol": "sMgMsgLoveSpritesFrench",
       "address": "0x20b9fe8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba314"
     },
     {
-      "symbol": "data_ov004_020b9fec",
+      "symbol": "sMgMsgStartSpritesSpanish",
       "address": "0x20b9fec",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bafac"
     },
     {
-      "symbol": "data_ov004_020b9ff0",
+      "symbol": "sMgMsgDislikeSpritesFrench",
       "address": "0x20b9ff0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba294"
     },
     {
-      "symbol": "data_ov004_020b9ff4",
+      "symbol": "sMgMsgNoPairSpritesFrench",
       "address": "0x20b9ff4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba3f4"
     },
     {
-      "symbol": "data_ov004_020b9ff8",
+      "symbol": "sMgMsgEsperSpritesGerman",
       "address": "0x20b9ff8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb7ac"
     },
     {
-      "symbol": "data_ov004_020ba000",
+      "symbol": "sMgMsgYouWinSpritesFrench",
       "address": "0x20ba000",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba6d4"
     },
     {
-      "symbol": "data_ov004_020ba004",
+      "symbol": "sMgMsgLoveSpritesSpanish",
       "address": "0x20ba004",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba3b4"
     },
     {
-      "symbol": "data_ov004_020ba008",
+      "symbol": "sMgMsgDislikeSpritesItalian",
       "address": "0x20ba008",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba0b4"
     },
     {
-      "symbol": "data_ov004_020ba00c",
+      "symbol": "sMgMsgRetrySpritesSpanish",
       "address": "0x20ba00c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baefc"
     },
     {
-      "symbol": "data_ov004_020ba014",
+      "symbol": "sMgMsgFiveCardSpritesSpanish",
       "address": "0x20ba014",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20baec4"
     },
     {
-      "symbol": "data_ov004_020ba018",
+      "symbol": "sMgMsgSuperEsperSpritesFrench",
       "address": "0x20ba018",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bba6c"
     },
     {
-      "symbol": "data_ov004_020ba01c",
+      "symbol": "sMgMsgLoveSpritesGerman",
       "address": "0x20ba01c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba334"
     },
     {
-      "symbol": "data_ov004_020ba020",
+      "symbol": "sMgMsgEsperSpritesItalian",
       "address": "0x20ba020",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb804"
     },
     {
-      "symbol": "data_ov004_020ba024",
+      "symbol": "sMgMsgResultHiScoreSpritesGerman",
       "address": "0x20ba024",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb3ec"
     },
     {
-      "symbol": "data_ov004_020ba028",
+      "symbol": "sMgMsgTimeOverSpritesSpanish",
       "address": "0x20ba028",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb26c"
     },
     {
-      "symbol": "data_ov004_020ba02c",
+      "symbol": "sMgMsgFullHouseSpritesGerman",
       "address": "0x20ba02c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20bb4c4"
     },
     {
-      "symbol": "data_ov004_020ba030",
+      "symbol": "sMgMsgFiveCardSpritesFrench",
       "address": "0x20ba030",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "pointer cell holding the OAM sprite list at 0x20ba5f4"
     },
     {
-      "symbol": "data_ov004_020ba034",
+      "symbol": "sMgMsgFullHouseFrenchSprite0",
       "address": "0x20ba034",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba054",
+      "symbol": "sMgMsgNoPairSpanishSprite0",
       "address": "0x20ba054",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba074",
+      "symbol": "sMgMsgFullHouseItalianSprite0",
       "address": "0x20ba074",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba094",
+      "symbol": "sMgMsgFullHouseSpanishSprite0",
       "address": "0x20ba094",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba0b4",
+      "symbol": "sMgMsgDislikeItalianSprite0",
       "address": "0x20ba0b4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba0d4",
+      "symbol": "sMgMsgGoalGermanSprite0",
       "address": "0x20ba0d4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba0f4",
+      "symbol": "sMgMsgGoalSpanishSprite0",
       "address": "0x20ba0f4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba114",
+      "symbol": "sMgMsgHateFrenchSprite0",
       "address": "0x20ba114",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba134",
+      "symbol": "sMgMsgGoalEnglishSprite0",
       "address": "0x20ba134",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba154",
+      "symbol": "sMgMsgHateGermanSprite0",
       "address": "0x20ba154",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba174",
+      "symbol": "sMgMsgHateEnglishSprite0",
       "address": "0x20ba174",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba194",
+      "symbol": "sMgMsgHateItalianSprite0",
       "address": "0x20ba194",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba1b4",
+      "symbol": "sMgMsgHateSpanishSprite0",
       "address": "0x20ba1b4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba1d4",
+      "symbol": "sMgMsgLoveEnglishSprite0",
       "address": "0x20ba1d4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba1f4",
+      "symbol": "sMgMsgNoPairEnglishSprite0",
       "address": "0x20ba1f4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba214",
+      "symbol": "sMgMsgQuitEnglishSprite0",
       "address": "0x20ba214",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba234",
+      "symbol": "sMgMsgQuitItalianSprite0",
       "address": "0x20ba234",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba254",
+      "symbol": "sMgMsgLevelClearSpanishSprite0",
       "address": "0x20ba254",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba274",
+      "symbol": "sMgMsgLikeFrenchSprite0",
       "address": "0x20ba274",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba294",
+      "symbol": "sMgMsgDislikeFrenchSprite0",
       "address": "0x20ba294",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba2b4",
+      "symbol": "sMgMsgLikeGermanSprite0",
       "address": "0x20ba2b4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba2d4",
+      "symbol": "sMgMsgThreeCardSpanishSprite0",
       "address": "0x20ba2d4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba2f4",
+      "symbol": "sMgMsgLikeSpanishSprite0",
       "address": "0x20ba2f4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba314",
+      "symbol": "sMgMsgLoveFrenchSprite0",
       "address": "0x20ba314",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba334",
+      "symbol": "sMgMsgLoveGermanSprite0",
       "address": "0x20ba334",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba354",
+      "symbol": "sMgMsgDrawEnglishSprite0",
       "address": "0x20ba354",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba374",
+      "symbol": "sMgMsgLoveItalianSprite0",
       "address": "0x20ba374",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba394",
+      "symbol": "sMgMsgDislikeGermanSprite0",
       "address": "0x20ba394",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba3b4",
+      "symbol": "sMgMsgLoveSpanishSprite0",
       "address": "0x20ba3b4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba3d4",
+      "symbol": "sMgMsgDislikeSpanishSprite0",
       "address": "0x20ba3d4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba3f4",
+      "symbol": "sMgMsgNoPairFrenchSprite0",
       "address": "0x20ba3f4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 4 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba414",
+      "symbol": "sMgMsgStartEnglishSprite0",
       "address": "0x20ba414",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba43c",
+      "symbol": "sMgMsgOnePairEnglishSprite0",
       "address": "0x20ba43c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba464",
+      "symbol": "sMgMsgFiveCardEnglishSprite0",
       "address": "0x20ba464",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba48c",
+      "symbol": "sMgMsgEsperEnglishSprite0",
       "address": "0x20ba48c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba4b4",
+      "symbol": "sMgMsgLevelClearEnglishSprite0",
       "address": "0x20ba4b4",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba4dc",
+      "symbol": "sMgMsgLevelEnglishSprite0",
       "address": "0x20ba4dc",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba504",
+      "symbol": "sMgMsgLevelGermanSprite0",
       "address": "0x20ba504",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba52c",
+      "symbol": "sMgMsgLevelSpanishSprite0",
       "address": "0x20ba52c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba554",
+      "symbol": "sMgMsgOnePairGermanSprite0",
       "address": "0x20ba554",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba57c",
+      "symbol": "sMgMsgQuitSpanishSprite0",
       "address": "0x20ba57c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba5a4",
+      "symbol": "sMgMsgFourCardFrenchSprite0",
       "address": "0x20ba5a4",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba5cc",
+      "symbol": "sMgMsgLikeItalianSprite0",
       "address": "0x20ba5cc",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba5f4",
+      "symbol": "sMgMsgFiveCardFrenchSprite0",
       "address": "0x20ba5f4",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba61c",
+      "symbol": "sMgMsgFiveCardGermanSprite0",
       "address": "0x20ba61c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 5 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba644",
+      "symbol": "sMgMsgResultHiScoreItalianSprite0",
       "address": "0x20ba644",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba674",
+      "symbol": "sMgMsgNoPairGermanSprite0",
       "address": "0x20ba674",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba6a4",
+      "symbol": "sMgMsgStartItalianSprite0",
       "address": "0x20ba6a4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba6d4",
+      "symbol": "sMgMsgYouWinFrenchSprite0",
       "address": "0x20ba6d4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba704",
+      "symbol": "sMgMsgTooBadGermanSprite0",
       "address": "0x20ba704",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba734",
+      "symbol": "sMgMsgYouWinEnglishSprite0",
       "address": "0x20ba734",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba764",
+      "symbol": "sMgMsgTwoPairEnglishSprite0",
       "address": "0x20ba764",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba794",
+      "symbol": "sMgMsgGoalItalianSprite0",
       "address": "0x20ba794",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba7c4",
+      "symbol": "sMgMsgGiveUpSprite0",
       "address": "0x20ba7c4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba7f4",
+      "symbol": "sMgMsgLevelFrenchSprite0",
       "address": "0x20ba7f4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba824",
+      "symbol": "sMgMsgTooBadEnglishSprite0",
       "address": "0x20ba824",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba854",
+      "symbol": "sMgMsgOnePairFrenchSprite0",
       "address": "0x20ba854",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba884",
+      "symbol": "sMgMsgOnePairItalianSprite0",
       "address": "0x20ba884",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba8b4",
+      "symbol": "sMgMsgOnePairSpanishSprite0",
       "address": "0x20ba8b4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba8e4",
+      "symbol": "sMgMsgLevelClearItalianSprite0",
       "address": "0x20ba8e4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba914",
+      "symbol": "sMgMsgTwoPairGermanSprite0",
       "address": "0x20ba914",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba944",
+      "symbol": "sMgMsgThreeCardFrenchSprite0",
       "address": "0x20ba944",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba974",
+      "symbol": "sMgMsgFourCardSpanishSprite0",
       "address": "0x20ba974",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba9a4",
+      "symbol": "sMgMsgDrawItalianSprite0",
       "address": "0x20ba9a4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020ba9d4",
+      "symbol": "sMgMsgHiScoreItalianSprite0",
       "address": "0x20ba9d4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baa04",
+      "symbol": "sMgMsgHiScoreSpanishSprite0",
       "address": "0x20baa04",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baa34",
+      "symbol": "sMgMsgEsperFrenchSprite0",
       "address": "0x20baa34",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 6 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baa64",
+      "symbol": "sMgMsgResultHiScoreSpanishSprite0",
       "address": "0x20baa64",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baa9c",
+      "symbol": "sMgMsgYouWinSpanishSprite0",
       "address": "0x20baa9c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baad4",
+      "symbol": "sMgMsgGoalFrenchSprite0",
       "address": "0x20baad4",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bab0c",
+      "symbol": "sMgMsgPerfectFrenchSprite0",
       "address": "0x20bab0c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bab44",
+      "symbol": "sMgMsgLikeEnglishSprite0",
       "address": "0x20bab44",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bab7c",
+      "symbol": "sMgMsgQuitFrenchSprite0",
       "address": "0x20bab7c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020babb4",
+      "symbol": "sMgMsgTooBadItalianSprite0",
       "address": "0x20babb4",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020babec",
+      "symbol": "sMgMsgPerfectEnglishSprite0",
       "address": "0x20babec",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bac24",
+      "symbol": "sMgMsgQuitGermanSprite0",
       "address": "0x20bac24",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bac5c",
+      "symbol": "sMgMsgLevelItalianSprite0",
       "address": "0x20bac5c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bac94",
+      "symbol": "sMgMsgLevelClearFrenchSprite0",
       "address": "0x20bac94",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baccc",
+      "symbol": "sMgMsgTwoPairFrenchSprite0",
       "address": "0x20baccc",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bad04",
+      "symbol": "sMgMsgRetryFrenchSprite0",
       "address": "0x20bad04",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bad3c",
+      "symbol": "sMgMsgThreeCardItalianSprite0",
       "address": "0x20bad3c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bad74",
+      "symbol": "sMgMsgRetryGermanSprite0",
       "address": "0x20bad74",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020badac",
+      "symbol": "sMgMsgFourCardItalianSprite0",
       "address": "0x20badac",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bade4",
+      "symbol": "sMgMsgRetryItalianSprite0",
       "address": "0x20bade4",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bae1c",
+      "symbol": "sMgMsgDrawFrenchSprite0",
       "address": "0x20bae1c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bae54",
+      "symbol": "sMgMsgFiveCardItalianSprite0",
       "address": "0x20bae54",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bae8c",
+      "symbol": "sMgMsgDrawSpanishSprite0",
       "address": "0x20bae8c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baec4",
+      "symbol": "sMgMsgFiveCardSpanishSprite0",
       "address": "0x20baec4",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baefc",
+      "symbol": "sMgMsgRetrySpanishSprite0",
       "address": "0x20baefc",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baf34",
+      "symbol": "sMgMsgTooBadFrenchSprite0",
       "address": "0x20baf34",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 7 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020baf6c",
+      "symbol": "sMgMsgStartGermanSprite0",
       "address": "0x20baf6c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bafac",
+      "symbol": "sMgMsgStartSpanishSprite0",
       "address": "0x20bafac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bafec",
+      "symbol": "sMgMsgYouWinItalianSprite0",
       "address": "0x20bafec",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb02c",
+      "symbol": "sMgMsgThreeCardEnglishSprite0",
       "address": "0x20bb02c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb06c",
+      "symbol": "sMgMsgFourCardEnglishSprite0",
       "address": "0x20bb06c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb0ac",
+      "symbol": "sMgMsgPerfectGermanSprite0",
       "address": "0x20bb0ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb0ec",
+      "symbol": "sMgMsgPerfectItalianSprite0",
       "address": "0x20bb0ec",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb12c",
+      "symbol": "sMgMsgPerfectSpanishSprite0",
       "address": "0x20bb12c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb16c",
+      "symbol": "sMgMsgSuperEsperEnglishSprite0",
       "address": "0x20bb16c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb1ac",
+      "symbol": "sMgMsgTimeOverEnglishSprite0",
       "address": "0x20bb1ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb1ec",
+      "symbol": "sMgMsgThreeCardGermanSprite0",
       "address": "0x20bb1ec",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb22c",
+      "symbol": "sMgMsgFourCardGermanSprite0",
       "address": "0x20bb22c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb26c",
+      "symbol": "sMgMsgTimeOverSpanishSprite0",
       "address": "0x20bb26c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb2ac",
+      "symbol": "sMgMsgGameOverFrenchSprite0",
       "address": "0x20bb2ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb2ec",
+      "symbol": "sMgMsgGameOverGermanSprite0",
       "address": "0x20bb2ec",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb32c",
+      "symbol": "sMgMsgGameOverItalianSprite0",
       "address": "0x20bb32c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb36c",
+      "symbol": "sMgMsgGameOverSpanishSprite0",
       "address": "0x20bb36c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb3ac",
+      "symbol": "sMgMsgGameOverEnglishSprite0",
       "address": "0x20bb3ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 8 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb3ec",
+      "symbol": "sMgMsgResultHiScoreGermanSprite0",
       "address": "0x20bb3ec",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb434",
+      "symbol": "sMgMsgResultHiScoreEnglishSprite0",
       "address": "0x20bb434",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb47c",
+      "symbol": "sMgMsgStartFrenchSprite0",
       "address": "0x20bb47c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb4c4",
+      "symbol": "sMgMsgFullHouseGermanSprite0",
       "address": "0x20bb4c4",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb50c",
+      "symbol": "sMgMsgSuperEsperSpanishSprite0",
       "address": "0x20bb50c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb554",
+      "symbol": "sMgMsgFullHouseEnglishSprite0",
       "address": "0x20bb554",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb59c",
+      "symbol": "sMgMsgRetryEnglishSprite0",
       "address": "0x20bb59c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb5e4",
+      "symbol": "sMgMsgLevelClearGermanSprite0",
       "address": "0x20bb5e4",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb62c",
+      "symbol": "sMgMsgHiScoreGermanSprite0",
       "address": "0x20bb62c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb674",
+      "symbol": "sMgMsgHiScoreEnglishSprite0",
       "address": "0x20bb674",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 9 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb6bc",
+      "symbol": "sMgMsgEsperSpanishSprite0",
       "address": "0x20bb6bc",
       "size": "0x50",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 10 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb70c",
+      "symbol": "sMgMsgDislikeEnglishSprite0",
       "address": "0x20bb70c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 10 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb75c",
+      "symbol": "sMgMsgTooBadSpanishSprite0",
       "address": "0x20bb75c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 10 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb7ac",
+      "symbol": "sMgMsgEsperGermanSprite0",
       "address": "0x20bb7ac",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb804",
+      "symbol": "sMgMsgEsperItalianSprite0",
       "address": "0x20bb804",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb85c",
+      "symbol": "sMgMsgNoPairItalianSprite0",
       "address": "0x20bb85c",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb8b4",
+      "symbol": "sMgMsgSuperEsperItalianSprite0",
       "address": "0x20bb8b4",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb90c",
+      "symbol": "sMgMsgTimeOverFrenchSprite0",
       "address": "0x20bb90c",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb964",
+      "symbol": "sMgMsgWhereGermanSprite0",
       "address": "0x20bb964",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bb9bc",
+      "symbol": "sMgMsgTwoPairSpanishSprite0",
       "address": "0x20bb9bc",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bba14",
+      "symbol": "sMgMsgWhereItalianSprite0",
       "address": "0x20bba14",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bba6c",
+      "symbol": "sMgMsgSuperEsperFrenchSprite0",
       "address": "0x20bba6c",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbac4",
+      "symbol": "sMgMsgWhereFrenchSprite0",
       "address": "0x20bbac4",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 11 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbb1c",
+      "symbol": "sMgMsgTwoPairItalianSprite0",
       "address": "0x20bbb1c",
       "size": "0x60",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 12 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbb7c",
+      "symbol": "sMgMsgTimeOverItalianSprite0",
       "address": "0x20bbb7c",
       "size": "0x60",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 12 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbbdc",
+      "symbol": "sMgMsgResultHiScoreFrenchSprite0",
       "address": "0x20bbbdc",
       "size": "0x68",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 13 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbc44",
+      "symbol": "sMgMsgWhereEnglishSprite0",
       "address": "0x20bbc44",
       "size": "0x68",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 13 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbcac",
+      "symbol": "sMgMsgDrawGermanSprite0",
       "address": "0x20bbcac",
       "size": "0x68",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 13 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbd14",
+      "symbol": "sMgMsgHiScoreFrenchSprite0",
       "address": "0x20bbd14",
       "size": "0x68",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 13 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbd7c",
+      "symbol": "sMgMsgSuperEsperGermanSprite0",
       "address": "0x20bbd7c",
       "size": "0x70",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 14 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbdec",
+      "symbol": "sMgMsgYouWinGermanSprite0",
       "address": "0x20bbdec",
       "size": "0x70",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 14 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbe5c",
+      "symbol": "sMgMsgTimeOverGermanSprite0",
       "address": "0x20bbe5c",
       "size": "0x70",
       "binding": "STB_GLOBAL",
       "evidence": "OAM sprite list, 14 records ending at the attr3 0xffff terminator"
     },
     {
-      "symbol": "data_ov004_020bbecc",
+      "symbol": "sMgMsgWhereSpanishSprite0",
       "address": "0x20bbecc",
       "size": "0x80",
       "binding": "STB_GLOBAL",
@@ -3411,7 +3411,7 @@
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "2026-10-25 Vector2 adoption: Banner_StartWaveBurst and Banner_SetupZoomBurst each hand-built a function-local static (guard test, two stores, __register_global_object with _ZN7Vector2D1Ev, guard set). They are now `static Vector2 sBannerWaveFxPos(0, 0xc0)` / `sBannerZoomFxPos`, byte-identical once posA is computed y-first as before. The compiler owns the object, its guard and its registration node, so this unit's .bss claim now starts at 0x020bf3ec (was 0x020bf41c) and covers the six ov004 names there: each emitted name$N / _ZGVname$N / @N is renamed onto its configured name and made global, exactly as dMgState_c does for sEnterTable. The ROM's layout (both guards, both objects, then the Zoom node before the Wave node) is placed by address, not by object order. The statics and the new Vector2(x, y) constructor advance the counter by twenty ahead of gMgBanners, so the emitted __arraydtor$974 / @975 are renamed onto __arraydtor$954 (an owned_function row: the configured symbols.txt name stays) and @938. This TU's copy of ~Vector2 is a deadstrip-duplicate of _ZN7Vector2D1Ev. tubuild verify: 44/44 MATCH, objisolate clean, ROM-ascending -> TEXT-VERIFIED.",
     "2026-11-08 (#821): the two burst statics sBannerWaveFxPos / sBannerZoomFxPos (and their Guard / DtorRec names) are renamed sBannerWaveFxGravity / sBannerZoomFxGravity: Mg_SpawnFx takes them as vecB, which MgFx::UpdateDrift adds to the velocity each frame. data_ov004_020bc27c, the {0x380, 0x300, 0x340} table Banner_Init copies to pick a graphics slot's first OBJ character number, is renamed sMgBannerGfxSlotCharNo.",
-    "2026-11-16 (data batch 01): the banner graphics this unit reached through imports are now part of the unit. 141 OamAttr sprite lists tile 0x020ba034..0x020bbf4c (995 records; each list ends at the record whose attr3 is 0xffff, the terminator Mg_CopySpriteList stops on) and the 141 pointer cells naming them tile 0x020b9e00..0x020ba034, the 29 *SpritesEnglish cells between the unnamed ones. The cells route to .data.data_ov004_<first cell> sections and the lists to one .data.data_ov004_020ba034 section; 112 new R_ARM_ABS32 cell->list relocations license the unnamed half (the English half already had them). The sMgMsg*SpritesByLanguage entries are now OamAttr ** -- addresses of the cells -- so Mg_LoadBannerFiles still copies *entry.sprites into sMgBannerSprites.",
+    "2026-11-16 (data batch 01): the banner graphics this unit reached through imports are now part of the unit. 141 OamAttr sprite lists tile 0x020ba034..0x020bbf4c (995 records; each list ends at the record whose attr3 is 0xffff, the terminator Mg_CopySpriteList stops on) and the 141 pointer cells naming them tile 0x020b9e00..0x020ba034, the 29 *SpritesEnglish cells between the unnamed ones. The cells route to .data.data_ov004_<first cell> sections and the lists to one .data.sMgMsgFullHouseFrenchSprite0 section; 112 new R_ARM_ABS32 cell->list relocations license the unnamed half (the English half already had them). The sMgMsg*SpritesByLanguage entries are now OamAttr ** -- addresses of the cells -- so Mg_LoadBannerFiles still copies *entry.sprites into sMgBannerSprites.",
     "2026-11-17 (#821): the 33 table handlers are MgBanner methods (_Z<n>Banner_XP8MgBanner -> _ZN8MgBanner<n>XEv), and the handlers and the three per-style tables name them as &MgBanner::X instead of 37 extern pmf_Banner_* records. The 37 {fn, 0} constants mwccarm emits are the run 0x020bc154..0x020bc27c, directly below the existing .data claim, which is extended down to it (gap25 now ends at 0x020bc154); each @NNN is paired with its record by its consumer relocation and its own handler relocation. The entry points d_s_mg_base.cpp calls stay free functions. __arraydtor and the two function-local Vector2 statics re-keyed by consumer pairing. verify 44/44 TEXT-VERIFIED (base 44/44); linkcheck SCRATCH-DATA-VERIFIED (58 section ranges)."
   ],
   "verification": {
@@ -3495,7 +3495,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9e00",
+          "section": ".data.sMgMsgThreeCardSpritesFrench",
           "start": "0x020b9e00",
           "end": "0x020b9e50",
           "differingBytes": 0,
@@ -3509,7 +3509,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9e54",
+          "section": ".data.sMgMsgLevelClearSpritesSpanish",
           "start": "0x020b9e54",
           "end": "0x020b9e70",
           "differingBytes": 0,
@@ -3523,7 +3523,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9e74",
+          "section": ".data.sMgMsgDislikeSpritesSpanish",
           "start": "0x020b9e74",
           "end": "0x020b9e78",
           "differingBytes": 0,
@@ -3544,7 +3544,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9e80",
+          "section": ".data.sMgMsgOnePairSpritesGerman",
           "start": "0x020b9e80",
           "end": "0x020b9e8c",
           "differingBytes": 0,
@@ -3565,7 +3565,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9e94",
+          "section": ".data.sMgMsgGameOverSpritesFrench",
           "start": "0x020b9e94",
           "end": "0x020b9e98",
           "differingBytes": 0,
@@ -3579,7 +3579,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9e9c",
+          "section": ".data.sMgMsgLevelSpritesItalian",
           "start": "0x020b9e9c",
           "end": "0x020b9ea4",
           "differingBytes": 0,
@@ -3600,7 +3600,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9eac",
+          "section": ".data.sMgMsgHateSpritesGerman",
           "start": "0x020b9eac",
           "end": "0x020b9eb8",
           "differingBytes": 0,
@@ -3621,7 +3621,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9ec0",
+          "section": ".data.sMgMsgLikeSpritesFrench",
           "start": "0x020b9ec0",
           "end": "0x020b9ed4",
           "differingBytes": 0,
@@ -3635,7 +3635,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9ed8",
+          "section": ".data.sMgMsgPerfectSpritesGerman",
           "start": "0x020b9ed8",
           "end": "0x020b9ee4",
           "differingBytes": 0,
@@ -3656,7 +3656,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9eec",
+          "section": ".data.sMgMsgGameOverSpritesSpanish",
           "start": "0x020b9eec",
           "end": "0x020b9ef0",
           "differingBytes": 0,
@@ -3670,7 +3670,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9ef4",
+          "section": ".data.sMgMsgGameOverSpritesItalian",
           "start": "0x020b9ef4",
           "end": "0x020b9efc",
           "differingBytes": 0,
@@ -3684,7 +3684,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f00",
+          "section": ".data.sMgMsgHiScoreSpritesItalian",
           "start": "0x020b9f00",
           "end": "0x020b9f0c",
           "differingBytes": 0,
@@ -3698,7 +3698,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f10",
+          "section": ".data.sMgMsgGoalSpritesSpanish",
           "start": "0x020b9f10",
           "end": "0x020b9f2c",
           "differingBytes": 0,
@@ -3712,7 +3712,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f30",
+          "section": ".data.sMgMsgYouWinSpritesGerman",
           "start": "0x020b9f30",
           "end": "0x020b9f54",
           "differingBytes": 0,
@@ -3726,7 +3726,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f58",
+          "section": ".data.sMgMsgHiScoreSpritesGerman",
           "start": "0x020b9f58",
           "end": "0x020b9f5c",
           "differingBytes": 0,
@@ -3747,7 +3747,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f64",
+          "section": ".data.sMgMsgQuitSpritesGerman",
           "start": "0x020b9f64",
           "end": "0x020b9f78",
           "differingBytes": 0,
@@ -3768,7 +3768,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f80",
+          "section": ".data.sMgMsgGoalSpritesGerman",
           "start": "0x020b9f80",
           "end": "0x020b9f88",
           "differingBytes": 0,
@@ -3782,7 +3782,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9f8c",
+          "section": ".data.sMgMsgPerfectSpritesSpanish",
           "start": "0x020b9f8c",
           "end": "0x020b9fa0",
           "differingBytes": 0,
@@ -3796,7 +3796,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9fa4",
+          "section": ".data.sMgMsgGameOverSpritesGerman",
           "start": "0x020b9fa4",
           "end": "0x020b9fc8",
           "differingBytes": 0,
@@ -3810,7 +3810,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9fcc",
+          "section": ".data.sMgMsgHateSpritesSpanish",
           "start": "0x020b9fcc",
           "end": "0x020b9fd8",
           "differingBytes": 0,
@@ -3824,7 +3824,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020b9fdc",
+          "section": ".data.sMgMsgTooBadSpritesFrench",
           "start": "0x020b9fdc",
           "end": "0x020b9ffc",
           "differingBytes": 0,
@@ -3838,7 +3838,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020ba000",
+          "section": ".data.sMgMsgYouWinSpritesFrench",
           "start": "0x020ba000",
           "end": "0x020ba010",
           "differingBytes": 0,
@@ -3852,14 +3852,14 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020ba014",
+          "section": ".data.sMgMsgFiveCardSpritesSpanish",
           "start": "0x020ba014",
           "end": "0x020ba034",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov004_020ba034",
+          "section": ".data.sMgMsgFullHouseFrenchSprite0",
           "start": "0x020ba034",
           "end": "0x020bbf4c",
           "differingBytes": 0,
@@ -4098,7 +4098,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9e00",
+            "section": ".data.sMgMsgThreeCardSpritesFrench",
             "original": [
               9,
               17,
@@ -4154,7 +4154,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9e54",
+            "section": ".data.sMgMsgLevelClearSpritesSpanish",
             "original": [
               11,
               21,
@@ -4184,7 +4184,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9e74",
+            "section": ".data.sMgMsgDislikeSpritesSpanish",
             "original": [
               81
             ],
@@ -4211,7 +4211,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9e80",
+            "section": ".data.sMgMsgOnePairSpritesGerman",
             "original": [
               53,
               167,
@@ -4242,7 +4242,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9e94",
+            "section": ".data.sMgMsgGameOverSpritesFrench",
             "original": [
               107
             ],
@@ -4260,7 +4260,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9e9c",
+            "section": ".data.sMgMsgLevelSpritesItalian",
             "original": [
               73,
               213
@@ -4289,7 +4289,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9eac",
+            "section": ".data.sMgMsgHateSpritesGerman",
             "original": [
               55,
               115,
@@ -4320,7 +4320,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9ec0",
+            "section": ".data.sMgMsgLikeSpritesFrench",
             "original": [
               63,
               127,
@@ -4346,7 +4346,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9ed8",
+            "section": ".data.sMgMsgPerfectSpritesGerman",
             "original": [
               261,
               263,
@@ -4377,7 +4377,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9eec",
+            "section": ".data.sMgMsgGameOverSpritesSpanish",
             "original": [
               265
             ],
@@ -4395,7 +4395,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9ef4",
+            "section": ".data.sMgMsgGameOverSpritesItalian",
             "original": [
               133,
               255
@@ -4415,7 +4415,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f00",
+            "section": ".data.sMgMsgHiScoreSpritesItalian",
             "original": [
               229,
               273,
@@ -4437,7 +4437,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f10",
+            "section": ".data.sMgMsgGoalSpritesSpanish",
             "original": [
               5,
               31,
@@ -4467,7 +4467,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f30",
+            "section": ".data.sMgMsgYouWinSpritesGerman",
             "original": [
               13,
               27,
@@ -4501,7 +4501,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f58",
+            "section": ".data.sMgMsgHiScoreSpritesGerman",
             "original": [
               129
             ],
@@ -4528,7 +4528,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f64",
+            "section": ".data.sMgMsgQuitSpritesGerman",
             "original": [
               25,
               165,
@@ -4563,7 +4563,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f80",
+            "section": ".data.sMgMsgGoalSpritesGerman",
             "original": [
               211,
               227
@@ -4583,7 +4583,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9f8c",
+            "section": ".data.sMgMsgPerfectSpritesSpanish",
             "original": [
               65,
               191,
@@ -4609,7 +4609,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9fa4",
+            "section": ".data.sMgMsgGameOverSpritesGerman",
             "original": [
               49,
               173,
@@ -4643,7 +4643,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9fcc",
+            "section": ".data.sMgMsgHateSpritesSpanish",
             "original": [
               101,
               215,
@@ -4665,7 +4665,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020b9fdc",
+            "section": ".data.sMgMsgTooBadSpritesFrench",
             "original": [
               97,
               139,
@@ -4697,7 +4697,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020ba000",
+            "section": ".data.sMgMsgYouWinSpritesFrench",
             "original": [
               123,
               253,
@@ -4721,7 +4721,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020ba014",
+            "section": ".data.sMgMsgFiveCardSpritesSpanish",
             "original": [
               7,
               15,
@@ -4744,7 +4744,7 @@
             ]
           },
           {
-            "section": ".data.data_ov004_020ba034",
+            "section": ".data.sMgMsgFullHouseFrenchSprite0",
             "original": [
               372,
               373,
@@ -5363,7 +5363,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9e00",
+              "section": ".data.sMgMsgThreeCardSpritesFrench",
               "original": [
                 9,
                 17,
@@ -5432,7 +5432,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9e54",
+              "section": ".data.sMgMsgLevelClearSpritesSpanish",
               "original": [
                 11,
                 21,
@@ -5462,7 +5462,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9e80",
+              "section": ".data.sMgMsgOnePairSpritesGerman",
               "original": [
                 53,
                 167,
@@ -5480,7 +5480,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9e9c",
+              "section": ".data.sMgMsgLevelSpritesItalian",
               "original": [
                 73,
                 213
@@ -5495,7 +5495,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9eac",
+              "section": ".data.sMgMsgHateSpritesGerman",
               "original": [
                 55,
                 115,
@@ -5513,7 +5513,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9ec0",
+              "section": ".data.sMgMsgLikeSpritesFrench",
               "original": [
                 63,
                 127,
@@ -5537,7 +5537,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9ed8",
+              "section": ".data.sMgMsgPerfectSpritesGerman",
               "original": [
                 261,
                 263,
@@ -5555,7 +5555,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9f10",
+              "section": ".data.sMgMsgGoalSpritesSpanish",
               "original": [
                 5,
                 31,
@@ -5585,7 +5585,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9f30",
+              "section": ".data.sMgMsgYouWinSpritesGerman",
               "original": [
                 13,
                 27,
@@ -5621,7 +5621,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9f64",
+              "section": ".data.sMgMsgQuitSpritesGerman",
               "original": [
                 25,
                 165,
@@ -5645,7 +5645,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9f8c",
+              "section": ".data.sMgMsgPerfectSpritesSpanish",
               "original": [
                 65,
                 191,
@@ -5669,7 +5669,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9fa4",
+              "section": ".data.sMgMsgGameOverSpritesGerman",
               "original": [
                 49,
                 173,
@@ -5705,7 +5705,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020b9fdc",
+              "section": ".data.sMgMsgTooBadSpritesFrench",
               "original": [
                 97,
                 139,
@@ -5738,7 +5738,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020ba000",
+              "section": ".data.sMgMsgYouWinSpritesFrench",
               "original": [
                 123,
                 253,
@@ -5759,7 +5759,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020ba014",
+              "section": ".data.sMgMsgFiveCardSpritesSpanish",
               "original": [
                 7,
                 15,
@@ -5792,7 +5792,7 @@
               ]
             },
             {
-              "section": ".data.data_ov004_020ba034",
+              "section": ".data.sMgMsgFullHouseFrenchSprite0",
               "original": [
                 372,
                 373,
@@ -6857,7 +6857,7 @@
       "source": "0x20b9e50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb16c",
+      "symbol": "sMgMsgSuperEsperEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb16c"
@@ -6867,7 +6867,7 @@
       "source": "0x20b9e70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba1f4",
+      "symbol": "sMgMsgNoPairEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba1f4"
@@ -6877,7 +6877,7 @@
       "source": "0x20b9e78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb554",
+      "symbol": "sMgMsgFullHouseEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb554"
@@ -6887,7 +6887,7 @@
       "source": "0x20b9e7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb1ac",
+      "symbol": "sMgMsgTimeOverEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb1ac"
@@ -6897,7 +6897,7 @@
       "source": "0x20b9e8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba214",
+      "symbol": "sMgMsgQuitEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba214"
@@ -6907,7 +6907,7 @@
       "source": "0x20b9e90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba734",
+      "symbol": "sMgMsgYouWinEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba734"
@@ -6917,7 +6917,7 @@
       "source": "0x20b9e98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb59c",
+      "symbol": "sMgMsgRetryEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb59c"
@@ -6927,7 +6927,7 @@
       "source": "0x20b9ea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba134",
+      "symbol": "sMgMsgGoalEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba134"
@@ -6937,7 +6937,7 @@
       "source": "0x20b9ea8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba174",
+      "symbol": "sMgMsgHateEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba174"
@@ -6947,7 +6947,7 @@
       "source": "0x20b9eb8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020babec",
+      "symbol": "sMgMsgPerfectEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20babec"
@@ -6957,7 +6957,7 @@
       "source": "0x20b9ebc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbc44",
+      "symbol": "sMgMsgWhereEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbc44"
@@ -6967,7 +6967,7 @@
       "source": "0x20b9ed4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba824",
+      "symbol": "sMgMsgTooBadEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba824"
@@ -6977,7 +6977,7 @@
       "source": "0x20b9ee4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bab44",
+      "symbol": "sMgMsgLikeEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bab44"
@@ -6987,7 +6987,7 @@
       "source": "0x20b9ee8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba464",
+      "symbol": "sMgMsgFiveCardEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba464"
@@ -6997,7 +6997,7 @@
       "source": "0x20b9ef0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba1d4",
+      "symbol": "sMgMsgLoveEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba1d4"
@@ -7007,7 +7007,7 @@
       "source": "0x20b9efc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba764",
+      "symbol": "sMgMsgTwoPairEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba764"
@@ -7017,7 +7017,7 @@
       "source": "0x20b9f0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba48c",
+      "symbol": "sMgMsgEsperEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba48c"
@@ -7027,7 +7027,7 @@
       "source": "0x20b9f2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba4b4",
+      "symbol": "sMgMsgLevelClearEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba4b4"
@@ -7037,7 +7037,7 @@
       "source": "0x20b9f54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba7c4",
+      "symbol": "sMgMsgGiveUpSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba7c4"
@@ -7047,7 +7047,7 @@
       "source": "0x20b9f5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb434",
+      "symbol": "sMgMsgResultHiScoreEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb434"
@@ -7057,7 +7057,7 @@
       "source": "0x20b9f60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba43c",
+      "symbol": "sMgMsgOnePairEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba43c"
@@ -7067,7 +7067,7 @@
       "source": "0x20b9f78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba414",
+      "symbol": "sMgMsgStartEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba414"
@@ -7077,7 +7077,7 @@
       "source": "0x20b9f7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb70c",
+      "symbol": "sMgMsgDislikeEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb70c"
@@ -7087,7 +7087,7 @@
       "source": "0x20b9f88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb02c",
+      "symbol": "sMgMsgThreeCardEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb02c"
@@ -7097,7 +7097,7 @@
       "source": "0x20b9fa0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba4dc",
+      "symbol": "sMgMsgLevelEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba4dc"
@@ -7107,7 +7107,7 @@
       "source": "0x20b9fc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb06c",
+      "symbol": "sMgMsgFourCardEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb06c"
@@ -7117,7 +7117,7 @@
       "source": "0x20b9fd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb674",
+      "symbol": "sMgMsgHiScoreEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb674"
@@ -7127,7 +7127,7 @@
       "source": "0x20b9ffc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba354",
+      "symbol": "sMgMsgDrawEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba354"
@@ -7137,7 +7137,7 @@
       "source": "0x20ba010",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb3ac",
+      "symbol": "sMgMsgGameOverEnglishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb3ac"
@@ -7157,7 +7157,7 @@
       "source": "0x20bc28c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f68",
+      "symbol": "sMgMsgWhereSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f68"
@@ -7167,7 +7167,7 @@
       "source": "0x20bc290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f28",
+      "symbol": "sMgMsgWhereSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f28"
@@ -7177,7 +7177,7 @@
       "source": "0x20bc294",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ec8",
+      "symbol": "sMgMsgWhereSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ec8"
@@ -7187,7 +7187,7 @@
       "source": "0x20bc298",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e64",
+      "symbol": "sMgMsgWhereSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e64"
@@ -7207,7 +7207,7 @@
       "source": "0x20bc2a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e34",
+      "symbol": "sMgMsgLikeSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e34"
@@ -7217,7 +7217,7 @@
       "source": "0x20bc2a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ec0",
+      "symbol": "sMgMsgLikeSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ec0"
@@ -7227,7 +7227,7 @@
       "source": "0x20bc2a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e28",
+      "symbol": "sMgMsgLikeSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e28"
@@ -7237,7 +7237,7 @@
       "source": "0x20bc2ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e10",
+      "symbol": "sMgMsgLikeSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e10"
@@ -7257,7 +7257,7 @@
       "source": "0x20bc2b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba004",
+      "symbol": "sMgMsgLoveSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba004"
@@ -7267,7 +7267,7 @@
       "source": "0x20bc2b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fe8",
+      "symbol": "sMgMsgLoveSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fe8"
@@ -7277,7 +7277,7 @@
       "source": "0x20bc2bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba01c",
+      "symbol": "sMgMsgLoveSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba01c"
@@ -7287,7 +7287,7 @@
       "source": "0x20bc2c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fe4",
+      "symbol": "sMgMsgLoveSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fe4"
@@ -7307,7 +7307,7 @@
       "source": "0x20bc2c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e74",
+      "symbol": "sMgMsgDislikeSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e74"
@@ -7317,7 +7317,7 @@
       "source": "0x20bc2cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ff0",
+      "symbol": "sMgMsgDislikeSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ff0"
@@ -7327,7 +7327,7 @@
       "source": "0x20bc2d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f9c",
+      "symbol": "sMgMsgDislikeSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f9c"
@@ -7337,7 +7337,7 @@
       "source": "0x20bc2d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba008",
+      "symbol": "sMgMsgDislikeSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba008"
@@ -7357,7 +7357,7 @@
       "source": "0x20bc2dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fa8",
+      "symbol": "sMgMsgEsperSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fa8"
@@ -7367,7 +7367,7 @@
       "source": "0x20bc2e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f14",
+      "symbol": "sMgMsgEsperSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f14"
@@ -7377,7 +7377,7 @@
       "source": "0x20bc2e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ff8",
+      "symbol": "sMgMsgEsperSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ff8"
@@ -7387,7 +7387,7 @@
       "source": "0x20bc2e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba020",
+      "symbol": "sMgMsgEsperSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba020"
@@ -7407,7 +7407,7 @@
       "source": "0x20bc2f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e4c",
+      "symbol": "sMgMsgSuperEsperSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e4c"
@@ -7417,7 +7417,7 @@
       "source": "0x20bc2f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba018",
+      "symbol": "sMgMsgSuperEsperSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba018"
@@ -7427,7 +7427,7 @@
       "source": "0x20bc2f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fd4",
+      "symbol": "sMgMsgSuperEsperSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fd4"
@@ -7437,7 +7437,7 @@
       "source": "0x20bc2fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fb8",
+      "symbol": "sMgMsgSuperEsperSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fb8"
@@ -7457,7 +7457,7 @@
       "source": "0x20bc304",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f10",
+      "symbol": "sMgMsgGoalSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f10"
@@ -7467,7 +7467,7 @@
       "source": "0x20bc308",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f70",
+      "symbol": "sMgMsgGoalSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f70"
@@ -7477,7 +7477,7 @@
       "source": "0x20bc30c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f80",
+      "symbol": "sMgMsgGoalSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f80"
@@ -7487,7 +7487,7 @@
       "source": "0x20bc310",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fc0",
+      "symbol": "sMgMsgGoalSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fc0"
@@ -7507,7 +7507,7 @@
       "source": "0x20bc354",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fcc",
+      "symbol": "sMgMsgHateSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fcc"
@@ -7517,7 +7517,7 @@
       "source": "0x20bc358",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f48",
+      "symbol": "sMgMsgHateSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f48"
@@ -7527,7 +7527,7 @@
       "source": "0x20bc35c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9eac",
+      "symbol": "sMgMsgHateSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9eac"
@@ -7537,7 +7537,7 @@
       "source": "0x20bc360",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fb0",
+      "symbol": "sMgMsgHateSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fb0"
@@ -7557,7 +7557,7 @@
       "source": "0x20bc3a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba028",
+      "symbol": "sMgMsgTimeOverSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba028"
@@ -7567,7 +7567,7 @@
       "source": "0x20bc3a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9eb4",
+      "symbol": "sMgMsgTimeOverSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9eb4"
@@ -7577,7 +7577,7 @@
       "source": "0x20bc3ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f50",
+      "symbol": "sMgMsgTimeOverSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f50"
@@ -7587,7 +7587,7 @@
       "source": "0x20bc3b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ec4",
+      "symbol": "sMgMsgTimeOverSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ec4"
@@ -7607,7 +7607,7 @@
       "source": "0x20bc50c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fc4",
+      "symbol": "sMgMsgNoPairSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fc4"
@@ -7617,7 +7617,7 @@
       "source": "0x20bc510",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ff4",
+      "symbol": "sMgMsgNoPairSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ff4"
@@ -7627,7 +7627,7 @@
       "source": "0x20bc514",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f4c",
+      "symbol": "sMgMsgNoPairSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f4c"
@@ -7637,7 +7637,7 @@
       "source": "0x20bc518",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9eb0",
+      "symbol": "sMgMsgNoPairSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9eb0"
@@ -7657,7 +7657,7 @@
       "source": "0x20bc520",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e40",
+      "symbol": "sMgMsgOnePairSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e40"
@@ -7667,7 +7667,7 @@
       "source": "0x20bc524",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e58",
+      "symbol": "sMgMsgOnePairSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e58"
@@ -7677,7 +7677,7 @@
       "source": "0x20bc528",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e80",
+      "symbol": "sMgMsgOnePairSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e80"
@@ -7687,7 +7687,7 @@
       "source": "0x20bc52c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e3c",
+      "symbol": "sMgMsgOnePairSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e3c"
@@ -7707,7 +7707,7 @@
       "source": "0x20bc534",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e24",
+      "symbol": "sMgMsgTwoPairSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e24"
@@ -7717,7 +7717,7 @@
       "source": "0x20bc538",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e44",
+      "symbol": "sMgMsgTwoPairSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e44"
@@ -7727,7 +7727,7 @@
       "source": "0x20bc53c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e08",
+      "symbol": "sMgMsgTwoPairSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e08"
@@ -7737,7 +7737,7 @@
       "source": "0x20bc540",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e20",
+      "symbol": "sMgMsgTwoPairSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e20"
@@ -7757,7 +7757,7 @@
       "source": "0x20bc548",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e60",
+      "symbol": "sMgMsgThreeCardSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e60"
@@ -7767,7 +7767,7 @@
       "source": "0x20bc54c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e00",
+      "symbol": "sMgMsgThreeCardSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e00"
@@ -7777,7 +7777,7 @@
       "source": "0x20bc550",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f90",
+      "symbol": "sMgMsgThreeCardSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f90"
@@ -7787,7 +7787,7 @@
       "source": "0x20bc554",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e5c",
+      "symbol": "sMgMsgThreeCardSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e5c"
@@ -7807,7 +7807,7 @@
       "source": "0x20bc55c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e14",
+      "symbol": "sMgMsgFourCardSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e14"
@@ -7817,7 +7817,7 @@
       "source": "0x20bc560",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e2c",
+      "symbol": "sMgMsgFourCardSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e2c"
@@ -7827,7 +7827,7 @@
       "source": "0x20bc564",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ee0",
+      "symbol": "sMgMsgFourCardSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ee0"
@@ -7837,7 +7837,7 @@
       "source": "0x20bc568",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e30",
+      "symbol": "sMgMsgFourCardSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e30"
@@ -7857,7 +7857,7 @@
       "source": "0x20bc570",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba014",
+      "symbol": "sMgMsgFiveCardSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba014"
@@ -7867,7 +7867,7 @@
       "source": "0x20bc574",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba030",
+      "symbol": "sMgMsgFiveCardSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba030"
@@ -7877,7 +7877,7 @@
       "source": "0x20bc578",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fd0",
+      "symbol": "sMgMsgFiveCardSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fd0"
@@ -7887,7 +7887,7 @@
       "source": "0x20bc57c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ea0",
+      "symbol": "sMgMsgFiveCardSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ea0"
@@ -7907,7 +7907,7 @@
       "source": "0x20bc598",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e0c",
+      "symbol": "sMgMsgDrawSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e0c"
@@ -7917,7 +7917,7 @@
       "source": "0x20bc59c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fe0",
+      "symbol": "sMgMsgDrawSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fe0"
@@ -7927,7 +7927,7 @@
       "source": "0x20bc5a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f6c",
+      "symbol": "sMgMsgDrawSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f6c"
@@ -7937,7 +7937,7 @@
       "source": "0x20bc5a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f44",
+      "symbol": "sMgMsgDrawSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f44"
@@ -7957,7 +7957,7 @@
       "source": "0x20bc5ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ef8",
+      "symbol": "sMgMsgFullHouseSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ef8"
@@ -7967,7 +7967,7 @@
       "source": "0x20bc5b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fbc",
+      "symbol": "sMgMsgFullHouseSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fbc"
@@ -7977,7 +7977,7 @@
       "source": "0x20bc5b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba02c",
+      "symbol": "sMgMsgFullHouseSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba02c"
@@ -7987,7 +7987,7 @@
       "source": "0x20bc5b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e04",
+      "symbol": "sMgMsgFullHouseSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e04"
@@ -8007,7 +8007,7 @@
       "source": "0x20bc5c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9eec",
+      "symbol": "sMgMsgGameOverSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9eec"
@@ -8017,7 +8017,7 @@
       "source": "0x20bc5c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e94",
+      "symbol": "sMgMsgGameOverSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e94"
@@ -8027,7 +8027,7 @@
       "source": "0x20bc5c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fa4",
+      "symbol": "sMgMsgGameOverSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fa4"
@@ -8037,7 +8037,7 @@
       "source": "0x20bc5cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ef4",
+      "symbol": "sMgMsgGameOverSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ef4"
@@ -8057,7 +8057,7 @@
       "source": "0x20bc5e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e54",
+      "symbol": "sMgMsgLevelClearSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e54"
@@ -8067,7 +8067,7 @@
       "source": "0x20bc5ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e38",
+      "symbol": "sMgMsgLevelClearSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e38"
@@ -8077,7 +8077,7 @@
       "source": "0x20bc5f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e18",
+      "symbol": "sMgMsgLevelClearSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e18"
@@ -8087,7 +8087,7 @@
       "source": "0x20bc5f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e1c",
+      "symbol": "sMgMsgLevelClearSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e1c"
@@ -8107,7 +8107,7 @@
       "source": "0x20bc5fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fb4",
+      "symbol": "sMgMsgHiScoreSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fb4"
@@ -8117,7 +8117,7 @@
       "source": "0x20bc600",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f98",
+      "symbol": "sMgMsgHiScoreSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f98"
@@ -8127,7 +8127,7 @@
       "source": "0x20bc604",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f58",
+      "symbol": "sMgMsgHiScoreSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f58"
@@ -8137,7 +8137,7 @@
       "source": "0x20bc608",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f00",
+      "symbol": "sMgMsgHiScoreSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f00"
@@ -8157,7 +8157,7 @@
       "source": "0x20bc610",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f8c",
+      "symbol": "sMgMsgPerfectSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f8c"
@@ -8167,7 +8167,7 @@
       "source": "0x20bc614",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f38",
+      "symbol": "sMgMsgPerfectSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f38"
@@ -8177,7 +8177,7 @@
       "source": "0x20bc618",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ed8",
+      "symbol": "sMgMsgPerfectSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ed8"
@@ -8187,7 +8187,7 @@
       "source": "0x20bc61c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f94",
+      "symbol": "sMgMsgPerfectSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f94"
@@ -8207,7 +8207,7 @@
       "source": "0x20bc638",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f20",
+      "symbol": "sMgMsgResultHiScoreSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f20"
@@ -8217,7 +8217,7 @@
       "source": "0x20bc63c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fac",
+      "symbol": "sMgMsgResultHiScoreSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fac"
@@ -8227,7 +8227,7 @@
       "source": "0x20bc640",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba024",
+      "symbol": "sMgMsgResultHiScoreSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba024"
@@ -8237,7 +8237,7 @@
       "source": "0x20bc644",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f1c",
+      "symbol": "sMgMsgResultHiScoreSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f1c"
@@ -8257,7 +8257,7 @@
       "source": "0x20bc64c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e48",
+      "symbol": "sMgMsgQuitSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e48"
@@ -8267,7 +8267,7 @@
       "source": "0x20bc650",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f74",
+      "symbol": "sMgMsgQuitSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f74"
@@ -8277,7 +8277,7 @@
       "source": "0x20bc654",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f64",
+      "symbol": "sMgMsgQuitSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f64"
@@ -8287,7 +8287,7 @@
       "source": "0x20bc658",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e84",
+      "symbol": "sMgMsgQuitSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e84"
@@ -8307,7 +8307,7 @@
       "source": "0x20bc660",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba00c",
+      "symbol": "sMgMsgRetrySpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba00c"
@@ -8317,7 +8317,7 @@
       "source": "0x20bc664",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f34",
+      "symbol": "sMgMsgRetrySpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f34"
@@ -8327,7 +8327,7 @@
       "source": "0x20bc668",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f24",
+      "symbol": "sMgMsgRetrySpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f24"
@@ -8337,7 +8337,7 @@
       "source": "0x20bc66c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f3c",
+      "symbol": "sMgMsgRetrySpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f3c"
@@ -8357,7 +8357,7 @@
       "source": "0x20bc674",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fec",
+      "symbol": "sMgMsgStartSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fec"
@@ -8367,7 +8367,7 @@
       "source": "0x20bc678",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f08",
+      "symbol": "sMgMsgStartSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f08"
@@ -8377,7 +8377,7 @@
       "source": "0x20bc67c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ed0",
+      "symbol": "sMgMsgStartSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ed0"
@@ -8387,7 +8387,7 @@
       "source": "0x20bc680",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f84",
+      "symbol": "sMgMsgStartSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f84"
@@ -8407,7 +8407,7 @@
       "source": "0x20bc688",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9ecc",
+      "symbol": "sMgMsgLevelSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9ecc"
@@ -8417,7 +8417,7 @@
       "source": "0x20bc68c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9edc",
+      "symbol": "sMgMsgLevelSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9edc"
@@ -8427,7 +8427,7 @@
       "source": "0x20bc690",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f04",
+      "symbol": "sMgMsgLevelSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f04"
@@ -8437,7 +8437,7 @@
       "source": "0x20bc694",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e9c",
+      "symbol": "sMgMsgLevelSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e9c"
@@ -8457,7 +8457,7 @@
       "source": "0x20bc69c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e6c",
+      "symbol": "sMgMsgTooBadSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e6c"
@@ -8467,7 +8467,7 @@
       "source": "0x20bc6a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9fdc",
+      "symbol": "sMgMsgTooBadSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9fdc"
@@ -8477,7 +8477,7 @@
       "source": "0x20bc6a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e88",
+      "symbol": "sMgMsgTooBadSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e88"
@@ -8487,7 +8487,7 @@
       "source": "0x20bc6a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9e68",
+      "symbol": "sMgMsgTooBadSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9e68"
@@ -8507,7 +8507,7 @@
       "source": "0x20bc6b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f40",
+      "symbol": "sMgMsgYouWinSpritesSpanish",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f40"
@@ -8517,7 +8517,7 @@
       "source": "0x20bc6b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba000",
+      "symbol": "sMgMsgYouWinSpritesFrench",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba000"
@@ -8527,7 +8527,7 @@
       "source": "0x20bc6b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f30",
+      "symbol": "sMgMsgYouWinSpritesGerman",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f30"
@@ -8537,7 +8537,7 @@
       "source": "0x20bc6bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020b9f18",
+      "symbol": "sMgMsgYouWinSpritesItalian",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20b9f18"
@@ -9273,1121 +9273,1121 @@
       "target_address": "0x020b955c"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba944",
+      "symbol": "sMgMsgThreeCardFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba944"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba074",
+      "symbol": "sMgMsgFullHouseItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba074"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba914",
+      "symbol": "sMgMsgTwoPairGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba914"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bae8c",
+      "symbol": "sMgMsgDrawSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bae8c"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba5cc",
+      "symbol": "sMgMsgLikeItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba5cc"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba974",
+      "symbol": "sMgMsgFourCardSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba974"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb5e4",
+      "symbol": "sMgMsgLevelClearGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb5e4"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba8e4",
+      "symbol": "sMgMsgLevelClearItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba8e4"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbb1c",
+      "symbol": "sMgMsgTwoPairItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbb1c"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb9bc",
+      "symbol": "sMgMsgTwoPairSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb9bc"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba2b4",
+      "symbol": "sMgMsgLikeGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba2b4"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba5a4",
+      "symbol": "sMgMsgFourCardFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba5a4"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020badac",
+      "symbol": "sMgMsgFourCardItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20badac"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba2f4",
+      "symbol": "sMgMsgLikeSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba2f4"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bac94",
+      "symbol": "sMgMsgLevelClearFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bac94"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba884",
+      "symbol": "sMgMsgOnePairItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba884"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba8b4",
+      "symbol": "sMgMsgOnePairSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba8b4"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baccc",
+      "symbol": "sMgMsgTwoPairFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baccc"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba57c",
+      "symbol": "sMgMsgQuitSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba57c"
     },
     {
-      "section": ".data.data_ov004_020b9e00",
+      "section": ".data.sMgMsgThreeCardSpritesFrench",
       "source": "0x20b9e4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb50c",
+      "symbol": "sMgMsgSuperEsperSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb50c"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba254",
+      "symbol": "sMgMsgLevelClearSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba254"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba854",
+      "symbol": "sMgMsgOnePairFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba854"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bad3c",
+      "symbol": "sMgMsgThreeCardItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bad3c"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba2d4",
+      "symbol": "sMgMsgThreeCardSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba2d4"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bba14",
+      "symbol": "sMgMsgWhereItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bba14"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020babb4",
+      "symbol": "sMgMsgTooBadItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20babb4"
     },
     {
-      "section": ".data.data_ov004_020b9e54",
+      "section": ".data.sMgMsgLevelClearSpritesSpanish",
       "source": "0x20b9e6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb75c",
+      "symbol": "sMgMsgTooBadSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb75c"
     },
     {
-      "section": ".data.data_ov004_020b9e74",
+      "section": ".data.sMgMsgDislikeSpritesSpanish",
       "source": "0x20b9e74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba3d4",
+      "symbol": "sMgMsgDislikeSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba3d4"
     },
     {
-      "section": ".data.data_ov004_020b9e80",
+      "section": ".data.sMgMsgOnePairSpritesGerman",
       "source": "0x20b9e80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba554",
+      "symbol": "sMgMsgOnePairGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba554"
     },
     {
-      "section": ".data.data_ov004_020b9e80",
+      "section": ".data.sMgMsgOnePairSpritesGerman",
       "source": "0x20b9e84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba234",
+      "symbol": "sMgMsgQuitItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba234"
     },
     {
-      "section": ".data.data_ov004_020b9e80",
+      "section": ".data.sMgMsgOnePairSpritesGerman",
       "source": "0x20b9e88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba704",
+      "symbol": "sMgMsgTooBadGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba704"
     },
     {
-      "section": ".data.data_ov004_020b9e94",
+      "section": ".data.sMgMsgGameOverSpritesFrench",
       "source": "0x20b9e94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb2ac",
+      "symbol": "sMgMsgGameOverFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb2ac"
     },
     {
-      "section": ".data.data_ov004_020b9e9c",
+      "section": ".data.sMgMsgLevelSpritesItalian",
       "source": "0x20b9e9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bac5c",
+      "symbol": "sMgMsgLevelItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bac5c"
     },
     {
-      "section": ".data.data_ov004_020b9e9c",
+      "section": ".data.sMgMsgLevelSpritesItalian",
       "source": "0x20b9ea0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bae54",
+      "symbol": "sMgMsgFiveCardItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bae54"
     },
     {
-      "section": ".data.data_ov004_020b9eac",
+      "section": ".data.sMgMsgHateSpritesGerman",
       "source": "0x20b9eac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba154",
+      "symbol": "sMgMsgHateGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba154"
     },
     {
-      "section": ".data.data_ov004_020b9eac",
+      "section": ".data.sMgMsgHateSpritesGerman",
       "source": "0x20b9eb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb85c",
+      "symbol": "sMgMsgNoPairItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb85c"
     },
     {
-      "section": ".data.data_ov004_020b9eac",
+      "section": ".data.sMgMsgHateSpritesGerman",
       "source": "0x20b9eb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb90c",
+      "symbol": "sMgMsgTimeOverFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb90c"
     },
     {
-      "section": ".data.data_ov004_020b9ec0",
+      "section": ".data.sMgMsgLikeSpritesFrench",
       "source": "0x20b9ec0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba274",
+      "symbol": "sMgMsgLikeFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba274"
     },
     {
-      "section": ".data.data_ov004_020b9ec0",
+      "section": ".data.sMgMsgLikeSpritesFrench",
       "source": "0x20b9ec4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbb7c",
+      "symbol": "sMgMsgTimeOverItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbb7c"
     },
     {
-      "section": ".data.data_ov004_020b9ec0",
+      "section": ".data.sMgMsgLikeSpritesFrench",
       "source": "0x20b9ec8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb964",
+      "symbol": "sMgMsgWhereGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb964"
     },
     {
-      "section": ".data.data_ov004_020b9ec0",
+      "section": ".data.sMgMsgLikeSpritesFrench",
       "source": "0x20b9ecc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba52c",
+      "symbol": "sMgMsgLevelSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba52c"
     },
     {
-      "section": ".data.data_ov004_020b9ec0",
+      "section": ".data.sMgMsgLikeSpritesFrench",
       "source": "0x20b9ed0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baf6c",
+      "symbol": "sMgMsgStartGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baf6c"
     },
     {
-      "section": ".data.data_ov004_020b9ed8",
+      "section": ".data.sMgMsgPerfectSpritesGerman",
       "source": "0x20b9ed8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb0ac",
+      "symbol": "sMgMsgPerfectGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb0ac"
     },
     {
-      "section": ".data.data_ov004_020b9ed8",
+      "section": ".data.sMgMsgPerfectSpritesGerman",
       "source": "0x20b9edc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba7f4",
+      "symbol": "sMgMsgLevelFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba7f4"
     },
     {
-      "section": ".data.data_ov004_020b9ed8",
+      "section": ".data.sMgMsgPerfectSpritesGerman",
       "source": "0x20b9ee0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb22c",
+      "symbol": "sMgMsgFourCardGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb22c"
     },
     {
-      "section": ".data.data_ov004_020b9eec",
+      "section": ".data.sMgMsgGameOverSpritesSpanish",
       "source": "0x20b9eec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb36c",
+      "symbol": "sMgMsgGameOverSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb36c"
     },
     {
-      "section": ".data.data_ov004_020b9ef4",
+      "section": ".data.sMgMsgGameOverSpritesItalian",
       "source": "0x20b9ef4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb32c",
+      "symbol": "sMgMsgGameOverItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb32c"
     },
     {
-      "section": ".data.data_ov004_020b9ef4",
+      "section": ".data.sMgMsgGameOverSpritesItalian",
       "source": "0x20b9ef8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba094",
+      "symbol": "sMgMsgFullHouseSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba094"
     },
     {
-      "section": ".data.data_ov004_020b9f00",
+      "section": ".data.sMgMsgHiScoreSpritesItalian",
       "source": "0x20b9f00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba9d4",
+      "symbol": "sMgMsgHiScoreItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba9d4"
     },
     {
-      "section": ".data.data_ov004_020b9f00",
+      "section": ".data.sMgMsgHiScoreSpritesItalian",
       "source": "0x20b9f04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba504",
+      "symbol": "sMgMsgLevelGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba504"
     },
     {
-      "section": ".data.data_ov004_020b9f00",
+      "section": ".data.sMgMsgHiScoreSpritesItalian",
       "source": "0x20b9f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb47c",
+      "symbol": "sMgMsgStartFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb47c"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba0f4",
+      "symbol": "sMgMsgGoalSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba0f4"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baa34",
+      "symbol": "sMgMsgEsperFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baa34"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bafec",
+      "symbol": "sMgMsgYouWinItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bafec"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba644",
+      "symbol": "sMgMsgResultHiScoreItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba644"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baa64",
+      "symbol": "sMgMsgResultHiScoreSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baa64"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bad74",
+      "symbol": "sMgMsgRetryGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bad74"
     },
     {
-      "section": ".data.data_ov004_020b9f10",
+      "section": ".data.sMgMsgGoalSpritesSpanish",
       "source": "0x20b9f28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbac4",
+      "symbol": "sMgMsgWhereFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbac4"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbdec",
+      "symbol": "sMgMsgYouWinGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbdec"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bad04",
+      "symbol": "sMgMsgRetryFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bad04"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bab0c",
+      "symbol": "sMgMsgPerfectFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bab0c"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bade4",
+      "symbol": "sMgMsgRetryItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bade4"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baa9c",
+      "symbol": "sMgMsgYouWinSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baa9c"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba9a4",
+      "symbol": "sMgMsgDrawItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba9a4"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba114",
+      "symbol": "sMgMsgHateFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba114"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba674",
+      "symbol": "sMgMsgNoPairGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba674"
     },
     {
-      "section": ".data.data_ov004_020b9f30",
+      "section": ".data.sMgMsgYouWinSpritesGerman",
       "source": "0x20b9f50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbe5c",
+      "symbol": "sMgMsgTimeOverGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbe5c"
     },
     {
-      "section": ".data.data_ov004_020b9f58",
+      "section": ".data.sMgMsgHiScoreSpritesGerman",
       "source": "0x20b9f58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb62c",
+      "symbol": "sMgMsgHiScoreGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb62c"
     },
     {
-      "section": ".data.data_ov004_020b9f64",
+      "section": ".data.sMgMsgQuitSpritesGerman",
       "source": "0x20b9f64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bac24",
+      "symbol": "sMgMsgQuitGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bac24"
     },
     {
-      "section": ".data.data_ov004_020b9f64",
+      "section": ".data.sMgMsgQuitSpritesGerman",
       "source": "0x20b9f68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbecc",
+      "symbol": "sMgMsgWhereSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbecc"
     },
     {
-      "section": ".data.data_ov004_020b9f64",
+      "section": ".data.sMgMsgQuitSpritesGerman",
       "source": "0x20b9f6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbcac",
+      "symbol": "sMgMsgDrawGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbcac"
     },
     {
-      "section": ".data.data_ov004_020b9f64",
+      "section": ".data.sMgMsgQuitSpritesGerman",
       "source": "0x20b9f70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baad4",
+      "symbol": "sMgMsgGoalFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baad4"
     },
     {
-      "section": ".data.data_ov004_020b9f64",
+      "section": ".data.sMgMsgQuitSpritesGerman",
       "source": "0x20b9f74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bab7c",
+      "symbol": "sMgMsgQuitFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bab7c"
     },
     {
-      "section": ".data.data_ov004_020b9f80",
+      "section": ".data.sMgMsgGoalSpritesGerman",
       "source": "0x20b9f80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba0d4",
+      "symbol": "sMgMsgGoalGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba0d4"
     },
     {
-      "section": ".data.data_ov004_020b9f80",
+      "section": ".data.sMgMsgGoalSpritesGerman",
       "source": "0x20b9f84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba6a4",
+      "symbol": "sMgMsgStartItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba6a4"
     },
     {
-      "section": ".data.data_ov004_020b9f8c",
+      "section": ".data.sMgMsgPerfectSpritesSpanish",
       "source": "0x20b9f8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb12c",
+      "symbol": "sMgMsgPerfectSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb12c"
     },
     {
-      "section": ".data.data_ov004_020b9f8c",
+      "section": ".data.sMgMsgPerfectSpritesSpanish",
       "source": "0x20b9f90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb1ec",
+      "symbol": "sMgMsgThreeCardGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb1ec"
     },
     {
-      "section": ".data.data_ov004_020b9f8c",
+      "section": ".data.sMgMsgPerfectSpritesSpanish",
       "source": "0x20b9f94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb0ec",
+      "symbol": "sMgMsgPerfectItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb0ec"
     },
     {
-      "section": ".data.data_ov004_020b9f8c",
+      "section": ".data.sMgMsgPerfectSpritesSpanish",
       "source": "0x20b9f98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbd14",
+      "symbol": "sMgMsgHiScoreFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbd14"
     },
     {
-      "section": ".data.data_ov004_020b9f8c",
+      "section": ".data.sMgMsgPerfectSpritesSpanish",
       "source": "0x20b9f9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba394",
+      "symbol": "sMgMsgDislikeGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba394"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fa4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb2ec",
+      "symbol": "sMgMsgGameOverGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb2ec"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fa8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb6bc",
+      "symbol": "sMgMsgEsperSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb6bc"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbbdc",
+      "symbol": "sMgMsgResultHiScoreFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbbdc"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba194",
+      "symbol": "sMgMsgHateItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba194"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baa04",
+      "symbol": "sMgMsgHiScoreSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baa04"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fb8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb8b4",
+      "symbol": "sMgMsgSuperEsperItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb8b4"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba034",
+      "symbol": "sMgMsgFullHouseFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba034"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba794",
+      "symbol": "sMgMsgGoalItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba794"
     },
     {
-      "section": ".data.data_ov004_020b9fa4",
+      "section": ".data.sMgMsgGameOverSpritesGerman",
       "source": "0x20b9fc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba054",
+      "symbol": "sMgMsgNoPairSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba054"
     },
     {
-      "section": ".data.data_ov004_020b9fcc",
+      "section": ".data.sMgMsgHateSpritesSpanish",
       "source": "0x20b9fcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba1b4",
+      "symbol": "sMgMsgHateSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba1b4"
     },
     {
-      "section": ".data.data_ov004_020b9fcc",
+      "section": ".data.sMgMsgHateSpritesSpanish",
       "source": "0x20b9fd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba61c",
+      "symbol": "sMgMsgFiveCardGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba61c"
     },
     {
-      "section": ".data.data_ov004_020b9fcc",
+      "section": ".data.sMgMsgHateSpritesSpanish",
       "source": "0x20b9fd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bbd7c",
+      "symbol": "sMgMsgSuperEsperGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bbd7c"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9fdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baf34",
+      "symbol": "sMgMsgTooBadFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baf34"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9fe0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bae1c",
+      "symbol": "sMgMsgDrawFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bae1c"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9fe4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba374",
+      "symbol": "sMgMsgLoveItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba374"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9fe8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba314",
+      "symbol": "sMgMsgLoveFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba314"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9fec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bafac",
+      "symbol": "sMgMsgStartSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bafac"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9ff0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba294",
+      "symbol": "sMgMsgDislikeFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba294"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9ff4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba3f4",
+      "symbol": "sMgMsgNoPairFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba3f4"
     },
     {
-      "section": ".data.data_ov004_020b9fdc",
+      "section": ".data.sMgMsgTooBadSpritesFrench",
       "source": "0x20b9ff8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb7ac",
+      "symbol": "sMgMsgEsperGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb7ac"
     },
     {
-      "section": ".data.data_ov004_020ba000",
+      "section": ".data.sMgMsgYouWinSpritesFrench",
       "source": "0x20ba000",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba6d4",
+      "symbol": "sMgMsgYouWinFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba6d4"
     },
     {
-      "section": ".data.data_ov004_020ba000",
+      "section": ".data.sMgMsgYouWinSpritesFrench",
       "source": "0x20ba004",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba3b4",
+      "symbol": "sMgMsgLoveSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba3b4"
     },
     {
-      "section": ".data.data_ov004_020ba000",
+      "section": ".data.sMgMsgYouWinSpritesFrench",
       "source": "0x20ba008",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba0b4",
+      "symbol": "sMgMsgDislikeItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba0b4"
     },
     {
-      "section": ".data.data_ov004_020ba000",
+      "section": ".data.sMgMsgYouWinSpritesFrench",
       "source": "0x20ba00c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baefc",
+      "symbol": "sMgMsgRetrySpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baefc"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba014",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020baec4",
+      "symbol": "sMgMsgFiveCardSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20baec4"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba018",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bba6c",
+      "symbol": "sMgMsgSuperEsperFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bba6c"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba01c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba334",
+      "symbol": "sMgMsgLoveGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba334"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba020",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb804",
+      "symbol": "sMgMsgEsperItalianSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb804"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba024",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb3ec",
+      "symbol": "sMgMsgResultHiScoreGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb3ec"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba028",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb26c",
+      "symbol": "sMgMsgTimeOverSpanishSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb26c"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba02c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bb4c4",
+      "symbol": "sMgMsgFullHouseGermanSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20bb4c4"
     },
     {
-      "section": ".data.data_ov004_020ba014",
+      "section": ".data.sMgMsgFiveCardSpritesSpanish",
       "source": "0x20ba030",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020ba5f4",
+      "symbol": "sMgMsgFiveCardFrenchSprite0",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x20ba5f4"

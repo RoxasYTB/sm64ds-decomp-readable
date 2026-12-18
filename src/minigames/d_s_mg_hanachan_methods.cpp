@@ -151,14 +151,14 @@ extern "C" {
 /* This TU's own functions. */
 
 extern OamAttr *sWigglerSprites[];
-OamAttr data_ov006_021375b8[1] = {{0x00f0, 0x81f0, 0x3104, 0xffff}};
-OamAttr data_ov006_021375b0[1] = {{0x00f8, 0x41f8, 0x305e, 0xffff}};
-OamAttr data_ov006_021375a8[1] = {{0x00f8, 0x41f8, 0x301e, 0xffff}};
-OamAttr *sHanaWigglerTargetSprites[] = {data_ov006_021375b8, data_ov006_021375b0,
-                                        data_ov006_021375a8};
-OamAttr data_ov006_02137598[1] = {{0x40f8, 0x81f0, 0x314a, 0xffff}};
-OamAttr data_ov006_02137590[1] = {{0x40f8, 0x81f0, 0x310a, 0xffff}};
-OamAttr *sHanaWigglerFieldSprites[] = {data_ov006_02137598, data_ov006_02137590};
+OamAttr sHanaWigglerTargetSprite0[1] = {{0x00f0, 0x81f0, 0x3104, 0xffff}};
+OamAttr sHanaWigglerTargetSprite1[1] = {{0x00f8, 0x41f8, 0x305e, 0xffff}};
+OamAttr sHanaWigglerTargetSprite2[1] = {{0x00f8, 0x41f8, 0x301e, 0xffff}};
+OamAttr *sHanaWigglerTargetSprites[] = {sHanaWigglerTargetSprite0, sHanaWigglerTargetSprite1,
+                                        sHanaWigglerTargetSprite2};
+OamAttr sHanaWigglerFieldSprite0[1] = {{0x40f8, 0x81f0, 0x314a, 0xffff}};
+OamAttr sHanaWigglerFieldSprite1[1] = {{0x40f8, 0x81f0, 0x310a, 0xffff}};
+OamAttr *sHanaWigglerFieldSprites[] = {sHanaWigglerFieldSprite0, sHanaWigglerFieldSprite1};
 
 /* The per-language text sprites, in GetGameLanguage order. */
 extern OamAttr *sMgTextSpritesEnglish[];
@@ -1938,9 +1938,9 @@ OamAttr *data_ov006_021374ac = data_ov006_021374b0;
 extern OamAttr *data_ov006_021374e8;
 OamAttr data_ov006_021374f8[1] = {{0x80e0, 0xc1f0, 0x1006, 0xffff}};
 OamAttr *data_ov006_021374f4 = data_ov006_021374f8;
-OamAttr data_ov006_021375d4[1] = {{0x80e8, 0xc1f0, 0x010e, 0xffff}};
-OamAttr data_ov006_021375cc[1] = {{0x80e8, 0xc1f0, 0x1112, 0xffff}};
-OamAttr *sHanaBackgroundPartsB[] = {data_ov006_021375d4, data_ov006_021375cc};
+OamAttr sHanaBackgroundPartB0[1] = {{0x80e8, 0xc1f0, 0x010e, 0xffff}};
+OamAttr sHanaBackgroundPartB1[1] = {{0x80e8, 0xc1f0, 0x1112, 0xffff}};
+OamAttr *sHanaBackgroundPartsB[] = {sHanaBackgroundPartB0, sHanaBackgroundPartB1};
 
 OamAttr *sWigglerSprites[11] = {
     data_ov006_021374b8,

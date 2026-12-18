@@ -171,32 +171,32 @@ extern int Mg_GetMusicMode(void);
 extern int Mg_GetMusicTrack(void);
 extern int sMgPaintWord;
 extern int sMgTopScreenYOffset;
-extern int data_ov006_021347cc[];
-extern int data_ov006_021347c0[];
-extern int data_ov006_021347c4[];
-extern int data_ov006_021347d0[];
-extern int data_ov006_021347c8[];
+extern int sMgMenuItem0SpritesEnglish[];
+extern int sMgMenuItem0SpritesSpanish[];
+extern int sMgMenuItem0SpritesFrench[];
+extern int sMgMenuItem0SpritesGerman[];
+extern int sMgMenuItem0SpritesItalian[];
 int *sMgMenuItem0SpritesByLanguage[] = {
-    data_ov006_021347cc, data_ov006_021347c0, data_ov006_021347c4,
-    data_ov006_021347d0, data_ov006_021347c8,
+    sMgMenuItem0SpritesEnglish, sMgMenuItem0SpritesSpanish, sMgMenuItem0SpritesFrench,
+    sMgMenuItem0SpritesGerman, sMgMenuItem0SpritesItalian,
 };
-extern int data_ov006_0213491c[];
-extern int data_ov006_02134914[];
-extern int data_ov006_02134918[];
-extern int data_ov006_02134924[];
-extern int data_ov006_02134920[];
+extern int sMgMenuItem1SpritesEnglish[];
+extern int sMgMenuItem1SpritesSpanish[];
+extern int sMgMenuItem1SpritesFrench[];
+extern int sMgMenuItem1SpritesGerman[];
+extern int sMgMenuItem1SpritesItalian[];
 int *sMgMenuItem1SpritesByLanguage[] = {
-    data_ov006_0213491c, data_ov006_02134914, data_ov006_02134918,
-    data_ov006_02134924, data_ov006_02134920,
+    sMgMenuItem1SpritesEnglish, sMgMenuItem1SpritesSpanish, sMgMenuItem1SpritesFrench,
+    sMgMenuItem1SpritesGerman, sMgMenuItem1SpritesItalian,
 };
-extern int data_ov006_02134a0c[];
-extern int data_ov006_02134a04[];
-extern int data_ov006_02134a08[];
-extern int data_ov006_02134a10[];
-extern int data_ov006_02134a00[];
+extern int sMgMenuItem2SpritesEnglish[];
+extern int sMgMenuItem2SpritesSpanish[];
+extern int sMgMenuItem2SpritesFrench[];
+extern int sMgMenuItem2SpritesGerman[];
+extern int sMgMenuItem2SpritesItalian[];
 int *sMgMenuItem2SpritesByLanguage[] = {
-    data_ov006_02134a0c, data_ov006_02134a04, data_ov006_02134a08,
-    data_ov006_02134a10, data_ov006_02134a00,
+    sMgMenuItem2SpritesEnglish, sMgMenuItem2SpritesSpanish, sMgMenuItem2SpritesFrench,
+    sMgMenuItem2SpritesGerman, sMgMenuItem2SpritesItalian,
 };
 extern OamAttr *data_ov006_021346bc;
 extern u8 gMainScreenLayers;

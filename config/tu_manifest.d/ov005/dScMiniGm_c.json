@@ -238,181 +238,181 @@
       "evidence": "eight tab sprite lists"
     },
     {
-      "symbol": "data_ov005_020c2c48",
+      "symbol": "sMiniGmGroupTab6",
       "address": "0x020c2c48",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2c90",
+      "symbol": "sMiniGmGroupTab1",
       "address": "0x020c2c90",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2cd8",
+      "symbol": "sMiniGmGroupTab4",
       "address": "0x020c2cd8",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2d20",
+      "symbol": "sMiniGmGroupTab3",
       "address": "0x020c2d20",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2d68",
+      "symbol": "sMiniGmGroupTab2",
       "address": "0x020c2d68",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2db0",
+      "symbol": "sMiniGmGroupTab5",
       "address": "0x020c2db0",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2df8",
+      "symbol": "sMiniGmGroupTab0",
       "address": "0x020c2df8",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2e40",
+      "symbol": "sMiniGmGroupTab7",
       "address": "0x020c2e40",
       "size": "0x48",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2e8c",
+      "symbol": "sMiniGmExitButtonOam",
       "address": "0x020c2e8c",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2e94",
+      "symbol": "sMiniGmPageArrow1",
       "address": "0x020c2e94",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2e9c",
+      "symbol": "sMiniGmPageArrow0",
       "address": "0x020c2e9c",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2eac",
+      "symbol": "sMiniGmDigit9",
       "address": "0x020c2eac",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2eb4",
+      "symbol": "sMiniGmDigit8",
       "address": "0x020c2eb4",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2ebc",
+      "symbol": "sMiniGmDigit7",
       "address": "0x020c2ebc",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2ec4",
+      "symbol": "sMiniGmDigit6",
       "address": "0x020c2ec4",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2ecc",
+      "symbol": "sMiniGmDigit5",
       "address": "0x020c2ecc",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2ed4",
+      "symbol": "sMiniGmDigit4",
       "address": "0x020c2ed4",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2edc",
+      "symbol": "sMiniGmDigit3",
       "address": "0x020c2edc",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2ee4",
+      "symbol": "sMiniGmDigit2",
       "address": "0x020c2ee4",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2eec",
+      "symbol": "sMiniGmDigit1",
       "address": "0x020c2eec",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2ef4",
+      "symbol": "sMiniGmDigit0",
       "address": "0x020c2ef4",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f24",
+      "symbol": "sMiniGmRecordLabel4",
       "address": "0x020c2f24",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f2c",
+      "symbol": "sMiniGmRecordLabel3",
       "address": "0x020c2f2c",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f34",
+      "symbol": "sMiniGmRecordLabel2",
       "address": "0x020c2f34",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f3c",
+      "symbol": "sMiniGmRecordLabel1",
       "address": "0x020c2f3c",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f44",
+      "symbol": "sMiniGmRecordLabel0",
       "address": "0x020c2f44",
       "size": "0x8",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f68",
+      "symbol": "sMiniGmNewBadgeSprite0",
       "address": "0x020c2f68",
       "size": "0x10",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f78",
+      "symbol": "sMiniGmNewBadgeSprite1",
       "address": "0x020c2f78",
       "size": "0x10",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2f8c",
+      "symbol": "sMiniGmSavingCaptionOam",
       "address": "0x020c2f8c",
       "size": "0x40",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov005_020c2fd0",
+      "symbol": "sMiniGmCaptionOam",
       "address": "0x020c2fd0",
       "size": "0x50",
       "evidence": "caption OAM list; 0xffff terminator then 16 zero bytes to the end of .data"
@@ -504,7 +504,7 @@
       "source": "0x020c2c28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2df8",
+      "symbol": "sMiniGmGroupTab0",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2df8"
@@ -514,7 +514,7 @@
       "source": "0x020c2c2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2c90",
+      "symbol": "sMiniGmGroupTab1",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2c90"
@@ -524,7 +524,7 @@
       "source": "0x020c2c30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2d68",
+      "symbol": "sMiniGmGroupTab2",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2d68"
@@ -534,7 +534,7 @@
       "source": "0x020c2c34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2d20",
+      "symbol": "sMiniGmGroupTab3",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2d20"
@@ -544,7 +544,7 @@
       "source": "0x020c2c38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2cd8",
+      "symbol": "sMiniGmGroupTab4",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2cd8"
@@ -554,7 +554,7 @@
       "source": "0x020c2c3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2db0",
+      "symbol": "sMiniGmGroupTab5",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2db0"
@@ -564,7 +564,7 @@
       "source": "0x020c2c40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2c48",
+      "symbol": "sMiniGmGroupTab6",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2c48"
@@ -574,7 +574,7 @@
       "source": "0x020c2c44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2e40",
+      "symbol": "sMiniGmGroupTab7",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2e40"
@@ -584,7 +584,7 @@
       "source": "0x020c2e88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2e8c",
+      "symbol": "sMiniGmExitButtonOam",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2e8c"
@@ -594,7 +594,7 @@
       "source": "0x020c2ea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2e9c",
+      "symbol": "sMiniGmPageArrow0",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2e9c"
@@ -604,7 +604,7 @@
       "source": "0x020c2ea8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2e94",
+      "symbol": "sMiniGmPageArrow1",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2e94"
@@ -614,7 +614,7 @@
       "source": "0x020c2efc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2ef4",
+      "symbol": "sMiniGmDigit0",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2ef4"
@@ -624,7 +624,7 @@
       "source": "0x020c2f00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2eec",
+      "symbol": "sMiniGmDigit1",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2eec"
@@ -634,7 +634,7 @@
       "source": "0x020c2f04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2ee4",
+      "symbol": "sMiniGmDigit2",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2ee4"
@@ -644,7 +644,7 @@
       "source": "0x020c2f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2edc",
+      "symbol": "sMiniGmDigit3",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2edc"
@@ -654,7 +654,7 @@
       "source": "0x020c2f0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2ed4",
+      "symbol": "sMiniGmDigit4",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2ed4"
@@ -664,7 +664,7 @@
       "source": "0x020c2f10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2ecc",
+      "symbol": "sMiniGmDigit5",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2ecc"
@@ -674,7 +674,7 @@
       "source": "0x020c2f14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2ec4",
+      "symbol": "sMiniGmDigit6",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2ec4"
@@ -684,7 +684,7 @@
       "source": "0x020c2f18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2ebc",
+      "symbol": "sMiniGmDigit7",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2ebc"
@@ -694,7 +694,7 @@
       "source": "0x020c2f1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2eb4",
+      "symbol": "sMiniGmDigit8",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2eb4"
@@ -704,7 +704,7 @@
       "source": "0x020c2f20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2eac",
+      "symbol": "sMiniGmDigit9",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2eac"
@@ -714,7 +714,7 @@
       "source": "0x020c2f4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f44",
+      "symbol": "sMiniGmRecordLabel0",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f44"
@@ -724,7 +724,7 @@
       "source": "0x020c2f50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f3c",
+      "symbol": "sMiniGmRecordLabel1",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f3c"
@@ -734,7 +734,7 @@
       "source": "0x020c2f54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f34",
+      "symbol": "sMiniGmRecordLabel2",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f34"
@@ -744,7 +744,7 @@
       "source": "0x020c2f58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f2c",
+      "symbol": "sMiniGmRecordLabel3",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f2c"
@@ -754,7 +754,7 @@
       "source": "0x020c2f5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f24",
+      "symbol": "sMiniGmRecordLabel4",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f24"
@@ -764,7 +764,7 @@
       "source": "0x020c2f60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f68",
+      "symbol": "sMiniGmNewBadgeSprite0",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f68"
@@ -774,7 +774,7 @@
       "source": "0x020c2f64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f78",
+      "symbol": "sMiniGmNewBadgeSprite1",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f78"
@@ -784,7 +784,7 @@
       "source": "0x020c2f88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2f8c",
+      "symbol": "sMiniGmSavingCaptionOam",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2f8c"
@@ -794,7 +794,7 @@
       "source": "0x020c2fcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov005_020c2fd0",
+      "symbol": "sMiniGmCaptionOam",
       "addend": 0,
       "target_module": "ov005",
       "target_address": "0x020c2fd0"

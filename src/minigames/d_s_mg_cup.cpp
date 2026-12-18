@@ -934,25 +934,25 @@ OamAttr data_ov006_0213a18c[12] = {
     {0x40fc, 0x41df, 0x05c8, 0x0000}, {0x40fc, 0x01ff, 0x05cc, 0x0000},
     {0x00fc, 0x000f, 0x05ce, 0x0000}, {0x00ea, 0x8001, 0x251c, 0xffff},
 };
-AnimStep data_ov006_02139dbc[] = {{data_ov006_02139e74, 0}};
-AnimStep data_ov006_02139e9c[] = {
+AnimStep sCupAnim0[] = {{data_ov006_02139e74, 0}};
+AnimStep sCupAnim1[] = {
     {data_ov006_02139e74, 1}, {data_ov006_0213a13c, 3}, {data_ov006_02139dc4, 3},
     {data_ov006_02139de4, 3}, {data_ov006_02139dd4, 0},
 };
-AnimStep data_ov006_02139ec4[] = {
+AnimStep sCupAnim2[] = {
     {data_ov006_02139dd4, 1}, {data_ov006_02139de4, 3}, {data_ov006_02139dc4, 3},
     {data_ov006_0213a13c, 3}, {data_ov006_02139e74, 0},
 };
-AnimStep data_ov006_02139db4[] = {{data_ov006_02139fdc, 0}};
-AnimStep data_ov006_02139e4c[] = {
+AnimStep sCupAnim3[] = {{data_ov006_02139fdc, 0}};
+AnimStep sCupAnim4[] = {
     {data_ov006_02139fdc, 1}, {data_ov006_0213a18c, 3}, {data_ov006_02139e2c, 3},
     {data_ov006_02139e0c, 3}, {data_ov006_02139dd4, 0},
 };
-AnimStep data_ov006_0213a274[] = {
+AnimStep sCupAnim5[] = {
     {data_ov006_02139dd4, 1},
     {data_ov006_02139e0c, 3},
 };
-AnimStep data_ov006_0213a1ec[] = {
+AnimStep sCupAnim6[] = {
     {data_ov006_02139dd4, 1}, {data_ov006_02139e0c, 3},  {data_ov006_02139e2c, 3},
     {data_ov006_0213a18c, 3}, {data_ov006_0213a01c, 45}, {data_ov006_0213a064, 3},
     {data_ov006_0213a0ac, 3}, {data_ov006_0213a0f4, 3},  {data_ov006_0213a0ac, 3},
@@ -976,8 +976,8 @@ RestPos sCupHomePositions[3] = {
 IdxPair sCupSwapFirst[3] = {{0, 1}, {1, 2}, {0, 2}};
 
 AnimStep *sCupAnimTable[7] = {
-    data_ov006_02139dbc, data_ov006_02139e9c, data_ov006_02139ec4, data_ov006_02139db4,
-    data_ov006_02139e4c, data_ov006_0213a274, data_ov006_0213a1ec,
+    sCupAnim0, sCupAnim1, sCupAnim2, sCupAnim3,
+    sCupAnim4, sCupAnim5, sCupAnim6,
 };
 
 /* Single-sprite effect templates in sCupFxSprites index order. */

@@ -107,13 +107,13 @@
       "end": "0x02137500"
     },
     {
-      "name": ".data.data_ov006_02137590",
+      "name": ".data.sHanaWigglerFieldSprite1",
       "input_section": ".data",
       "start": "0x02137590",
       "end": "0x02137598"
     },
     {
-      "name": ".data.data_ov006_02137598",
+      "name": ".data.sHanaWigglerFieldSprite0",
       "input_section": ".data",
       "start": "0x02137598",
       "end": "0x021375a0"
@@ -125,19 +125,19 @@
       "end": "0x021375a8"
     },
     {
-      "name": ".data.data_ov006_021375a8",
+      "name": ".data.sHanaWigglerTargetSprite2",
       "input_section": ".data",
       "start": "0x021375a8",
       "end": "0x021375b0"
     },
     {
-      "name": ".data.data_ov006_021375b0",
+      "name": ".data.sHanaWigglerTargetSprite1",
       "input_section": ".data",
       "start": "0x021375b0",
       "end": "0x021375b8"
     },
     {
-      "name": ".data.data_ov006_021375b8",
+      "name": ".data.sHanaWigglerTargetSprite0",
       "input_section": ".data",
       "start": "0x021375b8",
       "end": "0x021375c0"
@@ -149,13 +149,13 @@
       "end": "0x021375cc"
     },
     {
-      "name": ".data.data_ov006_021375cc",
+      "name": ".data.sHanaBackgroundPartB1",
       "input_section": ".data",
       "start": "0x021375cc",
       "end": "0x021375d4"
     },
     {
-      "name": ".data.data_ov006_021375d4",
+      "name": ".data.sHanaBackgroundPartB0",
       "input_section": ".data",
       "start": "0x021375d4",
       "end": "0x021375dc"
@@ -965,49 +965,49 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02137590",
+      "symbol": "sHanaWigglerFieldSprite1",
       "address": "0x02137590",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02137598",
+      "symbol": "sHanaWigglerFieldSprite0",
       "address": "0x02137598",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021375a8",
+      "symbol": "sHanaWigglerTargetSprite2",
       "address": "0x021375a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021375b0",
+      "symbol": "sHanaWigglerTargetSprite1",
       "address": "0x021375b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021375b8",
+      "symbol": "sHanaWigglerTargetSprite0",
       "address": "0x021375b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021375cc",
+      "symbol": "sHanaBackgroundPartB1",
       "address": "0x021375cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021375d4",
+      "symbol": "sHanaBackgroundPartB0",
       "address": "0x021375d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1750,7 +1750,7 @@
       "source": "0x021375a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02137590",
+      "symbol": "sHanaWigglerFieldSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02137590"
@@ -1760,7 +1760,7 @@
       "source": "0x021375a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02137598",
+      "symbol": "sHanaWigglerFieldSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02137598"
@@ -1770,7 +1770,7 @@
       "source": "0x021375c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021375a8",
+      "symbol": "sHanaWigglerTargetSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021375a8"
@@ -1780,7 +1780,7 @@
       "source": "0x021375c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021375b0",
+      "symbol": "sHanaWigglerTargetSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021375b0"
@@ -1790,7 +1790,7 @@
       "source": "0x021375c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021375b8",
+      "symbol": "sHanaWigglerTargetSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021375b8"
@@ -1800,7 +1800,7 @@
       "source": "0x021375e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021375cc",
+      "symbol": "sHanaBackgroundPartB1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021375cc"
@@ -1810,7 +1810,7 @@
       "source": "0x021375dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021375d4",
+      "symbol": "sHanaBackgroundPartB0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021375d4"
@@ -2110,14 +2110,14 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02137590",
+          "section": ".data.sHanaWigglerFieldSprite1",
           "start": "0x02137590",
           "end": "0x02137598",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02137598",
+          "section": ".data.sHanaWigglerFieldSprite0",
           "start": "0x02137598",
           "end": "0x021375a0",
           "differingBytes": 0,
@@ -2131,21 +2131,21 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021375a8",
+          "section": ".data.sHanaWigglerTargetSprite2",
           "start": "0x021375a8",
           "end": "0x021375b0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021375b0",
+          "section": ".data.sHanaWigglerTargetSprite1",
           "start": "0x021375b0",
           "end": "0x021375b8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021375b8",
+          "section": ".data.sHanaWigglerTargetSprite0",
           "start": "0x021375b8",
           "end": "0x021375c0",
           "differingBytes": 0,
@@ -2159,14 +2159,14 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021375cc",
+          "section": ".data.sHanaBackgroundPartB1",
           "start": "0x021375cc",
           "end": "0x021375d4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021375d4",
+          "section": ".data.sHanaBackgroundPartB0",
           "start": "0x021375d4",
           "end": "0x021375dc",
           "differingBytes": 0,
@@ -2398,7 +2398,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02137590",
+            "section": ".data.sHanaWigglerFieldSprite1",
             "original": [
               9
             ],
@@ -2407,7 +2407,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02137598",
+            "section": ".data.sHanaWigglerFieldSprite0",
             "original": [
               10
             ],
@@ -2425,7 +2425,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021375a8",
+            "section": ".data.sHanaWigglerTargetSprite2",
             "original": [
               11
             ],
@@ -2434,7 +2434,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021375b0",
+            "section": ".data.sHanaWigglerTargetSprite1",
             "original": [
               14
             ],
@@ -2443,7 +2443,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021375b8",
+            "section": ".data.sHanaWigglerTargetSprite0",
             "original": [
               15
             ],
@@ -2461,7 +2461,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021375cc",
+            "section": ".data.sHanaBackgroundPartB1",
             "original": [
               223
             ],
@@ -2470,7 +2470,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021375d4",
+            "section": ".data.sHanaBackgroundPartB0",
             "original": [
               222
             ],

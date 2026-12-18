@@ -44,23 +44,23 @@ extern "C" {
 extern OamAttr *sCardObjSprites[];
 extern OamAttr *sMgCardSprites[];
 extern void Hud_RenderSprite(OamAttr *sprite, int x, int y, int a3, int a4);
-extern "C" void *data_ov006_021369ec[];
-extern "C" void *data_ov006_021369b0[];
-extern "C" void *data_ov006_02136974[];
-extern "C" void *data_ov006_0213509c[];
-extern "C" void *data_ov006_02135018[];
-extern "C" void *data_ov006_02134fdc[];
+extern "C" void *sCardPayoutHighlightRow0Sprites[];
+extern "C" void *sCardPayoutHighlightRow1Sprites[];
+extern "C" void *sCardPayoutHighlightRow2Sprites[];
+extern "C" void *sCardPayoutHighlightRow3Sprites[];
+extern "C" void *sCardPayoutHighlightRow4Sprites[];
+extern "C" void *sCardPayoutHighlightRow5Sprites[];
 int sCardFaceWeights[6] = {5, 5, 5, 5, 5, 5};
 OamAttr **sCardPayoutHighlightSprites[] = {
-    (OamAttr **)data_ov006_021369ec, (OamAttr **)data_ov006_021369b0,
-    (OamAttr **)data_ov006_02136974, (OamAttr **)data_ov006_0213509c,
-    (OamAttr **)data_ov006_02135018, (OamAttr **)data_ov006_02134fdc};
+    (OamAttr **)sCardPayoutHighlightRow0Sprites, (OamAttr **)sCardPayoutHighlightRow1Sprites,
+    (OamAttr **)sCardPayoutHighlightRow2Sprites, (OamAttr **)sCardPayoutHighlightRow3Sprites,
+    (OamAttr **)sCardPayoutHighlightRow4Sprites, (OamAttr **)sCardPayoutHighlightRow5Sprites};
 int sCardHandPayouts[7] = {0, 2, 3, 4, 6, 8, 16};
 unsigned short sCardFaceSprites[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
                                        8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
-extern "C" OamAttr data_ov006_02134074[];
-extern "C" OamAttr data_ov006_02134124[];
-OamAttr *sCardHudSprites[] = {data_ov006_02134074, data_ov006_02134124};
+extern "C" OamAttr sCardHudSprite0[];
+extern "C" OamAttr sCardHudSprite1[];
+OamAttr *sCardHudSprites[] = {sCardHudSprite0, sCardHudSprite1};
 extern int sCardSelectLocked[];
 extern int sCardSwapRequested;
 extern int data_ov006_02141770;
@@ -1540,7 +1540,7 @@ OamAttr data_ov006_0213402c[8] = {
 };
 
 /* The two play-field sprite lists sCardHudSprites selects between. */
-OamAttr data_ov006_02134074[22] = {
+OamAttr sCardHudSprite0[22] = {
     {0x40f8, 0x81c0, 0x01c0, 0x0000}, {0x40f8, 0x81e0, 0x01c4, 0x0000},
     {0x40f8, 0x8000, 0x01c8, 0x0000}, {0x40f8, 0x8020, 0x01cc, 0x0000},
     {0x80f0, 0x41b8, 0x0106, 0x0000}, {0x80f0, 0x4040, 0x0108, 0x0000},
@@ -1553,7 +1553,7 @@ OamAttr data_ov006_02134074[22] = {
     {0x80f0, 0x4030, 0x0107, 0x0000}, {0x80f0, 0x41c8, 0x0107, 0x0000},
     {0x80f0, 0x4038, 0x0107, 0x0000}, {0x80f0, 0x41c0, 0x0107, 0xffff},
 };
-OamAttr data_ov006_02134124[22] = {
+OamAttr sCardHudSprite1[22] = {
     {0x40f8, 0x81c0, 0x0180, 0x0000}, {0x40f8, 0x81e0, 0x0184, 0x0000},
     {0x40f8, 0x8000, 0x0188, 0x0000}, {0x40f8, 0x8020, 0x018c, 0x0000},
     {0x80f0, 0x41b8, 0x0106, 0x0000}, {0x80f0, 0x4040, 0x0108, 0x0000},
@@ -1569,12 +1569,12 @@ OamAttr data_ov006_02134124[22] = {
 
 /* Single-sprite lists between the play-field pair and the coin popup list;
    this scene does not index them. */
-OamAttr data_ov006_021341d4[1] = {
+OamAttr sCoinBlocksSprite2[1] = {
     {0x80f0, 0x41fc, 0x000f, 0xffff},
 };
-OamAttr data_ov006_021341dc[1] = {
+OamAttr sCoinBlocksSprite1[1] = {
     {0x80f0, 0x41fc, 0x000e, 0xffff},
 };
-OamAttr data_ov006_021341e4[1] = {
+OamAttr sCoinBlocksSprite0[1] = {
     {0x80f0, 0x81f8, 0x0008, 0xffff},
 };

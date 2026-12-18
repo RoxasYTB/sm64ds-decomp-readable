@@ -150,14 +150,14 @@ int sMgCoinRiseFrames = 20;
 #pragma section coinframes end
 int sMgCoinsBetCap = 5;    /* cap MgCoins_AddBetCoin raises the count to */
 int gMgCoinsShowDelta = 1; /* nonzero: sequences also show their count */
-extern OamAttr *data_ov006_021338c4[];
-extern OamAttr *data_ov006_021338ac[];
-extern OamAttr *data_ov006_021338b8[];
-extern OamAttr *data_ov006_021338a0[];
-extern OamAttr *data_ov006_021338d0[];
+extern OamAttr *sMgCoinsButtonSpritesEnglish[];
+extern OamAttr *sMgCoinsButtonSpritesSpanish[];
+extern OamAttr *sMgCoinsButtonSpritesFrench[];
+extern OamAttr *sMgCoinsButtonSpritesGerman[];
+extern OamAttr *sMgCoinsButtonSpritesItalian[];
 OamAttr **sMgCoinsButtonSprites[] = {
-    data_ov006_021338c4, data_ov006_021338ac, data_ov006_021338b8,
-    data_ov006_021338a0, data_ov006_021338d0,
+    sMgCoinsButtonSpritesEnglish, sMgCoinsButtonSpritesSpanish, sMgCoinsButtonSpritesFrench,
+    sMgCoinsButtonSpritesGerman, sMgCoinsButtonSpritesItalian,
 };
 extern OamAttr *sMgTextSpritesEnglish[];
 extern OamAttr *sMgTextSpritesSpanish[];

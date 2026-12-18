@@ -377,13 +377,13 @@ void dScMgLuigi_c::StartReward(int pictureIndex) {
     mReward.velY = -3840;
 }
 
-OamAttr data_ov006_021350dc[4] = {
+OamAttr sLuigiCurtainOam[4] = {
     {0x00c0, 0xc1c0, 0x0018, 0x0000},
     {0x00c0, 0xd000, 0x0018, 0x0000},
     {0x0000, 0xe1c0, 0x0018, 0x0000},
     {0x0000, 0xf000, 0x0018, 0xffff},
 };
-OamAttr *sLuigiCurtainSprite = data_ov006_021350dc;
+OamAttr *sLuigiCurtainSprite = sLuigiCurtainOam;
 
 extern const int sLuigiCurtainX[2] = {0xffffffc0, 0x140};
 extern const int sLuigiBounceSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
@@ -680,12 +680,12 @@ void dScMgLuigi_c::TickTimer() {
     BeginCatch(0);
 }
 
-OamAttr data_ov006_0213abc0[1] = {{0x00f0, 0x81f0, 0x4084, 0xffff}};
-OamAttr data_ov006_0213abb8[1] = {{0x00f0, 0x81f0, 0x5088, 0xffff}};
-OamAttr data_ov006_0213abb0[1] = {{0x00f0, 0x81f0, 0x608c, 0xffff}};
-OamAttr data_ov006_0213aba8[1] = {{0x00f0, 0x81f0, 0x7080, 0xffff}};
-OamAttr *sLuigiPictureSprites[] = {data_ov006_0213abc0, data_ov006_0213abb8, data_ov006_0213abb0,
-                                   data_ov006_0213aba8};
+OamAttr sLuigiPictureSprite0[1] = {{0x00f0, 0x81f0, 0x4084, 0xffff}};
+OamAttr sLuigiPictureSprite1[1] = {{0x00f0, 0x81f0, 0x5088, 0xffff}};
+OamAttr sLuigiPictureSprite2[1] = {{0x00f0, 0x81f0, 0x608c, 0xffff}};
+OamAttr sLuigiPictureSprite3[1] = {{0x00f0, 0x81f0, 0x7080, 0xffff}};
+OamAttr *sLuigiPictureSprites[] = {sLuigiPictureSprite0, sLuigiPictureSprite1, sLuigiPictureSprite2,
+                                   sLuigiPictureSprite3};
 
 void dScMgLuigi_c::DrawPictures() {
     int i;

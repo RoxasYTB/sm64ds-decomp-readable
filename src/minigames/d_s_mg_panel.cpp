@@ -1753,7 +1753,7 @@ PanelStateFnI sPanelShakeStateTable[3] = {
 
 /* The six-column board's y coordinate per cell (mWidth - 4 == 2). It is
    the third row of sPanelPuzzleYPerMode. */
-u16 data_ov006_0213e1fc[36] = {
+u16 sPanelPuzzleYMode2[36] = {
     0x0010, 0x0010, 0x0010, 0x0010, 0x0010, 0x0010, // row 0
     0x0030, 0x0030, 0x0030, 0x0030, 0x0030, 0x0030, // row 1
     0x0050, 0x0050, 0x0050, 0x0050, 0x0050, 0x0050, // row 2
@@ -1769,5 +1769,5 @@ BaseSpawnInfo<dScMgPanel_c> g_profile_MG_PANEL = {
     0x17c,
     0x17c,
 };
-unsigned int data_ov006_0213dc94[2] = {0x01fc00fc, 0xffff2099};
-int data_ov006_02142804[7];
+unsigned int sPanelParticleSprite7[2] = {0x01fc00fc, 0xffff2099};
+int sPanelPuzzle7[7];

@@ -45,7 +45,7 @@
       "input_section": ".rodata"
     },
     {
-      "name": ".data.data_ov006_0213d40c",
+      "name": ".data.sMemory2CardPositionsDifficulty2",
       "input_section": ".data",
       "start": "0x0213d40c",
       "end": "0x0213d45c"
@@ -639,7 +639,7 @@
       "address": "0x0213d338",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "three resting-position tables, one per difficulty; the third is data_ov006_0213d40c"
+      "evidence": "three resting-position tables, one per difficulty; the third is sMemory2CardPositionsDifficulty2"
     },
     {
       "symbol": "sMemory2FlipFrameTimes",
@@ -649,7 +649,7 @@
       "evidence": "flip-frame durations, masked to the low byte at the use sites"
     },
     {
-      "symbol": "data_ov006_0213d40c",
+      "symbol": "sMemory2CardPositionsDifficulty2",
       "address": "0x0213d40c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -941,7 +941,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213d40c",
+          "section": ".data.sMemory2CardPositionsDifficulty2",
           "start": "0x0213d40c",
           "end": "0x0213d45c",
           "differingBytes": 0,
@@ -1101,7 +1101,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213d40c",
+            "section": ".data.sMemory2CardPositionsDifficulty2",
             "original": [
               17
             ],
@@ -2298,7 +2298,7 @@
       "source": "0x0213d338",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d384",
+      "symbol": "sMemory2CardPositionsDifficulty0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213d384"
@@ -2308,7 +2308,7 @@
       "source": "0x0213d33c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d3c4",
+      "symbol": "sMemory2CardPositionsDifficulty1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213d3c4"
@@ -2318,7 +2318,7 @@
       "source": "0x0213d340",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213d40c",
+      "symbol": "sMemory2CardPositionsDifficulty2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213d40c"

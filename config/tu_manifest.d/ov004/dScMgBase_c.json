@@ -1957,7 +1957,7 @@
       "source": "0x20bbfbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213491c",
+      "symbol": "sMgMenuItem1SpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213491c"
@@ -1967,7 +1967,7 @@
       "source": "0x20bbfc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134914",
+      "symbol": "sMgMenuItem1SpritesSpanish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134914"
@@ -1977,7 +1977,7 @@
       "source": "0x20bbfc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134918",
+      "symbol": "sMgMenuItem1SpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134918"
@@ -1987,7 +1987,7 @@
       "source": "0x20bbfc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134924",
+      "symbol": "sMgMenuItem1SpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134924"
@@ -1997,7 +1997,7 @@
       "source": "0x20bbfcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134920",
+      "symbol": "sMgMenuItem1SpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134920"
@@ -2007,7 +2007,7 @@
       "source": "0x20bbfd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134a0c",
+      "symbol": "sMgMenuItem2SpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134a0c"
@@ -2017,7 +2017,7 @@
       "source": "0x20bbfd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134a04",
+      "symbol": "sMgMenuItem2SpritesSpanish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134a04"
@@ -2027,7 +2027,7 @@
       "source": "0x20bbfd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134a08",
+      "symbol": "sMgMenuItem2SpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134a08"
@@ -2037,7 +2037,7 @@
       "source": "0x20bbfdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134a10",
+      "symbol": "sMgMenuItem2SpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134a10"
@@ -2047,7 +2047,7 @@
       "source": "0x20bbfe0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134a00",
+      "symbol": "sMgMenuItem2SpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134a00"
@@ -2057,7 +2057,7 @@
       "source": "0x20bc020",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021347cc",
+      "symbol": "sMgMenuItem0SpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021347cc"
@@ -2067,7 +2067,7 @@
       "source": "0x20bc024",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021347c0",
+      "symbol": "sMgMenuItem0SpritesSpanish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021347c0"
@@ -2077,7 +2077,7 @@
       "source": "0x20bc028",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021347c4",
+      "symbol": "sMgMenuItem0SpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021347c4"
@@ -2087,7 +2087,7 @@
       "source": "0x20bc02c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021347d0",
+      "symbol": "sMgMenuItem0SpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021347d0"
@@ -2097,7 +2097,7 @@
       "source": "0x20bc030",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021347c8",
+      "symbol": "sMgMenuItem0SpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021347c8"

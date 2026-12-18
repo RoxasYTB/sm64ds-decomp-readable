@@ -97,35 +97,35 @@ Matrix4x3 sDealerIdentityMtx = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
 extern "C" const short sDealerLampTimes[8] = {120, 30, 30, 120, 30, 30, 180, 120};
 /* The mascot walker's four routes, each paired with its reverse; 20.12 world
    points the walk cycle visits in order. */
-extern "C" VecFx32 data_ov006_0213ad58[4];
-extern "C" VecFx32 data_ov006_0213ad88[4];
-extern "C" VecFx32 data_ov006_0213ad04[3];
-extern "C" VecFx32 data_ov006_0213ace0[3];
+extern "C" VecFx32 sMascotWalkerPath0Points[4];
+extern "C" VecFx32 sMascotWalkerPath1Points[4];
+extern "C" VecFx32 sMascotWalkerPath2Points[3];
+extern "C" VecFx32 sMascotWalkerPath3Points[3];
 WalkPath sMascotWalkerPaths[] = {
-    {4, (Vector3 *)data_ov006_0213ad58},
-    {4, (Vector3 *)data_ov006_0213ad88},
-    {3, (Vector3 *)data_ov006_0213ad04},
-    {3, (Vector3 *)data_ov006_0213ace0},
+    {4, (Vector3 *)sMascotWalkerPath0Points},
+    {4, (Vector3 *)sMascotWalkerPath1Points},
+    {3, (Vector3 *)sMascotWalkerPath2Points},
+    {3, (Vector3 *)sMascotWalkerPath3Points},
 };
 
-VecFx32 data_ov006_0213ad58[4] = {
+VecFx32 sMascotWalkerPath0Points[4] = {
     {0x27000, 0, -0x34000},
     {0xc000, 0, -0x34000},
     {-0x4000, 0, -0x11000},
     {-0x27000, 0, -0x11000},
 };
-VecFx32 data_ov006_0213ad88[4] = {
+VecFx32 sMascotWalkerPath1Points[4] = {
     {-0x27000, 0, -0x11000},
     {-0x4000, 0, -0x11000},
     {0xc000, 0, -0x34000},
     {0x27000, 0, -0x34000},
 };
-VecFx32 data_ov006_0213ad04[3] = {
+VecFx32 sMascotWalkerPath2Points[3] = {
     {0x27000, 0, -0x11000},
     {0xc000, 0, -0x11000},
     {-0x27000, 0, -0x11000},
 };
-VecFx32 data_ov006_0213ace0[3] = {
+VecFx32 sMascotWalkerPath3Points[3] = {
     {-0x27000, 0, -0x11000},
     {0xc000, 0, -0x11000},
     {0x27000, 0, -0x11000},

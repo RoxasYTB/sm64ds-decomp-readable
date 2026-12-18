@@ -39,13 +39,13 @@
       "end": "0x0213c1e4"
     },
     {
-      "name": ".data.data_ov006_02139db4",
+      "name": ".data.sCupAnim3",
       "input_section": ".data",
       "start": "0x02139db4",
       "end": "0x02139dbc"
     },
     {
-      "name": ".data.data_ov006_02139dbc",
+      "name": ".data.sCupAnim0",
       "input_section": ".data",
       "start": "0x02139dbc",
       "end": "0x02139dc4"
@@ -57,31 +57,31 @@
       "end": "0x02139e0c"
     },
     {
-      "name": ".data.data_ov006_02139e4c",
+      "name": ".data.sCupAnim4",
       "input_section": ".data",
       "start": "0x02139e4c",
       "end": "0x02139e74"
     },
     {
-      "name": ".data.data_ov006_02139e9c",
+      "name": ".data.sCupAnim1",
       "input_section": ".data",
       "start": "0x02139e9c",
       "end": "0x02139ec4"
     },
     {
-      "name": ".data.data_ov006_02139ec4",
+      "name": ".data.sCupAnim2",
       "input_section": ".data",
       "start": "0x02139ec4",
       "end": "0x02139eec"
     },
     {
-      "name": ".data.data_ov006_0213a1ec",
+      "name": ".data.sCupAnim6",
       "input_section": ".data",
       "start": "0x0213a1ec",
       "end": "0x0213a274"
     },
     {
-      "name": ".data.data_ov006_0213a274",
+      "name": ".data.sCupAnim5",
       "input_section": ".data",
       "start": "0x0213a274",
       "end": "0x0213a284"
@@ -560,49 +560,49 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02139db4",
+      "symbol": "sCupAnim3",
       "address": "0x02139db4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02139dbc",
+      "symbol": "sCupAnim0",
       "address": "0x02139dbc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02139e4c",
+      "symbol": "sCupAnim4",
       "address": "0x02139e4c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02139e9c",
+      "symbol": "sCupAnim1",
       "address": "0x02139e9c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02139ec4",
+      "symbol": "sCupAnim2",
       "address": "0x02139ec4",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213a1ec",
+      "symbol": "sCupAnim6",
       "address": "0x0213a1ec",
       "size": "0x88",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213a274",
+      "symbol": "sCupAnim5",
       "address": "0x0213a274",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -880,14 +880,14 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139db4",
+          "section": ".data.sCupAnim3",
           "start": "0x02139db4",
           "end": "0x02139dbc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139dbc",
+          "section": ".data.sCupAnim0",
           "start": "0x02139dbc",
           "end": "0x02139dc4",
           "differingBytes": 0,
@@ -901,35 +901,35 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139e4c",
+          "section": ".data.sCupAnim4",
           "start": "0x02139e4c",
           "end": "0x02139e74",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139e9c",
+          "section": ".data.sCupAnim1",
           "start": "0x02139e9c",
           "end": "0x02139ec4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02139ec4",
+          "section": ".data.sCupAnim2",
           "start": "0x02139ec4",
           "end": "0x02139eec",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a1ec",
+          "section": ".data.sCupAnim6",
           "start": "0x0213a1ec",
           "end": "0x0213a274",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a274",
+          "section": ".data.sCupAnim5",
           "start": "0x0213a274",
           "end": "0x0213a284",
           "differingBytes": 0,
@@ -1122,7 +1122,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139db4",
+            "section": ".data.sCupAnim3",
             "original": [
               106
             ],
@@ -1131,7 +1131,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139dbc",
+            "section": ".data.sCupAnim0",
             "original": [
               100
             ],
@@ -1149,7 +1149,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139e4c",
+            "section": ".data.sCupAnim4",
             "original": [
               108
             ],
@@ -1158,7 +1158,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139e9c",
+            "section": ".data.sCupAnim1",
             "original": [
               102
             ],
@@ -1167,7 +1167,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02139ec4",
+            "section": ".data.sCupAnim2",
             "original": [
               104
             ],
@@ -1176,7 +1176,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a1ec",
+            "section": ".data.sCupAnim6",
             "original": [
               112
             ],
@@ -1185,7 +1185,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a274",
+            "section": ".data.sCupAnim5",
             "original": [
               110
             ],
@@ -1711,7 +1711,7 @@
       "source": "0x0213c0f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a1ec",
+      "symbol": "sCupAnim6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a1ec"
@@ -1721,7 +1721,7 @@
       "source": "0x0213c0ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a274",
+      "symbol": "sCupAnim5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a274"
@@ -1731,7 +1731,7 @@
       "source": "0x0213c0e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e4c",
+      "symbol": "sCupAnim4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e4c"
@@ -1741,7 +1741,7 @@
       "source": "0x0213c0e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139db4",
+      "symbol": "sCupAnim3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139db4"
@@ -1751,7 +1751,7 @@
       "source": "0x0213c0e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139ec4",
+      "symbol": "sCupAnim2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139ec4"
@@ -1761,7 +1761,7 @@
       "source": "0x0213c0dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139e9c",
+      "symbol": "sCupAnim1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139e9c"
@@ -1771,7 +1771,7 @@
       "source": "0x0213c0d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02139dbc",
+      "symbol": "sCupAnim0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02139dbc"
@@ -2307,7 +2307,7 @@
       "target_address": "0x0209a764"
     },
     {
-      "section": ".data.data_ov006_02139db4",
+      "section": ".data.sCupAnim3",
       "source": "0x02139db4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2317,7 +2317,7 @@
       "target_address": "0x02139fdc"
     },
     {
-      "section": ".data.data_ov006_02139dbc",
+      "section": ".data.sCupAnim0",
       "source": "0x02139dbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2327,7 +2327,7 @@
       "target_address": "0x02139e74"
     },
     {
-      "section": ".data.data_ov006_02139e4c",
+      "section": ".data.sCupAnim4",
       "source": "0x02139e6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2337,7 +2337,7 @@
       "target_address": "0x02139dd4"
     },
     {
-      "section": ".data.data_ov006_02139e4c",
+      "section": ".data.sCupAnim4",
       "source": "0x02139e64",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2347,7 +2347,7 @@
       "target_address": "0x02139e0c"
     },
     {
-      "section": ".data.data_ov006_02139e4c",
+      "section": ".data.sCupAnim4",
       "source": "0x02139e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2357,7 +2357,7 @@
       "target_address": "0x02139e2c"
     },
     {
-      "section": ".data.data_ov006_02139e4c",
+      "section": ".data.sCupAnim4",
       "source": "0x02139e54",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2367,7 +2367,7 @@
       "target_address": "0x0213a18c"
     },
     {
-      "section": ".data.data_ov006_02139e4c",
+      "section": ".data.sCupAnim4",
       "source": "0x02139e4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2377,7 +2377,7 @@
       "target_address": "0x02139fdc"
     },
     {
-      "section": ".data.data_ov006_02139e9c",
+      "section": ".data.sCupAnim1",
       "source": "0x02139ebc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2387,7 +2387,7 @@
       "target_address": "0x02139dd4"
     },
     {
-      "section": ".data.data_ov006_02139e9c",
+      "section": ".data.sCupAnim1",
       "source": "0x02139eb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2397,7 +2397,7 @@
       "target_address": "0x02139de4"
     },
     {
-      "section": ".data.data_ov006_02139e9c",
+      "section": ".data.sCupAnim1",
       "source": "0x02139eac",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2407,7 +2407,7 @@
       "target_address": "0x02139dc4"
     },
     {
-      "section": ".data.data_ov006_02139e9c",
+      "section": ".data.sCupAnim1",
       "source": "0x02139ea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2417,7 +2417,7 @@
       "target_address": "0x0213a13c"
     },
     {
-      "section": ".data.data_ov006_02139e9c",
+      "section": ".data.sCupAnim1",
       "source": "0x02139e9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2427,7 +2427,7 @@
       "target_address": "0x02139e74"
     },
     {
-      "section": ".data.data_ov006_02139ec4",
+      "section": ".data.sCupAnim2",
       "source": "0x02139ee4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2437,7 +2437,7 @@
       "target_address": "0x02139e74"
     },
     {
-      "section": ".data.data_ov006_02139ec4",
+      "section": ".data.sCupAnim2",
       "source": "0x02139edc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2447,7 +2447,7 @@
       "target_address": "0x0213a13c"
     },
     {
-      "section": ".data.data_ov006_02139ec4",
+      "section": ".data.sCupAnim2",
       "source": "0x02139ed4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2457,7 +2457,7 @@
       "target_address": "0x02139dc4"
     },
     {
-      "section": ".data.data_ov006_02139ec4",
+      "section": ".data.sCupAnim2",
       "source": "0x02139ecc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2467,7 +2467,7 @@
       "target_address": "0x02139de4"
     },
     {
-      "section": ".data.data_ov006_02139ec4",
+      "section": ".data.sCupAnim2",
       "source": "0x02139ec4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2477,7 +2477,7 @@
       "target_address": "0x02139dd4"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a26c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2487,7 +2487,7 @@
       "target_address": "0x0213a01c"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a264",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2497,7 +2497,7 @@
       "target_address": "0x0213a064"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a25c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2507,7 +2507,7 @@
       "target_address": "0x0213a0ac"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a254",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2517,7 +2517,7 @@
       "target_address": "0x0213a0f4"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a24c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2527,7 +2527,7 @@
       "target_address": "0x0213a0ac"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a244",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2537,7 +2537,7 @@
       "target_address": "0x0213a064"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a23c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2547,7 +2547,7 @@
       "target_address": "0x0213a01c"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a234",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2557,7 +2557,7 @@
       "target_address": "0x0213a064"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a22c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2567,7 +2567,7 @@
       "target_address": "0x0213a0ac"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a224",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2577,7 +2577,7 @@
       "target_address": "0x0213a0f4"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a21c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2587,7 +2587,7 @@
       "target_address": "0x0213a0ac"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a214",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2597,7 +2597,7 @@
       "target_address": "0x0213a064"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a20c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2607,7 +2607,7 @@
       "target_address": "0x0213a01c"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a204",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2617,7 +2617,7 @@
       "target_address": "0x0213a18c"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a1fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2627,7 +2627,7 @@
       "target_address": "0x02139e2c"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a1f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2637,7 +2637,7 @@
       "target_address": "0x02139e0c"
     },
     {
-      "section": ".data.data_ov006_0213a1ec",
+      "section": ".data.sCupAnim6",
       "source": "0x0213a1ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2647,7 +2647,7 @@
       "target_address": "0x02139dd4"
     },
     {
-      "section": ".data.data_ov006_0213a274",
+      "section": ".data.sCupAnim5",
       "source": "0x0213a27c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -2657,7 +2657,7 @@
       "target_address": "0x02139e0c"
     },
     {
-      "section": ".data.data_ov006_0213a274",
+      "section": ".data.sCupAnim5",
       "source": "0x0213a274",
       "type": "R_ARM_ABS32",
       "kind": "load",

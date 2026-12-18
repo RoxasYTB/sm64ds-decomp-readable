@@ -59,8 +59,8 @@ extern "C" s32 GetGameLanguage(void);
 /* Screen Y of the two trampoline rows. Read-only, so this is rodata. */
 extern const int sTrmpRowScreenY[2] = {-48, 120};
 
-OamAttr data_ov006_02134f28[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
-OamAttr *sTrmpRowMarkerSprite = data_ov006_02134f28;
+OamAttr sTrmpRowMarkerOam[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
+OamAttr *sTrmpRowMarkerSprite = sTrmpRowMarkerOam;
 /* Named parameters keep the PMF @NNN literals stable once these are methods. */
 void TrmpFx_Link(TrmpScorePopup *entry);
 
@@ -133,101 +133,101 @@ void TrmpFx_ClearAll(void);
 extern "C" void func_02012718(int, int);
 void TrmpFx_UpdateAll(void);
 void TrmpFx_DrawAll(void);
-OamAttr data_ov006_02134ef8[1] = {{0x40fc, 0x01f8, 0x1078, 0xffff}};
-OamAttr data_ov006_02134ef0[1] = {{0x40fc, 0x01f8, 0x107a, 0xffff}};
-OamAttr *sTrmpDoorSignSprites[] = {data_ov006_02134ef8, data_ov006_02134ef0};
+OamAttr sTrmpDoorSignSprite0[1] = {{0x40fc, 0x01f8, 0x1078, 0xffff}};
+OamAttr sTrmpDoorSignSprite1[1] = {{0x40fc, 0x01f8, 0x107a, 0xffff}};
+OamAttr *sTrmpDoorSignSprites[] = {sTrmpDoorSignSprite0, sTrmpDoorSignSprite1};
 
-OamAttr data_ov006_02134f0c[3] = {
+OamAttr sTrmpArrowOam[3] = {
     {0x00e0, 0x81f0, 0x1014, 0x0000},
     {0x4000, 0x81f0, 0x1018, 0x0000},
     {0x4010, 0x41f0, 0x1058, 0xffff},
 };
-OamAttr *sTrmpArrowSprite = data_ov006_02134f0c;
+OamAttr *sTrmpArrowSprite = sTrmpArrowOam;
 extern "C" void Trmp3DMario_DrawAll(void);
 void TrmpLine_DrawAll(void);
 dScMgTrampoline_c *dScMgTrampoline_c_classInit(void);
 
-OamAttr data_ov006_02134d64[3] = {
+OamAttr sTrmpPuffGermanSprite1[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr data_ov006_02134d7c[3] = {
+OamAttr sTrmpPuffGermanSprite2[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0044, 0xffff},
 };
-OamAttr data_ov006_02134d94[3] = {
+OamAttr sTrmpPuffItalianSprite1[3] = {
     {0x40f8, 0x81d8, 0x0082, 0x0000},
     {0x40f8, 0x81f8, 0x0086, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr data_ov006_02134dac[3] = {
+OamAttr sTrmpPuffFrenchSprite1[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr data_ov006_02134dc4[3] = {
+OamAttr sTrmpPuffEnglishSprite0[3] = {
     {0x00f8, 0x4018, 0x0000, 0x0000},
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0xffff},
 };
-OamAttr data_ov006_02134ddc[3] = {
+OamAttr sTrmpPuffFrenchSprite0[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0000, 0xffff},
 };
-OamAttr data_ov006_02134df4[3] = {
+OamAttr sTrmpPuffFrenchSprite2[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0044, 0xffff},
 };
-OamAttr data_ov006_02134e0c[3] = {
+OamAttr sTrmpPuffSpanishSprite2[3] = {
     {0x40f8, 0x81e8, 0x0082, 0x0000},
     {0x40f8, 0x8008, 0x0086, 0x0000},
     {0x00f8, 0x41d8, 0x0044, 0xffff},
 };
-OamAttr data_ov006_02134e24[3] = {
+OamAttr sTrmpPuffSpanishSprite1[3] = {
     {0x40f8, 0x81e8, 0x0082, 0x0000},
     {0x40f8, 0x8008, 0x0086, 0x0000},
     {0x00f8, 0x41d8, 0x0040, 0xffff},
 };
-OamAttr data_ov006_02134e3c[3] = {
+OamAttr sTrmpPuffEnglishSprite2[3] = {
     {0x00f8, 0x4018, 0x0044, 0x0000},
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0xffff},
 };
-OamAttr data_ov006_02134e54[3] = {
+OamAttr sTrmpPuffSpanishSprite0[3] = {
     {0x40f8, 0x81e8, 0x0002, 0x0000},
     {0x40f8, 0x8008, 0x0006, 0x0000},
     {0x00f8, 0x41d8, 0x0000, 0xffff},
 };
-OamAttr data_ov006_02134e6c[3] = {
+OamAttr sTrmpPuffGermanSprite0[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0000, 0xffff},
 };
-OamAttr data_ov006_02134e84[3] = {
+OamAttr sTrmpPuffEnglishSprite1[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0040, 0xffff},
 };
-OamAttr data_ov006_02134e9c[3] = {
+OamAttr sTrmpPuffItalianSprite0[3] = {
     {0x40f8, 0x81d8, 0x0002, 0x0000},
     {0x40f8, 0x81f8, 0x0006, 0x0000},
     {0x00f8, 0x4018, 0x0000, 0xffff},
 };
-OamAttr data_ov006_02134eb4[3] = {
+OamAttr sTrmpPuffItalianSprite2[3] = {
     {0x40f8, 0x81d8, 0x0082, 0x0000},
     {0x40f8, 0x81f8, 0x0086, 0x0000},
     {0x00f8, 0x4018, 0x0044, 0xffff},
 };
 
-OamAttr *sTrmpPuffItalian[3] = {data_ov006_02134e9c, data_ov006_02134d94, data_ov006_02134eb4};
-OamAttr *sTrmpPuffGerman[3] = {data_ov006_02134e6c, data_ov006_02134d64, data_ov006_02134d7c};
-OamAttr *sTrmpPuffEnglish[3] = {data_ov006_02134dc4, data_ov006_02134e84, data_ov006_02134e3c};
-OamAttr *sTrmpPuffSpanish[3] = {data_ov006_02134e54, data_ov006_02134e24, data_ov006_02134e0c};
-OamAttr *sTrmpPuffFrench[3] = {data_ov006_02134ddc, data_ov006_02134dac, data_ov006_02134df4};
+OamAttr *sTrmpPuffItalian[3] = {sTrmpPuffItalianSprite0, sTrmpPuffItalianSprite1, sTrmpPuffItalianSprite2};
+OamAttr *sTrmpPuffGerman[3] = {sTrmpPuffGermanSprite0, sTrmpPuffGermanSprite1, sTrmpPuffGermanSprite2};
+OamAttr *sTrmpPuffEnglish[3] = {sTrmpPuffEnglishSprite0, sTrmpPuffEnglishSprite1, sTrmpPuffEnglishSprite2};
+OamAttr *sTrmpPuffSpanish[3] = {sTrmpPuffSpanishSprite0, sTrmpPuffSpanishSprite1, sTrmpPuffSpanishSprite2};
+OamAttr *sTrmpPuffFrench[3] = {sTrmpPuffFrenchSprite0, sTrmpPuffFrenchSprite1, sTrmpPuffFrenchSprite2};
 
 extern OamAttr *sMgTextSpritesEnglish[];
 

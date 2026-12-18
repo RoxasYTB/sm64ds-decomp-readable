@@ -966,7 +966,7 @@
       "source": "0x020bc828",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338c4",
+      "symbol": "sMgCoinsButtonSpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338c4"
@@ -976,7 +976,7 @@
       "source": "0x020bc82c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338ac",
+      "symbol": "sMgCoinsButtonSpritesSpanish",
       "addend": 0,
       "target_module": "overlays(6,91)",
       "target_address": "0x021338ac"
@@ -986,7 +986,7 @@
       "source": "0x020bc830",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338b8",
+      "symbol": "sMgCoinsButtonSpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338b8"
@@ -996,7 +996,7 @@
       "source": "0x020bc834",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338a0",
+      "symbol": "sMgCoinsButtonSpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338a0"
@@ -1006,7 +1006,7 @@
       "source": "0x020bc838",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338d0",
+      "symbol": "sMgCoinsButtonSpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338d0"
