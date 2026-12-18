@@ -43,6 +43,16 @@ struct Vector3_16f;
 struct dExtAnm2Model_c;
 struct daShl_c;
 
+/* The four playable characters, as param1, mCharacter and the cap a player
+   wears number them: the order of the debut sounds (NCS_SE_PT_DEBUT_MARIO,
+   _LUIGI, _WARIO) and of the voice blocks in the sound archive. */
+enum PlayerCharacter {
+    PLAYER_CHAR_MARIO = 0,
+    PLAYER_CHAR_LUIGI = 1,
+    PLAYER_CHAR_WARIO = 2,
+    PLAYER_CHAR_YOSHI = 3
+};
+
 /* SetAnim's flags: a looping animation wraps around; a one-shot one stops on
    its last frame (dExtFrameCtrl_c::Advance clamps it there). */
 enum PlayerAnimFlags {
@@ -320,6 +330,67 @@ enum PlayerTalkStep {
     PLAYER_TALK_STEP_RELEASE = 6,
     PLAYER_TALK_STEP_RELEASE_DELAYED = 7,
     PLAYER_TALK_STEP_FADE_MUSIC = 8
+};
+
+/* The steps of St_Wait, the player standing still (mStateStep). */
+enum PlayerWaitStep {
+    PLAYER_WAIT_STEP_STAND = 0,
+    PLAYER_WAIT_STEP_FALL_ASLEEP = 1,  /* the yawn, after 900 idle frames */
+    PLAYER_WAIT_STEP_ASLEEP = 2,
+    PLAYER_WAIT_STEP_LIE_DOWN = 3,
+    PLAYER_WAIT_STEP_LYING = 4,
+    PLAYER_WAIT_STEP_SHIVER_START = 5, /* instead of sleeping, in the snow levels */
+    PLAYER_WAIT_STEP_SHIVER = 6,
+    PLAYER_WAIT_STEP_TIRED_START = 7,  /* low health: 2 or less */
+    PLAYER_WAIT_STEP_TIRED = 8,
+    PLAYER_WAIT_STEP_END = 9,          /* the getting-up anim, then St_Walk */
+    PLAYER_WAIT_STEP_IN_GAS = 10
+};
+
+/* The steps of St_Swim (mStateStep). */
+enum PlayerSwimStep {
+    PLAYER_SWIM_STEP_ENTER = 0,      /* slowing down after diving in */
+    PLAYER_SWIM_STEP_IDLE = 1,
+    PLAYER_SWIM_STEP_STROKE1 = 2,    /* the first breaststroke (A tapped) */
+    PLAYER_SWIM_STEP_KICK = 3,       /* the flutter kick (A held) */
+    PLAYER_SWIM_STEP_STROKE2 = 4,
+    PLAYER_SWIM_STEP_ATTACK_START = 5,
+    PLAYER_SWIM_STEP_ATTACK = 6,
+    PLAYER_SWIM_STEP_GRAB = 7,
+    PLAYER_SWIM_STEP_CARRY = 8,
+    PLAYER_SWIM_STEP_THROW = 9
+};
+
+/* The steps of St_YoshiPower, Yoshi's tongue, fire and egg moves. */
+enum PlayerYoshiPowerStep {
+    PLAYER_YOSHI_STEP_TONGUE_OUT = 0,
+    PLAYER_YOSHI_STEP_TONGUE_BACK = 1,    /* pulled back, with or without a catch */
+    PLAYER_YOSHI_STEP_TONGUE_REWIND = 2,  /* the eat anim played backwards */
+    PLAYER_YOSHI_STEP_SWALLOW = 3,
+    PLAYER_YOSHI_STEP_SPIT = 4,
+    PLAYER_YOSHI_STEP_BREATHE_FIRE = 5,
+    PLAYER_YOSHI_STEP_THROW_EGG = 6
+};
+
+/* The steps of St_InYoshiMouth, a player another player's Yoshi has eaten. */
+enum PlayerInYoshiMouthStep {
+    PLAYER_MOUTH_STEP_EATEN = 0,
+    PLAYER_MOUTH_STEP_HIDDEN = 1,
+    PLAYER_MOUTH_STEP_SPAT_OUT = 2,
+    PLAYER_MOUTH_STEP_IN_EGG = 3      /* mashing buttons to break out */
+};
+
+/* The steps of St_GrabBowserTail. */
+enum PlayerBowserTailStep {
+    PLAYER_KOOPA_STEP_GRAB = 0,
+    PLAYER_KOOPA_STEP_SWING = 1,
+    PLAYER_KOOPA_STEP_THROW = 2
+};
+
+/* The steps of St_Climb, on a pole or a tree. */
+enum PlayerClimbStep {
+    PLAYER_CLIMB_STEP_GRAB = 0,   /* grabbed at speed: swings round the pole */
+    PLAYER_CLIMB_STEP_HOLD = 1
 };
 
 /* Sound::PlayCharVoice's voice: an index into the VOICE sequence archive
@@ -909,7 +980,7 @@ struct daPly_c : dActor_c {
     /* Yoshi's per-player material word for VS mode. LoadModelsAndAnims sets it
        to word +0x20 of material 0 of Yoshi's body model (GetBodyModelID(3))
        plus mPlayerNo * 2; the draw path copies it into word +0x20 of every
-       body and head material when gGameMode == 1 and param1 == 3. */
+       body and head material when gGameMode == 1 and the player is Yoshi. */
     s32 mVsYoshiMaterialParam;          /* 0x61c */
     s32 mLoopingSoundHandle;            /* 0x620 */
     s32 mSurfaceSoundHandle;   /* 0x624  Sound::PlayLong handle recycled by ApplyCurrentFlow */
@@ -1117,7 +1188,7 @@ struct daPly_c : dActor_c {
     u8 mWaterRunLatch;      /* 0x6ea */
     u8 mQuicksandRunFlags;  /* 0x6eb */
     /* When set, UpdateMeshCollision makes mMeshClsn detect water, so a water
-       surface holds the player up. Only Luigi (param1 1) sets it: St_Walk_Init
+       surface holds the player up. Only Luigi sets it: St_Walk_Init
        outside shallow water, and ArmWaterRunTimer when he walks on
        non-water ground after a water run. ChangeState clears it. */
     u8 mDetectWater; /* 0x6ec */
