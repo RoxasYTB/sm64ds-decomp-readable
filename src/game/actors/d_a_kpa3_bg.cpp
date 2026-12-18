@@ -17,7 +17,7 @@
  *   dBgW::SetStoodOnCallback stores the touch veneer StoodOnCallback.
  * - sFallPieceRows is the ten-row (x, z, angle) table. Its pool
  *   words point at row 0's x, z and angle; the delinker named each of
- *   those (sFallPieceRows / 02119568 / 0211956c), and the struct fields' base
+ *   those (sFallPieceRows and two interior labels), and the struct fields' base
  *   plus addend resolve to the same three words.
  */
 

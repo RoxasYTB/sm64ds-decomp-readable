@@ -4,8 +4,8 @@
  * centre, KillPlayer runs once. Anyone merely inside 1100 is pulled inward,
  * unless they are metal. The model is water_tatumaki.bmd (handle 0x4a9) and
  * the joint animation is water_tatumaki.bca (handle 0x4a8). The texture
- * animation is the overlay BTA sWhirlpoolBta (0x02112f40), not a NitroFS file.
- * Fourteen functions, ov026 .text daWater_Tatumaki_c..0x021121fc; the registry
+ * animation is the overlay BTA sWhirlpoolBta, not a NitroFS file.
+ * Fourteen functions in ov026; the registry
  * factory daWater_Tatumaki_c_classInit is the last. No g_profile in this TU.
  *
  * Distances below are 20.12 (1.0 == 0x1000). Angles are s16, full circle

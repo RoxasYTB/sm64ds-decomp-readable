@@ -1071,7 +1071,7 @@ void daStar_c::StateIdle() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* STATE_TOUCHED: hands mPlayer to Collect. */
-/* StateTouched @ 0x20ea410 (ov002) -- veneer: ldr r1,[r0,#0x438]; b Collect. */
+/* StateTouched -- veneer: ldr r1,[r0,#0x438]; b Collect. */
 void daStar_c::StateTouched() {
     Collect(mPlayer);
 }

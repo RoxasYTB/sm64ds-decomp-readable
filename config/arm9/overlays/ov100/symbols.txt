@@ -226,7 +226,7 @@ gButterflyModelFile kind:bss addr:0x02148608
 @927 kind:bss addr:0x0214861c
 sBtflyStates kind:bss addr:0x02148628
 gIronBallModelFile kind:bss addr:0x02148668
-data_ov100_02148670 kind:bss addr:0x02148670
+sIronBallModelFileDtorNode kind:bss addr:0x02148670
 gIblKindHandlers kind:bss addr:0x0214867c
 gWanwan2ChainModelFile kind:bss addr:0x021486a4
 gWanwan2WaitAnimationFile kind:bss addr:0x021486ac

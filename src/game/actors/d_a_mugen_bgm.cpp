@@ -9,7 +9,7 @@
  *
  * This TU owns text only: ov002 delinks no .data here, so the _ZTV / _ZTI /
  * _ZTS group the class names is compiler-only output, compared against the
- * cartridge's own copies at ov002 0x0210b584 / 0x0210b544 / 0x0210b550.
+ * cartridge's own copies.
  *
  * GetActiveFog is this TU's fog accessor: dScStage_c::RenderFog asks it
  * for the stored Fog instance, which it returns only while the stored area
@@ -17,8 +17,8 @@
  *
  * Notes:
  * - sEndlessStairsFogAreaId, data_ov002_02110af4 and sEndlessStairsFog are
- *   this TU's stored area, angle and Fog instance; gLocalPlayerId, gPlayers, 020a0ebc, 0209caa0,
- *   gCamera, 0208e434 and gCurrentAreaId are arm9 scene state this TU does
+ *   this TU's stored area, angle and Fog instance; gLocalPlayerId, gPlayers, data_020a0ebc, gSaveBlock,
+ *   gCamera, gMusicTrackModeOverride and gCurrentAreaId are arm9 scene state this TU does
  *   not own.
  * - g_profile_MUGEN_BGM is the 0x1c actor descriptor for this class.
  */

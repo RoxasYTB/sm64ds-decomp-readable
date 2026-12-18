@@ -1,7 +1,7 @@
 //cpp
 /* ov080/daPicGate_c -- picture-gate helpers: the mesh machinery under the
- * promoted TU (src/game/actors/d_a_pic_gate_methods.cpp, .text 0x021264ec..0x02126fbc).
- * .text daPicGate_c..0x021264ec: the destructor pair, then the seventeen
+ * promoted TU (src/game/actors/d_a_pic_gate_methods.cpp).
+ * This file holds the destructor pair, then the seventeen
  * helpers that fill the range up to the class TU.
  *
  *   ~daPicGate_c         D1 daPicGate_c, D0 daPicGate_c -- the key function, so

@@ -1,6 +1,5 @@
 //cpp
-/* daHuwa_c, the Spindrift (HUWAHUWA). ov081, thirteen functions,
- * .text daHuwa_c..0x02124090.
+/* daHuwa_c, the Spindrift (HUWAHUWA). ov081, thirteen functions.
  *
  * #pragma defer_codegen off emits .text in source order. One out-of-line
  * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS and a D2

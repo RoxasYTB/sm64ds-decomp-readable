@@ -60,8 +60,7 @@ extern VecFx32 sStarGateLocalSpeed;
 VecFx32 sStarGateLocalSpeed;
 
 /* The declaration order in daStarGate_c fixes the BSS layout.  Definition
- * order fixes the compiler-generated initialization sequence recovered at
- * 0x02147a70. */
+ * order fixes the compiler-generated initialization sequence. */
 daStarGate_c::State daStarGate_c::ST_WAIT = {
     0,
     &daStarGate_c::St_Wait_Main

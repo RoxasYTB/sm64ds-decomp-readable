@@ -260,10 +260,10 @@ gYureiMuchoWaitAnimFile kind:bss addr:0x0211d600
 gYureiMuchoAttackAnimFile kind:bss addr:0x0211d608
 gYureiMuchoBallModelFile kind:bss addr:0x0211d610
 gYureiMuchoModelFile kind:bss addr:0x0211d618
-data_ov065_0211d620 kind:bss addr:0x0211d620
-data_ov065_0211d62c kind:bss addr:0x0211d62c
-data_ov065_0211d638 kind:bss addr:0x0211d638
-data_ov065_0211d644 kind:bss addr:0x0211d644
+sYureiMuchoModelFileDtorNode kind:bss addr:0x0211d620
+sYureiMuchoWaitAnimFileDtorNode kind:bss addr:0x0211d62c
+sYureiMuchoAttackAnimFileDtorNode kind:bss addr:0x0211d638
+sYureiMuchoBallModelFileDtorNode kind:bss addr:0x0211d644
 sShootState kind:bss addr:0x0211d650
 sBumpedState kind:bss addr:0x0211d660
 sYureiMuchoIdleState kind:bss addr:0x0211d670

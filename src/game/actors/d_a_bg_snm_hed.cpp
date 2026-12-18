@@ -1,7 +1,6 @@
 //cpp
 /* daBgSnmHed_c -- the snowman's head (BIG_SNOWMAN_HEAD), ov072
- * daBgSnmHed_c..0x02120824. _ZTS12daBgSnmHed_c is at 0x02122888; _ZTI at
- * 0x0212287c names dActor_c as the base. The destructor is the key function.
+ * Its RTTI names dActor_c as the base. The destructor is the key function.
  * defer_codegen off emits D1 at daBgSnmHed_c, D0 at daBgSnmHed_c, then a D2
  * with no ROM home. Source order is ROM order. The factory was
  * SnowmanHead_Spawn; `new daBgSnmHed_c()` is the same sequence.
@@ -34,7 +33,7 @@ enum BgSnmHedAssetId {
     ASSET_BIG_SNOWMAN_SMILE_BTP = 0x02b0
 };
 
-/* This TU's statics, in the order the retail initializer (0x021221f8)
+/* This TU's statics, in the order the retail initializer
  * builds them. */
 ModelFile gBgSnmHedModelFile(ASSET_BIG_SNOWMAN_HEAD_BMD);
 TexSeqFile gBigSnowmanCryTextureSequenceFile(ASSET_BIG_SNOWMAN_CRY_BTP);

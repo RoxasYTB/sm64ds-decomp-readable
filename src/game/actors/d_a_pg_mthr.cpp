@@ -62,18 +62,17 @@ enum {
 };
 
 /* __sinit_d_a_pg_mthr.cpp constructs the five file handles defined at the
-   end of this file, and the relocs at 02112c04 / 02112c0c point the two
-   tables at them:
-     gPgMthrPenguinModelFile  file 0x3fb  BMD   model          (dtor 02017ab4)
+   end of this file, and the two tables below point at them:
+     gPgMthrPenguinModelFile  file 0x3fb  BMD   model
      gPenguinWait1AnimationFile  file 0x406  BCA   stand/talk
      gPenguinWalkAnimationFile  file 0x408  BCA   walk
      gPenguinAngryTextureSequenceFile  file 0x3fd  BTP   walk
      gPenguinWait1TextureSequenceFile  file 0x407  BTP   stand/talk
-     02112c04 = { &gPenguinAngryTextureSequenceFile, &gPenguinWait1TextureSequenceFile }
-     02112c0c = { &gPenguinWait1AnimationFile, &gPenguinWalkAnimationFile } */
+     texture sequences = { &gPenguinAngryTextureSequenceFile, &gPenguinWait1TextureSequenceFile }
+     animations        = { &gPenguinWait1AnimationFile, &gPenguinWalkAnimationFile } */
 
 /* The three {enter, update} state pairs __sinit_d_a_pg_mthr.cpp copies
-   from the PMF literals at 0211394c. */
+   from their PMF literals. */
 typedef daPgMthr_c::State PgMthrState;
 extern "C" {
 extern int AngleDiff(int a, int b);

@@ -554,8 +554,8 @@ int daDemo_c::SetCue(unsigned char *src) {
     return 1;
 }
 
-/* StartScroll @ 0x20f26d4 (ov002) -- tail call to CreateScroll (0x20f2630),
- * emitted as ldr ip, [pc]; bx ip; .word 0x20f2630. Command 22 in RunCommand's table.
+/* StartScroll -- tail call to CreateScroll,
+ * emitted as ldr ip, [pc]; bx ip; .word CreateScroll. Command 22 in RunCommand's table.
  */
 int daDemo_c::StartScroll() {
     return CreateScroll();
@@ -2240,7 +2240,7 @@ void StaffRoll::OpenWindowCue() {
     this->StartOpenWindow();
 }
 
-/* LoadFontCue @ 0x20f5efc (ov002) -- tail-call veneer to LoadFont (0x201fcd4) with r0=0.
+/* LoadFontCue -- tail-call veneer to LoadFont with r0=0.
  */
 void StaffRoll::LoadFontCue() {
     LoadFont(0);

@@ -5,8 +5,8 @@
  * burns a daPly_c it touches, and is knocked away when its collider reports
  * hitFlags bit 0x10 (mega character, by dCc_c.h's unverified table).
  * On expiry, a wall or water it puffs into dust and destroys itself.
- * ov002 daFPknBall_c..0x020f934c, 10 functions; the last is the registry
- * factory daFPknBall_c_classInit (daFPknBall_c_classInit), `new daFPknBall_c()`.
+ * 10 functions in ov002; the last is the registry factory
+ * daFPknBall_c_classInit, `new daFPknBall_c()`.
  *
  * RTTI names daFPknBall_c. One out-of-line destructor under defer_codegen
  * off emits D1, D0, then a homeless D2, and .text follows source order.

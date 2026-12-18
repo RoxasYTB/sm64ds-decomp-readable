@@ -1,12 +1,11 @@
 //cpp
-/* Secret Coin (SECRET_COIN 329) -- ov002/daSCoin_c. RTTI ov002:0x0210b000
- * names daSCoin_c. Collecting all five coins of a group spawns POWER_STAR
+/* Secret Coin (SECRET_COIN 329) -- ov002/daSCoin_c, named by its RTTI. Collecting all five coins of a group spawns POWER_STAR
  * at the STARBASE marker with the same mStarID.
  *
  * Function order is the reverse of the ROM's: mwccarm 2004/b56 emits one
  * .text section per function in reverse source order.
  *
- * S41: RTTI ov002:0x0210b000 names daSCoin_c; D1 daSCoin_c size 0x30,
+ * D1 daSCoin_c size 0x30,
  * D0 daSCoin_c size 0x44; no destructor body in this TU.
  *
  * NOTES:

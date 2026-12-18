@@ -224,7 +224,7 @@
       "evidence": "model resource handle constructed with id 0x9c00 and registered with _ZN9ModelFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov100_02148670",
+      "symbol": "sIronBallModelFileDtorNode",
       "address": "0x02148670",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -539,7 +539,7 @@
   "defined_symbol_renames": [
     {
       "from": "@525",
-      "to": "data_ov100_02148670",
+      "to": "sIronBallModelFileDtorNode",
       "evidence": "compiler temp mapped to 0x02148670 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @564 to @572 when Re-keyed after d_a_ibl.cpp began including nitro/fx/fx_trig.h (#821), which shifts the compiler's numbering by 8.. Re-keyed from @572 to @518 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @518 to @513 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @513 to @511 when the unused *_hold_ prototypes and count-holding locals were removed (measured from the compiled object). Re-keyed from @511 to @548 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @548 to @553 when #5508's changes composed with the batch (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @552 to @554 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @554 to @558 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @558 to @557 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @557 to @556 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @556 to @562 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @562 to @525 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -612,7 +612,7 @@
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov100_02148670",
+      "symbol": "sIronBallModelFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
@@ -664,7 +664,7 @@
       "source": "0x02147588",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148670",
+      "symbol": "sIronBallModelFileDtorNode",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148670"

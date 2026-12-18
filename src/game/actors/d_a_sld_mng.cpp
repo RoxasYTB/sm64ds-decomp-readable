@@ -1,7 +1,7 @@
 //cpp
 /* Reconstructed ov019/daSldMng_c translation unit.
  *
- * Ice slide manager. RTTI ov019:0x0211338c names daSldMng_c; overlay_actors
+ * Ice slide manager. Its RTTI names daSldMng_c; overlay_actors
  * maps ov019 ICE_SLIDE_MANAGER (356). ov019 also has RACING_PENGUIN -- this
  * TU is the slide manager.
  *
@@ -12,7 +12,7 @@
  * What stays:
  * - sSldMngPos keeps its ROM-address name (the Vector3 spawn
  *   position; nothing in the ROM names it).
- * - g_profile_SLIDER_MANAGER (ov019 0x021133a8) stays outside this TU (S14):
+ * - g_profile_SLIDER_MANAGER stays outside this TU (S14):
  *   defining it here would emit .data this entry is not licensed to own.
  * - pad_0d7 is never dereferenced.
  */

@@ -1,10 +1,8 @@
 //cpp
 /* The snowman's breath. Fifty SnowmanBreathParticle members sit in this
  * file because their functions sit between the actor's destructor and its
- * other methods. .text daSnmBth_c..0x02112b14.
- *
- * _ZTS 0x02113b1c, _ZTI 0x02113b10 (base _ZTI8dActor_c 0x0208e390),
- * _ZTV 0x02113b50. Was SnowmanBreath. Key function ~daSnmBth_c under
+ * other methods. Its RTTI names dActor_c as the base.
+ * Was SnowmanBreath. Key function ~daSnmBth_c under
  * defer_codegen off: D1 daSnmBth_c, D0 daSnmBth_c, D2 deadstripped.
  */
 // leftovers:

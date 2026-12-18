@@ -157,7 +157,7 @@ sJgmCylinderOffset kind:bss addr:0x02127b88
 @740 kind:bss addr:0x02127bb8
 sJgmStates kind:bss addr:0x02127bc4
 gTgzWalkAnimFile kind:bss addr:0x02127c14
-data_ov077_02127c1c kind:bss addr:0x02127c1c
+sTgzWalkAnimFileDtorNode kind:bss addr:0x02127c1c
 gTgzStates kind:bss addr:0x02127c28
 data_ov077_02127c40 kind:bss addr:0x02127c40 ambiguous
 data_ov077_02127c5c kind:bss addr:0x02127c5c ambiguous

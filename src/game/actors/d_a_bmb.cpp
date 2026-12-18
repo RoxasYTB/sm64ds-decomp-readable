@@ -52,7 +52,7 @@ extern ModelFile gBombheiModelFile;
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daBmb_c_AssetId { ASSET_BOMBHEI_CARRY_BCA = 0x02b7, ASSET_BOMBHEI_WALK_BCA = 0x02b8 };
 
-/* This TU's own handles, in the order the retail initializer (0x0214de70)
+/* This TU's own handles, in the order the retail initializer
    builds them. */
 AnimFile gBmbWalkAnimFile(ASSET_BOMBHEI_WALK_BCA);
 AnimFile gBmbCarryAnimFile(ASSET_BOMBHEI_CARRY_BCA);
@@ -74,7 +74,7 @@ Vector3 gBmbCarryOffsets[4] = {
 extern "C" {
 
 /* -- other modules -- */
-/* 0x0203b0e8. Not declared in math/CalcLib.h (a shared header); callers spell it int, int. */
+/* Not declared in math/CalcLib.h (a shared header); callers spell it int, int. */
 int AngleDiff(int, int);
 /* The out-of-line stores of mWithMeshClsn's radius and height. */
 /* local extern: no header declares these; each is spelled as its
@@ -94,7 +94,7 @@ int SurfaceInfo_TestFlag0x20(int *si);
 /* ==========================================================================
  *
  * The registry factory.  It is the TOP of the cartridge's contiguous run
- * (0x0214c748 is where daShl_c starts), so it is written FIRST here: mwccarm
+ * (daShl_c's run starts right after it), so it is written FIRST here: mwccarm
  * lays .text down in reverse source order.
  *
  * C linkage preserves the project's existing bare registry-factory label.
@@ -835,8 +835,8 @@ void daBmb_c::Throw() {
 
 /* ==========================================================================
  *
- * CALLED FROM OUTSIDE THIS TU: ov078 0x0212519c, and ov102's own
- * daObjHatenaBlock_c run at 0x02149278.
+ * CALLED FROM OUTSIDE THIS TU: daBombking_c::TickThrowBomb, and ov102's own
+ * daObjHatenaBlock_c run.
  * ======================================================================== */
 
 void daBmb_c::LightFuse(unsigned int count) {
@@ -960,7 +960,8 @@ void daBmb_c::UpdateState() {
 
 /* ==========================================================================
  *
- * CALLED FROM OUTSIDE THIS TU: ov014 0x021122c0 and ov098 0x0213ad80.
+ * CALLED FROM OUTSIDE THIS TU: daWanwan_c::HandleCylinderHit and
+ * daCnn_c::StateWaitForRider.
  * ======================================================================== */
 
 void daBmb_c::Explode() {
@@ -1057,8 +1058,8 @@ void daBmb_c::ExplodeWhenFallenBelowHome() {
 
 /* ==========================================================================
  *
- * CALLED FROM OUTSIDE THIS TU: ov002 0x020f1740, ov078 0x02125284, and
- * ov102's own daObjHatenaBlock_c run at 0x0214926c.
+ * CALLED FROM OUTSIDE THIS TU: daECreate_c::Behavior, daBombking_c::TickThrowBomb, and
+ * ov102's own daObjHatenaBlock_c run.
  * ======================================================================== */
 
 void daBmb_c::ChaseClosestPlayer() {

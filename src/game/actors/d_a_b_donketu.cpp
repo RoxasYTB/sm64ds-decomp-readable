@@ -1,7 +1,6 @@
 //cpp
 /* Notes: TurnTowardPlayer, UpdateDeathSink and
- * UpdateModelAndShadow are daOts_c members (d_a_ots.cpp); 0211616c is
- * still named by address. InitResources leaves spawnPos.y unset when
+ * UpdateModelAndShadow are daOts_c members (d_a_ots.cpp). InitResources leaves spawnPos.y unset when
  * DetectClsn misses, as the ROM does.
  */
 

@@ -364,14 +364,14 @@
       "evidence": "model resource handle constructed with asset 0x2ad and registered with _ZN9ModelFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov072_02122b28",
+      "symbol": "sBgSnmBdyModelFileDtorNode",
       "address": "0x02122b28",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov072_02122b34",
+      "symbol": "sBgSnmBdyReachPointDtorNode",
       "address": "0x02122b34",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -385,7 +385,7 @@
       "evidence": "file-scope Vector3(-0xad0000, 0x290000, -0x9d0000); retail stores the three words and registers ~Vector3()"
     },
     {
-      "symbol": "data_ov072_02122b4c",
+      "symbol": "sBgSnmBdyLandingPointDtorNode",
       "address": "0x02122b4c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -504,19 +504,19 @@
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov072_02122b28",
+      "symbol": "sBgSnmBdyModelFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov072_02122b34",
+      "symbol": "sBgSnmBdyReachPointDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov072_02122b4c",
+      "symbol": "sBgSnmBdyLandingPointDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
@@ -948,7 +948,7 @@
       "source": "0x021221a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122b28",
+      "symbol": "sBgSnmBdyModelFileDtorNode",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122b28"
@@ -1108,7 +1108,7 @@
       "source": "0x021221e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122b34",
+      "symbol": "sBgSnmBdyReachPointDtorNode",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122b34"
@@ -1128,7 +1128,7 @@
       "source": "0x021221f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122b4c",
+      "symbol": "sBgSnmBdyLandingPointDtorNode",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122b4c"
@@ -1734,7 +1734,7 @@
   "defined_symbol_renames": [
     {
       "from": "@601",
-      "to": "data_ov072_02122b28",
+      "to": "sBgSnmBdyModelFileDtorNode",
       "evidence": "compiler temp mapped to 0x02122b28 by the retail initializer relocation at the same pool offset; no bytes or relocations change; shared Particle header renumbers this compiler-local object; baseline and candidate .rela.init both target it at +0x188, preserving the configured retail destination; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @652 to @650 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @652 to @588 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @582 to @594 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @594 to @599 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @599 to @601 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @601 to @605 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @605 to @632 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @632 to @638 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @638 to @601 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -1799,12 +1799,12 @@
     },
     {
       "from": "@626",
-      "to": "data_ov072_02122b34",
+      "to": "sBgSnmBdyReachPointDtorNode",
       "evidence": "compiler temp mapped to 0x02122b34 by the retail initializer relocation at the same pool offset; no bytes or relocations change; shared Particle header renumbers this compiler-local object; baseline and candidate .rela.init both target it at +0x1c8, preserving the configured retail destination; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @677 to @675 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @677 to @613 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @607 to @619 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @619 to @624 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @624 to @626 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @626 to @630 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @630 to @657 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @657 to @663 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @663 to @626 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@627",
-      "to": "data_ov072_02122b4c",
+      "to": "sBgSnmBdyLandingPointDtorNode",
       "evidence": "compiler temp mapped to 0x02122b4c by the retail initializer relocation at the same pool offset; no bytes or relocations change; shared Particle header renumbers this compiler-local object; baseline and candidate .rela.init both target it at +0x1dc, preserving the configured retail destination; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @678 to @676 when the TU's cstd divide calls became NitroSDK FX_ calls through nitro/fx/fx_cp.h (measured from the compiled object). Re-keyed from @678 to @614 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @608 to @620 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @620 to @625 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @625 to @627 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @631 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @631 to @658 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @658 to @664 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @664 to @627 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]

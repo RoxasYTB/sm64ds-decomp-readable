@@ -3,7 +3,7 @@
  * frame. The model matrix follows X and Z; the moving mesh follows all three.
  *
  * Class name is the ROM RTTI string (include/daKpa2Bg_c.h). .text
- * daKpa2Bg_c..0x02117d1c: D1 through InitResources, then
+ * runs D1 through InitResources, then
  * daKpa2Bg_c_classInit, ROM-ascending under defer_codegen off.
  */
 /* What stays, and why:
