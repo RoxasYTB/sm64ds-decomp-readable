@@ -8,10 +8,10 @@
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
- *   slot 0  0x02014854  ~dCcPos_c (D1)
- *   slot 1  0x02014828  ~dCcPos_c (D0)
- *   slot 2  0x02014820  GetPos()      - returns this->pos
- *   slot 3  0x02014818  GetOwnerID()  - `mov r0,#0; bx lr'
+ *   slot 0  ~dCcPos_c (D1)
+ *   slot 1  ~dCcPos_c (D0)
+ *   slot 2  GetPos()      - returns this->pos
+ *   slot 3  GetOwnerID()  - `mov r0,#0; bx lr'
  *
  * Derives from dCc_c: its typeinfo is the 12-byte
  * __si_class_type_info kind whose base pointer resolves to dCc_c, and the

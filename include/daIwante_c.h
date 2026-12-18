@@ -162,8 +162,8 @@ struct daIwante_c : dBgActor_c {
     int Render();
 
     /* Slot 29, dActor_c's egg-aim callback (include/dActor_c.h). Attributed
-       by the vtable: _ZTV10daIwante_c + 4*29 = 0x0211ad64 + 0x74 = 0x0211ade8;
-       config/arm9/overlays/ov066/relocs.txt confirms 0x0211ade8 -> 0x0211a2dc. */
+       by the vtable: the word at _ZTV10daIwante_c + 4*29 (+0x74);
+       config/arm9/overlays/ov066/relocs.txt confirms it points at this function. */
     int OnAimedAtWithEgg();  /* slot 29 */
 
     /* The state handlers the descriptors' pointer-to-member pairs name

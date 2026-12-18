@@ -4,8 +4,8 @@
  *
  * class ExpandingHeap: 10 matched functions, 1 own field, 16 vtable slots.
  *
- * THE CLASS IS `mHeap::ExpHeap_t', THE ROM'S OWN NAME (RTTI record at
- * arm9:0x02099cec, mangled N5mHeap9ExpHeap_tE). `ExpandingHeap' is a typedef
+ * THE CLASS IS `mHeap::ExpHeap_t', THE ROM'S OWN NAME (RTTI record
+ * _ZTIN5mHeap9ExpHeap_tE). `ExpandingHeap' is a typedef
  * kept for the tree's older spelling; see include/Heap.h.
  *
  * ==== IT DERIVES FROM Heap, AND IT DID NOT SAY SO ====

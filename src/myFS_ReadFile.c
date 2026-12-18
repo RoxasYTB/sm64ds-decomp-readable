@@ -1,9 +1,9 @@
 /* The game's checked wrappers around the NitroSDK FS calls. Each forwards its
  * arguments to the SDK function and, on failure, hands its own name string to
  * myFS_ReportFailure and crashes. The names come from those strings:
- *   0x0208eb8c "myFS_OpenFile"          0x0208ec74 "myFS_OpenFileFast"
- *   0x0208eb9c "myFS_ReadFile"          0x0208ecc4 "myFS_OpenFileDirect"
- *   0x0208ecd8 "myFS_ConvertPathToFileID"
+ *   sMyFSOpenFileName "myFS_OpenFile"   sMyFSOpenFileFastName "myFS_OpenFileFast"
+ *   sMyFSReadFileName "myFS_ReadFile"   sMyFSOpenFileDirectName "myFS_OpenFileDirect"
+ *   sMyFSConvertPathToFileIDName "myFS_ConvertPathToFileID"
  * myFS_ReportFailure records the string in gFailedFileCallName and sleeps the thread
  * when Link_CheckFileResult(0) is nonzero. myFS_ReadFile treats a short read as a
  * failure. */

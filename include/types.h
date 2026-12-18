@@ -59,8 +59,8 @@ typedef struct Vector3 {
     /* DECLARED, AND EMPTY, BECAUSE THE ROM DESTROYS ARRAYS OF IT. A POD array
        needs no cleanup, so daKing_Donketu_c's
        `__cxa_vec_cleanup(this + 0x3e8, 8, 0xc, Vector3::~Vector3)` can only exist if
-       the element type declares a destructor -- and 0x020072c0 is four bytes,
-       `bx lr`, an empty one. config/arm9/symbols.txt names it
+       the element type declares a destructor -- and the one it passes is four
+       bytes, `bx lr`, an empty one. config/arm9/symbols.txt names it
        _ZN7Vector3D1Ev.
 
        This makes Vector3 non-POD everywhere, which is nearly free but not
@@ -108,7 +108,7 @@ typedef struct Vector3s {
     /* Declared and empty, for the same reason Vector3's is: daHanachan_c destroys an
        array of a 6-byte type through
        __cxa_vec_cleanup(this + 0x444, 5, 6, Vector3s::~Vector3s), a POD array needs no
-       cleanup, and 0x02011508 is four bytes of `bx lr`. 6 is sizeof(Vector3s). */
+       cleanup, and _ZN8Vector3sD1Ev is four bytes of `bx lr`. 6 is sizeof(Vector3s). */
     ~Vector3s() {}
     /* Empty default construction: daHanachan_c's factory passes
        Vector3s_EmptyConstructor, four bytes of `bx lr`, to __cxa_vec_ctor(this + 0x444,

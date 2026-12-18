@@ -589,13 +589,13 @@ extern void Vec3_CrossInto(struct Vector3 *, struct Vector3 *, struct Vector3 *,
 extern void Vec3_Cross(struct Vector3 *, struct Vector3 *, struct Vector3 *);
 extern void Link_DropLoadRequest(void);
 extern void Link_SetLocalInputYaw(int);
-/* 0x020440e8 is NOT `fLiNdBaPr_c::~fLiNdBaPr_c`. config/arm9/symbols.txt:1842 exports it as
-   _ZN11fLiNdBaPr_cD1Ev, and src/fListNode.cpp is its source. The row
+/* No plain declaration for fLiNdBaPr_c's destructor here: config/arm9/symbols.txt
+   exports it as _ZN11fLiNdBaPr_cD1Ev, and src/fListNode.cpp is its source. The row
    that used to sit here declared a name no module exports; anything that called
    it compiled and byte-matched and then failed the ROM link. Removed rather than
    corrected: fLiNdBaPr_c is a real class, so callers should include
    include/fListNode.h and let the destructor be a destructor. The same holds
-   for 0x02044104, which is _ZN9fLiNdBa_cD1Ev in the same file. */
+   for _ZN9fLiNdBa_cD1Ev in the same file. */
 extern void SPLManager_LoadResources(void *, void *);
 extern void SPLEmitter_Init(void *, void *, void *);
 extern void SPLList_PushFront(void *, void *);

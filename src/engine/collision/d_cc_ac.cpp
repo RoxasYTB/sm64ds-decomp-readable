@@ -8,8 +8,7 @@
  * scalar fx32 the ROM symbols encode (notes/mwccarm-codegen.md 6az).
  */
 /* dCcAc_c -- collision cylinder attached to an dActor_c. Cartridge class:
-   _ZTV7dCcAc_c, _ZTS7dCcAc_c, _ZTI7dCcAc_c at
-   0x0208e698 (si_class, base dCc_c). The derived position-bearing class
+   _ZTV7dCcAc_c, _ZTS7dCcAc_c, _ZTI7dCcAc_c (si_class, base dCc_c). The derived position-bearing class
    dCcAcPos_c (_ZTV10dCcAcPos_c, si_class on this class) is
    this same TU, lifecycle included. ~dCcAcPos_c() is the key function, so
    the vtable emits here; slot 3 is the veneer below, not

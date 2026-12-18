@@ -9,8 +9,8 @@
 struct daDossy_c;
 
 /* daDossyCap_c is the ROM's own RTTI name for this class (this tree once
- * coined it DorrieCap): the typeinfo at ov065
- * 0x0211cd4c names dActor_c as the sole base at offset 0, and the class's
+ * coined it DorrieCap): the typeinfo _ZTI12daDossyCap_c in ov065
+ * names dActor_c as the sole base at offset 0, and the class's
  * vtable (31 slots, same count as dActor_c's) is what pairs it
  * to daDossyCap_c_classInit, which stores that address after allocating 0x184 bytes
  * via fBase_c::operator new.

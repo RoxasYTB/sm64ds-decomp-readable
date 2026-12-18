@@ -7,9 +7,9 @@
  * magic both of them use. mwccarm emits .text in reverse source order, so
  * the definitions below run ROM-descending; the roster reads ROM-ascending.
  *
- *   ReadDataFromCart 0x02042804
- *   SaveDataToCart   0x02042c3c
- *   InitSaveCard    0x02042f68
+ *   ReadDataFromCart
+ *   SaveDataToCart
+ *   InitSaveCard
  */
 #include "types.h"
 #include "decl_common.h"

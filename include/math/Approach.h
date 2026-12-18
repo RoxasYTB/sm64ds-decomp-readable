@@ -23,7 +23,7 @@ int ApproachLinear2(unsigned char &, int, int);
 int ApproachLinear2(short &, short, short);
 
 /* Move a point straight toward target by at most step, an fx32 distance
- * (src/Vec3_ApproachHorz.cpp, 0x0203b89c); nonzero once it arrives. The step
+ * (src/Vec3_ApproachHorz.cpp); nonzero once it arrives. The step
  * is a plain int, as fx32 is. */
 struct Vector3;
 int ApproachLinear(Vector3 &, const Vector3 &, int);

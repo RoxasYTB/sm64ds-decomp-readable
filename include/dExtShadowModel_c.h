@@ -6,12 +6,11 @@
 #include "dExtModel_c.h"
 #include "math/Matrix.h"
 
-/* dExtModel_c sibling for drop shadows, vtable _ZTV17dExtShadowModel_c at
- * 0x0208e868:
+/* dExtModel_c sibling for drop shadows, vtable _ZTV17dExtShadowModel_c:
  *
- *   slot 0  0x02015ff8  ~dExtShadowModel_c (D1)
- *   slot 1  0x02015f80  ~dExtShadowModel_c (D0)
- *   slot 2  0x02015ef4  DoSetFile(char *, int, int)
+ *   slot 0  ~dExtShadowModel_c (D1)
+ *   slot 1  ~dExtShadowModel_c (D0)
+ *   slot 2  DoSetFile(char *, int, int)
  *
  * Every live dExtShadowModel_c sits on a global intrusive doubly-linked list
  * (head sShadowModelList): InitModel links in, the destructor unlinks,
@@ -31,8 +30,8 @@
  * prev and next; InitModel fills mat/scale/opacity and links; the D1
  * unlink pins prev at 0x20 and next at 0x24.
  *
- * InitModel is a real method taking fx32 scalars and reproduces
- * 0x02015e64/0x58.
+ * InitModel is a real method taking fx32 scalars and reproduces the ROM
+ * body.
  */
 
 struct dExtShadowModel_c : dExtModel_c {
@@ -57,13 +56,13 @@ struct dExtShadowModel_c : dExtModel_c {
     virtual int DoSetFile(char *file, int a, int b);  /* slot 2 */
 
     /* --- non-virtual --- */
-    /* opacity is u8, not the u32 the old name claimed: 0x02015e78 reads the
+    /* opacity is u8, not the u32 the old name claimed: the body reads the
        fifth argument with `ldrb r2, [sp, #4]`. */
     void InitModel(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz, u8 opacity);
-    /* RETURNS int, not void: 0x02015ebc ends in `bx ip`, a tail call, so the
+    /* RETURNS int, not void: the body ends in `bx ip`, a tail call, so the
        callee's r0 is this function's. Same evidence as dExtModel_c::SetFile. */
     int InitCylinder();
-    /* int for the same reason, and by the same evidence: 0x02015ed8 also ends in
+    /* int for the same reason, and by the same evidence: its body also ends in
        `bx ip`, so SetFile's r0 flows straight out. daYegg_c::InitResources and
        daDsnBase_c::Init both test the result and bail on 0. */
     int InitCuboid();

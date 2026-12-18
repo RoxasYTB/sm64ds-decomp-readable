@@ -30,8 +30,9 @@
  * bss word gChoiceState is referenced by Choice_Open,
  * Choice_GetResult and ItemView_UpdateChosen and nothing else, so they are
  * one TU too. The two runs overlap and .text is contiguous per TU, so
- * 0x020b413c..0x020b58e4 is one unit. The previous function,
- * FileCache_Init, ends dsmt_file_cache (bss 0x02103368..0x02103428). The
+ * ItemView_DrawNumber up to ItemView_PickItemState is one unit. The previous
+ * function, FileCache_Init, ends dsmt_file_cache (bss gFileCacheLoadHook up
+ * to gChoiceState). The
  * unit may run on past ItemView_UpdateChosen (ItemView_Update calls
  * ItemView_PickItemState and ItemView_UpdateLook), but calls are not evidence,
  * so those stay one-function sources until a private data reference ties

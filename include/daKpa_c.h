@@ -45,8 +45,8 @@ struct daKpa_c : dActor_c {
     dExtAnmTexPat_c mTextureSequence;                       /* 0x138 */
     dBgCh_Actr mWithMeshClsn;                             /* 0x14c */
     dExtShadowModel_c mShadowModel;                               /* 0x308 */
-    /* The shadow's world matrix: a Matrix4x3 written from the scratch matrix at
-       0x020a0e68 each frame and handed to dActor_c::DropShadowRadHeight. */
+    /* The shadow's world matrix: a Matrix4x3 written from the scratch matrix
+       gScratchMtx each frame and handed to dActor_c::DropShadowRadHeight. */
     Matrix4x3 mShadowMtx; /* 0x330 */
     /* The body cylinder. Its dCc_c flags word (+0x18, so 0x378) bit 0 is
        "disabled"; its radius (+0x04, so 0x364) is set to 180 units when the

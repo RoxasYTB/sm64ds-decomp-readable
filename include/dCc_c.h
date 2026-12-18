@@ -7,10 +7,10 @@
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
- *   slot 0  0x020150a8  ~dCc_c (D1)
- *   slot 1  0x0201507c  ~dCc_c (D0)
- *   slot 2  0x00000000  null - pure; GetPos() in every derived table
- *   slot 3  0x00000000  null - pure; GetOwnerID() in every derived table
+ *   slot 0  ~dCc_c (D1)
+ *   slot 1  ~dCc_c (D0)
+ *   slot 2  null - pure; GetPos() in every derived table
+ *   slot 3  null - pure; GetOwnerID() in every derived table
  *
  * A ROOT, not a derived class. Its typeinfo is the 8-byte
  * __class_type_info kind, which carries no base pointer; the ROM's own name

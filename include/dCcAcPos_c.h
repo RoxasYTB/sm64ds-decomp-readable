@@ -9,18 +9,18 @@
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
- *   slot 0  0x02014a60  ~dCcAcPos_c (D1)
- *   slot 1  0x02014a34  ~dCcAcPos_c (D0)
- *   slot 2  0x02014a2c  GetPos()     - `add r0, r0, #0x34', this->pos
- *   slot 3  0x02014a20  GetOwnerID() - the veneer, see below
+ *   slot 0  ~dCcAcPos_c (D1)
+ *   slot 1  ~dCcAcPos_c (D0)
+ *   slot 2  GetPos()     - `add r0, r0, #0x34', this->pos
+ *   slot 3  GetOwnerID() - the veneer, see below
  *
  * Derives from dCcAc_c, not from dCc_c directly: its
  * typeinfo is the 12-byte __si_class_type_info kind whose base
  * pointer resolves to dCcAc_c, and the ROM names this class dCcAcPos_c. C1
  * agrees -- it calls dCcAc_c's C2, then stores this vtable.
  *
- * SLOT 3 STAYS THE VENEER. The cartridge word is 0x02014a20, twelve bytes:
- * `ldr ip,[pc]; bx ip; .word _ZN7dCcAc_c10GetOwnerIDEv`. It is not the base
+ * SLOT 3 STAYS THE VENEER. The cartridge word is _ZN10dCcAcPos_c10GetOwnerIDEv,
+ * twelve bytes: `ldr ip,[pc]; bx ip; .word _ZN7dCcAc_c10GetOwnerIDEv`. It is not the base
  * body. The definition is the qualified call; -interworking
  * lowers that call to the veneer, and declaring the override here is what
  * makes the key function's vtable bind the slot to the veneer. Leaving the

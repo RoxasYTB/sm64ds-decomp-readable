@@ -13,22 +13,22 @@ struct dActor_c;
  *
  * VTABLE, 2 slots, read out of the ROM:
  *
- *   slot 0  0x020373f8  ~dBgCh_Actr (D1)
- *   slot 1  0x020373b8  ~dBgCh_Actr (D0)
+ *   slot 0  ~dBgCh_Actr (D1)
+ *   slot 1  ~dBgCh_Actr (D0)
  *
  * Exactly two: the word after slot 1 is the "5dBgPi" RTTI name string, not a
- * third slot. C1, D1 and the D0 all store the same literal, 0x02099204, into
+ * third slot. C1, D1 and the D0 all store the same literal, _ZTV10dBgCh_Actr, into
  * [this+0], and no other word in the image references that address.
  *
  * DERIVES FROM dBgCh. Its typeinfo is the 12-byte
- * __si_class_type_info kind whose base pointer is 0x020991c8 -- dBgCh's root
+ * __si_class_type_info kind whose base pointer is _ZTI5dBgCh -- dBgCh's root
  * record. The ROM names this class dBgCh_Actr and the base dBgCh. C1 agrees
  * from the other side: it calls dBgCh's constructor before
  * storing this vtable, and D1/D0 call dBgCh's D2 after tearing
  * the members down.
  *
  * NOTHING DERIVES FROM THIS. An image-wide scan finds the only reference to
- * typeinfo 0x020991e0, its own vtable header -- which is why
+ * typeinfo _ZTI10dBgCh_Actr, its own vtable header -- which is why
  * no separate D2 was ever emitted.
  *
  * D1 and D0 are both enrolled from real empty-body C++ definitions. mwcc owns
@@ -133,7 +133,7 @@ struct dBgCh_Actr : dBgCh {
     void UpdateExtraContinous();  /* sic -- the ROM name is missing a 'u' */
     void UpdateDiscreteNoLava();
     void UpdateDiscreteNoLava_2();
-    void UpdateContinuousExceptSlot0(); /* 0x02036acc; coined */
+    void UpdateContinuousExceptSlot0(); /* coined name */
     void CommitFloorHit(s32); /* floor-result commit; coined */
     void ResetSphereQuery(); /* mSphereClsn.ResetQuery() */
 

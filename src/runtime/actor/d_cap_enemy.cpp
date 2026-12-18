@@ -13,7 +13,7 @@
  * canonical addresses.
  *
  * Which copy is which is settled by _ZTV11dCapEnemy_c: slot 16
- * holds 0x0200651c (D1) and slot 17 holds 0x020aedf4 (D0). D2 has no vtable
+ * holds D1 (in arm9) and slot 17 holds D0 (in ov002). D2 has no vtable
  * word and is reached only by `bl` from the derived cap enemies'
  * destructors tearing down their base sub-object.
  */

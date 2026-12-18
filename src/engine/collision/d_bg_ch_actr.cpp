@@ -1,12 +1,12 @@
 //cpp
 /* dBgCh_Actr -- an actor's mesh-collision query: the sphere-plus-raycast pair
- * every actor embeds (vtable address point 0x02099204; _ZTS10dBgCh_Actr at
- * 0x020991ec). Derives from dBgCh; nothing derives from it, so no D2/C2 ever
+ * every actor embeds (vtable _ZTV10dBgCh_Actr, type name _ZTS10dBgCh_Actr).
+ * Derives from dBgCh; nothing derives from it, so no D2/C2 ever
  * emitted.
  *
  * Owns the contiguous text run, between dBgCh's own
  * functions below and dBgCh_Gnd's workers above. Deferred codegen emits the
- * lifecycle group at the tail -- D0 0x020373b8, D1 0x020373f8, C1 0x02037430 --
+ * lifecycle group at the tail -- D0, then D1, then C1 --
  * so the ctor and dtor are defined first and the plain functions land in
  * reverse definition order. The func_0203* workers inside the run are its
  * unnamed mFlags plumbing, sub-object accessors, and step helpers; the ROM

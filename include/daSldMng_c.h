@@ -8,10 +8,9 @@
  * RACING_PENGUIN (259) is a different class and is not this TU.
  *
  * THE CLASS NAME IS THE CARTRIDGE'S OWN. Measured in
- * extracted/overlays/overlay_0019.bin (ov019 base 0x021111a0): the vtable
- * object's preamble is [offset-to-top 0, 0x0211338c], and
- * _ZTI10daSldMng_c reads [0x0209a764, 0x0208e390]
- * -- _ZTVN3abi20__si_class_type_infoE, a typeinfo name whose
+ * extracted/overlays/overlay_0019.bin: the vtable object's preamble is
+ * [offset-to-top 0, _ZTI10daSldMng_c], and _ZTI10daSldMng_c reads
+ * _ZTVN3abi20__si_class_type_infoE, a typeinfo name whose
  * bytes are the string "10daSldMng_c", and _ZTI8dActor_c. Direct base is
  * dActor_c at offset zero. The vtable has the same 31 slots as
  * that base; only InitResources (slot 0), Behavior (slot 6), and the D1/D0

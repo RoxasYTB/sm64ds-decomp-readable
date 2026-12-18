@@ -2,8 +2,8 @@
 /* dView_c -- the shared 0x80-byte view base dCamera_c derives from.
  *
  * ROM evidence: the three enrolled members tile and
- * the class vtable (_ZTV7dView_c) names [D1 0x0202fc98,
- * D0 0x0202fcc8, Render 0x0202fd0c] under the canonical {0, _ZTI} header --
+ * the class vtable (_ZTV7dView_c) names [D1, D0, Render] under the
+ * canonical {0, _ZTI} header --
  * all three inside this run. _ZTS7dView_c reads "7dView_c"
  * and _ZTI7dView_c is an __si_class_type_info on dBase_c.
  * The destructor is declared inline on the header (dCamera_c's ROM dtor

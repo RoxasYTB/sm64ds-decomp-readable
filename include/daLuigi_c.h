@@ -54,7 +54,7 @@ struct daLuigi_c : dActor_c {
     virtual void OnPendingDestroy(); /* slot 12 */
 
     /* Coined names. SetState enters a state; EnterMirror
-       (0x021112bc) and ExecuteMirror are the one state, which
+       and ExecuteMirror are the one state, which
        mirrors the player's position and facing. */
     int SetState(daLuigiState *state, daPly_c *player);
     int EnterMirror(daPly_c *player);

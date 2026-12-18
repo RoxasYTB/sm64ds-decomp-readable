@@ -34,9 +34,8 @@
  * gFaceDemoAnimSlots (FigureScene_Destroy,
  * FigureScene_LoadModel). FigureScene_Create references no ov007 data; it is
  * the one caller of FigureScene_LoadModel and builds what FigureScene_Destroy
- * frees. FigureScene_LoadModel alone uses the bss words
- * 0x02103348..0x02103360, which end where dsmt_cursor's
- * begin. The previous function, Title_DrawScreenSprites, draws a quad
+ * frees. FigureScene_LoadModel alone uses the bss words gFaceDemoBcaFiles and
+ * gFaceDemoBtpFiles, which end where dsmt_cursor's (sCursor) begin. The previous function, Title_DrawScreenSprites, draws a quad
  * (Sprite_Draw) and references no ov007 data, so it is left out;
  * the next one, Cursor_GetState, starts dsmt_cursor.
  *

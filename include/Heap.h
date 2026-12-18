@@ -9,8 +9,8 @@
  * emitted `struct a; struct a_; struct b;' as forward declarations -- parameter
  * names mistaken for type names. No source file ever referenced them; dropped.
  *
- * THE CLASS IS `mHeap::Heap_t', THE ROM'S OWN NAME. Its RTTI record at
- * arm9:0x02099ce4 spells `N5mHeap6Heap_tE', and its two subclasses are
+ * THE CLASS IS `mHeap::Heap_t', THE ROM'S OWN NAME. Its RTTI record
+ * (_ZTIN5mHeap6Heap_tE) spells `N5mHeap6Heap_tE', and its two subclasses are
  * `mHeap::SolidHeap_t' and `mHeap::ExpHeap_t'. Every
  * member symbol is mangled against those names. `Heap', `SolidHeap' and
  * `ExpandingHeap' survive only as typedefs, the tree's older spelling, so the
@@ -49,7 +49,7 @@
  *
  * ==== THE VTABLE, READ OUT OF THE ROM ====
  *
- * Heap's vtable is at arm9:0x02099d90 and is SIXTEEN slots, of which slots
+ * Heap's vtable (_ZTVN5mHeap6Heap_tE) is SIXTEEN slots, of which slots
  * 2..15 are all NULL. Heap is an ABSTRACT BASE. Do not trust
  * `rtti_vtables.py --own Heap', which reports "2 slots": it trims trailing
  * nulls, and for an abstract base the nulls are the whole point. Read the raw

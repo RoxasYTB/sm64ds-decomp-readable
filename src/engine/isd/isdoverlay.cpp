@@ -24,8 +24,8 @@
  *   Top edge: DisableFiqGetPrevious and DisableIrqGetPrevious are the hand-written IRQ
  *   primitives. CP15 starts.
  *
- * The cartridge has .exceptix records for all six functions
- * (0x0207385c..0x02073898), so the original file was built with
+ * The cartridge has .exceptix records for all six functions, so the
+ * original file was built with
  * exceptions on. `#pragma exceptions on` is left out on purpose. rombuild
  * isolates a text-only multi-symbol object like this one and refuses any
  * section other than .text, the same refusal that keeps the pragma out of

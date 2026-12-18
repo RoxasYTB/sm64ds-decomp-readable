@@ -11,7 +11,7 @@
  *
  * dMeter_c derives from dBase_c, and the cartridge says so itself: the
  * __si_class_type_info record _ZTI8dMeter_c points its name
- * word at _ZTS8dMeter_c (0x0210c218, the ten bytes "8dMeter_c" and a NUL) and
+ * word at _ZTS8dMeter_c (the ten bytes "8dMeter_c" and a NUL) and
  * its base word, which is _ZTI7dBase_c. So the class name is
  * the ROM's own, not a coinage. _ZTV8dMeter_c is an eighteen-slot table, the
  * fBase_c shape dBase_c passes down unchanged, and six of those slots plus both
@@ -19,8 +19,8 @@
  *
  * THIS TU OWNS THE CLASS VTABLE. The destructor is inline in the class body, so
  * the key function is InitResources -- the first virtual this class declares out
- * of line -- and that anchors _ZTV8dMeter_c (ov002 public address point
- * 0x0210c2c8, storage 0x0210c2c0) here, together with the typeinfo and type-name
+ * of line -- and that anchors _ZTV8dMeter_c (its ov002 storage, 8 bytes before
+ * the public address point) here, together with the typeinfo and type-name
  * records it drags in for the whole ancestor chain (dMeter_c, dBase_c, fBase_c).
  * None of that data lies inside this entry's licensed .text range, and it could
  * not be licensed as one interval even if it were: the cartridge puts four
@@ -1179,9 +1179,9 @@ void dMeter_c::RenderTimeTimer() {
  * vtable stores and one call, and every one of the three follows from
  * `struct dMeter_c : dBase_c`:
  *
- *     str r2, [r4]     ; _ZTV8dMeter_c   0x0210c2c8
- *     str r1, [r4]     ; _ZTV7dBase_c    0x0208e4b8  -- dBase_c's dtor, INLINED
- *     bl  0x02043d48   ; fBase_c::~fBase_c() (base, D2)
+ *     str r2, [r4]     ; _ZTV8dMeter_c
+ *     str r1, [r4]     ; _ZTV7dBase_c   -- dBase_c's dtor, INLINED
+ *     bl  _ZN7fBase_cD2Ev   ; fBase_c::~fBase_c() (base, D2)
  *
  * The second store is there because include/dBase_c.h defines that class's
  * destructor in its class body, so it inlines into every derived destructor.

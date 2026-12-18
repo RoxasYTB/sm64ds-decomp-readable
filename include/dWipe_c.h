@@ -22,8 +22,8 @@ struct dWipe_c : dFdColor_c {
     /* 0x0e/0x0f reuse dFdColor_c's tail padding -- see notes/scene-provenance.md. */
     u8  unk_00e;         /* 0x0e */
     /* 0x0f -- the windows are armed; the destructors tear them down. UNSIGNED: the
-       only two reads of this field in the image, the D1 and D0 destructors at
-       0x0202fc08/0x0202fbc8, both load it with `ldrb`. It was s8 here until
+       only two reads of this field in the image, the D1 and D0 destructors,
+       both load it with `ldrb`. It was s8 here until
        those destructors became real C++ and the compiler was asked to emit the
        load itself. */
     u8  needsCleanup;
@@ -42,7 +42,7 @@ struct dWipe_c : dFdColor_c {
     u8 typePending;
 
     /* Its own ctor starts the interpolator at 0, not the family default
-       0x1000 -- 0x0202fc40's chain writes `currInterp = 0; speed = 0`
+       0x1000 -- the C1 constructor's chain writes `currInterp = 0; speed = 0`
        inside the dFdBrightness_c sub-object span, so the definition passes
        dFdColor_c(0). */
     dWipe_c();

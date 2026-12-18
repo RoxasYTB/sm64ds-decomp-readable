@@ -1,6 +1,6 @@
 //cpp
-/* GX -- VRAM bank control (the Nitro SDK's gx_vramcnt.c). Owns arm9 .text
- * 0x02053e1c..0x02054d38: the LCDC mapper, the GX_SetBankFor* setters, the
+/* GX -- VRAM bank control (the Nitro SDK's gx_vramcnt.c). Owns its arm9
+ * .text run: the LCDC mapper, the GX_SetBankFor* setters, the
  * reset and disable families, the bank getters and the bank-size helper.
  * mwccarm emits .text in reverse source order, so the file reads top-down
  * from the mapper to the size getters.

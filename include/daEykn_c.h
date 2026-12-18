@@ -11,10 +11,10 @@
 #include "dCcAcPos_c.h"
 #include "dExtAnmTexPat_c.h"
 
-/* The ROM's RTTI name for this class is daEykn_c: _ZTS8daEykn_c at ov071
- * 0x02122cd8, and _ZTI8daEykn_c is an __si_class_type_info whose
- * base is _ZTI8dActor_c, so the base is dActor_c. The vtable is _ZTV8daEykn_c
- * (address point 0x02122d30); the tree's old coined name MrI only aliased
+/* The ROM's RTTI name for this class is daEykn_c: _ZTS8daEykn_c in ov071,
+ * and _ZTI8daEykn_c is an __si_class_type_info whose
+ * base is _ZTI8dActor_c, so the base is dActor_c. The vtable is
+ * _ZTV8daEykn_c; the tree's old coined name MrI only aliased
  * _ZTV3MrI to that same address, and the alias is gone. */
 struct daEykn_c : dActor_c {
 #ifdef __cplusplus

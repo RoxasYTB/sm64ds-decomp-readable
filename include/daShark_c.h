@@ -11,10 +11,10 @@
  * SIZE IS THE OBSERVED FIELD SPAN, rounded up. It guards this declaration; it
  * is not independent evidence about the ROM.
  *
- * THE CLASS NAME IS READ OUT OF THE CARTRIDGE, NOT COINED. `_ZTV9daShark_c`
- * sits; the word before it,, is the type_info
- * pointer and resolves to `_ZTI9daShark_c`. That record's name
- * pointer reaches 0x021343b0, where the overlay image literally spells
+ * THE CLASS NAME IS READ OUT OF THE CARTRIDGE, NOT COINED. The word before
+ * `_ZTV9daShark_c` is the type_info pointer and resolves to
+ * `_ZTI9daShark_c`. That record's name pointer reaches `_ZTS9daShark_c`,
+ * where the overlay image literally spells
  * `9daShark_c`. This header used to call the class Shark, which was a
  * readable invention; the cartridge had a name for it all along.
  *

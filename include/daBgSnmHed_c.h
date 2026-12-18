@@ -13,14 +13,14 @@
  * slots as dActor_c. The D1/D0 pair and factory independently pin the four
  * owned subobjects and the total allocation size.
  *
- * The four state pairs are recovered from the static initializer at
- * 0x021221f8 (now __sinit_d_a_bg_snm_hed.cpp), which copies
+ * The four state pairs are recovered from the static initializer
+ * (__sinit_d_a_bg_snm_hed.cpp), which copies
  * eight ROM PMF constants into gBgSnmHedStates. SetState indexes that table
  * at state * 0x10 and invokes the first PMF; Behavior invokes the second.
  * Descriptive original names are absent, so the ROM-evidenced indices remain.
  *
- * The reconstructed factory daBgSnmHed_c_classInit (0x021207d4, historical
- * alias SnowmanHead_Spawn) constructs it for the BIG_SNOWMAN_HEAD registry
+ * The reconstructed factory daBgSnmHed_c_classInit (historical alias
+ * SnowmanHead_Spawn) constructs it for the BIG_SNOWMAN_HEAD registry
  * profile and lives in src/game/actors/d_a_bg_snm_hed.cpp alongside the rest of the
  * class.
  */

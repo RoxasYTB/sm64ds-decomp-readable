@@ -13,10 +13,9 @@
  * run ROM-descending.
  *
  * ~dCcPos_c() is the key function: the vtable _ZTV8dCcPos_c
- * emits from this TU with slots [D1 0x02014854, D0 0x02014828, GetPos
- * 0x02014820, GetOwnerID 0x02014818]. The class's RTTI records exist in
- * the cartridge -- _ZTS8dCcPos_c and _ZTI8dCcPos_c at
- * 0x0208e68c, a __si_class_type_info on dCc_c -- so the records
+ * emits from this TU with slots [D1, D0, GetPos, GetOwnerID]. The class's
+ * RTTI records exist in the cartridge -- _ZTS8dCcPos_c and _ZTI8dCcPos_c,
+ * a __si_class_type_info on dCc_c -- so the records
  * externalize as deadstrip-data at their configured homes; C2 and D2 are
  * the homeless variants, licensed compiler-only.
  */

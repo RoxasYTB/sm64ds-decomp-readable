@@ -23,8 +23,8 @@
  * (0x1a4, eighteen relocations), plus the .ctor word and the sixteen
  * pointer-to-member descriptors. See notes/sinit-ownership-pilot-ov002.md.
  *
- * The name is the cartridge's: ov002 holds _ZTI12dEnemyBase_c/
- * _ZTS12dEnemyBase_c/0x021081cc, and da1up_c's
+ * The name is the cartridge's: ov002 holds _ZTI12dEnemyBase_c and
+ * _ZTS12dEnemyBase_c, and da1up_c's
  * __si_class_type_info reaches them through its +8 word.
  *
  * leftovers:
@@ -82,7 +82,7 @@ dEnemyBase_c::dEnemyBase_c()
 {
 }
 
-/* One definition, three emitted sections: D2 0x020aed18, D0 0x020aed3c, D1 0x020aed74. */
+/* One definition, three emitted sections: D2, D0, D1. */
 /* Store this class's vtable over the one dActor_c's constructor left, then run the
    dActor_c subobject destructor. D0 additionally returns the object to the actor
    heap through dEnemyBase_c's own inline operator delete (see include/dEnemyBase_c.h). The

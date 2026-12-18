@@ -1,6 +1,5 @@
 //cpp
-/* The ROM archive (the Nitro SDK's FS_rom.c), arm9 .text
- * 0x0205d94c..0x0205db88.
+/* The ROM archive (the Nitro SDK's FS_rom.c), in arm9 .text.
  *
  * FSi_InitRom sets up the cartridge as the archive "rom" (fsi_arc_rom). It
  * keeps the DMA channel reads use (fsi_default_dma_no) and a card lock id

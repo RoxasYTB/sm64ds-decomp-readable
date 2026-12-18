@@ -85,8 +85,8 @@ struct daGmch_c : dActor_c {
      * nothing further -- for the state machine that is the state INDEX (the
      * literal each member writes to mStateIndex, or the literal SetState is
      * called with) and which HALF of the state's pointer-to-member pair the
-     * member occupies, both of which are read straight off the 16-byte records
-     * at 0x02128b38..0x02128bc8.  What each state MEANS is not proven and is
+     * member occupies, both of which are read straight off the 16-byte state
+     * records in ov081 .data. What each state MEANS is not proven and is
      * deliberately not asserted.
      * ------------------------------------------------------------------- */
 

@@ -17,14 +17,11 @@
  * The ActorBase manifest verifies that metadata before externalizing it to
  * the existing canonical ROM storage. Keep this declaration in slot 0:
  * removing it would shift the other seventeen slots.
- *   0x02043444  is the real start: _ZN7fBase_cnwEm, this class's own
- *               operator new (size 0x50, discussed further down this file).
- *               The old 0x02043494 began at OnHeapCreated and excluded it.
- *   0x02043f4c  is the real end -- the byte after _ZN7fBase_cC2Ev, and the
- *               address of FindNextByActorID, the next unrelated function.
- *   0x02043e04  was not a function boundary at all. It falls 0x18 bytes INSIDE
- *               the constructor (_ZN7fBase_cC2Ev, 0x02043dec, size 0x160), so
- *               the old end cut that function in half.
+ * The class's run starts at _ZN7fBase_cnwEm, its own operator new (size
+ * 0x50, discussed further down this file); an older range began at
+ * OnHeapCreated and left it out. It ends right after _ZN7fBase_cC2Ev, where
+ * FindNextByActorID, the next unrelated function, starts; the older end fell
+ * 0x18 bytes INSIDE that constructor (size 0x160) and cut it in half.
  *
  * Offsets, widths and vtable slots are pinned by the bytes; field names are not
  * and are safe to improve. The 0x34-byte manager at 0x14 owns the scene-tree

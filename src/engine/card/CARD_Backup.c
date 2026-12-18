@@ -1,5 +1,4 @@
-/* Card backup access (the Nitro SDK's card_backup.c), arm9 .text
- * 0x02060364..0x02060890.
+/* Card backup access (the Nitro SDK's card_backup.c), in arm9 .text.
  *
  * ntrtwl/NitroSDK libraries/card/src/card_backup.c carries the backup spec
  * table and its selection, CARD_IdentifyBackup, the spec accessors and the
@@ -21,7 +20,7 @@
 /* card_backup.c's selected-spec state: the table entry CARD_IdentifyBackup
    selected and its sector-size halfword. The remaining 0x18 bytes of the
    range have no reference in the ROM; one trailing array keeps the exact
-   tiling through 0x020a8780, where card_rom.c's rom_stat starts. */
+   tiling up to card_rom.c's rom_stat. */
 struct CardBackupSpec *gCurrentBackupSpec;
 unsigned int sCurrentBackupAddrWidth;
 unsigned int sCardBackupUnused[6];

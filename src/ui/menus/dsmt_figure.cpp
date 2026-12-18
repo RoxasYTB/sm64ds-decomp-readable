@@ -28,18 +28,19 @@
  * bone 0's motion; StartAnim starts an animation on it and
  * HoldAnim holds that animation.
  *
- * Edges: the bss word is referenced by 0x020be0dc..0x020be964
- * and nothing else in the overlay. The .rodata tables put the figure
+ * Edges: the bss word is referenced by the functions from
+ * ParticleSprites_Update to Ov007Figure::HoldAnim and nothing else in the
+ * overlay. The .rodata tables put the figure
  * functions in the same unit: gFigureStarAnimSlots (DestroyFigure,
  * Figure_Create) lies between gFigureSubScreenYOffsets
  * (ParticleSprites_Update, ParticleSprites_ProjectParticle) and gParticleSpriteLayout
  * (ParticleSprites_Create), and one unit's .rodata is contiguous.
- * Figure_Create alone uses the bss array 0x02104bc4..0x02104bd4,
- * right after 0x02104bc0. AimParticles references no ov007 data; its
+ * Figure_Create alone uses the bss array gFigureStarAnimFiles, right after
+ * sParticleSprites. AimParticles references no ov007 data; its
  * one caller is PoseFigure and it works on the same figure record.
  * The previous function, MenuSound_StartSeq, is the last of the sound
- * module (bss 0x02104ba4..0x02104bc0); the next one, MeshScene_Poke,
- * starts dsmt_mesh_scene (bss 0x02104bd4).
+ * module (bss from gSpeedLoopLoudFrames up to sParticleSprites); the next
+ * one, MeshScene_Poke, starts dsmt_mesh_scene (bss sMeshScene).
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

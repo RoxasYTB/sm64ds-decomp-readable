@@ -12,8 +12,8 @@
    here, between Normalize and SetNormalized, because Normalize's local
    Vector2 is the first user of the inline destructor. Vector2's empty
    constructor is inline and nothing in this TU takes its address, so no
-   constructor copy is emitted here (the array-constructor callback at
-   0x0203d738 belongs to the TU that follows). */
+   constructor copy is emitted here (the array-constructor callback,
+   Vector2_EmptyConstructor, belongs to the TU that follows). */
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_cp.h"

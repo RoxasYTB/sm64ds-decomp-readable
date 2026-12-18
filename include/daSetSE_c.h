@@ -15,7 +15,7 @@ struct daSetSE_c : dActor_c {
                                handle as not playing and starts a new voice */
 
     /* INLINE: out of line, mwccarm emits D0 before D1 (the reverse of the
-       ROM's 0x020f198c/0x020f19b0 pair) plus a homeless D2, and objisolate
+       ROM's D1/D0 pair) plus a homeless D2, and objisolate
        refuses the TU. Safe because this class is a leaf: _ZTI9daSetSE_c
        occurs exactly once in the image, in its own vtable header. */
     virtual ~daSetSE_c() {}         /* slots 16 (D1), 17 (D0) */

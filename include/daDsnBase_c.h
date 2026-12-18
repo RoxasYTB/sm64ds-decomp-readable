@@ -22,9 +22,9 @@
  * ITS VTABLE IS IN ov091 AND ITS RECORD IN ov025, the same split
  * daObjFallBlock_c and daObjMaruta_c have. The relocations that reach it carry
  * the ambiguous tag `overlays(6,91)`; the config settles it from the other side
- * by marking ov006's copy of 0x021351fc `ambiguous` and leaving ov091's as the
- * definition. Both factories agree with that independently -- Thwomp_Spawn in
- * ov091 and daDkk_c_classInit in ov025 both store 0x021351fc.
+ * by marking ov006's copy of _ZTV11daDsnBase_c `ambiguous` and leaving
+ * ov091's as the definition. Both factories agree with that independently --
+ * Thwomp_Spawn in ov091 and daDkk_c_classInit in ov025 both store it.
  *
  * AND IT IS THE ONLY ONE OF THE ELEVEN WITH SUB-OBJECTS OF ITS OWN. The other ten
  * add scalars or nothing; this one adds a dExtAnmTexPat_c and a dExtShadowModel_c, both
@@ -40,7 +40,8 @@
  *
  * SLOTS 3 AND 9 BELONG TO THIS CLASS, NOT TO daDsn_c, and they are declared here
  * now. Dumping the cartridge's own _ZTV11daDsnBase_c settles it: slot 3 holds
- * ov091 and slot 9 holds 0x02133210, and daDsn_c's vtable inherits both
+ * daDsnBase_c::CleanupResources and slot 9 daDsnBase_c::Render, both in
+ * ov091, and daDsn_c's vtable inherits both
  * words rather than overriding them. The ROM spelled the two symbols
  * `_ZN6Thwomp16CleanupResourcesEv` and `_ZN6Thwomp6RenderEv`, which is why they
  * sat on the leaf (then coined Thwomp) until now; this pass does the config change that header deferred

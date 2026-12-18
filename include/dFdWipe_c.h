@@ -22,8 +22,7 @@
  * dFdColor_c.
  *
  * THE MODEL AT 0x10 is read out of that same constructor. Its last act before
- * returning is `add r0, r4, #0x10` followed by `bl 0x02016d58`, and 0x02016d58
- * is _ZN17dExtSimpleModel_cC1Ev. include/dExtSimpleModel_c.h asserts sizeof(dExtSimpleModel_c) == 0x50, so the whole
+ * returning is `add r0, r4, #0x10` followed by `bl _ZN17dExtSimpleModel_cC1Ev`. include/dExtSimpleModel_c.h asserts sizeof(dExtSimpleModel_c) == 0x50, so the whole
  * object is 0x10 + 0x50 = 0x60. dFdWipe_c::LoadAndSetFile confirms the offset
  * independently: it forwards to dExtSimpleModel_c::LoadAndSetFile on `this + 0x10`.
  *

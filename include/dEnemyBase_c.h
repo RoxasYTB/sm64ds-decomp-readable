@@ -151,7 +151,8 @@ struct dEnemyBase_c : dActor_c {
     /* RESOLVED 2026-08-27. Both halves of the old PROVISIONAL note held up, and
        both are now fixed in config rather than carried as a caveat here.
 
-       (1) WRONG ADDRESS. The name sat on ov004 0x020ada40, which reads only r0
+       (1) WRONG ADDRESS. The name sat on the ov004 function at the same
+           address, which reads only r0
            and range-checks it as a scalar -- it cannot be this method. ov002 and
            ov004 are alternates in one overlay slot (both at the same base),
            which is why one address could carry two unrelated functions, and why
@@ -161,7 +162,7 @@ struct dEnemyBase_c : dActor_c {
            (enemy, Vector3_16 &, daPly_c &) -- Vec3_HorzAngle(player + 0x5c,
            &this->pos), then daPly_c::IncMegaKillCount(player) -- while ov004's
            only unambiguous callers are inside ov004 itself. The name moved to
-           ov002 0x020ada40; ov004's function is `Mg_SetSessionBest` again.
+           the ov002 function; ov004's function is `Mg_SetSessionBest` again.
 
        (2) ARITY. Every `bl` to this address in the whole image was disassembled:
            19 of them, and the split is itself the proof of (1). The four inside
@@ -169,9 +170,8 @@ struct dEnemyBase_c : dActor_c {
            which is what a one-scalar-argument call looks like. All 15 outside it
            materialise a fourth argument in r3 -- the old note listed three. Most
            pass an fx32 constant (0x46000, 0x41000, 0x96000, 0x32000, 0);
-           ov064 0x02116904 and ov102 0x0214cc8c load one from an object; ov081
-           0x02123988
-           passes the RETURN of the virtual at vtable offset 0x74, which is slot
+           one caller in ov064 and one in ov102 load one from an object; the
+           ov081 caller passes the RETURN of the virtual at vtable offset 0x74, which is slot
            29 -- and this method's own body calls that same slot 29 and adds the
            result to pos.y before spawning particles. So the caller hands over a
            height the callee then recomputes and the parameter is simply unused,

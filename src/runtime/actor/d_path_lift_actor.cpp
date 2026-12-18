@@ -2,8 +2,8 @@
 /**
  * dPathLiftActor_c -- the path-following lift base.
  *
- * Production consolidation: the two destructors (D0 0x020ef320, D1 0x020ef390),
- * 19 class methods and the existing C bridge occupy ov002:0x020ef320..0x020effb8.
+ * Production consolidation: the two destructors (D0, D1), 19 class methods
+ * and the existing C bridge occupy one ov002 run, up to EvaluateCubicSpline.
  * This contiguous range is packaging evidence, not proof of the original TU.
  *
  * The state table is the file-scope PathLiftState array defined
@@ -75,8 +75,7 @@ static inline int IsActorID(const dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* ROM ordinals 0 and 1 -- ov002 0x020ef320 (D0, 0x70) and 0x020ef390 (D1,
- * 0x5c). No source here: both destructor variants come from the ONE inline
+/* ROM ordinals 0 and 1 -- D0 (0x70 bytes) and D1 (0x5c bytes). No source here: both destructor variants come from the ONE inline
  * body in include/PathLift.h, which the class's descendants need visible to
  * inline its vptr store.
  *

@@ -1,10 +1,10 @@
 /* daDpLift_c -- the DP_LIFT actor, reconstructed from its factory, destructor
  * pair, vtable and five matched methods.
  *
- * NAME: the cartridge spells this class daDpLift_c. In ov025 (base 0x021111a0)
- * the typeinfo word of the vtable header, (address point - 4),
- * is 0x02113994. That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x021089ec], and the
+ * NAME: the cartridge spells this class daDpLift_c. In ov025 the typeinfo
+ * word of the vtable header, (address point - 4), is _ZTI10daDpLift_c. That
+ * __si_class_type_info record reads [_ZTVN3abi20__si_class_type_infoE,
+ * _ZTI10dBgActor_c], and the
  * string is "10daDpLift_c\0". The tree previously called the
  * class PyramidLift, a coined name present only on the vtable address.
  *

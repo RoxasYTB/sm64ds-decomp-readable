@@ -268,7 +268,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
 /* Water / toxic-floor check, run every frame while the Goomba is off the
  * ground. A probe is cast from 400.0 units above it that looks only for water
  * and toxic surfaces (ordinary ground is switched off). If it finds a surface
- * for which CLPS_IsToxic (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
+ * for which CLPS_IsToxic (see CLPS.h) is nonzero, and
  * the Goomba is below the height of the hit, the Goomba is lost: it drops its
  * coin, poofs, is removed (RemoveSelf), has its cap released and is
  * put back at mHomePos (RespawnIfHasCap). */

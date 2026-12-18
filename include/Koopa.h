@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-/* Retail ov062 RTTI spells "8daNknk_c". Its typeinfo at
- * 0x0211da68 names dEnemyBase_c; the vtable address point is 0x0211dab4.
+/* Retail ov062 RTTI spells "8daNknk_c". Its typeinfo (_ZTI8daNknk_c)
+ * names dEnemyBase_c as the base; the vtable is _ZTV8daNknk_c.
  * Normal (NOKONOKO, actor 0xcb) and small (NOKONOKO_S, actor 0xcc)
  * factories both allocate 0x3d0 bytes of this one class.
  *

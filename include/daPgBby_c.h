@@ -14,8 +14,7 @@ struct daPly_c;
  *
  * IDENTITY. ROM RTTI names the class: _ZTS9daPgBby_c, and the
  * __si_class_type_info names dActor_c as its single base. The
- * vtable's address point is 0x02122a90 and it is exactly dActor_c's 31
- * slots long. The PENGUIN_BABY profile relocates to
+ * vtable, _ZTV9daPgBby_c, is exactly dActor_c's 31 slots long. The PENGUIN_BABY profile relocates to
  * daPgBby_c_classInit.
  *
  * SIZE 0x370 is the factory's own fBase_c::operator new literal. The

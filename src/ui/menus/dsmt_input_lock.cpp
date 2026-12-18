@@ -17,7 +17,7 @@
  * Edges: the table (the 0x28-byte bss block) is referenced by
  * these three functions and nothing else in the overlay. It sits in link
  * order between the bss words dsmt_texture's functions use
- * (0x02104bdc..0x02104be8) and the one dsmt_menu_mem's use. The
+ * (gTextureNextSlot to gPaletteNextSlot) and the one dsmt_menu_mem's use. The
  * neighbours Stroke_DrawRibbon and Touch_Update (the touch-record
  * update) reference none of it.
  *

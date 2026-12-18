@@ -1,23 +1,22 @@
 /* MEASURED, from the cartridge -- this class's name is the ROM's own, not a coined one.
  *
  *   _ZTS  ov060  "10daKpa2Bg_c"
- *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c (ov002
- *                           0x021089ec), so the DIRECT base is dBgActor_c and
+ *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c (ov002),
+ *                           so the DIRECT base is dBgActor_c and
  *                           nothing else.
- *   _ZTV  ov060  the address point; 0x0211a8a8 holds the Itanium
- *                           preamble (0 offset-to-top, then &_ZTI).
+ *   _ZTV  ov060  the address point; the two words before it hold the
+ *                           Itanium preamble (0 offset-to-top, then &_ZTI).
  *   size  0x570             daKpa2Bg_c_classInit's own literal (1392).
  *
  * Overridden slots, by diffing the 32-word table against dBgActor_c's: 0
- * (InitResources, 0x02117c30), 3 (CleanupResources, 0x02117b58), 6 (Behavior,
- * 0x02117bc8), 9 (Render, 0x02117b9c), 16/17 (D1 0x02117980, D0 0x021179d4).
- * Slot 31 still holds dBgActor_c's arm9 word (Kill, 0x020ee55c), so nothing else
+ * (InitResources), 3 (CleanupResources), 6 (Behavior), 9 (Render), 16/17
+ * (D1, D0). Slot 31 still holds dBgActor_c's word (Kill), so nothing else
  * is overridden. The coined `BowserFireSeaArena` alias that used to sit on this
  * vtable is gone, and so is the coined `_ZTV18BowserFireSeaArena` line that named
- * 0x0211a8b0 in ov060's symbols.txt.
+ * this vtable in ov060's symbols.txt.
  *
- * src/game/actors/d_a_kpa2_bg.cpp licenses 0x02117980..0x02117d1c (D1 through
- * InitResources, then daKpa2Bg_c_classInit).
+ * src/game/actors/d_a_kpa2_bg.cpp licenses the run from D1 up to daKpa3Bg_c's
+ * D1 (D1 through InitResources, then daKpa2Bg_c_classInit).
  * InitResources' CLPS pointer is sKpa2BgClps: of the three daKpa_c level
  * overlays resident with ov060, only ov046's bytes there are a CLPS block
  * ('CLPS' and stride 8). ov044 holds billboard typeinfo and ov048 holds the

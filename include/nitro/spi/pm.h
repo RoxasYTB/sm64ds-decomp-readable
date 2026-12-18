@@ -141,7 +141,7 @@ extern PMiWork PMi_Work;
    `buffer` also has its own symbol row, sPmRegisterBufferBuffer, because both of its
    accesses reach it at that address. As this struct's second field, mwcc
    folds the +4 into the pool literal and names PMi_RegisterBuffer with a RELA
-   addend of 4, which resolves to the same 0x020a813c relocs.txt records. The
+   addend of 4, which resolves to the same relocs.txt records (sPmRegisterBufferBuffer). The
    row stays: dsd needs a symbol at every relocs.txt target. */
 typedef struct {
     u16 flag;

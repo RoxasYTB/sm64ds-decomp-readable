@@ -7,8 +7,8 @@
 /* Jolly Roger Bay's sliding crate (SLIDE_BOX).
  *
  * RTTI: _ZTS at ov016 is "13daSlide_Box_c". _ZTI is
- * [__si_class_type_info+8, that string, _ZTI10dBgActor_c]. The vtable address
- * point is 0x02114c8c; the word is that same _ZTI. One base,
+ * [__si_class_type_info+8, that string, _ZTI10dBgActor_c]. The word before
+ * the vtable, _ZTV13daSlide_Box_c, is that same _ZTI. One base,
  * dBgActor_c at offset zero, and the 32-slot table differs from the base only
  * at slots 0, 3, 6, 9, 16 and 17. The tree previously called the class
  * SlidingBox (coined).

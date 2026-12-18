@@ -7,7 +7,7 @@
  * its module.
  *
  * What the code does. The fade is one 0x14-byte record, sScreenFade
- * (bss 0x02104bd8), holding a screen transition (Transition_Create's
+ * (in bss), holding a screen transition (Transition_Create's
  * Ov007Transition) and a full-screen model (menu file 0x24 built by
  * Model_Create). ScreenFade_Create (called from the init
  * dispatcher, StartMenu) builds both; ScreenFade_Destroy (called
@@ -25,7 +25,7 @@
  * nothing else in the overlay. The previous function, PickVertex,
  * and the next one, Camera_Project, reference no ov007 data; the next
  * one is called only from ParticleSprites_Update / 020be7a0 (the module whose
- * bss block is 0x02104bc0), so the right edge is medium.
+ * bss block is sParticleSprites), so the right edge is medium.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

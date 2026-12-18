@@ -142,17 +142,17 @@ struct daMky_c : dActor_c {
        order is what pairs a tick with the EnterState above that writes that
        number. The words are coined from what each body does.
 
-           state  0  St_Follow_Main        0x02113ff0  PMF record 19 of 22
-           state  1  St_KeepAway_Main      0x02113d20  PMF record 17 of 22
-           state  2  St_Jump_Main          0x02113b38  PMF record 15 of 22
-           state  3  St_ThiefGrabbed_Main  0x021136b0  PMF record 10 of 22
-           state  4  St_StarGrabbed_Main   0x02113324  PMF record  2 of 22
-           state  5  St_ThiefEaten_Main    0x02113094  PMF record 11 of 22
-           state  6  St_StarEaten_Main     0x02112da0  PMF record 12 of 22
-           state  7  St_LeaveMouth_Main    0x02112a84  PMF record 13 of 22
-           state  8  St_PushCage_Main      0x02112578  PMF record  1 of 22
-           state  9  St_Wait_Main          0x02112400  PMF record 21 of 22
-           state 10  St_Flee_Main          0x021122b0  PMF record 14 of 22 */
+           state  0  St_Follow_Main        PMF record 19 of 22
+           state  1  St_KeepAway_Main      PMF record 17 of 22
+           state  2  St_Jump_Main          PMF record 15 of 22
+           state  3  St_ThiefGrabbed_Main  PMF record 10 of 22
+           state  4  St_StarGrabbed_Main   PMF record  2 of 22
+           state  5  St_ThiefEaten_Main    PMF record 11 of 22
+           state  6  St_StarEaten_Main     PMF record 12 of 22
+           state  7  St_LeaveMouth_Main    PMF record 13 of 22
+           state  8  St_PushCage_Main      PMF record  1 of 22
+           state  9  St_Wait_Main          PMF record 21 of 22
+           state 10  St_Flee_Main          PMF record 14 of 22 */
     int St_Flee_Main();
     int St_Wait_Main();
     int St_PushCage_Main();

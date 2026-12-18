@@ -8,8 +8,9 @@
  * The two trailing empty functions are this build's unused frame hooks.
  *
  * The two loader functions' file-ID tables are interleaved in .data,
- * 0x0208a10c (f220), 0x0208a120 (f13c), 0x0208a134 (f220), 0x0208a148
- * (f13c), 0x0208a15c (f13c), five words each, one per language. The
+ * gTouchSelectCharFiles (f220), gBattlePlayerSelectCharFiles (f13c),
+ * gBattleResultsBgCharFiles (f220), gPlayModeSelectCharFiles (f13c),
+ * gTopScreenIconCharFiles (f13c), five words each, one per language. The
  * player count and the two per-language pointer tables sit in front of
  * them. The eight bytes after the last file-ID word are not part of
  * them.

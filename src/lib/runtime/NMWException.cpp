@@ -6,7 +6,7 @@
  *
  * MSL declares `static terminate_handler thandler = dthandler;` beside
  * dthandler and terminate, and that is the evidence for the file: the word
- * at 0x0209a6fc is read by terminate and holds dthandler's address. The
+ * thandler is read by terminate and holds dthandler's address. The
  * order is MSL's too: dthandler before terminate in the source, emitted
  * above it. MSL's duhandler, uhandler, set_terminate, set_unexpected and
  * unexpected are absent; nothing here calls them, so the linker dropped them.
@@ -27,7 +27,7 @@
  * object. The mangled names are the same either way.
  *
  * The same path keeps `#pragma exceptions on` out. Retail .exceptix has
- * records for both functions (0x02073964 and 0x02073970), so MSL built this
+ * records for both functions, so MSL built this
  * file with exceptions on, and the .text still matches with the pragma.
  * But the compiler then also emits @EX@ records, and rombuild's isolate
  * refuses any section beyond .text in a text-only multi-symbol object.

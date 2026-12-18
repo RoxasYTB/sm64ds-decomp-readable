@@ -4,8 +4,8 @@
 #include "types.h"
 
 /* The propeller Shy Guy's fireball (registry profile PROPELLER_HEYHO_FIRE).
- * The cartridge's RTTI names the class: _ZTI24daPropeller_Heyho_Fire_c at
- * 0x0210d608, _ZTS24daPropeller_Heyho_Fire_c, and the vtable
+ * The cartridge's RTTI names the class: _ZTI24daPropeller_Heyho_Fire_c,
+ * _ZTS24daPropeller_Heyho_Fire_c, and the vtable
  * _ZTV24daPropeller_Heyho_Fire_c that the factory and destructor store.
  *
  * Derives from dEnemyBase_c, on the evidence of its own destructor: `_ZN24daPropeller_Heyho_Fire_cD1Ev`

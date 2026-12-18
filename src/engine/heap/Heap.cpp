@@ -1,6 +1,6 @@
 //cpp
-/* Heap -- abstract base of the ROM's mHeap::Heap_t family (RTTI at
-   0x02099ce4 spells the cartridge name; SolidHeap and ExpandingHeap derive
+/* Heap -- abstract base of the ROM's mHeap::Heap_t family (its RTTI,
+   _ZTIN5mHeap6Heap_tE, spells the cartridge name; SolidHeap and ExpandingHeap derive
    from it). TU claims, and .data
    -- SolidHeap_t's type-name string and the three
    vtables; the rest of the family's type_info, below it, is emitted here too
@@ -56,9 +56,9 @@ inline void* operator new(size_t, void* p) { return p; }
 u8 Memory::heapDamaged;
 
 extern "C" {
-/* GAME_HEAP_PTR is the actor heap, 0x020a0eac. */
+/* GAME_HEAP_PTR is the actor heap. */
 mHeap::Heap_t *GAME_HEAP_PTR;
-/* ROOT_HEAP_ARENA_ID is an arena id, 0x020a0ea4; see SetupRootHeap. */
+/* ROOT_HEAP_ARENA_ID is an arena id; see SetupRootHeap. */
 u32 ROOT_HEAP_ARENA_ID;
 }
 
@@ -77,11 +77,10 @@ void *OS_AllocFromArenaLo(s32 arena, unsigned int size, unsigned int align);
 /* The global allocation entry points, highest addresses first: two bodies
    over the default heap, then the four global operators as three-word
    tail-call veneers to them (`ldr ip,[pc] / bx ip / .word'). The ROM's call
-   sites settle which operator is which: every deleting destructor calls
-   0x0203cbcc, so that is operator delete; new[] buffers are released through
-   0x0203cbc0, which __cxa_vec_delete and __cxa_vec_new's cleanup call as the
-   array deallocator; 0x0203cbd8 is what __cxa_vec_new allocates the array
-   with. The two bodies are reached only through the veneers (two loads each)
+   sites settle which operator is which: the veneer every deleting destructor
+   calls is operator delete; the one __cxa_vec_delete and __cxa_vec_new's
+   cleanup call as the array deallocator is operator delete[]; the one
+   __cxa_vec_new allocates the array with is operator new[]. The two bodies are reached only through the veneers (two loads each)
    and keep their address names.
 
    mwccarm's size_t is unsigned long, so the two allocators mangle to _Znwm
@@ -353,7 +352,7 @@ void Heap_t::Destroy()
 }
 
 /* Heap::_Destroy() -- a three-word tail-call veneer to
- * Heap::Destroy: `ldr ip,[pc] / bx ip / .word 0x0203c758'.
+ * Heap::Destroy: `ldr ip,[pc] / bx ip / .word Heap::Destroy'.
  *
  * PROBE: can a veneer be a real method? It used to be spelled as an
  * argument-less extern "C" function calling another argument-less extern "C"
@@ -386,7 +385,7 @@ void ExpHeap_t::VDestroy()
  *
  * The .c file this replaces was a copy of ExpandingHeap's and never finished
  * being adapted: its comments named ExpandingHeap::VDestroy, quoted
- * ExpandingHeap's address 0x0203c72c instead of this one, and its local struct
+ * ExpandingHeap's address instead of this one, and its local struct
  * was called `ExpandingHeap'. Only the symbol on the definition made it a
  * SolidHeap function at all.
  *
@@ -450,9 +449,10 @@ void* ExpHeap_t::VAllocate(u32 size, int align)
  * NNS_FndAllocFromFrmHeapEx, which does:
  *
  *     cmp r2, #0
- *     blt 0x0204eba4        <- SIGNED branch
+ *     blt .Lnegative        <- SIGNED branch
  *     ...
- *     0x0204eba4: rsb r2, r2, #0    <- negate, then allocate backwards
+ *   .Lnegative:
+ *     rsb r2, r2, #0        <- negate, then allocate backwards
  *
  * `blt' is signed. Declared u32 the compiler emits `bcc'/`blo' and the
  * negate-and-allocate-backwards path becomes unreachable, so the alignment
@@ -991,7 +991,7 @@ void* Heap_t::SetupSolidHeapAsDefault(u32 size, Heap_t* root, int align)
 }
 
 /* Three-word tail-call veneer to SetupSolidHeapAsDefault above:
-   `ldr ip,[pc] / bx ip / .word 0x0203c2e4'. Static, by the same argument-count
+   `ldr ip,[pc] / bx ip / .word SetupSolidHeapAsDefault'. Static, by the same argument-count
    test as its target: three declared parameters, three arguments in the body,
    no room for a `this'. The veneer sits twelve bytes BEFORE what it jumps to
    -- the pair is adjacent and the thunk is still a long-form ldr/bx, which is

@@ -4,15 +4,14 @@
 #include "types.h"
 #include "dCc_c.h"
 
-/* A cylinder attached to an dActor_c, vtable _ZTV7dCcAc_c at
- * 0x0208e6d4.
+/* A cylinder attached to an dActor_c, vtable _ZTV7dCcAc_c.
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
- *   slot 0  0x020149a4  ~dCcAc_c (D1)
- *   slot 1  0x02014978  ~dCcAc_c (D0)
- *   slot 2  0x02014948  GetPos()      - `ldr r0,[r0,#0x30]' then + 0x5c
- *   slot 3  0x0201493c  GetOwnerID()  - `ldr r0,[r0,#0x30]; ldr r0,[r0,#4]'
+ *   slot 0  ~dCcAc_c (D1)
+ *   slot 1  ~dCcAc_c (D0)
+ *   slot 2  GetPos()      - `ldr r0,[r0,#0x30]' then + 0x5c
+ *   slot 3  GetOwnerID()  - `ldr r0,[r0,#0x30]; ldr r0,[r0,#4]'
  *
  * Derives from dCc_c: its typeinfo is the 12-byte
  * __si_class_type_info kind whose base pointer resolves to dCc_c, and the

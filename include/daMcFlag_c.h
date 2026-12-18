@@ -22,7 +22,7 @@ struct daMcFlag_c : dActor_c {
     dExtAnmModel_c mAnmModel; /* 0x0d4 */
 
     /* INLINE IS LOAD-BEARING. Out of line, mwccarm emits D0 before D1
-       (cartridge is 0x02112078 D1 then 0x021120a8 D0) plus a D2 with no
+       (the cartridge has D1 then D0) plus a D2 with no
        ROM home. Empty body: mAnmModel teardown, the vptr store and
        dActor_c's teardown are synthesised. Key function is InitResources,
        the first declared non-inline virtual. */

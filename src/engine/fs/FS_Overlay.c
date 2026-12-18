@@ -20,8 +20,8 @@
  *   authentication tests, and has no DC_FlushRange step;
  * - FS_EndOverlay takes a destructor in the image or an object in the bss,
  *   where the later SDK takes either anywhere in the overlay.
- * The game keeps its own copies of the loaders: FS_LoadOverlay at
- * 0x02018ad0, myFS_LoadOverlayImage (FS_LoadOverlayImage) and myFS_LoadOverlayInfo
+ * The game keeps its own copies of the loaders: FS_LoadOverlay,
+ * myFS_LoadOverlayImage (FS_LoadOverlayImage) and myFS_LoadOverlayInfo
  * (FS_LoadOverlayInfo).
  */
 #include "types.h"

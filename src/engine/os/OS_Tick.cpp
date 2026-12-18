@@ -1,6 +1,5 @@
 //cpp
-/* OS tick counter (the Nitro SDK's os_tick.c), arm9 .text
- * 0x02059640..0x02059824.
+/* OS tick counter (the Nitro SDK's os_tick.c), in arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_tick.c defines, in this order: OS_InitTick,
  * OS_IsTickAvailable, OSi_CountUpTick, OS_GetTick and OS_GetTickLo. mwccarm

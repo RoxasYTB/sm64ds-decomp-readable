@@ -9,13 +9,11 @@
  * allocation and this class's vtable stored last.
  *
  * THE CLASS NAME IS THE CARTRIDGE'S OWN. The decomp used to call this class
- * `ChillBully`, a coined name. MEASURED in extracted/overlays/overlay_0027.bin
- * (ov027 base 0x021111a0, the `.text start:` on line 1 of
- * config/arm9/overlays/ov027/delinks.txt): the vtable object's preamble at
- * 0x02113928 is [offset-to-top 0, 0x021138b0], and the typeinfo record at
- * 0x021138b0 reads [0x0209a764, 0x021138bc] --
- * _ZTVN3abi20__si_class_type_infoE (config/arm9/symbols.txt), a typeinfo name at
- * 0x021138c8 whose bytes are the string "12daIDonketu_c", and the base's record.
+ * `ChillBully`, a coined name. MEASURED in extracted/overlays/overlay_0027.bin:
+ * the vtable object's preamble is [offset-to-top 0, _ZTI12daIDonketu_c], and
+ * that typeinfo record reads _ZTVN3abi20__si_class_type_infoE
+ * (config/arm9/symbols.txt), a typeinfo name, _ZTS12daIDonketu_c, whose bytes
+ * are the string "12daIDonketu_c", and the base's record.
  * Following that base pointer gives "7daOts_c", which is the name the
  * tree already uses for the parent.
  *

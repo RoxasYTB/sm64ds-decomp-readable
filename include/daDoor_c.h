@@ -25,7 +25,7 @@ struct ModelFile;
  * VTABLE. data_02148188 (_ZTV8daDoor_c) is 31 slots, the same count as dActor_c's
  * own table -- confirmed with tools/rtti_vtables.py --own daDoor_c, which also
  * shows the destructor pair already migrated as a method pair
- * (_ZN8daDoor_cD1Ev / _ZN8daDoor_cD0Ev, ov100 / 0x02144424) by earlier
+ * (_ZN8daDoor_cD1Ev / _ZN8daDoor_cD0Ev, ov100) by earlier
  * work, before this class had its own header. This class overrides five
  * slots beyond the destructor:
  *
@@ -37,9 +37,8 @@ struct ModelFile;
  *
  * all five in src/game/actors/d_a_door.cpp.
  *
- * (config/arm9/overlays/ov100/relocs.txt: 0x02148188/0x02148194/0x021481a0/
- * 0x021481ac/0x021481b8 -- the vtable words at slots 0/3/6/9/12 -- each load
- * exactly the addresses above.)
+ * (config/arm9/overlays/ov100/relocs.txt: the vtable words at slots
+ * 0/3/6/9/12 each load exactly the methods above.)
  *
  * REAL METHOD STATUS. The destructor and all five overrides are genuine
  * `daDoor_c::` definitions in src/game/actors/d_a_door.cpp, byte-exact under the

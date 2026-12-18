@@ -12,7 +12,7 @@
  * message's text; MessageBank_Unbind forgets the bank. The bank itself
  * belongs to the caller: nothing here allocates or frees it.
  *
- * Edges: the bss block 0x02104c18..0x02104c28 is referenced by these three
+ * Edges: the bss block gMessageInfoEntries is referenced by these three
  * functions and nothing else in the overlay. Neither neighbour,
  * PaletteBuf_Create before or BgLayer_CreateFromFile after, touches it.
  *

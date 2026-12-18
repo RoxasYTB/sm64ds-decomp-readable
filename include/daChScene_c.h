@@ -73,9 +73,9 @@ struct daChScene_c : dActor_c {
      * relocations, never the order the linker will see. Inline, the emission
      * is D1, D0, no D2: the ROM's own order.
      *
-     * Safe here only because this class is a LEAF. Its _ZTI is ov002
-     * 0x02108674, and the only word in any extracted binary pointing at it is
-     * 0x021086b0 -- the class's own vtable slot -- so no other class names it
+     * Safe here only because this class is a LEAF. Its _ZTI is in ov002, and
+     * the only word in any extracted binary pointing at it is the typeinfo
+     * word of the class's own vtable header -- so no other class names it
      * as a base and no other TU's codegen moves with this. See the leaf proof
      * in src/game/actors/d_a_ch_scene.cpp. */
     virtual ~daChScene_c() {}

@@ -72,7 +72,7 @@ struct dBgW_KcMbg : dBgW_Kc {
     void LocalToWorldDirection(const Vector3 &, Vector3 &);
 
     /* Sets filterByMoveDir (0x130); the actor calls it once the mesh moves. */
-    void SetFilterByMoveDir(); /* 0x020398fc */
+    void SetFilterByMoveDir();
 };
 
 typedef char dBgW_KcMbg_size_must_be_0x1c8[sizeof(dBgW_KcMbg) == 0x1c8 ? 1 : -1];

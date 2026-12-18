@@ -179,7 +179,7 @@ int Absorb0204405c::L::InsertByPriority(void *nodep) {
 }
 
 /* Process lists hold real actor-owned nodes. Each descriptor's callback is
- * an fBase_c member (the four Process wrappers below 0x020433b8); all four
+ * an fBase_c member (the four Process wrappers below fBase_c::runCreate); all four
  * return int, which this traversal discards. Save the next node before
  * invoking a callback that may unlink its owner. */
 namespace Absorb02043fdc {
@@ -677,7 +677,7 @@ void fBase_c::runCreate() {
     LinkedList_PushBack(&fManager_c::m_createManage, &manager.behaviorNode);
 }
 
-/* The four Process wrappers below 0x020433b8. Each runs Process with one
+/* The four Process wrappers below fBase_c::runCreate. Each runs Process with one
  * triple of fBase_c member-function pointers from .data; the triples are
  * ROM-owned constants defined below. The wrappers are fBase_c members:
  * the process lists call them through the ProcessFunction constants

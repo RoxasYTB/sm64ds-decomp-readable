@@ -25,7 +25,7 @@
  * timeout to the rest of the menu.
  *
  * Edges: every function here touches this scene's bss block
- * 0x02104b98..0x02104ba4 or calls one that does, and nothing below the range
+ * (gPickerAllSnappedFrames on) or calls one that does, and nothing below the range
  * touches it. The next function, Portrait_LoadNextDrawing, also uses the block
  * (it loads a portrait drawing into the picker), but it stays in its own
  * file, the intact object ov007/AnimationPathSets that owns the portrait

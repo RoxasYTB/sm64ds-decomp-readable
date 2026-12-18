@@ -10,12 +10,12 @@
  *
  * VTABLE is read out of the ROM:
  *
- *   slot 0  0x02016d20  ~dExtSimpleModel_c (D1)
- *   slot 1  0x02016ce0  ~dExtSimpleModel_c (D0)
- *   slot 2  0x02016bf8  DoSetFile(char *, int, int)
- *   slot 3  0x02016c98  UpdateVerts()
- *   slot 4  0x02016bb8  Virtual10(Matrix4x3 &)
- *   slot 5  0x02016b78  Render(VecFx32 const *)
+ *   slot 0  ~dExtSimpleModel_c (D1)
+ *   slot 1  ~dExtSimpleModel_c (D0)
+ *   slot 2  DoSetFile(char *, int, int)
+ *   slot 3  UpdateVerts()
+ *   slot 4  Virtual10(Matrix4x3 &)
+ *   slot 5  Render(VecFx32 const *)
  *
  * THE DESTRUCTOR IS DECLARED FIRST. The promoted TU
  * (src/engine/model/d_ext_model.cpp) defines it once; mwcc emits D2/D0/D1 together

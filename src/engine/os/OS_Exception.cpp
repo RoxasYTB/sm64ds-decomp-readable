@@ -1,6 +1,5 @@
 //cpp
-/* OS exceptions (the Nitro SDK's os_exception.c), arm9 .text
- * 0x020593f4..0x02059624.
+/* OS exceptions (the Nitro SDK's os_exception.c), in arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_exception.c defines, in this order:
  * OS_InitException, OSi_ExceptionHandler (asm), OSi_GetAndDisplayContext

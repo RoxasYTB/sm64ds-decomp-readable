@@ -14,8 +14,9 @@
  * BOTTOM EDGE: ldexp is MSL's s_ldexp.c, its own
  * file. TOP EDGE: _ExitProcess begins where the run ends.
  *
- * __two_exp's digit strings are its own literals: the file also claims .data
- * 0x0209a628..0x0209a6fc, where they sit in source order, each padded to 4.
+ * __two_exp's digit strings are its own literals: the file also claims their
+ * .data (sTwoExpNeg64Digits and on, up to std::thandler), where they sit in
+ * source order, each padded to 4.
  *
  * MSL was built with ARM's default unsigned plain char, not the -char signed
  * this tree compiles with: __str2dec reads its const char digits with ldrb

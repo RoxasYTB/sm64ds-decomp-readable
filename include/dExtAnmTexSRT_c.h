@@ -20,7 +20,7 @@
  * object whose name entries it resolves against it. Every matched
  * caller (daTor_c, daWater_Tatumaki_c, the ov006 users, daObjMcWater_c) passes
  * exactly those two, and the sibling veneers
- * (dExtAnmMaterial_c) and 0x0201597c (dExtAnmTexPat_c) are called the
+ * (dExtAnmMaterial_c::Prepare and dExtAnmTexPat_c::Prepare) are called the
  * same way. Declared static below: a static member mangles identically.
  * SetFile is a real member under its scalar mangling: speed is an fx32
  * and startFrame a u16. Measured against the ROM body, a u32 startFrame

@@ -9,9 +9,9 @@
 /* dExtModel_c sibling with a POINTER to pooled components, vtable
  * _ZTV17dExtCommonModel_c:
  *
- *   slot 0  0x020161e0  ~dExtCommonModel_c (D1)
- *   slot 1  0x020161b4  ~dExtCommonModel_c (D0)
- *   slot 2  0x02016144  DoSetFile(char *, int, int)
+ *   slot 0  ~dExtCommonModel_c (D1)
+ *   slot 1  ~dExtCommonModel_c (D0)
+ *   slot 2  DoSetFile(char *, int, int)
  *
  * Three slots, so unlike dExtSimpleModel_c its Render is NON-virtual. DoSetFile takes
  * its components from the shared pool via GetCommonModelComponents instead of building

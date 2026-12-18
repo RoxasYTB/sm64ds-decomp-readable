@@ -46,15 +46,15 @@ enum {
  * holds the update handler's address and a zero word. The names say what the
  * handler does; they are not labels recovered from the cartridge.
  *
- *    state      handler         address     what it does
- * 0  SETUP      UpdateSetup     0x02123fcc  collision off, collect the group's partners, go to 1
- * 1  HIDDEN     UpdateHidden    0x02123ecc  underground; starts emerging when it has the turn and
- *                                           the daPly_c is 250..1500 units away
- * 2  EMERGE     UpdateEmerge    0x02123c24  animation 0x2d4, cylinder grows; then picks 3, 4 or 5
- * 3  THROW_ROCK UpdateThrowRock 0x02123a34  animation 0x2d5; spawns a daChoro_Rock_c on frame 10
- * 4  WAIT       UpdateWait      0x02123924  animation 0x2d3; to 5 when it ends or a daPly_c nears
- * 5  LEAP       UpdateLeap      0x02123860  animation 0x2d2; cylinder height curve peaks at 288
- *                                           units, collision off from frame 15; back to 1
+ *    state      handler         what it does
+ * 0  SETUP      UpdateSetup     collision off, collect the group's partners, go to 1
+ * 1  HIDDEN     UpdateHidden    underground; starts emerging when it has the turn and
+ *                               the daPly_c is 250..1500 units away
+ * 2  EMERGE     UpdateEmerge    animation 0x2d4, cylinder grows; then picks 3, 4 or 5
+ * 3  THROW_ROCK UpdateThrowRock animation 0x2d5; spawns a daChoro_Rock_c on frame 10
+ * 4  WAIT       UpdateWait      animation 0x2d3; to 5 when it ends or a daPly_c nears
+ * 5  LEAP       UpdateLeap      animation 0x2d2; cylinder height curve peaks at 288
+ *                               units, collision off from frame 15; back to 1
  */
 enum {
     daChoropu_ST_SETUP      = 0,

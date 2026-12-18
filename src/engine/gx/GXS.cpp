@@ -4,7 +4,7 @@
  * upload family (GXS_EndLoadOBJExtPltt .. GXS_BeginLoadBGExtPltt). The file
  * holds both engines' loaders, GX_ and GXS_ alike, under pret's names
  * (pokediamond arm9/lib/NitroSDK/src/GX_load2d.c, nitro/gx/gx_load.h) and in
- * its source order. The 3D uploads above 0x020568cc are gx_load3d.c
+ * its source order. The 3D uploads from GX_EndLoadTexPltt up are gx_load3d.c
  * (src/engine/gx/GX.cpp).
  */
 #include "types.h"

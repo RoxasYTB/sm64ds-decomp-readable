@@ -9,7 +9,8 @@
  * before the parent's scaled matrix.
  */
 /* dBgW_KcMbgSclY: mesh collider stretched in y (Snowman's body, lift
- * chains). Type name 0x02099474, typeinfo 0x02099468, vtable 0x02099490.
+ * chains). RTTI _ZTS14dBgW_KcMbgSclY and _ZTI14dBgW_KcMbgSclY, vtable
+ * _ZTV14dBgW_KcMbgSclY.
  */
 #include "types.h"
 #include "dBgW_KcMbgSclY.h"

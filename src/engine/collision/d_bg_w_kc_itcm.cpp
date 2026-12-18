@@ -18,7 +18,7 @@
  * inline. The func_01ffb0* helpers stay address names.
  */
 /* dBgW_Kc_itcm: the ITCM half of dBgW_Kc (static-mesh collider, vtable
- * 0x020993dc). The cartridge keeps the hot collision-query code
+ * _ZTV7dBgW_Kc). The cartridge keeps the hot collision-query code
  * in fast memory: six vtable slots (GetSurfaceInfo, GetNormal,
  * GetTriangleOrigin, the DetectClsn triple) and the TU's own helpers, all
  * enrolled under config/arm9/itcm/. The lifecycle and SetFile side of the same

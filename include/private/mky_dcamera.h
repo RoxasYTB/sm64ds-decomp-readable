@@ -80,7 +80,7 @@ struct dCamera_c : dView_c {
        That copy is also what fixes the WIDTH: 0x094 and 0x0c4 were declared
        u8 and are read and written as full words at both ends, so both were
        too narrow -- they are the z of their respective vectors.
-       The scripted states (the member-function table from 0x02086bc0) also
+       The scripted states (the member-function table of sCamOp_* constants) also
        use the pair as working vectors. CutsceneGrandStarFlyAppCvars rotates both by the
        target player's facing: savedLookAt gives pos its goal and savedPos
        gives lookAt its goal. CutscenePanCvar9 copies lookAt into savedLookAt

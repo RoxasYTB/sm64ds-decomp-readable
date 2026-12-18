@@ -20,8 +20,8 @@
  * InitResources only ever stores 0 or 1, so mode 2 is dead code in the
  * shipped game; it is reproduced because the cartridge has it.
  *
- * The factory and profile names (daUdlift_c_classInit_UDLIFT_TERESA at
- * 0x021367fc, its descriptor g_profile_UDLIFT_TERESA) are
+ * The factory and profile names (daUdlift_c_classInit_UDLIFT_TERESA, its
+ * descriptor g_profile_UDLIFT_TERESA) are
  * reconstructed, not recovered SM64DS symbols.
  */
 #ifndef DAUDLIFT_C_H

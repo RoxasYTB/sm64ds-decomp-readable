@@ -7,8 +7,7 @@
 #include "dActor_c.h"
 
 /* daKpFr_c is the ROM's own RTTI name for this class (this tree once coined it
- * FlameChompFire): the typeinfo at ov070
- * 0x02123418 names dActor_c as the sole base at offset 0, and the class's
+ * FlameChompFire): the typeinfo _ZTI8daKpFr_c in ov070 names dActor_c as the sole base at offset 0, and the class's
  * vtable (31 slots, same count as dActor_c's) is what pairs it
  * to daKpFr_c_classInit (historical aliases daKpFr_c_Spawn and
  * FlameChompFire_Spawn).

@@ -34,7 +34,8 @@
 struct daMoray_c : dEnemyBase_c {
     /* One state is two member-function pointers: init runs once, when
        SetState installs the state, and execute runs every frame
-       from Behavior. The five tables (0x02114d7c..0x02114dbc, 0x10 each) are
+       from Behavior. The five tables (sRetreatState up to sPathSwimState,
+       0x10 each) are
        filled in by __sinit_ov016_021136ec. */
     struct State {
         int (daMoray_c::*init)();

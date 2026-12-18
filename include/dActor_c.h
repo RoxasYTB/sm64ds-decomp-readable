@@ -170,7 +170,7 @@ struct dActor_c : dBase_c {
     virtual void OnHitByMegaChar(daPly_c &player);            /* slot 27 */
     virtual void OnHitFromUnderneath(dActor_c &attacker);     /* slot 28 */
     virtual int  OnAimedAtWithEgg();                   /* slot 29 */
-    /* Returns a Vector3 by value, and the ROM says so: 0x020100dc writes x/y/z
+    /* Returns a Vector3 by value, and the ROM says so: the body writes x/y/z
        through r0 and reads every field off r1, the AAPCS indirect-return shape.
        An indirect RETURN is free; a by-value class PARAMETER is not -- see
        notes/mwccarm-codegen.md 6az. */
@@ -191,7 +191,7 @@ struct dActor_c : dBase_c {
     s16  HorzAngleToCPlayer();
     s16  HorzAngleToFPlayer();
     s16  HorzAngleToCPlayerOrAng();
-    /* 0x02010e08/0x24 and 0x0200f70c/0x54. Parameters are unnamed on purpose: a
+    /* Parameters are unnamed on purpose: a
        named class-scope parameter consumes an @NNN number in every consumer.
        SetRanges(clipOffsetY, clipRadius, clipDistance, farDistance);
        IsTooFarAwayFromPlayer(threshold). */

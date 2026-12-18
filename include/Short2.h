@@ -10,12 +10,12 @@
    builds Short2 objects: it owns the two statics gShort2Zero = (0, 0) (the
    trampoline scenes' touch origin) and gShort2One = (1, 1), the
    initializer that registers ~Short2() for each with __register_global_object,
-   and the destructor itself, 0x0203b98c, emitted ahead of everything else the
+   and the destructor itself, emitted ahead of everything else the
    TU defines because the statics are its first use. SetDiff is
    its one member.
 
    THE DESTRUCTOR IS THE SHARED EMPTY ONE. Retail has a single 4-byte `bx lr`
-   at 0x0203b98c and every other registration of a destructor-bearing pair of
+   (_ZN6Short2D1Ev) and every other registration of a destructor-bearing pair of
    shorts points there too: dMgPsOpt_c's PsOptHalfSize and dScEntry_c's
    EntryPair (both a {short, short} with a declared, never defined
    destructor) alias it in their manifests. Those two are the same shape and

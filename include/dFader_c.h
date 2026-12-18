@@ -43,8 +43,9 @@
  *
  * THE CHAIN is dFader_c -> dFdBrightness_c -> dFdColor_c -> dFdWipe_c, and
  * _ZN9dFdWipe_cC1Ev is the single clearest statement of it: it
- * writes all four vtables into [this+0x0] in that exact order, 0x0208eafc then
- * 0x0208eacc then 0x0208eb2c then 0x0208ea9c, one per sub-object constructor.
+ * writes all four vtables into [this+0x0] in that exact order, _ZTV8dFader_c
+ * then _ZTV15dFdBrightness_c then _ZTV10dFdColor_c then _ZTV9dFdWipe_c, one
+ * per sub-object constructor.
  * The ROM's own type graph says the same -- tools/rtti_extract.py reads
  * __si_class_type_info records naming these classes dFader_c, dFdBrightness_c,
  * dFdColor_c and dFdWipe_c, each pointing at exactly one base, in that chain.

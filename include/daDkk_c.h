@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* RTTI names the class directly: _ZTS7daDkk_c / _ZTI7daDkk_c
- * (config/arm9/overlays/ov025/symbols.txt 0x021137e0/0x021137ec). The
+ * (both in config/arm9/overlays/ov025/symbols.txt). The
  * factory the tree calls daDkk_c_classInit gives the real size:
  * fBase_c::operator new(928) == 0x3a0.
  *
@@ -15,7 +15,7 @@
  * body specifically so descendants inline its teardown rather than emitting
  * a `bl` to it; this class defines its own destructor inline for the
  * separate reason spelled out at the declaration below. D1 and D0
- * (0x02111928) both walk: own vptr, then daDsnBase_c's (inlined --
+ * both walk: own vptr, then daDsnBase_c's (inlined --
  * dExtShadowModel_c@0x338 then dExtAnmTexPat_c@0x324), then dBgActor_c's (also
  * inlined, per its own header's convention -- dBgW_KcMbg@0x124 and
  * dExtSimpleModel_c@0xd4), then dActor_c::~dActor_c.
@@ -64,8 +64,8 @@ struct daDkk_c : daDsnBase_c {
        style choice. mwccarm 2004/b56's destructor-variant order is a closed,
        measured lever set: a destructor DEFINED IN THE CLASS BODY emits D1 then
        D0 and nothing else, while an out-of-line definition emits D2, D0, D1 and
-       adds a homeless D2. The cartridge holds D1 BELOW D0 at
-       0x02111928 and carries no D2 at all, so only the in-class form reproduces
+       adds a homeless D2. The cartridge holds D1 BELOW D0
+       and carries no D2 at all, so only the in-class form reproduces
        it. The out-of-line spelling this header used to carry came from the
        one-function shards, each of which compiled alone and so never exposed
        the ordering.

@@ -13,8 +13,8 @@
  * plurality.
 */
 /* dBgCh_Lin: line-segment collision query. dBgCh, a dBgPi hit at 0x10,
- * and a dM3dGLin at 0x38. Type name 0x02099290, vtable 0x020992a4, dBgPi
- * secondary vtable 0x020992b4. lineEnd starts as the segment end and
+ * and a dM3dGLin at 0x38. Type name _ZTS9dBgCh_Lin, vtable _ZTV9dBgCh_Lin,
+ * dBgPi secondary vtable VTable_dBgPi_dBgCh_LinThunk. lineEnd starts as the segment end and
  * becomes the hit point. The constructor and destructor are defined first. */
 #include "dBgCh_Lin.h"
 #include "math/CalcLib.h"
