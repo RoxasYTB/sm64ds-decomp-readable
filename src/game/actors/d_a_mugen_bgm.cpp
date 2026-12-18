@@ -183,4 +183,4 @@ Fog *daMugenBGM_c::GetActiveFog() {
 /* Both destructors come from the inline `~daMugenBGM_c() {}` in
  * include/daMugenBGM_c.h; the `new daMugenBGM_c` in the factory instantiates
  * them. An out-of-line definition here emits D0 before D1 (the cartridge has
- * D1 at 0x020f1bc4, D0 at 0x020f1be8) plus a D2 the cartridge never had. */
+ * D1 at daMugenBGM_c, D0 at daMugenBGM_c) plus a D2 the cartridge never had. */

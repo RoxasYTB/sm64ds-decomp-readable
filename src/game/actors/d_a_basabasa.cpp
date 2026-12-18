@@ -1,10 +1,4 @@
 //cpp
-/* daBasabasa_c -- the swoop (BASABASA), ov065 0x02116f98..0x02117f40.
- * _ZTI12daBasabasa_c is at 0x0211cc60; the vtable address point is 0x0211cca0.
- * The base is dEnemyBase_c. The destructor is the key function. defer_codegen
- * off emits D1, D0, then a D2 with no ROM home, in source order. The factory
- * (was Swoop_Spawn) is `new daBasabasa_c()`.
- */
 /* Notes: the shared file handles and the four state records keep address
  * names; their definitions at the bottom are this file's static initializer.
  * actorID and mFlags are tested through an int. ExecutePerch keeps its base
@@ -42,10 +36,10 @@ extern AnimFile gBasabasaWaitAnimationFile;  /* hanging animation */
 extern ModelFile gBasabasaWaitModelFile; /* hanging model */
 
 /* The four states, by the address of their .bss record. */
-extern daBasabasa_c::State data_ov065_0211d6e0; /* chase */
-extern daBasabasa_c::State data_ov065_0211d6f0; /* return */
-extern daBasabasa_c::State data_ov065_0211d700; /* perch */
-extern daBasabasa_c::State data_ov065_0211d710; /* drop */
+extern daBasabasa_c::State sBasabasaChaseState; /* chase */
+extern daBasabasa_c::State sBasabasaReturnState; /* return */
+extern daBasabasa_c::State sPerchState; /* perch */
+extern daBasabasa_c::State sDropState; /* drop */
 
 /* The compiler writes the whole body: the vtable store, the dExtShadowModel_c, both
  * dExtAnmModel_c, the dBgCh_Actr and the dCcAc_c in reverse declaration order,
@@ -141,10 +135,10 @@ void daBasabasa_c::CheckTouch() {
     pos.y = mPos.y;
     pos.z = mPos.z;
     p->Hurt(pos, 1, 0xc000, 1, 0, 1);
-    if (mCurrentState != &data_ov065_0211d6e0)
+    if (mCurrentState != &sBasabasaChaseState)
         return;
     mPerchTimer = 0;
-    SetState(&data_ov065_0211d6f0);
+    SetState(&sBasabasaReturnState);
 }
 
 int daBasabasa_c::ExecuteReturn() {
@@ -172,7 +166,7 @@ int daBasabasa_c::ExecuteReturn() {
             mSpeed.x = 0;
             mSpeed.y = 0;
             mSpeed.z = 0;
-            SetState(&data_ov065_0211d700);
+            SetState(&sPerchState);
             return 1;
         }
     }
@@ -183,7 +177,7 @@ int daBasabasa_c::ExecuteReturn() {
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
     if (mStateTimer == 0) {
-        SetState(&data_ov065_0211d6f0);
+        SetState(&sBasabasaReturnState);
     }
     return 1;
 }
@@ -214,7 +208,7 @@ int daBasabasa_c::ExecuteChase() {
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
     if (Vec3_Dist(&mPos, &mHomePos) > 0x5dc000 || mStateTimer == 0) {
         mPerchTimer = 0;
-        SetState(&data_ov065_0211d6f0);
+        SetState(&sBasabasaReturnState);
     }
     return 1;
 }
@@ -241,7 +235,7 @@ int daBasabasa_c::ExecuteDrop() {
         floorY = p->mGroundY + 0x50000;
     }
     if (mStateTimer == 0 || floorY > posY) {
-        SetState(&data_ov065_0211d6e0);
+        SetState(&sBasabasaChaseState);
     }
     return 1;
 }
@@ -271,7 +265,7 @@ int daBasabasa_c::ExecutePerch() {
         v.z = q[2];
         if (Vec3_Dist(&mPos, &v) < 0x3e8000) {
             mStateTimer = 20;
-            SetState(&data_ov065_0211d710);
+            SetState(&sDropState);
         }
     }
     return 1;
@@ -354,7 +348,7 @@ int daBasabasa_c::Behavior() {
     DecIfAbove0_Short(&mStateTimer);
     if (mCurrentState->execute != 0)
         (this->*mCurrentState->execute)();
-    if (mCurrentState == &data_ov065_0211d6e0 || mCurrentState == &data_ov065_0211d6f0) {
+    if (mCurrentState == &sBasabasaChaseState || mCurrentState == &sBasabasaReturnState) {
         /* Three wingbeat frames, one flap sound. */
         if (mAnmModel1.WillHitFrame(3) != 0 || mAnmModel1.WillHitFrame(0xf) != 0 ||
             mAnmModel1.WillHitFrame(0x1b) != 0) {
@@ -417,7 +411,7 @@ int daBasabasa_c::InitResources() {
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mCoinType = 1;
-    SetState(&data_ov065_0211d700);
+    SetState(&sPerchState);
     return 1;
 }
 
@@ -438,17 +432,12 @@ daBasabasa_c *daBasabasa_c_classInit() {
     return new daBasabasa_c();
 }
 
-/* Retail initializer order is flying model 0x298, hanging model 0x29b,
- * flying anim 0x299, hanging anim 0x29a, then the perch/drop/chase/return
- * State records. mwcc emits __sinit_d_a_basabasa.cpp from these definitions,
- * including the destructor registrations and the PMF descriptor constants
- * at 0x0211cc20..0x0211cc60. */
 ModelFile gBasabasaModelFile(ASSET_BASABASA_BMD);
 ModelFile gBasabasaWaitModelFile(ASSET_BASABASA_WAIT_BMD);
 AnimFile gBasabasaFlyAnimationFile(ASSET_BASABASA_FLY_BCA);
 AnimFile gBasabasaWaitAnimationFile(ASSET_BASABASA_WAIT_BCA);
-daBasabasa_c::State data_ov065_0211d700 = {&daBasabasa_c::EnterPerch, &daBasabasa_c::ExecutePerch};
-daBasabasa_c::State data_ov065_0211d710 = {&daBasabasa_c::EnterDrop, &daBasabasa_c::ExecuteDrop};
-daBasabasa_c::State data_ov065_0211d6e0 = {&daBasabasa_c::EnterChase, &daBasabasa_c::ExecuteChase};
-daBasabasa_c::State data_ov065_0211d6f0 = {&daBasabasa_c::EnterReturn,
+daBasabasa_c::State sPerchState = {&daBasabasa_c::EnterPerch, &daBasabasa_c::ExecutePerch};
+daBasabasa_c::State sDropState = {&daBasabasa_c::EnterDrop, &daBasabasa_c::ExecuteDrop};
+daBasabasa_c::State sBasabasaChaseState = {&daBasabasa_c::EnterChase, &daBasabasa_c::ExecuteChase};
+daBasabasa_c::State sBasabasaReturnState = {&daBasabasa_c::EnterReturn,
                                            &daBasabasa_c::ExecuteReturn};

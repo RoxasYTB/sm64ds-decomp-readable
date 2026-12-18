@@ -3208,7 +3208,7 @@ int daDemo_c::Behavior()
 {
     Vector3 v;
     Vector3 asr;
-    /* Kept (#821 r84): v filled from mPos directly, as a struct copy, via a
+    /* Kept: v filled from mPos directly, as a struct copy, via a
        block-scoped Vector3(x, y + 0x96000, z), or with the sum in yy -> DIFF. */
     u32 t;
     t = this->param1;

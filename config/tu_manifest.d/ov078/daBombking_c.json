@@ -658,7 +658,7 @@
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126e00",
+      "symbol": "sCollisionSphereOffset",
       "address": "0x02126e00",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -889,133 +889,133 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126ffc",
+      "symbol": "sKnockbackState",
       "address": "0x02126ffc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212700c",
+      "symbol": "sIntroTalkState",
       "address": "0x0212700c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212701c",
+      "symbol": "sActivateState",
       "address": "0x0212701c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212702c",
+      "symbol": "sGetUpState",
       "address": "0x0212702c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212703c",
+      "symbol": "sBombkingChaseState",
       "address": "0x0212703c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212704c",
+      "symbol": "sThrowBombState",
       "address": "0x0212704c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212705c",
+      "symbol": "sDefeatedState",
       "address": "0x0212705c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212706c",
+      "symbol": "sGrabPlayerState",
       "address": "0x0212706c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212707c",
+      "symbol": "sHeldByPlayerState",
       "address": "0x0212707c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212708c",
+      "symbol": "sThrownState",
       "address": "0x0212708c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212709c",
+      "symbol": "sCarryPlayerState",
       "address": "0x0212709c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270ac",
+      "symbol": "sBounceOffHillState",
       "address": "0x021270ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270bc",
+      "symbol": "sReturnHomeState",
       "address": "0x021270bc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270cc",
+      "symbol": "sThrowPlayerState",
       "address": "0x021270cc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270dc",
+      "symbol": "sHomeTalkState",
       "address": "0x021270dc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270ec",
+      "symbol": "sDamagedState",
       "address": "0x021270ec",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270fc",
+      "symbol": "sWalkHomeState",
       "address": "0x021270fc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212710c",
+      "symbol": "sInactiveState",
       "address": "0x0212710c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212711c",
+      "symbol": "sHeldPlayerCarryOffsets",
       "address": "0x0212711c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -1095,7 +1095,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN7daPly_c9StartTalkER7fBase_cb' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN5Sound17ChangeMusicVolumeEj5Fix12IiE' differs between the legacy file that used to hold TickDefeated and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN7daPly_c11ShowMessageER7fBase_cjPK7Vector3hh' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_0212705c' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
+    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'sDefeatedState' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_0209f220' differs between the legacy file that used to hold TickCarryPlayer and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN19dExtBlendAnmModel_c7SetAnimER8BCA_Fileii5Fix12IiEt' differs between the legacy file that used to hold EnterDefeated and the one that held EnterThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
@@ -1105,7 +1105,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'MulVec3Mat4x3' differs between the legacy file that used to hold TickHomeTalk and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold TickGrabPlayer and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_0212703c' differs between the legacy file that used to hold TickHomeTalk and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
+    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'sBombkingChaseState' differs between the legacy file that used to hold TickHomeTalk and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN19dExtBlendAnmModel_c7SetAnimER8BCA_Fileii5Fix12IiEt' differs between the legacy file that used to hold EnterDefeated and the one that held EnterThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'func_02012694' differs between the legacy file that used to hold TickDefeated and the one that held TickChase; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickChase; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
@@ -1121,7 +1121,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold TickGrabPlayer and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_020a0e68' differs between the legacy file that used to hold TickDefeated and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_0212703c' differs between the legacy file that used to hold TickHomeTalk and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
+    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'sBombkingChaseState' differs between the legacy file that used to hold TickHomeTalk and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold TickWalkHome and the one that held TickIntroTalk; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_Z14ApproachLinearRsss' differs between the legacy file that used to hold TickHomeTalk and the one that held TickInactive; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold TickWalkHome and the one that held TickInactive; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
@@ -1149,7 +1149,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_02126ef8' differs between the legacy file that used to hold EnterActivate and the one that held _ZN12daBombking_c13InitResourcesEv; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held _ZN12daBombking_c13InitResourcesEv; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): local declaration ('typedef', 's16') differs between the legacy file that used to hold TickCarryPlayer and the one that held TickHomeTalk; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "Static initializer folded: the model and twelve animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the eighteen two-PMF state records are real definitions in d_a_bombking.cpp, replacing the handwritten src/unnamed/ov078/__sinit_ov078_02126660.cpp. mwcc emits __sinit_d_a_bombking.cpp (0x674), its .ctor word, the thirty-six PMF literals and the fifteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov078 holds one TU; its only .ctor word is 0x02126cd4. The 0x02126ffc record's tick handler, TickKnockback, was a free function; naming it in the record needs a member, and the member spelling now reproduces it byte for byte (match.py, ov078 0x021240a0 size 0x320), so it becomes daBombking_c::TickKnockback and its symbols.txt row and attribution override take the mangled name. The same change claims data_ov078_02126e00 (the collision-sphere offset {0, 0x3c000, 0}), so .data is one run 0x02126ce0..0x02126ec8. The carry-offset array data_ov078_0212711c is the terminal .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the two interior labels it covers to zero: data_ov078_02127124 stays for the ambiguous ov022/ov030 references, and data_ov078_02127128 stays because dsd resolves the initializer's element-1 pool word (0x02126bf4) to the nearest preceding label; the manifest records that word as data_ov078_0212711c + 0xc, as mwcc emits it.",
+    "Static initializer folded: the model and twelve animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the eighteen two-PMF state records are real definitions in d_a_bombking.cpp, replacing the handwritten src/unnamed/ov078/__sinit_ov078_02126660.cpp. mwcc emits __sinit_d_a_bombking.cpp (0x674), its .ctor word, the thirty-six PMF literals and the fifteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov078 holds one TU; its only .ctor word is 0x02126cd4. The 0x02126ffc record's tick handler, TickKnockback, was a free function; naming it in the record needs a member, and the member spelling now reproduces it byte for byte (match.py, ov078 0x021240a0 size 0x320), so it becomes daBombking_c::TickKnockback and its symbols.txt row and attribution override take the mangled name. The same change claims sCollisionSphereOffset (the collision-sphere offset {0, 0x3c000, 0}), so .data is one run 0x02126ce0..0x02126ec8. The carry-offset array sHeldPlayerCarryOffsets is the terminal .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the two interior labels it covers to zero: data_ov078_02127124 stays for the ambiguous ov022/ov030 references, and data_ov078_02127128 stays because dsd resolves the initializer's element-1 pool word (0x02126bf4) to the nearest preceding label; the manifest records that word as sHeldPlayerCarryOffsets + 0xc, as mwcc emits it.",
     "Collision property member calls replace local helper declarations. Reconciled 51 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (152 sections, 634 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -2793,7 +2793,7 @@
       "source": "0x02126be8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212711c",
+      "symbol": "sHeldPlayerCarryOffsets",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212711c"
@@ -2823,7 +2823,7 @@
       "source": "0x02126bf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212711c",
+      "symbol": "sHeldPlayerCarryOffsets",
       "addend": 12,
       "target_module": "ov078",
       "target_address": "0x02127128"
@@ -2843,7 +2843,7 @@
       "source": "0x02126bfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212710c",
+      "symbol": "sInactiveState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212710c"
@@ -2873,7 +2873,7 @@
       "source": "0x02126c08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212700c",
+      "symbol": "sIntroTalkState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212700c"
@@ -2903,7 +2903,7 @@
       "source": "0x02126c14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212701c",
+      "symbol": "sActivateState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212701c"
@@ -2933,7 +2933,7 @@
       "source": "0x02126c20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212703c",
+      "symbol": "sBombkingChaseState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212703c"
@@ -2963,7 +2963,7 @@
       "source": "0x02126c2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212704c",
+      "symbol": "sThrowBombState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212704c"
@@ -2993,7 +2993,7 @@
       "source": "0x02126c38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212707c",
+      "symbol": "sHeldByPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212707c"
@@ -3023,7 +3023,7 @@
       "source": "0x02126c44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212708c",
+      "symbol": "sThrownState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212708c"
@@ -3053,7 +3053,7 @@
       "source": "0x02126c50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270ac",
+      "symbol": "sBounceOffHillState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270ac"
@@ -3083,7 +3083,7 @@
       "source": "0x02126c5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270bc",
+      "symbol": "sReturnHomeState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270bc"
@@ -3113,7 +3113,7 @@
       "source": "0x02126c68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270dc",
+      "symbol": "sHomeTalkState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270dc"
@@ -3143,7 +3143,7 @@
       "source": "0x02126c74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270ec",
+      "symbol": "sDamagedState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270ec"
@@ -3173,7 +3173,7 @@
       "source": "0x02126c80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126ffc",
+      "symbol": "sKnockbackState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126ffc"
@@ -3203,7 +3203,7 @@
       "source": "0x02126c8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212702c",
+      "symbol": "sGetUpState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212702c"
@@ -3233,7 +3233,7 @@
       "source": "0x02126c98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212706c",
+      "symbol": "sGrabPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212706c"
@@ -3263,7 +3263,7 @@
       "source": "0x02126ca4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212709c",
+      "symbol": "sCarryPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212709c"
@@ -3293,7 +3293,7 @@
       "source": "0x02126cb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270cc",
+      "symbol": "sThrowPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270cc"
@@ -3323,7 +3323,7 @@
       "source": "0x02126cbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270fc",
+      "symbol": "sWalkHomeState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270fc"
@@ -3353,7 +3353,7 @@
       "source": "0x02126cc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212705c",
+      "symbol": "sDefeatedState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212705c"

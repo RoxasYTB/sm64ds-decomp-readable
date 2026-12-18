@@ -294,7 +294,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov034_0211433c",
+      "symbol": "sDemoWaitTimeByHealth",
       "address": "0x211433c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -509,7 +509,7 @@
       "size": "0xf"
     },
     {
-      "symbol": "data_ov034_02114488",
+      "symbol": "sWalkSpeedByIndex",
       "address": "0x2114488",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -531,7 +531,7 @@
       "address_point_bias": 8
     },
     {
-      "symbol": "data_ov034_02114538",
+      "symbol": "sHanachanStates",
       "address": "0x2114538",
       "size": "0xdc",
       "binding": "STB_GLOBAL",
@@ -4159,7 +4159,7 @@
       "source": "0x211401c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114538",
+      "symbol": "sHanachanStates",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114538"
@@ -5310,77 +5310,77 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov034_02113820",
+      "symbol": "sTalkMessageIds",
       "address": "0x02113820",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "four message ids ShowMessage picks with 4 - mHealth"
     },
     {
-      "symbol": "data_ov034_02113828",
+      "symbol": "sSegmentParticleIds",
       "address": "0x02113828",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "three Particle::System::New ids followed by one zero word"
     },
     {
-      "symbol": "data_ov034_02113838",
+      "symbol": "sSegmentModelFiles",
       "address": "0x02113838",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "model handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_0211384c",
+      "symbol": "sSegmentTexSeqFiles",
       "address": "0x0211384c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_02113860",
+      "symbol": "sSegmentWaitAnims",
       "address": "0x02113860",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "wait animation handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_02113874",
+      "symbol": "sSegmentWalkAnims",
       "address": "0x02113874",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "walk animation handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_02113888",
+      "symbol": "sSegmentWalkStartAnims",
       "address": "0x02113888",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "walk-start animation handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_0211389c",
+      "symbol": "sSegmentWalkEndAnims",
       "address": "0x0211389c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "walk-end animation handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_021138b0",
+      "symbol": "sSegmentDamageAnims",
       "address": "0x021138b0",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "damage animation handle per body part, head then body 01..04"
     },
     {
-      "symbol": "data_ov034_021138c4",
+      "symbol": "sSegmentSpacing",
       "address": "0x021138c4",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "segment spacing per body part, model-space 20.12 lengths"
     },
     {
-      "symbol": "data_ov034_021138d8",
+      "symbol": "sSegmentClipRadius",
       "address": "0x021138d8",
       "size": "0x14",
       "binding": "STB_GLOBAL",

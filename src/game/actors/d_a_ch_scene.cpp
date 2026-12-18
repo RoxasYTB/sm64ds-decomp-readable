@@ -251,7 +251,7 @@ void daChScene_c::LoadDestinationLevel() {
  *
  * The destructor body lives in the class declaration in
  * include/daChScene_c.h. Out of line here, mwcc emitted D2, D0, D1; the ROM
- * has D1 at 0x020b09b0 then D0 at 0x020b09d4 and no D2, and production
+ * has D1 at daChScene_c then D0 at daChScene_c and no D2, and production
  * isolation places .text into the spanning delink in emission order, so the
  * out-of-line spelling fails linkcheck even with every byte matching. Inline
  * in the class body it emits D1, D0 and no D2. */

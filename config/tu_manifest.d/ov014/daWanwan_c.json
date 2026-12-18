@@ -10,7 +10,7 @@
     "contiguous linker run: 0x2111308..0x2112e0c, 29 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daWanwan_c",
     "module sinit corroboration: 3 sinit(s) / 3 .ctor entries, sinit_vs_tu=ok, corroborated=True (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "the compiler-generated __sinit_d_a_wanwan.cpp is raw-byte-identical to retail __sinit_ov014_02113118 (0x1e4, 31 .init relocations + the .ctor word): it constructs the two model handles (0x9c02, 0x9c01) and two animation handles (0x9c04, 0x9c03), registers their destructors, and copies the twelve 8-byte PMF descriptors into data_ov014_0211476c in retail order",
+    "the compiler-generated __sinit_d_a_wanwan.cpp is raw-byte-identical to retail __sinit_ov014_02113118 (0x1e4, 31 .init relocations + the .ctor word): it constructs the two model handles (0x9c02, 0x9c01) and two animation handles (0x9c04, 0x9c03), registers their destructors, and copies the twelve 8-byte PMF descriptors into sWanwanStates in retail order",
     "the ARM9 registry references data_ov014_021147c4 at table+0x58; the table is TU-owned and the pointer stays baked at its retail value in the ARM9 gap object"
   ],
   "sections": [
@@ -308,28 +308,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov014_02114968",
+      "symbol": "gWanwanModelFile",
       "address": "0x02114968",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x9c02"
     },
     {
-      "symbol": "data_ov014_02114970",
+      "symbol": "gWanwanAttackAnimationFile",
       "address": "0x02114970",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x9c03"
     },
     {
-      "symbol": "data_ov014_02114978",
+      "symbol": "gWanwanChainModelFile",
       "address": "0x02114978",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x9c01"
     },
     {
-      "symbol": "data_ov014_02114980",
+      "symbol": "gWanwanWaitAnimationFile",
       "address": "0x02114980",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -488,7 +488,7 @@
       "source": "0x02113290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114968",
+      "symbol": "gWanwanModelFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114968"
@@ -518,7 +518,7 @@
       "source": "0x021132a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114978",
+      "symbol": "gWanwanChainModelFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114978"
@@ -538,7 +538,7 @@
       "source": "0x021132ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114980",
+      "symbol": "gWanwanWaitAnimationFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114980"
@@ -568,7 +568,7 @@
       "source": "0x021132bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114970",
+      "symbol": "gWanwanAttackAnimationFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114970"
@@ -588,7 +588,7 @@
       "source": "0x021132c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_0211476c",
+      "symbol": "sWanwanStates",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x0211476c"
@@ -598,7 +598,7 @@
       "source": "0x021132cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146e0",
+      "symbol": "sStateWaitInitPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146e0"
@@ -608,7 +608,7 @@
       "source": "0x021132d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146b8",
+      "symbol": "sStateWaitMainPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146b8"
@@ -618,7 +618,7 @@
       "source": "0x021132d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146f0",
+      "symbol": "sStateWalkInitPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146f0"
@@ -628,7 +628,7 @@
       "source": "0x021132d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146c0",
+      "symbol": "sStateWalkMainPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146c0"
@@ -638,7 +638,7 @@
       "source": "0x021132dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146a8",
+      "symbol": "sStateAttackInitPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146a8"
@@ -648,7 +648,7 @@
       "source": "0x021132e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146a0",
+      "symbol": "sStateAttackMainPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146a0"
@@ -658,7 +658,7 @@
       "source": "0x021132e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146f8",
+      "symbol": "sStateEscapeDemoInitPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146f8"
@@ -668,7 +668,7 @@
       "source": "0x021132e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146b0",
+      "symbol": "sStateEscapeDemoMainPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146b0"
@@ -678,7 +678,7 @@
       "source": "0x021132ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146d8",
+      "symbol": "sStateBombDamageInitPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146d8"
@@ -688,7 +688,7 @@
       "source": "0x021132f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146c8",
+      "symbol": "sStateBombDamageMainPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146c8"
@@ -698,7 +698,7 @@
       "source": "0x021132f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146e8",
+      "symbol": "sStateGiantDamageInitPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146e8"
@@ -708,7 +708,7 @@
       "source": "0x021132f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_021146d0",
+      "symbol": "sStateGiantDamageMainPmf",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x021146d0"
@@ -728,7 +728,7 @@
       "source": "0x0211477c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114690",
+      "symbol": "sWaitStateName",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114690"
@@ -738,7 +738,7 @@
       "source": "0x02114790",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114688",
+      "symbol": "sWalkStateName",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114688"
@@ -748,7 +748,7 @@
       "source": "0x021147a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114698",
+      "symbol": "sAttackStateName",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114698"
@@ -758,7 +758,7 @@
       "source": "0x021147b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_0211470c",
+      "symbol": "sEscapeDemoStateName",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x0211470c"
@@ -768,7 +768,7 @@
       "source": "0x021147cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114724",
+      "symbol": "sBombDamageStateName",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114724"
@@ -778,7 +778,7 @@
       "source": "0x021147e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114730",
+      "symbol": "sGiantDamageStateName",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114730"
@@ -788,7 +788,7 @@
     "Folded 2026-10-07: the handwritten src/__sinit_ov014_02113118.c is retired and its work now emits from the four handle definitions and the state-table definition at the bottom of this TU. The handles are WanwanModelFilePtr/WanwanAnimationFileHandle (SharedFilePtr-derived two-word wrappers, words[1] is the loaded file pointer); their constructors and destructors are aliased onto the ROM veneers. The table's enter/update PMF pairs copy by value from the ROM-supplied descriptors at 0x021146a0..0x021146f8 (extern WanwanPmf); the name pointers are the only static part, exactly as retail. The ARM9 registry pointer at 0x0209092c to table+0x58 (0x021147c4) stays baked in the gap object: its config/arm9/relocs.txt row was removed because the target is an interior offset of this TU's table object and dsd's reloc grammar has no addend; the alias symbol data_ov014_021147c4 was removed from symbols.txt for the same reason and data_ov014_021147e4 sizes the claimed table. g_profile_WANWAN and the resource-handle classInit word stay ROM-supplied. 29/29 text MATCH plus the initializer; the registration nodes retain canonical @1165..@1168 identities; defined_symbol_renames records the measured current compiler-local inputs.",
     "Generated by tools/tubuild.py create. See the file's own header comment for what was and was not reconciled, and notes/translation-unit-reconstruction-plan.md section 7.3 for what this generator does and does not attempt to resolve automatically.",
     "tubuild create warning: hand-assembled: raw concatenation in reverse ROM order; tubuild create refused this TU (extern \"C\"-wrapped legacy bodies)",
-    "29/29 MATCH, objisolate clean, reloc-destinations clean. Hand-assembled. The state table data_ov014_0211476c has TWO honest views (pmf at +0 and at +8) -- the +0 view lives in namespace ent0; a member byte-requires a THREE-argument call to func_0201267c (namespaced view); func_ov014_021115ec's entire declaration battery moved to block scope (its parameter widths diverge from the TU's canonical views and are byte-load-bearing). One ~daWanwan_c() emits D0+D1; The native class factory installs the same vtable address point and constructs the actual members and four arrays; its Vector3 constructor callback is the existing canonical arm9:0x0203d384 body.",
+    "29/29 MATCH, objisolate clean, reloc-destinations clean. Hand-assembled. The state table sWanwanStates has TWO honest views (pmf at +0 and at +8) -- the +0 view lives in namespace ent0; a member byte-requires a THREE-argument call to func_0201267c (namespaced view); func_ov014_021115ec's entire declaration battery moved to block scope (its parameter widths diverge from the TU's canonical views and are byte-load-bearing). One ~daWanwan_c() emits D0+D1; The native class factory installs the same vtable address point and constructs the actual members and four arrays; its Vector3 constructor callback is the existing canonical arm9:0x0203d384 body.",
     "Reconstructed source-style factory symbol daWanwan_c_classInit: class identity is ROM-proven by RTTI/allocation/vtable and profile identity by literal ROM ID WANWAN; classInit spelling is later-EAD lineage reconstruction. Historical alias: ChainChomp_Spawn.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry in this tree shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b and the symbol-error inventory match every other intact entry, and the proved tuRanges equal this entry's section claims).",
     "Actor cleanup b16: the fence-break call is fence->Break() (daObjWanwanShutter_c::Break, formerly func_ov014_02112ea8); byte-identical, @NNN re-keyed.",
@@ -1182,56 +1182,56 @@
   ],
   "data": [
     {
-      "symbol": "data_ov014_0211476c",
+      "symbol": "sWanwanStates",
       "address": "0x0211476c",
       "size": "0x78",
       "binding": "STB_GLOBAL",
       "evidence": "six-entry Chain Chomp state table: enter PMF at +0 and update PMF at +8 copied at static-init time from the ROM PMF descriptors at 0x021146a0..0x021146f8, name pointer at +0x10 the only static part, matching the retail .data bytes and six name-pointer relocations; boundary symbol data_ov014_021147e4 sizes it against the claim"
     },
     {
-      "symbol": "data_ov014_02114688",
+      "symbol": "sWalkStateName",
       "address": "0x02114688",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "WALK state name, 8 bytes"
     },
     {
-      "symbol": "data_ov014_02114690",
+      "symbol": "sWaitStateName",
       "address": "0x02114690",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "WAIT state name, 8 bytes"
     },
     {
-      "symbol": "data_ov014_02114698",
+      "symbol": "sAttackStateName",
       "address": "0x02114698",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "ATTACK state name, 8 bytes"
     },
     {
-      "symbol": "data_ov014_02114700",
+      "symbol": "sWanwanContactOffset",
       "address": "0x02114700",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "collision offset (0, -200, 0) in 20.12"
     },
     {
-      "symbol": "data_ov014_0211470c",
+      "symbol": "sEscapeDemoStateName",
       "address": "0x0211470c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "ESCAPE_DEMO state name, 12 bytes"
     },
     {
-      "symbol": "data_ov014_02114724",
+      "symbol": "sBombDamageStateName",
       "address": "0x02114724",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "BOMB_DAMAGE state name, 12 bytes"
     },
     {
-      "symbol": "data_ov014_02114730",
+      "symbol": "sGiantDamageStateName",
       "address": "0x02114730",
       "size": "0x10",
       "binding": "STB_GLOBAL",

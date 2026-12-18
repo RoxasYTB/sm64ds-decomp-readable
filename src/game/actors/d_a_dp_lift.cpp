@@ -4,11 +4,6 @@
  * settles at Y 0x80000 with a second short shake. Render draws mModel
  * and one mModel2 copy per marker not yet passed.
  *
- * Nine functions, ov025 .text 0x021120e4..0x02112654: six methods, then
- * OnStoodOn / StoodOnCallback, the mesh-collider callback pair that sets
- * mHadClsn, and the registry factory daDpLift_c_classInit, last. The RTTI string at ov025
- * 0x021139a0 is "10daDpLift_c".
- *
  * `#pragma defer_codegen off` is file-level and load-bearing. It emits
  * each function as it is parsed, so the out-of-line destructor comes
  * out D1 then D0.
@@ -165,12 +160,7 @@ void daDpLift_c::StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider
     ((daDpLift_c *)lift)->OnStoodOn(rider);
 }
 
-/* Reconstructed source-style name: SM64DS proves daDpLift_c through RTTI,
- * allocation size, vtable identity, and the DP_LIFT registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: PyramidLift_Spawn.
- *
- * The inline Vector3 default constructor gives mMarkerPositions the ROM's
+/* The inline Vector3 default constructor gives mMarkerPositions the ROM's
  * __cxa_vec_ctor(..., func_0203d384, _ZN7Vector3D1Ev); the manifest binds
  * the emitted _ZN7Vector3C1Ev to that arm9 body. */
 daDpLift_c *daDpLift_c_classInit(void) {

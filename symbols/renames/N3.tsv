@@ -322,3 +322,605 @@ ov063	0x0211edd4	data_ov063_0211edd4	gBossTeresaFireAnimationFile	ov0 file 0x2cd
 ov063	0x0211edcc	data_ov063_0211edcc	gBossTeresaFireStAnimationFile	ov0 file 0x2ce is data/enemy/boss_teresa/boss_teresa_fire_st.bca (d_a_trs.cpp)
 ov098	0x0213c91c	data_ov098_0213c91c	gWaterBombModelFile	ov0 file 0x42c is data/enemy/water_bomb/water_bomb.bmd (d_a_wbm.cpp)
 ov065	0x0211d610	data_ov065_0211d610	gYureiMuchoBallModelFile	ov0 file 0x42f is data/enemy/yurei_mucho/yurei_mucho_ball.bmd (d_a_yurei_mucho.cpp)
+ov100	0x02148668	data_ov100_02148668	gIronBallModelFile	archive file 0x9c00 is data/enemy/iron_ball/iron_ball.bmd (d_a_ibl.cpp)
+ov002	0x02110954	data_ov002_02110954	gSilverStarModelFile	archive file 0x8019 is data/normal_obj/star/obj_star_silver.bmd (d_a_star.cpp)
+ov002	0x0211092c	data_ov002_0211092c	gStarBoxModelFile	archive file 0x801c is data/normal_obj/star_box/star_box.bmd (d_a_star.cpp)
+ov002	0x02110944	data_ov002_02110944	gPowerStarGetAnimationFile	archive file 0x8016 is data/normal_obj/star/obj_star_get.bca (d_a_star.cpp)
+ov002	0x02110924	data_ov002_02110924	gPowerStarSwimGetAnimationFile	archive file 0x801a is data/normal_obj/star/obj_star_swim_get.bca (d_a_star.cpp)
+ov002	0x02110964	data_ov002_02110964	gPowerStarWaitAnimationFile	archive file 0x801b is data/normal_obj/star/obj_star_wait.bca (d_a_star.cpp)
+ov002	0x02110934	data_ov002_02110934	gPowerStarOpenAnimationFile	archive file 0x8018 is data/normal_obj/star/obj_star_open.bca (d_a_star.cpp)
+ov014	0x02114968	data_ov014_02114968	gWanwanModelFile	archive file 0x9c02 is data/enemy/wanwan/wanwan.bmd (d_a_wanwan.cpp)
+ov014	0x02114978	data_ov014_02114978	gWanwanChainModelFile	archive file 0x9c01 is data/enemy/wanwan/chain.bmd (d_a_wanwan.cpp)
+ov014	0x02114980	data_ov014_02114980	gWanwanWaitAnimationFile	archive file 0x9c04 is data/enemy/wanwan/wanwan_wait.bca (d_a_wanwan.cpp)
+ov014	0x02114970	data_ov014_02114970	gWanwanAttackAnimationFile	archive file 0x9c03 is data/enemy/wanwan/wanwan_attack.bca (d_a_wanwan.cpp)
+ov100	0x021486bc	data_ov100_021486bc	gWanwan2ModelFile	archive file 0x9c02 is data/enemy/wanwan/wanwan.bmd (d_a_wanwan2.cpp)
+ov100	0x021486a4	data_ov100_021486a4	gWanwan2ChainModelFile	archive file 0x9c01 is data/enemy/wanwan/chain.bmd (d_a_wanwan2.cpp)
+ov100	0x021486ac	data_ov100_021486ac	gWanwan2WaitAnimationFile	archive file 0x9c04 is data/enemy/wanwan/wanwan_wait.bca (d_a_wanwan2.cpp)
+ov100	0x021486b4	data_ov100_021486b4	gWanwan2AttackAnimationFile	archive file 0x9c03 is data/enemy/wanwan/wanwan_attack.bca (d_a_wanwan2.cpp)
+ov070	0x02121fb0	_ZN8daKpFr_c19func_ov070_02121fb0Ev	_ZN8daKpFr_c9InitChaseEv	state 0 init: speed 10.0, 105-frame timer
+ov070	0x02121f18	_ZN8daKpFr_c19func_ov070_02121f18Ev	_ZN8daKpFr_c5ChaseEv	state 0 behavior: turns toward the closest visible player until the timer runs out
+ov070	0x02121ef8	_ZN8daKpFr_c19func_ov070_02121ef8Ev	_ZN8daKpFr_c9InitEatenEv	state 1 init: collision cleared, mStateResult 1
+ov070	0x02121eb0	_ZN8daKpFr_c19func_ov070_02121eb0Ev	_ZN8daKpFr_c5EatenEv	state 1 behavior: goes out once it is neither being eaten nor in Yoshi's mouth
+ov070	0x02121be4	_ZN8daKpFr_c19func_ov070_02121be4Ev	_ZN8daKpFr_c13UndoLedgeStepEv	restores mPrevPos when no ground lies within 50.0 below
+ov070	0x02121c8c	_ZN8daKpFr_c19func_ov070_02121c8cEv	_ZN8daKpFr_c6PutOutEv	sound 0x166, small poof, MarkForDestruction
+ov070	0x02121cbc	_ZN8daKpFr_c19func_ov070_02121cbcEv	_ZN8daKpFr_c17BurnTouchedPlayerEv	burns the player it touched, or enters state 1 while being eaten
+ov070	0x02121d50	_ZN8daKpFr_c19func_ov070_02121d50EP10dBgCh_Actr	_ZN8daKpFr_c12FollowGroundEP10dBgCh_Actr	matches the slope's vertical speed; goes out against a wall
+ov070	0x021236ec	data_ov070_021236ec	sKpFrStates	SetState(idx) reads entry idx: {InitChase, Chase}, {InitEaten, Eaten}
+ov074	0x0212087c	_ZN12daKuriKing_c19func_ov074_0212087cEi	_ZN12daKuriKing_c14GoombaSpawnPosEi	UpdateSummonGoombas spawns goomba mSpawnedCount at the returned position
+ov074	0x02121270	_Z19func_ov074_02121270P7Vector3P12daKuriKing_ci	_Z24KuriKing_GetBoneWorldPosP7Vector3P12daKuriKing_ci	world position of model bone `bone` through mBodyMatrix
+ov074	0x02122d80	data_ov074_02122d80	sGoombasToSummonBySize	UpdateSummonGoombas: how many goombas to spawn for mSizeIndex
+ov074	0x0211fc34	_ZN12daKuriKing_c19func_ov074_0211fc34Ev	_ZN12daKuriKing_c18EnterMegaKnockbackEv	empty enter half of state 8 (UpdateMegaKnockback)
+ov074	0x0211ffcc	_ZN12daKuriKing_c19func_ov074_0211ffccEv	_ZN12daKuriKing_c18UpdatePlayerBehindEv	state 4, entered from UpdateWalk when the near player is behind
+ov074	0x0212007c	_Z19func_ov074_0212007cv	_Z26KuriKing_EnterPlayerBehindv	empty enter half of state 4
+ov074	0x021203e0	_Z19func_ov074_021203e0v	_Z23KuriKing_EnterIntroTalkv	empty enter half of state 0 (UpdateIntroTalk)
+ov074	0x021201ec	_Z19func_ov074_021201ecv	_Z26KuriKing_EnterIntroTalkEndv	empty enter half of state 1 (UpdateIntroTalkEnd)
+ov074	0x02122d9c	data_ov074_02122d9c	sPlayerBehindEnter	holds KuriKing_EnterPlayerBehind for the state table
+ov074	0x02122dbc	data_ov074_02122dbc	sIntroTalkEnter	holds KuriKing_EnterIntroTalk for the state table
+ov074	0x02122e0c	data_ov074_02122e0c	sIntroTalkEndEnter	holds KuriKing_EnterIntroTalkEnd for the state table
+ov072	0x02121640	_ZN9daPgBby_c19func_ov072_02121640Ev	_ZN9daPgBby_c15StateEatenEnterEv	state 4 enter: stops and clears the cylinder while Yoshi holds it
+ov072	0x021214dc	_ZN9daPgBby_c19func_ov072_021214dcEv	_ZN9daPgBby_c16StateEatenUpdateEv	state 4 update: message 0xb2 from the carrier, then wait to be put down or spat out
+ov072	0x02121368	_ZN9daPgBby_c19func_ov072_02121368Ev	_ZN9daPgBby_c17StateSpatOutEnterEv	state 5 enter: placed 0x50 units in front of the player that spat it out
+ov072	0x021212c0	_ZN9daPgBby_c19func_ov072_021212c0Ev	_ZN9daPgBby_c18StateSpatOutUpdateEv	state 5 update: falls, bounces once at 40% and returns to state 0
+ov100	0x021435e8	_ZN11daWanwan2_c19func_ov100_021435e8Ev	_ZN11daWanwan2_c19UpdateChainEndActorEv	spawns the star at the chain's last link and keeps it there
+ov100	0x021437d4	_ZN11daWanwan2_c19func_ov100_021437d4Ev	_ZN11daWanwan2_c11UpdateChainEv	steps the six chain links behind the chomp
+ov100	0x02143aa4	_Z19func_ov100_02143aa4P11daWanwan2_c	_Z19Wanwan2_ExecuteWalkP11daWanwan2_c	walk state's execute: animation, chain, contact, chain-end actor
+ov100	0x02143ae0	_Z19func_ov100_02143ae0P11daWanwan2_c	_Z17Wanwan2_EnterWalkP11daWanwan2_c	walk state's enter: starts the walk animation
+ov100	0x02147ff8	data_ov100_02147ff8	sWalkExecutePmf	holds Wanwan2_ExecuteWalk, copied into sWanwan2WalkState
+ov100	0x02148000	data_ov100_02148000	sWalkEnterPmf	holds Wanwan2_EnterWalk, copied into sWanwan2WalkState
+ov100	0x02148008	data_ov100_02148008	sContactBodyOffset	collision body offset from the chomp: 160 units down
+ov100	0x021486f4	data_ov100_021486f4	sWanwan2WalkState	the only state: {Wanwan2_EnterWalk, Wanwan2_ExecuteWalk}
+ov014	0x0211476c	data_ov014_0211476c	sWanwanStates	SetState/UpdateState rows {enter, update, name} indexed by mState
+ov014	0x02114688	data_ov014_02114688	sWalkStateName	"WALK", name of state row 1
+ov014	0x02114690	data_ov014_02114690	sWaitStateName	"WAIT", name of state row 0
+ov014	0x02114698	data_ov014_02114698	sAttackStateName	"ATTACK", name of state row 2
+ov014	0x0211470c	data_ov014_0211470c	sEscapeDemoStateName	"ESCAPE_DEMO", name of state row 3
+ov014	0x02114724	data_ov014_02114724	sBombDamageStateName	"BOMB_DAMAGE", name of state row 4
+ov014	0x02114730	data_ov014_02114730	sGiantDamageStateName	"GIANT_DAMAGE", name of state row 5
+ov014	0x02114700	data_ov014_02114700	sWanwanContactOffset	InitResources: collision body offset {0, -200 units, 0}
+ov084	0x02130204	data_ov084_02130204	sHurtDamageByType	ReactToCollision passes entry mGoombaType to daPly_c::Hurt
+ov084	0x02130208	data_ov084_02130208	sHitHeightByType	InitResources: mdCcAc_c height for mGoombaType
+ov084	0x02130218	data_ov084_02130218	sDeathSoundByType	sound played on death for mGoombaType
+ov084	0x02130228	data_ov084_02130228	sWalkSpeedByType	target walk speed for mGoombaType
+ov084	0x02130238	data_ov084_02130238	sGravityByType	InitResources: mVertAccel for mGoombaType
+ov084	0x02130248	data_ov084_02130248	sJumpSpeedByType	BeginJump/UpdateMinionWalk vertical launch speed
+ov084	0x02130258	data_ov084_02130258	sScaleByType	Render multiplies mScale by entry mGoombaType
+ov084	0x02130268	data_ov084_02130268	sRunSpeedByType	faster target speed once it speeds up
+ov034	0x02113820	data_ov034_02113820	sTalkMessageIds	ShowMessage ids, one per hit taken (index 4 - mHealth)
+ov034	0x02113838	data_ov034_02113838	sSegmentModelFiles	head and four body segment models
+ov034	0x0211384c	data_ov034_0211384c	sSegmentTexSeqFiles	head and body segment texture sequences
+ov034	0x02113860	data_ov034_02113860	sSegmentWaitAnims	hanachan_*_wait.bca per segment
+ov034	0x02113874	data_ov034_02113874	sSegmentWalkAnims	hanachan_*_walk.bca per segment
+ov034	0x02113888	data_ov034_02113888	sSegmentWalkStartAnims	hanachan_*_walk_start.bca per segment
+ov034	0x0211389c	data_ov034_0211389c	sSegmentWalkEndAnims	hanachan_*_walk_end.bca per segment
+ov034	0x021138b0	data_ov034_021138b0	sSegmentDamageAnims	hanachan_*_damage.bca per segment
+ov034	0x021138c4	data_ov034_021138c4	sSegmentSpacing	InitResources: mSegmentSpacing[i] from entry i
+ov034	0x021138d8	data_ov034_021138d8	sSegmentClipRadius	InitResources: clip radius of segment i
+ov034	0x0211433c	data_ov034_0211433c	sDemoWaitTimeByHealth	StateDemoWaitMain: mStateTimer from entry mHealth
+ov034	0x02114488	data_ov034_02114488	sWalkSpeedByIndex	target walk speeds (16.0, 20.0, 24.0, 4.0)
+ov002	0x0210dc00	data_ov002_0210dc00	s1upStates	state table: UpdatePopOutDrift, UpdatePopOutFlee, UpdateWaitThenAccelerate, UpdateStationary, UpdateWaitThenFaceAway, UpdateHiddenFlee, UpdateTriggerFor5, UpdateHi
+ov032	0x02113a8c	data_ov032_02113a8c	sWanderState	state record {EnterWander, ExecuteWander}
+ov032	0x02113a9c	data_ov032_02113a9c	sBakubakuPauseState	state record {EnterPause, ExecutePause}
+ov032	0x02113aac	data_ov032_02113aac	sChaseState	state record {EnterChase, ExecuteChase}
+ov032	0x02113abc	data_ov032_02113abc	sDiveState	state record {EnterDive, ExecuteDive}
+ov032	0x02113a7c	data_ov032_02113a7c	sSurfaceState	state record {EnterSurface, ExecuteSurface}
+ov065	0x0211d700	data_ov065_0211d700	sPerchState	state record {EnterPerch, ExecutePerch}
+ov065	0x0211d710	data_ov065_0211d710	sDropState	state record {EnterDrop, ExecuteDrop}
+ov065	0x0211d6e0	data_ov065_0211d6e0	sBasabasaChaseState	state record {EnterChase, ExecuteChase}
+ov065	0x0211d6f0	data_ov065_0211d6f0	sBasabasaReturnState	state record {EnterReturn, ExecuteReturn}
+ov064	0x0211c7b8	data_ov064_0211c7b8	sFountainState	state record {EnterFountain, ExecuteFountain}
+ov064	0x0211c7c8	data_ov064_0211c7c8	sJumpState	state record {EnterJump, ExecuteJump}
+ov078	0x0212710c	data_ov078_0212710c	sInactiveState	state record {EnterInactive, TickInactive}
+ov078	0x0212700c	data_ov078_0212700c	sIntroTalkState	state record {EnterIntroTalk, TickIntroTalk}
+ov078	0x0212701c	data_ov078_0212701c	sActivateState	state record {EnterActivate, TickActivate}
+ov078	0x0212703c	data_ov078_0212703c	sBombkingChaseState	state record {EnterChase, TickChase}
+ov078	0x0212704c	data_ov078_0212704c	sThrowBombState	state record {EnterThrowBomb, TickThrowBomb}
+ov078	0x0212707c	data_ov078_0212707c	sHeldByPlayerState	state record {EnterHeldByPlayer, TickHeldByPlayer}
+ov078	0x0212708c	data_ov078_0212708c	sThrownState	state record {EnterThrown, TickThrown}
+ov078	0x021270ac	data_ov078_021270ac	sBounceOffHillState	state record {EnterBounceOffHill, TickBounceOffHill}
+ov078	0x021270bc	data_ov078_021270bc	sReturnHomeState	state record {EnterReturnHome, TickReturnHome}
+ov078	0x021270dc	data_ov078_021270dc	sHomeTalkState	state record {EnterHomeTalk, TickHomeTalk}
+ov078	0x021270ec	data_ov078_021270ec	sDamagedState	state record {EnterDamaged, TickDamaged}
+ov078	0x02126ffc	data_ov078_02126ffc	sKnockbackState	state record {EnterKnockback, TickKnockback}
+ov078	0x0212702c	data_ov078_0212702c	sGetUpState	state record {EnterGetUp, TickGetUp}
+ov078	0x0212706c	data_ov078_0212706c	sGrabPlayerState	state record {EnterGrabPlayer, TickGrabPlayer}
+ov078	0x0212709c	data_ov078_0212709c	sCarryPlayerState	state record {EnterCarryPlayer, TickCarryPlayer}
+ov078	0x021270cc	data_ov078_021270cc	sThrowPlayerState	state record {EnterThrowPlayer, TickThrowPlayer}
+ov078	0x021270fc	data_ov078_021270fc	sWalkHomeState	state record {EnterWalkHome, TickWalkHome}
+ov078	0x0212705c	data_ov078_0212705c	sDefeatedState	state record {EnterDefeated, TickDefeated}
+ov070	0x02123668	data_ov070_02123668	sBrqStates	state table: EnterCooldownState, UpdateCooldownState, EnterActiveState, UpdateActiveState, EnterDefeatedState, UpdateDefeatedState
+ov100	0x02148628	data_ov100_02148628	sBtflyStates	state table: State0, State1, State2, State3, State4, State5, State6, State7
+ov079	0x02128280	data_ov079_02128280	sBtnStates	state table: UpdateWaiting, UpdateWalking, UpdateKingWalking, UpdateLeaningIn, UpdateFallingOnFace, UpdateSlammingDown, UpdateGettingUp, UpdateTurningBack, UpdateD
+ov080	0x0212847c	data_ov080_0212847c	sBttBkStates	state table: StateFallInit, StateFallMain, StateCarriedInit, StateCarriedMain, StateYoshiMouthInit, StateYoshiMouthMain
+ov085	0x0213025c	data_ov085_0213025c	sStateHoverInitPmf	ROM word is &daC_Jugem_c::StateHoverInit (pointer-to-member constant)
+ov085	0x021302d4	data_ov085_021302d4	sStateHoverMainPmf	ROM word is &daC_Jugem_c::StateHoverMain (pointer-to-member constant)
+ov085	0x021302bc	data_ov085_021302bc	sStateHiddenInitPmf	ROM word is &daC_Jugem_c::StateHiddenInit (pointer-to-member constant)
+ov085	0x0213026c	data_ov085_0213026c	sStateHiddenMainPmf	ROM word is &daC_Jugem_c::StateHiddenMain (pointer-to-member constant)
+ov085	0x02130254	data_ov085_02130254	sStateFlyToPlayerInitPmf	ROM word is &daC_Jugem_c::StateFlyToPlayerInit (pointer-to-member constant)
+ov085	0x021302dc	data_ov085_021302dc	sStateFlyToPlayerMainPmf	ROM word is &daC_Jugem_c::StateFlyToPlayerMain (pointer-to-member constant)
+ov085	0x021302a4	data_ov085_021302a4	sStateTalkInitPmf	ROM word is &daC_Jugem_c::StateTalkInit (pointer-to-member constant)
+ov085	0x02130294	data_ov085_02130294	sStateTalkMainPmf	ROM word is &daC_Jugem_c::StateTalkMain (pointer-to-member constant)
+ov085	0x02130264	data_ov085_02130264	sStateLeaveInitPmf	ROM word is &daC_Jugem_c::StateLeaveInit (pointer-to-member constant)
+ov085	0x021302f4	data_ov085_021302f4	sStateLeaveMainPmf	ROM word is &daC_Jugem_c::StateLeaveMain (pointer-to-member constant)
+ov085	0x021302cc	data_ov085_021302cc	sStateArriveInitPmf	ROM word is &daC_Jugem_c::StateArriveInit (pointer-to-member constant)
+ov085	0x021302fc	data_ov085_021302fc	sStateArriveMainPmf	ROM word is &daC_Jugem_c::StateArriveMain (pointer-to-member constant)
+ov085	0x021302ec	data_ov085_021302ec	sStateTurnInitPmf	ROM word is &daC_Jugem_c::StateTurnInit (pointer-to-member constant)
+ov085	0x0213028c	data_ov085_0213028c	sStateTurnMainPmf	ROM word is &daC_Jugem_c::StateTurnMain (pointer-to-member constant)
+ov085	0x021302e4	data_ov085_021302e4	sStateGuideInitPmf	ROM word is &daC_Jugem_c::StateGuideInit (pointer-to-member constant)
+ov085	0x021302b4	data_ov085_021302b4	sStateGuideMainPmf	ROM word is &daC_Jugem_c::StateGuideMain (pointer-to-member constant)
+ov085	0x021302c4	data_ov085_021302c4	sStateBobInitPmf	ROM word is &daC_Jugem_c::StateBobInit (pointer-to-member constant)
+ov085	0x0213027c	data_ov085_0213027c	sStateBobMainPmf	ROM word is &daC_Jugem_c::StateBobMain (pointer-to-member constant)
+ov085	0x021302ac	data_ov085_021302ac	sStateApproachInitPmf	ROM word is &daC_Jugem_c::StateApproachInit (pointer-to-member constant)
+ov085	0x02130284	data_ov085_02130284	sStateApproachMainPmf	ROM word is &daC_Jugem_c::StateApproachMain (pointer-to-member constant)
+ov085	0x0213029c	data_ov085_0213029c	sStateIntroInitPmf	ROM word is &daC_Jugem_c::StateIntroInit (pointer-to-member constant)
+ov085	0x02130274	data_ov085_02130274	sStateIntroMainPmf	ROM word is &daC_Jugem_c::StateIntroMain (pointer-to-member constant)
+ov085	0x021307d0	data_ov085_021307d0	sHoverState	state record {StateHoverInit, StateHoverMain}
+ov085	0x021307e0	data_ov085_021307e0	sHiddenState	state record {StateHiddenInit, StateHiddenMain}
+ov085	0x02130800	data_ov085_02130800	sFlyToPlayerState	state record {StateFlyToPlayerInit, StateFlyToPlayerMain}
+ov085	0x02130810	data_ov085_02130810	sTalkState	state record {StateTalkInit, StateTalkMain}
+ov085	0x02130830	data_ov085_02130830	sLeaveState	state record {StateLeaveInit, StateLeaveMain}
+ov085	0x02130790	data_ov085_02130790	sArriveState	state record {StateArriveInit, StateArriveMain}
+ov085	0x021307b0	data_ov085_021307b0	sTurnState	state record {StateTurnInit, StateTurnMain}
+ov085	0x021307c0	data_ov085_021307c0	sGuideState	state record {StateGuideInit, StateGuideMain}
+ov085	0x021307f0	data_ov085_021307f0	sBobState	state record {StateBobInit, StateBobMain}
+ov085	0x02130820	data_ov085_02130820	sApproachState	state record {StateApproachInit, StateApproachMain}
+ov085	0x021307a0	data_ov085_021307a0	sIntroState	state record {StateIntroInit, StateIntroMain}
+ov080	0x02128438	data_ov080_02128438	sChoropuStates	state table: UpdateSetup, UpdateHidden, UpdateEmerge, UpdateThrowRock, UpdateWait, UpdateLeap
+ov002	0x0210dc70	data_ov002_0210dc70	sCoinStates	state table: StateDrop, StateIdle, StateBounce, StateSlideAwayFromMario, StateRest, StateLaunchNearPlayer, StateBounce, StateIdle, StateFollowTarget
+ov100	0x021488b4	data_ov100_021488b4	sStayClosedState	state record {St_StayClosed_Main}
+ov100	0x021488c4	data_ov100_021488c4	sTalkingToPlayerState	state record {St_TalkingToPlayer_Init, St_TalkingToPlayer_Main}
+ov100	0x021488d4	data_ov100_021488d4	sUnlockingWithStarState	state record {St_UnlockingWithStar_Init, St_UnlockingWithStar_Main}
+ov100	0x021488e4	data_ov100_021488e4	sUnlockingWithKeyState	state record {St_UnlockingWithKey_Init, St_UnlockingWithKey_Main}
+ov100	0x021488f4	data_ov100_021488f4	sOpenCloseState	state record {St_OpenClose_Init, St_OpenClose_Main}
+ov100	0x02148904	data_ov100_02148904	sCharChangeState	state record {St_CharChange_Init, St_CharChange_Main}
+ov100	0x02148924	data_ov100_02148924	sWaitState	state record {St_Wait_Main}
+ov100	0x021488a4	data_ov100_021488a4	sCharIntroState	state record {St_CharIntro_Main}
+ov100	0x02148a1c	data_ov100_02148a1c	sFishStates	state table: StateWaitForPlayer, StateWaitSchoolGone, StateIdle, StateFlee, StateWander, StateTurnAbout
+ov081	0x02128f40	data_ov081_02128f40	sGmchStates	state table: EnterState0, UpdateState0, EnterState1, UpdateState1, EnterState2, UpdateState2, EnterState3, UpdateState3, EnterState4, UpdateState4, EnterState5, Up
+ov034	0x02114538	data_ov034_02114538	sHanachanStates	state table: StateDemoWaitInit, StateDemoWaitMain, StateDemoCallInit, StateDemoCallMain, StateMoveStopInit, StateMoveStopMain, StateMoveStartInit, StateMoveStartMa
+ov062	0x0211ded0	data_ov062_0211ded0	sTurnHomeState	state record {St_TurnHome_Init, St_TurnHome_Main}
+ov062	0x0211dee0	data_ov062_0211dee0	sWalkState	state record {St_Walk_Init, St_Walk_Main}
+ov062	0x0211df00	data_ov062_0211df00	sWallTurnState	state record {St_WallTurn_Init, St_WallTurn_Main}
+ov062	0x0211de70	data_ov062_0211de70	sSlopeTurnState	state record {St_SlopeTurn_Init, St_SlopeTurn_Main}
+ov062	0x0211de90	data_ov062_0211de90	sChargeState	state record {St_Charge_Init, St_Charge_Main}
+ov062	0x0211dea0	data_ov062_0211dea0	sGrabbedState	state record {St_Grabbed_Init, St_Grabbed_Main}
+ov062	0x0211dec0	data_ov062_0211dec0	sHolheiThrownState	state record {St_Thrown_Init, St_Thrown_Main}
+ov062	0x0211def0	data_ov062_0211def0	sLiftState	state record {St_Lift_Init, St_Lift_Main}
+ov062	0x0211de80	data_ov062_0211de80	sLiftLoopState	state record {St_LiftLoop_Init, St_LiftLoop_Main}
+ov062	0x0211deb0	data_ov062_0211deb0	sThrowState	state record {St_Throw_Init, St_Throw_Main}
+ov066	0x0211abe8	data_ov066_0211abe8	sHandPattern4ExecutePmf	ROM word is &daIwante_c::HandPattern4Execute (pointer-to-member constant)
+ov066	0x0211abf0	data_ov066_0211abf0	sHandWaitingExecutePmf	ROM word is &daIwante_c::HandWaitingExecute (pointer-to-member constant)
+ov066	0x0211abf8	data_ov066_0211abf8	sBodyPatternRunningExecutePmf	ROM word is &daIwante_c::BodyPatternRunningExecute (pointer-to-member constant)
+ov066	0x0211ac00	data_ov066_0211ac00	sHandPattern9ExecutePmf	ROM word is &daIwante_c::HandPattern9Execute (pointer-to-member constant)
+ov066	0x0211ac08	data_ov066_0211ac08	sHandRiseExecutePmf	ROM word is &daIwante_c::HandRiseExecute (pointer-to-member constant)
+ov066	0x0211ac10	data_ov066_0211ac10	sHandDefeatEnterPmf	ROM word is &daIwante_c::HandDefeatEnter (pointer-to-member constant)
+ov066	0x0211ac18	data_ov066_0211ac18	sHandPattern8ExecutePmf	ROM word is &daIwante_c::HandPattern8Execute (pointer-to-member constant)
+ov066	0x0211ac20	data_ov066_0211ac20	sHandPattern8EnterPmf	ROM word is &daIwante_c::HandPattern8Enter (pointer-to-member constant)
+ov066	0x0211ac28	data_ov066_0211ac28	sBodyPattern8ExecutePmf	ROM word is &daIwante_c::BodyPattern8Execute (pointer-to-member constant)
+ov066	0x0211ac30	data_ov066_0211ac30	sHandPattern4EnterPmf	ROM word is &daIwante_c::HandPattern4Enter (pointer-to-member constant)
+ov066	0x0211ac38	data_ov066_0211ac38	sBodyPatternRunningEnterPmf	ROM word is &daIwante_c::BodyPatternRunningEnter (pointer-to-member constant)
+ov066	0x0211ac40	data_ov066_0211ac40	sHandRiseEnterPmf	ROM word is &daIwante_c::HandRiseEnter (pointer-to-member constant)
+ov066	0x0211ac48	data_ov066_0211ac48	sBodyDormantExecutePmf	ROM word is &daIwante_c::BodyDormantExecute (pointer-to-member constant)
+ov066	0x0211ac50	data_ov066_0211ac50	sBodyDormantEnterPmf	ROM word is &daIwante_c::BodyDormantEnter (pointer-to-member constant)
+ov066	0x0211ac58	data_ov066_0211ac58	sBodyPattern6ExecutePmf	ROM word is &daIwante_c::BodyPattern6Execute (pointer-to-member constant)
+ov066	0x0211ac60	data_ov066_0211ac60	sHandPattern5EnterPmf	ROM word is &daIwante_c::HandPattern5Enter (pointer-to-member constant)
+ov066	0x0211ac68	data_ov066_0211ac68	sBodyTalkExecutePmf	ROM word is &daIwante_c::BodyTalkExecute (pointer-to-member constant)
+ov066	0x0211ac70	data_ov066_0211ac70	sBodyPattern7ExecutePmf	ROM word is &daIwante_c::BodyPattern7Execute (pointer-to-member constant)
+ov066	0x0211ac78	data_ov066_0211ac78	sHandDefeatExecutePmf	ROM word is &daIwante_c::HandDefeatExecute (pointer-to-member constant)
+ov066	0x0211ac80	data_ov066_0211ac80	sHandWaitingEnterPmf	ROM word is &daIwante_c::HandWaitingEnter (pointer-to-member constant)
+ov066	0x0211ac88	data_ov066_0211ac88	sBodyPattern7EnterPmf	ROM word is &daIwante_c::BodyPattern7Enter (pointer-to-member constant)
+ov066	0x0211ac90	data_ov066_0211ac90	sHandPattern5ExecutePmf	ROM word is &daIwante_c::HandPattern5Execute (pointer-to-member constant)
+ov066	0x0211ac98	data_ov066_0211ac98	sHandPattern9EnterPmf	ROM word is &daIwante_c::HandPattern9Enter (pointer-to-member constant)
+ov066	0x0211aca0	data_ov066_0211aca0	sBodyPattern9ExecutePmf	ROM word is &daIwante_c::BodyPattern9Execute (pointer-to-member constant)
+ov066	0x0211aca8	data_ov066_0211aca8	sBodyPattern9EnterPmf	ROM word is &daIwante_c::BodyPattern9Enter (pointer-to-member constant)
+ov066	0x0211acb0	data_ov066_0211acb0	sBodyDecisionEnterPmf	ROM word is &daIwante_c::BodyDecisionEnter (pointer-to-member constant)
+ov066	0x0211acb8	data_ov066_0211acb8	sBodyPattern8EnterPmf	ROM word is &daIwante_c::BodyPattern8Enter (pointer-to-member constant)
+ov066	0x0211acc0	data_ov066_0211acc0	sHandPattern7ExecutePmf	ROM word is &daIwante_c::HandPattern7Execute (pointer-to-member constant)
+ov066	0x0211acc8	data_ov066_0211acc8	sBodyPattern6EnterPmf	ROM word is &daIwante_c::BodyPattern6Enter (pointer-to-member constant)
+ov066	0x0211acd0	data_ov066_0211acd0	sHandPattern7EnterPmf	ROM word is &daIwante_c::HandPattern7Enter (pointer-to-member constant)
+ov066	0x0211acd8	data_ov066_0211acd8	sBodyPattern5ExecutePmf	ROM word is &daIwante_c::BodyPattern5Execute (pointer-to-member constant)
+ov066	0x0211ace0	data_ov066_0211ace0	sBodyDecisionExecutePmf	ROM word is &daIwante_c::BodyDecisionExecute (pointer-to-member constant)
+ov066	0x0211ace8	data_ov066_0211ace8	sHandPattern6EnterPmf	ROM word is &daIwante_c::HandPattern6Enter (pointer-to-member constant)
+ov066	0x0211acf0	data_ov066_0211acf0	sBodyPattern4EnterPmf	ROM word is &daIwante_c::BodyPattern4Enter (pointer-to-member constant)
+ov066	0x0211acf8	data_ov066_0211acf8	sBodyPattern4ExecutePmf	ROM word is &daIwante_c::BodyPattern4Execute (pointer-to-member constant)
+ov066	0x0211ad00	data_ov066_0211ad00	sHandPattern6ExecutePmf	ROM word is &daIwante_c::HandPattern6Execute (pointer-to-member constant)
+ov066	0x0211ad08	data_ov066_0211ad08	sBodyPattern5EnterPmf	ROM word is &daIwante_c::BodyPattern5Enter (pointer-to-member constant)
+ov066	0x0211ad10	data_ov066_0211ad10	sBodyTalkEnterPmf	ROM word is &daIwante_c::BodyTalkEnter (pointer-to-member constant)
+ov066	0x0211b09c	data_ov066_0211b09c	sBodyDormantState	state record {BodyDormantEnter, BodyDormantExecute}
+ov066	0x0211b0ac	data_ov066_0211b0ac	sBodyTalkState	state record {BodyTalkEnter, BodyTalkExecute}
+ov066	0x0211b0cc	data_ov066_0211b0cc	sBodyDecisionState	state record {BodyDecisionEnter, BodyDecisionExecute}
+ov066	0x0211b0dc	data_ov066_0211b0dc	sBodyPattern4State	state record {BodyPattern4Enter, BodyPattern4Execute}
+ov066	0x0211afcc	data_ov066_0211afcc	sBodyPattern5State	state record {BodyPattern5Enter, BodyPattern5Execute}
+ov066	0x0211afdc	data_ov066_0211afdc	sBodyPattern6State	state record {BodyPattern6Enter, BodyPattern6Execute}
+ov066	0x0211affc	data_ov066_0211affc	sBodyPattern7State	state record {BodyPattern7Enter, BodyPattern7Execute}
+ov066	0x0211b00c	data_ov066_0211b00c	sBodyPattern8State	state record {BodyPattern8Enter, BodyPattern8Execute}
+ov066	0x0211b02c	data_ov066_0211b02c	sBodyPattern9State	state record {BodyPattern9Enter, BodyPattern9Execute}
+ov066	0x0211b03c	data_ov066_0211b03c	sBodyPatternRunningState	state record {BodyPatternRunningEnter, BodyPatternRunningExecute}
+ov066	0x0211b05c	data_ov066_0211b05c	sHandRiseState	state record {HandRiseEnter, HandRiseExecute}
+ov066	0x0211b06c	data_ov066_0211b06c	sHandWaitingState	state record {HandWaitingEnter, HandWaitingExecute}
+ov066	0x0211b08c	data_ov066_0211b08c	sHandPattern4State	state record {HandPattern4Enter, HandPattern4Execute}
+ov066	0x0211b0bc	data_ov066_0211b0bc	sHandPattern5State	state record {HandPattern5Enter, HandPattern5Execute}
+ov066	0x0211b0ec	data_ov066_0211b0ec	sHandPattern6State	state record {HandPattern6Enter, HandPattern6Execute}
+ov066	0x0211afec	data_ov066_0211afec	sHandPattern7State	state record {HandPattern7Enter, HandPattern7Execute}
+ov066	0x0211b01c	data_ov066_0211b01c	sHandPattern8State	state record {HandPattern8Enter, HandPattern8Execute}
+ov066	0x0211b04c	data_ov066_0211b04c	sHandPattern9State	state record {HandPattern9Enter, HandPattern9Execute}
+ov066	0x0211b07c	data_ov066_0211b07c	sHandDefeatState	state record {HandDefeatEnter, HandDefeatExecute}
+ov077	0x02127bc4	data_ov077_02127bc4	sJgmStates	state table: EnterHoverState, UpdateHoverState, EnterThrowState, UpdateThrowState, EnterYoshiMouthState, UpdateYoshiMouthState, EnterSpitState, UpdateSpitState, En
+ov073	0x02123330	data_ov073_02123330	sKingDonketuIntroTalkState	state record {EnterIntroTalk, UpdateIntroTalk}
+ov073	0x02123350	data_ov073_02123350	sIntroTalkEndState	state record {EnterIntroTalkEnd, UpdateIntroTalkEnd}
+ov073	0x02123360	data_ov073_02123360	sKingDonketuChaseState	state record {EnterChase, UpdateChase}
+ov073	0x02123390	data_ov073_02123390	sTurnToSpawnState	state record {EnterTurnToSpawn, UpdateTurnToSpawn}
+ov073	0x021233a0	data_ov073_021233a0	sHitReactionState	state record {EnterHitReaction, UpdateHitReaction}
+ov073	0x021233c0	data_ov073_021233c0	sKnockedOffEdgeState	state record {EnterKnockedOffEdge, UpdateKnockedOffEdge}
+ov073	0x021233d0	data_ov073_021233d0	sEdgeWobbleState	state record {EnterEdgeWobble, UpdateEdgeWobble}
+ov073	0x021233f0	data_ov073_021233f0	sDefeatFallState	state record {EnterDefeatFall, UpdateDefeatFall}
+ov073	0x02123400	data_ov073_02123400	sFirstWaypointHopState	state record {EnterFirstWaypointHop, UpdateFirstWaypointHop}
+ov073	0x02123320	data_ov073_02123320	sWaypointHopState	state record {EnterWaypointHop, UpdateWaypointHop}
+ov073	0x02123340	data_ov073_02123340	sLeapToSpawnState	state record {EnterLeapToSpawn, UpdateLeapToSpawn}
+ov073	0x02123380	data_ov073_02123380	sJumpEndState	state record {EnterJumpEnd, UpdateJumpEnd}
+ov073	0x021233b0	data_ov073_021233b0	sDefeatCutscene1State	state record {UpdateDefeatCutscene1}
+ov073	0x021233e0	data_ov073_021233e0	sDefeatCutscene2State	state record {EnterDefeatCutscene2, UpdateDefeatCutscene2}
+ov073	0x02123410	data_ov073_02123410	sDefeatCutscene3State	state record {EnterDefeatCutscene3, UpdateDefeatCutscene3}
+ov073	0x02123370	data_ov073_02123370	sDefeatState	state record {EnterDefeat, UpdateDefeat}
+ov085	0x0212fe88	data_ov085_0212fe88	sKinopioStates	state table: St_Idle_Init, St_Idle_Main, St_Talk_Init, St_Talk_Main
+ov060	0x0211b1d8	data_ov060_0211b1d8	sKiraiStates	state table: StateArmed, StateSwelling, StateExploding, StateSpent
+ov079	0x021282e0	data_ov079_021282e0	sKlrStates	state table: StateFly, StateShotDown
+ov060	0x0211b1ac	data_ov060_0211b1ac	sKpa3BgStates	state table: StateStart, StateCheck, StateFall
+ov060	0x0211a734	data_ov060_0211a734	sInitBouncePmf	ROM word is &daKpaFire_c::InitBounce (pointer-to-member constant)
+ov060	0x0211a73c	data_ov060_0211a73c	sInitFlightPmf	ROM word is &daKpaFire_c::InitFlight (pointer-to-member constant)
+ov060	0x0211a744	data_ov060_0211a744	sUpdateFallAndBurnPmf	ROM word is &daKpaFire_c::UpdateFallAndBurn (pointer-to-member constant)
+ov060	0x0211a74c	data_ov060_0211a74c	sInitNoCylinderPmf	ROM word is &daKpaFire_c::InitNoCylinder (pointer-to-member constant)
+ov060	0x0211a754	data_ov060_0211a754	sInitGrowPmf	ROM word is &daKpaFire_c::InitGrow (pointer-to-member constant)
+ov060	0x0211a75c	data_ov060_0211a75c	sInitNoCylinderPmf2	ROM word is &daKpaFire_c::InitNoCylinder (pointer-to-member constant)
+ov060	0x0211a764	data_ov060_0211a764	sUpdateBouncePmf	ROM word is &daKpaFire_c::UpdateBounce (pointer-to-member constant)
+ov060	0x0211a76c	data_ov060_0211a76c	sUpdateFlightPmf	ROM word is &daKpaFire_c::UpdateFlight (pointer-to-member constant)
+ov060	0x0211a774	data_ov060_0211a774	sUpdateSprayPmf	ROM word is &daKpaFire_c::UpdateSpray (pointer-to-member constant)
+ov060	0x0211a77c	data_ov060_0211a77c	sUpdateScatterPmf	ROM word is &daKpaFire_c::UpdateScatter (pointer-to-member constant)
+ov060	0x0211a784	data_ov060_0211a784	sUpdateFallAndBurnPmf2	ROM word is &daKpaFire_c::UpdateFallAndBurn (pointer-to-member constant)
+ov060	0x0211a78c	data_ov060_0211a78c	sUpdateGrowAndSplitPmf	ROM word is &daKpaFire_c::UpdateGrowAndSplit (pointer-to-member constant)
+ov060	0x0211a794	data_ov060_0211a794	sUpdateRideMouthPmf	ROM word is &daKpaFire_c::UpdateRideMouth (pointer-to-member constant)
+ov060	0x0211a79c	data_ov060_0211a79c	sInitTossUpPmf	ROM word is &daKpaFire_c::InitTossUp (pointer-to-member constant)
+ov060	0x0211a7a4	data_ov060_0211a7a4	sInitFallPmf	ROM word is &daKpaFire_c::InitFall (pointer-to-member constant)
+ov060	0x0211a7ac	data_ov060_0211a7ac	sInitSprayPmf	ROM word is &daKpaFire_c::InitSpray (pointer-to-member constant)
+ov084	0x02130d74	data_ov084_02130d74	sKrbStates	state table: ActWalk, ActAttackedMario, ActJump, ActTumble, ActPause
+ov070	0x021236ac	data_ov070_021236ac	sKrpaStates	state table: EnterIdle, ExecuteIdle, EnterSpit, ExecuteSpit, EnterEaten, ExecuteEaten, EnterKnockedAway, ExecuteKnockedAway
+ov055	0x02111b70	data_ov055_02111b70	sMirrorState	state record {EnterMirror, ExecuteMirror}
+ov090	0x0213454c	data_ov090_0213454c	sSwimState	state record {EnterSwim, ExecuteSwim}
+ov090	0x021344f4	data_ov090_021344f4	sWaterChaseState	state record {St_WaterChase_Init, St_WaterChase_Main}
+ov090	0x02134504	data_ov090_02134504	sWaterRestState	state record {St_WaterRest_Init, St_WaterRest_Main}
+ov090	0x02134514	data_ov090_02134514	sPatrolState	state record {St_Patrol_Init, St_Patrol_Main}
+ov090	0x021344e4	data_ov090_021344e4	sIdleState	state record {St_Idle_Init, St_Idle_Main}
+ov085	0x02130074	data_ov085_02130074	sStateIdleInitPmf	ROM word is &daMip_c::StateIdleInit (pointer-to-member constant)
+ov085	0x02130044	data_ov085_02130044	sStateIdleMainPmf	ROM word is &daMip_c::StateIdleMain (pointer-to-member constant)
+ov085	0x02130084	data_ov085_02130084	sStateStartleInitPmf	ROM word is &daMip_c::StateStartleInit (pointer-to-member constant)
+ov085	0x02130094	data_ov085_02130094	sStateStartleMainPmf	ROM word is &daMip_c::StateStartleMain (pointer-to-member constant)
+ov085	0x021300b4	data_ov085_021300b4	sStateFleeInitPmf	ROM word is &daMip_c::StateFleeInit (pointer-to-member constant)
+ov085	0x0213003c	data_ov085_0213003c	sStateFleeMainPmf	ROM word is &daMip_c::StateFleeMain (pointer-to-member constant)
+ov085	0x0213005c	data_ov085_0213005c	sStateRestInitPmf	ROM word is &daMip_c::StateRestInit (pointer-to-member constant)
+ov085	0x02130064	data_ov085_02130064	sStateRestMainPmf	ROM word is &daMip_c::StateRestMain (pointer-to-member constant)
+ov085	0x0213007c	data_ov085_0213007c	sStateCaughtInitPmf	ROM word is &daMip_c::StateCaughtInit (pointer-to-member constant)
+ov085	0x0213008c	data_ov085_0213008c	sStateCaughtMainPmf	ROM word is &daMip_c::StateCaughtMain (pointer-to-member constant)
+ov085	0x02130054	data_ov085_02130054	sStateReleasedInitPmf	ROM word is &daMip_c::StateReleasedInit (pointer-to-member constant)
+ov085	0x0213009c	data_ov085_0213009c	sStateReleasedMainPmf	ROM word is &daMip_c::StateReleasedMain (pointer-to-member constant)
+ov085	0x0213006c	data_ov085_0213006c	sMipStateTalkInitPmf	ROM word is &daMip_c::StateTalkInit (pointer-to-member constant)
+ov085	0x0213004c	data_ov085_0213004c	sMipStateTalkMainPmf	ROM word is &daMip_c::StateTalkMain (pointer-to-member constant)
+ov085	0x021300ac	data_ov085_021300ac	sStateSaveTalkInitPmf	ROM word is &daMip_c::StateSaveTalkInit (pointer-to-member constant)
+ov085	0x021300a4	data_ov085_021300a4	sStateSaveTalkMainPmf	ROM word is &daMip_c::StateSaveTalkMain (pointer-to-member constant)
+ov085	0x021306cc	data_ov085_021306cc	sMipIdleState	state record {StateIdleInit, StateIdleMain}
+ov085	0x0213066c	data_ov085_0213066c	sStartleState	state record {StateStartleInit, StateStartleMain}
+ov085	0x0213067c	data_ov085_0213067c	sFleeState	state record {StateFleeInit, StateFleeMain}
+ov085	0x0213069c	data_ov085_0213069c	sRestState	state record {StateRestInit, StateRestMain}
+ov085	0x021306ac	data_ov085_021306ac	sCaughtState	state record {StateCaughtInit, StateCaughtMain}
+ov085	0x021306bc	data_ov085_021306bc	sReleasedState	state record {StateReleasedInit, StateReleasedMain}
+ov085	0x021306dc	data_ov085_021306dc	sMipTalkState	state record {StateTalkInit, StateTalkMain}
+ov085	0x0213068c	data_ov085_0213068c	sSaveTalkState	state record {StateSaveTalkInit, StateSaveTalkMain}
+ov016	0x02114d8c	data_ov016_02114d8c	sDenWaitState	state record {StateDenWaitInit, StateDenWaitMain}
+ov016	0x02114d9c	data_ov016_02114d9c	sLungeState	state record {StateLungeInit, StateLungeMain}
+ov016	0x02114dac	data_ov016_02114dac	sSwimOutState	state record {StateSwimOutInit, StateSwimOutMain}
+ov016	0x02114dbc	data_ov016_02114dbc	sPathSwimState	state record {StatePathSwimInit, StatePathSwimMain}
+ov016	0x02114d7c	data_ov016_02114d7c	sRetreatState	state record {StateRetreatInit, StateRetreatMain}
+ov071	0x02122e74	data_ov071_02122e74	sWaitInitPmf	ROM word is &daObjCasket_c::St_Wait_Init (pointer-to-member constant)
+ov071	0x02122e7c	data_ov071_02122e7c	sStandUpMainPmf	ROM word is &daObjCasket_c::St_StandUp_Main (pointer-to-member constant)
+ov071	0x02122e84	data_ov071_02122e84	sStandUpInitPmf	ROM word is &daObjCasket_c::St_StandUp_Init (pointer-to-member constant)
+ov071	0x02122e8c	data_ov071_02122e8c	sWaitMainPmf	ROM word is &daObjCasket_c::St_Wait_Main (pointer-to-member constant)
+ov085	0x02130184	data_ov085_02130184	sStateLooseEnterPmf	ROM word is &daObj_Mip_Key_c::StateLooseEnter (pointer-to-member constant)
+ov085	0x0213018c	data_ov085_0213018c	sStateLoosePmf	ROM word is &daObj_Mip_Key_c::StateLoose (pointer-to-member constant)
+ov085	0x0213017c	data_ov085_0213017c	sStateCarriedEnterPmf	ROM word is &daObj_Mip_Key_c::StateCarriedEnter (pointer-to-member constant)
+ov085	0x02130174	data_ov085_02130174	sStateCarriedPmf	ROM word is &daObj_Mip_Key_c::StateCarried (pointer-to-member constant)
+ov085	0x0213055c	data_ov085_0213055c	sPeachStates	state table: State4, InitState3, InitState1, State3, State1, InitState4, InitState2, State2, State0, InitState0
+ov027	0x02113ce4	data_ov027_02113ce4	sPgDfdrStates	state table: InitStateTurn, StateTurn, InitStateWalk, StateWalk
+ov018	0x02113c4c	data_ov018_02113c4c	sPgMthrStates	state table: StateStandEnter, StateStandUpdate, StateTalkEnter, StateTalkUpdate, StateFollowEnter, StateFollowUpdate
+ov019	0x0211356c	data_ov019_0211356c	sPgRcerStates	state table: InitStateWaitForMario, StateWaitForMario, InitStateShowInitText, StateShowInitText, InitStatePrepareForRace, StatePrepareForRace, InitStateRace, State
+ov063	0x0211efbc	data_ov063_0211efbc	sPianoStates	state table: InitStateSearch, StateSearch, InitStateAttack, StateAttack
+ov084	0x02130e80	data_ov084_02130e80	sPknStates	state table: StateWait, StateSleep, StateBite, StateWake, StateDoze, StateDie, StateShrink, StateGone, StateRegrow
+ov077	0x02127ce8	data_ov077_02127ce8	sPopoiWanderState	state record {EnterWanderState, UpdateWanderState}
+ov077	0x02127cf8	data_ov077_02127cf8	sPopoiPauseState	state record {EnterPauseState, UpdatePauseState}
+ov077	0x02127d08	data_ov077_02127d08	sPopoiChaseState	state record {EnterChaseState, UpdateChaseState}
+ov077	0x02127cd8	data_ov077_02127cd8	sGrabState	state record {EnterGrabState, UpdateGrabState}
+ov070	0x021230e8	data_ov070_021230e8	sWanderInitPmf	ROM word is &daPropeller_Heyho_c::St_Wander_Init (pointer-to-member constant)
+ov070	0x021230c8	data_ov070_021230c8	sWanderMainPmf	ROM word is &daPropeller_Heyho_c::St_Wander_Main (pointer-to-member constant)
+ov070	0x021230d8	data_ov070_021230d8	sChaseInitPmf	ROM word is &daPropeller_Heyho_c::St_Chase_Init (pointer-to-member constant)
+ov070	0x021230f0	data_ov070_021230f0	sChaseMainPmf	ROM word is &daPropeller_Heyho_c::St_Chase_Main (pointer-to-member constant)
+ov070	0x021230c0	data_ov070_021230c0	sDiveInitPmf	ROM word is &daPropeller_Heyho_c::St_Dive_Init (pointer-to-member constant)
+ov070	0x02123118	data_ov070_02123118	sDiveMainPmf	ROM word is &daPropeller_Heyho_c::St_Dive_Main (pointer-to-member constant)
+ov070	0x02123108	data_ov070_02123108	sSettleInitPmf	ROM word is &daPropeller_Heyho_c::St_Settle_Init (pointer-to-member constant)
+ov070	0x021230d0	data_ov070_021230d0	sSettleMainPmf	ROM word is &daPropeller_Heyho_c::St_Settle_Main (pointer-to-member constant)
+ov070	0x02123110	data_ov070_02123110	sFireInitPmf	ROM word is &daPropeller_Heyho_c::St_Fire_Init (pointer-to-member constant)
+ov070	0x021230e0	data_ov070_021230e0	sFireMainPmf	ROM word is &daPropeller_Heyho_c::St_Fire_Main (pointer-to-member constant)
+ov070	0x021230f8	data_ov070_021230f8	sKnockedInitPmf	ROM word is &daPropeller_Heyho_c::St_Knocked_Init (pointer-to-member constant)
+ov070	0x02123100	data_ov070_02123100	sKnockedMainPmf	ROM word is &daPropeller_Heyho_c::St_Knocked_Main (pointer-to-member constant)
+ov070	0x0212359c	data_ov070_0212359c	sPropellerHeyhoWanderState	state record {St_Wander_Init, St_Wander_Main}
+ov070	0x021235ac	data_ov070_021235ac	sPropellerHeyhoChaseState	state record {St_Chase_Init, St_Chase_Main}
+ov070	0x021235cc	data_ov070_021235cc	sPropellerHeyhoDiveState	state record {St_Dive_Init, St_Dive_Main}
+ov070	0x021235dc	data_ov070_021235dc	sSettleState	state record {St_Settle_Init, St_Settle_Main}
+ov070	0x0212358c	data_ov070_0212358c	sFireState	state record {St_Fire_Init, St_Fire_Main}
+ov070	0x021235bc	data_ov070_021235bc	sKnockedState	state record {St_Knocked_Init, St_Knocked_Main}
+ov090	0x02134594	data_ov090_02134594	sPukupukuSwimState	state record {InitStateSwim, StateSwim}
+ov090	0x02134584	data_ov090_02134584	sPukupukuPauseState	state record {InitStatePause, StatePause}
+ov062	0x0211e0a4	data_ov062_0211e0a4	sRNkStates	state table: StateWaitBeforeRace, StateShowInitText, StateRace, StateDecelerate, StateStop, StateAfterRace
+ov084	0x02130dc4	data_ov084_02130dc4	sRedBombheiStates	state table: EnterIdle, UpdateIdle, EnterTalk, UpdateTalk, EnterCannonOpening, UpdateCannonOpening
+ov096	0x02137b48	data_ov096_02137b48	sSanboStates	state table: EnterStacked, UpdateStackedBody, EnterLeader, UpdateLeader, EnterKnockback, UpdateKnockback, EnterInMouth, UpdateInMouth, EnterStackedGrowing, UpdateS
+ov090	0x021343a0	data_ov090_021343a0	sInitStateSwimPmf	holds &daShark_c::InitStateSwim
+ov090	0x021343a8	data_ov090_021343a8	sStateSwimPmf	holds &daShark_c::StateSwim
+ov071	0x02122fa8	data_ov071_02122fa8	sSpdStates	state table: St_Wait_Init, St_Wait_Main, St_Drop_Init, St_Drop_Main, St_Walk_Init, St_Walk_Main, St_Leap_Init, St_Leap_Main, St_Recoil_Init, St_Recoil_Main, St_Ret
+ov002	0x021109d8	data_ov002_021109d8	sPowerStarStates	state table: StateLaunch, StateRise, StateFlyToMarker, StateLand, StateIdle, StateCollectBegin, StateCollectHold, StateCollectTalk, StateBounce, StateWaitMarker, S
+ov063	0x0211ef38	data_ov063_0211ef38	sTrsTrapStates	state table: UpdateStaircase, UpdateTiltingTrap, UpdateBookshelf, UpdateMerryGoRound
+ov095	0x02137910	data_ov095_02137910	sUdliftStates	state table: StateWait, StateMoveUp, StateMoveDown, StateStop, StateStopAtBottom
+ov014	0x021146e0	data_ov014_021146e0	sStateWaitInitPmf	ROM word is &daWanwan_c::StateWaitInit (pointer-to-member constant)
+ov014	0x021146b8	data_ov014_021146b8	sStateWaitMainPmf	ROM word is &daWanwan_c::StateWaitMain (pointer-to-member constant)
+ov014	0x021146f0	data_ov014_021146f0	sStateWalkInitPmf	ROM word is &daWanwan_c::StateWalkInit (pointer-to-member constant)
+ov014	0x021146c0	data_ov014_021146c0	sStateWalkMainPmf	ROM word is &daWanwan_c::StateWalkMain (pointer-to-member constant)
+ov014	0x021146a8	data_ov014_021146a8	sStateAttackInitPmf	ROM word is &daWanwan_c::StateAttackInit (pointer-to-member constant)
+ov014	0x021146a0	data_ov014_021146a0	sStateAttackMainPmf	ROM word is &daWanwan_c::StateAttackMain (pointer-to-member constant)
+ov014	0x021146f8	data_ov014_021146f8	sStateEscapeDemoInitPmf	ROM word is &daWanwan_c::StateEscapeDemoInit (pointer-to-member constant)
+ov014	0x021146b0	data_ov014_021146b0	sStateEscapeDemoMainPmf	ROM word is &daWanwan_c::StateEscapeDemoMain (pointer-to-member constant)
+ov014	0x021146d8	data_ov014_021146d8	sStateBombDamageInitPmf	ROM word is &daWanwan_c::StateBombDamageInit (pointer-to-member constant)
+ov014	0x021146c8	data_ov014_021146c8	sStateBombDamageMainPmf	ROM word is &daWanwan_c::StateBombDamageMain (pointer-to-member constant)
+ov014	0x021146e8	data_ov014_021146e8	sStateGiantDamageInitPmf	ROM word is &daWanwan_c::StateGiantDamageInit (pointer-to-member constant)
+ov014	0x021146d0	data_ov014_021146d0	sStateGiantDamageMainPmf	ROM word is &daWanwan_c::StateGiantDamageMain (pointer-to-member constant)
+ov064	0x0211c954	data_ov064_0211c954	sActiveState	state record {InitStateActive, StateActive}
+ov064	0x0211c944	data_ov064_0211c944	sPassedState	state record {InitStatePassed, StatePassed}
+ov002	0x02110a5c	data_ov002_02110a5c	sYeggStates	state table: EnterFollowPlayer, ExecuteFollowPlayer, EnterSeek, ExecuteSeek, EnterWobble, ExecuteWobble, EnterDrop, ExecuteDrop
+ov065	0x0211d670	data_ov065_0211d670	sYureiMuchoIdleState	state record {EnterIdle, UpdateIdle}
+ov065	0x0211d680	data_ov065_0211d680	sYureiMuchoChaseState	state record {EnterChase, UpdateChase}
+ov065	0x0211d650	data_ov065_0211d650	sShootState	state record {EnterShoot, UpdateShoot}
+ov065	0x0211d660	data_ov065_0211d660	sBumpedState	state record {EnterBumped, UpdateBumped}
+ov072	0x02120e50	_ZN9daPgBby_c19func_ov072_02120e50Ev	_ZN9daPgBby_c19CheckCarrierContactEv	a touching player that is eating it -> state 4; one that grabs it -> state 2
+ov100	0x02143370	_ZN11daWanwan2_c19func_ov100_02143370Ev	_ZN11daWanwan2_c15ProbeFloorBelowEv	line from 10 units above to 184 units below the chomp; 1 on a hit
+ov100	0x0214344c	_ZN11daWanwan2_c19func_ov100_0214344cEv	_ZN11daWanwan2_c17CheckChompContactEv	explosion, mega or egg hits halt it at scale 2.0; a player it touches is hurt
+ov100	0x02143b68	_ZN11daWanwan2_c19func_ov100_02143b68Ev	_ZN11daWanwan2_c25UpdateBodyAndLinkMatricesEv	body and link model matrices and drop shadows
+ov002	0x020e7eb4	_ZN8daStar_c19func_ov002_020e7eb4Ev	_ZN8daStar_c20EmptyCollectTalkStepEv	STATE_COLLECT_TALK calls it while the pose animation runs; empty
+ov002	0x020e8244	_ZN8daStar_c19func_ov002_020e8244Ev	_ZN8daStar_c17ComputeStarCenterEv	the star's centre from its first bone, cached in mCenter
+ov002	0x020e9630	_ZN8daStar_c19func_ov002_020e9630Ev	_ZN8daStar_c18IsCollectTalkLevelEv	levels 0xf-0x14 and 0x1d, where a collected Power Star starts a talk
+ov002	0x020ec654	_ZN8daYegg_c19func_ov002_020ec654Ev	_ZN8daYegg_c18IsEvenParamVariantEv	nonzero when mParamHigh & 3 is 0 or 2 (cuboid shadow variant)
+ov002	0x020ed63c	_ZN8daYegg_c19func_ov002_020ed63cEi	_ZN8daYegg_c15ChangeYeggStateEi	sets mState and runs that state's enter handler
+ov002	0x020edca4	_ZN8daYegg_c19func_ov002_020edca4Ev	_ZN8daYegg_c14BurstAndPayOutEv	pays out, spawns the silver star if any, particles, destroys the egg
+ov002	0x020aefa4	_ZN7da1up_c19func_ov002_020aefa4Ev	_ZN7da1up_c17OpenToYoshiTongueEv	sets CC_VULN_YOSHI_TONGUE on the mushroom's collision
+ov002	0x020b18f0	_Z19func_ov002_020b18f0Pc	_Z20SpawnHundredCoinStarPc	spawns the 100-coin STAR above the player once his coins reach 100
+ov026	0x02112324	_ZN17daWater_Suikomi_c19func_ov026_02112324Ev	_ZN17daWater_Suikomi_c16EmptySuikomiStepEv	empty in the ROM; Behavior calls it
+ov055	0x02111264	_ZN9daLuigi_c19func_ov055_02111264Ev	_ZN9daLuigi_c17RequestAppearFadeEv	sets the fade request and plays the appear sound
+ov002	0x0210c010	data_ov002_0210c010	sPlaySmallSecretSoundStarter	{&Sound::PlaySmallSecretSound, 0}, starter for param 1
+ov002	0x0210c040	data_ov002_0210c040	sPlaySecretSoundStarter	{&Sound::PlaySecretSound, 0}, starter for param 0
+ov002	0x0211110c	data_ov002_0211110c	sSoundObjStartersByParam	Behavior runs entry param1 each frame
+ov063	0x021169c4	_ZN11daTBasket_c19func_ov063_021169c4Ev	_ZN11daTBasket_c18UpdateBasketShadowEv	model matrix at mPos and the basket's drop shadow
+ov063	0x0211a960	_ZN7daTrs_c19func_ov063_0211a960Ev	_ZN7daTrs_c18EmptyOscillateStepEv	empty; Oscillate and the Boo updates call it
+ov063	0x0211cae8	_ZN11daTrsTrap_c19func_ov063_0211cae8Ei	_ZN11daTrsTrap_c12OnBookSwitchEi	ORs the book's bit into mBookFlags, then the right or wrong chime
+ov064	0x0211616c	_ZN7daOts_c19func_ov064_0211616cEv	_ZN7daOts_c15UpdateDeathSinkEv	death tick: sinks 5 units a frame with two particles, destroyed after 30 frames
+ov064	0x0211987c	_ZN18daWater_Hakidasi_c19func_ov064_0211987cEv	_ZN18daWater_Hakidasi_c17EmptyHakidasiStepEv	empty in the ROM; Behavior calls it
+ov070	0x0211f0a4	_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev	_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv	poof, mExtraCoinCount + 1 coins, killed and recorded in the death table
+ov092	0x02131578	_ZN8daOnms_c19func_ov092_02131578Ev	_ZN8daOnms_c13StateSitStillEv	state 1: sits still, takes the next move after 20 frames, watches for a hit
+ov092	0x02131a88	_ZN8daOnms_c19func_ov092_02131a88Ev	_ZN8daOnms_c19SyncColliderToModelEv	copies the model matrix to the collider with mPos as translation
+ov098	0x0213b6e0	_ZN7daWbm_c19func_ov098_0213b6e0Ev	_ZN7daWbm_c13CheckBurstHitEv	a touched player is hurt and the bomb bursts; 1 when it burst
+ov074	0x0212290c	data_ov074_0212290c	sQuakeBySize	Behavior: footstep quake strength for mSizeIndex
+ov074	0x0212291c	data_ov074_0212291c	sWalkAnimDivisorBySize	CalcWalkAnimSpeed: divisor base for mSizeIndex
+ov074	0x02122dfc	data_ov074_02122dfc	sMaxWalkSpeedBySize	UpdateMaxWalkSpeed: mMaxWalkSpeed = mDirection * entry mSizeIndex
+ov074	0x02122e04	data_ov074_02122e04	sMaterialFrames	EnterDefeat/AdvanceMaterialChanger material animation frames
+ov074	0x02122e24	data_ov074_02122e24	sCylinderBones	UpdateCylindersAndFootsteps: the three bones the cylinders follow
+ov074	0x02122e4c	data_ov074_02122e4c	sScaleBySize	model scales 3.0, 2.33, 1.67, 1.0
+ov074	0x02122f34	data_ov074_02122f34	sKuriKingAnims	PlayAnim/IsAnimPlaying entries
+ov074	0x021230f8	data_ov074_021230f8	sKuriKingStateTable	ChangeState/UpdateState: the nine {enter, update} rows
+ov063	0x0211e26c	data_ov063_0211e26c	sStaircaseSettleOffsets	SettleStaircase adds entry frame to mPos.y
+ov063	0x0211e270	data_ov063_0211e270	sStaircaseStepLimits	UpdateStaircase: limit for mStepIndex
+ov063	0x0211e27c	data_ov063_0211e27c	sTrapModelFiles	model file of trap kind mIndex
+ov063	0x0211e28c	data_ov063_0211e28c	sTrapCollisionFiles	collision file of trap kind mIndex
+ov063	0x0211e9e8	data_ov063_0211e9e8	sTrapClpsBlocks	InitResources: CLPS block for trap kind m
+ov081	0x02128998	data_ov081_02128998	sCylinderOffset	CheckAttacks: collision cylinder offset from the snowman
+ov081	0x021289a4	data_ov081_021289a4	sTurnParams	RotateTowardPlayer: ApproachAngle divisor, band and max step per mode
+ov094	0x02136b40	data_ov094_02136b40	sDormantState	state record {EnterDormant, UpdateDormant}
+ov094	0x02136b50	data_ov094_02136b50	sOwlTalkState	state record {EnterTalk, UpdateTalk}
+ov094	0x02136b60	data_ov094_02136b60	sOwlHoverState	state record {EnterHover, UpdateHover}
+ov094	0x02136b70	data_ov094_02136b70	sCarryingState	state record {EnterCarrying, UpdateCarrying}
+ov094	0x02136b30	data_ov094_02136b30	sOwlReturnState	state record {EnterReturn, UpdateReturn}
+ov081	0x02128e54	data_ov081_02128e54	sSnowmanWalkState	state record {StateWalkEnter, StateWalkExecute}
+ov081	0x02128e74	data_ov081_02128e74	sHopState	state record {StateHopEnter, StateHopExecute}
+ov081	0x02128e84	data_ov081_02128e84	sHideUnhideState	state record {StateHideUnhideEnter, StateHideUnhideExecute}
+ov081	0x02128ea4	data_ov081_02128ea4	sRiseFromGroundState	state record {StateRiseFromGroundEnter, StateRiseFromGroundExecute}
+ov081	0x02128e14	data_ov081_02128e14	sRotateState	state record {StateRotateEnter, StateRotateExecute}
+ov081	0x02128e34	data_ov081_02128e34	sSpawnSnowballState	state record {StateSpawnSnowballEnter, StateSpawnSnowballExecute}
+ov081	0x02128e44	data_ov081_02128e44	sThrowSnowballState	state record {StateThrowSnowballEnter, StateThrowSnowballExecute}
+ov081	0x02128e64	data_ov081_02128e64	sBurrowState	state record {StateBurrowEnter, StateBurrowExecute}
+ov081	0x02128e94	data_ov081_02128e94	sDeathState	state record {StateDeathEnter, StateDeathExecute}
+ov081	0x02128e24	data_ov081_02128e24	sMeltState	state record {StateMeltEnter, StateMeltExecute}
+ov063	0x0211e1c0	data_ov063_0211e1c0	sKeyBooTurnSpeedByHitPoints	UpdateKeyBooAttack: turn step toward the player for mHitPoints - 1
+ov063	0x0211e1c8	data_ov063_0211e1c8	sKeyBooTalkMessages	UpdateKeyBooTalk: message id per character (talk player param1)
+ov063	0x0211e1d0	data_ov063_0211e1d0	sBigBooClsnScaleByVariant	UpdateBigBooInactive: mClsnScale for variants 0xc..0xe
+ov063	0x0211e1dc	data_ov063_0211e1dc	sKeyBooIntroMessages	UpdateKeyBooIntro: message id per character
+ov063	0x0211e1e4	data_ov063_0211e1e4	sKeyBooIntroMessagesAlt	UpdateKeyBooIntro: message ids used when the flag is set
+ov063	0x0211e1ec	data_ov063_0211e1ec	sHurtDamageByVariant	InitResources: mHurtDamage for mVariant
+ov063	0x0211e22c	data_ov063_0211e22c	sDeathModeByVariant	InitResources: mDeathMode for mVariant
+ov080	0x0212766c	data_ov080_0212766c	sChoropuAnimFiles	the four animation handles InitResources loads
+ov079	0x021275dc	data_ov079_021275dc	sWalkSpeedByKind	UpdateWalking: mHorzSpeed for Whomp (0) or Whomp King (1)
+ov079	0x021275e4	data_ov079_021275e4	sFallSpeedByKind	UpdateFallingOnFace: mSpeed.y by mIsKing
+ov079	0x02127bf0	data_ov079_02127bf0	sBtnCollisionFiles	InitResources: collision file per kind
+ov079	0x02127cfc	data_ov079_02127cfc	sTipLiftCurve	UpdateGettingUp: mTipLift by phase
+ov066	0x0211abe0	data_ov066_0211abe0	sHandsAlive	bit per hand still alive; 0 means the fight is won
+ov066	0x0211abe4	data_ov066_0211abe4	sSpecialPatternThreshold	pattern 8/9 once mPickCount exceeds this + 3
+ov066	0x0211ad18	data_ov066_0211ad18	sHandHitVolumeOffset	offset of a hand's hit volume from its position
+ov066	0x0211ae00	data_ov066_0211ae00	sPattern8Hands	bit per hand that has entered pattern 8
+ov066	0x0211ae04	data_ov066_0211ae04	sFightPhase	the fight phase (PHASE_* / PATTERN_*)
+ov066	0x0211ae08	data_ov066_0211ae08	sCompletionCount	frames in the trigger area, then hands finished with the pattern
+ov066	0x0211ae0c	data_ov066_0211ae0c	sHandsReady	handshake: bit per ready hand, then the picked hand's part number
+ov066	0x0211ae10	data_ov066_0211ae10	sPickedHandToggle	alternates the picked hand between turns of patterns 5..7
+ov092	0x02132294	data_ov092_02132294	sMoveSequences	InitResources: mMoveSeq for mMoveKind
+ov070	0x0212365c	data_ov070_0212365c	sBrqCylinderOffset	InitResources: collision cylinder offset (40 units down)
+ov070	0x021222e0	data_ov070_021222e0	sBrqAnimFiles	animation handles loaded and released in a loop
+ov100	0x02148914	data_ov100_02148914	sOpenCloseNearEndState	state record {St_OpenClose_InitNearEnd, St_OpenClose_Main}
+ov100	0x021480d0	data_ov100_021480d0	sKeyModelCharacters	character for mKeyModelIdx - 1
+ov084	0x021302ec	data_ov084_021302ec	sPoseBones	UpdatePose adds the rotY of these bones
+ov084	0x021302f4	data_ov084_021302f4	sPknAnimFiles	the six animation handles InitResources loads
+ov084	0x0213030c	data_ov084_0213030c	sDieSlideCurve	StateDie: forward slide per frame along mAngle.y
+ov084	0x02130334	data_ov084_02130334	sDieRiseCurve	StateDie: mPos.y change per frame
+ov065	0x0211c078	data_ov065_0211c078	sPlatformBones	UpdatePlatformMatrices: the bones the platforms follow
+ov065	0x0211c080	data_ov065_0211c080	sDossyAnimFiles	animation handles loaded and released in a loop
+ov065	0x0211c08c	data_ov065_0211c08c	sDossyCollisionFiles	collision handles loaded and released in a loop
+ov065	0x0211d7fc	data_ov065_0211d7fc	sDossyStates	Behavior runs entry mState
+ov102	0x0214d70c	data_ov102_0214d70c	sShlModelFiles	model handle for mModelIndex
+ov062	0x0211ced8	data_ov062_0211ced8	sNknkModelFiles	model handle for mModelIndex
+ov062	0x0211cee8	data_ov062_0211cee8	sNknkAnimFiles	animation handles loaded and released in a loop
+ov062	0x0211cf0c	data_ov062_0211cf0c	sNknkAnimFlags	SetAnimByIndex: SetAnim flags for animation idx
+ov060	0x0211934c	data_ov060_0211934c	sTerminalVelocityBySubVariant	InitFlight: mTerminalVelocity for mSubVariant
+ov060	0x02119358	data_ov060_02119358	sFlightParticleBySubVariant	UpdateFlight: particle kept for mSubVariant
+ov060	0x0211af74	data_ov060_0211af74	sInitByVariant	InitResources runs entry mVariant
+ov060	0x0211afb4	data_ov060_0211afb4	sUpdateByVariant	Behavior runs entry mVariant
+ov060	0x02119264	data_ov060_02119264	sHealthByVariant	InitFightState: mHealth for mVariantID
+ov060	0x02119268	data_ov060_02119268	sStateKeepsOnStage	FreeUpdate: states whose byte is 1 are kept on the ground they left
+ov060	0x0211a4e0	data_ov060_0211a4e0	sIntroTalkMessages	RunIntroTalk: message for mVariantID
+ov090	0x02134524	data_ov090_02134524	gMantaModelFile	ov0 file 0x39d is data/enemy/manta/manta.bmd
+ov090	0x0213452c	data_ov090_0213452c	gMantaSwimAnimationFile	ov0 file 0x39e is data/enemy/manta/manta_swim.bca
+ov090	0x02134200	data_ov090_02134200	sMantaHurtOffset	HurtTouchingPlayer: collision offset from the manta
+ov092	0x02132568	data_ov092_02132568	sOnmsStates	Behavior runs entry mState
+ov084	0x021302c4	data_ov084_021302c4	sDeathBurstHeights	SpawnDeathBurst: burst height per frame, scaled by mScale
+ov084	0x0213029c	data_ov084_0213029c	sDeathBurstReach	SpawnDeathBurst: burst reach per frame
+ov019	0x0211277c	data_ov019_0211277c	sPgRcerModelFiles	model handles loaded and released in a loop
+ov019	0x02112788	data_ov019_02112788	sPgRcerAnimFiles	animation handles loaded and released in a loop
+ov019	0x021134e8	data_ov019_021134e8	sRaceGoalPos	StateRace: the penguin finishes within 25 units of it
+ov019	0x0211353c	data_ov019_0211353c	sRaceTalkPos	StateRace: talk is offered within 40 units of it
+ov060	0x02119514	data_ov060_02119514	sKpa3BgModelFiles	model handle for mVariant
+ov060	0x0211953c	data_ov060_0211953c	sKpa3BgCollisionFiles	collision handle for mVariant
+ov060	0x02119564	data_ov060_02119564	sFallPieceRows	StateFall: angle and x of each falling row
+ov060	0x0211a980	data_ov060_0211a980	sKpa3BgClpsBlocks	InitResources: CLPS block for mVariant
+ov098	0x0213bf60	data_ov098_0213bf60	sWbmCarryOffsets	carry offsets per character
+ov098	0x0213bf90	data_ov098_0213bf90	sBurstFragmentAngles	Burst: mPrevAngle.y of fragment i
+ov098	0x0213c930	data_ov098_0213c930	sWbmStates	Behavior runs entry mState
+ov016	0x02114908	data_ov016_02114908	sMorayRenderSteps	Render walks these steps
+ov016	0x02114d4c	data_ov016_02114d4c	sMorayCylinderOffset	InitResources: first cylinder offset
+ov077	0x02127230	data_ov077_02127230	sJgmTexSeqFiles	texture sequence handles loaded and released in a loop
+ov077	0x02127238	data_ov077_02127238	sJgmAnimFiles	animation handles loaded and released in a loop
+ov077	0x02127b88	data_ov077_02127b88	sJgmCylinderOffset	collision cylinder offset (InitResources, UpdateHoverState)
+ov078	0x0212711c	data_ov078_0212711c	sHeldPlayerCarryOffsets	AttachHeldPlayer: UpdateCarry offset, second for param1 2
+ov078	0x02126e00	data_ov078_02126e00	sCollisionSphereOffset	both collision spheres' offset from the king (InitResources, Behavior)
+ov070	0x021234c4	data_ov070_021234c4	sKrpaIdleAnimation	BCA template EnterIdle sets (100 frames)
+ov070	0x021234dc	data_ov070_021234dc	sKrpaSpitAnimation	BCA template EnterSpit sets (70 frames)
+ov070	0x021222e8	data_ov070_021222e8	sKrpaSpitScaleCurve	EnterSpit: mFrameController frames copied into mScale
+ov070	0x02122404	data_ov070_02122404	sKrpaIdleScaleCurve	EnterIdle: mFrameController frames copied into mScale
+ov070	0x02122594	data_ov070_02122594	sKrpaIdleRotationKeys	idle BCA rotation keys
+ov070	0x02122598	data_ov070_02122598	sKrpaSpitTranslationKeys	spit BCA translation keys
+ov070	0x0212259c	data_ov070_0212259c	sKrpaIdleBoneTracks	idle BCA per-bone tracks
+ov070	0x021225e4	data_ov070_021225e4	sKrpaSpitBoneTracks	spit BCA per-bone tracks
+ov070	0x0212262c	data_ov070_0212262c	sKrpaSpitRotationKeys	spit BCA rotation keys
+ov070	0x021226bc	data_ov070_021226bc	sKrpaScaleTranslationKeys	shared scale/translation pool both BCA templates index
+ov080	0x0212771c	data_ov080_0212771c	sGateTexCoordMatrix	DrawRippleEnvMapped: G3_LoadTexMtxEnv matrix
+ov080	0x0212775c	data_ov080_0212775c	sPictureModelFiles	LoadTexture: picture id to model-file handle
+ov080	0x021277a8	data_ov080_021277a8	sWaveParamsByShape	BeginWave: wave row per picture shape
+ov080	0x02127848	data_ov080_02127848	sWaveParamsByShapeRest	continuation of sWaveParamsByShape (indexes 7..12)
+ov080	0x02128688	data_ov080_02128688	sPictureTextureRecords	LoadTexture: per-picture texture record
+ov080	0x0212869c	data_ov080_0212869c	sPictureTextureLoaded	LoadTexture: per-picture loaded flag, same stride
+ov070	0x02122244	data_ov070_02122244	sBrqElecTexScaleKeys	texture-SRT scale keys of the BTA template
+ov070	0x02122248	data_ov070_02122248	sBrqElecTexTranslationKeys	texture-SRT translation keys of the BTA template
+ov070	0x0212224c	data_ov070_0212224c	sBrqElecTexMaterials	material record of the BTA template
+ov070	0x02122268	data_ov070_02122268	sBrqElecTexRotationKeys	texture-SRT rotation keys (60 frames)
+ov070	0x021231e4	data_ov070_021231e4	sBrqElecTexMaterialName	"mat_bilikyu2"
+ov070	0x021231f4	data_ov070_021231f4	sBrqElecTexAnimation	BTA template InitResources prepares on the elec model
+ov077	0x02127a5c	data_ov077_02127a5c	sPopoiSensorOffset	InitResources: mdCcAcPos_c offset
+ov077	0x02127d18	data_ov077_02127d18	sPopoiTurnAwayState	TurnAway state record ChangeState takes
+ov091	0x021356d0	data_ov091_021356d0	sHyuhyuWaitState	{StateWaitInit, StateWaitMain}
+ov091	0x021356b0	data_ov091_021356b0	sHyuhyuBlowState	{StateBlowInit, StateBlowMain}
+ov091	0x021356c0	data_ov091_021356c0	sHyuhyuGustFlyState	{StateGustFlyInit, StateGustFlyMain}
+ov002	0x02100320	data_ov002_02100320	sTrailHeightByVariant	UpdateVisuals: pos.y lift per mVariant
+ov002	0x02100334	data_ov002_02100334	sTrailParticleByVariant	UpdateVisuals: NewCleanParticle id per mVariant
+ov002	0x02100348	data_ov002_02100348	sSparkParticleByVariant	UpdateVisuals: Particle::System::New id per mVariant
+ov084	0x02130174	data_ov084_02130174	sKuriboTumbleMaterialKeys	BMA keys of sKuriboTumbleMaterialAnimation
+ov084	0x02130178	data_ov084_02130178	sKuriboEatenMaterialKeys	BMA keys of sKuriboEatenMaterialAnimation
+ov084	0x0213018c	data_ov084_0213018c	sKuriboEatenMaterialRecord	BMA material record
+ov084	0x021301c8	data_ov084_021301c8	sKuriboTumbleMaterialRecord	BMA material record
+ov084	0x02130880	data_ov084_02130880	sKuriboMaterialName	"kuribo_all"
+ov084	0x0213088c	data_ov084_0213088c	sKuriboEatenMaterialAnimation	UpdateYoshiEatAndHit: set when the cap is eaten off
+ov084	0x0213089c	data_ov084_0213089c	sKuriboTumbleMaterialAnimation	ActTumble and KuriKing InitVanishResources
+ov063	0x0211e9f8	data_ov063_0211e9f8	sBookSwitchSpawnOffsets	InitResources: x/y pairs of the three book switches
+ov063	0x0211ebf8	data_ov063_0211ebf8	sThTrapClpsBlock	sTrapClpsBlocks[1], th_trap
+ov063	0x0211ec18	data_ov063_0211ec18	sThMeryGoClpsBlock	sTrapClpsBlocks[3], th_mery_go
+ov063	0x0211ec58	data_ov063_0211ec58	sThKaidanClpsBlock	sTrapClpsBlocks[0], th_kaidan
+ov063	0x0211ec78	data_ov063_0211ec78	sThHondanaClpsBlock	sTrapClpsBlocks[2], th_hondana
+ov092	0x02132220	data_ov092_02132220	sOnimasuClpsBlock	CLPS block handed to SetFile
+ov092	0x0213246c	data_ov092_0213246c	sMoveSequence0	sMoveSequences[0]
+ov092	0x02132350	data_ov092_02132350	sMoveSequence1	sMoveSequences[1]
+ov092	0x021323dc	data_ov092_021323dc	sMoveSequence2	sMoveSequences[2]
+ov074	0x02122e5c	data_ov074_02122e5c	sKurikingTexSrtAnimations	InitResources prepares all seven on the king's model
+ov079	0x021275ec	data_ov079_021275ec	sBattanAnimationFiles	plain Whomp animation handles
+ov079	0x02127600	data_ov079_02127600	sBattanKingAnimationFiles	Whomp King animation handles
+ov079	0x02127ba0	data_ov079_02127ba0	sBattanClpsBlock	moving-mesh CLPS block
+ov073	0x021231bc	data_ov073_021231bc	sEwbIceModelColumn	model column of the 0xc-byte per-variant rows
+ov073	0x021231c0	data_ov073_021231c0	sEwbIceCollisionColumn	KCL column of the per-variant rows
+ov073	0x021231c4	data_ov073_021231c4	sEwbIceClpsColumn	CLPS column of the per-variant rows
+ov002	0x021000a0	data_ov002_021000a0	sEggModelFiles	the two egg models
+ov002	0x021000a8	data_ov002_021000a8	sEggWobbleDirections	ExecuteWobble: (x, z) angle pairs
+ov026	0x02113f4c	data_ov026_02113f4c	sSuikomiColliderOffset	InitResources: mdCcAcPos_c offset
+ov026	0x02113f58	data_ov026_02113f58	sSuikomiState	InitResources SetState
+ov095	0x02136f68	data_ov095_02136f68	sUdliftModelFiles	per-variant model handles
+ov095	0x02136f74	data_ov095_02136f74	sUdliftCollisionFiles	per-variant KCL handles
+ov002	0x0210abb8	data_ov002_0210abb8	sTreeModelFileIds	per-variant tree model file ids
+ov002	0x02110a48	data_ov002_02110a48	sTreeListByVariant	per-variant TreeNode list heads
+ov100	0x02148390	data_ov100_02148390	sStarGateInfos	gate rows indexed by param1 >> 16
+ov100	0x02148948	data_ov100_02148948	sStarGateLocalSpeed	St_OpenClose_Main: x gets mHorzSpeed, rotated into mSpeed
+ov063	0x0211ecb8	data_ov063_0211ecb8	sPianoClpsBlock	InitResources SetFile CLPS block
+ov027	0x02112ca4	data_ov027_02112ca4	sPgDfdrAnimationFiles	the three animation handles
+ov027	0x02113a1c	data_ov027_02113a1c	sPgDfdrPatrolSteps	patrol steps (distance, speed, headings)
+ov030	0x02115ddc	data_ov030_02115ddc	sMkyCarryOffsets	UpdateCarry offset by slide and param1
+ov030	0x02115e0c	data_ov030_02115e0c	sMkyStates	ChangeState table
+ov085	0x021305ac	data_ov085_021305ac	sGlowingRabbitsFound	initialised from SaveData::NumGlowingRabbitsFound
+ov085	0x021306ec	data_ov085_021306ec	sMipCarryOffsets	UpdateCarry offset by slide and param1
+ov034	0x02113828	data_ov034_02113828	sSegmentParticleIds	Behavior: particle id per part
+ov081	0x021280d8	data_ov081_021280d8	sGamaguchiAnimationFiles	the four animation handles
+ov081	0x02128ef8	data_ov081_02128ef8	sGmchDrawPivot	UpdateDrawMatrices translation
+ov060	0x0211ab20	data_ov060_0211ab20	sShockwaveBandScales	Behavior: reach multipliers of the two shock bands
+ov100	0x021473a4	data_ov100_021473a4	sFishModelFiles	per-model-index handles
+ov100	0x021473b0	data_ov100_021473b0	sFishSwimAnimationFiles	per-model-index swim animations
+ov091	0x02135100	data_ov091_02135100	sDosuneClpsBlock	CLPS of the file table
+ov091	0x02135138	data_ov091_02135138	sDosuneFileTable	daDsnBase_c file table
+ov065	0x0211cec4	data_ov065_0211cec4	sDorriePlatformClpsBlocks	the seven CLPS blocks
+ov065	0x0211cd68	data_ov065_0211cd68	sDorriePlatformClps	CLPS block per platform
+ov085	0x02130840	data_ov085_02130840	sJugemHomePos	StateApproachInit: mPos
+ov085	0x0213084c	data_ov085_0213084c	sJugemApproachTarget	StateApproachMain target
+ov102	0x0214e514	data_ov102_0214e514	sThrowHorzSpeeds	BeginThrown: horizontal speed by carrier param1
+ov102	0x0214e524	data_ov102_0214e524	sThrowVertSpeeds	BeginThrown: vertical speed by carrier param1
+ov032	0x021137cc	data_ov032_021137cc	sBakubakuBodyOffset	body cylinder offset
+ov032	0x021137d8	data_ov032_021137d8	sBakubakuHeadOffset	head cylinder offset
+ov002	0x020ff040	data_ov002_020ff040	sCollisionEnabledByType	0 disables the cylinder
+ov002	0x020ff050	data_ov002_020ff050	sClipTestByType	0 clears the clip-test flag
+ov064	0x0211c934	data_ov064_0211c934	sHakidasiState	InitResources SetState
+ov081	0x02128eb4	data_ov081_02128eb4	sSnowballState	InitResources SetState
+ov027	0x02113d10	data_ov027_02113d10	sSnowmanBreathOrigin	breath particle spawn point
+ov019	0x021135d8	data_ov019_021135d8	sSldMngPos	InitResources: mPos
+ov090	0x021345cc	data_ov090_021345cc	sSharkStates	InitResources SetState table
+ov002	0x0210b498	data_ov002_0210b498	sSetSeSoundIds	Behavior: sound id per param1
+ov009	0x02113c48	data_ov009_02113c48	sSBirdStates	Behavior: state table by mState
+ov090	0x021342d8	data_ov090_021342d8	sPukupukuColliderOffset	mdCcAcPos_c offset
+ov084	0x02130294	data_ov084_02130294	sClsnRotationBones	UpdateClsnOffset sums these bones' rotations
+ov071	0x021230b8	data_ov071_021230b8	sEyBmColliderOffset	mdCcAcPos_c offset
+ov073	0x02123040	data_ov073_02123040	sKingDonketuCylinderOffset	Behavior cylinder offset
+ov085	0x0212f280	data_ov085_0212f280	sPeachAnimationFiles	the seven animation handles
+ov085	0x0212f27c	data_ov085_0212f27c	sStarRequirements	star counts by mStarReqIndex
+ov062	0x0211cee0	data_ov062_0211cee0	sNknkShellModelFiles	green and red shell model handles
+ov014	0x021145c4	data_ov014_021145c4	sSwitchDoorResources	InitResourcesFrom descriptor
+ov014	0x02114558	data_ov014_02114558	sWanwanShutterClpsBlock	SetFile CLPS block
+ov060	0x02119364	data_ov060_02119364	sMouthPoseRows	UpdateRideMouth pose rows
+ov002	0x020ff078	data_ov002_020ff078	sSlopeAccelByFloorClass	StateBounce: slope acceleration per floor class
+ov072	0x02121ffc	data_ov072_02121ffc	sBigSnowmanTextureSequenceFiles	cry and smile BTP handles
+ov094	0x02136a1c	data_ov094_02136a1c	sOwlRiderOffset	TryPickUpRider offset
+ov020	0x02114828	data_ov020_02114828	sBookPushOrder	push order checked per param1
+ov027	0x021138f4	data_ov027_021138f4	sIDonketuFileTable	bully file table
+ov062	0x0211df10	data_ov062_0211df10	sHolheiCarryOffsets	HomeCarryOffset target per index
+ov002	0x02111190	data_ov002_02111190	sPropellerHeyhoFireState	InitResources SetState
+ov025	0x02113814	data_ov025_02113814	sDonkakuFileTable	daDsnBase_c file table
+ov072	0x02122c70	data_ov072_02122c70	sBigSnowmanBodyOffset	cylinder offset
+ov090	0x0213412c	data_ov090_0213412c	sMenboCylinderOffset	HandleContact cylinder offset
+ov098	0x0213c8fc	data_ov098_0213c8fc	sCnnStates	Behavior: state by mState

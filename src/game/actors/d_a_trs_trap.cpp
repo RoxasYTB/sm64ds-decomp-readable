@@ -9,27 +9,9 @@
  * fellow steps, the bookshelf its three book-switches (BOOK_SWITCH 0xd5); the
  * trapdoor and the merry-go-round react to the player standing on the mesh.
  *
- * This file is the whole linker unit 0x0211c600..0x0211d270, 16 functions:
- *   0x0211c600  D1, D0 (the out-of-line destructor, the key function)
- *   0x0211c684  UpdateModelTransform  model matrix from position and angles
- *   0x0211c6f8  UpdateClsnMatrix      collision matrix, and the mesh Transform
- *   0x0211c770  SettleStaircase       staircase settle step (per-frame table)
- *   0x0211c7b0  UpdateMerryGoRound    merry-go-round state  (mIndex 3)
- *   0x0211c82c  UpdateOccupiedFlag    merry-go-round occupancy
- *   0x0211c89c  UpdateBookshelf       bookshelf state       (mIndex 2)
- *   0x0211cae8  func_ov063_0211cae8   book-switch callback (ORs mBookFlags)
- *   0x0211cb54  UpdateTiltingTrap     trapdoor state        (mIndex 1)
- *   0x0211cc18  UpdateStaircase       staircase rise state  (mIndex 0)
- *   0x0211cdec  CleanupResources, OnPendingDestroy, Render, Behavior,
- *               InitResources
- * Below it, daTrs_c's TU ends at 0x0211c600. Above it, the collision-callback
- * pair at 0x0211d270 opens the factory unit (d_a_trs_trap_classinits.cpp).
- * The four state bodies are daTrsTrap_c members; the .bss dispatch table
- * data_ov063_0211ef38 at the bottom of this file binds them.
- *
  * The statics live here too: the eight file handles (four model, four
  * collision) and the dispatch table are defined at the bottom of this file,
- * so mwcc emits __sinit_d_a_trs_trap.cpp (the ROM's 0x0211e3cc initializer)
+ * so mwcc emits __sinit_d_a_trs_trap.cpp
  * and its .ctor entry. Defining the destructor out of line makes this TU
  * emit the vtable and the RTTI chain; the manifest licenses them as
  * deadstrip-data at their ROM homes.
@@ -56,7 +38,7 @@
  *   and read its members.
  * - The trapdoor state adds mAngVelX to mAngle.x with a plain `+=`. An
  *   earlier draft spelled it through a `(long long)(int)&mAngle.x` launder on
- *   the claim that the member form changes codegen; re-measured for #821, it
+ *   the claim that the member form changes codegen; re-measured, it
  *   reproduces, and retiring the launder renumbers this TU's @NNN locals
  *   (re-keyed in config/tu_manifest.d/ov063/daTrsTrap_c.json).
  * - Behavior names mStateTimer directly at both sites (TRAP-2709
@@ -95,29 +77,28 @@ enum d_a_trs_trap_AssetId {
 
 /* The per-trap resource rows, indexed by mIndex: the model handle, the
    collision-mesh handle, the CLPS block, and the bookshelf's six book-switch
-   spawn offsets (x/y pairs). Symbols keep their data_ov063_* names; only the
-   entry types are recovered. */
-extern SharedFilePtr *const data_ov063_0211e27c[4];
-extern SharedFilePtr *const data_ov063_0211e28c[4];
-CLPS_Block data_ov063_0211ebf8 = {
+   spawn offsets (x/y pairs). */
+extern SharedFilePtr *const sTrapModelFiles[4];
+extern SharedFilePtr *const sTrapCollisionFiles[4];
+CLPS_Block sThTrapClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-CLPS_Block data_ov063_0211ec18 = {
+CLPS_Block sThMeryGoClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fcb, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-CLPS_Block data_ov063_0211ec58 = {
+CLPS_Block sThKaidanClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-CLPS_Block data_ov063_0211ec78 = {
+CLPS_Block sThHondanaClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -129,24 +110,24 @@ CLPS_Block data_ov063_0211ec38 = {
     0x0001,
     {{0x01000fcc, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-CLPS_Block *data_ov063_0211e9e8[4] = {&data_ov063_0211ec58, &data_ov063_0211ebf8,
-                                      &data_ov063_0211ec78, &data_ov063_0211ec18};
-s32 data_ov063_0211e9f8[6] = {0x00002000, 0x000d4000, 0x00055000,
+CLPS_Block *sTrapClpsBlocks[4] = {&sThKaidanClpsBlock, &sThTrapClpsBlock,
+                                      &sThHondanaClpsBlock, &sThMeryGoClpsBlock};
+s32 sBookSwitchSpawnOffsets[6] = {0x00002000, 0x000d4000, 0x00055000,
                               0x00043000, 0xfff83000, 0x0008e000};
 
 /* The four dispatch records, bound to this trap's own class (see above).
    Defined at the bottom of this file. */
 typedef void (daTrsTrap_c::*PMF)();
-extern PMF data_ov063_0211ef38[];
+extern PMF sTrsTrapStates[];
 
 /* --------------------------------------------------------------------------
  * The one file-scope extern "C" region.
  * ------------------------------------------------------------------------ */
 extern "C" {
 /* Staircase settle offsets, one signed byte per frame 0..3. */
-extern const signed char data_ov063_0211e26c[4] = {-8, 8, -4, 4};
+extern const signed char sStaircaseSettleOffsets[4] = {-8, 8, -4, 4};
 /* Staircase rise limits, indexed by mStepIndex. */
-extern const int data_ov063_0211e270[3] = {200, 400, 600};
+extern const int sStaircaseStepLimits[3] = {200, 400, 600};
 }
 u8 IsAreaShowing(int idx);
 
@@ -155,10 +136,6 @@ static inline int IsActorType(u16 actorType, int id) {
     return actorType == id;
 }
 
-/* Out of line, and FIRST in this ROM-ascending file: that puts D1 and D0 at
- * 0x0211c600 / 0x0211c638, the two lowest addresses in the unit, and makes
- * this TU the one that emits the vtable. mwcc also emits D2, which the ROM
- * does not have; the manifest licenses it as deadstrip. */
 daTrsTrap_c::~daTrsTrap_c() {}
 
 /* The model matrix: position (>> 3) and the three angles, into
@@ -185,7 +162,7 @@ void daTrsTrap_c::UpdateClsnMatrix() {
 int daTrsTrap_c::SettleStaircase(int frame) {
     if ((unsigned int)frame > 3 || (short)frame < 0)
         return 1;
-    mPos.y += data_ov063_0211e26c[frame] << 12;
+    mPos.y += sStaircaseSettleOffsets[frame] << 12;
     return 0;
 }
 
@@ -292,7 +269,7 @@ void daTrsTrap_c::UpdateBookshelf() {
 
 /* Book-switch callback: ORs switch bit m into mBookFlags, then the right or
    wrong chime -- the order is 1, then 1|2, then all three. */
-void daTrsTrap_c::func_ov063_0211cae8(int m) {
+void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
     unsigned char v = mBookFlags & 7;
     if (v != 1 && v != 3 && v != 7) {
@@ -340,7 +317,7 @@ void daTrsTrap_c::UpdateStaircase() {
     int limit;
     daTrsTrap_c *other;
 
-    limit = data_ov063_0211e270[mStepIndex];
+    limit = sStaircaseStepLimits[mStepIndex];
     other = (daTrsTrap_c *)dActor_c::FindWithID(mParentUniqueID);
     if (other != 0) {
         if (other->mTriggered == 0)
@@ -392,8 +369,8 @@ void daTrsTrap_c::UpdateStaircase() {
  * collision rows. */
 int daTrsTrap_c::CleanupResources() {
     mMovingMeshCollider.Disable();
-    data_ov063_0211e27c[mIndex]->Release();
-    data_ov063_0211e28c[mIndex]->Release();
+    sTrapModelFiles[mIndex]->Release();
+    sTrapCollisionFiles[mIndex]->Release();
     return 1;
 }
 
@@ -414,7 +391,7 @@ int daTrsTrap_c::Render() {
 int daTrsTrap_c::Behavior() {
     unsigned char before = mState;
     int idx = mIndex;
-    (this->*data_ov063_0211ef38[idx])();
+    (this->*sTrsTrapStates[idx])();
     /* Count frames in state; restart on transition. */
     mStateTimer++;
     if (before != mState) {
@@ -493,8 +470,8 @@ int daTrsTrap_c::InitResources() {
     mSoundHandle = 0;
     mSoundTimer = 0;
 
-    dBgW_Kc::LoadFile(*data_ov063_0211e28c[mIndex]);
-    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov063_0211e27c[mIndex]), 1, -1) == 0)
+    dBgW_Kc::LoadFile(*sTrapCollisionFiles[mIndex]);
+    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(*sTrapModelFiles[mIndex]), 1, -1) == 0)
         return 0;
 
     UpdateClsnMatrix();
@@ -502,11 +479,11 @@ int daTrsTrap_c::InitResources() {
     {
         int m = mIndex;
         if (m == 3) {
-            mMovingMeshCollider.SetFile((KCL_File *)(data_ov063_0211e28c[m]->filePtr), mClsnMat,
-                                        0x1000, mAngle.y, *(data_ov063_0211e9e8[m]));
+            mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
+                                        0x1000, mAngle.y, *(sTrapClpsBlocks[m]));
         } else {
-            mMovingMeshCollider.SetFile((KCL_File *)(data_ov063_0211e28c[m]->filePtr), mClsnMat,
-                                        0x199, mAngle.y, *(data_ov063_0211e9e8[m]));
+            mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
+                                        0x199, mAngle.y, *(sTrapClpsBlocks[m]));
         }
     }
 
@@ -530,8 +507,8 @@ int daTrsTrap_c::InitResources() {
         actorId = 0xd5;
         neg1 = -1;
         for (; j < 3; j++) {
-            base.x = mHomePos.x - data_ov063_0211e9f8[even];
-            base.y = mHomePos.y + data_ov063_0211e9f8[odd];
+            base.x = mHomePos.x - sBookSwitchSpawnOffsets[even];
+            base.y = mHomePos.y + sBookSwitchSpawnOffsets[odd];
             base.z = mHomePos.z - 0xb4000;
             sp = dActor_c::Spawn(actorId, j, base, &v16, mAreaId, neg1);
             ((daBook_c *)sp)->mLinkedActorID = uniqueID;
@@ -548,7 +525,7 @@ int daTrsTrap_c::InitResources() {
 }
 
 /* Source order is construction order: the eight file handles first (the two
- * resource tables data_ov063_0211e27c/e28c index them per variant), then the
+ * resource tables sTrapModelFiles/sTrapCollisionFiles index them per variant), then the
  * dispatch records. __sinit_d_a_trs_trap.cpp emits the constructions, the
  * destructor registrations and the record copies; the registration nodes are
  * compiler temporaries. */
@@ -560,13 +537,13 @@ extern ClsnFile gThKaidanCollisionFile;
 extern ClsnFile gThTrapCollisionFile;
 extern ClsnFile gThHondanaCollisionFile;
 extern ClsnFile gThMeryGoCollisionFile;
-extern SharedFilePtr *const data_ov063_0211e27c[4] = {
+extern SharedFilePtr *const sTrapModelFiles[4] = {
     &gThKaidanModelFile,
     &gThTrapModelFile,
     &gThHondanaModelFile,
     &gThMeryGoModelFile,
 };
-extern SharedFilePtr *const data_ov063_0211e28c[4] = {
+extern SharedFilePtr *const sTrapCollisionFiles[4] = {
     &gThKaidanCollisionFile,
     &gThTrapCollisionFile,
     &gThHondanaCollisionFile,
@@ -581,7 +558,7 @@ ClsnFile gThKaidanCollisionFile(ASSET_TH_KAIDAN_KCL);
 ClsnFile gThMeryGoCollisionFile(ASSET_TH_MERY_GO_KCL);
 ClsnFile gThTrapCollisionFile(ASSET_TH_TRAP_KCL);
 
-PMF data_ov063_0211ef38[] = {
+PMF sTrsTrapStates[] = {
     &daTrsTrap_c::UpdateStaircase,
     &daTrsTrap_c::UpdateTiltingTrap,
     &daTrsTrap_c::UpdateBookshelf,

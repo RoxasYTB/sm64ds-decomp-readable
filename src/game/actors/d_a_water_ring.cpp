@@ -1,14 +1,8 @@
 //cpp
-/* Production translation unit for ov064/daWater_Ring_c.
- * 15 function(s), .text 0x02119a58..0x0211a200. The last is the registry
- * factory daWater_Ring_c_classInit (0x0211a1b0), `new daWater_Ring_c()`.
- * One out-of-line destructor emits D1 then D0;
- * `#pragma defer_codegen off` lays .text down in source order.
- *
- * Two states, each a daWater_Ring_c::State of member-function pointers:
- * active (InitStateActive / StateActive, data_ov064_0211c954), installed by
+/* Two states, each a daWater_Ring_c::State of member-function pointers:
+ * active (InitStateActive / StateActive, sActiveState), installed by
  * InitResources, and passed (InitStatePassed / StatePassed,
- * data_ov064_0211c944), installed by CheckPlayerPass once the player swims
+ * sPassedState), installed by CheckPlayerPass once the player swims
  * through. SetState installs a state; UpdateModel poses the model each frame.
  *
  * What stays:
@@ -34,8 +28,8 @@
    file fill them from .data rows holding these methods' addresses. Each
    table is one State (init + execute); the descriptors below are the
    single-handler constants it copies. */
-extern daWater_Ring_c::State data_ov064_0211c944; /* passed */
-extern daWater_Ring_c::State data_ov064_0211c954; /* active */
+extern daWater_Ring_c::State sPassedState; /* passed */
+extern daWater_Ring_c::State sActiveState; /* active */
 extern Vector3 data_ov064_0211c3d0; /* the collider offset */
 extern BTA_File data_ov002_0210d6dc; /* the ring's BTA */
 
@@ -83,7 +77,7 @@ void daWater_Ring_c::CheckPlayerPass() {
         if (mRingType == 1)
             static_cast<daPly_c *>(other)->Heal(0x100);
         mTextureTransformer.speed = 0x4000;
-        SetState(&data_ov064_0211c944);
+        SetState(&sPassedState);
     } else {
         mPrevPlayerAngle = HorzAngleToCPlayer();
     }
@@ -226,14 +220,10 @@ int daWater_Ring_c::InitResources() {
     mdCcAcPos_c.Init(this, v, 0x88000, 0xe8000, 0x800006, 0);
 
     mOpacity = 0x1f;
-    SetState(&data_ov064_0211c954);
+    SetState(&sActiveState);
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daWater_Ring_c through
- * RTTI, allocation size, vtable identity, and the WATER_RING registry
- * profile; later EAD lineage supplies classInit. Exact original spelling is
- * not preserved. Historical alias: WaterRing_Spawn. */
 daWater_Ring_c *daWater_Ring_c_classInit() {
     return new daWater_Ring_c();
 }
@@ -241,11 +231,11 @@ daWater_Ring_c *daWater_Ring_c_classInit() {
 /* Static-init globals (was the handwritten __sinit_ov064_0211b518 shard):
  * active, then passed. Retail stores the constants in a different order;
  * the manifest reorders those equal-sized .data sections. */
-daWater_Ring_c::State data_ov064_0211c954 = {
+daWater_Ring_c::State sActiveState = {
     &daWater_Ring_c::InitStateActive,
     &daWater_Ring_c::StateActive,
 };
-daWater_Ring_c::State data_ov064_0211c944 = {
+daWater_Ring_c::State sPassedState = {
     &daWater_Ring_c::InitStatePassed,
     &daWater_Ring_c::StatePassed,
 };

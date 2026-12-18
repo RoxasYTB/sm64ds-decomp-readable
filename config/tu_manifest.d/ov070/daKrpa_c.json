@@ -284,14 +284,14 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN8daKrpa_c19func_ov070_021217acEv"
     },
     {
-      "symbol": "data_ov070_021234c4",
+      "symbol": "sKrpaIdleAnimation",
       "address": "0x021234c4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "100-frame idle BCA template: two bones, scale keys at 0x021227d8, rotation at 0x02122594, translation at 0x02122968, tracks at 0x0212259c"
     },
     {
-      "symbol": "data_ov070_021234dc",
+      "symbol": "sKrpaSpitAnimation",
       "address": "0x021234dc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -300,56 +300,56 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov070_021222e8",
+      "symbol": "sKrpaSpitScaleCurve",
       "address": "0x021222e8",
       "size": "0x11c",
       "binding": "STB_GLOBAL",
       "evidence": "71 fixed-point scale words for SetFrames count 0x47"
     },
     {
-      "symbol": "data_ov070_02122404",
+      "symbol": "sKrpaIdleScaleCurve",
       "address": "0x02122404",
       "size": "0x190",
       "binding": "STB_GLOBAL",
       "evidence": "100 fixed-point scale words for SetFrames count 0x64"
     },
     {
-      "symbol": "data_ov070_02122594",
+      "symbol": "sKrpaIdleRotationKeys",
       "address": "0x02122594",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "idle BCA rotation constants, one s16 per bone"
     },
     {
-      "symbol": "data_ov070_02122598",
+      "symbol": "sKrpaSpitTranslationKeys",
       "address": "0x02122598",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "spit BCA translation constant"
     },
     {
-      "symbol": "data_ov070_0212259c",
+      "symbol": "sKrpaIdleBoneTracks",
       "address": "0x0212259c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "idle BCA bone tracks, two 0x24-byte records"
     },
     {
-      "symbol": "data_ov070_021225e4",
+      "symbol": "sKrpaSpitBoneTracks",
       "address": "0x021225e4",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "spit BCA bone tracks, two 0x24-byte records"
     },
     {
-      "symbol": "data_ov070_0212262c",
+      "symbol": "sKrpaSpitRotationKeys",
       "address": "0x0212262c",
       "size": "0x90",
       "binding": "STB_GLOBAL",
       "evidence": "spit BCA rotation keys, 72 s16"
     },
     {
-      "symbol": "data_ov070_021226bc",
+      "symbol": "sKrpaScaleTranslationKeys",
       "address": "0x021226bc",
       "size": "0x440",
       "binding": "STB_GLOBAL",
@@ -372,7 +372,7 @@
       "evidence": "compiler-generated destructor-registration node for the model handle"
     },
     {
-      "symbol": "data_ov070_021236ac",
+      "symbol": "sKrpaStates",
       "address": "0x021236ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -991,7 +991,7 @@
       "source": "0x0212302c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021236ac",
+      "symbol": "sKrpaStates",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021236ac"
@@ -1091,7 +1091,7 @@
       "source": "0x021234cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021226bc",
+      "symbol": "sKrpaScaleTranslationKeys",
       "addend": 284,
       "target_module": "ov070",
       "target_address": "0x021227d8"
@@ -1101,7 +1101,7 @@
       "source": "0x021234d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02122594",
+      "symbol": "sKrpaIdleRotationKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02122594"
@@ -1111,7 +1111,7 @@
       "source": "0x021234d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021226bc",
+      "symbol": "sKrpaScaleTranslationKeys",
       "addend": 684,
       "target_module": "ov070",
       "target_address": "0x02122968"
@@ -1121,7 +1121,7 @@
       "source": "0x021234d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212259c",
+      "symbol": "sKrpaIdleBoneTracks",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212259c"
@@ -1131,7 +1131,7 @@
       "source": "0x021234e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021226bc",
+      "symbol": "sKrpaScaleTranslationKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021226bc"
@@ -1141,7 +1141,7 @@
       "source": "0x021234e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212262c",
+      "symbol": "sKrpaSpitRotationKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212262c"
@@ -1151,7 +1151,7 @@
       "source": "0x021234ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02122598",
+      "symbol": "sKrpaSpitTranslationKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02122598"
@@ -1161,7 +1161,7 @@
       "source": "0x021234f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021225e4",
+      "symbol": "sKrpaSpitBoneTracks",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021225e4"

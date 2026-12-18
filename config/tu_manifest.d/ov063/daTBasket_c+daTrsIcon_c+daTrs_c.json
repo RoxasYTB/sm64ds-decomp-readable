@@ -144,7 +144,7 @@
       "ordinal": 13
     },
     {
-      "symbol": "_ZN11daTBasket_c19func_ov063_021169c4Ev",
+      "symbol": "_ZN11daTBasket_c18UpdateBasketShadowEv",
       "address": "0x021169c4",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/ov063/func_ov063_021169c4.cpp",
@@ -571,7 +571,7 @@
       "ordinal": 74
     },
     {
-      "symbol": "_ZN7daTrs_c19func_ov063_0211a960Ev",
+      "symbol": "_ZN7daTrs_c18EmptyOscillateStepEv",
       "address": "0x0211a960",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/ov063/func_ov063_0211a960.c",
@@ -1931,49 +1931,49 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov063_0211e1c0",
+      "symbol": "sKeyBooTurnSpeedByHitPoints",
       "address": "0x0211e1c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "approach steps indexed by hit points"
     },
     {
-      "symbol": "data_ov063_0211e1c8",
+      "symbol": "sKeyBooTalkMessages",
       "address": "0x0211e1c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "message ids"
     },
     {
-      "symbol": "data_ov063_0211e1d0",
+      "symbol": "sBigBooClsnScaleByVariant",
       "address": "0x0211e1d0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "collision scales for variants 0xc through 0xe"
     },
     {
-      "symbol": "data_ov063_0211e1dc",
+      "symbol": "sKeyBooIntroMessages",
       "address": "0x0211e1dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "message ids"
     },
     {
-      "symbol": "data_ov063_0211e1e4",
+      "symbol": "sKeyBooIntroMessagesAlt",
       "address": "0x0211e1e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "message ids"
     },
     {
-      "symbol": "data_ov063_0211e1ec",
+      "symbol": "sHurtDamageByVariant",
       "address": "0x0211e1ec",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "hurt damage indexed by variant"
     },
     {
-      "symbol": "data_ov063_0211e22c",
+      "symbol": "sDeathModeByVariant",
       "address": "0x0211e22c",
       "size": "0x40",
       "binding": "STB_GLOBAL",

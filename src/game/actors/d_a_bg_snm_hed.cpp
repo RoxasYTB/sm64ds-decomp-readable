@@ -1,8 +1,8 @@
 //cpp
 /* daBgSnmHed_c -- the snowman's head (BIG_SNOWMAN_HEAD), ov072
- * 0x0211ff34..0x02120824. _ZTS12daBgSnmHed_c is at 0x02122888; _ZTI at
+ * daBgSnmHed_c..0x02120824. _ZTS12daBgSnmHed_c is at 0x02122888; _ZTI at
  * 0x0212287c names dActor_c as the base. The destructor is the key function.
- * defer_codegen off emits D1 at 0x0211ff34, D0 at 0x0211ff7c, then a D2
+ * defer_codegen off emits D1 at daBgSnmHed_c, D0 at daBgSnmHed_c, then a D2
  * with no ROM home. Source order is ROM order. The factory was
  * SnowmanHead_Spawn; `new daBgSnmHed_c()` is the same sequence.
  */
@@ -40,7 +40,7 @@ ModelFile gBgSnmHedModelFile(ASSET_BIG_SNOWMAN_HEAD_BMD);
 TexSeqFile gBigSnowmanCryTextureSequenceFile(ASSET_BIG_SNOWMAN_CRY_BTP);
 TexSeqFile gBigSnowmanSmileTextureSequenceFile(ASSET_BIG_SNOWMAN_SMILE_BTP);
 
-extern SharedFilePtr *const data_ov072_02121ffc[2] = {
+extern SharedFilePtr *const sBigSnowmanTextureSequenceFiles[2] = {
     &gBigSnowmanCryTextureSequenceFile,
     &gBigSnowmanSmileTextureSequenceFile,
 };
@@ -214,7 +214,7 @@ int daBgSnmHed_c::CleanupResources() {
     gBgSnmHedModelFile.Release();
     int i = 0;
     do {
-        data_ov072_02121ffc[i]->Release();
+        sBigSnowmanTextureSequenceFiles[i]->Release();
         i++;
     } while (i < 2);
     return 1;
@@ -243,7 +243,7 @@ int daBgSnmHed_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gBgSnmHedModelFile), 1, -1);
 
     for (i = 0; i < 2; i++) {
-        SharedFilePtr *tex = data_ov072_02121ffc[i];
+        SharedFilePtr *tex = sBigSnowmanTextureSequenceFiles[i];
         dExtAnmTexPat_c::LoadFile(*tex);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gBgSnmHedModelFile.filePtr,
                                  *(BTP_File *)tex->filePtr);

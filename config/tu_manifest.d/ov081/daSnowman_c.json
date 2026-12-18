@@ -434,14 +434,14 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN11daSnowman_c16StateMeltExecuteEv"
     },
     {
-      "symbol": "data_ov081_02128998",
+      "symbol": "sCylinderOffset",
       "address": "0x02128998",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "collision-cylinder offset (0, 0x1e000, 0); POD twin of the retail table"
     },
     {
-      "symbol": "data_ov081_021289a4",
+      "symbol": "sTurnParams",
       "address": "0x021289a4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -548,70 +548,70 @@
       "evidence": "registration node for the hop-start animation handle"
     },
     {
-      "symbol": "data_ov081_02128e14",
+      "symbol": "sRotateState",
       "address": "0x02128e14",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "face-the-player state"
     },
     {
-      "symbol": "data_ov081_02128e24",
+      "symbol": "sMeltState",
       "address": "0x02128e24",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "melt-away state"
     },
     {
-      "symbol": "data_ov081_02128e34",
+      "symbol": "sSpawnSnowballState",
       "address": "0x02128e34",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "make-a-snowball state"
     },
     {
-      "symbol": "data_ov081_02128e44",
+      "symbol": "sThrowSnowballState",
       "address": "0x02128e44",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "throw state"
     },
     {
-      "symbol": "data_ov081_02128e54",
+      "symbol": "sSnowmanWalkState",
       "address": "0x02128e54",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "walk-the-path state"
     },
     {
-      "symbol": "data_ov081_02128e64",
+      "symbol": "sBurrowState",
       "address": "0x02128e64",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "sink state"
     },
     {
-      "symbol": "data_ov081_02128e74",
+      "symbol": "sHopState",
       "address": "0x02128e74",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "hop-to-a-node state"
     },
     {
-      "symbol": "data_ov081_02128e84",
+      "symbol": "sHideUnhideState",
       "address": "0x02128e84",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "wait-buried state"
     },
     {
-      "symbol": "data_ov081_02128e94",
+      "symbol": "sDeathState",
       "address": "0x02128e94",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "spin-and-fall state"
     },
     {
-      "symbol": "data_ov081_02128ea4",
+      "symbol": "sRiseFromGroundState",
       "address": "0x02128ea4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1661,7 +1661,7 @@
       "source": "0x0212843c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e54",
+      "symbol": "sSnowmanWalkState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e54"
@@ -1691,7 +1691,7 @@
       "source": "0x02128448",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e74",
+      "symbol": "sHopState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e74"
@@ -1721,7 +1721,7 @@
       "source": "0x02128454",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e84",
+      "symbol": "sHideUnhideState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e84"
@@ -1751,7 +1751,7 @@
       "source": "0x02128460",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128ea4",
+      "symbol": "sRiseFromGroundState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128ea4"
@@ -1781,7 +1781,7 @@
       "source": "0x0212846c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e14",
+      "symbol": "sRotateState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e14"
@@ -1811,7 +1811,7 @@
       "source": "0x02128478",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e34",
+      "symbol": "sSpawnSnowballState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e34"
@@ -1841,7 +1841,7 @@
       "source": "0x02128484",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e44",
+      "symbol": "sThrowSnowballState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e44"
@@ -1871,7 +1871,7 @@
       "source": "0x02128490",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e64",
+      "symbol": "sBurrowState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e64"
@@ -1901,7 +1901,7 @@
       "source": "0x0212849c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e94",
+      "symbol": "sDeathState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e94"
@@ -1931,7 +1931,7 @@
       "source": "0x021284a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128e24",
+      "symbol": "sMeltState",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128e24"

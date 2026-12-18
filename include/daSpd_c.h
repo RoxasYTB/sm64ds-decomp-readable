@@ -34,7 +34,7 @@ struct daSpd_c : dActor_c {
     dBgCh_Actr mWithMeshClsn;              /* 0x194 */
     /* Drop-shadow matrix. */
     Matrix4x3 mShadowMtx; /* 0x350 */
-    /* Current row of data_ov071_02122fa8. Two pointer-to-member calls. */
+    /* Current row of sSpdStates. Two pointer-to-member calls. */
     void *mStateRow;                         /* 0x380 */
     Vector3 mHome;                           /* 0x384 */
     /* Where the bug walks back to. Refreshed from mPos when it lands. */

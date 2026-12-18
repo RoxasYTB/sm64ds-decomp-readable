@@ -429,21 +429,21 @@
   },
   "rodata": [
     {
-      "symbol": "data_ov084_02130294",
+      "symbol": "sClsnRotationBones",
       "address": "0x02130294",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "five bone indices UpdateClsnOffset averages"
     },
     {
-      "symbol": "data_ov084_0213029c",
+      "symbol": "sDeathBurstReach",
       "address": "0x0213029c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "SpawnDeathBurst reach per frame"
     },
     {
-      "symbol": "data_ov084_021302c4",
+      "symbol": "sDeathBurstHeights",
       "address": "0x021302c4",
       "size": "0x28",
       "binding": "STB_GLOBAL",

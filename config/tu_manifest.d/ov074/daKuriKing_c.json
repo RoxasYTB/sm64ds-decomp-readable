@@ -184,7 +184,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev",
+      "symbol": "_ZN12daKuriKing_c18EnterMegaKnockbackEv",
       "address": "0x0211fc34",
       "size": "0x00000004",
       "legacy_source": "src/func_ov074_0211fc34.c",
@@ -219,14 +219,14 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211ffccEv",
+      "symbol": "_ZN12daKuriKing_c18UpdatePlayerBehindEv",
       "address": "0x0211ffcc",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov074_0211ffcc.c",
       "ordinal": 17
     },
     {
-      "symbol": "_Z19func_ov074_0212007cv",
+      "symbol": "_Z26KuriKing_EnterPlayerBehindv",
       "address": "0x0212007c",
       "size": "0x00000004",
       "legacy_source": "src/func_ov074_0212007c.c",
@@ -254,7 +254,7 @@
       "ordinal": 21
     },
     {
-      "symbol": "_Z19func_ov074_021201ecv",
+      "symbol": "_Z26KuriKing_EnterIntroTalkEndv",
       "address": "0x021201ec",
       "size": "0x00000004",
       "legacy_source": "src/func_ov074_021201ec.c",
@@ -268,7 +268,7 @@
       "ordinal": 23
     },
     {
-      "symbol": "_Z19func_ov074_021203e0v",
+      "symbol": "_Z23KuriKing_EnterIntroTalkv",
       "address": "0x021203e0",
       "size": "0x00000004",
       "legacy_source": "src/func_ov074_021203e0.c",
@@ -324,7 +324,7 @@
       "ordinal": 31
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0212087cEi",
+      "symbol": "_ZN12daKuriKing_c14GoombaSpawnPosEi",
       "address": "0x0212087c",
       "size": "0x000002a8",
       "legacy_source": "src/func_ov074_0212087c.c",
@@ -359,7 +359,7 @@
       "ordinal": 36
     },
     {
-      "symbol": "_Z19func_ov074_02121270P7Vector3P12daKuriKing_ci",
+      "symbol": "_Z24KuriKing_GetBoneWorldPosP7Vector3P12daKuriKing_ci",
       "address": "0x02121270",
       "size": "0x00000090",
       "legacy_source": "src/func_ov074_02121270.c",
@@ -512,14 +512,14 @@
   ],
   "data": [
     {
-      "symbol": "data_ov074_02122d80",
+      "symbol": "sGoombasToSummonBySize",
       "address": "0x02122d80",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "Four u8 ids, 16 9 6 3."
     },
     {
-      "symbol": "data_ov074_02122e24",
+      "symbol": "sCylinderBones",
       "address": "0x02122e24",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -547,7 +547,7 @@
       "evidence": "anonymous state-table update descriptor for daKuriKing_c::func_ov074_02120080; retail first word is 0x02120080"
     },
     {
-      "symbol": "data_ov074_02122d9c",
+      "symbol": "sPlayerBehindEnter",
       "address": "0x02122d9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -575,7 +575,7 @@
       "evidence": "anonymous state-table enter descriptor for daKuriKing_c::func_ov074_0211fa08; retail first word is 0x0211fa08"
     },
     {
-      "symbol": "data_ov074_02122dbc",
+      "symbol": "sIntroTalkEnter",
       "address": "0x02122dbc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -631,21 +631,21 @@
       "evidence": "anonymous state-table update descriptor for daKuriKing_c::func_ov074_0211f5b8; retail first word is 0x0211f5b8"
     },
     {
-      "symbol": "data_ov074_02122dfc",
+      "symbol": "sMaxWalkSpeedBySize",
       "address": "0x02122dfc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "size-indexed material parameters; retail words 0x00d00000/0x00500080"
     },
     {
-      "symbol": "data_ov074_02122e04",
+      "symbol": "sMaterialFrames",
       "address": "0x02122e04",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "size-indexed material parameters; retail words 0x003c0059/0x0001001e"
     },
     {
-      "symbol": "data_ov074_02122e0c",
+      "symbol": "sIntroTalkEndEnter",
       "address": "0x02122e0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -680,14 +680,14 @@
       "evidence": "Complete compiler-native object. Class spelling is RTTI-backed; typed profile fields follow framework consumers. Original identifiers and TU boundaries remain uncertain."
     },
     {
-      "symbol": "data_ov074_02122e4c",
+      "symbol": "sScaleBySize",
       "address": "0x02122e4c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Body scale table: four 20.12 scales walked largest-first during the defeat sequence."
     },
     {
-      "symbol": "data_ov074_02122e5c",
+      "symbol": "sKurikingTexSrtAnimations",
       "address": "0x02122e5c",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
@@ -717,7 +717,7 @@
       "address_point_bias": 8
     },
     {
-      "symbol": "data_ov074_02122f34",
+      "symbol": "sKuriKingAnims",
       "address": "0x02122f34",
       "size": "0xa8",
       "binding": "STB_GLOBAL",
@@ -922,7 +922,7 @@
       "evidence": "compiler-local registration node for the 0x02123038 handle; the initializer registers its destructor here"
     },
     {
-      "symbol": "data_ov074_021230f8",
+      "symbol": "sKuriKingStateTable",
       "address": "0x021230f8",
       "size": "0xa8",
       "binding": "STB_GLOBAL",
@@ -1860,7 +1860,7 @@
       "source": "0x02122d24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_021230f8",
+      "symbol": "sKuriKingStateTable",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x021230f8"
@@ -1870,7 +1870,7 @@
       "source": "0x02122d28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02122dbc",
+      "symbol": "sIntroTalkEnter",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02122dbc"
@@ -1890,7 +1890,7 @@
       "source": "0x02122d30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02122e0c",
+      "symbol": "sIntroTalkEndEnter",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02122e0c"
@@ -1950,7 +1950,7 @@
       "source": "0x02122d48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02122d9c",
+      "symbol": "sPlayerBehindEnter",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02122d9c"
@@ -2090,7 +2090,7 @@
       "source": "0x02122d9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov074_0212007cv",
+      "symbol": "_Z26KuriKing_EnterPlayerBehindv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0212007c"
@@ -2100,7 +2100,7 @@
       "source": "0x02122da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211ffccEv",
+      "symbol": "_ZN12daKuriKing_c18UpdatePlayerBehindEv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0211ffcc"
@@ -2130,7 +2130,7 @@
       "source": "0x02122dbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov074_021203e0v",
+      "symbol": "_Z23KuriKing_EnterIntroTalkv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x021203e0"
@@ -2190,7 +2190,7 @@
       "source": "0x02122dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev",
+      "symbol": "_ZN12daKuriKing_c18EnterMegaKnockbackEv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0211fc34"
@@ -2210,7 +2210,7 @@
       "source": "0x02122e0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov074_021201ecv",
+      "symbol": "_Z26KuriKing_EnterIntroTalkEndv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x021201ec"
@@ -3870,14 +3870,14 @@
   "production_mode": "intact-object",
   "rodata": [
     {
-      "symbol": "data_ov074_0212290c",
+      "symbol": "sQuakeBySize",
       "address": "0x0212290c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Four 20.12 heights."
     },
     {
-      "symbol": "data_ov074_0212291c",
+      "symbol": "sWalkAnimDivisorBySize",
       "address": "0x0212291c",
       "size": "0x10",
       "binding": "STB_GLOBAL",

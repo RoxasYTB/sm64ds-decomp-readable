@@ -24,7 +24,7 @@
  * What the daKpaFire_c-specific fields do (read off src/game/actors/d_a_kpa_fire.cpp):
  *   mVariant        param1 & 7: which of eight behaviours this fire runs. The
  *                   per-variant handler/init pairs are the pointer-to-member
- *                   tables data_ov060_0211afb4 / data_ov060_0211af74, filled by
+ *                   tables sUpdateByVariant / sInitByVariant, filled by
  *                   __sinit_d_a_kpa_fire.cpp at 0x02119df0 (the .cpp banner
  *                   lists them).
  *   mSubVariant     (param1 >> 4) & 3, a sub-selector several variants read: it

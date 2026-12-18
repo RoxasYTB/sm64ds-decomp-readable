@@ -91,7 +91,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov027_021138f4",
+      "symbol": "sIDonketuFileTable",
       "address": "0x021138f4",
       "size": "0x34",
       "binding": "STB_GLOBAL",
@@ -104,35 +104,35 @@
       "address": "0x02113c08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x2e6; the data_ov027_021138f4 file table's third pointer reaches it"
+      "evidence": "animation resource handle constructed with file ID 0x2e6; the sIDonketuFileTable file table's third pointer reaches it"
     },
     {
       "symbol": "gIceDonketuModelFile",
       "address": "0x02113c10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x2e4; the data_ov027_021138f4 file table's first pointer reaches it"
+      "evidence": "model resource handle constructed with file ID 0x2e4; the sIDonketuFileTable file table's first pointer reaches it"
     },
     {
       "symbol": "gIceDonketuDeadAnimationFile",
       "address": "0x02113c18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x2e5; the data_ov027_021138f4 file table's second pointer reaches it"
+      "evidence": "animation resource handle constructed with file ID 0x2e5; the sIDonketuFileTable file table's second pointer reaches it"
     },
     {
       "symbol": "gIceDonketuTurnAnimationFile",
       "address": "0x02113c20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x2e7; the data_ov027_021138f4 file table's fourth pointer reaches it"
+      "evidence": "animation resource handle constructed with file ID 0x2e7; the sIDonketuFileTable file table's fourth pointer reaches it"
     },
     {
       "symbol": "gIceDonketuWalkAnimationFile",
       "address": "0x02113c28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x2e8; the data_ov027_021138f4 file table's fifth pointer reaches it"
+      "evidence": "animation resource handle constructed with file ID 0x2e8; the sIDonketuFileTable file table's fifth pointer reaches it"
     },
     {
       "symbol": "@72",

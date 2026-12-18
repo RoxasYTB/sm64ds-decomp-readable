@@ -88,7 +88,7 @@ data_ov078_02126de0 kind:data(any) addr:0x02126de0
 data_ov078_02126de8 kind:data(any) addr:0x02126de8
 data_ov078_02126df0 kind:data(any) addr:0x02126df0
 data_ov078_02126df8 kind:data(any) addr:0x02126df8
-data_ov078_02126e00 kind:data(any) addr:0x02126e00
+sCollisionSphereOffset kind:data(any) addr:0x02126e00
 _ZTI12daBombking_c kind:data(any) addr:0x02126e0c
 _ZTS12daBombking_c kind:data(any) addr:0x02126e18
 g_profile_BOMBKING kind:data(any) addr:0x02126e28 ambiguous
@@ -122,25 +122,25 @@ data_ov078_02126fcc kind:bss addr:0x02126fcc
 data_ov078_02126fd8 kind:bss addr:0x02126fd8
 data_ov078_02126fe4 kind:bss addr:0x02126fe4
 data_ov078_02126ff0 kind:bss addr:0x02126ff0
-data_ov078_02126ffc kind:bss addr:0x02126ffc
-data_ov078_0212700c kind:bss addr:0x0212700c
-data_ov078_0212701c kind:bss addr:0x0212701c
-data_ov078_0212702c kind:bss addr:0x0212702c
-data_ov078_0212703c kind:bss addr:0x0212703c
-data_ov078_0212704c kind:bss addr:0x0212704c
+sKnockbackState kind:bss addr:0x02126ffc
+sIntroTalkState kind:bss addr:0x0212700c
+sActivateState kind:bss addr:0x0212701c
+sGetUpState kind:bss addr:0x0212702c
+sBombkingChaseState kind:bss addr:0x0212703c
+sThrowBombState kind:bss addr:0x0212704c
 data_ov078_02127058 kind:bss addr:0x02127058 ambiguous
-data_ov078_0212705c kind:bss addr:0x0212705c
-data_ov078_0212706c kind:bss addr:0x0212706c
-data_ov078_0212707c kind:bss addr:0x0212707c
-data_ov078_0212708c kind:bss addr:0x0212708c
-data_ov078_0212709c kind:bss addr:0x0212709c
-data_ov078_021270ac kind:bss addr:0x021270ac
-data_ov078_021270bc kind:bss addr:0x021270bc
-data_ov078_021270cc kind:bss addr:0x021270cc
-data_ov078_021270dc kind:bss addr:0x021270dc
-data_ov078_021270ec kind:bss addr:0x021270ec
-data_ov078_021270fc kind:bss addr:0x021270fc
-data_ov078_0212710c kind:bss addr:0x0212710c
-data_ov078_0212711c kind:bss(size=0x18) addr:0x0212711c
+sDefeatedState kind:bss addr:0x0212705c
+sGrabPlayerState kind:bss addr:0x0212706c
+sHeldByPlayerState kind:bss addr:0x0212707c
+sThrownState kind:bss addr:0x0212708c
+sCarryPlayerState kind:bss addr:0x0212709c
+sBounceOffHillState kind:bss addr:0x021270ac
+sReturnHomeState kind:bss addr:0x021270bc
+sThrowPlayerState kind:bss addr:0x021270cc
+sHomeTalkState kind:bss addr:0x021270dc
+sDamagedState kind:bss addr:0x021270ec
+sWalkHomeState kind:bss addr:0x021270fc
+sInactiveState kind:bss addr:0x0212710c
+sHeldPlayerCarryOffsets kind:bss(size=0x18) addr:0x0212711c
 data_ov078_02127124 kind:bss(size=0x0) addr:0x02127124 ambiguous
 data_ov078_02127128 kind:bss(size=0x0) addr:0x02127128

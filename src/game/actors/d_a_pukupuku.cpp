@@ -13,14 +13,6 @@
  * daPukupuku_c.h emits D1 then D0 from `return new`; g_profile_PUKUPUKU stays
  * outside this TU.
  *
- * The state record is 16 bytes, filled by __sinit_ov090_02133f4c from the
- * four 8-byte pointer-to-member words at 0x021342b8. Enter is at +0 and is
- * called by SetState; main is at +8 and is called by Behavior.
- * data_ov090_02134594 is swim (InitStateSwim, StateSwim).
- * data_ov090_02134584 is pause (InitStatePause, StatePause).
- * PukuStatePMF is declared while PukuStateC is still incomplete: that is the
- * 8-byte member pointer the ROM table stores (function, this-delta 0).
- *
  * What stays:
  * - Render: `if ((mFlags & 0x40000) != 0) return 1` shrinks the function
  *   0x50 -> 0x44. The compare has to land in an int (`int b = ((mFlags &
@@ -65,10 +57,10 @@ struct PukuBodyOffset {
 
 extern ModelFile gPukupukuModelFile;
 extern AnimFile gPukupukuSwimAnimationFile;
-extern PukuStateRow data_ov090_02134594;
-extern PukuStateRow data_ov090_02134584;
+extern PukuStateRow sPukupukuSwimState;
+extern PukuStateRow sPukupukuPauseState;
 
-extern PukuBodyOffset data_ov090_021342d8;
+extern PukuBodyOffset sPukupukuColliderOffset;
 
 int *daPukupuku_c_classInit(void) {
     return (int *)new daPukupuku_c;
@@ -83,9 +75,9 @@ int daPukupuku_c::InitResources() {
 
     dExtFrameCtrl_c::LoadFile(gPukupukuSwimAnimationFile);
 
-    v.x = data_ov090_021342d8.x;
-    v.y = data_ov090_021342d8.y;
-    v.z = data_ov090_021342d8.z;
+    v.x = sPukupukuColliderOffset.x;
+    v.y = sPukupukuColliderOffset.y;
+    v.z = sPukupukuColliderOffset.z;
     mdCcAcPos_c.Init(this, v, 0x32000, 0x3c000, 0x200004, 0x8000);
 
     mHomePos.x = mPos.x;
@@ -96,7 +88,7 @@ int daPukupuku_c::InitResources() {
 
     mAnmModel.SetAnim((BCA_File *)gPukupukuSwimAnimationFile.filePtr, 0, 0x1000, 0);
 
-    SetState((PukuStatePMF *)&data_ov090_02134594);
+    SetState((PukuStatePMF *)&sPukupukuSwimState);
     return 1;
 }
 
@@ -192,7 +184,7 @@ int daPukupuku_c::StateSwim() {
     }
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x100, 0x200);
     if (mStateTimer == 0)
-        SetState((PukuStatePMF *)&data_ov090_02134584);
+        SetState((PukuStatePMF *)&sPukupukuPauseState);
     return 1;
 }
 
@@ -207,7 +199,7 @@ int daPukupuku_c::InitStatePause() {
 /* Pause main: swim again when the timer runs out. */
 int daPukupuku_c::StatePause() {
     if (mStateTimer == 0) {
-        SetState((PukuStatePMF *)&data_ov090_02134594);
+        SetState((PukuStatePMF *)&sPukupukuSwimState);
     }
     return 1;
 }
@@ -220,9 +212,9 @@ static inline int IsPlayerActor(dActor_c *actor) {
  * it unless the player is vanished. */
 void daPukupuku_c::CheckPlayerHit() {
     Vector3 v;
-    v.x = data_ov090_021342d8.x;
-    v.y = data_ov090_021342d8.y;
-    v.z = data_ov090_021342d8.z;
+    v.x = sPukupukuColliderOffset.x;
+    v.y = sPukupukuColliderOffset.y;
+    v.z = sPukupukuColliderOffset.z;
     mdCcAcPos_c.SetPosRelativeToActor(v);
     {
         unsigned int id = mdCcAcPos_c.otherOwner;
@@ -262,7 +254,7 @@ enum daPukupuku_c_AssetId {
 
 ModelFile gPukupukuModelFile(ASSET_PUKUPUKU_BMD);
 AnimFile gPukupukuSwimAnimationFile(ASSET_PUKUPUKU_SWIM_BCA);
-PukuStateRow data_ov090_02134594 = {&daPukupuku_c::InitStateSwim, &daPukupuku_c::StateSwim};
-PukuStateRow data_ov090_02134584 = {&daPukupuku_c::InitStatePause, &daPukupuku_c::StatePause};
+PukuStateRow sPukupukuSwimState = {&daPukupuku_c::InitStateSwim, &daPukupuku_c::StateSwim};
+PukuStateRow sPukupukuPauseState = {&daPukupuku_c::InitStatePause, &daPukupuku_c::StatePause};
 
-PukuBodyOffset data_ov090_021342d8 = {0, -0x1e000, 0};
+PukuBodyOffset sPukupukuColliderOffset = {0, -0x1e000, 0};

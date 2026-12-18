@@ -58,7 +58,7 @@ struct daWater_Hakidasi_c : dEnemyBase_c {
     int State0();               /* ov064 0x021193b4 */
     int InitState0();           /* ov064 0x021197fc */
     int SetState(State *);      /* ov064 0x0211982c */
-    void func_ov064_0211987c(); /* ov064 0x0211987c, empty */
+    void EmptyHakidasiStep(); /* ov064 0x0211987c, empty */
 
     /* The tail runs to the ROM's 0x378: daWater_Hakidasi_c_classInit calls
        fBase_c::operator new(0x378), read off the retail instruction. A span is

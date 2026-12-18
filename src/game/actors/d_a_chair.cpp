@@ -1,12 +1,5 @@
 //cpp
-/* BBH haunted chair (CHAIR 326), ov020 .text 0x02112938..0x021134e4.
- * State0 arms off the Mad Piano within 300 units. State1 rattles, then
- * tips (State3) or hops (State2). State2 launches at the player and
- * breaks on the ground or a wrong-facing wall. State3 rocks one tilt
- * angle toward its target.
- *
- * InitResources is the key function, so this TU emits the vtable (RTTI
- * _ZTS 0x021149d8, _ZTV 0x02114a14); both destructor variants are
+/* InitResources is the key function, so this TU emits the vtable; both destructor variants are
  * inline. common.h comes before daChair_c.h so the shadow-matrix copy
  * stays twelve words.
  */
@@ -14,7 +7,6 @@
 // - The extern "C" block holds the arm9 helpers that have no shared header
 //   (Vec3_Sub, VEC_Add, AngleDiff,
 //   Matrix4x3_FromRotationZXYExt).
-// - The ROM calls dBgCh_Actr_UpdateContinuous_Veneer (0x020383fc), not
 //   UpdateContinuous. func_0201267c is Sound.h's bank-3 player, one past
 //   Sound::PlayBank3.
 // - The wall normal goes through the CopyNormalTo reference pun. Vec3 POD

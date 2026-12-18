@@ -41,7 +41,7 @@ struct daPly_c;
 struct dCamera_c;
 
 struct daStar_c : dEnemyBase_c {
-    /* ---- state, indexing data_ov002_021109d8 (the 14-entry pointer-to-member
+    /* ---- state, indexing sPowerStarStates (the 14-entry pointer-to-member
        table built by __sinit_ov002_02106e40; Behavior calls entry mState) ----
        Each handler is named for its State; its ROM address is in d_a_star.cpp. */
     enum State {
@@ -189,7 +189,7 @@ struct daStar_c : dEnemyBase_c {
         StarFlagBits mBits;       /* the same word as bit-fields, for the tests the ROM compiles as shifts */
     };
     u8   pad_4a4[0x4];
-    Vector3 mCenter;              /* 0x4a8 -- cache for func_ov002_020e8244; zeroed each Behavior */
+    Vector3 mCenter;              /* 0x4a8 -- cache for ComputeStarCenter; zeroed each Behavior */
     u32  mParticle[4];            /* 0x4b4 -- Particle::System handles: [0] shared by effects 0x113, 0x115 and 0x2f, [1] 0x116, [2] 0x114, [3] 0x10e (silver star) */
 
     /* --- vtable --- */
@@ -205,7 +205,7 @@ struct daStar_c : dEnemyBase_c {
     s32 InitResources();
     int Render();
 
-    /* Receivers. func_ov002_020e7eb4 (an empty stub) and func_ov002_020e9630 (a level
+    /* Receivers. EmptyCollectTalkStep (an empty stub) and IsCollectTalkLevel (a level
        test whose levels are unnamed) keep the address as their name. */
     void ResetAppearance();
     void InitKind9();
@@ -224,8 +224,8 @@ struct daStar_c : dEnemyBase_c {
     int RearmSoundObj6();
     void SpawnSoundObj6();
     void StopCollectSoundObj();
-    void func_ov002_020e7eb4();
-    Vector3 func_ov002_020e8244();
+    void EmptyCollectTalkStep();
+    Vector3 ComputeStarCenter();
     void UpdateSilverTrailEffect();
     void UpdateSparkleEffect();
     void SpawnPoseEffects();
@@ -246,7 +246,7 @@ struct daStar_c : dEnemyBase_c {
     void StopMotion();
     void AimArcTo(Vector3 *p, int n);
     void FindMarker();
-    int func_ov002_020e9630();
+    int IsCollectTalkLevel();
     void StateSpinAndEnd();
     void StatePlayAndEnd();
     void StateWaitMarker();

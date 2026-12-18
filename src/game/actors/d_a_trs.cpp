@@ -1,18 +1,11 @@
 //cpp
-/* Production translation unit for ov063/daTrs_c.
- * 97 functions, .text 0x02115ee0..0x0211c600: the Boo (TERESA, actor 0xd1) and
- * Big Boo (BOSS_TERESA, 0xd2), both daTrs_c; the Boo cage (T_BASKET, 0xd4,
- * daTBasket_c) that a variant-5 Boo carries; and ICON_TERESA (0xd3,
- * daTrsIcon_c), the marker a Big Boo spawns, which tracks a star with
- * dActor_c::TrackStar and spawns it when the Big Boo is beaten.
- *
- * One daTrs_c class serves every Boo: mVariant (param1's low nibble, +0xc
+/* One daTrs_c class serves every Boo: mVariant (param1's low nibble, +0xc
  * for BOSS_TERESA) picks the Behavior handler, and each handler keeps its
  * own mState numbering. Each handler has a one-line note above it.
  *
- * One object: its .data holds _ZTS7daTrs_c (0x0211e720) through
- * _ZTV11daTBasket_c (0x0211e930), all three classes' RTTI and vtables with the
- * four registry profiles between them, and __sinit_d_a_trs.cpp (0x0211e29c)
+ * One object: its .data holds _ZTS7daTrs_c through
+ * _ZTV11daTBasket_c, all three classes' RTTI and vtables with the
+ * four registry profiles between them, and __sinit_d_a_trs.cpp
  * constructs the file handles this file loads and releases.
  *
  * The three out-of-line destructors are the key functions, so this TU emits
@@ -104,10 +97,10 @@ extern "C" {
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentEntranceId;
 /* Per-variant tables indexed by mVariant: death mode, hurt damage. */
-extern const int data_ov063_0211e22c[16] = {
+extern const int sDeathModeByVariant[16] = {
     1, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 1,
 };
-extern const int data_ov063_0211e1ec[16] = {
+extern const int sHurtDamageByVariant[16] = {
     2, 2, 2, 0, 0, 3, 2, 0, 2, 2, 2, 0, 3, 3, 3, 3,
 };
 }
@@ -138,12 +131,12 @@ int func_020092c4(void *cam, void *out, void *target);
 unsigned int func_0201277c(unsigned int a);
 extern dCamera_c *gCamera;
 extern void func_02011cfc(void);
-extern const s16 data_ov063_0211e1c8[4] = {223, 224, 225, 226};
+extern const s16 sKeyBooTalkMessages[4] = {223, 224, 225, 226};
 extern int data_ov008_02111b6c;
-extern const s16 data_ov063_0211e1dc[4] = {219, 220, 221, 222};
-extern const s16 data_ov063_0211e1e4[4] = {235, 220, 221, 222};
-extern const s16 data_ov063_0211e1c0[4] = {0x380, 0x240, 0x180, 0x0};
-extern const int data_ov063_0211e1d0[3] = {0x1000, 0xfa0, 0xee0};
+extern const s16 sKeyBooIntroMessages[4] = {219, 220, 221, 222};
+extern const s16 sKeyBooIntroMessagesAlt[4] = {235, 220, 221, 222};
+extern const s16 sKeyBooTurnSpeedByHitPoints[4] = {0x380, 0x240, 0x180, 0x0};
+extern const int sBigBooClsnScaleByVariant[3] = {0x1000, 0xfa0, 0xee0};
 extern int gMusicVolume;
 extern u8 data_0209d660;
 extern TrsAngleTable sBooHitRotations;
@@ -404,7 +397,7 @@ void daTrs_c::UpdateModelAndShadow() {
            the third pair: two named u16 temps for x and y reproduce that; a
            Vector3_16 struct copy or three direct member copies alternate
            load/store (and the s16-typed copy sign-extends, ldrsh).
-           Kept (#821 r76): `rot = this->mAngle;` is memberwise ldrsh/strh, 4 words off. */
+           Kept: `rot = this->mAngle;` is memberwise ldrsh/strh, 4 words off. */
         u16 ax = *(u16 *)&this->mAngle.x;
         u16 ay = *(u16 *)&this->mAngle.y;
         rot.y = ay;
@@ -417,7 +410,7 @@ void daTrs_c::UpdateModelAndShadow() {
 }
 
 
-void daTBasket_c::func_ov063_021169c4() {
+void daTBasket_c::UpdateBasketShadow() {
 
     Matrix4x3_FromTranslation(&this->mModel.mat4x3, this->mPos.x >> 3, this->mPos.y >> 3,
                               this->mPos.z >> 3);
@@ -961,7 +954,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         }
         {
             void *pl = this->mTalkPlayer;
-            unsigned m = (int)data_ov063_0211e1c8[((daPly_c *)pl)->param1];
+            unsigned m = (int)sKeyBooTalkMessages[((daPly_c *)pl)->param1];
             if (!this->mClosestPlayer->ShowMessage(*this, m, &v, 0, 2))
                 return;
             func_0201277c(0x151);
@@ -1068,10 +1061,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         if (this->mStateTimer < 30) {
             return;
         }
-        /* The call at 0x02118004 relocates to overlays(27,55). r0 still holds the
-           state timer there, so the callee takes no object: ov055's free function at
-           0x02111264, not ov027's daObjSlIceBlock_c::CleanupResources. */
-        daLuigi_c::func_ov055_02111264();
+        daLuigi_c::RequestAppearFade();
         this->mSubState++;
         return;
     case 5: {
@@ -1154,9 +1144,9 @@ void daTrs_c::UpdateKeyBooIntro() {
             w.y = y;
             w.z = z;
             if (fl)
-                msg = data_ov063_0211e1e4[this->mTalkPlayer->param1];
+                msg = sKeyBooIntroMessagesAlt[this->mTalkPlayer->param1];
             else
-                msg = data_ov063_0211e1dc[this->mTalkPlayer->param1];
+                msg = sKeyBooIntroMessages[this->mTalkPlayer->param1];
         }
         if (this->mClosestPlayer->ShowMessage(*this, msg, &w, 0, 2) == 0) {
             return;
@@ -1189,7 +1179,7 @@ void daTrs_c::UpdateKeyBooAttack() {
     int status = GetAttackStatus();
 
     ApproachLinear(this->mPrevAngle.y, this->mAngleToPlayer,
-                   data_ov063_0211e1c0[this->mHitPoints - 1]);
+                   sKeyBooTurnSpeedByHitPoints[this->mHitPoints - 1]);
 
     if (this->mAnmModel.Finished()) {
         if (VanishOrAppear()) {
@@ -1593,7 +1583,7 @@ void daTrs_c::UpdateBigBooInactive() {
         this->mBooFlags.visible = 1;
         this->mHitPoints = 3;
         this->mClsnScale =
-            data_ov063_0211e1d0[this->mVariant - 0xc];
+            sBigBooClsnScaleByVariant[this->mVariant - 0xc];
         scale = this->mClsnScale;
         /* the Vector3 temporary's stack home is the frame's 12 spare bytes */
         this->mScale = Vector3(scale, scale, scale);
@@ -1715,7 +1705,7 @@ void daTrs_c::UpdateDefeated() {
             this->mPrevAngle.x = this->mHomeAngleX;
             this->mPrevAngle.y = this->mHomeAngleY;
             this->mPrevAngle.z = this->mHomeAngleZ;
-            /* Kept (#821 r83): mAngle = mPrevAngle and the three member copies
+            /* Kept: mAngle = mPrevAngle and the three member copies
                each come out a word short of the ROM. */
             s16 *src = &this->mPrevAngle.x;
             this->mAngle.x = src[0];
@@ -1846,7 +1836,7 @@ void daTrs_c::UpdateDying() {
         this->mPrevAngle.x = this->mHomeAngleX;
         this->mPrevAngle.y = this->mHomeAngleY;
         this->mPrevAngle.z = this->mHomeAngleZ;
-        /* Kept (#821 r83): mAngle = mPrevAngle and the three member copies
+        /* Kept: mAngle = mPrevAngle and the three member copies
            each come out a word short of the ROM. */
         s16 *src = &this->mPrevAngle.x;
         this->mAngle.x = src[0];
@@ -2036,12 +2026,12 @@ void daTrs_c::ChaseMarioOnLeash(int unused, s16 a2, int a3) {
         if (this->mHorzSpeed != 0) {
             Oscillate(0);
         } else {
-            func_ov063_0211a960();
+            EmptyOscillateStep();
         }
     } else {
         this->mHorzSpeed = 0;
         this->mSpeed.y = 0;
-        func_ov063_0211a960();
+        EmptyOscillateStep();
     }
 }
 
@@ -2099,13 +2089,13 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
             Oscillate(0);
             return;
         }
-        func_ov063_0211a960();
+        EmptyOscillateStep();
         return;
     }
 
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
-    func_ov063_0211a960();
+    EmptyOscillateStep();
 }
 
 void daTrs_c::SetVelFromPlayerVel(int a, int b) {
@@ -2377,7 +2367,7 @@ int daTrs_c::VanishOrAppear() {
     return ret;
 }
 
-void daTrs_c::func_ov063_0211a960() {
+void daTrs_c::EmptyOscillateStep() {
 
 }
 
@@ -2388,7 +2378,7 @@ void daTrs_c::Oscillate(int force) {
     mScale.x = mClsnScale + (FX_SinIdx(mWobblePhase >> 4) << 3) / 100;
     mScale.y = mClsnScale + -(FX_SinIdx(mWobblePhase >> 4) << 3) / 100;
     mScale.z = mScale.x;
-    func_ov063_0211a960();
+    EmptyOscillateStep();
     mdCcAcPos_c.radius = mClsnRadius * mScale.x;
     mdCcAcPos_c.height = mClsnHeight * mScale.y;
 }
@@ -2670,7 +2660,7 @@ int daTrs_c::Behavior()
     mAreaId = -1;
     if (mSoundCount == 0) {
         /* Area-reset: when the home area is not showing or the leave test
-           (02116190) passes, an undefeated Boo goes back to its home. */
+           (daTrs_c::IsPlayerBeyondLimit) passes, an undefeated Boo goes back to its home. */
         if ((IsAreaShowing(mAreaIdx) == 0) || (IsPlayerBeyondLimit() != 0)) {
             if (mBooFlags.defeated == 0) {
                 prev = &mPrevAngle;
@@ -2892,7 +2882,7 @@ int daTBasket_c::Behavior()
 
     UpdatePos(0);
     UpdateWMClsn(mWithMeshClsn, 0);
-    func_ov063_021169c4();
+    UpdateBasketShadow();
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
     return 1;
@@ -3053,8 +3043,8 @@ int daTrs_c::InitResources()
     mTalkPlayer = 0;
     mChildDeaths = 0;
     mWobblePhase = 0;
-    mDeathMode = data_ov063_0211e22c[mVariant];
-    mHurtDamage = data_ov063_0211e1ec[mVariant];
+    mDeathMode = sDeathModeByVariant[mVariant];
+    mHurtDamage = sHurtDamageByVariant[mVariant];
     unk_5a8 = 0;
     mBooFlags.visible = 1;
     mBooDefeatCount = 0;

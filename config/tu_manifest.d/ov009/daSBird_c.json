@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "class label(s): daSBird_c",
     "linker run 0x021111a0..0x02111a70, 13 functions: D1/D0 (key-function destructor), AttachToLeader, StateFly, StateLaunchFlock, StateWaitForPlayer, StateSpawnFlock, the five actor virtuals and the factory, contiguous in .text with d_a_obj_mc_water.cpp starting at 0x02111a70",
-    "membership: the four state bodies are the four records of the data_ov009_02113c48 PMF table (.data 0x02113914 / 0x0211390c / 0x021138fc / 0x02113904, each {code address, 0}); AttachToLeader is what the two spawn loops call on each spawned daSBird_c (profile SBIRD, actor id 0x157)",
+    "membership: the four state bodies are the four records of the sSBirdStates PMF table (.data 0x02113914 / 0x0211390c / 0x021138fc / 0x02113904, each {code address, 0}); AttachToLeader is what the two spawn loops call on each spawned daSBird_c (profile SBIRD, actor id 0x157)",
     "FOLD. Formerly two TUs (ov009/daSBird_c_head 0x021111a0..0x0211145c, text-only, and this one 0x021115d8..0x02111a70) around func_ov009_0211145c, which was kept as a one-function free routine. Its descriptor is the same {code address, 0} shape as the other three records, i.e. a non-virtual member-function pointer, so it is daSBird_c::StateLaunchFlock and the run is one TU. Under `#pragma defer_codegen off` the file is written ROM-ascending; the destructor comes out D1, D0, then a homeless D2 (deadstrip)."
   ],
   "sections": [
@@ -268,7 +268,7 @@
       "evidence": "compiler-local animation registration node; the initializer registers the animation destructor here"
     },
     {
-      "symbol": "data_ov009_02113c48",
+      "symbol": "sSBirdStates",
       "address": "0x02113c48",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -746,7 +746,7 @@
       "source": "0x02112520",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113c48",
+      "symbol": "sSBirdStates",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113c48"

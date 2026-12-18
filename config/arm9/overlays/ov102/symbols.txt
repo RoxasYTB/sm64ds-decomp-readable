@@ -110,7 +110,7 @@ _ZN7daShl_c8BehaviorEv kind:function(arm,size=0x264) addr:0x0214d2e8
 _ZN7daShl_c13InitResourcesEv kind:function(arm,size=0x154) addr:0x0214d54c
 _ZN7daShl_c13OnYoshiTryEatEv kind:function(arm,size=0x14) addr:0x0214d6a0
 _Z17daShl_c_classInitv kind:function(arm,size=0x58) addr:0x0214d6b4
-data_ov102_0214d70c kind:data(any) addr:0x0214d70c
+sShlModelFiles kind:data(any) addr:0x0214d70c
 __sinit_d_a_obj_simple_bg.cpp kind:function(arm,size=0x1f4) addr:0x0214d714
 __sinit_d_a_obj_hatena_block.cpp kind:function(arm,size=0x568) addr:0x0214d908
 __sinit_d_a_bmb.cpp kind:function(arm,size=0x13c) addr:0x0214de70
@@ -184,8 +184,8 @@ g_profile_CAP_BLOCK_W kind:data(any) addr:0x0214e458
 _ZTV18daObjHatenaBlock_c kind:data(any) addr:0x0214e47c
 _ZTS7daBmb_c kind:data(any) addr:0x0214e4fc
 _ZTI7daBmb_c kind:data(any) addr:0x0214e508
-data_ov102_0214e514 kind:data(any) addr:0x0214e514
-data_ov102_0214e524 kind:data(any) addr:0x0214e524
+sThrowHorzSpeeds kind:data(any) addr:0x0214e514
+sThrowVertSpeeds kind:data(any) addr:0x0214e524
 g_profile_BOMBHEI kind:data(any) addr:0x0214e534
 _ZTV7daBmb_c kind:data(any) addr:0x0214e558
 @675 kind:data(any) addr:0x0214e5d4

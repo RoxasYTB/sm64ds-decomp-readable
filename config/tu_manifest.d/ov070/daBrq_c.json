@@ -199,13 +199,13 @@
   ],
   "data": [
     {
-      "symbol": "data_ov070_021231e4",
+      "symbol": "sBrqElecTexMaterialName",
       "address": "0x021231e4",
       "size": "0x10",
       "evidence": "material name \"mat_bilikyu2\" in a 16-byte slot"
     },
     {
-      "symbol": "data_ov070_021231f4",
+      "symbol": "sBrqElecTexAnimation",
       "address": "0x021231f4",
       "size": "0x18",
       "evidence": "texture-SRT template: 60 frames, one scale key, 60 rotation keys, one translation key and one material record"
@@ -281,35 +281,35 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov070_02122244",
+      "symbol": "sBrqElecTexScaleKeys",
       "address": "0x02122244",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "single texture-SRT scale key 1.0"
     },
     {
-      "symbol": "data_ov070_02122248",
+      "symbol": "sBrqElecTexTranslationKeys",
       "address": "0x02122248",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "single texture-SRT translation key 0"
     },
     {
-      "symbol": "data_ov070_0212224c",
+      "symbol": "sBrqElecTexMaterials",
       "address": "0x0212224c",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one material record: id 0xffff, name at 0x021231e4, single S/T keys and 60 rotation keys"
     },
     {
-      "symbol": "data_ov070_02122268",
+      "symbol": "sBrqElecTexRotationKeys",
       "address": "0x02122268",
       "size": "0x78",
       "binding": "STB_GLOBAL",
       "evidence": "60 texture-SRT rotation keys in 0x44 steps, mirrored after 0x800"
     },
     {
-      "symbol": "data_ov070_021222e0",
+      "symbol": "sBrqAnimFiles",
       "address": "0x021222e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -395,14 +395,14 @@
       "evidence": "Compiler destructor-registration node at its unchanged retail initializer destination."
     },
     {
-      "symbol": "data_ov070_0212365c",
+      "symbol": "sBrqCylinderOffset",
       "address": "0x0212365c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_02123668",
+      "symbol": "sBrqStates",
       "address": "0x02123668",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1015,7 +1015,7 @@
       "source": "0x02122f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123668",
+      "symbol": "sBrqStates",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123668"
@@ -1085,7 +1085,7 @@
       "source": "0x02122f24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212365c",
+      "symbol": "sBrqCylinderOffset",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212365c"
@@ -1145,7 +1145,7 @@
       "source": "0x02122250",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021231e4",
+      "symbol": "sBrqElecTexMaterialName",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021231e4"
@@ -1155,7 +1155,7 @@
       "source": "0x021231f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02122244",
+      "symbol": "sBrqElecTexScaleKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02122244"
@@ -1165,7 +1165,7 @@
       "source": "0x021231fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02122268",
+      "symbol": "sBrqElecTexRotationKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02122268"
@@ -1175,7 +1175,7 @@
       "source": "0x02123200",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02122248",
+      "symbol": "sBrqElecTexTranslationKeys",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02122248"
@@ -1185,7 +1185,7 @@
       "source": "0x02123208",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212224c",
+      "symbol": "sBrqElecTexMaterials",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212224c"

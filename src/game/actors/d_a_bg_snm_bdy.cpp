@@ -14,8 +14,8 @@
  * away from the camera, then respawns there in State0.
  *
  * ov072 is BABY_PENGUIN / BIG_SNOWMAN / SNOWMAN_HEAD / SNOWMAN_BODY. RTTI
- * ov072:0x0212278c names this class; the class run is 0x0211f000..0x0211fedc
- * (28 functions), and the factory at 0x0211fedc allocates exactly
+ * ov072:0x0212278c names this class; the class run is daBgSnmBdy_c..daBgSnmBdy_c_classInit
+ * (28 functions), and the factory at daBgSnmBdy_c_classInit allocates exactly
  * sizeof(daBgSnmBdy_c) and ends at the next class's D1 at 0x0211ff34.
  *
  * Source is highest-ROM-address first: mwccarm emits ordinary sections in

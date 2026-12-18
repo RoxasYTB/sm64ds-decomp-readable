@@ -1,10 +1,6 @@
 //cpp
 /* FLAG (342) -- ov009/daMcFlag_c, castle grounds flag.
  *
- * ov009 is mixed (DOCK_POLE / CASTLE_WATER / METAL_NET / FLAG / BIRD).
- * RTTI ov009:0x02113b60 names daMcFlag_c; the debug table names MC_FLAG.
- * This is the flag, not metalnet and not castle water.
- *
  * Factory is `return new daMcFlag_c()`, through the inherited fBase_c::operator
  * new (`_ZN7fBase_cnwEm`). Definitions run in reverse address
  * order for mwccarm 2004/b56. The inline destructor in the header emits the

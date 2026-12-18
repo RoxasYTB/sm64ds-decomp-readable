@@ -1,8 +1,5 @@
 //cpp
-/* The cannon (CANNON profile), ov098 .text 0x0213a900..0x0213b47c,
- * thirteen functions.
- *
- * Variant 2 starts sunk into the ground. When a player touches it, it climbs
+/* Variant 2 starts sunk into the ground. When a player touches it, it climbs
  * them in, rises, turns, tilts up, follows the camera until the player has
  * been shot out, then sinks again. The other variants aim at a random heading
  * near their home angle and, while a player is within 2048.0, fire a water
@@ -15,12 +12,6 @@
  *   1 StateFire          count down, launch a water bomb, recoil
  *   2 StateWaitForRider  wait for a player to climb in
  *   3 StateLoad          rise, turn, shoot the player out
- *
- * NAME: daCnn_c is the cartridge's RTTI spelling. _ZTS at ov098 0x0213c664 is
- * the string "7daCnn_c", and the _ZTI at 0x0213c670 names the vtable at
- * 0x0213c6a0 as this class's. The tree called the class Cannon until then.
- * daCnn_c_classInit is reconstructed (RTTI daCnn_c, CANNON registry);
- * retail does not store that spelling. Historical alias: Cannon_Spawn.
  *
  * THE DESTRUCTOR IS INLINE AND EMPTY in the class header, so this TU emits
  * _ZTV7daCnn_c, _ZTI7daCnn_c and _ZTS7daCnn_c with the inherited bases' RTTI
@@ -93,15 +84,14 @@ int func_ov002_020df300(daPly_c *player);
  * ------------------------------------------------------------------------ */
 ModelFile gHoudaiModelFile(ASSET_HOUDAI_BMD);
 
-/* The member pointers the initializer copies into the table
-   (0x0213c644..0x0213c664 in .data, an unclaimed run). Each record is one
+/* The member pointers the initializer copies into the table. Each record is one
    eight-byte {fn, adj} pair. */
 extern State data_ov098_0213c64c;
 extern State data_ov098_0213c65c;
 extern State data_ov098_0213c654;
 extern State data_ov098_0213c644;
 
-State data_ov098_0213c8fc[4] = {
+State sCnnStates[4] = {
     data_ov098_0213c64c,
     data_ov098_0213c65c,
     data_ov098_0213c654,
@@ -158,7 +148,7 @@ int daCnn_c::InitResources() {
 /* -------------------------------------------------------------------------- */
 int daCnn_c::Behavior() {
     if (mVariant != 1)
-        (this->*data_ov098_0213c8fc[mState])();
+        (this->*sCnnStates[mState])();
 
     UpdateModel();
     mdCcAc_c.Clear();
@@ -231,8 +221,8 @@ void daCnn_c::StateFire() {
        sine/cosine operands are hoisted by hand and the ball's velocity is
        read through an opaque pointer into a volatile copy. Written as plain
        member expressions the block schedules differently and grows 4 bytes.
-       A Vector3 copy of mSpeed drops the stores (#821 r60: 0x2ac / 0x2b0 against 0x2bc). */
-    /* Kept (#821 r79): an inline TwoStepsAhead(out, from, step) helper fed a Vector3 copy, an
+       A Vector3 copy of mSpeed drops the stores (0x2ac / 0x2b0 against 0x2bc). */
+    /* Kept: an inline TwoStepsAhead(out, from, step) helper fed a Vector3 copy, an
        assigned copy or &ball->mSpeed, and a plain int[3], are 0x2ac, 0x2c0, 0x2ac and 0x2b0
        against 0x2bc. */
     volatile int vel[3];

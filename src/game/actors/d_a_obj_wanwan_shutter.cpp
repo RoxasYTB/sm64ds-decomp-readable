@@ -22,7 +22,7 @@ enum d_a_obj_wanwan_shutter_AssetId {
    are constructed by this TU's static initializer. */
 extern ModelFile data_ov014_021149c0; /* the BMD model */
 extern ClsnFile data_ov014_021149b8;  /* the KCL collision mesh */
-extern CLPS_Block data_ov014_02114558;
+extern CLPS_Block sWanwanShutterClpsBlock;
 
 /* Reconstructed source-style name. Historical alias: ChainChompFence_Spawn.
  *
@@ -43,7 +43,7 @@ int daObjWanwanShutter_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(data_ov014_021149b8);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov014_02114558);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sWanwanShutterClpsBlock);
     }
     return 1;
 }

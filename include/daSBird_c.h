@@ -20,7 +20,7 @@
  * and 17. Slot 12 is an empty OnPendingDestroy. All other actor virtuals
  * are inherited and must not be redeclared.
  *
- * Behavior indexes data_ov009_02113c48, a 4-entry member-pointer table
+ * Behavior indexes sSBirdStates, a 4-entry member-pointer table
  * filled by ov009 sinit from the PMF records at 0x02113914 / 0x0211390c /
  * 0x021138fc / 0x02113904: StateSpawnFlock, StateWaitForPlayer,
  * StateLaunchFlock, StateFly. The member names are descriptive (ROM has no
@@ -53,7 +53,7 @@ struct daSBird_c : dActor_c {
     virtual s32 Render();            /* slot  9 */
     virtual void OnPendingDestroy(); /* slot 12 */
 
-    /* PMF-table states, in data_ov009_02113c48 order, then the follower
+    /* PMF-table states, in sSBirdStates order, then the follower
        attach the spawn loops call on each child. */
     void StateSpawnFlock();    /* 0x021116ec, state 0 -- leader spawn/setup */
     void StateWaitForPlayer(); /* 0x021115d8, state 1 -- proximity check */

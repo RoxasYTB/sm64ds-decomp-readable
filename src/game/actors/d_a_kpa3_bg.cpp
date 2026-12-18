@@ -1,15 +1,7 @@
 //cpp
 /* daKpa3Bg_c -- Bowser's sky platform (KOOPA3BG, ov060).
  *
- * _ZTS10daKpa3Bg_c at ov060 0x0211a954, _ZTI at 0x0211a948 (base
- * _ZTI10dBgActor_c), _ZTV at 0x0211a9b0. The tree used to call this
- * class BowserSkyPlatform. Text is 0x02117d1c..0x02118438. The
- * destructor is defined first, under defer_codegen off, so it emits D1,
- * D0, then a D2 the cartridge does not keep, ahead of the deferred
- * functions (which mwcc emits last to first). Defined after them, it
- * would flush them before itself and land D1 and D0 at the end of .text.
- *
- * Behavior runs data_ov060_0211b1ac[mState]: 0 finds Bowser, 1 watches
+ * Behavior runs sKpa3BgStates[mState]: 0 finds Bowser, 1 watches
  * him, 2 drops the platform. The three handlers (StateStart, StateCheck,
  * StateFall) are members declared in the header, so the table's
  * pointer-to-member constants are real.
@@ -23,9 +15,9 @@
  *   spelling this tree's single-handler state tables use.
  * - dBgW::SetBeforeClsnCallback stores dBgW::UpdatePosWithTransform.
  *   dBgW::SetStoodOnCallback stores the touch veneer StoodOnCallback.
- * - data_ov060_02119564 is the ten-row (x, z, angle) table. Its pool
+ * - sFallPieceRows is the ten-row (x, z, angle) table. Its pool
  *   words point at row 0's x, z and angle; the delinker named each of
- *   those (02119564 / 02119568 / 0211956c), and the struct fields' base
+ *   those (sFallPieceRows / 02119568 / 0211956c), and the struct fields' base
  *   plus addend resolve to the same three words.
  */
 
@@ -54,12 +46,12 @@ typedef struct Kpa3BgPieceSpot {
     s16 angle;
 } Kpa3BgPieceSpot;
 
-extern const Kpa3BgPieceSpot data_ov060_02119564[10];
+extern const Kpa3BgPieceSpot sFallPieceRows[10];
 extern Matrix4x3 gViewMtx;
 
-extern SharedFilePtr *const data_ov060_02119514[];
-extern SharedFilePtr *const data_ov060_0211953c[];
-extern CLPS_Block *data_ov060_0211a980[];
+extern SharedFilePtr *const sKpa3BgModelFiles[];
+extern SharedFilePtr *const sKpa3BgCollisionFiles[];
+extern CLPS_Block *sKpa3BgClpsBlocks[];
 extern CLPS_Block data_ov008_021116c0;
 extern CLPS_Block data_ov008_02111700;
 extern CLPS_Block data_ov008_02111740;
@@ -74,18 +66,16 @@ extern int data_0208e738;
 
 typedef void (daKpa3Bg_c::*Handler)();
 struct HandlerEntry { Handler pmf; };
-extern HandlerEntry data_ov060_0211b1ac[];
+extern HandlerEntry sKpa3BgStates[];
 
 #pragma defer_codegen off
 daKpa3Bg_c::~daKpa3Bg_c() {}
 #pragma defer_codegen on
 
-/* Historical alias BowserSkyPlatform_Spawn. */
 daKpa3Bg_c *daKpa3Bg_c_classInit(void) {
     return new daKpa3Bg_c;
 }
 
-/* KOOPA3BG registry row at 0x0211a964. */
 extern "C" SpawnInfo<daKpa3Bg_c> g_profile_KOOPA3BG = {
     daKpa3Bg_c_classInit, 0x00a7, 0x0092, 0, 0x00190000, 0x00190000, 0x01000000, 0x01900000};
 
@@ -108,12 +98,12 @@ s32 daKpa3Bg_c::InitResources()
 {
     mVariant = (param1 & 15);
     data_0208e738 = 0;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov060_02119514[mVariant]), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sKpa3BgModelFiles[mVariant]), 1, -1);
     CopyTexPalFromLevelModel(&mModel.data);
     data_0208e738 = 1;
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov060_0211953c[mVariant]), mClsnMat, 0x1000,
-                          mAngle.y, *data_ov060_0211a980[mVariant]);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sKpa3BgCollisionFiles[mVariant]), mClsnMat, 0x1000,
+                          mAngle.y, *sKpa3BgClpsBlocks[mVariant]);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mMeshCollider.Enable(this);
@@ -130,7 +120,7 @@ s32 daKpa3Bg_c::InitResources()
 
 s32 daKpa3Bg_c::Behavior()
 {
-    (this->*(data_ov060_0211b1ac[mState].pmf))();
+    (this->*(sKpa3BgStates[mState].pmf))();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mTouchedKoopa = 0;
@@ -146,8 +136,8 @@ s32 daKpa3Bg_c::Render()
 s32 daKpa3Bg_c::CleanupResources()
 {
     mMeshCollider.Disable();
-    data_ov060_02119514[mVariant]->Release();
-    data_ov060_0211953c[mVariant]->Release();
+    sKpa3BgModelFiles[mVariant]->Release();
+    sKpa3BgCollisionFiles[mVariant]->Release();
     return 1;
 }
 
@@ -209,10 +199,10 @@ void daKpa3Bg_c::StateFall() {
         Vector3 saved = mCamSpacePos;
         Vector3 pos = mPos;
         int row = mVariant;
-        u16 ang = data_ov060_02119564[row].angle;
-        pos.x = FX_SinIdx(ang >> 4) * 870 + (data_ov060_02119564[row].x << 12);
+        u16 ang = sFallPieceRows[row].angle;
+        pos.x = FX_SinIdx(ang >> 4) * 870 + (sFallPieceRows[row].x << 12);
         pos.y = 0x12c000;
-        pos.z = FX_CosIdx(ang >> 4) * 870 + (data_ov060_02119564[mVariant].z << 12);
+        pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
         Vec3_AsrInPlace(&pos, 3);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
         func_02012694(0xbc, &mCamSpacePos);
@@ -230,10 +220,10 @@ void daKpa3Bg_c::StateFall() {
     phase = mPhase;
     if (phase % 2 == 0 && phase < 14) {
         int row = mVariant;
-        s16 ang = data_ov060_02119564[row].angle;
+        s16 ang = sFallPieceRows[row].angle;
         int dist = (6 - (phase >> 1)) * 290;
-        int baseX = data_ov060_02119564[row].x << 12;
-        int baseZ = data_ov060_02119564[row].z << 12;
+        int baseX = sFallPieceRows[row].x << 12;
+        int baseZ = sFallPieceRows[row].z << 12;
         Vector3 dustPos;
 
         dustPos.x = dist * FX_SinIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseX;
@@ -305,21 +295,21 @@ ClsnFile gKb3HCollisionFile(ASSET_KB3_H_KCL);
 ClsnFile gKb3ICollisionFile(ASSET_KB3_I_KCL);
 ClsnFile gKb3JCollisionFile(ASSET_KB3_J_KCL);
 
-extern SharedFilePtr *const data_ov060_02119514[] = {
+extern SharedFilePtr *const sKpa3BgModelFiles[] = {
     &gKb3AModelFile, &gKb3BModelFile, &gKb3CModelFile, &gKb3DModelFile,
     &gKb3EModelFile, &gKb3FModelFile, &gKb3GModelFile, &gKb3HModelFile,
     &gKb3IModelFile, &gKb3JModelFile};
-extern SharedFilePtr *const data_ov060_0211953c[] = {
+extern SharedFilePtr *const sKpa3BgCollisionFiles[] = {
     &gKb3ACollisionFile, &gKb3BCollisionFile, &gKb3CCollisionFile, &gKb3DCollisionFile,
     &gKb3ECollisionFile, &gKb3FCollisionFile, &gKb3GCollisionFile, &gKb3HCollisionFile,
     &gKb3ICollisionFile, &gKb3JCollisionFile};
-extern const Kpa3BgPieceSpot data_ov060_02119564[10] = {
+extern const Kpa3BgPieceSpot sFallPieceRows[10] = {
     {-770, -1000, -0x5200}, {-1155, 385, -0x4800}, {-1155, 385, -0x1e00}, {0, 1232, -0x1800},
     {0, 1232, 0x1800},      {1155, 385, 0x1e00},   {1155, 385, 0x4800},   {770, -1000, 0x5200},
     {770, -1000, -0x7c00},  {-770, -1000, 0x7c00},
 };
 
-HandlerEntry data_ov060_0211b1ac[3] = {
+HandlerEntry sKpa3BgStates[3] = {
     {&daKpa3Bg_c::StateStart},
     {&daKpa3Bg_c::StateCheck},
     {&daKpa3Bg_c::StateFall},
@@ -327,7 +317,7 @@ HandlerEntry data_ov060_0211b1ac[3] = {
 
 /* One row per mVariant: the CLPS block of the course overlay that spawns
  * this platform. The block itself is shared with that course. */
-CLPS_Block *data_ov060_0211a980[10] = {
+CLPS_Block *sKpa3BgClpsBlocks[10] = {
     &data_ov008_021116c0, &data_ov008_02111700, &data_ov008_02111740, &data_ov008_02111640,
     &data_ov008_02111680, &data_ov008_021116e0, &data_ov008_02111720, &data_ov008_021116a0,
     &data_ov008_02111760, &data_ov008_02111660,

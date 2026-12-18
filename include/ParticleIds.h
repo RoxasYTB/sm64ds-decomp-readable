@@ -64,8 +64,8 @@ enum ParticleId {
     kPtclBobOmbFuse = 0x019,            /* daBmb_c::UpdateAttachedPose */
     kPtclKingBobOmbDefeat = 0x01a,      /* daBombking_c::func_ov078_021238ac */
     kPtclBossLandingDust = 0x01b,       /* func_0200fa04 */
-    kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::func_ov098_0213b6e0 */
-    kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::func_ov098_0213b6e0 */
+    kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::CheckBurstHit */
+    kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::CheckBurstHit */
     kPtclChompGateBreak = 0x01e,        /* daObjWanwanShutter_c::Break */
     kPtclPyramidTopSunkA = 0x01f,       /* daObjDlPyramid_c::FinishDescent */
     kPtclPyramidTopSunkB = 0x020,       /* daObjDlPyramid_c::FinishDescent */
@@ -96,10 +96,10 @@ enum ParticleId {
     kPtclDemoDescendB = 0x03c,          /* daDemo_c::UpdateDescent */
     kPtclDemoDescendC = 0x03d,          /* daDemo_c::UpdateDescent */
     kPtclEndingStarSparkle = 0x03e,     /* StaffRoll::SpawnSparkle */
-    kPtclYoshiEggBreakA = 0x03f,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakB = 0x040,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakC = 0x041,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakD = 0x042,        /* func_ov002_020edca4 */
+    kPtclYoshiEggBreakA = 0x03f,        /* BurstAndPayOut */
+    kPtclYoshiEggBreakB = 0x040,        /* BurstAndPayOut */
+    kPtclYoshiEggBreakC = 0x041,        /* BurstAndPayOut */
+    kPtclYoshiEggBreakD = 0x042,        /* BurstAndPayOut */
     kPtclKnockAwayA = 0x043,            /* daBrq_c::EnterDefeatedState */
     kPtclKnockAwayB = 0x044,            /* daBrq_c::EnterDefeatedState */
     kPtclMrIBeamBurst = 0x045,          /* daEyBm_c::SpawnDestroyEffect */

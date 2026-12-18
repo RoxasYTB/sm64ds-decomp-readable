@@ -1,8 +1,5 @@
 //cpp
-/* daOts_c -- shared base of the three Bully variants (BULLY 215 / BIG_BULLY 216
- * / CHILL_BULLY 217 (debug ICE_DONKETU)), ov064 0x02115ee0..0x02117070.
- *
- * ov064 is mixed (treasure chest, metal net lift, LLL tilting platform, daKpa_c
+/* ov064 is mixed (treasure chest, metal net lift, LLL tilting platform, daKpa_c
  * puzzle, rotating firebar, lava bubble, bully, water ring, jet stream, clam).
  * RTTI names this class daOts_c; overlay_actors maps the three children to
  * BULLY 215 / BIG_BULLY 216 / CHILL_BULLY 217 (debug ICE_DONKETU). Ugly RTTI
@@ -21,15 +18,7 @@
  * virtual daOts_c declares out of line -- the destructor is inline in the class
  * body on purpose, so that the three derived classes inline its vptr store --
  * which makes CleanupResources the key function and anchors _ZTV7daOts_c
- * (ov064 0x0211b768) here, along with the D1/D0 pair the table points at.
- *
- * The RTTI records do NOT live in this overlay. _ZTI7daOts_c and _ZTS7daOts_c
- * are vague-linkage symbols the linker kept in ov027 (0x021138bc and
- * 0x021138a4), next to daIDonketu_c's own pair; ov064's vtable header word at
- * 0x0211b764 relocates across to them. None of that data lies inside this
- * entry's licensed .text range, so dsd supplies the cartridge's own bytes and
- * production isolation discards the emitted duplicates; the manifest's
- * compiler_only_output block licenses each one at its measured ROM home.
+ * here, along with the D1/D0 pair the table points at.
  *
  * The shards for D1 and D0 each needed a forcing scaffold (`p->~daOts_c()` and
  * a stand-in `CleanupResources` returning 0). This file needs neither: it owns
@@ -50,13 +39,13 @@
  *   the fields the children declare from 0x3fa on); the helpers reach them
  *   through daOts_c::tail(), a cast of the whole object to the nested Tail struct
  *   (a Tail that starts at 0x398 costs an extra add per address-of).
- * - The four func_ov064_* helpers left in this TU (02115f98, 02116110,
- *   0211616c, 02116bac) keep cartridge addresses. 02116110 and 0211616c are
+ * - The four func_ov064_* helpers left in this TU (daOts_c::SpawnHitParticles, daOts_c::TurnTowardPlayer,
+ *   daOts_c::UpdateDeathSink, daOts_c::UpdateModelAndShadow) keep cartridge addresses. daOts_c::TurnTowardPlayer and daOts_c::UpdateDeathSink are
  *   also called by the children. InitResourcesCommon / BehaviorCommon are the
  *   two that were leftover shards; names describe the children's slot-0 /
  *   slot-6 wrappers.
  * - BehaviorCommon: the mStateTimer increment stays unsigned short (ldrh).
- * - 02115f98 keeps integer-array scratch vectors; its vector helpers receive
+ * - daOts_c::SpawnHitParticles keeps integer-array scratch vectors; its vector helpers receive
  *   explicit Vector3 pointer views so these locals stay POD.
  * - CheckMarioCollision / ActKnockback test the actor IDs through IsActorID /
  *   IsPlayerActor. Testing actorID directly in the if changes the code.
@@ -64,7 +53,7 @@
  *   mFileTable every time; caching it in a local size-DIFFs.
  * - ActBackUp: `mPrevAngle.y += 0x8000` is the match form (a separate read
  *   and add of the field size-DIFFs).
- * - mStateTimer compares stay unsigned short (ldrh) in 0211616c /
+ * - mStateTimer compares stay unsigned short (ldrh) in daOts_c::UpdateDeathSink /
  *   ActKnockback / ActBackUp; named s16 > / < DIFFs.
  *
  * N64 names. This class is the DS port of the N64 game's bully
@@ -313,11 +302,6 @@ int daOts_c::BehaviorCommon()
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method -- vtable slot 9
  *
- * WAS _ZN11daDonketu_c6RenderEv, and misattributed: slot 9 holds 0x02116cf0 in daOts_c,
- * daDonketu_c AND daIDonketu_c. daBDonketu_c is the only one of the three that overrides
- * it (0x0211764c), which is exactly the pattern of an inherited method with one
- * child that replaces it.
- *
  * Draws the animated model.
  */
 int daOts_c::Render()
@@ -328,10 +312,6 @@ int daOts_c::Render()
 
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method -- vtable slot 3
- *
- * WAS _ZN11daDonketu_c16CleanupResourcesEv, and that was a misattribution, not a
- * spelling choice: slot 3 holds 0x02116ca0 in daOts_c's table AND in all three
- * children's, so daDonketu_c does not override this -- it inherits it.
  *
  * THE KEY FUNCTION. It is the first virtual daOts_c declares out of line, so
  * this TU emits _ZTV7daOts_c and the destructor pair the table points at.
@@ -774,7 +754,7 @@ void daOts_c::CheckFloorDeath() {
  * then it sinks mPos.y by 5 units a frame and keeps two particle systems alive
  * at mHomePos (the death spot): config->particleId and particleId + 1, their
  * handles kept in mParticle0 / mParticle1. Returns 0. */
-int daOts_c::func_ov064_0211616c() {
+int daOts_c::UpdateDeathSink() {
     if (mStateTimer > 30) {
         this->MarkForDestruction();
         return 1;

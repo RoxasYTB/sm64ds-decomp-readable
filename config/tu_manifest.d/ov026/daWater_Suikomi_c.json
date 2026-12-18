@@ -84,7 +84,7 @@
    "ordinal": 5
   },
   {
-   "symbol": "_ZN17daWater_Suikomi_c19func_ov026_02112324Ev",
+   "symbol": "_ZN17daWater_Suikomi_c16EmptySuikomiStepEv",
    "address": "0x02112324",
    "size": "0x00000004",
    "legacy_source": "src/func_ov026_02112324.c",
@@ -163,14 +163,14 @@
  ],
  "bss": [
   {
-   "symbol": "data_ov026_02113f4c",
+   "symbol": "sSuikomiColliderOffset",
    "address": "0x02113f4c",
    "size": "0xc",
    "binding": "STB_GLOBAL",
    "evidence": "InitState copies it into a local Vector3 and hands it to mdCcAcPos_c::Init as the collider offset (0x64000, 0xa4000, 0x800006). Zero-filled storage, so .bss; the 12 bytes run to the next configured datum at 0x02113f58."
   },
   {
-   "symbol": "data_ov026_02113f58",
+   "symbol": "sSuikomiState",
    "address": "0x02113f58",
    "size": "0x28",
    "binding": "STB_GLOBAL",
@@ -494,7 +494,7 @@
    "source": "0x02112da0",
    "type": "R_ARM_ABS32",
    "kind": "load",
-   "symbol": "data_ov026_02113f58",
+   "symbol": "sSuikomiState",
    "addend": 0,
    "target_module": "ov026",
    "target_address": "0x02113f58"

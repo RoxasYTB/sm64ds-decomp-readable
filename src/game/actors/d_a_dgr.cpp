@@ -7,11 +7,6 @@
  * frame of a stage shakes the ground, then it holds 32 frames and rolls
  * back the other way. A nearby Yoshi egg wakes the mesh collider.
  *
- * mwccarm emits one .text section per function, in reverse source order, so the factory is first.
- * D1 at 0x021111a0 and D0 at 0x021111e4 come from the inline destructor in
- * daDgr_c.h. An out-of-line body would emit D2, which this cartridge does
- * not have.
- *
  * Kept shapes (each alternative was measured against the ROM):
  * - Behavior: `mAngle.x = mAngle.x + mAngleXSpeed` size-DIFF 0x3ec->0x3e8;
  *   the ROM's update is `mAngle.x += mAngleXSpeed`.
@@ -19,7 +14,7 @@
  *   0x3ec->0x3e4. The ROM multiplies, `x *= -1`.
  * - Behavior: deleting the `dustPos = mPos` seed size-DIFF 0x3ec->0x3d4.
  *   dustPos and quakePos are two Vector3 locals, declared in that order
- *   (#821 r77: byte-identical to the old `s32 loc[6]`; the reverse order
+ *   (byte-identical to the old `s32 loc[6]`; the reverse order
  *   moves the frame slots).
  */
 

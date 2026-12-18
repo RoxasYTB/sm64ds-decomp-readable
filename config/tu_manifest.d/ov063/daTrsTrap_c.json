@@ -119,7 +119,7 @@
       "evidence": "compiler-generated destructor-registration node for the ee98 model handle"
     },
     {
-      "symbol": "data_ov063_0211ef38",
+      "symbol": "sTrsTrapStates",
       "address": "0x0211ef38",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -233,28 +233,28 @@
       "evidence": "compiler PMF record for the bookshelf state body (mIndex 2)"
     },
     {
-      "symbol": "data_ov063_0211e9e8",
+      "symbol": "sTrapClpsBlocks",
       "address": "0x0211e9e8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "CLPS blocks indexed by trap variant"
     },
     {
-      "symbol": "data_ov063_0211e9f8",
+      "symbol": "sBookSwitchSpawnOffsets",
       "address": "0x0211e9f8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "book-switch spawn offsets"
     },
     {
-      "symbol": "data_ov063_0211ebf8",
+      "symbol": "sThTrapClpsBlock",
       "address": "0x0211ebf8",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "CLPS block"
     },
     {
-      "symbol": "data_ov063_0211ec18",
+      "symbol": "sThMeryGoClpsBlock",
       "address": "0x0211ec18",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -268,14 +268,14 @@
       "evidence": "CLPS block handed to dBgW_KcMbg::SetFile"
     },
     {
-      "symbol": "data_ov063_0211ec58",
+      "symbol": "sThKaidanClpsBlock",
       "address": "0x0211ec58",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "CLPS block"
     },
     {
-      "symbol": "data_ov063_0211ec78",
+      "symbol": "sThHondanaClpsBlock",
       "address": "0x0211ec78",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -341,7 +341,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN11daTrsTrap_c19func_ov063_0211cae8Ei",
+      "symbol": "_ZN11daTrsTrap_c12OnBookSwitchEi",
       "address": "0x0211cae8",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/ov063/func_ov063_0211cae8.c",
@@ -402,7 +402,7 @@
   "notes": [
     "Sixteen-function unit 0x0211c600..0x0211d270 in ROM order under #pragma defer_codegen off: the out-of-line destructor (D1, D0), the nine unnamed state and refresh bodies, then CleanupResources, OnPendingDestroy, Render, Behavior and InitResources.",
     "InitResources keeps two load-bearing preheader shapes (offset table referenced by symbol at the use site; v16 written x, y, z); Behavior names mStateTimer directly at both sites. Both are commented at the code.",
-    "sinit fold (0930c+): the four per-variant state bodies become daTrsTrap_c members under their func_ov063_* names so the dispatch table data_ov063_0211ef38 can take real PMF initializers; the eight file handles (four TrsTrapModelFilePtr, four TrsTrapCollisionFilePtr) and the table are defined at the bottom of this TU. mwcc emits __sinit_d_a_trs_trap.cpp (retail 0x0211e3cc), the ctor word, the eight registration nodes @712-@719 and the four PMF records @721-@727. Class RTTI, profile and vtable stay externalized. The handwritten src/unnamed/ov063/__sinit_ov063_0211e3cc.c is retired.",
+    "sinit fold (0930c+): the four per-variant state bodies become daTrsTrap_c members under their func_ov063_* names so the dispatch table sTrsTrapStates can take real PMF initializers; the eight file handles (four TrsTrapModelFilePtr, four TrsTrapCollisionFilePtr) and the table are defined at the bottom of this TU. mwcc emits __sinit_d_a_trs_trap.cpp (retail 0x0211e3cc), the ctor word, the eight registration nodes @712-@719 and the four PMF records @721-@727. Class RTTI, profile and vtable stay externalized. The handwritten src/unnamed/ov063/__sinit_ov063_0211e3cc.c is retired.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
   ],
   "production_mode": "intact-object",
@@ -1200,7 +1200,7 @@
       "source": "0x211e57c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ef38",
+      "symbol": "sTrsTrapStates",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ef38"
@@ -1380,7 +1380,7 @@
       "source": "0x0211e9e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ec58",
+      "symbol": "sThKaidanClpsBlock",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ec58"
@@ -1390,7 +1390,7 @@
       "source": "0x0211e9ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ebf8",
+      "symbol": "sThTrapClpsBlock",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ebf8"
@@ -1400,7 +1400,7 @@
       "source": "0x0211e9f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ec78",
+      "symbol": "sThHondanaClpsBlock",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ec78"
@@ -1410,7 +1410,7 @@
       "source": "0x0211e9f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ec18",
+      "symbol": "sThMeryGoClpsBlock",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ec18"
@@ -1566,28 +1566,28 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov063_0211e26c",
+      "symbol": "sStaircaseSettleOffsets",
       "address": "0x0211e26c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "staircase settle offsets, frames 0 through 3"
     },
     {
-      "symbol": "data_ov063_0211e270",
+      "symbol": "sStaircaseStepLimits",
       "address": "0x0211e270",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "staircase rise limits"
     },
     {
-      "symbol": "data_ov063_0211e27c",
+      "symbol": "sTrapModelFiles",
       "address": "0x0211e27c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "model handles indexed by trap variant"
     },
     {
-      "symbol": "data_ov063_0211e28c",
+      "symbol": "sTrapCollisionFiles",
       "address": "0x0211e28c",
       "size": "0x10",
       "binding": "STB_GLOBAL",

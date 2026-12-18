@@ -271,18 +271,18 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN9daDossy_c10UpdateSwimEv (daDossy_c::UpdateSwim)"
     },
     {
-      "symbol": "data_ov065_0211cd68",
+      "symbol": "sDorriePlatformClps",
       "address": "0x0211cd68",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "seven collision-property pointers, one per Dorrie platform, in platform order"
     },
     {
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "address": "0x0211cec4",
       "size": "0xe0",
       "binding": "STB_GLOBAL",
-      "evidence": "seven 0x20-byte collision-property blocks referenced by data_ov065_0211cd68"
+      "evidence": "seven 0x20-byte collision-property blocks referenced by sDorriePlatformClps"
     }
   ],
   "init": [
@@ -305,21 +305,21 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov065_0211c078",
+      "symbol": "sPlatformBones",
       "address": "0x0211c078",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bone index bytes read by the neck setup loop"
     },
     {
-      "symbol": "data_ov065_0211c080",
+      "symbol": "sDossyAnimFiles",
       "address": "0x0211c080",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three animation SharedFilePtr pointers"
     },
     {
-      "symbol": "data_ov065_0211c08c",
+      "symbol": "sDossyCollisionFiles",
       "address": "0x0211c08c",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
@@ -482,7 +482,7 @@
       "evidence": "compiler-generated destructor-registration node for gDossyArmLCollisionFile"
     },
     {
-      "symbol": "data_ov065_0211d7fc",
+      "symbol": "sDossyStates",
       "address": "0x0211d7fc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -1076,7 +1076,7 @@
       "source": "0x0211c650",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d7fc",
+      "symbol": "sDossyStates",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d7fc"
@@ -1256,7 +1256,7 @@
       "source": "0x0211cd68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 160,
       "target_module": "ov065",
       "target_address": "0x0211cf64"
@@ -1266,7 +1266,7 @@
       "source": "0x0211cd6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 128,
       "target_module": "ov065",
       "target_address": "0x0211cf44"
@@ -1276,7 +1276,7 @@
       "source": "0x0211cd70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 96,
       "target_module": "ov065",
       "target_address": "0x0211cf24"
@@ -1286,7 +1286,7 @@
       "source": "0x0211cd74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 64,
       "target_module": "ov065",
       "target_address": "0x0211cf04"
@@ -1296,7 +1296,7 @@
       "source": "0x0211cd78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 32,
       "target_module": "ov065",
       "target_address": "0x0211cee4"
@@ -1306,7 +1306,7 @@
       "source": "0x0211cd7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211cec4"
@@ -1316,7 +1316,7 @@
       "source": "0x0211cd80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211cec4",
+      "symbol": "sDorriePlatformClpsBlocks",
       "addend": 192,
       "target_module": "ov065",
       "target_address": "0x0211cf84"

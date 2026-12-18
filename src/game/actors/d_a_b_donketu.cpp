@@ -1,11 +1,5 @@
 //cpp
-/* daBDonketu_c -- Big Bully (BOSS_DONKETU), ov064 0x021174a0..0x02117978.
- * Sibling of daDonketu_c; both derive from daOts_c. The destructor is inline
- * in include/daBDonketu_c.h, so UpdateRunState is the key function
- * (_ZTV12daBDonketu_c at 0x0211b978). Source order is the reverse of the ROM.
- * Do not reorder. The factory is `new daBDonketu_c()` (was BigBully_Spawn).
- */
-/* Notes: TurnTowardPlayer, func_ov064_0211616c and
+/* Notes: TurnTowardPlayer, UpdateDeathSink and
  * UpdateModelAndShadow are daOts_c members (d_a_ots.cpp); 0211616c is
  * still named by address. InitResources leaves spawnPos.y unset when
  * DetectClsn misses, as the ROM does.
@@ -141,10 +135,10 @@ int daBDonketu_c::Render() {
     return 1;
 }
 
-/* Once func_ov064_0211616c reports nonzero: poof dust, and spawn the star
+/* Once UpdateDeathSink reports nonzero: poof dust, and spawn the star
  * (0x40 | mStarID) 100 units above the actor. */
 void daBDonketu_c::UpdateDeathState() {
-    int result = func_ov064_0211616c();
+    int result = UpdateDeathSink();
     if (result == 0)
         return;
     TriplePoofDust();

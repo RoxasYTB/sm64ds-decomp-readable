@@ -4,7 +4,7 @@
  * He idles until a Mario (actor 0xbf) touches him, then turns to face the
  * player and talks. His head tracks the closest player and he fades out at a
  * distance. A Toad tied to a star (low byte of mAngle.x) whose star is still
- * uncollected, while the player owns the star count data_ov085_0212f27c asks
+ * uncollected, while the player owns the star count sStarRequirements asks
  * for, says his base line, spawns POWER_STAR 0xb2 after the talk and only
  * then moves on to his next line. If the star is already collected or the
  * player has too few stars, InitResources starts him on the next line
@@ -43,7 +43,7 @@ struct BMD_File;
 /* The pointer-to-member state table, defined after the profile below.
    mwccarm leaves a file-scope variable's name unmangled in C++, so this
    names the ROM symbol as spelled. */
-extern daKinopio_c::State data_ov085_0212fe88[2];
+extern daKinopio_c::State sKinopioStates[2];
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daKinopio_c_AssetId {
@@ -52,7 +52,7 @@ enum daKinopio_c_AssetId {
     ASSET_KINOPIO_WAIT2_BCA = 0x035e
 };
 
-/* This TU's file handles, in the order the retail initializer (0x0212f2a8)
+/* This TU's file handles, in the order the retail initializer
    builds them. */
 ModelFile gKinopioModelFile(ASSET_KINOPIO_BMD);
 AnimFile gKinopioIdleAnimFile(ASSET_KINOPIO_WAIT1_BCA);
@@ -61,7 +61,7 @@ AnimFile gKinopioTalkAnimFile(ASSET_KINOPIO_WAIT2_BCA);
 extern "C" {
 
 /* ov085 statics */
-extern const u8 data_ov085_0212f27c[4] = {20, 40, 60, 0}; /* star-count requirement table */
+extern const u8 sStarRequirements[4] = {20, 40, 60, 0}; /* star-count requirement table */
 
 /* ov002 statics -- the three models the variant-1 Toad preloads */
 extern ModelFile data_ov002_0210da40;
@@ -92,8 +92,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 
 #pragma defer_codegen off
 
-/* ONE definition, TWO ROM functions (D1 at 0x02129020, D0 at 0x02129060;
- * the D2 the compiler also emits is homeless and discarded). The empty
+/* ONE definition, TWO ROM functions. The empty
  * body is one vptr store plus the member destructors in reverse
  * declaration order, then dActor_c's own; D0 adds the inline operator
  * delete through dActor_c. */
@@ -183,7 +182,7 @@ void daKinopio_c::St_Talk_Main()
     if (mTalkFinished == 0) {
         mTalkFinished = 1;
         if (mStarID != 0xff && IsStarCollectedInCurLevel(mStarID) == 0) {
-            if (NumStars() >= data_ov085_0212f27c[mStarReqIndex]) {
+            if (NumStars() >= sStarRequirements[mStarReqIndex]) {
                 starPos.x = mPos.x;
                 starPos.y = mPos.y;
                 starPos.z = mPos.z;
@@ -251,13 +250,13 @@ void daKinopio_c::SetState(s32 state)
 {
     mState = state;
     s32 index = mState;
-    (this->*data_ov085_0212fe88[index].init)();
+    (this->*sKinopioStates[index].init)();
 }
 
 void daKinopio_c::RunState()
 {
     s32 index = mState;
-    (this->*data_ov085_0212fe88[index].main)();
+    (this->*sKinopioStates[index].main)();
 }
 
 /* transforms[5] is the head bone. */
@@ -449,7 +448,7 @@ int daKinopio_c::Behavior()
  *
  * When it IS tied to a star, the dialogue id shifts by one unless the star is
  * already collected or the player has fewer stars than the table at
- * data_ov085_0212f27c requires -- which is how one Toad says different things
+ * sStarRequirements requires -- which is how one Toad says different things
  * before and after you have earned what he is guarding.
  *
  * Finally he is dropped onto the ground: a dBgCh_Gnd is aimed 0x14000 above his
@@ -495,7 +494,7 @@ int daKinopio_c::InitResources()
         case 0xaf9: mStarReqIndex = 2; break;
         }
         if (IsStarCollectedInCurLevel(mStarID) != 0 ||
-            NumStars() < data_ov085_0212f27c[mStarReqIndex]) {
+            NumStars() < sStarRequirements[mStarReqIndex]) {
             mMessageID++;
         }
     }
@@ -513,12 +512,6 @@ int daKinopio_c::InitResources()
     return 1;
 }
 
-/* The registry factory behind the KINOPIO profile: `return new` allocates
- * 0x210 (this class's sizeof) and installs this class's vtable.
- * Reconstructed source-style name: SM64DS proves daKinopio_c through RTTI,
- * allocation size, vtable identity and the KINOPIO registry profile; later
- * EAD lineage supplies classInit. The exact original spelling is not
- * preserved. Historical alias: Toad_Spawn. */
 daKinopio_c *daKinopio_c_classInit(void) {
     return new daKinopio_c();
 }
@@ -537,7 +530,7 @@ SpawnInfo<daKinopio_c> g_profile_KINOPIO = {
 };
 
 /* SetState and RunState index this by mState: 0 idles, 1 talks. */
-daKinopio_c::State data_ov085_0212fe88[2] = {
+daKinopio_c::State sKinopioStates[2] = {
     {&daKinopio_c::St_Idle_Init, &daKinopio_c::St_Idle_Main, "WAIT"},
     {&daKinopio_c::St_Talk_Init, &daKinopio_c::St_Talk_Main, "TALK"},
 };

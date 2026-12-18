@@ -3,20 +3,10 @@
  * The mole stays underground until the nearest daPly_c is 250..1500 units
  * away and it holds the turn, then emerges, throws, leaps, and dives,
  * passing the turn on. A group's knock-backs (mTimesHit) spawn a 1-Up
- * (actor 0x114) at 7. Behavior indexes data_ov080_02128438 by mState.
- *
- * daChoropu_c _ZTI 0x02127fbc, _ZTS 0x02127fc8, _ZTV 0x021280b0.
- * daChoro_Rock_c _ZTI 0x02127fb0, _ZTS 0x02127fd8, _ZTV 0x0212802c
- * (base dEnemyBase_c). Key functions are the empty out-of-line destructors
- * under defer_codegen off: each emits D1 then D0, D2 deadstripped.
- * .text 0x02123740..0x02124a20. The two classes are interleaved in ROM
- * order. Factories daChoro_Rock_c_classInit and daChoropu_c_classInit
- * are `return new`.
+ * (actor 0x114) at 7. Behavior indexes sChoropuStates by mState.
  */
 // leftovers:
-// - The matrix builder at 0x02124418 is daChoro_Rock_c's, not the mole's:
 //   its first argument is the rock. The two classes each have their own
-//   UpdateModelMatrix (daChoropu_c's is 0x021243d8).
 // - Throw's spawn id stays `py ? 0x137 : 0x137`.
 // - LAUND() in KnockUnderground keeps the cylinder flags, mFlags and
 //   mTimesHit addresses opaque.
@@ -76,7 +66,7 @@ extern AnimFile gChoropuEndAnimationFile;
 extern AnimFile gChoropuSearchAnimationFile;
 extern AnimFile gChoropuStartAnimationFile;
 extern AnimFile gChoropuThrowAnimationFile;
-extern ChoropuStateRow data_ov080_02128438[6];
+extern ChoropuStateRow sChoropuStates[6];
 
 #define LAUND(p) ((void*)(p))
 
@@ -89,7 +79,7 @@ extern const int data_ov080_021276c4[20] = {
     24, 32, 40, 48, 56, 68, 76, 80, 88, 94, 100, 100, 100, 100, 100, 100, 100, 100, 90, 80,
 };
 extern ModelFile gOneUpMushroomModelFile;
-extern SharedFilePtr *const data_ov080_0212766c[4] = {
+extern SharedFilePtr *const sChoropuAnimFiles[4] = {
     &gChoropuEndAnimationFile,
     &gChoropuSearchAnimationFile,
     &gChoropuStartAnimationFile,
@@ -609,8 +599,8 @@ void daChoro_Rock_c::UpdateModelMatrix() {
 
 /* Releases the shared model and animation files; never touches `this`: the model file
  * shared from ov002 (gOneUpMushroomModelFile), the mole model (gChoropuModelFile = file
- * 0x2d1), the rock model (021283c8 = 0x2d6), then the four animation slots through
- * data_ov080_0212766c (files 0x2d2, 0x2d3, 0x2d4, 0x2d5). */
+ * 0x2d1), the rock model (gRockModelFile = 0x2d6), then the four animation slots through
+ * sChoropuAnimFiles (files 0x2d2, 0x2d3, 0x2d4, 0x2d5). */
 s32 daChoropu_c::CleanupResources()
 {
     gOneUpMushroomModelFile.Release();
@@ -618,7 +608,7 @@ s32 daChoropu_c::CleanupResources()
     gRockModelFile.Release();
     int i = 0;
     do {
-        data_ov080_0212766c[i]->Release();
+        sChoropuAnimFiles[i]->Release();
         i++;
     } while (i < 4);
     return 1;
@@ -652,7 +642,7 @@ s32 daChoro_Rock_c::Render()
 s32 daChoropu_c::Behavior()
 {
     MakeVanishLuigiWork(mdCcAc_c);
-    (this->*data_ov080_02128438[mState].fn[0])();
+    (this->*sChoropuStates[mState].fn[0])();
     HandleCollision();
     UpdateModelMatrix();
     mdCcAc_c.Clear();
@@ -732,7 +722,7 @@ s32 daChoro_Rock_c::Behavior()
     return 1;
 }
 
-/* Loads the four animation files through data_ov080_0212766c, the ov002 shared model
+/* Loads the four animation files through sChoropuAnimFiles, the ov002 shared model
  * file, the rock model and the mole model (gChoropuModelFile, set on mAnmModel with
  * flags 1 and -1). Starts animation file 0x2d4 (gChoropuStartAnimationFile) with flags 0, speed
  * 1.0 (0x1000) from frame 0, and initialises the collision cylinder: radius 80 units
@@ -745,7 +735,7 @@ s32 daChoro_Rock_c::Behavior()
 s32 daChoropu_c::InitResources()
 {
     int i;
-    for (i = 0; i < 4; i++) dExtFrameCtrl_c::LoadFile(*data_ov080_0212766c[i]);
+    for (i = 0; i < 4; i++) dExtFrameCtrl_c::LoadFile(*sChoropuAnimFiles[i]);
     dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
     dExtSimpleModel_c::LoadFile(gRockModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gChoropuModelFile), 1, -1);
@@ -811,7 +801,7 @@ AnimFile gChoropuSearchAnimationFile(ASSET_CHOROPU_SEARCH_BCA);
 AnimFile gChoropuStartAnimationFile(ASSET_CHOROPU_START_BCA);
 AnimFile gChoropuThrowAnimationFile(ASSET_CHOROPU_THROW_BCA);
 
-ChoropuStateRow data_ov080_02128438[6] = {
+ChoropuStateRow sChoropuStates[6] = {
     {{&daChoropu_c::UpdateSetup}},     /* 0 daChoropu_ST_SETUP,      data_ov080_02127fa0 */
     {{&daChoropu_c::UpdateHidden}},    /* 1 daChoropu_ST_HIDDEN,     data_ov080_02127f88 */
     {{&daChoropu_c::UpdateEmerge}},    /* 2 daChoropu_ST_EMERGE,     data_ov080_02127fa8 */

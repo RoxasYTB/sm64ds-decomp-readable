@@ -18,9 +18,9 @@
  * deslop
  * Leftover: func_02012694 sound at mCamSpacePos (TalkingToPlayer_Init,
  *   OpenClose_Init / Main).
- * Leftover: POD VecFx32 for data_ov100_02148948 -- Vector3's inline
+ * Leftover: POD VecFx32 for sStarGateLocalSpeed -- Vector3's inline
  *   dtor is non-POD; a Vector3 BSS object would register in sinit.
- * Leftover: data_ov100_02148390 gate table.
+ * Leftover: sStarGateInfos gate table.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_star_gate_AssetId {
@@ -56,8 +56,8 @@ extern Vector3 data_020a0ebc;
 
 ModelFile gObjStargateModelFile(ASSET_OBJ_STARGATE_BMD);
 
-extern VecFx32 data_ov100_02148948;
-VecFx32 data_ov100_02148948;
+extern VecFx32 sStarGateLocalSpeed;
+VecFx32 sStarGateLocalSpeed;
 
 /* The declaration order in daStarGate_c fixes the BSS layout.  Definition
  * order fixes the compiler-generated initialization sequence recovered at
@@ -83,7 +83,7 @@ daStarGate_c::State daStarGate_c::ST_STAY_CLOSED = {
     &daStarGate_c::St_StayClosed_Main
 };
 
-daStarGateInfo data_ov100_02148390[] = {
+daStarGateInfo sStarGateInfos[] = {
     {12, 5, 28, 37}, {30, 6, 29, 38}, {50, 7, 30, 39}, {80, 8, 31, 36}};
 
 daStarGate_c *daStarGate_c_classInit();
@@ -101,7 +101,7 @@ daStarGate_c *daStarGate_c_classInit() {
 }
 
 /* InitResources keeps only param1's high halfword, the gate's index into
-   data_ov100_02148390, with a read through this accessor. A plain
+   sStarGateInfos, with a read through this accessor. A plain
    `param1 = param1 >> 16` lets 2004/b56 value-number both sides and
    materialise the +8 address once (0xac, one word longer than the
    cartridge's folded ldr/lsr/str). Same lever as daDoor_c::GetParam1. */
@@ -227,7 +227,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
     int isSpecial, notEnoughStars, isMario, messageID;
 
     if (IsInFrontOfPlayer(player)) {
-        entry = &data_ov100_02148390[param1];
+        entry = &sStarGateInfos[param1];
         isSpecial = entry->numStars == 0x50;
         notEnoughStars = NumStars() < entry->numStars;
         isMario = gSaveBlock.file.mCharacter == 0;
@@ -276,7 +276,7 @@ bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
 bool daStarGate_c::St_TalkingToPlayer_Main(daPly_c *player) {
     daDoor_c::UpdateKuppaMsgBgm();
     if (player->GetTalkState() == -1) {
-        if (data_ov100_02148390[param1].numStars == 0x50) {
+        if (sStarGateInfos[param1].numStars == 0x50) {
             TryOpenDoor(player);
         } else if (!IsInFrontOfPlayer(player)) {
             ChangeState(&ST_STAY_CLOSED, player);
@@ -296,7 +296,7 @@ bool daStarGate_c::St_Unlocking_Init(daPly_c *player) {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_Unlocking_Main(daPly_c *player) {
     if (!player->IsOpeningDoorWithStar()) {
-        daStarGateInfo *entry = &data_ov100_02148390[param1];
+        daStarGateInfo *entry = &sStarGateInfos[param1];
         s8 sh = entry->saveFlag;
         gSaveBlock.file.flags1 |= 0x8000 << sh;
         TryOpenDoor(player);
@@ -349,9 +349,9 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
     }
 
     vd = mHorzSpeed;
-    gy = data_ov100_02148948.y;
-    gz = data_ov100_02148948.z;
-    data_ov100_02148948.x = vd;
+    gy = sStarGateLocalSpeed.y;
+    gz = sStarGateLocalSpeed.z;
+    sStarGateLocalSpeed.x = vd;
     vec.x = vd;
     vec.z = gz;
     vec.y = gy;

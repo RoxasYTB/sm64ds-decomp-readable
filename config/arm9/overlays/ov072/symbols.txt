@@ -62,14 +62,14 @@ _ZN9daPgBby_c13OnYoshiTryEatEv kind:function(arm,size=0x8) addr:0x02120cfc
 _ZN9daPgBby_c12CheckRespawnEv kind:function(arm,size=0xd8) addr:0x02120d04
 _ZN9daPgBby_c15CheckNearMotherEv kind:function(arm,size=0x44) addr:0x02120ddc
 _ZN9daPgBby_c9CheckDiveEv kind:function(arm,size=0x30) addr:0x02120e20
-_ZN9daPgBby_c19func_ov072_02120e50Ev kind:function(arm,size=0xc4) addr:0x02120e50
+_ZN9daPgBby_c19CheckCarrierContactEv kind:function(arm,size=0xc4) addr:0x02120e50
 _ZN9daPgBby_c15GuardStepHeightEv kind:function(arm,size=0xc0) addr:0x02120f14
 _ZN9daPgBby_c19UpdateFloorAndWallsEP10dBgCh_Actr kind:function(arm,size=0xf0) addr:0x02120fd4
 _ZN9daPgBby_c20UpdateModelAndShadowEv kind:function(arm,size=0x1fc) addr:0x021210c4
-_ZN9daPgBby_c19func_ov072_021212c0Ev kind:function(arm,size=0xa8) addr:0x021212c0
-_ZN9daPgBby_c19func_ov072_02121368Ev kind:function(arm,size=0x174) addr:0x02121368
-_ZN9daPgBby_c19func_ov072_021214dcEv kind:function(arm,size=0x164) addr:0x021214dc
-_ZN9daPgBby_c19func_ov072_02121640Ev kind:function(arm,size=0x30) addr:0x02121640
+_ZN9daPgBby_c18StateSpatOutUpdateEv kind:function(arm,size=0xa8) addr:0x021212c0
+_ZN9daPgBby_c17StateSpatOutEnterEv kind:function(arm,size=0x174) addr:0x02121368
+_ZN9daPgBby_c16StateEatenUpdateEv kind:function(arm,size=0x164) addr:0x021214dc
+_ZN9daPgBby_c15StateEatenEnterEv kind:function(arm,size=0x30) addr:0x02121640
 _ZN9daPgBby_c23StateWalkToMotherUpdateEv kind:function(arm,size=0xe8) addr:0x02121670
 _ZN9daPgBby_c22StateWalkToMotherEnterEv kind:function(arm,size=0x54) addr:0x02121758
 _ZN9daPgBby_c15StateHeldUpdateEv kind:function(arm,size=0xe4) addr:0x021217ac
@@ -88,7 +88,7 @@ _ZN9daPgBby_c8BehaviorEv kind:function(arm,size=0x7c) addr:0x02121e08
 _ZN9daPgBby_c13InitResourcesEv kind:function(arm,size=0x11c) addr:0x02121e84
 _ZN9daPgBby_c13OnTurnIntoEggER7daPly_c kind:function(arm,size=0xc) addr:0x02121fa0
 _Z19daPgBby_c_classInitv kind:function(arm,size=0x50) addr:0x02121fac
-data_ov072_02121ffc kind:data(any) addr:0x02121ffc
+sBigSnowmanTextureSequenceFiles kind:data(any) addr:0x02121ffc
 gPenguinBabyAnimationFiles kind:data(any) addr:0x02122004
 __sinit_d_a_bg_snm_bdy.cpp kind:function(arm,size=0x1e0) addr:0x02122018
 __sinit_d_a_bg_snm_hed.cpp kind:function(arm,size=0x158) addr:0x021221f8
@@ -167,7 +167,7 @@ gdaBgSnwmnBigSnowmanHeadModelFile kind:bss addr:0x02122c48
 gdaBgSnwmnBigSnowmanSmileTextureSequenceFile kind:bss addr:0x02122c50
 @398 kind:bss addr:0x02122c58
 @399 kind:bss addr:0x02122c64
-data_ov072_02122c70 kind:bss addr:0x02122c70
+sBigSnowmanBodyOffset kind:bss addr:0x02122c70
 @397 kind:bss addr:0x02122c7c
 @396 kind:bss addr:0x02122c88
 gPenguinBabyDiveAnimationFile kind:bss addr:0x02122c94

@@ -9,7 +9,7 @@
  * - The state table keeps its address name.
  *   The file handles, the state table, both volumes and
  *   g_profile_PENGUIN_RACER are this TU's statics; mwcc emits their
- *   initializer, __sinit_d_a_pg_rcer.cpp (0x021127a4).
+ *   initializer, __sinit_d_a_pg_rcer.cpp.
  */
 
 #include "daPgRcer_c.h"
@@ -48,7 +48,7 @@ enum PgRcerAssetId {
     ASSET_PENGUIN_WALK_BCA = 0x0408
 };
 
-/* This TU's statics, in the order the retail initializer (0x021127a4)
+/* This TU's statics, in the order the retail initializer
    builds them. */
 ModelFile gOV019PenguinModelFile(ASSET_PENGUIN_BMD);
 AnimFile gOV019PenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA); /* idle */
@@ -62,20 +62,20 @@ TexSeqFile gOV019PenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP); /* lo
 TexSeqFile gPenguinSliderTextureSequenceFile(ASSET_PENGUIN_SLIDER_BTP);    /* race */
 TexSeqFile gOV019PenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP); /* neutral */
 
-extern SharedFilePtr *const data_ov019_0211277c[3] = {
+extern SharedFilePtr *const sPgRcerModelFiles[3] = {
     &gOV019PenguinAngryTextureSequenceFile,
     &gPenguinSliderTextureSequenceFile,
     &gOV019PenguinWait1TextureSequenceFile,
 };
 
-extern SharedFilePtr *const data_ov019_02112788[7] = {
+extern SharedFilePtr *const sPgRcerAnimFiles[7] = {
     &gOV019PenguinWait1AnimationFile, &gOV019PenguinWalkAnimationFile, &gPenguinJumpStAnimationFile,
     &gPenguinJumpEdAnimationFile,     &gPenguinDiveAnimationFile,      &gPenguinSliderAnimationFile,
     &gPenguinStandUpAnimationFile,
 };
 
 /* The six states, {init, behavior}; SetState installs one. */
-daPgRcerState data_ov019_0211356c[6] = {
+daPgRcerState sPgRcerStates[6] = {
     {&daPgRcer_c::InitStateWaitForMario, &daPgRcer_c::StateWaitForMario},
     {&daPgRcer_c::InitStateShowInitText, &daPgRcer_c::StateShowInitText},
     {&daPgRcer_c::InitStatePrepareForRace, &daPgRcer_c::StatePrepareForRace},
@@ -84,8 +84,8 @@ daPgRcerState data_ov019_0211356c[6] = {
     {&daPgRcer_c::InitStateShowFinalText, &daPgRcer_c::StateShowFinalText}};
 
 /* The finish volume and the cheat volume. */
-Vector3 data_ov019_021134e8(-0x18c28a1, -0x164c644, -0x18f1a11);
-Vector3 data_ov019_0211353c(-0x1290000, 0x600000, 0);
+Vector3 sRaceGoalPos(-0x18c28a1, -0x164c644, -0x18f1a11);
+Vector3 sRaceTalkPos(-0x1290000, 0x600000, 0);
 
 daPgRcer_c *daPgRcer_c_classInit() {
     return new daPgRcer_c();
@@ -106,10 +106,10 @@ int daPgRcer_c::InitResources()
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gOV019PenguinModelFile), 1, 1);
 
     for (i = 0; i < 7; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov019_02112788[i]);
+        dExtFrameCtrl_c::LoadFile(*sPgRcerAnimFiles[i]);
 
     for (int j = 0; j < 3; j++) {
-        SharedFilePtr *t = data_ov019_0211277c[j];
+        SharedFilePtr *t = sPgRcerModelFiles[j];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gOV019PenguinModelFile.filePtr,
                                  *(BTP_File *)t->filePtr);
@@ -169,14 +169,14 @@ int daPgRcer_c::CleanupResources()
 {
     gOV019PenguinModelFile.Release();
     for (int i = 0; i < 7; i++)
-        data_ov019_02112788[i]->Release();
+        sPgRcerAnimFiles[i]->Release();
     for (int i = 0; i < 3; i++)
-        data_ov019_0211277c[i]->Release();
+        sPgRcerModelFiles[i]->Release();
     return 1;
 }
 
 void daPgRcer_c::SetState(int state) {
-    mStateDesc = &data_ov019_0211356c[state];
+    mStateDesc = &sPgRcerStates[state];
     CallStateInit();
 }
 
@@ -408,7 +408,7 @@ int daPgRcer_c::StateRace() {
             }
             ApproachLinear(mHorzSpeed, val, 0x800);
         }
-        if (mPenguinFinished == 0 && Vec3_Dist(&data_ov019_021134e8, &mPos) < 0x190000) {
+        if (mPenguinFinished == 0 && Vec3_Dist(&sRaceGoalPos, &mPos) < 0x190000) {
             if (mPlayerFinished != 0) {
                 mPenguinWon = 0;
             } else {
@@ -429,10 +429,10 @@ int daPgRcer_c::StateRace() {
     }
 
     CheckFallCheat();
-    if (Vec3_Dist(&data_ov019_0211353c, &mTalkPlayer->mPos) < 0x280000) {
+    if (Vec3_Dist(&sRaceTalkPos, &mTalkPlayer->mPos) < 0x280000) {
         mPlayerCheated = 1;
     }
-    if (Vec3_Dist(&data_ov019_021134e8, &mTalkPlayer->mPos) < 0x190000) {
+    if (Vec3_Dist(&sRaceGoalPos, &mTalkPlayer->mPos) < 0x190000) {
         mPlayerFinished = 1;
     }
     return 1;

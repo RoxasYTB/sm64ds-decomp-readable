@@ -6,8 +6,8 @@
  * Function order is the reverse of the ROM's: mwccarm 2004/b56 emits one
  * .text section per function in reverse source order.
  *
- * S41: RTTI ov002:0x0210b000 names daSCoin_c; D1 0x020f03c4 size 0x30,
- * D0 0x020f03f4 size 0x44; no destructor body in this TU.
+ * S41: RTTI ov002:0x0210b000 names daSCoin_c; D1 daSCoin_c size 0x30,
+ * D0 daSCoin_c size 0x44; no destructor body in this TU.
  *
  * NOTES:
  * - SpawnStar copies the marker's position through an int * at its mPos.x:

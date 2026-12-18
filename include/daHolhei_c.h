@@ -23,7 +23,7 @@ struct daHolhei_c : dEnemyBase_c {
     dExtAnmModel_c mModel;     /* 0x300 */
     /* Current state record. Behavior calls its update PMF, when non-null,
        unless UpdateKillByInvincibleChar has already ended the frame.
-       InitResources enters data_ov062_0211dee0 through
+       InitResources enters sWalkState through
        ChangeState. */
     HolheiState *mState;       /* 0x364 */
     dExtShadowModel_c mShadowModel;  /* 0x368 */
@@ -62,7 +62,7 @@ struct daHolhei_c : dEnemyBase_c {
        this+0xc8, the same unnamed gap. */
     Matrix4x3   mHoldMtx;      /* 0x3fc */
     /* Behavior zeroes these. HomeCarryOffset homes them toward the two
-       Vector3s at data_ov062_0211df10 and hands them to UpdateCarry. */
+       Vector3s at sHolheiCarryOffsets and hands them to UpdateCarry. */
     Vector3 mCarryOffs; /* 0x42c */
 
     /* INLINE IS LOAD-BEARING. Out-of-line, mwccarm emits D0 before D1 plus
@@ -81,16 +81,16 @@ struct daHolhei_c : dEnemyBase_c {
     /* The ten state records in d_a_holhei.cpp hold these as {enter, update}:
        _Init is slot 0, _Main is slot 1. Declared below in the handlers' own
        ascending-address order, which is the record each pair belongs to:
-         St_Throw_*      data_ov062_0211deb0
-         St_LiftLoop_*   data_ov062_0211de80
-         St_Lift_*       data_ov062_0211def0
-         St_Thrown_*     data_ov062_0211dec0
-         St_Grabbed_*    data_ov062_0211dea0
-         St_Charge_*     data_ov062_0211de90
-         St_SlopeTurn_*  data_ov062_0211de70
-         St_WallTurn_*   data_ov062_0211df00
-         St_Walk_*       data_ov062_0211dee0  -- InitResources enters this one
-         St_TurnHome_*   data_ov062_0211ded0
+         St_Throw_*      sThrowState
+         St_LiftLoop_*   sLiftLoopState
+         St_Lift_*       sLiftState
+         St_Thrown_*     sHolheiThrownState
+         St_Grabbed_*    sGrabbedState
+         St_Charge_*     sChargeState
+         St_SlopeTurn_*  sSlopeTurnState
+         St_WallTurn_*   sWallTurnState
+         St_Walk_*       sWalkState  -- InitResources enters this one
+         St_TurnHome_*   sTurnHomeState
        Every one returns 1. The state names are coined. */
     int St_Throw_Main();
     int St_Throw_Init();

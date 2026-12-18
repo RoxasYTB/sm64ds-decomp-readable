@@ -279,7 +279,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov020_02114828",
+      "symbol": "sBookPushOrder",
       "address": "0x02114828",
       "size": "0x4",
       "binding": "STB_GLOBAL",

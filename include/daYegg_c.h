@@ -123,11 +123,11 @@ struct daYegg_c : dEnemyBase_c {
     u8  mPayoutIdx;                             /* 0x420 */
     u8  mPayoutDone[5];                         /* 0x421 */
     u8  mBurstDone;                             /* 0x426 -- set at the end of
-                                                   func_ov002_020edca4, which returns at
+                                                   BurstAndPayOut, which returns at
                                                    once if it is already set */
     s8 mStarSlot;                               /* 0x427 -- dActor_c::TrackStar's answer,
                                                    the same shape as daIDonketu_c's */
-    /* param1 >> 4. Bits 0-1: the variant func_ov002_020ec654 tests. Bits 2-5:
+    /* param1 >> 4. Bits 0-1: the variant IsEvenParamVariant tests. Bits 2-5:
        how many coins GetCoinPayoutCount pays. Bit 6: pays a blue coin
        (HasBlueCoinPayout). Bit 7: pays the tracked star (HasStarPayout). */
     u8  mParamHigh;                             /* 0x428 */
@@ -137,12 +137,12 @@ struct daYegg_c : dEnemyBase_c {
 
     /* The ROM records no English name for any method. The hooks take the
        daYegg_State names in the EnterX/ExecuteX spelling of daBasabasa_c and
-       daBbl_c; func_ov002_020ec654 keeps its address, because what its two
+       daBbl_c; IsEvenParamVariant keeps its address, because what its two
        egg variants are is not recovered. */
     int HasStarPayout();
     int HasBlueCoinPayout();
     unsigned char GetCoinPayoutCount();
-    int func_ov002_020ec654();
+    int IsEvenParamVariant();
     void HandleWallHit(int arg);
     void PayOut();
     void SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading);
@@ -157,8 +157,8 @@ struct daYegg_c : dEnemyBase_c {
     void ExecuteFollowPlayer();
     void EnterFollowPlayer();
     void RunState();
-    void func_ov002_020ed63c(int i);
-    void func_ov002_020edca4();
+    void ChangeYeggState(int i);
+    void BurstAndPayOut();
     int IsStalled();
     void UpdateTilt();
     void UpdateShadow();

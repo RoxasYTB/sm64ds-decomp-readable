@@ -309,7 +309,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x449 animation handle"
     },
     {
-      "symbol": "data_ov100_02148a1c",
+      "symbol": "sFishStates",
       "address": "0x02148a1c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
@@ -1180,7 +1180,7 @@
       "source": "0x02147d5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148a1c",
+      "symbol": "sFishStates",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148a1c"
@@ -1388,14 +1388,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov100_021473a4",
+      "symbol": "sFishModelFiles",
       "address": "0x021473a4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "model handles indexed by mModelIndex"
     },
     {
-      "symbol": "data_ov100_021473b0",
+      "symbol": "sFishSwimAnimationFiles",
       "address": "0x021473b0",
       "size": "0xc",
       "binding": "STB_GLOBAL",

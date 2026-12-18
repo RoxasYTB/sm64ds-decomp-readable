@@ -17,8 +17,8 @@
  * - InitResources allocates each node with a plain `new TreeNode`: the
  *   null test and dCcPos_c's C1 call the ROM makes are that expression's
  *   own, so the node's collision cylinder needs no explicit construction.
- * - data_ov002_02110a48 / data_ov002_0210abb8 / g_profile_TREE: overlay
- *   bss/data owns them (S14); this TU's delinks span is .text-only.
+ * - sTreeListByVariant / sTreeModelFileIds / g_profile_TREE: overlay
+ *   bss/data owns them; this file's delinks span is .text-only.
  * - gClipper / gViewMtx: arm9 bss, the dClipper singleton and the
  *   live view matrix it clips against (CopyToViewMat's object); read here,
  *   owned elsewhere.
@@ -63,8 +63,8 @@ enum {
     kOpacityFull = 31,
 };
 
-TreeNode *data_ov002_02110a48[kNumVariants];
-u16 data_ov002_0210abb8[] = {0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10};
+TreeNode *sTreeListByVariant[kNumVariants];
+u16 sTreeModelFileIds[] = {0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10};
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern dCamera_c *gCamera;
@@ -94,9 +94,9 @@ int daTree_c::InitResources()
 
     if (variant >= kMaxVariant)
         variant = kMaxVariant;
-    slot = &data_ov002_02110a48[variant];
+    slot = &sTreeListByVariant[variant];
     if (*slot == 0)
-        mModel[variant].LoadAndSetFile(data_ov002_0210abb8[variant], 1, 1);
+        mModel[variant].LoadAndSetFile(sTreeModelFileIds[variant], 1, 1);
     node = new TreeNode;
     node->pos.x = mPos.x;
     node->pos.y = mPos.y;
@@ -115,7 +115,7 @@ int daTree_c::InitResources()
 
 int daTree_c::Behavior()
 {
-    TreeNode **slot = data_ov002_02110a48;
+    TreeNode **slot = sTreeListByVariant;
     int i;
 
     for (i = 0; i < kNumVariants; i++) {
@@ -133,7 +133,7 @@ int daTree_c::Behavior()
 int daTree_c::Render()
 {
     dCamera_c *cam = gCamera;
-    TreeNode **slot = data_ov002_02110a48;
+    TreeNode **slot = sTreeListByVariant;
     dExtSimpleModel_c *model = mModel;
     int i;
 
@@ -175,7 +175,7 @@ void daTree_c::OnPendingDestroy()
 int daTree_c::CleanupResources()
 {
     dExtSimpleModel_c *model = mModel;
-    TreeNode **slot = data_ov002_02110a48;
+    TreeNode **slot = sTreeListByVariant;
     int i;
 
     for (i = 0; i < kNumVariants; i++) {

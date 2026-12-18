@@ -16,18 +16,6 @@
  * mStarRockOut when it falls. mTrackStarID is the signed TrackStar slot,
  * mStarID the star index (0xff when there is none).
  *
- * #pragma defer_codegen off stays above the includes. The out-of-line
- * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS, and the
- * pragma lays .text down D1, D0, then a D2 the cartridge does not keep.
- * daGrock_c_classInit (historical alias RollingRock_Spawn, folded in from
- * fold-lane-c-0929) is now the last function in the file, appended after
- * InitResources in ROM order; it hand-called fBase_c::operator new(968),
- * dEnemyBase_c::dEnemyBase_c(), stored _ZTV9daGrock_c, then dExtSimpleModel_c, then
- * dExtShadowModel_c, then dCcAcPos_c, then dBgCh_Actr in field order. daGrock_c
- * declares no constructor of its own, so the compiler-synthesized default
- * constructor emits exactly that sequence, and the factory is now
- * `return new daGrock_c();`. g_profile_GORO_ROCK is still not in this TU.
- *
  * Notes (measured spellings that do not match):
  * - SpawnStar: one UntrackAndSpawnStar with a chosen mode size-DIFFs
  *   (999 words). The two call sites, mode 2 and mode 4, match.
@@ -67,7 +55,7 @@ enum {
 };
 
 /* arm9 C helper with no shared header. func_02012694 has the same body as
- * Sound::PlayBank3 (0x02012664); the ROM calls this copy. */
+ * Sound::PlayBank3; the ROM calls this copy. */
 
 extern void func_02012694(unsigned int id, const Vector3 *pos);
 
@@ -374,10 +362,6 @@ int daGrock_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daGrock_c through RTTI,
- * allocation size, vtable identity, and the GORO_ROCK registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: RollingRock_Spawn. */
 daGrock_c *daGrock_c_classInit() {
     return new daGrock_c();
 }

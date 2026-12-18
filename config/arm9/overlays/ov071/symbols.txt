@@ -136,11 +136,11 @@ g_profile_EYEKUN_BEAM kind:data(any) addr:0x02122dc4 ambiguous
 _ZTV8daEyBm_c kind:data(any) addr:0x02122de8
 data_ov071_02122e64 kind:data(any) addr:0x02122e64
 data_ov071_02122e6c kind:data(any) addr:0x02122e6c
-data_ov071_02122e74 kind:data(any) addr:0x02122e74
+sWaitInitPmf kind:data(any) addr:0x02122e74
 data_ov071_02122e78 kind:data(any) addr:0x02122e78 ambiguous
-data_ov071_02122e7c kind:data(any) addr:0x02122e7c
-data_ov071_02122e84 kind:data(any) addr:0x02122e84
-data_ov071_02122e8c kind:data(any) addr:0x02122e8c
+sStandUpMainPmf kind:data(any) addr:0x02122e7c
+sStandUpInitPmf kind:data(any) addr:0x02122e84
+sWaitMainPmf kind:data(any) addr:0x02122e8c
 _ZTI13daObjCasket_c kind:data(any) addr:0x02122e94
 _ZTS13daObjCasket_c kind:data(any) addr:0x02122ea0
 g_profile_CASKET kind:data(any) addr:0x02122eb0 ambiguous
@@ -151,7 +151,7 @@ gSpiderModelFile kind:bss addr:0x02122f80
 gSpiderWalkAnimationFile kind:bss addr:0x02122f88
 @503 kind:bss addr:0x02122f90
 @502 kind:bss addr:0x02122f9c
-data_ov071_02122fa8 kind:bss addr:0x02122fa8
+sSpdStates kind:bss addr:0x02122fa8
 gEyknCloseTextureSequenceFile kind:bss addr:0x02123038
 gEyknOpenTextureSequenceFile kind:bss addr:0x02123040
 gEyknDeathAnimationFile kind:bss addr:0x02123048
@@ -162,7 +162,7 @@ data_ov071_0212306c kind:bss addr:0x0212306c ambiguous
 @184 kind:bss addr:0x02123070
 @185 kind:bss addr:0x0212307c
 gEyknStates kind:bss addr:0x02123088
-data_ov071_021230b8 kind:bss addr:0x021230b8
+sEyBmColliderOffset kind:bss addr:0x021230b8
 @660 kind:bss addr:0x021230c4
 data_ov071_021230d0 kind:bss addr:0x021230d0
 data_ov071_021230d8 kind:bss addr:0x021230d8

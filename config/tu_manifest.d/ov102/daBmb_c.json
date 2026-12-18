@@ -299,13 +299,13 @@
       "evidence": "ROM typeinfo record; base pointer is 0x021081c0 = _ZTI12dEnemyBase_c"
     },
     {
-      "symbol": "data_ov102_0214e514",
+      "symbol": "sThrowHorzSpeeds",
       "address": "0x0214e514",
       "size": "0x10",
       "evidence": "4-word launch-speed table (Quad); read by BeginThrown, referenced from 0x0214bcbc in this TU's text"
     },
     {
-      "symbol": "data_ov102_0214e524",
+      "symbol": "sThrowVertSpeeds",
       "address": "0x0214e524",
       "size": "0x10",
       "evidence": "4-word launch-speed table (Quad); read by BeginThrown, referenced from 0x0214bcc0 in this TU's text"

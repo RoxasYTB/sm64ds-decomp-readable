@@ -39,7 +39,7 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     /* What mCurrentState points at: two member-function pointers.
        SetState calls mInit (when set) as it installs the state;
        Behavior calls mMain (when set). The one state's pair is
-       InitState0 / State0 (data_ov002_02111190). */
+       InitState0 / State0 (sPropellerHeyhoFireState). */
     struct State {
         int (daPropeller_Heyho_Fire_c::*mInit)(); /* 0x00 */
         int (daPropeller_Heyho_Fire_c::*mMain)(); /* 0x08 */

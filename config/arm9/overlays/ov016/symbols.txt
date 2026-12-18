@@ -164,7 +164,7 @@ _ZTI9daMoray_c kind:data(any) addr:0x021148d4
 g_profile_MORAY kind:data(any) addr:0x021148e0 ambiguous
 data_ov016_021148f0 kind:data(any) addr:0x021148f0 ambiguous
 data_ov016_021148fc kind:data(word[3]) addr:0x021148fc
-data_ov016_02114908 kind:data(any) addr:0x02114908
+sMorayRenderSteps kind:data(any) addr:0x02114908
 _ZTV9daMoray_c kind:data(any) addr:0x02114958
 data_ov016_021149d4 kind:data(any) addr:0x021149d4
 _ZTI14daObjKi_Fune_c kind:data(any) addr:0x021149dc
@@ -191,15 +191,15 @@ gMoraySwimStartAnimationFile kind:bss addr:0x02114d28
 gMoraySwimAnimationFile kind:bss addr:0x02114d30
 gMorayModelFile kind:bss addr:0x02114d38
 @1093 kind:bss addr:0x02114d40
-data_ov016_02114d4c kind:bss addr:0x02114d4c
+sMorayCylinderOffset kind:bss addr:0x02114d4c
 @1090 kind:bss addr:0x02114d58
 @1091 kind:bss addr:0x02114d64
 @1092 kind:bss addr:0x02114d70
-data_ov016_02114d7c kind:bss addr:0x02114d7c
-data_ov016_02114d8c kind:bss addr:0x02114d8c
-data_ov016_02114d9c kind:bss addr:0x02114d9c
-data_ov016_02114dac kind:bss addr:0x02114dac
-data_ov016_02114dbc kind:bss addr:0x02114dbc
+sRetreatState kind:bss addr:0x02114d7c
+sDenWaitState kind:bss addr:0x02114d8c
+sLungeState kind:bss addr:0x02114d9c
+sSwimOutState kind:bss addr:0x02114dac
+sPathSwimState kind:bss addr:0x02114dbc
 gKiFuneDownACollisionFile kind:bss addr:0x02114dcc
 gKiFuneUpModelFile kind:bss addr:0x02114dd4
 gKiFuneUpCollisionFile kind:bss addr:0x02114ddc

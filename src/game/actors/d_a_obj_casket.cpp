@@ -46,10 +46,10 @@ struct CasketState {
 
 /* Pointer-to-member descriptors the initializer copies into the state
  * table, and the state names (all ROM .data, owned by no TU). */
-extern StateFunc data_ov071_02122e74;
-extern StateFunc data_ov071_02122e7c;
-extern StateFunc data_ov071_02122e84;
-extern StateFunc data_ov071_02122e8c;
+extern StateFunc sWaitInitPmf;
+extern StateFunc sStandUpMainPmf;
+extern StateFunc sStandUpInitPmf;
+extern StateFunc sWaitMainPmf;
 extern char data_ov071_02122e64[];
 extern char data_ov071_02122e6c[];
 /* The state table, indexed by mState. Defined at the end of this file. */
@@ -259,6 +259,6 @@ char data_ov071_02122e64[8] = "WAIT";
 char data_ov071_02122e6c[8] = "STANDUP";
 
 CasketState data_ov071_02122ecc[] = {
-    {data_ov071_02122e74, data_ov071_02122e8c, data_ov071_02122e64},
-    {data_ov071_02122e84, data_ov071_02122e7c, data_ov071_02122e6c},
+    {sWaitInitPmf, sWaitMainPmf, data_ov071_02122e64},
+    {sStandUpInitPmf, sStandUpMainPmf, data_ov071_02122e6c},
 };

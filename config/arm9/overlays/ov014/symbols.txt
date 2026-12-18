@@ -151,40 +151,40 @@ data_ov014_021143fc kind:data(any) addr:0x021143fc ambiguous
 data_ov014_02114458 kind:data(any) addr:0x02114458 ambiguous
 data_ov014_02114498 kind:data(any) addr:0x02114498 ambiguous
 data_ov014_0211454c kind:data(any) addr:0x0211454c ambiguous
-data_ov014_02114558 kind:data(any) addr:0x02114558
+sWanwanShutterClpsBlock kind:data(any) addr:0x02114558
 data_ov014_02114568 kind:data(any) addr:0x02114568 ambiguous
 data_ov014_02114578 kind:data(any) addr:0x02114578
 data_ov014_02114598 kind:data(any) addr:0x02114598 ambiguous
 _ZTI14daObjBSwdoor_c kind:data(any) addr:0x021145b8
-data_ov014_021145c4 kind:data(any) addr:0x021145c4
+sSwitchDoorResources kind:data(any) addr:0x021145c4
 _ZTS14daObjBSwdoor_c kind:data(any) addr:0x021145d0
 g_profile_SWITCHDOOR kind:data(any) addr:0x021145e4 ambiguous
 _ZTV14daObjBSwdoor_c kind:data(any) addr:0x02114608
 data_ov014_0211462c kind:data(any) addr:0x0211462c ambiguous
-data_ov014_02114688 kind:data(any) addr:0x02114688
-data_ov014_02114690 kind:data(any) addr:0x02114690
-data_ov014_02114698 kind:data(any) addr:0x02114698
-data_ov014_021146a0 kind:data(any) addr:0x021146a0
-data_ov014_021146a8 kind:data(any) addr:0x021146a8
-data_ov014_021146b0 kind:data(any) addr:0x021146b0
-data_ov014_021146b8 kind:data(any) addr:0x021146b8
-data_ov014_021146c0 kind:data(any) addr:0x021146c0
-data_ov014_021146c8 kind:data(any) addr:0x021146c8
-data_ov014_021146d0 kind:data(any) addr:0x021146d0
-data_ov014_021146d8 kind:data(any) addr:0x021146d8
-data_ov014_021146e0 kind:data(any) addr:0x021146e0
-data_ov014_021146e8 kind:data(any) addr:0x021146e8
-data_ov014_021146f0 kind:data(any) addr:0x021146f0
-data_ov014_021146f8 kind:data(any) addr:0x021146f8
-data_ov014_02114700 kind:data(any) addr:0x02114700
-data_ov014_0211470c kind:data(any) addr:0x0211470c
+sWalkStateName kind:data(any) addr:0x02114688
+sWaitStateName kind:data(any) addr:0x02114690
+sAttackStateName kind:data(any) addr:0x02114698
+sStateAttackMainPmf kind:data(any) addr:0x021146a0
+sStateAttackInitPmf kind:data(any) addr:0x021146a8
+sStateEscapeDemoMainPmf kind:data(any) addr:0x021146b0
+sStateWaitMainPmf kind:data(any) addr:0x021146b8
+sStateWalkMainPmf kind:data(any) addr:0x021146c0
+sStateBombDamageMainPmf kind:data(any) addr:0x021146c8
+sStateGiantDamageMainPmf kind:data(any) addr:0x021146d0
+sStateBombDamageInitPmf kind:data(any) addr:0x021146d8
+sStateWaitInitPmf kind:data(any) addr:0x021146e0
+sStateGiantDamageInitPmf kind:data(any) addr:0x021146e8
+sStateWalkInitPmf kind:data(any) addr:0x021146f0
+sStateEscapeDemoInitPmf kind:data(any) addr:0x021146f8
+sWanwanContactOffset kind:data(any) addr:0x02114700
+sEscapeDemoStateName kind:data(any) addr:0x0211470c
 _ZTI10daWanwan_c kind:data(any) addr:0x02114718
-data_ov014_02114724 kind:data(any) addr:0x02114724
-data_ov014_02114730 kind:data(any) addr:0x02114730
+sBombDamageStateName kind:data(any) addr:0x02114724
+sGiantDamageStateName kind:data(any) addr:0x02114730
 _ZTS10daWanwan_c kind:data(any) addr:0x02114740
 g_profile_WANWAN kind:data(any) addr:0x02114750 ambiguous
 data_ov014_02114768 kind:data(any) addr:0x02114768 ambiguous
-data_ov014_0211476c kind:data(any) addr:0x0211476c
+sWanwanStates kind:data(any) addr:0x0211476c
 data_ov014_021147e4 kind:data(any) addr:0x021147e4 ambiguous
 _ZTV10daWanwan_c kind:data(any) addr:0x021147ec
 data_ov014_02114824 kind:data(any) addr:0x02114824 ambiguous
@@ -203,10 +203,10 @@ gBAnaShutterCollisionFile kind:bss addr:0x02114940
 gBAnaShutterModelFile kind:bss addr:0x02114948
 @636 kind:bss addr:0x02114950
 @633 kind:bss addr:0x0211495c
-data_ov014_02114968 kind:bss addr:0x02114968
-data_ov014_02114970 kind:bss addr:0x02114970
-data_ov014_02114978 kind:bss addr:0x02114978
-data_ov014_02114980 kind:bss addr:0x02114980
+gWanwanModelFile kind:bss addr:0x02114968
+gWanwanAttackAnimationFile kind:bss addr:0x02114970
+gWanwanChainModelFile kind:bss addr:0x02114978
+gWanwanWaitAnimationFile kind:bss addr:0x02114980
 @1165 kind:bss addr:0x02114988
 @1166 kind:bss addr:0x02114994
 @1167 kind:bss addr:0x021149a0

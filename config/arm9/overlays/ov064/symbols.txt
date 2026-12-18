@@ -3,7 +3,7 @@ _ZN7daOts_cD0Ev kind:function(arm,size=0x5c) addr:0x02115f28
 _ZN7daOts_c16OnAimedAtWithEggEv kind:function(arm,size=0x14) addr:0x02115f84
 _ZN7daOts_c17SpawnHitParticlesEPc kind:function(arm,size=0x178) addr:0x02115f98
 _ZN7daOts_c16TurnTowardPlayerEs kind:function(arm,size=0x5c) addr:0x02116110
-_ZN7daOts_c19func_ov064_0211616cEv kind:function(arm,size=0xb4) addr:0x0211616c
+_ZN7daOts_c15UpdateDeathSinkEv kind:function(arm,size=0xb4) addr:0x0211616c
 _ZN7daOts_c15CheckFloorDeathEv kind:function(arm,size=0x128) addr:0x02116220
 _ZN7daOts_c14PlayDeathSoundEv kind:function(arm,size=0x14) addr:0x02116348
 _ZN7daOts_c17PlayShellHitSoundEv kind:function(arm,size=0x4) addr:0x0211635c
@@ -111,7 +111,7 @@ _ZN18daWater_Hakidasi_cD0Ev kind:function(arm,size=0x4c) addr:0x02119368
 _ZN18daWater_Hakidasi_c6State0Ev kind:function(arm,size=0x448) addr:0x021193b4
 _ZN18daWater_Hakidasi_c10InitState0Ev kind:function(arm,size=0x30) addr:0x021197fc
 _ZN18daWater_Hakidasi_c8SetStateEPNS_5StateE kind:function(arm,size=0x50) addr:0x0211982c
-_ZN18daWater_Hakidasi_c19func_ov064_0211987cEv kind:function(arm,size=0x4) addr:0x0211987c
+_ZN18daWater_Hakidasi_c17EmptyHakidasiStepEv kind:function(arm,size=0x4) addr:0x0211987c
 _ZN18daWater_Hakidasi_c16CleanupResourcesEv kind:function(arm,size=0x30) addr:0x02119880
 _ZN18daWater_Hakidasi_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x021198b0
 _ZN18daWater_Hakidasi_c6RenderEv kind:function(arm,size=0x8) addr:0x021198b4
@@ -325,8 +325,8 @@ gFlKomaUModelFile kind:bss addr:0x0211c790
 gFlKomaUCollisionFile kind:bss addr:0x0211c798
 @167 kind:bss addr:0x0211c7a0
 @168 kind:bss addr:0x0211c7ac
-data_ov064_0211c7b8 kind:bss addr:0x0211c7b8
-data_ov064_0211c7c8 kind:bss addr:0x0211c7c8
+sFountainState kind:bss addr:0x0211c7b8
+sJumpState kind:bss addr:0x0211c7c8
 gFl1408ModelFile kind:bss addr:0x0211c7d8
 gFl1406ModelFile kind:bss addr:0x0211c7e0
 gFl1402ModelFile kind:bss addr:0x0211c7e8
@@ -358,9 +358,9 @@ gFl1413ModelFile kind:bss addr:0x0211c848
 @1 kind:bss addr:0x0211c8ec
 @2 kind:bss addr:0x0211c8f8
 data_ov064_0211c904 kind:bss addr:0x0211c904
-data_ov064_0211c934 kind:bss addr:0x0211c934
-data_ov064_0211c944 kind:bss addr:0x0211c944
-data_ov064_0211c954 kind:bss addr:0x0211c954
+sHakidasiState kind:bss addr:0x0211c934
+sPassedState kind:bss addr:0x0211c944
+sActiveState kind:bss addr:0x0211c954
 data_ov064_0211c964 kind:bss addr:0x0211c964
 data_ov064_0211c96c kind:bss addr:0x0211c96c
 @618 kind:bss addr:0x0211c974

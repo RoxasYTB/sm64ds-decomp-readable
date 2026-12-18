@@ -64,10 +64,10 @@ _ZN14daObjBk_Kabe_c8BehaviorEv kind:function(arm,size=0xf0) addr:0x021273a4
 _ZN14daObjBk_Kabe_c13InitResourcesEv kind:function(arm,size=0xe8) addr:0x02127494
 _Z34daObjBk_Kabe_c_classInit_BK_KABE01v kind:function(arm,size=0x30) addr:0x0212757c
 _Z34daObjBk_Kabe_c_classInit_BK_KABE00v kind:function(arm,size=0x30) addr:0x021275ac
-data_ov079_021275dc kind:data(any) addr:0x021275dc
-data_ov079_021275e4 kind:data(any) addr:0x021275e4
-data_ov079_021275ec kind:data(any) addr:0x021275ec
-data_ov079_02127600 kind:data(any) addr:0x02127600
+sWalkSpeedByKind kind:data(any) addr:0x021275dc
+sFallSpeedByKind kind:data(any) addr:0x021275e4
+sBattanAnimationFiles kind:data(any) addr:0x021275ec
+sBattanKingAnimationFiles kind:data(any) addr:0x02127600
 __sinit_d_a_btn.cpp kind:function(arm,size=0x3bc) addr:0x02127618
 __sinit_d_a_klr.cpp kind:function(arm,size=0x3c) addr:0x021279d4
 __sinit_d_a_obj_bk_killerdai.cpp kind:function(arm,size=0xbc) addr:0x02127a10
@@ -76,14 +76,14 @@ __sinit_d_a_obj_bk_kabe.cpp kind:function(arm,size=0xbc) addr:0x02127acc
 .p__sinit_d_a_klr.cpp kind:data(word) addr:0x02127b8c
 .p__sinit_d_a_obj_bk_killerdai.cpp kind:data(word) addr:0x02127b90
 .p__sinit_d_a_obj_bk_kabe.cpp kind:data(word) addr:0x02127b94
-data_ov079_02127ba0 kind:data(any) addr:0x02127ba0
+sBattanClpsBlock kind:data(any) addr:0x02127ba0
 data_ov079_02127bc0 kind:data(any) addr:0x02127bc0
 data_ov079_02127bc8 kind:data(any) addr:0x02127bc8
 data_ov079_02127bd0 kind:data(any) addr:0x02127bd0
 data_ov079_02127bd8 kind:data(any) addr:0x02127bd8
 data_ov079_02127be0 kind:data(any) addr:0x02127be0
 data_ov079_02127be8 kind:data(any) addr:0x02127be8
-data_ov079_02127bf0 kind:data(any) addr:0x02127bf0
+sBtnCollisionFiles kind:data(any) addr:0x02127bf0
 data_ov079_02127bf8 kind:data(any) addr:0x02127bf8
 data_ov079_02127c00 kind:data(any) addr:0x02127c00
 data_ov079_02127c08 kind:data(any) addr:0x02127c08
@@ -95,7 +95,7 @@ _ZTI7daBtn_c kind:data(any) addr:0x02127c34
 g_profile_BATANKING kind:data(any) addr:0x02127c40 ambiguous
 g_profile_BATAN kind:data(any) addr:0x02127c5c ambiguous
 _ZTV7daBtn_c kind:data(any) addr:0x02127c80
-data_ov079_02127cfc kind:data(any) addr:0x02127cfc
+sTipLiftCurve kind:data(any) addr:0x02127cfc
 data_ov079_02127e7c kind:data(any) addr:0x02127e7c
 @655 kind:data(any) addr:0x02127e9c
 @653 kind:data(any) addr:0x02127ea4
@@ -150,8 +150,8 @@ gBattanKingWalkstartAnimationFile kind:bss addr:0x021281b8
 @699 kind:bss addr:0x0212825c
 @687 kind:bss addr:0x02128268
 @643 kind:bss addr:0x02128274
-data_ov079_02128280 kind:bss addr:0x02128280
-data_ov079_021282e0 kind:bss addr:0x021282e0
+sBtnStates kind:bss addr:0x02128280
+sKlrStates kind:bss addr:0x021282e0
 data_ov079_021282f0 kind:bss addr:0x021282f0
 gBkKillerDaiCollisionFile kind:bss addr:0x021282f8
 data_ov079_02128300 kind:bss addr:0x02128300

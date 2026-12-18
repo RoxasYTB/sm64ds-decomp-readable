@@ -180,14 +180,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov064_0211c7b8",
+      "symbol": "sFountainState",
       "address": "0x0211c7b8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "fountain state table; two pointer-to-member pairs copied from 0x0211bea0 and 0x0211be90"
     },
     {
-      "symbol": "data_ov064_0211c7c8",
+      "symbol": "sJumpState",
       "address": "0x0211c7c8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -635,7 +635,7 @@
       "source": "0x0211b1cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c7b8",
+      "symbol": "sFountainState",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c7b8"
@@ -645,7 +645,7 @@
       "source": "0x0211b1d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c7c8",
+      "symbol": "sJumpState",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c7c8"

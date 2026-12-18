@@ -37,10 +37,10 @@ extern MipKeyState data_ov085_0213072c;
 
 /* PMF literals in unowned .data; the initializer copies them pairwise
  * into the two state records below. */
-extern MipKeyPMF data_ov085_02130184;
-extern MipKeyPMF data_ov085_0213018c;
-extern MipKeyPMF data_ov085_0213017c;
-extern MipKeyPMF data_ov085_02130174;
+extern MipKeyPMF sStateLooseEnterPmf;
+extern MipKeyPMF sStateLoosePmf;
+extern MipKeyPMF sStateCarriedEnterPmf;
+extern MipKeyPMF sStateCarriedPmf;
 
 #pragma defer_codegen off
 
@@ -319,5 +319,5 @@ extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_c
 /* Static-init globals (was the handwritten __sinit_ov085_0212f9bc shard).
  * Each 16-byte state record takes its enter/execute PMFs from the .data
  * literals above. */
-MipKeyState data_ov085_0213071c = {data_ov085_02130184, data_ov085_0213018c};
-MipKeyState data_ov085_0213072c = {data_ov085_0213017c, data_ov085_02130174};
+MipKeyState data_ov085_0213071c = {sStateLooseEnterPmf, sStateLoosePmf};
+MipKeyState data_ov085_0213072c = {sStateCarriedEnterPmf, sStateCarriedPmf};

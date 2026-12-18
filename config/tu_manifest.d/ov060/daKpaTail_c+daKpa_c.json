@@ -628,14 +628,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov060_02119264",
+      "symbol": "sHealthByVariant",
       "address": "0x02119264",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "health by variant, four bytes"
     },
     {
-      "symbol": "data_ov060_02119268",
+      "symbol": "sStateKeepsOnStage",
       "address": "0x02119268",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -665,7 +665,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov060_0211a4e0",
+      "symbol": "sIntroTalkMessages",
       "address": "0x0211a4e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",

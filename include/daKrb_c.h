@@ -55,7 +55,7 @@ struct daKrb_c : dCapEnemy_c {
        the first ChooseTarget call. */
     s32 mDistToPlayer;      /* 0x440 */
     /* Horizontal speed mHorzSpeed is being driven toward. Walk speed is
-       data_ov084_02130228[type], run speed data_ov084_02130268[type]. */
+       sWalkSpeedByType[type], run speed sRunSpeedByType[type]. */
     s32 mTargetHorzSpeed;   /* 0x444 */
     /* Range inside which a Goomba notices the player (a capped Goomba flees,
        a capless one chases), set by
@@ -97,7 +97,7 @@ struct daKrb_c : dCapEnemy_c {
     u32 mLastHitFlags;      /* 0x46c */
     u8  pad_470[0x4];
     /* Slot among the king's minions; daKuriKing_c stores its running spawn
-       count here and the Goomba hands it to func_ov074_0212087c. */
+       count here and the Goomba hands it to GoombaSpawnPos. */
     u8  mMinionIndex;       /* 0x474 */
     /* Reloaded with 30 while the king's mState is 4 and mWalkSpeed is 0.
        While UpdateMinionWalk's DecIfAbove0_Byte finds it nonzero the
@@ -154,9 +154,9 @@ struct daKrb_c : dCapEnemy_c {
        (KURIBO_S 201 -> 0, KURIBO 200 -> 1, KURIBO_L 202 -> 2). Type 3 is the
        KURIBO spawned by the Goomba King (daKuriKing_c): it is created with
        spawn parameter 0xeeee or 0xeeef, keeps the king's uniqueID in
-       mTargetUniqueID and walks toward a spot func_ov074_0212087c derives from
+       mTargetUniqueID and walks toward a spot GoombaSpawnPos derives from
        the king and mMinionIndex. The per-type tables at
-       data_ov084_02130204..02130268 are indexed by this value. */
+       sHurtDamageByType..02130268 are indexed by this value. */
     enum GoombaType {
         GOOMBA_SMALL = 0,
         GOOMBA_NORMAL = 1,
@@ -164,7 +164,7 @@ struct daKrb_c : dCapEnemy_c {
         GOOMBA_KING_MINION = 3
     };
 
-    /* mState indexes the five-entry record table data_ov084_02130d74 that
+    /* mState indexes the five-entry record table sKrbStates that
        __sinit_ov084_0213035c fills in this order; Behavior calls the record's
        pointer-to-member. States 0..2 are the N64 Goomba's GOOMBA_ACT_WALK,
        ATTACKED_MARIO and JUMP, with the same values; 3 and 4 are DS-only. */

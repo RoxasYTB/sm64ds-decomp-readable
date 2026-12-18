@@ -1,21 +1,5 @@
 //cpp
-/* daKpa_c + daKpaTail_c -- Bowser and his tail, the ov060 boss-fight actors.
- * ROM span 0x02111900..0x02116484, 81 functions: both destructor pairs, the
- * fight helpers, both classes' resource/load/behavior/render methods, both
- * InitResources, and the two registry factories daKpaTail_c_classInit and
- * daKpa_c_classInit (plain C++ definitions, emitted as
- * `_Z21daKpaTail_c_classInitv` and `_Z17daKpa_c_classInitv`).
- *
- * _ZTS7daKpa_c at 0x0211a5c0, _ZTI7daKpa_c at 0x0211a5cc, _ZTV7daKpa_c at
- * 0x0211a6b8; _ZTS11daKpaTail_c at 0x0211a5e4, _ZTI11daKpaTail_c at
- * 0x0211a5d8, _ZTV11daKpaTail_c at 0x0211a634. The type-name bytes are what
- * renamed the tree's old Bowser / BowserTail classes. Both destructors are
- * the key functions, so the TU emits the two RTTI triples and both vtables
- * into this file's .data, at the cartridge addresses above. D1/D0 at 0x02111900/0x02111950 (daKpa_c) and
- * 0x021119b4/0x021119e4 (daKpaTail_c); the cartridge carries no D2 for
- * either class.
- *
- * Codegen is deferred, so .text comes out in reverse source order. The two
+/* Codegen is deferred, so .text comes out in reverse source order. The two
  * destructor bodies are the eager window at the top: under `defer_codegen off`
  * each emits its D1,D0 pair at the definition, and they must stay first or the
  * second class's pair rides the deferred flush to the end of the object.
@@ -254,7 +238,7 @@ extern dCamera_c *gCamera;
 /* Eases a camera vector toward a target; 1 when it arrives (d_camera.cpp). */
 extern int func_020092c4(void *, void *, void *);
 extern AnimFile gKoopaDeadStAnimationFile;
-extern const unsigned char data_ov060_02119264[];
+extern const unsigned char sHealthByVariant[];
 extern PmfEnt sBowserHoldStateTable[];
 /* Sound::Play(3, id, pos) (sound/Sound.cpp). The legacy shards passed a third
  * argument the callee does not take; dropped rather than widening the
@@ -269,7 +253,7 @@ extern AnimFile gKoopaFire3StAnimationFile;
 extern AnimFile gKoopaFireStAnimationFile;
 extern AnimFile gKoopaFireAnimationFile;
 extern AnimFile gKoopaFireEdAnimationFile;
-extern s16 data_ov060_0211a4e0[];
+extern s16 sIntroTalkMessages[];
 /* Sound.cpp 0xc-byte cleanup veneer. */
 extern void func_02011cfc(void);
 /* One declaration per resource handle, typed from how InitResources and
@@ -311,7 +295,7 @@ extern const short sBowsertiltPlatformData[][3];
 extern const short data_ov060_02119296[];
 extern const short data_ov060_02119298[];
 /* Defined at the bottom of this file; read by the per-state ground check. */
-extern const unsigned char data_ov060_02119268[];
+extern const unsigned char sStateKeepsOnStage[];
 }
 extern void func_02012694(unsigned int id, const Vector3 *v);
 void func_02038408(dBgCh_Actr *self);
@@ -348,7 +332,6 @@ daKpaTail_c *daKpaTail_c_classInit(void) {
     return new daKpaTail_c;
 }
 
-/* KOOPA registry row at 0x0211a5f4. KOOPATAIL follows at 0x0211a610. */
 extern "C" SpawnInfo<daKpa_c> g_profile_KOOPA = {
     daKpa_c_classInit, 0x0117, 0x008f, 0x04000000, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
 extern "C" SpawnInfo<daKpaTail_c> g_profile_KOOPATAIL = {daKpaTail_c_classInit,
@@ -682,7 +665,7 @@ void daKpaTail_c::ActHolding() {
         return;
     }
 
-    /* Kept (#821 r94): the ROM lays the drop out before the countdown refill and
+    /* Kept: the ROM lays the drop out before the countdown refill and
      * reaches it from two tests. `if (!IsHoldingObject(held) || (no turn &&
      * countdown runs out)) drop; else if (turning) refill;` is 0x140 against
      * 0x134 (the turn is tested again); refill-first if/else-if is 0x12c; nested
@@ -891,7 +874,7 @@ int daKpa_c::SetAnimLookDownStopWalk() {
 The intro conversation, one step per mTalkStep (nothing happens without a target
 daPly_c). Step 0: daPly_c::StartTalk(this, 1); when it succeeds, mState becomes
 BOWSER_STATE_INTRO and the step advances. Step 1: once daPly_c::GetTalkState() is
-0, show message data_ov060_0211a4e0[mVariantID] (0xcc, 0xce or 0xd0 in the ROM) at
+0, show message sIntroTalkMessages[mVariantID] (0xcc, 0xce or 0xd0 in the ROM) at
 a point 200 units out along mAngle.y and 200 units up (the sin/cos table scaled
 by 0xc8, Y + 0xc8000); when that succeeds, advance and play sound 0xb7. Step 2:
 when GetTalkState() returns -1, go to BOWSER_STATE_JUMP for variant 1 and
@@ -941,7 +924,7 @@ void daKpa_c::RunIntroTalk() {
                 y2 = y + 0xc8000;
                 pos[2] = z;
                 ang = this->mAngle.y;
-                msgs = data_ov060_0211a4e0;
+                msgs = sIntroTalkMessages;
                 sx = FX_SinIdx(ang >> 4);
                 pos[0] = sx * scale + x;
                 ang = this->mAngle.y;
@@ -2508,7 +2491,7 @@ ground, copy the floor normal into mGroundNormal and remember mLastGroundPos;
 with mBounceOnLand set, a fresh ground hit makes mSpeed.y -60 percent of itself,
 at most 0x14000 (20.0); otherwise, when the floor normal's Y is non-zero,
 mSpeed.y is recomputed from the floor normal and mSpeed.x/mSpeed.z, minus 0x8000.
-For the states whose byte is 1 in data_ov060_02119268 (0, 3, 7..0xb, 0xe..0x10,
+For the states whose byte is 1 in sStateKeepsOnStage (0, 3, 7..0xb, 0xe..0x10,
 0x12 and 0x13), if he has left the ground he is put back at mLastGroundPos and
 moved 8 units toward the centre (the sin/cos table entry shifted left 3), else
 mLastGroundPos is refreshed. Finally, CheckFallenOffStage sends him to
@@ -2561,7 +2544,7 @@ void daKpa_c::FreeUpdate() {
         }
     }
 
-    if (data_ov060_02119268[idx] != 0) {
+    if (sStateKeepsOnStage[idx] != 0) {
         if (!this->mWithMeshClsn.IsOnGround()) {
             mPos = mLastGroundPos;
             mPos.x += FX_SinIdx((u16)mAngleToCenter >> 4) << 3;
@@ -2728,7 +2711,7 @@ void daKpa_c::BowserLoop() {
 
 /*
 Fight-start values, called from InitResources: mPickToggle 1, fully opaque, variant
-3 treated as 0, mHealth from the byte table at data_ov060_02119264 (1, 1, 3 in the
+3 treated as 0, mHealth from the byte table at sHealthByVariant (1, 1, 3 in the
 ROM, indexed by variant), state BOWSER_STATE_INTRO_WAIT, no hold, and unk_420 and
 unk_422 cleared. */
 void daKpa_c::InitFightState() {
@@ -2736,7 +2719,7 @@ void daKpa_c::InitFightState() {
     this->mOpacity = 0xff;
     this->mTargetOpacity = 0xff;
     if (this->mVariantID == 3) this->mVariantID = 0;
-    this->mHealth = data_ov060_02119264[this->mVariantID];
+    this->mHealth = sHealthByVariant[this->mVariantID];
     this->mState = BOWSER_STATE_INTRO_WAIT;
     this->mHoldState = BOWSER_HOLD_NONE;
     this->unk_420 = 0;
@@ -3057,10 +3040,10 @@ TexSeqFile gKoopaHoldTextureSequenceFile(ASSET_KOOPA_HOLD_BTP);
 /* Overlay .rodata. const so the section is not executable; a named route
  * refuses an executable section. */
 extern "C" {
-extern const unsigned char data_ov060_02119264[] = {1, 1, 3, 0};
+extern const unsigned char sHealthByVariant[] = {1, 1, 3, 0};
 /* States that land back on the last ground position when they leave the
  * ground, indexed by mState. */
-extern const unsigned char data_ov060_02119268[] = {1, 0, 0, 1, 0, 0, 0, 1, 1, 1,
+extern const unsigned char sStateKeepsOnStage[] = {1, 0, 0, 1, 0, 0, 0, 1, 1, 1,
                                                     1, 1, 0, 0, 1, 1, 1, 0, 1, 1};
 extern SharedFilePtr *const sKoopaTextureSequenceFiles[] = {
     &gKoopaDamage2StTextureSequenceFile, &gKoopaDamage2EdTextureSequenceFile, &gKoopaDeadTextureSequenceFile,
@@ -3079,7 +3062,7 @@ extern SharedFilePtr *const sKoopaAnimationFiles[] = {
     &gKoopaWait1AnimationFile, &gKoopaWalkAnimationFile, &gKoopaWalkEdAnimationFile, &gKoopaWalkStAnimationFile,
     &gKoopaFire2AnimationFile, &gKoopaFire3AnimationFile, &gKoopaFire3StAnimationFile, &gKoopaFire3EdAnimationFile,
     &gKoopaDushStAnimationFile, &gKoopaDushAnimationFile, &gKoopaDushEdAnimationFile, &gKoopaStretchAnimationFile};
-s16 data_ov060_0211a4e0[] = {0x00cc, 0x00ce, 0x00d0, 0};
+s16 sIntroTalkMessages[] = {0x00cc, 0x00ce, 0x00d0, 0};
 }
 
 /* Indexed by mHoldState (Bowser_HoldState). */

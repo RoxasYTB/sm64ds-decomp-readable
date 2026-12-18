@@ -236,21 +236,21 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov060_0211934c",
+      "symbol": "sTerminalVelocityBySubVariant",
       "address": "0x0211934c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three terminal velocities, sub-variant 0..2, 20.12 fixed-point"
     },
     {
-      "symbol": "data_ov060_02119358",
+      "symbol": "sFlightParticleBySubVariant",
       "address": "0x02119358",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three particle ids, sub-variant 0..2"
     },
     {
-      "symbol": "data_ov060_02119364",
+      "symbol": "sMouthPoseRows",
       "address": "0x02119364",
       "size": "0x1b0",
       "binding": "STB_GLOBAL",
@@ -288,14 +288,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov060_0211af74",
+      "symbol": "sInitByVariant",
       "address": "0x0211af74",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "InitResources ActorFn dispatch table: eight void(dActor_c::*)() slots copied from the .data descriptors at 0x0211a75c/754/73c/74c/734/7ac/7a4/79c"
     },
     {
-      "symbol": "data_ov060_0211afb4",
+      "symbol": "sUpdateByVariant",
       "address": "0x0211afb4",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -690,7 +690,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a794",
+      "symbol": "sUpdateRideMouthPmf",
       "target_module": "ov060",
       "target_address": "0x211a794"
     },
@@ -700,7 +700,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a78c",
+      "symbol": "sUpdateGrowAndSplitPmf",
       "target_module": "ov060",
       "target_address": "0x211a78c"
     },
@@ -710,7 +710,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211afb4",
+      "symbol": "sUpdateByVariant",
       "target_module": "ov060",
       "target_address": "0x211afb4"
     },
@@ -720,7 +720,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a76c",
+      "symbol": "sUpdateFlightPmf",
       "target_module": "ov060",
       "target_address": "0x211a76c"
     },
@@ -730,7 +730,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a77c",
+      "symbol": "sUpdateScatterPmf",
       "target_module": "ov060",
       "target_address": "0x211a77c"
     },
@@ -740,7 +740,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a764",
+      "symbol": "sUpdateBouncePmf",
       "target_module": "ov060",
       "target_address": "0x211a764"
     },
@@ -750,7 +750,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a774",
+      "symbol": "sUpdateSprayPmf",
       "target_module": "ov060",
       "target_address": "0x211a774"
     },
@@ -760,7 +760,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a744",
+      "symbol": "sUpdateFallAndBurnPmf",
       "target_module": "ov060",
       "target_address": "0x211a744"
     },
@@ -770,7 +770,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a784",
+      "symbol": "sUpdateFallAndBurnPmf2",
       "target_module": "ov060",
       "target_address": "0x211a784"
     },
@@ -780,7 +780,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a75c",
+      "symbol": "sInitNoCylinderPmf2",
       "target_module": "ov060",
       "target_address": "0x211a75c"
     },
@@ -790,7 +790,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a754",
+      "symbol": "sInitGrowPmf",
       "target_module": "ov060",
       "target_address": "0x211a754"
     },
@@ -800,7 +800,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a73c",
+      "symbol": "sInitFlightPmf",
       "target_module": "ov060",
       "target_address": "0x211a73c"
     },
@@ -810,7 +810,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a734",
+      "symbol": "sInitBouncePmf",
       "target_module": "ov060",
       "target_address": "0x211a734"
     },
@@ -820,7 +820,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a7ac",
+      "symbol": "sInitSprayPmf",
       "target_module": "ov060",
       "target_address": "0x211a7ac"
     },
@@ -830,7 +830,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a7a4",
+      "symbol": "sInitFallPmf",
       "target_module": "ov060",
       "target_address": "0x211a7a4"
     },
@@ -840,7 +840,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a79c",
+      "symbol": "sInitTossUpPmf",
       "target_module": "ov060",
       "target_address": "0x211a79c"
     },
@@ -850,7 +850,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211af74",
+      "symbol": "sInitByVariant",
       "target_module": "ov060",
       "target_address": "0x211af74"
     },
@@ -860,7 +860,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211a74c",
+      "symbol": "sInitNoCylinderPmf",
       "target_module": "ov060",
       "target_address": "0x211a74c"
     },

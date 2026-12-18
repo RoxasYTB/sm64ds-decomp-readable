@@ -1,12 +1,7 @@
 //cpp
 /* daC_Jugem_c -- Lakitu in the level (C_JUGEM). He turns to face Mario,
  * takes his control, and talks through message 0x182 until Mario has
- * finished listening. ov085, 33 functions (.text 0x0212d528..0x0212edac).
- *
- * Class name is ROM RTTI: "11daC_Jugem_c" at 0x02130310,
- * __si_class_type_info 0x02130304, vtable 0x02130344. The destructor is the
- * key function; out-of-line under `#pragma defer_codegen off` it emits D1
- * then D0, so source order is ROM-ascending. Do not reorder.
+ * finished listening. ov085, 33 functions.
  *
  * Behavior runs a twelve-record state machine: each record is a pair of
  * pointers-to-member (enter, then run), installed by SetState and stored
@@ -18,8 +13,7 @@
  *
 comment leftovers:
  *   - The SharedFilePtr triple, the eleven state records and the two
- *     carry-offset vectors are file-scope objects at the end of this file
- *     (folded sinit 0x0212fa40). The records stay StateFn[2]; the sinit
+ *     carry-offset vectors are file-scope objects at the end of this file. The records stay StateFn[2]; the sinit
  *     pairs they copy from are unlicensed .data descriptors.
  *   - Position locals are Vector3. Several are written and never read
  *     (StateIntroMain's pos, StateApproachInit's look/pos); Vector3's
@@ -62,7 +56,7 @@ enum daC_Jugem_c_AssetId {
  * the (int, int, long) overload builds the second through a volatile
  * lvalue, exactly as retail. Both share the one declared-not-defined
  * destructor, aliased to the ROM's canonical ~Vector3. Plain
- * `Vector3(x, y, z)` globals were measured (#821): the first reproduces,
+ * `Vector3(x, y, z)` globals were measured: the first reproduces,
  * but the second hoists its zero x ahead of the address load and __sinit
  * stops matching, so JugemVec3 stays until the second vector's real shape
  * is known. Also measured and ruled out for the second vector:
@@ -81,7 +75,7 @@ struct JugemVec3 {
     }
     JugemVec3(int a, int b, long c)
     {
-        /* Kept (#821 r79): a member initialiser list, the stores in reverse order and a plain
+        /* Kept: a member initialiser list, the stores in reverse order and a plain
            int pointer are 6, 8 and 6 words off in the __sinit. */
         volatile int *p = &x;
         p[0] = a;
@@ -109,45 +103,45 @@ extern s8 gCurrentSublevel;
 extern ModelFile gCJugemModelFile;         /* model file */
 extern AnimFile gCJugemWaitAnimationFile;          /* animation file */
 extern TexSeqFile gCJugemWaitCTextureSequenceFile;        /* texture sequence file */
-extern JugemVec3        data_ov085_02130840;  /* home position */
-extern JugemVec3        data_ov085_0213084c;  /* approach target */
+extern JugemVec3        sJugemHomePos;  /* home position */
+extern JugemVec3        sJugemApproachTarget;  /* approach target */
 
 /* The twelve state records, {enter, run} pairs written by the module sinit. */
-extern daC_Jugem_c::StateFn data_ov085_02130790[2];
-extern daC_Jugem_c::StateFn data_ov085_021307a0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307b0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307c0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307d0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307e0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307f0[2];
-extern daC_Jugem_c::StateFn data_ov085_02130800[2];
-extern daC_Jugem_c::StateFn data_ov085_02130810[2];
-extern daC_Jugem_c::StateFn data_ov085_02130820[2];
-extern daC_Jugem_c::StateFn data_ov085_02130830[2];
+extern daC_Jugem_c::StateFn sArriveState[2];
+extern daC_Jugem_c::StateFn sIntroState[2];
+extern daC_Jugem_c::StateFn sTurnState[2];
+extern daC_Jugem_c::StateFn sGuideState[2];
+extern daC_Jugem_c::StateFn sHoverState[2];
+extern daC_Jugem_c::StateFn sHiddenState[2];
+extern daC_Jugem_c::StateFn sBobState[2];
+extern daC_Jugem_c::StateFn sFlyToPlayerState[2];
+extern daC_Jugem_c::StateFn sTalkState[2];
+extern daC_Jugem_c::StateFn sApproachState[2];
+extern daC_Jugem_c::StateFn sLeaveState[2];
 
 /* The ROM PMF constants the eleven state pairs copy from (unlicensed .data). */
-extern daC_Jugem_c::StateFn data_ov085_0213025c;
-extern daC_Jugem_c::StateFn data_ov085_021302d4;
-extern daC_Jugem_c::StateFn data_ov085_021302bc;
-extern daC_Jugem_c::StateFn data_ov085_0213026c;
-extern daC_Jugem_c::StateFn data_ov085_02130254;
-extern daC_Jugem_c::StateFn data_ov085_021302dc;
-extern daC_Jugem_c::StateFn data_ov085_021302a4;
-extern daC_Jugem_c::StateFn data_ov085_02130294;
-extern daC_Jugem_c::StateFn data_ov085_02130264;
-extern daC_Jugem_c::StateFn data_ov085_021302f4;
-extern daC_Jugem_c::StateFn data_ov085_021302cc;
-extern daC_Jugem_c::StateFn data_ov085_021302fc;
-extern daC_Jugem_c::StateFn data_ov085_021302ec;
-extern daC_Jugem_c::StateFn data_ov085_0213028c;
-extern daC_Jugem_c::StateFn data_ov085_021302e4;
-extern daC_Jugem_c::StateFn data_ov085_021302b4;
-extern daC_Jugem_c::StateFn data_ov085_021302c4;
-extern daC_Jugem_c::StateFn data_ov085_0213027c;
-extern daC_Jugem_c::StateFn data_ov085_021302ac;
-extern daC_Jugem_c::StateFn data_ov085_02130284;
-extern daC_Jugem_c::StateFn data_ov085_0213029c;
-extern daC_Jugem_c::StateFn data_ov085_02130274;
+extern daC_Jugem_c::StateFn sStateHoverInitPmf;
+extern daC_Jugem_c::StateFn sStateHoverMainPmf;
+extern daC_Jugem_c::StateFn sStateHiddenInitPmf;
+extern daC_Jugem_c::StateFn sStateHiddenMainPmf;
+extern daC_Jugem_c::StateFn sStateFlyToPlayerInitPmf;
+extern daC_Jugem_c::StateFn sStateFlyToPlayerMainPmf;
+extern daC_Jugem_c::StateFn sStateTalkInitPmf;
+extern daC_Jugem_c::StateFn sStateTalkMainPmf;
+extern daC_Jugem_c::StateFn sStateLeaveInitPmf;
+extern daC_Jugem_c::StateFn sStateLeaveMainPmf;
+extern daC_Jugem_c::StateFn sStateArriveInitPmf;
+extern daC_Jugem_c::StateFn sStateArriveMainPmf;
+extern daC_Jugem_c::StateFn sStateTurnInitPmf;
+extern daC_Jugem_c::StateFn sStateTurnMainPmf;
+extern daC_Jugem_c::StateFn sStateGuideInitPmf;
+extern daC_Jugem_c::StateFn sStateGuideMainPmf;
+extern daC_Jugem_c::StateFn sStateBobInitPmf;
+extern daC_Jugem_c::StateFn sStateBobMainPmf;
+extern daC_Jugem_c::StateFn sStateApproachInitPmf;
+extern daC_Jugem_c::StateFn sStateApproachMainPmf;
+extern daC_Jugem_c::StateFn sStateIntroInitPmf;
+extern daC_Jugem_c::StateFn sStateIntroMainPmf;
 }
 #include "Message.h"
 
@@ -193,7 +187,7 @@ int daC_Jugem_c::StateIntroMain() {
                 (player)->StartWalk();
                 gSaveBlock.file.flags2 |= FILE_FLAGS2_INTRO_DONE;
             }
-            SetState(data_ov085_021307e0);
+            SetState(sHiddenState);
         }
     }
     return 1;
@@ -208,11 +202,11 @@ int daC_Jugem_c::StateIntroInit()
 
 /* Fly toward the fixed vantage point, camera tracking, until close enough
    to start the intro sweep.
-   Kept (#821 r77): the approach target data_ov085_0213084c is the coined
+   Kept: the approach target sJugemApproachTarget is the coined
    JugemVec3 (see the note above struct JugemVec3: a plain Vector3 global
    moves its zero x store and __sinit stops matching), so the four uses below
    reach the game's Vector3 helpers through casts. Re-measured on this base:
-   the plain `Vector3 data_ov085_0213084c(0, 0x4d8000, -0x104000)` still
+   the plain `Vector3 sJugemApproachTarget(0, 0x4d8000, -0x104000)` still
    hoists `mov r2, #0` above the address load (__sinit 0x370 -> 0x374). */
 int daC_Jugem_c::StateApproachMain()
 {
@@ -224,10 +218,10 @@ int daC_Jugem_c::StateApproachMain()
     cam = gCamera;
     cam->SetFlag_3();
     mSfxHandle = Sound::PlayLong(mSfxHandle, 3, 0x182, mCamSpacePos, 0);
-    ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&data_ov085_0213084c), 0x200);
-    ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&data_ov085_0213084c), 0x200);
+    ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
+    ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
     ApproachLinear(mHorzSpeed, 0x28000, 0x2000);
-    ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&data_ov085_0213084c),
+    ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget),
                    (s16)mAuxCounter);
     mAngle.y = mPrevAngle.y;
     mAuxCounter += 5;
@@ -244,10 +238,10 @@ int daC_Jugem_c::StateApproachMain()
     ApproachLinear(mCamPos, v[1], spd);
     cam->SetLookAt(mCamLook);
     cam->SetPos(mCamPos);
-    Vec3_Sub(&v[2], &mPos, (const Vector3 *)&data_ov085_0213084c);
+    Vec3_Sub(&v[2], &mPos, (const Vector3 *)&sJugemApproachTarget);
     len = VEC_Mag(&v[2]);
     if (len == 0 || len < 0x7d0000)
-        SetState(data_ov085_021307a0);
+        SetState(sIntroState);
     return 1;
 }
 
@@ -270,9 +264,9 @@ int daC_Jugem_c::StateApproachInit()
     cam->SetLookAt(mCamLook);
     cam->SetPos(mCamPos);
     mAuxCounter = 0xa0;
-    mPos.x = data_ov085_02130840.x;
-    mPos.y = data_ov085_02130840.y;
-    mPos.z = data_ov085_02130840.z;
+    mPos.x = sJugemHomePos.x;
+    mPos.y = sJugemHomePos.y;
+    mPos.z = sJugemHomePos.z;
     return 1;
 }
 
@@ -306,7 +300,7 @@ int daC_Jugem_c::StateBobMain()
     if (mTimer > 120) {
         mAngle.y = 0x4000;
         mPrevAngle.y = mAngle.y;
-        SetState(data_ov085_02130820);
+        SetState(sApproachState);
     }
     return 1;
 }
@@ -371,7 +365,7 @@ int daC_Jugem_c::StateGuideMain()
         p->mPrevAngle.x = 0;
         p->mPrevAngle.y = b;
         p->mPrevAngle.z = 0;
-        SetState(data_ov085_021307f0);
+        SetState(sBobState);
     } break;
     }
     return 1;
@@ -408,7 +402,7 @@ int daC_Jugem_c::StateTurnMain()
             ApproachLinear(mAngle.x, 0x1000, 0x400);
     }
     if (mTimer > 120)
-        SetState(data_ov085_021307c0);
+        SetState(sGuideState);
     return 1;
 }
 
@@ -465,7 +459,7 @@ int daC_Jugem_c::StateArriveMain()
         data_0209d66c = 1;
         break;
     case 210:
-        SetState(data_ov085_021307b0);
+        SetState(sTurnState);
         break;
     }
     return 1;
@@ -558,7 +552,7 @@ int daC_Jugem_c::StateTalkMain()
         break;
     case 4:
         if (mTalkPlayer->GetTalkState() == 2)
-            SetState(data_ov085_02130830);
+            SetState(sLeaveState);
         break;
     }
     return 1;
@@ -612,7 +606,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
 
     if (::Vec3_Dist(&mPos, &out) < 0x14000) {
         mTalkPlayer = p;
-        SetState(data_ov085_02130810);
+        SetState(sTalkState);
     }
 
     return 1;
@@ -632,7 +626,7 @@ int daC_Jugem_c::StateHiddenMain()
 {
     daPly_c *p = ClosestPlayer();
     if (p != 0) {
-        /* Measured (#821 r68): copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
+        /* Measured: copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
         VecFx32 v = *(VecFx32 *)&p->mPos;
         if ((gSaveBlock.file.flags2 & 0x10000) != 0 && v.z > -0x28000 &&
             p->SetNoControlState(0x12, -1, 0) != 0) {
@@ -644,7 +638,7 @@ int daC_Jugem_c::StateHiddenMain()
             mTarget.y = mPos.y;
             mTarget.z = mPos.z;
             mHidden = 0;
-            SetState(data_ov085_02130800);
+            SetState(sFlyToPlayerState);
         }
     }
     return 1;
@@ -825,12 +819,12 @@ int daC_Jugem_c::Behavior()
     UpdatePos(0);
     mAnmModel1.Advance();
     mTextureSequence.Advance();
-    if (mState == data_ov085_021307d0) {
+    if (mState == sHoverState) {
         mAngle.x = mPrevAngle.x;
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
     }
-    if (mState == data_ov085_021307e0)
+    if (mState == sHiddenState)
         return 1;
     if (mVariant == 0)
         UpdateShadowPlayer();
@@ -857,7 +851,7 @@ int daC_Jugem_c::InitResources()
         mVariant = 0;
     switch (mVariant) {
     case 0:
-        SetState(data_ov085_021307d0);
+        SetState(sHoverState);
         break;
     case 1: {
         int v = gSaveBlock.file.flags2;
@@ -867,23 +861,18 @@ int daC_Jugem_c::InitResources()
             gSaveBlock.file.flags2 = v & ~0x10000;
         mHidden = 1;
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE))
-            SetState(data_ov085_02130790);
+            SetState(sArriveState);
         else
-            SetState(data_ov085_021307e0);
+            SetState(sHiddenState);
     } break;
     }
     return 1;
 }
 
-/* The registry factory behind the C_JUGEM profile: allocates this class's
-   0x2e8 and installs its vtable. Reconstructed source-style name
-   (historical alias LakituBro_Spawn); the exact original spelling is not
-   preserved. */
 daC_Jugem_c *daC_Jugem_c_classInit(void) {
     return new daC_Jugem_c();
 }
 
-/* C_JUGEM registry row at 0x02130320. */
 extern "C" SpawnInfo<daC_Jugem_c> g_profile_C_JUGEM = {
     daC_Jugem_c_classInit, 0x00eb, 0x005a, 0, 0x00064000, 0x0012c000, 0x01000000, 0x01000000};
 
@@ -896,16 +885,16 @@ extern "C" SpawnInfo<daC_Jugem_c> g_profile_C_JUGEM = {
 ModelFile gCJugemModelFile(ASSET_C_JUGEM_BMD);
 AnimFile gCJugemWaitAnimationFile(ASSET_C_JUGEM_WAIT_BCA);
 TexSeqFile gCJugemWaitCTextureSequenceFile(ASSET_C_JUGEM_WAIT_C_BTP);
-daC_Jugem_c::StateFn data_ov085_021307d0[2] = {data_ov085_0213025c, data_ov085_021302d4};
-daC_Jugem_c::StateFn data_ov085_021307e0[2] = {data_ov085_021302bc, data_ov085_0213026c};
-daC_Jugem_c::StateFn data_ov085_02130800[2] = {data_ov085_02130254, data_ov085_021302dc};
-daC_Jugem_c::StateFn data_ov085_02130810[2] = {data_ov085_021302a4, data_ov085_02130294};
-daC_Jugem_c::StateFn data_ov085_02130830[2] = {data_ov085_02130264, data_ov085_021302f4};
-daC_Jugem_c::StateFn data_ov085_02130790[2] = {data_ov085_021302cc, data_ov085_021302fc};
-daC_Jugem_c::StateFn data_ov085_021307b0[2] = {data_ov085_021302ec, data_ov085_0213028c};
-daC_Jugem_c::StateFn data_ov085_021307c0[2] = {data_ov085_021302e4, data_ov085_021302b4};
-daC_Jugem_c::StateFn data_ov085_021307f0[2] = {data_ov085_021302c4, data_ov085_0213027c};
-daC_Jugem_c::StateFn data_ov085_02130820[2] = {data_ov085_021302ac, data_ov085_02130284};
-daC_Jugem_c::StateFn data_ov085_021307a0[2] = {data_ov085_0213029c, data_ov085_02130274};
-JugemVec3 data_ov085_02130840(-0x640000, 0x378000, 0x1670000);
-JugemVec3 data_ov085_0213084c(0, 0x4d8000, (long)-0x104000);
+daC_Jugem_c::StateFn sHoverState[2] = {sStateHoverInitPmf, sStateHoverMainPmf};
+daC_Jugem_c::StateFn sHiddenState[2] = {sStateHiddenInitPmf, sStateHiddenMainPmf};
+daC_Jugem_c::StateFn sFlyToPlayerState[2] = {sStateFlyToPlayerInitPmf, sStateFlyToPlayerMainPmf};
+daC_Jugem_c::StateFn sTalkState[2] = {sStateTalkInitPmf, sStateTalkMainPmf};
+daC_Jugem_c::StateFn sLeaveState[2] = {sStateLeaveInitPmf, sStateLeaveMainPmf};
+daC_Jugem_c::StateFn sArriveState[2] = {sStateArriveInitPmf, sStateArriveMainPmf};
+daC_Jugem_c::StateFn sTurnState[2] = {sStateTurnInitPmf, sStateTurnMainPmf};
+daC_Jugem_c::StateFn sGuideState[2] = {sStateGuideInitPmf, sStateGuideMainPmf};
+daC_Jugem_c::StateFn sBobState[2] = {sStateBobInitPmf, sStateBobMainPmf};
+daC_Jugem_c::StateFn sApproachState[2] = {sStateApproachInitPmf, sStateApproachMainPmf};
+daC_Jugem_c::StateFn sIntroState[2] = {sStateIntroInitPmf, sStateIntroMainPmf};
+JugemVec3 sJugemHomePos(-0x640000, 0x378000, 0x1670000);
+JugemVec3 sJugemApproachTarget(0, 0x4d8000, (long)-0x104000);

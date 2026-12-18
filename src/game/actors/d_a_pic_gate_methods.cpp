@@ -25,7 +25,7 @@
  * #pragma defer_codegen off keeps .text in
  * source order. The destructor pair and g_profile_PICTURE_GATE are outside
  * this run. The abutting registry factory daPicGate_c_classInit
- * (0x02126f8c) is written last.
+ * (daPicGate_c_classInit) is written last.
  * SetRanges is a real dActor_c method now (dActor_c.h declares it).
  *
  * deslop leftovers:
@@ -356,7 +356,7 @@ daPicGate_c *daPicGate_c_classInit() {
 }
 
 /* Source order is construction order: the nineteen picture file handles
- * first (data_ov080_0212775c indexes them by picture id), then the four
+ * first (sPictureModelFiles indexes them by picture id), then the four
  * state rows. __sinit_d_a_pic_gate_methods.cpp emits the constructions, the
  * destructor registrations and the record copies; the registration nodes
  * are compiler temporaries. */
@@ -382,7 +382,7 @@ ModelFileB gForVsIslandModelFile(ASSET_FOR_VS_ISLAND_BMD);
 
 /* Picture id to its model-file handle. The nineteen handles above are
    constructed in this order, so the table is a real relocation per name. */
-extern SharedFilePtr *const data_ov080_0212775c[19] = {
+extern SharedFilePtr *const sPictureModelFiles[19] = {
     &gForBhModelFile,      &gForBkModelFile,      &gForKiModelFile,       &gForSmModelFile,
     &gForCvEx5ModelFile,   &gForFlModelFile,      &gForDlModelFile,       &gForWlModelFile,
     &gForSlModelFile,      &gForWcModelFile,      &gForHmModelFile,       &gForHsModelFile,
@@ -391,19 +391,19 @@ extern SharedFilePtr *const data_ov080_0212775c[19] = {
 };
 
 /* The flat texcoord matrix G3_LoadTexMtxEnv installs for the gate mesh. */
-extern const int data_ov080_0212771c[16] = {
+extern const int sGateTexCoordMatrix[16] = {
     0x00040000, 0, 0, 0, 0, 0xfffc0000, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0x1000,
 };
 
 /* One wave row per picture shape, selected by the low bits of param1. */
-extern const daPicGate_c::WaveParams data_ov080_021277a8[7] = {
+extern const daPicGate_c::WaveParams sWaveParamsByShape[7] = {
     {0x3a000, 0x3333, 0x16c000, 0x1f4000, 60},  {0x3a000, 0x3333, 0x16c000, 0x384000, 60},
     {0x3a000, 0x3333, 0x16c000, 0x384000, 60},  {0x3a000, 0x3333, 0x16c000, 0x384000, 60},
     {0x3a000, 0x3333, 0x16c000, 0x384000, 60},  {0x3a000, 0x3333, 0x16c000, 0x5dc000, 60},
     {0x3a000, 0x1111, 0x16c000, 0x1f4000, 100},
 };
 
-extern const daPicGate_c::WaveParams data_ov080_02127848[6] = {
+extern const daPicGate_c::WaveParams sWaveParamsByShapeRest[6] = {
     {0x3a000, 0x1111, 0x16c000, 0x384000, 100}, {0x3a000, 0x1111, 0x16c000, 0x384000, 100},
     {0x3a000, 0x1111, 0x16c000, 0x384000, 100}, {0x3a000, 0x1111, 0x16c000, 0x5dc000, 100},
     {0x10000, 0xe38, 0x12c000, 0x384000, 100},  {0x20000, 0xd79, 0x12c000, 0x384000, 100},
@@ -411,8 +411,8 @@ extern const daPicGate_c::WaveParams data_ov080_02127848[6] = {
 
 /* Per-picture texture state: one 0x18-byte slot of an Ov080Mat followed by
    the loaded flag. LoadTexture walks both with the same offset. */
-unsigned char data_ov080_02128688[0x14];
-unsigned char data_ov080_0212869c[0x1bc];
+unsigned char sPictureTextureRecords[0x14];
+unsigned char sPictureTextureLoaded[0x1bc];
 u32 data_ov080_02128858[2];
 
 daPicGate_c::State sStates[4] = {

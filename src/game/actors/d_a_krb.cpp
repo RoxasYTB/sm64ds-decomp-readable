@@ -1,12 +1,6 @@
 //cpp
 /* daKrb_c -- Goomba (KURIBO 200 / KURIBO_S 201 / KURIBO_L 202), ov084.
  *
- * RTTI ov084 0x021308d4 is 7daKrb_c; _ZTI7daKrb_c at 0x021308e0 names
- * dCapEnemy_c as its base. The tree used to call this class Goomba.
- * One class, three factories. Text is 0x02129020..0x0212c10c.
- * defer_codegen off is load-bearing: the out-of-line destructor
- * emits D1, then D0, then a D2 the cartridge does not keep.
- *
  * mGoombaType picks the per-type tables (small, normal, large, and
  * the minions the Goomba King spawns). mState picks walk, hop,
  * airborne, tumble, or pause. Behavior runs the Yoshi-eat update,
@@ -38,10 +32,10 @@
  *   Render without the `locked` materialization (3 words), Behavior
  *   with `(mFlags & 8) == 0`, `mStateTimer`/`mStuckTimer` named on
  *   both sides (3 words).
- * - gKuriboModelModelFile is the BMD. 02130278 is the BCA table.
- *   02130ce0/ce8/cf0/cc0/cc8/cd0 are BCA handles (SetAnim reads [1]).
- *   0213089c / 0213088c are BMA. The 021302xx words are the per-type
- *   tables.
+ * - gKuriboModelModelFile is the BMD. sKuriboAnimationFiles is the BCA table.
+ *   the gKuribo*AnimationFile handles are BCA files (SetAnim reads [1]).
+ *   sKuriboTumbleMaterialAnimation / sKuriboEatenMaterialAnimation are BMA.
+ *   The s*ByType words are the per-type tables.
  * - GetCapState is the dCapEnemy_c.h member.
  * - What dCcAc_c bits 0x4 and 0x20000 mean, the king's mState 4 that
  *   mFreeRoamTimer watches, sounds 0xd0 / 0xe0 / 0xd6 / 0x110 / 0x111 / 0x118 /
@@ -91,7 +85,7 @@ typedef struct {
     unsigned char flag : 1;
 } Flags;
 
-/* A state handler: data_ov084_02130d74 holds one pointer-to-member per
+/* A state handler: sKrbStates holds one pointer-to-member per
    daKrb_c::State. */
 typedef void (daKrb_c::*StateHandler)();
 
@@ -133,9 +127,9 @@ enum {
 enum {
     SND_FOOTSTEP = 0xd0,           /* on the step frames of the walk / run animation */
     SND_STOMPED = 0xe0,            /* jumped on, or spin / ground-pound hit */
-    SND_DEATH_SMALL = 0x110,       /* data_ov084_02130218[0]; also when a KURIBO_S touches the player */
-    SND_DEATH_NORMAL = 0xd6,       /* data_ov084_02130218[1] and [3] */
-    SND_DEATH_LARGE = 0x111,       /* data_ov084_02130218[2] */
+    SND_DEATH_SMALL = 0x110,       /* sDeathSoundByType[0]; also when a KURIBO_S touches the player */
+    SND_DEATH_NORMAL = 0xd6,       /* sDeathSoundByType[1] and [3] */
+    SND_DEATH_LARGE = 0x111,       /* sDeathSoundByType[2] */
     SND_HOP = 0x118,               /* start of a hop */
     SND_TUMBLE_BOUNCE_FIRST = 0x13a,  /* tumble start and first bounce */
     SND_TUMBLE_BOUNCE_LATER = 0x13b   /* second and third bounce */
@@ -147,12 +141,12 @@ enum {
    BCAs; gKuriboRecoverAnimationFile is only loaded and released.
    gKuriboLowModelModelFile, the low-detail model, is constructed here, but
    nothing in this TU loads it. The six by role (see SetAnim calls):
-   02130ce8 is the walk animation (target speed data_ov084_02130228[type],
-   also what the Goomba returns to after a pause or tumble), 02130cf0 the
-   faster one chosen when it speeds up to data_ov084_02130268[type],
-   02130cc8 the standing one a king minion plays while its target speed is
-   0, 02130cc0 the tumble animation, 02130ce0 the one played on deaths 2, 5
-   and 7, and 02130cd0 the one played on deaths 3, 4 and 6. */
+   gKuriboWalkAnimationFile is the walk animation (target speed sWalkSpeedByType[type],
+   also what the Goomba returns to after a pause or tumble), gKuriboRunAnimationFile the
+   faster one chosen when it speeds up to sRunSpeedByType[type],
+   gKuriboWaitAnimationFile the standing one a king minion plays while its target speed is
+   0, gKuriboUnbalanceAnimationFile the tumble animation, gKuriboRollingAnimationFile the one played on deaths 2, 5
+   and 7, and gKuriboStretchAnimationFile the one played on deaths 3, 4 and 6. */
 extern AnimFile gKuriboUnbalanceAnimationFile;
 extern AnimFile gKuriboWaitAnimationFile;
 extern AnimFile gKuriboStretchAnimationFile;
@@ -162,22 +156,22 @@ extern AnimFile gKuriboWalkAnimationFile;
 extern AnimFile gKuriboRunAnimationFile;
 extern ModelFile gKuriboModelModelFile;
 extern ModelFile gKuriboLowModelModelFile;
-extern StateHandler data_ov084_02130d74[];
+extern StateHandler sKrbStates[];
 extern "C" int func_02037e20(int *p);
 void func_02012694(unsigned int id, const Vector3 *pos);
 int SurfaceInfo_TestFlag0x20(int *p);
 extern u8 gNumVsStarsCollected;
 extern u8 *gVsStarSpawnOrder;
-extern const u8 data_ov084_02130204[4];
-extern const int data_ov084_02130208[4];
-extern const int data_ov084_02130218[4];
-extern const int data_ov084_02130228[4];
-extern const int data_ov084_02130238[4];
-extern const int data_ov084_02130248[4];
-extern const int data_ov084_02130258[4];
-extern const int data_ov084_02130268[4];
-extern BMA_File data_ov084_0213088c;
-extern BMA_File data_ov084_0213089c;
+extern const u8 sHurtDamageByType[4];
+extern const int sHitHeightByType[4];
+extern const int sDeathSoundByType[4];
+extern const int sWalkSpeedByType[4];
+extern const int sGravityByType[4];
+extern const int sJumpSpeedByType[4];
+extern const int sScaleByType[4];
+extern const int sRunSpeedByType[4];
+extern BMA_File sKuriboEatenMaterialAnimation;
+extern BMA_File sKuriboTumbleMaterialAnimation;
 extern "C" int Math_Function_0203b14c(int *v, int target, int a, int b, int c);
 extern s8 gCurrentSublevel;
 void LoadSilverStarAndNumber(void);
@@ -501,7 +495,7 @@ void daKrb_c::TrackSilverStar() {
  * cylinder is cleared and updated.
  *
  * When the death finishes: play the per-type death sound
- * (data_ov084_02130218), pay out the reward, and for a Goomba with a cap
+ * (sDeathSoundByType), pay out the reward, and for a Goomba with a cap
  * (mCapId < 6) or REWARD_SILVER_STAR_IF_CURRENT send it back to mHomePos and
  * respawn; one with a cap is also dropped from the death table. */
 int daKrb_c::UpdateDeathState() {
@@ -528,7 +522,7 @@ int daKrb_c::UpdateDeathState() {
         }
     }
     if (deathState != 0) {
-        func_02012694(data_ov084_02130218[mGoombaType], &mCamSpacePos);
+        func_02012694(sDeathSoundByType[mGoombaType], &mCamSpacePos);
         PayOutReward();
         if ((mCapId & 0xf) < 6 || mRewardType == daKrb_c::REWARD_SILVER_STAR_IF_CURRENT) {
             mPos.x = mHomePos.x;
@@ -578,8 +572,8 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 mHorzSpeed = -0xf000; /* -15.0 */
                 mSpeed.y = 0x14000;   /* 20.0 */
                 dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr),
-                                           data_ov084_0213088c);
-                mMaterialChanger.SetFile(data_ov084_0213088c, 0x40000000, 0x1000, 0);
+                                           sKuriboEatenMaterialAnimation);
+                mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, 0x40000000, 0x1000, 0);
                 mMaterialChanger.currFrame = 0;
                 (&mdCcAc_c)->Clear();
                 return 0;
@@ -612,8 +606,8 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                     mPrevAngle.y += 0x8000; /* half a turn */
                     mHorzSpeed = -mHorzSpeed;
                     dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr),
-                                               data_ov084_0213088c);
-                    mMaterialChanger.SetFile(data_ov084_0213088c, 0x40000000, 0x1000, 0);
+                                               sKuriboEatenMaterialAnimation);
+                    mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, 0x40000000, 0x1000, 0);
                     mMaterialChanger.currFrame = 0;
                 }
             }
@@ -633,7 +627,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
 }
 
 /* Start a hop: play SND_HOP, enter STATE_JUMP with no horizontal speed and
- * the per-type launch speed data_ov084_02130248[type] as vertical speed, and
+ * the per-type launch speed sJumpSpeedByType[type] as vertical speed, and
  * set the 0x4 bit of the dCcAc_c flags (meaning not recovered).
  * N64: goomba_begin_jump -- the same sound, action JUMP, forward speed 0 and
  * a size-scaled upward speed (50/3 * oGoombaScale there, a per-type table
@@ -642,7 +636,7 @@ void daKrb_c::BeginJump() {
     func_02012694(SND_HOP, &mCamSpacePos);
     mState = daKrb_c::STATE_JUMP;
     mHorzSpeed = 0;
-    mSpeed.y = data_ov084_02130248[mGoombaType];
+    mSpeed.y = sJumpSpeedByType[mGoombaType];
     mWithMeshClsn.ClearGroundFlag();
     mdCcAc_c.flags |= 4;
 }
@@ -880,7 +874,7 @@ void daKrb_c::ReactToCollision() {
                             if ((mdCcAc_c.hitFlags & HIT_PLAYER) == 0)
                                 return;
                             hurtOriginRepeat = mPos;
-                            other->Hurt(hurtOriginRepeat, data_ov084_02130204[mGoombaType],
+                            other->Hurt(hurtOriginRepeat, sHurtDamageByType[mGoombaType],
                                         hurtKnockback, 1, 0, 1);
                             mState = daKrb_c::STATE_ATTACKED_MARIO;
                             return;
@@ -909,7 +903,7 @@ void daKrb_c::ReactToCollision() {
                         if ((mdCcAc_c.hitFlags & HIT_PLAYER) == 0)
                             return;
                         hurtOriginJumped = mPos;
-                        other->Hurt(hurtOriginJumped, data_ov084_02130204[mGoombaType],
+                        other->Hurt(hurtOriginJumped, sHurtDamageByType[mGoombaType],
                                     hurtKnockback, 1, 0, 1);
                         return;
                     }
@@ -1017,14 +1011,14 @@ void daKrb_c::ActTumble() {
         mFlags = mSavedParam;
         mState = daKrb_c::STATE_WALK;
         mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, 0, 0x1000, 0);
-        mTargetHorzSpeed = data_ov084_02130228[mGoombaType];
+        mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
         mWithMeshClsn.ClearLimMovFlag();
         {
             mPrevAngle.y = mAngle.y;
             mdCcAc_c.flags &= ~0x20000;
         }
-        dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr), data_ov084_0213089c);
-        mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
+        dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr), sKuriboTumbleMaterialAnimation);
+        mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, 0x40000000, 0x1000, 0);
         mMaterialChanger.currFrame = 0;
         return;
     }
@@ -1185,16 +1179,16 @@ void daKrb_c::UpdateWalk() {
     }
     if (mUnstickTimer != 0) {
         if (mCapId < 6) {
-            if (mTargetHorzSpeed <= data_ov084_02130228[mGoombaType]) {
+            if (mTargetHorzSpeed <= sWalkSpeedByType[mGoombaType]) {
                 BeginJump();
             } else {
                 mAnmModel.SetAnim((BCA_File *)gKuriboRunAnimationFile.filePtr, 0, 0x1000, 0);
             }
             step = 0x800;
-            mTargetHorzSpeed = data_ov084_02130268[mGoombaType];
+            mTargetHorzSpeed = sRunSpeedByType[mGoombaType];
             mTargetAngleY = mInitAngleY;
         } else {
-            mTargetHorzSpeed = data_ov084_02130228[mGoombaType];
+            mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
             mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, 0, 0x1000, 0);
             mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
             step = 0x400;
@@ -1215,7 +1209,7 @@ void daKrb_c::UpdateWalk() {
     if (!((Flags *)&mMoveFlags)->b0) {
         if (mDistToPlayer < mChaseRadius ||
             (mCapId < 6 && Vec3_Dist(&mPos, &mHomePos) > 0x3e8000)) {
-            if (mTargetHorzSpeed <= data_ov084_02130228[mGoombaType]) {
+            if (mTargetHorzSpeed <= sWalkSpeedByType[mGoombaType]) {
                 BeginJump();
             } else {
                 mAnmModel.SetAnim((BCA_File *)gKuriboRunAnimationFile.filePtr, 0, 0x1000, 0);
@@ -1226,9 +1220,9 @@ void daKrb_c::UpdateWalk() {
                 step = 0x600;
                 mTargetAngleY = mInitAngleY;
             }
-            mTargetHorzSpeed = data_ov084_02130268[mGoombaType];
+            mTargetHorzSpeed = sRunSpeedByType[mGoombaType];
         } else {
-            mTargetHorzSpeed = data_ov084_02130228[mGoombaType];
+            mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
             mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, 0, 0x1000, 0);
 
             if (mHeadingHoldTimer != 0) {
@@ -1255,7 +1249,7 @@ void daKrb_c::UpdateWalk() {
  * (mGoombaType = GOOMBA_NORMAL).
  *
  * The standing animation (gKuriboWaitAnimationFile) plays while mTargetHorzSpeed
- * is 0, the walk animation otherwise. func_ov074_0212087c turns the king and
+ * is 0, the walk animation otherwise. GoombaSpawnPos turns the king and
  * mMinionIndex into the spot (targetPos) this minion should stand at. When
  * ApproachAngle (mPrevAngle.y toward mInitAngleY) returns 0 and the Goomba is
  * on the ground:
@@ -1265,7 +1259,7 @@ void daKrb_c::UpdateWalk() {
  *    difference to the player is below 0x3000 (67.5 degrees) it faces the
  *    player; if its target speed is walk speed it switches to run speed, and
  *    if it is anything else (for example 0 while standing) it hops toward the
- *    player (launch speed data_ov084_02130248[type], horizontal speed 0) and
+ *    player (launch speed sJumpSpeedByType[type], horizontal speed 0) and
  *    takes run speed as the target. Otherwise it stands still (target speed
  *    0) and counts mWanderRerollTimer down; when that reaches 0 it reloads it
  *    (30..61 frames) and picks a random heading.
@@ -1300,7 +1294,7 @@ void daKrb_c::UpdateMinionWalk() {
         mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, 0, 0x1000, 0);
     }
 
-    Vector3 targetPos = king->func_ov074_0212087c(mMinionIndex);
+    Vector3 targetPos = king->GoombaSpawnPos(mMinionIndex);
 
     if (ApproachAngle(&mPrevAngle.y, mInitAngleY, 4, 0x1000, 0x400) == 0 &&
         mWithMeshClsn.IsOnGround() != 0) {
@@ -1315,15 +1309,15 @@ void daKrb_c::UpdateMinionWalk() {
                 mInitAngleY = HorzAngleToCPlayer();
                 mTargetAngleY = mInitAngleY;
                 lvl = mGoombaType;
-                if (mTargetHorzSpeed == data_ov084_02130228[lvl]) {
-                    mTargetHorzSpeed = data_ov084_02130268[lvl];
+                if (mTargetHorzSpeed == sWalkSpeedByType[lvl]) {
+                    mTargetHorzSpeed = sRunSpeedByType[lvl];
                 }
                 lvl = mGoombaType;
-                if (mTargetHorzSpeed != data_ov084_02130268[lvl]) {
+                if (mTargetHorzSpeed != sRunSpeedByType[lvl]) {
                     flag = 0;
-                    mSpeed.y = data_ov084_02130248[lvl];
+                    mSpeed.y = sJumpSpeedByType[lvl];
                     mHorzSpeed = 0;
-                    mTargetHorzSpeed = data_ov084_02130268[mGoombaType];
+                    mTargetHorzSpeed = sRunSpeedByType[mGoombaType];
                 }
                 if (mWithMeshClsn.JustHitGround() != 0) {
                     LandingDust(1);
@@ -1350,7 +1344,7 @@ void daKrb_c::UpdateMinionWalk() {
                 mTargetHorzSpeed = king->mGoombaTargetSpeed;
             } else {
                 s32 idx = mGoombaType;
-                s32 v = data_ov084_02130268[idx];
+                s32 v = sRunSpeedByType[idx];
                 mTargetHorzSpeed = v + king->mGoombaTargetSpeed;
             }
             Math_Function_0203b14c(&mHorzSpeed, mTargetHorzSpeed, 0x800, 0x10000, 4);
@@ -1474,7 +1468,7 @@ void daKrb_c::OnPendingDestroy()
 
 /* Draw the body and the cap. Nothing is drawn while mFlags bit 0x40000 (the
  * Yoshi-mouth state in dActor_c.h) is set or the Goomba is dormant (mIsDormant). While mDeathState is
- * DEATH_STOMPED the scale is multiplied by data_ov084_02130258[type] for
+ * DEATH_STOMPED the scale is multiplied by sScaleByType[type] for
  * the draw and restored afterwards. */
 int daKrb_c::Render()
 {
@@ -1484,9 +1478,9 @@ int daKrb_c::Render()
     Vector3 backup = mScale;
 
     if (mDeathState == DEATH_STOMPED) {
-        mScale.x = FX_MUL(mScale.x, data_ov084_02130258[mGoombaType]);
-        mScale.y = FX_MUL(mScale.y, data_ov084_02130258[mGoombaType]);
-        mScale.z = FX_MUL(mScale.z, data_ov084_02130258[mGoombaType]);
+        mScale.x = FX_MUL(mScale.x, sScaleByType[mGoombaType]);
+        mScale.y = FX_MUL(mScale.y, sScaleByType[mGoombaType]);
+        mScale.z = FX_MUL(mScale.z, sScaleByType[mGoombaType]);
     }
 
     mAnmModel.Render(&mScale);
@@ -1509,7 +1503,7 @@ int daKrb_c::Render()
  * frame. The animation speed is 1.0 in STATE_TUMBLE and STATE_PAUSE and for a
  * standing king minion, else horizontal speed / (2 * scale) capped at 3.0.
  * Footstep sound and animation advance run except when airborne. The state
- * handler is taken from data_ov084_02130d74[mState]; mStateTimer counts up and
+ * handler is taken from sKrbStates[mState]; mStateTimer counts up and
  * is zeroed when the state changes. Then the hit reaction
  * (ReactToCollision), UpdatePos, the ledge check (a step that would carry
  * it off a ledge is undone by restoring mSafePos), UpdateWMClsn (mode 0 for
@@ -1588,7 +1582,7 @@ int daKrb_c::Behavior() {
     }
 
     st = mState;
-    (this->*data_ov084_02130d74[st])();
+    (this->*sKrbStates[st])();
 
     {
         u16 *hp = (&mStateTimer);
@@ -1622,7 +1616,7 @@ int daKrb_c::Behavior() {
         if (lvl == GOOMBA_SMALL) {
             UpdateWMClsn(mWithMeshClsn, 0);
         } else if (gCurrentSublevel == 6 || gCurrentSublevel == 0x1b) {
-            if (mTargetHorzSpeed == data_ov084_02130228[lvl] && mDeathState != DEATH_HIT_20000)
+            if (mTargetHorzSpeed == sWalkSpeedByType[lvl] && mDeathState != DEATH_HIT_20000)
                 UpdateWMClsn(mWithMeshClsn, 3);
             else
                 UpdateWMClsn(mWithMeshClsn, 2);
@@ -1677,7 +1671,7 @@ int daKrb_c::Behavior() {
  * class follows from the actor id (see GoombaType); a KURIBO spawned with
  * param1 0xeeee or 0xeeef is a Goomba King minion, with bit 1 of mFlags
  * cleared, and 0xeeee also drops no coin (mCoinType = COIN_NONE). The dCcAc_c
- * cylinder gets radius 60 * scale and height data_ov084_02130208[type]; a
+ * cylinder gets radius 60 * scale and height sHitHeightByType[type]; a
  * KURIBO_L has bit 0x8000 cleared from its vulnFlags (the Yoshi-tongue bit in
  * dCc_c.h's best-effort table); dBgCh_Actr::Init gets 60 * scale for its two
  * fx32 size arguments. mSavedParam keeps the original param1 for the end of
@@ -1715,8 +1709,8 @@ int daKrb_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, data_ov084_0213089c);
-    mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, sKuriboTumbleMaterialAnimation);
+    mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, 0x40000000, 0x1000, 0);
 
     mCoinType = COIN_PLAIN;
 
@@ -1741,12 +1735,12 @@ int daKrb_c::InitResources() {
     }
 
     {
-        int scale = data_ov084_02130258[mGoombaType];
+        int scale = sScaleByType[mGoombaType];
         mScale.x = scale;
         mScale.y = scale;
         mScale.z = scale;
     }
-    mdCcAc_c.Init(this, mScale.x * 0x3c, data_ov084_02130208[mGoombaType], 0x200000, 0xa6efe0);
+    mdCcAc_c.Init(this, mScale.x * 0x3c, sHitHeightByType[mGoombaType], 0x200000, 0xa6efe0);
 
     if (mGoombaType == GOOMBA_LARGE)
         mdCcAc_c.vulnFlags &= ~HIT_YOSHI_TONGUE;
@@ -1760,7 +1754,7 @@ int daKrb_c::InitResources() {
     mClosestPlayer = 0;
     mDistToPlayer = 0x7fffffff;
     mInitAngleY = mPrevAngle.y;
-    mTargetHorzSpeed = data_ov084_02130228[mGoombaType];
+    mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
     mHeadingHoldTimer = 0;
     mTargetUniqueID = 0;
     mWanderRerollTimer = 0;
@@ -1774,7 +1768,7 @@ int daKrb_c::InitResources() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mVertAccel = data_ov084_02130238[mGoombaType];
+    mVertAccel = sGravityByType[mGoombaType];
     mTerminalVelocity = -0x32000; /* -50.0 */
     mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, 0, 0x1000, 0);
 
@@ -1854,7 +1848,7 @@ AnimFile gKuriboRunAnimationFile(ASSET_KURIBO_RUN_BCA);
 /* One pointer-to-member per State, in state-index order. Each &daKrb_c::
    expression is an 8-byte {code address, 0} constant in .data, and
    __sinit_d_a_krb.cpp copies the five into this .bss table. */
-StateHandler data_ov084_02130d74[5] = {
+StateHandler sKrbStates[5] = {
     &daKrb_c::ActWalk,          /* STATE_WALK */
     &daKrb_c::ActAttackedMario, /* STATE_ATTACKED_MARIO */
     &daKrb_c::ActJump,          /* STATE_JUMP */
@@ -1869,16 +1863,16 @@ SharedFilePtr *const sKuriboAnimationFiles[7] = {
 
 /* The Goomba's material animation (BMA). The two files share the colour-key
  * debug string below; each carries its own key stream and material table. */
-char data_ov084_02130880[12] = "kuribo_all";
-extern const u8 data_ov084_02130174[4] = {0x1f, 0x10, 0x00, 0x00};
-extern const u8 data_ov084_02130178[20] = {
+char sKuriboMaterialName[12] = "kuribo_all";
+extern const u8 sKuriboTumbleMaterialKeys[4] = {0x1f, 0x10, 0x00, 0x00};
+extern const u8 sKuriboEatenMaterialKeys[20] = {
     0x00, 0x03, 0x0c, 0x16, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
     0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x10, 0x00, 0x00,
 };
-extern const BMAMaterialRecord data_ov084_0213018c = {
+extern const BMAMaterialRecord sKuriboEatenMaterialRecord = {
     0xffff,
     0,
-    (char *)data_ov084_02130880,
+    (char *)sKuriboMaterialName,
     {
         {1, 1, 0},
         {1, 0, 4},
@@ -1895,10 +1889,10 @@ extern const BMAMaterialRecord data_ov084_0213018c = {
         {1, 0, 4},
     },
 };
-extern const BMAMaterialRecord data_ov084_021301c8 = {
+extern const BMAMaterialRecord sKuriboTumbleMaterialRecord = {
     0xffff,
     0,
-    (char *)data_ov084_02130880,
+    (char *)sKuriboMaterialName,
     {
         {1, 0, 0},
         {1, 0, 0},
@@ -1915,20 +1909,20 @@ extern const BMAMaterialRecord data_ov084_021301c8 = {
         {1, 0, 0},
     },
 };
-BMA_File data_ov084_0213088c = {
-    0x11, 0, (u8 *)data_ov084_02130178, 1, 0, (BMAMaterialRecord *)&data_ov084_0213018c,
+BMA_File sKuriboEatenMaterialAnimation = {
+    0x11, 0, (u8 *)sKuriboEatenMaterialKeys, 1, 0, (BMAMaterialRecord *)&sKuriboEatenMaterialRecord,
 };
-BMA_File data_ov084_0213089c = {
-    0x2, 0, (u8 *)data_ov084_02130174, 1, 0, (BMAMaterialRecord *)&data_ov084_021301c8,
+BMA_File sKuriboTumbleMaterialAnimation = {
+    0x2, 0, (u8 *)sKuriboTumbleMaterialKeys, 1, 0, (BMAMaterialRecord *)&sKuriboTumbleMaterialRecord,
 };
 
 /* Per-type tables: dive hit power, walk speed range, chase speed range,
  * jump speed, launch speed, and the two per-frame particle paths. */
-extern const u8 data_ov084_02130204[4] = {0, 1, 2, 1};
-extern const int data_ov084_02130208[4] = {0x28000, 0x64000, 0xe0000, 0x64000};
-extern const int data_ov084_02130218[4] = {0x110, 0xd6, 0x111, 0xd6};
-extern const int data_ov084_02130228[4] = {0xaaa, 0x2000, 0x4aaa, 0x6000};
-extern const int data_ov084_02130238[4] = {-0xaaa, -0x2000, -0x4aaa, -0x2000};
-extern const int data_ov084_02130248[4] = {0x8000, 0x10000, 0x20000, 0x10000};
-extern const int data_ov084_02130258[4] = {0x555, 0x1000, 0x2555, 0x1000};
-extern const int data_ov084_02130268[4] = {0xa800, 0x15000, 0x15000, 0x15000};
+extern const u8 sHurtDamageByType[4] = {0, 1, 2, 1};
+extern const int sHitHeightByType[4] = {0x28000, 0x64000, 0xe0000, 0x64000};
+extern const int sDeathSoundByType[4] = {0x110, 0xd6, 0x111, 0xd6};
+extern const int sWalkSpeedByType[4] = {0xaaa, 0x2000, 0x4aaa, 0x6000};
+extern const int sGravityByType[4] = {-0xaaa, -0x2000, -0x4aaa, -0x2000};
+extern const int sJumpSpeedByType[4] = {0x8000, 0x10000, 0x20000, 0x10000};
+extern const int sScaleByType[4] = {0x555, 0x1000, 0x2555, 0x1000};
+extern const int sRunSpeedByType[4] = {0xa800, 0x15000, 0x15000, 0x15000};

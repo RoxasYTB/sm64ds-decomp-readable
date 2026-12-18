@@ -1,10 +1,4 @@
 //cpp
-/* Koopa the Quick (daRNk_c), ov062 0x0211975c..0x0211af38. He waits, offers
- * a race, runs the path to the flag, and talks about who arrived first.
- * param1's low nibble is the path id; bits 4..9 and 10..15 are jump nodes.
- * mAngle.x's low nibble is the star number. Highest address first. The
- * destructor is inline, so D1 then D0 come from daRNk_c.h.
- */
 // leftovers:
 // - The six state handlers and DetectBowlingBall carry the SM64 koopa.inc.c
 //   names (koopa_the_quick_act_*); the State enum keeps its older names.
@@ -144,7 +138,7 @@ enum {
 
 /* Table of six pointers-to-member, one per State, built by
    __sinit_d_a_r_nk.cpp. */
-extern StateFunc data_ov062_0211e0a4[6];
+extern StateFunc sRNkStates[6];
 
 /* Positional sound at the actor's camera-space position (Sound::Play(3, id, pos)). */
 /* This scalar entry follows its C definition, including u16 startFrame.
@@ -250,7 +244,7 @@ int daRNk_c::CleanupResources()
    body cylinder and draw the drop shadow. */
 int daRNk_c::Behavior()
 {
-    StateFunc *states = data_ov062_0211e0a4;
+    StateFunc *states = sRNkStates;
     (this->*states[mState])();
     mAnmModel.Advance();
     mAngle.y = mPrevAngle.y;
@@ -903,7 +897,7 @@ void daRNk_c::PlayFootsteps() {
 /* Construction order is source order: the state table first (its six PMF
    records land in .data and the stores copy them into .bss), then the model
    handle, then the seven animation handles in the initializer's call order. */
-StateFunc data_ov062_0211e0a4[6] = {
+StateFunc sRNkStates[6] = {
     &daRNk_c::StateWaitBeforeRace, &daRNk_c::StateShowInitText, &daRNk_c::StateRace,
     &daRNk_c::StateDecelerate,     &daRNk_c::StateStop,         &daRNk_c::StateAfterRace,
 };

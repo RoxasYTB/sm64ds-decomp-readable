@@ -84,15 +84,15 @@ _ZN13daObjMaruta_c19func_ov080_0212714cEPKi kind:function(arm,size=0x360) addr:0
 _ZN13daObjMaruta_c17InitResourcesFromEP18ResourceDescriptor kind:function(arm,size=0xe0) addr:0x021274ac
 _ZN13daObjMaruta_c19HandlePlayerContactEP8dActor_c kind:function(arm,size=0xcc) addr:0x0212758c
 _ZN13daObjMaruta_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02127658
-data_ov080_0212766c kind:data(any) addr:0x0212766c
+sChoropuAnimFiles kind:data(any) addr:0x0212766c
 data_ov080_0212767c kind:data(any) addr:0x0212767c
 data_ov080_021276c4 kind:data(any) addr:0x021276c4
 sGridRows kind:data(any) addr:0x02127714
-data_ov080_0212771c kind:data(any) addr:0x0212771c
-data_ov080_0212775c kind:data(any) addr:0x0212775c
-data_ov080_021277a8 kind:data(any) addr:0x021277a8
+sGateTexCoordMatrix kind:data(any) addr:0x0212771c
+sPictureModelFiles kind:data(any) addr:0x0212775c
+sWaveParamsByShape kind:data(any) addr:0x021277a8
 sDefaultWave kind:data(any) addr:0x02127834
-data_ov080_02127848 kind:data(any) addr:0x02127848 ambiguous
+sWaveParamsByShapeRest kind:data(any) addr:0x02127848 ambiguous
 __sinit_d_a_choropu.cpp kind:function(arm,size=0x1a0) addr:0x021278c0
 __sinit_d_a_btt_bk.cpp kind:function(arm,size=0xcc) addr:0x02127a60
 __sinit_d_a_pic_gate_methods.cpp kind:function(arm,size=0x434) addr:0x02127b2c
@@ -154,10 +154,10 @@ gChoropuEndAnimationFile kind:bss addr:0x021283e8
 @1013 kind:bss addr:0x02128414
 @1011 kind:bss addr:0x02128420
 @1012 kind:bss addr:0x0212842c
-data_ov080_02128438 kind:bss addr:0x02128438
+sChoropuStates kind:bss addr:0x02128438
 gBattaBlockModelFile kind:bss addr:0x02128468
 @848 kind:bss addr:0x02128470
-data_ov080_0212847c kind:bss addr:0x0212847c
+sBttBkStates kind:bss addr:0x0212847c
 gForKiModelFile kind:bss addr:0x021284ac
 gForDlModelFile kind:bss addr:0x021284b4
 gForCtModelFile kind:bss addr:0x021284bc
@@ -197,6 +197,6 @@ gForExLuigiModelFile kind:bss addr:0x0212853c
 @515 kind:bss addr:0x02128610
 @517 kind:bss addr:0x0212861c
 sStates kind:bss addr:0x02128628
-data_ov080_02128688 kind:bss addr:0x02128688
-data_ov080_0212869c kind:bss addr:0x0212869c
+sPictureTextureRecords kind:bss addr:0x02128688
+sPictureTextureLoaded kind:bss addr:0x0212869c
 data_ov080_02128858 kind:bss addr:0x02128858 ambiguous

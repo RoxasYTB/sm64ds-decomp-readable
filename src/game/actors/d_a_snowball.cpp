@@ -1,16 +1,7 @@
 //cpp
-/* Production translation unit for ov081/daSnowball_c.
- * 13 function(s), .text 0x02125f14..0x02126504. The SNOWBALL actor.
- *
- * NAME: _ZTS12daSnowball_c is "12daSnowball_c" at ov081 0x02128a88; _ZTI at
- * 0x02128a7c reads [__si_class_type_info, that string, _ZTI12dEnemyBase_c],
- * and the word before the _ZTV12daSnowball_c address point (0x02128abc)
- * points at that _ZTI. The tree previously called the class Snowball
- * (coined; that spelling is not in the cartridge).
- *
- * This is the whole unit: the destructor pair, the five state and collision
+/* This is the whole unit: the destructor pair, the five state and collision
  * helpers that sit between it and the virtuals, the five virtuals, then the
- * registry factory daSnowball_c_classInit (0x021264b4). The
+ * registry factory daSnowball_c_classInit. The
  * out-of-line destructor is the key function, so this TU emits
  * _ZTV/_ZTI/_ZTS12daSnowball_c; the manifest's compiler_only_output rows
  * route those (and the homeless D2) to the cartridge's own copies.
@@ -30,7 +21,7 @@
  * it burst without Hurt; a vanished player is ignored (no burst).
  *
  * What stays:
- * - The file-scope record data_ov081_02128eb4 is what the compiler's
+ * - The file-scope record sSnowballState is what the compiler's
  *   __sinit_d_a_snowball.cpp copies the two pointer-to-member descriptors
  *   into.
  * - func_02012694's sound id 0x3c and the particle id 0x11c are bare numbers;
@@ -54,7 +45,7 @@
 #include "math/MtxStack.h"
 
 extern ModelFile gSnowBallModelFile;
-extern daSnowball_StateRec data_ov081_02128eb4;
+extern daSnowball_StateRec sSnowballState;
 
 /* local extern: no shared header declares these. */
 
@@ -154,7 +145,7 @@ void daSnowball_c::HandleContact() {
     }
 }
 
-/* The state record's update function (offset +8 of data_ov081_02128eb4).
+/* The state record's update function (offset +8 of sSnowballState).
  * Behavior calls it once per frame.
  *
  * 1. While mReachedSpawnY is still 0 and mTerminalVelocity still holds the
@@ -186,7 +177,7 @@ int daSnowball_c::State0() {
     return 1;
 }
 
-/* The state record's enter function (offset +0 of data_ov081_02128eb4).
+/* The state record's enter function (offset +0 of sSnowballState).
  * SetState runs it: clear mReachedSpawnY and arm mStateTimer with 200
  * frames. */
 int daSnowball_c::InitState0() {
@@ -292,7 +283,7 @@ int daSnowball_c::InitResources() {
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x14000, 0x14000, 0, 0);
 
-    SetState(&data_ov081_02128eb4);
+    SetState(&sSnowballState);
     return 1;
 }
 
@@ -303,7 +294,7 @@ daSnowball_c *daSnowball_c_classInit() {
 /* The record InitResources installs. Its two pointer-to-member descriptors
  * are anonymous compiler objects; this definition is what makes mwcc emit
  * __sinit_d_a_snowball.cpp. */
-daSnowball_StateRec data_ov081_02128eb4 = {
+daSnowball_StateRec sSnowballState = {
     &daSnowball_c::InitState0,
     &daSnowball_c::State0,
 };

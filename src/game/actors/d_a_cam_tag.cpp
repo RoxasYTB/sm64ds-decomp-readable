@@ -17,7 +17,7 @@
  * registry). Retail does not store that spelling. Historical alias
  * daCamTag_c_Spawn.
  *
- * g_profile_CAMERA_TAG is the 0x1c actor descriptor at ov002 0x02108518.
+ * g_profile_CAMERA_TAG is the 0x1c actor descriptor at ov002 g_profile_CAMERA_TAG.
  * Retail does not store that spelling.
  */
 

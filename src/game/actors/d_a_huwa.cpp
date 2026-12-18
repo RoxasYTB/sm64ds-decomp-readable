@@ -1,12 +1,12 @@
 //cpp
 /* daHuwa_c, the Spindrift (HUWAHUWA). ov081, thirteen functions,
- * .text 0x02123740..0x02124090.
+ * .text daHuwa_c..0x02124090.
  *
  * #pragma defer_codegen off emits .text in source order. One out-of-line
  * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS and a D2
  * the cartridge has no home for (manifest: deadstrip).
  *
- * The registry factory daHuwa_c_classInit (0x02124040) abuts the run and is
+ * The registry factory daHuwa_c_classInit (daHuwa_c_classInit) abuts the run and is
  * written last; g_profile_HUWAHUWA stays in another file. The two file
  * handles are constructed by __sinit_ov081_021280e8 (file ids 813 and
  * 814); this TU only loads and releases them.

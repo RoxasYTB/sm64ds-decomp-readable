@@ -12,10 +12,6 @@
  * it is more than 1500.0 from the player it stops updating and counts
  * mDespawnTimer down from 44 frames, then is destroyed with no poof.
  *
- * Cartridge names: _ZTS7daTgz_c at 0x02127948, _ZTI7daTgz_c at 0x02127954,
- * vtable address point _ZTV7daTgz_c at 0x02127984. Thirty-four functions,
- * 0x02124b64..0x0212624c, between daJgm_c and daPopoi_c.
- *
  * Load-bearing:
  *   Function order is ROM-ascending. `#pragma defer_codegen off` makes
  *   CodeWarrior emit each definition where it stands, and the destructor pair

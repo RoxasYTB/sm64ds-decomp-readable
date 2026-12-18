@@ -25,7 +25,7 @@
  *   sound table and the WATERFALL_SOUNDS_DISABLED flag this TU reads and
  *   writes.
  * - InitResources tests through the int-returning IsGameMode and
- *   IsKuppaScriptRunning (#821 r87): direct tests, bool locals and inline
+ *   IsKuppaScriptRunning: direct tests, bool locals and inline
  *   bool predicates all miss the ROM.
  */
 
@@ -36,7 +36,7 @@
 #include "SaveData.h"
 
 /* Sound ids indexed by param1. Ten entries; a following zero word is the vtable preamble. */
-int data_ov002_0210b498[] = {
+int sSetSeSoundIds[] = {
     0x18d, 0x100, 0x101, 0x102, 0x103, 0x81, 0x89, 0x9c, 0x9d, 0x9e,
 };
 extern int gWaterfallSoundsDisabled[];
@@ -118,7 +118,7 @@ int daSetSE_c::Behavior()
             return 1;
     }
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, data_ov002_0210b498[param1], mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, sSetSeSoundIds[param1], mCamSpacePos, 0);
     return 1;
 }
 

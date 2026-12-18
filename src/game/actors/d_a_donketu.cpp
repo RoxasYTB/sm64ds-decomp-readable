@@ -1,19 +1,10 @@
 //cpp
-/* Small Bully (DONKETU), ov064 0x02117070..0x021174a0. Derives from daOts_c.
- * The Big Bully is a sibling: InitResources clears mBigBullyID, the spawner
- * writes that actor's id, and both death paths bump its kill count.
- *
- * _ZTI 0x0211b7fc, _ZTS 0x0211b808, _ZTV 0x0211b870. The destructor is inline
- * in daDonketu_c.h: D1 0x02117070, D0 0x021170c4, no D2. g_profile_DONKETU
- * and the file table sit between the typeinfo and the vtable, so this TU
- * stays text-only. Highest address first.
- */
 // Notes (measured spellings that do not match):
 // - Behavior and UpdateDeathState each build the coin position in separate
 //   locals. `pos.y = mPos.y + 0x136000` costs 9 words of Behavior.
 // - The four Play*Sound methods call Sound.h's func_0201267c, the
 //   position-relative sound veneer, with mCamSpacePos.
-// - TurnTowardPlayer and func_ov064_0211616c are daOts_c's shared steppers
+// - TurnTowardPlayer and UpdateDeathSink are daOts_c's shared steppers
 //   and keep their labels with that class. g_profile_DONKETU is not in this
 //   TU.
 
@@ -83,11 +74,11 @@ int daDonketu_c::Behavior() {
 }
 
 /* The state-4 half of the same drop Behavior does for the invincible-char kill.
- * func_ov064_0211616c is the shared daOts_c death-animation step: it returns 0
+ * UpdateDeathSink is the shared daOts_c death-animation step: it returns 0
  * while the bully is still falling apart, and the coin goes out on the frame it
  * finally returns non-zero. */
 void daDonketu_c::UpdateDeathState() {
-    if (func_ov064_0211616c() == 0)
+    if (UpdateDeathSink() == 0)
         return;
     int pz = mPos.z;
     int py = mPos.y + 0x136000;

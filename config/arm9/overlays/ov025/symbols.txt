@@ -121,7 +121,7 @@ _ZTI7daDkk_c kind:data(any) addr:0x021137ec
 _ZTI11daDsnBase_c kind:data(any) addr:0x021137f8
 data_ov025_02113800 kind:data(any) addr:0x02113800 ambiguous
 _ZTS11daDsnBase_c kind:data(any) addr:0x02113804
-data_ov025_02113814 kind:data(any) addr:0x02113814
+sDonkakuFileTable kind:data(any) addr:0x02113814
 data_ov025_02113820 kind:data(any) addr:0x02113820 ambiguous
 g_profile_DONKAKU kind:data(any) addr:0x0211382c ambiguous
 _ZTV7daDkk_c kind:data(any) addr:0x02113850

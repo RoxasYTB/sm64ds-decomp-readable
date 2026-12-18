@@ -1,44 +1,11 @@
 //cpp
-/**
+/* *
  * daJgm_c -- Lakitu (`jgm`, JUGEM 265), ov077.
  *
  * Hovers on a cloud and throws Spinies (actor 0x104), but not while four
  * are already out (CountSpinies). Five states: hover, throw, yoshi-mouth, spit, fall. ov077
  * is mixed (HEAVE_HO 238 / SPINY 260 / LAKITU 265). Not daC_Jugem_c
  * (C_JUGEM 235, ov085).
- *
- * daJgm_c_classInit is reconstructed (RTTI daJgm_c, JUGEM registry); retail
- * does not store that spelling. Historical aliases: Lakitu_Spawn and
- * Lakitu_SpawnInfo.
- *
- * leftovers:
- * - ROM-descending source order (factory first, OnYoshiTryEat last); the
- *   inline destructor emits D1 then D0 with no D2. The factory stays
- *   `return new daJgm_c()`, through the inherited fBase_c::operator new.
- * - Vector3 locals and the Vector3 collision offset emit the inline
- *   ~Vector3; the manifest deadstrips that copy for the ROM's canonical
- *   D1, which __sinit registers for the offset.
- * - dBgCh_Actr_UpdateDiscreteNoLava_veneer stays: the named
- *   UpdateDiscreteNoLava method is WRONG-DEST (ROM 0x02038420).
- * - dActor_c::IsTooFarAwayFromPlayer and FX_Div have no header decl,
- *   so they are declared locally.
- * - The manifest pins eight @NNN statics, so every named local, named
- *   parameter ahead of __sinit counts (each advances the
- *   counter by one, measured). Names
- *   that also hold that count: bodyFile /
- *   heldFile and the loop counters in InitResources / CleanupResources,
- *   `frame` in UpdateThrowState, the `offset` references in the hover and
- *   throw collision updates, and the parameter names on the FX_Div and
- *   IsTooFarAwayFromPlayer prototypes.
- * - OnTurnIntoEgg's R6Player and UpdateWallAndWater's R10dBgCh_Actr take
- *   reference spelling; a pointer emits identical ARM. SetState's `int`
- *   signedness is indistinguishable.
- * - func_0201267c (throw SFX 0xd2 at +0x74, mCamSpacePos),
- *   FX_SinCosTable_ (sin/cos pairs) and gScratchMtx (arm9 scratch
- *   matrix) keep linker names.
- * - This TU claims .text, the .data member-pointer constants at
- *   0x021277e0..0x02127830, and the .bss/.rodata already enrolled.
- *   g_profile_JUGEM stays overlay data ahead of the vtable.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -83,10 +50,10 @@ extern AnimFile gJugemWaitAnimationFile;
 extern AnimFile gJugemThrowAnimationFile;
 extern TexSeqFile gJugemWaitTextureSequenceFile;
 extern TexSeqFile gJugemThrowTextureSequenceFile;
-extern SharedFilePtr *const data_ov077_02127238[];
-extern TexSeqFile *const data_ov077_02127230[];
-extern DaJgmStateHandlers data_ov077_02127bc4[];
-extern Vector3 data_ov077_02127b88;
+extern SharedFilePtr *const sJgmAnimFiles[];
+extern TexSeqFile *const sJgmTexSeqFiles[];
+extern DaJgmStateHandlers sJgmStates[];
+extern Vector3 sJgmCylinderOffset;
 
 }
 
@@ -113,15 +80,15 @@ s32 daJgm_c::InitResources()
     BMD_File *heldFile = dExtSimpleModel_c::LoadFile(gPaipoModelFile);
     mModel.SetFile(heldFile, 1, 1);
     for (int i = 0; i < 2; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov077_02127238[i]);
+        dExtFrameCtrl_c::LoadFile(*sJgmAnimFiles[i]);
     for (int i = 0; i < 2; i++) {
-        TexSeqFile *t = data_ov077_02127230[i];
+        TexSeqFile *t = sJgmTexSeqFiles[i];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gJugemModelFile.filePtr, *(BTP_File *)t->filePtr);
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAcPos_c.Init(this, data_ov077_02127b88, 0x41000, 0x78000, 0x200002, 0x6eff0);
+    mdCcAcPos_c.Init(this, sJgmCylinderOffset, 0x41000, 0x78000, 0x200002, 0x6eff0);
     mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
 
     mVertAccel = 0;
@@ -177,17 +144,17 @@ s32 daJgm_c::CleanupResources()
     gTogezoModelFile.Release();
 
     for (int i = 0; i < 2; i++)
-        data_ov077_02127238[i]->Release();
+        sJgmAnimFiles[i]->Release();
 
     for (int i = 0; i < 2; i++)
-        data_ov077_02127230[i]->Release();
+        sJgmTexSeqFiles[i]->Release();
 
     return 1;
 }
 
 void daJgm_c::SetState(int state)
 {
-    mStateHandlers = &data_ov077_02127bc4[state];
+    mStateHandlers = &sJgmStates[state];
     EnterState();
 }
 
@@ -237,7 +204,7 @@ s32 daJgm_c::UpdateHoverState()
     mTextureSequence.Advance();
     HandlePlayerCollision();
     {
-        const Vector3 &offset = data_ov077_02127b88;
+        const Vector3 &offset = sJgmCylinderOffset;
         Vector3 pos;
         pos.y = offset.y + mBobOffsetY;
         pos.x = offset.x;
@@ -279,7 +246,7 @@ s32 daJgm_c::UpdateThrowState()
     mTextureSequence.Advance();
     HandlePlayerCollision();
     {
-        const Vector3 &offset = data_ov077_02127b88;
+        const Vector3 &offset = sJgmCylinderOffset;
         Vector3 pos;
         pos.y = offset.y + mBobOffsetY;
         pos.x = offset.x;
@@ -610,12 +577,6 @@ int daJgm_c::OnAimedAtWithEgg()
     return 245760;
 }
 
-/* Static-init globals (was the handwritten __sinit_ov077_02127240 shard).
- * Definition order is the retail initializer's construction order: the three
- * model handles (files 0x34c/0x429/0x42a), the two animation handles (files
- * 0x34f/0x34d), the two texture-sequence handles (files 0x350/0x34e), then
- * the five-pair state table, whose member pointers are the .data
- * constants at 0x021277e0, then the collision-offset vector. */
 ModelFile gJugemModelFile(ASSET_JUGEM_BMD);
 ModelFile gPaipoModelFile(ASSET_PAIPO_BMD);
 ModelFile gTogezoModelFile(ASSET_TOGEZO_BMD);
@@ -623,22 +584,20 @@ AnimFile gJugemWaitAnimationFile(ASSET_JUGEM_WAIT_BCA);
 AnimFile gJugemThrowAnimationFile(ASSET_JUGEM_THROW_BCA);
 TexSeqFile gJugemWaitTextureSequenceFile(ASSET_JUGEM_WAIT_BTP);
 TexSeqFile gJugemThrowTextureSequenceFile(ASSET_JUGEM_THROW_BTP);
-DaJgmStateHandlers data_ov077_02127bc4[5] = {
+DaJgmStateHandlers sJgmStates[5] = {
     {&daJgm_c::EnterHoverState, &daJgm_c::UpdateHoverState},
     {&daJgm_c::EnterThrowState, &daJgm_c::UpdateThrowState},
     {&daJgm_c::EnterYoshiMouthState, &daJgm_c::UpdateYoshiMouthState},
     {&daJgm_c::EnterSpitState, &daJgm_c::UpdateSpitState},
     {&daJgm_c::EnterFallState, &daJgm_c::UpdateFallState},
 };
-Vector3 data_ov077_02127b88(0, -0x1e000, 0);
+Vector3 sJgmCylinderOffset(0, -0x1e000, 0);
 
-/* Texture-sequence handles, then animation handles. The file indexes each
- * pair; together they are the rodata run at 0x02127230. */
-extern TexSeqFile *const data_ov077_02127230[2] = {
+extern TexSeqFile *const sJgmTexSeqFiles[2] = {
     &gJugemWaitTextureSequenceFile,
     &gJugemThrowTextureSequenceFile,
 };
-extern SharedFilePtr *const data_ov077_02127238[2] = {
+extern SharedFilePtr *const sJgmAnimFiles[2] = {
     &gJugemWaitAnimationFile,
     &gJugemThrowAnimationFile,
 };

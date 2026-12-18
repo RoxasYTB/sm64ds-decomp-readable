@@ -288,14 +288,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov077_02127230",
+      "symbol": "sJgmTexSeqFiles",
       "address": "0x02127230",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "two texture-sequence handle pointers"
     },
     {
-      "symbol": "data_ov077_02127238",
+      "symbol": "sJgmAnimFiles",
       "address": "0x02127238",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -453,7 +453,7 @@
       "evidence": "compiler-generated destructor-registration node for the collision-offset vector"
     },
     {
-      "symbol": "data_ov077_02127b88",
+      "symbol": "sJgmCylinderOffset",
       "address": "0x02127b88",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -488,7 +488,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x34f animation handle"
     },
     {
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStates",
       "address": "0x02127bc4",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -943,7 +943,7 @@
       "source": "0x02127464",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStates",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127bc4"
@@ -1053,7 +1053,7 @@
       "source": "0x02127490",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b88",
+      "symbol": "sJgmCylinderOffset",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b88"

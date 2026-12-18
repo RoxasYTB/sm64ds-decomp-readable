@@ -18,7 +18,7 @@
  *     mKoopaUniqueId   0x320  uniqueID of the daKpa actor (actor id 0x117)
  *     mTimer           0x324  counts while mActive is set
  *     mPhase           0x326  counts in StateFall; destruction past 0x12c
- *     mState           0x328  index into the data_ov060_0211b1ac handler table
+ *     mState           0x328  index into the sKpa3BgStates handler table
  *     mVariant         0x329  param1 & 0xf, index of the model/collision pair
  *     mActive          0x32a
  *     mTouchedKoopa    0x32b  set by OnStoodOn when the other actor is 0x117
@@ -53,7 +53,7 @@ struct daKpa3Bg_c : dBgActor_c {
     virtual s32 Behavior();                /* slot  6 */
     virtual s32 Render();                  /* slot  9 */
 
-    /* The mState handlers, in data_ov060_0211b1ac's pointer-to-member
+    /* The mState handlers, in sKpa3BgStates's pointer-to-member
        table. N64's falling_bowser_plat_act_start, _check and _fall. */
     void StateStart();
     void StateCheck();

@@ -12,9 +12,9 @@
  *   destructor D0/D1/D2 group is the only exception).
  *
  * Notes:
- * - The TU claims .text and the .data resource block data_ov027_021138f4;
+ * - The TU claims .text and the .data resource block sIDonketuFileTable;
  *   g_profile_ICE_DONKETU stays outside it.
- * - TurnTowardPlayer (run) and func_ov064_0211616c (death) are daOts_c
+ * - TurnTowardPlayer (run) and UpdateDeathSink (death) are daOts_c
  *   workers in ov064; they keep their labels with that class.
  * - D1/D0 are not written here: the inline destructor in the header
  *   emits them in cartridge order with no homeless D2. Behavior, the
@@ -35,27 +35,19 @@ enum d_a_i_donketu_AssetId {
 #include "SharedFilePtr.h"
 
 /* The Chill Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
-extern BullyResourceConfig data_ov027_021138f4;
+extern BullyResourceConfig sIDonketuFileTable;
 
 /* -------------------------------------------------------------------------- */
-/* Factory: `return new` emits the size (0x3fc), the base C2, the member
- * C1s and both vptr stores. Reconstructed source-style name: SM64DS proves
- * daIDonketu_c through RTTI, allocation size, vtable identity, and the
- * ICE_DONKETU registry profile; later EAD lineage supplies classInit.
- * Exact original spelling is not preserved. Historical alias:
- * daIDonketu_c_Spawn. */
 daIDonketu_c *daIDonketu_c_classInit(void) {
     return new daIDonketu_c();
 }
 
 /* -------------------------------------------------------------------------- */
-/* daIDonketu_c::InitResources -- vtable slot 0, ov027 0x0211181c.
- *
- * daOts_c leaves slot 0 pure virtual (the word in its vtable is a literal zero), so
+/* daOts_c leaves slot 0 pure virtual (the word in its vtable is a literal zero), so
  * every one of its three children has to supply this. This one points the shared
  * file table at its own list and then claims a star slot. */
 int daIDonketu_c::InitResources() {
-    mFileTable = &data_ov027_021138f4;
+    mFileTable = &sIDonketuFileTable;
     int r = InitResourcesCommon();
     mStarIdx = param1 & 0xf;
     mStarSlot = TrackStar(mStarIdx, 2);
@@ -63,11 +55,7 @@ int daIDonketu_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* daIDonketu_c::Behavior -- vtable slot 6, ov027 0x02111770, and THE KEY FUNCTION
- * of this class: the destructor is inline in the header, so the first declared
- * non-inline virtual is what makes this TU emit the _ZTV/_ZTI/_ZTS group.
- *
- * daOts_c leaves slot 6 pure virtual, so each of its three children supplies its
+/* daOts_c leaves slot 6 pure virtual, so each of its three children supplies its
  * own. This one is the star-carrying one: if an invincible character killed it, it
  * poofs, drops its star a little above itself, and marks itself for destruction;
  * otherwise it falls through to the shared behaviour in ov064.
@@ -97,7 +85,7 @@ int daIDonketu_c::Behavior() {
  * same star drop as Behavior's kill path without the invincible-character test: by
  * the time state 4 runs the death is already decided. */
 void daIDonketu_c::UpdateDeathState() {
-    int result = func_ov064_0211616c();
+    int result = UpdateDeathSink();
     if (result == 0)
         return;
     TriplePoofDust();
@@ -132,7 +120,7 @@ void daIDonketu_c::UpdateRunState() {
  * D0 adds the inherited inline operator delete. */
 
 /* The Chill Bully's model and animation handles, in the sinit call order the
- * data_ov027_021138f4 file table repeats. The code reaches them through that
+ * sIDonketuFileTable file table repeats. The code reaches them through that
  * resource block. */
 ModelFile gIceDonketuModelFile(ASSET_ICE_DONKETU_BMD);
 AnimFile gIceDonketuDeadAnimationFile(ASSET_ICE_DONKETU_DEAD_BCA);
@@ -141,7 +129,7 @@ AnimFile gIceDonketuTurnAnimationFile(ASSET_ICE_DONKETU_TURN_BCA);
 AnimFile gIceDonketuWalkAnimationFile(ASSET_ICE_DONKETU_WALK_BCA);
 
 /* The Chill Bully's resource block mFileTable points at. */
-BullyResourceConfig data_ov027_021138f4 = {
+BullyResourceConfig sIDonketuFileTable = {
     {&gIceDonketuModelFile, &gIceDonketuDeadAnimationFile, &gIceDonketuHitAnimationFile,
      &gIceDonketuTurnAnimationFile, &gIceDonketuWalkAnimationFile},
     0x5a000,

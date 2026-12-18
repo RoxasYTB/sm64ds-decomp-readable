@@ -30,7 +30,7 @@
  * deslop leftovers:
  * - Sound::PlaySecretSound uses the shared declaration in Sound.h.
  *   Particle::System::New retains its TU-local scalar ABI declaration.
- * - func_ov063_021169c4 is this class's own shadow helper (writes
+ * - UpdateBasketShadow is this class's own shadow helper (writes
  *   mModel.mat4x3, drops mShadowModel; Render is its only caller). It is a
  *   real member now; its ROM symbol carries the daTBasket_c mangle.
  * - gTBasketModelFile is the shared model file both this class and daTrs_c
@@ -70,7 +70,7 @@ struct daTBasket_c : dEnemyBase_c {
 
     /* The shadow-drop helper: rebuilds mModel.mat4x3 from the position and
        calls DropShadowRadHeight on mShadowModel. r0 is this basket. */
-    void func_ov063_021169c4();
+    void UpdateBasketShadow();
 };
 
 typedef char daTBasket_c_size_must_be_0x380[sizeof(daTBasket_c) == 0x380 ? 1 : -1];

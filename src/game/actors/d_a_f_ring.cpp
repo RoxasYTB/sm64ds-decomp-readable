@@ -1,13 +1,8 @@
 //cpp
 /* daFRing_c: Bowser's shockwave rings (FIRERING), ov060.
- *
- * _ZTS9daFRing_c at 0x0211ab08, _ZTI at 0x0211ab14 (base _ZTI8dActor_c).
- * Out-of-line destructor is the key function: D1 0x02118cfc, D0 0x02118d64,
- * then a deadstripped D2. .text 0x02118cfc..0x02119264 is ROM-ascending
- * under defer_codegen off. daFRing_c_classInit is last. Was BowserShockwaves.
  */
 /* Notes:
- * - gKpaShwaveModelFile / 0211b1f8 / 0211b200 are the model, animation and
+ * - gKpaShwaveModelFile / gKpaShwaveAnimationFile / gKpaShwaveTextureSequenceFile are the model, animation and
  *   texture-sequence handles. LoadFile takes the handle and SetAnim /
  *   Prepare read its filePtr.
  * - data_ov048_021115e4 / 021115f4 are the BMA and BTA this TU's
@@ -31,7 +26,7 @@ enum daFRing_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-int data_ov060_0211ab20[] = {0x787, 0x800, 0x0f0f, 0x1000};
+int sShockwaveBandScales[] = {0x787, 0x800, 0x0f0f, 0x1000};
 
 extern AnimFile gKpaShwaveAnimationFile;
 extern TexSeqFile gKpaShwaveTextureSequenceFile;
@@ -72,10 +67,10 @@ s32 daFRing_c::Behavior() {
     int reach = frame * 0x22;
     if (player != 0 && frame < 70 && player->mIsAirborne == 0) {
         int dist = Vec3_HorzDist(&mPos, &player->mPos);
-        int band0 = reach * data_ov060_0211ab20[0];
-        int band1 = reach * data_ov060_0211ab20[1];
-        int band2 = reach * data_ov060_0211ab20[2];
-        int band3 = reach * data_ov060_0211ab20[3];
+        int band0 = reach * sShockwaveBandScales[0];
+        int band1 = reach * sShockwaveBandScales[1];
+        int band2 = reach * sShockwaveBandScales[2];
+        int band3 = reach * sShockwaveBandScales[3];
         if ((band0 < dist && dist < band1) || (band2 < dist && dist < band3))
             player->Shock(1);
     }

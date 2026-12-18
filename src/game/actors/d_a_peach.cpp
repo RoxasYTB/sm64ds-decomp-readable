@@ -31,7 +31,7 @@ int AngleDiff(int, int);
 }
 
 /* ov085 statics. This file does not include decl_common.h.
- * data_ov085_0212f280 is the seven animation files, defined below. */
+ * sPeachAnimationFiles is the seven animation files, defined below. */
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daPeach_c_AssetId {
@@ -45,7 +45,7 @@ enum daPeach_c_AssetId {
     ASSET_PEACH_WALK_BCA = 0x03f9
 };
 
-/* This TU's file handles, in the order the retail initializer (0x0212f3a0)
+/* This TU's file handles, in the order the retail initializer
    builds them. */
 ModelFile gPeachModelFile(ASSET_PEACH_LOW_BMD);
 AnimFile gPeachWaitAnimationFile(ASSET_PEACH_WAIT_BCA);
@@ -55,7 +55,7 @@ AnimFile gPeachJumpAnimationFile(ASSET_PEACH_JUMP_BCA);
 AnimFile gPeachJumpEndAnimationFile(ASSET_PEACH_JUMP_END_BCA);
 AnimFile gPeachJumpLoopAnimationFile(ASSET_PEACH_JUMP_LOOP_BCA);
 AnimFile gPeachOpWaitAnimationFile(ASSET_PEACH_OP_WAIT_BCA);
-extern SharedFilePtr *const data_ov085_0212f280[7] = {
+extern SharedFilePtr *const sPeachAnimationFiles[7] = {
     &gPeachWaitAnimationFile,   &gPeachWalkAnimationFile,    &gPeachRunAnimationFile,
     &gPeachJumpAnimationFile,   &gPeachJumpEndAnimationFile, &gPeachJumpLoopAnimationFile,
     &gPeachOpWaitAnimationFile,
@@ -64,7 +64,7 @@ extern SharedFilePtr *const data_ov085_0212f280[7] = {
 /* SetState indexes this by state. Each record is {init, behavior} as SetState
    and Behavior call it; the member names predate this table and do not
    follow the record order. */
-daPeach_c::StateEntry data_ov085_0213055c[5] = {
+daPeach_c::StateEntry sPeachStates[5] = {
     {&daPeach_c::State4, &daPeach_c::InitState3}, {&daPeach_c::InitState1, &daPeach_c::State3},
     {&daPeach_c::State1, &daPeach_c::InitState4}, {&daPeach_c::InitState2, &daPeach_c::State2},
     {&daPeach_c::State0, &daPeach_c::InitState0},
@@ -72,12 +72,7 @@ daPeach_c::StateEntry data_ov085_0213055c[5] = {
 
 #pragma defer_codegen off
 
-/* ONE declaration, TWO ROM functions. mwccarm emits the complete variant D1
- * and the deleting variant D0 from the single destructor this class declares,
- * so D0 has no source of its own; with deferred code generation off they land
- * in the cartridge's order, D1 first at 0x02129d18 and D0 at 0x02129d60.
- *
- * There is nothing to write. The vptr store and the four member destructor
+/* There is nothing to write. The vptr store and the four member destructor
  * calls -- dBgCh_Actr at 0x194, dCcAc_c at 0x160, dExtShadowModel_c at 0x138,
  * dExtAnmModel_c at 0xd4 -- and then dActor_c's own step are every one a
  * consequence of `struct daPeach_c : dActor_c` and the members that
@@ -290,8 +285,6 @@ int daPeach_c::State4() {
     return 1;
 }
 
-/* The behavior half of the selected row. The table rows are pairs of
- * pointers-to-member copied out of the ten ROM constants at 0x0212ff34. */
 void daPeach_c::CallStateBehavior() {
     (this->*mState->behavior)();
 }
@@ -301,19 +294,19 @@ void daPeach_c::CallStateInit() {
 }
 
 void daPeach_c::SetState(int state) {
-    mState = &data_ov085_0213055c[state];
+    mState = &sPeachStates[state];
     CallStateInit();
 }
 
 /* One direct release, then a LOOP over a seven-entry table of pointers.
  * Unlike every sibling in this overlay, which writes its releases out one per
- * line, Peach's animation files are reached through data_ov085_0212f280 and
+ * line, Peach's animation files are reached through sPeachAnimationFiles and
  * freed by index. Seven is the count the ROM's `blt` tests against. */
 int daPeach_c::CleanupResources() {
     gPeachModelFile.Release();
     s32 i = 0;
     do {
-        data_ov085_0212f280[i]->Release();
+        sPeachAnimationFiles[i]->Release();
         i++;
     } while (i < 7);
     return 1;
@@ -347,7 +340,7 @@ int daPeach_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gPeachModelFile);
     mAnmModel.SetFile(f, 1, -1);
     for (int i = 0; i < 7; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov085_0212f280[i]);
+        dExtFrameCtrl_c::LoadFile(*sPeachAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mCylinder.Init(this, 0x90000, 0xc0000, 0x4800004, 0);

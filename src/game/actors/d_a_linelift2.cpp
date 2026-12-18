@@ -16,7 +16,7 @@
  *
  * _ZTS13daLinelift2_c 0x02134e70. _ZTI13daLinelift2_c 0x02134e64.
  * _ZTV13daLinelift2_c 0x02134ec0. InitResources is the key function, first
- * non-inline virtual: D1 at 0x02131c14, D0 at 0x02131c58.
+ * non-inline virtual: D1 at daLinelift2_c, D0 at daLinelift2_c.
  *
  * Functions run in reverse ROM order; do not reorder.
  */

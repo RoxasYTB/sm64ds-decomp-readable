@@ -1,31 +1,6 @@
 //cpp
 /* daYegg_c -- the Yoshi egg (registry profile YOSHI_EGG).
  *
- * The egg a Yoshi carries and throws. The state table at 0x02110a5c holds
- * two member-function pointers per state, enter and execute (see daYegg_State
- * in daYegg_c.h), and the state number is mState: func_ov002_020ed63c installs
- * a state and runs its enter, RunState runs the current execute
- * from Behavior. An egg in state 0 trails the player (mPlayer;
- * ExecuteFollowPlayer, EnterFollowPlayer); daPly_c::St_YoshiPower_Init takes
- * one from the daPly_c's held-object queue, sets its 0x100 flag bit and enters
- * state 1, where it homes on the nearest actor not yet targeted
- * (FindTarget), and on contact or
- * after five payouts it bursts (func_ov002_020edca4), paying out coins, a
- * blue coin or the tracked star as param1 asks (HasStarPayout /
- * 020ec628 / 020ec640 read the bits of mParamHigh, which is param1 >> 4).
- * param1 bits 0-1 are the starting state (and the egg's size), bits 4-5 the
- * variant func_ov002_020ec654 tests, bits 6-9 the coin count, bit 10 the blue
- * coin and bit 11 the star.
- *
- * This file is the whole linker unit 0x020ec56c..0x020ee42c, 33 functions:
- * D1 and D0 (src/game/actors/d_a_warpkun.cpp ends exactly at 0x020ec56c
- * below them), the twenty-six helpers HasStarPayout through
- * HandleCylinderHit, CleanupResources, Render, Behavior, InitResources,
- * and last the registry factory daYegg_c_classInit (0x020ee3d8);
- * src/runtime/actor/d_bg_actor.cpp starts exactly at 0x020ee42c above it. The
- * out-of-line destructor is the key function, so this TU also emits the
- * vtable and the RTTI.
- *
  * It replaces the one-function sources for _ZN8daYegg_cD1Ev,
  * _ZN8daYegg_cD0Ev, HasStarPayout .. HandleCylinderHit,
  * _ZN8daYegg_c16CleanupResourcesEv, _ZN8daYegg_c6RenderEv,
@@ -36,8 +11,8 @@
  * `#pragma defer_codegen off` keeps this file in ROM order.
  *
  * The twenty-four self-first helpers are real daYegg_c members; the two
- * called from daPly_c code (func_ov002_020ed63c by St_YoshiPower_Init,
- * func_ov002_020edca4 by d_a_ply_methods.cpp) stay free. All keep their address-based
+ * called from daPly_c code (ChangeYeggState by St_YoshiPower_Init,
+ * BurstAndPayOut by d_a_ply_methods.cpp) stay free. All keep their address-based
  * names; the comments say what each does, not what the original called it.
  *
  * Actor targeting uses dActor_c's existing virtual interfaces: slot 30 returns
@@ -45,23 +20,6 @@
  * The shadow ground probe is a real dBgCh_Gnd, constructed after the opacity
  * guard and position setup, with its result read through clsnY. These interface
  * names are reconstructed; this slice does not recover original method names.
- *
- * deslop leftovers:
- * - the DOSUN byte at +0x3a2 in HandleWallHit remains a raw offset.
- *   Spawned coins use dActor_c's existing previous-angle and horizontal-speed fields.
- * - mSpawnPos is named in daYegg_c.h but its purpose is not known
- *   (written once, never read here); the 4-byte gap at 0x3f8 is unnamed.
- * - this list is representative, not exhaustive: the flag and mask
- *   literals (mFlags 0x40000/0x10000000/0x8, the hit flags 0x8000/0x26fe0,
- *   the cylinder words 0x202000/0x200002/0xa08000) are also left numeric.
- * - the particle, sound, shadow and animation-file arguments are
- *   numeric (0x3f..0x42, 0x2c, 0x93, 0x103, the two shared animation files)
- *   and the egg's flag bits 0x100/0x400/0x2000 are named by use only. The IDs'
- *   names are not recovered. 0x100 is set by daPly_c::St_YoshiPower_Init (on the
- *   egg it takes from the held-object queue); who sets 0x400 and 0x2000 is not
- *   recovered. The "idle" and "moving" animation names say when the code
- *   picks each file, not recovered names.
- * - PlayCharVoice keeps its void-returning local decl (Sound.h declares u32): a return-width wall, do not convert.
  */
 
 #pragma defer_codegen off
@@ -108,33 +66,23 @@ enum {
     ACTOR_WANWAN2     = 0x151
 };
 
-/* The state table at 0x02110a5c: two member-function pointers per state,
-   enter and execute, indexed by mState. __sinit_ov002_02107118 fills it. */
 typedef void (daYegg_c::*PMF)();
 struct Entry { PMF pmf[2]; };
-extern Entry data_ov002_02110a5c[];
+extern Entry sYeggStates[];
 
 extern "C" {
 /* Defined below. */
 
-/* Data. 0x0210e6b0 and 0x0210eb78 are the two shared animation file
-   handles; d_a_ply_methods.cpp's static initializer constructs both. */
 extern AnimFile gYEggRunAnimationFile;
 extern AnimFile gYEggWaitAnimationFile;
-extern const s16 data_ov002_021000a8[];
+extern const s16 sEggWobbleDirections[];
 /* local extern: math/MtxStack.h's spellings of the Matrix4x3_ calls below
    clash with these. */
 
 extern int func_02035638(dBgCh_Actr *clsn);
 extern ModelFile data_ov002_0210e7d8;
 extern ModelFile data_ov002_0210e3a0;
-extern SharedFilePtr *const data_ov002_021000a0[2];
-/* Was spelled `func_02123804`, a name no symbols.txt defines. ov002's relocs
-   record the call at 0x020ec718 as `overlays(77,78,79,80)`: four same-base
-   overlays each put a function at 0x02123804. The call is gated on actor
-   types 0xa4 and 0xa5, BATAN and BATANKING, both daBtn_c in ov079, and
-   ov079's function there is daBtn_c's hit reaction, which takes the body and
-   the actor that hit it -- the call's (actor, egg). */
+extern SharedFilePtr *const sEggModelFiles[2];
 extern int Math_Function_0203b14c(void *ptr, int target, int rate, int limit, int step);
 }
 
@@ -161,7 +109,6 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 2 -- HasStarPayout, 0x020ec610, size 0x18 */
 /* -------------------------------------------------------------------------- */
 /* Reads mParamHigh bit 7 (param1 bit 11): nonzero when the egg pays out the
  * tracked star when it bursts. */
@@ -170,7 +117,6 @@ int daYegg_c::HasStarPayout() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 3 -- HasBlueCoinPayout, 0x020ec628, size 0x18 */
 /* -------------------------------------------------------------------------- */
 /* Reads mParamHigh bit 6 (param1 bit 10): nonzero when the egg pays out a
  * blue coin. InitResources loads the blue-coin model for it and
@@ -180,7 +126,6 @@ int daYegg_c::HasBlueCoinPayout() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- GetCoinPayoutCount, 0x020ec640, size 0x14 */
 /* -------------------------------------------------------------------------- */
 /* Reads mParamHigh bits 2-5 (param1 bits 6-9): the number of coins to pay out,
  * 0 to 15. */
@@ -189,7 +134,6 @@ unsigned char daYegg_c::GetCoinPayoutCount() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 5 -- func_ov002_020ec654, 0x020ec654, size 0x1c */
 /* -------------------------------------------------------------------------- */
 /* The egg's variant bit: reads mParamHigh bits 0-1 (param1 bits 4-5) and is
  * nonzero when that value is 0 or 2, zero when it is 1 or 3. It chooses the
@@ -197,7 +141,7 @@ unsigned char daYegg_c::GetCoinPayoutCount() {
  * flight handler in state 1 and the state-1 enter's gravity, target-search
  * range and ground-collision setup (the cylinder it builds is the same for
  * both). What the two variants are in the game is not recovered. */
-int daYegg_c::func_ov002_020ec654() {
+int daYegg_c::IsEvenParamVariant() {
     return (((mParamHigh & 3) - 1) & 1) != 0;
 }
 
@@ -206,7 +150,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 6 -- HandleWallHit, 0x020ec670, size 0xb8 */
 /* -------------------------------------------------------------------------- */
 /* What the egg did to the wall it hit. `arg` is the egg's dBgCh_Actr as an
  * integer; dBgCh_Actr::GetSphereResult turns it into a dBgPi, whose collision ID names the
@@ -235,7 +178,6 @@ void daYegg_c::HandleWallHit(int arg) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 7 -- PayOut, 0x020ec728, size 0xe4 */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types, declarations from a shared header */
 /* recovered: shared common types */
@@ -278,7 +220,6 @@ void daYegg_c::PayOut() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 8 -- SpawnBlueCoins, 0x020ec80c, size 0x12c */
 /* -------------------------------------------------------------------------- */
 /* Spawns `count` blue coins (actor BLUE_COIN, param1 2) at *b in the egg's
  * area. When more than one is asked for, the speed `sl` is raised to at least
@@ -327,7 +268,6 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 9 -- ExecuteDrop, 0x020ec938, size 0x40 */
 /* -------------------------------------------------------------------------- */
 /* State 3 (DROP), execute: moves the egg by its speed and gravity, bursts it
  * if it is on the ground, then runs the ground collision and clears the
@@ -335,15 +275,14 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
 void daYegg_c::ExecuteDrop() {
     UpdatePos(&mdCcAc_c);
     if (mWithMeshClsn.IsOnGround())
-        this->func_ov002_020edca4();
+        this->BurstAndPayOut();
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     mdCcAc_c.Clear();
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 10 -- EnterDrop, 0x020ec978, size 0x4c */
 /* -------------------------------------------------------------------------- */
-/* State 3 (DROP), enter: plays the idle animation (file 0x0210eb78) at normal
+/* State 3 (DROP), enter: plays the idle animation at normal
  * speed, zeroes the horizontal speed and sets gravity to -0x2000 (-2 units
  * per frame squared). */
 void daYegg_c::EnterDrop() {
@@ -353,14 +292,12 @@ void daYegg_c::EnterDrop() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 11 -- ExecuteWobble, 0x020ec9c4, size 0x110 */
 /* -------------------------------------------------------------------------- */
 /* State 2 (WOBBLE), execute. While mWobbling is set it steps the X and Z tilt
  * (mAngle.x, mAngle.z) toward 0 by 0x400 a frame (a 64th of a turn) and clears
  * mWobbling once the X tilt and the Y angle are both 0. Otherwise it asks
  * GetEggWobble about the daPly_c; on a yes, it sets the tilt from
- * the answer (b times two entries of the s16 table at 0x021000a8, indexed by
- * a*2) and sets mWobbling. Then, every frame: destroys the egg if
+ * the answer and sets mWobbling. Then, every frame: destroys the egg if
  * IsInsideEgg says no for the daPly_c, clears and updates the
  * cylinder, moves the egg when it is not on the ground, and runs the ground
  * collision. */
@@ -378,8 +315,8 @@ void daYegg_c::ExecuteWobble() {
             unsigned char ip;
             a = a * 2;
             ip = a;
-            mAngle.x = b * data_ov002_021000a8[ip];
-            mAngle.z = b * data_ov002_021000a8[ip + 1];
+            mAngle.x = b * sEggWobbleDirections[ip];
+            mAngle.z = b * sEggWobbleDirections[ip + 1];
             mWobbling = 1;
         }
     }
@@ -393,19 +330,17 @@ void daYegg_c::ExecuteWobble() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 12 -- EnterWobble, 0x020ecad4, size 0x38 */
 /* -------------------------------------------------------------------------- */
 /* State 2 (WOBBLE), enter: zeroes the horizontal speed and plays the idle
- * animation (file 0x0210eb78) at normal speed. */
+ * animation at normal speed. */
 void daYegg_c::EnterWobble() {
     mHorzSpeed = 0;
     mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, 0, 0x1000, 0);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 13 -- SeekStraight, 0x020ecb0c, size 0x20c */
 /* -------------------------------------------------------------------------- */
-/* State 1 (SEEK), execute, for the egg variant func_ov002_020ec654 calls
+/* State 1 (SEEK), execute, for the egg variant IsEvenParamVariant calls
  * nonzero (see ecf94). If the actor it is seeking (mTargetId) exists and no
  * longer has profile bit 0x10000000, it pays out and re-enters state 1 so a
  * new target is picked. Otherwise, unless daYegg_FLAG_ATTACHED is set: with
@@ -435,7 +370,7 @@ void daYegg_c::SeekStraight() {
         b = ((o->mFlags & 0x10000000) != 0);
         if (b == 0) {
             PayOut();
-            this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+            this->ChangeYeggState(daYegg_STATE_SEEK);
             return;
         }
     }
@@ -445,7 +380,7 @@ void daYegg_c::SeekStraight() {
     if (b == 0) {
         b = ((fb0 & daYegg_FLAG_DROPPED) != 0);
         if (b != 0) {
-            this->func_ov002_020ed63c(daYegg_STATE_DROP);
+            this->ChangeYeggState(daYegg_STATE_DROP);
         } else {
             b = ((fb0 & daYegg_FLAG_FLYING) != 0);
             if (b != 0) {
@@ -462,14 +397,14 @@ void daYegg_c::SeekStraight() {
                     return;
                 onwall = mWithMeshClsn.IsOnWall();
                 if ((onwall | func_02035638(&mWithMeshClsn)) != 0) {
-                    this->func_ov002_020edca4();
+                    this->BurstAndPayOut();
                     return;
                 }
             }
         }
     }
     if (IsStalled() != 0) {
-        this->func_ov002_020edca4();
+        this->BurstAndPayOut();
         return;
     }
     mdCcAc_c.Clear();
@@ -480,7 +415,6 @@ void daYegg_c::SeekStraight() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 14 -- SeekHoming, 0x020ecd18, size 0x27c */
 /* -------------------------------------------------------------------------- */
 /* State 1 (SEEK), execute, for the other egg variant (see ecf94). `o` is the
  * actor being sought (mTargetId). If it is gone, or has lost profile bit
@@ -508,12 +442,12 @@ void daYegg_c::SeekHoming() {
     if (o != 0) {
         b = ((o->mFlags & 0x10000000) != 0);
         if (b == 0) {
-            this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+            this->ChangeYeggState(daYegg_STATE_SEEK);
             return;
         }
     }
     if (mTargetId != 0 && o == 0) {
-        this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+        this->ChangeYeggState(daYegg_STATE_SEEK);
         return;
     }
     fb0 = mFlags;
@@ -522,13 +456,13 @@ void daYegg_c::SeekHoming() {
     if (b == 0) {
         b = ((fb0 & daYegg_FLAG_DROPPED) != 0);
         if (b != 0) {
-            this->func_ov002_020ed63c(daYegg_STATE_DROP);
+            this->ChangeYeggState(daYegg_STATE_DROP);
         } else {
             b = ((fb0 & daYegg_FLAG_FLYING) != 0);
             if (b != 0) {
                 if (mWithMeshClsn.GetResultFlag1() != 0) {
                     HandleWallHit((int)&mWithMeshClsn);
-                    this->func_ov002_020edca4();
+                    this->BurstAndPayOut();
                     return;
                 }
                 if (o != 0) {
@@ -541,11 +475,11 @@ void daYegg_c::SeekHoming() {
                         case ACTOR_KURIBO_L:
                         case ACTOR_WANWAN:
                         case ACTOR_WANWAN2:
-                            this->func_ov002_020edca4();
+                            this->BurstAndPayOut();
                             return;
                         default:
                             PayOut();
-                            this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+                            this->ChangeYeggState(daYegg_STATE_SEEK);
                             return;
                         }
                     }
@@ -559,7 +493,7 @@ void daYegg_c::SeekHoming() {
         }
     }
     if (IsStalled() != 0) {
-        this->func_ov002_020edca4();
+        this->BurstAndPayOut();
         return;
     }
     mdCcAc_c.Clear();
@@ -571,24 +505,21 @@ void daYegg_c::SeekHoming() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 15 -- ExecuteSeek, 0x020ecf94, size 0x34 */
 /* -------------------------------------------------------------------------- */
 /* State 1 (SEEK), execute: picks the variant's handler. */
 void daYegg_c::ExecuteSeek() {
-    if (func_ov002_020ec654())
+    if (IsEvenParamVariant())
         SeekStraight();
     else
         SeekHoming();
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 16 -- EnterSeek, 0x020ecfc8, size 0x10c */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types, declarations from a shared header */
 /* recovered: shared common types */
-/* State 1 (SEEK), enter. Clears the target, plays the moving animation (file
- * 0x0210e6b0) at normal speed and sets the horizontal speed to 0x64000 (100
- * units). For the variant func_ov002_020ec654 calls zero: no gravity, a
+/* State 1 (SEEK), enter. Clears the target, plays the moving animation at normal speed and sets the horizontal speed to 0x64000 (100
+ * units). For the variant IsEvenParamVariant calls zero: no gravity, a
  * target search within 0x7d0000 (2000 units) and the ground
  * collision's radius set to 0x2a000 (42 units). For the other variant: gravity -0xa000
  * (-10 units per frame squared) and a search within 0xfa0000 (4000 units). If
@@ -602,7 +533,7 @@ void daYegg_c::EnterSeek() {
     mTargetId = 0;
     mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, 0, 0x1000, 0);
     mHorzSpeed = 0x64000;
-    if (!func_ov002_020ec654()) {
+    if (!IsEvenParamVariant()) {
         mVertAccel = 0;
         r5 = (dActor_c *)FindTarget(0, 0x7d0000);
         mWithMeshClsn.SetRadius(0x2a000);
@@ -614,8 +545,8 @@ void daYegg_c::EnterSeek() {
         mAngle.y = Vec3_HorzAngle(&mPos, &r5->mPos);
     } else {
         if (mTargetedCount) {
-            if (!func_ov002_020ec654())
-                this->func_ov002_020edca4();
+            if (!IsEvenParamVariant())
+                this->BurstAndPayOut();
         }
     }
     mdCcAc_c.Init(this, 0x64000, 0xc8000, 0x202000, 0);
@@ -623,9 +554,7 @@ void daYegg_c::EnterSeek() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 17 -- ExecuteFollowPlayer, 0x020ed0d4, size 0x4dc */
 /* -------------------------------------------------------------------------- */
-// obsolete provenance (this is daYegg_c state 0 execute): recovered name: daWarpkun_c_Kill
 /* recovered: shared common types, renamed to Class_Method, declarations from a shared header */
 /* recovered: shared common types, renamed to Class_Method */
 /* (obsolete provenance) daWarpkun_c::Kill - recovered from vtable slot identity */
@@ -646,11 +575,11 @@ void daYegg_c::EnterSeek() {
  *    angle toward its goal (ApproachAngle: an eighth of the remaining angle,
  *    at most 0x4000 a call, at least 0x100), then copies the eased Y angle
  *    into mAngle.y;
- *  - sets the animation: the moving one (file 0x0210e6b0) when mHorzSpeed is
- *    nonzero, else the idle one (0x0210eb78), at a speed of 1.0 to 2.0 that
+ *  - sets the animation: the moving one when mHorzSpeed is
+ *    nonzero, else the idle one, at a speed of 1.0 to 2.0 that
  *    grows with mHorzSpeed and saturates at 0x20000 (32 units); the speed is
  *    0 while the daPly_c's mIsAirborne is set;
- *  - for the variant func_ov002_020ec654 calls zero, rewrites the 0xa4/0xac
+ *  - for the variant IsEvenParamVariant calls zero, rewrites the 0xa4/0xac
  *    words as absolute values capped at 0x20000 (32 units) and tilts mAngle.x
  *    (negative) and mAngle.z by up to 0xe39 (20 degrees) in proportion to
  *    them; for the other variant it runs UpdateTilt instead;
@@ -755,7 +684,7 @@ void daYegg_c::ExecuteFollowPlayer() {
         }
     }
 
-    if (func_ov002_020ec654() == 0) {
+    if (IsEvenParamVariant() == 0) {
         int a4 = mSpeed.x;
         if (a4 < 0) a4 = -a4;
         mSpeed.x = a4;
@@ -799,7 +728,6 @@ void daYegg_c::ExecuteFollowPlayer() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 18 -- EnterFollowPlayer, 0x020ed5b0, size 0x8c */
 /* -------------------------------------------------------------------------- */
 // State 0 (FOLLOW_PLAYER), enter. Snaps this object to the actor it follows
 // (mPlayer): copies its position (mPos.x/.y/.z) and Y angle (mAngle.y), mirrors
@@ -832,27 +760,24 @@ void daYegg_c::EnterFollowPlayer() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 19 -- func_ov002_020ed63c, 0x020ed63c, size 0x48 */
 /* -------------------------------------------------------------------------- */
 /* Switches to state `i` and runs that state's enter handler. daPly_c's
  * St_YoshiPower_Init calls it with state 1 on the egg it holds. */
-void daYegg_c::func_ov002_020ed63c(int i) {
+void daYegg_c::ChangeYeggState(int i) {
     mState = i;
     int j = mState;
-    (this->*data_ov002_02110a5c[j].pmf[0])();
+    (this->*sYeggStates[j].pmf[0])();
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 20 -- RunState, 0x020ed684, size 0x48 */
 /* -------------------------------------------------------------------------- */
 /* Runs the current state's execute handler. */
 void daYegg_c::RunState() {
     int j = mState;
-    (this->*data_ov002_02110a5c[j].pmf[1])();
+    (this->*sYeggStates[j].pmf[1])();
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 21 -- IsStalled, 0x020ed6cc, size 0x6c */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types */
 /* Stall detector. Measures the horizontal distance from the position saved
@@ -877,7 +802,6 @@ int daYegg_c::IsStalled() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 22 -- UpdateTilt, 0x020ed738, size 0xc0 */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types */
 /* Eases the X and Z tilt (mAngle.x, mAngle.z) toward a target pair, each by a
@@ -909,7 +833,6 @@ void daYegg_c::UpdateTilt() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 23 -- UpdateShadow, 0x020ed7f8, size 0x1a0 */
 /* -------------------------------------------------------------------------- */
 /* Drop shadow, called from Behavior. Skipped when the followed daPly_c's
  * mOpacity is below 1. It probes the floor with a dBgCh_Gnd from 0x28000 (40
@@ -949,7 +872,7 @@ void daYegg_c::UpdateShadow() {
     mShadowMtx.t.z = mPos.z >> 3;
     if (!IsInYoshiMouth(this) && mPlayer->mClimbClsn == 0 && !(mPlayer)->IsHangingFromCeiling() &&
         !mPlayer->IsHangingFromLedge()) {
-        if (func_ov002_020ec654() == 0) {
+        if (IsEvenParamVariant() == 0) {
             DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + 0x28000, 0xf);
         } else {
             DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, 0xf);
@@ -958,7 +881,6 @@ void daYegg_c::UpdateShadow() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 24 -- UpdateModelMatrix, 0x020ed998, size 0x1a4 */
 /* -------------------------------------------------------------------------- */
 /* Places the egg's model matrix, called from Behavior. With
  * daYegg_FLAG_ATTACHED set and a daPly_c, it copies the 12-word matrix
@@ -993,10 +915,9 @@ void daYegg_c::UpdateModelMatrix() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 25 -- FindTarget, 0x020edb3c, size 0x168 */
 /* -------------------------------------------------------------------------- */
 /* Target search. If five actors have already been targeted it bursts the egg
- * (for the variant func_ov002_020ec654 calls zero) and returns 0. Otherwise it
+ * (for the variant IsEvenParamVariant calls zero) and returns 0. Otherwise it
  * walks the actor list for the nearest actor, closer than `best` (the
  * caller's range), that is not the egg or the followed daPly_c, has profile
  * bit 0x10000000 and not the off-screen bit 0x8, is not in mTargetedIds and,
@@ -1008,21 +929,21 @@ int daYegg_c::FindTarget(int a1, int best) {
     dActor_c *found;
     dActor_c *actor;
     int matched;
-    /* Kept (#821 r21). The ROM reserves 0x10 bytes of frame it never
+    /* Kept. The ROM reserves 0x10 bytes of frame it never
        touches; without this the function is 0x15c against 0x168. An unused
        `Vector3 pos;` reproduces it exactly, but a dead local only sizes the
        frame too, so it buys nothing over this one. A used copy, `Vector3 pos
        = actor->mPos;` in the loop or `= mPos;` at the top, keeps its stores:
        0x180. */
     struct P { int a, b, c, d; };
-    /* Kept (#821 r79): a const Vector3 & to actor->mPos, a Vector3 temporary argument, and a
+    /* Kept: a const Vector3 & to actor->mPos, a Vector3 temporary argument, and a
        VecFx32 copy are 0x15c, 0x184 and 0x178 against 0x168. */
     volatile struct P _p;
     struct P *_q = const_cast<struct P *>(&_p);
 
     if (mTargetedCount >= 5) {
-        if (func_ov002_020ec654() == 0) {
-            this->func_ov002_020edca4();
+        if (IsEvenParamVariant() == 0) {
+            this->BurstAndPayOut();
         }
         return 0;
     }
@@ -1045,7 +966,7 @@ int daYegg_c::FindTarget(int a1, int best) {
         }
         if (matched != 0)
             continue;
-        if (func_ov002_020ec654() != 0) {
+        if (IsEvenParamVariant() != 0) {
             if (actor->Virtual50() == 0)
                 continue;
         }
@@ -1067,7 +988,6 @@ int daYegg_c::FindTarget(int a1, int best) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 26 -- func_ov002_020edca4, 0x020edca4, size 0x120 */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types, declarations from a shared header */
 /* recovered: shared common types */
@@ -1079,7 +999,7 @@ int daYegg_c::FindTarget(int a1, int best) {
  * for destruction, plays Sound::PlayCharVoice id 0x103 at its camera-space
  * position and sets mBurstDone. d_a_ply_methods.cpp still calls the free
  * function on the held egg. */
-void daYegg_c::func_ov002_020edca4() {
+void daYegg_c::BurstAndPayOut() {
     struct Vector3 pos;
     char* spawned;
     int xv, zv, yv, sy;
@@ -1120,13 +1040,10 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 27 -- HandleCylinderHit, 0x020eddc4, size 0x190 */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types, declarations from a shared header */
 /* recovered: shared common types */
-/* HandleCylinderHit at 0x020eddc4
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov002).
+/* Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov002).
  */
 /* Contact handling, run each frame the egg is flying. The actor that touched
  * the egg's cylinder is looked up from the cylinder's otherOwner
@@ -1155,7 +1072,7 @@ int daYegg_c::HandleCylinderHit() {
                 if (IsPlayerActor(actor)) {
                     flags = mdCcAc_c.hitFlags;
                     if (flags & 0x8000) {
-                        this->func_ov002_020ed63c(daYegg_STATE_DROP);
+                        this->ChangeYeggState(daYegg_STATE_DROP);
                         return 1;
                     }
                     if (!(flags & 0x26fe0)) {
@@ -1176,7 +1093,7 @@ int daYegg_c::HandleCylinderHit() {
             case ACTOR_KURIBO_L:
             case ACTOR_WANWAN:
             case ACTOR_WANWAN2:
-                this->func_ov002_020edca4();
+                this->BurstAndPayOut();
                 return 1;
             }
 
@@ -1187,7 +1104,7 @@ int daYegg_c::HandleCylinderHit() {
             }
             if (other == actor) {
                 PayOut();
-                this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+                this->ChangeYeggState(daYegg_STATE_SEEK);
                 return 1;
             }
         }
@@ -1276,7 +1193,7 @@ int daYegg_c::Behavior()
     if (mPayoutDone[mPayoutIdx] != 0)
         mPayoutIdx++;
     if (mPayoutIdx >= 5) {
-        this->func_ov002_020edca4();
+        this->BurstAndPayOut();
     }
     return 1;
 }
@@ -1289,7 +1206,7 @@ int daYegg_c::Behavior()
  * real dEnemyBase_c subclass.
  *
  * Sets up the egg: mParamHigh from param1; the model by the variant
- * (func_ov002_020ec654 picks which of the two models at data_ov002_021000a0
+ * (IsEvenParamVariant picks which of the two models at sEggModelFiles
  * and whether the shadow is a cylinder or a cuboid); the idle animation;
  * gravity -0x2000 (-2 units per frame squared) and a terminal velocity of
  * -0x3c000 (-60 units per frame); and the starting state from param1 & 3. The
@@ -1310,17 +1227,15 @@ int daYegg_c::InitResources()
     mParamHigh = (param1 >> 4);
 
     idx = 0;
-    if (func_ov002_020ec654() != 0)
+    if (IsEvenParamVariant() != 0)
         idx = 1;
 
     dExtFrameCtrl_c::LoadFile(gYEggRunAnimationFile);
     dExtFrameCtrl_c::LoadFile(gYEggWaitAnimationFile);
-    if (mAnmModel.SetFile((BMD_File *)data_ov002_021000a0[idx]->filePtr, 1, -1) == 0)
+    if (mAnmModel.SetFile((BMD_File *)sEggModelFiles[idx]->filePtr, 1, -1) == 0)
         return 0;
 
-    /* The predicate is asked a SECOND time rather than reusing idx: the ROM calls
-       0x020ec654 twice, and folding it into the index above loses a bl. */
-    if (func_ov002_020ec654() == 0) {
+    if (IsEvenParamVariant() == 0) {
         if (mShadowModel.InitCylinder() == 0)
             return 0;
     } else {
@@ -1377,26 +1292,20 @@ int daYegg_c::InitResources()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 32 -- daYegg_c_classInit, 0x020ee3d8, size 0x54 */
 /* -------------------------------------------------------------------------- */
 /* recovered: vtable identified, globals resolved */
-/* Reconstructed source-style name: SM64DS proves daYegg_c through RTTI,
- * allocation size, vtable identity, and the YOSHI_EGG registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: YoshiEgg_Spawn.
- *
- * `new daYegg_c` is the whole sequence the loose factory spelled by hand:
+/* `new daYegg_c` is the whole sequence the loose factory spelled by hand:
  * fBase_c::operator new(0x42c), dEnemyBase_c's base constructor, the vptr
  * store, then the four member constructors in declaration order. */
 daYegg_c *daYegg_c_classInit(void) {
     return new daYegg_c;
 }
 
-/* The state table func_ov002_020ed63c / RunState dispatch
+/* The state table ChangeYeggState / RunState dispatch
    through: two member-function pointers per state, enter then execute.
    Retail stores the records as compiler temporaries in .data
-   (0x0210ad38..0x0210ad78) and the live table in .bss. */
-Entry data_ov002_02110a5c[4] = {
+ and the live table in .bss. */
+Entry sYeggStates[4] = {
     {&daYegg_c::EnterFollowPlayer, &daYegg_c::ExecuteFollowPlayer},
     {&daYegg_c::EnterSeek, &daYegg_c::ExecuteSeek},
     {&daYegg_c::EnterWobble, &daYegg_c::ExecuteWobble},
@@ -1404,10 +1313,10 @@ Entry data_ov002_02110a5c[4] = {
 };
 
 /* The two egg models, normal then the other variant. */
-SharedFilePtr *const data_ov002_021000a0[2] = {
+SharedFilePtr *const sEggModelFiles[2] = {
     &data_ov002_0210e7d8,
     &data_ov002_0210e3a0,
 };
 
 /* Initialized data this file is the only complete referrer for. */
-const short data_ov002_021000a8[8] = {0x800, 0x0, -0x800, 0x0, 0x0, 0x800, 0x0, -0x800};
+const short sEggWobbleDirections[8] = {0x800, 0x0, -0x800, 0x0, 0x0, 0x800, 0x0, -0x800};

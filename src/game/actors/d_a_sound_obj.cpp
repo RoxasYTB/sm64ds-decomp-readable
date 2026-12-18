@@ -5,7 +5,7 @@
  * One actor per sub-sound: the spawn param (0-6) picks a row of the
  * seven-entry sound table (sound ID, volume, counter limit, loop flag)
  * and a starter callback from the runtime-filled table at
- * data_ov002_0211110c. At most one instance runs: InitResources kills
+ * sSoundObjStartersByParam. At most one instance runs: InitResources kills
  * any other SOUND_OBJ while the current sub-sound is a managed one.
  * Behavior re-runs the starter each frame; when it reports done, or
  * the sub-sound moved on, the actor destroys itself and restarts the
@@ -13,7 +13,7 @@
  * the counter is held at its limit (every param but 6).
  *
  * Starter per param, from the seven {ptr,0} pairs this file copies into
- * data_ov002_0211110c: 0 PlaySecretSound, 1 PlaySmallSecretSound,
+ * sSoundObjStartersByParam: 0 PlaySecretSound, 1 PlaySmallSecretSound,
  * 2 func_0200f7f0, 3/5/6 func_ov002_020f9468, 4 func_ov002_020f93a8.
  * Slot 7 is unfilled, and row 7 of the sound table is the
  * _ZTV12daSoundObj_c header, so 7 is not a real param even though
@@ -26,7 +26,7 @@
  *   the callback table are arm9 Sound:: starters, not daSoundObj_c
  *   members, and the sinit fills the table as non-polymorphic {ptr,0}
  *   pairs, so the owner cannot be the polymorphic leaf.
- * Leftover: func_ov002_020f9468/020f93a8 keep their linker names; the
+ * Leftover: func_ov002_020f9468/func_ov002_020f93a8 keep their linker names; the
  *   cartridge spells no member for them and both are table entries.
  * Leftover: the file-level #pragma opt_loop_invariants off is
  *   load-bearing for the FindWithActorID loop (dropping it un-matches
@@ -47,9 +47,9 @@
    the file is InitResources' FindWithActorID walk, whose 0x167 and
    PlaySub constants the ROM loads inside the loop. With loop-invariant
    motion on they are hoisted into callee-saved registers: 0x15c, not
-   0x14c. Re-measured (#821 r17): the loop as a goto back-edge is also
+   0x14c. Re-measured: the loop as a goto back-edge is also
    0x15c. */
-/* Kept (#821 r79): a do-while with the combined test, continue on actor == this, and
+/* Kept: a do-while with the combined test, continue on actor == this, and
    gSubSoundID re-read in the PlaySub call are 0x160, 0x15c and 0x150 against 0x14c. */
 #pragma opt_loop_invariants off
 
@@ -95,18 +95,18 @@ struct SoundObjStarter {
     int thisAdjust;
 };
 
-SoundObjStarter data_ov002_0210c010 = {(int)&Sound::PlaySmallSecretSound, 0};
+SoundObjStarter sPlaySmallSecretSoundStarter = {(int)&Sound::PlaySmallSecretSound, 0};
 SoundObjStarter data_ov002_0210c018 = {(int)&func_ov002_020f9468, 0};
 SoundObjStarter data_ov002_0210c020 = {(int)&func_0200f7f0, 0};
 SoundObjStarter data_ov002_0210c028 = {(int)&func_ov002_020f9468, 0};
 SoundObjStarter data_ov002_0210c030 = {(int)&func_ov002_020f93a8, 0};
 SoundObjStarter data_ov002_0210c038 = {(int)&func_ov002_020f9468, 0};
-SoundObjStarter data_ov002_0210c040 = {(int)&Sound::PlaySecretSound, 0};
+SoundObjStarter sPlaySecretSoundStarter = {(int)&Sound::PlaySecretSound, 0};
 
-SoundObjectCallback data_ov002_0211110c[7] = {
-    /* Kept (#821 r76): entries 0-2 are arm9 free functions, so no pointer-to-member constant names
+SoundObjectCallback sSoundObjStartersByParam[7] = {
+    /* Kept: entries 0-2 are arm9 free functions, so no pointer-to-member constant names
        them; that needs Sound's starters to become members, which is class-identity work. */
-    *(SoundObjectCallback *)&data_ov002_0210c040, *(SoundObjectCallback *)&data_ov002_0210c010,
+    *(SoundObjectCallback *)&sPlaySecretSoundStarter, *(SoundObjectCallback *)&sPlaySmallSecretSoundStarter,
     *(SoundObjectCallback *)&data_ov002_0210c020, *(SoundObjectCallback *)&data_ov002_0210c038,
     *(SoundObjectCallback *)&data_ov002_0210c030, *(SoundObjectCallback *)&data_ov002_0210c018,
     *(SoundObjectCallback *)&data_ov002_0210c028,
@@ -156,7 +156,7 @@ int daSoundObj_c::InitResources()
 int daSoundObj_c::Behavior()
 {
     SoundObjectCallbackOwner *owner = (SoundObjectCallbackOwner *)this;
-    int done = (owner->*data_ov002_0211110c[param1])(&mCounter);
+    int done = (owner->*sSoundObjStartersByParam[param1])(&mCounter);
     if (done != 0 || mSoundID != gSubSoundID || (mCounter > 10 && gSubVolume <= 127)) {
         MarkForDestruction();
         if (gSubSoundID != 0x22) {

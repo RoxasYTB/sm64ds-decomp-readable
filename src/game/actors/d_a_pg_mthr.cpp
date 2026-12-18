@@ -10,7 +10,7 @@
  * daPgMthr_c, the Cool Cool Mountain mother penguin (PENGUIN_MOTHER).
  * She talks from the actor in the player's hand and, after giving
  * the star, walks toward whoever still holds her own baby.
- * State pairs are data_ov018_02113c4c: stand, talk, follow.
+ * State pairs are sPgMthrStates: stand, talk, follow.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_pg_mthr_AssetId {
@@ -64,26 +64,24 @@ enum {
 /* __sinit_d_a_pg_mthr.cpp constructs the five file handles defined at the
    end of this file, and the relocs at 02112c04 / 02112c0c point the two
    tables at them:
-     02113c00  file 0x3fb  BMD   model          (dtor 02017ab4)
-     02113bf0  file 0x406  BCA   stand/talk
-     02113c08  file 0x408  BCA   walk
-     02113bf8  file 0x3fd  BTP   walk
-     02113be8  file 0x407  BTP   stand/talk
-     02112c04 = { &02113bf8, &02113be8 }
-     02112c0c = { &02113bf0, &02113c08 } */
+     gPgMthrPenguinModelFile  file 0x3fb  BMD   model          (dtor 02017ab4)
+     gPenguinWait1AnimationFile  file 0x406  BCA   stand/talk
+     gPenguinWalkAnimationFile  file 0x408  BCA   walk
+     gPenguinAngryTextureSequenceFile  file 0x3fd  BTP   walk
+     gPenguinWait1TextureSequenceFile  file 0x407  BTP   stand/talk
+     02112c04 = { &gPenguinAngryTextureSequenceFile, &gPenguinWait1TextureSequenceFile }
+     02112c0c = { &gPenguinWait1AnimationFile, &gPenguinWalkAnimationFile } */
 
 /* The three {enter, update} state pairs __sinit_d_a_pg_mthr.cpp copies
    from the PMF literals at 0211394c. */
 typedef daPgMthr_c::State PgMthrState;
 extern "C" {
 extern int AngleDiff(int a, int b);
-/* 0x0201267c plays Sound::Play(3, id, pos). Sound::PlayBank3 is the
-   previous function (0x02012664); this TU's bl is not that one. */
 extern AnimFile gPenguinWalkAnimationFile;
 extern TexSeqFile gPenguinAngryTextureSequenceFile;
 extern TexSeqFile gPenguinWait1TextureSequenceFile;
 extern AnimFile gPenguinWait1AnimationFile;
-extern PgMthrState data_ov018_02113c4c[3];
+extern PgMthrState sPgMthrStates[3];
 extern ModelFile gPgMthrPenguinModelFile;
 extern SharedFilePtr *data_ov018_02112c04[2];
 extern SharedFilePtr *data_ov018_02112c0c[2];
@@ -168,7 +166,7 @@ int daPgMthr_c::CleanupResources()
 }
 
 void daPgMthr_c::ChangeState(int i) {
-    mState = &data_ov018_02113c4c[i];
+    mState = &sPgMthrStates[i];
     CallStateEnter();
 }
 
@@ -333,7 +331,6 @@ void daPgMthr_c::UpdateModelAndShadow() {
 }
 
 void daPgMthr_c::UpdateFloorAndWalls(dBgCh_Actr *w) {
-    /* ROM calls the veneer at 0x02038420, not UpdateDiscreteNoLava. */
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(w);
     if (w->IsOnGround() != 0) {
         Vector3 n;
@@ -467,7 +464,7 @@ AnimFile gPenguinWalkAnimationFile(ASSET_PENGUIN_WALK_BCA);           /* walk an
 TexSeqFile gPenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP); /* walk texseq */
 TexSeqFile gPenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP); /* stand/talk texseq */
 
-PgMthrState data_ov018_02113c4c[3] = {
+PgMthrState sPgMthrStates[3] = {
     {&daPgMthr_c::StateStandEnter, &daPgMthr_c::StateStandUpdate},   /* stand */
     {&daPgMthr_c::StateTalkEnter, &daPgMthr_c::StateTalkUpdate},     /* talk */
     {&daPgMthr_c::StateFollowEnter, &daPgMthr_c::StateFollowUpdate}, /* follow */

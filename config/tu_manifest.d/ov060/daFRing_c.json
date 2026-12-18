@@ -104,7 +104,7 @@
       "evidence": "single-inheritance RTTI record; base is dActor_c"
     },
     {
-      "symbol": "data_ov060_0211ab20",
+      "symbol": "sShockwaveBandScales",
       "address": "0x0211ab20",
       "size": "0x10",
       "binding": "STB_GLOBAL",

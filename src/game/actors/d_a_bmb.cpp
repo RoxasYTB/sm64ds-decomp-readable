@@ -7,7 +7,7 @@
  * - States 0, 1 and 3 advance the dExtFrameCtrl_c base of mAnmModel
  *   explicitly. The qualified base call preserves the ROM entry point
  *   without a byte-offset pointer or a dExtAnmModel_c forwarding call.
- * - dActor_c::mCarryMatrix (0xc8) is the matrix 0214b53c copies into the
+ * - dActor_c::mCarryMatrix (0xc8) is the matrix daBmb_c::UpdateAttachedPose copies into the
  *   model while mVariant is 2; on the carrier it is only tested nonzero.
  * - Behavior's helpers and the state arms are methods: every caller passes
  *   this Bob-omb as the first argument. The cartridge names none of them;
@@ -534,13 +534,13 @@ extern "C" {
 typedef struct { int v[4]; } Quad;
 /* Thrown-bob-omb launch speeds, indexed by the carrier's param1 (clamped to 4):
    horizontal, then vertical. */
-extern "C" Quad data_ov102_0214e514 = {{0x28000, 0x28000, 0x50000, 0x28000}};
-extern "C" Quad data_ov102_0214e524 = {{0xa000, 0xa000, 0x1a000, 0xa000}};
+extern "C" Quad sThrowHorzSpeeds = {{0x28000, 0x28000, 0x50000, 0x28000}};
+extern "C" Quad sThrowVertSpeeds = {{0xa000, 0xa000, 0x1a000, 0xa000}};
 }
 
 void daBmb_c::BeginThrown() {
-    Quad a1 = data_ov102_0214e514;
-    Quad a2 = data_ov102_0214e524;
+    Quad a1 = sThrowHorzSpeeds;
+    Quad a2 = sThrowVertSpeeds;
     daPly_c *p = mCarrier;
     u32 idx = 0;
     if (p != 0) {
@@ -1174,7 +1174,7 @@ int daBmb_c::UpdateInertVariant() {
 /* ==========================================================================
  * Vtable slot 29.
  *
- * Below this, at 0x0214a9b4 and 0x0214a96c, the compiler emits D0 and D1 from
+ * Below this, at daBmb_c and daBmb_c, the compiler emits D0 and D1 from
  * the header's inline destructor body.  Nothing is written for them here.
  * ======================================================================== */
 

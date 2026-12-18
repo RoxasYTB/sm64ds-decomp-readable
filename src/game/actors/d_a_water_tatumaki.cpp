@@ -5,7 +5,7 @@
  * unless they are metal. The model is water_tatumaki.bmd (handle 0x4a9) and
  * the joint animation is water_tatumaki.bca (handle 0x4a8). The texture
  * animation is the overlay BTA sWhirlpoolBta (0x02112f40), not a NitroFS file.
- * Fourteen functions, ov026 .text 0x02111aa0..0x021121fc; the registry
+ * Fourteen functions, ov026 .text daWater_Tatumaki_c..0x021121fc; the registry
  * factory daWater_Tatumaki_c_classInit is the last. No g_profile in this TU.
  *
  * Distances below are 20.12 (1.0 == 0x1000). Angles are s16, full circle
@@ -17,7 +17,7 @@
  *
  * What stays:
  * - StateDrag copies the player position through a const reference into a
- *   Vector3 that is never read again (#821). Vector3 is non-POD, so mwccarm
+ *   Vector3 that is never read again. Vector3 is non-POD, so mwccarm
  *   keeps the three stores; a POD triple without volatile was 0x178
  *   against ROM 0x190.
  * - StateDrag, InitStateDrag, StateSpin, UpdateModelMatrix: a TU-local reference to mPos.x grows those
@@ -28,7 +28,7 @@
  *   against ROM 0x98. The ROM zeroes both heights and then overwrites
  *   them; unk_190 is stored 0 and never read in this TU.
  * - Behavior: the spray position is `Vector3 pos = mPos; pos.y += lift;`
- *   (#821). Passing mPos.x, mPos.y + 0x384000, mPos.z directly is 0xc8
+ *  . Passing mPos.x, mPos.y + 0x384000, mPos.z directly is 0xc8
  *   against ROM 0xe0.
  * - Without #pragma defer_codegen off the sections come out in reverse
  *   source order (InitResources first, D1 last). The pragma is what puts

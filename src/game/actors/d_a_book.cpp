@@ -1,10 +1,5 @@
 //cpp
-/* ov020/daBook_c+daBookGen_c -- the haunted books of Big Boo's Haunt
- * (daBook_c) and the generator that fires them (daBookGen_c). 31 functions,
- * .text 0x021111a0..0x02112938: the first function of ov020 .text up to
- * daChair_c (src/game/actors/d_a_chair.cpp), which begins at 0x02112938.
- *
- * One class, three registry profiles, told apart by actorID:
+/* One class, three registry profiles, told apart by actorID:
  *   SHOOT_BOOK  (0x145)  a projectile. daBookGen_c spawns it when the player
  *                        comes within range; it flies straight and hurts.
  *   KILLER_BOOK (0x147)  waits on its own until the player is close and in
@@ -24,8 +19,8 @@
  */
 /* leftovers: GetWallResult is not a dBgCh_Actr method; the call is
  * dBgCh_Actr_UpdateContinuous_Veneer, not UpdateContinuous.
- * gBookModelFile and 02114ab8 are model handles,
- * 02114aa8 and 02114ab0 animation handles; filePtr is the loaded file.
+ * gBookModelFile and gNomBookModelFile are model handles,
+ * gBookAttackAnimationFile and gBookAttackLoopAnimationFile animation handles; filePtr is the loaded file.
  * The ROM records no English name for the state helpers. StateX follows the
  * header's State enum; CheckAttacks and Die follow the N64 bookend's
  * obj_check_attacks and obj_die_if_health_non_positive; the rest are coined.
@@ -83,7 +78,7 @@ enum { kFlightSpeed = 0x32000 };
 /* BOOK_SWITCH push order, indexed by the book's param1: the value the
  * partner's low three book bits must have when that book is pushed. {0, 1, 3}
  * is book 0, then book 1, then book 2. */
-u8 data_ov020_02114828[4] = {0, 1, 3, 0};
+u8 sBookPushOrder[4] = {0, 1, 3, 0};
 
 /* The four slots, by how they are used below:
  *   aa0  the animated model that mAnmModel switches to (STATE_TILT_BACK)
@@ -329,11 +324,11 @@ void daBook_c::UpdateSwitchBook() {
             return;
         {
             int idx = param1;
-            if ((partner->mBookFlags & 7) != data_ov020_02114828[idx])
+            if ((partner->mBookFlags & 7) != sBookPushOrder[idx])
                 SpawnShootBook();
         }
         mTouchedPlayer = 0;
-        partner->func_ov063_0211cae8((1u << param1) & 0xff);
+        partner->OnBookSwitch((1u << param1) & 0xff);
         mPos.z = mHomePosZ;
         mState = STATE_SWITCH_DONE;
         return;

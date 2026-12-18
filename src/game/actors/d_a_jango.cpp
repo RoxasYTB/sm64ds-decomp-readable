@@ -2,15 +2,6 @@
 /* Klepto the condor (ov062/daJango_c; the cartridge's asset directory, profile
  * name and RTTI all say "jango"), 24 functions, enrolled.
  *
- * daJango_c_classInit (0x0211ce80..0x0211ced8, historical alias
- * Klepto_Spawn) is a reconstructed name (RTTI daJango_c, the sole JANGO
- * registry profile); retail does not store it. It hand-called
- * fBase_c::operator new(1168) + the inherited dEnemyBase_c ctor + this
- * class's vtable store + the five member subobjects in field order
- * (two dCcAc_c at +0x110/+0x144, dBgCh_Actr at +0x178, dExtBlendAnmModel_c at
- * +0x334, dExtShadowModel_c at +0x3a4). daJango_c has no user-declared
- * constructor, so `new daJango_c()` reproduces the identical sequence.
- *
  * How it behaves: a condor that flies a loop (CIRCLE), swoops (SWOOP) at a
  * nearby player to steal the cap, flies a four-node path (FLY_PATH) once it
  * carries or holds something, and is knocked into HURT by an attack. The five states are
@@ -87,8 +78,6 @@ typedef int (daJango_c::*JangoPMF)();
 struct JangoSwoopRec {
     JangoPMF enter;
     JangoPMF update;
-    /* Section-alignment fill: retail BSS runs 4 bytes past the update slot,
-     * to the section end at 0x0211e1a0. The constructor never stores here. */
     u8 tailFill[4];
 
     JangoSwoopRec()
@@ -173,7 +162,6 @@ daJango_c *daJango_c_classInit() {
     return new daJango_c();
 }
 
-// recovered name: Klepto_OnAimedAtWithEgg
 /* daJango_c::OnAimedAtWithEgg - recovered from vtable slot identity.
    Returns the constant 458752 (0x70000, which is 112.0 if read as fx32) and
    does nothing else. */
@@ -826,7 +814,7 @@ int daJango_c::UpdateSwoopState() {
             return 1;
         }
 
-        /* Kept (#821 r76): `Vector3 t = player->mPos;` is three ldr/str (UpdateSwoopState 0x1d0,
+        /* Kept: `Vector3 t = player->mPos;` is three ldr/str (UpdateSwoopState 0x1d0,
            10+ words off); the ROM's ldm/stm needs a POD source. */
         VecFx32 t = *(VecFx32 *)&player->mPos;
         tx = t.x;

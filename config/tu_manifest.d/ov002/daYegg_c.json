@@ -80,7 +80,7 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN8daYegg_c19func_ov002_020ec654Ev",
+      "symbol": "_ZN8daYegg_c18IsEvenParamVariantEv",
       "address": "0x020ec654",
       "size": "0x0000001c",
       "legacy_source": "src/func_ov002_020ec654.c",
@@ -178,7 +178,7 @@
       "ordinal": 18
     },
     {
-      "symbol": "_ZN8daYegg_c19func_ov002_020ed63cEi",
+      "symbol": "_ZN8daYegg_c15ChangeYeggStateEi",
       "address": "0x020ed63c",
       "size": "0x00000048",
       "legacy_source": "src/func_ov002_020ed63c.cpp",
@@ -227,7 +227,7 @@
       "ordinal": 25
     },
     {
-      "symbol": "_ZN8daYegg_c19func_ov002_020edca4Ev",
+      "symbol": "_ZN8daYegg_c14BurstAndPayOutEv",
       "address": "0x020edca4",
       "size": "0x00000120",
       "legacy_source": "src/func_ov002_020edca4.c",
@@ -336,7 +336,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_02110a5c",
+      "symbol": "sYeggStates",
       "address": "0x02110a5c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -832,7 +832,7 @@
       "source": "0x021071f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110a5c",
+      "symbol": "sYeggStates",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110a5c"
@@ -1034,14 +1034,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov002_021000a0",
+      "symbol": "sEggModelFiles",
       "address": "0x021000a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "the two egg model handles, normal variant then the other"
     },
     {
-      "symbol": "data_ov002_021000a8",
+      "symbol": "sEggWobbleDirections",
       "address": "0x021000a8",
       "size": "0x10"
     }

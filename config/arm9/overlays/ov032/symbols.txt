@@ -118,8 +118,8 @@ data_ov032_0211373c kind:data(any) addr:0x0211373c ambiguous
 @844 kind:data(any) addr:0x021137b4
 @37 kind:data(any) addr:0x021137bc
 @33 kind:data(any) addr:0x021137c4
-data_ov032_021137cc kind:data(any) addr:0x021137cc
-data_ov032_021137d8 kind:data(any) addr:0x021137d8
+sBakubakuBodyOffset kind:data(any) addr:0x021137cc
+sBakubakuHeadOffset kind:data(any) addr:0x021137d8
 _ZTI12daBakubaku_c kind:data(any) addr:0x021137e4
 _ZTS12daBakubaku_c kind:data(any) addr:0x021137f0
 g_profile_BAKUBAKU kind:data(any) addr:0x02113800 ambiguous
@@ -146,11 +146,11 @@ gBakubakuSwimAnimationFile kind:bss addr:0x02113a50
 @838 kind:bss addr:0x02113a58
 @834 kind:bss addr:0x02113a64
 @836 kind:bss addr:0x02113a70
-data_ov032_02113a7c kind:bss addr:0x02113a7c
-data_ov032_02113a8c kind:bss addr:0x02113a8c
-data_ov032_02113a9c kind:bss addr:0x02113a9c
-data_ov032_02113aac kind:bss addr:0x02113aac
-data_ov032_02113abc kind:bss addr:0x02113abc
+sSurfaceState kind:bss addr:0x02113a7c
+sWanderState kind:bss addr:0x02113a8c
+sBakubakuPauseState kind:bss addr:0x02113a9c
+sChaseState kind:bss addr:0x02113aac
+sDiveState kind:bss addr:0x02113abc
 data_ov032_02113acc kind:bss addr:0x02113acc
 data_ov032_02113ad4 kind:bss addr:0x02113ad4
 @372 kind:bss addr:0x02113adc

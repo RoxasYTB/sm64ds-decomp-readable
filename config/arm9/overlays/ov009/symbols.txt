@@ -178,7 +178,7 @@ gBirdModelFile kind:bss addr:0x02113c20
 gBirdFlyAnimationFile kind:bss addr:0x02113c28
 @381 kind:bss addr:0x02113c30
 @382 kind:bss addr:0x02113c3c
-data_ov009_02113c48 kind:bss addr:0x02113c48
+sSBirdStates kind:bss addr:0x02113c48
 gMcWaterModelFile kind:bss addr:0x02113c68
 gMcWaterCollisionFile kind:bss addr:0x02113c70
 data_ov009_02113c78 kind:bss addr:0x02113c78

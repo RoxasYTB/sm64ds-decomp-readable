@@ -1,6 +1,6 @@
 //cpp
 /* daTor_c -- the sand tornado (registry profile TORNADO).
- * 11 function(s), .text 0x02136db0..0x021376bc.
+ * 11 function(s), .text daTor_c..daTor_c_classInit.
  *
  * ROM evidence: _ZTS7daTor_c at ov096 0x02137a54; _ZTI at 0x02137a60 reads
  * [__si_class_type_info, that string, _ZTI8dActor_c]. The out-of-line

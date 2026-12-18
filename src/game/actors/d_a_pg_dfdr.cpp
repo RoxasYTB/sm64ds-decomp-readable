@@ -4,7 +4,7 @@
  * A solid penguin (it carries a KCL mesh) placed at a fixed spot that ignores
  * its spawn position. InitResources drops it onto the ground at
  * (0x6c4000, 0xcb2000, 0x182bb8) facing 0xdd30. It then patrols nine steps
- * from the stride-0xc table at data_ov027_02113a1c (distance, speed, start
+ * from the stride-0xc table at sPgDfdrPatrolSteps (distance, speed, start
  * heading, end heading). State 1 walks the current step; when the distance
  * is spent it advances the step and enters state 0, which waits 20 frames
  * and turns onto that step's end heading. Equal headings play the straight
@@ -71,19 +71,19 @@ extern AnimFile gPenguinWalk2AnimationFile;
 extern AnimFile gPenguinBackAnimationFile;
 /* The three animation handles InitResources loads, in order; const, so the
    table lands in .rodata as the cartridge has it. */
-extern SharedFilePtr *const data_ov027_02112ca4[3] = {
+extern SharedFilePtr *const sPgDfdrAnimationFiles[3] = {
     &gPgDfdrPenguinWait1AnimationFile,
     &gPenguinWalk2AnimationFile,
     &gPenguinBackAnimationFile,
 };
-extern DfdrStateTable data_ov027_02113ce4[2];
+extern DfdrStateTable sPgDfdrStates[2];
 struct PatrolStep {
     s32 distance;
     s32 speed;
     s16 startHeading;
     s16 endHeading;
 };
-extern PatrolStep data_ov027_02113a1c[];
+extern PatrolStep sPgDfdrPatrolSteps[];
 
 daPgDfdr_c *daPgDfdr_c_classInit() {
     return new daPgDfdr_c();
@@ -98,7 +98,7 @@ s32 daPgDfdr_c::InitResources() {
     mAnmModel.SetFile((BMD_File *)file, 1, -1);
 
     for (i = 0; i < 3; i++) {
-        SharedFilePtr *anim = data_ov027_02112ca4[i];
+        SharedFilePtr *anim = sPgDfdrAnimationFiles[i];
         dExtFrameCtrl_c::LoadFile(*anim);
     }
 
@@ -167,7 +167,7 @@ s32 daPgDfdr_c::CleanupResources() {
     int i;
     gPenguinModelFile.Release();
     for (i = 0; i < 3; i++) {
-        data_ov027_02112ca4[i]->Release();
+        sPgDfdrAnimationFiles[i]->Release();
     }
     gPgDfdrPenguinWait1TextureSequenceFile.Release();
     if (mMeshCollider.IsEnabled()) {
@@ -179,7 +179,7 @@ s32 daPgDfdr_c::CleanupResources() {
 
 /* Select state idx and run its enter function. */
 void daPgDfdr_c::SetState(int idx) {
-    mStateTable = &data_ov027_02113ce4[idx];
+    mStateTable = &sPgDfdrStates[idx];
     CallStateInit();
 }
 
@@ -206,7 +206,7 @@ int daPgDfdr_c::InitStateTurn() {
 int daPgDfdr_c::StateTurn() {
     if (DecIfAbove0_Byte(&mTimer) == 0) {
         unsigned char step = mStepIndex;
-        short endHeading = data_ov027_02113a1c[step].endHeading;
+        short endHeading = sPgDfdrPatrolSteps[step].endHeading;
         if (ApproachLinear(mAngle.y, endHeading, 0x514) != 0) {
             SetState(kStateWalk);
         }
@@ -217,16 +217,16 @@ int daPgDfdr_c::StateTurn() {
 /* State 1 enter: distance, speed and start heading of this step, then the
    straight-walk clip when the headings match and the turn clip when they do not. */
 void daPgDfdr_c::InitStateWalk() {
-    mDistanceLeft = data_ov027_02113a1c[mStepIndex].distance;
-    mHorzSpeed = data_ov027_02113a1c[mStepIndex].speed;
-    mPrevAngle.y = data_ov027_02113a1c[mStepIndex].startHeading;
-    if (data_ov027_02113a1c[mStepIndex].startHeading !=
-        data_ov027_02113a1c[mStepIndex].endHeading) {
+    mDistanceLeft = sPgDfdrPatrolSteps[mStepIndex].distance;
+    mHorzSpeed = sPgDfdrPatrolSteps[mStepIndex].speed;
+    mPrevAngle.y = sPgDfdrPatrolSteps[mStepIndex].startHeading;
+    if (sPgDfdrPatrolSteps[mStepIndex].startHeading !=
+        sPgDfdrPatrolSteps[mStepIndex].endHeading) {
         mAnmModel.SetAnim((BCA_File *)gPenguinBackAnimationFile.filePtr, 0, 0x1000, 0);
         mAnmModel.speed = 0x1000;
     } else {
         mAnmModel.SetAnim((BCA_File *)gPenguinWalk2AnimationFile.filePtr, 0, 0x1000, 0);
-        mAnmModel.speed = FX_MUL(data_ov027_02113a1c[mStepIndex].speed, 0x5000);
+        mAnmModel.speed = FX_MUL(sPgDfdrPatrolSteps[mStepIndex].speed, 0x5000);
     }
     mIsWalking = 1;
 }
@@ -283,8 +283,6 @@ void daPgDfdr_c::UpdateModelMatrix() {
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 /* -------------------------------------------------------------------------- */
-/* ROM ordinals 0 and 1 -- _ZN10daPgDfdr_cD1Ev 0x021118c8 size 0x5c and        */
-/* _ZN10daPgDfdr_cD0Ev 0x02111924 size 0x70 -- are NOT written here.           */
 /*                                                                            */
 /* The destructor is defined INLINE in include/daPgDfdr_c.h; see change (1) in */
 /* this file's header for why. One vtable store and three member teardowns     */
@@ -308,8 +306,6 @@ AnimFile gPenguinWalk2AnimationFile(ASSET_PENGUIN_WALK2_BCA);
 AnimFile gPenguinBackAnimationFile(ASSET_PENGUIN_BACK_BCA);
 TexSeqFile gPgDfdrPenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP);
 ClsnFile gPenguinCollisionFile(ASSET_PENGUIN_KCL);
-/* turn-enter, turn, walk-enter, walk; mwcc writes the four member images
-   this initializer copies as the .data words at 0x021139c4..0x021139dc. */
-DfdrStateTable data_ov027_02113ce4[2] = {
+DfdrStateTable sPgDfdrStates[2] = {
     (DfdrStateFunc)&daPgDfdr_c::InitStateTurn, (DfdrStateFunc)&daPgDfdr_c::StateTurn,
     (DfdrStateFunc)&daPgDfdr_c::InitStateWalk, (DfdrStateFunc)&daPgDfdr_c::StateWalk};

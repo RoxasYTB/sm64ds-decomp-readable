@@ -143,21 +143,21 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov060_02119514",
+      "symbol": "sKpa3BgModelFiles",
       "address": "0x02119514",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "ten model handles, one per platform piece"
     },
     {
-      "symbol": "data_ov060_0211953c",
+      "symbol": "sKpa3BgCollisionFiles",
       "address": "0x0211953c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "ten collision handles, one per platform piece"
     },
     {
-      "symbol": "data_ov060_02119564",
+      "symbol": "sFallPieceRows",
       "address": "0x02119564",
       "size": "0x78",
       "binding": "STB_GLOBAL",
@@ -187,7 +187,7 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN10daKpa3Bg_c10StateCheckEv"
     },
     {
-      "symbol": "data_ov060_0211a980",
+      "symbol": "sKpa3BgClpsBlocks",
       "address": "0x0211a980",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -503,7 +503,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x625 model handle"
     },
     {
-      "symbol": "data_ov060_0211b1ac",
+      "symbol": "sKpa3BgStates",
       "address": "0x0211b1ac",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -2290,7 +2290,7 @@
       "source": "0x0211a378",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b1ac",
+      "symbol": "sKpa3BgStates",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b1ac"
