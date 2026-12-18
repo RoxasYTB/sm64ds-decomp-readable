@@ -581,7 +581,7 @@
       "source": "0x0210c274",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d538",
+      "symbol": "gHealthMeterEs8",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d538"
@@ -591,7 +591,7 @@
       "source": "0x0210c270",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d5a0",
+      "symbol": "gHealthMeterEs7",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d5a0"
@@ -601,7 +601,7 @@
       "source": "0x0210c26c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d518",
+      "symbol": "gHealthMeterEs6",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d518"
@@ -611,7 +611,7 @@
       "source": "0x0210c268",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d570",
+      "symbol": "gHealthMeterEs5",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d570"
@@ -621,7 +621,7 @@
       "source": "0x0210c264",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d528",
+      "symbol": "gHealthMeterEs4",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d528"
@@ -631,7 +631,7 @@
       "source": "0x0210c260",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d5b8",
+      "symbol": "gHealthMeterEs3",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d5b8"
@@ -641,7 +641,7 @@
       "source": "0x0210c25c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d548",
+      "symbol": "gHealthMeterEs2",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d548"
@@ -651,7 +651,7 @@
       "source": "0x0210c258",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d558",
+      "symbol": "gHealthMeterEs1",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d558"
@@ -661,7 +661,7 @@
       "source": "0x0210c254",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d588",
+      "symbol": "gHealthMeterEs0",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d588"
@@ -671,7 +671,7 @@
       "source": "0x0210c298",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d458",
+      "symbol": "gHealthMeterFrIt8",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d458"
@@ -681,7 +681,7 @@
       "source": "0x0210c294",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d4c0",
+      "symbol": "gHealthMeterFrIt7",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d4c0"
@@ -691,7 +691,7 @@
       "source": "0x0210c290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d438",
+      "symbol": "gHealthMeterFrIt6",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d438"
@@ -701,7 +701,7 @@
       "source": "0x0210c28c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d490",
+      "symbol": "gHealthMeterFrIt5",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d490"
@@ -711,7 +711,7 @@
       "source": "0x0210c288",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d448",
+      "symbol": "gHealthMeterFrIt4",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d448"
@@ -721,7 +721,7 @@
       "source": "0x0210c284",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d4d8",
+      "symbol": "gHealthMeterFrIt3",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d4d8"
@@ -731,7 +731,7 @@
       "source": "0x0210c280",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d468",
+      "symbol": "gHealthMeterFrIt2",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d468"
@@ -741,7 +741,7 @@
       "source": "0x0210c27c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d478",
+      "symbol": "gHealthMeterFrIt1",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d478"
@@ -751,7 +751,7 @@
       "source": "0x0210c278",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d4a8",
+      "symbol": "gHealthMeterFrIt0",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d4a8"

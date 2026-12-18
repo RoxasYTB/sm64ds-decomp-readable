@@ -117,7 +117,7 @@ extern u8 data_0209d660;
 extern u8 data_0209d6bc;
 extern u8 gShowTouchScreenArrows;
 extern unsigned int gNextActorUpdateMask;
-extern CLPS_Block data_ov002_0210d714;
+extern CLPS_Block gTatefudaClps;
 }
 extern void func_02012694(unsigned int a, const Vector3 *b);
 
@@ -177,7 +177,7 @@ int daObjTatefuda_c::InitResources()
     UpdateShadowMatrix();
 
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, data_ov002_0210d714);
+    mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
 
     mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, 0x41000);
 

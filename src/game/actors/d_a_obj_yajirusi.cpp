@@ -65,8 +65,8 @@ void func_02012694(unsigned int id, const Vector3 *pos);
 
 /* The model, KCL and CLPS for each of the two variants. */
 extern "C" ArrowSignAssets data_ov098_0213c380[];
-extern CLPS_Block data_ov002_0210d914;
-extern CLPS_Block data_ov002_0210d734;
+extern CLPS_Block gYajirusiLClps;
+extern CLPS_Block gYajirusiRClps;
 
 // 0x02138008 (0x38)
 /* Second registry factory for the same class (YAJIRUSI_L profile); body twin
@@ -208,6 +208,6 @@ ModelFile gYajirusiRModelFile(0x0499);
 ClsnFile gYajirusiLCollisionFile(0x0498);
 ClsnFile gYajirusiRCollisionFile(0x049a);
 ArrowSignAssets data_ov098_0213c380[2] = {
-    {&gYajirusiLModelFile, &gYajirusiLCollisionFile, &data_ov002_0210d914},
-    {&gYajirusiRModelFile, &gYajirusiRCollisionFile, &data_ov002_0210d734},
+    {&gYajirusiLModelFile, &gYajirusiLCollisionFile, &gYajirusiLClps},
+    {&gYajirusiRModelFile, &gYajirusiRCollisionFile, &gYajirusiRClps},
 };

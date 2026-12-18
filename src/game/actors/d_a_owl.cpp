@@ -131,7 +131,7 @@ extern unsigned char gCurrentStarId;
 void func_02012694(unsigned int a, const Vector3 *pos);
 int IsStarCollectedInCurLevel(int);
 extern "C" {
-int func_ov002_020df7f4(void *c);
+int GetOwlGripState(void *c);
 }
 
 /* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
@@ -252,7 +252,7 @@ int daOwl_c::UpdateCarrying() {
     }
 
     rider = mRider;
-    if (rider != 0 && (rider)->func_ov002_020df7f4() == 1) {
+    if (rider != 0 && (rider)->GetOwlGripState() == 1) {
         OWL_TIMER(this) = 0xa;
         mAnmModel.SetAnim((BCA_File *)data_ov094_02136af8.filePtr, 0, 0x1000, 0);
     }
@@ -273,7 +273,7 @@ int daOwl_c::UpdateCarrying() {
 
     rider = mRider;
     /* The second null test is dead, but the ROM keeps it as a real cmp. */
-    if (rider == 0 || (rider != 0 && (rider)->func_ov002_020df7f4() < 0)) {
+    if (rider == 0 || (rider != 0 && (rider)->GetOwlGripState() < 0)) {
         mRider = 0;
         unk_3e8 = 0;
         mStateTimer = 0;

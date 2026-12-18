@@ -28,7 +28,7 @@
  *           the same word as an actor (reads actorID at +0xc)
  *   +0x32c  a u8 variant index, 0..2, written by InitResources and used by
  *           CleanupResources to stride the 0xc-byte file tables at
- *           data_ov002_02108ab0 / _ab4 / _ab8.
+ *           gBigBrickBlockAssets / _ab4 / _ab8.
  *
  * The 0x322/0x323 pair was inside a pad_321[0x3] run and 0x328 was past the end
  * of the class, so slot 31 (Kill) could not be written as a method until now.

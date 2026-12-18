@@ -1460,7 +1460,7 @@
       "source": "0x0214e1b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d814",
+      "symbol": "gObjDokanClps",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d814"

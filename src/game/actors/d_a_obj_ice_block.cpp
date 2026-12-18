@@ -20,7 +20,7 @@
  * section per function in the reverse of source order.
  *
  * Notes:
- * - data_ov002_0210d8d4 is the CLPS block, in ov002 data this TU does not
+ * - gIceBlockClps is the CLPS block, in ov002 data this TU does not
  *   own.
  * - daStar_c's unk_49f (written when the star is let go) lives on another
  *   class's header, which has not named it yet.
@@ -47,7 +47,7 @@ struct CLPS_Block;
 /* Defined at the end of this file so the constructors do not enter .text. */
 extern ClsnFile data_ov081_02128fd0;  /* the KCL */
 extern ModelFile data_ov081_02128fd8; /* the BMD */
-extern CLPS_Block data_ov002_0210d8d4;
+extern CLPS_Block gIceBlockClps;
 
 extern "C" {
 /* local extern: arm9 sound helper, no header declares it. */
@@ -72,7 +72,7 @@ s32 daObjIceBlock_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov081_02128fd0);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov002_0210d8d4);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gIceBlockClps);
     mScale = 0x1000;
     return 1;
 }

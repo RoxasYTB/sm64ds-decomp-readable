@@ -74,7 +74,7 @@ extern "C" {
 extern struct CLPS_Block data_ov009_02113ccc;
 extern struct CLPS_Block data_ov009_02113cec;
 extern struct CLPS_Block data_ov009_021136f4;
-extern struct CLPS_Block data_ov002_0210d814;
+extern struct CLPS_Block gObjDokanClps;
 extern struct CLPS_Block data_ov019_02112c18;
 extern struct CLPS_Block data_ov019_02112c58;
 }
@@ -238,7 +238,7 @@ SimpleBgAssets data_ov102_0214e188[6] = {
     {&gKiIwaModelFile, &gKiIwaCollisionFile, &data_ov009_02113ccc},
     {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &data_ov009_02113cec},
     {&gBkTowerModelFile, &gBkTowerCollisionFile, &data_ov009_021136f4},
-    {&gdaObjSimpleBgObjDokanModelFile, &gObjDokanCollisionFile, &data_ov002_0210d814},
+    {&gdaObjSimpleBgObjDokanModelFile, &gObjDokanCollisionFile, &gObjDokanClps},
     {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &data_ov019_02112c18},
     {&gMcHazadModelFile, &gMcHazadCollisionFile, &data_ov019_02112c58},
 };

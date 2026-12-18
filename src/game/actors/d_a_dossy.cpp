@@ -524,11 +524,11 @@ void daDossy_c::UpdateHeadUp() {
         mAnmModel.SetAnim((BCA_File *)data_ov065_0211d770.filePtr, 0, 0x1000, 0);
         if (mRider == 0)
             return;
-        ((daPly_c *)mRider)->Unk_020ca150(5);
+        ((daPly_c *)mRider)->EndWatchEvent(5);
         return;
     case 1:
         if (mRider != 0) {
-            if (((daPly_c *)mRider)->Unk_020c9e5c(5) != 0)
+            if (((daPly_c *)mRider)->IsInNoControlKind(5) != 0)
                 return;
         }
         mState = 0;
@@ -573,7 +573,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
     if (id != 0 && (this->mdCcAc_c.hitFlags & 0x400000)) {
         player = (daPly_c *)dActor_c::FindWithID(id);
         if (player != 0) {
-            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->Unk_020c9e5c(5) == 0) {
+            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(5) == 0) {
                 Vector3 *playerPos = &player->mPos;
                 Vector3 pos = *playerPos;
                 int idx = (u16)player->mAngle.y >> 4;

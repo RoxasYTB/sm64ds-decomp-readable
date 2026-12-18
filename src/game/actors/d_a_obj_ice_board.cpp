@@ -39,7 +39,7 @@ enum d_a_obj_ice_board_AssetId {
 extern ModelFile daObjIceBoard_c_ModelFile;
 extern ClsnFile daObjIceBoard_c_ClsnFile;
 
-extern CLPS_Block data_ov002_0210d754;
+extern CLPS_Block gIceBoardClps;
 
 /* Every instruction the cartridge has here falls out of the one `new`.
  * 0x02112a48 loads 0x320 -- the class's own size -- into the header's leaf
@@ -59,7 +59,7 @@ int daObjIceBoard_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *clsnFile = dBgW_Kc::LoadFile(daObjIceBoard_c_ClsnFile);
-    mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, data_ov002_0210d754);
+    mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, gIceBoardClps);
     return 1;
 }
 

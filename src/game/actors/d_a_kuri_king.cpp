@@ -1109,7 +1109,7 @@ void daKuriKing_c::HandleCylinderHits() {
                 if (!(flags & 0x26fe0) && pl->mIsTakingDamage == 0) {
                     if (cur == &this->mdCc_cs[2]) {
                         if (this->mWalkSpeed != 0) {
-                            pl->Unk_020c6a10(2);
+                            pl->CrushFromAbove(2);
                             this->mHurtTimer = 30;
                         } else {
                             v1.x = this->mPos.x;
@@ -1119,7 +1119,7 @@ void daKuriKing_c::HandleCylinderHits() {
                         }
                     } else if (cur == &this->mdCc_cs[3]) {
                         if (this->mWalkSpeed != 0) {
-                            pl->Unk_020c6a10(2);
+                            pl->CrushFromAbove(2);
                             this->mHurtTimer = 30;
                         } else {
                             v2.x = this->mPos.x;

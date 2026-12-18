@@ -30,7 +30,7 @@
 #include "math/CalcLib.h"
 
 extern "C" {
-extern SharedFilePtr *data_ov002_020ff028[];
+extern SharedFilePtr *gCapModelFiles[];
 
 extern unsigned char gGameMode;
 extern unsigned char data_0208a0e0;
@@ -63,7 +63,7 @@ void dCapEnemy_c::UnloadCapModel()
 {
     s32 idx = mCapId & 7;
     if (idx >= 6) return;
-    data_ov002_020ff028[idx]->Release();
+    gCapModelFiles[idx]->Release();
 }
 
 int dCapEnemy_c::AddCap(unsigned int param)
@@ -83,12 +83,12 @@ int dCapEnemy_c::AddCap(unsigned int param)
         mCapBank = 0;
     }
 
-    BMD_File *file = dExtSimpleModel_c::LoadFile(*data_ov002_020ff028[mCapId]);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(*gCapModelFiles[mCapId]);
     int ok = mModel.SetFile(file, 1, -1);
     if (ok == 0) {
         mCapId = 6;
         /* Release is void. The value it leaves in r0 is AddCap's result. */
-        data_ov002_020ff028[mCapId]->Release();
+        gCapModelFiles[mCapId]->Release();
         return;
     }
 

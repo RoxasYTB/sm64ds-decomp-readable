@@ -44,7 +44,7 @@ struct daDemo_c : dActor_c {
     };
 
     struct anmModel_c : param_c, dExtAnmModel_c {
-        /* One row of an animation table (data_ov002_0210bc88):
+        /* One row of an animation table (gDemoAnimEntries):
            SetAnimEntry applies it and UpdateAnim follows
            `next` when the animation finishes. */
         struct AnimEntry {
@@ -105,7 +105,7 @@ struct daDemo_c : dActor_c {
         s16 bg1X;            /* 0x02 - SetSubBg1Offset x */
         s16 bg0Y;            /* 0x04 - SetSubBg0Offset y */
         s16 bg1Y;            /* 0x06 - SetSubBg1Offset y */
-        u16 centerSpriteY[2]; /* 0x08 - y of the two data_ov002_0210bddc sprites at x 0x80 */
+        u16 centerSpriteY[2]; /* 0x08 - y of the two gScrollCenterSprite sprites at x 0x80 */
         s16 spriteX[4];      /* 0x0c */
         s16 spriteY[4];      /* 0x14 */
         s16 spriteVelX[4];   /* 0x1c - +1 or -1 */
@@ -204,7 +204,7 @@ struct daDemo_c : dActor_c {
             u8 pad_08[8]; /* 0x08 */
             u8 active;    /* 0x10 - MoveDolls moves and AdvanceDollFrames animates it while set */
             u8 visible;   /* 0x11 - DrawDolls draws it while set */
-            u8 frame;     /* 0x12 - index into data_ov002_0210bba0 */
+            u8 frame;     /* 0x12 - index into gStaffRollDollSprites */
             u8 priority;  /* 0x13 - OAM::RenderSub priority */
         };
 

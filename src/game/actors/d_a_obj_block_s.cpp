@@ -124,7 +124,7 @@ enum {
 };
 
 extern u32 gNextActorUpdateMask;
-extern CLPS_Block data_ov002_0210d934;
+extern CLPS_Block gBlockSClps;
 extern ResourceDescriptor data_ov098_0213c4c8;
 namespace Particle {
 void RunningSlidingDustAt(s32, s32, s32);
@@ -1262,7 +1262,7 @@ ClsnFile gBrokenBlockSCollisionFile(ASSET_BROKEN_BLOCK_S_KCL); /* collision */
 ResourceDescriptor data_ov098_0213c4c8 = {
     &gBrokenBlockSModelFile,
     &gBrokenBlockSCollisionFile,
-    &data_ov002_0210d934,
+    &gBlockSClps,
 };
 
 /* The fourteen state member-pointer records live in .data

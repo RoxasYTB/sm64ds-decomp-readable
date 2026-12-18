@@ -34,7 +34,7 @@
  *                                  to 1 and returns to ..3320.
  *   ..3320     ..05f0    ..03ac    waypoint hops, counting landings.
  *   ..3340     ..0390    ..00e0    leap toward mSpawnPos; while falling it
- *                                  calls daPly_c::Unk_020c6a10 on the player
+ *                                  calls daPly_c::CrushFromAbove on the player
  *                                  touching it if the boss is the higher.
  *   ..3380     ..0098    ..005c    pose until the animation finishes, then
  *                                  back to the chase.
@@ -798,7 +798,7 @@ int daKing_Donketu_c::EnterJumpEnd() {
    x/z velocity words mSpeed.x / mSpeed.z are set to 50.0 (0x32000) when
    mHitsRemaining is 2, else 30.0 (0x1e000), along that angle. While falling,
    if the actor touching the boss is the player and the boss is the higher,
-   daPly_c::Unk_020c6a10(1) is called on it. On the ground the motion is
+   daPly_c::CrushFromAbove(1) is called on it. On the ground the motion is
    zeroed, the camera is shaken (0x1388000) and SND_HOP_LANDING plays (once,
    while mStateScratch is 0). With mHitsRemaining 1 and mEdgeRecovered clear the boss
    then waits 0x82 frames (counted in mStateScratch) before ..3380; otherwise
@@ -855,7 +855,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
                            source. */
                         VecFx32 pos = *(VecFx32 *)&actor->mPos;
                         if (mPos.y > pos.y) {
-                            ((daPly_c *)actor)->Unk_020c6a10(1);
+                            ((daPly_c *)actor)->CrushFromAbove(1);
                         }
                     }
                 }

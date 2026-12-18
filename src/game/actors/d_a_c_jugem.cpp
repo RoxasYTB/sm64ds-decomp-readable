@@ -97,7 +97,7 @@ extern "C" {
 int AngleDiff(int a, int b);
 
 /* other overlays / arm9 */
-void func_ov002_020c3f18(daPly_c *player);
+void Player_WakeUpForOpening(daPly_c *player);
 
 /* globals */
 extern dCamera_c *gCamera;                  /* the camera object */
@@ -290,7 +290,7 @@ int daC_Jugem_c::StateBobMain()
                    0x10000000);
 
     if (mTimer == 50) {
-        pl->func_ov002_020c3ea0();
+        pl->StartOpeningWait();
     }
     mAngle.y = 0x6000;
     mPrevAngle.y = mAngle.y;
@@ -399,7 +399,7 @@ int daC_Jugem_c::StateTurnMain()
         mTimer += 1;
     }
     if (mTimer == 90)
-        func_ov002_020c3f18(p);
+        Player_WakeUpForOpening(p);
     {
         int s = mTimer;
         if (s > 0x57 && s < 0x5b)

@@ -287,7 +287,7 @@ int daPgRcer_c::InitStatePrepareForRace() {
 int daPgRcer_c::StatePrepareForRace() {
     switch (mActionStep) {
     case 0:
-        if (mTalkPlayer->Unk_020c4f40(0x5a) != 0) {
+        if (mTalkPlayer->ReleaseFromTalk(0x5a) != 0) {
             ++mActionStep;
         }
         break;
