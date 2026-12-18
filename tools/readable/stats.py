@@ -33,7 +33,9 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                #defines, enumerators and file-scope const/constexpr scalars.
   addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit
                hex literals that point into RAM, TCM, the shared area, I/O or VRAM,
-               and address-like numbers in comments. The lcf pins come from the
+               and address-like numbers in comments (8 hex digits in main RAM or
+               ITCM, with or without 0x, outside identifiers; 0x02000000 and a
+               value after `&` are masks, not counted). The lcf pins come from the
                `./build.sh shift` log (--shift-log), which needs a full build.
   duplicates   retail module bytes cut at each function symbol of head (size from
                symbols.txt). Every word a relocation touches (calls, pointers) is
@@ -263,7 +265,7 @@ def enumerators(body):
 
 # ---------------------------------------------------------------- placeholders
 
-P_FUNC = re.compile(r"func_|FUN_|^sub_[0-9a-fA-F]")
+P_FUNC = re.compile(r"func_|FUN_|^sub_[0-9a-fA-F]{6,8}$")  # sub_bg, sub_entry_address: names, not addresses
 P_DATA = re.compile(r"(?:^|_)data_[0-9a-fA-F]|(?:^|_)data_ov\d|DAT_|^bss_[0-9a-f]")
 P_MEMBER = re.compile(r"^(?:m_?)?[uU]nk_?[0-9a-fA-F]*$|^field_?[0-9a-fA-Fx]+$|^_0x[0-9a-fA-F]+$|^m?[uU]nk[0-9A-F_]+\w*$")
 P_LOCAL = re.compile(r"^(?:param_?\d+|arg_?\d+|var_?\w*\d+|local_\w+|temp_\w+|sp[0-9A-Fa-f]{1,3}|[ipubcsf]Var\d+|r\d{1,2})$")
@@ -376,7 +378,7 @@ def tree_stats(rev):
         # srcaddr's rules
         if not path.startswith("src/data/"):
             code, com = srcaddr.split_code_comments(text)
-            addr_comments += len(srcaddr.COMMENT_ADDR.findall(com))
+            addr_comments += len(srcaddr.comment_addresses(com))
             for line in code.split("\n"):
                 for m in srcaddr.HEX.finditer(line):
                     cls = srcaddr.classify(int(m[1], 16))
@@ -468,7 +470,8 @@ def symbol_stats(syms):
             continue
         c[k + "_total"] += 1
         c[k + ("_placeholder" if ph else "_named")] += 1
-    return dict(c)
+    # every key, zeros included: a count that reached 0 is a result, not a missing one
+    return {k + s: c[k + s] for k in ("functions", "data") for s in ("_total", "_placeholder", "_named")}
 
 
 # ---------------------------------------------------------------- duplicates
@@ -764,7 +767,9 @@ def change(b, a):
         return "same"
     d = a - b
     pct = 100 * d / b if b else None
-    ps = "" if pct is None else f" ({'+' if d > 0 else ''}{pct:.1f}%)" if abs(pct) < 1 else f" ({'+' if d > 0 else ''}{round(pct)}%)"
+    # a decimal under 1%, and next to 100% when something is left (4 of 1,241 is not -100%)
+    fine = pct is not None and (abs(pct) < 1 or (round(abs(pct)) == 100 and a != 0))
+    ps = "" if pct is None else f" ({'+' if d > 0 else ''}{pct:.1f}%)" if fine else f" ({'+' if d > 0 else ''}{round(pct)}%)"
     return f"{'+' if d > 0 else ''}{n(d)}" + ps
 
 
@@ -808,7 +813,9 @@ def readme_block(st):
             f"{n(st['symbols']['renamed_same_address'].get('data', 0))} data symbols have a new name at the same address.",
             f"- {n(idf['identifiers_gone'])} identifiers of the upstream source are gone and {n(idf['identifiers_new'])} are new; "
             f"{n(idf['type_names_new'])} type names are new.",
-            f"- {n(st['files']['moved_out_of_unnamed'])} files left `src/unnamed/` for a folder named after what they do.",
+            f"- `src/unnamed/` is {'empty' if st['files']['unnamed_after'] == 0 else 'down to ' + n(st['files']['unnamed_after']) + ' files'}: "
+            f"{n(st['files']['moved_out_of_unnamed'])} of its files went to a folder named after what they do and are still "
+            "the same file to git (50% similar or more); the others changed more than that on the way.",
             "- Code lines go up where an enum or a named constant is added, and comment lines go down where an "
             "address comment is removed: the line count is not the goal.",
             ""]
