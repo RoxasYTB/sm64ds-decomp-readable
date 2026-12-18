@@ -9,7 +9,7 @@
  * transformer, and records the drain floor from the spawn height.
  *
  * What stays:
- * - data_ov033_02111bc8 (BTA) and data_ov033_02111c1c (CLPS) are
+ * - sObjTtWaterTexAnim (BTA) and sObjTtWaterClps (CLPS) are
  *   unnamed homes this TU feeds Prepare/SetFile.
  */
 
@@ -27,8 +27,8 @@ enum daObjTtWater_c_AssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATE
 extern ModelFile data_ov033_021124f0;
 extern ClsnFile data_ov033_021124e8;
 
-extern BTA_File data_ov033_02111bc8;
-extern CLPS_Block data_ov033_02111c1c;
+extern BTA_File sObjTtWaterTexAnim;
+extern CLPS_Block sObjTtWaterClps;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -78,12 +78,12 @@ int daObjTtWater_c::Behavior() {
 int daObjTtWater_c::InitResources() {
     BMD_File *m = dExtSimpleModel_c::LoadFile(data_ov033_021124f0);
     mModel.SetFile(m, 1, 0x14);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov033_021124f0.filePtr, data_ov033_02111bc8);
-    mTextureTransformer.SetFile(data_ov033_02111bc8, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov033_021124f0.filePtr, sObjTtWaterTexAnim);
+    mTextureTransformer.SetFile(sObjTtWaterTexAnim, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *mc = dBgW_Kc::LoadFile(data_ov033_021124e8);
-    mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, data_ov033_02111c1c);
+    mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, sObjTtWaterClps);
     mMeshCollider.Enable(this);
     mMinPosY = mPos.y - 0x3c000;
     return Event::GetBit(0xe) == 0;

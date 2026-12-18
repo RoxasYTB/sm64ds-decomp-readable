@@ -75,8 +75,8 @@ extern struct CLPS_Block data_ov009_02113ccc;
 extern struct CLPS_Block data_ov009_02113cec;
 extern struct CLPS_Block data_ov009_021136f4;
 extern struct CLPS_Block gObjDokanClps;
-extern struct CLPS_Block data_ov019_02112c18;
-extern struct CLPS_Block data_ov019_02112c58;
+extern struct CLPS_Block sSnowSliderArea0Star3Objects;
+extern struct CLPS_Block sSnowSliderArea0Star7Objects;
 }
 extern s8 gCurrentSublevel;
 extern u8 gCurrentStarId;
@@ -239,6 +239,6 @@ SimpleBgAssets data_ov102_0214e188[6] = {
     {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &data_ov009_02113cec},
     {&gBkTowerModelFile, &gBkTowerCollisionFile, &data_ov009_021136f4},
     {&gdaObjSimpleBgObjDokanModelFile, &gObjDokanCollisionFile, &gObjDokanClps},
-    {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &data_ov019_02112c18},
-    {&gMcHazadModelFile, &gMcHazadCollisionFile, &data_ov019_02112c58},
+    {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &sSnowSliderArea0Star3Objects},
+    {&gMcHazadModelFile, &gMcHazadCollisionFile, &sSnowSliderArea0Star7Objects},
 };

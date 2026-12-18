@@ -77,8 +77,8 @@ Vector3 gNewsLiftPlatformOffsets[4] = {
    SetFile. CLPS.h keeps CLPS_Block opaque: an eight-byte header whose
    halfword at +4 is the entry stride, then one eight-byte CLPS. */
 
-extern struct CLPS_Block data_ov021_02113a60;
-extern struct CLPS_Block data_ov021_02113a80;
+extern struct CLPS_Block sObjCvNewsLiftClps0;
+extern struct CLPS_Block sObjCvNewsLiftClps1;
 
 /* The identity quaternion. */
 extern Quaternion data_02092768;
@@ -181,14 +181,14 @@ s32 daObjCvNewsLift_c::InitResources() {
     UpdateClsnTransforms();
 
     mMeshCollider.SetFile((KCL_File *)gCvNewsLiftCollisionFile.filePtr, mClsnMat, 0x199, mAngle.y,
-                          data_ov021_02113a60);
+                          sObjCvNewsLiftClps0);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&MainMeshCallback);
     mMeshCollider.Enable(this);
 
     for (int i = 0; i < 4; i++) {
         mPlatformColliders[i].SetFile((KCL_File *)gCvLiftButtonCollisionFile.filePtr,
-                                      mPlatformMats[i], 0x199, mAngle.y, data_ov021_02113a80);
+                                      mPlatformMats[i], 0x199, mAngle.y, sObjCvNewsLiftClps1);
         mPlatformColliders[i].SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
 

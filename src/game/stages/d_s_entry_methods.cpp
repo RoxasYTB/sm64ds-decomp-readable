@@ -4,13 +4,13 @@
  *   same form as d_s_entry.cpp directly below. Reordering moves the
  *   run.
  * - This is the upper part of dScEntry_c's translation unit. The
- *   lower part is d_s_entry.cpp (0x02115ab8..0x021165b0), an
+ *   lower part is d_s_entry.cpp, an
  *   intact object that owns the vtable, the typeinfo and the entry_*
  *   .data claims. The two now abut. Joining them makes one intact
- *   object over 0x02115ab8..0x0211a854 that must also own the
+ *   object over the whole unit that must also own the
  *   unit's .bss step sets and its initializer __sinit_ov075_0211bb00,
  *   which is still a shard. That join is its own promotion.
- * - The host steps at 0x02119640..0x02119c38 are members with coined
+ * - The host steps are members with coined
  *   names (recruit, solo confirm, solo start, session start).
  * - The transition helpers use native Step member-pointer copies.
  * - The destructor, the key function, is in d_s_entry.cpp. This file
@@ -28,13 +28,13 @@
  *   linker names. Naming belongs with recovered members.
  *
  * dScEntry_c, the course-entry / results scene. ov075 .text
- * 0x021165b0..0x0211a854: the round tally, the two InitResources
+ * of this file: the round tally, the two InitResources
  * halves, the settings, quit, rematch and results steps, the
  * course-select and match-loading steps, the player-select and sync
  * steps, the
  * waiting-text render, the helpers through SetSteps, the
  * six scene methods, the RESULT factory, then the OamAnimation and
- * icon_c constructors. The ENTRY factory at 0x0211a854 is not in
+ * icon_c constructors. The ENTRY factory is not in
  * this file. It sits past the constructor tail that closes this
  * run. The code after it is reached from dEntObj_c (d_ent_obj.cpp)
  * and through tables __sinit_ov075_0211c51c reads, not from this
@@ -43,6 +43,9 @@
 #pragma defer_codegen off
 
 #include "types.h"
+#include "GameMode.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "PlayerInput.h"
 #include "private/controller_input.h"
@@ -104,6 +107,62 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum EntryFileId {
+    FILE_D_2D_BATTLE_BTM_RESULTS_LOSES_NSC_BIN = 0x8401,
+    FILE_D_2D_BATTLE_BTM_RESULTS_NCG_BIN = 0x8402,
+    FILE_D_2D_BATTLE_BTM_RESULTS_NCL_BIN = 0x8403,
+    FILE_D_2D_BATTLE_BTM_RESULTS_WINS_NSC_BIN = 0x8404,
+    FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NCL_BIN = 0x8406,
+    FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN = 0x8407,
+    FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN = 0x8409,
+    FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_NSC_BIN = 0x840a,
+    FILE_D_2D_BATTLE_PLAYER_SELECT_BG2_NSC_BIN = 0x840b,
+    FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN = 0x840c,
+    FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN = 0x840d,
+    FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN = 0x840e,
+    FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN = 0x840f,
+    FILE_D_2D_BATTLE_UPR_4VS_WINNER_NSC_BIN = 0x8410,
+    FILE_D_2D_BATTLE_UPR_4VS_WINNER_TRANSLUCENT_NSC_BIN = 0x8411,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_NCL_BIN = 0x8412,
+    FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCG_BIN = 0x8413,
+    FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCL_BIN = 0x8414,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCL_BIN = 0x8415,
+    FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
+    FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN = 0x9802,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN = 0x980b,
+    FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_FGIS_NSC_BIN = 0x980c,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN = 0xa001,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ENG = 0xa002,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_E_NSC_BIN = 0xa005,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ENG = 0xa006,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ENG = 0xa008,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN = 0xa401,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_FRA = 0xa402,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_F_NSC_BIN = 0xa405,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_FRA = 0xa406,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_FRA = 0xa408,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN = 0xa801,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_GER = 0xa802,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_G_NSC_BIN = 0xa805,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_GER = 0xa806,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_GER = 0xa808,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN = 0xac01,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ITA = 0xac02,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_I_NSC_BIN = 0xac05,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ITA = 0xac06,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ITA = 0xac08,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN = 0xb001,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_SPA = 0xb002,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_S_NSC_BIN = 0xb005,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_SPA = 0xb006,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_SPA = 0xb008,
+};
+
 extern "C" int func_0203d974(void);
 extern "C" int func_0203d890(void);
 extern "C" u32 LoadCompressedFileAt(int, void *);
@@ -118,17 +177,17 @@ void DisplayRecruitTextVS(void);
 
 extern u8 data_0208f274;
 extern OamAttr *data_0208a0f8[];
-extern dScEntry_c::StepSet data_ov075_0211d918;
-// Behavior slot of the player-sync step set, at data_ov075_0211d918 + 8.
-extern dScEntry_c::Step data_ov075_0211d920;
-extern dScEntry_c::StepSet data_ov075_0211d900;
-extern dScEntry_c::StepSet data_ov075_0211d8b8;
-extern OamAttr *data_ov075_0211c968[];
+extern dScEntry_c::StepSet sEntryPlayerSyncSteps;
+// Behavior slot of the player-sync step set, at sEntryPlayerSyncSteps + 8.
+extern dScEntry_c::Step sEntryPlayerSyncBehaviorStep;
+extern dScEntry_c::StepSet sEntrySoloStartSteps;
+extern dScEntry_c::StepSet sEntryQuitConfirmSteps;
+extern OamAttr *sRecruitTextSpritesByLanguage[];
 extern u8 data_0209fc58;
 extern u8 data_0209fc5c[];
 extern u8 data_0209fc5d[];
-extern dScEntry_c::StepSet data_ov075_0211d8a0;
-extern dScEntry_c::StepSet data_ov075_0211d8d0;
+extern dScEntry_c::StepSet sEntrySoloConfirmSteps;
+extern dScEntry_c::StepSet sEntrySessionStartSteps;
 
 /* Course-select and match-loading steps, directly below the player-select
  * run in ROM order. The declarations below are the union of the six shards'
@@ -141,13 +200,13 @@ extern unsigned char EntryCourseLoadStarted;
 void PreloadLevelOverlays(int level);
 extern "C" void func_0203d918();
 extern u8 data_0208a0e0;
-extern s8 data_ov075_0211c6ec[4];
+extern s8 sVsCourseSublevels[4];
 extern u8 gGameMode;
 extern u8 data_0209b2e4;
 
-extern dScEntry_c::StepSet data_ov075_0211d798;
-extern dScEntry_c::StepSet data_ov075_0211d7f8;
-extern struct OamAttr data_ov075_0211cba4[];
+extern dScEntry_c::StepSet sEntryControlSettingsSteps;
+extern dScEntry_c::StepSet sEntrySoundSettingsSteps;
+extern struct OamAttr sCourseSelectTitleSprite[];
 
 /* Result tally, the two InitResources halves and the settings, quit,
  * rematch and results steps, in ROM order ahead of the course-select
@@ -164,31 +223,31 @@ extern u8 data_0209fc58;
 extern char data_0209ee90[];
 extern u8 gBacklightEnabled;
 extern PadData data_020a0e58[];
-extern ControllerInput data_0209f498[];
-extern int data_ov075_0211c990[];
-extern int data_ov075_0211c97c[];
-extern int data_ov075_0211c9a4[];
-extern int data_ov075_0211ca08[];
-extern int data_ov075_0211c9b8[];
-extern int *data_ov075_0211c9cc[];
-extern OamAttr *data_ov075_0211c9e0[];
-extern OamAttr *data_ov075_0211c9f4[];
+extern ControllerInput gControllerInputs[];
+extern int sResultsTopCharFiles[];
+extern int sResultsBottomCharFiles[];
+extern int sCoursePlayerSelectCharFiles[];
+extern int sOptionScreenFiles[];
+extern int sPlayModeSelectScreenFiles[];
+extern int *sControllerModeTextsByLanguage[];
+extern OamAttr *sLoseTextSpritesByLanguage[];
+extern OamAttr *sWinTextSpritesByLanguage[];
 /* {frame table, frame count} pair OamAnimation::Init reads as int[2]. */
 typedef struct {
     const OamAnimFrame *frames;
     s32 count;
 } EntryAnim;
 
-extern OamAttr data_ov075_0211c790[];
-extern OamAttr data_ov075_0211c8b0[];
-extern OamAttr data_ov075_0211cb84[];
-extern EntryAnim data_ov075_0211ca64;
-extern EntryAnim data_ov075_0211ca6c;
-extern EntryAnim data_ov075_0211ca74;
-extern int data_ov075_0211cc44;
-extern int data_ov075_0211cc4c;
-extern int data_ov075_0211cc54;
-extern int data_ov075_0211cc5c;
+extern OamAttr sSelectionCursorSprite[];
+extern OamAttr sDigitSprite[];
+extern OamAttr sResultsTitleSprite[];
+extern EntryAnim sWinnerOamAnim0;
+extern EntryAnim sWinnerOamAnim1;
+extern EntryAnim sWinnerOamAnim2;
+extern int sLoserOamAnim0;
+extern int sLoserOamAnim1;
+extern int sLoserOamAnim2;
+extern int sLoserOamAnim3;
 extern void *data_0208a0e4[];
 extern fBase_c *gCurrentScene;
 extern int OVERLAY_100_ID;
@@ -216,14 +275,15 @@ void PrepareVsMode(void);
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode);
 extern u8 data_02092778;
 
-extern dScEntry_c::StepSet data_ov075_0211d7e0;
-extern dScEntry_c::StepSet data_ov075_0211d810;
-extern dScEntry_c::StepSet data_ov075_0211d828;
-extern dScEntry_c::StepSet data_ov075_0211d870;
-extern dScEntry_c::StepSet data_ov075_0211d888;
-extern dScEntry_c::StepSet data_ov075_0211d8e8;
-extern const short data_ov075_0211b5d4[6];
+extern dScEntry_c::StepSet sEntryResultsSteps;
+extern dScEntry_c::StepSet sEntryRematchPromptSteps;
+extern dScEntry_c::StepSet sEntrySettingsSyncSteps;
+extern dScEntry_c::StepSet sEntryRematchSyncSteps;
+extern dScEntry_c::StepSet sEntryRecruitSteps;
+extern dScEntry_c::StepSet sEntryQuitSteps;
+extern const short sLeftButtonXByLanguage[6];
 
+/* Counts each player's round wins and marks the players with the most. */
 void dScEntry_c::TallyRoundWinners() {
     int max;
     u8 b;
@@ -342,6 +402,7 @@ void dScEntry_c::TallyRoundWinners() {
     } while (i < 4);
 }
 
+/* Loads the results screen: the top and bottom graphics, palettes and the player figures. */
 s32 dScEntry_c::InitResultResources() {
     int k;
     void *pltt;
@@ -360,21 +421,21 @@ s32 dScEntry_c::InitResultResources() {
                      GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
     G2_BG1Mosaic(0);
 
-    LoadCompressedFileAt(0x8413, G2_GetBG2CharPtr());
-    pltt = LoadFile(0x8414);
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCG_BIN, G2_GetBG2CharPtr());
+    pltt = LoadFile(FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCL_BIN);
     GX_LoadBGPltt(pltt, 0, 0x1c0);
     Deallocate(pltt);
 
     n = data_0209fc50;
     if (n == 2) {
-        id0 = 0x840c;
-        id1 = 0x840d;
+        id0 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN;
+        id1 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else if (n == 3) {
-        id0 = 0x840e;
-        id1 = 0x840f;
+        id0 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN;
+        id1 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else {
-        id0 = 0x8410;
-        id1 = 0x8411;
+        id0 = FILE_D_2D_BATTLE_UPR_4VS_WINNER_NSC_BIN;
+        id1 = FILE_D_2D_BATTLE_UPR_4VS_WINNER_TRANSLUCENT_NSC_BIN;
     }
     LoadCompressedFileAt(id0, G2_GetBG1ScrPtr());
     LoadCompressedFileAt(id1, G2_GetBG2ScrPtr());
@@ -388,17 +449,17 @@ s32 dScEntry_c::InitResultResources() {
         } while (i < n);
     }
 
-    LoadCompressedFileAt(data_ov075_0211c990[GetLanguageIndex()], G2_GetOBJCharPtr());
-    pltt = LoadFile(0x8415);
+    LoadCompressedFileAt(sResultsTopCharFiles[GetLanguageIndex()], G2_GetOBJCharPtr());
+    pltt = LoadFile(FILE_D_2D_BATTLE_UPR_RESULTS_NCL_BIN);
     GX_LoadOBJPltt(pltt, 0, 0x140);
     Deallocate(pltt);
 
     G2_SetBG1Priority(2);
     SetBg1Offset(0, 0);
-    LoadCompressedFileAt(0x8402, G2S_GetOBJCharPtr());
-    LoadCompressedFileAt(data_ov075_0211c97c[GetLanguageIndex()],
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_NCG_BIN, G2S_GetOBJCharPtr());
+    LoadCompressedFileAt(sResultsBottomCharFiles[GetLanguageIndex()],
                          (u8 *)G2S_GetOBJCharPtr() + 0x6000);
-    pltt = LoadFile(0x8403);
+    pltt = LoadFile(FILE_D_2D_BATTLE_BTM_RESULTS_NCL_BIN);
     GXS_LoadOBJPltt(pltt, 0, 0x200);
     Deallocate(pltt);
 
@@ -436,19 +497,20 @@ s32 dScEntry_c::InitResultResources() {
         } while (k < n);
     }
 
-    SetSteps(&data_ov075_0211d7e0);
-    mEntObj = (dEntObj_c *)dBase_c::Spawn(0x15a, gCurrentScene, 1, 0);
+    SetSteps(&sEntryResultsSteps);
+    mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, ENT_OBJ_RESULTS, 0);
     return 1;
 }
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum EntryAssetId { ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN = 0x025e };
 
+/* Loads the entry screen and picks its first steps: recruiting, or the player select. */
 s32 dScEntry_c::InitEntryResources() {
     void *pltt;
     int mode;
 
-    if (param1 != 0 || func_0203d9b4() != 0) {
+    if (param1 != ENTRY_START_NEW || func_0203d9b4() != 0) {
         func_0200f13c();
         if (func_0203d9b4() != 0) {
             LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN,
@@ -456,49 +518,51 @@ s32 dScEntry_c::InitEntryResources() {
         }
         DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
     }
-    LoadCompressedFileAt(data_ov075_0211c9a4[GetLanguageIndex()], G2_GetOBJCharPtr());
+    LoadCompressedFileAt(sCoursePlayerSelectCharFiles[GetLanguageIndex()], G2_GetOBJCharPtr());
 
-    pltt = LoadFile(0x8412);
+    pltt = LoadFile(FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_NCL_BIN);
     GX_LoadOBJPltt(pltt, 0, 0xc0);
     Deallocate(pltt);
 
-    pltt = LoadFile(0x980b);
+    pltt = LoadFile(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN);
     GX_LoadBGPltt(pltt, 0, 0xc0);
     Deallocate(pltt);
 
     mStepDelay = 0;
     mIconCount = 0;
 
-    if (param1 == 0) {
+    if (param1 == ENTRY_START_NEW) {
         if (func_0203da3c() == 0) {
             func_02030aa4(0);
-            SetSteps(&data_ov075_0211d888);
+            SetSteps(&sEntryRecruitSteps);
         } else {
             SetSteps(&EntryPlayerSelectIntroSteps);
         }
         ResetMatchRecords();
-        mode = 0;
+        mode = ENT_OBJ_PLAYER_SELECT;
     } else {
         SetSteps(&EntryCourseSelectSteps);
-        mode = 2;
+        mode = ENT_OBJ_COURSE_SELECT;
     }
 
-    mEntObj = (dEntObj_c *)dBase_c::Spawn(0x15a, gCurrentScene, mode, 0);
+    mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, mode, 0);
     return 1;
 }
 
+/* Leaves the settings for the settings sync (host) or the course select, after 20 frames. */
 void dScEntry_c::LeaveSettings() {
     if (data_0209fc68) {
-        ChangeStepsAfterDelay(&data_ov075_0211d828, 20);
+        ChangeStepsAfterDelay(&sEntrySettingsSyncSteps, 20);
     } else {
         ChangeStepsAfterDelay(&EntryCourseSelectSteps, 20);
     }
 }
 
+/* Starts the VS match on the picked course. */
 void dScEntry_c::StartMatch() {
     PrepareVsMode();
     u8 course = data_0209b2e4;
-    LoadLevelNoReturn(data_ov075_0211c6ec[course], 0, 2, 0);
+    LoadLevelNoReturn(sVsCourseSublevels[course], 0, 2, 0);
     Sound::StopLoadedMusic_Layer1(60);
     data_02092778 = 1;
 }
@@ -518,6 +582,7 @@ int dScEntry_c::ArePlayersReadyForRematch() {
     return 1;
 }
 
+/* Whether every connected player is ready. */
 int dScEntry_c::ArePlayersReady() {
     int player = 0;
     u8 *active = data_0209fc5c;
@@ -535,6 +600,8 @@ int dScEntry_c::ArePlayersReady() {
     return 1;
 }
 
+/* Whether player (the local one when negative) pressed a confirm button; other buttons
+ * play the error sound. */
 int dScEntry_c::CheckMenuConfirm(int player) {
     u16 pressed;
     if (player >= 0)
@@ -549,6 +616,7 @@ int dScEntry_c::CheckMenuConfirm(int player) {
     return 0;
 }
 
+/* Clears the round wins, the match records and the picked course. */
 void dScEntry_c::ResetMatchRecords() {
     int i;
     for (i = 0; i < 4; i++) {
@@ -558,6 +626,7 @@ void dScEntry_c::ResetMatchRecords() {
     data_0209b2e4 = 0;
 }
 
+/* Waits until every player is ready, then moves on to the course select. */
 void dScEntry_c::UpdateSettingsSync() {
     if (IsGoSignalRaised()) {
         ClearLocalPlayerReady();
@@ -575,29 +644,31 @@ void dScEntry_c::UpdateSettingsSync() {
     RaiseGoSignal();
 }
 
+/* Shows the waiting message and marks the local player ready. */
 void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(6);
     Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     SetLocalPlayerReady();
     func_02012790(0x120);
 }
 
+/* Draws the selection cursor and the bobbing arrows of the sound settings. */
 void dScEntry_c::RenderSoundSettings() {
     unsigned char idx = mSelectedIcon;
-    int a1, a2;
+    int cursorX, cursorY;
     if (idx < 2) {
-        a2 = (short)(idx * 48 + 56);
-        a1 = 14;
+        cursorY = (short)(idx * 48 + 56);
+        cursorX = 14;
     } else {
         int j = GetLanguageIndex();
-        a1 = data_ov075_0211b5d4[j];
-        a2 = 168;
+        cursorX = sLeftButtonXByLanguage[j];
+        cursorY = 168;
     }
-    OAM::RenderSub(data_ov075_0211c790, a1, a2);
+    OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 
     /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
@@ -607,6 +678,7 @@ void dScEntry_c::RenderSoundSettings() {
     OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
+/* Per frame of the sound settings: leave, or change the sound mode and the backlight. */
 void dScEntry_c::UpdateSoundSettings() {
     int w = GetLocalPlayerId();
     int dir;
@@ -698,34 +770,37 @@ void dScEntry_c::UpdateSoundSettings() {
     }
 }
 
+/* Opens the sound settings: the option screen, its text and the icons. */
 void dScEntry_c::EnterSoundSettings() {
-    sEntryGraphCallback.QueueBg2Screen(LoadFile(data_ov075_0211ca08[GetLanguageIndex()]));
+    sEntryGraphCallback.QueueBg2Screen(LoadFile(sOptionScreenFiles[GetLanguageIndex()]));
 
     Message::DisplayOptionsMenuTextVS((GetSoundMode() + 9));
 
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(0xb, ~5);
 
     mSelectedIcon = 0;
 
-    mIcons[6].Place(5, 0, data_ov075_0211d72c[GetLanguageIndex()].w + 8, 56);
-    mIcons[7].Place(6, 0, data_ov075_0211d740[GetLanguageIndex()].w + 8, 104);
-    mIcons[8].Place(0xc, 0, 86, 168);
-    mIcons[2].Place(1, 0, 172, 56);
-    mIcons[0].Place(3, 0, 100, 56);
-    mIcons[1].Place(4, 0, 244, 56);
+    mIcons[6].Place(ENTRY_ICON_SOUND_CAPTION, 0,
+                    sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 56);
+    mIcons[7].Place(ENTRY_ICON_BACKLIGHT_CAPTION, 0,
+                    sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 104);
+    mIcons[8].Place(ENTRY_ICON_LEFT_BUTTON, 0, 86, 168);
+    mIcons[2].Place(ENTRY_ICON_SOUND_MODE, 0, 172, 56);
+    mIcons[0].Place(ENTRY_ICON_LEFT_ARROW, 0, 100, 56);
+    mIcons[1].Place(ENTRY_ICON_RIGHT_ARROW, 0, 244, 56);
 
     mIcons[2].mOn = 1;
 
-    mIcons[3].Place(2, 0, 140, 104);
-    mIcons[4].Place(2, 0, 204, 104);
+    mIcons[3].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 140, 104);
+    mIcons[4].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 204, 104);
 
     if (gBacklightEnabled != 0)
         mIcons[3].mOn = 1;
     else
         mIcons[4].mOn = 1;
 
-    mIcons[5].Place(0xb, 0, 128, 168);
+    mIcons[5].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
 
     mIconCount = 9;
 
@@ -734,24 +809,26 @@ void dScEntry_c::EnterSoundSettings() {
 
 #undef SH
 
+/* Draws the controller mode text and the selection cursor of the control settings. */
 void dScEntry_c::RenderControlSettings() {
-    int *tbl = data_ov075_0211c9cc[GetLanguageIndex()];
+    int *tbl = sControllerModeTextsByLanguage[GetLanguageIndex()];
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
     OAM::Render(false, attr, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
 
-    int a1, a2;
+    int cursorX, cursorY;
     unsigned char idx = mSelectedIcon;
     if (idx < 3) {
-        a2 = (short)(idx * 40 + 48);
-        a1 = 38;
+        cursorY = (short)(idx * 40 + 48);
+        cursorX = 38;
     } else {
         int j = GetLanguageIndex();
-        a1 = data_ov075_0211b5d4[j];
-        a2 = 168;
+        cursorX = sLeftButtonXByLanguage[j];
+        cursorY = 168;
     }
-    OAM::RenderSub(data_ov075_0211c790, a1, a2);
+    OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 }
 
+/* Per frame of the control settings: keep the picked mode and leave, or move the cursor. */
 void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
@@ -827,6 +904,7 @@ void dScEntry_c::UpdateControlSettings() {
     }
 }
 
+/* Opens the control settings: one icon per controller mode, then the two bottom buttons. */
 void dScEntry_c::EnterControlSettings() {
     int i;
     int r;
@@ -836,26 +914,26 @@ void dScEntry_c::EnterControlSettings() {
     i = 0;
     icon = mIcons;
     y = 48;
-    mSelectedIcon = data_0209f498[gActivePlayerSlot].mode;
+    mSelectedIcon = gControllerInputs[gActivePlayerSlot].mode;
 
     for (; i <= 2; i++) {
-        icon->Place(0, 0, 128, y);
+        icon->Place(ENTRY_ICON_OPTION_ROW, 0, 128, y);
         y += 40;
         icon++;
     }
 
     mIcons[mSelectedIcon].mOn = 1;
 
-    mIcons[3].Place(0xb, 0, 128, 168);
+    mIcons[3].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
 
     r = GetLanguageIndex();
-    mIcons[4].Place(0xc, 0, data_ov075_0211b5d4[r], 168);
+    mIcons[4].Place(ENTRY_ICON_LEFT_BUTTON, 0, sLeftButtonXByLanguage[r], 168);
 
     mIconCount = 5;
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
 
     r = GetLanguageIndex();
-    sEntryGraphCallback.QueueBg2Screen(LoadFile(data_ov075_0211c9b8[r]));
+    sEntryGraphCallback.QueueBg2Screen(LoadFile(sPlayModeSelectScreenFiles[r]));
 
     if (mSelectedIcon == 0)
         SetBg2Offset(0, 0);
@@ -866,34 +944,37 @@ void dScEntry_c::EnterControlSettings() {
 
     Message::DisplayControlSettingsTextVS(5);
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(0xb, ~5);
 
     mStepWork[0] = mSelectedIcon;
     ClearLocalPlayerReady();
 }
 
+/* Shows the quit message on the bottom screen. */
 void dScEntry_c::EnterQuitMessage() {
     gMainScreenLayers =
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-    gSubScreenLayers = gSubScreenLayers & (~1);
+    gSubScreenLayers = gSubScreenLayers & (~DISPLAY_LAYER_BG0);
     sEntryGraphCallback.SetBg2ScreenBase(6);
     Message::DisplayMessageVS(0x145, 0xb0, 0x17, -1);
-    gSubScreenLayers = gSubScreenLayers | 5;
+    gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
     G2_SetBlendBrightness(0x1f, ~5);
     mStepDelay = 2;
 }
 
+/* Fades back to the main menu once the delay runs out. */
 void dScEntry_c::UpdateQuit() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
         return;
-    dScene_c::StartSceneFade(1, 0, 0);
+    dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
     Sound::StopLoadedMusic_Layer1(60);
     data_02092778 = 1;
 }
 
+/* Unloads the VS overlays before quitting. */
 void dScEntry_c::EnterQuit() {
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     mStepDelay = 20;
@@ -903,10 +984,11 @@ void dScEntry_c::EnterQuit() {
 
 static inline unsigned IsMode6(dScEntry_c *scene) {
     /* materialized: returning the comparison directly shrinks the caller (0x15c) */
-    unsigned dok = (scene->actorID == 6);
+    unsigned dok = (scene->actorID == PROFILE_ENTRY);
     return dok;
 }
 
+/* Per frame of the quit prompt: yes quits, no goes back. */
 void dScEntry_c::UpdateQuitConfirm() {
     int id;
 
@@ -915,10 +997,10 @@ void dScEntry_c::UpdateQuitConfirm() {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
         if (func_0203d9b4() != 0 && IsMode6(this)) {
-            ChangeStepsAfterDelay(&data_ov075_0211d8e8, 20);
+            ChangeStepsAfterDelay(&sEntryQuitSteps, 20);
         } else {
             func_02030a78();
-            ChangeStepsAfterDelay(&data_ov075_0211d930, 20);
+            ChangeStepsAfterDelay(&sEntryQuitMessageSteps, 20);
         }
         func_02012790(0x63);
         return;
@@ -932,10 +1014,10 @@ void dScEntry_c::UpdateQuitConfirm() {
     mIcons[0].mOn = 0;
     mIcons[1].Select();
     if (IsMode6(this)) {
-        ChangeStepsAfterDelay(&data_ov075_0211d888, 20);
+        ChangeStepsAfterDelay(&sEntryRecruitSteps, 20);
         func_02030aa4(3);
     } else {
-        ChangeStepsAfterDelay(&data_ov075_0211d810, 20);
+        ChangeStepsAfterDelay(&sEntryRematchPromptSteps, 20);
     }
     func_02012790(0x98);
 }
@@ -947,38 +1029,40 @@ void dScEntry_c::UpdateQuitConfirm() {
  * is one aggregate copy, which keeps both loads ahead of the flag
  * read-modify-write. */
 static inline int IsEntryScene(const dScEntry_c *scene) {
-    return scene->actorID == 6;
+    return scene->actorID == PROFILE_ENTRY;
 }
 
 static inline int IsResultScene(const dScEntry_c *scene) {
-    return scene->actorID == 7;
+    return scene->actorID == PROFILE_RESULT;
 }
 
+/* Opens the quit prompt, with the don't-save text of the entry or the results screen. */
 void dScEntry_c::EnterQuitConfirm() {
     void *fh;
 
-    gSubScreenLayers = gSubScreenLayers & ~1;
+    gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
     if (IsEntryScene(this)) {
         Message::DisplayDontSaveTextVS(0x19);
     } else {
-        gSubScreenLayers = gSubScreenLayers & ~4;
-        fh = LoadFile(0x9802);
+        gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG2;
+        fh = LoadFile(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(fh);
         Message::DisplayDontSaveTextVS(0x16);
-        gSubScreenLayers = gSubScreenLayers | 4;
-        mRenderStep = data_ov075_0211d810.render;
+        gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG2;
+        mRenderStep = sEntryRematchPromptSteps.render;
     }
-    gSubScreenLayers = gSubScreenLayers | 1;
+    gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG0;
     mIconCount = 2;
     mSelectedIcon = 1;
-    mIcons[0].Place(8, 0, 80, 168);
-    mIcons[1].Place(8, 0, 176, 168);
+    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, 80, 168);
+    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, 176, 168);
 }
 
+/* Waits for every player to choose a rematch, then starts it. */
 void dScEntry_c::UpdateRematchSync() {
     if (data_0209fc58 != 0) {
         ClearLocalPlayerReadyForRematch();
-        HandlePlayerDisconnect(&data_ov075_0211d870);
+        HandlePlayerDisconnect(&sEntryRematchSyncSteps);
         return;
     }
     if (IsGoSignalRaised()) {
@@ -989,7 +1073,7 @@ void dScEntry_c::UpdateRematchSync() {
             gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
         mDisconnectHideMask = 0;
         mRenderStep = 0;
-        dScene_c::StartSceneFade(6, 2, 0);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_REMATCH, FADE_COLOR_BLACK);
         data_02092778 = 1;
         return;
     }
@@ -1000,11 +1084,12 @@ void dScEntry_c::UpdateRematchSync() {
     RaiseGoSignal();
 }
 
+/* Shows the waiting message and marks the local player ready for a rematch. */
 void dScEntry_c::EnterRematchSync() {
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(6);
     Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     if (data_0209fc58 == 0) {
         SetLocalPlayerReadyForRematch();
@@ -1036,7 +1121,7 @@ void dScEntry_c::RenderWinCounts() {
             n = n % 100;
             tens = n / 10;
             if (tens != 0) {
-                p = (int *)OAM::Render(false, data_ov075_0211c8b0, 206, yBase + yOff, 8, -1, 0x1000,
+                p = (int *)OAM::Render(false, sDigitSprite, 206, yBase + yOff, 8, -1, 0x1000,
                                        0);
                 if (p != 0) {
                     int *q = (p + 1);
@@ -1044,7 +1129,7 @@ void dScEntry_c::RenderWinCounts() {
                     *q = (val & ~0x3ff) | ((tens + ((u32)(val << 22) >> 22)) & 0x3ff);
                 }
             }
-            p = (int *)OAM::Render(false, data_ov075_0211c8b0, 216, yBase + yOff, 8, -1, 0x1000, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, 216, yBase + yOff, 8, -1, 0x1000, 0);
             if (p != 0) {
                 int *q = (p + 1);
                 int val = *q;
@@ -1073,17 +1158,18 @@ void dScEntry_c::RenderWinCounts() {
     }
 }
 
+/* Per frame of the rematch prompt: yes waits for the others, no goes to the quit prompt. */
 void dScEntry_c::UpdateRematchPrompt() {
     int id;
     if (data_0209fc58 != 0) {
-        HandlePlayerDisconnect(&data_ov075_0211d810);
+        HandlePlayerDisconnect(&sEntryRematchPromptSteps);
         return;
     }
     id = GetLocalPlayerId();
     if (mIcons[0].TouchArea_Update(id) != 0 || (CheckMenuConfirm(id) != 0 && mSelectedIcon == 0)) {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
-        ChangeStepsAfterDelay(&data_ov075_0211d870, 20);
+        ChangeStepsAfterDelay(&sEntryRematchSyncSteps, 20);
         func_02012790(0x126);
         return;
     }
@@ -1095,7 +1181,7 @@ void dScEntry_c::UpdateRematchPrompt() {
     }
     mIcons[0].mOn = 0;
     mIcons[1].Select();
-    ChangeStepsAfterDelay(&data_ov075_0211d8b8, 20);
+    ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, 20);
     func_02012790(0x119);
 }
 
@@ -1103,17 +1189,18 @@ void dScEntry_c::UpdateRematchPrompt() {
  * a player disconnect HandlePlayerDisconnect clears gMainScreenLayers by
  * ~mDisconnectHideMask, and UpdateRematchSync clears both on its own. */
 void dScEntry_c::EnterRematchPrompt() {
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.SetBg2ScreenBase(1);
-    sEntryGraphCallback.QueueBg2Screen(LoadFile(0x9801));
-    LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
+    sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN));
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
+                         G2S_GetBG3ScrPtr());
     Message::DisplayVsExitText(0x1f);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mSelectedIcon = 0;
-    mIcons[0].Place(0xa, 0, 128, 72);
-    mIcons[1].Place(0xa, 0, 128, 120);
+    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 72);
+    mIcons[1].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 120);
     mIconCount = 2;
     G2_SetBlendAlpha(4, 0x11, 0xc, 4);
     mDisconnectHideMask = 0xe;
@@ -1126,17 +1213,18 @@ void dScEntry_c::EnterRematchPrompt() {
     Sound::LoadAndSetMusic_Layer1(0x4c);
 }
 
+/* Draws the results: the title, every score and the win or lose text. */
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
-    OAM::Render(false, data_ov075_0211cb84, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
     RenderPlayerScores();
 
     u8 *p = data_0209b2f0 + id;
     OamAttr *sb;
     if (*p != 0)
-        sb = data_ov075_0211c9f4[GetLanguageIndex()];
+        sb = sWinTextSpritesByLanguage[GetLanguageIndex()];
     else
-        sb = data_ov075_0211c9e0[GetLanguageIndex()];
+        sb = sLoseTextSpritesByLanguage[GetLanguageIndex()];
 
     {
         int i = 0;
@@ -1171,6 +1259,7 @@ void dScEntry_c::RenderResults() {
     func_0202048c(&mOamAnimations[1], 128, 136);
 }
 
+/* Per frame of the results: waits for the go signal or the timer, then the rematch prompt. */
 void dScEntry_c::UpdateResults() {
     int id;
     int acc;
@@ -1181,7 +1270,7 @@ void dScEntry_c::UpdateResults() {
     if (IsGoSignalRaised() != 0) {
         ClearLocalPlayerReady();
         ClearGoSignal();
-        ChangeStepsAfterDelay(&data_ov075_0211d810, 5);
+        ChangeStepsAfterDelay(&sEntryRematchPromptSteps, 5);
         func_02012790(0x124);
     } else {
         if (func_0203d9b4() != 0) {
@@ -1236,6 +1325,7 @@ void dScEntry_c::UpdateResults() {
     }
 }
 
+/* Opens the results: the win or lose screen and its animations, for 600 frames. */
 void dScEntry_c::EnterResults() {
     int id;
 
@@ -1245,16 +1335,16 @@ void dScEntry_c::EnterResults() {
     mStepWork[1] = 0;
 
     if (data_0209b2f0[id] != 0) {
-        LoadCompressedFileAt(0x8404, G2S_GetBG3ScrPtr());
-        mOamAnimations[0].Init((int *)&data_ov075_0211ca64, 1, 1, 1, 1);
-        mOamAnimations[1].Init((int *)&data_ov075_0211ca6c, 1, 0, 0, 0);
-        mOamAnimations[2].Init((int *)&data_ov075_0211ca74, 1, 1, 1, 1);
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_WINS_NSC_BIN, G2S_GetBG3ScrPtr());
+        mOamAnimations[0].Init((int *)&sWinnerOamAnim0, 1, 1, 1, 1);
+        mOamAnimations[1].Init((int *)&sWinnerOamAnim1, 1, 0, 0, 0);
+        mOamAnimations[2].Init((int *)&sWinnerOamAnim2, 1, 1, 1, 1);
     } else {
-        LoadCompressedFileAt(0x8401, G2S_GetBG3ScrPtr());
-        mOamAnimations[0].Init(&data_ov075_0211cc44, 1, 1, 1, 1);
-        mOamAnimations[1].Init(&data_ov075_0211cc4c, 1, 0, 0, 0);
-        mOamAnimations[2].Init(&data_ov075_0211cc54, 1, 0, 0, 0);
-        mOamAnimations[3].Init(&data_ov075_0211cc5c, 1, 0, 0, 0);
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_LOSES_NSC_BIN, G2S_GetBG3ScrPtr());
+        mOamAnimations[0].Init(&sLoserOamAnim0, 1, 1, 1, 1);
+        mOamAnimations[1].Init(&sLoserOamAnim1, 1, 0, 0, 0);
+        mOamAnimations[2].Init(&sLoserOamAnim2, 1, 0, 0, 0);
+        mOamAnimations[3].Init(&sLoserOamAnim3, 1, 0, 0, 0);
     }
 
     mOamAnimations[0].palette = id + 0xa;
@@ -1270,21 +1360,22 @@ void dScEntry_c::EnterResults() {
 
     Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24);
 
-    gSubScreenLayers |= 1;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0;
 
     ClearLocalPlayerReady();
 
     mStepWork[3] = 0;
 }
 
-/* The behavior of the step set at data_ov075_0211d7c8, which the static
+/* The behavior of the step set at sEntryArmLinkHandshakeSteps, which the static
  * initializer fills and no code installs. It only arms the link
  * handshake (func_020308b4). */
-void dScEntry_c::func_ov075_02118a78() {
+void dScEntry_c::ArmLinkHandshake() {
     func_020308b4();
 }
 
 
+/* Per frame of the match loading: loads the course, then waits for every station. */
 void dScEntry_c::UpdateMatchLoading() {
     if (mSawLoadSignal == 0) {
         if (func_0203d8fc() != 0)
@@ -1320,6 +1411,8 @@ void dScEntry_c::UpdateMatchLoading() {
     mBehaviorStep = 0;
 }
 
+/* Loads the archive of the picked course, unloads the other course archives and
+ * preloads the course's overlays. */
 void dScEntry_c::LoadCourseResources(int course) {
     mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
     LoadArchive(7);
@@ -1332,10 +1425,11 @@ void dScEntry_c::LoadCourseResources(int course) {
     }
     LoadArchive(selectedArchive);
     previousHeap->SetDefault();
-    gGameMode = 1;
-    PreloadLevelOverlays(data_ov075_0211c6ec[course]);
+    gGameMode = GAME_MODE_VS;
+    PreloadLevelOverlays(sVsCourseSublevels[course]);
 }
 
+/* Opens the match loading: the figures walk out and the load takes 240 frames at most. */
 void dScEntry_c::EnterMatchLoading() {
     mEntObj->SendPlayersToExits();
     mStepDelay = 240;
@@ -1346,10 +1440,12 @@ void dScEntry_c::EnterMatchLoading() {
     func_0203d918();
 }
 
+/* Draws the course select title. */
 void dScEntry_c::RenderCourseSelectTitle() {
-    OAM::Render(0, data_ov075_0211cba4, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
+/* Per frame of the course select: follows the host's pick and its go signal. */
 void dScEntry_c::UpdateCourseSelect() {
     if (func_0203d974() && GetParentCourseIndex() != data_0209b2e4) {
         data_0209b2e4 = GetParentCourseIndex();
@@ -1374,11 +1470,11 @@ void dScEntry_c::UpdateCourseSelect() {
             return;
         }
         if (action == 1) {
-            SetSteps(&data_ov075_0211d798);
+            SetSteps(&sEntryControlSettingsSteps);
             func_02012790(0x9e);
             return;
         }
-        SetSteps(&data_ov075_0211d7f8);
+        SetSteps(&sEntrySoundSettingsSteps);
         func_02012790(0x9f);
         return;
     }
@@ -1418,29 +1514,31 @@ void dScEntry_c::UpdateCourseSelect() {
     }
 }
 
+/* Opens the course select: its screens, message and one icon per course. */
 void dScEntry_c::EnterCourseSelect() {
     int index;
     int x;
     icon_c *icon;
 
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.SetBg2ScreenBase(1);
-    sEntryGraphCallback.QueueBg2Screen(LoadFile(0x8409));
-    LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
+    sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN));
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
+                         G2S_GetBG3ScrPtr());
 
     if (func_0203d9b4() != 0)
         Message::DisplayMessageVS(0x205, 0xb0, 0x21, -1);
     else
         Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
 
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
 
     icon = mIcons;
     index = 0;
     x = 32;
     for (; index < 4; index++) {
-        icon->Place(7, index, x, 72);
+        icon->Place(ENTRY_ICON_COURSE_CHOICE, index, x, 72);
         mIcons[index].mOn = 1;
         mIcons[index].mPressTime = 8;
         x += 64;
@@ -1448,17 +1546,18 @@ void dScEntry_c::EnterCourseSelect() {
     }
 
     data_0209b2e4 = 4;
-    mIcons[4].Place(0xd, 4, 128, -20);
+    mIcons[4].Place(ENTRY_ICON_COURSE_MARKER, 4, 128, -20);
     mIconCount = 5;
     SetLocalPlayerReady();
     ClearGoSignal();
 }
 
+/* Per frame of the player select intro: the figures walk to their slots, then the select. */
 void dScEntry_c::UpdatePlayerSelectIntro() {
     if (func_0203d974()) {
         if (!mPlayerSelectReady) {
-            mEntObj->func_ov075_02115134();
-            if (mEntObj->func_ov075_02115098(GetLocalPlayerId()))
+            mEntObj->WalkPlayersToSlots();
+            if (mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId()))
                 mPlayerSelectReady = 1;
         }
         if (mPlayerSelectReady)
@@ -1486,17 +1585,18 @@ void dScEntry_c::UpdatePlayerSelectIntro() {
     RaiseGoSignal();
 }
 
+/* Opens the player select: its backgrounds and the panel of the local station. */
 void dScEntry_c::EnterPlayerSelectIntro() {
     int row;
     int col;
     u16 *tiles;
     u32 palette;
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     if (GetLanguageIndex() == 0)
-        LoadCompressedFileAt(0x840a, G2S_GetBG2ScrPtr());
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_NSC_BIN, G2S_GetBG2ScrPtr());
     else
-        LoadCompressedFileAt(0x980c, G2S_GetBG2ScrPtr());
-    LoadCompressedFileAt(0x840b, G2S_GetBG3ScrPtr());
+        LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_FGIS_NSC_BIN, G2S_GetBG2ScrPtr());
+    LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG2_NSC_BIN, G2S_GetBG3ScrPtr());
 
     // Color the 9-by-10 tile panel for this player's wireless station.
     tiles = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + 11 * 32 + 11;
@@ -1506,7 +1606,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
             tiles[col] = palette | (tiles[col] & 0xfff);
         tiles += 32;
     }
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mStepDelay = 180;
     if (func_0203d974()) {
@@ -1519,6 +1619,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     func_02012790(0x122);
 }
 
+/* Per frame of the player sync: waits for every station, 900 frames at most. */
 void dScEntry_c::UpdatePlayerSync() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
 
@@ -1568,14 +1669,15 @@ void dScEntry_c::UpdatePlayerSync() {
         data_0209fc54 = 1;
 }
 
+/* Opens the player sync: the waiting screen on the stations that are not the host. */
 void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
     if (func_0203d974()) {
-        gSubScreenLayers &= ~5;
-        void *screen = LoadFile(0x8409);
+        gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
+        void *screen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(screen);
         Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
-        gSubScreenLayers |= 5;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
         mIconCount = 0;
         mWaiting.wavePhase = 0;
         mWaiting.waveDelay = 120;
@@ -1585,6 +1687,7 @@ void dScEntry_c::EnterPlayerSync() {
     mWaiting.syncTicks = 0;
 }
 
+/* Draws the waiting text, its glyphs waving one after another. */
 void dScEntry_c::RenderWaitingText() {
     OamAttr *glyph = data_0208a0f8[GetLanguageIndex()];
 
@@ -1621,20 +1724,20 @@ void dScEntry_c::RenderWaitingText() {
 }
 
 /* The wireless host's steps, every name coined from the bodies. On the host
- * the scene starts in the recruit steps (data_ov075_0211d888) while link
+ * the scene starts in the recruit steps (sEntryRecruitSteps) while link
  * mode 3 gathers players. The host's start button then leads to the solo
- * confirm steps (data_ov075_0211d8a0) when nobody joined, or closes
+ * confirm steps (sEntrySoloConfirmSteps) when nobody joined, or closes
  * recruiting (func_02030a6c) and takes the session start steps
- * (data_ov075_0211d8d0). Both wait for the link mode to drop back to 0. The
- * solo path goes on to course select through data_ov075_0211d900; the session
+ * (sEntrySessionStartSteps). Both wait for the link mode to drop back to 0. The
+ * solo path goes on to course select through sEntrySoloStartSteps; the session
  * path opens link mode 1 and goes on to player sync. */
 
 /* Behavior of the session start steps. */
 void dScEntry_c::UpdateSessionStart() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
     if (mStepPhase == 0) {
-        mEntObj->func_ov075_02115134();
-        mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
+        mEntObj->WalkPlayersToSlots();
+        mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
     }
     if (func_0203da3c() != 0)
         return;
@@ -1642,23 +1745,23 @@ void dScEntry_c::UpdateSessionStart() {
     LoadArchive(0);
     LoadArchive(1);
     func_02030aa4(1);
-    SetSteps(&data_ov075_0211d918);
+    SetSteps(&sEntryPlayerSyncSteps);
 }
 
 /* Enter step of the session start steps: the waiting screen InitResources
-   loaded (file 0x8409) goes to BG2. */
+   loaded (FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN) goes to BG2. */
 void dScEntry_c::EnterSessionStart() {
-    mEntObj->func_ov075_02115134();
-    gSubScreenLayers &= ~5;
+    mEntObj->WalkPlayersToSlots();
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.QueueBg2Screen(data_0209b2e8);
     data_0209b2e8 = 0;
     Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
     func_02012790(0x11e);
-    mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
+    mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
 }
 
 /* Behavior of the solo start steps. */
@@ -1680,17 +1783,17 @@ void dScEntry_c::EnterSoloStart() {
 }
 
 /* Behavior of the solo confirm steps. Yes plays alone; no asks whether to
-   quit (data_ov075_0211d8b8). */
+   quit (sEntryQuitConfirmSteps). */
 void dScEntry_c::UpdateSoloConfirm() {
     if (mStepPhase == 0)
-        mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId()) != 0;
+        mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId()) != 0;
     if (mStepPhase == 0)
         return;
     if (mIcons[0].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 0)) {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
         SetNumPlayers(1);
-        ChangeStepsAfterDelay(&data_ov075_0211d900, 20);
+        ChangeStepsAfterDelay(&sEntrySoloStartSteps, 20);
         func_02012790(0x118);
         return;
     }
@@ -1702,37 +1805,37 @@ void dScEntry_c::UpdateSoloConfirm() {
     }
     mIcons[0].mOn = 0;
     mIcons[1].Select();
-    ChangeStepsAfterDelay(&data_ov075_0211d8b8, 20);
-    mEntObj->func_ov075_0211505c();
+    ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, 20);
+    mEntObj->StopSelectAnim();
     func_02012790(0x119);
 }
 
 /* Enter step of the solo confirm steps: message 0x11 over a yes/no pair,
    and the recruiting link step is asked to wind down (func_02030a38). */
 void dScEntry_c::EnterSoloConfirm() {
-    gSubScreenLayers = gSubScreenLayers & ~1;
+    gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(2);
     Message::DisplayDontSaveTextVS(0x11);
 
-    gSubScreenLayers = gSubScreenLayers | 5;
+    gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mSelectedIcon = 1;
-    mIcons[0].Place(8, 0, 80, 168);
-    mIcons[1].Place(8, 0, 176, 168);
+    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, 80, 168);
+    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, 176, 168);
 
     mIconCount = 2;
     func_02030a38();
     {
         int localPlayer = GetLocalPlayerId();
-        mStepPhase = mEntObj->func_ov075_02115098(localPlayer) != 0;
+        mStepPhase = mEntObj->PlaySelectAnimWhenIdle(localPlayer) != 0;
     }
 }
 
 /* Render step of the recruit steps: RenderWaitingText's wave, drawn from
-   the language's glyph list data_ov075_0211c968 at y 0x1c. */
+   the language's glyph list sRecruitTextSpritesByLanguage at y 0x1c. */
 void dScEntry_c::RenderRecruitText() {
     OamAttr *attr;
 
-    attr = data_ov075_0211c968[GetLanguageIndex()];
+    attr = sRecruitTextSpritesByLanguage[GetLanguageIndex()];
 
     if (mWaiting.waveDelay <= 0) {
         int ang;
@@ -1779,7 +1882,7 @@ void dScEntry_c::UpdateRecruit() {
     for (int i = 1; i < 4; i++) {
         Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
-    mEntObj->func_ov075_02115134();
+    mEntObj->WalkPlayersToSlots();
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11c, 0);
     if (data_0209fc5c[localPlayer] == 0)
         return;
@@ -1791,27 +1894,28 @@ void dScEntry_c::UpdateRecruit() {
     }
     mIcons[0].Press();
     if (playerCount <= 1) {
-        ChangeStepsAfterDelay(&data_ov075_0211d8a0, 20);
+        ChangeStepsAfterDelay(&sEntrySoloConfirmSteps, 20);
     } else {
         func_02030a6c();
-        ChangeStepsAfterDelay(&data_ov075_0211d8d0, 20);
+        ChangeStepsAfterDelay(&sEntrySessionStartSteps, 20);
     }
     func_02012790(0x117);
 }
 
 /* Enter step of the recruit steps. */
 void dScEntry_c::EnterRecruit() {
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(1);
     Message::DisplayRecruitTextVS();
-    gSubScreenLayers |= 5;
-    mIcons[0].Place(0xa, 0, 128, 168);
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
+    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 168);
     mIconCount = 1;
     mStepPhase = 0;
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
 }
 
+/* One step of the fade out, every other frame; at full brightness the pending steps start. */
 void dScEntry_c::UpdateStepFadeOut() {
     ++mFadeTick;
     if (mFadeTick & 1)
@@ -1824,6 +1928,7 @@ void dScEntry_c::UpdateStepFadeOut() {
     SetSteps(mPendingSteps);
 }
 
+/* Starts the fade out from brightness 0. */
 void dScEntry_c::EnterStepFadeOut() {
     G2_BlendNone();
     G2S_SetBlendBrightness(0x1d, 0);
@@ -1831,6 +1936,7 @@ void dScEntry_c::EnterStepFadeOut() {
     mFadeTick = 0;
 }
 
+/* Counts the step delay down, then starts the pending steps. */
 void dScEntry_c::UpdateStepDelay() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
@@ -1844,13 +1950,14 @@ static inline int HasConnectionError() {
     return data_0209fc68 == 6;
 }
 
+/* A player left: hides the screens, shows who left and resumes with resumeSteps. */
 void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     u8 activePeerMask;
     u8 *peerActive;
     int player;
     u8 disconnectFlags;
 
-    gSubScreenLayers = gSubScreenLayers & ~0x11;
+    gSubScreenLayers = gSubScreenLayers & ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
     activePeerMask = 0;
     peerActive = data_0209fc5d;
     for (player = 1; player < 4; player++) {
@@ -1863,8 +1970,8 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         sEntryGraphCallback.SetBg2ScreenBase(5);
         func_02030a78();
         {
-            if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == data_ov075_0211d920) {
-                if (GetOwnerLanguage() == 3)
+            if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
+                if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
                     Message::DisplayMessageVS(0xa5, 0xb0, 0x15, -1);
                 else
                     Message::DisplayMessageVS(0xc5, 0xb0, 0x15, -1);
@@ -1890,7 +1997,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             else
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
             func_02030a78();
-            ChangeStepsAfterDelay(&data_ov075_0211d930, 180);
+            ChangeStepsAfterDelay(&sEntryQuitMessageSteps, 180);
             gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
             if (mDisconnectHideMask)
                 mRenderStep = 0;
@@ -1909,10 +2016,11 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             }
         }
     }
-    gSubScreenLayers = gSubScreenLayers | 5;
+    gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
 }
 
+/* Fades out, then runs steps; the current render step stays during the fade. */
 void dScEntry_c::ChangeStepsWithFade(const StepSet *steps) {
     mPendingSteps = steps;
     Step render = mRenderStep;
@@ -1920,6 +2028,7 @@ void dScEntry_c::ChangeStepsWithFade(const StepSet *steps) {
     mRenderStep = render;
 }
 
+/* Waits delay frames, then runs steps; the current render step stays meanwhile. */
 void dScEntry_c::ChangeStepsAfterDelay(const StepSet *steps, s32 delay) {
     mPendingSteps = steps;
     mStepDelay = delay;
@@ -1928,6 +2037,7 @@ void dScEntry_c::ChangeStepsAfterDelay(const StepSet *steps, s32 delay) {
     mRenderStep = render;
 }
 
+/* Switches to steps and runs its enter step. */
 void dScEntry_c::SetSteps(const StepSet *steps) {
     mEnterStep = steps->enter;
     mBehaviorStep = steps->behavior;
@@ -1983,7 +2093,7 @@ s32 dScEntry_c::Behavior() {
 
     if (data_0209fc68 != 0) {
         if (HasConnectionError())
-            HandlePlayerDisconnect(&data_ov075_0211d930);
+            HandlePlayerDisconnect(&sEntryQuitMessageSteps);
     }
 
     if (mBehaviorStep != 0)
@@ -2010,7 +2120,7 @@ s32 dScEntry_c::InitResources() {
     func_0200f2cc();
 
     {
-        if (IsResultScene(this) || param1 != 0 || func_0203d9b4() != 0) {
+        if (IsResultScene(this) || param1 != ENTRY_START_NEW || func_0203d9b4() != 0) {
             LoadTextNarcs();
             LoadArchive(0);
             LoadArchive(1);
@@ -2019,12 +2129,12 @@ s32 dScEntry_c::InitResources() {
     }
 
     {
-        void *paletteData = LoadFile(0x9807);
+        void *paletteData = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
         GXS_LoadBGPltt(paletteData, 0, 0xe0);
         Deallocate(paletteData);
     }
     {
-        void *paletteData = LoadFile(0x8406);
+        void *paletteData = LoadFile(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NCL_BIN);
         GXS_LoadBGPltt(paletteData, 0xe0, 0x120);
         Deallocate(paletteData);
     }
@@ -2043,7 +2153,7 @@ s32 dScEntry_c::InitResources() {
     SetSubBg0Offset(0, 0);
     SetSubBg2Offset(0, 0);
     SetSubBg3Offset(0, 0);
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
 
     mFadeBrightness = 0;
     mFadeTick = 0;
@@ -2059,15 +2169,15 @@ s32 dScEntry_c::InitResources() {
     {
         if (IsEntryScene(this)) {
             InitEntryResources();
-            if (param1 == 0) {
+            if (param1 == ENTRY_START_NEW) {
                 if (func_0203da3c() == 0) {
-                    data_0209b2e8 = LoadFile(0x8409);
+                    data_0209b2e8 = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
                     UnloadArchive(0);
                     func_02030aa4(3);
                 }
                 {
                     int localPlayer = GetLocalPlayerId();
-                    PostControllerMode(localPlayer, data_0209f498[gActivePlayerSlot].mode);
+                    PostControllerMode(localPlayer, gControllerInputs[gActivePlayerSlot].mode);
                 }
             }
         } else {
@@ -2081,7 +2191,7 @@ s32 dScEntry_c::InitResources() {
 
     {
         if (IsEntryScene(this)) {
-            if (param1 < 2) {
+            if (param1 < ENTRY_START_REMATCH) {
                 Sound::LoadAndSetMusic_Layer1(0x4c);
             }
         } else {
@@ -2105,6 +2215,7 @@ bool dScEntry_c::BeforeInitResources() {
     return ResetFadersAndSound();
 }
 
+/* The RESULT profile's factory: the results screen is a dScEntry_c too. */
 void *dScEntry_c_classInit_RESULT(void) {
     return new dScEntry_c;
 }
@@ -2126,50 +2237,80 @@ extern OamAttr *gControllerModeTextsEs[];
 extern OamAttr *gControllerModeTextsIt[];
 extern OamAttr *gControllerModeTextsDe[];
 extern OamAttr *gControllerModeTextsFr[];
-extern OamAttr data_ov075_0211cc64[];
-extern OamAttr data_ov075_0211cc8c[];
-extern OamAttr data_ov075_0211ccb4[];
-extern OamAttr data_ov075_0211cda4[];
-extern OamAttr data_ov075_0211d014[];
-extern OamAttr data_ov075_0211d04c[];
-extern OamAttr data_ov075_0211d0c4[];
-extern OamAttr data_ov075_0211d104[];
-extern OamAttr data_ov075_0211d264[];
-extern OamAttr data_ov075_0211d2ac[];
-extern OamAnimFrame data_ov075_0211ca4c[];
-extern OamAnimFrame data_ov075_0211cd54[];
-extern OamAnimFrame data_ov075_0211cd7c[];
+extern OamAttr sWinTextSpritesEn[];
+extern OamAttr sLoseTextSpritesEn[];
+extern OamAttr sLoseTextSpritesIt[];
+extern OamAttr sWinTextSpritesIt[];
+extern OamAttr sWinTextSpritesFr[];
+extern OamAttr sLoseTextSpritesFr[];
+extern OamAttr sWinTextSpritesDe[];
+extern OamAttr sLoseTextSpritesDe[];
+extern OamAttr sLoseTextSpritesEs[];
+extern OamAttr sWinTextSpritesEs[];
+extern OamAnimFrame sWinnerOamAnim1Frames[];
+extern OamAnimFrame sWinnerOamAnim0Frames[];
+extern OamAnimFrame sWinnerOamAnim2Frames[];
 
-OamAttr data_ov075_0211c790[1] = {
+OamAttr sSelectionCursorSprite[1] = {
     {0x00f8, 0x41f8, 0xf5d2, 0xffff},
 };
 
-OamAttr *data_ov075_0211c968[5] = {data_02098be8, data_02098c98, data_02098dd8, data_02098ef8,
+OamAttr *sRecruitTextSpritesByLanguage[5] = {data_02098be8, data_02098c98, data_02098dd8, data_02098ef8,
                                    data_020990f8};
-int data_ov075_0211c97c[5] = {0xa002, 0xa402, 0xa802, 0xac02, 0xb002};
-int data_ov075_0211c990[5] = {0xa008, 0xa408, 0xa808, 0xac08, 0xb008};
-int data_ov075_0211c9a4[5] = {0xa006, 0xa406, 0xa806, 0xac06, 0xb006};
-int data_ov075_0211c9b8[5] = {0xa001, 0xa401, 0xa801, 0xac01, 0xb001};
-int *data_ov075_0211c9cc[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, (int *)gControllerModeTextsFr,
+int sResultsBottomCharFiles[5] = {
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ENG,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_FRA,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_GER,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ITA,
+    FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_SPA,
+};
+int sResultsTopCharFiles[5] = {
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ENG,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_FRA,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_GER,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_ITA,
+    FILE_D_2D_BATTLE_UPR_RESULTS_NCG_BIN_SPA,
+};
+int sCoursePlayerSelectCharFiles[5] = {
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ENG,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_FRA,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_GER,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_ITA,
+    FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_EU_NCG_BIN_SPA,
+};
+int sPlayModeSelectScreenFiles[5] = {
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+    FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+};
+int *sControllerModeTextsByLanguage[5] = {(int *)OAM::CONTROLLER_MODE_TEXTS, (int *)gControllerModeTextsFr,
                                (int *)gControllerModeTextsDe, (int *)gControllerModeTextsIt,
                                (int *)gControllerModeTextsEs};
-OamAttr *data_ov075_0211c9e0[5] = {data_ov075_0211cc8c, data_ov075_0211d04c, data_ov075_0211d104,
-                                   data_ov075_0211ccb4, data_ov075_0211d264};
-OamAttr *data_ov075_0211c9f4[5] = {data_ov075_0211cc64, data_ov075_0211d014, data_ov075_0211d0c4,
-                                   data_ov075_0211cda4, data_ov075_0211d2ac};
-int data_ov075_0211ca08[5] = {0xa005, 0xa405, 0xa805, 0xac05, 0xb005};
+OamAttr *sLoseTextSpritesByLanguage[5] = {sLoseTextSpritesEn, sLoseTextSpritesFr, sLoseTextSpritesDe,
+                                   sLoseTextSpritesIt, sLoseTextSpritesEs};
+OamAttr *sWinTextSpritesByLanguage[5] = {sWinTextSpritesEn, sWinTextSpritesFr, sWinTextSpritesDe,
+                                   sWinTextSpritesIt, sWinTextSpritesEs};
+int sOptionScreenFiles[5] = {
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_E_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_F_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_G_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_I_NSC_BIN,
+    FILE_D_2D_BATTLE_FRAMEWORK_OPTION_S_NSC_BIN,
+};
 
-EntryAnim data_ov075_0211ca64 = {data_ov075_0211cd54, 5};
-EntryAnim data_ov075_0211ca6c = {data_ov075_0211ca4c, 3};
-EntryAnim data_ov075_0211ca74 = {data_ov075_0211cd7c, 5};
+EntryAnim sWinnerOamAnim0 = {sWinnerOamAnim0Frames, 5};
+EntryAnim sWinnerOamAnim1 = {sWinnerOamAnim1Frames, 3};
+EntryAnim sWinnerOamAnim2 = {sWinnerOamAnim2Frames, 5};
 
-OamAttr data_ov075_0211cb84[4] = {
+OamAttr sResultsTitleSprite[4] = {
     {0x40f0, 0xc180, 0x2000, 0x0000},
     {0x40f0, 0xc1c0, 0x2008, 0x0000},
     {0x40f0, 0xc000, 0x2010, 0x0000},
     {0x40f0, 0xc040, 0x2018, 0xffff},
 };
-OamAttr data_ov075_0211cba4[4] = {
+OamAttr sCourseSelectTitleSprite[4] = {
     {0x40f0, 0xc180, 0x0000, 0x0000},
     {0x40f0, 0xc1c0, 0x0008, 0x0000},
     {0x40f0, 0xc000, 0x0010, 0x0000},

@@ -31,7 +31,7 @@
  *   on the same two addresses -- a stale spelling of a discarded class name --
  *   so this TU keeps the address-true spelling, the way d_a_obj_bk_lift.cpp
  *   does for its pair.
- * - data_ov015_02113574 is the CLPS block in overlay .data that
+ * - sObjBkBotaosiClps is the CLPS block in overlay .data that
  *   this TU does not own; FX_SinCosTable_ is arm9's sin/cos table,
  *   gScratchMtx arm9's scratch matrix, and gCurrentStarId / gCurrentSublevel
  *   arm9 scene state. AngleDiff, IsStarCollectedInCurLevel and Vec3_Add
@@ -57,7 +57,7 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 
 extern ClsnFile data_ov015_02114974;  /* collision KCL */
 extern ModelFile data_ov015_0211497c; /* plank BMD */
-extern struct CLPS_Block data_ov015_02113574;
+extern struct CLPS_Block sObjBkBotaosiClps;
 
 extern s8 gCurrentSublevel;
 extern u8 gCurrentStarId;
@@ -283,7 +283,7 @@ int daObjBk_Botaosi_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov015_02114974), mClsnMat, 0x1000, mAngle.y,
-                          data_ov015_02113574);
+                          sObjBkBotaosiClps);
 
     mAngle.y += 0x8000;
     a.x = 0;

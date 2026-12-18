@@ -30,10 +30,10 @@ enum d_a_obj_km2_gura_AssetId { ASSET_KM2_GURA_BMD = 0x065f, ASSET_KM2_GURA_KCL 
 
 extern ModelFile data_ov045_02113220;
 extern ClsnFile data_ov045_02113228;
-extern CLPS_Block data_ov045_021124f0;
+extern CLPS_Block sObjKm2GuraClps;
 
 extern "C" ResourceDescriptor data_ov045_02112fdc = {&data_ov045_02113220, &data_ov045_02113228,
-                                                     &data_ov045_021124f0};
+                                                     &sObjKm2GuraClps};
 
 daObjKm2_Gura_c *daObjKm2_Gura_c_classInit() {
     return new daObjKm2_Gura_c();

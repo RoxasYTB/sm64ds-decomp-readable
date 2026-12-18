@@ -674,7 +674,7 @@
       "source": "0x021147ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02113614",
+      "symbol": "sObjBkUkisimaClps",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02113614"

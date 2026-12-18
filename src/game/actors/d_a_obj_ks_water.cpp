@@ -38,8 +38,8 @@ extern ModelFile data_ov017_02111c88;
 
 /* The stage-map TU owns the water's texture animation and collision-property
  * block; this TU consumes them. */
-extern BTA_File data_ov017_02111a60;
-extern CLPS_Block data_ov017_02111a94;
+extern BTA_File sObjKsWaterTexAnim;
+extern CLPS_Block sObjKsWaterClps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -61,12 +61,12 @@ daObjKsWater_c *daObjKsWater_c_classInit() {
 /* -------------------------------------------------------------------------- */
 int daObjKsWater_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov017_02111c88), 1, -1);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov017_02111c88.filePtr, data_ov017_02111a60);
-    mTextureTransformer.SetFile(data_ov017_02111a60, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov017_02111c88.filePtr, sObjKsWaterTexAnim);
+    mTextureTransformer.SetFile(sObjKsWaterTexAnim, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov017_02111c80), mClsnMat, 0x1000, mAngle.y,
-                          data_ov017_02111a94);
+                          sObjKsWaterClps);
     mMeshCollider.Enable(this);
     mOriginalPosY = mPos.y;
     return 1;

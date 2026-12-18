@@ -648,7 +648,7 @@
       "source": "0x02113d80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112ac8",
+      "symbol": "sObjRcGuruguruClps",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112ac8"

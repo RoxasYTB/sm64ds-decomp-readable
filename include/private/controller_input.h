@@ -10,7 +10,7 @@
  * data_020a0e5a lane). dScStage_c::CheckInput reads both into the
  * controller record below.
  *
- * ControllerInput is the 0x18-byte record at data_0209f498. CheckInput
+ * ControllerInput is the 0x18-byte record at gControllerInputs. CheckInput
  * fills it from the pad and the touch screen every frame and ResetInput
  * clears it; SetControllerMode and InitControllerMode write its mode byte.
  * The layout is CheckInput's; d_s_stage_methods.cpp still

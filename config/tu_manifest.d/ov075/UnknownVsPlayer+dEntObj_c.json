@@ -279,21 +279,21 @@
       "ordinal": 29
     },
     {
-      "symbol": "_ZN9dEntObj_c19func_ov075_0211505cEv",
+      "symbol": "_ZN9dEntObj_c14StopSelectAnimEv",
       "address": "0x0211505c",
       "size": "0x0000003c",
       "legacy_source": "src/_ZN9dEntObj_c19func_ov075_0211505cEv.c",
       "ordinal": 30
     },
     {
-      "symbol": "_ZN9dEntObj_c19func_ov075_02115098Ei",
+      "symbol": "_ZN9dEntObj_c22PlaySelectAnimWhenIdleEi",
       "address": "0x02115098",
       "size": "0x0000009c",
       "legacy_source": "src/_ZN9dEntObj_c19func_ov075_02115098Ei.c",
       "ordinal": 31
     },
     {
-      "symbol": "_ZN9dEntObj_c19func_ov075_02115134Ev",
+      "symbol": "_ZN9dEntObj_c18WalkPlayersToSlotsEv",
       "address": "0x02115134",
       "size": "0x00000080",
       "legacy_source": "src/_ZN9dEntObj_c19func_ov075_02115134Ev.c",
@@ -372,7 +372,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov075_0211b52c",
+      "symbol": "sTurnRateByPlayer",
       "address": "0x0211b52c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -498,14 +498,14 @@
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN15UnknownVsPlayer14MoveTurnToExitEv"
     },
     {
-      "symbol": "data_ov075_0211c678",
+      "symbol": "sWaitAnimsByPlayer",
       "address": "0x0211c678",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "four animation-handle pointers indexed by player slot"
     },
     {
-      "symbol": "data_ov075_0211c688",
+      "symbol": "sLosePoseAnims",
       "address": "0x0211c688",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -514,161 +514,161 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov075_0211d380",
+      "symbol": "sPosePattern",
       "address": "0x0211d380",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "animation-sequence selector: -1 means pick a new pattern index from data_ov075_0211b524, otherwise it is the index into data_ov075_0211c688 shifted right by two after use. Zero-filled, so .bss, immediately ahead of the animation file handles."
+      "evidence": "animation-sequence selector: -1 means pick a new pattern index from sPosePatterns, otherwise it is the index into sLosePoseAnims shifted right by two after use. Zero-filled, so .bss, immediately ahead of the animation file handles."
     },
     {
-      "symbol": "data_ov075_0211d384",
+      "symbol": "sEntObjYWaitAnim",
       "address": "0x0211d384",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8050"
     },
     {
-      "symbol": "data_ov075_0211d38c",
+      "symbol": "sEntObjYVsLoseCAnim",
       "address": "0x0211d38c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x841d"
     },
     {
-      "symbol": "data_ov075_0211d394",
+      "symbol": "sEntObjYVsWait1PAnim",
       "address": "0x0211d394",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x841e"
     },
     {
-      "symbol": "data_ov075_0211d39c",
+      "symbol": "sEntObjYVsWait3PAnim",
       "address": "0x0211d39c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8422"
     },
     {
-      "symbol": "data_ov075_0211d3a4",
+      "symbol": "sEntObjYVsHandUpAnim",
       "address": "0x0211d3a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8419"
     },
     {
-      "symbol": "data_ov075_0211d3ac",
+      "symbol": "sEntObjYVsWinWaitAnim",
       "address": "0x0211d3ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8426"
     },
     {
-      "symbol": "data_ov075_0211d3b4",
+      "symbol": "sEntObjYVsLoseAAnim",
       "address": "0x0211d3b4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x841b"
     },
     {
-      "symbol": "data_ov075_0211d3bc",
+      "symbol": "sArrowModel",
       "address": "0x0211d3bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x8417"
     },
     {
-      "symbol": "data_ov075_0211d3c4",
+      "symbol": "sEntObjYoshiHeadModel",
       "address": "0x0211d3c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x80c2"
     },
     {
-      "symbol": "data_ov075_0211d3cc",
+      "symbol": "sEntObjYVsWait2PAnim",
       "address": "0x0211d3cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8420"
     },
     {
-      "symbol": "data_ov075_0211d3d4",
+      "symbol": "sEntObjYVsWait4PAnim",
       "address": "0x0211d3d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8424"
     },
     {
-      "symbol": "data_ov075_0211d3dc",
+      "symbol": "sEntObjYTxSleepWaitTexSeq",
       "address": "0x0211d3dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x804e"
     },
     {
-      "symbol": "data_ov075_0211d3e4",
+      "symbol": "sArrowAnim",
       "address": "0x0211d3e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8416"
     },
     {
-      "symbol": "data_ov075_0211d3ec",
+      "symbol": "sEntObjYVsHandupWaitAnim",
       "address": "0x0211d3ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x841a"
     },
     {
-      "symbol": "data_ov075_0211d3f4",
+      "symbol": "sEntObjYVsLoseBAnim",
       "address": "0x0211d3f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x841c"
     },
     {
-      "symbol": "data_ov075_0211d3fc",
+      "symbol": "sE3StartMapR00Model",
       "address": "0x0211d3fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x9c05"
     },
     {
-      "symbol": "data_ov075_0211d404",
+      "symbol": "sEntObjYoshiModel",
       "address": "0x0211d404",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x80c4"
     },
     {
-      "symbol": "data_ov075_0211d40c",
+      "symbol": "sEntObjYTxWaitTexSeq",
       "address": "0x0211d40c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x804f"
     },
     {
-      "symbol": "data_ov075_0211d414",
+      "symbol": "sEntObjYHeadEatAnim",
       "address": "0x0211d414",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8043"
     },
     {
-      "symbol": "data_ov075_0211d41c",
+      "symbol": "sEntObjJumpAnim",
       "address": "0x0211d41c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8078"
     },
     {
-      "symbol": "data_ov075_0211d424",
+      "symbol": "sEntObjYWalkAnim",
       "address": "0x0211d424",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8051"
     },
     {
-      "symbol": "data_ov075_0211d42c",
+      "symbol": "sEntObjYRunAnim",
       "address": "0x0211d42c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -679,154 +679,154 @@
       "address": "0x0211d434",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3ec"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsHandupWaitAnim"
     },
     {
       "symbol": "@1022",
       "address": "0x0211d440",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3ac"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsWinWaitAnim"
     },
     {
       "symbol": "@1024",
       "address": "0x0211d44c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3b4"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsLoseAAnim"
     },
     {
       "symbol": "@1098",
       "address": "0x0211d458",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3f4"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsLoseBAnim"
     },
     {
       "symbol": "@1069",
       "address": "0x0211d464",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d38c"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsLoseCAnim"
     },
     {
       "symbol": "@1100",
       "address": "0x0211d470",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d384"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYWaitAnim"
     },
     {
       "symbol": "@1028",
       "address": "0x0211d47c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d424"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYWalkAnim"
     },
     {
       "symbol": "@1102",
       "address": "0x0211d488",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d42c"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYRunAnim"
     },
     {
       "symbol": "@1030",
       "address": "0x0211d494",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d41c"
+      "evidence": "compiler-generated destructor-registration node for sEntObjJumpAnim"
     },
     {
       "symbol": "@1018",
       "address": "0x0211d4a0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3a4"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsHandUpAnim"
     },
     {
       "symbol": "@1054",
       "address": "0x0211d4ac",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3fc"
+      "evidence": "compiler-generated destructor-registration node for sE3StartMapR00Model"
     },
     {
       "symbol": "@1016",
       "address": "0x0211d4b8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3d4"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsWait4PAnim"
     },
     {
       "symbol": "@1104",
       "address": "0x0211d4c4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d40c"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYTxWaitTexSeq"
     },
     {
       "symbol": "@1055",
       "address": "0x0211d4d0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3bc"
+      "evidence": "compiler-generated destructor-registration node for sArrowModel"
     },
     {
       "symbol": "@1056",
       "address": "0x0211d4dc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3e4"
+      "evidence": "compiler-generated destructor-registration node for sArrowAnim"
     },
     {
       "symbol": "@1075",
       "address": "0x0211d4e8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3dc"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYTxSleepWaitTexSeq"
     },
     {
       "symbol": "@1057",
       "address": "0x0211d4f4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d404"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYoshiModel"
     },
     {
       "symbol": "@1058",
       "address": "0x0211d500",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3c4"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYoshiHeadModel"
     },
     {
       "symbol": "@1059",
       "address": "0x0211d50c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d414"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYHeadEatAnim"
     },
     {
       "symbol": "@1060",
       "address": "0x0211d518",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d394"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsWait1PAnim"
     },
     {
       "symbol": "@1061",
       "address": "0x0211d524",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3cc"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsWait2PAnim"
     },
     {
       "symbol": "@1062",
       "address": "0x0211d530",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d39c"
+      "evidence": "compiler-generated destructor-registration node for sEntObjYVsWait3PAnim"
     },
     {
       "symbol": "sVsPlayerAnimStates",
@@ -862,13 +862,13 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN19dExtBlendAnmModel_c7SetAnimER8BCA_Fileii5Fix12IiEt' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114010Ev and the one that held _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114904Ei and the one that held _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209e650' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114904Ei and the one that held _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012790' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114560Ev and the one that held _ZN9dEntObj_c19func_ov075_02115134Ev; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012790' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114560Ev and the one that held _ZN9dEntObj_c18WalkPlayersToSlotsEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromTranslation' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114cd8Ev and the one that held _ZN9dEntObj_c19func_ov075_021151b4Ei; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114cd8Ev and the one that held _ZN9dEntObj_c19func_ov075_021151b4Ei; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN9dEntObj_c19func_ov075_021152d4Ev' differs between the legacy file that used to hold _ZN9dEntObj_c8BehaviorEv and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov075_0211d384' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114904Ei and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov075_0211d42c' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_021149d0Ei and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sEntObjYWaitAnim' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114904Ei and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sEntObjYRunAnim' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_021149d0Ei and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114cd8Ev and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "Sinit fold: __sinit_ov075_0211b5e0 folded into this TU. Twenty-two file-scope resource handles (four model, sixteen animation, two texture-sequence SharedFilePtr records) are defined at end of file through TU-local wrapper types whose ctors/dtors alias the retail family functions; two UnknownVsPlayerStateRow dispatch tables are populated by the initializer through sixteen compiler-generated PMF descriptor copies; g_profile_ENTRY_OBJECT is emitted between the descriptor runs to keep the .data claim contiguous."
   ],
@@ -2425,7 +2425,7 @@
       "source": "0x0211b9a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3fc",
+      "symbol": "sE3StartMapR00Model",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3fc"
@@ -2455,7 +2455,7 @@
       "source": "0x0211b9b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3bc",
+      "symbol": "sArrowModel",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3bc"
@@ -2475,7 +2475,7 @@
       "source": "0x0211b9c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3e4",
+      "symbol": "sArrowAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3e4"
@@ -2505,7 +2505,7 @@
       "source": "0x0211b9d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d404",
+      "symbol": "sEntObjYoshiModel",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d404"
@@ -2525,7 +2525,7 @@
       "source": "0x0211b9dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3c4",
+      "symbol": "sEntObjYoshiHeadModel",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3c4"
@@ -2545,7 +2545,7 @@
       "source": "0x0211b9e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d414",
+      "symbol": "sEntObjYHeadEatAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d414"
@@ -2565,7 +2565,7 @@
       "source": "0x0211b9f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d394",
+      "symbol": "sEntObjYVsWait1PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d394"
@@ -2585,7 +2585,7 @@
       "source": "0x0211ba00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3cc",
+      "symbol": "sEntObjYVsWait2PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3cc"
@@ -2605,7 +2605,7 @@
       "source": "0x0211ba0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d39c",
+      "symbol": "sEntObjYVsWait3PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d39c"
@@ -2625,7 +2625,7 @@
       "source": "0x0211ba18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3d4",
+      "symbol": "sEntObjYVsWait4PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3d4"
@@ -2645,7 +2645,7 @@
       "source": "0x0211ba24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3a4",
+      "symbol": "sEntObjYVsHandUpAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3a4"
@@ -2665,7 +2665,7 @@
       "source": "0x0211ba30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3ec",
+      "symbol": "sEntObjYVsHandupWaitAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3ec"
@@ -2685,7 +2685,7 @@
       "source": "0x0211ba3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3ac",
+      "symbol": "sEntObjYVsWinWaitAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3ac"
@@ -2705,7 +2705,7 @@
       "source": "0x0211ba48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3b4",
+      "symbol": "sEntObjYVsLoseAAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3b4"
@@ -2725,7 +2725,7 @@
       "source": "0x0211ba54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3f4",
+      "symbol": "sEntObjYVsLoseBAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3f4"
@@ -2745,7 +2745,7 @@
       "source": "0x0211ba60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d38c",
+      "symbol": "sEntObjYVsLoseCAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d38c"
@@ -2765,7 +2765,7 @@
       "source": "0x0211ba6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d384",
+      "symbol": "sEntObjYWaitAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d384"
@@ -2785,7 +2785,7 @@
       "source": "0x0211ba78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d424",
+      "symbol": "sEntObjYWalkAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d424"
@@ -2805,7 +2805,7 @@
       "source": "0x0211ba84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d42c",
+      "symbol": "sEntObjYRunAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d42c"
@@ -2825,7 +2825,7 @@
       "source": "0x0211ba90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d41c",
+      "symbol": "sEntObjJumpAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d41c"
@@ -2845,7 +2845,7 @@
       "source": "0x0211ba9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d40c",
+      "symbol": "sEntObjYTxWaitTexSeq",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d40c"
@@ -2875,7 +2875,7 @@
       "source": "0x0211baac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3dc",
+      "symbol": "sEntObjYTxSleepWaitTexSeq",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3dc"
@@ -3255,7 +3255,7 @@
       "source": "0x0211c678",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d394",
+      "symbol": "sEntObjYVsWait1PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d394"
@@ -3265,7 +3265,7 @@
       "source": "0x0211c67c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3cc",
+      "symbol": "sEntObjYVsWait2PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3cc"
@@ -3275,7 +3275,7 @@
       "source": "0x0211c680",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d39c",
+      "symbol": "sEntObjYVsWait3PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d39c"
@@ -3285,7 +3285,7 @@
       "source": "0x0211c684",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3d4",
+      "symbol": "sEntObjYVsWait4PAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3d4"
@@ -3295,7 +3295,7 @@
       "source": "0x0211c688",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3b4",
+      "symbol": "sEntObjYVsLoseAAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3b4"
@@ -3305,7 +3305,7 @@
       "source": "0x0211c68c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3f4",
+      "symbol": "sEntObjYVsLoseBAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3f4"
@@ -3315,7 +3315,7 @@
       "source": "0x0211c690",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d38c",
+      "symbol": "sEntObjYVsLoseCAnim",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d38c"
@@ -3323,7 +3323,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov075_0211b524",
+      "symbol": "sPosePatterns",
       "address": "0x0211b524",
       "size": "0x8",
       "binding": "STB_GLOBAL",

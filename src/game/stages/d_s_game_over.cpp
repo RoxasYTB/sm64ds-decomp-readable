@@ -3,10 +3,10 @@
  *
  * Mario is out of lives: eight "GAME OVER" glyphs drop in from off screen,
  * then a yes/no continue prompt (stylus or button; left is yes). 10
- * functions, .text 0x020b0580..0x020b117c: the seven dScene_c slots every
+ * functions: the seven dScene_c slots every
  * direct child overrides (0, 3, 6, 9, 12, 16, 17 -- the class adds no new
  * virtual), two non-virtual helpers that share the TU, and the factory
- * dScGameOver_c_classInit, which abuts InitResources at 0x020b1118 and ends
+ * dScGameOver_c_classInit, which abuts InitResources and ends
  * at ov003's .text end. D1/D0 are not
  * written here: the header's inline destructor plus the key function
  * (InitResources) emits them, D1 first, the ROM's order.
@@ -15,7 +15,7 @@
  * reverse source order. Do not reorder.
  *
  * deslop leftovers:
- * - UpdateIntro (0x020b060c) and UpdateButtonPalettes (0x020b0730) are
+ * - UpdateIntro and UpdateButtonPalettes are
  *   non-virtual methods under coined names.
  * - G2S_GetBG1ScrPtr comes from nitro/gx/gx_bgcnt.h as `void *` and
  *   UpdateButtonPalettes casts it to u16* for its pointer
@@ -40,6 +40,8 @@ enum dScGameOver_c_AssetId {
 };
 
 #include "dScGameOver_c.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx.h"
@@ -56,6 +58,25 @@ enum dScGameOver_c_AssetId {
 #include "dFdBrightness_c.h"
 #include "Sound.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum GameOverFileId {
+    FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_GAME_OVER_BG_E_NCG_BIN = 0xa00c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN = 0xa00d,
+    FILE_D_2D_GAME_OVER_BG_F_NCG_BIN = 0xa40c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN = 0xa40d,
+    FILE_D_2D_GAME_OVER_BG_G_NCG_BIN = 0xa80c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN = 0xa80d,
+    FILE_D_2D_GAME_OVER_BG_I_NCG_BIN = 0xac0c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN = 0xac0d,
+    FILE_D_2D_GAME_OVER_BG_S_NCG_BIN = 0xb00c,
+    FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN = 0xb00d,
+};
+
 /* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
 
 /* Native scene data: prompt selection and the animated GAME OVER sprites. */
@@ -64,7 +85,7 @@ extern "C" {
  * off-screen starts and final x positions. The initial-position symbol retains
  * its existing shared declaration in decl_common.h. */
 u16 sGameOverPromptTileOffsets[2] = {224, 416};
-s16 data_ov003_020b1764[8] = {-96, -69, -42, -16, 274, 297, 325, 352};
+s16 sGameOverGlyphStartX[8] = {-96, -69, -42, -16, 274, 297, 325, 352};
 s16 sGameOverGlyphTargetX[8] = {32, 59, 86, 112, 146, 169, 197, 224};
 
 /* Reconstructed names number the eight display slots; the ROM does not preserve
@@ -101,7 +122,7 @@ extern int gFrameStep;
  * the spelling the rest of the tree uses for this pair. */
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
-extern u8 data_0209f204;
+extern u8 gGameOverScreenActive;
 /* u16* spelling for UpdateButtonPalettes' `p += ...` and 16-bit stores, no cast needed.
  * Ergonomics, not a constraint: the void* form compiles to identical bytes
  * at both consumers (see notes/experiments/gameover-2711-bg1scrptr-u16.md).
@@ -128,7 +149,7 @@ static inline int IsTouchStarted() {
  * preserved. Historical alias: func_ov003_020b1118.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x020b1118 loads 0x98 -- the class's own size -- into fBase_c::operator
+ * loads 0x98 -- the class's own size -- into fBase_c::operator
  * new; the inlined ctor runs fBase_c's C2, stores dBase_c then dScene_c's
  * vptrs, ORs pauseFlags 1 and 4 (dScene_c::dScene_c), then stores this
  * class's vptr. The null check is the one `new` itself emits. */
@@ -136,7 +157,7 @@ dScGameOver_c *dScGameOver_c_classInit(void) {
     return new dScGameOver_c();
 }
 
-/* [8] 0x020b0b3c -- vtable slot 0, KEY FUNCTION */
+/* vtable slot 0, KEY FUNCTION */
 /* Brings both engines up for the game-over screen, loads the
  * language-specific "GAME OVER" art (five language variants on both
  * screens), then zeroes the cursor FSM and lays the eight glyphs out along
@@ -183,16 +204,16 @@ s32 dScGameOver_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
     SetBg2Offset(0, 0);
 
-    if (GetOwnerLanguage() == 5) {
-        f = LoadFile(0xb00c);
-    } else if (GetOwnerLanguage() == 4) {
-        f = LoadFile(0xac0c);
-    } else if (GetOwnerLanguage() == 3) {
-        f = LoadFile(0xa80c);
-    } else if (GetOwnerLanguage() == 2) {
-        f = LoadFile(0xa40c);
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_S_NCG_BIN);
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_I_NCG_BIN);
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_G_NCG_BIN);
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_F_NCG_BIN);
     } else {
-        f = LoadFile(0xa00c);
+        f = LoadFile(FILE_D_2D_GAME_OVER_BG_E_NCG_BIN);
     }
     DecompressLZ16(f, G2_GetBG2CharPtr());
     Deallocate(f);
@@ -237,25 +258,25 @@ s32 dScGameOver_c::InitResources() {
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     SetSubBg1Offset(0, 0);
 
-    if (GetOwnerLanguage() == 5) {
-        f = LoadFile(0xb00d);
-    } else if (GetOwnerLanguage() == 4) {
-        f = LoadFile(0xac0d);
-    } else if (GetOwnerLanguage() == 3) {
-        f = LoadFile(0xa80d);
-    } else if (GetOwnerLanguage() == 2) {
-        f = LoadFile(0xa40d);
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN);
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN);
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN);
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN);
     } else {
-        f = LoadFile(0xa00d);
+        f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN);
     }
     DecompressLZ16(f, G2S_GetBG1CharPtr());
     Deallocate(f);
 
-    f = LoadFile(0x9807);
+    f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
     GXS_LoadBGPltt(f, 0, 0x200);
     Deallocate(f);
 
-    f = LoadFile(0x9801);
+    f = LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN);
     DecompressLZ16(f, G2S_GetBG1ScrPtr());
     Deallocate(f);
 
@@ -278,31 +299,31 @@ s32 dScGameOver_c::InitResources() {
     mFlashTimer = 0;
     mIntroPhase = 0;
     for (i = 0; i < 8; i++) {
-        mGlyphX[i] = data_ov003_020b1764[i];
+        mGlyphX[i] = sGameOverGlyphStartX[i];
         mGlyphY[i] = 96;
         mGlyphDelay[i] = 48;
         mGlyphUnused[i] = 0;
     }
 
-    gSubScreenLayers = 0x14;
+    gSubScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(gMainScreenLayers);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
-    data_0209f204 = 1;
+    gGameOverScreenActive = 1;
     Sound::LoadInitialGroup(2);
     Sound::LoadAndSetMusic_Layer1(0x15);
     gFrameStep = 1;
     return 1;
 }
 
-/* [7] 0x020b0b34 -- vtable slot 3. Owns no allocation: everything drawn is
+/* vtable slot 3. Owns no allocation: everything drawn is
  * OAM data belonging to the overlay, so there is nothing to release. */
 s32 dScGameOver_c::CleanupResources() {
     return 1;
 }
 
-/* [6] 0x020b0894 -- vtable slot 6. A two-state cursor FSM over the yes/no
+/* vtable slot 6. A two-state cursor FSM over the yes/no
  * prompt: state 0 reads the stylus box and the button, state 1 runs the two
- * countdowns down and commits -- continue (func_0202ae74) on "yes", or a
+ * countdowns down and commits -- continue (ContinueAfterGameOver) on "yes", or a
  * scene fade back out on "no". mIntroPhase gates all of it until the intro
  * is in. */
 s32 dScGameOver_c::Behavior() {
@@ -354,9 +375,9 @@ s32 dScGameOver_c::Behavior() {
                 mCommitTimer -= gFrameStep;
                 if (mCommitTimer == 0) {
                     if (mSelection == 0)
-                        func_0202ae74();
+                        ContinueAfterGameOver();
                     else
-                        dScene_c::StartSceneFade(1, 0, 0);
+                        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
                     Sound::StopLoadedMusic_Layer1(60);
                 }
             }
@@ -366,7 +387,7 @@ s32 dScGameOver_c::Behavior() {
     return 1;
 }
 
-/* [5] 0x020b0814 -- vtable slot 9. Draws the eight "GAME OVER" glyph
+/* vtable slot 9. Draws the eight "GAME OVER" glyph
  * sprites from the per-glyph x/y arrays InitResources laid out, then lets
  * dScStage_c draw the yes/no bouncing arrows once the cursor is live. */
 s32 dScGameOver_c::Render() {
@@ -380,11 +401,11 @@ s32 dScGameOver_c::Render() {
     return 1;
 }
 
-/* [4] 0x020b0810 -- vtable slot 12. Nothing to unwind; the slot exists only
+/* vtable slot 12. Nothing to unwind; the slot exists only
  * so dScene_c's teardown has something to call. */
 void dScGameOver_c::OnPendingDestroy() {}
 
-/* [3] 0x020b0730 -- repaints the sub-screen BG1 palette bank over the two
+/* repaints the sub-screen BG1 palette bank over the two
  * yes/no boxes: two 0x20-by-4 rectangles whose screen-map origins come from
  * sGameOverPromptTileOffsets. `unselectAll` non-zero forces both back to the unselected
  * bank; zero picks the highlighted bank for whichever box mSelection names,
@@ -416,7 +437,7 @@ void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
     }
 }
 
-/* [2] 0x020b060c -- the glyph drop-in step, one frame per call. */
+/* the glyph drop-in step, one frame per call. */
 /* The glyph drop-in animation step, one frame per call, driven off
  * mIntroPhase: phase 0 walks the eight glyphs, counting each one's
  * mGlyphDelay down and then sliding its mGlyphX toward the target in
@@ -468,12 +489,12 @@ void dScGameOver_c::UpdateIntro() {
         }
         this->mIntroPhase = 2;
         gMainScreenLayers |= DISPLAY_LAYER_BG0;
-        gSubScreenLayers |= 3;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         break;
     }
 }
 
-/* [1] [0] 0x020b05bc (D0) and 0x020b0580 (D1) -- neither is written here.
+/* D0 and D1: neither is written here.
  * The header's inline destructor is what emits the pair, D1 first, the ROM's
  * order (out of line mwccarm emits D2, D0, D1 plus a D2 the ROM never
  * carried). The key function is InitResources -- the first DECLARED

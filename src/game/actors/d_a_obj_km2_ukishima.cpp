@@ -33,12 +33,12 @@ enum d_a_obj_km2_ukishima_AssetId {
 
 extern ModelFile gKm2UkishimaModelFile; /* BMD, file 1643 */
 extern ClsnFile gKm2UkishimaCollisionFile;
-extern CLPS_Block data_ov045_02112550;
+extern CLPS_Block sObjKm2UkishimaClps;
 
 daObjUkiyuka_c::Resources data_ov045_02112f08 = {
     &gKm2UkishimaModelFile,
     &gKm2UkishimaCollisionFile,
-    &data_ov045_02112550,
+    &sObjKm2UkishimaClps,
 };
 
 /* 20.12; InitResourcesFrom writes this to mBobAmplitude. */

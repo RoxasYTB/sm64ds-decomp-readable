@@ -44,11 +44,11 @@ int daObjKi_Ita_c::InitResources() {
 ModelFile data_ov016_02114e44(1601);
 ClsnFile data_ov016_02114e4c(1602);
 
-extern struct CLPS_Block data_ov016_02113bec;
+extern struct CLPS_Block sObjKiItaClps;
 daObjFloatBoard_c_Resources data_ov016_02114b8c = {
     &data_ov016_02114e44,
     &data_ov016_02114e4c,
-    &data_ov016_02113bec,
+    &sObjKiItaClps,
 };
 
 /* CLPS property block for the floating plank: the 'CLPS' tag, the 8-byte

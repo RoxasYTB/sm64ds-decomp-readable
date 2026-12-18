@@ -26,7 +26,7 @@
   "__ptmf_null": {
    "src/minigames/d_mg_banner.cpp": ["return:ElemFn"]
   },
-  "data_02092114": {
+  "gStarSelectPickedCharacter": {
    "src/game/player/d_a_ply_methods.cpp": ["return:signed char"],
    "src/ui/hud/CapIconMgr.cpp": ["return:signed char"]
   },
@@ -48,7 +48,7 @@
    "src/engine/view/d_camera.cpp": ["return:int []"],
    "src/unnamed/arm9/0201/func_020197b8.cpp": ["return:unsigned char []"]
   },
-  "data_0209f224": {
+  "gLastCollectedStarId": {
    "src/KuppaScript.cpp": ["return:signed char"]
   },
   "data_0209f5f8": {

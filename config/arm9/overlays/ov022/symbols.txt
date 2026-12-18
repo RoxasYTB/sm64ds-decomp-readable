@@ -71,11 +71,11 @@ _ZN21daObj_volcanoCannon_c16CleanupResourcesEv kind:function(arm,size=0x20) addr
 _ZN21daObj_volcanoCannon_c8BehaviorEv kind:function(arm,size=0xb8) addr:0x02112800
 _ZN21daObj_volcanoCannon_c13InitResourcesEv kind:function(arm,size=0x60) addr:0x021128b8
 _Z31daObj_volcanoCannon_c_classInitv kind:function(arm,size=0x38) addr:0x02112918
-data_ov022_02112950 kind:data(any) addr:0x02112950
-data_ov022_02112954 kind:data(any) addr:0x02112954
-data_ov022_02112958 kind:data(any) addr:0x02112958
+sFireLandArea0TexAnimRotations kind:data(any) addr:0x02112950
+sFireLandArea0TexAnimScales kind:data(any) addr:0x02112954
+sFireLandArea0TexAnimMaterials kind:data(any) addr:0x02112958
 data_ov022_02112968 kind:data(any) addr:0x02112968 ambiguous
-data_ov022_02112974 kind:data(any) addr:0x02112974
+sFireLandArea0TexAnimTranslations kind:data(any) addr:0x02112974
 data_ov022_021129b4 kind:data(any) addr:0x021129b4 ambiguous
 data_ov022_02112a6c kind:data(any) addr:0x02112a6c ambiguous
 data_ov022_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
@@ -116,34 +116,34 @@ __sinit_d_a_obj_volcano_cannon.cpp kind:function(arm,size=0x3c) addr:0x021130bc
 .p__sinit_d_a_obj_fl_fall_block.cpp kind:data(word) addr:0x02113114
 .p__sinit_d_a_obj_fl_maruta.cpp kind:data(word) addr:0x02113118
 .p__sinit_d_a_obj_volcano_cannon.cpp kind:data(word) addr:0x0211311c
-data_ov022_02113140 kind:data(any) addr:0x02113140
-data_ov022_02113144 kind:data(any) addr:0x02113144
-data_ov022_02113148 kind:data(any) addr:0x02113148
-data_ov022_02113150 kind:data(any) addr:0x02113150
-data_ov022_02113158 kind:data(any) addr:0x02113158
-data_ov022_02113160 kind:data(any) addr:0x02113160
-data_ov022_02113168 kind:data(any) addr:0x02113168
-data_ov022_02113170 kind:data(any) addr:0x02113170
-data_ov022_0211317c kind:data(any) addr:0x0211317c
-data_ov022_02113188 kind:data(any) addr:0x02113188
-data_ov022_02113198 kind:data(any) addr:0x02113198
-data_ov022_021131a8 kind:data(any) addr:0x021131a8
-data_ov022_021131b8 kind:data(any) addr:0x021131b8
-data_ov022_021131c8 kind:data(any) addr:0x021131c8
-data_ov022_021131d8 kind:data(any) addr:0x021131d8
-data_ov022_021131e8 kind:data(any) addr:0x021131e8
-data_ov022_021131f8 kind:data(any) addr:0x021131f8
-data_ov022_02113210 kind:data(any) addr:0x02113210
-data_ov022_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov022_02113244 kind:data(any) addr:0x02113244
-data_ov022_02113260 kind:data(any) addr:0x02113260
-data_ov022_02113298 kind:data(any) addr:0x02113298
-data_ov022_021132d8 kind:data(any) addr:0x021132d8
+sFireLandMinimapTiles kind:data(any) addr:0x02113140
+sFireLandStarCamera kind:data(any) addr:0x02113144
+sFireLandObjTable kind:data(any) addr:0x02113148
+sFireLandArea0Star5SimpleObjects kind:data(any) addr:0x02113150
+sFireLandArea0Star6SimpleObjects kind:data(any) addr:0x02113158
+sFireLandArea0ObjTable kind:data(any) addr:0x02113160
+sFireLandArea0TexAnimMaterialName kind:data(any) addr:0x02113168
+sFireLandPaths kind:data(any) addr:0x02113170
+sFireLandAreas kind:data(any) addr:0x0211317c
+sFireLandExits kind:data(any) addr:0x02113188
+sFireLandTeleportDests kind:data(any) addr:0x02113198
+sFireLandArea0Star3Objects kind:data(any) addr:0x021131a8
+sFireLandArea0Star5Objects kind:data(any) addr:0x021131b8
+sFireLandArea0Star6Objects kind:data(any) addr:0x021131c8
+sFireLandArea0Star7Objects kind:data(any) addr:0x021131d8
+sFireLandTeleportSources kind:data(any) addr:0x021131e8
+sFireLandArea0TexAnim kind:data(any) addr:0x021131f8
+sFireLandPathNodes kind:data(any) addr:0x02113210
+sFireLandLevelInfo kind:data(any) addr:0x02113228 ambiguous
+sFireLandViews kind:data(any) addr:0x02113244
+sFireLandArea0Star7SimpleObjects kind:data(any) addr:0x02113260
+sFireLandClps kind:data(any) addr:0x02113298
+sFireLandEntrances kind:data(any) addr:0x021132d8
 data_ov022_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov022_02113318 kind:data(any) addr:0x02113318
+sFireLandArea0ObjSubTables kind:data(any) addr:0x02113318
 data_ov022_02113344 kind:data(any) addr:0x02113344 ambiguous
-data_ov022_02113360 kind:data(any) addr:0x02113360
-data_ov022_021133a8 kind:data(any) addr:0x021133a8
+sFireLandObjSubTables kind:data(any) addr:0x02113360
+sFireLandArea0SimpleObjects kind:data(any) addr:0x021133a8
 data_ov022_02113434 kind:data(any) addr:0x02113434 ambiguous
 data_ov022_02113518 kind:data(any) addr:0x02113518 ambiguous
 data_ov022_02113534 kind:data(any) addr:0x02113534 ambiguous
@@ -152,7 +152,7 @@ data_ov022_021135d4 kind:data(any) addr:0x021135d4 ambiguous
 data_ov022_021135f4 kind:data(any) addr:0x021135f4 ambiguous
 data_ov022_021136d4 kind:data(any) addr:0x021136d4 ambiguous
 data_ov022_021136f4 kind:data(any) addr:0x021136f4 ambiguous
-data_ov022_021136f8 kind:data(any) addr:0x021136f8
+sFireLandArea0Objects kind:data(any) addr:0x021136f8
 data_ov022_0211373c kind:data(any) addr:0x0211373c ambiguous
 data_ov022_021137e4 kind:data(any) addr:0x021137e4 ambiguous
 data_ov022_021137f8 kind:data(any) addr:0x021137f8 ambiguous

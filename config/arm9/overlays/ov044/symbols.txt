@@ -7,19 +7,19 @@ _ZN19daObjKb1Billboard_c13InitResourcesEv kind:function(arm,size=0x3c) addr:0x02
 _Z29daObjKb1Billboard_c_classInitv kind:function(arm,size=0x38) addr:0x021112dc
 __sinit_d_a_obj_kb1_billboard.cpp kind:function(arm,size=0x40) addr:0x02111314
 .p__sinit_d_a_obj_kb1_billboard.cpp kind:data(word) addr:0x02111354
-data_ov044_02111360 kind:data(any) addr:0x02111360
-data_ov044_02111364 kind:data(any) addr:0x02111364
-data_ov044_0211136c kind:data(any) addr:0x0211136c
-data_ov044_02111374 kind:data(any) addr:0x02111374
-data_ov044_0211137c kind:data(any) addr:0x0211137c
-data_ov044_02111388 kind:data(any) addr:0x02111388
-data_ov044_02111398 kind:data(any) addr:0x02111398
+sKoopa1BossMinimapTiles kind:data(any) addr:0x02111360
+sKoopa1BossArea0ObjSubTables kind:data(any) addr:0x02111364
+sKoopa1BossArea0ObjTable kind:data(any) addr:0x0211136c
+sKoopa1BossObjTable kind:data(any) addr:0x02111374
+sKoopa1BossAreas kind:data(any) addr:0x0211137c
+sKoopa1BossViews kind:data(any) addr:0x02111388
+sKoopa1BossObjSubTables kind:data(any) addr:0x02111398
 data_ov044_021113ac kind:data(any) addr:0x021113ac ambiguous
-data_ov044_021113b0 kind:data(any) addr:0x021113b0 ambiguous
-data_ov044_021113cc kind:data(any) addr:0x021113cc
+sKoopa1BossLevelInfo kind:data(any) addr:0x021113b0 ambiguous
+sKoopa1BossClps kind:data(any) addr:0x021113cc
 data_ov044_021113d0 kind:data(any) addr:0x021113d0 ambiguous
-data_ov044_021113ec kind:data(any) addr:0x021113ec
-data_ov044_0211142c kind:data(any) addr:0x0211142c
+sKoopa1BossEntrances kind:data(any) addr:0x021113ec
+sKoopa1BossArea0Objects kind:data(any) addr:0x0211142c
 data_ov044_02111438 kind:data(any) addr:0x02111438 ambiguous
 data_ov044_0211150c kind:data(any) addr:0x0211150c ambiguous
 data_ov044_02111520 kind:data(any) addr:0x02111520 ambiguous

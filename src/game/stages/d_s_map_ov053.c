@@ -1,9 +1,21 @@
+/* Stage data of level 45, "Ex Mario Boss" in the debug stage select (files
+ * data/stage/ex_mario/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BMA_File.h"
 #include "private/BTA_File.h"
 #include "types.h"
+
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_EX_MARIO_ALL_BMD = 0x072e,
+    ASSET_EX_MARIO_KCL = 0x072c,
+    ASSET_EX_MARIO_ICG_BIN = 0x072f,
+    ASSET_EX_MARIO_ICL_BIN = 0x0730,
+};
 
 /* Definition order is what makes the compiler's size sort match address order.
  */
@@ -13,18 +25,18 @@ extern const u16 data_ov053_021111a4[2];
 extern const u16 data_ov053_021111a8[2];
 extern const u16 data_ov053_021111ac[2];
 extern const u16 data_ov053_021111b0[2];
-extern const u16 data_ov053_021111b4[2];
+extern const u16 sExMarioArea0TexAnimRotations[2];
 extern const u16 data_ov053_021111b8[2];
 extern const u16 data_ov053_021111bc[2];
 extern const fx32 data_ov053_021111c0[1];
 extern const fx32 data_ov053_021111c4[1];
 extern const fx32 data_ov053_021111c8[1];
-extern const fx32 data_ov053_021111cc[1];
+extern const fx32 sExMarioArea0TexAnimScales[1];
 extern const fx32 data_ov053_021111d0[1];
 extern const fx32 data_ov053_021111d4[1];
 extern const fx32 data_ov053_021111d8[1];
 extern const fx32 data_ov053_021111dc[1];
-extern const BTAMaterialRecord data_ov053_021111e0[1];
+extern const BTAMaterialRecord sExMarioArea0TexAnimMaterials[1];
 extern const BTAMaterialRecord data_ov053_021111fc[2];
 extern const BTAMaterialRecord data_ov053_02111234[2];
 extern const BTAMaterialRecord data_ov053_0211126c[2];
@@ -40,32 +52,32 @@ extern const fx32 data_ov053_021115ec[89];
 extern const fx32 data_ov053_02111750[127];
 extern const u8 data_ov053_0211194c[540];
 extern const fx32 data_ov053_02111b68[151];
-extern const fx32 data_ov053_02111dc4[181];
+extern const fx32 sExMarioArea0TexAnimTranslations[181];
 extern const fx32 data_ov053_02112098[181];
-extern u16 data_ov053_02112380[1];
-extern ObjTable data_ov053_02112384;
-extern ObjSubTable data_ov053_0211238c[1];
-extern char data_ov053_02112394[8];
-extern ObjTable data_ov053_0211239c;
+extern u16 sExMarioMinimapTiles[1];
+extern ObjTable sExMarioObjTable;
+extern ObjSubTable sExMarioArea0ObjSubTables[1];
+extern char sExMarioArea0TexAnimMaterialName[8];
+extern ObjTable sExMarioArea0ObjTable;
 extern char data_ov053_021123a4[12];
 extern char data_ov053_021123b0[12];
 extern char data_ov053_021123bc[12];
-extern Area data_ov053_021123c8;
-extern StandardEntry data_ov053_021123d4[1];
-extern StandardEntry data_ov053_021123e4[1];
+extern Area sExMarioAreas;
+extern StandardEntry sExMarioArea0Objects[1];
+extern StandardEntry sExMarioEntrances[1];
 extern BMA_File data_ov053_021123f4;
 extern BTA_File data_ov053_02112404;
-extern BTA_File data_ov053_0211241c;
+extern BTA_File sExMarioArea0TexAnim;
 extern BTA_File data_ov053_02112434;
 extern BTA_File data_ov053_0211244c;
 extern BTA_File data_ov053_02112464;
-extern ObjSubTable data_ov053_0211247c[3];
+extern ObjSubTable sExMarioObjSubTables[3];
 extern BTA_File data_ov053_02112494;
 extern BTA_File data_ov053_021124ac;
 extern BTA_File data_ov053_021124c4;
-extern ViewEntry data_ov053_021124dc[2];
-extern LevelRec data_ov053_021124f8;
-extern CLPS_Block64 data_ov053_02112514;
+extern ViewEntry sExMarioViews[2];
+extern LevelRec sExMarioLevelInfo;
+extern CLPS_Block64 sExMarioClps;
 
 const fx32 data_ov053_021111d0[1] = {0x00001000};
 
@@ -75,17 +87,17 @@ const fx32 data_ov053_021111d4[1] = {0x00001000};
 
 const u16 data_ov053_021111a0[2] = {0x0000, 0x0000};
 
-const u16 data_ov053_021111b4[2] = {0x0000, 0x0000};
+const u16 sExMarioArea0TexAnimRotations[2] = {0x0000, 0x0000};
 
 const u16 data_ov053_021111bc[2] = {0x0000, 0x0000};
 
-u16 data_ov053_02112380[1] = {0x072d};
+u16 sExMarioMinimapTiles[1] = {0x072d};
 
 const u16 data_ov053_021111ac[2] = {0x0000, 0x0000};
 
 const fx32 data_ov053_021111c0[1] = {0x00001000};
 
-const fx32 data_ov053_021111cc[1] = {0x00001000};
+const fx32 sExMarioArea0TexAnimScales[1] = {0x00001000};
 
 const u16 data_ov053_021111a8[2] = {0x0000, 0x0000};
 
@@ -101,15 +113,15 @@ const fx32 data_ov053_021111d8[1] = {0x00001000};
 
 const fx32 data_ov053_021111c4[1] = {0x00001000};
 
-char data_ov053_02112394[8] = "gas_mat";
+char sExMarioArea0TexAnimMaterialName[8] = "gas_mat";
 
-ObjSubTable data_ov053_0211238c[1] = {
-    {0x00, 0x01, {0x00, 0x00}, &data_ov053_021123d4[0]},
+ObjSubTable sExMarioArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 1, {0, 0}, &sExMarioArea0Objects[0]},
 };
 
-ObjTable data_ov053_02112384 = {0x0003, {0x00, 0x00}, &data_ov053_0211247c[0]};
+ObjTable sExMarioObjTable = {0x0003, {0x00, 0x00}, &sExMarioObjSubTables[0]};
 
-ObjTable data_ov053_0211239c = {0x0001, {0x00, 0x00}, &data_ov053_0211238c[0]};
+ObjTable sExMarioArea0ObjTable = {0x0001, {0x00, 0x00}, &sExMarioArea0ObjSubTables[0]};
 
 char data_ov053_021123a4[12] = "mat_face";
 
@@ -117,16 +129,17 @@ char data_ov053_021123b0[12] = "mat_eye_l";
 
 char data_ov053_021123bc[12] = "mat_eye_r";
 
-Area data_ov053_021123c8 = {&data_ov053_0211239c, &data_ov053_0211241c, 0x00, {0x00, 0x40, 0x06}};
+Area sExMarioAreas = {&sExMarioArea0ObjTable, &sExMarioArea0TexAnim, 0x00, {0x00, 0x40, 0x06}};
 
-StandardEntry data_ov053_021123e4[1] = {
+StandardEntry sExMarioEntrances[1] = {
+    /* 0: from Ex Mario Map, sExMMapExits[0] */
     {0x0000, 0x0000, 0x03e8, 0x0546, 0x0000, (s16)0x8000, 0x0000, 0x0578},
 };
 
 BMA_File data_ov053_021123f4 = {90, 0, (u8 *)&data_ov053_0211194c[0],
                                 1,  0, (BMAMaterialRecord *)&data_ov053_02111384[0]};
 
-StandardEntry data_ov053_021123d4[1] = {
+StandardEntry sExMarioArea0Objects[1] = {
     {0x0012, 0x0000, 0x012c, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
@@ -139,14 +152,14 @@ BTA_File data_ov053_02112404 = {75,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_02111314[0]};
 
-BTA_File data_ov053_0211241c = {181,
+BTA_File sExMarioArea0TexAnim = {181,
                                 0,
-                                (fx32 *)&data_ov053_021111cc[0],
-                                (u16 *)&data_ov053_021111b4[0],
-                                (fx32 *)&data_ov053_02111dc4[0],
+                                (fx32 *)&sExMarioArea0TexAnimScales[0],
+                                (u16 *)&sExMarioArea0TexAnimRotations[0],
+                                (fx32 *)&sExMarioArea0TexAnimTranslations[0],
                                 1,
                                 0,
-                                (BTAMaterialRecord *)&data_ov053_021111e0[0]};
+                                (BTAMaterialRecord *)&sExMarioArea0TexAnimMaterials[0]};
 
 BTA_File data_ov053_02112434 = {90,
                                 0,
@@ -175,10 +188,10 @@ BTA_File data_ov053_02112464 = {30,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_0211126c[0]};
 
-ObjSubTable data_ov053_0211247c[3] = {
-    {0x04, 0x02, {0x00, 0x00}, &data_ov053_021124dc[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov053_02112380[0]},
-    {0x01, 0x01, {0x00, 0x00}, &data_ov053_021123e4[0]},
+ObjSubTable sExMarioObjSubTables[3] = {
+    {LVL_OBJ_VIEW, 2, {0, 0}, &sExMarioViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExMarioMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExMarioEntrances[0]},
 };
 
 BTA_File data_ov053_02112494 = {63,
@@ -208,10 +221,10 @@ BTA_File data_ov053_021124c4 = {8,
                                 0,
                                 (BTAMaterialRecord *)&data_ov053_021112dc[0]};
 
-const BTAMaterialRecord data_ov053_021111e0[1] = {
+const BTAMaterialRecord sExMarioArea0TexAnimMaterials[1] = {
     {0xffff,
      0x0000,
-     &data_ov053_02112394[0],
+     &sExMarioArea0TexAnimMaterialName[0],
      {1, 0x0000},
      {1, 0x0000},
      {1, 0x0000},
@@ -219,18 +232,18 @@ const BTAMaterialRecord data_ov053_021111e0[1] = {
      {181, 0x0000}},
 };
 
-ViewEntry data_ov053_021124dc[2] = {
+ViewEntry sExMarioViews[2] = {
     {0x00, 0x00, 0x0000, 0x03e8, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
     {0x07, 0xff, 0x0000, 0x0898, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-LevelRec data_ov053_021124f8 = {(struct CLPS_Block *)&data_ov053_02112514,
-                                (struct ObjTable *)&data_ov053_02112384,
-                                0x072e,
-                                0x072c,
-                                0x072f,
-                                0x0730,
-                                (struct Area *)&data_ov053_021123c8,
+LevelRec sExMarioLevelInfo = {(struct CLPS_Block *)&sExMarioClps,
+                                (struct ObjTable *)&sExMarioObjTable,
+                                ASSET_EX_MARIO_ALL_BMD,
+                                ASSET_EX_MARIO_KCL,
+                                ASSET_EX_MARIO_ICG_BIN,
+                                ASSET_EX_MARIO_ICL_BIN,
+                                (struct Area *)&sExMarioAreas,
                                 0x01,
                                 0x01,
                                 0x0320,
@@ -394,7 +407,7 @@ const fx32 data_ov053_021113c0[17] = {
     0x00000079, 0x0000036b, 0x00000079, 0xfffffd86, 0x00000079,
 };
 
-CLPS_Block64 data_ov053_02112514 = {
+CLPS_Block64 sExMarioClps = {
     0x53504c43,
     0x0008,
     0x0006,
@@ -522,7 +535,7 @@ const fx32 data_ov053_02111b68[151] = {
     0x000001e3, 0x000001e3, 0x000001e3, 0x000001e3, 0x000001e3, 0x000001e3, 0x000001e3,
 };
 
-const fx32 data_ov053_02111dc4[181] = {
+const fx32 sExMarioArea0TexAnimTranslations[181] = {
     0x00000000, 0x00000017, 0x0000002e, 0x00000044, 0x0000005b, 0x00000072, 0x00000089, 0x0000009f,
     0x000000b6, 0x000000cd, 0x000000e4, 0x000000fa, 0x00000111, 0x00000128, 0x0000013f, 0x00000155,
     0x0000016c, 0x00000183, 0x0000019a, 0x000001b0, 0x000001c7, 0x000001de, 0x000001f5, 0x0000020b,

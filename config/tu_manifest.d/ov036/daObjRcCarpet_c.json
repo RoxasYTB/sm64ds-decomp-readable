@@ -134,7 +134,7 @@
       "symbol": "data_ov036_02113f58",
       "address": "0x02113f58",
       "size": "0x0c",
-      "evidence": "typed resource-pointer table; all 12 bytes and relocations to gRcCarpetModelFile, gRcCarpetCollisionFile, and data_ov036_02112b28 match ov036"
+      "evidence": "typed resource-pointer table; all 12 bytes and relocations to gRcCarpetModelFile, gRcCarpetCollisionFile, and sObjRcCarpetClps0 match ov036"
     },
     {
       "symbol": "_ZTS15daObjRcCarpet_c",
@@ -473,7 +473,7 @@
       "source": "0x02113f60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112b28",
+      "symbol": "sObjRcCarpetClps0",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112b28"
@@ -946,7 +946,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112b28",
+            "section": ".data.sObjRcCarpetClps0",
             "original": [
               33
             ],

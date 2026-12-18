@@ -24,7 +24,7 @@
  *   MovingBarSmall_ModelFile on those addresses -- a stale spelling of
  *   this class's old coined name -- so this TU keeps the address-true
  *   spelling.
- * - data_ov015_02113594 is the CLPS block this TU does not own;
+ * - sObjBkLiftClps is the CLPS block this TU does not own;
  *   FX_SinCosTable_ is arm9's sin/cos table; gCurrentStarId / gCurrentSublevel
  *   are arm9 scene state; g_profile_BK_LIFT01 lives outside this TU.
  * - Behavior kind 1 writes the half-turn through s16 *p = &mPrevAngle.y
@@ -57,7 +57,7 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 
 extern ClsnFile data_ov015_02114a5c;  /* collision KCL */
 extern ModelFile data_ov015_02114a64; /* step BMD */
-extern struct CLPS_Block data_ov015_02113594;
+extern struct CLPS_Block sObjBkLiftClps;
 
 extern s8 gCurrentSublevel;
 extern u8 gCurrentStarId;
@@ -99,7 +99,7 @@ int daObjBk_Lift_c::InitResources() {
     UpdateClsnPosAndRot();
 
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov015_02114a5c), mClsnMat, 0x199, mAngle.y,
-                          data_ov015_02113594);
+                          sObjBkLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 

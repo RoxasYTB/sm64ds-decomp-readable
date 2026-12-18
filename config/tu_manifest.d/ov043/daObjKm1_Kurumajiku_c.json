@@ -403,7 +403,7 @@
             ]
           },
           {
-            "section": ".data.data_ov043_02111bc0",
+            "section": ".data.sObjKm1KurumajikuClps",
             "original": [
               27
             ],
@@ -644,7 +644,7 @@
       "source": "0x0211234c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02111bc0",
+      "symbol": "sObjKm1KurumajikuClps",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02111bc0"

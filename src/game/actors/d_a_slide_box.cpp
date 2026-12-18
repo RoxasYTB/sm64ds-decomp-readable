@@ -56,7 +56,7 @@ extern "C" ModelFile gKiSlideBoxModelFile;
 extern "C" ClsnFile gKiSlideBoxCollisionFile;
 
 /* The CLPS block SetFile takes. */
-extern struct CLPS_Block data_ov016_02113bac;
+extern struct CLPS_Block sSlideBoxClps;
 
 extern "C" {
 extern void hold_d_a_slide_box(void *thiz, void *kcl, void *mtx, int scale, short angleY,
@@ -195,7 +195,7 @@ int daSlide_Box_c::InitResources() {
     UpdateModel();
     UpdateClsnPosAndRot();
     KCL_File *clsnFile = dBgW_Kc::LoadFile(gKiSlideBoxCollisionFile);
-    mMeshCollider.SetFile((clsnFile), mClsnMat, kMeshScale, mAngle.y, data_ov016_02113bac);
+    mMeshCollider.SetFile((clsnFile), mClsnMat, kMeshScale, mAngle.y, sSlideBoxClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mWithMeshClsn.Init(this, kClsnRadius, kClsnRadius, 0, 0);
     mVertAccel = kGravity;

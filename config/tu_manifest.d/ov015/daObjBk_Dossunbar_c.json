@@ -1095,7 +1095,7 @@
       "source": "0x0211453c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021135b4",
+      "symbol": "sObjBkDossunbarClps0",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021135b4"
@@ -1125,7 +1125,7 @@
       "source": "0x02114548",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02113634",
+      "symbol": "sObjBkDossunbarClps1",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02113634"

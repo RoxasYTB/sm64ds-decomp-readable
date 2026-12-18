@@ -290,11 +290,11 @@ extern EyerokState sHandPattern6State;
 /* ---- ov025 .data: CLPS blocks. ov025 is the overlay resident below ov066
  *      at these addresses (tools/overlay_residency.py rules out every other
  *      candidate) ---- */
-extern CLPS_Block data_ov025_02112c08;
-extern CLPS_Block data_ov025_02112c88;
-extern CLPS_Block data_ov025_02112ca8;
-extern CLPS_Block data_ov025_02112cc8;
-extern CLPS_Block data_ov025_02112d48;
+extern CLPS_Block sIwanteClps2;
+extern CLPS_Block sIwanteClps1;
+extern CLPS_Block sIwanteClps4;
+extern CLPS_Block sIwanteClps0;
+extern CLPS_Block sIwanteClps3;
 
 /* ---- arm9 data ---- */
 extern dCamera_c *gCamera;
@@ -560,10 +560,10 @@ void daIwante_c::SetLoweredPose() {
 
     if (mPartIdx == PART_HAND_1) {
         mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitRCollisionFile.filePtr), mClsnMat2, 0x199,
-                               mAngle.y, data_ov025_02112cc8);
+                               mAngle.y, sIwanteClps0);
     } else {
         mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitLCollisionFile.filePtr), mClsnMat2, 0x199,
-                               mAngle.y, data_ov025_02112c88);
+                               mAngle.y, sIwanteClps1);
     }
 
     mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
@@ -845,10 +845,10 @@ int daIwante_c::HandPattern9Execute() {
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
                 mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
-                                       mAngle.y, data_ov025_02112c08);
+                                       mAngle.y, sIwanteClps2);
             else
                 mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
-                                       mAngle.y, data_ov025_02112d48);
+                                       mAngle.y, sIwanteClps3);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
             mMeshCollider2.SetFilterByMoveDir();
@@ -1202,10 +1202,10 @@ int daIwante_c::HandPattern7Execute() {
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
                 mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
-                                       mAngle.y, data_ov025_02112c08);
+                                       mAngle.y, sIwanteClps2);
             else
                 mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
-                                       mAngle.y, data_ov025_02112d48);
+                                       mAngle.y, sIwanteClps3);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
             mMeshCollider2.SetFilterByMoveDir();
@@ -1378,10 +1378,10 @@ int daIwante_c::HandPattern6Execute() {
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
                 mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
-                                       mAngle.y, data_ov025_02112c08);
+                                       mAngle.y, sIwanteClps2);
             else
                 mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
-                                       mAngle.y, data_ov025_02112d48);
+                                       mAngle.y, sIwanteClps3);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
             mMeshCollider2.SetFilterByMoveDir();
@@ -1516,10 +1516,10 @@ int daIwante_c::HandPattern5Execute() {
 
         if (mPartIdx == PART_HAND_1) {
             mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
-                                   mAngle.y, data_ov025_02112c08);
+                                   mAngle.y, sIwanteClps2);
         } else {
             mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
-                                   mAngle.y, data_ov025_02112d48);
+                                   mAngle.y, sIwanteClps3);
         }
 
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
@@ -2468,7 +2468,7 @@ int daIwante_c::InitResources() {
         sFightPhase = PHASE_DORMANT;
         sHandsAlive = HANDS_BOTH;
         mMeshCollider2.SetFile((KCL_File *)(gIwanteCollisionFile.filePtr), mClsnMat2, 0x199,
-                               mAngle.y, data_ov025_02112ca8);
+                               mAngle.y, sIwanteClps4);
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
         mMeshCollider2.Enable(this);
@@ -2483,11 +2483,11 @@ int daIwante_c::InitResources() {
         mSpawnPos.z = mPos.z;
         if (mPartIdx == PART_HAND_1) {
             mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
-                                   mAngle.y, data_ov025_02112c08);
+                                   mAngle.y, sIwanteClps2);
             mRestPos.x -= 0x31F000;
         } else {
             mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
-                                   mAngle.y, data_ov025_02112d48);
+                                   mAngle.y, sIwanteClps3);
             mRestPos.x += 0x31F000;
         }
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);

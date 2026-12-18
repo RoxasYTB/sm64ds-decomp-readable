@@ -37,9 +37,9 @@ enum d_a_obj_km3_dorifu_AssetId {
 #include "daObjKm3_Dorifu_c.h"
 #include "SharedFilePtr.h"
 
-extern CLPS_Block data_ov047_02111a74;
-extern CLPS_Block data_ov047_02111a94;
-extern CLPS_Block data_ov047_02111bb4;
+extern CLPS_Block sObjKm3DorifuClps1;
+extern CLPS_Block sObjKm3DorifuClps2;
+extern CLPS_Block sObjKm3DorifuClps0;
 /* Forty bytes: three resource rows and the next row's model pointer.
    The following twenty bytes are the next symbol. */
 extern SharedFilePtr *data_ov047_02112508[10];
@@ -69,8 +69,8 @@ ClsnFile gKm3Dan3CollisionFile(ASSET_KM3_DAN3_KCL);
 ClsnFile gKm3Dan4CollisionFile(ASSET_KM3_DAN4_KCL);
 
 SharedFilePtr *data_ov047_02112508[10] = {
-    &gKm3Dan0ModelFile, &gKm3Dan0CollisionFile, (SharedFilePtr *)&data_ov047_02111bb4,
-    &gKm3Dan1ModelFile, &gKm3Dan1CollisionFile, (SharedFilePtr *)&data_ov047_02111a74,
-    &gKm3Dan2ModelFile, &gKm3Dan2CollisionFile, (SharedFilePtr *)&data_ov047_02111a94,
+    &gKm3Dan0ModelFile, &gKm3Dan0CollisionFile, (SharedFilePtr *)&sObjKm3DorifuClps0,
+    &gKm3Dan1ModelFile, &gKm3Dan1CollisionFile, (SharedFilePtr *)&sObjKm3DorifuClps1,
+    &gKm3Dan2ModelFile, &gKm3Dan2CollisionFile, (SharedFilePtr *)&sObjKm3DorifuClps2,
     &gKm3Dan3ModelFile,
 };

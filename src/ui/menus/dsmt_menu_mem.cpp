@@ -36,7 +36,7 @@
  *
  * The MenuMem_* names are coined from the bodies and their callers; ov007
  * records no names. The third hook is word 2 of dScDSMT_c's hook
- * table data_ov007_02103290 (0x020cca80 in the ROM image), whose body is
+ * table sDsmtMenuHooks (0x020cca80 in the ROM image), whose body is
  * Heap::MaxAllocationUnitSize on the game heap; that names
  * MenuMem_SetMaxAllocSizeHook and MenuMem_GetMaxAllocSize.
  */

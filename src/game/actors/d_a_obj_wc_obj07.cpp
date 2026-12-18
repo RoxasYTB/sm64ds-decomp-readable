@@ -11,7 +11,7 @@
  * daObjWc_Obj07_c_classInit is reconstructed (RTTI daObjWc_Obj07_c,
  * WC_UKISIMA registry). Retail does not store that spelling.
  *
- * The CLPS block is data_ov029_021130ac, defined in the stage-map TU
+ * The CLPS block is sObjWcObj07Clps, defined in the stage-map TU
  * (d_s_map_ov029.c). The start-angle slot 02113fc4 sits 4 bytes before
  * this class's typeinfo at 02113fc8.
  */
@@ -25,7 +25,7 @@ enum d_a_obj_wc_obj07_AssetId { ASSET_WC_OBJ07_BMD = 0x06d7, ASSET_WC_OBJ07_KCL 
 
 #include "ResourceDescriptor.h"
 
-extern CLPS_Block data_ov029_021130ac;
+extern CLPS_Block sObjWcObj07Clps;
 
 extern ModelFile gWcObj07ModelFile;
 extern ClsnFile gWcObj07CollisionFile;
@@ -33,7 +33,7 @@ extern ClsnFile gWcObj07CollisionFile;
 ResourceDescriptor data_ov029_02113fd4 = {
     &gWcObj07ModelFile,
     &gWcObj07CollisionFile,
-    &data_ov029_021130ac,
+    &sObjWcObj07Clps,
 };
 
 /* The starting angle InitResourcesFrom feeds its rotation clamp. Retail gives

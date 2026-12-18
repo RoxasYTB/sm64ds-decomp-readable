@@ -8,6 +8,25 @@
 
 struct dEntObj_c;
 
+/* Icon types, the first argument of icon_c::Place. Types 0..2 and 8..11 are
+ * panels of the BG2 screen that change palette when on; the others draw OAM
+ * sprites. The half extents of each type are in sIconHalfExtents. */
+#define ENTRY_ICON_OPTION_ROW        0  /* one of the three control mode rows */
+#define ENTRY_ICON_SOUND_MODE        1  /* the sound mode between the two arrows */
+#define ENTRY_ICON_BACKLIGHT_SWITCH  2  /* the backlight on and off panels */
+#define ENTRY_ICON_LEFT_ARROW        3
+#define ENTRY_ICON_RIGHT_ARROW       4
+#define ENTRY_ICON_SOUND_CAPTION     5  /* half extents depend on the language */
+#define ENTRY_ICON_BACKLIGHT_CAPTION 6  /* half extents depend on the language */
+#define ENTRY_ICON_COURSE_CHOICE     7  /* one of the four VS courses */
+#define ENTRY_ICON_HALF_BUTTON       8  /* one of two side-by-side buttons */
+#define ENTRY_ICON_UNUSED_PANEL      9  /* no screen places it */
+#define ENTRY_ICON_WIDE_BUTTON       10
+#define ENTRY_ICON_CENTER_BUTTON     11 /* half extents depend on the language */
+#define ENTRY_ICON_LEFT_BUTTON       12
+#define ENTRY_ICON_COURSE_MARKER     13 /* slides in over the picked course */
+
+
 /* Course-entry / results scene. ov075 hosts ENTRY(6) and RESULT(7); both
  * spawn dScEntry_c. Nested icon_c (dThIcon_c leaf) and graphCallback_c
  * (dGraph_c::callback_c leaf). Nine course/character icons on the sub
@@ -96,7 +115,7 @@ struct dScEntry_c : dScene_c {
     void RenderResults();
     void UpdateResults();
     void EnterResults();
-    void func_ov075_02118a78();
+    void ArmLinkHandshake();
     void SetSteps(const StepSet *steps);
     void ChangeStepsAfterDelay(const StepSet *steps, s32 delay);
     void ChangeStepsWithFade(const StepSet *steps);
@@ -164,7 +183,7 @@ extern dScEntry_c::StepSet EntryCourseSelectSteps;
 extern dScEntry_c::StepSet EntryMatchLoadingSteps;
 extern dScEntry_c::StepSet EntryDelaySteps;
 extern dScEntry_c::StepSet EntryFadeOutSteps;
-extern dScEntry_c::StepSet data_ov075_0211d930;
+extern dScEntry_c::StepSet sEntryQuitMessageSteps;
 
 /* A touch icon's width and height, in pixels. d_s_entry.cpp defines the
  * per-language tables the sound-settings and type icons are sized from;
@@ -176,10 +195,10 @@ struct EntryPair {
     EntryPair(int pw, int ph) : w((short)pw), h((short)ph) {}
     ~EntryPair();
 };
-extern "C" EntryPair data_ov075_0211d948[];
-extern "C" EntryPair data_ov075_0211d72c[];
-extern "C" EntryPair data_ov075_0211d740[];
-extern "C" EntryPair data_ov075_0211d754[];
+extern "C" EntryPair sIconHalfExtents[];
+extern "C" EntryPair sSoundCaptionHalfExtentsByLanguage[];
+extern "C" EntryPair sBacklightCaptionHalfExtentsByLanguage[];
+extern "C" EntryPair sCenterButtonHalfExtentsByLanguage[];
 
 struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
     void *compressedBg2Screen; /* 0x04 */
@@ -195,7 +214,7 @@ struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
     void QueueBg2Screen(void *);
 };
 
-/* The entry scene's one graph callback (ov075 .bss 0x0211d71c). */
+/* The entry scene's one graph callback. */
 extern dScEntry_c::graphCallback_c sEntryGraphCallback;
 
 typedef char dScEntry_c_size_must_be_0x288[sizeof(dScEntry_c) == 0x288 ? 1 : -1];

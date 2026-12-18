@@ -390,7 +390,7 @@
       "source": "0x02113ec0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112ae8",
+      "symbol": "sObjRcDorifuClps4",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112ae8"
@@ -420,7 +420,7 @@
       "source": "0x02113eb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112b88",
+      "symbol": "sObjRcDorifuClps3",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112b88"
@@ -450,7 +450,7 @@
       "source": "0x02113ea8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112a88",
+      "symbol": "sObjRcDorifuClps2",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112a88"
@@ -480,7 +480,7 @@
       "source": "0x02113e9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112c08",
+      "symbol": "sObjRcDorifuClps1",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112c08"
@@ -510,7 +510,7 @@
       "source": "0x02113e90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112be8",
+      "symbol": "sObjRcDorifuClps0",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112be8"
@@ -1460,7 +1460,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112a88",
+            "section": ".data.sObjRcDorifuClps2",
             "original": [
               45
             ],
@@ -1469,7 +1469,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112ae8",
+            "section": ".data.sObjRcDorifuClps4",
             "original": [
               49
             ],
@@ -1478,7 +1478,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112b88",
+            "section": ".data.sObjRcDorifuClps3",
             "original": [
               46
             ],
@@ -1487,7 +1487,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112be8",
+            "section": ".data.sObjRcDorifuClps0",
             "original": [
               48
             ],
@@ -1496,7 +1496,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112c08",
+            "section": ".data.sObjRcDorifuClps1",
             "original": [
               47
             ],

@@ -46,7 +46,7 @@ enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 
 extern ModelFile data_ov025_02113ab8;
 extern ClsnFile data_ov025_02113ab0;
 
-extern CLPS_Block data_ov025_02112ce8;
+extern CLPS_Block sObjDpBrockClps;
 
 /* mState values, how long each lasts, and the 20.12 step.
  * kVertStep is 5.0 per frame. A full drop is that times
@@ -89,7 +89,7 @@ int daObjDpBrock_c::InitResources() {
     UpdateStepModelPosAndRotY();
     UpdateStepClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov025_02113ab0), mClsnMat2, 0x1000, mAngle.y,
-                          data_ov025_02112ce8);
+                          sObjDpBrockClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
     int phase = param1 & 3;

@@ -14,7 +14,7 @@
  *   dBgW::UpdatePosWithTransform and &StoodOnCallback on mMeshCollider;
  *   Behavior clips at 0x250000 through the dBgW property member.
  * - gWcObj05ModelFile / gWcObj05CollisionFile are this TU's BMD/KCL file
- *   handles; data_ov029_0211306c, the CLPS block, is defined in the
+ *   handles; sObjWcObj05Clps, the CLPS block, is defined in the
  *   stage-map TU (d_s_map_ov029.c).
  */
 
@@ -30,7 +30,7 @@ enum d_a_obj_wc_obj05_AssetId { ASSET_WC_OBJ05_BMD = 0x06d3, ASSET_WC_OBJ05_KCL 
 
 extern ModelFile gWcObj05ModelFile;
 extern ClsnFile gWcObj05CollisionFile;
-extern CLPS_Block data_ov029_0211306c;
+extern CLPS_Block sObjWcObj05Clps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -70,7 +70,7 @@ s32 daObjWc_Obj05_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *mc = dBgW_Kc::LoadFile(gWcObj05CollisionFile);
-    mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, data_ov029_0211306c);
+    mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, sObjWcObj05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mPrevPlayerOnTop = 0;

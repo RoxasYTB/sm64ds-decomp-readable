@@ -53,13 +53,13 @@ extern const int data_ov029_02112b2c[3] = {
     0x003e8000,
     0x00abe000,
 };
-extern u8 data_0209f2c0;
+extern u8 gClockTowerSetting;
 extern int gWaterHeight;
 
 /* Stage data owned by d_s_map_ov029.c: the water's texture animation and
    its collision properties. */
-extern BTA_File data_ov029_02112fb8;
-extern CLPS_Block data_ov029_02112fec;
+extern BTA_File sObjWcMizuTexAnim;
+extern CLPS_Block sObjWcMizuClps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -77,12 +77,12 @@ int daObjWc_Mizu_c::InitResources() {
 
     m = dExtSimpleModel_c::LoadFile(daObjWc_Obj07_c_ModelFile);
     mModel.SetFile((BMD_File *)m, 1, -1);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)daObjWc_Obj07_c_ModelFile.filePtr, data_ov029_02112fb8);
-    mTextureTransformer.SetFile(data_ov029_02112fb8, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)daObjWc_Obj07_c_ModelFile.filePtr, sObjWcMizuTexAnim);
+    mTextureTransformer.SetFile(sObjWcMizuTexAnim, 0, 0x1000, 0);
 
     mUseSpawnPosY = (u8)(param1 & 1);
     if (mUseSpawnPosY == 0) {
-        unsigned int idx = data_0209f2c0;
+        unsigned int idx = gClockTowerSetting;
         if (idx >= 3)
             idx = 2;
         mPos.y = data_ov029_02112b2c[idx];
@@ -94,7 +94,7 @@ int daObjWc_Mizu_c::InitResources() {
     UpdateClsnPosAndRot();
 
     k = dBgW_Kc::LoadFile(daObjWc_Obj07_c_ClsnFile);
-    mMeshCollider.SetFile((KCL_File *)k, mClsnMat, 0x1000, mAngle.y, data_ov029_02112fec);
+    mMeshCollider.SetFile((KCL_File *)k, mClsnMat, 0x1000, mAngle.y, sObjWcMizuClps);
     mMeshCollider.Enable(this);
 
     mTrueAreaID = mAreaId;

@@ -36,7 +36,7 @@
  * What stays: Matrix4x3_FromRotationXYZExt has no shared header; declared
  *   locally like every other caller.
  * What stays: data_ov036_02114020 / 02114028 are this overlay's KCL/BMD
- *   handles; data_ov036_02112b68 is the CLPS block. This TU consumes them,
+ *   handles; sObjRcBurankoClps is the CLPS block. This TU consumes them,
  *   overlay .bss/.data owns them.
  * What stays: g_profile_RC_BURANKO lives outside this TU (S14).
  */
@@ -53,7 +53,7 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 struct KCL_File;
 extern ClsnFile data_ov036_02114020;  /* the collision KCL  */
 extern ModelFile data_ov036_02114028; /* the platform's BMD */
-extern CLPS_Block data_ov036_02112b68;
+extern CLPS_Block sObjRcBurankoClps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -77,7 +77,7 @@ int daObjRcBuranko_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov036_02114020);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov036_02112b68);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjRcBurankoClps);
 
     /* A rider is carried by the collider's whole transform, not by a position
        and a pair of angles: the platform tilts underfoot as it swings. */

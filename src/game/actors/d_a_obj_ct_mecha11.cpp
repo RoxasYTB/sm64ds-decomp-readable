@@ -47,8 +47,8 @@ enum daObjCtMecha11_c_AssetId {
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile RotatingClockHand_ClsnFile;
 extern ModelFile RotatingClockHand_ModelFile;
-extern unsigned char data_0209f2c0;
-extern CLPS_Block data_ov035_02112238;
+extern unsigned char gClockTowerSetting;
+extern CLPS_Block sObjCtMecha11Clps;
 
 short sTTCSpinnerSpeeds[4] = {
     200,
@@ -102,7 +102,7 @@ int daObjCtMecha11_c::Render() {
 }
 
 int daObjCtMecha11_c::Behavior() {
-    unsigned char idx = data_0209f2c0;
+    unsigned char idx = gClockTowerSetting;
     mPrevAngle.x = sTTCSpinnerSpeeds[idx];
     if (idx == 2) {
         if (DecIfAbove0_Short(&mRandTimer) == 0) {
@@ -138,7 +138,7 @@ int daObjCtMecha11_c::InitResources() {
     UpdateModel();
     UpdateClsnPosAndRot();
     KCL_File *kf = dBgW_Kc::LoadFile(RotatingClockHand_ClsnFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x1000, mAngle.y, data_ov035_02112238);
+    mMeshCollider.SetFile(kf, mClsnMat, 0x1000, mAngle.y, sObjCtMecha11Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetEdgeToleranceShift(0);
     Vector3 v;

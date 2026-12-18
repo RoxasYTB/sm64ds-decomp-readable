@@ -26,12 +26,12 @@ enum d_a_obj_wc_obj06_AssetId { ASSET_WC_OBJ06_BMD = 0x06d5, ASSET_WC_OBJ06_KCL 
 extern ModelFile gWcObj06ModelFile;
 extern ClsnFile gWcObj06CollisionFile;
 
-extern CLPS_Block data_ov029_0211308c;
+extern CLPS_Block sObjWcObj06Clps;
 
 daObjFloatBoard_c_Resources data_ov029_02113f00 = {
     &gWcObj06ModelFile,
     &gWcObj06CollisionFile,
-    &data_ov029_0211308c,
+    &sObjWcObj06Clps,
 };
 
 enum {

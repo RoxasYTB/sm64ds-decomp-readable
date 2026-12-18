@@ -28,39 +28,39 @@ __sinit_d_a_obj_km1_dorifu.cpp kind:function(arm,size=0x1a8) addr:0x02111940
 .p__sinit_d_a_obj_km1_kurumajiku.cpp kind:data(word) addr:0x02111aec
 .p__sinit_d_a_obj_km1_kuruma.cpp kind:data(word) addr:0x02111af0
 .p__sinit_d_a_obj_km1_dorifu.cpp kind:data(word) addr:0x02111af4
-data_ov043_02111b00 kind:data(any) addr:0x02111b00
-data_ov043_02111b04 kind:data(any) addr:0x02111b04
-data_ov043_02111b08 kind:data(any) addr:0x02111b08
-data_ov043_02111b10 kind:data(any) addr:0x02111b10
+sKoopa1MapMinimapScales kind:data(any) addr:0x02111b00
+sKoopa1MapMinimapTiles kind:data(any) addr:0x02111b04
+sKoopa1MapObjTable kind:data(any) addr:0x02111b08
+sKoopa1MapArea0ObjTable kind:data(any) addr:0x02111b10
 data_ov043_02111b14 kind:data(any) addr:0x02111b14 ambiguous
-data_ov043_02111b18 kind:data(any) addr:0x02111b18
-data_ov043_02111b24 kind:data(any) addr:0x02111b24
-data_ov043_02111b34 kind:data(any) addr:0x02111b34
-data_ov043_02111b44 kind:data(any) addr:0x02111b44 ambiguous
+sKoopa1MapAreas kind:data(any) addr:0x02111b18
+sKoopa1MapExits kind:data(any) addr:0x02111b24
+sKoopa1MapArea0ObjSubTables kind:data(any) addr:0x02111b34
+sKoopa1MapLevelInfo kind:data(any) addr:0x02111b44 ambiguous
 sKm1Dorifu1Clps kind:data(any) addr:0x02111b60
 data_ov043_02111b64 kind:data(any) addr:0x02111b64 ambiguous
 data_ov043_02111b68 kind:data(any) addr:0x02111b68 ambiguous
 data_ov043_02111b6c kind:data(any) addr:0x02111b6c ambiguous
 data_ov043_02111b74 kind:data(any) addr:0x02111b74 ambiguous
-data_ov043_02111b80 kind:data(any) addr:0x02111b80
+sObjKm1KurumaClps kind:data(any) addr:0x02111b80
 data_ov043_02111b88 kind:data(any) addr:0x02111b88 ambiguous
 sKm1Dorifu2Clps kind:data(any) addr:0x02111ba0
-data_ov043_02111bc0 kind:data(any) addr:0x02111bc0
+sObjKm1KurumajikuClps kind:data(any) addr:0x02111bc0
 data_ov043_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
 data_ov043_02111be0 kind:data(any) addr:0x02111be0 ambiguous
-data_ov043_02111c00 kind:data(any) addr:0x02111c00
+sObjKm1UkishimaClps kind:data(any) addr:0x02111c00
 data_ov043_02111c20 kind:data(any) addr:0x02111c20 ambiguous
 sKm1Dorifu0Clps kind:data(any) addr:0x02111c40
 data_ov043_02111c54 kind:data(any) addr:0x02111c54 ambiguous
 sKm1Dorifu4Clps kind:data(any) addr:0x02111c60
 sKm1Dorifu3Clps kind:data(any) addr:0x02111c80
-data_ov043_02111ca0 kind:data(any) addr:0x02111ca0
-data_ov043_02111cc8 kind:data(any) addr:0x02111cc8
-data_ov043_02111d10 kind:data(any) addr:0x02111d10
-data_ov043_02111d60 kind:data(any) addr:0x02111d60
-data_ov043_02111dc0 kind:data(any) addr:0x02111dc0
+sKoopa1MapObjSubTables kind:data(any) addr:0x02111ca0
+sKoopa1MapViews kind:data(any) addr:0x02111cc8
+sKoopa1MapEntrances kind:data(any) addr:0x02111d10
+sKoopa1MapClps kind:data(any) addr:0x02111d60
+sKoopa1MapArea0SimpleObjects kind:data(any) addr:0x02111dc0
 data_ov043_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
-data_ov043_02111fd0 kind:data(any) addr:0x02111fd0
+sKoopa1MapArea0Objects kind:data(any) addr:0x02111fd0
 data_ov043_0211208c kind:data(any) addr:0x0211208c ambiguous
 data_ov043_021120a4 kind:data(any) addr:0x021120a4 ambiguous
 data_ov043_021120bc kind:data(any) addr:0x021120bc ambiguous

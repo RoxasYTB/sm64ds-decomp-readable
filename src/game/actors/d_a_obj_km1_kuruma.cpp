@@ -25,7 +25,7 @@ enum d_a_obj_km1_kuruma_AssetId { ASSET_KM1_KURUMA_BMD = 0x0653, ASSET_KM1_KURUM
 extern daObjKuruma_c::Resources data_ov043_02112418;
 
 /* The CLPS block the record's third word names; it stays overlay data. */
-extern struct CLPS_Block data_ov043_02111b80;
+extern struct CLPS_Block sObjKm1KurumaClps;
 
 daObjKm1_Kuruma_c *daObjKm1_Kuruma_c_classInit() {
     return new daObjKm1_Kuruma_c();
@@ -61,5 +61,5 @@ ClsnFile gKm1KurumaCollisionFile(ASSET_KM1_KURUMA_KCL);
 daObjKuruma_c::Resources data_ov043_02112418 = {
     &gKm1KurumaModelFile,
     &gKm1KurumaCollisionFile,
-    &data_ov043_02111b80,
+    &sObjKm1KurumaClps,
 };

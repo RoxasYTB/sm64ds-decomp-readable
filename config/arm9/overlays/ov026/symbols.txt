@@ -48,26 +48,26 @@ _ZN17daWater_Suikomi_c8BehaviorEv kind:function(arm,size=0x8c) addr:0x0211233c
 _ZN17daWater_Suikomi_c13InitResourcesEv kind:function(arm,size=0x88) addr:0x021123c8
 _Z27daWater_Suikomi_c_classInitv kind:function(arm,size=0x40) addr:0x02112450
 data_ov026_02112490 kind:data(any) addr:0x02112490
-data_ov026_02112494 kind:data(any) addr:0x02112494
-data_ov026_02112498 kind:data(any) addr:0x02112498
-data_ov026_0211249c kind:data(any) addr:0x0211249c
-data_ov026_021124a0 kind:data(any) addr:0x021124a0
+sWaterLandArea0TexAnimRotations kind:data(any) addr:0x02112494
+sWaterLandArea0TexAnimScales kind:data(any) addr:0x02112498
+sWaterLandArea1TexAnimScales kind:data(any) addr:0x0211249c
+sWaterLandArea1TexAnimRotations kind:data(any) addr:0x021124a0
 data_ov026_021124a4 kind:data(any) addr:0x021124a4
-data_ov026_021124ac kind:data(any) addr:0x021124ac
+sWaterLandArea0TexAnimMaterials kind:data(any) addr:0x021124ac
 data_ov026_021124c4 kind:data(any) addr:0x021124c4 ambiguous
 data_ov026_021124d4 kind:data(any) addr:0x021124d4 ambiguous
 data_ov026_021124e4 kind:data(any) addr:0x021124e4
 data_ov026_021124ec kind:data(any) addr:0x021124ec ambiguous
 data_ov026_021124f8 kind:data(any) addr:0x021124f8 ambiguous
 data_ov026_021124fc kind:data(any) addr:0x021124fc ambiguous
-data_ov026_0211251c kind:data(any) addr:0x0211251c
+sWaterLandArea1TexAnimMaterials kind:data(any) addr:0x0211251c
 data_ov026_02112530 kind:data(any) addr:0x02112530 ambiguous
 data_ov026_02112554 kind:data(any) addr:0x02112554
 data_ov026_02112570 kind:data(any) addr:0x02112570 ambiguous
 data_ov026_02112590 kind:data(any) addr:0x02112590 ambiguous
-data_ov026_021125cc kind:data(any) addr:0x021125cc
+sWaterLandArea0TexAnimTranslations kind:data(any) addr:0x021125cc
 data_ov026_02112610 kind:data(any) addr:0x02112610 ambiguous
-data_ov026_02112738 kind:data(any) addr:0x02112738
+sWaterLandArea1TexAnimTranslations kind:data(any) addr:0x02112738
 data_ov026_02112968 kind:data(any) addr:0x02112968 ambiguous
 data_ov026_021129b4 kind:data(any) addr:0x021129b4 ambiguous
 data_ov026_02112a6c kind:data(any) addr:0x02112a6c ambiguous
@@ -86,66 +86,66 @@ __sinit_d_a_water_suikomi.cpp kind:function(arm,size=0x3c) addr:0x02112d68
 .p__sinit_d_a_obj_wl_submarine.cpp kind:data(word) addr:0x02112dac
 .p__sinit_d_a_water_tatumaki.cpp kind:data(word) addr:0x02112db0
 .p__sinit_d_a_water_suikomi.cpp kind:data(word) addr:0x02112db4
-data_ov026_02112dc0 kind:data(any) addr:0x02112dc0
-data_ov026_02112dc4 kind:data(any) addr:0x02112dc4
-data_ov026_02112dc8 kind:data(any) addr:0x02112dc8
+sWaterLandMinimapTiles kind:data(any) addr:0x02112dc0
+sWaterLandStarCamera kind:data(any) addr:0x02112dc4
+sWaterLandObjTable kind:data(any) addr:0x02112dc8
 data_ov026_02112dd0 kind:data(any) addr:0x02112dd0
-data_ov026_02112dd8 kind:data(any) addr:0x02112dd8
-data_ov026_02112de0 kind:data(any) addr:0x02112de0
+sWaterLandArea1ObjTable kind:data(any) addr:0x02112dd8
+sWaterLandArea0ObjTable kind:data(any) addr:0x02112de0
 data_ov026_02112de8 kind:data(any) addr:0x02112de8
-data_ov026_02112df4 kind:data(any) addr:0x02112df4
-data_ov026_02112e00 kind:data(any) addr:0x02112e00
-data_ov026_02112e10 kind:data(any) addr:0x02112e10
-data_ov026_02112e20 kind:data(any) addr:0x02112e20
-data_ov026_02112e30 kind:data(any) addr:0x02112e30
-data_ov026_02112e40 kind:data(any) addr:0x02112e40
-data_ov026_02112e50 kind:data(any) addr:0x02112e50
+sWaterLandDoors kind:data(any) addr:0x02112df4
+sWaterLandExits kind:data(any) addr:0x02112e00
+sWaterLandViews kind:data(any) addr:0x02112e10
+sWaterLandArea0TexAnimMaterialName1 kind:data(any) addr:0x02112e20
+sWaterLandArea1TexAnimMaterialName1 kind:data(any) addr:0x02112e30
+sWaterLandArea0TexAnimMaterialName0 kind:data(any) addr:0x02112e40
+sWaterLandArea1TexAnimMaterialName0 kind:data(any) addr:0x02112e50
 data_ov026_02112e5c kind:data(any) addr:0x02112e5c ambiguous
-data_ov026_02112e60 kind:data(any) addr:0x02112e60
-data_ov026_02112e70 kind:data(any) addr:0x02112e70
-data_ov026_02112e80 kind:data(any) addr:0x02112e80
-data_ov026_02112e90 kind:data(any) addr:0x02112e90
-data_ov026_02112ea0 kind:data(any) addr:0x02112ea0
-data_ov026_02112eb0 kind:data(any) addr:0x02112eb0
-data_ov026_02112ec0 kind:data(any) addr:0x02112ec0
-data_ov026_02112ed0 kind:data(any) addr:0x02112ed0
-data_ov026_02112ee0 kind:data(any) addr:0x02112ee0
-data_ov026_02112ef8 kind:data(any) addr:0x02112ef8
-data_ov026_02112f10 kind:data(any) addr:0x02112f10
-data_ov026_02112f28 kind:data(any) addr:0x02112f28
+sWaterLandArea0Star6Objects kind:data(any) addr:0x02112e60
+sWaterLandArea0Star7Objects kind:data(any) addr:0x02112e70
+sWaterLandArea1Star3Objects kind:data(any) addr:0x02112e80
+sWaterLandArea0Star2Objects kind:data(any) addr:0x02112e90
+sWaterLandFog kind:data(any) addr:0x02112ea0
+sWaterLandArea0Star4Objects kind:data(any) addr:0x02112eb0
+sWaterLandArea0Star5Objects kind:data(any) addr:0x02112ec0
+sWaterLandArea0Star3Objects kind:data(any) addr:0x02112ed0
+sWaterLandArea1ObjSubTables kind:data(any) addr:0x02112ee0
+sWaterLandArea0TexAnim kind:data(any) addr:0x02112ef8
+sWaterLandAreas kind:data(any) addr:0x02112f10
+sWaterLandArea1TexAnim kind:data(any) addr:0x02112f28
 data_ov026_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 sWhirlpoolBta kind:data(any) addr:0x02112f40
-data_ov026_02112f58 kind:data(any) addr:0x02112f58 ambiguous
-data_ov026_02112f74 kind:data(any) addr:0x02112f74
+sWaterLandLevelInfo kind:data(any) addr:0x02112f58 ambiguous
+sObjWlKoopaShutterClps kind:data(any) addr:0x02112f74
 data_ov026_02112f7c kind:data(any) addr:0x02112f7c ambiguous
-data_ov026_02112f94 kind:data(any) addr:0x02112f94
+sWaterLandArea0ObjSubTables kind:data(any) addr:0x02112f94
 data_ov026_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
-data_ov026_02112fd4 kind:data(any) addr:0x02112fd4
+sObjWlSubmarineClps kind:data(any) addr:0x02112fd4
 data_ov026_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov026_02113014 kind:data(any) addr:0x02113014
-data_ov026_0211305c kind:data(any) addr:0x0211305c
-data_ov026_021130ac kind:data(any) addr:0x021130ac
+sWaterLandObjSubTables kind:data(any) addr:0x02113014
+sWaterLandEntrances kind:data(any) addr:0x0211305c
+sWaterLandPaths kind:data(any) addr:0x021130ac
 data_ov026_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov026_021130d0 kind:data(any) addr:0x021130d0 ambiguous
-data_ov026_02113100 kind:data(any) addr:0x02113100
-data_ov026_021131a0 kind:data(any) addr:0x021131a0
+sWaterLandClps kind:data(any) addr:0x02113100
+sWaterLandPathNodes kind:data(any) addr:0x021131a0
 data_ov026_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov026_021132b0 kind:data(any) addr:0x021132b0
+sWaterLandArea0Objects kind:data(any) addr:0x021132b0
 data_ov026_021132ec kind:data(any) addr:0x021132ec ambiguous
 data_ov026_02113344 kind:data(any) addr:0x02113344 ambiguous
 data_ov026_021133a8 kind:data(any) addr:0x021133a8 ambiguous
 data_ov026_02113434 kind:data(any) addr:0x02113434 ambiguous
-data_ov026_02113450 kind:data(any) addr:0x02113450
+sWaterLandArea1SimpleObjects kind:data(any) addr:0x02113450
 data_ov026_02113518 kind:data(any) addr:0x02113518 ambiguous
 data_ov026_02113534 kind:data(any) addr:0x02113534 ambiguous
 data_ov026_02113554 kind:data(any) addr:0x02113554 ambiguous
 data_ov026_021135d4 kind:data(any) addr:0x021135d4 ambiguous
 data_ov026_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov026_02113600 kind:data(any) addr:0x02113600
+sWaterLandArea0SimpleObjects kind:data(any) addr:0x02113600
 data_ov026_021136d4 kind:data(any) addr:0x021136d4 ambiguous
 data_ov026_021136f4 kind:data(any) addr:0x021136f4 ambiguous
 data_ov026_0211373c kind:data(any) addr:0x0211373c ambiguous
-data_ov026_021137c0 kind:data(any) addr:0x021137c0
+sWaterLandArea1Objects kind:data(any) addr:0x021137c0
 data_ov026_021137e4 kind:data(any) addr:0x021137e4 ambiguous
 data_ov026_021137f8 kind:data(any) addr:0x021137f8 ambiguous
 data_ov026_02113800 kind:data(any) addr:0x02113800 ambiguous

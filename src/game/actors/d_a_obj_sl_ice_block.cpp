@@ -29,7 +29,7 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 
 /* The sliding ice block's collision-property block handed to dBgW_KcMbg::SetFile. */
 
-extern CLPS_Block data_ov027_02113108;
+extern CLPS_Block sObjSlIceBlockClps;
 
 extern ModelFile data_ov027_02113be8;
 extern ClsnFile data_ov027_02113be0;
@@ -116,7 +116,7 @@ int daObjSlIceBlock_c::InitResources() {
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
         mMeshCollider.SetFile((KCL_File *)data_ov027_02113be0.filePtr, mClsnMat, 0x1000, mAngle.y,
-                              data_ov027_02113108);
+                              sObjSlIceBlockClps);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
         mMeshCollider.edgeContacts = false;
         mMeshCollider.Enable(this);

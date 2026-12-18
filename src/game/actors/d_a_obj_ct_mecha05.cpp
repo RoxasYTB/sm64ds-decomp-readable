@@ -48,7 +48,7 @@ enum daObjCtMecha05_c_AssetId {
 extern ModelFile TTC_MovingBar_ModelFile;
 extern ClsnFile TTC_MovingBar_ClsnFile;
 
-extern u8 data_0209f2c0;
+extern u8 gClockTowerSetting;
 extern const s16 sTTCMovingBarDelays[4] = {
     55,
     30,
@@ -61,7 +61,7 @@ s8 sTTCMovingBarRandomDelays[4] = {
     55,
     100,
 };
-extern CLPS_Block data_ov035_02112258;
+extern CLPS_Block sObjCtMecha05Clps;
 
 /* CT_MECHA05 is the literal ROM registry ID. The g_profile spelling is a
  * lineage-supported reconstruction. The descriptor is at ov065:0x0211d290. */
@@ -84,7 +84,7 @@ int daObjCtMecha05_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(TTC_MovingBar_ClsnFile);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, data_ov035_02112258);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, sObjCtMecha05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetClipRadius(0x1c0000);
     mMeshCollider.SetClipOffsetY(0x1000);
@@ -92,7 +92,7 @@ int daObjCtMecha05_c::InitResources() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mStateTimer = sTTCMovingBarDelays[data_0209f2c0];
+    mStateTimer = sTTCMovingBarDelays[gClockTowerSetting];
 
     Vector3 position;
     position.x = mPos.x;
@@ -112,7 +112,7 @@ int daObjCtMecha05_c::InitResources() {
 /* mHorzSpeed is reused here as a fix12 travel accumulator rather than a
  * physical speed. */
 int daObjCtMecha05_c::Behavior() {
-    if (data_0209f2c0 == 3) {
+    if (gClockTowerSetting == 3) {
         int ang;
         /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
@@ -133,7 +133,7 @@ int daObjCtMecha05_c::Behavior() {
     case 0:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
-        if (data_0209f2c0 == 2) {
+        if (gClockTowerSetting == 2) {
             int v = (u16)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
             if (v % 2 == 0) {
                 mStateTimer = v % 100 + 20;
@@ -174,7 +174,7 @@ int daObjCtMecha05_c::Behavior() {
         else
             delta = FX_MUL(m, 0x2599);
         mHorzSpeed += delta;
-        if (data_0209f2c0 != 2)
+        if (gClockTowerSetting != 2)
             break;
         if (FX_MUL(mTravel, mPrevTravel) >= 0)
             break;
@@ -211,7 +211,7 @@ void daObjCtMecha05_c::ResetToHome() {
     mPos.y = mHomePos.y;
     mPos.z = mHomePos.z;
 
-    u8 setting = data_0209f2c0;
+    u8 setting = gClockTowerSetting;
     mStateTimer = sTTCMovingBarDelays[setting];
     if (setting != 2)
         return;

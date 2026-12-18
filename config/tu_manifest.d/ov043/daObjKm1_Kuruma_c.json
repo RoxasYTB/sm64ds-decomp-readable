@@ -632,7 +632,7 @@
       "source": "0x02112420",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov043_02111b80",
+      "symbol": "sObjKm1KurumaClps",
       "addend": 0,
       "target_module": "ov043",
       "target_address": "0x02111b80"

@@ -10,9 +10,11 @@
  *   load would reverse the bytes.
  *
  * Fifteen category loaders, then LoadObjects, then
- * dScStage_c::LoadClsnAndObjects. ov002 .text 0x020fe190..0x020fea4c.
+ * dScStage_c::LoadClsnAndObjects.
  */
 #include "KuppaScript.h"
+#include "GameMode.h"
+#include "ProfileId.h"
 #include "decl_common.h"
 
 #include "LVL_Overlay.h"
@@ -45,7 +47,7 @@ extern void *gUnusedType13Objs;
 extern daPly_c *gPlayers[];
 extern u8 data_0209fc5c[];
 extern unsigned int gStarCameraSettings;
-extern u8 data_02092128[];
+extern u8 gPlayerCharacters[];
 
 /* The loaders' lookup tables, all ov002 .data. sEntranceWipes is the
  * fader wipe per entrance kind (negative: none). sDoorVariants and
@@ -69,40 +71,364 @@ u8 sDoorVariants[] = {
     0, 0, 1, 2, 4, 6, 7, 8, 14, 0, 1, 2, 3, 3, 5, 15, 16, 17, 18, 9, 10, 11, 12, 13,
 };
 
-/* Actor id for each door type: CH_ROOM, DOOR, or STAR_GATE. */
+/* Actor profile for each door type (the number after each row). */
 u16 sDoorActorIds[] = {
-    0x15c, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x162, 0x162, 0x162,
-    0x162, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161, 0x161,
+    PROFILE_CH_ROOM, /* 0 */
+    PROFILE_DOOR, /* 1 */
+    PROFILE_DOOR, /* 2 */
+    PROFILE_DOOR, /* 3 */
+    PROFILE_DOOR, /* 4 */
+    PROFILE_DOOR, /* 5 */
+    PROFILE_DOOR, /* 6 */
+    PROFILE_DOOR, /* 7 */
+    PROFILE_DOOR, /* 8 */
+    PROFILE_STAR_GATE, /* 9 */
+    PROFILE_STAR_GATE, /* 10 */
+    PROFILE_STAR_GATE, /* 11 */
+    PROFILE_STAR_GATE, /* 12 */
+    PROFILE_DOOR, /* 13 */
+    PROFILE_DOOR, /* 14 */
+    PROFILE_DOOR, /* 15 */
+    PROFILE_DOOR, /* 16 */
+    PROFILE_DOOR, /* 17 */
+    PROFILE_DOOR, /* 18 */
+    PROFILE_DOOR, /* 19 */
+    PROFILE_DOOR, /* 20 */
+    PROFILE_DOOR, /* 21 */
+    PROFILE_DOOR, /* 22 */
+    PROFILE_DOOR, /* 23 */
 };
 
-/* Level object id to actor id. Index 0x1ff is the minimap-change sentinel. */
+/* Level object id (the number after each row) to actor profile. The rows
+ * left as numbers are profile ids ProfileId.h leaves out. Index 0x1ff is the
+ * minimap-change sentinel. */
 u16 sObjToActorIdTable[] = {
-    0x0bf, 0x0aa, 0x0ab, 0x0ac, 0x0ad, 0x0ae, 0x0af, 0x01d, 0x01e, 0x01f, 0x0db, 0x14d, 0x01c,
-    0x0dc, 0x0dd, 0x0c8, 0x0c9, 0x0ca, 0x0c6, 0x0ce, 0x0b5, 0x0cb, 0x0cc, 0x00f, 0x010, 0x013,
-    0x132, 0x01a, 0x0c2, 0x00e, 0x014, 0x015, 0x016, 0x017, 0x018, 0x019, 0x01b, 0x120, 0x121,
-    0x122, 0x117, 0x11e, 0x133, 0x00b, 0x00c, 0x028, 0x043, 0x044, 0x151, 0x114, 0x0cf, 0x029,
-    0x0d0, 0x157, 0x158, 0x150, 0x0bd, 0x0df, 0x0f9, 0x0fa, 0x0b1, 0x0b2, 0x0b3, 0x0b4, 0x0a4,
-    0x0a5, 0x0a1, 0x0d1, 0x0d2, 0x0d3, 0x041, 0x09e, 0x09f, 0x0a0, 0x0b6, 0x0b7, 0x0b8, 0x127,
-    0x128, 0x129, 0x0b9, 0x0ba, 0x0a6, 0x0a7, 0x11d, 0x0e1, 0x06c, 0x06d, 0x06e, 0x06f, 0x070,
-    0x071, 0x072, 0x073, 0x074, 0x075, 0x076, 0x077, 0x078, 0x079, 0x07a, 0x057, 0x058, 0x055,
-    0x056, 0x059, 0x05a, 0x05b, 0x07b, 0x07c, 0x07d, 0x07e, 0x07f, 0x080, 0x081, 0x084, 0x05c,
-    0x066, 0x068, 0x069, 0x06a, 0x06b, 0x05e, 0x05f, 0x060, 0x061, 0x062, 0x063, 0x064, 0x065,
-    0x046, 0x047, 0x048, 0x049, 0x04a, 0x04b, 0x04c, 0x04d, 0x050, 0x051, 0x052, 0x053, 0x054,
-    0x0c4, 0x0c5, 0x0e2, 0x0ff, 0x104, 0x109, 0x105, 0x106, 0x107, 0x0c1, 0x10a, 0x067, 0x10b,
-    0x10c, 0x100, 0x101, 0x102, 0x103, 0x10e, 0x110, 0x111, 0x112, 0x113, 0x0e3, 0x124, 0x125,
-    0x126, 0x0e6, 0x040, 0x0e7, 0x027, 0x085, 0x086, 0x087, 0x089, 0x08a, 0x038, 0x039, 0x03a,
-    0x03b, 0x03c, 0x03d, 0x03e, 0x12a, 0x12b, 0x12c, 0x0e8, 0x0de, 0x12d, 0x12e, 0x12f, 0x130,
-    0x131, 0x02a, 0x02b, 0x02c, 0x02d, 0x02e, 0x02f, 0x030, 0x031, 0x032, 0x033, 0x034, 0x036,
-    0x035, 0x037, 0x042, 0x08b, 0x08c, 0x08d, 0x08e, 0x08f, 0x090, 0x091, 0x092, 0x093, 0x094,
-    0x095, 0x096, 0x098, 0x099, 0x09a, 0x09b, 0x09c, 0x022, 0x03f, 0x0e9, 0x020, 0x021, 0x083,
-    0x0e4, 0x09d, 0x11c, 0x0bb, 0x0e5, 0x0ea, 0x0d7, 0x0d8, 0x135, 0x11f, 0x0eb, 0x0c0, 0x045,
-    0x0ec, 0x136, 0x137, 0x0ed, 0x0ee, 0x0ef, 0x0f0, 0x10d, 0x04e, 0x04f, 0x0a8, 0x0a9, 0x138,
-    0x139, 0x0f2, 0x13a, 0x13b, 0x13c, 0x13d, 0x13e, 0x13f, 0x140, 0x141, 0x142, 0x143, 0x144,
-    0x024, 0x025, 0x026, 0x082, 0x11a, 0x11b, 0x0b0, 0x0f8, 0x0bc, 0x0cd, 0x0d4, 0x011, 0x012,
-    0x145, 0x147, 0x148, 0x0d5, 0x0d9, 0x0da, 0x00d, 0x152, 0x146, 0x153, 0x154, 0x155, 0x156,
-    0x0a2, 0x0a3, 0x0be, 0x115, 0x023, 0x149, 0x00a, 0x14a, 0x0d6, 0x163, 0x164, 0x0f3, 0x0f4,
-    0x0fb, 0x0fc, 0x0fd, 0x165, 0x166, 0x0f5, 0x0f6, 0x0f7, 0x134, 0x119, 0x0c3, 0x15e, 0x15f,
-    0x167,
+    PROFILE_PLAYER, /* 0 */
+    PROFILE_EWB_ICE_A, /* 1 */
+    PROFILE_EWB_ICE_B, /* 2 */
+    PROFILE_EWB_ICE_C, /* 3 */
+    PROFILE_EWM_ICE_BLOCK, /* 4 */
+    0x0ae, /* 5 */
+    PROFILE_EMM_YUKA, /* 6 */
+    PROFILE_UPDOWN_LIFT, /* 7 */
+    PROFILE_HS_UPDOWN_LIFT, /* 8 */
+    PROFILE_PATH_LIFT, /* 9 */
+    PROFILE_WANWAN, /* 10 */
+    PROFILE_CAMERA_TAG, /* 11 */
+    PROFILE_SEESAW, /* 12 */
+    PROFILE_IRONBALL, /* 13 */
+    PROFILE_GORO_ROCK, /* 14 */
+    PROFILE_KURIBO, /* 15 */
+    PROFILE_KURIBO_S, /* 16 */
+    PROFILE_KURIBO_L, /* 17 */
+    PROFILE_KURIKING, /* 18 */
+    PROFILE_BOMBHEI, /* 19 */
+    PROFILE_RED_BOMBHEI, /* 20 */
+    PROFILE_NOKONOKO, /* 21 */
+    PROFILE_NOKONOKO_S, /* 22 */
+    PROFILE_BLOCK_L, /* 23 */
+    PROFILE_DP_BLOCK_L, /* 24 */
+    PROFILE_SW_BLOCK_L, /* 25 */
+    PROFILE_POWER_UP_ITEM, /* 26 */
+    PROFILE_HATENA_SWITCH, /* 27 */
+    PROFILE_BLOCK_S, /* 28 */
+    PROFILE_CANNON_SHUTTER, /* 29 */
+    PROFILE_HATENA_BLOCK, /* 30 */
+    PROFILE_ITEM_BLOCK, /* 31 */
+    PROFILE_VS_ITEM_BLOCK, /* 32 */
+    PROFILE_CAP_BLOCK_M, /* 33 */
+    PROFILE_CAP_BLOCK_W, /* 34 */
+    PROFILE_CAP_BLOCK_L, /* 35 */
+    PROFILE_PILE, /* 36 */
+    PROFILE_COIN, /* 37 */
+    PROFILE_RED_COIN, /* 38 */
+    PROFILE_BLUE_COIN, /* 39 */
+    PROFILE_KOOPA, /* 40 */
+    PROFILE_TREE, /* 41 */
+    PROFILE_PICTURE_GATE, /* 42 */
+    PROFILE_HANSWITCH, /* 43 */
+    PROFILE_STAR_SWITCH, /* 44 */
+    PROFILE_SWITCHDOOR, /* 45 */
+    PROFILE_CV_SHUTTER, /* 46 */
+    PROFILE_CV_NEWS_LIFT, /* 47 */
+    PROFILE_WANWAN2, /* 48 */
+    PROFILE_ONEUPKINOKO, /* 49 */
+    PROFILE_CANNON, /* 50 */
+    PROFILE_WANWAN_SHUTTER, /* 51 */
+    PROFILE_WATERBOMB, /* 52 */
+    PROFILE_SBIRD, /* 53 */
+    PROFILE_FISH, /* 54 */
+    PROFILE_BUTTERFLY, /* 55 */
+    PROFILE_BOMBKING, /* 56 */
+    PROFILE_SNOWMAN, /* 57 */
+    PROFILE_PIANO, /* 58 */
+    PROFILE_PAKUN, /* 59 */
+    PROFILE_STAR_CAMERA, /* 60 */
+    PROFILE_STAR, /* 61 */
+    PROFILE_SILVER_STAR, /* 62 */
+    PROFILE_STARBASE, /* 63 */
+    PROFILE_BATAN, /* 64 */
+    PROFILE_BATANKING, /* 65 */
+    PROFILE_DOSUN, /* 66 */
+    PROFILE_TERESA, /* 67 */
+    PROFILE_BOSS_TERESA, /* 68 */
+    PROFILE_ICON_TERESA, /* 69 */
+    PROFILE_KAIDAN, /* 70 */
+    PROFILE_BOOKSHELF, /* 71 */
+    PROFILE_MERRYGOROUND, /* 72 */
+    PROFILE_TERESAPIT, /* 73 */
+    PROFILE_PL_CLOSET, /* 74 */
+    PROFILE_KANBAN, /* 75 */
+    PROFILE_TATEFUDA, /* 76 */
+    PROFILE_ICE_BOARD, /* 77 */
+    PROFILE_WAKAME, /* 78 */
+    PROFILE_HEART, /* 79 */
+    PROFILE_KINOPIO, /* 80 */
+    PROFILE_PEACH_PRINCESS, /* 81 */
+    PROFILE_KOOPA2BG, /* 82 */
+    PROFILE_KOOPA3BG, /* 83 */
+    PROFILE_SHELL, /* 84 */
+    PROFILE_SHARK, /* 85 */
+    PROFILE_CT_MECHA01, /* 86 */
+    PROFILE_CT_MECHA02, /* 87 */
+    PROFILE_CT_MECHA03, /* 88 */
+    PROFILE_CT_MECHA04L, /* 89 */
+    PROFILE_CT_MECHA04S, /* 90 */
+    PROFILE_CT_MECHA05, /* 91 */
+    PROFILE_CT_MECHA06, /* 92 */
+    PROFILE_CT_MECHA07, /* 93 */
+    PROFILE_CT_MECHA08A, /* 94 */
+    PROFILE_CT_MECHA08B, /* 95 */
+    PROFILE_CT_MECHA09, /* 96 */
+    PROFILE_CT_MECHA10, /* 97 */
+    PROFILE_CT_MECHA11, /* 98 */
+    0x079, /* 99 */
+    PROFILE_CT_MECHA12S, /* 100 */
+    PROFILE_DP_BROCK, /* 101 */
+    PROFILE_DP_LIFT, /* 102 */
+    PROFILE_DL_PYRAMID, /* 103 */
+    PROFILE_DL_PYRAMID_DUMMY, /* 104 */
+    0x059, /* 105 */
+    PROFILE_WL_SUBMARINE, /* 106 */
+    PROFILE_WL_KOOPA_SHUTTER, /* 107 */
+    PROFILE_RC_DORIFU, /* 108 */
+    PROFILE_RC_RIFT01, /* 109 */
+    PROFILE_RC_HANE, /* 110 */
+    PROFILE_RC_TIKUWA, /* 111 */
+    PROFILE_RC_BURANKO, /* 112 */
+    PROFILE_RC_SEESAW, /* 113 */
+    PROFILE_RC_KAITEN, /* 114 */
+    PROFILE_RC_GURUGURU, /* 115 */
+    PROFILE_SL_ICEBLOCK, /* 116 */
+    PROFILE_HM_MARUTA, /* 117 */
+    0x068, /* 118 */
+    PROFILE_TT_WATER, /* 119 */
+    PROFILE_TD_FUTA, /* 120 */
+    PROFILE_TD_WATER, /* 121 */
+    PROFILE_WC_UKISIMA, /* 122 */
+    PROFILE_WC_OBJ01, /* 123 */
+    PROFILE_WC_OBJ02, /* 124 */
+    PROFILE_WC_OBJ03, /* 125 */
+    PROFILE_WC_OBJ04, /* 126 */
+    PROFILE_WC_OBJ05, /* 127 */
+    PROFILE_WC_OBJ06, /* 128 */
+    PROFILE_WC_MIZU, /* 129 */
+    PROFILE_FL_MARUTA, /* 130 */
+    PROFILE_FL_RING, /* 131 */
+    PROFILE_FL_GURA, /* 132 */
+    PROFILE_FL_LONDON, /* 133 */
+    PROFILE_FL_BLOCK, /* 134 */
+    PROFILE_FL_UKIYUKA, /* 135 */
+    PROFILE_FL_UKIYUKA_L, /* 136 */
+    PROFILE_FL_SEESAW, /* 137 */
+    PROFILE_FL_KOMA_D, /* 138 */
+    PROFILE_FL_KOMA_U, /* 139 */
+    PROFILE_FL_UKI_KI, /* 140 */
+    PROFILE_FL_KUZURE, /* 141 */
+    PROFILE_FM_BATTAN, /* 142 */
+    PROFILE_LAVA, /* 143 */
+    PROFILE_WATERFALL, /* 144 */
+    PROFILE_MANTA, /* 145 */
+    PROFILE_SPIDER, /* 146 */
+    PROFILE_TOGEZO, /* 147 */
+    PROFILE_JUGEM, /* 148 */
+    PROFILE_GAMAGUCHI, /* 149 */
+    PROFILE_EYEKUN, /* 150 */
+    PROFILE_EYEKUN_BOSS, /* 151 */
+    PROFILE_BATTA_BLOCK, /* 152 */
+    PROFILE_BIRIKYU, /* 153 */
+    PROFILE_HM_BASKET, /* 154 */
+    PROFILE_MONKEY_THIEF, /* 155 */
+    PROFILE_MONKEY_STAR, /* 156 */
+    PROFILE_PENGUIN_BABY, /* 157 */
+    PROFILE_PENGUIN_MOTHER, /* 158 */
+    PROFILE_PENGUIN_DEFENDER, /* 159 */
+    PROFILE_PENGUIN_RACER, /* 160 */
+    PROFILE_KERONPA, /* 161 */
+    PROFILE_BIG_SNOWMAN, /* 162 */
+    PROFILE_BIG_SNOWMAN_HEAD, /* 163 */
+    PROFILE_BIG_SNOWMAN_BODY, /* 164 */
+    PROFILE_SNOWMAN_BREATH, /* 165 */
+    PROFILE_PUKUPUKU, /* 166 */
+    PROFILE_CLOCK_SHORT, /* 167 */
+    PROFILE_CLOCK_LONG, /* 168 */
+    PROFILE_CLOCK_HURIKO, /* 169 */
+    PROFILE_MENBO, /* 170 */
+    PROFILE_CASKET, /* 171 */
+    PROFILE_HYUHYU, /* 172 */
+    PROFILE_BOMB_SEESAW, /* 173 */
+    PROFILE_KM1_SEESAW, /* 174 */
+    0x086, /* 175 */
+    PROFILE_KM1_UKISHIMA, /* 176 */
+    PROFILE_KM1_KURUMAJIKU, /* 177 */
+    PROFILE_KM1_DERU, /* 178 */
+    PROFILE_KI_FUNE, /* 179 */
+    PROFILE_KI_FUNE_UP, /* 180 */
+    PROFILE_KI_HASIRA, /* 181 */
+    PROFILE_KI_HASIRA_DAI, /* 182 */
+    PROFILE_KI_ITA, /* 183 */
+    PROFILE_KI_IWA, /* 184 */
+    PROFILE_KS_MIZU, /* 185 */
+    PROFILE_DOKAN, /* 186 */
+    PROFILE_YAJIRUSI_L, /* 187 */
+    PROFILE_YAJIRUSI_R, /* 188 */
+    PROFILE_PROPELLER_HEYHO, /* 189 */
+    PROFILE_KILLER, /* 190 */
+    PROFILE_KB1_BILLBOARD, /* 191 */
+    PROFILE_HS_MOON, /* 192 */
+    PROFILE_HS_STAR, /* 193 */
+    PROFILE_HS_Y_STAR, /* 194 */
+    PROFILE_HS_B_STAR, /* 195 */
+    PROFILE_BK_BILLBOARD, /* 196 */
+    PROFILE_BK_KILLER_DAI, /* 197 */
+    PROFILE_BK_BOTAOSI, /* 198 */
+    PROFILE_BK_DOWN_B, /* 199 */
+    PROFILE_BK_FUTA, /* 200 */
+    PROFILE_BK_KABE01, /* 201 */
+    PROFILE_BK_KABE00, /* 202 */
+    PROFILE_BK_TOWER, /* 203 */
+    PROFILE_BK_UKISIMA, /* 204 */
+    PROFILE_BK_ROTEBAR, /* 205 */
+    PROFILE_BK_LIFT01, /* 206 */
+    PROFILE_BK_DOSSUNBAR_S, /* 207 */
+    PROFILE_BK_DOSSUNBAR_L, /* 208 */
+    PROFILE_BK_TRANSBAR, /* 209 */
+    PROFILE_TH_DOWN_B, /* 210 */
+    PROFILE_KM2_KUZURE, /* 211 */
+    PROFILE_KM2_AGARU, /* 212 */
+    PROFILE_KM2_GURA, /* 213 */
+    PROFILE_KM2_AMI_BOU, /* 214 */
+    PROFILE_KM2_YOKOSEESAW, /* 215 */
+    PROFILE_KM2_SUSUMU, /* 216 */
+    PROFILE_KM2_UKISHIMA, /* 217 */
+    PROFILE_KM2_RIFUT02, /* 218 */
+    PROFILE_KM2_RIFUT01, /* 219 */
+    PROFILE_KM2_NOBIRU, /* 220 */
+    PROFILE_KM3_SEESAW, /* 221 */
+    PROFILE_KM3_YOKOSEESAW, /* 222 */
+    PROFILE_KM3_KURUMAJIKU, /* 223 */
+    PROFILE_KM3_DORIFU, /* 224 */
+    PROFILE_KM3_DERU01, /* 225 */
+    PROFILE_KM3_DERU02, /* 226 */
+    0x09c, /* 227 */
+    PROFILE_C0_SWITCH, /* 228 */
+    PROFILE_SM_LIFT, /* 229 */
+    PROFILE_PROPELLER_HEYHO_FIRE, /* 230 */
+    PROFILE_UDLIFT_TERESA, /* 231 */
+    PROFILE_UDLIFT, /* 232 */
+    PROFILE_RC_RIFT02, /* 233 */
+    0x0e4, /* 234 */
+    PROFILE_KM3_LIFT, /* 235 */
+    PROFILE_KIRAI, /* 236 */
+    PROFILE_MIP, /* 237 */
+    PROFILE_OBJ_MIP_KEY, /* 238 */
+    PROFILE_OWL, /* 239 */
+    PROFILE_DONKETU, /* 240 */
+    PROFILE_BOSS_DONKETU, /* 241 */
+    PROFILE_ONIMASU, /* 242 */
+    PROFILE_BAR, /* 243 */
+    PROFILE_C_JUGEM, /* 244 */
+    PROFILE_PUSHBLOCK, /* 245 */
+    PROFILE_FL_AMILIFT, /* 246 */
+    PROFILE_YUREI_MUCHO, /* 247 */
+    PROFILE_CHOROPU, /* 248 */
+    PROFILE_CHORO_ROCK, /* 249 */
+    PROFILE_BASABASA, /* 250 */
+    PROFILE_POPOI, /* 251 */
+    PROFILE_JANGO, /* 252 */
+    PROFILE_SANBO, /* 253 */
+    PROFILE_OBJ_MARIO_CAP, /* 254 */
+    PROFILE_FL_PUZZLE, /* 255 */
+    PROFILE_FL_COIN, /* 256 */
+    PROFILE_DOSSY, /* 257 */
+    PROFILE_DOSSY_CAP, /* 258 */
+    PROFILE_HUWAHUWA, /* 259 */
+    PROFILE_SLIDE_BOX, /* 260 */
+    PROFILE_MORAY, /* 261 */
+    PROFILE_OBJ_KUMO, /* 262 */
+    PROFILE_OBJ_SHELL, /* 263 */
+    PROFILE_OBJ_RED_FIRE, /* 264 */
+    PROFILE_OBJ_BLUE_FIRE, /* 265 */
+    PROFILE_OBJ_FLAMETHROWER, /* 266 */
+    PROFILE_KINOKO_CREATE_TAG, /* 267 */
+    PROFILE_KINOKO_TAG, /* 268 */
+    PROFILE_BLK_OKINOKO_TAG, /* 269 */
+    PROFILE_BLK_SKINOKO_TAG, /* 270 */
+    PROFILE_BLK_GNSHELL_TAG, /* 271 */
+    PROFILE_BLK_SLVSTAR_TAG, /* 272 */
+    0x024, /* 273 */
+    PROFILE_C1_HIKARI, /* 274 */
+    PROFILE_C1_PEACH, /* 275 */
+    PROFILE_RC_CARPET, /* 276 */
+    PROFILE_OBJ_KEY, /* 277 */
+    PROFILE_LAST_STAR, /* 278 */
+    PROFILE_IWANTE, /* 279 */
+    PROFILE_HANACHAN, /* 280 */
+    PROFILE_RACE_NOKO, /* 281 */
+    PROFILE_RACE_FLAG, /* 282 */
+    PROFILE_T_BASKET, /* 283 */
+    PROFILE_BLOCK_LL, /* 284 */
+    PROFILE_ICE_BLOCK_LL, /* 285 */
+    PROFILE_SHOOT_BOOK, /* 286 */
+    PROFILE_KILLER_BOOK, /* 287 */
+    PROFILE_BOOK_GENERATOR, /* 288 */
+    PROFILE_BOOK_SWITCH, /* 289 */
+    PROFILE_ICE_DONKETU, /* 290 */
+    PROFILE_KING_DONKETU, /* 291 */
+    PROFILE_TREASURE_BOX, /* 292 */
+    PROFILE_MC_WATER, /* 293 */
+    PROFILE_CHAIR, /* 294 */
+    0x153, /* 295 */
+    PROFILE_MC_DODAI, /* 296 */
+    PROFILE_MC_HAZAD, /* 297 */
+    PROFILE_MC_FLAG, /* 298 */
+    PROFILE_DONKAKU, /* 299 */
+    PROFILE_DONGURU, /* 300 */
+    PROFILE_HOLHEI, /* 301 */
+    PROFILE_SCALEUP_KINOKO, /* 302 */
+    PROFILE_C0_WATER, /* 303 */
+    PROFILE_SECRET_COIN, /* 304 */
+    PROFILE_BC_SWITCH, /* 305 */
+    PROFILE_OBJ_NUMBER, /* 306 */
+    PROFILE_BUBBLE, /* 307 */
+    PROFILE_STAR_CREATE, /* 308 */
+    PROFILE_SLIDER_MANAGER, /* 309 */
+    PROFILE_OBJ_VOLCANO_CANNON, /* 310 */
+    PROFILE_WATER_RING, /* 311 */
+    PROFILE_FIREPAKUN, /* 312 */
+    PROFILE_FIREPAKUN_S, /* 313 */
+    PROFILE_PAKUN2, /* 314 */
+    PROFILE_ENEMY_SWITCH, /* 315 */
+    PROFILE_ENEMY_CREATE, /* 316 */
+    PROFILE_WATER_HAKIDASI, /* 317 */
+    PROFILE_WATER_TATUMAKI, /* 318 */
+    PROFILE_WATER_SUIKOMI, /* 319 */
+    PROFILE_TORNADO, /* 320 */
+    PROFILE_FIRERING, /* 321 */
+    PROFILE_LUIGI, /* 322 */
+    PROFILE_SET_SE, /* 323 */
+    PROFILE_MUGEN_BGM, /* 324 */
+    PROFILE_SOUND_OBJ, /* 325 */
 };
 }
 
@@ -129,7 +455,8 @@ static inline int IsGameMode(int mode) {
 
 /* Game mode 0 with bit 0x80 of the current file's flags2 clear. */
 static inline int IntroAllowed() {
-    return IsGameMode(0) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
+    return IsGameMode(GAME_MODE_ADVENTURE) &&
+           (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0;
 }
 
 /* Spawn simple actors, or hand a minimap-change sentinel to
@@ -177,7 +504,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
     entry->SetEntranceObjs(table.count);
     entry += entranceIndex;
     entranceKind = 0;
-    int entranceId = 15;
+    int cameraParam = 15;
 
     for (u8 playerIndex = 0; playerIndex < gNumPlayers; entry++, playerIndex++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
@@ -186,8 +513,8 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
         entranceKind = (param >> 7) & 15;
 
         int savedCharacter = gSaveBlock.file.mCharacter;
-        int playerCharacter = data_02092128[playerIndex];
-        if (IsGameMode(1)) {
+        int playerCharacter = gPlayerCharacters[playerIndex];
+        if (IsGameMode(GAME_MODE_VS)) {
             savedCharacter = 3;
             playerCharacter = 3;
         }
@@ -204,12 +531,12 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
             gPlayers[playerIndex] = player;
 
         if (playerIndex == gLocalPlayerId)
-            entranceId = (entry->param >> 3) & 15;
+            cameraParam = (entry->param >> 3) & 15;
     }
 
-    gCamera = (dCamera_c *)dBase_c::Spawn(0x14c, gCurrentScene, entranceId, 0);
+    gCamera = (dCamera_c *)dBase_c::Spawn(PROFILE_CAMERA, gCurrentScene, cameraParam, 0);
 
-    if (IsGameMode(2))
+    if (IsGameMode(GAME_MODE_CASTLE_FALL))
         return;
 
     if (entranceKind >= 19)
@@ -221,14 +548,17 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
     StartEntranceFaderWipe(wipeType);
 }
 
+/* Records the level's path node table. */
 void LoadPathNodeObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     PathPtr::SetNodeTable(table.entries);
 }
 
+/* Records the level's path table. */
 void LoadPathObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     PathPtr::SetPathTable((PathDef *)table.entries, table.count);
 }
 
+/* Records the level's view objects. */
 void LoadViewObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetViewObjs(table.entries, table.count);
 }
@@ -243,14 +573,16 @@ void LoadTeleportSourceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 p
     for (s32 objectIndex = 0; objectIndex < table.count; objectIndex++, entry++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
 
-        dActor_c::Spawn(0x15b, entry->param, pos, 0, 0, -1);
+        dActor_c::Spawn(PROFILE_WARPKUN, entry->param, pos, 0, 0, -1);
     }
 }
 
+/* Records the level's teleport destinations; the WARPKUN sources read them. */
 void LoadTeleportDestObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetTeleportDestObjs(table.entries, table.count);
 }
 
+/* Records the level's fog objects. */
 void LoadFogObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetFogObjs((char *)table.entries, table.count);
 }
@@ -297,17 +629,19 @@ void LoadExitObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
         rot.x = -entry->rotX;
         rot.y = -entry->rotY;
 
-        dActor_c::Spawn(0x15d,
+        dActor_c::Spawn(PROFILE_CH_SCENE,
                         ((u32)entry->param[0] << 24) | ((u32)entry->param[1] << 16) |
                             ((u32)entry->param[2] << 8) | (u32)entry->param[3],
                         pos, (const Vector3_16 *)&rot, -1, -1);
     }
 }
 
+/* Records the level's minimap tile objects. */
 void LoadMinimapTileObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetMinimapTileObjs((unsigned short *)table.entries, table.count);
 }
 
+/* Records the level's minimap scale objects. */
 void LoadMinimapScaleObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
     SetMinimapScaleObjs((short *)table.entries, table.count);
 }
@@ -369,7 +703,7 @@ void dScStage_c::LoadClsnAndObjects(LVL_Overlay &overlay, u32 entranceIndex,
         KCL_File *collisionFile = static_cast<KCL_File *>(LoadFile(overlay.kclFileId));
         dBgW_Kc::UpdateFileOffsets(*collisionFile);
         meshCollider.SetFile(collisionFile, *overlay.clps);
-        func_0202a850(meshCollider.GetOctreeOriginY(), meshCollider.GetUnkOctreeY());
+        SetLevelHeightBounds(meshCollider.GetOctreeOriginY(), meshCollider.GetUnkOctreeY());
         meshCollider.Enable(0);
     }
 
@@ -385,10 +719,10 @@ void dScStage_c::LoadClsnAndObjects(LVL_Overlay &overlay, u32 entranceIndex,
     int continuedKuppaScript = KuppaScript::ContinueIfNecessary();
     bool playIntro = IntroAllowed() && continuedKuppaScript == 0;
 
-    if (!IsGameMode(2)) {
-        dBase_c::Spawn(0x14f, gCurrentScene, 0, 0);
+    if (!IsGameMode(GAME_MODE_CASTLE_FALL)) {
+        dBase_c::Spawn(PROFILE_MAP, gCurrentScene, 0, 0);
         if (!playIntro)
-            dBase_c::Spawn(0x14e, gCurrentScene, 0, 0);
+            dBase_c::Spawn(PROFILE_METER, gCurrentScene, 0, 0);
     }
 
     if (playIntro)

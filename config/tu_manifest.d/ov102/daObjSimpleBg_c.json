@@ -1400,7 +1400,7 @@
       "source": "0x0214e1cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02112c58",
+      "symbol": "sSnowSliderArea0Star7Objects",
       "addend": 0,
       "target_module": "overlays(9,10,19,22,24,25,27,35,36,45,56)",
       "target_address": "0x02112c58"
@@ -1430,7 +1430,7 @@
       "source": "0x0214e1c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02112c18",
+      "symbol": "sSnowSliderArea0Star3Objects",
       "addend": 0,
       "target_module": "overlays(9,10,19,22,24,25,27,35,36,45,56)",
       "target_address": "0x02112c18"

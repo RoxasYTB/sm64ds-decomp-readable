@@ -1,117 +1,133 @@
+/* Stage data of level 38, "Koopa2 Boss" in the debug stage select (files
+ * data/stage/koopa2_boss/: the Bowser in the Fire Sea fight). The level record
+ * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
+ * its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KOOPA2_BOSS_ALL_BMD = 0x0777,
+    ASSET_KOOPA2_BOSS_KCL = 0x0775,
+    ASSET_KOOPA2_BOSS_ICG_BIN = 0x0778,
+    ASSET_KOOPA2_BOSS_ICL_BIN = 0x0779,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const u16 data_ov046_021111a0[2];
-extern const fx32 data_ov046_021111a4[1];
-extern const BTAMaterialRecord data_ov046_021111a8[1];
-extern const fx32 data_ov046_021111c4[201];
-extern u16 data_ov046_02111500[1];
-extern char data_ov046_02111504[6];
-extern u8 data_ov046_0211150c[8];
-extern ObjTable data_ov046_02111514;
-extern ObjTable data_ov046_0211151c;
-extern ObjSubTable data_ov046_02111524[1];
-extern Area data_ov046_0211152c[1];
-extern ViewEntry data_ov046_02111538[1];
-extern BTA_File data_ov046_02111548;
-extern LevelRec data_ov046_02111560;
-extern CLPS_Block data_ov046_0211157c;
-extern ObjSubTable data_ov046_0211159c[4];
-extern CLPS_Block data_ov046_021115bc;
-extern StandardEntry data_ov046_021115dc[4];
-extern StandardEntry data_ov046_0211161c[11];
+extern const u16 sKoopa2BossArea0TexAnimRotations[2];
+extern const fx32 sKoopa2BossArea0TexAnimScales[1];
+extern const BTAMaterialRecord sKoopa2BossArea0TexAnimMaterials[1];
+extern const fx32 sKoopa2BossArea0TexAnimTranslations[201];
+extern u16 sKoopa2BossMinimapTiles[1];
+extern char sKoopa2BossArea0TexAnimMaterialName[6];
+extern u8 sKoopa2BossFog[8];
+extern ObjTable sKoopa2BossObjTable;
+extern ObjTable sKoopa2BossArea0ObjTable;
+extern ObjSubTable sKoopa2BossArea0ObjSubTables[1];
+extern Area sKoopa2BossAreas[1];
+extern ViewEntry sKoopa2BossViews[1];
+extern BTA_File sKoopa2BossArea0TexAnim;
+extern LevelRec sKoopa2BossLevelInfo;
+extern CLPS_Block sKoopa2BossClps;
+extern ObjSubTable sKoopa2BossObjSubTables[4];
+extern CLPS_Block sKpa2BgClps;
+extern StandardEntry sKoopa2BossEntrances[4];
+extern StandardEntry sKoopa2BossArea0Objects[11];
 
-u16 data_ov046_02111500[1] = {0x0776};
+u16 sKoopa2BossMinimapTiles[1] = {0x0776};
 
-const u16 data_ov046_021111a0[2] = {
+const u16 sKoopa2BossArea0TexAnimRotations[2] = {
     0x0000,
     0x0000,
 };
 
-const fx32 data_ov046_021111a4[1] = {0x00001000};
+const fx32 sKoopa2BossArea0TexAnimScales[1] = {0x00001000};
 
-char data_ov046_02111504[] = "yogan";
+char sKoopa2BossArea0TexAnimMaterialName[] = "yogan";
 
-ObjTable data_ov046_02111514 = {0x0004, {0x00, 0x00}, &data_ov046_0211159c[0]};
+ObjTable sKoopa2BossObjTable = {0x0004, {0x00, 0x00}, &sKoopa2BossObjSubTables[0]};
 
-ObjSubTable data_ov046_02111524[1] = {{0x00, 0x0b, {0x00, 0x00}, &data_ov046_0211161c[0]}};
+ObjSubTable sKoopa2BossArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 11, {0, 0}, &sKoopa2BossArea0Objects[0]},
+};
 
-ObjTable data_ov046_0211151c = {0x0001, {0x00, 0x00}, &data_ov046_02111524[0]};
+ObjTable sKoopa2BossArea0ObjTable = {0x0001, {0x00, 0x00}, &sKoopa2BossArea0ObjSubTables[0]};
 
-u8 data_ov046_0211150c[8] = {
+u8 sKoopa2BossFog[8] = {
     0x01, 0xff, 0x00, 0x00, 0x4c, 0x1d, 0x40, 0x9c,
 };
 
-Area data_ov046_0211152c[1] = {
-    {(struct ObjTable *)&data_ov046_0211151c, &data_ov046_02111548, 0x00, {0x00, 0xdc, 0x05}}};
+Area sKoopa2BossAreas[1] = {
+    {(struct ObjTable *)&sKoopa2BossArea0ObjTable, &sKoopa2BossArea0TexAnim, 0x00, {0x00, 0xdc, 0x05}}};
 
-ViewEntry data_ov046_02111538[1] = {
+ViewEntry sKoopa2BossViews[1] = {
     {0x07, 0xff, 0x0000, (s16)0xff06, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-BTA_File data_ov046_02111548 = {0x00c8,
+BTA_File sKoopa2BossArea0TexAnim = {0x00c8,
                                 0,
-                                (fx32 *)&data_ov046_021111a4[0],
-                                (u16 *)&data_ov046_021111a0[0],
-                                (fx32 *)&data_ov046_021111c4[0],
+                                (fx32 *)&sKoopa2BossArea0TexAnimScales[0],
+                                (u16 *)&sKoopa2BossArea0TexAnimRotations[0],
+                                (fx32 *)&sKoopa2BossArea0TexAnimTranslations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov046_021111a8[0]};
+                                (BTAMaterialRecord *)&sKoopa2BossArea0TexAnimMaterials[0]};
 
-LevelRec data_ov046_02111560 = {(struct CLPS_Block *)&data_ov046_0211157c,
-                                (struct ObjTable *)&data_ov046_02111514,
-                                0x0777,
-                                0x0775,
-                                0x0778,
-                                0x0779,
-                                (struct Area *)&data_ov046_0211152c[0],
+LevelRec sKoopa2BossLevelInfo = {(struct CLPS_Block *)&sKoopa2BossClps,
+                                (struct ObjTable *)&sKoopa2BossObjTable,
+                                ASSET_KOOPA2_BOSS_ALL_BMD,
+                                ASSET_KOOPA2_BOSS_KCL,
+                                ASSET_KOOPA2_BOSS_ICG_BIN,
+                                ASSET_KOOPA2_BOSS_ICL_BIN,
+                                (struct Area *)&sKoopa2BossAreas[0],
                                 0x01,
                                 0x00,
                                 0x0578,
                                 0x0000007f};
 
-const BTAMaterialRecord data_ov046_021111a8[1] = {{0xffff,
+const BTAMaterialRecord sKoopa2BossArea0TexAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov046_02111504[0],
+                                                   (char *)&sKoopa2BossArea0TexAnimMaterialName[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x00c8, 0x0001}}};
 
-CLPS_Block data_ov046_0211157c = {
+CLPS_Block sKoopa2BossClps = {
     0x53504c43,
     0x0008,
     0x0003,
     {{0x000b8fc0, 0x000000ff}, {0x01038fc0, 0x000000ff}, {0x0103bfc4, 0x000000ff}},
 };
 
-ObjSubTable data_ov046_0211159c[4] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov046_02111538[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov046_02111500[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov046_021115dc[0]},
-    {0x08, 0x01, {0x00, 0x00}, &data_ov046_0211150c[0]},
+ObjSubTable sKoopa2BossObjSubTables[4] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sKoopa2BossViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKoopa2BossMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKoopa2BossEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sKoopa2BossFog[0]},
 };
 
-CLPS_Block data_ov046_021115bc = {
+CLPS_Block sKpa2BgClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov046_021115dc[4] = {
+StandardEntry sKoopa2BossEntrances[4] = {
+    /* 0: from Koopa2 Map, sKoopa2MapExits[0] */
     {0x0000, 0x0000, 0x07d0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, 0x0000, 0x04b0, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, (s16)0xfe0c, 0x04b0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x04b0, (s16)0xfe0c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
 };
 
-StandardEntry data_ov046_0211161c[11] = {
+StandardEntry sKoopa2BossArea0Objects[11] = {
     {0x0028, (s16)0xfffd, 0x04b0, (s16)0xf967, 0x0000, 0x0000, 0x0000, 0x0001},
     {0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ec, 0x0000, 0x04b0, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -125,7 +141,7 @@ StandardEntry data_ov046_0211161c[11] = {
     {0x00ec, 0x09ab, 0x04b0, (s16)0xf655, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 data_ov046_021111c4[201] = {
+const fx32 sKoopa2BossArea0TexAnimTranslations[201] = {
     0x00000000, 0x00000000, 0x00000015, 0x00000029, 0x0000003e, 0x00000052, 0x00000067, 0x0000007b,
     0x00000090, 0x000000a5, 0x000000b9, 0x000000ce, 0x000000e2, 0x000000f7, 0x0000010c, 0x00000120,
     0x00000135, 0x00000149, 0x0000015e, 0x00000172, 0x00000187, 0x0000019c, 0x000001b0, 0x000001c5,

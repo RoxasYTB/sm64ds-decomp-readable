@@ -38,7 +38,7 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_trig.h"
 
 /* CLPS block the lift hands to its collider; the stage-map TU owns it. */
-extern CLPS_Block data_ov018_02112f48;
+extern CLPS_Block sObjSmLiftClps;
 
 extern "C" {
 int AngleDiff(int, int);
@@ -201,7 +201,7 @@ s32 daObjSm_Lift_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *kf = dBgW_Kc::LoadFile(gSmLiftCollisionFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x1000, mAngle.y, *(CLPS_Block *)&data_ov018_02112f48);
+    mMeshCollider.SetFile(kf, mClsnMat, 0x1000, mAngle.y, *(CLPS_Block *)&sObjSmLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mPauseTimer = 60;

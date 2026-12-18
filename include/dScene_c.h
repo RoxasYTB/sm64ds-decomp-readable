@@ -21,6 +21,15 @@ struct dFdBrightness_c;
    Memory::Deallocate, the same way fBase_c does. */
 extern "C" mHeap::Heap_t *GAME_HEAP_PTR;
 
+/* StartSceneFade's fade colours (RGB555). */
+#define FADE_COLOR_BLACK 0x0000
+#define FADE_COLOR_WHITE 0x7fff
+
+/* The ENTRY scene's parameter, its param1. */
+#define ENTRY_START_NEW         0 /* from the menus: recruit or pick players */
+#define ENTRY_START_FROM_COURSE 1 /* back from a VS course: pick the next one */
+#define ENTRY_START_REMATCH     2 /* rematch from the results: keep the music */
+
 struct dScene_c : dBase_c {
     /* No separate dScene_c constructor exists in the ROM. This body is
        inlined into scene subclasses between dScene_c's vptr store and the

@@ -5,7 +5,7 @@
 #include "Ov007Item.h"
 #include "Ov007LayerSlot.h"
 
-extern u8 data_ov007_020ccc44[];
+extern u8 sSettingsRowPalettes[];
 
 extern void BgScreen_SetPalette(u16 *entries, int count, int palette);
 extern void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
@@ -20,13 +20,13 @@ void Settings_HighlightRow(int mode) {
     /* Recolours rows 4-5, 10-11 and 14-15 of the 32-tile-wide source map from
      * column 3: the selected option's rows get the highlight palette, the
      * others the plain one. */
-    palette = data_ov007_020ccc44[mode == 0];
+    palette = sSettingsRowPalettes[mode == 0];
     BgScreen_SetPalette((u16 *)bgLayer->source + 4 * 32 + 3, 32, palette);
     BgScreen_SetPalette((u16 *)bgLayer->source + 5 * 32 + 3, 32, palette);
-    palette = data_ov007_020ccc44[mode == 1];
+    palette = sSettingsRowPalettes[mode == 1];
     BgScreen_SetPalette((u16 *)bgLayer->source + 10 * 32 + 3, 32, palette);
     BgScreen_SetPalette((u16 *)bgLayer->source + 11 * 32 + 3, 32, palette);
-    palette = data_ov007_020ccc44[mode == 2];
+    palette = sSettingsRowPalettes[mode == 2];
     BgScreen_SetPalette((u16 *)bgLayer->source + 14 * 32 + 3, 32, palette);
     BgScreen_SetPalette((u16 *)bgLayer->source + 15 * 32 + 3, 32, palette);
     BgLayer_Scroll(bgLayer, 0, 0, 0);

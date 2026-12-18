@@ -49,27 +49,27 @@ sSegmentSpacing kind:data(any) addr:0x021138c4
 sSegmentClipRadius kind:data(any) addr:0x021138d8
 __sinit_d_a_hanachan.cpp kind:function(arm,size=0x78c) addr:0x021138ec
 .p__sinit_d_a_hanachan.cpp kind:data(word) addr:0x02114078
-data_ov034_02114080 kind:data(any) addr:0x02114080
-data_ov034_02114084 kind:data(any) addr:0x02114084
-data_ov034_02114088 kind:data(any) addr:0x02114088
-data_ov034_0211408c kind:data(any) addr:0x0211408c
-data_ov034_02114094 kind:data(any) addr:0x02114094
-data_ov034_0211409c kind:data(any) addr:0x0211409c
-data_ov034_021140a4 kind:data(any) addr:0x021140a4
-data_ov034_021140b0 kind:data(any) addr:0x021140b0
-data_ov034_021140c0 kind:data(any) addr:0x021140c0
-data_ov034_021140d0 kind:data(any) addr:0x021140d0
-data_ov034_021140e0 kind:data(any) addr:0x021140e0
+sTibiDekaInMinimapTiles kind:data(any) addr:0x02114080
+sTibiDekaInStarCamera kind:data(any) addr:0x02114084
+sTibiDekaInMinimapScales kind:data(any) addr:0x02114088
+sTibiDekaInArea0ObjTable kind:data(any) addr:0x0211408c
+sTibiDekaInObjTable kind:data(any) addr:0x02114094
+sTibiDekaInFog kind:data(any) addr:0x0211409c
+sTibiDekaInAreas kind:data(any) addr:0x021140a4
+sTibiDekaInViews kind:data(any) addr:0x021140b0
+sTibiDekaInExits kind:data(any) addr:0x021140c0
+sTibiDekaInArea0Star5Objects kind:data(any) addr:0x021140d0
+sTibiDekaInArea0ObjSubTables kind:data(any) addr:0x021140e0
 data_ov034_021140ec kind:data(any) addr:0x021140ec ambiguous
-data_ov034_021140f8 kind:data(any) addr:0x021140f8 ambiguous
+sTibiDekaInLevelInfo kind:data(any) addr:0x021140f8 ambiguous
 data_ov034_02114108 kind:data(any) addr:0x02114108 ambiguous
-data_ov034_02114114 kind:data(any) addr:0x02114114
-data_ov034_0211414c kind:data(any) addr:0x0211414c
+sTibiDekaInObjSubTables kind:data(any) addr:0x02114114
+sTibiDekaInEntrances kind:data(any) addr:0x0211414c
 data_ov034_0211417c kind:data(any) addr:0x0211417c ambiguous
-data_ov034_0211419c kind:data(any) addr:0x0211419c
+sTibiDekaInArea0Objects kind:data(any) addr:0x0211419c
 data_ov034_021141cc kind:data(any) addr:0x021141cc ambiguous
-data_ov034_021141fc kind:data(any) addr:0x021141fc
-data_ov034_0211427c kind:data(any) addr:0x0211427c
+sTibiDekaInClps kind:data(any) addr:0x021141fc
+sTibiDekaInArea0SimpleObjects kind:data(any) addr:0x0211427c
 data_ov034_021142a0 kind:data(any) addr:0x021142a0 ambiguous
 sDemoWaitTimeByHealth kind:data(any) addr:0x0211433c
 data_ov034_02114340 kind:data(any) addr:0x02114340

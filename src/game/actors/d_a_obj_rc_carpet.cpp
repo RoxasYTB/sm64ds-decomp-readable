@@ -10,7 +10,7 @@
  * - classInit is `return new daObjRcCarpet_c()`; dPathLiftActor_c's
  *   implicit constructor inlines into it, as in d_a_obj_path_lift.cpp.
  * - Matrix4x3_FromRotationXYZExt has no shared header.
- * - data_ov002_0210d9f0 and data_ov036_02112b28 CLPS stay outside this TU.
+ * - data_ov002_0210d9f0 and sObjRcCarpetClps0 CLPS stay outside this TU.
  *   The three ov036 handles are file-scope objects at the bottom of this
  *   file.
  */
@@ -45,15 +45,15 @@ extern AnimFile gRcCarpetWaitAnimationFile;
 extern ClsnFile gRcCarpetCollisionFile;
 
 /* The flying carpet's floor entry. */
-extern CLPS_Block data_ov036_02112b28;
+extern CLPS_Block sObjRcCarpetClps0;
 
 /* Same single-entry floor block at 0x02112ba8. No ov036 instruction
    relocates to it; the symbol is the retail label. */
-extern CLPS_Block data_ov036_02112ba8;
+extern CLPS_Block sObjRcCarpetClps1;
 
 /* Retail resource-pointer table at ov036:0x02113f58. */
 FlyingCarpetResources data_ov036_02113f58 = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
-                                             &data_ov036_02112b28};
+                                             &sObjRcCarpetClps0};
 
 daObjRcCarpet_c *daObjRcCarpet_c_classInit() {
     return new daObjRcCarpet_c();

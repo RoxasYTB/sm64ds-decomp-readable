@@ -1,77 +1,89 @@
+/* Stage data of level 7, "Battan King Map" in the debug stage select (files
+ * data/stage/battan_king_map/: Whomp's Fortress). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_BATTAN_KING_MAP_ALL_BMD = 0x06e0,
+    ASSET_BATTAN_KING_MAP_KCL = 0x06de,
+    ASSET_BATTAN_KING_MAP_ICG_BIN = 0x06e1,
+    ASSET_BATTAN_KING_MAP_ICL_BIN = 0x06e2,
+};
+
 /* Definition order is what makes the compiler's size sort match address order. */
 
-extern const u16 data_ov015_02112e0c[1];
-extern u16 data_ov015_02113440[1];
-extern LevelRec data_ov015_02113518;
-extern const fx32 data_ov015_02112e30[91];
-extern const fx32 data_ov015_02112e10[1];
-extern u32 data_ov015_02113444[1];
-extern ObjTable data_ov015_02113450;
-extern ObjTable data_ov015_02113448;
-extern Area data_ov015_02113464[1];
-extern char data_ov015_02113458[];
-extern SimpleEntry data_ov015_021134d0[2];
-extern SimpleEntry data_ov015_02113470[2];
-extern TeleportSourceEntry data_ov015_021134f0[2];
-extern SimpleEntry data_ov015_021134a0[2];
-extern SimpleEntry data_ov015_021134e0[2];
-extern SimpleEntry data_ov015_021134b0[2];
-extern TeleportDest data_ov015_021134c0[2];
-extern SimpleEntry data_ov015_02113480[2];
-extern SimpleEntry data_ov015_02113490[2];
-extern BTA_File data_ov015_02113500;
-extern const BTAMaterialRecord data_ov015_02112e14[1];
-extern CLPS_Block data_ov015_021135d4;
-extern CLPS_Block data_ov015_02113574;
-extern CLPS_Block data_ov015_021135b4;
+extern const u16 sBattanKingMapArea0TexAnimRotations[1];
+extern u16 sBattanKingMapMinimapTiles[1];
+extern LevelRec sBattanKingMapLevelInfo;
+extern const fx32 sBattanKingMapArea0TexAnimTranslations[91];
+extern const fx32 sBattanKingMapArea0TexAnimScales[1];
+extern u32 sBattanKingMapStarCamera[1];
+extern ObjTable sBattanKingMapArea0ObjTable;
+extern ObjTable sBattanKingMapObjTable;
+extern Area sBattanKingMapAreas[1];
+extern char sBattanKingMapArea0TexAnimMaterialName[];
+extern SimpleEntry sBattanKingMapArea0Star3SimpleObjects[2];
+extern SimpleEntry sBattanKingMapArea0Star5SimpleObjects[2];
+extern TeleportSourceEntry sBattanKingMapTeleportSources[2];
+extern SimpleEntry sBattanKingMapArea0Star7SimpleObjects[2];
+extern SimpleEntry sBattanKingMapArea0Star4SimpleObjects[2];
+extern SimpleEntry sBattanKingMapArea0Star2SimpleObjects[2];
+extern TeleportDest sBattanKingMapTeleportDests[2];
+extern SimpleEntry sBattanKingMapArea0Star1SimpleObjects[2];
+extern SimpleEntry sBattanKingMapArea0Star6SimpleObjects[2];
+extern BTA_File sBattanKingMapArea0TexAnim;
+extern const BTAMaterialRecord sBattanKingMapArea0TexAnimMaterials[1];
+extern CLPS_Block sBtnClps;
+extern CLPS_Block sObjBkBotaosiClps;
+extern CLPS_Block sObjBkDossunbarClps0;
 extern CLPS_Block data_ov015_021135f4;
-extern CLPS_Block data_ov015_02113614;
-extern CLPS_Block data_ov015_02113634;
-extern CLPS_Block data_ov015_02113654;
-extern StandardEntry data_ov015_02113674[2];
-extern StandardEntry data_ov015_02113694[2];
-extern CLPS_Block data_ov015_021136b4;
+extern CLPS_Block sObjBkUkisimaClps;
+extern CLPS_Block sObjBkDossunbarClps1;
+extern CLPS_Block sObjBkRotebarClps;
+extern StandardEntry sBattanKingMapArea0Star1Objects[2];
+extern StandardEntry sBattanKingMapArea0Star2Objects[2];
+extern CLPS_Block sObjBkFallBlockClps;
 extern CLPS_Block data_ov015_021136d4;
 extern CLPS_Block data_ov015_021136f4;
 extern CLPS_Block data_ov015_02113534;
 extern CLPS_Block data_ov015_02113554;
-extern CLPS_Block data_ov015_02113594;
-extern StandardEntry data_ov015_02113714[3];
-extern StandardEntry data_ov015_02113744[3];
-extern StandardEntry data_ov015_02113774[3];
-extern StandardEntry data_ov015_021137a4[3];
-extern ObjSubTable data_ov015_021137d4[6];
-extern StandardEntry data_ov015_02113804[4];
-extern StandardEntry data_ov015_02113844[4];
-extern ViewEntry data_ov015_02113884[7];
-extern ObjSubTable data_ov015_021138e8[16];
-extern CLPS_Block320 data_ov015_02113968;
-extern SimpleEntry data_ov015_02113aa8[86];
-extern StandardEntry data_ov015_02113d58[92];
+extern CLPS_Block sObjBkLiftClps;
+extern StandardEntry sBattanKingMapArea0Star5Objects[3];
+extern StandardEntry sBattanKingMapArea0Star6Objects[3];
+extern StandardEntry sBattanKingMapArea0Star7Objects[3];
+extern StandardEntry sBattanKingMapArea0Star3Objects[3];
+extern ObjSubTable sBattanKingMapObjSubTables[6];
+extern StandardEntry sBattanKingMapEntrances[4];
+extern StandardEntry sBattanKingMapArea0Star4Objects[4];
+extern ViewEntry sBattanKingMapViews[7];
+extern ObjSubTable sBattanKingMapArea0ObjSubTables[16];
+extern CLPS_Block320 sBattanKingMapClps;
+extern SimpleEntry sBattanKingMapArea0SimpleObjects[86];
+extern StandardEntry sBattanKingMapArea0Objects[92];
 
-const u16 data_ov015_02112e0c[1] = {0x0000};
+const u16 sBattanKingMapArea0TexAnimRotations[1] = {0x0000};
 
-u16 data_ov015_02113440[1] = {0x06df};
+u16 sBattanKingMapMinimapTiles[1] = {0x06df};
 
-LevelRec data_ov015_02113518 = {(struct CLPS_Block *)&data_ov015_02113968,
-                                (struct ObjTable *)&data_ov015_02113448,
-                                0x06e0,
-                                0x06de,
-                                0x06e1,
-                                0x06e2,
-                                (struct Area *)&data_ov015_02113464,
+LevelRec sBattanKingMapLevelInfo = {(struct CLPS_Block *)&sBattanKingMapClps,
+                                (struct ObjTable *)&sBattanKingMapObjTable,
+                                ASSET_BATTAN_KING_MAP_ALL_BMD,
+                                ASSET_BATTAN_KING_MAP_KCL,
+                                ASSET_BATTAN_KING_MAP_ICG_BIN,
+                                ASSET_BATTAN_KING_MAP_ICL_BIN,
+                                (struct Area *)&sBattanKingMapAreas,
                                 0x01,
                                 0x00,
                                 0x047e,
                                 0x0000002f};
 
-const fx32 data_ov015_02112e30[91] = {
+const fx32 sBattanKingMapArea0TexAnimTranslations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -85,96 +97,96 @@ const fx32 data_ov015_02112e30[91] = {
     0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
     0x00000fa5, 0x00000fd2, 0x00001000};
 
-const fx32 data_ov015_02112e10[1] = {0x00001000};
+const fx32 sBattanKingMapArea0TexAnimScales[1] = {0x00001000};
 
-u32 data_ov015_02113444[1] = {0x01011114};
+u32 sBattanKingMapStarCamera[1] = {0x01011114};
 
-ObjTable data_ov015_02113450 = {0x0010, {0x00, 0x00}, (void *)&data_ov015_021138e8};
+ObjTable sBattanKingMapArea0ObjTable = {0x0010, {0x00, 0x00}, (void *)&sBattanKingMapArea0ObjSubTables};
 
-ObjTable data_ov015_02113448 = {0x0006, {0x00, 0x00}, (void *)&data_ov015_021137d4};
+ObjTable sBattanKingMapObjTable = {0x0006, {0x00, 0x00}, (void *)&sBattanKingMapObjSubTables};
 
-Area data_ov015_02113464[1] = {
-    {(struct ObjTable *)&data_ov015_02113450,
-     (void *)&data_ov015_02113500,
+Area sBattanKingMapAreas[1] = {
+    {(struct ObjTable *)&sBattanKingMapArea0ObjTable,
+     (void *)&sBattanKingMapArea0TexAnim,
      0x00,
      {0x00, 0x10, 0x27}},
 };
 
-char data_ov015_02113458[] = "water_mat";
+char sBattanKingMapArea0TexAnimMaterialName[] = "water_mat";
 
-SimpleEntry data_ov015_021134d0[2] = {
+SimpleEntry sBattanKingMapArea0Star3SimpleObjects[2] = {
     {0xe10e, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30e, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-SimpleEntry data_ov015_02113470[2] = {
+SimpleEntry sBattanKingMapArea0Star5SimpleObjects[2] = {
     {0xe10e, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30e, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-TeleportSourceEntry data_ov015_021134f0[2] = {
+TeleportSourceEntry sBattanKingMapTeleportSources[2] = {
     {0x09c4, 0x041a, (s16)0xf0c4, 0x0011},
     {(s16)0xf4ac, 0x09c4, (s16)0xfc7c, 0x1011},
 };
 
-SimpleEntry data_ov015_021134a0[2] = {
+SimpleEntry sBattanKingMapArea0Star7SimpleObjects[2] = {
     {0xe10e, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30e, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-SimpleEntry data_ov015_021134e0[2] = {
+SimpleEntry sBattanKingMapArea0Star4SimpleObjects[2] = {
     {0xe10e, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30e, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-SimpleEntry data_ov015_021134b0[2] = {
+SimpleEntry sBattanKingMapArea0Star2SimpleObjects[2] = {
     {0xe10d, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30d, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-TeleportDest data_ov015_021134c0[2] = {
+TeleportDest sBattanKingMapTeleportDests[2] = {
     {(s16)0xf4ac, 0x09c4, (s16)0xfc7c, 0x0000},
     {0x09c4, 0x041a, (s16)0xf0c4, 0x0040},
 };
 
-SimpleEntry data_ov015_02113480[2] = {
+SimpleEntry sBattanKingMapArea0Star1SimpleObjects[2] = {
     {0xe10d, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30d, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-SimpleEntry data_ov015_02113490[2] = {
+SimpleEntry sBattanKingMapArea0Star6SimpleObjects[2] = {
     {0xe10e, 0x0c08, 0x041a, (s16)0xf150},
     {0xe30e, 0x0f69, 0x0064, (s16)0xecd7},
 };
 
-BTA_File data_ov015_02113500 = {0x005b,
+BTA_File sBattanKingMapArea0TexAnim = {0x005b,
                                 0,
-                                (fx32 *)&data_ov015_02112e10,
-                                (u16 *)&data_ov015_02112e0c,
-                                (fx32 *)&data_ov015_02112e30,
+                                (fx32 *)&sBattanKingMapArea0TexAnimScales,
+                                (u16 *)&sBattanKingMapArea0TexAnimRotations,
+                                (fx32 *)&sBattanKingMapArea0TexAnimTranslations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov015_02112e14};
+                                (BTAMaterialRecord *)&sBattanKingMapArea0TexAnimMaterials};
 
-const BTAMaterialRecord data_ov015_02112e14[1] = {
-    {0xffff, 0x0000, (char *)&data_ov015_02113458, {1, 0}, {1, 0}, {1, 0}, {91, 0}, {91, 0}},
+const BTAMaterialRecord sBattanKingMapArea0TexAnimMaterials[1] = {
+    {0xffff, 0x0000, (char *)&sBattanKingMapArea0TexAnimMaterialName, {1, 0}, {1, 0}, {1, 0}, {91, 0}, {91, 0}},
 };
 
-CLPS_Block data_ov015_021135d4 = {
+CLPS_Block sBtnClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113574 = {
+CLPS_Block sObjBkBotaosiClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_021135b4 = {
+CLPS_Block sObjBkDossunbarClps0 = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -188,38 +200,38 @@ CLPS_Block data_ov015_021135f4 = {
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113614 = {
+CLPS_Block sObjBkUkisimaClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00030fc2, 0x000000ff}, {0x00030fc1, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113634 = {
+CLPS_Block sObjBkDossunbarClps1 = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113654 = {
+CLPS_Block sObjBkRotebarClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov015_02113674[2] = {
+StandardEntry sBattanKingMapArea0Star1Objects[2] = {
     {0x00fe, 0x07e4, 0x09c4, 0x0ab4, 0x0000, 0x638e, 0x0000, 0x2004},
     {0x0014, 0x131a, 0x00fa, 0x0ed8, 0x00ff, (s16)0xc000, 0x0000, 0x0b26},
 };
 
-StandardEntry data_ov015_02113694[2] = {
+StandardEntry sBattanKingMapArea0Star2Objects[2] = {
     {0x00fe, 0x07e4, 0x09c4, 0x0ab4, 0x0000, 0x638e, 0x0000, 0x2004},
     {0x0014, 0x131a, 0x00fa, 0x0ed8, 0x00ff, (s16)0xc000, 0x0000, 0x0b26},
 };
 
-CLPS_Block data_ov015_021136b4 = {
+CLPS_Block sObjBkFallBlockClps = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -254,61 +266,62 @@ CLPS_Block data_ov015_02113554 = {
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113594 = {
+CLPS_Block sObjBkLiftClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov015_02113714[3] = {
+StandardEntry sBattanKingMapArea0Star5Objects[3] = {
     {0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0014, (s16)0xf956, 0x03e8, 0x0da8, 0x0001, 0x0000, 0x0000, 0x0b22},
     {0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0},
 };
 
-StandardEntry data_ov015_02113744[3] = {
+StandardEntry sBattanKingMapArea0Star6Objects[3] = {
     {0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0014, (s16)0xf952, 0x03e8, 0x0da4, 0x0001, 0x0000, 0x0000, 0x0b22},
     {0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0},
 };
 
-StandardEntry data_ov015_02113774[3] = {
+StandardEntry sBattanKingMapArea0Star7Objects[3] = {
     {0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0014, (s16)0xf952, 0x03e8, 0x0da4, 0x0001, 0x0000, 0x0000, 0x0b22},
     {0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0},
 };
 
-StandardEntry data_ov015_021137a4[3] = {
+StandardEntry sBattanKingMapArea0Star3Objects[3] = {
     {0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0},
     {0x0014, (s16)0xf95c, 0x03e8, 0x0dac, 0x0001, 0x0000, 0x0000, 0x0b22},
     {0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-ObjSubTable data_ov015_021137d4[6] = {
-    {0x04, 0x07, {0x00, 0x00}, (void *)&data_ov015_02113884},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&data_ov015_02113440},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&data_ov015_02113804},
-    {0x06, 0x02, {0x00, 0x00}, (void *)&data_ov015_021134f0},
-    {0x07, 0x02, {0x00, 0x00}, (void *)&data_ov015_021134c0},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&data_ov015_02113444},
+ObjSubTable sBattanKingMapObjSubTables[6] = {
+    {LVL_OBJ_VIEW, 7, {0, 0}, (void *)&sBattanKingMapViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sBattanKingMapMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sBattanKingMapEntrances},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&sBattanKingMapTeleportSources},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&sBattanKingMapTeleportDests},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sBattanKingMapStarCamera},
 };
 
-StandardEntry data_ov015_02113804[4] = {
+StandardEntry sBattanKingMapEntrances[4] = {
+    /* 0: from Castle 1F, sCastle1fExits[3] */
     {0x0000, 0x0c1c, 0x079e, 0x1130, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0c1c, 0x079e, 0x11f8, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0c1c, 0x079e, 0x12c0, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0c1c, 0x079e, 0x1388, 0x0000, 0x4000, 0x0000, 0x0508},
 };
 
-StandardEntry data_ov015_02113844[4] = {
+StandardEntry sBattanKingMapArea0Star4Objects[4] = {
     {0x00ef, 0x09c4, 0x01c2, 0x1194, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0014, (s16)0xf95a, 0x03e8, 0x0da8, 0x0001, 0x0000, 0x0000, 0x0b22},
     {0x000f, 0x1068, 0x0064, (s16)0xfaec, 0x0000, 0x0000, 0x0000, 0xf1f0},
     {0x0014, 0x0a5a, 0x00fa, 0x10fe, 0x0003, 0x4000, 0x0000, 0xffff},
 };
 
-ViewEntry data_ov015_02113884[7] = {
+ViewEntry sBattanKingMapViews[7] = {
     {0x00, 0x00, 0x0000, 0x1165, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, 0x0f9f, 0x0380, 0x125f, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x1065, 0x0b4e, (s16)0xff0f, {0x00, 0x00}, (s16)0xc000, 0x0000},
@@ -318,26 +331,26 @@ ViewEntry data_ov015_02113884[7] = {
     {0x00, 0xff, 0x0000, 0x1165, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-ObjSubTable data_ov015_021138e8[16] = {
-    {0x00, 0x5c, {0x00, 0x00}, (void *)&data_ov015_02113d58},
-    {0x05, 0x56, {0x00, 0x00}, (void *)&data_ov015_02113aa8},
-    {0x20, 0x02, {0x00, 0x00}, (void *)&data_ov015_02113674},
-    {0x25, 0x02, {0x00, 0x00}, (void *)&data_ov015_02113480},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&data_ov015_02113694},
-    {0x45, 0x02, {0x00, 0x00}, (void *)&data_ov015_021134b0},
-    {0x60, 0x03, {0x00, 0x00}, (void *)&data_ov015_021137a4},
-    {0x65, 0x02, {0x00, 0x00}, (void *)&data_ov015_021134d0},
-    {0x80, 0x04, {0x00, 0x00}, (void *)&data_ov015_02113844},
-    {0x85, 0x02, {0x00, 0x00}, (void *)&data_ov015_021134e0},
-    {0xa0, 0x03, {0x00, 0x00}, (void *)&data_ov015_02113714},
-    {0xa5, 0x02, {0x00, 0x00}, (void *)&data_ov015_02113470},
-    {0xc0, 0x03, {0x00, 0x00}, (void *)&data_ov015_02113744},
-    {0xc5, 0x02, {0x00, 0x00}, (void *)&data_ov015_02113490},
-    {0xe0, 0x03, {0x00, 0x00}, (void *)&data_ov015_02113774},
-    {0xe5, 0x02, {0x00, 0x00}, (void *)&data_ov015_021134a0},
+ObjSubTable sBattanKingMapArea0ObjSubTables[16] = {
+    {LVL_OBJ_STANDARD, 92, {0, 0}, (void *)&sBattanKingMapArea0Objects},
+    {LVL_OBJ_SIMPLE, 86, {0, 0}, (void *)&sBattanKingMapArea0SimpleObjects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sBattanKingMapArea0Star1Objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star1SimpleObjects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sBattanKingMapArea0Star2Objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star2SimpleObjects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star3Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star3SimpleObjects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&sBattanKingMapArea0Star4Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star4SimpleObjects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star5Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star5SimpleObjects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star6Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star6SimpleObjects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star7Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star7SimpleObjects},
 };
 
-CLPS_Block320 data_ov015_02113968 = {
+CLPS_Block320 sBattanKingMapClps = {
     0x53504c43,
     0x0008,
     0x0024,
@@ -356,7 +369,7 @@ CLPS_Block320 data_ov015_02113968 = {
      {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-SimpleEntry data_ov015_02113aa8[86] = {
+SimpleEntry sBattanKingMapArea0SimpleObjects[86] = {
     {0xea37, 0x1130, 0x00fa, 0x12cd},           {0xea37, 0x118d, 0x00fa, 0x005f},
     {0x063d, (s16)0xf66d, 0x055a, (s16)0xfd51}, {0x0a3d, 0x116c, 0x1068, (s16)0xff6a},
     {0x0225, 0x118d, 0x00fa, (s16)0xff34},      {0x0225, 0x1061, 0x00fa, 0x005f},
@@ -402,7 +415,7 @@ SimpleEntry data_ov015_02113aa8[86] = {
     {0x423f, 0x0000, 0x0dde, 0x0190},           {0x043d, 0x01d1, 0x152c, 0x0028},
 };
 
-StandardEntry data_ov015_02113d58[92] = {
+StandardEntry sBattanKingMapArea0Objects[92] = {
     {0x00d1, 0x0ea6, 0x041a, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00d1, 0x0ea6, 0x041a, (s16)0xf92a, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00d1, 0x0ea6, 0x041a, (s16)0xf542, 0x0000, 0x0000, 0x0000, 0xffff},

@@ -21,7 +21,7 @@ struct KCL_File;
 
 extern ClsnFile data_ov032_02113acc;
 extern ModelFile data_ov032_02113ad4;
-extern CLPS_Block data_ov032_02112f98;
+extern CLPS_Block sObjTdFutaClps;
 
 /* Every instruction the cartridge has here falls out of the one `new`.
  * 0x0211266c loads 0x320 -- the class's own size -- into the header's leaf
@@ -40,7 +40,7 @@ s32 daObjTdFuta_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov032_02113acc);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov032_02112f98);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjTdFutaClps);
 
     return Event::GetBit(0xe) == 0;
 }

@@ -44,7 +44,7 @@
  * What stays: the model and collision SharedFilePtrs are ov016 .bss rows still
  *   named RockPillar_ModelFile / RockPillar_ClsnFile in symbols.txt; they are
  *   data names, not the class name, and renaming them is a separate change.
- * What stays: data_ov016_02113cac, the CLPS block handed to SetFile, is an
+ * What stays: sObjKiHasiraClps, the CLPS block handed to SetFile, is an
  *   unnamed ov016 .data row this TU does not own.
  */
 
@@ -68,7 +68,7 @@ extern ModelFile RockPillar_ModelFile;
 extern ClsnFile RockPillar_ClsnFile;
 /* CLPS.h leaves the block incomplete. This one is a header plus one entry. */
 
-extern struct CLPS_Block data_ov016_02113cac;
+extern struct CLPS_Block sObjKiHasiraClps;
 
 /* local extern: no shared header declares these. */
 extern "C" {
@@ -94,7 +94,7 @@ s32 daObjKi_Hasira_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *k = dBgW_Kc::LoadFile(RockPillar_ClsnFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, data_ov016_02113cac);
+    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjKiHasiraClps);
 
     Spawn(0x3b, 0, mPos, 0, mAreaId, -1);
     return 1;

@@ -12,7 +12,7 @@
  * daObjWlSubmarine_c_classInit last.
  *
  * NOTES:
- * - data_ov026_02112fd4 is the unnamed CLPS block this TU feeds SetFile.
+ * - sObjWlSubmarineClps is the unnamed CLPS block this TU feeds SetFile.
  * - gSaveBlock.file.flags1: either of its unnamed bits
  *   0x204 keeps the collider disabled.
  */
@@ -35,7 +35,7 @@ extern ClsnFile Submarine_ClsnFile;
 
 /* The platform's own collision block in the stage-map TU, fed to the mesh
  * collider by InitResources. Its entries are sized there. */
-extern CLPS_Block64 data_ov026_02112fd4;
+extern CLPS_Block64 sObjWlSubmarineClps;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -68,7 +68,7 @@ s32 daObjWlSubmarine_c::InitResources() {
     {
         KCL_File *k = dBgW_Kc::LoadFile(Submarine_ClsnFile);
         mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y,
-                              *reinterpret_cast<CLPS_Block *>(&data_ov026_02112fd4));
+                              *reinterpret_cast<CLPS_Block *>(&sObjWlSubmarineClps));
     }
     if (gSaveBlock.file.flags1 & 0x204)
         return 0;

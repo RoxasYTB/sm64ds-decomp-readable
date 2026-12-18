@@ -1,36 +1,36 @@
-data_ov008_021111c0 kind:data(any) addr:0x021111c0
-data_ov008_021111c4 kind:data(any) addr:0x021111c4
-data_ov008_021111c8 kind:data(any) addr:0x021111c8
-data_ov008_021111d0 kind:data(any) addr:0x021111d0
-data_ov008_021111d8 kind:data(any) addr:0x021111d8
-data_ov008_021111e0 kind:data(any) addr:0x021111e0
-data_ov008_021111ec kind:data(any) addr:0x021111ec
-data_ov008_021111fc kind:data(any) addr:0x021111fc
+sTestMapMinimapTiles kind:data(any) addr:0x021111c0
+sTestMapStarCamera kind:data(any) addr:0x021111c4
+sTestMapArea0Star1SimpleObjects kind:data(any) addr:0x021111c8
+sTestMapObjTable kind:data(any) addr:0x021111d0
+sTestMapArea0ObjTable kind:data(any) addr:0x021111d8
+sTestMapAreas kind:data(any) addr:0x021111e0
+sTestMapViews kind:data(any) addr:0x021111ec
+sTestMapPaths kind:data(any) addr:0x021111fc
 data_ov008_02111204 kind:data(any) addr:0x02111204 ambiguous
-data_ov008_02111210 kind:data(any) addr:0x02111210 ambiguous
+sTestMapLevelInfo kind:data(any) addr:0x02111210 ambiguous
 data_ov008_02111218 kind:data(any) addr:0x02111218 ambiguous
 data_ov008_02111228 kind:data(any) addr:0x02111228 ambiguous
-data_ov008_0211122c kind:data(any) addr:0x0211122c
+sTestMapTeleportSources kind:data(any) addr:0x0211122c
 data_ov008_02111244 kind:data(any) addr:0x02111244 ambiguous
-data_ov008_0211124c kind:data(any) addr:0x0211124c
-data_ov008_0211126c kind:data(any) addr:0x0211126c
-data_ov008_0211128c kind:data(any) addr:0x0211128c
-data_ov008_021112ac kind:data(any) addr:0x021112ac
+sTestMapTeleportDests kind:data(any) addr:0x0211124c
+sTestMapArea0Star3SimpleObjects kind:data(any) addr:0x0211126c
+sTestMapArea0Star4SimpleObjects kind:data(any) addr:0x0211128c
+sTestMapPathNodes kind:data(any) addr:0x021112ac
 data_ov008_021112b0 kind:data(any) addr:0x021112b0 ambiguous
-data_ov008_021112d0 kind:data(any) addr:0x021112d0
-data_ov008_021112f8 kind:data(any) addr:0x021112f8
-data_ov008_02111320 kind:data(any) addr:0x02111320
-data_ov008_02111350 kind:data(any) addr:0x02111350
-data_ov008_02111380 kind:data(any) addr:0x02111380
+sTestMapArea0SimpleObjects kind:data(any) addr:0x021112d0
+sTestMapArea0Star5SimpleObjects kind:data(any) addr:0x021112f8
+sTestMapArea0Star1Objects kind:data(any) addr:0x02111320
+sTestMapArea0Star6SimpleObjects kind:data(any) addr:0x02111350
+sTestMapObjSubTables kind:data(any) addr:0x02111380
 data_ov008_021113ac kind:data(any) addr:0x021113ac ambiguous
 data_ov008_021113b0 kind:data(any) addr:0x021113b0 ambiguous
-data_ov008_021113c0 kind:data(any) addr:0x021113c0
+sTestMapEntrances kind:data(any) addr:0x021113c0
 data_ov008_021113d0 kind:data(any) addr:0x021113d0 ambiguous
-data_ov008_02111400 kind:data(any) addr:0x02111400
+sTestMapArea0Star3Objects kind:data(any) addr:0x02111400
 data_ov008_02111438 kind:data(any) addr:0x02111438 ambiguous
-data_ov008_02111450 kind:data(any) addr:0x02111450
-data_ov008_021114a8 kind:data(any) addr:0x021114a8
-data_ov008_02111508 kind:data(any) addr:0x02111508
+sTestMapArea0ObjSubTables kind:data(any) addr:0x02111450
+sTestMapArea0Star2SimpleObjects kind:data(any) addr:0x021114a8
+sTestMapClps kind:data(any) addr:0x02111508
 data_ov008_0211150c kind:data(any) addr:0x0211150c ambiguous
 data_ov008_02111520 kind:data(any) addr:0x02111520 ambiguous
 data_ov008_0211153c kind:data(any) addr:0x0211153c ambiguous
@@ -39,7 +39,7 @@ data_ov008_0211155c kind:data(any) addr:0x0211155c ambiguous
 data_ov008_02111560 kind:data(any) addr:0x02111560 ambiguous
 data_ov008_0211159c kind:data(any) addr:0x0211159c ambiguous
 data_ov008_021115bc kind:data(any) addr:0x021115bc ambiguous
-data_ov008_021115c8 kind:data(any) addr:0x021115c8
+sTestMapArea0Objects kind:data(any) addr:0x021115c8
 data_ov008_021115e0 kind:data(any) addr:0x021115e0 ambiguous
 data_ov008_021115e4 kind:data(any) addr:0x021115e4 ambiguous
 data_ov008_021115f4 kind:data(any) addr:0x021115f4 ambiguous
@@ -57,7 +57,7 @@ data_ov008_02111760 kind:data(any) addr:0x02111760 ambiguous
 data_ov008_02111768 kind:data(any) addr:0x02111768 ambiguous
 data_ov008_02111834 kind:data(any) addr:0x02111834 ambiguous
 data_ov008_02111844 kind:data(any) addr:0x02111844 ambiguous
-data_ov008_021118b8 kind:data(any) addr:0x021118b8
+sTestMapArea0Star7SimpleObjects kind:data(any) addr:0x021118b8
 data_ov008_0211190c kind:data(any) addr:0x0211190c ambiguous
 data_ov008_02111928 kind:data(any) addr:0x02111928 ambiguous
 data_ov008_0211192c kind:data(any) addr:0x0211192c ambiguous

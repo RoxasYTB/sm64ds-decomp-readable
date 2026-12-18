@@ -136,7 +136,7 @@ u8 data_0209d710[0x3c];
 s32 data_0209d74c[0x3c0];
 extern u8 data_0208ee74[];
 extern u8 data_0208f074[];
-extern u8 data_0209f20c;
+extern u8 gLevelClearScreenActive;
 extern u8 gCurrentStarId;
 extern u8 gCollectedStarId;
 extern u8 gGameMode;
@@ -532,10 +532,10 @@ extern "C" void Message_DrawCenteredLine(int mapPos, int width) {
    into the next run of character tiles from 0x200 (the 0x100 tiles cleared
    below; 0x2ff, the last, is the blank the map is filled with) and centred
    in the 32-column map, two tile rows per line, from row 4. Which lines
-   appear depends on the course and on data_0209f20c. A main course
+   appear depends on the course and on gLevelClearScreenActive. A main course
    (course < 15) gets its number line, the course name and the star line.
    The star line leads with glyph 0xf0 when the star is collected or
-   data_0209f20c is set, and with 0xf1 otherwise. */
+   gLevelClearScreenActive is set, and with 0xf1 otherwise. */
 void Message::DrawCourseTitle(u32 course) {
     u16 tile = 0x200;
     u16 mapPos = 0x80;
@@ -593,13 +593,13 @@ void Message::DrawCourseTitle(u32 course) {
         tile += (u16)(n * 2);
     }
 
-    if (data_0209f20c != 0 && course < 0x15 || data_0209f20c == 0) {
+    if (gLevelClearScreenActive != 0 && course < 0x15 || gLevelClearScreenActive == 0) {
         s32 n;
         s32 t;
         u16 *p;
         s32 i;
 
-        if (data_0209f20c != 0 && course >= 0xf)
+        if (gLevelClearScreenActive != 0 && course >= 0xf)
             mapPos = 0x100;
         else if (course >= 0xf)
             mapPos = 0x140;
@@ -637,7 +637,7 @@ void Message::DrawCourseTitle(u32 course) {
         mapPos += 0x40;
     }
 
-    if (course < 0xf || data_0209f20c != 0 && (course < 0xf || course >= 0x15)) {
+    if (course < 0xf || gLevelClearScreenActive != 0 && (course < 0xf || course >= 0x15)) {
         s32 n;
         s32 t;
         u16 *p;
@@ -651,7 +651,7 @@ void Message::DrawCourseTitle(u32 course) {
         data_0209d6b0 = 0;
         MI_CpuFill32(data_0209d74c, zeroGlyphs, 0xf00);
         data_0209d6b8 = 1;
-        if (IsStarCollected(course, gCurrentStarId) || data_0209f20c != 0)
+        if (IsStarCollected(course, gCurrentStarId) || gLevelClearScreenActive != 0)
             Message::AddChar(0xf0);
         else
             Message::AddChar(0xf1);
@@ -659,7 +659,7 @@ void Message::DrawCourseTitle(u32 course) {
         Message::AddChar(0x4d);
         data_0209d65c += data_0208f074[0x4d];
         if (course < 0xf) {
-            if (data_0209f20c != 0) {
+            if (gLevelClearScreenActive != 0) {
                 s32 off = course * 7 + 0x1b3;
                 gCurrentMsgEntry = (u8 *)&gMessageEntries[off + gCollectedStarId];
             } else {
@@ -697,7 +697,7 @@ void Message::DrawCourseTitle(u32 course) {
         mapPos += 0x40;
     }
 
-    if (data_0209f20c != 0) {
+    if (gLevelClearScreenActive != 0) {
         s32 n;
         u16 *p;
         s32 i;

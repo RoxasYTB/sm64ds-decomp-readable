@@ -37,8 +37,8 @@ extern int gWaterHeight;
 
 /* Stage data owned by d_s_map_ov009.c: the water texture animation and
  * surface collision properties. */
-extern BTA_File data_ov009_02112bc4;
-extern CLPS_Block data_ov009_02112c38;
+extern BTA_File sObjMcWaterTexAnim;
+extern CLPS_Block sObjMcWaterClps;
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjMcWater_c_AssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
@@ -97,13 +97,13 @@ int daObjMcWater_c::InitResources() {
         BMD_File *bmd = dExtSimpleModel_c::LoadFile(gMcWaterModelFile);
         mModel.SetFile(bmd, 1, 0x14);
     }
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, data_ov009_02112bc4);
-    mTexTransformer.SetFile(data_ov009_02112bc4, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, sObjMcWaterTexAnim);
+    mTexTransformer.SetFile(sObjMcWaterTexAnim, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gMcWaterCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov009_02112c38);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjMcWaterClps);
     }
     mMeshCollider.Enable(this);
     {

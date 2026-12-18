@@ -1,7 +1,7 @@
-data_ov057_021111a0 kind:data(any) addr:0x021111a0
-data_ov057_021111a4 kind:data(any) addr:0x021111a4
-data_ov057_021111a8 kind:data(any) addr:0x021111a8
-data_ov057_021111c4 kind:data(any) addr:0x021111c4
+sExWarioArea0TexAnimTranslations kind:data(any) addr:0x021111a0
+sExWarioArea0TexAnimScales kind:data(any) addr:0x021111a4
+sExWarioArea0TexAnimMaterials kind:data(any) addr:0x021111a8
+sExWarioArea0TexAnimRotations kind:data(any) addr:0x021111c4
 data_ov057_021111ec kind:data(any) addr:0x021111ec ambiguous
 data_ov057_021111fc kind:data(any) addr:0x021111fc ambiguous
 data_ov057_02111204 kind:data(any) addr:0x02111204 ambiguous
@@ -14,30 +14,30 @@ data_ov057_021113ac kind:data(any) addr:0x021113ac ambiguous
 data_ov057_021113b0 kind:data(any) addr:0x021113b0 ambiguous
 data_ov057_021113d0 kind:data(any) addr:0x021113d0 ambiguous
 data_ov057_02111438 kind:data(any) addr:0x02111438 ambiguous
-data_ov057_021114a0 kind:data(any) addr:0x021114a0
-data_ov057_021114a4 kind:data(any) addr:0x021114a4
-data_ov057_021114a8 kind:data(any) addr:0x021114a8
-data_ov057_021114ac kind:data(any) addr:0x021114ac
-data_ov057_021114b4 kind:data(any) addr:0x021114b4
-data_ov057_021114bc kind:data(any) addr:0x021114bc
-data_ov057_021114c4 kind:data(any) addr:0x021114c4
-data_ov057_021114cc kind:data(any) addr:0x021114cc
-data_ov057_021114d8 kind:data(any) addr:0x021114d8
-data_ov057_021114e8 kind:data(any) addr:0x021114e8
-data_ov057_021114f8 kind:data(any) addr:0x021114f8
-data_ov057_02111508 kind:data(any) addr:0x02111508
+sExWarioMinimapTiles kind:data(any) addr:0x021114a0
+sExWarioMinimapScales kind:data(any) addr:0x021114a4
+sExWarioStarCamera kind:data(any) addr:0x021114a8
+sExWarioArea0ObjTable kind:data(any) addr:0x021114ac
+sExWarioObjTable kind:data(any) addr:0x021114b4
+sExWarioFog kind:data(any) addr:0x021114bc
+sExWarioArea0ObjSubTables kind:data(any) addr:0x021114c4
+sExWarioAreas kind:data(any) addr:0x021114cc
+sExWarioViews kind:data(any) addr:0x021114d8
+sExWarioArea0TexAnimMaterialName kind:data(any) addr:0x021114e8
+sExWarioEntrances kind:data(any) addr:0x021114f8
+sExWarioArea0TexAnim kind:data(any) addr:0x02111508
 data_ov057_0211150c kind:data(any) addr:0x0211150c ambiguous
-data_ov057_02111520 kind:data(any) addr:0x02111520 ambiguous
+sExWarioLevelInfo kind:data(any) addr:0x02111520 ambiguous
 data_ov057_0211153c kind:data(any) addr:0x0211153c ambiguous
 data_ov057_02111548 kind:data(any) addr:0x02111548 ambiguous
 data_ov057_0211155c kind:data(any) addr:0x0211155c ambiguous
 data_ov057_02111560 kind:data(any) addr:0x02111560 ambiguous
-data_ov057_0211157c kind:data(any) addr:0x0211157c
+sExWarioClps kind:data(any) addr:0x0211157c
 data_ov057_0211159c kind:data(any) addr:0x0211159c ambiguous
-data_ov057_021115bc kind:data(any) addr:0x021115bc
+sExWarioObjSubTables kind:data(any) addr:0x021115bc
 data_ov057_021115e0 kind:data(any) addr:0x021115e0 ambiguous
 data_ov057_021115e4 kind:data(any) addr:0x021115e4 ambiguous
-data_ov057_021115ec kind:data(any) addr:0x021115ec
+sExWarioArea0Objects kind:data(any) addr:0x021115ec
 data_ov057_021115f4 kind:data(any) addr:0x021115f4 ambiguous
 data_ov057_02111624 kind:data(any) addr:0x02111624 ambiguous
 data_ov057_02111640 kind:data(any) addr:0x02111640 ambiguous

@@ -47,8 +47,8 @@ extern ClsnFile data_ov032_02113af4;  /* the collision KCL */
 
 /* Stage data owned by d_s_map_ov032.c: the water's texture animation and
    its collision properties. */
-extern BTA_File data_ov032_02112f64;
-extern CLPS_Block data_ov032_02112fb8;
+extern BTA_File sObjTdWaterTexAnim;
+extern CLPS_Block sObjTdWaterClps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -68,14 +68,14 @@ s32 daObjTdWater_c::InitResources() {
 
     /* The BMD the SharedFilePtr is holding: the ROM re-reads it out of the
        descriptor rather than reusing LoadFile's return value. */
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov032_02113afc.filePtr, data_ov032_02112f64);
-    mTextureTransformer.SetFile(data_ov032_02112f64, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov032_02113afc.filePtr, sObjTdWaterTexAnim);
+    mTextureTransformer.SetFile(sObjTdWaterTexAnim, 0, 0x1000, 0);
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov032_02113af4);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov032_02112fb8);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjTdWaterClps);
     mMeshCollider.Enable(this);
 
     /* The water only survives the spawn while the level's event bit 0xe is

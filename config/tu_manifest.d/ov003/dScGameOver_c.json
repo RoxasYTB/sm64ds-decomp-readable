@@ -116,7 +116,7 @@
       "evidence": "Compiler-emitted current class RTTI; exact bytes and relocation destinations."
     },
     {
-      "symbol": "data_ov003_020b1764",
+      "symbol": "sGameOverGlyphStartX",
       "address": "0x020b1764",
       "size": "0x10",
       "evidence": "Native 16-bit table; element width and accessed extent verified from consumers and retail bytes."

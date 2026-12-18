@@ -3,7 +3,7 @@
  * particles, plays the bank sound, sets the drain event bit and destroys
  * it. The lid stays shut until event bit 0xe opens it.
  */
-/* data_ov033_02111bfc is the CLPS block InitResources hands SetFile. */
+/* sObjTtFutaClps is the CLPS block InitResources hands SetFile. */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_KCL = 0x06c6 };
@@ -20,7 +20,7 @@ enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_K
 extern ModelFile data_ov033_021124c8;
 extern ClsnFile data_ov033_021124c0;
 
-extern CLPS_Block data_ov033_02111bfc;
+extern CLPS_Block sObjTtFutaClps;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -66,7 +66,7 @@ s32 daObjTtFuta_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(data_ov033_021124c0);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, data_ov033_02111bfc);
+    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjTtFutaClps);
     return Event::GetBit(0xe) == 0;
 }
 

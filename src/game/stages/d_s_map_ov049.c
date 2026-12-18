@@ -1,58 +1,72 @@
+/* Stage data of level 41, "Onimasu Test Map" in the debug stage select (files
+ * data/stage/test_map_b/: a second unused test stage). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. This test map has no minimap: both
+ * minimap ids are 0. */
+enum {
+    ASSET_TEST_MAP_B_ALL_BMD = 0x07db,
+    ASSET_TEST_MAP_B_KCL = 0x07da,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern ObjTable data_ov049_021111c0;
-extern ObjTable data_ov049_021111c8;
-extern ObjSubTable data_ov049_021111d0[1];
-extern Area data_ov049_021111d8[1];
-extern ObjSubTable data_ov049_021111e4[3];
-extern LevelRec data_ov049_021111fc;
-extern CLPS_Block data_ov049_02111218;
-extern struct PathDef data_ov049_02111238[10];
-extern StandardEntry data_ov049_02111274[4];
-extern StandardEntry data_ov049_021112b4[10];
-extern PathNode data_ov049_02111354[64];
+extern ObjTable sTestMapBArea0ObjTable;
+extern ObjTable sTestMapBObjTable;
+extern ObjSubTable sTestMapBArea0ObjSubTables[1];
+extern Area sTestMapBAreas[1];
+extern ObjSubTable sTestMapBObjSubTables[3];
+extern LevelRec sTestMapBLevelInfo;
+extern CLPS_Block sTestMapBClps;
+extern struct PathDef sTestMapBPaths[10];
+extern StandardEntry sTestMapBEntrances[4];
+extern StandardEntry sTestMapBArea0Objects[10];
+extern PathNode sTestMapBPathNodes[64];
 
-ObjSubTable data_ov049_021111d0[1] = {{0x00, 0x0a, {0x00, 0x00}, &data_ov049_021112b4[0]}};
-
-ObjTable data_ov049_021111c8 = {0x0003, {0x00, 0x00}, &data_ov049_021111e4[0]};
-
-ObjTable data_ov049_021111c0 = {0x0001, {0x00, 0x00}, &data_ov049_021111d0[0]};
-
-Area data_ov049_021111d8[1] = {
-    {(struct ObjTable *)&data_ov049_021111c0, 0, (s8)0xff, {0x00, 0x00, 0x00}}};
-
-ObjSubTable data_ov049_021111e4[3] = {
-    {0x02, 0x40, {0x00, 0x00}, &data_ov049_02111354[0]},
-    {0x03, 0x0a, {0x00, 0x00}, &data_ov049_02111238[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov049_02111274[0]},
+ObjSubTable sTestMapBArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 10, {0, 0}, &sTestMapBArea0Objects[0]},
 };
 
-LevelRec data_ov049_021111fc = {(struct CLPS_Block *)&data_ov049_02111218,
-                                (struct ObjTable *)&data_ov049_021111c8,
-                                0x07db,
-                                0x07da,
+ObjTable sTestMapBObjTable = {0x0003, {0x00, 0x00}, &sTestMapBObjSubTables[0]};
+
+ObjTable sTestMapBArea0ObjTable = {0x0001, {0x00, 0x00}, &sTestMapBArea0ObjSubTables[0]};
+
+Area sTestMapBAreas[1] = {
+    {(struct ObjTable *)&sTestMapBArea0ObjTable, 0, (s8)0xff, {0x00, 0x00, 0x00}}};
+
+ObjSubTable sTestMapBObjSubTables[3] = {
+    {LVL_OBJ_PATH_NODE, 64, {0, 0}, &sTestMapBPathNodes[0]},
+    {LVL_OBJ_PATH, 10, {0, 0}, &sTestMapBPaths[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sTestMapBEntrances[0]},
+};
+
+LevelRec sTestMapBLevelInfo = {(struct CLPS_Block *)&sTestMapBClps,
+                                (struct ObjTable *)&sTestMapBObjTable,
+                                ASSET_TEST_MAP_B_ALL_BMD,
+                                ASSET_TEST_MAP_B_KCL,
                                 0x0000,
                                 0x0000,
-                                (struct Area *)&data_ov049_021111d8[0],
+                                (struct Area *)&sTestMapBAreas[0],
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000002f};
 
-CLPS_Block data_ov049_02111218 = {
+CLPS_Block sTestMapBClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00040fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-struct PathDef data_ov049_02111238[10] = {
+struct PathDef sTestMapBPaths[10] = {
     {0x0000, 0x06, 0xff, 0xff, 0x7f}, {0x0006, 0x06, 0xff, 0xff, 0x7f},
     {0x000c, 0x06, 0xff, 0xff, 0x7f}, {0x0012, 0x06, 0xff, 0xff, 0x7f},
     {0x0018, 0x06, 0xff, 0xff, 0x7f}, {0x001e, 0x06, 0xff, 0xff, 0x7f},
@@ -60,14 +74,14 @@ struct PathDef data_ov049_02111238[10] = {
     {0x0030, 0x08, 0xff, 0xff, 0x7f}, {0x0038, 0x08, 0xff, 0xff, 0x7f},
 };
 
-StandardEntry data_ov049_02111274[4] = {
+StandardEntry sTestMapBEntrances[4] = {
     {0x0000, (s16)0xfd12, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
     {0x0000, (s16)0xff06, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
     {0x0000, 0x00fa, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
     {0x0000, 0x02ee, 0x0000, (s16)0xf254, 0x0000, 0x0000, 0x0000, 0x0078},
 };
 
-StandardEntry data_ov049_021112b4[10] = {
+StandardEntry sTestMapBArea0Objects[10] = {
     {0x00f2, (s16)0xf92a, 0x0000, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0x0003},
     {0x00f2, (s16)0xfd12, 0x0000, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0x0103},
     {0x00f2, 0x00fa, 0x0000, (s16)0xfd12, 0x0000, 0x0000, 0x0000, 0x0803},
@@ -80,7 +94,7 @@ StandardEntry data_ov049_021112b4[10] = {
     {0x00f2, 0x08ca, 0x0000, 0x02ee, 0x0000, 0x0000, 0x0000, 0x0703},
 };
 
-PathNode data_ov049_02111354[64] = {
+PathNode sTestMapBPathNodes[64] = {
     {(s16)0xf92a, 0x0000, (s16)0xfd12}, {(s16)0xf92a, 0x0000, (s16)0xff06},
     {(s16)0xfce0, 0x0000, (s16)0xff06}, {(s16)0xfce0, 0x0000, (s16)0xff06},
     {(s16)0xf92a, 0x0000, (s16)0xff06}, {(s16)0xf92a, 0x0000, (s16)0xfd12},

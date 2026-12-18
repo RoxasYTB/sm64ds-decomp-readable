@@ -21,46 +21,46 @@ __sinit_d_a_obj_clock_huriko.cpp kind:function(arm,size=0x40) addr:0x021116b8
 __sinit_d_a_obj_clock.cpp kind:function(arm,size=0x68) addr:0x021116f8
 .p__sinit_d_a_obj_clock_huriko.cpp kind:data(word) addr:0x02111760
 .p__sinit_d_a_obj_clock.cpp kind:data(word) addr:0x02111764
-data_ov013_02111780 kind:data(any) addr:0x02111780
-data_ov013_02111784 kind:data(any) addr:0x02111784
-data_ov013_0211178c kind:data(any) addr:0x0211178c
-data_ov013_02111794 kind:data(any) addr:0x02111794
-data_ov013_0211179c kind:data(any) addr:0x0211179c
-data_ov013_021117a4 kind:data(any) addr:0x021117a4
-data_ov013_021117ac kind:data(any) addr:0x021117ac
-data_ov013_021117b4 kind:data(any) addr:0x021117b4
-data_ov013_021117bc kind:data(any) addr:0x021117bc
-data_ov013_021117c4 kind:data(any) addr:0x021117c4
-data_ov013_021117cc kind:data(any) addr:0x021117cc
-data_ov013_021117d4 kind:data(any) addr:0x021117d4
-data_ov013_021117dc kind:data(any) addr:0x021117dc
-data_ov013_021117e4 kind:data(any) addr:0x021117e4
-data_ov013_021117ec kind:data(any) addr:0x021117ec
-data_ov013_021117f8 kind:data(any) addr:0x021117f8
-data_ov013_02111804 kind:data(any) addr:0x02111804
-data_ov013_02111814 kind:data(any) addr:0x02111814
-data_ov013_02111824 kind:data(any) addr:0x02111824
-data_ov013_02111834 kind:data(any) addr:0x02111834
-data_ov013_02111844 kind:data(any) addr:0x02111844 ambiguous
-data_ov013_02111860 kind:data(any) addr:0x02111860
-data_ov013_02111890 kind:data(any) addr:0x02111890
-data_ov013_021118d0 kind:data(any) addr:0x021118d0
+sCastle2fStarCamera kind:data(any) addr:0x02111780
+sCastle2fArea1ObjTable kind:data(any) addr:0x02111784
+sCastle2fArea2ObjSubTables kind:data(any) addr:0x0211178c
+sCastle2fArea4ObjTable kind:data(any) addr:0x02111794
+sCastle2fArea5ObjSubTables kind:data(any) addr:0x0211179c
+sCastle2fObjTable kind:data(any) addr:0x021117a4
+sCastle2fArea6SimpleObjects kind:data(any) addr:0x021117ac
+sCastle2fArea6ObjSubTables kind:data(any) addr:0x021117b4
+sCastle2fArea2ObjTable kind:data(any) addr:0x021117bc
+sCastle2fArea5SimpleObjects kind:data(any) addr:0x021117c4
+sCastle2fArea3ObjTable kind:data(any) addr:0x021117cc
+sCastle2fArea5ObjTable kind:data(any) addr:0x021117d4
+sCastle2fArea6ObjTable kind:data(any) addr:0x021117dc
+sCastle2fArea3ObjSubTables kind:data(any) addr:0x021117e4
+sCastle2fMinimapTiles kind:data(any) addr:0x021117ec
+sCastle2fMinimapScales kind:data(any) addr:0x021117f8
+sCastle2fArea1ObjSubTables kind:data(any) addr:0x02111804
+sCastle2fArea4SimpleObjects kind:data(any) addr:0x02111814
+sCastle2fArea4ObjSubTables kind:data(any) addr:0x02111824
+sCastle2fArea1SimpleObjects kind:data(any) addr:0x02111834
+sCastle2fLevelInfo kind:data(any) addr:0x02111844 ambiguous
+sCastle2fPaths kind:data(any) addr:0x02111860
+sCastle2fArea2Objects kind:data(any) addr:0x02111890
+sCastle2fObjSubTables kind:data(any) addr:0x021118d0
 data_ov013_0211190c kind:data(any) addr:0x0211190c ambiguous
-data_ov013_02111918 kind:data(any) addr:0x02111918
+sCastle2fAreas kind:data(any) addr:0x02111918
 data_ov013_02111928 kind:data(any) addr:0x02111928 ambiguous
 data_ov013_0211192c kind:data(any) addr:0x0211192c ambiguous
 data_ov013_02111944 kind:data(any) addr:0x02111944 ambiguous
 data_ov013_02111960 kind:data(any) addr:0x02111960 ambiguous
-data_ov013_0211196c kind:data(any) addr:0x0211196c
+sCastle2fDoors kind:data(any) addr:0x0211196c
 data_ov013_02111994 kind:data(any) addr:0x02111994 ambiguous
-data_ov013_021119cc kind:data(any) addr:0x021119cc
-data_ov013_02111a3c kind:data(any) addr:0x02111a3c
+sCastle2fArea4Objects kind:data(any) addr:0x021119cc
+sCastle2fExits kind:data(any) addr:0x02111a3c
 data_ov013_02111a4c kind:data(any) addr:0x02111a4c ambiguous
 data_ov013_02111a58 kind:data(any) addr:0x02111a58 ambiguous
 data_ov013_02111a78 kind:data(any) addr:0x02111a78 ambiguous
 data_ov013_02111abc kind:data(any) addr:0x02111abc ambiguous
 data_ov013_02111ad4 kind:data(any) addr:0x02111ad4 ambiguous
-data_ov013_02111ae4 kind:data(any) addr:0x02111ae4
+sCastle2fArea1Objects kind:data(any) addr:0x02111ae4
 data_ov013_02111af4 kind:data(any) addr:0x02111af4 ambiguous
 data_ov013_02111b14 kind:data(any) addr:0x02111b14 ambiguous
 data_ov013_02111b34 kind:data(any) addr:0x02111b34 ambiguous
@@ -70,15 +70,15 @@ data_ov013_02111b68 kind:data(any) addr:0x02111b68 ambiguous
 data_ov013_02111b6c kind:data(any) addr:0x02111b6c ambiguous
 data_ov013_02111b74 kind:data(any) addr:0x02111b74 ambiguous
 data_ov013_02111b88 kind:data(any) addr:0x02111b88 ambiguous
-data_ov013_02111b94 kind:data(any) addr:0x02111b94
+sCastle2fClps kind:data(any) addr:0x02111b94
 data_ov013_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
 data_ov013_02111be0 kind:data(any) addr:0x02111be0 ambiguous
 data_ov013_02111c20 kind:data(any) addr:0x02111c20 ambiguous
-data_ov013_02111c54 kind:data(any) addr:0x02111c54
+sCastle2fViews kind:data(any) addr:0x02111c54
 data_ov013_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
-data_ov013_02111d28 kind:data(any) addr:0x02111d28
-data_ov013_02111e18 kind:data(any) addr:0x02111e18
-data_ov013_02111f18 kind:data(any) addr:0x02111f18
+sCastle2fEntrances kind:data(any) addr:0x02111d28
+sCastle2fArea3Objects kind:data(any) addr:0x02111e18
+sCastle2fPathNodes kind:data(any) addr:0x02111f18
 data_ov013_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
 data_ov013_0211208c kind:data(any) addr:0x0211208c ambiguous
 data_ov013_021120a4 kind:data(any) addr:0x021120a4 ambiguous

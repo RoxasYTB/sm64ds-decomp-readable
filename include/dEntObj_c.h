@@ -5,13 +5,18 @@
  * constructor/destructor calls prove the typed prefix below, while the array
  * stride proves its trailing extent.
  *
- * The class name is the ROM's own: _ZTS9dEntObj_c at ov075:0x0211c648, with
- * _ZTI9dEntObj_c at 0x0211c66c and the vtable _ZTV9dEntObj_c at 0x0211c6a0.
+ * The class name is the ROM's own: _ZTS9dEntObj_c, with
+ * _ZTI9dEntObj_c and the vtable _ZTV9dEntObj_c.
  * UnknownVsPlayer has no vtable and no RTTI, so the cartridge gives it no
  * name and the project's name stays. */
 #ifndef DENTOBJ_C_H
 #define DENTOBJ_C_H
 #include "types.h"
+
+/* dEntObj_c's spawn parameter (param1): which figures and animations it loads. */
+#define ENT_OBJ_PLAYER_SELECT 0
+#define ENT_OBJ_RESULTS       1 /* win and lose poses, no arrow */
+#define ENT_OBJ_COURSE_SELECT 2
 
 #ifdef __cplusplus
 
@@ -144,12 +149,12 @@ struct dEntObj_c : dBase_c {
        follows. */
     void SendPlayersToExits();
     /* Stop the selection animation and return the chosen figure to idle. */
-    void func_ov075_0211505c();
+    void StopSelectAnim();
     /* Once every figure is idle, play the selection one-shot on player
        playerNo's figure; returns 0 while any figure still moves. */
-    int func_ov075_02115098(int playerNo);
+    int PlaySelectAnimWhenIdle(int playerNo);
     /* Walk every figure to its slot for the current player count. */
-    void func_ov075_02115134();
+    void WalkPlayersToSlots();
     /* Put the selection model over player playerNo's figure. */
     void SetMarkerPosition(int playerNo);
     /* The exit-slot x for figure playerNo. */

@@ -5,7 +5,7 @@
  * - gKpaShwaveModelFile / gKpaShwaveAnimationFile / gKpaShwaveTextureSequenceFile are the model, animation and
  *   texture-sequence handles. LoadFile takes the handle and SetAnim /
  *   Prepare read its filePtr.
- * - data_ov048_021115e4 / 021115f4 are the BMA and BTA this TU's
+ * - sFRingMatAnim / 021115f4 are the BMA and BTA this TU's
  *   dExtAnmMaterial_c::Prepare and dExtAnmTexSRT_c::Prepare load. They sit
  *   in the level overlay; only ov048 has an animation record at both words.
  */
@@ -32,8 +32,8 @@ extern AnimFile gKpaShwaveAnimationFile;
 extern TexSeqFile gKpaShwaveTextureSequenceFile;
 extern ModelFile gKpaShwaveModelFile;
 
-extern BMA_File data_ov048_021115e4;
-extern BTA_File data_ov048_021115f4;
+extern BMA_File sFRingMatAnim;
+extern BTA_File sFRingTexAnim;
 
 daFRing_c::~daFRing_c() {}
 
@@ -109,15 +109,15 @@ s32 daFRing_c::InitResources() {
     mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115e4);
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115e4);
-    mMaterialChanger1.SetFile(data_ov048_021115e4, 0x40000000, 0x1000, 0);
-    mMaterialChanger2.SetFile(data_ov048_021115e4, 0x40000000, 0x1000, 0);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
+    mMaterialChanger1.SetFile(sFRingMatAnim, 0x40000000, 0x1000, 0);
+    mMaterialChanger2.SetFile(sFRingMatAnim, 0x40000000, 0x1000, 0);
 
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115f4);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115f4);
-    mTextureTransformer1.SetFile(data_ov048_021115f4, 0x40000000, 0x1000, 0);
-    mTextureTransformer2.SetFile(data_ov048_021115f4, 0x40000000, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
+    mTextureTransformer1.SetFile(sFRingTexAnim, 0x40000000, 0x1000, 0);
+    mTextureTransformer2.SetFile(sFRingTexAnim, 0x40000000, 0x1000, 0);
 
     mFrame = 0;
     return 1;

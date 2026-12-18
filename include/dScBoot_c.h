@@ -30,7 +30,7 @@ struct dScBoot_c : dScene_c {
     virtual s32 InitResources(); /* slot 0 */
     virtual s32 Behavior();      /* slot 6 */
 
-    /* The button-row redraw at 0x02005348: reads mSelectedButton/mButtonFlashTimer
+    /* The button-row redraw: reads mSelectedButton/mButtonFlashTimer
        and repaints the two touch buttons' palette bits on the sub screen. Its
        only caller is Behavior, always on `this`. The name is coined from the
        body; dScGameOver_c's yes/no redraw is the same routine and takes the

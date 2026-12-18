@@ -54,7 +54,7 @@ extern int data_0209caf4[][5];        /* the minigame record tables, at block + 
 extern u8 gGameMode;                  /* gate byte read by CanPlayerHaveCap */
 extern u8 data_0209cad2[];            /* coin records; local extern: no field on the byte array */
 extern unsigned char data_0209cab4[]; /* star bits per course */
-extern unsigned char data_0209f224;   /* last collected star id */
+extern unsigned char gLastCollectedStarId;   /* last collected star id */
 /* local extern: no header declares it */
 extern int SublevelToLevel(int levelID);
 }
@@ -276,7 +276,7 @@ int IsStarCollected(s32 courseID, s32 starID) {
 
 void CollectStar(int courseID, int starID) {
     data_0209cab4[courseID] |= 1 << starID;
-    data_0209f224 = starID;
+    gLastCollectedStarId = starID;
 }
 
 u8 SaveData::CountStarsCollectedInLevel(u32 courseID) {

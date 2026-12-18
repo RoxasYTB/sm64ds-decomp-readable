@@ -1,117 +1,138 @@
+/* Stage data of level 33, "Metal Switch" in the debug stage select (files
+ * data/stage/metal_switch/: Cavern of the Metal Cap). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_METAL_SWITCH_ALL_BMD = 0x07a1,
+    ASSET_METAL_SWITCH_KCL = 0x079f,
+    ASSET_METAL_SWITCH_ICG_BIN = 0x07a2,
+    ASSET_METAL_SWITCH_ICL_BIN = 0x07a3,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const u16 data_ov041_021111a0[2];
-extern const fx32 data_ov041_021111a4[1];
-extern const BTAMaterialRecord data_ov041_021111a8[2];
-extern const fx32 data_ov041_021111e0[420];
-extern s16 data_ov041_02111880[1];
-extern u16 data_ov041_02111884[1];
-extern u32 data_ov041_02111888;
-extern ObjTable data_ov041_0211188c;
-extern ObjTable data_ov041_02111894;
-extern char data_ov041_0211189c[12];
-extern char data_ov041_021118a8[12];
-extern Area data_ov041_021118b4[1];
-extern ExitEntry data_ov041_021118c0[1];
-extern ObjSubTable data_ov041_021118d0[2];
-extern struct PathDef data_ov041_021118e0[4];
-extern BTA_File data_ov041_021118f8;
-extern ViewEntry data_ov041_02111910[2];
-extern LevelRec data_ov041_0211192c;
-extern PathNode data_ov041_02111948[8];
-extern ObjSubTable data_ov041_02111978[8];
-extern StandardEntry data_ov041_021119b8[4];
-extern CLPS_Block96 data_ov041_021119f8;
-extern StandardEntry data_ov041_02111a58[19];
-extern SimpleEntry data_ov041_02111b88[52];
+extern const u16 sMetalSwitchArea0TexAnimRotations[2];
+extern const fx32 sMetalSwitchArea0TexAnimScales[1];
+extern const BTAMaterialRecord sMetalSwitchArea0TexAnimMaterials[2];
+extern const fx32 sMetalSwitchArea0TexAnimTranslations[420];
+extern s16 sMetalSwitchMinimapScales[1];
+extern u16 sMetalSwitchMinimapTiles[1];
+extern u32 sMetalSwitchStarCamera;
+extern ObjTable sMetalSwitchArea0ObjTable;
+extern ObjTable sMetalSwitchObjTable;
+extern char sMetalSwitchArea0TexAnimMaterialName1[12];
+extern char sMetalSwitchArea0TexAnimMaterialName0[12];
+extern Area sMetalSwitchAreas[1];
+extern ExitEntry sMetalSwitchExits[1];
+extern ObjSubTable sMetalSwitchArea0ObjSubTables[2];
+extern struct PathDef sMetalSwitchPaths[4];
+extern BTA_File sMetalSwitchArea0TexAnim;
+extern ViewEntry sMetalSwitchViews[2];
+extern LevelRec sMetalSwitchLevelInfo;
+extern PathNode sMetalSwitchPathNodes[8];
+extern ObjSubTable sMetalSwitchObjSubTables[8];
+extern StandardEntry sMetalSwitchEntrances[4];
+extern CLPS_Block96 sMetalSwitchClps;
+extern StandardEntry sMetalSwitchArea0Objects[19];
+extern SimpleEntry sMetalSwitchArea0SimpleObjects[52];
 
-u16 data_ov041_02111884[1] = {0x07a0};
+u16 sMetalSwitchMinimapTiles[1] = {0x07a0};
 
-u32 data_ov041_02111888 = 0x00000224;
+u32 sMetalSwitchStarCamera = 0x00000224;
 
-s16 data_ov041_02111880[1] = {0x0960};
+s16 sMetalSwitchMinimapScales[1] = {0x0960};
 
-const fx32 data_ov041_021111a4[1] = {0x00001000};
+const fx32 sMetalSwitchArea0TexAnimScales[1] = {0x00001000};
 
-const u16 data_ov041_021111a0[2] = {0, 0};
+const u16 sMetalSwitchArea0TexAnimRotations[2] = {0, 0};
 
-ObjTable data_ov041_0211188c = {2, {0, 0}, (void *)&data_ov041_021118d0[0]};
+ObjTable sMetalSwitchArea0ObjTable = {2, {0, 0}, (void *)&sMetalSwitchArea0ObjSubTables[0]};
 
-ObjTable data_ov041_02111894 = {8, {0, 0}, (void *)&data_ov041_02111978[0]};
+ObjTable sMetalSwitchObjTable = {8, {0, 0}, (void *)&sMetalSwitchObjSubTables[0]};
 
-char data_ov041_0211189c[12] = "mat_kira";
+char sMetalSwitchArea0TexAnimMaterialName1[12] = "mat_kira";
 
-char data_ov041_021118a8[12] = "water_mat";
+char sMetalSwitchArea0TexAnimMaterialName0[12] = "water_mat";
 
-Area data_ov041_021118b4[1] = {
-    {&data_ov041_0211188c, &data_ov041_021118f8, 0x00, {0x02, 0x04, 0x10}}};
+Area sMetalSwitchAreas[1] = {
+    {&sMetalSwitchArea0ObjTable, &sMetalSwitchArea0TexAnim, 0x00, {0x02, 0x04, 0x10}}};
 
-ExitEntry data_ov041_021118c0[1] = {
-    {0x0000, (s16)0xfe3e, 0x1068, (s16)0xc000, 0x0000, {0x01, 0x09, 0xff, 0x6c}},
+ExitEntry sMetalSwitchExits[1] = {
+    {0x0000, (s16)0xfe3e, 0x1068, (s16)0xc000, 0x0000, {SUBLEVEL_MAIN_CASTLE, 0x09, 0xff, 0x6c}},
 };
 
-ObjSubTable data_ov041_021118d0[2] = {{0x00, 0x13, {0, 0}, &data_ov041_02111a58[0]},
-                                      {0x05, 0x34, {0, 0}, &data_ov041_02111b88}};
+ObjSubTable sMetalSwitchArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 19, {0, 0}, &sMetalSwitchArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 52, {0, 0}, &sMetalSwitchArea0SimpleObjects},
+};
 
-struct PathDef data_ov041_021118e0[4] = {{0x0000, 0x02, 0xff, 0x03, 0x7f},
+struct PathDef sMetalSwitchPaths[4] = {{0x0000, 0x02, 0xff, 0x03, 0x7f},
                                          {0x0002, 0x02, 0xff, 0x02, 0x7f},
                                          {0x0004, 0x02, 0xff, 0x03, 0x7f},
                                          {0x0006, 0x02, 0xff, 0xff, 0x7f}};
 
-BTA_File data_ov041_021118f8 = {210,
+BTA_File sMetalSwitchArea0TexAnim = {210,
                                 0,
-                                (fx32 *)&data_ov041_021111a4[0],
-                                (u16 *)&data_ov041_021111a0,
-                                (fx32 *)&data_ov041_021111e0[0],
+                                (fx32 *)&sMetalSwitchArea0TexAnimScales[0],
+                                (u16 *)&sMetalSwitchArea0TexAnimRotations,
+                                (fx32 *)&sMetalSwitchArea0TexAnimTranslations[0],
                                 2,
                                 0,
-                                (BTAMaterialRecord *)&data_ov041_021111a8[0]};
+                                (BTAMaterialRecord *)&sMetalSwitchArea0TexAnimMaterials[0]};
 
-ViewEntry data_ov041_02111910[2] = {
+ViewEntry sMetalSwitchViews[2] = {
     {0x06, 0x03, 0x01b8, 0x015e, 0x04e2, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xede4, 0x01f4, (s16)0xff9c, {0x00, 0x00}, 0x4000, 0x0000}};
 
-LevelRec data_ov041_0211192c = {(struct CLPS_Block *)&data_ov041_021119f8,
-                                (struct ObjTable *)&data_ov041_02111894,
-                                0x07a1,
-                                0x079f,
-                                0x07a2,
-                                0x07a3,
-                                (struct Area *)&data_ov041_021118b4[0],
+LevelRec sMetalSwitchLevelInfo = {(struct CLPS_Block *)&sMetalSwitchClps,
+                                (struct ObjTable *)&sMetalSwitchObjTable,
+                                ASSET_METAL_SWITCH_ALL_BMD,
+                                ASSET_METAL_SWITCH_KCL,
+                                ASSET_METAL_SWITCH_ICG_BIN,
+                                ASSET_METAL_SWITCH_ICL_BIN,
+                                (struct Area *)&sMetalSwitchAreas[0],
                                 0x01,
                                 0x00,
                                 0x05dc,
                                 0x0000000f};
 
-PathNode data_ov041_02111948[8] = {{0x00c8, 0x0000, (s16)0xe3e0}, {0x00c8, 0x0000, 0x07d0},
+PathNode sMetalSwitchPathNodes[8] = {{0x00c8, 0x0000, (s16)0xe3e0}, {0x00c8, 0x0000, 0x07d0},
                                    {0x0000, 0x0000, 0x06a4},      {0x0000, 0x0000, 0x0af0},
                                    {(s16)0xff38, 0x0000, 0x0bb8}, {(s16)0xff38, 0x0000, 0x0ce4},
                                    {(s16)0xfe48, 0x015e, 0x04e2}, {0x01b8, 0x015e, 0x04e2}};
 
-const BTAMaterialRecord data_ov041_021111a8[2] = {
-    {0xffff, 0, (char *)&data_ov041_021118a8[0], {1, 0}, {1, 0}, {1, 0}, {210, 0}, {210, 0}},
-    {0xffff, 0, (char *)&data_ov041_0211189c[0], {1, 0}, {1, 0}, {1, 0}, {210, 210}, {1, 0}}};
+const BTAMaterialRecord sMetalSwitchArea0TexAnimMaterials[2] = {
+    {0xffff, 0, (char *)&sMetalSwitchArea0TexAnimMaterialName0[0], {1, 0}, {1, 0}, {1, 0}, {210, 0}, {210, 0}},
+    {0xffff, 0, (char *)&sMetalSwitchArea0TexAnimMaterialName1[0], {1, 0}, {1, 0}, {1, 0}, {210, 210}, {1, 0}}};
 
-ObjSubTable data_ov041_02111978[8] = {
-    {0x02, 0x08, {0, 0}, &data_ov041_02111948[0]}, {0x03, 0x04, {0, 0}, &data_ov041_021118e0[0]},
-    {0x04, 0x02, {0, 0}, &data_ov041_02111910[0]}, {0x0b, 0x01, {0, 0}, &data_ov041_02111884},
-    {0x01, 0x04, {0, 0}, &data_ov041_021119b8[0]}, {0x0c, 0x01, {0, 0}, &data_ov041_02111880},
-    {0x0e, 0x01, {0, 0}, &data_ov041_02111888},    {0x0a, 0x01, {0, 0}, &data_ov041_021118c0}};
+ObjSubTable sMetalSwitchObjSubTables[8] = {
+    {LVL_OBJ_PATH_NODE, 8, {0, 0}, &sMetalSwitchPathNodes[0]},
+    {LVL_OBJ_PATH, 4, {0, 0}, &sMetalSwitchPaths[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &sMetalSwitchViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sMetalSwitchMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sMetalSwitchEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sMetalSwitchMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sMetalSwitchStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sMetalSwitchExits},
+};
 
-StandardEntry data_ov041_021119b8[4] = {
+StandardEntry sMetalSwitchEntrances[4] = {
+    /* 0: from Cave, sCaveExits[0] */
     {0x0000, (s16)0xef98, 0x01a4, (s16)0xffce, 0x0000, 0x4000, 0x0000, 0x0208},
     {0x0000, (s16)0xeed0, 0x01a4, 0x0064, 0x0000, 0x4000, 0x0000, 0x0278},
     {0x0000, (s16)0xf060, 0x01a4, (s16)0xff38, 0x0000, 0x4000, 0x0000, 0x0278},
     {0x0000, (s16)0xf060, 0x01a4, 0x0064, 0x0000, 0x4000, 0x0000, 0x0278}};
 
-CLPS_Block96 data_ov041_021119f8 = {
+CLPS_Block96 sMetalSwitchClps = {
     0x53504c43,
     8,
     9,
@@ -128,7 +149,7 @@ CLPS_Block96 data_ov041_021119f8 = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov041_02111a58[19] = {
+StandardEntry sMetalSwitchArea0Objects[19] = {
     {0x004c, (s16)0xff9c, 0x0013, 0x0320, (s16)0xffff, (s16)0xc000, 0x0000, 0x06d8},
     {0x001f, 0x0000, 0x0032, 0x0898, 0x0000, 0x0000, 0x0000, 0xff02},
     {0x001e, (s16)0xfea2, 0x010d, (s16)0xff9c, 0x0000, 0x0000, 0x0000, 0xff06},
@@ -149,7 +170,7 @@ StandardEntry data_ov041_02111a58[19] = {
     {0x00fe, (s16)0xfede, 0x015a, (s16)0xe96f, 0x0000, 0x0000, 0x0000, 0x0004},
     {0x00fe, 0x0190, 0x0065, (s16)0xfcae, 0x0000, 0x0000, 0x0000, 0x0104}};
 
-SimpleEntry data_ov041_02111b88[52] = {
+SimpleEntry sMetalSwitchArea0SimpleObjects[52] = {
     {0x2226, 0x03ac, 0x00fa, (s16)0xf133},
     {0x2226, 0x03a9, 0x00fa, (s16)0xf30c},
     {0x2226, 0x0061, (s16)0xfeec, (s16)0xea8a},
@@ -204,7 +225,7 @@ SimpleEntry data_ov041_02111b88[52] = {
     {0xf343, (s16)0xffff, (s16)0xfe4d, 0x0e10},
 };
 
-const fx32 data_ov041_021111e0[420] = {
+const fx32 sMetalSwitchArea0TexAnimTranslations[420] = {
     0x00000000, 0x00000089, 0x00000112, 0x0000019c, 0x00000225, 0x000002ae, 0x00000337, 0x000003c0,
     0x00000449, 0x000004d3, 0x0000055c, 0x000005e5, 0x0000066e, 0x000006f7, 0x00000781, 0x0000080a,
     0x00000893, 0x0000091c, 0x000009a5, 0x00000a2f, 0x00000ab8, 0x00000b41, 0x00000bca, 0x00000c53,

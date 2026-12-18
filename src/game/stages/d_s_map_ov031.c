@@ -1,85 +1,100 @@
+/* Stage data of level 23, "High Slider" in the debug stage select (files
+ * data/stage/high_slider/: the Tall, Tall Mountain slide). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_HIGH_SLIDER_ALL_BMD = 0x0757,
+    ASSET_HIGH_SLIDER_KCL = 0x0755,
+    ASSET_HIGH_SLIDER_ICG_BIN = 0x0758,
+    ASSET_HIGH_SLIDER_ICL_BIN = 0x0759,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov031_02111500[1];
-extern u32 data_ov031_02111504[1];
-extern ObjTable data_ov031_02111508;
-extern ObjTable data_ov031_02111510;
-extern FogEntry data_ov031_02111518[1];
-extern Area data_ov031_02111520[1];
-extern ViewEntry data_ov031_0211152c[1];
-extern ExitEntry data_ov031_0211153c[1];
-extern ObjSubTable data_ov031_0211154c[2];
-extern LevelRec data_ov031_0211155c;
-extern ObjSubTable data_ov031_02111578[6];
-extern StandardEntry data_ov031_021115a8[4];
-extern CLPS_Block128 data_ov031_021115e8;
-extern StandardEntry data_ov031_02111668[15];
-extern SimpleEntry data_ov031_02111758[50];
+extern u16 sHighSliderMinimapTiles[1];
+extern u32 sHighSliderStarCamera[1];
+extern ObjTable sHighSliderArea0ObjTable;
+extern ObjTable sHighSliderObjTable;
+extern FogEntry sHighSliderFog[1];
+extern Area sHighSliderAreas[1];
+extern ViewEntry sHighSliderViews[1];
+extern ExitEntry sHighSliderExits[1];
+extern ObjSubTable sHighSliderArea0ObjSubTables[2];
+extern LevelRec sHighSliderLevelInfo;
+extern ObjSubTable sHighSliderObjSubTables[6];
+extern StandardEntry sHighSliderEntrances[4];
+extern CLPS_Block128 sHighSliderClps;
+extern StandardEntry sHighSliderArea0Objects[15];
+extern SimpleEntry sHighSliderArea0SimpleObjects[50];
 
-u32 data_ov031_02111504[1] = {0x11111114};
+u32 sHighSliderStarCamera[1] = {0x11111114};
 
-u16 data_ov031_02111500[1] = {0x0756};
+u16 sHighSliderMinimapTiles[1] = {0x0756};
 
-ObjTable data_ov031_02111510 = {0x0006, {0x0, 0x0}, (void *)&data_ov031_02111578[0]};
+ObjTable sHighSliderObjTable = {0x0006, {0x0, 0x0}, (void *)&sHighSliderObjSubTables[0]};
 
-ObjTable data_ov031_02111508 = {0x0002, {0x0, 0x0}, (void *)&data_ov031_0211154c[0]};
+ObjTable sHighSliderArea0ObjTable = {0x0002, {0x0, 0x0}, (void *)&sHighSliderArea0ObjSubTables[0]};
 
-ViewEntry data_ov031_0211152c[1] = {
+ViewEntry sHighSliderViews[1] = {
     {0x02, 0xff, 0x2d67, 0x32e3, 0x31f5, {0x00, 0x00}, (s16)0xa000, 0x0000},
 };
 
-ExitEntry data_ov031_0211153c[1] = {
-    {(s16)0xf9fb, (s16)0xcaf2, (s16)0xd2d8, (s16)0xc000, 0x0000, {0x16, 0x04, 0xff, 0x11}},
+ExitEntry sHighSliderExits[1] = {
+    {(s16)0xf9fb, (s16)0xcaf2, (s16)0xd2d8, (s16)0xc000, 0x0000,
+     {SUBLEVEL_HIGH_MT, 0x04, 0xff, 0x11}},
 };
 
-ObjSubTable data_ov031_0211154c[2] = {
-    {0x00, 0x0f, {0x00, 0x00}, (void *)&data_ov031_02111668[0]},
-    {0x05, 0x32, {0x00, 0x00}, (void *)&data_ov031_02111758[0]},
+ObjSubTable sHighSliderArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 15, {0, 0}, (void *)&sHighSliderArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 50, {0, 0}, (void *)&sHighSliderArea0SimpleObjects[0]},
 };
 
-FogEntry data_ov031_02111518[1] = {
+FogEntry sHighSliderFog[1] = {
     {0x01, {0x00, 0x00, 0x00}, 0x6d60, 0x7530},
 };
 
-Area data_ov031_02111520[1] = {
-    {(struct ObjTable *)&data_ov031_02111508, 0, 0x00, {0x00, 0x48, 0x35}},
+Area sHighSliderAreas[1] = {
+    {(struct ObjTable *)&sHighSliderArea0ObjTable, 0, 0x00, {0x00, 0x48, 0x35}},
 };
 
-LevelRec data_ov031_0211155c = {(struct CLPS_Block *)&data_ov031_021115e8,
-                                (struct ObjTable *)&data_ov031_02111510,
-                                0x0757,
-                                0x0755,
-                                0x0758,
-                                0x0759,
-                                (struct Area *)&data_ov031_02111520[0],
+LevelRec sHighSliderLevelInfo = {(struct CLPS_Block *)&sHighSliderClps,
+                                (struct ObjTable *)&sHighSliderObjTable,
+                                ASSET_HIGH_SLIDER_ALL_BMD,
+                                ASSET_HIGH_SLIDER_KCL,
+                                ASSET_HIGH_SLIDER_ICG_BIN,
+                                ASSET_HIGH_SLIDER_ICL_BIN,
+                                (struct Area *)&sHighSliderAreas[0],
                                 0x01,
                                 0x00,
                                 0x0af0,
                                 0x0000000f};
 
-ObjSubTable data_ov031_02111578[6] = {
-    {0x04, 0x01, {0x00, 0x00}, (void *)&data_ov031_0211152c},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&data_ov031_02111500},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&data_ov031_021115a8[0]},
-    {0x08, 0x01, {0x00, 0x00}, (void *)&data_ov031_02111518[0]},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&data_ov031_02111504[0]},
-    {0x0a, 0x01, {0x00, 0x00}, (void *)&data_ov031_0211153c},
+ObjSubTable sHighSliderObjSubTables[6] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sHighSliderViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHighSliderMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sHighSliderEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, (void *)&sHighSliderFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHighSliderStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sHighSliderExits},
 };
 
-StandardEntry data_ov031_021115a8[4] = {
+StandardEntry sHighSliderEntrances[4] = {
+    /* 0: from Hight Mt, sHighMtExits[0] */
     {0x0000, 0x2c6d, 0x3473, 0x30fb, 0x0000, (s16)0x9c72, 0x0000, 0x0200},
     {0x0000, 0x2c09, 0x322d, 0x31c3, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
     {0x0000, 0x2d67, 0x321b, 0x30c9, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
     {0x0000, 0x2d03, 0x321b, 0x3191, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
 };
 
-CLPS_Block128 data_ov031_021115e8 = {
+CLPS_Block128 sHighSliderClps = {
     0x53504c43,
     0x0008,
     0x000e,
@@ -100,7 +115,7 @@ CLPS_Block128 data_ov031_021115e8 = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov031_02111668[15] = {
+StandardEntry sHighSliderArea0Objects[15] = {
     {0x0031, 0x2b73, 0x322d, 0x2e3f, 0x0000, 0x0000, 0x0000, 0x00f3},
     {0x0031, 0x1917, 0x2b77, 0x1da5, 0x0000, (s16)0xa000, 0x0000, 0x00f2},
     {0x0031, (s16)0xcfda, 0x0ad9, (s16)0xf696, 0x0000, (s16)0x8000, 0x0000, 0x00f2},
@@ -118,7 +133,7 @@ StandardEntry data_ov031_02111668[15] = {
     {0x00c3, 0x0d02, 0x01b9, (s16)0xe25f, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-SimpleEntry data_ov031_02111758[50] = {
+SimpleEntry sHighSliderArea0SimpleObjects[50] = {
     {0xe225, 0x29b1, 0x322d, 0x3001},
     {0xe225, 0x1f25, 0x2e65, 0x23b3},
     {0xe225, 0x1e8f, 0x2e65, 0x231d},

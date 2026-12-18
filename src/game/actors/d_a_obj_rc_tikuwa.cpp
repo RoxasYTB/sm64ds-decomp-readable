@@ -39,7 +39,7 @@ extern ModelFile gRcTikuwaModelFile;
 extern ClsnFile gRcTikuwaCollisionFile;
 
 /* The donut's floor and wall pair. */
-extern CLPS_Block data_ov036_02112b48;
+extern CLPS_Block sObjRcTikuwaClps;
 
 daObjRc_Tikuwa_c::~daObjRc_Tikuwa_c() {}
 
@@ -112,7 +112,7 @@ s32 daObjRc_Tikuwa_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(gRcTikuwaCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov036_02112b48);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjRcTikuwaClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mWithMeshClsn.Init(this, 0x32000, 0x64000, 0, 0);

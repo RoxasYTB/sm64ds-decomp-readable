@@ -26,7 +26,7 @@ enum d_a_obj_rc_kaitendai_AssetId { ASSET_RC_KAITEN_BMD = 0x06a7, ASSET_RC_KAITE
 #include "ResourceDescriptor.h"
 
 /* The spinning disc's floor and wall pair. */
-extern CLPS_Block data_ov036_02112bc8;
+extern CLPS_Block sObjRcKaitendaiClps;
 
 /* Start angles: the ordinary disc, and the variant param1's low byte selects.
    Retail gives each one a 4-byte data slot; the tail halfword is zero. */
@@ -60,5 +60,5 @@ ClsnFile gRcKaitenCollisionFile(ASSET_RC_KAITEN_KCL);
 ResourceDescriptor data_ov036_02113b2c = {
     &gRcKaitenModelFile,
     &gRcKaitenCollisionFile,
-    &data_ov036_02112bc8,
+    &sObjRcKaitendaiClps,
 };

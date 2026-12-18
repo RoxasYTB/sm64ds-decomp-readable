@@ -1,91 +1,106 @@
+/* Stage data of level 49, "Ex Wario Boss" in the debug stage select (files
+ * data/stage/ex_wario/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_EX_WARIO_ALL_BMD = 0x0738,
+    ASSET_EX_WARIO_KCL = 0x0736,
+    ASSET_EX_WARIO_ICG_BIN = 0x0739,
+    ASSET_EX_WARIO_ICL_BIN = 0x073a,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const fx32 data_ov057_021111a0[1];
-extern const fx32 data_ov057_021111a4[1];
-extern const BTAMaterialRecord data_ov057_021111a8[1];
-extern const u16 data_ov057_021111c4[362];
-extern u16 data_ov057_021114a0[1];
-extern s16 data_ov057_021114a4[1];
-extern u32 data_ov057_021114a8[1];
-extern ObjTable data_ov057_021114ac;
-extern ObjTable data_ov057_021114b4;
-extern u8 data_ov057_021114bc[8];
-extern ObjSubTable data_ov057_021114c4[1];
-extern Area data_ov057_021114cc[1];
-extern ViewEntry data_ov057_021114d8[1];
-extern char data_ov057_021114e8[14];
-extern StandardEntry data_ov057_021114f8[1];
-extern BTA_File data_ov057_02111508;
-extern LevelRec data_ov057_02111520;
+extern const fx32 sExWarioArea0TexAnimTranslations[1];
+extern const fx32 sExWarioArea0TexAnimScales[1];
+extern const BTAMaterialRecord sExWarioArea0TexAnimMaterials[1];
+extern const u16 sExWarioArea0TexAnimRotations[362];
+extern u16 sExWarioMinimapTiles[1];
+extern s16 sExWarioMinimapScales[1];
+extern u32 sExWarioStarCamera[1];
+extern ObjTable sExWarioArea0ObjTable;
+extern ObjTable sExWarioObjTable;
+extern u8 sExWarioFog[8];
+extern ObjSubTable sExWarioArea0ObjSubTables[1];
+extern Area sExWarioAreas[1];
+extern ViewEntry sExWarioViews[1];
+extern char sExWarioArea0TexAnimMaterialName[14];
+extern StandardEntry sExWarioEntrances[1];
+extern BTA_File sExWarioArea0TexAnim;
+extern LevelRec sExWarioLevelInfo;
 extern CLPS_Block data_ov057_0211153c;
 extern CLPS_Block data_ov057_0211155c;
-extern CLPS_Block data_ov057_0211157c;
+extern CLPS_Block sExWarioClps;
 extern CLPS_Block data_ov057_0211159c;
-extern ObjSubTable data_ov057_021115bc[6];
-extern StandardEntry data_ov057_021115ec[18];
+extern ObjSubTable sExWarioObjSubTables[6];
+extern StandardEntry sExWarioArea0Objects[18];
 
-u16 data_ov057_021114a0[1] = {0x0737};
+u16 sExWarioMinimapTiles[1] = {0x0737};
 
-s16 data_ov057_021114a4[1] = {0x07d0};
+s16 sExWarioMinimapScales[1] = {0x07d0};
 
-u32 data_ov057_021114a8[1] = {0x00000004};
+u32 sExWarioStarCamera[1] = {0x00000004};
 
-const fx32 data_ov057_021111a0[1] = {0x00000000};
+const fx32 sExWarioArea0TexAnimTranslations[1] = {0x00000000};
 
-const fx32 data_ov057_021111a4[1] = {0x00001000};
+const fx32 sExWarioArea0TexAnimScales[1] = {0x00001000};
 
-ObjTable data_ov057_021114b4 = {0x0006, {0x00, 0x00}, &data_ov057_021115bc[0]};
+ObjTable sExWarioObjTable = {0x0006, {0x00, 0x00}, &sExWarioObjSubTables[0]};
 
-ObjSubTable data_ov057_021114c4[1] = {{0x00, 0x12, {0x00, 0x00}, &data_ov057_021115ec[0]}};
+ObjSubTable sExWarioArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 18, {0, 0}, &sExWarioArea0Objects[0]},
+};
 
-u8 data_ov057_021114bc[8] = {
+u8 sExWarioFog[8] = {
     0x01, 0xdd, 0xff, 0xff, 0x10, 0x27, 0xd8, 0xd6,
 };
 
-ObjTable data_ov057_021114ac = {0x0001, {0x00, 0x00}, &data_ov057_021114c4[0]};
+ObjTable sExWarioArea0ObjTable = {0x0001, {0x00, 0x00}, &sExWarioArea0ObjSubTables[0]};
 
-Area data_ov057_021114cc[1] = {
-    {(struct ObjTable *)&data_ov057_021114ac, &data_ov057_02111508, 0x00, {0x00, 0x40, 0x06}}};
+Area sExWarioAreas[1] = {
+    {(struct ObjTable *)&sExWarioArea0ObjTable, &sExWarioArea0TexAnim, 0x00, {0x00, 0x40, 0x06}}};
 
-ViewEntry data_ov057_021114d8[1] = {
+ViewEntry sExWarioViews[1] = {
     {0x07, 0xff, 0x0000, 0x0000, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-char data_ov057_021114e8[] = "mat_zz_nagare";
+char sExWarioArea0TexAnimMaterialName[] = "mat_zz_nagare";
 
-StandardEntry data_ov057_021114f8[1] = {
+StandardEntry sExWarioEntrances[1] = {
+    /* 0: from Ex Wario Map, sExWMapExits[0] */
     {0x0000, 0x0000, 0x0a8c, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0578}};
 
-BTA_File data_ov057_02111508 = {0x0169,
+BTA_File sExWarioArea0TexAnim = {0x0169,
                                 0,
-                                (fx32 *)&data_ov057_021111a4[0],
-                                (u16 *)&data_ov057_021111c4[0],
-                                (fx32 *)&data_ov057_021111a0[0],
+                                (fx32 *)&sExWarioArea0TexAnimScales[0],
+                                (u16 *)&sExWarioArea0TexAnimRotations[0],
+                                (fx32 *)&sExWarioArea0TexAnimTranslations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov057_021111a8[0]};
+                                (BTAMaterialRecord *)&sExWarioArea0TexAnimMaterials[0]};
 
-const BTAMaterialRecord data_ov057_021111a8[1] = {{0xffff,
+const BTAMaterialRecord sExWarioArea0TexAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov057_021114e8[0],
+                                                   (char *)&sExWarioArea0TexAnimMaterialName[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0169, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000}}};
 
-LevelRec data_ov057_02111520 = {(struct CLPS_Block *)&data_ov057_0211157c,
-                                (struct ObjTable *)&data_ov057_021114b4,
-                                0x0738,
-                                0x0736,
-                                0x0739,
-                                0x073a,
-                                (struct Area *)&data_ov057_021114cc[0],
+LevelRec sExWarioLevelInfo = {(struct CLPS_Block *)&sExWarioClps,
+                                (struct ObjTable *)&sExWarioObjTable,
+                                ASSET_EX_WARIO_ALL_BMD,
+                                ASSET_EX_WARIO_KCL,
+                                ASSET_EX_WARIO_ICG_BIN,
+                                ASSET_EX_WARIO_ICL_BIN,
+                                (struct Area *)&sExWarioAreas[0],
                                 0x01,
                                 0x00,
                                 0x0708,
@@ -105,7 +120,7 @@ CLPS_Block data_ov057_0211155c = {
     {{0x0003cfc7, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov057_0211157c = {
+CLPS_Block sExWarioClps = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -119,16 +134,16 @@ CLPS_Block data_ov057_0211159c = {
     {{0x0003cfc7, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable data_ov057_021115bc[6] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov057_021114d8[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov057_021114a0[0]},
-    {0x01, 0x01, {0x00, 0x00}, &data_ov057_021114f8[0]},
-    {0x08, 0x01, {0x00, 0x00}, &data_ov057_021114bc[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &data_ov057_021114a4[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov057_021114a8[0]},
+ObjSubTable sExWarioObjSubTables[6] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sExWarioViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExWarioMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExWarioEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sExWarioFog[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sExWarioMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sExWarioStarCamera[0]},
 };
 
-StandardEntry data_ov057_021115ec[18] = {
+StandardEntry sExWarioArea0Objects[18] = {
     {0x0123, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0001, 0x0000, 0x02ee, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0002, 0x0000, 0x02ee, 0x0796, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -149,7 +164,7 @@ StandardEntry data_ov057_021115ec[18] = {
     {0x0003, (s16)0xf8fc, 0x02ee, 0x0704, 0x0000, (s16)0xe000, 0x0000, 0xffff},
 };
 
-const u16 data_ov057_021111c4[362] = {
+const u16 sExWarioArea0TexAnimRotations[362] = {
     0x0000, 0x000b, 0x0017, 0x0022, 0x002e, 0x0039, 0x0044, 0x0050, 0x005b, 0x0066, 0x0072, 0x007d,
     0x0089, 0x0094, 0x009f, 0x00ab, 0x00b6, 0x00c1, 0x00cd, 0x00d8, 0x00e4, 0x00ef, 0x00fa, 0x0106,
     0x0111, 0x011c, 0x0128, 0x0133, 0x013f, 0x014a, 0x0155, 0x0161, 0x016c, 0x0177, 0x0183, 0x018e,

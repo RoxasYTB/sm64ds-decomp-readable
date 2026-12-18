@@ -16,7 +16,7 @@
  * which dsd leaves ambiguous across eleven level overlays. Of those, overlay
  * residency (tools/overlay_residency.py) leaves only ov035, the level overlay
  * that also carries daObjCtMecha10_c, loadable beside ov065, so the reference
- * names data_ov035_02112118.
+ * names sObjCtMecha09Clps.
  */
 
 // Notes: the two file-scope handles keep data_ov065_* spellings (the only
@@ -40,7 +40,7 @@ enum daObjCtMecha09_c_AssetId {
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile data_ov065_0211d9cc;
 extern ModelFile data_ov065_0211d9d4;
-extern u8 data_0209f2c0;
+extern u8 gClockTowerSetting;
 s32 sTTCElevatorSpeeds[4] = {
     0x6000,
     0xa000,
@@ -48,7 +48,7 @@ s32 sTTCElevatorSpeeds[4] = {
     0x0,
 };
 
-extern CLPS_Block data_ov035_02112118;
+extern CLPS_Block sObjCtMecha09Clps;
 
 /* The compiler writes the body: this class's vtable, then dBgActor_c's
  * inlined destructor, then the mesh collider and the model. */
@@ -81,11 +81,11 @@ int daObjCtMecha09_c::Render() {
     return 1;
 }
 
-/* Clock setting data_0209f2c0 picks a vertical speed from sTTCElevatorSpeeds.
+/* Clock setting gClockTowerSetting picks a vertical speed from sTTCElevatorSpeeds.
  * Setting 2 rerolls direction and a countdown; the last five frames of a leg
  * hold the beam still. Travel is clamped to [mStartPosY, mEndPosY]. */
 int daObjCtMecha09_c::Behavior() {
-    u8 setting = data_0209f2c0;
+    u8 setting = gClockTowerSetting;
     mSpeed.y = mDirection * sTTCElevatorSpeeds[setting];
 
     if (setting == 2) {
@@ -139,7 +139,7 @@ int daObjCtMecha09_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     kcl = dBgW_Kc::LoadFile(data_ov065_0211d9cc);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112118);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha09Clps);
 
     mStartPosY = mPos.y;
     {

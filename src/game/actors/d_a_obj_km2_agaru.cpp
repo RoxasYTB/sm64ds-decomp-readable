@@ -1,7 +1,7 @@
 //cpp
 /* What stays:
  * - data_ov045_02113180 and 02113188 are this TU's KCL and BMD handles.
- *   data_ov045_021125d0, the CLPS block, stays overlay data.
+ *   sObjKm2AgaruClps, the CLPS block, stays overlay data.
  *
  * daObjKm2_Agaru_c, the Fire Sea rising platform. It waits, pauses 20
  * frames, rises 10.0 a frame to 1500.0, pauses, then sinks back.
@@ -19,7 +19,7 @@ struct KCL_File;
 
 extern ClsnFile data_ov045_02113180;  /* the KCL */
 extern ModelFile data_ov045_02113188; /* the BMD */
-extern CLPS_Block data_ov045_021125d0;
+extern CLPS_Block sObjKm2AgaruClps;
 
 enum {
     kPlayerActorID = 0xbf,
@@ -49,7 +49,7 @@ s32 daObjKm2_Agaru_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov045_02113180);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov045_021125d0);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjKm2AgaruClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 

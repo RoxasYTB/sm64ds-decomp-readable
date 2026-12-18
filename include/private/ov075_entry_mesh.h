@@ -10,8 +10,8 @@ struct BMD_File;
 /* The entry-menu grid mesh, the 0xa8-byte sub-object dEntObj_c keeps at
  * +0xe80 (dEntObj_c::mMesh). The cartridge gives it no class name. A square
  * grid of mGridDim[0] x mGridDim[1] vertices, drawn as triangle strips and
- * rippled outward from a touched point. Its methods are ov075
- * 0x0211a948..0x0211b524, in src/game/stages/d_s_entry_entry.cpp. */
+ * rippled outward from a touched point. Its methods are in ov075,
+ * in src/game/stages/d_s_entry_entry.cpp. */
 
 /* The grid's vectors are the SDK's POD VecFx32, not types.h Vector3: Vector3
  * declares a destructor, so a Vector3 member gives EntryMesh a destructor of
@@ -27,9 +27,9 @@ typedef struct EntryMeshVertex {
     VecFx32 pos;      /* 0x00 -- 1.19.12, sent as VTX_16; z is the ripple height */
     s32 dist;         /* 0x0c -- CalcDistances: distance from mRippleCenter */
     /* 0x10: the packed 10-bit x/y/z normal CalcNormals builds; DrawGrid
-       sends it to G3_NORMAL (0x4000484). */
+       sends it to G3_NORMAL. */
     u32 normal;
-    u32 texCoord; /* 0x14 -- sent to G3_TEXCOORD (0x4000488) */
+    u32 texCoord; /* 0x14 -- sent to G3_TEXCOORD */
 } EntryMeshVertex;
 
 /* The mesh's material block, filled by LoadTexture and pushed to the

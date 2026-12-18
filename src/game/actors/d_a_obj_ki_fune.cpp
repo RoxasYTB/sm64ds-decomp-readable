@@ -129,12 +129,12 @@ ClsnFile gKiFuneDownACollisionFile(ASSET_KI_FUNE_DOWN_A_KCL);
 /* Collision-property blocks, one per hull: the 'CLPS' tag, the 8-byte
  * stride header with one entry, then the default entries. */
 
-extern struct CLPS_Block data_ov016_02113c4c;
-extern struct CLPS_Block data_ov016_02113c6c;
+extern struct CLPS_Block sObjKiFuneClps1;
+extern struct CLPS_Block sObjKiFuneClps0;
 
 void *data_ov016_021149d4[2] = {
-    &data_ov016_02113c6c,
-    &data_ov016_02113c4c,
+    &sObjKiFuneClps0,
+    &sObjKiFuneClps1,
 };
 extern SharedFilePtr *const data_ov016_021136e4[2] = {
     &gKiFuneUpModelFile,
