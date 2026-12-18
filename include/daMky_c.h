@@ -111,17 +111,17 @@ struct daMky_c : dActor_c {
        pointer-to-member; each of these writes its own N to mState.  The
        class name and the numbers are the cartridge's; the word
        "EnterState" is coined.  See src/game/actors/d_a_mky.cpp. */
-    s32  EnterState0();        /* 0x02114124 -- PMF record 20 of 22 */
-    s32  EnterState1();        /* 0x02113fd8 -- PMF record 5 of 22 */
-    s32  EnterState2();        /* 0x02113be8 -- PMF record 7 of 22 */
-    s32  EnterState3();        /* 0x02113a80 -- PMF record 16 of 22 */
-    s32  EnterState4();        /* 0x0211360c -- PMF record 9 of 22 */
-    s32  EnterState5();        /* 0x021132d4 -- PMF record 18 of 22 */
-    s32  EnterState6();        /* 0x02112ff8 -- PMF record 3 of 22 */
-    s32  EnterState7();        /* 0x02112c14 -- PMF record 4 of 22 */
-    s32  EnterState8();        /* 0x02112a14 -- PMF record 0 of 22 */
-    s32  EnterState9();        /* 0x02112560 -- PMF record 8 of 22 */
-    s32  EnterState10();       /* 0x021123a4 -- PMF record 6 of 22 */
+    s32  EnterState0();        /* PMF record 20 of 22 */
+    s32  EnterState1();        /* PMF record 5 of 22 */
+    s32  EnterState2();        /* PMF record 7 of 22 */
+    s32  EnterState3();        /* PMF record 16 of 22 */
+    s32  EnterState4();        /* PMF record 9 of 22 */
+    s32  EnterState5();        /* PMF record 18 of 22 */
+    s32  EnterState6();        /* PMF record 3 of 22 */
+    s32  EnterState7();        /* PMF record 4 of 22 */
+    s32  EnterState8();        /* PMF record 0 of 22 */
+    s32  EnterState9();        /* PMF record 8 of 22 */
+    s32  EnterState10();       /* PMF record 6 of 22 */
 
     /* The helpers the ticks below call. r0 is this Ukiki; the cartridge does
      * not spell any of these names. */

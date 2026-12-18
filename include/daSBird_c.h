@@ -55,11 +55,11 @@ struct daSBird_c : dActor_c {
 
     /* PMF-table states, in sSBirdStates order, then the follower
        attach the spawn loops call on each child. */
-    void StateSpawnFlock();    /* 0x021116ec, state 0 -- leader spawn/setup */
-    void StateWaitForPlayer(); /* 0x021115d8, state 1 -- proximity check */
-    void StateLaunchFlock();   /* 0x0211145c, state 2 -- spawn and take off */
-    void StateFly();           /* 0x02111234, state 3 -- fly/steer */
-    void AttachToLeader(int);  /* 0x02111224, follower attach */
+    void StateSpawnFlock();    /* state 0 -- leader spawn/setup */
+    void StateWaitForPlayer(); /* state 1 -- proximity check */
+    void StateLaunchFlock();   /* state 2 -- spawn and take off */
+    void StateFly();           /* state 3 -- fly/steer */
+    void AttachToLeader(int);  /* follower attach */
 };
 
 /* The bird's resource handles, which ov009's static initializer constructs

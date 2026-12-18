@@ -79,13 +79,13 @@ struct daWater_Ring_c : dEnemyBase_c {
     int Render();
 
     /* --- non-virtual --- */
-    void CheckPlayerPass();           /* 0x02119afc: did the player swim through */
-    int StatePassed();                /* 0x02119c60: grow, fade, destroy */
-    int InitStatePassed();            /* 0x02119ce4: tell the spawner */
-    int StateActive();                /* 0x02119d28: wobble, spin, wait */
+    void CheckPlayerPass();           /* did the player swim through */
+    int StatePassed();                /* grow, fade, destroy */
+    int InitStatePassed();            /* tell the spawner */
+    int StateActive();                /* wobble, spin, wait */
     s32 InitStateActive();
-    int SetState(const State *state); /* 0x02119ecc: install a state, run its init */
-    void UpdateModel();               /* 0x02119f1c: matrix and opacity */
+    int SetState(const State *state); /* install a state, run its init */
+    void UpdateModel();               /* matrix and opacity */
 };
 
 typedef char daWater_Ring_c_size_must_be_0x390[sizeof(daWater_Ring_c) == 0x390 ? 1 : -1];
