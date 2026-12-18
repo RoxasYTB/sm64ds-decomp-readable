@@ -73,6 +73,7 @@ ViewEntry sExWarioViews[1] = {
 char sExWarioArea0TexAnimMaterialName[] = "mat_zz_nagare";
 
 StandardEntry sExWarioEntrances[1] = {
+    /* 0: from Ex Wario Map, sExWMapExits[0] */
     {0x0000, 0x0000, 0x0a8c, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0578}};
 
 BTA_File sExWarioArea0TexAnim = {0x0169,

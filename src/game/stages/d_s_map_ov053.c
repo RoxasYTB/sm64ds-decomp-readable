@@ -132,6 +132,7 @@ char data_ov053_021123bc[12] = "mat_eye_r";
 Area sExMarioAreas = {&sExMarioArea0ObjTable, &sExMarioArea0TexAnim, 0x00, {0x00, 0x40, 0x06}};
 
 StandardEntry sExMarioEntrances[1] = {
+    /* 0: from Ex Mario Map, sExMMapExits[0] */
     {0x0000, 0x0000, 0x03e8, 0x0546, 0x0000, (s16)0x8000, 0x0000, 0x0578},
 };
 

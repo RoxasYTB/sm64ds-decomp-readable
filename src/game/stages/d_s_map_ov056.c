@@ -82,7 +82,9 @@ LevelRec sExWMapLevelInfo = {(struct CLPS_Block *)&sExWMapClps,
                                 0x0a28,
                                 0x0000004f};
 StandardEntry sExWMapEntrances[2] = {
+    /* 0: from Castle 2F, sCastle2fExits[10] */
     {0x0000, (s16)0xfd31, 0x0960, (s16)0xd594, 0x0000, 0x0000, 0x0000, 0x0500},
+    /* 1: back from Ex Wario Boss, sExWMapExits[0] */
     {0x0000, (s16)0xd9d7, (s16)0xf704, 0x1710, 0x0000, 0x51c7, 0x0000, 0x0410},
 };
 ViewEntry sExWMapViews[3] = {

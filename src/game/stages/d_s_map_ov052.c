@@ -85,7 +85,9 @@ LevelRec sExMMapLevelInfo = {(struct CLPS_Block *)&sExMMapClps,
                                 0x0640,
                                 0x0000009f};
 StandardEntry sExMMapEntrances[2] = {
+    /* 0: from Play Room, sPlayroomExits[0] */
     {0x0000, (s16)0xf128, 0x1a2c, 0x1d4c, 0x0000, (s16)0x8000, 0x0000, 0x0500},
+    /* 1: back from Ex Mario Boss, sExMMapExits[0] */
     {0x0000, 0x0f6e, 0x1c52, (s16)0xeab6, 0x0000, (s16)0xc000, 0x0000, 0x0418},
 };
 struct PathDef sExMMapPaths[8] = {

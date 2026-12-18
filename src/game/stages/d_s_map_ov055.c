@@ -54,6 +54,7 @@ PathNode sExLuigiPathNodes[2] = {
 };
 
 StandardEntry sExLuigiEntrances[1] = {
+    /* 0: from Ex Luigi Map, sExLMapExits[0] */
     {0x0000, (s16)0xfa24, 0x06a4, 0x0000, 0x0000, 0x4000, 0x0000, 0x0300},
 };
 
