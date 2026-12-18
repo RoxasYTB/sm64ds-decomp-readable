@@ -6,7 +6,7 @@
 #define DAOBJFL_PUZZLE_C_H
 #include "dBgActor_c.h"
 
-/* mState: index into the pointer-to-member table at 0x0211c904, which the ROM
+/* mState: index into the pointer-to-member table, which the ROM
  * builds in __sinit_ov064_0211b1d4 in this order. The scripts in the per-type
  * tables hold these values (1 mostly, 2..5 for moves) ended by -1. */
 enum {
@@ -21,8 +21,8 @@ enum {
 /* Lethal Lava Land puzzle piece (FL_PUZZLE). Each piece plays a byte script
  * of states, one step per run of mStepTimer up to 0x18, under an FL_COIN manager.
  *
- * _ZTI16daObjFl_Puzzle_c is at ov064 0x0211bfa4 and the name bytes at
- * 0x0211bfc4 say daObjFl_Puzzle_c. The vtable at 0x0211c25c stores that
+ * _ZTI16daObjFl_Puzzle_c sits in ov064 and its name string
+ * _ZTS16daObjFl_Puzzle_c says daObjFl_Puzzle_c. The vtable stores that
  * typeinfo. The sole base is dBgActor_c: the destructor restores
  * _ZTV10dBgActor_c, destroys the moving-mesh member at 0x124 and dExtSimpleModel_c at
  * 0x0d4, then chains to dActor_c::~dActor_c.
@@ -32,7 +32,7 @@ struct daObjFl_Puzzle_c : dBgActor_c {
      * PIECE_STATE_INIT. */
     u32 mCoinMgrId; /* 0x320 */
     /* This type's step script: a byte array of PIECE_STATE_* values ended by -1,
-     * taken from the table at 0x0211c198 by mType. */
+     * taken from the table by mType. */
     const s8 *mStepScript; /* 0x324 */
     u8 mStepIndex;   /* 0x328 -- next entry of the script */
     u8 pad_329[0x3];
@@ -64,7 +64,7 @@ struct daObjFl_Puzzle_c : dBgActor_c {
     int Render();
 
     /* State-table targets and the helpers they call. Not virtual: the table
-     * at 0x0211c904 is a pointer-to-member array, not extra vtable slots. */
+     * is a pointer-to-member array, not extra vtable slots. */
     void SpawnCoin();
     void StateMovePosZ();
     void StateMoveNegZ();

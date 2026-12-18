@@ -13,7 +13,7 @@
  * - daObjSwdoor_c::InitResourcesFrom / CleanupResourcesFrom / UpdateShutter
  *   are the base's setup / teardown / step (the base leaves those slots
  *   pure virtual), defined in d_a_obj_swdoor.cpp.
- *   The setup helper loads data_ov021_021148d0 slot 0 with dExtSimpleModel_c::LoadFile,
+ *   The setup helper loads sCvShutterResources slot 0 with dExtSimpleModel_c::LoadFile,
  *   slot 1 with dBgW_Kc::LoadFile, slot 2 as CLPS into SetFile, and writes
  *   daObjSwdoor_c's four byte fields from param1.
  * - g_profile_CV_SHUTTER is overlay data this TU does not define.
@@ -27,14 +27,14 @@ enum d_a_obj_cv_shutter_AssetId { ASSET_CV_SHUTTER_BMD = 0x05d9, ASSET_CV_SHUTTE
 
 #include "ResourceDescriptor.h"
 
-extern ResourceDescriptor data_ov021_021148d0;
+extern ResourceDescriptor sCvShutterResources;
 
 daObjCvShutter_c *daObjCvShutter_c_classInit() {
     return new daObjCvShutter_c();
 }
 
 s32 daObjCvShutter_c::InitResources() {
-    return InitResourcesFrom(&data_ov021_021148d0);
+    return InitResourcesFrom(&sCvShutterResources);
 }
 
 s32 daObjCvShutter_c::Behavior() {
@@ -45,7 +45,7 @@ s32 daObjCvShutter_c::Behavior() {
 }
 
 s32 daObjCvShutter_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov021_021148d0);
+    return CleanupResourcesFrom(&sCvShutterResources);
 }
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjCvShutter_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
@@ -70,7 +70,7 @@ ClsnFile gCvShutterCollisionFile(ASSET_CV_SHUTTER_KCL);
  * entry, then the default entries. */
 extern struct CLPS_Block sObjCvShutterClps;
 
-ResourceDescriptor data_ov021_021148d0 = {
+ResourceDescriptor sCvShutterResources = {
     &gCvShutterModelFile,
     &gCvShutterCollisionFile,
     &sObjCvShutterClps,

@@ -1,14 +1,14 @@
 //cpp
 /* Production translation unit for ov002/daObjHeart_c.
- * 8 function(s), .text 0x020bc5e0..0x020bc8f4. The HEART healing pickup.
+ * 8 function(s). The HEART healing pickup.
  *
- * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c" at ov002 0x02109c40; _ZTI at
- * 0x02109c34 reads [__si_class_type_info, that string, _ZTI8dActor_c]. The tree
+ * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c";
+ * _ZTI12daObjHeart_c reads [__si_class_type_info, that string, _ZTI8dActor_c]. The tree
  * previously called the class HealingHeart (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x020bc5e0), D0
- * (0x020bc618), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  *
  * UpdateModelMatrix is a coined name; the cartridge records no name for it.
@@ -28,8 +28,13 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-extern ModelFile data_ov002_0210e104;
-extern AnimFile data_ov002_0210e0fc;
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjHeart_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
+extern ModelFile gObjHeartModelFile;
+extern AnimFile gObjHeartWaitAnimationFile;
 
 /* local extern: no shared header declares it. */
 extern "C" int Math_Function_0203b14c(int *ptr, int target, int rate, int limit, int step);
@@ -44,8 +49,8 @@ void daObjHeart_c::UpdateModelMatrix() {
 }
 
 s32 daObjHeart_c::CleanupResources() {
-    data_ov002_0210e104.Release();
-    data_ov002_0210e0fc.Release();
+    gObjHeartModelFile.Release();
+    gObjHeartWaitAnimationFile.Release();
     return 1;
 }
 
@@ -55,7 +60,7 @@ s32 daObjHeart_c::Render() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 s32 daObjHeart_c::Behavior() {
@@ -98,8 +103,8 @@ s32 daObjHeart_c::Behavior() {
 }
 
 s32 daObjHeart_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e104), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov002_0210e0fc), 0, 0x1000, 0);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), 0, 0x1000, 0);
     mdCcAc_c.Init(this, 0x3c000, 0x78000, 0x100002, 0x8000);
     mAnimSpeed = 0x1000;
     UpdateModelMatrix();
@@ -124,5 +129,5 @@ extern "C" SpawnInfo<daObjHeart_c> g_profile_HEART = {
 
 /* Retail initializer order: model 0x470, then animation 0x471. mwcc emits
  * __sinit_d_a_obj_heart.cpp from these two definitions. */
-ModelFile data_ov002_0210e104(ASSET_OBJ_HEART_BMD);
-AnimFile data_ov002_0210e0fc(ASSET_OBJ_HEART_WAIT_BCA);
+ModelFile gObjHeartModelFile(ASSET_OBJ_HEART_BMD);
+AnimFile gObjHeartWaitAnimationFile(ASSET_OBJ_HEART_WAIT_BCA);

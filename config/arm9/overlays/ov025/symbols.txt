@@ -152,8 +152,8 @@ gDonkakuModelFile kind:bss addr:0x02113a88
 gDonkakuCollisionFile kind:bss addr:0x02113a90
 @163 kind:bss addr:0x02113a98
 @164 kind:bss addr:0x02113aa4
-data_ov025_02113ab0 kind:bss addr:0x02113ab0
-data_ov025_02113ab8 kind:bss addr:0x02113ab8
+gDpBrockCollisionFile kind:bss addr:0x02113ab0
+gDpBrockModelFile kind:bss addr:0x02113ab8
 @391 kind:bss addr:0x02113ac0
 @388 kind:bss addr:0x02113acc
 gDpLiftCollisionFile kind:bss addr:0x02113ad8

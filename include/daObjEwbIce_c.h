@@ -52,9 +52,9 @@ struct daObjEwbIce_c : dBgActor_c {
     virtual ~daObjEwbIce_c();
 
     /* Slot 31, dBgActor_c's own new virtual (include/dBgActor_c.h).
-       Attributed by the vtable: _ZTV13daObjEwbIce_c + 4*31 = 0x021231e8 + 0x7c =
-       0x02123264; config/arm9/overlays/ov073/relocs.txt confirms
-       0x02123264 -> 0x021223f4. NOT the key function: the destructor is
+       Attributed by the vtable: slot 31 of _ZTV13daObjEwbIce_c
+       (address point + 0x7c) relocates to daObjEwbIce_c::Kill in
+       config/arm9/overlays/ov073/relocs.txt. NOT the key function: the destructor is
        declared out of line and defined identically in both D1Ev.cpp and
        D0Ev.cpp, so those two TUs keep emitting the vtable -- checked with
        objisolate, not assumed. */

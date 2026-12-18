@@ -37,7 +37,7 @@ struct daObjBk_Botaosi_c : dBgActor_c {
     s8 mKnockDir;      /* 0x396 */
     u8 mState;         /* 0x397 */
     /* daObjBk_Botaosi_c_classInit, the one factory storing _ZTV17daObjBk_Botaosi_c
-       (ov015:0x02114420), calls fBase_c::operator new(0x39c). The field span
+       calls fBase_c::operator new(0x39c). The field span
        stopping at 0x398 is a lower bound, not the size. */
     u8 pad_398[0x4]; /* 0x398, to the ROM's 0x39c */
 
@@ -45,7 +45,7 @@ struct daObjBk_Botaosi_c : dBgActor_c {
     /* The key function: declared first and defined first in
        src/game/actors/d_a_obj_bk_botaosi.cpp, so that TU emits the vtable and RTTI.
        Under its `#pragma defer_codegen off` the out-of-line definition comes
-       out D1 (0x02111314) then D0 (0x02111360), the cartridge's order. */
+       out D1 then D0, the cartridge's order. */
     virtual ~daObjBk_Botaosi_c();
 
     int InitResources();

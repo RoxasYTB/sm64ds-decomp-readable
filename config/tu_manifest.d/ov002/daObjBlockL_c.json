@@ -176,42 +176,42 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210dcb8",
+      "symbol": "gBrokenBlockLCollisionFile",
       "address": "0x0210dcb8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1109"
     },
     {
-      "symbol": "data_ov002_0210dcc0",
+      "symbol": "gBrokenBlockLModelFile",
       "address": "0x0210dcc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 1108"
     },
     {
-      "symbol": "data_ov002_0210dcc8",
+      "symbol": "gBrokenBlockLlCollisionFile",
       "address": "0x0210dcc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1111"
     },
     {
-      "symbol": "data_ov002_0210dcd0",
+      "symbol": "gBkFutaModelFile",
       "address": "0x0210dcd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 1425"
     },
     {
-      "symbol": "data_ov002_0210dcd8",
+      "symbol": "gBkFutaCollisionFile",
       "address": "0x0210dcd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1426"
     },
     {
-      "symbol": "data_ov002_0210dce0",
+      "symbol": "gBrokenBlockLlModelFile",
       "address": "0x0210dce0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -851,7 +851,7 @@
       "source": "0x02100e00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dcc0",
+      "symbol": "gBrokenBlockLModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dcc0"
@@ -881,7 +881,7 @@
       "source": "0x02100e10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dcb8",
+      "symbol": "gBrokenBlockLCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dcb8"
@@ -911,7 +911,7 @@
       "source": "0x02100e20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dce0",
+      "symbol": "gBrokenBlockLlModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dce0"
@@ -931,7 +931,7 @@
       "source": "0x02100e2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dcc8",
+      "symbol": "gBrokenBlockLlCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dcc8"
@@ -951,7 +951,7 @@
       "source": "0x02100e38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dcd0",
+      "symbol": "gBkFutaModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dcd0"
@@ -971,7 +971,7 @@
       "source": "0x02100e44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dcd8",
+      "symbol": "gBkFutaCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dcd8"
@@ -999,7 +999,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov002_021089e0",
+      "symbol": "sBlockLRenderScale",
       "address": "0x021089e0",
       "size": "0xc",
       "binding": "STB_GLOBAL",

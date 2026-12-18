@@ -68,7 +68,7 @@ data_ov029_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
 data_ov029_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
 data_ov029_02112adc kind:data(any) addr:0x02112adc ambiguous
 data_ov029_02112b08 kind:data(any) addr:0x02112b08 ambiguous
-data_ov029_02112b2c kind:data(any) addr:0x02112b2c
+sWcMizuWaterLevels kind:data(any) addr:0x02112b2c
 __sinit_d_a_obj_wc_obj01.cpp kind:function(arm,size=0x6c) addr:0x02112b38
 __sinit_d_a_obj_wc_obj02.cpp kind:function(arm,size=0x6c) addr:0x02112ba4
 __sinit_d_a_obj_wc_obj03.cpp kind:function(arm,size=0x3c) addr:0x02112c10
@@ -170,7 +170,7 @@ data_ov029_02113b7c kind:data(any) addr:0x02113b7c ambiguous
 data_ov029_02113b80 kind:data(any) addr:0x02113b80 ambiguous
 data_ov029_02113b90 kind:data(any) addr:0x02113b90 ambiguous
 _ZTI14daObjWcObj01_c kind:data(any) addr:0x02113bdc
-data_ov029_02113be8 kind:data(any) addr:0x02113be8
+sWcObj01Resources kind:data(any) addr:0x02113be8
 _ZTS14daObjWcObj01_c kind:data(any) addr:0x02113bf4
 g_profile_WC_OBJ01 kind:data(any) addr:0x02113c08 ambiguous
 data_ov029_02113c14 kind:data(any) addr:0x02113c14 ambiguous
@@ -197,15 +197,15 @@ g_profile_WC_OBJ05 kind:data(any) addr:0x02113e50 ambiguous
 data_ov029_02113e6c kind:data(any) addr:0x02113e6c ambiguous
 _ZTV15daObjWc_Obj05_c kind:data(any) addr:0x02113e74
 _ZTI14daObjWcObj06_c kind:data(any) addr:0x02113ef4
-data_ov029_02113f00 kind:data(any) addr:0x02113f00
+sWcObj06Resources kind:data(any) addr:0x02113f00
 _ZTS14daObjWcObj06_c kind:data(any) addr:0x02113f0c
 g_profile_WC_OBJ06 kind:data(any) addr:0x02113f20 ambiguous
 _ZTV14daObjWcObj06_c kind:data(any) addr:0x02113f44
 data_ov029_02113f4c kind:data(any) addr:0x02113f4c ambiguous
 data_ov029_02113f78 kind:data(any) addr:0x02113f78 ambiguous
-data_ov029_02113fc4 kind:data(any) addr:0x02113fc4
+sWcObj07SpinStep kind:data(any) addr:0x02113fc4
 _ZTI15daObjWc_Obj07_c kind:data(any) addr:0x02113fc8
-data_ov029_02113fd4 kind:data(any) addr:0x02113fd4
+sWcObj07Resources kind:data(any) addr:0x02113fd4
 _ZTS15daObjWc_Obj07_c kind:data(any) addr:0x02113fe0
 g_profile_WC_UKISIMA kind:data(any) addr:0x02113ff4 ambiguous
 data_ov029_02114010 kind:data(any) addr:0x02114010 ambiguous
@@ -226,11 +226,11 @@ gWcObj01ModelFile kind:bss addr:0x02114220
 gWcObj01CollisionFile kind:bss addr:0x02114228
 @80 kind:bss addr:0x02114230
 @81 kind:bss addr:0x0211423c
-data_ov029_02114248 kind:bss addr:0x02114248
-data_ov029_02114250 kind:bss addr:0x02114250
+gWcObj02CollisionFile kind:bss addr:0x02114248
+gWcObj02ModelFile kind:bss addr:0x02114250
 @438 kind:bss addr:0x02114258
 @138 kind:bss addr:0x02114264
-data_ov029_02114270 kind:bss addr:0x02114270
+gWcObj03ModelFile kind:bss addr:0x02114270
 @483 kind:bss addr:0x02114278
 gWcObj05CollisionFile kind:bss addr:0x02114284
 gWcObj05ModelFile kind:bss addr:0x0211428c
@@ -248,8 +248,8 @@ daObjWc_Obj07_c_ModelFile kind:bss addr:0x021142fc
 daObjWc_Obj07_c_ClsnFile kind:bss addr:0x02114304
 @42 kind:bss addr:0x0211430c
 @43 kind:bss addr:0x02114318
-data_ov029_02114324 kind:bss addr:0x02114324
-data_ov029_0211432c kind:bss addr:0x0211432c
+gWcObj04CollisionFile kind:bss addr:0x02114324
+gWcObj04ModelFile kind:bss addr:0x0211432c
 @403 kind:bss addr:0x02114334
 @402 kind:bss addr:0x02114340
 data_ov029_0211434c kind:bss addr:0x0211434c ambiguous

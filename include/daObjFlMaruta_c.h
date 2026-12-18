@@ -10,11 +10,9 @@
  * its destructor stores THREE vptrs -- its own, daObjMaruta_c's, then dBgActor_c's.
  * A one-level chain emits two.
  *
- *   _ZTI15daObjFlMaruta_c  ov022 0x02114344
- *   _ZTS15daObjFlMaruta_c  ov022 0x0211436c
- *   _ZTV15daObjFlMaruta_c    ov022 0x021143a4  (its record sits at V-4)
+ * _ZTV15daObjFlMaruta_c (its record sits at V-4)
  *   kind  __si_class_type_info, ONE base, subobject offset 0
- *   base  daObjMaruta_c, ov022 0x02114350 -- whose vtable is in ov080, not ov022
+ * base daObjMaruta_c, _ZTI13daObjMaruta_c -- whose vtable is in ov080, not ov022
  *
  * SIZE 0x344, from daObjFlMaruta_c_classInit's literal 836. It overrides slots 0
  * (InitResources), 3 (CleanupResources) and 6 (Behavior), all three of which the

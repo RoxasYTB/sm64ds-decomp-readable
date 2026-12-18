@@ -1,14 +1,14 @@
 //cpp
-/* daObjCasket_c -- CASKET, a dBgActor_c in ov071, .text 0x02121fe4..0x021226a0
+/* daObjCasket_c -- CASKET, a dBgActor_c in ov071,
  * (14 functions). Lies flat until a player comes near, swings up on end,
  * swings back down. Behavior runs one of two states out of the table at
- * data_ov071_02122ecc (filled by __sinit_ov071_02122a64):
+ * sCasketStates (filled by __sinit_ov071_02122a64):
  *   0 "WAIT"     init St_Wait_Init     exec St_Wait_Main
  *   1 "STANDUP"  init St_StandUp_Init  exec St_StandUp_Main
  *
  * The tree called the class Coffin until then.
  * Key function InitResources (inline empty dtor in daObjCasket_c.h); this TU
- * emits _ZTV/_ZTI/_ZTS13daObjCasket_c (0x02122efc/0x02122e94/0x02122ea0).
+ * emits _ZTV/_ZTI/_ZTS13daObjCasket_c.
  * Source order is reverse ROM order (2004/b56 emits .text back to front).
  *
  * Notes (each measured with mwccarm 2004/b56):
@@ -18,7 +18,7 @@
  *   against the ROM's 0x114, so the call stays.
  * - St_Wait_Main reads the closest player's position through the pointer
  *   &closest->mPos; copying mPos.x..mPos.z by name is one instruction short.
- * - data_ov071_02122ecc, data_ov071_021230d0 and data_ov071_021230d8 are
+ * - sCasketStates, gCasketModelFile and gCasketCollisionFile are
  *   defined at the end of this file so their dynamic init stays out of
  *   .text.
  * - Vec3_Add, VEC_Add, Vec3_HorzDist and DecIfAbove0_Short stay local
@@ -50,15 +50,21 @@ extern StateFunc sWaitInitPmf;
 extern StateFunc sStandUpMainPmf;
 extern StateFunc sStandUpInitPmf;
 extern StateFunc sWaitMainPmf;
-extern char data_ov071_02122e64[];
-extern char data_ov071_02122e6c[];
+extern char sCasketWaitName[];
+extern char sCasketStandUpName[];
 /* The state table, indexed by mState. Defined at the end of this file. */
-extern CasketState data_ov071_02122ecc[];
+extern CasketState sCasketStates[];
+
+/* mState: the row of sCasketStates. */
+enum daObjCasket_c_State {
+    CASKET_STATE_WAIT = 0,
+    CASKET_STATE_STAND_UP = 1,
+};
 /* The casket's model and collision files. Defined at the end of this file. */
-extern ModelFile data_ov071_021230d0;
-extern ClsnFile data_ov071_021230d8;
+extern ModelFile gCasketModelFile;
+extern ClsnFile gCasketCollisionFile;
 /* The CLPS block handed to dBgW_KcMbg::SetFile. */
-extern CLPS_Block data_ov063_0211ebd8;
+extern CLPS_Block sCasketClpsBlock;
 
 /* Reconstructed source-style name: SM64DS proves daObjCasket_c through RTTI,
  * allocation size, vtable identity, and the CASKET registry profile; later EAD
@@ -69,7 +75,7 @@ daObjCasket_c *daObjCasket_c_classInit() {
 }
 
 int daObjCasket_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov071_021230d0), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gCasketModelFile), 1, -1);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
 
@@ -94,8 +100,8 @@ int daObjCasket_c::InitResources() {
 
     UpdateModelTransform();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov071_021230d8), mClsnMat, 0x199, mAngle.y,
-                          data_ov063_0211ebd8);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCasketCollisionFile), mClsnMat, 0x199, mAngle.y,
+                          sCasketClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;
 }
@@ -126,20 +132,20 @@ int daObjCasket_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov071_021230d0.Release();
-    data_ov071_021230d8.Release();
+    gCasketModelFile.Release();
+    gCasketCollisionFile.Release();
     return 1;
 }
 
 /* Runs the current state's exec function. */
 void daObjCasket_c::RunState() {
-    (this->*data_ov071_02122ecc[mState].exec)();
+    (this->*sCasketStates[mState].exec)();
 }
 
 /* Enters a state and runs its init function. */
 void daObjCasket_c::SetState(int state) {
     mState = state;
-    (this->*data_ov071_02122ecc[mState].init)();
+    (this->*sCasketStates[mState].init)();
 }
 
 /* State 0 init, WAIT. */
@@ -206,7 +212,7 @@ void daObjCasket_c::St_Wait_Main() {
             return;
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             return;
-        SetState(1);
+        SetState(CASKET_STATE_STAND_UP);
     }
 }
 
@@ -229,7 +235,7 @@ void daObjCasket_c::St_StandUp_Main() {
     }
     DecIfAbove0_Short(&mStateTimer);
     if (mStateTimer == 0) {
-        SetState(0);
+        SetState(CASKET_STATE_WAIT);
         mAngle.z = 0;
         return;
     }
@@ -251,14 +257,14 @@ void daObjCasket_c::UpdateModelTransform() {
 /* Definition order is the retail initializer's construction order: the
  * model handle, then the collision handle, then the state table whose
  * pointer-to-member slots copy the ROM descriptors. */
-ModelFile data_ov071_021230d0(ASSET_CASKET_BMD);
-ClsnFile data_ov071_021230d8(ASSET_CASKET_KCL);
+ModelFile gCasketModelFile(ASSET_CASKET_BMD);
+ClsnFile gCasketCollisionFile(ASSET_CASKET_KCL);
 
 /* The state names the table points at. */
-char data_ov071_02122e64[8] = "WAIT";
-char data_ov071_02122e6c[8] = "STANDUP";
+char sCasketWaitName[8] = "WAIT";
+char sCasketStandUpName[8] = "STANDUP";
 
-CasketState data_ov071_02122ecc[] = {
-    {sWaitInitPmf, sWaitMainPmf, data_ov071_02122e64},
-    {sStandUpInitPmf, sStandUpMainPmf, data_ov071_02122e6c},
+CasketState sCasketStates[] = {
+    {sWaitInitPmf, sWaitMainPmf, sCasketWaitName},
+    {sStandUpInitPmf, sStandUpMainPmf, sCasketStandUpName},
 };

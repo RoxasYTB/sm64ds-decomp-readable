@@ -11,13 +11,13 @@
  * dropping a shadow onto whatever ground a raycast finds beneath it.
  *
  * BASE. dActor_c, confirmed by the RTTI edge (daObjWlPolelift_c
- * ov026:0x02113a90 -> dActor_c arm9:0x0208e390) and independently by the
+ * _ZTI17daObjWlPolelift_c -> dActor_c _ZTI8dActor_c) and independently by the
  * vtable: _ZTV17daObjWlPolelift_c (31 slots, matching dActor_c's own 31)
  * overrides exactly six -- 0, 3, 6, 9, 16, 17 -- and every other slot is
  * still whatever dActor_c's own table holds there.
  *
  * CONSTRUCTION. The reconstructed class initializer
- * daObjWlPolelift_c_classInit (historical placeholder func_ov026_02111678): it opens
+ * daObjWlPolelift_c_classInit: it opens
  * with `_ZN7fBase_cnwEm(484)`, i.e. fBase_c::operator new(0x1e4). SIZE
  * 0x1e4 is read directly off the allocator call. The same constructor
  * placement-constructs four sub-objects after installing the vtable chain:
@@ -28,13 +28,13 @@
  * dActor_c's own fields run to 0xd4 (dActor_c.h), where the dExtSimpleModel_c
  * sub-object starts.
  *
- * The destructor (func_ov026_021111a0 / _021111e0) tears down the same
+ * The destructor (D1 and D0) tears down the same
  * three sub-objects that have non-trivial destructors -- dExtShadowModel_c,
  * dCcAcPos_c, dExtSimpleModel_c -- in reverse-ish order (PathPtr has no
  * destructor call at all, consistent with it being POD).
  *
  * MEMBERS BETWEEN THE SUB-OBJECTS, read from InitResources/Behavior/Render
- * (func_ov026_02111598/_02111330/_02111308) -- everything else in 0xd4..0x1e4
+ * -- everything else in 0xd4..0x1e4
  * not covered by a sub-object above is left as opaque padding, pending a
  * members-focused pass:
  *   0x16c  s32  numNodes    -- PathPtr::NumNodes(), cached once by InitResources
@@ -56,7 +56,7 @@
  *
  * Every member of this class is defined in one translation unit,
  * src/game/actors/d_a_obj_wl_polelift.cpp, which owns the whole
- * 0x021111a0..0x021116c8 linker run.
+ * linker run.
  */
 struct daObjWlPolelift_c : dActor_c {
     dExtSimpleModel_c model;        /* 0x0d4 */
@@ -75,7 +75,7 @@ struct daObjWlPolelift_c : dActor_c {
     /* Declared first -- the family convention discussed in dActor_c.h.
        Inline is load-bearing: written out of line mwccarm emits the
        synthesized D0 ahead of the written D1, the reverse of the cartridge's
-       0x021111a0/0x021111e0 pair, and adds a homeless D2. Inline emits D1
+       pair, and adds a homeless D2. Inline emits D1
        then D0 and no D2, and moves the key function to the first non-inline
        virtual, InitResources. Body is empty: destroying the dExtShadowModel_c,
        dCcAcPos_c and dExtSimpleModel_c subobjects and running dActor_c's own destructor

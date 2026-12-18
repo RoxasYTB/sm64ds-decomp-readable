@@ -9,37 +9,37 @@
 #endif
 
 /* The swinging pendulum inside the clock painting -- a leaf dActor_c child at
- * ov013 0x021111a0..0x02111384, alongside its sibling daObjClock_c
+ * alongside its sibling daObjClock_c
  * (include/daObjClock_c.h, a separate class -- same painting, not a
  * base/derived relationship: neither RTTI record names the other).
  *
- * DERIVATION. The RTTI record at ov013 0x021120e0 is mangled
+ * DERIVATION. The RTTI record is mangled
  * "18daObjClockHuriko_c" -- the ROM struct name (`huriko` is the ROM's own
  * word for pendulum) -- with ONE base, dActor_c, at subobject offset 0. Read
  * straight out of extracted/overlays/overlay_0013.bin, not inferred: the
- * _ZTI's three words are {0x0209a764 __si_class_type_info+8, 0x021120ec ->
- * the "18daObjClockHuriko_c" string, 0x0208e390 = _ZTI8dActor_c}, so the
+ * _ZTI's three words are {__si_class_type_info+8, a pointer to
+ * the "18daObjClockHuriko_c" string, _ZTI8dActor_c}, so the
  * cartridge names the base itself. It is a leaf: nothing in the image derives
  * from it. include/decl_common.h:649 has long carried
  * `extern int _ZTV18daObjClockHuriko_c[];`; that declaration was dangling
  * while the vtable was still recorded under the coined spelling, and the
  * rename to the cartridge name is what finally gave it its definition at
- * ov013 0x02112128 (the address point -- the table itself starts 8 bytes
- * earlier at 0x02112120, behind offset-to-top and the _ZTI pointer).
+ * _ZTV18daObjClockHuriko_c (the address point -- the table itself starts 8 bytes
+ * earlier, behind offset-to-top and the _ZTI pointer).
  *
  * VTABLE. _ZTV18daObjClockHuriko_c is 31 slots, the same count as
  * dActor_c's own table. That is not just a tool's reading any more:
  * romdata_check word-compares the table this TU emits against the cartridge
  * and reports it VERIFIED at 124 bytes -- 31 slots exactly, the whole table,
  * neither truncated nor overrun. The destructor pair sits at ov013
- * 0x021111a0 (D1) / 0x021111d0 (D0). This class overrides four slots beyond
+ * (D1) / (D0). This class overrides four slots beyond
  * the destructor, all four now real methods in
  * src/game/actors/d_a_obj_clock_huriko.cpp:
  *
- *   0  InitResources      ov013 0x0211133c   <- the key function, see below
- *   3  CleanupResources   ov013 0x02111214
- *   6  Behavior           ov013 0x021112a8
- *   9  Render             ov013 0x02111280
+ * 0 InitResources daObjClockHuriko_c::InitResources <- the key function, see below
+ * 3 CleanupResources daObjClockHuriko_c::CleanupResources
+ * 6 Behavior daObjClockHuriko_c::Behavior
+ * 9 Render daObjClockHuriko_c::Render
  *
  * (config/arm9/overlays/ov013/relocs.txt has no entries at the vtable's own
  * slot addresses because the whole vtable is one relocation-free literal
@@ -53,7 +53,7 @@
  *
  * All four bytes still match; the symbol names were placeholders
  * (func_ov013_0211xxxx) before the rename. UpdateModelTransform
- * (0x02111238), the small helper both InitResources and Behavior call, is a
+ * the small helper both InitResources and Behavior call, is a
  * non-virtual member: it takes the object in r0 and touches only its fields.
  *
  * REAL METHODS, NOT THE FREE-FUNCTION IDIOM. Older recoveries (daDoor_c before
@@ -98,7 +98,7 @@ struct daObjClockHuriko_c : dActor_c {
 
     /* --- vtable. The destructor is INLINE, and that is load-bearing rather
        than a style choice. Out of line, mwccarm emits D0 before D1 -- the
-       reverse of the ROM's 0x021111a0 D1 / 0x021111d0 D0 order, which makes
+       reverse of the ROM's D1 / D0 order, which makes
        objisolate refuse the whole TU -- and additionally emits a D2 that has
        no home anywhere in the cartridge. Inline, it emits exactly the retail
        D1/D0 pair in ROM order and no D2. Nothing derives from this class

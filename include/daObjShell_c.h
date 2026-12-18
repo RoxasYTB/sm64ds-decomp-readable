@@ -12,10 +12,10 @@
  * whatever its cylinder touches during the open part of that lunge.
  *
  * The cartridge RTTI names this class daObjShell_c, and that is the spelling
- * every named virtual carries. `_ZTS12daObjShell_c` at 0x0211c594 holds the
- * literal "12daObjShell_c"; `_ZTI12daObjShell_c` at 0x0211c588 is an
+ * every named virtual carries. `_ZTS12daObjShell_c` holds the
+ * literal "12daObjShell_c"; `_ZTI12daObjShell_c` is an
  * __si_class_type_info record -- one direct base, dActor_c (`_ZTI8dActor_c`,
- * arm9:0x0208e390), at offset zero. `_ZTV12daObjShell_c` at 0x0211c5c8 is that
+ * _ZTI8dActor_c), at offset zero. `_ZTV12daObjShell_c` is that
  * table's address point: 31 slots, the same extent as dActor_c, with 0, 3, 6,
  * 9, 16 and 17 the only overrides.
  *
@@ -31,7 +31,7 @@ struct daObjShell_c : dActor_c {
     u16 mShutTimer;  /* 0x170 */
 
     /* Inline empty body on purpose. From an inline destructor mwccarm emits D1
-     * and then D0 -- the cartridge's own order at 0x0211a930 and 0x0211a968 --
+     * and then D0 -- the cartridge's own order --
      * and no leaf D2. Written out of line in the translation unit instead, the
      * same two bodies come out D0-before-D1 and the isolation step rejects the
      * object. Every instruction in both is compiler-generated: this class's

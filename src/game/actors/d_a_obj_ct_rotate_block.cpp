@@ -1,16 +1,16 @@
 //cpp
 /* Production translation unit for ov065/daObjCtRotateBlock_c.
- * 11 function(s), .text 0x021196d8..0x02119f3c. The rotating cube on Tick
+ * 11 function(s). The rotating cube on Tick
  * Tock Clock (profiles CT_MECHA01 and CT_MECHA02).
  *
  * NAME: _ZTS20daObjCtRotateBlock_c is "20daObjCtRotateBlock_c" at ov065
- * 0x0211cfb8; _ZTI at 0x0211cfac reads [__si_class_type_info, that string,
+ * _ZTS20daObjCtRotateBlock_c; _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class TtcRotatingCube
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x021196d8), D0
- * (0x0211972c), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  */
 
@@ -18,9 +18,9 @@
 // ignores it.
 
 /* The two registry factories close the run in ROM order:
- * daObjCtRotateBlock_c_classInit_CT_MECHA02 (0x02119ebc, historical alias
+ * daObjCtRotateBlock_c_classInit_CT_MECHA02 (historical alias
  * TtcRotatingPrism_Spawn) and daObjCtRotateBlock_c_classInit_CT_MECHA01
- * (0x02119efc, historical alias TtcRotatingCube_Spawn). Each is operator
+ * (daObjCtRotateBlock_c_classInit_CT_MECHA01, historical alias TtcRotatingCube_Spawn). Each is operator
  * new(0x3d8), the dBgActor_c constructor, the vtable store and the dExtSimpleModel_c and
  * dExtShadowModel_c constructors, which is exactly `new daObjCtRotateBlock_c()`.
  * Their names are reconstructed from the profiles; retail does not store
@@ -45,7 +45,7 @@ u8 sTTCRotatingSolidInitialDelays[4] = {
     0,
     0,
 };
-s16 data_ov065_0211cfa8[2] = {
+s16 sCtRotateBlockTurnSteps[2] = {
     0x4000,
     0x5555,
 };
@@ -67,7 +67,7 @@ struct CtRotateBlockFiles {
     ClsnFile *collision;
     CLPS_Block *clps;
 };
-extern CtRotateBlockFiles data_ov065_0211cfd0[2];
+extern CtRotateBlockFiles sCtRotateBlockFiles[2];
 
 extern u8 gClockTowerSetting;
 
@@ -124,9 +124,9 @@ void daObjCtRotateBlock_c::UpdateModel() {
 int daObjCtRotateBlock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211c0a8[mVariant]->Release();
-    data_ov065_0211cfd0[mVariant].model->Release();
-    data_ov065_0211cfd0[mVariant].collision->Release();
+    sCtRotateBlockModelFiles[mVariant]->Release();
+    sCtRotateBlockFiles[mVariant].model->Release();
+    sCtRotateBlockFiles[mVariant].collision->Release();
     return 1;
 }
 
@@ -172,7 +172,7 @@ int daObjCtRotateBlock_c::Behavior() {
             mWaitTimer = sTTCRotatingSolidInitialDelays[gClockTowerSetting];
             if (gClockTowerSetting == 2)
                 mWaitTimer = (unsigned int)RandomIntInternal(&data_0209e650.value) % 7 * 20 + 5;
-            mTargetAngleZ += data_ov065_0211cfa8[mVariant];
+            mTargetAngleZ += sCtRotateBlockTurnSteps[mVariant];
             break;
         }
     }
@@ -196,29 +196,29 @@ int daObjCtRotateBlock_c::InitResources() {
 
     u8 idx = mVariant;
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*data_ov065_0211cfd0[idx].model);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sCtRotateBlockFiles[idx].model);
         mModel.SetFile(bmd, 1, -1);
     }
 
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*data_ov065_0211c0a8[mVariant]);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sCtRotateBlockModelFiles[mVariant]);
         mRotatingModel.SetFile(bmd, 1, -1);
     }
 
     mShadowModel.InitCuboid();
 
-    mTargetAngleZ = data_ov065_0211cfa8[mVariant];
+    mTargetAngleZ = sCtRotateBlockTurnSteps[mVariant];
 
     UpdateModel();
     UpdateClsn();
 
     idx = mVariant;
     if (idx == 0) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov065_0211cfd0[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov065_0211cfd0[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sCtRotateBlockFiles[idx].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov065_0211cfd0[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov065_0211cfd0[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sCtRotateBlockFiles[idx].clps);
     }
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
@@ -285,7 +285,7 @@ ModelFile gCtMechaObj01aModelFile(ASSET_CT_MECHA_OBJ01A_BMD);
 ModelFile gCtMechaObj02aModelFile(ASSET_CT_MECHA_OBJ02A_BMD);
 ClsnFile gCtMechaObj01CollisionFile(ASSET_CT_MECHA_OBJ01_KCL);
 ClsnFile gCtMechaObj02CollisionFile(ASSET_CT_MECHA_OBJ02_KCL);
-extern ModelFile *const data_ov065_0211c0a8[2] = {
+extern ModelFile *const sCtRotateBlockModelFiles[2] = {
     &gCtMechaObj01aModelFile,
     &gCtMechaObj02aModelFile,
 };

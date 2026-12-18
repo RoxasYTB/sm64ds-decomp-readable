@@ -2,9 +2,9 @@
 /* Cannon Shutter (CANNON_SHUTTER 14) -- ov002/daObjCannonShutter_c.
  *
  * ov002 is mixed (yoshi egg / switches / stars / push block / player / ...).
- * RTTI ov002:0x02109cf0 names this class daObjCannonShutter_c; overlay_actors
+ * RTTI _ZTI20daObjCannonShutter_c names this class daObjCannonShutter_c; overlay_actors
  * and the debug table name the profile CANNON_SHUTTER. Base is dBgActor_c
- * (RTTI edge ov002:0x021089ec).
+ * (RTTI edge _ZTI10dBgActor_c).
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
  * emits one .text section per function in the REVERSE of source order, so the
@@ -37,15 +37,19 @@ enum d_a_obj_cannon_shutter_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_cannon_shutter_ActorId {
+    ACTOR_CANNON_SHUTTER = 14,
+};
+
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentStarId;
 
 extern CLPS_Block gCannonShutterClps;
 
-extern ModelFile data_ov002_0210e12c; /* the BMD model */
-extern ClsnFile data_ov002_0210e124;  /* the KCL collision mesh */
+extern ModelFile gCannonShutterModelFile; /* the BMD model */
+extern ClsnFile gCannonShutterCollisionFile;  /* the KCL collision mesh */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjCannonShutter_c through
  * RTTI, allocation size, vtable identity, and the CANNON_SHUTTER registry
@@ -63,8 +67,7 @@ daObjCannonShutter_c *daObjCannonShutter_c_classInit() {
  * CANNON_SHUTTER registry ID, descriptor/factory relationship, and object
  * shape; later EAD lineage supplies the classInit/g_profile spelling prior.
  * Exact original SM64DS spellings are not preserved. Historical project
- * aliases: daObjCannonShutter_c_Spawn and daObjCannonShutter_c_SpawnInfo.
- * The descriptor is at ov002:0x02109d14. */
+ * aliases: daObjCannonShutter_c_Spawn and daObjCannonShutter_c_SpawnInfo. */
 extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     daObjCannonShutter_c_classInit,
     0x000e,
@@ -76,13 +79,12 @@ extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     0x00000000};
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e12c), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gCannonShutterModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov002_0210e124);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gCannonShutterCollisionFile);
         /* 0x199 is 409/4096, i.e. a collider scale of 0.1. */
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gCannonShutterClps);
     }
@@ -95,7 +97,6 @@ int daObjCannonShutter_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Behavior() {
     if (mCannonOpen != 0) {
@@ -137,10 +138,10 @@ int daObjCannonShutter_c::Behavior() {
         }
         if (Vec3_HorzDist(&mHomePos, &mPos) > 0xc8000) {
             /* Past 200.0 out: the cannon is clear. Tell every shutter. */
-            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(0xe, 0);
+            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, 0);
             while (other != 0) {
                 other->mCannonOpen = 1;
-                other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(0xe, other);
+                other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, other);
             }
         }
         UpdateModelPosAndRotY();
@@ -152,7 +153,6 @@ int daObjCannonShutter_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Render() {
     if (gCurrentSublevel == 6 && gCurrentStarId == 1 && (param1 & 0xff) == 1)
         return 1;
@@ -163,17 +163,15 @@ int daObjCannonShutter_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_0210e12c.Release();
-    data_ov002_0210e124.Release();
+    gCannonShutterModelFile.Release();
+    gCannonShutterCollisionFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Called from ov084's daRedBombhei_c cutscene: plays sound 0x47 and sets
    mOpening, which Behavior turns into the slide-down-then-forward motion. */
@@ -183,12 +181,11 @@ void daObjCannonShutter_c::StartOpening() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjCannonShutter_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
    D1 and then D0 -- the cartridge's own order -- and no D2. */
 
 /* Order is the retail initializer: model 0x45f, mesh-collision 0x460. mwcc
  * emits __sinit_d_a_obj_cannon_shutter.cpp from these two definitions. */
-ModelFile data_ov002_0210e12c(ASSET_CANNON_SHUTTER_BMD);
-ClsnFile data_ov002_0210e124(ASSET_CANNON_SHUTTER_KCL);
+ModelFile gCannonShutterModelFile(ASSET_CANNON_SHUTTER_BMD);
+ClsnFile gCannonShutterCollisionFile(ASSET_CANNON_SHUTTER_KCL);

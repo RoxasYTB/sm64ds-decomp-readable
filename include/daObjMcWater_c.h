@@ -11,15 +11,14 @@
  * RTTI names this class daObjMcWater_c; the debug table names CASTLE_WATER.
  * This is the water plane, not daObjMc_Metalnet_c / daMcFlag_c / daSBird_c.
  *
- *   _ZTS  ov009 0x021139e0  "14daObjMcWater_c"
- *   _ZTI  ov009 0x021139d4  __si_class_type_info; base dBgActor_c
- *                           (ov002 0x021089ec)
- *   _ZTV  ov009 0x02113a18  address point
- *   size  0x338             factory literal at 0x02111d90
+ *   _ZTS  "14daObjMcWater_c"
+ *   _ZTI  __si_class_type_info; base dBgActor_c
+ *   _ZTV  address point
+ *   size  0x338, daObjMcWater_c_classInit's literal
  *
  * Only slots 0, 3, 6, 9, 16 and 17 of the 32-word table point inside ov009;
  * every other slot still holds dBgActor_c's arm9 word, including slot 31
- * (Kill, 0x020ee55c). No OnPendingDestroy override.
+ * (Kill). No OnPendingDestroy override.
  *
  * dBgActor_c ends at 0x31e (sizeof 0x320). dExtAnmTexSRT_c at 0x320
  * (0x14 bytes) plus four trailing bytes make 0x338.
@@ -34,7 +33,7 @@ struct daObjMcWater_c : dBgActor_c {
                                            or writes it */
 
     /* INLINE ON PURPOSE. Out of line, mwccarm emits D0 ahead of D1 plus an
-       unhomed D2; the cartridge keeps D1 at 0x02111a70 below D0 at 0x02111abc.
+       unhomed D2; the cartridge keeps D1 below D0.
        Defined in the class body it yields the retail D1/D0 pair and no D2.
        First non-inline virtual below (InitResources) is then the key function,
        so this class's TU still homes _ZTV/_ZTI/_ZTS. */

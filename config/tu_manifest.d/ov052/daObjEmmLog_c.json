@@ -91,7 +91,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov052_021124d4",
+      "symbol": "sEmmLogResources",
       "address": "0x021124d4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -104,14 +104,14 @@
       "address": "0x02112680",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1507; dExtSimpleModel_c::LoadFile reaches it through data_ov052_021124d4.model"
+      "evidence": "model resource handle constructed with file ID 1507; dExtSimpleModel_c::LoadFile reaches it through sEmmLogResources.model"
     },
     {
       "symbol": "gEmmLogCollisionFile",
       "address": "0x02112688",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1508; dBgW_Kc::LoadFile reaches it through data_ov052_021124d4.collision"
+      "evidence": "collision resource handle constructed with file ID 1508; dBgW_Kc::LoadFile reaches it through sEmmLogResources.collision"
     },
     {
       "symbol": "@607",
@@ -513,7 +513,7 @@
       "source": "0x021124dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211ba2c",
+      "symbol": "sEmmLogClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211ba2c"

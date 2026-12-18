@@ -1,7 +1,7 @@
 //cpp
 /* Genuine production translation unit for ov002/daObjKinokoTag_c.
  *
- * RTTI ov002:0x02108c94 / 0x02108ca0 names daObjKinokoTag_c.
+ * RTTI names daObjKinokoTag_c.
  * overlay_actors.md maps MEGA_MUSHROOM_CREATE_TAG(319) and
  * MEGA_MUSHROOM_TAG(320); the ROM debug table names those profiles
  * KINOKO_CREATE_TAG and KINOKO_TAG. Both factories construct this class.
@@ -29,13 +29,20 @@
 #include "daObjPile_c.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjKinokoTag_c_ActorId {
+    ACTOR_PILE = 27,
+    ACTOR_KINOKO_CREATE_TAG = 319,
+    ACTOR_KINOKO_TAG = 320,
+};
+
 extern ModelFile gScaleUpKinokoModelFile;
 
 daObjKinokoTag_c *daObjKinokoTag_c_classInit_KINOKO_TAG() {
     return new daObjKinokoTag_c();
 }
 
-/* The actor profile at ov002:0x02108cb4. */
+/* The actor profile. */
 extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_TAG,
     0x0140,
@@ -50,7 +57,7 @@ daObjKinokoTag_c *daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG() {
     return new daObjKinokoTag_c();
 }
 
-/* The actor profile at ov002:0x02108cd0. */
+/* The actor profile. */
 extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_CREATE_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG, 0x013f, 0x013d, 0, 0, 0, 0, 0};
 
@@ -67,9 +74,9 @@ static inline int IsActorID(dActor_c *actor, int id) {
 
 s32 daObjKinokoTag_c::Behavior() {
     dActor_c *other;
-    if (IsActorID(this, 0x140)) {
+    if (IsActorID(this, ACTOR_KINOKO_TAG)) {
         if (!mSearchedForPile) {
-            other = FindWithActorID(0x1b, 0);
+            other = FindWithActorID(ACTOR_PILE, 0);
             while (other != 0) {
                 if (Vec3_Dist(&mPos, &other->mPos) < 0x96000) {
                     mHasLinkedPile = 1;
@@ -77,24 +84,24 @@ s32 daObjKinokoTag_c::Behavior() {
                     mSearchedForPile = 1;
                     return 1;
                 }
-                other = FindWithActorID(0x1b, other);
+                other = FindWithActorID(ACTOR_PILE, other);
             }
             mSearchedForPile = 1;
         }
     }
 
     if (!mHasMatchingTag) {
-        daObjKinokoTag_c *tag = (daObjKinokoTag_c *)FindWithActorID(0x13f, 0);
+        daObjKinokoTag_c *tag = (daObjKinokoTag_c *)FindWithActorID(ACTOR_KINOKO_CREATE_TAG, 0);
         while (tag != 0) {
             if (mGroupId == tag->mGroupId)
                 mHasMatchingTag = 1;
-            tag = (daObjKinokoTag_c *)FindWithActorID(0x13f, tag);
+            tag = (daObjKinokoTag_c *)FindWithActorID(ACTOR_KINOKO_CREATE_TAG, tag);
         }
         if (!mHasMatchingTag)
             MarkForDestruction();
     }
 
-    if (IsActorID(this, 0x140)) {
+    if (IsActorID(this, ACTOR_KINOKO_TAG)) {
         if (mHasLinkedPile == 1) {
             if (mLinkedPileGone)
                 SpawnMegaMushroom();
@@ -122,7 +129,7 @@ void daObjKinokoTag_c::TrySpawnMegaMushroom() {
 }
 
 void daObjKinokoTag_c::SpawnMegaMushroom() {
-    daObjKinokoTag_c *tag = (daObjKinokoTag_c *)FindWithActorID(0x13f, 0);
+    daObjKinokoTag_c *tag = (daObjKinokoTag_c *)FindWithActorID(ACTOR_KINOKO_CREATE_TAG, 0);
     while (tag != 0) {
         if (mGroupId == tag->mGroupId) {
             Vector3 *tagPos = &tag->mPos;
@@ -140,6 +147,6 @@ void daObjKinokoTag_c::SpawnMegaMushroom() {
             return;
         }
 
-        tag = (daObjKinokoTag_c *)FindWithActorID(0x13f, tag);
+        tag = (daObjKinokoTag_c *)FindWithActorID(ACTOR_KINOKO_CREATE_TAG, tag);
     }
 }

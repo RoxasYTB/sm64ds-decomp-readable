@@ -5,17 +5,17 @@
  * runs the lift between mHomePos.y and mHomePos.y + 0x14a000; setting 3 parks
  * it at the top, setting 2 re-rolls the timer.
  *
- * 8 functions, ov065 .text 0x0211b7f0..0x0211bbdc, closing with the two
+ * 8 functions, ov065, closing with the two
  * classInit factories. The destructor pair comes off the in-class
- * `~daObjCtMecha08_c() {}` and lands D1 (0x0211b7f0) then D0 (0x0211b834),
+ * `~daObjCtMecha08_c() {}` and lands D1 then D0,
  * the cartridge's order. Source order is reverse ROM order (2004/b56 emits
  * .text back to front); do not reorder. The four file-scope handles fold
  * the __sinit_ov065_0211c9b8 shard (retail construction order); _ZTV/_ZTI/
- * _ZTS stay compiler-only (cartridge copies at ov065 0x0211d494/0x0211d434/
- * 0x0211d440).
+ * _ZTS stay compiler-only (cartridge copies/
+ * _ZTS16daObjCtMecha08_c).
  */
 
-// Notes: the data_ov065_0211c0d0 motion table, gClockTowerSetting clock byte,
+// Notes: the sCtMecha08LiftMotions motion table, gClockTowerSetting clock byte,
 // data_0209e650 RNG, and the ov035 CLPS block stay linker-named.
 // g_profile_CT_MECHA08A/B live outside this TU.
 
@@ -55,7 +55,7 @@ struct LiftMotion {
     s32 vertSpeed;
     u16 moveTimer;
 };
-extern const LiftMotion data_ov065_0211c0d0[4][2] = {
+extern const LiftMotion sCtMecha08LiftMotions[4][2] = {
     {{0xb000, 0x14}, {-0x9000, 0x1e}},
     {{0x12000, 0xf}, {-0xb000, 0xf}},
     {{0xb000, 0x14}, {-0x9000, 0x0}},
@@ -96,8 +96,8 @@ int daObjCtMecha08_c::InitResources() {
     mMoveDir = 0;
 
     u8 setting = gClockTowerSetting;
-    mMoveTimer = data_ov065_0211c0d0[setting][mMoveDir].moveTimer;
-    mSpeed.y = data_ov065_0211c0d0[setting][mMoveDir].vertSpeed;
+    mMoveTimer = sCtMecha08LiftMotions[setting][mMoveDir].moveTimer;
+    mSpeed.y = sCtMecha08LiftMotions[setting][mMoveDir].vertSpeed;
     mTerminalVelocity = -0x3c000;
     return 1;
 }
@@ -128,9 +128,9 @@ int daObjCtMecha08_c::Behavior() {
 
                 int setting = gClockTowerSetting;
                 u8 d = mMoveDir;
-                mMoveTimer = data_ov065_0211c0d0[setting][d].moveTimer;
+                mMoveTimer = sCtMecha08LiftMotions[setting][d].moveTimer;
                 d = mMoveDir;
-                mSpeed.y = data_ov065_0211c0d0[setting][d].vertSpeed;
+                mSpeed.y = sCtMecha08LiftMotions[setting][d].vertSpeed;
                 if (gClockTowerSetting == CLOCK_SETTING_RANDOM) {
                     u32 rnd = RandomIntInternal(&data_0209e650.value);
                     mMoveTimer = (u16)((rnd % 6) * 20 + 10);

@@ -6,13 +6,13 @@
 
 /* daObjKinokoTag_c is the cartridge's own class name: the literal
  * `16daObjKinokoTag_c` is stored in its RTTI type-name object at ov002
- * 0x02108ca0. overlay_actors.md maps MEGA_MUSHROOM_CREATE_TAG(319) and
+ * overlay_actors.md maps MEGA_MUSHROOM_CREATE_TAG(319) and
  * MEGA_MUSHROOM_TAG(320); the ROM debug table names those profiles
  * KINOKO_CREATE_TAG and KINOKO_TAG. MegaMushroomTag and
  * MegaMushroomCreateTag remain useful descriptive names for the two actor
  * factories, but they do not override the ROM-attested C++ class identity.
  *
- * The __si_class_type_info record at 0x02108c94 points directly at dActor_c
+ * The __si_class_type_info record points directly at dActor_c
  * at offset zero. SIZE 0x110 is the literal both factories pass to
  * operator new. Both construct dCcAc_c at 0x0d4; D1 tears it down before
  * ~dActor_c. dActor_c ends at 0x0d4, where mMovingCylinderClsn starts.
@@ -22,7 +22,7 @@
  * The 31-slot table has the same extent as dActor_c and overrides only
  * InitResources (0), CleanupResources (3), Behavior (6), and the D1/D0
  * pair (16/17). Behavior establishes the five bytes after the collider.
- * The backlink consumer at ov091 0x02133498 is the independent witness
+ * The backlink consumer is the independent witness
  * for mLinkedPileGone: PILE (daObjPile_c, actor 0x1b) writes that byte when its
  * linked actor is KINOKO_TAG (0x140), before the tag respawns the mushroom.
  *

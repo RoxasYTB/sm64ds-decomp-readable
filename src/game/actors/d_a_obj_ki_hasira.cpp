@@ -1,9 +1,9 @@
 //cpp
 /* Production translation unit for ov016/daObjKi_Hasira_c, hand-curated.
- * 8 function(s), .text 0x02112a00..0x02112ef4: the seven class members plus
+ * 8 function(s): the seven class members plus
  * the daObjKi_Hasira_c_classInit registry factory folded in from
  * fold-lane-c-0929. The TU also owns the static initializer
- * __sinit_d_a_obj_ki_hasira.cpp (.init 0x02113978..0x021139e4, folded from
+ * __sinit_d_a_obj_ki_hasira.cpp (.init, folded from
  * the __sinit_ov016_02113978 shard) with its .ctor word and the two file
  * handles' .bss.
  *
@@ -14,7 +14,7 @@
  * destroyed. InitResources also spawns the actor 0x3b at its feet.
  *
  * NAME: daObjKi_Hasira_c is the cartridge's RTTI spelling -- _ZTS at ov016
- * 0x02114ac8 is the byte string "16daObjKi_Hasira_c", and _ZTI at 0x02114abc
+ * _ZTS16daObjKi_Hasira_c is the byte string "16daObjKi_Hasira_c", and _ZTI
  * reads [__si_class_type_info+8, that string, _ZTI10dBgActor_c].
  *
  * THE DESTRUCTOR IS THIS CLASS'S KEY FUNCTION, so this TU also emits
@@ -28,7 +28,7 @@
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
  * emits one .text section per function in the REVERSE of source order, so the
  * highest-address ROM function is written FIRST here. The folded-in
- * daObjKi_Hasira_c_classInit factory (0x02112ec4) is now the highest address
+ * daObjKi_Hasira_c_classInit factory is now the highest address
  * in the run, so it leads the file, ahead of InitResources. Do not reorder.
  *
  * daObjKi_Hasira_c_classInit (historical aliases RockPillar_Spawn and

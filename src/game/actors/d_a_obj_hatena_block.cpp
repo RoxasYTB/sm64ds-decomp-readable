@@ -17,14 +17,14 @@
  * once the player is more than 100 units away.
  *
  * STATES. mState (daObjHatenaBlock_c::State) indexes the {enter, update}
- * table at data_ov102_0214e890: ChangeState enters a state,
+ * table at sHatenaBlockStates: ChangeState enters a state,
  * CallStateUpdate (top of Behavior) runs its update:
  *   IDLE      enter 02149d80  update 02149ccc  (mega-player check)
  *   BOUNCING  enter 02149c78  update 021498e0  (squash, then the prize)
  *   POPPED    enter 021498c4  update 02149878  (300-frame wait)
  * The names are descriptive; the ROM stores none. Prize rows are
- * data_ov102_0214e8c0 (rows 0..7 by content, 4 columns by hitter) and
- * data_ov102_0214e870 (VS); the spawners are the func_ov102_02149xxx
+ * sHatenaBlockPrizeSpawners (rows 0..7 by content, 4 columns by hitter) and
+ * sHatenaBlockVsPrizeSpawners (VS); the spawners are the func_ov102_02149xxx
  * routines below, each commented with what it spawns.
  *
  * daObjHatenaBlock_c_classInit_* are reconstructed names (RTTI
@@ -47,8 +47,8 @@
  *
  * Known limits:
  *   The helpers carry role names (symbols/actor_renames.tsv records the evidence for each);
- *   func_ov102_02149684 keeps its address. All take the block as arg0 and are declared as members on
- *   daObjHatenaBlock_c except func_ov102_02149684, which takes it as arg1
+ *   GetPrizeSpawnPos is descriptive too. All take the block as arg0 and are declared as members on
+ *   daObjHatenaBlock_c except GetPrizeSpawnPos, which takes it as arg1
  *   (the out-param is arg0) and stays free. The state and prize tables use
  *   native daObjHatenaBlock_c member pointers. All observed callers discard
  *   the three corrected handlers' return values.
@@ -83,21 +83,24 @@
  *     data_0209e650, data_020a0edc -- arm9 globals.
  *
  * deslop leftovers:
- * - func_ov102_02149684 stays free: it writes the prize point into a
+ * - GetPrizeSpawnPos stays free: it writes the prize point into a
  *   caller's buffer in arg0 and takes the block in arg1, so member form
  *   would swap the register operands.
- * - func_ov102_02149684 takes int * (its symbol is mangled with Pi), so
+ * - GetPrizeSpawnPos takes int * (its symbol is mangled with Pi), so
  *   the Vector3 prize points reach it through (int *) casts.
  */
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
+/* Runtime asset handles: below 0x8000 resolved through the overlay 0 file table,
+ * from 0x8000 file n of ARCHIVE/arc0.narc. */
 enum daObjHatenaBlock_c_AssetId {
     ASSET_HATENA_BOX_BMD = 0x0463,
     ASSET_HATENA_KARABOX_BCA = 0x0464,
     ASSET_HATENA_KARABOX_BMD = 0x0465,
     ASSET_OBJ_CAP_BOX_L_BMD = 0x0466,
     ASSET_OBJ_CAP_BOX_M_BMD = 0x0467,
-    ASSET_OBJ_CAP_BOX_W_BMD = 0x0468
+    ASSET_OBJ_CAP_BOX_W_BMD = 0x0468,
+    ASSET_HATENA_BOX_KCL = 0x800d,
+    ASSET_OBJ_HATENA_Y_BOX_BMD = 0x800e
 };
 
 #include "common.h"
@@ -186,7 +189,7 @@ extern void hold_d_a_obj_hatena_block(void *thiz, void *kcl, void *mtx, int fix,
 /* Free: the block is its second argument (dst, src), so member form would
    swap the register operands. */
 }
-void func_ov102_02149684(Vector3 *dst, daObjHatenaBlock_c *src);
+void GetPrizeSpawnPos(Vector3 *dst, daObjHatenaBlock_c *src);
 
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. These int-returning
    predicates are what make the ROM materialize 0/1 before testing it. */
@@ -209,27 +212,27 @@ static inline int IsActorID(dActor_c *actor, int id) {
    animation to dExtFrameCtrl_c::LoadFile and the collision one to
    dBgW_Kc::LoadFile. */
 /* -------------------------------------------------------------------------- */
-ModelFile data_ov102_0214e800(0x800e);                   /* ITEM/VS BMD */
-ModelFile data_ov102_0214e7e8(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
-ModelFile data_ov102_0214e808(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
-ModelFile data_ov102_0214e7f0(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
-ModelFile data_ov102_0214e7d8(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
-ModelFile data_ov102_0214e7e0(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
-AnimFile data_ov102_0214e7f8(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
-ClsnFile data_ov102_0214e7d0(0x800d);                    /* KCL */
+ModelFile gObjHatenaYBoxModelFile(ASSET_OBJ_HATENA_Y_BOX_BMD);                   /* ITEM/VS BMD */
+ModelFile gHatenaBoxModelFile(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
+ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
+ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
+ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
+ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
+AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
+ClsnFile gHatenaBoxCollisionFile(ASSET_HATENA_BOX_KCL);                    /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables
-   below. Their complete .data contribution is 0x0214e258..0x0214e3a8. */
+   below. Their complete .data contribution is. */
 
 /* The three PMF tables, in static-initializer order: the mState {enter,
    update} rows, the per-content spawner grid (eight rows of four columns,
    each column pair copied from one record), then the VS rows. */
-Entry data_ov102_0214e890[3] = {
+Entry sHatenaBlockStates[3] = {
     {&daObjHatenaBlock_c::EnterIdle, &daObjHatenaBlock_c::UpdateIdle},
     {&daObjHatenaBlock_c::EnterBouncing, &daObjHatenaBlock_c::UpdateBouncing},
     {&daObjHatenaBlock_c::EnterPopped, &daObjHatenaBlock_c::UpdatePopped},
 };
-PMF data_ov102_0214e8c0[8][4] = {
+PMF sHatenaBlockPrizeSpawners[8][4] = {
     {&daObjHatenaBlock_c::SpawnPrizeCoins, &daObjHatenaBlock_c::SpawnPrizeCoins,
      &daObjHatenaBlock_c::SpawnPrizeCoins, &daObjHatenaBlock_c::SpawnPrizeCoins},
     {&daObjHatenaBlock_c::SpawnPrizeStar, &daObjHatenaBlock_c::SpawnPrizeStar,
@@ -247,7 +250,7 @@ PMF data_ov102_0214e8c0[8][4] = {
     {&daObjHatenaBlock_c::SpawnPrizeBobOmb, &daObjHatenaBlock_c::SpawnPrizePowerUpItem,
      &daObjHatenaBlock_c::SpawnPrizePowerUpItem, &daObjHatenaBlock_c::SpawnPrizePowerUpItem},
 };
-PMF data_ov102_0214e870[1][4] = {
+PMF sHatenaBlockVsPrizeSpawners[1][4] = {
     {&daObjHatenaBlock_c::SpawnPrizeFeather, &daObjHatenaBlock_c::SpawnPrizeFeather,
      &daObjHatenaBlock_c::SpawnPrizeFeather, &daObjHatenaBlock_c::SpawnPrizeFeather},
 };
@@ -299,27 +302,27 @@ int daObjHatenaBlock_c::InitResources()
     void *modelFile = 0;
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case 0:   /* HATENA_BLOCK */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7e8);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov102_0214e808), 1, 0x19);
-        mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov102_0214e7f8), 0, 0x1000, 0);
+        modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, 0x19);
+        mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), 0, 0x1000, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 1:   /* ITEM_BLOCK */
     case 2:   /* VS_ITEM_BLOCK */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e800);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjHatenaYBoxModelFile);
         break;
     case 3:   /* CAP_BLOCK_M */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7f0);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxMModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 5:   /* CAP_BLOCK_L */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7d8);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxLModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 4:   /* CAP_BLOCK_W */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e7e0);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxWModelFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
@@ -336,7 +339,7 @@ int daObjHatenaBlock_c::InitResources()
     UpdateMeshCollider();
     mShadowMat = mModel.mat4x3;
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov102_0214e7d0);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gHatenaBoxCollisionFile);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gHatenaBlockClps);
     }
     mHomePosY = mPos.y;
@@ -499,31 +502,31 @@ int daObjHatenaBlock_c::CleanupResources()
 
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case 0:   /* HATENA_BLOCK */
-        data_ov102_0214e7e8.Release();
-        data_ov102_0214e808.Release();
-        data_ov102_0214e7f8.Release();
+        gHatenaBoxModelFile.Release();
+        gHatenaKaraboxModelFile.Release();
+        gHatenaKaraboxAnimationFile.Release();
         gBombheiModelFile.Release();
         break;
     case 1:   /* ITEM_BLOCK */
     case 2:   /* VS_ITEM_BLOCK */
-        data_ov102_0214e800.Release();
+        gObjHatenaYBoxModelFile.Release();
         break;
     case 3:   /* CAP_BLOCK_M */
-        data_ov102_0214e7f0.Release();
+        gObjCapBoxMModelFile.Release();
         data_ov002_0210da40.Release();
         gBombheiModelFile.Release();
         break;
     case 5:   /* CAP_BLOCK_L */
-        data_ov102_0214e7d8.Release();
+        gObjCapBoxLModelFile.Release();
         data_ov002_0210d9a0.Release();
         gBombheiModelFile.Release();
         break;
     case 4:   /* CAP_BLOCK_W */
-        data_ov102_0214e7e0.Release();
+        gObjCapBoxWModelFile.Release();
         data_ov002_0210d9c0.Release();
         gBombheiModelFile.Release();
     }
-    data_ov102_0214e7d0.Release();
+    gHatenaBoxCollisionFile.Release();
     return 1;
 }
 
@@ -593,7 +596,7 @@ void daObjHatenaBlock_c::UpdateMeshCollider() {
 /* Runs the update routine (column 1) of mState's row in the state table. */
 void daObjHatenaBlock_c::CallStateUpdate() {
     int j = mState;
-    (this->*data_ov102_0214e890[j].pmf[1])();
+    (this->*sHatenaBlockStates[j].pmf[1])();
 }
 
 /* Enters state i: stores it in mState, then runs that row's enter routine
@@ -601,7 +604,7 @@ void daObjHatenaBlock_c::CallStateUpdate() {
 void daObjHatenaBlock_c::ChangeState(int i) {
     mState = i;
     int j = mState;
-    (this->*data_ov102_0214e890[j].pmf[0])();
+    (this->*sHatenaBlockStates[j].pmf[0])();
 }
 
 /* STATE_IDLE enter routine: no bounce offset, unit scale, vertical
@@ -647,7 +650,7 @@ void daObjHatenaBlock_c::EnterBouncing() {
 
 /* STATE_BOUNCING update routine.
  *
- * pos = the block's position, 50 units up (func_ov102_02149684).
+ * pos = the block's position, 50 units up (GetPrizeSpawnPos).
  *
  * While mBounceTimer is still counting down (DecIfAbove0_Short returns the
  * new value; non-zero means it has not reached 0), squash and stretch, with
@@ -667,10 +670,10 @@ void daObjHatenaBlock_c::EnterBouncing() {
  *    particles 0xb and 0xd at pos, plus one that depends on the block (0xc
  *    for HATENA_BLOCK, 0x10 for ITEM / VS, 9 for the caps; IDs unnamed here);
  *  - the prize, per actor ID:
- *      ITEM_BLOCK     row mContentType of data_ov102_0214e8c0, column 0
- *      VS_ITEM_BLOCK  row mContentType of data_ov102_0214e870, column
+ *      ITEM_BLOCK     row mContentType of sHatenaBlockPrizeSpawners, column 0
+ *      VS_ITEM_BLOCK  row mContentType of sHatenaBlockVsPrizeSpawners, column
  *                     mHitterParam clamped to 0..3
- *      HATENA_BLOCK   the same row/column of data_ov102_0214e8c0, unless
+ *      HATENA_BLOCK   the same row/column of sHatenaBlockPrizeSpawners, unless
  *                     SaveData::HasPlayerLostCap() is non-zero and LEVEL_ID
  *                     is not 0x1f; then it spawns a BOMBHEI
  *                     (SpawnPrizeBobOmb) instead
@@ -684,7 +687,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     int ch;
     u16 typ;
     dActor_c *held;
-    func_ov102_02149684(&pos, this);
+    GetPrizeSpawnPos(&pos, this);
     if (DecIfAbove0_Short(&mBounceTimer) != 0) {
 
         mScale.y = FX_MUL(FX_SinIdx((u16)mBounceAng >> 4) + 0x1000, 0x999) + 0x666;
@@ -721,13 +724,13 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     typ = actorID;
     switch (typ - ACTOR_HATENA_BLOCK) {
     case 1: {   /* ITEM_BLOCK */
-        PMF (*tbl)[4] = data_ov102_0214e8c0;
+        PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
         u8 content = mContentType;
         (this->*tbl[content][0])();
         break;
     }
     case 2: {   /* VS_ITEM_BLOCK */
-        PMF (*tbl)[4] = data_ov102_0214e870;
+        PMF (*tbl)[4] = sHatenaBlockVsPrizeSpawners;
         u8 content = mContentType;
         if (ch >= 4) ch = 0;
         (this->*tbl[content][ch])();
@@ -735,7 +738,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     }
     case 0:     /* HATENA_BLOCK */
         if (SaveData::HasPlayerLostCap() == 0 || gCurrentSublevel == 0x1f) {
-            PMF (*tbl)[4] = data_ov102_0214e8c0;
+            PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
             u8 content = mContentType;
             if (ch >= 4) ch = 0;
             (this->*tbl[content][ch])();
@@ -850,7 +853,7 @@ void daObjHatenaBlock_c::OnHitFromUnderneath(dActor_c &other) {
 
 /* dst = the block's position with Y raised by 0x32000 (50 units): the point
    the prizes spawn at. */
-void func_ov102_02149684(Vector3 *dst, daObjHatenaBlock_c *src) {
+void GetPrizeSpawnPos(Vector3 *dst, daObjHatenaBlock_c *src) {
     int z = src->mPos.z;
     int liftedY = src->mPos.y + 0x32000;
     dst->x = src->mPos.x;
@@ -883,7 +886,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     int rnd;
     dActor_c* o;
     dCamera_c* g;
-    func_ov102_02149684(&pos, this);
+    GetPrizeSpawnPos(&pos, this);
     o = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, p2 | (p1 << 8), pos, 0, mAreaId, -1);
     if (o == 0) return;
     g = gCamera;
@@ -906,7 +909,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
    1.5 units, base angle 0), then KillAndTrackInDeathTable. */
 void daObjHatenaBlock_c::SpawnPrizeCoins() {
     Vector3 pos;
-    func_ov102_02149684(&pos, this);
+    GetPrizeSpawnPos(&pos, this);
     int count = (param1 >> 8) & 0xff;
     if (count == 0xff)
         count = 1;
@@ -919,7 +922,7 @@ void daObjHatenaBlock_c::SpawnPrizeCoins() {
    0x40 (the 0x40 bit is not interpreted here), then MarkForDestruction. */
 void daObjHatenaBlock_c::SpawnPrizeStar() {
     Vector3 pos;
-    func_ov102_02149684(&pos, this);
+    GetPrizeSpawnPos(&pos, this);
     dActor_c::Spawn(ACTOR_STAR, mStarId | 0x40, pos, 0, mAreaId, -1);
     MarkForDestruction();
 }
@@ -928,7 +931,7 @@ void daObjHatenaBlock_c::SpawnPrizeStar() {
    KillAndTrackInDeathTable. */
 void daObjHatenaBlock_c::SpawnPrize1Up() {
     struct Vector3 pos;
-    func_ov102_02149684(&pos, this);
+    GetPrizeSpawnPos(&pos, this);
     dActor_c::Spawn(ACTOR_ONEUPKINOKO, 0, pos, 0, mAreaId, -1);
     KillAndTrackInDeathTable();
 }
@@ -937,7 +940,7 @@ void daObjHatenaBlock_c::SpawnPrize1Up() {
    Does not kill the block. */
 void daObjHatenaBlock_c::SpawnPrizeScaleUpKinoko() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizeSpawnPos(&v, this);
     signed char cc = mAreaId;
     dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v, (const Vector3_16*)0, cc, -1);
 }
@@ -946,7 +949,7 @@ void daObjHatenaBlock_c::SpawnPrizeScaleUpKinoko() {
    sets the new shell's mDespawnTimer to 0xb4 (180). */
 void daObjHatenaBlock_c::SpawnPrizeShell() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizeSpawnPos(&v, this);
     void *a = dActor_c::Spawn(ACTOR_SHELL, 0, v, 0, mAreaId, -1);
     if (a)
         ((daShl_c *)a)->mDespawnTimer = 180;
@@ -959,7 +962,7 @@ void daObjHatenaBlock_c::SpawnPrizeShell() {
 void daObjHatenaBlock_c::SpawnPrizeFeather() {
     struct Vector3 pos;
     struct Vector3_16 rot;
-    func_ov102_02149684(&pos, this);
+    GetPrizeSpawnPos(&pos, this);
     /* Raw: as Vector3_16 the three loads become ldrsh where the ROM has ldrh
        (copy and field-wise both, measured 2026-11-14). */
     rot.x = *(u16 *)(data_020a0edc);
@@ -976,7 +979,7 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
 /* POWER_UP_ITEM prize: spawns a POWER_UP_ITEM (param 0) at the prize point. */
 void daObjHatenaBlock_c::SpawnPrizePowerUpItem() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizeSpawnPos(&v, this);
     dActor_c::Spawn(ACTOR_POWER_UP_ITEM, 0u, v, 0, mAreaId, -1);
 }
 
@@ -986,7 +989,7 @@ void daObjHatenaBlock_c::SpawnPrizePowerUpItem() {
    fuse). Callers discard the result of that helper. */
 void daObjHatenaBlock_c::SpawnPrizeBobOmb() {
     Vector3 v;
-    func_ov102_02149684(&v, this);
+    GetPrizeSpawnPos(&v, this);
     daBmb_c *a = (daBmb_c *)dActor_c::Spawn(ACTOR_BOMBHEI, 4, v, 0, mAreaId, -1);
     if (a == 0)
         return;

@@ -1,18 +1,17 @@
 //cpp
 /* daObjCtMecha09_c, Tick Tock Clock's moving beam (CT_MECHA09).
  *
- * The whole unit, ov065 .text 0x0211bbdc..0x0211c078, 8 functions: the
+ * The whole unit, ov065, 8 functions: the
  * destructor pair, UpdateShadow, CleanupResources, Render, Behavior,
  * InitResources and the registry factory daObjCtMecha09_c_classInit. The
  * unit is bounded below by daObjCtMecha08_c's classInit pair (ending at
- * 0x0211bbdc) and above by __sinit_ov065_0211c110 in .init; .text ends at
- * 0x0211c078.
+ * daObjCtMecha09_c::~daObjCtMecha09_c) and above by __sinit_ov065_0211c110 in .init.
  *
  * The out-of-line destructor is the key function, so this TU emits the
  * vtable and RTTI. Under `#pragma defer_codegen off` it comes out D1, D0,
  * then a D2 the cartridge has no home for, and .text follows source order.
  *
- * InitResources loads one level-overlay word, the CLPS block at 0x02112118,
+ * InitResources loads one level-overlay word, the CLPS block,
  * which dsd leaves ambiguous across eleven level overlays. Of those, overlay
  * residency (tools/overlay_residency.py) leaves only ov035, the level overlay
  * that also carries daObjCtMecha10_c, loadable beside ov065, so the reference
@@ -38,8 +37,8 @@ enum daObjCtMecha09_c_AssetId {
 #include "math/CalcLib.h"
 
 /* Resource handles constructed by this TU's static initializer. */
-extern ClsnFile data_ov065_0211d9cc;
-extern ModelFile data_ov065_0211d9d4;
+extern ClsnFile gCtMechaObj09CollisionFile;
+extern ModelFile gCtMechaObj09ModelFile;
 extern u8 gClockTowerSetting;
 s32 sTTCElevatorSpeeds[4] = {
     0x6000,
@@ -71,8 +70,8 @@ void daObjCtMecha09_c::UpdateShadow() {
 int daObjCtMecha09_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211d9d4.Release();
-    data_ov065_0211d9cc.Release();
+    gCtMechaObj09ModelFile.Release();
+    gCtMechaObj09CollisionFile.Release();
     return 1;
 }
 
@@ -133,12 +132,12 @@ int daObjCtMecha09_c::InitResources() {
     KCL_File *kcl;
     Vector3 pos;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov065_0211d9d4);
+    bmd = dExtSimpleModel_c::LoadFile(gCtMechaObj09ModelFile);
     mModel.SetFile(bmd, 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    kcl = dBgW_Kc::LoadFile(data_ov065_0211d9cc);
+    kcl = dBgW_Kc::LoadFile(gCtMechaObj09CollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha09Clps);
 
     mStartPosY = mPos.y;
@@ -173,8 +172,8 @@ daObjCtMecha09_c *daObjCtMecha09_c_classInit() {
     return new daObjCtMecha09_c();
 }
 
-ModelFile data_ov065_0211d9d4(ASSET_CT_MECHA_OBJ09_BMD);
-ClsnFile data_ov065_0211d9cc(ASSET_CT_MECHA_OBJ09_KCL);
+ModelFile gCtMechaObj09ModelFile(ASSET_CT_MECHA_OBJ09_BMD);
+ClsnFile gCtMechaObj09CollisionFile(ASSET_CT_MECHA_OBJ09_KCL);
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
 u8 data_ov065_0211d9f4[0xc];

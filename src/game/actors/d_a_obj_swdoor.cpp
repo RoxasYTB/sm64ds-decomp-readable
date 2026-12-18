@@ -27,8 +27,7 @@
 
 #include "ResourceDescriptor.h"
 
-/* ROM ordinals 0 and 1 -- ov002 0x020bab0c (D0, 0x58) and 0x020bab64 (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjSwdoor_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -50,7 +49,7 @@ void daObjSwdoor_c_EmitDestructor(daObjSwdoor_c *p) {
     p->~daObjSwdoor_c();
 }
 
-/* 0x020baba8, size 0x48.
+/* daObjSwdoor_c::CleanupResourcesFrom, size 0x48.
  * Teardown both leaves call: disable the collider if enabled, release the
  * descriptor's two files. */
 s32 daObjSwdoor_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
@@ -61,13 +60,13 @@ s32 daObjSwdoor_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
     return 1;
 }
 
-/* Vtable slot 9, ov002 0x020babf0. Key function. */
+/* Vtable slot 9, daObjSwdoor_c::Render. Key function. */
 s32 daObjSwdoor_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* 0x020bac18, size 0xf8.
+/* daObjSwdoor_c::UpdateShutter, size 0xf8.
  * Per-frame shutter the leaves install in the null Behavior slot. mState
  * runs 0, 1, 2:
  *   0  wait for the event bit and for the timer to run out, then arm a
@@ -107,7 +106,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
     return 1;
 }
 
-/* 0x020bad10, size 0xc0.
+/* daObjSwdoor_c::InitResourcesFrom, size 0xc0.
  * Resource setup both leaves call. The descriptor's model file goes to
  * dExtSimpleModel_c::LoadFile, its collision file to dBgW_Kc::LoadFile, and its CLPS block
  * into SetFile; then the stock UpdatePosAndAngs hook and Enable. The four

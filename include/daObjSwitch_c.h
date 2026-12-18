@@ -62,7 +62,7 @@ struct daObjSwitch_c : dBgActor_c {
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
     void OnStoodOn(dActor_c *);
 
-    /* State-table members: the sinit data records at 0x0210987c.. store
+    /* State-table members: the sinit data records.. store
        {init, exec} pointer-to-member pairs built from these addresses.
        Every name below is coined. The five states follow the N64 purple
        switch (purple_switch.inc.c): idle, pressed, ticking, unpressed, then

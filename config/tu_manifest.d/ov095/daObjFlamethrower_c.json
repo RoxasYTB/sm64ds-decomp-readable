@@ -295,21 +295,21 @@
   },
   "rodata": [
     {
-      "symbol": "data_ov095_02136f80",
+      "symbol": "sFlamethrowerSegmentScales",
       "address": "0x02136f80",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "per-segment scale, 0x1000 + i * 0x745"
     },
     {
-      "symbol": "data_ov095_02136f98",
+      "symbol": "sFlamethrowerSegmentScalesB",
       "address": "0x02136f98",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "second particle parameter, 0xe61 + i * 0x689"
     },
     {
-      "symbol": "data_ov095_02136fb0",
+      "symbol": "sFlamethrowerSegmentOffsetsZ",
       "address": "0x02136fb0",
       "size": "0x30",
       "binding": "STB_GLOBAL",

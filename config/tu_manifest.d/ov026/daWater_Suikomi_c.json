@@ -474,7 +474,7 @@
    "source": "0x02112d98",
    "type": "R_ARM_ABS32",
    "kind": "load",
-   "symbol": "data_ov026_02113dd8",
+   "symbol": "sSuikomiInitState0Pmf",
    "addend": 0,
    "target_module": "ov026",
    "target_address": "0x02113dd8"
@@ -484,7 +484,7 @@
    "source": "0x02112d9c",
    "type": "R_ARM_ABS32",
    "kind": "load",
-   "symbol": "data_ov026_02113dd0",
+   "symbol": "sSuikomiState0Pmf",
    "addend": 0,
    "target_module": "ov026",
    "target_address": "0x02113dd0"

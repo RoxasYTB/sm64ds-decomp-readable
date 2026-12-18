@@ -5,15 +5,15 @@ enum d_a_obj_wc_mizu_AssetId { ASSET_WC_MIZU_BMD = 0x06ca, ASSET_WC_MIZU_KCL = 0
 #include "Sound.h"
 /* PROMOTED translation unit -- ov029/daObjWc_Mizu_c (9 function(s)).
  *
- * WDW water (profile WDW_WATER 101). RTTI ov029:0x02114098 names
- * daObjWc_Mizu_c; g_profile_WC_MIZU is at 0x021140b8. ov029 is WDW
+ * WDW water (profile WDW_WATER 101). RTTI _ZTI14daObjWc_Mizu_c names
+ * daObjWc_Mizu_c; g_profile_WC_MIZU is its registry profile. ov029 is WDW
  * (ROTATING_PLATFORM_WDW .. WDW_WATER) -- this is the water plane, not
  * daObjWc_Obj02_c / daObjWc_Obj03_c.
  *
  * This one file is the production source for the whole class: the ROM build
  * takes every one of these functions from a single object, the way the
  * cartridge's own build did. It licenses the contiguous .text run
- * 0x021121a4..0x02112630 in ov029 (config/tu_manifest.d/ov029/daObjWc_Mizu_c.json,
+ * in ov029 (config/tu_manifest.d/ov029/daObjWc_Mizu_c.json,
  * config/arm9/overlays/ov029/delinks.txt).
  *
  * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
@@ -25,11 +25,11 @@ enum d_a_obj_wc_mizu_AssetId { ASSET_WC_MIZU_BMD = 0x06ca, ASSET_WC_MIZU_KCL = 0
  * NOTES:
  * - The daObjWc_Obj07_c_* names are a stale symbols.txt attribution: this TU
  *   is the only consumer and defines both handles (obj07's own handles live
- *   at 0x021142d4/0x021142dc).
- * - data_ov029_02112b2c is this TU's water-level table. The texture keys,
+ * ).
+ * - sWcMizuWaterLevels is this TU's water-level table. The texture keys,
  *   the BTA and the CLPS block are stage data in d_s_map_ov029.c.
  * - S14: g_profile_WC_MIZU stays outside the licensed .text.
- * - UpdateModelTransform (0x021122b4) and UpdateClsnTransform (0x02112250)
+ * - UpdateModelTransform and UpdateClsnTransform
  *   are TU-local; Behavior calls both every frame.
  */
 
@@ -48,7 +48,7 @@ u8 IsAreaShowing(int idx);
 
 extern ModelFile daObjWc_Obj07_c_ModelFile;
 extern ClsnFile daObjWc_Obj07_c_ClsnFile;
-extern const int data_ov029_02112b2c[3] = {
+extern const int sWcMizuWaterLevels[3] = {
     0x0002d000,
     0x003e8000,
     0x00abe000,
@@ -62,14 +62,12 @@ extern BTA_File sObjWcMizuTexAnim;
 extern CLPS_Block sObjWcMizuClps;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: WDW_Water_Spawn. */
 daObjWc_Mizu_c *daObjWc_Mizu_c_classInit() {
     return new daObjWc_Mizu_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::InitResources() {
     void *m;
@@ -85,7 +83,7 @@ int daObjWc_Mizu_c::InitResources() {
         unsigned int idx = gClockTowerSetting;
         if (idx >= 3)
             idx = 2;
-        mPos.y = data_ov029_02112b2c[idx];
+        mPos.y = sWcMizuWaterLevels[idx];
     }
     mTargetPosY = mPos.y;
     gWaterHeight = mPos.y;
@@ -104,7 +102,6 @@ int daObjWc_Mizu_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::Behavior() {
     int t;
@@ -150,14 +147,12 @@ int daObjWc_Mizu_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::Render() {
     mTextureTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
@@ -169,13 +164,11 @@ int daObjWc_Mizu_c::CleanupResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The water model sits at the bobbing surface height, in model eighths. */
 void daObjWc_Mizu_c::UpdateModelTransform() {
     Matrix4x3_FromTranslation(&mModel.mat4x3, mPos.x >> 3, mWaterHeight >> 3, mPos.z >> 3);
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* The collision mesh takes the model's rotation with a full-scale translation. */
 void daObjWc_Mizu_c::UpdateClsnTransform() {
@@ -186,7 +179,6 @@ void daObjWc_Mizu_c::UpdateClsnTransform() {
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjWc_Mizu_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

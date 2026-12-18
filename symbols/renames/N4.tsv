@@ -1,0 +1,405 @@
+module	addr	old	new	evidence
+ov002	0x0210951c	data_ov002_0210951c	sMarioCapInitFallPmf	ROM word is &daObjMarioCap_c::InitFall (pointer-to-member constant the static initializer copies)
+ov002	0x02109524	data_ov002_02109524	sMarioCapInitTimedWaitPmf	ROM word is &daObjMarioCap_c::InitTimedWait (pointer-to-member constant the static initializer copies)
+ov002	0x0210952c	data_ov002_0210952c	sMarioCapWaitPmf	ROM word is &daObjMarioCap_c::Wait (pointer-to-member constant the static initializer copies)
+ov002	0x02109534	data_ov002_02109534	sMarioCapInitWaitPmf	ROM word is &daObjMarioCap_c::InitWait (pointer-to-member constant the static initializer copies)
+ov002	0x0210953c	data_ov002_0210953c	sMarioCapDormantPmf	ROM word is &daObjMarioCap_c::Dormant (pointer-to-member constant the static initializer copies)
+ov002	0x02109544	data_ov002_02109544	sMarioCapTouchWaitPmf	ROM word is &daObjMarioCap_c::TouchWait (pointer-to-member constant the static initializer copies)
+ov002	0x0210954c	data_ov002_0210954c	sMarioCapTakenPmf	ROM word is &daObjMarioCap_c::Taken (pointer-to-member constant the static initializer copies)
+ov002	0x02109554	data_ov002_02109554	sMarioCapAnimPmf	ROM word is &daObjMarioCap_c::Anim (pointer-to-member constant the static initializer copies)
+ov002	0x0210955c	data_ov002_0210955c	sMarioCapInitTimedWait2Pmf	ROM word is &daObjMarioCap_c::InitTimedWait2 (pointer-to-member constant the static initializer copies)
+ov002	0x02109564	data_ov002_02109564	sMarioCapTimedWait2Pmf	ROM word is &daObjMarioCap_c::TimedWait2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210956c	data_ov002_0210956c	sMarioCapInitSlidePmf	ROM word is &daObjMarioCap_c::InitSlide (pointer-to-member constant the static initializer copies)
+ov002	0x02109574	data_ov002_02109574	sMarioCapSlidePmf	ROM word is &daObjMarioCap_c::Slide (pointer-to-member constant the static initializer copies)
+ov002	0x0210957c	data_ov002_0210957c	sMarioCapInitTakenPmf	ROM word is &daObjMarioCap_c::InitTaken (pointer-to-member constant the static initializer copies)
+ov002	0x02109584	data_ov002_02109584	sMarioCapInitDormantPmf	ROM word is &daObjMarioCap_c::InitDormant (pointer-to-member constant the static initializer copies)
+ov002	0x0210958c	data_ov002_0210958c	sMarioCapTimedWaitPmf	ROM word is &daObjMarioCap_c::TimedWait (pointer-to-member constant the static initializer copies)
+ov002	0x02109594	data_ov002_02109594	sMarioCapInitAnimPmf	ROM word is &daObjMarioCap_c::InitAnim (pointer-to-member constant the static initializer copies)
+ov002	0x0210959c	data_ov002_0210959c	sMarioCapInitTouchWaitPmf	ROM word is &daObjMarioCap_c::InitTouchWait (pointer-to-member constant the static initializer copies)
+ov002	0x021095a4	data_ov002_021095a4	sMarioCapFallPmf	ROM word is &daObjMarioCap_c::Fall (pointer-to-member constant the static initializer copies)
+ov015	0x021144a0	data_ov015_021144a0	sBkDossunbarEnterTravelOutPmf	ROM word is &daObjBk_Dossunbar_c::EnterTravelOut (pointer-to-member constant the static initializer copies)
+ov015	0x021144a8	data_ov015_021144a8	sBkDossunbarEnterCoastHomePmf	ROM word is &daObjBk_Dossunbar_c::EnterCoastHome (pointer-to-member constant the static initializer copies)
+ov015	0x021144b0	data_ov015_021144b0	sBkDossunbarEnterWaitOutPmf	ROM word is &daObjBk_Dossunbar_c::EnterWaitOut (pointer-to-member constant the static initializer copies)
+ov015	0x021144b8	data_ov015_021144b8	sBkDossunbarEnterWaitHomePmf	ROM word is &daObjBk_Dossunbar_c::EnterWaitHome (pointer-to-member constant the static initializer copies)
+ov015	0x021144c0	data_ov015_021144c0	sBkDossunbarEnterEaseHomePmf	ROM word is &daObjBk_Dossunbar_c::EnterEaseHome (pointer-to-member constant the static initializer copies)
+ov015	0x021144c8	data_ov015_021144c8	sBkDossunbarEnterWaitMidPmf	ROM word is &daObjBk_Dossunbar_c::EnterWaitMid (pointer-to-member constant the static initializer copies)
+ov015	0x021144d0	data_ov015_021144d0	sBkDossunbarExecuteEaseHomePmf	ROM word is &daObjBk_Dossunbar_c::ExecuteEaseHome (pointer-to-member constant the static initializer copies)
+ov015	0x021144d8	data_ov015_021144d8	sBkDossunbarExecuteWaitHomePmf	ROM word is &daObjBk_Dossunbar_c::ExecuteWaitHome (pointer-to-member constant the static initializer copies)
+ov015	0x021144e0	data_ov015_021144e0	sBkDossunbarExecuteWaitMidPmf	ROM word is &daObjBk_Dossunbar_c::ExecuteWaitMid (pointer-to-member constant the static initializer copies)
+ov015	0x021144e8	data_ov015_021144e8	sBkDossunbarExecuteTravelOutPmf	ROM word is &daObjBk_Dossunbar_c::ExecuteTravelOut (pointer-to-member constant the static initializer copies)
+ov015	0x021144f0	data_ov015_021144f0	sBkDossunbarExecuteEaseToMidPmf	ROM word is &daObjBk_Dossunbar_c::ExecuteEaseToMid (pointer-to-member constant the static initializer copies)
+ov015	0x021144f8	data_ov015_021144f8	sBkDossunbarEnterEaseToMidPmf	ROM word is &daObjBk_Dossunbar_c::EnterEaseToMid (pointer-to-member constant the static initializer copies)
+ov015	0x02114500	data_ov015_02114500	sBkDossunbarExecuteWaitOutPmf	ROM word is &daObjBk_Dossunbar_c::ExecuteWaitOut (pointer-to-member constant the static initializer copies)
+ov015	0x02114508	data_ov015_02114508	sBkDossunbarExecuteCoastHomePmf	ROM word is &daObjBk_Dossunbar_c::ExecuteCoastHome (pointer-to-member constant the static initializer copies)
+ov022	0x02114424	data_ov022_02114424	sVolcanoCannonExecuteFlyPmf	ROM word is &daObj_volcanoCannon_c::ExecuteFly (pointer-to-member constant the static initializer copies)
+ov022	0x0211442c	data_ov022_0211442c	sVolcanoCannonEnterFlyPmf	ROM word is &daObj_volcanoCannon_c::EnterFly (pointer-to-member constant the static initializer copies)
+ov026	0x02113dd0	data_ov026_02113dd0	sSuikomiState0Pmf	ROM word is &daWater_Suikomi_c::State0 (pointer-to-member constant the static initializer copies)
+ov026	0x02113dd8	data_ov026_02113dd8	sSuikomiInitState0Pmf	ROM word is &daWater_Suikomi_c::InitState0 (pointer-to-member constant the static initializer copies)
+ov064	0x0211bf68	data_ov064_0211bf68	sFlPuzzleStateWaitPmf	ROM word is &daObjFl_Puzzle_c::StateWait (pointer-to-member constant the static initializer copies)
+ov064	0x0211bf70	data_ov064_0211bf70	sFlPuzzleStateMovePosXPmf	ROM word is &daObjFl_Puzzle_c::StateMovePosX (pointer-to-member constant the static initializer copies)
+ov064	0x0211bf78	data_ov064_0211bf78	sFlPuzzleStateMovePosZPmf	ROM word is &daObjFl_Puzzle_c::StateMovePosZ (pointer-to-member constant the static initializer copies)
+ov064	0x0211bf80	data_ov064_0211bf80	sFlPuzzleStateInitPmf	ROM word is &daObjFl_Puzzle_c::StateInit (pointer-to-member constant the static initializer copies)
+ov064	0x0211bf88	data_ov064_0211bf88	sFlPuzzleStateMoveNegZPmf	ROM word is &daObjFl_Puzzle_c::StateMoveNegZ (pointer-to-member constant the static initializer copies)
+ov064	0x0211bf90	data_ov064_0211bf90	sFlPuzzleStateMoveNegXPmf	ROM word is &daObjFl_Puzzle_c::StateMoveNegX (pointer-to-member constant the static initializer copies)
+ov073	0x0212310c	data_ov073_0212310c	sEwbIceStateSinkUpdatePmf	ROM word is &daObjEwbIce_c::StateSink_Update (pointer-to-member constant the static initializer copies)
+ov073	0x02123114	data_ov073_02123114	sEwbIceStateArenaEnterPmf	ROM word is &daObjEwbIce_c::StateArena_Enter (pointer-to-member constant the static initializer copies)
+ov073	0x0212311c	data_ov073_0212311c	sEwbIceStateSinkEnterPmf	ROM word is &daObjEwbIce_c::StateSink_Enter (pointer-to-member constant the static initializer copies)
+ov073	0x02123124	data_ov073_02123124	sEwbIceStateArenaUpdatePmf	ROM word is &daObjEwbIce_c::StateArena_Update (pointer-to-member constant the static initializer copies)
+ov073	0x0212312c	data_ov073_0212312c	sEwbIceStateReportUpdatePmf	ROM word is &daObjEwbIce_c::StateReport_Update (pointer-to-member constant the static initializer copies)
+ov073	0x02123134	data_ov073_02123134	sEwbIceStateReportEnterPmf	ROM word is &daObjEwbIce_c::StateReport_Enter (pointer-to-member constant the static initializer copies)
+ov073	0x0212313c	data_ov073_0212313c	sEwbIceStateSettledUpdatePmf	ROM word is &daObjEwbIce_c::StateSettled_Update (pointer-to-member constant the static initializer copies)
+ov073	0x02123144	data_ov073_02123144	sEwbIceStateSettledEnterPmf	ROM word is &daObjEwbIce_c::StateSettled_Enter (pointer-to-member constant the static initializer copies)
+ov091	0x0213533c	data_ov091_0213533c	sHyuhyuGustFlyMainPmf	ROM word is &daHyuhyu_c::StateGustFlyMain (pointer-to-member constant the static initializer copies)
+ov091	0x02135344	data_ov091_02135344	sHyuhyuGustFlyInitPmf	ROM word is &daHyuhyu_c::StateGustFlyInit (pointer-to-member constant the static initializer copies)
+ov091	0x0213534c	data_ov091_0213534c	sHyuhyuBlowInitPmf	ROM word is &daHyuhyu_c::StateBlowInit (pointer-to-member constant the static initializer copies)
+ov091	0x02135354	data_ov091_02135354	sHyuhyuBlowMainPmf	ROM word is &daHyuhyu_c::StateBlowMain (pointer-to-member constant the static initializer copies)
+ov091	0x0213535c	data_ov091_0213535c	sHyuhyuWaitMainPmf	ROM word is &daHyuhyu_c::StateWaitMain (pointer-to-member constant the static initializer copies)
+ov091	0x02135364	data_ov091_02135364	sHyuhyuWaitInitPmf	ROM word is &daHyuhyu_c::StateWaitInit (pointer-to-member constant the static initializer copies)
+ov098	0x0213c458	data_ov098_0213c458	sBlockSEnterInMouthPmf	ROM word is &daObjBlockS_c::EnterInMouth (pointer-to-member constant the static initializer copies)
+ov098	0x0213c460	data_ov098_0213c460	sBlockSUpdateInMouthPmf	ROM word is &daObjBlockS_c::UpdateInMouth (pointer-to-member constant the static initializer copies)
+ov098	0x0213c468	data_ov098_0213c468	sBlockSUpdateCarriedPmf	ROM word is &daObjBlockS_c::UpdateCarried (pointer-to-member constant the static initializer copies)
+ov098	0x0213c470	data_ov098_0213c470	sBlockSUpdateThrownPmf	ROM word is &daObjBlockS_c::UpdateThrown (pointer-to-member constant the static initializer copies)
+ov098	0x0213c478	data_ov098_0213c478	sBlockSUpdateBouncingPmf	ROM word is &daObjBlockS_c::UpdateBouncing (pointer-to-member constant the static initializer copies)
+ov098	0x0213c480	data_ov098_0213c480	sBlockSUpdateSpitOutPmf	ROM word is &daObjBlockS_c::UpdateSpitOut (pointer-to-member constant the static initializer copies)
+ov098	0x0213c488	data_ov098_0213c488	sBlockSUpdateIdlePmf	ROM word is &daObjBlockS_c::UpdateIdle (pointer-to-member constant the static initializer copies)
+ov098	0x0213c490	data_ov098_0213c490	sBlockSEnterCarriedPmf	ROM word is &daObjBlockS_c::EnterCarried (pointer-to-member constant the static initializer copies)
+ov098	0x0213c498	data_ov098_0213c498	sBlockSEnterThrownPmf	ROM word is &daObjBlockS_c::EnterThrown (pointer-to-member constant the static initializer copies)
+ov098	0x0213c4a0	data_ov098_0213c4a0	sBlockSEnterBouncingPmf	ROM word is &daObjBlockS_c::EnterBouncing (pointer-to-member constant the static initializer copies)
+ov098	0x0213c4a8	data_ov098_0213c4a8	sBlockSEnterIdlePmf	ROM word is &daObjBlockS_c::EnterIdle (pointer-to-member constant the static initializer copies)
+ov098	0x0213c4b0	data_ov098_0213c4b0	sBlockSEnterSpitOutPmf	ROM word is &daObjBlockS_c::EnterSpitOut (pointer-to-member constant the static initializer copies)
+ov098	0x0213c4b8	data_ov098_0213c4b8	sBlockSUpdateBrokenPmf	ROM word is &daObjBlockS_c::UpdateBroken (pointer-to-member constant the static initializer copies)
+ov098	0x0213c4c0	data_ov098_0213c4c0	sBlockSEnterBrokenPmf	ROM word is &daObjBlockS_c::EnterBroken (pointer-to-member constant the static initializer copies)
+ov098	0x0213c644	data_ov098_0213c644	sCnnStateLoadPmf	ROM word is &daCnn_c::StateLoad (pointer-to-member constant the static initializer copies)
+ov098	0x0213c64c	data_ov098_0213c64c	sCnnStateAimPmf	ROM word is &daCnn_c::StateAim (pointer-to-member constant the static initializer copies)
+ov098	0x0213c654	data_ov098_0213c654	sCnnStateWaitForRiderPmf	ROM word is &daCnn_c::StateWaitForRider (pointer-to-member constant the static initializer copies)
+ov098	0x0213c65c	data_ov098_0213c65c	sCnnStateFirePmf	ROM word is &daCnn_c::StateFire (pointer-to-member constant the static initializer copies)
+ov098	0x0213c71c	data_ov098_0213c71c	sWbmStateBouncePmf	ROM word is &daWbm_c::StateBounce (pointer-to-member constant the static initializer copies)
+ov098	0x0213c724	data_ov098_0213c724	sWbmStateDropPmf	ROM word is &daWbm_c::StateDrop (pointer-to-member constant the static initializer copies)
+ov098	0x0213c72c	data_ov098_0213c72c	sWbmStateFallPmf	ROM word is &daWbm_c::StateFall (pointer-to-member constant the static initializer copies)
+ov102	0x0214e258	data_ov102_0214e258	sHatenaBlockUpdateBouncingPmf	ROM word is &daObjHatenaBlock_c::UpdateBouncing (pointer-to-member constant the static initializer copies)
+ov102	0x0214e260	data_ov102_0214e260	sHatenaBlockUpdateIdlePmf	ROM word is &daObjHatenaBlock_c::UpdateIdle (pointer-to-member constant the static initializer copies)
+ov102	0x0214e268	data_ov102_0214e268	sHatenaBlockEnterBouncingPmf	ROM word is &daObjHatenaBlock_c::EnterBouncing (pointer-to-member constant the static initializer copies)
+ov102	0x0214e278	data_ov102_0214e278	sHatenaBlockEnterIdlePmf	ROM word is &daObjHatenaBlock_c::EnterIdle (pointer-to-member constant the static initializer copies)
+ov102	0x0214e398	data_ov102_0214e398	sHatenaBlockUpdatePoppedPmf	ROM word is &daObjHatenaBlock_c::UpdatePopped (pointer-to-member constant the static initializer copies)
+ov102	0x0214e3a0	data_ov102_0214e3a0	sHatenaBlockEnterPoppedPmf	ROM word is &daObjHatenaBlock_c::EnterPopped (pointer-to-member constant the static initializer copies)
+ov002	0x02110aa4	data_ov002_02110aa4	gBig1upNumberModelFile	handle 0x436: ov0 file 0x436 is data/normal_obj/big_1up_number/big_1up_number.bmd
+ov002	0x02110a9c	data_ov002_02110a9c	gBig1upNumberTextureSequenceFile	handle 0x437: ov0 file 0x437 is data/normal_obj/big_1up_number/big_1up_number.btp
+ov015	0x0211497c	data_ov015_0211497c	gBkBotaosiModelFile	handle 0x589: ov0 file 0x589 is data/special_obj/bk_botaosi/bk_botaosi.bmd
+ov015	0x02114974	data_ov015_02114974	gBkBotaosiCollisionFile	handle 0x58a: ov0 file 0x58a is data/special_obj/bk_botaosi/bk_botaosi.kcl
+ov079	0x021282f0	data_ov079_021282f0	gKillerFaceModelFile	handle 0x353: ov0 file 0x353 is data/enemy/killer/killer_face.bmd
+ov079	0x02128300	data_ov079_02128300	gKillerBodyModelFile	handle 0x352: ov0 file 0x352 is data/enemy/killer/killer_body.bmd
+ov015	0x02114a64	data_ov015_02114a64	gBkLift01ModelFile	handle 0x599: ov0 file 0x599 is data/special_obj/bk_lift01/bk_lift01.bmd
+ov015	0x02114a5c	data_ov015_02114a5c	gBkLift01CollisionFile	handle 0x59a: ov0 file 0x59a is data/special_obj/bk_lift01/bk_lift01.kcl
+ov015	0x02114a8c	data_ov015_02114a8c	gBkRotebarModelFile	handle 0x59b: ov0 file 0x59b is data/special_obj/bk_rotebar/bk_rotebar.bmd
+ov015	0x02114a84	data_ov015_02114a84	gBkRotebarCollisionFile	handle 0x59c: ov0 file 0x59c is data/special_obj/bk_rotebar/bk_rotebar.kcl
+ov012	0x021124a8	data_ov012_021124a8	gC0SwitchModelFile	handle 0x5a9: ov0 file 0x5a9 is data/special_obj/c0_switch/c0_switch.bmd
+ov012	0x021124a0	data_ov012_021124a0	gC0SwitchCollisionFile	handle 0x5aa: ov0 file 0x5aa is data/special_obj/c0_switch/c0_switch.kcl
+ov012	0x021124d0	data_ov012_021124d0	gC0WaterModelFile	handle 0x5ab: ov0 file 0x5ab is data/special_obj/c0_water/c0_water.bmd
+ov012	0x021124c8	data_ov012_021124c8	gC0WaterCollisionFile	handle 0x5ac: ov0 file 0x5ac is data/special_obj/c0_water/c0_water.kcl
+ov010	0x02112d08	data_ov010_02112d08	gC1TrapModelFile	handle 0x5af: ov0 file 0x5af is data/special_obj/c1_trap/c1_trap.bmd
+ov010	0x02112d00	data_ov010_02112d00	gC1TrapCollisionFile	handle 0x5b0: ov0 file 0x5b0 is data/special_obj/c1_trap/c1_trap.kcl
+ov002	0x0210e12c	data_ov002_0210e12c	gCannonShutterModelFile	handle 0x45f: ov0 file 0x45f is data/normal_obj/obj_cannon_shutter/cannon_shutter.bmd
+ov002	0x0210e124	data_ov002_0210e124	gCannonShutterCollisionFile	handle 0x460: ov0 file 0x460 is data/normal_obj/obj_cannon_shutter/cannon_shutter.kcl
+ov071	0x021230d0	data_ov071_021230d0	gCasketModelFile	handle 0x5b4: ov0 file 0x5b4 is data/special_obj/casket/casket.bmd
+ov071	0x021230d8	data_ov071_021230d8	gCasketCollisionFile	handle 0x5b5: ov0 file 0x5b5 is data/special_obj/casket/casket.kcl
+ov013	0x0211229c	data_ov013_0211229c	gC2HariLongModelFile	handle 0x5b1: ov0 file 0x5b1 is data/special_obj/c2_hari_long/c2_hari_long.bmd
+ov013	0x02112294	data_ov013_02112294	gC2HariShortModelFile	handle 0x5b2: ov0 file 0x5b2 is data/special_obj/c2_hari_short/c2_hari_short.bmd
+ov013	0x02112280	data_ov013_02112280	gC2HurikoModelFile	handle 0x5b3: ov0 file 0x5b3 is data/special_obj/c2_huriko/c2_huriko.bmd
+ov065	0x0211d88c	data_ov065_0211d88c	gCtMechaObj03ModelFile	handle 0x5bc: ov0 file 0x5bc is data/special_obj/ct_mecha_obj03/ct_mecha_obj03.bmd
+ov065	0x0211d894	data_ov065_0211d894	gCtMechaObj03CollisionFile	handle 0x5bd: ov0 file 0x5bd is data/special_obj/ct_mecha_obj03/ct_mecha_obj03.kcl
+ov065	0x0211d9d4	data_ov065_0211d9d4	gCtMechaObj09ModelFile	handle 0x5cc: ov0 file 0x5cc is data/special_obj/ct_mecha_obj09/ct_mecha_obj09.bmd
+ov065	0x0211d9cc	data_ov065_0211d9cc	gCtMechaObj09CollisionFile	handle 0x5cd: ov0 file 0x5cd is data/special_obj/ct_mecha_obj09/ct_mecha_obj09.kcl
+ov025	0x02113ab8	data_ov025_02113ab8	gDpBrockModelFile	handle 0x5df: ov0 file 0x5df is data/special_obj/dp_brock/dp_brock.bmd
+ov025	0x02113ab0	data_ov025_02113ab0	gDpBrockCollisionFile	handle 0x5e0: ov0 file 0x5e0 is data/special_obj/dp_brock/dp_brock.kcl
+ov064	0x0211c730	data_ov064_0211c730	gFlAmiliftModelFile	handle 0x5ef: ov0 file 0x5ef is data/special_obj/fl_amilift/fl_amilift.bmd
+ov064	0x0211c728	data_ov064_0211c728	gFlAmiliftCollisionFile	handle 0x5f0: ov0 file 0x5f0 is data/special_obj/fl_amilift/fl_amilift.kcl
+ov022	0x02114558	data_ov022_02114558	gFlBlockModelFile	handle 0x5f1: ov0 file 0x5f1 is data/special_obj/fl_block/fl_block.bmd
+ov022	0x02114550	data_ov022_02114550	gFlBlockCollisionFile	handle 0x5f2: ov0 file 0x5f2 is data/special_obj/fl_block/fl_block.kcl
+ov064	0x0211c800	data_ov064_0211c800	gFl1400CollisionFile	handle 0x600: ov0 file 0x600 is data/special_obj/fl_puzzle/fl_14_00.kcl
+ov022	0x02114648	data_ov022_02114648	gFlKuzureModelFile	handle 0x5f9: ov0 file 0x5f9 is data/special_obj/fl_kuzure/fl_kuzure.bmd
+ov022	0x02114640	data_ov022_02114640	gFlKuzureCollisionFile	handle 0x5fa: ov0 file 0x5fa is data/special_obj/fl_kuzure/fl_kuzure.kcl
+ov022	0x02114580	data_ov022_02114580	gFlLondonModelFile	handle 0x5fd: ov0 file 0x5fd is data/special_obj/fl_london/fl_london.bmd
+ov022	0x02114578	data_ov022_02114578	gFlLondonCollisionFile	handle 0x5fe: ov0 file 0x5fe is data/special_obj/fl_london/fl_london.kcl
+ov022	0x021145a8	data_ov022_021145a8	gFlShisoModelFile	handle 0x610: ov0 file 0x610 is data/special_obj/fl_shiso/fl_shiso.bmd
+ov022	0x021145a0	data_ov022_021145a0	gFlShisoCollisionFile	handle 0x611: ov0 file 0x611 is data/special_obj/fl_shiso/fl_shiso.kcl
+ov023	0x02112088	data_ov023_02112088	gFmBattanModelFile	handle 0x616: ov0 file 0x616 is data/special_obj/fm_battan/fm_battan.bmd
+ov023	0x02112080	data_ov023_02112080	gFmBattanCollisionFile	handle 0x617: ov0 file 0x617 is data/special_obj/fm_battan/fm_battan.kcl
+ov102	0x0214e800	data_ov102_0214e800	gObjHatenaYBoxModelFile	handle 0x800e: arc0.narc file 0xe is data/normal_obj/obj_hatena_box/obj_hatena_y_box.bmd
+ov102	0x0214e7e8	data_ov102_0214e7e8	gHatenaBoxModelFile	handle 0x463: ov0 file 0x463 is data/normal_obj/obj_hatena_box/hatena_box.bmd
+ov102	0x0214e808	data_ov102_0214e808	gHatenaKaraboxModelFile	handle 0x465: ov0 file 0x465 is data/normal_obj/obj_hatena_box/hatena_karabox.bmd
+ov102	0x0214e7f0	data_ov102_0214e7f0	gObjCapBoxMModelFile	handle 0x467: ov0 file 0x467 is data/normal_obj/obj_hatena_box/obj_cap_box_m.bmd
+ov102	0x0214e7d8	data_ov102_0214e7d8	gObjCapBoxLModelFile	handle 0x466: ov0 file 0x466 is data/normal_obj/obj_hatena_box/obj_cap_box_l.bmd
+ov102	0x0214e7e0	data_ov102_0214e7e0	gObjCapBoxWModelFile	handle 0x468: ov0 file 0x468 is data/normal_obj/obj_hatena_box/obj_cap_box_w.bmd
+ov102	0x0214e7f8	data_ov102_0214e7f8	gHatenaKaraboxAnimationFile	handle 0x464: ov0 file 0x464 is data/normal_obj/obj_hatena_box/hatena_karabox.bca
+ov102	0x0214e7d0	data_ov102_0214e7d0	gHatenaBoxCollisionFile	handle 0x800d: arc0.narc file 0xd is data/normal_obj/obj_hatena_box/hatena_box.kcl
+ov002	0x0210dd60	data_ov002_0210dd60	gHatenaSwitchModelFile	handle 0x46d: ov0 file 0x46d is data/normal_obj/obj_hatena_switch/hatena_switch.bmd
+ov002	0x0210dd68	data_ov002_0210dd68	gHatenaSwitchAnimationFile	handle 0x46c: ov0 file 0x46c is data/normal_obj/obj_hatena_switch/hatena_switch.bca
+ov002	0x0210dd58	data_ov002_0210dd58	gHatenaSwitchStartCollisionFile	handle 0x46f: ov0 file 0x46f is data/normal_obj/obj_hatena_switch/hatena_switch_start.kcl
+ov002	0x0210dd50	data_ov002_0210dd50	gHatenaSwitchEndCollisionFile	handle 0x46e: ov0 file 0x46e is data/normal_obj/obj_hatena_switch/hatena_switch_end.kcl
+ov002	0x0210e104	data_ov002_0210e104	gObjHeartModelFile	handle 0x470: ov0 file 0x470 is data/normal_obj/obj_heart/obj_heart.bmd
+ov002	0x0210e0fc	data_ov002_0210e0fc	gObjHeartWaitAnimationFile	handle 0x471: ov0 file 0x471 is data/normal_obj/obj_heart/obj_heart_wait.bca
+ov030	0x02115c88	data_ov030_02115c88	gHmBasketModelFile	handle 0x618: ov0 file 0x618 is data/special_obj/hm_basket/hm_basket.bmd
+ov030	0x02115c80	data_ov030_02115c80	gHmBasketCollisionFile	handle 0x619: ov0 file 0x619 is data/special_obj/hm_basket/hm_basket.kcl
+ov081	0x02128fd8	data_ov081_02128fd8	gIceBlockLlModelFile	handle 0x45a: ov0 file 0x45a is data/normal_obj/obj_block/ice_block_ll.bmd
+ov081	0x02128fd0	data_ov081_02128fd0	gIceBlockLlCollisionFile	handle 0x45b: ov0 file 0x45b is data/normal_obj/obj_block/ice_block_ll.kcl
+ov085	0x02130858	data_ov085_02130858	gObjKanbanModelFile	handle 0x474: ov0 file 0x474 is data/normal_obj/obj_kanban/obj_kanban.bmd
+ov016	0x02114e44	data_ov016_02114e44	gKiItaModelFile	handle 0x641: ov0 file 0x641 is data/special_obj/ki_ita/ki_ita.bmd
+ov016	0x02114e4c	data_ov016_02114e4c	gKiItaCollisionFile	handle 0x642: ov0 file 0x642 is data/special_obj/ki_ita/ki_ita.kcl
+ov043	0x021126a0	data_ov043_021126a0	gKm1Dorifu0ModelFile	handle 0x649: ov0 file 0x649 is data/special_obj/km1_dorifu/km1_dorifu0.bmd
+ov043	0x02112680	data_ov043_02112680	gKm1Dorifu1ModelFile	handle 0x64b: ov0 file 0x64b is data/special_obj/km1_dorifu/km1_dorifu1.bmd
+ov043	0x02112668	data_ov043_02112668	gKm1Dorifu2ModelFile	handle 0x64d: ov0 file 0x64d is data/special_obj/km1_dorifu/km1_dorifu2.bmd
+ov043	0x02112688	data_ov043_02112688	gKm1Dorifu3ModelFile	handle 0x64f: ov0 file 0x64f is data/special_obj/km1_dorifu/km1_dorifu3.bmd
+ov043	0x02112690	data_ov043_02112690	gKm1Dorifu4ModelFile	handle 0x651: ov0 file 0x651 is data/special_obj/km1_dorifu/km1_dorifu4.bmd
+ov043	0x02112678	data_ov043_02112678	gKm1Dorifu0CollisionFile	handle 0x64a: ov0 file 0x64a is data/special_obj/km1_dorifu/km1_dorifu0.kcl
+ov043	0x02112658	data_ov043_02112658	gKm1Dorifu1CollisionFile	handle 0x64c: ov0 file 0x64c is data/special_obj/km1_dorifu/km1_dorifu1.kcl
+ov043	0x02112670	data_ov043_02112670	gKm1Dorifu2CollisionFile	handle 0x64e: ov0 file 0x64e is data/special_obj/km1_dorifu/km1_dorifu2.kcl
+ov043	0x02112698	data_ov043_02112698	gKm1Dorifu3CollisionFile	handle 0x650: ov0 file 0x650 is data/special_obj/km1_dorifu/km1_dorifu3.kcl
+ov043	0x02112660	data_ov043_02112660	gKm1Dorifu4CollisionFile	handle 0x652: ov0 file 0x652 is data/special_obj/km1_dorifu/km1_dorifu4.kcl
+ov043	0x021125e8	data_ov043_021125e8	gKm1UkishimaModelFile	handle 0x659: ov0 file 0x659 is data/special_obj/km1_ukishima/km1_ukishima.bmd
+ov043	0x021125e0	data_ov043_021125e0	gKm1UkishimaCollisionFile	handle 0x65a: ov0 file 0x65a is data/special_obj/km1_ukishima/km1_ukishima.kcl
+ov045	0x02113188	data_ov045_02113188	gKm2AgaruModelFile	handle 0x65b: ov0 file 0x65b is data/special_obj/km2_agaru/km2_agaru.bmd
+ov045	0x02113180	data_ov045_02113180	gKm2AgaruCollisionFile	handle 0x65c: ov0 file 0x65c is data/special_obj/km2_agaru/km2_agaru.kcl
+ov045	0x021131b0	data_ov045_021131b0	gKm2AmiBouModelFile	handle 0x65d: ov0 file 0x65d is data/special_obj/km2_ami_bou/km2_ami_bou.bmd
+ov045	0x021131a8	data_ov045_021131a8	gKm2AmiBouCollisionFile	handle 0x65e: ov0 file 0x65e is data/special_obj/km2_ami_bou/km2_ami_bou.kcl
+ov045	0x02113220	data_ov045_02113220	gKm2GuraModelFile	handle 0x65f: ov0 file 0x65f is data/special_obj/km2_gura/km2_gura.bmd
+ov045	0x02113228	data_ov045_02113228	gKm2GuraCollisionFile	handle 0x660: ov0 file 0x660 is data/special_obj/km2_gura/km2_gura.kcl
+ov047	0x02112610	data_ov047_02112610	gKm3KaitendaiModelFile	handle 0x67d: ov0 file 0x67d is data/special_obj/km3_kaitendai/km3_kaitendai.bmd
+ov047	0x02112608	data_ov047_02112608	gKm3KaitendaiCollisionFile	handle 0x67e: ov0 file 0x67e is data/special_obj/km3_kaitendai/km3_kaitendai.kcl
+ov017	0x02111c88	data_ov017_02111c88	gKsMizuModelFile	handle 0x689: ov0 file 0x689 is data/special_obj/ks_mizu/ks_mizu.bmd
+ov017	0x02111c80	data_ov017_02111c80	gKsMizuCollisionFile	handle 0x68a: ov0 file 0x68a is data/special_obj/ks_mizu/ks_mizu.kcl
+ov002	0x0210de30	data_ov002_0210de30	gMarioCapPutonAnimationFile	handle 0x8012: arc0.narc file 0x12 is data/normal_obj/obj_mario_cap/mario_cap_puton.bca
+ov002	0x0210de38	data_ov002_0210de38	gMarioCapPutonTrueAnimationFile	handle 0x8013: arc0.narc file 0x13 is data/normal_obj/obj_mario_cap/mario_cap_puton_true.bca
+ov002	0x0210de50	data_ov002_0210de50	gMarioCapWFirstChangeAnimationFile	handle 0x480: ov0 file 0x480 is data/normal_obj/obj_mario_cap/mario_cap_W_first_change.bca
+ov002	0x0210de60	data_ov002_0210de60	gMarioCapLFirstChangeAnimationFile	handle 0x47e: ov0 file 0x47e is data/normal_obj/obj_mario_cap/mario_cap_L_first_change.bca
+ov002	0x0210de48	data_ov002_0210de48	gMarioCapMFirstChangeAnimationFile	handle 0x47f: ov0 file 0x47f is data/normal_obj/obj_mario_cap/mario_cap_M_first_change.bca
+ov002	0x0210de28	data_ov002_0210de28	gMarioCapEdMCapOffAnimationFile	handle 0x478: ov0 file 0x478 is data/normal_obj/obj_mario_cap/mario_cap_ed_M_cap_off.bca
+ov002	0x0210de08	data_ov002_0210de08	gMarioCapEdLCapOffAnimationFile	handle 0x476: ov0 file 0x476 is data/normal_obj/obj_mario_cap/mario_cap_ed_L_cap_off.bca
+ov002	0x0210de20	data_ov002_0210de20	gMarioCapEdWCapOffAnimationFile	handle 0x47c: ov0 file 0x47c is data/normal_obj/obj_mario_cap/mario_cap_ed_W_cap_off.bca
+ov002	0x0210de40	data_ov002_0210de40	gMarioCapEdMCapOffWaitAnimationFile	handle 0x479: ov0 file 0x479 is data/normal_obj/obj_mario_cap/mario_cap_ed_M_cap_off_wait.bca
+ov002	0x0210de10	data_ov002_0210de10	gMarioCapEdLCapOffWaitAnimationFile	handle 0x477: ov0 file 0x477 is data/normal_obj/obj_mario_cap/mario_cap_ed_L_cap_off_wait.bca
+ov002	0x0210de00	data_ov002_0210de00	gMarioCapEdWCapOffWaitAnimationFile	handle 0x47d: ov0 file 0x47d is data/normal_obj/obj_mario_cap/mario_cap_ed_W_cap_off_wait.bca
+ov002	0x0210de58	data_ov002_0210de58	gMarioCapEdMKissWaitAnimationFile	handle 0x47b: ov0 file 0x47b is data/normal_obj/obj_mario_cap/mario_cap_ed_M_kiss_wait.bca
+ov002	0x0210de18	data_ov002_0210de18	gMarioCapEdMKissToPoseAnimationFile	handle 0x47a: ov0 file 0x47a is data/normal_obj/obj_mario_cap/mario_cap_ed_M_kiss_to_pose.bca
+ov009	0x02113e90	data_ov009_02113e90	gMcMetalnetModelFile	handle 0x691: ov0 file 0x691 is data/special_obj/mc_metalnet/mc_metalnet.bmd
+ov009	0x02113e88	data_ov009_02113e88	gMcMetalnetCollisionFile	handle 0x692: ov0 file 0x692 is data/special_obj/mc_metalnet/mc_metalnet.kcl
+ov100	0x02148a54	data_ov100_02148a54	gObjPathliftModelFile	handle 0x9c0d: ar1.narc file 0xd is data/normal_obj/obj_pathlift/obj_pathlift.bmd
+ov100	0x02148a5c	data_ov100_02148a5c	gObjPathliftCollisionFile	handle 0x9c0e: ar1.narc file 0xe is data/normal_obj/obj_pathlift/obj_pathlift.kcl
+ov002	0x0210df9c	data_ov002_0210df9c	gObjPushblockModelFile	handle 0x486: ov0 file 0x486 is data/normal_obj/obj_pushblock/obj_pushblock.bmd
+ov002	0x0210df94	data_ov002_0210df94	gObjPushblockCollisionFile	handle 0x487: ov0 file 0x487 is data/normal_obj/obj_pushblock/obj_pushblock.kcl
+ov036	0x02114028	data_ov036_02114028	gRcBurankoModelFile	handle 0x695: ov0 file 0x695 is data/special_obj/rc_buranko/rc_buranko.bmd
+ov036	0x02114020	data_ov036_02114020	gRcBurankoCollisionFile	handle 0x696: ov0 file 0x696 is data/special_obj/rc_buranko/rc_buranko.kcl
+ov036	0x0211411c	data_ov036_0211411c	gRcDorifu0ModelFile	handle 0x69a: ov0 file 0x69a is data/special_obj/rc_dorifu/rc_dorifu0.bmd
+ov036	0x021140fc	data_ov036_021140fc	gRcDorifu1ModelFile	handle 0x69c: ov0 file 0x69c is data/special_obj/rc_dorifu/rc_dorifu1.bmd
+ov036	0x021140e4	data_ov036_021140e4	gRcDorifu2ModelFile	handle 0x69e: ov0 file 0x69e is data/special_obj/rc_dorifu/rc_dorifu2.bmd
+ov036	0x02114104	data_ov036_02114104	gRcDorifu3ModelFile	handle 0x6a0: ov0 file 0x6a0 is data/special_obj/rc_dorifu/rc_dorifu3.bmd
+ov036	0x0211410c	data_ov036_0211410c	gRcDorifu4ModelFile	handle 0x6a2: ov0 file 0x6a2 is data/special_obj/rc_dorifu/rc_dorifu4.bmd
+ov036	0x021140f4	data_ov036_021140f4	gRcDorifu0CollisionFile	handle 0x69b: ov0 file 0x69b is data/special_obj/rc_dorifu/rc_dorifu0.kcl
+ov036	0x021140d4	data_ov036_021140d4	gRcDorifu1CollisionFile	handle 0x69d: ov0 file 0x69d is data/special_obj/rc_dorifu/rc_dorifu1.kcl
+ov036	0x021140ec	data_ov036_021140ec	gRcDorifu2CollisionFile	handle 0x69f: ov0 file 0x69f is data/special_obj/rc_dorifu/rc_dorifu2.kcl
+ov036	0x02114114	data_ov036_02114114	gRcDorifu3CollisionFile	handle 0x6a1: ov0 file 0x6a1 is data/special_obj/rc_dorifu/rc_dorifu3.kcl
+ov036	0x021140dc	data_ov036_021140dc	gRcDorifu4CollisionFile	handle 0x6a3: ov0 file 0x6a3 is data/special_obj/rc_dorifu/rc_dorifu4.kcl
+ov036	0x02114070	data_ov036_02114070	gRcHaneModelFile	handle 0x6a6: ov0 file 0x6a6 is data/special_obj/rc_hane/rc_hane.bmd
+ov064	0x0211c9c4	data_ov064_0211c9c4	gObjShellModelFile	handle 0x48c: ov0 file 0x48c is data/normal_obj/obj_shell/obj_shell.bmd
+ov064	0x0211c9cc	data_ov064_0211c9cc	gObjShellOpenAnimationFile	handle 0x48e: ov0 file 0x48e is data/normal_obj/obj_shell/obj_shell_open.bca
+ov064	0x0211c9bc	data_ov064_0211c9bc	gObjShellCloseAnimationFile	handle 0x48d: ov0 file 0x48d is data/normal_obj/obj_shell/obj_shell_close.bca
+ov027	0x02113be8	data_ov027_02113be8	gSlIceBrockModelFile	handle 0x6b1: ov0 file 0x6b1 is data/special_obj/sl_ice_brock/sl_ice_brock.bmd
+ov027	0x02113be0	data_ov027_02113be0	gSlIceBrockCollisionFile	handle 0x6b2: ov0 file 0x6b2 is data/special_obj/sl_ice_brock/sl_ice_brock.kcl
+ov002	0x0210dfd4	data_ov002_0210dfd4	gObjBoxSwitchModelFile	handle 0x45c: ov0 file 0x45c is data/normal_obj/obj_box_switch/obj_box_switch.bmd
+ov002	0x0210dfc4	data_ov002_0210dfc4	gObjBoxSwitchCollisionFile	handle 0x45d: ov0 file 0x45d is data/normal_obj/obj_box_switch/obj_box_switch.kcl
+ov002	0x0210dfcc	data_ov002_0210dfcc	gObjStarSwitchModelFile	handle 0x48f: ov0 file 0x48f is data/normal_obj/obj_star_switch/obj_star_switch.bmd
+ov002	0x0210dfbc	data_ov002_0210dfbc	gObjStarSwitchCollisionFile	handle 0x490: ov0 file 0x490 is data/normal_obj/obj_star_switch/obj_star_switch.kcl
+ov064	0x0211c96c	data_ov064_0211c96c	gTBoxModelFile	handle 0x4a6: ov0 file 0x4a6 is data/normal_obj/t_box/t_box.bmd
+ov064	0x0211c964	data_ov064_0211c964	gTBoxOpenAnimationFile	handle 0x4a7: ov0 file 0x4a7 is data/normal_obj/t_box/t_box_open.bca
+ov032	0x02113ad4	data_ov032_02113ad4	gTdObjFutaModelFile	handle 0x6b5: ov0 file 0x6b5 is data/special_obj/td_obj_futa/td_obj_futa.bmd
+ov032	0x02113acc	data_ov032_02113acc	gTdObjFutaCollisionFile	handle 0x6b6: ov0 file 0x6b6 is data/special_obj/td_obj_futa/td_obj_futa.kcl
+ov032	0x02113afc	data_ov032_02113afc	gTdObjWaterModelFile	handle 0x6b7: ov0 file 0x6b7 is data/special_obj/td_obj_water/td_obj_water.bmd
+ov032	0x02113af4	data_ov032_02113af4	gTdObjWaterCollisionFile	handle 0x6b8: ov0 file 0x6b8 is data/special_obj/td_obj_water/td_obj_water.kcl
+ov033	0x021124c8	data_ov033_021124c8	gTtObjFutaModelFile	handle 0x6c5: ov0 file 0x6c5 is data/special_obj/tt_obj_futa/tt_obj_futa.bmd
+ov033	0x021124c0	data_ov033_021124c0	gTtObjFutaCollisionFile	handle 0x6c6: ov0 file 0x6c6 is data/special_obj/tt_obj_futa/tt_obj_futa.kcl
+ov033	0x021124f0	data_ov033_021124f0	gTtObjWaterModelFile	handle 0x6c7: ov0 file 0x6c7 is data/special_obj/tt_obj_water/tt_obj_water.bmd
+ov033	0x021124e8	data_ov033_021124e8	gTtObjWaterCollisionFile	handle 0x6c8: ov0 file 0x6c8 is data/special_obj/tt_obj_water/tt_obj_water.kcl
+ov002	0x0210e0dc	data_ov002_0210e0dc	gObjWakameModelFile	handle 0x495: ov0 file 0x495 is data/normal_obj/obj_wakame/obj_wakame.bmd
+ov002	0x0210e0d4	data_ov002_0210e0d4	gObjWakameWaitAnimationFile	handle 0x496: ov0 file 0x496 is data/normal_obj/obj_wakame/obj_wakame_wait.bca
+ov014	0x021149c0	data_ov014_021149c0	gBWanShutterModelFile	handle 0x5a7: ov0 file 0x5a7 is data/special_obj/b_wan_shutter/b_wan_shutter.bmd
+ov014	0x021149b8	data_ov014_021149b8	gBWanShutterCollisionFile	handle 0x5a8: ov0 file 0x5a8 is data/special_obj/b_wan_shutter/b_wan_shutter.kcl
+ov029	0x02114250	data_ov029_02114250	gWcObj02ModelFile	handle 0x6ce: ov0 file 0x6ce is data/special_obj/wc_obj02/wc_obj02.bmd
+ov029	0x02114248	data_ov029_02114248	gWcObj02CollisionFile	handle 0x6cf: ov0 file 0x6cf is data/special_obj/wc_obj02/wc_obj02.kcl
+ov029	0x02114270	data_ov029_02114270	gWcObj03ModelFile	handle 0x6d0: ov0 file 0x6d0 is data/special_obj/wc_obj03/wc_obj03.bmd
+ov029	0x0211432c	data_ov029_0211432c	gWcObj04ModelFile	handle 0x6d1: ov0 file 0x6d1 is data/special_obj/wc_obj04/wc_obj04.bmd
+ov029	0x02114324	data_ov029_02114324	gWcObj04CollisionFile	handle 0x6d2: ov0 file 0x6d2 is data/special_obj/wc_obj04/wc_obj04.kcl
+ov026	0x02113ea0	data_ov026_02113ea0	gWlPoleLiftModelFile	handle 0x6db: ov0 file 0x6db is data/special_obj/wl_pole_lift/wl_pole_lift.bmd
+ov002	0x0210dcc0	data_ov002_0210dcc0	gBrokenBlockLModelFile	handle: ov0 file table entry, see the constructor argument
+ov002	0x0210dcb8	data_ov002_0210dcb8	gBrokenBlockLCollisionFile	handle: ov0 file table entry, see the constructor argument
+ov002	0x0210dce0	data_ov002_0210dce0	gBrokenBlockLlModelFile	handle: ov0 file table entry, see the constructor argument
+ov002	0x0210dcc8	data_ov002_0210dcc8	gBrokenBlockLlCollisionFile	handle: ov0 file table entry, see the constructor argument
+ov002	0x0210dcd0	data_ov002_0210dcd0	gBkFutaModelFile	handle: ov0 file table entry, see the constructor argument
+ov002	0x0210dcd8	data_ov002_0210dcd8	gBkFutaCollisionFile	handle: ov0 file table entry, see the constructor argument
+ov002	0x021097bc	data_ov002_021097bc	sPowerUpItemStates	state table {enter, update, animation name}; SetState/UpdateState index it by mState
+ov002	0x0210e00c	data_ov002_0210e00c	sSwitchStates	state table {init, exec}; SetState/CallStateBehavior index it by state
+ov016	0x02114b8c	data_ov016_02114b8c	sKiItaResources	resource descriptor InitResourcesFrom loads
+ov029	0x02112b2c	data_ov029_02112b2c	sWcMizuWaterLevels	water Y the TU sets mPos.y and gWaterHeight from, by entry setting (0..2)
+ov029	0x02113f00	data_ov029_02113f00	sWcObj06Resources	resource descriptor InitResourcesFrom loads
+ov030	0x02115a04	data_ov030_02115a04	sHmMarutaResources	resource descriptor InitResourcesFrom loads
+ov031	0x02111424	data_ov031_02111424	sHsBillboardModelFiles	model handle per mVariant, LoadFile in InitResources
+ov035	0x02111ef4	data_ov035_02111ef4	sCtMecha10StepTimers	mStepTimer reload, by mRotationState and clock setting
+ov036	0x02113e88	data_ov036_02113e88	sRcDorifuResources	resource rows daObjDorifu_c::InitResources takes
+ov043	0x02112518	data_ov043_02112518	sKm1DorifuResources	resource rows daObjDorifu_c::InitResources takes
+ov045	0x02112f08	data_ov045_02112f08	sKm2UkishimaResources	resource descriptor InitResourcesFrom loads
+ov045	0x02112fdc	data_ov045_02112fdc	sKm2GuraResources	resource descriptor InitResourcesFrom loads
+ov047	0x02112334	data_ov047_02112334	sKm3KaitendaiResources	resource descriptor InitResourcesFrom loads
+ov047	0x02112508	data_ov047_02112508	sKm3DorifuResources	resource rows daObjDorifu_c::InitResources takes
+ov052	0x021124d4	data_ov052_021124d4	sEmmLogResources	model/collision handles InitResources loads
+ov052	0x021125a0	data_ov052_021125a0	sEmmYukaResources	model/collision handles InitResources loads
+ov064	0x0211c98c	data_ov064_0211c98c	sTboxStates	state table {enter, update} indexed by state
+ov080	0x0212714c	_ZN13daObjMaruta_c19func_ov080_0212714cEPKi	_ZN13daObjMaruta_c13UpdateRollingEPKi	shared log Behavior: rolls when hit, decays mRollAngVel, stops at *maxDist from mRestPos
+ov085	0x0212f29c	data_ov085_0212f29c	sKanbanColliderOffset	collider offset (0, -40, 0) read into v
+ov091	0x02134bd0	data_ov091_02134bd0	sRotateUpdownLiftShadowSizeX	per-variant shadow X size, copied in the shadow update
+ov095	0x02136f58	data_ov095_02136f58	sSeesawWeightScales	scale by the rider's param1 & 3
+ov002	0x020ff090	data_ov002_020ff090	sBlockItemTagSpawnHeights	Y offset added to the tag position, by index
+ov002	0x0210dd30	data_ov002_0210dd30	sBlockItemTagActions	member-pointer table Behavior calls by index
+ov021	0x021148d0	data_ov021_021148d0	sCvShutterResources	resource descriptor InitResourcesFrom loads
+ov022	0x0211427c	data_ov022_0211427c	sFlFallBlockResources	resource descriptor InitResourcesFrom loads
+ov039	0x021118e0	data_ov039_021118e0	sKumoLoadCount	incremented by every InitResources
+ov045	0x021130ac	data_ov045_021130ac	sKm2FallBlockResources	resource descriptor InitResourcesFrom loads
+ov064	0x0211adb0	data_ov064_0211adb0	sFlGuraResources	resource descriptor InitResourcesFrom loads
+ov064	0x0211bb8c	data_ov064_0211bb8c	sFlGuraClpsBlock	CLPS block of the descriptor
+ov064	0x0211adbc	data_ov064_0211adbc	sFlKomaUFiles	model/collision handles InitResources loads
+ov064	0x0211bdac	data_ov064_0211bdac	sFlKomaUClpsBlock	CLPS block of the file table
+ov064	0x0211bb6c	data_ov064_0211bb6c	sFlAmiliftClpsBlock	CLPS block mMeshCollider.SetFile takes
+ov064	0x0211c750	data_ov064_0211c750	sFlAmiliftStates	state table indexed by state
+ov065	0x0211c0a8	data_ov065_0211c0a8	sCtRotateBlockModelFiles	model handle per mVariant
+ov065	0x0211cfa8	data_ov065_0211cfa8	sCtRotateBlockTurnSteps	turn added to mTargetAngleZ per mVariant (quarter turn, third of a turn)
+ov065	0x0211c0b8	data_ov065_0211c0b8	sCtMecha04BeltSpeeds	mTargetBeltSpeed by clock setting
+ov065	0x0211d16c	data_ov065_0211d16c	sCtMecha04TextureAnimationFiles	the two BTA files the belt animates with
+ov065	0x0211c0d0	data_ov065_0211c0d0	sCtMecha08LiftMotions	{vertSpeed, moveTimer} by clock setting and direction
+ov085	0x0213071c	data_ov085_0213071c	sMipKeyLooseState	state record {enter, update}: StateLooseEnter/StateLoose
+ov085	0x0213072c	data_ov085_0213072c	sMipKeyCarriedState	state record {enter, update}: StateCarriedEnter/StateCarried
+ov013	0x021116ac	data_ov013_021116ac	sClockHandSpeeds	mAngle.z step per mHandIndex (long, short hand)
+ov013	0x021116b0	data_ov013_021116b0	sClockHandModelFiles	model handle per mHandIndex
+ov015	0x02114880	data_ov015_02114880	sBkFallBlockResources	resource descriptor InitResourcesFrom loads
+ov016	0x021136dc	data_ov016_021136dc	sKiFuneCollisionFiles	collision handle per variant
+ov016	0x021136e4	data_ov016_021136e4	sKiFuneModelFiles	model handle per variant
+ov016	0x021149d4	data_ov016_021149d4	sKiFuneClpsBlocks	the two CLPS blocks copied in InitResources
+ov022	0x02112c98	data_ov022_02112c98	sFlMarutaMaxRollDistance	maximum distance from the rest position handed to UpdateRolling
+ov022	0x02112c9c	data_ov022_02112c9c	sFlMarutaResources	resource descriptor CleanupResourcesFrom releases
+ov022	0x02114690	data_ov022_02114690	sVolcanoCannonFlyState	state record ChangeState enters
+ov029	0x02113fc4	data_ov029_02113fc4	sWcObj07SpinStep	spin step handed to InitResourcesFrom
+ov029	0x02113fd4	data_ov029_02113fd4	sWcObj07Resources	resource descriptor InitResourcesFrom loads
+ov036	0x02113b18	data_ov036_02113b18	sRcKaitendaiSpinStep	spin step daObjKaitendai_c::InitResourcesFrom seeds
+ov036	0x02113b1c	data_ov036_02113b1c	sRcKaitendaiReverseSpinStep	spin step when param1 low byte is 1
+ov036	0x02113b2c	data_ov036_02113b2c	sRcKaitendaiResources	resource descriptor InitResourcesFrom loads
+ov056	0x02113314	data_ov056_02113314	sEwmIceBlockFiles	model/collision handles InitResources loads
+ov063	0x0211eb10	data_ov063_0211eb10	sThFallBlockResources	resource descriptor InitResourcesFrom loads
+ov063	0x0211ec98	data_ov063_0211ec98	sThFallBlockClpsBlock	CLPS block the descriptor points at
+ov071	0x02122e64	data_ov071_02122e64	sCasketWaitName	"WAIT" state name
+ov071	0x02122e6c	data_ov071_02122e6c	sCasketStandUpName	"STANDUP" state name
+ov071	0x02122ecc	data_ov071_02122ecc	sCasketStates	state table indexed by mState
+ov095	0x02136f80	data_ov095_02136f80	sFlamethrowerSegmentScales	per-segment scale 0x1000 + i * 0x745 (cylinder size, particles)
+ov095	0x02136fb0	data_ov095_02136fb0	sFlamethrowerSegmentOffsetsZ	per-segment local Z placement
+ov098	0x0213c380	data_ov098_0213c380	sYajirusiAssets	model/collision rows by model index
+ov102	0x0214e188	data_ov102_0214e188	sSimpleBgAssets	asset rows by mVariant
+ov010	0x02112d28	data_ov010_02112d28	sC1TrapStates	state records Behavior indexes
+ov015	0x02114794	data_ov015_02114794	sBkUkisimaSpinStep	spin step handed to InitResourcesFrom
+ov015	0x021147a4	data_ov015_021147a4	sBkUkisimaResources	resource descriptor InitResourcesFrom loads
+ov022	0x02113da4	data_ov022_02113da4	sFlKomaDResources	resource descriptor CleanupResourcesFrom releases
+ov022	0x021140d4	data_ov022_021140d4	sFlUkiyukaResources	resource rows by mVariant
+ov029	0x02113be8	data_ov029_02113be8	sWcObj01Resources	resource descriptor InitResourcesFrom loads
+ov036	0x02113f58	data_ov036_02113f58	sRcCarpetResources	model/collision handles InitResources loads
+ov079	0x02128058	data_ov079_02128058	sBkKabeFiles	file rows by mVariant
+ov002	0x020ff0d0	data_ov002_020ff0d0	sTatefudaHeldPoseAnglesX	X angle per held pose: upright, front slide
+ov002	0x020ff0d4	data_ov002_020ff0d4	sTatefudaHeldPoseOffsets	matrix offset per held pose
+ov002	0x0210e084	data_ov002_0210e084	sTatefudaStates	state table SetState/UpdateState index
+ov022	0x02113cc8	data_ov022_02113cc8	sFlRingFiles	model/collision handles InitResources loads
+ov026	0x02113a9c	data_ov026_02113a9c	sWlPoleliftColliderOffset	collider offset (0, 40, 0)
+ov036	0x02113d78	data_ov036_02113d78	sRcGuruguruAssets	model/collision handles InitResources loads
+ov043	0x02112344	data_ov043_02112344	sKm1KurumajikuResources	resource descriptor InitResourcesFrom loads
+ov091	0x02134504	data_ov091_02134504	sSimpleLiftMoveTimers	mMoveTimer per mVariant
+ov091	0x02134514	data_ov091_02134514	sSimpleLiftAngleOffsets	added to mAngle.y for mPrevAngle.y, per mVariant
+ov091	0x02135024	data_ov091_02135024	sSimpleLiftAssets	asset rows per mVariant
+ov098	0x02138bfc	_ZN13daObjBlockS_c19func_ov098_02138bfcEv	_ZN13daObjBlockS_c17IsTouchingCrusherEv	1 when the crate's collision reports an ONIMASU, DONKAKU, DONGURU, DOSUN or BATAN
+ov098	0x0213c4c8	data_ov098_0213c4c8	sBlockSResources	resource descriptor InitResources takes
+ov098	0x0213c878	data_ov098_0213c878	sBlockSStates	state table {enter, update} indexed by state
+ov073	0x021234a0	data_ov073_021234a0	sEwbIceSettledState	state record {StateSettled_Enter, StateSettled_Update}
+ov073	0x021234b0	data_ov073_021234b0	sEwbIceReportState	state record {StateReport_Enter, StateReport_Update}
+ov073	0x021234c0	data_ov073_021234c0	sEwbIceSinkState	state record {StateSink_Enter, StateSink_Update}
+ov073	0x021234d0	data_ov073_021234d0	sEwbIceArenaState	state record {StateArena_Enter, StateArena_Update}
+ov002	0x021089e0	data_ov002_021089e0	sBlockLRenderScale	scale Render passes for actor id 0x10
+ov079	0x02127e7c	data_ov079_02127e7c	sBkKillerDaiClpsBlock	CLPS block of the file table
+ov079	0x02127f64	data_ov079_02127f64	sBkKillerDaiFiles	model/collision handles InitResources loads
+ov089	0x0213115c	_ZN10daObjKey_c19func_ov089_0213115cEi	_ZN10daObjKey_c14SetCollectAnimEi	sets mAnimID and the carry animation from the animation table; 0 or >= 5 clears it
+ov089	0x02131dcc	_ZN10daObjKey_c19func_ov089_02131dccER7daPly_c	_ZN10daObjKey_c14CollectLastKeyER7daPly_c	StartEndingFly on the player, EVENT_KEY bit, destroy
+ov089	0x02131df4	_ZN10daObjKey_c19func_ov089_02131df4ER7daPly_c	_ZN10daObjKey_c12StartCollectER7daPly_c	sets the collected bit in the save file, key music, carry animation, follows the player
+ov089	0x02132880	data_ov089_02132880	sKeyAnimationFiles	BCA handle per animation id
+ov089	0x021328b4	data_ov089_021328b4	sKeyModelFiles	model handle per key kind
+ov089	0x02132ca4	data_ov089_02132ca4	sKeyColliderOffset	collider offset relative to the key, every kind but the star
+ov089	0x02132cec	data_ov089_02132cec	sKeyStates	member-pointer slots indexed by mState
+ov002	0x0210ddd0	data_ov002_0210ddd0	sKurumajikuCartMountOffsets	the four cart mount offsets the axle matrix transforms
+ov015	0x02114534	data_ov015_02114534	sBkDossunbarFiles	model/collision handles by size
+ov015	0x021149ec	data_ov015_021149ec	sBkDossunbarExecuteStates	state table, per-frame handlers indexed by mState
+ov015	0x02114a24	data_ov015_02114a24	sBkDossunbarEnterStates	state table, enter handlers indexed by the new state
+ov043	0x02112418	data_ov043_02112418	sKm1KurumaResources	resource descriptor InitResourcesFrom loads
+ov091	0x02131160	_ZN23daObjRotateUpdownLift_c19func_ov091_02131160Ev	_ZN23daObjRotateUpdownLift_c19UpdateShadowAndClipEv	aims the cuboid shadow and sets the clip offset/radius
+ov091	0x02131340	_ZN23daObjRotateUpdownLift_c19func_ov091_02131340Ev	_ZN23daObjRotateUpdownLift_c16WriteModelMatrixEv	model matrix: rotation XYZ, translation position >> 3
+ov091	0x021344e8	data_ov091_021344e8	sRotateUpdownLiftStepLengths	stepLen per mVariant
+ov091	0x02134ba0	data_ov091_02134ba0	sRotateUpdownLiftClipHeights	clip volume cap per mVariant
+ov091	0x02134bac	data_ov091_02134bac	sRotateUpdownLiftShadowBaseY	shadow base Y per mVariant
+ov091	0x02134bb8	data_ov091_02134bb8	sRotateUpdownLiftShadowSizeZ	shadow Z size per mVariant
+ov091	0x02134c30	data_ov091_02134c30	sRotateUpdownLiftFiles	{model, collision, CLPS} rows per mVariant
+ov002	0x020ff0a0	data_ov002_020ff0a0	sMarioCapFirstChangeAnimationFiles	first_change BCA per character (M, L, W) by mModelIndex
+ov002	0x020ff0ac	data_ov002_020ff0ac	sMarioCapModelFiles	cap model handle per character by mModelIndex
+ov002	0x020ff0b8	data_ov002_020ff0b8	sMarioCapEndingCapOffAnimationFiles	ed_*_cap_off BCA per character
+ov002	0x020ff0c4	data_ov002_020ff0c4	sMarioCapEndingCapOffWaitAnimationFiles	ed_*_cap_off_wait BCA per character
+ov002	0x0210df04	data_ov002_0210df04	sMarioCapTouchWaitState	state record {InitTouchWait, TouchWait}
+ov002	0x0210df14	data_ov002_0210df14	sMarioCapFallState	state record {InitFall, Fall}
+ov002	0x0210df24	data_ov002_0210df24	sMarioCapTimedWait2State	state record {InitTimedWait2, TimedWait2}
+ov002	0x0210df34	data_ov002_0210df34	sMarioCapSlideState	state record {InitSlide, Slide}
+ov002	0x0210df44	data_ov002_0210df44	sMarioCapDormantState	state record {InitDormant, Dormant}
+ov002	0x0210df54	data_ov002_0210df54	sMarioCapTakenState	state record {InitTaken, Taken}
+ov002	0x0210df64	data_ov002_0210df64	sMarioCapWaitState	state record {InitWait, Wait}
+ov002	0x0210df74	data_ov002_0210df74	sMarioCapAnimState	state record {InitAnim, Anim}
+ov002	0x0210df84	data_ov002_0210df84	sMarioCapTimedWaitState	state record {InitTimedWait, TimedWait}
+ov064	0x0211adc8	data_ov064_0211adc8	sFlCoinModelFiles	model handle per mType
+ov064	0x0211baac	data_ov064_0211baac	sFlCoinClpsBlock	CLPS block the mesh collider takes
+ov009	0x02113d8c	data_ov009_02113d8c	sMcWaterWaterfallPositions	the seven positions SpawnWaterfalls uses by default
+ov009	0x02113e34	data_ov009_02113e34	sMcWaterLoweredWaterfallPositions	SpawnWaterfalls table when gSaveBlock.file.flags2 bit 0x80000 is set (water 0x2c6000 lower)
+ov009	0x02113de0	data_ov009_02113de0	sMcWaterVsWaterfallPositions	SpawnWaterfalls table in VS mode
+ov102	0x0214e890	data_ov102_0214e890	sHatenaBlockStates	{enter, update} rows indexed by mState: Idle, Bouncing, Popped
+ov102	0x0214e8c0	data_ov102_0214e8c0	sHatenaBlockPrizeSpawners	spawner grid, row = content, column = hitter
+ov102	0x0214e870	data_ov102_0214e870	sHatenaBlockVsPrizeSpawners	VS_ITEM_BLOCK spawner row
+ov102	0x02149684	_Z19func_ov102_02149684P7Vector3P18daObjHatenaBlock_c	_Z16GetPrizeSpawnPosP7Vector3P18daObjHatenaBlock_c	writes the block's position 50 units up into dst
+ov064	0x0211c904	data_ov064_0211c904	sFlPuzzleStates	state table Behavior indexes by mState
+type	-	unk_19c	mKeyKind	param1 & 0xff, stored by the loose enter and read back as the key kind
+ov098	0x0213c4e0	data_ov098_0213c4e0	sBlockSThrowHorzSpeeds	copied in EnterThrown into mHorzSpeed, indexed by the holder character
+ov098	0x0213c4f0	data_ov098_0213c4f0	sBlockSThrowVertSpeeds	copied in EnterThrown into mSpeed.y, indexed by the holder character
+ov073	0x02123420	data_ov073_02123420	sEwbIceCSpawnCount	read into mSpawnIndex then incremented for ACTOR_EWB_ICE_C
+ov073	0x02123424	data_ov073_02123424	sEwbIceBSpawnCount	read into mSpawnIndex then incremented for ACTOR_EWB_ICE_B
+ov091	0x02134c34	data_ov091_02134c34	sRotateUpdownLiftCollisionColumn	collision field of sRotateUpdownLiftFiles rows, indexed by variant
+ov091	0x02134c38	data_ov091_02134c38	sRotateUpdownLiftClpsColumn	CLPS field of sRotateUpdownLiftFiles rows, indexed by variant
+ov064	0x0211ba0c	data_ov064_0211ba0c	sEmmYukaClpsBlock	CLPS row of the EMM_YUKA resource table
+ov064	0x0211ba2c	data_ov064_0211ba2c	sEmmLogClpsBlock	CLPS row of the EMM_LOG resource table
+ov064	0x0211ba4c	data_ov064_0211ba4c	sFmBattanClpsBlock	CLPS block daObjFmBattan_c hands mMeshCollider.SetFile
+ov064	0x0211ba6c	data_ov064_0211ba6c	sFlUkiKiClpsBlock	CLPS block daObjFl_UkiKi hands mMeshCollider.SetFile
+ov064	0x0211ba8c	data_ov064_0211ba8c	sFlFallBlockClpsBlock	CLPS row of the FL_FALL_BLOCK resource table
+ov064	0x0211bacc	data_ov064_0211bacc	sFlShisoClpsBlock	CLPS block of the FL_SHISO (seesaw) mesh: fl_seesaw SetFile and the shiso row of fl_ukiyuka
+ov064	0x0211baec	data_ov064_0211baec	sFlUkiYukaClpsBlock	CLPS block of the FL_UKI_YUKA row of sFlUkiyukaResources
+ov064	0x0211bb0c	data_ov064_0211bb0c	sFlBlockClpsBlock	CLPS block daObjFl_Block hands mMeshCollider.SetFile
+ov064	0x0211bb2c	data_ov064_0211bb2c	sFlLondonClpsBlock	CLPS block daObjFl_London hands mMeshCollider.SetFile
+ov064	0x0211bb4c	data_ov064_0211bb4c	sFlKomaDClpsBlock	CLPS row of the FL_KOMA_D resource table
+ov064	0x0211bbac	data_ov064_0211bbac	sFlRingClpsBlock	CLPS word of sFlRingFiles
+ov064	0x0211bbcc	data_ov064_0211bbcc	sFlMarutaClpsBlock	CLPS row of the FL_MARUTA resource table
+ov064	0x0211bbec	data_ov064_0211bbec	sEwmIceBlockClpsBlock	CLPS row of the EWM_ICE_BLOCK resource table
+ov065	0x0211cfd0	data_ov065_0211cfd0	sCtRotateBlockFiles	per-variant model/collision/CLPS records of ct_rotate_block
+ov065	0x0211d194	data_ov065_0211d194	sCtMecha04ModelColumn	model field of ct_mecha04's per-variant rows
+ov065	0x0211d198	data_ov065_0211d198	sCtMecha04CollisionColumn	collision field of ct_mecha04's per-variant rows
+ov065	0x0211d19c	data_ov065_0211d19c	sCtMecha04ClpsColumn	CLPS field of ct_mecha04's per-variant rows
+ov065	0x0211d35c	data_ov065_0211d35c	sCtKaitendaiResources	per-variant model/collision/CLPS records of ct_kaitendai
+ov089	0x02132b40	data_ov089_02132b40	sKeyStarColliderOffset	collider offset used instead of sKeyColliderOffset for KEY_KIND_STAR
+ov095	0x021374a0	data_ov095_021374a0	sSeesawAssets	per-variant model/collision/CLPS rows of seesaw
+ov095	0x021375a4	data_ov095_021375a4	sUdliftClpsBlocks	per-variant CLPS pointers, beside sUdliftCollisionFiles
+ov058	0x02111af4	data_ov058_02111af4	sKm3RiftClpsBlock	first entry of gLinelift2ClpsBlocks (the KM3_RIFT variant)
+ov030	0x021159f4	data_ov030_021159f4	sHmMarutaMaxRollDistance	passed to UpdateRolling(const int *maxDist), like sFlMarutaMaxRollDistance
+ov063	0x0211ebd8	data_ov063_0211ebd8	sCasketClpsBlock	the CLPS block daObjCasket_c hands mMeshCollider.SetFile; defined in the th_fall_block data run
+ov102	0x0214e18c	data_ov102_0214e18c	sSimpleBgCollisionColumn	interior label: collision field of sSimpleBgAssets rows
+ov102	0x0214e190	data_ov102_0214e190	sSimpleBgClpsColumn	interior label: CLPS field of sSimpleBgAssets rows
+ov064	0x0211c198	data_ov064_0211c198	sFlPuzzleStepScripts	per-type step scripts read into mStepScript by mType (param1 & 0xf), like sFlCoinModelFiles
+ov095	0x02136f98	data_ov095_02136f98	sFlamethrowerSegmentScalesB	per-segment last argument of the NewFlamethrower*B particle calls, beside sFlamethrowerSegmentScales

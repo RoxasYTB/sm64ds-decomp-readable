@@ -55,8 +55,8 @@ sKaizokuIrieArea0TexAnimTranslations kind:data(any) addr:0x02113570
 data_ov016_021135d4 kind:data(any) addr:0x021135d4 ambiguous
 data_ov016_021135f4 kind:data(any) addr:0x021135f4 ambiguous
 data_ov016_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov016_021136dc kind:data(any) addr:0x021136dc
-data_ov016_021136e4 kind:data(any) addr:0x021136e4
+sKiFuneCollisionFiles kind:data(any) addr:0x021136dc
+sKiFuneModelFiles kind:data(any) addr:0x021136e4
 __sinit_d_a_moray.cpp kind:function(arm,size=0x1d0) addr:0x021136ec
 __sinit_d_a_obj_ki_fune.cpp kind:function(arm,size=0xbc) addr:0x021138bc
 __sinit_d_a_obj_ki_hasira.cpp kind:function(arm,size=0x6c) addr:0x02113978
@@ -166,7 +166,7 @@ data_ov016_021148f0 kind:data(any) addr:0x021148f0 ambiguous
 data_ov016_021148fc kind:data(word[3]) addr:0x021148fc
 sMorayRenderSteps kind:data(any) addr:0x02114908
 _ZTV9daMoray_c kind:data(any) addr:0x02114958
-data_ov016_021149d4 kind:data(any) addr:0x021149d4
+sKiFuneClpsBlocks kind:data(any) addr:0x021149d4
 _ZTI14daObjKi_Fune_c kind:data(any) addr:0x021149dc
 _ZTS14daObjKi_Fune_c kind:data(any) addr:0x021149e8
 data_ov016_021149f0 kind:data(any) addr:0x021149f0 ambiguous
@@ -178,7 +178,7 @@ _ZTS16daObjKi_Hasira_c kind:data(any) addr:0x02114ac8
 g_profile_KI_HASIRA kind:data(any) addr:0x02114adc ambiguous
 _ZTV16daObjKi_Hasira_c kind:data(any) addr:0x02114b00
 _ZTI13daObjKi_Ita_c kind:data(any) addr:0x02114b80
-data_ov016_02114b8c kind:data(any) addr:0x02114b8c
+sKiItaResources kind:data(any) addr:0x02114b8c
 _ZTS13daObjKi_Ita_c kind:data(any) addr:0x02114b98
 g_profile_KI_ITA kind:data(any) addr:0x02114ba8
 _ZTV13daObjKi_Ita_c kind:data(any) addr:0x02114bcc
@@ -212,8 +212,8 @@ RockPillar_ClsnFile kind:bss addr:0x02114e1c
 RockPillar_ModelFile kind:bss addr:0x02114e24
 @161 kind:bss addr:0x02114e2c
 @160 kind:bss addr:0x02114e38
-data_ov016_02114e44 kind:bss addr:0x02114e44
-data_ov016_02114e4c kind:bss addr:0x02114e4c
+gKiItaModelFile kind:bss addr:0x02114e44
+gKiItaCollisionFile kind:bss addr:0x02114e4c
 @356 kind:bss addr:0x02114e54
 @612 kind:bss addr:0x02114e60
 gKiSlideBoxCollisionFile kind:bss addr:0x02114e6c

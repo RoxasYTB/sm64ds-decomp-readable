@@ -4,7 +4,7 @@
  *
  * No fields. InitResources / CleanupResources hand this overlay's
  * model and collision files to daObjKaitendai_c's shared ov002
- * helpers, plus a starting angle at data_ov015_02114794.
+ * helpers, plus a starting angle at sBkUkisimaSpinStep.
  * InitResourcesFrom types the slots as SharedFilePtr *m[2]
  * and CLPS_Block *clps.
  *
@@ -15,7 +15,7 @@
  * - InitResourcesFrom / CleanupResourcesFrom are daObjKaitendai_c's
  *   Init/Cleanup helpers (the base leaves those slots pure virtual),
  *   defined in d_a_obj_kaitendai.cpp.
- * - data_ov015_02114794 is the start-angle halfword.
+ * - sBkUkisimaSpinStep is the start-angle halfword.
  * - g_profile_BK_UKISIMA lives outside this TU (S14).
  */
 
@@ -29,9 +29,9 @@ enum d_a_obj_bk_ukisima_AssetId { ASSET_BK_UKISIMA_BMD = 0x05a1, ASSET_BK_UKISIM
 #include "ResourceDescriptor.h"
 
 /* Starting angle the disc is placed at. */
-s16 data_ov015_02114794 = 0x80;
+s16 sBkUkisimaSpinStep = 0x80;
 /* The descriptor stays ROM data. */
-extern ResourceDescriptor data_ov015_021147a4;
+extern ResourceDescriptor sBkUkisimaResources;
 extern struct CLPS_Block sObjBkUkisimaClps;
 
 daObjBk_Ukisima_c *daObjBk_Ukisima_c_classInit() {
@@ -39,18 +39,18 @@ daObjBk_Ukisima_c *daObjBk_Ukisima_c_classInit() {
 }
 
 s32 daObjBk_Ukisima_c::InitResources() {
-    return InitResourcesFrom(&data_ov015_021147a4, data_ov015_02114794);
+    return InitResourcesFrom(&sBkUkisimaResources, sBkUkisimaSpinStep);
 }
 
 s32 daObjBk_Ukisima_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov015_021147a4);
+    return CleanupResourcesFrom(&sBkUkisimaResources);
 }
 
 /* Retail construction order. mwcc emits __sinit_d_a_obj_bk_ukisima.cpp. */
 ModelFile gBkUkisimaModelFile(ASSET_BK_UKISIMA_BMD);
 ClsnFile gBkUkisimaCollisionFile(ASSET_BK_UKISIMA_KCL);
 
-ResourceDescriptor data_ov015_021147a4 = {
+ResourceDescriptor sBkUkisimaResources = {
     &gBkUkisimaModelFile,
     &gBkUkisimaCollisionFile,
     &sObjBkUkisimaClps,

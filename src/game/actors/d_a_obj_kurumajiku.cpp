@@ -2,13 +2,13 @@
 /* Rickshaw axle shared by the daKpa_c in the Dark World and daKpa_c in the Sky
  * actors. It turns the model and carries up to four mounted carts.
  *
- * This TU owns ov002 .text 0x020b69e4..0x020b6d28: the two destructors (D0
- * 0x020b69e4, D1 0x020b6a3c) and the five functions below, in ROM order under
+ * This TU owns ov002: the two destructors (D0
+ * daObjKurumajiku_c::~daObjKurumajiku_c, D1 daObjKurumajiku_c::~daObjKurumajiku_c) and the five functions below, in ROM order under
  * `#pragma defer_codegen off`, ending with the shared setup helper
  * InitResourcesFrom; the discarded class metadata is recorded in the manifest.
  *
- * Note: data_ov002_0210ddd0 (the four rider mount offsets, defined below)
- * keeps its linker name.
+ * Note: sKurumajikuCartMountOffsets holds the four rider mount offsets
+ * (defined below).
  */
 
 #pragma defer_codegen off
@@ -23,15 +23,14 @@ typedef char AxleResources_size_must_be_0x0c[sizeof(daObjKurumajiku_c::Resources
 
 /* The four rider mount offsets, one per cart: +-0x190000 on y and on x,
    each 0x12c000 along z. */
-Vector3 data_ov002_0210ddd0[4] = {
+Vector3 sKurumajikuCartMountOffsets[4] = {
     Vector3(0, 0x190000, 0x12c000),
     Vector3(0, -0x190000, 0x12c000),
     Vector3(0x190000, 0, 0x12c000),
     Vector3(-0x190000, 0, 0x12c000),
 };
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b69e4 (D0, 0x58) and 0x020b6a3c (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjKurumajiku_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -96,7 +95,7 @@ s32 daObjKurumajiku_c::Behavior() {
                 mid.y = 0;
                 mid.z = 0;
                 Matrix4x3_FromRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-                MTX_MultVec43(&data_ov002_0210ddd0[i], &gScratchMtx, &mid);
+                MTX_MultVec43(&sKurumajikuCartMountOffsets[i], &gScratchMtx, &mid);
                 Vec3_Add(&res, &mPos, &mid);
                 rider->mPos.x = res.x;
                 rider->mPos.y = res.y;

@@ -63,7 +63,7 @@ struct daObjBlockL_c : dBgActor_c {
     /* THE VARIANT INDEX, out of the padding at last. InitResources derives it
        from actorID (0xf/0x10/0x13 -> 0, 0x11 -> 1, 0x2e -> 2, 0x12 leaves it),
        and then uses it as the row index into all three 0xc-stride resource
-       tables at 0x02108ab0/ab4/ab8. One byte of pad became one u8, so nothing
+       tables/ab4/ab8. One byte of pad became one u8, so nothing
        below it moves. */
     u8  mVariant;                     /* 0x32c */
     u8  pad_32d[0x3];
@@ -72,9 +72,9 @@ struct daObjBlockL_c : dBgActor_c {
     virtual ~daObjBlockL_c();
 
     /* Slot 31, dBgActor_c's own new virtual (include/dBgActor_c.h). Attributed by
-       the vtable: _ZTV13daObjBlockL_c (ov002 0x02108adc) carries 0x020b38a0 at
+       the vtable: _ZTV13daObjBlockL_c carries at
        slot 31 -- vtable + 0x7c -- where _ZTV10dBgActor_c carries
-       _ZN10dBgActor_c4KillEv, and slot 30 is dActor_c's 0x020100dc in both. An
+       _ZN10dBgActor_c4KillEv, and slot 30 is dActor_c's in both. An
        override adds no slot and no field, so the size assert is unaffected.
 
         NOT the key function: ~daObjBlockL_c() above is declared out of line and

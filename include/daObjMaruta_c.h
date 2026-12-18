@@ -10,24 +10,23 @@
  * A LAYER THE TREE DID NOT HAVE. The ROM's RTTI names this class and points it at
  * dBgActor_c; the tree named the base's base for both leaves.
  *
- *   _ZTI13daObjMaruta_c  ov022 0x02114350
- *   _ZTS13daObjMaruta_c  ov022 0x0211435c   "13daObjMaruta_c"
- *   vtable               ov080 0x02128338, 32 slots, same count as the base
+ * _ZTS13daObjMaruta_c "13daObjMaruta_c"
+ * vtable _ZTV13daObjMaruta_c, 32 slots, same count as the base
  *   kind                 __si_class_type_info, ONE base, subobject offset 0
- *   base                 dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * THE VTABLE LIVES IN ov080, WITH THE CODE, and the typeinfo record does not --
  * the same split daObjFallBlock_c has. Every one of this class's own slots
  * resolves to an ov080 function. The relocations that reach the vtable carry the
  * ambiguous tag `overlays(79,80)`; the config settles it from the other side by
- * marking ov079's copy of 0x02128338 `kind:bss ambiguous`, which cannot hold a
+ * marking ov079's copy of the vtable `kind:bss ambiguous`, which cannot hold a
  * vtable, and leaving ov080's as the definition.
  *
  * ABSTRACT IN THREE SLOTS. 0 (InitResources), 3 (CleanupResources) and 6
  * (Behavior) are all null, so each leaf brings its own rolling logic; this class
  * supplies only 9 (Render), 16 (D1), 17 (D0) and 27 (OnHitByMegaChar). The
  * leaves forward those three null slots into the shared ov080 helpers
- * InitResourcesFrom / func_ov080_0212714c / CleanupResourcesFrom.
+ * InitResourcesFrom / UpdateRolling / CleanupResourcesFrom.
  *
  * TWO DESCENDANTS: daObjFlMaruta_c (daObjFlMaruta_c, ov022) and daObjHmMaruta_c
  * (daObjHmMaruta_c, ov030). Each one's destructor stores this class's vtable between
@@ -59,7 +58,7 @@ struct daObjMaruta_c : dBgActor_c {
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
-       _ZN13daObjMaruta_cD1Ev (which does exist out of line, at ov080 0x02127014).
+       _ZN13daObjMaruta_cD1Ev (which does exist out of line).
        An out-of-line declaration here would make each descendant emit a `bl`
        the ROM does not have. */
     virtual ~daObjMaruta_c() {}
@@ -89,7 +88,7 @@ struct daObjMaruta_c : dBgActor_c {
     void HandlePlayerContact(dActor_c *);
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
     int CleanupResourcesFrom(ResourceDescriptor *arg);
-    int func_ov080_0212714c(const int *maxDist);
+    int UpdateRolling(const int *maxDist);
     int InitResourcesFrom(ResourceDescriptor *arg);
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --

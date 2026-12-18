@@ -1,8 +1,8 @@
 //cpp
 /* The big ice block that moves along a path (registry profile EWM_ICE_BLOCK),
- * .text 0x021111a0..0x021115cc. The out-of-line destructor is the key
+ * The out-of-line destructor is the key
  * function, so this TU emits _ZTV/_ZTI/_ZTS18daObjEwmIceBlock_c: _ZTS is
- * "18daObjEwmIceBlock_c" at ov056 0x0211332c and _ZTI at 0x02113320 reads
+ * "18daObjEwmIceBlock_c" and _ZTI reads
  * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
  * previously called the class BigMovingIceBlock (coined). #pragma
  * defer_codegen off lays .text down in source order, and the classInit
@@ -12,7 +12,7 @@
 
 // leftovers:
 // - q stays branch-scoped: hoisting it renumbers the static-init
-//   temporaries (@490/@491), which the manifest pins.
+//   temporaries, whose numbers the manifest pins.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjEwmIceBlock_c_AssetId {
@@ -31,7 +31,7 @@ struct EwmIceFileTable {
     SharedFilePtr *collision;
     CLPS_Block *clps;
 };
-extern EwmIceFileTable data_ov056_02113314; /* defined with the file handles */
+extern EwmIceFileTable sEwmIceBlockFiles; /* defined with the file handles */
 extern "C" {
 extern void hold_d_a_obj_ewm_ice_block(dBgW_KcMbg *self, void *kcl, const Matrix4x3 *mtx, int scale,
                                        short angle, void *clps);
@@ -44,8 +44,8 @@ daObjEwmIceBlock_c::~daObjEwmIceBlock_c() {}
 int daObjEwmIceBlock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov056_02113314.model->Release();
-    data_ov056_02113314.collision->Release();
+    sEwmIceBlockFiles.model->Release();
+    sEwmIceBlockFiles.collision->Release();
     return 1;
 }
 
@@ -128,11 +128,11 @@ int daObjEwmIceBlock_c::Behavior() {
 }
 
 int daObjEwmIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov056_02113314.model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sEwmIceBlockFiles.model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov056_02113314.collision), mClsnMat, 0x199,
-                          mAngle.y, *data_ov056_02113314.clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEwmIceBlockFiles.collision), mClsnMat, 0x199,
+                          mAngle.y, *sEwmIceBlockFiles.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mPath.FromID(param1 & 0xff);
     mPathDir = 1;
@@ -147,12 +147,12 @@ daObjEwmIceBlock_c *daObjEwmIceBlock_c_classInit() {
 ModelFile gEwmIceBrockModelFile(ASSET_EWM_ICE_BROCK_BMD);    /* model */
 ClsnFile gEwmIceBrockCollisionFile(ASSET_EWM_ICE_BROCK_KCL); /* collision */
 
-extern CLPS_Block data_ov064_0211bbec;
+extern CLPS_Block sEwmIceBlockClpsBlock;
 
-EwmIceFileTable data_ov056_02113314 = {
+EwmIceFileTable sEwmIceBlockFiles = {
     &gEwmIceBrockModelFile,
     &gEwmIceBrockCollisionFile,
-    &data_ov064_0211bbec,
+    &sEwmIceBlockClpsBlock,
 };
 
 extern "C" {

@@ -7,14 +7,14 @@
 
 /* daObjClock_c -- the two rotating hands of the clock painting.
  *
- * THE NAME COMES OUT OF THE CARTRIDGE. The vtable header at ov013 0x021121f8
- * is {0, 0x021121a4}; that _ZTI is the three-word __si_class_type_info record
- * {0x0209a764, 0x021121b0, 0x0208e390} -- first word __si_class_type_info's
- * vtable+8, second the length-prefixed string "12daObjClock_c" at 0x021121b0,
+ * THE NAME COMES OUT OF THE CARTRIDGE. The vtable header
+ * is {0, &_ZTI12daObjClock_c}; that _ZTI is the three-word
+ * __si_class_type_info record -- first word __si_class_type_info's
+ * vtable+8, second the length-prefixed string "12daObjClock_c",
  * third _ZTI8dActor_c in config/arm9/symbols.txt. So the ROM states the name
  * and the `: dActor_c` base. The file was ClockPaintingHandShort.h until that
  * read renamed it; _ZTV22ClockPaintingHandShort was a coined alias sitting on
- * the same 0x02112200 address point and is gone from symbols.txt.
+ * the same address point and is gone from symbols.txt.
  *
  * ONE CLASS, TWO PROFILES. CLOCK_SHORT (actor 292) and CLOCK_LONG (actor 293)
  * each own a descriptor and a separate factory, and both install this
@@ -37,7 +37,7 @@ struct daObjClock_c : dActor_c {
 
     /* --- vtable. The destructor is INLINE, and that is load-bearing rather
        than a style choice. Out of line, mwccarm emits D0 before D1 -- the
-       reverse of the ROM's 0x021113bc D1 / 0x021113ec D0 order, which makes
+       reverse of the ROM's D1 / D0 order, which makes
        objisolate refuse the whole TU -- and additionally emits a D2 that has
        no home anywhere in the cartridge. Inline, it emits exactly the retail
        D1/D0 pair in ROM order and no D2. Nothing derives from this class, so
@@ -50,16 +50,16 @@ struct daObjClock_c : dActor_c {
     virtual ~daObjClock_c() {} /* slots 16 (D1), 17 (D0) */
 
     /* --- overrides of inherited fBase_c slots dActor_c left untouched.
-       The ROM installs all four in the vtable at 0x02112200. Matching an
+       The ROM installs all four in the vtable. Matching an
        inherited virtual signature already makes an override virtual without
        repeating the keyword. These explicit declarations document that role;
        the inline destructor and declaration order above control TU emission. --- */
-    virtual int InitResources();    /* slot 0 -- 0x021115cc */
-    virtual int CleanupResources(); /* slot 3 -- 0x02111478 */
-    virtual int Behavior();         /* slot 6 -- 0x021114cc */
-    virtual int Render();           /* slot 9 -- 0x021114a4 */
+    virtual int InitResources();    /* slot 0 */
+    virtual int CleanupResources(); /* slot 3 */
+    virtual int Behavior();         /* slot 6 */
+    virtual int Render();           /* slot 9 */
 
-    /* Rebuilds mModel.mat4x3 from the angles and position; ov013 0x02111430. */
+    /* Rebuilds mModel.mat4x3 from the angles and position; daObjClock_c::UpdateModelTransform. */
     void UpdateModelTransform();
 };
 

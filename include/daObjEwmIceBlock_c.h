@@ -3,10 +3,10 @@
  * vtable and four matched methods.
  *
  * BASE: dBgActor_c, direct. The cartridge's __si_class_type_info record at
- * ov056 0x02113320 points at _ZTS18daObjEwmIceBlock_c (0x0211332c) and at
- * _ZTI10dBgActor_c with subobject offset zero. The vtable at 0x02113368
+ * _ZTI18daObjEwmIceBlock_c points at _ZTS18daObjEwmIceBlock_c and at
+ * _ZTI10dBgActor_c with subobject offset zero. The vtable
  * carries that _ZTI at its address point minus 4 (ov056 relocs.txt
- * `from:0x02113364 to:0x02113320`), so the three records are one triple. The
+ * `from: to:`), so the three records are one triple. The
  * tree previously called the class BigMovingIceBlock (coined).
  *
  * SIZE 0x330 is the literal passed by daObjEwmIceBlock_c_classInit to
@@ -14,7 +14,7 @@
  * constructs a PathPtr at 0x320, and the matched behavior reads the two
  * trailing words at 0x328 and 0x32c.
  *
- * The reconstructed factory daObjEwmIceBlock_c_classInit (0x02111594,
+ * The reconstructed factory daObjEwmIceBlock_c_classInit (
  * historical alias BigMovingIceBlock_Spawn) installs this class's cartridge
  * vtable and lives in src/game/actors/d_a_obj_ewm_ice_block.cpp alongside the rest of
  * the class; the reconstructed profile global g_profile_EWM_ICE_BLOCK

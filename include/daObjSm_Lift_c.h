@@ -9,14 +9,13 @@
  * ends.
  *
  * NAME: the cartridge spells this class daObjSm_Lift_c. The typeinfo word of
- * the vtable header, at ov018 0x021138c8 (address point - 4), is 0x02113888.
- * That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x02113894, 0x021089ec], and the string
- * at 0x02113894 is "14daObjSm_Lift_c". The tree previously called the class
+ * the vtable header (address point - 4) is _ZTI14daObjSm_Lift_c, an
+ * __si_class_type_info record whose name string is "14daObjSm_Lift_c".
+ * The tree previously called the class
  * SkiLift, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at
- * ov002 0x021089ec. Two witnesses close on each other:
+ * _ZTI10dBgActor_c. Two witnesses close on each other:
  *   daObjSm_Lift_c_classInit (historically SkiLift_Spawn): fBase_c::operator
  *     new(852 = 0x354), dBgActor_c::dBgActor_c(), stores _ZTV14daObjSm_Lift_c;
  *   ~daObjSm_Lift_c: stores its own vptr, then dBgActor_c's (inlined), destroys
@@ -25,7 +24,7 @@
  *
  * SIZE 0x354 is the factory's own literal, and the last field closes on it.
  *
- * THE VTABLE at ov018 0x021138cc has the same 32 slots as dBgActor_c. Only
+ * THE VTABLE has the same 32 slots as dBgActor_c. Only
  * slots 0, 3, 6, 9, 16, 17 and 27 differ, exactly the overrides declared here.
  */
 

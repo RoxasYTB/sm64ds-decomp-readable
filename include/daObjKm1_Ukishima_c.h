@@ -6,7 +6,7 @@
 
 /* BitDW floating island (profile KM1_UKISHIMA / DIAMOND_LIFT 135).
  * ROM RTTI daObjKm1_Ukishima_c; direct base dBgActor_c (_ZTI+8 at
- * ov043 0x02112270 points at _ZTI10dBgActor_c). Factory allocates
+ * _ZTI19daObjKm1_Ukishima_c points at _ZTI10dBgActor_c). Factory allocates
  * 0x320 = sizeof(dBgActor_c); mTurnTimer lives in the base's tail
  * padding at 0x31e (same placement as daObjRc_Guruguru_c::mAngVelY).
  *

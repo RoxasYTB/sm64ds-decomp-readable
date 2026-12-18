@@ -13,11 +13,11 @@
  * SIZE IS THE OBSERVED FIELD SPAN, rounded up. It guards this declaration; it
  * is not independent evidence about the ROM.
  *
- * NAME. The cartridge names this class itself. ov035's vtable storage begins at
- * 0x02112af8 with an offset-to-top of 0 and a typeinfo word of 0x02112a84; that
- * record is an __si_class_type_info whose name word points at 0x02112a90, where
- * the overlay reads the length-prefixed string "16daObjCtMecha10_c", and whose
- * base word points at _ZTI10dBgActor_c (ov002:0x021089ec). The tree spelled the
+ * NAME. The cartridge names this class itself. ov035's vtable storage begins
+ * with an offset-to-top of 0 and a typeinfo word; that
+ * record is an __si_class_type_info whose name word points at
+ * the length-prefixed string "16daObjCtMecha10_c", and whose
+ * base word points at _ZTI10dBgActor_c. The tree spelled the
  * class RotatingCogSmall until that reading was applied; that name was coined
  * and is retired. Three registry profiles share the class -- g_profile_CT_MECHA10,
  * g_profile_CT_MECHA12L and g_profile_CT_MECHA12S -- and each of the three
@@ -29,7 +29,7 @@
 #include "dBgActor_c.h"
 
 struct daObjCtMecha10_c : dBgActor_c {
-    u16 mStepTimer; /* 0x31e -- DecIfAbove0_Short; reloaded from data_ov035_02111ef4[mRotationState][setting] */
+    u16 mStepTimer; /* 0x31e -- DecIfAbove0_Short; reloaded from sCtMecha10StepTimers[mRotationState][setting] */
     u16 mDirTimer; /* 0x320 -- second countdown; gates the direction re-roll under clock setting 2 */
     s16 mTargetAngleY; /* 0x322 -- ApproachLinear target for mAngle.y; stepped by mAngleYStep */
     s16 mAngleYStep;   /* 0x324 -- +/- sTTC2DRotatorSpeeds[mRotationState] */
@@ -39,7 +39,7 @@ struct daObjCtMecha10_c : dBgActor_c {
 
     /* --- vtable --- */
     /* Inline empty dtor: mwccarm emits D1 then D0 and no D2, which is the
-       order the cartridge has -- D1 at 0x021111a0, D0 at 0x021111e4. Same
+       order the cartridge has -- D1, D0. Same
        form as include/daObjBk_Lift_c.h, the same dBgActor_c shape. */
     virtual ~daObjCtMecha10_c() {}
 

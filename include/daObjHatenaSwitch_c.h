@@ -8,7 +8,7 @@
 struct daPly_c;
 
 /* daObjHatenaSwitch_c is the ROM-proven class identity: the ov002 RTTI at
- * 0x02108e14 names this type and dBgActor_c as its sole base. The factory
+ * names this type and dBgActor_c as its sole base. The factory
  * allocates 0x724 bytes. ov002 also has EXCLAMATION_SWITCH(11),
  * STAR_SWITCH(12), and BLUE_COIN_SWITCH(10); this class is QUESTION_SWITCH
  * (HATENA_SWITCH 26). */

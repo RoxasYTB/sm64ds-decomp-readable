@@ -131,7 +131,7 @@
       "evidence": "compiler-emitted single-inheritance RTTI record; its base relocation resolves to the ROM-proven dPathLiftActor_c typeinfo at ov002:0x0210af0c"
     },
     {
-      "symbol": "data_ov036_02113f58",
+      "symbol": "sRcCarpetResources",
       "address": "0x02113f58",
       "size": "0x0c",
       "evidence": "typed resource-pointer table; all 12 bytes and relocations to gRcCarpetModelFile, gRcCarpetCollisionFile, and sObjRcCarpetClps0 match ov036"
@@ -1543,7 +1543,7 @@
           "_ZTI15daObjRcCarpet_c",
           "_ZTS15daObjRcCarpet_c",
           "_ZTV15daObjRcCarpet_c",
-          "data_ov036_02113f58"
+          "sRcCarpetResources"
         ],
         "deferredOutputs": [
           {
@@ -2079,7 +2079,7 @@
           "_ZTI15daObjRcCarpet_c",
           "_ZTS15daObjRcCarpet_c",
           "_ZTV15daObjRcCarpet_c",
-          "data_ov036_02113f58"
+          "sRcCarpetResources"
         ],
         "deferredOutputs": [
           {

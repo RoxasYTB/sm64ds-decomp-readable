@@ -5,7 +5,7 @@
 #include "dActor_c.h"
 #include "dCcAc_c.h"
 
-/* Red and blue flames. RTTI ov002:0x02108ee8 names daObjFire_c;
+/* Red and blue flames. RTTI _ZTS11daObjFire_c names daObjFire_c;
  * overlay_actors.md lists RED_FLAME(316) and BLUE_FLAME(317). The
  * debug table names those profiles OBJ_RED_FIRE / OBJ_BLUE_FIRE.
  * POPPING_LAVA_BUBBLES(196) is daObjLava_c.
@@ -22,7 +22,7 @@ struct daObjFire_c : dActor_c {
     dCcAc_c mdCcAc_c; /* 0x0e4 */
 
     /* Inline and first: out-of-line mwccarm emits D0 before D1; retail
-       has D1 at 0x020b5734 below D0 at 0x020b5764. */
+       has D1 below D0. */
     virtual ~daObjFire_c() {}
     virtual int InitResources();                /* slot  0 */
     virtual int Behavior();                     /* slot  6 */

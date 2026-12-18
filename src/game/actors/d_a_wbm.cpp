@@ -85,14 +85,14 @@ ModelFile gWaterBombModelFile(ASSET_WATER_BOMB_BMD);
 
 /* The member pointers the initializer copies into the table. Each record is one
    eight-byte {fn, adj} pair. */
-extern State data_ov098_0213c724;
-extern State data_ov098_0213c72c;
-extern State data_ov098_0213c71c;
+extern State sWbmStateDropPmf;
+extern State sWbmStateFallPmf;
+extern State sWbmStateBouncePmf;
 
 State sWbmStates[3] = {
-    data_ov098_0213c724,
-    data_ov098_0213c72c,
-    data_ov098_0213c71c,
+    sWbmStateDropPmf,
+    sWbmStateFallPmf,
+    sWbmStateBouncePmf,
 };
 
 int *daWbm_c_classInit(void) {

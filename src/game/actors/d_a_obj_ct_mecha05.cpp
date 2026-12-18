@@ -16,7 +16,7 @@
  *
  * The factory is `return new` in this file.
  *
- * S41: D1 0x0211ab60 size 0x4c, D0 0x0211abac size 0x60; no separate body,
+ * S41: D1 daObjCtMecha05_c::~daObjCtMecha05_c size 0x4c, D0 daObjCtMecha05_c::~daObjCtMecha05_c size 0x60; no separate body,
  * inline virtual destructor + vtable emits D1 then D0, no D2.
  */
 
@@ -64,18 +64,16 @@ s8 sTTCMovingBarRandomDelays[4] = {
 extern CLPS_Block sObjCtMecha05Clps;
 
 /* CT_MECHA05 is the literal ROM registry ID. The g_profile spelling is a
- * lineage-supported reconstruction. The descriptor is at ov065:0x0211d290. */
+ * lineage-supported reconstruction. */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit();
 extern "C" SpawnInfo<daObjCtMecha05_c> g_profile_CT_MECHA05 = {
     daObjCtMecha05_c_classInit, 0x0071, 0x00ec, 0x00000002, 0, 0x00600000, 0x01000000, 0x02000000};
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit() {
     return new daObjCtMecha05_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::InitResources() {
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(TTC_MovingBar_ModelFile);
@@ -107,7 +105,6 @@ int daObjCtMecha05_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* mHorzSpeed is reused here as a fix12 travel accumulator rather than a
  * physical speed. */
@@ -202,7 +199,6 @@ int daObjCtMecha05_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::ResetToHome() {
     mState = 0;
     mTravel = 0;
@@ -221,13 +217,11 @@ void daObjCtMecha05_c::ResetToHome() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
@@ -237,7 +231,6 @@ int daObjCtMecha05_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::UpdateShadow() {
     int distance = mPos.y - mGroundY;
@@ -266,7 +259,6 @@ void daObjCtMecha05_c::UpdateShadow() {
 
     DropShadowScaleXYZ(mShadowModel, mShadowMatrix, 0xdc000, 0x32000, 0x28a000, 0xf);
 }
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* No separate body lives here. The inline virtual destructor in the class
  * declaration and this TU's vtable instantiation make mwccarm emit retail's

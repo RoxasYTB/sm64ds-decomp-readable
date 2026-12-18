@@ -1,9 +1,9 @@
 /* daObjCloset_c -- the Rec Room's minigame cupboard: the object you talk to
  * to open the minigame menu, and the one that puts up the "saving" banner.
  *
- * ov058, _ZTV13daObjCloset_c at 0x02111a70.
+ * ov058, _ZTV13daObjCloset_c.
  *
- * SIZE AND BASE come from the factory. daObjCloset_c_classInit (0x02111688)
+ * SIZE AND BASE come from the factory. daObjCloset_c_classInit
  * allocates fBase_c::operator new(0x21c), calls _ZN8dActor_cC2Ev on it and then
  * stores _ZTV13daObjCloset_c -- so the object is 0x21c bytes and the base is
  * dActor_c (0xd4). Spawn also runs __cxa_vec_ctor over `this + 0xd4` as
@@ -12,15 +12,15 @@
  * __cxa_vec_cleanup(this + 0xd4, 5, 0x40, _ZN10dCcAcPos_cD1Ev). D1 and not D2, so
  * these are five dCcAcPos_c MEMBERS, not an inlined base.
  *
- * VTABLE, 31 slots, read out of ov058 at 0x02111a70 and diffed against
+ * VTABLE, 31 slots, read out of ov058 and diffed against
  * _ZTV8dActor_c: only three slots differ from the base table, plus the
  * destructor pair.
  *
- *   slot  0  0x0211161c  InitResources
- *   slot  3  0x02111234  CleanupResources
- *   slot  6  0x0211123c  Behavior
- *   slot 16  0x021111a0  ~daObjCloset_c (D1)
- *   slot 17  0x021111e0  ~daObjCloset_c (D0)
+ * slot 0 InitResources
+ * slot 3 CleanupResources
+ * slot 6 Behavior
+ * slot 16 ~daObjCloset_c (D1)
+ * slot 17 ~daObjCloset_c (D0)
  *
  * Every other slot is dActor_c's or fBase_c's own entry unchanged; in
  * particular slot 9 is fBase_c::Render and slot 12 fBase_c::OnPendingDestroy,
@@ -45,7 +45,7 @@
  * dBase_c or dActor_c.
  *
  * SM64DS RTTI names the implementation daObjCloset_c. The reconstructed factory
- * daObjCloset_c_classInit (0x02111688, historical alias RecRoomCupboard_Spawn)
+ * daObjCloset_c_classInit (historical alias RecRoomCupboard_Spawn)
  * installs this class's cartridge vtable and lives in
  * src/game/actors/d_a_obj_closet.cpp alongside the rest of the class; the
  * reconstructed profile global g_profile_PL_CLOSET (historical alias

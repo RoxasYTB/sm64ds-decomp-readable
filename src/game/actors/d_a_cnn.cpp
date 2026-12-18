@@ -86,16 +86,16 @@ ModelFile gHoudaiModelFile(ASSET_HOUDAI_BMD);
 
 /* The member pointers the initializer copies into the table. Each record is one
    eight-byte {fn, adj} pair. */
-extern State data_ov098_0213c64c;
-extern State data_ov098_0213c65c;
-extern State data_ov098_0213c654;
-extern State data_ov098_0213c644;
+extern State sCnnStateAimPmf;
+extern State sCnnStateFirePmf;
+extern State sCnnStateWaitForRiderPmf;
+extern State sCnnStateLoadPmf;
 
 State sCnnStates[4] = {
-    data_ov098_0213c64c,
-    data_ov098_0213c65c,
-    data_ov098_0213c654,
-    data_ov098_0213c644,
+    sCnnStateAimPmf,
+    sCnnStateFirePmf,
+    sCnnStateWaitForRiderPmf,
+    sCnnStateLoadPmf,
 };
 
 enum {

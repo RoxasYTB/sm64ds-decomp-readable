@@ -16,8 +16,7 @@
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b6814 (D0, 0x58) and 0x020b686c (D1,
- * 0x44). No source here: both destructor variants come from the ONE inline
+/* No source here: both destructor variants come from the ONE inline
  * body in include/daObjKuruma_c.h, which the two descendants need visible
  * to inline its vptr store.
  *
@@ -39,8 +38,7 @@ void daObjKuruma_c_EmitDestructor(daObjKuruma_c *p) {
     p->~daObjKuruma_c();
 }
 
-/* ROM ordinal 2 -- ov002 0x020b68b0, size 0x48.
- * Teardown half both leaves call. */
+/* Teardown half both leaves call. */
 int daObjKuruma_c::CleanupResourcesFrom(Resources *resources) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -49,13 +47,11 @@ int daObjKuruma_c::CleanupResourcesFrom(Resources *resources) {
     return 1;
 }
 
-/* ROM ordinal 3 -- vtable slot 9, ov002 0x020b68f8. Key function. */
 s32 daObjKuruma_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* ROM ordinal 4 -- vtable slot 6, ov002 0x020b6920. */
 s32 daObjKuruma_c::Behavior() {
     UpdateModelPosAndRotY();
     if (IsClsnInRange(0, 0))
@@ -63,8 +59,7 @@ s32 daObjKuruma_c::Behavior() {
     return 1;
 }
 
-/* ROM ordinal 5 -- ov002 0x020b6958, size 0x8c.
- * Shared resource setup both leaves call. Slot 0 is dExtSimpleModel_c::LoadFile, slot 1
+/* Shared resource setup both leaves call. Slot 0 is dExtSimpleModel_c::LoadFile, slot 1
  * is dBgW_Kc::LoadFile, slot 2 is CLPS into SetFile; then bind the mesh
  * to dBgW::UpdatePosWithVelocity. No field of this class is seeded. */
 int daObjKuruma_c::InitResourcesFrom(Resources *resources) {

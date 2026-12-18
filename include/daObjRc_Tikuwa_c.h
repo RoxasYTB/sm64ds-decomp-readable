@@ -5,15 +5,14 @@
 
 /* daObjRc_Tikuwa_c -- the RC_TIKUWA donut block that falls.
  *
- * NAME: the cartridge spells this class daObjRc_Tikuwa_c. The typeinfo word
- * of the vtable header, at ov036 0x02113cf4 (address point - 4), is
- * 0x02113cb4. That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x02113cc0, 0x021089ec], and the string
- * at 0x02113cc0 is "16daObjRc_Tikuwa_c\0". The tree previously called the
+ * NAME: the cartridge spells this class daObjRc_Tikuwa_c. The typeinfo word of
+ * the vtable header (address point - 4) is _ZTI16daObjRc_Tikuwa_c, an
+ * __si_class_type_info record whose name string is "16daObjRc_Tikuwa_c".
+ * The tree previously called the
  * class DonutBlock, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at
- * ov002 0x021089ec. The destructor stores this class's vtable, then
+ * _ZTI10dBgActor_c. The destructor stores this class's vtable, then
  * dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and the
  * dExtSimpleModel_c at 0xd4 before chaining to dActor_c. Those two members belong to
  * dBgActor_c and are inherited.
@@ -26,7 +25,7 @@
  * SIZE 0x4ec is the literal daObjRc_Tikuwa_c_classInit (historically
  * DonutBlock_Spawn) passes to fBase_c::operator new.
  *
- * THE VTABLE at ov036 0x02113cf8 has the same 32 slots as dBgActor_c. Only
+ * THE VTABLE has the same 32 slots as dBgActor_c. Only
  * slots 0, 3, 6, 9, 12, 16 and 17 differ, exactly the overrides declared here.
  */
 
@@ -54,8 +53,8 @@ struct daObjRc_Tikuwa_c : dBgActor_c {
     virtual s32 Render();            /* slot 9 */
     virtual void OnPendingDestroy(); /* slot 12 -- empty body in the ROM */
 
-    /* The mesh's stood-on callback (ov036 0x02111cc4, installed with
-       dBgW::SetStoodOnCallback) and the body it forwards to (0x02111ca4). */
+    /* The mesh's stood-on callback (daObjRc_Tikuwa_c::StoodOnCallback, installed with
+       dBgW::SetStoodOnCallback) and the body it forwards to. */
     void OnStoodOn(dActor_c *);
     static void StoodOnCallback(void *, daObjRc_Tikuwa_c *, dActor_c *);
 };

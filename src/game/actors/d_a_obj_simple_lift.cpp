@@ -1,6 +1,6 @@
 //cpp
 /**
- * daObjSimpleLift_c -- the plain sliding slab (ov091, 0x02132404..0x02132938).
+ * daObjSimpleLift_c -- the plain sliding slab.
  *
  * Seven registry profiles share this class: BK_TRANSBAR, KM1_DERU,
  * KM2_RIFUT01, KM2_RIFUT02, KM3_DERU01, KM3_DERU02 and RC_RIFT01. Each
@@ -13,7 +13,7 @@
  * heading, reloads the travel time and waits 15 frames. The mesh collider
  * is refreshed only while the slab is in range.
  *
- * The seven daObjSimpleLift_c_classInit_* factories (0x021327e8..0x02132938)
+ * The seven daObjSimpleLift_c_classInit_* factories
  * are reconstructed names (RTTI daObjSimpleLift_c, the seven registry
  * profiles above); retail does not store them. Historical aliases:
  * SlidingPlatformWf_Spawn (BK_TRANSBAR), SlidingPlatformBfsRectangle_Spawn
@@ -59,18 +59,29 @@ enum daObjSimpleLift_c_AssetId {
 
 #include "daObjSimpleLift_c.h"
 #include "decl_common.h"
-extern const u16 data_ov091_02134504[8] = {
+extern const u16 sSimpleLiftMoveTimers[8] = {
     69, 80, 78, 80, 60, 150, 50, 0,
 };
-extern const u16 data_ov091_02134514[8] = {
+extern const u16 sSimpleLiftAngleOffsets[8] = {
     0x4000, 0x4000, 0x4000, 0x4000, 0x0, 0xc000, 0xc000, 0x0,
 };
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSimpleLift_c_ActorId {
+    ACTOR_BK_TRANSBAR = 55,
+    ACTOR_RC_RIFT01 = 124,
+    ACTOR_KM1_DERU = 138,
+    ACTOR_KM2_RIFUT02 = 146,
+    ACTOR_KM2_RIFUT01 = 147,
+    ACTOR_KM3_DERU01 = 154,
+    ACTOR_KM3_DERU02 = 155,
+};
+
 /* Per-variant asset row: the model file, the collision file and the CLPS block,
- * indexed by mVariant. Heading offsets and travel times are data_ov091_02134514 /
+ * indexed by mVariant. Heading offsets and travel times are sSimpleLiftAngleOffsets /
  * 02134504. */
 struct SimpleLiftAssets {
     SharedFilePtr *modelFile;
@@ -78,7 +89,7 @@ struct SimpleLiftAssets {
     CLPS_Block *clps;
 };
 
-extern SimpleLiftAssets data_ov091_02135024[7];
+extern SimpleLiftAssets sSimpleLiftAssets[7];
 
 extern ModelFile gKm1DeruModelFile;
 extern ClsnFile gKm1DeruCollisionFile;
@@ -105,7 +116,7 @@ extern CLPS_Block data_ov010_02112530;
 extern CLPS_Block data_ov010_02112590;
 extern CLPS_Block data_ov009_02113554;
 
-SimpleLiftAssets data_ov091_02135024[7] = {
+SimpleLiftAssets sSimpleLiftAssets[7] = {
     {&gKm1DeruModelFile, &gKm1DeruCollisionFile, &data_ov008_02111be0},
     {&gKm3Deru01ModelFile, &gKm3Deru01CollisionFile, &data_ov008_02111b34},
     {&gKm3Deru02ModelFile, &gKm3Deru02CollisionFile, &data_ov008_02111b74},
@@ -126,8 +137,8 @@ daObjSimpleLift_c::~daObjSimpleLift_c() {}
 int daObjSimpleLift_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov091_02135024[mVariant].modelFile->Release();
-    data_ov091_02135024[mVariant].clsnFile->Release();
+    sSimpleLiftAssets[mVariant].modelFile->Release();
+    sSimpleLiftAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
@@ -139,7 +150,7 @@ int daObjSimpleLift_c::Render() {
 int daObjSimpleLift_c::Behavior() {
     if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
         if (DecIfAbove0_Short(&mMoveTimer) == 0) {
-            mMoveTimer = data_ov091_02134504[mVariant];
+            mMoveTimer = sSimpleLiftMoveTimers[mVariant];
             mPrevAngle.y += 0x8000;
             mPauseTimer = 15;
         } else {
@@ -154,37 +165,37 @@ int daObjSimpleLift_c::Behavior() {
 
 int daObjSimpleLift_c::InitResources() {
     switch (actorID) {
-    case 0x37:
+    case ACTOR_BK_TRANSBAR:
         mVariant = 6;
         break; /* BK_TRANSBAR */
-    case 0x7c:
+    case ACTOR_RC_RIFT01:
         mVariant = 3;
         break; /* RC_RIFT01 */
-    case 0x93:
+    case ACTOR_KM2_RIFUT01:
         mVariant = 4;
         break; /* KM2_RIFUT01 */
-    case 0x9b:
+    case ACTOR_KM3_DERU02:
         mVariant = 2;
         break; /* KM3_DERU02 */
-    case 0x8a:
+    case ACTOR_KM1_DERU:
         mVariant = 0;
         break; /* KM1_DERU */
-    case 0x9a:
+    case ACTOR_KM3_DERU01:
         mVariant = 1;
         break; /* KM3_DERU01 */
-    case 0x92:
+    case ACTOR_KM2_RIFUT02:
         mVariant = 5;
         break; /* KM2_RIFUT02 */
     }
 
-    void *bmd = dExtSimpleModel_c::LoadFile(*data_ov091_02135024[mVariant].modelFile);
+    void *bmd = dExtSimpleModel_c::LoadFile(*sSimpleLiftAssets[mVariant].modelFile);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    mPrevAngle.y = mAngle.y + data_ov091_02134514[mVariant];
+    mPrevAngle.y = mAngle.y + sSimpleLiftAngleOffsets[mVariant];
     if (mAngle.x != 0)
         mPrevAngle.y = mAngle.y + mAngle.x;
 
-    mMoveTimer = data_ov091_02134504[mVariant];
+    mMoveTimer = sSimpleLiftMoveTimers[mVariant];
     mHorzSpeed = 0xa000;
     mBasePos.x = mPos.x;
     mBasePos.y = mPos.y;
@@ -196,11 +207,11 @@ int daObjSimpleLift_c::InitResources() {
      * Both arms stay duplicated so each LoadFile/SetFile pair is emitted. */
     int v = mVariant;
     if (v == 6) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov091_02135024[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov091_02135024[v].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sSimpleLiftAssets[v].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov091_02135024[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov091_02135024[v].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleLiftAssets[v].clps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;

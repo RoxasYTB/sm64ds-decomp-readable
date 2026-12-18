@@ -8,12 +8,12 @@
  * dBgActor_c whose Behavior drives mPos.y off the shared sine table and drags
  * the mesh collider along with it.
  *
- * NAME: daObjFl_UkiKi_c is the cartridge's own RTTI spelling -- _ZTS at ov022
- * 0x021141b8 is the byte string "15daObjFl_UkiKi_c", and _ZTI at 0x021141ac
+ * NAME: daObjFl_UkiKi_c is the cartridge's own RTTI spelling -- _ZTS15daObjFl_UkiKi_c (ov022)
+ * is the byte string "15daObjFl_UkiKi_c", and _ZTI15daObjFl_UkiKi_c
  * reads [__si_class_type_info+8, that string, _ZTI10dBgActor_c], so the ROM
  * also states the direct base.
  *
- * Vtable _ZTV15daObjFl_UkiKi_c at ov022 0x021141f0: only the slots declared
+ * Vtable _ZTV15daObjFl_UkiKi_c: only the slots declared
  * below differ from _ZTV10dBgActor_c, every other slot holds the base's own
  * word and is inherited. The destructor stores this class's vtable, then
  * dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and the
@@ -21,7 +21,7 @@
  * and everything this header used to restate below 0x31e is inherited.
  *
  * SIZE IS THE OBSERVED FIELD SPAN, rounded up, and agrees with the 0x328 the
- * factory at ov022 0x02112350 allocates. It guards this declaration; it is not
+ * factory allocates. It guards this declaration; it is not
  * independent evidence about the ROM.
  */
 
@@ -34,7 +34,7 @@ struct daObjFl_UkiKi_c : dBgActor_c {
        rest height plus the sine term, so the bob never accumulates drift. */
     s32 mOriginalPosY; /* 0x320 */
     /* Seeded from mAngle.x, += 0x400 per Behavior; (u16)>>4 indexes the shared
-       sin/cos table at arm9 0x02082214. */
+       sin/cos table. */
     s16 mPhaseAngle; /* 0x324 */
 
     /* MEASURED -- DEFINED INLINE, EMPTY, AND DECLARED FIRST. This is the key

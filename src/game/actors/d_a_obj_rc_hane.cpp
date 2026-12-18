@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov036/daObjRc_Hane_c, hand-curated.
- * 8 function(s), .text 0x02111580..0x0211193c.
+ * 8 function(s).
  *
  * Rainbow Ride's flapping wing (profile RC_HANE / SHIP_WING 125): a decorative
  * model rocked about the actor's X and Y angles by a canned 64-entry table,
@@ -8,22 +8,22 @@
  * table lookup plus a matrix rebuild; it has no collision and no interaction.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov036 0x02113c00  "14daObjRc_Hane_c"
- *   _ZTI  ov036 0x02113bf4  __si_class_type_info; +8 -> _ZTI8dActor_c
- *                           (arm9 0x0208e390), so the DIRECT base is
+ * _ZTS _ZTS14daObjRc_Hane_c "14daObjRc_Hane_c"
+ * _ZTI _ZTI14daObjRc_Hane_c __si_class_type_info; +8 -> _ZTI8dActor_c
+ * so the DIRECT base is
  *                           dActor_c -- not dBgActor_c, unlike most of its
  *                           neighbours in this overlay.
- *   _ZTV  ov036 0x02113c38  the ADDRESS POINT itself: V-8 is a zero
+ * _ZTV _ZTV14daObjRc_Hane_c the ADDRESS POINT itself: V-8 is a zero
  *                           offset-to-top, V-4 is &_ZTI, V+0 is slot 0
- *                           (InitResources, 0x02111854). The vptr store is
+ * (InitResources, daObjRc_Hane_c::InitResources). The vptr store is
  *                           addend-0 against this symbol.
  *   size  0x11c             daObjRc_Hane_c_classInit's own literal (284).
  * The coined ShipWing alias that used to sit on this vtable is gone; the
  * ROM's own type string is where the class name now comes from.
  *
  * The table is 31 words, not the 32 its dBgActor_c-derived neighbours carry:
- * it ends at 0x02113cb4, which is already daObjRc_Tikuwa_c's typeinfo record.
- * That is exactly the length of _ZTV8dActor_c (arm9 0x0208e3a4..0x0208e420),
+ * it ends, which is already daObjRc_Tikuwa_c's typeinfo record.
+ * That is exactly the length of _ZTV8dActor_c,
  * and it is the second, independent proof of the base. Only slots 0, 3, 6, 9,
  * 16 and 17 point inside ov036; the rest are dActor_c's own arm9 words. See
  * include/daObjRc_Hane_c.h for the slot-by-slot table.
@@ -34,15 +34,15 @@
  * destructor is not written here at all; it is inline in the header and so
  * emits last, which is where the cartridge has it.
  *
- * THE EIGHTH IS THE FACTORY. daObjRc_Hane_c_classInit (0x02111904, historical
+ * THE EIGHTH IS THE FACTORY. daObjRc_Hane_c_classInit (historical
  * alias daObjRc_Hane_c_Spawn) is the RC_HANE registry profile's spawn function
  * and sits immediately after InitResources in the ROM's own .text order, so it
  * is part of this TU. Written first here, being the highest-address member.
  *
  *
  * Notes:
- * - data_ov036_02114070 keeps its linker name (the BMD handle is
- *   constructed by this TU's static initializer, file 1702)
+ * - gRcHaneModelFile is the BMD handle, constructed by this TU's static
+ *   initializer (file 1702).
  * - g_profile_RC_HANE stays outside the licensed .text
  */
 
@@ -63,16 +63,15 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 
 /* Externs: the union of the legacy files', kept at their legacy spelling.
  *
- * data_ov036_02114070 is a real ModelFile in ov036 carrying no coined
+ * gRcHaneModelFile is a real ModelFile in ov036 carrying no coined
  * alias, so the address-true name stands.
  *
  * gScratchMtx (math/MtxStack.h) is the global scratch Matrix4x3 the
  * Matrix4x3_* helpers compose into; UpdateModelTransform below copies the
  * finished matrix out of it. */
 
-extern ModelFile data_ov036_02114070; /* the wing's BMD */
+extern ModelFile gRcHaneModelFile; /* the wing's BMD */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjRc_Hane_c through RTTI,
    allocation size, vtable identity, and the RC_HANE registry profile; later
@@ -88,9 +87,8 @@ daObjRc_Hane_c *daObjRc_Hane_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov036_02114070);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gRcHaneModelFile);
     mModel.SetFile(file, 1, -1);
 
     /* Two independent bits of the spawn parameter: bit 0 mirrors the wing,
@@ -114,7 +112,6 @@ s32 daObjRc_Hane_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::Behavior() {
     /* mFrame << 10 wraps the frame counter into a full 16-bit turn, and >> 4
@@ -151,13 +148,11 @@ s32 daObjRc_Hane_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* This class's private "put the model where the actor is" helper, and the
  * reason the rocking is visible at all: it composes the actor's position and
@@ -180,13 +175,11 @@ void daObjRc_Hane_c::UpdateModelTransform() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::CleanupResources() {
-    data_ov036_02114070.Release();
+    gRcHaneModelFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjRc_Hane_c.h and declared FIRST. Two measurements force that:
@@ -205,7 +198,7 @@ s32 daObjRc_Hane_c::CleanupResources() {
  */
 
 /* File 1702. The compiler registers ModelFile::~ModelFile beside the object. */
-ModelFile data_ov036_02114070(ASSET_RC_HANE_BMD);
+ModelFile gRcHaneModelFile(ASSET_RC_HANE_BMD);
 
 extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_RC_HANE = {
     daObjRc_Hane_c_classInit, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000};

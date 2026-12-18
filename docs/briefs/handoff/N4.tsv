@@ -1,0 +1,6 @@
+N5	main	0x0209f2c0	gLevelEntryBand	daChScene_c::LoadDestinationLevel stores its mAngle.z (the exit band) here before LoadLevel; TTC objects index their clock-speed tables by it (0..3, CLOCK_SETTING_RANDOM 2 / STOPPED 3 in d_a_obj_ct_mecha04.cpp), WC_MIZU picks the water level by it (0..2); 14 readers
+N5	ov026	0x02112f74	sWlKoopaShutterClpsBlock	the CLPS block daObjWlKoopaShutter_c hands mMeshCollider.SetFile (d_a_obj_wl_koopa_shutter.cpp); defined in d_s_map_ov026.c
+N5	ov026	0x02112fd4	sWlSubmarineClpsBlock	the CLPS block daObjWlSubmarine_c hands mMeshCollider.SetFile (d_a_obj_wl_submarine.cpp); defined in d_s_map_ov026.c
+N5	ov033	0x02111bc8	sTtObjWaterTextureAnimation	the BTA d_a_obj_tt_water.cpp prepares and hands mTextureTransformer.SetFile; defined in d_s_map_ov033.c
+N5	ov033	0x02111c1c	sTtObjWaterClpsBlock	the CLPS block d_a_obj_tt_water.cpp hands SetFile; defined in d_s_map_ov033.c
+N5	ov030	0x02114f24	sHmMarutaClpsBlock	the CLPS word of sHmMarutaResources (d_a_obj_hm_maruta.cpp); defined in d_s_map_ov030.c

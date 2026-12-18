@@ -4,7 +4,7 @@
  * ov009 is mixed (DOCK_POLE / CASTLE_WATER / FLAG / BIRD); this is the net,
  * not castle water or the flag. daObjFl_Amilift_c (ov064) is a different class.
  *
- * 8 function(s), .text 0x02111dc4..0x02112078.
+ * 8 function(s).
  *
  * Order is load-bearing: source runs REVERSE of ROM (highest address
  * first). Do not reorder.
@@ -25,8 +25,8 @@ enum d_a_obj_mc_metalnet_AssetId { ASSET_MC_METALNET_BMD = 0x0691, ASSET_MC_META
 /* The net's collision properties. */
 extern CLPS_Block sObjMcMetalnetClps;
 
-extern ModelFile data_ov009_02113e90; /* the net's BMD        */
-extern ClsnFile data_ov009_02113e88;  /* its collision KCL    */
+extern ModelFile gMcMetalnetModelFile; /* the net's BMD        */
+extern ClsnFile gMcMetalnetCollisionFile;  /* its collision KCL    */
 
 /* The global mode byte. Unnamed in config; compared against 1 in fifty-odd
    places across the tree, always to mean "not the ordinary single-player run". */
@@ -43,9 +43,9 @@ static inline int IsVsMode(void) {
 /* Reconstructed source-style name. Historical alias: MetalNet_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x0211204c loads 800 = 0x320 -- the class's own size -- into the header's
- * inline operator new; 0x0211205c calls dBgActor_c's C2 and the store at
- * 0x02112068 lays down this class's vptr. The null check is the one `new`
+ * daObjMc_Metalnet_c_classInit loads 800 = 0x320 -- the class's own size -- into the header's
+ * inline operator new, then calls dBgActor_c's C2 and a store
+ * lays down this class's vptr. The null check is the one `new`
  * itself emits. */
 daObjMc_Metalnet_c *daObjMc_Metalnet_c_classInit(void) {
     return new daObjMc_Metalnet_c();
@@ -62,11 +62,11 @@ daObjMc_Metalnet_c *daObjMc_Metalnet_c_classInit(void) {
  *   otherwise               the net is removed once the player has 150 stars.
  * Either way, mode 1 short-circuits both and the net always stays. */
 s32 daObjMc_Metalnet_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov009_02113e90), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gMcMetalnetModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov009_02113e88);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gMcMetalnetCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjMcMetalnetClps);
 
     if ((param1 & 0xff) == 0xff) {
@@ -111,8 +111,8 @@ s32 daObjMc_Metalnet_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov009_02113e90.Release();
-    data_ov009_02113e88.Release();
+    gMcMetalnetModelFile.Release();
+    gMcMetalnetCollisionFile.Release();
     return 1;
 }
 
@@ -128,8 +128,8 @@ s32 daObjMc_Metalnet_c::CleanupResources() {
    body -- then dBgActor_c's dExtSimpleModel_c and dBgW_KcMbg, then dActor_c. This class
    adds no member with a destructor of its own. */
 
-ModelFile data_ov009_02113e90(ASSET_MC_METALNET_BMD);
-ClsnFile data_ov009_02113e88(ASSET_MC_METALNET_KCL);
+ModelFile gMcMetalnetModelFile(ASSET_MC_METALNET_BMD);
+ClsnFile gMcMetalnetCollisionFile(ASSET_MC_METALNET_KCL);
 
 extern "C" SpawnInfo<daObjMc_Metalnet_c> g_profile_MC_METALNET = {daObjMc_Metalnet_c_classInit,
                                                                   339,

@@ -114,7 +114,7 @@
       "evidence": "Two angle steps."
     },
     {
-      "symbol": "data_ov035_02111ef4",
+      "symbol": "sCtMecha10StepTimers",
       "address": "0x02111ef4",
       "size": "0x10",
       "binding": "STB_GLOBAL",

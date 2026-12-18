@@ -35,7 +35,7 @@ struct daObjHmBskt_c : dBgActor_c {
     /* --- vtable --- */
     /* MEASURED -- INLINE ON PURPOSE. Out of line, mwccarm emits the
        synthesized D0 ahead of the written D1 and a homeless D2; the cartridge
-       has D1 at 0x021111a0 and D0 at 0x021111ec and no D2. */
+       has D1 and D0 and no D2. */
     virtual ~daObjHmBskt_c() {}
 
     virtual s32 InitResources();    /* slot 0 */

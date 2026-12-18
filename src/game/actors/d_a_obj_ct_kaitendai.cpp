@@ -23,7 +23,7 @@
  *   Writing mPrevAngle.x = mPrevAngle.x * -1 comes out 0x12c, and
  *   mPrevAngle.y = mPrevAngle.y + mPrevAngle.z comes out 0x134, against
  *   Behavior's 0x138.
- * - sTTCCogNormalSpeeds (the 200/400 speeds) and data_ov065_0211d35c
+ * - sTTCCogNormalSpeeds (the 200/400 speeds) and sCtKaitendaiResources
  *   (the two resource rows) are not this TU's data. Neither are
  *   g_profile_CT_MECHA06 / CT_MECHA07.
  * - The actor-id nest stays `!= 0x72` then `== 0x73`, and the floor
@@ -51,6 +51,12 @@ enum daObjCtKaitendai_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjCtKaitendai_c_ActorId {
+    ACTOR_CT_MECHA06 = 114,
+    ACTOR_CT_MECHA07 = 115,
+};
+
 struct CLPS_Block;
 
 /* One row is {model, collision, clps}. InitResources indexes it by
@@ -68,7 +74,7 @@ s16 sTTCCogNormalSpeeds[2] = {
     200,
     400,
 };
-extern KaitendaiResources data_ov065_0211d35c[];
+extern KaitendaiResources sCtKaitendaiResources[];
 
 daObjCtKaitendai_c *daObjCtKaitendai_c_classInit_CT_MECHA06() {
     return new daObjCtKaitendai_c();
@@ -82,21 +88,21 @@ int daObjCtKaitendai_c::InitResources() {
     Vector3 pos;
 
     /* Gear is 0x72 and takes row 0; triangle is 0x73 and takes row 1. */
-    if (actorID != 0x72) {
-        if (actorID == 0x73)
+    if (actorID != ACTOR_CT_MECHA06) {
+        if (actorID == ACTOR_CT_MECHA07)
             mVariant = 1;
     } else {
         mVariant = 0;
     }
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov065_0211d35c[mVariant].model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sCtKaitendaiResources[mVariant].model), 1, -1);
 
     mShadowModel.InitCylinder();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov065_0211d35c[mVariant].collision), mClsnMat,
-                          0x199, mAngle.y, *data_ov065_0211d35c[mVariant].clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sCtKaitendaiResources[mVariant].collision), mClsnMat,
+                          0x199, mAngle.y, *sCtKaitendaiResources[mVariant].clps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
@@ -160,8 +166,8 @@ int daObjCtKaitendai_c::Render() {
 int daObjCtKaitendai_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211d35c[mVariant].model->Release();
-    data_ov065_0211d35c[mVariant].collision->Release();
+    sCtKaitendaiResources[mVariant].model->Release();
+    sCtKaitendaiResources[mVariant].collision->Release();
     return 1;
 }
 
@@ -177,7 +183,7 @@ void daObjCtKaitendai_c::UpdateShadow() {
  * 0x5c5/0x5c7), in the retail initializer's construction order: mwcc emits
  * __sinit_d_a_obj_ct_kaitendai.cpp from these definitions. Nothing in this
  * TU names them directly; the KaitendaiResources rows point at them. .bss
- * holds each as one 0x8 word pair (ov065 0x0211d92c..0x0211d94c). */
+ * holds each as one 0x8 word pair. */
 ModelFile gCtMechaObj06ModelFile(ASSET_CT_MECHA_OBJ06_BMD);
 ModelFile gCtMechaObj07ModelFile(ASSET_CT_MECHA_OBJ07_BMD);
 ClsnFile gCtMechaObj06CollisionFile(ASSET_CT_MECHA_OBJ06_KCL);

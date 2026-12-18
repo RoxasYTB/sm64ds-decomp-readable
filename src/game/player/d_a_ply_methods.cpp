@@ -1043,7 +1043,7 @@ extern daPly_c *gPlayers[];
 extern int func_02012120(unsigned int p0, unsigned int p1, unsigned int p2, const Vector3 *p3,
                          short p4);
 extern "C" {
-extern ModelFile data_ov002_02110aa4;
+extern ModelFile gBig1upNumberModelFile;
 /* local extern: MtxStack's named parameters take an @NNN in every includer. */
 extern void Matrix4x3_ApplyInPlaceToTranslation(union Matrix4x3 *mF, fx32 x, fx32 y, fx32 z);
 /* local extern: MtxStack's named parameters take an @NNN in every includer. */
@@ -6401,9 +6401,9 @@ void daPly_c::UpdateLevelEnterLanding() {
             this->SetAnim(PLAYER_ANIM_KEY_GET, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
             actor = Spawn(daPly_ACTOR_OBJ_KEY, mKeyModelId, mPos, &mAngle, this->mAreaId, -1);
             if (param1 == PLAYER_CHAR_WARIO) {
-                ((daObjKey_c *)actor)->func_ov089_0213115c(4);
+                ((daObjKey_c *)actor)->SetCollectAnim(4);
             } else {
-                ((daObjKey_c *)actor)->func_ov089_0213115c(1);
+                ((daObjKey_c *)actor)->SetCollectAnim(1);
             }
             mStateWork = 6;
             return;
@@ -19456,7 +19456,7 @@ int daPly_c::CleanupResources() {
     gLTxHeadtransTexSeqFile.Release();
     if (!IsVsMode()) {
         data_ov002_0210d9a8.Release();
-        data_ov002_02110aa4.Release();
+        gBig1upNumberModelFile.Release();
         data_ov002_0210da38.Release();
         gBMarioStartAnimationFile.Release();
         gNCarryPoseAnimationFile.Release();
@@ -20474,7 +20474,7 @@ void daPly_c::LoadModelsAndAnims() {
     if (!IsVsMode()) {
         dExtFrameCtrl_c::LoadFile(gBMarioStartAnimationFile);
         dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-        dExtSimpleModel_c::LoadFile(data_ov002_02110aa4);
+        dExtSimpleModel_c::LoadFile(gBig1upNumberModelFile);
         dExtFrameCtrl_c::LoadFile(gNCarryPoseAnimationFile);
         dExtAnmTexPat_c::LoadFile(gTxGasWaitTexSeqFile);
         dExtAnmTexPat_c::LoadFile(gTxDamageWaitTexSeqFile);

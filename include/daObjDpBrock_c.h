@@ -5,8 +5,8 @@
 
 /* DP_BROCK, a pyramid step block that sinks and rises on a 100-frame cycle.
  * RTTI names the class directly: _ZTS14daObjDpBrock_c and
- * _ZTI14daObjDpBrock_c at ov025 0x021138dc and 0x021138d0, and the typeinfo
- * names the vtable at 0x02113914 as this class's. The factory allocates
+ * _ZTI14daObjDpBrock_c and, and the typeinfo
+ * names the vtable as this class's. The factory allocates
  * fBase_c::operator new(932) == 0x3a4. The tree called the class PyramidStep
  * until the rename.
  *
@@ -40,7 +40,7 @@ struct daObjDpBrock_c : dBgActor_c {
     /* --- vtable --- */
     /* INLINE ON PURPOSE. A destructor defined in the class body makes
        mwccarm 2004/b56 emit D1 then D0 and no D2, the cartridge's order
-       (0x02111d40 then 0x02111d8c). It also moves this class's key function
+       It also moves this class's key function
        to Behavior, so the TU defining Behavior emits _ZTV14daObjDpBrock_c. */
     virtual ~daObjDpBrock_c() {}
 
@@ -53,8 +53,8 @@ struct daObjDpBrock_c : dBgActor_c {
     /* Coined names, after dBgActor_c's UpdateModelPosAndRotY and
        UpdateClsnPosAndRot, which do the same for the inherited model and
        collider. The ROM keeps no names for these two. */
-    void UpdateStepClsnPosAndRot();       /* 0x02111dec */
-    void UpdateStepModelPosAndRotY();     /* 0x02111e30 */
+    void UpdateStepClsnPosAndRot();
+    void UpdateStepModelPosAndRotY();
 };
 
 typedef char daObjDpBrock_c_size_must_be_0x3a4[sizeof(daObjDpBrock_c) == 0x3a4 ? 1 : -1];

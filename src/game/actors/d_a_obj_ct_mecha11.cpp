@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov035/daObjCtMecha11_c.
- * 9 function(s), .text 0x021116ec..0x02111bd0. Tick Tock Clock's spinning
+ * 9 function(s). Tick Tock Clock's spinning
  * platform (profile CT_MECHA11).
  *
  * Behavior adds a clock-setting step to mAngle.x. Setting 2 rolls a sign
@@ -9,16 +9,16 @@
  * floor the cuboid shadow sits on. UpdateShadow widens the clip as the
  * platform rises and scales the shadow's depth with how flat it is.
  *
- * NAME: _ZTS16daObjCtMecha11_c is "16daObjCtMecha11_c" at ov035 0x02112b94;
- * _ZTI at 0x02112b88 reads [__si_class_type_info, that string,
+ * NAME: _ZTS16daObjCtMecha11_c is "16daObjCtMecha11_c";
+ * _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class SpinningPlatform
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x021116ec), D0
- * (0x02111738), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
- * The registry factory daObjCtMecha11_c_classInit (0x02111b98) closes the
+ * The registry factory daObjCtMecha11_c_classInit closes the
  * unit and ov035's .text.
  */
 

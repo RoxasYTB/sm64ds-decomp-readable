@@ -6,7 +6,7 @@
  * and drags its model and collision mesh round with it, until mFlags bit
  * 0x8 (off screen) is set and it parks itself with the mesh switched off.
  *
- * RTTI ov036:0x02113d90 names daObjRc_Guruguru_c; the debug table names
+ * RTTI _ZTS18daObjRc_Guruguru_c names daObjRc_Guruguru_c; the debug table names
  * RC_GURUGURU. ov036 is mixed -- this is the spinning platform, not
  * kaitendai (ROTATING_PLATFORM_RR 129) / carpet / buranko / hane.
  *
@@ -15,10 +15,10 @@
  * the highest-address ROM function is written FIRST here. Do not reorder.
  *
  * Notes:
- * - data_ov036_02113d78 is a three-word overlay table (BMD 0x021140ac,
- *   KCL 0x021140b4, CLPS 0x02112ac8). Naming the three targets directly
+ * - sRcGuruguruAssets is a three-word overlay table (BMD gRcGuruguruModelFile,
+ * KCL gRcGuruguruCollisionFile, CLPS). Naming the three targets directly
  *   builds a different literal pool and moves every call site. The CLPS
- *   words at 0x02112aa8..0x02112ae8 are defined in this TU.
+ * words are defined in this TU.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -30,14 +30,14 @@ enum d_a_obj_rc_guruguru_AssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURU
 #include "dBgW.h"
 #include "CLPS.h"
 
-/* The BMD's SharedFilePtr (0x021140ac), the KCL's (0x021140b4) and the
-   CLPS block dBgW_KcMbg::SetFile is handed (0x02112ac8). */
+/* The BMD's SharedFilePtr, the KCL's and the
+   CLPS block dBgW_KcMbg::SetFile is handed. */
 struct RcGuruguruAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;
     CLPS_Block *clps;
 };
-extern RcGuruguruAssets data_ov036_02113d78;
+extern RcGuruguruAssets sRcGuruguruAssets;
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
  * off screen. This int-returning predicate is what makes the ROM
@@ -47,7 +47,6 @@ static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & 8) != 0;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjRc_Guruguru_c through
    RTTI, allocation size, vtable identity, and the RC_GURUGURU registry
@@ -64,14 +63,13 @@ daObjRc_Guruguru_c *daObjRc_Guruguru_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov036_02113d78.modelFile), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sRcGuruguruAssets.modelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov036_02113d78.clsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov036_02113d78.clps);
+    KCL_File *kcl = dBgW_Kc::LoadFile(*sRcGuruguruAssets.clsnFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sRcGuruguruAssets.clps);
 
     /* The mesh follows the actor's position AND angles -- this platform turns,
        so the collision has to turn with it. */
@@ -85,7 +83,6 @@ s32 daObjRc_Guruguru_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::Behavior() {
     /* `+=`, not `mAngle.y = mAngle.y + ...`: the compound form CSEs the field
@@ -106,24 +103,21 @@ s32 daObjRc_Guruguru_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov036_02113d78.modelFile->Release();
-    data_ov036_02113d78.clsnFile->Release();
+    sRcGuruguruAssets.modelFile->Release();
+    sRcGuruguruAssets.clsnFile->Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjRc_Guruguru_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
@@ -139,7 +133,7 @@ ClsnFile gRcGuruguruCollisionFile(ASSET_RC_GURUGURU_KCL); /* collision */
 /* The guruguru's CLPS block lives in the stage-map TU. */
 extern CLPS_Block sObjRcGuruguruClps;
 
-RcGuruguruAssets data_ov036_02113d78 = {
+RcGuruguruAssets sRcGuruguruAssets = {
     &gRcGuruguruModelFile,
     &gRcGuruguruCollisionFile,
     &sObjRcGuruguruClps,

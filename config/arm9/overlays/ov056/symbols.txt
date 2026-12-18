@@ -145,7 +145,7 @@ data_ov056_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov056_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 data_ov056_02113228 kind:data(any) addr:0x02113228 ambiguous
 data_ov056_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov056_02113314 kind:data(any) addr:0x02113314
+sEwmIceBlockFiles kind:data(any) addr:0x02113314
 _ZTI18daObjEwmIceBlock_c kind:data(any) addr:0x02113320
 _ZTS18daObjEwmIceBlock_c kind:data(any) addr:0x0211332c
 g_profile_EWM_ICE_BLOCK kind:data(any) addr:0x02113344 ambiguous

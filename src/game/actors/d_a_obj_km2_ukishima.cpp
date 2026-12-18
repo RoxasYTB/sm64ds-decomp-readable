@@ -15,7 +15,7 @@
  * that spelling.
  *
  * Notes:
- * - The file table is still data_ov045_02112f08.
+ * - The file table is still sKm2UkishimaResources.
  * - g_profile_KM2_UKISHIMA is overlay data this TU's manifest does not
  *   claim (deadstrip-data), so the definition here is a deadstripped
  *   duplicate.
@@ -35,7 +35,7 @@ extern ModelFile gKm2UkishimaModelFile; /* BMD, file 1643 */
 extern ClsnFile gKm2UkishimaCollisionFile;
 extern CLPS_Block sObjKm2UkishimaClps;
 
-daObjUkiyuka_c::Resources data_ov045_02112f08 = {
+daObjUkiyuka_c::Resources sKm2UkishimaResources = {
     &gKm2UkishimaModelFile,
     &gKm2UkishimaCollisionFile,
     &sObjKm2UkishimaClps,
@@ -59,11 +59,11 @@ extern "C" SpawnInfo<daObjKm2_Ukishima_c> g_profile_KM2_UKISHIMA = {
     0};
 
 s32 daObjKm2_Ukishima_c::InitResources() {
-    return InitResourcesFrom(&data_ov045_02112f08, kBobAmplitude);
+    return InitResourcesFrom(&sKm2UkishimaResources, kBobAmplitude);
 }
 
 s32 daObjKm2_Ukishima_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov045_02112f08);
+    return CleanupResourcesFrom(&sKm2UkishimaResources);
 }
 
 /* Retail construction order; the compiler registers each destructor

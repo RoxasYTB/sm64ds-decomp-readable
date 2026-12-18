@@ -3,21 +3,21 @@
  * touches it a character-specific power-up (see CheckPickup).
  *
  * ROM evidence: _ZTS18daObjPowerUpItem_c is the cartridge type name; the tree's
- * earlier coined spelling was PowerFlower (same vtable, ov002 0x02109800).
- * 19 functions, .text 0x020b9148..0x020b9e64.
+ * earlier coined spelling was PowerFlower (same vtable, _ZTV18daObjPowerUpItem_c).
+ * 19 functions.
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x020b9148), D0
- * (0x020b9198), then a D2 the cartridge has no home for; the same pragma lays
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for; the same pragma lays
  * .text down in source order, so this file is ROM-ascending. The last
  * function is the registry factory daObjPowerUpItem_c_classInit
- * (0x020b9e0c), `new daObjPowerUpItem_c()`.
+ * `new daObjPowerUpItem_c()`.
  *
  * The class header precedes decl_common.h.
  *
  * The flower runs a three-state machine (mState 0..2). The per-state
  * enter/update pairs live in the pointer-to-member table
- * data_ov002_021097bc, defined at the bottom of the file; its PMF fields
+ * sPowerUpItemStates, defined at the bottom of the file; its PMF fields
  * are zero in the overlay image and filled at run time by this TU's
  * __sinit from six descriptor records.
  *
@@ -55,7 +55,7 @@
  * (pmf[1]) and a name literal. */
 typedef void (daObjPowerUpItem_c::*FlowerPMF)();
 struct FlowerEntry { FlowerPMF pmf[2]; const char *name; };
-extern FlowerEntry data_ov002_021097bc[3];
+extern FlowerEntry sPowerUpItemStates[3];
 
 /* Values of mState, by the transitions between the helpers below. */
 enum {
@@ -275,13 +275,13 @@ void daObjPowerUpItem_c::BeginLaunched()
 void daObjPowerUpItem_c::SetState(int i) {
   mState = i;
   int j = mState;
-  (this->*data_ov002_021097bc[j].pmf[0])();
+  (this->*sPowerUpItemStates[j].pmf[0])();
 }
 
 /* Runs the current state's per-frame update. */
 void daObjPowerUpItem_c::UpdateState() {
   int j = mState;
-  (this->*data_ov002_021097bc[j].pmf[1])();
+  (this->*sPowerUpItemStates[j].pmf[1])();
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -522,7 +522,7 @@ static char s_openWaitName[12] = "OPEN_WAIT";
  * descriptor objects mwccarm materializes for the PMF constants are numbered
  * clear of the anonymous objects earlier TUs already pinned (@NNN is a shared
  * namespace). */
-FlowerEntry data_ov002_021097bc[3] = {
+FlowerEntry sPowerUpItemStates[3] = {
     {&daObjPowerUpItem_c::BeginLaunched, &daObjPowerUpItem_c::StateLaunched, s_closeName},
     {&daObjPowerUpItem_c::BeginOpening,  &daObjPowerUpItem_c::StateOpening,  s_openName},
     {&daObjPowerUpItem_c::BeginResting,  &daObjPowerUpItem_c::StateResting,  s_openWaitName},

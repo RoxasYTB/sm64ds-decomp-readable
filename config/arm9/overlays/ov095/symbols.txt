@@ -38,12 +38,12 @@ _ZN19daObjFlamethrower_cD0Ev kind:function(arm,size=0x6c) addr:0x02136884
 _ZN19daObjFlamethrower_c8BehaviorEv kind:function(arm,size=0x470) addr:0x021368f0
 _ZN19daObjFlamethrower_c13InitResourcesEv kind:function(arm,size=0x174) addr:0x02136d60
 _Z29daObjFlamethrower_c_classInitv kind:function(arm,size=0x84) addr:0x02136ed4
-data_ov095_02136f58 kind:data(any) addr:0x02136f58
+sSeesawWeightScales kind:data(any) addr:0x02136f58
 sUdliftModelFiles kind:data(any) addr:0x02136f68
 sUdliftCollisionFiles kind:data(any) addr:0x02136f74
-data_ov095_02136f80 kind:data(any) addr:0x02136f80
-data_ov095_02136f98 kind:data(any) addr:0x02136f98
-data_ov095_02136fb0 kind:data(any) addr:0x02136fb0
+sFlamethrowerSegmentScales kind:data(any) addr:0x02136f80
+sFlamethrowerSegmentScalesB kind:data(any) addr:0x02136f98
+sFlamethrowerSegmentOffsetsZ kind:data(any) addr:0x02136fb0
 __sinit_d_a_obj_seesaw.cpp kind:function(arm,size=0x24c) addr:0x02136fe0
 __sinit_d_a_udlift.cpp kind:function(arm,size=0x188) addr:0x0213722c
 .p__sinit_d_a_obj_seesaw.cpp kind:data(word) addr:0x021373b4
@@ -59,7 +59,7 @@ g_profile_KM3_YOKOSEESAW kind:data(any) addr:0x0213744c ambiguous
 data_ov095_02137454 kind:data(any) addr:0x02137454 ambiguous
 g_profile_RC_SEESAW kind:data(any) addr:0x02137468 ambiguous
 g_profile_BOMB_SEESAW kind:data(any) addr:0x02137484 ambiguous
-data_ov095_021374a0 kind:data(any) addr:0x021374a0
+sSeesawAssets kind:data(any) addr:0x021374a0
 data_ov095_021374a4 kind:data(any) addr:0x021374a4
 data_ov095_021374a8 kind:data(any) addr:0x021374a8
 _ZTV13daObjSeesaw_c kind:data(any) addr:0x021374fc
@@ -68,7 +68,7 @@ sStateMoveDownPmf kind:data(any) addr:0x02137584
 sStateStopPmf kind:data(any) addr:0x0213758c
 sUdliftStateWaitPmf kind:data(any) addr:0x02137594
 sStateStopAtBottomPmf kind:data(any) addr:0x0213759c
-data_ov095_021375a4 kind:data(any) addr:0x021375a4
+sUdliftClpsBlocks kind:data(any) addr:0x021375a4
 _ZTI10daUdlift_c kind:data(any) addr:0x021375b0
 _ZTS10daUdlift_c kind:data(any) addr:0x021375bc
 g_profile_UDLIFT_TERESA kind:data(any) addr:0x021375cc ambiguous

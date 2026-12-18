@@ -18,8 +18,8 @@ enum daObjFl_Koma_D_c_AssetId { ASSET_FL_KOMA_D_BMD = 0x05f5, ASSET_FL_KOMA_D_KC
  */
 
 // What stays:
-// - g_profile_FL_KOMA_D, the typeinfo at 0x02113d98, and the type name at
-//   0x02113db0 stay compiler-emitted. The model/collision/CLPS row between
+// - g_profile_FL_KOMA_D, the typeinfo, and the type name
+//   _ZTS16daObjFl_Koma_D_c stay compiler-emitted. The model/collision/CLPS row between
 //   them is defined at the bottom of this file. The two handles it points
 //   at are this file's .bss; __sinit_d_a_obj_fl_koma_d.cpp constructs them.
 // - #pragma defer_codegen off stays on line 2. Dropping it still matches
@@ -36,16 +36,16 @@ enum daObjFl_Koma_D_c_AssetId { ASSET_FL_KOMA_D_BMD = 0x05f5, ASSET_FL_KOMA_D_KC
 
 /* This descriptor matches the shared helpers in d_a_obj_kaitendai.cpp.
  * Defined at the bottom, after the handles it points at. */
-extern "C" ResourceDescriptor data_ov022_02113da4;
+extern "C" ResourceDescriptor sFlKomaDResources;
 
 daObjFl_Koma_D_c::~daObjFl_Koma_D_c() {}
 
 int daObjFl_Koma_D_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov022_02113da4);
+    return CleanupResourcesFrom(&sFlKomaDResources);
 }
 
 int daObjFl_Koma_D_c::InitResources() {
-    return InitResourcesFrom(&data_ov022_02113da4, 0x100);
+    return InitResourcesFrom(&sFlKomaDResources, 0x100);
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Koma_D_c through
@@ -66,14 +66,14 @@ daObjFl_Koma_D_c *daObjFl_Koma_D_c_classInit(void) {
 ModelFile gFlKomaDModelFile(ASSET_FL_KOMA_D_BMD);
 ClsnFile gFlKomaDCollisionFile(ASSET_FL_KOMA_D_KCL);
 
-/* 0x02113da4..0x02113db0. Words at 0x02113da8 and 0x02113dac are the
+/* The record's second and third words are the
  * collision handle and the ov064 CLPS block; both are kind:load pointers. */
-extern CLPS_Block data_ov064_0211bb4c;
+extern CLPS_Block sFlKomaDClpsBlock;
 
-ResourceDescriptor data_ov022_02113da4 = {
+ResourceDescriptor sFlKomaDResources = {
     &gFlKomaDModelFile,
     &gFlKomaDCollisionFile,
-    &data_ov064_0211bb4c,
+    &sFlKomaDClpsBlock,
 };
 
 extern "C" SpawnInfo<daObjFl_Koma_D_c> g_profile_FL_KOMA_D = {daObjFl_Koma_D_c_classInit,

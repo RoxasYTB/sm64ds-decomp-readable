@@ -1,10 +1,10 @@
 //cpp
 /* daObj1UpLogo_c -- 1-Up logo popup (OBJ_1UPLOGO 331).
  *
- * _ZTS14daObj1UpLogo_c at ov002 0x0210b174, _ZTI at 0x0210b168 (base
+ * _ZTS14daObj1UpLogo_c, _ZTI (base
  * _ZTI8dActor_c). The tree used to call this class OneUpLogo. The
- * out-of-line destructor is the key function: D1 at 0x020f0dd0, D0 at
- * 0x020f0e08, then a D2 the cartridge does not keep. defer_codegen off
+ * out-of-line destructor is the key function: D1, D0
+ * (daObj1UpLogo_c::~daObj1UpLogo_c), then a D2 the cartridge does not keep. defer_codegen off
  * lays this file down in ROM order.
  *
  * Notes:
@@ -45,8 +45,8 @@ enum {
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x436, texture-sequence file 0x437). mwcc emits
  * __sinit_d_a_obj1up_logo.cpp from those definitions. */
-extern ModelFile data_ov002_02110aa4;  /* BMD */
-extern TexSeqFile data_ov002_02110a9c; /* BTP */
+extern ModelFile gBig1upNumberModelFile;  /* BMD */
+extern TexSeqFile gBig1upNumberTextureSequenceFile; /* BTP */
 
 /* Emission order is ROM order. Do not reorder. */
 #pragma defer_codegen off
@@ -63,8 +63,8 @@ void daObj1UpLogo_c::SetFollowTarget(dActor_c *owner) {
 }
 
 s32 daObj1UpLogo_c::CleanupResources() {
-    data_ov002_02110aa4.Release();
-    data_ov002_02110a9c.Release();
+    gBig1upNumberModelFile.Release();
+    gBig1upNumberTextureSequenceFile.Release();
     return 1;
 }
 
@@ -133,12 +133,12 @@ s32 daObj1UpLogo_c::Behavior() {
 s32 daObj1UpLogo_c::InitResources() {
     unsigned int count = param1;
     unsigned short frame = (unsigned short)(count > kFrameCountCap ? kLastFrame : (count - 1));
-    dExtAnmTexPat_c::LoadFile(data_ov002_02110a9c);
-    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_02110aa4), 1, -1) == 0)
+    dExtAnmTexPat_c::LoadFile(gBig1upNumberTextureSequenceFile);
+    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gBig1upNumberModelFile), 1, -1) == 0)
         return 0;
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_02110aa4.filePtr,
-                             *(BTP_File *)data_ov002_02110a9c.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)data_ov002_02110a9c.filePtr, kBtpFlags, 0, frame);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gBig1upNumberModelFile.filePtr,
+                             *(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr);
+    mTextureSequence.SetFile(*(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr, kBtpFlags, 0, frame);
     mState = 0;
     mStartPos.x = mPos.x;
     mStartPos.y = mPos.y;
@@ -172,5 +172,5 @@ extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x436), then the texture-sequence handle
  * (file 0x437). */
-ModelFile data_ov002_02110aa4(ASSET_BIG_1UP_NUMBER_BMD);
-TexSeqFile data_ov002_02110a9c(ASSET_BIG_1UP_NUMBER_BTP);
+ModelFile gBig1upNumberModelFile(ASSET_BIG_1UP_NUMBER_BMD);
+TexSeqFile gBig1upNumberTextureSequenceFile(ASSET_BIG_1UP_NUMBER_BTP);

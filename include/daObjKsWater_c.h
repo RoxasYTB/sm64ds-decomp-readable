@@ -10,13 +10,13 @@
  * dropped 0x92e000 from where it began.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov017 0x02111bc0  "14daObjKsWater_c"
- *   _ZTI  ov017 0x02111bb4  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (ov002 0x021089ec), so the DIRECT base is
+ * _ZTS _ZTS14daObjKsWater_c "14daObjKsWater_c"
+ * _ZTI _ZTI14daObjKsWater_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ * so the DIRECT base is
  *                           dBgActor_c and nothing else.
- *   _ZTV  ov017 0x02111bf8  the ADDRESS POINT itself: the two words below it
- *                           at 0x02111bf0 are a zero offset-to-top and
- *                           &_ZTI (0x02111bb4).
+ * _ZTV _ZTV14daObjKsWater_c the ADDRESS POINT itself: the two words below it
+ * are a zero offset-to-top and
+ * &_ZTI.
  *   size  0x340             daObjKsWater_c_classInit's own literal (832).
  *                           dBgActor_c ends at 0x31e, so the four fields below
  *                           account for 0x320..0x33f exactly.

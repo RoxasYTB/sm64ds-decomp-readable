@@ -1,17 +1,17 @@
 //cpp
-/* daObjFl_Amilift_c: a platform that rides a path, ov064 0x02117978..0x02118020,
+/* daObjFl_Amilift_c: a platform that rides a path. ov064,
  * 14 functions. It walks between the nodes of a PathPtr, sinks a little while
  * the player stands on it and bobs on a sine table.
  *
  * ROM name from _ZTS17daObjFl_Amilift_c. Vtable _ZTV17daObjFl_Amilift_c
- * at 0x0211bc68. The run ends with the touch helper OnStoodOn, the
+ * The run ends with the touch helper OnStoodOn, the
  * collision callback StoodOnCallback and the registry factory
  * daObjFl_Amilift_c_classInit.
  *
  * STATES: mState indexes a three-entry table of pointers-to-member at
- * data_ov064_0211c750, filled by ov064's __sinit from the constants at
- * 0x0211bc0c, 0x0211bc14 and 0x0211bc1c (the ROM words are, in order,
- * 0x02117c24, 0x02117bdc, 0x02117b8c):
+ * sFlAmiliftStates, filled by ov064's __sinit from three member-pointer
+ * constants (the ROM words are, in order, daObjFl_Amilift_c::StateWait,
+ * daObjFl_Amilift_c::StateForward, daObjFl_Amilift_c::StateBackward):
  *
  *     0  StateWait      wait for the player, 20 frames, then walk forward
  *     1  StateForward   walk forward; at the last node switch to 2
@@ -42,6 +42,11 @@ enum daObjFl_Amilift_c_AssetId { ASSET_FL_AMILIFT_BMD = 0x05ef, ASSET_FL_AMILIFT
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Amilift_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* Lets Behavior call the state table's entries as members of the lift. */
 typedef void (daObjFl_Amilift_c::*LiftStateFn)();
 struct LiftState {
@@ -51,7 +56,7 @@ struct LiftState {
 struct BMD_File;
 struct KCL_File;
 
-CLPS_Block data_ov064_0211bb6c = {
+CLPS_Block sFlAmiliftClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -62,9 +67,9 @@ extern "C" {
 /* local extern: d_bg_w.cpp defines these and no header declares them. */
 }
 
-extern LiftState data_ov064_0211c750[];
-extern ModelFile data_ov064_0211c730;
-extern ClsnFile data_ov064_0211c728;
+extern LiftState sFlAmiliftStates[];
+extern ModelFile gFlAmiliftModelFile;
+extern ClsnFile gFlAmiliftCollisionFile;
 
 /* Emission order is ROM order. Do not reorder. */
 #pragma defer_codegen off
@@ -183,8 +188,8 @@ void daObjFl_Amilift_c::StateWait() {
 
 s32 daObjFl_Amilift_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov064_0211c730.Release();
-    data_ov064_0211c728.Release();
+    gFlAmiliftModelFile.Release();
+    gFlAmiliftCollisionFile.Release();
     return 1;
 }
 
@@ -199,7 +204,7 @@ s32 daObjFl_Amilift_c::Render() {
  * the model and collider update and restored afterwards. */
 s32 daObjFl_Amilift_c::Behavior() {
     int idx = mState;
-    (this->*data_ov064_0211c750[idx].pmf)();
+    (this->*sFlAmiliftStates[idx].pmf)();
     mStateFrames++;
     if (idx != mState) {
         mStateFrames = 0;
@@ -226,7 +231,7 @@ s32 daObjFl_Amilift_c::InitResources() {
     Vector3 nodeB;
     unsigned char b;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov064_0211c730);
+    bmd = dExtSimpleModel_c::LoadFile(gFlAmiliftModelFile);
     mModel.SetFile(bmd, 1, -1);
 
     b = (param1 >> 8) & 1;
@@ -240,8 +245,8 @@ s32 daObjFl_Amilift_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    kcl = dBgW_Kc::LoadFile(data_ov064_0211c728);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov064_0211bb6c);
+    kcl = dBgW_Kc::LoadFile(gFlAmiliftCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sFlAmiliftClpsBlock);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
@@ -274,13 +279,13 @@ s32 daObjFl_Amilift_c::InitResources() {
 
 /* The two file-scope resource handles, in retail initializer order: the
  * model file, then the collision file. */
-ModelFile data_ov064_0211c730(ASSET_FL_AMILIFT_BMD);
-ClsnFile data_ov064_0211c728(ASSET_FL_AMILIFT_KCL);
+ModelFile gFlAmiliftModelFile(ASSET_FL_AMILIFT_BMD);
+ClsnFile gFlAmiliftCollisionFile(ASSET_FL_AMILIFT_KCL);
 
 /* The three-entry state dispatch table: wait, forward, backward. mwcc cannot
  * link-time-initialize pointer-to-member records, so the initializer copies
  * the descriptor records in. */
-LiftState data_ov064_0211c750[3] = {
+LiftState sFlAmiliftStates[3] = {
     {&daObjFl_Amilift_c::StateWait},
     {(LiftStateFn)&daObjFl_Amilift_c::StateForward},
     {&daObjFl_Amilift_c::StateBackward},
@@ -289,7 +294,7 @@ LiftState data_ov064_0211c750[3] = {
 /* The player (actor 0xbf) touched the lift: raise mRiderOn, which Behavior
  * reads to sink the lift and clears every frame. */
 void daObjFl_Amilift_c::OnStoodOn(dActor_c *other) {
-    u8 isPlayer = other->actorID == 0xbf;
+    u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mRiderOn = 1;
 }

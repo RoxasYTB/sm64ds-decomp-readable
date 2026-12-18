@@ -50,6 +50,11 @@
 #include "math/Quaternion.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjCvNewsLift_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjCvNewsLift_c_AssetId {
     ASSET_CV_LIFT_BTN_BMD = 0x05d5,
@@ -59,7 +64,7 @@ enum daObjCvNewsLift_c_AssetId {
 };
 
 /* This TU's file handles and platform offsets, in the order the retail
-   initializer (0x02113500) builds them. */
+   initializer builds them. */
 ModelFile gCvNewsLiftModelFile(ASSET_CV_NEWS_LIFT_BMD);
 ClsnFile gCvNewsLiftCollisionFile(ASSET_CV_NEWS_LIFT_KCL);
 ModelFile gCvLiftButtonModelFile(ASSET_CV_LIFT_BTN_BMD);
@@ -94,7 +99,7 @@ daObjCvNewsLift_c *daObjCvNewsLift_c_classInit() {
 /* One callback per collider. Only the player (actor 0xbf) is handled.
  * The comparison stays in an int; see the notes above. */
 void daObjCvNewsLift_c::MainMeshCallback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnMainMeshRide(other);
 }
@@ -123,7 +128,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform0Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform0Ride(other);
 }
@@ -134,7 +139,7 @@ void daObjCvNewsLift_c::OnPlatform0Ride(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform1Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform1Ride(other);
 }
@@ -145,7 +150,7 @@ void daObjCvNewsLift_c::OnPlatform1Ride(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform2Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform2Ride(other);
 }
@@ -156,7 +161,7 @@ void daObjCvNewsLift_c::OnPlatform2Ride(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform3Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform3Ride(other);
 }

@@ -13,7 +13,7 @@
  * daObjBk_Fall_Block_c, BK_DOWN_B registry). Retail does not store
  * that spelling.
  *
- * data_ov015_02114880 is this TU's model, collision, and CLPS triple.
+ * sBkFallBlockResources is this TU's model, collision, and CLPS triple.
  * g_profile_BK_DOWN_B
  * lives outside this TU (S14).
  */
@@ -26,18 +26,18 @@ enum d_a_obj_bk_fall_block_AssetId { ASSET_BK_DOWN_B_BMD = 0x058f, ASSET_BK_DOWN
 
 #include "ResourceDescriptor.h"
 
-extern ResourceDescriptor data_ov015_02114880;
+extern ResourceDescriptor sBkFallBlockResources;
 
 daObjBk_Fall_Block_c *daObjBk_Fall_Block_c_classInit() {
     return new daObjBk_Fall_Block_c();
 }
 
 s32 daObjBk_Fall_Block_c::InitResources() {
-    return InitResourcesFrom(&data_ov015_02114880);
+    return InitResourcesFrom(&sBkFallBlockResources);
 }
 
 s32 daObjBk_Fall_Block_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov015_02114880);
+    return CleanupResourcesFrom(&sBkFallBlockResources);
 }
 
 /* Retail construction order: model 1423, then collision 1424.
@@ -47,7 +47,7 @@ ClsnFile gBkDownBCollisionFile(ASSET_BK_DOWN_B_KCL);
 
 extern struct CLPS_Block sObjBkFallBlockClps;
 
-ResourceDescriptor data_ov015_02114880 = {
+ResourceDescriptor sBkFallBlockResources = {
     &gBkDownBModelFile,
     &gBkDownBCollisionFile,
     &sObjBkFallBlockClps,

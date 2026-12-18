@@ -1,5 +1,5 @@
 //cpp
-/* daObjDlPyramid_c and daObjDlPyramidDummy_c. ov024 0x021111a0..0x021118ac,
+/* daObjDlPyramid_c and daObjDlPyramidDummy_c.,
  * 16 functions.
  *
  * The pyramid top in Shifting Sand Land and the four invisible tags on its
@@ -8,17 +8,17 @@
  * into the sand and leaves the level-specific event flag set.
  *
  * ROM names from _ZTS16daObjDlPyramid_c and _ZTS21daObjDlPyramidDummy_c.
- * Vtables _ZTV16daObjDlPyramid_c at 0x021138c8 and
- * _ZTV21daObjDlPyramidDummy_c at 0x02113844. The two classInit factories
- * that follow InitResources (0x0211183c, 0x02111874) are zero-gap and folded
- * in here; the next run starts at 0x021118ac.
+ * Vtables _ZTV16daObjDlPyramid_c and
+ * _ZTV21daObjDlPyramidDummy_c. The two classInit factories
+ * that follow InitResources are zero-gap and folded
+ * in here; the next run starts.
  *
  * #pragma defer_codegen off lays .text down in source order, so the file
  * reads in ROM order.
  *
  * S41: _ZTS16daObjDlPyramid_c / _ZTS21daObjDlPyramidDummy_c;
- * _ZTV16daObjDlPyramid_c 0x021138c8, _ZTV21daObjDlPyramidDummy_c 0x02113844;
- * D1 0x021111a0 / D0 0x021111ec (pyramid), D1 0x0211124c / D0 0x0211127c (dummy);
+ * _ZTV16daObjDlPyramid_c, _ZTV21daObjDlPyramidDummy_c;
+ * D1 daObjDlPyramid_c::~daObjDlPyramid_c / D0 daObjDlPyramid_c::~daObjDlPyramid_c (pyramid), D1 daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c / D0 daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c (dummy);
  * D0 emitted from D1 definition, defer_codegen off keeps ROM order.
  *
  * The two resource handles below (model gDlPyramidModelFile, collision
@@ -44,6 +44,11 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjDlPyramid_c_ActorId {
+    ACTOR_DL_PYRAMID = 85,
+};
+
 struct BMD_File;
 struct KCL_File;
 
@@ -60,13 +65,11 @@ extern ClsnFile gDlPyramidCollisionFile;
 #pragma defer_codegen off
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 daObjDlPyramid_c::~daObjDlPyramid_c() {}
 
 /* The deleting destructor (D0) has no source of its own: the compiler emits
    it from the definition above. */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c() {}
 
@@ -221,7 +224,7 @@ int daObjDlPyramid_c::InitResources() {
 
 /* Binds to the one pyramid top in the level, or removes itself. */
 s32 daObjDlPyramidDummy_c::InitResources() {
-    dActor_c *top = dActor_c::FindWithActorID(0x55, 0);
+    dActor_c *top = dActor_c::FindWithActorID(ACTOR_DL_PYRAMID, 0);
     if (top == 0) {
         MarkForDestruction();
         return 1;

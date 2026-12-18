@@ -15,10 +15,10 @@
  * their class ownership, bodies, calls, and ordering are byte/relocation
  * proven.
  *
- * _ZTS16daObjFm_Battan_c 0x02111fac. _ZTI16daObjFm_Battan_c 0x02111fa0.
- * _ZTV16daObjFm_Battan_c 0x02111fe4. InitResources is the key function;
+ * _ZTS16daObjFm_Battan_c. _ZTI16daObjFm_Battan_c.
+ * _ZTV16daObjFm_Battan_c. InitResources is the key function;
  * with the inline destructor in the real header this emits retail D1
- * (0x021111a0) then D0 (0x021111ec).
+ * then D0.
  *
  * DO NOT "TIDY" THESE -- each one is load-bearing:
  *   Source is reverse ROM order: keep the ROM-high factory first and the
@@ -27,8 +27,8 @@
  *   class RTTI/vtable without a forcing object.
  *
  * Known limits:
- *   data_ov023_02112088 / 02112080 are resource handles this TU's sinit
- *   owns; data_ov064_0211ba4c (CLPS) is overlay .data.
+ *   gFmBattanModelFile / gFmBattanCollisionFile are resource handles this
+ *   TU's sinit owns; sFmBattanClpsBlock (CLPS) is overlay .data.
  *   No daPly_c.h / dCamera_c.h.
  */
 
@@ -44,12 +44,12 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-extern CLPS_Block data_ov064_0211ba4c;
+extern CLPS_Block sFmBattanClpsBlock;
 
 /* The retail static initializer constructs these two 8-byte resource handles
  * in source order and lets the C++ runtime register their destructors. */
-ModelFile data_ov023_02112088(ASSET_FM_BATTAN_BMD);
-ClsnFile data_ov023_02112080(ASSET_FM_BATTAN_KCL);
+ModelFile gFmBattanModelFile(ASSET_FM_BATTAN_BMD);
+ClsnFile gFmBattanCollisionFile(ASSET_FM_BATTAN_KCL);
 
 /* Every instruction the cartridge has here falls out of the one `new`.
  * sizeof(daObjFm_Battan_c) is 0x37c, passed to the inherited
@@ -64,13 +64,13 @@ extern "C" SpawnInfo<daObjFm_Battan_c> g_profile_FM_BATTAN = {
     daObjFm_Battan_c_classInit, 0x0054, 0x0124, 0x02000000, 0, 0x00500000, 0x01000000, 0x01000000};
 
 int daObjFm_Battan_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov023_02112088), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gFmBattanModelFile), 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelTransform();
     UpdateClsnPosAndRot();
 
-    KCL_File *file = dBgW_Kc::LoadFile(data_ov023_02112080);
-    mMeshCollider.SetFile(file, mClsnMat, 0x1000, mAngle.y, data_ov064_0211ba4c);
+    KCL_File *file = dBgW_Kc::LoadFile(gFmBattanCollisionFile);
+    mMeshCollider.SetFile(file, mClsnMat, 0x1000, mAngle.y, sFmBattanClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.Enable(this);
 
@@ -160,8 +160,8 @@ int daObjFm_Battan_c::Render() {
 
 int daObjFm_Battan_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov023_02112088.Release();
-    data_ov023_02112080.Release();
+    gFmBattanModelFile.Release();
+    gFmBattanCollisionFile.Release();
     return 1;
 }
 

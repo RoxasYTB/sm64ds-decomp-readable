@@ -4,7 +4,7 @@
  * Object - Castle light beam
  *
  * Castle light beam (profile C1_HIKARI / LIGHT_BEAM(37)). ov010 also
- * C1_TRAP / C1_PEACH / ROTATING_COG_BIG. RTTI ov010:0x02112b64 names
+ * C1_TRAP / C1_PEACH / ROTATING_COG_BIG. RTTI _ZTI15daObjC1Hikari_c names
  * daObjC1Hikari_c as a direct dActor_c subclass; ugly RTTI name is final.
  *
  * The eight functions are defined in reverse ROM order because mwccarm
@@ -42,6 +42,11 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_c1_hikari_ActorId {
+    ACTOR_PLAYER = 191,
+};
 
 /* Defined at the end of this file so its constructor does not enter .text. */
 extern ModelFile gC1HikariModelFile;
@@ -82,7 +87,7 @@ int daObjC1Hikari_c::InitResources() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 int daObjC1Hikari_c::Behavior() {

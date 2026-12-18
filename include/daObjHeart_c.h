@@ -1,7 +1,7 @@
 /* daObjHeart_c -- the healing heart pickup.
  *
  * Real inheritance: build/rtti_vtables.json keys this class as "daObjHeart_c"
- * (the ROM's own RTTI name; _ZTI12daObjHeart_c at ov002 0x02109c34 names
+ * (the ROM's own RTTI name; _ZTI12daObjHeart_c names
  * _ZTI8dActor_c as its base). parent: dActor_c, parent_slots: 31, own
  * overrides at slots 0/3/6/9 (InitResources/CleanupResources/Behavior/Render)
  * plus the destructor pair at 16/17 -- no OnPendingDestroy override, same

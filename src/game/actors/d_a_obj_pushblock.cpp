@@ -2,7 +2,7 @@
 /* Push Block (PUSH_BLOCK 192) -- ov002/daObjPushblock_c.
  *
  * ov002 is mixed (Yoshi egg / switches / stars / player / ...). RTTI ov002:
- * 0x0210966c names this class daObjPushblock_c; overlay_actors and the debug
+ * _ZTI16daObjPushblock_c names this class daObjPushblock_c; overlay_actors and the debug
  * table name the profile PUSH_BLOCK. Base is dBgActor_c.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
@@ -42,10 +42,14 @@ enum daObjPushblock_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-extern ModelFile data_ov002_0210df9c;
-extern ClsnFile data_ov002_0210df94;
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjPushblock_c_ActorId {
+    ACTOR_SECRET_COIN = 329,
+};
 
-/* -------------------------------------------------------------------------- */
+extern ModelFile gObjPushblockModelFile;
+extern ClsnFile gObjPushblockCollisionFile;
+
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjPushblock_c through RTTI,
  * allocation size, vtable identity, and the PUSHBLOCK registry profile;
@@ -71,12 +75,11 @@ extern "C" SpawnInfo<daObjPushblock_c> g_profile_PUSHBLOCK = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* recovered: vtable identified, shared common types, declarations from a shared header
  *
- * daObjPushblock_c::InitResources -- vtable slot 0, ov002 0x020b8fe0. Attributed by
- * the vtable: _ZTV16daObjPushblock_c (ov002 0x021096b0) carries this address at slot
- * 0, where _ZTV10dBgActor_c carries fBase_c's generic 0x02043c80.
+ * daObjPushblock_c::InitResources -- vtable slot 0. Attributed by
+ * the vtable: _ZTV16daObjPushblock_c carries this address at slot
+ * 0, where _ZTV10dBgActor_c carries fBase_c's generic.
  *
  * A real method over the shared header. It used to be an extern "C" free
  * function over a raw `char *self` reading every field by hand offset; the
@@ -86,11 +89,11 @@ int daObjPushblock_c::InitResources() {
     BMD_File *bmd;
     KCL_File *kcl;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov002_0210df9c);
+    bmd = dExtSimpleModel_c::LoadFile(gObjPushblockModelFile);
     mModel.SetFile(bmd, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    kcl = dBgW_Kc::LoadFile(data_ov002_0210df94);
+    kcl = dBgW_Kc::LoadFile(gObjPushblockCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gPushblockClps);
 
     mVertAccel = -0x2000;
@@ -113,12 +116,11 @@ int daObjPushblock_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* recovered: renamed to Class_Method, RTTI class fields named, declarations from a shared header
  *
- * daObjPushblock_c::Behavior -- vtable slot 6, ov002 0x020b8dd4. Attributed by the
+ * daObjPushblock_c::Behavior -- vtable slot 6. Attributed by the
  * vtable: _ZTV16daObjPushblock_c carries this address at slot 6, where
- * _ZTV10dBgActor_c carries fBase_c's generic 0x02043b24.
+ * _ZTV10dBgActor_c carries fBase_c's generic.
  *
  * The real member form is byte-exact in this whole-TU context. Keeping the
  * home-coordinate declarations beside their first uses reproduces the retail
@@ -168,7 +170,7 @@ int daObjPushblock_c::Behavior() {
 
     if (Vec3_HorzDist(&mHomePos, &mPos) >= 0x12c000) {
         if (mLinkedActor != 0) {
-            if (mLinkedActor->actorID == 0x149) {
+            if (mLinkedActor->actorID == ACTOR_SECRET_COIN) {
                 const int homeX = mHomePos.x;
                 pos.x = homeX;
                 const int homeY = mHomePos.y;
@@ -191,10 +193,9 @@ int daObjPushblock_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* daObjPushblock_c::Render -- vtable slot 9, ov002 0x020b8dac. Attributed by the
+/* daObjPushblock_c::Render -- vtable slot 9. Attributed by the
  * vtable: _ZTV16daObjPushblock_c carries this address at slot 9, where
- * _ZTV10dBgActor_c carries fBase_c's generic 0x02043af0.
+ * _ZTV10dBgActor_c carries fBase_c's generic.
  *
  * Draws the block's own dExtSimpleModel_c sub-object at +0xd4 (dBgActor_c::mModel, inherited)
  * through dExtSimpleModel_c::Render (vtable slot 5). mwccarm dispatches the embedded-member
@@ -206,7 +207,6 @@ int daObjPushblock_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* recovered: real C++ method */
 /* daObjPushblock_c::CleanupResources() -- takes the block's dBgW collision out of the
  * world if it is still registered, then gives back the two shared files. */
@@ -214,12 +214,11 @@ int daObjPushblock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_0210df9c.Release();
-    data_ov002_0210df94.Release();
+    gObjPushblockModelFile.Release();
+    gObjPushblockCollisionFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + real C++ method */
 /* daObjPushblock_c::OnPushed(dActor_c &) -- slot 25. Takes the pusher's facing as its
@@ -252,10 +251,9 @@ void daObjPushblock_c::OnPushed(dActor_c &other) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* daObjPushblock_c::OnHitByMegaChar -- vtable slot 27, ov002 0x020b8d14. Attributed by
- * the vtable: _ZTV16daObjPushblock_c carries 0x020b8d14 at slot 27 -- vtable + 0x6c --
- * where _ZTV10dBgActor_c carries dActor_c's generic 0x02010124. Confirmed with
+/* daObjPushblock_c::OnHitByMegaChar -- vtable slot 27. Attributed by
+ * the vtable: _ZTV16daObjPushblock_c carries daObjPushblock_c::OnHitByMegaChar at slot 27 -- vtable + 0x6c --
+ * where _ZTV10dBgActor_c carries dActor_c's generic. Confirmed with
  * tools/mangle.py: _ZN16daObjPushblock_c15OnHitByMegaCharER7daPly_c.
  *
  * Same idiom as daObjSlIceBlock_c::OnHitByMegaChar: daPly_c::IncMegaKillCount is a real
@@ -268,11 +266,10 @@ void daObjPushblock_c::OnHitByMegaChar(daPly_c &player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* daObjPushblock_c::Kill() -- vtable slot 31, ov002 0x020b8c9c. Attributed by the
+/* daObjPushblock_c::Kill() -- vtable slot 31. Attributed by the
  * vtable: _ZTV16daObjPushblock_c carries this address at slot 31 -- vtable + 0x7c --
  * where _ZTV10dBgActor_c carries _ZN10dBgActor_c4KillEv, and slot 30 carries
- * dActor_c's 0x020100dc in both tables. So this is daObjPushblock_c's own override of
+ * dActor_c's in both tables. So this is daObjPushblock_c's own override of
  * the one virtual dBgActor_c adds.
  *
  * Same shape as dBgActor_c::Kill (its base's slot 31): spawn a poof particle
@@ -296,5 +293,5 @@ void daObjPushblock_c::Kill() {
 
 /* Order is the retail initializer: model 0x486, mesh-collision 0x487. mwcc
  * emits __sinit_d_a_obj_pushblock.cpp from these two definitions. */
-ModelFile data_ov002_0210df9c(ASSET_OBJ_PUSHBLOCK_BMD);
-ClsnFile data_ov002_0210df94(ASSET_OBJ_PUSHBLOCK_KCL);
+ModelFile gObjPushblockModelFile(ASSET_OBJ_PUSHBLOCK_BMD);
+ClsnFile gObjPushblockCollisionFile(ASSET_OBJ_PUSHBLOCK_KCL);

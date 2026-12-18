@@ -507,7 +507,7 @@ int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
    (75, 0, -110) units from the door), and spawn an OBJ_KEY (param1 = the
    door's key index) at (-76, 0, 109) units from the player, rotated by the
    player's facing, then start the key's animation 2 through
-   func_ov089_0213115c. A nonzero mKeyModelIdx sets the
+   SetCollectAnim. A nonzero mKeyModelIdx sets the
    data_ov100_02148704 latch. Was a C source. */
 int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     Vector3 pos;
@@ -531,7 +531,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     {
         void *actor = dActor_c::Spawn(ACTOR_OBJ_KEY, e->keyIndex, pos, &p->mAngle, p->mAreaId, -1);
         if (actor != 0) {
-            ((daObjKey_c *)actor)->func_ov089_0213115c(2);
+            ((daObjKey_c *)actor)->SetCollectAnim(2);
         }
     }
 

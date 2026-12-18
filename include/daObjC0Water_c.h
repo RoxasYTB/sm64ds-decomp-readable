@@ -10,13 +10,13 @@
  * and publishes that height through gWaterHeight.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov012 0x021123d0  "14daObjC0Water_c"
- *   _ZTI  ov012 0x021123c4  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (ov002 0x021089ec), so the DIRECT base is
+ * _ZTS _ZTS14daObjC0Water_c "14daObjC0Water_c"
+ * _ZTI _ZTI14daObjC0Water_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ * so the DIRECT base is
  *                           dBgActor_c and nothing else.
- *   _ZTV  ov012 0x02112408  the ADDRESS POINT itself: the two words below it
- *                           at 0x02112400 are a zero offset-to-top and
- *                           &_ZTI (0x021123c4). Do not move this address.
+ * _ZTV _ZTV14daObjC0Water_c the ADDRESS POINT itself: the two words below it
+ * are a zero offset-to-top and
+ * &_ZTI. Do not move this address.
  *   size  0x340             daObjC0Water_c_classInit's own literal (832).
  *                           dBgActor_c ends at 0x31e, so the four fields below
  *                           account for 0x320..0x33f exactly.

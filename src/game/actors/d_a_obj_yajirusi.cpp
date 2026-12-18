@@ -9,8 +9,8 @@
  *
  * daObjYajirusi_c_classInit_YAJIRUSI_R and _L stay those names. They are one
  * body (alloc 0x380, dBgActor_c C2, this vtable, dExtShadowModel_c C1 at +0x320)
- * and sit contiguous at 0x02137fd0..0x02138040, so the TU is
- * 0x02137be0..0x02138040 with no hole: 12 functions. Retail does not store
+ * and sit contiguous, so the TU is
+ * with no hole: 12 functions. Retail does not store
  * the factory spellings. Historical aliases ArrowSignRight_Spawn /
  * ArrowSignLeft_Spawn.
  *
@@ -30,7 +30,7 @@
  *   to dBgW.
  * - func_02012694 is Sound::Play of bank 3 at a pointer
  *   (src/engine/sound/Sound.cpp). OnHitByMegaChar passes &mCamSpacePos. It is
- *   not Sound::PlayBank3 at 0x02012664.
+ * not Sound::PlayBank3.
  * - OnAttacked1 and OnHitByMegaChar take coined references. A
  *   reference and a pointer mangle differently and generate the same ARM
  *   for these bodies.
@@ -39,7 +39,7 @@
  *   stores six.
  * - g_profile_YAJIRUSI_R/L live outside this TU.
  * - _ZN7Vector3D1Ev is vague linkage, licensed as a deadstrip
- *   duplicate of arm9 0x020072c0. This TU does not rehome it.
+ * duplicate of Vector3::~Vector3. This TU does not rehome it.
  */
 
 #include "daObjYajirusi_c.h"
@@ -52,7 +52,12 @@
 #include "decl_Platform.h"
 #include "decl_ShadowModel.h"
 
-/* One row of the table at 0x0213c380, indexed by mVariant. */
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjYajirusi_c_ActorId {
+    ACTOR_BOMBHEI = 206,
+};
+
+/* One row of the table, indexed by mVariant. */
 struct ArrowSignAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;
@@ -64,24 +69,21 @@ extern "C" void Matrix4x3_FromRotationY(void *mtx, int angle);
 void func_02012694(unsigned int id, const Vector3 *pos);
 
 /* The model, KCL and CLPS for each of the two variants. */
-extern "C" ArrowSignAssets data_ov098_0213c380[];
+extern "C" ArrowSignAssets sYajirusiAssets[];
 extern CLPS_Block gYajirusiLClps;
 extern CLPS_Block gYajirusiRClps;
 
-// 0x02138008 (0x38)
 /* Second registry factory for the same class (YAJIRUSI_L profile); body twin
- * of _R below. Contiguous at 0x02138008..0x02138040, so the genuine TU spans
- * 0x02137be0..0x02138040 with no hole. Historical alias: ArrowSignLeft_Spawn. */
+ * of _R below. Contiguous, so the genuine TU spans
+ * with no hole. Historical alias: ArrowSignLeft_Spawn. */
 int *daObjYajirusi_c_classInit_YAJIRUSI_L(void) {
     return (int *)new daObjYajirusi_c;
 }
 
-// 0x02137fd0 (0x38)
 int *daObjYajirusi_c_classInit_YAJIRUSI_R(void) {
     return (int *)new daObjYajirusi_c;
 }
 
-// 0x02137eec (0xe4)
 int daObjYajirusi_c::InitResources() {
     /* 0x12b YAJIRUSI_L -> column 0, 0x12c YAJIRUSI_R -> column 1.
        Any other id leaves mVariant untouched. */
@@ -94,7 +96,7 @@ int daObjYajirusi_c::InitResources() {
     }
 
     u32 modelIndex = mVariant;
-    BMD_File *model = dExtSimpleModel_c::LoadFile(*data_ov098_0213c380[modelIndex].modelFile);
+    BMD_File *model = dExtSimpleModel_c::LoadFile(*sYajirusiAssets[modelIndex].modelFile);
     mModel.dExtModel_c::SetFile(model, 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelPosAndRotY();
@@ -102,13 +104,12 @@ int daObjYajirusi_c::InitResources() {
     UpdateShadowMatrix();
 
     u32 collisionIndex = mVariant;
-    KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov098_0213c380[collisionIndex].clsnFile);
+    KCL_File *kcl = dBgW_Kc::LoadFile(*sYajirusiAssets[collisionIndex].clsnFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y,
-                          *data_ov098_0213c380[collisionIndex].clps);
+                          *sYajirusiAssets[collisionIndex].clps);
     return 1;
 }
 
-// 0x02137e48 (0xa4)
 int daObjYajirusi_c::Behavior() {
     if (UpdateKillByMegaChar(-0x2000, 0, 0, 0x96000))
         return 1;
@@ -119,41 +120,36 @@ int daObjYajirusi_c::Behavior() {
     return 1;
 }
 
-// 0x02137e20 (0x28)
 int daObjYajirusi_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-// 0x02137dbc (0x64)
 int daObjYajirusi_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov098_0213c380[mVariant].modelFile->Release();
-    data_ov098_0213c380[mVariant].clsnFile->Release();
+    sYajirusiAssets[mVariant].modelFile->Release();
+    sYajirusiAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
-// 0x02137d80 (0x3c)
 void daObjYajirusi_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     func_02012694(0x1e, &mCamSpacePos);
     KillByMegaChar(player);
 }
 
-// 0x02137d40 (0x40)
 /* Slot 22. A Bob-omb (actorID 0xce) breaks the sign. The slot's type is
  * int, and neither path returns a value. */
 void daObjYajirusi_c::OnAttacked1(dActor_c &other) {
-    unsigned r = (other.actorID == 0xce) ? 1u : 0u;
+    unsigned r = (other.actorID == ACTOR_BOMBHEI) ? 1u : 0u;
     if (r == 0)
         return;
     Kill();
 }
 
-// 0x02137ccc (0x74)
-/* Kill is vtable slot 31: _ZTV15daObjYajirusi_c (0x0213c3d8) relocates +0x7c to
- * 0x02137ccc where _ZTV10dBgActor_c carries dBgActor_c::Kill, so this is the
+/* Kill is vtable slot 31: _ZTV15daObjYajirusi_c relocates +0x7c to
+ * daObjYajirusi_c::Kill where _ZTV10dBgActor_c carries dBgActor_c::Kill, so this is the
  * class's own override. Slot 30 is the same main-module function in both
  * tables, which makes 31 the first slot where they differ.
  *
@@ -183,7 +179,6 @@ void daObjYajirusi_c::Kill() {
     MarkForDestruction();
 }
 
-// 0x02137c8c (0x40)
 /* Shadow matrix at mShadowMat: rotation from mAngle.y, translation
  * mPos >> 3 (model matrices are in eighths of a unit). */
 void daObjYajirusi_c::UpdateShadowMatrix() {
@@ -193,7 +188,7 @@ void daObjYajirusi_c::UpdateShadowMatrix() {
     mShadowMat.t.z = mPos.z >> 3;
 }
 
-// 0x02137c2c (0x60), 0x02137be0 (0x4c)
+// daObjYajirusi_c::~daObjYajirusi_c, daObjYajirusi_c::~daObjYajirusi_c
 /* The destructor is defined inline-first in daObjYajirusi_c.h, which is what
  * makes mwccarm emit the retail D1-then-D0 pair in ROM order with the vtable
  * homed in this TU and no leaf D2 (class-form skill). Its body is the empty
@@ -203,11 +198,19 @@ void daObjYajirusi_c::UpdateShadowMatrix() {
  * operator delete. */
 
 /* Construction order follows the two models, then the two collision files. */
-ModelFile gYajirusiLModelFile(0x0497);
-ModelFile gYajirusiRModelFile(0x0499);
-ClsnFile gYajirusiLCollisionFile(0x0498);
-ClsnFile gYajirusiRCollisionFile(0x049a);
-ArrowSignAssets data_ov098_0213c380[2] = {
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjYajirusi_c_AssetId {
+    ASSET_YAJIRUSI_L_BMD = 0x0497,
+    ASSET_YAJIRUSI_L_KCL = 0x0498,
+    ASSET_YAJIRUSI_R_BMD = 0x0499,
+    ASSET_YAJIRUSI_R_KCL = 0x049a
+};
+
+ModelFile gYajirusiLModelFile(ASSET_YAJIRUSI_L_BMD);
+ModelFile gYajirusiRModelFile(ASSET_YAJIRUSI_R_BMD);
+ClsnFile gYajirusiLCollisionFile(ASSET_YAJIRUSI_L_KCL);
+ClsnFile gYajirusiRCollisionFile(ASSET_YAJIRUSI_R_KCL);
+ArrowSignAssets sYajirusiAssets[2] = {
     {&gYajirusiLModelFile, &gYajirusiLCollisionFile, &gYajirusiLClps},
     {&gYajirusiRModelFile, &gYajirusiRCollisionFile, &gYajirusiRClps},
 };

@@ -1,18 +1,17 @@
 //cpp
-/* Production translation unit for ov012/daObjC0_Switch_c, 8 function(s),
- * .text 0x021111a0..0x02111450.
+/* Production translation unit for ov012/daObjC0_Switch_c, 8 functions.
  *
  * Castle basement switch pillar (profile C0_SWITCH / SWITCH_PILLAR, actor 34).
  * ov012 also has BASEMENT_WATER(35); this class is the pillar, not the water.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov012 0x0211230c  "16daObjC0_Switch_c"
- *   _ZTI  ov012 0x02112300  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (ov002 0x021089ec), so the DIRECT base is
+ * _ZTS _ZTS16daObjC0_Switch_c "16daObjC0_Switch_c"
+ * _ZTI _ZTI16daObjC0_Switch_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ * so the DIRECT base is
  *                           dBgActor_c and nothing else.
- *   _ZTV  ov012 0x02112344  the ADDRESS POINT: V-8 is a zero offset-to-top,
+ * _ZTV _ZTV16daObjC0_Switch_c the ADDRESS POINT: V-8 is a zero offset-to-top,
  *                           V-4 is &_ZTI, V+0 is slot 0 (InitResources,
- *                           0x02111370).
+ * daObjC0_Switch_c::InitResources).
  *   size  0x320             daObjC0_Switch_c_classInit's own literal, which is
  *                           dBgActor_c's own size too: mPressed lives in the
  *                           base's tail padding at 0x31e.
@@ -29,7 +28,7 @@
  * Notes:
  * - dBgW_KcMbg::SetFile and dBgActor_c::IsClsnInRange are header member
  *   calls; their fixed-point parameters are fx32, a plain s32.
- * - data_ov012_021124a8 / 021124a0 are this overlay's BMD/KCL handles,
+ * - gC0SwitchModelFile / 021124a0 are this overlay's BMD/KCL handles,
  *   defined here. sObjC0SwitchClps is the CLPS block this TU does
  *   not own. gSaveBlock is an arm9 shared-flags global.
  */
@@ -42,16 +41,20 @@ enum d_a_obj_c0_switch_AssetId { ASSET_C0_SWITCH_BMD = 0x05a9, ASSET_C0_SWITCH_K
 #include "SharedFilePtr.h"
 #include "SaveBlock.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_c0_switch_ActorId {
+    ACTOR_C0_SWITCH = 34,
+};
+
 /* This TU's two file handles: the switch model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
  * end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov012_021124a8;
-extern ClsnFile data_ov012_021124a0;
+extern ModelFile gC0SwitchModelFile;
+extern ClsnFile gC0SwitchCollisionFile;
 
 /* Stage collision properties owned by d_s_map_ov012.c. */
 extern CLPS_Block sObjC0SwitchClps;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjC0_Switch_c through RTTI,
  * allocation size, vtable identity, and the C0_SWITCH registry profile;
@@ -59,9 +62,9 @@ extern CLPS_Block sObjC0SwitchClps;
  * preserved. Historical alias: daObjC0_Switch_c_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02111424 loads 800 = 0x320 -- the class's own size -- into the inherited
- * fBase_c::operator new; 0x02111434 calls dBgActor_c's C2 and the store at
- * 0x02111440 lays down this class's vptr. The null check is the one `new`
+ * daObjC0_Switch_c_classInit loads 800 = 0x320 -- the class's own size -- into the inherited
+ * fBase_c::operator new, then calls dBgActor_c's C2 and a store
+ * lays down this class's vptr. The null check is the one `new`
  * itself emits. The implicit constructor is what keeps the intervening
  * dBgActor_c construction inlined; declaring a constructor of our own would
  * emit a `bl` the factory does not have. */
@@ -70,8 +73,7 @@ daObjC0_Switch_c *daObjC0_Switch_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* daObjC0_Switch_c::InitResources -- vtable slot 0, ov012 0x02111370.
+/* daObjC0_Switch_c::InitResources -- vtable slot 0.
  *
  * mModel/mMeshCollider/mClsnMat/mAngle.y are dBgActor_c's/dActor_c's own named
  * fields. dExtSimpleModel_c::LoadFile, dExtModel_c::SetFile, dBgW_Kc::LoadFile,
@@ -82,7 +84,7 @@ daObjC0_Switch_c *daObjC0_Switch_c_classInit() {
  * is set -- some other pillar in the group already reported pressed (see
  * OnGroundPounded), so this one starts sunk and pre-flagged. */
 int daObjC0_Switch_c::InitResources() {
-    BMD_File *mdl = dExtSimpleModel_c::LoadFile(data_ov012_021124a8);
+    BMD_File *mdl = dExtSimpleModel_c::LoadFile(gC0SwitchModelFile);
     mModel.SetFile(mdl, 1, -1);
     if (gSaveBlock.file.flags2 & 0x80000) {
         mPos.y -= 0x64000;
@@ -90,12 +92,11 @@ int daObjC0_Switch_c::InitResources() {
     }
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov012_021124a0);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gC0SwitchCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjC0SwitchClps);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::Behavior() {
     IsClsnInRange(0, 0);
@@ -103,24 +104,21 @@ s32 daObjC0_Switch_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov012_021124a8.Release();
-    data_ov012_021124a0.Release();
+    gC0SwitchModelFile.Release();
+    gC0SwitchCollisionFile.Release();
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* daObjC0_Switch_c::OnGroundPounded -- vtable slot 21, ov012 0x0211123c.
+/* daObjC0_Switch_c::OnGroundPounded -- vtable slot 21.
  *
  * mPos.y and mPressed are the same fields InitResources touches.
  * dActor_c::FindWithActorID walks every actor of a given actorID (0x22, this
@@ -135,8 +133,8 @@ void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mPressed = 1;
-    for (dActor_c *p = dActor_c::FindWithActorID(0x22, 0); p != 0;
-         p = dActor_c::FindWithActorID(0x22, p)) {
+    for (dActor_c *p = dActor_c::FindWithActorID(ACTOR_C0_SWITCH, 0); p != 0;
+         p = dActor_c::FindWithActorID(ACTOR_C0_SWITCH, p)) {
         if (p != this) {
             if (((daObjC0_Switch_c *)p)->mPressed) {
                 gSaveBlock.file.flags2 |= 0x80000;
@@ -146,8 +144,7 @@ void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
     }
 }
 /* -------------------------------------------------------------------------- */
-/* ROM ordinals 0 and 1 -- _ZN16daObjC0_Switch_cD1Ev 0x021111a0 size 0x44 and   */
-/* _ZN16daObjC0_Switch_cD0Ev 0x021111e4 size 0x58 -- are NOT written here.      */
+/* _ZN16daObjC0_Switch_cD0Ev daObjC0_Switch_c::~daObjC0_Switch_c size 0x58 -- are NOT written here. */
 /*                                                                             */
 /* The destructor body is INLINE in include/daObjC0_Switch_c.h and declared     */
 /* LAST. Two measurements force that:                                           */
@@ -157,9 +154,9 @@ void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
 /*     never carried.                                                           */
 /* Declaring it last, with the factory's `new` instantiating the class, is      */
 /* what emits the used D1/D0 pair in cartridge order and keeps this TU the      */
-/* vtable's home. The body is empty in the ROM too: D1 at 0x021111a0 stores     */
+/* vtable's home. The body is empty in the ROM too: D1 stores */
 /* the vtable and tail-calls ~dBgActor_c, with no member teardown.              */
 /* -------------------------------------------------------------------------- */
 
-ModelFile data_ov012_021124a8(ASSET_C0_SWITCH_BMD);
-ClsnFile data_ov012_021124a0(ASSET_C0_SWITCH_KCL);
+ModelFile gC0SwitchModelFile(ASSET_C0_SWITCH_BMD);
+ClsnFile gC0SwitchCollisionFile(ASSET_C0_SWITCH_KCL);

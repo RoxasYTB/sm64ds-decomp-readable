@@ -2,15 +2,15 @@
 /**
  * Lethal Lava Land's rolling log (daObjFlMaruta_c).
  *
- * .text 0x02112498..0x021125e0. The volcano flame is the next unit,
+ * The volcano flame is the next unit,
  * src/game/actors/d_a_obj_volcano_cannon.cpp, and does not share a function
- * with this one. The 0x80-byte vtable ends at 0x02114424; the two words
+ * with this one. The 0x80-byte vtable ends; the two words
  * there are the flame's state handlers, not slots of this vtable.
  *
- * _ZTS15daObjFlMaruta_c 0x0211436c. _ZTI15daObjFlMaruta_c 0x02114344,
- * one base daObjMaruta_c at 0x02114350. _ZTV15daObjFlMaruta_c 0x021143a4.
- * Key function is the out-of-line destructor: D1 at 0x02112498, D0 at
- * 0x021124e8, under defer_codegen off. D2 is not in the ROM.
+ * _ZTS15daObjFlMaruta_c. _ZTI15daObjFlMaruta_c,
+ * one base daObjMaruta_c. _ZTV15daObjFlMaruta_c.
+ * Key function is the out-of-line destructor: D1, D0
+ * (daObjFlMaruta_c::~daObjFlMaruta_c), under defer_codegen off. D2 is not in the ROM.
  */
 
 #include "SpawnInfo.h"
@@ -24,9 +24,9 @@
 #include "SharedFilePtr.h"
 #include "ResourceDescriptor.h"
 
-extern CLPS_Block data_ov064_0211bbcc;
-extern "C" const int data_ov022_02112c98[];
-extern "C" const ResourceDescriptor data_ov022_02112c9c;
+extern CLPS_Block sFlMarutaClpsBlock;
+extern "C" const int sFlMarutaMaxRollDistance[];
+extern "C" const ResourceDescriptor sFlMarutaResources;
 
 #pragma defer_codegen off
 
@@ -39,18 +39,18 @@ daObjFlMaruta_c::~daObjFlMaruta_c()
 
 int daObjFlMaruta_c::CleanupResources()
 {
-    return this->CleanupResourcesFrom((ResourceDescriptor *)&data_ov022_02112c9c);
+    return this->CleanupResourcesFrom((ResourceDescriptor *)&sFlMarutaResources);
 }
 
 int daObjFlMaruta_c::Behavior()
 {
     mMeshCollider.SetClipRadius(0x500000);
-    return this->func_ov080_0212714c(data_ov022_02112c98) & 0xff;
+    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff;
 }
 
 int daObjFlMaruta_c::InitResources()
 {
-    return this->InitResourcesFrom((ResourceDescriptor *)&data_ov022_02112c9c);
+    return this->InitResourcesFrom((ResourceDescriptor *)&sFlMarutaResources);
 }
 
 daObjFlMaruta_c *daObjFlMaruta_c_classInit(void) {
@@ -58,12 +58,18 @@ daObjFlMaruta_c *daObjFlMaruta_c_classInit(void) {
 }
 
 /* Definition order is the retail initializer's construction order. */
-ModelFile gFlLogModelFile(0x05fb);
-ClsnFile gFlLogCollisionFile(0x05fc);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjFlMaruta_c_AssetId {
+    ASSET_FL_LOG_BMD = 0x05fb,
+    ASSET_FL_LOG_KCL = 0x05fc
+};
+
+ModelFile gFlLogModelFile(ASSET_FL_LOG_BMD);
+ClsnFile gFlLogCollisionFile(ASSET_FL_LOG_KCL);
 extern "C" {
-extern const int data_ov022_02112c98[1] = {0x7d0000};
-extern const ResourceDescriptor data_ov022_02112c9c = {&gFlLogModelFile, &gFlLogCollisionFile,
-                                                       &data_ov064_0211bbcc};
+extern const int sFlMarutaMaxRollDistance[1] = {0x7d0000};
+extern const ResourceDescriptor sFlMarutaResources = {&gFlLogModelFile, &gFlLogCollisionFile,
+                                                       &sFlMarutaClpsBlock};
 }
 
 extern "C" SpawnInfo<daObjFlMaruta_c> g_profile_FL_MARUTA = {

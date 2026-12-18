@@ -7,7 +7,7 @@
  * one step (60 units), a mega hit sinks all that remain, and reaching the
  * bottom drops coins.
  *
- * BASE: dBgActor_c, direct -- _ZTI11daObjPile_c at ov091 0x0213527c names
+ * BASE: dBgActor_c, direct -- _ZTI11daObjPile_c names
  * _ZTI10dBgActor_c.
  *
  * TWO WITNESSES, and they close on each other:
@@ -32,7 +32,7 @@ struct daObjPile_c : dBgActor_c {
        hit handlers ignore the pile at 0. The other names are placeholders:
        offsets, widths and read/write sites are observed from
        Behavior/OnGroundPounded/OnHitByMegaChar (slots 6/21/27, ov091
-       0x02133738/3648/35d4), not proven semantics. */
+       3648/35d4), not proven semantics. */
     u8 mStepsLeft; /* 0x31e -- 3 when intact, 0 once fully sunk */
     u8 mAttackCooldown; /* 0x31f -- set to 15 by a hit, counted down in Behavior; hits ignored while nonzero */
     u8 mBusy; /* 0x320 -- suppresses OnHitByMegaChar and the coin drops; daWanwan_c sets it to 1 on the stump it spawns */
@@ -58,8 +58,8 @@ struct daObjPile_c : dBgActor_c {
     void OnGroundPounded(dActor_c &other); /* slot 21 */
     void OnHitByMegaChar(daPly_c &player); /* slot 27 */
 
-    /* Non-virtual; coined names. NotifyTagPileGone (ov091 0x02133498) tells
-       the linked KINOKO_TAG its pile is gone. Sink (0x021334b8) drops the
+    /* Non-virtual; coined names. NotifyTagPileGone tells
+       the linked KINOKO_TAG its pile is gone. Sink drops the
        pile one step, or every step when flag is set. flag is int: the callee
        compares the full register. */
     void NotifyTagPileGone();

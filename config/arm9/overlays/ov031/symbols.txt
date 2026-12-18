@@ -8,7 +8,7 @@ _Z38daObjHsBillboard_c_classInit_HS_B_STARv kind:function(arm,size=0x38) addr:0x
 _Z38daObjHsBillboard_c_classInit_HS_Y_STARv kind:function(arm,size=0x38) addr:0x0211137c
 _Z36daObjHsBillboard_c_classInit_HS_STARv kind:function(arm,size=0x38) addr:0x021113b4
 _Z36daObjHsBillboard_c_classInit_HS_MOONv kind:function(arm,size=0x38) addr:0x021113ec
-data_ov031_02111424 kind:data(any) addr:0x02111424
+sHsBillboardModelFiles kind:data(any) addr:0x02111424
 __sinit_d_a_obj_hs_billboard.cpp kind:function(arm,size=0xb8) addr:0x02111434
 .p__sinit_d_a_obj_hs_billboard.cpp kind:data(word) addr:0x021114ec
 sHighSliderMinimapTiles kind:data(any) addr:0x02111500

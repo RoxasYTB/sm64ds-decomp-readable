@@ -10,11 +10,10 @@
  * A LAYER THE TREE DID NOT HAVE. The ROM's RTTI names this class and points it at
  * dBgActor_c; the tree named the base's base for both leaves.
  *
- *   _ZTI13daObjSwdoor_c  ov002 0x021099c0
- *   _ZTS13daObjSwdoor_c  ov002 0x021099cc   "13daObjSwdoor_c"
- *   vtable               ov002 0x021099e4, 32 slots, same count as the base
+ * _ZTS13daObjSwdoor_c "13daObjSwdoor_c"
+ * vtable _ZTV13daObjSwdoor_c, 32 slots, same count as the base
  *   kind                 __si_class_type_info, ONE base, subobject offset 0
- *   base                 dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT IN THREE SLOTS. 0 (InitResources), 3 (CleanupResources) and 6
  * (Behavior) are all null; this class supplies only 9 (Render), 16 (D1) and 17
@@ -43,16 +42,16 @@ struct daObjSwdoor_c : dBgActor_c {
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
-       _ZN13daObjSwdoor_cD1Ev (which does exist out of line, at ov002 0x020bab64,
+       _ZN13daObjSwdoor_cD1Ev (which does exist out of line,,
        still under its func_ov002_ name). An out-of-line declaration here would
        make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjSwdoor_c() {}
 
-    /* Slot 9, ov002 0x020babf0 -- this class's only real slot, so declaring
+    /* Slot 9, daObjSwdoor_c::Render -- this class's only real slot, so declaring
        it out of line makes THIS the key function: the destructor above is
        inline and nothing else was migrated first. Its translation unit is
        src/game/actors/d_a_obj_swdoor.cpp, which picks up _ZTV13daObjSwdoor_c
-       (already delinked data, ov002 0x021099e4) -- same mechanism the
+       (already delinked data, _ZTV13daObjSwdoor_c) -- same mechanism the
        Guragura/Kuruma Render comments describe. */
     s32 Render();
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
