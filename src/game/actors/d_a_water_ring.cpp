@@ -31,7 +31,7 @@
 extern daWater_Ring_c::State sPassedState; /* passed */
 extern daWater_Ring_c::State sActiveState; /* active */
 extern Vector3 data_ov064_0211c3d0; /* the collider offset */
-extern BTA_File data_ov002_0210d6dc; /* the ring's BTA */
+extern BTA_File gWRingBta; /* the ring's BTA */
 
 /* local extern: no shared header declares these. */
 extern "C" {
@@ -208,8 +208,8 @@ int daWater_Ring_c::InitResources() {
         mRingType = 0;
     }
 
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gWRingModelFile.filePtr, data_ov002_0210d6dc);
-    mTextureTransformer.SetFile(data_ov002_0210d6dc, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gWRingModelFile.filePtr, gWRingBta);
+    mTextureTransformer.SetFile(gWRingBta, 0, 0x1000, 0);
 
     mTextureTransformer.speed = 0x1000;
     mScale.x = 0x1000;

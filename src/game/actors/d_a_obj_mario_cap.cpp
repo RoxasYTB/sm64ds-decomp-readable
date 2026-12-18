@@ -1042,7 +1042,7 @@ int daObjMarioCap_c::InitTaken()
  * the hat over (SetNewHatCharacter), plays the animation data_ov002_0210de38
  * and moves to step 2; step 2: removes the cap when that animation has
  * finished. With mTakenStep 0: plays data_ov002_0210de30 when
- * daPly_c::Unk_020c9e5c(8) says 1, and when it has finished removes the cap,
+ * daPly_c::IsInNoControlKind(8) says 1, and when it has finished removes the cap,
  * first spawning a new OBJ_MARIO_CAP at mHomePos if mType is 4. Returns 1. */
 int daObjMarioCap_c::Taken() {
     if (DecIfAbove0_Short(&mStateTimer) == 0) {
@@ -1095,7 +1095,7 @@ int daObjMarioCap_c::Taken() {
     }
 
     if (mAnimStarted == 0) {
-        if (mPlayer->Unk_020c9e5c(8) == 1) {
+        if (mPlayer->IsInNoControlKind(8) == 1) {
             mAnmModel.SetAnim((BCA_File *)data_ov002_0210de30.filePtr, 0x40000000, 0x1000, 0);
             mAnimStarted = 1;
         }

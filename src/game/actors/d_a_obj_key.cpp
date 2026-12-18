@@ -182,7 +182,7 @@ extern int data_0209cef0;
 extern AnimFile *const data_ov089_02132880[];
 /* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
    overlays, and ov055 is the one that names 0x02111b68 unambiguous kind:bss
-   (the func_ov002_020e3e00 precedent for its neighbours 0x02111b64/6c). */
+   (the Player_RenderMirrorReflection precedent for its neighbours 0x02111b64/6c). */
 extern int data_ov055_02111b68;
 }
 extern void func_02012694(unsigned int id, const Vector3 *pos);

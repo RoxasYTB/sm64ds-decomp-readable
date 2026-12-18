@@ -73,7 +73,7 @@ struct SoundObjectCallbackOwner;
 typedef int (SoundObjectCallbackOwner::*SoundObjectCallback)(u16 *);
 
 extern "C" {
-extern SoundObjRow data_ov002_0210c080[]; /* 7 rows; row 7 is the _ZTV12daSoundObj_c header */
+extern SoundObjRow gSoundObjRows[]; /* 7 rows; row 7 is the _ZTV12daSoundObj_c header */
 extern int gSubSoundID;                   /* current sub-sound ID, owned by Sound::PlaySub */
 extern int gMusicVolume;                  /* MUSIC_VOLUME_LSL_12 */
 extern int gSubVolume;                    /* MESSAGE_SOUND_VOLUME_LSL_12 */
@@ -124,10 +124,10 @@ int daSoundObj_c::InitResources()
     if (param1 > 7)
         return 0;
 
-    mSoundID = data_ov002_0210c080[param1].soundID;
-    mVolume = data_ov002_0210c080[param1].volume;
-    mCounterLimit = data_ov002_0210c080[param1].counterLimit;
-    mLoop = data_ov002_0210c080[param1].loop;
+    mSoundID = gSoundObjRows[param1].soundID;
+    mVolume = gSoundObjRows[param1].volume;
+    mCounterLimit = gSoundObjRows[param1].counterLimit;
+    mLoop = gSoundObjRows[param1].loop;
 
     actor = 0;
     current = gSubSoundID;

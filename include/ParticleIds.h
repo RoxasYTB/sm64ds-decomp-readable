@@ -198,8 +198,8 @@ enum ParticleId {
     kPtclKeyTrailB = 0x0b5,             /* daObjKey_c::StateFlyToCenter */
     kPtclKeyTrailC = 0x0b6,             /* daObjKey_c::StateFlyToCenter */
     kPtclLavaBubbles = 0x0b7,           /* daObjLava_c::Behavior */
-    kPtclClimbTree = 0x0b9,             /* func_ov002_020cb474 */
-    kPtclClimbTreeSnow = 0x0ba,         /* func_ov002_020cb474 */
+    kPtclClimbTree = 0x0b9,             /* SpawnClimbSlideParticle */
+    kPtclClimbTreeSnow = 0x0ba,         /* SpawnClimbSlideParticle */
     kPtclUpdownLiftBreak = 0x0bb,       /* daObjRotateUpdownLift_c::Kill */
     kPtclUnderwaterAmbient = 0x0bc,     /* dCamera_c::Behavior */
     kPtclPlayerBurnA = 0x0bd,           /* daPly_c::St_BurnLava_Main */
@@ -227,7 +227,7 @@ enum ParticleId {
     kPtclDizzyStars = 0x0d6,            /* daPly_c::UpdateDizzyStars */
     kPtclRunningDust = 0x0da,           /* Particle::RunningSlidingDustAt */
     kPtclBigSplash = 0x0dd,             /* Particle::System::NewBigSplash */
-    kPtclShallowWaterLand = 0x0de,      /* func_ov002_020d1f78 */
+    kPtclShallowWaterLand = 0x0de,      /* UpdateCarryWalkAnim */
     kPtclSplash = 0x0df,                /* Particle::System::NewSplash */
     kPtclShellRideTrail = 0x0e0,        /* daShl_c::UpdateRideTrail */
     kPtclShellRideLava = 0x0e1,         /* daShl_c::UpdateRideTrail */
@@ -313,8 +313,8 @@ enum ParticleId {
     kPtclDeathB = 0x13b,                /* daEykn_c::CheckAttacks */
     kPtclYoshiFireA = 0x13c,            /* daPly_c::St_YoshiPower_Main */
     kPtclYoshiFireB = 0x13d,            /* daPly_c::St_YoshiPower_Main */
-    kPtclTongueHitA = 0x13e,            /* daPly_c::func_ov002_020d6998 */
-    kPtclTongueHitB = 0x13f             /* daPly_c::func_ov002_020d6998 */
+    kPtclTongueHitA = 0x13e,            /* daPly_c::CheckTongueHit */
+    kPtclTongueHitB = 0x13f             /* daPly_c::CheckTongueHit */
 };
 
 #endif

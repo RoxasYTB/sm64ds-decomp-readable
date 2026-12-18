@@ -555,7 +555,7 @@ s32 dMap_c::Behavior() {
 
     if (gSceneFader->IsAtStart() != 0 && !(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING) &&
         data_0209d4b0 == 0 && gCameraPressState[gLocalPlayerId] == 0 &&
-        player->Unk_020ca8f8() != 1) {
+        player->GetCameraZoomState() != 1) {
         u8 touching;
 
         if (this->mTouchCircleTimer != 0) {

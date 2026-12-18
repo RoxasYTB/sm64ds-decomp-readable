@@ -827,7 +827,7 @@
       "source": "0x0213c388",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d914",
+      "symbol": "gYajirusiLClps",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d914"
@@ -857,7 +857,7 @@
       "source": "0x0213c394",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d734",
+      "symbol": "gYajirusiRClps",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d734"

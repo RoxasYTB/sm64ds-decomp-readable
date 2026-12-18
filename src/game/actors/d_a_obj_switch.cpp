@@ -39,7 +39,7 @@ extern "C" {
 extern u32 gNextActorUpdateMask;
 extern signed char gCurrentSublevel;
 extern ModelFile gStarBoxModelFile;
-extern daObjSwitch_c::Resources data_ov002_021098e8[];
+extern daObjSwitch_c::Resources gSwitchResources[];
 extern daObjSwitch_c::StateEntry data_ov002_0210e00c[];
 extern ModelFile data_ov002_0210dfd4;
 extern ClsnFile data_ov002_0210dfc4;
@@ -144,15 +144,15 @@ int daObjSwitch_c::InitResources()
     }
 
     idx = mResourceIdx;
-    f = dExtSimpleModel_c::LoadFile(*data_ov002_021098e8[idx].model);
+    f = dExtSimpleModel_c::LoadFile(*gSwitchResources[idx].model);
     mModel.SetFile((BMD_File *)f, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnMatrix();
 
     idx = mResourceIdx;
-    f = dBgW_Kc::LoadFile(*data_ov002_021098e8[idx].collision);
+    f = dBgW_Kc::LoadFile(*gSwitchResources[idx].collision);
     mMeshCollider.SetFile((KCL_File *)(f), mClsnMat, 0x199, mAngle.y,
-                          *data_ov002_021098e8[idx].clps);
+                          *gSwitchResources[idx].clps);
 
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
@@ -251,8 +251,8 @@ int daObjSwitch_c::CleanupResources()
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_021098e8[mResourceIdx].model->Release();
-    data_ov002_021098e8[mResourceIdx].collision->Release();
+    gSwitchResources[mResourceIdx].model->Release();
+    gSwitchResources[mResourceIdx].collision->Release();
     if (IsStarSwitch(this)) {
         UnloadSilverStarAndNumber();
         gStarBoxModelFile.Release();
@@ -427,7 +427,7 @@ int daObjSwitch_c::FindTargetStar() {
     return 0;
 }
 
-/* The four file-scope handles, by Resources entry at data_ov002_021098e8:
+/* The four file-scope handles, by Resources entry at gSwitchResources:
  *   dfd4/dfc4  entry 0's model and collision (files 0x45c, 0x45d)
  *   dfcc/dfbc  entry 1's model and collision (files 0x48f, 0x490)
  * Their constructors and the destructor registrations make mwcc emit this TU's

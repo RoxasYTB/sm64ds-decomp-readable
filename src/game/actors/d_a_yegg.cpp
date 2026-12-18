@@ -80,8 +80,8 @@ extern const s16 sEggWobbleDirections[];
    clash with these. */
 
 extern int func_02035638(dBgCh_Actr *clsn);
-extern ModelFile data_ov002_0210e7d8;
-extern ModelFile data_ov002_0210e3a0;
+extern ModelFile gYoshiEggModelFile;
+extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const sEggModelFiles[2];
 extern int Math_Function_0203b14c(void *ptr, int target, int rate, int limit, int step);
 }
@@ -1314,8 +1314,8 @@ Entry sYeggStates[4] = {
 
 /* The two egg models, normal then the other variant. */
 SharedFilePtr *const sEggModelFiles[2] = {
-    &data_ov002_0210e7d8,
-    &data_ov002_0210e3a0,
+    &gYoshiEggModelFile,
+    &gYoshiCubeEggModelFile,
 };
 
 /* Initialized data this file is the only complete referrer for. */

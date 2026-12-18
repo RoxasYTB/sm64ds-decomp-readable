@@ -33,7 +33,7 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
-extern CLPS_Block data_ov002_0210d7d4;
+extern CLPS_Block gPathLiftClps;
 extern signed char gCurrentSublevel;
 extern unsigned char gGameMode;
 
@@ -58,7 +58,7 @@ int daObjPathLift_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov100_02148a5c), mClsnMat, 0x1000, mAngle.y,
-                          data_ov002_0210d7d4);
+                          gPathLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = 0xa000;
     mHorzSpeed = mPathSpeed;

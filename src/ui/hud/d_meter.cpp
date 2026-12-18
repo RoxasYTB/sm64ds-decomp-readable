@@ -179,36 +179,36 @@ OamAttr *OAM::HEALTH_METERS[9] = {
 };
 
 extern "C" {
-extern OamAttr data_ov002_0210d588;
-extern OamAttr data_ov002_0210d558;
-extern OamAttr data_ov002_0210d548;
-extern OamAttr data_ov002_0210d5b8;
-extern OamAttr data_ov002_0210d528;
-extern OamAttr data_ov002_0210d570;
-extern OamAttr data_ov002_0210d518;
-extern OamAttr data_ov002_0210d5a0;
-extern OamAttr data_ov002_0210d538;
-extern OamAttr data_ov002_0210d4a8;
-extern OamAttr data_ov002_0210d478;
-extern OamAttr data_ov002_0210d468;
-extern OamAttr data_ov002_0210d4d8;
-extern OamAttr data_ov002_0210d448;
-extern OamAttr data_ov002_0210d490;
-extern OamAttr data_ov002_0210d438;
-extern OamAttr data_ov002_0210d4c0;
-extern OamAttr data_ov002_0210d458;
+extern OamAttr gHealthMeterEs0;
+extern OamAttr gHealthMeterEs1;
+extern OamAttr gHealthMeterEs2;
+extern OamAttr gHealthMeterEs3;
+extern OamAttr gHealthMeterEs4;
+extern OamAttr gHealthMeterEs5;
+extern OamAttr gHealthMeterEs6;
+extern OamAttr gHealthMeterEs7;
+extern OamAttr gHealthMeterEs8;
+extern OamAttr gHealthMeterFrIt0;
+extern OamAttr gHealthMeterFrIt1;
+extern OamAttr gHealthMeterFrIt2;
+extern OamAttr gHealthMeterFrIt3;
+extern OamAttr gHealthMeterFrIt4;
+extern OamAttr gHealthMeterFrIt5;
+extern OamAttr gHealthMeterFrIt6;
+extern OamAttr gHealthMeterFrIt7;
+extern OamAttr gHealthMeterFrIt8;
 }
 
 OamAttr *OAM::HEALTH_METERS_ES[9] = {
-    &data_ov002_0210d588, &data_ov002_0210d558, &data_ov002_0210d548,
-    &data_ov002_0210d5b8, &data_ov002_0210d528, &data_ov002_0210d570,
-    &data_ov002_0210d518, &data_ov002_0210d5a0, &data_ov002_0210d538,
+    &gHealthMeterEs0, &gHealthMeterEs1, &gHealthMeterEs2,
+    &gHealthMeterEs3, &gHealthMeterEs4, &gHealthMeterEs5,
+    &gHealthMeterEs6, &gHealthMeterEs7, &gHealthMeterEs8,
 };
 
 OamAttr *OAM::HEALTH_METERS_FR_IT[9] = {
-    &data_ov002_0210d4a8, &data_ov002_0210d478, &data_ov002_0210d468,
-    &data_ov002_0210d4d8, &data_ov002_0210d448, &data_ov002_0210d490,
-    &data_ov002_0210d438, &data_ov002_0210d4c0, &data_ov002_0210d458,
+    &gHealthMeterFrIt0, &gHealthMeterFrIt1, &gHealthMeterFrIt2,
+    &gHealthMeterFrIt3, &gHealthMeterFrIt4, &gHealthMeterFrIt5,
+    &gHealthMeterFrIt6, &gHealthMeterFrIt7, &gHealthMeterFrIt8,
 };
 
 /* Palette-bank offsets indexed by the health shown. */

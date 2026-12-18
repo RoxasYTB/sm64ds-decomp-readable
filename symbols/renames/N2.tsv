@@ -1,0 +1,1194 @@
+module	addr	old	new	evidence
+ov002	0x0211013c	data_ov002_0211013c	St_Walk	state record {St_Walk_Init, St_Walk_Main, 0} (its definition)
+ov002	0x02110184	data_ov002_02110184	St_TurnAround	state record {St_TurnAround_Init, St_TurnAround_Main, 0} (its definition)
+ov002	0x0211019c	data_ov002_0211019c	St_Jump	state record {St_Jump_Init, St_Jump_Main, 0} (its definition)
+ov002	0x021101b4	data_ov002_021101b4	St_Fall	state record {St_Fall_Init, St_Fall_Main, 0} (its definition)
+ov002	0x021101e4	data_ov002_021101e4	St_SideFlip	state record {St_SideFlip_Init, St_SideFlip_Main, 0} (its definition)
+ov002	0x021101fc	data_ov002_021101fc	St_SlideKickRecover	state record {St_SlideKickRecover_Init, St_SideFlip_Main, 0} (its definition)
+ov002	0x02110214	data_ov002_02110214	St_Fly	state record {St_Fly_Init, St_Fly_Main, 0} (its definition)
+ov002	0x02110274	data_ov002_02110274	St_WindCarry	state record {St_WindCarry_Init, St_WindCarry_Main, 0} (its definition)
+ov002	0x0211028c	data_ov002_0211028c	St_Balloon	state record {St_Balloon_Init, St_Balloon_Main, St_Balloon_Cleanup} (its definition)
+ov002	0x021102bc	data_ov002_021102bc	St_TornadoSpin	state record {St_TornadoSpin_Init, St_TornadoSpin_Main, 0} (its definition)
+ov002	0x021102d4	data_ov002_021102d4	St_Cannon	state record {St_Cannon_Init, St_Cannon_Main, St_Cannon_Cleanup} (its definition)
+ov002	0x02110304	data_ov002_02110304	St_Shell	state record {St_Shell_Init, St_Shell_Main, St_Shell_Cleanup} (its definition)
+ov002	0x0211031c	data_ov002_0211031c	St_StomachSlide	state record {St_StomachSlide_Init, St_StomachSlide_Main, 0} (its definition)
+ov002	0x02110334	data_ov002_02110334	St_ButtSlide	state record {St_ButtSlide_Init, St_ButtSlide_Main, 0} (its definition)
+ov002	0x02110364	data_ov002_02110364	St_HoldLight	state record {St_HoldLight_Init, St_HoldLight_Main, St_HoldLight_Cleanup} (its definition)
+ov002	0x02110394	data_ov002_02110394	St_HoldHeavy	state record {St_HoldHeavy_Init, St_HoldHeavy_Main, 0} (its definition)
+ov002	0x021103ac	data_ov002_021103ac	St_WallSlide	state record {St_WallSlide_Init, St_WallSlide_Main, 0} (its definition)
+ov002	0x021103dc	data_ov002_021103dc	St_WallJump	state record {St_WallJump_Init, St_WallJump_Main, 0} (its definition)
+ov002	0x021103f4	data_ov002_021103f4	St_SlopeJump	state record {St_SlopeJump_Init, St_SlopeJump_Main, 0} (its definition)
+ov002	0x02110424	data_ov002_02110424	St_Land	state record {St_Land_Init, St_Land_Main, 0} (its definition)
+ov002	0x0211043c	data_ov002_0211043c	St_OnWall	state record {St_OnWall_Init, St_OnWall_Main, 0} (its definition)
+ov002	0x02110454	data_ov002_02110454	St_Spin	state record {St_Spin_Init, St_Spin_Main, St_Spin_Cleanup} (its definition)
+ov002	0x02110484	data_ov002_02110484	St_CrazedCrate	state record {St_CrazedCrate_Init, St_CrazedCrate_Main, St_CrazedCrate_Cleanup} (its definition)
+ov002	0x0211049c	data_ov002_0211049c	St_WaitQuicksand	state record {St_WaitQuicksand_Init, St_WaitQuicksand_Main, 0} (its definition)
+ov002	0x021104cc	data_ov002_021104cc	St_JumpQuicksand	state record {St_JumpQuicksand_Init, St_JumpQuicksand_Main, 0} (its definition)
+ov002	0x021104e4	data_ov002_021104e4	St_Crouch	state record {St_Crouch_Init, St_Crouch_Main, 0} (its definition)
+ov002	0x02110514	data_ov002_02110514	St_Crawl	state record {St_Crawl_Init, St_Crawl_Main, 0} (its definition)
+ov002	0x0211052c	data_ov002_0211052c	St_BackFlip	state record {St_BackFlip_Init, St_SideFlip_Main, 0} (its definition)
+ov002	0x0211055c	data_ov002_0211055c	St_LongJump	state record {St_LongJump_Init, St_LongJump_Main, 0} (its definition)
+ov002	0x02110574	data_ov002_02110574	St_PunchKick	state record {St_PunchKick_Init, St_PunchKick_Main, 0} (its definition)
+ov002	0x021105a4	data_ov002_021105a4	St_GroundPound	state record {St_GroundPound_Init, St_GroundPound_Main, St_GroundPound_Cleanup} (its definition)
+ov002	0x021105bc	data_ov002_021105bc	St_Dive	state record {St_Dive_Init, St_StomachSlide_Main, 0} (its definition)
+ov002	0x021105d4	data_ov002_021105d4	St_Throw	state record {St_Throw_Init, St_Throw_Main, 0} (its definition)
+ov002	0x021105ec	data_ov002_021105ec	St_GrabBowserTail	state record {St_GrabBowserTail_Init, St_GrabBowserTail_Main, St_GrabBowserTail_Cleanup} (its definition)
+ov002	0x02110604	data_ov002_02110604	St_SwingPlayer	state record {St_SwingPlayer_Init, St_SwingPlayer_Main, St_SwingPlayer_Cleanup} (its definition)
+ov002	0x0211061c	data_ov002_0211061c	St_SweepKick	state record {St_SweepKick_Init, St_SweepKick_Main, 0} (its definition)
+ov002	0x02110634	data_ov002_02110634	St_SlideKick	state record {St_SlideKick_Init, St_SlideKick_Main, 0} (its definition)
+ov002	0x0211064c	data_ov002_0211064c	St_CameraZoom	state record {St_CameraZoom_Init, St_CameraZoom_Main, St_CameraZoom_Cleanup} (its definition)
+ov002	0x02110664	data_ov002_02110664	St_Null	state record {St_Null_Init, St_Null_Main, St_Null_Cleanup} (its definition)
+ov002	0x0211067c	data_ov002_0211067c	St_Swim	state record {St_Swim_Init, St_Swim_Main, St_Swim_Cleanup} (its definition)
+ov002	0x02110694	data_ov002_02110694	St_WaterJump	state record {St_WaterJump_Init, St_SideFlip_Main, 0} (its definition)
+ov002	0x021106ac	data_ov002_021106ac	St_MetalWaterGround	state record {St_MetalWaterGround_Init, St_MetalWaterGround_Main, St_Swim_Cleanup} (its definition)
+ov002	0x021106c4	data_ov002_021106c4	St_MetalWaterWater	state record {St_MetalWaterWater_Init, St_MetalWaterWater_Main, St_Swim_Cleanup} (its definition)
+ov002	0x021106dc	data_ov002_021106dc	St_Climb	state record {St_Climb_Init, St_Climb_Main, St_Climb_Cleanup} (its definition)
+ov002	0x021106f4	data_ov002_021106f4	St_Headstand	state record {St_Headstand_Init, St_Headstand_Main, St_Climb_Cleanup} (its definition)
+ov002	0x0211070c	data_ov002_0211070c	St_ClimbJump	state record {St_WallJump_Init, St_WallJump_Main, 0} (its definition); entered from St_Climb_Main on B: the jump off a pole/tree (021103dc, the same handlers, is entered from St_WallSlide_Main)
+ov002	0x02110724	data_ov002_02110724	St_HeadstandJump	state record {St_HeadstandJump_Init, St_SideFlip_Main, 0} (its definition)
+ov002	0x0210ffec	data_ov002_0210ffec	St_LedgeHang	state record {St_LedgeHang_Init, St_LedgeHang_Main, St_LedgeHang_Cleanup} (its definition)
+ov002	0x02110004	data_ov002_02110004	St_LedgeGrab	state record {St_LedgeGrab_Init, St_LedgeGrab_Main, 0} (its definition)
+ov002	0x0211001c	data_ov002_0211001c	St_CeilingGrate	state record {St_CeilingGrate_Init, St_CeilingGrate_Main, 0} (its definition)
+ov002	0x02110034	data_ov002_02110034	St_YoshiPower	state record {St_YoshiPower_Init, St_YoshiPower_Main, St_YoshiPower_Cleanup} (its definition)
+ov002	0x0211004c	data_ov002_0211004c	St_Swallow	state record {St_Swallow_Init, St_Swallow_Main, 0} (its definition)
+ov002	0x02110064	data_ov002_02110064	St_InYoshiMouth	state record {St_InYoshiMouth_Init, St_InYoshiMouth_Main, St_InYoshiMouth_Cleanup} (its definition)
+ov002	0x0211007c	data_ov002_0211007c	St_SmallLaunchUp	state record {St_SmallLaunchUp_Init, St_SmallLaunchUp_Main, 0} (its definition)
+ov002	0x02110094	data_ov002_02110094	St_Hurt	state record {St_Hurt_Init, St_Hurt_Main, St_Hurt_Cleanup} (its definition)
+ov002	0x021100ac	data_ov002_021100ac	St_HurtWater	state record {St_HurtWater_Init, St_HurtWater_Main, 0} (its definition)
+ov002	0x021100c4	data_ov002_021100c4	St_Electrocute	state record {St_Electrocute_Init, St_Electrocute_Main, 0} (its definition)
+ov002	0x021100dc	data_ov002_021100dc	St_BurnFire	state record {St_BurnFire_Init, St_BurnFire_Main, 0} (its definition)
+ov002	0x021100f4	data_ov002_021100f4	St_BurnLava	state record {St_BurnLava_Init, St_BurnLava_Main, 0} (its definition)
+ov002	0x0211010c	data_ov002_0211010c	St_DeadHit	state record {St_DeadHit_Init, St_DeadHit_Main, 0} (its definition)
+ov002	0x02110124	data_ov002_02110124	St_DeadPit	state record {St_DeadPit_Init, St_DeadPit_Main, 0} (its definition)
+ov002	0x0211016c	data_ov002_0211016c	St_Grabbed	state record {St_Grabbed_Init, St_Grabbed_Main, St_Grabbed_Cleanup} (its definition)
+ov002	0x021101cc	data_ov002_021101cc	St_Thrown	state record {St_Thrown_Init, St_Thrown_Main, St_Thrown_Cleanup} (its definition)
+ov002	0x0211022c	data_ov002_0211022c	St_NoControl	state record {St_NoControl_Init, St_NoControl_Main, St_NoControl_Cleanup} (its definition)
+ov002	0x0211025c	data_ov002_0211025c	St_DebugFly	state record {St_DebugFly_Init, St_DebugFly_Main, 0} (its definition)
+ov002	0x021102a4	data_ov002_021102a4	St_Teleport	state record {St_Teleport_Init, St_Teleport_Main, 0} (its definition)
+ov002	0x021102ec	data_ov002_021102ec	St_Squish	state record {St_Squish_Init, St_Squish_Main, St_Squish_Cleanup} (its definition)
+ov002	0x0211034c	data_ov002_0211034c	St_DizzyStars	state record {St_DizzyStars_Init, St_DizzyStars_Main, St_DizzyStars_Cleanup} (its definition)
+ov002	0x0211037c	data_ov002_0211037c	St_Bonk	state record {St_Bonk_Init, St_Bonk_Main, 0} (its definition)
+ov002	0x021103c4	data_ov002_021103c4	St_BowserEarthquake	state record {St_BowserEarthquake_Init, St_BowserEarthquake_Main, 0} (its definition)
+ov002	0x0211040c	data_ov002_0211040c	St_StuckInGround	state record {St_StuckInGround_Init, St_StuckInGround_Main, 0} (its definition)
+ov002	0x0211046c	data_ov002_0211046c	St_Talk	state record {St_Talk_Init, St_Talk_Main, St_Talk_Cleanup} (its definition)
+ov002	0x021104b4	data_ov002_021104b4	St_LevelEnter	state record {St_LevelEnter_Init, St_LevelEnter_Main, St_LevelEnter_Cleanup} (its definition)
+ov002	0x021104fc	data_ov002_021104fc	St_Respawn	state record {St_Respawn_Init, St_Respawn_Main, 0} (its definition)
+ov002	0x02110544	data_ov002_02110544	St_OpeningWakeUp	state record {St_OpeningWakeUp_Init, St_OpeningWakeUp_Main, 0} (its definition)
+ov002	0x0211058c	data_ov002_0211058c	St_EndingFly	state record {St_EndingFly_Init, St_EndingFly_Main, 0} (its definition)
+ov002	0x0210e6f8	data_ov002_0210e6f8	gBMarioAllModelFile	file data/player/b_mario_all.bmd (ASSET_B_MARIO_ALL_BMD), its constructor argument
+ov002	0x0210e648	data_ov002_0210e648	gBMarioBodyModelFile	file data/player/b_mario_body.bmd (ASSET_B_MARIO_BODY_BMD), its constructor argument
+ov002	0x0210eae8	data_ov002_0210eae8	gBMarioHeadCapModelFile	file data/player/b_mario_head_cap.bmd (ASSET_B_MARIO_HEAD_CAP_BMD), its constructor argument
+ov002	0x0210eb20	data_ov002_0210eb20	gLuigiHeadCapModelFile	ARCHIVE/arc0.narc file data/player/luigi_head_cap.bmd (id 0x807e), its constructor argument
+ov002	0x0210eb00	data_ov002_0210eb00	gLuigiHeadNocapModelFile	ARCHIVE/arc0.narc file data/player/luigi_head_nocap.bmd (id 0x807f), its constructor argument
+ov002	0x0210ebb8	data_ov002_0210ebb8	gLuigiModelModelFile	ARCHIVE/arc0.narc file data/player/luigi_model.bmd (id 0x8080), its constructor argument
+ov002	0x0210e690	data_ov002_0210e690	gMarioHeadCapModelFile	ARCHIVE/arc0.narc file data/player/mario_head_cap.bmd (id 0x8081), its constructor argument
+ov002	0x0210ec38	data_ov002_0210ec38	gMarioHeadNocapModelFile	ARCHIVE/arc0.narc file data/player/mario_head_nocap.bmd (id 0x8082), its constructor argument
+ov002	0x0210ec50	data_ov002_0210ec50	gMarioModelModelFile	ARCHIVE/arc0.narc file data/player/mario_model.bmd (id 0x8083), its constructor argument
+ov002	0x0210e758	data_ov002_0210e758	gWarioHeadCapModelFile	ARCHIVE/arc0.narc file data/player/wario_head_cap.bmd (id 0x80b8), its constructor argument
+ov002	0x0210e790	data_ov002_0210e790	gWarioHeadNocapModelFile	ARCHIVE/arc0.narc file data/player/wario_head_nocap.bmd (id 0x80b9), its constructor argument
+ov002	0x0210e780	data_ov002_0210e780	gWarioMetalModelModelFile	file data/player/wario_metal_model.bmd (ASSET_WARIO_METAL_MODEL_BMD), its constructor argument
+ov002	0x0210ec60	data_ov002_0210ec60	gWarioModelModelFile	ARCHIVE/arc0.narc file data/player/wario_model.bmd (id 0x80ba), its constructor argument
+ov002	0x0210e7b0	data_ov002_0210e7b0	gWingModelModelFile	ARCHIVE/arc0.narc file data/player/wing_model.bmd (id 0x80bd), its constructor argument
+ov002	0x0210e3a0	data_ov002_0210e3a0	gYoshiCubeEggModelFile	ARCHIVE/arc0.narc file data/player/yoshi_cube_egg.bmd (id 0x80c0), its constructor argument
+ov002	0x0210e7d8	data_ov002_0210e7d8	gYoshiEggModelFile	ARCHIVE/arc0.narc file data/player/yoshi_egg.bmd (id 0x80c1), its constructor argument
+ov002	0x0210e7a8	data_ov002_0210e7a8	gYoshiHeadModelFile	ARCHIVE/arc0.narc file data/player/yoshi_head.bmd (id 0x80c2), its constructor argument
+ov002	0x0210e7f0	data_ov002_0210e7f0	gYoshiHeadFillModelFile	ARCHIVE/arc0.narc file data/player/yoshi_head_fill.bmd (id 0x80c3), its constructor argument
+ov002	0x0210e818	data_ov002_0210e818	gYoshiModelModelFile	ARCHIVE/arc0.narc file data/player/yoshi_model.bmd (id 0x80c4), its constructor argument
+ov002	0x0210e490	data_ov002_0210e490	g2jmp1AnimationFile	ARCHIVE/arc0.narc file data/player/2jmp1.bca (id 0x801d), its constructor argument
+ov002	0x0210e838	data_ov002_0210e838	g2jmp2AnimationFile	ARCHIVE/arc0.narc file data/player/2jmp2.bca (id 0x801e), its constructor argument
+ov002	0x0210e848	data_ov002_0210e848	g2jmpedAnimationFile	ARCHIVE/arc0.narc file data/player/2jmped.bca (id 0x801f), its constructor argument
+ov002	0x0210e4b0	data_ov002_0210e4b0	gLRunAnimationFile	ARCHIVE/arc0.narc file data/player/L_run.bca (id 0x8020), its constructor argument
+ov002	0x0210eaa0	data_ov002_0210eaa0	gLWaitAnimationFile	ARCHIVE/arc0.narc file data/player/L_wait.bca (id 0x8029), its constructor argument
+ov002	0x0210ea50	data_ov002_0210ea50	gLWalkAnimationFile	ARCHIVE/arc0.narc file data/player/L_walk.bca (id 0x802a), its constructor argument
+ov002	0x0210ebe0	data_ov002_0210ebe0	gWCarryLostAnimationFile	ARCHIVE/arc0.narc file data/player/W_carry_lost.bca (id 0x802b), its constructor argument
+ov002	0x0210e4f0	data_ov002_0210e4f0	gWCarryPoseAnimationFile	ARCHIVE/arc0.narc file data/player/W_carry_pose.bca (id 0x802c), its constructor argument
+ov002	0x0210e4c8	data_ov002_0210e4c8	gWCarryStartAnimationFile	ARCHIVE/arc0.narc file data/player/W_carry_start.bca (id 0x802d), its constructor argument
+ov002	0x0210eb30	data_ov002_0210eb30	gWCarryThrowAnimationFile	ARCHIVE/arc0.narc file data/player/W_carry_throw.bca (id 0x802e), its constructor argument
+ov002	0x0210e510	data_ov002_0210e510	gWCarryWaitAnimationFile	ARCHIVE/arc0.narc file data/player/W_carry_wait.bca (id 0x802f), its constructor argument
+ov002	0x0210eab8	data_ov002_0210eab8	gWGswingEndAnimationFile	ARCHIVE/arc0.narc file data/player/W_gswing_end.bca (id 0x8030), its constructor argument
+ov002	0x0210ead0	data_ov002_0210ead0	gWGswingPoseAnimationFile	ARCHIVE/arc0.narc file data/player/W_gswing_pose.bca (id 0x8031), its constructor argument
+ov002	0x0210eac0	data_ov002_0210eac0	gWGswingStartAnimationFile	ARCHIVE/arc0.narc file data/player/W_gswing_start.bca (id 0x8032), its constructor argument
+ov002	0x0210e9f0	data_ov002_0210e9f0	gWGswingThrowAnimationFile	ARCHIVE/arc0.narc file data/player/W_gswing_throw.bca (id 0x8033), its constructor argument
+ov002	0x0210e668	data_ov002_0210e668	gWRunAnimationFile	ARCHIVE/arc0.narc file data/player/W_run.bca (id 0x8034), its constructor argument
+ov002	0x0210eb28	data_ov002_0210eb28	gWWaitAnimationFile	ARCHIVE/arc0.narc file data/player/W_wait.bca (id 0x803b), its constructor argument
+ov002	0x0210e638	data_ov002_0210e638	gWWalkAnimationFile	ARCHIVE/arc0.narc file data/player/W_walk.bca (id 0x803c), its constructor argument
+ov002	0x0210e688	data_ov002_0210e688	gYEatAnimationFile	ARCHIVE/arc0.narc file data/player/Y_eat.bca (id 0x803d), its constructor argument
+ov002	0x0210eb40	data_ov002_0210eb40	gYEatFailAnimationFile	ARCHIVE/arc0.narc file data/player/Y_eat_fail.bca (id 0x803e), its constructor argument
+ov002	0x0210e630	data_ov002_0210e630	gYEatOutAnimationFile	ARCHIVE/arc0.narc file data/player/Y_eat_out.bca (id 0x803f), its constructor argument
+ov002	0x0210e930	data_ov002_0210e930	gYEatSuccessAnimationFile	ARCHIVE/arc0.narc file data/player/Y_eat_success.bca (id 0x8040), its constructor argument
+ov002	0x0210e3d0	data_ov002_0210e3d0	gYEntryWaitAnimationFile	ARCHIVE/arc0.narc file data/player/Y_entry_wait.bca (id 0x8041), its constructor argument
+ov002	0x0210eb80	data_ov002_0210eb80	gYEntryWaitEndAnimationFile	ARCHIVE/arc0.narc file data/player/Y_entry_wait_end.bca (id 0x8042), its constructor argument
+ov002	0x0210eb88	data_ov002_0210eb88	gYHeadEatAnimationFile	ARCHIVE/arc0.narc file data/player/Y_head_eat.bca (id 0x8043), its constructor argument
+ov002	0x0210e6c0	data_ov002_0210e6c0	gYHeadEatFailAnimationFile	ARCHIVE/arc0.narc file data/player/Y_head_eat_fail.bca (id 0x8044), its constructor argument
+ov002	0x0210e3d8	data_ov002_0210e3d8	gYHeadEatOutAnimationFile	ARCHIVE/arc0.narc file data/player/Y_head_eat_out.bca (id 0x8045), its constructor argument
+ov002	0x0210eb98	data_ov002_0210eb98	gYHeadEatSuccessAnimationFile	ARCHIVE/arc0.narc file data/player/Y_head_eat_success.bca (id 0x8046), its constructor argument
+ov002	0x0210e6c8	data_ov002_0210e6c8	gYLayEggAnimationFile	ARCHIVE/arc0.narc file data/player/Y_lay_egg.bca (id 0x8047), its constructor argument
+ov002	0x0210e3f8	data_ov002_0210e3f8	gYRunAnimationFile	ARCHIVE/arc0.narc file data/player/Y_run.bca (id 0x8048), its constructor argument
+ov002	0x0210e628	data_ov002_0210e628	gYVsHandUpAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_hand_up.bca (id 0x8419), its constructor argument
+ov002	0x0210e700	data_ov002_0210e700	gYVsHandupWaitAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_handup_wait.bca (id 0x841a), its constructor argument
+ov002	0x0210ebe8	data_ov002_0210ebe8	gYVsLoseAAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_lose_A.bca (id 0x841b), its constructor argument
+ov002	0x0210ebf0	data_ov002_0210ebf0	gYVsLoseBAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_lose_B.bca (id 0x841c), its constructor argument
+ov002	0x0210e710	data_ov002_0210e710	gYVsLoseCAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_lose_C.bca (id 0x841d), its constructor argument
+ov002	0x0210e3a8	data_ov002_0210e3a8	gYVsWait1PAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_1P.bca (id 0x841e), its constructor argument
+ov002	0x0210ebf8	data_ov002_0210ebf8	gYVsWait1PEndAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_1P_end.bca (id 0x841f), its constructor argument
+ov002	0x0210e718	data_ov002_0210e718	gYVsWait2PAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_2P.bca (id 0x8420), its constructor argument
+ov002	0x0210ec08	data_ov002_0210ec08	gYVsWait2PEndAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_2P_end.bca (id 0x8421), its constructor argument
+ov002	0x0210e720	data_ov002_0210e720	gYVsWait3PAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_3P.bca (id 0x8422), its constructor argument
+ov002	0x0210ec20	data_ov002_0210ec20	gYVsWait3PEndAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_3P_end.bca (id 0x8423), its constructor argument
+ov002	0x0210e410	data_ov002_0210e410	gYVsWait4PAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_4P.bca (id 0x8424), its constructor argument
+ov002	0x0210e260	data_ov002_0210e260	gYVsWait4PEndAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_wait_4P_end.bca (id 0x8425), its constructor argument
+ov002	0x0210e730	data_ov002_0210e730	gYVsWinWaitAnimationFile	ARCHIVE/en1.narc file data/player/Y_vs_win_wait.bca (id 0x8426), its constructor argument
+ov002	0x0210ec30	data_ov002_0210ec30	gYWaitAnimationFile	ARCHIVE/arc0.narc file data/player/Y_wait.bca (id 0x8050), its constructor argument
+ov002	0x0210e418	data_ov002_0210e418	gYWalkAnimationFile	ARCHIVE/arc0.narc file data/player/Y_walk.bca (id 0x8051), its constructor argument
+ov002	0x0210e740	data_ov002_0210e740	gAttack1AnimationFile	ARCHIVE/arc0.narc file data/player/attack_1.bca (id 0x8052), its constructor argument
+ov002	0x0210ec48	data_ov002_0210ec48	gAttack2AnimationFile	ARCHIVE/arc0.narc file data/player/attack_2.bca (id 0x8053), its constructor argument
+ov002	0x0210e420	data_ov002_0210e420	gAttack3AnimationFile	ARCHIVE/arc0.narc file data/player/attack_3.bca (id 0x8054), its constructor argument
+ov002	0x0210e760	data_ov002_0210e760	gBackJumpAnimationFile	ARCHIVE/arc0.narc file data/player/back_jump.bca (id 0x8055), its constructor argument
+ov002	0x0210e428	data_ov002_0210e428	gBackJumpEndAnimationFile	ARCHIVE/arc0.narc file data/player/back_jump_end.bca (id 0x8056), its constructor argument
+ov002	0x0210e258	data_ov002_0210e258	gBkdwnAnimationFile	ARCHIVE/arc0.narc file data/player/bkdwn.bca (id 0x8057), its constructor argument
+ov002	0x0210e268	data_ov002_0210e268	gBrakeAnimationFile	ARCHIVE/arc0.narc file data/player/brake.bca (id 0x8058), its constructor argument
+ov002	0x0210e440	data_ov002_0210e440	gBrendAnimationFile	ARCHIVE/arc0.narc file data/player/brend.bca (id 0x8059), its constructor argument
+ov002	0x0210e9e0	data_ov002_0210e9e0	gBroadJumpAnimationFile	ARCHIVE/arc0.narc file data/player/broad_jump.bca (id 0x805a), its constructor argument
+ov002	0x0210e240	data_ov002_0210e240	gBroadJumpEndAnimationFile	ARCHIVE/arc0.narc file data/player/broad_jump_end.bca (id 0x805b), its constructor argument
+ov002	0x0210e448	data_ov002_0210e448	gCarryLostAnimationFile	ARCHIVE/arc0.narc file data/player/carry_lost.bca (id 0x805c), its constructor argument
+ov002	0x0210e798	data_ov002_0210e798	gCarryPoseAnimationFile	ARCHIVE/arc0.narc file data/player/carry_pose.bca (id 0x805d), its constructor argument
+ov002	0x0210e7a0	data_ov002_0210e7a0	gCarryStartAnimationFile	ARCHIVE/arc0.narc file data/player/carry_start.bca (id 0x805e), its constructor argument
+ov002	0x0210e278	data_ov002_0210e278	gCarryThrowAnimationFile	ARCHIVE/arc0.narc file data/player/carry_throw.bca (id 0x805f), its constructor argument
+ov002	0x0210e238	data_ov002_0210e238	gCarryWaitAnimationFile	ARCHIVE/arc0.narc file data/player/carry_wait.bca (id 0x8060), its constructor argument
+ov002	0x0210e248	data_ov002_0210e248	gCarryWalkAnimationFile	ARCHIVE/arc0.narc file data/player/carry_walk.bca (id 0x8061), its constructor argument
+ov002	0x0210e7d0	data_ov002_0210e7d0	gCrawlAnimationFile	ARCHIVE/arc0.narc file data/player/crawl.bca (id 0x8062), its constructor argument
+ov002	0x0210e290	data_ov002_0210e290	gCrawlEndAnimationFile	ARCHIVE/arc0.narc file data/player/crawl_end.bca (id 0x8063), its constructor argument
+ov002	0x0210e480	data_ov002_0210e480	gCrawlStartAnimationFile	ARCHIVE/arc0.narc file data/player/crawl_start.bca (id 0x8064), its constructor argument
+ov002	0x0210e810	data_ov002_0210e810	gEShockAnimationFile	ARCHIVE/arc0.narc file data/player/e_shock.bca (id 0x8065), its constructor argument
+ov002	0x0210e870	data_ov002_0210e870	gEntryReplyAnimationFile	ARCHIVE/arc0.narc file data/player/entry_reply.bca (id 0x8066), its constructor argument
+ov002	0x0210e2d8	data_ov002_0210e2d8	gEntryReplyEndAnimationFile	ARCHIVE/arc0.narc file data/player/entry_reply_end.bca (id 0x8067), its constructor argument
+ov002	0x0210e2e0	data_ov002_0210e2e0	gFirejmpAnimationFile	ARCHIVE/arc0.narc file data/player/firejmp.bca (id 0x8068), its constructor argument
+ov002	0x0210e2e8	data_ov002_0210e2e8	gFjpendAnimationFile	ARCHIVE/arc0.narc file data/player/fjpend.bca (id 0x8069), its constructor argument
+ov002	0x0210e1f0	data_ov002_0210e1f0	gFlyPoseAnimationFile	ARCHIVE/arc0.narc file data/player/fly_pose.bca (id 0x806a), its constructor argument
+ov002	0x0210e308	data_ov002_0210e308	gHandstandEndAnimationFile	ARCHIVE/arc0.narc file data/player/handstand_end.bca (id 0x806b), its constructor argument
+ov002	0x0210e1a8	data_ov002_0210e1a8	gHandstandJumpAnimationFile	ARCHIVE/arc0.narc file data/player/handstand_jump.bca (id 0x806c), its constructor argument
+ov002	0x0210e310	data_ov002_0210e310	gHandstandStartAnimationFile	ARCHIVE/arc0.narc file data/player/handstand_start.bca (id 0x806d), its constructor argument
+ov002	0x0210e8e0	data_ov002_0210e8e0	gHandstandWaitAnimationFile	ARCHIVE/arc0.narc file data/player/handstand_wait.bca (id 0x806e), its constructor argument
+ov002	0x0210e318	data_ov002_0210e318	gHangJumpUpAnimationFile	ARCHIVE/arc0.narc file data/player/hang_jump_up.bca (id 0x806f), its constructor argument
+ov002	0x0210e8f8	data_ov002_0210e8f8	gHangStartAnimationFile	ARCHIVE/arc0.narc file data/player/hang_start.bca (id 0x8070), its constructor argument
+ov002	0x0210e320	data_ov002_0210e320	gHangUpAnimationFile	ARCHIVE/arc0.narc file data/player/hang_up.bca (id 0x8071), its constructor argument
+ov002	0x0210e908	data_ov002_0210e908	gHangWaitAnimationFile	ARCHIVE/arc0.narc file data/player/hang_wait.bca (id 0x8072), its constructor argument
+ov002	0x0210e328	data_ov002_0210e328	gHipatAnimationFile	ARCHIVE/arc0.narc file data/player/hipat.bca (id 0x8073), its constructor argument
+ov002	0x0210e1a0	data_ov002_0210e1a0	gHipedAnimationFile	ARCHIVE/arc0.narc file data/player/hiped.bca (id 0x8074), its constructor argument
+ov002	0x0210e330	data_ov002_0210e330	gHipsrAnimationFile	ARCHIVE/arc0.narc file data/player/hipsr.bca (id 0x8075), its constructor argument
+ov002	0x0210e918	data_ov002_0210e918	gJfdwnAnimationFile	ARCHIVE/arc0.narc file data/player/jfdwn.bca (id 0x8076), its constructor argument
+ov002	0x0210e560	data_ov002_0210e560	gJmpedAnimationFile	ARCHIVE/arc0.narc file data/player/jmped.bca (id 0x8077), its constructor argument
+ov002	0x0210e338	data_ov002_0210e338	gJumpAnimationFile	ARCHIVE/arc0.narc file data/player/jump.bca (id 0x8078), its constructor argument
+ov002	0x0210e928	data_ov002_0210e928	gJumpToFlyAnimationFile	ARCHIVE/arc0.narc file data/player/jump_to_fly.bca (id 0x8079), its constructor argument
+ov002	0x0210e940	data_ov002_0210e940	gLaendAnimationFile	ARCHIVE/arc0.narc file data/player/laend.bca (id 0x807a), its constructor argument
+ov002	0x0210e340	data_ov002_0210e340	gLandAnimationFile	ARCHIVE/arc0.narc file data/player/land.bca (id 0x807b), its constructor argument
+ov002	0x0210e570	data_ov002_0210e570	gLoseAnimationFile	ARCHIVE/arc0.narc file data/player/lose.bca (id 0x807c), its constructor argument
+ov002	0x0210e960	data_ov002_0210e960	gLostAnimationFile	ARCHIVE/arc0.narc file data/player/lost.bca (id 0x807d), its constructor argument
+ov002	0x0210e968	data_ov002_0210e968	gMonkeyLToRAnimationFile	ARCHIVE/arc0.narc file data/player/monkey_l_to_r.bca (id 0x8084), its constructor argument
+ov002	0x0210e578	data_ov002_0210e578	gMonkeyRToLAnimationFile	ARCHIVE/arc0.narc file data/player/monkey_r_to_l.bca (id 0x8085), its constructor argument
+ov002	0x0210e208	data_ov002_0210e208	gMonkeyStartAnimationFile	ARCHIVE/arc0.narc file data/player/monkey_start.bca (id 0x8086), its constructor argument
+ov002	0x0210e978	data_ov002_0210e978	gMonkeyWaitLAnimationFile	ARCHIVE/arc0.narc file data/player/monkey_wait_l.bca (id 0x8087), its constructor argument
+ov002	0x0210e580	data_ov002_0210e580	gMonkeyWaitRAnimationFile	ARCHIVE/arc0.narc file data/player/monkey_wait_r.bca (id 0x8088), its constructor argument
+ov002	0x0210e9d8	data_ov002_0210e9d8	gPushAnimationFile	ARCHIVE/arc0.narc file data/player/push.bca (id 0x8089), its constructor argument
+ov002	0x0210e358	data_ov002_0210e358	gPutonCapAnimationFile	ARCHIVE/arc0.narc file data/player/puton_cap.bca (id 0x808a), its constructor argument
+ov002	0x0210ea00	data_ov002_0210ea00	gRideAnimationFile	ARCHIVE/arc0.narc file data/player/ride.bca (id 0x808b), its constructor argument
+ov002	0x0210e368	data_ov002_0210e368	gRideStartAnimationFile	ARCHIVE/arc0.narc file data/player/ride_start.bca (id 0x808c), its constructor argument
+ov002	0x0210e370	data_ov002_0210e370	gRollAnimationFile	ARCHIVE/arc0.narc file data/player/roll.bca (id 0x808d), its constructor argument
+ov002	0x0210ea18	data_ov002_0210ea18	gRollJumpAnimationFile	ARCHIVE/arc0.narc file data/player/roll_jump.bca (id 0x808e), its constructor argument
+ov002	0x0210e210	data_ov002_0210e210	gRollJumpEndAnimationFile	ARCHIVE/arc0.narc file data/player/roll_jump_end.bca (id 0x808f), its constructor argument
+ov002	0x0210e5c8	data_ov002_0210e5c8	gRollKickAnimationFile	ARCHIVE/arc0.narc file data/player/roll_kick.bca (id 0x8090), its constructor argument
+ov002	0x0210ea28	data_ov002_0210ea28	gRunAnimationFile	ARCHIVE/arc0.narc file data/player/run.bca (id 0x8091), its constructor argument
+ov002	0x0210ea38	data_ov002_0210ea38	gSdownAnimationFile	ARCHIVE/arc0.narc file data/player/sdown.bca (id 0x8092), its constructor argument
+ov002	0x0210e198	data_ov002_0210e198	gSfbdnAnimationFile	ARCHIVE/arc0.narc file data/player/sfbdn.bca (id 0x8093), its constructor argument
+ov002	0x0210ea78	data_ov002_0210ea78	gSffdnAnimationFile	ARCHIVE/arc0.narc file data/player/sffdn.bca (id 0x8094), its constructor argument
+ov002	0x0210e5f8	data_ov002_0210e5f8	gShfdnAnimationFile	ARCHIVE/arc0.narc file data/player/shfdn.bca (id 0x8095), its constructor argument
+ov002	0x0210ea90	data_ov002_0210ea90	gSldctAnimationFile	ARCHIVE/arc0.narc file data/player/sldct.bca (id 0x8096), its constructor argument
+ov002	0x0210e610	data_ov002_0210e610	gSlidingKickAnimationFile	ARCHIVE/arc0.narc file data/player/sliding_kick.bca (id 0x8097), its constructor argument
+ov002	0x0210e220	data_ov002_0210e220	gSlidingKickEndAnimationFile	ARCHIVE/arc0.narc file data/player/sliding_kick_end.bca (id 0x8098), its constructor argument
+ov002	0x0210e168	data_ov002_0210e168	gSlipAnimationFile	ARCHIVE/arc0.narc file data/player/slip.bca (id 0x8099), its constructor argument
+ov002	0x0210e180	data_ov002_0210e180	gSlipedAnimationFile	ARCHIVE/arc0.narc file data/player/sliped.bca (id 0x809a), its constructor argument
+ov002	0x0210e3b8	data_ov002_0210e3b8	gSlpbkAnimationFile	ARCHIVE/arc0.narc file data/player/slpbk.bca (id 0x809b), its constructor argument
+ov002	0x0210e1b0	data_ov002_0210e1b0	gSlplaAnimationFile	ARCHIVE/arc0.narc file data/player/slpla.bca (id 0x809c), its constructor argument
+ov002	0x0210e1c0	data_ov002_0210e1c0	gSoftStepAnimationFile	ARCHIVE/arc0.narc file data/player/soft_step.bca (id 0x809d), its constructor argument
+ov002	0x0210ed58	data_ov002_0210ed58	gSpinJumpAnimationFile	ARCHIVE/arc0.narc file data/player/spin_jump.bca (id 0x809e), its constructor argument
+ov002	0x0210ed60	data_ov002_0210ed60	gSpinJumpEndAnimationFile	ARCHIVE/arc0.narc file data/player/spin_jump_end.bca (id 0x809f), its constructor argument
+ov002	0x0210ed50	data_ov002_0210ed50	gSquatEndAnimationFile	ARCHIVE/arc0.narc file data/player/squat_end.bca (id 0x80a0), its constructor argument
+ov002	0x0210ed48	data_ov002_0210ed48	gSquatStartAnimationFile	ARCHIVE/arc0.narc file data/player/squat_start.bca (id 0x80a1), its constructor argument
+ov002	0x0210ed40	data_ov002_0210ed40	gSquatWaitAnimationFile	ARCHIVE/arc0.narc file data/player/squat_wait.bca (id 0x80a2), its constructor argument
+ov002	0x0210ed38	data_ov002_0210ed38	gStarGetAnimationFile	ARCHIVE/arc0.narc file data/player/star_get.bca (id 0x80a3), its constructor argument
+ov002	0x0210ed28	data_ov002_0210ed28	gStruggleAnimationFile	ARCHIVE/arc0.narc file data/player/struggle.bca (id 0x80a4), its constructor argument
+ov002	0x0210ec68	data_ov002_0210ec68	gTjmp1AnimationFile	ARCHIVE/arc0.narc file data/player/tjmp1.bca (id 0x80a5), its constructor argument
+ov002	0x0210e4d8	data_ov002_0210e4d8	gTjmp2AnimationFile	ARCHIVE/arc0.narc file data/player/tjmp2.bca (id 0x80a6), its constructor argument
+ov002	0x0210e920	data_ov002_0210e920	gTreeClimbAnimationFile	ARCHIVE/arc0.narc file data/player/tree_climb.bca (id 0x80a7), its constructor argument
+ov002	0x0210e7c8	data_ov002_0210e7c8	gTreePoseAnimationFile	ARCHIVE/arc0.narc file data/player/tree_pose.bca (id 0x80a8), its constructor argument
+ov002	0x0210ead8	data_ov002_0210ead8	gTreeStartAnimationFile	ARCHIVE/arc0.narc file data/player/tree_start.bca (id 0x80a9), its constructor argument
+ov002	0x0210eb48	data_ov002_0210eb48	gTreeWaitAnimationFile	ARCHIVE/arc0.narc file data/player/tree_wait.bca (id 0x80aa), its constructor argument
+ov002	0x0210ec18	data_ov002_0210ec18	gTrnedAnimationFile	ARCHIVE/arc0.narc file data/player/trned.bca (id 0x80ab), its constructor argument
+ov002	0x0210ec58	data_ov002_0210ec58	gTurnAnimationFile	ARCHIVE/arc0.narc file data/player/turn.bca (id 0x80ac), its constructor argument
+ov002	0x0210ed00	data_ov002_0210ed00	gWaitAnimationFile	ARCHIVE/arc0.narc file data/player/wait.bca (id 0x80b3), its constructor argument
+ov002	0x0210ec28	data_ov002_0210ec28	gWalkAnimationFile	ARCHIVE/arc0.narc file data/player/walk.bca (id 0x80b4), its constructor argument
+ov002	0x0210e7e0	data_ov002_0210e7e0	gWallWaitAnimationFile	ARCHIVE/arc0.narc file data/player/wall_wait.bca (id 0x80b5), its constructor argument
+ov002	0x0210e7f8	data_ov002_0210e7f8	gWallWalkLAnimationFile	ARCHIVE/arc0.narc file data/player/wall_walk_l.bca (id 0x80b6), its constructor argument
+ov002	0x0210e4a8	data_ov002_0210e4a8	gWallWalkRAnimationFile	ARCHIVE/arc0.narc file data/player/wall_walk_r.bca (id 0x80b7), its constructor argument
+ov002	0x0210e828	data_ov002_0210e828	gWinAnimationFile	ARCHIVE/arc0.narc file data/player/win.bca (id 0x80bb), its constructor argument
+ov002	0x0210e4c0	data_ov002_0210e4c0	gWingFlutterAnimationFile	ARCHIVE/arc0.narc file data/player/wing_flutter.bca (id 0x80bc), its constructor argument
+ov002	0x0210e878	data_ov002_0210e878	gWjmpAnimationFile	ARCHIVE/arc0.narc file data/player/wjmp.bca (id 0x80be), its constructor argument
+ov002	0x0210e830	data_ov002_0210e830	gWsldAnimationFile	ARCHIVE/arc0.narc file data/player/wsld.bca (id 0x80bf), its constructor argument
+ov002	0x0210e538	data_ov002_0210e538	gLTxBkdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_bkdwn.btp (id 0x8021), its constructor argument
+ov002	0x0210e8d0	data_ov002_0210e8d0	gLTxBodytransTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_bodytrans.btp (id 0x8022), its constructor argument
+ov002	0x0210e8e8	data_ov002_0210e8e8	gLTxDamageStartTexSeqFile	file data/player/L_tx_damage_start.btp (ASSET_L_TX_DAMAGE_START_BTP), its constructor argument
+ov002	0x0210e540	data_ov002_0210e540	gLTxDamageWaitTexSeqFile	file data/player/L_tx_damage_wait.btp (ASSET_L_TX_DAMAGE_WAIT_BTP), its constructor argument
+ov002	0x0210e958	data_ov002_0210e958	gLTxEdAmazedTexSeqFile	file data/player/L_tx_ed_amazed.btp (ASSET_L_TX_ED_AMAZED_BTP), its constructor argument
+ov002	0x0210e898	data_ov002_0210e898	gLTxFirejmpTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_firejmp.btp (id 0x8023), its constructor argument
+ov002	0x0210e9e8	data_ov002_0210e9e8	gLTxFjpendTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_fjpend.btp (id 0x8024), its constructor argument
+ov002	0x0210ea70	data_ov002_0210ea70	gLTxGasWaitTexSeqFile	file data/player/L_tx_gas_wait.btp (ASSET_L_TX_GAS_WAIT_BTP), its constructor argument
+ov002	0x0210ebd8	data_ov002_0210ebd8	gLTxHeadtransTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_headtrans.btp (id 0x8025), its constructor argument
+ov002	0x0210eac8	data_ov002_0210eac8	gLTxJfdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_jfdwn.btp (id 0x8026), its constructor argument
+ov002	0x0210e460	data_ov002_0210e460	gLTxLieEndTexSeqFile	file data/player/L_tx_lie_end.btp (ASSET_L_TX_LIE_END_BTP), its constructor argument
+ov002	0x0210e910	data_ov002_0210e910	gLTxLieWaitTexSeqFile	file data/player/L_tx_lie_wait.btp (ASSET_L_TX_LIE_WAIT_BTP), its constructor argument
+ov002	0x0210e2f0	data_ov002_0210e2f0	gLTxReturnDownTexSeqFile	file data/player/L_tx_return_down.btp (ASSET_L_TX_RETURN_DOWN_BTP), its constructor argument
+ov002	0x0210ea10	data_ov002_0210ea10	gLTxSdownTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_sdown.btp (id 0x8027), its constructor argument
+ov002	0x0210e600	data_ov002_0210e600	gLTxSleepEndTexSeqFile	file data/player/L_tx_sleep_end.btp (ASSET_L_TX_SLEEP_END_BTP), its constructor argument
+ov002	0x0210ec98	data_ov002_0210ec98	gLTxSleepStartTexSeqFile	file data/player/L_tx_sleep_start.btp (ASSET_L_TX_SLEEP_START_BTP), its constructor argument
+ov002	0x0210ea88	data_ov002_0210ea88	gLTxSleepToLieTexSeqFile	file data/player/L_tx_sleep_to_lie.btp (ASSET_L_TX_SLEEP_TO_LIE_BTP), its constructor argument
+ov002	0x0210eca8	data_ov002_0210eca8	gLTxSleepWaitTexSeqFile	file data/player/L_tx_sleep_wait.btp (ASSET_L_TX_SLEEP_WAIT_BTP), its constructor argument
+ov002	0x0210e9d0	data_ov002_0210e9d0	gLTxWaitTexSeqFile	ARCHIVE/arc0.narc file data/player/L_tx_wait.btp (id 0x8028), its constructor argument
+ov002	0x0210eaf0	data_ov002_0210eaf0	gWTxBkdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/W_tx_bkdwn.btp (id 0x8035), its constructor argument
+ov002	0x0210ea30	data_ov002_0210ea30	gWTxDamageStartTexSeqFile	file data/player/W_tx_damage_start.btp (ASSET_W_TX_DAMAGE_START_BTP), its constructor argument
+ov002	0x0210e660	data_ov002_0210e660	gWTxDamageWaitTexSeqFile	file data/player/W_tx_damage_wait.btp (ASSET_W_TX_DAMAGE_WAIT_BTP), its constructor argument
+ov002	0x0210eb10	data_ov002_0210eb10	gWTxEdAmazedTexSeqFile	file data/player/W_tx_ed_amazed.btp (ASSET_W_TX_ED_AMAZED_BTP), its constructor argument
+ov002	0x0210e670	data_ov002_0210e670	gWTxFirejmpTexSeqFile	ARCHIVE/arc0.narc file data/player/W_tx_firejmp.btp (id 0x8036), its constructor argument
+ov002	0x0210e680	data_ov002_0210e680	gWTxFjpendTexSeqFile	ARCHIVE/arc0.narc file data/player/W_tx_fjpend.btp (id 0x8037), its constructor argument
+ov002	0x0210eb38	data_ov002_0210eb38	gWTxGasWaitTexSeqFile	file data/player/W_tx_gas_wait.btp (ASSET_W_TX_GAS_WAIT_BTP), its constructor argument
+ov002	0x0210e640	data_ov002_0210e640	gWTxJfdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/W_tx_jfdwn.btp (id 0x8038), its constructor argument
+ov002	0x0210eb58	data_ov002_0210eb58	gWTxLieEndTexSeqFile	file data/player/W_tx_lie_end.btp (ASSET_W_TX_LIE_END_BTP), its constructor argument
+ov002	0x0210e6a0	data_ov002_0210e6a0	gWTxLieWaitTexSeqFile	file data/player/W_tx_lie_wait.btp (ASSET_W_TX_LIE_WAIT_BTP), its constructor argument
+ov002	0x0210e3e0	data_ov002_0210e3e0	gWTxReturnDownTexSeqFile	file data/player/W_tx_return_down.btp (ASSET_W_TX_RETURN_DOWN_BTP), its constructor argument
+ov002	0x0210eb70	data_ov002_0210eb70	gWTxSdownTexSeqFile	ARCHIVE/arc0.narc file data/player/W_tx_sdown.btp (id 0x8039), its constructor argument
+ov002	0x0210e6b8	data_ov002_0210e6b8	gWTxSleepEndTexSeqFile	file data/player/W_tx_sleep_end.btp (ASSET_W_TX_SLEEP_END_BTP), its constructor argument
+ov002	0x0210eb90	data_ov002_0210eb90	gWTxSleepStartTexSeqFile	file data/player/W_tx_sleep_start.btp (ASSET_W_TX_SLEEP_START_BTP), its constructor argument
+ov002	0x0210e620	data_ov002_0210e620	gWTxSleepToLieTexSeqFile	file data/player/W_tx_sleep_to_lie.btp (ASSET_W_TX_SLEEP_TO_LIE_BTP), its constructor argument
+ov002	0x0210e3e8	data_ov002_0210e3e8	gWTxSleepWaitTexSeqFile	file data/player/W_tx_sleep_wait.btp (ASSET_W_TX_SLEEP_WAIT_BTP), its constructor argument
+ov002	0x0210eba8	data_ov002_0210eba8	gWTxWaitTexSeqFile	ARCHIVE/arc0.narc file data/player/W_tx_wait.btp (id 0x803a), its constructor argument
+ov002	0x0210e3c8	data_ov002_0210e3c8	gYTxBkdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_bkdwn.btp (id 0x8049), its constructor argument
+ov002	0x0210e6e0	data_ov002_0210e6e0	gYTxDamageStartTexSeqFile	file data/player/Y_tx_damage_start.btp (ASSET_Y_TX_DAMAGE_START_BTP), its constructor argument
+ov002	0x0210ebc8	data_ov002_0210ebc8	gYTxDamageWaitTexSeqFile	file data/player/Y_tx_damage_wait.btp (ASSET_Y_TX_DAMAGE_WAIT_BTP), its constructor argument
+ov002	0x0210e400	data_ov002_0210e400	gYTxFirejmpTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_firejmp.btp (id 0x804a), its constructor argument
+ov002	0x0210ecb8	data_ov002_0210ecb8	gYTxFjpendTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_fjpend.btp (id 0x804b), its constructor argument
+ov002	0x0210e708	data_ov002_0210e708	gYTxGasWaitTexSeqFile	file data/player/Y_tx_gas_wait.btp (ASSET_Y_TX_GAS_WAIT_BTP), its constructor argument
+ov002	0x0210e408	data_ov002_0210e408	gYTxJfdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_jfdwn.btp (id 0x804c), its constructor argument
+ov002	0x0210ec00	data_ov002_0210ec00	gYTxLieEndTexSeqFile	file data/player/Y_tx_lie_end.btp (ASSET_Y_TX_LIE_END_BTP), its constructor argument
+ov002	0x0210ec10	data_ov002_0210ec10	gYTxLieWaitTexSeqFile	file data/player/Y_tx_lie_wait.btp (ASSET_Y_TX_LIE_WAIT_BTP), its constructor argument
+ov002	0x0210e728	data_ov002_0210e728	gYTxReturnDownTexSeqFile	file data/player/Y_tx_return_down.btp (ASSET_Y_TX_RETURN_DOWN_BTP), its constructor argument
+ov002	0x0210e3b0	data_ov002_0210e3b0	gYTxSdownTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_sdown.btp (id 0x804d), its constructor argument
+ov002	0x0210e738	data_ov002_0210e738	gYTxSleepEndTexSeqFile	file data/player/Y_tx_sleep_end.btp (ASSET_Y_TX_SLEEP_END_BTP), its constructor argument
+ov002	0x0210ec40	data_ov002_0210ec40	gYTxSleepStartTexSeqFile	file data/player/Y_tx_sleep_start.btp (ASSET_Y_TX_SLEEP_START_BTP), its constructor argument
+ov002	0x0210e250	data_ov002_0210e250	gYTxSleepToLieTexSeqFile	file data/player/Y_tx_sleep_to_lie.btp (ASSET_Y_TX_SLEEP_TO_LIE_BTP), its constructor argument
+ov002	0x0210e430	data_ov002_0210e430	gYTxSleepWaitTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_sleep_wait.btp (id 0x804e), its constructor argument
+ov002	0x0210e438	data_ov002_0210e438	gYTxWaitTexSeqFile	ARCHIVE/arc0.narc file data/player/Y_tx_wait.btp (id 0x804f), its constructor argument
+ov002	0x0210e770	data_ov002_0210e770	gTxBkdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/tx_bkdwn.btp (id 0x80ad), its constructor argument
+ov002	0x0210e788	data_ov002_0210e788	gTxDamageStartTexSeqFile	file data/player/tx_damage_start.btp (ASSET_TX_DAMAGE_START_BTP), its constructor argument
+ov002	0x0210e450	data_ov002_0210e450	gTxDamageWaitTexSeqFile	file data/player/tx_damage_wait.btp (ASSET_TX_DAMAGE_WAIT_BTP), its constructor argument
+ov002	0x0210e270	data_ov002_0210e270	gTxEdKissToPoseTexSeqFile	file data/player/tx_ed_kiss_to_pose.btp (ASSET_TX_ED_KISS_TO_POSE_BTP), its constructor argument
+ov002	0x0210e458	data_ov002_0210e458	gTxEdKissWaitTexSeqFile	file data/player/tx_ed_kiss_wait.btp (ASSET_TX_ED_KISS_WAIT_BTP), its constructor argument
+ov002	0x0210e288	data_ov002_0210e288	gTxFirejmpTexSeqFile	ARCHIVE/arc0.narc file data/player/tx_firejmp.btp (id 0x80ae), its constructor argument
+ov002	0x0210e478	data_ov002_0210e478	gTxFjpendTexSeqFile	ARCHIVE/arc0.narc file data/player/tx_fjpend.btp (id 0x80af), its constructor argument
+ov002	0x0210e7e8	data_ov002_0210e7e8	gTxGasWaitTexSeqFile	file data/player/tx_gas_wait.btp (ASSET_TX_GAS_WAIT_BTP), its constructor argument
+ov002	0x0210e230	data_ov002_0210e230	gTxJfdwnTexSeqFile	ARCHIVE/arc0.narc file data/player/tx_jfdwn.btp (id 0x80b0), its constructor argument
+ov002	0x0210e800	data_ov002_0210e800	gTxLieEndTexSeqFile	file data/player/tx_lie_end.btp (ASSET_TX_LIE_END_BTP), its constructor argument
+ov002	0x0210e1d0	data_ov002_0210e1d0	gTxLieWaitTexSeqFile	file data/player/tx_lie_wait.btp (ASSET_TX_LIE_WAIT_BTP), its constructor argument
+ov002	0x0210e4b8	data_ov002_0210e4b8	gTxReturnDownTexSeqFile	file data/player/tx_return_down.btp (ASSET_TX_RETURN_DOWN_BTP), its constructor argument
+ov002	0x0210e1c8	data_ov002_0210e1c8	gTxSdownTexSeqFile	ARCHIVE/arc0.narc file data/player/tx_sdown.btp (id 0x80b1), its constructor argument
+ov002	0x0210e4d0	data_ov002_0210e4d0	gTxSleepEndTexSeqFile	file data/player/tx_sleep_end.btp (ASSET_TX_SLEEP_END_BTP), its constructor argument
+ov002	0x0210e1e0	data_ov002_0210e1e0	gTxSleepStartTexSeqFile	file data/player/tx_sleep_start.btp (ASSET_TX_SLEEP_START_BTP), its constructor argument
+ov002	0x0210e4e8	data_ov002_0210e4e8	gTxSleepToLieTexSeqFile	file data/player/tx_sleep_to_lie.btp (ASSET_TX_SLEEP_TO_LIE_BTP), its constructor argument
+ov002	0x0210e1e8	data_ov002_0210e1e8	gTxSleepWaitTexSeqFile	file data/player/tx_sleep_wait.btp (ASSET_TX_SLEEP_WAIT_BTP), its constructor argument
+ov002	0x0210e500	data_ov002_0210e500	gTxWaitTexSeqFile	ARCHIVE/arc0.narc file data/player/tx_wait.btp (id 0x80b2), its constructor argument
+ov002	0x0210ebb8	gLuigiModelModelFile	gLuigiModelFile	its file name ends in _model: ARCHIVE/arc0.narc file data/player/luigi_model.bmd (id 0x8080), its constructor argument
+ov002	0x0210ec50	gMarioModelModelFile	gMarioModelFile	its file name ends in _model: ARCHIVE/arc0.narc file data/player/mario_model.bmd (id 0x8083), its constructor argument
+ov002	0x0210e780	gWarioMetalModelModelFile	gWarioMetalModelFile	its file name ends in _model: file data/player/wario_metal_model.bmd (ASSET_WARIO_METAL_MODEL_BMD), its constructor argument
+ov002	0x0210ec60	gWarioModelModelFile	gWarioModelFile	its file name ends in _model: ARCHIVE/arc0.narc file data/player/wario_model.bmd (id 0x80ba), its constructor argument
+ov002	0x0210e7b0	gWingModelModelFile	gWingModelFile	its file name ends in _model: ARCHIVE/arc0.narc file data/player/wing_model.bmd (id 0x80bd), its constructor argument
+ov002	0x0210e818	gYoshiModelModelFile	gYoshiModelFile	its file name ends in _model: ARCHIVE/arc0.narc file data/player/yoshi_model.bmd (id 0x80c4), its constructor argument
+ov002	0x020ff480	data_ov002_020ff480	gPlayerAnimFiles	SetAnim/IsAnim index it [anim * 4 + character] for the BCA file; first 49 animations
+ov002	0x020ff790	data_ov002_020ff790	gPlayerAnimFilesPart2	continues gPlayerAnimFiles right after its end (animations 49..183)
+ov002	0x02100000	data_ov002_02100000	gPlayerAnimFilesPart3	continues gPlayerAnimFilesPart2 right after its end (animations 184..193): 40 relocated pointers to the ending animation handles
+ov002	0x020ff2f0	data_ov002_020ff2f0	gPlayerTexSeqFiles	SetAnim loads mTexSeqBody[character] from it [min(anim, 24) * 4 + character]; the tx_*.btp handles
+ov002	0x020bd354	_ZN7daPly_c19func_ov002_020bd354EPhii	_ZN7daPly_c16GiveWingsCommandEPhii	Kuppa script command 8: sets mHasWings, arms mPowerupTimer to 408 if idle, falls at -2.0
+ov002	0x020bd4c8	_ZN7daPly_c19func_ov002_020bd4c8EPhii	_ZN7daPly_c20SetActorFlagsCommandEPhii	Kuppa script command 2: ORs 0x24000000 into mFlags and nothing else
+ov002	0x020bf13c	_ZN7daPly_c19func_ov002_020bf13cEv	_ZN7daPly_c16UpdateYoshiTrailEv	Yoshi only (param1 3): writes trail entry 0, 0x78 behind him, with speed/airborne/moving flags
+ov002	0x020c06fc	_ZN7daPly_c19func_ov002_020c06fcEi	_ZN7daPly_c13UpdateSlidingEi	ground slide: floor slope push plus stick steering into mHorzSpeed/mPrevAngle.y; returns 0 once below the stop speed on a non-slippery floor
+ov002	0x020c1e44	func_ov002_020c1e44	Player_ReflectOffWall	called from CheckWallHit: mirrors the move angle about the wall angle, keeps 7/8 of the speed (at least 4.0)
+ov002	0x020c3ea0	_ZN7daPly_c19func_ov002_020c3ea0Ev	_ZN7daPly_c16StartOpeningWaitEv	daC_Jugem_c (opening Lakitu) at its frame 50: plays op_wait, state step 2
+ov002	0x020c3f18	func_ov002_020c3f18	Player_WakeUpForOpening	daC_Jugem_c (opening Lakitu) at its frame 90: mStatePhase 1 and Yoshi's wake-up effect
+ov002	0x020c4f40	_ZN7daPly_c12Unk_020c4f40Et	_ZN7daPly_c15ReleaseFromTalkEt	daRNk_c/daPgRcer_c before a race: a player held in St_Talk step 3 waits `delay` frames then leaves (step 5)
+ov002	0x020c5244	_ZN7daPly_c19func_ov002_020c5244Ev	_ZN7daPly_c15TryUnusedCancelEv	returns 0: the cancel check St_Walk/Wait/HoldLight/OnWall call first has no body in retail
+ov002	0x020c607c	_ZN7daPly_c19func_ov002_020c607cEiiPi	_ZN7daPly_c16CastVerticalLineEiiPi	line from (x, fromY, z) to (x, toY, z): hit y out, mLineClsnActor, 1/2 when the hit actor has flag 0x1000000/0x2000000
+ov002	0x020c647c	_ZN7daPly_c19func_ov002_020c647cEi	_ZN7daPly_c16GetCeilingHeightEi	line up from y-30 to y+170: the hit's height above mPos.y in whole units (0..160), -64 when none
+ov002	0x020c6908	_ZN7daPly_c19func_ov002_020c6908Ev	_ZN7daPly_c17CheckSquishGroundEv	St_Squish: re-snaps to the ground by mStateWork, goes to St_Fall when there is none
+ov002	0x020c6a10	_ZN7daPly_c12Unk_020c6a10Ej	_ZN7daPly_c14CrushFromAboveEj	King Bob-omb, King Whomp, Goomboss land on the player: damage, voice 7, St_Squish step 4 for 30 frames
+ov002	0x020c6fe4	_ZN7daPly_c19func_ov002_020c6fe4Ev	_ZN7daPly_c23UpdateLevelEnterShowKeyEv	St_LevelEnter work 6 (after key_get): voice at frame 0x58, flag at 0x75, then wait anim and work 2
+ov002	0x020c70ac	_ZN7daPly_c19func_ov002_020c70acEv	_ZN7daPly_c16LaunchLevelEnterEv	St_LevelEnter work 5: once mStateTimer runs out, the launch speed of entrance kinds 8..18
+ov002	0x020c7194	_ZN7daPly_c19func_ov002_020c7194Ev	_ZN7daPly_c21UpdateLevelEnterFlyInEv	St_LevelEnter work 3 (Mario flying in, kind 2): when the anim ends, the entry event or St_Fly
+ov002	0x020c72a4	func_ov002_020c72a4	Player_LevelEnterFindWater	St_LevelEnter work 4: finds the water surface above the player, then FinishLevelEnter
+ov002	0x020c7f10	_ZN7daPly_c19func_ov002_020c7f10Ev	_ZN7daPly_c18TryNoControlSplashEv	from CheckWaterEntry: a no-control player landing in water (splash, underwater, camera)
+ov002	0x020c8540	_ZN7daPly_c19func_ov002_020c8540Ev	_ZN7daPly_c17UpdateFirstChangeEv	St_NoControl step 25: first_change anim, cap off/on frames, then the character's message
+ov002	0x020c8714	_ZN7daPly_c19func_ov002_020c8714Ev	_ZN7daPly_c16UpdateDoorRewardEv	St_NoControl step 24 (kinds 16, 17, both from doors): slows down, then the character intro (kind 16) or a star
+ov002	0x020c9128	_ZN7daPly_c19func_ov002_020c9128Ev	_ZN7daPly_c23UpdateNoControlHeadTurnEv	St_NoControl steps 4/5: drives the head roll from mAngleYSpeed; step 5 ends in St_Walk
+ov002	0x020c9288	_ZN7daPly_c19func_ov002_020c9288Ev	_ZN7daPly_c19UpdateFirstCapEventEv	St_NoControl step 10: StartEvent(6) once the cap change is over, then St_Swim or St_Walk
+ov002	0x020c92fc	_ZN7daPly_c19func_ov002_020c92fcEv	_ZN7daPly_c16UpdateCollectEndEv	St_NoControl steps 2/9: at frame 0x20 opens the message (step 20), else St_Swim/St_Walk when the anim ends
+ov002	0x020c94a4	_ZN7daPly_c19func_ov002_020c94a4Ev	_ZN7daPly_c14UpdateStarExitEv	St_NoControl step 1: 60 frames after frame 0x20, ExitLevel (kind 0) or exit to the castle (kind 3)
+ov002	0x020c9718	_ZN7daPly_c19func_ov002_020c9718Ev	_ZN7daPly_c19FloatToWaterSurfaceEv	underwater: idle vertical speed, clamped 80 below gWaterHeight
+ov002	0x020c9840	_ZN7daPly_c19func_ov002_020c9840Ev	_ZN7daPly_c20StartWhiteDoorRewardEv	no-control kind 17 init (TryExitWhiteDoorWithStar): wait anim, voice 4, step 24
+ov002	0x020c98a4	_ZN7daPly_c19func_ov002_020c98a4Ev	_ZN7daPly_c19StartCharacterIntroEv	no-control kind 16 init (daDoor_c::UpdateCharIntro): wait anim, focus camera, step 24
+ov002	0x020c9c00	_ZN7daPly_c19func_ov002_020c9c00Ev	_ZN7daPly_c14StartChangeCapEv	no-control kind 8 init (daObjMarioCap_c, SetNewHatCharacter): land anim if airborne, step 0
+ov002	0x020c9cc0	_ZN7daPly_c19func_ov002_020c9cc0Ev	_ZN7daPly_c9StartWarpEv	no-control kind 6 init (daChScene_c): step 6, no ground update, no body collision, hidden for sublevels 0x12/0x26
+ov002	0x020c9d1c	_ZN7daPly_c19func_ov002_020c9d1cEv	_ZN7daPly_c15StartWatchEventEv	no-control kind 5 init (daDossy_c, daIwante_c): wait anim, step 4, head turn speed 0x4000
+ov002	0x020c9de4	func_ov002_020c9de4	Player_StartCollect	no-control kinds 0..3 init (stars, keys): ends metal, vanish, mega and fire, then faces the camera
+ov002	0x020c9e5c	_ZN7daPly_c12Unk_020c9e5cEh	_ZN7daPly_c17IsInNoControlStepEh	daStar_c, doors, ProbeSurfaces: whether St_NoControl of kind `kind` is in one of that kind's waiting steps
+ov002	0x020ca150	_ZN7daPly_c12Unk_020ca150Eh	_ZN7daPly_c13EndWatchEventEh	daWanwan_c (kind 4: back to St_Walk) and daDossy_c (kind 5: step 5)
+ov002	0x020ca488	_ZN7daPly_c12Unk_020ca488Ev	_ZN7daPly_c18IsUnlockingKeyDoorEv	daDoor_c::St_UnlockingWithKey_Main: IsInNoControlStep(11)
+ov002	0x020ca78c	_ZN7daPly_c19func_ov002_020ca78cEv	_ZN7daPly_c22TryStartCharacterIntroEv	daDoor_c::UpdateCharIntro: SetNoControlState(16) unless already waiting at the big door
+ov002	0x020ca8f8	_ZN7daPly_c12Unk_020ca8f8Ev	_ZN7daPly_c18GetCameraZoomStateEv	dMap_c::Behavior: 1 in St_CameraZoom, 2 in St_Null, else 0
+ov002	0x020cac60	_ZN7daPly_c19func_ov002_020cac60Ev	_ZN7daPly_c22TryEnterEndingFromZoomEv	St_CameraZoom_Main on surface 0xd with 14+ stars looking at the camera: LoadLevel(0x1f), white fade
+ov002	0x020cb354	_ZN7daPly_c19func_ov002_020cb354Ev	_ZN7daPly_c18PlayClimbStepSoundEv	St_Climb_Main: tree_climb frame < 8 plays the tree (NCS_SE_PT_TREE_UP, collider flag 0x1000000) or pole (NCS_SE_PT_POLE_UP) step once
+ov002	0x020cb400	_ZN7daPly_c19func_ov002_020cb400Ev	_ZN7daPly_c19PlayClimbSlideSoundEv	St_Climb_Main: looping slide sound NCS_SE_PL_TREE_DOWN or NCS_SE_PL_POLEDOWN by the climb collider's tree flag
+ov002	0x020cb474	_ZN7daPly_c19func_ov002_020cb474Ev	_ZN7daPly_c23SpawnClimbSlideParticleEv	St_Climb_Main on a pole: the slide particle, per sublevel
+ov002	0x020cbea8	_ZN7daPly_c19func_ov002_020cbea8Ev	_ZN7daPly_c24PushApartClimbingPlayersEv	St_Climb_Main: two players on one climb collider push each other's mAttachOffsetY apart
+ov002	0x020cc01c	_ZN7daPly_c19func_ov002_020cc01cEv	_ZN7daPly_c15TryFallOffClimbEv	mWalkTimer still running: St_Fall
+ov002	0x020cc05c	_ZN7daPly_c19func_ov002_020cc05cEt	_ZN7daPly_c15UpdateClimbTurnEt	St_Climb/St_Headstand: stick x into mAngleYSpeed, clamped by the stick
+ov002	0x020cc660	_ZN7daPly_c19func_ov002_020cc660Ei	_ZN7daPly_c15UpdateShellLeanEi	St_Shell_Main: spine and head lean from the turn and speed, model raised 70
+ov002	0x020cd28c	_ZN7daPly_c19func_ov002_020cd28cEv	_ZN7daPly_c14StartSwimCarryEv	StartHolding underwater: swim_carry anim, step 7
+ov002	0x020cd364	_ZN7daPly_c19func_ov002_020cd364Ev	_ZN7daPly_c15StartSwimAttackEv	St_Swim_Main: punch collider, step 5 for 2 frames
+ov002	0x020cd448	_ZN7daPly_c19func_ov002_020cd448Ev	_ZN7daPly_c14UpdateSwimTiltEv	UpdateSwimPitch: pitch against the floor or ceiling, roll from mAngleXSpeed
+ov002	0x020cd71c	_ZN7daPly_c19func_ov002_020cd71cEv	_ZN7daPly_c14UpdateSwimTurnEv	St_Swim_Main: stick x into mAngleYSpeed (by character), yaw and roll
+ov002	0x020cede0	_ZN7daPly_c19func_ov002_020cede0Ev	_ZN7daPly_c19IsWaterBelowSurfaceEv	St_Swim_Main: whether water is still above the player; finds the surface again when lost
+ov002	0x020cef84	_ZN7daPly_c19func_ov002_020cef84Ev	_ZN7daPly_c15CheckCeilingHitEv	UpdateMeshCollision while rising: ceiling grate (St_CeilingGrate) or bonk the actor above (OnHitFromUnderneath)
+ov002	0x020cfaf0	_ZN7daPly_c19func_ov002_020cfaf0Ev	_ZN7daPly_c12HasLedgeWallEv	St_LedgeHang_Main: vertical line 32 behind the player across his height
+ov002	0x020cfbdc	_ZN7daPly_c19func_ov002_020cfbdcEv	_ZN7daPly_c18CheckLedgeHangFallEv	St_LedgeHang_Main: drops off an actor's collider or falls when the ledge ends
+ov002	0x020cfd84	_ZN7daPly_c19func_ov002_020cfd84EP7Vector3S1_	_ZN7daPly_c21LineHitsActorColliderEP7Vector3S1_	line a-b hits a collider owned by an actor other than 0x12a
+ov002	0x020cfea4	_ZN7daPly_c19func_ov002_020cfea4Ev	_ZN7daPly_c15IsLedgeUnstableEv	St_LedgeHang_Main: the ledge belongs to a moving actor or has no room either side
+ov002	0x020d1f78	_ZN7daPly_c19func_ov002_020d1f78Ej	_ZN7daPly_c19UpdateCarryWalkAnimEj	St_HoldLight/St_HoldHeavy: carry walk anim by speed, footstep sound and particles
+ov002	0x020d2da0	_ZN7daPly_c19func_ov002_020d2da0Ev	_ZN7daPly_c16CheckWakeUpInputEv	St_Wait asleep: stick or buttons wake the player (1), airborne goes to St_Fall (2)
+ov002	0x020d2e74	_ZN7daPly_c19func_ov002_020d2e74Ev	_ZN7daPly_c21PlayYoshiWakeUpEffectEv	Yoshi waking up (St_Wait, the opening): sound 0xbc, voice 0x2f, wake particles in front
+ov002	0x020d2fdc	_ZN7daPly_c19func_ov002_020d2fdcEv	_ZN7daPly_c14UpdateWaitAnimEv	St_Wait_Main: Y-button dash charge, or the idle anims (cold, sleep after 1800 frames)
+ov002	0x020d5c6c	_ZN7daPly_c19func_ov002_020d5c6cEv	_ZN7daPly_c17TryResumeMouthfulEv	mStateFlags bit 2 with a hidden player in Yoshi's mouth: back to St_YoshiPower
+ov002	0x020d6790	_ZN7daPly_c19func_ov002_020d6790Ev	_ZN7daPly_c15ReleaseMouthfulEv	mMouthHoldTimer ran out: by OnYoshiTryEat, egg, fire, swallow or spit
+ov002	0x020d6998	_ZN7daPly_c19func_ov002_020d6998Ev	_ZN7daPly_c14CheckTongueHitEv	St_YoshiPower_Main: the tongue's hit, a wall, a player or an edible actor
+ov002	0x020d71ec	_ZN7daPly_c19func_ov002_020d71ecEi	_ZN7daPly_c9EndTongueEi	Yoshi's tongue anims: 0 eat_fail, 1 eat_success (frame synced), 2 pulls back
+ov002	0x020d7430	func_ov002_020d7430	Player_TurnMouthfulIntoEgg	OnYoshiTryEat 2 hurts Yoshi; otherwise the mouthful becomes an egg
+ov002	0x020d8360	_ZN7daPly_c19func_ov002_020d8360EPS_j	_ZN7daPly_c16TakePlayerAttackEPS_j	hit by another player's attack: clash, or hurt and knocked back by sPlayerVsPlayerKnockback
+ov002	0x020d853c	_ZN7daPly_c19func_ov002_020d853cEP8dActor_c	_ZN7daPly_c18IsOpenToAttackFromEP8dActor_c	0 only while this punch/kick is in its active frames facing the attacker
+ov002	0x020d85fc	_ZN7daPly_c19func_ov002_020d85fcEPS_i	_ZN7daPly_c17TryGrabbedByWarioEPS_i	a dizzy or hurt player touched by Wario's grab (flag 0x1000)
+ov002	0x020d869c	_ZN7daPly_c19func_ov002_020d869cEv	_ZN7daPly_c19UpdatePlayerContactEv	Behavior: player against player: attacks, Wario grabs, head bounces
+ov002	0x020d8838	_ZN7daPly_c19func_ov002_020d8838Ev	_ZN7daPly_c18MarkHitLevelObjectEv	BgChEvt front attack/kick on a level object: mStateFlags |= 0x20
+ov002	0x020d8854	_ZN7daPly_c19func_ov002_020d8854Ev	_ZN7daPly_c15HandleAttackHitEv	UpdatePunchKickAttack: clash with a later player, or the hit effect
+ov002	0x020d9a4c	_ZN7daPly_c19func_ov002_020d9a4cEv	_ZN7daPly_c18CheckHurtLandFrameEv	St_Hurt_Main: mStateWork bit 1 at the hurt anim's landing frame
+ov002	0x020d9aac	_ZN7daPly_c19func_ov002_020d9aacEv	_ZN7daPly_c19UpdateHurtKnockbackEv	St_Hurt_Main: knockback bounce and drag
+ov002	0x020da95c	_ZN7daPly_c19func_ov002_020da95cEv	_ZN7daPly_c14DropHeldObjectEv	clears the held object's carry flags and mHeldObj
+ov002	0x020db8d8	_ZN7daPly_c19func_ov002_020db8d8Ev	_ZN7daPly_c19SetTongueAttackClsnEv	the tongue tip's attack collider (Yoshi head bone 3), bigger in VS
+ov002	0x020dc020	_ZN7daPly_c19func_ov002_020dc020Ev	_ZN7daPly_c18SetPunchAttackClsnEv	punch collider in front of the player, mega size when mega
+ov002	0x020dc09c	_ZN7daPly_c19func_ov002_020dc09cEv	_ZN7daPly_c23SetFireBreathAttackClsnEv	St_YoshiPower_Main: alternating near/far collider of the fire breath
+ov002	0x020dc560	_ZN7daPly_c19func_ov002_020dc560Ev	_ZN7daPly_c19UpdateSlideSteeringEv	St_ButtSlide/St_StomachSlide: drag and stick steering
+ov002	0x020dd8f4	_ZN7daPly_c19func_ov002_020dd8f4Ev	_ZN7daPly_c12FallOffClimbEv	KnockOffClimbingPlayers: St_Fall
+ov002	0x020dec70	_ZN7daPly_c19func_ov002_020dec70Ev	_ZN7daPly_c17TryEnterWindCarryEv	CheckGroundEvents in a wind column: flow particle and sound, St_WindCarry when airborne
+ov002	0x020df300	func_ov002_020df300	Player_StartCannonAim	daCnn_c::StateLoad: step 1 and the inside-cannon camera
+ov002	0x020df7f4	_ZN7daPly_c19func_ov002_020df7f4Ev	_ZN7daPly_c15GetOwlGripStateEv	daOwl_c::UpdateCarrying: -1 when not riding it, else whether the player lets go
+ov002	0x020e04a4	_ZN7daPly_c19func_ov002_020e04a4Ev	_ZN7daPly_c19SpawnLandingRunDustEv	St_Land_Main: ground dust when the stick is pushed
+ov002	0x020e0f38	_ZN7daPly_c19func_ov002_020e0f38Ei	_ZN7daPly_c19BounceOnCrazedCrateEi	St_CrazedCrate: bounce speed by stage (sCrazedCrateBounceVertSpeeds, sCrazedCrateBounceHorzSpeeds), dust, sound
+ov002	0x020e1e70	func_ov002_020e1e70	Player_UpdateLuigiScuttle	sCharacterAirHandlers[1]: holding B while falling plays the scuttle and cuts gravity
+ov002	0x020e200c	func_ov002_020e200c	Player_UpdateJumpGravity	sCharacterAirHandlers[0] and [2] (Mario, Wario): hold-jump gravity and the wing glide
+ov002	0x020e25d4	_ZN7daPly_c19func_ov002_020e25d4Ev	_ZN7daPly_c13PlayLandVoiceEv	St_Land_Init: voice 0x10
+ov002	0x020e3e00	func_ov002_020e3e00	Player_RenderMirrorReflection	Render: draws the model mirrored in sublevel 0x2f and sublevel 5 area 3
+ov002	0x020e3f90	_ZN7daPly_c19func_ov002_020e3f90Ev	_ZN7daPly_c17UpdateGrabbedPoseEv	while held by a player or an actor: the pose from its carry matrix
+ov002	0x020e444c	_ZN7daPly_c19func_ov002_020e444cEv	_ZN7daPly_c20UpdatePlayerMatricesEv	body/head/bubble matrices from mPos and angles, then the shadow
+ov002	0x020e4768	_ZN7daPly_c19func_ov002_020e4768Ev	_ZN7daPly_c18UpdateBoneMatricesEv	bone pass, held-object and head matrices
+ov002	0x020e4990	_ZN7daPly_c19func_ov002_020e4990Ev	_ZN7daPly_c19UpdateCarryHandPoseEv	model flag 8 for the hands while carrying outside the carry anims
+ov002	0x020e4bb8	_ZN7daPly_c19func_ov002_020e4bb8Ev	_ZN7daPly_c11PrepareDrawEv	Behavior: blinking powerups, matrices, the mDrawn* copies Render reads
+ov002	0x020e5948	_ZN7daPly_c19func_ov002_020e5948Ev	_ZN7daPly_c18LoadModelsAndAnimsEv	InitResources: every model, animation and texture sequence the player uses
+ov002	0x020e6350	_ZN7daPly_c19func_ov002_020e6350Ev	_ZN7daPly_c19LoadCharacterVoicesEv	sound group 0x34 + character into the sound heap
+ov002	0x020e640c	_ZN7daPly_c19func_ov002_020e640cEv	_ZN7daPly_c19UpdateBoneRotationsEv	spine/head rotation modes and root motion into the body bones
+ov002	0x020e69c0	func_ov002_020e69c0	Player_RotateToonTable	rotates the 32-colour toon table two entries
+ov002	0x020e6a78	func_ov002_020e6a78	Player_BlendToonTable	blends the ramp toward the toon table, G3X_SetToonTable
+ov002	0x020e6b3c	func_ov002_020e6b3c	Player_ClearTexImageParams	zeroes every material's TEXIMAGE_PARAM
+ov002	0x020e6b74	func_ov002_020e6b74	Player_RestoreTexImageParams	writes back the saved TEXIMAGE_PARAM words
+ov002	0x020e6bb0	func_ov002_020e6bb0	Player_SaveTexImageParams	allocates and saves every material's TEXIMAGE_PARAM
+ov002	0x020ff0ec	data_ov002_020ff0ec	sStuckInGroundPopOutFrames	frame of the pull-out anim where St_StuckInGround_Main step 2 spawns the dirt particles, by mStateStep
+ov002	0x020ff0f0	data_ov002_020ff0f0	sCharacterSoundGroups	PlayCharacterSound passes [mCharacter] to func_02011f7c, which records it as sPlayerVoiceGroup
+ov002	0x020ff0f4	data_ov002_020ff0f4	sCharacterVoiceGroups	LoadCharacterVoices loads [param1] into the sound heap (func_02011ee4); not in VS mode
+ov002	0x020ff0f8	data_ov002_020ff0f8	sEatSuccessStartFrames	EndTongue(1) maps the current eat frame to the start frame of the eat-success anim
+ov002	0x020ff100	data_ov002_020ff100	sDiveVoices	St_Dive_Init plays one of the two at random
+ov002	0x020ff108	data_ov002_020ff108	sFirstChangeMessages	UpdateFirstChange opens [param1], the message after a character's first change
+ov002	0x020ff110	data_ov002_020ff110	sFirstChangeMessageFrames	UpdateFirstChange opens the message on this frame of the change anim, by param1
+ov002	0x020ff118	data_ov002_020ff118	sEnterDoorAnims	StartEnterDoor: {DOOR_PUSH, DOOR_PULL} by door side
+ov002	0x020ff120	data_ov002_020ff120	sHurtVoices	PlayHurtVoice plays [a & 1]
+ov002	0x020ff128	data_ov002_020ff128	sCharacterDamagePercents	Hurt scales damage by [param1] / 100 (150, 150, 80, 200)
+ov002	0x020ff130	data_ov002_020ff130	sSlideKickVoices	St_SlideKick_Init plays one of the two at random
+ov002	0x020ff138	data_ov002_020ff138	sFirstChangeCapOffFrames	UpdateFirstChange sets mHasNoCap on this frame, Mario and Luigi only
+ov002	0x020ff13c	data_ov002_020ff13c	sFirstChangeCapOnFrames	UpdateFirstChange clears mHasNoCap on this frame, Mario and Luigi only
+ov002	0x020ff140	data_ov002_020ff140	sCharacterVertSpeedFactors	SetVertSpeedByCharFactor multiplies the speed by [param1]
+ov002	0x020ff14c	data_ov002_020ff14c	sCharacterChangeTimes	UpdateCharacterChange loads mCapTimer from [timerRow + phase]
+ov002	0x020ff158	data_ov002_020ff158	sCharacterSwimSpeedFactors	ScaleSwimSpeed multiplies the swim speed by [param1]
+ov002	0x020ff164	data_ov002_020ff164	sOnWallAnims	St_OnWall_Init: {WALL_WALK_L, WALL_WALK_R, PUSH} by mStateStep
+ov002	0x020ff170	data_ov002_020ff170	sCharacterSpeedFactors	ScaleByCharFactor multiplies by [param1]
+ov002	0x020ff17c	data_ov002_020ff17c	sCrazedCrateBounceVertSpeeds	BounceOnCrazedCrate sets mSpeed.y from it, by its bounce argument
+ov002	0x020ff188	data_ov002_020ff188	sCrazedCrateBounceHorzSpeeds	BounceOnCrazedCrate sets mHorzSpeed from it, by its bounce argument
+ov002	0x020ff194	data_ov002_020ff194	sPunchKickVoices	StartPunchKickStep plays one of the first two at random for the punches, the third for the kick
+ov002	0x020ff1a0	data_ov002_020ff1a0	sStarCountMessages	ShowStarCountMessage opens [idx], message ids 376..382
+ov002	0x020ff1b0	data_ov002_020ff1b0	sDashVoices	St_Walk_Init plays one at random while mDashBoostTimer runs
+ov002	0x020ff1c0	data_ov002_020ff1c0	sCharacterHoldLightSpeeds	St_HoldLight_Main walking target speed by param1
+ov002	0x020ff1d0	data_ov002_020ff1d0	sCharacterHoldHeavySpeeds	St_HoldHeavy_Main walking target speed by param1
+ov002	0x020ff1e0	data_ov002_020ff1e0	sCharacterWaterSinkSpeeds	GetWaterIdleVertSpeed sink rate by param1
+ov002	0x020ff1f0	data_ov002_020ff1f0	sCharacterSwimTurnSpeeds	UpdateSwimTurn turn factor by param1
+ov002	0x020ff200	data_ov002_020ff200	sFloorPushSpeeds	ApplyFloorPathPush speed by floor speed class
+ov002	0x020ff210	data_ov002_020ff210	sCurrentFlowScales	ApplyCurrentFlow scale by floor speed class (0.25, 0.5, 0.75, 1.25)
+ov002	0x020ff220	data_ov002_020ff220	sSignAnims	IsSignAnim/SetSignAnim: {WAIT, WALK, SQUAT_START, CRAWL_START}
+ov002	0x020ff230	data_ov002_020ff230	sScaleAnimRates	UpdateScaleAnim ApproachLinear rate
+ov002	0x020ff240	data_ov002_020ff240	sLevelEnterKindByEntrance	StartLevelEntry sets mStateStep (the St_LevelEnter kind) from [entrance]
+ov002	0x020ff254	data_ov002_020ff254	sHoldHeavyAnims	St_HoldHeavy: start, wait, walk anims, two columns by mStateWork
+ov002	0x020ff26c	data_ov002_020ff26c	sEventMessages	UpdateEvent opens [mEventId - 1]
+ov002	0x020ff284	data_ov002_020ff284	sJumpVoices	PlayJumpSound plays [jumpStage * 2 + random bit]
+ov002	0x020ff29c	data_ov002_020ff29c	sPlayerVsPlayerKnockback	TakePlayerAttack: mHorzSpeed = [param1 + attacker param1 * 4] << 3, entry 0x11 when metal
+ov002	0x020ff2c0	data_ov002_020ff2c0	sScaleAnimTargets	UpdateScaleAnim approaches mScale.y to these targets
+ov002	0x02109db8	data_ov002_02109db8	sDeadHitFallFrames	St_DeadHit_Main step 0 waits for this frame of the fall anim, by mStateStep & 1
+ov002	0x02109dbc	data_ov002_02109dbc	sPunchKickCooldowns	StartPunchKickStep loads mPunchKickCooldown from [mPunchKickStep]
+ov002	0x02109dc4	data_ov002_02109dc4	sHurtLandFrames	CheckHurtLandFrame tests this frame, by mStateStep & 7
+ov002	0x02109dcc	data_ov002_02109dcc	sHurtFallStartFrames	StartHurtFallAnim starts the fall anim at this frame + 1
+ov002	0x02109fe4	data_ov002_02109fe4	sHurtWaterAnims	St_HurtWater_Init: SWIM_DAMAGE both ways
+ov002	0x0210a07c	data_ov002_0210a07c	sDeadHitDieAnims	St_DeadHit_Main: {S_DIE, SHF_DIE} by mStateStep & 1
+ov002	0x0210a084	data_ov002_0210a084	sTongueEndHeadAnims	EndTongue: Yoshi's head anims {eat fail, eat success}
+ov002	0x0210a34c	data_ov002_0210a34c	sTongueEndAnims	EndTongue: {Y_EAT_FAIL, Y_EAT_SUCCESS}
+ov002	0x0210a424	data_ov002_0210a424	sDeadHitFallAnims	St_DeadHit_Init: {BKDWN, JFDWN}
+ov002	0x0210a560	data_ov002_0210a560	sStuckInGroundStartAnims	St_StuckInGround_Init: legs, head, hip drop anims
+ov002	0x0210a578	data_ov002_0210a578	sStuckInGroundWaitAnims	St_StuckInGround_Main: the stuck wait anims
+ov002	0x0210a584	data_ov002_0210a584	sStuckInGroundEndAnims	St_StuckInGround_Main: the pull-out anims
+ov002	0x0210a590	data_ov002_0210a590	sEndlessStairsOffset	LoopEndlessStairs adds it to mPos: (0, -205, 410)
+ov002	0x0210a59c	data_ov002_0210a59c	sJumpComboSpeeds	St_Jump_Init vertical speed by mJumpComboStage
+ov002	0x0210a5a8	data_ov002_0210a5a8	sJumpComboAnims	St_Jump_Init: {JUMP, 2JMP1, TJMP1}
+ov002	0x0210a5b4	data_ov002_0210a5b4	sJumpComboLandAnims	GetLandingAnim: {JMPED, 2JMPED, ROLL_JUMP_END}
+ov002	0x0210a5c0	data_ov002_0210a5c0	sPunchKickAnims	StartPunchKickStep: {ATTACK1, ATTACK2, ATTACK3}
+ov002	0x0210a5cc	data_ov002_0210a5cc	sPunchKickHitFrames	UpdatePunchKickAttack: first and last hitting frame of each step
+ov002	0x0210a5dc	data_ov002_0210a5dc	sPunchKickGuardFrames	IsOpenToAttackFrom: inside this frame window the front is guarded
+ov002	0x0210a60c	data_ov002_0210a60c	sCeilingGrateAnims	St_CeilingGrate_Main: wait and swing anims by hand
+ov002	0x0210a68c	data_ov002_0210a68c	sBodyModelFiles	LoadModelsAndAnims body model by character
+ov002	0x0210a69c	data_ov002_0210a69c	sHeadCapModelFiles	LoadModelsAndAnims head-with-cap model by character
+ov002	0x0210a6ac	data_ov002_0210a6ac	sHeadNoCapModelFiles	LoadModelsAndAnims head-without-cap model by character
+ov002	0x0210a6d4	data_ov002_0210a6d4	sHurtAnims	St_Hurt_Init by mStateStep & 7
+ov002	0x0210a6ec	data_ov002_0210a6ec	sHurtFallAnims	StartHurtFallAnim by kind
+ov002	0x0210a760	data_ov002_0210a760	sRainbowToonTable	the 32 rainbow colours Player_RotateToonTable rotates and Player_BlendToonTable blends toward
+ov002	0x0210a7a0	data_ov002_0210a7a0	sAnimScripts	UpdateAnimScript runs sAnimScripts[mAnimScriptId - 1]
+ov002	0x0210a7e8	data_ov002_0210a7e8	sLevelEnterAnims	St_LevelEnter_Init anim by mStateStep (the entrance kind)
+ov002	0x02109ff4	data_ov002_02109ff4	sAnimScriptOpWait	anim script 1: {OP_WAIT}
+ov002	0x0210a61c	data_ov002_0210a61c	sAnimScriptOpGo	anim script 2: {OP_GO once}
+ov002	0x0210a720	data_ov002_0210a720	sAnimScriptOpStandUp	anim script 3: {Y_OP_STAND_WAIT, Y_OP_SIT_WAIT, OP_GO, then OP_WAIT}
+ov002	0x0210a63c	data_ov002_0210a63c	sAnimScriptOpPoint	anim script 4: {W_OP_POINT once}
+ov002	0x0210a1d4	data_ov002_0210a1d4	sAnimScriptEdWait	anim script 5: {ED_WAIT}
+ov002	0x0210a64c	data_ov002_0210a64c	sAnimScriptEdLookLeft	anim script 6: {ED_LOOK_LEFT, ED_LOOK_LEFT_WAIT}
+ov002	0x0210a740	data_ov002_0210a740	sAnimScriptEdNod	anim script 7: {ED_LOOK_LEFT_END, WAIT, ED_NOD, ED_PUTUP_WAIT}
+ov002	0x0210a66c	data_ov002_0210a66c	sAnimScriptEdCapOff	anim script 8: {ED_CAP_OFF, ED_CAP_OFF_WAIT}
+ov002	0x0210e7b8	data_ov002_0210e7b8	sAnimScriptEdKissWait	anim script 9: zero-filled, so {ED_KISS_WAIT (anim 0), loop}
+ov002	0x0210a67c	data_ov002_0210a67c	sAnimScriptEdKissToPose	anim script 10: {ED_KISS_TO_POSE once}
+ov002	0x0210a4bc	data_ov002_0210a4bc	sAnimScriptEdWave	anim script 11: {ED_WAVE}
+ov002	0x0210a434	data_ov002_0210a434	sAnimScriptEdPutUpWait	anim script 12: {ED_PUTUP_WAIT}
+ov002	0x0210a3dc	data_ov002_0210a3dc	sAnimScriptEdKissPose	anim script 13: {ED_KISS_TO_POSE, loop}
+ov002	0x0210a5ec	data_ov002_0210a5ec	sAnimScriptEdFlyStart	anim script 14: {ED_FLY_START once}
+ov002	0x0210a5fc	data_ov002_0210a5fc	sAnimScriptEdFly	anim script 15: {ED_FLY once}
+ov002	0x0210a62c	data_ov002_0210a62c	sAnimScriptEdLookLeft2	anim script 16: same steps as script 6
+ov002	0x0210a6bc	data_ov002_0210a6bc	sAnimScriptEdBrake	anim script 17: {BRAKE, BREND, ED_WAIT}
+ov002	0x0210a65c	data_ov002_0210a65c	sAnimScriptEdCapOffWait	anim script 18: {ED_CAP_OFF_WAIT, ED_PUTUP_WAIT}
+ov002	0x02109dfc	data_ov002_02109dfc	pmf_Player_StartCollect	explicit PMF record for the free handler Player_StartCollect (no-control kind 0)
+ov002	0x0210a264	data_ov002_0210a264	pmf_Player_StartCollect_2	explicit PMF record for Player_StartCollect (no-control kind 1)
+ov002	0x0210a244	data_ov002_0210a244	pmf_Player_StartCollect_3	explicit PMF record for Player_StartCollect (no-control kind 2)
+ov002	0x0210a23c	data_ov002_0210a23c	pmf_Player_StartCollect_4	explicit PMF record for Player_StartCollect (no-control kind 3)
+ov002	0x02109f0c	data_ov002_02109f0c	pmf_Player_UpdateJumpGravity	explicit PMF record, Mario's air handler
+ov002	0x0210a10c	data_ov002_0210a10c	pmf_Player_UpdateJumpGravity_2	explicit PMF record, Wario's air handler
+ov002	0x0210a47c	data_ov002_0210a47c	pmf_Player_UpdateLuigiScuttle	explicit PMF record, Luigi's air handler
+ov002	0x0210a334	data_ov002_0210a334	pmf_Player_LevelEnterFindWater	explicit PMF record, level-enter step 4
+ov002	0x0210e158	data_ov002_0210e158	sScriptCommandsReady	RunCommand fills sScriptCommands once, then sets bit 0
+ov002	0x02110794	data_ov002_02110794	sScriptCommands	RunCommand's table of the 14 script commands, indexed by cmd[6]
+ov002	0x0210e160	data_ov002_0210e160	sPlayerRng	the player's LevelRng (seed 1234): walk, dive, slide-kick, punch voices, egg wobble
+ov002	0x0210f92c	data_ov002_0210f92c	sBodyClsnOffset	InitBodyClsn's zero offset for the body collider
+ov002	0x0211073c	data_ov002_0211073c	sCharacterAirHandlers	per-character air handler: Mario and Wario jump gravity, Luigi's scuttle, Yoshi's flutter
+ov002	0x02110884	data_ov002_02110884	sNoControlStarts	St_NoControl_Init runs sNoControlStarts[mNoCtrlKind]
+ov002	0x0211075c	data_ov002_0211075c	sLevelEnterSteps	St_LevelEnter_Main runs sLevelEnterSteps[mStateWork]
+ov002	0x02110804	data_ov002_02110804	sCapToonRamp	the cap palette ramp Player_RotateToonTable and Player_BlendToonTable work on
+ov002	0x02109dd4	data_ov002_02109dd4	pmf_Player_St_WallSlide_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_WallSlide_MainEv (its relocation target)
+ov002	0x02109ddc	data_ov002_02109ddc	pmf_Player_St_JumpQuicksand_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_JumpQuicksand_InitEv (its relocation target)
+ov002	0x02109de4	data_ov002_02109de4	pmf_Player_St_Crouch_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Crouch_InitEv (its relocation target)
+ov002	0x02109dec	data_ov002_02109dec	pmf_Player_St_Fall_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Fall_InitEv (its relocation target)
+ov002	0x02109df4	data_ov002_02109df4	pmf_Player_St_Crawl_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Crawl_InitEv (its relocation target)
+ov002	0x02109e04	data_ov002_02109e04	pmf_Player_St_DeadPit_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_DeadPit_InitEv (its relocation target)
+ov002	0x02109e0c	data_ov002_02109e0c	pmf_Player_St_Walk_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Walk_InitEv (its relocation target)
+ov002	0x02109e14	data_ov002_02109e14	pmf_Player_St_Wait_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Wait_MainEv (its relocation target)
+ov002	0x02109e1c	data_ov002_02109e1c	pmf_Player_St_TurnAround_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_TurnAround_MainEv (its relocation target)
+ov002	0x02109e24	data_ov002_02109e24	pmf_Player_St_Thrown_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Thrown_MainEv (its relocation target)
+ov002	0x02109e2c	data_ov002_02109e2c	pmf_Player_StartBooCageJump	compiler-emitted pointer-to-member literal for _ZN7daPly_c16StartBooCageJumpEv (its relocation target)
+ov002	0x02109e34	data_ov002_02109e34	pmf_Player_St_Squish_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Squish_InitEv (its relocation target)
+ov002	0x02109e3c	data_ov002_02109e3c	pmf_Player_St_StomachSlide_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_StomachSlide_MainEv (its relocation target)
+ov002	0x02109e44	data_ov002_02109e44	pmf_Player_St_HoldLight_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_HoldLight_MainEv (its relocation target)
+ov002	0x02109e4c	data_ov002_02109e4c	pmf_Player_St_OnWall_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_OnWall_MainEv (its relocation target)
+ov002	0x02109e54	data_ov002_02109e54	pmf_Player_St_CrazedCrate_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_CrazedCrate_InitEv (its relocation target)
+ov002	0x02109e5c	data_ov002_02109e5c	pmf_Player_St_BurnFire_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_BurnFire_MainEv (its relocation target)
+ov002	0x02109e64	data_ov002_02109e64	pmf_Player_St_Respawn_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Respawn_InitEv (its relocation target)
+ov002	0x02109e6c	data_ov002_02109e6c	pmf_Player_St_CameraZoom_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_CameraZoom_InitEv (its relocation target)
+ov002	0x02109e74	data_ov002_02109e74	pmf_Player_St_SmallLaunchUp_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_SmallLaunchUp_InitEv (its relocation target)
+ov002	0x02109e7c	data_ov002_02109e7c	pmf_Player_St_SmallLaunchUp_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_SmallLaunchUp_MainEv (its relocation target)
+ov002	0x02109e84	data_ov002_02109e84	pmf_Player_St_Swim_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Swim_CleanupEv (its relocation target)
+ov002	0x02109e8c	data_ov002_02109e8c	pmf_Player_St_Electrocute_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_Electrocute_InitEv (its relocation target)
+ov002	0x02109e94	data_ov002_02109e94	pmf_Player_St_TornadoSpin_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_TornadoSpin_InitEv (its relocation target)
+ov002	0x02109e9c	data_ov002_02109e9c	pmf_Player_St_Owl_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c11St_Owl_InitEv (its relocation target)
+ov002	0x02109ea4	data_ov002_02109ea4	pmf_Player_St_DebugFly_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_DebugFly_MainEv (its relocation target)
+ov002	0x02109eac	data_ov002_02109eac	pmf_Player_St_WindCarry_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_WindCarry_InitEv (its relocation target)
+ov002	0x02109eb4	data_ov002_02109eb4	pmf_Player_St_MetalWaterWater_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c23St_MetalWaterWater_MainEv (its relocation target)
+ov002	0x02109ebc	data_ov002_02109ebc	pmf_Player_St_Cannon_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_Cannon_CleanupEv (its relocation target)
+ov002	0x02109ec4	data_ov002_02109ec4	pmf_Player_St_SlopeJump_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_SlopeJump_InitEv (its relocation target)
+ov002	0x02109ecc	data_ov002_02109ecc	pmf_Player_St_Land_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Land_InitEv (its relocation target)
+ov002	0x02109ed4	data_ov002_02109ed4	pmf_Player_St_CrazedCrate_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_CrazedCrate_MainEv (its relocation target)
+ov002	0x02109edc	data_ov002_02109edc	pmf_Player_St_Hurt_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Hurt_CleanupEv (its relocation target)
+ov002	0x02109ee4	data_ov002_02109ee4	pmf_Player_St_YoshiPower_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_YoshiPower_InitEv (its relocation target)
+ov002	0x02109eec	data_ov002_02109eec	pmf_Player_St_LedgeHang_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_LedgeHang_CleanupEv (its relocation target)
+ov002	0x02109ef4	data_ov002_02109ef4	pmf_Player_St_SideFlip_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_SideFlip_MainEv (its relocation target)
+ov002	0x02109efc	data_ov002_02109efc	pmf_Player_St_YoshiPower_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_YoshiPower_MainEv (its relocation target)
+ov002	0x02109f04	data_ov002_02109f04	pmf_Player_St_Swallow_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Swallow_InitEv (its relocation target)
+ov002	0x02109f14	data_ov002_02109f14	pmf_Player_St_Throw_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Throw_MainEv (its relocation target)
+ov002	0x02109f1c	data_ov002_02109f1c	pmf_Player_St_Hurt_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Hurt_InitEv (its relocation target)
+ov002	0x02109f24	data_ov002_02109f24	pmf_Player_St_Hurt_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Hurt_MainEv (its relocation target)
+ov002	0x02109f2c	data_ov002_02109f2c	pmf_Player_St_HurtWater_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_HurtWater_InitEv (its relocation target)
+ov002	0x02109f34	data_ov002_02109f34	pmf_Player_St_Electrocute_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_Electrocute_MainEv (its relocation target)
+ov002	0x02109f3c	data_ov002_02109f3c	pmf_Player_St_BurnFire_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_BurnFire_InitEv (its relocation target)
+ov002	0x02109f44	data_ov002_02109f44	pmf_Player_StartPutOnCap	compiler-emitted pointer-to-member literal for _ZN7daPly_c13StartPutOnCapEv (its relocation target)
+ov002	0x02109f4c	data_ov002_02109f4c	pmf_Player_St_BurnLava_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_BurnLava_MainEv (its relocation target)
+ov002	0x02109f54	data_ov002_02109f54	pmf_Player_StartWaitBeforeWalk	compiler-emitted pointer-to-member literal for _ZN7daPly_c19StartWaitBeforeWalkEv (its relocation target)
+ov002	0x02109f5c	data_ov002_02109f5c	pmf_Player_St_Null_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Null_CleanupEv (its relocation target)
+ov002	0x02109f64	data_ov002_02109f64	pmf_Player_St_Squish_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Squish_MainEv (its relocation target)
+ov002	0x02109f6c	data_ov002_02109f6c	pmf_Player_St_Teleport_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_Teleport_MainEv (its relocation target)
+ov002	0x02109f74	data_ov002_02109f74	pmf_Player_St_Walk_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Walk_MainEv (its relocation target)
+ov002	0x02109f7c	data_ov002_02109f7c	pmf_Player_St_Grabbed_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Grabbed_InitEv (its relocation target)
+ov002	0x02109f84	data_ov002_02109f84	pmf_Player_St_Wait_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Wait_CleanupEv (its relocation target)
+ov002	0x02109f8c	data_ov002_02109f8c	pmf_Player_St_Grabbed_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_Grabbed_CleanupEv (its relocation target)
+ov002	0x02109f94	data_ov002_02109f94	pmf_Player_St_TurnAround_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_TurnAround_InitEv (its relocation target)
+ov002	0x02109f9c	data_ov002_02109f9c	pmf_Player_St_Thrown_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Thrown_InitEv (its relocation target)
+ov002	0x02109fa4	data_ov002_02109fa4	pmf_Player_St_Jump_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Jump_InitEv (its relocation target)
+ov002	0x02109fac	data_ov002_02109fac	pmf_Player_St_Jump_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Jump_MainEv (its relocation target)
+ov002	0x02109fb4	data_ov002_02109fb4	pmf_Player_St_SideFlip_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_SideFlip_InitEv (its relocation target)
+ov002	0x02109fbc	data_ov002_02109fbc	pmf_Player_St_SlideKickRecover_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c24St_SlideKickRecover_InitEv (its relocation target)
+ov002	0x02109fc4	data_ov002_02109fc4	pmf_Player_St_SideFlip_Main_2	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_SideFlip_MainEv (its relocation target)
+ov002	0x02109fcc	data_ov002_02109fcc	pmf_Player_St_NoControl_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_NoControl_CleanupEv (its relocation target)
+ov002	0x02109fd4	data_ov002_02109fd4	pmf_Player_St_Fly_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c11St_Fly_MainEv (its relocation target)
+ov002	0x02109fdc	data_ov002_02109fdc	pmf_Player_St_Owl_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c11St_Owl_MainEv (its relocation target)
+ov002	0x02109fec	data_ov002_02109fec	pmf_Player_St_Balloon_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Balloon_MainEv (its relocation target)
+ov002	0x02109ffc	data_ov002_02109ffc	pmf_Player_St_Cannon_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Cannon_InitEv (its relocation target)
+ov002	0x0210a004	data_ov002_0210a004	pmf_Player_St_Shell_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Shell_MainEv (its relocation target)
+ov002	0x0210a00c	data_ov002_0210a00c	pmf_Player_St_StomachSlide_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_StomachSlide_InitEv (its relocation target)
+ov002	0x0210a014	data_ov002_0210a014	pmf_Player_St_DizzyStars_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_DizzyStars_CleanupEv (its relocation target)
+ov002	0x0210a01c	data_ov002_0210a01c	pmf_Player_St_HoldLight_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_HoldLight_InitEv (its relocation target)
+ov002	0x0210a024	data_ov002_0210a024	pmf_Player_St_Bonk_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Bonk_MainEv (its relocation target)
+ov002	0x0210a02c	data_ov002_0210a02c	pmf_Player_St_BowserEarthquake_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c24St_BowserEarthquake_InitEv (its relocation target)
+ov002	0x0210a034	data_ov002_0210a034	pmf_Player_St_WallJump_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_WallJump_MainEv (its relocation target)
+ov002	0x0210a03c	data_ov002_0210a03c	pmf_Player_St_SlopeJump_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_SlopeJump_MainEv (its relocation target)
+ov002	0x0210a044	data_ov002_0210a044	pmf_Player_St_OnWall_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_OnWall_InitEv (its relocation target)
+ov002	0x0210a04c	data_ov002_0210a04c	pmf_Player_St_Spin_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Spin_InitEv (its relocation target)
+ov002	0x0210a054	data_ov002_0210a054	pmf_Player_SetActorFlagsCommand	compiler-emitted pointer-to-member literal for _ZN7daPly_c20SetActorFlagsCommandEPhii (its relocation target)
+ov002	0x0210a05c	data_ov002_0210a05c	pmf_Player_St_WaitQuicksand_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_WaitQuicksand_InitEv (its relocation target)
+ov002	0x0210a064	data_ov002_0210a064	pmf_Player_SetWalkSpeed	compiler-emitted pointer-to-member literal for _ZN7daPly_c12SetWalkSpeedEPhii (its relocation target)
+ov002	0x0210a06c	data_ov002_0210a06c	pmf_Player_St_LedgeHang_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_LedgeHang_MainEv (its relocation target)
+ov002	0x0210a074	data_ov002_0210a074	pmf_Player_UpdateLevelEnterFlyIn	compiler-emitted pointer-to-member literal for _ZN7daPly_c21UpdateLevelEnterFlyInEv (its relocation target)
+ov002	0x0210a08c	data_ov002_0210a08c	pmf_Player_St_InYoshiMouth_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c23St_InYoshiMouth_CleanupEv (its relocation target)
+ov002	0x0210a094	data_ov002_0210a094	pmf_Player_PlayBank3Sound	compiler-emitted pointer-to-member literal for _ZN7daPly_c14PlayBank3SoundEPhii (its relocation target)
+ov002	0x0210a09c	data_ov002_0210a09c	pmf_Player_St_SlideKick_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_SlideKick_MainEv (its relocation target)
+ov002	0x0210a0a4	data_ov002_0210a0a4	pmf_Player_St_MetalWaterGround_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c24St_MetalWaterGround_MainEv (its relocation target)
+ov002	0x0210a0ac	data_ov002_0210a0ac	pmf_Player_St_Throw_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Throw_InitEv (its relocation target)
+ov002	0x0210a0b4	data_ov002_0210a0b4	pmf_Player_PlayBank0Sound	compiler-emitted pointer-to-member literal for _ZN7daPly_c14PlayBank0SoundEPhii (its relocation target)
+ov002	0x0210a0bc	data_ov002_0210a0bc	pmf_Player_St_EndingFly_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_EndingFly_MainEv (its relocation target)
+ov002	0x0210a0c4	data_ov002_0210a0c4	pmf_Player_St_OpeningWakeUp_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_OpeningWakeUp_MainEv (its relocation target)
+ov002	0x0210a0cc	data_ov002_0210a0cc	pmf_Player_St_OpeningWakeUp_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_OpeningWakeUp_InitEv (its relocation target)
+ov002	0x0210a0d4	data_ov002_0210a0d4	pmf_Player_St_Crawl_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Crawl_MainEv (its relocation target)
+ov002	0x0210a0dc	data_ov002_0210a0dc	pmf_Player_FallAsleepCommand	compiler-emitted pointer-to-member literal for _ZN7daPly_c17FallAsleepCommandEPhii (its relocation target)
+ov002	0x0210a0e4	data_ov002_0210a0e4	pmf_Player_St_CameraZoom_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_CameraZoom_MainEv (its relocation target)
+ov002	0x0210a0ec	data_ov002_0210a0ec	pmf_Player_St_Respawn_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Respawn_MainEv (its relocation target)
+ov002	0x0210a0f4	data_ov002_0210a0f4	pmf_Player_St_JumpQuicksand_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_JumpQuicksand_MainEv (its relocation target)
+ov002	0x0210a0fc	data_ov002_0210a0fc	pmf_Player_St_LevelEnter_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_LevelEnter_CleanupEv (its relocation target)
+ov002	0x0210a104	data_ov002_0210a104	pmf_Player_St_LevelEnter_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_LevelEnter_MainEv (its relocation target)
+ov002	0x0210a114	data_ov002_0210a114	pmf_Player_St_LevelEnter_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_LevelEnter_InitEv (its relocation target)
+ov002	0x0210a11c	data_ov002_0210a11c	pmf_Player_St_Talk_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Talk_CleanupEv (its relocation target)
+ov002	0x0210a124	data_ov002_0210a124	pmf_Player_WalkToPos	compiler-emitted pointer-to-member literal for _ZN7daPly_c9WalkToPosEPhii (its relocation target)
+ov002	0x0210a12c	data_ov002_0210a12c	pmf_Player_StartWaitForBigDoor	compiler-emitted pointer-to-member literal for _ZN7daPly_c19StartWaitForBigDoorEv (its relocation target)
+ov002	0x0210a134	data_ov002_0210a134	pmf_Player_StartHeadTrackTarget	compiler-emitted pointer-to-member literal for _ZN7daPly_c20StartHeadTrackTargetEv (its relocation target)
+ov002	0x0210a13c	data_ov002_0210a13c	pmf_Player_St_CameraZoom_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_CameraZoom_CleanupEv (its relocation target)
+ov002	0x0210a144	data_ov002_0210a144	pmf_Player_StartWhiteDoorReward	compiler-emitted pointer-to-member literal for _ZN7daPly_c20StartWhiteDoorRewardEv (its relocation target)
+ov002	0x0210a14c	data_ov002_0210a14c	pmf_Player_SetPoseFromRecord	compiler-emitted pointer-to-member literal for _ZN7daPly_c17SetPoseFromRecordEPhii (its relocation target)
+ov002	0x0210a154	data_ov002_0210a154	pmf_Player_StartCharacterIntro	compiler-emitted pointer-to-member literal for _ZN7daPly_c19StartCharacterIntroEv (its relocation target)
+ov002	0x0210a15c	data_ov002_0210a15c	pmf_Player_St_BowserEarthquake_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c24St_BowserEarthquake_MainEv (its relocation target)
+ov002	0x0210a164	data_ov002_0210a164	pmf_Player_St_WallSlide_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_WallSlide_InitEv (its relocation target)
+ov002	0x0210a16c	data_ov002_0210a16c	pmf_Player_St_BurnLava_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_BurnLava_InitEv (its relocation target)
+ov002	0x0210a174	data_ov002_0210a174	pmf_Player_StartUnlockStarDoor	compiler-emitted pointer-to-member literal for _ZN7daPly_c19StartUnlockStarDoorEv (its relocation target)
+ov002	0x0210a17c	data_ov002_0210a17c	pmf_Player_St_Null_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Null_InitEv (its relocation target)
+ov002	0x0210a184	data_ov002_0210a184	pmf_Player_St_Bonk_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Bonk_InitEv (its relocation target)
+ov002	0x0210a18c	data_ov002_0210a18c	pmf_Player_St_ButtSlide_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_ButtSlide_InitEv (its relocation target)
+ov002	0x0210a194	data_ov002_0210a194	pmf_Player_St_Swim_Cleanup_2	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Swim_CleanupEv (its relocation target)
+ov002	0x0210a19c	data_ov002_0210a19c	pmf_Player_St_DizzyStars_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_DizzyStars_MainEv (its relocation target)
+ov002	0x0210a1a4	data_ov002_0210a1a4	pmf_Player_St_Null_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Null_MainEv (its relocation target)
+ov002	0x0210a1ac	data_ov002_0210a1ac	pmf_Player_St_DizzyStars_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_DizzyStars_InitEv (its relocation target)
+ov002	0x0210a1b4	data_ov002_0210a1b4	pmf_Player_StartUnlockKeyDoor	compiler-emitted pointer-to-member literal for _ZN7daPly_c18StartUnlockKeyDoorEv (its relocation target)
+ov002	0x0210a1bc	data_ov002_0210a1bc	pmf_Player_St_DeadHit_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_DeadHit_MainEv (its relocation target)
+ov002	0x0210a1c4	data_ov002_0210a1c4	pmf_Player_St_Cannon_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Cannon_MainEv (its relocation target)
+ov002	0x0210a1cc	data_ov002_0210a1cc	pmf_Player_StartEnterStarDoor	compiler-emitted pointer-to-member literal for _ZN7daPly_c18StartEnterStarDoorEv (its relocation target)
+ov002	0x0210a1dc	data_ov002_0210a1dc	pmf_Player_St_SweepKick_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_SweepKick_InitEv (its relocation target)
+ov002	0x0210a1e4	data_ov002_0210a1e4	pmf_Player_St_Balloon_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c18St_Balloon_CleanupEv (its relocation target)
+ov002	0x0210a1ec	data_ov002_0210a1ec	pmf_Player_StartChangeCap	compiler-emitted pointer-to-member literal for _ZN7daPly_c14StartChangeCapEv (its relocation target)
+ov002	0x0210a1f4	data_ov002_0210a1f4	pmf_Player_St_Teleport_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_Teleport_InitEv (its relocation target)
+ov002	0x0210a1fc	data_ov002_0210a1fc	pmf_Player_StartEnterDoor	compiler-emitted pointer-to-member literal for _ZN7daPly_c14StartEnterDoorEv (its relocation target)
+ov002	0x0210a204	data_ov002_0210a204	pmf_Player_St_Swim_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Swim_InitEv (its relocation target)
+ov002	0x0210a20c	data_ov002_0210a20c	pmf_Player_St_DebugFly_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_DebugFly_InitEv (its relocation target)
+ov002	0x0210a214	data_ov002_0210a214	pmf_Player_St_Fly_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c11St_Fly_InitEv (its relocation target)
+ov002	0x0210a21c	data_ov002_0210a21c	pmf_Player_St_NoControl_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_NoControl_MainEv (its relocation target)
+ov002	0x0210a224	data_ov002_0210a224	pmf_Player_St_Swim_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Swim_MainEv (its relocation target)
+ov002	0x0210a22c	data_ov002_0210a22c	pmf_Player_StartWatchEvent	compiler-emitted pointer-to-member literal for _ZN7daPly_c15StartWatchEventEv (its relocation target)
+ov002	0x0210a234	data_ov002_0210a234	pmf_Player_St_Thrown_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_Thrown_CleanupEv (its relocation target)
+ov002	0x0210a24c	data_ov002_0210a24c	pmf_Player_St_Swim_Cleanup_3	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Swim_CleanupEv (its relocation target)
+ov002	0x0210a254	data_ov002_0210a254	pmf_Player_St_Grabbed_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Grabbed_MainEv (its relocation target)
+ov002	0x0210a25c	data_ov002_0210a25c	pmf_Player_St_Wait_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Wait_InitEv (its relocation target)
+ov002	0x0210a26c	data_ov002_0210a26c	pmf_Player_St_Fall_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Fall_MainEv (its relocation target)
+ov002	0x0210a274	data_ov002_0210a274	pmf_Player_StartNoControlFacingCamera	compiler-emitted pointer-to-member literal for _ZN7daPly_c26StartNoControlFacingCameraEv (its relocation target)
+ov002	0x0210a27c	data_ov002_0210a27c	pmf_Player_St_SideFlip_Main_3	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_SideFlip_MainEv (its relocation target)
+ov002	0x0210a284	data_ov002_0210a284	pmf_Player_St_NoControl_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_NoControl_InitEv (its relocation target)
+ov002	0x0210a28c	data_ov002_0210a28c	pmf_Player_St_DeadHit_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_DeadHit_InitEv (its relocation target)
+ov002	0x0210a294	data_ov002_0210a294	pmf_Player_St_MetalWaterWater_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c23St_MetalWaterWater_InitEv (its relocation target)
+ov002	0x0210a29c	data_ov002_0210a29c	pmf_Player_StartWarp	compiler-emitted pointer-to-member literal for _ZN7daPly_c9StartWarpEv (its relocation target)
+ov002	0x0210a2a4	data_ov002_0210a2a4	pmf_Player_St_Owl_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Owl_CleanupEv (its relocation target)
+ov002	0x0210a2ac	data_ov002_0210a2ac	pmf_Player_St_HeadstandJump_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_HeadstandJump_InitEv (its relocation target)
+ov002	0x0210a2b4	data_ov002_0210a2b4	pmf_Player_St_WindCarry_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_WindCarry_MainEv (its relocation target)
+ov002	0x0210a2bc	data_ov002_0210a2bc	pmf_Player_St_Balloon_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Balloon_InitEv (its relocation target)
+ov002	0x0210a2c4	data_ov002_0210a2c4	pmf_Player_St_Headstand_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_Headstand_InitEv (its relocation target)
+ov002	0x0210a2cc	data_ov002_0210a2cc	pmf_Player_St_TornadoSpin_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_TornadoSpin_MainEv (its relocation target)
+ov002	0x0210a2d4	data_ov002_0210a2d4	pmf_Player_St_HurtWater_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_HurtWater_MainEv (its relocation target)
+ov002	0x0210a2dc	data_ov002_0210a2dc	pmf_Player_St_Squish_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_Squish_CleanupEv (its relocation target)
+ov002	0x0210a2e4	data_ov002_0210a2e4	pmf_Player_St_Shell_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Shell_InitEv (its relocation target)
+ov002	0x0210a2ec	data_ov002_0210a2ec	pmf_Player_St_MetalWaterGround_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c24St_MetalWaterGround_InitEv (its relocation target)
+ov002	0x0210a2f4	data_ov002_0210a2f4	pmf_Player_St_Shell_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_Shell_CleanupEv (its relocation target)
+ov002	0x0210a2fc	data_ov002_0210a2fc	pmf_Player_St_SideFlip_Main_4	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_SideFlip_MainEv (its relocation target)
+ov002	0x0210a304	data_ov002_0210a304	pmf_Player_St_ButtSlide_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_ButtSlide_MainEv (its relocation target)
+ov002	0x0210a30c	data_ov002_0210a30c	pmf_Player_StartMegaGrow	compiler-emitted pointer-to-member literal for _ZN7daPly_c13StartMegaGrowEv (its relocation target)
+ov002	0x0210a314	data_ov002_0210a314	pmf_Player_St_HoldLight_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_HoldLight_CleanupEv (its relocation target)
+ov002	0x0210a31c	data_ov002_0210a31c	pmf_Player_St_HoldHeavy_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_HoldHeavy_InitEv (its relocation target)
+ov002	0x0210a324	data_ov002_0210a324	pmf_Player_St_HoldHeavy_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_HoldHeavy_MainEv (its relocation target)
+ov002	0x0210a32c	data_ov002_0210a32c	pmf_Player_St_Swallow_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Swallow_MainEv (its relocation target)
+ov002	0x0210a33c	data_ov002_0210a33c	pmf_Player_St_WallJump_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_WallJump_InitEv (its relocation target)
+ov002	0x0210a344	data_ov002_0210a344	pmf_Player_St_StuckInGround_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_StuckInGround_InitEv (its relocation target)
+ov002	0x0210a354	data_ov002_0210a354	pmf_Player_St_StuckInGround_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_StuckInGround_MainEv (its relocation target)
+ov002	0x0210a35c	data_ov002_0210a35c	pmf_Player_St_Land_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Land_MainEv (its relocation target)
+ov002	0x0210a364	data_ov002_0210a364	pmf_Player_St_Talk_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Talk_InitEv (its relocation target)
+ov002	0x0210a36c	data_ov002_0210a36c	pmf_Player_Despawn	compiler-emitted pointer-to-member literal for _ZN7daPly_c7DespawnEPhii (its relocation target)
+ov002	0x0210a374	data_ov002_0210a374	pmf_Player_St_Talk_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Talk_MainEv (its relocation target)
+ov002	0x0210a37c	data_ov002_0210a37c	pmf_Player_St_Spin_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Spin_MainEv (its relocation target)
+ov002	0x0210a384	data_ov002_0210a384	pmf_Player_St_Spin_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_Spin_CleanupEv (its relocation target)
+ov002	0x0210a38c	data_ov002_0210a38c	pmf_Player_St_CrazedCrate_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c22St_CrazedCrate_CleanupEv (its relocation target)
+ov002	0x0210a394	data_ov002_0210a394	pmf_Player_St_WaitQuicksand_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_WaitQuicksand_MainEv (its relocation target)
+ov002	0x0210a39c	data_ov002_0210a39c	pmf_Player_St_Climb_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Climb_MainEv (its relocation target)
+ov002	0x0210a3a4	data_ov002_0210a3a4	pmf_Player_St_Climb_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c13St_Climb_InitEv (its relocation target)
+ov002	0x0210a3ac	data_ov002_0210a3ac	pmf_Player_FinishLevelEnter	compiler-emitted pointer-to-member literal for _ZN7daPly_c16FinishLevelEnterEv (its relocation target)
+ov002	0x0210a3b4	data_ov002_0210a3b4	pmf_Player_St_WallJump_Main_2	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_WallJump_MainEv (its relocation target)
+ov002	0x0210a3bc	data_ov002_0210a3bc	pmf_Player_St_Climb_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_Climb_CleanupEv (its relocation target)
+ov002	0x0210a3c4	data_ov002_0210a3c4	pmf_Player_TurnToAngle	compiler-emitted pointer-to-member literal for _ZN7daPly_c11TurnToAngleEPhii (its relocation target)
+ov002	0x0210a3cc	data_ov002_0210a3cc	pmf_Player_St_SweepKick_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_SweepKick_MainEv (its relocation target)
+ov002	0x0210a3d4	data_ov002_0210a3d4	pmf_Player_St_Headstand_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_Headstand_MainEv (its relocation target)
+ov002	0x0210a3e4	data_ov002_0210a3e4	pmf_Player_St_Climb_Cleanup_2	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_Climb_CleanupEv (its relocation target)
+ov002	0x0210a3ec	data_ov002_0210a3ec	pmf_Player_St_WallJump_Init_2	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_WallJump_InitEv (its relocation target)
+ov002	0x0210a3f4	data_ov002_0210a3f4	pmf_Player_UpdateLevelEnterShowKey	compiler-emitted pointer-to-member literal for _ZN7daPly_c23UpdateLevelEnterShowKeyEv (its relocation target)
+ov002	0x0210a3fc	data_ov002_0210a3fc	pmf_Player_SetAnimScript	compiler-emitted pointer-to-member literal for _ZN7daPly_c13SetAnimScriptEPhii (its relocation target)
+ov002	0x0210a404	data_ov002_0210a404	pmf_Player_LaunchLevelEnter	compiler-emitted pointer-to-member literal for _ZN7daPly_c16LaunchLevelEnterEv (its relocation target)
+ov002	0x0210a40c	data_ov002_0210a40c	pmf_Player_PressButtons	compiler-emitted pointer-to-member literal for _ZN7daPly_c12PressButtonsEPhii (its relocation target)
+ov002	0x0210a414	data_ov002_0210a414	pmf_Player_St_SwingPlayer_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c22St_SwingPlayer_CleanupEv (its relocation target)
+ov002	0x0210a41c	data_ov002_0210a41c	pmf_Player_St_LedgeHang_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_LedgeHang_InitEv (its relocation target)
+ov002	0x0210a42c	data_ov002_0210a42c	pmf_Player_St_WaterJump_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_WaterJump_InitEv (its relocation target)
+ov002	0x0210a43c	data_ov002_0210a43c	pmf_Player_St_LedgeGrab_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_LedgeGrab_InitEv (its relocation target)
+ov002	0x0210a444	data_ov002_0210a444	pmf_Player_St_LedgeGrab_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_LedgeGrab_MainEv (its relocation target)
+ov002	0x0210a44c	data_ov002_0210a44c	pmf_Player_KnockAway	compiler-emitted pointer-to-member literal for _ZN7daPly_c9KnockAwayEPhii (its relocation target)
+ov002	0x0210a454	data_ov002_0210a454	pmf_Player_St_CeilingGrate_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_CeilingGrate_InitEv (its relocation target)
+ov002	0x0210a45c	data_ov002_0210a45c	pmf_Player_UpdateYoshiFlutter	compiler-emitted pointer-to-member literal for _ZN7daPly_c18UpdateYoshiFlutterEv (its relocation target)
+ov002	0x0210a464	data_ov002_0210a464	pmf_Player_St_CeilingGrate_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_CeilingGrate_MainEv (its relocation target)
+ov002	0x0210a46c	data_ov002_0210a46c	pmf_Player_UpdateLevelEnterLanding	compiler-emitted pointer-to-member literal for _ZN7daPly_c23UpdateLevelEnterLandingEv (its relocation target)
+ov002	0x0210a474	data_ov002_0210a474	pmf_Player_GiveWingsCommand	compiler-emitted pointer-to-member literal for _ZN7daPly_c16GiveWingsCommandEPhii (its relocation target)
+ov002	0x0210a484	data_ov002_0210a484	pmf_Player_St_YoshiPower_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c21St_YoshiPower_CleanupEv (its relocation target)
+ov002	0x0210a48c	data_ov002_0210a48c	pmf_Player_UpdateLevelEnterFall	compiler-emitted pointer-to-member literal for _ZN7daPly_c20UpdateLevelEnterFallEv (its relocation target)
+ov002	0x0210a494	data_ov002_0210a494	pmf_Player_St_SwingPlayer_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_SwingPlayer_MainEv (its relocation target)
+ov002	0x0210a49c	data_ov002_0210a49c	pmf_Player_St_SlideKick_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_SlideKick_InitEv (its relocation target)
+ov002	0x0210a4a4	data_ov002_0210a4a4	pmf_Player_St_InYoshiMouth_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_InYoshiMouth_InitEv (its relocation target)
+ov002	0x0210a4ac	data_ov002_0210a4ac	pmf_Player_St_InYoshiMouth_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_InYoshiMouth_MainEv (its relocation target)
+ov002	0x0210a4b4	data_ov002_0210a4b4	pmf_Player_St_SwingPlayer_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_SwingPlayer_InitEv (its relocation target)
+ov002	0x0210a4c4	data_ov002_0210a4c4	pmf_Player_St_GrabBowserTail_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c25St_GrabBowserTail_CleanupEv (its relocation target)
+ov002	0x0210a4cc	data_ov002_0210a4cc	pmf_Player_St_GrabBowserTail_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c22St_GrabBowserTail_MainEv (its relocation target)
+ov002	0x0210a4d4	data_ov002_0210a4d4	pmf_Player_St_GrabBowserTail_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c22St_GrabBowserTail_InitEv (its relocation target)
+ov002	0x0210a4dc	data_ov002_0210a4dc	pmf_Player_St_DeadPit_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c15St_DeadPit_MainEv (its relocation target)
+ov002	0x0210a4e4	data_ov002_0210a4e4	pmf_Player_St_StomachSlide_Main_2	compiler-emitted pointer-to-member literal for _ZN7daPly_c20St_StomachSlide_MainEv (its relocation target)
+ov002	0x0210a4ec	data_ov002_0210a4ec	pmf_Player_St_Dive_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c12St_Dive_InitEv (its relocation target)
+ov002	0x0210a4f4	data_ov002_0210a4f4	pmf_Player_St_GroundPound_Cleanup	compiler-emitted pointer-to-member literal for _ZN7daPly_c22St_GroundPound_CleanupEv (its relocation target)
+ov002	0x0210a4fc	data_ov002_0210a4fc	pmf_Player_St_GroundPound_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_GroundPound_MainEv (its relocation target)
+ov002	0x0210a504	data_ov002_0210a504	pmf_Player_St_GroundPound_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c19St_GroundPound_InitEv (its relocation target)
+ov002	0x0210a50c	data_ov002_0210a50c	pmf_Player_St_PunchKick_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_PunchKick_MainEv (its relocation target)
+ov002	0x0210a514	data_ov002_0210a514	pmf_Player_St_PunchKick_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_PunchKick_InitEv (its relocation target)
+ov002	0x0210a51c	data_ov002_0210a51c	pmf_Player_St_EndingFly_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c17St_EndingFly_InitEv (its relocation target)
+ov002	0x0210a524	data_ov002_0210a524	pmf_Player_St_LongJump_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_LongJump_MainEv (its relocation target)
+ov002	0x0210a52c	data_ov002_0210a52c	pmf_Player_St_LongJump_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_LongJump_InitEv (its relocation target)
+ov002	0x0210a534	data_ov002_0210a534	pmf_Player_PlayVoice	compiler-emitted pointer-to-member literal for _ZN7daPly_c9PlayVoiceEPhii (its relocation target)
+ov002	0x0210a53c	data_ov002_0210a53c	pmf_Player_St_SideFlip_Main_5	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_SideFlip_MainEv (its relocation target)
+ov002	0x0210a544	data_ov002_0210a544	pmf_Player_St_BackFlip_Init	compiler-emitted pointer-to-member literal for _ZN7daPly_c16St_BackFlip_InitEv (its relocation target)
+ov002	0x0210a54c	data_ov002_0210a54c	pmf_Player_St_Crouch_Main	compiler-emitted pointer-to-member literal for _ZN7daPly_c14St_Crouch_MainEv (its relocation target)
+ov002	0x0210f9b0	data_ov002_0210f9b0	dtor_sPlayerRng	__register_global_object node of sPlayerRng: the __sinit literal pool loads it right after the object
+ov002	0x0210f9c8	data_ov002_0210f9c8	dtor_gBMarioAllModelFile	__register_global_object node of gBMarioAllModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f9d4	data_ov002_0210f9d4	dtor_gBMarioBodyModelFile	__register_global_object node of gBMarioBodyModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f9e0	data_ov002_0210f9e0	dtor_gBMarioHeadCapModelFile	__register_global_object node of gBMarioHeadCapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f9f8	data_ov002_0210f9f8	dtor_gLuigiHeadCapModelFile	__register_global_object node of gLuigiHeadCapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa04	data_ov002_0210fa04	dtor_gLuigiHeadNocapModelFile	__register_global_object node of gLuigiHeadNocapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa1c	data_ov002_0210fa1c	dtor_gLuigiModelFile	__register_global_object node of gLuigiModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa28	data_ov002_0210fa28	dtor_gMarioHeadCapModelFile	__register_global_object node of gMarioHeadCapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa40	data_ov002_0210fa40	dtor_gMarioHeadNocapModelFile	__register_global_object node of gMarioHeadNocapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa4c	data_ov002_0210fa4c	dtor_gMarioModelFile	__register_global_object node of gMarioModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa64	data_ov002_0210fa64	dtor_gWarioHeadCapModelFile	__register_global_object node of gWarioHeadCapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa70	data_ov002_0210fa70	dtor_gWarioHeadNocapModelFile	__register_global_object node of gWarioHeadNocapModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa94	data_ov002_0210fa94	dtor_gWarioMetalModelFile	__register_global_object node of gWarioMetalModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210faa0	data_ov002_0210faa0	dtor_gWarioModelFile	__register_global_object node of gWarioModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fab8	data_ov002_0210fab8	dtor_gWingModelFile	__register_global_object node of gWingModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fac4	data_ov002_0210fac4	dtor_gYoshiCubeEggModelFile	__register_global_object node of gYoshiCubeEggModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fadc	data_ov002_0210fadc	dtor_gYoshiEggModelFile	__register_global_object node of gYoshiEggModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fae8	data_ov002_0210fae8	dtor_gYoshiHeadModelFile	__register_global_object node of gYoshiHeadModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb00	data_ov002_0210fb00	dtor_gYoshiHeadFillModelFile	__register_global_object node of gYoshiHeadFillModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb0c	data_ov002_0210fb0c	dtor_gYoshiModelFile	__register_global_object node of gYoshiModelFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb24	data_ov002_0210fb24	dtor_g2jmp1AnimationFile	__register_global_object node of g2jmp1AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb30	data_ov002_0210fb30	dtor_g2jmp2AnimationFile	__register_global_object node of g2jmp2AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb48	data_ov002_0210fb48	dtor_g2jmpedAnimationFile	__register_global_object node of g2jmpedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb54	data_ov002_0210fb54	dtor_gLEdAmazedAnimationFile	__register_global_object node of gLEdAmazedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb6c	data_ov002_0210fb6c	dtor_gLEdCapOffAnimationFile	__register_global_object node of gLEdCapOffAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb78	data_ov002_0210fb78	dtor_gLEdCapOffWaitAnimationFile	__register_global_object node of gLEdCapOffWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb90	data_ov002_0210fb90	dtor_gLEdLookMWaitAnimationFile	__register_global_object node of gLEdLookMWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb9c	data_ov002_0210fb9c	dtor_gLEdLookMarioAnimationFile	__register_global_object node of gLEdLookMarioAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbb4	data_ov002_0210fbb4	dtor_gLEdLookupWaitAnimationFile	__register_global_object node of gLEdLookupWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbc0	data_ov002_0210fbc0	dtor_gLEdWaitAnimationFile	__register_global_object node of gLEdWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbe4	data_ov002_0210fbe4	dtor_gLEntryWaitAnimationFile	__register_global_object node of gLEntryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbf0	data_ov002_0210fbf0	dtor_gLEntryWaitEndAnimationFile	__register_global_object node of gLEntryWaitEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc08	data_ov002_0210fc08	dtor_gLFirstChangeAnimationFile	__register_global_object node of gLFirstChangeAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc14	data_ov002_0210fc14	dtor_gLLieEndAnimationFile	__register_global_object node of gLLieEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc2c	data_ov002_0210fc2c	dtor_gLLieWaitAnimationFile	__register_global_object node of gLLieWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc38	data_ov002_0210fc38	dtor_gLOpLookWarioAnimationFile	__register_global_object node of gLOpLookWarioAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc50	data_ov002_0210fc50	dtor_gLOpNodAnimationFile	__register_global_object node of gLOpNodAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f380	data_ov002_0210f380	dtor_gLOpTurnAnimationFile	__register_global_object node of gLOpTurnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc68	data_ov002_0210fc68	dtor_gLRunAnimationFile	__register_global_object node of gLRunAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc74	data_ov002_0210fc74	dtor_gLSleepEndAnimationFile	__register_global_object node of gLSleepEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc8c	data_ov002_0210fc8c	dtor_gLSleepStartAnimationFile	__register_global_object node of gLSleepStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc98	data_ov002_0210fc98	dtor_gLSleepToLieAnimationFile	__register_global_object node of gLSleepToLieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fcb0	data_ov002_0210fcb0	dtor_gLSleepWaitAnimationFile	__register_global_object node of gLSleepWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fcbc	data_ov002_0210fcbc	dtor_gLWaitAnimationFile	__register_global_object node of gLWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fcd4	data_ov002_0210fcd4	dtor_gLWalkAnimationFile	__register_global_object node of gLWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fce0	data_ov002_0210fce0	dtor_gMEntryWaitAnimationFile	__register_global_object node of gMEntryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fcf8	data_ov002_0210fcf8	dtor_gMEntryWaitEndAnimationFile	__register_global_object node of gMEntryWaitEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd04	data_ov002_0210fd04	dtor_gWCarryLostAnimationFile	__register_global_object node of gWCarryLostAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd1c	data_ov002_0210fd1c	dtor_gWCarryPoseAnimationFile	__register_global_object node of gWCarryPoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd28	data_ov002_0210fd28	dtor_gWCarryStartAnimationFile	__register_global_object node of gWCarryStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd40	data_ov002_0210fd40	dtor_gWCarryThrowAnimationFile	__register_global_object node of gWCarryThrowAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd4c	data_ov002_0210fd4c	dtor_gWCarryWaitAnimationFile	__register_global_object node of gWCarryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd64	data_ov002_0210fd64	dtor_gWEdAmazedWairAnimationFile	__register_global_object node of gWEdAmazedWairAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd70	data_ov002_0210fd70	dtor_gWEdCapOffAnimationFile	__register_global_object node of gWEdCapOffAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd88	data_ov002_0210fd88	dtor_gWEdCapOffWaitAnimationFile	__register_global_object node of gWEdCapOffWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd94	data_ov002_0210fd94	dtor_gWEdLookupWaitAnimationFile	__register_global_object node of gWEdLookupWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fdac	data_ov002_0210fdac	dtor_gWEdWaitAnimationFile	__register_global_object node of gWEdWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fdb8	data_ov002_0210fdb8	dtor_gWEdWaveAnimationFile	__register_global_object node of gWEdWaveAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fdd0	data_ov002_0210fdd0	dtor_gWEntryWaitAnimationFile	__register_global_object node of gWEntryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fddc	data_ov002_0210fddc	dtor_gWEntryWaitEndAnimationFile	__register_global_object node of gWEntryWaitEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fdf4	data_ov002_0210fdf4	dtor_gWFirstChangeAnimationFile	__register_global_object node of gWFirstChangeAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe00	data_ov002_0210fe00	dtor_gWGswingEndAnimationFile	__register_global_object node of gWGswingEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe18	data_ov002_0210fe18	dtor_gWGswingPoseAnimationFile	__register_global_object node of gWGswingPoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe24	data_ov002_0210fe24	dtor_gWGswingStartAnimationFile	__register_global_object node of gWGswingStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe3c	data_ov002_0210fe3c	dtor_gWGswingThrowAnimationFile	__register_global_object node of gWGswingThrowAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe48	data_ov002_0210fe48	dtor_gWKeyGetAnimationFile	__register_global_object node of gWKeyGetAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe60	data_ov002_0210fe60	dtor_gWLieEndAnimationFile	__register_global_object node of gWLieEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe6c	data_ov002_0210fe6c	dtor_gWLieWaitAnimationFile	__register_global_object node of gWLieWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe84	data_ov002_0210fe84	dtor_gWOpLookLuigiAnimationFile	__register_global_object node of gWOpLookLuigiAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe90	data_ov002_0210fe90	dtor_gWOpNodAnimationFile	__register_global_object node of gWOpNodAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fea8	data_ov002_0210fea8	dtor_gWOpPointAnimationFile	__register_global_object node of gWOpPointAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210feb4	data_ov002_0210feb4	dtor_gWOpTurnAnimationFile	__register_global_object node of gWOpTurnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fecc	data_ov002_0210fecc	dtor_gWRunAnimationFile	__register_global_object node of gWRunAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fed8	data_ov002_0210fed8	dtor_gWSleepEndAnimationFile	__register_global_object node of gWSleepEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fef0	data_ov002_0210fef0	dtor_gWSleepStartAnimationFile	__register_global_object node of gWSleepStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fefc	data_ov002_0210fefc	dtor_gWSleepToLieAnimationFile	__register_global_object node of gWSleepToLieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff14	data_ov002_0210ff14	dtor_gWSleepWaitAnimationFile	__register_global_object node of gWSleepWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff20	data_ov002_0210ff20	dtor_gWWaitAnimationFile	__register_global_object node of gWWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff38	data_ov002_0210ff38	dtor_gWWalkAnimationFile	__register_global_object node of gWWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff44	data_ov002_0210ff44	dtor_gYEatAnimationFile	__register_global_object node of gYEatAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff5c	data_ov002_0210ff5c	dtor_gYEatFailAnimationFile	__register_global_object node of gYEatFailAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff68	data_ov002_0210ff68	dtor_gYEatOutAnimationFile	__register_global_object node of gYEatOutAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff80	data_ov002_0210ff80	dtor_gYEatSuccessAnimationFile	__register_global_object node of gYEatSuccessAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff8c	data_ov002_0210ff8c	dtor_gYEdLookCamAnimationFile	__register_global_object node of gYEdLookCamAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ffa4	data_ov002_0210ffa4	dtor_gYEdLookupWaitAnimationFile	__register_global_object node of gYEdLookupWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ffb0	data_ov002_0210ffb0	dtor_gYEdShyToWaitAnimationFile	__register_global_object node of gYEdShyToWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ffc8	data_ov002_0210ffc8	dtor_gYEdShyWaitAnimationFile	__register_global_object node of gYEdShyWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ffd4	data_ov002_0210ffd4	dtor_gYEdTurnAnimationFile	__register_global_object node of gYEdTurnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ed68	data_ov002_0210ed68	dtor_gYEdWaitAnimationFile	__register_global_object node of gYEdWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ed74	data_ov002_0210ed74	dtor_gYEggRunAnimationFile	__register_global_object node of gYEggRunAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ed8c	data_ov002_0210ed8c	dtor_gYEggWaitAnimationFile	__register_global_object node of gYEggWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ed98	data_ov002_0210ed98	dtor_gYEntryWaitAnimationFile	__register_global_object node of gYEntryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210edb0	data_ov002_0210edb0	dtor_gYEntryWaitEndAnimationFile	__register_global_object node of gYEntryWaitEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210edbc	data_ov002_0210edbc	dtor_gYHeadEatAnimationFile	__register_global_object node of gYHeadEatAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210edd4	data_ov002_0210edd4	dtor_gYHeadEatFailAnimationFile	__register_global_object node of gYHeadEatFailAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ede0	data_ov002_0210ede0	dtor_gYHeadEatOutAnimationFile	__register_global_object node of gYHeadEatOutAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210edf8	data_ov002_0210edf8	dtor_gYHeadEatSuccessAnimationFile	__register_global_object node of gYHeadEatSuccessAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee04	data_ov002_0210ee04	dtor_gYLayEggAnimationFile	__register_global_object node of gYLayEggAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee1c	data_ov002_0210ee1c	dtor_gYLieEndAnimationFile	__register_global_object node of gYLieEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee28	data_ov002_0210ee28	dtor_gYLieWaitAnimationFile	__register_global_object node of gYLieWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee40	data_ov002_0210ee40	dtor_gYOpLieToSitAnimationFile	__register_global_object node of gYOpLieToSitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee4c	data_ov002_0210ee4c	dtor_gYOpSitToStandAnimationFile	__register_global_object node of gYOpSitToStandAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee64	data_ov002_0210ee64	dtor_gYOpSitWaitAnimationFile	__register_global_object node of gYOpSitWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee70	data_ov002_0210ee70	dtor_gYOpStandWaitAnimationFile	__register_global_object node of gYOpStandWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee88	data_ov002_0210ee88	dtor_gYRunAnimationFile	__register_global_object node of gYRunAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee94	data_ov002_0210ee94	dtor_gYSleepEndAnimationFile	__register_global_object node of gYSleepEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eeac	data_ov002_0210eeac	dtor_gYSleepStartAnimationFile	__register_global_object node of gYSleepStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbcc	data_ov002_0210fbcc	dtor_gYSleepToLieAnimationFile	__register_global_object node of gYSleepToLieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eec4	data_ov002_0210eec4	dtor_gYSleepWaitAnimationFile	__register_global_object node of gYSleepWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eed0	data_ov002_0210eed0	dtor_gYVsHandUpAnimationFile	__register_global_object node of gYVsHandUpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eee8	data_ov002_0210eee8	dtor_gYVsHandupWaitAnimationFile	__register_global_object node of gYVsHandupWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eef4	data_ov002_0210eef4	dtor_gYVsLoseAAnimationFile	__register_global_object node of gYVsLoseAAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef0c	data_ov002_0210ef0c	dtor_gYVsLoseBAnimationFile	__register_global_object node of gYVsLoseBAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef18	data_ov002_0210ef18	dtor_gYVsLoseCAnimationFile	__register_global_object node of gYVsLoseCAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef30	data_ov002_0210ef30	dtor_gYVsWait1PAnimationFile	__register_global_object node of gYVsWait1PAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef3c	data_ov002_0210ef3c	dtor_gYVsWait1PEndAnimationFile	__register_global_object node of gYVsWait1PEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef54	data_ov002_0210ef54	dtor_gYVsWait2PAnimationFile	__register_global_object node of gYVsWait2PAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef60	data_ov002_0210ef60	dtor_gYVsWait2PEndAnimationFile	__register_global_object node of gYVsWait2PEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef78	data_ov002_0210ef78	dtor_gYVsWait3PAnimationFile	__register_global_object node of gYVsWait3PAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef84	data_ov002_0210ef84	dtor_gYVsWait3PEndAnimationFile	__register_global_object node of gYVsWait3PEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef9c	data_ov002_0210ef9c	dtor_gYVsWait4PAnimationFile	__register_global_object node of gYVsWait4PAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa88	data_ov002_0210fa88	dtor_gYVsWait4PEndAnimationFile	__register_global_object node of gYVsWait4PEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210efb4	data_ov002_0210efb4	dtor_gYVsWinWaitAnimationFile	__register_global_object node of gYVsWinWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210efc0	data_ov002_0210efc0	dtor_gYWaitAnimationFile	__register_global_object node of gYWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210efd8	data_ov002_0210efd8	dtor_gYWalkAnimationFile	__register_global_object node of gYWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210efe4	data_ov002_0210efe4	dtor_gAttack1AnimationFile	__register_global_object node of gAttack1AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210effc	data_ov002_0210effc	dtor_gAttack2AnimationFile	__register_global_object node of gAttack2AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f008	data_ov002_0210f008	dtor_gAttack3AnimationFile	__register_global_object node of gAttack3AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f020	data_ov002_0210f020	dtor_gBMarioStartAnimationFile	__register_global_object node of gBMarioStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f02c	data_ov002_0210f02c	dtor_gBackJumpAnimationFile	__register_global_object node of gBackJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f044	data_ov002_0210f044	dtor_gBackJumpEndAnimationFile	__register_global_object node of gBackJumpEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f050	data_ov002_0210f050	dtor_gBkdwnAnimationFile	__register_global_object node of gBkdwnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f068	data_ov002_0210f068	dtor_gBrakeAnimationFile	__register_global_object node of gBrakeAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f074	data_ov002_0210f074	dtor_gBrendAnimationFile	__register_global_object node of gBrendAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f08c	data_ov002_0210f08c	dtor_gBroadJumpAnimationFile	__register_global_object node of gBroadJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f098	data_ov002_0210f098	dtor_gBroadJumpEndAnimationFile	__register_global_object node of gBroadJumpEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0b0	data_ov002_0210f0b0	dtor_gCarryLostAnimationFile	__register_global_object node of gCarryLostAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0bc	data_ov002_0210f0bc	dtor_gCarryPoseAnimationFile	__register_global_object node of gCarryPoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0d4	data_ov002_0210f0d4	dtor_gCarryStartAnimationFile	__register_global_object node of gCarryStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0e0	data_ov002_0210f0e0	dtor_gCarryThrowAnimationFile	__register_global_object node of gCarryThrowAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0f8	data_ov002_0210f0f8	dtor_gCarryWaitAnimationFile	__register_global_object node of gCarryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f104	data_ov002_0210f104	dtor_gCarryWalkAnimationFile	__register_global_object node of gCarryWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f11c	data_ov002_0210f11c	dtor_gColdWaitAnimationFile	__register_global_object node of gColdWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f128	data_ov002_0210f128	dtor_gColdWaitEndAnimationFile	__register_global_object node of gColdWaitEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f140	data_ov002_0210f140	dtor_gColdWaitStartAnimationFile	__register_global_object node of gColdWaitStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f14c	data_ov002_0210f14c	dtor_gCrawlAnimationFile	__register_global_object node of gCrawlAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f164	data_ov002_0210f164	dtor_gCrawlEndAnimationFile	__register_global_object node of gCrawlEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f170	data_ov002_0210f170	dtor_gCrawlStartAnimationFile	__register_global_object node of gCrawlStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f188	data_ov002_0210f188	dtor_gDamageStartAnimationFile	__register_global_object node of gDamageStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f194	data_ov002_0210f194	dtor_gDamageWaitAnimationFile	__register_global_object node of gDamageWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1b8	data_ov002_0210f1b8	dtor_gDoorPullAnimationFile	__register_global_object node of gDoorPullAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1c4	data_ov002_0210f1c4	dtor_gDoorPushAnimationFile	__register_global_object node of gDoorPushAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1dc	data_ov002_0210f1dc	dtor_gDrownDieAnimationFile	__register_global_object node of gDrownDieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1e8	data_ov002_0210f1e8	dtor_gEDownAnimationFile	__register_global_object node of gEDownAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f200	data_ov002_0210f200	dtor_gEShockAnimationFile	__register_global_object node of gEShockAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f20c	data_ov002_0210f20c	dtor_gEdCapOffAnimationFile	__register_global_object node of gEdCapOffAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f230	data_ov002_0210f230	dtor_gEdCapOffWaitAnimationFile	__register_global_object node of gEdCapOffWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f23c	data_ov002_0210f23c	dtor_gEdFlyAnimationFile	__register_global_object node of gEdFlyAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f254	data_ov002_0210f254	dtor_gEdFlyStartAnimationFile	__register_global_object node of gEdFlyStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f260	data_ov002_0210f260	dtor_gEdKissToPoseAnimationFile	__register_global_object node of gEdKissToPoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f278	data_ov002_0210f278	dtor_gEdKissWaitAnimationFile	__register_global_object node of gEdKissWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f284	data_ov002_0210f284	dtor_gEdLookLeftAnimationFile	__register_global_object node of gEdLookLeftAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f29c	data_ov002_0210f29c	dtor_gEdLookLeftEndAnimationFile	__register_global_object node of gEdLookLeftEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2a8	data_ov002_0210f2a8	dtor_gEdLookLeftWaitAnimationFile	__register_global_object node of gEdLookLeftWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2c0	data_ov002_0210f2c0	dtor_gEdNodAnimationFile	__register_global_object node of gEdNodAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2cc	data_ov002_0210f2cc	dtor_gEdPutupWaitAnimationFile	__register_global_object node of gEdPutupWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2e4	data_ov002_0210f2e4	dtor_gEdWaitAnimationFile	__register_global_object node of gEdWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2f0	data_ov002_0210f2f0	dtor_gEdWaveAnimationFile	__register_global_object node of gEdWaveAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f314	data_ov002_0210f314	dtor_gEntryReplyAnimationFile	__register_global_object node of gEntryReplyAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f320	data_ov002_0210f320	dtor_gEntryReplyEndAnimationFile	__register_global_object node of gEntryReplyEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f32c	data_ov002_0210f32c	dtor_gFallDieAnimationFile	__register_global_object node of gFallDieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f338	data_ov002_0210f338	dtor_gFallSandAnimationFile	__register_global_object node of gFallSandAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5e4	data_ov002_0210f5e4	dtor_gFirejmpAnimationFile	__register_global_object node of gFirejmpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f35c	data_ov002_0210f35c	dtor_gFirstChangeAnimationFile	__register_global_object node of gFirstChangeAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f368	data_ov002_0210f368	dtor_gFjpendAnimationFile	__register_global_object node of gFjpendAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f374	data_ov002_0210f374	dtor_gFlyPoseAnimationFile	__register_global_object node of gFlyPoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f38c	data_ov002_0210f38c	dtor_gGasDieAnimationFile	__register_global_object node of gGasDieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f398	data_ov002_0210f398	dtor_gGasWaitAnimationFile	__register_global_object node of gGasWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3a4	data_ov002_0210f3a4	dtor_gHCarryStartAnimationFile	__register_global_object node of gHCarryStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3bc	data_ov002_0210f3bc	dtor_gHCarryThrowAnimationFile	__register_global_object node of gHCarryThrowAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3c8	data_ov002_0210f3c8	dtor_gHCarryWaitAnimationFile	__register_global_object node of gHCarryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3d4	data_ov002_0210f3d4	dtor_gHCarryWalkAnimationFile	__register_global_object node of gHCarryWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3e0	data_ov002_0210f3e0	dtor_gHandstandEndAnimationFile	__register_global_object node of gHandstandEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3ec	data_ov002_0210f3ec	dtor_gHandstandJumpAnimationFile	__register_global_object node of gHandstandJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f3f8	data_ov002_0210f3f8	dtor_gHandstandStartAnimationFile	__register_global_object node of gHandstandStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f404	data_ov002_0210f404	dtor_gHandstandWaitAnimationFile	__register_global_object node of gHandstandWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f410	data_ov002_0210f410	dtor_gHangJumpUpAnimationFile	__register_global_object node of gHangJumpUpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f41c	data_ov002_0210f41c	dtor_gHangStartAnimationFile	__register_global_object node of gHangStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f428	data_ov002_0210f428	dtor_gHangUpAnimationFile	__register_global_object node of gHangUpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f434	data_ov002_0210f434	dtor_gHangWaitAnimationFile	__register_global_object node of gHangWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f440	data_ov002_0210f440	dtor_gHipatAnimationFile	__register_global_object node of gHipatAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f44c	data_ov002_0210f44c	dtor_gHipedAnimationFile	__register_global_object node of gHipedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f458	data_ov002_0210f458	dtor_gHipsrAnimationFile	__register_global_object node of gHipsrAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f464	data_ov002_0210f464	dtor_gJfdwnAnimationFile	__register_global_object node of gJfdwnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f470	data_ov002_0210f470	dtor_gJmpedAnimationFile	__register_global_object node of gJmpedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f47c	data_ov002_0210f47c	dtor_gJumpAnimationFile	__register_global_object node of gJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f488	data_ov002_0210f488	dtor_gJumpToFlyAnimationFile	__register_global_object node of gJumpToFlyAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f494	data_ov002_0210f494	dtor_gKeyGetAnimationFile	__register_global_object node of gKeyGetAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4a0	data_ov002_0210f4a0	dtor_gKeyOpenAnimationFile	__register_global_object node of gKeyOpenAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4ac	data_ov002_0210f4ac	dtor_gLaendAnimationFile	__register_global_object node of gLaendAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4b8	data_ov002_0210f4b8	dtor_gLandAnimationFile	__register_global_object node of gLandAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4c4	data_ov002_0210f4c4	dtor_gLieEndAnimationFile	__register_global_object node of gLieEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4d0	data_ov002_0210f4d0	dtor_gLieWaitAnimationFile	__register_global_object node of gLieWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4dc	data_ov002_0210f4dc	dtor_gLoseAnimationFile	__register_global_object node of gLoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4e8	data_ov002_0210f4e8	dtor_gLostAnimationFile	__register_global_object node of gLostAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f4f4	data_ov002_0210f4f4	dtor_gMonkeyLToRAnimationFile	__register_global_object node of gMonkeyLToRAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f500	data_ov002_0210f500	dtor_gMonkeyRToLAnimationFile	__register_global_object node of gMonkeyRToLAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f50c	data_ov002_0210f50c	dtor_gMonkeyStartAnimationFile	__register_global_object node of gMonkeyStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f518	data_ov002_0210f518	dtor_gMonkeyWaitLAnimationFile	__register_global_object node of gMonkeyWaitLAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f524	data_ov002_0210f524	dtor_gMonkeyWaitRAnimationFile	__register_global_object node of gMonkeyWaitRAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f530	data_ov002_0210f530	dtor_gNCarryLostAnimationFile	__register_global_object node of gNCarryLostAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f53c	data_ov002_0210f53c	dtor_gNCarryPoseAnimationFile	__register_global_object node of gNCarryPoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f548	data_ov002_0210f548	dtor_gNCarryPutAnimationFile	__register_global_object node of gNCarryPutAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f554	data_ov002_0210f554	dtor_gNCarryStartAnimationFile	__register_global_object node of gNCarryStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f560	data_ov002_0210f560	dtor_gNCarryWaitAnimationFile	__register_global_object node of gNCarryWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f56c	data_ov002_0210f56c	dtor_gNCarryWalkAnimationFile	__register_global_object node of gNCarryWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f578	data_ov002_0210f578	dtor_gOpGoAnimationFile	__register_global_object node of gOpGoAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f584	data_ov002_0210f584	dtor_gOpWaitAnimationFile	__register_global_object node of gOpWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f590	data_ov002_0210f590	dtor_gPKoopaHWaitAnimationFile	__register_global_object node of gPKoopaHWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f59c	data_ov002_0210f59c	dtor_gPKoopaHoldAnimationFile	__register_global_object node of gPKoopaHoldAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5a8	data_ov002_0210f5a8	dtor_gPKoopaThrowAnimationFile	__register_global_object node of gPKoopaThrowAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5b4	data_ov002_0210f5b4	dtor_gPaddle1AnimationFile	__register_global_object node of gPaddle1AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5c0	data_ov002_0210f5c0	dtor_gPaddle2AnimationFile	__register_global_object node of gPaddle2AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5cc	data_ov002_0210f5cc	dtor_gPaddleCarryAnimationFile	__register_global_object node of gPaddleCarryAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5d8	data_ov002_0210f5d8	dtor_gPaddleEndAnimationFile	__register_global_object node of gPaddleEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5f0	data_ov002_0210f5f0	dtor_gPushAnimationFile	__register_global_object node of gPushAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f5fc	data_ov002_0210f5fc	dtor_gPutonCapAnimationFile	__register_global_object node of gPutonCapAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f608	data_ov002_0210f608	dtor_gPutonTCapAnimationFile	__register_global_object node of gPutonTCapAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f614	data_ov002_0210f614	dtor_gReturnDownAnimationFile	__register_global_object node of gReturnDownAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f620	data_ov002_0210f620	dtor_gReturnNocapAnimationFile	__register_global_object node of gReturnNocapAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f62c	data_ov002_0210f62c	dtor_gReturnStarAnimationFile	__register_global_object node of gReturnStarAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f638	data_ov002_0210f638	dtor_gRideAnimationFile	__register_global_object node of gRideAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f644	data_ov002_0210f644	dtor_gRideStartAnimationFile	__register_global_object node of gRideStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f650	data_ov002_0210f650	dtor_gRollAnimationFile	__register_global_object node of gRollAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f65c	data_ov002_0210f65c	dtor_gRollJumpAnimationFile	__register_global_object node of gRollJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f668	data_ov002_0210f668	dtor_gRollJumpEndAnimationFile	__register_global_object node of gRollJumpEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f674	data_ov002_0210f674	dtor_gRollKickAnimationFile	__register_global_object node of gRollKickAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f680	data_ov002_0210f680	dtor_gRunAnimationFile	__register_global_object node of gRunAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f68c	data_ov002_0210f68c	dtor_gSDieAnimationFile	__register_global_object node of gSDieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f698	data_ov002_0210f698	dtor_gScaleUpAnimationFile	__register_global_object node of gScaleUpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6a4	data_ov002_0210f6a4	dtor_gSdownAnimationFile	__register_global_object node of gSdownAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6b0	data_ov002_0210f6b0	dtor_gSdropHeadAnimationFile	__register_global_object node of gSdropHeadAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6bc	data_ov002_0210f6bc	dtor_gSdropHeadEndAnimationFile	__register_global_object node of gSdropHeadEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6c8	data_ov002_0210f6c8	dtor_gSdropHeadWaitAnimationFile	__register_global_object node of gSdropHeadWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6d4	data_ov002_0210f6d4	dtor_gSdropHipAnimationFile	__register_global_object node of gSdropHipAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6e0	data_ov002_0210f6e0	dtor_gSdropHipEndAnimationFile	__register_global_object node of gSdropHipEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6ec	data_ov002_0210f6ec	dtor_gSdropHipWaitAnimationFile	__register_global_object node of gSdropHipWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f6f8	data_ov002_0210f6f8	dtor_gSdropLegAnimationFile	__register_global_object node of gSdropLegAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f704	data_ov002_0210f704	dtor_gSdropLegEndAnimationFile	__register_global_object node of gSdropLegEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f710	data_ov002_0210f710	dtor_gSdropLegWaitAnimationFile	__register_global_object node of gSdropLegWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f71c	data_ov002_0210f71c	dtor_gSdropWaitAnimationFile	__register_global_object node of gSdropWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f728	data_ov002_0210f728	dtor_gSdropWalkAnimationFile	__register_global_object node of gSdropWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f734	data_ov002_0210f734	dtor_gSfbdnAnimationFile	__register_global_object node of gSfbdnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f740	data_ov002_0210f740	dtor_gSffdnAnimationFile	__register_global_object node of gSffdnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f74c	data_ov002_0210f74c	dtor_gShfDieAnimationFile	__register_global_object node of gShfDieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f758	data_ov002_0210f758	dtor_gShfdnAnimationFile	__register_global_object node of gShfdnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f764	data_ov002_0210f764	dtor_gShootAnimationFile	__register_global_object node of gShootAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f770	data_ov002_0210f770	dtor_gShootToFlyAnimationFile	__register_global_object node of gShootToFlyAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f77c	data_ov002_0210f77c	dtor_gSldctAnimationFile	__register_global_object node of gSldctAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f788	data_ov002_0210f788	dtor_gSleepEndAnimationFile	__register_global_object node of gSleepEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f794	data_ov002_0210f794	dtor_gSleepStartAnimationFile	__register_global_object node of gSleepStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7a0	data_ov002_0210f7a0	dtor_gSleepToLieAnimationFile	__register_global_object node of gSleepToLieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7ac	data_ov002_0210f7ac	dtor_gSleepWaitAnimationFile	__register_global_object node of gSleepWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7b8	data_ov002_0210f7b8	dtor_gSlidingKickAnimationFile	__register_global_object node of gSlidingKickAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7c4	data_ov002_0210f7c4	dtor_gSlidingKickEndAnimationFile	__register_global_object node of gSlidingKickEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7d0	data_ov002_0210f7d0	dtor_gSlipAnimationFile	__register_global_object node of gSlipAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7dc	data_ov002_0210f7dc	dtor_gSlipedAnimationFile	__register_global_object node of gSlipedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f7e8	data_ov002_0210f7e8	dtor_gSlpbkAnimationFile	__register_global_object node of gSlpbkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f800	data_ov002_0210f800	dtor_gSlplaAnimationFile	__register_global_object node of gSlplaAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f80c	data_ov002_0210f80c	dtor_gSoftStepAnimationFile	__register_global_object node of gSoftStepAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f818	data_ov002_0210f818	dtor_gSpinJumpAnimationFile	__register_global_object node of gSpinJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f830	data_ov002_0210f830	dtor_gSpinJumpEndAnimationFile	__register_global_object node of gSpinJumpEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f83c	data_ov002_0210f83c	dtor_gSquatEndAnimationFile	__register_global_object node of gSquatEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f848	data_ov002_0210f848	dtor_gSquatStartAnimationFile	__register_global_object node of gSquatStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f854	data_ov002_0210f854	dtor_gSquatWaitAnimationFile	__register_global_object node of gSquatWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f860	data_ov002_0210f860	dtor_gStarGetAnimationFile	__register_global_object node of gStarGetAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f86c	data_ov002_0210f86c	dtor_gStarOpenAnimationFile	__register_global_object node of gStarOpenAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f878	data_ov002_0210f878	dtor_gStruggleAnimationFile	__register_global_object node of gStruggleAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f884	data_ov002_0210f884	dtor_gSuHipatAnimationFile	__register_global_object node of gSuHipatAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f890	data_ov002_0210f890	dtor_gSuHipedAnimationFile	__register_global_object node of gSuHipedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8a8	data_ov002_0210f8a8	dtor_gSuHipsrAnimationFile	__register_global_object node of gSuHipsrAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8b4	data_ov002_0210f8b4	dtor_gSuJumpAnimationFile	__register_global_object node of gSuJumpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8c0	data_ov002_0210f8c0	dtor_gSuJumpEndAnimationFile	__register_global_object node of gSuJumpEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8d8	data_ov002_0210f8d8	dtor_gSuRunAnimationFile	__register_global_object node of gSuRunAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8e4	data_ov002_0210f8e4	dtor_gSuWaitAnimationFile	__register_global_object node of gSuWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8f0	data_ov002_0210f8f0	dtor_gSuWalkAnimationFile	__register_global_object node of gSuWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f8fc	data_ov002_0210f8fc	dtor_gSuWalkEndAnimationFile	__register_global_object node of gSuWalkEndAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f908	data_ov002_0210f908	dtor_gSuWalkStartAnimationFile	__register_global_object node of gSuWalkStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f914	data_ov002_0210f914	dtor_gSwimAnimationFile	__register_global_object node of gSwimAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f920	data_ov002_0210f920	dtor_gSwimAttackAnimationFile	__register_global_object node of gSwimAttackAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f938	data_ov002_0210f938	dtor_gSwimCarryAnimationFile	__register_global_object node of gSwimCarryAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f944	data_ov002_0210f944	dtor_gSwimDamageAnimationFile	__register_global_object node of gSwimDamageAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f950	data_ov002_0210f950	dtor_gSwimDieAnimationFile	__register_global_object node of gSwimDieAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f95c	data_ov002_0210f95c	dtor_gSwimInAnimationFile	__register_global_object node of gSwimInAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f968	data_ov002_0210f968	dtor_gSwimStarGetAnimationFile	__register_global_object node of gSwimStarGetAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f974	data_ov002_0210f974	dtor_gSwimThrowAnimationFile	__register_global_object node of gSwimThrowAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f980	data_ov002_0210f980	dtor_gSwimWaitAnimationFile	__register_global_object node of gSwimWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f98c	data_ov002_0210f98c	dtor_gTjmp1AnimationFile	__register_global_object node of gTjmp1AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f998	data_ov002_0210f998	dtor_gTjmp2AnimationFile	__register_global_object node of gTjmp2AnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f9a4	data_ov002_0210f9a4	dtor_gTreeClimbAnimationFile	__register_global_object node of gTreeClimbAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f9bc	data_ov002_0210f9bc	dtor_gTreePoseAnimationFile	__register_global_object node of gTreePoseAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f9ec	data_ov002_0210f9ec	dtor_gTreeStartAnimationFile	__register_global_object node of gTreeStartAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa10	data_ov002_0210fa10	dtor_gTreeWaitAnimationFile	__register_global_object node of gTreeWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa34	data_ov002_0210fa34	dtor_gTrnedAnimationFile	__register_global_object node of gTrnedAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa58	data_ov002_0210fa58	dtor_gTurnAnimationFile	__register_global_object node of gTurnAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fa7c	data_ov002_0210fa7c	dtor_gWaitAnimationFile	__register_global_object node of gWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210faac	data_ov002_0210faac	dtor_gWalkAnimationFile	__register_global_object node of gWalkAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fad0	data_ov002_0210fad0	dtor_gWallWaitAnimationFile	__register_global_object node of gWallWaitAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210faf4	data_ov002_0210faf4	dtor_gWallWalkLAnimationFile	__register_global_object node of gWallWalkLAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb18	data_ov002_0210fb18	dtor_gWallWalkRAnimationFile	__register_global_object node of gWallWalkRAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb3c	data_ov002_0210fb3c	dtor_gWinAnimationFile	__register_global_object node of gWinAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb60	data_ov002_0210fb60	dtor_gWingFlutterAnimationFile	__register_global_object node of gWingFlutterAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fb84	data_ov002_0210fb84	dtor_gWjmpAnimationFile	__register_global_object node of gWjmpAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fba8	data_ov002_0210fba8	dtor_gWsldAnimationFile	__register_global_object node of gWsldAnimationFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbd8	data_ov002_0210fbd8	dtor_gLTxBkdwnTexSeqFile	__register_global_object node of gLTxBkdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fbfc	data_ov002_0210fbfc	dtor_gLTxBodytransTexSeqFile	__register_global_object node of gLTxBodytransTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc20	data_ov002_0210fc20	dtor_gLTxDamageStartTexSeqFile	__register_global_object node of gLTxDamageStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc44	data_ov002_0210fc44	dtor_gLTxDamageWaitTexSeqFile	__register_global_object node of gLTxDamageWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc5c	data_ov002_0210fc5c	dtor_gLTxEdAmazedTexSeqFile	__register_global_object node of gLTxEdAmazedTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fc80	data_ov002_0210fc80	dtor_gLTxFirejmpTexSeqFile	__register_global_object node of gLTxFirejmpTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fca4	data_ov002_0210fca4	dtor_gLTxFjpendTexSeqFile	__register_global_object node of gLTxFjpendTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fcc8	data_ov002_0210fcc8	dtor_gLTxGasWaitTexSeqFile	__register_global_object node of gLTxGasWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fcec	data_ov002_0210fcec	dtor_gLTxHeadtransTexSeqFile	__register_global_object node of gLTxHeadtransTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd10	data_ov002_0210fd10	dtor_gLTxJfdwnTexSeqFile	__register_global_object node of gLTxJfdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd34	data_ov002_0210fd34	dtor_gLTxLieEndTexSeqFile	__register_global_object node of gLTxLieEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd58	data_ov002_0210fd58	dtor_gLTxLieWaitTexSeqFile	__register_global_object node of gLTxLieWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fd7c	data_ov002_0210fd7c	dtor_gLTxReturnDownTexSeqFile	__register_global_object node of gLTxReturnDownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fda0	data_ov002_0210fda0	dtor_gLTxSdownTexSeqFile	__register_global_object node of gLTxSdownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fdc4	data_ov002_0210fdc4	dtor_gLTxSleepEndTexSeqFile	__register_global_object node of gLTxSleepEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fde8	data_ov002_0210fde8	dtor_gLTxSleepStartTexSeqFile	__register_global_object node of gLTxSleepStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe0c	data_ov002_0210fe0c	dtor_gLTxSleepToLieTexSeqFile	__register_global_object node of gLTxSleepToLieTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe30	data_ov002_0210fe30	dtor_gLTxSleepWaitTexSeqFile	__register_global_object node of gLTxSleepWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe54	data_ov002_0210fe54	dtor_gLTxWaitTexSeqFile	__register_global_object node of gLTxWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe78	data_ov002_0210fe78	dtor_gWTxBkdwnTexSeqFile	__register_global_object node of gWTxBkdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fe9c	data_ov002_0210fe9c	dtor_gWTxDamageStartTexSeqFile	__register_global_object node of gWTxDamageStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fec0	data_ov002_0210fec0	dtor_gWTxDamageWaitTexSeqFile	__register_global_object node of gWTxDamageWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210fee4	data_ov002_0210fee4	dtor_gWTxEdAmazedTexSeqFile	__register_global_object node of gWTxEdAmazedTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff08	data_ov002_0210ff08	dtor_gWTxFirejmpTexSeqFile	__register_global_object node of gWTxFirejmpTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff2c	data_ov002_0210ff2c	dtor_gWTxFjpendTexSeqFile	__register_global_object node of gWTxFjpendTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff50	data_ov002_0210ff50	dtor_gWTxGasWaitTexSeqFile	__register_global_object node of gWTxGasWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff74	data_ov002_0210ff74	dtor_gWTxJfdwnTexSeqFile	__register_global_object node of gWTxJfdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ff98	data_ov002_0210ff98	dtor_gWTxLieEndTexSeqFile	__register_global_object node of gWTxLieEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ffbc	data_ov002_0210ffbc	dtor_gWTxLieWaitTexSeqFile	__register_global_object node of gWTxLieWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ffe0	data_ov002_0210ffe0	dtor_gWTxReturnDownTexSeqFile	__register_global_object node of gWTxReturnDownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ed80	data_ov002_0210ed80	dtor_gWTxSdownTexSeqFile	__register_global_object node of gWTxSdownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eda4	data_ov002_0210eda4	dtor_gWTxSleepEndTexSeqFile	__register_global_object node of gWTxSleepEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210edc8	data_ov002_0210edc8	dtor_gWTxSleepStartTexSeqFile	__register_global_object node of gWTxSleepStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210edec	data_ov002_0210edec	dtor_gWTxSleepToLieTexSeqFile	__register_global_object node of gWTxSleepToLieTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee10	data_ov002_0210ee10	dtor_gWTxSleepWaitTexSeqFile	__register_global_object node of gWTxSleepWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee34	data_ov002_0210ee34	dtor_gWTxWaitTexSeqFile	__register_global_object node of gWTxWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee58	data_ov002_0210ee58	dtor_gYTxBkdwnTexSeqFile	__register_global_object node of gYTxBkdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ee7c	data_ov002_0210ee7c	dtor_gYTxDamageStartTexSeqFile	__register_global_object node of gYTxDamageStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eea0	data_ov002_0210eea0	dtor_gYTxDamageWaitTexSeqFile	__register_global_object node of gYTxDamageWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eeb8	data_ov002_0210eeb8	dtor_gYTxFirejmpTexSeqFile	__register_global_object node of gYTxFirejmpTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eedc	data_ov002_0210eedc	dtor_gYTxFjpendTexSeqFile	__register_global_object node of gYTxFjpendTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef00	data_ov002_0210ef00	dtor_gYTxGasWaitTexSeqFile	__register_global_object node of gYTxGasWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef24	data_ov002_0210ef24	dtor_gYTxJfdwnTexSeqFile	__register_global_object node of gYTxJfdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef48	data_ov002_0210ef48	dtor_gYTxLieEndTexSeqFile	__register_global_object node of gYTxLieEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef6c	data_ov002_0210ef6c	dtor_gYTxLieWaitTexSeqFile	__register_global_object node of gYTxLieWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210ef90	data_ov002_0210ef90	dtor_gYTxReturnDownTexSeqFile	__register_global_object node of gYTxReturnDownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210efa8	data_ov002_0210efa8	dtor_gYTxSdownTexSeqFile	__register_global_object node of gYTxSdownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210efcc	data_ov002_0210efcc	dtor_gYTxSleepEndTexSeqFile	__register_global_object node of gYTxSleepEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210eff0	data_ov002_0210eff0	dtor_gYTxSleepStartTexSeqFile	__register_global_object node of gYTxSleepStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f014	data_ov002_0210f014	dtor_gYTxSleepToLieTexSeqFile	__register_global_object node of gYTxSleepToLieTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f038	data_ov002_0210f038	dtor_gYTxSleepWaitTexSeqFile	__register_global_object node of gYTxSleepWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f05c	data_ov002_0210f05c	dtor_gYTxWaitTexSeqFile	__register_global_object node of gYTxWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f080	data_ov002_0210f080	dtor_gTxBkdwnTexSeqFile	__register_global_object node of gTxBkdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0a4	data_ov002_0210f0a4	dtor_gTxDamageStartTexSeqFile	__register_global_object node of gTxDamageStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0c8	data_ov002_0210f0c8	dtor_gTxDamageWaitTexSeqFile	__register_global_object node of gTxDamageWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f0ec	data_ov002_0210f0ec	dtor_gTxEdKissToPoseTexSeqFile	__register_global_object node of gTxEdKissToPoseTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f110	data_ov002_0210f110	dtor_gTxEdKissWaitTexSeqFile	__register_global_object node of gTxEdKissWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f134	data_ov002_0210f134	dtor_gTxFirejmpTexSeqFile	__register_global_object node of gTxFirejmpTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f158	data_ov002_0210f158	dtor_gTxFjpendTexSeqFile	__register_global_object node of gTxFjpendTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f17c	data_ov002_0210f17c	dtor_gTxGasWaitTexSeqFile	__register_global_object node of gTxGasWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1a0	data_ov002_0210f1a0	dtor_gTxJfdwnTexSeqFile	__register_global_object node of gTxJfdwnTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1d0	data_ov002_0210f1d0	dtor_gTxLieEndTexSeqFile	__register_global_object node of gTxLieEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f1f4	data_ov002_0210f1f4	dtor_gTxLieWaitTexSeqFile	__register_global_object node of gTxLieWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f218	data_ov002_0210f218	dtor_gTxReturnDownTexSeqFile	__register_global_object node of gTxReturnDownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f248	data_ov002_0210f248	dtor_gTxSdownTexSeqFile	__register_global_object node of gTxSdownTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f26c	data_ov002_0210f26c	dtor_gTxSleepEndTexSeqFile	__register_global_object node of gTxSleepEndTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f290	data_ov002_0210f290	dtor_gTxSleepStartTexSeqFile	__register_global_object node of gTxSleepStartTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2b4	data_ov002_0210f2b4	dtor_gTxSleepToLieTexSeqFile	__register_global_object node of gTxSleepToLieTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2d8	data_ov002_0210f2d8	dtor_gTxSleepWaitTexSeqFile	__register_global_object node of gTxSleepWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x0210f2fc	data_ov002_0210f2fc	dtor_gTxWaitTexSeqFile	__register_global_object node of gTxWaitTexSeqFile: the __sinit literal pool loads it right after the object
+ov002	0x020c9e5c	_ZN7daPly_c17IsInNoControlStepEh	_ZN7daPly_c17IsInNoControlKindEh	compares mNoCtrlKind with its argument (a PlayerNoControlKind), then checks the step for that kind
+ov002	0x020cd2c4	_ZN7daPly_c13StartAnim0xABEv	_ZN7daPly_c14StartPaddleEndEv	SetAnim(PLAYER_ANIM_PADDLE_END), swim step 1
+ov002	0x020cd308	_ZN7daPly_c13StartAnim0xAEEv	_ZN7daPly_c19StartSwimAttackAnimEv	SetAnim(PLAYER_ANIM_SWIM_ATTACK), swim step 6, 16 frames
+ov002	0x020cd39c	_ZN7daPly_c13StartAnim0xAAEv	_ZN7daPly_c18StartPaddleStroke2Ev	SetAnim(PLAYER_ANIM_PADDLE2), swim step 4
+ov002	0x020cd3e0	_ZN7daPly_c13StartAnim0xA9Ev	_ZN7daPly_c18StartPaddleStroke1Ev	SetAnim(PLAYER_ANIM_PADDLE1) and the paddle sound, swim step 2
+ov002	0x020ff028	data_ov002_020ff028	gCapModelFiles	the Mario, Luigi and Wario cap model handles (mario_cap, luigi_cap, wario_cap.bmd), indexed by mCapId in d_cap_enemy_arm9.cpp
+ov002	0x0210c740	data_ov002_0210c740	_ZN3OAM12MM_MARIO_CAPE	OAM::MM_CAP_ICONS[0]: the minimap cap icon for character 0
+ov002	0x0210c738	data_ov002_0210c738	_ZN3OAM12MM_LUIGI_CAPE	OAM::MM_CAP_ICONS[1]: the minimap cap icon for character 1
+ov002	0x0210c730	data_ov002_0210c730	_ZN3OAM12MM_WARIO_CAPE	OAM::MM_CAP_ICONS[2]: the minimap cap icon for character 2
+ov002	0x0210cac0	data_ov002_0210cac0	_ZN3OAM15MM_VS_MARIO_CAPE	OAM::MM_VS_CAP_ICONS[0]: the VS minimap cap icon for character 0
+ov002	0x0210cab8	data_ov002_0210cab8	_ZN3OAM15MM_VS_LUIGI_CAPE	OAM::MM_VS_CAP_ICONS[1]: the VS minimap cap icon for character 1
+ov002	0x0210cab0	data_ov002_0210cab0	_ZN3OAM15MM_VS_WARIO_CAPE	OAM::MM_VS_CAP_ICONS[2]: the VS minimap cap icon for character 2
+ov002	0x0210c3d8	data_ov002_0210c3d8	gCameraTurnLeftArrow	dCamera_c draws it at the left screen edge while CAM_FLAG_TURN_LEFT is set (gCameraTurnArrows[0])
+ov002	0x0210c3d0	data_ov002_0210c3d0	gCameraTurnRightArrow	dCamera_c draws it at the right screen edge while CAM_FLAG_TURN_RIGHT is set (gCameraTurnArrows[1])
+ov002	0x0210c3e0	data_ov002_0210c3e0	gCameraTurnArrows	{gCameraTurnLeftArrow, gCameraTurnRightArrow}, drawn by dCamera_c
+ov002	0x0210d588	data_ov002_0210d588	gHealthMeterEs0	OAM::HEALTH_METERS_ES[0]: the Spanish health meter showing 0
+ov002	0x0210d558	data_ov002_0210d558	gHealthMeterEs1	OAM::HEALTH_METERS_ES[1]: the Spanish health meter showing 1
+ov002	0x0210d548	data_ov002_0210d548	gHealthMeterEs2	OAM::HEALTH_METERS_ES[2]: the Spanish health meter showing 2
+ov002	0x0210d5b8	data_ov002_0210d5b8	gHealthMeterEs3	OAM::HEALTH_METERS_ES[3]: the Spanish health meter showing 3
+ov002	0x0210d528	data_ov002_0210d528	gHealthMeterEs4	OAM::HEALTH_METERS_ES[4]: the Spanish health meter showing 4
+ov002	0x0210d570	data_ov002_0210d570	gHealthMeterEs5	OAM::HEALTH_METERS_ES[5]: the Spanish health meter showing 5
+ov002	0x0210d518	data_ov002_0210d518	gHealthMeterEs6	OAM::HEALTH_METERS_ES[6]: the Spanish health meter showing 6
+ov002	0x0210d5a0	data_ov002_0210d5a0	gHealthMeterEs7	OAM::HEALTH_METERS_ES[7]: the Spanish health meter showing 7
+ov002	0x0210d538	data_ov002_0210d538	gHealthMeterEs8	OAM::HEALTH_METERS_ES[8]: the Spanish health meter showing 8
+ov002	0x0210d4a8	data_ov002_0210d4a8	gHealthMeterFrIt0	OAM::HEALTH_METERS_FR_IT[0]: the French/Italian health meter showing 0
+ov002	0x0210d478	data_ov002_0210d478	gHealthMeterFrIt1	OAM::HEALTH_METERS_FR_IT[1]: the French/Italian health meter showing 1
+ov002	0x0210d468	data_ov002_0210d468	gHealthMeterFrIt2	OAM::HEALTH_METERS_FR_IT[2]: the French/Italian health meter showing 2
+ov002	0x0210d4d8	data_ov002_0210d4d8	gHealthMeterFrIt3	OAM::HEALTH_METERS_FR_IT[3]: the French/Italian health meter showing 3
+ov002	0x0210d448	data_ov002_0210d448	gHealthMeterFrIt4	OAM::HEALTH_METERS_FR_IT[4]: the French/Italian health meter showing 4
+ov002	0x0210d490	data_ov002_0210d490	gHealthMeterFrIt5	OAM::HEALTH_METERS_FR_IT[5]: the French/Italian health meter showing 5
+ov002	0x0210d438	data_ov002_0210d438	gHealthMeterFrIt6	OAM::HEALTH_METERS_FR_IT[6]: the French/Italian health meter showing 6
+ov002	0x0210d4c0	data_ov002_0210d4c0	gHealthMeterFrIt7	OAM::HEALTH_METERS_FR_IT[7]: the French/Italian health meter showing 7
+ov002	0x0210d458	data_ov002_0210d458	gHealthMeterFrIt8	OAM::HEALTH_METERS_FR_IT[8]: the French/Italian health meter showing 8
+ov002	0x0210d6f4	data_ov002_0210d6f4	gBcSwitchClps	CLPS block daObjBC_Switch_c's mesh collider uses (d_a_obj_bc_switch.cpp)
+ov002	0x0210d714	data_ov002_0210d714	gTatefudaClps	CLPS block daObjTatefuda_c's mesh collider uses (SetFile in InitResources)
+ov002	0x0210d734	data_ov002_0210d734	gYajirusiRClps	CLPS block of the right-arrow sign, row {gYajirusiRModelFile, gYajirusiRCollisionFile, this}
+ov002	0x0210d914	data_ov002_0210d914	gYajirusiLClps	CLPS block of the left-arrow sign, row {gYajirusiLModelFile, gYajirusiLCollisionFile, this}
+ov002	0x0210d754	data_ov002_0210d754	gIceBoardClps	CLPS block the ice board's mesh collider uses (d_a_obj_ice_board.cpp)
+ov002	0x0210d774	data_ov002_0210d774	gHatenaSwitchMovingClps	CLPS block of daObjHatenaSwitch_c's mMovingMeshCollider
+ov002	0x0210d8b4	data_ov002_0210d8b4	gHatenaSwitchStaticClps	CLPS block of daObjHatenaSwitch_c's mStaticMeshCollider
+ov002	0x0210d7b4	data_ov002_0210d7b4	gPushblockClps	CLPS block daObjPushblock_c's mesh collider uses
+ov002	0x0210d7d4	data_ov002_0210d7d4	gPathLiftClps	CLPS block the path lift's mesh collider uses (d_a_obj_path_lift.cpp)
+ov002	0x0210d7f4	data_ov002_0210d7f4	gCannonShutterClps	CLPS block daObjCannonShutter_c's mesh collider uses
+ov002	0x0210d814	data_ov002_0210d814	gObjDokanClps	CLPS block of the pipe row {gdaObjSimpleBgObjDokanModelFile, gObjDokanCollisionFile, this} of the simple background table
+ov002	0x0210d834	data_ov002_0210d834	gRotateUpdownLiftClps	CLPS block the rotating up-down lift's mesh collider uses (d_a_obj_rotate_updown_lift.cpp)
+ov002	0x0210d874	data_ov002_0210d874	gPileClps	CLPS block the pile's mesh collider uses (d_a_obj_pile.cpp)
+ov002	0x0210d8d4	data_ov002_0210d8d4	gIceBlockClps	CLPS block the ice block's mesh collider uses (d_a_obj_ice_block.cpp)
+ov002	0x0210d934	data_ov002_0210d934	gBlockSClps	CLPS block the small brick block's mesh collider uses (d_a_obj_block_s.cpp)
+ov002	0x0210d954	data_ov002_0210d954	gHatenaBlockClps	CLPS block daObjHatenaBlock_c's mesh collider uses
+ov002	0x02108ab0	data_ov002_02108ab0	gBigBrickBlockAssets	daObjBlockL_c's BigBrickBlockAssets table, indexed by mVariant (its first row's model pointer starts here)
+ov002	0x021098e8	data_ov002_021098e8	gSwitchResources	daObjSwitch_c::Resources table indexed by the switch kind (its first row's model pointer starts here)
+ov002	0x0210aa0c	data_ov002_0210aa0c	gStarClsnOffset	daStar_c inits and repositions its mdCc_c collider at this offset (0, -50, 0)
+ov002	0x0210c080	data_ov002_0210c080	gSoundObjRows	daSoundObj_c::InitResources reads soundID, volume, counterLimit and loop from row param1 (its first row starts here)
+ov002	0x0210bba0	data_ov002_0210bba0	gStaffRollDollSprites	daDemo_c::StaffRoll::DrawDolls draws gStaffRollDollSprites[doll.frame]
+ov002	0x0210be1c	data_ov002_0210be1c	gScrollSprites	daDemo_c::StepSprites draws gScrollSprites[i] at mScroll->spriteX/Y[i]
+ov002	0x0210bddc	data_ov002_0210bddc	gScrollCenterSprite	daDemo_c::DrawCenterSprites draws it twice at x 0x80, mScroll->centerSpriteY[0/1]
+ov002	0x0210bc88	data_ov002_0210bc88	gDemoAnimEntries	the animation table of daDemo_c anmModel_c variants: SetAnimEntry starts an entry, Behavior chains through it
+ov002	0x0210895c	data_ov002_0210895c	daObjAbuku_c_vtblHeader	the two words before _ZTV12daObjAbuku_c: offset to top 0 and &_ZTI12daObjAbuku_c
+ov002	0x0210af68	data_ov002_0210af68	dPathLiftActor_c_vtblHeader	the two words before _ZTV16dPathLiftActor_c: offset to top 0 and &_ZTI16dPathLiftActor_c
+ov002	0x0210bce8	data_ov002_0210bce8	daDemo_anmModel_frameCtrlVtbl	the destructor slots of anmModel_c's dExtFrameCtrl_c base (+0x50): the _ZThn80_ D1 and D0 thunks
+ov002	0x0210d6dc	data_ov002_0210d6dc	gWRingBta	a BTA_File: 120 frames, keyScales gWRingBtaScales, keyRotations gWRingBtaRotations, keyTranslations gWRingBtaTranslations, one material record gWRingBtaMaterials (layout include/private/BTA_File.h; same form as gFaceDemoMarioBta); daWater_Ring_c::InitResources binds it to gWRingModelFile, the water ring's texture scroll
+ov002	0x02100360	data_ov002_02100360	gWRingBtaScales	gWRingBta's keyScales: the one key 0x1000 (scale 1.0)
+ov002	0x0210035c	data_ov002_0210035c	gWRingBtaRotations	gWRingBta's keyRotations: the one key 0
+ov002	0x02100380	data_ov002_02100380	gWRingBtaTranslations	gWRingBta's keyTranslations: 120 fx32 keys 0, 0x22, 0x44 ... 0xfde, a texture scrolling once over the animation
+ov002	0x02100364	data_ov002_02100364	gWRingBtaMaterials	gWRingBta's material record: name gWRingMaterialName, constant scale and rotation, 120 translation keys
+ov002	0x0210d6d0	data_ov002_0210d6d0	gWRingMaterialName	the string "mat_w_ring", gWRingBtaMaterials' material name
+ov002	0x0210c3a0	data_ov002_0210c3a0	gMessageChoiceCursor	one OamAttr, tile 0x1c8 palette 14; Message2/Message3 draw it at the selected choice (the stick's left/right toggles it), alternating every 16 frames with gMessageChoiceCursorBlink
+ov002	0x0210c3a8	data_ov002_0210c3a8	gMessageChoiceCursorBlink	the same sprite as gMessageChoiceCursor (tile 0x1c8) in palette 15: the other half of the choice cursor's 16-frame blink
+ov002	0x0210c398	data_ov002_0210c398	gMessageWaitMarker	one OamAttr, tile 0x1e6 palette 15; Message2/Message3 blink it after the text while the message waits for a button (the state that advances on IsButtonInputValid), when the text colour index is 0
+ov002	0x0210c390	data_ov002_0210c390	gMessageWaitMarkerTinted	the same sprite as gMessageWaitMarker (tile 0x1e6) in palette 14, drawn instead of it when the text colour index (the one that picks the glyph mask) is not 0
+ov002	0x0210d794	data_ov002_0210d794	gBlockLClps	CLPS block (magic CLPS, one entry) in gBigBrickBlockAssets row 0, with files 1108/1109 = normal_obj/obj_block/broken_block_l.bmd/.kcl: actors BLOCK_L, DP_BLOCK_L, SW_BLOCK_L (daObjBlockL_c::InitResources variant 0)
+ov002	0x0210d8f4	data_ov002_0210d8f4	gBlockLLClps	CLPS block in gBigBrickBlockAssets row 1, with files 1110/1111 = obj_block/broken_block_ll.bmd/.kcl: actor BLOCK_LL (variant 1)
+ov002	0x0210d854	data_ov002_0210d854	gBoxSwitchClps	CLPS block in gSwitchResources entry 0, with ASSET_OBJ_BOX_SWITCH_BMD/KCL (daObjSwitch_c, not the star switch)
+ov002	0x0210d894	data_ov002_0210d894	gStarSwitchClps	CLPS block in gSwitchResources entry 1, with ASSET_OBJ_STAR_SWITCH_BMD/KCL (daObjSwitch_c for actor 0xc, IsStarSwitch)

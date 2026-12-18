@@ -958,7 +958,7 @@
       "source": "0x02134c38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d834",
+      "symbol": "gRotateUpdownLiftClps",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d834"
@@ -988,7 +988,7 @@
       "source": "0x02134c44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d834",
+      "symbol": "gRotateUpdownLiftClps",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d834"
