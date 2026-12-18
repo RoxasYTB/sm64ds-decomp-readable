@@ -288,7 +288,7 @@ void daKuriKing_c::LaunchVanishCopies() {
         if (a != this) {
             daKuriKing_c *t = a;
             t->mVertAccel = -0xa000;
-            int rv = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 8;
+            int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
             t->mTimer = 48;
             t->mHorzSpeed = ((rv & 0xf) << 0xc) + 0x16000;
             t->mSpeed.x = 0;

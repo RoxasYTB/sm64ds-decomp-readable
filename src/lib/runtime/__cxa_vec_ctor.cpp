@@ -42,7 +42,7 @@
 
 #include "MWCPlusLib.h"
 
-extern "C" void func_02073534(void *base, void *current, unsigned int size, dtor_t dtor);
+extern "C" void DestroyPartialArray(void *base, void *current, unsigned int size, dtor_t dtor);
 
 extern "C" void __cxa_vec_ctor(void *base, unsigned int n, unsigned int elem_size,
                                void (*ctor)(void *), void (*dtor)(void *)) {
@@ -57,7 +57,7 @@ extern "C" void __cxa_vec_ctor(void *base, unsigned int n, unsigned int elem_siz
                     } while (--n);
                 }
             } catch (...) {
-                func_02073534(base, p, elem_size, dtor);
+                DestroyPartialArray(base, p, elem_size, dtor);
                 throw;
             }
         } else {

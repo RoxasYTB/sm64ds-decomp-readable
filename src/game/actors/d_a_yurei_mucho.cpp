@@ -301,8 +301,8 @@ int daYurei_Mucho_c::ChangeState(State *s) {
    the SharedFilePtr's filePtr -- the ROM does `ldr r1,[r0,#4]` off the
    literal at 0x02116918, not a call, so the field read is what reproduces. */
 int daYurei_Mucho_c::EnterIdle() {
-    mTargetAngle = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
-    mStateTimer = ((((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0x1f) + 50);
+    mTargetAngle = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
+    mStateTimer = ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 50);
     mAnmModel.SetAnim((BCA_File *)gYureiMuchoWaitAnimFile.filePtr, 0, 0x1000, 0);
     return 1;
 }

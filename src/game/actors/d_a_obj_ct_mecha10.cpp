@@ -42,7 +42,7 @@
 // Both sTTC2DRotatorSpeeds stores stay (one local
 // shrinks InitResources). unk_326 is written with no reader in this TU.
 // DecIfAbove0_Short, RandomIntInternal, the data_ov035_* files/tables/CLPS
-// block, data_0209f2c0, data_0209e650 keep linker names. The three
+// block, data_0209f2c0, gActorRng keep linker names. The three
 // g_profile_* descriptors live outside this TU. func_ov035_0211168c is the
 // historical alias of classInit_CT_MECHA12L, not a function defined here.
 
@@ -150,7 +150,7 @@ int daObjCtMecha10_c::Behavior() {
         u8 setting = data_0209f2c0;
         mStepTimer = data_ov035_02111ef4[mRotationState][setting];
         if (setting == CLOCK_SETTING_RANDOM) {
-            u32 rnd = RandomIntInternal(&data_0209e650.value);
+            u32 rnd = RandomIntInternal(&gActorRng.value);
             if (DecIfAbove0_Short(&mDirTimer) == 0) {
                 if (rnd % 3 != 0) {
                     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];

@@ -304,7 +304,7 @@ void daChoropu_c::UpdateEmerge() {
     mEmergeSystemID = 0;
 
     if (mGroupMode == daChoropu_GROUP_RANDOM) {
-        unsigned int rv = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 8;
+        unsigned int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
         unsigned int rem = (rv % 3) & 0xff;
         if (rem == 0) {
             mState = daChoropu_ST_THROW_ROCK;
@@ -575,7 +575,7 @@ void *daChoropu_c::PassTurn() {
         return (void *)(unsigned int)n;
     mHasTurn = 0;
     for (;;) {
-        unsigned int r = ((unsigned int)RandomIntInternal(&data_0209e650.value)) >> 8;
+        unsigned int r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 8;
         unsigned int cnt = mNumPartners;
         unsigned int idx = r % cnt;
         unsigned int id = mPartnerIDs[idx];
@@ -702,7 +702,7 @@ s32 daChoro_Rock_c::Behavior()
             u32 r;
 
             s = dActor_c::Spawn(daChoro_Rock_ACTOR_ID, 1, mPos, 0, mAreaId, -1);
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             s->mPrevAngle.x = 0;
             s->mPrevAngle.y = (short)(r >> 8);
             s->mPrevAngle.z = 0;
@@ -712,7 +712,7 @@ s32 daChoro_Rock_c::Behavior()
             s->mSpeed.z = 0;
 
             s = dActor_c::Spawn(daChoro_Rock_ACTOR_ID, 1, mPos, 0, mAreaId, -1);
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             s->mPrevAngle.x = 0;
             s->mPrevAngle.y = (short)(r >> 8);
             s->mPrevAngle.z = 0;

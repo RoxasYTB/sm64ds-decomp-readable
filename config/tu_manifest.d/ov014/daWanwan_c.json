@@ -1174,10 +1174,10 @@
     {
       "symbol": "_ZN7Vector3C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d384",
+      "canonical_symbol": "Vector3_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d384",
-      "reason": "The retail factory passes func_0203d384 with _ZN7Vector3D1Ev to __cxa_vec_ctor for real Vector3 mLinkPos[7] at +0x524 and mLinkDelta[7] at +0x578, stride12. The native destructor tears down those same arrays with the same element destructor. Native new preserves the complete 240-byte factory and all other typed edges; its complete emitted 4-byte constructor independently matches arm9:0x0203d384. This duplicate is the existing Vector3 constructor, not a substitute for an unrelated equal-sized body."
+      "reason": "The retail factory passes Vector3_EmptyConstructor with _ZN7Vector3D1Ev to __cxa_vec_ctor for real Vector3 mLinkPos[7] at +0x524 and mLinkDelta[7] at +0x578, stride12. The native destructor tears down those same arrays with the same element destructor. Native new preserves the complete 240-byte factory and all other typed edges; its complete emitted 4-byte constructor independently matches arm9:0x0203d384. This duplicate is the existing Vector3 constructor, not a substitute for an unrelated equal-sized body."
     }
   ],
   "data": [

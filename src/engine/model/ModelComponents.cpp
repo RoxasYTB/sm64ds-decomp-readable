@@ -112,8 +112,8 @@ struct Matrix3x3_Vecs { struct Vector3 v0, v1, v2; };
 /* The 0x30-byte runtime material ModelComponents::materials points at.
    func_020462d0 (Model4.cpp) builds one from each file BMD_Material, so the
    layout is not BMD_Material's: dExtModel_c.h types the pointer as the file
-   record, and func_02046bbc reads the same record as its MaterialState. The
-   texture SRT words at 0x08..0x18 are the ones func_020469e8 (BTA) animates. */
+   record, and BTP_ApplyFrame reads the same record as its MaterialState. The
+   texture SRT words at 0x08..0x18 are the ones BTA_ApplyFrame (BTA) animates. */
 struct MaterialState {
     u32 textureId;     /* 0x00 - index into BMD_File::textures */
     u32 paletteId;     /* 0x04 - index into BMD_File::palettes */
@@ -133,8 +133,8 @@ struct MaterialState {
 extern "C" {
 void func_02048234(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty,
                    int tz);
-void func_02047218(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
-void func_02047910(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
+void Matrix4x3_AddScaledProduct(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
+void Matrix4x3_Blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
 }
 
 struct Ctx;
@@ -206,7 +206,7 @@ void ModelComponents::func_0204531c(int arg) {
     transforms = save;
 
     for (i = 0; i < modelFile->numBones; i++)
-        func_02047910(&transforms[i], &blend[i], &transforms[i], arg);
+        Matrix4x3_Blend(&transforms[i], &blend[i], &transforms[i], arg);
 }
 
 void func_02045178(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty, int tz) {
@@ -314,7 +314,7 @@ void func_02044e50(ModelComponents *self, int count, int base, Matrix4x3 *out) {
         int idx = base + i;
         unsigned short lh = sub->halfs[idx];
         unsigned char b = sub->bytes[idx];
-        func_02047218(&self->transforms[lh], &sub->blk[lh], out, b << 4);
+        Matrix4x3_AddScaledProduct(&self->transforms[lh], &sub->blk[lh], out, b << 4);
     }
 }
 

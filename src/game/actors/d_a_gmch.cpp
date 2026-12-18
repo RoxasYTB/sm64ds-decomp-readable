@@ -154,7 +154,7 @@ int daGmch_c::OnAimedAtWithEgg()
 
 void daGmch_c::ChooseNextState()
 {
-    extern int data_0209e650;
+    extern int gActorRng;
 
     fx32 distC;
     fx32 dist;
@@ -169,7 +169,7 @@ void daGmch_c::ChooseNextState()
     } else if (distC < 0x1f4000) {
         mNextState = 3;
     } else {
-        if ((unsigned int)RandomIntInternal(&data_0209e650) % 10 < 7)
+        if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < 7)
             mNextState = 3;
         else
             mNextState = 1;
@@ -579,12 +579,12 @@ int daGmch_c::UpdateState3()
 int daGmch_c::EnterState3()
 {
     extern AnimFile gGamaguchiJumpAnimationFile;
-    extern int data_0209e650[];
+    extern int gActorRng[];
 
     mFlags &= ~1;
     mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mAnmModel.currFrame = 0;
-    mAngle.y = (short)RandomIntInternal(data_0209e650);
+    mAngle.y = (short)RandomIntInternal(gActorRng);
     mPrevAngle.y = mAngle.y;
     mHorzSpeed = 0;
     mPhase = 0;
@@ -634,13 +634,13 @@ int daGmch_c::UpdateState1()
 void daGmch_c::EnterState1()
 {
     extern AnimFile data_ov081_02128edc;
-    extern int data_0209e650[];
+    extern int gActorRng[];
 
     mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0xa000;
-    mTargetAngleY = (short)RandomIntInternal(data_0209e650);
-    mTimer = (unsigned char)((unsigned int)RandomIntInternal(data_0209e650) % 120);
+    mTargetAngleY = (short)RandomIntInternal(gActorRng);
+    mTimer = (unsigned char)((unsigned int)RandomIntInternal(gActorRng) % 120);
     mStateIndex = 1;
 }
 

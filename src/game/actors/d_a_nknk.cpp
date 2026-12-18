@@ -344,11 +344,11 @@ void daNknk_c::UpdateWait() {
         mState = 5;
     else
         mState = 2;
-    if (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x8000) {
-        int r = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000) {
+        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
         mTargetAngle = (s16)(mPrevAngle.y - r);
     } else {
-        int r = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
         mTargetAngle = (s16)(mPrevAngle.y + r);
     }
     TryStartRun();
@@ -479,12 +479,12 @@ void daNknk_c::UpdateChaseShell() {
                 if (mTurnTimer != 0) {
                     mTurnTimer--;
                 } else {
-                    if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 0x8000)
+                    if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000)
                         mTargetAngle -=
-                            ((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
                     else
                         mTargetAngle +=
-                            ((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 0x1fff;
+                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
                     mTurnTimer = 20;
                 }
             }
@@ -648,7 +648,7 @@ void daNknk_c::UpdateWalkStart() {
     if (mAnmModel.Finished() == 0)
         return;
     mWalkState++;
-    mTimer = (u16)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 70 + 30);
+    mTimer = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 70 + 30);
     SetAnimByIndex(1);
 }
 

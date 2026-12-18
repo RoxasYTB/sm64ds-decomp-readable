@@ -201,7 +201,7 @@ void daBtfly_c::State5()
         s16 target;
         if (mPos.y <
             mHomePos.y +
-                (int)(((unsigned)RandomIntInternal(&data_0209e650.value) >> 16 & 0xfff) * 0x32 +
+                (int)(((unsigned)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) * 0x32 +
                       0x32000))
             target = -0x2000;
         else
@@ -211,7 +211,7 @@ void daBtfly_c::State5()
 
     ApproachLinear(
         mPrevAngle.y, hAngle,
-        (s16)((((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) % 800) + 0x190));
+        (s16)((((unsigned)RandomIntInternal(&gActorRng.value) >> 16) % 800) + 0x190));
 }
 
 void daBtfly_c::State4()
@@ -223,7 +223,7 @@ void daBtfly_c::State4()
         if (DistToCPlayer() >= 0xc8000)
             return;
         {
-            int sb = (unsigned int)RandomIntInternal(&data_0209e650.value) % 3;
+            int sb = (unsigned int)RandomIntInternal(&gActorRng.value) % 3;
             int sel;
             int i;
             int mask = typ & 0x30;
@@ -235,7 +235,7 @@ void daBtfly_c::State4()
                     sel = 2;
                 else
                     sel = 3;
-                rot.y += (s16)((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10);
+                rot.y += (s16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
                 dActor_c::Spawn(0x150, mask | (sel << 6), mPos, &rot, mAreaId, -1);
             }
             if (sb == 0)
@@ -247,12 +247,12 @@ void daBtfly_c::State4()
         }
     }
 
-    mWanderAngle = (s16)((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10);
+    mWanderAngle = (s16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
     mPrevAngle.y =
         (s16)(mWanderAngle +
-              (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) & 0x3fff));
+              (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) & 0x3fff));
     mHorzSpeed =
-        (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) & 0xfff) * 0xf +
+        (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) & 0xfff) * 0xf +
         0xf000;
     mStateTimer = 0;
     mState = 5;
@@ -349,13 +349,13 @@ void daBtfly_c::State0()
     for (i = 0; i < n; i++) {
         Vector3 pos;
         int r;
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         pos.x = ((int)((unsigned int)r % 20) - 0xa) * 0xa000 + mPos.x;
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         pos.y = mPos.y + ((int)((unsigned int)r % 40) << 13);
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         pos.z = ((int)((unsigned int)r % 20) - 0xa) * 0xa000 + mPos.z;
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         rot.y += (r << 1) >> 16;
         dActor_c::Spawn(0x150, 0, pos, &rot, mAreaId, -1);
     }
@@ -458,7 +458,7 @@ int daBtfly_c::InitResources()
     if (sub != 0x10 && sub != 0x20) {
         mKind = 0;
         mHorzSpeed = 0x7800;
-        mStateTimer = ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % 100;
+        mStateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 100;
         if ((u32)(u8)(param1 & 0xf) > 1)
             mState = 0;
         else
@@ -471,7 +471,7 @@ int daBtfly_c::InitResources()
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
 
-    int r = RandomIntInternal(&data_0209e650.value);
+    int r = RandomIntInternal(&gActorRng.value);
     int fc = mAnmModel.GetFrameCount();
     u32 rem = (u32)r % (u32)fc;
     mAnmModel.currFrame = (rem << 16) >> 4;

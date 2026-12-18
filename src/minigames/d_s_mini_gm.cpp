@@ -25,7 +25,7 @@
  *   id). This TU's Behavior and tap handlers (UpdateGameSelect /
  *   UpdatePageArrows / UpdateExitButton / UpdateGroupTabs)
  *   call it. Naming belongs in arm9.
- * Leftover: Disable3dEngines / func_020233f4 are arm9 graphics-setup
+ * Leftover: Disable3dEngines / ClearDebugFontLoaded are arm9 graphics-setup
  *   tails. This TU's InitResources calls them.
  * Leftover: _ZTV11dScMiniGm_c is emitted by the key function. The
  *   public symbol is eight bytes into that storage, between the
@@ -352,7 +352,7 @@ s32 dScMiniGm_c::InitResources()
     InitialiseVramGlobals();
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
-    func_020233f4();
+    ClearDebugFontLoaded();
 
     G2_SetBG2Priority(1);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
@@ -649,8 +649,8 @@ s32 dScMiniGm_c::Behavior()
         SaveIfDirty();
         return 1;
     }
-    RandomIntInternal(&data_0209d4b8.value);
-    RandomIntInternal(&data_0209e650.value);
+    RandomIntInternal(&gMinigameRng.value);
+    RandomIntInternal(&gActorRng.value);
 
     if (mPrevPageTimer > 0) {
         mPrevPageTimer -= 1;

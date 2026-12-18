@@ -9,7 +9,7 @@
 // Unbiases the exponent against 0x9e (127 + 31), shifts the mantissa into place with the
 // hidden bit restored, and negates on the sign. The inexact tail is what makes it a
 // runtime primitive rather than something a compiler emits: when bits are shifted out it
-// reads the FP status word through func_0207322c, sets the inexact flag, and consults the
+// reads the FP status word through __rt_fp_status_addr, sets the inexact flag, and consults the
 // enable and rounding-mode bits before deciding whether to round the result up -- and the
 // out-of-range and enabled-exception paths hand off to func_0206ddcc with a packed
 // exception code (0x04c00048 / 0x40c00048) in r1.
@@ -17,7 +17,7 @@
 // It keeps live values across those calls by pushing the argument registers themselves
 // (`stmdb sp!, {r0, r1, r3, ip, lr}`), a register set no compiler prologue saves.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern float func_0206ddcc(float a, int op);
 
 asm int _ffix(int bits)
@@ -37,7 +37,7 @@ asm int _ffix(int bits)
     movs r1, r1, lsl r2
     bxeq lr
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -51,7 +51,7 @@ _L060:
     bxeq lr
     mov r0, #0
     stmdb sp!, {r0, r2, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r1, r0
     ldmia sp!, {r0, r2, r3, r12, lr}
     ldr r3, [r1]
@@ -64,7 +64,7 @@ _L094:
     cmp r0, #0xcf000000
     beq _L0c0
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]

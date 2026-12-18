@@ -363,7 +363,7 @@ void daKpaFire_c::EndBurnOut() {
     Particle::System::NewSimple(kPtclFlameOutPuff, mPos.x, mPos.y, mPos.z);
     this->MarkForDestruction();
 
-    if ((((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10) >= 2) {
+    if ((((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10) >= 2) {
         return;
     }
 
@@ -382,7 +382,7 @@ void daKpaFire_c::EndBurnOut() {
                 }
             }
             do {
-                idx = ((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) % 3;
+                idx = ((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 3;
             } while ((mask & (1 << idx)) == 0);
             {
                 dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, (idx << 8) | 0xb,
@@ -416,8 +416,8 @@ int daKpaFire_c::FrameCountExceeds(unsigned int n) {
  * (so from 1.0 to just under 2.0); shadow multiplier 0x10. */
 void daKpaFire_c::InitFall() {
     unsigned int r;
-    this->mPrevAngle.y = (short)((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10);
-    r = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10;
+    this->mPrevAngle.y = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
+    r = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
     if (r % 10 < 2)
         this->mSpeed.y = 0x1e000;
     else
@@ -425,7 +425,7 @@ void daKpaFire_c::InitFall() {
     this->mHorzSpeed = 0x5000;
     this->mVertAccel = -0x1000;
     this->mFireScale =
-        (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0xfff) + 0x1000;
+        (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + 0x1000;
     this->mShadowRadiusMul = 0x10;
 }
 
@@ -433,7 +433,7 @@ void daKpaFire_c::InitFall() {
  * horizontal speed, mFireScale 6.0 (0x6000), shadow multiplier 0x10. Gravity
  * is left at the InitResources default. */
 void daKpaFire_c::InitTossUp() {
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     this->mPrevAngle.y = r >> 0x10;
     this->mSpeed.y = 0xa000;
     this->mHorzSpeed = 0;
@@ -486,7 +486,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
                 this->mFireScale = 0x6000;
             } else {
                 this->mFireScale =
-                    ((u32)RandomIntInternal(&data_0209e650.value) >> 16 & 0xfff) * 2 + 0x6000;
+                    ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) * 2 + 0x6000;
             }
             this->mHorzSpeed = 0;
             this->mSpeed.y = 0;
@@ -548,7 +548,7 @@ void daKpaFire_c::UpdateSpray() {
 
     KeepParticlePair(PARTICLE_SCALED_9A, 1, mFireScale * 0xc);
     if (mWithMeshClsn.IsOnGround() != 0) {
-        u32 rnd = RandomIntInternal(&data_0209e650.value);
+        u32 rnd = RandomIntInternal(&gActorRng.value);
         unsigned int roll = rnd >> 16;
         if (roll % 17 != 0)
             dActor_c::Spawn(ACTOR_KOOPAFIRE, FIRE_PARAM(6, 0), mPos, 0, mAreaId, -1);
@@ -567,20 +567,20 @@ void daKpaFire_c::UpdateSpray() {
  * mFireScale 2.0 (0x2000); shadow multiplier 0x10. */
 void daKpaFire_c::InitFlight() {
     unsigned int r;
-    this->mPrevAngle.y = (short)(((unsigned int)RandomIntInternal(&data_0209e650.value)) >> 0x10);
+    this->mPrevAngle.y = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
     if (this->mSubVariant != 0) {
-        r = ((unsigned int)RandomIntInternal(&data_0209e650.value)) >> 0x10;
+        r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10;
         this->mHorzSpeed = (int)((r % 10) << 0xc) >> 1;
     } else {
-        r = ((unsigned int)RandomIntInternal(&data_0209e650.value)) >> 0x10;
+        r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10;
         this->mHorzSpeed = (int)((r % 10) * 0x7000) >> 1;
     }
 
-    r = ((unsigned int)RandomIntInternal(&data_0209e650.value)) >> 0x10;
+    r = ((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10;
     this->mSpeed.y = (r % 10) << 0xc;
     this->mVertAccel = -0x1000;
 
-    this->mPhaseOffset = (short)(((unsigned int)RandomIntInternal(&data_0209e650.value)) >> 0x10);
+    this->mPhaseOffset = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
     this->mTerminalVelocity = data_ov060_0211934c[this->mSubVariant];
     this->mFireScale = 0x2000;
     this->mShadowRadiusMul = 0x10;
@@ -620,7 +620,7 @@ void daKpaFire_c::InitGrow() {
     this->mHorzSpeed = 0x11800;
     this->mFireScale = 0x2000;
     this->mVertAccel = 0x1000;
-    this->mPhaseOffset = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10;
+    this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
     this->mShadowRadiusMul = 0x10;
 }
 
@@ -665,7 +665,7 @@ void daKpaFire_c::UpdateGrowAndSplit() {
 void daKpaFire_c::InitBounce() {
     this->mSpeed.y = 0x1e000;
     this->mHorzSpeed = 0xf000;
-    this->mPhaseOffset = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 16;
+    this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 16;
     this->mWithMeshClsn.SetLimMovFlag();
     this->mShadowRadiusMul = 0x10;
 }

@@ -24,18 +24,18 @@ extern void *data_020a4b68;
 
 /* The frame-loop phase names the crash screen prints ("LoopProc %1u:%s"),
    indexed by fManager_c::m_nowLoopProc. All of them are eight bytes;
-   mwccarm orders equal sizes in .data by declaration. data_02099f58 and
-   data_02099f78 ("EXECUTE"/"CONNECT") and the ProcessFunction constants
+   mwccarm orders equal sizes in .data by declaration. sLoopProcNameExecute and
+   sLoopProcNameConnect ("EXECUTE"/"CONNECT") and the ProcessFunction constants
    the table's neighbours hold stay extern: they interleave with these
    strings in the same .data run and are not this shard's range. */
-char data_02099f28[8] = "DRAW";
-char data_02099f30[8] = "NULL";
-char data_02099f38[8] = "DELETE";
-char data_02099f40[8] = "CREATE";
-extern char data_02099f58[8], data_02099f78[8];
+char sLoopProcNameDraw[8] = "DRAW";
+char sLoopProcNameNull[8] = "NULL";
+char sLoopProcNameDelete[8] = "DELETE";
+char sLoopProcNameCreate[8] = "CREATE";
+extern char sLoopProcNameExecute[8], sLoopProcNameConnect[8];
 
 extern const char *const data_02082178[6] = {
-    data_02099f30, data_02099f78, data_02099f40, data_02099f58, data_02099f38, data_02099f28,
+    sLoopProcNameNull, sLoopProcNameConnect, sLoopProcNameCreate, sLoopProcNameExecute, sLoopProcNameDelete, sLoopProcNameDraw,
 };
 
 namespace Absorb02043fdc {

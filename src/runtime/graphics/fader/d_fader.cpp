@@ -30,7 +30,7 @@
 int ApproachLinear(fx32 &value, fx32 target, fx32 step);
 
 /* Black backdrop colour AdvanceFade reloads (first halfword). The symbol
-   runs to FileLoader's data_0209d3b0, so the object is four zero bytes. */
+   runs to FileLoader's gAssetHandleCount, so the object is four zero bytes. */
 extern "C" {
 char data_0209d3ac[4];
 }

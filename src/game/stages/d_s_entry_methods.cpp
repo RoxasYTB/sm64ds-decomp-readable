@@ -58,15 +58,15 @@
  * declares the namespace yet; d_s_star_sel_methods.cpp spells it the
  * same way. */
 
-extern "C" void func_020308b4(void);
-extern int data_0209fc68;
+extern "C" void Session_ArmHandshake(void);
+extern int gSessionState;
 
 extern "C" void Enable3dEngines(void);
-extern "C" void func_0200f2cc(void);
+extern "C" void MultiplayerScreens_SetUpDisplay(void);
 extern "C" int func_0203d9b4(void);
 extern "C" void LoadTextNarcs(void);
 extern "C" int LoadArchive(int idx);
-extern "C" void func_0200f220(void);
+extern "C" void MultiplayerScreens_LoadSubGraphics(void);
 extern "C" void *LoadFile(int handle);
 extern "C" void SetBg0Offset(int a, int b);
 extern "C" void SetBg2Offset(int a, int b);
@@ -77,13 +77,13 @@ extern "C" void SetSubBg3Offset(int a, int b);
 void LoadFont3D(void);
 extern "C" int func_0203da3c(void);
 extern "C" void UnloadArchive(int i);
-extern "C" void func_02030aa4(int arg);
+extern "C" void Session_Start(int arg);
 
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern u8 gMainScreenLayers;
@@ -111,8 +111,8 @@ int Sound_PlayIfNotActive(int, int, int, short);
 
 void DisplayMessageVS(int, int, short, int);
 void DrawPlayerNameVS(int, int, int);
-extern "C" void func_02030a38(void);
-extern "C" void func_02030a78(void);
+extern "C" void Session_Stop(void);
+extern "C" void Session_Leave(void);
 extern "C" void func_02030a6c(void);
 void DisplayRecruitTextVS(void);
 
@@ -124,8 +124,8 @@ extern dScEntry_c::Step data_ov075_0211d920;
 extern dScEntry_c::StepSet data_ov075_0211d900;
 extern dScEntry_c::StepSet data_ov075_0211d8b8;
 extern OamAttr *data_ov075_0211c968[];
-extern u8 data_0209fc58;
-extern u8 data_0209fc5c[];
+extern u8 gSessionDisconnectBits;
+extern u8 gSessionSlotPresent[];
 extern u8 data_0209fc5d[];
 extern dScEntry_c::StepSet data_ov075_0211d8a0;
 extern dScEntry_c::StepSet data_ov075_0211d8d0;
@@ -135,7 +135,7 @@ extern dScEntry_c::StepSet data_ov075_0211d8d0;
  * extern blocks, minus names this file already declares. */
 
 extern "C" int func_0203d8fc(void);
-extern "C" int func_0201a1bc(void);
+extern "C" int AsyncJob_IsDone(void);
 extern "C" void func_0203d930(void);
 extern unsigned char EntryCourseLoadStarted;
 void PreloadLevelOverlays(int level);
@@ -158,12 +158,12 @@ extern s16 gNumCoins[];
 extern u8 data_0209b2f0[];
 extern u8 data_0209b2ec[];
 extern u8 data_0209b2ed[];
-extern u8 data_0209fc50;
-extern u8 data_0209fc58;
+extern u8 gSessionPlayerCount;
+extern u8 gSessionDisconnectBits;
 /* Raw on purpose: data_0209ee90 (untyped arm9 .bss, 8 TUs) has no recovered layout. */
 extern char data_0209ee90[];
 extern u8 gBacklightEnabled;
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern ControllerInput data_0209f498[];
 extern int data_ov075_0211c990[];
 extern int data_ov075_0211c97c[];
@@ -198,8 +198,8 @@ extern "C" int GetLanguageIndex(void);
 extern "C" void SetBg1Offset(int a, int b);
 void ClearTextLayerVS(int a);
 void DisplayWinnerTextVS(int a);
-extern "C" int func_02030958(int val);
-extern "C" void func_0200f13c(void);
+extern "C" int Session_GetSlotOfRank(int val);
+extern "C" void MultiplayerScreens_LoadMainGraphics(void);
 extern "C" void DecompressLZ16(void *src, void *dst);
 extern "C" int GetSoundMode(void);
 extern "C" void SetSoundMode(int mode);
@@ -208,9 +208,9 @@ extern "C" void TurnBacklightOff(void);
 void SetControllerMode(unsigned char mode);
 void DisplayControlSettingsTextVS(int a);
 extern "C" void UnloadOverlay(int id);
-extern "C" void func_02030994(void);
-void func_0202048c(OamAnimation *dst, int a, int b);
-extern "C" void func_02020768(OamAnimation *anim);
+extern "C" void Session_RankPresentPlayers(void);
+void OamAnimation_Draw(OamAnimation *dst, int a, int b);
+extern "C" void OamAnimation_Update(OamAnimation *anim);
 void DisplayPlayerNameVS(int a, int b, int c);
 void PrepareVsMode(void);
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode);
@@ -327,7 +327,7 @@ void dScEntry_c::TallyRoundWinners() {
         pb = pb + 1;
     } while (i < 4);
 
-    pc = data_0209fc5c;
+    pc = gSessionSlotPresent;
     pb = data_0209b2ec;
     i = 0;
     do {
@@ -365,7 +365,7 @@ s32 dScEntry_c::InitResultResources() {
     GX_LoadBGPltt(pltt, 0, 0x1c0);
     Deallocate(pltt);
 
-    n = data_0209fc50;
+    n = gSessionPlayerCount;
     if (n == 2) {
         id0 = 0x840c;
         id1 = 0x840d;
@@ -429,7 +429,7 @@ s32 dScEntry_c::InitResultResources() {
         step = (4 - n) * 0x20 + 0xa0;
         base = (4 - n) * 0x40 + 0xa5;
         do {
-            unsigned char ch = func_02030958(k);
+            unsigned char ch = Session_GetSlotOfRank(k);
             Message::DrawPlayerNameVS((unsigned short)(base + acc), (signed char)ch, 1);
             k = k + 1;
             acc = acc + step;
@@ -449,7 +449,7 @@ s32 dScEntry_c::InitEntryResources() {
     int mode;
 
     if (param1 != 0 || func_0203d9b4() != 0) {
-        func_0200f13c();
+        MultiplayerScreens_LoadMainGraphics();
         if (func_0203d9b4() != 0) {
             LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN,
                                  G2S_GetBG2ScrPtr());
@@ -471,7 +471,7 @@ s32 dScEntry_c::InitEntryResources() {
 
     if (param1 == 0) {
         if (func_0203da3c() == 0) {
-            func_02030aa4(0);
+            Session_Start(0);
             SetSteps(&data_ov075_0211d888);
         } else {
             SetSteps(&EntryPlayerSelectIntroSteps);
@@ -488,7 +488,7 @@ s32 dScEntry_c::InitEntryResources() {
 }
 
 void dScEntry_c::LeaveSettings() {
-    if (data_0209fc68) {
+    if (gSessionState) {
         ChangeStepsAfterDelay(&data_ov075_0211d828, 20);
     } else {
         ChangeStepsAfterDelay(&EntryCourseSelectSteps, 20);
@@ -509,7 +509,7 @@ void dScEntry_c::StartMatch() {
 int dScEntry_c::ArePlayersReadyForRematch() {
     int i;
     for (i = 0; i < 4; i++) {
-        if (data_0209fc5c[i]) {
+        if (gSessionSlotPresent[i]) {
             int r = IsPlayerReadyForRematch(i);
             if (!r)
                 return 0;
@@ -520,7 +520,7 @@ int dScEntry_c::ArePlayersReadyForRematch() {
 
 int dScEntry_c::ArePlayersReady() {
     int player = 0;
-    u8 *active = data_0209fc5c;
+    u8 *active = gSessionSlotPresent;
     for (;;) {
         if (*active != 0) {
             int ready = IsPlayerReady(player);
@@ -538,9 +538,9 @@ int dScEntry_c::ArePlayersReady() {
 int dScEntry_c::CheckMenuConfirm(int player) {
     u16 pressed;
     if (player >= 0)
-        pressed = data_020a0e58[player].pressed;
+        pressed = gPadData[player].pressed;
     else
-        pressed = data_020a0e58[GetLocalPlayerId()].pressed;
+        pressed = gPadData[GetLocalPlayerId()].pressed;
     if (pressed != 0) {
         if (pressed & 0xc)
             return 1;
@@ -613,7 +613,7 @@ void dScEntry_c::UpdateSoundSettings() {
     u16 flags;
 
     if (mIcons[5].TouchArea_Update(-1) != 0 || mIcons[8].TouchArea_Update(-1) != 0 ||
-        ((flags = data_020a0e58[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
+        ((flags = gPadData[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
         mIcons[5].Select();
         mSelectedIcon = 2;
@@ -756,7 +756,7 @@ void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
     if (mIcons[3].TouchArea_Update(-1) != 0 || mIcons[4].TouchArea_Update(-1) != 0 ||
-        (data_020a0e58[w].pressed & 8) != 0 || (data_020a0e58[w].pressed & 4) != 0 ||
+        (gPadData[w].pressed & 8) != 0 || (gPadData[w].pressed & 4) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 3)) {
         int i;
         for (i = 0; i <= 2; i++) {
@@ -917,7 +917,7 @@ void dScEntry_c::UpdateQuitConfirm() {
         if (func_0203d9b4() != 0 && IsMode6(this)) {
             ChangeStepsAfterDelay(&data_ov075_0211d8e8, 20);
         } else {
-            func_02030a78();
+            Session_Leave();
             ChangeStepsAfterDelay(&data_ov075_0211d930, 20);
         }
         func_02012790(0x63);
@@ -933,7 +933,7 @@ void dScEntry_c::UpdateQuitConfirm() {
     mIcons[1].Select();
     if (IsMode6(this)) {
         ChangeStepsAfterDelay(&data_ov075_0211d888, 20);
-        func_02030aa4(3);
+        Session_Start(3);
     } else {
         ChangeStepsAfterDelay(&data_ov075_0211d810, 20);
     }
@@ -976,7 +976,7 @@ void dScEntry_c::EnterQuitConfirm() {
 }
 
 void dScEntry_c::UpdateRematchSync() {
-    if (data_0209fc58 != 0) {
+    if (gSessionDisconnectBits != 0) {
         ClearLocalPlayerReadyForRematch();
         HandlePlayerDisconnect(&data_ov075_0211d870);
         return;
@@ -984,7 +984,7 @@ void dScEntry_c::UpdateRematchSync() {
     if (IsGoSignalRaised()) {
         ClearLocalPlayerReadyForRematch();
         ClearGoSignal();
-        func_02030994();
+        Session_RankPresentPlayers();
         gMainScreenLayers =
             gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
         mDisconnectHideMask = 0;
@@ -1006,7 +1006,7 @@ void dScEntry_c::EnterRematchSync() {
     Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
     gSubScreenLayers |= 5;
     mIconCount = 0;
-    if (data_0209fc58 == 0) {
+    if (gSessionDisconnectBits == 0) {
         SetLocalPlayerReadyForRematch();
     }
     ClearLocalPlayerReady();
@@ -1019,7 +1019,7 @@ void dScEntry_c::EnterRematchSync() {
  * SetSlotBorderPalette repaint each round winner's slot border bright or
  * dim by it. mStepWork[0] counts frames and mStepWork[1] is the flag. */
 void dScEntry_c::RenderWinCounts() {
-    int count = data_0209fc50;
+    int count = gSessionPlayerCount;
     int d = 4 - count;
     int yBase = d * 16 + 48;
     int stride = d * 8 + 40;
@@ -1032,7 +1032,7 @@ void dScEntry_c::RenderWinCounts() {
         do {
             int *p;
 
-            n = *(int *)(data_0209ee90 + 0x1d4) + data_0209b2ec[func_02030958(i)];
+            n = *(int *)(data_0209ee90 + 0x1d4) + data_0209b2ec[Session_GetSlotOfRank(i)];
             n = n % 100;
             tens = n / 10;
             if (tens != 0) {
@@ -1066,7 +1066,7 @@ void dScEntry_c::RenderWinCounts() {
     {
         int j = 0;
         do {
-            if (data_0209b2f0[func_02030958(j)] != 0)
+            if (data_0209b2f0[Session_GetSlotOfRank(j)] != 0)
                 SetSlotBorderPalette(j, mStepWork[1]);
             j++;
         } while (j < count);
@@ -1075,7 +1075,7 @@ void dScEntry_c::RenderWinCounts() {
 
 void dScEntry_c::UpdateRematchPrompt() {
     int id;
-    if (data_0209fc58 != 0) {
+    if (gSessionDisconnectBits != 0) {
         HandlePlayerDisconnect(&data_ov075_0211d810);
         return;
     }
@@ -1117,8 +1117,8 @@ void dScEntry_c::EnterRematchPrompt() {
     mIconCount = 2;
     G2_SetBlendAlpha(4, 0x11, 0xc, 4);
     mDisconnectHideMask = 0xe;
-    if (data_0209fc68 != 0)
-        data_0209fc68 = 5;
+    if (gSessionState != 0)
+        gSessionState = 5;
     ClearLocalPlayerReadyForRematch();
     mStepWork[0] = 0;
     mStepWork[1] = 0;
@@ -1161,14 +1161,14 @@ void dScEntry_c::RenderResults() {
     }
 
     if (*p != 0) {
-        func_0202048c(&mOamAnimations[2], 128, 136);
-        func_0202048c(&mOamAnimations[0], 128, 136);
+        OamAnimation_Draw(&mOamAnimations[2], 128, 136);
+        OamAnimation_Draw(&mOamAnimations[0], 128, 136);
     } else {
-        func_0202048c(&mOamAnimations[0], 128, 136);
-        func_0202048c(&mOamAnimations[3], 108, 110);
-        func_0202048c(&mOamAnimations[2], 166, 110);
+        OamAnimation_Draw(&mOamAnimations[0], 128, 136);
+        OamAnimation_Draw(&mOamAnimations[3], 108, 110);
+        OamAnimation_Draw(&mOamAnimations[2], 166, 110);
     }
-    func_0202048c(&mOamAnimations[1], 128, 136);
+    OamAnimation_Draw(&mOamAnimations[1], 128, 136);
 }
 
 void dScEntry_c::UpdateResults() {
@@ -1190,8 +1190,8 @@ void dScEntry_c::UpdateResults() {
             if (mStepWork[3] == 0) {
                 acc = 0;
                 for (i = 0; i < 4; i++) {
-                    if (data_0209fc5c[i] != 0) {
-                        acc |= data_020a0e58[i].pressed & 0xc;
+                    if (gSessionSlotPresent[i] != 0) {
+                        acc |= gPadData[i].pressed & 0xc;
                         acc |= gTouchInfo[i].held && gTouchInfo[i].edge;
                     }
                 }
@@ -1211,16 +1211,16 @@ void dScEntry_c::UpdateResults() {
                 mStepWork[3] = 1;
             }
         }
-        if ((data_020a0e58[GetLocalPlayerId()].pressed & ~0xc) != 0)
+        if ((gPadData[GetLocalPlayerId()].pressed & ~0xc) != 0)
             func_02012790(0xe);
     }
 
-    func_02020768(&mOamAnimations[0]);
-    func_02020768(&mOamAnimations[1]);
-    func_02020768(&mOamAnimations[2]);
+    OamAnimation_Update(&mOamAnimations[0]);
+    OamAnimation_Update(&mOamAnimations[1]);
+    OamAnimation_Update(&mOamAnimations[2]);
     p = data_0209b2f0 + id;
     if (*p == 0)
-        func_02020768(&mOamAnimations[3]);
+        OamAnimation_Update(&mOamAnimations[3]);
     if (mOamAnimations[0].enabled == 0) {
         if (mOamAnimations[1].enabled == 0) {
             mOamAnimations[0].affine = 0;
@@ -1279,9 +1279,9 @@ void dScEntry_c::EnterResults() {
 
 /* The behavior of the step set at data_ov075_0211d7c8, which the static
  * initializer fills and no code installs. It only arms the link
- * handshake (func_020308b4). */
+ * handshake (Session_ArmHandshake). */
 void dScEntry_c::func_ov075_02118a78() {
-    func_020308b4();
+    Session_ArmHandshake();
 }
 
 
@@ -1291,12 +1291,12 @@ void dScEntry_c::UpdateMatchLoading() {
             mSawLoadSignal = 1;
     }
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
-        if (data_0209fc68 != 0) {
+        if (gSessionState != 0) {
             if (EntryCourseLoadStarted == 0) {
-                func_0201a244(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
+                AsyncJob_Start(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
             }
-            if (EntryCourseLoadStarted != 0 && func_0201a1bc() != 0) {
+            if (EntryCourseLoadStarted != 0 && AsyncJob_IsDone() != 0) {
                 mStepPhase = MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR;
                 EntryCourseLoadStarted = 0;
                 func_0203d930();
@@ -1341,7 +1341,7 @@ void dScEntry_c::EnterMatchLoading() {
     mStepDelay = 240;
     mStepPhase = MATCH_LOAD_RESOURCES;
     mSawLoadSignal = 0;
-    if (data_0209fc68 != 0)
+    if (gSessionState != 0)
         data_0208a0e0 = 4;
     func_0203d918();
 }
@@ -1401,10 +1401,10 @@ void dScEntry_c::UpdateCourseSelect() {
                 SetCourseSelectAction(0);
                 RaiseGoSignal();
             } else {
-                if (data_020a0e58[gActivePlayerSlot].pressed & 4) {
+                if (gPadData[gActivePlayerSlot].pressed & 4) {
                     SetCourseSelectAction(1);
                     RaiseGoSignal();
-                } else if (data_020a0e58[gActivePlayerSlot].pressed & 8) {
+                } else if (gPadData[gActivePlayerSlot].pressed & 8) {
                     SetCourseSelectAction(2);
                     RaiseGoSignal();
                 }
@@ -1413,7 +1413,7 @@ void dScEntry_c::UpdateCourseSelect() {
         }
     }
     G2_BlendNone();
-    if (data_020a0e58[GetLocalPlayerId()].pressed & ~0xc) {
+    if (gPadData[GetLocalPlayerId()].pressed & ~0xc) {
         func_02012790(0xe);
     }
 }
@@ -1524,32 +1524,32 @@ void dScEntry_c::UpdatePlayerSync() {
 
     switch (mStepPhase) {
     case 0: {
-        u8 activePlayers = data_0209fc50;
+        u8 activePlayers = gSessionPlayerCount;
         int sessionPlayers = func_0203d890();
         if (activePlayers == sessionPlayers) {
-            func_020308b4();
+            Session_ArmHandshake();
             ++mStepPhase;
         } else {
             ++mWaiting.playerWaitTicks;
             if (mWaiting.playerWaitTicks >= 900)
-                data_0209fc54 = 1;
+                gSessionAbortRequested = 1;
         }
         break;
     }
     case 1:
-        if (func_020308a8())
+        if (Session_IsHandshakeDone())
             ++mStepPhase;
         break;
     case 2: {
         int hostReady = func_0203d8fc();
         if (hostReady) {
-            func_020308b4();
+            Session_ArmHandshake();
             ++mStepPhase;
         }
         break;
     }
     case 3:
-        if (func_020308a8()) {
+        if (Session_IsHandshakeDone()) {
             ChangeStepsWithFade(&EntryPlayerSelectIntroSteps);
             u8 observedPlayers = data_0208f274;
             int sessionPlayers = func_0203d890();
@@ -1565,7 +1565,7 @@ void dScEntry_c::UpdatePlayerSync() {
         return;
     ++mWaiting.syncTicks;
     if (mWaiting.syncTicks >= 2700)
-        data_0209fc54 = 1;
+        gSessionAbortRequested = 1;
 }
 
 void dScEntry_c::EnterPlayerSync() {
@@ -1641,7 +1641,7 @@ void dScEntry_c::UpdateSessionStart() {
     LoadTextNarcs();
     LoadArchive(0);
     LoadArchive(1);
-    func_02030aa4(1);
+    Session_Start(1);
     SetSteps(&data_ov075_0211d918);
 }
 
@@ -1708,7 +1708,7 @@ void dScEntry_c::UpdateSoloConfirm() {
 }
 
 /* Enter step of the solo confirm steps: message 0x11 over a yes/no pair,
-   and the recruiting link step is asked to wind down (func_02030a38). */
+   and the recruiting link step is asked to wind down (Session_Stop). */
 void dScEntry_c::EnterSoloConfirm() {
     gSubScreenLayers = gSubScreenLayers & ~1;
     sEntryGraphCallback.SetBg2ScreenBase(2);
@@ -1720,7 +1720,7 @@ void dScEntry_c::EnterSoloConfirm() {
     mIcons[1].Place(8, 0, 176, 168);
 
     mIconCount = 2;
-    func_02030a38();
+    Session_Stop();
     {
         int localPlayer = GetLocalPlayerId();
         mStepPhase = mEntObj->func_ov075_02115098(localPlayer) != 0;
@@ -1775,13 +1775,13 @@ void dScEntry_c::RenderRecruitText() {
    recruiting; with four players it ends without waiting for it. */
 void dScEntry_c::UpdateRecruit() {
     int localPlayer = GetLocalPlayerId();
-    int playerCount = data_0209fc50;
+    int playerCount = gSessionPlayerCount;
     for (int i = 1; i < 4; i++) {
         Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
     mEntObj->func_ov075_02115134();
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11c, 0);
-    if (data_0209fc5c[localPlayer] == 0)
+    if (gSessionSlotPresent[localPlayer] == 0)
         return;
     if (playerCount < 4) {
         if (mIcons[0].TouchArea_Update(0) == 0) {
@@ -1841,7 +1841,7 @@ void dScEntry_c::UpdateStepDelay() {
 /* State 6 is written by the wireless teardown path. Keep the materialized
  * predicate: flattening it changes the retail branch sequence. */
 static inline int HasConnectionError() {
-    return data_0209fc68 == 6;
+    return gSessionState == 6;
 }
 
 void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
@@ -1858,10 +1858,10 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             activePeerMask = activePeerMask | (1 << player);
         peerActive++;
     }
-    disconnectFlags = data_0209fc58;
+    disconnectFlags = gSessionDisconnectBits;
     if (HasConnectionError()) {
         sEntryGraphCallback.SetBg2ScreenBase(5);
-        func_02030a78();
+        Session_Leave();
         {
             if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == data_ov075_0211d920) {
                 if (GetOwnerLanguage() == 3)
@@ -1883,13 +1883,13 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         mEntObj->mSuspended = 1;
     } else {
         sEntryGraphCallback.SetBg2ScreenBase(6);
-        if ((func_0203d974() && data_0209fc5c[0] == 0) ||
+        if ((func_0203d974() && gSessionSlotPresent[0] == 0) ||
             (func_0203d9b4() && activePeerMask == 0)) {
             if (func_0203d974())
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1b, 0);
             else
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
-            func_02030a78();
+            Session_Leave();
             ChangeStepsAfterDelay(&data_ov075_0211d930, 180);
             gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
             if (mDisconnectHideMask)
@@ -1901,7 +1901,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
                 int bit = 1 << player;
                 if (disconnectFlags & bit) {
                     Message::DisplayMessageVS(0x125, 0xb0, 0x1c, (s8)(u8)player);
-                    data_0209fc58 = data_0209fc58 & ~bit;
+                    gSessionDisconnectBits = gSessionDisconnectBits & ~bit;
                     ChangeStepsAfterDelay(resumeSteps, 120);
                     func_02012790(0x12a);
                     break;
@@ -1940,7 +1940,7 @@ void dScEntry_c::SetSteps(const StepSet *steps) {
  * graph callback, drops the voice group and clears the shared
  * model-data array. */
 s32 dScEntry_c::CleanupResources() {
-    func_020308b4();
+    Session_ArmHandshake();
     if (data_0209b2e8 != 0) {
         Deallocate(data_0209b2e8);
         data_0209b2e8 = 0;
@@ -1958,7 +1958,7 @@ void dScEntry_c::OnPendingDestroy() {}
 s32 dScEntry_c::Render() {
     if (mRenderStep != 0)
         (this->*mRenderStep)();
-    func_0203083c();
+    Session_DrawLinkIcon();
     return 1;
 }
 
@@ -1981,7 +1981,7 @@ s32 dScEntry_c::Behavior() {
     if (gSceneFader->IsAtStart() == 0 || mIsFading != 0)
         return 1;
 
-    if (data_0209fc68 != 0) {
+    if (gSessionState != 0) {
         if (HasConnectionError())
             HandlePlayerDisconnect(&data_ov075_0211d930);
     }
@@ -2007,14 +2007,14 @@ s32 dScEntry_c::Behavior() {
 /* Slot 0. */
 s32 dScEntry_c::InitResources() {
     Enable3dEngines();
-    func_0200f2cc();
+    MultiplayerScreens_SetUpDisplay();
 
     {
         if (IsResultScene(this) || param1 != 0 || func_0203d9b4() != 0) {
             LoadTextNarcs();
             LoadArchive(0);
             LoadArchive(1);
-            func_0200f220();
+            MultiplayerScreens_LoadSubGraphics();
         }
     }
 
@@ -2063,7 +2063,7 @@ s32 dScEntry_c::InitResources() {
                 if (func_0203da3c() == 0) {
                     data_0209b2e8 = LoadFile(0x8409);
                     UnloadArchive(0);
-                    func_02030aa4(3);
+                    Session_Start(3);
                 }
                 {
                     int localPlayer = GetLocalPlayerId();

@@ -370,9 +370,9 @@ int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
  * animation at speed 1.0. */
 int daPropeller_Heyho_c::St_Wander_Init() {
     this->mTargetAngY =
-        (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc);
     this->mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x1f) + 0x32);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 0x32);
     this->mAnmModel.SetAnim((BCA_File *)data_ov070_02123520.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -549,7 +549,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
             this->mSpeed.y = 0;
             this->mSpeed.z = 0;
             if (this->mCanSpitFire == 0 ||
-                (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 1) == 0) {
+                (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 1) == 0) {
                 FlyGuy_ChangeState(this, &data_ov070_021235cc);
             } else {
                 FlyGuy_ChangeState(this, &data_ov070_0212358c);

@@ -106,28 +106,28 @@
   ],
   "data": [
     {
-      "symbol": "data_02099f28",
+      "symbol": "sLoopProcNameDraw",
       "address": "0x02099f28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "char[8] \"DRAW\": phase name for DRAW"
     },
     {
-      "symbol": "data_02099f30",
+      "symbol": "sLoopProcNameNull",
       "address": "0x02099f30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "char[8] \"NULL\": phase name for NONE"
     },
     {
-      "symbol": "data_02099f38",
+      "symbol": "sLoopProcNameDelete",
       "address": "0x02099f38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "char[8] \"DELETE\": phase name for DELETE"
     },
     {
-      "symbol": "data_02099f40",
+      "symbol": "sLoopProcNameCreate",
       "address": "0x02099f40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -576,7 +576,7 @@
       "source": "0x02082178",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02099f30",
+      "symbol": "sLoopProcNameNull",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02099f30"
@@ -586,7 +586,7 @@
       "source": "0x0208217c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02099f78",
+      "symbol": "sLoopProcNameConnect",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02099f78"
@@ -596,7 +596,7 @@
       "source": "0x02082180",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02099f40",
+      "symbol": "sLoopProcNameCreate",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02099f40"
@@ -606,7 +606,7 @@
       "source": "0x02082184",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02099f58",
+      "symbol": "sLoopProcNameExecute",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02099f58"
@@ -616,7 +616,7 @@
       "source": "0x02082188",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02099f38",
+      "symbol": "sLoopProcNameDelete",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02099f38"
@@ -626,7 +626,7 @@
       "source": "0x0208218c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02099f28",
+      "symbol": "sLoopProcNameDraw",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02099f28"

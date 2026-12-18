@@ -142,7 +142,7 @@ extern int Mg_GetTopRecord(void);
 extern int Mg_GetSessionBest(void);
 extern void Mg_SetSessionBest(int);
 extern void *LoadFile(int handle);
-extern void *func_020182bc(const char *path);
+extern void *LoadFileByPath(const char *path);
 extern int sMgSparkleSpritesGuard;
 /* Five one-entry OamAttr templates; attr3 = 0xffff ends each list.
    DrawSparkle interleaves them into the 16-frame sMgSparkleSprites. */
@@ -1137,7 +1137,7 @@ void *Ov004_LoadFile(int id) {
 namespace s20adc74 {
 extern "C" {
 void *Ov004_LoadFileByPath(const char *path) {
-    return func_020182bc(path);
+    return LoadFileByPath(path);
 }
 }
 }

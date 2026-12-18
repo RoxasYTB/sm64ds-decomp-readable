@@ -168,7 +168,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
     if (angle < 0x9de)
         angle = 0x9de;
     {
-        s32 random = RandomIntInternal(&data_0209e650.value);
+        s32 random = RandomIntInternal(&gActorRng.value);
         mAngleX = 0xc1c;
         mAngleY = (s16)(angle + ((random & 0x1fff) - 0x1000));
     }

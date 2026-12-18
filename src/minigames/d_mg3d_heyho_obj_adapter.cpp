@@ -1383,7 +1383,7 @@ void Heyho::MotionVShape() {
         mVel.x = toTop.x;
         mVel.y = toTop.y;
         mVel.z = toTop.z;
-        func_0203ce80(&upDir, &mVel);
+        Vec3_NormalizeTo(&upDir, &mVel);
         Vec3_MulScalarInPlace(&mVel, mSpeed);
         mPhase = 0;
     } else if (r5 != 0 && r0v != 0 && mWaypoint.y == mPath.range.top) {
@@ -1393,7 +1393,7 @@ void Heyho::MotionVShape() {
         mVel.x = toBottom.x;
         mVel.y = toBottom.y;
         mVel.z = toBottom.z;
-        func_0203ce80(&downDir, &mVel);
+        Vec3_NormalizeTo(&downDir, &mVel);
         Vec3_MulScalarInPlace(&mVel, mSpeed);
         mPhase = 0;
     }
@@ -1500,7 +1500,7 @@ void Heyho::MotionDiagonal() {
         mVel.x = toTop.x;
         mVel.y = toTop.y;
         mVel.z = toTop.z;
-        func_0203ce80(&upDir, &mVel);
+        Vec3_NormalizeTo(&upDir, &mVel);
         Vec3_MulScalarInPlace(&mVel, mSpeed);
         mPhase = 0;
     } else if (r5 != 0 && r0v != 0 && mWaypoint.y == mPath.range.top) {
@@ -1510,7 +1510,7 @@ void Heyho::MotionDiagonal() {
         mVel.x = toBottom.x;
         mVel.y = toBottom.y;
         mVel.z = toBottom.z;
-        func_0203ce80(&downDir, &mVel);
+        Vec3_NormalizeTo(&downDir, &mVel);
         Vec3_MulScalarInPlace(&mVel, mSpeed);
         mPhase = 0;
     }
@@ -1587,7 +1587,7 @@ void Heyho::MotionDiagonalMirror() {
         mVel.x = toTop.x;
         mVel.y = toTop.y;
         mVel.z = toTop.z;
-        func_0203ce80(&upDir, &mVel);
+        Vec3_NormalizeTo(&upDir, &mVel);
         Vec3_MulScalarInPlace(&mVel, mSpeed);
         mPhase = 0;
     } else if (r5 != 0 && r0v != 0 && mWaypoint.y == mPath.range.top) {
@@ -1597,7 +1597,7 @@ void Heyho::MotionDiagonalMirror() {
         mVel.x = toBottom.x;
         mVel.y = toBottom.y;
         mVel.z = toBottom.z;
-        func_0203ce80(&downDir, &mVel);
+        Vec3_NormalizeTo(&downDir, &mVel);
         Vec3_MulScalarInPlace(&mVel, mSpeed);
         mPhase = 0;
     }

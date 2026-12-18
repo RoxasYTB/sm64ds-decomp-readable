@@ -1,6 +1,6 @@
 {
   "id": "arm9/func_02030aa4",
-  "source": "src/unnamed/arm9/0203/func_02030500.cpp",
+  "source": "src/system/link/Session.cpp",
   "status": "promoted",
   "sections": [
     {
@@ -16,128 +16,128 @@
   ],
   "bss": [
     {
-      "symbol": "data_0209fc50",
+      "symbol": "gSessionPlayerCount",
       "address": "0x0209fc50",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "link session player count; func_02030aa4 clears it at session start, func_020308d0 sets it from SetNumPlayers"
+      "evidence": "link session player count; Session_Start clears it at session start, Session_SeatLocalPlayers sets it from SetNumPlayers"
     },
     {
-      "symbol": "data_0209fc54",
+      "symbol": "gSessionAbortRequested",
       "address": "0x0209fc54",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "link session state byte; cleared by func_02030aa4, read by func_02030e4c"
+      "evidence": "link session state byte; cleared by Session_Start, read by Session_Update"
     },
     {
-      "symbol": "data_0209fc58",
+      "symbol": "gSessionDisconnectBits",
       "address": "0x0209fc58",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "per-slot disconnect bits; cleared by func_02030aa4, set/cleared by the func_0203* session functions"
+      "evidence": "per-slot disconnect bits; cleared by Session_Start, set/cleared by the func_0203* session functions"
     },
     {
-      "symbol": "data_0209fc5c",
+      "symbol": "gSessionSlotPresent",
       "address": "0x0209fc5c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "per-slot present flags (u8[4]); func_02030aa4 zero-fills it, func_02030994 re-ranks against it; data_0209fc5d is an interior label"
+      "evidence": "per-slot present flags (u8[4]); Session_Start zero-fills it, Session_RankPresentPlayers re-ranks against it; data_0209fc5d is an interior label"
     },
     {
       "symbol": "data_0209fc60",
       "address": "0x0209fc60",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "link session second state word (int); cleared by func_02030aa4"
+      "evidence": "link session second state word (int); cleared by Session_Start"
     },
     {
-      "symbol": "data_0209fc64",
+      "symbol": "gSessionSlotRank",
       "address": "0x0209fc64",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "per-slot ranks (s8[4]); func_02030aa4 fills it with -1, func_02030994 re-ranks"
+      "evidence": "per-slot ranks (s8[4]); Session_Start fills it with -1, Session_RankPresentPlayers re-ranks"
     },
     {
-      "symbol": "data_0209fc68",
+      "symbol": "gSessionState",
       "address": "0x0209fc68",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "the session state machine state (int); func_02030aa4 seeds it 1 or 3 by link mode, func_02030e4c dispatches on it"
+      "evidence": "the session state machine state (int); Session_Start seeds it 1 or 3 by link mode, Session_Update dispatches on it"
     }
   ],
   "production_mode": "intact-object",
   "module": "arm9",
-  "promoted_source": "src/unnamed/arm9/0203/func_02030500.cpp",
+  "promoted_source": "src/system/link/Session.cpp",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "the link session's state block at 0x0209fc50: present slots, re-ranks, counts, disconnect bits, and the session state machine data_0209fc68"
+    "the link session's state block at 0x0209fc50: present slots, re-ranks, counts, disconnect bits, and the session state machine gSessionState"
   ],
   "functions": [
     {
-      "symbol": "_Z13func_02030500v",
+      "symbol": "_Z25ShowConnectionErrorScreenv",
       "address": "0x02030500",
       "size": "0x00000290",
-      "legacy_source": "src/unnamed/arm9/0203/func_02030500.cpp",
+      "legacy_source": "src/system/link/Session.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_02030790",
+      "symbol": "Session_EndOnError",
       "address": "0x02030790",
       "size": "0x000000a8",
       "legacy_source": "src/unnamed/arm9/0203/func_02030790.cpp",
       "ordinal": 1
     },
     {
-      "symbol": "func_02030838",
+      "symbol": "Session_DrawStub",
       "address": "0x02030838",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/arm9/0203/func_02030838.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_0203083c",
+      "symbol": "Session_DrawLinkIcon",
       "address": "0x0203083c",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/arm9/0203/func_0203083c.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "func_020308a8",
+      "symbol": "Session_IsHandshakeDone",
       "address": "0x020308a8",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0203/func_020308a8.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_020308b4",
+      "symbol": "Session_ArmHandshake",
       "address": "0x020308b4",
       "size": "0x0000001c",
       "legacy_source": "src/unnamed/arm9/0203/func_020308b4.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_020308d0",
+      "symbol": "Session_SeatLocalPlayers",
       "address": "0x020308d0",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0203/func_020308d0.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_02030958",
+      "symbol": "Session_GetSlotOfRank",
       "address": "0x02030958",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0203/func_02030958.c",
       "ordinal": 7
     },
     {
-      "symbol": "func_02030994",
+      "symbol": "Session_RankPresentPlayers",
       "address": "0x02030994",
       "size": "0x000000a4",
       "legacy_source": "src/unnamed/arm9/0203/func_02030994.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_02030a38",
+      "symbol": "Session_Stop",
       "address": "0x02030a38",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0203/func_02030a38.c",
@@ -151,49 +151,49 @@
       "ordinal": 10
     },
     {
-      "symbol": "func_02030a78",
+      "symbol": "Session_Leave",
       "address": "0x02030a78",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0203/func_02030a78.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_02030aa4",
+      "symbol": "Session_Start",
       "address": "0x02030aa4",
       "size": "0x000000b4",
       "legacy_source": "src/unnamed/arm9/0203/func_02030aa4.c",
       "ordinal": 12
     },
     {
-      "symbol": "func_02030b58",
+      "symbol": "Session_SyncHostPlayerMask",
       "address": "0x02030b58",
       "size": "0x000000e0",
       "legacy_source": "src/unnamed/arm9/0203/func_02030b58.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_02030c38",
+      "symbol": "Session_CheckPeersPresent",
       "address": "0x02030c38",
       "size": "0x00000068",
       "legacy_source": "src/unnamed/arm9/0203/func_02030c38.c",
       "ordinal": 14
     },
     {
-      "symbol": "func_02030ca0",
+      "symbol": "Session_GatherPresentPlayers",
       "address": "0x02030ca0",
       "size": "0x0000010c",
       "legacy_source": "src/unnamed/arm9/0203/func_02030ca0.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_02030dac",
+      "symbol": "Session_SeatPostedPlayers",
       "address": "0x02030dac",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0203/func_02030dac.c",
       "ordinal": 16
     },
     {
-      "symbol": "func_02030e4c",
+      "symbol": "Session_Update",
       "address": "0x02030e4c",
       "size": "0x0000015c",
       "legacy_source": "src/unnamed/arm9/0203/func_02030e4c.c",
@@ -203,8 +203,8 @@
   "compiler_only_output": [],
   "data": [],
   "notes": [
-    "The eighteen link-session shards 0x02030500..0x02030fa8 fold into one TU: contiguous .text, the session state block 0x0209fc50..0x0209fc6c already owned here. C++ TU under default deferred codegen; the bodies are defined in reverse ROM order so the reverse emission emits them ROM-ascending. func_02030500 keeps its C++ mangling (_Z13func_02030500v), the seventeen C bodies sit inside extern \"C\" and compile byte-identical under -lang c++. Oracle-verified 18/18 byte-exact in ROM order before application.",
-    "The TU is the owner of the wireless-session state block because func_02030aa4 clears the slot and state words consumed by the neighboring entry/link TUs.",
+    "The eighteen link-session shards 0x02030500..0x02030fa8 fold into one TU: contiguous .text, the session state block 0x0209fc50..0x0209fc6c already owned here. C++ TU under default deferred codegen; the bodies are defined in reverse ROM order so the reverse emission emits them ROM-ascending. func_02030500 keeps its C++ mangling (_Z25ShowConnectionErrorScreenv), the seventeen C bodies sit inside extern \"C\" and compile byte-identical under -lang c++. Oracle-verified 18/18 byte-exact in ROM order before application.",
+    "The TU is the owner of the wireless-session state block because Session_Start clears the slot and state words consumed by the neighboring entry/link TUs.",
     "LOCAL WORKER NOTE: this machine builds the EU-dump control ROM ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to its strict stock control; verification.linkcheck.rom.sha256 is normalized to the fleet-canonical hash per #3691."
   ],
   "verification": {
@@ -212,7 +212,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "scratch-data-verified",
-      "scratch": "build/tu/arm9-func_02030aa4/link (gitignored)",
+      "scratch": "build/tu/arm9-Session_Start/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

@@ -1,0 +1,828 @@
+module	addr	old	new	evidence
+main	0x0200f2cc	func_0200f2cc	MultiplayerScreens_SetUpDisplay	maps the VRAM banks and sets both engines' BG controls for the 2D screens dScMB_c and dScEntry_c load next (body, callers)
+main	0x0200f220	func_0200f220	MultiplayerScreens_LoadSubGraphics	loads the sub engine's per-language BG2/BG3 characters and screens (body; dScMB_c, dScEntry_c)
+main	0x0200f13c	func_0200f13c	MultiplayerScreens_LoadMainGraphics	loads the main engine's BG2 and both engines' OBJ characters and palettes (body; dScMB_c, dScEntry_c)
+main	0x0200f468	func_0200f468	FrameStartHookStub	empty; the frame start (Display.cpp) calls it every frame
+main	0x0200f46c	func_0200f46c	DisplayInitHookStub	empty; the display bring-up (Display.cpp) calls it last
+main	0x02018aa4	func_02018aa4	InitFileSystem	FS_Init on DMA channel 2, then frees every loaded-overlay slot (body; boot)
+main	0x02018ac4	func_02018ac4	GetLZDecompressedSize	the LZ header word's bits 8-31 (body; the loaders call it after the LZ77 tag)
+main	0x02018b64	func_02018b64	myFS_LoadOverlayImage	the game's copy of NitroSDK FS_LoadOverlayImage, next to myFS_ReadFile/myFS_OpenFileFast (body)
+main	0x02018c00	func_02018c00	myFS_LoadOverlayInfo	the game's copy of NitroSDK FS_LoadOverlayInfo (body)
+main	0x02018cbc	func_02018cbc	myFS_LoadOverlayInfoFromCard	the card half of myFS_LoadOverlayInfo: reads the 0x20-byte table entry from the ROM (body)
+main	0x02018efc	_Z13func_02018efcv	_Z23AdvanceActiveSceneFaderv	steps the scene's brightness fader each frame (body)
+main	0x02018ec0	_Z13func_02018ec0v	_Z22AdvanceTransitionFaderv	steps the active wipe/colour transition fader each frame (body)
+main	0x0209d4ac	data_0209d4ac	gActiveSceneFader	the scene's dFdBrightness_c (dScene_c sets it; AdvanceSceneFader steps it)
+main	0x0209d4b0	data_0209d4b0	gTransitionFader	the active wipe or cutscene colour fader (d_s_stage_methods, KuppaScript set it; coop tests it non-null)
+main	0x020196cc	func_020196cc	InitBacklightAndRandom	boot: backlight setting from PM_GetBackLight, seeds the level RNG with 1234, reapplies the sound mode (body)
+main	0x0201973c	_Z13func_0201973cv	_Z16LevelRng_Destroyv	LevelRng::~LevelRng's four-byte body (file comment)
+main	0x02019ed0	func_02019ed0	SleepUntilLidOpens	PM_GoSleepMode until the lid opens or the card is pulled (body)
+main	0x02019e60	func_02019e60	TurnBacklightsOffForLid	keeps both backlight states then turns them off, once (body; lid check)
+main	0x02019dfc	func_02019dfc	RestoreBacklights	puts back the backlight states TurnBacklightsOffForLid kept (body)
+main	0x02019ac4	func_02019ac4	UpdateLidState	the closed-lid state machine run every frame: mute, backlights off, sleep, wake (body; main loop)
+main	0x02019a58	func_02019a58	TurnScreensBackOn	waits for LCD power on and resumes sound, before the link-error loop (body)
+main	0x020199a4	func_020199a4	RunLinkErrorLoop	the loop the link-error path never leaves: lid check, frame wait, sound (body; Session_EndOnError)
+main	0x020197b8	_Z13func_020197b8v	_Z11RunMainLoopv	the game's main loop (NitroMain), never returns (body)
+main	0x0209d50c	data_0209d50c	gMainLoopStep	the main loop's current step (RunMainLoop; coop: the main loop's current step)
+main	0x0209d4ec	data_0209d4ec	gLidState	the lid state machine, 0 open (UpdateLidState; coop: the lid state machine)
+main	0x0209d504	data_0209d504	gLidTimer	UpdateLidState's countdown between lid steps
+main	0x0208ee48	data_0208ee48	gLidSoundsEnabled	UpdateLidState plays the lid sounds while set; cleared once the session state is 6
+main	0x0209d534	data_0209d534	gHeldKeysHistory	the main loop's 32-entry ring of the active player's held keys
+main	0x0209d4e8	data_0209d4e8	gHeldKeysHistoryIndex	next slot of gHeldKeysHistory (wraps at 32)
+main	0x0209d51c	data_0209d51c	gLastHeldKeys	the active player's held keys this frame (RunMainLoop)
+main	0x0209d4e4	data_0209d4e4	gIsSleeping	set while SleepUntilLidOpens sleeps; the card-pulled thread reads it
+main	0x0209d508	data_0209d508	gSavedTopBacklight	top backlight state TurnBacklightsOffForLid keeps
+main	0x0209d510	data_0209d510	gSavedBottomBacklight	bottom backlight state TurnBacklightsOffForLid keeps
+main	0x02019f10	func_02019f10	OnCardPulledOut	CARD_SetPulledOutCallback's callback: starts the shutdown thread, returns 0 (body)
+main	0x02019f64	_Z13func_02019f64Pv	_Z19CardPulledOutThreadPv	the shutdown thread: power off if asleep, else LED blink then wait (body)
+main	0x02019ff4	_Z13func_02019ff4v	_Z17SignalArm7AndHaltv	PXI word to the ARM7 then halt for good (body)
+main	0x0201a028	_Z13func_0201a028v	_Z11HaltForeverv	interrupts off, OS_Halt forever (body)
+main	0x0201a03c	func_0201a03c	GameExceptionHandler	the OSExceptionHandler main installs: keeps the context, fatal spin (body)
+main	0x0201a054	_Z13func_0201a054v	_Z8InitGamev	the game's start-up, run once from NitroMain before RunMainLoop (body)
+main	0x0201a1bc	func_0201a1bc	AsyncJob_IsDone	1 once the background job's thread ended (frees its stack); AsyncJob.h
+main	0x0201a244	func_0201a244	AsyncJob_Start	runs callback on a new thread (or inline if one runs); AsyncJob.h
+main	0x0209d4f8	data_0209d4f8	gAsyncJobRunning	set while the AsyncJob thread runs (AsyncJob_Start/IsDone)
+main	0x0209d518	data_0209d518	gAsyncJobStack	the stack AsyncJob_Start allocated, freed by AsyncJob_IsDone
+main	0x0201a2f8	func_0201a2f8	RunBootJob	the boot job dScBoot_c starts through AsyncJob_Start: FS table, overlays 0/1, sound, font (body)
+main	0x0201a3e4	_Z13func_0201a3e4v	_Z23CreateHeapInSoundMemoryv	makes a root heap on the block taken from the sound heap, unless host (body; dScMB_c)
+main	0x0209d520	data_0209d520	gSoundMemoryHeap	the heap CreateHeapInSoundMemory makes
+main	0x0201a458	func_0201a458	CreateOverlayGapHeap	root heap between ov075's end and ov100's start (body)
+main	0x0201a428	func_0201a428	DestroyOverlayGapHeap	destroys CreateOverlayGapHeap's heap (body)
+main	0x0209d524	data_0209d524	gOverlayGapHeap	the heap CreateOverlayGapHeap makes
+main	0x0201a4e4	_Z13func_0201a4e4v	_Z20InstallVBlankHandlerv	clears the two thread queues and sets IRQ::VBlankHandler (body)
+main	0x0201a4d0	func_0201a4d0	WaitForVBlank	OS_SleepThread until the next VBlank (body)
+main	0x0201a4bc	func_0201a4bc	WaitForNextFrame	the main loop's frame wait: sleeps until gFrameStep VBlanks passed (body)
+main	0x0209d4fc	data_0209d4fc	gVBlankThreadQueue	woken on every VBlank; WaitForVBlank sleeps on it
+main	0x0209d500	data_0209d500	gFrameThreadQueue	woken every gFrameStep VBlanks; WaitForNextFrame sleeps on it
+main	0x0209d514	data_0209d514	gVBlanksThisFrame	VBlanks counted since the last frame (VBlankHandler)
+main	0x0209d4f0	data_0209d4f0	gWaitingForFrame	raised by the main loops around WaitForNextFrame
+main	0x0209d4dc	data_0209d4dc	gVBlankHandlerInstalled	set by InstallVBlankHandler
+main	0x0201a5cc	func_0201a5cc	InstallSceneOverlayHooks	installs the process create/delete hooks that load scene overlays (body)
+main	0x0201a5f8	func_0201a5f8	RunSceneOverlayHooks	runs both hooks for one scene id (body)
+main	0x0201a694	func_0201a694	LoadSceneOverlayBeforeCreate	create hook: loads the scene's overlay, keeps the kept one (body)
+main	0x0201a614	func_0201a614	KeepSceneOverlayAfterDelete	delete hook: keeps the scene's overlay loaded for the next create (body)
+main	0x0201a754	func_0201a754	UnloadOverlayGroup	unloads an overlay, ov006 takes ov004 with it (body)
+main	0x0201a798	func_0201a798	LoadOverlayGroup	loads an overlay, ov006 loads ov004 first (body)
+main	0x0208ee4c	data_0208ee4c	gKeptSceneOverlay	the scene overlay the delete hook keeps loaded, -1 none
+main	0x0209d4e0	data_0209d4e0	gOverlay75Loaded	set while overlay 75 is loaded for scene 6 (LoadSceneOverlayBeforeCreate)
+main	0x0201a8b4	func_0201a8b4	Watchdog_AlarmHandler	re-arms for the rest of the limit, or fatal spin unless the link is busy (body)
+main	0x0201a96c	func_0201a96c	Watchdog_SetSuspended	sets the suspended flag, arms or cancels the alarm, returns the old flag (body)
+main	0x0201a9ec	func_0201a9ec	Watchdog_Suspend	Watchdog_SetSuspended(w, 1) (body)
+main	0x0201a9fc	func_0201a9fc	Watchdog_ResetBase	sets the watchdog's base to now (body)
+main	0x0201aa18	_Z13func_0201aa18P13WatchdogAlarm	_Z18Watchdog_ConstructP13WatchdogAlarm	the WatchdogAlarm constructor body (private/watchdog_alarm.h)
+main	0x0201aaec	_Z13func_0201aaecP13WatchdogAlarm	_Z17Watchdog_DestructP13WatchdogAlarm	the WatchdogAlarm destructor body the static initializer registers
+main	0x0201aa50	func_0201aa50	SetAlarmIfAvailable	OS_SetAlarm once OS_IsAlarmAvailable (body)
+main	0x0201aaa4	func_0201aaa4	Alarm_Cancel	veneer to OS_CancelAlarm
+main	0x0201aab0	func_0201aab0	Alarm_Destruct	cancels the alarm and returns it (the alarm wrapper's destructor shape)
+main	0x0201aac8	func_0201aac8	Alarm_Create	veneer to OS_CreateAlarm
+main	0x0201aad4	func_0201aad4	Alarm_Construct	creates the alarm and returns it (the alarm wrapper's constructor shape)
+main	0x0201fec8	_Z13func_0201fec8v	_Z9StartLinkv	link start: owner language picks the download-play messages, starts the link once (body)
+main	0x0209e64c	data_0209e64c	gLinkStarted	StartLink's done flag, its only writer; RunMainLoop runs the session while set
+main	0x0202043c	func_0202043c	OamAnimation_Restart	OamAnimation_SetFrame(anim, 0) (body)
+main	0x0202044c	func_0202044c	OamAnimation_SetFrame	shows frame idx: tile list, duration, elapsed 0 (body)
+main	0x0202048c	_Z13func_0202048cP12OamAnimationii	_Z17OamAnimation_DrawP12OamAnimationii	draws the current frame at (x, y) on the chosen engines (body)
+main	0x02020768	func_02020768	OamAnimation_Update	advances the animation by gFrameStep, loops or stops (body)
+main	0x02023408	func_02023408	SetDebugFontLoaded	sets byte 0x345 once LoadDebugFont put the font in BG1 (body)
+main	0x020233f4	func_020233f4	ClearDebugFontLoaded	clears that byte (boot, title and minigame scenes) (body)
+main	0x020233f0	func_020233f0	DebugFontBootStub	empty; InitGame calls it
+main	0x02023544	func_02023544	ClearSoftReset	clears the soft reset request and reapplies the sound mode (body)
+main	0x02023498	_Z13func_02023498v	_Z15UpdateSoftResetv	once a frame: clears input while a reset is pending, else raises one on a fresh combo (body)
+main	0x0202345c	_Z13func_0202345cv	_Z21AdvanceSoftResetFaderv	steps gSoftResetFader (body)
+main	0x020a0e44	data_020a0e44	gSoftResetComboPressed	set by UpdatePadData when L+R+START+SELECT are held
+main	0x02030e4c	func_02030e4c	Session_Update	per-frame session check: link errors end it, then the state's handler (body)
+main	0x02030dac	func_02030dac	Session_SeatPostedPlayers	session state 1: seats the players the parent posts (body)
+main	0x02030ca0	func_02030ca0	Session_GatherPresentPlayers	session state 3: marks present slots, ranks them, moves to 4 (body)
+main	0x02030c38	func_02030c38	Session_CheckPeersPresent	session state 4: a seated peer gone from the link ends the session (body)
+main	0x02030b58	func_02030b58	Session_SyncHostPlayerMask	session state 5: host posts the present mask, drops missing slots (body)
+main	0x02030aa4	func_02030aa4	Session_Start	starts a session in a link mode (body)
+main	0x02030a78	func_02030a78	Session_Leave	local link mode and session state 0 (body)
+main	0x02030a38	func_02030a38	Session_Stop	winds the mode-3 link step down, clears the session state (body)
+main	0x02030994	func_02030994	Session_RankPresentPlayers	re-ranks the present slots, state 4 (body)
+main	0x02030958	func_02030958	Session_GetSlotOfRank	the slot whose rank is val, or -1 (body)
+main	0x020308d0	func_020308d0	Session_SeatLocalPlayers	seats n players for a local game (body)
+main	0x020308b4	func_020308b4	Session_ArmHandshake	clears the handshake latch and raises flag 0x1000 in this console's record (body)
+main	0x020308a8	func_020308a8	Session_IsHandshakeDone	1 once every present record shows flag 0x1000 (body)
+main	0x0203083c	func_0203083c	Session_DrawLinkIcon	draws the link-strength icon at (8, 184) during a session (body)
+main	0x02030838	func_02030838	Session_DrawStub	empty; Session_DrawLinkIcon and RunLinkErrorLoop call it
+main	0x02030790	func_02030790	Session_EndOnError	session state 6, error screen, error loop (body)
+main	0x02030500	_Z13func_02030500v	_Z25ShowConnectionErrorScreenv	puts the language-indexed BG1 error picture on both screens (body)
+main	0x0209fc50	data_0209fc50	gSessionPlayerCount	the seated player count (Session_*)
+main	0x0209fc54	data_0209fc54	gSessionAbortRequested	d_s_entry_methods raises it; Session_Update ends the session (bit 0x40)
+main	0x0209fc58	data_0209fc58	gSessionDisconnectBits	per-slot disconnect bits plus 0x10/0x20/0x40 causes (Session_*)
+main	0x0209fc5c	data_0209fc5c	gSessionSlotPresent	present flag per slot (Session_*)
+main	0x0209fc64	data_0209fc64	gSessionSlotRank	rank per slot, -1 absent (Session_*)
+main	0x0209fc68	data_0209fc68	gSessionState	the session state machine (Session_Update; coop: the retail session state)
+main	0x020927ec	data_020927ec	gSessionStateHandlers	per-state handlers Session_Update calls
+main	0x020927a0	data_020927a0	gLinkIconOamTable	link-strength icons, 0-3 bars (Session_DrawLinkIcon; coop: the lobby's link icons)
+main	0x0203b684	func_0203b684	ResetGlobalTimers	zeroes gGlobalTimer and its neighbour at boot (body)
+main	0x0203b9b4	func_0203b9b4	RandomState_Seed	stores the seed in a RandomIntInternal state word (body, callers)
+main	0x0203b9bc	func_0203b9bc	ReadTouchPanel	reads the auto-sampling ring into a calibrated point (body)
+main	0x0203bb14	func_0203bb14	ClearTouchInfo	clears held/edge of each present player's touch record (body)
+main	0x0203bb5c	_Z13func_0203bb5cv	_Z13TouchBootStubv	empty; InitGame calls it after InitTouchPanel
+main	0x0203bb60	func_0203bb60	UpdateTouchInfo	rebuilds the four per-player touch records (body)
+main	0x0203bbc0	func_0203bbc0	InitTouchPanel	TP_Init, calibration and auto-sampling into the ring (body)
+main	0x0203bc50	func_0203bc50	ClearPadData	clears held and pressed of the four key records (body)
+main	0x0203bc7c	func_0203bc7c	UpdatePadData	builds the four key records from each player's input, detects the soft reset combo (body)
+main	0x0203bd24	func_0203bd24	DisplayPowerOnStub	empty; the display bring-up calls it first
+main	0x020a0e58	data_020a0e58	gPadData	each slot's held and pressed keys (UpdatePadData; coop: each slot's buttons)
+main	0x020a0e48	data_020a0e48	gReleasedKeys	keys released this frame per slot (UpdatePadData)
+main	0x020a0e50	data_020a0e50	gPreviousKeys	last frame's held keys per slot (UpdatePadData)
+main	0x020a0df8	data_020a0df8	gTouchSampleRing	the nine-entry TP auto-sampling ring (InitTouchPanel, ReadTouchPanel)
+main	0x020a0dd8	data_020a0dd8	gTouchPoint	the calibrated touch point ReadTouchPanel writes
+main	0x020a0de0	data_020a0de0	gTouchCalibration	TPCalibrateParam InitTouchPanel reads from the user info
+main	0x0203cd80	func_0203cd80	Vec3_RotateX	rotates y and z by angle (body)
+main	0x0203ccd4	func_0203ccd4	Vec3_RotateY	rotates x and z by angle (body)
+main	0x0203cc28	func_0203cc28	Vec3_RotateZ	rotates x and y by angle (body)
+main	0x0203ce80	func_0203ce80	Vec3_NormalizeTo	normalizes src in place, copies it to dst (body)
+main	0x0203cebc	func_0203cebc	Vec3_CrossInto	cross product into the caller's buffer, copied to out (body)
+main	0x0203cf94	func_0203cf94	Vec3_DistanceSquared	64-bit squared distance >> 12 (body)
+main	0x0203d024	func_0203d024	Vec3_NotEqual	1 if any component differs (body)
+main	0x0203d384	func_0203d384	Vector3_EmptyConstructor	Vector3's empty constructor, vague-linkage copy (file comment)
+main	0x0203d738	func_0203d738	Vector2_EmptyConstructor	Vector2's empty constructor for __cxa_vec_ctor (file comment)
+main	0x0203d740	func_0203d740	PxiBootStub	empty; InitGame calls it right after PXI_Init
+main	0x020469e0	func_020469e0	ModelFile_GetKeptSize	the word at +0x38 of a model file: the size TrimModelFile keeps (body)
+main	0x020469e8	func_020469e8	BTA_ApplyFrame	texture SRT animation step at a frame (body; N8 handoff)
+main	0x02046b64	func_02046b64	BTA_BindToModel	resolves BTA material names against a BMD (body; N8 handoff)
+main	0x02046bbc	func_02046bbc	BTP_ApplyFrame	texture pattern animation step at a frame (body; N8 handoff)
+main	0x02046d50	func_02046d50	BTP_BindToModel	resolves BTP names against a BMD (body; N8 handoff)
+main	0x02046e28	func_02046e28	BMA_ApplyFrame	material colour animation step (dExtAnmMaterial_c::Update's body)
+main	0x020470e8	func_020470e8	BMA_BindToModel	resolves BMA material names (dExtAnmMaterial_c::Prepare's body)
+main	0x02047144	func_02047144	BMD_FindPalette	index of the BMD palette named name (body)
+main	0x02047218	func_02047218	Matrix4x3_AddScaledProduct	dst += t * (m1 m0) (body; bone blending)
+main	0x02047910	func_02047910	Matrix4x3_Blend	blends m0 toward m1 by t, rows renormalized (body)
+main	0x02059d98	func_02059d98	ClearMemory32ByteBlocks	zero-fills whole 32-byte blocks with stmia (body; OSi_DoBoot)
+main	0x0206ce90	func_0206ce90	Isd_UnlockCartridge	restores IRQ/FIQ and unlocks the cartridge if this side took it (body; isdconsole)
+main	0x0206cec0	func_0206cec0	Isd_LockCartridge	spins on Isd_TryLockCartridge (body)
+main	0x0206cee0	func_0206cee0	Isd_TryLockCartridge	one try at the cartridge lock with IRQ/FIQ off (body)
+main	0x0206cf7c	func_0206cf7c	Isd_IsDebuggerFlagSet	mask & the debugger block's flags word (body)
+main	0x0206d9cc	func_0206d9cc	DisableFiqGetPrevious	asm: sets the CPSR F bit, returns 1 if FIQ was on (body)
+main	0x0206da18	func_0206da18	DisableIrqGetPrevious	asm: sets the CPSR I bit, returns 1 if IRQ was on (body)
+main	0x02071790	_ZN12ThrowContext13func_02071790EP14ActionIteratori	_ZN12ThrowContext16JumpToLandingPadEP14ActionIteratori	EH runtime: reloads r4-r11 and sp from the context, jumps to the pad (body)
+main	0x0207180c	_Z13func_0207180cPh	_Z24EH_SkipActionTableHeaderPh	EH runtime: skips an action table's header (body)
+main	0x02071844	_Z13func_02071844P14ActionIteratori	_Z22EH_GetIndexTableBoundsP14ActionIteratori	EH runtime: the exception index table's bounds (body)
+main	0x02071864	_ZN12ThrowContext13func_02071864EP14ActionIterator	_ZN12ThrowContext15ReadFrameHeaderEP14ActionIterator	EH runtime: reads the frame header at the action table's start (body)
+main	0x02071910	_ZN12ThrowContext13func_02071910EPv	_ZN12ThrowContext11UnwindFrameEPv	EH runtime: reloads saved registers, steps past the frame (body)
+main	0x02071a50	_Z13func_02071a50PhPi	_Z18ReadUnsignedVarIntPhPi	EH runtime: unsigned varint reader, sibling of ReadSignedVarInt (body)
+main	0x02071be8	func_02071be8	EH_HandleThrow	EH runtime: the throw driver __rethrow branches to (body)
+main	0x02071ccc	_ZN12ThrowContext13func_02071cccEii	_ZN12ThrowContext14SetupCatchInfoEii	EH runtime: fills the handler's CatchInfo (body)
+main	0x02071d3c	_ZN12ThrowContext13func_02071d3cEP12ActionCursorPi	_ZN12ThrowContext11FindHandlerEP12ActionCursorPi	EH runtime: searches the frame's actions for a handler (body)
+main	0x02071f1c	_ZN12ThrowContext13func_02071f1cEP14ActionIteratorP15ExSpecificationPh	_ZN12ThrowContext16HandleUnexpectedEP14ActionIteratorP15ExSpecificationPh	EH runtime: a type the exception specification does not list (body)
+main	0x02071f88	_Z13func_02071f88PvP15ExSpecification	_Z24EH_IsTypeInSpecificationPvP15ExSpecification	EH runtime: 1 if the thrown type is in the specification (body)
+main	0x02072014	_Z13func_02072014P12ThrowContextP12ActionCursor	_Z23EH_FindRethrowCatchInfoP12ThrowContextP12ActionCursor	EH runtime: the rethrown exception's catch record (body)
+main	0x02072168	_ZN12ThrowContext13func_02072168EP14ActionIteratorPc	_ZN12ThrowContext14UnwindToActionEP14ActionIteratorPc	EH runtime: runs the frame's destroy actions until end (body)
+main	0x020729f4	_Z13func_020729f4P10ActionWalk	_Z13EH_NextActionP10ActionWalk	EH runtime: steps to the next action, across frames (body)
+main	0x02072d90	_ZN10ActionWalk13func_02072d90Ev	_ZN10ActionWalk13CurrentActionEv	EH runtime: the current action's opcode (body)
+main	0x02072dac	_Z13func_02072daciP14ActionIterator	_Z18EH_FindActionTableiP14ActionIterator	EH runtime: the action table covering pc (body)
+main	0x02072ed0	_Z13func_02072ed0P12EHIndexEntryij	_Z19EH_SearchIndexTableP12EHIndexEntryij	EH runtime: binary search of the index table (body)
+main	0x0207322c	func_0207322c	__rt_fp_status_addr	ARM C library runtime: address of the soft-float status word (N9 handoff; __ieee_status reads it)
+main	0x02073238	func_02073238	SoftFp_GetHandlerTable	address of gSoftFpHandlerTable (body)
+main	0x02073300	func_02073300	DestroyArrayElements	MSL C++ runtime: destroys n elements in reverse, rethrows (file comment)
+main	0x02073534	func_02073534	DestroyPartialArray	MSL C++ runtime: destroys back down to base, terminate on throw (file comment)
+move	-	src/unnamed/arm9/0200/func_0200f13c.cpp	src/system/display/MultiplayerScreens.cpp	
+move	-	src/unnamed/arm9/0201/func_02018aa4.c	src/system/file/InitFileSystem.c	
+move	-	src/unnamed/arm9/0201/func_02018ac4.c	src/system/file/GetLZDecompressedSize.c	
+move	-	src/unnamed/arm9/0201/func_02018b64.c	src/system/file/myFS_LoadOverlayImage.c	
+move	-	src/unnamed/arm9/0201/func_02018c00.c	src/system/file/myFS_LoadOverlayInfo.c	
+move	-	src/unnamed/arm9/0201/func_02018ec0.cpp	src/system/display/TransitionFaders.cpp	
+move	-	src/unnamed/arm9/0201/func_020196cc.cpp	src/system/boot/InitBacklightAndRandom.cpp	
+move	-	src/unnamed/arm9/0201/func_02019dfc.cpp	src/system/boot/MainLoop.cpp	
+move	-	src/unnamed/arm9/0201/func_02019f10.cpp	src/system/boot/CardPulledOut.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a03c.cpp	src/system/boot/GameExceptionHandler.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a054.cpp	src/system/boot/InitGame.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a1bc.cpp	src/system/thread/AsyncJob_IsDone.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a244.cpp	src/system/thread/AsyncJob_Start.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a3e4.cpp	src/system/memory/CreateHeapInSoundMemory.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a428.cpp	src/system/memory/OverlayGapHeap.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a5cc.c	src/system/overlay/SceneOverlayHooks.c	
+move	-	src/unnamed/arm9/0201/func_0201a8b4.cpp	src/system/watchdog/Watchdog_AlarmHandler.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a96c.cpp	src/system/watchdog/Watchdog_SetSuspended.cpp	
+move	-	src/unnamed/arm9/0201/func_0201a9ec.c	src/system/watchdog/Watchdog_Suspend.c	
+move	-	src/unnamed/arm9/0201/func_0201a9fc.c	src/system/watchdog/Watchdog_ResetBase.c	
+move	-	src/unnamed/arm9/0201/func_0201aa18.cpp	src/system/watchdog/Watchdog_Construct.cpp	
+move	-	src/unnamed/arm9/0201/func_0201aa50.c	src/system/watchdog/SetAlarmIfAvailable.c	
+move	-	src/unnamed/arm9/0201/func_0201aaa4.c	src/system/watchdog/Alarm_Cancel.c	
+move	-	src/unnamed/arm9/0201/func_0201aab0.c	src/system/watchdog/Alarm_Destruct.c	
+move	-	src/unnamed/arm9/0201/func_0201aac8.c	src/system/watchdog/Alarm_Create.c	
+move	-	src/unnamed/arm9/0201/func_0201aad4.c	src/system/watchdog/Alarm_Construct.c	
+move	-	src/unnamed/arm9/0201/func_0201aaec.cpp	src/system/watchdog/Watchdog_Destruct.cpp	
+move	-	src/unnamed/arm9/0201/func_0201fec8.cpp	src/system/link/StartLink.cpp	
+move	-	src/unnamed/arm9/0202/func_0202043c.cpp	src/system/oam/OamAnimation_Restart.cpp	
+move	-	src/unnamed/arm9/0202/func_0202044c.c	src/system/oam/OamAnimation_SetFrame.c	
+move	-	src/unnamed/arm9/0202/func_0202048c.cpp	src/system/oam/OamAnimation_Draw.cpp	
+move	-	src/unnamed/arm9/0202/func_02020768.c	src/system/oam/OamAnimation_Update.c	
+move	-	src/unnamed/arm9/0202/func_020233f0.c	src/system/debug/DebugFontLoaded.c	
+move	-	src/unnamed/arm9/0202/func_0202345c.cpp	src/system/input/SoftReset.cpp	
+move	-	src/unnamed/arm9/0203/func_02030500.cpp	src/system/link/Session.cpp	
+move	-	src/unnamed/arm9/0203/func_0203b684.c	src/system/timer/ResetGlobalTimers.c	
+move	-	src/unnamed/arm9/0203/func_0203b9b4.c	src/system/math/RandomState_Seed.c	
+move	-	src/unnamed/arm9/0203/func_0203b9bc.c	src/system/input/ReadTouchPanel.c	
+move	-	src/unnamed/arm9/0203/func_0203bb14.c	src/system/input/ClearTouchInfo.c	
+move	-	src/unnamed/arm9/0203/func_0203bb5c.cpp	src/system/input/TouchInfo.cpp	
+move	-	src/unnamed/arm9/0203/func_0203bb60.c	src/system/input/UpdateTouchInfo.c	
+move	-	src/unnamed/arm9/0203/func_0203bbc0.c	src/system/input/InitTouchPanel.c	
+move	-	src/unnamed/arm9/0203/func_0203bc50.c	src/system/input/ClearPadData.c	
+move	-	src/unnamed/arm9/0203/func_0203bc7c.c	src/system/input/UpdatePadData.c	
+move	-	src/unnamed/arm9/0203/func_0203bd24.c	src/system/display/DisplayPowerOnStub.c	
+move	-	src/unnamed/arm9/0203/func_0203cc28.c	src/system/math/Vec3_Rotate.c	
+move	-	src/unnamed/arm9/0203/func_0203ce80.cpp	src/system/math/Vec3_NormalizeTo.cpp	
+move	-	src/unnamed/arm9/0203/func_0203cf94.c	src/system/math/Vec3_DistanceSquared.c	
+move	-	src/unnamed/arm9/0203/func_0203d024.c	src/system/math/Vec3_NotEqual.c	
+move	-	src/unnamed/arm9/0203/func_0203d384.c	src/system/math/Vector3_EmptyConstructor.c	
+move	-	src/unnamed/arm9/0203/func_0203d738.cpp	src/system/math/Vector2_EmptyConstructor.cpp	
+move	-	src/unnamed/arm9/0204/func_020469e0.c	src/system/model/ModelFile_GetKeptSize.c	
+move	-	src/unnamed/arm9/0204/func_020469e8.cpp	src/system/model/BTA_ApplyFrame.cpp	
+move	-	src/unnamed/arm9/0204/func_02046b64.c	src/system/model/BTA_BindToModel.c	
+move	-	src/unnamed/arm9/0204/func_02046bbc.c	src/system/model/BTP_ApplyFrame.c	
+move	-	src/unnamed/arm9/0204/func_02046d50.c	src/system/model/BTP_BindToModel.c	
+move	-	src/unnamed/arm9/0204/func_02046e28.c	src/system/model/BMA_ApplyFrame.c	
+move	-	src/unnamed/arm9/0204/func_020470e8.c	src/system/model/BMA_BindToModel.c	
+move	-	src/unnamed/arm9/0204/func_02047144.cpp	src/system/model/BMD_FindPalette.cpp	
+move	-	src/unnamed/arm9/0204/func_02047218.c	src/system/model/Matrix4x3_AddScaledProduct.c	
+move	-	src/unnamed/arm9/0204/func_02047910.cpp	src/system/model/Matrix4x3_Blend.cpp	
+move	-	src/unnamed/arm9/0205/func_02059d98.c	src/system/memory/ClearMemory32ByteBlocks.c	
+move	-	src/unnamed/arm9/0206/func_0206ce90.cpp	src/system/isd/Isd_UnlockCartridge.cpp	
+move	-	src/unnamed/arm9/0206/func_0206cec0.c	src/system/isd/Isd_LockCartridge.c	
+move	-	src/unnamed/arm9/0206/func_0206cee0.cpp	src/system/isd/Isd_TryLockCartridge.cpp	
+move	-	src/unnamed/arm9/0206/func_0206cf7c.c	src/system/isd/Isd_IsDebuggerFlagSet.c	
+move	-	src/unnamed/arm9/0206/func_0206d9cc.cpp	src/system/cpu/DisableFiqGetPrevious.cpp	
+move	-	src/unnamed/arm9/0206/func_0206da18.cpp	src/system/cpu/DisableIrqGetPrevious.cpp	
+move	-	src/unnamed/arm9/0207/func_02071790.cpp	src/system/runtime/eh/JumpToLandingPad.cpp	
+move	-	src/unnamed/arm9/0207/func_0207180c.cpp	src/system/runtime/eh/EH_SkipActionTableHeader.cpp	
+move	-	src/unnamed/arm9/0207/func_02071844.cpp	src/system/runtime/eh/EH_GetIndexTableBounds.cpp	
+move	-	src/unnamed/arm9/0207/func_02071864.cpp	src/system/runtime/eh/ReadFrameHeader.cpp	
+move	-	src/unnamed/arm9/0207/func_02071910.cpp	src/system/runtime/eh/UnwindFrame.cpp	
+move	-	src/unnamed/arm9/0207/func_02071a50.cpp	src/system/runtime/eh/ReadUnsignedVarInt.cpp	
+move	-	src/unnamed/arm9/0207/func_02071be8.cpp	src/system/runtime/eh/EH_HandleThrow.cpp	
+move	-	src/unnamed/arm9/0207/func_02071ccc.cpp	src/system/runtime/eh/SetupCatchInfo.cpp	
+move	-	src/unnamed/arm9/0207/func_02071d3c.cpp	src/system/runtime/eh/FindHandler.cpp	
+move	-	src/unnamed/arm9/0207/func_02071f1c.cpp	src/system/runtime/eh/HandleUnexpected.cpp	
+move	-	src/unnamed/arm9/0207/func_02071f88.cpp	src/system/runtime/eh/EH_IsTypeInSpecification.cpp	
+move	-	src/unnamed/arm9/0207/func_02072014.cpp	src/system/runtime/eh/EH_FindRethrowCatchInfo.cpp	
+move	-	src/unnamed/arm9/0207/func_02072168.cpp	src/system/runtime/eh/UnwindToAction.cpp	
+move	-	src/unnamed/arm9/0207/func_020729f4.cpp	src/system/runtime/eh/EH_NextAction.cpp	
+move	-	src/unnamed/arm9/0207/func_02072d90.cpp	src/system/runtime/eh/CurrentAction.cpp	
+move	-	src/unnamed/arm9/0207/func_02072dac.cpp	src/system/runtime/eh/EH_FindActionTable.cpp	
+move	-	src/unnamed/arm9/0207/func_02072ed0.cpp	src/system/runtime/eh/EH_SearchIndexTable.cpp	
+move	-	src/unnamed/arm9/0207/func_0207322c.c	src/system/runtime/fp/__rt_fp_status_addr.c	
+move	-	src/unnamed/arm9/0207/func_02073238.c	src/system/runtime/fp/SoftFp_GetHandlerTable.c	
+move	-	src/unnamed/arm9/0207/func_02073300.cpp	src/system/runtime/cxx/DestroyArrayElements.cpp	
+move	-	src/unnamed/arm9/0207/func_02073534.cpp	src/system/runtime/cxx/DestroyPartialArray.cpp	
+move	-	src/func_0201a2f8.cpp	src/system/boot/RunBootJob.cpp	
+main	0x02074e0c	__sinit_func_0201a96c.cpp	__sinit_Watchdog_SetSuspended.cpp	mwcc names the static initializer after its file (moved)
+main	0x02074e44	__sinit_func_0201fec8.cpp	__sinit_StartLink.cpp	mwcc names the static initializer after its file (moved)
+main	0x02074e80	__sinit_func_0202043c.cpp	__sinit_OamAnimation_Restart.cpp	mwcc names the static initializer after its file (moved)
+main	0x020750b4	__sinit_func_0203bb5c.cpp	__sinit_TouchInfo.cpp	mwcc names the static initializer after its file (moved)
+main	0x02017e60	func_02017e60	ResetOverlaySlots	frees every loaded-overlay slot (body; InitFileSystem)
+main	0x02017e94	func_02017e94	UnloadOverlayIfLoaded	UnloadOverlay that returns when the overlay has no slot (body)
+main	0x02017fd0	func_02017fd0	PoisonOverlayMemory	fills an unloaded overlay's RAM with an undefined instruction (body)
+main	0x0201817c	func_0201817c	LoadFileUnflushed	LoadFileToNewBlock without the cache flush (body)
+main	0x0201818c	func_0201818c	LoadFileToNewBlock	loads a file into a new heap block, decompressing LZ77 (body; LoadFile)
+main	0x02018270	func_02018270	LoadFileAtWithLimit	reads up to size bytes of a file into dest (body; LoadFileAt)
+main	0x020182bc	func_020182bc	LoadFileByPath	loads the ROM file at path into a new heap block (body)
+main	0x020182ec	func_020182ec	LoadFileByID	loads the file an FSFileID names into a new heap block (body)
+main	0x0201834c	func_0201834c	ReadOpenFileToNewBlock	reads a whole open file into a new block, decompressing LZ77 (body)
+main	0x02018434	func_02018434	ReadFileByPath	reads up to size bytes of the ROM file at path (body; /BUILDTIME)
+main	0x02018474	func_02018474	ReadFileByID	reads up to size bytes of the file an FSFileID names (body)
+main	0x020184e0	func_020184e0	ReadOpenFile	reads up to n bytes of an open file and closes it (body)
+main	0x02018568	func_02018568	IsLZ77Tagged	1 if the bytes open with the "LZ77" tag (body)
+main	0x02018598	func_02018598	MakeRomFileID	the FSFileID of a FAT id in the ROM archive (body)
+main	0x020185c0	func_020185c0	OpenGameFile	opens a FAT id or an archived file id, mounting its archive (body)
+main	0x020186c0	func_020186c0	GetArchivedFileData	address of an archived file's bytes in its mounted archive (body)
+main	0x02018770	func_02018770	UnloadAutoMountedArchive	unloads the archive a file lookup mounted for itself (body)
+main	0x02018908	func_02018908	UnmountArchive	unmounts an archive and frees its block (body)
+main	0x02018934	func_02018934	MountArchiveFromPath	reads a .narc whole and mounts it under a name (body; LoadArchive)
+main	0x020189f0	func_020189f0	ConvertPathToFileID	resolves a ROM path to its FAT id, keeps the archive (body)
+main	0x02018a24	func_02018a24	GetAssetFileID	the FAT id of an asset handle; archived ids pass through (body)
+main	0x0208eb54	data_0208eb54	gAutoMountedArchive	the archive a file lookup mounted for itself, -1 none (FileLoader.cpp)
+main	0x0209d3b0	data_0209d3b0	gAssetHandleCount	asset handle table size (AllocAssetHandleTable)
+main	0x0209d3b4	data_0209d3b4	gLastPathArchive	the archive ConvertPathToFileID last resolved a path in
+main	0x0209d3b8	data_0209d3b8	gAssetHandleTable	the asset handle table of FAT ids (AllocAssetHandleTable)
+main	0x02019018	func_02019018	Are3dEnginesPowered	returns g3dEnginesPowered (body)
+main	0x0208ee00	data_0208ee00	g3dEnginesPowered	1 while the 3D engines are on (Enable3dEngines/Disable3dEngines)
+main	0x020190b8	func_020190b8	SwapBuffers3d	G3_SwapBuffers when the 3D engines are on, marks the swap (body)
+main	0x0209d464	data_0209d464	g3dSwapPending	set by SwapBuffers3d, cleared after GraphCallback3 (body)
+main	0x02019100	func_02019100	RunGraphCallback3	the VBlank handler's GraphCallback3 call, clears the pending swap (body)
+main	0x02019144	_Z13func_02019144v	_Z18CommitDisplayStatev	VBlank: OAM, visible planes and BG offsets to the registers (body)
+main	0x02019390	_Z13func_02019390v	_Z10BeginFramev	frame start: GraphCallback0, OAM reset, 3D reset, faders (body; RunMainLoop)
+main	0x02019404	_Z13func_02019404v	_Z17RunGraphCallback1v	the main loop's GraphCallback1 call after the scenes run (body)
+main	0x02019440	_Z13func_02019440v	_Z18InitDisplayEnginesv	powers the display engines and clears VRAM, OAM, palettes (body; InitGame)
+main	0x0209d4b4	data_0209d4b4	gSoundMode	the sound-mode byte GetSoundMode/SetSoundMode keep
+main	0x0209d4b8	data_0209d4b8	gMinigameRng	the shared random state the minigames draw from (Timer.cpp comment; d_s_mg_pachinko)
+main	0x0209e650	data_0209e650	gActorRng	the actor RNG, seeded at link start (StartLink.cpp comment)
+main	0x02013f4c	_Z13func_02013f4cv	_Z19RunCrashScreenFramev	the fatal spin calls it forever: secret key sequence, crash screen, reset and heap rescue keys (body)
+main	0x0209cdcc	data_0209cdcc	gCrashScreenUnlockStep	step of the secret key sequence that opens the crash screen (RunCrashScreenFrame)
+main	0x0209cde4	data_0209cde4	gCrashScreenPreviousKeys	last frame's keys in RunCrashScreenFrame
+main	0x0209cdd0	data_0209cdd0	gCrashScreenShown	set once ShowCrashScreen drew the screen
+main	0x0209cde8	data_0209cde8	gCrashScreenPrintBuffer	nds_printf's vsnprintf buffer
+main	0x0208e504	data_0208e504	sCrashRegisterNames	the crash screen register labels, three characters each
+main	0x0208e538	data_0208e538	sCrashTimeTemplate	the crash screen uptime template nds_printt fills
+main	0x0208e548	data_0208e548	sCrashHeaderString	the crash screen first line
+main	0x0208e54c	data_0208e54c	sCrashStageNoFormat	ROM string "StageNo %2d:%s"
+main	0x0208e55c	data_0208e55c	sCrashPlayerIdFormat	ROM string "PlayerID %1d"
+main	0x0208e56c	data_0208e56c	sCrashLayerNoFormat	ROM string "LayerNo  %1d"
+main	0x0208e57c	data_0208e57c	sCrashRoomNoFormat	ROM string "RoomNo   %1d"
+main	0x0208e58c	data_0208e58c	sCrashLoopProcFormat	ROM string "LoopProc %1u:%s"
+main	0x0208e59c	data_0208e59c	sCrashProfNameFormat	ROM string "ProfName %u:%u:%s"
+main	0x0208e5b0	data_0208e5b0	sCrashFileIdFormat	ROM string "file_id %04x"
+main	0x0208e5c0	data_0208e5c0	sCrashIrqFormat	ROM string "IRQ IE:%08x IF:%08x"
+main	0x0208e5d4	data_0208e5d4	sCrashWfsStatFormat	ROM string "WFS STAT:%08x"
+main	0x0208e5e4	data_0208e5e4	sCrashRegisterFormat	ROM string "%.3s:%08X"
+main	0x0208e5f0	data_0208e5f0	sCrashSpsrFormat	ROM string "SPSR%08X"
+main	0x0208e5fc	data_0208e5fc	sCrashCp15Format	ROM string "CP15%08X"
+main	0x0208e608	data_0208e608	sCrashNameValueFormat	ROM string "%s:%u"
+main	0x0208e610	data_0208e610	sCrashRootHeapFormat	ROM string "RootHeap%4d+%4dKB"
+main	0x0208e624	data_0208e624	sCrashRootHeapBrokenString	ROM string "RootHeap Broken"
+main	0x0208e634	data_0208e634	sCrashGameHeapFormat	ROM string "GameHeap%4d+%4dKB"
+main	0x0208e648	data_0208e648	sCrashGameHeapBrokenString	ROM string "GameHeap Broken"
+main	0x0208eb58	data_0208eb58	sArchiveNameVs2	ROM string "vs2", an archive table name
+main	0x0208eb5c	data_0208eb5c	sArchiveNameAr0	ROM string "ar0", an archive table name
+main	0x0208eb60	data_0208eb60	sArchiveNameC2d	ROM string "c2d", an archive table name
+main	0x0208eb64	data_0208eb64	sArchiveNameCef	ROM string "cef", an archive table name
+main	0x0208eb68	data_0208eb68	sArchiveNameCee	ROM string "cee", an archive table name
+main	0x0208eb6c	data_0208eb6c	sArchiveNameCes	ROM string "ces", an archive table name
+main	0x0208eb70	data_0208eb70	sArchiveNameVs1	ROM string "vs1", an archive table name
+main	0x0208eb74	data_0208eb74	sArchiveNameEn1	ROM string "en1", an archive table name
+main	0x0208eb78	data_0208eb78	sArchiveNameVs3	ROM string "vs3", an archive table name
+main	0x0208eb7c	data_0208eb7c	sArchiveNameAr1	ROM string "ar1", an archive table name
+main	0x0208eb80	data_0208eb80	sArchiveNameCei	ROM string "cei", an archive table name
+main	0x0208eb84	data_0208eb84	sArchiveNameVs4	ROM string "vs4", an archive table name
+main	0x0208eb88	data_0208eb88	sArchiveNameCeg	ROM string "ceg", an archive table name
+main	0x0208eb8c	data_0208eb8c	sMyFSOpenFileName	ROM string "myFS_OpenFile"
+main	0x0208eb9c	data_0208eb9c	sMyFSReadFileName	ROM string "myFS_ReadFile"
+main	0x0208ebac	data_0208ebac	sArchivePathAr1	ROM string "/ARCHIVE/ar1.narc"
+main	0x0208ebc0	data_0208ebc0	sArchivePathCei	ROM string "/ARCHIVE/cei.narc"
+main	0x0208ebd4	data_0208ebd4	sArchivePathEn1	ROM string "/ARCHIVE/en1.narc"
+main	0x0208ebe8	data_0208ebe8	sArchivePathCee	ROM string "/ARCHIVE/cee.narc"
+main	0x0208ebfc	data_0208ebfc	sArchivePathVs1	ROM string "/ARCHIVE/vs1.narc"
+main	0x0208ec10	data_0208ec10	sArchivePathVs2	ROM string "/ARCHIVE/vs2.narc"
+main	0x0208ec24	data_0208ec24	sArchivePathCef	ROM string "/ARCHIVE/cef.narc"
+main	0x0208ec38	data_0208ec38	sArchivePathVs3	ROM string "/ARCHIVE/vs3.narc"
+main	0x0208ec4c	data_0208ec4c	sArchivePathCes	ROM string "/ARCHIVE/ces.narc"
+main	0x0208ec60	data_0208ec60	sArchivePathCeg	ROM string "/ARCHIVE/ceg.narc"
+main	0x0208ec74	data_0208ec74	sMyFSOpenFileFastName	ROM string "myFS_OpenFileFast"
+main	0x0208ec88	data_0208ec88	sArchivePathC2d	ROM string "/ARCHIVE/c2d.narc"
+main	0x0208ec9c	data_0208ec9c	sArchivePathVs4	ROM string "/ARCHIVE/vs4.narc"
+main	0x0208ecb0	data_0208ecb0	sArchivePathArc0	ROM string "/ARCHIVE/arc0.narc"
+main	0x0208ecc4	data_0208ecc4	sMyFSOpenFileDirectName	ROM string "myFS_OpenFileDirect"
+main	0x0208ecd8	data_0208ecd8	sMyFSConvertPathToFileIDName	ROM string "myFS_ConvertPathToFileID"
+main	0x0208edf8	data_0208edf8	sLZ77Tag	the tag LZ-compressed files open with
+main	0x0208ee50	data_0208ee50	sSaveMagic	the save block magic InitGame passes to the save setup
+main	0x0208ee5c	data_0208ee5c	sRomArchiveName	the ROM archive name RunBootJob unloads the FS tables of
+main	0x0208f29c	data_0208f29c	sDownloadIconCharPath	ROM string "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncg.bin"
+main	0x0208f2d0	data_0208f2d0	sDownloadIconPalettePath	ROM string "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncl.bin"
+main	0x0208f670	data_0208f670	sActorDebugNameOwl	ROM string "OWL", an ACTOR_DEBUG_NAMES entry
+main	0x0208f674	data_0208f674	sActorDebugNameBar	ROM string "BAR", an ACTOR_DEBUG_NAMES entry
+main	0x0208f678	data_0208f678	sActorDebugNameMip	ROM string "MIP", an ACTOR_DEBUG_NAMES entry
+main	0x0208f67c	data_0208f67c	sActorDebugNameMap	ROM string "MAP", an ACTOR_DEBUG_NAMES entry
+main	0x0208f680	data_0208f680	sActorDebugNameStar	ROM string "STAR", an ACTOR_DEBUG_NAMES entry
+main	0x0208f688	data_0208f688	sActorDebugNameDemo	ROM string "DEMO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f690	data_0208f690	sActorDebugNameDoor	ROM string "DOOR", an ACTOR_DEBUG_NAMES entry
+main	0x0208f698	data_0208f698	sActorDebugNameBoot	ROM string "BOOT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6a0	data_0208f6a0	sActorDebugNameFish	ROM string "FISH", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6a8	data_0208f6a8	sActorDebugNameDsmt	ROM string "DSMT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6b0	data_0208f6b0	sActorDebugNameLava	ROM string "LAVA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6b8	data_0208f6b8	sActorDebugNamePile	ROM string "PILE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6c0	data_0208f6c0	sActorDebugNameTree	ROM string "TREE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6c8	data_0208f6c8	sActorDebugNameCoin	ROM string "COIN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6d0	data_0208f6d0	sActorDebugNameJango	ROM string "JANGO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6d8	data_0208f6d8	sActorDebugNameDokan	ROM string "DOKAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6e0	data_0208f6e0	sActorDebugNamePopoi	ROM string "POPOI", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6e8	data_0208f6e8	sActorDebugNameChair	ROM string "CHAIR", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6f0	data_0208f6f0	sActorDebugNamePakun	ROM string "PAKUN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f6f8	data_0208f6f8	sActorDebugNamePiano	ROM string "PIANO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f700	data_0208f700	sActorDebugNameSbird	ROM string "SBIRD", an ACTOR_DEBUG_NAMES entry
+main	0x0208f708	data_0208f708	sActorDebugNameStage	ROM string "STAGE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f710	data_0208f710	sActorDebugNameMeter	ROM string "METER", an ACTOR_DEBUG_NAMES entry
+main	0x0208f718	data_0208f718	sActorDebugNameTitle	ROM string "TITLE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f720	data_0208f720	sActorDebugNameKirai	ROM string "KIRAI", an ACTOR_DEBUG_NAMES entry
+main	0x0208f728	data_0208f728	sActorDebugNameLuigi	ROM string "LUIGI", an ACTOR_DEBUG_NAMES entry
+main	0x0208f730	data_0208f730	sActorDebugNameMenbo	ROM string "MENBO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f738	data_0208f738	sActorDebugNameDosun	ROM string "DOSUN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f740	data_0208f740	sActorDebugNameManta	ROM string "MANTA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f748	data_0208f748	sActorDebugNameHeart	ROM string "HEART", an ACTOR_DEBUG_NAMES entry
+main	0x0208f750	data_0208f750	sActorDebugNameDossy	ROM string "DOSSY", an ACTOR_DEBUG_NAMES entry
+main	0x0208f758	data_0208f758	sActorDebugNameKoopa	ROM string "KOOPA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f760	data_0208f760	sActorDebugNameSanbo	ROM string "SANBO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f768	data_0208f768	sActorDebugNameEntry	ROM string "ENTRY", an ACTOR_DEBUG_NAMES entry
+main	0x0208f770	data_0208f770	sActorDebugNameShell	ROM string "SHELL", an ACTOR_DEBUG_NAMES entry
+main	0x0208f778	data_0208f778	sActorDebugNameJugem	ROM string "JUGEM", an ACTOR_DEBUG_NAMES entry
+main	0x0208f780	data_0208f780	sActorDebugNameMoray	ROM string "MORAY", an ACTOR_DEBUG_NAMES entry
+main	0x0208f788	data_0208f788	sActorDebugNameShark	ROM string "SHARK", an ACTOR_DEBUG_NAMES entry
+main	0x0208f790	data_0208f790	sActorDebugNameBatan	ROM string "BATAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f798	data_0208f798	sActorDebugNameIwante	ROM string "IWANTE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7a0	data_0208f7a0	sActorDebugNameKiIwa	ROM string "KI_IWA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7a8	data_0208f7a8	sActorDebugNameTeresa	ROM string "TERESA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7b0	data_0208f7b0	sActorDebugNameSpider	ROM string "SPIDER", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7b8	data_0208f7b8	sActorDebugNamePakun2	ROM string "PAKUN2", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7c0	data_0208f7c0	sActorDebugNameWakame	ROM string "WAKAME", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7c8	data_0208f7c8	sActorDebugNameUdlift	ROM string "UDLIFT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7d0	data_0208f7d0	sActorDebugNameSetSe	ROM string "SET_SE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7d8	data_0208f7d8	sActorDebugNameKuribo	ROM string "KURIBO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7e0	data_0208f7e0	sActorDebugNameCamera	ROM string "CAMERA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7e8	data_0208f7e8	sActorDebugNameKiIta	ROM string "KI_ITA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7f0	data_0208f7f0	sActorDebugNameEndOf	ROM string "END_OF", an ACTOR_DEBUG_NAMES entry
+main	0x0208f7f8	data_0208f7f8	sActorDebugNameKiller	ROM string "KILLER", an ACTOR_DEBUG_NAMES entry
+main	0x0208f800	data_0208f800	sActorDebugNameCasket	ROM string "CASKET", an ACTOR_DEBUG_NAMES entry
+main	0x0208f808	data_0208f808	sActorDebugNameKaidan	ROM string "KAIDAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f810	data_0208f810	sActorDebugNameWanwan	ROM string "WANWAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f818	data_0208f818	sActorDebugNameEyekun	ROM string "EYEKUN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f820	data_0208f820	sActorDebugNameHyuhyu	ROM string "HYUHYU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f828	data_0208f828	sActorDebugNameResult	ROM string "RESULT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f830	data_0208f830	sActorDebugNameMgCup	ROM string "MG_CUP", an ACTOR_DEBUG_NAMES entry
+main	0x0208f838	data_0208f838	sActorDebugNameHolhei	ROM string "HOLHEI", an ACTOR_DEBUG_NAMES entry
+main	0x0208f840	data_0208f840	sActorDebugNameTogezo	ROM string "TOGEZO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f848	data_0208f848	sActorDebugNameCannon	ROM string "CANNON", an ACTOR_DEBUG_NAMES entry
+main	0x0208f850	data_0208f850	sActorDebugNameBubble	ROM string "BUBBLE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f858	data_0208f858	sActorDebugNamePlayer	ROM string "PLAYER", an ACTOR_DEBUG_NAMES entry
+main	0x0208f860	data_0208f860	sActorDebugNameKanban	ROM string "KANBAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f868	data_0208f868	sActorDebugNameSeesaw	ROM string "SEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x0208f870	data_0208f870	sActorDebugNameDonguru	ROM string "DONGURU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f878	data_0208f878	sActorDebugNameHsStar	ROM string "HS_STAR", an ACTOR_DEBUG_NAMES entry
+main	0x0208f880	data_0208f880	sActorDebugNameTornado	ROM string "TORNADO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f888	data_0208f888	sActorDebugNameHsMoon	ROM string "HS_MOON", an ACTOR_DEBUG_NAMES entry
+main	0x0208f890	data_0208f890	sActorDebugNameDonkaku	ROM string "DONKAKU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f898	data_0208f898	sActorDebugNameBkFuta	ROM string "BK_FUTA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8a0	data_0208f8a0	sActorDebugNameMgCard	ROM string "MG_CARD", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8a8	data_0208f8a8	sActorDebugNameWanwan2	ROM string "WANWAN2", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8b0	data_0208f8b0	sActorDebugNameDpLift	ROM string "DP_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8b8	data_0208f8b8	sActorDebugNameKinopio	ROM string "KINOPIO", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8c0	data_0208f8c0	sActorDebugNameBombhei	ROM string "BOMBHEI", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8c8	data_0208f8c8	sActorDebugNameMgCoin	ROM string "MG_COIN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8d0	data_0208f8d0	sActorDebugNameKsMizu	ROM string "KS_MIZU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8d8	data_0208f8d8	sActorDebugNameFeather	ROM string "FEATHER", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8e0	data_0208f8e0	sActorDebugNameSmLift	ROM string "SM_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8e8	data_0208f8e8	sActorDebugNameDonketu	ROM string "DONKETU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8f0	data_0208f8f0	sActorDebugNameWarpkun	ROM string "WARPKUN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f8f8	data_0208f8f8	sActorDebugNameKeronpa	ROM string "KERONPA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f900	data_0208f900	sActorDebugNameKiFune	ROM string "KI_FUNE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f908	data_0208f908	sActorDebugNameCJugem	ROM string "C_JUGEM", an ACTOR_DEBUG_NAMES entry
+main	0x0208f910	data_0208f910	sActorDebugNameChoropu	ROM string "CHOROPU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f918	data_0208f918	sActorDebugNameBlockS	ROM string "BLOCK_S", an ACTOR_DEBUG_NAMES entry
+main	0x0208f920	data_0208f920	sActorDebugNameChRoom	ROM string "CH_ROOM", an ACTOR_DEBUG_NAMES entry
+main	0x0208f928	data_0208f928	sActorDebugNameMgJump	ROM string "MG_JUMP", an ACTOR_DEBUG_NAMES entry
+main	0x0208f930	data_0208f930	sActorDebugNameMcFlag	ROM string "MC_FLAG", an ACTOR_DEBUG_NAMES entry
+main	0x0208f938	data_0208f938	sActorDebugNameTtFuta	ROM string "TT_FUTA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f940	data_0208f940	sActorDebugNameFlGura	ROM string "FL_GURA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f948	data_0208f948	sActorDebugNameBirikyu	ROM string "BIRIKYU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f950	data_0208f950	sActorDebugNameSnowman	ROM string "SNOWMAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f958	data_0208f958	sActorDebugNameC1Trap	ROM string "C1_TRAP", an ACTOR_DEBUG_NAMES entry
+main	0x0208f960	data_0208f960	sActorDebugNameFlCoin	ROM string "FL_COIN", an ACTOR_DEBUG_NAMES entry
+main	0x0208f968	data_0208f968	sActorDebugNameRcHane	ROM string "RC_HANE", an ACTOR_DEBUG_NAMES entry
+main	0x0208f970	data_0208f970	sActorDebugNameFlRing	ROM string "FL_RING", an ACTOR_DEBUG_NAMES entry
+main	0x0208f978	data_0208f978	sActorDebugNameBlockL	ROM string "BLOCK_L", an ACTOR_DEBUG_NAMES entry
+main	0x0208f980	data_0208f980	sActorDebugNameEmmLog	ROM string "EMM_LOG", an ACTOR_DEBUG_NAMES entry
+main	0x0208f988	data_0208f988	sActorDebugNameTdFuta	ROM string "TD_FUTA", an ACTOR_DEBUG_NAMES entry
+main	0x0208f990	data_0208f990	sActorDebugNameObjKey	ROM string "OBJ_KEY", an ACTOR_DEBUG_NAMES entry
+main	0x0208f998	data_0208f998	sActorDebugNameOnimasu	ROM string "ONIMASU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9a0	data_0208f9a0	sActorDebugNameWcMizu	ROM string "WC_MIZU", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9a8	data_0208f9a8	sActorDebugNameKoopa2bg	ROM string "KOOPA2BG", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9b4	data_0208f9b4	sActorDebugNameTBasket	ROM string "T_BASKET", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9c0	data_0208f9c0	sActorDebugNameKm3Lift	ROM string "KM3_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9cc	data_0208f9cc	sActorDebugNameKoopa3bg	ROM string "KOOPA3BG", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9d8	data_0208f9d8	sActorDebugNameMgSlot3	ROM string "MG_SLOT3", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9e4	data_0208f9e4	sActorDebugNameFirering	ROM string "FIRERING", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9f0	data_0208f9f0	sActorDebugNameMcWater	ROM string "MC_WATER", an ACTOR_DEBUG_NAMES entry
+main	0x0208f9fc	data_0208f9fc	sActorDebugNameEmmYuka	ROM string "EMM_YUKA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa08	data_0208fa08	sActorDebugNameMgPanel	ROM string "MG_PANEL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa14	data_0208fa14	sActorDebugNameMgSound	ROM string "MG_SOUND", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa20	data_0208fa20	sActorDebugNameStarbase	ROM string "STARBASE", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa2c	data_0208fa2c	sActorDebugNameMcDodai	ROM string "MC_DODAI", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa38	data_0208fa38	sActorDebugNameMcHazad	ROM string "MC_HAZAD", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa44	data_0208fa44	sActorDebugNameTatefuda	ROM string "TATEFUDA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa50	data_0208fa50	sActorDebugNameRedCoin	ROM string "RED_COIN", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa5c	data_0208fa5c	sActorDebugNameIronball	ROM string "IRONBALL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa68	data_0208fa68	sActorDebugNameBasabasa	ROM string "BASABASA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa74	data_0208fa74	sActorDebugNameKuriboS	ROM string "KURIBO_S", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa80	data_0208fa80	sActorDebugNameMgAmida	ROM string "MG_AMIDA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa8c	data_0208fa8c	sActorDebugNameWcObj02	ROM string "WC_OBJ02", an ACTOR_DEBUG_NAMES entry
+main	0x0208fa98	data_0208fa98	sActorDebugNameWcObj04	ROM string "WC_OBJ04", an ACTOR_DEBUG_NAMES entry
+main	0x0208faa4	data_0208faa4	sActorDebugNameChScene	ROM string "CH_SCENE", an ACTOR_DEBUG_NAMES entry
+main	0x0208fab0	data_0208fab0	sActorDebugNameNokonoko	ROM string "NOKONOKO", an ACTOR_DEBUG_NAMES entry
+main	0x0208fabc	data_0208fabc	sActorDebugNameMinigame	ROM string "MINIGAME", an ACTOR_DEBUG_NAMES entry
+main	0x0208fac8	data_0208fac8	sActorDebugNameKuriking	ROM string "KURIKING", an ACTOR_DEBUG_NAMES entry
+main	0x0208fad4	data_0208fad4	sActorDebugNamePukupuku	ROM string "PUKUPUKU", an ACTOR_DEBUG_NAMES entry
+main	0x0208fae0	data_0208fae0	sActorDebugNameBakubaku	ROM string "BAKUBAKU", an ACTOR_DEBUG_NAMES entry
+main	0x0208faec	data_0208faec	sActorDebugNameHuwahuwa	ROM string "HUWAHUWA", an ACTOR_DEBUG_NAMES entry
+main	0x0208faf8	data_0208faf8	sActorDebugNameKm1Deru	ROM string "KM1_DERU", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb04	data_0208fb04	sActorDebugNameDpBrock	ROM string "DP_BROCK", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb10	data_0208fb10	sActorDebugNameBombking	ROM string "BOMBKING", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb1c	data_0208fb1c	sActorDebugNameC0Water	ROM string "C0_WATER", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb28	data_0208fb28	sActorDebugNameWcObj01	ROM string "WC_OBJ01", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb34	data_0208fb34	sActorDebugNameWcObj03	ROM string "WC_OBJ03", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb40	data_0208fb40	sActorDebugNameWcObj06	ROM string "WC_OBJ06", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb4c	data_0208fb4c	sActorDebugNameSnowball	ROM string "SNOWBALL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb58	data_0208fb58	sActorDebugNameHanachan	ROM string "HANACHAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb64	data_0208fb64	sActorDebugNameTtWater	ROM string "TT_WATER", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb70	data_0208fb70	sActorDebugNameC1Peach	ROM string "C1_PEACH", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb7c	data_0208fb7c	sActorDebugNameTdWater	ROM string "TD_WATER", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb88	data_0208fb88	sActorDebugNameWcObj05	ROM string "WC_OBJ05", an ACTOR_DEBUG_NAMES entry
+main	0x0208fb94	data_0208fb94	sActorDebugNameObjKumo	ROM string "OBJ_KUMO", an ACTOR_DEBUG_NAMES entry
+main	0x0208fba0	data_0208fba0	sActorDebugNameMgJump2	ROM string "MG_JUMP2", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbac	data_0208fbac	sActorDebugNameKuriboL	ROM string "KURIBO_L", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbb8	data_0208fbb8	sActorDebugNameMg3desp	ROM string "MG_3DESP", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbc4	data_0208fbc4	sActorDebugNameMgLuigi	ROM string "MG_LUIGI", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbd0	data_0208fbd0	sActorDebugNameBkTower	ROM string "BK_TOWER", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbdc	data_0208fbdc	sActorDebugNameKm2Gura	ROM string "KM2_GURA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbe8	data_0208fbe8	sActorDebugNameBlockLl	ROM string "BLOCK_LL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fbf4	data_0208fbf4	sActorDebugNameFlBlock	ROM string "FL_BLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc00	data_0208fc00	sActorDebugNameMgSlot1	ROM string "MG_SLOT1", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc0c	data_0208fc0c	sActorDebugNameKm2Agaru	ROM string "KM2_AGARU", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc18	data_0208fc18	sActorDebugNameMgMemory	ROM string "MG_MEMORY", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc24	data_0208fc24	sActorDebugNameFirepakun	ROM string "FIREPAKUN", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc30	data_0208fc30	sActorDebugNameBookshelf	ROM string "BOOKSHELF", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc3c	data_0208fc3c	sActorDebugNameTeresapit	ROM string "TERESAPIT", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc48	data_0208fc48	sActorDebugNameKoopatail	ROM string "KOOPATAIL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc54	data_0208fc54	sActorDebugNameBatanking	ROM string "BATANKING", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc60	data_0208fc60	sActorDebugNameButterfly	ROM string "BUTTERFLY", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc6c	data_0208fc6c	sActorDebugNameKoopafire	ROM string "KOOPAFIRE", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc78	data_0208fc78	sActorDebugNameDossyCap	ROM string "DOSSY_CAP", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc84	data_0208fc84	sActorDebugNameEwbIceB	ROM string "EWB_ICE_B", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc90	data_0208fc90	sActorDebugNameEwbIceC	ROM string "EWB_ICE_C", an ACTOR_DEBUG_NAMES entry
+main	0x0208fc9c	data_0208fc9c	sActorDebugNameLastStar	ROM string "LAST_STAR", an ACTOR_DEBUG_NAMES entry
+main	0x0208fca8	data_0208fca8	sActorDebugNamePlCloset	ROM string "PL_CLOSET", an ACTOR_DEBUG_NAMES entry
+main	0x0208fcb4	data_0208fcb4	sActorDebugNameBlueCoin	ROM string "BLUE_COIN", an ACTOR_DEBUG_NAMES entry
+main	0x0208fcc0	data_0208fcc0	sActorDebugNameRaceNoko	ROM string "RACE_NOKO", an ACTOR_DEBUG_NAMES entry
+main	0x0208fccc	data_0208fccc	sActorDebugNameObjAbuku	ROM string "OBJ_ABUKU", an ACTOR_DEBUG_NAMES entry
+main	0x0208fcd8	data_0208fcd8	sActorDebugNameMgFlower	ROM string "MG_FLOWER", an ACTOR_DEBUG_NAMES entry
+main	0x0208fce4	data_0208fce4	sActorDebugNamePushblock	ROM string "PUSHBLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x0208fcf0	data_0208fcf0	sActorDebugNameMgTeresa	ROM string "MG_TERESA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fcfc	data_0208fcfc	sActorDebugNameIceBoard	ROM string "ICE_BOARD", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd08	data_0208fd08	sActorDebugNameWaterfall	ROM string "WATERFALL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd14	data_0208fd14	sActorDebugNameMgMcarlo	ROM string "MG_MCARLO", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd20	data_0208fd20	sActorDebugNameGameOver	ROM string "GAME_OVER", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd2c	data_0208fd2c	sActorDebugNameYoshiEgg	ROM string "YOSHI_EGG", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd38	data_0208fd38	sActorDebugNameHanswitch	ROM string "HANSWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd44	data_0208fd44	sActorDebugNameHsBStar	ROM string "HS_B_STAR", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd50	data_0208fd50	sActorDebugNamePathLift	ROM string "PATH_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd5c	data_0208fd5c	sActorDebugNameC0Switch	ROM string "C0_SWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd68	data_0208fd68	sActorDebugNameC1Hikari	ROM string "C1_HIKARI", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd74	data_0208fd74	sActorDebugNameHsYStar	ROM string "HS_Y_STAR", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd80	data_0208fd80	sActorDebugNameBkDownB	ROM string "BK_DOWN_B", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd8c	data_0208fd8c	sActorDebugNameBkKabe01	ROM string "BK_KABE01", an ACTOR_DEBUG_NAMES entry
+main	0x0208fd98	data_0208fd98	sActorDebugNameBkKabe00	ROM string "BK_KABE00", an ACTOR_DEBUG_NAMES entry
+main	0x0208fda4	data_0208fda4	sActorDebugNameGoroRock	ROM string "GORO_ROCK", an ACTOR_DEBUG_NAMES entry
+main	0x0208fdb0	data_0208fdb0	sActorDebugNameBkLift01	ROM string "BK_LIFT01", an ACTOR_DEBUG_NAMES entry
+main	0x0208fdbc	data_0208fdbc	sActorDebugNameMugenBgm	ROM string "MUGEN_BGM", an ACTOR_DEBUG_NAMES entry
+main	0x0208fdc8	data_0208fdc8	sActorDebugNameKiHasira	ROM string "KI_HASIRA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fdd4	data_0208fdd4	sActorDebugNameThDownB	ROM string "TH_DOWN_B", an ACTOR_DEBUG_NAMES entry
+main	0x0208fde0	data_0208fde0	sActorDebugNameWaterbomb	ROM string "WATERBOMB", an ACTOR_DEBUG_NAMES entry
+main	0x0208fdec	data_0208fdec	sActorDebugNameFlMaruta	ROM string "FL_MARUTA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fdf8	data_0208fdf8	sActorDebugNameFlLondon	ROM string "FL_LONDON", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe04	data_0208fe04	sActorDebugNameSlideBox	ROM string "SLIDE_BOX", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe10	data_0208fe10	sActorDebugNameStarGate	ROM string "STAR_GATE", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe1c	data_0208fe1c	sActorDebugNameFlSeesaw	ROM string "FL_SEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe28	data_0208fe28	sActorDebugNameObjShell	ROM string "OBJ_SHELL", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe34	data_0208fe34	sActorDebugNameFlKomaD	ROM string "FL_KOMA_D", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe40	data_0208fe40	sActorDebugNameFlKomaU	ROM string "FL_KOMA_U", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe4c	data_0208fe4c	sActorDebugNameFlKuzure	ROM string "FL_KUZURE", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe58	data_0208fe58	sActorDebugNameFmBattan	ROM string "FM_BATTAN", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe64	data_0208fe64	sActorDebugNameHmMaruta	ROM string "HM_MARUTA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe70	data_0208fe70	sActorDebugNameHmBasket	ROM string "HM_BASKET", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe7c	data_0208fe7c	sActorDebugNameFlPuzzle	ROM string "FL_PUZZLE", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe88	data_0208fe88	sActorDebugNameSoundObj	ROM string "SOUND_OBJ", an ACTOR_DEBUG_NAMES entry
+main	0x0208fe94	data_0208fe94	sActorDebugNameRaceFlag	ROM string "RACE_FLAG", an ACTOR_DEBUG_NAMES entry
+main	0x0208fea0	data_0208fea0	sActorDebugNameRcDorifu	ROM string "RC_DORIFU", an ACTOR_DEBUG_NAMES entry
+main	0x0208feac	data_0208feac	sActorDebugNameRcRift01	ROM string "RC_RIFT01", an ACTOR_DEBUG_NAMES entry
+main	0x0208feb8	data_0208feb8	sActorDebugNameMultiboot	ROM string "MULTIBOOT", an ACTOR_DEBUG_NAMES entry
+main	0x0208fec4	data_0208fec4	sActorDebugNameRcTikuwa	ROM string "RC_TIKUWA", an ACTOR_DEBUG_NAMES entry
+main	0x0208fed0	data_0208fed0	sActorDebugNameRcSeesaw	ROM string "RC_SEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x0208fedc	data_0208fedc	sActorDebugNameRcKaiten	ROM string "RC_KAITEN", an ACTOR_DEBUG_NAMES entry
+main	0x0208fee8	data_0208fee8	sActorDebugNameGamaguchi	ROM string "GAMAGUCHI", an ACTOR_DEBUG_NAMES entry
+main	0x0208fef4	data_0208fef4	sActorDebugNameRcCarpet	ROM string "RC_CARPET", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff00	data_0208ff00	sActorDebugNameRcRift02	ROM string "RC_RIFT02", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff0c	data_0208ff0c	sActorDebugNameBcSwitch	ROM string "BC_SWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff18	data_0208ff18	sActorDebugNameEwbIceA	ROM string "EWB_ICE_A", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff24	data_0208ff24	sActorDebugNameFlUkiKi	ROM string "FL_UKI_KI", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff30	data_0208ff30	sActorDebugNameKm2Kuzure	ROM string "KM2_KUZURE", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff3c	data_0208ff3c	sActorDebugNameObjNumber	ROM string "OBJ_NUMBER", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff48	data_0208ff48	sActorDebugNameKm2Susumu	ROM string "KM2_SUSUMU", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff54	data_0208ff54	sActorDebugNameKm2Nobiru	ROM string "KM2_NOBIRU", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff60	data_0208ff60	sActorDebugNameKm3Seesaw	ROM string "KM3_SEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff6c	data_0208ff6c	sActorDebugNameKm3Kuruma	ROM string "KM3_KURUMA", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff78	data_0208ff78	sActorDebugNameCameraTag	ROM string "CAMERA_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff84	data_0208ff84	sActorDebugNameKm3Dorifu	ROM string "KM3_DORIFU", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff90	data_0208ff90	sActorDebugNameKm3Deru01	ROM string "KM3_DERU01", an ACTOR_DEBUG_NAMES entry
+main	0x0208ff9c	data_0208ff9c	sActorDebugNameKm3Deru02	ROM string "KM3_DERU02", an ACTOR_DEBUG_NAMES entry
+main	0x0208ffa8	data_0208ffa8	sActorDebugNameClockLong	ROM string "CLOCK_LONG", an ACTOR_DEBUG_NAMES entry
+main	0x0208ffb4	data_0208ffb4	sActorDebugNameMgTamaire	ROM string "MG_TAMAIRE", an ACTOR_DEBUG_NAMES entry
+main	0x0208ffc0	data_0208ffc0	sActorDebugNameYajirusiL	ROM string "YAJIRUSI_L", an ACTOR_DEBUG_NAMES entry
+main	0x0208ffcc	data_0208ffcc	sActorDebugNameDpBlockL	ROM string "DP_BLOCK_L", an ACTOR_DEBUG_NAMES entry
+main	0x0208ffd8	data_0208ffd8	sActorDebugNameMgBomroom	ROM string "MG_BOMROOM", an ACTOR_DEBUG_NAMES entry
+main	0x0208ffe4	data_0208ffe4	sActorDebugNameYajirusiR	ROM string "YAJIRUSI_R", an ACTOR_DEBUG_NAMES entry
+main	0x0208fff0	data_0208fff0	sActorDebugNameMgMcarlo2	ROM string "MG_MCARLO2", an ACTOR_DEBUG_NAMES entry
+main	0x0208fffc	data_0208fffc	sActorDebugNameSwitchdoor	ROM string "SWITCHDOOR", an ACTOR_DEBUG_NAMES entry
+main	0x02090008	data_02090008	sActorDebugNameBkBotaosi	ROM string "BK_BOTAOSI", an ACTOR_DEBUG_NAMES entry
+main	0x02090014	data_02090014	sActorDebugNameBkUkisima	ROM string "BK_UKISIMA", an ACTOR_DEBUG_NAMES entry
+main	0x02090020	data_02090020	sActorDebugNameBkRotebar	ROM string "BK_ROTEBAR", an ACTOR_DEBUG_NAMES entry
+main	0x0209002c	data_0209002c	sActorDebugNameKiFuneUp	ROM string "KI_FUNE_UP", an ACTOR_DEBUG_NAMES entry
+main	0x02090038	data_02090038	sActorDebugNameChoroRock	ROM string "CHORO_ROCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090044	data_02090044	sActorDebugNameMgBsCard	ROM string "MG_BS_CARD", an ACTOR_DEBUG_NAMES entry
+main	0x02090050	data_02090050	sActorDebugNameCvShutter	ROM string "CV_SHUTTER", an ACTOR_DEBUG_NAMES entry
+main	0x0209005c	data_0209005c	sActorDebugNameFlAmilift	ROM string "FL_AMILIFT", an ACTOR_DEBUG_NAMES entry
+main	0x02090068	data_02090068	sActorDebugNameFlUkiyuka	ROM string "FL_UKIYUKA", an ACTOR_DEBUG_NAMES entry
+main	0x02090074	data_02090074	sActorDebugNameDlPyramid	ROM string "DL_PYRAMID", an ACTOR_DEBUG_NAMES entry
+main	0x02090080	data_02090080	sActorDebugNameSanboBody	ROM string "SANBO_BODY", an ACTOR_DEBUG_NAMES entry
+main	0x0209008c	data_0209008c	sActorDebugNameMgCurling	ROM string "MG_CURLING", an ACTOR_DEBUG_NAMES entry
+main	0x02090098	data_02090098	sActorDebugNameWcUkisima	ROM string "WC_UKISIMA", an ACTOR_DEBUG_NAMES entry
+main	0x020900a4	data_020900a4	sActorDebugNameWaterRing	ROM string "WATER_RING", an ACTOR_DEBUG_NAMES entry
+main	0x020900b0	data_020900b0	sActorDebugNameKinokoTag	ROM string "KINOKO_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x020900bc	data_020900bc	sActorDebugNameSwBlockL	ROM string "SW_BLOCK_L", an ACTOR_DEBUG_NAMES entry
+main	0x020900c8	data_020900c8	sActorDebugNameCtMecha01	ROM string "CT_MECHA01", an ACTOR_DEBUG_NAMES entry
+main	0x020900d4	data_020900d4	sActorDebugNameCtMecha02	ROM string "CT_MECHA02", an ACTOR_DEBUG_NAMES entry
+main	0x020900e0	data_020900e0	sActorDebugNameCtMecha03	ROM string "CT_MECHA03", an ACTOR_DEBUG_NAMES entry
+main	0x020900ec	data_020900ec	sActorDebugNameCtMecha05	ROM string "CT_MECHA05", an ACTOR_DEBUG_NAMES entry
+main	0x020900f8	data_020900f8	sActorDebugNameCtMecha06	ROM string "CT_MECHA06", an ACTOR_DEBUG_NAMES entry
+main	0x02090104	data_02090104	sActorDebugNameCtMecha07	ROM string "CT_MECHA07", an ACTOR_DEBUG_NAMES entry
+main	0x02090110	data_02090110	sActorDebugNameCtMecha09	ROM string "CT_MECHA09", an ACTOR_DEBUG_NAMES entry
+main	0x0209011c	data_0209011c	sActorDebugNameCtMecha10	ROM string "CT_MECHA10", an ACTOR_DEBUG_NAMES entry
+main	0x02090128	data_02090128	sActorDebugNameCtMecha11	ROM string "CT_MECHA11", an ACTOR_DEBUG_NAMES entry
+main	0x02090134	data_02090134	sActorDebugNameShootBook	ROM string "SHOOT_BOOK", an ACTOR_DEBUG_NAMES entry
+main	0x02090140	data_02090140	sActorDebugNameRcBuranko	ROM string "RC_BURANKO", an ACTOR_DEBUG_NAMES entry
+main	0x0209014c	data_0209014c	sActorDebugNameNokonokoS	ROM string "NOKONOKO_S", an ACTOR_DEBUG_NAMES entry
+main	0x02090158	data_02090158	sActorDebugNameKm1Seesaw	ROM string "KM1_SEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x02090164	data_02090164	sActorDebugNameKm1Dorifu	ROM string "KM1_DORIFU", an ACTOR_DEBUG_NAMES entry
+main	0x02090170	data_02090170	sActorDebugNameKm1Kuruma	ROM string "KM1_KURUMA", an ACTOR_DEBUG_NAMES entry
+main	0x0209017c	data_0209017c	sActorDebugNameItemBlock	ROM string "ITEM_BLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090188	data_02090188	sActorDebugNameKm2AmiBou	ROM string "KM2_AMI_BOU", an ACTOR_DEBUG_NAMES entry
+main	0x02090194	data_02090194	sActorDebugNameMonkeyStar	ROM string "MONKEY_STAR", an ACTOR_DEBUG_NAMES entry
+main	0x020901a0	data_020901a0	sActorDebugNameObj1uplogo	ROM string "OBJ_1UPLOGO", an ACTOR_DEBUG_NAMES entry
+main	0x020901ac	data_020901ac	sActorDebugNameKm2Rifut02	ROM string "KM2_RIFUT02", an ACTOR_DEBUG_NAMES entry
+main	0x020901b8	data_020901b8	sActorDebugNameKm2Rifut01	ROM string "KM2_RIFUT01", an ACTOR_DEBUG_NAMES entry
+main	0x020901c4	data_020901c4	sActorDebugNameBigSnowman	ROM string "BIG_SNOWMAN", an ACTOR_DEBUG_NAMES entry
+main	0x020901d0	data_020901d0	sActorDebugNameMgMemoryJ	ROM string "MG_MEMORY_J", an ACTOR_DEBUG_NAMES entry
+main	0x020901dc	data_020901dc	sActorDebugNameMgHanachan	ROM string "MG_HANACHAN", an ACTOR_DEBUG_NAMES entry
+main	0x020901e8	data_020901e8	sActorDebugNameOneupkinoko	ROM string "ONEUPKINOKO", an ACTOR_DEBUG_NAMES entry
+main	0x020901f4	data_020901f4	sActorDebugNameStarCamera	ROM string "STAR_CAMERA", an ACTOR_DEBUG_NAMES entry
+main	0x02090200	data_02090200	sActorDebugNameMcMetalnet	ROM string "MC_METALNET", an ACTOR_DEBUG_NAMES entry
+main	0x0209020c	data_0209020c	sActorDebugNameSilverStar	ROM string "SILVER_STAR", an ACTOR_DEBUG_NAMES entry
+main	0x02090218	data_02090218	sActorDebugNameRedBombhei	ROM string "RED_BOMBHEI", an ACTOR_DEBUG_NAMES entry
+main	0x02090224	data_02090224	sActorDebugNameMgPachinko	ROM string "MG_PACHINKO", an ACTOR_DEBUG_NAMES entry
+main	0x02090230	data_02090230	sActorDebugNameClockShort	ROM string "CLOCK_SHORT", an ACTOR_DEBUG_NAMES entry
+main	0x0209023c	data_0209023c	sActorDebugNameBattaBlock	ROM string "BATTA_BLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090248	data_02090248	sActorDebugNameStarSelect	ROM string "STAR_SELECT", an ACTOR_DEBUG_NAMES entry
+main	0x02090254	data_02090254	sActorDebugNameStarSwitch	ROM string "STAR_SWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x02090260	data_02090260	sActorDebugNameCapBlockM	ROM string "CAP_BLOCK_M", an ACTOR_DEBUG_NAMES entry
+main	0x0209026c	data_0209026c	sActorDebugNameCapBlockL	ROM string "CAP_BLOCK_L", an ACTOR_DEBUG_NAMES entry
+main	0x02090278	data_02090278	sActorDebugNameCapBlockW	ROM string "CAP_BLOCK_W", an ACTOR_DEBUG_NAMES entry
+main	0x02090284	data_02090284	sActorDebugNameBossTeresa	ROM string "BOSS_TERESA", an ACTOR_DEBUG_NAMES entry
+main	0x02090290	data_02090290	sActorDebugNameUpdownLift	ROM string "UPDOWN_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x0209029c	data_0209029c	sActorDebugNameIconTeresa	ROM string "ICON_TERESA", an ACTOR_DEBUG_NAMES entry
+main	0x020902a8	data_020902a8	sActorDebugNameBookSwitch	ROM string "BOOK_SWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x020902b4	data_020902b4	sActorDebugNameBombSeesaw	ROM string "BOMB_SEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x020902c0	data_020902c0	sActorDebugNameIceDonketu	ROM string "ICE_DONKETU", an ACTOR_DEBUG_NAMES entry
+main	0x020902cc	data_020902cc	sActorDebugNameBkTransbar	ROM string "BK_TRANSBAR", an ACTOR_DEBUG_NAMES entry
+main	0x020902d8	data_020902d8	sActorDebugNameObjMipKey	ROM string "OBJ_MIP_KEY", an ACTOR_DEBUG_NAMES entry
+main	0x020902e4	data_020902e4	sActorDebugNameMgRoulette	ROM string "MG_ROULETTE", an ACTOR_DEBUG_NAMES entry
+main	0x020902f0	data_020902f0	sActorDebugNameYureiMucho	ROM string "YUREI_MUCHO", an ACTOR_DEBUG_NAMES entry
+main	0x020902fc	data_020902fc	sActorDebugNameStarCreate	ROM string "STAR_CREATE", an ACTOR_DEBUG_NAMES entry
+main	0x02090308	data_02090308	sActorDebugNameWlPolelift	ROM string "WL_POLELIFT", an ACTOR_DEBUG_NAMES entry
+main	0x02090314	data_02090314	sActorDebugNameSlIceblock	ROM string "SL_ICEBLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090320	data_02090320	sActorDebugNameCtMecha04l	ROM string "CT_MECHA04L", an ACTOR_DEBUG_NAMES entry
+main	0x0209032c	data_0209032c	sActorDebugNameFirepakunS	ROM string "FIREPAKUN_S", an ACTOR_DEBUG_NAMES entry
+main	0x02090338	data_02090338	sActorDebugNameCtMecha04s	ROM string "CT_MECHA04S", an ACTOR_DEBUG_NAMES entry
+main	0x02090344	data_02090344	sActorDebugNameFpakunBall	ROM string "FPAKUN_BALL", an ACTOR_DEBUG_NAMES entry
+main	0x02090350	data_02090350	sActorDebugNameCtMecha08a	ROM string "CT_MECHA08A", an ACTOR_DEBUG_NAMES entry
+main	0x0209035c	data_0209035c	sActorDebugNameCtMecha08b	ROM string "CT_MECHA08B", an ACTOR_DEBUG_NAMES entry
+main	0x02090368	data_02090368	sActorDebugNameCtMecha12l	ROM string "CT_MECHA12L", an ACTOR_DEBUG_NAMES entry
+main	0x02090374	data_02090374	sActorDebugNameCtMecha12s	ROM string "CT_MECHA12S", an ACTOR_DEBUG_NAMES entry
+main	0x02090380	data_02090380	sActorDebugNameMgSnowball	ROM string "MG_SNOWBALL", an ACTOR_DEBUG_NAMES entry
+main	0x0209038c	data_0209038c	sActorDebugNameKillerBook	ROM string "KILLER_BOOK", an ACTOR_DEBUG_NAMES entry
+main	0x02090398	data_02090398	sActorDebugNameRcGuruguru	ROM string "RC_GURUGURU", an ACTOR_DEBUG_NAMES entry
+main	0x020903a4	data_020903a4	sActorDebugNameEyekunBoss	ROM string "EYEKUN_BOSS", an ACTOR_DEBUG_NAMES entry
+main	0x020903b0	data_020903b0	sActorDebugNameEyekunBeam	ROM string "EYEKUN_BEAM", an ACTOR_DEBUG_NAMES entry
+main	0x020903bc	data_020903bc	sActorDebugNameSecretCoin	ROM string "SECRET_COIN", an ACTOR_DEBUG_NAMES entry
+main	0x020903c8	data_020903c8	sActorDebugNameMonkeyThief	ROM string "MONKEY_THIEF", an ACTOR_DEBUG_NAMES entry
+main	0x020903d8	data_020903d8	sActorDebugNameKm2Ukishima	ROM string "KM2_UKISHIMA", an ACTOR_DEBUG_NAMES entry
+main	0x020903e8	data_020903e8	sActorDebugNameKeronpaFire	ROM string "KERONPA_FIRE", an ACTOR_DEBUG_NAMES entry
+main	0x020903f8	data_020903f8	sActorDebugNameMerrygoround	ROM string "MERRYGOROUND", an ACTOR_DEBUG_NAMES entry
+main	0x02090408	data_02090408	sActorDebugNameClockHuriko	ROM string "CLOCK_HURIKO", an ACTOR_DEBUG_NAMES entry
+main	0x02090418	data_02090418	sActorDebugNameTreasureBox	ROM string "TREASURE_BOX", an ACTOR_DEBUG_NAMES entry
+main	0x02090428	data_02090428	sActorDebugNameEntryObject	ROM string "ENTRY_OBJECT", an ACTOR_DEBUG_NAMES entry
+main	0x02090438	data_02090438	sActorDebugNameIceBlockLl	ROM string "ICE_BLOCK_LL", an ACTOR_DEBUG_NAMES entry
+main	0x02090448	data_02090448	sActorDebugNameHatenaBlock	ROM string "HATENA_BLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090458	data_02090458	sActorDebugNameBossDonketu	ROM string "BOSS_DONKETU", an ACTOR_DEBUG_NAMES entry
+main	0x02090468	data_02090468	sActorDebugNameBkBillboard	ROM string "BK_BILLBOARD", an ACTOR_DEBUG_NAMES entry
+main	0x02090478	data_02090478	sActorDebugNameKingDonketu	ROM string "KING_DONKETU", an ACTOR_DEBUG_NAMES entry
+main	0x02090488	data_02090488	sActorDebugNamePictureGate	ROM string "PICTURE_GATE", an ACTOR_DEBUG_NAMES entry
+main	0x02090498	data_02090498	sActorDebugNameCvNewsLift	ROM string "CV_NEWS_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x020904a8	data_020904a8	sActorDebugNameFlUkiyukaL	ROM string "FL_UKIYUKA_L", an ACTOR_DEBUG_NAMES entry
+main	0x020904b8	data_020904b8	sActorDebugNameObjRedFire	ROM string "OBJ_RED_FIRE", an ACTOR_DEBUG_NAMES entry
+main	0x020904c8	data_020904c8	sActorDebugNameWlSubmarine	ROM string "WL_SUBMARINE", an ACTOR_DEBUG_NAMES entry
+main	0x020904d8	data_020904d8	sActorDebugNameMgCurlingJ	ROM string "MG_CURLING_J", an ACTOR_DEBUG_NAMES entry
+main	0x020904e8	data_020904e8	sActorDebugNameEnemySwitch	ROM string "ENEMY_SWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x020904f8	data_020904f8	sActorDebugNameEnemyCreate	ROM string "ENEMY_CREATE", an ACTOR_DEBUG_NAMES entry
+main	0x02090508	data_02090508	sActorDebugNamePenguinBaby	ROM string "PENGUIN_BABY", an ACTOR_DEBUG_NAMES entry
+main	0x02090518	data_02090518	sActorDebugNameMgSmartball	ROM string "MG_SMARTBALL", an ACTOR_DEBUG_NAMES entry
+main	0x02090528	data_02090528	sActorDebugNameKm1Ukishima	ROM string "KM1_UKISHIMA", an ACTOR_DEBUG_NAMES entry
+main	0x02090538	data_02090538	sActorDebugNameObjMarioCap	ROM string "OBJ_MARIO_CAP", an ACTOR_DEBUG_NAMES entry
+main	0x02090548	data_02090548	sActorDebugNameKm3Kaitendai	ROM string "KM3_KAITENDAI", an ACTOR_DEBUG_NAMES entry
+main	0x02090558	data_02090558	sActorDebugNameEwmIceBlock	ROM string "EWM_ICE_BLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090568	data_02090568	sActorDebugNameVsItemBlock	ROM string "VS_ITEM_BLOCK", an ACTOR_DEBUG_NAMES entry
+main	0x02090578	data_02090578	sActorDebugNameKb1Billboard	ROM string "KB1_BILLBOARD", an ACTOR_DEBUG_NAMES entry
+main	0x02090588	data_02090588	sActorDebugNameHatenaSwitch	ROM string "HATENA_SWITCH", an ACTOR_DEBUG_NAMES entry
+main	0x02090598	data_02090598	sActorDebugNameUdliftTeresa	ROM string "UDLIFT_TERESA", an ACTOR_DEBUG_NAMES entry
+main	0x020905a8	data_020905a8	sActorDebugNameBkKillerDai	ROM string "BK_KILLER_DAI", an ACTOR_DEBUG_NAMES entry
+main	0x020905b8	data_020905b8	sActorDebugNamePowerUpItem	ROM string "POWER_UP_ITEM", an ACTOR_DEBUG_NAMES entry
+main	0x020905c8	data_020905c8	sActorDebugNameKiHasiraDai	ROM string "KI_HASIRA_DAI", an ACTOR_DEBUG_NAMES entry
+main	0x020905d8	data_020905d8	sActorDebugNameObjBlueFire	ROM string "OBJ_BLUE_FIRE", an ACTOR_DEBUG_NAMES entry
+main	0x020905e8	data_020905e8	sActorDebugNameMgTrampoline	ROM string "MG_TRAMPOLINE", an ACTOR_DEBUG_NAMES entry
+main	0x020905f8	data_020905f8	sActorDebugNameWaterSuikomi	ROM string "WATER_SUIKOMI", an ACTOR_DEBUG_NAMES entry
+main	0x02090608	data_02090608	sActorDebugNamePenguinRacer	ROM string "PENGUIN_RACER", an ACTOR_DEBUG_NAMES entry
+main	0x02090618	data_02090618	sActorDebugNameKm2Yokoseesaw	ROM string "KM2_YOKOSEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x02090628	data_02090628	sActorDebugNameKm3Yokoseesaw	ROM string "KM3_YOKOSEESAW", an ACTOR_DEBUG_NAMES entry
+main	0x02090638	data_02090638	sActorDebugNameKm3Kurumajiku	ROM string "KM3_KURUMAJIKU", an ACTOR_DEBUG_NAMES entry
+main	0x02090648	data_02090648	sActorDebugNameSnowmanBreath	ROM string "SNOWMAN_BREATH", an ACTOR_DEBUG_NAMES entry
+main	0x02090658	data_02090658	sActorDebugNameScaleupKinoko	ROM string "SCALEUP_KINOKO", an ACTOR_DEBUG_NAMES entry
+main	0x02090668	data_02090668	sActorDebugNamePeachPrincess	ROM string "PEACH_PRINCESS", an ACTOR_DEBUG_NAMES entry
+main	0x02090678	data_02090678	sActorDebugNameCannonShutter	ROM string "CANNON_SHUTTER", an ACTOR_DEBUG_NAMES entry
+main	0x02090688	data_02090688	sActorDebugNameHsUpdownLift	ROM string "HS_UPDOWN_LIFT", an ACTOR_DEBUG_NAMES entry
+main	0x02090698	data_02090698	sActorDebugNameWanwanShutter	ROM string "WANWAN_SHUTTER", an ACTOR_DEBUG_NAMES entry
+main	0x020906a8	data_020906a8	sActorDebugNameBkDossunbarL	ROM string "BK_DOSSUNBAR_L", an ACTOR_DEBUG_NAMES entry
+main	0x020906b8	data_020906b8	sActorDebugNameBkDossunbarS	ROM string "BK_DOSSUNBAR_S", an ACTOR_DEBUG_NAMES entry
+main	0x020906c8	data_020906c8	sActorDebugNameSliderManager	ROM string "SLIDER_MANAGER", an ACTOR_DEBUG_NAMES entry
+main	0x020906d8	data_020906d8	sActorDebugNameWaterHakidasi	ROM string "WATER_HAKIDASI", an ACTOR_DEBUG_NAMES entry
+main	0x020906e8	data_020906e8	sActorDebugNameWaterTatumaki	ROM string "WATER_TATUMAKI", an ACTOR_DEBUG_NAMES entry
+main	0x020906f8	data_020906f8	sActorDebugNamePenguinMother	ROM string "PENGUIN_MOTHER", an ACTOR_DEBUG_NAMES entry
+main	0x02090708	data_02090708	sActorDebugNameBookGenerator	ROM string "BOOK_GENERATOR", an ACTOR_DEBUG_NAMES entry
+main	0x02090718	data_02090718	sActorDebugNameKm1Kurumajiku	ROM string "KM1_KURUMAJIKU", an ACTOR_DEBUG_NAMES entry
+main	0x02090728	data_02090728	sActorDebugNameMgTrampoline2	ROM string "MG_TRAMPOLINE2", an ACTOR_DEBUG_NAMES entry
+main	0x02090738	data_02090738	sActorDebugNameKurikingVanish	ROM string "KURIKING_VANISH", an ACTOR_DEBUG_NAMES entry
+main	0x02090748	data_02090748	sActorDebugNamePropellerHeyho	ROM string "PROPELLER_HEYHO", an ACTOR_DEBUG_NAMES entry
+main	0x02090758	data_02090758	sActorDebugNameBlkOkinokoTag	ROM string "BLK_OKINOKO_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x02090768	data_02090768	sActorDebugNameBlkSkinokoTag	ROM string "BLK_SKINOKO_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x02090778	data_02090778	sActorDebugNameBlkGnshellTag	ROM string "BLK_GNSHELL_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x02090788	data_02090788	sActorDebugNameBlkSlvstarTag	ROM string "BLK_SLVSTAR_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x02090798	data_02090798	sActorDebugNameBigSnowmanHead	ROM string "BIG_SNOWMAN_HEAD", an ACTOR_DEBUG_NAMES entry
+main	0x020907ac	data_020907ac	sActorDebugNameBigSnowmanBody	ROM string "BIG_SNOWMAN_BODY", an ACTOR_DEBUG_NAMES entry
+main	0x020907c0	data_020907c0	sActorDebugNameDlPyramidDummy	ROM string "DL_PYRAMID_DUMMY", an ACTOR_DEBUG_NAMES entry
+main	0x020907d4	data_020907d4	sActorDebugNameWlKoopaShutter	ROM string "WL_KOOPA_SHUTTER", an ACTOR_DEBUG_NAMES entry
+main	0x020907e8	data_020907e8	sActorDebugNameSlIceblockShot	ROM string "SL_ICEBLOCK_SHOT", an ACTOR_DEBUG_NAMES entry
+main	0x020907fc	data_020907fc	sActorDebugNameObjFlamethrower	ROM string "OBJ_FLAMETHROWER", an ACTOR_DEBUG_NAMES entry
+main	0x02090810	data_02090810	sActorDebugNamePenguinDefender	ROM string "PENGUIN_DEFENDER", an ACTOR_DEBUG_NAMES entry
+main	0x02090824	data_02090824	sActorDebugNameKinokoCreateTag	ROM string "KINOKO_CREATE_TAG", an ACTOR_DEBUG_NAMES entry
+main	0x02090838	data_02090838	sActorDebugNameObjVolcanoCannon	ROM string "OBJ_VOLCANO_CANNON", an ACTOR_DEBUG_NAMES entry
+main	0x0209084c	data_0209084c	sActorDebugNamePropellerHeyhoFire	ROM string "PROPELLER_HEYHO_FIRE", an ACTOR_DEBUG_NAMES entry
+main	0x020914a0	data_020914a0	sActorDebugNameError	GetActorDebugName out of range
+main	0x020922d8	data_020922d8	sStageDebugNameCave	ROM string "Cave", a STAGE_DEBUG_NAMES entry
+main	0x020922e0	data_020922e0	sStageDebugNameSuisou	ROM string "Suisou", a STAGE_DEBUG_NAMES entry
+main	0x020922e8	data_020922e8	sStageDebugNameFireMt	ROM string "Fire Mt", a STAGE_DEBUG_NAMES entry
+main	0x020922f0	data_020922f0	sStageDebugNameSnowMt	ROM string "Snow Mt", a STAGE_DEBUG_NAMES entry
+main	0x020922f8	data_020922f8	sStageDebugNameVsMain	ROM string "Vs Main", a STAGE_DEBUG_NAMES entry
+main	0x02092300	data_02092300	sStageDebugNameHabatake	ROM string "Habatake", a STAGE_DEBUG_NAMES entry
+main	0x0209230c	data_0209230c	sStageDebugNameTestMap	ROM string "Test Map", a STAGE_DEBUG_NAMES entry
+main	0x02092318	data_02092318	sStageDebugNameHorisoko	ROM string "Horisoko", a STAGE_DEBUG_NAMES entry
+main	0x02092324	data_02092324	sStageDebugNameVsCross	ROM string "Vs Cross", a STAGE_DEBUG_NAMES entry
+main	0x02092330	data_02092330	sStageDebugNameHightMt	ROM string "Hight Mt", a STAGE_DEBUG_NAMES entry
+main	0x0209233c	data_0209233c	sStageDebugNameCastle2f	ROM string "Castle 2F", a STAGE_DEBUG_NAMES entry
+main	0x02092348	data_02092348	sStageDebugNameCastleB1	ROM string "Castle B1", a STAGE_DEBUG_NAMES entry
+main	0x02092354	data_02092354	sStageDebugNameSnowLand	ROM string "Snow Land", a STAGE_DEBUG_NAMES entry
+main	0x02092360	data_02092360	sStageDebugNameVsIsland	ROM string "Vs Island", a STAGE_DEBUG_NAMES entry
+main	0x0209236c	data_0209236c	sStageDebugNameSnowKama	ROM string "Snow Kama", a STAGE_DEBUG_NAMES entry
+main	0x02092378	data_02092378	sStageDebugNameFireLand	ROM string "Fire Land", a STAGE_DEBUG_NAMES entry
+main	0x02092384	data_02092384	sStageDebugNameDesertPy	ROM string "Desert Py", a STAGE_DEBUG_NAMES entry
+main	0x02092390	data_02092390	sStageDebugNameCastle1f	ROM string "Castle 1F", a STAGE_DEBUG_NAMES entry
+main	0x0209239c	data_0209239c	sStageDebugNamePlayRoom	ROM string "Play Room", a STAGE_DEBUG_NAMES entry
+main	0x020923a8	data_020923a8	sStageDebugNameKoopa3Map	ROM string "Koopa3 Map", a STAGE_DEBUG_NAMES entry
+main	0x020923b4	data_020923b4	sStageDebugNameKoopa1Map	ROM string "Koopa1 Map", a STAGE_DEBUG_NAMES entry
+main	0x020923c0	data_020923c0	sStageDebugNameWaterLand	ROM string "Water Land", a STAGE_DEBUG_NAMES entry
+main	0x020923cc	data_020923cc	sStageDebugNameWaterCity	ROM string "Water City", a STAGE_DEBUG_NAMES entry
+main	0x020923d8	data_020923d8	sStageDebugNameKoopa2Map	ROM string "Koopa2 Map", a STAGE_DEBUG_NAMES entry
+main	0x020923e4	data_020923e4	sStageDebugNameKoopa2Boss	ROM string "Koopa2 Boss", a STAGE_DEBUG_NAMES entry
+main	0x020923f0	data_020923f0	sStageDebugNameTibiDekaD	ROM string "Tibi Deka D", a STAGE_DEBUG_NAMES entry
+main	0x020923fc	data_020923fc	sStageDebugNameTibiDekaT	ROM string "Tibi Deka T", a STAGE_DEBUG_NAMES entry
+main	0x02092408	data_02092408	sStageDebugNameClockTower	ROM string "Clock Tower", a STAGE_DEBUG_NAMES entry
+main	0x02092414	data_02092414	sStageDebugNameHighSlider	ROM string "High Slider", a STAGE_DEBUG_NAMES entry
+main	0x02092420	data_02092420	sStageDebugNameKoopa3Boss	ROM string "Koopa3 Boss", a STAGE_DEBUG_NAMES entry
+main	0x0209242c	data_0209242c	sStageDebugNameBombHeiMap	ROM string "BombHei Map", a STAGE_DEBUG_NAMES entry
+main	0x02092438	data_02092438	sStageDebugNameSnowSlider	ROM string "Snow Slider", a STAGE_DEBUG_NAMES entry
+main	0x02092444	data_02092444	sStageDebugNameDesertLand	ROM string "Desert Land", a STAGE_DEBUG_NAMES entry
+main	0x02092450	data_02092450	sStageDebugNameKoopa1Boss	ROM string "Koopa1 Boss", a STAGE_DEBUG_NAMES entry
+main	0x0209245c	data_0209245c	sStageDebugNameExLuigiMap	ROM string "Ex Luigi Map", a STAGE_DEBUG_NAMES entry
+main	0x0209246c	data_0209246c	sStageDebugNameTibiDekaIn	ROM string "Tibi Deka In", a STAGE_DEBUG_NAMES entry
+main	0x0209247c	data_0209247c	sStageDebugNameKaizokuShip	ROM string "Kaizoku Ship", a STAGE_DEBUG_NAMES entry
+main	0x0209248c	data_0209248c	sStageDebugNameExWarioMap	ROM string "Ex Wario Map", a STAGE_DEBUG_NAMES entry
+main	0x0209249c	data_0209249c	sStageDebugNameTeresaHouse	ROM string "Teresa House", a STAGE_DEBUG_NAMES entry
+main	0x020924ac	data_020924ac	sStageDebugNameMetalSwitch	ROM string "Metal Switch", a STAGE_DEBUG_NAMES entry
+main	0x020924bc	data_020924bc	sStageDebugNameExMarioMap	ROM string "Ex Mario Map", a STAGE_DEBUG_NAMES entry
+main	0x020924cc	data_020924cc	sStageDebugNameKaizokuIrie	ROM string "Kaizoku Irie", a STAGE_DEBUG_NAMES entry
+main	0x020924dc	data_020924dc	sStageDebugNameExLuigiBoss	ROM string "Ex Luigi Boss", a STAGE_DEBUG_NAMES entry
+main	0x020924ec	data_020924ec	sStageDebugNameRainbowMario	ROM string "Rainbow Mario", a STAGE_DEBUG_NAMES entry
+main	0x020924fc	data_020924fc	sStageDebugNameExMarioBoss	ROM string "Ex Mario Boss", a STAGE_DEBUG_NAMES entry
+main	0x0209250c	data_0209250c	sStageDebugNameExWarioBoss	ROM string "Ex Wario Boss", a STAGE_DEBUG_NAMES entry
+main	0x0209251c	data_0209251c	sStageDebugNameRainbowCruise	ROM string "Rainbow Cruise", a STAGE_DEBUG_NAMES entry
+main	0x0209252c	data_0209252c	sStageDebugNameMainCastleMap	ROM string "Main Castle Map", a STAGE_DEBUG_NAMES entry
+main	0x0209253c	data_0209253c	sStageDebugNameMainGardenMap	ROM string "Main Garden Map", a STAGE_DEBUG_NAMES entry
+main	0x0209254c	data_0209254c	sStageDebugNameBattanKingMap	ROM string "Battan King Map", a STAGE_DEBUG_NAMES entry
+main	0x0209255c	data_0209255c	sStageDebugNamePeachSliderMap	ROM string "Peach Slider Map", a STAGE_DEBUG_NAMES entry
+main	0x02092570	data_02092570	sStageDebugNameOnimasuTestMap	ROM string "Onimasu Test Map", a STAGE_DEBUG_NAMES entry
+main	0x02092654	data_02092654	sStageDebugNameNotStage	GetStageDebugName out of range
+main	0x02099f28	data_02099f28	sLoopProcNameDraw	ROM string "DRAW"
+main	0x02099f30	data_02099f30	sLoopProcNameNull	ROM string "NULL"
+main	0x02099f38	data_02099f38	sLoopProcNameDelete	ROM string "DELETE"
+main	0x02099f40	data_02099f40	sLoopProcNameCreate	ROM string "CREATE"
+main	0x02099f58	data_02099f58	sLoopProcNameExecute	ROM string "EXECUTE"
+main	0x02099f78	data_02099f78	sLoopProcNameConnect	ROM string "CONNECT"
+main	0x0209a5ec	data_0209a5ec	sNegInfUpperString	MSL printf.c literal (N9 handoff)
+main	0x0209a5f4	data_0209a5f4	sNegInfLowerString	MSL printf.c literal (N9 handoff)
+main	0x0209a614	data_0209a614	sNanUpperString	MSL printf.c literal (N9 handoff)
+main	0x0209a618	data_0209a618	sNanLowerString	MSL printf.c literal (N9 handoff)
+main	0x0209a61c	data_0209a61c	sHexZeroString	MSL printf.c double2hex result for 0.0 (N9 handoff)

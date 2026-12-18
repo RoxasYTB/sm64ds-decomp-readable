@@ -414,7 +414,7 @@ void daBmb_c::State0() {
 extern "C" {
 
 void daBmb_c::BeginTurn() {
-    extern int data_0209e650;
+    extern int gActorRng;
 
     mState = 1;
     mTurnCount += 1;
@@ -423,7 +423,7 @@ void daBmb_c::BeginTurn() {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
         if (Vec3_Dist(&mPos, &mHomePos) >= 0x500000)
             return;
-        unsigned int r = RandomIntInternal(&data_0209e650);
+        unsigned int r = RandomIntInternal(&gActorRng);
         mTargetAngY += (short)(r >> 0x10);
         return;
     }

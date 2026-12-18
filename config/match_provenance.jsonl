@@ -67,8 +67,8 @@
 {"id":"arm9:0x020048d8","module":"arm9","addr":33573080,"name":"MIi_UncompressBackward","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/MIi_UncompressBackward.c"}
 {"id":"arm9:0x020593f4","module":"arm9","addr":33919988,"name":"func_020593f4","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_020593f4.c"}
 {"id":"arm9:0x0205947c","module":"arm9","addr":33920124,"name":"func_0205947c","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_0205947c.c"}
-{"id":"arm9:0x0206d9cc","module":"arm9","addr":34003404,"name":"func_0206d9cc","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/unnamed/arm9/0206/func_0206d9cc.c"}
-{"id":"arm9:0x0206da18","module":"arm9","addr":34003480,"name":"func_0206da18","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/unnamed/arm9/0206/func_0206da18.c"}
+{"id":"arm9:0x0206d9cc","module":"arm9","addr":34003404,"name":"DisableFiqGetPrevious","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/unnamed/arm9/0206/func_0206d9cc.c"}
+{"id":"arm9:0x0206da18","module":"arm9","addr":34003480,"name":"DisableIrqGetPrevious","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/unnamed/arm9/0206/func_0206da18.c"}
 {"id":"arm9:0x0206da64","module":"arm9","addr":34003556,"name":"CP15_EnableMPUGetPrev","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0206/func_0206da64.c"}
 {"id":"arm9:0x02071974","module":"arm9","addr":34019700,"name":"func_02071974","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0207/func_02071974.c"}
 {"id":"arm9:0x02071988","module":"arm9","addr":34019720,"name":"func_02071988","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0207/func_02071988.c"}
@@ -772,7 +772,7 @@
 {"id":"arm9:0x02059468","module":"arm9","addr":33920104,"name":"func_02059468","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_02059468.c"}
 {"id":"arm9:0x02059824","module":"arm9","addr":33921060,"name":"func_02059824","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_02059824.c"}
 {"id":"arm9:0x02059d8c","module":"arm9","addr":33922444,"name":"func_02059d8c","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_02059d8c.c"}
-{"id":"arm9:0x02059d98","module":"arm9","addr":33922456,"name":"func_02059d98","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_02059d98.c"}
+{"id":"arm9:0x02059d98","module":"arm9","addr":33922456,"name":"ClearMemory32ByteBlocks","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/system/memory/ClearMemory32ByteBlocks.c"}
 {"id":"arm9:0x0205a588","module":"arm9","addr":33924488,"name":"func_0205a588","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0205/func_0205a588.c"}
 {"id":"arm9:0x02071790","module":"arm9","addr":34019216,"name":"func_02071790","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"tangosdev","srcPath":"src/unnamed/arm9/0207/func_02071790.c"}
 {"id":"arm9:0x020524e4","module":"arm9","addr":33891556,"name":"MTX_Rot22_","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/MTX_Rot22_.c"}

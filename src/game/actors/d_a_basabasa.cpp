@@ -190,9 +190,9 @@ int daBasabasa_c::ExecuteReturn() {
 
 int daBasabasa_c::EnterReturn() {
     unsigned int r;
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     mTargetAngleY = ((r >> 8) & 0xf) << 0xc;
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x1f) + 50;
     func_02012694(0xf9, &mCamSpacePos);
     mAnmModel1.speed = 0x1000;
@@ -226,7 +226,7 @@ int daBasabasa_c::EnterChase() {
     mStateTimer = 100;
     mAnmModel1.speed = 0x2000;
     mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
-    mTargetAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc;
+    mTargetAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc;
     return 1;
 }
 

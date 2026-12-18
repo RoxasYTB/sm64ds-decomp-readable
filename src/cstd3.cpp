@@ -24,7 +24,7 @@
 extern "C" {
 extern const char data_020868a0[52];
 extern const char data_020868d4[40];
-int func_0206cf7c(int mask);
+int Isd_IsDebuggerFlagSet(int mask);
 /* local extern: no header declares it; func_0206ccd8 formats through it */
 void ISDi_VFormat(void *ctx, const char *fmt, void *ap);
 /* local extern: no header declares it; func_0206ccd8 stores it as the print callback */
@@ -43,7 +43,7 @@ void func_0206ce20(struct CardBusState* s){
   unsigned short v = REG_EXMEMCNT;
   s->exmemcnt = v;
   REG_EXMEMCNT = (v & 0xffe3) | 15;
-  if(func_0206cf7c(1) != 0){
+  if(Isd_IsDebuggerFlagSet(1) != 0){
     s->ready = 1;
     s->busMirror = ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror;
     *(volatile unsigned short*)0x9fe2ffe = 0x20;
@@ -59,7 +59,7 @@ void func_0206cd9c(struct CardBusState *s)
        settle; the cartridge stores each one to this stack slot. */
     volatile unsigned short scratch;
 
-    if (func_0206cf7c(1) != 0 && s->ready != 0) {
+    if (Isd_IsDebuggerFlagSet(1) != 0 && s->ready != 0) {
         ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = s->busMirror;
         *(volatile unsigned short *)0x9fe2ffe = s->busMirror;
         scratch = *(volatile unsigned short *)0x9fe20f0;
@@ -100,7 +100,7 @@ void func_0206ccd8(const char *fmt, ...) {
     S s;
     int *p;
 
-    if (func_0206cf7c(0x20000) != 0) {
+    if (Isd_IsDebuggerFlagSet(0x20000) != 0) {
         s.f0 = 0;
         s.f3 = 0;
         s.f1 = -1;

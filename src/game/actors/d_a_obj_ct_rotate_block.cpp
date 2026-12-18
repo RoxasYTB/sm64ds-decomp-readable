@@ -171,7 +171,7 @@ int daObjCtRotateBlock_c::Behavior() {
             mState = 0;
             mWaitTimer = sTTCRotatingSolidInitialDelays[data_0209f2c0];
             if (data_0209f2c0 == 2)
-                mWaitTimer = (unsigned int)RandomIntInternal(&data_0209e650.value) % 7 * 20 + 5;
+                mWaitTimer = (unsigned int)RandomIntInternal(&gActorRng.value) % 7 * 20 + 5;
             mTargetAngleZ += data_ov065_0211cfa8[mVariant];
             break;
         }

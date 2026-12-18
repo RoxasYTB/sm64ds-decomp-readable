@@ -1,0 +1,31 @@
+//cpp
+#include "Heap.h"
+
+extern "C" {
+
+/* CreateOverlayGapHeap -- create the root heap over 0x0211d9c0..0x02140d80, store it in
+ * gOverlayGapHeap and return it, like CreateHeapInSoundMemory. Both callers (LoadMultiBootResources in
+ * d_s_mb.cpp and dScDSMT_c's result-6 path) use the returned heap, then load
+ * overlays 100 and 102, and 0x02140d80 is where ov100 is
+ * loaded, so the heap ends at OV100_TEXT_START. 0x0211d9c0 is where ov075 ends
+ * (OV075_BSS_END); ov062/063/065 run past it and so cannot be resident beside this
+ * heap. Both are linker-defined in dsd's generated arm9.lcf, like OVERLAY_<n>_ID.
+ * The ROM's relocations for the two words are ambiguous (config/arm9/relocs.txt lists
+ * overlays(62,65) and overlays(6,100)), and the names dsd invents for them
+ * (data_ov062_0211d9c0, data_ov006_02140d80) are `ambiguous` placeholders.
+ * local extern: linker-defined symbols; no header declares them. */
+extern char OV075_BSS_END;
+extern char OV100_TEXT_START;
+
+void *CreateOverlayGapHeap(void) {
+    gOverlayGapHeap =
+        mHeap::Heap_t::CreateRootHeap(&OV075_BSS_END, &OV100_TEXT_START - &OV075_BSS_END);
+    return gOverlayGapHeap;
+}
+
+/* Destroy the overlay-gap heap CreateOverlayGapHeap made and forget it. */
+void DestroyOverlayGapHeap(void) {
+    gOverlayGapHeap->Destroy();
+    gOverlayGapHeap = 0;
+}
+}

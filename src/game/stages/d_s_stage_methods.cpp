@@ -143,7 +143,7 @@ extern u16 data_020755c4[];
 extern s16 data_020756d0[];
 extern u8 data_0209d660;
 /* The main engine's enabled layers, the same byte for DISPCNT bits 8..12:
-   func_02019144 commits it every VBlank. BG0 is the 3D scene, BG3 the message
+   CommitDisplayState commits it every VBlank. BG0 is the 3D scene, BG3 the message
    text and OBJ the top-screen sprites. */
 extern u8 gMainScreenLayers;
 /* The sub engine's enabled layers, DISPCNT_SUB bits 8..12 shifted down to bit
@@ -152,7 +152,7 @@ extern u8 gMainScreenLayers;
    sprite. */
 extern u8 gSubScreenLayers;
 extern Timer gRaceTimer;
-extern int data_0209fc68;
+extern int gSessionState;
 extern int gGlobalTimer;
 extern u8 gVsExitingCourse;
 extern u8 gMeterCounterSlideState;
@@ -258,9 +258,9 @@ extern LevelInfo *data_02092208[];
 extern s32 data_0209cef0;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 /* The stage's .bss, 0x0209f1ec..0x0209f5b8: the pause, VS-exit and
@@ -564,7 +564,7 @@ static inline int IsTouchJustBegun(int slot) {
 }
 
 extern u8 data_0209fcc8;
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern u16 data_020a0e5a[];
 extern u16 gVsTimerTickTimer;
 }
@@ -1184,7 +1184,7 @@ void dScStage_c::PS_Render() {
         dScStage_c::RenderBouncingArrows();
     }
 
-    if (IsVsMode() && data_0209fc68 == 0) {
+    if (IsVsMode() && gSessionState == 0) {
         OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
     } else if (sPauseState == 1 || (SublevelToLevel(gCurrentSublevel) == 0x1d &&
                                     (sPauseState < 7U || sPauseState > 8U))) {
@@ -2683,7 +2683,7 @@ void dScStage_c::PS_Update() {
         return;
     }
     case 0x13: {
-        if (IsVsMode() && data_0209fc68 == 0) {
+        if (IsVsMode() && gSessionState == 0) {
             dScene_c::StartSceneFade(6, 1, 0);
             sStopMusicDuringFade = 1;
             dScStage_c::PS_Cleanup();
@@ -2759,7 +2759,7 @@ void dScStage_c::PS_Init() {
     } else {
         if (gGameMode == 1)
             isVsMode = 1;
-        if (isVsMode != 0 && data_0209fc68 == 0) {
+        if (isVsMode != 0 && gSessionState == 0) {
             sNextPauseState = 4;
         } else {
             if (SublevelToLevel(gCurrentSublevel) == 0x1d)
@@ -2877,7 +2877,7 @@ extern "C" void StartExitFaderWipe(int index) {
 extern "C" void FUN_02029934(void) {
     dFdBrightness_c *o = gSceneFader;
     if (o->IsBetweenStartAndEnd() == 0) {
-        data_0209d4b0 = 0;
+        gTransitionFader = 0;
         G2_BlendNone();
     }
 }
@@ -2902,7 +2902,7 @@ extern "C" void FUN_02029980(void) {
         return;
     dFdWipe_c *wipe = sWipes + 6;
     WipeFader *o2 = (WipeFader *)wipe;
-    data_0209d4b0 = wipe;
+    gTransitionFader = wipe;
     o2->w8();
     o2->w3(30, 0);
 }
@@ -2912,14 +2912,14 @@ void FUN_020299f4(void) {
         return;
     dFdWipe_c *wipe = sWipes + 6;
     WipeFader *o2 = (WipeFader *)wipe;
-    data_0209d4b0 = wipe;
+    gTransitionFader = wipe;
     o2->w9();
     o2->w4(30, 0);
 }
 
 extern "C" void FUN_02029a68(void) {
-    if (data_0209d4b0 == sWipes + 6) {
-        data_0209d4b0 = 0;
+    if (gTransitionFader == sWipes + 6) {
+        gTransitionFader = 0;
         G2_BlendNone();
     }
     data_0209f274 = 0;
@@ -2937,7 +2937,7 @@ void FUN_02029ab0(void) {
     dScene_c::SetAndStopColorFader();
     dFdWipe_c *wipe = sWipes + 6;
     entry = (WipeEntry *)wipe;
-    data_0209d4b0 = wipe;
+    gTransitionFader = wipe;
     entry->field4 = 0xc00;
     entry->field8 = 0;
     data_0209f274 = 1;
@@ -3123,7 +3123,7 @@ void dScStage_c::RenderVsModeCountdown() {
     }
     if ((gSceneFader)->IsAtStart() == 0)
         return;
-    if (count < data_0209fc50)
+    if (count < gSessionPlayerCount)
         return;
     if (data_0209f2bc != 0) {
         if (GetOwnerLanguage() == 5)
@@ -3920,7 +3920,7 @@ void dScStage_c::LoadFog() {
 int dScStage_c::CanPause() {
     if (!IsVsMode())
         return 1;
-    if (data_0209fc68 != 0)
+    if (gSessionState != 0)
         return 0;
     if (data_0209f2bc != 0 || (gVsTimerTickTimer == 0 && data_0209f204 != 0))
         return 0;
@@ -3938,7 +3938,7 @@ void dScStage_c::OnPendingDestroy() {
 }
 
 void func_020391f0(void);
-extern "C" void func_0203083c(void);
+extern "C" void Session_DrawLinkIcon(void);
 void CapIconMgr_Update(void);
 int dScStage_c::Render() {
     if (((gVsExitScreenActive | (gGamePaused | data_0209f20c)) & 0xff) == 0) {
@@ -3974,7 +3974,7 @@ int dScStage_c::Render() {
                 if (gVsExitScreenActive != 0 && sVsExitScreenStep != 2)
                     RenderBouncingArrows();
             }
-            func_0203083c();
+            Session_DrawLinkIcon();
         }
     }
     dCc_c::Process();
@@ -4017,14 +4017,14 @@ void UpdateOpenMessageVS();
 void func_02011c24();
 void OpenMessageVS(int a);
 extern "C" {
-void func_020199a4();
-void func_02019a58();
-void func_02030a78();
+void RunLinkErrorLoop();
+void TurnScreensBackOn();
+void Session_Leave();
 }
 
 /* State 6 is written by the wireless teardown path. */
 static inline int HasConnectionError() {
-    return data_0209fc68 == 6;
+    return gSessionState == 6;
 }
 
 static inline u32 MaskOff(u32 x, u32 m) {
@@ -4052,16 +4052,16 @@ int dScStage_c::Behavior() {
             if (c9c != 0) {
                 Message::UpdateOpenMessageVS();
                 if (data_0209fcc8 >= 7u)
-                    func_020199a4();
+                    RunLinkErrorLoop();
                 return 1;
             }
-            if (data_0209fc68 != 0) {
+            if (gSessionState != 0) {
                 if (HasConnectionError()) {
                     if (c9c == 0) {
-                        func_02019a58();
+                        TurnScreensBackOn();
                         func_02012790(0x123);
                         func_02011c24();
-                        func_02030a78();
+                        Session_Leave();
                         Message::OpenMessageVS(0x13);
                     }
                     return 1;
@@ -4077,7 +4077,7 @@ int dScStage_c::Behavior() {
                             cnt++;
                     }
                 }
-                if (cnt >= data_0209fc50) {
+                if (cnt >= gSessionPlayerCount) {
                     if (sVsCountdownTimer == 40 && data_0209f2bc == 3)
                         func_02012790(0x2b);
                     if (gGamePaused == 0) {
@@ -4098,8 +4098,8 @@ int dScStage_c::Behavior() {
                 }
             }
             if (gVsTimerTickTimer == 0 && data_0209f204 != 0) {
-                if (data_0209fc68 == 0) {
-                    if (gNextSublevel < 0 && data_0209d4b0 == 0) {
+                if (gSessionState == 0) {
+                    if (gNextSublevel < 0 && gTransitionFader == 0) {
                         if (gVsExitScreenActive == 0 && sVsExitScreenStep == 0)
                             VE_Init();
                         else
@@ -4108,7 +4108,7 @@ int dScStage_c::Behavior() {
                 } else {
                     dScene_c::StartSceneFade(7, 0, 0);
                     data_02092778 = 1;
-                    data_0209d4b0 = 0;
+                    gTransitionFader = 0;
                 }
                 Sound::StopLoadedMusic_Layer1(60);
             }
@@ -4136,21 +4136,21 @@ int dScStage_c::Behavior() {
         PS_Update();
     } else {
         u32 pi = gActivePlayerSlot;
-        u16 h1 = data_020a0e58[pi].held;
-        if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (data_020a0e58[pi].pressed & 8) == 0) &&
-            data_0209d660 == 0 && data_0209d4b0 == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
+        u16 h1 = gPadData[pi].held;
+        if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (gPadData[pi].pressed & 8) == 0) &&
+            data_0209d660 == 0 && gTransitionFader == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
             (u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 &&
             MaskOff(gNextActorUpdateMask, 0) == 0) {
             int isVsMode = IsVsMode();
-            if ((isVsMode && data_0209fc68 == 0) ||
+            if ((isVsMode && gSessionState == 0) ||
                 (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
                 if (!IsCastleFallCutsceneRunning()) {
                     if (!IsKuppaScriptRunning()) {
                         if (sPauseInputLockout == 0) {
                             u32 pj = gActivePlayerSlot;
-                            int h2 = data_020a0e58[pj].pressed;
+                            int h2 = gPadData[pj].pressed;
                             int t8 = h2 & 8;
-                            if ((t8 != 0 && (data_020a0e58[pj].held & 4) == 0) ||
+                            if ((t8 != 0 && (gPadData[pj].held & 4) == 0) ||
                                 (!isVsMode && t8 == 0 && (h2 & 4) != 0)) {
                                 gGamePaused = 1;
                                 func_02012790(2);
@@ -4158,7 +4158,7 @@ int dScStage_c::Behavior() {
                                     gRaceTimer.StopTimer();
                                     sPausedDuringTimer = 1;
                                 }
-                                if (data_020a0e58[gActivePlayerSlot].held & 4)
+                                if (gPadData[gActivePlayerSlot].held & 4)
                                     sPausedWithSelect = 1;
                                 else
                                     sPausedWithSelect = 0;
@@ -4211,8 +4211,8 @@ void dScStage_c::CheckInput() {
         return;
     playerInputState = gCameraPressState;
     do {
-        u32 held = data_020a0e58[playerIndex].held;
-        u32 pressed = data_020a0e58[playerIndex].pressed;
+        u32 held = gPadData[playerIndex].held;
+        u32 pressed = gPadData[playerIndex].pressed;
         u8 touched = gTouchInfo[playerIndex].held;
         if ((touched != 0 && data_0209d660 != 0) || (*playerInputState != 1 && touched != 0)) {
             control->touching = 1;
@@ -4291,7 +4291,7 @@ void dScStage_c::CheckInput() {
             control->touching = 0;
             directionButtons = 0;
             if (control->mode == 0)
-                directionButtons = data_020a0e58[playerIndex].held & 0xf0;
+                directionButtons = gPadData[playerIndex].held & 0xf0;
             control->ang = data_020756b0[directionButtons >> 4];
             if (directionButtons != 0) {
                 control->mag = 0x1000;
@@ -4441,7 +4441,7 @@ int dScStage_c::CleanupResources() {
     sLevelModelData = 0;
     data_0209f314 = 0;
     dScene_c::SetAndStopColorFader();
-    data_0209d4b0 = 0;
+    gTransitionFader = 0;
     delete[] sWipes;
     sWipes = 0;
     CleanCommonModelDataArr();
@@ -4520,8 +4520,8 @@ void Enable3dEngines(void);
 void UnloadArchive(int i);
 void LoadTextNarcs(void);
 int LoadArchive(int idx);
-int func_020308a8(void);
-void func_0203b9b4(int *p, int v);
+int Session_IsHandshakeDone(void);
+void RandomState_Seed(int *p, int v);
 }
 void CapIconMgr_ResetLists(void);
 
@@ -4795,18 +4795,18 @@ int dScStage_c::InitResources() {
         dExtShadowModel_c::CleanAll();
         gNextSublevel = -1;
 
-        if (data_0209fc68 != 0) {
+        if (gSessionState != 0) {
             mWaitingForLoad = 1;
         }
     }
 
     if (mWaitingForLoad != 0) {
-        if (func_020308a8() == 0)
+        if (Session_IsHandshakeDone() == 0)
             return -1;
     }
 
     data_02092778 = 0;
-    func_0203b9b4(&data_0209e650.value, func_0203dad4());
+    RandomState_Seed(&gActorRng.value, func_0203dad4());
     gNumVsStarsCollected = 0;
     u32 idx = func_0203dad4() % 6;
     gVsStarSpawnOrder = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
@@ -4963,7 +4963,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     LoadCompressedFileAt(0x9806, subBg2Screen + 0x1000);
 
     if (vsMode != 0) {
-        if (data_0209fc68 != 0) {
+        if (gSessionState != 0) {
             return;
         }
         if (GetOwnerLanguage() == 5) {

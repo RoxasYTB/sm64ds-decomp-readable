@@ -189,7 +189,7 @@ int daObjCtMecha04_c::Behavior() {
                 if (ApproachLinear(mBeltSpeed, mTargetBeltSpeed, 0xcc) != 0 &&
                     DecIfAbove0_Short(&mDirectionTimer) == 0) {
                     unsigned int randomValue =
-                        (u16)((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16);
+                        (u16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 16);
                     /* New direction, held for 0xa + 0x14 * (0..6) ticks. */
                     mDirectionTimer = (s16)(((int)randomValue % 7) * 20 + 10);
                     if (randomValue >= 0x7fff) {

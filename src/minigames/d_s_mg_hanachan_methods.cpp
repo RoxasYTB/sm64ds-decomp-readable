@@ -900,7 +900,7 @@ void dScMgHanachan_c::Wiggler::Retarget(int v) {
     tries++;
     if (saved == &Wiggler::TurnTowardAim && tries < 3) {
         busy = 0;
-        timer = (RandomIntInternal(&data_0209e650.value) & 0x20) + 0x60;
+        timer = (RandomIntInternal(&gActorRng.value) & 0x20) + 0x60;
         if (tries == 1) {
             sub = &Wiggler::TurnTowardAim;
             saved = sub;
@@ -973,13 +973,13 @@ int Hana_PickUnused(int n, int mask) {
         }
     }
 
-    v = (unsigned short)(mask & RandomIntInternal(&data_0209e650.value));
+    v = (unsigned short)(mask & RandomIntInternal(&gActorRng.value));
     if (found)
         v = sHanaPickedLow | (unsigned short)(v & 0xf0);
 
     for (i = 0; i < n; i++) {
         if (v == sHanaUsedIds[i]) {
-            v = (unsigned short)(mask & RandomIntInternal(&data_0209e650.value));
+            v = (unsigned short)(mask & RandomIntInternal(&gActorRng.value));
             if (found)
                 v = sHanaPickedLow | (unsigned short)(v & 0xf0);
             i = -1;
@@ -993,7 +993,7 @@ int Hana_PickUnused(int n, int mask) {
 void Hana_ChooseStarWiggler(int count) {
     int i, j;
     fx32 r;
-    sHanaPickedLow = (short)(RandomIntInternal(&data_0209e650.value) & 0xf);
+    sHanaPickedLow = (short)(RandomIntInternal(&gActorRng.value) & 0xf);
     sHanaPickedCount = (short)count;
     for (i = 0; i < count; i++) {
         r = RAND_FX();
@@ -1324,8 +1324,8 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
         if (timer >= 0)
             return;
         timer = (s16)(RAND_FX_SCALE(0x1e) + 0x3c);
-        randomX = RandomIntInternal(&data_0209e650.value);
-        randomY = RandomIntInternal(&data_0209e650.value);
+        randomX = RandomIntInternal(&gActorRng.value);
+        randomY = RandomIntInternal(&gActorRng.value);
         targetAngle =
             cstd::atan2(((int)((unsigned int)(randomX & 0x7fffffff) >> 19) * 0x100) - seg[1].x,
                         -(((int)((unsigned int)(randomY & 0x7fffffff) >> 19) * 0xc0) - seg[1].y));
@@ -1345,7 +1345,7 @@ void dScMgHanachan_c::Wiggler::StartBounce(int) {
     for (i = 0; i < 5; i++) {
         seg[i].x = RAND_FX() << 8;
         seg[i].y = RAND_FX() * 0xc0;
-        ang[i] = (short)((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10);
+        ang[i] = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
     }
     aim = (short)((ang[0] + ang[1]) >> 1);
     ClampToScreen();
@@ -1394,7 +1394,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
     pos.x = 0;
     pos.y = valY;
 
-    if (RandomIntInternal(&data_0209e650.value) & 0x8000000) {
+    if (RandomIntInternal(&gActorRng.value) & 0x8000000) {
         aim = -0x4000;
         pos.x = 0x80000;
         pos.x += RAND_FX() << 7;
@@ -1493,7 +1493,7 @@ void dScMgHanachan_c::Wiggler::Spawn(int slot, int roundNo) {
     decoy = 1;
     index = slot;
     tries = 0;
-    bob = (short)(RandomIntInternal(&data_0209e650.value) & 0xfff0);
+    bob = (short)(RandomIntInternal(&gActorRng.value) & 0xfff0);
     bobRate = 0x600;
     busy = 0;
     bloom = 0;
@@ -1795,7 +1795,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
         if (ret == 3) {
             sHanaFieldWigglerCount = 0xf;
         } else {
-            unsigned int rnd = RandomIntInternal(&data_0209e650.value) & 0x7fffffff;
+            unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
             sHanaFieldWigglerCount = ((int)(rnd >> 19) * 3 >> 12) + 3;
         }
     }
@@ -1818,7 +1818,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
     }
 
     {
-        unsigned int rnd = RandomIntInternal(&data_0209e650.value) & 0x7fffffff;
+        unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
         int k = (int)(rnd >> 19) * sHanaFieldWigglerCount >> 12;
         mTarget = mWiggler + k;
         mTarget->decoy = 0;

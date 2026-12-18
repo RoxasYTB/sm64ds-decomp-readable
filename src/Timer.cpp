@@ -13,18 +13,18 @@
 #pragma defer_codegen off
 
 /* The shared random state the minigames draw from: a second LevelRng,
-   seeded to 1 like data_0209e650. The constructor is defined inline here
+   seeded to 1 like gActorRng. The constructor is defined inline here
    the way func_0201fec8.cpp defines it. The destructor is only declared,
-   so this file does not emit it: retail registers func_0201973c, the empty
+   so this file does not emit it: retail registers LevelRng_Destroy, the empty
    destructor defined in func_020196cc.cpp. */
-extern "C" void func_0203b9b4(int *p, int v);
+extern "C" void RandomState_Seed(int *p, int v);
 #include "LevelRng.h"
 
 inline LevelRng::LevelRng() {
-    func_0203b9b4(&value, 1);
+    RandomState_Seed(&value, 1);
 }
 
-LevelRng data_0209d4b8;
+LevelRng gMinigameRng;
 Timer gRaceTimer;
 
 s64 Timer::GetTime()

@@ -80,7 +80,7 @@
  *   FX_SinCosTable_ -- NitroSDK's sin/cos table; the bounce squash indexes it
  *     by mBounceAng.
  *   gSaveBlock, gGameMode, gCurrentSublevel, gWaterHeight, gCamera,
- *     data_0209e650, data_020a0edc -- arm9 globals.
+ *     gActorRng, data_020a0edc -- arm9 globals.
  *
  * deslop leftovers:
  * - func_ov102_02149684 stays free: it writes the prize point into a
@@ -888,7 +888,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     if (o == 0) return;
     g = gCamera;
     Vector3 vel(0, 0x11000, 0);
-    rnd = RandomIntInternal(&data_0209e650.value);
+    rnd = RandomIntInternal(&gActorRng.value);
     {
         int vsum = rnd + (g->mAngleY + 0x8000);
         o->mPrevAngle.x = 0;
@@ -1014,10 +1014,10 @@ void daObjHatenaBlock_c::SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed,
         a = dActor_c::Spawn(ACTOR_COIN, 2, *pos, 0, mAreaId, -1);
         if (a != 0) {
             do {
-                rnd = RandomIntInternal(&data_0209e650.value);
+                rnd = RandomIntInternal(&gActorRng.value);
                 dir = (int)((rnd >> 0x10) << 0x1b) >> 0x10;
             } while (dir == prevDir);
-            rnd = RandomIntInternal(&data_0209e650.value);
+            rnd = RandomIntInternal(&gActorRng.value);
             a->mPrevAngle.x = 0;
             q = rnd >> 0x10;
             speed = (speed * (q % 50 + 100)) / 100;

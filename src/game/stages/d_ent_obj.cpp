@@ -59,8 +59,8 @@ int Math_Function_0203b14c(int *p, int target, int a, int b, int c);
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern short data_02082614[];
-extern u8 data_0209fc5c[];
-extern signed char data_0209fc64[];
+extern u8 gSessionSlotPresent[];
+extern signed char gSessionSlotRank[];
 
 /* The model, animation and texture-sequence handles; the loaded file sits
    at .filePtr. */
@@ -252,7 +252,7 @@ void UnknownVsPlayer::MoveChoosePose() {
     BTP_File *textureFile;
     if (data_ov075_0211d380 < 0) {
         data_ov075_0211d380 =
-            data_ov075_0211b524[((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) % 6];
+            data_ov075_0211b524[((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 6];
     }
     if (data_0209b2f0[mPlayerNo] != 0) {
         mModel.SetAnim(*(BCA_File *)data_ov075_0211d3ac.filePtr, 0, 0, 0x1000, 0);
@@ -267,7 +267,7 @@ void UnknownVsPlayer::MoveChoosePose() {
     dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov075_0211d3c4.filePtr, *textureFile);
     mTextureSequence.SetFile(*textureFile, 0, 0x1000, 0);
     {
-        unsigned int randomValue = RandomIntInternal(&data_0209e650.value);
+        unsigned int randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
         mTextureSequence.currFrame = (u16)((randomValue >> 16) % frameCount) << 12;
     }
@@ -386,7 +386,7 @@ int UnknownVsPlayer::IsAtExit() {
  * (movement state 2). */
 void UnknownVsPlayer::GoToExit(int exitX) {
     mModel.SetAnim(*(BCA_File *)data_ov075_0211d384.filePtr, 8, 0x40000000, 0x1000, 0);
-    mWaitTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) + 30) & 15;
+    mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + 30) & 15;
     mExitPos.x = exitX;
     mExitPos.y = 0;
     mExitPos.z = -0x3e8000;
@@ -557,7 +557,7 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
     mTextureSequence.SetFile(*textureFile, 0, 0x1000, 0);
 
     {
-        unsigned randomValue = RandomIntInternal(&data_0209e650.value);
+        unsigned randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
         mTextureSequence.currFrame = (((randomValue >> 16) % (unsigned)frameCount) << 16) >> 4;
     }
@@ -581,7 +581,7 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
  * camera follows: player 2, else 1, else 3, else 0. */
 void dEntObj_c::SendPlayersToExits() {
     int i;
-    unsigned char *present = data_0209fc5c;
+    unsigned char *present = gSessionSlotPresent;
     UnknownVsPlayer *player = mPlayers;
     for (i = 0; i < 4; i++) {
         if (*present != 0) {
@@ -592,11 +592,11 @@ void dEntObj_c::SendPlayersToExits() {
         player++;
     }
 
-    if (data_0209fc5c[2] != 0)
+    if (gSessionSlotPresent[2] != 0)
         mFocusedPlayer = 2;
-    else if (data_0209fc5c[1] != 0)
+    else if (gSessionSlotPresent[1] != 0)
         mFocusedPlayer = 1;
-    else if (data_0209fc5c[3] != 0)
+    else if (gSessionSlotPresent[3] != 0)
         mFocusedPlayer = 3;
     else
         mFocusedPlayer = 0;
@@ -646,7 +646,7 @@ void dEntObj_c::func_ov075_02115134() {
         player->WalkToSlot(GetStandingX(i));
         player++;
     }
-    playerCount = data_0209fc50;
+    playerCount = gSessionPlayerCount;
     previousCount = mPlayerCount;
     if (previousCount > playerCount)
         func_02012790(0x12a);
@@ -674,13 +674,13 @@ void dEntObj_c::SetMarkerPosition(int playerNo) {
  * count. The column-map byte is widened unsigned, unlike the standing table
  * lookup below, and the negative check never fires. */
 int dEntObj_c::GetExitX(int playerNo) {
-    unsigned int count = data_0209fc50;
+    unsigned int count = gSessionPlayerCount;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = (unsigned char)data_0209fc64[playerNo];
+        playerNo = (unsigned char)gSessionSlotRank[playerNo];
         if (playerNo < 0)
             playerNo = 3;
     }
@@ -691,13 +691,13 @@ int dEntObj_c::GetExitX(int playerNo) {
 /* The standing x for player slot playerNo, laid out the same way as the
  * exit table above. Here the signed column-map value -1 selects column 3. */
 int dEntObj_c::GetStandingX(int playerNo) {
-    u32 count = data_0209fc50;
+    u32 count = gSessionPlayerCount;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = data_0209fc64[playerNo];
+        playerNo = gSessionSlotRank[playerNo];
         if (playerNo < 0)
             playerNo = 3;
     }
@@ -783,7 +783,7 @@ int dEntObj_c::Behavior() {
                 position.z = playerPosition->z;
                 mMesh.TouchAt(&position);
             }
-            if (data_0209fc5c[i]) {
+            if (gSessionSlotPresent[i]) {
                 if (player->IsAtExit() == 0)
                     allAtExit = 0;
             }
@@ -791,7 +791,7 @@ int dEntObj_c::Behavior() {
 
         if (mState == STATE_WAIT_FOR_EXIT && allAtExit != 0) {
             for (int j = 0; j < 4; j++) {
-                if (data_0209fc5c[j])
+                if (gSessionSlotPresent[j])
                     mPlayers[j].StartRunOffStage();
             }
             mState = STATE_RUN_OFF_STAGE;
@@ -895,7 +895,7 @@ int dEntObj_c::InitResources() {
     mSuspended = 0;
     mState = STATE_IDLE;
     mFocusedPlayer = 0;
-    mPlayerCount = data_0209fc50;
+    mPlayerCount = gSessionPlayerCount;
     if (mPlayerCount < 1)
         mPlayerCount = 1;
 

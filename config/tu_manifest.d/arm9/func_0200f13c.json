@@ -1,14 +1,14 @@
 {
   "id": "arm9/func_0200f13c",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0200/func_0200f13c.cpp",
-  "promoted_source": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+  "source": "src/system/display/MultiplayerScreens.cpp",
+  "promoted_source": "src/system/display/MultiplayerScreens.cpp",
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous linker run: 0x0200f0bc..0x0200f470, 7 function(s), gapless in config/arm9/delinks.txt. Read from the highest address down: mwccarm emits .text in reverse source order.",
     "SHARED DATA: the loaders index five interleaved per-language file-ID tables in one .data run, and SetNumPlayers writes the player-count byte immediately before them. One object's .data cannot interleave with another's, so the tables, player count and their users share one compiler object.",
-    "GETLANGUAGEINDEX OPENS THE RUN: every per-language table here is indexed by it, and it touches no other state. func_0200f2cc is the display setup the two loaders fill; func_0200f468/func_0200f46c are the two empty frame hooks closing the run before Graphics3D.cpp."
+    "GETLANGUAGEINDEX OPENS THE RUN: every per-language table here is indexed by it, and it touches no other state. MultiplayerScreens_SetUpDisplay is the display setup the two loaders fill; FrameStartHookStub/func_0200f46c are the two empty frame hooks closing the run before Graphics3D.cpp."
   ],
   "sections": [
     {
@@ -31,21 +31,21 @@
       "ordinal": 0
     },
     {
-      "symbol": "func_0200f13c",
+      "symbol": "MultiplayerScreens_LoadMainGraphics",
       "address": "0x0200f13c",
       "size": "0x000000e4",
-      "legacy_source": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "legacy_source": "src/system/display/MultiplayerScreens.cpp",
       "ordinal": 1
     },
     {
-      "symbol": "func_0200f220",
+      "symbol": "MultiplayerScreens_LoadSubGraphics",
       "address": "0x0200f220",
       "size": "0x000000ac",
       "legacy_source": "src/unnamed/arm9/0200/func_0200f220.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "func_0200f2cc",
+      "symbol": "MultiplayerScreens_SetUpDisplay",
       "address": "0x0200f2cc",
       "size": "0x00000184",
       "legacy_source": "src/unnamed/arm9/0200/func_0200f2cc.cpp",
@@ -59,14 +59,14 @@
       "ordinal": 4
     },
     {
-      "symbol": "func_0200f468",
+      "symbol": "FrameStartHookStub",
       "address": "0x0200f468",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/arm9/0200/func_0200f468.c",
       "ordinal": 5
     },
     {
-      "symbol": "func_0200f46c",
+      "symbol": "DisplayInitHookStub",
       "address": "0x0200f46c",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/arm9/0200/func_0200f468.c",
@@ -100,35 +100,35 @@
       "address": "0x0208a10c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
-      "evidence": "u32[5]: per-language sub BG2 character file IDs func_0200f220 loads"
+      "evidence": "u32[5]: per-language sub BG2 character file IDs MultiplayerScreens_LoadSubGraphics loads"
     },
     {
       "symbol": "data_0208a120",
       "address": "0x0208a120",
       "size": "0x14",
       "binding": "STB_GLOBAL",
-      "evidence": "u32[5]: per-language sub OBJ character file IDs func_0200f13c loads"
+      "evidence": "u32[5]: per-language sub OBJ character file IDs MultiplayerScreens_LoadMainGraphics loads"
     },
     {
       "symbol": "data_0208a134",
       "address": "0x0208a134",
       "size": "0x14",
       "binding": "STB_GLOBAL",
-      "evidence": "u32[5]: per-language sub BG3 character file IDs func_0200f220 loads at +0x6000"
+      "evidence": "u32[5]: per-language sub BG3 character file IDs MultiplayerScreens_LoadSubGraphics loads at +0x6000"
     },
     {
       "symbol": "data_0208a148",
       "address": "0x0208a148",
       "size": "0x14",
       "binding": "STB_GLOBAL",
-      "evidence": "u32[5]: per-language main BG2 character file IDs func_0200f13c loads"
+      "evidence": "u32[5]: per-language main BG2 character file IDs MultiplayerScreens_LoadMainGraphics loads"
     },
     {
       "symbol": "data_0208a15c",
       "address": "0x0208a15c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
-      "evidence": "u32[5]: per-language main OBJ character file IDs func_0200f13c loads"
+      "evidence": "u32[5]: per-language main OBJ character file IDs MultiplayerScreens_LoadMainGraphics loads"
     }
   ],
   "bss": [],
@@ -236,7 +236,7 @@
   ],
   "compiler_only_output": [],
   "notes": [
-    "The five player-count/language loader fragments fold into the data-owning TU: GetLanguageIndex, func_0200f2cc, SetNumPlayers and the two empty frame hooks join func_0200f13c/func_0200f220. Reverse source order emits the seven functions ROM-ascending. Oracle-verified 7/7 byte-exact before application.",
+    "The five player-count/language loader fragments fold into the data-owning TU: GetLanguageIndex, MultiplayerScreens_SetUpDisplay, SetNumPlayers and the two empty frame hooks join MultiplayerScreens_LoadMainGraphics/func_0200f220. Reverse source order emits the seven functions ROM-ascending. Oracle-verified 7/7 byte-exact before application.",
     "Hand-assembled, not generated by `tubuild.py create`: tu_map cannot segment arm9/main. The schema follows arm9/Graphics3D.",
     "No ROM name for this file: neither function has an SDK or RTTI name. The file takes its lowest function's name and stays under src/unnamed/arm9/0200 (tools/layout_check.py L3 wants an address stem there) until a name is recovered, as arm9/func_02073300 does. That is why the first function's legacy_source and the promoted source are the same path: tools/tu_promote.py moved the TU to src/unnamed/arm9/0200/unit0200f13c.cpp, and it was renamed onto the retired shard's path after.",
     "Both functions keep C linkage: d_s_entry_methods.cpp and d_s_mb.cpp declare them extern \"C\".",
@@ -248,7 +248,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "scratch-data-verified",
-      "scratch": "build/tu/arm9-func_0200f13c/link (gitignored)",
+      "scratch": "build/tu/arm9-MultiplayerScreens_LoadMainGraphics/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

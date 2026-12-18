@@ -190,11 +190,11 @@ int daCnn_c::CleanupResources() {
    heading. */
 void daCnn_c::PickNextAim() {
     int angleY;
-    mTargetPitch = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16 & 0xfff) + 0x1000);
+    mTargetPitch = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) + 0x1000);
     angleY = mAngle.y;
     do {
         mTargetAngleY = (mHomeAngleY + 0xe000 +
-                         ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16 & 0x3fff));
+                         ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0x3fff));
     } while (AngleDiff(angleY, mTargetAngleY) < 0x800);
 }
 

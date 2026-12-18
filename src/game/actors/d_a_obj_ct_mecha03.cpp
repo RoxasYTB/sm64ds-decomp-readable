@@ -111,7 +111,7 @@ int daObjCtMecha03_c::Behavior() {
                 mSwingSpeed += mSwingAccel * mSwingDir;
             }
             if (data_0209f2c0 == 2 && mSwingSpeed == 0) {
-                u32 roll = RandomIntInternal(&data_0209e650.value);
+                u32 roll = RandomIntInternal(&gActorRng.value);
                 if (roll % 3 != 0)
                     mSwingAccel = 0xd;
                 else

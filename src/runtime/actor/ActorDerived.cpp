@@ -26,7 +26,7 @@ extern "C" {
 /* local extern: no header declares it; the next ROM entry's crash-forward
  * target, called only by the absorbed spin below. */
 }
-extern void func_02013f4c(void);
+extern void RunCrashScreenFrame(void);
 
 /* NitroSDK's inline IME helper (os/common/interrupt.h); returns the previous
  * master enable. File-local: an inline body in a shared header renumbers
@@ -46,7 +46,7 @@ static inline int OS_DisableIrq(void) {
 void FatalSpin::func_02013f28() {
     (void)OS_DisableIrq();
     for (;;)
-        func_02013f4c();
+        RunCrashScreenFrame();
 }
 
 void dBase_c::AfterInitResources(u32 vfSuccess)

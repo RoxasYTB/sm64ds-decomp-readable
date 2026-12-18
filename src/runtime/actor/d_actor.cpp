@@ -187,7 +187,7 @@ void dActor_c::AfterCleanupResources(u32 vfSuccess)
 
 u8 IsAreaShowing(int areaId);
 
-extern int data_0209fc68;
+extern int gSessionState;
 /* nonzero forces the actor to think anyway */
 extern Matrix4x3 gViewMtx;
 /* world -> camera */
@@ -222,7 +222,7 @@ int dActor_c::BeforeBehavior()
         mCamSpacePos.x = 0x7fffffff;
         mCamSpacePos.y = 0x7fffffff;
         mCamSpacePos.z = 0x7fffffff;
-        if (data_0209fc68 == 0 || (mFlags & 0x10000))
+        if (gSessionState == 0 || (mFlags & 0x10000))
             return 0;
     } else {
         if (mClipRadius != 0) {
@@ -253,7 +253,7 @@ int dActor_c::BeforeBehavior()
 
     if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) != 0 ||
         (((mFlags & 9) == 9 || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
-         data_0209fc68 == 0))
+         gSessionState == 0))
         return 0;
 
     mPrevPos.x = mPos.x;
@@ -594,10 +594,10 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
 
         if (actor != 0) {
             do {
-                ang = (s32)(((u32)RandomIntInternal(&data_0209e650.value) >> 16) << 27) >> 16;
+                ang = (s32)(((u32)RandomIntInternal(&gActorRng.value) >> 16) << 27) >> 16;
             } while (ang == prev);
 
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             r >>= 16;
 
             actor->mPrevAngle.x = 0;
@@ -1219,7 +1219,7 @@ void dActor_c::func_0200f760(dCc_c *clsn) {
 /* True only while the actor is off screen (mFlags 0x08), nothing forces it to
    think, and the closest player is at least threshold away. */
 int dActor_c::IsTooFarAwayFromPlayer(fx32 threshold) {
-    if (data_0209fc68 == 0) {
+    if (gSessionState == 0) {
         int offScreen = (mFlags & 8) != 0;
         if (offScreen != 0) {
             if (DistToCPlayer() >= threshold)

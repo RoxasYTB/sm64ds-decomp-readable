@@ -302,9 +302,9 @@ void dScEntry_c::RenderIcons() {
 
 /* recovered: dScEntry_c recolours the border of one VS/wireless entry-menu slot box.
  *
- * G2_GetBG1ScrPtr gives the BG1 screen map and func_02030958 maps the slot index to
+ * G2_GetBG1ScrPtr gives the BG1 screen map and Session_GetSlotOfRank maps the slot index to
  * the entry's palette row. The box for `slot` starts at row 4 + 2n, column 4, with a
- * row pitch of 5 + n rows, where n = 4 - data_0209fc50 (the player count), so the
+ * row pitch of 5 + n rows, where n = 4 - gSessionPlayerCount (the player count), so the
  * entry offset is slot * (32n + 0xa0) + (64n + 0x84).
  *
  * The border is written as four single entries - the left and right columns of rows 1
@@ -322,18 +322,18 @@ void dScEntry_c::RenderIcons() {
 
 extern "C" {
 
-int func_02030958(int val);
+int Session_GetSlotOfRank(int val);
 }
-extern u8 data_0209fc50;
+extern u8 gSessionPlayerCount;
 
 static inline void SetPalette(u16 *entry, u16 pal) {
     *entry = (*entry & 0xfff) | (u16)(pal << 12);
 }
 
 void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
-    int players = data_0209fc50;
+    int players = gSessionPlayerCount;
     u16 *map = (u16 *)G2_GetBG1ScrPtr();
-    u16 pal = func_02030958(slot) + 10;
+    u16 pal = Session_GetSlotOfRank(slot) + 10;
     u16 *p;
     int i;
     int n = 4 - players;
@@ -356,7 +356,7 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
 
 /* recovered: dScEntry_c draws the per-player rows of the VS/wireless entry menu.
  *
- * One row per joined player (data_0209fc50 of them). With d = 4 - players, the rows
+ * One row per joined player (gSessionPlayerCount of them). With d = 4 - players, the rows
  * start at x = data_ov075_0211c6e8[d] and step by 16d + 0x38, which is how the layout
  * spreads two players wider apart than four.
  *
@@ -391,11 +391,11 @@ extern char data_0209ee90[];
 }
 
 static inline int EntryPlayerIndex(int slot) {
-    return func_02030958(slot);
+    return Session_GetSlotOfRank(slot);
 }
 
 void dScEntry_c::RenderPlayerScores() {
-    int count = data_0209fc50;
+    int count = gSessionPlayerCount;
     int stride;
     int tens;
     int hundreds;

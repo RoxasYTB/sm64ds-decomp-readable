@@ -1506,7 +1506,7 @@ extern void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *m, short angle);
 
 extern int NormalizeVec3IfNonZero(Vector3 *v);
 /* The 64-bit squared distance between two points. */
-extern long long func_0203cf94(int *a, int *b);
+extern long long Vec3_DistanceSquared(int *a, int *b);
 }
 
 extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2,
@@ -2898,7 +2898,7 @@ int dCamera_c::IsTargetNearStarMarker() {
     for (i = 0; i < 12; i++) {
         dActor_c *marker = STAR_MARKERS[i];
         if (marker != 0) {
-            if (func_0203cf94(&mTargetPos.x, &marker->mPos.x) < 0x40000000LL) {
+            if (Vec3_DistanceSquared(&mTargetPos.x, &marker->mPos.x) < 0x40000000LL) {
                 return 1;
             }
         }

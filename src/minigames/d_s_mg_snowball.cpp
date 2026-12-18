@@ -104,7 +104,7 @@ extern const u16 sSnowballCourseTiles[33][4] = {
 
 /* A random integer in [0, n): the generator's top 15 bits, scaled. */
 static inline u32 MgRandom(u32 n) {
-    return (((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * n >> 15;
+    return (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * n >> 15;
 }
 extern void DrawOamSprite(OamAttr *attr, int x, int y, struct Matrix2x2 *mtx);
 extern void Mg_SetTopScreenYOffset(int);
@@ -1240,7 +1240,7 @@ void dScMgSnowball_c::ResetScene() {
     static Vector3 sUnitY(0, 0x1000, 0);
 
     mSpinAxis = sUnitY;
-    func_0203ce80(&axis, &mSpinAxis);
+    Vec3_NormalizeTo(&axis, &mSpinAxis);
 
     mSpinQuat[0] = data_02092768.x;
     mSpinQuat[1] = data_02092768.y;
@@ -1294,7 +1294,7 @@ s32 dScMgSnowball_c::Render() {
     light.z = -0xff8;
     light.y = 0;
     light.x = 0;
-    func_0203cd80(&light, -0x2000);
+    Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
 
@@ -1829,7 +1829,7 @@ s32 dScMgSnowball_c::InitResources() {
    two vptr stores (dScMgSingle3DBase_c's, then this class's own, which lands
    on the cartridge's _ZTV15dScMgSnowball_c), the tracker at 0x471c, mModel,
    and the three element arrays through __cxa_vec_ctor (mArray1 and mArray2
-   with Vector2's func_0203d738 / Vector2::~Vector2, mSprays with
+   with Vector2's Vector2_EmptyConstructor / Vector2::~Vector2, mSprays with
    SnowSpray's pair), in the order ~dScMgSnowball_c unwinds them. */
 dScMgSnowball_c::dScMgSnowball_c() : mBallBmd(0) {}
 
@@ -2123,7 +2123,7 @@ void dScMgSnowball_c::Bit_InitAll() {
 
     for (j = 0; j < BIT_NUM; j++) {
         mBits[j].x = MgRandom(32) << 15;
-        r = RandomIntInternal(&data_0209d4b8.value);
+        r = RandomIntInternal(&gMinigameRng.value);
         q = (((r >> 16) & 0x7fff) * 0x18) >> 15;
         mBits[j].y = mScroll.y - 0x8000 + (q << 15);
         mBits[j].active = 1;
@@ -2131,7 +2131,7 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[j].kind = 0;
         mBits[j].driftState = 0;
         mBits[j].spriteA = MgRandom(5);
-        r = RandomIntInternal(&data_0209d4b8.value);
+        r = RandomIntInternal(&gMinigameRng.value);
         v = mBits[j].spriteA + ((((r >> 16) & 0x7fff) * 4) >> 15) + 1;
         v = v & 0xff;
         if (v >= 5)

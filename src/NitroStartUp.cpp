@@ -7,7 +7,7 @@
 extern "C" {
 
 /* local extern: no header declares these two game functions yet
-   (src/PutStartupNewlines.c, src/unnamed/arm9/0201/func_02019dfc.cpp). */
+   (src/PutStartupNewlines.c, src/system/boot/MainLoop.cpp). */
 extern void PutStartupNewlines(void);
 extern void RegisterCardPulledOutCallback(void);
 

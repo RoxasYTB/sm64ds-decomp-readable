@@ -223,7 +223,7 @@ extern void DecompressLZ16(void *src, void *dst);
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern int gFrameStep;
-extern void func_0203b9b4(int *p, int v);
+extern void RandomState_Seed(int *p, int v);
 }
 extern void func_020127a4(int a, int b, int c, int d);
 
@@ -1453,7 +1453,7 @@ int dScMgCoin_c::InitResources() {
 /* The base constructor and the vptr store are the compiler's; the body is
    the one member that needs construction. */
 inline dScMgCoin_c::dScMgCoin_c() {
-    func_0203b9b4(&mSeed, 1);
+    RandomState_Seed(&mSeed, 1);
 }
 
 /* Reconstructed source-style name: SM64DS proves dScMgCoin_c through RTTI,

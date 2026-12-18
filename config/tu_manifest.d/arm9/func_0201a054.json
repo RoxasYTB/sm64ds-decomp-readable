@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0201a054",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0201/func_0201a054.cpp",
-  "promoted_source": "src/unnamed/arm9/0201/func_0201a054.cpp",
+  "source": "src/system/boot/InitGame.cpp",
+  "promoted_source": "src/system/boot/InitGame.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -23,16 +23,16 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_0201a054v",
+      "symbol": "_Z8InitGamev",
       "address": "0x0201a054",
       "size": "0x168",
-      "legacy_source": "src/unnamed/arm9/0201/func_0201a054.cpp",
+      "legacy_source": "src/system/boot/InitGame.cpp",
       "ordinal": 0
     }
   ],
   "data": [
     {
-      "symbol": "data_0208ee50",
+      "symbol": "sSaveMagic",
       "address": "0x0208ee50",
       "size": "0xc",
       "binding": "STB_GLOBAL",

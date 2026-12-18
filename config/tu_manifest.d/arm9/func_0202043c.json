@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0202043c",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0202/func_0202043c.cpp",
-  "promoted_source": "src/unnamed/arm9/0202/func_0202043c.cpp",
+  "source": "src/system/oam/OamAnimation_Restart.cpp",
+  "promoted_source": "src/system/oam/OamAnimation_Restart.cpp",
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -28,14 +28,14 @@
   ],
   "functions": [
     {
-      "symbol": "func_0202043c",
+      "symbol": "OamAnimation_Restart",
       "address": "0x0202043c",
       "size": "0x10",
       "legacy_source": "src/unnamed/arm9/0202/func_0202043c.c",
       "ordinal": 0
     },
     {
-      "symbol": "__sinit_func_0202043c.cpp",
+      "symbol": "__sinit_OamAnimation_Restart.cpp",
       "address": "0x02074e80",
       "size": "0x4",
       "legacy_source": "src/unnamed/arm9/0207/__sinit_02074e80.c",
@@ -46,7 +46,7 @@
   "bss": [],
   "init": [
     {
-      "symbol": "__sinit_func_0202043c.cpp",
+      "symbol": "__sinit_OamAnimation_Restart.cpp",
       "address": "0x02074e80",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -55,11 +55,11 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_func_0202043c.cpp",
+      "symbol": ".p__sinit_OamAnimation_Restart.cpp",
       "address": "0x02086b84",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "constructor-table word for __sinit_func_0202043c.cpp, the slot before d_s_stage_methods.cpp"
+      "evidence": "constructor-table word for __sinit_OamAnimation_Restart.cpp, the slot before d_s_stage_methods.cpp"
     }
   ],
   "compiler_only_output": [
@@ -73,13 +73,13 @@
   "defined_symbol_renames": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_func_0202043c.cpp",
+      "symbol": "__sinit_OamAnimation_Restart.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; the configured symbol at 0x02074e80 is global"
     },
     {
-      "symbol": ".p__sinit_func_0202043c.cpp",
+      "symbol": ".p__sinit_OamAnimation_Restart.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; the configured symbol at 0x02086b84 is global"
@@ -91,7 +91,7 @@
       "source": "0x02086b84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_func_0202043c.cpp",
+      "symbol": "__sinit_OamAnimation_Restart.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074e80"
@@ -106,7 +106,7 @@
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/arm9-func_0202043c/func_0202043c.o (gitignored)",
+    "object": "build/tu/arm9-OamAnimation_Restart/func_0202043c.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 2,
     "functions_declared": 2,
@@ -134,7 +134,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "scratch-data-verified",
-      "scratch": "build/tu/arm9-func_0202043c/link (gitignored)",
+      "scratch": "build/tu/arm9-OamAnimation_Restart/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

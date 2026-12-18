@@ -1233,12 +1233,12 @@ void daKrb_c::UpdateWalk() {
 
             if (mHeadingHoldTimer != 0) {
                 mHeadingHoldTimer--;
-            } else if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 3) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 3) {
                 mTargetAngleY =
-                    mPrevAngle.y + (s16)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+                    mPrevAngle.y + (s16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
                 mHeadingHoldTimer = 100;
             } else {
-                mTargetAngleY = ((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+                mTargetAngleY = ((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
                 BeginJump();
             }
         }
@@ -1331,7 +1331,7 @@ void daKrb_c::UpdateMinionWalk() {
             } else {
                 if (DecIfAbove0_Short(reinterpret_cast<unsigned short *>(&mWanderRerollTimer)) ==
                     0) {
-                    rnd = RandomIntInternal(&data_0209e650.value);
+                    rnd = RandomIntInternal(&gActorRng.value);
                     mWanderRerollTimer = ((rnd >> 0x1b) + 30);
                     mInitAngleY = (rnd >> 0x10);
                 }

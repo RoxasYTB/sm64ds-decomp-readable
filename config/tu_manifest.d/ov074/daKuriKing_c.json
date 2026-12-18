@@ -3861,10 +3861,10 @@
     {
       "symbol": "_ZN7Vector3C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d384",
+      "canonical_symbol": "Vector3_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d384",
-      "reason": "Native Vector3 arrays preserve the retail constructor callback func_0203d384, element size 12 and counts 3; destructor remains _ZN7Vector3D1Ev."
+      "reason": "Native Vector3 arrays preserve the retail constructor callback Vector3_EmptyConstructor, element size 12 and counts 3; destructor remains _ZN7Vector3D1Ev."
     }
   ],
   "production_mode": "intact-object",

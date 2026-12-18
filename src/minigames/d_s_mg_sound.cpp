@@ -41,7 +41,7 @@ struct PmfEntry {
     Pmf pmf;
 };
 
-#define RND (((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff)
+#define RND (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff)
 
 
 extern "C" {

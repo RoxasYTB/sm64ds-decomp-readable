@@ -10,12 +10,12 @@
 // normalise-and-round step; the special cases (zero, denormal, infinity, NaN) are
 // straight-line tails rather than branches out of a compiled control-flow graph.
 //
-// Every exceptional path reads the FP status word through func_0207322c and, when the
+// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
 // matching trap is enabled, leaves through func_0206dd7c or func_0206dcd4 with a packed
 // exception code. Those `bl` sites and the five pool words are its only references
 // outside the body. The six eors after the pool are the fallthrough into func_01ff8e10.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern double func_0206dd7c(double a, int op);
 extern double func_0206dcd4(double a, double b, int op);
 
@@ -80,7 +80,7 @@ _L0a0:
     ldmeqia sp!, {r4, r5, r6, r7, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -220,7 +220,7 @@ _L2bc:
     b _L054
 _L2dc:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r2, [r2]
@@ -255,7 +255,7 @@ _L2dc:
     ldmeqia sp!, {r4, r5, r6, r7, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -334,7 +334,7 @@ _L46c:
     ldmneia sp!, {r4, r5, r6, r7, lr}
     bxne lr
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -347,7 +347,7 @@ _L46c:
     bx lr
 _L4bc:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -366,7 +366,7 @@ _L4f4:
     mov r1, lr
     mov r0, #0
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -387,7 +387,7 @@ _L548:
     mov r1, lr
     mov r0, #0
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -408,7 +408,7 @@ _L548:
     bx lr
 _L5a0:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]

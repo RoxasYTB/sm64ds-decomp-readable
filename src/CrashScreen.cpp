@@ -37,33 +37,33 @@ extern u16 gCurrentSpawnID;
 extern u8 gBaseCreationState;
 extern unsigned int gLastUsedFileID;
 extern int data_020a0f38;
-extern char data_0208e538[];
+extern char sCrashTimeTemplate[];
 /* These seven are contiguous and nondecreasing in size, so they survive
    mwccarm's .data sort. The format strings on either side do not. */
-char data_0208e548[4] = "EF ";
-char data_0208e54c[16] = "StageNo %2d:%s";
-char data_0208e55c[16] = "PlayerID %1d";
-char data_0208e56c[16] = "LayerNo  %1d";
-char data_0208e57c[16] = "RoomNo   %1d";
-char data_0208e58c[16] = "LoopProc %1u:%s";
-char data_0208e59c[20] = "ProfName %u:%u:%s";
-extern char data_0208e5b0[], data_0208e5c0[], data_0208e5d4[], data_0208e5e4[];
-extern char data_0208e5f0[], data_0208e5fc[], data_0208e608[], data_0208e610[];
-extern char data_0208e624[], data_0208e634[], data_0208e648[], gBuildTimeString[];
+char sCrashHeaderString[4] = "EF ";
+char sCrashStageNoFormat[16] = "StageNo %2d:%s";
+char sCrashPlayerIdFormat[16] = "PlayerID %1d";
+char sCrashLayerNoFormat[16] = "LayerNo  %1d";
+char sCrashRoomNoFormat[16] = "RoomNo   %1d";
+char sCrashLoopProcFormat[16] = "LoopProc %1u:%s";
+char sCrashProfNameFormat[20] = "ProfName %u:%u:%s";
+extern char sCrashFileIdFormat[], sCrashIrqFormat[], sCrashWfsStatFormat[], sCrashRegisterFormat[];
+extern char sCrashSpsrFormat[], sCrashCp15Format[], sCrashNameValueFormat[], sCrashRootHeapFormat[];
+extern char sCrashRootHeapBrokenString[], sCrashGameHeapFormat[], sCrashGameHeapBrokenString[], gBuildTimeString[];
 
 typedef struct {
     char c[52];
 } Buf52;
-extern Buf52 data_0208e504;
+extern Buf52 sCrashRegisterNames;
 
-u8 data_0209cdcc;
-u8 data_0209cdd0;
+u8 gCrashScreenUnlockStep;
+u8 gCrashScreenShown;
 char *data_0209cdd4;
 int data_0209cdd8;
 int *gSavedRegisterValues;
 int data_0209cde0;
-u32 data_0209cde4;
-char data_0209cde8[0x100];
+u32 gCrashScreenPreviousKeys;
+char gCrashScreenPrintBuffer[0x100];
 
 extern "C" void nds_print(unsigned short *dst, const char *str) {
     while (*str != 0) {
@@ -72,8 +72,8 @@ extern "C" void nds_print(unsigned short *dst, const char *str) {
 }
 
 extern "C" void nds_vprintf(unsigned short *dst, const char *fmt, char *args) {
-    vsnprintf(data_0209cde8, 256, fmt, args);
-    nds_print(dst, data_0209cde8);
+    vsnprintf(gCrashScreenPrintBuffer, 256, fmt, args);
+    nds_print(dst, gCrashScreenPrintBuffer);
 }
 
 extern "C" void nds_printf(unsigned short *dst, const char *fmt, ...) {
@@ -122,80 +122,80 @@ void ShowCrashScreen(void) {
     int rr;
     int cc;
 
-    nds_printt(scr + 0x2f4, data_0208e538, (u32)func_020427c4());
-    nds_print(scr, data_0208e548);
+    nds_printt(scr + 0x2f4, sCrashTimeTemplate, (u32)func_020427c4());
+    nds_print(scr, sCrashHeaderString);
     nds_print(scr + 3, gBuildTimeString);
     cc = gCurrentSublevel;
-    nds_printf(scr + 0x20, data_0208e54c, cc, GetStageDebugName());
-    nds_printf(scr + 0x40, data_0208e55c, gCurrentEntranceId);
-    nds_printf(scr + 0x60, data_0208e56c, gCurrentStarId);
-    nds_printf(scr + 0x80, data_0208e57c, gCurrentAreaId);
+    nds_printf(scr + 0x20, sCrashStageNoFormat, cc, GetStageDebugName());
+    nds_printf(scr + 0x40, sCrashPlayerIdFormat, gCurrentEntranceId);
+    nds_printf(scr + 0x60, sCrashLayerNoFormat, gCurrentStarId);
+    nds_printf(scr + 0x80, sCrashRoomNoFormat, gCurrentAreaId);
 
     rr = fManager_c::m_nowLoopProc;
     if (rr != 0 && rr < 6)
-        nds_printf(scr + 0xc0, data_0208e58c, rr, ProcessList::func_020441bc(rr));
+        nds_printf(scr + 0xc0, sCrashLoopProcFormat, rr, ProcessList::func_020441bc(rr));
 
     hp = (data_020a4b68 != 0) ? ((fLiNdBaPr_c *)data_020a4b68)->owner->actorID : *&gCurrentSpawnID;
     if (hp != 0xffff) {
         int bb = gBaseCreationState;
-        nds_printf(scr + 0xe0, data_0208e59c, hp, bb, GetActorDebugName(hp));
+        nds_printf(scr + 0xe0, sCrashProfNameFormat, hp, bb, GetActorDebugName(hp));
     }
 
     if (gLastUsedFileID != 0)
-        nds_printf(scr + 0x100, data_0208e5b0, gLastUsedFileID);
+        nds_printf(scr + 0x100, sCrashFileIdFormat, gLastUsedFileID);
 
     {
         u32 dispb = REG_IF;
         u32 dispa = REG_IE;
-        nds_printf(scr + 0x140, data_0208e5c0, dispa, dispb);
+        nds_printf(scr + 0x140, sCrashIrqFormat, dispa, dispb);
     }
 
     if (data_020a0f38 != 0)
-        nds_printf(scr + 0x160, data_0208e5d4, data_020a0f38);
+        nds_printf(scr + 0x160, sCrashWfsStatFormat, data_020a0f38);
 
     {
         int *regs = gSavedRegisterValues;
         if (regs != 0) {
-            Buf52 buf = data_0208e504;
+            Buf52 buf = sCrashRegisterNames;
             int i;
             int *tail;
             {
                 i = 0;
                 if (i < 17)
                     do {
-                        nds_printf(scr + (i + 3) * 0x20 + 0x14, data_0208e5e4, &buf.c[i * 3],
+                        nds_printf(scr + (i + 3) * 0x20 + 0x14, sCrashRegisterFormat, &buf.c[i * 3],
                                    regs[i]);
                         i++;
                     } while (i < 17);
             }
             tail = gSavedRegisterValues + 0x19;
-            nds_printf(scr + 0x294, data_0208e5f0, tail[0]);
-            nds_printf(scr + 0x2b4, data_0208e5fc, tail[1]);
+            nds_printf(scr + 0x294, sCrashSpsrFormat, tail[0]);
+            nds_printf(scr + 0x2b4, sCrashCp15Format, tail[1]);
         }
     }
 
     if (data_0209cde0 != 0) {
-        nds_printf(scr + 0x1e0, data_0208e608, data_0209cde0, data_0209cdd8);
+        nds_printf(scr + 0x1e0, sCrashNameValueFormat, data_0209cde0, data_0209cdd8);
         nds_print(scr + 0x200, data_0209cdd4);
     }
 
     if (Memory::rootHeapPtr->Intact()) {
         int mx = Memory::rootHeapPtr->MaxAllocationUnitSize();
-        nds_printf(scr + 0x280, data_0208e610, ((int)Memory::rootHeapPtr->heapSize - mx) / 1024,
+        nds_printf(scr + 0x280, sCrashRootHeapFormat, ((int)Memory::rootHeapPtr->heapSize - mx) / 1024,
                    mx / 1024);
     } else {
-        nds_print(scr + 0x280, data_0208e624);
+        nds_print(scr + 0x280, sCrashRootHeapBrokenString);
     }
 
     if (GAME_HEAP_PTR->Intact()) {
         int mx = GAME_HEAP_PTR->MaxAllocationUnitSize();
-        nds_printf(scr + 0x2a0, data_0208e634, ((int)GAME_HEAP_PTR->heapSize - mx) / 1024,
+        nds_printf(scr + 0x2a0, sCrashGameHeapFormat, ((int)GAME_HEAP_PTR->heapSize - mx) / 1024,
                    mx / 1024);
     } else {
-        nds_print(scr + 0x280, data_0208e648);
+        nds_print(scr + 0x280, sCrashGameHeapBrokenString);
     }
 
-    data_0209cdd0 = 1;
+    gCrashScreenShown = 1;
 }
 
 void ResetCrashScreen(void) {
@@ -221,7 +221,7 @@ void InitCrashScreen(void) {
     GXS_DispOff();
 }
 
-void func_02013f4c(void) {
+void RunCrashScreenFrame(void) {
     u32 cur;
     u32 old;
     u8 sel;
@@ -229,45 +229,45 @@ void func_02013f4c(void) {
 
     raw = PAD_Read();
     cur = raw & PAD_KEYPORT_MASK;
-    old = data_0209cde4;
-    data_0209cde4 = cur;
+    old = gCrashScreenPreviousKeys;
+    gCrashScreenPreviousKeys = cur;
     old = cur & (old ^ cur);
-    sel = data_0209cdcc;
+    sel = gCrashScreenUnlockStep;
 
     switch (sel) {
     case 0:
         if (old & PAD_BUTTON_DEBUG)
-            data_0209cdcc = 5;
+            gCrashScreenUnlockStep = 5;
         if (cur == (PAD_BUTTON_L | PAD_BUTTON_R | PAD_KEY_LEFT | PAD_BUTTON_A))
-            data_0209cdcc++;
+            gCrashScreenUnlockStep++;
         break;
     case 1:
         if (cur == 0)
-            data_0209cdcc = sel + 1;
+            gCrashScreenUnlockStep = sel + 1;
         break;
     case 2:
         if (cur & ~(PAD_KEY_DOWN | PAD_BUTTON_B)) {
-            data_0209cdcc = 0;
+            gCrashScreenUnlockStep = 0;
             break;
         }
         if (cur == (PAD_KEY_DOWN | PAD_BUTTON_B))
-            data_0209cdcc = sel + 1;
+            gCrashScreenUnlockStep = sel + 1;
         break;
     case 3:
         if (cur == 0)
-            data_0209cdcc = sel + 1;
+            gCrashScreenUnlockStep = sel + 1;
         break;
     case 4:
         if (cur & ~(PAD_BUTTON_START | PAD_BUTTON_SELECT)) {
-            data_0209cdcc = 0;
+            gCrashScreenUnlockStep = 0;
             break;
         }
         if (cur == (PAD_BUTTON_START | PAD_BUTTON_SELECT))
-            data_0209cdcc = sel + 1;
+            gCrashScreenUnlockStep = sel + 1;
         break;
     case 5:
         InitCrashScreen();
-        data_0209cdcc++;
+        gCrashScreenUnlockStep++;
     case 6:
         ShowCrashScreen();
         if ((cur & (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)) ==

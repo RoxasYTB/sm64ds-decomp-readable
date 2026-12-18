@@ -4,9 +4,9 @@
 /*
  * Types of the MWCC C++ runtime, the role MSL's MWCPlusLib.h plays: the
  * element ctor/dtor pointers the array helpers take (__cxa_vec_new,
- * __cxa_vec_ctor, __cxa_vec_cleanup, func_02073300, func_02073534) and the
- * exception index table the EH runtime searches (func_02071844,
- * func_02072dac, func_02072ed0). The type names are this tree's; MSL's own
+ * __cxa_vec_ctor, __cxa_vec_cleanup, DestroyArrayElements, DestroyPartialArray) and the
+ * exception index table the EH runtime searches (EH_GetIndexTableBounds,
+ * EH_FindActionTable, EH_SearchIndexTable). The type names are this tree's; MSL's own
  * spellings are not recorded in the cartridge.
  *
  * Plain C, shared by the C++ array helpers and the C EH runtime files. The
@@ -30,7 +30,7 @@ void __cxa_vec_ctor(void *, unsigned int, unsigned int, ctor_t, dtor_t);
 
 /* An exception index entry: start address, size with the inline flag in
  * bit 0, then the action table, or the table itself when inline (see
- * func_02072dac). */
+ * EH_FindActionTable). */
 struct EHIndexEntry {
     unsigned int start;
     unsigned int sizeFlags;
@@ -38,7 +38,7 @@ struct EHIndexEntry {
 };
 
 /* The action-table cursor also carries the index bounds filled by
- * func_02071844. func_02072dac uses the first three words as the cursor and
+ * EH_GetIndexTableBounds. EH_FindActionTable uses the first three words as the cursor and
  * writes indexBegin/indexEnd at +0x0c/+0x10. */
 typedef struct ActionIterator {
     int mFuncStart;                  /* 0x00 */

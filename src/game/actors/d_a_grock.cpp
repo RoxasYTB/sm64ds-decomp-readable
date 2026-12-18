@@ -299,7 +299,7 @@ int daGrock_c::Behavior() {
                 mSpawnCount++;
                 mStateTimer = 0;
                 Vector3_16 rot = mPrevAngle;
-                rnd = RandomIntInternal(&data_0209e650.value);
+                rnd = RandomIntInternal(&gActorRng.value);
                 rot.y = rot.y + (rnd >> 16) % 0xc00;
                 if (mType == kGrockStarSpawner && mSpawnCount >= 5 && mStarRockOut == 0) {
                     daGrock_c *child;

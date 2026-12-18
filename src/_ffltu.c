@@ -10,7 +10,7 @@
 // value with the top bit set is already in range at the 0x9e exponent bias (127 + 31).
 // From there it runs the same tail its signed twin does: the eight bits shifted out of
 // the bottom are captured in r2, and if any of them are set the result is inexact, so it
-// reads the FP status word through func_0207322c, sets the inexact flag, and then picks a
+// reads the FP status word through __rt_fp_status_addr, sets the inexact flag, and then picks a
 // rounding direction from the mode bits -- round-to-nearest with ties to even (the
 // `ands r1, r2, #0x7f` / `andeqs r1, r0, #1` pair), toward +infinity, or toward zero.
 //
@@ -33,7 +33,7 @@
 // The argument registers are pushed across the call as they are in every other routine in
 // this block, which is the tell that these are one hand-written assembly file.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 
 asm float _ffltu(unsigned int value)
 {
@@ -51,7 +51,7 @@ _L01c:
     orr r0, r0, r3, lsl #23
     bxeq lr
     stmdb sp!, {r0, r2, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r1, r0
     ldmia sp!, {r0, r2, r3, ip, lr}
     ldr r3, [r1]

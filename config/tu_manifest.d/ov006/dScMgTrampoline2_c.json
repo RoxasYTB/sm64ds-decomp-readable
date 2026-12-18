@@ -1646,10 +1646,10 @@
     {
       "symbol": "_ZN7Vector2C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d738",
+      "canonical_symbol": "Vector2_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d738",
-      "reason": "TrmpItem's constructor builds Vector2 mUnusedVec[5] at +0x1a8 (stride 8) through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c)."
+      "reason": "TrmpItem's constructor builds Vector2 mUnusedVec[5] at +0x1a8 (stride 8) through __cxa_vec_ctor with Vector2_EmptyConstructor as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c)."
     },
     {
       "symbol": "_ZN7Vector2D1Ev",
@@ -1680,7 +1680,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z14ApproachLinearRiii' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123bf4; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'TrmpItem_UpdateAll' differs between the legacy file that used to hold func_ov006_02123bf4 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review. Reconciled in favour of the alternate, void(void): the callee at 0x020cedf0 never reads r0 on entry -- it clears r4, loads a count and an array base from its own literal pool and sweeps them at stride 0x1d0, the same parameterless shape as its neighbour Trmp2Mario_UpdateAll. The kept spelling 'daPly_c *TrmpItem_UpdateAll(void *c)' byte-matched at 0x02123bf4 only incidentally, because the incoming 'c' is still live in r0 across the 'mov r4, r0' that precedes the bl. Both call sites now use the void(void) contract and the false 'daPly_c' shadow struct is gone.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z14ApproachLinearRiii' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0203cc28' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_RotateZ' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'TrmpItem_Spawn' differs between the legacy file that used to hold func_ov006_02123428 and the one that held func_ov006_02123cb4; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MIi_CpuClear16' differs between the legacy file that used to hold func_ov006_02122e20 and the one that held func_ov006_02124088; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012718' differs between the legacy file that used to hold _ZN18dScMgTrampoline2_c16OnGraphCallback0Ev and the one that held func_ov006_02124088; kept the first, the other is commented out for review",

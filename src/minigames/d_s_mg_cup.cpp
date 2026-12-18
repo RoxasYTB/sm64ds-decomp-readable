@@ -280,7 +280,7 @@ void dScMgCup_c::UpdateAnim(int cupIndex) {
 }
 
 void dScMgCup_c::SetupSwap() {
-    u32 rnd = RandomIntInternal(&data_0209e650.value);
+    u32 rnd = RandomIntInternal(&gActorRng.value);
     u32 bits = rnd >> 0x10;
     int speedIndex;
     int swapPair;
@@ -307,7 +307,7 @@ void dScMgCup_c::SetupSwap() {
     mShuffleAngle = 0;
 
     if ((mRoundRow == 7 && mSwapsRemaining == mFakeOutAt) ||
-        (mRoundRow >= 7 && (((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) & 7) == 0))
+        (mRoundRow >= 7 && (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 7) == 0))
         mFakeOut = 1;
     else
         mFakeOut = 0;
@@ -507,7 +507,7 @@ void dScMgCup_c::StateShuffle() {
                 mTimer = 30;
                 mState = 3;
             } else {
-                u32 delayRoll = RandomIntInternal(&data_0209e650.value);
+                u32 delayRoll = RandomIntInternal(&gActorRng.value);
                 mTimer = (delayRoll >> 8) % 24 + 1;
                 mState = 1;
             }
@@ -609,7 +609,7 @@ void dScMgCup_c::StateSetup() {
     if (score < 0xa) {
         mRoundRow = (unsigned char)score;
     } else {
-        rnd = RandomIntInternal(&data_0209e650.value);
+        rnd = RandomIntInternal(&gActorRng.value);
         randomUpper = rnd >> 16;
         roundRow = (randomUpper % 5) + 5;
         mRoundRow = (unsigned char)roundRow;
@@ -618,7 +618,7 @@ void dScMgCup_c::StateSetup() {
     mSwapsRemaining = sCupRoundTable[mRoundRow].swaps;
 
     if (score > 3) {
-        rnd = RandomIntInternal(&data_0209e650.value);
+        rnd = RandomIntInternal(&gActorRng.value);
         if (rnd & 1) {
             mTargetContent = 1;
         } else {
@@ -636,7 +636,7 @@ void dScMgCup_c::StateSetup() {
     mShuffleSound = 0;
     FreeGfxSlotsById(0x1d);
 
-    rnd = RandomIntInternal(&data_0209e650.value);
+    rnd = RandomIntInternal(&gActorRng.value);
     fakeOutSwap = (rnd % 10) + 1;
     mFakeOutAt = (unsigned char)fakeOutSwap;
 

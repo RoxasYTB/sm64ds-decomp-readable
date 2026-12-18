@@ -38,7 +38,7 @@ extern dFdBrightness_c *gSceneFader;
 /* Whether the boot job InitResources starts has finished. d_s_boot's own
    .bss; only InitResources and Behavior read it. */
 extern u8 sBootJobDone;
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern int gFrameStep;
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
@@ -68,9 +68,9 @@ enum BootMenuState {
  * BG/OBJ on both screens, brings up a text-mode main BG and three sub BGs,
  * decompresses the same 0x020918c4 tile set into both screens' character
  * memory with the 0x020914e0 palette, starts the boot countdown at 0x3c
- * frames, and starts the background job func_0201a244(func_0201a2f8, ...).
+ * frames, and starts the background job AsyncJob_Start(RunBootJob, ...).
  * Its return value, 1 when the job already ran synchronously, seeds
- * sBootJobDone; Behavior polls func_0201a1bc until the job has finished and
+ * sBootJobDone; Behavior polls AsyncJob_IsDone until the job has finished and
  * then loads the message text.
  *
  * The register writes use include/nitro/hw/registers.h's names (DISPCNT,
@@ -141,11 +141,11 @@ s32 dScBoot_c::InitResources() {
     mButtonFlashTimer = 0;
     mInputLockTimer = 0;
     gFrameStep = 1;
-    func_020233f4();
+    ClearDebugFontLoaded();
 
     gSceneColorFader.color = 0x7fff;
     Sound::Play2D(4, 0);
-    sBootJobDone = func_0201a244(func_0201a2f8, 0, 0xf, 0, 0x1000);
+    sBootJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
     return 1;
 }
 
@@ -161,11 +161,11 @@ s32 dScBoot_c::Behavior() {
     int frameStep;
 
     frameStep = gFrameStep;
-    keysHeld = data_020a0e58[gActivePlayerSlot].held;
-    keysPressed = data_020a0e58[gActivePlayerSlot].pressed;
+    keysHeld = gPadData[gActivePlayerSlot].held;
+    keysPressed = gPadData[gActivePlayerSlot].pressed;
 
     if (sBootJobDone == 0) {
-        sBootJobDone = func_0201a1bc();
+        sBootJobDone = AsyncJob_IsDone();
         if (sBootJobDone == 0) {
             if (mFadeTimer > frameStep * 2) {
                 mFadeTimer -= frameStep;

@@ -505,7 +505,7 @@ int daKpaTail_c::Behavior()
  * model. */
 int daKpa_c::Behavior()
 {
-    RandomIntInternal(&data_0209e650.value);
+    RandomIntInternal(&gActorRng.value);
     mTargetPlayer = ClosestPlayer();
     if (mTargetPlayer != 0) {
         mAngleToTarget = Vec3_HorzAngle(&mPos, &mTargetPlayer->mPos);
@@ -1047,7 +1047,7 @@ void daKpa_c::BitdwActions() {
     } else {
         this->mPickToggle = 0;
         if (this->mSkipIdleRoll == 0) {
-            unsigned int v = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10;
+            unsigned int v = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
             if (v % 10 == 0)
                 this->mState = BOWSER_STATE_PLAY_ANIM_0F;
             else
@@ -1076,7 +1076,7 @@ void daKpa_c::BitfsActions() {
     if (this->mPickToggle == 0) {
         if ((this->mCondFlags & BOWSER_COND_FACING_TARGET) != 0) {
             if (this->DistToCPlayer() < 0x514000) {
-                m = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10;
+                m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
                 if (m < this->mVanishChance) {
                     this->mState = BOWSER_STATE_VANISH_DASH;
                     if (this->mVanishChance > 3)
@@ -1090,7 +1090,7 @@ void daKpa_c::BitfsActions() {
             } else {
                 this->mState = BOWSER_STATE_CHARGE;
                 if (this->mDistToCenter > 0x1f4000 && this->mDistToCenter < 0x5dc000) {
-                    m = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10;
+                    m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
                     if (m < 5)
                         this->mState = BOWSER_STATE_JUMP;
                 }
@@ -1117,16 +1117,16 @@ void daKpa_c::BitsActionList() {
     dActor_c *a = this;
     if (this->mCondFlags & BOWSER_COND_FACING_TARGET) {
         if (a->DistToCPlayer() < 0x3e8000) {
-            if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 < 4) {
+            if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 4) {
                 this->mState = BOWSER_STATE_FIREBALLS;
-            } else if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 < 8) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 8) {
                 this->mState = BOWSER_STATE_FIRE_BREATH;
             } else {
                 this->mState = BOWSER_STATE_ANIM_CHAIN;
             }
             this->mFireTimer = 0;
             this->mAnimSpeed = 0x1000;
-        } else if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 < 5) {
+        } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 5) {
             this->mState = BOWSER_STATE_JUMP;
         } else {
             this->mState = BOWSER_STATE_CHARGE;
@@ -1409,12 +1409,12 @@ void daKpa_c::ActSpitFireIntoSky() {
             pos.z += FX_CosIdx((u16)mPrevAngle.y >> 4) * 0xc8;
             if (frame >= 0xf && frame < 0x14) {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
-                                ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % 10 << 10 |
+                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 |
                                     0x11,
                                 pos, &mPrevAngle, mAreaId, -1);
             } else {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
-                                ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % 10 << 10 | 1,
+                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 | 1,
                                 pos, &mPrevAngle, mAreaId, -1);
             }
         }
@@ -1678,7 +1678,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
     if (this->mTimer == 0) {
         daPly_c *player = this->mTargetPlayer;
         if (player == 0 || player->GetHealth() > 4) {
-            u32 rnd = RandomIntInternal(&data_0209e650.value);
+            u32 rnd = RandomIntInternal(&gActorRng.value);
             u32 hi = rnd >> 16;
             u32 m = hi % 10u;
             this->mFireballShots = (char)((m % 3u) + 1);

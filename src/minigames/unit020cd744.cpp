@@ -221,13 +221,13 @@ void TrmpItem::MotionSpinHover() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    func_0203cc28(&mForward, 0x100);
-    func_0203ce80(&normalCopy, &mForward);
+    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
     mSide.y = tangent.y;
     mSide.z = tangent.z;
-    func_0203ce80(&tangentCopy, &mSide);
+    Vec3_NormalizeTo(&tangentCopy, &mSide);
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     Quaternion_Normalize(mRotation);
     MotionHover();
@@ -245,13 +245,13 @@ void TrmpItem::MotionSpinDrift() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    func_0203cc28(&mForward, 0x100);
-    func_0203ce80(&normalCopy, &mForward);
+    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
     mSide.y = tangent.y;
     mSide.z = tangent.z;
-    func_0203ce80(&tangentCopy, &mSide);
+    Vec3_NormalizeTo(&tangentCopy, &mSide);
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     Quaternion_Normalize(mRotation);
 }
@@ -268,13 +268,13 @@ void TrmpItem::MotionSpinSway() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    func_0203cc28(&mForward, 0x100);
-    func_0203ce80(&normalCopy, &mForward);
+    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
     mSide.y = tangent.y;
     mSide.z = tangent.z;
-    func_0203ce80(&tangentCopy, &mSide);
+    Vec3_NormalizeTo(&tangentCopy, &mSide);
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     Quaternion_Normalize(mRotation);
     MotionSway();
@@ -328,13 +328,13 @@ void TrmpItem::MotionSpin() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    func_0203cc28(&mForward, 0x100);
-    func_0203ce80(&normalCopy, &mForward);
+    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
     mSide.y = tangent.y;
     mSide.z = tangent.z;
-    func_0203ce80(&tangentCopy, &mSide);
+    Vec3_NormalizeTo(&tangentCopy, &mSide);
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     Quaternion_Normalize(mRotation);
 }
@@ -720,7 +720,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mSide.y = normalComponents->y;
         mSide.z = normalComponents->z;
     }
-    func_0203cc28(&mSide, -0x4000);
+    Vec3_RotateZ(&mSide, -0x4000);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -1438,7 +1438,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     mAxis.y = lineSpan.y;
     mAxis.z = lineSpan.z;
 
-    func_0203ce80(&directionCopy, &mAxis);
+    Vec3_NormalizeTo(&directionCopy, &mAxis);
 
     zAxis.x = 0;
     zAxis.y = 0;
@@ -1627,7 +1627,7 @@ void TrmpLine::DrawAll() {
     light.x = 0;
     light.y = 0;
     light.z = -0xff8;
-    func_0203cd80(&light, -0x2000);
+    Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     int i;

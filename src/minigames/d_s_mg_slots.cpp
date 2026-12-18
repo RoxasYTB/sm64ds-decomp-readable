@@ -491,7 +491,7 @@ void dScMgSlot3_c::StartRound(int mode) {
             mReelReverse[2] = 1;
         } else {
             for (i = 0; i < 3; i++) {
-                if ((u8)(((u32)RandomIntInternal(&data_0209e650.value) >> 16) & 1)) {
+                if ((u8)(((u32)RandomIntInternal(&gActorRng.value) >> 16) & 1)) {
                     mReelReverse[i] = 1;
                 } else {
                     mReelReverse[i] = 0;
@@ -499,7 +499,7 @@ void dScMgSlot3_c::StartRound(int mode) {
             }
         }
 
-        mNextWinSymbol = ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % mStripLength;
+        mNextWinSymbol = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % mStripLength;
         if (mode != 4) {
             mReelDrawY = 0;
             mWinSymbol = mNextWinSymbol;
@@ -743,7 +743,7 @@ s32 dScMgSlot3_c::Behavior() {
         }
     }
 
-    lightsOn = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 1;
+    lightsOn = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 1;
     if (lightsOn)
         gMainScreenLayers |= DISPLAY_LAYER_BG1;
     else
@@ -822,7 +822,7 @@ s32 dScMgSlot3_c::InitResources() {
     mReelDrawY = 0;
 
     for (int i = 0; i < 3; i++) {
-        u32 rnd = RandomIntInternal(&data_0209e650.value);
+        u32 rnd = RandomIntInternal(&gActorRng.value);
         u32 divisor = mStripLength;
         u32 val = (rnd >> 16) % divisor;
         mReelPos[i] = val * 0x50000;

@@ -13,11 +13,11 @@
 // produced separately because the shift can exceed 32 -- the result comes back in r0:r1.
 //
 // Anything shifted out makes the conversion inexact, which is handled the same way as in
-// the rest of the block: read the FP status word through func_0207322c, set the inexact
+// the rest of the block: read the FP status word through __rt_fp_status_addr, set the inexact
 // flag, and check the enable bits, with the trapping and out-of-range paths leaving
 // through func_0206dd7c carrying a packed exception code (0x04c000f8 / 0x40c000f8).
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern double func_0206dd7c(double a, int op);
 
 asm long long _ll_ufrom_d(double x)
@@ -42,7 +42,7 @@ asm long long _ll_ufrom_d(double x)
     orrs r12, r3, r12, lsl r2
     bxeq lr
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -60,7 +60,7 @@ _L074:
     movs r12, r3, lsl r2
     bxeq lr
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -75,7 +75,7 @@ _L0b8:
     mov r1, #0
     mov r0, #0
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -93,7 +93,7 @@ _L0f0:
     bx lr
 _L108:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]

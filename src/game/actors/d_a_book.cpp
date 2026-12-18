@@ -126,7 +126,7 @@ void daBook_c::AimAtPlayer() {
  * 250 units to its -x or +x side (one random bit picks it), 65 units up,
  * at the touching player's depth and turned a quarter turn to cross it. */
 void daBook_c::SpawnShootBook() {
-    int bit = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 1;
+    int bit = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 1;
     if (mTouchedPlayer == 0)
         return;
     {

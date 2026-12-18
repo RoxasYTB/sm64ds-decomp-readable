@@ -7,7 +7,7 @@
 //
 // Takes the sign off into r2, normalises with `clz`, and builds the result from the
 // 0x9e exponent bias directly. If the eight bits shifted out of the bottom are non-zero
-// the value is inexact, so it reads the FP status word through func_0207322c, sets the
+// the value is inexact, so it reads the FP status word through __rt_fp_status_addr, sets the
 // inexact flag and then picks a rounding direction from the mode bits: round-to-nearest
 // (ties to even, hence the `ands r3, r1, #0x7f` / `andeqs r3, r0, #1` pair), toward
 // +infinity, or toward zero. An enabled inexact trap exits through func_0206ddcc with
@@ -16,7 +16,7 @@
 // The argument registers are pushed across the call as they are in every other routine in
 // this block, which is the tell that these are one hand-written assembly file.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern float func_0206ddcc(float a, int op);
 
 asm float _fflt(int value)
@@ -34,7 +34,7 @@ asm float _fflt(int value)
     orr r0, r0, r3, lsl #23
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]

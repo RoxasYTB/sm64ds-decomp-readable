@@ -11,7 +11,7 @@
     "class label(s): daHanachan_c",
     "module sinit corroboration: 1 sinit(s) / 1 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
     "classInit fold (historical, superseded by the next entry): the daHanachan_c_classInit registry factory (profile HANACHAN, historical alias Wiggler_Spawn), 0x021136a4..0x02113820, abuts this TU's InitResources with no gap; tu_map leaves it unlabelled because it cuts on symbol name. It was folded at the end of the file as the loose file's hand-built construction sequence, because `return new daHanachan_c();` did not reproduce it while types.h's Vector3 and Vector3s had no user-declared constructor. The unit is 0x021111a0..0x02113820, 35 functions, bounded above by the end of ov034 .text at 0x02113820.",
-    "Native registry factory: daHanachan_c_classInit at ov034:0x021136a4..0x02113820 uses return new daHanachan_c. Vector3s declares its default constructor in types.h and defines it inline in Vector3s.h, included by the native factory and the three existing constructor callers. This preserves the 0x8e8 allocation and member construction order. The two Vector3[5] arrays retain stride 12 and original callback func_0203d384; Vector3s mSegmentRot[5] at 0x444 retains stride 6 and original callback func_0203d73c, with unchanged destructor callbacks. Both emitted constructors are individually verified exact canonical duplicates. Removing obsolete factory ABI declarations preserves all 35 compiler temporary pins. Whole-consumer compile/object comparison finds no changes outside the three recorded constructor callers; the only additional temporary-pin changes are the 14 Dossy source pins."
+    "Native registry factory: daHanachan_c_classInit at ov034:0x021136a4..0x02113820 uses return new daHanachan_c. Vector3s declares its default constructor in types.h and defines it inline in Vector3s.h, included by the native factory and the three existing constructor callers. This preserves the 0x8e8 allocation and member construction order. The two Vector3[5] arrays retain stride 12 and original callback Vector3_EmptyConstructor; Vector3s mSegmentRot[5] at 0x444 retains stride 6 and original callback func_0203d73c, with unchanged destructor callbacks. Both emitted constructors are individually verified exact canonical duplicates. Removing obsolete factory ABI declarations preserves all 35 compiler temporary pins. Whole-consumer compile/object comparison finds no changes outside the three recorded constructor callers; the only additional temporary-pin changes are the 14 Dossy source pins."
   ],
   "sections": [
     {
@@ -1171,7 +1171,7 @@
       "canonicalDuplicates": [
         {
           "symbol": "_ZN7Vector3C1Ev",
-          "canonicalSymbol": "func_0203d384",
+          "canonicalSymbol": "Vector3_EmptyConstructor",
           "module": "arm9",
           "address": "0x0203d384",
           "size": 4,
@@ -2009,10 +2009,10 @@
     {
       "symbol": "_ZN7Vector3C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d384",
+      "canonical_symbol": "Vector3_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d384",
-      "reason": "Vector3 mSegmentPos[5] and mSegmentScale[5], stride 12, original constructor func_0203d384 and destructor _ZN7Vector3D1Ev"
+      "reason": "Vector3 mSegmentPos[5] and mSegmentScale[5], stride 12, original constructor Vector3_EmptyConstructor and destructor _ZN7Vector3D1Ev"
     },
     {
       "symbol": "_ZN8Vector3sC1Ev",

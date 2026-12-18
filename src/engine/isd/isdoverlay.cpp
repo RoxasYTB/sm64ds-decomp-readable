@@ -8,7 +8,7 @@
  *
  * The debugger keeps two tables, one for each processor, and sIsdOverlayTables
  * points at them. Only the two editors here read that pointer. FS_LoadOverlayImage
- * (func_02018b64) records each overlay it loads with _ISDbgLib_RegistOverlayInfo, and
+ * (myFS_LoadOverlayImage) records each overlay it loads with _ISDbgLib_RegistOverlayInfo, and
  * FS_EndOverlay removes it again with _ISDbgLib_UnregistOverlayInfo.
  *
  * Why these six functions are one file:
@@ -19,9 +19,9 @@
  * - The two editors are the only callers of the other four, and the
  *   isdoverlay.c strings are referenced from these six functions and
  *   nowhere else.
- * - Bottom edge: func_0206cf7c tests the debugger flags word for the
+ * - Bottom edge: Isd_IsDebuggerFlagSet tests the debugger flags word for the
  *   print helpers below it. It asserts nothing and nothing here calls it.
- *   Top edge: func_0206d9cc and func_0206da18 are the hand-written IRQ
+ *   Top edge: DisableFiqGetPrevious and DisableIrqGetPrevious are the hand-written IRQ
  *   primitives. CP15 starts at 0x0206da64.
  *
  * The cartridge has .exceptix records for all six functions
@@ -68,7 +68,7 @@ extern "C" {
 
 struct OverlayInfo {
     u32 m_VMA;     /* load address */
-    u32 romOffset; /* func_02018b64 passes the overlay's ROM offset */
+    u32 romOffset; /* myFS_LoadOverlayImage passes the overlay's ROM offset */
     u32 m_SIZE;
     u32 unused; /* zeroed on insert, never read */
 };
@@ -128,8 +128,8 @@ extern const char sIsdAssertSizeInRange[44];
 extern const char sIsdAssertIndexBelowCount[40];
 extern const char sIsdAssertIndexAtMostCount[40];
 
-extern int func_0206da18(void); /* IRQ::SetIRQState(false) entry */
-extern int func_0206d9cc(void); /* IRQ::SetFIQState(false) entry */
+extern int DisableIrqGetPrevious(void); /* IRQ::SetIRQState(false) entry */
+extern int DisableFiqGetPrevious(void); /* IRQ::SetFIQState(false) entry */
 extern u32 func_0206dab4(u32 value, void *lock);
 
 /* Open a gap at nIndex: move entries nIndex.. up one and count one more. */
@@ -161,8 +161,8 @@ void OverlayTable::DeleteSlot(u32 nIndex) {
 /* Disable IRQ and FIQ, and open MPU data region 7 (0x02600029) for the
  * edit. Saves all three previous states for LeaveEdit. */
 void SavedIntState::EnterEdit() {
-    this->irqState = func_0206da18();
-    this->fiqState = func_0206d9cc();
+    this->irqState = DisableIrqGetPrevious();
+    this->fiqState = DisableFiqGetPrevious();
     this->mpuRegion7 = CP15::MPUGetDataRegion7();
     CP15::MPUDataRegion7(0x02600029);
 }
@@ -178,7 +178,7 @@ void SavedIntState::LeaveEdit() const {
 /* Record [nVMA, nVMA + size) at ROM offset lma in table type, in address
  * order. Entries it covers are deleted or trimmed, an entry it starts
  * inside is split, and an entry with the same start takes the new ROM
- * offset and size. func_02018b64 (FS_LoadOverlayImage) calls it for each
+ * offset and size. myFS_LoadOverlayImage (FS_LoadOverlayImage) calls it for each
  * overlay it loads. Returns 0 for a bad type.
  *
  * The asserts index the entries after i as m_info[i + j]. Here j is the

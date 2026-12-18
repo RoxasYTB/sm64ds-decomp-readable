@@ -554,7 +554,7 @@ s32 dMap_c::Behavior() {
     focus = 0;
 
     if (gSceneFader->IsAtStart() != 0 && !(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING) &&
-        data_0209d4b0 == 0 && gCameraPressState[gLocalPlayerId] == 0 &&
+        gTransitionFader == 0 && gCameraPressState[gLocalPlayerId] == 0 &&
         player->Unk_020ca8f8() != 1) {
         u8 touching;
 
@@ -591,7 +591,7 @@ s32 dMap_c::Behavior() {
             }
         }
     } else {
-        if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) || data_0209d4b0 != 0)
+        if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) || gTransitionFader != 0)
             gSubScreenLayers &= ~4;
     }
 

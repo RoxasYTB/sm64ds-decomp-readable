@@ -562,7 +562,7 @@ int daJango_c::UpdateFlyPathState() {
             if (mPathNodeIndex >= 4)
                 mPathNodeIndex = 0;
         } else if (ChangeTarget() == 0) {
-            u32 r = (u32)RandomIntInternal(&data_0209e650.value) >> 8 & 3;
+            u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8 & 3;
             if (mPathNodeIndex != r) {
                 mPathNodeIndex = r;
             } else {
@@ -613,7 +613,7 @@ int daJango_c::UpdateFlyPathState() {
 int daJango_c::EnterCircleState() {
     mTargetAngleY = mAngle.y;
     mStateParam = 0;
-    mStateTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 3) * 100 + 300;
+    mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 3) * 100 + 300;
     if (mHitPlayer == 1) {
         mStateTimer = 0;
         mHitPlayer = 0;
@@ -786,13 +786,13 @@ int daJango_c::EnterSwoopState() {
     if (gCurrentSublevel == 0x10) {
         mStateTimer = 50;
     } else {
-        mStateTimer = (((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) + 20;
+        mStateTimer = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) + 20;
     }
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
     func_02012694(SND_AT_SWOOP_ENTER, &mCamSpacePos);
-    mStateParam = ((((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 3) << 8) + 0x300;
+    mStateParam = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 3) << 8) + 0x300;
     mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e114.filePtr, 4, 0, 0x1000, 0);
     return 1;
 }

@@ -8,8 +8,8 @@ extern "C" {
 #endif
 
 /*
- * Per-player touch-screen state, rebuilt every frame by func_0203bb60
- * (cleared by func_0203bb14): gTouchInfo, one TouchInfo per player.
+ * Per-player touch-screen state, rebuilt every frame by UpdateTouchInfo
+ * (cleared by ClearTouchInfo): gTouchInfo, one TouchInfo per player.
  *
  * A read of one field at a variable slot, gTouchInfo[slot].x, puts the
  * field's address in its own literal-pool word (gTouchInfo+2) and scales the
@@ -19,8 +19,8 @@ extern "C" {
  * gActivePlayerSlot is the player (0..3) the single-player code paths read.
  * daPly_c::Behavior sets it to mPlayerNo while that player updates (or 0, per
  * gRunningKuppaScript) and, once the update is done, to gLocalPlayerId (or 0 if
- * data_0209fc68 is clear). It indexes the stride-0x18 controller records at
- * data_0209f498 and the stride-4 key words at data_020a0e58/e5a.
+ * gSessionState is clear). It indexes the stride-0x18 controller records at
+ * data_0209f498 and the stride-4 key words at gPadData/e5a.
  */
 
 /* One player's touch record. */

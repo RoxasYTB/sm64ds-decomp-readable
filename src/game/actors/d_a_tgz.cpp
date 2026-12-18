@@ -593,8 +593,8 @@ void daTgz_c::St_Walk_Init() {
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.SetHeight(0x28000);
     mHorzSpeed = 0x1b33;
-    mTurnTarget = RandomIntInternal(&data_0209e650.value);
-    mActionTimer = RandomIntInternal(&data_0209e650.value);
+    mTurnTarget = RandomIntInternal(&gActorRng.value);
+    mActionTimer = RandomIntInternal(&gActorRng.value);
     mState = 1;
 }
 

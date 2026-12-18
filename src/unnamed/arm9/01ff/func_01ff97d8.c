@@ -13,12 +13,12 @@
 // inside this block's object. Splitting the block into one source per entry is matching
 // work that has not been done.
 //
-// Every NaN path reads the FP status word through func_0207322c and sets bit 0 (the
+// Every NaN path reads the FP status word through __rt_fp_status_addr and sets bit 0 (the
 // invalid-operation flag, the same bit _ll_ufrom_d sets on overflow); when that trap is
 // enabled the routine leaves through func_0206dd30 or func_0206dc7c carrying a packed
 // exception code.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern float func_0206dd30(float a, float b, int op);
 extern float func_0206dc7c(double a, double b, int op);
 
@@ -203,7 +203,7 @@ _L274:
     bx lr
 _L2bc:
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -215,7 +215,7 @@ _L2bc:
     bx lr
 _L2e8:
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -227,7 +227,7 @@ _L2e8:
     bx lr
 _L314:
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -240,7 +240,7 @@ _L314:
     bx lr
 _L344:
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -720,7 +720,7 @@ _L9cc:
 _L9e4:
     stmdb sp!, {r12, lr}
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr lr, [r12]
@@ -734,7 +734,7 @@ _L9e4:
 _La18:
     stmdb sp!, {r12, lr}
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr lr, [r12]
@@ -749,7 +749,7 @@ _La18:
 _La50:
     stmdb sp!, {r12, lr}
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr lr, [r12]
@@ -765,7 +765,7 @@ _La50:
 _La8c:
     stmdb sp!, {r12, lr}
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr lr, [r12]

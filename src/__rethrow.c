@@ -1,7 +1,7 @@
 // MSL C++ runtime rethrow entry. mwccarm emits `bl __rethrow` itself for a bare `throw;`
 // inside a catch block, same proof as __end__catch above: the probe object's undefined
 // symbol table carries __rethrow and the source never names it. The ROM's own rethrow
-// calls land here (notes/mwccarm-codegen.md 9a), and src/unnamed/arm9/0207/func_02073300.cpp,
+// calls land here (notes/mwccarm-codegen.md 9a), and src/system/runtime/cxx/DestroyArrayElements.cpp,
 // src/lib/runtime/__cxa_vec_ctor.cpp and src/lib/runtime/__cxa_vec_new.cpp all branch to this address.
 // Was named for the old symbol func_020717c0. The file follows the symbol, the same
 // move __end__catch needed: tools/srcpath.py keys a source to its file stem, so under
@@ -17,16 +17,16 @@
 // func_020732e8, func_02073584 and func_0207335c start mid-frame): this is the mirror image,
 // a PROLOGUE-only fragment. It opens a 0x70 frame, snapshots r4-r11, the caller's sp and lr
 // into it, zeroes the first three words, points r0 at the frame and BRANCHES to
-// func_02071be8. It never restores those registers and never returns.
+// EH_HandleThrow. It never restores those registers and never returns.
 //
 // mwccarm cannot be made to emit that. Callee-saved registers are only saved because the
 // function body uses them, and every save it emits is paired with a restore in an epilogue
 // this function does not have. Measured under 2004/b56: the closest C shape (a 0x70 local
-// context struct, three fields zeroed, func_02071be8(&ctx) as the last statement) compiles
+// context struct, three fields zeroed, EH_HandleThrow(&ctx) as the last statement) compiles
 // to 0x2c bytes opening `stmdb sp!,{lr}; sub sp,sp,#0x74` with a full epilogue, and no
 // source form reaches a prologue that saves without restoring.
 struct ThrowContext;
-extern void func_02071be8(struct ThrowContext *context);
+extern void EH_HandleThrow(struct ThrowContext *context);
 
 asm void __rethrow(void) {
     mov ip, sp
@@ -47,5 +47,5 @@ asm void __rethrow(void) {
     str ip, [sp, #4]
     str ip, [sp, #8]
     mov r0, sp
-    b func_02071be8
+    b EH_HandleThrow
 }

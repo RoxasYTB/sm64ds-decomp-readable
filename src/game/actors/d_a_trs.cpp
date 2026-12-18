@@ -788,8 +788,8 @@ void daTrs_c::UpdateKeyBooRelocate() {
         return;
     this->mState = 1;
     this->mdCcAcPos_c.flags &= ~1u;
-    this->mAttackTimer = ((u32)RandomIntInternal(&data_0209e650.value) >> 16 & 0x3f) + 60;
-    this->mNextRelocateTimer = ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % 150 + 300;
+    this->mAttackTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0x3f) + 60;
+    this->mNextRelocateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 150 + 300;
     this->mParticle1 = 0;
     this->mParticle0 = this->mParticle1;
 }
@@ -818,11 +818,11 @@ void daTrs_c::RelocateAwayFromPlayer() {
 
     do {
         npos.x =
-            ((int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 0x578) * neg1 -
+            ((int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 0x578) * neg1 -
              0x190)
             << 0xc;
         npos.z =
-            ((int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 0xa28) - 0x514)
+            ((int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 0xa28) - 0x514)
             << 0xc;
     } while (Vec3_HorzDist(&ppos, &npos) < 0x320000);
 
@@ -1173,9 +1173,9 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         this->mState = 1;
         this->mdCcAcPos_c.flags &= ~1;
-        this->mAttackTimer = (((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) & 0x3f) + 180;
+        this->mAttackTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 0x3f) + 180;
         cam->mFlags &= ~8;
-        rr = RandomIntInternal(&data_0209e650.value);
+        rr = RandomIntInternal(&gActorRng.value);
         this->mNextRelocateTimer = ((rr >> 0x10) % 150) + 300;
         Sound::LoadAndSetMusic_Layer3(0x2d);
         func_02011d14();
@@ -1205,7 +1205,7 @@ void daTrs_c::UpdateKeyBooAttack() {
                 int rnd;
                 this->mState = 1;
                 this->mdCcAcPos_c.flags &= ~1;
-                rnd = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x3f;
+                rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x3f;
                 this->mAttackTimer = rnd + 180;
                 this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211ede4.filePtr, 0, 0x1000, 0);
             }
@@ -1213,7 +1213,7 @@ void daTrs_c::UpdateKeyBooAttack() {
             int rnd;
             this->mState = 1;
             this->mdCcAcPos_c.flags &= ~1;
-            rnd = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x3f;
+            rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x3f;
             this->mAttackTimer = rnd + 180;
             this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211ede4.filePtr, 0, 0x1000, 0);
         }
@@ -1299,7 +1299,7 @@ void daTrs_c::UpdateKeyBooChase() {
     func_02012694(0x159, &this->mCamSpacePos);
     this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211edcc.filePtr, 0x40000000, 0x1000, 0);
     {
-        unsigned int rnd = RandomIntInternal(&data_0209e650.value);
+        unsigned int rnd = RandomIntInternal(&gActorRng.value);
         this->mAttackRepeats = (u8)((rnd >> 0x10) % 3);
     }
     this->mHorzSpeed = 0;
@@ -1876,9 +1876,9 @@ void daTrs_c::UpdateLeashedChase() {
 
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mStateTimer == 0) {
-        unsigned r0 = RandomIntInternal(&data_0209e650.value);
+        unsigned r0 = RandomIntInternal(&gActorRng.value);
         this->mSpeedJitter = ((r0 >> 16) & 0xfff) * 5;
-        r0 = RandomIntInternal(&data_0209e650.value);
+        r0 = RandomIntInternal(&gActorRng.value);
         {
             int x = (r0 >> 16) & 0xfff;
             this->mTurnJitter = (int)(((s64)x << 7) + 0x800 >> 12);
@@ -1895,9 +1895,9 @@ void daTrs_c::UpdateChase() {
 
     this->mTrsFlags &= ~TRS_FLAG_HIT_BY_PARAM3_PLAYER;
     if (this->mStateTimer == 0) {
-        u32 r0 = RandomIntInternal(&data_0209e650.value);
+        u32 r0 = RandomIntInternal(&gActorRng.value);
         this->mSpeedJitter = ((r0 >> 16) & 0xfff) * 5;
-        u32 ri = RandomIntInternal(&data_0209e650.value);
+        u32 ri = RandomIntInternal(&gActorRng.value);
         int x = 0xfff & (ri >> 16);
         this->mTurnJitter = (int)((((long long)x << 7) + 0x800) >> 12);
     }
@@ -2020,9 +2020,9 @@ void daTrs_c::ChaseMarioOnLeash(int unused, s16 a2, int a3) {
             this->mTargetAngleY = this->mAngleToPlayer;
             this->mStateTimer = 0;
         } else {
-            unsigned rnd = (unsigned)RandomIntInternal(&data_0209e650.value) >> 16 & 0x3f;
+            unsigned rnd = (unsigned)RandomIntInternal(&gActorRng.value) >> 16 & 0x3f;
             if (this->mStateTimer >= rnd + 0x5a) {
-                int rnd2 = (int)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16 & 0x3fff) -
+                int rnd2 = (int)((unsigned)RandomIntInternal(&gActorRng.value) >> 16 & 0x3fff) -
                            0x2000;
                 this->mTargetAngleY = this->mPrevAngle.y + rnd2;
                 this->mStateTimer = 0;
@@ -2456,7 +2456,7 @@ void daTrs_c::SpawnCourtyardBooTriplet() {
         rot.x = this->mPrevAngle.x;
         rot.y = this->mPrevAngle.y;
         rot.z = this->mPrevAngle.z;
-        rot.y = (u32)RandomIntInternal(&data_0209e650.value) >> 16;
+        rot.y = (u32)RandomIntInternal(&gActorRng.value) >> 16;
         dActor_c::Spawn(TRS_ID_TERESA, 0xfff6, pos, &rot, this->mAreaIdx, -1);
     }
     this->MarkForDestruction();

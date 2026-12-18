@@ -30,11 +30,11 @@ static inline int ReadByte(const void *a) {
     return *(u16 *)p & 0xff;
 }
 
-int func_0206cf7c(int mask);
-void func_0206cec0(void *c);
+int Isd_IsDebuggerFlagSet(int mask);
+void Isd_LockCartridge(void *c);
 void func_0206ce20(void *s);
 void func_0206cd9c(void *s);
-void func_0206ce90(u32 flags);
+void Isd_UnlockCartridge(u32 flags);
 /* Byte sink for the cartridge-slot debug ring. */
 void ISDi_PutCartridgeRingByte(void *obj, int val);
 /* Byte sink for the main-memory debug ring. */
@@ -55,17 +55,17 @@ void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
 
     if (count == 0)
         return;
-    if (func_0206cf7c(0x20000) == 0)
+    if (Isd_IsDebuggerFlagSet(0x20000) == 0)
         return;
-    if (func_0206cf7c(1) != 0) {
+    if (Isd_IsDebuggerFlagSet(1) != 0) {
         fn = ISDi_PutCartridgeRingByte;
-    } else if (func_0206cf7c(4) != 0) {
+    } else if (Isd_IsDebuggerFlagSet(4) != 0) {
         fn = (void (*)(void *, int))ISDi_PutMainRingByte;
     }
     if (fn == 0)
         return;
 
-    func_0206cec0(lb);
+    Isd_LockCartridge(lb);
     func_0206ce20(la);
 
     if (sl != 0) {
@@ -85,7 +85,7 @@ void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
     }
 
     func_0206cd9c(la);
-    func_0206ce90(lb[0]);
+    Isd_UnlockCartridge(lb[0]);
 }
 
 void ISDi_PutCartridgeRingByte(void *obj, int val) {
@@ -95,7 +95,7 @@ void ISDi_PutCartridgeRingByte(void *obj, int val) {
     u16 idx = self[0];
     u16 next = (idx + 1) & 0x7fff;
     unsigned char *bank;
-    if (func_0206cf7c(0x2000)) {
+    if (Isd_IsDebuggerFlagSet(0x2000)) {
         bank = (unsigned char *)0x09fd0000;
     } else {
         bank = (unsigned char *)0x08fd0000;

@@ -67,14 +67,14 @@
   ],
   "data": [
     {
-      "symbol": "data_0208ecc4",
+      "symbol": "sMyFSOpenFileDirectName",
       "address": "0x0208ecc4",
       "size": "0x14",
       "evidence": "Name string myFS_OpenFileDirect passes to func_02018e68 on failure.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0208ecd8",
+      "symbol": "sMyFSConvertPathToFileIDName",
       "address": "0x0208ecd8",
       "size": "0x1c",
       "binding": "STB_GLOBAL",

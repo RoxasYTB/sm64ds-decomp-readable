@@ -803,7 +803,7 @@ int daMip_c::StateIdleMain()
         }
     }
 
-    u32 r = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
+    u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8;
     if (mRabbitId == 1) {
         if (Vec3_HorzDist(&mPos, &pp) < 0x4b0000) {
             mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + 0x8000;
@@ -1290,7 +1290,7 @@ int daMip_c::InitResources()
             if (gCurrentSublevel == 0x32)
                 v = 1;
             if (func_02013890(mRabbitId, v) != 0 && data_ov085_021305ac < 8) {
-                u32 rnd = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
+                u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
                 if (NumStars() >= 0x51) {
                     if (((daPly_c *)closest)->param1 == 3) {
                         if ((rnd & 0xf) == 0)

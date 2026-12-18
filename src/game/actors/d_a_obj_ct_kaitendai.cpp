@@ -126,7 +126,7 @@ int daObjCtKaitendai_c::Behavior() {
 
     case 2: /* random hand */
         if (ApproachLinear(mPrevAngle.z, mPrevAngle.x, 0x32) != 0) {
-            u16 roll = ((u32)RandomIntInternal(&data_0209e650.value) >> 16);
+            u16 roll = ((u32)RandomIntInternal(&gActorRng.value) >> 16);
 
             mPrevAngle.x = ((roll % 7) * 0xc8);
             if (roll >= 0x7fff) {

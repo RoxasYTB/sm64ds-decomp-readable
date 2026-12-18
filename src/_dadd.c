@@ -19,12 +19,12 @@
 // config/arm9/itcm/symbols.txt carries `_dadd_core` and `_dsub_core` as the two label
 // aliases this cross-linkage needs.
 //
-// Every exceptional path reads the FP status word through func_0207322c and, when the
+// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
 // matching trap is enabled, leaves through func_0206dd7c or func_0206dcd4 with a packed
 // exception code -- the same helpers func_01ff8708 (_dmul) uses, confirming this is one
 // hand-written runtime block, not compiled C.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern double func_0206dd7c(double a, int op);
 extern double func_0206dcd4(double a, double b, int op);
 extern void _dsub_core(void);
@@ -104,7 +104,7 @@ _L0e4:
     ldmeqia sp!, {r4, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -246,7 +246,7 @@ _L2ec:
     ldmeqia sp!, {r4, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -315,7 +315,7 @@ _L3f8:
     ldmneia sp!, {r4, lr}
     bxne lr
     stmdb sp!, {r0, r1, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, ip, lr}
     ldr r3, [r2]
@@ -328,7 +328,7 @@ _L3f8:
     bx lr
 _L444:
     stmdb sp!, {r0, r1, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, ip, lr}
     ldr r3, [r2]
@@ -347,7 +347,7 @@ _L47c:
     movge lr, #0x80000000
     movlt lr, #0
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]

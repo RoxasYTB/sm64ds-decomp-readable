@@ -89,7 +89,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "func_02019018",
+      "symbol": "Are3dEnginesPowered",
       "address": "0x02019018",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0201/func_02019018.c",
@@ -110,42 +110,42 @@
       "ordinal": 10
     },
     {
-      "symbol": "func_020190b8",
+      "symbol": "SwapBuffers3d",
       "address": "0x020190b8",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0201/func_020190b8.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_02019100",
+      "symbol": "RunGraphCallback3",
       "address": "0x02019100",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/arm9/0201/func_02019100.c",
       "ordinal": 12
     },
     {
-      "symbol": "_Z13func_02019144v",
+      "symbol": "_Z18CommitDisplayStatev",
       "address": "0x02019144",
       "size": "0x0000024c",
       "legacy_source": "src/unnamed/arm9/0201/func_02019144.cpp",
       "ordinal": 13
     },
     {
-      "symbol": "_Z13func_02019390v",
+      "symbol": "_Z10BeginFramev",
       "address": "0x02019390",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/arm9/0201/func_02019390.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "_Z13func_02019404v",
+      "symbol": "_Z17RunGraphCallback1v",
       "address": "0x02019404",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0201/func_02019404.cpp",
       "ordinal": 15
     },
     {
-      "symbol": "_Z13func_02019440v",
+      "symbol": "_Z18InitDisplayEnginesv",
       "address": "0x02019440",
       "size": "0x000000d0",
       "legacy_source": "src/unnamed/arm9/0201/func_02019440.cpp",
@@ -168,11 +168,11 @@
   ],
   "data": [
     {
-      "symbol": "data_0208ee00",
+      "symbol": "g3dEnginesPowered",
       "address": "0x0208ee00",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "3D-engine power flag. Enable3dEngines stores 1, Disable3dEngines stores 0, and func_02019018 returns it. Initial value is 1."
+      "evidence": "3D-engine power flag. Enable3dEngines stores 1, Disable3dEngines stores 0, and Are3dEnginesPowered returns it. Initial value is 1."
     }
   ],
   "rodata": [],
@@ -206,11 +206,11 @@
       "evidence": "main-screen window/visibility byte read by minigame transitions."
     },
     {
-      "symbol": "data_0209d464",
+      "symbol": "g3dSwapPending",
       "address": "0x0209d464",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "3D buffer-swap request byte: func_020190b8 sets it, func_02019100 clears it."
+      "evidence": "3D buffer-swap request byte: SwapBuffers3d sets it, RunGraphCallback3 clears it."
     },
     {
       "symbol": "gBg0HOffset",
@@ -332,21 +332,21 @@
       "evidence": "active scene graph callback object invoked by the frame/display helpers."
     },
     {
-      "symbol": "data_0209d4ac",
+      "symbol": "gActiveSceneFader",
       "address": "0x0209d4ac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "brightness fader pointer cleared during display bring-up."
     },
     {
-      "symbol": "data_0209d4b0",
+      "symbol": "gTransitionFader",
       "address": "0x0209d4b0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "active transition fader pointer cleared during display bring-up."
     },
     {
-      "symbol": "data_0209d4b4",
+      "symbol": "gSoundMode",
       "address": "0x0209d4b4",
       "size": "0x4",
       "binding": "STB_GLOBAL",

@@ -51,7 +51,7 @@
 #include "BCA_File.h"
 #include "nitro/fx/fx_cp.h"
 
-/* func_02046e28 uses these local C-layout views in its implementation TU. */
+/* BMA_ApplyFrame uses these local C-layout views in its implementation TU. */
 struct Model;
 struct MatAnimData;
 
@@ -69,7 +69,7 @@ extern "C" {
 void *LoadFile(int ov0ID);
 /* local extern: func_020469e0.c defines int(int *). The caller's shard
    matched this spelling (banked rows). */
-int func_020469e0(void *ptr);
+int ModelFile_GetKeptSize(void *ptr);
 }
 
 /* local extern: no header declares it; dExtModel_c's destructor frees the file.
@@ -110,12 +110,12 @@ void func_0203c178(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
 /* local extern: the texture-animation helpers. Each Prepare's ROM body is a
    0xc long-call veneer (ldr ip, [pc]; bx ip); the registers pass through
    untouched, so the helper's own two-argument signature is the call surface. */
-void func_02046d50(BMD_File *model, BTP_File *file);
-void func_02046bbc(ModelComponents *model, BTP_File *file, unsigned int frame);
-void func_02046b64(BMD_File *model, BTA_File *file);
-void func_020469e8(ModelComponents *model, BTA_File *file, int frame);
-void func_020470e8(BMD_File *model, BMA_File *file);
-void func_02046e28(ModelComponents *model, BMA_File *file, unsigned short frame);
+void BTP_BindToModel(BMD_File *model, BTP_File *file);
+void BTP_ApplyFrame(ModelComponents *model, BTP_File *file, unsigned int frame);
+void BTA_BindToModel(BMD_File *model, BTA_File *file);
+void BTA_ApplyFrame(ModelComponents *model, BTA_File *file, int frame);
+void BMA_BindToModel(BMD_File *model, BMA_File *file);
+void BMA_ApplyFrame(ModelComponents *model, BMA_File *file, unsigned short frame);
 }
 
 /* 0xc-byte records in the common model data array sCommonModelDataArr,
@@ -156,13 +156,13 @@ dExtModel_c::~dExtModel_c() {
 }
 
 /* Trims a set-up model file's allocation down to the size its header
-   reports (func_020469e0). Coined name. */
+   reports (ModelFile_GetKeptSize). Coined name. */
 u32 TrimModelFile(void *ptr) {
     if (!ptr)
         return 0;
     Heap *heap = Memory::defaultHeapPtr;
     heap->_Sizeof(ptr);
-    u32 newSize = func_020469e0(ptr);
+    u32 newSize = ModelFile_GetKeptSize(ptr);
     return heap->Reallocate(ptr, newSize);
 }
 
@@ -878,12 +878,12 @@ void dExtAnmTexPat_c::SetFile(BTP_File &animFile, int flags, fx32 speed, u16 sta
 }
 
 void dExtAnmTexPat_c::Update(ModelComponents &model) {
-    func_02046bbc(&model, file, (u16)((u32)currFrame >> 12));
+    BTP_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmTexPat_c::Prepare(BMD_File &model, BTP_File &animFile) {
-    func_02046d50(&model, &animFile);
+    BTP_BindToModel(&model, &animFile);
 }
 
 /* ---------------------------------------------------------------------------
@@ -908,12 +908,12 @@ void dExtAnmTexSRT_c::SetFile(BTA_File &animFile, int flags, fx32 speed, u16 sta
 }
 
 void dExtAnmTexSRT_c::Update(ModelComponents &model) {
-    func_020469e8(&model, file, (u16)((u32)currFrame >> 12));
+    BTA_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmTexSRT_c::Prepare(BMD_File &model, BTA_File &animFile) {
-    func_02046b64(&model, &animFile);
+    BTA_BindToModel(&model, &animFile);
 }
 
 /* ---------------------------------------------------------------------------
@@ -938,10 +938,10 @@ void dExtAnmMaterial_c::SetFile(BMA_File &animFile, int flags, fx32 speed, u16 s
 }
 
 void dExtAnmMaterial_c::Update(ModelComponents &model) {
-    func_02046e28(&model, file, (u16)((u32)currFrame >> 12));
+    BMA_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmMaterial_c::Prepare(BMD_File &model, BMA_File &animFile) {
-    func_020470e8(&model, &animFile);
+    BMA_BindToModel(&model, &animFile);
 }

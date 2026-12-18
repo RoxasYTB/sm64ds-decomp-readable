@@ -117,7 +117,7 @@ void func_ov002_020d2e74(daPly_c *);
  * the names unmangled, as those body-local copies had it. */
 extern "C" {
 extern ControllerInput data_0209f498[];
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern dFdColor_c gSceneColorFader;
 extern int gSubSoundID;
 extern signed char gNextSublevel;
@@ -140,8 +140,8 @@ extern unsigned char data_0209f28c;
 extern unsigned char gNewStarCollected;
 extern ControllerInput data_0209f498[];
 extern u8 data_0209f4ab[];
-extern u8 data_0209fc5c[];
-extern s32 data_0209fc68;
+extern u8 gSessionSlotPresent[];
+extern s32 gSessionState;
 extern const u8 data_ov002_020ff0ec[4] = {40, 30, 36, 0};
 extern const unsigned char data_ov002_020ff0f0[4] = {0x30, 0x31, 0x32, 0x33};
 extern const unsigned char data_ov002_020ff0f4[4] = {0x34, 0x35, 0x36, 0x37};
@@ -2239,7 +2239,7 @@ int daPly_c::CountMashInputs() {
   if (f & 2) count++;
   if (f & 0x400) count++;
   if (f & 0x800) count++;
-  if (data_020a0e58[idx].pressed & 0xf0)
+  if (gPadData[idx].pressed & 0xf0)
       count++;
   if (AngleDiff(mPrevDesiredAngleY, mDesiredAngleY) >= 0x4000) count += 8;
   return count;
@@ -7855,7 +7855,7 @@ int daPly_c::func_ov002_020ca78c() {
 
 int daPly_c::St_DebugFly_Main() {
     extern ControllerInput data_0209f498[];
-    extern PadData data_020a0e58[];
+    extern PadData gPadData[];
     u32 idx;
     u16 flags;
 
@@ -7876,7 +7876,7 @@ int daPly_c::St_DebugFly_Main() {
         mPos.y -= 0x28000;
     }
 
-    if (data_020a0e58[idx].pressed & 0x400) {
+    if (gPadData[idx].pressed & 0x400) {
         this->ChangeState(data_ov002_0211013c);
     }
 
@@ -19402,7 +19402,7 @@ int daPly_c::Render() {
     };
     extern Matrix4x3 gScratchMtx;
     if (IsVsMode()) {
-        if (data_0209fc5c[mPlayerNo] == 0)
+        if (gSessionSlotPresent[mPlayerNo] == 0)
             return 1;
     }
     if (this->IsState(data_ov002_021100c4)) {
@@ -19905,7 +19905,7 @@ int daPly_c::Behavior() {
     Vector3 v0;
     Vector3 v1;
 
-    if (IsVsMode() && data_0209fc5c[mPlayerNo] == 0)
+    if (IsVsMode() && gSessionSlotPresent[mPlayerNo] == 0)
         return 1;
 
     scale = 0x1000;
@@ -19938,7 +19938,7 @@ int daPly_c::Behavior() {
     else
         mdCcAcPos_c.flags &= ~0x10;
 
-    if (data_0209fc68 == 0 && !IsKuppaScriptRunning())
+    if (gSessionState == 0 && !IsKuppaScriptRunning())
         gActivePlayerSlot = 0;
     else
         gActivePlayerSlot = mPlayerNo;
@@ -19989,7 +19989,7 @@ int daPly_c::Behavior() {
         s16 ang = mDesiredAngleY;
         mPrevDesiredAngleY = ang;
         mDesiredAngleY = data_0209f498[gActivePlayerSlot].ang;
-        if (data_0209fc68 == 0) {
+        if (gSessionState == 0) {
             s16 add = GetAngleToCamera(0);
             s16 *p = &mDesiredAngleY;
             *p = (s16)(*p + add);
@@ -20102,7 +20102,7 @@ int daPly_c::Behavior() {
     if (mIsBodyClsnEnabled != 0)
         mdCcAcPos_c.Update();
 
-    if (data_0209fc68 == 0)
+    if (gSessionState == 0)
         gActivePlayerSlot = 0;
     else
         gActivePlayerSlot = gLocalPlayerId;
@@ -20988,11 +20988,11 @@ enum PlayerAssetId {
     ASSET_Y_TX_SLEEP_TO_LIE_BTP = 0x0586
 };
 
-extern "C" void func_0203b9b4(int *p, int v);
+extern "C" void RandomState_Seed(int *p, int v);
 
 /* daPly_c's random state, seeded to 1234 rather than LevelRng's default 1. */
 inline LevelRng::LevelRng(int seed) {
-    func_0203b9b4(&value, seed);
+    RandomState_Seed(&value, seed);
 }
 
 /* The objects this file constructs at startup, in construction order:

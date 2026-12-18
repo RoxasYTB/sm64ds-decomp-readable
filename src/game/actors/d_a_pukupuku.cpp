@@ -175,9 +175,9 @@ int daPukupuku_c::SetState(PukuStatePMF *p) {
 
 /* Swim enter: a random heading (one of sixteen), 50..113 frames, speed 5.0. */
 int daPukupuku_c::InitStateSwim() {
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     mTargetAngleY = ((r >> 8) & 0xf) << 0xc;
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     mStateTimer = (s16)(((r >> 8) & 0x3f) + 50);
     mHorzSpeed = 0x5000;
     return 1;
@@ -198,7 +198,7 @@ int daPukupuku_c::StateSwim() {
 
 /* Pause enter: stop for 50..113 frames. */
 int daPukupuku_c::InitStatePause() {
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     mStateTimer = (s16)(((r >> 8) & 0x3f) + 50);
     mHorzSpeed = 0;
     return 1;

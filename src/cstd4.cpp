@@ -213,11 +213,11 @@ typedef struct FpHandlerTable {
     unsigned int head;
     DispatchFn handler[5];
 } FpHandlerTable;
-extern void *func_02073238(void);
+extern void *SoftFp_GetHandlerTable(void);
 
 void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags)
 {
-  FpHandlerTable *table = (FpHandlerTable *) func_02073238();
+  FpHandlerTable *table = (FpHandlerTable *) SoftFp_GetHandlerTable();
   DispatchFn fn;
   if ((flags & 0xc00000) == 0)
   {

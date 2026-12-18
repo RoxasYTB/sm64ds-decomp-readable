@@ -320,8 +320,8 @@ int daOwl_c::UpdateHover() {
         mStateTimer = 50;
         mWanderAngleY = Vec3_HorzAngle(&mPos, &mAnchor);
     } else if (OWL_TIMER(this) == 0) {
-        mWanderAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) << 12);
-        mStateTimer = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 50;
+        mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 12);
+        mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
     }
 
     ApproachAngle(&mPrevAngle.y, mWanderAngleY, 0xa, 0x200, 0x100);
@@ -345,8 +345,8 @@ int daOwl_c::UpdateHover() {
  * 50..113 frame wander timer. */
 int daOwl_c::EnterHover() {
     mAnmModel.SetAnim((BCA_File *)data_ov094_02136af0.filePtr, 0, 0x1000, 0);
-    mWanderAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
-    mStateTimer = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 50;
+    mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
+    mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
     mAnimSpeed = 0x1000;
     return 1;
 }

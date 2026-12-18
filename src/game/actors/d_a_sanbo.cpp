@@ -425,7 +425,7 @@ int daSanbo_c::EnterMegaKill() {
     Sound::PlayBank0(9, mCamSpacePos);
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
-    rnd = RandomIntInternal(&data_0209e650.value);
+    rnd = RandomIntInternal(&gActorRng.value);
     mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - 0x4000));
     mAngle.y = (mPrevAngle.y + 0x8000);
     mSpeed.y = 0x28000;

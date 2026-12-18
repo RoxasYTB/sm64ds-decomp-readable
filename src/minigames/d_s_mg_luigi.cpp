@@ -54,7 +54,7 @@ enum dScMgLuigi_c_AssetId {
 #include "nitro/gx/gx_load.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
-#define LUIGI_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 typedef void (dScMgLuigi_c::*LuigiSlotHandler)(int);
 typedef void (dScMgLuigi_c::*LuigiStateHandler)();
@@ -1122,9 +1122,9 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int column;
         int firstCharacter;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         firstCharacter = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
         for (i = 0; i < 2; i++) {
             for (column = 0; column < 2; column++) {
@@ -1143,7 +1143,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int pictureIndex;
         int column;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = (((randomValue >> 16) & 0x7fff) * 16 >> 15) + 1;
         for (i = 0; i < 4; i++) {
             for (column = 0; column < 4; column++) {
@@ -1152,10 +1152,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 mPosY[pictureIndex] = (0x30 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
-                randomValue = RandomIntInternal(&data_0209d4b8.value);
+                randomValue = RandomIntInternal(&gMinigameRng.value);
                 mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
                 if (mWanted == mCharacter[pictureIndex]) {
-                    randomValue = RandomIntInternal(&data_0209d4b8.value);
+                    randomValue = RandomIntInternal(&gMinigameRng.value);
                     characterOffset = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
                     mCharacter[pictureIndex] += characterOffset + 1;
                     mCharacter[pictureIndex] &= 3;
@@ -1170,7 +1170,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int pictureIndex;
         int column;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = (((randomValue >> 16) & 0x7fff) * 0x30 >> 15) + 1;
         for (i = 0; i < 6; i++) {
             for (column = 0; column < 8; column++) {
@@ -1179,10 +1179,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 mPosY[pictureIndex] = (0x10 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
-                randomValue = RandomIntInternal(&data_0209d4b8.value);
+                randomValue = RandomIntInternal(&gMinigameRng.value);
                 mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
                 if (mWanted == mCharacter[pictureIndex]) {
-                    randomValue = RandomIntInternal(&data_0209d4b8.value);
+                    randomValue = RandomIntInternal(&gMinigameRng.value);
                     characterOffset = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
                     mCharacter[pictureIndex] += characterOffset + 1;
                     mCharacter[pictureIndex] &= 3;
@@ -1196,7 +1196,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int pictureIndex;
         int i;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = (((randomValue >> 16) & 0x7fff) * 8 >> 15) + 1;
         for (i = 0; i < 8; i++) {
             u8 characterOffset;
@@ -1204,10 +1204,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
             mPosY[pictureIndex] = -(5 << 12);
             mActive[pictureIndex] = 1;
             mKind[pictureIndex] = PICTURE_RESTART;
-            randomValue = RandomIntInternal(&data_0209d4b8.value);
+            randomValue = RandomIntInternal(&gMinigameRng.value);
             mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
             if (mWanted == mCharacter[pictureIndex]) {
-                randomValue = RandomIntInternal(&data_0209d4b8.value);
+                randomValue = RandomIntInternal(&gMinigameRng.value);
                 characterOffset = (((randomValue >> 16) & 0x7fff) * 2 >> 15) + 1;
                 mCharacter[pictureIndex] += characterOffset;
                 if (mCharacter[pictureIndex] >= 3)
@@ -1249,7 +1249,7 @@ void dScMgLuigi_c::PlaceNextPicture() {
     capacity = sLuigiPlaceLimits[boardIndex];
     pictureIndex = mTarget;
 
-    randomValue = RandomIntInternal(&data_0209d4b8.value);
+    randomValue = RandomIntInternal(&gMinigameRng.value);
     mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
     {
         u8 *character = &mCharacter[pictureIndex];

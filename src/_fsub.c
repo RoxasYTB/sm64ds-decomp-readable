@@ -20,11 +20,11 @@
 // trap. config/arm9/itcm/symbols.txt carries `_fadd_core` and `_fsub_core` as the two
 // label aliases this cross-linkage needs.
 //
-// Every exceptional path reads the FP status word through func_0207322c and leaves
+// Every exceptional path reads the FP status word through __rt_fp_status_addr and leaves
 // through func_0206ddcc or func_0206dd30 with a packed exception code, the same helpers
 // func_01ff9378 uses, confirming this is one hand-written runtime block, not compiled C.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 extern float func_0206ddcc(float a, int op);
 extern float func_0206dd30(float a, float b, int op);
 extern void _fadd_core(void);
@@ -68,7 +68,7 @@ _L04c:
     addeq sp, sp, #0xc
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -143,7 +143,7 @@ _L188:
     addeq sp, sp, #0xc
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -244,7 +244,7 @@ _L2ec:
 _L308:
     mov r0, #0
     stmdb sp!, {r0, r1, r2, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r3, r0
     ldmia sp!, {r0, r1, r2, ip, lr}
     ldr r3, [r3]
@@ -271,7 +271,7 @@ _L360:
     addne sp, sp, #0xc
     bxne lr
     stmdb sp!, {r0, r1, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, ip, lr}
     ldr r3, [r2]
@@ -303,7 +303,7 @@ _L3d0:
     bx lr
 _L3e4:
     stmdb sp!, {r0, r1, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, ip, lr}
     ldr r3, [r2]

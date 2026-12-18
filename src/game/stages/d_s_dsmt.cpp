@@ -63,9 +63,9 @@ extern MinigameSaveData data_0209cae4;
 extern u8 gSoftResetPending;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
@@ -216,13 +216,13 @@ s32 dScDSMT_c::InitResources() {
     if (gSoftResetPending != 0)
         data_0209b340.status = 1;
 
-    func_02023544();
+    ClearSoftReset();
     UnloadArchives();
-    func_02017e94((int)&OVERLAY_100_ID);
-    func_02017e94((int)&OVERLAY_102_ID);
+    UnloadOverlayIfLoaded((int)&OVERLAY_100_ID);
+    UnloadOverlayIfLoaded((int)&OVERLAY_102_ID);
 
-    if (data_0209d524 != 0)
-        func_0201a428();
+    if (gOverlayGapHeap != 0)
+        DestroyOverlayGapHeap();
 
     data_0209b340.messages = (void *)gMessageBankBase;
     GX_SetPower(GX_POWER_ALL);
@@ -278,8 +278,8 @@ s32 dScDSMT_c::Behavior() {
         func_02013c84(saveSlot, data_0209b33c + saveSlot, -1, &gSaveBlock.file);
         StartFile(1, 0);
     } else if (result == 6) {
-        if (data_0209d524 == 0) {
-            Heap *archiveHeap = (Heap *)func_0201a458();
+        if (gOverlayGapHeap == 0) {
+            Heap *archiveHeap = (Heap *)CreateOverlayGapHeap();
             Heap *previousHeap = archiveHeap->SetDefault();
             LoadArchive(1);
             LoadTextNarcs();

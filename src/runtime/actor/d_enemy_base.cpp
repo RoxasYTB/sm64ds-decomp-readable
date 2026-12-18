@@ -160,8 +160,8 @@ void dEnemyBase_c::SpawnCoin()
             dActor_c *coin =
                 dActor_c::Spawn(data_ov002_020ff014[mCoinType - 1], 0xf2, v, 0, mAreaId, -1);
             if (coin != 0) {
-                u32 rnd1 = RandomIntInternal(&data_0209e650.value);
-                u32 rnd2 = RandomIntInternal(&data_0209e650.value);
+                u32 rnd1 = RandomIntInternal(&gActorRng.value);
+                u32 rnd2 = RandomIntInternal(&gActorRng.value);
                 int a = (int)(rnd1 >> 16 << 27) >> 16;
                 u32 b = rnd2 >> 16;
                 coin->mPrevAngle.x = 0;

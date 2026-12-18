@@ -14,39 +14,39 @@
    ]
   },
   "arm9:0x0201a2f8": {
-   "name": "func_0201a2f8",
+   "name": "RunBootJob",
    "missing": [
     "overlay_0",
     "overlay_1"
    ]
   },
   "arm9:0x0201a458": {
-   "name": "func_0201a458",
+   "name": "CreateOverlayGapHeap",
    "missing": [
     "func_02140d80"
    ]
   },
   "arm9:0x0201a614": {
-   "name": "func_0201a614",
+   "name": "KeepSceneOverlayAfterDelete",
    "missing": [
     "overlay_75"
    ]
   },
   "arm9:0x0201a694": {
-   "name": "func_0201a694",
+   "name": "LoadSceneOverlayBeforeCreate",
    "missing": [
     "overlay_75"
    ]
   },
   "arm9:0x0201a754": {
-   "name": "func_0201a754",
+   "name": "UnloadOverlayGroup",
    "missing": [
     "overlay_4",
     "overlay_6"
    ]
   },
   "arm9:0x0201a798": {
-   "name": "func_0201a798",
+   "name": "LoadOverlayGroup",
    "missing": [
     "overlay_4",
     "overlay_6"

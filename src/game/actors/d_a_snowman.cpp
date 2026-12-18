@@ -138,7 +138,7 @@ void daSnowman_c::ReleaseHeldObjects() {
         a = dActor_c::FindWithID(id);
         if (a) {
             a->mVertAccel = -0x2000;
-            unsigned int rv = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf;
+            unsigned int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf;
             a->mPrevAngle.x = 0;
             a->mPrevAngle.y = rv << 0xc;
             a->mPrevAngle.z = 0;
@@ -339,7 +339,7 @@ int daSnowman_c::StateMeltEnter() {
         dActor_c *a = dActor_c::FindWithID(this->mCapUniqueID);
         if (a != 0) {
             a->mVertAccel = -0x2000;
-            int rv = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf;
+            int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf;
             a->mPrevAngle.x = 0;
             a->mPrevAngle.y = rv << 0xc;
             a->mPrevAngle.z = 0;

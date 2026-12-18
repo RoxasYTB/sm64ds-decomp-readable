@@ -466,7 +466,7 @@ int daBombking_c::TickKnockback() {
             return 1;
         }
         if (Vec3_Dist(&mArenaPos, &mPos) < 0x258000) {
-            short d = (((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 12;
+            short d = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 12;
             if (d < -0x4000)
                 d = -0x4000;
             else if (d > 0x4000)
@@ -1493,7 +1493,7 @@ int daBombking_c::InitResources()
         mSpawnedId[i] = 0;
         mSpawnedThrown[i] = 0;
     }
-    mPhase = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x1e) & 1;
+    mPhase = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1e) & 1;
     mPhase = mPhase + 1;
     mInitAngleY = mAngle.y;
     KingBobOmb_SetState(&data_ov078_0212710c);

@@ -28,7 +28,7 @@
  * - data_ov009_02113c20 / 02113c28, the model and animation handles: the
  *   initializer constructs them as file IDs 1080 / 1081. symbols.txt has
  *   no recovered names, so they are not coined.
- * - data_0209e650 RNG seed; func_0201267c plays
+ * - gActorRng RNG seed; func_0201267c plays
  *   sound 0x6a at mCamSpacePos.
  * - The flock measures from the ClosestPlayer result's mPos.
  * - g_profile_SBIRD stays outside the licensed sections.
@@ -65,7 +65,7 @@ extern SBirdStateTable data_ov009_02113c48;
 
 /* The flock's random draws are unsigned: a signed % or >> changes codegen. */
 static inline u32 Random() {
-    return RandomIntInternal(&data_0209e650.value);
+    return RandomIntInternal(&gActorRng.value);
 }
 
 /* Empty body: mShadowModel then mAnmModel teardown, the vptr store and

@@ -3,19 +3,19 @@
 
 /*
  * The game's watchdog: one file-scope object, gWatchdog, built around a
- * Nitro SDK alarm. __sinit_func_0201a96c.cpp constructs it (func_0201aa18)
- * and registers its destructor (func_0201aaec).
+ * Nitro SDK alarm. __sinit_Watchdog_SetSuspended.cpp constructs it (Watchdog_Construct)
+ * and registers its destructor (Watchdog_Destruct).
  *
- * func_0201a8b4, the alarm handler, re-arms the alarm for what is left of
+ * Watchdog_AlarmHandler, the alarm handler, re-arms the alarm for what is left of
  * limit since base, and once it is used up enters the fatal-error spin
- * (func_02013f28) unless input bit 0x2000 is held. func_0201a9fc resets base
- * to the current tick; long jobs call it between steps. func_0201a96c sets
+ * (func_02013f28) unless input bit 0x2000 is held. Watchdog_ResetBase resets base
+ * to the current tick; long jobs call it between steps. Watchdog_SetSuspended sets
  * suspended and answers the old value, cancelling the alarm while it is set
- * and re-arming it for limit when it is cleared; func_0201a9ec suspends.
+ * and re-arming it for limit when it is cleared; Watchdog_Suspend suspends.
  *
- * The alarm goes through a thin layer over the SDK calls: func_0201aad4
- * creates it (func_0201aac8, OS_CreateAlarm) and func_0201aab0 cancels it
- * (func_0201aaa4, OS_CancelAlarm), each answering the alarm; func_0201aa50
+ * The alarm goes through a thin layer over the SDK calls: Alarm_Construct
+ * creates it (Alarm_Create, OS_CreateAlarm) and Alarm_Destruct cancels it
+ * (Alarm_Cancel, OS_CancelAlarm), each answering the alarm; SetAlarmIfAvailable
  * sets it (OS_SetAlarm) once OS_IsAlarmAvailable says the alarm system is up.
  *
  * The parameters are unnamed on purpose: a named parameter in a shared
@@ -27,7 +27,7 @@
 
 typedef struct WatchdogAlarm {
     OSAlarm alarm; /* 0x00 */
-    int unread_2c; /* 0x2c -- zeroed by func_0201aa18, never read */
+    int unread_2c; /* 0x2c -- zeroed by Watchdog_Construct, never read */
     u64 limit;     /* 0x30 */
     u64 base;      /* 0x38 */
     u8 suspended;  /* 0x40 */
@@ -44,16 +44,16 @@ extern "C" {
 
 extern WatchdogAlarm gWatchdog;
 
-void func_0201a8b4(void *);
-u8 func_0201a96c(WatchdogAlarm *, int);
-u8 func_0201a9ec(WatchdogAlarm *);
-void func_0201a9fc(WatchdogAlarm *);
+void Watchdog_AlarmHandler(void *);
+u8 Watchdog_SetSuspended(WatchdogAlarm *, int);
+u8 Watchdog_Suspend(WatchdogAlarm *);
+void Watchdog_ResetBase(WatchdogAlarm *);
 
-void func_0201aa50(OSAlarm *, long long, OSAlarmHandler, void *);
-void func_0201aaa4(OSAlarm *);
-OSAlarm *func_0201aab0(OSAlarm *);
-void func_0201aac8(OSAlarm *);
-OSAlarm *func_0201aad4(OSAlarm *);
+void SetAlarmIfAvailable(OSAlarm *, long long, OSAlarmHandler, void *);
+void Alarm_Cancel(OSAlarm *);
+OSAlarm *Alarm_Destruct(OSAlarm *);
+void Alarm_Create(OSAlarm *);
+OSAlarm *Alarm_Construct(OSAlarm *);
 
 #ifdef __cplusplus
 }
@@ -61,7 +61,7 @@ OSAlarm *func_0201aad4(OSAlarm *);
 
 /* C++ linkage. The constructor and destructor match these bodies and also
    emit C2 and D2, and the next function starts where each of these ends. */
-WatchdogAlarm *func_0201aa18(WatchdogAlarm *);
-WatchdogAlarm *func_0201aaec(WatchdogAlarm *);
+WatchdogAlarm *Watchdog_Construct(WatchdogAlarm *);
+WatchdogAlarm *Watchdog_Destruct(WatchdogAlarm *);
 
 #endif

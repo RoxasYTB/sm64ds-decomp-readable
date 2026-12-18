@@ -12578,7 +12578,7 @@
     {
       "symbol": "_ZN7Vector3C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d384",
+      "canonical_symbol": "Vector3_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d384",
       "reason": "daPly_c::InitResources allocates the trail with new Vector3[50]. That new-expression is parsed before Vector3's empty constructor is defined, so it passes the constructor. The emitted 4-byte body is the arm9 function at 0x0203d384; this copy is discarded and the relocation is retargeted there."
@@ -12605,7 +12605,7 @@
   "undefined_symbol_aliases": [
     {
       "symbol": "_ZN8LevelRngD1Ev",
-      "canonical_symbol": "_Z13func_0201973cv",
+      "canonical_symbol": "_Z16LevelRng_Destroyv",
       "canonical_module": "arm9",
       "canonical_address": "0x0201973c",
       "evidence": "retail __sinit_ov002_021019d0 registers the LevelRng destructor here at every site where the compiler-emitted initializer registers _ZN8LevelRngD1Ev"
@@ -22455,7 +22455,7 @@
       "type": "R_ARM_PC24",
       "kind": "arm_call",
       "addend": -8,
-      "symbol": "func_0203b9b4",
+      "symbol": "RandomState_Seed",
       "target_module": "arm9",
       "target_address": "0x0203b9b4"
     },
@@ -25385,7 +25385,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "_Z13func_0201973cv",
+      "symbol": "_Z16LevelRng_Destroyv",
       "target_module": "arm9",
       "target_address": "0x0201973c"
     },

@@ -310,10 +310,10 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
         coin = dActor_c::Spawn(ACTOR_BLUE_COIN, 2, *b, 0, mAreaId, -1);
         if (coin != 0) {
             do {
-                rv = (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) << 27) >>
+                rv = (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) << 27) >>
                      16;
             } while (rv == prev);
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             r = r >> 16;
             coin->mPrevAngle.x = zero;
             sl = sl * ((r % 50) + 100) / 100;

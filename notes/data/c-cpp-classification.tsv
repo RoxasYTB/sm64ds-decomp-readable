@@ -1608,10 +1608,10 @@ src/unnamed/arm9/0201/func_02018934.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_020189f0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018a24.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018a40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018aa4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018ac4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018b64.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018c00.c	PURE-C	arm9				1		None		-
+src/system/file/InitFileSystem.c	PURE-C	arm9				1		None		-
+src/system/file/GetLZDecompressedSize.c	PURE-C	arm9				1		None		-
+src/system/file/myFS_LoadOverlayImage.c	PURE-C	arm9				1		None		-
+src/system/file/myFS_LoadOverlayInfo.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018cbc.c	PURE-C	arm9				1		None		-
 src/myFS_ReadFile.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018d98.c	PURE-C	arm9				1		None		-
@@ -1619,7 +1619,7 @@ src/unnamed/arm9/0201/func_02018dc4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e3c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e68.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018ec0.cpp	PURE-C	arm9				1		None		-
+src/system/display/TransitionFaders.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018efc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019018.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019028.c	PURE-C	arm9				1		None		-
@@ -1654,7 +1654,7 @@ src/unnamed/arm9/0201/func_0201a428.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a458.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a490.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a4e4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a5cc.c	PURE-C	arm9				1		None		-
+src/system/overlay/SceneOverlayHooks.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a5f8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a614.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a694.c	PURE-C	arm9				1		None		-
@@ -1662,14 +1662,14 @@ src/unnamed/arm9/0201/func_0201a754.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a798.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a8b4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a96c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a9ec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a9fc.c	PURE-C	arm9				1		None		-
+src/system/watchdog/Watchdog_Suspend.c	PURE-C	arm9				1		None		-
+src/system/watchdog/Watchdog_ResetBase.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201aa18.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201aa50.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201aaa4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201aab0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201aac8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201aad4.c	PURE-C	arm9				1		None		-
+src/system/watchdog/SetAlarmIfAvailable.c	PURE-C	arm9				1		None		-
+src/system/watchdog/Alarm_Cancel.c	PURE-C	arm9				1		None		-
+src/system/watchdog/Alarm_Destruct.c	PURE-C	arm9				1		None		-
+src/system/watchdog/Alarm_Create.c	PURE-C	arm9				1		None		-
+src/system/watchdog/Alarm_Construct.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201aaec.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201ab6c.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201aca4.c	WEAK-refs-only	arm9				1		None		-
@@ -1711,8 +1711,8 @@ src/SetLocalPlayerReady.c	PURE-C	arm9				1		None		-
 src/IsPlayerReady.c	PURE-C	arm9				1		None		-
 src/ClearPlayerWarp.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202043c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202044c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020768.c	PURE-C	arm9				1		None		-
+src/system/oam/OamAnimation_SetFrame.c	PURE-C	arm9				1		None		-
+src/system/oam/OamAnimation_Update.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02020820.c	PURE-C	arm9				1		None		-
 src/func_02021a04.c	PURE-C	arm9				1		None		-
 src/func_02021a48.c	PURE-C	arm9				1		None		-
@@ -1738,10 +1738,10 @@ src/unnamed/arm9/0202/func_02022d00.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0202/func_02022d44.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023178.c	PURE-C	arm9				1		None		-
 src/func_020233d4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_020233f0.c	PURE-C	arm9				1		None		-
+src/system/debug/DebugFontLoaded.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_020233f4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023408.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202345c.cpp	CPP	arm9				1		None		-
+src/system/input/SoftReset.cpp	CPP	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023498.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02023544.c	PURE-C	arm9				1		None		-
 src/d_s_boot.c	S1-stores-rom-vptr	arm9			stores _ZTV8dScene_c	1		None	_ZTV8dScene_c	-
@@ -1984,29 +1984,29 @@ src/func_0203b27c.c	PURE-C	arm9				1		None		-
 src/func_0203b2ec.c	PURE-C	arm9				1		None		-
 src/func_0203b3c0.c	PURE-C	arm9				1		None		-
 src/func_0203b438.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203b684.c	PURE-C	arm9				1		None		-
+src/system/timer/ResetGlobalTimers.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203b958.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203b9b4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203b9bc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203bb14.c	PURE-C	arm9				1		None		-
+src/system/math/RandomState_Seed.c	PURE-C	arm9				1		None		-
+src/system/input/ReadTouchPanel.c	PURE-C	arm9				1		None		-
+src/system/input/ClearTouchInfo.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203bb5c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203bb60.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203bbc0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203bc50.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203bc7c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203bd24.c	PURE-C	arm9				1		None		-
+src/system/input/UpdateTouchInfo.c	PURE-C	arm9				1		None		-
+src/system/input/InitTouchPanel.c	PURE-C	arm9				1		None		-
+src/system/input/ClearPadData.c	PURE-C	arm9				1		None		-
+src/system/input/UpdatePadData.c	PURE-C	arm9				1		None		-
+src/system/display/DisplayPowerOnStub.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203c178.c	PURE-C	arm9				1		None		-
 src/func_0203cbc0.c	WEAK-refs-only	arm9				1		None		-
 src/func_0203cc0c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203cc28.c	PURE-C	arm9				1		None		-
+src/system/math/Vec3_Rotate.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203ccd4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203cd80.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203ce80.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203cebc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/Vec3_Cross.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203cf94.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d024.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0203/func_0203d384.c	PURE-C	arm9				1		None		-
+src/system/math/Vec3_DistanceSquared.c	PURE-C	arm9				1		None		-
+src/system/math/Vec3_NotEqual.c	PURE-C	arm9				1		None		-
+src/system/math/Vector3_EmptyConstructor.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d388.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d434.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_0203d480.c	WEAK-refs-only	arm9				1		None		-
@@ -2084,16 +2084,16 @@ src/unnamed/arm9/0204/func_020462bc.c	PURE-C	arm9				1		None		-
 src/func_020462d0.c	PURE-C	arm9				1		None		-
 src/func_02046564.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02046590.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_020469e0.c	PURE-C	arm9				1		None		-
+src/system/model/ModelFile_GetKeptSize.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_020469e8.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02046b64.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02046bbc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02046d50.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_02046e28.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_020470e8.c	PURE-C	arm9				1		None		-
+src/system/model/BTA_BindToModel.c	PURE-C	arm9				1		None		-
+src/system/model/BTP_ApplyFrame.c	PURE-C	arm9				1		None		-
+src/system/model/BTP_BindToModel.c	PURE-C	arm9				1		None		-
+src/system/model/BMA_ApplyFrame.c	PURE-C	arm9				1		None		-
+src/system/model/BMA_BindToModel.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02047144.c	WEAK-refs-only	arm9				1		None		-
 src/func_020471ac.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0204/func_02047218.c	PURE-C	arm9				1		None		-
+src/system/model/Matrix4x3_AddScaledProduct.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02047910.c	PURE-C	arm9				1		None		-
 src/func_02048234.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_02048ed4.c	PURE-C	arm9				1		None		-
@@ -2411,7 +2411,7 @@ src/unnamed/arm9/0205/func_02059950.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059bc0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059c18.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0205/func_02059cb4.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0205/func_02059d98.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
+src/system/memory/ClearMemory32ByteBlocks.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/MI_SetWramBank.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0205/func_0205a588.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/SND_Init.c	PURE-C	arm9				1		None		-
@@ -2611,9 +2611,9 @@ src/unnamed/arm9/0206/func_0206ccd8.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206cd9c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206ce20.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0206/func_0206ce90.c	WEAK-refs-only					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206cec0.c	PURE-C					0		None		not-in-delinks
+src/system/isd/Isd_LockCartridge.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206cee0.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/0206/func_0206cf7c.c	PURE-C					0		None		not-in-delinks
+src/system/isd/Isd_IsDebuggerFlagSet.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206d9cc.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206da18.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/0206/func_0206da64.c	PURE-C	arm9				1		None		-
@@ -2685,13 +2685,13 @@ src/__write_console.c	PURE-C	arm9				1		None		-
 src/__read_console.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071a50.c	PURE-C	arm9				1		None		-
 src/func_02071ba0.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071be8.cpp	PURE-C	arm9				1		None		-
+src/system/runtime/eh/EH_HandleThrow.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071ccc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02071d3c.cpp	PURE-C	arm9				1		None		-
+src/system/runtime/eh/FindHandler.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071f1c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02071f88.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072014.cpp	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02072168.cpp	PURE-C	arm9				1		None		-
+src/system/runtime/eh/EH_FindRethrowCatchInfo.cpp	PURE-C	arm9				1		None		-
+src/system/runtime/eh/UnwindToAction.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_020729f4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02072d90.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0207/func_02072dac.c	PURE-C	arm9				1		None		-
@@ -2700,8 +2700,8 @@ src/__destroy_global_chain.c	PURE-C	arm9				1		None		-
 src/__call_static_initializers.c	PURE-C	arm9				1		None		-
 src/__throw_catch_compare.c	PURE-C	arm9				1		None		-
 src/__register_global_object.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_0207322c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0207/func_02073238.c	PURE-C	arm9				1		None		-
+src/system/runtime/fp/__rt_fp_status_addr.c	PURE-C	arm9				1		None		-
+src/system/runtime/fp/SoftFp_GetHandlerTable.c	PURE-C	arm9				1		None		-
 src/__cxa_vec_delete.c	PURE-C	arm9				1		None		-
 src/func_020732e8.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/func_02073300.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks

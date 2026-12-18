@@ -495,7 +495,7 @@ void daIwante_c::UpdateTexturePattern() {
         else
             mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae9c.filePtr, 0x40000000, 0x1000,
                                      0);
-        mTexTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) * 2 + 50;
+        mTexTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) * 2 + 50;
     } else {
         if (mPartIdx == PART_HAND_2)
             mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000,
@@ -1766,7 +1766,7 @@ int daIwante_c::BodyPattern9Enter() {
 int daIwante_c::BodyPattern8Execute() {
     if (WaitForHandsReady() == 0)
         return 1;
-    if ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x1f) & 1) == 0)
+    if ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1f) & 1) == 0)
         data_ov066_0211ae0c = PART_HAND_2;
     else
         data_ov066_0211ae0c = PART_HAND_1;
@@ -1940,7 +1940,7 @@ int daIwante_c::BodyDecisionExecute() {
     if (p == 0 || mTimer2 != 0)
         return 1;
 
-    coinFlip = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 31) & 1;
+    coinFlip = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 31) & 1;
 
     data_ov066_0211ae08 = 0;
     data_ov066_0211ae0c = 0;
@@ -2277,7 +2277,7 @@ int daIwante_c::Behavior() {
 
     if (mDustCounter != 0) {
         if ((mDustCounter & 1) == 0) {
-            int rnd = RandomIntInternal(&data_0209e650.value);
+            int rnd = RandomIntInternal(&gActorRng.value);
             int idx = mDustCounter >> 1;
             Vector3 vin;
             Vector3 vout;

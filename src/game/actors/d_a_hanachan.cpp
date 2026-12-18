@@ -331,7 +331,7 @@ void daHanachan_c::StateDamageInit() {
    compiler temporary like VEC_Mag's: StateMoveMain's len and rnd then colour
    in the ROM's order (len r5, rnd r4). */
 static inline int LevelRandom() {
-    return RandomIntInternal(&data_0209e650.value);
+    return RandomIntInternal(&gActorRng.value);
 }
 
 /* MOVE: wander and keep near home, checking player contact. Once defeated, fall away when a player comes near. */

@@ -4,8 +4,8 @@
 // soft-float block above it (0x01ff8000-0x01ffafd0: the double add/multiply, the float
 // and double conversions, and the integer division helpers) reads and updates.
 //
-// It zeroes the status word func_0207322c points at (the word __ieee_status and
-// __fp_status rewrite), then the five words at +4..+0x14 of the block func_02073238
+// It zeroes the status word __rt_fp_status_addr points at (the word __ieee_status and
+// __fp_status rewrite), then the five words at +4..+0x14 of the block SoftFp_GetHandlerTable
 // points at; word +0 is left alone. Those five words are the exception handlers
 // src/cstd4.cpp's func_0206de14 dispatches through, one per bit of 26-30 in its flags
 // argument (0x04000000 -> +4 ... 0x40000000 -> +0x14), so this leaves the status clear
@@ -33,17 +33,17 @@
 // is ARM DUI0475's read-modify-write of the fplib status word; __fp_status wraps the same
 // operation in the older status-word layout's bit repack.
 
-extern unsigned int *func_0207322c(void);
-extern void *func_02073238(void);
+extern unsigned int *__rt_fp_status_addr(void);
+extern void *SoftFp_GetHandlerTable(void);
 
 
 asm void _fp_init(void)
 {
     stmdb sp!, {lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r1, #0
     str r1, [r0]
-    bl func_02073238
+    bl SoftFp_GetHandlerTable
     mov r1, #0
     str r1, [r0, #4]
     str r1, [r0, #8]
@@ -57,7 +57,7 @@ asm void _fp_init(void)
 asm unsigned int __ieee_status(unsigned int mask, unsigned int flags)
 {
     stmdb sp!, {r0, r1, r2, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r3, r0
     ldmia sp!, {r0, r1, r2, r12, lr}
     ldr r2, [r3]
@@ -77,7 +77,7 @@ asm unsigned int __fp_status(unsigned int mask, unsigned int flags)
     and r3, r1, #0x1f0000
     orr r1, r2, r3, lsr #8
     stmdb sp!, {r0, r1, r2, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r3, r0
     ldmia sp!, {r0, r1, r2, r12, lr}
     ldr r2, [r3]

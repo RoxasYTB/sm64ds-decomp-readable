@@ -77,7 +77,7 @@ struct WalkPath {
 
 unsigned int func_02012174(unsigned int, unsigned int);
 extern "C" {
-void func_0203cebc(void *, void *, void *, void *);
+void Vec3_CrossInto(void *, void *, void *, void *);
 }
 
 /* The overlay's own identity matrix, which the flower model loads. */
@@ -205,8 +205,8 @@ void FlowerFace::Draw() {
     light.x = 0;
     light.y = 0;
     light.z = -0xff8;
-    func_0203cd80(&light, 0);
-    func_0203ccd4(&light, 0x600);
+    Vec3_RotateX(&light, 0);
+    Vec3_RotateY(&light, 0x600);
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
@@ -278,9 +278,9 @@ void FlowerFace::PlayPetalPulled() {
             b.vel.y = 0xa00;
             b.vel.z = 0xa00;
             /* Each component gets 0..0x3ff of jitter from a fresh random. */
-            b.vel.x += (int)((RandomIntInternal(&data_0209e650.value) & ~0x80000000) >> 19) >> 2;
-            b.vel.y += (int)((RandomIntInternal(&data_0209e650.value) & ~0x80000000) >> 19) >> 2;
-            b.vel.z += (int)((RandomIntInternal(&data_0209e650.value) & ~0x80000000) >> 19) >> 2;
+            b.vel.x += (int)((RandomIntInternal(&gActorRng.value) & ~0x80000000) >> 19) >> 2;
+            b.vel.y += (int)((RandomIntInternal(&gActorRng.value) & ~0x80000000) >> 19) >> 2;
+            b.vel.z += (int)((RandomIntInternal(&gActorRng.value) & ~0x80000000) >> 19) >> 2;
             b.pos2.x = b.pos.x;
             b.pos2.y = b.pos.y;
             b.pos2.z = b.pos.z;
@@ -338,7 +338,7 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mAxis.x = sAxis.x;
     mAxis.y = sAxis.y;
     mAxis.z = sAxis.z;
-    func_0203cd80(&mAxis, RandomIntInternal(&data_0209e650.value));
+    Vec3_RotateX(&mAxis, RandomIntInternal(&gActorRng.value));
     mRot[0] = data_02092768.x;
     mRot[1] = data_02092768.y;
     mRot[2] = data_02092768.z;
@@ -584,10 +584,10 @@ void Presenter::Draw() {
     fillLight.y = 0;
     fillLight.z = -0xff8;
     mFace.func_02016a04(0x3d6d);
-    func_0203cd80(&keyLight, -0x2000);
-    func_0203ccd4(&keyLight, 0x2000);
-    func_0203cd80(&fillLight, 0x4200);
-    func_0203ccd4(&fillLight, 0x7000);
+    Vec3_RotateX(&keyLight, -0x2000);
+    Vec3_RotateY(&keyLight, 0x2000);
+    Vec3_RotateX(&fillLight, 0x4200);
+    Vec3_RotateY(&fillLight, 0x7000);
 
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
@@ -988,11 +988,11 @@ void Dealer::Draw() {
     spinLight.x = 0;
     spinLight.y = 0;
     spinLight.z = -0xff8;
-    func_0203cd80(&keyLight, -0x1000);
-    func_0203ccd4(&keyLight, 0x1000);
+    Vec3_RotateX(&keyLight, -0x1000);
+    Vec3_RotateY(&keyLight, 0x1000);
 
     angle = mLightAngle;
-    func_0203ccd4(&spinLight, angle);
+    Vec3_RotateY(&spinLight, angle);
 
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
     G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
@@ -1539,9 +1539,9 @@ void Camera_UpdateMatrices(MgCamera *camera) {
 
     VEC_Subtract(&camera->mLookAt, &camera->mPos, &forward);
     if (NormalizeVec3IfNonZero(&forward)) {
-        func_0203cebc(&scratch0, &right, &forward, &up);
+        Vec3_CrossInto(&scratch0, &right, &forward, &up);
         if (NormalizeVec3IfNonZero(&right)) {
-            func_0203cebc(&scratch1, &up, &right, &forward);
+            Vec3_CrossInto(&scratch1, &up, &right, &forward);
         } else {
             up.x = 0;
             up.y = 0;

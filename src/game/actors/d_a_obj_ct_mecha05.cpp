@@ -134,7 +134,7 @@ int daObjCtMecha05_c::Behavior() {
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
         if (data_0209f2c0 == 2) {
-            int v = (u16)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+            int v = (u16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
             if (v % 2 == 0) {
                 mStateTimer = v % 100 + 20;
             }
@@ -178,7 +178,7 @@ int daObjCtMecha05_c::Behavior() {
             break;
         if (FX_MUL(mTravel, mPrevTravel) >= 0)
             break;
-        if ((RandomIntInternal(&data_0209e650.value) & 3) != 0)
+        if ((RandomIntInternal(&gActorRng.value) & 3) != 0)
             break;
         ResetToHome();
         break;
@@ -217,7 +217,7 @@ void daObjCtMecha05_c::ResetToHome() {
         return;
 
     mStateTimer =
-        sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&data_0209e650.value) >> 16) & 3];
+        sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&gActorRng.value) >> 16) & 3];
 }
 
 /* -------------------------------------------------------------------------- */

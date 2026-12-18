@@ -22,16 +22,16 @@
    not a member: it takes an unused first argument and two int[2] arrays.
 
    The empty constructor callback the ROM passes for arrays of an 8-byte
-   element, func_0203d738, is the vague-linkage copy of Vector2's inline
+   element, Vector2_EmptyConstructor, is the vague-linkage copy of Vector2's inline
    constructor from a TU after this one (the three empty bodies at
    0x0203d738..0x0203d744 are one run). Vector3's pair has the same shape:
-   func_0203d384, the constructor copy, ends the run before this one.
+   Vector3_EmptyConstructor, the constructor copy, ends the run before this one.
 
    Every array of this element the ROM builds or tears down holds fx32
    positions or velocities (dScMgBSC_c's card positions, read back `>> 12`
    for the meter; the amida, cup, smartball and snowball scenes'
    position/velocity arrays). Each one goes through __cxa_vec_ctor(...,
-   func_0203d738, Vector2::~Vector2) and __cxa_vec_cleanup(...,
+   Vector2_EmptyConstructor, Vector2::~Vector2) and __cxa_vec_cleanup(...,
    Vector2::~Vector2), and global ones register Vector2::~Vector2 with
    __register_global_object.
 

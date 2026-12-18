@@ -35,8 +35,8 @@
    "src/game/stages/d_s_entry_methods.cpp": ["return:unsigned char"]
   },
   "data_0209d5b8": {
-   "src/unnamed/arm9/0201/func_0201a1bc.cpp": ["return:OSThread"],
-   "src/unnamed/arm9/0201/func_0201a244.cpp": ["return:OSThread"]
+   "src/system/thread/AsyncJob_IsDone.cpp": ["return:OSThread"],
+   "src/system/thread/AsyncJob_Start.cpp": ["return:OSThread"]
   },
   "data_0209d6f4": {
    "src/Message2.cpp": ["return:unsigned char *"]
@@ -62,8 +62,8 @@
    "src/minigames/d_s_mg_trampoline.cpp": ["return:Vec2s"],
    "src/minigames/d_s_mg_trampoline2.cpp": ["return:Vec2s"]
   },
-  "data_020a0dd8": {
-   "src/unnamed/arm9/0203/func_0203b9bc.c": ["return:TPData"]
+  "gTouchPoint": {
+   "src/system/input/ReadTouchPanel.c": ["return:TPData"]
   },
   "data_020a0ebc": {
    "src/game/actors/d_a_ch_room.cpp": ["return:Vector3"],
@@ -81,7 +81,7 @@
   "data_020a4bb8": {
    "src/runtime/actor/ActorBase.cpp": ["return:fBaseActorInfo * *"],
    "src/runtime/actor/d_actor.cpp": ["return:void *"],
-   "src/unnamed/arm9/0201/func_0201a054.cpp": ["return:void *"]
+   "src/system/boot/InitGame.cpp": ["return:void *"]
   },
   "sWbtBssTail": {
    "src/WBT_InitChild.cpp": ["return:int"],
@@ -91,13 +91,13 @@
   "data_ov070_0212360c": {
    "include/decl_common.h": ["return:int []"]
   },
-  "func_02018568": {
+  "IsLZ77Tagged": {
    "src/unnamed/arm9/0201/func_0201834c.cpp": ["param:#1 void *"]
   },
   "func_02045e2c": {
    "src/engine/model/d_ext_model.cpp": ["param:#4 int"]
   },
-  "func_02046e28": {
+  "BMA_ApplyFrame": {
    "src/engine/model/d_ext_model.cpp": ["param:#1 ModelComponents *", "param:#2 BMA_File *"]
   },
   "func_ov079_02123d4c": {

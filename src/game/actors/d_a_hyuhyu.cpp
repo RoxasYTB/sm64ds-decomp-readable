@@ -36,7 +36,7 @@
  *   no recovered names for any of them.
  * - KillByAttack (fire hit), func_02012694 (sound at a
  *   camera-space position), FX_SinCosTable_ (sin/cos pairs) and
- *   data_0209e650 (random seed) keep linker names.
+ *   gActorRng (random seed) keep linker names.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -320,7 +320,7 @@ int daHyuhyu_c::StateBlowMain() {
                         s16 base = mPrevAngle.y;
                         heading =
                             base + (s16)(0x2000 -
-                                         ((((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 3)
+                                         ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & 3)
                                           << 12));
                     }
 

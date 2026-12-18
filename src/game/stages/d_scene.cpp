@@ -58,14 +58,14 @@ dFdBrightness_c *gSceneFader;
    while any other value is pending. */
 extern u16 gNextSceneId;
 
-extern void func_02023544(void);
+extern void ClearSoftReset(void);
 
 u32 gNextSceneParam;
 
 extern int func_0203d9b4(void);
 
 
-extern dFdBrightness_c *data_0209d4ac;
+extern dFdBrightness_c *gActiveSceneFader;
 }
 extern void func_02011b7c(void);
 extern void func_02011974(void *object);
@@ -276,7 +276,7 @@ int dScene_c::BeforeBehavior()
 
     if (gSoftResetPending != 0) {
         if (IsActorID(gCurrentScene, 0)) {
-            func_02023544();
+            ClearSoftReset();
         } else {
             if (gSoftResetFader == 0) {
                 gSoftResetBrightnessFader.currInterp = 0;
@@ -379,7 +379,7 @@ void dScene_c::SetFaders(dFdBrightness_c *fader)
         }
     }
     gSceneFader = fader;
-    data_0209d4ac = fader;
+    gActiveSceneFader = fader;
 }
 
 void dScene_c::SetAndStopColorFader()

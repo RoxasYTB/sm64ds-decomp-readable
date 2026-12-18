@@ -305,8 +305,8 @@ int daPopoi_c::ChangeState(daPopoi_StateRecord *next) {
  * speed and plays file 0x40f's animation (data_ov077_02127c90), and starts walking
  * at 8 units/frame (0x8000). Always returns 1. */
 int daPopoi_c::EnterWanderState() {
-    mTargetAngleY = ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc);
-    mStateTimer = ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 170);
+    mTargetAngleY = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc);
+    mStateTimer = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 170);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0x8000;
     unk_41c = 0;
@@ -436,7 +436,7 @@ int daPopoi_c::UpdateTurnAwayState() {
  * mAnmModel.speed is overwritten by SetAnim's speed argument 0x1000, so the
  * animation ends up at speed 1.0. Returns 1. */
 int daPopoi_c::EnterChaseState() {
-    mStateTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8 & 0x3f) + 170);
+    mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8 & 0x3f) + 170);
     mHorzSpeed = 0x6000;
     mTurnRate = 0;
     unk_41c = 0;

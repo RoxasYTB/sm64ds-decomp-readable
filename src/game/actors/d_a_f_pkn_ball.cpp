@@ -76,7 +76,7 @@ daFPknBall_c::~daFPknBall_c() {}
  * its velocity words. Called when a variant-4 ball ends by range or water. */
 void daFPknBall_c::TryDropCoin() {
     dActor_c *coin;
-    if (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 >= 4)
+    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 >= 4)
         return;
     coin = dActor_c::Spawn(ACTOR_COIN, 0, mPos, 0, mAreaId, -1);
     if (coin != 0) {
@@ -92,7 +92,7 @@ void daFPknBall_c::TryDropCoin() {
  * random unlocked character 0..2 and sets Bowser's mCapActorAlive. If none
  * of that happens, a roll below 4 spawns a coin as TryDropCoin does. */
 void daFPknBall_c::TryDropItem() {
-    u8 roll = (((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10);
+    u8 roll = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10);
     if (roll >= 4) {
         if (ClosestWithActorID(ACTOR_FPAKUN_BALL) != 0)
             return;
@@ -112,7 +112,7 @@ void daFPknBall_c::TryDropItem() {
                 }
             }
             do {
-                idx = ((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) % 3;
+                idx = ((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 3;
             } while ((unlocked & (1 << idx)) == 0);
             if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, (idx << 8) | 0xb, mPos, &mAngle, mAreaId,
                                 -1) != 0) {

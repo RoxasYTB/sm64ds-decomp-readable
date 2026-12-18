@@ -136,8 +136,8 @@ extern int OS_GetTickLo(void);
 extern void WBT_MpChildRecvHook(int data, int length);
 extern void WBT_MpParentRecvHook(int data, int length, int aid);
 
-extern void func_0201a4d0(void);
-extern void func_0203b9bc(TPData *out);
+extern void WaitForVBlank(void);
+extern void ReadTouchPanel(TPData *out);
 extern WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param);
 
 extern const char data_02082158[32] = {0};
@@ -362,12 +362,12 @@ u64 func_02042784(void) {
     return OS_GetTick() * 64000ULL / (HW_SYSTEM_CLOCK / 1000);
 }
 
-/* func_02042778 @ 0x2042778 (arm9) -- tail-call veneer to func_0201a4d0 (0x201a4d0).
+/* func_02042778 @ 0x2042778 (arm9) -- tail-call veneer to WaitForVBlank (0x201a4d0).
  * ldr ip, [pc]; bx ip; .word 0x201a4d0
  */
 
 void func_02042778(void) {
-    func_0201a4d0();
+    WaitForVBlank();
 }
 
 /* 1 if two 6-byte MAC addresses (three halfwords each) are equal, else 0.
@@ -1662,7 +1662,7 @@ void func_02040790(void) {
    while running (3 or 4), clear it and reset (Wireless_Reset). Idle or
    error does nothing. func_0203db64 calls it when a handshake times out,
    func_0203df40 when the link mode drops to 0, and the card pull-out
-   thread func_02019f64 until the status reads 0 or 1. */
+   thread CardPulledOutThread until the status reads 0 or 1. */
 void func_02040724(void) {
     switch (data_020a0f94) {
     case 0:
@@ -3079,7 +3079,7 @@ void func_0203df40(void) {
 
     data_020a1040.keys = PAD_Read();
 
-    func_0203b9bc(&sample);
+    ReadTouchPanel(&sample);
 
     data_020a1040.touch.x = sample.x;
     data_020a1040.touch.y = sample.y;
@@ -3128,7 +3128,7 @@ void func_0203df40(void) {
 
 /* The owner settings OS_GetOwnerInfo copies out of the firmware's user info at
    0x27ffc80: NitroSDK's OSOwnerInfo, which OS_GetOwnerInfo fills in (the
-   language there is the one func_0201fec8 switches on). This is the older
+   language there is the one StartLink switches on). This is the older
    SDK's 0x50-byte layout: nickName and comment have no terminator slot. */
 typedef struct {
     u8 language;        /* 0x00 */
@@ -3140,7 +3140,7 @@ typedef struct {
     u16 commentLength;  /* 0x4e */
 } OwnerInfo;
 
-/* Start the link (func_0201fec8 passes per-language data): keep the 0x40 and
+/* Start the link (StartLink passes per-language data): keep the 0x40 and
    0x1c bytes it is given, clear the input records, profiles and link state.
    A download-play child (MB_IsMultiBootChild) takes mode 2 and runs the
    link step (func_0203df40) until each of four handshake waits is met, 0x4b0
@@ -3277,7 +3277,7 @@ void func_0203dafc(int v) {
     data_020a1040.inputYaw = v;
 }
 
-/* daPly_c idx's held buttons (func_0203bc7c and the DSMT scene read them). */
+/* daPly_c idx's held buttons (UpdatePadData and the DSMT scene read them). */
 unsigned short func_0203dae4(int idx) {
     return data_020a1154[idx].keys;
 }
@@ -3288,7 +3288,7 @@ u32 func_0203dad4(void) {
     return data_020a1040.frame;
 }
 
-/* daPly_c idx's touch sample (x, y, touch, validity at +0x4); func_0203bb60
+/* daPly_c idx's touch sample (x, y, touch, validity at +0x4); UpdateTouchInfo
    and the DSMT scene read it. */
 TPData *func_0203dabc(int idx) {
     return &data_020a1154[idx].touch;
@@ -3310,8 +3310,8 @@ int GetLocalPlayerId(void) {
 }
 
 /* The link status bits of gLinkStatusFlags that mask selects.
-   func_02030e4c and func_020197b8 test the error bits 0x9d with it, and
-   func_0201a8b4 the busy bit 0x2000, held while a link step waits for the
+   Session_Update and RunMainLoop test the error bits 0x9d with it, and
+   Watchdog_AlarmHandler the busy bit 0x2000, held while a link step waits for the
    other consoles. */
 unsigned short GetLinkStatus(unsigned short mask) {
     return gLinkStatusFlags & mask;
@@ -3319,7 +3319,7 @@ unsigned short GetLinkStatus(unsigned short mask) {
 
 /* Clear the link error bits 0x9f of gLinkStatusFlags and the two sync bytes of
    the local input record data_020a1040 (one byte on the cartridge, cleared
-   twice: see LINK_BYTE_SYNC_WINGS). func_02030aa4 calls it when a session starts,
+   twice: see LINK_BYTE_SYNC_WINGS). Session_Start calls it when a session starts,
    and dMeter_c when it sets up. func_0203ea5c runs the same three statements
    inline in its error countdown, so the two shared a translation unit. */
 void ClearLinkErrors(void) {
@@ -3341,8 +3341,8 @@ void func_0203da2c(int v) {
 }
 
 /* While link bit 0x8000 of gLinkStatusFlags is set (func_0203e20c sets it
-   with 0x1000), WM_GetLinkLevel's value, else 0. func_0203083c indexes its
-   link icon table data_020927a0 with it. */
+   with 0x1000), WM_GetLinkLevel's value, else 0. Session_DrawLinkIcon indexes its
+   link icon table gLinkIconOamTable with it. */
 int func_0203d9f4(void) {
     if ((gLinkStatusFlags & 0x8000) == 0)
         return 0;
@@ -3406,7 +3406,7 @@ void func_0203d8e8(void) {
 }
 
 /* Raise data_020a0f40, which tells the mode-3 link step (func_0203e20c)
-   to wind down. func_02030a38 calls it. */
+   to wind down. Session_Stop calls it. */
 void func_0203d8d4(void) {
     data_020a0f40 = 1;
 }
@@ -3431,17 +3431,17 @@ int GetOwnerLanguage(void) {
 }
 
 /* Raise the link handshake flag, 0x1000 of this console's input record
-   (func_020308b4; func_0203d81c polls it). */
+   (Session_ArmHandshake; func_0203d81c polls it). */
 void func_0203d868(void) {
     data_020a1040.flags |= 0x1000;
 }
 
-/* Clear the link handshake's passed latch (func_020308b4). */
+/* Clear the link handshake's passed latch (Session_ArmHandshake). */
 void func_0203d854(void) {
     data_020a0f30 = 0;
 }
 
-/* The link handshake's poll (func_020308a8): keep flag 0x1000 raised in this
+/* The link handshake's poll (Session_IsHandshakeDone): keep flag 0x1000 raised in this
    console's input record (data_020a1040.flags) and return 1, clearing the
    latch, once func_0203ea5c has set data_020a0f30 -- which it does when every
    present player's record carries 0x1000. */
@@ -3466,7 +3466,7 @@ int func_0203d7d4(int arg) {
 }
 
 /* Whether a file read has failed (link error bit 0x80 of gLinkStatusFlags,
-   set by func_0203d7d4). LoadOverlay, UnloadOverlay and func_02017e94
+   set by func_0203d7d4). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
    then leave the overlay's RAM alone, and dScMb_c waits on it. */
 int func_0203d7b8(void) {
     return (gLinkStatusFlags & 0x80) != 0;
