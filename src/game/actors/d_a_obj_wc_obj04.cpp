@@ -1,7 +1,7 @@
 //cpp
 /* Switch-activated plank (SWITCH_ACTIVATED_PLANK 98) -- ov029/daObjWc_Obj04_c.
  *
- * ov029 is WDW. RTTI ov029:0x0211415c names daObjWc_Obj04_c; overlay_actors
+ * ov029 is WDW. RTTI _ZTI15daObjWc_Obj04_c names daObjWc_Obj04_c; overlay_actors
  * maps profile 98 to SWITCH_ACTIVATED_PLANK. Not daObjWc_Mizu_c (WDW_WATER),
  * not daObjWc_Obj02_c (ARROW_LIFT), not daObjWc_Obj03_c (WATER_DIAMOND), not
  * daObjWc_Obj05_c (CAGE_LIFT).
@@ -39,12 +39,12 @@ extern CLPS_Block data_ov029_0211304c;
 /* Historical alias: SwitchActivatedPlank_Spawn -- this entry point carried the
  * project's coined class name until the ROM's RTTI name was adopted.
  * The ROM proves the class through RTTI (_ZTS15daObjWc_Obj04_c at
- * 0x02114168), the 0x3a8 allocation, the vtable at 0x021141a0 and
- * the WC_OBJ04 registry profile at 0x0211417c.
+ * _ZTS15daObjWc_Obj04_c), the 0x3a8 allocation, the vtable and
+ * the WC_OBJ04 registry profile.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02112968 loads 0x3a8 -- the class's own size -- into the header's leaf
- * operator new; 0x02112978 calls dBgActor_c's C2, the store at 0x02112984
+ * daObjWc_Obj04_c_classInit loads 0x3a8 -- the class's own size -- into the header's leaf
+ * operator new; daObjWc_Obj04_c_classInit calls dBgActor_c's C2, the store
  * lays down this class's vptr, and dExtSimpleModel_c's C1 at 0x320 follows. The null
  * check is the one `new` itself emits. The implicit constructor is what
  * keeps the intervening construction inlined; declaring a constructor of

@@ -9,11 +9,11 @@
  * own word for it -- the debug table and _ZTS11daObjKumo_c both say so --
  * not a spider.
  *
- *   _ZTS  ov039 0x02111824  "11daObjKumo_c"
- *   _ZTI  ov039 0x02111818  __si_class_type_info; +8 -> _ZTI8dActor_c
- *                           (arm9 0x0208e390), so the DIRECT base is
+ * _ZTS _ZTS11daObjKumo_c "11daObjKumo_c"
+ * _ZTI _ZTI11daObjKumo_c __si_class_type_info; +8 -> _ZTI8dActor_c
+ * so the DIRECT base is
  *                           dActor_c and nothing else.
- *   _ZTV  ov039 0x02111858  the ADDRESS POINT: V-8 is a zero offset-to-top,
+ * _ZTV _ZTV11daObjKumo_c the ADDRESS POINT: V-8 is a zero offset-to-top,
  *                           V-4 is &_ZTI, V+0 is slot 0 (InitResources).
  *   size  0x124             daObjKumo_c_classInit's own literal (292).
  *
@@ -40,7 +40,7 @@ struct daObjKumo_c : dActor_c {
     virtual int Behavior();         /* slot  6 */
     virtual int Render();           /* slot  9 */
 
-    /* ov039 0x02111214: yaw rotation plus position >> 3 into mModel. */
+    /* daObjKumo_c::UpdateModelMatrix: yaw rotation plus position >> 3 into mModel. */
     void UpdateModelMatrix();
 };
 

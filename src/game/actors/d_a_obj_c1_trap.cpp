@@ -2,7 +2,7 @@
 /* Production translation unit for ov010/daObjC1_Trap_c.
  *
  * Castle trap doors (profile C1_TRAP / TRAP(36)). ov010 also LIGHT_BEAM /
- * PEACH_PAINTING / ROTATING_COG_BIG. RTTI ov010:0x02112aa0 names
+ * PEACH_PAINTING / ROTATING_COG_BIG. RTTI _ZTI14daObjC1_Trap_c names
  * daObjC1_Trap_c as a direct dBgActor_c subclass; ugly RTTI name is final.
  *
  * The seventeen functions are defined in reverse ROM order because mwccarm
@@ -52,6 +52,15 @@ extern ModelFile gC1TrapModelFile;
 extern ClsnFile gC1TrapCollisionFile;
 extern TrapStateRec sC1TrapStates;
 
+/* mState: the handler of sC1TrapStates Behavior runs. */
+enum daObjC1_Trap_c_State {
+    C1_TRAP_STATE_CLOSED = 0,
+    C1_TRAP_STATE_OPENING = 1,
+    C1_TRAP_STATE_OPEN = 2,
+    C1_TRAP_STATE_CLOSING = 3,
+    C1_TRAP_STATE_HELD_OPEN = 4,
+};
+
 /* Reconstructed source-style name: SM64DS proves daObjC1_Trap_c through RTTI,
  * allocation size, vtable identity, and the C1_TRAP registry profile;
  * later EAD lineage supplies classInit. Exact original spelling is not
@@ -87,7 +96,7 @@ void daObjC1_Trap_c::OnCollision(dActor_c &other) {
     s32 projectedDistance;
     s32 isPlayer;
 
-    if (mState != 0)
+    if (mState != C1_TRAP_STATE_CLOSED)
         return;
     if (mAngle.z < -0x3000)
         return;
@@ -167,7 +176,7 @@ int daObjC1_Trap_c::InitResources() {
     mMeshCollider.SetStoodOnCallback(daObjC1_Trap_c::StoodOnCallback);
     mMeshCollider.Enable(this);
     mOpenSpeed = 0;
-    mState = 0;
+    mState = C1_TRAP_STATE_CLOSED;
 
     if ((param1 & 0xff) == 1) {
         mAngle.y += 0x8000;
@@ -246,7 +255,7 @@ void daObjC1_Trap_c::StateClosed() {
     if (!player)
         return;
     if (player->IsEnteringLevel()) {
-        mState = 4;
+        mState = C1_TRAP_STATE_HELD_OPEN;
         return;
     }
 
@@ -254,7 +263,7 @@ void daObjC1_Trap_c::StateClosed() {
     daObjC1_Trap_c *spawner = GetSpawner();
     if (!spawner || !spawner->mTrapActive)
         return;
-    mState = 1;
+    mState = C1_TRAP_STATE_OPENING;
     Sound::PlayBank3(0xe, mCamSpacePos);
 }
 
@@ -268,21 +277,21 @@ void daObjC1_Trap_c::StateOpening() {
     mAngle.z += mOpenSpeed;
     if (mAngle.z < -0x3d00) {
         mAngle.z = -0x3d00;
-        mState = 2;
+        mState = C1_TRAP_STATE_OPEN;
     }
 }
 
 void daObjC1_Trap_c::StateOpen() {
     daObjC1_Trap_c *spawner = GetSpawner();
     if (spawner && !spawner->mTrapActive)
-        mState = 3;
+        mState = C1_TRAP_STATE_CLOSING;
 }
 
 void daObjC1_Trap_c::StateClosing() {
     mAngle.z += 0x400;
     if (mAngle.z > 0) {
         mAngle.z = 0;
-        mState = 0;
+        mState = C1_TRAP_STATE_CLOSED;
     }
 }
 
@@ -291,7 +300,7 @@ void daObjC1_Trap_c::StateHeldOpen() {
 }
 
 /* ROM ordinals 1 and 0 are emitted from the inline destructor and the
- * InitResources-owned vtable: D1 at 0x021111a0, D0 at 0x021111ec. */
+ * InitResources-owned vtable: D1, D0. */
 
 /* mwcc copies these descriptors in __sinit_d_a_obj_c1_trap.cpp. */
 ModelFile gC1TrapModelFile(ASSET_C1_TRAP_BMD);

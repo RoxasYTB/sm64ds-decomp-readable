@@ -2,7 +2,7 @@
 /**
  * Rainbow Ride flying carpet (ov036 FLYING_CARPET 130).
  *
- * RTTI ov036:0x02113f4c names daObjRcCarpet_c; overlay_actors maps
+ * RTTI _ZTI15daObjRcCarpet_c names daObjRcCarpet_c; overlay_actors maps
  * profile 130 to FLYING_CARPET. ov036 is RR. Not buranko / hane /
  * guruguru (siblings in this overlay).
  *
@@ -47,11 +47,11 @@ extern ClsnFile gRcCarpetCollisionFile;
 /* The flying carpet's floor entry. */
 extern CLPS_Block data_ov036_02112b28;
 
-/* Same single-entry floor block at 0x02112ba8. No ov036 instruction
+/* Same single-entry floor block. No ov036 instruction
    relocates to it; the symbol is the retail label. */
 extern CLPS_Block data_ov036_02112ba8;
 
-/* Retail resource-pointer table at ov036:0x02113f58. */
+/* Retail resource-pointer table. */
 FlyingCarpetResources sRcCarpetResources = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
                                              &data_ov036_02112b28};
 

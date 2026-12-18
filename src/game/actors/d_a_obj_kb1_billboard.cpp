@@ -1,7 +1,7 @@
 //cpp
 /* ov044/daObjKb1Billboard_c -- orange ball billboard.
  *
- * RTTI ov044:0x021115bc/_ZTS at 0x021115c8 names daObjKb1Billboard_c.
+ * RTTI _ZTI19daObjKb1Billboard_c/_ZTS names daObjKb1Billboard_c.
  * overlay_actors: ORANGE_BALL_BILLBOARD(301). Profile g_profile_KB1_BILLBOARD.
  * ov044 is this actor only.
  *

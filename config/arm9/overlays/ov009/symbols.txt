@@ -208,7 +208,7 @@ data_ov009_02113d5c kind:bss addr:0x02113d5c
 data_ov009_02113d68 kind:bss addr:0x02113d68
 data_ov009_02113d74 kind:bss addr:0x02113d74
 data_ov009_02113d80 kind:bss addr:0x02113d80
-data_ov009_02113d8c kind:bss addr:0x02113d8c
+sMcWaterWaterfallPositions kind:bss addr:0x02113d8c
 data_ov009_02113d90 kind:bss addr:0x02113d90 ambiguous
 data_ov009_02113d98 kind:bss addr:0x02113d98
 data_ov009_02113da4 kind:bss addr:0x02113da4
@@ -218,7 +218,7 @@ data_ov009_02113dbc kind:bss addr:0x02113dbc
 data_ov009_02113dc4 kind:bss addr:0x02113dc4 ambiguous
 data_ov009_02113dc8 kind:bss addr:0x02113dc8
 data_ov009_02113dd4 kind:bss addr:0x02113dd4
-data_ov009_02113de0 kind:bss addr:0x02113de0
+sMcWaterVsWaterfallPositions kind:bss addr:0x02113de0
 data_ov009_02113dec kind:bss addr:0x02113dec
 data_ov009_02113df8 kind:bss addr:0x02113df8
 data_ov009_02113e00 kind:bss addr:0x02113e00 ambiguous
@@ -226,7 +226,7 @@ data_ov009_02113e04 kind:bss addr:0x02113e04
 data_ov009_02113e10 kind:bss addr:0x02113e10
 data_ov009_02113e1c kind:bss addr:0x02113e1c
 data_ov009_02113e28 kind:bss addr:0x02113e28
-data_ov009_02113e34 kind:bss addr:0x02113e34
+sMcWaterLoweredWaterfallPositions kind:bss addr:0x02113e34
 data_ov009_02113e40 kind:bss addr:0x02113e40
 data_ov009_02113e4c kind:bss addr:0x02113e4c
 data_ov009_02113e50 kind:bss addr:0x02113e50 ambiguous

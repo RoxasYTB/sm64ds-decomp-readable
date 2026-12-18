@@ -10,15 +10,14 @@
  * A LAYER THE TREE DID NOT HAVE. The ROM's RTTI names this class and points it at
  * dBgActor_c; the tree named the base's base for all three leaves.
  *
- *   _ZTI17daObjFloatBoard_c  ov002 0x02108fb4
- *   _ZTS17daObjFloatBoard_c  ov002 0x02108fc0   "17daObjFloatBoard_c"
- *   vtable                   ov002 0x02108fdc, 32 slots, same count as the base
+ * _ZTS17daObjFloatBoard_c "17daObjFloatBoard_c"
+ * vtable _ZTV17daObjFloatBoard_c, 32 slots, same count as the base
  *   kind                     __si_class_type_info, ONE base, subobject offset 0
- *   base                     dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT IN ONE SLOT ONLY, which makes it the odd one out in this series. Slot 0
  * (InitResources) is null and each leaf supplies it, but slot 3
- * (CleanupResources) is NOT: this class supplies it at 0x020b5be0, and
+ * (CleanupResources) is NOT: this class supplies it, and
  * all three leaves inherit that word. Its other own overrides are slots 6
  * (Behavior), 9 (Render), 16 (D1) and 17 (D0).
  *
@@ -99,18 +98,18 @@ struct daObjFloatBoard_c : dBgActor_c {
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE -- see include/dBgActor_c.h. The out-of-line pair is
-       at ov002 0x020b5a18/0x020b5a70, still under its own delinks entries. */
+       still under its own delinks entries. */
     virtual ~daObjFloatBoard_c() {}
 
-    int CleanupResources();   /* slot 3, ov002 0x020b5be0 */
-    int Behavior();           /* slot 6, ov002 0x020b5c4c */
-    s32 Render();             /* slot 9, ov002 0x020b5c24 -- mModel.Render(0) */
-    void UpdateModelMatrix(); /* ov002 0x020b5b98 */
-    int UpdateWaterY();       /* ov002 0x020b5ab4 */
+    int CleanupResources();   /* slot 3, daObjFloatBoard_c::CleanupResources */
+    int Behavior();           /* slot 6, daObjFloatBoard_c::Behavior */
+    s32 Render();             /* slot 9, daObjFloatBoard_c::Render -- mModel.Render(0) */
+    void UpdateModelMatrix();
+    int UpdateWaterY();
     /* The shared Init helper every leaf's InitResources calls with its own
-       file table (ov002 0x020b5e58), the mesh-collision callback body it
-       registers (ov002 0x020b5f9c) and the thunk that forwards to it
-       (ov002 0x020b5fc4). */
+       file table, the mesh-collision callback body it
+       registers and the thunk that forwards to it
+*/
     int InitResourcesFrom(daObjFloatBoard_c_Resources *resources);
     void OnStoodOn(dActor_c *rider);
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);

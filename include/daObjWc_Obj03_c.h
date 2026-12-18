@@ -7,7 +7,7 @@
 
 /* daObjWc_Obj03_c -- Wet-Dry World's water diamond (profile WATER_DIAMOND,
  * actor 97, ov029). The name is the cartridge's own RTTI: the typeinfo string
- * at 0x02113d7c reads daObjWc_Obj03_c and every method mangles against that
+ * reads daObjWc_Obj03_c and every method mangles against that
  * spelling. The project's earlier coined name, WaterDiamond, survives only in
  * the rename ledger.
  *
@@ -23,7 +23,7 @@
  *
  * The destructor is declared LAST and INLINE on purpose. Class instantiation
  * via the factory's `new` emits the retail D1/D0 pair in cartridge order
- * (D1 at 0x02111728, then D0 at 0x02111760) without a separate leaf D2 body;
+ * without a separate leaf D2 body;
  * out of line mwccarm emits D0 ahead of D1 and adds the D2 the ROM never
  * carried.
  */

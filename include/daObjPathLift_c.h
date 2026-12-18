@@ -1,10 +1,6 @@
 /* Derives from dPathLiftActor_c (include/PathLift.h), which itself derives
  * from dBgActor_c. The base identity is ROM-proven by
- * _ZTI16dPathLiftActor_c/_ZTS16dPathLiftActor_c at ov002:0x0210af0c.
  *
- *   _ZTI15daObjPathLift_c  ov100 0x02148538
- *   _ZTS15daObjPathLift_c  ov100 0x02148544
- *   _ZTV15daObjPathLift_c  ov100 0x0214857c
  *
  * overlay_actors maps ov100 profile 31 to PATH_LIFT. ov100 is mixed
  * (PATH_LIFT / ROLLING_IRON_BALL / BUTTERFLY / UNCHAINED_CHOMP / FISH /
@@ -47,10 +43,10 @@ struct daObjPathLift_c : dPathLiftActor_c {
     int Behavior();
     int Render();
 
-    /* ov100 0x0214700c: mModel's matrix from the pitch and yaw plus
+    /* daObjPathLift_c::UpdateModelMatrix: mModel's matrix from the pitch and yaw plus
        position >> 3; returns the z word, which no caller reads. */
     int UpdateModelMatrix();
-    /* ov100 0x02146e70: place mShadowModel under the lift (skipped in
+    /* daObjPathLift_c::UpdateShadow: place mShadowModel under the lift (skipped in
        level 13 and when the lift is below its ground). */
     void UpdateShadow();
 };

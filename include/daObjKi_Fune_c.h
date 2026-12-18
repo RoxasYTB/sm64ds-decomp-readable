@@ -15,7 +15,7 @@ struct daObjKi_Fune_c : dBgActor_c {
     u16 unk_328;      /* 0x328 */
     /* Inline is load-bearing. Written out of line mwccarm 2004/b56 emits the
        synthesized D0 ahead of the written D1 and adds a homeless D2, the
-       reverse of the cartridge's D1 0x0211260c / D0 0x02112650 pair, which
+       reverse of the cartridge's D1 / D0 pair, which
        has no D2 at all. Inline emits D1 then D0 and no D2, and moves the key
        function to InitResources, the first non-inline virtual, which is what
        makes the promoted TU emit this class's vtable and RTTI records under
@@ -26,7 +26,7 @@ struct daObjKi_Fune_c : dBgActor_c {
 
        Every member of this class is defined in one translation unit,
        src/game/actors/d_a_obj_ki_fune.cpp, which owns the whole
-       0x0211260c..0x02112a00 linker run, including the two
+       linker run, including the two
        daObjKi_Fune_c_classInit_KI_FUNE(_UP) registry factories. */
     virtual ~daObjKi_Fune_c() {}
     virtual int InitResources();

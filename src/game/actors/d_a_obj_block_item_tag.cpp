@@ -5,7 +5,7 @@
  * Each tag attaches to a physical daObjBlockL_c and, once linked,
  * dispatches one of four spawn actions through the PMF table: One-Up
  * mushroom, Mega mushroom, Koopa shell, or Silver Star. The TU is
- * ov002 0x020b415c..0x020b46a0, fourteen functions; it ends with the
+ * fourteen functions; it ends with the
  * four per-profile registry factories, each `new daObjBlockItemTag_c()`.
  *
  * Notes:

@@ -1,21 +1,21 @@
 //cpp
 /* Production translation unit for ov102/daObjSimpleBg_c.
- * 12 function(s), .text 0x02148a80..0x02148fbc. One mesh and one moving
+ * 12 function(s). One mesh and one moving
  * collider, shared by the six profiles named in the header. BK_TOWER (actor
  * 0x31) in sublevel 7 does not spawn above y 0xdac000 until star 1 is
  * collected, unless the level was entered for that star.
  *
- * NAME: _ZTS15daObjSimpleBg_c is "15daObjSimpleBg_c" at ov102 0x0214e0cc;
- * _ZTI at 0x0214e0c0 reads [__si_class_type_info, that string,
+ * NAME: _ZTS15daObjSimpleBg_c is "15daObjSimpleBg_c";
+ * _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class FortressTower
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x02148a80), D0
- * (0x02148ac4), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  *
- * The six daObjSimpleBg_c_classInit_* factories (0x02148e9c..0x02148fbc) are
+ * The six daObjSimpleBg_c_classInit_* factories are
  * reconstructed names (RTTI daObjSimpleBg_c, the six registry profiles above);
  * retail does not store them. Historical aliases: RopeBarrier_Spawn
  * (MC_HAZAD), CgStairs_Spawn (MC_DODAI), WarpPipe_Spawn (DOKAN),
@@ -26,14 +26,14 @@
  * of its own. They append here, after InitResources, in ROM order, following
  * the same '#pragma defer_codegen off' source-order emission as the rest of
  * this file (compare src/game/actors/d_a_obj_hatena_block.cpp immediately downstream
- * at 0x02148fbc, which has no such pragma and so emits in the reverse of
+ * which has no such pragma and so emits in the reverse of
  * source order -- its classInit block sits at the top of its file instead).
  *
- * The 0xc-stride asset rows are this TU's own .data (0x0214e188..0x0214e1d0);
+ * The 0xc-stride asset rows are this TU's own.data;
  * only this TU indexes them. The CLPS blocks they name are shared course
  * data in the co-resident overlays, so the pointers bind cross-module.
  *
- * What stays: the class's own _ZTI/_ZTS/profiles/_ZTV at 0x0214e0c0..0x0214e258.
+ * What stays: the class's own _ZTI/_ZTS/profiles/_ZTV.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -56,7 +56,7 @@ enum daObjSimpleBg_c_AssetId {
 #include "daObjSimpleBg_c.h"
 #include "SharedFilePtr.h"
 
-/* One row of the table at 0x0214e188, indexed by mVariant. */
+/* One row of the table, indexed by mVariant. */
 struct SimpleBgAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;

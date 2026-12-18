@@ -1,12 +1,12 @@
 //cpp
 /* The rotating fire bar (registry profile FL_KOMA_U),
- * .text 0x02118138..0x021185c0. The out-of-line destructor is the key
+ * The out-of-line destructor is the key
  * function, so this TU emits _ZTV/_ZTI/_ZTS15daObjFl_KomaU_c: _ZTS is
- * "15daObjFl_KomaU_c" at ov064 0x0211bdd8 and _ZTI at 0x0211bdcc reads
+ * "15daObjFl_KomaU_c" and _ZTI reads
  * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
  * previously called the class RotatingFirebar (coined). #pragma
  * defer_codegen off lays .text down in source order. The last function is
- * the registry factory daObjFl_KomaU_c_classInit (0x02118564),
+ * the registry factory daObjFl_KomaU_c_classInit,
  * `new daObjFl_KomaU_c()`; the dCcPos_c array's user-declared constructor
  * and destructor are what make the implicit constructor emit the ROM's
  * __cxa_vec_ctor over mColliders.

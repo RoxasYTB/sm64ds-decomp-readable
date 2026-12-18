@@ -3,7 +3,7 @@
  * 0x13, 0x2e) -- item blocks, the star block, the switch-activated
  * block. Kill is a switchboard on actorID: coins, stars, particles,
  * then destroy, except the 0x13 block which the event bit re-enables.
- * The TU is ov002 0x020b35a0..0x020b415c, nineteen functions; it ends
+ * The TU is, nineteen functions; it ends
  * with the five per-profile registry factories, each `new daObjBlockL_c()`.
  *
  * Notes:
@@ -30,7 +30,7 @@
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
 
-/* One row of the table at 0x02108ab0, indexed by mVariant: the model,
+/* One row of the table, indexed by mVariant: the model,
  * KCL and CLPS (see the header note above). */
 struct BigBrickBlockAssets {
     SharedFilePtr *modelFile;
@@ -72,7 +72,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
  * additionally returns the object to the actor heap through the inline
  * operator delete, which is why nothing below mentions a heap. With deferred
  * code generation off the two variants land in the cartridge's order, D1
- * first at 0x020b35a0 and D0 at 0x020b35e4.
+ * first and D0.
  */
 daObjBlockL_c::~daObjBlockL_c() {}
 /* Called from Kill. Follows mLinkedActor: clears mInBrickBlock on the red

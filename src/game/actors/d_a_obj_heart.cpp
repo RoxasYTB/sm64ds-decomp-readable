@@ -1,14 +1,14 @@
 //cpp
 /* Production translation unit for ov002/daObjHeart_c.
- * 8 function(s), .text 0x020bc5e0..0x020bc8f4. The HEART healing pickup.
+ * 8 function(s). The HEART healing pickup.
  *
- * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c" at ov002 0x02109c40; _ZTI at
- * 0x02109c34 reads [__si_class_type_info, that string, _ZTI8dActor_c]. The tree
+ * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c"; _ZTI at
+ * _ZTI12daObjHeart_c reads [__si_class_type_info, that string, _ZTI8dActor_c]. The tree
  * previously called the class HealingHeart (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x020bc5e0), D0
- * (0x020bc618), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  *
  * UpdateModelMatrix is a coined name; the cartridge records no name for it.

@@ -2,12 +2,12 @@
 /* ov100/daObjPathLift_c -- PATH_LIFT (31).
  *
  * SM64DS proves daObjPathLift_c through RTTI (_ZTI/_ZTS at ov100
- * 0x02148538/0x02148544), the PATH_LIFT registry profile, and the factory's
+ * ), the PATH_LIFT registry profile, and the factory's
  * allocation/vptr shape. ov100 is mixed; this is the path lift, not STAR_DOOR
  * / daStarGate_c. Historical project alias: PathLift.
  *
  * mwccarm emits ordinary function sections in reverse source order.
- * classInit is this TU's highest ROM address (0x02147328), so it comes
+ * classInit is this TU's highest ROM address, so it comes
  * first, ahead of InitResources. The inline destructor declared in
  * daObjPathLift_c emits the retail D1/D0 pair itself and emits no leaf D2
  * body.

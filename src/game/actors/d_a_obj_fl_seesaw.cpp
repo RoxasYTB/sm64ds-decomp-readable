@@ -4,7 +4,7 @@
  * to mAngle.x every frame; once the tilt passes +-0x400 the step's sign
  * flips and the cooldown reloads to 0x1e.
  *
- * _ZTS16daObjFl_Seesaw_c is "16daObjFl_Seesaw_c" at ov022 0x02113ffc and
+ * _ZTS16daObjFl_Seesaw_c is "16daObjFl_Seesaw_c" and
  * _ZTI names dBgActor_c. The out-of-line destructor is the key function,
  * so this TU emits _ZTV/_ZTI/_ZTS; `#pragma defer_codegen off` lays .text
  * down in source order, so the file is ROM-ascending and the registry

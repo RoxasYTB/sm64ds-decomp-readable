@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov036/daObjRc_Hane_c, hand-curated.
- * 8 function(s), .text 0x02111580..0x0211193c.
+ * 8 function(s).
  *
  * Rainbow Ride's flapping wing (profile RC_HANE / SHIP_WING 125): a decorative
  * model rocked about the actor's X and Y angles by a canned 64-entry table,
@@ -8,22 +8,22 @@
  * table lookup plus a matrix rebuild; it has no collision and no interaction.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov036 0x02113c00  "14daObjRc_Hane_c"
- *   _ZTI  ov036 0x02113bf4  __si_class_type_info; +8 -> _ZTI8dActor_c
- *                           (arm9 0x0208e390), so the DIRECT base is
+ * _ZTS _ZTS14daObjRc_Hane_c "14daObjRc_Hane_c"
+ * _ZTI _ZTI14daObjRc_Hane_c __si_class_type_info; +8 -> _ZTI8dActor_c
+ * so the DIRECT base is
  *                           dActor_c -- not dBgActor_c, unlike most of its
  *                           neighbours in this overlay.
- *   _ZTV  ov036 0x02113c38  the ADDRESS POINT itself: V-8 is a zero
+ * _ZTV _ZTV14daObjRc_Hane_c the ADDRESS POINT itself: V-8 is a zero
  *                           offset-to-top, V-4 is &_ZTI, V+0 is slot 0
- *                           (InitResources, 0x02111854). The vptr store is
+ * (InitResources, daObjRc_Hane_c::InitResources). The vptr store is
  *                           addend-0 against this symbol.
  *   size  0x11c             daObjRc_Hane_c_classInit's own literal (284).
  * The coined ShipWing alias that used to sit on this vtable is gone; the
  * ROM's own type string is where the class name now comes from.
  *
  * The table is 31 words, not the 32 its dBgActor_c-derived neighbours carry:
- * it ends at 0x02113cb4, which is already daObjRc_Tikuwa_c's typeinfo record.
- * That is exactly the length of _ZTV8dActor_c (arm9 0x0208e3a4..0x0208e420),
+ * it ends, which is already daObjRc_Tikuwa_c's typeinfo record.
+ * That is exactly the length of _ZTV8dActor_c,
  * and it is the second, independent proof of the base. Only slots 0, 3, 6, 9,
  * 16 and 17 point inside ov036; the rest are dActor_c's own arm9 words. See
  * include/daObjRc_Hane_c.h for the slot-by-slot table.
@@ -34,7 +34,7 @@
  * destructor is not written here at all; it is inline in the header and so
  * emits last, which is where the cartridge has it.
  *
- * THE EIGHTH IS THE FACTORY. daObjRc_Hane_c_classInit (0x02111904, historical
+ * THE EIGHTH IS THE FACTORY. daObjRc_Hane_c_classInit (historical
  * alias daObjRc_Hane_c_Spawn) is the RC_HANE registry profile's spawn function
  * and sits immediately after InitResources in the ROM's own .text order, so it
  * is part of this TU. Written first here, being the highest-address member.

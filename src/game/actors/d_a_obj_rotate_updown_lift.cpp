@@ -68,7 +68,7 @@ struct UpdownPath {
     VecFx32 node[10];
 };
 
-/* The file table at 0x02134c30 is three records of
+/* The file table is three records of
    { SharedFilePtr *model, SharedFilePtr *collision, CLPS_Block *clps }.
    Each symbol below is one field of that record, so [variant] on that
    symbol is that field and the stride stays 0xc. */
@@ -169,12 +169,10 @@ extern void hold_d_a_obj_rotate_updown_lift(dBgW_KcMbg *self, KCL_File *file, co
 }
 void func_02012694(unsigned int id, const Vector3 *pos);
 
-// 0x02130f00 (0x4c)
 daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 {
 }
 
-// 0x02130fac (0xc4)
 static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & 8) != 0;
 }
@@ -200,7 +198,6 @@ void daObjRotateUpdownLift_c::ResetToHome() {
     mPos.z = pos.z;
 }
 
-// 0x02131070 (0x8c)
 void daObjRotateUpdownLift_c::Kill()
 {
     Particle::System::NewSimple(kPtclUpdownLiftBreak, mPos.x, mPos.y, mPos.z);
@@ -221,7 +218,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-// 0x021310fc (0x64)
 /* HS_UPDOWN_LIFT ignores the hit. The others count it, play 0x1e, and
    snap yaw back to the previous angle. */
 void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
@@ -233,7 +229,6 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
     mAngle.y = mPrevAngle.y;
 }
 
-// 0x02131160 (0x1e0)
 /* Aim the cuboid shadow and the clip volume. Called every frame except
    for HS_UPDOWN_LIFT. */
 void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
@@ -279,7 +274,6 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
                        shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), 15);
 }
 
-// 0x02131340 (0x48)
 /* Write the model matrix: full rotation, translation at 1/8 of position. */
 void daObjRotateUpdownLift_c::WriteModelMatrix()
 {
@@ -289,7 +283,6 @@ void daObjRotateUpdownLift_c::WriteModelMatrix()
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-// 0x02131388 (0x80)
 int daObjRotateUpdownLift_c::CleanupResources()
 {
     if (param1 == 0xffff)
@@ -301,7 +294,6 @@ int daObjRotateUpdownLift_c::CleanupResources()
     return 1;
 }
 
-// 0x02131408 (0x60)
 int daObjRotateUpdownLift_c::Render()
 {
     if (mIsDead)
@@ -312,7 +304,6 @@ int daObjRotateUpdownLift_c::Render()
     return 1;
 }
 
-// 0x02131468 (0x488)
 int daObjRotateUpdownLift_c::Behavior()
 {
     Vector3 pos;
@@ -457,7 +448,6 @@ int daObjRotateUpdownLift_c::Behavior()
     return 1;
 }
 
-// 0x021318f0 (0x2b4)
 int daObjRotateUpdownLift_c::InitResources()
 {
     Vector3 spawnAt;
@@ -535,12 +525,10 @@ int daObjRotateUpdownLift_c::InitResources()
     return 1;
 }
 
-// 0x02131ba4 (0x38)
 daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_HS_UPDOWN_LIFT() {
     return new daObjRotateUpdownLift_c();
 }
 
-// 0x02131bdc (0x38)
 daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_UPDOWN_LIFT() {
     return new daObjRotateUpdownLift_c();
 }

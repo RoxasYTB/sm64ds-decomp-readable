@@ -1,6 +1,6 @@
 //cpp
 /* daObjBlockS_c -- small breakable crate (BLOCK_S, ov098).
- * 37 functions, .text 0x02138040..0x02139f70, ending with classInit.
+ * 37 functions,, ending with classInit.
  * (registry profile BLOCK_S): it sits where it is placed, can be picked up
  * and thrown by a player, spat out or swallowed, slides and bounces on
  * the floor, sinks into quicksand, and breaks (paying out three coins once)
@@ -12,16 +12,16 @@
  * kill it; quicksand and the off-screen respawn path send it to STATE_BROKEN
  * directly, without coins).
  *
- * _ZTS13daObjBlockS_c at ov098 0x0213c500, _ZTI at 0x0213c4d4
- * (base _ZTI10dBgActor_c), _ZTV13daObjBlockS_c at 0x0213c534.
+ * _ZTS13daObjBlockS_c, _ZTI
+ * (base _ZTI10dBgActor_c), _ZTV13daObjBlockS_c.
  * The tree previously called the class Crate (coined).
  *
- * Key function ~daObjBlockS_c (out-of-line): D1 0x02138040, D0 0x021380bc,
+ * Key function ~daObjBlockS_c (out-of-line): D1 daObjBlockS_c::~daObjBlockS_c, D0 daObjBlockS_c::~daObjBlockS_c,
  * D2 homeless. Under `#pragma defer_codegen off` .text is ROM-ascending.
  *
  * STATES. mState (daObjBlockS_c::State) indexes the table at
  * sBlockSStates, built by __sinit_ov098_0213c058 from fourteen
- * member-pointer words in .data (0x0213c458..0x0213c4c0) into seven
+ * member-pointer words in.data into seven
  * {enter, update} pairs. Rows read from the ROM:
  *   0 IDLE       enter 02138b18  update 021389f8
  *   1 CARRIED    enter 021389cc  update 021388bc
@@ -152,7 +152,7 @@ extern ClsnFile gBrokenBlockSCollisionFile;
    vertical, copied by value in EnterThrown. */
 /* Kept (#821 r72): copied element by element into u32[4] locals, EnterThrown
    is 0xc8 against 0xa4; u32[4] locals initialised in place match its code but
-   put the tables in .rodata, where the ROM has them in .data (0x0213c4e0). */
+   put the tables in.rodata, where the ROM has them in.data. */
 struct BlockSW4 { u32 w[4]; };
 BlockSW4 data_ov098_0213c4e0 = {{0x28000, 0x28000, 0x50000, 0x1e000}};
 BlockSW4 data_ov098_0213c4f0 = {{0x14000, 0x14000, 0x14000, 0xf000}};
@@ -1266,7 +1266,7 @@ ResourceDescriptor sBlockSResources = {
 };
 
 /* The fourteen state member-pointer records live in .data
- * (0x0213c458..0x0213c4c8); the static initializer copies them into the
+ * the static initializer copies them into the
  * .bss table below, an enter/update pair per state. A file-scope
  * definition of `&daObjBlockS_c::Method` is a BSS object filled from a
  * compiler temporary, so these stay the ROM descriptors the initializer

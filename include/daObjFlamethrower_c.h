@@ -15,9 +15,9 @@
  * reconstructed source-style names -- evidence-bounded proposals, not
  * recovered SM64DS symbols.
  *
- * daObjFlamethrower_c_classInit at 0x02136ed4 (historical alias
+ * daObjFlamethrower_c_classInit (historical alias
  * Flamethrower_Spawn) installs this class's cartridge vtable. It backs the
- * OBJ_FLAMETHROWER registry profile, whose descriptor at 0x021376cc is
+ * OBJ_FLAMETHROWER registry profile, whose descriptor is
  * reconstructed as g_profile_OBJ_FLAMETHROWER.
  * literal closes the object after the state fields below. */
 struct daObjFlamethrower_c : dActor_c {

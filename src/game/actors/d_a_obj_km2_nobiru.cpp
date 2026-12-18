@@ -1,19 +1,19 @@
 //cpp
 /* Production translation unit for ov045/daObjKm2_Nobiru_c.
- * 9 function(s), .text 0x02111840..0x02111ad4. The stretching platform
+ * 9 function(s). The stretching platform
  * (registry profile KM2_NOBIRU): it loads the pole-lift model and collision
  * mesh, then grows and shrinks the collider's vertical scale. Render draws
  * the model at that scale.
  *
- * NAME: _ZTS17daObjKm2_Nobiru_c is "17daObjKm2_Nobiru_c" at ov045 0x02112e48;
- * _ZTI at 0x02112e3c reads [__si_class_type_info, that string, _ZTI8dActor_c].
+ * NAME: _ZTS17daObjKm2_Nobiru_c is "17daObjKm2_Nobiru_c";
+ * _ZTI reads [__si_class_type_info, that string, _ZTI8dActor_c].
  * The tree previously called the class ExtendingPlatform (coined).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x02111840), D0
- * (0x02111878), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is
- * ROM-ascending. daObjKm2_Nobiru_c_classInit (0x02111ad4, historical alias
+ * ROM-ascending. daObjKm2_Nobiru_c_classInit (historical alias
  * ExtendingPlatform_Spawn, folded in from fold-lane-c-0929) is now the last
  * function in the file, appended after InitResources.
  */

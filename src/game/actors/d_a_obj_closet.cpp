@@ -2,7 +2,7 @@
 /**
  * daObjCloset_c -- the rec-room cupboard (PL_CLOSET, actor 182), ov058.
  *
- * daObjCloset_c_classInit (0x02111688..0x021116e4, historical alias
+ * daObjCloset_c_classInit (historical alias
  * RecRoomCupboard_Spawn) is a reconstructed name (RTTI daObjCloset_c, the
  * sole PL_CLOSET registry profile); retail does not store it. It hand-called
  * fBase_c::operator new(0x21c) + the inherited dActor_c ctor + this class's
@@ -31,7 +31,7 @@
  *   through a `const Vector3 &`; a direct `= actor->mPos` is a word short.
  * - Behavior: the jingles call func_02012790 (Sound.h), the ROM's wrapper
  *   for Sound::Play2D(2, id). Calling Play2D directly is 0x3e8 and
- *   relocates to _ZN5Sound6Play2DEjj, not 0x02012790.
+ * relocates to _ZN5Sound6Play2DEjj, not.
  */
 
 #include "daObjCloset_c.h"

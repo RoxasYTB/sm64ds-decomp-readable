@@ -4,11 +4,11 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 
 #include "Sound.h"
 /* Production translation unit for ov017/daObjKsWater_c, hand-curated.
- * 7 function(s), .text 0x021111a0..0x021114b8.
+ * 7 function(s).
  *
  * The draining water inside the sunken ship (profile KS_MIZU, actor 62).
- * RTTI ov017:0x02111bb4 names daObjKsWater_c; _ZTS at 0x02111bc0;
- * _ZTV address point 0x02111bf8; g_profile_KS_MIZU at 0x02111bd4.
+ * RTTI _ZTI14daObjKsWater_c names daObjKsWater_c; _ZTS;
+ * _ZTV address point _ZTV14daObjKsWater_c; g_profile_KS_MIZU.
  * overlay_actors.md: ov017 SHIP_WATER(62). Ugly RTTI name is final.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
@@ -47,8 +47,8 @@ extern CLPS_Block data_ov017_02111a94;
  * preserved. Historical alias: ShipWater_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02111484 loads 0x340 -- the class's own size -- into the header's leaf
- * operator new; 0x02111494 calls dBgActor_c's C2, the store at 0x021114a0
+ * daObjKsWater_c_classInit loads 0x340 -- the class's own size -- into the header's leaf
+ * operator new; daObjKsWater_c_classInit calls dBgActor_c's C2, the store
  * lays down this class's vptr, and dExtAnmTexSRT_c C1 runs on the member
  * at 0x320. The null check is the one `new` itself emits. The implicit
  * constructor is what keeps the intervening construction inlined; declaring

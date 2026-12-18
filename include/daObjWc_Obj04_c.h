@@ -9,9 +9,9 @@
 
 /* Wet-Dry World's switch-triggered wooden plank (SWITCH_ACTIVATED_PLANK 98).
  *
- * RTTI ov029:0x0211415c names `15daObjWc_Obj04_c`; the type string at
- * 0x02114168 is that spelling, and the sole base is dBgActor_c
- * (ov002:0x021089ec). The vtable address point is ov029:0x021141a0.
+ * RTTI _ZTI15daObjWc_Obj04_c names `15daObjWc_Obj04_c`; the type string at
+ * is that spelling, and the sole base is dBgActor_c
+ * The vtable address point is _ZTV15daObjWc_Obj04_c.
  * overlay_actors maps ov029 profile 98 to SWITCH_ACTIVATED_PLANK; the
  * registry descriptor is g_profile_WC_OBJ04. Ugly RTTI names are final --
  * this is not a compatibility alias.
@@ -31,7 +31,7 @@
  *
  * The destructor is declared LAST and INLINE on purpose. Class instantiation
  * via the factory's `new` emits the retail D1/D0 pair in cartridge order
- * (D1 at 0x02112630, then D0 at 0x0211267c) without a separate leaf D2 body;
+ * without a separate leaf D2 body;
  * out of line mwccarm emits D0 ahead of D1 and adds the D2 the ROM never
  * carried.
  */
@@ -50,8 +50,8 @@ struct daObjWc_Obj04_c : dBgActor_c {
     int Behavior();
     int Render();
 
-    void UpdateClsnMatrix();  /* ov029 0x021126dc */
-    void UpdateModelMatrix(); /* ov029 0x02112710 */
+    void UpdateClsnMatrix();
+    void UpdateModelMatrix();
 
     virtual ~daObjWc_Obj04_c() {} /* slots 16 (D1), 17 (D0) */
 };

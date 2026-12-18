@@ -357,7 +357,7 @@ gFl1413ModelFile kind:bss addr:0x0211c848
 @15 kind:bss addr:0x0211c8e0
 @1 kind:bss addr:0x0211c8ec
 @2 kind:bss addr:0x0211c8f8
-data_ov064_0211c904 kind:bss addr:0x0211c904
+sFlPuzzleStates kind:bss addr:0x0211c904
 sHakidasiState kind:bss addr:0x0211c934
 sPassedState kind:bss addr:0x0211c944
 sActiveState kind:bss addr:0x0211c954

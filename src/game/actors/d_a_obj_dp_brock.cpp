@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov025/daObjDpBrock_c.
- * 9 function(s), .text 0x02111d40..0x021120e4, the factory included.
+ * 9 function(s),, the factory included.
  *
  * DP_BROCK, a pyramid step block (ov025). It sinks 5 units a frame for 100
  * frames, rises for 100, and repeats; param1 & 3 picks the phase it starts in.
@@ -9,8 +9,8 @@
  * keep them on the actor's position and heading.
  *
  * NAME: daObjDpBrock_c is the cartridge's RTTI spelling. _ZTS at ov025
- * 0x021138dc is the string "14daObjDpBrock_c", and the _ZTI at 0x021138d0
- * names the vtable at 0x02113914 as this class's. The tree called the class
+ * _ZTS14daObjDpBrock_c is the string "14daObjDpBrock_c", and the _ZTI
+ * names the vtable as this class's. The tree called the class
  * PyramidStep until then.
  *
  * The destructor is inline and empty in the class header, so Behavior is the
@@ -172,7 +172,7 @@ void daObjDpBrock_c::UpdateStepClsnPosAndRot() {
     mMeshCollider.Transform(mClsnMat2, mAngle.y);
 }
 
-/* D1 (0x02111d40) and D0 (0x02111d8c) have no text here. include/
+/* D1 and D0 have no text here. include/
  * daObjDpBrock_c.h defines ~daObjDpBrock_c() in the class body, and that
  * alone makes mwccarm emit the pair last, in the cartridge's D1-then-D0
  * order, with no D2. */

@@ -1,6 +1,6 @@
 //cpp
 /**
- * daObjSimpleLift_c -- the plain sliding slab (ov091, 0x02132404..0x02132938).
+ * daObjSimpleLift_c -- the plain sliding slab.
  *
  * Seven registry profiles share this class: BK_TRANSBAR, KM1_DERU,
  * KM2_RIFUT01, KM2_RIFUT02, KM3_DERU01, KM3_DERU02 and RC_RIFT01. Each
@@ -13,7 +13,7 @@
  * heading, reloads the travel time and waits 15 frames. The mesh collider
  * is refreshed only while the slab is in range.
  *
- * The seven daObjSimpleLift_c_classInit_* factories (0x021327e8..0x02132938)
+ * The seven daObjSimpleLift_c_classInit_* factories
  * are reconstructed names (RTTI daObjSimpleLift_c, the seven registry
  * profiles above); retail does not store them. Historical aliases:
  * SlidingPlatformWf_Spawn (BK_TRANSBAR), SlidingPlatformBfsRectangle_Spawn

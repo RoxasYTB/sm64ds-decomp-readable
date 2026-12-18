@@ -1,11 +1,11 @@
 //cpp
-/* Lethal Lava Land coin puzzle, ov064 0x02118b50..0x02119330.
+/* Lethal Lava Land coin puzzle.
  *
  * Two classes, one translation unit: their methods are interleaved in the
  * ROM, so one file has to emit both. daObjFl_Coin_c is the manager
  * (FL_COIN, 0xd8). daObjFl_Puzzle_c is a piece (FL_PUZZLE, 0x33c).
- * Typeinfo: _ZTI14daObjFl_Coin_c at 0x0211bf98, _ZTI16daObjFl_Puzzle_c at
- * 0x0211bfa4. The run ends with the piece's touch helper
+ * Typeinfo: _ZTI14daObjFl_Coin_c, _ZTI16daObjFl_Puzzle_c at
+ * _ZTI16daObjFl_Puzzle_c. The run ends with the piece's touch helper
  * MarkTouchedByPlayer, its collision callback StoodOnCallback and the
  * two registry factories. g_profile_FL_PUZZLE and g_profile_FL_COIN are
  * defined with the step scripts they sit between.
@@ -71,7 +71,7 @@ enum daObjFl_Coin_c_AssetId {
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 
-/* State table at 0x0211c904. Each entry is a pointer-to-member that Behavior
+/* State table. Each entry is a pointer-to-member that Behavior
  * calls. The targets are the piece methods below. */
 typedef void (daObjFl_Puzzle_c::*PMF)();
 struct Entry {
@@ -84,7 +84,7 @@ enum {
     ACTOR_ID_COIN = 0x120    /* daCoin_c */
 };
 
-extern Entry data_ov064_0211c904[];
+extern Entry sFlPuzzleStates[];
 extern SharedFilePtr *const sFlCoinModelFiles[];
 extern ClsnFile gFl1400CollisionFile;
 extern CLPS_Block sFlCoinClpsBlock;
@@ -184,13 +184,13 @@ s32 daObjFl_Coin_c::Behavior() {
 }
 
 /* Per frame: advance the step script if no step is running, run the current
- * state's handler from the table at 0x0211c904, tick the step timer (when the
+ * state's handler from the table, tick the step timer (when the
  * manager is gone or has no live coins), rebuild the model matrix, and if
  * IsClsnInRange(0, 0) returns nonzero rebuild the collision matrix and update
  * the collider. */
 int daObjFl_Puzzle_c::Behavior() {
     AdvanceStepScript();
-    (this->*data_ov064_0211c904[mState].pmf)();
+    (this->*sFlPuzzleStates[mState].pmf)();
     daObjFl_Coin_c *mgr = 0;
     unsigned int id = mCoinMgrId;
     if (id != 0)
@@ -232,7 +232,7 @@ void daObjFl_Puzzle_c::UpdateModelMatrix() {
 }
 
 /* Builds a translation at the position (shake offset added to Y) in the scratch
- * matrix at 0x020a0e68, copies it into mClsnMat, and hands it to the moving
+ * matrix, copies it into mClsnMat, and hands it to the moving
  * mesh collider along with the Y angle. */
 void daObjFl_Puzzle_c::UpdateClsnMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y + mShakeOffsetY, mPos.z);
@@ -421,7 +421,7 @@ extern Entry sFlPuzzleStateInitPmf;
 extern Entry sFlPuzzleStateMoveNegZPmf;
 extern Entry sFlPuzzleStateMoveNegXPmf;
 }
-Entry data_ov064_0211c904[6] = {
+Entry sFlPuzzleStates[6] = {
     sFlPuzzleStateInitPmf, sFlPuzzleStateWaitPmf, sFlPuzzleStateMoveNegXPmf,
     sFlPuzzleStateMovePosXPmf, sFlPuzzleStateMoveNegZPmf, sFlPuzzleStateMovePosZPmf,
 };

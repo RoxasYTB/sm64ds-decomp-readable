@@ -1,8 +1,8 @@
 //cpp
 /* The big ice block that moves along a path (registry profile EWM_ICE_BLOCK),
- * .text 0x021111a0..0x021115cc. The out-of-line destructor is the key
+ * The out-of-line destructor is the key
  * function, so this TU emits _ZTV/_ZTI/_ZTS18daObjEwmIceBlock_c: _ZTS is
- * "18daObjEwmIceBlock_c" at ov056 0x0211332c and _ZTI at 0x02113320 reads
+ * "18daObjEwmIceBlock_c" and _ZTI reads
  * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
  * previously called the class BigMovingIceBlock (coined). #pragma
  * defer_codegen off lays .text down in source order, and the classInit

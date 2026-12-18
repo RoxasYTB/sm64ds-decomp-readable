@@ -1,6 +1,6 @@
 //cpp
 /* daObjMarioCap_c -- the lost Mario cap, ov002 (overlay_actors CAP(269);
- * RTTI ov002:0x021095ac names 15daObjMarioCap_c; profile
+ * RTTI _ZTI15daObjMarioCap_c names 15daObjMarioCap_c; profile
  * g_profile_OBJ_MARIO_CAP). ov002 is mixed (Yoshi egg, switches, stars, push
  * block, player, ...); this is the cap, not those.
  *
@@ -14,7 +14,7 @@
  * half of its timer and is destroyed when the timer ends (unless bit 0x20000 or 0x40000
  * of mFlags, the Yoshi-mouth states, is set).
  *
- * The whole cap unit of ov002 .text, 0x020b6f18..0x020b8bf0, 31 functions:
+ * The whole cap unit of ov002, 31 functions:
  * the D1/D0 pair, the state helpers and methods, InitResources and the
  * registry factory daObjMarioCap_c_classInit (`return new`, through the
  * inherited fBase_c::operator new). OnYoshiTryEat is the key function -- the first
@@ -143,7 +143,7 @@ enum daObjMarioCap_c_AssetId {
 
 /* A state record: the enter pointer-to-member at +0 (run by EnterState on
  * install) and the per-frame one at +8 (run by Behavior). The 18 source
- * records the initializer copies from are ov002 .data (0x0210951c..95a4);
+ * records the initializer copies from are ov002.data;
  * a member-pointer initializer is not static here, so the nine state records
  * copy their bytes at load. */
 typedef int (daObjMarioCap_c::*McapStatePmf)();

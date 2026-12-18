@@ -6,14 +6,14 @@
 
 /* NAME: daObjKi_Hasira_c is the cartridge's own spelling (Jolly Roger Bay's
  * falling stone pillar, KI_HASIRA; `hasira` = pillar). Read out of
- * extracted/overlays/overlay_0016.bin (ov016 loads at 0x021111a0):
+ * extracted/overlays/overlay_0016.bin (ov016 loads):
  *
- *   _ZTV address point 0x02114b00: word at -8 is 0 (offset-to-top), word at
- *       -4 is 0x02114abc -- the _ZTI below (ov016 relocs.txt
- *       from:0x02114afc kind:load to:0x02114abc).
- *   _ZTI 0x02114abc: [__si_class_type_info+8 (0x0209a764), 0x02114ac8,
- *       _ZTI10dBgActor_c (ov002 0x021089ec)] -- one base, dBgActor_c.
- *   _ZTS 0x02114ac8: "16daObjKi_Hasira_c\0".
+ * _ZTV address point: word at -8 is 0 (offset-to-top), word at
+ * -4 is -- the _ZTI below (ov016 relocs.txt
+ * from: kind:load to:).
+ * _ZTI: [__si_class_type_info+8,,
+ * _ZTI10dBgActor_c] -- one base, dBgActor_c.
+ * _ZTS: "16daObjKi_Hasira_c\0".
  *
  * The tree called this class RockPillar until the vtable joined the _ZTI/_ZTS
  * pair under the ROM name. The 32-slot table is dBgActor_c's length, a second
@@ -48,7 +48,7 @@ struct daObjKi_Hasira_c : dBgActor_c {
        the inherited bases' records; all carry configured ROM homes.
 
        Inline and empty is what puts D1 ahead of D0, the cartridge's order
-       (0x02112a00 then 0x02112a44): written out of line mwccarm emits the
+       written out of line mwccarm emits the
        synthesized D0 first and a D2 this class has no home for. Same lever as
        the ov022 dBgActor_c leaves daObjFl_Ring_c and daObjFl_Block_c. The
        brace stays on the signature line -- tools/check_header_offsets.py

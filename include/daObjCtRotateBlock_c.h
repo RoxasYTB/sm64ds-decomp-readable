@@ -7,14 +7,13 @@
 /* daObjCtRotateBlock_c -- the rotating cube on Tick Tock Clock.
  *
  * NAME: the cartridge spells this class daObjCtRotateBlock_c. The typeinfo
- * word of the vtable header, at ov065 0x0211d024 (address point - 4), is
- * 0x0211cfac. That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x0211cfb8, 0x021089ec], and the string
- * at 0x0211cfb8 is "20daObjCtRotateBlock_c". The tree previously called the
+ * word of the vtable header, (address point - 4), is
+ * That __si_class_type_info record reads [
+ * (_ZTVN3abi20__si_class_type_infoE),,], and the string
+ * is "20daObjCtRotateBlock_c". The tree previously called the
  * class TtcRotatingCube, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct, at offset zero -- the record's third word is
- * _ZTI10dBgActor_c at ov002 0x021089ec.
  *
  * MEMBERS: the factories construct a dExtSimpleModel_c at 0x320 and a dExtShadowModel_c at
  * 0x380; D1/D0 destroy them in reverse (_ZN17dExtShadowModel_cD1Ev at +0x380,
@@ -28,7 +27,7 @@
  * Their actor IDs select mVariant during InitResources, so they are two actor
  * entries for one class rather than evidence for two C++ types.
  *
- * THE VTABLE at ov065 0x0211d028 has the same 32 slots as dBgActor_c. Only
+ * THE VTABLE has the same 32 slots as dBgActor_c. Only
  * slots 0, 3, 6, 9, 16 and 17 differ, exactly the overrides declared here.
  */
 struct daObjCtRotateBlock_c : dBgActor_c {

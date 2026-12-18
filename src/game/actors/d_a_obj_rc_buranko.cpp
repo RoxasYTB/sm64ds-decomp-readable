@@ -1,19 +1,19 @@
 //cpp
 /* Production translation unit for ov036/daObjRcBuranko_c, hand-curated.
- * 8 function(s), .text 0x021111a0..0x02111444.
+ * 8 function(s).
  *
  * The Rainbow Ride swinging platform (profile RC_BURANKO, SWINGING_PLATFORM
  * 127): a mesh collider hung like a pendulum, tipped 0x2000 to one side at
  * spawn and swinging back and forth about its Z axis forever.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov036 0x02113a60  "16daObjRcBuranko_c"
- *   _ZTI  ov036 0x02113a54  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (ov002 0x021089ec), so the DIRECT base is
+ * _ZTS _ZTS16daObjRcBuranko_c "16daObjRcBuranko_c"
+ * _ZTI _ZTI16daObjRcBuranko_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ * so the DIRECT base is
  *                           dBgActor_c and nothing else.
- *   _ZTV  ov036 0x02113a98  the ADDRESS POINT itself: V-8 is a zero
+ * _ZTV _ZTV16daObjRcBuranko_c the ADDRESS POINT itself: V-8 is a zero
  *                           offset-to-top, V-4 is &_ZTI, V+0 is slot 0
- *                           (InitResources, 0x0211137c). The vptr store is
+ * (InitResources, daObjRcBuranko_c::InitResources). The vptr store is
  *                           addend-0 against this symbol.
  *   size  0x320             daObjRcBuranko_c_classInit's own literal (800),
  *                           the same 0x320 dBgActor_c already rounds up to:
@@ -23,7 +23,7 @@
  *
  * Only slots 0, 3, 6, 9, 16 and 17 of the cartridge's 32-word table point
  * inside ov036; every other slot still holds dBgActor_c's arm9 word, including
- * slot 31 (Kill, 0x020ee55c), so nothing else is overridden.
+ * slot 31 (Kill), so nothing else is overridden.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
  * emits one .text section per function in the REVERSE of source order, so the

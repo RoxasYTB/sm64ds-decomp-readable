@@ -8,8 +8,8 @@
  * One class, two C-linkage factories: EAD would name both
  * daObjFire_c_classInit (not_apply=global_classinit_name_collision).
  *
- * S41: RTTI daObjFire_c; D1 0x020b5734 size 0x30 (slot 16),
- * D0 0x020b5764 size 0x44 (slot 17); inline dtor in daObjFire_c.h
+ * S41: RTTI daObjFire_c; D1 daObjFire_c::~daObjFire_c size 0x30 (slot 16),
+ * D0 daObjFire_c::~daObjFire_c size 0x44 (slot 17); inline dtor in daObjFire_c.h
  * emits D1 then D0, no D2.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S.

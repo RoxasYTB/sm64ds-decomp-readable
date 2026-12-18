@@ -3,7 +3,7 @@
  * (WANWAN_SHUTTER). This is the fence, not the chomp.
  *
  * NOTES:
- * - Break (0x02112ea8) is called by daWanwan_c when the chomp breaks out.
+ * - Break is called by daWanwan_c when the chomp breaks out.
  * - The destructor stays inline in the header.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -27,9 +27,9 @@ extern CLPS_Block sWanwanShutterClpsBlock;
 /* Reconstructed source-style name. Historical alias: ChainChompFence_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02113080 loads 800 = 0x320 -- the class's own size -- into the header's
- * inline operator new; 0x02113090 calls dBgActor_c's C2 and the store at
- * 0x0211309c lays down this class's vptr. The null check is the one `new`
+ * daObjWanwanShutter_c_classInit loads 800 = 0x320 -- the class's own size -- into the header's
+ * inline operator new; daObjWanwanShutter_c_classInit calls dBgActor_c's C2 and the store at
+ * daObjWanwanShutter_c_classInit lays down this class's vptr. The null check is the one `new`
  * itself emits. */
 daObjWanwanShutter_c *daObjWanwanShutter_c_classInit(void) {
     return new daObjWanwanShutter_c();

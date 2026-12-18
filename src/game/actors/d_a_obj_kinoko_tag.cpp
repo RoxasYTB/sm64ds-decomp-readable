@@ -1,7 +1,7 @@
 //cpp
 /* Genuine production translation unit for ov002/daObjKinokoTag_c.
  *
- * RTTI ov002:0x02108c94 / 0x02108ca0 names daObjKinokoTag_c.
+ * RTTI names daObjKinokoTag_c.
  * overlay_actors.md maps MEGA_MUSHROOM_CREATE_TAG(319) and
  * MEGA_MUSHROOM_TAG(320); the ROM debug table names those profiles
  * KINOKO_CREATE_TAG and KINOKO_TAG. Both factories construct this class.
@@ -35,7 +35,7 @@ daObjKinokoTag_c *daObjKinokoTag_c_classInit_KINOKO_TAG() {
     return new daObjKinokoTag_c();
 }
 
-/* The actor profile at ov002:0x02108cb4. */
+/* The actor profile. */
 extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_TAG,
     0x0140,
@@ -50,7 +50,7 @@ daObjKinokoTag_c *daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG() {
     return new daObjKinokoTag_c();
 }
 
-/* The actor profile at ov002:0x02108cd0. */
+/* The actor profile. */
 extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_CREATE_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG, 0x013f, 0x013d, 0, 0, 0, 0, 0};
 

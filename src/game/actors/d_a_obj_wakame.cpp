@@ -2,14 +2,14 @@
 /* An animated seaweed prop -- ov002/daObjWakame_c.
  *
  * A GENUINE TRANSLATION UNIT, ENROLLED AND CANONICAL. It is the whole of the
- * cartridge's contiguous linker run .text 0x020bc414..0x020bc5e0, eight
+ * cartridge's contiguous linker run, eight
  * functions and nothing else, and the production build links this object rather
  * than eight per-function ones. The filename is tools/tu_names.py's:
  * candidate_stem('daObjWakame_c') is d_a_obj_wakame.
  *
- * THE CLASS IS NAMED FROM THE CARTRIDGE, not coined. ov002 0x02109b78 is a
- * __si_class_type_info whose _ZTS at 0x02109b84 reads exactly `13daObjWakame_c`,
- * and whose one base, at subobject offset 0, is arm9 0x0208e390 -- _ZTI8dActor_c.
+ * THE CLASS IS NAMED FROM THE CARTRIDGE, not coined. _ZTI13daObjWakame_c is a
+ * __si_class_type_info whose _ZTS reads exactly `13daObjWakame_c`,
+ * and whose one base, at subobject offset 0, is -- _ZTI8dActor_c.
  * That is why the header says `struct daObjWakame_c : dActor_c` and why the RTTI
  * below has ROM homes to be compared against at all. Profile SEAWEED(296) in
  * symbols/overlay_actors.md.
@@ -29,7 +29,7 @@
  * not.
  *
  * NOTES:
- * - UpdateModelTransform (0x020bc488) is this class's only non-virtual
+ * - UpdateModelTransform is this class's only non-virtual
  *   member; InitResources is its one caller.
  * - gObjWakameWaitAnimationFile / _0210e0dc keep their ROM bss names.
  */
@@ -53,9 +53,9 @@ extern AnimFile gObjWakameWaitAnimationFile;  /* BCA animation */
  * preserved. Historical alias: daObjWakame_c_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x020bc5ac loads 312 = 0x138 -- the class's own size -- into the header's
- * inline operator new; 0x020bc5bc calls dActor_c's C2, the store at
- * 0x020bc5c8 lays down this class's vptr, and 0x020bc5d0 constructs
+ * daObjWakame_c_classInit loads 312 = 0x138 -- the class's own size -- into the header's
+ * inline operator new; daObjWakame_c_classInit calls dActor_c's C2, the store at
+ * daObjWakame_c_classInit lays down this class's vptr, and daObjWakame_c_classInit constructs
  * mAnmModel. The null check is the one `new` itself emits. */
 daObjWakame_c *daObjWakame_c_classInit(void) {
     return new daObjWakame_c();
@@ -85,7 +85,7 @@ s32 daObjWakame_c::InitResources() {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* The ROM's `add r0, r0, #0x124` then `bl 0x02015c3c` is this call and the
+/* The ROM's `add r0, r0, #0x124` then `bl` is this call and the
    implicit conversion in front of it: Advance is dExtFrameCtrl_c's, dExtFrameCtrl_c sits at
    +0x50 inside a dExtAnmModel_c, and the member is at +0xd4. Nothing else happens --
    a seaweed's whole per-frame behaviour is to advance its animation. */
@@ -130,7 +130,7 @@ void daObjWakame_c::UpdateModelTransform() {
 /* _ZN13daObjWakame_cD0Ev (vtable slot 17, the deleting destructor) is NOT
  * hand-written here. A hand-written mangled D0 next to a real out-of-line D1
  * ICEs mwccarm 2004/b56 (ELFgen.c:483); the compiler synthesizes D0 itself from
- * D1, and its tail -- `bl _ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE` at 0x020bc470 -- is
+ * D1, and its tail -- `bl _ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE` -- is
  * the inline operator delete, which is why nothing here mentions a heap. */
 
 /* -------------------------------------------------------------------------- */

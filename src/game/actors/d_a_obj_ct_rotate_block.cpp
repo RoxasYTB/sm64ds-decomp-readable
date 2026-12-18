@@ -1,16 +1,16 @@
 //cpp
 /* Production translation unit for ov065/daObjCtRotateBlock_c.
- * 11 function(s), .text 0x021196d8..0x02119f3c. The rotating cube on Tick
+ * 11 function(s). The rotating cube on Tick
  * Tock Clock (profiles CT_MECHA01 and CT_MECHA02).
  *
  * NAME: _ZTS20daObjCtRotateBlock_c is "20daObjCtRotateBlock_c" at ov065
- * 0x0211cfb8; _ZTI at 0x0211cfac reads [__si_class_type_info, that string,
+ * _ZTS20daObjCtRotateBlock_c; _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class TtcRotatingCube
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x021196d8), D0
- * (0x0211972c), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  */
 
@@ -18,9 +18,9 @@
 // ignores it.
 
 /* The two registry factories close the run in ROM order:
- * daObjCtRotateBlock_c_classInit_CT_MECHA02 (0x02119ebc, historical alias
+ * daObjCtRotateBlock_c_classInit_CT_MECHA02 (historical alias
  * TtcRotatingPrism_Spawn) and daObjCtRotateBlock_c_classInit_CT_MECHA01
- * (0x02119efc, historical alias TtcRotatingCube_Spawn). Each is operator
+ * (daObjCtRotateBlock_c_classInit_CT_MECHA01, historical alias TtcRotatingCube_Spawn). Each is operator
  * new(0x3d8), the dBgActor_c constructor, the vtable store and the dExtSimpleModel_c and
  * dExtShadowModel_c constructors, which is exactly `new daObjCtRotateBlock_c()`.
  * Their names are reconstructed from the profiles; retail does not store

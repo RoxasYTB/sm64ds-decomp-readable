@@ -55,11 +55,11 @@ struct daObjYajirusi_c : dBgActor_c {
        and relocations are proven; the exact original spelling is not. */
     virtual void OnAttacked1(dActor_c &other);      /* slot 22 */
     virtual void OnHitByMegaChar(daPly_c &player);  /* slot 27 */
-    /* THE VTABLE SAYS SO. _ZTV15daObjYajirusi_c is ov098 0x0213c3d8 and the word
-       at +0x7c relocates to ov098 0x02137ccc, while _ZTV10dBgActor_c carries
+    /* THE VTABLE SAYS SO. _ZTV15daObjYajirusi_c is and the word
+       at +0x7c relocates to daObjYajirusi_c::Kill, while _ZTV10dBgActor_c carries
        _ZN10dBgActor_c4KillEv at the same slot -- so this is this class's own
        override of dBgActor_c's Kill, not a new virtual. Slot 30 (+0x78) is still
-       the main-module 0x02010124 both tables share, which is what makes 31 the
+       the main-module both tables share, which is what makes 31 the
        first slot where they differ. An override adds no field and no slot; the
        0x380 assertion below is unchanged. */
     virtual void Kill();                            /* slot 31 */

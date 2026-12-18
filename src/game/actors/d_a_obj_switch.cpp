@@ -2,11 +2,11 @@
 // Timed floor switches and the switch which reveals a star.
 //
 // The state handlers and their helpers are daObjSwitch_c members, and the
-// .data records at 0x0210987c.. store {init, exec} pointer-to-member pairs
+//.data records.. store {init, exec} pointer-to-member pairs
 // over them (sSwitchStates). Reverse source order preserves the retail
 // text order.
 //
-// The unit spans ov002 .text 0x020b9e64..0x020bab0c, 24 functions. The run
+// The unit spans ov002, 24 functions. The run
 // ends with OnStoodOn, the collision callback StoodOnCallback that
 // InitResources installs, and the two registry factories (STAR_SWITCH, then
 // HANSWITCH). They are the highest-address .text, so they sit at the top of
@@ -41,6 +41,15 @@ extern signed char gCurrentSublevel;
 extern ModelFile gStarBoxModelFile;
 extern daObjSwitch_c::Resources data_ov002_021098e8[];
 extern daObjSwitch_c::StateEntry sSwitchStates[];
+
+/* mState: the row of sSwitchStates. */
+enum daObjSwitch_c_State {
+    SWITCH_STATE_IDLE = 0,
+    SWITCH_STATE_PRESSED = 1,
+    SWITCH_STATE_TICKING = 2,
+    SWITCH_STATE_UNPRESSED = 3,
+    SWITCH_STATE_EXPIRED = 4,
+};
 extern ModelFile gObjBoxSwitchModelFile;
 extern ClsnFile gObjBoxSwitchCollisionFile;
 extern ModelFile gObjStarSwitchModelFile;
@@ -179,7 +188,7 @@ int daObjSwitch_c::Behavior()
         mAreaId = mHomeAreaId;
         mTimer = 1;
         ScaleOverTime(2, 1, 0x333, 0x1000);
-        SetState(0);
+        SetState(SWITCH_STATE_IDLE);
         a = dActor_c::FindWithID(mTargetActorID);
         if (a != 0) {
             static_cast<daStar_c *>(a)->ResetAppearance();
@@ -285,7 +294,7 @@ void daObjSwitch_c::StateIdleInit() {
     p = dActor_c::FindWithActorID(0xb, 0);
     while (p != 0) {
         if (p != this) {
-            if (static_cast<daObjSwitch_c *>(p)->mState != 0) ok = 0;
+            if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
         }
         p = dActor_c::FindWithActorID(0xb, p);
     }
@@ -293,7 +302,7 @@ void daObjSwitch_c::StateIdleInit() {
         p = dActor_c::FindWithActorID(0xc, 0);
         while (p != 0) {
             if (p != this) {
-                if (static_cast<daObjSwitch_c *>(p)->mState != 0) ok = 0;
+                if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
             }
             p = dActor_c::FindWithActorID(0xc, p);
         }
@@ -305,7 +314,7 @@ void daObjSwitch_c::StateIdleInit() {
 void daObjSwitch_c::StateIdleMain() {
     if (mPlayerNearby) {
         if (DecIfAbove0_Byte(&mPressTimer) != 0) return;
-        SetState(1);
+        SetState(SWITCH_STATE_PRESSED);
         return;
     }
     mPressTimer = 5;
@@ -327,7 +336,7 @@ void daObjSwitch_c::StatePressedMain() {
         }
         Event::SetBit(mEventBit);
     }
-    SetState(2);
+    SetState(SWITCH_STATE_TICKING);
 }
 
 void daObjSwitch_c::StateTickingInit() {
@@ -342,7 +351,7 @@ void daObjSwitch_c::StateTickingMain() {
     if (mSwitchType == 0) return;
     if (mSwitchType == 1) {
         if (mPlayerNearby == 0) {
-            SetState(3);
+            SetState(SWITCH_STATE_UNPRESSED);
             return;
         }
     }
@@ -357,12 +366,12 @@ void daObjSwitch_c::StateTickingMain() {
         }
     }
     if (mTimer > mTimeLimit) {
-        SetState(4);
+        SetState(SWITCH_STATE_EXPIRED);
         return;
     }
     if (mTargetActor == 0) return;
     if (static_cast<daStar_c *>(mTargetActor)->mState != 5) return;
-    SetState(4);
+    SetState(SWITCH_STATE_EXPIRED);
 }
 
 void daObjSwitch_c::StateUnpressedMain() {
@@ -378,13 +387,13 @@ void daObjSwitch_c::StateUnpressedMain() {
     } else {
         Event::ClearBit(mEventBit);
     }
-    SetState(0);
+    SetState(SWITCH_STATE_IDLE);
 }
 
 void daObjSwitch_c::StateExpiredMain() {
     if (!IsStarSwitch(this))
         Event::ClearBit(mEventBit);
-    SetState(3);
+    SetState(SWITCH_STATE_UNPRESSED);
 }
 
 void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target) {
@@ -401,8 +410,8 @@ void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target)
 
 void daObjSwitch_c::OnGroundPounded(dActor_c &other)
 {
-    if (mState != 0) return;
-    SetState(1);
+    if (mState != SWITCH_STATE_IDLE) return;
+    SetState(SWITCH_STATE_PRESSED);
 }
 
 void daObjSwitch_c::UpdateClsnMatrix() {

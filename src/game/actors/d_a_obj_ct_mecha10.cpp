@@ -21,13 +21,13 @@
  *
  * ROM: this TU owns text only. ov035 delinks no .data here, so the _ZTV /
  * _ZTI / _ZTS group the class names is compiler-only output, compared against
- * the cartridge's own copies at ov035 0x02112b00 / 0x02112a84 / 0x02112a90.
+ * the cartridge's own copies.
  * Source order is reverse ROM order: mwccarm 2004/b56 emits .text back to
  * front under this tree's flags, so the three classInit factories are
  * written first, then InitResources, and CleanupResources last. The
  * destructor pair comes off the in-class `~daObjCtMecha10_c() {}` in
  * include/daObjCtMecha10_c.h and lands ahead of everything, D1 then D0,
- * which is the order the cartridge has (0x021111a0, then 0x021111e4).
+ * which is the order the cartridge has.
  *
  * daObjCtMecha10_c_classInit_CT_MECHA10/_CT_MECHA12L/_CT_MECHA12S are
  * reconstructed factory names (RTTI daObjCtMecha10_c, three registry

@@ -50,6 +50,17 @@ static inline int IsBigBar(dActor_c *actor) {
 
 extern StateEntry sBkDossunbarExecuteStates[7];
 extern StateEntry sBkDossunbarEnterStates[7];
+
+/* mState: the row of sBkDossunbarEnterStates and sBkDossunbarExecuteStates. */
+enum daObjBk_Dossunbar_c_State {
+    DOSSUNBAR_STATE_WAIT_OUT = 0,
+    DOSSUNBAR_STATE_EASE_TO_MID = 1,
+    DOSSUNBAR_STATE_WAIT_MID = 2,
+    DOSSUNBAR_STATE_EASE_HOME = 3,
+    DOSSUNBAR_STATE_COAST_HOME = 4,
+    DOSSUNBAR_STATE_WAIT_HOME = 5,
+    DOSSUNBAR_STATE_TRAVEL_OUT = 6,
+};
 extern StateEntry sBkDossunbarExecuteWaitOutPmf;
 extern StateEntry sBkDossunbarExecuteEaseToMidPmf;
 extern StateEntry sBkDossunbarExecuteWaitMidPmf;
@@ -115,7 +126,7 @@ s32 daObjBk_Dossunbar_c::InitResources() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    ChangeState(5);
+    ChangeState(DOSSUNBAR_STATE_WAIT_HOME);
     return 1;
 }
 
@@ -156,7 +167,7 @@ void daObjBk_Dossunbar_c::ExecuteWaitOut() {
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
-    ChangeState(1);
+    ChangeState(DOSSUNBAR_STATE_EASE_TO_MID);
 }
 
 /* State 1 enter. */
@@ -172,7 +183,7 @@ void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
     if (mStateTimer > 0)
         return;
     mPos.x = mHomePos.x - 0x168000;
-    ChangeState(2);
+    ChangeState(DOSSUNBAR_STATE_WAIT_MID);
 }
 
 /* State 2 enter. */
@@ -186,9 +197,9 @@ void daObjBk_Dossunbar_c::ExecuteWaitMid() {
     if (mStateTimer > 0)
         return;
     if (mVariant == 0)
-        ChangeState(3);
+        ChangeState(DOSSUNBAR_STATE_EASE_HOME);
     else
-        ChangeState(4);
+        ChangeState(DOSSUNBAR_STATE_COAST_HOME);
 }
 
 /* State 3 enter. */
@@ -204,7 +215,7 @@ void daObjBk_Dossunbar_c::ExecuteEaseHome() {
     if (mStateTimer > 0)
         return;
     mPos.x = mHomePos.x;
-    ChangeState(5);
+    ChangeState(DOSSUNBAR_STATE_WAIT_HOME);
 }
 
 /* State 4 enter: X speed rather than a timer. mSpeed.x is dActor_c's
@@ -220,7 +231,7 @@ void daObjBk_Dossunbar_c::ExecuteCoastHome() {
     if (mPos.x < mHomePos.x)
         return;
     mPos.x = mHomePos.x;
-    ChangeState(5);
+    ChangeState(DOSSUNBAR_STATE_WAIT_HOME);
 }
 
 /* State 5 enter -- InitResources starts the cycle here. */
@@ -233,7 +244,7 @@ void daObjBk_Dossunbar_c::ExecuteWaitHome() {
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
-    ChangeState(6);
+    ChangeState(DOSSUNBAR_STATE_TRAVEL_OUT);
 }
 
 /* State 6 enter: X speed toward the out position. */
@@ -249,7 +260,7 @@ void daObjBk_Dossunbar_c::ExecuteTravelOut() {
     if (mPos.x > v)
         return;
     mPos.x = v;
-    ChangeState(0);
+    ChangeState(DOSSUNBAR_STATE_WAIT_OUT);
 }
 
 void daObjBk_Dossunbar_c::OnHitByMegaChar(daPly_c &player) {

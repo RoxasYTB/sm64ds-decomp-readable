@@ -4,7 +4,7 @@
  * ov009 is mixed (DOCK_POLE / CASTLE_WATER / FLAG / BIRD); this is the net,
  * not castle water or the flag. daObjFl_Amilift_c (ov064) is a different class.
  *
- * 8 function(s), .text 0x02111dc4..0x02112078.
+ * 8 function(s).
  *
  * Order is load-bearing: source runs REVERSE of ROM (highest address
  * first). Do not reorder.
@@ -43,9 +43,9 @@ static inline int IsVsMode(void) {
 /* Reconstructed source-style name. Historical alias: MetalNet_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x0211204c loads 800 = 0x320 -- the class's own size -- into the header's
- * inline operator new; 0x0211205c calls dBgActor_c's C2 and the store at
- * 0x02112068 lays down this class's vptr. The null check is the one `new`
+ * daObjMc_Metalnet_c_classInit loads 800 = 0x320 -- the class's own size -- into the header's
+ * inline operator new; daObjMc_Metalnet_c_classInit calls dBgActor_c's C2 and the store at
+ * daObjMc_Metalnet_c_classInit lays down this class's vptr. The null check is the one `new`
  * itself emits. */
 daObjMc_Metalnet_c *daObjMc_Metalnet_c_classInit(void) {
     return new daObjMc_Metalnet_c();

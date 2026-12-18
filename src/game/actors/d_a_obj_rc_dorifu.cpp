@@ -19,7 +19,7 @@
  *
  * Note: the BMD/KCL SharedFilePtrs and CLPS_Blocks keep their
  * data_ov036_* linker names. The CLPS words sit before this TU's claimed
- * .data (typeinfo at 0x02113e4c); the SharedFilePtrs are BSS.
+ * data (typeinfo); the SharedFilePtrs are BSS.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */

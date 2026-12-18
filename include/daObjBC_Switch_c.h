@@ -39,7 +39,7 @@ struct daObjBC_Switch_c : dBgActor_c {
 
     /* MEASURED -- INLINE ON PURPOSE, do not move this body out of line.
      * Out of line, mwcc emits D0 before D1 plus a homeless D2; the ROM has
-     * D1 at ov002 0x020f11b0 then D0 at 0x020f11f4 and no D2. Production
+     * D1 then D0 and no D2. Production
      * isolation lays .text into the spanning delink in emission order, so
      * the out-of-line spelling fails tubuild linkcheck even though the
      * bytes match 9/9 and objisolate calls the object clean. Inline, the

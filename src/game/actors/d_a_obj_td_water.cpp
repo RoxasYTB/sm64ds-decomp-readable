@@ -1,17 +1,17 @@
 //cpp
 /* Production translation unit for ov032/daObjTdWater_c, hand-curated.
- * 7 function(s), .text 0x02112698..0x021128f0.
+ * 7 function(s).
  *
  * Huge water plane (profile HUGE_WATER / TD_WATER 107). ov032 also has
- * HUGE_COVER(106) / daObjTdFuta_c. RTTI ov032:0x02113960 names
- * daObjTdWater_c; g_profile_TD_WATER is at 0x02113980.
+ * HUGE_COVER(106) / daObjTdFuta_c. RTTI _ZTI14daObjTdWater_c names
+ * daObjTdWater_c; g_profile_TD_WATER is.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov032 0x0211396c  "14daObjTdWater_c"
- *   _ZTI  ov032 0x02113960  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (ov002 0x021089ec), so the DIRECT base is
+ * _ZTS _ZTS14daObjTdWater_c "14daObjTdWater_c"
+ * _ZTI _ZTI14daObjTdWater_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ * so the DIRECT base is
  *                           dBgActor_c and nothing else.
- *   _ZTV  ov032 0x021139a4  the ADDRESS POINT itself.
+ * _ZTV _ZTV14daObjTdWater_c the ADDRESS POINT itself.
  *   size  0x334             the factory's own literal.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
@@ -55,7 +55,7 @@ extern CLPS_Block data_ov032_02112fb8;
 /* Reconstructed source-style name. Historical alias: HugeWater_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x021128bc loads 820 = 0x334 -- the class's own size -- into the header's
+ * daObjTdWater_c_classInit loads 820 = 0x334 -- the class's own size -- into the header's
  * inline operator new; dBgActor_c's C2, the derived vptr store, and
  * dExtAnmTexSRT_c at 0x320 are the implicit constructor. The null check
  * is the one `new` itself emits. */

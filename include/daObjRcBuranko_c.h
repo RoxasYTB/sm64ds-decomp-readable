@@ -7,10 +7,10 @@
  * SWINGING_PLATFORM 127): a mesh collider hung like a pendulum, swinging
  * back and forth about its Z axis forever.
  *
- * MEASURED from extracted/overlays/overlay_0036.bin, base 0x021111a0:
- *   _ZTS16daObjRcBuranko_c  0x02113a60  bytes spell "16daObjRcBuranko_c"
- *   _ZTI16daObjRcBuranko_c  0x02113a54  +4 -> _ZTS, +8 -> 0x021089ec = _ZTI10dBgActor_c
- *   _ZTV16daObjRcBuranko_c  0x02113a98  V-8 = 0, V-4 = &_ZTI  (the address point)
+ * MEASURED from extracted/overlays/overlay_0036.bin, base:
+ * _ZTS16daObjRcBuranko_c bytes spell "16daObjRcBuranko_c"
+ * _ZTI16daObjRcBuranko_c +4 -> _ZTS, +8 -> = _ZTI10dBgActor_c
+ * _ZTV16daObjRcBuranko_c V-8 = 0, V-4 = &_ZTI (the address point)
  *
  * THE DIRECT BASE IS dBgActor_c -- the RTTI base pointer says so, and the
  * 0x320 allocation in daObjRcBuranko_c_classInit agrees with dBgActor_c's own
@@ -43,12 +43,12 @@ struct daObjRcBuranko_c : dBgActor_c {
     virtual ~daObjRcBuranko_c() {} /* slots 16 (D1), 17 (D0) */
 
     /* declared in reverse of ROM address order, as the TU emits them */
-    int InitResources();    /* slot  0 -- 0x0211137c */
-    int Behavior();         /* slot  6 -- 0x021112f0 */
-    int Render();           /* slot  9 -- 0x021112c8 */
-    int CleanupResources(); /* slot  3 -- 0x02111284 */
+    int InitResources();    /* slot 0 -- */
+    int Behavior();         /* slot 6 -- */
+    int Render();           /* slot 9 -- */
+    int CleanupResources(); /* slot 3 -- */
 
-    void UpdateModelMatrix(); /* ov036 0x0211123c */
+    void UpdateModelMatrix();
 };
 
 typedef char daObjRcBuranko_c_size_must_be_0x320[sizeof(daObjRcBuranko_c) == 0x320 ? 1 : -1];

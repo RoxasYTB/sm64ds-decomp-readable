@@ -19,7 +19,7 @@
  *   emits a real instruction and breaks the match. A host-port caller
  *   reading the result gets garbage.
  * The two registry factories (FL_UKIYUKA_L, then FL_UKIYUKA) close the
- *   unit, ov022 .text 0x02111f6c..0x02112130. The g_profile rows that
+ * unit, ov022. The g_profile rows that
  *   name them stay in this overlay's .data, outside this TU.
  */
 

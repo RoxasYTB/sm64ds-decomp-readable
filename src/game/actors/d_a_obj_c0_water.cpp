@@ -3,9 +3,9 @@
  * d_a_obj_c0_water.cpp
  * Object - Castle basement water
  *
- * ov012/daObjC0Water_c, 7 function(s), .text 0x02111450..0x02111768.
- * RTTI ov012:0x021123c4 names daObjC0Water_c; _ZTS at 0x021123d0;
- * _ZTV address point 0x02112408; g_profile_C0_WATER at 0x021123e4.
+ * ov012/daObjC0Water_c, 7 function(s).
+ * RTTI _ZTI14daObjC0Water_c names daObjC0Water_c; _ZTS;
+ * _ZTV address point _ZTV14daObjC0Water_c; g_profile_C0_WATER.
  * overlay_actors.md: ov012 BASEMENT_WATER(35). Ugly RTTI name is final.
  *
  * mwccarm emits ordinary text sections in reverse source order, so the

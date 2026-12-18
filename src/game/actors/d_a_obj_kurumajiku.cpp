@@ -2,8 +2,8 @@
 /* Rickshaw axle shared by the daKpa_c in the Dark World and daKpa_c in the Sky
  * actors. It turns the model and carries up to four mounted carts.
  *
- * This TU owns ov002 .text 0x020b69e4..0x020b6d28: the two destructors (D0
- * 0x020b69e4, D1 0x020b6a3c) and the five functions below, in ROM order under
+ * This TU owns ov002: the two destructors (D0
+ * daObjKurumajiku_c::~daObjKurumajiku_c, D1 daObjKurumajiku_c::~daObjKurumajiku_c) and the five functions below, in ROM order under
  * `#pragma defer_codegen off`, ending with the shared setup helper
  * InitResourcesFrom; the discarded class metadata is recorded in the manifest.
  *
@@ -30,8 +30,7 @@ Vector3 sKurumajikuCartMountOffsets[4] = {
     Vector3(-0x190000, 0, 0x12c000),
 };
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b69e4 (D0, 0x58) and 0x020b6a3c (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjKurumajiku_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *

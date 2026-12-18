@@ -143,7 +143,7 @@
       "ordinal": 13
     },
     {
-      "symbol": "_Z19func_ov102_02149684P7Vector3P18daObjHatenaBlock_c",
+      "symbol": "_Z16GetPrizeSpawnPosP7Vector3P18daObjHatenaBlock_c",
       "address": "0x02149684",
       "size": "0x00000020",
       "legacy_source": "src/func_ov102_02149684.c",
@@ -706,21 +706,21 @@
       "evidence": "compiler-generated destructor-registration node for the 0x466 resource handle"
     },
     {
-      "symbol": "data_ov102_0214e870",
+      "symbol": "sHatenaBlockVsPrizeSpawners",
       "address": "0x0214e870",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "the VS prize-spawner row"
     },
     {
-      "symbol": "data_ov102_0214e890",
+      "symbol": "sHatenaBlockStates",
       "address": "0x0214e890",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "the three mState {enter, update} rows"
     },
     {
-      "symbol": "data_ov102_0214e8c0",
+      "symbol": "sHatenaBlockPrizeSpawners",
       "address": "0x0214e8c0",
       "size": "0x100",
       "binding": "STB_GLOBAL",
@@ -1765,7 +1765,7 @@
       "source": "0x0214ddbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e890",
+      "symbol": "sHatenaBlockStates",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e890"
@@ -1835,7 +1835,7 @@
       "source": "0x0214ddd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e8c0",
+      "symbol": "sHatenaBlockPrizeSpawners",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e8c0"
@@ -2165,7 +2165,7 @@
       "source": "0x0214de5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e870",
+      "symbol": "sHatenaBlockVsPrizeSpawners",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e870"

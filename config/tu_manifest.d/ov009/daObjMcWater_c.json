@@ -301,21 +301,21 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "address": "0x02113d8c",
       "size": "0x54",
       "binding": "STB_GLOBAL",
       "evidence": "seven-entry Vector3 spawn table the initializer stores elementwise and registers with ~Vector3 one by one; func_ov009_02111b1c's default table"
     },
     {
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "address": "0x02113de0",
       "size": "0x54",
       "binding": "STB_GLOBAL",
       "evidence": "seven-entry Vector3 spawn table the initializer stores elementwise and registers with ~Vector3 one by one; func_ov009_02111b1c uses it when data_0209f2d8[0] is 1"
     },
     {
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "address": "0x02113e34",
       "size": "0x54",
       "binding": "STB_GLOBAL",
@@ -1351,7 +1351,7 @@
       "source": "0x02112920",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113d8c"
@@ -1381,7 +1381,7 @@
       "source": "0x02112930",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 12,
       "target_module": "ov009",
       "target_address": "0x02113d98"
@@ -1401,7 +1401,7 @@
       "source": "0x02112940",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 24,
       "target_module": "ov009",
       "target_address": "0x02113da4"
@@ -1421,7 +1421,7 @@
       "source": "0x0211294c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 36,
       "target_module": "ov009",
       "target_address": "0x02113db0"
@@ -1441,7 +1441,7 @@
       "source": "0x0211295c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 48,
       "target_module": "ov009",
       "target_address": "0x02113dbc"
@@ -1461,7 +1461,7 @@
       "source": "0x0211296c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 60,
       "target_module": "ov009",
       "target_address": "0x02113dc8"
@@ -1481,7 +1481,7 @@
       "source": "0x0211297c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113d8c",
+      "symbol": "sMcWaterWaterfallPositions",
       "addend": 72,
       "target_module": "ov009",
       "target_address": "0x02113dd4"
@@ -1501,7 +1501,7 @@
       "source": "0x0211298c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113e34"
@@ -1521,7 +1521,7 @@
       "source": "0x02112998",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 12,
       "target_module": "ov009",
       "target_address": "0x02113e40"
@@ -1541,7 +1541,7 @@
       "source": "0x021129a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 24,
       "target_module": "ov009",
       "target_address": "0x02113e4c"
@@ -1561,7 +1561,7 @@
       "source": "0x021129b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 36,
       "target_module": "ov009",
       "target_address": "0x02113e58"
@@ -1581,7 +1581,7 @@
       "source": "0x021129c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 48,
       "target_module": "ov009",
       "target_address": "0x02113e64"
@@ -1601,7 +1601,7 @@
       "source": "0x021129d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 60,
       "target_module": "ov009",
       "target_address": "0x02113e70"
@@ -1621,7 +1621,7 @@
       "source": "0x021129dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113e34",
+      "symbol": "sMcWaterLoweredWaterfallPositions",
       "addend": 72,
       "target_module": "ov009",
       "target_address": "0x02113e7c"
@@ -1641,7 +1641,7 @@
       "source": "0x021129f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113de0"
@@ -1661,7 +1661,7 @@
       "source": "0x021129fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 12,
       "target_module": "ov009",
       "target_address": "0x02113dec"
@@ -1681,7 +1681,7 @@
       "source": "0x02112a0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 24,
       "target_module": "ov009",
       "target_address": "0x02113df8"
@@ -1701,7 +1701,7 @@
       "source": "0x02112a1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 36,
       "target_module": "ov009",
       "target_address": "0x02113e04"
@@ -1721,7 +1721,7 @@
       "source": "0x02112a2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 48,
       "target_module": "ov009",
       "target_address": "0x02113e10"
@@ -1741,7 +1741,7 @@
       "source": "0x02112a3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 60,
       "target_module": "ov009",
       "target_address": "0x02113e1c"
@@ -1761,7 +1761,7 @@
       "source": "0x02112a4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113de0",
+      "symbol": "sMcWaterVsWaterfallPositions",
       "addend": 72,
       "target_module": "ov009",
       "target_address": "0x02113e28"

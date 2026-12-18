@@ -2,9 +2,9 @@
 /* Cannon Shutter (CANNON_SHUTTER 14) -- ov002/daObjCannonShutter_c.
  *
  * ov002 is mixed (yoshi egg / switches / stars / push block / player / ...).
- * RTTI ov002:0x02109cf0 names this class daObjCannonShutter_c; overlay_actors
+ * RTTI _ZTI20daObjCannonShutter_c names this class daObjCannonShutter_c; overlay_actors
  * and the debug table name the profile CANNON_SHUTTER. Base is dBgActor_c
- * (RTTI edge ov002:0x021089ec).
+ * (RTTI edge _ZTI10dBgActor_c).
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
  * emits one .text section per function in the REVERSE of source order, so the
@@ -64,7 +64,7 @@ daObjCannonShutter_c *daObjCannonShutter_c_classInit() {
  * shape; later EAD lineage supplies the classInit/g_profile spelling prior.
  * Exact original SM64DS spellings are not preserved. Historical project
  * aliases: daObjCannonShutter_c_Spawn and daObjCannonShutter_c_SpawnInfo.
- * The descriptor is at ov002:0x02109d14. */
+ * The descriptor is. */
 extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     daObjCannonShutter_c_classInit,
     0x000e,

@@ -59,7 +59,7 @@ enum daObjCvNewsLift_c_AssetId {
 };
 
 /* This TU's file handles and platform offsets, in the order the retail
-   initializer (0x02113500) builds them. */
+   initializer builds them. */
 ModelFile gCvNewsLiftModelFile(ASSET_CV_NEWS_LIFT_BMD);
 ClsnFile gCvNewsLiftCollisionFile(ASSET_CV_NEWS_LIFT_KCL);
 ModelFile gCvLiftButtonModelFile(ASSET_CV_LIFT_BTN_BMD);

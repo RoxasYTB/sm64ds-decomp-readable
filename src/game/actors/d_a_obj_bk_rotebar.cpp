@@ -9,7 +9,7 @@
  * daObjBk_Rotebar_c, BK_ROTEBAR registry). Retail does not store
  * that spelling.
  *
- * S41: RTTI daObjBk_Rotebar_c; D1 0x02112944 size 0x44, D0 0x02112988 size 0x58;
+ * S41: RTTI daObjBk_Rotebar_c; D1 daObjBk_Rotebar_c::~daObjBk_Rotebar_c size 0x44, D0 daObjBk_Rotebar_c::~daObjBk_Rotebar_c size 0x58;
  * inline dtor in daObjBk_Rotebar_c.h declared first emits D1 then D0, no D2.
  *
  * Notes:

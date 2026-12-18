@@ -6,9 +6,9 @@
  * - UpdateModelMatrix is a coined name; the ROM records none.
  *
  * daObjKi_Fune_c, the Jolly Roger Bay ship (KI_FUNE / KI_FUNE_UP).
- * ov016 .text 0x0211260c..0x02112a00. Actor 0x39 is the rocking hull;
+ * ov016. Actor 0x39 is the rocking hull;
  * the other index is the still hull, and the two never coexist.
- * D1 is 0x0211260c and D0 is 0x02112650, both from the inline
+ * D1 is daObjKi_Fune_c::~daObjKi_Fune_c and D0 is daObjKi_Fune_c::~daObjKi_Fune_c, both from the inline
  * destructor in daObjKi_Fune_c.h. InitResources is the key function.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */

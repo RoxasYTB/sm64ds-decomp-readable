@@ -10,11 +10,10 @@
  * A LAYER THE TREE DID NOT HAVE. The ROM's RTTI names this class and points it
  * at its base; the tree named the base's base instead.
  *
- *   _ZTI13daObjKuruma_c  ov002 0x02109254
- *   _ZTS13daObjKuruma_c  ov002 0x02109260   "13daObjKuruma_c"
- *   vtable               ov002 0x02109278, 32 slots, same count as the base
+ * _ZTS13daObjKuruma_c "13daObjKuruma_c"
+ * vtable _ZTV13daObjKuruma_c, 32 slots, same count as the base
  *   kind                 __si_class_type_info, ONE base, subobject offset 0
- *   base                 dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null.
  * Its own overrides are slots 6 (Behavior), 9 (Render), 16 (D1) and 17 (D0).
@@ -24,7 +23,7 @@
  * their own and _ZTV10dBgActor_c, which is the same fact the RTTI records.
  *
  * NO FIELDS OF ITS OWN, and that is measured rather than assumed. Its own
- * Behavior (0x020b6920) and Render (`func_ov002_020b68f8`) reach
+ * Behavior and Render (`func_ov002_020b68f8`) reach
  * nothing above dBgActor_c -- Behavior is UpdateModelPosAndRotY plus the guarded
  * UpdateClsnPosAndRot, Render dispatches through the dExtSimpleModel_c at 0xd4. Its own
  * destructor destroys only dBgActor_c's two members. And both factories,
@@ -46,7 +45,7 @@ struct daObjKuruma_c : dBgActor_c {
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE -- see include/dBgActor_c.h. The out-of-line copy is
-       _ZN13daObjKuruma_cD1Ev at ov002 0x020b686c. */
+*/
     virtual ~daObjKuruma_c() {}
 
     /* The two own overrides the banner above already lists, spelled WITHOUT the
@@ -61,7 +60,7 @@ struct daObjKuruma_c : dBgActor_c {
        the slot number. The destructor above is inline, so the KEY FUNCTION -- the
        first non-inline virtual declared in the class -- is whichever of these two
        comes first, and the key function's translation unit is the one that emits
-       _ZTV13daObjKuruma_c. That symbol is already delinked data (ov002 0x02109278,
+       _ZTV13daObjKuruma_c. That symbol is already delinked data (
        config/arm9/overlays/ov002/symbols.txt).
 
        RENDER IS NOW DEFINED, in src/game/actors/d_a_obj_kuruma.cpp, together with the

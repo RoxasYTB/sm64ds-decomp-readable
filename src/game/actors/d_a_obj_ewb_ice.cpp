@@ -8,7 +8,7 @@
  * #pragma defer_codegen off is load-bearing. The out-of-line destructor is
  * the key function, so this TU emits D1, D0, then a D2 the cartridge does
  * not keep. The functions below stay in ROM order. The unit spans ov073
- * .text 0x02121f90..0x02122874 and closes with the touch helper, the
+ * and closes with the touch helper, the
  * collision callback InitResources installs, and the three registry
  * factories (EWB_ICE_C, EWB_ICE_B, EWB_ICE_A).
  *
@@ -17,7 +17,7 @@
  *   sEwbIceArenaState  Arena    StateArena_Enter    StateArena_Update
  *   sEwbIceSinkState  Sink     StateSink_Enter     StateSink_Update
  *   sEwbIceSettledState  Settled  StateSettled_Enter  StateSettled_Update
- * (ov073 relocs 0x0212310c..0x02123144 tie each PMF literal to its body.)
+ * (ov073 relocs tie each PMF literal to its body.)
  *
  * Notes (each measured with mwccarm 2004/b56):
  * - StateSettled_Enter: one Vector3 store then pos.y -= kSplashDrop is

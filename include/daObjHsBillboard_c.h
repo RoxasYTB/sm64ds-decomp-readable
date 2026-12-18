@@ -10,7 +10,7 @@
  * SLIDE_DECORATION_SILVER_STAR / YELLOW_STAR / ORANGE_SMILEY / BLUE_SMILEY.
  *
  * ROM-proven identity: _ZTI18daObjHsBillboard_c / _ZTS18daObjHsBillboard_c at
- * ov031:0x021118e8/0x021118f4 spell "18daObjHsBillboard_c"; the typeinfo base
+ * spell "18daObjHsBillboard_c"; the typeinfo base
  * is _ZTI8dActor_c. Size 0x128 is each factory's operator-new literal.
  * InitResources picks the SharedFilePtr in sHsBillboardModelFiles from actorID. */
 

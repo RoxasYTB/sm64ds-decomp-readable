@@ -1,6 +1,6 @@
 /* The save block's record types: FileSaveData (one save file, the type the
  * ROM's mangled SaveData signatures name, `EP12FileSaveData`),
- * MinigameSaveData and SaveBlock (the live block at 0x0209caa0 they make up).
+ * MinigameSaveData and SaveBlock (the live block they make up).
  * Offsets/widths are observed, not guessed.
  *
  * They live apart from SaveData.h so a TU can read the block without taking
@@ -16,7 +16,7 @@ struct MinigameSaveData;
 
 /* One save file: 0x44 bytes, the unit ReadFileData/SaveFile/EraseSaveFile
    move to and from cart slots 0..2. The live copy is the first 0x44 bytes of
-   the save block at 0x0209caa0, and the file-select scene (d_s_dsmt.cpp)
+   the save block, and the file-select scene (d_s_dsmt.cpp)
    keeps three of them while copying files. */
 struct FileSaveData {
     /* 0x000 -- "8000" as four ASCII bytes, written by SetDefaultValues
@@ -55,7 +55,7 @@ struct FileSaveData {
 };
 typedef char FileSaveData_size_must_be_0x44[sizeof(FileSaveData) == 0x44 ? 1 : -1];
 
-/* Named bits of FileSaveData::flags2 (the live word is 0x0209caa8). */
+/* Named bits of FileSaveData::flags2 (the live word is). */
 enum FileSaveFlags2 {
     /* The opening camera sweep has played for this file. The only writer is
        the intro Lakitu: daC_Jugem_c::StateIntroMain sets it when the sweep
@@ -84,7 +84,7 @@ struct MinigameSaveData {
 };
 typedef char MinigameSaveData_size_must_be_0x2e4[sizeof(MinigameSaveData) == 0x2e4 ? 1 : -1];
 
-/* The live save block at 0x0209caa0: the current file, the minigame block and
+/* The live save block: the current file, the minigame block and
    the active-file byte; func_02013e64 clears all 0x32c bytes. */
 struct SaveBlock {
     FileSaveData file;   /* 0x000 */

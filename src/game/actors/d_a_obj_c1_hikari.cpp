@@ -4,7 +4,7 @@
  * Object - Castle light beam
  *
  * Castle light beam (profile C1_HIKARI / LIGHT_BEAM(37)). ov010 also
- * C1_TRAP / C1_PEACH / ROTATING_COG_BIG. RTTI ov010:0x02112b64 names
+ * C1_TRAP / C1_PEACH / ROTATING_COG_BIG. RTTI _ZTI15daObjC1Hikari_c names
  * daObjC1Hikari_c as a direct dActor_c subclass; ugly RTTI name is final.
  *
  * The eight functions are defined in reverse ROM order because mwccarm

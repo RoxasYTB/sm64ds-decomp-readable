@@ -1,5 +1,5 @@
-/* Derives from dBgActor_c. The vtable at ov098 0x0213c534 points at
- * _ZTI13daObjBlockS_c (0x0213c4d4), whose name string at 0x0213c500 is
+/* Derives from dBgActor_c. The vtable points at
+ * _ZTI13daObjBlockS_c, whose name string is
  * "13daObjBlockS_c". The tree used to spell the class Crate.
  *
  * SIZE 0x608, the literal daObjBlockS_c_classInit (src/game/actors/d_a_obj_block_s.cpp) passes to

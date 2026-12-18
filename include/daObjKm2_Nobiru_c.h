@@ -9,9 +9,9 @@
  * Owns the pole-lift model and a mesh collider whose vertical scale grows and
  * shrinks.
  *
- * BASE: dActor_c, direct. _ZTI17daObjKm2_Nobiru_c at ov045 0x02112e3c reads
- * [__si_class_type_info, _ZTS17daObjKm2_Nobiru_c (0x02112e48), _ZTI8dActor_c],
- * the vtable at 0x02112e80 carries that _ZTI at its address point minus 4,
+ * BASE: dActor_c, direct. _ZTI17daObjKm2_Nobiru_c reads
+ * [__si_class_type_info, _ZTS17daObjKm2_Nobiru_c, _ZTI8dActor_c],
+ * the vtable carries that _ZTI at its address point minus 4,
  * and it has exactly the same 31 slots as that base. The tree previously
  * called the class ExtendingPlatform (coined).
  *

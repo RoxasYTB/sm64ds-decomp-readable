@@ -6,7 +6,7 @@
  * and drags its model and collision mesh round with it, until mFlags bit
  * 0x8 (off screen) is set and it parks itself with the mesh switched off.
  *
- * RTTI ov036:0x02113d90 names daObjRc_Guruguru_c; the debug table names
+ * RTTI _ZTS18daObjRc_Guruguru_c names daObjRc_Guruguru_c; the debug table names
  * RC_GURUGURU. ov036 is mixed -- this is the spinning platform, not
  * kaitendai (ROTATING_PLATFORM_RR 129) / carpet / buranko / hane.
  *
@@ -15,10 +15,10 @@
  * the highest-address ROM function is written FIRST here. Do not reorder.
  *
  * Notes:
- * - sRcGuruguruAssets is a three-word overlay table (BMD 0x021140ac,
- *   KCL 0x021140b4, CLPS 0x02112ac8). Naming the three targets directly
+ * - sRcGuruguruAssets is a three-word overlay table (BMD gRcGuruguruModelFile,
+ * KCL gRcGuruguruCollisionFile, CLPS). Naming the three targets directly
  *   builds a different literal pool and moves every call site. The CLPS
- *   words at 0x02112aa8..0x02112ae8 are defined in this TU.
+ * words are defined in this TU.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -30,8 +30,8 @@ enum d_a_obj_rc_guruguru_AssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURU
 #include "dBgW.h"
 #include "CLPS.h"
 
-/* The BMD's SharedFilePtr (0x021140ac), the KCL's (0x021140b4) and the
-   CLPS block dBgW_KcMbg::SetFile is handed (0x02112ac8). */
+/* The BMD's SharedFilePtr, the KCL's and the
+   CLPS block dBgW_KcMbg::SetFile is handed. */
 struct RcGuruguruAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;

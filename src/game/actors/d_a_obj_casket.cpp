@@ -1,5 +1,5 @@
 //cpp
-/* daObjCasket_c -- CASKET, a dBgActor_c in ov071, .text 0x02121fe4..0x021226a0
+/* daObjCasket_c -- CASKET, a dBgActor_c in ov071,
  * (14 functions). Lies flat until a player comes near, swings up on end,
  * swings back down. Behavior runs one of two states out of the table at
  * sCasketStates (filled by __sinit_ov071_02122a64):
@@ -8,7 +8,7 @@
  *
  * The tree called the class Coffin until then.
  * Key function InitResources (inline empty dtor in daObjCasket_c.h); this TU
- * emits _ZTV/_ZTI/_ZTS13daObjCasket_c (0x02122efc/0x02122e94/0x02122ea0).
+ * emits _ZTV/_ZTI/_ZTS13daObjCasket_c.
  * Source order is reverse ROM order (2004/b56 emits .text back to front).
  *
  * Notes (each measured with mwccarm 2004/b56):
@@ -54,6 +54,12 @@ extern char sCasketWaitName[];
 extern char sCasketStandUpName[];
 /* The state table, indexed by mState. Defined at the end of this file. */
 extern CasketState sCasketStates[];
+
+/* mState: the row of sCasketStates. */
+enum daObjCasket_c_State {
+    CASKET_STATE_WAIT = 0,
+    CASKET_STATE_STAND_UP = 1,
+};
 /* The casket's model and collision files. Defined at the end of this file. */
 extern ModelFile gCasketModelFile;
 extern ClsnFile gCasketCollisionFile;
@@ -206,7 +212,7 @@ void daObjCasket_c::St_Wait_Main() {
             return;
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             return;
-        SetState(1);
+        SetState(CASKET_STATE_STAND_UP);
     }
 }
 
@@ -229,7 +235,7 @@ void daObjCasket_c::St_StandUp_Main() {
     }
     DecIfAbove0_Short(&mStateTimer);
     if (mStateTimer == 0) {
-        SetState(0);
+        SetState(CASKET_STATE_WAIT);
         mAngle.z = 0;
         return;
     }

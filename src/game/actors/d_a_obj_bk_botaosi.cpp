@@ -11,12 +11,11 @@
  * The class's .text, its .init/.ctor pair and the two resource handles'
  * .bss are owned here. ov015 delinks no .data for this class, so the
  * _ZTV / _ZTI / _ZTS group it names is compiler-only output, compared
- * against the cartridge's own copies at ov015 0x02114420 / 0x021143dc /
- * 0x021143e8.
+ * against the cartridge's own copies /
  *
  * SOURCE ORDER IS ROM ORDER. `#pragma defer_codegen off` makes mwccarm emit
  * each function as it is parsed, so this file is written ROM-ascending: the
- * out-of-line destructor first (D1 0x02111314, then D0 0x02111360; the D2
+ * out-of-line destructor first (D1 daObjBk_Botaosi_c::~daObjBk_Botaosi_c, then D0 daObjBk_Botaosi_c::~daObjBk_Botaosi_c; the D2
  * it also produces has no cartridge home and is deadstripped), the factory
  * last. Same arrangement as src/game/actors/d_a_btt_bk.cpp.
  *

@@ -9,8 +9,8 @@
 #include "dBgActor_c.h"
 
 /* NAME: daObjCasket_c is the cartridge's RTTI spelling. _ZTS at ov071
- * 0x02122ea0 is the string "13daObjCasket_c", its _ZTI at 0x02122e94 gives
- * dBgActor_c as the sole base, and the vtable at 0x02122efc points back at
+ * is the string "13daObjCasket_c", its _ZTI gives
+ * dBgActor_c as the sole base, and the vtable points back at
  * that _ZTI. The tree called the class Coffin until then.
  *
  * The destructor proves 0x000..0x31f is the dBgActor_c base: it destroys the

@@ -13,18 +13,17 @@
  * regenerate line is gone with the generated body: that tool deletes only files
  * that still carry it, and this one is hand-written now.
  *
- *   _ZTI16daObjFallBlock_c  ov015 0x02114874
- *   _ZTS16daObjFallBlock_c  ov015 0x0211488c   "16daObjFallBlock_c"
- *   vtable                  ov098 0x0213c5bc, 32 slots, same count as the base
+ * _ZTS16daObjFallBlock_c "16daObjFallBlock_c"
+ * vtable _ZTV16daObjFallBlock_c, 32 slots, same count as the base
  *   kind                    __si_class_type_info, ONE base, subobject offset 0
- *   base                    dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * THE VTABLE LIVES IN ov098, WITH THE CODE, and the typeinfo record does not.
  * Every one of this class's own slots resolves to an ov098 function, which is how
  * the shared behaviour survives a level change while each leaf sits in its own
  * level overlay. The relocations that reach the vtable carry the ambiguous tag
  * `overlays(6,98)` because that pair shares address space; the config settles it
- * from the other side by marking ov006's copy of 0x0213c5bc `ambiguous` and
+ * from the other side by marking ov006's copy of `ambiguous` and
  * leaving ov098's as the definition.
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null. Its
@@ -109,14 +108,14 @@ struct daObjFallBlock_c : dBgActor_c {
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
        _ZN16daObjFallBlock_cD1Ev (which does exist out of line, at ov098
-       0x02139fc8). An out-of-line declaration here would make each descendant
+       ). An out-of-line declaration here would make each descendant
        emit a `bl` the ROM does not have.
 
        MEASURED, not assumed. config/arm9/overlays/ov098/relocs.txt holds exactly
        two inbound references to the destructor pair:
 
-         from:0x0213c5fc kind:load to:0x02139fc8   _ZTV16daObjFallBlock_c + 0x40
-         from:0x0213c600 kind:load to:0x02139f70   _ZTV16daObjFallBlock_c + 0x44
+         from: kind:load to: _ZTV16daObjFallBlock_c + 0x40
+         from: kind:load to: _ZTV16daObjFallBlock_c + 0x44
 
        -- vtable slots 16 and 17, the two this header already names. No
        instruction anywhere in the image calls either address, and no
@@ -126,7 +125,7 @@ struct daObjFallBlock_c : dBgActor_c {
 
        IT COSTS TWO OF THE TWELVE, AND THAT IS THE RIGHT TRADE. An in-class inline
        destructor makes mwccarm emit D1 before D0, and the ROM lays them down the
-       other way round (D0 0x02139f70, D1 0x02139fc8). So the merged TU in
+       other way round. So the merged TU in
        src/game/actors/d_a_obj_fall_block.cpp reproduces all twelve bodies byte-for-byte
        but can only put ten of them in the licensed .text in ROM order; the pair
        stays in its own two shards and is licensed deadstrip-duplicate -- see that

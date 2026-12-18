@@ -10,14 +10,14 @@
  * Behavior walks mNodeIndex along it, reversing at an open end.
  *
  * NAME: the cartridge spells this class daObjEmmYuka_c. The typeinfo word of
- * the vtable header, at ov052 0x021125ec (address point - 4), is 0x021125ac.
- * That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x021125b8, 0x021089ec], and the string
- * at 0x021125b8 is "14daObjEmmYuka_c". The tree previously called the class
+ * the vtable header, (address point - 4), is.
+ * That __si_class_type_info record reads [
+ * (_ZTVN3abi20__si_class_type_infoE),,], and the string
+ * is "14daObjEmmYuka_c". The tree previously called the class
  * SquarePathLift, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at
- * ov002 0x021089ec. The destructor stores this class's vtable, then
+ * _ZTI10dBgActor_c. The destructor stores this class's vtable, then
  * dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and the
  * dExtSimpleModel_c at 0xd4 before chaining to dActor_c. Those members belong to
  * dBgActor_c and are inherited.
@@ -31,7 +31,7 @@
  * profile global g_profile_EMM_YUKA (historical alias
  * SquarePathLift_SpawnInfo) is its registry descriptor.
  *
- * THE VTABLE at ov052 0x021125f0 has the same 32 slots as dBgActor_c. Only
+ * THE VTABLE has the same 32 slots as dBgActor_c. Only
  * slots 0, 3, 6, 9, 16 and 17 differ, exactly the overrides declared here.
  */
 

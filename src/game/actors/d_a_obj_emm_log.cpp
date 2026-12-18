@@ -2,7 +2,7 @@
 /**
  * Tiny-Huge Island rolling log -- ov052/daObjEmmLog_c (7 functions).
  *
- * ROM run 0x021111a0..0x02111440. Bobs mPos.y on a sine of mBobPhase;
+ * ROM run. Bobs mPos.y on a sine of mBobPhase;
  * nothing writes mAngle*.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56

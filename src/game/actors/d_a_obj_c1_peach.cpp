@@ -3,7 +3,7 @@
  * d_a_obj_c1_peach.cpp
  * Object - Peach's painting
  *
- * Castle painting (profile C1_PEACH). RTTI ov010:0x02112c24 names
+ * Castle painting (profile C1_PEACH). RTTI _ZTI14daObjC1Peach_c names
  * daObjC1Peach_c, a direct dActor_c subclass of size 0x128.
  *
  * Ordinary functions are written in reverse ROM order: mwccarm emits one
@@ -11,14 +11,13 @@
  * the out-of-line key function. The inline destructor in daObjC1Peach_c.h
  * makes that key function emit retail's D1 then D0, with no D2.
  *
- *   _ZN14daObjC1Peach_cD1Ev                    0x02111e10
- *   _ZN14daObjC1Peach_cD0Ev                    0x02111e40
- *   _ZN14daObjC1Peach_c20UpdateModelTransformEv 0x02111e84
- *   _ZN14daObjC1Peach_c16CleanupResourcesEv    0x02111ec4
- *   _ZN14daObjC1Peach_c6RenderEv               0x02111ee8
- *   _ZN14daObjC1Peach_c8BehaviorEv             0x02111f28
- *   _ZN14daObjC1Peach_c13InitResourcesEv       0x02111fc0
- *   daObjC1Peach_c_classInit                  0x02112004
+ * _ZN14daObjC1Peach_cD1Ev daObjC1Peach_c::~daObjC1Peach_c
+ * _ZN14daObjC1Peach_cD0Ev daObjC1Peach_c::~daObjC1Peach_c
+ * _ZN14daObjC1Peach_c20UpdateModelTransformEv daObjC1Peach_c::UpdateModelTransform
+ * _ZN14daObjC1Peach_c16CleanupResourcesEv daObjC1Peach_c::CleanupResources
+ * _ZN14daObjC1Peach_c6RenderEv daObjC1Peach_c::Render
+ * _ZN14daObjC1Peach_c8BehaviorEv daObjC1Peach_c::Behavior
+ * _ZN14daObjC1Peach_c13InitResourcesEv daObjC1Peach_c::InitResources
  *
  * gC1PeachModelFile is the model SharedFilePtr this Init LoadFile's,
  * defined at the end of this file (constructed as file ID 1454).

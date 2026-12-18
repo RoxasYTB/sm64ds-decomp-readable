@@ -3,7 +3,7 @@
  * The loose and carried states each have an entry and an update.
  */
 // Notes:
-// - unk_190 and unk_19c stay the header's names. The loose update
+// - unk_190 and mKeyKind stay the header's names. The loose update
 //   approaches through mSpeed.x/mSpeed.z, and 19c selects the entry.
 // - CollectMinigameKey, StartMinigameMenu and Vec3_VertAngle are arm9
 //   helpers no header declares yet.
@@ -158,7 +158,7 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
     mSpeed.y = 0;
     mSpeed.z = 0;
     mAngle.x = 0;
-    kind = unk_19c;
+    kind = mKeyKind;
     if (kind != 0x4d) {
         if (kind != 7) {
             CollectMinigameKey(kind, mPlayer->param1);
@@ -292,7 +292,7 @@ int daObj_Mip_Key_c::InitResources() {
     if (mModel.SetFile(f, 1, -1) == 0)
         return 0;
     mShadowModel.InitCylinder();
-    unk_19c = param1 & 0xff;
+    mKeyKind = param1 & 0xff;
     mTerminalVelocity = -0x3c000;
     unk_190 = 0;
     ChangeState(&sMipKeyLooseState);
@@ -306,7 +306,7 @@ daObj_Mip_Key_c *daObj_Mip_Key_c_classInit(void) {
     return new daObj_Mip_Key_c();
 }
 
-/* OBJ_MIP_KEY registry row at 0x021301b4. */
+/* OBJ_MIP_KEY registry row. */
 extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_classInit,
                                                                0x00e5,
                                                                0x0054,

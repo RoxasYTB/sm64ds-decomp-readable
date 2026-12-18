@@ -10,11 +10,11 @@
  * notes/platform-provenance.md.
  *
  * NAME: daObjFl_Block_c is the cartridge's own RTTI spelling. _ZTS at ov022
- * 0x02113e74 is the byte string "15daObjFl_Block_c", and _ZTI at 0x02113e68
+ * is the byte string "15daObjFl_Block_c", and _ZTI
  * points at that string and at _ZTI10dBgActor_c, so the ROM states the direct
  * base too. The vtable symbol ov022/symbols.txt spells _ZTV15daObjFl_Block_c
- * (0x02113eac) carries a relocation at its address point minus 4 -- ov022
- * relocs.txt `from:0x02113ea8 to:0x02113e68` -- which is that same _ZTI, so
+ * carries a relocation at its address point minus 4 -- ov022
+ * relocs.txt `from: to:` -- which is that same _ZTI, so
  * the three records are one triple and this is the class the ROM names.
  */
 
@@ -38,7 +38,7 @@ struct daObjFl_Block_c : dBgActor_c {
        object.
 
        Inline and empty is what puts D1 ahead of D0, the cartridge's order
-       (0x021116c4 then 0x02111708): written out of line mwccarm emits the
+       written out of line mwccarm emits the
        synthesized D0 first, which isolation refuses, and it also emits a D2
        this class has no home for. The brace stays on the signature line --
        tools/check_header_offsets.py recognises an inline body only when the

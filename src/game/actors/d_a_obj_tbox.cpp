@@ -3,8 +3,8 @@
  * has a 1-based order. The wrong order shocks the player and resets the
  * room. The last chest spawns the star.
  *
- * _ZTS 0x0211c4d8, _ZTI 0x0211c4cc (base _ZTI8dActor_c 0x0208e390),
- * _ZTV 0x0211c50c. Was TreasureChest. .text 0x0211a200..0x0211a930.
+ * _ZTS _ZTS11daObjTbox_c, _ZTI _ZTI11daObjTbox_c (base _ZTI8dActor_c),
+ * _ZTV _ZTV11daObjTbox_c. Was TreasureChest..
  * The destructor is inline in daObjTbox_c.h: D1 then D0, no D2.
  * Highest address first.
  */
@@ -13,7 +13,7 @@
 //   calls them with a sound id, and the second also takes a position.
 // - data_ov002_0210d9a8 and data_ov002_0210da38 are ov002 handles this TU
 //   borrows.
-// - g_profile_TREASURE_BOX stays at 0x0211c4e8, outside this text span.
+// - g_profile_TREASURE_BOX stays, outside this text span.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04a7 };
@@ -31,7 +31,7 @@ s32 AngleDiff(s32 a, s32 b);
 void func_02012694(u32 code, const Vector3 *pos);
 
 /* The overlay's three {init, behavior} pointer-to-member pairs, filled by the
- * static initializer this TU now carries at 0x0211b59c. */
+ * static initializer this TU now carries. */
 extern daObjTbox_c::StateFunc sTboxStates[][2];
 extern ModelFile gTBoxModelFile;
 extern AnimFile gTBoxOpenAnimationFile;

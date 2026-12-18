@@ -6,7 +6,7 @@
  * static KCL for the depressed one, sets the save bit, talks, and plays the
  * press animation.
  *
- * daObjHatenaSwitch_c is the ROM RTTI name (ov002 0x02108e14). ov002 also
+ * daObjHatenaSwitch_c is the ROM RTTI name. ov002 also
  * has EXCLAMATION_SWITCH(11), STAR_SWITCH(12), BLUE_COIN_SWITCH(10); this
  * class is QUESTION_SWITCH, not those.
  *
@@ -276,7 +276,7 @@ s32 daObjHatenaSwitch_c::UpdateClsnState() {
 void daObjHatenaSwitch_c::OnGroundPounded(dActor_c &other) {
     mPressTimer = 0;
 }
-/* ROM ordinals 0/1 -- D1 at 0x020b4ed8 and D0 at 0x020b4f44 are emitted
+/* ROM ordinals 0/1 -- D1 and D0 are emitted
  * naturally by the inline destructor and InitResources vtable instantiation. */
 
 ModelFile gHatenaSwitchModelFile(ASSET_HATENA_SWITCH_BMD);

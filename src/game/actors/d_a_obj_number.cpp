@@ -3,7 +3,7 @@
  * Object - floating score popup (NUMBER / 330)
  *
  * ov002/daObjNumber_c, one genuine translation unit, 8 functions,
- * .text 0x020f0894..0x020f0dd0. The class name is the cartridge's own
+ * The class name is the cartridge's own
  * (_ZTS13daObjNumber_c). Direct base dActor_c.
  *
  * mwccarm emits ordinary text in reverse source order, so the ROM-high
@@ -57,7 +57,7 @@ extern u32 gNextActorUpdateMask;
  * preserved. Historical alias: Number_Spawn / daObjNumber_c_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x020f0d94 loads 336 = 0x150 -- the class's own size -- into
+ * daObjNumber_c_classInit loads 336 = 0x150 -- the class's own size -- into
  * fBase_c::operator new; dActor_c's C2, this class's vptr, dExtSimpleModel_c C1 at
  * +0xd4 and dExtAnmTexPat_c C1 at +0x124 are the implicit constructor. */
 daObjNumber_c *daObjNumber_c_classInit(void) {

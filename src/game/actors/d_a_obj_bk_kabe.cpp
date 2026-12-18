@@ -13,8 +13,8 @@
  * param1, with 0xff read as star 0. The g_profile rows are the next ROM
  * run, not this file.
  *
- * daObjBk_Kabe_c_classInit_BK_KABE01 (0x0212757c, historical alias
- * FortressWall_Spawn) and daObjBk_Kabe_c_classInit_BK_KABE00 (0x021275ac,
+ * daObjBk_Kabe_c_classInit_BK_KABE01 (historical alias
+ * FortressWall_Spawn) and daObjBk_Kabe_c_classInit_BK_KABE00 (
  * historical alias FortressWallBreakable_Spawn) are reconstructed names
  * (RTTI daObjBk_Kabe_c, the two registry profiles); retail does not store
  * them. Each hand-called fBase_c::operator new(804) + the inherited

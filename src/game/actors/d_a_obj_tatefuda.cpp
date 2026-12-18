@@ -1,7 +1,7 @@
 //cpp
 /* daObjTatefuda_c: the wooden signpost (TATEFUDA profile, ov002).
  *
- * The whole unit, ov002 .text 0x020badd0..0x020bc414, 29 functions: the
+ * The whole unit, ov002, 29 functions: the
  * destructor pair, eight other methods (Kill, OnHitByMegaChar,
  * OnGroundPounded, OnAttacked1, Behavior, Render, CleanupResources,
  * InitResources), eighteen helpers, and last the registry factory
@@ -12,8 +12,8 @@
  * hides it); a hit flagged 0x40000 starts a 60-frame break countdown.
  *
  * The tree used to call this class SignPost (coined): the cartridge's
- * _ZTS15daObjTatefuda_c at ov002 0x02109ac0, _ZTI at 0x02109ab4 and _ZTV
- * at 0x02109af8 name it daObjTatefuda_c, and daObjTatefuda_c_classInit
+ * _ZTS15daObjTatefuda_c, _ZTI and _ZTV
+ * name it daObjTatefuda_c, and daObjTatefuda_c_classInit
  * builds it for the TATEFUDA registry profile.
  *
  * Kill (slot 31, overriding dBgActor_c) is the key function: its real
@@ -122,7 +122,6 @@ extern CLPS_Block data_ov002_0210d714;
 extern void func_02012694(unsigned int a, const Vector3 *b);
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 28 -- daObjTatefuda_c_classInit, 0x020bc3c8, size 0x4c */
 /* -------------------------------------------------------------------------- */
 /* recovered: vtable identified, globals resolved, declarations from a shared header */
 /* Reconstructed source-style name: SM64DS proves daObjTatefuda_c through RTTI,
@@ -382,7 +381,7 @@ void daObjTatefuda_c::InitCarried()
     mHorzSpeed = 0;
 }
 
-// Carried at 0x020bbcb8
+// Carried
 // Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov002).
 /* CARRIED, update. Leaves CARRIED according to three bits of mFlags (bits
  * this file only reads here; their meanings are not recovered): 0x400 set ->
@@ -550,9 +549,9 @@ void daObjTatefuda_c::InitTalk()
 }
 
 /* recovered: shared common types */
-/* TALK, update: daObjTatefuda_c's talk routine, ov002 0x020bb614, 0x3dc bytes.
+/* TALK, update: daObjTatefuda_c's talk routine, daObjTatefuda_c::Talk, 0x3dc bytes.
  * Called on the signpost (`c` is a daObjTatefuda_c *, the class that owns
- * 0x020bb23c..0x020bc240; see include/daObjTatefuda_c.h) once a player has
+ * see include/daObjTatefuda_c.h) once a player has
  * started talking to it; the player is c->mTalkingPlayer.
  *
  * The message ID is the low 16 bits of the sign's param1 (param1 == 0xffff
@@ -790,12 +789,12 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
     SetState(STATE_CARRIED);
 }
 
-/* daObjTatefuda_c::Kill() at ov002 0x020bb3b8, 0x74 bytes -- vtable slot 31.
+/* daObjTatefuda_c::Kill(), 0x74 bytes -- vtable slot 31.
  *
- * ATTRIBUTED BY THE VTABLE. _ZTV15daObjTatefuda_c (ov002 0x02109af8, and the same
- * address as _ZTV15daObjTatefuda_c) carries 0x020bb3b8 at vtable + 0x7c, which
+ * ATTRIBUTED BY THE VTABLE. _ZTV15daObjTatefuda_c (and the same
+ * address as _ZTV15daObjTatefuda_c) carries daObjTatefuda_c::Kill at vtable + 0x7c, which
  * is slot 31, while _ZTV10dBgActor_c carries _ZN10dBgActor_c4KillEv at the same slot
- * and both tables carry dActor_c's 0x020100dc at slot 30. So this is this class's
+ * and both tables carry dActor_c's at slot 30. So this is this class's
  * own override of the one virtual dBgActor_c adds. Read out of
  * config/arm9/overlays/ov002/relocs.txt.
  *
@@ -831,9 +830,9 @@ void daObjTatefuda_c::Kill()
     Reset();
 }
 
-/* daObjTatefuda_c::OnHitByMegaChar -- vtable slot 27, ov002 0x020bb374.
- * reloc: _ZTV15daObjTatefuda_c+0x6c -> 0x020bb374, _ZTV10dBgActor_c+0x6c ->
- * 0x02010130 (different, real override).
+/* daObjTatefuda_c::OnHitByMegaChar -- vtable slot 27.
+ * reloc: _ZTV15daObjTatefuda_c+0x6c -> daObjTatefuda_c::OnHitByMegaChar, _ZTV10dBgActor_c+0x6c ->
+ * (different, real override).
  *
  * SIGNATURE FROM include/dActor_c.h's OWN SLOT 27, `virtual void
  * OnHitByMegaChar(daPly_c &player)` -- `int` until daObjPile_c::OnHitByMegaChar
@@ -849,9 +848,9 @@ void daObjTatefuda_c::OnHitByMegaChar(daPly_c &player) {
     mAngle.y = mPrevAngle.y;
 }
 
-/* daObjTatefuda_c::OnGroundPounded -- vtable slot 21, ov002 0x020bb27c.
- * reloc: _ZTV15daObjTatefuda_c+0x54 -> 0x020bb27c, _ZTV10dBgActor_c+0x54 ->
- * 0x02010148 (different, real override).
+/* daObjTatefuda_c::OnGroundPounded -- vtable slot 21.
+ * reloc: _ZTV15daObjTatefuda_c+0x54 -> daObjTatefuda_c::OnGroundPounded, _ZTV10dBgActor_c+0x54 ->
+ * (different, real override).
  *
  * include/dActor_c.h's own slot 21 supplies the signature -- `void`, the
  * tree-wide fix from daObjPile_c::OnGroundPounded (36bc6d1df).
@@ -891,9 +890,9 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* daObjTatefuda_c::OnAttacked1 -- vtable slot 22, ov002 0x020bb23c.
- * reloc: _ZTV15daObjTatefuda_c+0x58 -> 0x020bb23c, _ZTV10dBgActor_c+0x58 ->
- * 0x02010144 (different, real override).
+/* daObjTatefuda_c::OnAttacked1 -- vtable slot 22.
+ * reloc: _ZTV15daObjTatefuda_c+0x58 -> daObjTatefuda_c::OnAttacked1, _ZTV10dBgActor_c+0x58 ->
+ * (different, real override).
  *
  * include/dActor_c.h's own slot 22 supplies the signature -- still `int`,
  * unlike slots 21/24/27 (see 36bc6d1df).
@@ -909,7 +908,6 @@ void daObjTatefuda_c::OnAttacked1(dActor_c &other) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 5 -- AttachToHolder, 0x020bb060, size 0x1dc */
 /* -------------------------------------------------------------------------- */
 /* Put the sign on its holder (Behavior's step 2 and Render both call this).
  * `body` is the holder's current body dExtAnmModel_c, from the shared helper
@@ -971,7 +969,6 @@ void daObjTatefuda_c::AttachToHolder() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- RebuildModelMatrix, 0x020bafc0, size 0xa0 */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types */
 /* Rebuild the model matrix from the sign's own position and angles: a

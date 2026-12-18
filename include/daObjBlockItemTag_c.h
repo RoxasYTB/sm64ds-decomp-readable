@@ -6,7 +6,7 @@
 /* The cartridge RTTI names this class daObjBlockItemTag_c. daObjBlockItemTag_c is the
  * readable compatibility spelling already carried by all configured virtuals.
  * Its __si_class_type_info record names dActor_c as the sole direct base at
- * offset zero, and the 31-slot table at 0x02108c18 has exactly the same extent
+ * offset zero, and the 31-slot table has exactly the same extent
  * as dActor_c. Only slots 0, 3, 6, 16 and 17 are overridden.
  *
  * Four adjacent factories independently allocate 0xdc bytes, call dActor_c's

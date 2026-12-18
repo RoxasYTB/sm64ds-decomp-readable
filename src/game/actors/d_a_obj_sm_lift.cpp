@@ -1,15 +1,15 @@
 //cpp
 /* Production translation unit for ov018/daObjSm_Lift_c.
- * 11 function(s), .text 0x021111a0..0x02111848. Cool, Cool Mountain's ski lift
+ * 11 function(s). Cool, Cool Mountain's ski lift
  * (SM_LIFT): it follows a path and turns when a mega mushroom hits it.
  *
- * NAME: _ZTS14daObjSm_Lift_c is "14daObjSm_Lift_c" at ov018 0x02113894; _ZTI
- * at 0x02113888 reads [__si_class_type_info, that string, _ZTI10dBgActor_c].
+ * NAME: _ZTS14daObjSm_Lift_c is "14daObjSm_Lift_c"; _ZTI
+ * reads [__si_class_type_info, that string, _ZTI10dBgActor_c].
  * The tree previously called the class SkiLift (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x021111a0), D0
- * (0x021111e4), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  *
  * Notes:
@@ -19,7 +19,7 @@
  * - AngleDiff, Vec3_Sub, Vec3_MulScalar and Math_Function_0203b14c are arm9 C helpers no header declares yet.
  * The file ends with the mesh-collider hook HandlePlayerContact, the
  * veneer StoodOnCallback that InitResources installs, and the registry
- * factory daObjSm_Lift_c_classInit (0x02111818).
+ * factory daObjSm_Lift_c_classInit.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */

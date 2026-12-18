@@ -3,10 +3,10 @@
 
 #include "types.h"
 
-/* daObjKey_c derives from dEnemyBase_c: _ZTI10daObjKey_c at 0x02132b4c is an
+/* daObjKey_c derives from dEnemyBase_c: _ZTI10daObjKey_c is an
  * __si_class_type_info naming _ZTI12dEnemyBase_c. The destructor
  * _ZN10daObjKey_cD1Ev destroys each typed member below, and
- * daObjKey_c_classInit_OBJ_KEY (0x02132828, historical alias Key_Spawn)
+ * daObjKey_c_classInit_OBJ_KEY (historical alias Key_Spawn)
  * constructs the same types at the same offsets:
  *
  *     0x114 dExtAnmModel_c     0x64    -> 0x178
@@ -17,7 +17,7 @@
  *
  * The first own field is at 0x110, a pointer to the daPly_c collecting the key.
  * The factory calls fBase_c::operator new(0x470), so sizeof is 0x470. It backs
- * the OBJ_KEY registry profile, whose descriptor at 0x02132b68 is
+ * the OBJ_KEY registry profile, whose descriptor is
  * reconstructed as g_profile_OBJ_KEY; the factory and profile spellings are
  * reconstructed names, not recovered symbols.
  */
@@ -63,16 +63,16 @@ struct daObjKey_c : dEnemyBase_c {
     int Render();
 
     /* Coined names. The three states are reached only through the state table. */
-    void StateFlyToCenter();            /* 0x021311c0, kind 3 */
-    void StateStarJump();               /* 0x0213162c, kind 7 */
-    void StateDrop();                   /* 0x02131b18, the other six kinds */
-    void UpdateModelTransform();        /* 0x02131f54 */
+    void StateFlyToCenter();            /* kind 3 */
+    void StateStarJump();               /* kind 7 */
+    void StateDrop();                   /* the other six kinds */
+    void UpdateModelTransform();
 
     /* The address is the method name. The actor was the first parameter. */
-    void AimArcTo(Vector3 *target, int height);            /* 0x02130fb4 */
-    void SetCollectAnim(int anim);                    /* 0x0213115c */
-    void CollectLastKey(daPly_c &player);             /* 0x02131dcc */
-    void StartCollect(daPly_c &player);             /* 0x02131df4 */
+    void AimArcTo(Vector3 *target, int height);
+    void SetCollectAnim(int anim);
+    void CollectLastKey(daPly_c &player);
+    void StartCollect(daPly_c &player);
 };
 
 typedef char daObjKey_c_size_must_be_0x470[sizeof(daObjKey_c) == 0x470 ? 1 : -1];

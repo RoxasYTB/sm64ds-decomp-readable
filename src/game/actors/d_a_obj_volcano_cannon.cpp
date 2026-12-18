@@ -2,15 +2,15 @@
 /**
  * Lethal Lava Land's volcano flame (daObj_volcanoCannon_c).
  *
- * .text 0x021125e0..0x02112950, immediately after daObjFlMaruta_c.
+ * immediately after daObjFlMaruta_c.
  * CheckPlayerHit burns Mario; ExecuteFly and EnterFly are the one state's
  * behavior and init, bound by the member-pointer constants
  * sVolcanoCannonExecuteFlyPmf and sVolcanoCannonEnterFlyPmf.
  *
- * _ZTS21daObj_volcanoCannon_c 0x02114440. _ZTI21daObj_volcanoCannon_c
- * 0x02114434. _ZTV21daObj_volcanoCannon_c 0x0211447c.
- * Key function is the out-of-line destructor: D1 at 0x021125e0, D0 at
- * 0x02112610, under defer_codegen off. D2 is not in the ROM.
+ * _ZTS21daObj_volcanoCannon_c. _ZTI21daObj_volcanoCannon_c
+ * _ZTI21daObj_volcanoCannon_c. _ZTV21daObj_volcanoCannon_c.
+ * Key function is the out-of-line destructor: D1, D0 at
+ * daObj_volcanoCannon_c::~daObj_volcanoCannon_c, under defer_codegen off. D2 is not in the ROM.
  */
 
 #include "SpawnInfo.h"

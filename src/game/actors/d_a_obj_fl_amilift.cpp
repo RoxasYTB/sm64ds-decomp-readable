@@ -1,17 +1,17 @@
 //cpp
-/* daObjFl_Amilift_c: a platform that rides a path, ov064 0x02117978..0x02118020,
+/* daObjFl_Amilift_c: a platform that rides a path,,
  * 14 functions. It walks between the nodes of a PathPtr, sinks a little while
  * the player stands on it and bobs on a sine table.
  *
  * ROM name from _ZTS17daObjFl_Amilift_c. Vtable _ZTV17daObjFl_Amilift_c
- * at 0x0211bc68. The run ends with the touch helper OnStoodOn, the
+ * The run ends with the touch helper OnStoodOn, the
  * collision callback StoodOnCallback and the registry factory
  * daObjFl_Amilift_c_classInit.
  *
  * STATES: mState indexes a three-entry table of pointers-to-member at
  * sFlAmiliftStates, filled by ov064's __sinit from the constants at
- * 0x0211bc0c, 0x0211bc14 and 0x0211bc1c (the ROM words are, in order,
- * 0x02117c24, 0x02117bdc, 0x02117b8c):
+ * @107, @108 and @109 (the ROM words are, in order,
+ * daObjFl_Amilift_c::StateWait, daObjFl_Amilift_c::StateForward, daObjFl_Amilift_c::StateBackward):
  *
  *     0  StateWait      wait for the player, 20 frames, then walk forward
  *     1  StateForward   walk forward; at the last node switch to 2

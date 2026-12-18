@@ -40,9 +40,9 @@ extern "C" {
 extern struct VecFx32 data_ov002_0210af00;
 extern const struct VecFx32 sMascotWalkerOffset;
 extern Vector3 data_020755d4;
-extern Vector3 data_ov009_02113d8c[];
-extern Vector3 data_ov009_02113de0[];
-extern Vector3 data_ov009_02113e34[];
+extern Vector3 sMcWaterWaterfallPositions[];
+extern Vector3 sMcWaterVsWaterfallPositions[];
+extern Vector3 sMcWaterLoweredWaterfallPositions[];
 extern int sWlPoleliftColliderOffset[3];
 extern struct CylinderOffset sKingDonketuCylinderOffset;
 extern struct MantaCylinderOffset sMantaHurtOffset;

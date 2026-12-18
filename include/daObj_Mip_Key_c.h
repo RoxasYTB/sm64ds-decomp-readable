@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* ROM RTTI at ov085:0x02130194 identifies dEnemyBase_c as the base.
+/* ROM RTTI identifies dEnemyBase_c as the base.
  * Constructor/destructor calls place dExtSimpleModel_c at 0x110 and dExtShadowModel_c at 0x160;
  * the factory allocates 0x1a0 bytes. */
 
@@ -28,7 +28,7 @@ struct daObj_Mip_Key_c : dEnemyBase_c {
     s32 unk_190;                    /* 0x190 */
     s32 mTalkState;                 /* 0x194 */
     s32 mWaitForTalk;               /* 0x198 */
-    s32 unk_19c;                    /* 0x19c */
+    s32 mKeyKind;                    /* 0x19c */
 
     /* --- vtable --- */
     virtual ~daObj_Mip_Key_c();

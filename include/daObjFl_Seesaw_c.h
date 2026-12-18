@@ -4,7 +4,7 @@
 #include "types.h"
 #include "dBgActor_c.h"
 
-/* daObjFl_Seesaw_c is proven by _ZTS at ov022 0x02113ffc, the factory's
+/* daObjFl_Seesaw_c is proven by _ZTS, the factory's
  * allocation size (0x324) and a vtable that only redeclares the slots
  * below. mSwingStep sits at 0x31e, in dBgActor_c's tail padding. */
 struct daObjFl_Seesaw_c : dBgActor_c {

@@ -4,7 +4,7 @@
  * the power-star model (gPowerStarModelFile, file 0x8015) and StateStarJump; 3
  * uses StateFlyToCenter; the other six kinds are StateDrop.
  *
- * The TU is the whole of ov089's .text, 0x02130f00..0x02132880: the destructor
+ * The TU is the whole of ov089's: the destructor
  * (key function) first, the helpers, the three states, the virtuals, then
  * both factories. __sinit_ov089_021328d4, which fills the state table, stays
  * its own .init file.
@@ -12,7 +12,7 @@
  * Known limits:
  * - StateDrop: mWithMeshClsn.UpdateContinuous() is the same size (0x2b4) but
  *   the reloc target is _ZN10dBgCh_Actr16UpdateContinuousEv. The ROM calls the
- *   veneer at arm9:0x020383fc.
+ * veneer.
  * - StartCollect: one control arm (mState != 7) size 0x110 -> 0xe8
  *   (-0x28). The ROM has both copies.
  * - LoadKeyModels / UnloadKeyModels are C by necessity: daDoor_c, daPly_c and the
@@ -26,8 +26,8 @@
  *   cast stays.
  *
  * leftovers:
- * - SetCollectAnim, CollectLastKey and StartCollect are
- *   members under those addresses; the cartridge records no names for them.
+ * - SetCollectAnim, CollectLastKey and StartCollect are descriptive names;
+ *   the cartridge records none for them.
  * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
  *   kind, and daDoor_c, daPly_c and the bosses call them by name.
  * - StartEndingFly stays a call into ov002.
@@ -139,7 +139,7 @@ typedef void (daObjKey_c::*StateFunc)();
 struct ObjKeyStateTable {
     StateFunc slots[8];
     /* Section-alignment fill: retail BSS runs 0x14 bytes past the eighth
-     * slot, to the section end at 0x02132d40. The constructor never stores
+     * slot, to the section end. The constructor never stores
      * here. */
     u8 tailFill[0x14];
 
@@ -181,8 +181,8 @@ extern int data_0209cef0;
 /* The collect animations, by mAnimID. */
 extern AnimFile *const sKeyAnimationFiles[];
 /* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
-   overlays, and ov055 is the one that names 0x02111b68 unambiguous kind:bss
-   (the func_ov002_020e3e00 precedent for its neighbours 0x02111b64/6c). */
+   overlays, and ov055 is the one that names unambiguous kind:bss
+   (the func_ov002_020e3e00 precedent for its neighbours/6c). */
 extern int data_ov055_02111b68;
 }
 extern void func_02012694(unsigned int id, const Vector3 *pos);
@@ -229,7 +229,7 @@ void daObjKey_c::AimArcTo(Vector3 *target, int height) {
     mPrevAngle.y = Vec3_HorzAngle(&mPos, target);
 }
 
-/* UnloadKeyModels, 0x021310cc */
+/* UnloadKeyModels, */
 /* daDoor_c, daPly_c and the bosses that drop a key call these two by name. */
 void UnloadKeyModels(int kind) {
     if (kind >= 8)
@@ -240,7 +240,7 @@ void UnloadKeyModels(int kind) {
     sKeyModelFiles[kind]->Release();
 }
 
-/* LoadKeyModels, 0x02131114 */
+/* LoadKeyModels, */
 void LoadKeyModels(int kind) {
     ModelFile *extra;
     if (kind >= 8)

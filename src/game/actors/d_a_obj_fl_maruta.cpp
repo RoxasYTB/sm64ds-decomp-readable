@@ -2,15 +2,15 @@
 /**
  * Lethal Lava Land's rolling log (daObjFlMaruta_c).
  *
- * .text 0x02112498..0x021125e0. The volcano flame is the next unit,
+ * The volcano flame is the next unit,
  * src/game/actors/d_a_obj_volcano_cannon.cpp, and does not share a function
- * with this one. The 0x80-byte vtable ends at 0x02114424; the two words
+ * with this one. The 0x80-byte vtable ends; the two words
  * there are the flame's state handlers, not slots of this vtable.
  *
- * _ZTS15daObjFlMaruta_c 0x0211436c. _ZTI15daObjFlMaruta_c 0x02114344,
- * one base daObjMaruta_c at 0x02114350. _ZTV15daObjFlMaruta_c 0x021143a4.
- * Key function is the out-of-line destructor: D1 at 0x02112498, D0 at
- * 0x021124e8, under defer_codegen off. D2 is not in the ROM.
+ * _ZTS15daObjFlMaruta_c. _ZTI15daObjFlMaruta_c,
+ * one base daObjMaruta_c. _ZTV15daObjFlMaruta_c.
+ * Key function is the out-of-line destructor: D1, D0 at
+ * daObjFlMaruta_c::~daObjFlMaruta_c, under defer_codegen off. D2 is not in the ROM.
  */
 
 #include "SpawnInfo.h"

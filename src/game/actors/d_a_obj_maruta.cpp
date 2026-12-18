@@ -2,8 +2,8 @@
 /* daObjMaruta_c -- the abstract base of the two rolling logs, and the shared
  * implementation both of them forward to.
  *
- * Licensed .text run: ov080 0x02126fbc .. 0x0212766c, the two destructor
- * variants (D0 0x02126fbc, D1 0x02127014) and then eight methods.
+ * Licensed.text run:, the two destructor
+ * variants and then eight methods.
  *
  * The file is in ROM order under `#pragma defer_codegen off`, with the two
  * destructor forcers first. include/daObjMaruta_c.h keeps the destructor in
@@ -43,7 +43,7 @@ extern "C" int AngleDiff(int a, int b);
 
 
 /* -------------------------------------------------------------------------- */
-/* ROM 0x02126fbc (D0, size 0x58) and 0x02127014 (D1, size 0x44)              */
+/* ROM daObjMaruta_c::~daObjMaruta_c (D0, size 0x58) and daObjMaruta_c::~daObjMaruta_c (D1, size 0x44) */
 /* -------------------------------------------------------------------------- */
 /* No source here: both destructor variants come from the ONE inline body in
  * include/daObjMaruta_c.h, which daObjFlMaruta_c and daObjHmMaruta_c need
@@ -77,7 +77,6 @@ void daObjMaruta_c::OnHitByMegaChar(daPly_c &player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 1 -- 0x02127094, size 0x48 */
 /* -------------------------------------------------------------------------- */
 void daObjMaruta_c::UpdateModelTransform() {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
@@ -87,7 +86,6 @@ void daObjMaruta_c::UpdateModelTransform() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 2 -- CleanupResourcesFrom, 0x021270dc, size 0x48 */
 /* -------------------------------------------------------------------------- */
 int daObjMaruta_c::CleanupResourcesFrom(ResourceDescriptor *arg) {
     if (mMeshCollider.IsEnabled())
@@ -110,7 +108,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- UpdateRolling, 0x0212714c, size 0x360 */
 /* -------------------------------------------------------------------------- */
 int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     Vector3 offset;
@@ -214,7 +211,6 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 5 -- InitResourcesFrom, 0x021274ac, size 0xe0 */
 /* -------------------------------------------------------------------------- */
 int daObjMaruta_c::InitResourcesFrom(ResourceDescriptor *arg) {
     struct Vector3 d;
@@ -239,7 +235,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 6 -- 0x0212758c, size 0xcc */
 /* -------------------------------------------------------------------------- */
 /* If the other actor's actorID is PLAYER (0xbf), copy its mPos into mHitPos,
    arm mHitByPlayer / mHitTimer, and shove that actor along mAngle.y by half
@@ -260,7 +255,6 @@ void daObjMaruta_c::HandlePlayerContact(dActor_c *other) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 7 -- 0x02127658, size 0x14 */
 /* -------------------------------------------------------------------------- */
 /* Arg-shifting tail-call veneer, handed to the dBgW at mMeshCollider by
    InitResourcesFrom above. Drops the first argument and forwards the next

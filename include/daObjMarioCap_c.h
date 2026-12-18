@@ -28,7 +28,7 @@
  *
  * THE 0x3d0 MEMBER IS dCapIcon_c (the CapIcon compatibility spelling), whose
  * ROM RTTI and two-slot vtable identify its constructor/destructor at
- * 0x020ab3c4 / 0x020ab3a0. It is the same member dCapEnemy_c holds at 0x164.
+ * It is the same member dCapEnemy_c holds at 0x164.
  * Left as padding the destructor emits a short chain and comes out a different
  * SIZE, which reads as `999 word(s) differ` and looks like a total failure
  * rather than one missing member.
@@ -36,8 +36,8 @@
  * SIZE 0x410, the literal in daObjMarioCap_c_classInit's fBase_c::operator new. CapIcon is 0x1c, so
  * 0x3d0 + 0x1c = 0x3ec closes onto the scalars below it.
  *
- * This class used to be named WaterfallMist; RTTI ov002:0x021095ac names
- * 15daObjMarioCap_c at vtable 0x021095f0, and the waterfall name belongs to
+ * This class used to be named WaterfallMist; RTTI _ZTI15daObjMarioCap_c names
+ * 15daObjMarioCap_c at vtable, and the waterfall name belongs to
  * daObjWaterfall_c.
  */
 struct daObjMarioCap_c : dEnemyBase_c {
@@ -127,8 +127,8 @@ struct daObjMarioCap_c : dEnemyBase_c {
        (1.0) at 0x200 a frame while mScale.x chases it at 0x400 a frame. */
     s32 mPopScale;                              /* 0x40c */
 
-    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 at 0x020b6f18 below
-       D0 at 0x020b6f68 and carries no D2, which is exactly what mwccarm 2004
+    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 below
+       D0 and carries no D2, which is exactly what mwccarm 2004
        emits for an inline destructor; an out-of-line one emits D2/D0/D1 in the
        wrong order plus a homeless D2. The typed member list below makes the
        empty body own the dCapIcon_c, dExtShadowModel_c, dExtAnmModel_c, dBgCh_Actr and
@@ -148,7 +148,7 @@ struct daObjMarioCap_c : dEnemyBase_c {
     int InitResources();
     int Render();
     void OnPendingDestroy();
-    void OnTurnIntoEgg(daPly_c &player); /* slot 19, ov002 0x020b81e0 */
+    void OnTurnIntoEgg(daPly_c &player); /* slot 19, daObjMarioCap_c::OnTurnIntoEgg */
 
     /* param1, the spawn word; defined inline in d_a_obj_mario_cap.cpp. */
     u32 GetParam1() const;

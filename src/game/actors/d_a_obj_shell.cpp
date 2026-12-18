@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov064/daObjShell_c.
- * 8 function(s), .text 0x0211a930..0x0211adb0.
+ * 8 function(s).
  *
  * The giant clams of Jolly Roger Bay and the sunken ship (profile OBJ_SHELL).
  * A clam idles shut; once its state timer passes 150 frames and the player is
@@ -9,17 +9,16 @@
  * anything it touches carrying the player's actor ID is hurt for 2.
  *
  * What the cartridge proves:
- *   _ZTS  ov064 0x0211c594  "12daObjShell_c"
- *   _ZTI  ov064 0x0211c588  __si_class_type_info; one direct base, dActor_c
- *                           at arm9:0x0208e390, at offset zero
- *   _ZTV  ov064 0x0211c5c8  the address point; 31 slots, the same extent as
+ * _ZTS _ZTS12daObjShell_c "12daObjShell_c"
+ * _ZTI _ZTI12daObjShell_c __si_class_type_info; one direct base, dActor_c
+ * at offset zero
+ * _ZTV _ZTV12daObjShell_c the address point; 31 slots, the same extent as
  *                           dActor_c, with 0, 3, 6, 9, 16 and 17 overridden
- *   profile ov064 0x0211c5a4  g_profile_OBJ_SHELL, whose factory word is
- *                           daObjShell_c_classInit at 0x0211ad70
+ * profile g_profile_OBJ_SHELL, whose factory word is
  *   size  0x174             the literal the factory hands operator new
  * The RTTI name is the ROM's own; no class name here is coined.
  *
- * The TU is the contiguous run 0x0211a930..0x0211adb0 ending this overlay's
+ * The TU is the contiguous run ending this overlay's
  * .text: daObjTbox_c stops on its left edge, and every function inside is a
  * daObjShell_c member, its factory or its own unnamed helper.
  *
@@ -32,7 +31,7 @@
  * What stays:
  * - func_0201267c is still a linker name; it is the positional-sound entry
  *   point both state transitions use.
- * - the three file handles at 0x0211c9bc/0x0211c9c4/0x0211c9cc are defined at
+ * - the three file handles are defined at
  *   the end of this file. Their constructors are not written out here.
  * - Behavior's hurtFrom is an int[3] handed to Hurt as a Vector3. Declaring
  *   it as a Vector3 in the frame struct changes the codegen.
@@ -69,7 +68,7 @@ extern AnimFile gObjShellOpenAnimationFile;
 
 /* Reconstructed source-style name: the cartridge proves daObjShell_c through
  * RTTI, allocation size and vtable identity, and the OBJ_SHELL profile at
- * 0x0211c5a4 takes this function's address as its factory slot; later EAD
+ * g_profile_OBJ_SHELL takes this function's address as its factory slot; later EAD
  * lineage supplies the classInit spelling. The exact original spelling is not
  * preserved. Historical alias: Clam_Spawn.
  *
@@ -91,7 +90,7 @@ daObjShell_c *daObjShell_c_classInit() {
 }
 
 /* Both animations are loaded, then the model; the clam starts on the idle
- * animation at 0x0211c9bc. The cylinder is 0x64000 in both radius and height.
+ * animation. The cylinder is 0x64000 in both radius and height.
  */
 int daObjShell_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gObjShellOpenAnimationFile);
@@ -213,7 +212,7 @@ void daObjShell_c::UpdateModelTransform() {
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* The destructors (D0 0x0211a968, D1 0x0211a930) are not written here on
+/* The destructors are not written here on
  * purpose. The inline `~daObjShell_c() {}` in the header is
  * the whole source of both variants: from an inline body mwccarm emits D1 and
  * then D0 -- the cartridge's own order -- and no leaf D2. Written out of line

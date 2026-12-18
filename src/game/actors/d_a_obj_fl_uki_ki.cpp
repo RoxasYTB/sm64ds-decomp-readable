@@ -6,9 +6,9 @@
  * a sine term every frame, and re-syncs the mesh collider when it is in
  * range.
  *
- * ROM: ov022, 7 functions, .text 0x02112130..0x02112380. daObjFl_UkiKi_c is
- * the cartridge's RTTI spelling: _ZTS at ov022 0x021141b8 is the byte string
- * "15daObjFl_UkiKi_c", and _ZTI at 0x021141ac reads
+ * ROM: ov022, 7 functions. daObjFl_UkiKi_c is
+ * the cartridge's RTTI spelling: _ZTS is the byte string
+ * "15daObjFl_UkiKi_c", and _ZTI reads
  * [__si_class_type_info+8, that string, _ZTI10dBgActor_c].
  *
  * The destructor is this class's key function, so this TU also emits
@@ -19,11 +19,11 @@
  * and defined inline and empty in the class header (see that file for why),
  * so there is deliberately no destructor text in this .cpp.
  *
- * The factory is part of this run: daObjFl_UkiKi_c_classInit at 0x02112350
+ * The factory is part of this run: daObjFl_UkiKi_c_classInit
  * abuts the member run with a zero gap on both sides. ov022's previous
- * function is daObjFl_Ukiyuka_c's classInit ending exactly at 0x02112130, and
- * the next is daObjFl_Fall_Block_cD1Ev starting exactly at 0x02112380, so the
- * whole 0x02112130..0x02112380 window is this class's and nothing unlabelled
+ * function is daObjFl_Ukiyuka_c's classInit ending exactly, and
+ * the next is daObjFl_Fall_Block_cD1Ev starting exactly, so the
+ * whole window is this class's and nothing unlabelled
  * sits at either edge. The
  * ROM bytes allocate 0x328, call dBgActor_c's ctor and store
  * &_ZTV15daObjFl_UkiKi_c[2] -- exactly what `new daObjFl_UkiKi_c()` compiles
@@ -38,7 +38,7 @@
  * - data_ov064_0211ba6c is the CLPS block, in overlay .data this TU does not
  *   own.
  * - g_profile_FL_UKI_KI, the FL_UKI_KI registry row that names this factory,
- *   is ov022 .data at 0x021141cc and lives outside this TU.
+ * is ov022.data and lives outside this TU.
  */
 
 #include "daObjFl_UkiKi_c.h"
@@ -53,7 +53,7 @@ struct CLPS_Block;
 enum daObjFl_UkiKi_c_AssetId { ASSET_FL_UKI_KI_BMD = 0x0612, ASSET_FL_UKI_KI_KCL = 0x0613 };
 
 /* This TU's two file handles, in the order the retail initializer
- * (0x02112f78) builds them. */
+ * builds them. */
 ModelFile FloatingFloorLllBig_ModelFile(ASSET_FL_UKI_KI_BMD);
 ClsnFile FloatingFloorLllBig_ClsnFile(ASSET_FL_UKI_KI_KCL);
 

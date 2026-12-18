@@ -1,8 +1,8 @@
 //cpp
 /* Tiny-Huge Island's square path lift (actor 175, EMM_YUKA),
- * .text 0x02111440..0x02111830. The out-of-line destructor is the key
+ * The out-of-line destructor is the key
  * function, so this TU emits _ZTV/_ZTI/_ZTS14daObjEmmYuka_c: _ZTS is
- * "14daObjEmmYuka_c" at ov052 0x021125b8 and _ZTI at 0x021125ac reads
+ * "14daObjEmmYuka_c" and _ZTI reads
  * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
  * previously called the class SquarePathLift (coined; vtable address
  * only). #pragma defer_codegen off lays .text down in source order.

@@ -1,7 +1,7 @@
 //cpp
 /* daObjClock_c -- clock-painting hands (ov013, 9 functions).
- * ROM run 0x021113bc..0x021116ac; .data 0x021121a4..0x0211227c
- * (_ZTI/_ZTS, g_profile_CLOCK_LONG/SHORT, _ZTV at 0x02112200).
+ * ROM run;
+ * (_ZTI/_ZTS, g_profile_CLOCK_LONG/SHORT, _ZTV).
  * CLOCK_PAINTING_HAND_SHORT (292) and _LONG (293) share this class.
  * Source order is reverse ROM order (2004/b56 emits .text back to front);
  * the destructor pair at the end is the one exception, because the
@@ -63,8 +63,8 @@ enum {
 
 /* ONE CLASS, TWO PROFILES. Both factories install the same vtable and the
  * same 0x128 allocation. They cannot share one C name: the EAD spelling
- * would be daObjClock_c_classInit for both. CLOCK_SHORT at 0x02090230 and
- * CLOCK_LONG at 0x0208ffa8 are the ROM debug strings. */
+ * would be daObjClock_c_classInit for both. CLOCK_SHORT and
+ * CLOCK_LONG are the ROM debug strings. */
 daObjClock_c *daObjClock_c_classInit_CLOCK_LONG() {
     return new daObjClock_c();
 }
@@ -73,8 +73,8 @@ daObjClock_c *daObjClock_c_classInit_CLOCK_SHORT() {
     return new daObjClock_c();
 }
 
-/* The two actor profiles. Source order is CLOCK_LONG (0x021121c0) then
- * CLOCK_SHORT (0x021121dc). */
+/* The two actor profiles. Source order is CLOCK_LONG then
+ **/
 extern "C" SpawnInfo<daObjClock_c> g_profile_CLOCK_LONG = {
     daObjClock_c_classInit_CLOCK_LONG,
     ACTOR_CLOCK_LONG,

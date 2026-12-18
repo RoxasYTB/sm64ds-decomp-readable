@@ -1,18 +1,17 @@
 //cpp
 /* daObjClockHuriko_c -- the swinging pendulum inside the clock painting.
  * ov013/daObjClockHuriko_c, one genuine translation unit, 8 functions,
- * .text 0x021111a0..0x021113bc.
  *
  * ov013 is the clock painting overlay (not TTC / ov065): CLOCK_PAINTING_PENDULUM
  * (294) is this class; CLOCK_PAINTING_HAND_SHORT (292) and
  * CLOCK_PAINTING_HAND_LONG (293) share the sibling daObjClock_c.
  *
  * THE CLASS NAME COMES OUT OF THE CARTRIDGE. The vtable header at ov013
- * 0x02112120 is {0, 0x021120e0}. That _ZTI is three words --
- * {0x0209a764, 0x021120ec, 0x0208e390} -- whose first word is
+ * is {0, _ZTI18daObjClockHuriko_c}. That _ZTI is three words --
+ * {, _ZTS18daObjClockHuriko_c,} -- whose first word is
  * __si_class_type_info's vtable+8; whose second points at the length-prefixed
  * mangled string "18daObjClockHuriko_c"; and whose third names the DIRECT BASE,
- * 0x0208e390 = _ZTI8dActor_c.
+ * = _ZTI8dActor_c.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
  * emits one .text section per function, in the REVERSE of source order, so
@@ -22,14 +21,6 @@
  * order with no homeless D2.
  *
  * Members, in ROM address order:
- *   [0] 0x021111a0  daObjClockHuriko_c::~daObjClockHuriko_c  (D1)
- *   [1] 0x021111d0  daObjClockHuriko_c::~daObjClockHuriko_c  (D0)
- *   [2] 0x02111214  daObjClockHuriko_c::CleanupResources
- *   [3] 0x02111238  daObjClockHuriko_c::UpdateModelTransform
- *   [4] 0x02111280  daObjClockHuriko_c::Render
- *   [5] 0x021112a8  daObjClockHuriko_c::Behavior
- *   [6] 0x0211133c  daObjClockHuriko_c::InitResources
- *   [7] 0x02111384  daObjClockHuriko_c_classInit  (factory, actor 294)
  *
  * Notes:
  * - gC2HurikoModelFile is the pendulum model's SharedFilePtr; this TU's
@@ -37,7 +28,6 @@
  * - Matrix4x3_FromRotationZXYExt stays a local C extern; no shared header
  *   declares it.
  * - UpdateModelTransform is the same model-matrix rebuild as the sibling
- *   daObjClock_c::UpdateModelTransform (ov013 0x02111430).
  * - g_profile_CLOCK_HURIKO is this file's profile, next to the class typeinfo.
  */
 
@@ -66,7 +56,7 @@ daObjClockHuriko_c *daObjClockHuriko_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 // recovered name: daObjClockHuriko_c::InitResources
-/* daObjClockHuriko_c::InitResources -- vtable slot 0, ov013 0x0211133c.
+/* daObjClockHuriko_c::InitResources -- vtable slot 0.
  * A REAL MEMBER ON PURPOSE: the destructor is inline in the header, so this
  * class's key function is its first declared non-inline virtual. */
 s32 daObjClockHuriko_c::InitResources() {
@@ -79,7 +69,7 @@ s32 daObjClockHuriko_c::InitResources() {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* daObjClockHuriko_c::Behavior -- vtable slot 6, ov013 0x021112a8. The
+/* daObjClockHuriko_c::Behavior -- vtable slot 6. The
  * pendulum swings while gNextSublevel is not positive: the swing
  * speed reverses at each end of the arc, the angle integrates it, and the tick
  * sound plays as the speed passes +-0x10.
@@ -105,7 +95,7 @@ s32 daObjClockHuriko_c::Behavior() {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* daObjClockHuriko_c::Render -- vtable slot 9, ov013 0x02111280. */
+/* daObjClockHuriko_c::Render -- vtable slot 9. */
 s32 daObjClockHuriko_c::Render() {
     mModel.Render(0);
     return 1;
@@ -125,7 +115,7 @@ void daObjClockHuriko_c::UpdateModelTransform() {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* daObjClockHuriko_c::CleanupResources -- vtable slot 3, ov013 0x02111214.
+/* daObjClockHuriko_c::CleanupResources -- vtable slot 3.
  * Releases the one shared file the painting holds; it never touches `this`. */
 s32 daObjClockHuriko_c::CleanupResources() {
     gC2HurikoModelFile.Release();
@@ -138,8 +128,8 @@ s32 daObjClockHuriko_c::CleanupResources() {
  * include/daObjClockHuriko_c.h -- there is deliberately no body here.
  *
  * Defining ~daObjClockHuriko_c() out of line HERE instead would break the TU
- * two ways: mwccarm would emit D0 at 0x021111d0's slot before D1 at
- * 0x021111a0's, reversing ROM order so objisolate refuses the entire TU, and
+ * two ways: mwccarm would emit D0's slot before D1 at
+ * daObjClockHuriko_c::~daObjClockHuriko_c's, reversing ROM order so objisolate refuses the entire TU, and
  * it would emit a third symbol, D2, which has no address anywhere in the
  * cartridge. See the vtable comment in the header.
  */

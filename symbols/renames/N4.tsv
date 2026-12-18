@@ -360,3 +360,12 @@ ov002	0x0210df74	data_ov002_0210df74	sMarioCapAnimState	state record {InitAnim, 
 ov002	0x0210df84	data_ov002_0210df84	sMarioCapTimedWaitState	state record {InitTimedWait, TimedWait}
 ov064	0x0211adc8	data_ov064_0211adc8	sFlCoinModelFiles	model handle per mType
 ov064	0x0211baac	data_ov064_0211baac	sFlCoinClpsBlock	CLPS block the mesh collider takes
+ov009	0x02113d8c	data_ov009_02113d8c	sMcWaterWaterfallPositions	the seven positions SpawnWaterfalls uses by default
+ov009	0x02113e34	data_ov009_02113e34	sMcWaterLoweredWaterfallPositions	SpawnWaterfalls table when gSaveBlock.file.flags2 bit 0x80000 is set (water 0x2c6000 lower)
+ov009	0x02113de0	data_ov009_02113de0	sMcWaterVsWaterfallPositions	SpawnWaterfalls table in VS mode
+ov102	0x0214e890	data_ov102_0214e890	sHatenaBlockStates	{enter, update} rows indexed by mState: Idle, Bouncing, Popped
+ov102	0x0214e8c0	data_ov102_0214e8c0	sHatenaBlockPrizeSpawners	spawner grid, row = content, column = hitter
+ov102	0x0214e870	data_ov102_0214e870	sHatenaBlockVsPrizeSpawners	VS_ITEM_BLOCK spawner row
+ov102	0x02149684	_Z19func_ov102_02149684P7Vector3P18daObjHatenaBlock_c	_Z16GetPrizeSpawnPosP7Vector3P18daObjHatenaBlock_c	writes the block's position 50 units up into dst
+ov064	0x0211c904	data_ov064_0211c904	sFlPuzzleStates	state table Behavior indexes by mState
+type	-	unk_19c	mKeyKind	param1 & 0xff, stored by the loose enter and read back as the key kind

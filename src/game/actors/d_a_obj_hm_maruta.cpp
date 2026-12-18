@@ -9,9 +9,9 @@
  * leaf and does the same with its own tables.
  *
  * NAME: daObjHmMaruta_c is the cartridge's RTTI spelling -- _ZTS at ov030
- * 0x02115a10 is the byte string "15daObjHmMaruta_c", _ZTI at 0x021159f8
+ * _ZTS15daObjHmMaruta_c is the byte string "15daObjHmMaruta_c", _ZTI
  * reads [__si_class_type_info+8, that string, _ZTI13daObjMaruta_c (ov022)],
- * and the typeinfo word of the vtable storage at 0x02115a40 points at that
+ * and the typeinfo word of the vtable storage points at that
  * _ZTI. The tree's earlier spelling, RollingLogTtm, was coined.
  *
  * THIS TU IS THE CLASS'S KEY-FUNCTION TU, so it also emits
@@ -22,15 +22,15 @@
  *
  * THE DESTRUCTOR is declared and defined inline and empty in
  * include/daObjHmMaruta_c.h, which puts the key function on Behavior and
- * makes the vtable's slots 16 and 17 emit D1 (0x0211155c) then D0
- * (0x021115ac) -- the cartridge order -- with no D2. There is deliberately
+ * makes the vtable's slots 16 and 17 emit D1 then D0
+ * -- the cartridge order -- with no D2. There is deliberately
  * no destructor text in this .cpp; both
  * variants score through that inline header definition.
  *
  * Written in reverse ROM order: mwccarm emits one .text section per
  * function, last-defined first. daObjHmMaruta_c_classInit (historical alias
- * RollingLogTtm_Spawn, folded in from fold-lane-c-0929, 0x0211164c..
- * 0x02111688) is highest and so comes first in source, ahead of
+ * RollingLogTtm_Spawn, folded in from fold-lane-c-0929, daObjHmMaruta_c_classInit..
+ * daMky_c::~daMky_c) is highest and so comes first in source, ahead of
  * InitResources.
  *
  * Note: the ov080 helpers keep their linker names and C linkage. They are
@@ -48,9 +48,9 @@ enum daObjHmMaruta_c_AssetId { ASSET_HM_MARUTA_BMD = 0x061a, ASSET_HM_MARUTA_KCL
 #include "ResourceDescriptor.h"
 
 /* The model/collision/CLPS triple InitResourcesFrom and CleanupResourcesFrom take.
- * ov030's copy: its three words relocate to 0x02115ca8 and 0x02115cb0, this
+ * ov030's copy: its three words relocate to gHmMarutaModelFile and gHmMarutaCollisionFile, this
  * overlay's model and collision SharedFilePtrs, and to the CLPS block at
- * 0x02114f24. */
+ **/
 extern ResourceDescriptor sHmMarutaResources;
 extern struct CLPS_Block data_ov030_02114f24;
 
@@ -71,7 +71,7 @@ extern int data_ov030_021159f4;
  *
  * Written first in source (this TU has no #pragma defer_codegen, so mwccarm
  * emits one .text section per function, last-defined first): this factory
- * is the highest ROM address (0x0211164c), so it must be first here for the
+ * is the highest ROM address, so it must be first here for the
  * three explicitly-written functions below to keep coming out in their
  * documented ROM order. */
 daObjHmMaruta_c *daObjHmMaruta_c_classInit() {

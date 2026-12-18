@@ -7,7 +7,7 @@
  * system state word vetoes; CleanupResources disables the collider
  * and releases both files; Render draws the model.
  *
- * Seven functions, ov026 .text 0x021116c8..0x021118b8: the D1/D0 pair,
+ * Seven functions, ov026: the D1/D0 pair,
  * the four virtual overrides, and the registry factory
  * daObjWlKoopaShutter_c_classInit last.
  *

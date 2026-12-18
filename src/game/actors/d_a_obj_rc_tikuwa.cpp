@@ -1,18 +1,18 @@
 //cpp
 /* Production translation unit for ov036/daObjRc_Tikuwa_c.
- * 10 function(s), .text 0x0211193c..0x02111d14. The RC_TIKUWA donut block:
+ * 10 function(s). The RC_TIKUWA donut block:
  * once something has stood on it for fifteen frames it falls, poofs when it
  * lands or drops far enough below the player, and respawns at its home
  * position once the player has moved away.
  *
- * NAME: _ZTS16daObjRc_Tikuwa_c is "16daObjRc_Tikuwa_c" at ov036 0x02113cc0;
- * _ZTI at 0x02113cb4 reads [__si_class_type_info, that string,
+ * NAME: _ZTS16daObjRc_Tikuwa_c is "16daObjRc_Tikuwa_c";
+ * _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class DonutBlock
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x0211193c), D0
- * (0x02111988), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  *
  * OnStoodOn and StoodOnCallback are coined names (the ROM records none):
@@ -125,7 +125,7 @@ s32 daObjRc_Tikuwa_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* dBgW's collision callback body (ov036 0x02111ca4): an actor with actor ID
+/* dBgW's collision callback body: an actor with actor ID
  * 0xbf (the daPly_c) on the block sets mHadClsn. */
 /* -------------------------------------------------------------------------- */
 void daObjRc_Tikuwa_c::OnStoodOn(dActor_c *other) {
@@ -138,7 +138,7 @@ void daObjRc_Tikuwa_c::OnStoodOn(dActor_c *other) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* The callback InitResources installs into dBgW's slot (ov036 0x02111cc4). It
+/* The callback InitResources installs into dBgW's slot. It
  * drops the receiver dBgW passes first and hands the pair to the body above. */
 /* -------------------------------------------------------------------------- */
 void daObjRc_Tikuwa_c::StoodOnCallback(void *collider, daObjRc_Tikuwa_c *self, dActor_c *other) {

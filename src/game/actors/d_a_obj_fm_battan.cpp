@@ -15,10 +15,10 @@
  * their class ownership, bodies, calls, and ordering are byte/relocation
  * proven.
  *
- * _ZTS16daObjFm_Battan_c 0x02111fac. _ZTI16daObjFm_Battan_c 0x02111fa0.
- * _ZTV16daObjFm_Battan_c 0x02111fe4. InitResources is the key function;
+ * _ZTS16daObjFm_Battan_c. _ZTI16daObjFm_Battan_c.
+ * _ZTV16daObjFm_Battan_c. InitResources is the key function;
  * with the inline destructor in the real header this emits retail D1
- * (0x021111a0) then D0 (0x021111ec).
+ * then D0.
  *
  * DO NOT "TIDY" THESE -- each one is load-bearing:
  *   Source is reverse ROM order: keep the ROM-high factory first and the

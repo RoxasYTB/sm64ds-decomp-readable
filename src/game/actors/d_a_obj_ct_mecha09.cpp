@@ -1,18 +1,18 @@
 //cpp
 /* daObjCtMecha09_c, Tick Tock Clock's moving beam (CT_MECHA09).
  *
- * The whole unit, ov065 .text 0x0211bbdc..0x0211c078, 8 functions: the
+ * The whole unit, ov065, 8 functions: the
  * destructor pair, UpdateShadow, CleanupResources, Render, Behavior,
  * InitResources and the registry factory daObjCtMecha09_c_classInit. The
  * unit is bounded below by daObjCtMecha08_c's classInit pair (ending at
- * 0x0211bbdc) and above by __sinit_ov065_0211c110 in .init; .text ends at
- * 0x0211c078.
+ * daObjCtMecha09_c::~daObjCtMecha09_c) and above by __sinit_ov065_0211c110 in.init;.text ends at
+ * sPlatformBones.
  *
  * The out-of-line destructor is the key function, so this TU emits the
  * vtable and RTTI. Under `#pragma defer_codegen off` it comes out D1, D0,
  * then a D2 the cartridge has no home for, and .text follows source order.
  *
- * InitResources loads one level-overlay word, the CLPS block at 0x02112118,
+ * InitResources loads one level-overlay word, the CLPS block,
  * which dsd leaves ambiguous across eleven level overlays. Of those, overlay
  * residency (tools/overlay_residency.py) leaves only ov035, the level overlay
  * that also carries daObjCtMecha10_c, loadable beside ov065, so the reference

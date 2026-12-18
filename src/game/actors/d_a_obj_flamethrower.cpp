@@ -16,13 +16,13 @@
  * them in ROM order. The destructor stays the inline header body:
  * that is what places D1 then D0 ahead of both.
  *
- * daObjFlamethrower_c_classInit (0x02136ed4..0x02136f58, historical alias
+ * daObjFlamethrower_c_classInit (historical alias
  * Flamethrower_Spawn) sits at the very top of this file, ahead of
  * InitResources: under the default (non-off) deferred codegen this TU emits
  * .text in REVERSE of source order, so being written first is what puts it
  * LAST in .text -- ROM-ascending, after InitResources. The native factory
  * constructs the member arrays through their real class constructors. The
- * Vector3 array uses its empty default constructor at arm9 0x0203d384.
+ * Vector3 array uses its empty default constructor.
  *
  * Notes (each measured with mwccarm 2004/b56):
  * - InitResources: a Vector3* / dCcPos_c* walk was 0x16c against the
@@ -87,7 +87,7 @@ extern const s32 sFlamethrowerSegmentOffsetsZ[12] = {
 
 /* The implicit constructor builds twelve collision cylinders and twelve
  * flame positions in member order. Vector3's empty default constructor
- * is the original array callback at arm9 0x0203d384. */
+ * is the original array callback. */
 daObjFlamethrower_c *daObjFlamethrower_c_classInit() {
     return new daObjFlamethrower_c;
 }

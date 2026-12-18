@@ -1,0 +1,1 @@
+N5	main	0x0209f2c0	gLevelEntryBand	daChScene_c::LoadDestinationLevel stores its mAngle.z (the exit band) here before LoadLevel; TTC objects index their clock-speed tables by it (0..3, CLOCK_SETTING_RANDOM 2 / STOPPED 3 in d_a_obj_ct_mecha04.cpp), WC_MIZU picks the water level by it (0..2); 14 readers

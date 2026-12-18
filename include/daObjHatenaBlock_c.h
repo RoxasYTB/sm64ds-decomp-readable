@@ -68,7 +68,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     void OnHitFromUnderneath(dActor_c &other); /* slot 28 */
 
     /* Helpers named from what they do (symbols/actor_renames.tsv gives the evidence tier).
-       All are ordinary members; func_ov102_02149684 is the one exception,
+       All are ordinary members; GetPrizeSpawnPos is the one exception,
        staying free (the block is its second argument). */
     int IsHitBlocked();
     void SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed, short baseAngle);
@@ -95,7 +95,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     void UpdateModelMatrix();
 
     /* mState: an index into the {enter, update} pair table at
-       data_ov102_0214e890. ChangeState stores the index and runs the
+       sHatenaBlockStates. ChangeState stores the index and runs the
        row's enter routine; CallStateUpdate (the top of Behavior) runs its
        update routine. Rows, read from the ROM:
          IDLE     enter 02149d80  update 02149ccc
@@ -113,8 +113,8 @@ struct daObjHatenaBlock_c : dBgActor_c {
     };
 
     /* mContentType, the low byte of param1 (0xff reads as 0; the VS block
-       forces 0). Row index into the prize table data_ov102_0214e8c0
-       (data_ov102_0214e870 for the VS block); each row has four columns,
+       forces 0). Row index into the prize table sHatenaBlockPrizeSpawners
+       (sHatenaBlockVsPrizeSpawners for the VS block); each row has four columns,
        picked by mHitterParam clamped to 0..3 (ITEM_BLOCK always takes column
        0). The names say which actor the row spawns; the loaders in
        InitResources / CleanupResources key off the same numbers. */

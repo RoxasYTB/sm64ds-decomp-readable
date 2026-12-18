@@ -9,8 +9,8 @@
  *
  * daObjYajirusi_c_classInit_YAJIRUSI_R and _L stay those names. They are one
  * body (alloc 0x380, dBgActor_c C2, this vtable, dExtShadowModel_c C1 at +0x320)
- * and sit contiguous at 0x02137fd0..0x02138040, so the TU is
- * 0x02137be0..0x02138040 with no hole: 12 functions. Retail does not store
+ * and sit contiguous, so the TU is
+ * with no hole: 12 functions. Retail does not store
  * the factory spellings. Historical aliases ArrowSignRight_Spawn /
  * ArrowSignLeft_Spawn.
  *
@@ -30,7 +30,7 @@
  *   to dBgW.
  * - func_02012694 is Sound::Play of bank 3 at a pointer
  *   (src/engine/sound/Sound.cpp). OnHitByMegaChar passes &mCamSpacePos. It is
- *   not Sound::PlayBank3 at 0x02012664.
+ * not Sound::PlayBank3.
  * - OnAttacked1 and OnHitByMegaChar take coined references. A
  *   reference and a pointer mangle differently and generate the same ARM
  *   for these bodies.
@@ -39,7 +39,7 @@
  *   stores six.
  * - g_profile_YAJIRUSI_R/L live outside this TU.
  * - _ZN7Vector3D1Ev is vague linkage, licensed as a deadstrip
- *   duplicate of arm9 0x020072c0. This TU does not rehome it.
+ * duplicate of Vector3::~Vector3. This TU does not rehome it.
  */
 
 #include "daObjYajirusi_c.h"
@@ -52,7 +52,7 @@
 #include "decl_Platform.h"
 #include "decl_ShadowModel.h"
 
-/* One row of the table at 0x0213c380, indexed by mVariant. */
+/* One row of the table, indexed by mVariant. */
 struct ArrowSignAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;
@@ -68,20 +68,17 @@ extern "C" ArrowSignAssets sYajirusiAssets[];
 extern CLPS_Block data_ov002_0210d914;
 extern CLPS_Block data_ov002_0210d734;
 
-// 0x02138008 (0x38)
 /* Second registry factory for the same class (YAJIRUSI_L profile); body twin
- * of _R below. Contiguous at 0x02138008..0x02138040, so the genuine TU spans
- * 0x02137be0..0x02138040 with no hole. Historical alias: ArrowSignLeft_Spawn. */
+ * of _R below. Contiguous, so the genuine TU spans
+ * with no hole. Historical alias: ArrowSignLeft_Spawn. */
 int *daObjYajirusi_c_classInit_YAJIRUSI_L(void) {
     return (int *)new daObjYajirusi_c;
 }
 
-// 0x02137fd0 (0x38)
 int *daObjYajirusi_c_classInit_YAJIRUSI_R(void) {
     return (int *)new daObjYajirusi_c;
 }
 
-// 0x02137eec (0xe4)
 int daObjYajirusi_c::InitResources() {
     /* 0x12b YAJIRUSI_L -> column 0, 0x12c YAJIRUSI_R -> column 1.
        Any other id leaves mVariant untouched. */
@@ -108,7 +105,6 @@ int daObjYajirusi_c::InitResources() {
     return 1;
 }
 
-// 0x02137e48 (0xa4)
 int daObjYajirusi_c::Behavior() {
     if (UpdateKillByMegaChar(-0x2000, 0, 0, 0x96000))
         return 1;
@@ -119,13 +115,11 @@ int daObjYajirusi_c::Behavior() {
     return 1;
 }
 
-// 0x02137e20 (0x28)
 int daObjYajirusi_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-// 0x02137dbc (0x64)
 int daObjYajirusi_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -134,14 +128,12 @@ int daObjYajirusi_c::CleanupResources() {
     return 1;
 }
 
-// 0x02137d80 (0x3c)
 void daObjYajirusi_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     func_02012694(0x1e, &mCamSpacePos);
     KillByMegaChar(player);
 }
 
-// 0x02137d40 (0x40)
 /* Slot 22. A Bob-omb (actorID 0xce) breaks the sign. The slot's type is
  * int, and neither path returns a value. */
 void daObjYajirusi_c::OnAttacked1(dActor_c &other) {
@@ -151,9 +143,8 @@ void daObjYajirusi_c::OnAttacked1(dActor_c &other) {
     Kill();
 }
 
-// 0x02137ccc (0x74)
-/* Kill is vtable slot 31: _ZTV15daObjYajirusi_c (0x0213c3d8) relocates +0x7c to
- * 0x02137ccc where _ZTV10dBgActor_c carries dBgActor_c::Kill, so this is the
+/* Kill is vtable slot 31: _ZTV15daObjYajirusi_c relocates +0x7c to
+ * daObjYajirusi_c::Kill where _ZTV10dBgActor_c carries dBgActor_c::Kill, so this is the
  * class's own override. Slot 30 is the same main-module function in both
  * tables, which makes 31 the first slot where they differ.
  *
@@ -183,7 +174,6 @@ void daObjYajirusi_c::Kill() {
     MarkForDestruction();
 }
 
-// 0x02137c8c (0x40)
 /* Shadow matrix at mShadowMat: rotation from mAngle.y, translation
  * mPos >> 3 (model matrices are in eighths of a unit). */
 void daObjYajirusi_c::UpdateShadowMatrix() {
@@ -193,7 +183,7 @@ void daObjYajirusi_c::UpdateShadowMatrix() {
     mShadowMat.t.z = mPos.z >> 3;
 }
 
-// 0x02137c2c (0x60), 0x02137be0 (0x4c)
+// daObjYajirusi_c::~daObjYajirusi_c, daObjYajirusi_c::~daObjYajirusi_c
 /* The destructor is defined inline-first in daObjYajirusi_c.h, which is what
  * makes mwccarm emit the retail D1-then-D0 pair in ROM order with the vtable
  * homed in this TU and no leaf D2 (class-form skill). Its body is the empty

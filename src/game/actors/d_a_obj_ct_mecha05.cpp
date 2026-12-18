@@ -16,7 +16,7 @@
  *
  * The factory is `return new` in this file.
  *
- * S41: D1 0x0211ab60 size 0x4c, D0 0x0211abac size 0x60; no separate body,
+ * S41: D1 daObjCtMecha05_c::~daObjCtMecha05_c size 0x4c, D0 daObjCtMecha05_c::~daObjCtMecha05_c size 0x60; no separate body,
  * inline virtual destructor + vtable emits D1 then D0, no D2.
  */
 
@@ -64,7 +64,7 @@ s8 sTTCMovingBarRandomDelays[4] = {
 extern CLPS_Block data_ov035_02112258;
 
 /* CT_MECHA05 is the literal ROM registry ID. The g_profile spelling is a
- * lineage-supported reconstruction. The descriptor is at ov065:0x0211d290. */
+ * lineage-supported reconstruction. The descriptor is. */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit();
 extern "C" SpawnInfo<daObjCtMecha05_c> g_profile_CT_MECHA05 = {
     daObjCtMecha05_c_classInit, 0x0071, 0x00ec, 0x00000002, 0, 0x00600000, 0x01000000, 0x02000000};

@@ -8,8 +8,8 @@
  * daObjWlPolelift_c, the Wet-Dry World pole lift. It rides the path
  * in param1 at 10.0 a frame, pauses 60 frames at a dead end, and
  * drops a shadow. InitResources requires a bit of 0x204 in
- * gSaveBlock.file.flags1. .text 0x021111a0..0x021116c8. _ZTS17daObjWlPolelift_c
- * and the vtable at 0x02113ae0 name the class. classInit is
+ * gSaveBlock.file.flags1.. _ZTS17daObjWlPolelift_c
+ * and the vtable name the class. classInit is
  * reconstructed.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */

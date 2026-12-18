@@ -14,7 +14,7 @@
  *
  */
 /* CleanupResources is a call to CleanupResourcesFrom. Retail
- * 0x02112434 is 0x14 bytes and only loads that symbol plus
+ * daObjFl_Fall_Block_c::CleanupResources is 0x14 bytes and only loads that symbol plus
  * sFlFallBlockResources. The callee calls dBgW::IsEnabled and
  * dBgW::Disable on mMeshCollider, then SharedFilePtr::Release on the
  * model and KCL slots. Those three calls are the body in ov098, not

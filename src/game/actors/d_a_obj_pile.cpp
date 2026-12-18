@@ -1,19 +1,19 @@
 //cpp
 /* Production translation unit for ov091/daObjPile_c.
- * 11 function(s), .text 0x021333fc..0x02133968.
+ * 11 function(s).
  *
  * PILE, the stump: it starts with three steps to sink. A ground pound sinks it
  * one step, a mega hit sinks the rest, and reaching the bottom drops coins.
  *
- * NAME: _ZTS11daObjPile_c is "11daObjPile_c" at ov091 0x02135288; _ZTI at
- * 0x0213527c reads [__si_class_type_info, that string, _ZTI10dBgActor_c].
+ * NAME: _ZTS11daObjPile_c is "11daObjPile_c"; _ZTI at
+ * _ZTI11daObjPile_c reads [__si_class_type_info, that string, _ZTI10dBgActor_c].
  * The tree previously called the class Stump (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x021333fc), D0
- * (0x02133440), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
- * The registry factory daObjPile_c_classInit (0x02133938) abuts the rest
+ * The registry factory daObjPile_c_classInit abuts the rest
  * of the run and is written last.
  *
  * What stays:
@@ -29,7 +29,7 @@
  *   (`if (&player == 0)`, `if (&other == 0)`). OnGroundPounded's flag is int:
  *   the callee compares the full register, and the caller materializes 0
  *   then optionally 1. func_02012694 plays bank 3 at mCamSpacePos. It is not
- *   Sound::PlayBank3 (that body is 0x02012664).
+ * Sound::PlayBank3 (that body is).
  * - Do not name mPos.
  * - NotifyTagPileGone and Sink are coined names; the ROM records none. A
  *   local `daObjPile_c *self = this` is not used: NotifyTagPileGone is a

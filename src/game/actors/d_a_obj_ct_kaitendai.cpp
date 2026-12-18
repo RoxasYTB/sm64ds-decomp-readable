@@ -177,7 +177,7 @@ void daObjCtKaitendai_c::UpdateShadow() {
  * 0x5c5/0x5c7), in the retail initializer's construction order: mwcc emits
  * __sinit_d_a_obj_ct_kaitendai.cpp from these definitions. Nothing in this
  * TU names them directly; the KaitendaiResources rows point at them. .bss
- * holds each as one 0x8 word pair (ov065 0x0211d92c..0x0211d94c). */
+ * holds each as one 0x8 word pair. */
 ModelFile gCtMechaObj06ModelFile(ASSET_CT_MECHA_OBJ06_BMD);
 ModelFile gCtMechaObj07ModelFile(ASSET_CT_MECHA_OBJ07_BMD);
 ClsnFile gCtMechaObj06CollisionFile(ASSET_CT_MECHA_OBJ06_KCL);

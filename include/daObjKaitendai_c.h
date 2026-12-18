@@ -13,11 +13,10 @@ struct ResourceDescriptor;
  * because the tree named the base's base. The ROM's RTTI names this one and points
  * it at dBgActor_c.
  *
- *   _ZTI16daObjKaitendai_c  ov002 0x021091ac
- *   _ZTS16daObjKaitendai_c  ov002 0x021091b8   "16daObjKaitendai_c"
- *   vtable                  ov002 0x021091d4, 32 slots, same count as the base
+ * _ZTS16daObjKaitendai_c "16daObjKaitendai_c"
+ * vtable _ZTV16daObjKaitendai_c, 32 slots, same count as the base
  *   kind                    __si_class_type_info, ONE base, subobject offset 0
- *   base                    dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null. Its
  * own overrides are slots 6 (Behavior), 9 (Render), 16 (D1) and 17 (D0); every
@@ -31,7 +30,7 @@ struct ResourceDescriptor;
  * same fact the RTTI records, arrived at from the other direction.
  *
  * NO FIELDS, and that is measured rather than assumed. Its own Behavior
- * (ov002 0x020b6718, now `_ZN16daObjKaitendai_c8BehaviorEv`) reads this+0x94,
+ * (daObjKaitendai_c::Behavior, now `_ZN16daObjKaitendai_c8BehaviorEv`) reads this+0x94,
  * which is dBgActor_c's mPrevAngle.y, and
  * otherwise only calls dBgActor_c::UpdateModelPosAndRotY and the guarded
  * UpdateClsnPosAndRot. Its own Render (`func_ov002_020b66f0`) dispatches through
@@ -57,7 +56,7 @@ struct daObjKaitendai_c : dBgActor_c {
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
        _ZN16daObjKaitendai_cD1Ev (which does exist out of line, at ov002
-       0x020b6664, still under its func_ov002_ name). An out-of-line declaration
+       still under its func_ov002_ name). An out-of-line declaration
        here would make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjKaitendai_c() {}
 
@@ -75,10 +74,10 @@ struct daObjKaitendai_c : dBgActor_c {
        function before eligible.py and rombuild.py judge it -- checked on this
        file, not assumed. */
     s32 Behavior();
-    s32 Render(); /* slot 9, ov002 0x020b66f0 -- mModel.Render(0) */
+    s32 Render(); /* slot 9, daObjKaitendai_c::Render -- mModel.Render(0) */
     /* The shared halves of slots 0 and 3 that every leaf calls with its own
-       file table: ov002 0x020b676c (load, place, seed the spin step) and
-       0x020b66a8 (disable the mesh, release both files). */
+       file table: daObjKaitendai_c::InitResourcesFrom (load, place, seed the spin step) and
+       (disable the mesh, release both files). */
     int InitResourcesFrom(ResourceDescriptor *, s16);
     int CleanupResourcesFrom(ResourceDescriptor *);
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.

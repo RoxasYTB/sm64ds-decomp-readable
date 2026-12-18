@@ -14,10 +14,10 @@
  * is not independent evidence about the ROM.
  *
  * NAME. The cartridge names this class itself. ov065's vtable storage begins at
- * 0x0211d48c with an offset-to-top of 0 and a typeinfo word of 0x0211d434; that
- * record is an __si_class_type_info whose name word points at 0x0211d440, where
+ * with an offset-to-top of 0 and a typeinfo word of; that
+ * record is an __si_class_type_info whose name word points, where
  * the overlay reads the length-prefixed string "16daObjCtMecha08_c", and whose
- * base word points at _ZTI10dBgActor_c (ov002:0x021089ec). The tree spelled the
+ * base word points at _ZTI10dBgActor_c. The tree spelled the
  * class TtcRotatingGear until that reading was applied; that name was coined
  * and is retired. Two registry profiles share the class -- g_profile_CT_MECHA08A
  * and g_profile_CT_MECHA08B -- and both reconstructed factories install this
@@ -39,7 +39,7 @@ struct daObjCtMecha08_c : dBgActor_c {
 
     /* --- vtable --- */
     /* Inline empty dtor: mwccarm emits D1 then D0 and no D2, which is the
-       order the cartridge has -- D1 at 0x0211b7f0, D0 at 0x0211b834. Same
+       order the cartridge has -- D1, D0. Same
        form as include/daObjCtMecha10_c.h, the same dBgActor_c shape. */
     virtual ~daObjCtMecha08_c() {}
 

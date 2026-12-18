@@ -7,7 +7,6 @@
 /* daObjDlPyramidDummy_c is the cartridge's RTTI name for this class
  * (_ZTS21daObjDlPyramidDummy_c; the project called it PyramidTag before the
  * rename). The ROM records a single dActor_c base at offset zero; its vtable is
- * at 0x02113844.
  *
  * The factory allocates 0x10c bytes, constructs dActor_c, then constructs the
  * dCcAc_c at 0x0d4. Both destructor variants destroy that member before

@@ -24,7 +24,7 @@ extern ModelFile gTdObjFutaModelFile;
 extern CLPS_Block data_ov032_02112f98;
 
 /* Every instruction the cartridge has here falls out of the one `new`.
- * 0x0211266c loads 0x320 -- the class's own size -- into the header's leaf
+ * daObjTdFuta_c_classInit loads 0x320 -- the class's own size -- into the header's leaf
  * operator new; the following call is dBgActor_c's C2 and the store lays
  * down this class's vptr. The null check is the one `new` itself emits.
  * The implicit constructor is what keeps the intervening dBgActor_c

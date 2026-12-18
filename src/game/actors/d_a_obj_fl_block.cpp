@@ -4,14 +4,13 @@
  * spawn height, and rises back to that height once it is left alone.
  *
  * daObjFl_Block_c is the cartridge's RTTI spelling: _ZTS at ov022
- * 0x02113e74 is "15daObjFl_Block_c", and _ZTI at 0x02113e68 names
+ * _ZTS15daObjFl_Block_c is "15daObjFl_Block_c", and _ZTI names
  * dBgActor_c. The empty destructor is inline in the class header. It is
  * the key function, so this TU emits the vtable and the typeinfo records
  * and has no destructor body of its own. mwccarm emits one .text section
  * per function in reverse source order. Do not reorder these seven: the
  * registry factory, the collision callback and its touch helper sit at the
  * top because they are the highest-address .text in the run
- * (.text 0x021116c4..0x02111980).
  */
 
 // Notes (each measured with mwccarm 2004/b56):

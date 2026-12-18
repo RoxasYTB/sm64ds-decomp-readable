@@ -1,7 +1,7 @@
 //cpp
 /* Arrow Lift (ARROW_LIFT 96) -- ov029/daObjWc_Obj02_c.
  *
- * ov029 is WDW. RTTI ov029:0x02113cac names daObjWc_Obj02_c; overlay_actors
+ * ov029 is WDW. RTTI _ZTI15daObjWc_Obj02_c names daObjWc_Obj02_c; overlay_actors
  * maps profile 96 to ARROW_LIFT. Not daObjWc_Mizu_c (WDW_WATER) and not
  * daObjWc_Obj03_c (WATER_DIAMOND).
  *

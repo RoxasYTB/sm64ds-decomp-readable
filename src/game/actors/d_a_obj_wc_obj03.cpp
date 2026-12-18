@@ -8,7 +8,7 @@
  * This one file is the production source for the whole class: the ROM build
  * takes every one of these functions from a single object, the way the
  * cartridge's own build did. It licenses the contiguous .text run
- * 0x02111728..0x02111ac4 in ov029 (config/tu_manifest.d/ov029/daObjWc_Obj03_c.json,
+ * in ov029 (config/tu_manifest.d/ov029/daObjWc_Obj03_c.json,
  * config/arm9/overlays/ov029/delinks.txt).
  *
  * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
@@ -53,12 +53,12 @@ static inline int IsPlayerActor(dActor_c *actor) {
 /* Historical alias: WaterDiamond_Spawn -- this entry point carried the
  * project's coined class name until the ROM's RTTI name was adopted.
  * The ROM proves the class through RTTI (_ZTS15daObjWc_Obj03_c at
- * 0x02113d7c), the 0x160 allocation, the vtable at 0x02113db4 and
- * the WC_OBJ03 registry profile at 0x02113d90.
+ * _ZTS15daObjWc_Obj03_c), the 0x160 allocation, the vtable and
+ * the WC_OBJ03 registry profile.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02111a88 loads 0x160 -- the class's own size -- into the header's leaf
- * operator new; 0x02111a98 calls dActor_c's C2, the store at 0x02111aa4 lays
+ * daObjWc_Obj03_c_classInit loads 0x160 -- the class's own size -- into the header's leaf
+ * operator new; daObjWc_Obj03_c_classInit calls dActor_c's C2, the store lays
  * down this class's vptr, and the two member ctors (dExtSimpleModel_c at 0xd4, dCcAc_c
  * at 0x124) follow. The null check is the one `new` itself emits. The
  * implicit constructor is what keeps the intervening construction inlined;

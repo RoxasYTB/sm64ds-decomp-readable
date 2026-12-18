@@ -2,7 +2,7 @@
 /* ov031/daObjHsBillboard_c -- the slide's four decoration billboards.
  *
  * One class, four profiles (HS_MOON / HS_STAR / HS_Y_STAR / HS_B_STAR).
- * .text 0x021111a0..0x02111424: D1/D0, a file-local helper, Cleanup/Render/
+ * D1/D0, a file-local helper, Cleanup/Render/
  * InitResources, then the four factories.
  *
  * mwccarm emits ordinary function sections in reverse source order. Keep the

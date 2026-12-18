@@ -2,8 +2,8 @@
 /**
  * Lethal Lava Land lava bridge -- ov022/daObjFl_London_c (8 functions).
  *
- * ROM run 0x02111980..0x02111cac, plus the class's .data run at
- * 0x02113f2c..0x02113ff0 (_ZTI, _ZTS, g_profile_FL_LONDON, _ZTV). The run
+ * ROM run, plus the class's.data run at
+ * (_ZTI, _ZTS, g_profile_FL_LONDON, _ZTV). The run
  * ends where _ZTI16daObjFl_Seesaw_c begins.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
@@ -50,7 +50,7 @@ daObjFl_London_c *daObjFl_London_c_classInit() {
 }
 
 /* The actor profile the registry points at. Word 0 relocates to the
- * factory above; the rest is the ROM's, read back at 0x02113f4c. */
+ * factory above; the rest is the ROM's, read back. */
 extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
     daObjFl_London_c_classInit,
     0x0049,
@@ -137,7 +137,7 @@ void daObjFl_London_c::UpdateModelMatrix() {
  * include/daObjFl_London_c.h -- there is deliberately no body here.
  *
  * Defining ~daObjFl_London_c() out of line HERE instead would break the TU two
- * ways: mwccarm would emit D0 at 0x021119c4 before D1 at 0x02111980, reversing
+ * ways: mwccarm would emit D0 before D1, reversing
  * ROM order so objisolate refuses the entire TU, and it would emit a third
  * symbol, D2, which has no address anywhere in the cartridge.
  */

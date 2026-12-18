@@ -10,7 +10,7 @@
  * daObjBSwdoor_c_classInit is reconstructed (RTTI daObjBSwdoor_c,
  * SWITCHDOOR / SHUTTER_BOB registry). Retail does not store that spelling.
  *
- * S41: RTTI daObjBSwdoor_c; D1 0x021111a0 size 0x50, D0 0x021111f0 size 0x64;
+ * S41: RTTI daObjBSwdoor_c; D1 daObjBSwdoor_c::~daObjBSwdoor_c size 0x50, D0 daObjBSwdoor_c::~daObjBSwdoor_c size 0x64;
  * inline ~daObjBSwdoor_c() in daObjBSwdoor_c.h emits D1 then D0, no D2.
  *
  * Notes:

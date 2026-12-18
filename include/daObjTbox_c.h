@@ -11,10 +11,9 @@
  * __si_class_type_info record gives it one direct base, dActor_c at offset
  * zero, and its 31-slot vtable has the same extent as that base. Slots 0, 3,
  * 6, 9, 16 and 17 are the only overrides. `_ZTV11daObjTbox_c` is that table,
- * at 0x0211c50c.
  *
  * The state ownership is ROM-backed rather than inferred from adjacency. The
- * overlay initializer at 0x0211b65c copies six PMF constants into the table at
+ * overlay initializer copies six PMF constants into the table at
  * sTboxStates in the exact pairs documented below. SetState indexes a
  * pair and invokes its first PMF; Behavior invokes the second. Descriptive
  * original names are absent, so the evidenced indices are retained.
@@ -37,8 +36,8 @@ struct daObjTbox_c : dActor_c {
     typedef void (daObjTbox_c::*StateFunc)();
 
     /* Inline empty body on purpose. From an inline destructor mwccarm emits
-     * D1 and then D0 -- the cartridge's own order at 0x0211a200 and
-     * 0x0211a238 -- and no leaf D2. Written out of line in the translation
+     * D1 and then D0 -- the cartridge's own order and
+     * -- and no leaf D2. Written out of line in the translation
      * unit instead, the same two bodies come out D0-before-D1 and the
      * isolation step rejects the object. Every instruction in both is
      * compiler-generated: the vptr store, then dCcAc_c at 0x138 and dExtAnmModel_c

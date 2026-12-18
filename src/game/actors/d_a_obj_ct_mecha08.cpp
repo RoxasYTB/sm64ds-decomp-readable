@@ -5,14 +5,14 @@
  * runs the lift between mHomePos.y and mHomePos.y + 0x14a000; setting 3 parks
  * it at the top, setting 2 re-rolls the timer.
  *
- * 8 functions, ov065 .text 0x0211b7f0..0x0211bbdc, closing with the two
+ * 8 functions, ov065, closing with the two
  * classInit factories. The destructor pair comes off the in-class
- * `~daObjCtMecha08_c() {}` and lands D1 (0x0211b7f0) then D0 (0x0211b834),
+ * `~daObjCtMecha08_c() {}` and lands D1 then D0,
  * the cartridge's order. Source order is reverse ROM order (2004/b56 emits
  * .text back to front); do not reorder. The four file-scope handles fold
  * the __sinit_ov065_0211c9b8 shard (retail construction order); _ZTV/_ZTI/
- * _ZTS stay compiler-only (cartridge copies at ov065 0x0211d494/0x0211d434/
- * 0x0211d440).
+ * _ZTS stay compiler-only (cartridge copies/
+ * _ZTS16daObjCtMecha08_c).
  */
 
 // Notes: the sCtMecha08LiftMotions motion table, data_0209f2c0 clock byte,

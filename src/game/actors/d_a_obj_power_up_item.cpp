@@ -3,15 +3,15 @@
  * touches it a character-specific power-up (see CheckPickup).
  *
  * ROM evidence: _ZTS18daObjPowerUpItem_c is the cartridge type name; the tree's
- * earlier coined spelling was PowerFlower (same vtable, ov002 0x02109800).
- * 19 functions, .text 0x020b9148..0x020b9e64.
+ * earlier coined spelling was PowerFlower (same vtable, _ZTV18daObjPowerUpItem_c).
+ * 19 functions.
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x020b9148), D0
- * (0x020b9198), then a D2 the cartridge has no home for; the same pragma lays
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for; the same pragma lays
  * .text down in source order, so this file is ROM-ascending. The last
  * function is the registry factory daObjPowerUpItem_c_classInit
- * (0x020b9e0c), `new daObjPowerUpItem_c()`.
+ * `new daObjPowerUpItem_c()`.
  *
  * The class header precedes decl_common.h.
  *

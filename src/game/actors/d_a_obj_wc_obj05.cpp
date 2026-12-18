@@ -1,7 +1,7 @@
 //cpp
 /* Cage Lift (CAGE_LIFT 99) -- ov029/daObjWc_Obj05_c.
  *
- * ov029 is WDW. RTTI ov029:0x02113e30 names daObjWc_Obj05_c; overlay_actors
+ * ov029 is WDW. RTTI _ZTI15daObjWc_Obj05_c names daObjWc_Obj05_c; overlay_actors
  * maps profile 99 to CAGE_LIFT. Not daObjWc_Obj02_c (ARROW_LIFT), not
  * daObjWc_Obj03_c (WATER_DIAMOND), not daObjWc_Obj04_c
  * (SWITCH_ACTIVATED_PLANK), and not daObjWc_Mizu_c (WDW_WATER).

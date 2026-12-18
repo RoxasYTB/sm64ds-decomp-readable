@@ -20,10 +20,9 @@
 #include "dExtAnmTexSRT_c.h"
 
 /* WDW water (profile WDW_WATER 101). ov029 RTTI:
- *   _ZTI  0x02114098  __si_class_type_info; base dBgActor_c
- *   _ZTS  0x021140a4  "14daObjWc_Mizu_c"
- *   _ZTV  0x021140dc  address point
- *   g_profile_WC_MIZU  0x021140b8
+ * _ZTI __si_class_type_info; base dBgActor_c
+ * _ZTS "14daObjWc_Mizu_c"
+ * _ZTV address point
  * Ugly RTTI name is final. Historical alias: WDW_Water.
  */
 
@@ -43,7 +42,7 @@ struct daObjWc_Mizu_c : dBgActor_c {
     s32 mWaterHeight; /* 0x344 */
 
     /* INLINE ON PURPOSE. Out of line, mwccarm emits D0 ahead of D1 plus an
-       unhomed D2; the cartridge keeps D1 at 0x021121a4 below D0 at 0x021121f0.
+       unhomed D2; the cartridge keeps D1 below D0.
        Defined in the class body it yields the retail D1/D0 pair and no D2.
        First non-inline virtual below (InitResources) is then the key function,
        so this class's TU still homes _ZTV/_ZTI/_ZTS. */
@@ -54,8 +53,8 @@ struct daObjWc_Mizu_c : dBgActor_c {
     virtual int Behavior();         /* slot  6 */
     virtual int Render();           /* slot  9 */
 
-    void UpdateClsnTransform();  /* 0x02112250 */
-    void UpdateModelTransform(); /* 0x021122b4 */
+    void UpdateClsnTransform();
+    void UpdateModelTransform();
 };
 
 typedef char daObjWc_Mizu_c_size_must_be_0x348[sizeof(daObjWc_Mizu_c) == 0x348 ? 1 : -1];

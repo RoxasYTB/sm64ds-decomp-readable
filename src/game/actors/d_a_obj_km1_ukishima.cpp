@@ -1,11 +1,11 @@
 //cpp
 /* Production translation unit for ov043/daObjKm1_Ukishima_c, hand-curated.
- * 7 function(s), .text 0x021111a0..0x021113fc.
+ * 7 function(s).
  *
  * BitDW floating island of the KM1_UKISHIMA profile (DIAMOND_LIFT 135): a
  * dBgActor_c that drifts forward along its own yaw and turns a quarter
  * turn every 60 frames. ROM RTTI spells the class daObjKm1_Ukishima_c
- * (_ZTS at ov043 0x0211227c); _ZTI+8 at 0x02112270 points at
+ * _ZTI+8 points at
  * _ZTI10dBgActor_c. ov043 is daKpa_c in the Dark World.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56

@@ -8,7 +8,7 @@
  *
  * The destructor pair comes off the in-class `~daObjBk_Lift_c() {}` in
  * include/daObjBk_Lift_c.h and lands ahead of everything, D1 then D0
- * (0x02112290, then 0x021122dc). Source order is reverse ROM order
+ * Source order is reverse ROM order
  * (2004/b56 emits .text back to front); factory first, Kill() last.
  *
  * Notes:
@@ -231,10 +231,10 @@ void daObjBk_Lift_c::OnHitByMegaChar(daPly_c &player) {
     Kill();
 }
 
-/* Slot 31, attributed by the vtable: _ZTV14daObjBk_Lift_c (ov015 0x02114650)
-   carries 0x0211233c at slot 31 -- config/arm9/overlays/ov015/relocs.txt has
-   `from:0x021146cc kind:load to:0x0211233c` -- while _ZTV10dBgActor_c's word at
-   the same slot (from:0x0210aeb4) relocates to 0x020ee55c,
+/* Slot 31, attributed by the vtable: _ZTV14daObjBk_Lift_c
+   carries daObjBk_Lift_c::Kill at slot 31 -- config/arm9/overlays/ov015/relocs.txt has
+   `from: kind:load to:daObjBk_Lift_c::Kill` -- while _ZTV10dBgActor_c's word at
+   the same slot relocates to,
    _ZN10dBgActor_c4KillEv.
 
    Particle 0x48 at the step's own position, no vertical offset, then the poof
