@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-18T13:26:48+01:00",
+  "generated": "2026-12-18T14:02:53+01:00",
   "base": {
    "rev": "9453bca729ff0660a0051d42ea85e7679361eb60",
    "subject": "Import tangosdev/sm64ds-decomp @ d26f276 (MIT)",
@@ -8,9 +8,9 @@
    "same_tree_as_upstream": true
   },
   "head": {
-   "rev": "eb022e27aecf54964c9c0da007da79d167e24e49",
-   "subject": "Merge clean/N12: comments say names, not addresses",
-   "date": "2026-12-18T11:52:55+01:00"
+   "rev": "953d34f080866c9236aa438c3b9b6821fdf7f0d8",
+   "subject": "N13: the ITCM addresses in comments are names or offsets now",
+   "date": "2026-12-18T13:39:34+01:00"
   },
   "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals other than 0 and 1 inside function bodies,\n               outside asm blocks (\"magic numbers\"); named constants are numeric\n               #defines, enumerators and file-scope const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments (8 hex digits in main RAM or\n               ITCM, with or without 0x, outside identifiers; 0x02000000 and a\n               value after `&` are masks, not counted). The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
  },
@@ -132,7 +132,7 @@
    "comment": 62960,
    "code": 289807,
    "blank": 37146,
-   "comment_text": 64271,
+   "comment_text": 64263,
    "asm": 4618
   },
   "identifiers": {
@@ -227,7 +227,7 @@
     "defs": 147
    },
    "source_literals_total_excluding_defs": 169,
-   "address_comments": 32
+   "address_comments": 0
   },
   "files": {
    "src_include_files": 1815,
@@ -392,7 +392,7 @@
   "unnamed_after": 0
  },
  "shift": {
-  "log": "/home/yohan/Projets/nuit-1812/gate-N12.log",
+  "log": "/home/yohan/Projets/nuit-1812/gate-N13.log",
   "pins_before": 2814,
   "pins_after": 0,
   "insertions": 267,
@@ -3309,7 +3309,7 @@
    "section": "Addresses",
    "label": "Address comments",
    "before": 5920,
-   "after": 32,
+   "after": 0,
    "better": "lower",
    "unit": ""
   },
