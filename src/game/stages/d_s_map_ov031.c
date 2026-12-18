@@ -48,7 +48,8 @@ ViewEntry sHighSliderViews[1] = {
 };
 
 ExitEntry sHighSliderExits[1] = {
-    {(s16)0xf9fb, (s16)0xcaf2, (s16)0xd2d8, (s16)0xc000, 0x0000, {0x16, 0x04, 0xff, 0x11}},
+    {(s16)0xf9fb, (s16)0xcaf2, (s16)0xd2d8, (s16)0xc000, 0x0000,
+     {SUBLEVEL_HIGH_MT, 0x04, 0xff, 0x11}},
 };
 
 ObjSubTable sHighSliderArea0ObjSubTables[2] = {

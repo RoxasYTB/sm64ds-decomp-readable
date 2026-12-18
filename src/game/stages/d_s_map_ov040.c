@@ -53,7 +53,8 @@ Area sHorisokoAreas[1] = {
     {(struct ObjTable *)&sHorisokoArea0ObjTable, 0, 0x00, {0x00, 0xe0, 0x1a}}};
 
 ExitEntry sHorisokoExits[1] = {
-    {(s16)0xfce0, (s16)0xe890, 0x1900, (s16)0xc000, 0x0000, {0x01, 0x06, 0xff, 0x00}}};
+    {(s16)0xfce0, (s16)0xe890, 0x1900, (s16)0xc000, 0x0000,
+     {SUBLEVEL_MAIN_CASTLE, 0x06, 0xff, 0x00}}};
 
 ObjSubTable sHorisokoArea0ObjSubTables[2] = {
     {LVL_OBJ_STANDARD, 35, {0, 0}, &sHorisokoArea0Objects[0]},

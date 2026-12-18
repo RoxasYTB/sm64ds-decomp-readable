@@ -38,6 +38,7 @@
 enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
 
 #include "KuppaScript.h"
+#include "Sublevel.h"
 #include "types.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "private/controller_input.h"
@@ -646,7 +647,7 @@ int GetMinimapTilesFile(void);
 void HideArea(int idx);
 void ShowArea(int idx);
 unsigned char IsAreaShowing(int idx);
-void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
+void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnEntranceId);
 void StartMinigameMenu(u8 returnToRecRoom);
 void PrepareVsMode(void);
 int StartWithFarCamera(void);
@@ -2744,7 +2745,7 @@ void dScStage_c::PS_Update() {
             gActorUpdateMask = gNextActorUpdateMask;
             return;
         }
-        LoadLevelNoReturn(2, 0, -1, 0);
+        LoadLevelNoReturn(SUBLEVEL_CASTLE_1F, 0, -1, 0);
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
         sStopMusicDuringFade = 1;
@@ -2997,7 +2998,7 @@ void StartCannonViewWipe(void) {
 }
 
 void EnterBigBoosHaunt(void) {
-    LoadLevel(0xc, 0, 0, 0, 0);
+    LoadLevel(SUBLEVEL_TERESA_HOUSE, 0, 0, 0, 0);
 }
 
 /* Kill the player: if lives remain, go to the next level with reason 2,
@@ -3051,7 +3052,7 @@ void SetNextLevel(int arg) {
     }
 
     if (gReturnSublevel < 0 || SublevelToLevel(v) == 0x1d) {
-        gNextSublevel = 1;
+        gNextSublevel = SUBLEVEL_MAIN_CASTLE;
         sNextEntranceId = 0xd;
     } else {
         gNextSublevel = gReturnSublevel;
@@ -3485,9 +3486,11 @@ extern "C" void GiveLives(int delta) {
 
 /* The four register parameters are spelled wide because LoadLevelNoReturn
    (int, u32, u32, u32 in decl_common.h) forwards its own four with no
-   narrowing; the stack-passed returnState is read back with ldrsb, so it is
-   a signed byte. */
-void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnState) {
+   narrowing; the stack-passed returnEntranceId is read back with ldrsb, so it is
+   a signed byte. When it is 0 or more, the current sublevel and that entrance
+   become the way back (gReturnSublevel, gReturnEntranceId): an exit passes its
+   third parameter byte here, 0xff (-1) for none. */
+void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnEntranceId) {
     int cur;
     int chk;
 
@@ -3503,9 +3506,9 @@ void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnS
         gNextStarId = starID;
     SetNextStar();
     sReturnState = loadMode;
-    if (returnState >= 0) {
+    if (returnEntranceId >= 0) {
         gReturnSublevel = gCurrentSublevel;
-        gReturnEntranceId = returnState;
+        gReturnEntranceId = returnEntranceId;
         chk = gCheckpointSublevel;
         if (chk < 0)
             return;
@@ -3561,8 +3564,8 @@ extern "C" void SetPlayerGlobals(void) {
    menu. */
 extern "C" void ExitMinigameMenu(void) {
     if (sReturnToRecRoom) {
-        LoadLevelNoReturn(0x32, 4, 1, 0);
-        gCurrentSublevel = 6;
+        LoadLevelNoReturn(SUBLEVEL_PLAYROOM, 4, 1, 0);
+        gCurrentSublevel = SUBLEVEL_BOMBHEI_MAP;
         dScene_c::StartSceneFade(3, 0, 0x7fff);
     } else {
         dScene_c::StartSceneFade(1, 0, 0);
@@ -3917,7 +3920,7 @@ void dScStage_c::LoadModel() {
 
 void dScStage_c::RenderFog() {
     Fog *fog = 0;
-    if (gCurrentSublevel == 5)
+    if (gCurrentSublevel == SUBLEVEL_CASTLE_2F)
         fog = daMugenBGM_c::GetActiveFog();
     if (fog == 0) {
         dCamera_c *camera = gCamera;
@@ -4171,7 +4174,8 @@ int dScStage_c::Behavior() {
         int lvl = SublevelToLevel(gNextSublevel);
         int lvl2 = SublevelToLevel(gCurrentSublevel);
         if (!IsCastleFallCutsceneRunning() && lvl <= 0xe && lvl != lvl2 &&
-            gCheckpointSublevel < 0 && (gNextSublevel != 0xc || sNextEntranceId != 4)) {
+            gCheckpointSublevel < 0 &&
+            (gNextSublevel != SUBLEVEL_TERESA_HOUSE || sNextEntranceId != 4)) {
             dScene_c::SetSceneToSpawn(4, 0);
         } else {
             dScene_c::SetSceneToSpawn(3, 0);
@@ -4502,7 +4506,7 @@ int dScStage_c::CleanupResources() {
     dScStage_c::ResetMeshColliders();
     Deallocate(mMeshCollider.GetFile());
     UnloadLevelOverlays(gCurrentSublevel);
-    if (gCurrentSublevel == 1)
+    if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE)
         UnloadArchive(7);
 
     {
@@ -4654,13 +4658,13 @@ int dScStage_c::InitResources() {
         SublevelToLevel(gCurrentSublevel);
 
         s32 levelArchive = 0xBF;
-        if (gCurrentSublevel == 0x33)
+        if (gCurrentSublevel == SUBLEVEL_VS_MAIN)
             levelArchive = 2;
-        else if (gCurrentSublevel == 0x2B)
+        else if (gCurrentSublevel == SUBLEVEL_VS_ISLAND)
             levelArchive = 3;
-        else if (gCurrentSublevel == 0x1D)
+        else if (gCurrentSublevel == SUBLEVEL_PEACH_SLIDER)
             levelArchive = 4;
-        else if (gCurrentSublevel == 0x2A)
+        else if (gCurrentSublevel == SUBLEVEL_VS_CROSS)
             levelArchive = 5;
 
         u32 archiveToUnload = 2;
@@ -4673,7 +4677,7 @@ int dScStage_c::InitResources() {
 
         LoadTextNarcs();
         LoadArchive(0);
-        if (gCurrentSublevel == 1) {
+        if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE) {
             mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
             LoadArchive(7);
             previousHeap->SetDefault();
@@ -4750,13 +4754,13 @@ int dScStage_c::InitResources() {
             int soundGroup = 0;
             u8 bank = 0x36;
             if (gCurrentStarId == 2) {
-                if (sublevel == 1 || sublevel == 0x33)
+                if (sublevel == SUBLEVEL_MAIN_CASTLE || sublevel == SUBLEVEL_VS_MAIN)
                     soundGroup = 0x2B;
-                else if (sublevel == 0x1D)
+                else if (sublevel == SUBLEVEL_PEACH_SLIDER)
                     soundGroup = 0x2E;
-                else if (sublevel == 0x2A)
+                else if (sublevel == SUBLEVEL_VS_CROSS)
                     soundGroup = 0x2C;
-                else if (sublevel == 0x2B)
+                else if (sublevel == SUBLEVEL_VS_ISLAND)
                     soundGroup = 0x2D;
             }
             if (soundGroup == 0) {
@@ -4780,7 +4784,7 @@ int dScStage_c::InitResources() {
         u16 *faderFileIds;
         if (IsVsMode() && levelArchive != 0xBF) {
             faderFileIds = sVsWipeFileIds;
-        } else if (gCurrentSublevel == 5) {
+        } else if (gCurrentSublevel == SUBLEVEL_CASTLE_2F) {
             faderFileIds = sCastle2fWipeFileIds;
         } else {
             faderFileIds = sWipeFileIds;
@@ -4807,7 +4811,8 @@ int dScStage_c::InitResources() {
                     !IsLevelInsideCastle(previousSublevel)) {
                     if (!IsLevelTinyHugeIslandOutside(gCurrentSublevel) ||
                         !IsLevelTinyHugeIslandOutside(previousSublevel)) {
-                        if (gCurrentSublevel != 2 || (gSaveBlock.file.flags2 & 0x200)) {
+                        if (gCurrentSublevel != SUBLEVEL_CASTLE_1F ||
+                            (gSaveBlock.file.flags2 & 0x200)) {
                             Sound::LoadAndSetMusic_Layer1(sStageMusicIds[gCurrentSublevel * 3]);
                             u8 localPlayer = gLocalPlayerId;
                             if (gPlayers[localPlayer]->mHasWings != 0) {

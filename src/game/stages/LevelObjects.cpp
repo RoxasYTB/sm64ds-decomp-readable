@@ -177,7 +177,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
     entry->SetEntranceObjs(table.count);
     entry += entranceIndex;
     entranceKind = 0;
-    int entranceId = 15;
+    int cameraParam = 15;
 
     for (u8 playerIndex = 0; playerIndex < gNumPlayers; entry++, playerIndex++) {
         Vector3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
@@ -204,10 +204,10 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
             gPlayers[playerIndex] = player;
 
         if (playerIndex == gLocalPlayerId)
-            entranceId = (entry->param >> 3) & 15;
+            cameraParam = (entry->param >> 3) & 15;
     }
 
-    gCamera = (dCamera_c *)dBase_c::Spawn(0x14c, gCurrentScene, entranceId, 0);
+    gCamera = (dCamera_c *)dBase_c::Spawn(0x14c, gCurrentScene, cameraParam, 0);
 
     if (IsGameMode(2))
         return;

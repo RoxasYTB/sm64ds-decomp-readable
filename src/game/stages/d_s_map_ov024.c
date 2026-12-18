@@ -307,8 +307,10 @@ BTA_File sDesertLandArea0TexAnim = {0x0169,
                                 (BTAMaterialRecord *)&sDesertLandArea0TexAnimMaterials[0]};
 
 ExitEntry sDesertLandExits[2] = {
-    {(s16)0xf830, (s16)0xffdc, 0x00ad, (s16)0xf8e4, 0x0000, {0x0011, 0x0000, 0x00ff, 0x0042}},
-    {(s16)0xf830, 0x032a, (s16)0xfc7c, (s16)0xc000, 0x0000, {0x0011, 0x0004, 0x00ff, 0x0011}}};
+    {(s16)0xf830, (s16)0xffdc, 0x00ad, (s16)0xf8e4, 0x0000,
+     {SUBLEVEL_DESERT_PY, 0x0000, 0x00ff, 0x0042}},
+    {(s16)0xf830, 0x032a, (s16)0xfc7c, (s16)0xc000, 0x0000,
+     {SUBLEVEL_DESERT_PY, 0x0004, 0x00ff, 0x0011}}};
 
 LevelRec sDesertLandLevelInfo = {(struct CLPS_Block *)&sDesertLandClps,
                                 (struct ObjTable *)&sDesertLandObjTable,

@@ -148,7 +148,7 @@ char sCaveArea2TexAnimMaterialName[8] = "mat_gas";
 char sCaveArea5TexAnimMaterialName[12] = "mat_zy_mizu";
 
 ExitEntry sCaveExits[1] = {
-    {0x0cc6, (s16)0xee9e, 0x13c9, (s16)0xc000, 0x0000, {0x21, 0x00, 0xff, 0x77}},
+    {0x0cc6, (s16)0xee9e, 0x13c9, (s16)0xc000, 0x0000, {SUBLEVEL_METAL_SWITCH, 0x00, 0xff, 0x77}},
 };
 
 ViewEntry sCaveViews[1] = {

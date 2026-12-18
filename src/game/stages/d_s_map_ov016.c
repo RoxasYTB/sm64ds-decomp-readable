@@ -101,7 +101,8 @@ struct PathDef sKaizokuIriePaths[2] = {
 };
 
 ExitEntry sKaizokuIrieExits[1] = {
-    {0x15ae, (s16)0xed0e, 0x0753, (s16)0xe71d, (s16)0xf8e4, {0x09, 0x00, 0xff, 0x33}},
+    {0x15ae, (s16)0xed0e, 0x0753, (s16)0xe71d, (s16)0xf8e4,
+     {SUBLEVEL_KAIZOKU_SHIP, 0x00, 0xff, 0x33}},
 };
 
 StandardEntry sKaizokuIrieArea0Star7Objects[1] = {

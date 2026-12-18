@@ -480,7 +480,7 @@ DoorEntry sWaterLandDoors[1] = {
 };
 
 ExitEntry sWaterLandExits[1] = {
-    {0x1de2, (s16)0xf9c0, (s16)0xe8c2, 0x0000, 0x0000, {0x01, 0x07, 0xff, 0xff}},
+    {0x1de2, (s16)0xf9c0, (s16)0xe8c2, 0x0000, 0x0000, {SUBLEVEL_MAIN_CASTLE, 0x07, 0xff, 0xff}},
 };
 
 const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2] = {

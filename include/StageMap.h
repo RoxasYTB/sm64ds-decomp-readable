@@ -5,6 +5,7 @@
  * LVL_Overlay.h; these are the same widths, for the stage-map translation
  * units, which are C. */
 #include "types.h"
+#include "Sublevel.h"
 
 struct CLPS_Block;
 
@@ -84,6 +85,8 @@ typedef struct ExitEntry {
     s16 z;       /* 0x04 */
     s16 rotX;    /* 0x06 */
     s16 rotY;    /* 0x08 */
+    /* The warp: destination sublevel, destination entrance, return entrance
+     * (0xff none), trigger size (see LVL_Overlay::ExitEntry). */
     u8 param[4]; /* 0x0a */
 } ExitEntry;
 

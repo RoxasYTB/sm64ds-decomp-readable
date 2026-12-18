@@ -57,6 +57,7 @@
 #pragma defer_codegen off
 
 #include "dScEntry_c.h"
+#include "Sublevel.h"
 #include "OAM.h"
 #include "OamAttr.h"
 #include "nitro/gx/gx_bgcnt.h"
@@ -652,7 +653,8 @@ dScEntry_c::StepSet sEntrySettingsSyncSteps = {sEnterSettingsSyncStep, sUpdateSe
 extern "C" u8 sScoreRowStartX[4] = {0x20, 0x2c, 0x48, 0x00};
 
 /* Course id started for each VS course slot. */
-extern "C" s8 sVsCourseSublevels[4] = {0x33, 0x2b, 0x1d, 0x2a};
+extern "C" s8 sVsCourseSublevels[4] = {SUBLEVEL_VS_MAIN, SUBLEVEL_VS_ISLAND, SUBLEVEL_PEACH_SLIDER,
+                                        SUBLEVEL_VS_CROSS};
 
 /* X the language tag is drawn at, indexed by language. Read-only, so the
    compiler files it in .rodata where the cartridge keeps it. */

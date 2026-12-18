@@ -52,7 +52,7 @@ ObjTable sExMMapArea0ObjTable = {0x0002, {0x00, 0x00}, &sExMMapArea0ObjSubTables
 Area sExMMapAreas[1] = {
     {(struct ObjTable *)&sExMMapArea0ObjTable, &sExMMapArea0TexAnim, 0x00, {0x00, 0x10, 0x27}}};
 ExitEntry sExMMapExits[1] = {
-    {0x0f6e, 0x1acd, (s16)0xebe2, (s16)0xc000, 0x0000, {0x2d, 0x00, 0x01, 0x55}}};
+    {0x0f6e, 0x1acd, (s16)0xebe2, (s16)0xc000, 0x0000, {SUBLEVEL_EX_MARIO, 0x00, 0x01, 0x55}}};
 ObjSubTable sExMMapArea0ObjSubTables[2] = {
     {LVL_OBJ_STANDARD, 89, {0, 0}, &sExMMapArea0Objects[0]},
     {LVL_OBJ_SIMPLE, 16, {0, 0}, &sExMMapArea0SimpleObjects[0]},

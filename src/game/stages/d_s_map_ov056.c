@@ -61,7 +61,7 @@ ObjSubTable sExWMapArea0ObjSubTables[2] = {
     {LVL_OBJ_SIMPLE, 58, {0, 0}, &sExWMapArea0SimpleObjects[0]},
 };
 ExitEntry sExWMapExits[1] = {
-    {(s16)0xd8fa, (s16)0xf56b, 0x1a96, (s16)0xc000, 0x0000, {0x31, 0x00, 0x01, 0xff}}};
+    {(s16)0xd8fa, (s16)0xf56b, 0x1a96, (s16)0xc000, 0x0000, {SUBLEVEL_EX_WARIO, 0x00, 0x01, 0xff}}};
 BTA_File sExWMapArea0TexAnim = {0x021d,
                                 0,
                                 (fx32 *)&sExWMapArea0TexAnimScales[0],

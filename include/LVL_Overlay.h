@@ -89,7 +89,15 @@ struct LVL_Overlay {
                                    most significant. The rest of this file is
                                    little-endian, so this is a stored big-endian
                                    word and not an accident of the recovery --
-                                   the ROM really does shift 0x0a by 24. */
+                                   the ROM really does shift 0x0a by 24.
+                                   The EXIT actor (daChScene_c) reads it as:
+                                   [0] destination sublevel (enum Sublevel),
+                                   [1] destination entrance id,
+                                   [2] return entrance in this sublevel, 0xff
+                                       for none (LoadLevel's last argument),
+                                   [3] trigger size: low nibble the width,
+                                       high nibble the height, each + 1 in
+                                       steps of 100 units. */
     };
 
     /* 0xc bytes. LoadDoorObjects. param is the spawn
@@ -117,7 +125,11 @@ struct LVL_Overlay {
     /* 0x10 bytes. LoadStandardObjects and
        LoadEntranceObjects. `raw' indexes
        sObjToActorIdTable for the actor id; positions are s16 world units
-       shifted left by 12 into fx32 on spawn, same as every other loader. */
+       shifted left by 12 into fx32 on spawn, same as every other loader.
+       In an entrance table the row index is the entrance id: player N of a
+       game spawns at row (entrance id + N). An entrance's param holds the
+       area in bits 0..2, the camera spawn parameter in bits 3..6 and the
+       entrance kind the player is spawned with in bits 7..10. */
     struct StandardEntry {
         u16      raw;           /* 0x00 -- object id index */
         s16      x;             /* 0x02 */

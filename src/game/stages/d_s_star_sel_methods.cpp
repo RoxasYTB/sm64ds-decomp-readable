@@ -18,6 +18,7 @@
  */
 #pragma defer_codegen off
 #include "common.h"
+#include "Sublevel.h"
 #include "PlayerInput.h"
 #include "nitro/hw/registers.h"
 #include "SpawnInfo.h"
@@ -898,7 +899,8 @@ s32 dScStarSel_c::InitResources() {
     LoadArchive(0);
     Enable3dEngines();
     Sound::LoadInitialGroup(3);
-    if (gNextSublevel == 0x24 || gNextSublevel == 0x26 || gNextSublevel == 0x28) {
+    if (gNextSublevel == SUBLEVEL_KOOPA1_BOSS || gNextSublevel == SUBLEVEL_KOOPA2_BOSS ||
+        gNextSublevel == SUBLEVEL_KOOPA3_BOSS) {
         Sound::LoadAndSetMusic_Layer1(0x24);
         func_0201277c(0xB8);
     } else {
