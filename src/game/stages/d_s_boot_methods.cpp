@@ -147,7 +147,7 @@ s32 dScBoot_c::InitResources() {
     DecompressLZ16(&data_02091570, G2S_GetBG2ScrPtr());
 
     gMainScreenLayers = DISPLAY_LAYER_BG0;
-    gSubScreenLayers = 4;
+    gSubScreenLayers = DISPLAY_LAYER_BG2;
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2);
 
@@ -239,8 +239,8 @@ s32 dScBoot_c::Behavior() {
                     UpdateButtonPalettes();
                     SetSubBg0Offset(0, 0);
                     SetSubBg1Offset(0, 0);
-                    gSubScreenLayers |= 3;
-                    gSubScreenLayers &= ~4;
+                    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+                    gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
                     mState = STATE_CONFIRM_ERASE;
                 }
             }
@@ -352,8 +352,8 @@ s32 dScBoot_c::Behavior() {
                 if (eraseFramesLeft == 60) {
                     Message::DisplaySaveStatusText(0x29d);
                 } else if (eraseFramesLeft == 0) {
-                    gSubScreenLayers &= ~3;
-                    gSubScreenLayers |= 4;
+                    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+                    gSubScreenLayers |= DISPLAY_LAYER_BG2;
                     mFadeTimer = 60;
                     mState = STATE_POST_ERASE_WAIT;
                 }
@@ -361,8 +361,8 @@ s32 dScBoot_c::Behavior() {
             break;
 
         case STATE_CANCEL_ERASE:
-            gSubScreenLayers &= ~3;
-            gSubScreenLayers |= 4;
+            gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+            gSubScreenLayers |= DISPLAY_LAYER_BG2;
             mFadeTimer = 60;
             mState = STATE_BOOT_WAIT;
             break;

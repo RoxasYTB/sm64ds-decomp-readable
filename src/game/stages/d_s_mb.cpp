@@ -217,7 +217,7 @@ s32 dScMB_c::Behavior() {
         DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2_GetOBJCharPtr());
         DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
         gMainScreenLayers = DISPLAY_LAYER_OBJ;
-        gSubScreenLayers = 0x10;
+        gSubScreenLayers = DISPLAY_LAYER_OBJ;
         GX_SetVisiblePlane(DISPLAY_LAYER_OBJ);
         GXS_SetVisiblePlane(DISPLAY_LAYER_OBJ);
         mStep++;

@@ -6,6 +6,31 @@
 #include "dBgW_Kc.h"
 #include "Fog.h"
 
+/* The seven stage wipes: indexes into sWipes and the wipe file id tables
+ * (sWipeFileIds names their models). */
+#define WIPE_MARIO  0
+#define WIPE_LUIGI  1
+#define WIPE_WARIO  2
+#define WIPE_YOSHI  3
+#define WIPE_KOOPA  4 /* Bowser's face, when the player dies */
+#define WIPE_STAR   5
+#define WIPE_CIRCLE 6 /* also the cannon's view */
+#define WIPE_COUNT  7
+
+/* How the player left the last level (LoadLevel's loadMode, SetNextLevel's
+ * argument); the next level keeps it in gPrevReturnState. */
+#define LEVEL_RETURN_NONE  0 /* an ordinary load */
+#define LEVEL_RETURN_EXIT  1 /* left the course alive */
+#define LEVEL_RETURN_DEATH 2 /* the player died */
+
+/* The boss fights: the three Bowser fights and the three Ex boss maps, as
+ * bits counted from SUBLEVEL_KOOPA1_BOSS. Entering one keeps the coins. */
+#define BOSS_FIGHT_BIT(sublevel) (1 << ((sublevel) - SUBLEVEL_KOOPA1_BOSS))
+#define BOSS_FIGHT_SUBLEVEL_BITS                                                     \
+    (BOSS_FIGHT_BIT(SUBLEVEL_KOOPA1_BOSS) | BOSS_FIGHT_BIT(SUBLEVEL_KOOPA2_BOSS) |   \
+     BOSS_FIGHT_BIT(SUBLEVEL_KOOPA3_BOSS) | BOSS_FIGHT_BIT(SUBLEVEL_EX_MARIO) |      \
+     BOSS_FIGHT_BIT(SUBLEVEL_EX_LUIGI) | BOSS_FIGHT_BIT(SUBLEVEL_EX_WARIO))
+
 struct SceneRelated;
 struct LVL_Overlay;
 struct dExtAnmTexSRT_c;

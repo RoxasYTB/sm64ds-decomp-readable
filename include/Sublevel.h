@@ -62,4 +62,40 @@ enum Sublevel {
     SUBLEVEL_COUNT
 };
 
+/* The course a sublevel belongs to: SublevelToLevel(sublevel). Save data,
+ * star counts and the pause menu count by course. */
+enum Course {
+    COURSE_NONE = -1,         /* the two test maps */
+    COURSE_BOMBHEI = 0,       /* Bob-omb Battlefield */
+    COURSE_BATTAN_KING,       /* Whomp's Fortress */
+    COURSE_KAIZOKU,           /* Jolly Roger Bay, with its ship */
+    COURSE_SNOW_MT,           /* Cool, Cool Mountain, with its slide */
+    COURSE_TERESA_HOUSE,      /* Big Boo's Haunt */
+    COURSE_CAVE,              /* Hazy Maze Cave */
+    COURSE_FIRE_LAND,         /* Lethal Lava Land, with its volcano */
+    COURSE_DESERT_LAND,       /* Shifting Sand Land, with its pyramid */
+    COURSE_WATER_LAND,        /* Dire, Dire Docks */
+    COURSE_SNOW_LAND,         /* Snowman's Land, with its igloo */
+    COURSE_WATER_CITY,        /* Wet-Dry World */
+    COURSE_HIGH_MT,           /* Tall, Tall Mountain, with its slide */
+    COURSE_TIBI_DEKA,         /* Tiny-Huge Island, both sides and inside */
+    COURSE_CLOCK_TOWER,       /* Tick Tock Clock */
+    COURSE_RAINBOW_CRUISE,    /* Rainbow Ride, the last of the fifteen main courses */
+    COURSE_KOOPA1,            /* Bowser in the Dark World and its fight */
+    COURSE_KOOPA2,            /* Bowser in the Fire Sea and its fight */
+    COURSE_KOOPA3,            /* Bowser in the Sky and its fight */
+    COURSE_EX_MARIO,          /* "Ex Mario" map and boss */
+    COURSE_EX_LUIGI,          /* "Ex Luigi" map and boss */
+    COURSE_EX_WARIO,          /* "Ex Wario" map and boss */
+    COURSE_PEACH_SLIDER,      /* the Princess's Secret Slide, the first secret course */
+    COURSE_SUISOU,            /* the Secret Aquarium */
+    COURSE_HABATAKE,          /* the Tower of the Wing Cap */
+    COURSE_HORISOKO,          /* Vanish Cap Under the Moat */
+    COURSE_METAL_SWITCH,      /* Cavern of the Metal Cap */
+    COURSE_RAINBOW_MARIO,     /* Wing Mario Over the Rainbow */
+    COURSE_VS_ISLAND,
+    COURSE_VS_CROSS,
+    COURSE_CASTLE             /* the castle, its grounds, courtyard, rec room, and Vs Main */
+};
+
 #endif

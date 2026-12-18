@@ -497,7 +497,7 @@ s32 dScEntry_c::InitResultResources() {
     }
 
     SetSteps(&sEntryResultsSteps);
-    mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, 1, 0);
+    mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, ENT_OBJ_RESULTS, 0);
     return 1;
 }
 
@@ -509,7 +509,7 @@ s32 dScEntry_c::InitEntryResources() {
     void *pltt;
     int mode;
 
-    if (param1 != 0 || func_0203d9b4() != 0) {
+    if (param1 != ENTRY_START_NEW || func_0203d9b4() != 0) {
         func_0200f13c();
         if (func_0203d9b4() != 0) {
             LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN,
@@ -530,7 +530,7 @@ s32 dScEntry_c::InitEntryResources() {
     mStepDelay = 0;
     mIconCount = 0;
 
-    if (param1 == 0) {
+    if (param1 == ENTRY_START_NEW) {
         if (func_0203da3c() == 0) {
             func_02030aa4(0);
             SetSteps(&sEntryRecruitSteps);
@@ -538,10 +538,10 @@ s32 dScEntry_c::InitEntryResources() {
             SetSteps(&EntryPlayerSelectIntroSteps);
         }
         ResetMatchRecords();
-        mode = 0;
+        mode = ENT_OBJ_PLAYER_SELECT;
     } else {
         SetSteps(&EntryCourseSelectSteps);
-        mode = 2;
+        mode = ENT_OBJ_COURSE_SELECT;
     }
 
     mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, mode, 0);
@@ -646,10 +646,10 @@ void dScEntry_c::UpdateSettingsSync() {
 /* Shows the waiting message and marks the local player ready. */
 void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(6);
     Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     SetLocalPlayerReady();
     func_02012790(0x120);
@@ -775,29 +775,31 @@ void dScEntry_c::EnterSoundSettings() {
 
     Message::DisplayOptionsMenuTextVS((GetSoundMode() + 9));
 
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(0xb, ~5);
 
     mSelectedIcon = 0;
 
-    mIcons[6].Place(5, 0, sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 56);
-    mIcons[7].Place(6, 0, sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 104);
-    mIcons[8].Place(0xc, 0, 86, 168);
-    mIcons[2].Place(1, 0, 172, 56);
-    mIcons[0].Place(3, 0, 100, 56);
-    mIcons[1].Place(4, 0, 244, 56);
+    mIcons[6].Place(ENTRY_ICON_SOUND_CAPTION, 0,
+                    sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 56);
+    mIcons[7].Place(ENTRY_ICON_BACKLIGHT_CAPTION, 0,
+                    sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 104);
+    mIcons[8].Place(ENTRY_ICON_LEFT_BUTTON, 0, 86, 168);
+    mIcons[2].Place(ENTRY_ICON_SOUND_MODE, 0, 172, 56);
+    mIcons[0].Place(ENTRY_ICON_LEFT_ARROW, 0, 100, 56);
+    mIcons[1].Place(ENTRY_ICON_RIGHT_ARROW, 0, 244, 56);
 
     mIcons[2].mOn = 1;
 
-    mIcons[3].Place(2, 0, 140, 104);
-    mIcons[4].Place(2, 0, 204, 104);
+    mIcons[3].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 140, 104);
+    mIcons[4].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 204, 104);
 
     if (gBacklightEnabled != 0)
         mIcons[3].mOn = 1;
     else
         mIcons[4].mOn = 1;
 
-    mIcons[5].Place(0xb, 0, 128, 168);
+    mIcons[5].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
 
     mIconCount = 9;
 
@@ -914,20 +916,20 @@ void dScEntry_c::EnterControlSettings() {
     mSelectedIcon = gControllerInputs[gActivePlayerSlot].mode;
 
     for (; i <= 2; i++) {
-        icon->Place(0, 0, 128, y);
+        icon->Place(ENTRY_ICON_OPTION_ROW, 0, 128, y);
         y += 40;
         icon++;
     }
 
     mIcons[mSelectedIcon].mOn = 1;
 
-    mIcons[3].Place(0xb, 0, 128, 168);
+    mIcons[3].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
 
     r = GetLanguageIndex();
-    mIcons[4].Place(0xc, 0, sLeftButtonXByLanguage[r], 168);
+    mIcons[4].Place(ENTRY_ICON_LEFT_BUTTON, 0, sLeftButtonXByLanguage[r], 168);
 
     mIconCount = 5;
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
 
     r = GetLanguageIndex();
     sEntryGraphCallback.QueueBg2Screen(LoadFile(sPlayModeSelectScreenFiles[r]));
@@ -941,7 +943,7 @@ void dScEntry_c::EnterControlSettings() {
 
     Message::DisplayControlSettingsTextVS(5);
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(0xb, ~5);
 
     mStepWork[0] = mSelectedIcon;
@@ -952,10 +954,10 @@ void dScEntry_c::EnterControlSettings() {
 void dScEntry_c::EnterQuitMessage() {
     gMainScreenLayers =
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-    gSubScreenLayers = gSubScreenLayers & (~1);
+    gSubScreenLayers = gSubScreenLayers & (~DISPLAY_LAYER_BG0);
     sEntryGraphCallback.SetBg2ScreenBase(6);
     Message::DisplayMessageVS(0x145, 0xb0, 0x17, -1);
-    gSubScreenLayers = gSubScreenLayers | 5;
+    gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
     G2_SetBlendBrightness(0x1f, ~5);
     mStepDelay = 2;
@@ -1037,22 +1039,22 @@ static inline int IsResultScene(const dScEntry_c *scene) {
 void dScEntry_c::EnterQuitConfirm() {
     void *fh;
 
-    gSubScreenLayers = gSubScreenLayers & ~1;
+    gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
     if (IsEntryScene(this)) {
         Message::DisplayDontSaveTextVS(0x19);
     } else {
-        gSubScreenLayers = gSubScreenLayers & ~4;
+        gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG2;
         fh = LoadFile(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(fh);
         Message::DisplayDontSaveTextVS(0x16);
-        gSubScreenLayers = gSubScreenLayers | 4;
+        gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG2;
         mRenderStep = sEntryRematchPromptSteps.render;
     }
-    gSubScreenLayers = gSubScreenLayers | 1;
+    gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG0;
     mIconCount = 2;
     mSelectedIcon = 1;
-    mIcons[0].Place(8, 0, 80, 168);
-    mIcons[1].Place(8, 0, 176, 168);
+    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, 80, 168);
+    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, 176, 168);
 }
 
 /* Waits for every player to choose a rematch, then starts it. */
@@ -1070,7 +1072,7 @@ void dScEntry_c::UpdateRematchSync() {
             gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
         mDisconnectHideMask = 0;
         mRenderStep = 0;
-        dScene_c::StartSceneFade(PROFILE_ENTRY, 2, 0);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_REMATCH, 0);
         data_02092778 = 1;
         return;
     }
@@ -1083,10 +1085,10 @@ void dScEntry_c::UpdateRematchSync() {
 
 /* Shows the waiting message and marks the local player ready for a rematch. */
 void dScEntry_c::EnterRematchSync() {
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(6);
     Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     if (data_0209fc58 == 0) {
         SetLocalPlayerReadyForRematch();
@@ -1186,7 +1188,7 @@ void dScEntry_c::UpdateRematchPrompt() {
  * a player disconnect HandlePlayerDisconnect clears gMainScreenLayers by
  * ~mDisconnectHideMask, and UpdateRematchSync clears both on its own. */
 void dScEntry_c::EnterRematchPrompt() {
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.SetBg2ScreenBase(1);
     sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN));
     LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
@@ -1194,10 +1196,10 @@ void dScEntry_c::EnterRematchPrompt() {
     Message::DisplayVsExitText(0x1f);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mSelectedIcon = 0;
-    mIcons[0].Place(0xa, 0, 128, 72);
-    mIcons[1].Place(0xa, 0, 128, 120);
+    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 72);
+    mIcons[1].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 120);
     mIconCount = 2;
     G2_SetBlendAlpha(4, 0x11, 0xc, 4);
     mDisconnectHideMask = 0xe;
@@ -1357,7 +1359,7 @@ void dScEntry_c::EnterResults() {
 
     Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24);
 
-    gSubScreenLayers |= 1;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0;
 
     ClearLocalPlayerReady();
 
@@ -1518,7 +1520,7 @@ void dScEntry_c::EnterCourseSelect() {
     icon_c *icon;
 
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.SetBg2ScreenBase(1);
     sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN));
     LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
@@ -1529,13 +1531,13 @@ void dScEntry_c::EnterCourseSelect() {
     else
         Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
 
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
 
     icon = mIcons;
     index = 0;
     x = 32;
     for (; index < 4; index++) {
-        icon->Place(7, index, x, 72);
+        icon->Place(ENTRY_ICON_COURSE_CHOICE, index, x, 72);
         mIcons[index].mOn = 1;
         mIcons[index].mPressTime = 8;
         x += 64;
@@ -1543,7 +1545,7 @@ void dScEntry_c::EnterCourseSelect() {
     }
 
     data_0209b2e4 = 4;
-    mIcons[4].Place(0xd, 4, 128, -20);
+    mIcons[4].Place(ENTRY_ICON_COURSE_MARKER, 4, 128, -20);
     mIconCount = 5;
     SetLocalPlayerReady();
     ClearGoSignal();
@@ -1588,7 +1590,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     int col;
     u16 *tiles;
     u32 palette;
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     if (GetLanguageIndex() == 0)
         LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_NSC_BIN, G2S_GetBG2ScrPtr());
     else
@@ -1603,7 +1605,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
             tiles[col] = palette | (tiles[col] & 0xfff);
         tiles += 32;
     }
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mStepDelay = 180;
     if (func_0203d974()) {
@@ -1670,11 +1672,11 @@ void dScEntry_c::UpdatePlayerSync() {
 void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
     if (func_0203d974()) {
-        gSubScreenLayers &= ~5;
+        gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
         void *screen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(screen);
         Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
-        gSubScreenLayers |= 5;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
         mIconCount = 0;
         mWaiting.wavePhase = 0;
         mWaiting.waveDelay = 120;
@@ -1749,11 +1751,11 @@ void dScEntry_c::UpdateSessionStart() {
    loaded (FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN) goes to BG2. */
 void dScEntry_c::EnterSessionStart() {
     mEntObj->WalkPlayersToSlots();
-    gSubScreenLayers &= ~5;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.QueueBg2Screen(data_0209b2e8);
     data_0209b2e8 = 0;
     Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
-    gSubScreenLayers |= 5;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
@@ -1810,14 +1812,14 @@ void dScEntry_c::UpdateSoloConfirm() {
 /* Enter step of the solo confirm steps: message 0x11 over a yes/no pair,
    and the recruiting link step is asked to wind down (func_02030a38). */
 void dScEntry_c::EnterSoloConfirm() {
-    gSubScreenLayers = gSubScreenLayers & ~1;
+    gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(2);
     Message::DisplayDontSaveTextVS(0x11);
 
-    gSubScreenLayers = gSubScreenLayers | 5;
+    gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mSelectedIcon = 1;
-    mIcons[0].Place(8, 0, 80, 168);
-    mIcons[1].Place(8, 0, 176, 168);
+    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, 80, 168);
+    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, 176, 168);
 
     mIconCount = 2;
     func_02030a38();
@@ -1901,11 +1903,11 @@ void dScEntry_c::UpdateRecruit() {
 
 /* Enter step of the recruit steps. */
 void dScEntry_c::EnterRecruit() {
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(1);
     Message::DisplayRecruitTextVS();
-    gSubScreenLayers |= 5;
-    mIcons[0].Place(0xa, 0, 128, 168);
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
+    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 168);
     mIconCount = 1;
     mStepPhase = 0;
     mWaiting.wavePhase = 0;
@@ -1954,7 +1956,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     int player;
     u8 disconnectFlags;
 
-    gSubScreenLayers = gSubScreenLayers & ~0x11;
+    gSubScreenLayers = gSubScreenLayers & ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
     activePeerMask = 0;
     peerActive = data_0209fc5d;
     for (player = 1; player < 4; player++) {
@@ -2013,7 +2015,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             }
         }
     }
-    gSubScreenLayers = gSubScreenLayers | 5;
+    gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
 }
 
@@ -2117,7 +2119,7 @@ s32 dScEntry_c::InitResources() {
     func_0200f2cc();
 
     {
-        if (IsResultScene(this) || param1 != 0 || func_0203d9b4() != 0) {
+        if (IsResultScene(this) || param1 != ENTRY_START_NEW || func_0203d9b4() != 0) {
             LoadTextNarcs();
             LoadArchive(0);
             LoadArchive(1);
@@ -2150,7 +2152,7 @@ s32 dScEntry_c::InitResources() {
     SetSubBg0Offset(0, 0);
     SetSubBg2Offset(0, 0);
     SetSubBg3Offset(0, 0);
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
 
     mFadeBrightness = 0;
     mFadeTick = 0;
@@ -2166,7 +2168,7 @@ s32 dScEntry_c::InitResources() {
     {
         if (IsEntryScene(this)) {
             InitEntryResources();
-            if (param1 == 0) {
+            if (param1 == ENTRY_START_NEW) {
                 if (func_0203da3c() == 0) {
                     data_0209b2e8 = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
                     UnloadArchive(0);
@@ -2188,7 +2190,7 @@ s32 dScEntry_c::InitResources() {
 
     {
         if (IsEntryScene(this)) {
-            if (param1 < 2) {
+            if (param1 < ENTRY_START_REMATCH) {
                 Sound::LoadAndSetMusic_Layer1(0x4c);
             }
         } else {

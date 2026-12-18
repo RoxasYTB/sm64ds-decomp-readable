@@ -13,6 +13,11 @@
 #define DENTOBJ_C_H
 #include "types.h"
 
+/* dEntObj_c's spawn parameter (param1): which figures and animations it loads. */
+#define ENT_OBJ_PLAYER_SELECT 0
+#define ENT_OBJ_RESULTS       1 /* win and lose poses, no arrow */
+#define ENT_OBJ_COURSE_SELECT 2
+
 #ifdef __cplusplus
 
 #include "dBase_c.h"

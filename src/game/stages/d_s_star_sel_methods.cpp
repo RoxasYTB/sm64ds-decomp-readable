@@ -1199,7 +1199,7 @@ s32 dScStarSel_c::InitResources() {
     mFaceAngle = 0;
     mBounceDelay = 120;
     mAnimFlip = 0;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(gMainScreenLayers);
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | 0x1000;
     mLifeIcon = gSaveBlock.file.mCharacter;

@@ -749,7 +749,7 @@ int dEntObj_c::CleanupResources() {
     sEntObjYoshiModel.Release();
     sEntObjYoshiHeadModel.Release();
     sEntObjYHeadEatAnim.Release();
-    if (param1 != 1) {
+    if (param1 != ENT_OBJ_RESULTS) {
         sEntObjYVsWait1PAnim.Release();
         sEntObjYVsWait2PAnim.Release();
         sEntObjYVsWait3PAnim.Release();
@@ -769,7 +769,7 @@ int dEntObj_c::CleanupResources() {
     }
     sEntObjYTxWaitTexSeq.Release();
     sE3StartMapR00Model.Release();
-    if (param1 != 1) {
+    if (param1 != ENT_OBJ_RESULTS) {
         sArrowModel.Release();
         sArrowAnim.Release();
     }
@@ -852,7 +852,7 @@ int dEntObj_c::InitResources() {
 
     InitialiseVramGlobals();
     dExtSimpleModel_c::LoadFile(sE3StartMapR00Model);
-    if (param1 != 1) {
+    if (param1 != ENT_OBJ_RESULTS) {
         dExtSimpleModel_c::LoadFile(sArrowModel);
         dExtFrameCtrl_c::LoadFile(sArrowAnim);
     }
@@ -860,7 +860,7 @@ int dEntObj_c::InitResources() {
     dExtSimpleModel_c::LoadFile(sEntObjYoshiHeadModel);
     dExtFrameCtrl_c::LoadFile(sEntObjYHeadEatAnim);
 
-    if (param1 != 1) {
+    if (param1 != ENT_OBJ_RESULTS) {
         dExtFrameCtrl_c::LoadFile(sEntObjYVsWait1PAnim);
         dExtFrameCtrl_c::LoadFile(sEntObjYVsWait2PAnim);
         dExtFrameCtrl_c::LoadFile(sEntObjYVsWait3PAnim);
@@ -891,7 +891,7 @@ int dEntObj_c::InitResources() {
        ~dEntObj_c proves the extent; see tools/dtor_members.py. */
     mModel.mat4x3 = gScratchMtx;
 
-    if (param1 != 1) {
+    if (param1 != ENT_OBJ_RESULTS) {
         mAnmModel.SetFile((BMD_File *)sArrowModel.filePtr, 1, -1);
         mAnmModel.SetAnim((BCA_File *)sArrowAnim.filePtr, 0, 0x1000, 0);
     }
@@ -913,7 +913,7 @@ int dEntObj_c::InitResources() {
     sPosePattern = -1;
     mAnimActive = 0;
 
-    if (param1 == 2) {
+    if (param1 == ENT_OBJ_COURSE_SELECT) {
         int localPlayer = GetLocalPlayerId();
         PlaySelectAnimWhenIdle(localPlayer);
     }

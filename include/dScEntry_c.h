@@ -8,6 +8,30 @@
 
 struct dEntObj_c;
 
+/* Icon types, the first argument of icon_c::Place. Types 0..2 and 8..11 are
+ * panels of the BG2 screen that change palette when on; the others draw OAM
+ * sprites. The half extents of each type are in sIconHalfExtents. */
+#define ENTRY_ICON_OPTION_ROW        0  /* one of the three control mode rows */
+#define ENTRY_ICON_SOUND_MODE        1  /* the sound mode between the two arrows */
+#define ENTRY_ICON_BACKLIGHT_SWITCH  2  /* the backlight on and off panels */
+#define ENTRY_ICON_LEFT_ARROW        3
+#define ENTRY_ICON_RIGHT_ARROW       4
+#define ENTRY_ICON_SOUND_CAPTION     5  /* half extents depend on the language */
+#define ENTRY_ICON_BACKLIGHT_CAPTION 6  /* half extents depend on the language */
+#define ENTRY_ICON_COURSE_CHOICE     7  /* one of the four VS courses */
+#define ENTRY_ICON_HALF_BUTTON       8  /* one of two side-by-side buttons */
+#define ENTRY_ICON_UNUSED_PANEL      9  /* no screen places it */
+#define ENTRY_ICON_WIDE_BUTTON       10
+#define ENTRY_ICON_CENTER_BUTTON     11 /* half extents depend on the language */
+#define ENTRY_ICON_LEFT_BUTTON       12
+#define ENTRY_ICON_COURSE_MARKER     13 /* slides in over the picked course */
+
+/* The entry scene's spawn parameter (param1). */
+#define ENTRY_START_NEW         0 /* from the menus: recruit or pick players */
+#define ENTRY_START_FROM_COURSE 1 /* back from a VS course: pick the next one */
+#define ENTRY_START_REMATCH     2 /* rematch from the results: keep the music */
+
+
 /* Course-entry / results scene. ov075 hosts ENTRY(6) and RESULT(7); both
  * spawn dScEntry_c. Nested icon_c (dThIcon_c leaf) and graphCallback_c
  * (dGraph_c::callback_c leaf). Nine course/character icons on the sub

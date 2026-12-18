@@ -283,3 +283,6 @@ N10	ov002	0x0210d9c0	sWarioCapModel	ModelFile(0x8014) = ar0 data/normal_obj/obj_
 N10	ov002	0x0210d9a8	sNumberModel	ModelFile(0x8009) = ar0 data/normal_obj/number/number.bmd
 N10	ov002	0x0210da38	sAbukuModel	ModelFile(0x8004) = ar0 data/enemy/water_bomb/abuku.bmd
 N10	ov002	0x0210d9f0	sObjKokutenModel	ModelFile(0x9c0c) = ar1 data/normal_obj/obj_kokuten/obj_kokuten.bmd
+N8	main	0x0203d9b4	IsLinkHost	body: not MB_IsMultiBootChild and link player index 0; dScEntry_c loads the host-only screens under it
+N8	main	0x0203d974	IsLinkGuest	body: the exact inverse of 0x0203d9b4; dScEntry_c::UpdateCourseSelect copies the host pick under it
+N8	main	0x0209b2e4	gVsCourseIndex	dScEntry_c::StartMatch indexes sVsCourseSublevels with it; UpdateCourseSelect copies GetParentCourseIndex into it; 4 = no course yet

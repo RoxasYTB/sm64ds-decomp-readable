@@ -124,7 +124,7 @@ void dScEntry_c::icon_c::Render() {
     xy[1] = mY;
 
     switch (unk_01c) {
-    case 7: {
+    case ENTRY_ICON_COURSE_CHOICE: {
         int spriteIndex;
         void *spriteData;
         int scale;
@@ -149,16 +149,16 @@ void dScEntry_c::icon_c::Render() {
         return;
     }
 
-    case 0:
-    case 1:
-    case 2:
+    case ENTRY_ICON_OPTION_ROW:
+    case ENTRY_ICON_SOUND_MODE:
+    case ENTRY_ICON_BACKLIGHT_SWITCH:
         paletteBits = (mOn != 0) ? 0x6000 : 0x5000;
         /* Cases 0..2 share the fill loop with cases 8..11. */
         if (0) {
-        case 8:
-        case 9:
-        case 10:
-        case 11:
+        case ENTRY_ICON_HALF_BUTTON:
+        case ENTRY_ICON_UNUSED_PANEL:
+        case ENTRY_ICON_WIDE_BUTTON:
+        case ENTRY_ICON_CENTER_BUTTON:
             paletteBits = (mOn != 0) ? 0x2000 : 0x1000;
         }
         halfWidth = mHalfW;
@@ -180,27 +180,27 @@ void dScEntry_c::icon_c::Render() {
         }
         return;
 
-    case 3:
+    case ENTRY_ICON_LEFT_ARROW:
         if (mOn != 0)
             xy[0] = (s16)(xy[0] - 2);
         sprite = sLeftArrowSprite;
         break;
 
-    case 4:
+    case ENTRY_ICON_RIGHT_ARROW:
         if (mOn != 0)
             xy[0] = (s16)(xy[0] + 2);
         sprite = sRightArrowSprite;
         break;
 
-    case 13:
+    case ENTRY_ICON_COURSE_MARKER:
         if (func_0203d974() != 0 && unk_020 >= 4)
             return;
         sprite = sCharacterIconSprites[unk_020];
         break;
 
-    case 5:
-    case 6:
-    case 12:
+    case ENTRY_ICON_SOUND_CAPTION:
+    case ENTRY_ICON_BACKLIGHT_CAPTION:
+    case ENTRY_ICON_LEFT_BUTTON:
     default:
         return;
     }
@@ -211,7 +211,7 @@ void dScEntry_c::icon_c::Render() {
 /* A course icon (type 13) slides up while its course is picked and down otherwise,
  * taking the new pick once out of sight. */
 void dScEntry_c::icon_c::Behavior() {
-    if (unk_01c == 0xd) {
+    if (unk_01c == ENTRY_ICON_COURSE_MARKER) {
         if (unk_020 == data_0209b2e4) {
             ApproachLinear2(mY, 20, 8);
         } else {
@@ -232,18 +232,20 @@ void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     int widthLanguage, heightLanguage;
     unk_01c = type;
     unk_020 = index;
-    touchKind = (unk_01c < 7) ? 2 : (unk_01c < 0xd) ? 1 : 0;
-    if (type == 5) {
+    touchKind = (unk_01c < ENTRY_ICON_COURSE_CHOICE)   ? 2
+                : (unk_01c < ENTRY_ICON_COURSE_MARKER) ? 1
+                                                       : 0;
+    if (type == ENTRY_ICON_SOUND_CAPTION) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
         dThIcon_c::Place(touchKind, x, y, sSoundCaptionHalfExtentsByLanguage[widthLanguage].w,
                          sSoundCaptionHalfExtentsByLanguage[heightLanguage].h);
-    } else if (type == 6) {
+    } else if (type == ENTRY_ICON_BACKLIGHT_CAPTION) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
         dThIcon_c::Place(touchKind, x, y, sBacklightCaptionHalfExtentsByLanguage[widthLanguage].w,
                          sBacklightCaptionHalfExtentsByLanguage[heightLanguage].h);
-    } else if (type == 0xb) {
+    } else if (type == ENTRY_ICON_CENTER_BUTTON) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
         dThIcon_c::Place(touchKind, x, y, sCenterButtonHalfExtentsByLanguage[widthLanguage].w,

@@ -293,7 +293,7 @@ u8 gStarSelectPickedCharacter = 0xff;
 s8 gCheckpointSublevel = -1;
 s8 gReturnSublevel = -1;
 s8 gCurrentAreaId = -1;
-s8 gLastCourseSublevel = 6;
+s8 gLastCourseSublevel = SUBLEVEL_BOMBHEI_MAP;
 u8 gPlayerCharacters[4] = {0, 1, 2, 3};
 int gLevelMaxY = 0x7fffffff;
 int sLoadedLevelOverlay = -1;
@@ -627,9 +627,9 @@ void StartExitCharacterWipe(void);
 void CloseCircleWipe(void);
 void StartCannonViewWipe(void);
 void EnterBigBoosHaunt(void);
-void HitDeathPlane(int arg);
+void HitDeathPlane(int returnState);
 void ExitLevel(void);
-void SetNextLevel(int arg);
+void SetNextLevel(int returnState);
 void SetNextStar(void);
 void DeathTable_SetBit(s32 id);
 u32 DeathTable_GetBit(s32 id);
@@ -643,7 +643,7 @@ int GiveRedCoins(int i, int amt);
 short NumCoins(void);
 void GiveCoins(int idx, int amount);
 void InitControllerMode(int idx, u8 val);
-int ClaimMapCapIconSlot(int a, unsigned char b);
+int ClaimMapCapIconSlot(int owner, unsigned char character);
 int GetLevelMinimapScale(void);
 int GetMinimapPaletteFile(void);
 int GetMinimapTilesFile(void);
@@ -780,7 +780,7 @@ void dScStage_c::VE_Update() {
         }
         sVsExitScreenStep = 2;
         gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-        gSubScreenLayers &= ~3;
+        gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
         G2_BlendNone();
         G2S_BlendNone();
         break;
@@ -808,7 +808,7 @@ void dScStage_c::VE_Init() {
     SetSubBg0Offset(0, 0);
     SetSubBg1Offset(0, 0);
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= 3;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
     gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
     gActorUpdateMask = gNextActorUpdateMask;
     gVsExitScreenActive = 1;
@@ -853,8 +853,8 @@ void dScStage_c::LC_Render() {
         Deallocate(p);
     }
 
-    if (SublevelToLevel(gLastCourseSublevel) >= 0xf &&
-        SublevelToLevel(gLastCourseSublevel) < 0x15) {
+    if (SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1 &&
+        SublevelToLevel(gLastCourseSublevel) < COURSE_PEACH_SLIDER) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
@@ -868,7 +868,7 @@ void dScStage_c::LC_Render() {
     }
 
     if (sLevelClearNewRecord != 0) {
-        if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= 0xf) {
+        if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1) {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
@@ -947,7 +947,7 @@ void dScStage_c::LC_Update() {
                     sStopMusicDuringFade = 1;
                 }
                 sMenuWaitTimer = 30;
-                if (level < 0xf) {
+                if (level < COURSE_KOOPA1) {
                     u8 coins = sLevelClearCoinCount;
                     if (SaveData::GetCoinRecord(level) >= coins)
                         return;
@@ -956,9 +956,9 @@ void dScStage_c::LC_Update() {
                     func_02012790(0x22);
                     return;
                 }
-                if (level < 0xf)
+                if (level < COURSE_KOOPA1)
                     return;
-                if (level >= 0x15)
+                if (level >= COURSE_PEACH_SLIDER)
                     return;
                 func_02012790(0x22);
                 Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
@@ -968,7 +968,7 @@ void dScStage_c::LC_Update() {
             func_02012790(0x15);
             return;
         }
-        if (sLevelClearCoinCount == 0 && level >= 0xf && level < 0x15) {
+        if (sLevelClearCoinCount == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
             Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
             sStopMusicDuringFade = 1;
         }
@@ -980,7 +980,7 @@ void dScStage_c::LC_Update() {
     case 2: {
         int t6;
         int t5;
-        if (SublevelToLevel(gCurrentSublevel) == 0x1d) {
+        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000);
         } else {
@@ -994,7 +994,7 @@ void dScStage_c::LC_Update() {
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG2;
-        gSubScreenLayers |= 3;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         G2_SetBlendBrightness(t6 | 0x20, -7);
         G2S_SetBlendBrightness(t5 | 0x20, -7);
         gLevelClearStep = 3;
@@ -1088,7 +1088,7 @@ void dScStage_c::LC_Update() {
             sStopMusicDuringFade = 0;
         }
         gMainScreenLayers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-        gSubScreenLayers &= ~3;
+        gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
         G2_BlendNone();
         if (sSelectedMenuButton != 1) {
             gMeterCounterSlideState = 5;
@@ -1243,7 +1243,7 @@ void dScStage_c::PS_Render() {
 
     if (IsVsMode() && data_0209fc68 == 0) {
         OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
-    } else if (sPauseState == 1 || (SublevelToLevel(gCurrentSublevel) == 0x1d &&
+    } else if (sPauseState == 1 || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                                     (sPauseState < 7U || sPauseState > 8U))) {
         int star;
         unsigned char x;
@@ -1565,7 +1565,7 @@ void dScStage_c::PS_Cleanup() {
         sPausedDuringTimer = 0;
     }
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-    gSubScreenLayers &= ~3;
+    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
     if (sStopMusicDuringFade == 0)
         Sound::UnpauseMusic();
     else
@@ -1662,8 +1662,8 @@ void dScStage_c::PS_Update() {
             sPauseDisplayedCourse = i;
             sCourseArrowsHidden = 1;
         } else {
-            if (SublevelToLevel(gLastCourseSublevel) >= 0xf) {
-                sPauseDisplayedCourse = 0xf;
+            if (SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1) {
+                sPauseDisplayedCourse = COURSE_KOOPA1;
             } else {
                 sPauseDisplayedCourse = SublevelToLevel(gLastCourseSublevel);
             }
@@ -1685,7 +1685,7 @@ void dScStage_c::PS_Update() {
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-        gSubScreenLayers |= 3;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         sNextPauseState = 1;
         return;
     }
@@ -1853,7 +1853,7 @@ void dScStage_c::PS_Update() {
             SetSubBg0Offset(0, 0);
             SetSubBg1Offset(0, 0);
             gMainScreenLayers |= DISPLAY_LAYER_BG2;
-            gSubScreenLayers |= 3;
+            gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
             return;
         }
         sNextPauseState = 0xb;
@@ -1960,7 +1960,7 @@ void dScStage_c::PS_Update() {
         gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
-        gSubScreenLayers |= 3;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         return;
     }
     case 5: {
@@ -2095,7 +2095,7 @@ void dScStage_c::PS_Update() {
         gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
         gMainScreenLayers |= DISPLAY_LAYER_BG2;
         gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-        gSubScreenLayers |= 3;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         return;
     }
     case 8: {
@@ -2262,7 +2262,7 @@ void dScStage_c::PS_Update() {
                     return;
                 }
                 func_02012790(0x5c);
-                if (SublevelToLevel(gCurrentSublevel) == 0x1d) {
+                if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
                     sNextPauseState = 0;
                 } else {
                     sNextPauseState = 2;
@@ -2288,7 +2288,7 @@ void dScStage_c::PS_Update() {
         sBackButtonSelected = 0;
         sOkBackRowPressed = 0;
         dScStage_c::PS_UpdateOkAndBackButtons(1);
-        if (SublevelToLevel(gCurrentSublevel) == 0x1d) {
+        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
             gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
         } else {
             gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
@@ -2545,7 +2545,7 @@ void dScStage_c::PS_Update() {
                     return;
                 }
                 func_02012790(0x5d);
-                if (SublevelToLevel(gCurrentSublevel) == 0x1d) {
+                if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
                     sNextPauseState = 0;
                 } else {
                     sNextPauseState = 2;
@@ -2762,7 +2762,7 @@ void dScStage_c::PS_Update() {
             gActorUpdateMask = gNextActorUpdateMask;
             return;
         }
-        LoadLevelNoReturn(SUBLEVEL_CASTLE_1F, 0, -1, 0);
+        LoadLevelNoReturn(SUBLEVEL_CASTLE_1F, 0, -1, LEVEL_RETURN_NONE);
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
         sStopMusicDuringFade = 1;
@@ -2833,7 +2833,7 @@ void dScStage_c::PS_Init() {
         if (isVsMode != 0 && data_0209fc68 == 0) {
             sNextPauseState = 4;
         } else {
-            if (SublevelToLevel(gCurrentSublevel) == 0x1d)
+            if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
                 sNextPauseState = 0;
             else
                 sNextPauseState = 2;
@@ -2845,10 +2845,12 @@ void dScStage_c::PS_Init() {
     G2S_SetBlendBrightness(subBlendTargets | 0x20, -7);
 }
 
-int IsActorOnCurrentMinimap(int x) {
+/* Whether the actor is on the minimap shown now. Always false during the
+ * castle fall cutscene. */
+int IsActorOnCurrentMinimap(int actor) {
     if (!IsCastleFallCutsceneRunning()) {
         unsigned char saved = *&gCurrentMinimapID;
-        int r = GetMinimapID((dActor_c *)x, -1);
+        int r = GetMinimapID((dActor_c *)actor, -1);
         if (r == saved)
             return 1;
     }
@@ -2948,6 +2950,8 @@ extern "C" void StartExitFaderWipe(int index) {
     f->SetToStart();
 }
 
+/* Once the scene fader has stopped, forgets the active wipe and clears the
+ * blending. */
 extern "C" void ReleaseTransitionFaderIfIdle(void) {
     dFdBrightness_c *o = gSceneFader;
     if (o->IsBetweenStartAndEnd() == 0) {
@@ -2956,60 +2960,65 @@ extern "C" void ReleaseTransitionFaderIfIdle(void) {
     }
 }
 
-/* Wipe slot 6 (sWipes[6], 0x240 bytes in) seen through its fader vtable: slots
+/* The circle wipe (sWipes[WIPE_CIRCLE]) seen through its fader vtable: slots
    3/4 (SetBackwardTime/SetForwardTime) are called here with two arguments,
-   slots 8/9 are SetToEnd/SetToStart. */
+   slots 8/9 are SetToEnd/SetToStart. Slots 0..2 and 5..7 are not called. */
 struct WipeFader {
     virtual void w0();
     virtual void w1();
     virtual void w2();
-    virtual void w3(int, int);
-    virtual void w4(int, int);
+    virtual void SetBackwardTime(int, int);
+    virtual void SetForwardTime(int, int);
     virtual void w5();
     virtual void w6();
     virtual void w7();
-    virtual void w8();
-    virtual void w9();
+    virtual void SetToEnd();
+    virtual void SetToStart();
 };
+/* Opens the circle wipe over 30 frames, unless a scene fade is running. */
 extern "C" void OpenCircleWipe(void) {
     if (gSceneFader->IsBetweenStartAndEnd() != 0)
         return;
-    dFdWipe_c *wipe = sWipes + 6;
+    dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     WipeFader *o2 = (WipeFader *)wipe;
     data_0209d4b0 = wipe;
-    o2->w8();
-    o2->w3(30, 0);
+    o2->SetToEnd();
+    o2->SetBackwardTime(30, 0);
 }
 
+/* Closes the circle wipe over 30 frames, unless a scene fade is running. */
 void CloseCircleWipe(void) {
     if (gSceneFader->IsBetweenStartAndEnd() != 0)
         return;
-    dFdWipe_c *wipe = sWipes + 6;
+    dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     WipeFader *o2 = (WipeFader *)wipe;
     data_0209d4b0 = wipe;
-    o2->w9();
-    o2->w4(30, 0);
+    o2->SetToStart();
+    o2->SetForwardTime(30, 0);
 }
 
+/* Leaves the cannon view: drops the circle wipe if it is the active one. */
 extern "C" void EndCannonViewWipe(void) {
-    if (data_0209d4b0 == sWipes + 6) {
+    if (data_0209d4b0 == sWipes + WIPE_CIRCLE) {
         data_0209d4b0 = 0;
         G2_BlendNone();
     }
     gInCannonView = 0;
 }
 
-/* One entry past the six wipes' 0x240 bytes: two words at +0x4/+0x8. */
+/* The circle wipe, past the first six wipes, seen as raw words: +0x4 and
+   +0x8 are written by StartCannonViewWipe. */
 typedef struct WipeEntry {
     u32 pad0;
     u32 field4;
     u32 field8;
 } WipeEntry;
 
+/* Enters the cannon view through the circle wipe. */
 void StartCannonViewWipe(void) {
     WipeEntry *entry;
     dScene_c::SetAndStopColorFader();
-    dFdWipe_c *wipe = sWipes + 6;
+    dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     entry = (WipeEntry *)wipe;
     data_0209d4b0 = wipe;
     entry->field4 = 0xc00;
@@ -3019,47 +3028,47 @@ void StartCannonViewWipe(void) {
 
 /* Sends the player into Big Boo's Haunt, star 0. */
 void EnterBigBoosHaunt(void) {
-    LoadLevel(SUBLEVEL_TERESA_HOUSE, 0, 0, 0, 0);
+    LoadLevel(SUBLEVEL_TERESA_HOUSE, 0, 0, LEVEL_RETURN_NONE, 0);
 }
 
-/* Kill the player: if lives remain, go to the next level with reason 2,
-   otherwise trigger a game-over scene fade. Then play the death sound. */
+/* Kill the player: if lives remain, leave the level as a death, otherwise
+   trigger a game-over scene fade. Then the Bowser wipe and the death sound. */
 extern "C" void KillPlayer(void) {
     if (gNumLives != 0)
-        SetNextLevel(2);
+        SetNextLevel(LEVEL_RETURN_DEATH);
     else
         dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, 0);
-    StartExitFaderWipe(4);
+    StartExitFaderWipe(WIPE_KOOPA);
     func_02012790(0x18);
 }
 
 /* The player hit a death plane: either restart (SetNextLevel) or trigger a
    scene fade, then always exit with StartExitFaderWipe. */
-void HitDeathPlane(int arg) {
-    if (gNumLives != 0 || arg == 0)
-        SetNextLevel(arg);
+void HitDeathPlane(int returnState) {
+    if (gNumLives != 0 || returnState == LEVEL_RETURN_NONE)
+        SetNextLevel(returnState);
     else
         dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, 0);
-    StartExitFaderWipe(6);
+    StartExitFaderWipe(WIPE_CIRCLE);
 }
 
-/* Exit the current level: next level 1 (the castle grounds), then the exit
-   wipe. */
+/* Exit the current level alive (SetNextLevel picks where to), then the
+   character's exit wipe. */
 void ExitLevel(void) {
-    SetNextLevel(1);
+    SetNextLevel(LEVEL_RETURN_EXIT);
     StartExitCharacterWipe();
 }
 
 /* Leaves the level the way back: the return sublevel and entrance (sLevelReturnTable,
  * or the castle grounds), else the castle grounds entrance 13. */
-void SetNextLevel(int arg) {
+void SetNextLevel(int returnState) {
     int v = gCurrentSublevel;
     unsigned int i;
     struct LevelReturnEntry *p;
 
     if (v == SUBLEVEL_RAINBOW_MARIO) {
-        if (arg != 1) {
-            gReturnSublevel = 1;
+        if (returnState != LEVEL_RETURN_EXIT) {
+            gReturnSublevel = SUBLEVEL_MAIN_CASTLE;
             gReturnEntranceId = 0xa;
         }
     } else {
@@ -3074,7 +3083,7 @@ void SetNextLevel(int arg) {
         }
     }
 
-    if (gReturnSublevel < 0 || SublevelToLevel(v) == 0x1d) {
+    if (gReturnSublevel < 0 || SublevelToLevel(v) == COURSE_CASTLE) {
         gNextSublevel = SUBLEVEL_MAIN_CASTLE;
         sNextEntranceId = 0xd;
     } else {
@@ -3085,7 +3094,7 @@ void SetNextLevel(int arg) {
     gReturnSublevel = -1;
     gNextStarId = gCurrentStarId;
     SetNextStar();
-    sReturnState = arg;
+    sReturnState = returnState;
 }
 
 /* Picks star 1 for the next sublevel unless it is a course with star select, the
@@ -3097,9 +3106,9 @@ void SetNextStar(void) {
     if (IsVsMode())
         return;
     if (level != -1) {
-        if (level <= 0xe)
+        if (level <= COURSE_RAINBOW_CRUISE)
             return;
-        if (level == 0x13)
+        if (level == COURSE_EX_LUIGI)
             return;
     }
     gNextStarId = 1;
@@ -3190,6 +3199,8 @@ void dScStage_c::RenderVsModeNewStar() {
     sVsNewStarSoundPlayed = 0;
 }
 
+/* Shows the VS "new star" banner for 180 frames (three seconds), unless the
+ * start countdown is still running. */
 extern "C" void ShowVsNewStarBanner(void) {
     if (gVsCountdownNumber != 0)
         return;
@@ -3398,11 +3409,13 @@ extern "C" int GiveHealth(int idx, int amt) {
     return v;
 }
 
-extern "C" void SetLevelHeightBounds(int a, int b) {
-    gLevelMinY = a;
-    gLevelMaxY = b;
-    gLevelMinY -= 0x64000;
-    gLevelMaxY += 0x64000;
+/* Stores the level's lowest and highest collision heights, widened by 100
+ * units on each side. */
+extern "C" void SetLevelHeightBounds(int minY, int maxY) {
+    gLevelMinY = minY;
+    gLevelMaxY = maxY;
+    gLevelMinY -= 100 * FX32_ONE;
+    gLevelMaxY += 100 * FX32_ONE;
 }
 
 /* The save file keeps the active player's controller mode at
@@ -3419,12 +3432,14 @@ void SetControllerMode(unsigned char mode) {
     gSaveBlock.file.controllerMode = mode;
 }
 
-int ClaimMapCapIconSlot(int a, unsigned char b) {
+/* Takes the first free one of the nine minimap cap icons for an actor and a
+ * character. Returns its slot, or -1 when all nine are taken. */
+int ClaimMapCapIconSlot(int owner, unsigned char character) {
     int i;
     for (i = 0; i < 9; i++) {
         if (gMapCapIconOwners[i] == 0) {
-            gMapCapIconOwners[i] = a;
-            gMapCapIconCharacters[i] = b;
+            gMapCapIconOwners[i] = owner;
+            gMapCapIconCharacters[i] = character;
             return i;
         }
     }
@@ -3440,6 +3455,7 @@ int dScStage_c::GetSkyboxID() {
     return (p[6] >> 4) & 0x1f;
 }
 
+/* The level's minimap scale. */
 int GetLevelMinimapScale(void) {
     return sLevelInfo->minimapScale;
 }
@@ -3576,7 +3592,8 @@ void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnE
         gNextStarId = sCheckpointStarId;
     } else {
         cur = SublevelToLevel(gCurrentSublevel);
-        if (gReturnSublevel >= 0 && (cur == 6 || cur == 7 || cur == 0xb)) {
+        if (gReturnSublevel >= 0 &&
+            (cur == COURSE_FIRE_LAND || cur == COURSE_DESERT_LAND || cur == COURSE_HIGH_MT)) {
             gCheckpointSublevel = gNextSublevel;
             sCheckpointEntranceId = sNextEntranceId;
             sCheckpointStarId = gNextStarId;
@@ -3618,7 +3635,7 @@ extern "C" void SetPlayerGlobals(void) {
    menu. */
 extern "C" void ExitMinigameMenu(void) {
     if (sReturnToRecRoom) {
-        LoadLevelNoReturn(SUBLEVEL_PLAYROOM, 4, 1, 0);
+        LoadLevelNoReturn(SUBLEVEL_PLAYROOM, 4, 1, LEVEL_RETURN_NONE);
         gCurrentSublevel = SUBLEVEL_BOMBHEI_MAP;
         dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
     } else {
@@ -3643,8 +3660,9 @@ void PrepareVsMode(void) {
     SaveData::SetDefaultValues(&gSaveBlock.file);
 }
 
+/* After a game over: start again at the castle grounds. */
 extern "C" void ContinueAfterGameOver(void) {
-    StartFile(1, 0);
+    StartFile(SUBLEVEL_MAIN_CASTLE, 0);
 }
 
 /* Start a single-player file: clear the game mode, load the level, set the
@@ -3652,11 +3670,11 @@ extern "C" void ContinueAfterGameOver(void) {
    clear the star/level flags, then start the scene fade. */
 extern "C" void StartFile(s8 levelID, u8 entranceID) {
     gGameMode = 0;
-    LoadLevelNoReturn(levelID, entranceID, 1, 0);
+    LoadLevelNoReturn(levelID, entranceID, 1, LEVEL_RETURN_NONE);
     SetPlayerGlobals();
     gPlayerCharacters[0] = gSaveBlock.file.mCharacter;
     SetNumPlayers(1);
-    gLastCourseSublevel = 6;
+    gLastCourseSublevel = SUBLEVEL_BOMBHEI_MAP;
     gCollectedStarId = 0;
     dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
 }
@@ -4131,7 +4149,7 @@ int dScStage_c::Render() {
     if (gGamePaused != 0) {
         PS_Render();
     } else if (gLevelClearScreenActive != 0 && gLevelClearStep != 0) {
-        int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < 0xf) ? 128 : 112;
+        int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < COURSE_KOOPA1) ? 128 : 112;
         if (sLevelClearNewRecord != 0)
             coinCounterY += 16;
         OAM::Render(0, &OAM::COIN, 104, coinCounterY, -1, -1, 0);
@@ -4247,7 +4265,7 @@ int dScStage_c::Behavior() {
     if (gNextSublevel >= 0) {
         int lvl = SublevelToLevel(gNextSublevel);
         int lvl2 = SublevelToLevel(gCurrentSublevel);
-        if (!IsCastleFallCutsceneRunning() && lvl <= 0xe && lvl != lvl2 &&
+        if (!IsCastleFallCutsceneRunning() && lvl <= COURSE_RAINBOW_CRUISE && lvl != lvl2 &&
             gCheckpointSublevel < 0 &&
             (gNextSublevel != SUBLEVEL_TERESA_HOUSE || sNextEntranceId != 4)) {
             dScene_c::SetSceneToSpawn(PROFILE_STAR_SELECT, 0);
@@ -4679,15 +4697,16 @@ int dScStage_c::InitResources() {
 
         int nextLevel = SublevelToLevel(gNextSublevel);
         int previousLevel = SublevelToLevel(gCurrentSublevel);
+        /* Bit n stands for sublevel SUBLEVEL_KOOPA1_BOSS + n. */
         u32 sublevelBit = ((u8)gNextSublevel + 0xDC) & 0xFF;
-        int specialSublevel = 0;
-        if (sublevelBit <= 0xD) {
-            if ((1 << sublevelBit) & 0x2A15)
-                specialSublevel = 1;
+        int isBossFight = 0;
+        if (sublevelBit <= SUBLEVEL_EX_WARIO - SUBLEVEL_KOOPA1_BOSS) {
+            if ((1 << sublevelBit) & BOSS_FIGHT_SUBLEVEL_BITS)
+                isBossFight = 1;
         }
 
-        if (IsVsMode() || sReturnState == 2 || specialSublevel || nextLevel == 0x1D ||
-            nextLevel != previousLevel) {
+        if (IsVsMode() || sReturnState == LEVEL_RETURN_DEATH || isBossFight ||
+            nextLevel == COURSE_CASTLE || nextLevel != previousLevel) {
             int row = 0;
             sEventFlags = 0;
             do {
@@ -4709,7 +4728,7 @@ int dScStage_c::InitResources() {
                 int vsModeCounters = IsGameMode(1);
                 u8 loadMode = sReturnState;
                 do {
-                    if (vsModeCounters || (specialSublevel == 0 && loadMode != 1)) {
+                    if (vsModeCounters || (isBossFight == 0 && loadMode != LEVEL_RETURN_EXIT)) {
                         gNumCoins[idx] = 0;
                     }
                     *p1 = 0;
@@ -4784,7 +4803,7 @@ int dScStage_c::InitResources() {
         G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                          GX_BG_CHARBASE_0x1c000, GX_BG_EXTPLTT_01);
         G2_BG1Mosaic(false);
-        gSubScreenLayers = 0x18;
+        gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
         gGameOverScreenActive = 0;
         gGraphCallback = &sStageGraphCallback;
         gNextActorUpdateMask = 0;
@@ -5043,7 +5062,8 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
             volatile u16 fillTile = 0x10d0;
             MI_CpuFill16(clearScreenMap, fillTile, 0x800);
         }
-        gSubScreenLayers = 0x17;
+        gSubScreenLayers =
+            DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
         SetSubBg2Offset(0, 0);
@@ -5128,7 +5148,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         return;
     }
 
-    if (SublevelToLevel(sublevel) == 0x1d) {
+    if (SublevelToLevel(sublevel) == COURSE_CASTLE) {
         volatile u16 blankTile = 0;
         MI_CpuFill16(screenMap, blankTile, 0x40);
         LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap + 0x40);

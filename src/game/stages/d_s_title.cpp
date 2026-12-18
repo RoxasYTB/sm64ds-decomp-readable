@@ -212,7 +212,7 @@ s32 dScTitle_c::InitResources() {
     }
     GX_LoadOBJ(gDebugLevelSelectArrowNcg, 0, 0x2000);
     GX_LoadOBJPltt(gFont2DNcl, 0, 0x200);
-    gMainScreenLayers = 0x11;
+    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
     gFrameStep = 2;
     this->TitleScrollLevelList();

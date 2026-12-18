@@ -305,7 +305,7 @@ s32 dScGameOver_c::InitResources() {
         mGlyphUnused[i] = 0;
     }
 
-    gSubScreenLayers = 0x14;
+    gSubScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(gMainScreenLayers);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
     gGameOverScreenActive = 1;
@@ -489,7 +489,7 @@ void dScGameOver_c::UpdateIntro() {
         }
         this->mIntroPhase = 2;
         gMainScreenLayers |= DISPLAY_LAYER_BG0;
-        gSubScreenLayers |= 3;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         break;
     }
 }

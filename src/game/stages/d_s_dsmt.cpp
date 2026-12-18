@@ -38,6 +38,7 @@
 
 #include "dScDSMT_c.h"
 #include "ProfileId.h"
+#include "Sublevel.h"
 #include "SpawnInfo.h"
 #include "types.h"
 #include "Sound.h"
@@ -281,7 +282,7 @@ s32 dScDSMT_c::Behavior() {
             saveSlot = 2;
         }
         func_02013c84(saveSlot, data_0209b33c + saveSlot, -1, &gSaveBlock.file);
-        StartFile(1, 0);
+        StartFile(SUBLEVEL_MAIN_CASTLE, 0);
     } else if (result == 6) {
         if (data_0209d524 == 0) {
             Heap *archiveHeap = (Heap *)func_0201a458();
