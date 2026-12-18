@@ -190,28 +190,28 @@
   ],
   "data": [
     {
-      "symbol": "data_ov070_021233ec",
+      "symbol": "sInitChasePmf",
       "address": "0x021233ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for func_ov070_02121fb0; __sinit copies it into state 0's init slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov070_021233f4",
+      "symbol": "sInitEatenPmf",
       "address": "0x021233f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for func_ov070_02121ef8; __sinit copies it into state 1's init slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov070_021233fc",
+      "symbol": "sChasePmf",
       "address": "0x021233fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for func_ov070_02121f18; __sinit copies it into state 0's behavior slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov070_02123404",
+      "symbol": "sEatenPmf",
       "address": "0x02123404",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -535,25 +535,25 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_ov070_021233ec",
+      "symbol": "sInitChasePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the func_ov070_02121fb0 member-pointer constant local; the configured symbol is the global relocation destination at 0x021233ec"
     },
     {
-      "symbol": "data_ov070_021233f4",
+      "symbol": "sInitEatenPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the func_ov070_02121ef8 member-pointer constant local; the configured symbol is the global relocation destination at 0x021233f4"
     },
     {
-      "symbol": "data_ov070_021233fc",
+      "symbol": "sChasePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the func_ov070_02121f18 member-pointer constant local; the configured symbol is the global relocation destination at 0x021233fc"
     },
     {
-      "symbol": "data_ov070_02123404",
+      "symbol": "sEatenPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the func_ov070_02121eb0 member-pointer constant local; the configured symbol is the global relocation destination at 0x02123404"
@@ -562,23 +562,23 @@
   "defined_symbol_renames": [
     {
       "from": "@638",
-      "to": "data_ov070_021233ec",
-      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant data_ov070_021233ec Re-keyed from @675 to @638 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sInitChasePmf",
+      "evidence": "compiler temp for the func_ov070_02121fb0 member pointer; retail names that .data constant sInitChasePmf Re-keyed from @675 to @638 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@642",
-      "to": "data_ov070_021233f4",
-      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant data_ov070_021233f4 Re-keyed from @679 to @642 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sInitEatenPmf",
+      "evidence": "compiler temp for the func_ov070_02121ef8 member pointer; retail names that .data constant sInitEatenPmf Re-keyed from @679 to @642 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@640",
-      "to": "data_ov070_021233fc",
-      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant data_ov070_021233fc Re-keyed from @677 to @640 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sChasePmf",
+      "evidence": "compiler temp for the func_ov070_02121f18 member pointer; retail names that .data constant sChasePmf Re-keyed from @677 to @640 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@644",
-      "to": "data_ov070_02123404",
-      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant data_ov070_02123404 Re-keyed from @681 to @644 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEatenPmf",
+      "evidence": "compiler temp for the func_ov070_02121eb0 member pointer; retail names that .data constant sEatenPmf Re-keyed from @681 to @644 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -597,7 +597,7 @@
       "source": "0x02123090",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021233ec",
+      "symbol": "sInitChasePmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021233ec"
@@ -607,7 +607,7 @@
       "source": "0x02123094",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021233fc",
+      "symbol": "sChasePmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021233fc"
@@ -617,7 +617,7 @@
       "source": "0x02123098",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021233f4",
+      "symbol": "sInitEatenPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021233f4"
@@ -627,7 +627,7 @@
       "source": "0x0212309c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123404",
+      "symbol": "sEatenPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123404"

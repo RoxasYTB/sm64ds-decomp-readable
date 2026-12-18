@@ -271,73 +271,73 @@
   ],
   "data": [
     {
-      "symbol": "data_ov072_021229f4",
+      "symbol": "sStateSpatOutEnterPmf",
       "address": "0x021229f4",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_021229fc",
+      "symbol": "sStateKeepDistanceEnterPmf",
       "address": "0x021229fc",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a04",
+      "symbol": "sStateEatenEnterPmf",
       "address": "0x02122a04",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a0c",
+      "symbol": "sStateDiveUpdatePmf",
       "address": "0x02122a0c",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a14",
+      "symbol": "sStateKeepDistanceUpdatePmf",
       "address": "0x02122a14",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a1c",
+      "symbol": "sStateEatenUpdatePmf",
       "address": "0x02122a1c",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a24",
+      "symbol": "sStateSpatOutUpdatePmf",
       "address": "0x02122a24",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a2c",
+      "symbol": "sStateWalkToMotherUpdatePmf",
       "address": "0x02122a2c",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a34",
+      "symbol": "sStateWalkToMotherEnterPmf",
       "address": "0x02122a34",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a3c",
+      "symbol": "sStateHeldUpdatePmf",
       "address": "0x02122a3c",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a44",
+      "symbol": "sStateHeldEnterPmf",
       "address": "0x02122a44",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
     },
     {
-      "symbol": "data_ov072_02122a4c",
+      "symbol": "sStateDiveEnterPmf",
       "address": "0x02122a4c",
       "size": "0x8",
       "evidence": "compiler-generated member-pointer literal; target and zero adjustment independently matched to retail and initializer use"
@@ -943,62 +943,62 @@
   "defined_symbol_renames": [
     {
       "from": "@941",
-      "to": "data_ov072_02122a34",
+      "to": "sStateWalkToMotherEnterPmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @916 to @852 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @852 to @860 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @860 to @852 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @852 to @846 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @846 to @883 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @883 to @885 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @894 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @891 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @891 to @886 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @886 to @885 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @885 to @974 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @974 to @972 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @972 to @978 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @978 to @941 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@937",
-      "to": "data_ov072_02122a44",
+      "to": "sStateHeldEnterPmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @912 to @848 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @848 to @856 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @856 to @848 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @848 to @842 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @842 to @879 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @879 to @881 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @890 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @887 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @887 to @882 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @882 to @881 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @881 to @970 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @970 to @968 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @968 to @974 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @974 to @937 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@939",
-      "to": "data_ov072_02122a3c",
+      "to": "sStateHeldUpdatePmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @914 to @850 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @850 to @858 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @858 to @850 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @850 to @844 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @844 to @881 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @881 to @883 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @892 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @889 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @889 to @884 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @884 to @883 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @883 to @972 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @972 to @970 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @970 to @976 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @976 to @939 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@951",
-      "to": "data_ov072_02122a24",
+      "to": "sStateSpatOutUpdatePmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @926 to @862 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @862 to @870 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @870 to @862 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @862 to @856 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @856 to @893 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @893 to @895 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @904 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @901 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @901 to @896 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @896 to @895 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @895 to @984 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @984 to @982 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @982 to @988 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @988 to @951 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@933",
-      "to": "data_ov072_02122a4c",
+      "to": "sStateDiveEnterPmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @908 to @844 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @844 to @852 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @852 to @844 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @844 to @838 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @838 to @875 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @875 to @877 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @886 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @883 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @883 to @878 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @878 to @877 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @877 to @966 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @966 to @964 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @964 to @970 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @970 to @933 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@931",
-      "to": "data_ov072_02122a14",
+      "to": "sStateKeepDistanceUpdatePmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @906 to @842 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @842 to @850 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @850 to @842 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @842 to @836 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @836 to @873 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @873 to @875 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @884 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @881 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @881 to @876 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @876 to @875 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @875 to @964 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @964 to @962 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @962 to @968 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @968 to @931 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@935",
-      "to": "data_ov072_02122a0c",
+      "to": "sStateDiveUpdatePmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @910 to @846 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @846 to @854 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @854 to @846 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @846 to @840 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @840 to @877 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @877 to @879 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @888 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @885 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @885 to @880 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @880 to @879 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @879 to @968 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @968 to @966 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @966 to @972 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @972 to @935 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@949",
-      "to": "data_ov072_021229f4",
+      "to": "sStateSpatOutEnterPmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @924 to @860 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @860 to @868 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @868 to @860 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @860 to @854 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @854 to @891 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @891 to @893 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @902 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @899 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @899 to @894 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @894 to @893 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @893 to @982 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @982 to @980 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @980 to @986 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @986 to @949 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@945",
-      "to": "data_ov072_02122a04",
+      "to": "sStateEatenEnterPmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @920 to @856 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @856 to @864 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @864 to @856 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @856 to @850 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @850 to @887 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @887 to @889 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @898 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @895 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @895 to @890 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @890 to @889 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @889 to @978 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @978 to @976 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @976 to @982 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @982 to @945 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@943",
-      "to": "data_ov072_02122a2c",
+      "to": "sStateWalkToMotherUpdatePmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @918 to @854 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @854 to @862 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @862 to @854 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @854 to @848 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @848 to @885 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @885 to @887 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @896 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @893 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @893 to @888 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @888 to @887 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @887 to @976 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @976 to @974 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @974 to @980 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @980 to @943 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@929",
-      "to": "data_ov072_021229fc",
+      "to": "sStateKeepDistanceEnterPmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @904 to @840 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @840 to @848 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @848 to @840 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @840 to @834 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @834 to @871 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @871 to @873 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @882 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @879 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @879 to @874 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @874 to @873 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @873 to @962 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @962 to @960 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @960 to @966 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @966 to @929 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@947",
-      "to": "data_ov072_02122a1c",
+      "to": "sStateEatenUpdatePmf",
       "evidence": "Actual emitted compiler-local symbol mapped by exact retail initializer relocation destination and native target identity; no claim of original source spelling | compiler temp; batch 5 of the Fix12 rename deletes this TU's named-parameter local externs ahead of it, lowering the per-TU @NNN uniquifier, so mwcc emits it under this name now (notes/mwccarm-codegen.md 6az) Re-keyed from @922 to @858 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @858 to @866 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @866 to @858 when d_a_pg_bby dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @858 to @852 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @852 to @889 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @889 to @891 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @900 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed to @897 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @897 to @892 after #821 r93 (StateHeldUpdate's goto became one if on IsFlagSet). (measured from the compiled object). Re-keyed from @892 to @891 #821 r95: daPgBby_c GuardStepHeight goto bail -> one || test with a file-local Abs; literal pool renumbered (measured from the compiled object). Re-keyed from @891 to @980 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @980 to @978 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @978 to @984 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @984 to @947 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -1054,73 +1054,73 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "data_ov072_02122a34",
+      "symbol": "sStateWalkToMotherEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a44",
+      "symbol": "sStateHeldEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a3c",
+      "symbol": "sStateHeldUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a24",
+      "symbol": "sStateSpatOutUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a4c",
+      "symbol": "sStateDiveEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a14",
+      "symbol": "sStateKeepDistanceUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a0c",
+      "symbol": "sStateDiveUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_021229f4",
+      "symbol": "sStateSpatOutEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a04",
+      "symbol": "sStateEatenEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a2c",
+      "symbol": "sStateWalkToMotherUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_021229fc",
+      "symbol": "sStateKeepDistanceEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
     },
     {
-      "symbol": "data_ov072_02122a1c",
+      "symbol": "sStateEatenUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "Expose actual compiler definition as configured global identity without changing storage, value, symbol index or relocation destination"
@@ -1656,7 +1656,7 @@
       "source": "0x021226b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_021229fc",
+      "symbol": "sStateKeepDistanceEnterPmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x021229fc"
@@ -1666,7 +1666,7 @@
       "source": "0x021226b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a14",
+      "symbol": "sStateKeepDistanceUpdatePmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a14"
@@ -1676,7 +1676,7 @@
       "source": "0x021226bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a4c",
+      "symbol": "sStateDiveEnterPmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a4c"
@@ -1686,7 +1686,7 @@
       "source": "0x021226c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a0c",
+      "symbol": "sStateDiveUpdatePmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a0c"
@@ -1696,7 +1696,7 @@
       "source": "0x021226c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a44",
+      "symbol": "sStateHeldEnterPmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a44"
@@ -1706,7 +1706,7 @@
       "source": "0x021226c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a3c",
+      "symbol": "sStateHeldUpdatePmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a3c"
@@ -1716,7 +1716,7 @@
       "source": "0x021226cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a34",
+      "symbol": "sStateWalkToMotherEnterPmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a34"
@@ -1726,7 +1726,7 @@
       "source": "0x021226d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a2c",
+      "symbol": "sStateWalkToMotherUpdatePmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a2c"
@@ -1736,7 +1736,7 @@
       "source": "0x021226d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a04",
+      "symbol": "sStateEatenEnterPmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a04"
@@ -1746,7 +1746,7 @@
       "source": "0x021226d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a1c",
+      "symbol": "sStateEatenUpdatePmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a1c"
@@ -1756,7 +1756,7 @@
       "source": "0x021226dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_021229f4",
+      "symbol": "sStateSpatOutEnterPmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x021229f4"
@@ -1766,7 +1766,7 @@
       "source": "0x021226e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122a24",
+      "symbol": "sStateSpatOutUpdatePmf",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122a24"

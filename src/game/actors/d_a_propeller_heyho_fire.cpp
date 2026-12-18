@@ -186,9 +186,9 @@ int daPropeller_Heyho_Fire_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
     if (mModel.SetFile(file, 1, -1) == 0)
         return 0;
-    unk_358 = param1 & 0xff;
-    if (unk_358 > 1)
-        unk_358 = 0;
+    mFireVariant = param1 & 0xff;
+    if (mFireVariant > 1)
+        mFireVariant = 0;
     mTerminalVelocity = -0x64000;
     mdCcAc_c.Init(this, 0xa000, 0xa000, 0x200004, 0);
     mAngle.y = mPrevAngle.y;

@@ -304,126 +304,126 @@
   ],
   "data": [
     {
-      "symbol": "data_ov071_02122b60",
+      "symbol": "sSpdWalkMainPmf",
       "address": "0x02122b60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Walk_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b68",
+      "symbol": "sDropInitPmf",
       "address": "0x02122b68",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Drop_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b70",
+      "symbol": "sDropMainPmf",
       "address": "0x02122b70",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Drop_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b78",
+      "symbol": "sSpdWalkInitPmf",
       "address": "0x02122b78",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Walk_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b80",
+      "symbol": "sSpdWaitMainPmf",
       "address": "0x02122b80",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Wait_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b88",
+      "symbol": "sSpdWaitInitPmf",
       "address": "0x02122b88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Wait_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b90",
+      "symbol": "sEatenMainPmf",
       "address": "0x02122b90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Eaten_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122b98",
+      "symbol": "sKnockedAwayMainPmf",
       "address": "0x02122b98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_KnockedAway_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122ba0",
+      "symbol": "sKnockedAwayInitPmf",
       "address": "0x02122ba0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_KnockedAway_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122ba8",
+      "symbol": "sSpitMainPmf",
       "address": "0x02122ba8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Spit_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122bb0",
+      "symbol": "sSpitInitPmf",
       "address": "0x02122bb0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Spit_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122bb8",
+      "symbol": "sEatenInitPmf",
       "address": "0x02122bb8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Eaten_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122bc0",
+      "symbol": "sReturnMainPmf",
       "address": "0x02122bc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Return_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122bc8",
+      "symbol": "sReturnInitPmf",
       "address": "0x02122bc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Return_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122bd0",
+      "symbol": "sRecoilMainPmf",
       "address": "0x02122bd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Recoil_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122bd8",
+      "symbol": "sRecoilInitPmf",
       "address": "0x02122bd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Recoil_Init; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122be0",
+      "symbol": "sLeapMainPmf",
       "address": "0x02122be0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for St_Leap_Main; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov071_02122be8",
+      "symbol": "sLeapInitPmf",
       "address": "0x02122be8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -988,7 +988,7 @@
       "source": "0x0212287c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b88",
+      "symbol": "sSpdWaitInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b88"
@@ -998,7 +998,7 @@
       "source": "0x02122880",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b80",
+      "symbol": "sSpdWaitMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b80"
@@ -1008,7 +1008,7 @@
       "source": "0x02122884",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b68",
+      "symbol": "sDropInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b68"
@@ -1018,7 +1018,7 @@
       "source": "0x02122888",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b70",
+      "symbol": "sDropMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b70"
@@ -1028,7 +1028,7 @@
       "source": "0x0212288c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b78",
+      "symbol": "sSpdWalkInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b78"
@@ -1048,7 +1048,7 @@
       "source": "0x02122894",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b60",
+      "symbol": "sSpdWalkMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b60"
@@ -1058,7 +1058,7 @@
       "source": "0x02122898",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122be8",
+      "symbol": "sLeapInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122be8"
@@ -1068,7 +1068,7 @@
       "source": "0x0212289c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122be0",
+      "symbol": "sLeapMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122be0"
@@ -1078,7 +1078,7 @@
       "source": "0x021228a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122bd8",
+      "symbol": "sRecoilInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122bd8"
@@ -1088,7 +1088,7 @@
       "source": "0x021228a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122bd0",
+      "symbol": "sRecoilMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122bd0"
@@ -1098,7 +1098,7 @@
       "source": "0x021228a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122bc8",
+      "symbol": "sReturnInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122bc8"
@@ -1108,7 +1108,7 @@
       "source": "0x021228ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122bc0",
+      "symbol": "sReturnMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122bc0"
@@ -1118,7 +1118,7 @@
       "source": "0x021228b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122bb8",
+      "symbol": "sEatenInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122bb8"
@@ -1128,7 +1128,7 @@
       "source": "0x021228b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b90",
+      "symbol": "sEatenMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b90"
@@ -1138,7 +1138,7 @@
       "source": "0x021228b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122bb0",
+      "symbol": "sSpitInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122bb0"
@@ -1148,7 +1148,7 @@
       "source": "0x021228bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122ba8",
+      "symbol": "sSpitMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122ba8"
@@ -1158,7 +1158,7 @@
       "source": "0x021228c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122ba0",
+      "symbol": "sKnockedAwayInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122ba0"
@@ -1168,7 +1168,7 @@
       "source": "0x021228c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122b98",
+      "symbol": "sKnockedAwayMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122b98"
@@ -1390,109 +1390,109 @@
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02122f90"
     },
     {
-      "symbol": "data_ov071_02122b60",
+      "symbol": "sSpdWalkMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Walk_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b60"
     },
     {
-      "symbol": "data_ov071_02122b68",
+      "symbol": "sDropInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Drop_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b68"
     },
     {
-      "symbol": "data_ov071_02122b70",
+      "symbol": "sDropMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Drop_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b70"
     },
     {
-      "symbol": "data_ov071_02122b78",
+      "symbol": "sSpdWalkInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Walk_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b78"
     },
     {
-      "symbol": "data_ov071_02122b80",
+      "symbol": "sSpdWaitMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Wait_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b80"
     },
     {
-      "symbol": "data_ov071_02122b88",
+      "symbol": "sSpdWaitInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Wait_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b88"
     },
     {
-      "symbol": "data_ov071_02122b90",
+      "symbol": "sEatenMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Eaten_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b90"
     },
     {
-      "symbol": "data_ov071_02122b98",
+      "symbol": "sKnockedAwayMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_KnockedAway_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122b98"
     },
     {
-      "symbol": "data_ov071_02122ba0",
+      "symbol": "sKnockedAwayInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_KnockedAway_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122ba0"
     },
     {
-      "symbol": "data_ov071_02122ba8",
+      "symbol": "sSpitMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Spit_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122ba8"
     },
     {
-      "symbol": "data_ov071_02122bb0",
+      "symbol": "sSpitInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Spit_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bb0"
     },
     {
-      "symbol": "data_ov071_02122bb8",
+      "symbol": "sEatenInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Eaten_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bb8"
     },
     {
-      "symbol": "data_ov071_02122bc0",
+      "symbol": "sReturnMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Return_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bc0"
     },
     {
-      "symbol": "data_ov071_02122bc8",
+      "symbol": "sReturnInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Return_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bc8"
     },
     {
-      "symbol": "data_ov071_02122bd0",
+      "symbol": "sRecoilMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Recoil_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bd0"
     },
     {
-      "symbol": "data_ov071_02122bd8",
+      "symbol": "sRecoilInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Recoil_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122bd8"
     },
     {
-      "symbol": "data_ov071_02122be0",
+      "symbol": "sLeapMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Leap_Main member-pointer constant local; the configured symbol is the global relocation destination at 0x02122be0"
     },
     {
-      "symbol": "data_ov071_02122be8",
+      "symbol": "sLeapInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the St_Leap_Init member-pointer constant local; the configured symbol is the global relocation destination at 0x02122be8"
@@ -1501,93 +1501,93 @@
   "defined_symbol_renames": [
     {
       "from": "@602",
-      "to": "data_ov071_02122b60",
-      "evidence": "compiler temp for the St_Walk_Main member pointer; retail names that .data constant data_ov071_02122b60 Re-keyed from @639 to @602 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sSpdWalkMainPmf",
+      "evidence": "compiler temp for the St_Walk_Main member pointer; retail names that .data constant sSpdWalkMainPmf Re-keyed from @639 to @602 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@596",
-      "to": "data_ov071_02122b68",
-      "evidence": "compiler temp for the St_Drop_Init member pointer; retail names that .data constant data_ov071_02122b68 Re-keyed from @633 to @596 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sDropInitPmf",
+      "evidence": "compiler temp for the St_Drop_Init member pointer; retail names that .data constant sDropInitPmf Re-keyed from @633 to @596 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@598",
-      "to": "data_ov071_02122b70",
-      "evidence": "compiler temp for the St_Drop_Main member pointer; retail names that .data constant data_ov071_02122b70 Re-keyed from @635 to @598 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sDropMainPmf",
+      "evidence": "compiler temp for the St_Drop_Main member pointer; retail names that .data constant sDropMainPmf Re-keyed from @635 to @598 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@600",
-      "to": "data_ov071_02122b78",
-      "evidence": "compiler temp for the St_Walk_Init member pointer; retail names that .data constant data_ov071_02122b78 Re-keyed from @637 to @600 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sSpdWalkInitPmf",
+      "evidence": "compiler temp for the St_Walk_Init member pointer; retail names that .data constant sSpdWalkInitPmf Re-keyed from @637 to @600 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@594",
-      "to": "data_ov071_02122b80",
-      "evidence": "compiler temp for the St_Wait_Main member pointer; retail names that .data constant data_ov071_02122b80 Re-keyed from @631 to @594 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sSpdWaitMainPmf",
+      "evidence": "compiler temp for the St_Wait_Main member pointer; retail names that .data constant sSpdWaitMainPmf Re-keyed from @631 to @594 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@592",
-      "to": "data_ov071_02122b88",
-      "evidence": "compiler temp for the St_Wait_Init member pointer; retail names that .data constant data_ov071_02122b88 Re-keyed from @629 to @592 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sSpdWaitInitPmf",
+      "evidence": "compiler temp for the St_Wait_Init member pointer; retail names that .data constant sSpdWaitInitPmf Re-keyed from @629 to @592 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@618",
-      "to": "data_ov071_02122b90",
-      "evidence": "compiler temp for the St_Eaten_Main member pointer; retail names that .data constant data_ov071_02122b90 Re-keyed from @655 to @618 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEatenMainPmf",
+      "evidence": "compiler temp for the St_Eaten_Main member pointer; retail names that .data constant sEatenMainPmf Re-keyed from @655 to @618 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@626",
-      "to": "data_ov071_02122b98",
-      "evidence": "compiler temp for the St_KnockedAway_Main member pointer; retail names that .data constant data_ov071_02122b98 Re-keyed from @663 to @626 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sKnockedAwayMainPmf",
+      "evidence": "compiler temp for the St_KnockedAway_Main member pointer; retail names that .data constant sKnockedAwayMainPmf Re-keyed from @663 to @626 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@624",
-      "to": "data_ov071_02122ba0",
-      "evidence": "compiler temp for the St_KnockedAway_Init member pointer; retail names that .data constant data_ov071_02122ba0 Re-keyed from @661 to @624 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sKnockedAwayInitPmf",
+      "evidence": "compiler temp for the St_KnockedAway_Init member pointer; retail names that .data constant sKnockedAwayInitPmf Re-keyed from @661 to @624 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@622",
-      "to": "data_ov071_02122ba8",
-      "evidence": "compiler temp for the St_Spit_Main member pointer; retail names that .data constant data_ov071_02122ba8 Re-keyed from @659 to @622 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sSpitMainPmf",
+      "evidence": "compiler temp for the St_Spit_Main member pointer; retail names that .data constant sSpitMainPmf Re-keyed from @659 to @622 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@620",
-      "to": "data_ov071_02122bb0",
-      "evidence": "compiler temp for the St_Spit_Init member pointer; retail names that .data constant data_ov071_02122bb0 Re-keyed from @657 to @620 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sSpitInitPmf",
+      "evidence": "compiler temp for the St_Spit_Init member pointer; retail names that .data constant sSpitInitPmf Re-keyed from @657 to @620 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@616",
-      "to": "data_ov071_02122bb8",
-      "evidence": "compiler temp for the St_Eaten_Init member pointer; retail names that .data constant data_ov071_02122bb8 Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEatenInitPmf",
+      "evidence": "compiler temp for the St_Eaten_Init member pointer; retail names that .data constant sEatenInitPmf Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@614",
-      "to": "data_ov071_02122bc0",
-      "evidence": "compiler temp for the St_Return_Main member pointer; retail names that .data constant data_ov071_02122bc0 Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sReturnMainPmf",
+      "evidence": "compiler temp for the St_Return_Main member pointer; retail names that .data constant sReturnMainPmf Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@612",
-      "to": "data_ov071_02122bc8",
-      "evidence": "compiler temp for the St_Return_Init member pointer; retail names that .data constant data_ov071_02122bc8 Re-keyed from @649 to @612 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sReturnInitPmf",
+      "evidence": "compiler temp for the St_Return_Init member pointer; retail names that .data constant sReturnInitPmf Re-keyed from @649 to @612 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@610",
-      "to": "data_ov071_02122bd0",
-      "evidence": "compiler temp for the St_Recoil_Main member pointer; retail names that .data constant data_ov071_02122bd0 Re-keyed from @647 to @610 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sRecoilMainPmf",
+      "evidence": "compiler temp for the St_Recoil_Main member pointer; retail names that .data constant sRecoilMainPmf Re-keyed from @647 to @610 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@608",
-      "to": "data_ov071_02122bd8",
-      "evidence": "compiler temp for the St_Recoil_Init member pointer; retail names that .data constant data_ov071_02122bd8 Re-keyed from @645 to @608 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sRecoilInitPmf",
+      "evidence": "compiler temp for the St_Recoil_Init member pointer; retail names that .data constant sRecoilInitPmf Re-keyed from @645 to @608 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@606",
-      "to": "data_ov071_02122be0",
-      "evidence": "compiler temp for the St_Leap_Main member pointer; retail names that .data constant data_ov071_02122be0 Re-keyed from @643 to @606 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sLeapMainPmf",
+      "evidence": "compiler temp for the St_Leap_Main member pointer; retail names that .data constant sLeapMainPmf Re-keyed from @643 to @606 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@604",
-      "to": "data_ov071_02122be8",
-      "evidence": "compiler temp for the St_Leap_Init member pointer; retail names that .data constant data_ov071_02122be8 Re-keyed from @641 to @604 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sLeapInitPmf",
+      "evidence": "compiler temp for the St_Leap_Init member pointer; retail names that .data constant sLeapInitPmf Re-keyed from @641 to @604 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@589",

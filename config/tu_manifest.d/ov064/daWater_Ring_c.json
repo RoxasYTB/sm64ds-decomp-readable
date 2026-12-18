@@ -148,28 +148,28 @@
   ],
   "data": [
     {
-      "symbol": "data_ov064_0211c3b0",
+      "symbol": "sInitStateActivePmf",
       "address": "0x0211c3b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for InitStateActive; __sinit copies it into the active state's init slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov064_0211c3b8",
+      "symbol": "sStatePassedPmf",
       "address": "0x0211c3b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StatePassed; __sinit copies it into the passed state's execute slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov064_0211c3c0",
+      "symbol": "sInitStatePassedPmf",
       "address": "0x0211c3c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for InitStatePassed; __sinit copies it into the passed state's init slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov064_0211c3c8",
+      "symbol": "sStateActivePmf",
       "address": "0x0211c3c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -567,25 +567,25 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_ov064_0211c3b0",
+      "symbol": "sInitStateActivePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitStateActive member-pointer constant local; the configured symbol is the global relocation destination at 0x0211c3b0"
     },
     {
-      "symbol": "data_ov064_0211c3b8",
+      "symbol": "sStatePassedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StatePassed member-pointer constant local; the configured symbol is the global relocation destination at 0x0211c3b8"
     },
     {
-      "symbol": "data_ov064_0211c3c0",
+      "symbol": "sInitStatePassedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitStatePassed member-pointer constant local; the configured symbol is the global relocation destination at 0x0211c3c0"
     },
     {
-      "symbol": "data_ov064_0211c3c8",
+      "symbol": "sStateActivePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateActive member-pointer constant local; the configured symbol is the global relocation destination at 0x0211c3c8"
@@ -594,23 +594,23 @@
   "defined_symbol_renames": [
     {
       "from": "@798",
-      "to": "data_ov064_0211c3b0",
-      "evidence": "compiler temp for the InitStateActive member pointer; retail names that .data constant data_ov064_0211c3b0 Re-keyed from @835 to @798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sInitStateActivePmf",
+      "evidence": "compiler temp for the InitStateActive member pointer; retail names that .data constant sInitStateActivePmf Re-keyed from @835 to @798 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@804",
-      "to": "data_ov064_0211c3b8",
-      "evidence": "compiler temp for the StatePassed member pointer; retail names that .data constant data_ov064_0211c3b8 Re-keyed from @841 to @804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sStatePassedPmf",
+      "evidence": "compiler temp for the StatePassed member pointer; retail names that .data constant sStatePassedPmf Re-keyed from @841 to @804 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@802",
-      "to": "data_ov064_0211c3c0",
-      "evidence": "compiler temp for the InitStatePassed member pointer; retail names that .data constant data_ov064_0211c3c0 Re-keyed from @839 to @802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sInitStatePassedPmf",
+      "evidence": "compiler temp for the InitStatePassed member pointer; retail names that .data constant sInitStatePassedPmf Re-keyed from @839 to @802 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@800",
-      "to": "data_ov064_0211c3c8",
-      "evidence": "compiler temp for the StateActive member pointer; retail names that .data constant data_ov064_0211c3c8 Re-keyed from @837 to @800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sStateActivePmf",
+      "evidence": "compiler temp for the StateActive member pointer; retail names that .data constant sStateActivePmf Re-keyed from @837 to @800 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -629,7 +629,7 @@
       "source": "0x0211b584",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c3b0",
+      "symbol": "sInitStateActivePmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c3b0"
@@ -639,7 +639,7 @@
       "source": "0x0211b588",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c3c8",
+      "symbol": "sStateActivePmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c3c8"
@@ -649,7 +649,7 @@
       "source": "0x0211b58c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c3c0",
+      "symbol": "sInitStatePassedPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c3c0"
@@ -659,7 +659,7 @@
       "source": "0x0211b590",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c3b8",
+      "symbol": "sStatePassedPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c3b8"

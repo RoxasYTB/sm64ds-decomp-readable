@@ -7,7 +7,7 @@
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "contiguous linker run: 0x2123740..0x2126648, 36 function(s): the 34 members from build/tu_map.json (tools/tu_map.py), extended over the two zero-gap factories daBtn_c_classInit_BATANKING (0x2126588) and daBtn_c_classInit_BATAN (0x21265e8) that tu_map cannot label because it cuts on symbol name. The run opens the overlay (0x2123740 is ov079 .text start); the next symbol, _ZN7daKlr_cD1Ev at 0x2126648, opens the already-promoted daKlr_c TU. Every func_ov079_* inside the run is reached only from daBtn_c members, from other helpers in the run, or through the pointer-to-member constants at data_ov079_02127bc0..02127c20 that fill daBtn_c's state table sBtnStates (daYegg_c::func_ov002_020ec670 calls func_ov079_02123804; the linker name is the mangled method)",
+    "contiguous linker run: 0x2123740..0x2126648, 36 function(s): the 34 members from build/tu_map.json (tools/tu_map.py), extended over the two zero-gap factories daBtn_c_classInit_BATANKING (0x2126588) and daBtn_c_classInit_BATAN (0x21265e8) that tu_map cannot label because it cuts on symbol name. The run opens the overlay (0x2123740 is ov079 .text start); the next symbol, _ZN7daKlr_cD1Ev at 0x2126648, opens the already-promoted daKlr_c TU. Every func_ov079_* inside the run is reached only from daBtn_c members, from other helpers in the run, or through the pointer-to-member constants at sUpdateFallingOnFacePmf..02127c20 that fill daBtn_c's state table sBtnStates (daYegg_c::func_ov002_020ec670 calls func_ov079_02123804; the linker name is the mangled method)",
     "class label(s): daBtn_c",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)"
   ],
@@ -313,42 +313,42 @@
       "evidence": "plain Whomp CLPS block passed to the moving mesh collider"
     },
     {
-      "symbol": "data_ov079_02127bc0",
+      "symbol": "sUpdateFallingOnFacePmf",
       "address": "0x02127bc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateFallingOnFace"
     },
     {
-      "symbol": "data_ov079_02127bc8",
+      "symbol": "sUpdateSlammingDownPmf",
       "address": "0x02127bc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateSlammingDown"
     },
     {
-      "symbol": "data_ov079_02127bd0",
+      "symbol": "sUpdateWalkingPmf",
       "address": "0x02127bd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateWalking"
     },
     {
-      "symbol": "data_ov079_02127bd8",
+      "symbol": "sUpdateLeaningInPmf",
       "address": "0x02127bd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateLeaningIn"
     },
     {
-      "symbol": "data_ov079_02127be0",
+      "symbol": "sUpdateWobblingPmf",
       "address": "0x02127be0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateWobbling"
     },
     {
-      "symbol": "data_ov079_02127be8",
+      "symbol": "sUpdateDefeatedPmf",
       "address": "0x02127be8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -362,42 +362,42 @@
       "evidence": "plain and king collision file handles"
     },
     {
-      "symbol": "data_ov079_02127bf8",
+      "symbol": "sUpdateKingBeatenPmf",
       "address": "0x02127bf8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateKingBeaten"
     },
     {
-      "symbol": "data_ov079_02127c00",
+      "symbol": "sUpdateWaitingPmf",
       "address": "0x02127c00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateWaiting"
     },
     {
-      "symbol": "data_ov079_02127c08",
+      "symbol": "sUpdateKnockedOverPmf",
       "address": "0x02127c08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateKnockedOver"
     },
     {
-      "symbol": "data_ov079_02127c10",
+      "symbol": "sUpdateKingWalkingPmf",
       "address": "0x02127c10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateKingWalking"
     },
     {
-      "symbol": "data_ov079_02127c18",
+      "symbol": "sUpdateGettingUpPmf",
       "address": "0x02127c18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daBtn_c::UpdateGettingUp"
     },
     {
-      "symbol": "data_ov079_02127c20",
+      "symbol": "sUpdateTurningBackPmf",
       "address": "0x02127c20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1238,73 +1238,73 @@
       "evidence": "compiler-local resource-handle registration node is a configured initializer relocation destination at 0x02128274"
     },
     {
-      "symbol": "data_ov079_02127c00",
+      "symbol": "sUpdateWaitingPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127bd0",
+      "symbol": "sUpdateWalkingPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127c10",
+      "symbol": "sUpdateKingWalkingPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127bd8",
+      "symbol": "sUpdateLeaningInPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127bc0",
+      "symbol": "sUpdateFallingOnFacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127bc8",
+      "symbol": "sUpdateSlammingDownPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127c18",
+      "symbol": "sUpdateGettingUpPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127c20",
+      "symbol": "sUpdateTurningBackPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127be8",
+      "symbol": "sUpdateDefeatedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127bf8",
+      "symbol": "sUpdateKingBeatenPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127be0",
+      "symbol": "sUpdateWobblingPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov079_02127c08",
+      "symbol": "sUpdateKnockedOverPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
@@ -2016,7 +2016,7 @@
       "source": "0x21279a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127c00",
+      "symbol": "sUpdateWaitingPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127c00"
@@ -2026,7 +2026,7 @@
       "source": "0x21279a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127bd0",
+      "symbol": "sUpdateWalkingPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127bd0"
@@ -2036,7 +2036,7 @@
       "source": "0x21279ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127c10",
+      "symbol": "sUpdateKingWalkingPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127c10"
@@ -2046,7 +2046,7 @@
       "source": "0x21279b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127bd8",
+      "symbol": "sUpdateLeaningInPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127bd8"
@@ -2056,7 +2056,7 @@
       "source": "0x21279b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127bc0",
+      "symbol": "sUpdateFallingOnFacePmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127bc0"
@@ -2066,7 +2066,7 @@
       "source": "0x21279b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127bc8",
+      "symbol": "sUpdateSlammingDownPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127bc8"
@@ -2076,7 +2076,7 @@
       "source": "0x21279bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127c18",
+      "symbol": "sUpdateGettingUpPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127c18"
@@ -2086,7 +2086,7 @@
       "source": "0x21279c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127c20",
+      "symbol": "sUpdateTurningBackPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127c20"
@@ -2096,7 +2096,7 @@
       "source": "0x21279c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127be8",
+      "symbol": "sUpdateDefeatedPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127be8"
@@ -2106,7 +2106,7 @@
       "source": "0x21279c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127bf8",
+      "symbol": "sUpdateKingBeatenPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127bf8"
@@ -2116,7 +2116,7 @@
       "source": "0x21279cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127be0",
+      "symbol": "sUpdateWobblingPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127be0"
@@ -2126,7 +2126,7 @@
       "source": "0x21279d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov079_02127c08",
+      "symbol": "sUpdateKnockedOverPmf",
       "addend": 0,
       "target_module": "ov079",
       "target_address": "0x02127c08"
@@ -2466,62 +2466,62 @@
     },
     {
       "from": "@758",
-      "to": "data_ov079_02127c00",
+      "to": "sUpdateWaitingPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateWaiting. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @793 to @788 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @788 to @790 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @790 to @794 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @794 to @793 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @793 to @789 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @789 to @795 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @795 to @758 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@760",
-      "to": "data_ov079_02127bd0",
+      "to": "sUpdateWalkingPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateWalking. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @795 to @790 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @790 to @792 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @792 to @796 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @796 to @795 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @795 to @791 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @791 to @797 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @797 to @760 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@762",
-      "to": "data_ov079_02127c10",
+      "to": "sUpdateKingWalkingPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateKingWalking. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @797 to @792 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @792 to @794 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @794 to @798 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @798 to @797 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @797 to @793 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @793 to @799 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @799 to @762 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@764",
-      "to": "data_ov079_02127bd8",
+      "to": "sUpdateLeaningInPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateLeaningIn. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @799 to @794 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @794 to @796 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @796 to @800 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @800 to @799 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @799 to @795 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @795 to @801 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @801 to @764 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@766",
-      "to": "data_ov079_02127bc0",
+      "to": "sUpdateFallingOnFacePmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateFallingOnFace. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @801 to @796 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @796 to @798 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @798 to @802 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @802 to @801 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @801 to @797 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @797 to @803 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @803 to @766 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@768",
-      "to": "data_ov079_02127bc8",
+      "to": "sUpdateSlammingDownPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateSlammingDown. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @803 to @798 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @798 to @800 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @800 to @804 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @804 to @803 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @803 to @799 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @799 to @805 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @805 to @768 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@770",
-      "to": "data_ov079_02127c18",
+      "to": "sUpdateGettingUpPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateGettingUp. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @805 to @800 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @800 to @802 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @802 to @806 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @806 to @805 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @805 to @801 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @801 to @807 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @807 to @770 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@772",
-      "to": "data_ov079_02127c20",
+      "to": "sUpdateTurningBackPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateTurningBack. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @807 to @802 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @802 to @804 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @804 to @808 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @808 to @807 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @807 to @803 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @803 to @809 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @809 to @772 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@774",
-      "to": "data_ov079_02127be8",
+      "to": "sUpdateDefeatedPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateDefeated. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @809 to @804 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @804 to @806 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @806 to @810 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @810 to @809 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @809 to @805 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @805 to @811 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @811 to @774 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@776",
-      "to": "data_ov079_02127bf8",
+      "to": "sUpdateKingBeatenPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateKingBeaten. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @811 to @806 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @806 to @808 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @808 to @812 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @812 to @811 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @811 to @807 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @807 to @813 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @813 to @776 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@778",
-      "to": "data_ov079_02127be0",
+      "to": "sUpdateWobblingPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateWobbling. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @813 to @808 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @808 to @810 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @810 to @814 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @814 to @813 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @813 to @809 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @809 to @815 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @815 to @778 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@780",
-      "to": "data_ov079_02127c08",
+      "to": "sUpdateKnockedOverPmf",
       "evidence": "Member-pointer constant for daBtn_c::UpdateKnockedOver. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @815 to @810 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @810 to @812 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @812 to @816 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @816 to @815 when r15 replaced the local func_ov002_020dd8b8 declaration with daPly_c::IsGroundPounding (measured from the compiled object). Re-keyed from @815 to @811 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @811 to @817 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @817 to @780 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],

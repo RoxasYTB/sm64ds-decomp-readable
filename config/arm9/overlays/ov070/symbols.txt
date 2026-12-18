@@ -137,12 +137,12 @@ data_ov070_02123184 kind:data(any) addr:0x02123184 ambiguous
 data_ov070_021231a0 kind:data(any) addr:0x021231a0 ambiguous
 sBrqElecTexMaterialName kind:data(any) addr:0x021231e4
 sBrqElecTexAnimation kind:data(any) addr:0x021231f4
-data_ov070_0212320c kind:data(any) addr:0x0212320c
-data_ov070_02123214 kind:data(any) addr:0x02123214
-data_ov070_0212321c kind:data(any) addr:0x0212321c
-data_ov070_02123224 kind:data(any) addr:0x02123224
-data_ov070_0212322c kind:data(any) addr:0x0212322c
-data_ov070_02123234 kind:data(any) addr:0x02123234
+sEnterCooldownStatePmf kind:data(any) addr:0x0212320c
+sEnterActiveStatePmf kind:data(any) addr:0x02123214
+sEnterDefeatedStatePmf kind:data(any) addr:0x0212321c
+sUpdateCooldownStatePmf kind:data(any) addr:0x02123224
+sUpdateDefeatedStatePmf kind:data(any) addr:0x0212322c
+sUpdateActiveStatePmf kind:data(any) addr:0x02123234
 _ZTS7daBrq_c kind:data(any) addr:0x0212323c
 _ZTI7daBrq_c kind:data(any) addr:0x02123248
 g_profile_BIRIKYU kind:data(any) addr:0x02123254 ambiguous
@@ -159,10 +159,10 @@ _ZTS8daKrpa_c kind:data(any) addr:0x02123334
 _ZTI8daKrpa_c kind:data(any) addr:0x02123340
 g_profile_KERONPA kind:data(any) addr:0x0212334c ambiguous
 _ZTV8daKrpa_c kind:data(any) addr:0x02123370
-data_ov070_021233ec kind:data(any) addr:0x021233ec
-data_ov070_021233f4 kind:data(any) addr:0x021233f4
-data_ov070_021233fc kind:data(any) addr:0x021233fc
-data_ov070_02123404 kind:data(any) addr:0x02123404
+sInitChasePmf kind:data(any) addr:0x021233ec
+sInitEatenPmf kind:data(any) addr:0x021233f4
+sChasePmf kind:data(any) addr:0x021233fc
+sEatenPmf kind:data(any) addr:0x02123404
 _ZTS8daKpFr_c kind:data(any) addr:0x0212340c
 _ZTI8daKpFr_c kind:data(any) addr:0x02123418
 g_profile_KERONPA_FIRE kind:data(any) addr:0x02123424 ambiguous

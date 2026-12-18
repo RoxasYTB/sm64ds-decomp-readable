@@ -176,28 +176,28 @@
   ],
   "data": [
     {
-      "symbol": "data_ov027_021139c4",
+      "symbol": "sStateWalkPmf",
       "address": "0x021139c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "walk state descriptor copied into sPgDfdrStates by the static initializer"
     },
     {
-      "symbol": "data_ov027_021139cc",
+      "symbol": "sStateTurnPmf",
       "address": "0x021139cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "turn state descriptor copied into sPgDfdrStates by the static initializer"
     },
     {
-      "symbol": "data_ov027_021139d4",
+      "symbol": "sInitStateTurnPmf",
       "address": "0x021139d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "turn-enter state descriptor copied into sPgDfdrStates by the static initializer"
     },
     {
-      "symbol": "data_ov027_021139dc",
+      "symbol": "sInitStateWalkPmf",
       "address": "0x021139dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -347,25 +347,25 @@
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02113cd8"
     },
     {
-      "symbol": "data_ov027_021139c4",
+      "symbol": "sStateWalkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_pg_dfdr.cpp relocation destination at 0x021139c4"
     },
     {
-      "symbol": "data_ov027_021139cc",
+      "symbol": "sStateTurnPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_pg_dfdr.cpp relocation destination at 0x021139cc"
     },
     {
-      "symbol": "data_ov027_021139d4",
+      "symbol": "sInitStateTurnPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_pg_dfdr.cpp relocation destination at 0x021139d4"
     },
     {
-      "symbol": "data_ov027_021139dc",
+      "symbol": "sInitStateWalkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_pg_dfdr.cpp relocation destination at 0x021139dc"
@@ -667,7 +667,7 @@
       "source": "0x02112f60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov027_021139d4",
+      "symbol": "sInitStateTurnPmf",
       "addend": 0,
       "target_module": "ov027",
       "target_address": "0x021139d4"
@@ -677,7 +677,7 @@
       "source": "0x02112f64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov027_021139cc",
+      "symbol": "sStateTurnPmf",
       "addend": 0,
       "target_module": "ov027",
       "target_address": "0x021139cc"
@@ -687,7 +687,7 @@
       "source": "0x02112f68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov027_021139dc",
+      "symbol": "sInitStateWalkPmf",
       "addend": 0,
       "target_module": "ov027",
       "target_address": "0x021139dc"
@@ -697,7 +697,7 @@
       "source": "0x02112f6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov027_021139c4",
+      "symbol": "sStateWalkPmf",
       "addend": 0,
       "target_module": "ov027",
       "target_address": "0x021139c4"
@@ -1235,22 +1235,22 @@
     },
     {
       "from": "@754",
-      "to": "data_ov027_021139d4",
+      "to": "sInitStateTurnPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler temporary; the state table's initializer relocation names the member whose address is this ROM word Re-keyed from @789 to @785 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @785 to @791 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @791 to @754 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@755",
-      "to": "data_ov027_021139cc",
+      "to": "sStateTurnPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler temporary; the state table's initializer relocation names the member whose address is this ROM word Re-keyed from @790 to @786 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @786 to @792 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @792 to @755 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@756",
-      "to": "data_ov027_021139dc",
+      "to": "sInitStateWalkPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler temporary; the state table's initializer relocation names the member whose address is this ROM word Re-keyed from @791 to @787 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @787 to @793 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @793 to @756 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@757",
-      "to": "data_ov027_021139c4",
+      "to": "sStateWalkPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler temporary; the state table's initializer relocation names the member whose address is this ROM word Re-keyed from @792 to @788 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @788 to @794 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @794 to @757 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],

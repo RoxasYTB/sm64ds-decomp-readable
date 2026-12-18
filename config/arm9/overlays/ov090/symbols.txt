@@ -92,10 +92,10 @@ sMantaHurtOffset kind:data(any) addr:0x02134200
 _ZTI9daManta_c kind:data(any) addr:0x0213420c
 g_profile_MANTA kind:data(any) addr:0x02134218 ambiguous
 _ZTV9daManta_c kind:data(any) addr:0x0213423c
-data_ov090_021342b8 kind:data(any) addr:0x021342b8
-data_ov090_021342c0 kind:data(any) addr:0x021342c0
-data_ov090_021342c8 kind:data(any) addr:0x021342c8
-data_ov090_021342d0 kind:data(any) addr:0x021342d0
+sPukupukuStateSwimPmf kind:data(any) addr:0x021342b8
+sPukupukuInitStateSwimPmf kind:data(any) addr:0x021342c0
+sStatePausePmf kind:data(any) addr:0x021342c8
+sInitStatePausePmf kind:data(any) addr:0x021342d0
 sPukupukuColliderOffset kind:data(any) addr:0x021342d8
 _ZTI12daPukupuku_c kind:data(any) addr:0x021342e4
 _ZTS12daPukupuku_c kind:data(any) addr:0x021342f0

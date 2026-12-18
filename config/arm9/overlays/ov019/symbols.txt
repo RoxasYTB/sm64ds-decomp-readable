@@ -86,18 +86,18 @@ data_ov019_02113028 kind:data(any) addr:0x02113028
 data_ov019_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov019_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 data_ov019_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov019_02113270 kind:data(any) addr:0x02113270
-data_ov019_02113278 kind:data(any) addr:0x02113278
-data_ov019_02113280 kind:data(any) addr:0x02113280
-data_ov019_02113288 kind:data(any) addr:0x02113288
-data_ov019_02113290 kind:data(any) addr:0x02113290
-data_ov019_02113298 kind:data(any) addr:0x02113298
-data_ov019_021132a0 kind:data(any) addr:0x021132a0
-data_ov019_021132a8 kind:data(any) addr:0x021132a8
-data_ov019_021132b0 kind:data(any) addr:0x021132b0
-data_ov019_021132b8 kind:data(any) addr:0x021132b8
-data_ov019_021132c0 kind:data(any) addr:0x021132c0
-data_ov019_021132c8 kind:data(any) addr:0x021132c8
+sInitStateShowFinalTextPmf kind:data(any) addr:0x02113270
+sInitStatePrepareForRacePmf kind:data(any) addr:0x02113278
+sStateWaitForMarioPmf kind:data(any) addr:0x02113280
+sInitStateFinishRacePmf kind:data(any) addr:0x02113288
+sStatePrepareForRacePmf kind:data(any) addr:0x02113290
+sStateFinishRacePmf kind:data(any) addr:0x02113298
+sStateRacePmf kind:data(any) addr:0x021132a0
+sInitStateShowInitTextPmf kind:data(any) addr:0x021132a8
+sStateShowInitTextPmf kind:data(any) addr:0x021132b0
+sInitStateWaitForMarioPmf kind:data(any) addr:0x021132b8
+sInitStateRacePmf kind:data(any) addr:0x021132c0
+sStateShowFinalTextPmf kind:data(any) addr:0x021132c8
 _ZTI10daPgRcer_c kind:data(any) addr:0x021132d0
 _ZTS10daPgRcer_c kind:data(any) addr:0x021132dc
 g_profile_PENGUIN_RACER kind:data(any) addr:0x021132ec ambiguous

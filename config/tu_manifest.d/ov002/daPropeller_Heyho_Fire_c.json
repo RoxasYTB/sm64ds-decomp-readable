@@ -142,12 +142,12 @@
   ],
   "data": [
     {
-      "symbol": "data_ov002_0210d5f8",
+      "symbol": "sState0Pmf",
       "address": "0x0210d5f8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov002_0210d600",
+      "symbol": "sInitState0Pmf",
       "address": "0x0210d600",
       "size": "0x8"
     }
@@ -158,7 +158,7 @@
       "address": "0x02111190",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "state table copied by __sinit_d_a_propeller_heyho_fire.cpp from data_ov002_0210d600 and data_ov002_0210d5f8"
+      "evidence": "state table copied by __sinit_d_a_propeller_heyho_fire.cpp from sInitState0Pmf and sState0Pmf"
     }
   ],
   "notes": [
@@ -167,7 +167,7 @@
     "func_ov002_020fed7c copies the scratch matrix data_020a0e68 as a local twelve-word struct, as its C shard did; a copy through the C++ Matrix4x3 DIFFs.",
     "daPropeller_Heyho_Fire_c_classInit is written as `return new daPropeller_Heyho_Fire_c;`: the implicit constructor reproduces the loose file's fBase_c::operator new(0x35c), dEnemyBase_c base constructor, vptr store and the three member constructors byte for byte.",
     "InitResources was the one complete=False shard in the run: it loaded the model through `func_0211d610`, a name no symbols.txt defines. ov002's relocs record that load and CleanupResources' as overlays(65,75); the TU names gYureiMuchoBallModelFile, ov065's unambiguous kind:bss row, which CleanupResources already used.",
-    "Folded __sinit_ov002_02108094 into this TU. mwcc emits __sinit_d_a_propeller_heyho_fire.cpp, which copies data_ov002_0210d600 and data_ov002_0210d5f8 into the state table sPropellerHeyhoFireState. The handwritten src/unnamed/ov002/__sinit_ov002_02108094.c is retired.",
+    "Folded __sinit_ov002_02108094 into this TU. mwcc emits __sinit_d_a_propeller_heyho_fire.cpp, which copies sInitState0Pmf and sState0Pmf into the state table sPropellerHeyhoFireState. The handwritten src/unnamed/ov002/__sinit_ov002_02108094.c is retired.",
     "LOCAL WORKER NOTE: this machine stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, byte-identical to this tree stock build and to the strict control, while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container fields outside every module range. The content proof is the same either way: moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, 106/106 modules, and the four owned ranges identical."
   ],
   "compiler_only_output": [
@@ -464,12 +464,12 @@
   "defined_symbol_renames": [
     {
       "from": "@724",
-      "to": "data_ov002_0210d600",
+      "to": "sInitState0Pmf",
       "evidence": "Member-pointer constant for daPropeller_Heyho_Fire_c::InitState0. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @757 to @755 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @753 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @753 to @755 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @761 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @761 to @724 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@726",
-      "to": "data_ov002_0210d5f8",
+      "to": "sState0Pmf",
       "evidence": "Member-pointer constant for daPropeller_Heyho_Fire_c::State0. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @759 to @757 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @755 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @757 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @763 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @763 to @726 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -487,13 +487,13 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally"
     },
     {
-      "symbol": "data_ov002_0210d600",
+      "symbol": "sInitState0Pmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov002_0210d5f8",
+      "symbol": "sState0Pmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
@@ -505,7 +505,7 @@
       "source": "0x021080c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d600",
+      "symbol": "sInitState0Pmf",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d600"
@@ -515,7 +515,7 @@
       "source": "0x021080c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d5f8",
+      "symbol": "sState0Pmf",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d5f8"

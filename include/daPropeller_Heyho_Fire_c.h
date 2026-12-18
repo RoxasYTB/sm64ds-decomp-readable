@@ -50,7 +50,7 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     dExtSimpleModel_c mModel; /* 0x300 */
     State *mCurrentState;     /* 0x350 */
     s32 mDeflected; /* 0x354 -- set when a metal player deflected it; State0 then skips the player-hit test */
-    s32 unk_358; /* 0x358 */
+    s32 mFireVariant; /* 0x358 */
 
     /* --- vtable --- */
     virtual ~daPropeller_Heyho_Fire_c();

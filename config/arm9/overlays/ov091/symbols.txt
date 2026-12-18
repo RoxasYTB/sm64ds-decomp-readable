@@ -120,9 +120,9 @@ data_ov091_02134c38 kind:data(any) addr:0x02134c38
 _ZTV23daObjRotateUpdownLift_c kind:data(any) addr:0x02134c5c
 sUpdownPaths kind:data(any) addr:0x02134cdc
 data_ov091_02134d1c kind:data(any) addr:0x02134d1c
-data_ov091_02134e44 kind:data(any) addr:0x02134e44 local
-data_ov091_02134e4c kind:data(any) addr:0x02134e4c local
-data_ov091_02134e54 kind:data(any) addr:0x02134e54 local
+sStateForwardPmf kind:data(any) addr:0x02134e44 local
+sStateReturnPmf kind:data(any) addr:0x02134e4c local
+sLinelift2StateWaitPmf kind:data(any) addr:0x02134e54 local
 gLinelift2ClpsBlocks kind:data(any) addr:0x02134e5c
 _ZTI13daLinelift2_c kind:data(any) addr:0x02134e64
 _ZTS13daLinelift2_c kind:data(any) addr:0x02134e70

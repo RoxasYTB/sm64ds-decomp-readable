@@ -166,14 +166,14 @@ __sinit_d_a_obj_ct_mecha09.cpp kind:function(arm,size=0x6c) addr:0x0211ca74
 .p__sinit_d_a_obj_ct_kaitendai.cpp kind:data(word) addr:0x0211cafc
 .p__sinit_d_a_obj_ct_mecha08.cpp kind:data(word) addr:0x0211cb00
 .p__sinit_d_a_obj_ct_mecha09.cpp kind:data(word) addr:0x0211cb04
-data_ov065_0211cb20 kind:data(any) addr:0x0211cb20
-data_ov065_0211cb28 kind:data(any) addr:0x0211cb28
-data_ov065_0211cb30 kind:data(any) addr:0x0211cb30
-data_ov065_0211cb38 kind:data(any) addr:0x0211cb38
-data_ov065_0211cb40 kind:data(any) addr:0x0211cb40
-data_ov065_0211cb48 kind:data(any) addr:0x0211cb48
-data_ov065_0211cb50 kind:data(any) addr:0x0211cb50
-data_ov065_0211cb58 kind:data(any) addr:0x0211cb58
+sEnterChasePmf kind:data(any) addr:0x0211cb20
+sEnterShootPmf kind:data(any) addr:0x0211cb28
+sEnterIdlePmf kind:data(any) addr:0x0211cb30
+sEnterBumpedPmf kind:data(any) addr:0x0211cb38
+sUpdateChasePmf kind:data(any) addr:0x0211cb40
+sUpdateBumpedPmf kind:data(any) addr:0x0211cb48
+sUpdateShootPmf kind:data(any) addr:0x0211cb50
+sUpdateIdlePmf kind:data(any) addr:0x0211cb58
 _ZTI15daYurei_Mucho_c kind:data(any) addr:0x0211cb60
 _ZTS15daYurei_Mucho_c kind:data(any) addr:0x0211cb6c
 g_profile_YUREI_MUCHO kind:data(any) addr:0x0211cb80 ambiguous

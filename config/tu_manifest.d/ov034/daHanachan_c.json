@@ -319,133 +319,133 @@
       "size": "0x7"
     },
     {
-      "symbol": "data_ov034_02114358",
+      "symbol": "sStateDamageWaitInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114358",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114360",
+      "symbol": "sStateDemoCallMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114360",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114368",
+      "symbol": "sStateMoveMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114368",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114370",
+      "symbol": "sStateDemoWaitInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114370",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114378",
+      "symbol": "sStateMoveStopInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114378",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114380",
+      "symbol": "sStateMoveStartMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114380",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114388",
+      "symbol": "sStateDamageInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114388",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114390",
+      "symbol": "sStateMoveInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114390",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114398",
+      "symbol": "sStateDamageStartMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114398",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143a0",
+      "symbol": "sStateDamageStartInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143a0",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143a8",
+      "symbol": "sStateDamageStopMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143a8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143b0",
+      "symbol": "sStateDemoWaitMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143b0",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143b8",
+      "symbol": "sStateDeadMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143b8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143c0",
+      "symbol": "sStateDemoCallInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143c0",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143c8",
+      "symbol": "sStateDamageStopInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143c8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143d0",
+      "symbol": "sStateDamageWaitMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143d0",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143d8",
+      "symbol": "sStateMoveStopMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143d8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143e0",
+      "symbol": "sStateDeadInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143e0",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143e8",
+      "symbol": "sStateMoveStartInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143e8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143f0",
+      "symbol": "sStateDamageTalkMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143f0",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_021143f8",
+      "symbol": "sStateDamageTalkInitPmf",
       "binding": "STB_GLOBAL",
       "address": "0x21143f8",
       "size": "0x8"
     },
     {
-      "symbol": "data_ov034_02114400",
+      "symbol": "sStateDamageMainPmf",
       "binding": "STB_GLOBAL",
       "address": "0x2114400",
       "size": "0x8"
@@ -2121,133 +2121,133 @@
       "evidence": "compiler-local state-name string literal; publish the configured global identity so ROM-data measurement can verify the emitted string and linker zero-fill without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114358",
+      "symbol": "sStateDamageWaitInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114360",
+      "symbol": "sStateDemoCallMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114368",
+      "symbol": "sStateMoveMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114370",
+      "symbol": "sStateDemoWaitInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114378",
+      "symbol": "sStateMoveStopInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114380",
+      "symbol": "sStateMoveStartMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114388",
+      "symbol": "sStateDamageInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114390",
+      "symbol": "sStateMoveInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114398",
+      "symbol": "sStateDamageStartMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143a0",
+      "symbol": "sStateDamageStartInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143a8",
+      "symbol": "sStateDamageStopMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143b0",
+      "symbol": "sStateDemoWaitMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143b8",
+      "symbol": "sStateDeadMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143c0",
+      "symbol": "sStateDemoCallInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143c8",
+      "symbol": "sStateDamageStopInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143d0",
+      "symbol": "sStateDamageWaitMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143d8",
+      "symbol": "sStateMoveStopMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143e0",
+      "symbol": "sStateDeadInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143e8",
+      "symbol": "sStateMoveStartInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143f0",
+      "symbol": "sStateDamageTalkMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_021143f8",
+      "symbol": "sStateDamageTalkInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
     },
     {
-      "symbol": "data_ov034_02114400",
+      "symbol": "sStateDamageMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state-table pointer-to-member descriptor; publish the configured global identity so ROM-data measurement can verify the emitted object without changing storage, relocations, or bytes"
@@ -4169,7 +4169,7 @@
       "source": "0x2114020",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114370",
+      "symbol": "sStateDemoWaitInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114370"
@@ -4179,7 +4179,7 @@
       "source": "0x2114024",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143b0",
+      "symbol": "sStateDemoWaitMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143b0"
@@ -4189,7 +4189,7 @@
       "source": "0x2114028",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143c0",
+      "symbol": "sStateDemoCallInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143c0"
@@ -4199,7 +4199,7 @@
       "source": "0x211402c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114360",
+      "symbol": "sStateDemoCallMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114360"
@@ -4209,7 +4209,7 @@
       "source": "0x2114030",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114378",
+      "symbol": "sStateMoveStopInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114378"
@@ -4219,7 +4219,7 @@
       "source": "0x2114034",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143d8",
+      "symbol": "sStateMoveStopMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143d8"
@@ -4229,7 +4229,7 @@
       "source": "0x2114038",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143e8",
+      "symbol": "sStateMoveStartInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143e8"
@@ -4239,7 +4239,7 @@
       "source": "0x211403c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114380",
+      "symbol": "sStateMoveStartMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114380"
@@ -4249,7 +4249,7 @@
       "source": "0x2114040",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114390",
+      "symbol": "sStateMoveInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114390"
@@ -4259,7 +4259,7 @@
       "source": "0x2114044",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114368",
+      "symbol": "sStateMoveMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114368"
@@ -4269,7 +4269,7 @@
       "source": "0x2114048",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114388",
+      "symbol": "sStateDamageInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114388"
@@ -4279,7 +4279,7 @@
       "source": "0x211404c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114400",
+      "symbol": "sStateDamageMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114400"
@@ -4289,7 +4289,7 @@
       "source": "0x2114050",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143f8",
+      "symbol": "sStateDamageTalkInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143f8"
@@ -4299,7 +4299,7 @@
       "source": "0x2114054",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143f0",
+      "symbol": "sStateDamageTalkMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143f0"
@@ -4309,7 +4309,7 @@
       "source": "0x2114058",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143e0",
+      "symbol": "sStateDeadInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143e0"
@@ -4319,7 +4319,7 @@
       "source": "0x211405c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143b8",
+      "symbol": "sStateDeadMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143b8"
@@ -4329,7 +4329,7 @@
       "source": "0x2114060",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143c8",
+      "symbol": "sStateDamageStopInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143c8"
@@ -4339,7 +4339,7 @@
       "source": "0x2114064",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143a8",
+      "symbol": "sStateDamageStopMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143a8"
@@ -4349,7 +4349,7 @@
       "source": "0x2114068",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114358",
+      "symbol": "sStateDamageWaitInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114358"
@@ -4359,7 +4359,7 @@
       "source": "0x211406c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143d0",
+      "symbol": "sStateDamageWaitMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143d0"
@@ -4369,7 +4369,7 @@
       "source": "0x2114070",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_021143a0",
+      "symbol": "sStateDamageStartInitPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x21143a0"
@@ -4379,7 +4379,7 @@
       "source": "0x2114074",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114398",
+      "symbol": "sStateDamageStartMainPmf",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114398"
@@ -5159,112 +5159,112 @@
     },
     {
       "from": "@1865",
-      "to": "data_ov034_02114358",
+      "to": "sStateDamageWaitInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1894 to @1891 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1891 to @1906 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1906 to @1865 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1827",
-      "to": "data_ov034_02114360",
+      "to": "sStateDemoCallMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1856 to @1853 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1853 to @1868 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1868 to @1827 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1842",
-      "to": "data_ov034_02114368",
+      "to": "sStateMoveMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1871 to @1868 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1868 to @1883 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1883 to @1842 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1820",
-      "to": "data_ov034_02114370",
+      "to": "sStateDemoWaitInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1849 to @1846 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1846 to @1861 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1861 to @1820 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1830",
-      "to": "data_ov034_02114378",
+      "to": "sStateMoveStopInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1859 to @1856 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1856 to @1871 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1871 to @1830 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1837",
-      "to": "data_ov034_02114380",
+      "to": "sStateMoveStartMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1866 to @1863 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1863 to @1878 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1878 to @1837 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1845",
-      "to": "data_ov034_02114388",
+      "to": "sStateDamageInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1874 to @1871 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1871 to @1886 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1886 to @1845 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1840",
-      "to": "data_ov034_02114390",
+      "to": "sStateMoveInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1869 to @1866 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1866 to @1881 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1881 to @1840 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1872",
-      "to": "data_ov034_02114398",
+      "to": "sStateDamageStartMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1901 to @1898 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1898 to @1913 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1913 to @1872 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1870",
-      "to": "data_ov034_021143a0",
+      "to": "sStateDamageStartInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1899 to @1896 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1896 to @1911 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1911 to @1870 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1862",
-      "to": "data_ov034_021143a8",
+      "to": "sStateDamageStopMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1891 to @1888 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1888 to @1903 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1903 to @1862 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1822",
-      "to": "data_ov034_021143b0",
+      "to": "sStateDemoWaitMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1851 to @1848 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1848 to @1863 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1863 to @1822 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1857",
-      "to": "data_ov034_021143b8",
+      "to": "sStateDeadMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1886 to @1883 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1883 to @1898 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1898 to @1857 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1825",
-      "to": "data_ov034_021143c0",
+      "to": "sStateDemoCallInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1854 to @1851 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1851 to @1866 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1866 to @1825 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1860",
-      "to": "data_ov034_021143c8",
+      "to": "sStateDamageStopInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1889 to @1886 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1886 to @1901 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1901 to @1860 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1867",
-      "to": "data_ov034_021143d0",
+      "to": "sStateDamageWaitMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1896 to @1893 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1893 to @1908 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1908 to @1867 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1832",
-      "to": "data_ov034_021143d8",
+      "to": "sStateMoveStopMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1861 to @1858 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1858 to @1873 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1873 to @1832 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1855",
-      "to": "data_ov034_021143e0",
+      "to": "sStateDeadInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1884 to @1881 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1881 to @1896 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1896 to @1855 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1835",
-      "to": "data_ov034_021143e8",
+      "to": "sStateMoveStartInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1864 to @1861 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1861 to @1876 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1876 to @1835 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1852",
-      "to": "data_ov034_021143f0",
+      "to": "sStateDamageTalkMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1881 to @1878 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1878 to @1893 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1893 to @1852 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1850",
-      "to": "data_ov034_021143f8",
+      "to": "sStateDamageTalkInitPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1879 to @1876 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1876 to @1891 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1891 to @1850 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1847",
-      "to": "data_ov034_02114400",
+      "to": "sStateDamageMainPmf",
       "evidence": "native compiler-local string literal or pointer-to-member descriptor; identity established by its state-table initializer relocation site and method target Re-keyed from @1876 to @1873 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1873 to @1888 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1888 to @1847 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
