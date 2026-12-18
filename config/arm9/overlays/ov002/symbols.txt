@@ -2650,7 +2650,7 @@ gBlockLLClps kind:data(any) addr:0x0210d8f4
 gYajirusiLClps kind:data(any) addr:0x0210d914
 gBlockSClps kind:data(any) addr:0x0210d934
 gHatenaBlockClps kind:data(any) addr:0x0210d954
-data_ov002_0210d974 kind:data(any) addr:0x0210d974
+sObjSeesawClpsBlock kind:data(any) addr:0x0210d974
 gLuigiCapModelFile kind:bss addr:0x0210d9a0
 gNumberModelFile kind:bss addr:0x0210d9a8
 gPFlowerOpenModelFile kind:bss addr:0x0210d9b0

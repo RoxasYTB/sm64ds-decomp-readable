@@ -205,8 +205,8 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
         ++record;
     } while (i < 64);
 
-    unk308 = 0x1000;
-    unk30c = 0x200;
+    mDefinitionCallbackParam = 0x1000;
+    mSystemCallbackParam = 0x200;
 }
 
 /* The projection Particle_UpdateTracking runs for each tracked particle in place of
@@ -220,8 +220,8 @@ extern "C" void ParticleTrack_ScreenProjection(int *position, short *screenX, sh
 void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(
     Particle::System& system)
 {
-    system.mDefinition->data->callbackParam = unk308;
-    system.callbackParam = unk30c;
+    system.mDefinition->data->callbackParam = mDefinitionCallbackParam;
+    system.callbackParam = mSystemCallbackParam;
     simpleCallback_c::SpawnParticles(system);
 }
 

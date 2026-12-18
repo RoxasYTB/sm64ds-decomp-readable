@@ -154,7 +154,7 @@ data_ov014_0211454c kind:data(any) addr:0x0211454c ambiguous
 sWanwanShutterClpsBlock kind:data(any) addr:0x02114558
 data_ov014_02114568 kind:data(any) addr:0x02114568 ambiguous
 data_ov014_02114578 kind:data(any) addr:0x02114578
-data_ov014_02114598 kind:data(any) addr:0x02114598 ambiguous
+sBSiSoClpsBlock kind:data(any) addr:0x02114598 ambiguous
 _ZTI14daObjBSwdoor_c kind:data(any) addr:0x021145b8
 sSwitchDoorResources kind:data(any) addr:0x021145c4
 _ZTS14daObjBSwdoor_c kind:data(any) addr:0x021145d0

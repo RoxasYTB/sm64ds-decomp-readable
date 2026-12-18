@@ -13,8 +13,8 @@
 // Which class, precisely, re-checked 2026-09-12. The body carries no instruction from
 // notes/asm-policy.md's objective list (no mcr/mrc, swi, msr/mrs, banked ldm/stm ^, swp), so
 // that test does not admit it. What does is the other accepted bucket in notes/arm9-endgame.md,
-// the frame fragments the symbol table split out (func_020729e8 is a bare epilogue;
-// func_020732e8, func_02073584 and func_0207335c start mid-frame): this is the mirror image,
+// the frame fragments the symbol table split out (one was a bare epilogue, three started
+// mid-frame; they are merged into their functions now): this is the mirror image,
 // a PROLOGUE-only fragment. It opens a 0x70 frame, snapshots r4-r11, the caller's sp and lr
 // into it, zeroes the first three words, points r0 at the frame and BRANCHES to
 // EH_HandleThrow. It never restores those registers and never returns.

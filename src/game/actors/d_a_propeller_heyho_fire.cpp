@@ -32,8 +32,8 @@
 
 struct BMD_File;
 
-/* Was spelled `func_0211d610`, a name no symbols.txt defines. ov002's relocs
-   record both loads as `overlays(65,75)`; ov065's
+/* Was spelled with an address name no symbols.txt defines. ov002's relocs
+   recorded both loads as `overlays(65,75)`; ov065's
    row there is the one unambiguous `kind:bss`, and CleanupResources already
    named it. It is the fireball's shared model file. */
 extern ModelFile gYureiMuchoBallModelFile;

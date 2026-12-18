@@ -3,7 +3,7 @@
  * The loose and carried states each have an entry and an update.
  */
 // Notes:
-// - unk_190 and mKeyKind stay the header's names. The loose update
+// - mKeyKind stays the header's name; mMipUniqueId is the spawning Mip's uniqueID. The loose update
 //   approaches through mSpeed.x/mSpeed.z, and 19c selects the entry.
 // - CollectMinigameKey, StartMinigameMenu and Vec3_VertAngle are arm9
 //   helpers no header declares yet.
@@ -294,7 +294,7 @@ int daObj_Mip_Key_c::InitResources() {
     mShadowModel.InitCylinder();
     mKeyKind = param1 & 0xff;
     mTerminalVelocity = -0x3c000;
-    unk_190 = 0;
+    mMipUniqueId = 0;
     ChangeState(&sMipKeyLooseState);
     return 1;
 }
