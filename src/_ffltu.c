@@ -14,18 +14,18 @@
 // rounding direction from the mode bits -- round-to-nearest with ties to even (the
 // `ands r1, r2, #0x7f` / `andeqs r1, r0, #1` pair), toward +infinity, or toward zero.
 //
-// Two of the branches leave the function body. The `bne` at +0x48 goes to 0x01ffa558 and
-// the `bne` at +0x60 goes to 0x01ffa538, both of which sit inside _fflt's address
-// range on instructions that are unreachable from _fflt's own entry: the
+// Two of the branches leave the function body. The `bne` at +0x48 goes to _fflt+0x9c and
+// the `bne` at +0x60 goes to _fflt+0x7c, both inside _fflt's range on instructions
+// that are unreachable from _fflt's own entry: the
 // assembler laid this routine's two out-of-line tails out inside its neighbour.
-// 0x01ffa538 is the `add r0, r0, #1; bx lr` round-away-from-zero tail, and 0x01ffa558 is
+// _fflt+0x7c is the `add r0, r0, #1; bx lr` round-away-from-zero tail, and _fflt+0x9c is
 // the enabled-trap exit that leaves through SoftFp_TrapFloatUnary with the packed exception code
-// 0x40000308. No C construct expresses a jump into another function's interior, so both
-// are named by their addresses and branched to as externs -- the same idea `_fadd_core`
-// and `_fsub_core` use to tie _fadd and _fsub together, but without a
-// config/arm9/itcm/symbols.txt row: 0x01ffa538 and 0x01ffa558 sit inside src/_fflt.c's
-// enrolled range, and a row there is reported by `dsd check symbols` as a symbol missing
-// from the linked binary.
+// 0x40000308. No C construct expresses a jump into another function's interior. A label
+// row would name them, the way `_fadd_core` and `_fsub_core` tie _fadd and _fsub
+// together, but both landing sites sit inside src/_fflt.c's enrolled range, and a
+// config/arm9/itcm/symbols.txt row there is reported by `dsd check symbols` as a symbol
+// missing from the linked binary. So neither tail gets a name, and this comment gives
+// them as offsets into _fflt.
 //
 // The two branches are raw PC-relative words, not symbol relocations, so this
 // file is enrolled on its own. The landing sites stay inside _fflt.

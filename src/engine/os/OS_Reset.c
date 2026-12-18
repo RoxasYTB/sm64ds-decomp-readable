@@ -10,7 +10,7 @@
  * mwccarm emits the bodies in reverse, so the ROM runs from OSi_SendToPxi
  * up to OS_InitReset. The rest of the file is
  * ITCM code: config/arm9/itcm/symbols.txt has OSi_DoBoot, OSReadROMArea,
- * OSi_ReloadRomData and OS_ResetSystem at 0x01ffdb28..0x01ffde00, and
+ * OSi_ReloadRomData and OS_ResetSystem, just below MIi_DmaSetParams_wait, and
  * src/OSi_ReloadRomData.c defines OS_ResetSystem.
  */
 #include "types.h"

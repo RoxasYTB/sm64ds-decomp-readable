@@ -43,7 +43,7 @@ struct dBgW_KcMbg : dBgW_Kc {
     virtual ~dBgW_KcMbg();                        /* slots 0/1 */
     virtual void Virtual08();                             /* slot 2 */
     /* slot 3 GetSurfaceInfo is NOT overridden: this table's word is
-       0x01ffd920, the same one dBgW_Kc holds, so it is inherited. */
+       dBgW_Kc::GetSurfaceInfo, the same one dBgW_Kc holds, so it is inherited. */
     virtual void GetNormal(s16 triID, Vector3 &res);      /* slot 4 */
     virtual void GetTriangleOrigin(s16 triID, Vector3 &res); /* slot 5 */
     virtual int DetectClsn(dBgCh_Gnd &ray);                  /* slot 6 */
