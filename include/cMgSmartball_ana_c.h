@@ -1,9 +1,4 @@
-/* class cMgSmartball_ana_c, real ROM name confirmed by tools/rtti_extract.py
- * (build/rtti.json). Own vtable ov006:0x0213ed4c, RTTI ov006:0x0213ec4c.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x38, from operator new(0x38) in dScMgSmartball_c::SpawnObjects. The
+/* SIZE 0x38, from operator new(0x38) in dScMgSmartball_c::SpawnObjects. The
  * base's data ends at 0x31, so this class adds two flag bytes in the base's
  * tail padding (0x31, 0x32) and a 4-byte countdown at 0x34.
  *

@@ -1,11 +1,4 @@
-/* class cMgSmartball_pushswitch_c, real ROM name confirmed by
- * tools/rtti_extract.py (build/rtti.json). Own vtable ov006:0x0213ed38,
- * RTTI ov006:0x0213ec1c (_ZTI25cMgSmartball_pushswitch_c),
- * _ZTS25cMgSmartball_pushswitch_c ov006:0x0213eeb4.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x38, from operator new(0x38) in dScMgSmartball_c::SpawnObjects. The
+/* SIZE 0x38, from operator new(0x38) in dScMgSmartball_c::SpawnObjects. The
  * base's data ends at 0x31, so this class adds a pressed flag in the base's
  * tail padding (0x31) and a 4-byte countdown at 0x34.
  *

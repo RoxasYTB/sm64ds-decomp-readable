@@ -205,13 +205,13 @@ struct daTrs_c : dCapEnemy_c {
        mSpawnerID); variant 3 stops spawning at 5. 0211a3d0 also writes it on
        the dying Boo itself: 1 when the spin starts, 2 when it ends. */
     s32 mChildDeaths;          /* 0x5a0 */
-    /* Per-variant death mode (data_ov063_0211e22c[mVariant]): nonzero dies
+    /* Per-variant death mode (sDeathModeByVariant[mVariant]): nonzero dies
        into the death table on an invincible kill, 0 goes to state 5. It also
        picks the end of the death spin (0211975c) and what a defeated Big Boo
        does with its star marker (02118b98); 2 is special in 02119bb0. */
     s32 mDeathMode;            /* 0x5a4 */
     s32 unk_5a8;               /* 0x5a8 -- written 0xa/0, no reader recovered */
-    /* Hurt damage passed to daPly_c::Hurt (data_ov063_0211e1ec[mVariant]). */
+    /* Hurt damage passed to daPly_c::Hurt (sHurtDamageByVariant[mVariant]). */
     u32 mHurtDamage;           /* 0x5ac */
     s16 mAngleToPlayer;        /* 0x5b0 -- Vec3_HorzAngle each Behavior */
     s16 unk_5b2;               /* 0x5b2 -- yaw snapshot, no reader recovered */
@@ -259,7 +259,7 @@ struct daTrs_c : dCapEnemy_c {
     u8  mOpacity;              /* 0x5c8 */
     u8  mTargetOpacity;        /* 0x5c9 */
     /* Hit points: 3 for a Big Boo, 1 for a Boo (InitResources). 02118cd8 and
-       021177b0 take one per hit; 02118458 indexes data_ov063_0211e1c0 with
+       021177b0 take one per hit; 02118458 indexes sKeyBooTurnSpeedByHitPoints with
        mHitPoints - 1, and 0211873c / 02118f74 pick their turn step and speed
        from it. */
     u8  mHitPoints;            /* 0x5ca */
@@ -315,7 +315,7 @@ struct daTrs_c : dCapEnemy_c {
     int  Render();
 
     /* The func_ov063_* methods. r0 is this Boo. The address is the name:
-       the cartridge does not spell these. func_ov063_021169c4 lives on
+       the cartridge does not spell these. UpdateBasketShadow lives on
        daTBasket_c; SpawnTrackedStar and DeadbandStep stay free
        (their first parameter is not a daTrs_c). */
     void UpdateClsnOffset();
@@ -384,7 +384,7 @@ struct daTrs_c : dCapEnemy_c {
     void MoveDuringHit(int cond, int val);
     void SetMoveYawForDuringHit(int cond);
     int VanishOrAppear();
-    void          func_ov063_0211a960();
+    void          EmptyOscillateStep();
     void Oscillate(int force);
     void ApproachTargetOpacityAndUpdateScale();
     void SpawnCourtyardBooTriplet();

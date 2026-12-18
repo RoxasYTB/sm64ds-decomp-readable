@@ -328,91 +328,91 @@
       "evidence": "ROM type-name string '10dScMgBSC_c': 12 chars + NUL = 0xd emitted bytes, followed by 3 bytes of alignment padding before the first card sprite list"
     },
     {
-      "symbol": "data_ov006_0213fda8",
+      "symbol": "sBscCardSprite0",
       "address": "0x0213fda8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[0] (0x0213fe8c) points at it"
     },
     {
-      "symbol": "data_ov006_0213fdb8",
+      "symbol": "sBscCardSprite2",
       "address": "0x0213fdb8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[2] (0x0213fe94) points at it"
     },
     {
-      "symbol": "data_ov006_0213fdc8",
+      "symbol": "sBscCardSprite3",
       "address": "0x0213fdc8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[3] (0x0213fe98) points at it"
     },
     {
-      "symbol": "data_ov006_0213fdd8",
+      "symbol": "sBscCardSprite4",
       "address": "0x0213fdd8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[4] (0x0213fe9c) points at it"
     },
     {
-      "symbol": "data_ov006_0213fde8",
+      "symbol": "sBscCardSprite6",
       "address": "0x0213fde8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[6] (0x0213fea4) points at it"
     },
     {
-      "symbol": "data_ov006_0213fdf8",
+      "symbol": "sBscCardSprite7",
       "address": "0x0213fdf8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[7] (0x0213fea8) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe08",
+      "symbol": "sBscCardSprite8",
       "address": "0x0213fe08",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[8] (0x0213feac) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe18",
+      "symbol": "sBscCardSprite9",
       "address": "0x0213fe18",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[9] (0x0213feb0) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe28",
+      "symbol": "sBscCardSprite10",
       "address": "0x0213fe28",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[10] (0x0213feb4) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe38",
+      "symbol": "sBscCardSprite11",
       "address": "0x0213fe38",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[11] (0x0213feb8) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe48",
+      "symbol": "sBscCardSprite5",
       "address": "0x0213fe48",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[5] (0x0213fea0) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe58",
+      "symbol": "sBscCardSprite12",
       "address": "0x0213fe58",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "card sprite list: two OamAttr records, the second ending the list (attr3 0xffff), compared to retail; sBscCardSprites[12] (0x0213febc) points at it"
     },
     {
-      "symbol": "data_ov006_0213fe68",
+      "symbol": "sBscCardSprite1",
       "address": "0x0213fe68",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1396,7 +1396,7 @@
       "source": "0x0213fe8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fda8",
+      "symbol": "sBscCardSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fda8"
@@ -1406,7 +1406,7 @@
       "source": "0x0213fe90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe68",
+      "symbol": "sBscCardSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe68"
@@ -1416,7 +1416,7 @@
       "source": "0x0213fe94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fdb8",
+      "symbol": "sBscCardSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fdb8"
@@ -1426,7 +1426,7 @@
       "source": "0x0213fe98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fdc8",
+      "symbol": "sBscCardSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fdc8"
@@ -1436,7 +1436,7 @@
       "source": "0x0213fe9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fdd8",
+      "symbol": "sBscCardSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fdd8"
@@ -1446,7 +1446,7 @@
       "source": "0x0213fea0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe48",
+      "symbol": "sBscCardSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe48"
@@ -1456,7 +1456,7 @@
       "source": "0x0213fea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fde8",
+      "symbol": "sBscCardSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fde8"
@@ -1466,7 +1466,7 @@
       "source": "0x0213fea8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fdf8",
+      "symbol": "sBscCardSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fdf8"
@@ -1476,7 +1476,7 @@
       "source": "0x0213feac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe08",
+      "symbol": "sBscCardSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe08"
@@ -1486,7 +1486,7 @@
       "source": "0x0213feb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe18",
+      "symbol": "sBscCardSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe18"
@@ -1496,7 +1496,7 @@
       "source": "0x0213feb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe28",
+      "symbol": "sBscCardSprite10",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe28"
@@ -1506,7 +1506,7 @@
       "source": "0x0213feb8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe38",
+      "symbol": "sBscCardSprite11",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe38"
@@ -1516,7 +1516,7 @@
       "source": "0x0213febc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213fe58",
+      "symbol": "sBscCardSprite12",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213fe58"

@@ -1,5 +1,5 @@
 //cpp
-/**
+/* *
  * Minigame-select scene.
  *
  * Four character tabs of nine icons on the top screen; the sub screen
@@ -10,31 +10,6 @@
  *
  * dScMiniGm_c_classInit is reconstructed (RTTI dScMiniGm_c, MINIGAME
  * registry). Retail does not store that spelling.
- *
- * deslop
- * Leftover: helpers stay func_ov005_* offset soup. This TU's Behavior
- *   and Render call them. Naming belongs with recovered members, not
- *   coined here.
- * Leftover: func_02013568 / func_02013580 / func_02013598 /
- *   func_020135d0 / IsMinigameUnlocked are arm9 save-table helpers. This
- *   TU's InitResources, IsUnlocked, IsNew,
- *   ClearNew, GetRecord, SetRecord
- *   call them; GetSaveTable reads the table's save-slot byte
- *   and hands it over. Naming belongs in arm9.
- * Leftover: func_02012790 is still the linker name of Sound::Play2D(2,
- *   id). This TU's Behavior and tap handlers (UpdateGameSelect /
- *   UpdatePageArrows / UpdateExitButton / UpdateGroupTabs)
- *   call it. Naming belongs in arm9.
- * Leftover: Disable3dEngines / func_020233f4 are arm9 graphics-setup
- *   tails. This TU's InitResources calls them.
- * Leftover: _ZTV11dScMiniGm_c is emitted by the key function. The
- *   public symbol is eight bytes into that storage, between the
- *   screen offsets and the menu rows, so a second array under the
- *   same name would be a duplicate definition. sMiniGmSaveTable is
- *   the first row's sceneParam at sMiniGmRows + 4.
- * Leftover: g_profile_MINIGAME lives outside this TU (S14).
- * Leftover: inline destructor (out-of-line emits D0 before D1 plus a
- *   homeless D2).
  */
 
 #include "dScMiniGm_c.h"
@@ -147,83 +122,83 @@ MgEntry sMiniGmRows[] = {{371, 0, 0x0, 1, 9999, 0, {0, 0, 0, 0, 0}, 13, 1, 0},
                          {380, 0, 0x232301, 1, 9999, 0, {0, 0, 0, 0, 0}, 7, 2, 0}};
 
 /* OAM lists. The entry with attr3 0xffff is the last one drawn. */
-OamAttr data_ov005_020c2c48[9] = {
+OamAttr sMiniGmGroupTab6[9] = {
     {0x00f1, 0x81f1, 0x200e, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
     {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
     {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
     {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
     {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr data_ov005_020c2c90[9] = {
+OamAttr sMiniGmGroupTab1[9] = {
     {0x00f1, 0x81f1, 0x100a, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
     {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
     {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
     {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
     {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr data_ov005_020c2cd8[9] = {
+OamAttr sMiniGmGroupTab4[9] = {
     {0x00f1, 0x81f1, 0x5016, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
     {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
     {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
     {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
     {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr data_ov005_020c2d20[9] = {
+OamAttr sMiniGmGroupTab3[9] = {
     {0x00f1, 0x81f1, 0x3012, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
     {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
     {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
     {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
     {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr data_ov005_020c2d68[9] = {
+OamAttr sMiniGmGroupTab2[9] = {
     {0x00f1, 0x81f1, 0x200e, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
     {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
     {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
     {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
     {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr data_ov005_020c2db0[9] = {
+OamAttr sMiniGmGroupTab5[9] = {
     {0x00f1, 0x81f1, 0x100a, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
     {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
     {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
     {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
     {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr data_ov005_020c2df8[9] = {
+OamAttr sMiniGmGroupTab0[9] = {
     {0x00f1, 0x81f1, 0x5016, 0x0000}, {0x00e8, 0x81e8, 0x601a, 0x0000},
     {0x80e8, 0x8008, 0x601e, 0x0000}, {0x4008, 0x81e8, 0x609a, 0x0000},
     {0x0008, 0x4008, 0x609e, 0x0000}, {0x00e8, 0x81e8, 0x4000, 0x0000},
     {0x80e8, 0x8008, 0x4004, 0x0000}, {0x4008, 0x81e8, 0x4080, 0x0000},
     {0x0008, 0x4008, 0x4084, 0xffff}};
-OamAttr data_ov005_020c2e40[9] = {
+OamAttr sMiniGmGroupTab7[9] = {
     {0x00f1, 0x81f1, 0x3012, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
     {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
     {0x0008, 0x4008, 0x409e, 0x0000}, {0x00e8, 0x81e8, 0x7000, 0x0000},
     {0x80e8, 0x8008, 0x7004, 0x0000}, {0x4008, 0x81e8, 0x7080, 0x0000},
     {0x0008, 0x4008, 0x7084, 0xffff}};
-OamAttr data_ov005_020c2e8c[1] = {{0x00e0, 0xc1e0, 0x0198, 0xffff}};
-OamAttr data_ov005_020c2e94[1] = {{0x80e0, 0xc1f0, 0x0194, 0xffff}};
-OamAttr data_ov005_020c2e9c[1] = {{0x80e0, 0xc1f0, 0x0190, 0xffff}};
-OamAttr data_ov005_020c2eac[1] = {{0x80f8, 0x01fc, 0x408f, 0xffff}};
-OamAttr data_ov005_020c2eb4[1] = {{0x80f8, 0x01fc, 0x408e, 0xffff}};
-OamAttr data_ov005_020c2ebc[1] = {{0x80f8, 0x01fc, 0x408d, 0xffff}};
-OamAttr data_ov005_020c2ec4[1] = {{0x80f8, 0x01fc, 0x408c, 0xffff}};
-OamAttr data_ov005_020c2ecc[1] = {{0x80f8, 0x01fc, 0x408b, 0xffff}};
-OamAttr data_ov005_020c2ed4[1] = {{0x80f8, 0x01fc, 0x408a, 0xffff}};
-OamAttr data_ov005_020c2edc[1] = {{0x80f8, 0x01fc, 0x4089, 0xffff}};
-OamAttr data_ov005_020c2ee4[1] = {{0x80f8, 0x01fc, 0x4088, 0xffff}};
-OamAttr data_ov005_020c2eec[1] = {{0x80f8, 0x01fc, 0x4087, 0xffff}};
-OamAttr data_ov005_020c2ef4[1] = {{0x80f8, 0x01fc, 0x4086, 0xffff}};
-OamAttr data_ov005_020c2f24[1] = {{0x00fc, 0x01fc, 0x70b4, 0xffff}};
-OamAttr data_ov005_020c2f2c[1] = {{0x00fc, 0x01fc, 0x7094, 0xffff}};
-OamAttr data_ov005_020c2f34[1] = {{0x00f8, 0x41f8, 0x6095, 0xffff}};
-OamAttr data_ov005_020c2f3c[1] = {{0x00f8, 0x41f8, 0x6092, 0xffff}};
-OamAttr data_ov005_020c2f44[1] = {{0x00f8, 0x41f8, 0x6090, 0xffff}};
-OamAttr data_ov005_020c2f68[2] = {{0x40f8, 0x81e0, 0x60c6, 0x0000},
+OamAttr sMiniGmExitButtonOam[1] = {{0x00e0, 0xc1e0, 0x0198, 0xffff}};
+OamAttr sMiniGmPageArrow1[1] = {{0x80e0, 0xc1f0, 0x0194, 0xffff}};
+OamAttr sMiniGmPageArrow0[1] = {{0x80e0, 0xc1f0, 0x0190, 0xffff}};
+OamAttr sMiniGmDigit9[1] = {{0x80f8, 0x01fc, 0x408f, 0xffff}};
+OamAttr sMiniGmDigit8[1] = {{0x80f8, 0x01fc, 0x408e, 0xffff}};
+OamAttr sMiniGmDigit7[1] = {{0x80f8, 0x01fc, 0x408d, 0xffff}};
+OamAttr sMiniGmDigit6[1] = {{0x80f8, 0x01fc, 0x408c, 0xffff}};
+OamAttr sMiniGmDigit5[1] = {{0x80f8, 0x01fc, 0x408b, 0xffff}};
+OamAttr sMiniGmDigit4[1] = {{0x80f8, 0x01fc, 0x408a, 0xffff}};
+OamAttr sMiniGmDigit3[1] = {{0x80f8, 0x01fc, 0x4089, 0xffff}};
+OamAttr sMiniGmDigit2[1] = {{0x80f8, 0x01fc, 0x4088, 0xffff}};
+OamAttr sMiniGmDigit1[1] = {{0x80f8, 0x01fc, 0x4087, 0xffff}};
+OamAttr sMiniGmDigit0[1] = {{0x80f8, 0x01fc, 0x4086, 0xffff}};
+OamAttr sMiniGmRecordLabel4[1] = {{0x00fc, 0x01fc, 0x70b4, 0xffff}};
+OamAttr sMiniGmRecordLabel3[1] = {{0x00fc, 0x01fc, 0x7094, 0xffff}};
+OamAttr sMiniGmRecordLabel2[1] = {{0x00f8, 0x41f8, 0x6095, 0xffff}};
+OamAttr sMiniGmRecordLabel1[1] = {{0x00f8, 0x41f8, 0x6092, 0xffff}};
+OamAttr sMiniGmRecordLabel0[1] = {{0x00f8, 0x41f8, 0x6090, 0xffff}};
+OamAttr sMiniGmNewBadgeSprite0[2] = {{0x40f8, 0x81e0, 0x60c6, 0x0000},
                                   {0x40f8, 0x8000, 0x60ca, 0xffff}};
-OamAttr data_ov005_020c2f78[2] = {{0x40f8, 0x81e0, 0x00c6, 0x0000},
+OamAttr sMiniGmNewBadgeSprite1[2] = {{0x40f8, 0x81e0, 0x00c6, 0x0000},
                                   {0x40f8, 0x8000, 0x00ca, 0xffff}};
-OamAttr data_ov005_020c2f8c[8] = {
+OamAttr sMiniGmSavingCaptionOam[8] = {
     {0x40f8, 0x8180, 0x4140, 0x0000}, {0x40f8, 0x81a0, 0x4144, 0x0000},
     {0x40f8, 0x81c0, 0x4148, 0x0000}, {0x40f8, 0x81e0, 0x414c, 0x0000},
     {0x40f8, 0x8000, 0x4150, 0x0000}, {0x40f8, 0x8020, 0x4154, 0x0000},
     {0x40f8, 0x8040, 0x4158, 0x0000}, {0x40f8, 0x8060, 0x415c, 0xffff}};
 /* attr3 0xffff ends the caption. The two zero sprites are this symbol's tail through the end of .data. */
-OamAttr data_ov005_020c2fd0[10] = {
+OamAttr sMiniGmCaptionOam[10] = {
     {0x40f8, 0x8180, 0x4100, 0x0000}, {0x40f8, 0x81a0, 0x4104, 0x0000},
     {0x40f8, 0x81c0, 0x4108, 0x0000}, {0x40f8, 0x81e0, 0x410c, 0x0000},
     {0x40f8, 0x8000, 0x4110, 0x0000}, {0x40f8, 0x8020, 0x4114, 0x0000},
@@ -231,23 +206,23 @@ OamAttr data_ov005_020c2fd0[10] = {
     {0x0000, 0x0000, 0x0000, 0x0000}, {0x0000, 0x0000, 0x0000, 0x0000}};
 
 OamAttr *sMiniGmGroupTabs[] = {
-    data_ov005_020c2df8, data_ov005_020c2c90, data_ov005_020c2d68, data_ov005_020c2d20,
-    data_ov005_020c2cd8, data_ov005_020c2db0, data_ov005_020c2c48, data_ov005_020c2e40,
+    sMiniGmGroupTab0, sMiniGmGroupTab1, sMiniGmGroupTab2, sMiniGmGroupTab3,
+    sMiniGmGroupTab4, sMiniGmGroupTab5, sMiniGmGroupTab6, sMiniGmGroupTab7,
 };
-OamAttr *sMiniGmExitButton = data_ov005_020c2e8c;
-OamAttr *sMiniGmPageArrows[] = {data_ov005_020c2e9c, data_ov005_020c2e94};
+OamAttr *sMiniGmExitButton = sMiniGmExitButtonOam;
+OamAttr *sMiniGmPageArrows[] = {sMiniGmPageArrow0, sMiniGmPageArrow1};
 OamAttr *sMiniGmDigits[] = {
-    data_ov005_020c2ef4, data_ov005_020c2eec, data_ov005_020c2ee4, data_ov005_020c2edc,
-    data_ov005_020c2ed4, data_ov005_020c2ecc, data_ov005_020c2ec4, data_ov005_020c2ebc,
-    data_ov005_020c2eb4, data_ov005_020c2eac,
+    sMiniGmDigit0, sMiniGmDigit1, sMiniGmDigit2, sMiniGmDigit3,
+    sMiniGmDigit4, sMiniGmDigit5, sMiniGmDigit6, sMiniGmDigit7,
+    sMiniGmDigit8, sMiniGmDigit9,
 };
 OamAttr *sMiniGmRecordLabels[] = {
-    data_ov005_020c2f44, data_ov005_020c2f3c, data_ov005_020c2f34,
-    data_ov005_020c2f2c, data_ov005_020c2f24,
+    sMiniGmRecordLabel0, sMiniGmRecordLabel1, sMiniGmRecordLabel2,
+    sMiniGmRecordLabel3, sMiniGmRecordLabel4,
 };
-OamAttr *sMiniGmNewBadge[] = {data_ov005_020c2f68, data_ov005_020c2f78};
-OamAttr *sMiniGmSavingCaption = data_ov005_020c2f8c;
-OamAttr *sMiniGmCaption = data_ov005_020c2fd0;
+OamAttr *sMiniGmNewBadge[] = {sMiniGmNewBadgeSprite0, sMiniGmNewBadgeSprite1};
+OamAttr *sMiniGmSavingCaption = sMiniGmSavingCaptionOam;
+OamAttr *sMiniGmCaption = sMiniGmCaptionOam;
 }
 /* ---- arm9 / cross-overlay externals ---- */
 void func_02013568(int a, int b, int v);

@@ -41,13 +41,13 @@
       "end": "0x021417b0"
     },
     {
-      "name": ".data.data_ov006_02134028",
+      "name": ".data.sCardPayoutOverlaySprite",
       "input_section": ".data",
       "start": "0x02134028",
       "end": "0x0213402c"
     },
     {
-      "name": ".data.data_ov006_0213402c",
+      "name": ".data.sCardPayoutOverlayOam",
       "input_section": ".data",
       "start": "0x0213402c",
       "end": "0x0213406c"
@@ -59,31 +59,31 @@
       "end": "0x02134074"
     },
     {
-      "name": ".data.data_ov006_02134074",
+      "name": ".data.sCardHudSprite0",
       "input_section": ".data",
       "start": "0x02134074",
       "end": "0x02134124"
     },
     {
-      "name": ".data.data_ov006_02134124",
+      "name": ".data.sCardHudSprite1",
       "input_section": ".data",
       "start": "0x02134124",
       "end": "0x021341d4"
     },
     {
-      "name": ".data.data_ov006_021341d4",
+      "name": ".data.sCoinBlocksSprite2",
       "input_section": ".data",
       "start": "0x021341d4",
       "end": "0x021341dc"
     },
     {
-      "name": ".data.data_ov006_021341dc",
+      "name": ".data.sCoinBlocksSprite1",
       "input_section": ".data",
       "start": "0x021341dc",
       "end": "0x021341e4"
     },
     {
-      "name": ".data.data_ov006_021341e4",
+      "name": ".data.sCoinBlocksSprite0",
       "input_section": ".data",
       "start": "0x021341e4",
       "end": "0x021341ec"
@@ -358,14 +358,14 @@
   ],
   "data": [
     {
-      "symbol": "data_ov006_02134028",
+      "symbol": "sCardPayoutOverlaySprite",
       "address": "0x02134028",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213402c",
+      "symbol": "sCardPayoutOverlayOam",
       "address": "0x0213402c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -379,35 +379,35 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134074",
+      "symbol": "sCardHudSprite0",
       "address": "0x02134074",
       "size": "0xb0",
       "binding": "STB_GLOBAL",
       "evidence": "first play-field sprite list sCardHudSprites[0] selects"
     },
     {
-      "symbol": "data_ov006_02134124",
+      "symbol": "sCardHudSprite1",
       "address": "0x02134124",
       "size": "0xb0",
       "binding": "STB_GLOBAL",
       "evidence": "second play-field sprite list sCardHudSprites[1] selects"
     },
     {
-      "symbol": "data_ov006_021341d4",
+      "symbol": "sCoinBlocksSprite2",
       "address": "0x021341d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "single-sprite list that follows the play-field lists"
     },
     {
-      "symbol": "data_ov006_021341dc",
+      "symbol": "sCoinBlocksSprite1",
       "address": "0x021341dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "single-sprite list that follows the play-field lists"
     },
     {
-      "symbol": "data_ov006_021341e4",
+      "symbol": "sCoinBlocksSprite0",
       "address": "0x021341e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -468,7 +468,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound12PlayBank2_2DEj' differs between the legacy file that used to hold func_ov006_020d9c5c and the one that held func_ov006_020dac34; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Dealer_IsIdle' differs between the legacy file that used to hold func_ov006_020dac34 and the one that held _ZN11dScMgCard_c11CanEndStateEi; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z15ApproachLinear2Rsss' differs between the legacy file that used to hold func_ov006_020d978c and the one that held _ZN11dScMgCard_c11CanEndStateEi; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov006_02134028' differs between the legacy file that used to hold _ZN11dScMgCard_c6RenderEv and the one that held _ZN11dScMgCard_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sCardPayoutOverlaySprite' differs between the legacy file that used to hold _ZN11dScMgCard_c6RenderEv and the one that held _ZN11dScMgCard_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Camera_InitDealerView' differs between the legacy file that used to hold _ZN11dScMgCard_c6RenderEv and the one that held _ZN11dScMgCard_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold func_ov006_020da00c and the one that held func_ov006_020da0ac; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 's32') differs between the legacy file that used to hold func_ov006_020d9bdc and the one that held func_ov006_020da174; kept the first, the other is commented out for review",
@@ -663,14 +663,14 @@
           "comparison": "NOBITS -- symbol/module gates"
         },
         {
-          "section": ".data.data_ov006_02134028",
+          "section": ".data.sCardPayoutOverlaySprite",
           "start": "0x02134028",
           "end": "0x0213402c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213402c",
+          "section": ".data.sCardPayoutOverlayOam",
           "start": "0x0213402c",
           "end": "0x0213406c",
           "differingBytes": 0,
@@ -684,35 +684,35 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134074",
+          "section": ".data.sCardHudSprite0",
           "start": "0x02134074",
           "end": "0x02134124",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134124",
+          "section": ".data.sCardHudSprite1",
           "start": "0x02134124",
           "end": "0x021341d4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021341d4",
+          "section": ".data.sCoinBlocksSprite2",
           "start": "0x021341d4",
           "end": "0x021341dc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021341dc",
+          "section": ".data.sCoinBlocksSprite1",
           "start": "0x021341dc",
           "end": "0x021341e4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021341e4",
+          "section": ".data.sCoinBlocksSprite0",
           "start": "0x021341e4",
           "end": "0x021341ec",
           "differingBytes": 0,
@@ -764,7 +764,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134028",
+            "section": ".data.sCardPayoutOverlaySprite",
             "original": [
               5
             ],
@@ -773,7 +773,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213402c",
+            "section": ".data.sCardPayoutOverlayOam",
             "original": [
               45
             ],
@@ -791,7 +791,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134074",
+            "section": ".data.sCardHudSprite0",
             "original": [
               49
             ],
@@ -800,7 +800,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134124",
+            "section": ".data.sCardHudSprite1",
             "original": [
               50
             ],
@@ -809,7 +809,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021341d4",
+            "section": ".data.sCoinBlocksSprite2",
             "original": [
               12
             ],
@@ -818,7 +818,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021341dc",
+            "section": ".data.sCoinBlocksSprite1",
             "original": [
               9
             ],
@@ -827,7 +827,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021341e4",
+            "section": ".data.sCoinBlocksSprite0",
             "original": [
               13
             ],
@@ -1207,11 +1207,11 @@
       "target_address": "0x021300b0"
     },
     {
-      "section": ".data.data_ov006_02134028",
+      "section": ".data.sCardPayoutOverlaySprite",
       "source": "0x02134028",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213402c",
+      "symbol": "sCardPayoutOverlayOam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213402c"
@@ -1221,7 +1221,7 @@
       "source": "0x02134070",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134124",
+      "symbol": "sCardHudSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134124"
@@ -1231,7 +1231,7 @@
       "source": "0x0213406c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134074",
+      "symbol": "sCardHudSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134074"
@@ -1241,7 +1241,7 @@
       "source": "0x0213bd30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021369ec",
+      "symbol": "sCardPayoutHighlightRow0Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021369ec"
@@ -1251,7 +1251,7 @@
       "source": "0x0213bd34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021369b0",
+      "symbol": "sCardPayoutHighlightRow1Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021369b0"
@@ -1261,7 +1261,7 @@
       "source": "0x0213bd38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136974",
+      "symbol": "sCardPayoutHighlightRow2Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136974"
@@ -1271,7 +1271,7 @@
       "source": "0x0213bd3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213509c",
+      "symbol": "sCardPayoutHighlightRow3Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213509c"
@@ -1281,7 +1281,7 @@
       "source": "0x0213bd40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135018",
+      "symbol": "sCardPayoutHighlightRow4Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135018"
@@ -1291,7 +1291,7 @@
       "source": "0x0213bd44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134fdc",
+      "symbol": "sCardPayoutHighlightRow5Sprites",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134fdc"

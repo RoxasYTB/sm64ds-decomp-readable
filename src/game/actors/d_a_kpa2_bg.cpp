@@ -3,7 +3,7 @@
  * frame. The model matrix follows X and Z; the moving mesh follows all three.
  *
  * Class name is the ROM RTTI string (include/daKpa2Bg_c.h). .text
- * 0x02117980..0x02117d1c: D1 through InitResources, then
+ * runs D1 through InitResources, then
  * daKpa2Bg_c_classInit, ROM-ascending under defer_codegen off.
  */
 /* What stays, and why:
@@ -107,7 +107,7 @@ daKpa2Bg_c *daKpa2Bg_c_classInit(void) {
     return new daKpa2Bg_c;
 }
 
-/* KOOPA2BG registry row at 0x0211a88c. */
+/* KOOPA2BG registry row at g_profile_KOOPA2BG. */
 extern "C" SpawnInfo<daKpa2Bg_c> g_profile_KOOPA2BG = {
     daKpa2Bg_c_classInit, 0x00a6, 0x0091, 0, 0, 0x01388000, 0x01388000, 0x01388000};
 

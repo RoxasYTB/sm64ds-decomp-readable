@@ -175,7 +175,7 @@
       "evidence": "class name string; reaching the cylinder offset forces the class's own RTTI name into this claim"
     },
     {
-      "symbol": "data_ov090_02134200",
+      "symbol": "sMantaHurtOffset",
       "address": "0x02134200",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -184,13 +184,13 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov090_02134524",
+      "symbol": "gMantaModelFile",
       "address": "0x02134524",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 0x39d"
     },
     {
-      "symbol": "data_ov090_0213452c",
+      "symbol": "gMantaSwimAnimationFile",
       "address": "0x0213452c",
       "size": "0x8",
       "evidence": "anim resource handle constructed with file ID 0x39e"
@@ -210,7 +210,7 @@
       "evidence": "compiler-generated anim resource destructor-registration node"
     },
     {
-      "symbol": "data_ov090_0213454c",
+      "symbol": "sSwimState",
       "address": "0x0213454c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -301,7 +301,7 @@
       "source": "0x02133f20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134524",
+      "symbol": "gMantaModelFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134524"
@@ -331,7 +331,7 @@
       "source": "0x02133f30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_0213452c",
+      "symbol": "gMantaSwimAnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x0213452c"
@@ -381,7 +381,7 @@
       "source": "0x02133f48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_0213454c",
+      "symbol": "sSwimState",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x0213454c"

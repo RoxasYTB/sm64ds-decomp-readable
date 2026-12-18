@@ -1,7 +1,7 @@
 //cpp
 /* Boom-box minigame. Each round deals mNotes on the touch screen; a touch
  * plays that pitch and pops icons in mPops. The class is a
- * dScMgSingle3DBase_c (its RTTI is at 0x0213f6e4).
+ * dScMgSingle3DBase_c.
  *
  * The compiler emits .text in reverse source order, so the functions run
  * here from the highest address down. Do not reorder.
@@ -53,10 +53,10 @@ extern OamAttr *sSoundWinSpriteASprites[];
 /* Stored timing suffixes are retained; WinSpriteA reads only indices 0 and 1. */
 extern const u16 sSoundWinSpriteATimes[4] = {50, 4, 50, 0};
 extern void Mg_DrawStockCounter(int a, int b);
-OamAttr data_ov006_0213f544 = {0x8000, 0x8000, 0x002e, 0x0000};
-OamAttr data_ov006_0213f54c = {0x8000, 0x8000, 0x2028, 0x0000};
-OamAttr data_ov006_0213f65c = {0x8000, 0x8000, 0x0028, 0x0000};
-OamAttr *sSoundPopsSprites[3] = {&data_ov006_0213f54c, &data_ov006_0213f544, &data_ov006_0213f65c};
+OamAttr sSoundPopsSprite1 = {0x8000, 0x8000, 0x002e, 0x0000};
+OamAttr sSoundPopsSprite0 = {0x8000, 0x8000, 0x2028, 0x0000};
+OamAttr sSoundPopsSprite2 = {0x8000, 0x8000, 0x0028, 0x0000};
+OamAttr *sSoundPopsSprites[3] = {&sSoundPopsSprite0, &sSoundPopsSprite1, &sSoundPopsSprite2};
 extern const int sSoundPop12XOffsets[3] = {0, 32768, -32768};
 extern const int sSoundPop12VX[3] = {0, 2560, -2560};
 extern const int sSoundPop11XOffsets[3] = {0, 32768, -32768};
@@ -607,12 +607,6 @@ void dScMgSound_c::Note_StateWait(int slot) {
     Sound::PlayBank2_2D(0x201);
 }
 
-/* Advances one note slot's animation. When the slot's last frame is
-   reached its note goes on mQueue and is played; mPattern and IsAltVariant
-   choose between func_02012790, the bank handle mBank and
-   Sound::PlayBank2_2D.
-   SpawnPops is passed `idx` even though it is already in r1:
-   dropping it changes the register allocation of the queue block. */
 void dScMgSound_c::Note_StateOpening(int idx) {
     u8 note;
     u8 pattern;
@@ -1404,41 +1398,41 @@ void dScMgSound_c::DrawPops() {
     }
 }
 
-OamAttr data_ov006_02133be0[2] = {
+OamAttr sSoundNotesSprite5[2] = {
     {0x4000, 0xc1e8, 0x3017, 0x0000},
     {0x00e0, 0x8000, 0x4012, 0xffff},
 };
-OamAttr data_ov006_02133bf0[2] = {
+OamAttr sSoundNotesSprite4[2] = {
     {0x4000, 0xc1e0, 0x3016, 0x0000},
     {0x40e0, 0xc1e0, 0x4097, 0xffff},
 };
-OamAttr data_ov006_02133c00[2] = {
+OamAttr sSoundNotesSprite6[2] = {
     {0x4000, 0xc1e8, 0x3017, 0x0000},
     {0x40e0, 0xc1e8, 0x408f, 0xffff},
 };
-OamAttr data_ov006_02133c10[3] = {
+OamAttr sSoundNotesSprite2[3] = {
     {0x4000, 0xc1e0, 0x3016, 0x0000},
     {0x00e0, 0x81e8, 0x4081, 0x0000},
     {0x80e0, 0x8008, 0x4085, 0xffff},
 };
-OamAttr data_ov006_02133c28[3] = {
+OamAttr sSoundNotesSprite3[3] = {
     {0x4000, 0xc1e0, 0x3016, 0x0000},
     {0x00e0, 0x81e8, 0x4101, 0x0000},
     {0x80e0, 0x8008, 0x4105, 0xffff},
 };
-OamAttr data_ov006_02133c40[3] = {
+OamAttr sSoundNotesSprite1[3] = {
     {0x40f0, 0x81e0, 0x4040, 0x0000},
     {0x40f0, 0x8000, 0x4044, 0x0000},
     {0x4000, 0xc1e0, 0x3016, 0xffff},
 };
-OamAttr data_ov006_02133c58[3] = {
+OamAttr sSoundNotesSprite0[3] = {
     {0x40f0, 0x81e0, 0x4000, 0x0000},
     {0x40f0, 0x8000, 0x4004, 0x0000},
     {0x4000, 0xc1e0, 0x3016, 0xffff},
 };
-OamAttr *sSoundNotesSprites[7] = {data_ov006_02133c58, data_ov006_02133c40, data_ov006_02133c10,
-                                  data_ov006_02133c28, data_ov006_02133bf0, data_ov006_02133be0,
-                                  data_ov006_02133c00};
+OamAttr *sSoundNotesSprites[7] = {sSoundNotesSprite0, sSoundNotesSprite1, sSoundNotesSprite2,
+                                  sSoundNotesSprite3, sSoundNotesSprite4, sSoundNotesSprite5,
+                                  sSoundNotesSprite6};
 void dScMgSound_c::DrawNotes() {
     int slot;
     for (slot = 0; slot < 10; slot++) {

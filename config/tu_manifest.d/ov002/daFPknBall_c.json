@@ -132,21 +132,21 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov002_02100320",
+      "symbol": "sTrailHeightByVariant",
       "address": "0x02100320",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant trail height, five fx32 values indexed by mVariant"
     },
     {
-      "symbol": "data_ov002_02100334",
+      "symbol": "sTrailParticleByVariant",
       "address": "0x02100334",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant trail particle id, five values indexed by mVariant"
     },
     {
-      "symbol": "data_ov002_02100348",
+      "symbol": "sSparkParticleByVariant",
       "address": "0x02100348",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -430,19 +430,19 @@
   },
   "symbol_binding_rewrites": [
     {
-      "symbol": "data_ov002_02100320",
+      "symbol": "sTrailHeightByVariant",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the trail-height table local; the configured name is global"
     },
     {
-      "symbol": "data_ov002_02100334",
+      "symbol": "sTrailParticleByVariant",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the trail-particle table local; the configured name is global"
     },
     {
-      "symbol": "data_ov002_02100348",
+      "symbol": "sSparkParticleByVariant",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the spark-particle table local; the configured name is global"

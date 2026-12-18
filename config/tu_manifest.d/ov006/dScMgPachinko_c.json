@@ -795,7 +795,7 @@
       "evidence": "Eight pipe-sink animation frame bytes."
     },
     {
-      "symbol": "data_ov006_0212eb24",
+      "symbol": "sPachinkoPipeStartX",
       "address": "0x0212eb24",
       "size": "0x8",
       "evidence": "Two pipe X positions, shifted left 12 at use."
@@ -819,7 +819,7 @@
       "evidence": "Eight idle-frame durations."
     },
     {
-      "symbol": "data_ov006_0212eb44",
+      "symbol": "sPachinkoDecoRowX",
       "address": "0x0212eb44",
       "size": "0xc",
       "evidence": "Three row X positions, shifted left 12 at use."

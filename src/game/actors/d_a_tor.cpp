@@ -1,8 +1,8 @@
 //cpp
 /* daTor_c -- the sand tornado (registry profile TORNADO).
- * 11 function(s), .text 0x02136db0..0x021376bc.
+ * 11 function(s), .text daTor_c..daTor_c_classInit.
  *
- * ROM evidence: _ZTS7daTor_c at ov096 0x02137a54; _ZTI at 0x02137a60 reads
+ * ROM evidence: the _ZTS7daTor_c string, and a _ZTI that reads
  * [__si_class_type_info, that string, _ZTI8dActor_c]. The out-of-line
  * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS. Under
  * defer_codegen off it lays down D1, D0, then a deadstripped D2, and .text in
@@ -41,7 +41,7 @@ enum daTor_c_AssetId {
 #include "cstd.h"
 
 /* The texture animation InitResources hands to mTextureTransformer lives in
- * the level overlay, not here. ov096 relocs.txt lists the load at 0x021376b0
+ * the level overlay, not here. ov096 relocs.txt lists the load
  * as ambiguous between ten level overlays; tools/overlay_residency.py settles
  * it to ov024, the only level whose tables load ov096. */
 extern BTA_File data_ov024_02112968;

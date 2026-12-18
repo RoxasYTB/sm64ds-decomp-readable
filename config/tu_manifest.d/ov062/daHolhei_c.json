@@ -293,140 +293,140 @@
   ],
   "data": [
     {
-      "symbol": "data_ov062_0211d900",
+      "symbol": "sChargeInitPmf",
       "address": "0x0211d900",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d908",
+      "symbol": "sSlopeTurnMainPmf",
       "address": "0x0211d908",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d910",
+      "symbol": "sLiftMainPmf",
       "address": "0x0211d910",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d918",
+      "symbol": "sChargeMainPmf",
       "address": "0x0211d918",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d920",
+      "symbol": "sSlopeTurnInitPmf",
       "address": "0x0211d920",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d928",
+      "symbol": "sLiftLoopMainPmf",
       "address": "0x0211d928",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d930",
+      "symbol": "sThrownMainPmf",
       "address": "0x0211d930",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d938",
+      "symbol": "sTurnHomeMainPmf",
       "address": "0x0211d938",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d940",
+      "symbol": "sTurnHomeInitPmf",
       "address": "0x0211d940",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d948",
+      "symbol": "sThrowInitPmf",
       "address": "0x0211d948",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d950",
+      "symbol": "sWalkMainPmf",
       "address": "0x0211d950",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d958",
+      "symbol": "sWallTurnInitPmf",
       "address": "0x0211d958",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d960",
+      "symbol": "sWallTurnMainPmf",
       "address": "0x0211d960",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d968",
+      "symbol": "sLiftLoopInitPmf",
       "address": "0x0211d968",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d970",
+      "symbol": "sThrowMainPmf",
       "address": "0x0211d970",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d978",
+      "symbol": "sLiftInitPmf",
       "address": "0x0211d978",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d980",
+      "symbol": "sGrabbedInitPmf",
       "address": "0x0211d980",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d988",
+      "symbol": "sThrownInitPmf",
       "address": "0x0211d988",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d990",
+      "symbol": "sGrabbedMainPmf",
       "address": "0x0211d990",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov062_0211d998",
+      "symbol": "sWalkInitPmf",
       "address": "0x0211d998",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -503,49 +503,49 @@
       "evidence": "animation handle constructed with asset 0x32b through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov062_0211de10",
+      "symbol": "sHoruheiModelFileDtorNode",
       "address": "0x0211de10",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de1c",
+      "symbol": "sHoruheiLiftAnimationFileDtorNode",
       "address": "0x0211de1c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de28",
+      "symbol": "sHoruheiLiftLoopAnimationFileDtorNode",
       "address": "0x0211de28",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de34",
+      "symbol": "sHoruheiStruggleAnimationFileDtorNode",
       "address": "0x0211de34",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de40",
+      "symbol": "sHoruheiThrowAnimationFileDtorNode",
       "address": "0x0211de40",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de4c",
+      "symbol": "sHoruheiWalkAnimationFileDtorNode",
       "address": "0x0211de4c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de58",
+      "symbol": "sHolheiCarryOffsetsDtorNode",
       "address": "0x0211de58",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -559,77 +559,77 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de70",
+      "symbol": "sSlopeTurnState",
       "address": "0x0211de70",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211de80",
+      "symbol": "sLiftLoopState",
       "address": "0x0211de80",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211de90",
+      "symbol": "sChargeState",
       "address": "0x0211de90",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211dea0",
+      "symbol": "sGrabbedState",
       "address": "0x0211dea0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211deb0",
+      "symbol": "sThrowState",
       "address": "0x0211deb0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211dec0",
+      "symbol": "sHolheiThrownState",
       "address": "0x0211dec0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211ded0",
+      "symbol": "sTurnHomeState",
       "address": "0x0211ded0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211dee0",
+      "symbol": "sWalkState",
       "address": "0x0211dee0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211def0",
+      "symbol": "sLiftState",
       "address": "0x0211def0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211df00",
+      "symbol": "sWallTurnState",
       "address": "0x0211df00",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, update} that the initializer fills from two literals; daHolhei_c_ChangeState stores its address in mState"
     },
     {
-      "symbol": "data_ov062_0211df10",
+      "symbol": "sHolheiCarryOffsets",
       "address": "0x0211df10",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -670,12 +670,12 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZNK10dBgCh_Actr10IsOnGroundEv' differs between the legacy file that used to hold func_ov062_02115f84 and the one that held func_ov062_02116dbc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j' differs between the legacy file that used to hold func_ov062_02116d28 and the one that held func_ov062_02116dbc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211dde8' differs between the legacy file that used to hold St_Lift_Init and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211dee0' differs between the legacy file that used to hold St_SlopeTurn_Main and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sWalkState' differs between the legacy file that used to hold St_SlopeTurn_Main and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'daHolhei_c_ChangeState' differs between the legacy file that used to hold func_ov062_02116010 and the one that held _ZN10daHolhei_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'C') differs between the legacy file that used to hold daHolhei_c_ChangeState and the one that held daHolhei_c_ChangeState; kept the first, the other is commented out for review",
     "tubuild reconcile note: the conflict markers the warnings above were frozen against are no longer present in src/game/actors/d_a_holhei.cpp. They were reconciled in place and the notes were not updated at the time, so the entry claimed open conflicts that no longer existed. Marked (RESOLVED) rather than deleted, so the record that two legacy files disagreed about these names survives. Checked by tools/check_tubuild_conflicts.py.",
     "S21 rename Chuckya -> daHolhei_c from ROM _ZTS10daHolhei_c before promotion. Coined C name daHolhei_c_ChangeState: class ownership, PMF dispatch, inbound calls and codegen proven; original English name and (C*, PMF*) vs (void*, void*) parameter types are not. daPly_c::Hurt keeps a scalar-slot wrapper (Fix12<int> by value, wall 6az). Factory is return new daHolhei_c(); this TU emits the vtable. CONVERTED identities were rewritten onto dest#symbol, never --update.",
-    "Static initializer folded: the model and five animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the ten two-PMF state records are real definitions in d_a_holhei.cpp, replacing the handwritten src/unnamed/ov062/__sinit_ov062_0211cf30.cpp. mwcc emits __sinit_d_a_holhei.cpp (0x3a8), its .ctor word, the twenty PMF literals and the eight registration nodes itself; all are byte- and relocation-identical to retail. Ownership: the ov062 .ctor words run in .text TU order (0x0211d8cc holhei, 0x0211d8d0 d_a_nknk, 0x0211d8d4 d_a_r_nk, 0x0211d8d8 d_a_r_flag), and this initializer constructs asset 0x327 (the Chuckya model) and fills the records only this TU's daHolhei_c_ChangeState reads. Naming a handler in a record needs a member, so the thirteen extern \"C\" handlers that took daHolhei_c *self are now daHolhei_c members; each reproduces its retail body byte for byte (match.py), and their symbols.txt rows and attribution overrides take the mangled names. The same change licenses the TU's whole .data run 0x0211d900..0x0211da5c (PMF literals, _ZTI/_ZTS, the new typed g_profile_HOLHEI and the vtable, whose storage starts at 0x0211d9d8) and makes it intact-object. The carry-offset array data_ov062_0211df10 is the TU's last .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the three interior labels it covers to zero: data_ov062_0211df14 and data_ov062_0211df18 stay because dsd resolves func_ov062_02116edc's pool words for the y and z fields to them, and data_ov062_0211df1c stays for the initializer's element-1 pool word (0x0211d258); the manifest records that word as data_ov062_0211df10 + 0xc, as mwcc emits it.",
+    "Static initializer folded: the model and five animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the ten two-PMF state records are real definitions in d_a_holhei.cpp, replacing the handwritten src/unnamed/ov062/__sinit_ov062_0211cf30.cpp. mwcc emits __sinit_d_a_holhei.cpp (0x3a8), its .ctor word, the twenty PMF literals and the eight registration nodes itself; all are byte- and relocation-identical to retail. Ownership: the ov062 .ctor words run in .text TU order (0x0211d8cc holhei, 0x0211d8d0 d_a_nknk, 0x0211d8d4 d_a_r_nk, 0x0211d8d8 d_a_r_flag), and this initializer constructs asset 0x327 (the Chuckya model) and fills the records only this TU's daHolhei_c_ChangeState reads. Naming a handler in a record needs a member, so the thirteen extern \"C\" handlers that took daHolhei_c *self are now daHolhei_c members; each reproduces its retail body byte for byte (match.py), and their symbols.txt rows and attribution overrides take the mangled names. The same change licenses the TU's whole .data run 0x0211d900..0x0211da5c (PMF literals, _ZTI/_ZTS, the new typed g_profile_HOLHEI and the vtable, whose storage starts at 0x0211d9d8) and makes it intact-object. The carry-offset array sHolheiCarryOffsets is the TU's last .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the three interior labels it covers to zero: data_ov062_0211df14 and data_ov062_0211df18 stay because dsd resolves func_ov062_02116edc's pool words for the y and z fields to them, and data_ov062_0211df1c stays for the initializer's element-1 pool word (0x0211d258); the manifest records that word as sHolheiCarryOffsets + 0xc, as mwcc emits it.",
     "Collision property member calls replace local helper declarations. Reconciled 28 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (96 sections, 328 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "naming/holhei-r1-1119: the twenty state handlers are members with coined names, St_<State>_Init / St_<State>_Main for slot 0 / slot 1 of the ten {enter, update} records (the spelling daEykn_c and daPly_c use); their symbols.txt rows were renamed in place and include/daHolhei_c.h maps each pair to its record address. Name only -- no body, signature, declaration or relocation destination changes, so the @NNN compiler-temp keys above are untouched. The notes above now say St_* where they named a handler; each functions[].legacy_source keeps the src/func_ov062_*.c path of the file that was absorbed. The ten records themselves stay address-named: nothing in the ROM says what this TU called them."
   ],
@@ -1162,37 +1162,37 @@
   "defined_symbol_renames": [
     {
       "from": "@564",
-      "to": "data_ov062_0211de10",
+      "to": "sHoruheiModelFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211de10 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @543 to @489 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @487 to @557 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @554 to @544 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @544 to @581 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @581 to @593 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @593 to @598 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @598 to @596 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @599 to @601 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @601 to @607 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @607 to @601 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @601 to @564 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@565",
-      "to": "data_ov062_0211de1c",
+      "to": "sHoruheiLiftAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211de1c by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @544 to @490 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @488 to @558 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @555 to @545 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @545 to @582 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @582 to @594 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @594 to @599 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @599 to @597 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @600 to @602 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @602 to @608 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @608 to @602 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @602 to @565 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@566",
-      "to": "data_ov062_0211de28",
+      "to": "sHoruheiLiftLoopAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211de28 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @545 to @491 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @489 to @559 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @556 to @546 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @546 to @583 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @583 to @595 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @595 to @600 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @600 to @598 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @601 to @603 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @603 to @609 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @609 to @603 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @603 to @566 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@567",
-      "to": "data_ov062_0211de34",
+      "to": "sHoruheiStruggleAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211de34 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @546 to @492 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @490 to @560 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @557 to @547 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @547 to @584 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @584 to @596 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @596 to @601 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @601 to @599 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @602 to @604 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @604 to @610 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @610 to @604 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @604 to @567 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@568",
-      "to": "data_ov062_0211de40",
+      "to": "sHoruheiThrowAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211de40 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @547 to @493 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @491 to @561 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @558 to @548 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @548 to @585 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @585 to @597 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @597 to @602 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @602 to @600 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @603 to @605 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @605 to @611 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @611 to @605 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @605 to @568 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@569",
-      "to": "data_ov062_0211de4c",
+      "to": "sHoruheiWalkAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211de4c by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @548 to @494 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @492 to @562 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @559 to @549 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @549 to @586 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @586 to @598 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @598 to @603 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @603 to @601 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @604 to @606 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @606 to @612 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @612 to @606 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @606 to @569 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@571",
-      "to": "data_ov062_0211de58",
+      "to": "sHolheiCarryOffsetsDtorNode",
       "evidence": "compiler temp mapped to 0x0211de58 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @550 to @496 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @494 to @564 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @561 to @551 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @551 to @588 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @588 to @600 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @600 to @605 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @605 to @603 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @606 to @608 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @608 to @614 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @614 to @608 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @608 to @571 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -1202,102 +1202,102 @@
     },
     {
       "from": "@576",
-      "to": "data_ov062_0211d940",
+      "to": "sTurnHomeInitPmf",
       "evidence": "compiler temp mapped to 0x0211d940 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @555 to @501 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @499 to @569 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @566 to @556 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @556 to @593 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @593 to @605 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @605 to @610 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @610 to @608 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @611 to @613 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @613 to @619 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @619 to @613 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @613 to @576 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@578",
-      "to": "data_ov062_0211d938",
+      "to": "sTurnHomeMainPmf",
       "evidence": "compiler temp mapped to 0x0211d938 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @557 to @503 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @501 to @571 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @568 to @558 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @558 to @595 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @595 to @607 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @607 to @612 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @612 to @610 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @613 to @615 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @615 to @621 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @621 to @615 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @615 to @578 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@580",
-      "to": "data_ov062_0211d998",
+      "to": "sWalkInitPmf",
       "evidence": "compiler temp mapped to 0x0211d998 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @559 to @505 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @503 to @573 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @570 to @560 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @560 to @597 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @597 to @609 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @609 to @614 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @614 to @612 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @615 to @617 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @617 to @623 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @623 to @617 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @617 to @580 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@582",
-      "to": "data_ov062_0211d950",
+      "to": "sWalkMainPmf",
       "evidence": "compiler temp mapped to 0x0211d950 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @561 to @507 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @505 to @575 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @572 to @562 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @562 to @599 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @599 to @611 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @611 to @616 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @616 to @614 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @617 to @619 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @619 to @625 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @625 to @619 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @619 to @582 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@584",
-      "to": "data_ov062_0211d958",
+      "to": "sWallTurnInitPmf",
       "evidence": "compiler temp mapped to 0x0211d958 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @563 to @509 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @507 to @577 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @574 to @564 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @564 to @601 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @601 to @613 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @613 to @618 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @618 to @616 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @619 to @621 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @621 to @627 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @627 to @621 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @621 to @584 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@586",
-      "to": "data_ov062_0211d960",
+      "to": "sWallTurnMainPmf",
       "evidence": "compiler temp mapped to 0x0211d960 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @565 to @511 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @509 to @579 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @576 to @566 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @566 to @603 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @603 to @615 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @615 to @620 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @620 to @618 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @621 to @623 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @623 to @629 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @629 to @623 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @623 to @586 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@588",
-      "to": "data_ov062_0211d920",
+      "to": "sSlopeTurnInitPmf",
       "evidence": "compiler temp mapped to 0x0211d920 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @567 to @513 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @511 to @581 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @578 to @568 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @568 to @605 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @605 to @617 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @617 to @622 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @622 to @620 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @623 to @625 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @625 to @631 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @631 to @625 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @625 to @588 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@590",
-      "to": "data_ov062_0211d908",
+      "to": "sSlopeTurnMainPmf",
       "evidence": "compiler temp mapped to 0x0211d908 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @569 to @515 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @513 to @583 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @580 to @570 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @570 to @607 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @607 to @619 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @619 to @624 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @624 to @622 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @625 to @627 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @633 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @633 to @627 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @627 to @590 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@592",
-      "to": "data_ov062_0211d900",
+      "to": "sChargeInitPmf",
       "evidence": "compiler temp mapped to 0x0211d900 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @571 to @517 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @515 to @585 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @582 to @572 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @572 to @609 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @609 to @621 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @621 to @626 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @626 to @624 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @627 to @629 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @629 to @635 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @635 to @629 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @629 to @592 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@594",
-      "to": "data_ov062_0211d918",
+      "to": "sChargeMainPmf",
       "evidence": "compiler temp mapped to 0x0211d918 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @573 to @519 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @517 to @587 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @584 to @574 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @574 to @611 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @611 to @623 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @623 to @628 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @628 to @626 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @629 to @631 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @631 to @637 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @637 to @631 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @631 to @594 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@596",
-      "to": "data_ov062_0211d980",
+      "to": "sGrabbedInitPmf",
       "evidence": "compiler temp mapped to 0x0211d980 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @575 to @521 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @519 to @589 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @586 to @576 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @576 to @613 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @613 to @625 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @625 to @630 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @630 to @628 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @631 to @633 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @633 to @639 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @639 to @633 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @633 to @596 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@598",
-      "to": "data_ov062_0211d990",
+      "to": "sGrabbedMainPmf",
       "evidence": "compiler temp mapped to 0x0211d990 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @577 to @523 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @521 to @591 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @588 to @578 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @578 to @615 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @615 to @627 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @632 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @632 to @630 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @633 to @635 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @635 to @641 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @641 to @635 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @635 to @598 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@600",
-      "to": "data_ov062_0211d988",
+      "to": "sThrownInitPmf",
       "evidence": "compiler temp mapped to 0x0211d988 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @579 to @525 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @523 to @593 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @590 to @580 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @580 to @617 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @617 to @629 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @629 to @634 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @634 to @632 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @635 to @637 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @637 to @643 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @643 to @637 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @637 to @600 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@602",
-      "to": "data_ov062_0211d930",
+      "to": "sThrownMainPmf",
       "evidence": "compiler temp mapped to 0x0211d930 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @581 to @527 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @525 to @595 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @592 to @582 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @582 to @619 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @619 to @631 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @631 to @636 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @634 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @637 to @639 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @639 to @645 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @645 to @639 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @639 to @602 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@604",
-      "to": "data_ov062_0211d978",
+      "to": "sLiftInitPmf",
       "evidence": "compiler temp mapped to 0x0211d978 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @583 to @529 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @527 to @597 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @594 to @584 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @584 to @621 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @621 to @633 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @633 to @638 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @638 to @636 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @639 to @641 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @641 to @647 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @647 to @641 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @641 to @604 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@606",
-      "to": "data_ov062_0211d910",
+      "to": "sLiftMainPmf",
       "evidence": "compiler temp mapped to 0x0211d910 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @585 to @531 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @529 to @599 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @596 to @586 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @586 to @623 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @623 to @635 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @635 to @640 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @640 to @638 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @641 to @643 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @643 to @649 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @649 to @643 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @643 to @606 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@608",
-      "to": "data_ov062_0211d968",
+      "to": "sLiftLoopInitPmf",
       "evidence": "compiler temp mapped to 0x0211d968 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @587 to @533 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @531 to @601 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @598 to @588 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @588 to @625 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @625 to @637 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @637 to @642 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @642 to @640 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @643 to @645 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @651 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @651 to @645 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @645 to @608 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@610",
-      "to": "data_ov062_0211d928",
+      "to": "sLiftLoopMainPmf",
       "evidence": "compiler temp mapped to 0x0211d928 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @589 to @535 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @533 to @603 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @600 to @590 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @590 to @627 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @639 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @639 to @644 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @644 to @642 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @645 to @647 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @647 to @653 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @653 to @647 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @647 to @610 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@612",
-      "to": "data_ov062_0211d948",
+      "to": "sThrowInitPmf",
       "evidence": "compiler temp mapped to 0x0211d948 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @591 to @537 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @535 to @605 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @602 to @592 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @592 to @629 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @629 to @641 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @641 to @646 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @646 to @644 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @647 to @649 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @649 to @655 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @655 to @649 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @649 to @612 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@614",
-      "to": "data_ov062_0211d970",
+      "to": "sThrowMainPmf",
       "evidence": "compiler temp mapped to 0x0211d970 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @593 to @539 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @537 to @607 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @604 to @594 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @594 to @631 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @631 to @643 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @643 to @648 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @648 to @646 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @649 to @651 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @651 to @657 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @657 to @651 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -1315,163 +1315,163 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_ov062_0211d900",
+      "symbol": "sChargeInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d908",
+      "symbol": "sSlopeTurnMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d910",
+      "symbol": "sLiftMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d918",
+      "symbol": "sChargeMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d920",
+      "symbol": "sSlopeTurnInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d928",
+      "symbol": "sLiftLoopMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d930",
+      "symbol": "sThrownMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d938",
+      "symbol": "sTurnHomeMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d940",
+      "symbol": "sTurnHomeInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d948",
+      "symbol": "sThrowInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d950",
+      "symbol": "sWalkMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d958",
+      "symbol": "sWallTurnInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d960",
+      "symbol": "sWallTurnMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d968",
+      "symbol": "sLiftLoopInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d970",
+      "symbol": "sThrowMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d978",
+      "symbol": "sLiftInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d980",
+      "symbol": "sGrabbedInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d988",
+      "symbol": "sThrownInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d990",
+      "symbol": "sGrabbedMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211d998",
+      "symbol": "sWalkInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de10",
+      "symbol": "sHoruheiModelFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de1c",
+      "symbol": "sHoruheiLiftAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de28",
+      "symbol": "sHoruheiLiftLoopAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de34",
+      "symbol": "sHoruheiStruggleAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de40",
+      "symbol": "sHoruheiThrowAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de4c",
+      "symbol": "sHoruheiWalkAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de58",
+      "symbol": "sHolheiCarryOffsetsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
@@ -1649,7 +1649,7 @@
       "source": "0x0211d210",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de10",
+      "symbol": "sHoruheiModelFileDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de10"
@@ -1679,7 +1679,7 @@
       "source": "0x0211d21c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de1c",
+      "symbol": "sHoruheiLiftAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de1c"
@@ -1699,7 +1699,7 @@
       "source": "0x0211d228",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de28",
+      "symbol": "sHoruheiLiftLoopAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de28"
@@ -1719,7 +1719,7 @@
       "source": "0x0211d234",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de34",
+      "symbol": "sHoruheiStruggleAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de34"
@@ -1739,7 +1739,7 @@
       "source": "0x0211d240",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de40",
+      "symbol": "sHoruheiThrowAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de40"
@@ -1759,7 +1759,7 @@
       "source": "0x0211d248",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de4c",
+      "symbol": "sHoruheiWalkAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de4c"
@@ -1769,7 +1769,7 @@
       "source": "0x0211d24c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df10",
+      "symbol": "sHolheiCarryOffsets",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df10"
@@ -1789,7 +1789,7 @@
       "source": "0x0211d254",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de58",
+      "symbol": "sHolheiCarryOffsetsDtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de58"
@@ -1799,7 +1799,7 @@
       "source": "0x0211d258",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df10",
+      "symbol": "sHolheiCarryOffsets",
       "addend": 12,
       "target_module": "ov062",
       "target_address": "0x0211df1c"
@@ -1819,7 +1819,7 @@
       "source": "0x0211d260",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211ded0",
+      "symbol": "sTurnHomeState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211ded0"
@@ -1829,7 +1829,7 @@
       "source": "0x0211d264",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d940",
+      "symbol": "sTurnHomeInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d940"
@@ -1839,7 +1839,7 @@
       "source": "0x0211d268",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d938",
+      "symbol": "sTurnHomeMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d938"
@@ -1849,7 +1849,7 @@
       "source": "0x0211d26c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211dee0",
+      "symbol": "sWalkState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211dee0"
@@ -1859,7 +1859,7 @@
       "source": "0x0211d270",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d998",
+      "symbol": "sWalkInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d998"
@@ -1869,7 +1869,7 @@
       "source": "0x0211d274",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d950",
+      "symbol": "sWalkMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d950"
@@ -1879,7 +1879,7 @@
       "source": "0x0211d278",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211df00",
+      "symbol": "sWallTurnState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211df00"
@@ -1889,7 +1889,7 @@
       "source": "0x0211d27c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d958",
+      "symbol": "sWallTurnInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d958"
@@ -1899,7 +1899,7 @@
       "source": "0x0211d280",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d960",
+      "symbol": "sWallTurnMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d960"
@@ -1909,7 +1909,7 @@
       "source": "0x0211d284",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de70",
+      "symbol": "sSlopeTurnState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de70"
@@ -1919,7 +1919,7 @@
       "source": "0x0211d288",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d920",
+      "symbol": "sSlopeTurnInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d920"
@@ -1929,7 +1929,7 @@
       "source": "0x0211d28c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d908",
+      "symbol": "sSlopeTurnMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d908"
@@ -1939,7 +1939,7 @@
       "source": "0x0211d290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de90",
+      "symbol": "sChargeState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de90"
@@ -1949,7 +1949,7 @@
       "source": "0x0211d294",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d900",
+      "symbol": "sChargeInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d900"
@@ -1959,7 +1959,7 @@
       "source": "0x0211d298",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d918",
+      "symbol": "sChargeMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d918"
@@ -1969,7 +1969,7 @@
       "source": "0x0211d29c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211dea0",
+      "symbol": "sGrabbedState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211dea0"
@@ -1979,7 +1979,7 @@
       "source": "0x0211d2a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d980",
+      "symbol": "sGrabbedInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d980"
@@ -1989,7 +1989,7 @@
       "source": "0x0211d2a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d990",
+      "symbol": "sGrabbedMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d990"
@@ -1999,7 +1999,7 @@
       "source": "0x0211d2a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211dec0",
+      "symbol": "sHolheiThrownState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211dec0"
@@ -2009,7 +2009,7 @@
       "source": "0x0211d2ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d988",
+      "symbol": "sThrownInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d988"
@@ -2019,7 +2019,7 @@
       "source": "0x0211d2b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d930",
+      "symbol": "sThrownMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d930"
@@ -2029,7 +2029,7 @@
       "source": "0x0211d2b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211def0",
+      "symbol": "sLiftState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211def0"
@@ -2039,7 +2039,7 @@
       "source": "0x0211d2b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d978",
+      "symbol": "sLiftInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d978"
@@ -2049,7 +2049,7 @@
       "source": "0x0211d2bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d910",
+      "symbol": "sLiftMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d910"
@@ -2059,7 +2059,7 @@
       "source": "0x0211d2c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de80",
+      "symbol": "sLiftLoopState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de80"
@@ -2069,7 +2069,7 @@
       "source": "0x0211d2c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d968",
+      "symbol": "sLiftLoopInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d968"
@@ -2079,7 +2079,7 @@
       "source": "0x0211d2c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d928",
+      "symbol": "sLiftLoopMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d928"
@@ -2089,7 +2089,7 @@
       "source": "0x0211d2cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211deb0",
+      "symbol": "sThrowState",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211deb0"
@@ -2099,7 +2099,7 @@
       "source": "0x0211d2d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d948",
+      "symbol": "sThrowInitPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d948"
@@ -2109,7 +2109,7 @@
       "source": "0x0211d2d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211d970",
+      "symbol": "sThrowMainPmf",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211d970"

@@ -62,7 +62,7 @@ data_ov027_02112c4c kind:data(any) addr:0x02112c4c ambiguous
 data_ov027_02112c58 kind:data(any) addr:0x02112c58 ambiguous
 data_ov027_02112c68 kind:data(any) addr:0x02112c68 ambiguous
 data_ov027_02112c88 kind:data(any) addr:0x02112c88 ambiguous
-data_ov027_02112ca4 kind:data(any) addr:0x02112ca4
+sPgDfdrAnimationFiles kind:data(any) addr:0x02112ca4
 data_ov027_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 __sinit_d_a_obj_sl_ice_block.cpp kind:function(arm,size=0x6c) addr:0x02112cb0
 __sinit_d_a_i_donketu.cpp kind:function(arm,size=0xdc) addr:0x02112d1c
@@ -131,7 +131,7 @@ data_ov027_021138c4 kind:data(any) addr:0x021138c4 ambiguous
 _ZTS12daIDonketu_c kind:data(any) addr:0x021138c8
 g_profile_ICE_DONKETU kind:data(any) addr:0x021138d8 ambiguous
 data_ov027_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov027_021138f4 kind:data(any) addr:0x021138f4
+sIDonketuFileTable kind:data(any) addr:0x021138f4
 data_ov027_021138fc kind:data(any) addr:0x021138fc ambiguous
 data_ov027_02113928 kind:data(any) addr:0x02113928 ambiguous
 _ZTV12daIDonketu_c kind:data(any) addr:0x02113930
@@ -139,15 +139,15 @@ data_ov027_02113934 kind:data(any) addr:0x02113934 ambiguous
 data_ov027_02113980 kind:data(any) addr:0x02113980 ambiguous
 data_ov027_02113998 kind:data(any) addr:0x02113998 ambiguous
 data_ov027_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov027_021139c4 kind:data(any) addr:0x021139c4
-data_ov027_021139cc kind:data(any) addr:0x021139cc
-data_ov027_021139d4 kind:data(any) addr:0x021139d4
-data_ov027_021139dc kind:data(any) addr:0x021139dc
+sStateWalkPmf kind:data(any) addr:0x021139c4
+sStateTurnPmf kind:data(any) addr:0x021139cc
+sInitStateTurnPmf kind:data(any) addr:0x021139d4
+sInitStateWalkPmf kind:data(any) addr:0x021139dc
 _ZTI10daPgDfdr_c kind:data(any) addr:0x021139e4
 _ZTS10daPgDfdr_c kind:data(any) addr:0x021139f0
 data_ov027_021139f4 kind:data(any) addr:0x021139f4 ambiguous
 g_profile_PENGUIN_DEFENDER kind:data(any) addr:0x02113a00 ambiguous
-data_ov027_02113a1c kind:data(any) addr:0x02113a1c
+sPgDfdrPatrolSteps kind:data(any) addr:0x02113a1c
 data_ov027_02113a20 kind:data(any) addr:0x02113a20
 data_ov027_02113a24 kind:data(any) addr:0x02113a24
 data_ov027_02113a26 kind:data(any) addr:0x02113a26
@@ -178,19 +178,19 @@ gIceDonketuWalkAnimationFile kind:bss addr:0x02113c28
 @73 kind:bss addr:0x02113c48
 @598 kind:bss addr:0x02113c54
 @74 kind:bss addr:0x02113c60
-data_ov027_02113c6c kind:bss addr:0x02113c6c
-data_ov027_02113c74 kind:bss addr:0x02113c74
-data_ov027_02113c7c kind:bss addr:0x02113c7c
-data_ov027_02113c84 kind:bss addr:0x02113c84
-data_ov027_02113c8c kind:bss addr:0x02113c8c
-data_ov027_02113c94 kind:bss addr:0x02113c94
+gPenguinCollisionFile kind:bss addr:0x02113c6c
+gPenguinWalk2AnimationFile kind:bss addr:0x02113c74
+gPenguinModelFile kind:bss addr:0x02113c7c
+gPgDfdrPenguinWait1AnimationFile kind:bss addr:0x02113c84
+gPenguinBackAnimationFile kind:bss addr:0x02113c8c
+gPgDfdrPenguinWait1TextureSequenceFile kind:bss addr:0x02113c94
 @760 kind:bss addr:0x02113c9c
 @741 kind:bss addr:0x02113ca8
 @761 kind:bss addr:0x02113cb4
 @762 kind:bss addr:0x02113cc0
 @763 kind:bss addr:0x02113ccc
 @201 kind:bss addr:0x02113cd8
-data_ov027_02113ce4 kind:bss addr:0x02113ce4
+sPgDfdrStates kind:bss addr:0x02113ce4
 @930 kind:bss addr:0x02113d04
-data_ov027_02113d10 kind:bss addr:0x02113d10
+sSnowmanBreathOrigin kind:bss addr:0x02113d10
 data_ov027_02113d1c kind:bss addr:0x02113d1c

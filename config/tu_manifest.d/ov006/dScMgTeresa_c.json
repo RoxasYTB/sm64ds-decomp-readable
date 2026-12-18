@@ -92,247 +92,247 @@
       "end": "0x0213a99c"
     },
     {
-      "name": ".data.data_ov006_02133a60",
+      "name": ".data.sTeresaExclaimSprite0",
       "input_section": ".data",
       "start": "0x02133a60",
       "end": "0x02133a70"
     },
     {
-      "name": ".data.data_ov006_021341f8",
+      "name": ".data.sTeresaVanishPuffSprite0",
       "input_section": ".data",
       "start": "0x021341f8",
       "end": "0x02134200"
     },
     {
-      "name": ".data.data_ov006_0213424c",
+      "name": ".data.sTeresaVanishPuffSprite1",
       "input_section": ".data",
       "start": "0x0213424c",
       "end": "0x02134274"
     },
     {
-      "name": ".data.data_ov006_02135128",
+      "name": ".data.sTeresaBigBooSprite4",
       "input_section": ".data",
       "start": "0x02135128",
       "end": "0x02135268"
     },
     {
-      "name": ".data.data_ov006_02135268",
+      "name": ".data.sTeresaBigBooSprite0",
       "input_section": ".data",
       "start": "0x02135268",
       "end": "0x021353a8"
     },
     {
-      "name": ".data.data_ov006_021353a8",
+      "name": ".data.sTeresaBigBooSprite6",
       "input_section": ".data",
       "start": "0x021353a8",
       "end": "0x021354f8"
     },
     {
-      "name": ".data.data_ov006_021354f8",
+      "name": ".data.sTeresaBigBooSprite1",
       "input_section": ".data",
       "start": "0x021354f8",
       "end": "0x02135648"
     },
     {
-      "name": ".data.data_ov006_02135648",
+      "name": ".data.sTeresaBigBooSprite5",
       "input_section": ".data",
       "start": "0x02135648",
       "end": "0x02135798"
     },
     {
-      "name": ".data.data_ov006_02135798",
+      "name": ".data.sTeresaBigBooSprite2",
       "input_section": ".data",
       "start": "0x02135798",
       "end": "0x021358e8"
     },
     {
-      "name": ".data.data_ov006_021358e8",
+      "name": ".data.sTeresaBigBooSprite9",
       "input_section": ".data",
       "start": "0x021358e8",
       "end": "0x02135a48"
     },
     {
-      "name": ".data.data_ov006_02135a48",
+      "name": ".data.sTeresaBigBooSprite7",
       "input_section": ".data",
       "start": "0x02135a48",
       "end": "0x02135ba8"
     },
     {
-      "name": ".data.data_ov006_02135ba8",
+      "name": ".data.sTeresaBigBooSprite3",
       "input_section": ".data",
       "start": "0x02135ba8",
       "end": "0x02135d08"
     },
     {
-      "name": ".data.data_ov006_02135d08",
+      "name": ".data.sTeresaBigBooSprite8",
       "input_section": ".data",
       "start": "0x02135d08",
       "end": "0x02135e68"
     },
     {
-      "name": ".data.data_ov006_02135e68",
+      "name": ".data.sTeresaBigBooSprite10",
       "input_section": ".data",
       "start": "0x02135e68",
       "end": "0x02135fc8"
     },
     {
-      "name": ".data.data_ov006_02135fe4",
+      "name": ".data.sTeresaBigBooHoverSprite4",
       "input_section": ".data",
       "start": "0x02135fe4",
       "end": "0x0213609c"
     },
     {
-      "name": ".data.data_ov006_0213609c",
+      "name": ".data.sTeresaBigBooHoverSprite6",
       "input_section": ".data",
       "start": "0x0213609c",
       "end": "0x02136154"
     },
     {
-      "name": ".data.data_ov006_02136154",
+      "name": ".data.sTeresaBigBooHoverSprite5",
       "input_section": ".data",
       "start": "0x02136154",
       "end": "0x0213620c"
     },
     {
-      "name": ".data.data_ov006_0213620c",
+      "name": ".data.sTeresaBigBooHoverSprite3",
       "input_section": ".data",
       "start": "0x0213620c",
       "end": "0x0213635c"
     },
     {
-      "name": ".data.data_ov006_0213635c",
+      "name": ".data.sTeresaBigBooHoverSprite0",
       "input_section": ".data",
       "start": "0x0213635c",
       "end": "0x02136524"
     },
     {
-      "name": ".data.data_ov006_02136524",
+      "name": ".data.sTeresaBigBooHoverSprite1",
       "input_section": ".data",
       "start": "0x02136524",
       "end": "0x0213672c"
     },
     {
-      "name": ".data.data_ov006_0213672c",
+      "name": ".data.sTeresaBigBooHoverSprite2",
       "input_section": ".data",
       "start": "0x0213672c",
       "end": "0x02136974"
     },
     {
-      "name": ".data.data_ov006_0213a5f8",
+      "name": ".data.sTeresaMarkerSprite0",
       "input_section": ".data",
       "start": "0x0213a5f8",
       "end": "0x0213a628"
     },
     {
-      "name": ".data.data_ov006_0213a63c",
+      "name": ".data.sTeresaRevealSprite3",
       "input_section": ".data",
       "start": "0x0213a63c",
       "end": "0x0213a694"
     },
     {
-      "name": ".data.data_ov006_0213a694",
+      "name": ".data.sTeresaRevealSprite2",
       "input_section": ".data",
       "start": "0x0213a694",
       "end": "0x0213a6ec"
     },
     {
-      "name": ".data.data_ov006_0213a6ec",
+      "name": ".data.sTeresaRevealSprite1",
       "input_section": ".data",
       "start": "0x0213a6ec",
       "end": "0x0213a744"
     },
     {
-      "name": ".data.data_ov006_0213a744",
+      "name": ".data.sTeresaRevealSprite0",
       "input_section": ".data",
       "start": "0x0213a744",
       "end": "0x0213a79c"
     },
     {
-      "name": ".data.data_ov006_0213a79c",
+      "name": ".data.sTeresaRevealSprite4",
       "input_section": ".data",
       "start": "0x0213a79c",
       "end": "0x0213a7f4"
     },
     {
-      "name": ".data.data_ov006_0213a7f4",
+      "name": ".data.sTeresaBooFrameSprite13",
       "input_section": ".data",
       "start": "0x0213a7f4",
       "end": "0x0213a804"
     },
     {
-      "name": ".data.data_ov006_0213a804",
+      "name": ".data.sTeresaBooFrameSprite6",
       "input_section": ".data",
       "start": "0x0213a804",
       "end": "0x0213a814"
     },
     {
-      "name": ".data.data_ov006_0213a814",
+      "name": ".data.sTeresaBooFrameSprite0",
       "input_section": ".data",
       "start": "0x0213a814",
       "end": "0x0213a82c"
     },
     {
-      "name": ".data.data_ov006_0213a82c",
+      "name": ".data.sTeresaBooFrameSprite2",
       "input_section": ".data",
       "start": "0x0213a82c",
       "end": "0x0213a844"
     },
     {
-      "name": ".data.data_ov006_0213a844",
+      "name": ".data.sTeresaBooFrameSprite1",
       "input_section": ".data",
       "start": "0x0213a844",
       "end": "0x0213a85c"
     },
     {
-      "name": ".data.data_ov006_0213a85c",
+      "name": ".data.sTeresaBooFrameSprite8",
       "input_section": ".data",
       "start": "0x0213a85c",
       "end": "0x0213a874"
     },
     {
-      "name": ".data.data_ov006_0213a874",
+      "name": ".data.sTeresaBooFrameSprite7",
       "input_section": ".data",
       "start": "0x0213a874",
       "end": "0x0213a88c"
     },
     {
-      "name": ".data.data_ov006_0213a88c",
+      "name": ".data.sTeresaBooFrameSprite9",
       "input_section": ".data",
       "start": "0x0213a88c",
       "end": "0x0213a8a4"
     },
     {
-      "name": ".data.data_ov006_0213a8a4",
+      "name": ".data.sTeresaBooFrameSprite3",
       "input_section": ".data",
       "start": "0x0213a8a4",
       "end": "0x0213a8c4"
     },
     {
-      "name": ".data.data_ov006_0213a8c4",
+      "name": ".data.sTeresaBooFrameSprite12",
       "input_section": ".data",
       "start": "0x0213a8c4",
       "end": "0x0213a8e4"
     },
     {
-      "name": ".data.data_ov006_0213a8e4",
+      "name": ".data.sTeresaBooFrameSprite4",
       "input_section": ".data",
       "start": "0x0213a8e4",
       "end": "0x0213a904"
     },
     {
-      "name": ".data.data_ov006_0213a904",
+      "name": ".data.sTeresaBooFrameSprite5",
       "input_section": ".data",
       "start": "0x0213a904",
       "end": "0x0213a924"
     },
     {
-      "name": ".data.data_ov006_0213a924",
+      "name": ".data.sTeresaBooFrameSprite10",
       "input_section": ".data",
       "start": "0x0213a924",
       "end": "0x0213a944"
     },
     {
-      "name": ".data.data_ov006_0213a944",
+      "name": ".data.sTeresaBooFrameSprite11",
       "input_section": ".data",
       "start": "0x0213a944",
       "end": "0x0213a964"
@@ -923,14 +923,14 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133a60",
+      "symbol": "sTeresaExclaimSprite0",
       "address": "0x02133a60",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021341f8",
+      "symbol": "sTeresaVanishPuffSprite0",
       "address": "0x021341f8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -944,7 +944,7 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213424c",
+      "symbol": "sTeresaVanishPuffSprite1",
       "address": "0x0213424c",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -958,77 +958,77 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02135128",
+      "symbol": "sTeresaBigBooSprite4",
       "address": "0x02135128",
       "size": "0x140",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135268",
+      "symbol": "sTeresaBigBooSprite0",
       "address": "0x02135268",
       "size": "0x140",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021353a8",
+      "symbol": "sTeresaBigBooSprite6",
       "address": "0x021353a8",
       "size": "0x150",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021354f8",
+      "symbol": "sTeresaBigBooSprite1",
       "address": "0x021354f8",
       "size": "0x150",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135648",
+      "symbol": "sTeresaBigBooSprite5",
       "address": "0x02135648",
       "size": "0x150",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135798",
+      "symbol": "sTeresaBigBooSprite2",
       "address": "0x02135798",
       "size": "0x150",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021358e8",
+      "symbol": "sTeresaBigBooSprite9",
       "address": "0x021358e8",
       "size": "0x160",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135a48",
+      "symbol": "sTeresaBigBooSprite7",
       "address": "0x02135a48",
       "size": "0x160",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135ba8",
+      "symbol": "sTeresaBigBooSprite3",
       "address": "0x02135ba8",
       "size": "0x160",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135d08",
+      "symbol": "sTeresaBigBooSprite8",
       "address": "0x02135d08",
       "size": "0x160",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02135e68",
+      "symbol": "sTeresaBigBooSprite10",
       "address": "0x02135e68",
       "size": "0x160",
       "binding": "STB_GLOBAL",
@@ -1042,49 +1042,49 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02135fe4",
+      "symbol": "sTeresaBigBooHoverSprite4",
       "address": "0x02135fe4",
       "size": "0xb8",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213609c",
+      "symbol": "sTeresaBigBooHoverSprite6",
       "address": "0x0213609c",
       "size": "0xb8",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02136154",
+      "symbol": "sTeresaBigBooHoverSprite5",
       "address": "0x02136154",
       "size": "0xb8",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213620c",
+      "symbol": "sTeresaBigBooHoverSprite3",
       "address": "0x0213620c",
       "size": "0x150",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213635c",
+      "symbol": "sTeresaBigBooHoverSprite0",
       "address": "0x0213635c",
       "size": "0x1c8",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02136524",
+      "symbol": "sTeresaBigBooHoverSprite1",
       "address": "0x02136524",
       "size": "0x208",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213672c",
+      "symbol": "sTeresaBigBooHoverSprite2",
       "address": "0x0213672c",
       "size": "0x248",
       "binding": "STB_GLOBAL",
@@ -1098,7 +1098,7 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213a5f8",
+      "symbol": "sTeresaMarkerSprite0",
       "address": "0x0213a5f8",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1112,133 +1112,133 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213a63c",
+      "symbol": "sTeresaRevealSprite3",
       "address": "0x0213a63c",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a694",
+      "symbol": "sTeresaRevealSprite2",
       "address": "0x0213a694",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a6ec",
+      "symbol": "sTeresaRevealSprite1",
       "address": "0x0213a6ec",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a744",
+      "symbol": "sTeresaRevealSprite0",
       "address": "0x0213a744",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a79c",
+      "symbol": "sTeresaRevealSprite4",
       "address": "0x0213a79c",
       "size": "0x58",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a7f4",
+      "symbol": "sTeresaBooFrameSprite13",
       "address": "0x0213a7f4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a804",
+      "symbol": "sTeresaBooFrameSprite6",
       "address": "0x0213a804",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a814",
+      "symbol": "sTeresaBooFrameSprite0",
       "address": "0x0213a814",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a82c",
+      "symbol": "sTeresaBooFrameSprite2",
       "address": "0x0213a82c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a844",
+      "symbol": "sTeresaBooFrameSprite1",
       "address": "0x0213a844",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a85c",
+      "symbol": "sTeresaBooFrameSprite8",
       "address": "0x0213a85c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a874",
+      "symbol": "sTeresaBooFrameSprite7",
       "address": "0x0213a874",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a88c",
+      "symbol": "sTeresaBooFrameSprite9",
       "address": "0x0213a88c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a8a4",
+      "symbol": "sTeresaBooFrameSprite3",
       "address": "0x0213a8a4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a8c4",
+      "symbol": "sTeresaBooFrameSprite12",
       "address": "0x0213a8c4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a8e4",
+      "symbol": "sTeresaBooFrameSprite4",
       "address": "0x0213a8e4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a904",
+      "symbol": "sTeresaBooFrameSprite5",
       "address": "0x0213a904",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a924",
+      "symbol": "sTeresaBooFrameSprite10",
       "address": "0x0213a924",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213a944",
+      "symbol": "sTeresaBooFrameSprite11",
       "address": "0x0213a944",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -1821,287 +1821,287 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133a60",
+          "section": ".data.sTeresaExclaimSprite0",
           "start": "0x02133a60",
           "end": "0x02133a70",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021341f8",
+          "section": ".data.sTeresaVanishPuffSprite0",
           "start": "0x021341f8",
           "end": "0x02134200",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213424c",
+          "section": ".data.sTeresaVanishPuffSprite1",
           "start": "0x0213424c",
           "end": "0x02134274",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135128",
+          "section": ".data.sTeresaBigBooSprite4",
           "start": "0x02135128",
           "end": "0x02135268",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135268",
+          "section": ".data.sTeresaBigBooSprite0",
           "start": "0x02135268",
           "end": "0x021353a8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021353a8",
+          "section": ".data.sTeresaBigBooSprite6",
           "start": "0x021353a8",
           "end": "0x021354f8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021354f8",
+          "section": ".data.sTeresaBigBooSprite1",
           "start": "0x021354f8",
           "end": "0x02135648",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135648",
+          "section": ".data.sTeresaBigBooSprite5",
           "start": "0x02135648",
           "end": "0x02135798",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135798",
+          "section": ".data.sTeresaBigBooSprite2",
           "start": "0x02135798",
           "end": "0x021358e8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021358e8",
+          "section": ".data.sTeresaBigBooSprite9",
           "start": "0x021358e8",
           "end": "0x02135a48",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135a48",
+          "section": ".data.sTeresaBigBooSprite7",
           "start": "0x02135a48",
           "end": "0x02135ba8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135ba8",
+          "section": ".data.sTeresaBigBooSprite3",
           "start": "0x02135ba8",
           "end": "0x02135d08",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135d08",
+          "section": ".data.sTeresaBigBooSprite8",
           "start": "0x02135d08",
           "end": "0x02135e68",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135e68",
+          "section": ".data.sTeresaBigBooSprite10",
           "start": "0x02135e68",
           "end": "0x02135fc8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02135fe4",
+          "section": ".data.sTeresaBigBooHoverSprite4",
           "start": "0x02135fe4",
           "end": "0x0213609c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213609c",
+          "section": ".data.sTeresaBigBooHoverSprite6",
           "start": "0x0213609c",
           "end": "0x02136154",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02136154",
+          "section": ".data.sTeresaBigBooHoverSprite5",
           "start": "0x02136154",
           "end": "0x0213620c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213620c",
+          "section": ".data.sTeresaBigBooHoverSprite3",
           "start": "0x0213620c",
           "end": "0x0213635c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213635c",
+          "section": ".data.sTeresaBigBooHoverSprite0",
           "start": "0x0213635c",
           "end": "0x02136524",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02136524",
+          "section": ".data.sTeresaBigBooHoverSprite1",
           "start": "0x02136524",
           "end": "0x0213672c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213672c",
+          "section": ".data.sTeresaBigBooHoverSprite2",
           "start": "0x0213672c",
           "end": "0x02136974",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a5f8",
+          "section": ".data.sTeresaMarkerSprite0",
           "start": "0x0213a5f8",
           "end": "0x0213a628",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a63c",
+          "section": ".data.sTeresaRevealSprite3",
           "start": "0x0213a63c",
           "end": "0x0213a694",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a694",
+          "section": ".data.sTeresaRevealSprite2",
           "start": "0x0213a694",
           "end": "0x0213a6ec",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a6ec",
+          "section": ".data.sTeresaRevealSprite1",
           "start": "0x0213a6ec",
           "end": "0x0213a744",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a744",
+          "section": ".data.sTeresaRevealSprite0",
           "start": "0x0213a744",
           "end": "0x0213a79c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a79c",
+          "section": ".data.sTeresaRevealSprite4",
           "start": "0x0213a79c",
           "end": "0x0213a7f4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a7f4",
+          "section": ".data.sTeresaBooFrameSprite13",
           "start": "0x0213a7f4",
           "end": "0x0213a804",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a804",
+          "section": ".data.sTeresaBooFrameSprite6",
           "start": "0x0213a804",
           "end": "0x0213a814",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a814",
+          "section": ".data.sTeresaBooFrameSprite0",
           "start": "0x0213a814",
           "end": "0x0213a82c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a82c",
+          "section": ".data.sTeresaBooFrameSprite2",
           "start": "0x0213a82c",
           "end": "0x0213a844",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a844",
+          "section": ".data.sTeresaBooFrameSprite1",
           "start": "0x0213a844",
           "end": "0x0213a85c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a85c",
+          "section": ".data.sTeresaBooFrameSprite8",
           "start": "0x0213a85c",
           "end": "0x0213a874",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a874",
+          "section": ".data.sTeresaBooFrameSprite7",
           "start": "0x0213a874",
           "end": "0x0213a88c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a88c",
+          "section": ".data.sTeresaBooFrameSprite9",
           "start": "0x0213a88c",
           "end": "0x0213a8a4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a8a4",
+          "section": ".data.sTeresaBooFrameSprite3",
           "start": "0x0213a8a4",
           "end": "0x0213a8c4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a8c4",
+          "section": ".data.sTeresaBooFrameSprite12",
           "start": "0x0213a8c4",
           "end": "0x0213a8e4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a8e4",
+          "section": ".data.sTeresaBooFrameSprite4",
           "start": "0x0213a8e4",
           "end": "0x0213a904",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a904",
+          "section": ".data.sTeresaBooFrameSprite5",
           "start": "0x0213a904",
           "end": "0x0213a924",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a924",
+          "section": ".data.sTeresaBooFrameSprite10",
           "start": "0x0213a924",
           "end": "0x0213a944",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a944",
+          "section": ".data.sTeresaBooFrameSprite11",
           "start": "0x0213a944",
           "end": "0x0213a964",
           "differingBytes": 0,
@@ -2311,7 +2311,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133a60",
+            "section": ".data.sTeresaExclaimSprite0",
             "original": [
               19
             ],
@@ -2320,7 +2320,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021341f8",
+            "section": ".data.sTeresaVanishPuffSprite0",
             "original": [
               11
             ],
@@ -2329,7 +2329,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213424c",
+            "section": ".data.sTeresaVanishPuffSprite1",
             "original": [
               40
             ],
@@ -2338,7 +2338,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135128",
+            "section": ".data.sTeresaBigBooSprite4",
             "original": [
               57
             ],
@@ -2347,7 +2347,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135268",
+            "section": ".data.sTeresaBigBooSprite0",
             "original": [
               58
             ],
@@ -2356,7 +2356,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021353a8",
+            "section": ".data.sTeresaBigBooSprite6",
             "original": [
               63
             ],
@@ -2365,7 +2365,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021354f8",
+            "section": ".data.sTeresaBigBooSprite1",
             "original": [
               60
             ],
@@ -2374,7 +2374,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135648",
+            "section": ".data.sTeresaBigBooSprite5",
             "original": [
               62
             ],
@@ -2383,7 +2383,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135798",
+            "section": ".data.sTeresaBigBooSprite2",
             "original": [
               61
             ],
@@ -2392,7 +2392,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021358e8",
+            "section": ".data.sTeresaBigBooSprite9",
             "original": [
               67
             ],
@@ -2401,7 +2401,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135a48",
+            "section": ".data.sTeresaBigBooSprite7",
             "original": [
               65
             ],
@@ -2410,7 +2410,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135ba8",
+            "section": ".data.sTeresaBigBooSprite3",
             "original": [
               64
             ],
@@ -2419,7 +2419,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135d08",
+            "section": ".data.sTeresaBigBooSprite8",
             "original": [
               66
             ],
@@ -2428,7 +2428,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135e68",
+            "section": ".data.sTeresaBigBooSprite10",
             "original": [
               68
             ],
@@ -2437,7 +2437,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02135fe4",
+            "section": ".data.sTeresaBigBooHoverSprite4",
             "original": [
               56
             ],
@@ -2446,7 +2446,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213609c",
+            "section": ".data.sTeresaBigBooHoverSprite6",
             "original": [
               54
             ],
@@ -2455,7 +2455,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02136154",
+            "section": ".data.sTeresaBigBooHoverSprite5",
             "original": [
               55
             ],
@@ -2464,7 +2464,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213620c",
+            "section": ".data.sTeresaBigBooHoverSprite3",
             "original": [
               59
             ],
@@ -2473,7 +2473,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213635c",
+            "section": ".data.sTeresaBigBooHoverSprite0",
             "original": [
               69
             ],
@@ -2482,7 +2482,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02136524",
+            "section": ".data.sTeresaBigBooHoverSprite1",
             "original": [
               70
             ],
@@ -2491,7 +2491,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213672c",
+            "section": ".data.sTeresaBigBooHoverSprite2",
             "original": [
               71
             ],
@@ -2500,7 +2500,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a5f8",
+            "section": ".data.sTeresaMarkerSprite0",
             "original": [
               43
             ],
@@ -2509,7 +2509,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a63c",
+            "section": ".data.sTeresaRevealSprite3",
             "original": [
               52
             ],
@@ -2518,7 +2518,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a694",
+            "section": ".data.sTeresaRevealSprite2",
             "original": [
               51
             ],
@@ -2527,7 +2527,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a6ec",
+            "section": ".data.sTeresaRevealSprite1",
             "original": [
               50
             ],
@@ -2536,7 +2536,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a744",
+            "section": ".data.sTeresaRevealSprite0",
             "original": [
               49
             ],
@@ -2545,7 +2545,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a79c",
+            "section": ".data.sTeresaRevealSprite4",
             "original": [
               53
             ],
@@ -2554,7 +2554,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a7f4",
+            "section": ".data.sTeresaBooFrameSprite13",
             "original": [
               17
             ],
@@ -2563,7 +2563,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a804",
+            "section": ".data.sTeresaBooFrameSprite6",
             "original": [
               18
             ],
@@ -2572,7 +2572,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a814",
+            "section": ".data.sTeresaBooFrameSprite0",
             "original": [
               28
             ],
@@ -2581,7 +2581,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a82c",
+            "section": ".data.sTeresaBooFrameSprite2",
             "original": [
               24
             ],
@@ -2590,7 +2590,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a844",
+            "section": ".data.sTeresaBooFrameSprite1",
             "original": [
               25
             ],
@@ -2599,7 +2599,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a85c",
+            "section": ".data.sTeresaBooFrameSprite8",
             "original": [
               27
             ],
@@ -2608,7 +2608,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a874",
+            "section": ".data.sTeresaBooFrameSprite7",
             "original": [
               26
             ],
@@ -2617,7 +2617,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a88c",
+            "section": ".data.sTeresaBooFrameSprite9",
             "original": [
               29
             ],
@@ -2626,7 +2626,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a8a4",
+            "section": ".data.sTeresaBooFrameSprite3",
             "original": [
               33
             ],
@@ -2635,7 +2635,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a8c4",
+            "section": ".data.sTeresaBooFrameSprite12",
             "original": [
               38
             ],
@@ -2644,7 +2644,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a8e4",
+            "section": ".data.sTeresaBooFrameSprite4",
             "original": [
               35
             ],
@@ -2653,7 +2653,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a904",
+            "section": ".data.sTeresaBooFrameSprite5",
             "original": [
               37
             ],
@@ -2662,7 +2662,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a924",
+            "section": ".data.sTeresaBooFrameSprite10",
             "original": [
               32
             ],
@@ -2671,7 +2671,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a944",
+            "section": ".data.sTeresaBooFrameSprite11",
             "original": [
               36
             ],
@@ -3385,7 +3385,7 @@
       "source": "0x02133a5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133a60",
+      "symbol": "sTeresaExclaimSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133a60"
@@ -3395,7 +3395,7 @@
       "source": "0x02134210",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021341f8",
+      "symbol": "sTeresaVanishPuffSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021341f8"
@@ -3405,7 +3405,7 @@
       "source": "0x02134214",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213424c",
+      "symbol": "sTeresaVanishPuffSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213424c"
@@ -3415,7 +3415,7 @@
       "source": "0x021350fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135268",
+      "symbol": "sTeresaBigBooSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135268"
@@ -3425,7 +3425,7 @@
       "source": "0x02135100",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021354f8",
+      "symbol": "sTeresaBigBooSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021354f8"
@@ -3435,7 +3435,7 @@
       "source": "0x02135104",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135798",
+      "symbol": "sTeresaBigBooSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135798"
@@ -3445,7 +3445,7 @@
       "source": "0x02135108",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135ba8",
+      "symbol": "sTeresaBigBooSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135ba8"
@@ -3455,7 +3455,7 @@
       "source": "0x0213510c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135128",
+      "symbol": "sTeresaBigBooSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135128"
@@ -3465,7 +3465,7 @@
       "source": "0x02135110",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135648",
+      "symbol": "sTeresaBigBooSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135648"
@@ -3475,7 +3475,7 @@
       "source": "0x02135114",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021353a8",
+      "symbol": "sTeresaBigBooSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021353a8"
@@ -3485,7 +3485,7 @@
       "source": "0x02135118",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135a48",
+      "symbol": "sTeresaBigBooSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135a48"
@@ -3495,7 +3495,7 @@
       "source": "0x0213511c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135d08",
+      "symbol": "sTeresaBigBooSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135d08"
@@ -3505,7 +3505,7 @@
       "source": "0x02135120",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021358e8",
+      "symbol": "sTeresaBigBooSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021358e8"
@@ -3515,7 +3515,7 @@
       "source": "0x02135124",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135e68",
+      "symbol": "sTeresaBigBooSprite10",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135e68"
@@ -3525,7 +3525,7 @@
       "source": "0x02135fc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213635c",
+      "symbol": "sTeresaBigBooHoverSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213635c"
@@ -3535,7 +3535,7 @@
       "source": "0x02135fcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136524",
+      "symbol": "sTeresaBigBooHoverSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136524"
@@ -3545,7 +3545,7 @@
       "source": "0x02135fd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213672c",
+      "symbol": "sTeresaBigBooHoverSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213672c"
@@ -3555,7 +3555,7 @@
       "source": "0x02135fd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213620c",
+      "symbol": "sTeresaBigBooHoverSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213620c"
@@ -3565,7 +3565,7 @@
       "source": "0x02135fd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02135fe4",
+      "symbol": "sTeresaBigBooHoverSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02135fe4"
@@ -3575,7 +3575,7 @@
       "source": "0x02135fdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136154",
+      "symbol": "sTeresaBigBooHoverSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136154"
@@ -3585,7 +3585,7 @@
       "source": "0x02135fe0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213609c",
+      "symbol": "sTeresaBigBooHoverSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213609c"
@@ -3595,7 +3595,7 @@
       "source": "0x0213a5f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a5f8",
+      "symbol": "sTeresaMarkerSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a5f8"
@@ -3605,7 +3605,7 @@
       "source": "0x0213a628",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a744",
+      "symbol": "sTeresaRevealSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a744"
@@ -3615,7 +3615,7 @@
       "source": "0x0213a62c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a6ec",
+      "symbol": "sTeresaRevealSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a6ec"
@@ -3625,7 +3625,7 @@
       "source": "0x0213a630",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a694",
+      "symbol": "sTeresaRevealSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a694"
@@ -3635,7 +3635,7 @@
       "source": "0x0213a634",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a63c",
+      "symbol": "sTeresaRevealSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a63c"
@@ -3645,7 +3645,7 @@
       "source": "0x0213a638",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a79c",
+      "symbol": "sTeresaRevealSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a79c"
@@ -3655,7 +3655,7 @@
       "source": "0x0213a964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a814",
+      "symbol": "sTeresaBooFrameSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a814"
@@ -3665,7 +3665,7 @@
       "source": "0x0213a968",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a844",
+      "symbol": "sTeresaBooFrameSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a844"
@@ -3675,7 +3675,7 @@
       "source": "0x0213a96c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a82c",
+      "symbol": "sTeresaBooFrameSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a82c"
@@ -3685,7 +3685,7 @@
       "source": "0x0213a970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a8a4",
+      "symbol": "sTeresaBooFrameSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a8a4"
@@ -3695,7 +3695,7 @@
       "source": "0x0213a974",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a8e4",
+      "symbol": "sTeresaBooFrameSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a8e4"
@@ -3705,7 +3705,7 @@
       "source": "0x0213a978",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a904",
+      "symbol": "sTeresaBooFrameSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a904"
@@ -3715,7 +3715,7 @@
       "source": "0x0213a97c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a804",
+      "symbol": "sTeresaBooFrameSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a804"
@@ -3725,7 +3725,7 @@
       "source": "0x0213a980",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a874",
+      "symbol": "sTeresaBooFrameSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a874"
@@ -3735,7 +3735,7 @@
       "source": "0x0213a984",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a85c",
+      "symbol": "sTeresaBooFrameSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a85c"
@@ -3745,7 +3745,7 @@
       "source": "0x0213a988",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a88c",
+      "symbol": "sTeresaBooFrameSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a88c"
@@ -3755,7 +3755,7 @@
       "source": "0x0213a98c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a924",
+      "symbol": "sTeresaBooFrameSprite10",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a924"
@@ -3765,7 +3765,7 @@
       "source": "0x0213a990",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a944",
+      "symbol": "sTeresaBooFrameSprite11",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a944"
@@ -3775,7 +3775,7 @@
       "source": "0x0213a994",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a8c4",
+      "symbol": "sTeresaBooFrameSprite12",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a8c4"
@@ -3785,7 +3785,7 @@
       "source": "0x0213a998",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a7f4",
+      "symbol": "sTeresaBooFrameSprite13",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a7f4"

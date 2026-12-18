@@ -51,7 +51,7 @@ extern "C" {
 extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
 /* The third difficulty's card resting positions: four rows of five x/y
  * screen pairs, bottom row first. sMemory2CardPositionsPerDifficulty[2]. */
-u16 data_ov006_0213d40c[40] = {
+u16 sMemory2CardPositionsDifficulty2[40] = {
     0x0040, 0x00a8, 0x0060, 0x00a8, 0x0080, 0x00a8, 0x00a0, 0x00a8, 0x00c0, 0x00a8,
     0x0040, 0x0078, 0x0060, 0x0078, 0x0080, 0x0078, 0x00a0, 0x0078, 0x00c0, 0x0078,
     0x0040, 0x0048, 0x0060, 0x0048, 0x0080, 0x0048, 0x00a0, 0x0048, 0x00c0, 0x0048,
@@ -80,10 +80,10 @@ extern const s32 sMemory2FlyAwayLimitPerMode[3] = {
     6,
     5,
 };
-extern u16 data_ov006_0213d384[];
-extern u16 data_ov006_0213d3c4[];
-u16 *sMemory2CardPositionsPerDifficulty[] = {data_ov006_0213d384, data_ov006_0213d3c4,
-                                             data_ov006_0213d40c};
+extern u16 sMemory2CardPositionsDifficulty0[];
+extern u16 sMemory2CardPositionsDifficulty1[];
+u16 *sMemory2CardPositionsPerDifficulty[] = {sMemory2CardPositionsDifficulty0, sMemory2CardPositionsDifficulty1,
+                                             sMemory2CardPositionsDifficulty2};
 unsigned short sMemory2FlipFrameTimes[6] = {8, 6, 4, 6, 24, 24};
 extern void Mg_SaveRecordPair(int a, int b);
 extern const int sMemory2ResultRowsPerDifficulty[3] = {

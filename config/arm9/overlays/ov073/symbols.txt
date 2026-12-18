@@ -102,7 +102,7 @@ __sinit_d_a_obj_ewb_ice.cpp kind:function(arm,size=0x1ec) addr:0x02122d48
 @1858 kind:data(any) addr:0x02123028
 @1860 kind:data(any) addr:0x02123030
 @193 kind:data(any) addr:0x02123038
-data_ov073_02123040 kind:data(any) addr:0x02123040
+sKingDonketuCylinderOffset kind:data(any) addr:0x02123040
 _ZTI16daKing_Donketu_c kind:data(any) addr:0x0212304c
 _ZTS16daKing_Donketu_c kind:data(any) addr:0x02123058
 g_profile_KING_DONKETU kind:data(any) addr:0x0212306c ambiguous
@@ -120,9 +120,9 @@ _ZTS13daObjEwbIce_c kind:data(any) addr:0x02123158
 g_profile_EWB_ICE_A kind:data(any) addr:0x02123168 ambiguous
 g_profile_EWB_ICE_B kind:data(any) addr:0x02123184 ambiguous
 g_profile_EWB_ICE_C kind:data(any) addr:0x021231a0 ambiguous
-data_ov073_021231bc kind:data(any) addr:0x021231bc
-data_ov073_021231c0 kind:data(any) addr:0x021231c0
-data_ov073_021231c4 kind:data(any) addr:0x021231c4
+sEwbIceModelColumn kind:data(any) addr:0x021231bc
+sEwbIceCollisionColumn kind:data(any) addr:0x021231c0
+sEwbIceClpsColumn kind:data(any) addr:0x021231c4
 _ZTV13daObjEwbIce_c kind:data(any) addr:0x021231e8
 data_ov073_02123254 kind:data(any) addr:0x02123254 ambiguous
 gKingIceDonketuDeadAnimationFile kind:bss addr:0x02123280
@@ -141,22 +141,22 @@ gKingIceDonketuWaitAnimationFile kind:bss addr:0x021232b8
 @1835 kind:bss addr:0x021232fc
 @1836 kind:bss addr:0x02123308
 @1837 kind:bss addr:0x02123314
-data_ov073_02123320 kind:bss addr:0x02123320
-data_ov073_02123330 kind:bss addr:0x02123330
-data_ov073_02123340 kind:bss addr:0x02123340
-data_ov073_02123350 kind:bss addr:0x02123350
-data_ov073_02123360 kind:bss addr:0x02123360
-data_ov073_02123370 kind:bss addr:0x02123370
-data_ov073_02123380 kind:bss addr:0x02123380
-data_ov073_02123390 kind:bss addr:0x02123390
-data_ov073_021233a0 kind:bss addr:0x021233a0
-data_ov073_021233b0 kind:bss addr:0x021233b0
-data_ov073_021233c0 kind:bss addr:0x021233c0
-data_ov073_021233d0 kind:bss addr:0x021233d0
-data_ov073_021233e0 kind:bss addr:0x021233e0
-data_ov073_021233f0 kind:bss addr:0x021233f0
-data_ov073_02123400 kind:bss addr:0x02123400
-data_ov073_02123410 kind:bss addr:0x02123410
+sWaypointHopState kind:bss addr:0x02123320
+sKingDonketuIntroTalkState kind:bss addr:0x02123330
+sLeapToSpawnState kind:bss addr:0x02123340
+sIntroTalkEndState kind:bss addr:0x02123350
+sKingDonketuChaseState kind:bss addr:0x02123360
+sDefeatState kind:bss addr:0x02123370
+sJumpEndState kind:bss addr:0x02123380
+sTurnToSpawnState kind:bss addr:0x02123390
+sHitReactionState kind:bss addr:0x021233a0
+sDefeatCutscene1State kind:bss addr:0x021233b0
+sKnockedOffEdgeState kind:bss addr:0x021233c0
+sEdgeWobbleState kind:bss addr:0x021233d0
+sDefeatCutscene2State kind:bss addr:0x021233e0
+sDefeatFallState kind:bss addr:0x021233f0
+sFirstWaypointHopState kind:bss addr:0x02123400
+sDefeatCutscene3State kind:bss addr:0x02123410
 data_ov073_02123420 kind:bss addr:0x02123420
 data_ov073_02123424 kind:bss addr:0x02123424
 gEwbIceAModelFile kind:bss addr:0x02123428

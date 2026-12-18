@@ -1,8 +1,8 @@
 {
   "id": "ov006/unit020bfec0",
   "module": "ov006",
-  "source": "src/minigames/unit020bfec0.cpp",
-  "promoted_source": "src/minigames/unit020bfec0.cpp",
+  "source": "src/minigames/d_mg_hosts.cpp",
+  "promoted_source": "src/minigames/d_mg_hosts.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -39,13 +39,13 @@
       "end": "0x0213ace0"
     },
     {
-      "name": ".data.data_ov006_0213ace0",
+      "name": ".data.sMascotWalkerPath3Points",
       "input_section": ".data",
       "start": "0x0213ace0",
       "end": "0x0213ad04"
     },
     {
-      "name": ".data.data_ov006_0213ad04",
+      "name": ".data.sMascotWalkerPath2Points",
       "input_section": ".data",
       "start": "0x0213ad04",
       "end": "0x0213ad28"
@@ -57,13 +57,13 @@
       "end": "0x0213ad58"
     },
     {
-      "name": ".data.data_ov006_0213ad58",
+      "name": ".data.sMascotWalkerPath0Points",
       "input_section": ".data",
       "start": "0x0213ad58",
       "end": "0x0213ad88"
     },
     {
-      "name": ".data.data_ov006_0213ad88",
+      "name": ".data.sMascotWalkerPath1Points",
       "input_section": ".data",
       "start": "0x0213ad88",
       "end": "0x0213adb8"
@@ -93,7 +93,7 @@
       "end": "0x0213aee8"
     },
     {
-      "name": ".data.data_ov006_0213aee8",
+      "name": ".data.sFlowerFaceInitialMatrix",
       "input_section": ".data",
       "start": "0x0213aee8",
       "end": "0x0213af18"
@@ -872,14 +872,14 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213ace0",
+      "symbol": "sMascotWalkerPath3Points",
       "address": "0x0213ace0",
       "size": "0x24",
       "binding": "STB_GLOBAL",
       "evidence": "first walk path's point list (three VecFx32 positions, 20.12): the straight run"
     },
     {
-      "symbol": "data_ov006_0213ad04",
+      "symbol": "sMascotWalkerPath2Points",
       "address": "0x0213ad04",
       "size": "0x24",
       "binding": "STB_GLOBAL",
@@ -893,14 +893,14 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213ad58",
+      "symbol": "sMascotWalkerPath0Points",
       "address": "0x0213ad58",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "third walk path's point list (four VecFx32 positions, 20.12): the long tour"
     },
     {
-      "symbol": "data_ov006_0213ad88",
+      "symbol": "sMascotWalkerPath1Points",
       "address": "0x0213ad88",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -991,7 +991,7 @@
       "evidence": "compiler PMF literal for &FlowerFace::StateIdle (0x020c3ad8), emitted by FlowerFace::IsIdle; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
-      "symbol": "data_ov006_0213aee8",
+      "symbol": "sFlowerFaceInitialMatrix",
       "address": "0x0213aee8",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1162,14 +1162,14 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213ace0",
+          "section": ".data.sMascotWalkerPath3Points",
           "start": "0x0213ace0",
           "end": "0x0213ad04",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213ad04",
+          "section": ".data.sMascotWalkerPath2Points",
           "start": "0x0213ad04",
           "end": "0x0213ad28",
           "differingBytes": 0,
@@ -1183,14 +1183,14 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213ad58",
+          "section": ".data.sMascotWalkerPath0Points",
           "start": "0x0213ad58",
           "end": "0x0213ad88",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213ad88",
+          "section": ".data.sMascotWalkerPath1Points",
           "start": "0x0213ad88",
           "end": "0x0213adb8",
           "differingBytes": 0,
@@ -1225,7 +1225,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aee8",
+          "section": ".data.sFlowerFaceInitialMatrix",
           "start": "0x0213aee8",
           "end": "0x0213af18",
           "differingBytes": 0,
@@ -1309,7 +1309,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213ace0",
+            "section": ".data.sMascotWalkerPath3Points",
             "original": [
               66
             ],
@@ -1318,7 +1318,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213ad04",
+            "section": ".data.sMascotWalkerPath2Points",
             "original": [
               67
             ],
@@ -1336,7 +1336,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213ad58",
+            "section": ".data.sMascotWalkerPath0Points",
             "original": [
               70
             ],
@@ -1345,7 +1345,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213ad88",
+            "section": ".data.sMascotWalkerPath1Points",
             "original": [
               71
             ],
@@ -1406,7 +1406,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aee8",
+            "section": ".data.sFlowerFaceInitialMatrix",
             "original": [
               68
             ],
@@ -1569,7 +1569,7 @@
       "source": "0x0213acdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213ace0",
+      "symbol": "sMascotWalkerPath3Points",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213ace0"
@@ -1579,7 +1579,7 @@
       "source": "0x0213acd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213ad04",
+      "symbol": "sMascotWalkerPath2Points",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213ad04"
@@ -1589,7 +1589,7 @@
       "source": "0x0213accc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213ad88",
+      "symbol": "sMascotWalkerPath1Points",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213ad88"
@@ -1599,7 +1599,7 @@
       "source": "0x0213acc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213ad58",
+      "symbol": "sMascotWalkerPath0Points",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213ad58"

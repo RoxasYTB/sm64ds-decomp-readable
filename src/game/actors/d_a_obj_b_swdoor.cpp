@@ -17,11 +17,11 @@
  * - daObjSwdoor_c::InitResourcesFrom / CleanupResourcesFrom / UpdateShutter
  *   are the base's setup / teardown / step (the base leaves those slots
  *   pure virtual), defined in d_a_obj_swdoor.cpp. The setup helper loads
- *   data_ov014_021145c4 slot 0 with
+ *   sSwitchDoorResources slot 0 with
  *   dExtSimpleModel_c::LoadFile, slot 1 with dBgW_Kc::LoadFile, slot 2 as
  *   CLPS into SetFile, and writes daObjSwdoor_c's four byte fields from
  *   param1.
- * - data_ov014_021145c4 and g_profile_SWITCHDOOR are overlay data this TU
+ * - sSwitchDoorResources and g_profile_SWITCHDOOR are overlay data this TU
  *   does not define; the table stays an extern.
  */
 
@@ -36,14 +36,14 @@ enum d_a_obj_b_swdoor_AssetId {
 
 #include "ResourceDescriptor.h"
 
-extern ResourceDescriptor data_ov014_021145c4;
+extern ResourceDescriptor sSwitchDoorResources;
 
 daObjBSwdoor_c *daObjBSwdoor_c_classInit() {
     return new daObjBSwdoor_c();
 }
 
 s32 daObjBSwdoor_c::InitResources() {
-    s32 r = InitResourcesFrom(&data_ov014_021145c4);
+    s32 r = InitResourcesFrom(&sSwitchDoorResources);
     mMeshCollider.Enable(this);
     return r;
 }
@@ -57,7 +57,7 @@ s32 daObjBSwdoor_c::Behavior() {
 /* Cross-overlay tail-call. #pragma long_calls is positional in 2004/b56. */
 #pragma long_calls on
 s32 daObjBSwdoor_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov014_021145c4);
+    return CleanupResourcesFrom(&sSwitchDoorResources);
 }
 #pragma long_calls off
 /* -------------------------------------------------------------------------- */

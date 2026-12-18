@@ -138,10 +138,10 @@ struct da1up_c : dEnemyBase_c {
     virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
 
     /* The fourteen mMushroomType handlers Behavior dispatches through the
-       pointer-to-member table data_ov002_0210dc00 (indices in comments) plus
+       pointer-to-member table s1upStates (indices in comments) plus
        the shared helpers they call. */
     void UpdateTrailEffect();
-    void func_ov002_020aefa4();
+    void OpenToYoshiTongue();
     void UpdatePhysics();
     void SteerTowardPlayer();
     daPly_c *GetTouchingPlayer();

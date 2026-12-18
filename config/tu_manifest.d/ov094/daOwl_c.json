@@ -209,7 +209,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov094_02136a1c",
+      "symbol": "sOwlRiderOffset",
       "address": "0x02136a1c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -288,28 +288,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov094_02136ae0",
+      "symbol": "gOwlModelFile",
       "address": "0x02136ae0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle, file ID 0x3cb, constructed by _ZN9ModelFileC1Ej"
     },
     {
-      "symbol": "data_ov094_02136ae8",
+      "symbol": "gOwlFly2AnimationFile",
       "address": "0x02136ae8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle, file ID 0x3cd"
     },
     {
-      "symbol": "data_ov094_02136af0",
+      "symbol": "gOwlFlyFreeAnimationFile",
       "address": "0x02136af0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle, file ID 0x3ce"
     },
     {
-      "symbol": "data_ov094_02136af8",
+      "symbol": "gOwlFly1AnimationFile",
       "address": "0x02136af8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -344,35 +344,35 @@
       "evidence": "registration node for the 0x3cc animation handle"
     },
     {
-      "symbol": "data_ov094_02136b30",
+      "symbol": "sOwlReturnState",
       "address": "0x02136b30",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "return state, enter EnterReturn and main UpdateReturn"
     },
     {
-      "symbol": "data_ov094_02136b40",
+      "symbol": "sDormantState",
       "address": "0x02136b40",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dormant state, enter EnterDormant and main UpdateDormant"
     },
     {
-      "symbol": "data_ov094_02136b50",
+      "symbol": "sOwlTalkState",
       "address": "0x02136b50",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "talk state, enter EnterTalk and main UpdateTalk"
     },
     {
-      "symbol": "data_ov094_02136b60",
+      "symbol": "sOwlHoverState",
       "address": "0x02136b60",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "hover state, enter EnterHover and main UpdateHover"
     },
     {
-      "symbol": "data_ov094_02136b70",
+      "symbol": "sCarryingState",
       "address": "0x02136b70",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1017,7 +1017,7 @@
       "source": "0x02136948",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136ae0",
+      "symbol": "gOwlModelFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136ae0"
@@ -1047,7 +1047,7 @@
       "source": "0x02136958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136af8",
+      "symbol": "gOwlFly1AnimationFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136af8"
@@ -1077,7 +1077,7 @@
       "source": "0x02136964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136ae8",
+      "symbol": "gOwlFly2AnimationFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136ae8"
@@ -1097,7 +1097,7 @@
       "source": "0x02136970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136af0",
+      "symbol": "gOwlFlyFreeAnimationFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136af0"
@@ -1117,7 +1117,7 @@
       "source": "0x0213697c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136b40",
+      "symbol": "sDormantState",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136b40"
@@ -1147,7 +1147,7 @@
       "source": "0x02136988",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136b50",
+      "symbol": "sOwlTalkState",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136b50"
@@ -1177,7 +1177,7 @@
       "source": "0x02136994",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136b60",
+      "symbol": "sOwlHoverState",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136b60"
@@ -1207,7 +1207,7 @@
       "source": "0x021369a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136b70",
+      "symbol": "sCarryingState",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136b70"
@@ -1237,7 +1237,7 @@
       "source": "0x021369ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136b30",
+      "symbol": "sOwlReturnState",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136b30"

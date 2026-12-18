@@ -81,103 +81,103 @@
       "end": "0x0213aa24"
     },
     {
-      "name": ".data.data_ov006_02133f00",
+      "name": ".data.sCoinValuesSprite1",
       "input_section": ".data",
       "start": "0x02133f00",
       "end": "0x02133f08"
     },
     {
-      "name": ".data.data_ov006_02133f08",
+      "name": ".data.sCoinValuesSprite0",
       "input_section": ".data",
       "start": "0x02133f08",
       "end": "0x02133f10"
     },
     {
-      "name": ".data.data_ov006_021341f0",
+      "name": ".data.sCoinPopupSprite0",
       "input_section": ".data",
       "start": "0x021341f0",
       "end": "0x021341f8"
     },
     {
-      "name": ".data.data_ov006_02134b3c",
+      "name": ".data.sCoinBagSprite1",
       "input_section": ".data",
       "start": "0x02134b3c",
       "end": "0x02134b44"
     },
     {
-      "name": ".data.data_ov006_02134b44",
+      "name": ".data.sCoinBagSprite0",
       "input_section": ".data",
       "start": "0x02134b44",
       "end": "0x02134b4c"
     },
     {
-      "name": ".data.data_ov006_02136e14",
+      "name": ".data.sCoinSparkleSprite1",
       "input_section": ".data",
       "start": "0x02136e14",
       "end": "0x02136e1c"
     },
     {
-      "name": ".data.data_ov006_02136e1c",
+      "name": ".data.sCoinSparkleSprite0",
       "input_section": ".data",
       "start": "0x02136e1c",
       "end": "0x02136e24"
     },
     {
-      "name": ".data.data_ov006_0213a99c",
+      "name": ".data.sCoinCaptionSprite3",
       "input_section": ".data",
       "start": "0x0213a99c",
       "end": "0x0213a9a4"
     },
     {
-      "name": ".data.data_ov006_0213a9a4",
+      "name": ".data.sCoinCaptionSprite0",
       "input_section": ".data",
       "start": "0x0213a9a4",
       "end": "0x0213a9ac"
     },
     {
-      "name": ".data.data_ov006_0213a9ac",
+      "name": ".data.sCoinCaptionSprite1",
       "input_section": ".data",
       "start": "0x0213a9ac",
       "end": "0x0213a9c4"
     },
     {
-      "name": ".data.data_ov006_0213a9c4",
+      "name": ".data.sCoinCaptionSprite2",
       "input_section": ".data",
       "start": "0x0213a9c4",
       "end": "0x0213a9dc"
     },
     {
-      "name": ".data.data_ov006_0213a9dc",
+      "name": ".data.sCoinCaptionSprite8",
       "input_section": ".data",
       "start": "0x0213a9dc",
       "end": "0x0213a9fc"
     },
     {
-      "name": ".data.data_ov006_0213aa24",
+      "name": ".data.sCoinCaptionSprite9",
       "input_section": ".data",
       "start": "0x0213aa24",
       "end": "0x0213aa5c"
     },
     {
-      "name": ".data.data_ov006_0213aa5c",
+      "name": ".data.sCoinCaptionSprite7",
       "input_section": ".data",
       "start": "0x0213aa5c",
       "end": "0x0213aa94"
     },
     {
-      "name": ".data.data_ov006_0213aa94",
+      "name": ".data.sCoinCaptionSprite6",
       "input_section": ".data",
       "start": "0x0213aa94",
       "end": "0x0213aad4"
     },
     {
-      "name": ".data.data_ov006_0213aad4",
+      "name": ".data.sCoinCaptionSprite5",
       "input_section": ".data",
       "start": "0x0213aad4",
       "end": "0x0213ab1c"
     },
     {
-      "name": ".data.data_ov006_0213ab1c",
+      "name": ".data.sCoinCaptionSprite4",
       "input_section": ".data",
       "start": "0x0213ab1c",
       "end": "0x0213ab6c"
@@ -628,14 +628,14 @@
   ],
   "data": [
     {
-      "symbol": "data_ov006_02133f00",
+      "symbol": "sCoinValuesSprite1",
       "address": "0x02133f00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Single OamAttr entry (attr3 0xffff); sCoinValuesSprites[1]."
     },
     {
-      "symbol": "data_ov006_02133f08",
+      "symbol": "sCoinValuesSprite0",
       "address": "0x02133f08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -656,21 +656,21 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021341f0",
+      "symbol": "sCoinPopupSprite0",
       "address": "0x021341f0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Single OamAttr entry (attr3 0xffff); sCoinPopupSprites stores this address."
     },
     {
-      "symbol": "data_ov006_02134b3c",
+      "symbol": "sCoinBagSprite1",
       "address": "0x02134b3c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Single OamAttr entry (attr3 0xffff); sCoinBagSprites[1]."
     },
     {
-      "symbol": "data_ov006_02134b44",
+      "symbol": "sCoinBagSprite0",
       "address": "0x02134b44",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -684,14 +684,14 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02136e14",
+      "symbol": "sCoinSparkleSprite1",
       "address": "0x02136e14",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Single OamAttr entry (attr3 0xffff); sCoinSparkleSprites[1]."
     },
     {
-      "symbol": "data_ov006_02136e1c",
+      "symbol": "sCoinSparkleSprite0",
       "address": "0x02136e1c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -705,35 +705,35 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213a99c",
+      "symbol": "sCoinCaptionSprite3",
       "address": "0x0213a99c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Single OamAttr entry (attr3 0xffff); sCoinCaptionSprites[3]."
     },
     {
-      "symbol": "data_ov006_0213a9a4",
+      "symbol": "sCoinCaptionSprite0",
       "address": "0x0213a9a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Single OamAttr entry (attr3 0xffff); sCoinCaptionSprites[0]."
     },
     {
-      "symbol": "data_ov006_0213a9ac",
+      "symbol": "sCoinCaptionSprite1",
       "address": "0x0213a9ac",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "Three OamAttr entries ending at the attr3 0xffff terminator; sCoinCaptionSprites[1]."
     },
     {
-      "symbol": "data_ov006_0213a9c4",
+      "symbol": "sCoinCaptionSprite2",
       "address": "0x0213a9c4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "Three OamAttr entries ending at the attr3 0xffff terminator; sCoinCaptionSprites[2]."
     },
     {
-      "symbol": "data_ov006_0213a9dc",
+      "symbol": "sCoinCaptionSprite8",
       "address": "0x0213a9dc",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -747,35 +747,35 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213aa24",
+      "symbol": "sCoinCaptionSprite9",
       "address": "0x0213aa24",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "Seven OamAttr entries ending at the attr3 0xffff terminator; sCoinCaptionSprites[9]."
     },
     {
-      "symbol": "data_ov006_0213aa5c",
+      "symbol": "sCoinCaptionSprite7",
       "address": "0x0213aa5c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "Seven OamAttr entries ending at the attr3 0xffff terminator; sCoinCaptionSprites[7]."
     },
     {
-      "symbol": "data_ov006_0213aa94",
+      "symbol": "sCoinCaptionSprite6",
       "address": "0x0213aa94",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "Eight OamAttr entries ending at the attr3 0xffff terminator; sCoinCaptionSprites[6]."
     },
     {
-      "symbol": "data_ov006_0213aad4",
+      "symbol": "sCoinCaptionSprite5",
       "address": "0x0213aad4",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "Nine OamAttr entries ending at the attr3 0xffff terminator; sCoinCaptionSprites[5]."
     },
     {
-      "symbol": "data_ov006_0213ab1c",
+      "symbol": "sCoinCaptionSprite4",
       "address": "0x0213ab1c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -1200,119 +1200,119 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f00",
+          "section": ".data.sCoinValuesSprite1",
           "start": "0x02133f00",
           "end": "0x02133f08",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133f08",
+          "section": ".data.sCoinValuesSprite0",
           "start": "0x02133f08",
           "end": "0x02133f10",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021341f0",
+          "section": ".data.sCoinPopupSprite0",
           "start": "0x021341f0",
           "end": "0x021341f8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b3c",
+          "section": ".data.sCoinBagSprite1",
           "start": "0x02134b3c",
           "end": "0x02134b44",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b44",
+          "section": ".data.sCoinBagSprite0",
           "start": "0x02134b44",
           "end": "0x02134b4c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02136e14",
+          "section": ".data.sCoinSparkleSprite1",
           "start": "0x02136e14",
           "end": "0x02136e1c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02136e1c",
+          "section": ".data.sCoinSparkleSprite0",
           "start": "0x02136e1c",
           "end": "0x02136e24",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a99c",
+          "section": ".data.sCoinCaptionSprite3",
           "start": "0x0213a99c",
           "end": "0x0213a9a4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a9a4",
+          "section": ".data.sCoinCaptionSprite0",
           "start": "0x0213a9a4",
           "end": "0x0213a9ac",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a9ac",
+          "section": ".data.sCoinCaptionSprite1",
           "start": "0x0213a9ac",
           "end": "0x0213a9c4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a9c4",
+          "section": ".data.sCoinCaptionSprite2",
           "start": "0x0213a9c4",
           "end": "0x0213a9dc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213a9dc",
+          "section": ".data.sCoinCaptionSprite8",
           "start": "0x0213a9dc",
           "end": "0x0213a9fc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aa24",
+          "section": ".data.sCoinCaptionSprite9",
           "start": "0x0213aa24",
           "end": "0x0213aa5c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aa5c",
+          "section": ".data.sCoinCaptionSprite7",
           "start": "0x0213aa5c",
           "end": "0x0213aa94",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aa94",
+          "section": ".data.sCoinCaptionSprite6",
           "start": "0x0213aa94",
           "end": "0x0213aad4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aad4",
+          "section": ".data.sCoinCaptionSprite5",
           "start": "0x0213aad4",
           "end": "0x0213ab1c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213ab1c",
+          "section": ".data.sCoinCaptionSprite4",
           "start": "0x0213ab1c",
           "end": "0x0213ab6c",
           "differingBytes": 0,
@@ -1528,7 +1528,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f00",
+            "section": ".data.sCoinValuesSprite1",
             "original": [
               7
             ],
@@ -1537,7 +1537,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133f08",
+            "section": ".data.sCoinValuesSprite0",
             "original": [
               69
             ],
@@ -1546,7 +1546,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021341f0",
+            "section": ".data.sCoinPopupSprite0",
             "original": [
               12
             ],
@@ -1555,7 +1555,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134b3c",
+            "section": ".data.sCoinBagSprite1",
             "original": [
               62
             ],
@@ -1564,7 +1564,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134b44",
+            "section": ".data.sCoinBagSprite0",
             "original": [
               61
             ],
@@ -1573,7 +1573,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02136e14",
+            "section": ".data.sCoinSparkleSprite1",
             "original": [
               66
             ],
@@ -1582,7 +1582,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02136e1c",
+            "section": ".data.sCoinSparkleSprite0",
             "original": [
               65
             ],
@@ -1591,7 +1591,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a99c",
+            "section": ".data.sCoinCaptionSprite3",
             "original": [
               31
             ],
@@ -1600,7 +1600,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a9a4",
+            "section": ".data.sCoinCaptionSprite0",
             "original": [
               46
             ],
@@ -1609,7 +1609,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a9ac",
+            "section": ".data.sCoinCaptionSprite1",
             "original": [
               74
             ],
@@ -1618,7 +1618,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a9c4",
+            "section": ".data.sCoinCaptionSprite2",
             "original": [
               75
             ],
@@ -1627,7 +1627,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213a9dc",
+            "section": ".data.sCoinCaptionSprite8",
             "original": [
               78
             ],
@@ -1636,7 +1636,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aa24",
+            "section": ".data.sCoinCaptionSprite9",
             "original": [
               85
             ],
@@ -1645,7 +1645,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aa5c",
+            "section": ".data.sCoinCaptionSprite7",
             "original": [
               84
             ],
@@ -1654,7 +1654,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aa94",
+            "section": ".data.sCoinCaptionSprite6",
             "original": [
               86
             ],
@@ -1663,7 +1663,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aad4",
+            "section": ".data.sCoinCaptionSprite5",
             "original": [
               87
             ],
@@ -1672,7 +1672,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213ab1c",
+            "section": ".data.sCoinCaptionSprite4",
             "original": [
               88
             ],
@@ -2357,7 +2357,7 @@
       "source": "0x02133f10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f08",
+      "symbol": "sCoinValuesSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f08"
@@ -2367,7 +2367,7 @@
       "source": "0x02133f14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133f00",
+      "symbol": "sCoinValuesSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133f00"
@@ -2377,7 +2377,7 @@
       "source": "0x021341ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021341f0",
+      "symbol": "sCoinPopupSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021341f0"
@@ -2387,7 +2387,7 @@
       "source": "0x02134b4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b44",
+      "symbol": "sCoinBagSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b44"
@@ -2397,7 +2397,7 @@
       "source": "0x02134b50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b3c",
+      "symbol": "sCoinBagSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b3c"
@@ -2407,7 +2407,7 @@
       "source": "0x02136e24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136e1c",
+      "symbol": "sCoinSparkleSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136e1c"
@@ -2417,7 +2417,7 @@
       "source": "0x02136e28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02136e14",
+      "symbol": "sCoinSparkleSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02136e14"
@@ -2427,7 +2427,7 @@
       "source": "0x0213a9fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a9a4",
+      "symbol": "sCoinCaptionSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a9a4"
@@ -2437,7 +2437,7 @@
       "source": "0x0213aa00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a9ac",
+      "symbol": "sCoinCaptionSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a9ac"
@@ -2447,7 +2447,7 @@
       "source": "0x0213aa04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a9c4",
+      "symbol": "sCoinCaptionSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a9c4"
@@ -2457,7 +2457,7 @@
       "source": "0x0213aa08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a99c",
+      "symbol": "sCoinCaptionSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a99c"
@@ -2467,7 +2467,7 @@
       "source": "0x0213aa0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213ab1c",
+      "symbol": "sCoinCaptionSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213ab1c"
@@ -2477,7 +2477,7 @@
       "source": "0x0213aa10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213aad4",
+      "symbol": "sCoinCaptionSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213aad4"
@@ -2487,7 +2487,7 @@
       "source": "0x0213aa14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213aa94",
+      "symbol": "sCoinCaptionSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213aa94"
@@ -2497,7 +2497,7 @@
       "source": "0x0213aa18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213aa5c",
+      "symbol": "sCoinCaptionSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213aa5c"
@@ -2507,7 +2507,7 @@
       "source": "0x0213aa1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213a9dc",
+      "symbol": "sCoinCaptionSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213a9dc"
@@ -2517,7 +2517,7 @@
       "source": "0x0213aa20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213aa24",
+      "symbol": "sCoinCaptionSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213aa24"
@@ -2777,7 +2777,7 @@
       "source": "0x0213bf0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021341e4",
+      "symbol": "sCoinBlocksSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021341e4"
@@ -2787,7 +2787,7 @@
       "source": "0x0213bf10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021341dc",
+      "symbol": "sCoinBlocksSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021341dc"
@@ -2797,7 +2797,7 @@
       "source": "0x0213bf14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021341d4",
+      "symbol": "sCoinBlocksSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021341d4"

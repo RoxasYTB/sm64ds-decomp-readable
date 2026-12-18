@@ -1,11 +1,9 @@
 //cpp
 /* The snowman's breath. Fifty SnowmanBreathParticle members sit in this
  * file because their functions sit between the actor's destructor and its
- * other methods. .text 0x021120c4..0x02112b14.
- *
- * _ZTS 0x02113b1c, _ZTI 0x02113b10 (base _ZTI8dActor_c 0x0208e390),
- * _ZTV 0x02113b50. Was SnowmanBreath. Key function ~daSnmBth_c under
- * defer_codegen off: D1 0x021120c4, D0 0x02112104, D2 deadstripped.
+ * other methods. Its RTTI names dActor_c as the base.
+ * Was SnowmanBreath. Key function ~daSnmBth_c under
+ * defer_codegen off: D1 daSnmBth_c, D0 daSnmBth_c, D2 deadstripped.
  */
 // leftovers:
 // - SnowmanBreathParticle is a coined name. ov027 has no type string for
@@ -31,7 +29,7 @@
 #include "Sound.h"
 
 /* This scene owns the position used by the breath effect. */
-extern Vector3 data_ov027_02113d10;
+extern Vector3 sSnowmanBreathOrigin;
 
 extern "C" {
 extern u8 gGameMode;
@@ -82,7 +80,7 @@ void SnowmanBreathParticle::HitPlayer()
     if (player->mIsVanish)
         return;
 
-    s32 angle = Vec3_HorzAngle(&data_ov027_02113d10, &actor->mPos);
+    s32 angle = Vec3_HorzAngle(&sSnowmanBreathOrigin, &actor->mPos);
     Vector3_16 rotation;
     rotation.x = 0;
     rotation.y = (s16)angle;
@@ -161,7 +159,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
     s32 angle;
     if (mTimer != 0)
         return 0;
-    mPos = data_ov027_02113d10;
+    mPos = sSnowmanBreathOrigin;
     angle = Vec3_HorzAngle(&mPos, &player.mPos);
     if (angle > 0x2af8)
         angle = 0x2af8;
@@ -179,7 +177,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
 
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
-    mPos = data_ov027_02113d10;
+    mPos = sSnowmanBreathOrigin;
     mCollider.Init(mPos, 0x32000, 0x28000, 0x800002, 0x800000);
     mTimer = 0;
 }
@@ -329,7 +327,7 @@ daSnmBth_c *daSnmBth_c_classInit() {
 }
 
 /* Construction and destructor registration belong to this translation unit. */
-Vector3 data_ov027_02113d10(0x27a52b, 0xdf2000, 0x2626bb);
+Vector3 sSnowmanBreathOrigin(0x27a52b, 0xdf2000, 0x2626bb);
 
 /* The actor registry uses this factory, priorities, flags and clip ranges.
  * SpawnInfo and the profile name are reconstructed interface names. */

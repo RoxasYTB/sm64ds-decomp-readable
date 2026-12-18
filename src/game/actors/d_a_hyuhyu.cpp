@@ -1,5 +1,5 @@
 //cpp
-/**
+/* *
  * Fwoosh, the cloud that blows (profile HYUHYU).
  *
  * The cloud (mVariant 0) turns toward the nearest player. Once that player
@@ -17,10 +17,6 @@
  * the subsequent cap loss; otherwise an eligible cap is dropped as an
  * OBJ_MARIO_CAP actor that flies off.
  *
- * daHyuhyu_c_classInit is reconstructed (RTTI daHyuhyu_c, HYUHYU registry
- * profile). Retail does not store that spelling. Historical alias:
- * Fwoosh_Spawn.
- *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
  * section per function in the reverse of source order.
  *
@@ -28,15 +24,6 @@
  * and the two helpers are daHyuhyu_c members. ov091's static initializer
  * copies the handlers' pointer-to-members into the three state records
  * mState points at.
- *
- * Notes:
- * - data_ov091_02135674 / 0213567c / 02135684 are this overlay's BMD and
- *   two BCA handles; data_ov002_0210da40 / 0210d9a0 /
- *   0210d9c0 are shared ov002 files the cloud also claims. symbols.txt has
- *   no recovered names for any of them.
- * - KillByAttack (fire hit), func_02012694 (sound at a
- *   camera-space position), FX_SinCosTable_ (sin/cos pairs) and
- *   data_0209e650 (random seed) keep linker names.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -64,17 +51,17 @@ struct BMD_File;
 extern ModelFile data_ov002_0210da40;
 extern ModelFile data_ov002_0210d9a0;
 extern ModelFile data_ov002_0210d9c0;
-extern daHyuhyu_c_State data_ov091_021356b0; /* cloud: blowing */
-extern daHyuhyu_c_State data_ov091_021356c0; /* gust: flying */
-extern daHyuhyu_c_State data_ov091_021356d0; /* cloud: waiting */
+extern daHyuhyu_c_State sHyuhyuBlowState; /* cloud: blowing */
+extern daHyuhyu_c_State sHyuhyuGustFlyState; /* gust: flying */
+extern daHyuhyu_c_State sHyuhyuWaitState; /* cloud: waiting */
 
 /* C helpers with no shared header. */
 
 void func_02012694(u32 id, const Vector3 *pos);
 
-extern ModelFile data_ov091_02135674; /* BMD */
-extern AnimFile data_ov091_0213567c;  /* BCA: blow */
-extern AnimFile data_ov091_02135684;  /* BCA: wait */
+extern ModelFile gHyuhyuModelFile; /* BMD */
+extern AnimFile gHyuhyuAttackAnimationFile;  /* BCA: blow */
+extern AnimFile gHyuhyuWaitAnimationFile;  /* BCA: wait */
 
 /* Actor ID 0xbf is PLAYER; dActor_c::mFlags bit 0x40000 is set while the
  * actor is in Yoshi's mouth. int-returning, so the ROM materializes the 0/1
@@ -87,14 +74,13 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
 }
 
-ModelFile data_ov091_02135674(ASSET_HYUHYU_BMD);       /* BMD */
-AnimFile data_ov091_0213567c(ASSET_HYUHYU_ATTACK_BCA); /* BCA: blow */
-AnimFile data_ov091_02135684(ASSET_HYUHYU_WAIT_BCA);   /* BCA: wait */
+ModelFile gHyuhyuModelFile(ASSET_HYUHYU_BMD);       /* BMD */
+AnimFile gHyuhyuAttackAnimationFile(ASSET_HYUHYU_ATTACK_BCA); /* BCA: blow */
+AnimFile gHyuhyuWaitAnimationFile(ASSET_HYUHYU_WAIT_BCA);   /* BCA: wait */
 
 typedef int (daHyuhyu_c::*HyuhyuStateFn)();
 
-/* The six state member-pointer records live in .data
- * (0x0213533c..0x0213536c); the static initializer copies them into the
+/* The six state member-pointer records live in .data; the static initializer copies them into the
  * three state records below, one {enter, execute} pair each. */
 extern HyuhyuStateFn data_ov091_02135364; /* StateWaitInit */
 extern HyuhyuStateFn data_ov091_0213535c; /* StateWaitMain */
@@ -103,11 +89,11 @@ extern HyuhyuStateFn data_ov091_02135354; /* StateBlowMain */
 extern HyuhyuStateFn data_ov091_02135344; /* StateGustFlyInit */
 extern HyuhyuStateFn data_ov091_0213533c; /* StateGustFlyMain */
 
-daHyuhyu_c_State data_ov091_021356d0 = {data_ov091_02135364,
+daHyuhyu_c_State sHyuhyuWaitState = {data_ov091_02135364,
                                         data_ov091_0213535c}; /* cloud: waiting */
-daHyuhyu_c_State data_ov091_021356b0 = {data_ov091_0213534c,
+daHyuhyu_c_State sHyuhyuBlowState = {data_ov091_0213534c,
                                         data_ov091_02135354}; /* cloud: blowing */
-daHyuhyu_c_State data_ov091_021356c0 = {data_ov091_02135344,
+daHyuhyu_c_State sHyuhyuGustFlyState = {data_ov091_02135344,
                                         data_ov091_0213533c}; /* gust: flying */
 
 /* The dEnemyBase_c C2, the vptr store and the dCcAc_c / dBgCh_Actr /
@@ -135,7 +121,7 @@ int daHyuhyu_c::InitResources() {
         mVariant = 0;
     if (mVariant == 1) {
         mdCcAc_c.Init(this, 0x3c000, 0x14000, 0x200002, 0);
-        SetState(&data_ov091_021356c0);
+        SetState(&sHyuhyuGustFlyState);
         mWithMeshClsn.Init(this, 0x14000, 0, 0, 0);
         mFlags = 0;
         return 1;
@@ -145,11 +131,11 @@ int daHyuhyu_c::InitResources() {
     dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov091_02135674), 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov091_0213567c);
-    dExtFrameCtrl_c::LoadFile(data_ov091_02135684);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHyuhyuModelFile), 1, -1);
+    dExtFrameCtrl_c::LoadFile(gHyuhyuAttackAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gHyuhyuWaitAnimationFile);
     mAnmModel.speed = 0x1000;
-    SetState(&data_ov091_021356d0);
+    SetState(&sHyuhyuWaitState);
     return 1;
 }
 
@@ -215,9 +201,9 @@ int daHyuhyu_c::CleanupResources() {
     data_ov002_0210da40.Release();
     data_ov002_0210d9a0.Release();
     data_ov002_0210d9c0.Release();
-    data_ov091_02135674.Release();
-    data_ov091_0213567c.Release();
-    data_ov091_02135684.Release();
+    gHyuhyuModelFile.Release();
+    gHyuhyuAttackAnimationFile.Release();
+    gHyuhyuWaitAnimationFile.Release();
     return 1;
 }
 
@@ -241,7 +227,7 @@ int daHyuhyu_c::SetState(daHyuhyu_c_State *state) {
 
 /* Cloud, waiting: enter. Loop the wait animation. */
 int daHyuhyu_c::StateWaitInit() {
-    mAnmModel.SetAnim((BCA_File *)data_ov091_02135684.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gHyuhyuWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -263,14 +249,14 @@ int daHyuhyu_c::StateWaitMain() {
         angle = Vec3_HorzAngle(&mPos, &target);
         ApproachAngle(&mPrevAngle.y, angle, 0xa, 0x200, 0x100);
         if (mStateTimer == 0 && Vec3_Dist(&mPos, &target) < 0x3e8000 && angle < 0x1000)
-            SetState(&data_ov091_021356b0);
+            SetState(&sHyuhyuBlowState);
     }
     return 1;
 }
 
 /* Cloud, blowing: enter. Play the blow animation once. */
 int daHyuhyu_c::StateBlowInit() {
-    mAnmModel.SetAnim((BCA_File *)data_ov091_0213567c.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gHyuhyuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
@@ -334,7 +320,7 @@ int daHyuhyu_c::StateBlowMain() {
 
     if (mAnmModel.Finished() != 0) {
         mStateTimer = 100;
-        SetState(&data_ov091_021356d0);
+        SetState(&sHyuhyuWaitState);
     }
 
     return 1;

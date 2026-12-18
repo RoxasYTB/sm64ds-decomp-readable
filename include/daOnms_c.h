@@ -2,7 +2,7 @@
  * field names, so all are coined; the ones marked coined were named here
  * from their uses in src/game/actors/d_a_onms.cpp. Offsets and widths are observed.
  *
- * param1's low two bits pick how it moves: 0..2 index data_ov092_02132294
+ * param1's low two bits pick how it moves: 0..2 index sMoveSequences
  * for a canned sequence of moves, 3 makes it follow the path whose id is in
  * param1 bits 8..11. That choice is mMoveKind, and NextMove and
  * NextPathNode branch on it to choose the next mMoveDir.
@@ -62,9 +62,9 @@ struct daOnms_c : dBgActor_c {
        table this file defines. Every member name below is coined; the
        cartridge keeps none. The address is the method name. */
     void NextPathNode();
-    void func_ov092_02131a88();
+    void SyncColliderToModel();
     void StateLand();               /* 0 - coined */
-    void func_ov092_02131578();     /* 1 - wait, address name */
+    void StateSitStill();     /* 1 - wait, address name */
     void StateRollPosZ();           /* 2 - coined */
     void StateRollNegZ();           /* 3 - coined */
     void StateRollNegX();           /* 4 - coined */

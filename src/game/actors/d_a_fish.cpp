@@ -1,5 +1,5 @@
 //cpp
-/**
+/* *
  * A school of fish (profile FISH).
  *
  * The placed actor is an invisible spawner. States 0..2 are its own:
@@ -15,15 +15,12 @@
  * swim in state 5 on a random timer, and turn about in state 6 once the
  * timer runs out or they stray 250.0 from the spawner.
  *
- * daFish_c_classInit is reconstructed (RTTI daFish_c, FISH registry).
- * Retail does not store that spelling. Historical alias: Fish_Spawn.
- *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
  * section per function in the reverse of source order.
  *
  * The seven state functions and the three spawner/fish helpers are
  * daFish_c members; ov100's static initializer
- * copies the handler pointer-to-members into data_ov100_02148a1c, which
+ * copies the handler pointer-to-members into sFishStates, which
  * Behavior calls through.
  *
  * What stays, and why:
@@ -65,23 +62,23 @@ struct daFishState {
  * and fill the seven-entry state table. mwcc emits __sinit_d_a_fish.cpp
  * from those definitions. */
 
-extern AnimFile data_ov100_021489cc; /* the shared fish animation */
+extern AnimFile gFishWaitAnimationFile; /* the shared fish animation */
 extern ModelFile gFishModelFile;
 extern ModelFile gFishAModelFile;
 extern ModelFile gFishBModelFile;
 extern AnimFile gFishSwimAnimationFile;
 extern AnimFile gFishAbSwimAnimationFile;
-extern SharedFilePtr *const data_ov100_021473a4[3] = {
+extern SharedFilePtr *const sFishModelFiles[3] = {
     &gFishModelFile,
     &gFishAModelFile,
     &gFishBModelFile,
 };
-extern SharedFilePtr *const data_ov100_021473b0[3] = {
+extern SharedFilePtr *const sFishSwimAnimationFiles[3] = {
     &gFishSwimAnimationFile,
     &gFishAbSwimAnimationFile,
     &gFishAbSwimAnimationFile,
 };
-extern daFishState data_ov100_02148a1c[];
+extern daFishState sFishStates[];
 extern int gWaterHeight;
 
 /* local extern: arm9 C helpers with no shared header yet. */
@@ -109,7 +106,7 @@ daFish_c *daFish_c_classInit() {
 
 s32 daFish_c::InitResources() {
     u8 modelIndex;
-    dExtFrameCtrl_c::LoadFile(data_ov100_021489cc);
+    dExtFrameCtrl_c::LoadFile(gFishWaitAnimationFile);
     mModelIndex = (param1 >> 4) & 7;
     modelIndex = mModelIndex;
     if (modelIndex > 2) {
@@ -117,8 +114,8 @@ s32 daFish_c::InitResources() {
             mVariant = modelIndex - 2;
         mModelIndex = 0;
     }
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov100_021473a4[mModelIndex]), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(*data_ov100_021473b0[mModelIndex]), 0, 0x1000, 0);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(*sFishModelFiles[mModelIndex]), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(*sFishSwimAnimationFiles[mModelIndex]), 0, 0x1000, 0);
     mIsSpawner = 1;
     mSpawnerID = uniqueID;
     mState = 0;
@@ -131,13 +128,13 @@ s32 daFish_c::Behavior() {
     Vector3 shiftedPos;
     daFish_c *spawner;
     if (mIsSpawner != 0) {
-        (this->*data_ov100_02148a1c[mState].func)();
+        (this->*sFishStates[mState].func)();
     } else {
         spawner = (daFish_c *)dActor_c::FindWithID(mSpawnerID);
         if (spawner == 0 || spawner->IsSpawnerIdle() != 0) {
             MarkForDestruction();
         } else {
-            (this->*data_ov100_02148a1c[mState].func)();
+            (this->*sFishStates[mState].func)();
             UpdatePos(0);
             mStateTimer++;
         }
@@ -161,9 +158,9 @@ void daFish_c::OnPendingDestroy() {}
 
 s32 daFish_c::CleanupResources() {
     daFish_c *spawner;
-    data_ov100_021489cc.Release();
-    data_ov100_021473a4[mModelIndex]->Release();
-    data_ov100_021473b0[mModelIndex]->Release();
+    gFishWaitAnimationFile.Release();
+    sFishModelFiles[mModelIndex]->Release();
+    sFishSwimAnimationFiles[mModelIndex]->Release();
     if (mIsSpawner == 0 && (spawner = (daFish_c *)dActor_c::FindWithID(mSpawnerID)) != 0)
         spawner->OnFishGone();
     return 1;
@@ -274,7 +271,7 @@ void daFish_c::StateIdle() {
         s16 ang = Vec3_HorzAngle(&this->mPos, &p->mPos);
         if (ApproachLinear(this->mPrevAngle.y, ang, 0x400) != 0) {
             if (this->mModelIndex == 0) {
-                this->mAnmModel.SetAnim((LoadedBCA(&data_ov100_021489cc)), 0, 0x1000, 0);
+                this->mAnmModel.SetAnim((LoadedBCA(&gFishWaitAnimationFile)), 0, 0x1000, 0);
             }
         }
         Vec3_Sub(&d, &this->mPos, &p->mPos);
@@ -282,11 +279,11 @@ void daFish_c::StateIdle() {
             return;
         this->mStateTimer = -1;
         this->mState = 4;
-        this->mAnmModel.SetAnim((LoadedBCA(data_ov100_021473b0[this->mModelIndex])), 0, 0x1000, 0);
+        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), 0, 0x1000, 0);
     } else {
         this->mStateTimer = -1;
         this->mState = 4;
-        this->mAnmModel.SetAnim((LoadedBCA(data_ov100_021473b0[this->mModelIndex])), 0, 0x1000, 0);
+        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), 0, 0x1000, 0);
     }
 }
 
@@ -404,10 +401,10 @@ ModelFile gFishModelFile(ASSET_FISH_BMD);
 ModelFile gFishAModelFile(ASSET_FISH_A_BMD);
 ModelFile gFishBModelFile(ASSET_FISH_B_BMD);
 AnimFile gFishSwimAnimationFile(ASSET_FISH_SWIM_BCA);
-AnimFile data_ov100_021489cc(ASSET_FISH_WAIT_BCA);
+AnimFile gFishWaitAnimationFile(ASSET_FISH_WAIT_BCA);
 AnimFile gFishAbSwimAnimationFile(ASSET_FISH_AB_SWIM_BCA);
 /* StateWaitPlayerAway returns int. The table calls every handler as void. */
-daFishState data_ov100_02148a1c[7] = {
+daFishState sFishStates[7] = {
     {&daFish_c::StateWaitForPlayer},  {(void(daFish_c::*)()) & daFish_c::StateWaitPlayerAway},
     {&daFish_c::StateWaitSchoolGone}, {&daFish_c::StateIdle},
     {&daFish_c::StateFlee},           {&daFish_c::StateWander},

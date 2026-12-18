@@ -2,15 +2,6 @@
 /* Klepto the condor (ov062/daJango_c; the cartridge's asset directory, profile
  * name and RTTI all say "jango"), 24 functions, enrolled.
  *
- * daJango_c_classInit (0x0211ce80..0x0211ced8, historical alias
- * Klepto_Spawn) is a reconstructed name (RTTI daJango_c, the sole JANGO
- * registry profile); retail does not store it. It hand-called
- * fBase_c::operator new(1168) + the inherited dEnemyBase_c ctor + this
- * class's vtable store + the five member subobjects in field order
- * (two dCcAc_c at +0x110/+0x144, dBgCh_Actr at +0x178, dExtBlendAnmModel_c at
- * +0x334, dExtShadowModel_c at +0x3a4). daJango_c has no user-declared
- * constructor, so `new daJango_c()` reproduces the identical sequence.
- *
  * How it behaves: a condor that flies a loop (CIRCLE), swoops (SWOOP) at a
  * nearby player to steal the cap, flies a four-node path (FLY_PATH) once it
  * carries or holds something, and is knocked into HURT by an attack. The five states are
@@ -87,8 +78,6 @@ typedef int (daJango_c::*JangoPMF)();
 struct JangoSwoopRec {
     JangoPMF enter;
     JangoPMF update;
-    /* Section-alignment fill: retail BSS runs 4 bytes past the update slot,
-     * to the section end at 0x0211e1a0. The constructor never stores here. */
     u8 tailFill[4];
 
     JangoSwoopRec()
@@ -98,10 +87,10 @@ struct JangoSwoopRec {
     }
 };
 
-extern ModelFile data_ov062_0211e0fc;
-extern AnimFile data_ov062_0211e114;
-extern AnimFile data_ov062_0211e10c;
-extern AnimFile data_ov062_0211e104;
+extern ModelFile gJangoModelFile;
+extern AnimFile gJangoAttackAnimationFile;
+extern AnimFile gJangoDamageAnimationFile;
+extern AnimFile gJangoFlyAnimationFile;
 extern JangoPMF sFlyPathState[2];
 extern JangoPMF sCircleState[2];
 extern JangoPMF sHurtState[2];
@@ -173,7 +162,6 @@ daJango_c *daJango_c_classInit() {
     return new daJango_c();
 }
 
-// recovered name: Klepto_OnAimedAtWithEgg
 /* daJango_c::OnAimedAtWithEgg - recovered from vtable slot identity.
    Returns the constant 458752 (0x70000, which is 112.0 if read as fx32) and
    does nothing else. */
@@ -203,12 +191,12 @@ int daJango_c::InitResources()
     dActor_c *spawned;
     daPly_c *pl;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov062_0211e0fc); /* jango.bmd */
+    bmd = dExtSimpleModel_c::LoadFile(gJangoModelFile); /* jango.bmd */
     mBlendAnmModel.SetFile((BMD_File *)bmd, 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e114);                   /* jango_attack.bca */
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e10c);                   /* jango_damage.bca */
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e104);                   /* jango_fly.bca */
+    dExtFrameCtrl_c::LoadFile(gJangoAttackAnimationFile);                   /* jango_attack.bca */
+    dExtFrameCtrl_c::LoadFile(gJangoDamageAnimationFile);                   /* jango_damage.bca */
+    dExtFrameCtrl_c::LoadFile(gJangoFlyAnimationFile);                   /* jango_fly.bca */
     dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
@@ -414,10 +402,10 @@ int daJango_c::CleanupResources()
     data_ov002_0210da40.Release();
     data_ov002_0210d9a0.Release();
     data_ov002_0210d9c0.Release();
-    data_ov062_0211e0fc.Release();
-    data_ov062_0211e114.Release();
-    data_ov062_0211e10c.Release();
-    data_ov062_0211e104.Release();
+    gJangoModelFile.Release();
+    gJangoAttackAnimationFile.Release();
+    gJangoDamageAnimationFile.Release();
+    gJangoFlyAnimationFile.Release();
     return 1;
 }
 
@@ -512,7 +500,7 @@ int daJango_c::EnterFlyPathState() {
         mStateTimer = 60;
     }
 
-    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e104.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
     return 1;
 }
 
@@ -619,7 +607,7 @@ int daJango_c::EnterCircleState() {
         mHitPlayer = 0;
     }
     mLeaveDelay = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e104.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
     if (mSilverStarFlag == 2 || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
         mLeaveDelay = 2;
         mStateTimer = 0;
@@ -735,7 +723,7 @@ int daJango_c::UpdateCircleState() {
 
     if (angD < 0x300) {
         if (mStateParam == 1) {
-            mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e104.filePtr, 4, 0, 0x1000, 0);
+            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
             if (mSilverStarFlag == 2 || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
                 mLeaveDelay--;
                 if (mLeaveDelay <= 0) {
@@ -745,7 +733,7 @@ int daJango_c::UpdateCircleState() {
             mStateParam = 2;
         }
     } else if (mStateParam == 0) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e114.filePtr, 4, 0, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, 0, 0x1000, 0);
         mStateParam++;
     }
 
@@ -793,7 +781,7 @@ int daJango_c::EnterSwoopState() {
     mSpeed.z = 0;
     func_02012694(SND_AT_SWOOP_ENTER, &mCamSpacePos);
     mStateParam = ((((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 3) << 8) + 0x300;
-    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e114.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, 0, 0x1000, 0);
     return 1;
 }
 
@@ -826,7 +814,7 @@ int daJango_c::UpdateSwoopState() {
             return 1;
         }
 
-        /* Kept (#821 r76): `Vector3 t = player->mPos;` is three ldr/str (UpdateSwoopState 0x1d0,
+        /* Kept: `Vector3 t = player->mPos;` is three ldr/str (UpdateSwoopState 0x1d0,
            10+ words off); the ROM's ldm/stm needs a POD source. */
         VecFx32 t = *(VecFx32 *)&player->mPos;
         tx = t.x;
@@ -877,7 +865,7 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e10c.filePtr, 4, 0x40000000, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
         found->mVertAccel = -0x2000;
@@ -930,7 +918,7 @@ int daJango_c::EnterRiseState() {
     mSpeed.y = 0;
     mSpeed.z = 0;
     mVertAccel = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov062_0211e104.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
     return 1;
 }
 
@@ -1188,10 +1176,10 @@ void daJango_c::UpdateCircleVelocity() {
  * Definition order is the retail initializer's construction order: the model
  * handle, then the three animation handles, then the five state records in
  * FLY_PATH, CIRCLE, SWOOP, HURT, RISE order. */
-ModelFile data_ov062_0211e0fc(ASSET_JANGO_BMD);
-AnimFile data_ov062_0211e114(ASSET_JANGO_ATTACK_BCA);
-AnimFile data_ov062_0211e10c(ASSET_JANGO_DAMAGE_BCA);
-AnimFile data_ov062_0211e104(ASSET_JANGO_FLY_BCA);
+ModelFile gJangoModelFile(ASSET_JANGO_BMD);
+AnimFile gJangoAttackAnimationFile(ASSET_JANGO_ATTACK_BCA);
+AnimFile gJangoDamageAnimationFile(ASSET_JANGO_DAMAGE_BCA);
+AnimFile gJangoFlyAnimationFile(ASSET_JANGO_FLY_BCA);
 
 JangoPMF sFlyPathState[2] = {
     &daJango_c::EnterFlyPathState,

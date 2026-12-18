@@ -8,7 +8,7 @@ This document describes this commit. The queue records its immutable output SHA.
 - Task: `issue-4570-trmp-line-vtx-twins1106`; stage `replace-views`; session `codex-trmp-line-vtx-twins1106`; harness Codex.
 - Source branch: `producer branch recorded in the queue`; input/base: `c1b98e90c6a1b1997dd66b74b9e138965529c48f`.
 - Workflow/tool pin: `c1b98e90c6a1b1997dd66b74b9e138965529c48f`.
-- Evidence artifacts: this handoff, `src/minigames/unit020cd744.cpp`, and `config/tu_manifest.d/ov006/unit020cd744.json`.
+- Evidence artifacts: this handoff, `src/minigames/d_mg_trmp_lines.cpp`, and `config/tu_manifest.d/ov006/unit020cd744.json`.
 - Next action: independent verifier checks the `TrmpLine::Vtx` aliases, compiler-local symbol rekeys, and exact TU/full ROM proof. Do not self-verify.
 - Status: verified candidate, pending independent source review.
 - Private queue receipts and build logs remain in ignored `build/` and are not committed.
@@ -29,10 +29,10 @@ This document describes this commit. The queue records its immutable output SHA.
 
 ## Proof
 
-- `python tools/tubuild.py verify ov006/unit020cd744 --no-write --verdict`: 59/59 functions match; object isolation and relocation destinations clean; emission order correct. Exit 1 only because the existing `__sinit_unit020cd744.cpp` section (0xcc bytes) is not licensed in the manifest; baseline has the same compiler-only limitation.
+- `python tools/tubuild.py verify ov006/unit020cd744 --no-write --verdict`: 59/59 functions match; object isolation and relocation destinations clean; emission order correct. Exit 1 only because the existing `__sinit_d_mg_trmp_lines.cpp` section (0xcc bytes) is not licensed in the manifest; baseline has the same compiler-only limitation.
 - `python tools/rombuild.py -j16 --no-rom`: exit 0; 106/106 modules exact, 11,395/11,395 functions reproduce, 523/523 source-owned data claims reproduce, 304 BSS claims pass, 0 mismatching bytes.
 - `python tools/check_decl_agreement.py --changed HEAD`: exit 0; no new redeclarations or disagreements.
 - `python tools/check_dead_references.py`: exit 0; no new dead references or broken Markdown links.
-- `python tools/source_style.py --base HEAD --files src/minigames/unit020cd744.cpp --clang-format C:\Users\andre\AppData\Local\Programs\Python\Python311\Scripts\clang-format.exe`: exit 0; 0 findings.
+- `python tools/source_style.py --base HEAD --files src/minigames/d_mg_trmp_lines.cpp --clang-format C:\Users\andre\AppData\Local\Programs\Python\Python311\Scripts\clang-format.exe`: exit 0; 0 findings.
 - No shared header was edited, so consumer expansion was not applicable. Port paths were not renamed or moved.
 - `prepush_linkcheck.py` and private PR validation: pending commit/publication and independent verification.

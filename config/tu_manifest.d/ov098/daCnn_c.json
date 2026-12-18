@@ -128,7 +128,7 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov098_0213c8e8",
+      "symbol": "gHoudaiModelFile",
       "address": "0x0213c8e8",
       "size": "0x00000008",
       "binding": "STB_GLOBAL",
@@ -142,7 +142,7 @@
       "evidence": "compiler-generated destructor-registration node for the model handle"
     },
     {
-      "symbol": "data_ov098_0213c8fc",
+      "symbol": "sCnnStates",
       "address": "0x0213c8fc",
       "size": "0x00000020",
       "binding": "STB_GLOBAL",
@@ -440,7 +440,7 @@
       "source": "0x0213c290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c8e8",
+      "symbol": "gHoudaiModelFile",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c8e8"
@@ -510,7 +510,7 @@
       "source": "0x0213c2b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c8fc",
+      "symbol": "sCnnStates",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c8fc"

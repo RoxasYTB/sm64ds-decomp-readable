@@ -1,10 +1,5 @@
 //cpp
-/* Puzzle Panic, the whole run 0x0210428c..0x0210788c, 72 functions, closing
- * with the factory dScMgPanel_c_classInit, then the state tables and the
- * registry profile, from which mwcc emits __sinit_d_s_mg_panel.cpp. Touch a
- * panel to flip it and its neighbours until every mFace matches mGoal.
- *
- * Functions run in ROM order under `#pragma defer_codegen off`; do not
+/* Functions run in ROM order under `#pragma defer_codegen off`; do not
  * reorder or drop the pragma.
  *
  * The destructor is out of line and written first, so this file owns the
@@ -272,7 +267,7 @@ void dScMgPanel_c::EnableOverlayLayer() {
 
 extern const int sPanelShakeOffsets[5] = {2, -2, 2, -2, 2};
 u8 sPanelFlipFrameSprites[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
-extern const int data_ov006_0212ed00[5] = {1, -1, 1, -1, 1};
+extern const int sPanelLoseShakeOffsets[5] = {1, -1, 1, -1, 1};
 
 void dScMgPanel_c::Shake_StateLoseTry(int index) {
     extern u8 gSubScreenLayers;
@@ -286,7 +281,7 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         mCredits--;
         return;
     }
-    mShake[index].offset = data_ov006_0212ed00[mShake[index].timer >> 3];
+    mShake[index].offset = sPanelLoseShakeOffsets[mShake[index].timer >> 3];
     if (mShake[index].timer == 1 || mShake[index].timer == 17)
         Sound::PlayBank2_2D(0x1fc);
     SetSubBg0Offset(0, mShake[index].offset);
@@ -390,7 +385,7 @@ void dScMgPanel_c::DrawCursor() {
 
 void dScMgPanel_c::DrawHud() {
     extern OamAttr *sPanelHudSprites[];
-    extern OamAttr *data_ov006_02136de8[];
+    extern OamAttr *sPanelFlipCountdownSprites[];
     if (mSlideFlag == 0)
         return;
     if (mSlideStep != 4) {
@@ -404,7 +399,7 @@ void dScMgPanel_c::DrawHud() {
         Mg_RenderSpriteBoth(sPanelHudSprites[index], a + 44, b, -1, -1);
     } else {
         int x = mSlideLeft;
-        Hud_RenderSprite(data_ov006_02136de8[x], mSlide >> 12, mSlideY >> 12, -1, -1);
+        Hud_RenderSprite(sPanelFlipCountdownSprites[x], mSlide >> 12, mSlideY >> 12, -1, -1);
     }
 }
 
@@ -1698,24 +1693,20 @@ s32 dScMgPanel_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgPanel_c through RTTI,
- * allocation size, vtable identity, and the MG_PANEL registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgPuzzlePanelPuzzlePanic_Spawn. */
 dScMgPanel_c *dScMgPanel_c_classInit() {
     return new dScMgPanel_c;
 }
 
 /* The state tables, in the order the static initializer fills them. Each
    entry's {function, 0} record is a compiler temporary in .data. The two
-   sprite triples (OamAttr lists) are copied whole from data_ov006_02136cf0 and
-   data_ov006_02136d1c. */
-extern "C" OamAttr *data_ov006_02136cf0[3];
-extern "C" OamAttr *data_ov006_02136d1c[3];
+   sprite triples (OamAttr lists) are copied whole from sPanelFace0Sprites and
+   sPanelFace1Sprites. */
+extern "C" OamAttr *sPanelFace0Sprites[3];
+extern "C" OamAttr *sPanelFace1Sprites[3];
 
 OamAttr *sPanelSprites[6] = {
-    data_ov006_02136cf0[0], data_ov006_02136cf0[1], data_ov006_02136cf0[2],
-    data_ov006_02136d1c[0], data_ov006_02136d1c[1], data_ov006_02136d1c[2],
+    sPanelFace0Sprites[0], sPanelFace0Sprites[1], sPanelFace0Sprites[2],
+    sPanelFace1Sprites[0], sPanelFace1Sprites[1], sPanelFace1Sprites[2],
 };
 PanelStateFn sPanelSceneStateTable[8] = {
     &dScMgPanel_c::Scene_StateInit,   &dScMgPanel_c::Scene_StateIntro,
@@ -1753,7 +1744,7 @@ PanelStateFnI sPanelShakeStateTable[3] = {
 
 /* The six-column board's y coordinate per cell (mWidth - 4 == 2). It is
    the third row of sPanelPuzzleYPerMode. */
-u16 data_ov006_0213e1fc[36] = {
+u16 sPanelPuzzleYMode2[36] = {
     0x0010, 0x0010, 0x0010, 0x0010, 0x0010, 0x0010, // row 0
     0x0030, 0x0030, 0x0030, 0x0030, 0x0030, 0x0030, // row 1
     0x0050, 0x0050, 0x0050, 0x0050, 0x0050, 0x0050, // row 2
@@ -1769,5 +1760,5 @@ BaseSpawnInfo<dScMgPanel_c> g_profile_MG_PANEL = {
     0x17c,
     0x17c,
 };
-unsigned int data_ov006_0213dc94[2] = {0x01fc00fc, 0xffff2099};
-int data_ov006_02142804[7];
+unsigned int sPanelParticleSprite7[2] = {0x01fc00fc, 0xffff2099};
+int sPanelPuzzle7[7];

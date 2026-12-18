@@ -7,11 +7,6 @@
  * frame of a stage shakes the ground, then it holds 32 frames and rolls
  * back the other way. A nearby Yoshi egg wakes the mesh collider.
  *
- * mwccarm emits one .text section per function, in reverse source order, so the factory is first.
- * D1 at 0x021111a0 and D0 at 0x021111e4 come from the inline destructor in
- * daDgr_c.h. An out-of-line body would emit D2, which this cartridge does
- * not have.
- *
  * Kept shapes (each alternative was measured against the ROM):
  * - Behavior: `mAngle.x = mAngle.x + mAngleXSpeed` size-DIFF 0x3ec->0x3e8;
  *   the ROM's update is `mAngle.x += mAngleXSpeed`.
@@ -19,7 +14,7 @@
  *   0x3ec->0x3e4. The ROM multiplies, `x *= -1`.
  * - Behavior: deleting the `dustPos = mPos` seed size-DIFF 0x3ec->0x3d4.
  *   dustPos and quakePos are two Vector3 locals, declared in that order
- *   (#821 r77: byte-identical to the old `s32 loc[6]`; the reverse order
+ *   (byte-identical to the old `s32 loc[6]`; the reverse order
  *   moves the frame slots).
  */
 
@@ -52,8 +47,8 @@ enum {
     kGrindWindow = 0x320
 };
 
-extern ModelFile data_ov025_02113a68;
-extern ClsnFile data_ov025_02113a60;
+extern ModelFile gDonguruModelFile;
+extern ClsnFile gDonguruCollisionFile;
 
 extern CLPS_Block data_ov025_02112c28;
 
@@ -72,11 +67,11 @@ s32 daDgr_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnMatrix();
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(data_ov025_02113a68);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(gDonguruModelFile);
         mModel.SetFile(bmd, 1, -1);
     }
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov025_02113a60);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gDonguruCollisionFile);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov025_02112c28);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
@@ -203,8 +198,8 @@ s32 daDgr_c::Render() {
 }
 
 s32 daDgr_c::CleanupResources() {
-    data_ov025_02113a68.Release();
-    data_ov025_02113a60.Release();
+    gDonguruModelFile.Release();
+    gDonguruCollisionFile.Release();
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     return 1;
@@ -250,5 +245,5 @@ int daDgr_c::EnableClsnNearEgg() {
 /* Source order is construction order: model file 730, collision file 731.
  * __sinit_d_a_dgr.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov025_02113a68(ASSET_DONGURU_BMD);
-ClsnFile data_ov025_02113a60(ASSET_DONGURU_KCL);
+ModelFile gDonguruModelFile(ASSET_DONGURU_BMD);
+ClsnFile gDonguruCollisionFile(ASSET_DONGURU_KCL);

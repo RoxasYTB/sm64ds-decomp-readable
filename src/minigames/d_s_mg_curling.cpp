@@ -1,11 +1,5 @@
 //cpp
-/* One-player curling scene: the whole ov006 unit 0x020e0638..0x020e3854,
- * 47 functions in ROM order, from the destructor through InitResources to
- * the registry factory dScMgCurling_c_classInit. The destructor is out of
- * line and comes first, which makes this file the key function's home, so
- * the vtable and RTTI are emitted here too.
- *
- * Functions run in ROM order under `#pragma defer_codegen off`; do not
+/* Functions run in ROM order under `#pragma defer_codegen off`; do not
  * reorder. The helpers are all dScMgCurling_c members: the state tables
  * call them through pointers to member, the rest with the scene as r0.
  *
@@ -1436,11 +1430,6 @@ s32 dScMgCurling_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves the dScMgCurling_c RTTI
- * identity, MG_CURLING registry ID, base-profile/factory relationship,
- * allocation size, and vtable identity; later EAD lineage supplies the
- * classInit spelling prior. Exact original SM64DS spelling is not preserved.
- * Historical project alias: MgShuffleShell_Spawn. */
 void *dScMgCurling_c_classInit() {
     return new dScMgCurling_c;
 }

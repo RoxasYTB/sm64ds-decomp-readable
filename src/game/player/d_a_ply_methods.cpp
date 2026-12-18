@@ -1807,7 +1807,7 @@ void daPly_c::ClearHeldObjQueue() {
     for (i = 0; i < 5; i++) {
         dActor_c **a = mHeldObjQueue;
         if (a[i] != 0) {
-            ((daYegg_c *)a[i])->func_ov002_020edca4();
+            ((daYegg_c *)a[i])->BurstAndPayOut();
             a = mHeldObjQueue;
             a[i] = 0;
         }
@@ -13933,7 +13933,7 @@ int daPly_c::St_YoshiPower_Init() {
         mStateStep = 6;
         mHeldObj = mHeldObjQueue[0];
         mHeldObj->mFlags |= 0x100;
-        ((daYegg_c *)mHeldObj)->func_ov002_020ed63c(1);
+        ((daYegg_c *)mHeldObj)->ChangeYeggState(1);
         mHeldObjQueue[0] = 0;
         for (i = 1; i < 5; i++) {
             dActor_c **p = mHeldObjQueue;

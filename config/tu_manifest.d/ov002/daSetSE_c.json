@@ -102,7 +102,7 @@
       "evidence": "compiler-emitted object at its configured address"
     },
     {
-      "symbol": "data_ov002_0210b498",
+      "symbol": "sSetSeSoundIds",
       "address": "0x0210b498",
       "size": "0x28",
       "evidence": "compiler-emitted object at its configured address"

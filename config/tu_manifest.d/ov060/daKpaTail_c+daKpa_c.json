@@ -628,14 +628,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov060_02119264",
+      "symbol": "sHealthByVariant",
       "address": "0x02119264",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "health by variant, four bytes"
     },
     {
-      "symbol": "data_ov060_02119268",
+      "symbol": "sStateKeepsOnStage",
       "address": "0x02119268",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -665,7 +665,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov060_0211a4e0",
+      "symbol": "sIntroTalkMessages",
       "address": "0x0211a4e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -917,133 +917,133 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov060_0211abe0",
+      "symbol": "gKoopaFire2AnimationFile",
       "address": "0x211abe0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x36c"
     },
     {
-      "symbol": "data_ov060_0211abe8",
+      "symbol": "gKoopaHoldStAnimationFile",
       "address": "0x211abe8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x374"
     },
     {
-      "symbol": "data_ov060_0211abf0",
+      "symbol": "gKoopaThrowTextureSequenceFile",
       "address": "0x211abf0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x37b"
     },
     {
-      "symbol": "data_ov060_0211abf8",
+      "symbol": "gKoopaVexingAnimationFile",
       "address": "0x211abf8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x37c"
     },
     {
-      "symbol": "data_ov060_0211ac00",
+      "symbol": "gKoopaWalkEdAnimationFile",
       "address": "0x211ac00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x380"
     },
     {
-      "symbol": "data_ov060_0211ac08",
+      "symbol": "gKoopaWalkStAnimationFile",
       "address": "0x211ac08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x381"
     },
     {
-      "symbol": "data_ov060_0211ac10",
+      "symbol": "gKoopaDeadTextureSequenceFile",
       "address": "0x211ac10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x365"
     },
     {
-      "symbol": "data_ov060_0211ac18",
+      "symbol": "gKoopaDeadEdAnimationFile",
       "address": "0x211ac18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x366"
     },
     {
-      "symbol": "data_ov060_0211ac20",
+      "symbol": "gKoopaFireStAnimationFile",
       "address": "0x211ac20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x371"
     },
     {
-      "symbol": "data_ov060_0211ac28",
+      "symbol": "gKoopaWaitTextureSequenceFile",
       "address": "0x211ac28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x37d"
     },
     {
-      "symbol": "data_ov060_0211ac30",
+      "symbol": "gKoopaHoldTextureSequenceFile",
       "address": "0x211ac30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x373"
     },
     {
-      "symbol": "data_ov060_0211ac38",
+      "symbol": "gKoopaJump2AnimationFile",
       "address": "0x211ac38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x376"
     },
     {
-      "symbol": "data_ov060_0211ac40",
+      "symbol": "gKoopaDamage2StTextureSequenceFile",
       "address": "0x211ac40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x363"
     },
     {
-      "symbol": "data_ov060_0211ac48",
+      "symbol": "gKoopaJump1AnimationFile",
       "address": "0x211ac48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x375"
     },
     {
-      "symbol": "data_ov060_0211ac50",
+      "symbol": "gKoopaDamage2StAnimationFile",
       "address": "0x211ac50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x362"
     },
     {
-      "symbol": "data_ov060_0211ac58",
+      "symbol": "gKoopaDamage2EdAnimationFile",
       "address": "0x211ac58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x360"
     },
     {
-      "symbol": "data_ov060_0211ac60",
+      "symbol": "gKoopaDeadAnimationFile",
       "address": "0x211ac60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x364"
     },
     {
-      "symbol": "data_ov060_0211ac68",
+      "symbol": "gKoopaFireAnimationFile",
       "address": "0x211ac68",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x36b"
     },
     {
-      "symbol": "data_ov060_0211ac70",
+      "symbol": "gKoopaFireEdAnimationFile",
       "address": "0x211ac70",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1057,105 +1057,105 @@
       "evidence": "model resource handle constructed with file ID 0x377"
     },
     {
-      "symbol": "data_ov060_0211ac80",
+      "symbol": "gKoopaHoldAnimationFile",
       "address": "0x211ac80",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x372"
     },
     {
-      "symbol": "data_ov060_0211ac88",
+      "symbol": "gKoopaDamageAnimationFile",
       "address": "0x211ac88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x35f"
     },
     {
-      "symbol": "data_ov060_0211ac90",
+      "symbol": "gKoopaStandUpAnimationFile",
       "address": "0x211ac90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x378"
     },
     {
-      "symbol": "data_ov060_0211ac98",
+      "symbol": "gKoopaThrowAnimationFile",
       "address": "0x211ac98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x37a"
     },
     {
-      "symbol": "data_ov060_0211aca0",
+      "symbol": "gKoopaDushAnimationFile",
       "address": "0x211aca0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x368"
     },
     {
-      "symbol": "data_ov060_0211aca8",
+      "symbol": "gKoopaWait1AnimationFile",
       "address": "0x211aca8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x37e"
     },
     {
-      "symbol": "data_ov060_0211acb0",
+      "symbol": "gKoopaWalkAnimationFile",
       "address": "0x211acb0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x37f"
     },
     {
-      "symbol": "data_ov060_0211acb8",
+      "symbol": "gKoopaDamage2EdTextureSequenceFile",
       "address": "0x211acb8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x361"
     },
     {
-      "symbol": "data_ov060_0211acc0",
+      "symbol": "gKoopaStretchAnimationFile",
       "address": "0x211acc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x379"
     },
     {
-      "symbol": "data_ov060_0211acc8",
+      "symbol": "gKoopaDushEdAnimationFile",
       "address": "0x211acc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x369"
     },
     {
-      "symbol": "data_ov060_0211acd0",
+      "symbol": "gKoopaDeadStAnimationFile",
       "address": "0x211acd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x367"
     },
     {
-      "symbol": "data_ov060_0211acd8",
+      "symbol": "gKoopaFire3AnimationFile",
       "address": "0x211acd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x36d"
     },
     {
-      "symbol": "data_ov060_0211ace0",
+      "symbol": "gKoopaDushStAnimationFile",
       "address": "0x211ace0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x36a"
     },
     {
-      "symbol": "data_ov060_0211ace8",
+      "symbol": "gKoopaFire3EdAnimationFile",
       "address": "0x211ace8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x36e"
     },
     {
-      "symbol": "data_ov060_0211acf0",
+      "symbol": "gKoopaFire3StAnimationFile",
       "address": "0x211acf0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -2845,7 +2845,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac40",
+      "symbol": "gKoopaDamage2StTextureSequenceFile",
       "target_module": "ov060",
       "target_address": "0x0211ac40"
     },
@@ -2855,7 +2855,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acb8",
+      "symbol": "gKoopaDamage2EdTextureSequenceFile",
       "target_module": "ov060",
       "target_address": "0x0211acb8"
     },
@@ -2865,7 +2865,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac10",
+      "symbol": "gKoopaDeadTextureSequenceFile",
       "target_module": "ov060",
       "target_address": "0x0211ac10"
     },
@@ -2875,7 +2875,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211abf0",
+      "symbol": "gKoopaThrowTextureSequenceFile",
       "target_module": "ov060",
       "target_address": "0x0211abf0"
     },
@@ -2885,7 +2885,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac28",
+      "symbol": "gKoopaWaitTextureSequenceFile",
       "target_module": "ov060",
       "target_address": "0x0211ac28"
     },
@@ -2895,7 +2895,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac30",
+      "symbol": "gKoopaHoldTextureSequenceFile",
       "target_module": "ov060",
       "target_address": "0x0211ac30"
     },
@@ -2905,7 +2905,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac88",
+      "symbol": "gKoopaDamageAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac88"
     },
@@ -2915,7 +2915,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac50",
+      "symbol": "gKoopaDamage2StAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac50"
     },
@@ -2925,7 +2925,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac58",
+      "symbol": "gKoopaDamage2EdAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac58"
     },
@@ -2935,7 +2935,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac60",
+      "symbol": "gKoopaDeadAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac60"
     },
@@ -2945,7 +2945,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac18",
+      "symbol": "gKoopaDeadEdAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac18"
     },
@@ -2955,7 +2955,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acd0",
+      "symbol": "gKoopaDeadStAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211acd0"
     },
@@ -2965,7 +2965,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac68",
+      "symbol": "gKoopaFireAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac68"
     },
@@ -2975,7 +2975,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac70",
+      "symbol": "gKoopaFireEdAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac70"
     },
@@ -2985,7 +2985,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac20",
+      "symbol": "gKoopaFireStAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac20"
     },
@@ -2995,7 +2995,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac80",
+      "symbol": "gKoopaHoldAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac80"
     },
@@ -3005,7 +3005,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211abe8",
+      "symbol": "gKoopaHoldStAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211abe8"
     },
@@ -3015,7 +3015,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac48",
+      "symbol": "gKoopaJump1AnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac48"
     },
@@ -3025,7 +3025,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac38",
+      "symbol": "gKoopaJump2AnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac38"
     },
@@ -3035,7 +3035,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac90",
+      "symbol": "gKoopaStandUpAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac90"
     },
@@ -3045,7 +3045,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac98",
+      "symbol": "gKoopaThrowAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac98"
     },
@@ -3055,7 +3055,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211abf8",
+      "symbol": "gKoopaVexingAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211abf8"
     },
@@ -3065,7 +3065,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211aca8",
+      "symbol": "gKoopaWait1AnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211aca8"
     },
@@ -3075,7 +3075,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acb0",
+      "symbol": "gKoopaWalkAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211acb0"
     },
@@ -3085,7 +3085,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac00",
+      "symbol": "gKoopaWalkEdAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac00"
     },
@@ -3095,7 +3095,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ac08",
+      "symbol": "gKoopaWalkStAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ac08"
     },
@@ -3105,7 +3105,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211abe0",
+      "symbol": "gKoopaFire2AnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211abe0"
     },
@@ -3115,7 +3115,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acd8",
+      "symbol": "gKoopaFire3AnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211acd8"
     },
@@ -3125,7 +3125,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acf0",
+      "symbol": "gKoopaFire3StAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211acf0"
     },
@@ -3135,7 +3135,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ace8",
+      "symbol": "gKoopaFire3EdAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ace8"
     },
@@ -3145,7 +3145,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211ace0",
+      "symbol": "gKoopaDushStAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211ace0"
     },
@@ -3155,7 +3155,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211aca0",
+      "symbol": "gKoopaDushAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211aca0"
     },
@@ -3165,7 +3165,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acc8",
+      "symbol": "gKoopaDushEdAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211acc8"
     },
@@ -3175,7 +3175,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211acc0",
+      "symbol": "gKoopaStretchAnimationFile",
       "target_module": "ov060",
       "target_address": "0x0211acc0"
     },
@@ -4194,7 +4194,7 @@
       "source": "0x2119bfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac88",
+      "symbol": "gKoopaDamageAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac88"
@@ -4224,7 +4224,7 @@
       "source": "0x2119c0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac50",
+      "symbol": "gKoopaDamage2StAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac50"
@@ -4244,7 +4244,7 @@
       "source": "0x2119c18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac58",
+      "symbol": "gKoopaDamage2EdAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac58"
@@ -4264,7 +4264,7 @@
       "source": "0x2119c20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac60",
+      "symbol": "gKoopaDeadAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac60"
@@ -4284,7 +4284,7 @@
       "source": "0x2119c28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac18",
+      "symbol": "gKoopaDeadEdAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac18"
@@ -4304,7 +4304,7 @@
       "source": "0x2119c34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acd0",
+      "symbol": "gKoopaDeadStAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acd0"
@@ -4324,7 +4324,7 @@
       "source": "0x2119c40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac68",
+      "symbol": "gKoopaFireAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac68"
@@ -4344,7 +4344,7 @@
       "source": "0x2119c4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac70",
+      "symbol": "gKoopaFireEdAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac70"
@@ -4364,7 +4364,7 @@
       "source": "0x2119c54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac20",
+      "symbol": "gKoopaFireStAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac20"
@@ -4384,7 +4384,7 @@
       "source": "0x2119c60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac80",
+      "symbol": "gKoopaHoldAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac80"
@@ -4404,7 +4404,7 @@
       "source": "0x2119c6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211abe8",
+      "symbol": "gKoopaHoldStAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211abe8"
@@ -4424,7 +4424,7 @@
       "source": "0x2119c74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac48",
+      "symbol": "gKoopaJump1AnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac48"
@@ -4444,7 +4444,7 @@
       "source": "0x2119c80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac38",
+      "symbol": "gKoopaJump2AnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac38"
@@ -4464,7 +4464,7 @@
       "source": "0x2119c8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac90",
+      "symbol": "gKoopaStandUpAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac90"
@@ -4484,7 +4484,7 @@
       "source": "0x2119c94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac98",
+      "symbol": "gKoopaThrowAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac98"
@@ -4504,7 +4504,7 @@
       "source": "0x2119ca0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211abf8",
+      "symbol": "gKoopaVexingAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211abf8"
@@ -4524,7 +4524,7 @@
       "source": "0x2119ca8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211aca8",
+      "symbol": "gKoopaWait1AnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211aca8"
@@ -4544,7 +4544,7 @@
       "source": "0x2119cb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acb0",
+      "symbol": "gKoopaWalkAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acb0"
@@ -4564,7 +4564,7 @@
       "source": "0x2119cc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac00",
+      "symbol": "gKoopaWalkEdAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac00"
@@ -4584,7 +4584,7 @@
       "source": "0x2119cc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac08",
+      "symbol": "gKoopaWalkStAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac08"
@@ -4604,7 +4604,7 @@
       "source": "0x2119cd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211abe0",
+      "symbol": "gKoopaFire2AnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211abe0"
@@ -4624,7 +4624,7 @@
       "source": "0x2119cdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acd8",
+      "symbol": "gKoopaFire3AnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acd8"
@@ -4644,7 +4644,7 @@
       "source": "0x2119ce8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acf0",
+      "symbol": "gKoopaFire3StAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acf0"
@@ -4664,7 +4664,7 @@
       "source": "0x2119cf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ace8",
+      "symbol": "gKoopaFire3EdAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ace8"
@@ -4684,7 +4684,7 @@
       "source": "0x2119d00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ace0",
+      "symbol": "gKoopaDushStAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ace0"
@@ -4704,7 +4704,7 @@
       "source": "0x2119d0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211aca0",
+      "symbol": "gKoopaDushAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211aca0"
@@ -4724,7 +4724,7 @@
       "source": "0x2119d14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acc8",
+      "symbol": "gKoopaDushEdAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acc8"
@@ -4744,7 +4744,7 @@
       "source": "0x2119d20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acc0",
+      "symbol": "gKoopaStretchAnimationFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acc0"
@@ -4764,7 +4764,7 @@
       "source": "0x2119d2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac40",
+      "symbol": "gKoopaDamage2StTextureSequenceFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac40"
@@ -4794,7 +4794,7 @@
       "source": "0x2119d3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211acb8",
+      "symbol": "gKoopaDamage2EdTextureSequenceFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211acb8"
@@ -4814,7 +4814,7 @@
       "source": "0x2119d48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac10",
+      "symbol": "gKoopaDeadTextureSequenceFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac10"
@@ -4834,7 +4834,7 @@
       "source": "0x2119d54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211abf0",
+      "symbol": "gKoopaThrowTextureSequenceFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211abf0"
@@ -4854,7 +4854,7 @@
       "source": "0x2119d60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac28",
+      "symbol": "gKoopaWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac28"
@@ -4874,7 +4874,7 @@
       "source": "0x2119d6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211ac30",
+      "symbol": "gKoopaHoldTextureSequenceFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x211ac30"

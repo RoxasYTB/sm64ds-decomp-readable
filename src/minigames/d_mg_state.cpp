@@ -1,29 +1,11 @@
 //cpp
-/* dMgState_c -- the minigame scene's little state machine, and the rest of its
- * translation unit: 52 functions, ov004 .text 0x020b67e8..0x020b8c18.
- *
- * dScMgBase_c keeps one of these by value and drives it once a frame: Behavior
+/* dScMgBase_c keeps one of these by value and drives it once a frame: Behavior
  * counts the state timer down and calls the current state's per-frame handler,
  * Render calls the current state's draw handler, and SetState swaps both out.
  * Every handler is a pointer to a dMgState_c member, so the table below is a
  * table of member pointers rather than of plain function addresses.
  *
- * The four methods sit in the middle of the unit. Below them, 0x020b67e8 to
- * 0x020b8714, are the state handlers and the helpers they share. The 49
- * pointer-to-member constants at 0x020bc8bc..0x020bca44 (the twenty that
- * SetState copies into its enter table among them) point at 43 of them, so all
- * 43 are written as dMgState_c members under their address names. The
- * remaining five are genuine free helpers that write the shared .data window
- * (Mg_SetNextBanner, 020b67f8, 020b6808, 020b682c and Mg_ResetBannerLayout).
- *
- * Edges. 0x020b67e8 is the first function after Sprite::Sprite, the last
- * helper the preceding unit's static initializer (0x020b9ad0) passes for
- * its 0x14-entry array sMgCoins. 0x020b8c18 is the start of
- * dMgPsOpt_c. The unit's .data window, 0x020bc850..0x020bca44, is read only
- * by this unit's functions and ends before dMgPsOpt_c's at 0x020bca58; the
- * words at gMgCoinsShowDelta and sMgCoinsDeltaShown belong to the preceding
- * unit, which this unit only writes. The unit emits no static initializer of
- * its own, so none of the four __sinit_ov004_* records belongs to it.
+
  *
  * mwccarm emits one .text section per function and lays them out in the reverse
  * of source order, so the functions are written here highest-ROM-address first.
@@ -33,10 +15,7 @@
  * are inferred from the dMg* minigame family; see include/dMgState_c.h.
  *
  * Many states share one shape. The enter handler sets mTimer, shows a
- * graphic through Mg_ShowBanner (file index, x, y; the x/y words at
- * sMgScoreX..0x020bc8b8, except 0x020bc8a0, the file-index
- * override, are set by Mg_ResetBannerLayout and patched by
- * Mg_ResetRecordBannerPos and Mg_PlaceBannersOnTopScreen) and installs a
+ * graphic through Mg_ShowBanner and installs a
  * behavior. sMgNextBanner replaces the next such file index once;
  * 0x1d there means no override. The behavior waits for mTimer to run out
  * and for the scene's CanEndState(mState) to return nonzero, in several
@@ -44,67 +23,6 @@
  * once the fader IsAtEnd). It then frees every graphics slot
  * (FreeGfxSlotsById(0x1d)), passes mState to the scene's CallStartRound and
  * returns the machine to idle (mState -1).
- *
- * Notes:
- *   - Every handler is installed as &dMgState_c::X. mwccarm emits each such
- *     use as its own eight-byte {fn, 0} .data constant, so a handler installed
- *     from two places has two; those 49 constants are the run at
- *     0x020bc8bc..0x020bca44.
- *   - The scene is gMgScene, a dScMgBase_c; the states call its StartRound,
- *     CanEndState and OnNewRecord (slots 18-20) and read its mCredits.
- *     W2 preserves the two-word storage view of __ptmf_null.
- *   - mState doubles as the id passed to the scene's CanEndState and,
- *     through CallStartRound, to its StartRound.
- *
- * Retired one-function sources (ROM address order):
- *   0x020b67e8  Mg_SetNextBanner
- *   0x020b67f8  Mg_SetPerfectBanner
- *   0x020b6808  Mg_ResetRecordBannerPos
- *   0x020b682c  Mg_PlaceBannersOnTopScreen
- *   0x020b68e8  DrawRecordTable
- *   0x020b6948  DrawScoreDigits
- *   0x020b6ad8  DrawScore
- *   0x020b6b40  Finished_Update
- *   0x020b6c10  Finished_Enter
- *   0x020b6c9c  GameOver_Update
- *   0x020b6d6c  GameOver_Enter
- *   0x020b6ddc  ResultsNewRecord_Update
- *   0x020b6f14  ResultsNewRecord_Enter
- *   0x020b6f88  Results_Update
- *   0x020b7020  Results_Enter
- *   0x020b70b4  BannerEThenRound_Enter
- *   0x020b7124  UpdateFadeThenResume
- *   0x020b724c  DigitsThenRound_Enter
- *   0x020b72d4  UpdateRetryPrompt
- *   0x020b743c  RetryPromptWideB_Enter
- *   0x020b7460  RetryPromptWide_Enter
- *   0x020b746c  ScoreThenRound_Update
- *   0x020b7594  ScoreThenRound_Enter
- *   0x020b75e4  RetryPromptB_Update
- *   0x020b7744  RetryPromptB_Enter
- *   0x020b77b4  RoundClearTop_Update
- *   0x020b7854  RoundClearTop_Enter
- *   0x020b78f4  UpdateWaitThenResume
- *   0x020b798c  Tie_Enter
- *   0x020b79b0  Draw_Enter
- *   0x020b7a18  UpdateAfterHidden
- *   0x020b7b20  LoseResume_Update
- *   0x020b7b90  LoseResume_Enter
- *   0x020b7c04  UpdateGameOverToMenu
- *   0x020b7cd0  Lose_Update
- *   0x020b7e38  Lose_Enter
- *   0x020b7eac  Win_Update
- *   0x020b7f5c  Win_Enter
- *   0x020b7fec  UpdateRetryFadeOut
- *   0x020b8098  RetryPrompt_Update
- *   0x020b81f8  RetryPrompt_Enter
- *   0x020b8284  RoundBanner5_Update
- *   0x020b83ac  RoundBanner5_Enter
- *   0x020b841c  NextRound_Update
- *   0x020b853c  NextRound_Enter
- *   0x020b8560  RoundClear_Update
- *   0x020b8688  RoundClear_Enter
- *   0x020b8a8c  Mg_ResetBannerLayout
  */
 
 #include "dMgState_c.h"

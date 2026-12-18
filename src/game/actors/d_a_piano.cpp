@@ -31,16 +31,13 @@
 extern ModelFile sPianoModelFile;
 extern ClsnFile sPianoCollisionFile;
 extern AnimFile sPianoAttackAnimationFile;
-CLPS_Block data_ov063_0211ecb8 = {
+CLPS_Block sPianoClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-/* Reconstructed registry name; the class identity is backed by retail RTTI.
- * Historical alias: daPiano_c_Spawn. The inherited allocator and native
- * construction establish the base, vtable and member lifetimes. */
 daPiano_c *daPiano_c_classInit() {
     return new daPiano_c();
 }
@@ -73,7 +70,7 @@ int daPiano_c::InitResources() {
         cylinder++;
     }
     f = dBgW_Kc::LoadFile(sPianoCollisionFile);
-    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x199, mAngle.y, data_ov063_0211ecb8);
+    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x199, mAngle.y, sPianoClpsBlock);
     UpdateModelMatrix();
     UpdateClsnMatrix();
     UpdateShadows();
@@ -125,7 +122,7 @@ int daPiano_c::CleanupResources() {
     return 1;
 }
 
-/* The piano's two-state dispatch table (data_ov063_0211efbc, filled by
+/* The piano's two-state dispatch table (sPianoStates, filled by
  * __sinit_d_a_piano.cpp from the four ROM {ptr, adj} records): per state,
  * an entry routine and a body routine. Bound to daPiano_c itself. An earlier
  * draft routed this through a non-polymorphic shadow layout on the theory
@@ -136,7 +133,7 @@ typedef void (daPiano_c::*PianoPMF)();
 struct PianoStateEntry {
     PianoPMF pmf[2];
 };
-extern PianoStateEntry data_ov063_0211efbc[2];
+extern PianoStateEntry sPianoStates[2];
 /* State 0 searches (InitStateSearch, then StateSearch every frame); state 1
  * attacks (InitStateAttack, then StateAttack). Proven by who calls SetState
  * with what and which routine runs per-frame. */
@@ -145,7 +142,7 @@ enum PianoState { kStateSearch = 0, kStateAttack = 1 };
 /* Run the current state's body routine (pmf[1]) every frame. */
 void daPiano_c::CallStateBehavior() {
     int cur = mStateIdx;
-    (this->*data_ov063_0211efbc[cur].pmf[1])();
+    (this->*sPianoStates[cur].pmf[1])();
 }
 
 /* Switch to `state` and run its entry routine (pmf[0]) once. The idx
@@ -153,7 +150,7 @@ void daPiano_c::CallStateBehavior() {
 void daPiano_c::SetState(int state) {
     mStateIdx = state;
     int cur = mStateIdx;
-    (this->*data_ov063_0211efbc[cur].pmf[0])();
+    (this->*sPianoStates[cur].pmf[0])();
 }
 
 /* True when the candidate target is moving (either speed above 20.0). The
@@ -367,7 +364,7 @@ void daPiano_c::UpdateShadows() {
     DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], 0x80000, 0x50000, 0xf0000, 0xf);
 }
 
-/* _ZN9daPiano_cD1Ev (0x0211d4b8) and _ZN9daPiano_cD0Ev (0x0211d54c) are NOT
+/* _ZN9daPiano_cD1Ev and _ZN9daPiano_cD0Ev are NOT
  * written here on purpose: the inline destructor
  * in include/daPiano_c.h emits D1 then D0 -- the cartridge's order -- and no
  * D2, ahead of every function written below. tools/tiers.py scores both
@@ -386,7 +383,7 @@ ModelFile sPianoModelFile(MAD_PIANO_MODEL_ASSET);
 ClsnFile sPianoCollisionFile(MAD_PIANO_COLLISION_ASSET);
 AnimFile sPianoAttackAnimationFile(MAD_PIANO_ATTACK_ANIMATION_ASSET);
 
-PianoStateEntry data_ov063_0211efbc[2] = {
+PianoStateEntry sPianoStates[2] = {
     {&daPiano_c::InitStateSearch, &daPiano_c::StateSearch},
     {&daPiano_c::InitStateAttack, &daPiano_c::StateAttack},
 };

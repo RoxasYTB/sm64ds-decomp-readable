@@ -1,88 +1,41 @@
 //cpp
-/* daDemo_c -- the KuppaScript cutscene actor, registry profile 352 (0x160),
- * debug name DEMO.
+/* daDemo_c -- the KuppaScript cutscene actor (debug name DEMO).
  *
- * How it is driven. ProcessKuppaScript walks the current script's records
- * (s[0] record length, s[1] command, s[2..3] start frame, s[4..5] end frame,
- * compared against gKuppaScriptFrame). Commands 0x12 and up go to
- * RunDemoCommand: the command byte is used as a param1. FindDemoActor looks
- * for a live actor with that param1 among the 16 IDs at gDemoActorIDs; if
- * none, SpawnDemoActor spawns actor 0x160 with that param1 into a free slot.
- * daDemo_c::RunCommand then calls entry s[6] of the 24-entry daDemo_c::*
- * table data_ov002_0211104c with (s + 7, start, end). Handlers that compare
- * a frame against gKuppaScriptFrame are acting on the record's first or last
- * frame.
+ * KuppaScript commands 0x12 and up spawn or find a daDemo_c whose param1 is
+ * the command byte; RunCommand then calls handler command[6] of
+ * sCommandTable with the rest of the record and its first and last frames.
  *
- * Handler table, index -> member (func_ov002_020fXXXX):
- *    0 7bb8   1 79c0   2 7780   3 7538   4 7410   5 7384   6 72bc   7 71c4
- *    8 7038   9 7020  10 6e48  11 6c60  12 6c34  13 6c24  14 6bc0  15 6b4c
- *   16 6b28  17 6ae4  18 6ab8  19 6a9c  20 6448  21 63f8  22 26d4  23 26c4
+ * param1 picks what the actor is:
+ *   0x12        Lakitu (c_jugem model)
+ *   0x13        Peach: the opening files, or the 13 ending animations when
+ *               gGameMode is 2
+ *   0x14..0x16  a pipe (obj_dokan)
+ *   0x17        Peach's letter
+ *   0x18        a Power Star
+ *   0x19        clouds (obj_kumo), drawn three times at sCloudViewPositions
+ *   0x1a..0x2d  birds (s_bird)
+ *   0x2e        the staff roll (StaffRoll, at mStaffRoll)
+ *   0x2f        the scrolling sub-screen backgrounds (ScrollState, at mScroll)
  *
- * param1 picks the variant (InitResources, Behavior, Render, Cleanup):
- *   0x12        anmModel_c, model data_ov085_0213074c
- *   0x13        anmModel_c; file set chosen by CURRENT_GAMEMODE == 2
- *   0x14..0x16  simpleModel_c, data_ov002_02110b70
- *   0x17, 0x18  simpleModel_c, data_ov002_02110b50 / gPowerStarModelFile
- *   0x19        simpleModel_c, data_ov002_02110b78; Render draws it three
- *               times at the positions in data_ov002_0210bb7c
- *   0x1a..0x2d  anmModel_c from data_ov009_02113c20; moved with
- *               UpdatePosWithOnlySpeed and rotated ZXY instead of XYZ
- *   0x2e        the 0x518-byte block at mStaffRoll (handler 20 allocates it;
- *               Behavior 63d4, Cleanup 63a0)
- *   0x2f        the 0x36-byte ScrollState at mScroll (handler 22 allocates
- *               it through the 26d4 veneer to 2630; Behavior 23f0, Cleanup
- *               23d0): two scrolling sub-screen BG layers, a sub-screen
- *               blend fade, two centre sprites and three sprites that cross
- *               the screen.
- * The model variants all start at scale 1.0 (0x1000).
+ * The nested model classes derive from the arm9 model classes, so this file
+ * emits vague-linkage typeinfo copies of dExtAnmModel_c, dExtSimpleModel_c,
+ * dExtModel_c and dExtFrameCtrl_c (notes/model-rtti-names.md).
  *
- * ROM evidence: _ZTS8daDemo_c at ov002:0x0210b940, _ZTI8daDemo_c at
- * 0x0210b94c (si_class over _ZTI8dActor_c at arm9:0x0208e390),
- * _ZTV8daDemo_c at 0x0210bd60. The nested model helpers read as
- * _ZTSN8daDemo_c10anmModel_cE / _ZTSN8daDemo_c13simpleModel_cE over the
- * shared _ZTIN8daDemo_c7param_cE tail base at 0x0210b888. The run is
- * 0x020f1f70..0x020f8858. The registry factory daDemo_c_classInit ends
- * at 0x020f8838; the two `_ZThn80_` thunks close the run.
- *
- * daDemo_c's out-of-line destructor is the key function. Under
- * `#pragma defer_codegen off` it emits D1 at 0x020f1f70 and D0 at
- * 0x020f1f94, then a D2 the cartridge does not keep; anmModel_c and
- * simpleModel_c emit the same D1/D0/D2 shape. Source order is
- * ROM-ascending so emission order stays ROM-ascending; the compiler
- * places simpleModel_c's D0/D1 pair out of order on its own. The
- * `_ZThn80_` frame-controller-base thunks are not written out: mwccarm
- * emits them with the vtables, after this factory, at
- * ov002:0x020f8838 (D0) and 0x020f8848 (D1).
- *
- * The nested classes derive from the arm9 model classes, so the
- * vague-linkage typeinfo copies this object emits are
- * _ZTI14dExtAnmModel_c, _ZTI17dExtSimpleModel_c, _ZTI11dExtModel_c and
- * _ZTI15dExtFrameCtrl_c. Each is a canonical import of the arm9 record
- * (notes/model-rtti-names.md); this TU does not emit a homeless _ZTI.
- *
- * deslop leftovers:
+ * Matching notes:
  *   FadeInCredit, FadeOutCredit, ShrinkWindowTopUnused, ShrinkWindowTop and
- *   UpdateStarFrame keep opt_common_subs off
- *   brackets. The brackets bind per-member only under defer_codegen off.
- *   UpdateBurst and the OAM tail family return a callee's r0 by
- *   falling off the end; the callees are declared int so the passthrough
- *   is spelled.
- *   daDemo_c::RunCommand, the dispatcher RunDemoCommand (src/KuppaScript.cpp)
- *   calls, is a member: it takes the actor in r0 like any other.
+ *   UpdateStarFrame keep opt_common_subs off; the brackets bind per member
+ *   only under defer_codegen off.
+ *   UpdateBurst and the OAM tail family return a callee's r0 by falling off
+ *   the end; the callees are declared int so the passthrough is spelled.
  *   RunCommand's command table is a function-local static of member
- *   pointers, filled on first use behind its guard word; each handler is
- *   cast to the table's (unsigned char *, int, int) signature.
- *   StartScroll is a member whose body is `return
- *   CreateScroll();`; under -interworking mwccarm emits that tail
- *   call as ldr ip, [pc]; bx ip; .word, the 12-byte shape in the ROM.
- *   The mStaffRoll heap block is daDemo_c::StaffRoll, a record recovered
- *   from its helpers (no RTTI names it). The step handlers are its
- *   members: the ten __sinit state tables hold &StaffRoll:: pointers, and
- *   the dispatchers call (this->*table[step])(i) on the credit and window
- *   entries. The {addr, 0} words in .data before the tables are the
- *   compiler's literals for those initializers. Indexed entry fields
- *   are the members. 43cc's speed clamp and RearmStarOrbit's step add the index
- *   in bytes to the field address.
+ *   pointers, filled on first use behind its guard word.
+ *   StartScroll's body is `return CreateScroll();`; under -interworking
+ *   mwccarm emits that tail call as the 12-byte ldr ip / bx ip veneer.
+ *   The mStaffRoll block is daDemo_c::StaffRoll, a record recovered from its
+ *   helpers (no RTTI names it). Its step handlers are members: the state
+ *   tables hold &StaffRoll:: pointers and the dispatchers call
+ *   (this->*table[step])(i). StarStep6FlyInAndOrbit's speed clamp and
+ *   RearmStarOrbit's step add the index in bytes to the field address.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -102,7 +55,41 @@ enum daDemo_c_AssetId {
     ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_F_NCG_BIN = 0x026b,
     ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_G_NCG_BIN = 0x026d,
     ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_I_NCG_BIN = 0x026f,
-    ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_S_NCG_BIN = 0x0271
+    ASSET_D_2D_STAFF_ROLL_CAKE_8BIT_S_NCG_BIN = 0x0271,
+    ASSET_PEACH_ED_ENTER_WAIT_BCA = 0x03d6,
+    ASSET_PEACH_ED_ENTER_WAIT_BTP = 0x03d7,
+    ASSET_PEACH_ED_KISS_BCA = 0x03d8,
+    ASSET_PEACH_ED_KISS_BTP = 0x03d9,
+    ASSET_PEACH_ED_LANDING_BCA = 0x03da,
+    ASSET_PEACH_ED_LANDING_BTP = 0x03db,
+    ASSET_PEACH_ED_LOOKUP_BCA = 0x03dc,
+    ASSET_PEACH_ED_LOOKUP_BTP = 0x03dd,
+    ASSET_PEACH_ED_LOOKUP_TO_WAIT_BCA = 0x03de,
+    ASSET_PEACH_ED_LOOKUP_TO_WAIT_BTP = 0x03df,
+    ASSET_PEACH_ED_LOOK_ABOUT_BCA = 0x03e0,
+    ASSET_PEACH_ED_LOOK_ABOUT_BTP = 0x03e1,
+    ASSET_PEACH_ED_NOTICE_MARIO_BCA = 0x03e2,
+    ASSET_PEACH_ED_NOTICE_MARIO_BTP = 0x03e3,
+    ASSET_PEACH_ED_NOTICE_YOSHI_BCA = 0x03e4,
+    ASSET_PEACH_ED_NOTICE_YOSHI_BTP = 0x03e5,
+    ASSET_PEACH_ED_STEP_UP_BCA = 0x03e6,
+    ASSET_PEACH_ED_STEP_UP_BTP = 0x03e7,
+    ASSET_PEACH_ED_TURN_BCA = 0x03e8,
+    ASSET_PEACH_ED_TURN_BTP = 0x03e9,
+    ASSET_PEACH_ED_WAIT_BCA = 0x03ea,
+    ASSET_PEACH_ED_WAIT_BTP = 0x03eb,
+    ASSET_PEACH_ED_WALK_BCA = 0x03ec,
+    ASSET_PEACH_ED_WAVE_BCA = 0x03ed,
+    ASSET_PEACH_ED_WAVE_BTP = 0x03ee,
+    ASSET_PEACH_HIGH_BMD = 0x03ef,
+    ASSET_PEACH_LOW_BMD = 0x03f3,
+    ASSET_PEACH_OP_WAIT_BCA = 0x03f4,
+    ASSET_PEACH_OP_WINK_BTP = 0x03f5,
+    ASSET_PEACH_WAIT_BTP = 0x03f8,
+    ASSET_PEACH_WALK_BTP = 0x03fa,
+    ASSET_OBJ_DOKAN_BMD = 0x0461,
+    ASSET_OBJ_KUMO_BMD = 0x0475,
+    ASSET_PEACH_LETTER_US_BMD = 0x049b
 };
 
 #include "KuppaScript.h"
@@ -207,18 +194,26 @@ extern void SetSubBg1Offset(int a, int b);
 extern dFdBrightness_c *gSceneFader;
 extern u8 gMapIntroZooming;
 extern int gGlobalTimer;
-extern struct OamAttr *data_ov002_0210b6a8[];
+extern struct OamAttr *sSparkleSprites[];
 
-extern const int data_ov002_02100140[];
+extern const int sStarBurstTimes[];
 }
 
 
 extern "C" int GetOwnerLanguage(void);
+/* The firmware language GetOwnerLanguage returns; anything else draws the
+   English "THE END". */
+enum OwnerLanguage {
+    OS_LANGUAGE_FRENCH = 2,
+    OS_LANGUAGE_GERMAN = 3,
+    OS_LANGUAGE_ITALIAN = 4,
+    OS_LANGUAGE_SPANISH = 5
+};
 extern "C" {
 
 extern void OamRender10_d_a_demo(int a, struct OamAttr *attr, int x, int y, int e, int f, int g,
                                  int h, int i, int j);
-extern struct OamAttr* data_ov002_0210b988[];
+extern struct OamAttr* sTheEndSpritesByLanguage[];
 }
 
 #include "Message.h"
@@ -228,47 +223,47 @@ extern struct OamAttr *data_ov002_0210bba0[];
 }
 
 extern "C" {
-extern const int *data_ov002_0210b97c[];
+extern const int *sDollLayoutByCharacterCount[];
 }
 
 extern "C" {
 extern void SetSubBg2Offset(int a, int b);
-extern StaffRollStep data_ov002_02110e24[];
-extern StaffRollStep data_ov002_02110e9c[];
+extern StaffRollStep sWidenWindowSteps[];
+extern StaffRollStep sOpenWindowSteps[];
 }
 
 extern "C" {
-extern const int data_ov002_021002a0[];
-extern StaffRollStep data_ov002_02110e34[];
-extern const unsigned short data_ov002_021000c0[];
-extern const int data_ov002_02100120[];
-extern const int data_ov002_02100130[];
-extern const unsigned short data_ov002_021000b8[];
-extern const int data_ov002_02100100[];
-extern const int data_ov002_02100110[];
-extern const unsigned short data_ov002_021000c8[];
-extern const int data_ov002_021000e0[];
-extern const int data_ov002_021000f0[];
-extern const unsigned short data_ov002_021000d0[];
-extern const int data_ov002_02100150[];
-extern const int data_ov002_02100160[];
-extern const unsigned short data_ov002_021000d8[];
-extern StaffRollStep data_ov002_02110eec[];
-extern const int data_ov002_02100190[];
-extern const int data_ov002_021001b0[];
-extern const int data_ov002_02100200[];
-extern const int data_ov002_02100250[];
-extern const int data_ov002_02100170[];
-extern StaffRollStep data_ov002_02110e64[];
+extern const int sStarFrameTiles[];
+extern StaffRollStep sStarSwoopSteps[];
+extern const unsigned short sStarStep8ArrivalHeadings[];
+extern const int sStarStep7OrbitArcs[];
+extern const int sStarStep7ReturnOrder[];
+extern const unsigned short sStarStep6ArrivalHeadings[];
+extern const int sStarStep5OrbitArcs[];
+extern const int sStarStep5ReturnOrder[];
+extern const unsigned short sStarStep4ArrivalHeadings[];
+extern const int sStarStep3OrbitArcs[];
+extern const int sStarStep3ReturnOrder[];
+extern const unsigned short sStarStep2ArrivalHeadings[];
+extern const int sStarStep1OrbitArcs[];
+extern const int sStarStep1ReturnOrder[];
+extern const unsigned short sStarOrbitStartHeadings[];
+extern StaffRollStep sStarOrbitSteps[];
+extern const int sStarFlyInTargets[];
+extern const int sDollLayout2Characters[];
+extern const int sDollLayout3Characters[];
+extern const int sDollLayout4Characters[];
+extern const int sStarFlyInVelocities[];
+extern StaffRollStep sStarFlyInSteps[];
 }
 
 extern "C" {
-extern StaffRollStep data_ov002_02110e7c[];
+extern StaffRollStep sStarStates[];
 }
 
 extern "C" {
 /* local extern dropped: decl_common.h already declares LoadFont(u8) */
-extern StaffRollCue data_ov002_02110f9c[];
+extern StaffRollCue sWindowCues[];
 extern void SetSubBg3Offset(int a, int b);
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
@@ -284,7 +279,7 @@ extern "C" {
 extern daDemo_c::anmModel_c::AnimEntry data_ov002_0210bc88[];
 extern u16 gKuppaScriptFrame;
 extern dCamera_c *gCamera;
-extern VecFx32 data_ov002_0210b958;
+extern VecFx32 sCameraFlightViewTarget;
 }
 
 /* local extern dropped: decl_common.h declares gInvViewMtx */
@@ -294,37 +289,37 @@ extern void Math_Function_0203b0fc(int* p, int target, int scale, int max);
 
 /* local extern dropped: decl_common.h declares gInvViewMtx */
 extern int gFrameStep;
-extern int data_ov002_0210b970[3];
+extern int sFlyOutCameraOffset[3];
 extern unsigned char gLocalPlayerId;
 extern daPly_c *gPlayers[];
-extern int data_ov002_0210b964[3];
+extern int sOrbitCenter[3];
 extern Matrix4x3 gInvViewMtx;
 extern unsigned char gGameMode;
 extern ModelFile gPowerStarModelFile;
 /* Lakitu's model handle, owned and constructed by d_a_c_jugem.cpp. */
-extern ModelFile data_ov085_0213074c;
+extern ModelFile gCJugemModelFile;
 /* The demo's own model handles, defined at the bottom of this file. */
-extern ModelFile data_ov002_02110b50;
-extern ModelFile data_ov002_02110b70;
-extern ModelFile data_ov002_02110b78;
-extern ModelFile data_ov002_02110b98;
-extern ModelFile data_ov002_02110c18;
-extern SharedFilePtr *data_ov002_0210b600[1];
-extern SharedFilePtr *data_ov002_0210b604[1];
-extern SharedFilePtr *data_ov002_0210b608[1];
-extern SharedFilePtr *data_ov002_0210b60c[1];
-extern SharedFilePtr *data_ov002_0210b610[1];
+extern ModelFile gDemoPeachLetterModelFile;
+extern ModelFile gDemoPipeModelFile;
+extern ModelFile gDemoCloudModelFile;
+extern ModelFile gDemoPeachHighModelFile;
+extern ModelFile gDemoPeachLowModelFile;
+extern SharedFilePtr *sDemoPeachOpeningTexSeqList[1];
+extern SharedFilePtr *sDemoBirdAnimList[1];
+extern SharedFilePtr *sDemoLakituTexSeqList[1];
+extern SharedFilePtr *sDemoLakituAnimList[1];
+extern SharedFilePtr *sDemoPeachOpeningAnimList[1];
 extern SharedFilePtr *data_ov002_0210bcf0[];
 extern SharedFilePtr *data_ov002_0210bd24[];
-extern int data_ov002_0210b614;
+extern int sLastCameraFlightSoundFrame;
 /* Lakitu's texture-sequence and animation handles, also d_a_c_jugem.cpp's. */
-extern TexSeqFile data_ov085_0213073c;
-extern AnimFile data_ov085_02130744;
+extern TexSeqFile gCJugemWaitCTextureSequenceFile;
+extern AnimFile gCJugemWaitAnimationFile;
 /* The file handles and their registration nodes are defined at the
    bottom of this file; only the 12-byte gap between the two out-of-order
    nodes stays here so the function-local Vector3 statics keep their retail
    addresses. */
-int data_ov002_02110ddc[3];
+int sOrbitOffset[3];
 }
 
 daDemo_c::~daDemo_c()
@@ -559,8 +554,8 @@ int daDemo_c::SetCue(unsigned char *src) {
     return 1;
 }
 
-/* StartScroll @ 0x20f26d4 (ov002) -- tail call to CreateScroll (0x20f2630),
- * emitted as ldr ip, [pc]; bx ip; .word 0x20f2630. Command 22 in RunCommand's table.
+/* StartScroll -- tail call to CreateScroll,
+ * emitted as ldr ip, [pc]; bx ip; .word CreateScroll. Command 22 in RunCommand's table.
  */
 int daDemo_c::StartScroll() {
     return CreateScroll();
@@ -584,7 +579,7 @@ void StaffRoll::DrawSparkles() {
             s = 7;
         if (s == 0)
             continue;
-        OAM::Render(1, data_ov002_0210b6a8[idx], e->x, e->y, -1, 1, ((7 - s) << 10) + 0x1000, 0);
+        OAM::Render(1, sSparkleSprites[idx], e->x, e->y, -1, 1, ((7 - s) << 10) + 0x1000, 0);
     }
 }
 
@@ -602,7 +597,7 @@ int StaffRoll::UpdateBurst() {
     burstTimer += 1;
 
     if (burstDefParam != 0x1000) {
-        if (burstTimer == data_ov002_02100140[burstPeriods & 3]) {
+        if (burstTimer == sStarBurstTimes[burstPeriods & 3]) {
             burstDefParam += 0x199;
             if (burstDefParam >= 0x1000)
                 burstDefParam = 0x1000;
@@ -654,11 +649,11 @@ void StaffRoll::DrawTheEnd() {
     x = endX >> 0xc;
     y = endY >> 0xc;
     idx = 0;
-    if (GetOwnerLanguage() == 3) idx = 1;
-    else if (GetOwnerLanguage() == 2 || GetOwnerLanguage() == 5) idx = 2;
-    else if (GetOwnerLanguage() == 4) idx = 3;
+    if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) idx = 1;
+    else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH || GetOwnerLanguage() == OS_LANGUAGE_SPANISH) idx = 2;
+    else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) idx = 3;
 
-    OAM::Render(0, data_ov002_0210b988[idx], x, y, -1, 1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, sTheEndSpritesByLanguage[idx], x, y, -1, 1, 0x1000, 0x1000, 0, -1);
 }
 
 void StaffRoll::ShowTheEnd() {
@@ -750,16 +745,14 @@ void StaffRoll::WaitCreditStart(int i) {
     this->credit[i].step++;
 }
 
-extern StaffRollStep data_ov002_02110ebc[];
+extern StaffRollStep sCreditSteps[];
 void StaffRoll::UpdateCredit() {
     if (this->credit[0].active == 0)
         return;
-    (this->*data_ov002_02110ebc[this->credit[0].step])(0);
+    (this->*sCreditSteps[this->credit[0].step])(0);
 }
 
-/* StartCredit at 0x020f2e30
- *
- * Matched byte-for-byte with mwccarm 1.2/sp2p3 (overlay ov002).
+/* Matched byte-for-byte with mwccarm 1.2/sp2p3 (overlay ov002).
  */
 void StaffRoll::StartCredit(int n) {
     if (n == 0) return;
@@ -829,7 +822,7 @@ void StaffRoll::PlaceDolls(int count) {
             const int *p;
             dolls[i].active = 1;
             dolls[i].visible = 1;
-            p = data_ov002_0210b97c[idx];
+            p = sDollLayoutByCharacterCount[idx];
             dolls[i].x = (p[i * 4 + 0] + 0xe0) << 12;
             dolls[i].y = (p[i * 4 + 1] + 0x66) << 12;
             dolls[i].priority = (u8)p[i * 4 + 2];
@@ -905,7 +898,7 @@ void StaffRoll::SetupWidenWindow(int i) {
 
 void StaffRoll::UpdateWidenWindow(int idx) {
     unsigned char sel = this->window[idx].step;
-    (this->*data_ov002_02110e24[sel])(idx);
+    (this->*sWidenWindowSteps[sel])(idx);
 }
 
 /* Entry 3 of the open-window step table: a byte-identical copy of ShrinkWindowTop.
@@ -997,18 +990,18 @@ void StaffRoll::BeginOpenWindow(int i) {
 
 void StaffRoll::UpdateOpenWindow(int idx) {
     unsigned char sel = this->window[idx].step;
-    (this->*data_ov002_02110e9c[sel])(idx);
+    (this->*sOpenWindowSteps[sel])(idx);
 }
 
 void StaffRoll::ResetWindowStep(int idx) {
     this->window[idx].step = 0;
 }
 
-extern StaffRollStep data_ov002_02110e4c[];
+extern StaffRollStep sWindowSteps[];
 void StaffRoll::UpdateWindow() {
     if (this->window[0].active == 0)
         return;
-    (this->*data_ov002_02110e4c[this->window[0].kind])(0);
+    (this->*sWindowSteps[this->window[0].kind])(0);
 }
 
 void StaffRoll::StartWidenWindow() {
@@ -1054,7 +1047,7 @@ void StaffRoll::StopWindow() {
 
 extern "C" {
 
-extern OamAttr *data_ov002_0210b998[];
+extern OamAttr *sStarSprites[];
 }
 
 void StaffRoll::DrawStars() {
@@ -1062,7 +1055,7 @@ void StaffRoll::DrawStars() {
     int i;
     for (i = 0; i < 4; i++) {
         if (star->visible) {
-            OAM::Render(true, data_ov002_0210b998[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
+            OAM::Render(true, sStarSprites[i], star->x >> 0xc, star->y >> 0xc, -1, 1, 0);
         }
         star++;
     }
@@ -1082,7 +1075,7 @@ void StaffRoll::UpdateStarFrame(int idx) {
     }
 
     for (int i = 0; i < 4; i++) {
-        int v = data_ov002_021002a0[stars[idx].frame];
+        int v = sStarFrameTiles[stars[idx].frame];
         int src = i * 0x800 + ((v & 7) << 8);
         if (v & 8)
             src += 0x2000;
@@ -1175,12 +1168,12 @@ void StaffRoll::StartStarSwoop(int i) {
  * 0x20 to 0x18. */
 void StaffRoll::UpdateStarSwoop(int idx) {
     unsigned char sel = this->stars[idx].step;
-    (this->*data_ov002_02110e34[sel])(idx);
+    (this->*sStarSwoopSteps[sel])(idx);
 }
 
 /* Per-star update of stars[i]: approach the target, then orbit; the last
  * star's full orbit re-arms every active star. */
-void StaffRoll::func_ov002_020f3de4(int i) {
+void StaffRoll::StarStep8FlyInAndOrbit(int i) {
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1263,14 +1256,14 @@ void StaffRoll::func_ov002_020f3de4(int i) {
             this->stars[j].loops = 0;
             this->stars[j].phase = 0;
             this->stars[j].radius = 0x38000;
-            this->stars[j].heading = data_ov002_021000c0[j];
+            this->stars[j].heading = sStarStep8ArrivalHeadings[j];
             this->stars[j].orbitTravel = 0;
             this->stars[j].angSpeed = 0x200;
         }
     }
 }
 
-void StaffRoll::func_ov002_020f40fc(int i) {
+void StaffRoll::StarStep7OrbitAndLeave(int i) {
     if (this->stars[i].frame == 0) {
         if (this->stars[i].frameTimer == 0) {
             this->stars[i].loops += 1;
@@ -1305,7 +1298,7 @@ void StaffRoll::func_ov002_020f40fc(int i) {
             }
         }
 
-        if ((unsigned int)this->stars[i].orbitTravel >= (unsigned int)data_ov002_02100120[i] &&
+        if ((unsigned int)this->stars[i].orbitTravel >= (unsigned int)sStarStep7OrbitArcs[i] &&
             this->holdOrbit == 0) {
             this->stars[i].phase += 1;
             this->stars[i].flyTimer = 0;
@@ -1337,7 +1330,7 @@ void StaffRoll::func_ov002_020f40fc(int i) {
         this->stars[i].phase = 0;
         this->stars[i].radius = 0x38000;
         this->stars[i].heading = 0;
-        this->stars[i].delay = data_ov002_02100130[i] << 6;
+        this->stars[i].delay = sStarStep7ReturnOrder[i] << 6;
         this->stars[i].x = -0x10000;
         this->stars[i].y = 0;
         this->stars[i].angSpeed = 0x100;
@@ -1355,10 +1348,10 @@ void StaffRoll::func_ov002_020f40fc(int i) {
  * around (0x80000,0x60000) at angSpeed. When the last star
  * (this->CountUnlockedCharacters()-1) has orbited past 0x10000, every active star
  * is re-armed: step bumped, loops/phase/orbitTravel cleared, radius 0x38000,
- * heading from data_ov002_021000b8[j] (0 for j==2 when the unlock count is
+ * heading from sStarStep6ArrivalHeadings[j] (0 for j==2 when the unlock count is
  * 3).
  */
-void StaffRoll::func_ov002_020f43cc(int idx) {
+void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
     {
         unsigned short v = this->stars[idx].delay;
         if (v != 0) {
@@ -1447,7 +1440,7 @@ void StaffRoll::func_ov002_020f43cc(int idx) {
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
                 this->stars[j].radius = 0x38000;
-                this->stars[j].heading = data_ov002_021000b8[j];
+                this->stars[j].heading = sStarStep6ArrivalHeadings[j];
                 if (this->CountUnlockedCharacters() == 3) {
                     if (j == 2)
                         this->stars[j].heading = 0;
@@ -1458,7 +1451,7 @@ void StaffRoll::func_ov002_020f43cc(int idx) {
     }
 }
 
-void StaffRoll::func_ov002_020f4710(int i) {
+void StaffRoll::StarStep5OrbitAndLeave(int i) {
     if (this->stars[i].phase == 0) {
         int idx;
 
@@ -1487,7 +1480,7 @@ void StaffRoll::func_ov002_020f4710(int i) {
                 this->stars[i].angSpeed = 0x200;
         }
 
-        if ((u32)this->stars[i].orbitTravel < (u32)data_ov002_02100100[i])
+        if ((u32)this->stars[i].orbitTravel < (u32)sStarStep5OrbitArcs[i])
             return;
         if (this->holdOrbit != 0)
             return;
@@ -1530,7 +1523,7 @@ void StaffRoll::func_ov002_020f4710(int i) {
         this->stars[i].phase = 0;
         this->stars[i].radius = 0x38000;
         this->stars[i].heading = 0x8000;
-        this->stars[i].delay = (u16)(data_ov002_02100110[i] << 6);
+        this->stars[i].delay = (u16)(sStarStep5ReturnOrder[i] << 6);
 
         if (this->CountUnlockedCharacters() == 3) {
             if (i == 2)
@@ -1546,7 +1539,7 @@ void StaffRoll::func_ov002_020f4710(int i) {
     this->stars[i].targetY = 0x28000;
 }
 
-void StaffRoll::func_ov002_020f4a2c(int i) {
+void StaffRoll::StarStep4FlyInAndOrbit(int i) {
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1640,7 +1633,7 @@ void StaffRoll::func_ov002_020f4a2c(int i) {
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
                 this->stars[j].radius = 0x38000;
-                this->stars[j].heading = data_ov002_021000c8[j];
+                this->stars[j].heading = sStarStep4ArrivalHeadings[j];
                 if (this->CountUnlockedCharacters() == 3) {
                     if (j == 2)
                         this->stars[j].heading = 0;
@@ -1651,7 +1644,7 @@ void StaffRoll::func_ov002_020f4a2c(int i) {
     }
 }
 
-void StaffRoll::func_ov002_020f4d70(int i) {
+void StaffRoll::StarStep3OrbitAndLeave(int i) {
     if (this->stars[i].frame == 0) {
         if (this->stars[i].frameTimer == 0)
             this->stars[i].loops++;
@@ -1687,7 +1680,7 @@ void StaffRoll::func_ov002_020f4d70(int i) {
             }
         }
 
-        if ((u32)this->stars[i].orbitTravel < (u32)data_ov002_021000e0[i])
+        if ((u32)this->stars[i].orbitTravel < (u32)sStarStep3OrbitArcs[i])
             return;
 
         if (this->holdOrbit != 0)
@@ -1712,7 +1705,7 @@ void StaffRoll::func_ov002_020f4d70(int i) {
         this->stars[i].heading = 0x8000;
         this->stars[i].phase = 0;
         this->stars[i].loops = 0;
-        this->stars[i].delay = data_ov002_021000f0[i] << 6;
+        this->stars[i].delay = sStarStep3ReturnOrder[i] << 6;
 
         if (this->CountUnlockedCharacters() == 3) {
             if (i == 2)
@@ -1729,16 +1722,16 @@ void StaffRoll::func_ov002_020f4d70(int i) {
 }
 
 /* recovered: the third of the three per-star approach/orbit updaters in this
- * family (func_ov002_020f43cc, func_ov002_020f4a2c, this one), over the same
+ * family (StarStep6FlyInAndOrbit, StarStep4FlyInAndOrbit, this one), over the same
  * stars[] fields: delay, phase, x/y, heading, speed, targetX/targetY,
  * radius, angSpeed, orbitTravel.
  *
- * Differences from func_ov002_020f4a2c, each visible in the bytes: the speed
+ * Differences from StarStep4FlyInAndOrbit, each visible in the bytes: the speed
  * clamp works from the +0x2000 side (`cmp #0x2000 / subge #0x120`), the
  * arrived stars orbit with the heading ADDED to the angular speed, the
- * re-arm loop reads data_ov002_021000d0 and has no unlock-count==3 case.
+ * re-arm loop reads sStarStep2ArrivalHeadings and has no unlock-count==3 case.
  */
-void StaffRoll::func_ov002_020f5010(int i) {
+void StaffRoll::StarStep2FlyInAndOrbit(int i) {
     int idx, dx, dy;
     unsigned short ang;
     unsigned short target;
@@ -1832,14 +1825,14 @@ void StaffRoll::func_ov002_020f5010(int i) {
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
                 this->stars[j].radius = 0x38000;
-                this->stars[j].heading = data_ov002_021000d0[j];
+                this->stars[j].heading = sStarStep2ArrivalHeadings[j];
                 this->stars[j].orbitTravel = 0;
             }
         }
     }
 }
 
-void StaffRoll::func_ov002_020f5328(int i) {
+void StaffRoll::StarStep1OrbitAndLeave(int i) {
 
     if (this->stars[i].phase == 0) {
         int idx;
@@ -1867,7 +1860,7 @@ void StaffRoll::func_ov002_020f5328(int i) {
                 this->stars[i].angSpeed = 0x200;
         }
 
-        if ((unsigned int)this->stars[i].orbitTravel < (unsigned int)data_ov002_02100150[i])
+        if ((unsigned int)this->stars[i].orbitTravel < (unsigned int)sStarStep1OrbitArcs[i])
             return;
         if (this->holdOrbit != 0)
             return;
@@ -1900,7 +1893,7 @@ void StaffRoll::func_ov002_020f5328(int i) {
         this->stars[i].phase = 0;
         this->stars[i].radius = 0x38000;
         this->stars[i].heading = 0;
-        this->stars[i].delay = (unsigned short)(data_ov002_02100160[i] << 6);
+        this->stars[i].delay = (unsigned short)(sStarStep1ReturnOrder[i] << 6);
         this->stars[i].x = -0x10000;
         this->stars[i].y = 0;
         this->stars[i].angSpeed = 0x100;
@@ -1915,7 +1908,7 @@ void StaffRoll::RearmStarOrbit(int i) {
         return;
     this->stars[i].step++;
     this->stars[i].radius = 0x38000;
-    this->stars[i].heading = data_ov002_021000d8[i];
+    this->stars[i].heading = sStarOrbitStartHeadings[i];
     this->stars[i].phase = 0;
     this->stars[i].loops = 0;
     this->stars[i].orbitTravel = 0;
@@ -1926,7 +1919,7 @@ void StaffRoll::RearmStarOrbit(int i) {
 
 void StaffRoll::UpdateStarOrbit(int idx) {
     unsigned char sel = this->stars[idx].step;
-    (this->*data_ov002_02110eec[sel])(idx);
+    (this->*sStarOrbitSteps[sel])(idx);
 }
 
 void StaffRoll::DimStarSparkle(int i) {
@@ -1952,8 +1945,8 @@ void StaffRoll::MoveStarToTarget(int i) {
     this->stars[i].x = this->stars[i].x + this->stars[i].speed;
     this->stars[i].y = this->stars[i].y + this->stars[i].speedY;
 
-    tx = data_ov002_02100190[i * 2];
-    ty = data_ov002_02100190[i * 2 + 1];
+    tx = sStarFlyInTargets[i * 2];
+    ty = sStarFlyInTargets[i * 2 + 1];
     ax = this->stars[i].x >> 12;
     by = this->stars[i].y >> 12;
 
@@ -1991,8 +1984,8 @@ void StaffRoll::StartStarFlyIn(int idx) {
     arr[idx].sparkling = 1;
     arr[idx].visible = 1;
     arr[idx].step++;
-    arr[idx].speed = data_ov002_02100170[idx * 2];
-    arr[idx].speedY = data_ov002_02100170[idx * 2 + 1];
+    arr[idx].speed = sStarFlyInVelocities[idx * 2];
+    arr[idx].speedY = sStarFlyInVelocities[idx * 2 + 1];
     if (idx == 0)
         arr[idx].delay = 0x78;
     else
@@ -2001,7 +1994,7 @@ void StaffRoll::StartStarFlyIn(int idx) {
 
 void StaffRoll::UpdateStarFlyIn(int idx) {
     unsigned char sel = this->stars[idx].step;
-    (this->*data_ov002_02110e64[sel])(idx);
+    (this->*sStarFlyInSteps[sel])(idx);
 }
 
 void StaffRoll::EaseStarSparkle(int i) {
@@ -2037,7 +2030,7 @@ void StaffRoll::UpdateStars() {
     for (i = 0; i < 4; i++) {
         if (this->stars[i].active == 0)
             continue;
-        (this->*data_ov002_02110e7c[this->stars[i].state])(i);
+        (this->*sStarStates[this->stars[i].state])(i);
         this->UpdateStarFrame(i);
         if (this->stars[i].sparkling == 0)
             continue;
@@ -2091,13 +2084,13 @@ void StaffRoll::EndStaffRoll() {
     ShowTheEnd();
 }
 
-void StaffRoll::func_ov002_020f5b7c() {}
+void StaffRoll::EmptyStarCue11() {}
 
-void StaffRoll::func_ov002_020f5b80() {}
+void StaffRoll::EmptyStarCue10() {}
 
-void StaffRoll::func_ov002_020f5b84() {}
+void StaffRoll::EmptyStarCue9() {}
 
-void StaffRoll::func_ov002_020f5b88() {}
+void StaffRoll::EmptyStarCue8() {}
 
 void StaffRoll::SetHoldOrbit() {
     this->holdOrbit = 1;
@@ -2200,9 +2193,9 @@ void StaffRoll::ActivateStars() {
     this->StartBurst();
 }
 
-extern StaffRollCue data_ov002_02110f34[];
+extern StaffRollCue sStarCues[];
 void StaffRoll::SetCue(int idx) {
-    (this->*data_ov002_02110f34[idx])();
+    (this->*sStarCues[idx])();
 }
 
 void StaffRoll::WidenWindowPlaceDolls4() {
@@ -2235,11 +2228,11 @@ void StaffRoll::SetupWindowPlaceDolls0() {
     this->PlaceDolls(0);
 }
 
-void StaffRoll::func_ov002_020f5ed8() {
+void StaffRoll::SetupWindowCue3() {
     this->SetupWindow();
 }
 
-void StaffRoll::func_ov002_020f5ee4() {
+void StaffRoll::SetupWindowCue2() {
     this->SetupWindow();
 }
 
@@ -2247,14 +2240,14 @@ void StaffRoll::OpenWindowCue() {
     this->StartOpenWindow();
 }
 
-/* LoadFontCue @ 0x20f5efc (ov002) -- tail-call veneer to LoadFont (0x201fcd4) with r0=0.
+/* LoadFontCue -- tail-call veneer to LoadFont with r0=0.
  */
 void StaffRoll::LoadFontCue() {
     LoadFont(0);
 }
 
 void StaffRoll::ApplyCue(int idx) {
-    (this->*data_ov002_02110f9c[idx])();
+    (this->*sWindowCues[idx])();
     this->StartCredit(idx);
 }
 
@@ -2648,7 +2641,7 @@ inline unsigned int inline_fn(unsigned int value) {
 }
 }
 
-int daDemo_c::func_ov002_020f6c60(void *src, int first, int last) {
+int daDemo_c::FlyFromCamera(void *src, int first, int last) {
     u8 *flag = (u8 *)src;
     Vector3 v;
     if (first == gKuppaScriptFrame) {
@@ -2661,9 +2654,9 @@ int daDemo_c::func_ov002_020f6c60(void *src, int first, int last) {
         if (first > 0x2bc) {
             this->mPos.y -= 0x96000;
         }
-        if (first != data_ov002_0210b614) {
+        if (first != sLastCameraFlightSoundFrame) {
             func_0201267c(0x6a, &this->mCamSpacePos);
-            data_ov002_0210b614 = first;
+            sLastCameraFlightSoundFrame = first;
         }
     }
     if (last == gKuppaScriptFrame) {
@@ -2676,10 +2669,10 @@ int daDemo_c::func_ov002_020f6c60(void *src, int first, int last) {
         static __attribute__((aligned(8))) Vector3 sLookTarget(0xffdd6000, 0xbe4000, 0x2ae000);
         SteerTowardPoint(&sLookTarget, 0x20);
     } else {
-        /* data_ov002_0210b958 is a statically initialized .data VecFx32 (a
+        /* sCameraFlightViewTarget is a statically initialized .data VecFx32 (a
          Vector3, which declares constructors, would be built by __sinit
          instead); MtxStack.h's MTX_MultVec43 takes the SDK's VecFx32. */
-        MTX_MultVec43(&data_ov002_0210b958, &gInvViewMtx, &v);
+        MTX_MultVec43(&sCameraFlightViewTarget, &gInvViewMtx, &v);
         Vec3_LslInPlace(&v, 3);
         SteerTowardPoint(&v, 8);
     }
@@ -2940,7 +2933,7 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     return 1;
 }
 
-int daDemo_c::func_ov002_020f7780(void *unused, int mode)
+int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
 {
     dCamera_c *cam = gCamera;
 
@@ -2953,9 +2946,9 @@ int daDemo_c::func_ov002_020f7780(void *unused, int mode)
         {
             Vector3 v;
             unsigned char idx;
-            v.x = data_ov002_0210b970[0];
-            v.y = data_ov002_0210b970[1];
-            v.z = data_ov002_0210b970[2];
+            v.x = sFlyOutCameraOffset[0];
+            v.y = sFlyOutCameraOffset[1];
+            v.z = sFlyOutCameraOffset[2];
 
             idx = gLocalPlayerId;
             {
@@ -3017,7 +3010,7 @@ int daDemo_c::func_ov002_020f7780(void *unused, int mode)
     return 1;
 }
 
-/* Script handler 1: turns the actor around a fixed centre (data_ov002_0210b964)
+/* Script handler 1: turns the actor around a fixed centre (sOrbitCenter)
  * with Vec3_RotateYAndTranslate, the yaw mPrevAngle.y growing 0x200 a frame and
  * the radius mMagnitude easing to 0x64000, bobbing it by the cosine of mPhase
  */
@@ -3045,13 +3038,13 @@ int daDemo_c::UpdateOrbit(void *unused, int mode) {
 
         ApproachAngle(&this->mAngle.y, (short)(this->mPrevAngle.y + 0x8000), 4, 0x4000, 0);
 
-        data_ov002_02110ddc[2] = this->mMagnitude;
-        v.x = data_ov002_0210b964[0];
-        v.y = data_ov002_0210b964[1];
-        v.z = data_ov002_0210b964[2];
-        w.x = data_ov002_02110ddc[0];
-        w.y = data_ov002_02110ddc[1];
-        w.z = data_ov002_02110ddc[2];
+        sOrbitOffset[2] = this->mMagnitude;
+        v.x = sOrbitCenter[0];
+        v.y = sOrbitCenter[1];
+        v.z = sOrbitCenter[2];
+        w.x = sOrbitOffset[0];
+        w.y = sOrbitOffset[1];
+        w.z = sOrbitOffset[2];
         Vec3_RotateYAndTranslate(&this->mPos, &v, this->mPrevAngle.y, &w);
 
         h = (unsigned short)this->mPhase;
@@ -3127,7 +3120,7 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
     static PMF3 sCommandTable[24] = {
         (PMF3)&daDemo_c::MoveAlongSplines,       /* 0 */
         (PMF3)&daDemo_c::UpdateOrbit,            /* 1 */
-        (PMF3)&daDemo_c::func_ov002_020f7780,    /* 2 */
+        (PMF3)&daDemo_c::FlyOutBehindPlayer,    /* 2 */
         (PMF3)&daDemo_c::UpdateViewSpaceSlide,   /* 3 */
         (PMF3)&daDemo_c::UpdateViewSpaceMessage, /* 4 */
         (PMF3)&daDemo_c::UpdateRiseOrSink,       /* 5 */
@@ -3136,7 +3129,7 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
         (PMF3)&daDemo_c::UpdateDescent,          /* 8 */
         (PMF3)&daDemo_c::DisableRenderClip,      /* 9 */
         (PMF3)&daDemo_c::PlaceFromRecord,        /* 10 */
-        (PMF3)&daDemo_c::func_ov002_020f6c60,    /* 11 */
+        (PMF3)&daDemo_c::FlyFromCamera,    /* 11 */
         (PMF3)&daDemo_c::PlayAnimationEntry,     /* 12 */
         (PMF3)&daDemo_c::SetOpacity,             /* 13 */
         (PMF3)&daDemo_c::SetPoseFromRecord,      /* 14 */
@@ -3176,9 +3169,6 @@ void daDemo_c::OnPendingDestroy()
 
 int daDemo_c::Render() {
     if (param1 == 0x19) {
-        /* Draw the model three times: copy INV_VIEW_MATRIX_ASR_3 into its
-           mat4x3, then for each entry of data_ov002_0210bb7c overwrite the
-           translation and render. */
         struct {
             Matrix4x3 *p;
             Matrix4x3 *cur;
@@ -3218,7 +3208,7 @@ int daDemo_c::Behavior()
 {
     Vector3 v;
     Vector3 asr;
-    /* Kept (#821 r84): v filled from mPos directly, as a struct copy, via a
+    /* Kept: v filled from mPos directly, as a struct copy, via a
        block-scoped Vector3(x, y + 0x96000, z), or with the sum in yy -> DIFF. */
     u32 t;
     t = this->param1;
@@ -3291,7 +3281,7 @@ int daDemo_c::InitResources()
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->LoadFiles(&data_ov085_0213074c, 1, data_ov002_0210b60c, 1, 1, data_ov002_0210b608,
+                ->LoadFiles(&gCJugemModelFile, 1, sDemoLakituAnimList, 1, 1, sDemoLakituTexSeqList,
                             -1) == 0)
             return 0;
     } else if (param1 == 0x13) {
@@ -3301,24 +3291,24 @@ int daDemo_c::InitResources()
         t = (gGameMode == 2);
         if (t == 0) {
             if (((anmModel_c *)this->mAnmModel)
-                    ->LoadFiles(&data_ov002_02110b98, 1, data_ov002_0210b610, 1, 1,
-                                data_ov002_0210b600, 0x16) == 0)
+                    ->LoadFiles(&gDemoPeachHighModelFile, 1, sDemoPeachOpeningAnimList, 1, 1,
+                                sDemoPeachOpeningTexSeqList, 0x16) == 0)
                 return 0;
         } else {
             if (((anmModel_c *)this->mAnmModel)
-                    ->LoadFiles(&data_ov002_02110c18, 0xD, data_ov002_0210bcf0, 1, 0xD,
+                    ->LoadFiles(&gDemoPeachLowModelFile, 0xD, data_ov002_0210bcf0, 1, 0xD,
                                 data_ov002_0210bd24, 0x16) == 0)
                 return 0;
         }
     } else if (param1 >= 0x14 && param1 <= 0x16) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b70, -1) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPipeModelFile, -1) == 0)
             return 0;
     } else if (param1 == 0x17) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b50, 0x19) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPeachLetterModelFile, 0x19) == 0)
             return 0;
     } else if (param1 == 0x18) {
         this->mModel = new simpleModel_c;
@@ -3328,14 +3318,14 @@ int daDemo_c::InitResources()
     } else if (param1 == 0x19) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b78, 0x13) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoCloudModelFile, 0x13) == 0)
             return 0;
     } else if (param1 >= 0x1A && param1 <= 0x2D) {
         this->mAnmModel = new anmModel_c;
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->LoadFiles(&data_ov009_02113c20, 1, data_ov002_0210b604, 0, 0, 0, -1) == 0)
+                ->LoadFiles(&gBirdModelFile, 1, sDemoBirdAnimList, 0, 0, 0, -1) == 0)
             return 0;
     }
     mScale.x = 0x1000;
@@ -3344,89 +3334,80 @@ int daDemo_c::InitResources()
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daDemo_c through RTTI,
- * allocation size, vtable identity, and the DEMO registry profile; later EAD
- * lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: CutsceneObject_Spawn.
- *
- * `new daDemo_c` is the whole sequence the loose factory spelled by hand:
+/* `new daDemo_c` is the whole sequence the loose factory spelled by hand:
  * fBase_c::operator new(0x104), dActor_c's base constructor, then the vptr
  * store. */
 daDemo_c *daDemo_c_classInit(void) {
     return new daDemo_c;
 }
 
-/* _ZThn80_N8daDemo_c10anmModel_cD0Ev / D1Ev have no source body. They are
- * the non-virtual this-adjustments ~anmModel_c emits for the
- * dExtFrameCtrl_c base at +0x50, and they sort after the vtables so they
- * close .text at 0x020f8838 and 0x020f8848. */
 
 /* File handles and the ten state tables. mwcc emits __sinit_d_a_demo.cpp
    from these definitions: constructors in retail order, then the
    pointer-to-member copies. */
 extern "C" {
 
-OamAttr data_ov002_0210b658[1] = {{0x20f0, 0x81f0, 0x0100, 0xffff}};
-OamAttr data_ov002_0210b6e8[1] = {{0x20f0, 0x81f0, 0x0118, 0xffff}};
-OamAttr data_ov002_0210b768[1] = {{0x00f8, 0x41f8, 0x701e, 0xffff}};
-OamAttr data_ov002_0210b868[1] = {{0x00f8, 0x41f8, 0x705e, 0xffff}};
+OamAttr sStarSprite0[1] = {{0x20f0, 0x81f0, 0x0100, 0xffff}};
+OamAttr sStarSprite3[1] = {{0x20f0, 0x81f0, 0x0118, 0xffff}};
+OamAttr sSparkleSprite0[1] = {{0x00f8, 0x41f8, 0x701e, 0xffff}};
+OamAttr sSparkleSprite1[1] = {{0x00f8, 0x41f8, 0x705e, 0xffff}};
 }
 
-struct OamAttr *data_ov002_0210b6a8[2] = {data_ov002_0210b768, data_ov002_0210b868};
+struct OamAttr *sSparkleSprites[2] = {sSparkleSprite0, sSparkleSprite1};
 extern "C" {
 
-ModelFile data_ov002_02110b50(0x49b);
-ModelFile data_ov002_02110b98(0x3ef);
-ModelFile data_ov002_02110c18(0x3f3);
-AnimFile data_ov002_02110bf8(0x3f4);
-AnimFile data_ov002_02110c10(0x3d6);
-AnimFile data_ov002_02110bd0(0x3da);
-AnimFile data_ov002_02110b28(0x3ea);
-AnimFile data_ov002_02110bf0(0x3e0);
-AnimFile data_ov002_02110b68(0x3e2);
-AnimFile data_ov002_02110ba0(0x3e4);
-AnimFile data_ov002_02110bb0(0x3dc);
-AnimFile data_ov002_02110b48(0x3de);
-AnimFile data_ov002_02110b30(0x3e6);
-AnimFile data_ov002_02110be8(0x3d8);
-AnimFile data_ov002_02110c08(0x3e8);
-AnimFile data_ov002_02110c00(0x3ec);
-AnimFile data_ov002_02110bd8(0x3ed);
-TexSeqFile data_ov002_02110b60(0x3d7);
-TexSeqFile data_ov002_02110be0(0x3d9);
-TexSeqFile data_ov002_02110b90(0x3db);
-TexSeqFile data_ov002_02110bc0(0x3dd);
-TexSeqFile data_ov002_02110b80(0x3df);
-TexSeqFile data_ov002_02110b88(0x3e1);
-TexSeqFile data_ov002_02110b38(0x3e3);
-TexSeqFile data_ov002_02110ba8(0x3e5);
-TexSeqFile data_ov002_02110b20(0x3e7);
-TexSeqFile data_ov002_02110b40(0x3e9);
-TexSeqFile data_ov002_02110b58(0x3eb);
-TexSeqFile data_ov002_02110bb8(0x3ee);
-TexSeqFile data_ov002_02110b10(0x3f5);
-TexSeqFile data_ov002_02110bc8(0x3f8);
-TexSeqFile data_ov002_02110b18(0x3fa);
-ModelFile data_ov002_02110b70(0x461);
-ModelFile data_ov002_02110b78(0x475);
+ModelFile gDemoPeachLetterModelFile(ASSET_PEACH_LETTER_US_BMD);
+ModelFile gDemoPeachHighModelFile(ASSET_PEACH_HIGH_BMD);
+ModelFile gDemoPeachLowModelFile(ASSET_PEACH_LOW_BMD);
+AnimFile gDemoPeachOpeningWaitAnimationFile(ASSET_PEACH_OP_WAIT_BCA);
+AnimFile gDemoPeachEndingEnterWaitAnimationFile(ASSET_PEACH_ED_ENTER_WAIT_BCA);
+AnimFile gDemoPeachEndingLandingAnimationFile(ASSET_PEACH_ED_LANDING_BCA);
+AnimFile gDemoPeachEndingWaitAnimationFile(ASSET_PEACH_ED_WAIT_BCA);
+AnimFile gDemoPeachEndingLookAboutAnimationFile(ASSET_PEACH_ED_LOOK_ABOUT_BCA);
+AnimFile gDemoPeachEndingNoticeMarioAnimationFile(ASSET_PEACH_ED_NOTICE_MARIO_BCA);
+AnimFile gDemoPeachEndingNoticeYoshiAnimationFile(ASSET_PEACH_ED_NOTICE_YOSHI_BCA);
+AnimFile gDemoPeachEndingLookupAnimationFile(ASSET_PEACH_ED_LOOKUP_BCA);
+AnimFile gDemoPeachEndingLookupToWaitAnimationFile(ASSET_PEACH_ED_LOOKUP_TO_WAIT_BCA);
+AnimFile gDemoPeachEndingStepUpAnimationFile(ASSET_PEACH_ED_STEP_UP_BCA);
+AnimFile gDemoPeachEndingKissAnimationFile(ASSET_PEACH_ED_KISS_BCA);
+AnimFile gDemoPeachEndingTurnAnimationFile(ASSET_PEACH_ED_TURN_BCA);
+AnimFile gDemoPeachEndingWalkAnimationFile(ASSET_PEACH_ED_WALK_BCA);
+AnimFile gDemoPeachEndingWaveAnimationFile(ASSET_PEACH_ED_WAVE_BCA);
+TexSeqFile gDemoPeachEndingEnterWaitTextureSequenceFile(ASSET_PEACH_ED_ENTER_WAIT_BTP);
+TexSeqFile gDemoPeachEndingKissTextureSequenceFile(ASSET_PEACH_ED_KISS_BTP);
+TexSeqFile gDemoPeachEndingLandingTextureSequenceFile(ASSET_PEACH_ED_LANDING_BTP);
+TexSeqFile gDemoPeachEndingLookupTextureSequenceFile(ASSET_PEACH_ED_LOOKUP_BTP);
+TexSeqFile gDemoPeachEndingLookupToWaitTextureSequenceFile(ASSET_PEACH_ED_LOOKUP_TO_WAIT_BTP);
+TexSeqFile gDemoPeachEndingLookAboutTextureSequenceFile(ASSET_PEACH_ED_LOOK_ABOUT_BTP);
+TexSeqFile gDemoPeachEndingNoticeMarioTextureSequenceFile(ASSET_PEACH_ED_NOTICE_MARIO_BTP);
+TexSeqFile gDemoPeachEndingNoticeYoshiTextureSequenceFile(ASSET_PEACH_ED_NOTICE_YOSHI_BTP);
+TexSeqFile gDemoPeachEndingStepUpTextureSequenceFile(ASSET_PEACH_ED_STEP_UP_BTP);
+TexSeqFile gDemoPeachEndingTurnTextureSequenceFile(ASSET_PEACH_ED_TURN_BTP);
+TexSeqFile gDemoPeachEndingWaitTextureSequenceFile(ASSET_PEACH_ED_WAIT_BTP);
+TexSeqFile gDemoPeachEndingWaveTextureSequenceFile(ASSET_PEACH_ED_WAVE_BTP);
+TexSeqFile gDemoPeachOpeningWinkTextureSequenceFile(ASSET_PEACH_OP_WINK_BTP);
+TexSeqFile gDemoPeachWaitTextureSequenceFile(ASSET_PEACH_WAIT_BTP);
+TexSeqFile gDemoPeachWalkTextureSequenceFile(ASSET_PEACH_WALK_BTP);
+ModelFile gDemoPipeModelFile(ASSET_OBJ_DOKAN_BMD);
+ModelFile gDemoCloudModelFile(ASSET_OBJ_KUMO_BMD);
 
 /* One-entry file lists InitResources hands to anmModel_c::LoadFiles:
-   the BCA list and the BTP list for param1 0x12 (0x0210b60c, 0x0210b608) and
-   0x13 (0x0210b610, 0x0210b600), and the BCA list for 0x1a..0x2d. */
-SharedFilePtr *data_ov002_0210b600[1] = {&data_ov002_02110b10};
-SharedFilePtr *data_ov002_0210b604[1] = {&data_ov009_02113c28};
-SharedFilePtr *data_ov002_0210b608[1] = {&data_ov085_0213073c};
-SharedFilePtr *data_ov002_0210b60c[1] = {&data_ov085_02130744};
-SharedFilePtr *data_ov002_0210b610[1] = {&data_ov002_02110bf8};
-/* The last cue time func_ov002_020f6c60 played sound 0x6a for. */
-int data_ov002_0210b614 = -1;
-OamAttr data_ov002_0210b630[1] = {{0x20f0, 0x81f0, 0x0108, 0xffff}};
-OamAttr data_ov002_0210b638[1] = {{0x20f0, 0x81f0, 0x0110, 0xffff}};
+   the BCA list and the BTP list for param1 0x12 and
+   0x13, and the BCA list for 0x1a..0x2d. */
+SharedFilePtr *sDemoPeachOpeningTexSeqList[1] = {&gDemoPeachOpeningWinkTextureSequenceFile};
+SharedFilePtr *sDemoBirdAnimList[1] = {&gBirdFlyAnimationFile};
+SharedFilePtr *sDemoLakituTexSeqList[1] = {&gCJugemWaitCTextureSequenceFile};
+SharedFilePtr *sDemoLakituAnimList[1] = {&gCJugemWaitAnimationFile};
+SharedFilePtr *sDemoPeachOpeningAnimList[1] = {&gDemoPeachOpeningWaitAnimationFile};
+/* The last cue time FlyFromCamera played sound 0x6a for. */
+int sLastCameraFlightSoundFrame = -1;
+OamAttr sStarSprite1[1] = {{0x20f0, 0x81f0, 0x0108, 0xffff}};
+OamAttr sStarSprite2[1] = {{0x20f0, 0x81f0, 0x0110, 0xffff}};
 
-StaffRollCue data_ov002_02110f9c[22] = {&StaffRoll::LoadFontCue,
+StaffRollCue sWindowCues[22] = {&StaffRoll::LoadFontCue,
                                         &StaffRoll::OpenWindowCue,
-                                        &StaffRoll::func_ov002_020f5ee4,
-                                        &StaffRoll::func_ov002_020f5ed8,
+                                        &StaffRoll::SetupWindowCue2,
+                                        &StaffRoll::SetupWindowCue3,
                                         &StaffRoll::SetupWindowPlaceDolls0,
                                         &StaffRoll::SetupWindowPlaceDolls1,
                                         &StaffRoll::SetupWindowPlaceDolls1,
@@ -3445,113 +3426,113 @@ StaffRollCue data_ov002_02110f9c[22] = {&StaffRoll::LoadFontCue,
                                         &StaffRoll::SetupWindowPlaceDolls4,
                                         &StaffRoll::SetupWindowPlaceDolls4,
                                         &StaffRoll::WidenWindowPlaceDolls4};
-StaffRollCue data_ov002_02110f34[13] = {
+StaffRollCue sStarCues[13] = {
     &StaffRoll::ActivateStars,       &StaffRoll::CenterStar0,
     &StaffRoll::CenterStar1,         &StaffRoll::CenterStar2,
     &StaffRoll::CenterStar3,         &StaffRoll::HoldStarFrames,
     &StaffRoll::OrbitActiveStars,    &StaffRoll::SetHoldOrbit,
-    &StaffRoll::func_ov002_020f5b88, &StaffRoll::func_ov002_020f5b84,
-    &StaffRoll::func_ov002_020f5b80, &StaffRoll::func_ov002_020f5b7c,
+    &StaffRoll::EmptyStarCue8, &StaffRoll::EmptyStarCue9,
+    &StaffRoll::EmptyStarCue10, &StaffRoll::EmptyStarCue11,
     &StaffRoll::EndStaffRoll};
-StaffRollStep data_ov002_02110e7c[4] = {&StaffRoll::EaseStarSparkle, &StaffRoll::UpdateStarFlyIn,
+StaffRollStep sStarStates[4] = {&StaffRoll::EaseStarSparkle, &StaffRoll::UpdateStarFlyIn,
                                         &StaffRoll::UpdateStarOrbit, &StaffRoll::UpdateStarSwoop};
-StaffRollStep data_ov002_02110e64[3] = {&StaffRoll::StartStarFlyIn, &StaffRoll::MoveStarToTarget,
+StaffRollStep sStarFlyInSteps[3] = {&StaffRoll::StartStarFlyIn, &StaffRoll::MoveStarToTarget,
                                         &StaffRoll::DimStarSparkle};
-StaffRollStep data_ov002_02110eec[9] = {
-    &StaffRoll::RearmStarOrbit,      &StaffRoll::func_ov002_020f5328,
-    &StaffRoll::func_ov002_020f5010, &StaffRoll::func_ov002_020f4d70,
-    &StaffRoll::func_ov002_020f4a2c, &StaffRoll::func_ov002_020f4710,
-    &StaffRoll::func_ov002_020f43cc, &StaffRoll::func_ov002_020f40fc,
-    &StaffRoll::func_ov002_020f3de4};
-StaffRollStep data_ov002_02110e34[3] = {&StaffRoll::StartStarSwoop, &StaffRoll::FlyStarToTarget,
+StaffRollStep sStarOrbitSteps[9] = {
+    &StaffRoll::RearmStarOrbit,      &StaffRoll::StarStep1OrbitAndLeave,
+    &StaffRoll::StarStep2FlyInAndOrbit, &StaffRoll::StarStep3OrbitAndLeave,
+    &StaffRoll::StarStep4FlyInAndOrbit, &StaffRoll::StarStep5OrbitAndLeave,
+    &StaffRoll::StarStep6FlyInAndOrbit, &StaffRoll::StarStep7OrbitAndLeave,
+    &StaffRoll::StarStep8FlyInAndOrbit};
+StaffRollStep sStarSwoopSteps[3] = {&StaffRoll::StartStarSwoop, &StaffRoll::FlyStarToTarget,
                                         &StaffRoll::OrbitStarAtSwoopEnd};
-StaffRollStep data_ov002_02110e4c[3] = {&StaffRoll::ResetWindowStep, &StaffRoll::UpdateOpenWindow,
+StaffRollStep sWindowSteps[3] = {&StaffRoll::ResetWindowStep, &StaffRoll::UpdateOpenWindow,
                                         &StaffRoll::UpdateWidenWindow};
-StaffRollStep data_ov002_02110e9c[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
+StaffRollStep sOpenWindowSteps[4] = {&StaffRoll::BeginOpenWindow, &StaffRoll::GrowWindow,
                                         &StaffRoll::ShrinkWindowTop,
                                         &StaffRoll::ShrinkWindowTopUnused};
-StaffRollStep data_ov002_02110e24[2] = {&StaffRoll::SetupWidenWindow, &StaffRoll::WidenWindow};
-StaffRollStep data_ov002_02110ebc[6] = {
+StaffRollStep sWidenWindowSteps[2] = {&StaffRoll::SetupWidenWindow, &StaffRoll::WidenWindow};
+StaffRollStep sCreditSteps[6] = {
     &StaffRoll::WaitCreditStart, &StaffRoll::WaitCreditBeforeFadeOut, &StaffRoll::FadeOutCredit,
     &StaffRoll::FadeInCredit,    &StaffRoll::WaitCreditBeforeFinish,  &StaffRoll::FinishCredit};
 }
 
-/* Initialized data this file is the only complete referrer for.  The three
- * data_ov002_021001b0/200/250 tables are per-language doll placements: five
- * (x, y, priority, frame) rows, the x/y biased by 0xe0/0x66 where they are
- * used.  data_ov002_0210b97c selects one by language (CountUnlockedCharacters - 2).
- * data_ov002_0210b988 selects the four "THE END" text sprite lists, one per
- * language group, each terminated by attr3 == 0xffff. */
-const unsigned short data_ov002_021000b8[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short data_ov002_021000c0[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short data_ov002_021000c8[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short data_ov002_021000d0[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const unsigned short data_ov002_021000d8[4] = {0xc000, 0x4000, 0x8000, 0x0};
-const int data_ov002_021000e0[4] = {0x8000, 0x10000, 0xc000, 0x14000};
-const int data_ov002_021000f0[4] = {0, 2, 3, 1};
-const int data_ov002_02100100[4] = {0xc000, 0xc000, 0x10000, 0x10000};
-const int data_ov002_02100110[4] = {0, 2, 3, 1};
-const int data_ov002_02100120[4] = {0x8000, 0x10000, 0x14000, 0xc000};
-const int data_ov002_02100130[4] = {0, 2, 1, 3};
-const int data_ov002_02100140[4] = {45, 30, 15, 0};
-const int data_ov002_02100150[4] = {0xc000, 0xc000, 0x10000, 0x10000};
-const int data_ov002_02100160[4] = {0, 2, 1, 3};
-const int data_ov002_02100170[8] = {0x0, -0x1000, 0x0, 0x1000, -0x1000, 0x0, 0x1000, 0x0};
-const int data_ov002_02100190[8] = {128, 40, 128, 152, 72, 96, 184, 96};
-const int data_ov002_021001b0[20] = {
+/* Star routine tables, indexed by star (0..3). Headings and orbit arcs are
+ * in binary angle units (0x10000 is a full turn); a return order becomes a
+ * delay of order * 64 frames.
+ * sDollLayout*Characters hold five (x, y, priority, frame) rows, x and y
+ * relative to (0xe0, 0x66); PlaceDolls picks one by how many characters
+ * are unlocked. Each "THE END" sprite list ends with attr3 == 0xffff. */
+const unsigned short sStarStep6ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
+const unsigned short sStarStep8ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
+const unsigned short sStarStep4ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
+const unsigned short sStarStep2ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
+const unsigned short sStarOrbitStartHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
+const int sStarStep3OrbitArcs[4] = {0x8000, 0x10000, 0xc000, 0x14000};
+const int sStarStep3ReturnOrder[4] = {0, 2, 3, 1};
+const int sStarStep5OrbitArcs[4] = {0xc000, 0xc000, 0x10000, 0x10000};
+const int sStarStep5ReturnOrder[4] = {0, 2, 3, 1};
+const int sStarStep7OrbitArcs[4] = {0x8000, 0x10000, 0x14000, 0xc000};
+const int sStarStep7ReturnOrder[4] = {0, 2, 1, 3};
+const int sStarBurstTimes[4] = {45, 30, 15, 0};
+const int sStarStep1OrbitArcs[4] = {0xc000, 0xc000, 0x10000, 0x10000};
+const int sStarStep1ReturnOrder[4] = {0, 2, 1, 3};
+const int sStarFlyInVelocities[8] = {0x0, -0x1000, 0x0, 0x1000, -0x1000, 0x0, 0x1000, 0x0};
+const int sStarFlyInTargets[8] = {128, 40, 128, 152, 72, 96, 184, 96};
+const int sDollLayout2Characters[20] = {
     -19, 36, 1, 0, 19, 36, 1, 2, 0, 36, 1, 4, 0, 36, 1, 6, 0, 36, 1, 8,
 };
-const int data_ov002_02100200[20] = {
+const int sDollLayout3Characters[20] = {
     -21, 32, 2, 0, 10, 40, 1, 2, 22, 32, 2, 4, 22, 32, 2, 6, -6, 41, 1, 8,
 };
-const int data_ov002_02100250[20] = {
+const int sDollLayout4Characters[20] = {
     -12, 40, 1, 0, 11, 40, 1, 2, 23, 32, 2, 4, -24, 32, 2, 6, 0, 32, 2, 8,
 };
 /* Staff-roll star tile column for frame 0..31: 0..15 then back to 0. */
-const int data_ov002_021002a0[32] = {
+const int sStarFrameTiles[32] = {
     0,  1,  2,  3,  4,  5,  6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5,  4,  3,  2,  1,  0,
 };
-VecFx32 data_ov002_0210b958 = {-0x29dc00, 0x0, -0x650c00};
-int data_ov002_0210b964[3] = {-0x468000, 0x230000, 0x1a08000};
-int data_ov002_0210b970[3] = {-0x64000, 0x64000, -0x12c000};
-const int *data_ov002_0210b97c[3] = {
-    data_ov002_021001b0,
-    data_ov002_02100200,
-    data_ov002_02100250,
+VecFx32 sCameraFlightViewTarget = {-0x29dc00, 0x0, -0x650c00};
+int sOrbitCenter[3] = {-0x468000, 0x230000, 0x1a08000};
+int sFlyOutCameraOffset[3] = {-0x64000, 0x64000, -0x12c000};
+const int *sDollLayoutByCharacterCount[3] = {
+    sDollLayout2Characters,
+    sDollLayout3Characters,
+    sDollLayout4Characters,
 };
-OamAttr data_ov002_0210b9cc[3] = {
+OamAttr sTheEndSpritesFrenchSpanish[3] = {
     {0x00f0, 0x81df, 0x1019, 0x0000},
     {0x80f0, 0x81f8, 0x101d, 0x0000},
     {0x00f0, 0x8000, 0x1011, 0xffff},
 };
-OamAttr data_ov002_0210ba7c[4] = {
+OamAttr sTheEndSpritesGerman[4] = {
     {0x00f0, 0x81d1, 0x100d, 0x0000},
     {0x00f0, 0x81e5, 0x1011, 0x0000},
     {0x00f0, 0x81fa, 0x1015, 0x0000},
     {0x00f0, 0x800f, 0x100d, 0xffff},
 };
-OamAttr data_ov002_0210ba9c[4] = {
+OamAttr sTheEndSpritesItalian[4] = {
     {0x00f0, 0x81d5, 0x1019, 0x0000},
     {0x80f0, 0x81ee, 0x101d, 0x0000},
     {0x00f0, 0x81f6, 0x1011, 0x0000},
     {0x00f0, 0x800b, 0x100d, 0xffff},
 };
-OamAttr data_ov002_0210bb5c[4] = {
+OamAttr sTheEndSpritesEnglish[4] = {
     {0x40f8, 0x81cc, 0x0000, 0x0000},
     {0x40f8, 0x81ec, 0x0004, 0x0000},
     {0x40f8, 0x800c, 0x0008, 0x0000},
     {0x80f8, 0x002c, 0x000c, 0xffff},
 };
-OamAttr *data_ov002_0210b988[4] = {
-    data_ov002_0210bb5c,
-    data_ov002_0210ba7c,
-    data_ov002_0210b9cc,
-    data_ov002_0210ba9c,
+OamAttr *sTheEndSpritesByLanguage[4] = {
+    sTheEndSpritesEnglish,
+    sTheEndSpritesGerman,
+    sTheEndSpritesFrenchSpanish,
+    sTheEndSpritesItalian,
 };
-OamAttr *data_ov002_0210b998[4] = {
-    data_ov002_0210b658,
-    data_ov002_0210b630,
-    data_ov002_0210b638,
-    data_ov002_0210b6e8,
+OamAttr *sStarSprites[4] = {
+    sStarSprite0,
+    sStarSprite1,
+    sStarSprite2,
+    sStarSprite3,
 };

@@ -83,7 +83,7 @@ struct SharedFilePtr;
 struct CLPS_Block;
 
 /* The per-leaf resource table both InitResources store into mFileTable (the
- * Thwomp's at data_ov091_02135138, Grindel's at data_ov025_02113814). Shaped
+ * Thwomp's at sDosuneFileTable, Grindel's at sDonkakuFileTable). Shaped
  * from its consumers: Init loads the model/collision files,
  * binds the CLPS block and, when [3] is non-null, the texture animation;
  * CleanupResources releases [0], [1] and [3]; Render animates only when [3]

@@ -31,40 +31,40 @@ int sBscLaneX[2] = {0x58000, 0xa8000};
 
 /* Card sprites: two-OAM lists (the second record's attr3 0xffff ends each),
  * drawn through sBscCardSprites. */
-OamAttr data_ov006_0213fda8[2] = {{0x00e8, 0x81f0, 0x0000, 0x0000},
+OamAttr sBscCardSprite0[2] = {{0x00e8, 0x81f0, 0x0000, 0x0000},
                                   {0x4008, 0x81f0, 0x0080, 0xffff}};
-OamAttr data_ov006_0213fdb8[2] = {{0x80e8, 0x41fc, 0x101e, 0x0000},
+OamAttr sBscCardSprite2[2] = {{0x80e8, 0x41fc, 0x101e, 0x0000},
                                   {0x8008, 0x01fc, 0x109e, 0xffff}};
-OamAttr data_ov006_0213fdc8[2] = {{0x80e8, 0x81f8, 0x100a, 0x0000},
+OamAttr sBscCardSprite3[2] = {{0x80e8, 0x81f8, 0x100a, 0x0000},
                                   {0x0008, 0x41f8, 0x108a, 0xffff}};
-OamAttr data_ov006_0213fdd8[2] = {{0x00e8, 0x81f0, 0x1006, 0x0000},
+OamAttr sBscCardSprite4[2] = {{0x00e8, 0x81f0, 0x1006, 0x0000},
                                   {0x4008, 0x81f0, 0x1086, 0xffff}};
-OamAttr data_ov006_0213fde8[2] = {{0x00e8, 0x81f0, 0x100c, 0x0000},
+OamAttr sBscCardSprite6[2] = {{0x00e8, 0x81f0, 0x100c, 0x0000},
                                   {0x4008, 0x81f0, 0x108c, 0xffff}};
-OamAttr data_ov006_0213fdf8[2] = {{0x80e8, 0x81f8, 0x1016, 0x0000},
+OamAttr sBscCardSprite7[2] = {{0x80e8, 0x81f8, 0x1016, 0x0000},
                                   {0x0008, 0x41f8, 0x1096, 0xffff}};
-OamAttr data_ov006_0213fe08[2] = {{0x00e8, 0x81f0, 0x1012, 0x0000},
+OamAttr sBscCardSprite8[2] = {{0x00e8, 0x81f0, 0x1012, 0x0000},
                                   {0x4008, 0x81f0, 0x1092, 0xffff}};
-OamAttr data_ov006_0213fe18[2] = {{0x80e8, 0x81f8, 0x101c, 0x0000},
+OamAttr sBscCardSprite9[2] = {{0x80e8, 0x81f8, 0x101c, 0x0000},
                                   {0x0008, 0x41f8, 0x109c, 0xffff}};
-OamAttr data_ov006_0213fe28[2] = {{0x00e8, 0x81f0, 0x1018, 0x0000},
+OamAttr sBscCardSprite10[2] = {{0x00e8, 0x81f0, 0x1018, 0x0000},
                                   {0x4008, 0x81f0, 0x1098, 0xffff}};
-OamAttr data_ov006_0213fe38[2] = {{0x80e8, 0x81f8, 0x10c4, 0x0000},
+OamAttr sBscCardSprite11[2] = {{0x80e8, 0x81f8, 0x10c4, 0x0000},
                                   {0x0008, 0x41f8, 0x1144, 0xffff}};
-OamAttr data_ov006_0213fe48[2] = {{0x80e8, 0x81f8, 0x1010, 0x0000},
+OamAttr sBscCardSprite5[2] = {{0x80e8, 0x81f8, 0x1010, 0x0000},
                                   {0x0008, 0x41f8, 0x1090, 0xffff}};
-OamAttr data_ov006_0213fe58[2] = {{0x00e8, 0x81f0, 0x10c0, 0x0000},
+OamAttr sBscCardSprite12[2] = {{0x00e8, 0x81f0, 0x10c0, 0x0000},
                                   {0x4008, 0x81f0, 0x1140, 0xffff}};
-OamAttr data_ov006_0213fe68[2] = {{0x80e8, 0x81f8, 0x0004, 0x0000},
+OamAttr sBscCardSprite1[2] = {{0x80e8, 0x81f8, 0x0004, 0x0000},
                                   {0x0008, 0x41f8, 0x0084, 0xffff}};
 
 /* Sprite list per card animation frame: frames 0..2 are the flip, then two
  * lists for each of the five card values (index frame + value * 2). */
 OamAttr *sBscCardSprites[13] = {
-    data_ov006_0213fda8, data_ov006_0213fe68, data_ov006_0213fdb8, data_ov006_0213fdc8,
-    data_ov006_0213fdd8, data_ov006_0213fe48, data_ov006_0213fde8, data_ov006_0213fdf8,
-    data_ov006_0213fe08, data_ov006_0213fe18, data_ov006_0213fe28, data_ov006_0213fe38,
-    data_ov006_0213fe58,
+    sBscCardSprite0, sBscCardSprite1, sBscCardSprite2, sBscCardSprite3,
+    sBscCardSprite4, sBscCardSprite5, sBscCardSprite6, sBscCardSprite7,
+    sBscCardSprite8, sBscCardSprite9, sBscCardSprite10, sBscCardSprite11,
+    sBscCardSprite12,
 };
 
 /* The state table: one pointer-to-member per state, indexed by mState.

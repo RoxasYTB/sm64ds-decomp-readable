@@ -7,7 +7,7 @@
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "contiguous linker run: 0x2127b34..0x21280d8, 10 function(s): the nine class members (including the ReleaseStar cargo-release helper) from build/tu_map.json (tools/tu_map.py), extended over the zero-gap daObjIceBlock_c_classInit factory tu_map cannot label because it cuts on symbol name. LEFT bound: daGmch_c_classInit ends exactly at 0x02127b34. RIGHT bound: 0x021280d8 is the end of ov081 .text; the .rodata that follows (data_ov081_021280d8) is referenced only from daGmch_c (0x021277d8, 0x02127a70) and is not claimed here.",
+    "contiguous linker run: 0x2127b34..0x21280d8, 10 function(s): the nine class members (including the ReleaseStar cargo-release helper) from build/tu_map.json (tools/tu_map.py), extended over the zero-gap daObjIceBlock_c_classInit factory tu_map cannot label because it cuts on symbol name. LEFT bound: daGmch_c_classInit ends exactly at 0x02127b34. RIGHT bound: 0x021280d8 is the end of ov081 .text; the .rodata that follows (sGamaguchiAnimationFiles) is referenced only from daGmch_c (0x021277d8, 0x02127a70) and is not claimed here.",
     "class label(s): daObjIceBlock_c",
     "module sinit corroboration: 5 sinit(s) / 5 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)"
   ],

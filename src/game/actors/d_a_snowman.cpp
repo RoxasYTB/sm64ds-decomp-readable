@@ -11,9 +11,6 @@
  * The ten state handlers stay address-named: each one is a pointer-to-member
  * in a daSnowman_c::State, and the ROM symbol is the address.
  *
- * .text 0x02124090..0x02125f14, 35 functions. The registry factory
- * daSnowman_c_classInit (0x02125ec0) abuts the rest and is written last.
- *
  * deslop leftovers:
  * - RotateTowardPlayer: naming player mPos.x/.y/.z is 0x190 -> 0x18c.
  * - FindClosestPlayerDist: the same loads are 0xb8 -> 0xb4.
@@ -74,7 +71,7 @@ struct daSnowmanTurnRate {
     s16 band;
     s16 maxStep;
 };
-extern daSnowmanTurnRate data_ov081_021289a4[2];
+extern daSnowmanTurnRate sTurnParams[2];
 extern "C" int AngleDiff(int a, int b);
 /* Sound::Play(3, id, pos) — PlayBank3. This TU calls the wrapper. */
 void func_02012694(unsigned int a, const Vector3 *p);
@@ -83,33 +80,33 @@ void func_02012694(unsigned int a, const Vector3 *p);
 struct SnowmanCylinderOffset {
     fx32 x, y, z;
 };
-extern SnowmanCylinderOffset data_ov081_02128998;
+extern SnowmanCylinderOffset sCylinderOffset;
 extern unsigned char gNumPlayers;
 extern daPly_c *gPlayers[];
 extern union Matrix4x3 gScratchMtx;
 
 typedef char daSnowman_State_size_must_be_0x10[sizeof(daSnowman_c::State) == 0x10 ? 1 : -1];
 
-extern ModelFile data_ov081_02128d90;        /* snowball model, file 0x424 */
-extern ModelFile data_ov081_02128db0;        /* body model, file 0x420 */
+extern ModelFile gSnowBallModelFile;        /* snowball model, file 0x424 */
+extern ModelFile gSnowmanModelModelFile;        /* body model, file 0x420 */
 extern AnimFile gSnowmanWaitAnimationFile;   /* wait, file 0x423 */
-extern AnimFile data_ov081_02128db8;         /* throw, file 0x422 */
-extern AnimFile data_ov081_02128da8;         /* sink, file 0x421 */
+extern AnimFile gSnowmanThrowAnimationFile;         /* throw, file 0x422 */
+extern AnimFile gSnowmanSleepAnimationFile;         /* sink, file 0x421 */
 extern AnimFile gSnowmanJumpStAnimationFile; /* hop start, file 0x41f */
 extern AnimFile gSnowmanJumpEdAnimationFile; /* hop land, file 0x41e */
 
 /* The ten states, by the address of their .bss record, with the handlers
    the static initializer pairs into each as (enter, execute). */
-extern daSnowman_c::State data_ov081_02128e14;   /* 02124ec0, 02124e64: face the player */
-extern daSnowman_c::State data_ov081_02128e24;   /* 0212479c, 021246a0: melt away */
-extern daSnowman_c::State data_ov081_02128e34;   /* 02124dfc, 02124d50: make a snowball */
-extern daSnowman_c::State data_ov081_02128e44;   /* 02124d14, 02124b98: throw it */
-extern daSnowman_c::State data_ov081_02128e54;   /* 0212538c, 02125208: walk the path */
-extern daSnowman_c::State data_ov081_02128e64;   /* 02124b08, 021249f4: sink */
-extern daSnowman_c::State data_ov081_02128e74;   /* 02125200, 021250c8: hop to a node */
-extern daSnowman_c::State data_ov081_02128e84;   /* 02125068, 02125038: wait buried */
-extern daSnowman_c::State data_ov081_02128e94;   /* 0212498c, 02124894: spin and fall */
-extern daSnowman_c::State data_ov081_02128ea4;   /* 02124f7c, 02124f20: rise */
+extern daSnowman_c::State sRotateState;   /* daSnowman_c::StateRotateEnter, daSnowman_c::StateRotateExecute: face the player */
+extern daSnowman_c::State sMeltState;   /* daSnowman_c::StateMeltEnter, daSnowman_c::StateMeltExecute: melt away */
+extern daSnowman_c::State sSpawnSnowballState;   /* daSnowman_c::StateSpawnSnowballEnter, daSnowman_c::StateSpawnSnowballExecute: make a snowball */
+extern daSnowman_c::State sThrowSnowballState;   /* daSnowman_c::StateThrowSnowballEnter, daSnowman_c::StateThrowSnowballExecute: throw it */
+extern daSnowman_c::State sSnowmanWalkState;   /* daSnowman_c::StateWalkEnter, daSnowman_c::StateWalkExecute: walk the path */
+extern daSnowman_c::State sBurrowState;   /* daSnowman_c::StateBurrowEnter, daSnowman_c::StateBurrowExecute: sink */
+extern daSnowman_c::State sHopState;   /* daSnowman_c::StateHopEnter, daSnowman_c::StateHopExecute: hop to a node */
+extern daSnowman_c::State sHideUnhideState;   /* daSnowman_c::StateHideUnhideEnter, daSnowman_c::StateHideUnhideExecute: wait buried */
+extern daSnowman_c::State sDeathState;   /* daSnowman_c::StateDeathEnter, daSnowman_c::StateDeathExecute: spin and fall */
+extern daSnowman_c::State sRiseFromGroundState;   /* daSnowman_c::StateRiseFromGroundEnter, daSnowman_c::StateRiseFromGroundExecute: rise */
 
 /* The touch handler tests the toucher's actor id as a 0/1 value. */
 static inline int IsPlayer(dActor_c *a) {
@@ -182,8 +179,8 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
     ang = Vec3_HorzAngle(&this->mPos, &v);
 
     /* Both rows in the ROM are 1, 0x1000, 0x1000; idx still selects one. */
-    ApproachAngle(&this->mPrevAngle.y, ang, data_ov081_021289a4[idx].divisor,
-                  data_ov081_021289a4[idx].band, data_ov081_021289a4[idx].maxStep);
+    ApproachAngle(&this->mPrevAngle.y, ang, sTurnParams[idx].divisor,
+                  sTurnParams[idx].band, sTurnParams[idx].maxStep);
 
     if (idx != 1) {
         this->mInitAngleY = 0;
@@ -196,7 +193,7 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
             this->mTimer++;
             if (this->mTimer > 40) {
                 this->mStep = this->mAngle.y - ang;
-                SetState(&data_ov081_02128e94);
+                SetState(&sDeathState);
                 return;
             }
         }
@@ -205,17 +202,17 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
         ApproachAngle(&this->mInitAngleY, 0, 1, 0x500, 0x500);
     }
 
-    ApproachAngle(&this->mAngle.x, this->mInitAngleY, data_ov081_021289a4[idx].divisor,
-                  data_ov081_021289a4[idx].band, data_ov081_021289a4[idx].maxStep);
+    ApproachAngle(&this->mAngle.x, this->mInitAngleY, sTurnParams[idx].divisor,
+                  sTurnParams[idx].band, sTurnParams[idx].maxStep);
     this->mAngle.y = this->mPrevAngle.y;
 }
 
 /* Reacts to whatever the collision cylinder touched this frame. */
 void daSnowman_c::CheckAttacks() {
     Vector3 v;
-    v.x = data_ov081_02128998.x;
-    v.y = data_ov081_02128998.y;
-    v.z = data_ov081_02128998.z;
+    v.x = sCylinderOffset.x;
+    v.y = sCylinderOffset.y;
+    v.z = sCylinderOffset.z;
     this->mdCcAcPos_c.SetPosRelativeToActor(v);
 
     u32 id = this->mdCcAcPos_c.otherOwner;
@@ -236,7 +233,7 @@ void daSnowman_c::CheckAttacks() {
     if (flags & 0x40000) {
         func_02012694(0xdb, &this->mCamSpacePos);
         hit = 1;
-        SetState(&data_ov081_02128e24);
+        SetState(&sMeltState);
     }
     if (IsPlayer(found)) {
         if (found->mIsVanish != 0) return;
@@ -283,7 +280,7 @@ int daSnowman_c::FindClosestPlayerDist() {
             daPly_c *obj = gPlayers[i];
             if (obj != 0) {
                 int dist;
-                int *s = &obj->mPos.x; /* one base pointer; see 0212423c */
+                int *s = &obj->mPos.x; /* one base pointer; see daSnowman_c::RotateTowardPlayer */
                 v.x = s[0];
                 v.y = s[1];
                 v.z = s[2];
@@ -420,7 +417,7 @@ int daSnowman_c::StateBurrowExecute() {
         this->mPos.y = t;
         this->mSpeed.y = 0;
         this->mVertAccel = 0;
-        SetState(&data_ov081_02128e84);
+        SetState(&sHideUnhideState);
     }
     this->mPrevAngle.y += 0x2000;
     this->mAngle.y = this->mPrevAngle.y;
@@ -441,7 +438,7 @@ int daSnowman_c::StateBurrowEnter() {
     this->mSpeed.y = 0xa000;
     this->mVertAccel = -0x4000;
     this->mInitAngleY = 0;
-    this->mAnmModel.SetAnim((BCA_File *)data_ov081_02128da8.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanSleepAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -464,7 +461,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
                 player = this->ClosestPlayer();
                 if (player != 0) {
                     int angle;
-                    int *q = &player->mPos.x; /* one base pointer; see 0212423c */
+                    int *q = &player->mPos.x; /* one base pointer; see daSnowman_c::RotateTowardPlayer */
                     v[1].x = q[0];
                     v[1].y = q[1];
                     v[1].z = q[2];
@@ -487,14 +484,14 @@ int daSnowman_c::StateThrowSnowballExecute() {
         }
     }
     if (this->mAnmModel.Finished() != 0) {
-        SetState(&data_ov081_02128e14);
+        SetState(&sRotateState);
     }
     return 1;
 }
 
 /* State "throw", enter. */
 int daSnowman_c::StateThrowSnowballEnter() {
-    this->mAnmModel.SetAnim((BCA_File *)data_ov081_02128db8.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
@@ -509,12 +506,12 @@ int daSnowman_c::StateSpawnSnowballExecute() {
     }
 
     if (this->mStateTimer == 0) {
-        SetState(&data_ov081_02128e44);
+        SetState(&sThrowSnowballState);
         return 1;
     }
 
     if (FindClosestPlayerDist() > 0x320000) {
-        SetState(&data_ov081_02128e64);
+        SetState(&sBurrowState);
     }
     return 1;
 }
@@ -533,9 +530,9 @@ int daSnowman_c::StateSpawnSnowballEnter() {
 int daSnowman_c::StateRotateExecute() {
     RotateTowardPlayer(0);
     if (this->mStateTimer == 0)
-        SetState(&data_ov081_02128e34);
+        SetState(&sSpawnSnowballState);
     if (FindClosestPlayerDist() > 0x320000)
-        SetState(&data_ov081_02128e64);
+        SetState(&sBurrowState);
     return 1;
 }
 
@@ -557,7 +554,7 @@ int daSnowman_c::StateRiseFromGroundExecute() {
             this->mSpeed.y = 0;
             this->mVertAccel = 0;
             this->mPos.y = this->mHomePos.y;
-            SetState(&data_ov081_02128e14);
+            SetState(&sRotateState);
         }
     }
     RotateTowardPlayer(0);
@@ -585,7 +582,7 @@ int daSnowman_c::StateRiseFromGroundEnter() {
 /* State "wait buried", execute: rise when a player comes near. */
 int daSnowman_c::StateHideUnhideExecute() {
     if (FindClosestPlayerDist() < 0x258000)
-        SetState(&data_ov081_02128ea4);
+        SetState(&sRiseFromGroundState);
     return 1;
 }
 
@@ -610,7 +607,7 @@ int daSnowman_c::StateHopExecute() {
 
     if (this->mWithMeshClsn.IsOnGround()) {
         func_02012694(0xe5, &this->mCamSpacePos);
-        SetState(&data_ov081_02128e54);
+        SetState(&sSnowmanWalkState);
         this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, 0x40000000, 0x1000,
                                 0);
         return 1;
@@ -671,7 +668,7 @@ int daSnowman_c::StateWalkExecute() {
             this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, 0x40000000,
                                     0x1000, 0);
             func_02012694(0xdd, &this->mCamSpacePos);
-            SetState(&data_ov081_02128e74);
+            SetState(&sHopState);
         }
     }
     return 1;
@@ -785,11 +782,11 @@ void daSnowman_c::UpdateModelMatrices() {
 
 int daSnowman_c::CleanupResources()
 {
-    data_ov081_02128d90.Release();
-    data_ov081_02128db0.Release();
+    gSnowBallModelFile.Release();
+    gSnowmanModelModelFile.Release();
     gSnowmanWaitAnimationFile.Release();
-    data_ov081_02128db8.Release();
-    data_ov081_02128da8.Release();
+    gSnowmanThrowAnimationFile.Release();
+    gSnowmanSleepAnimationFile.Release();
     gSnowmanJumpStAnimationFile.Release();
     gSnowmanJumpEdAnimationFile.Release();
     return 1;
@@ -847,8 +844,8 @@ int daSnowman_c::Behavior()
         return 1;
     }
     if (mType == 2
-        && mState != &data_ov081_02128e94
-        && mState != &data_ov081_02128e24
+        && mState != &sDeathState
+        && mState != &sMeltState
         && SaveData::HasPlayerLostCap()
         && mCapUniqueID == 0) {
 
@@ -874,10 +871,10 @@ int daSnowman_c::Behavior()
     if (mType == 0)
         UpdateWMClsn(mWithMeshClsn, 0);
     UpdateModelMatrices();
-    if (mState != &data_ov081_02128e84
-        && mState != &data_ov081_02128e64
-        && mState != &data_ov081_02128e94
-        && mState != &data_ov081_02128e24)
+    if (mState != &sHideUnhideState
+        && mState != &sBurrowState
+        && mState != &sDeathState
+        && mState != &sMeltState)
         CheckAttacks();
     mdCcAcPos_c.Clear();
     {
@@ -894,12 +891,12 @@ int daSnowman_c::InitResources()
 {
     Vector3 v;
 
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov081_02128db0), 1, -1);
-    dExtSimpleModel_c::LoadFile(data_ov081_02128d90);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSnowmanModelModelFile), 1, -1);
+    dExtSimpleModel_c::LoadFile(gSnowBallModelFile);
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gSnowmanWaitAnimationFile);
-    dExtFrameCtrl_c::LoadFile(data_ov081_02128db8);
-    dExtFrameCtrl_c::LoadFile(data_ov081_02128da8);
+    dExtFrameCtrl_c::LoadFile(gSnowmanThrowAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gSnowmanSleepAnimationFile);
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpStAnimationFile);
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpEdAnimationFile);
 
@@ -940,9 +937,9 @@ int daSnowman_c::InitResources()
     mScale.z = 0x1000;
     mTerminalVelocity = -0xc8000;
 
-    v.x = data_ov081_02128998.x;
-    v.y = data_ov081_02128998.y;
-    v.z = data_ov081_02128998.z;
+    v.x = sCylinderOffset.x;
+    v.y = sCylinderOffset.y;
+    v.z = sCylinderOffset.z;
     mdCcAcPos_c.Init(this, v, 0x3c000, 0x96000, 0x200004, 0x42050);
 
     mAngle.y = mPrevAngle.y;
@@ -959,10 +956,10 @@ int daSnowman_c::InitResources()
         mPathNodeIndex = 1;
         mVertAccel = -0x2000;
         mFlags = 0x10000000;
-        SetState(&data_ov081_02128e54);
+        SetState(&sSnowmanWalkState);
     } else {
         mPos.y -= 0x118000;
-        SetState(&data_ov081_02128e84);
+        SetState(&sHideUnhideState);
         if (mType == 3) {
             mCoinType = 0;
             mExtraCoinCount = 0;
@@ -988,33 +985,33 @@ daSnowman_c *daSnowman_c_classInit() {
 
 /* Formerly the handwritten __sinit_ov081_02128154. Definition order is
  * the retail initializer's construction order. */
-ModelFile data_ov081_02128d90(ASSET_SNOW_BALL_BMD);
-ModelFile data_ov081_02128db0(ASSET_SNOWMAN_MODEL_BMD);
+ModelFile gSnowBallModelFile(ASSET_SNOW_BALL_BMD);
+ModelFile gSnowmanModelModelFile(ASSET_SNOWMAN_MODEL_BMD);
 AnimFile gSnowmanWaitAnimationFile(ASSET_SNOWMAN_WAIT_BCA);
-AnimFile data_ov081_02128db8(ASSET_SNOWMAN_THROW_BCA);
-AnimFile data_ov081_02128da8(ASSET_SNOWMAN_SLEEP_BCA);
+AnimFile gSnowmanThrowAnimationFile(ASSET_SNOWMAN_THROW_BCA);
+AnimFile gSnowmanSleepAnimationFile(ASSET_SNOWMAN_SLEEP_BCA);
 AnimFile gSnowmanJumpStAnimationFile(ASSET_SNOWMAN_JUMP_ST_BCA);
 AnimFile gSnowmanJumpEdAnimationFile(ASSET_SNOWMAN_JUMP_ED_BCA);
 
-daSnowman_c::State data_ov081_02128e54(&daSnowman_c::StateWalkEnter,
+daSnowman_c::State sSnowmanWalkState(&daSnowman_c::StateWalkEnter,
                                        &daSnowman_c::StateWalkExecute);
-daSnowman_c::State data_ov081_02128e74(&daSnowman_c::StateHopEnter, &daSnowman_c::StateHopExecute);
-daSnowman_c::State data_ov081_02128e84(&daSnowman_c::StateHideUnhideEnter,
+daSnowman_c::State sHopState(&daSnowman_c::StateHopEnter, &daSnowman_c::StateHopExecute);
+daSnowman_c::State sHideUnhideState(&daSnowman_c::StateHideUnhideEnter,
                                        &daSnowman_c::StateHideUnhideExecute);
-daSnowman_c::State data_ov081_02128ea4(&daSnowman_c::StateRiseFromGroundEnter,
+daSnowman_c::State sRiseFromGroundState(&daSnowman_c::StateRiseFromGroundEnter,
                                        &daSnowman_c::StateRiseFromGroundExecute);
-daSnowman_c::State data_ov081_02128e14(&daSnowman_c::StateRotateEnter,
+daSnowman_c::State sRotateState(&daSnowman_c::StateRotateEnter,
                                        &daSnowman_c::StateRotateExecute);
-daSnowman_c::State data_ov081_02128e34(&daSnowman_c::StateSpawnSnowballEnter,
+daSnowman_c::State sSpawnSnowballState(&daSnowman_c::StateSpawnSnowballEnter,
                                        &daSnowman_c::StateSpawnSnowballExecute);
-daSnowman_c::State data_ov081_02128e44(&daSnowman_c::StateThrowSnowballEnter,
+daSnowman_c::State sThrowSnowballState(&daSnowman_c::StateThrowSnowballEnter,
                                        &daSnowman_c::StateThrowSnowballExecute);
-daSnowman_c::State data_ov081_02128e64(&daSnowman_c::StateBurrowEnter,
+daSnowman_c::State sBurrowState(&daSnowman_c::StateBurrowEnter,
                                        &daSnowman_c::StateBurrowExecute);
-daSnowman_c::State data_ov081_02128e94(&daSnowman_c::StateDeathEnter,
+daSnowman_c::State sDeathState(&daSnowman_c::StateDeathEnter,
                                        &daSnowman_c::StateDeathExecute);
-daSnowman_c::State data_ov081_02128e24(&daSnowman_c::StateMeltEnter,
+daSnowman_c::State sMeltState(&daSnowman_c::StateMeltEnter,
                                        &daSnowman_c::StateMeltExecute);
 
-SnowmanCylinderOffset data_ov081_02128998 = {0, 0x1e000, 0};
-daSnowmanTurnRate data_ov081_021289a4[2] = {{1, 0x1000, 0x1000}, {1, 0x1000, 0x1000}};
+SnowmanCylinderOffset sCylinderOffset = {0, 0x1e000, 0};
+daSnowmanTurnRate sTurnParams[2] = {{1, 0x1000, 0x1000}, {1, 0x1000, 0x1000}};

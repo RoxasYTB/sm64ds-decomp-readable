@@ -49,7 +49,7 @@ struct daTrsTrap_c : dActor_c {
     u8  mTriggered;              /* 0x155 */
     u8  mVisible;                /* 0x156 -- Render skips the model while clear */
     /* Bookshelf trigger bits: low three ORed in by the book-switch callback
-       (func_ov063_0211cae8), bit 3 set once the player is behind the shelf.
+       (OnBookSwitch), bit 3 set once the player is behind the shelf.
        All three switches (0x7) starts the slide. */
     u8  mBookFlags;              /* 0x157 */
     s8  mSavedAreaId;            /* 0x158 -- bookshelf parks mAreaId here while forcing -1 */
@@ -70,7 +70,7 @@ struct daTrsTrap_c : dActor_c {
     virtual void OnPendingDestroy(); /* slot 12 -- ov063:0x0211ce30 */
 
     /* The four per-variant state bodies, indexed by mIndex through the .bss
-       dispatch table data_ov063_0211ef38. Nothing in the ROM names them; three
+       dispatch table sTrsTrapStates. Nothing in the ROM names them; three
        follow N64's bhv_*_loop names for the same objects, the staircase's is
        coined to match. */
     void UpdateStaircase();    /* 0 KAIDAN    -- staircase rise, 0x0211cc18 */
@@ -90,7 +90,7 @@ struct daTrsTrap_c : dActor_c {
        callback word; it forwards the colliding actor to LatchStandingActor. */
     static void OnMeshClsnTouch(dBgW *, dActor_c *, dActor_c *);
     void LatchStandingActor(dActor_c *);
-    void func_ov063_0211cae8(int m);
+    void OnBookSwitch(int m);
 };
 
 typedef char daTrsTrap_c_size_must_be_0x354[sizeof(daTrsTrap_c) == 0x354 ? 1 : -1];

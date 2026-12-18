@@ -1,12 +1,5 @@
 //cpp
-/* daSpd_c, the spider enemy. ROM RTTI is daSpd_c; vtable 0x02122c2c.
- * daSpd_c_classInit is a reconstructed name (alias Scuttlebug_Spawn).
- * ~daSpd_c is inline in the header, so this TU emits D1 then D0
- * (0x0211f000, 0x0211f048) and no D2. OnYoshiTryEat is the key function,
- * so this TU emits _ZTV/_ZTI/_ZTS7daSpd_c; the manifest compares them
- * against the cartridge's copies and discards them.
- *
- * Source is REVERSE of ROM order (highest address first). Do not reorder.
+/* Source is REVERSE of ROM order (highest address first). Do not reorder.
  *
  * deslop leftovers:
  *  - The state handlers and helpers carry coined names read off their bodies
@@ -44,13 +37,9 @@ enum Scuttlebug_AssetId {
  * Local value shapes carried from the legacy one-function files.
  * ------------------------------------------------------------------------ */
 
-/* Flat 0x30-byte matrix block, as UpdateModelAndShadow and the scratch matrix
- * at arm9:0x020a0e68 are used: whole-block assignment, never by field. */
 
 typedef int (daSpd_c::*PMF)();
 
-/* One row of the state table at ov071:0x02122fa8: enter handler, then the
- * per-frame run handler. The static initializer copies it from .data words. */
 typedef struct { PMF enter, run; } ScuttlebugStateRow;
 
 /* ------------------------------------------------------------------------
@@ -79,13 +68,12 @@ void func_02012694(unsigned int id, const Vector3 *pos);
  * copies the pointers from .data. InitResources feeds the model to
  * dExtSimpleModel_c::LoadFile and the animation to dExtFrameCtrl_c::LoadFile.
  * ------------------------------------------------------------------------ */
-ModelFile data_ov071_02122f80(ASSET_SPIDER_BMD);          /* model */
+ModelFile gSpiderModelFile(ASSET_SPIDER_BMD);          /* model */
 AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA); /* anim  */
 
-/* The member pointers the initializer copies into the table
-   (0x02122b60..0x02122bec in .data, an unclaimed run). Each record is one
+/* The member pointers the initializer copies into the table. Each record is one
    eight-byte {fn, adj} pair. */
-PMF data_ov071_02122fa8[18] = {
+PMF sSpdStates[18] = {
     &daSpd_c::St_Wait_Init,   &daSpd_c::St_Wait_Main,        &daSpd_c::St_Drop_Init,
     &daSpd_c::St_Drop_Main,   &daSpd_c::St_Walk_Init,        &daSpd_c::St_Walk_Main,
     &daSpd_c::St_Leap_Init,   &daSpd_c::St_Leap_Main,        &daSpd_c::St_Recoil_Init,
@@ -116,7 +104,7 @@ void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 int daSpd_c::InitResources() {
-    BMD_File *mf = dExtSimpleModel_c::LoadFile(data_ov071_02122f80);
+    BMD_File *mf = dExtSimpleModel_c::LoadFile(gSpiderModelFile);
     mAnmModel.SetFile(mf, 1, -1);
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
@@ -179,7 +167,7 @@ void daSpd_c::OnPendingDestroy() {}
 /* Releases the two shared files. Never touches `this`. */
 
 int daSpd_c::CleanupResources() {
-    data_ov071_02122f80.Release();
+    gSpiderModelFile.Release();
     gSpiderWalkAnimationFile.Release();
     return 1;
 }
@@ -187,7 +175,7 @@ int daSpd_c::CleanupResources() {
 /* Points mStateRow at one row of the table and tail-calls its entry handler. */
 
 void daSpd_c::SetState(int idx) {
-    mStateRow = (ScuttlebugStateRow *)data_ov071_02122fa8 + idx;
+    mStateRow = (ScuttlebugStateRow *)sSpdStates + idx;
     CallStateEnter();
 }
 

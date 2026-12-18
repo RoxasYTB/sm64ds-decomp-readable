@@ -50,7 +50,7 @@ struct daWater_Suikomi_c : dEnemyBase_c {
     int State0();               /* ov026 0x021122b0 */
     int InitState0();           /* ov026 0x021122cc */
     int SetState(State *);      /* ov026 0x021122d4 */
-    void func_ov026_02112324(); /* ov026 0x02112324, empty */
+    void EmptySuikomiStep(); /* ov026 0x02112324, empty */
 };
 
 typedef char daWater_Suikomi_c_size_must_be_0x318[sizeof(daWater_Suikomi_c) == 0x318 ? 1 : -1];

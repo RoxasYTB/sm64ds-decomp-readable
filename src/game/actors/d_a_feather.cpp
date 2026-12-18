@@ -8,7 +8,7 @@
  * frames before it pops.
  *
  * What stays, and why:
- * - dBgCh_Actr_UpdateContinuous_Veneer: arm9's own 0x020383fc tail; no method.
+ * - dBgCh_Actr_UpdateContinuous_Veneer: arm9's own tail veneer; no method.
  * - Vec3_Asr: its definition takes a plain triple and no header declares it,
  *   so it keeps a local extern "C".
  * - mSwayAngle is an s16 angle: the increment sign-extends it (ldrsh) and

@@ -56,8 +56,6 @@ struct dMgState_c {
     void Behavior();
     void SetState(s32 state);
 
-    /* State handlers: pointer-to-member constants at 0x020bc8bc..0x020bca3c
-       (the enter/behavior/render records) name these as targets. */
     void DrawRecordTable();
     void DrawScoreDigits();
     void DrawScore();

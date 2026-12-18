@@ -1,19 +1,8 @@
 //cpp
-/* daPkn_c (PAKUN / PIRANHA_PLANT 250), ov084 0x0212eaf0..0x02130174.
- *
- * RTTI names daPkn_c. Typeinfo at 0x02130bf8 points to the string at
- * 0x02130bec; the vtable header at 0x02130c24 points to that typeinfo.
- * The base is dEnemyBase_c. This vtable's 31 slots end at 0x02130ca4; seven
- * zero words follow. The section boundary alone does not establish its extent.
- *
- * Factory is `return new daPkn_c()`, through the inherited
+/* Factory is `return new daPkn_c()`, through the inherited
  * fBase_c::operator new. Definitions run in reverse address order for
  * mwccarm 2004/b56. The inline destructor in the header emits the required
  * D1 and D0 pair; `new` odr-uses the class so that pair is emitted here.
- *
- * deslop leftovers:
- * - The shared files keep their address names (d_a_f_pkn.cpp reads them
- *   too); the state table at 0x02130e80 also keeps its address name.
  *
  * Boundary, layout and compiler experiments are recorded in
  * notes/data/class-facts/daPkn_c.json and
@@ -47,25 +36,25 @@ enum daPkn_c_AssetId {
 };
 
 /* The piranha plants' shared files, in the order the retail initializer
-   (0x02130654) builds them. d_a_f_pkn.cpp reads them too. */
-ModelFile data_ov084_02130dfc(ASSET_PAKKUN_MODEL_BMD);     /* the plant's own model */
-AnimFile data_ov084_02130e14(ASSET_PAKKUN_ATTACK_BCA);     /* lunge animation */
-AnimFile data_ov084_02130e24(ASSET_PAKKUN_DEAD_BCA);       /* death animation */
-AnimFile data_ov084_02130e0c(ASSET_PAKKUN_SLEEP_BCA);      /* recoil animation */
-AnimFile data_ov084_02130df4(ASSET_PAKKUN_SLEEP_LOOP_BCA); /* idle animation */
-AnimFile data_ov084_02130e04(ASSET_PAKKUN_FIRE_BCA);       /* spit animation */
-AnimFile data_ov084_02130e1c(ASSET_PAKKUN_FIRE_ED_BCA);    /* post-spit animation */
+ builds them. d_a_f_pkn.cpp reads them too. */
+ModelFile gPakkunModelModelFile(ASSET_PAKKUN_MODEL_BMD);     /* the plant's own model */
+AnimFile gPakkunAttackAnimationFile(ASSET_PAKKUN_ATTACK_BCA);     /* lunge animation */
+AnimFile gPakkunDeadAnimationFile(ASSET_PAKKUN_DEAD_BCA);       /* death animation */
+AnimFile gPakkunSleepAnimationFile(ASSET_PAKKUN_SLEEP_BCA);      /* recoil animation */
+AnimFile gPakkunSleepLoopAnimationFile(ASSET_PAKKUN_SLEEP_LOOP_BCA); /* idle animation */
+AnimFile gPakkunFireAnimationFile(ASSET_PAKKUN_FIRE_BCA);       /* spit animation */
+AnimFile gPakkunFireEdAnimationFile(ASSET_PAKKUN_FIRE_ED_BCA);    /* post-spit animation */
 
 extern ModelFile data_ov002_0210da38; /* BUBBLE_MODEL_PTR -- sleep bubble, shared out of ov002 */
 
 /* Six animation handles, held indirectly: the table is pointers, not objects. */
-extern SharedFilePtr *const data_ov084_021302f4[6];
+extern SharedFilePtr *const sPknAnimFiles[6];
 
 /* Behavior calls the current state through this actor's member-pointer
    table, indexed by state. */
 typedef void (daPkn_c::*PknStatePMF)();
 
-PknStatePMF data_ov084_02130e80[9] = {
+PknStatePMF sPknStates[9] = {
     &daPkn_c::StateWait,   &daPkn_c::StateSleep, &daPkn_c::StateBite,
     &daPkn_c::StateWake,   &daPkn_c::StateDoze,  &daPkn_c::StateDie,
     &daPkn_c::StateShrink, &daPkn_c::StateGone,  &daPkn_c::StateRegrow,
@@ -77,15 +66,15 @@ PknStatePMF data_ov084_02130e80[9] = {
 extern void func_02012694(u32 id, const Vector3 *pos);
 
 /* -- shared tables -- */
-extern const u8 data_ov084_021302ec[8] = {0, 3, 4, 5, 6, 0, 0, 0};
+extern const u8 sPoseBones[8] = {0, 3, 4, 5, 6, 0, 0, 0};
 /* The handles the plant loads, in retail order. */
-SharedFilePtr *const data_ov084_021302f4[6] = {
-    &data_ov084_02130e14, &data_ov084_02130e24, &data_ov084_02130e0c,
-    &data_ov084_02130df4, &data_ov084_02130e04, &data_ov084_02130e1c,
+SharedFilePtr *const sPknAnimFiles[6] = {
+    &gPakkunAttackAnimationFile, &gPakkunDeadAnimationFile, &gPakkunSleepAnimationFile,
+    &gPakkunSleepLoopAnimationFile, &gPakkunFireAnimationFile, &gPakkunFireEdAnimationFile,
 };
-extern const int data_ov084_0213030c[5] = {0x78, 0x70, 0x40, 0x10, 0};
+extern const int sDieSlideCurve[5] = {0x78, 0x70, 0x40, 0x10, 0};
 extern const int data_ov084_02130320[5] = {-8, -0x20, -0x30, -0x40, -0x40};
-extern const int data_ov084_02130334[10] = {0x40, 0x80, 0xc0, 0xd0, 0xd0,
+extern const int sDieRiseCurve[10] = {0x40, 0x80, 0xc0, 0xd0, 0xd0,
                                             0xd0, 0xd0, 0xc8, 0xc0, 0xc0};
 
 /* ==========================================================================
@@ -126,11 +115,11 @@ int daPkn_c::InitResources()
     int i;
     Vector3 v;
     for (i = 0; i < 6; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov084_021302f4[i]);
+        dExtFrameCtrl_c::LoadFile(*sPknAnimFiles[i]);
     LoadBlueCoinModel();
-    dExtSimpleModel_c::LoadFile(data_ov084_02130dfc);
+    dExtSimpleModel_c::LoadFile(gPakkunModelModelFile);
     dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
-    if (mAnmModel.SetFile((BMD_File *)data_ov084_02130dfc.filePtr, 1, -1) == 0)
+    if (mAnmModel.SetFile((BMD_File *)gPakkunModelModelFile.filePtr, 1, -1) == 0)
         return 0;
     if (mModel.SetFile((BMD_File *)data_ov002_0210da38.filePtr, 1, -1) == 0)
         return 0;
@@ -177,7 +166,7 @@ int daPkn_c::InitResources()
     mParticleHandle2 = 0;
     mParticleHandle = mParticleHandle2;
     mLoopSoundHandle = 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130df4.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -205,7 +194,7 @@ int daPkn_c::Behavior()
     mAnmModel.Advance();
     TrackClosestPlayer();
     old = mState;
-    (this->*data_ov084_02130e80[old])();
+    (this->*sPknStates[old])();
     mStateTimer++;
     cur = mState;
     if (old != cur) {
@@ -232,7 +221,7 @@ int daPkn_c::Behavior()
 
 /* -------------------------------------------------------------------------- */
 /*
- * The bubble is drawn only while the idle animation (data_ov084_02130df4)
+ * The bubble is drawn only while the idle animation (gPakkunSleepLoopAnimationFile)
  * is playing.
  */
 int daPkn_c::Render()
@@ -240,7 +229,7 @@ int daPkn_c::Render()
     if (mScale.x == 0)
         return 1;
     mAnmModel.Render(&mScale);
-    if (mAnmModel.file == data_ov084_02130df4.filePtr)
+    if (mAnmModel.file == gPakkunSleepLoopAnimationFile.filePtr)
         mModel.Render(&mBubbleScale);
     return 1;
 }
@@ -257,9 +246,9 @@ void daPkn_c::OnPendingDestroy()
 int daPkn_c::CleanupResources()
 {
     int i;
-    data_ov084_02130dfc.Release();
+    gPakkunModelModelFile.Release();
     for (i = 0; i < 6; i++)
-        data_ov084_021302f4[i]->Release();
+        sPknAnimFiles[i]->Release();
     UnloadBlueCoinModel();
     data_ov002_0210da38.Release();
     return 1;
@@ -273,7 +262,7 @@ void daPkn_c::StateWait()
     mScale.z = 0x1000;
     mClsnEnabled = 1;
     mFlags |= 0x10000000;
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130df4.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
     if (mPlayerDist < 0x4b0000)
         mState = 1;
     CheckHits();
@@ -284,10 +273,10 @@ void daPkn_c::StateSleep()
 {
     mClsnEnabled = 1;
     if (mAnmModel.Finished() || mAnmModel.WillHitFrame(0))
-        mAnmModel.SetAnim((BCA_File *)data_ov084_02130df4.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
     int thr = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
     if (mPlayerDist < thr && PlayerMovingFast()) {
-        mAnmModel.SetAnim((BCA_File *)data_ov084_02130e0c.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mState = 3;
         func_02012694(0x175, &mCamSpacePos);
         Particle::System::NewSimple(kPtclPiranhaWakeA, mBubblePos.x, mBubblePos.y, mBubblePos.z);
@@ -441,7 +430,7 @@ void daPkn_c::StateWake()
         return;
     if (!mAnmModel.Finished())
         return;
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130e14.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mState = 2;
 }
 
@@ -450,7 +439,7 @@ void daPkn_c::StateDoze()
 {
     mClsnEnabled = 1;
     if (mAnmModel.Finished()) {
-        mAnmModel.SetAnim((BCA_File *)data_ov084_02130e0c.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mState = 1;
     } else {
         int thresh = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
@@ -474,9 +463,9 @@ void daPkn_c::StateDie()
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        pos.x += data_ov084_0213030c[mStateTimer] * FX_SinIdx((u16)mAngle.y >> 4);
-        pos.z += data_ov084_0213030c[mStateTimer] * FX_CosIdx((u16)mAngle.y >> 4);
-        pos.y += data_ov084_02130334[mStateTimer] << 12;
+        pos.x += sDieSlideCurve[mStateTimer] * FX_SinIdx((u16)mAngle.y >> 4);
+        pos.z += sDieSlideCurve[mStateTimer] * FX_CosIdx((u16)mAngle.y >> 4);
+        pos.y += sDieRiseCurve[mStateTimer] << 12;
         mParticleHandle = Particle::System::New(mParticleHandle, kPtclPiranhaDeathBurst, pos.x,
                                                 pos.y, pos.z, 0, 0);
     }
@@ -528,7 +517,7 @@ void daPkn_c::StateGone()
     mState = 8;
     mParticleHandle2 = 0;
     mParticleHandle = mParticleHandle2;
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130e0c.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0, 0x1000, 0);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -617,7 +606,7 @@ int daPkn_c::CheckHits()
                     v.y = mPos.y;
                     v.z = mPos.z;
                     actor->Hurt(v, 3, 0xc000, 1, 0, 1);
-                    mAnmModel.SetAnim((BCA_File *)data_ov084_02130e0c.filePtr, 0, 0x1000, 0);
+                    mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0, 0x1000, 0);
                     mAnmModel.SetFlags(0x40000000);
                     mState = 3;
                     func_02012694(0x175, &mCamSpacePos);
@@ -692,7 +681,7 @@ void daPkn_c::UpdatePose()
     {
         ModelBone *bones = mAnmModel.data.bones;
         for (i = 0; i < 5; i++)
-            ang.y += (s16)bones[data_ov084_021302ec[i]].rotY;
+            ang.y += (s16)bones[sPoseBones[i]].rotY;
     }
 
     mHeadClsnOffset.x = 0;
@@ -749,7 +738,7 @@ s32 daPkn_c::OnAimedAtWithEgg()
 void daPkn_c::EnterLunge(int frame)
 {
     mState = 2;
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130e14.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mAnmModel.currFrame = (u16)frame << 12;
 }
 
@@ -759,7 +748,7 @@ void daPkn_c::Die()
 {
     func_0201267c(0xc1, &mCamSpacePos);
     mState = 5;
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130e24.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
 }
 
 /* Six words of section-tail storage no function reads; the ROM keeps them

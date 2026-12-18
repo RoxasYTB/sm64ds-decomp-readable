@@ -59,7 +59,7 @@ struct daLuigi_c : dActor_c {
     int SetState(daLuigiState *state, daPly_c *player);
     int EnterMirror(daPly_c *player);
     int ExecuteMirror(daPly_c *player);
-    static void func_ov055_02111264();
+    static void RequestAppearFade();
 };
 
 typedef char daLuigi_c_size_must_be_0x20c[sizeof(daLuigi_c) == 0x20c ? 1 : -1];

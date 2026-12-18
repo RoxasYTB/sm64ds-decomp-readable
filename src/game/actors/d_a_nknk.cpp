@@ -3,10 +3,6 @@
  * normal and the small registry profiles construct this same class.
  * Reactions pick a state into mDeathState; the state machine does the rest.
  *
- * _ZTS8daNknk_c 0x0211da5c. _ZTI8daNknk_c 0x0211da68.
- * _ZTV8daNknk_c 0x0211dab4. The out-of-line destructor is the key function:
- * D1 at 0x021174cc, D0 at 0x02117514.
- *
  * Source runs in reverse ROM order (highest address first). Do not reorder.
  */
 
@@ -55,16 +51,16 @@ enum d_a_nknk_AssetId {
 #include "LevelRng.h"
 
 /* File-scope resource handles: the two models and the nine animation
- * handles. The code reaches them through the data_ov062_0211ced8/cee0/cee8
- * pointer tables. The model and animation initialization paths both store
+ * handles. The code reaches them through the sNknkModelFiles,
+ * sNknkShellModelFiles and sNknkAnimFiles pointer tables. The model and animation initialization paths both store
  * a u16 file ID at +0, a byte reference count at +2, and a loaded-file
  * pointer at +4. */
 
-extern AnimFile *const data_ov062_0211cee8[9];
-extern const int data_ov062_0211cf0c[9];
+extern AnimFile *const sNknkAnimFiles[9];
+extern const int sNknkAnimFlags[9];
 
-extern SharedFilePtr *const data_ov062_0211ced8[2];
-extern SharedFilePtr *const data_ov062_0211cee0[2];
+extern SharedFilePtr *const sNknkModelFiles[2];
+extern SharedFilePtr *const sNknkShellModelFiles[2];
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gShellRedModelFile;
 
@@ -85,10 +81,6 @@ s32 daNknk_c::OnYoshiTryEat() {
   return 5;
 }
 
-/* daNknk_c::OnTurnIntoEgg -- vtable slot 19, verified against ov062 relocs.txt:
- * _ZTV8daNknk_c (0x0211dab4) + 0x4c -> 0x02119628, exactly this placeholder's
- * former address (former name func_ov062_02119628).
- */
 void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
     if (mCoinType == 3) {
         if (OnYoshiTryEat() == 6 && !player.IsCollectingCap()) {
@@ -121,9 +113,9 @@ int daNknk_c::InitResources()
     mModelIndex = kind;
 
     for (i = 0; i < 9; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov062_0211cee8[i]);
+        dExtFrameCtrl_c::LoadFile(*sNknkAnimFiles[i]);
 
-    f = dExtSimpleModel_c::LoadFile(*data_ov062_0211ced8[mModelIndex]);
+    f = dExtSimpleModel_c::LoadFile(*sNknkModelFiles[mModelIndex]);
     if (mAnmModel.SetFile(f, 1, -1) == 0)
         return 0;
 
@@ -150,7 +142,7 @@ int daNknk_c::InitResources()
         mScale.z = 0xa66;
         r = 0x3c000;
         h = 0x64000;
-        dExtSimpleModel_c::LoadFile(*data_ov062_0211cee0[mModelIndex]);
+        dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
     mdCc_c.Init(this, r, h, 0x200000, 0xb6efe0);
@@ -314,12 +306,12 @@ int daNknk_c::CleanupResources()
   int b = actorID == 0xcc; /* NOKONOKO_S has no second model */
   if (b == 0)
   {
-    data_ov062_0211cee0[mModelIndex]->Release();
+    sNknkShellModelFiles[mModelIndex]->Release();
   }
-  data_ov062_0211ced8[mModelIndex]->Release();
+  sNknkModelFiles[mModelIndex]->Release();
   for (int i = 0; i < 9; ++i)
   {
-    data_ov062_0211cee8[i]->Release();
+    sNknkAnimFiles[i]->Release();
   }
   UnloadBlueCoinModel();
   return 1;
@@ -919,12 +911,12 @@ void daNknk_c::SpawnBlueCoin() {
     dActor_c::Spawn(0x122, 2, pos, 0, mAreaId, -1);
 }
 
-/* idx indexes data_ov062_0211cee8, whose nine handles are, in order:
+/* idx indexes sNknkAnimFiles, whose nine handles are, in order:
  * 0 WALK_ST, 1 WALK, 2 WALK_ED, 3 RUN, 4 WAIT1, 5 WAIT2, 6 DIVE_ST,
  * 7 DIVE, 8 DIVE_ED. The state handlers above are named after the clip
  * each one plays. */
 void daNknk_c::SetAnimByIndex(int idx) {
-    mAnmModel.SetAnim((BCA_File *)data_ov062_0211cee8[idx]->filePtr, data_ov062_0211cf0c[idx],
+    mAnmModel.SetAnim((BCA_File *)sNknkAnimFiles[idx]->filePtr, sNknkAnimFlags[idx],
                       mAnimSpeed, 0);
     mAnimIndex = (u8)idx;
 }
@@ -1035,8 +1027,8 @@ void daNknk_c::KillOnWaterFloor() {
 }
 
 /* Two model handles (param1 & 1 selects the variant through
- * data_ov062_0211ced8) and nine animation handles (the shared noko-noko
- * clip set indexed by data_ov062_0211cee8). */
+ * sNknkModelFiles) and nine animation handles (the shared noko-noko
+ * clip set indexed by sNknkAnimFiles). */
 ModelFile gNokonokoModelFile(ASSET_NOKONOKO_BMD);
 ModelFile gNokonokoRedModelFile(ASSET_NOKONOKO_RED_BMD);
 AnimFile gNokonokoWalkStAnimationFile(ASSET_NOKONOKO_WALK_ST_BCA);
@@ -1049,20 +1041,20 @@ AnimFile gNokonokoDiveStAnimationFile(ASSET_NOKONOKO_DIVE_ST_BCA);
 AnimFile gNokonokoDiveAnimationFile(ASSET_NOKONOKO_DIVE_BCA);
 AnimFile gNokonokoDiveEdAnimationFile(ASSET_NOKONOKO_DIVE_ED_BCA);
 
-extern SharedFilePtr *const data_ov062_0211ced8[2] = {
+extern SharedFilePtr *const sNknkModelFiles[2] = {
     &gNokonokoModelFile,
     &gNokonokoRedModelFile,
 };
-extern SharedFilePtr *const data_ov062_0211cee0[2] = {
+extern SharedFilePtr *const sNknkShellModelFiles[2] = {
     &gShellGreenModelFile,
     &gShellRedModelFile,
 };
-extern AnimFile *const data_ov062_0211cee8[9] = {
+extern AnimFile *const sNknkAnimFiles[9] = {
     &gNokonokoWalkStAnimationFile, &gNokonokoWalkAnimationFile,  &gNokonokoWalkEdAnimationFile,
     &gNokonokoRunAnimationFile,    &gNokonokoWait1AnimationFile, &gNokonokoWait2AnimationFile,
     &gNokonokoDiveStAnimationFile, &gNokonokoDiveAnimationFile,  &gNokonokoDiveEdAnimationFile,
 };
-extern const int data_ov062_0211cf0c[9] = {
+extern const int sNknkAnimFlags[9] = {
     0x40000000, 0x00000000, 0x40000000, 0x00000000, 0x00000000,
     0x00000000, 0x40000000, 0x40000000, 0x40000000,
 };

@@ -1,9 +1,4 @@
 //cpp
-/* daGmch_c: the hopping purse that pays out coins (GAMAGUCHI), ov081.
- * Was coined Moneybag. _ZTS at 0x02128bc8, typeinfo at 0x02128bd4.
- * D1 0x02126504, D0 0x02126554, deadstripped D2. ROM-ascending under
- * defer_codegen off. The factory is the one free function.
- */
 /* leftovers:
  * - decl_common.h is not included.
  * - GetFloorResult / GetWallResult return the raw word; a dBgPi* return
@@ -14,7 +9,7 @@
  * - UpdateState0 keeps mPhase++. mPhase = (u8)(mPhase + 1) is 0x144
  *   against 0x158, and mSpinAngleY += 0xc00 is four words off.
  * - State numbers, mFlags bit 0x80000 and hit mask 0x66fe0 stay numeric.
- * - The loaded BCA is data_ov081_02128edc.filePtr. GmchDrawReg is the
+ * - The loaded BCA is gGamaguchiWalkAnimationFile.filePtr. GmchDrawReg is the
  *   one-slot init sentinel the folded sinit needs.
  */
 
@@ -76,7 +71,7 @@ typedef int (daGmch_c::*StatePmf)();
 struct StatePair { StatePmf enter, update; };
 
 /* Four animation handles, in the order CleanupResources and InitResources walk. */
-extern SharedFilePtr *const data_ov081_021280d8[4];
+extern SharedFilePtr *const sGamaguchiAnimationFiles[4];
 
 /* The draw offset is a plain Vector3, and `Vector3 v = {...}` cannot
    produce its init: brace init is constant initialization, so nothing runs
@@ -306,7 +301,7 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 void daGmch_c::UpdateDrawMatrices()
 {
     extern Matrix4x3 gScratchMtx;
-    extern Vector3 data_ov081_02128ef8;
+    extern Vector3 sGmchDrawPivot;
 
     if (IsInYoshiMouth(this))
         return;
@@ -328,8 +323,8 @@ void daGmch_c::UpdateDrawMatrices()
         mAnmModel.mat4x3 = gScratchMtx;
     } else {
         gScratchMtx = mAnmModel.mat4x3;
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, data_ov081_02128ef8.x,
-                                            data_ov081_02128ef8.y, data_ov081_02128ef8.z);
+        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, sGmchDrawPivot.x,
+                                            sGmchDrawPivot.y, sGmchDrawPivot.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mSpinAngleY);
         mModel.mat4x3 = gScratchMtx;
     }
@@ -358,14 +353,14 @@ int daGmch_c::UpdateState8()
 
 int daGmch_c::EnterState8()
 {
-    extern AnimFile data_ov081_02128edc;
+    extern AnimFile gGamaguchiWalkAnimationFile;
 
     Sound::PlayBank0(9, mCamSpacePos);
     mFlags &= ~1;
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x4000;
     int yOffset1 = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + yOffset1, mPos.z);
@@ -516,10 +511,10 @@ int daGmch_c::UpdateState5()
 
 int daGmch_c::EnterState5()
 {
-    extern AnimFile data_ov081_02128edc;
+    extern AnimFile gGamaguchiWalkAnimationFile;
 
     mHorzSpeed = 0xa000;
-    mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mStateIndex = 5;
     return 1;
@@ -633,10 +628,10 @@ int daGmch_c::UpdateState1()
 
 void daGmch_c::EnterState1()
 {
-    extern AnimFile data_ov081_02128edc;
+    extern AnimFile gGamaguchiWalkAnimationFile;
     extern int data_0209e650[];
 
-    mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0xa000;
     mTargetAngleY = (short)RandomIntInternal(data_0209e650);
@@ -709,13 +704,11 @@ void daGmch_c::CallStateEnter()
     (this->*(*p))();
 }
 
-/* The state setter: stores a pointer to state `a`'s 16-byte pair in the .bss
-   mirror at 0x02128f40 and tail-calls the enter half. */
 void daGmch_c::SetState(int n)
 {
-    extern StatePair data_ov081_02128f40[9];
+    extern StatePair sGmchStates[9];
 
-    mStatePmfPair = (void *)((int)&data_ov081_02128f40 + (n << 4));
+    mStatePmfPair = (void *)((int)&sGmchStates + (n << 4));
     CallStateEnter();
 }
 
@@ -723,11 +716,11 @@ void daGmch_c::SetState(int n)
    touches `this`. */
 int daGmch_c::CleanupResources()
 {
-    extern ModelFile data_ov081_02128ed4;
+    extern ModelFile gGamaguchiModelFile;
 
-    data_ov081_02128ed4.Release();
+    gGamaguchiModelFile.Release();
     for (int i = 0; i < 4; i++) {
-        data_ov081_021280d8[i]->Release();
+        sGamaguchiAnimationFiles[i]->Release();
     }
     return 1;
 }
@@ -773,16 +766,16 @@ int daGmch_c::Behavior()
 /* Vtable slot 0. */
 int daGmch_c::InitResources()
 {
-    extern ModelFile data_ov081_02128ed4;
+    extern ModelFile gGamaguchiModelFile;
     extern ModelFile gCoinYellowPoly32ModelFile;
 
     Vector3 pos;
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov081_02128ed4);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gGamaguchiModelFile);
     mAnmModel.SetFile(modelFile, 1, 1);
     if (mModel.SetFile((BMD_File *)gCoinYellowPoly32ModelFile.filePtr, 1, 1) == 0)
         return 0;
     for (int i = 0; i < 4; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov081_021280d8[i]);
+        dExtFrameCtrl_c::LoadFile(*sGamaguchiAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mdCcAc_c.Init(this, 0x4b000, 0x73000, 0x200000, 0x6eff0);
@@ -831,12 +824,7 @@ void daGmch_c::OnTurnIntoEgg(daPly_c &player) {
 /* The GAMAGUCHI factory. `new` calls fBase_c::operator new (_ZN7fBase_cnwEm),
  * and daGmch_c has no user-declared constructor, so `new` is the base
  * constructor, the vtable store and the five member subobjects in field
- * order (mAnmModel, mModel, mShadowModel, mdCcAc_c, mWithMeshClsn).
- *
- * Reconstructed source-style name: SM64DS proves daGmch_c through RTTI,
- * allocation size, vtable identity and the GAMAGUCHI registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: Moneybag_Spawn. */
+ * order (mAnmModel, mModel, mShadowModel, mdCcAc_c, mWithMeshClsn). */
 daGmch_c *daGmch_c_classInit(void) {
     return new daGmch_c();
 }
@@ -845,20 +833,20 @@ daGmch_c *daGmch_c_classInit(void) {
  * then the four animations), then the nine {enter, update} state pairs,
  * then the draw offset, whose destructor registers last. The
  * registration nodes and the PMF literals are compiler temporaries. */
-ModelFile data_ov081_02128ed4(ASSET_GAMAGUCHI_BMD);
-AnimFile data_ov081_02128edc(ASSET_GAMAGUCHI_WALK_BCA);
+ModelFile gGamaguchiModelFile(ASSET_GAMAGUCHI_BMD);
+AnimFile gGamaguchiWalkAnimationFile(ASSET_GAMAGUCHI_WALK_BCA);
 AnimFile gGamaguchiWalkEndAnimationFile(ASSET_GAMAGUCHI_WALK_END_BCA);
 AnimFile gGamaguchiJumpAnimationFile(ASSET_GAMAGUCHI_JUMP_BCA);
 AnimFile gGamaguchiJumpEndAnimationFile(ASSET_GAMAGUCHI_JUMP_END_BCA);
 
-SharedFilePtr *const data_ov081_021280d8[4] = {
-    &data_ov081_02128edc,
+SharedFilePtr *const sGamaguchiAnimationFiles[4] = {
+    &gGamaguchiWalkAnimationFile,
     &gGamaguchiWalkEndAnimationFile,
     &gGamaguchiJumpAnimationFile,
     &gGamaguchiJumpEndAnimationFile,
 };
 
-StatePair data_ov081_02128f40[9] = {
+StatePair sGmchStates[9] = {
     { &daGmch_c::EnterState0, &daGmch_c::UpdateState0 },
     { (StatePmf)&daGmch_c::EnterState1, &daGmch_c::UpdateState1 },
     { &daGmch_c::EnterState2, &daGmch_c::UpdateState2 },
@@ -870,9 +858,9 @@ StatePair data_ov081_02128f40[9] = {
     { &daGmch_c::EnterState8, &daGmch_c::UpdateState8 },
 };
 
-extern Vector3 data_ov081_02128ef8;
-GmchDrawReg gmchDrawReg(data_ov081_02128ef8);
-Vector3 data_ov081_02128ef8;
+extern Vector3 sGmchDrawPivot;
+GmchDrawReg gmchDrawReg(sGmchDrawPivot);
+Vector3 sGmchDrawPivot;
 
 /* Registry priorities, flags and clipping ranges use the shared actor profile contract. */
 extern "C" SpawnInfo<daGmch_c> g_profile_GAMAGUCHI = {

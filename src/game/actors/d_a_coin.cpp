@@ -1,12 +1,6 @@
 //cpp
 /* daCoin_c -- the coin actor: yellow, red (actor 0x121) and blue (0x122).
  *
- * ROM evidence: _ZTS8daCoin_c at ov002:0x02108778, _ZTI8daCoin_c at 0x02108784,
- * _ZTV8daCoin_c at 0x021087ec. The coined vtable name _ZTV4Coin was the same
- * object; this TU keeps the ROM name. The run is 0x020b0f54..0x020b2ba0, 31
- * functions, ending with the three registry factories
- * (daCoin_c_classInit_BLUE_COIN, _RED_COIN, _COIN), each `new daCoin_c()`.
- *
  * One out-of-line destructor is the key function. Under defer_codegen off
  * it emits D1, D0, then a D2 the cartridge does not keep, and .text follows
  * source order.
@@ -17,7 +11,7 @@
 // - GetClsnPos keeps the free (res, self) spelling: the real member returns
 //   Vector3 by value. GetWallResult and GetFloorResult have no header member.
 //   dBgCh_Lin and dBgPi C1/D1 run on raw char buffers.
-// - func_ov002_020b18f0 stays a free extern "C": GiveCoins passes a daPly_c,
+// - SpawnHundredCoinStar stays a free extern "C": GiveCoins passes a daPly_c,
 //   not a coin.
 // - DiscreteNoLava_veneer keeps a local extern. Its definition drops the r0
 //   it forwards.
@@ -411,7 +405,7 @@ void daCoin_c::CollectYellowCoin(daPly_c *player) {
  * below 0xf and the player's coin total has reached 100, spawns a STAR (0xb2,
  * param 0x20) 300 units above the player, sets the event bit and gives the
  * star a marker. */
-void func_ov002_020b18f0(char *raw) {
+void SpawnHundredCoinStar(char *raw) {
     extern signed char gCurrentSublevel;
     extern short gNumCoins[];
 
@@ -551,11 +545,11 @@ void daCoin_c::StateSlideAwayFromMario() {
  * to its height, and otherwise off the floor. Each bounce bumps the bounce
  * count and scales the vertical speed by an fx32 factor that shrinks with it
  * (2/3, 1/3, then 0x555/0x1000) and halves the horizontal speed. On a sloped
- * floor it accelerates along the surface normal by data_ov002_020ff078 for the
+ * floor it accelerates along the surface normal by sSlopeAccelByFloorClass for the
  * floor's class, caps the speed at 0x1c000 and steers toward the slope. The
  * coin settles (BEHAVIOR_RESTING) once its vertical speed is spent. */
 void daCoin_c::StateBounce() {
-    extern const int data_ov002_020ff078[];
+    extern const int sSlopeAccelByFloorClass[];
 
     Vector3 normal;
     dBgPi *floor;
@@ -621,7 +615,7 @@ void daCoin_c::StateBounce() {
     }
 
     if (normal.x != 0 || normal.z != 0) {
-        int slide = data_ov002_020ff078[floorClass];
+        int slide = sSlopeAccelByFloorClass[floorClass];
         mSpeed.x += normal.x * slide;
         mSpeed.z += normal.z * slide;
         mHorzSpeed = Vec3_HorzLen(&mSpeed);
@@ -763,7 +757,7 @@ int daCoin_c::Behavior()
      * appears, handles collection and Yoshi's mouth, then runs the handler
      * selected by mBehaviorType and refreshes the collider. */
     typedef void (daCoin_c::*Handler)();
-    extern Handler data_ov002_0210dc70[];
+    extern Handler sCoinStates[];
 
     if ((unsigned int)(mCoinFlags << 0x1e) >> 0x1f) {
         mCoinFlags &= ~2;
@@ -785,7 +779,7 @@ int daCoin_c::Behavior()
     mEatingPlayer = 0;
     if (CheckPlayerHit() != 0)
         return 1;
-    (this->*data_ov002_0210dc70[mBehaviorType])();
+    (this->*sCoinStates[mBehaviorType])();
     if (!IsVsMode() && IsOffScreen(this)) {
         mdCc_c.Clear();
         if (mNoClsnTimer == 0 && VEC_Mag(&mCamSpacePos) < 0x64000) {
@@ -1046,7 +1040,7 @@ extern "C" SpawnInfo<daCoin_c> g_profile_BLUE_COIN = {
 /* Per-behavior handler table (indexed by mBehaviorType). */
 typedef void (daCoin_c::*CoinHandler)();
 
-CoinHandler data_ov002_0210dc70[9] = {
+CoinHandler sCoinStates[9] = {
     &daCoin_c::StateDrop,        &daCoin_c::StateIdle,
     &daCoin_c::StateBounce,      &daCoin_c::StateSlideAwayFromMario,
     &daCoin_c::StateRest,        &daCoin_c::StateLaunchNearPlayer,
@@ -1070,4 +1064,4 @@ extern SharedFilePtr *const sCoinPoly32ModelFiles[3] = {
     &gCoinRedPoly32ModelFile,
     &gCoinBluePoly32ModelFile,
 };
-extern const int data_ov002_020ff078[6] = {5, 0, 0, 10, 15, 20};
+extern const int sSlopeAccelByFloorClass[6] = {5, 0, 0, 10, 15, 20};

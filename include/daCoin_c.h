@@ -108,7 +108,7 @@ struct daCoin_c : dActor_c {
     virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
 
     /* Per-frame helpers and the nine state handlers the behavior table
-     * (data_ov002_0210dc70) dispatches through. The ROM names no symbol for
+     * (sCoinStates) dispatches through. The ROM names no symbol for
      * them: Step and StateSlideAwayFromMario follow the N64 coin_step and
      * blue_coin_sliding_away_from_mario, the rest are coined or in-tree. */
     void LinkToBlock();

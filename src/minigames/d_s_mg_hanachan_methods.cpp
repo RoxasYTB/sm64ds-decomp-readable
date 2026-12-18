@@ -2,30 +2,12 @@
 /* Which Wiggler? Up to fifteen wigglers, one of them with the star.
  * Touch it before mTimeLeft runs out.
  *
- * This production TU owns ov006 0x020ea280..0x020ede18: 61
- * functions in ROM order, from the destructor to Hana_LoadBackground.
- * The destructor is the key function, so the vtable and RTTI are emitted
- * here too. dScMgHanachan_c_classInit, just above at 0x020ede18, is still
- * its own file (src/minigames/d_s_mg_hanachan.cpp).
- *
  * The destructor pair and the ten functions from Wiggler's destructor to
  * Wiggler::DrawTarget came from one-function files. Their bodies are kept
  * as they matched there. The two popup arrays are declared once; where a
  * function spelled a record differently, its tag is renamed per function
  * and the access casts. The wiggler array's element destructor
  * (formerly Wiggler_Destroy) is Wiggler's own inline destructor.
- *
- * The phase and tap handlers (Phase_WaitTouch .. Phase_SetupRound) are
- * dScMgHanachan_c members. Everything that takes one 0x98-byte wiggler
- * record, an element of mWiggler, is a dScMgHanachan_c::Wiggler member:
- * the nine callback targets, the two draws, the segment and path steps,
- * Spawn and the small queries the scene asks of one wiggler. All of them
- * are declared in dScMgHanachan_c.h, and their descriptive names are
- * reconstructed. The popup helpers, the three Hana_ pickers and
- * Hana_LoadBackground take no object and stay free.
- * Native member-pointer literals and the typed spawn profile now provide the
- * complete 0x0213c95c..0x0213ca7c data range. This reconstruction assignment
- * does not establish the original translation-unit boundary.
  *
  * leftovers:
  * - the popup at sHanaStarPopup is declared as the file-local
@@ -76,7 +58,7 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
 
-int data_ov006_0213c954 = 10;
+int sHanaStartCredits = 10;
 int sHanaFieldWigglerCount = 3;
 
 void *dScMgHanachan_c_classInit();
@@ -151,14 +133,14 @@ extern "C" {
 /* This TU's own functions. */
 
 extern OamAttr *sWigglerSprites[];
-OamAttr data_ov006_021375b8[1] = {{0x00f0, 0x81f0, 0x3104, 0xffff}};
-OamAttr data_ov006_021375b0[1] = {{0x00f8, 0x41f8, 0x305e, 0xffff}};
-OamAttr data_ov006_021375a8[1] = {{0x00f8, 0x41f8, 0x301e, 0xffff}};
-OamAttr *sHanaWigglerTargetSprites[] = {data_ov006_021375b8, data_ov006_021375b0,
-                                        data_ov006_021375a8};
-OamAttr data_ov006_02137598[1] = {{0x40f8, 0x81f0, 0x314a, 0xffff}};
-OamAttr data_ov006_02137590[1] = {{0x40f8, 0x81f0, 0x310a, 0xffff}};
-OamAttr *sHanaWigglerFieldSprites[] = {data_ov006_02137598, data_ov006_02137590};
+OamAttr sHanaWigglerTargetSprite0[1] = {{0x00f0, 0x81f0, 0x3104, 0xffff}};
+OamAttr sHanaWigglerTargetSprite1[1] = {{0x00f8, 0x41f8, 0x305e, 0xffff}};
+OamAttr sHanaWigglerTargetSprite2[1] = {{0x00f8, 0x41f8, 0x301e, 0xffff}};
+OamAttr *sHanaWigglerTargetSprites[] = {sHanaWigglerTargetSprite0, sHanaWigglerTargetSprite1,
+                                        sHanaWigglerTargetSprite2};
+OamAttr sHanaWigglerFieldSprite0[1] = {{0x40f8, 0x81f0, 0x314a, 0xffff}};
+OamAttr sHanaWigglerFieldSprite1[1] = {{0x40f8, 0x81f0, 0x310a, 0xffff}};
+OamAttr *sHanaWigglerFieldSprites[] = {sHanaWigglerFieldSprite0, sHanaWigglerFieldSprite1};
 
 /* The per-language text sprites, in GetGameLanguage order. */
 extern OamAttr *sMgTextSpritesEnglish[];
@@ -1875,7 +1857,7 @@ s32 dScMgHanachan_c::InitResources() {
     GX_LoadOBJPltt(ncl, 0, 0xc0);
     Deallocate(ncg);
     Deallocate(ncl);
-    mCredits = data_ov006_0213c954;
+    mCredits = sHanaStartCredits;
     mCreditsShown = mCredits;
     Mg_SetTopScreenYOffset(0x20);
     StartRound(-1);
@@ -1929,25 +1911,25 @@ void Hana_LoadBackground(void) {
  * two sHanaBackgroundPartsB entries, then every third pointer out of the
  * vu32* ring sHanaBackgroundParts. Non-constant initializers, so the
  * compiler emits __sinit_d_s_mg_hanachan_methods.cpp to copy them at load. */
-OamAttr data_ov006_021374bc[1] = {{0x80e0, 0xc1f0, 0x0018, 0xffff}};
-OamAttr *data_ov006_021374b8 = data_ov006_021374bc;
-OamAttr data_ov006_021374c8[1] = {{0x80e0, 0xc1f0, 0x0100, 0xffff}};
-OamAttr *data_ov006_021374c4 = data_ov006_021374c8;
-OamAttr data_ov006_021374b0[1] = {{0x80e0, 0xc1f0, 0x0000, 0xffff}};
-OamAttr *data_ov006_021374ac = data_ov006_021374b0;
-extern OamAttr *data_ov006_021374e8;
-OamAttr data_ov006_021374f8[1] = {{0x80e0, 0xc1f0, 0x1006, 0xffff}};
-OamAttr *data_ov006_021374f4 = data_ov006_021374f8;
-OamAttr data_ov006_021375d4[1] = {{0x80e8, 0xc1f0, 0x010e, 0xffff}};
-OamAttr data_ov006_021375cc[1] = {{0x80e8, 0xc1f0, 0x1112, 0xffff}};
-OamAttr *sHanaBackgroundPartsB[] = {data_ov006_021375d4, data_ov006_021375cc};
+OamAttr sWigglerSprite0Oam[1] = {{0x80e0, 0xc1f0, 0x0018, 0xffff}};
+OamAttr *sWigglerSprite0 = sWigglerSprite0Oam;
+OamAttr sWigglerSprite1Oam[1] = {{0x80e0, 0xc1f0, 0x0100, 0xffff}};
+OamAttr *sWigglerSprite1 = sWigglerSprite1Oam;
+OamAttr sWigglerSprite2Oam[1] = {{0x80e0, 0xc1f0, 0x0000, 0xffff}};
+OamAttr *sWigglerSprite2 = sWigglerSprite2Oam;
+extern OamAttr *sWigglerSprite3;
+OamAttr sWigglerSprite4Oam[1] = {{0x80e0, 0xc1f0, 0x1006, 0xffff}};
+OamAttr *sWigglerSprite4 = sWigglerSprite4Oam;
+OamAttr sHanaBackgroundPartB0[1] = {{0x80e8, 0xc1f0, 0x010e, 0xffff}};
+OamAttr sHanaBackgroundPartB1[1] = {{0x80e8, 0xc1f0, 0x1112, 0xffff}};
+OamAttr *sHanaBackgroundPartsB[] = {sHanaBackgroundPartB0, sHanaBackgroundPartB1};
 
 OamAttr *sWigglerSprites[11] = {
-    data_ov006_021374b8,
-    data_ov006_021374c4,
-    data_ov006_021374ac,
-    data_ov006_021374e8,
-    data_ov006_021374f4,
+    sWigglerSprite0,
+    sWigglerSprite1,
+    sWigglerSprite2,
+    sWigglerSprite3,
+    sWigglerSprite4,
     sHanaBackgroundPartsB[0],
     sHanaBackgroundPartsB[1],
     (OamAttr *)sHanaBackgroundParts[0],

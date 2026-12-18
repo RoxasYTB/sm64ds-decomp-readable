@@ -2,13 +2,13 @@
 /* Big Boo's Haunt animated-furniture traps: the mesh-collision callback and
  * the four factories -- ov063/daTrsTrap_c_classInit.
  *
- * This file is the whole linker unit 0x0211d270..0x0211d3a0, 6 functions:
- *   0x0211d270  LatchStandingActor  latches the player into mStandingActor
- *   0x0211d28c  OnMeshClsnTouch     the dBgW callback, forwarding to it
- *   0x0211d2a0  daTrsTrap_c_classInit_TERESAPIT, _MERRYGOROUND, _BOOKSHELF,
+ * This file is the whole linker unit, 6 functions:
+ *   daTrsTrap_c::LatchStandingActor  LatchStandingActor  latches the player into mStandingActor
+ *   daTrsTrap_c::OnMeshClsnTouch  OnMeshClsnTouch     the dBgW callback, forwarding to it
+ *   daTrsTrap_c_classInit_TERESAPIT  daTrsTrap_c_classInit_TERESAPIT, _MERRYGOROUND, _BOOKSHELF,
  *               _KAIDAN
- * Below it, the method TU (d_a_trs_trap.cpp) ends at 0x0211d270 with
- * InitResources. Above it, daObjTh_Fall_Block_c opens at 0x0211d3a0.
+ * Below it, the method TU (d_a_trs_trap.cpp) ends at daTrsTrap_c::LatchStandingActor with
+ * InitResources. Above it, daObjTh_Fall_Block_c opens.
  *
  * KAIDAN, BOOKSHELF, MERRYGOROUND, and TERESAPIT all construct the ROM-proven
  * daTrsTrap_c class: each allocates 852 = 0x354, runs dActor_c's C2, stores

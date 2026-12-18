@@ -1,6 +1,6 @@
 //cpp
 /* ov006/dScMgD3DBase_c -- the 3D scene base shared by Jump, Jump2,
- * Trampoline and Trampoline2 (.text 0x020e6c28..0x020e7660).
+ * Trampoline and Trampoline2.
  *
  * Functions run in reverse of ROM order; do not reorder. The destructor is
  * inline in the header, so BeforeInitResources is the key function that
@@ -34,8 +34,7 @@ typedef struct Oam {
 
 extern "C" {
 
-/* ov006's own data. These six objects are this file's .bss
- * (0x02141a40..0x02141e54). The OAM shadow is a C++ array, so mwcc emits
+/* ov006's own data. These six objects are this file's .bss. The OAM shadow is a C++ array, so mwcc emits
  * __sinit_d_s_mg_d3d_base.cpp as a bare bx lr and one .ctor word. */
 MgCamera *sMgCurCamera;
 void *sD3DSubObjPalette;
@@ -45,15 +44,15 @@ void *sD3DLanguageFile;
 Oam sD3DOamShadow[128];
 extern const unsigned char sD3DSoundPanOffsets[8] = {0x00, 0x40, 0x80, 0xc0,
                                                      0xc0, 0x00, 0x00, 0x00};
-extern char data_ov004_020bcaa0[];
-extern char data_ov004_020bdccc[];
-extern char data_ov004_020bd074[];
-extern char data_ov004_020be34c[];
-extern char data_ov004_020bd698[];
+extern char sMgMenuScreenEnglish[];
+extern char sMgMenuScreenSpanish[];
+extern char sMgMenuScreenFrench[];
+extern char sMgMenuScreenGerman[];
+extern char sMgMenuScreenItalian[];
 unsigned int sD3DSubScreenBgByLanguage[5] = {
-    (unsigned int)data_ov004_020bcaa0, (unsigned int)data_ov004_020bdccc,
-    (unsigned int)data_ov004_020bd074, (unsigned int)data_ov004_020be34c,
-    (unsigned int)data_ov004_020bd698};
+    (unsigned int)sMgMenuScreenEnglish, (unsigned int)sMgMenuScreenSpanish,
+    (unsigned int)sMgMenuScreenFrench, (unsigned int)sMgMenuScreenGerman,
+    (unsigned int)sMgMenuScreenItalian};
 unsigned int sD3DCommonNcgByLanguage[5] = {
     194, 196, 191, 192, 193,
 };
@@ -367,7 +366,6 @@ void D3D_PlaySePannedLoop(int a0, int a1, int a2) {
     func_020126ac(a0, 6, 0, a2, pan);
 }
 
-/* Thunk: func_020126e8(a + 0x80000). */
 int D3D_PanForX(int a) {
     return func_020126e8(a + 0x80000);
 }

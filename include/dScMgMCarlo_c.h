@@ -1,10 +1,4 @@
-/* class dScMgMCarlo_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgMCarlo_c : dScMgSingle3DBase_c, single edge, offset 0
- * (build/rtti.json). Its own vtable sits at ov006:0x0213d664; the RTTI
- * pointer one word below it is _ZTI13dScMgMCarlo_c, which is what ties
- * that table to this class rather than to a neighbour.
- *
- * SIZE 0x60b0, from the factory's own `_ZN7fBase_cnwEm(0x60b0)`
+/* SIZE 0x60b0, from the factory's own `_ZN7fBase_cnwEm(0x60b0)`
  * (the classInit factory in src/minigames/d_s_mg_m_carlo.cpp).
  *
  * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
@@ -16,8 +10,7 @@
  * with the compiler-spelled element D1, ending exactly on 0x60a8 where the
  * own tail begins. The element type is RECOVERED here, the same
  * treatment dScMgCard_c's conversion gave its two hands: dMgMCarloCardObj_c,
- * confirmed by the cartridge's own RTTI pair (_ZTI at 0x0213d578, _ZTS at
- * 0x0213d5c8, build/rtti.json), and the member below carries that type, so
+ * confirmed by the cartridge's own RTTI pair, and the member below carries that type, so
  * the board's list walks spell real member access. The board lives on ONE
  * intrusive doubly-linked list threaded through the elements' mPrev/mNext
  * (head sMCarloCards, tail sMCarloCardsTail; sMCarloFirstPick /
@@ -46,17 +39,14 @@
 #include "Vector2.h"
 
 /* --- the board-card element class ------------------------------------------
-   Name RTTI-confirmed (build/rtti.json: _ZTS18dMgMCarloCardObj_c at
-   0x0213d5c8). Polymorphic with EXACTLY two vtable slots, measured off the
-   cartridge's own table (_ZTV18dMgMCarloCardObj_c at 0x0213d5ac, 0xc-byte
-   slot array, tools/rtti_vtables.py): slot 0 Render, slot 1 Update. NO
+   Name RTTI-confirmed. Polymorphic with EXACTLY two vtable slots, measured off the
+   cartridge's own table: slot 0 Render, slot 1 Update. NO
    virtual destructor -- the record is two slots wide and nothing in the
    range claims a D0.
 
    The slot names and every field name below are COINED from the matched
    bodies in src/minigames/d_s_mg_m_carlo.cpp -- the ROM's symbols for these
-   functions were address-only before this conversion renamed them
-   (func_ov006_020f7e2c and friends), so no recovered spelling exists to
+   functions were address-only before this conversion renamed them, so no recovered spelling exists to
    confirm or contradict them. Render draws
    the card through the Hud_RenderSprite bank table; Update runs the card's
    own motion/selection state machine. The fields: the 1:4096 fixed-point
@@ -82,15 +72,15 @@ struct dMgMCarloCardObj_c {
     dMgMCarloCardObj_c();
     ~dMgMCarloCardObj_c();
 
-    virtual void Render();          /* slot 0 -- ov006 0x020f7e2c */
-    virtual void Update(int event); /* slot 1 -- ov006 0x020f7ee4 */
+    virtual void Render();
+    virtual void Update(int event);
 
     /* board helpers reached on one card (not virtual, no table entry) */
-    int HitTest();                             /* ov006 0x020f8154 */
-    int IsPairWith(dMgMCarloCardObj_c *other); /* ov006 0x020f8224 */
-    void FlipAway(int n);                      /* ov006 0x020f82d0 */
-    void DealIn(int m);                        /* ov006 0x020f8320 */
-    void Init(int n);                          /* ov006 0x020f84a8 */
+    int HitTest();
+    int IsPairWith(dMgMCarloCardObj_c *other);
+    void FlipAway(int n);
+    void DealIn(int m);
+    void Init(int n);
 
     dMgMCarloCardObj_c *mPrev; /* 0x04 -- the board list runs tail-to-head */
     dMgMCarloCardObj_c *mNext; /* 0x08                                  */
@@ -131,11 +121,11 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
        the first of these and the first non-inline virtual declared after the
        inline destructor, is this class's KEY FUNCTION -- so the TU that defines
        it is the one that emits _ZTV13dScMgMCarlo_c. */
-    s32 InitResources();               /* slot  0 -- ov006 0x020f8d08 */
-    s32 Render();                      /* slot  9 -- ov006 0x020f85b0 */
+    s32 InitResources();
+    s32 Render();
     virtual void StartRound(int arg);  /* slot 18 */
     virtual int CanEndState(int mode); /* slot 19 */
-    s32 Behavior();                    /* slot  6 -- ov006 0x020f869c */
+    s32 Behavior();
 
     /* --- the round state machine's helpers, all static: none reads this.
        The register shape is the evidence -- r0 is either untouched or
@@ -143,14 +133,14 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
        below is the one member: the ROM passes this and its body never
        reads it, the honest-parameter form). Names coined from the bodies;
        see each definition in src/minigames/d_s_mg_m_carlo.cpp. */
-    static void UpdateBoard();                         /* ov006 0x020f7740 */
-    static void FlipDealtCards();                      /* ov006 0x020f7994 */
-    static int DrawCardValue();                        /* ov006 0x020f7a00 */
-    static int BoardReady();                           /* ov006 0x020f7a90 */
-    static int BoardBusy();                            /* ov006 0x020f7b10 */
-    static int HasRemovablePair();                     /* ov006 0x020f7b90 */
-    static void SetupBoard(dMgMCarloCardObj_c *cards); /* ov006 0x020f7c10 */
-    void RenderHud();                                  /* ov006 0x020f8540 */
+    static void UpdateBoard();
+    static void FlipDealtCards();
+    static int DrawCardValue();
+    static int BoardReady();
+    static int BoardBusy();
+    static int HasRemovablePair();
+    static void SetupBoard(dMgMCarloCardObj_c *cards);
+    void RenderHud();
 
     Dealer mDealer;                  /* 0x4f38 */
     dMgMCarloCardObj_c mArray[0x50]; /* 0x51a8..0x60a8 */

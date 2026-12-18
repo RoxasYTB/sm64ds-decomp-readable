@@ -5,7 +5,7 @@
  * the hit points and most tunings.
  *
  * Behavior runs one handler per mState out of the pointer-to-member table
- * data_ov079_02128280, which the static initializer fills at load:
+ * sBtnStates, which the static initializer fills at load:
  *    0 UpdateWaiting  waiting (the king's introduction talk)
  *    1 UpdateWalking  walking
  *    2 UpdateKingWalking  the king walking
@@ -22,11 +22,11 @@
  * the same routine (whomp.inc.c in the public n64decomp/sm64), the helper
  * takes its N64 name: PlaySfxFromPoundAnimation, OnGround, KingOnGround.
  *
- * The file tables: data_ov079_021275ec holds the plain Whomp's five
- * animation handles and, from data_ov079_02127600 on, the king's six, read
+ * The file tables: sBattanAnimationFiles holds the plain Whomp's five
+ * animation handles and, from sBattanKingAnimationFiles on, the king's six, read
  * as [mIsKing * 5 + n] (slot 3 is the walk, slot 2 the getting-up). The
- * model handles are data_ov079_02128170 (plain) / 02128168 (king), the
- * king's face texture 02128178, the collision meshes data_ov079_02127bf0[2].
+ * model handles are gBattanModelFile (plain) / gBattanKingModelFile (king), the
+ * king's face texture gBattanKingTextureSequenceFile, the collision meshes sBtnCollisionFiles[2].
  *
  * Known limits:
  * - OnHitByEgg's one caller is daYegg_c::HandleWallHit, a Yoshi egg hitting
@@ -119,13 +119,13 @@ extern daPly_c *gPlayers[];
    words are mid-table), so the data settles it. */
 extern CLPS_Block data_ov015_021135d4;
 
-extern const int data_ov079_021275dc[2] = {0x00003000, 0x00002000};
-extern const int data_ov079_021275e4[2] = {0x00028000, 0x00046000};
+extern const int sWalkSpeedByKind[2] = {0x00003000, 0x00002000};
+extern const int sFallSpeedByKind[2] = {0x00028000, 0x00046000};
 
 /* File-scope resource handles, constructed by the static initializer. */
-ModelFile data_ov079_02128170(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
-ModelFile data_ov079_02128168(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
-TexSeqFile data_ov079_02128178(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
+ModelFile gBattanModelFile(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
+ModelFile gBattanKingModelFile(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
+TexSeqFile gBattanKingTextureSequenceFile(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
 AnimFile gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA); /* the plain Whomp's BCAs */
 AnimFile gBattanAttack02AnimationFile(ASSET_BATTAN_ATTACK02_BCA);
 AnimFile gBattanRecoverAnimationFile(ASSET_BATTAN_RECOVER_BCA);
@@ -136,34 +136,34 @@ AnimFile gBattanKingAttack02AnimationFile(ASSET_BATTAN_KING_ATTACK02_BCA);
 AnimFile gBattanKingRecoverAnimationFile(ASSET_BATTAN_KING_RECOVER_BCA);
 AnimFile gBattanKingWalkAnimationFile(ASSET_BATTAN_KING_WALK_BCA);
 AnimFile gBattanKingWalkstartAnimationFile(ASSET_BATTAN_KING_WALKSTART_BCA);
-AnimFile data_ov079_021281b0(ASSET_BATTAN_KING_DAMAGE_BCA);
+AnimFile gBattanKingDamageAnimationFile(ASSET_BATTAN_KING_DAMAGE_BCA);
 ClsnFile gBattanCollisionFile(ASSET_BATTAN_KCL);          /* the plain Whomp's KCL */
 ClsnFile gBattanKingCollisionFile(ASSET_BATTAN_KING_KCL); /* the king's KCL */
 
 /* Plain Whomp animation handles, then the king's six. */
-extern AnimFile *const data_ov079_021275ec[5] = {
+extern AnimFile *const sBattanAnimationFiles[5] = {
     &gBattanAttack01AnimationFile, &gBattanAttack02AnimationFile,  &gBattanRecoverAnimationFile,
     &gBattanWalkAnimationFile,     &gBattanWalkstartAnimationFile,
 };
-extern AnimFile *const data_ov079_02127600[6] = {
+extern AnimFile *const sBattanKingAnimationFiles[6] = {
     &gBattanKingAttack01AnimationFile,  &gBattanKingAttack02AnimationFile,
     &gBattanKingRecoverAnimationFile,   &gBattanKingWalkAnimationFile,
-    &gBattanKingWalkstartAnimationFile, &data_ov079_021281b0,
+    &gBattanKingWalkstartAnimationFile, &gBattanKingDamageAnimationFile,
 };
 
 /* CLPS for the moving mesh, then the two collision handles. */
-CLPS_Block data_ov079_02127ba0 = {
+CLPS_Block sBattanClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-ClsnFile *data_ov079_02127bf0[2] = {
+ClsnFile *sBtnCollisionFiles[2] = {
     &gBattanCollisionFile,
     &gBattanKingCollisionFile,
 };
 
-int data_ov079_02127cfc[96] = {
+int sTipLiftCurve[96] = {
     0x00025000, 0x0002c000, 0x00030000, 0x00034000, 0x00038000, 0x00040000, 0x00046000, 0x0004a000,
     0x0004e000, 0x00054000, 0x00052000, 0x00050000, 0x0004c000, 0x00048000, 0x00044000, 0x00040000,
     0x0003c000, 0x00034000, 0x0002c000, 0x00028000, 0x00024000, 0x00024000, 0x00020000, 0x0001c000,
@@ -179,7 +179,7 @@ int data_ov079_02127cfc[96] = {
 };
 
 /* Twelve state handlers. The initializer copies each member pointer into this table. */
-daBtn_c::StateFunc data_ov079_02128280[12] = {
+daBtn_c::StateFunc sBtnStates[12] = {
     &daBtn_c::UpdateWaiting,    &daBtn_c::UpdateWalking,       &daBtn_c::UpdateKingWalking,
     &daBtn_c::UpdateLeaningIn,  &daBtn_c::UpdateFallingOnFace, &daBtn_c::UpdateSlammingDown,
     &daBtn_c::UpdateGettingUp,  &daBtn_c::UpdateTurningBack,   &daBtn_c::UpdateDefeated,
@@ -218,27 +218,27 @@ int daBtn_c::InitResources() {
 
     if (IsActorID(this, 0xa5)) {
         mIsKing = 1;
-        bmd = dExtSimpleModel_c::LoadFile(data_ov079_02128168);
+        bmd = dExtSimpleModel_c::LoadFile(gBattanKingModelFile);
         mAnmModel.SetFile((BMD_File *)bmd, 1, -1);
         animIdx = 0;
         do {
-            dExtFrameCtrl_c::LoadFile(*data_ov079_02127600[animIdx]);
+            dExtFrameCtrl_c::LoadFile(*sBattanKingAnimationFiles[animIdx]);
             animIdx += 1;
         } while (animIdx < 6);
-        dExtAnmTexPat_c::LoadFile(data_ov079_02128178);
+        dExtAnmTexPat_c::LoadFile(gBattanKingTextureSequenceFile);
     } else {
         mIsKing = 0;
-        bmd = dExtSimpleModel_c::LoadFile(data_ov079_02128170);
+        bmd = dExtSimpleModel_c::LoadFile(gBattanModelFile);
         mAnmModel.SetFile((BMD_File *)bmd, 1, -1);
         animIdx = 0;
         do {
-            dExtFrameCtrl_c::LoadFile(*data_ov079_021275ec[animIdx]);
+            dExtFrameCtrl_c::LoadFile(*sBattanAnimationFiles[animIdx]);
             animIdx += 1;
         } while (animIdx < 5);
     }
 
     idx = mIsKing;
-    dBgW_Kc::LoadFile(*data_ov079_02127bf0[idx]);
+    dBgW_Kc::LoadFile(*sBtnCollisionFiles[idx]);
 
     if (mShadowModel.InitCuboid() == 0) {
         return 0;
@@ -246,9 +246,9 @@ int daBtn_c::InitResources() {
 
     if (mIsKing != 0) {
         mHitPoints = 3;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov079_02128168.filePtr,
-                                 *(BTP_File *)data_ov079_02128178.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov079_02128178.filePtr, 0, 0x1000, 0);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gBattanKingModelFile.filePtr,
+                                 *(BTP_File *)gBattanKingTextureSequenceFile.filePtr);
+        mTextureSequence.SetFile(*(BTP_File *)gBattanKingTextureSequenceFile.filePtr, 0, 0x1000, 0);
         mTextureSequence.SetFlags(0x40000000);
         mTextureSequence.speed = 0x1000;
         mTextureSequence.currFrame = 0;
@@ -263,10 +263,10 @@ int daBtn_c::InitResources() {
 
     idx = mIsKing;
     if (idx == 0) {
-        mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)data_ov079_02127bf0[idx]->filePtr,
-                                                mMeshMatrix, 0x199, mAngle.y, data_ov079_02127ba0);
+        mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)sBtnCollisionFiles[idx]->filePtr,
+                                                mMeshMatrix, 0x199, mAngle.y, sBattanClpsBlock);
     } else {
-        mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)data_ov079_02127bf0[idx]->filePtr,
+        mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)sBtnCollisionFiles[idx]->filePtr,
                                                 mMeshMatrix, 0x1000, mAngle.y, data_ov015_021135d4);
     }
 
@@ -291,7 +291,7 @@ int daBtn_c::InitResources() {
     mSubTimer = 0;
 
     idx = mIsKing;
-    anim = data_ov079_021275ec[idx * 5 + 3]->filePtr;
+    anim = sBattanAnimationFiles[idx * 5 + 3]->filePtr;
     mAnmModel.SetAnim((BCA_File *)anim, 0, 0x1000, 0);
 
     mSpawnPos.x = mPos.x;
@@ -388,7 +388,7 @@ int daBtn_c::Behavior() {
 
     {
         int idx = mState;
-        StateFunc *step = &data_ov079_02128280[idx];
+        StateFunc *step = &sBtnStates[idx];
         (this->**step)();
 
         {
@@ -425,16 +425,16 @@ int daBtn_c::CleanupResources() {
     int i;
     if (mMovingMeshCollider.IsEnabled())
         mMovingMeshCollider.Disable();
-    data_ov079_02127bf0[mIsKing]->Release();
+    sBtnCollisionFiles[mIsKing]->Release();
     if (mIsKing) {
-        data_ov079_02128168.Release();
+        gBattanKingModelFile.Release();
         for (i = 0; i < 6; i++)
-            data_ov079_02127600[i]->Release();
-        data_ov079_02128178.Release();
+            sBattanKingAnimationFiles[i]->Release();
+        gBattanKingTextureSequenceFile.Release();
     } else {
-        data_ov079_02128170.Release();
+        gBattanModelFile.Release();
         for (i = 0; i < 5; i++)
-            data_ov079_021275ec[i]->Release();
+            sBattanAnimationFiles[i]->Release();
     }
     return 1;
 }
@@ -448,7 +448,7 @@ void daBtn_c::UpdateWaiting() {
     Vector3 pos;
 
     if (mAnmModel.Finished() != 0) {
-        mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000, 0);
     }
 
     if (mIsKing != 0) {
@@ -517,7 +517,7 @@ void daBtn_c::UpdateWaiting() {
             break;
         case 6:
             mState = 2;
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
             break;
         }
@@ -525,7 +525,7 @@ void daBtn_c::UpdateWaiting() {
     } else {
         if (mNearestDist < 0x3e8000) {
             mState = 1;
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
         }
         mAnmModel.Advance();
@@ -539,7 +539,7 @@ void daBtn_c::UpdateWaiting() {
    pace picks up. */
 void daBtn_c::UpdateWalking() {
     unsigned int frame;
-    int king; /* an int copy of idx: indexing data_ov079_021275dc by the u8 changes the code */
+    int king; /* an int copy of idx: indexing sWalkSpeedByKind by the u8 changes the code */
     u8 idx;
     unsigned int q;
     AnimFile *walk;
@@ -549,7 +549,7 @@ void daBtn_c::UpdateWalking() {
 
     idx = mIsKing;
     q = mAnmModel.currFrame;
-    walk = data_ov079_021275ec[((int)idx * 5) + 3];
+    walk = sBattanAnimationFiles[((int)idx * 5) + 3];
     cur = mAnmModel.file;
     want = walk->filePtr;
     frame = (unsigned short)(q >> 12);
@@ -559,15 +559,15 @@ void daBtn_c::UpdateWalking() {
             mHorzSpeed = 0;
         } else {
             king = idx;
-            mHorzSpeed = data_ov079_021275dc[king];
+            mHorzSpeed = sWalkSpeedByKind[king];
         }
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
         }
     } else {
         king = idx;
-        mHorzSpeed = data_ov079_021275dc[king];
+        mHorzSpeed = sWalkSpeedByKind[king];
     }
 
     if (gCurrentSublevel == 0x27)
@@ -577,23 +577,23 @@ void daBtn_c::UpdateWalking() {
     mAnmModel.speed = 0x1000;
     if (::Vec3_HorzDist(&mPos, &mSpawnPos) > lim) {
         mState = 7;
-        mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000, 0);
         mFlags &= ~0x2000000;
     } else {
         if (mFrontDist < 0x5dc000) {
             mHorzSpeed = 0x9000;
-            mAnmModel.speed = data_ov079_021275dc[mIsKing];
+            mAnmModel.speed = sWalkSpeedByKind[mIsKing];
         }
-        if (mAnmModel.file == data_ov079_021275ec[mIsKing * 5 + 3]->filePtr) {
+        if (mAnmModel.file == sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
             if (mFrontDist < 0xc8000) {
                 mState = 3;
-                mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5]->filePtr, 0x40000000,
+                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, 0x40000000,
                                   0x1000, 0);
             }
         }
     }
 
-    if (mAnmModel.file == data_ov079_021275ec[mIsKing * 5 + 3]->filePtr) {
+    if (mAnmModel.file == sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
         if (frame <= 7 || (frame >= 0x1e && frame <= 0x26)) {
             mHorzSpeed = 0;
             if (mStepPlayed == 0) {
@@ -616,14 +616,14 @@ void daBtn_c::UpdateWalking() {
 void daBtn_c::UpdateKingWalking() {
     daPly_c *r;
 
-    if (mAnmModel.file != data_ov079_021275ec[mIsKing * 5 + 3]->filePtr) {
+    if (mAnmModel.file != sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr) {
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
         }
     }
 
-    mHorzSpeed = data_ov079_021275dc[mIsKing];
+    mHorzSpeed = sWalkSpeedByKind[mIsKing];
     mAnmModel.speed = 0x1000;
     PushNearestPlayer();
 
@@ -638,7 +638,7 @@ void daBtn_c::UpdateKingWalking() {
         r = mPlayers[mFrontPlayer];
         if (r->mIsMega == 0) {
             if (mFrontDist < 0x190000) {
-                mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5]->filePtr, 0x40000000,
+                mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, 0x40000000,
                                   0x1000, 0);
                 mState = 3;
             }
@@ -668,7 +668,7 @@ void daBtn_c::UpdateKingWalking() {
         mPos.y = mSpawnPos.y;
         five = 5;
         mPos.z = mSpawnPos.z;
-        tab = data_ov079_021275ec;
+        tab = sBattanAnimationFiles;
         t = mSpawnAngleX;
         ma = &mAnmModel;
         mAngle.x = t;
@@ -707,7 +707,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         void *want;
         i = mIsKing;
         q = mAnmModel.currFrame;
-        e = data_ov079_021275ec[i * 5 + 3];
+        e = sBattanAnimationFiles[i * 5 + 3];
         cur = mAnmModel.file;
         want = e->filePtr;
         frame = (unsigned short)(q >> 12);
@@ -780,7 +780,7 @@ void daBtn_c::UpdateFallingOnFace() {
     mMovingMeshCollider.SetDepthByDir();
     mAnmModel.Advance();
     if (mStateTimer == 0)
-        mSpeed.y = data_ov079_021275e4[mIsKing];
+        mSpeed.y = sFallSpeedByKind[mIsKing];
     if (mStateTimer < 8)
         return;
     if (mIsKing) {
@@ -822,7 +822,7 @@ void daBtn_c::UpdateSlammingDown() {
     mMovingMeshCollider.ClearDepthByDir();
     mMovingMeshCollider.SetShallowOnly();
     mSubState++;
-    mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 1]->filePtr, 0x40000000, 0x1000,
+    mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 1]->filePtr, 0x40000000, 0x1000,
                       0);
     v.x = mPos.x;
     v.y = mPos.y;
@@ -923,10 +923,10 @@ void daBtn_c::KingOnGround() {
                 Particle::System::NewSimple(kPtclWhompPounded, p[0], p[1], p[2]);
             }
             if (mHitPoints == 0) {
-                mAnmModel.SetAnim((BCA_File *)data_ov079_021281b0.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
                 mState = 8;
             } else {
-                mAnmModel.SetAnim((BCA_File *)data_ov079_021281b0.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
                 mPounder = 0;
                 mTextureSequence.Advance();
                 mSubState++;
@@ -1021,7 +1021,7 @@ void daBtn_c::UpdateGettingUp() {
             }
             mPlayerSquashed = 0;
             mSubState = 0xb;
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 2]->filePtr, 0x40000000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, 0x40000000,
                               0x1000, 0);
             mSubTimer = 0;
             return;
@@ -1035,7 +1035,7 @@ void daBtn_c::UpdateGettingUp() {
             return;
         mPlayerSquashed = 0;
         mSubState++;
-        mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 2]->filePtr, 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 2]->filePtr, 0x40000000,
                           0x1000, 0);
         mSubTimer = 0;
         return;
@@ -1051,7 +1051,7 @@ void daBtn_c::UpdateGettingUp() {
         mPitchSpeed = 0;
         mAngle.x = 0;
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 4]->filePtr, 0x40000000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 4]->filePtr, 0x40000000,
                               0x1000, 0);
 
             if (mIsKing == 0) {
@@ -1082,7 +1082,7 @@ void daBtn_c::UpdateGettingUp() {
         v = mIsKing;
         q = mAnmModel.currFrame;
         m = v * 0x30;
-        mTipLift = data_ov079_02127cfc[m + ((unsigned short)(q >> 12))];
+        mTipLift = sTipLiftCurve[m + ((unsigned short)(q >> 12))];
     }
 }
 
@@ -1105,10 +1105,10 @@ void daBtn_c::UpdateTurningBack() {
             mAngle.y = mPrevAngle.y;
         }
     } else {
-        mHorzSpeed = data_ov079_021275dc[mIsKing];
+        mHorzSpeed = sWalkSpeedByKind[mIsKing];
         if (mStateTimer > 42) {
             mState = 1;
-            mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5 + 3]->filePtr, 0, 0x1000,
                               0);
         }
     }
@@ -1656,7 +1656,7 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
             SpawnCoins(pos, 1, 0, 0);
         }
         mHorzSpeed = 0;
-        mAnmModel.SetAnim((BCA_File *)data_ov079_021275ec[mIsKing * 5]->filePtr, 0x40000000, 0x1000,
+        mAnmModel.SetAnim((BCA_File *)sBattanAnimationFiles[mIsKing * 5]->filePtr, 0x40000000, 0x1000,
                           0);
         mAnmModel.speed = 0x4000;
         mState = 0xb;

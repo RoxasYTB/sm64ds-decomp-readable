@@ -1,0 +1,1372 @@
+module	addr	old	new	evidence
+ov004	0x020b9e00	data_ov004_020b9e00	sMgMsgThreeCardSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgThreeCardSpritesByLanguage
+ov004	0x020b9e04	data_ov004_020b9e04	sMgMsgFullHouseSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgFullHouseSpritesByLanguage
+ov004	0x020b9e08	data_ov004_020b9e08	sMgMsgTwoPairSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgTwoPairSpritesByLanguage
+ov004	0x020b9e0c	data_ov004_020b9e0c	sMgMsgDrawSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgDrawSpritesByLanguage
+ov004	0x020b9e10	data_ov004_020b9e10	sMgMsgLikeSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgLikeSpritesByLanguage
+ov004	0x020b9e14	data_ov004_020b9e14	sMgMsgFourCardSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgFourCardSpritesByLanguage
+ov004	0x020b9e18	data_ov004_020b9e18	sMgMsgLevelClearSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgLevelClearSpritesByLanguage
+ov004	0x020b9e1c	data_ov004_020b9e1c	sMgMsgLevelClearSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgLevelClearSpritesByLanguage
+ov004	0x020b9e20	data_ov004_020b9e20	sMgMsgTwoPairSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgTwoPairSpritesByLanguage
+ov004	0x020b9e24	data_ov004_020b9e24	sMgMsgTwoPairSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgTwoPairSpritesByLanguage
+ov004	0x020b9e28	data_ov004_020b9e28	sMgMsgLikeSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgLikeSpritesByLanguage
+ov004	0x020b9e2c	data_ov004_020b9e2c	sMgMsgFourCardSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgFourCardSpritesByLanguage
+ov004	0x020b9e30	data_ov004_020b9e30	sMgMsgFourCardSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgFourCardSpritesByLanguage
+ov004	0x020b9e34	data_ov004_020b9e34	sMgMsgLikeSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgLikeSpritesByLanguage
+ov004	0x020b9e38	data_ov004_020b9e38	sMgMsgLevelClearSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgLevelClearSpritesByLanguage
+ov004	0x020b9e3c	data_ov004_020b9e3c	sMgMsgOnePairSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgOnePairSpritesByLanguage
+ov004	0x020b9e40	data_ov004_020b9e40	sMgMsgOnePairSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgOnePairSpritesByLanguage
+ov004	0x020b9e44	data_ov004_020b9e44	sMgMsgTwoPairSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgTwoPairSpritesByLanguage
+ov004	0x020b9e48	data_ov004_020b9e48	sMgMsgQuitSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgQuitSpritesByLanguage
+ov004	0x020b9e4c	data_ov004_020b9e4c	sMgMsgSuperEsperSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgSuperEsperSpritesByLanguage
+ov004	0x020b9e54	data_ov004_020b9e54	sMgMsgLevelClearSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgLevelClearSpritesByLanguage
+ov004	0x020b9e58	data_ov004_020b9e58	sMgMsgOnePairSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgOnePairSpritesByLanguage
+ov004	0x020b9e5c	data_ov004_020b9e5c	sMgMsgThreeCardSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgThreeCardSpritesByLanguage
+ov004	0x020b9e60	data_ov004_020b9e60	sMgMsgThreeCardSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgThreeCardSpritesByLanguage
+ov004	0x020b9e64	data_ov004_020b9e64	sMgMsgWhereSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgWhereSpritesByLanguage
+ov004	0x020b9e68	data_ov004_020b9e68	sMgMsgTooBadSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgTooBadSpritesByLanguage
+ov004	0x020b9e6c	data_ov004_020b9e6c	sMgMsgTooBadSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgTooBadSpritesByLanguage
+ov004	0x020b9e74	data_ov004_020b9e74	sMgMsgDislikeSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgDislikeSpritesByLanguage
+ov004	0x020b9e80	data_ov004_020b9e80	sMgMsgOnePairSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgOnePairSpritesByLanguage
+ov004	0x020b9e84	data_ov004_020b9e84	sMgMsgQuitSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgQuitSpritesByLanguage
+ov004	0x020b9e88	data_ov004_020b9e88	sMgMsgTooBadSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgTooBadSpritesByLanguage
+ov004	0x020b9e94	data_ov004_020b9e94	sMgMsgGameOverSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgGameOverSpritesByLanguage
+ov004	0x020b9e9c	data_ov004_020b9e9c	sMgMsgLevelSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgLevelSpritesByLanguage
+ov004	0x020b9ea0	data_ov004_020b9ea0	sMgMsgFiveCardSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgFiveCardSpritesByLanguage
+ov004	0x020b9eac	data_ov004_020b9eac	sMgMsgHateSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgHateSpritesByLanguage
+ov004	0x020b9eb0	data_ov004_020b9eb0	sMgMsgNoPairSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgNoPairSpritesByLanguage
+ov004	0x020b9eb4	data_ov004_020b9eb4	sMgMsgTimeOverSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgTimeOverSpritesByLanguage
+ov004	0x020b9ec0	data_ov004_020b9ec0	sMgMsgLikeSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgLikeSpritesByLanguage
+ov004	0x020b9ec4	data_ov004_020b9ec4	sMgMsgTimeOverSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgTimeOverSpritesByLanguage
+ov004	0x020b9ec8	data_ov004_020b9ec8	sMgMsgWhereSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgWhereSpritesByLanguage
+ov004	0x020b9ecc	data_ov004_020b9ecc	sMgMsgLevelSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgLevelSpritesByLanguage
+ov004	0x020b9ed0	data_ov004_020b9ed0	sMgMsgStartSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgStartSpritesByLanguage
+ov004	0x020b9ed8	data_ov004_020b9ed8	sMgMsgPerfectSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgPerfectSpritesByLanguage
+ov004	0x020b9edc	data_ov004_020b9edc	sMgMsgLevelSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgLevelSpritesByLanguage
+ov004	0x020b9ee0	data_ov004_020b9ee0	sMgMsgFourCardSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgFourCardSpritesByLanguage
+ov004	0x020b9eec	data_ov004_020b9eec	sMgMsgGameOverSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgGameOverSpritesByLanguage
+ov004	0x020b9ef4	data_ov004_020b9ef4	sMgMsgGameOverSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgGameOverSpritesByLanguage
+ov004	0x020b9ef8	data_ov004_020b9ef8	sMgMsgFullHouseSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgFullHouseSpritesByLanguage
+ov004	0x020b9f00	data_ov004_020b9f00	sMgMsgHiScoreSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgHiScoreSpritesByLanguage
+ov004	0x020b9f04	data_ov004_020b9f04	sMgMsgLevelSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgLevelSpritesByLanguage
+ov004	0x020b9f08	data_ov004_020b9f08	sMgMsgStartSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgStartSpritesByLanguage
+ov004	0x020b9f10	data_ov004_020b9f10	sMgMsgGoalSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgGoalSpritesByLanguage
+ov004	0x020b9f14	data_ov004_020b9f14	sMgMsgEsperSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgEsperSpritesByLanguage
+ov004	0x020b9f18	data_ov004_020b9f18	sMgMsgYouWinSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgYouWinSpritesByLanguage
+ov004	0x020b9f1c	data_ov004_020b9f1c	sMgMsgResultHiScoreSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgResultHiScoreSpritesByLanguage
+ov004	0x020b9f20	data_ov004_020b9f20	sMgMsgResultHiScoreSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgResultHiScoreSpritesByLanguage
+ov004	0x020b9f24	data_ov004_020b9f24	sMgMsgRetrySpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgRetrySpritesByLanguage
+ov004	0x020b9f28	data_ov004_020b9f28	sMgMsgWhereSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgWhereSpritesByLanguage
+ov004	0x020b9f30	data_ov004_020b9f30	sMgMsgYouWinSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgYouWinSpritesByLanguage
+ov004	0x020b9f34	data_ov004_020b9f34	sMgMsgRetrySpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgRetrySpritesByLanguage
+ov004	0x020b9f38	data_ov004_020b9f38	sMgMsgPerfectSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgPerfectSpritesByLanguage
+ov004	0x020b9f3c	data_ov004_020b9f3c	sMgMsgRetrySpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgRetrySpritesByLanguage
+ov004	0x020b9f40	data_ov004_020b9f40	sMgMsgYouWinSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgYouWinSpritesByLanguage
+ov004	0x020b9f44	data_ov004_020b9f44	sMgMsgDrawSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgDrawSpritesByLanguage
+ov004	0x020b9f48	data_ov004_020b9f48	sMgMsgHateSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgHateSpritesByLanguage
+ov004	0x020b9f4c	data_ov004_020b9f4c	sMgMsgNoPairSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgNoPairSpritesByLanguage
+ov004	0x020b9f50	data_ov004_020b9f50	sMgMsgTimeOverSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgTimeOverSpritesByLanguage
+ov004	0x020b9f58	data_ov004_020b9f58	sMgMsgHiScoreSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgHiScoreSpritesByLanguage
+ov004	0x020b9f64	data_ov004_020b9f64	sMgMsgQuitSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgQuitSpritesByLanguage
+ov004	0x020b9f68	data_ov004_020b9f68	sMgMsgWhereSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgWhereSpritesByLanguage
+ov004	0x020b9f6c	data_ov004_020b9f6c	sMgMsgDrawSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgDrawSpritesByLanguage
+ov004	0x020b9f70	data_ov004_020b9f70	sMgMsgGoalSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgGoalSpritesByLanguage
+ov004	0x020b9f74	data_ov004_020b9f74	sMgMsgQuitSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgQuitSpritesByLanguage
+ov004	0x020b9f80	data_ov004_020b9f80	sMgMsgGoalSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgGoalSpritesByLanguage
+ov004	0x020b9f84	data_ov004_020b9f84	sMgMsgStartSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgStartSpritesByLanguage
+ov004	0x020b9f8c	data_ov004_020b9f8c	sMgMsgPerfectSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgPerfectSpritesByLanguage
+ov004	0x020b9f90	data_ov004_020b9f90	sMgMsgThreeCardSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgThreeCardSpritesByLanguage
+ov004	0x020b9f94	data_ov004_020b9f94	sMgMsgPerfectSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgPerfectSpritesByLanguage
+ov004	0x020b9f98	data_ov004_020b9f98	sMgMsgHiScoreSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgHiScoreSpritesByLanguage
+ov004	0x020b9f9c	data_ov004_020b9f9c	sMgMsgDislikeSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgDislikeSpritesByLanguage
+ov004	0x020b9fa4	data_ov004_020b9fa4	sMgMsgGameOverSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgGameOverSpritesByLanguage
+ov004	0x020b9fa8	data_ov004_020b9fa8	sMgMsgEsperSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgEsperSpritesByLanguage
+ov004	0x020b9fac	data_ov004_020b9fac	sMgMsgResultHiScoreSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgResultHiScoreSpritesByLanguage
+ov004	0x020b9fb0	data_ov004_020b9fb0	sMgMsgHateSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgHateSpritesByLanguage
+ov004	0x020b9fb4	data_ov004_020b9fb4	sMgMsgHiScoreSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgHiScoreSpritesByLanguage
+ov004	0x020b9fb8	data_ov004_020b9fb8	sMgMsgSuperEsperSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgSuperEsperSpritesByLanguage
+ov004	0x020b9fbc	data_ov004_020b9fbc	sMgMsgFullHouseSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgFullHouseSpritesByLanguage
+ov004	0x020b9fc0	data_ov004_020b9fc0	sMgMsgGoalSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgGoalSpritesByLanguage
+ov004	0x020b9fc4	data_ov004_020b9fc4	sMgMsgNoPairSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgNoPairSpritesByLanguage
+ov004	0x020b9fcc	data_ov004_020b9fcc	sMgMsgHateSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgHateSpritesByLanguage
+ov004	0x020b9fd0	data_ov004_020b9fd0	sMgMsgFiveCardSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgFiveCardSpritesByLanguage
+ov004	0x020b9fd4	data_ov004_020b9fd4	sMgMsgSuperEsperSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgSuperEsperSpritesByLanguage
+ov004	0x020b9fdc	data_ov004_020b9fdc	sMgMsgTooBadSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgTooBadSpritesByLanguage
+ov004	0x020b9fe0	data_ov004_020b9fe0	sMgMsgDrawSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgDrawSpritesByLanguage
+ov004	0x020b9fe4	data_ov004_020b9fe4	sMgMsgLoveSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgLoveSpritesByLanguage
+ov004	0x020b9fe8	data_ov004_020b9fe8	sMgMsgLoveSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgLoveSpritesByLanguage
+ov004	0x020b9fec	data_ov004_020b9fec	sMgMsgStartSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgStartSpritesByLanguage
+ov004	0x020b9ff0	data_ov004_020b9ff0	sMgMsgDislikeSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgDislikeSpritesByLanguage
+ov004	0x020b9ff4	data_ov004_020b9ff4	sMgMsgNoPairSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgNoPairSpritesByLanguage
+ov004	0x020b9ff8	data_ov004_020b9ff8	sMgMsgEsperSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgEsperSpritesByLanguage
+ov004	0x020ba000	data_ov004_020ba000	sMgMsgYouWinSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgYouWinSpritesByLanguage
+ov004	0x020ba004	data_ov004_020ba004	sMgMsgLoveSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgLoveSpritesByLanguage
+ov004	0x020ba008	data_ov004_020ba008	sMgMsgDislikeSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgDislikeSpritesByLanguage
+ov004	0x020ba00c	data_ov004_020ba00c	sMgMsgRetrySpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgRetrySpritesByLanguage
+ov004	0x020ba014	data_ov004_020ba014	sMgMsgFiveCardSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgFiveCardSpritesByLanguage
+ov004	0x020ba018	data_ov004_020ba018	sMgMsgSuperEsperSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgSuperEsperSpritesByLanguage
+ov004	0x020ba01c	data_ov004_020ba01c	sMgMsgLoveSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgLoveSpritesByLanguage
+ov004	0x020ba020	data_ov004_020ba020	sMgMsgEsperSpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMsgEsperSpritesByLanguage
+ov004	0x020ba024	data_ov004_020ba024	sMgMsgResultHiScoreSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgResultHiScoreSpritesByLanguage
+ov004	0x020ba028	data_ov004_020ba028	sMgMsgTimeOverSpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMsgTimeOverSpritesByLanguage
+ov004	0x020ba02c	data_ov004_020ba02c	sMgMsgFullHouseSpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMsgFullHouseSpritesByLanguage
+ov004	0x020ba030	data_ov004_020ba030	sMgMsgFiveCardSpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMsgFiveCardSpritesByLanguage
+ov004	0x020ba034	data_ov004_020ba034	sMgMsgFullHouseFrenchSprite0	sprite (OAM list) at +0 of sMgMsgFullHouseSpritesFrench
+ov004	0x020ba054	data_ov004_020ba054	sMgMsgNoPairSpanishSprite0	sprite (OAM list) at +0 of sMgMsgNoPairSpritesSpanish
+ov004	0x020ba074	data_ov004_020ba074	sMgMsgFullHouseItalianSprite0	sprite (OAM list) at +0 of sMgMsgFullHouseSpritesItalian
+ov004	0x020ba094	data_ov004_020ba094	sMgMsgFullHouseSpanishSprite0	sprite (OAM list) at +0 of sMgMsgFullHouseSpritesSpanish
+ov004	0x020ba0b4	data_ov004_020ba0b4	sMgMsgDislikeItalianSprite0	sprite (OAM list) at +0 of sMgMsgDislikeSpritesItalian
+ov004	0x020ba0d4	data_ov004_020ba0d4	sMgMsgGoalGermanSprite0	sprite (OAM list) at +0 of sMgMsgGoalSpritesGerman
+ov004	0x020ba0f4	data_ov004_020ba0f4	sMgMsgGoalSpanishSprite0	sprite (OAM list) at +0 of sMgMsgGoalSpritesSpanish
+ov004	0x020ba114	data_ov004_020ba114	sMgMsgHateFrenchSprite0	sprite (OAM list) at +0 of sMgMsgHateSpritesFrench
+ov004	0x020ba134	data_ov004_020ba134	sMgMsgGoalEnglishSprite0	sprite (OAM list) at +0 of sMgMsgGoalSpritesEnglish
+ov004	0x020ba154	data_ov004_020ba154	sMgMsgHateGermanSprite0	sprite (OAM list) at +0 of sMgMsgHateSpritesGerman
+ov004	0x020ba174	data_ov004_020ba174	sMgMsgHateEnglishSprite0	sprite (OAM list) at +0 of sMgMsgHateSpritesEnglish
+ov004	0x020ba194	data_ov004_020ba194	sMgMsgHateItalianSprite0	sprite (OAM list) at +0 of sMgMsgHateSpritesItalian
+ov004	0x020ba1b4	data_ov004_020ba1b4	sMgMsgHateSpanishSprite0	sprite (OAM list) at +0 of sMgMsgHateSpritesSpanish
+ov004	0x020ba1d4	data_ov004_020ba1d4	sMgMsgLoveEnglishSprite0	sprite (OAM list) at +0 of sMgMsgLoveSpritesEnglish
+ov004	0x020ba1f4	data_ov004_020ba1f4	sMgMsgNoPairEnglishSprite0	sprite (OAM list) at +0 of sMgMsgNoPairSpritesEnglish
+ov004	0x020ba214	data_ov004_020ba214	sMgMsgQuitEnglishSprite0	sprite (OAM list) at +0 of sMgMsgQuitSpritesEnglish
+ov004	0x020ba234	data_ov004_020ba234	sMgMsgQuitItalianSprite0	sprite (OAM list) at +0 of sMgMsgQuitSpritesItalian
+ov004	0x020ba254	data_ov004_020ba254	sMgMsgLevelClearSpanishSprite0	sprite (OAM list) at +0 of sMgMsgLevelClearSpritesSpanish
+ov004	0x020ba274	data_ov004_020ba274	sMgMsgLikeFrenchSprite0	sprite (OAM list) at +0 of sMgMsgLikeSpritesFrench
+ov004	0x020ba294	data_ov004_020ba294	sMgMsgDislikeFrenchSprite0	sprite (OAM list) at +0 of sMgMsgDislikeSpritesFrench
+ov004	0x020ba2b4	data_ov004_020ba2b4	sMgMsgLikeGermanSprite0	sprite (OAM list) at +0 of sMgMsgLikeSpritesGerman
+ov004	0x020ba2d4	data_ov004_020ba2d4	sMgMsgThreeCardSpanishSprite0	sprite (OAM list) at +0 of sMgMsgThreeCardSpritesSpanish
+ov004	0x020ba2f4	data_ov004_020ba2f4	sMgMsgLikeSpanishSprite0	sprite (OAM list) at +0 of sMgMsgLikeSpritesSpanish
+ov004	0x020ba314	data_ov004_020ba314	sMgMsgLoveFrenchSprite0	sprite (OAM list) at +0 of sMgMsgLoveSpritesFrench
+ov004	0x020ba334	data_ov004_020ba334	sMgMsgLoveGermanSprite0	sprite (OAM list) at +0 of sMgMsgLoveSpritesGerman
+ov004	0x020ba354	data_ov004_020ba354	sMgMsgDrawEnglishSprite0	sprite (OAM list) at +0 of sMgMsgDrawSpritesEnglish
+ov004	0x020ba374	data_ov004_020ba374	sMgMsgLoveItalianSprite0	sprite (OAM list) at +0 of sMgMsgLoveSpritesItalian
+ov004	0x020ba394	data_ov004_020ba394	sMgMsgDislikeGermanSprite0	sprite (OAM list) at +0 of sMgMsgDislikeSpritesGerman
+ov004	0x020ba3b4	data_ov004_020ba3b4	sMgMsgLoveSpanishSprite0	sprite (OAM list) at +0 of sMgMsgLoveSpritesSpanish
+ov004	0x020ba3d4	data_ov004_020ba3d4	sMgMsgDislikeSpanishSprite0	sprite (OAM list) at +0 of sMgMsgDislikeSpritesSpanish
+ov004	0x020ba3f4	data_ov004_020ba3f4	sMgMsgNoPairFrenchSprite0	sprite (OAM list) at +0 of sMgMsgNoPairSpritesFrench
+ov004	0x020ba414	data_ov004_020ba414	sMgMsgStartEnglishSprite0	sprite (OAM list) at +0 of sMgMsgStartSpritesEnglish
+ov004	0x020ba43c	data_ov004_020ba43c	sMgMsgOnePairEnglishSprite0	sprite (OAM list) at +0 of sMgMsgOnePairSpritesEnglish
+ov004	0x020ba464	data_ov004_020ba464	sMgMsgFiveCardEnglishSprite0	sprite (OAM list) at +0 of sMgMsgFiveCardSpritesEnglish
+ov004	0x020ba48c	data_ov004_020ba48c	sMgMsgEsperEnglishSprite0	sprite (OAM list) at +0 of sMgMsgEsperSpritesEnglish
+ov004	0x020ba4b4	data_ov004_020ba4b4	sMgMsgLevelClearEnglishSprite0	sprite (OAM list) at +0 of sMgMsgLevelClearSpritesEnglish
+ov004	0x020ba4dc	data_ov004_020ba4dc	sMgMsgLevelEnglishSprite0	sprite (OAM list) at +0 of sMgMsgLevelSpritesEnglish
+ov004	0x020ba504	data_ov004_020ba504	sMgMsgLevelGermanSprite0	sprite (OAM list) at +0 of sMgMsgLevelSpritesGerman
+ov004	0x020ba52c	data_ov004_020ba52c	sMgMsgLevelSpanishSprite0	sprite (OAM list) at +0 of sMgMsgLevelSpritesSpanish
+ov004	0x020ba554	data_ov004_020ba554	sMgMsgOnePairGermanSprite0	sprite (OAM list) at +0 of sMgMsgOnePairSpritesGerman
+ov004	0x020ba57c	data_ov004_020ba57c	sMgMsgQuitSpanishSprite0	sprite (OAM list) at +0 of sMgMsgQuitSpritesSpanish
+ov004	0x020ba5a4	data_ov004_020ba5a4	sMgMsgFourCardFrenchSprite0	sprite (OAM list) at +0 of sMgMsgFourCardSpritesFrench
+ov004	0x020ba5cc	data_ov004_020ba5cc	sMgMsgLikeItalianSprite0	sprite (OAM list) at +0 of sMgMsgLikeSpritesItalian
+ov004	0x020ba5f4	data_ov004_020ba5f4	sMgMsgFiveCardFrenchSprite0	sprite (OAM list) at +0 of sMgMsgFiveCardSpritesFrench
+ov004	0x020ba61c	data_ov004_020ba61c	sMgMsgFiveCardGermanSprite0	sprite (OAM list) at +0 of sMgMsgFiveCardSpritesGerman
+ov004	0x020ba644	data_ov004_020ba644	sMgMsgResultHiScoreItalianSprite0	sprite (OAM list) at +0 of sMgMsgResultHiScoreSpritesItalian
+ov004	0x020ba674	data_ov004_020ba674	sMgMsgNoPairGermanSprite0	sprite (OAM list) at +0 of sMgMsgNoPairSpritesGerman
+ov004	0x020ba6a4	data_ov004_020ba6a4	sMgMsgStartItalianSprite0	sprite (OAM list) at +0 of sMgMsgStartSpritesItalian
+ov004	0x020ba6d4	data_ov004_020ba6d4	sMgMsgYouWinFrenchSprite0	sprite (OAM list) at +0 of sMgMsgYouWinSpritesFrench
+ov004	0x020ba704	data_ov004_020ba704	sMgMsgTooBadGermanSprite0	sprite (OAM list) at +0 of sMgMsgTooBadSpritesGerman
+ov004	0x020ba734	data_ov004_020ba734	sMgMsgYouWinEnglishSprite0	sprite (OAM list) at +0 of sMgMsgYouWinSpritesEnglish
+ov004	0x020ba764	data_ov004_020ba764	sMgMsgTwoPairEnglishSprite0	sprite (OAM list) at +0 of sMgMsgTwoPairSpritesEnglish
+ov004	0x020ba794	data_ov004_020ba794	sMgMsgGoalItalianSprite0	sprite (OAM list) at +0 of sMgMsgGoalSpritesItalian
+ov004	0x020ba7c4	data_ov004_020ba7c4	sMgMsgGiveUpSprite0	sprite (OAM list) at +0 of sMgMsgGiveUpSprites
+ov004	0x020ba7f4	data_ov004_020ba7f4	sMgMsgLevelFrenchSprite0	sprite (OAM list) at +0 of sMgMsgLevelSpritesFrench
+ov004	0x020ba824	data_ov004_020ba824	sMgMsgTooBadEnglishSprite0	sprite (OAM list) at +0 of sMgMsgTooBadSpritesEnglish
+ov004	0x020ba854	data_ov004_020ba854	sMgMsgOnePairFrenchSprite0	sprite (OAM list) at +0 of sMgMsgOnePairSpritesFrench
+ov004	0x020ba884	data_ov004_020ba884	sMgMsgOnePairItalianSprite0	sprite (OAM list) at +0 of sMgMsgOnePairSpritesItalian
+ov004	0x020ba8b4	data_ov004_020ba8b4	sMgMsgOnePairSpanishSprite0	sprite (OAM list) at +0 of sMgMsgOnePairSpritesSpanish
+ov004	0x020ba8e4	data_ov004_020ba8e4	sMgMsgLevelClearItalianSprite0	sprite (OAM list) at +0 of sMgMsgLevelClearSpritesItalian
+ov004	0x020ba914	data_ov004_020ba914	sMgMsgTwoPairGermanSprite0	sprite (OAM list) at +0 of sMgMsgTwoPairSpritesGerman
+ov004	0x020ba944	data_ov004_020ba944	sMgMsgThreeCardFrenchSprite0	sprite (OAM list) at +0 of sMgMsgThreeCardSpritesFrench
+ov004	0x020ba974	data_ov004_020ba974	sMgMsgFourCardSpanishSprite0	sprite (OAM list) at +0 of sMgMsgFourCardSpritesSpanish
+ov004	0x020ba9a4	data_ov004_020ba9a4	sMgMsgDrawItalianSprite0	sprite (OAM list) at +0 of sMgMsgDrawSpritesItalian
+ov004	0x020ba9d4	data_ov004_020ba9d4	sMgMsgHiScoreItalianSprite0	sprite (OAM list) at +0 of sMgMsgHiScoreSpritesItalian
+ov004	0x020baa04	data_ov004_020baa04	sMgMsgHiScoreSpanishSprite0	sprite (OAM list) at +0 of sMgMsgHiScoreSpritesSpanish
+ov004	0x020baa34	data_ov004_020baa34	sMgMsgEsperFrenchSprite0	sprite (OAM list) at +0 of sMgMsgEsperSpritesFrench
+ov004	0x020baa64	data_ov004_020baa64	sMgMsgResultHiScoreSpanishSprite0	sprite (OAM list) at +0 of sMgMsgResultHiScoreSpritesSpanish
+ov004	0x020baa9c	data_ov004_020baa9c	sMgMsgYouWinSpanishSprite0	sprite (OAM list) at +0 of sMgMsgYouWinSpritesSpanish
+ov004	0x020baad4	data_ov004_020baad4	sMgMsgGoalFrenchSprite0	sprite (OAM list) at +0 of sMgMsgGoalSpritesFrench
+ov004	0x020bab0c	data_ov004_020bab0c	sMgMsgPerfectFrenchSprite0	sprite (OAM list) at +0 of sMgMsgPerfectSpritesFrench
+ov004	0x020bab44	data_ov004_020bab44	sMgMsgLikeEnglishSprite0	sprite (OAM list) at +0 of sMgMsgLikeSpritesEnglish
+ov004	0x020bab7c	data_ov004_020bab7c	sMgMsgQuitFrenchSprite0	sprite (OAM list) at +0 of sMgMsgQuitSpritesFrench
+ov004	0x020babb4	data_ov004_020babb4	sMgMsgTooBadItalianSprite0	sprite (OAM list) at +0 of sMgMsgTooBadSpritesItalian
+ov004	0x020babec	data_ov004_020babec	sMgMsgPerfectEnglishSprite0	sprite (OAM list) at +0 of sMgMsgPerfectSpritesEnglish
+ov004	0x020bac24	data_ov004_020bac24	sMgMsgQuitGermanSprite0	sprite (OAM list) at +0 of sMgMsgQuitSpritesGerman
+ov004	0x020bac5c	data_ov004_020bac5c	sMgMsgLevelItalianSprite0	sprite (OAM list) at +0 of sMgMsgLevelSpritesItalian
+ov004	0x020bac94	data_ov004_020bac94	sMgMsgLevelClearFrenchSprite0	sprite (OAM list) at +0 of sMgMsgLevelClearSpritesFrench
+ov004	0x020baccc	data_ov004_020baccc	sMgMsgTwoPairFrenchSprite0	sprite (OAM list) at +0 of sMgMsgTwoPairSpritesFrench
+ov004	0x020bad04	data_ov004_020bad04	sMgMsgRetryFrenchSprite0	sprite (OAM list) at +0 of sMgMsgRetrySpritesFrench
+ov004	0x020bad3c	data_ov004_020bad3c	sMgMsgThreeCardItalianSprite0	sprite (OAM list) at +0 of sMgMsgThreeCardSpritesItalian
+ov004	0x020bad74	data_ov004_020bad74	sMgMsgRetryGermanSprite0	sprite (OAM list) at +0 of sMgMsgRetrySpritesGerman
+ov004	0x020badac	data_ov004_020badac	sMgMsgFourCardItalianSprite0	sprite (OAM list) at +0 of sMgMsgFourCardSpritesItalian
+ov004	0x020bade4	data_ov004_020bade4	sMgMsgRetryItalianSprite0	sprite (OAM list) at +0 of sMgMsgRetrySpritesItalian
+ov004	0x020bae1c	data_ov004_020bae1c	sMgMsgDrawFrenchSprite0	sprite (OAM list) at +0 of sMgMsgDrawSpritesFrench
+ov004	0x020bae54	data_ov004_020bae54	sMgMsgFiveCardItalianSprite0	sprite (OAM list) at +0 of sMgMsgFiveCardSpritesItalian
+ov004	0x020bae8c	data_ov004_020bae8c	sMgMsgDrawSpanishSprite0	sprite (OAM list) at +0 of sMgMsgDrawSpritesSpanish
+ov004	0x020baec4	data_ov004_020baec4	sMgMsgFiveCardSpanishSprite0	sprite (OAM list) at +0 of sMgMsgFiveCardSpritesSpanish
+ov004	0x020baefc	data_ov004_020baefc	sMgMsgRetrySpanishSprite0	sprite (OAM list) at +0 of sMgMsgRetrySpritesSpanish
+ov004	0x020baf34	data_ov004_020baf34	sMgMsgTooBadFrenchSprite0	sprite (OAM list) at +0 of sMgMsgTooBadSpritesFrench
+ov004	0x020baf6c	data_ov004_020baf6c	sMgMsgStartGermanSprite0	sprite (OAM list) at +0 of sMgMsgStartSpritesGerman
+ov004	0x020bafac	data_ov004_020bafac	sMgMsgStartSpanishSprite0	sprite (OAM list) at +0 of sMgMsgStartSpritesSpanish
+ov004	0x020bafec	data_ov004_020bafec	sMgMsgYouWinItalianSprite0	sprite (OAM list) at +0 of sMgMsgYouWinSpritesItalian
+ov004	0x020bb02c	data_ov004_020bb02c	sMgMsgThreeCardEnglishSprite0	sprite (OAM list) at +0 of sMgMsgThreeCardSpritesEnglish
+ov004	0x020bb06c	data_ov004_020bb06c	sMgMsgFourCardEnglishSprite0	sprite (OAM list) at +0 of sMgMsgFourCardSpritesEnglish
+ov004	0x020bb0ac	data_ov004_020bb0ac	sMgMsgPerfectGermanSprite0	sprite (OAM list) at +0 of sMgMsgPerfectSpritesGerman
+ov004	0x020bb0ec	data_ov004_020bb0ec	sMgMsgPerfectItalianSprite0	sprite (OAM list) at +0 of sMgMsgPerfectSpritesItalian
+ov004	0x020bb12c	data_ov004_020bb12c	sMgMsgPerfectSpanishSprite0	sprite (OAM list) at +0 of sMgMsgPerfectSpritesSpanish
+ov004	0x020bb16c	data_ov004_020bb16c	sMgMsgSuperEsperEnglishSprite0	sprite (OAM list) at +0 of sMgMsgSuperEsperSpritesEnglish
+ov004	0x020bb1ac	data_ov004_020bb1ac	sMgMsgTimeOverEnglishSprite0	sprite (OAM list) at +0 of sMgMsgTimeOverSpritesEnglish
+ov004	0x020bb1ec	data_ov004_020bb1ec	sMgMsgThreeCardGermanSprite0	sprite (OAM list) at +0 of sMgMsgThreeCardSpritesGerman
+ov004	0x020bb22c	data_ov004_020bb22c	sMgMsgFourCardGermanSprite0	sprite (OAM list) at +0 of sMgMsgFourCardSpritesGerman
+ov004	0x020bb26c	data_ov004_020bb26c	sMgMsgTimeOverSpanishSprite0	sprite (OAM list) at +0 of sMgMsgTimeOverSpritesSpanish
+ov004	0x020bb2ac	data_ov004_020bb2ac	sMgMsgGameOverFrenchSprite0	sprite (OAM list) at +0 of sMgMsgGameOverSpritesFrench
+ov004	0x020bb2ec	data_ov004_020bb2ec	sMgMsgGameOverGermanSprite0	sprite (OAM list) at +0 of sMgMsgGameOverSpritesGerman
+ov004	0x020bb32c	data_ov004_020bb32c	sMgMsgGameOverItalianSprite0	sprite (OAM list) at +0 of sMgMsgGameOverSpritesItalian
+ov004	0x020bb36c	data_ov004_020bb36c	sMgMsgGameOverSpanishSprite0	sprite (OAM list) at +0 of sMgMsgGameOverSpritesSpanish
+ov004	0x020bb3ac	data_ov004_020bb3ac	sMgMsgGameOverEnglishSprite0	sprite (OAM list) at +0 of sMgMsgGameOverSpritesEnglish
+ov004	0x020bb3ec	data_ov004_020bb3ec	sMgMsgResultHiScoreGermanSprite0	sprite (OAM list) at +0 of sMgMsgResultHiScoreSpritesGerman
+ov004	0x020bb434	data_ov004_020bb434	sMgMsgResultHiScoreEnglishSprite0	sprite (OAM list) at +0 of sMgMsgResultHiScoreSpritesEnglish
+ov004	0x020bb47c	data_ov004_020bb47c	sMgMsgStartFrenchSprite0	sprite (OAM list) at +0 of sMgMsgStartSpritesFrench
+ov004	0x020bb4c4	data_ov004_020bb4c4	sMgMsgFullHouseGermanSprite0	sprite (OAM list) at +0 of sMgMsgFullHouseSpritesGerman
+ov004	0x020bb50c	data_ov004_020bb50c	sMgMsgSuperEsperSpanishSprite0	sprite (OAM list) at +0 of sMgMsgSuperEsperSpritesSpanish
+ov004	0x020bb554	data_ov004_020bb554	sMgMsgFullHouseEnglishSprite0	sprite (OAM list) at +0 of sMgMsgFullHouseSpritesEnglish
+ov004	0x020bb59c	data_ov004_020bb59c	sMgMsgRetryEnglishSprite0	sprite (OAM list) at +0 of sMgMsgRetrySpritesEnglish
+ov004	0x020bb5e4	data_ov004_020bb5e4	sMgMsgLevelClearGermanSprite0	sprite (OAM list) at +0 of sMgMsgLevelClearSpritesGerman
+ov004	0x020bb62c	data_ov004_020bb62c	sMgMsgHiScoreGermanSprite0	sprite (OAM list) at +0 of sMgMsgHiScoreSpritesGerman
+ov004	0x020bb674	data_ov004_020bb674	sMgMsgHiScoreEnglishSprite0	sprite (OAM list) at +0 of sMgMsgHiScoreSpritesEnglish
+ov004	0x020bb6bc	data_ov004_020bb6bc	sMgMsgEsperSpanishSprite0	sprite (OAM list) at +0 of sMgMsgEsperSpritesSpanish
+ov004	0x020bb70c	data_ov004_020bb70c	sMgMsgDislikeEnglishSprite0	sprite (OAM list) at +0 of sMgMsgDislikeSpritesEnglish
+ov004	0x020bb75c	data_ov004_020bb75c	sMgMsgTooBadSpanishSprite0	sprite (OAM list) at +0 of sMgMsgTooBadSpritesSpanish
+ov004	0x020bb7ac	data_ov004_020bb7ac	sMgMsgEsperGermanSprite0	sprite (OAM list) at +0 of sMgMsgEsperSpritesGerman
+ov004	0x020bb804	data_ov004_020bb804	sMgMsgEsperItalianSprite0	sprite (OAM list) at +0 of sMgMsgEsperSpritesItalian
+ov004	0x020bb85c	data_ov004_020bb85c	sMgMsgNoPairItalianSprite0	sprite (OAM list) at +0 of sMgMsgNoPairSpritesItalian
+ov004	0x020bb8b4	data_ov004_020bb8b4	sMgMsgSuperEsperItalianSprite0	sprite (OAM list) at +0 of sMgMsgSuperEsperSpritesItalian
+ov004	0x020bb90c	data_ov004_020bb90c	sMgMsgTimeOverFrenchSprite0	sprite (OAM list) at +0 of sMgMsgTimeOverSpritesFrench
+ov004	0x020bb964	data_ov004_020bb964	sMgMsgWhereGermanSprite0	sprite (OAM list) at +0 of sMgMsgWhereSpritesGerman
+ov004	0x020bb9bc	data_ov004_020bb9bc	sMgMsgTwoPairSpanishSprite0	sprite (OAM list) at +0 of sMgMsgTwoPairSpritesSpanish
+ov004	0x020bba14	data_ov004_020bba14	sMgMsgWhereItalianSprite0	sprite (OAM list) at +0 of sMgMsgWhereSpritesItalian
+ov004	0x020bba6c	data_ov004_020bba6c	sMgMsgSuperEsperFrenchSprite0	sprite (OAM list) at +0 of sMgMsgSuperEsperSpritesFrench
+ov004	0x020bbac4	data_ov004_020bbac4	sMgMsgWhereFrenchSprite0	sprite (OAM list) at +0 of sMgMsgWhereSpritesFrench
+ov004	0x020bbb1c	data_ov004_020bbb1c	sMgMsgTwoPairItalianSprite0	sprite (OAM list) at +0 of sMgMsgTwoPairSpritesItalian
+ov004	0x020bbb7c	data_ov004_020bbb7c	sMgMsgTimeOverItalianSprite0	sprite (OAM list) at +0 of sMgMsgTimeOverSpritesItalian
+ov004	0x020bbbdc	data_ov004_020bbbdc	sMgMsgResultHiScoreFrenchSprite0	sprite (OAM list) at +0 of sMgMsgResultHiScoreSpritesFrench
+ov004	0x020bbc44	data_ov004_020bbc44	sMgMsgWhereEnglishSprite0	sprite (OAM list) at +0 of sMgMsgWhereSpritesEnglish
+ov004	0x020bbcac	data_ov004_020bbcac	sMgMsgDrawGermanSprite0	sprite (OAM list) at +0 of sMgMsgDrawSpritesGerman
+ov004	0x020bbd14	data_ov004_020bbd14	sMgMsgHiScoreFrenchSprite0	sprite (OAM list) at +0 of sMgMsgHiScoreSpritesFrench
+ov004	0x020bbd7c	data_ov004_020bbd7c	sMgMsgSuperEsperGermanSprite0	sprite (OAM list) at +0 of sMgMsgSuperEsperSpritesGerman
+ov004	0x020bbdec	data_ov004_020bbdec	sMgMsgYouWinGermanSprite0	sprite (OAM list) at +0 of sMgMsgYouWinSpritesGerman
+ov004	0x020bbe5c	data_ov004_020bbe5c	sMgMsgTimeOverGermanSprite0	sprite (OAM list) at +0 of sMgMsgTimeOverSpritesGerman
+ov004	0x020bbecc	data_ov004_020bbecc	sMgMsgWhereSpanishSprite0	sprite (OAM list) at +0 of sMgMsgWhereSpritesSpanish
+ov005	0x020c2c48	data_ov005_020c2c48	sMiniGmGroupTab6	element at +24 of sMiniGmGroupTabs
+ov005	0x020c2c90	data_ov005_020c2c90	sMiniGmGroupTab1	element at +4 of sMiniGmGroupTabs
+ov005	0x020c2cd8	data_ov005_020c2cd8	sMiniGmGroupTab4	element at +16 of sMiniGmGroupTabs
+ov005	0x020c2d20	data_ov005_020c2d20	sMiniGmGroupTab3	element at +12 of sMiniGmGroupTabs
+ov005	0x020c2d68	data_ov005_020c2d68	sMiniGmGroupTab2	element at +8 of sMiniGmGroupTabs
+ov005	0x020c2db0	data_ov005_020c2db0	sMiniGmGroupTab5	element at +20 of sMiniGmGroupTabs
+ov005	0x020c2df8	data_ov005_020c2df8	sMiniGmGroupTab0	element at +0 of sMiniGmGroupTabs
+ov005	0x020c2e40	data_ov005_020c2e40	sMiniGmGroupTab7	element at +28 of sMiniGmGroupTabs
+ov005	0x020c2e8c	data_ov005_020c2e8c	sMiniGmExitButtonOam	OAM list at +0 of sMiniGmExitButton
+ov005	0x020c2e94	data_ov005_020c2e94	sMiniGmPageArrow1	element at +4 of sMiniGmPageArrows
+ov005	0x020c2e9c	data_ov005_020c2e9c	sMiniGmPageArrow0	element at +0 of sMiniGmPageArrows
+ov005	0x020c2eac	data_ov005_020c2eac	sMiniGmDigit9	element at +36 of sMiniGmDigits
+ov005	0x020c2eb4	data_ov005_020c2eb4	sMiniGmDigit8	element at +32 of sMiniGmDigits
+ov005	0x020c2ebc	data_ov005_020c2ebc	sMiniGmDigit7	element at +28 of sMiniGmDigits
+ov005	0x020c2ec4	data_ov005_020c2ec4	sMiniGmDigit6	element at +24 of sMiniGmDigits
+ov005	0x020c2ecc	data_ov005_020c2ecc	sMiniGmDigit5	element at +20 of sMiniGmDigits
+ov005	0x020c2ed4	data_ov005_020c2ed4	sMiniGmDigit4	element at +16 of sMiniGmDigits
+ov005	0x020c2edc	data_ov005_020c2edc	sMiniGmDigit3	element at +12 of sMiniGmDigits
+ov005	0x020c2ee4	data_ov005_020c2ee4	sMiniGmDigit2	element at +8 of sMiniGmDigits
+ov005	0x020c2eec	data_ov005_020c2eec	sMiniGmDigit1	element at +4 of sMiniGmDigits
+ov005	0x020c2ef4	data_ov005_020c2ef4	sMiniGmDigit0	element at +0 of sMiniGmDigits
+ov005	0x020c2f24	data_ov005_020c2f24	sMiniGmRecordLabel4	element at +16 of sMiniGmRecordLabels
+ov005	0x020c2f2c	data_ov005_020c2f2c	sMiniGmRecordLabel3	element at +12 of sMiniGmRecordLabels
+ov005	0x020c2f34	data_ov005_020c2f34	sMiniGmRecordLabel2	element at +8 of sMiniGmRecordLabels
+ov005	0x020c2f3c	data_ov005_020c2f3c	sMiniGmRecordLabel1	element at +4 of sMiniGmRecordLabels
+ov005	0x020c2f44	data_ov005_020c2f44	sMiniGmRecordLabel0	element at +0 of sMiniGmRecordLabels
+ov005	0x020c2f68	data_ov005_020c2f68	sMiniGmNewBadgeSprite0	sprite (OAM list) at +0 of sMiniGmNewBadge
+ov005	0x020c2f78	data_ov005_020c2f78	sMiniGmNewBadgeSprite1	sprite (OAM list) at +4 of sMiniGmNewBadge
+ov005	0x020c2f8c	data_ov005_020c2f8c	sMiniGmSavingCaptionOam	OAM list at +0 of sMiniGmSavingCaption
+ov005	0x020c2fd0	data_ov005_020c2fd0	sMiniGmCaptionOam	OAM list at +0 of sMiniGmCaption
+ov006	0x0212b8ac	data_ov006_0212b8ac	sPresenterIdleTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterIdleTexAnim
+ov006	0x0212b8b0	data_ov006_0212b8b0	sPresenterTextureAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterTextureAnim
+ov006	0x0212b8b4	data_ov006_0212b8b4	sPresenterSmileTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterSmileTexAnim
+ov006	0x0212b8b8	data_ov006_0212b8b8	sPresenterMissTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterMissTexAnim
+ov006	0x0212b8bc	data_ov006_0212b8bc	sPresenterLoseLoopTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterLoseLoopTexAnim
+ov006	0x0212b8c0	data_ov006_0212b8c0	sPresenterMatchTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterMatchTexAnim
+ov006	0x0212b8c4	data_ov006_0212b8c4	sPresenterLoseTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterLoseTexAnim
+ov006	0x0212b8c8	data_ov006_0212b8c8	sPresenterCheerTexAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sPresenterCheerTexAnim
+ov006	0x0212b8cc	data_ov006_0212b8cc	sPresenterLoseTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterLoseTexAnim
+ov006	0x0212b8d0	data_ov006_0212b8d0	sPresenterMatchTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterMatchTexAnim
+ov006	0x0212b8d4	data_ov006_0212b8d4	sPresenterMissTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterMissTexAnim
+ov006	0x0212b8d8	data_ov006_0212b8d8	sPresenterCheerTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterCheerTexAnim
+ov006	0x0212b8dc	data_ov006_0212b8dc	sPresenterTextureAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterTextureAnim
+ov006	0x0212b8e0	data_ov006_0212b8e0	sPresenterIdleTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterIdleTexAnim
+ov006	0x0212b8e4	data_ov006_0212b8e4	sPresenterSmileTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterSmileTexAnim
+ov006	0x0212b8e8	data_ov006_0212b8e8	sPresenterLoseLoopTexAnimKeyScales	field of the BTA texture-SRT animation at +4 of sPresenterLoseLoopTexAnim
+ov006	0x0212b8ec	data_ov006_0212b8ec	sPresenterCheerTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterCheerTexAnim
+ov006	0x0212b8f4	data_ov006_0212b8f4	sPresenterSmileTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterSmileTexAnim
+ov006	0x0212b908	data_ov006_0212b908	sPresenterSmileTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterSmileTexAnim
+ov006	0x0212b940	data_ov006_0212b940	sPresenterLoseLoopTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterLoseLoopTexAnim
+ov006	0x0212b978	data_ov006_0212b978	sPresenterLoseTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterLoseTexAnim
+ov006	0x0212b9b0	data_ov006_0212b9b0	sPresenterIdleTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterIdleTexAnim
+ov006	0x0212b9e8	data_ov006_0212b9e8	sPresenterTextureAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterTextureAnim
+ov006	0x0212ba20	data_ov006_0212ba20	sPresenterMissTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterMissTexAnim
+ov006	0x0212ba58	data_ov006_0212ba58	sPresenterCheerTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterCheerTexAnim
+ov006	0x0212ba90	data_ov006_0212ba90	sPresenterMatchTexAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sPresenterMatchTexAnim
+ov006	0x0212bac8	data_ov006_0212bac8	sPresenterTextureAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterTextureAnim
+ov006	0x0212bb58	data_ov006_0212bb58	sPresenterMissTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterMissTexAnim
+ov006	0x0212bc74	data_ov006_0212bc74	sPresenterLoseLoopTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterLoseLoopTexAnim
+ov006	0x0212bddc	data_ov006_0212bddc	sPresenterLoseTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterLoseTexAnim
+ov006	0x0212c02c	data_ov006_0212c02c	sPresenterMatchTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterMatchTexAnim
+ov006	0x0212c3cc	data_ov006_0212c3cc	sPresenterIdleTexAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sPresenterIdleTexAnim
+ov006	0x0212e054	data_ov006_0212e054	sTrmpItemTextureAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sTrmpItemTextureAnim
+ov006	0x0212e05c	data_ov006_0212e05c	sTrmpItemTextureAnimKeyScales	field of the BTA texture-SRT animation at +4 of sTrmpItemTextureAnim
+ov006	0x0212e094	data_ov006_0212e094	sTrmpItemTextureAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sTrmpItemTextureAnim
+ov006	0x0212e130	data_ov006_0212e130	sTrmpItemTextureAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sTrmpItemTextureAnim
+ov006	0x0212e580	data_ov006_0212e580	sEsp3DTextureAnimKeyRotations	field of the BTA texture-SRT animation at +8 of sEsp3DTextureAnim
+ov006	0x0212e584	data_ov006_0212e584	sEsp3DTextureAnimKeyScales	field of the BTA texture-SRT animation at +4 of sEsp3DTextureAnim
+ov006	0x0212e5a8	data_ov006_0212e5a8	sEsp3DTextureAnimMaterialRecords	field of the BTA texture-SRT animation at +20 of sEsp3DTextureAnim
+ov006	0x0212e5c4	data_ov006_0212e5c4	sEsp3DMaterialAnimKeyValues	field of the BMA material animation at +4 of sEsp3DMaterialAnim
+ov006	0x0212e5f0	data_ov006_0212e5f0	sEsp3DMaterialAnimMaterialRecords	field of the BMA material animation at +12 of sEsp3DMaterialAnim
+ov006	0x0212e62c	data_ov006_0212e62c	sEsp3DTextureAnimKeyTranslations	field of the BTA texture-SRT animation at +12 of sEsp3DTextureAnim
+ov006	0x0212ebd0	data_ov006_0212ebd0	sPachinko2PaddleDescendLimitsLaneConfig5	row for lane config (mLaneConfig index) at +20 of sPachinko2PaddleDescendLimits
+ov006	0x0212ebe8	data_ov006_0212ebe8	sPachinko2PaddleSweepLimitsLaneConfig5	row for lane config (mLaneConfig index) at +20 of sPachinko2PaddleSweepLimits
+ov006	0x0212ebf0	data_ov006_0212ebf0	sPachinko2PaddleSweepLimitsLaneConfig2	row for lane config (mLaneConfig index) at +8 of sPachinko2PaddleSweepLimits
+ov006	0x0212ebf8	data_ov006_0212ebf8	sPachinko2PaddleGatherTargetsLaneConfig3	row for lane config (mLaneConfig index) at +12 of sPachinko2PaddleGatherTargets
+ov006	0x0212ec00	data_ov006_0212ec00	sPachinko2PaddleDescendLimitsLaneConfig4	row for lane config (mLaneConfig index) at +16 of sPachinko2PaddleDescendLimits
+ov006	0x0212ec10	data_ov006_0212ec10	sPachinko2PaddleGatherTargetsLaneConfig4	row for lane config (mLaneConfig index) at +16 of sPachinko2PaddleGatherTargets
+ov006	0x0212ec18	data_ov006_0212ec18	sPachinko2PaddleGatherTargetsLaneConfig2	row for lane config (mLaneConfig index) at +8 of sPachinko2PaddleGatherTargets
+ov006	0x0212ec20	data_ov006_0212ec20	sPachinko2PaddleGatherTargetsLaneConfig1	row for lane config (mLaneConfig index) at +4 of sPachinko2PaddleGatherTargets
+ov006	0x0212ec28	data_ov006_0212ec28	sPachinko2PaddleGatherTargetsLaneConfig0	row for lane config (mLaneConfig index) at +0 of sPachinko2PaddleGatherTargets
+ov006	0x0212ec38	data_ov006_0212ec38	sPachinko2PaddleGatherTargetsLaneConfig5	row for lane config (mLaneConfig index) at +20 of sPachinko2PaddleGatherTargets
+ov006	0x0212ec40	data_ov006_0212ec40	sPachinko2PaddleSweepLimitsLaneConfig4	row for lane config (mLaneConfig index) at +16 of sPachinko2PaddleSweepLimits
+ov006	0x0212ec48	data_ov006_0212ec48	sPachinko2PaddleSweepLimitsLaneConfig3	row for lane config (mLaneConfig index) at +12 of sPachinko2PaddleSweepLimits
+ov006	0x0212ec50	data_ov006_0212ec50	sPachinko2PaddleSweepLimitsLaneConfig1	row for lane config (mLaneConfig index) at +4 of sPachinko2PaddleSweepLimits
+ov006	0x0212ec58	data_ov006_0212ec58	sPachinko2PaddleSweepLimitsLaneConfig0	row for lane config (mLaneConfig index) at +0 of sPachinko2PaddleSweepLimits
+ov006	0x0212ec60	data_ov006_0212ec60	sPachinko2PaddleDescendLimitsLaneConfig3	row for lane config (mLaneConfig index) at +12 of sPachinko2PaddleDescendLimits
+ov006	0x0212ec68	data_ov006_0212ec68	sPachinko2PaddleDescendLimitsLaneConfig2	row for lane config (mLaneConfig index) at +8 of sPachinko2PaddleDescendLimits
+ov006	0x0212ec70	data_ov006_0212ec70	sPachinko2PaddleDescendLimitsLaneConfig1	row for lane config (mLaneConfig index) at +4 of sPachinko2PaddleDescendLimits
+ov006	0x0212ec78	data_ov006_0212ec78	sPachinko2PaddleDescendLimitsLaneConfig0	row for lane config (mLaneConfig index) at +0 of sPachinko2PaddleDescendLimits
+ov006	0x0212ec8c	data_ov006_0212ec8c	sPachinko2CupWaitFramesCup0	cup 0 entry at +0 of sPachinko2CupWaitFramesPerCup
+ov006	0x0212ec9c	data_ov006_0212ec9c	sPachinko2CupWaitFramesCup1	cup 1 entry at +4 of sPachinko2CupWaitFramesPerCup
+ov006	0x02133600	data_ov006_02133600	sMgCardSprite2	sprite (OAM list) at +8 of sMgCardSprites
+ov006	0x02133610	data_ov006_02133610	sMgCardSprite1	sprite (OAM list) at +4 of sMgCardSprites
+ov006	0x02133620	data_ov006_02133620	sMgCardSprite0	sprite (OAM list) at +0 of sMgCardSprites
+ov006	0x02133630	data_ov006_02133630	sMgCardSprite21	sprite (OAM list) at +84 of sMgCardSprites
+ov006	0x02133648	data_ov006_02133648	sMgCardSprite18	sprite (OAM list) at +72 of sMgCardSprites
+ov006	0x02133660	data_ov006_02133660	sMgCardSprite17	sprite (OAM list) at +68 of sMgCardSprites
+ov006	0x02133678	data_ov006_02133678	sMgCardSprite19	sprite (OAM list) at +76 of sMgCardSprites
+ov006	0x02133690	data_ov006_02133690	sMgCardSprite15	sprite (OAM list) at +60 of sMgCardSprites
+ov006	0x021336a8	data_ov006_021336a8	sMgCardSprite14	sprite (OAM list) at +56 of sMgCardSprites
+ov006	0x021336c0	data_ov006_021336c0	sMgCardSprite13	sprite (OAM list) at +52 of sMgCardSprites
+ov006	0x021336d8	data_ov006_021336d8	sMgCardSprite12	sprite (OAM list) at +48 of sMgCardSprites
+ov006	0x021336f0	data_ov006_021336f0	sMgCardSprite11	sprite (OAM list) at +44 of sMgCardSprites
+ov006	0x02133708	data_ov006_02133708	sMgCardSprite10	sprite (OAM list) at +40 of sMgCardSprites
+ov006	0x02133720	data_ov006_02133720	sMgCardSprite9	sprite (OAM list) at +36 of sMgCardSprites
+ov006	0x02133738	data_ov006_02133738	sMgCardSprite7	sprite (OAM list) at +28 of sMgCardSprites
+ov006	0x02133750	data_ov006_02133750	sMgCardSprite8	sprite (OAM list) at +32 of sMgCardSprites
+ov006	0x02133768	data_ov006_02133768	sMgCardSprite6	sprite (OAM list) at +24 of sMgCardSprites
+ov006	0x02133780	data_ov006_02133780	sMgCardSprite5	sprite (OAM list) at +20 of sMgCardSprites
+ov006	0x02133798	data_ov006_02133798	sMgCardSprite4	sprite (OAM list) at +16 of sMgCardSprites
+ov006	0x021337b0	data_ov006_021337b0	sMgCardSprite3	sprite (OAM list) at +12 of sMgCardSprites
+ov006	0x021337c8	data_ov006_021337c8	sMgCardSprite16	sprite (OAM list) at +64 of sMgCardSprites
+ov006	0x021337e0	data_ov006_021337e0	sMgCardSprite20	sprite (OAM list) at +80 of sMgCardSprites
+ov006	0x021337f8	data_ov006_021337f8	sMgCardSprite22	sprite (OAM list) at +88 of sMgCardSprites
+ov006	0x02133870	data_ov006_02133870	sPachinko2PaddleOam	OAM list of the sprite at +0 of sPachinko2PaddleSprite
+ov006	0x02133890	data_ov006_02133890	sMgCoinsButtonEnglishSprite0	sprite (OAM list) at +0 of sMgCoinsButtonSpritesEnglish
+ov006	0x02133898	data_ov006_02133898	sMgCoinsButtonEnglishSprite1	sprite (OAM list) at +4 of sMgCoinsButtonSpritesEnglish
+ov006	0x021338a0	data_ov006_021338a0	sMgCoinsButtonSpritesGerman	German sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +12 of sMgCoinsButtonSprites
+ov006	0x021338ac	data_ov006_021338ac	sMgCoinsButtonSpritesSpanish	Spanish sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +4 of sMgCoinsButtonSprites
+ov006	0x021338b8	data_ov006_021338b8	sMgCoinsButtonSpritesFrench	French sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +8 of sMgCoinsButtonSprites
+ov006	0x021338c4	data_ov006_021338c4	sMgCoinsButtonSpritesEnglish	English sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +0 of sMgCoinsButtonSprites
+ov006	0x021338d0	data_ov006_021338d0	sMgCoinsButtonSpritesItalian	Italian sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +16 of sMgCoinsButtonSprites
+ov006	0x021338dc	data_ov006_021338dc	sMgCoinsButtonGermanSprite1	sprite (OAM list) at +4 of sMgCoinsButtonSpritesGerman
+ov006	0x021338ec	data_ov006_021338ec	sMgCoinsButtonFrenchSprite0	sprite (OAM list) at +0 of sMgCoinsButtonSpritesFrench
+ov006	0x021338fc	data_ov006_021338fc	sMgCoinsButtonItalianSprite1	sprite (OAM list) at +4 of sMgCoinsButtonSpritesItalian
+ov006	0x0213390c	data_ov006_0213390c	sMgCoinsButtonFrenchSprite1	sprite (OAM list) at +4 of sMgCoinsButtonSpritesFrench
+ov006	0x0213391c	data_ov006_0213391c	sMgCoinsButtonItalianSprite0	sprite (OAM list) at +0 of sMgCoinsButtonSpritesItalian
+ov006	0x0213392c	data_ov006_0213392c	sMgCoinsButtonSpanishSprite0	sprite (OAM list) at +0 of sMgCoinsButtonSpritesSpanish
+ov006	0x0213393c	data_ov006_0213393c	sMgCoinsButtonSpanishSprite1	sprite (OAM list) at +4 of sMgCoinsButtonSpritesSpanish
+ov006	0x0213394c	data_ov006_0213394c	sMgCoinsButtonGermanSprite0	sprite (OAM list) at +0 of sMgCoinsButtonSpritesGerman
+ov006	0x0213395c	data_ov006_0213395c	sMgCoinsButtonSpanishSprite2	sprite (OAM list) at +8 of sMgCoinsButtonSpritesSpanish
+ov006	0x0213397c	data_ov006_0213397c	sMgCoinsButtonGermanSprite2	sprite (OAM list) at +8 of sMgCoinsButtonSpritesGerman
+ov006	0x0213399c	data_ov006_0213399c	sMgCoinsButtonFrenchSprite2	sprite (OAM list) at +8 of sMgCoinsButtonSpritesFrench
+ov006	0x021339bc	data_ov006_021339bc	sMgCoinsButtonEnglishSprite2	sprite (OAM list) at +8 of sMgCoinsButtonSpritesEnglish
+ov006	0x021339dc	data_ov006_021339dc	sMgCoinsButtonItalianSprite2	sprite (OAM list) at +8 of sMgCoinsButtonSpritesItalian
+ov006	0x021339fc	data_ov006_021339fc	sEsp3DAnimSetSlotsSprite7	sprite (OAM list) at +28 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a04	data_ov006_02133a04	sEsp3DAnimSetSlotsSprite6	sprite (OAM list) at +24 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a0c	data_ov006_02133a0c	sEsp3DAnimSetSlotsSprite5	sprite (OAM list) at +20 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a14	data_ov006_02133a14	sEsp3DAnimSetSlotsSprite4	sprite (OAM list) at +16 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a1c	data_ov006_02133a1c	sEsp3DAnimSetSlotsSprite3	sprite (OAM list) at +12 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a24	data_ov006_02133a24	sEsp3DAnimSetSlotsSprite2	sprite (OAM list) at +8 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a2c	data_ov006_02133a2c	sEsp3DAnimSetSlotsSprite1	sprite (OAM list) at +4 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a34	data_ov006_02133a34	sEsp3DAnimSetSlotsSprite0	sprite (OAM list) at +0 of sEsp3DAnimSetSlotsSprites
+ov006	0x02133a60	data_ov006_02133a60	sTeresaExclaimSprite0	sprite (OAM list) at +0 of sTeresaExclaimSprites
+ov006	0x02133a80	data_ov006_02133a80	sBomroomMarkerLitSprite2	sprite (OAM list) at +8 of sBomroomMarkerLitSprites
+ov006	0x02133a98	data_ov006_02133a98	sBomroomMarkerLitSprite1	sprite (OAM list) at +4 of sBomroomMarkerLitSprites
+ov006	0x02133ab0	data_ov006_02133ab0	sBomroomMarkerLitSprite0	sprite (OAM list) at +0 of sBomroomMarkerLitSprites
+ov006	0x02133ac8	data_ov006_02133ac8	sBomroomMarkerLitSprite3	sprite (OAM list) at +12 of sBomroomMarkerLitSprites
+ov006	0x02133af0	data_ov006_02133af0	sBomroomMarkerPlainSprite2	sprite (OAM list) at +8 of sBomroomMarkerPlainSprites
+ov006	0x02133b28	data_ov006_02133b28	sBomroomMarkerPlainSprite3	sprite (OAM list) at +12 of sBomroomMarkerPlainSprites
+ov006	0x02133b60	data_ov006_02133b60	sBomroomMarkerPlainSprite0	sprite (OAM list) at +0 of sBomroomMarkerPlainSprites
+ov006	0x02133ba0	data_ov006_02133ba0	sBomroomMarkerPlainSprite1	sprite (OAM list) at +4 of sBomroomMarkerPlainSprites
+ov006	0x02133be0	data_ov006_02133be0	sSoundNotesSprite5	sprite (OAM list) at +20 of sSoundNotesSprites
+ov006	0x02133bf0	data_ov006_02133bf0	sSoundNotesSprite4	sprite (OAM list) at +16 of sSoundNotesSprites
+ov006	0x02133c00	data_ov006_02133c00	sSoundNotesSprite6	sprite (OAM list) at +24 of sSoundNotesSprites
+ov006	0x02133c10	data_ov006_02133c10	sSoundNotesSprite2	sprite (OAM list) at +8 of sSoundNotesSprites
+ov006	0x02133c28	data_ov006_02133c28	sSoundNotesSprite3	sprite (OAM list) at +12 of sSoundNotesSprites
+ov006	0x02133c40	data_ov006_02133c40	sSoundNotesSprite1	sprite (OAM list) at +4 of sSoundNotesSprites
+ov006	0x02133c58	data_ov006_02133c58	sSoundNotesSprite0	sprite (OAM list) at +0 of sSoundNotesSprites
+ov006	0x02133c70	data_ov006_02133c70	sBomroomBombsSprite15	sprite (OAM list) at +60 of sBomroomBombsSprites
+ov006	0x02133c78	data_ov006_02133c78	sBomroomBombsSprite14	sprite (OAM list) at +56 of sBomroomBombsSprites
+ov006	0x02133c80	data_ov006_02133c80	sBomroomBombsSprite13	sprite (OAM list) at +52 of sBomroomBombsSprites
+ov006	0x02133c88	data_ov006_02133c88	sBomroomBombsSprite12	sprite (OAM list) at +48 of sBomroomBombsSprites
+ov006	0x02133c90	data_ov006_02133c90	sBomroomBombsSprite11	sprite (OAM list) at +44 of sBomroomBombsSprites
+ov006	0x02133c98	data_ov006_02133c98	sBomroomBombsSprite10	sprite (OAM list) at +40 of sBomroomBombsSprites
+ov006	0x02133ca0	data_ov006_02133ca0	sBomroomBombsSprite18	sprite (OAM list) at +72 of sBomroomBombsSprites
+ov006	0x02133ca8	data_ov006_02133ca8	sBomroomBombsSprite16	sprite (OAM list) at +64 of sBomroomBombsSprites
+ov006	0x02133cb0	data_ov006_02133cb0	sBomroomBombsSprite21	sprite (OAM list) at +84 of sBomroomBombsSprites
+ov006	0x02133cb8	data_ov006_02133cb8	sBomroomBombsSprite17	sprite (OAM list) at +68 of sBomroomBombsSprites
+ov006	0x02133cc0	data_ov006_02133cc0	sBomroomBombsSprite19	sprite (OAM list) at +76 of sBomroomBombsSprites
+ov006	0x02133cc8	data_ov006_02133cc8	sBomroomBombsSprite20	sprite (OAM list) at +80 of sBomroomBombsSprites
+ov006	0x02133ce8	data_ov006_02133ce8	sBomroomBombsSprite22	sprite (OAM list) at +88 of sBomroomBombsSprites
+ov006	0x02133d50	data_ov006_02133d50	sBomroomBombsSprite23	sprite (OAM list) at +92 of sBomroomBombsSprites
+ov006	0x02133db8	data_ov006_02133db8	sBomroomBombsSprite3	sprite (OAM list) at +12 of sBomroomBombsSprites
+ov006	0x02133dc0	data_ov006_02133dc0	sBomroomBombsSprite2	sprite (OAM list) at +8 of sBomroomBombsSprites
+ov006	0x02133dc8	data_ov006_02133dc8	sBomroomBombsSprite1	sprite (OAM list) at +4 of sBomroomBombsSprites
+ov006	0x02133dd0	data_ov006_02133dd0	sBomroomBombsSprite0	sprite (OAM list) at +0 of sBomroomBombsSprites
+ov006	0x02133dd8	data_ov006_02133dd8	sBomroomBombsSprite9	sprite (OAM list) at +36 of sBomroomBombsSprites
+ov006	0x02133de0	data_ov006_02133de0	sBomroomBombsSprite8	sprite (OAM list) at +32 of sBomroomBombsSprites
+ov006	0x02133de8	data_ov006_02133de8	sBomroomBombsSprite7	sprite (OAM list) at +28 of sBomroomBombsSprites
+ov006	0x02133df0	data_ov006_02133df0	sBomroomBombsSprite6	sprite (OAM list) at +24 of sBomroomBombsSprites
+ov006	0x02133df8	data_ov006_02133df8	sBomroomBombsSprite5	sprite (OAM list) at +20 of sBomroomBombsSprites
+ov006	0x02133e00	data_ov006_02133e00	sBomroomBombsSprite4	sprite (OAM list) at +16 of sBomroomBombsSprites
+ov006	0x02133e08	data_ov006_02133e08	sPachinkoFxASprite0	sprite (OAM list) at +0 of sPachinkoFxSpritesA
+ov006	0x02133e1c	data_ov006_02133e1c	sPachinkoFxASprite2	sprite (OAM list) at +8 of sPachinkoFxSpritesA
+ov006	0x02133e3c	data_ov006_02133e3c	sPachinkoFxASprite1	sprite (OAM list) at +4 of sPachinkoFxSpritesA
+ov006	0x02133e6c	data_ov006_02133e6c	sPachinkoFxBSprite0	sprite (OAM list) at +0 of sPachinkoFxSpritesB
+ov006	0x02133e74	data_ov006_02133e74	sPachinkoFxBSprite2	sprite (OAM list) at +8 of sPachinkoFxSpritesB
+ov006	0x02133e90	data_ov006_02133e90	sPachinkoFxBSprite1	sprite (OAM list) at +4 of sPachinkoFxSpritesB
+ov006	0x02133eb0	data_ov006_02133eb0	sPachinkoFxBSprite4	sprite (OAM list) at +16 of sPachinkoFxSpritesB
+ov006	0x02133ed0	data_ov006_02133ed0	sPachinkoFxBSprite3	sprite (OAM list) at +12 of sPachinkoFxSpritesB
+ov006	0x02133f00	data_ov006_02133f00	sCoinValuesSprite1	sprite (OAM list) at +4 of sCoinValuesSprites
+ov006	0x02133f08	data_ov006_02133f08	sCoinValuesSprite0	sprite (OAM list) at +0 of sCoinValuesSprites
+ov006	0x02133f1c	data_ov006_02133f1c	sMCarloHudOam	OAM list of the sprite at +0 of sMCarloHudSprite
+ov006	0x02133fb0	data_ov006_02133fb0	sCardPayoutRowSprite5	sprite (OAM list) at +20 of sCardPayoutRowSprites
+ov006	0x02133fc0	data_ov006_02133fc0	sCardPayoutRowSprite4	sprite (OAM list) at +16 of sCardPayoutRowSprites
+ov006	0x02133fd0	data_ov006_02133fd0	sCardPayoutRowSprite3	sprite (OAM list) at +12 of sCardPayoutRowSprites
+ov006	0x02133fe0	data_ov006_02133fe0	sCardPayoutRowSprite2	sprite (OAM list) at +8 of sCardPayoutRowSprites
+ov006	0x02133ff0	data_ov006_02133ff0	sCardPayoutRowSprite1	sprite (OAM list) at +4 of sCardPayoutRowSprites
+ov006	0x02134000	data_ov006_02134000	sCardPayoutRowSprite0	sprite (OAM list) at +0 of sCardPayoutRowSprites
+ov006	0x02134074	data_ov006_02134074	sCardHudSprite0	sprite (OAM list) at +0 of sCardHudSprites
+ov006	0x02134124	data_ov006_02134124	sCardHudSprite1	sprite (OAM list) at +4 of sCardHudSprites
+ov006	0x021341d4	data_ov006_021341d4	sCoinBlocksSprite2	sprite (OAM list) at +8 of sCoinBlocksSprites
+ov006	0x021341dc	data_ov006_021341dc	sCoinBlocksSprite1	sprite (OAM list) at +4 of sCoinBlocksSprites
+ov006	0x021341e4	data_ov006_021341e4	sCoinBlocksSprite0	sprite (OAM list) at +0 of sCoinBlocksSprites
+ov006	0x021341f0	data_ov006_021341f0	sCoinPopupSprite0	sprite (OAM list) at +0 of sCoinPopupSprites
+ov006	0x021341f8	data_ov006_021341f8	sTeresaVanishPuffSprite0	sprite (OAM list) at +0 of sTeresaVanishPuffSprites
+ov006	0x0213424c	data_ov006_0213424c	sTeresaVanishPuffSprite1	sprite (OAM list) at +4 of sTeresaVanishPuffSprites
+ov006	0x021342d0	data_ov006_021342d0	sBomroomHatchPanelSprite1	sprite (OAM list) at +4 of sBomroomHatchPanelSprites
+ov006	0x021342f0	data_ov006_021342f0	sBomroomHatchPanelSprite2	sprite (OAM list) at +8 of sBomroomHatchPanelSprites
+ov006	0x02134310	data_ov006_02134310	sBomroomHatchPanelSprite3	sprite (OAM list) at +12 of sBomroomHatchPanelSprites
+ov006	0x02134340	data_ov006_02134340	sBomroomHatchPanelSprite0	sprite (OAM list) at +0 of sBomroomHatchPanelSprites
+ov006	0x02134370	data_ov006_02134370	sBomroomHatchPanelSprite4	sprite (OAM list) at +16 of sBomroomHatchPanelSprites
+ov006	0x021343a0	data_ov006_021343a0	sBomroomTopDoorSprite1	sprite (OAM list) at +4 of sBomroomTopDoorSprites
+ov006	0x021343c4	data_ov006_021343c4	sBomroomTopDoorSprite3	sprite (OAM list) at +12 of sBomroomTopDoorSprites
+ov006	0x021343e4	data_ov006_021343e4	sBomroomTopDoorSprite2	sprite (OAM list) at +8 of sBomroomTopDoorSprites
+ov006	0x02134404	data_ov006_02134404	sBomroomTopDoorSprite0	sprite (OAM list) at +0 of sBomroomTopDoorSprites
+ov006	0x02134444	data_ov006_02134444	sBomroomTopDoorSprite4	sprite (OAM list) at +16 of sBomroomTopDoorSprites
+ov006	0x02134484	data_ov006_02134484	sBomroomPenGateSprite3	sprite (OAM list) at +12 of sBomroomPenGateSprites
+ov006	0x021344a4	data_ov006_021344a4	sBomroomPenGateSprite8	sprite (OAM list) at +32 of sBomroomPenGateSprites
+ov006	0x021344c4	data_ov006_021344c4	sBomroomPenGateSprite5	sprite (OAM list) at +20 of sBomroomPenGateSprites
+ov006	0x02134514	data_ov006_02134514	sBomroomPenGateSprite0	sprite (OAM list) at +0 of sBomroomPenGateSprites
+ov006	0x0213453c	data_ov006_0213453c	sBomroomPenGateSprite6	sprite (OAM list) at +24 of sBomroomPenGateSprites
+ov006	0x0213456c	data_ov006_0213456c	sBomroomPenGateSprite4	sprite (OAM list) at +16 of sBomroomPenGateSprites
+ov006	0x021345ac	data_ov006_021345ac	sBomroomPenGateSprite9	sprite (OAM list) at +36 of sBomroomPenGateSprites
+ov006	0x021345ec	data_ov006_021345ec	sBomroomPenGateSprite2	sprite (OAM list) at +8 of sBomroomPenGateSprites
+ov006	0x0213462c	data_ov006_0213462c	sBomroomPenGateSprite7	sprite (OAM list) at +28 of sBomroomPenGateSprites
+ov006	0x0213466c	data_ov006_0213466c	sBomroomPenGateSprite1	sprite (OAM list) at +4 of sBomroomPenGateSprites
+ov006	0x021347c0	data_ov006_021347c0	sMgMenuItem0SpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMenuItem0SpritesByLanguage
+ov006	0x021347c4	data_ov006_021347c4	sMgMenuItem0SpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMenuItem0SpritesByLanguage
+ov006	0x021347c8	data_ov006_021347c8	sMgMenuItem0SpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMenuItem0SpritesByLanguage
+ov006	0x021347cc	data_ov006_021347cc	sMgMenuItem0SpritesEnglish	English entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +0 of sMgMenuItem0SpritesByLanguage
+ov006	0x021347d0	data_ov006_021347d0	sMgMenuItem0SpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMenuItem0SpritesByLanguage
+ov006	0x021347d4	data_ov006_021347d4	sMgMenuItem0GermanSprite0	sprite (OAM list) at +0 of sMgMenuItem0SpritesGerman
+ov006	0x02134804	data_ov006_02134804	sMgMenuItem0EnglishSprite0	sprite (OAM list) at +0 of sMgMenuItem0SpritesEnglish
+ov006	0x02134844	data_ov006_02134844	sMgMenuItem0ItalianSprite0	sprite (OAM list) at +0 of sMgMenuItem0SpritesItalian
+ov006	0x02134884	data_ov006_02134884	sMgMenuItem0FrenchSprite0	sprite (OAM list) at +0 of sMgMenuItem0SpritesFrench
+ov006	0x021348cc	data_ov006_021348cc	sMgMenuItem0SpanishSprite0	sprite (OAM list) at +0 of sMgMenuItem0SpritesSpanish
+ov006	0x02134914	data_ov006_02134914	sMgMenuItem1SpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMenuItem1SpritesByLanguage
+ov006	0x02134918	data_ov006_02134918	sMgMenuItem1SpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMenuItem1SpritesByLanguage
+ov006	0x0213491c	data_ov006_0213491c	sMgMenuItem1SpritesEnglish	English entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +0 of sMgMenuItem1SpritesByLanguage
+ov006	0x02134920	data_ov006_02134920	sMgMenuItem1SpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMenuItem1SpritesByLanguage
+ov006	0x02134924	data_ov006_02134924	sMgMenuItem1SpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMenuItem1SpritesByLanguage
+ov006	0x02134928	data_ov006_02134928	sMgMenuItem1EnglishSprite0	sprite (OAM list) at +0 of sMgMenuItem1SpritesEnglish
+ov006	0x02134948	data_ov006_02134948	sMgMenuItem1ItalianSprite0	sprite (OAM list) at +0 of sMgMenuItem1SpritesItalian
+ov006	0x02134968	data_ov006_02134968	sMgMenuItem1SpanishSprite0	sprite (OAM list) at +0 of sMgMenuItem1SpritesSpanish
+ov006	0x02134990	data_ov006_02134990	sMgMenuItem1FrenchSprite0	sprite (OAM list) at +0 of sMgMenuItem1SpritesFrench
+ov006	0x021349c8	data_ov006_021349c8	sMgMenuItem1GermanSprite0	sprite (OAM list) at +0 of sMgMenuItem1SpritesGerman
+ov006	0x02134a00	data_ov006_02134a00	sMgMenuItem2SpritesItalian	Italian entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +16 of sMgMenuItem2SpritesByLanguage
+ov006	0x02134a04	data_ov006_02134a04	sMgMenuItem2SpritesSpanish	Spanish entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +4 of sMgMenuItem2SpritesByLanguage
+ov006	0x02134a08	data_ov006_02134a08	sMgMenuItem2SpritesFrench	French entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +8 of sMgMenuItem2SpritesByLanguage
+ov006	0x02134a0c	data_ov006_02134a0c	sMgMenuItem2SpritesEnglish	English entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +0 of sMgMenuItem2SpritesByLanguage
+ov006	0x02134a10	data_ov006_02134a10	sMgMenuItem2SpritesGerman	German entry (minigame language order English, Spanish, French, German, Italian, as the NCG file tables) at +12 of sMgMenuItem2SpritesByLanguage
+ov006	0x02134a14	data_ov006_02134a14	sMgMenuItem2FrenchSprite0	sprite (OAM list) at +0 of sMgMenuItem2SpritesFrench
+ov006	0x02134a4c	data_ov006_02134a4c	sMgMenuItem2EnglishSprite0	sprite (OAM list) at +0 of sMgMenuItem2SpritesEnglish
+ov006	0x02134a84	data_ov006_02134a84	sMgMenuItem2ItalianSprite0	sprite (OAM list) at +0 of sMgMenuItem2SpritesItalian
+ov006	0x02134abc	data_ov006_02134abc	sMgMenuItem2SpanishSprite0	sprite (OAM list) at +0 of sMgMenuItem2SpritesSpanish
+ov006	0x02134afc	data_ov006_02134afc	sMgMenuItem2GermanSprite0	sprite (OAM list) at +0 of sMgMenuItem2SpritesGerman
+ov006	0x02134b3c	data_ov006_02134b3c	sCoinBagSprite1	sprite (OAM list) at +4 of sCoinBagSprites
+ov006	0x02134b44	data_ov006_02134b44	sCoinBagSprite0	sprite (OAM list) at +0 of sCoinBagSprites
+ov006	0x02134b54	data_ov006_02134b54	sPuffSpritesItalian	Italian sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +16 of sPuffSprites
+ov006	0x02134b60	data_ov006_02134b60	sPuffSpritesGerman	German sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +12 of sPuffSprites
+ov006	0x02134b6c	data_ov006_02134b6c	sPuffSpritesEnglish	English sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +0 of sPuffSprites
+ov006	0x02134b78	data_ov006_02134b78	sPuffSpritesSpanish	Spanish sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +4 of sPuffSprites
+ov006	0x02134b84	data_ov006_02134b84	sPuffSpritesFrench	French sprite table (indexed by GetGameLanguage; minigame language order English, Spanish, French, German, Italian) at +8 of sPuffSprites
+ov006	0x02134b90	data_ov006_02134b90	sPuffGermanSprite1	sprite (OAM list) at +4 of sPuffSpritesGerman
+ov006	0x02134ba8	data_ov006_02134ba8	sPuffGermanSprite2	sprite (OAM list) at +8 of sPuffSpritesGerman
+ov006	0x02134bc0	data_ov006_02134bc0	sPuffItalianSprite1	sprite (OAM list) at +4 of sPuffSpritesItalian
+ov006	0x02134bd8	data_ov006_02134bd8	sPuffFrenchSprite1	sprite (OAM list) at +4 of sPuffSpritesFrench
+ov006	0x02134bf0	data_ov006_02134bf0	sPuffEnglishSprite0	sprite (OAM list) at +0 of sPuffSpritesEnglish
+ov006	0x02134c08	data_ov006_02134c08	sPuffFrenchSprite0	sprite (OAM list) at +0 of sPuffSpritesFrench
+ov006	0x02134c20	data_ov006_02134c20	sPuffFrenchSprite2	sprite (OAM list) at +8 of sPuffSpritesFrench
+ov006	0x02134c38	data_ov006_02134c38	sPuffSpanishSprite2	sprite (OAM list) at +8 of sPuffSpritesSpanish
+ov006	0x02134c50	data_ov006_02134c50	sPuffSpanishSprite1	sprite (OAM list) at +4 of sPuffSpritesSpanish
+ov006	0x02134c68	data_ov006_02134c68	sPuffEnglishSprite2	sprite (OAM list) at +8 of sPuffSpritesEnglish
+ov006	0x02134c80	data_ov006_02134c80	sPuffSpanishSprite0	sprite (OAM list) at +0 of sPuffSpritesSpanish
+ov006	0x02134c98	data_ov006_02134c98	sPuffGermanSprite0	sprite (OAM list) at +0 of sPuffSpritesGerman
+ov006	0x02134cb0	data_ov006_02134cb0	sPuffEnglishSprite1	sprite (OAM list) at +4 of sPuffSpritesEnglish
+ov006	0x02134cc8	data_ov006_02134cc8	sPuffItalianSprite0	sprite (OAM list) at +0 of sPuffSpritesItalian
+ov006	0x02134ce0	data_ov006_02134ce0	sPuffItalianSprite2	sprite (OAM list) at +8 of sPuffSpritesItalian
+ov006	0x02134cfc	data_ov006_02134cfc	sJumpLifeIconOam	OAM list of the sprite at +0 of sJumpLifeIconSprite
+ov006	0x02134d64	data_ov006_02134d64	sTrmpPuffGermanSprite1	sprite (OAM list) at +4 of sTrmpPuffGerman
+ov006	0x02134d7c	data_ov006_02134d7c	sTrmpPuffGermanSprite2	sprite (OAM list) at +8 of sTrmpPuffGerman
+ov006	0x02134d94	data_ov006_02134d94	sTrmpPuffItalianSprite1	sprite (OAM list) at +4 of sTrmpPuffItalian
+ov006	0x02134dac	data_ov006_02134dac	sTrmpPuffFrenchSprite1	sprite (OAM list) at +4 of sTrmpPuffFrench
+ov006	0x02134dc4	data_ov006_02134dc4	sTrmpPuffEnglishSprite0	sprite (OAM list) at +0 of sTrmpPuffEnglish
+ov006	0x02134ddc	data_ov006_02134ddc	sTrmpPuffFrenchSprite0	sprite (OAM list) at +0 of sTrmpPuffFrench
+ov006	0x02134df4	data_ov006_02134df4	sTrmpPuffFrenchSprite2	sprite (OAM list) at +8 of sTrmpPuffFrench
+ov006	0x02134e0c	data_ov006_02134e0c	sTrmpPuffSpanishSprite2	sprite (OAM list) at +8 of sTrmpPuffSpanish
+ov006	0x02134e24	data_ov006_02134e24	sTrmpPuffSpanishSprite1	sprite (OAM list) at +4 of sTrmpPuffSpanish
+ov006	0x02134e3c	data_ov006_02134e3c	sTrmpPuffEnglishSprite2	sprite (OAM list) at +8 of sTrmpPuffEnglish
+ov006	0x02134e54	data_ov006_02134e54	sTrmpPuffSpanishSprite0	sprite (OAM list) at +0 of sTrmpPuffSpanish
+ov006	0x02134e6c	data_ov006_02134e6c	sTrmpPuffGermanSprite0	sprite (OAM list) at +0 of sTrmpPuffGerman
+ov006	0x02134e84	data_ov006_02134e84	sTrmpPuffEnglishSprite1	sprite (OAM list) at +4 of sTrmpPuffEnglish
+ov006	0x02134e9c	data_ov006_02134e9c	sTrmpPuffItalianSprite0	sprite (OAM list) at +0 of sTrmpPuffItalian
+ov006	0x02134eb4	data_ov006_02134eb4	sTrmpPuffItalianSprite2	sprite (OAM list) at +8 of sTrmpPuffItalian
+ov006	0x02134ed0	data_ov006_02134ed0	sTrmpLifeIconOam	OAM list of the sprite at +0 of sTrmpLifeIconSprite
+ov006	0x02134ef0	data_ov006_02134ef0	sTrmpDoorSignSprite1	sprite (OAM list) at +4 of sTrmpDoorSignSprites
+ov006	0x02134ef8	data_ov006_02134ef8	sTrmpDoorSignSprite0	sprite (OAM list) at +0 of sTrmpDoorSignSprites
+ov006	0x02134f0c	data_ov006_02134f0c	sTrmpArrowOam	OAM list of the sprite at +0 of sTrmpArrowSprite
+ov006	0x02134f28	data_ov006_02134f28	sTrmpRowMarkerOam	OAM list of the sprite at +0 of sTrmpRowMarkerSprite
+ov006	0x02134f34	data_ov006_02134f34	sBomroomRoundOverSprite0	sprite (OAM list) at +0 of sBomroomRoundOverSprites
+ov006	0x02134fdc	data_ov006_02134fdc	sCardPayoutHighlightRow5Sprites	sprite table of payout row at +20 of sCardPayoutHighlightSprites
+ov006	0x02134fe8	data_ov006_02134fe8	sCardPayoutHighlightRow5Sprite1	sprite (OAM list) at +4 of sCardPayoutHighlightRow5Sprites
+ov006	0x02134ff8	data_ov006_02134ff8	sCardPayoutHighlightRow5Sprite0	sprite (OAM list) at +0 of sCardPayoutHighlightRow5Sprites
+ov006	0x02135008	data_ov006_02135008	sCardPayoutHighlightRow5Sprite2	sprite (OAM list) at +8 of sCardPayoutHighlightRow5Sprites
+ov006	0x02135018	data_ov006_02135018	sCardPayoutHighlightRow4Sprites	sprite table of payout row at +16 of sCardPayoutHighlightSprites
+ov006	0x02135024	data_ov006_02135024	sCardPayoutHighlightRow4Sprite1	sprite (OAM list) at +4 of sCardPayoutHighlightRow4Sprites
+ov006	0x02135034	data_ov006_02135034	sCardPayoutHighlightRow4Sprite0	sprite (OAM list) at +0 of sCardPayoutHighlightRow4Sprites
+ov006	0x02135044	data_ov006_02135044	sCardPayoutHighlightRow4Sprite2	sprite (OAM list) at +8 of sCardPayoutHighlightRow4Sprites
+ov006	0x0213505c	data_ov006_0213505c	sPanelHudSprite0	sprite (OAM list) at +0 of sPanelHudSprites
+ov006	0x0213507c	data_ov006_0213507c	sPanelHudSprite1	sprite (OAM list) at +4 of sPanelHudSprites
+ov006	0x0213509c	data_ov006_0213509c	sCardPayoutHighlightRow3Sprites	sprite table of payout row at +12 of sCardPayoutHighlightSprites
+ov006	0x021350a8	data_ov006_021350a8	sCardPayoutHighlightRow3Sprite1	sprite (OAM list) at +4 of sCardPayoutHighlightRow3Sprites
+ov006	0x021350b8	data_ov006_021350b8	sCardPayoutHighlightRow3Sprite0	sprite (OAM list) at +0 of sCardPayoutHighlightRow3Sprites
+ov006	0x021350c8	data_ov006_021350c8	sCardPayoutHighlightRow3Sprite2	sprite (OAM list) at +8 of sCardPayoutHighlightRow3Sprites
+ov006	0x021350dc	data_ov006_021350dc	sLuigiCurtainOam	OAM list of the sprite at +0 of sLuigiCurtainSprite
+ov006	0x02135128	data_ov006_02135128	sTeresaBigBooSprite4	sprite (OAM list) at +16 of sTeresaBigBooSprites
+ov006	0x02135268	data_ov006_02135268	sTeresaBigBooSprite0	sprite (OAM list) at +0 of sTeresaBigBooSprites
+ov006	0x021353a8	data_ov006_021353a8	sTeresaBigBooSprite6	sprite (OAM list) at +24 of sTeresaBigBooSprites
+ov006	0x021354f8	data_ov006_021354f8	sTeresaBigBooSprite1	sprite (OAM list) at +4 of sTeresaBigBooSprites
+ov006	0x02135648	data_ov006_02135648	sTeresaBigBooSprite5	sprite (OAM list) at +20 of sTeresaBigBooSprites
+ov006	0x02135798	data_ov006_02135798	sTeresaBigBooSprite2	sprite (OAM list) at +8 of sTeresaBigBooSprites
+ov006	0x021358e8	data_ov006_021358e8	sTeresaBigBooSprite9	sprite (OAM list) at +36 of sTeresaBigBooSprites
+ov006	0x02135a48	data_ov006_02135a48	sTeresaBigBooSprite7	sprite (OAM list) at +28 of sTeresaBigBooSprites
+ov006	0x02135ba8	data_ov006_02135ba8	sTeresaBigBooSprite3	sprite (OAM list) at +12 of sTeresaBigBooSprites
+ov006	0x02135d08	data_ov006_02135d08	sTeresaBigBooSprite8	sprite (OAM list) at +32 of sTeresaBigBooSprites
+ov006	0x02135e68	data_ov006_02135e68	sTeresaBigBooSprite10	sprite (OAM list) at +40 of sTeresaBigBooSprites
+ov006	0x02135fe4	data_ov006_02135fe4	sTeresaBigBooHoverSprite4	sprite (OAM list) at +16 of sTeresaBigBooHoverSprites
+ov006	0x0213609c	data_ov006_0213609c	sTeresaBigBooHoverSprite6	sprite (OAM list) at +24 of sTeresaBigBooHoverSprites
+ov006	0x02136154	data_ov006_02136154	sTeresaBigBooHoverSprite5	sprite (OAM list) at +20 of sTeresaBigBooHoverSprites
+ov006	0x0213620c	data_ov006_0213620c	sTeresaBigBooHoverSprite3	sprite (OAM list) at +12 of sTeresaBigBooHoverSprites
+ov006	0x0213635c	data_ov006_0213635c	sTeresaBigBooHoverSprite0	sprite (OAM list) at +0 of sTeresaBigBooHoverSprites
+ov006	0x02136524	data_ov006_02136524	sTeresaBigBooHoverSprite1	sprite (OAM list) at +4 of sTeresaBigBooHoverSprites
+ov006	0x0213672c	data_ov006_0213672c	sTeresaBigBooHoverSprite2	sprite (OAM list) at +8 of sTeresaBigBooHoverSprites
+ov006	0x02136974	data_ov006_02136974	sCardPayoutHighlightRow2Sprites	sprite table of payout row at +8 of sCardPayoutHighlightSprites
+ov006	0x02136980	data_ov006_02136980	sCardPayoutHighlightRow2Sprite1	sprite (OAM list) at +4 of sCardPayoutHighlightRow2Sprites
+ov006	0x02136990	data_ov006_02136990	sCardPayoutHighlightRow2Sprite0	sprite (OAM list) at +0 of sCardPayoutHighlightRow2Sprites
+ov006	0x021369a0	data_ov006_021369a0	sCardPayoutHighlightRow2Sprite2	sprite (OAM list) at +8 of sCardPayoutHighlightRow2Sprites
+ov006	0x021369b0	data_ov006_021369b0	sCardPayoutHighlightRow1Sprites	sprite table of payout row at +4 of sCardPayoutHighlightSprites
+ov006	0x021369bc	data_ov006_021369bc	sCardPayoutHighlightRow1Sprite1	sprite (OAM list) at +4 of sCardPayoutHighlightRow1Sprites
+ov006	0x021369cc	data_ov006_021369cc	sCardPayoutHighlightRow1Sprite0	sprite (OAM list) at +0 of sCardPayoutHighlightRow1Sprites
+ov006	0x021369dc	data_ov006_021369dc	sCardPayoutHighlightRow1Sprite2	sprite (OAM list) at +8 of sCardPayoutHighlightRow1Sprites
+ov006	0x021369ec	data_ov006_021369ec	sCardPayoutHighlightRow0Sprites	sprite table of payout row at +0 of sCardPayoutHighlightSprites
+ov006	0x021369f8	data_ov006_021369f8	sCardPayoutHighlightRow0Sprite1	sprite (OAM list) at +4 of sCardPayoutHighlightRow0Sprites
+ov006	0x02136a08	data_ov006_02136a08	sCardPayoutHighlightRow0Sprite0	sprite (OAM list) at +0 of sCardPayoutHighlightRow0Sprites
+ov006	0x02136a18	data_ov006_02136a18	sCardPayoutHighlightRow0Sprite2	sprite (OAM list) at +8 of sCardPayoutHighlightRow0Sprites
+ov006	0x02136a28	data_ov006_02136a28	sPachinkoPipeSprite8	sprite (OAM list) at +32 of sPachinkoPipeSprites
+ov006	0x02136a30	data_ov006_02136a30	sPachinkoPipeSprite13	sprite (OAM list) at +52 of sPachinkoPipeSprites
+ov006	0x02136a38	data_ov006_02136a38	sPachinkoPipeSprite5	sprite (OAM list) at +20 of sPachinkoPipeSprites
+ov006	0x02136a40	data_ov006_02136a40	sPachinkoPipeSprite2	sprite (OAM list) at +8 of sPachinkoPipeSprites
+ov006	0x02136a48	data_ov006_02136a48	sPachinkoPipeSprite6	sprite (OAM list) at +24 of sPachinkoPipeSprites
+ov006	0x02136a50	data_ov006_02136a50	sPachinkoPipeSprite9	sprite (OAM list) at +36 of sPachinkoPipeSprites
+ov006	0x02136a58	data_ov006_02136a58	sPachinkoPipeSprite18	sprite (OAM list) at +72 of sPachinkoPipeSprites
+ov006	0x02136a60	data_ov006_02136a60	sPachinkoPipeSprite20	sprite (OAM list) at +80 of sPachinkoPipeSprites
+ov006	0x02136a68	data_ov006_02136a68	sPachinkoPipeSprite4	sprite (OAM list) at +16 of sPachinkoPipeSprites
+ov006	0x02136a70	data_ov006_02136a70	sPachinkoPipeSprite1	sprite (OAM list) at +4 of sPachinkoPipeSprites
+ov006	0x02136a78	data_ov006_02136a78	sPachinkoPipeSprite7	sprite (OAM list) at +28 of sPachinkoPipeSprites
+ov006	0x02136a88	data_ov006_02136a88	sPachinkoPipeSprite10	sprite (OAM list) at +40 of sPachinkoPipeSprites
+ov006	0x02136a98	data_ov006_02136a98	sPachinkoPipeSprite0	sprite (OAM list) at +0 of sPachinkoPipeSprites
+ov006	0x02136aa8	data_ov006_02136aa8	sPachinkoPipeSprite3	sprite (OAM list) at +12 of sPachinkoPipeSprites
+ov006	0x02136ab8	data_ov006_02136ab8	sPachinkoPipeSprite19	sprite (OAM list) at +76 of sPachinkoPipeSprites
+ov006	0x02136ad0	data_ov006_02136ad0	sPachinkoPipeSprite17	sprite (OAM list) at +68 of sPachinkoPipeSprites
+ov006	0x02136ae8	data_ov006_02136ae8	sPachinkoPipeSprite12	sprite (OAM list) at +48 of sPachinkoPipeSprites
+ov006	0x02136b00	data_ov006_02136b00	sPachinkoPipeSprite15	sprite (OAM list) at +60 of sPachinkoPipeSprites
+ov006	0x02136b20	data_ov006_02136b20	sPachinkoPipeSprite16	sprite (OAM list) at +64 of sPachinkoPipeSprites
+ov006	0x02136b40	data_ov006_02136b40	sPachinkoPipeSprite11	sprite (OAM list) at +44 of sPachinkoPipeSprites
+ov006	0x02136b60	data_ov006_02136b60	sPachinkoPipeSprite14	sprite (OAM list) at +56 of sPachinkoPipeSprites
+ov006	0x02136be4	data_ov006_02136be4	sPachinko2SparkSprite2	sprite (OAM list) at +8 of sPachinko2SparkSprites
+ov006	0x02136c0c	data_ov006_02136c0c	sPachinko2SparkSprite3	sprite (OAM list) at +12 of sPachinko2SparkSprites
+ov006	0x02136c34	data_ov006_02136c34	sPachinko2SparkSprite1	sprite (OAM list) at +4 of sPachinko2SparkSprites
+ov006	0x02136c7c	data_ov006_02136c7c	sPachinko2SparkSprite0	sprite (OAM list) at +0 of sPachinko2SparkSprites
+ov006	0x02136cd8	data_ov006_02136cd8	sPachinkoBallSprite0	sprite (OAM list) at +0 of sPachinkoBallSprites
+ov006	0x02136d38	data_ov006_02136d38	sPanelCursorSprite0	sprite (OAM list) at +0 of sPanelCursorSprites
+ov006	0x02136d50	data_ov006_02136d50	sPanelCursorSprite1	sprite (OAM list) at +4 of sPanelCursorSprites
+ov006	0x02136d60	data_ov006_02136d60	sPanelCursorSprite2	sprite (OAM list) at +8 of sPanelCursorSprites
+ov006	0x02136d78	data_ov006_02136d78	sPanelCursorSprite3	sprite (OAM list) at +12 of sPanelCursorSprites
+ov006	0x02136dfc	data_ov006_02136dfc	sPachinkoTargetSprite1	sprite (OAM list) at +4 of sPachinkoTargetSprites
+ov006	0x02136e04	data_ov006_02136e04	sPachinkoTargetSprite0	sprite (OAM list) at +0 of sPachinkoTargetSprites
+ov006	0x02136e14	data_ov006_02136e14	sCoinSparkleSprite1	sprite (OAM list) at +4 of sCoinSparkleSprites
+ov006	0x02136e1c	data_ov006_02136e1c	sCoinSparkleSprite0	sprite (OAM list) at +0 of sCoinSparkleSprites
+ov006	0x02136e30	data_ov006_02136e30	sPanelBannerSprite0	sprite (OAM list) at +0 of sPanelBannerSprites
+ov006	0x02136e3c	data_ov006_02136e3c	sEsp3DAnimSetRowsSprite0	sprite (OAM list) at +0 of sEsp3DAnimSetRowsSprites
+ov006	0x02136e4c	data_ov006_02136e4c	sMgTextSpanishSprite2	sprite (OAM list) at +8 of sMgTextSpritesSpanish
+ov006	0x02136e54	data_ov006_02136e54	sMgTextFrenchSprite21	sprite (OAM list) at +84 of sMgTextSpritesFrench
+ov006	0x02136e64	data_ov006_02136e64	sMgTextSpanishSprite0	sprite (OAM list) at +0 of sMgTextSpritesSpanish
+ov006	0x02136e6c	data_ov006_02136e6c	sMgTextSpanishSprite1	sprite (OAM list) at +4 of sMgTextSpritesSpanish
+ov006	0x02136e7c	data_ov006_02136e7c	sMgTextFrenchSprite20	sprite (OAM list) at +80 of sMgTextSpritesFrench
+ov006	0x02136e84	data_ov006_02136e84	sMgTextGermanSprite20	sprite (OAM list) at +80 of sMgTextSpritesGerman
+ov006	0x02136e9c	data_ov006_02136e9c	sMgTextGermanSprite0	sprite (OAM list) at +0 of sMgTextSpritesGerman
+ov006	0x02136ec4	data_ov006_02136ec4	sMgTextEnglishSprite9	sprite (OAM list) at +36 of sMgTextSpritesEnglish
+ov006	0x02136ecc	data_ov006_02136ecc	sMgTextEnglishSprite11	sprite (OAM list) at +44 of sMgTextSpritesEnglish
+ov006	0x02136edc	data_ov006_02136edc	sMgTextEnglishSprite1	sprite (OAM list) at +4 of sMgTextSpritesEnglish
+ov006	0x02136ee4	data_ov006_02136ee4	sMgTextEnglishSprite4	sprite (OAM list) at +16 of sMgTextSpritesEnglish
+ov006	0x02136eec	data_ov006_02136eec	sMgTextEnglishSprite0	sprite (OAM list) at +0 of sMgTextSpritesEnglish
+ov006	0x02136ef4	data_ov006_02136ef4	sMgTextEnglishSprite13	sprite (OAM list) at +52 of sMgTextSpritesEnglish
+ov006	0x02136efc	data_ov006_02136efc	sMgTextEnglishSprite6	sprite (OAM list) at +24 of sMgTextSpritesEnglish
+ov006	0x02136f04	data_ov006_02136f04	sMgTextEnglishSprite12	sprite (OAM list) at +48 of sMgTextSpritesEnglish
+ov006	0x02136f0c	data_ov006_02136f0c	sMgTextGermanSprite19	sprite (OAM list) at +76 of sMgTextSpritesGerman
+ov006	0x02136f1c	data_ov006_02136f1c	sMgTextEnglishSprite7	sprite (OAM list) at +28 of sMgTextSpritesEnglish
+ov006	0x02136f2c	data_ov006_02136f2c	sMgTextGermanSprite15	sprite (OAM list) at +60 of sMgTextSpritesGerman
+ov006	0x02136f34	data_ov006_02136f34	sMgTextGermanSprite14	sprite (OAM list) at +56 of sMgTextSpritesGerman
+ov006	0x02136f3c	data_ov006_02136f3c	sMgTextGermanSprite13	sprite (OAM list) at +52 of sMgTextSpritesGerman
+ov006	0x02136f44	data_ov006_02136f44	sMgTextGermanSprite12	sprite (OAM list) at +48 of sMgTextSpritesGerman
+ov006	0x02136f5c	data_ov006_02136f5c	sMgTextEnglishSprite5	sprite (OAM list) at +20 of sMgTextSpritesEnglish
+ov006	0x02136f64	data_ov006_02136f64	sMgTextEnglishSprite2	sprite (OAM list) at +8 of sMgTextSpritesEnglish
+ov006	0x02136f6c	data_ov006_02136f6c	sMgTextGermanSprite7	sprite (OAM list) at +28 of sMgTextSpritesGerman
+ov006	0x02136f74	data_ov006_02136f74	sMgTextGermanSprite6	sprite (OAM list) at +24 of sMgTextSpritesGerman
+ov006	0x02136f7c	data_ov006_02136f7c	sMgTextItalianSprite3	sprite (OAM list) at +12 of sMgTextSpritesItalian
+ov006	0x02136f84	data_ov006_02136f84	sMgTextGermanSprite4	sprite (OAM list) at +16 of sMgTextSpritesGerman
+ov006	0x02136f8c	data_ov006_02136f8c	sMgTextItalianSprite2	sprite (OAM list) at +8 of sMgTextSpritesItalian
+ov006	0x02136f94	data_ov006_02136f94	sMgTextItalianSprite1	sprite (OAM list) at +4 of sMgTextSpritesItalian
+ov006	0x02136f9c	data_ov006_02136f9c	sMgTextGermanSprite1	sprite (OAM list) at +4 of sMgTextSpritesGerman
+ov006	0x02136fa4	data_ov006_02136fa4	sMgTextItalianSprite0	sprite (OAM list) at +0 of sMgTextSpritesItalian
+ov006	0x02136fbc	data_ov006_02136fbc	sMgTextFrenchSprite16	sprite (OAM list) at +64 of sMgTextSpritesFrench
+ov006	0x02136fc4	data_ov006_02136fc4	sMgTextFrenchSprite19	sprite (OAM list) at +76 of sMgTextSpritesFrench
+ov006	0x02136fcc	data_ov006_02136fcc	sMgTextGermanSprite21	sprite (OAM list) at +84 of sMgTextSpritesGerman
+ov006	0x02136fd4	data_ov006_02136fd4	sMgTextEnglishSprite3	sprite (OAM list) at +12 of sMgTextSpritesEnglish
+ov006	0x02136fe4	data_ov006_02136fe4	sMgTextFrenchSprite15	sprite (OAM list) at +60 of sMgTextSpritesFrench
+ov006	0x02136fec	data_ov006_02136fec	sMgTextFrenchSprite14	sprite (OAM list) at +56 of sMgTextSpritesFrench
+ov006	0x02136ff4	data_ov006_02136ff4	sMgTextFrenchSprite13	sprite (OAM list) at +52 of sMgTextSpritesFrench
+ov006	0x02136ffc	data_ov006_02136ffc	sMgTextFrenchSprite12	sprite (OAM list) at +48 of sMgTextSpritesFrench
+ov006	0x02137004	data_ov006_02137004	sMgTextFrenchSprite11	sprite (OAM list) at +44 of sMgTextSpritesFrench
+ov006	0x02137014	data_ov006_02137014	sMgTextFrenchSprite9	sprite (OAM list) at +36 of sMgTextSpritesFrench
+ov006	0x0213701c	data_ov006_0213701c	sMgTextGermanSprite16	sprite (OAM list) at +64 of sMgTextSpritesGerman
+ov006	0x02137024	data_ov006_02137024	sMgTextFrenchSprite7	sprite (OAM list) at +28 of sMgTextSpritesFrench
+ov006	0x0213702c	data_ov006_0213702c	sMgTextFrenchSprite6	sprite (OAM list) at +24 of sMgTextSpritesFrench
+ov006	0x02137034	data_ov006_02137034	sMgTextFrenchSprite5	sprite (OAM list) at +20 of sMgTextSpritesFrench
+ov006	0x0213703c	data_ov006_0213703c	sMgTextFrenchSprite4	sprite (OAM list) at +16 of sMgTextSpritesFrench
+ov006	0x02137044	data_ov006_02137044	sMgTextFrenchSprite3	sprite (OAM list) at +12 of sMgTextSpritesFrench
+ov006	0x0213704c	data_ov006_0213704c	sMgTextFrenchSprite2	sprite (OAM list) at +8 of sMgTextSpritesFrench
+ov006	0x02137054	data_ov006_02137054	sMgTextFrenchSprite1	sprite (OAM list) at +4 of sMgTextSpritesFrench
+ov006	0x0213705c	data_ov006_0213705c	sMgTextFrenchSprite0	sprite (OAM list) at +0 of sMgTextSpritesFrench
+ov006	0x02137064	data_ov006_02137064	sMgTextGermanSprite11	sprite (OAM list) at +44 of sMgTextSpritesGerman
+ov006	0x02137084	data_ov006_02137084	sMgTextGermanSprite9	sprite (OAM list) at +36 of sMgTextSpritesGerman
+ov006	0x021370c4	data_ov006_021370c4	sMgTextGermanSprite5	sprite (OAM list) at +20 of sMgTextSpritesGerman
+ov006	0x021370ec	data_ov006_021370ec	sMgTextGermanSprite3	sprite (OAM list) at +12 of sMgTextSpritesGerman
+ov006	0x021370f4	data_ov006_021370f4	sMgTextGermanSprite2	sprite (OAM list) at +8 of sMgTextSpritesGerman
+ov006	0x021370fc	data_ov006_021370fc	sMgTextSpanishSprite3	sprite (OAM list) at +12 of sMgTextSpritesSpanish
+ov006	0x02137104	data_ov006_02137104	sMgTextGermanSprite17	sprite (OAM list) at +68 of sMgTextSpritesGerman
+ov006	0x02137114	data_ov006_02137114	sMgTextFrenchSprite17	sprite (OAM list) at +68 of sMgTextSpritesFrench
+ov006	0x02137144	data_ov006_02137144	sMgTextSpanishSprite4	sprite (OAM list) at +16 of sMgTextSpritesSpanish
+ov006	0x02137154	data_ov006_02137154	sMgTextSpanishSprite5	sprite (OAM list) at +20 of sMgTextSpritesSpanish
+ov006	0x02137164	data_ov006_02137164	sMgTextItalianSprite4	sprite (OAM list) at +16 of sMgTextSpritesItalian
+ov006	0x02137194	data_ov006_02137194	sMgTextFrenchSprite8	sprite (OAM list) at +32 of sMgTextSpritesFrench
+ov006	0x021371ac	data_ov006_021371ac	sMgTextGermanSprite18	sprite (OAM list) at +72 of sMgTextSpritesGerman
+ov006	0x021371c4	data_ov006_021371c4	sMgTextEnglishSprite8	sprite (OAM list) at +32 of sMgTextSpritesEnglish
+ov006	0x021371dc	data_ov006_021371dc	sMgTextFrenchSprite18	sprite (OAM list) at +72 of sMgTextSpritesFrench
+ov006	0x02137224	data_ov006_02137224	sMgTextGermanSprite8	sprite (OAM list) at +32 of sMgTextSpritesGerman
+ov006	0x02137254	data_ov006_02137254	sMgTextFrenchSprite10	sprite (OAM list) at +40 of sMgTextSpritesFrench
+ov006	0x02137274	data_ov006_02137274	sMgTextEnglishSprite10	sprite (OAM list) at +40 of sMgTextSpritesEnglish
+ov006	0x021372d4	data_ov006_021372d4	sMgTextGermanSprite10	sprite (OAM list) at +40 of sMgTextSpritesGerman
+ov006	0x02137500	data_ov006_02137500	sHanaBackgroundPart11	element at +44 of sHanaBackgroundParts
+ov006	0x02137508	data_ov006_02137508	sHanaBackgroundPart10	element at +40 of sHanaBackgroundParts
+ov006	0x02137510	data_ov006_02137510	sHanaBackgroundPart9	element at +36 of sHanaBackgroundParts
+ov006	0x02137518	data_ov006_02137518	sHanaBackgroundPart8	element at +32 of sHanaBackgroundParts
+ov006	0x02137520	data_ov006_02137520	sHanaBackgroundPart7	element at +28 of sHanaBackgroundParts
+ov006	0x02137528	data_ov006_02137528	sHanaBackgroundPart6	element at +24 of sHanaBackgroundParts
+ov006	0x02137530	data_ov006_02137530	sHanaBackgroundPart5	element at +20 of sHanaBackgroundParts
+ov006	0x02137538	data_ov006_02137538	sHanaBackgroundPart4	element at +16 of sHanaBackgroundParts
+ov006	0x02137540	data_ov006_02137540	sHanaBackgroundPart3	element at +12 of sHanaBackgroundParts
+ov006	0x02137548	data_ov006_02137548	sHanaBackgroundPart2	element at +8 of sHanaBackgroundParts
+ov006	0x02137550	data_ov006_02137550	sHanaBackgroundPart1	element at +4 of sHanaBackgroundParts
+ov006	0x02137558	data_ov006_02137558	sHanaBackgroundPart0	element at +0 of sHanaBackgroundParts
+ov006	0x02137590	data_ov006_02137590	sHanaWigglerFieldSprite1	sprite (OAM list) at +4 of sHanaWigglerFieldSprites
+ov006	0x02137598	data_ov006_02137598	sHanaWigglerFieldSprite0	sprite (OAM list) at +0 of sHanaWigglerFieldSprites
+ov006	0x021375a8	data_ov006_021375a8	sHanaWigglerTargetSprite2	sprite (OAM list) at +8 of sHanaWigglerTargetSprites
+ov006	0x021375b0	data_ov006_021375b0	sHanaWigglerTargetSprite1	sprite (OAM list) at +4 of sHanaWigglerTargetSprites
+ov006	0x021375b8	data_ov006_021375b8	sHanaWigglerTargetSprite0	sprite (OAM list) at +0 of sHanaWigglerTargetSprites
+ov006	0x021375cc	data_ov006_021375cc	sHanaBackgroundPartB1	element at +4 of sHanaBackgroundPartsB
+ov006	0x021375d4	data_ov006_021375d4	sHanaBackgroundPartB0	element at +0 of sHanaBackgroundPartsB
+ov006	0x021375e4	data_ov006_021375e4	sPachinkoFlyerSprite1	sprite (OAM list) at +4 of sPachinkoFlyerSprites
+ov006	0x021375ec	data_ov006_021375ec	sPachinkoFlyerSprite0	sprite (OAM list) at +0 of sPachinkoFlyerSprites
+ov006	0x021375fc	data_ov006_021375fc	sSmartballDokanSprite0	sprite (OAM list) at +0 of sSmartballDokanSprites
+ov006	0x02137604	data_ov006_02137604	sSmartballDokanSprite1	sprite (OAM list) at +4 of sSmartballDokanSprites
+ov006	0x0213760c	data_ov006_0213760c	sSmartballDokanSprite2	sprite (OAM list) at +8 of sSmartballDokanSprites
+ov006	0x02137618	data_ov006_02137618	sPachinkoBobOmbSprite0	sprite (OAM list) at +0 of sPachinkoBobOmbSprites
+ov006	0x02137620	data_ov006_02137620	sSmartballPakkunSprite0	sprite (OAM list) at +0 of sSmartballPakkunSprites
+ov006	0x02137628	data_ov006_02137628	sSmartballPakkunSprite1	sprite (OAM list) at +4 of sSmartballPakkunSprites
+ov006	0x0213763c	data_ov006_0213763c	sSmartballPakkunSprite2	sprite (OAM list) at +8 of sSmartballPakkunSprites
+ov006	0x0213764c	data_ov006_0213764c	sSmartballKinokoSprite1	sprite (OAM list) at +4 of sSmartballKinokoSprites
+ov006	0x02137654	data_ov006_02137654	sSmartballKinokoSprite0	sprite (OAM list) at +0 of sSmartballKinokoSprites
+ov006	0x02137664	data_ov006_02137664	sSmartballKinokoTurnSprite1	sprite (OAM list) at +4 of sSmartballKinokoTurnSprites
+ov006	0x0213766c	data_ov006_0213766c	sSmartballKinokoTurnSprite0	sprite (OAM list) at +0 of sSmartballKinokoTurnSprites
+ov006	0x0213767c	data_ov006_0213767c	sSmartballWingSprite1	sprite (OAM list) at +4 of sSmartballWingSprites
+ov006	0x0213768c	data_ov006_0213768c	sSmartballWingSprite0	sprite (OAM list) at +0 of sSmartballWingSprites
+ov006	0x0213769c	data_ov006_0213769c	sRouletteStripSprite6	sprite (OAM list) at +24 of sRouletteStripSprites
+ov006	0x021376a4	data_ov006_021376a4	sRouletteStripSprite7	sprite (OAM list) at +28 of sRouletteStripSprites
+ov006	0x021376ac	data_ov006_021376ac	sRouletteStripSprite5	sprite (OAM list) at +20 of sRouletteStripSprites
+ov006	0x021376bc	data_ov006_021376bc	sRouletteStripSprite3	sprite (OAM list) at +12 of sRouletteStripSprites
+ov006	0x021376cc	data_ov006_021376cc	sRouletteStripSprite2	sprite (OAM list) at +8 of sRouletteStripSprites
+ov006	0x021376dc	data_ov006_021376dc	sRouletteStripSprite4	sprite (OAM list) at +16 of sRouletteStripSprites
+ov006	0x02137714	data_ov006_02137714	sRouletteStripSprite0	sprite (OAM list) at +0 of sRouletteStripSprites
+ov006	0x02137764	data_ov006_02137764	sRouletteStripSprite1	sprite (OAM list) at +4 of sRouletteStripSprites
+ov006	0x021377b4	data_ov006_021377b4	sRouletteStripSprite8	sprite (OAM list) at +32 of sRouletteStripSprites
+ov006	0x021378a4	data_ov006_021378a4	sRouletteStripSprite9	sprite (OAM list) at +36 of sRouletteStripSprites
+ov006	0x021379ac	data_ov006_021379ac	sSmartballWingBodySprite0	sprite (OAM list) at +0 of sSmartballWingBodySprites
+ov006	0x021379e0	data_ov006_021379e0	sSmartballSlotFrameOam	OAM list of the sprite at +0 of sSmartballSlotFrameSprite
+ov006	0x021379ec	data_ov006_021379ec	sSmartballSlotReelEndOam	OAM list of the sprite at +0 of sSmartballSlotReelEndSprite
+ov006	0x021379f8	data_ov006_021379f8	sSmartballSlotReelUpperOam	OAM list of the sprite at +0 of sSmartballSlotReelUpperSprite
+ov006	0x02137a04	data_ov006_02137a04	sSmartballSlotReelLowerOam	OAM list of the sprite at +0 of sSmartballSlotReelLowerSprite
+ov006	0x02137a18	data_ov006_02137a18	sSmartballMarkerSprite1	sprite (OAM list) at +4 of sSmartballMarkerSprites
+ov006	0x02137a28	data_ov006_02137a28	sSmartballMarkerSprite0	sprite (OAM list) at +0 of sSmartballMarkerSprites
+ov006	0x02137a38	data_ov006_02137a38	sSmartballMarkerSprite2	sprite (OAM list) at +8 of sSmartballMarkerSprites
+ov006	0x02137a84	data_ov006_02137a84	sSmartballPushSwitchSprite2	sprite (OAM list) at +8 of sSmartballPushSwitchSprites
+ov006	0x02137a8c	data_ov006_02137a8c	sSmartballPushSwitchSprite1	sprite (OAM list) at +4 of sSmartballPushSwitchSprites
+ov006	0x02137a94	data_ov006_02137a94	sSmartballPushSwitchSprite0	sprite (OAM list) at +0 of sSmartballPushSwitchSprites
+ov006	0x02137aa8	data_ov006_02137aa8	sSoundWinSpriteBSprite3	sprite (OAM list) at +12 of sSoundWinSpriteBSprites
+ov006	0x02137ab8	data_ov006_02137ab8	sSoundWinSpriteBSprite2	sprite (OAM list) at +8 of sSoundWinSpriteBSprites
+ov006	0x02137ac8	data_ov006_02137ac8	sSoundWinSpriteBSprite1	sprite (OAM list) at +4 of sSoundWinSpriteBSprites
+ov006	0x02137ad8	data_ov006_02137ad8	sSoundWinSpriteBSprite0	sprite (OAM list) at +0 of sSoundWinSpriteBSprites
+ov006	0x02137af8	data_ov006_02137af8	sMgDigitSprite59	sprite (OAM list) at +236 of sMgDigitSprites
+ov006	0x02137b00	data_ov006_02137b00	sMgDigitSprite58	sprite (OAM list) at +232 of sMgDigitSprites
+ov006	0x02137b08	data_ov006_02137b08	sMgDigitSprite57	sprite (OAM list) at +228 of sMgDigitSprites
+ov006	0x02137b10	data_ov006_02137b10	sMgDigitSprite56	sprite (OAM list) at +224 of sMgDigitSprites
+ov006	0x02137b18	data_ov006_02137b18	sMgDigitSprite55	sprite (OAM list) at +220 of sMgDigitSprites
+ov006	0x02137b20	data_ov006_02137b20	sMgDigitSprite54	sprite (OAM list) at +216 of sMgDigitSprites
+ov006	0x02137b28	data_ov006_02137b28	sMgDigitSprite53	sprite (OAM list) at +212 of sMgDigitSprites
+ov006	0x02137b30	data_ov006_02137b30	sMgDigitSprite52	sprite (OAM list) at +208 of sMgDigitSprites
+ov006	0x02137b38	data_ov006_02137b38	sMgDigitSprite51	sprite (OAM list) at +204 of sMgDigitSprites
+ov006	0x02137b40	data_ov006_02137b40	sMgDigitSprite50	sprite (OAM list) at +200 of sMgDigitSprites
+ov006	0x02137b48	data_ov006_02137b48	sMgDigitSprite49	sprite (OAM list) at +196 of sMgDigitSprites
+ov006	0x02137b50	data_ov006_02137b50	sMgDigitSprite48	sprite (OAM list) at +192 of sMgDigitSprites
+ov006	0x02137b58	data_ov006_02137b58	sMgDigitSprite47	sprite (OAM list) at +188 of sMgDigitSprites
+ov006	0x02137b60	data_ov006_02137b60	sMgDigitSprite46	sprite (OAM list) at +184 of sMgDigitSprites
+ov006	0x02137b68	data_ov006_02137b68	sMgDigitSprite45	sprite (OAM list) at +180 of sMgDigitSprites
+ov006	0x02137b70	data_ov006_02137b70	sMgDigitSprite44	sprite (OAM list) at +176 of sMgDigitSprites
+ov006	0x02137b78	data_ov006_02137b78	sMgDigitSprite43	sprite (OAM list) at +172 of sMgDigitSprites
+ov006	0x02137b80	data_ov006_02137b80	sMgDigitSprite42	sprite (OAM list) at +168 of sMgDigitSprites
+ov006	0x02137b88	data_ov006_02137b88	sMgDigitSprite41	sprite (OAM list) at +164 of sMgDigitSprites
+ov006	0x02137b90	data_ov006_02137b90	sMgDigitSprite40	sprite (OAM list) at +160 of sMgDigitSprites
+ov006	0x02137b98	data_ov006_02137b98	sMgDigitSprite39	sprite (OAM list) at +156 of sMgDigitSprites
+ov006	0x02137ba0	data_ov006_02137ba0	sMgDigitSprite38	sprite (OAM list) at +152 of sMgDigitSprites
+ov006	0x02137ba8	data_ov006_02137ba8	sMgDigitSprite37	sprite (OAM list) at +148 of sMgDigitSprites
+ov006	0x02137bb0	data_ov006_02137bb0	sMgDigitSprite36	sprite (OAM list) at +144 of sMgDigitSprites
+ov006	0x02137bb8	data_ov006_02137bb8	sMgDigitSprite35	sprite (OAM list) at +140 of sMgDigitSprites
+ov006	0x02137bc0	data_ov006_02137bc0	sMgDigitSprite34	sprite (OAM list) at +136 of sMgDigitSprites
+ov006	0x02137bc8	data_ov006_02137bc8	sMgDigitSprite33	sprite (OAM list) at +132 of sMgDigitSprites
+ov006	0x02137bd0	data_ov006_02137bd0	sMgDigitSprite32	sprite (OAM list) at +128 of sMgDigitSprites
+ov006	0x02137bd8	data_ov006_02137bd8	sMgDigitSprite31	sprite (OAM list) at +124 of sMgDigitSprites
+ov006	0x02137be0	data_ov006_02137be0	sMgDigitSprite30	sprite (OAM list) at +120 of sMgDigitSprites
+ov006	0x02137be8	data_ov006_02137be8	sMgDigitSprite29	sprite (OAM list) at +116 of sMgDigitSprites
+ov006	0x02137bf0	data_ov006_02137bf0	sMgDigitSprite28	sprite (OAM list) at +112 of sMgDigitSprites
+ov006	0x02137bf8	data_ov006_02137bf8	sMgDigitSprite27	sprite (OAM list) at +108 of sMgDigitSprites
+ov006	0x02137c00	data_ov006_02137c00	sMgDigitSprite26	sprite (OAM list) at +104 of sMgDigitSprites
+ov006	0x02137c08	data_ov006_02137c08	sMgDigitSprite25	sprite (OAM list) at +100 of sMgDigitSprites
+ov006	0x02137c10	data_ov006_02137c10	sMgDigitSprite24	sprite (OAM list) at +96 of sMgDigitSprites
+ov006	0x02137c18	data_ov006_02137c18	sMgDigitSprite23	sprite (OAM list) at +92 of sMgDigitSprites
+ov006	0x02137c20	data_ov006_02137c20	sMgDigitSprite22	sprite (OAM list) at +88 of sMgDigitSprites
+ov006	0x02137c28	data_ov006_02137c28	sMgDigitSprite21	sprite (OAM list) at +84 of sMgDigitSprites
+ov006	0x02137c30	data_ov006_02137c30	sMgDigitSprite20	sprite (OAM list) at +80 of sMgDigitSprites
+ov006	0x02137c38	data_ov006_02137c38	sMgDigitSprite19	sprite (OAM list) at +76 of sMgDigitSprites
+ov006	0x02137c40	data_ov006_02137c40	sMgDigitSprite18	sprite (OAM list) at +72 of sMgDigitSprites
+ov006	0x02137c48	data_ov006_02137c48	sMgDigitSprite17	sprite (OAM list) at +68 of sMgDigitSprites
+ov006	0x02137c50	data_ov006_02137c50	sMgDigitSprite16	sprite (OAM list) at +64 of sMgDigitSprites
+ov006	0x02137c58	data_ov006_02137c58	sMgDigitSprite15	sprite (OAM list) at +60 of sMgDigitSprites
+ov006	0x02137c60	data_ov006_02137c60	sMgDigitSprite14	sprite (OAM list) at +56 of sMgDigitSprites
+ov006	0x02137c68	data_ov006_02137c68	sMgDigitSprite13	sprite (OAM list) at +52 of sMgDigitSprites
+ov006	0x02137c70	data_ov006_02137c70	sMgDigitSprite12	sprite (OAM list) at +48 of sMgDigitSprites
+ov006	0x02137c78	data_ov006_02137c78	sMgDigitSprite11	sprite (OAM list) at +44 of sMgDigitSprites
+ov006	0x02137c80	data_ov006_02137c80	sMgDigitSprite10	sprite (OAM list) at +40 of sMgDigitSprites
+ov006	0x02137c88	data_ov006_02137c88	sMgDigitSprite9	sprite (OAM list) at +36 of sMgDigitSprites
+ov006	0x02137c90	data_ov006_02137c90	sMgDigitSprite8	sprite (OAM list) at +32 of sMgDigitSprites
+ov006	0x02137c98	data_ov006_02137c98	sMgDigitSprite7	sprite (OAM list) at +28 of sMgDigitSprites
+ov006	0x02137ca0	data_ov006_02137ca0	sMgDigitSprite6	sprite (OAM list) at +24 of sMgDigitSprites
+ov006	0x02137ca8	data_ov006_02137ca8	sMgDigitSprite5	sprite (OAM list) at +20 of sMgDigitSprites
+ov006	0x02137cb0	data_ov006_02137cb0	sMgDigitSprite4	sprite (OAM list) at +16 of sMgDigitSprites
+ov006	0x02137cb8	data_ov006_02137cb8	sMgDigitSprite3	sprite (OAM list) at +12 of sMgDigitSprites
+ov006	0x02137cc0	data_ov006_02137cc0	sMgDigitSprite2	sprite (OAM list) at +8 of sMgDigitSprites
+ov006	0x02137cc8	data_ov006_02137cc8	sMgDigitSprite1	sprite (OAM list) at +4 of sMgDigitSprites
+ov006	0x02137cd0	data_ov006_02137cd0	sMgDigitSprite0	sprite (OAM list) at +0 of sMgDigitSprites
+ov006	0x02137dc8	data_ov006_02137dc8	sSmartballCellSprite20	sprite (OAM list) at +80 of sSmartballCellSprites
+ov006	0x02137dd0	data_ov006_02137dd0	sSmartballCellSprite1	sprite (OAM list) at +4 of sSmartballCellSprites
+ov006	0x02137dd8	data_ov006_02137dd8	sSmartballCellSprite0	sprite (OAM list) at +0 of sSmartballCellSprites
+ov006	0x02137de0	data_ov006_02137de0	sSmartballCellSprite29	sprite (OAM list) at +116 of sSmartballCellSprites
+ov006	0x02137df0	data_ov006_02137df0	sSmartballCellSprite26	sprite (OAM list) at +104 of sSmartballCellSprites
+ov006	0x02137e00	data_ov006_02137e00	sSmartballCellSprite25	sprite (OAM list) at +100 of sSmartballCellSprites
+ov006	0x02137e10	data_ov006_02137e10	sSmartballCellSprite30	sprite (OAM list) at +120 of sSmartballCellSprites
+ov006	0x02137e20	data_ov006_02137e20	sSmartballCellSprite23	sprite (OAM list) at +92 of sSmartballCellSprites
+ov006	0x02137e30	data_ov006_02137e30	sSmartballCellSprite22	sprite (OAM list) at +88 of sSmartballCellSprites
+ov006	0x02137e40	data_ov006_02137e40	sSmartballCellSprite27	sprite (OAM list) at +108 of sSmartballCellSprites
+ov006	0x02137e50	data_ov006_02137e50	sSmartballCellSprite8	sprite (OAM list) at +32 of sSmartballCellSprites
+ov006	0x02137e60	data_ov006_02137e60	sSmartballCellSprite19	sprite (OAM list) at +76 of sSmartballCellSprites
+ov006	0x02137e70	data_ov006_02137e70	sSmartballCellSprite18	sprite (OAM list) at +72 of sSmartballCellSprites
+ov006	0x02137e80	data_ov006_02137e80	sSmartballCellSprite17	sprite (OAM list) at +68 of sSmartballCellSprites
+ov006	0x02137e90	data_ov006_02137e90	sSmartballCellSprite15	sprite (OAM list) at +60 of sSmartballCellSprites
+ov006	0x02137ea0	data_ov006_02137ea0	sSmartballCellSprite16	sprite (OAM list) at +64 of sSmartballCellSprites
+ov006	0x02137eb0	data_ov006_02137eb0	sSmartballCellSprite14	sprite (OAM list) at +56 of sSmartballCellSprites
+ov006	0x02137ec0	data_ov006_02137ec0	sSmartballCellSprite13	sprite (OAM list) at +52 of sSmartballCellSprites
+ov006	0x02137ed0	data_ov006_02137ed0	sSmartballCellSprite12	sprite (OAM list) at +48 of sSmartballCellSprites
+ov006	0x02137ee0	data_ov006_02137ee0	sSmartballCellSprite11	sprite (OAM list) at +44 of sSmartballCellSprites
+ov006	0x02137ef0	data_ov006_02137ef0	sSmartballCellSprite10	sprite (OAM list) at +40 of sSmartballCellSprites
+ov006	0x02137f00	data_ov006_02137f00	sSmartballCellSprite9	sprite (OAM list) at +36 of sSmartballCellSprites
+ov006	0x02137f10	data_ov006_02137f10	sSmartballCellSprite24	sprite (OAM list) at +96 of sSmartballCellSprites
+ov006	0x02137f20	data_ov006_02137f20	sSmartballCellSprite7	sprite (OAM list) at +28 of sSmartballCellSprites
+ov006	0x02137f30	data_ov006_02137f30	sSmartballCellSprite6	sprite (OAM list) at +24 of sSmartballCellSprites
+ov006	0x02137f40	data_ov006_02137f40	sSmartballCellSprite5	sprite (OAM list) at +20 of sSmartballCellSprites
+ov006	0x02137f50	data_ov006_02137f50	sSmartballCellSprite4	sprite (OAM list) at +16 of sSmartballCellSprites
+ov006	0x02137f60	data_ov006_02137f60	sSmartballCellSprite3	sprite (OAM list) at +12 of sSmartballCellSprites
+ov006	0x02137f70	data_ov006_02137f70	sSmartballCellSprite2	sprite (OAM list) at +8 of sSmartballCellSprites
+ov006	0x02137f80	data_ov006_02137f80	sSmartballCellSprite28	sprite (OAM list) at +112 of sSmartballCellSprites
+ov006	0x02137f90	data_ov006_02137f90	sSmartballCellSprite21	sprite (OAM list) at +84 of sSmartballCellSprites
+ov006	0x02138034	data_ov006_02138034	sSmartballCellRowSprite8	sprite (OAM list) at +32 of sSmartballCellRowSprites
+ov006	0x0213803c	data_ov006_0213803c	sSmartballCellRowSprite7	sprite (OAM list) at +28 of sSmartballCellRowSprites
+ov006	0x02138044	data_ov006_02138044	sSmartballCellRowSprite6	sprite (OAM list) at +24 of sSmartballCellRowSprites
+ov006	0x0213804c	data_ov006_0213804c	sSmartballCellRowSprite5	sprite (OAM list) at +20 of sSmartballCellRowSprites
+ov006	0x02138054	data_ov006_02138054	sSmartballCellRowSprite4	sprite (OAM list) at +16 of sSmartballCellRowSprites
+ov006	0x0213805c	data_ov006_0213805c	sSmartballCellRowSprite3	sprite (OAM list) at +12 of sSmartballCellRowSprites
+ov006	0x02138064	data_ov006_02138064	sSmartballCellRowSprite2	sprite (OAM list) at +8 of sSmartballCellRowSprites
+ov006	0x0213806c	data_ov006_0213806c	sSmartballCellRowSprite1	sprite (OAM list) at +4 of sSmartballCellRowSprites
+ov006	0x02138074	data_ov006_02138074	sSmartballCellRowSprite0	sprite (OAM list) at +0 of sSmartballCellRowSprites
+ov006	0x021380b0	data_ov006_021380b0	sSmartballLineSprite2	sprite (OAM list) at +8 of sSmartballLineSprites
+ov006	0x021380c8	data_ov006_021380c8	sSmartballLineSprite1	sprite (OAM list) at +4 of sSmartballLineSprites
+ov006	0x021380e0	data_ov006_021380e0	sSmartballLineSprite0	sprite (OAM list) at +0 of sSmartballLineSprites
+ov006	0x021380f8	data_ov006_021380f8	sSmartballLineSprite3	sprite (OAM list) at +12 of sSmartballLineSprites
+ov006	0x02138120	data_ov006_02138120	sSmartballLineFrenchSprite2	sprite (OAM list) at +8 of sSmartballLineSpritesFrench
+ov006	0x02138138	data_ov006_02138138	sSmartballLineFrenchSprite1	sprite (OAM list) at +4 of sSmartballLineSpritesFrench
+ov006	0x02138150	data_ov006_02138150	sSmartballLineFrenchSprite0	sprite (OAM list) at +0 of sSmartballLineSpritesFrench
+ov006	0x02138168	data_ov006_02138168	sSmartballLineFrenchSprite3	sprite (OAM list) at +12 of sSmartballLineSpritesFrench
+ov006	0x02138190	data_ov006_02138190	sSmartballLineGermanSprite2	sprite (OAM list) at +8 of sSmartballLineSpritesGerman
+ov006	0x021381a8	data_ov006_021381a8	sSmartballLineGermanSprite1	sprite (OAM list) at +4 of sSmartballLineSpritesGerman
+ov006	0x021381c0	data_ov006_021381c0	sSmartballLineGermanSprite0	sprite (OAM list) at +0 of sSmartballLineSpritesGerman
+ov006	0x021381d8	data_ov006_021381d8	sSmartballLineGermanSprite3	sprite (OAM list) at +12 of sSmartballLineSpritesGerman
+ov006	0x02138200	data_ov006_02138200	sSmartballLineItalianSprite2	sprite (OAM list) at +8 of sSmartballLineSpritesItalian
+ov006	0x02138218	data_ov006_02138218	sSmartballLineItalianSprite1	sprite (OAM list) at +4 of sSmartballLineSpritesItalian
+ov006	0x02138230	data_ov006_02138230	sSmartballLineItalianSprite0	sprite (OAM list) at +0 of sSmartballLineSpritesItalian
+ov006	0x02138248	data_ov006_02138248	sSmartballLineItalianSprite3	sprite (OAM list) at +12 of sSmartballLineSpritesItalian
+ov006	0x02138270	data_ov006_02138270	sSmartballLineSpanishSprite2	sprite (OAM list) at +8 of sSmartballLineSpritesSpanish
+ov006	0x02138288	data_ov006_02138288	sSmartballLineSpanishSprite1	sprite (OAM list) at +4 of sSmartballLineSpritesSpanish
+ov006	0x021382a0	data_ov006_021382a0	sSmartballLineSpanishSprite0	sprite (OAM list) at +0 of sSmartballLineSpritesSpanish
+ov006	0x021382b8	data_ov006_021382b8	sSmartballLineSpanishSprite3	sprite (OAM list) at +12 of sSmartballLineSpritesSpanish
+ov006	0x021382d0	data_ov006_021382d0	sSmartballBallSprite1	sprite (OAM list) at +4 of sSmartballBallSprites
+ov006	0x021382d8	data_ov006_021382d8	sSmartballBallSprite0	sprite (OAM list) at +0 of sSmartballBallSprites
+ov006	0x021382e8	data_ov006_021382e8	sSmartballBallAltSprite1	sprite (OAM list) at +4 of sSmartballBallSpritesAlt
+ov006	0x021382f0	data_ov006_021382f0	sSmartballBallAltSprite0	sprite (OAM list) at +0 of sSmartballBallSpritesAlt
+ov006	0x02138300	data_ov006_02138300	sSmartballAnaSprite2	sprite (OAM list) at +8 of sSmartballAnaSprites
+ov006	0x02138308	data_ov006_02138308	sSmartballAnaSprite1	sprite (OAM list) at +4 of sSmartballAnaSprites
+ov006	0x02138310	data_ov006_02138310	sSmartballAnaSprite0	sprite (OAM list) at +0 of sSmartballAnaSprites
+ov006	0x02138324	data_ov006_02138324	sSmartballSparkSprite12	sprite (OAM list) at +48 of sSmartballSparkSprites
+ov006	0x0213832c	data_ov006_0213832c	sSmartballSparkSprite13	sprite (OAM list) at +52 of sSmartballSparkSprites
+ov006	0x02138334	data_ov006_02138334	sSmartballSparkSprite10	sprite (OAM list) at +40 of sSmartballSparkSprites
+ov006	0x0213833c	data_ov006_0213833c	sSmartballSparkSprite9	sprite (OAM list) at +36 of sSmartballSparkSprites
+ov006	0x02138344	data_ov006_02138344	sSmartballSparkSprite14	sprite (OAM list) at +56 of sSmartballSparkSprites
+ov006	0x0213834c	data_ov006_0213834c	sSmartballSparkSprite11	sprite (OAM list) at +44 of sSmartballSparkSprites
+ov006	0x02138354	data_ov006_02138354	sSmartballSparkSprite15	sprite (OAM list) at +60 of sSmartballSparkSprites
+ov006	0x0213835c	data_ov006_0213835c	sSmartballSparkSprite8	sprite (OAM list) at +32 of sSmartballSparkSprites
+ov006	0x021383a4	data_ov006_021383a4	sSmartballSparkSprite3	sprite (OAM list) at +12 of sSmartballSparkSprites
+ov006	0x0213841c	data_ov006_0213841c	sSmartballSparkSprite4	sprite (OAM list) at +16 of sSmartballSparkSprites
+ov006	0x02138494	data_ov006_02138494	sSmartballSparkSprite5	sprite (OAM list) at +20 of sSmartballSparkSprites
+ov006	0x0213850c	data_ov006_0213850c	sSmartballSparkSprite6	sprite (OAM list) at +24 of sSmartballSparkSprites
+ov006	0x02138584	data_ov006_02138584	sSmartballSparkSprite2	sprite (OAM list) at +8 of sSmartballSparkSprites
+ov006	0x021385fc	data_ov006_021385fc	sSmartballSparkSprite7	sprite (OAM list) at +28 of sSmartballSparkSprites
+ov006	0x02138674	data_ov006_02138674	sSmartballSparkSprite0	sprite (OAM list) at +0 of sSmartballSparkSprites
+ov006	0x021386ec	data_ov006_021386ec	sSmartballSparkSprite1	sprite (OAM list) at +4 of sSmartballSparkSprites
+ov006	0x02138764	data_ov006_02138764	sSmartballSparkAltSprite8	sprite (OAM list) at +32 of sSmartballSparkSpritesAlt
+ov006	0x0213876c	data_ov006_0213876c	sSmartballSparkAltSprite11	sprite (OAM list) at +44 of sSmartballSparkSpritesAlt
+ov006	0x02138774	data_ov006_02138774	sSmartballSparkAltSprite9	sprite (OAM list) at +36 of sSmartballSparkSpritesAlt
+ov006	0x0213877c	data_ov006_0213877c	sSmartballSparkAltSprite7	sprite (OAM list) at +28 of sSmartballSparkSpritesAlt
+ov006	0x02138784	data_ov006_02138784	sSmartballSparkAltSprite10	sprite (OAM list) at +40 of sSmartballSparkSpritesAlt
+ov006	0x0213878c	data_ov006_0213878c	sSmartballSparkAltSprite6	sprite (OAM list) at +24 of sSmartballSparkSpritesAlt
+ov006	0x02138794	data_ov006_02138794	sSmartballSparkAltSprite5	sprite (OAM list) at +20 of sSmartballSparkSpritesAlt
+ov006	0x0213879c	data_ov006_0213879c	sSmartballSparkAltSprite4	sprite (OAM list) at +16 of sSmartballSparkSpritesAlt
+ov006	0x021387d4	data_ov006_021387d4	sSmartballSparkAltSprite3	sprite (OAM list) at +12 of sSmartballSparkSpritesAlt
+ov006	0x02138834	data_ov006_02138834	sSmartballSparkAltSprite1	sprite (OAM list) at +4 of sSmartballSparkSpritesAlt
+ov006	0x021388ac	data_ov006_021388ac	sSmartballSparkAltSprite2	sprite (OAM list) at +8 of sSmartballSparkSpritesAlt
+ov006	0x0213893c	data_ov006_0213893c	sSmartballSparkAltSprite0	sprite (OAM list) at +0 of sSmartballSparkSpritesAlt
+ov006	0x021389f0	data_ov006_021389f0	sPachinko2BallOam	OAM list of the sprite at +0 of sPachinko2BallSprite
+ov006	0x021389f8	data_ov006_021389f8	sSmartballPropellerSprite1	sprite (OAM list) at +4 of sSmartballPropellerSprites
+ov006	0x02138a00	data_ov006_02138a00	sSmartballPropellerSprite0	sprite (OAM list) at +0 of sSmartballPropellerSprites
+ov006	0x02138a10	data_ov006_02138a10	sSmartballSpringSprite1	sprite (OAM list) at +4 of sSmartballSpringSprites
+ov006	0x02138a18	data_ov006_02138a18	sSmartballSpringSprite0	sprite (OAM list) at +0 of sSmartballSpringSprites
+ov006	0x02138a28	data_ov006_02138a28	sSmartballSpringAltSprite1	sprite (OAM list) at +4 of sSmartballSpringSpritesAlt
+ov006	0x02138a30	data_ov006_02138a30	sSmartballSpringAltSprite0	sprite (OAM list) at +0 of sSmartballSpringSpritesAlt
+ov006	0x02138a48	data_ov006_02138a48	sSmartballSideSprite0	sprite (OAM list) at +0 of sSmartballSideSprites
+ov006	0x02138a68	data_ov006_02138a68	sSmartballSideSprite1	sprite (OAM list) at +4 of sSmartballSideSprites
+ov006	0x02138a90	data_ov006_02138a90	sSmartballSideAltSprite0	sprite (OAM list) at +0 of sSmartballSideSpritesAlt
+ov006	0x02138ab0	data_ov006_02138ab0	sSmartballSideAltSprite1	sprite (OAM list) at +4 of sSmartballSideSpritesAlt
+ov006	0x02138bd4	data_ov006_02138bd4	sSmartballTimerOam	OAM list of the sprite at +0 of sSmartballTimerSprite
+ov006	0x02138bf8	data_ov006_02138bf8	sSmartballTimerAltSprite0	sprite (OAM list) at +0 of sSmartballTimerSpriteAlt
+ov006	0x02138c40	data_ov006_02138c40	sRouletteRacerSprite0	sprite (OAM list) at +0 of sRouletteRacerSprites
+ov006	0x02138c48	data_ov006_02138c48	sPachinko2BallCountSprite7	sprite (OAM list) at +28 of sPachinko2BallCountSprites
+ov006	0x02138c60	data_ov006_02138c60	sPachinko2BallCountSprite6	sprite (OAM list) at +24 of sPachinko2BallCountSprites
+ov006	0x02138c78	data_ov006_02138c78	sPachinko2BallCountSprite5	sprite (OAM list) at +20 of sPachinko2BallCountSprites
+ov006	0x02138c90	data_ov006_02138c90	sPachinko2BallCountSprite4	sprite (OAM list) at +16 of sPachinko2BallCountSprites
+ov006	0x02138ca8	data_ov006_02138ca8	sPachinko2BallCountSprite3	sprite (OAM list) at +12 of sPachinko2BallCountSprites
+ov006	0x02138cc0	data_ov006_02138cc0	sPachinko2BallCountSprite2	sprite (OAM list) at +8 of sPachinko2BallCountSprites
+ov006	0x02138cd8	data_ov006_02138cd8	sPachinko2BallCountSprite1	sprite (OAM list) at +4 of sPachinko2BallCountSprites
+ov006	0x02138cf0	data_ov006_02138cf0	sPachinko2BallCountSprite0	sprite (OAM list) at +0 of sPachinko2BallCountSprites
+ov006	0x02138d34	data_ov006_02138d34	sSoundWinSpriteASprite1	sprite (OAM list) at +4 of sSoundWinSpriteASprites
+ov006	0x02138d44	data_ov006_02138d44	sSoundWinSpriteASprite0	sprite (OAM list) at +0 of sSoundWinSpriteASprites
+ov006	0x02138d54	data_ov006_02138d54	sSoundWinSpriteASprite2	sprite (OAM list) at +8 of sSoundWinSpriteASprites
+ov006	0x02138da4	data_ov006_02138da4	sSnowballBreakableAnimSprite6	sprite (OAM list) at +24 of sSnowballBreakableAnimSprites
+ov006	0x02138e84	data_ov006_02138e84	sSnowballBreakableAnimSprite1	sprite (OAM list) at +4 of sSnowballBreakableAnimSprites
+ov006	0x02138f64	data_ov006_02138f64	sSnowballBreakableAnimSprite2	sprite (OAM list) at +8 of sSnowballBreakableAnimSprites
+ov006	0x02139044	data_ov006_02139044	sSnowballBreakableAnimSprite4	sprite (OAM list) at +16 of sSnowballBreakableAnimSprites
+ov006	0x02139124	data_ov006_02139124	sSnowballBreakableAnimSprite5	sprite (OAM list) at +20 of sSnowballBreakableAnimSprites
+ov006	0x02139204	data_ov006_02139204	sSnowballBreakableAnimSprite3	sprite (OAM list) at +12 of sSnowballBreakableAnimSprites
+ov006	0x021392e4	data_ov006_021392e4	sSnowballBreakableAnimSprite0	sprite (OAM list) at +0 of sSnowballBreakableAnimSprites
+ov006	0x021393c4	data_ov006_021393c4	sSnowballBreakableAnimSprite7	sprite (OAM list) at +28 of sSnowballBreakableAnimSprites
+ov006	0x021394a4	data_ov006_021394a4	sSnowballBreakableAnimSprite10	sprite (OAM list) at +40 of sSnowballBreakableAnimSprites
+ov006	0x02139594	data_ov006_02139594	sSnowballBreakableAnimSprite11	sprite (OAM list) at +44 of sSnowballBreakableAnimSprites
+ov006	0x02139684	data_ov006_02139684	sSnowballBreakableAnimSprite14	sprite (OAM list) at +56 of sSnowballBreakableAnimSprites
+ov006	0x02139774	data_ov006_02139774	sSnowballBreakableAnimSprite12	sprite (OAM list) at +48 of sSnowballBreakableAnimSprites
+ov006	0x02139864	data_ov006_02139864	sSnowballBreakableAnimSprite8	sprite (OAM list) at +32 of sSnowballBreakableAnimSprites
+ov006	0x02139954	data_ov006_02139954	sSnowballBreakableAnimSprite9	sprite (OAM list) at +36 of sSnowballBreakableAnimSprites
+ov006	0x02139a44	data_ov006_02139a44	sSnowballBreakableAnimSprite13	sprite (OAM list) at +52 of sSnowballBreakableAnimSprites
+ov006	0x02139b34	data_ov006_02139b34	sSnowballBreakableAnimSprite15	sprite (OAM list) at +60 of sSnowballBreakableAnimSprites
+ov006	0x02139c28	data_ov006_02139c28	sSnowballBreakableOam	OAM list of the sprite at +0 of sSnowballBreakableSprite
+ov006	0x02139c3c	data_ov006_02139c3c	sSnowballBallOam	OAM list of the sprite at +0 of sSnowballBallSprite
+ov006	0x02139c44	data_ov006_02139c44	sSnowballBitSprite4	sprite (OAM list) at +16 of sSnowballBitSprites
+ov006	0x02139c4c	data_ov006_02139c4c	sSnowballBitSprite3	sprite (OAM list) at +12 of sSnowballBitSprites
+ov006	0x02139c54	data_ov006_02139c54	sSnowballBitSprite2	sprite (OAM list) at +8 of sSnowballBitSprites
+ov006	0x02139c5c	data_ov006_02139c5c	sSnowballBitSprite1	sprite (OAM list) at +4 of sSnowballBitSprites
+ov006	0x02139c64	data_ov006_02139c64	sSnowballBitSprite0	sprite (OAM list) at +0 of sSnowballBitSprites
+ov006	0x02139c88	data_ov006_02139c88	sSnowballObstacleSideSprite0	sprite (OAM list) at +0 of sSnowballObstacleSideSprites
+ov006	0x02139cc8	data_ov006_02139cc8	sSnowballObstacleSideSprite1	sprite (OAM list) at +4 of sSnowballObstacleSideSprites
+ov006	0x02139d1c	data_ov006_02139d1c	sSnowballObstacleOam	OAM list of the sprite at +0 of sSnowballObstacleSprite
+ov006	0x02139d2c	data_ov006_02139d2c	sSnowballCourseMeterSprite0	sprite (OAM list) at +0 of sSnowballCourseMeterSprites
+ov006	0x02139d34	data_ov006_02139d34	sSnowballCourseMeterSprite1	sprite (OAM list) at +4 of sSnowballCourseMeterSprites
+ov006	0x02139db4	data_ov006_02139db4	sCupAnim3	anim step list at +12 of sCupAnimTable
+ov006	0x02139dbc	data_ov006_02139dbc	sCupAnim0	anim step list at +0 of sCupAnimTable
+ov006	0x02139e4c	data_ov006_02139e4c	sCupAnim4	anim step list at +16 of sCupAnimTable
+ov006	0x02139e9c	data_ov006_02139e9c	sCupAnim1	anim step list at +4 of sCupAnimTable
+ov006	0x02139ec4	data_ov006_02139ec4	sCupAnim2	anim step list at +8 of sCupAnimTable
+ov006	0x0213a1ec	data_ov006_0213a1ec	sCupAnim6	anim step list at +24 of sCupAnimTable
+ov006	0x0213a274	data_ov006_0213a274	sCupAnim5	anim step list at +20 of sCupAnimTable
+ov006	0x0213a330	data_ov006_0213a330	sAmidaWalkerOam	OAM list of the sprite at +0 of sAmidaWalkerSprite
+ov006	0x0213a33c	data_ov006_0213a33c	sAmidaHurryButtonOam	OAM list of the sprite at +0 of sAmidaHurryButtonSprite
+ov006	0x0213a360	data_ov006_0213a360	sAmidaSideOam	OAM list of the sprite at +0 of sAmidaSideSprite
+ov006	0x0213a380	data_ov006_0213a380	sAmidaBoardAnimSprite0	sprite (OAM list) at +0 of sAmidaBoardAnimSprites
+ov006	0x0213a3a0	data_ov006_0213a3a0	sAmidaBoardAnimSprite2	sprite (OAM list) at +8 of sAmidaBoardAnimSprites
+ov006	0x0213a3b8	data_ov006_0213a3b8	sAmidaBoardAnimSprite1	sprite (OAM list) at +4 of sAmidaBoardAnimSprites
+ov006	0x0213a3d0	data_ov006_0213a3d0	sAmidaBoardAnimSprite3	sprite (OAM list) at +12 of sAmidaBoardAnimSprites
+ov006	0x0213a3e8	data_ov006_0213a3e8	sAmidaLaneAnimSprite13	sprite (OAM list) at +52 of sAmidaLaneAnimSprites
+ov006	0x0213a3f0	data_ov006_0213a3f0	sAmidaLaneAnimSprite12	sprite (OAM list) at +48 of sAmidaLaneAnimSprites
+ov006	0x0213a3f8	data_ov006_0213a3f8	sAmidaLaneAnimSprite11	sprite (OAM list) at +44 of sAmidaLaneAnimSprites
+ov006	0x0213a400	data_ov006_0213a400	sAmidaLaneAnimSprite10	sprite (OAM list) at +40 of sAmidaLaneAnimSprites
+ov006	0x0213a408	data_ov006_0213a408	sAmidaLaneAnimSprite9	sprite (OAM list) at +36 of sAmidaLaneAnimSprites
+ov006	0x0213a410	data_ov006_0213a410	sAmidaLaneAnimSprite8	sprite (OAM list) at +32 of sAmidaLaneAnimSprites
+ov006	0x0213a418	data_ov006_0213a418	sAmidaLaneAnimSprite7	sprite (OAM list) at +28 of sAmidaLaneAnimSprites
+ov006	0x0213a420	data_ov006_0213a420	sAmidaLaneAnimSprite6	sprite (OAM list) at +24 of sAmidaLaneAnimSprites
+ov006	0x0213a428	data_ov006_0213a428	sAmidaLaneAnimSprite5	sprite (OAM list) at +20 of sAmidaLaneAnimSprites
+ov006	0x0213a430	data_ov006_0213a430	sAmidaLaneAnimSprite4	sprite (OAM list) at +16 of sAmidaLaneAnimSprites
+ov006	0x0213a438	data_ov006_0213a438	sAmidaLaneAnimSprite3	sprite (OAM list) at +12 of sAmidaLaneAnimSprites
+ov006	0x0213a440	data_ov006_0213a440	sAmidaLaneAnimSprite2	sprite (OAM list) at +8 of sAmidaLaneAnimSprites
+ov006	0x0213a448	data_ov006_0213a448	sAmidaLaneAnimSprite1	sprite (OAM list) at +4 of sAmidaLaneAnimSprites
+ov006	0x0213a450	data_ov006_0213a450	sAmidaLaneAnimSprite0	sprite (OAM list) at +0 of sAmidaLaneAnimSprites
+ov006	0x0213a490	data_ov006_0213a490	sAmidaPieceSprite3	sprite (OAM list) at +12 of sAmidaPieceSprites
+ov006	0x0213a498	data_ov006_0213a498	sAmidaPieceSprite2	sprite (OAM list) at +8 of sAmidaPieceSprites
+ov006	0x0213a4a0	data_ov006_0213a4a0	sAmidaPieceSprite1	sprite (OAM list) at +4 of sAmidaPieceSprites
+ov006	0x0213a4a8	data_ov006_0213a4a8	sAmidaPieceSprite0	sprite (OAM list) at +0 of sAmidaPieceSprites
+ov006	0x0213a4d0	data_ov006_0213a4d0	sAmidaLaneResultSprite3	sprite (OAM list) at +12 of sAmidaLaneResultSprites
+ov006	0x0213a4e8	data_ov006_0213a4e8	sAmidaLaneResultSprite1	sprite (OAM list) at +4 of sAmidaLaneResultSprites
+ov006	0x0213a500	data_ov006_0213a500	sAmidaLaneResultSprite0	sprite (OAM list) at +0 of sAmidaLaneResultSprites
+ov006	0x0213a520	data_ov006_0213a520	sAmidaLaneResultSprite2	sprite (OAM list) at +8 of sAmidaLaneResultSprites
+ov006	0x0213a550	data_ov006_0213a550	sAmidaLaneWantSprite1	sprite (OAM list) at +4 of sAmidaLaneWantSprites
+ov006	0x0213a558	data_ov006_0213a558	sAmidaLaneWantSprite3	sprite (OAM list) at +12 of sAmidaLaneWantSprites
+ov006	0x0213a578	data_ov006_0213a578	sAmidaLaneWantSprite2	sprite (OAM list) at +8 of sAmidaLaneWantSprites
+ov006	0x0213a598	data_ov006_0213a598	sAmidaLaneWantSprite0	sprite (OAM list) at +0 of sAmidaLaneWantSprites
+ov006	0x0213a5b8	data_ov006_0213a5b8	sCurlingBitSprite4	sprite (OAM list) at +16 of sCurlingBitSprites
+ov006	0x0213a5c0	data_ov006_0213a5c0	sCurlingBitSprite3	sprite (OAM list) at +12 of sCurlingBitSprites
+ov006	0x0213a5c8	data_ov006_0213a5c8	sCurlingBitSprite2	sprite (OAM list) at +8 of sCurlingBitSprites
+ov006	0x0213a5d0	data_ov006_0213a5d0	sCurlingBitSprite1	sprite (OAM list) at +4 of sCurlingBitSprites
+ov006	0x0213a5d8	data_ov006_0213a5d8	sCurlingBitSprite0	sprite (OAM list) at +0 of sCurlingBitSprites
+ov006	0x0213a5f8	data_ov006_0213a5f8	sTeresaMarkerSprite0	sprite (OAM list) at +0 of sTeresaMarkerSprites
+ov006	0x0213a63c	data_ov006_0213a63c	sTeresaRevealSprite3	sprite (OAM list) at +12 of sTeresaRevealSprites
+ov006	0x0213a694	data_ov006_0213a694	sTeresaRevealSprite2	sprite (OAM list) at +8 of sTeresaRevealSprites
+ov006	0x0213a6ec	data_ov006_0213a6ec	sTeresaRevealSprite1	sprite (OAM list) at +4 of sTeresaRevealSprites
+ov006	0x0213a744	data_ov006_0213a744	sTeresaRevealSprite0	sprite (OAM list) at +0 of sTeresaRevealSprites
+ov006	0x0213a79c	data_ov006_0213a79c	sTeresaRevealSprite4	sprite (OAM list) at +16 of sTeresaRevealSprites
+ov006	0x0213a7f4	data_ov006_0213a7f4	sTeresaBooFrameSprite13	sprite (OAM list) at +52 of sTeresaBooFrameSprites
+ov006	0x0213a804	data_ov006_0213a804	sTeresaBooFrameSprite6	sprite (OAM list) at +24 of sTeresaBooFrameSprites
+ov006	0x0213a814	data_ov006_0213a814	sTeresaBooFrameSprite0	sprite (OAM list) at +0 of sTeresaBooFrameSprites
+ov006	0x0213a82c	data_ov006_0213a82c	sTeresaBooFrameSprite2	sprite (OAM list) at +8 of sTeresaBooFrameSprites
+ov006	0x0213a844	data_ov006_0213a844	sTeresaBooFrameSprite1	sprite (OAM list) at +4 of sTeresaBooFrameSprites
+ov006	0x0213a85c	data_ov006_0213a85c	sTeresaBooFrameSprite8	sprite (OAM list) at +32 of sTeresaBooFrameSprites
+ov006	0x0213a874	data_ov006_0213a874	sTeresaBooFrameSprite7	sprite (OAM list) at +28 of sTeresaBooFrameSprites
+ov006	0x0213a88c	data_ov006_0213a88c	sTeresaBooFrameSprite9	sprite (OAM list) at +36 of sTeresaBooFrameSprites
+ov006	0x0213a8a4	data_ov006_0213a8a4	sTeresaBooFrameSprite3	sprite (OAM list) at +12 of sTeresaBooFrameSprites
+ov006	0x0213a8c4	data_ov006_0213a8c4	sTeresaBooFrameSprite12	sprite (OAM list) at +48 of sTeresaBooFrameSprites
+ov006	0x0213a8e4	data_ov006_0213a8e4	sTeresaBooFrameSprite4	sprite (OAM list) at +16 of sTeresaBooFrameSprites
+ov006	0x0213a904	data_ov006_0213a904	sTeresaBooFrameSprite5	sprite (OAM list) at +20 of sTeresaBooFrameSprites
+ov006	0x0213a924	data_ov006_0213a924	sTeresaBooFrameSprite10	sprite (OAM list) at +40 of sTeresaBooFrameSprites
+ov006	0x0213a944	data_ov006_0213a944	sTeresaBooFrameSprite11	sprite (OAM list) at +44 of sTeresaBooFrameSprites
+ov006	0x0213a99c	data_ov006_0213a99c	sCoinCaptionSprite3	sprite (OAM list) at +12 of sCoinCaptionSprites
+ov006	0x0213a9a4	data_ov006_0213a9a4	sCoinCaptionSprite0	sprite (OAM list) at +0 of sCoinCaptionSprites
+ov006	0x0213a9ac	data_ov006_0213a9ac	sCoinCaptionSprite1	sprite (OAM list) at +4 of sCoinCaptionSprites
+ov006	0x0213a9c4	data_ov006_0213a9c4	sCoinCaptionSprite2	sprite (OAM list) at +8 of sCoinCaptionSprites
+ov006	0x0213a9dc	data_ov006_0213a9dc	sCoinCaptionSprite8	sprite (OAM list) at +32 of sCoinCaptionSprites
+ov006	0x0213aa24	data_ov006_0213aa24	sCoinCaptionSprite9	sprite (OAM list) at +36 of sCoinCaptionSprites
+ov006	0x0213aa5c	data_ov006_0213aa5c	sCoinCaptionSprite7	sprite (OAM list) at +28 of sCoinCaptionSprites
+ov006	0x0213aa94	data_ov006_0213aa94	sCoinCaptionSprite6	sprite (OAM list) at +24 of sCoinCaptionSprites
+ov006	0x0213aad4	data_ov006_0213aad4	sCoinCaptionSprite5	sprite (OAM list) at +20 of sCoinCaptionSprites
+ov006	0x0213ab1c	data_ov006_0213ab1c	sCoinCaptionSprite4	sprite (OAM list) at +16 of sCoinCaptionSprites
+ov006	0x0213ab6c	data_ov006_0213ab6c	sFlowerFaceSprite4	sprite (OAM list) at +16 of sFlowerFaceSprites
+ov006	0x0213ab74	data_ov006_0213ab74	sFlowerFaceSprite3	sprite (OAM list) at +12 of sFlowerFaceSprites
+ov006	0x0213ab7c	data_ov006_0213ab7c	sFlowerFaceSprite2	sprite (OAM list) at +8 of sFlowerFaceSprites
+ov006	0x0213ab84	data_ov006_0213ab84	sFlowerFaceSprite1	sprite (OAM list) at +4 of sFlowerFaceSprites
+ov006	0x0213ab8c	data_ov006_0213ab8c	sFlowerFaceSprite0	sprite (OAM list) at +0 of sFlowerFaceSprites
+ov006	0x0213aba8	data_ov006_0213aba8	sLuigiPictureSprite3	sprite (OAM list) at +12 of sLuigiPictureSprites
+ov006	0x0213abb0	data_ov006_0213abb0	sLuigiPictureSprite2	sprite (OAM list) at +8 of sLuigiPictureSprites
+ov006	0x0213abb8	data_ov006_0213abb8	sLuigiPictureSprite1	sprite (OAM list) at +4 of sLuigiPictureSprites
+ov006	0x0213abc0	data_ov006_0213abc0	sLuigiPictureSprite0	sprite (OAM list) at +0 of sLuigiPictureSprites
+ov006	0x0213ac28	data_ov006_0213ac28	sPachinkoDecoOam	OAM list of the sprite at +0 of sPachinkoDecoSprite
+ov006	0x0213ac34	data_ov006_0213ac34	sSlotLamp1Oam	OAM list of the sprite at +0 of sSlotLamp1Sprite
+ov006	0x0213ac40	data_ov006_0213ac40	sSlotLamp2Oam	OAM list of the sprite at +0 of sSlotLamp2Sprite
+ov006	0x0213ace0	data_ov006_0213ace0	sMascotWalkerPath3Points	points of walk path at +28 of sMascotWalkerPaths
+ov006	0x0213ad04	data_ov006_0213ad04	sMascotWalkerPath2Points	points of walk path at +20 of sMascotWalkerPaths
+ov006	0x0213ad58	data_ov006_0213ad58	sMascotWalkerPath0Points	points of walk path at +4 of sMascotWalkerPaths
+ov006	0x0213ad88	data_ov006_0213ad88	sMascotWalkerPath1Points	points of walk path at +12 of sMascotWalkerPaths
+ov006	0x0213b314	data_ov006_0213b314	sTrmpItemTextureAnimMaterialRecord1	element at +4 of sTrmpItemTextureAnimMaterialRecords
+ov006	0x0213b9ac	data_ov006_0213b9ac	sBomroomBombSprite0	sprite (OAM list) at +0 of sBomroomBombSprites
+ov006	0x0213b9b0	data_ov006_0213b9b0	sBomroomBombLitSprite0	sprite (OAM list) at +0 of sBomroomBombLitSprites
+ov006	0x0213b9b4	data_ov006_0213b9b4	sBomroomBombFrameTime0	element at +0 of sBomroomBombFrameTimes
+ov006	0x0213b9b8	data_ov006_0213b9b8	sBomroomBombLitSprite2	sprite (OAM list) at +8 of sBomroomBombLitSprites
+ov006	0x0213b9c0	data_ov006_0213b9c0	sBomroomBombFrameTime1	element at +4 of sBomroomBombFrameTimes
+ov006	0x0213b9c4	data_ov006_0213b9c4	sBomroomBombSprite2	sprite (OAM list) at +8 of sBomroomBombSprites
+ov006	0x0213b9c8	data_ov006_0213b9c8	sBomroomBombSprite1	sprite (OAM list) at +4 of sBomroomBombSprites
+ov006	0x0213b9cc	data_ov006_0213b9cc	sBomroomBombFrameTime2	element at +8 of sBomroomBombFrameTimes
+ov006	0x0213b9d0	data_ov006_0213b9d0	sBomroomBombLitSprite1	sprite (OAM list) at +4 of sBomroomBombLitSprites
+ov006	0x0213b9d4	data_ov006_0213b9d4	sBomroomBombFrameTime3	element at +12 of sBomroomBombFrameTimes
+ov006	0x0213b9dc	data_ov006_0213b9dc	sBomroomBombSprite3	sprite (OAM list) at +12 of sBomroomBombSprites
+ov006	0x0213b9e4	data_ov006_0213b9e4	sBomroomBombLitSprite3	sprite (OAM list) at +12 of sBomroomBombLitSprites
+ov006	0x0213c6bc	data_ov006_0213c6bc	sEsp3DMaterialAnimMaterialRecord1	element at +4 of sEsp3DMaterialAnimMaterialRecords
+ov006	0x0213c75c	data_ov006_0213c75c	sEsp3DTextureAnimMaterialRecord1	element at +4 of sEsp3DTextureAnimMaterialRecords
+ov006	0x0213d384	data_ov006_0213d384	sMemory2CardPositionsDifficulty0	difficulty 0 entry at +0 of sMemory2CardPositionsPerDifficulty
+ov006	0x0213d3c4	data_ov006_0213d3c4	sMemory2CardPositionsDifficulty1	difficulty 1 entry at +4 of sMemory2CardPositionsPerDifficulty
+ov006	0x0213d40c	data_ov006_0213d40c	sMemory2CardPositionsDifficulty2	difficulty 2 entry at +8 of sMemory2CardPositionsPerDifficulty
+ov006	0x0213dc94	data_ov006_0213dc94	sPanelParticleSprite7	sprite (OAM list) at +28 of sPanelParticleSprites
+ov006	0x0213dda4	data_ov006_0213dda4	sPanelParticleSprite3	sprite (OAM list) at +12 of sPanelParticleSprites
+ov006	0x0213ddb4	data_ov006_0213ddb4	sPanelParticleSprite6	sprite (OAM list) at +24 of sPanelParticleSprites
+ov006	0x0213ddc4	data_ov006_0213ddc4	sPanelPuzzle1	element at +4 of sPanelPuzzles
+ov006	0x0213ddd4	data_ov006_0213ddd4	sPanelPuzzle2	element at +8 of sPanelPuzzles
+ov006	0x0213dde4	data_ov006_0213dde4	sPanelPuzzle0	element at +0 of sPanelPuzzles
+ov006	0x0213ddf4	data_ov006_0213ddf4	sPanelParticleSprite5	sprite (OAM list) at +20 of sPanelParticleSprites
+ov006	0x0213de0c	data_ov006_0213de0c	sPanelPuzzle8	element at +32 of sPanelPuzzles
+ov006	0x0213de7c	data_ov006_0213de7c	sPanelPuzzle4	element at +16 of sPanelPuzzles
+ov006	0x0213de98	data_ov006_0213de98	sPanelPuzzle5	element at +20 of sPanelPuzzles
+ov006	0x0213deb4	data_ov006_0213deb4	sPanelPuzzle6	element at +24 of sPanelPuzzles
+ov006	0x0213df10	data_ov006_0213df10	sPanelPuzzleXMode0	mode 0 entry at +0 of sPanelPuzzleXPerMode
+ov006	0x0213df30	data_ov006_0213df30	sPanelPuzzleYMode0	mode 0 entry at +0 of sPanelPuzzleYPerMode
+ov006	0x0213df50	data_ov006_0213df50	sPanelPuzzleAlt0	element at +0 of sPanelPuzzlesAlt
+ov006	0x0213df74	data_ov006_0213df74	sPanelPuzzleAlt1	element at +4 of sPanelPuzzlesAlt
+ov006	0x0213df98	data_ov006_0213df98	sPanelPuzzleAlt2	element at +8 of sPanelPuzzlesAlt
+ov006	0x0213dfbc	data_ov006_0213dfbc	sPanelPuzzleAlt3	element at +12 of sPanelPuzzlesAlt
+ov006	0x0213dfe0	data_ov006_0213dfe0	sPanelPuzzleAlt4	element at +16 of sPanelPuzzlesAlt
+ov006	0x0213e004	data_ov006_0213e004	sPanelPuzzleAlt5	element at +20 of sPanelPuzzlesAlt
+ov006	0x0213e028	data_ov006_0213e028	sPanelPuzzleAlt6	element at +24 of sPanelPuzzlesAlt
+ov006	0x0213e04c	data_ov006_0213e04c	sPanelPuzzleAlt7	element at +28 of sPanelPuzzlesAlt
+ov006	0x0213e094	data_ov006_0213e094	sPanelParticleSprite1	sprite (OAM list) at +4 of sPanelParticleSprites
+ov006	0x0213e0bc	data_ov006_0213e0bc	sPanelParticleSprite2	sprite (OAM list) at +8 of sPanelParticleSprites
+ov006	0x0213e0e4	data_ov006_0213e0e4	sPanelParticleSprite4	sprite (OAM list) at +16 of sPanelParticleSprites
+ov006	0x0213e10c	data_ov006_0213e10c	sPanelPuzzleXMode1	mode 1 entry at +4 of sPanelPuzzleXPerMode
+ov006	0x0213e140	data_ov006_0213e140	sPanelPuzzleYMode1	mode 1 entry at +4 of sPanelPuzzleYPerMode
+ov006	0x0213e174	data_ov006_0213e174	sPanelParticleSprite0	sprite (OAM list) at +0 of sPanelParticleSprites
+ov006	0x0213e1b4	data_ov006_0213e1b4	sPanelPuzzleXMode2	mode 2 entry at +8 of sPanelPuzzleXPerMode
+ov006	0x0213e1fc	data_ov006_0213e1fc	sPanelPuzzleYMode2	mode 2 entry at +8 of sPanelPuzzleYPerMode
+ov006	0x0213e688	data_ov006_0213e688	sSlot1Sprite1	sprite (OAM list) at +4 of sSlot1Sprites
+ov006	0x0213e6c8	data_ov006_0213e6c8	sSlot3FaceSprite0	sprite (OAM list) at +0 of sSlot3FaceSprites
+ov006	0x0213e6e8	data_ov006_0213e6e8	sSlot3FaceSprite1	sprite (OAM list) at +4 of sSlot3FaceSprites
+ov006	0x0213e708	data_ov006_0213e708	sSlot3FaceSprite2	sprite (OAM list) at +8 of sSlot3FaceSprites
+ov006	0x0213e728	data_ov006_0213e728	sSlot3FaceSprite3	sprite (OAM list) at +12 of sSlot3FaceSprites
+ov006	0x0213e748	data_ov006_0213e748	sSlot3FaceSprite4	sprite (OAM list) at +16 of sSlot3FaceSprites
+ov006	0x0213e768	data_ov006_0213e768	sSlot3FaceSprite5	sprite (OAM list) at +20 of sSlot3FaceSprites
+ov006	0x0213e788	data_ov006_0213e788	sSlot3FaceSprite6	sprite (OAM list) at +24 of sSlot3FaceSprites
+ov006	0x0213e7a8	data_ov006_0213e7a8	sSlot3FaceSprite7	sprite (OAM list) at +28 of sSlot3FaceSprites
+ov006	0x0213e7c8	data_ov006_0213e7c8	sSlot3FaceSprite8	sprite (OAM list) at +32 of sSlot3FaceSprites
+ov006	0x0213e7e8	data_ov006_0213e7e8	sSlot3FaceSprite9	sprite (OAM list) at +36 of sSlot3FaceSprites
+ov006	0x0213e808	data_ov006_0213e808	sSlot3FaceSprite10	sprite (OAM list) at +40 of sSlot3FaceSprites
+ov006	0x0213e828	data_ov006_0213e828	sSlot3FaceSprite11	sprite (OAM list) at +44 of sSlot3FaceSprites
+ov006	0x0213e848	data_ov006_0213e848	sSlot1Sprite0	sprite (OAM list) at +0 of sSlot1Sprites
+ov006	0x0213e868	data_ov006_0213e868	sSlot3FaceSprite12	sprite (OAM list) at +48 of sSlot3FaceSprites
+ov006	0x0213e888	data_ov006_0213e888	sSlot1Sprite3	sprite (OAM list) at +12 of sSlot1Sprites
+ov006	0x0213e8a8	data_ov006_0213e8a8	sSlot1Sprite4	sprite (OAM list) at +16 of sSlot1Sprites
+ov006	0x0213e8c8	data_ov006_0213e8c8	sSlot3FaceSprite13	sprite (OAM list) at +52 of sSlot3FaceSprites
+ov006	0x0213e8e8	data_ov006_0213e8e8	sSlot3FaceSprite14	sprite (OAM list) at +56 of sSlot3FaceSprites
+ov006	0x0213e908	data_ov006_0213e908	sSlot1Sprite12	sprite (OAM list) at +48 of sSlot1Sprites
+ov006	0x0213e928	data_ov006_0213e928	sSlot1Sprite2	sprite (OAM list) at +8 of sSlot1Sprites
+ov006	0x0213ea60	data_ov006_0213ea60	sSlot1Sprite5	sprite (OAM list) at +20 of sSlot1Sprites
+ov006	0x0213f544	data_ov006_0213f544	sSoundPopsSprite1	sprite (OAM list) at +4 of sSoundPopsSprites
+ov006	0x0213f54c	data_ov006_0213f54c	sSoundPopsSprite0	sprite (OAM list) at +0 of sSoundPopsSprites
+ov006	0x0213f65c	data_ov006_0213f65c	sSoundPopsSprite2	sprite (OAM list) at +8 of sSoundPopsSprites
+ov006	0x0213fda8	data_ov006_0213fda8	sBscCardSprite0	sprite (OAM list) at +0 of sBscCardSprites
+ov006	0x0213fdb8	data_ov006_0213fdb8	sBscCardSprite2	sprite (OAM list) at +8 of sBscCardSprites
+ov006	0x0213fdc8	data_ov006_0213fdc8	sBscCardSprite3	sprite (OAM list) at +12 of sBscCardSprites
+ov006	0x0213fdd8	data_ov006_0213fdd8	sBscCardSprite4	sprite (OAM list) at +16 of sBscCardSprites
+ov006	0x0213fde8	data_ov006_0213fde8	sBscCardSprite6	sprite (OAM list) at +24 of sBscCardSprites
+ov006	0x0213fdf8	data_ov006_0213fdf8	sBscCardSprite7	sprite (OAM list) at +28 of sBscCardSprites
+ov006	0x0213fe08	data_ov006_0213fe08	sBscCardSprite8	sprite (OAM list) at +32 of sBscCardSprites
+ov006	0x0213fe18	data_ov006_0213fe18	sBscCardSprite9	sprite (OAM list) at +36 of sBscCardSprites
+ov006	0x0213fe28	data_ov006_0213fe28	sBscCardSprite10	sprite (OAM list) at +40 of sBscCardSprites
+ov006	0x0213fe38	data_ov006_0213fe38	sBscCardSprite11	sprite (OAM list) at +44 of sBscCardSprites
+ov006	0x0213fe48	data_ov006_0213fe48	sBscCardSprite5	sprite (OAM list) at +20 of sBscCardSprites
+ov006	0x0213fe58	data_ov006_0213fe58	sBscCardSprite12	sprite (OAM list) at +48 of sBscCardSprites
+ov006	0x0213fe68	data_ov006_0213fe68	sBscCardSprite1	sprite (OAM list) at +4 of sBscCardSprites
+ov006	0x021427ac	data_ov006_021427ac	sPanelPuzzle3	element at +12 of sPanelPuzzles
+ov006	0x02142804	data_ov006_02142804	sPanelPuzzle7	element at +28 of sPanelPuzzles
+ov006	0x0212dff8	data_ov006_0212dff8	sTrmp2RiseSpeedMaxDefault	initial value of sTrmp2RiseSpeedMax (__sinit copies it)
+ov006	0x0212dffc	data_ov006_0212dffc	sTrmp3DJumpOffSpeedDefault	initial value of sTrmp3DJumpOffSpeed
+ov006	0x0212e000	data_ov006_0212e000	sTrmp3DFallSpeedDefault	initial value of sTrmp3DFallSpeed
+ov006	0x0212e004	data_ov006_0212e004	sTrmp3DHardBounceScaleDefault	initial value of sTrmp3DHardBounceScale
+ov006	0x0212e008	data_ov006_0212e008	sTrmp3DBounceScaleDefault	initial value of sTrmp3DBounceScale
+ov006	0x0212e00c	data_ov006_0212e00c	sTrmp2GravityStepDefault	initial value of sTrmp2GravityStep
+ov006	0x0212e010	data_ov006_0212e010	sTrmp2FallSpeedDefault	initial value of sTrmp2FallSpeed
+ov006	0x0212e014	data_ov006_0212e014	sTrmpSpeedScaleDefault	initial value of sTrmpSpeedScale
+ov006	0x0212e018	data_ov006_0212e018	sTrmp2JumpOffSpeedDefault	initial value of sTrmp2JumpOffSpeed
+ov006	0x0212e01c	data_ov006_0212e01c	sTrmp2DriftScaleDefault	initial value of sTrmp2DriftScale
+ov006	0x0212e020	data_ov006_0212e020	sTrmp3DGravityStepDefault	initial value of sTrmp3DGravityStep
+ov006	0x0214053c	data_ov006_0214053c	sTrmp2JumpOffSpeed	Trmp2Mario_SetTuning scales it like sTrmp3DJumpOffSpeed (0xe00 vs 0xc00), same slot after fall speed and gravity
+ov006	0x02140598	data_ov006_02140598	sTrmp2MissTally	reset to 0 by Trmp2Mario_ResetAll, minus 1 per missed Mario (StateMissed), never read
+ov006	0x02140784	data_ov006_02140784	sTrmpGoalSlot1	goal slot 1 after sTrmpGoalSlots (indexed &sTrmpGoalSlots + i), x -0x30000
+ov006	0x02140790	data_ov006_02140790	sTrmpGoalSlot2	goal slot 2, x 0x10000
+ov006	0x0214079c	data_ov006_0214079c	sTrmpGoalSlot3	goal slot 3, x 0x10000
+ov006	0x021407a8	data_ov006_021407a8	sTrmpGoalSlot4	goal slot 4, x 0x30000
+ov006	0x021407b4	data_ov006_021407b4	sTrmpGoalSlot5	goal slot 5, x 0x50000
+ov006	0x021407c0	data_ov006_021407c0	sTrmp2GoalSlots	second goal slot set built after the Trmp2 tuning values, same x as sTrmpGoalSlots; only __sinit touches it
+ov006	0x021407cc	data_ov006_021407cc	sTrmp2GoalSlot1	slot 1 of sTrmp2GoalSlots
+ov006	0x021407d8	data_ov006_021407d8	sTrmp2GoalSlot2	slot 2 of sTrmp2GoalSlots
+ov006	0x021407e4	data_ov006_021407e4	sTrmp2GoalSlot3	slot 3 of sTrmp2GoalSlots
+ov006	0x021407f0	data_ov006_021407f0	sTrmp2GoalSlot4	slot 4 of sTrmp2GoalSlots
+ov006	0x021407fc	data_ov006_021407fc	sTrmp2GoalSlot5	slot 5 of sTrmp2GoalSlots
+ov004	0x020bcaa0	data_ov004_020bcaa0	sMgMenuScreenEnglish	entry 0 (English) of sMgMenuScreenByLanguage and sD3DSubScreenBgByLanguage
+ov004	0x020bdccc	data_ov004_020bdccc	sMgMenuScreenSpanish	entry 1 (Spanish) of sMgMenuScreenByLanguage
+ov004	0x020bd074	data_ov004_020bd074	sMgMenuScreenFrench	entry 2 (French) of sMgMenuScreenByLanguage
+ov004	0x020be34c	data_ov004_020be34c	sMgMenuScreenGerman	entry 3 (German) of sMgMenuScreenByLanguage
+ov004	0x020bd698	data_ov004_020bd698	sMgMenuScreenItalian	entry 4 (Italian) of sMgMenuScreenByLanguage
+ov004	0x020bea14	data_ov004_020bea14	sMgSparkleSourceSprites	the five one-entry sprites DrawSparkle interleaves into sMgSparkleSprites
+ov006	0x021400fc	data_ov006_021400fc	sSnowballSnowmanHeadBmdPath	ROM string "/MG/snowman_head.bmd", loaded into mBallBmd
+ov006	0x0212f3ac	data_ov006_0212f3ac	sSnowballBitBResumeStates	BitB_StatePause picks the next drift state from it at random
+ov006	0x0212f3b0	data_ov006_0212f3b0	sSnowballBitAResumeStates	BitA_StatePause picks the next drift state from it at random
+ov006	0x0212f3b4	data_ov006_0212f3b4	sSnowballBitKinds	Bit_PickKind: kind 1, or 2 one time in 8
+ov006	0x0212e504	data_ov006_0212e504	sCurling2SeedStoneX	x of stones 5..10 in SeedStones
+ov006	0x0212e51c	data_ov006_0212e51c	sCurling2SeedStoneY	y of stones 5..10 in SeedStones (minus 0x20, negated)
+ov006	0x0212ed00	data_ov006_0212ed00	sPanelLoseShakeOffsets	sub BG0 offset per 8 frames of the losing-try shake
+ov006	0x02136cf0	data_ov006_02136cf0	sPanelFace0Sprites	first sprite triple of sPanelSprites (goalFace 0, frames 0..2)
+ov006	0x02136d1c	data_ov006_02136d1c	sPanelFace1Sprites	second sprite triple of sPanelSprites (goalFace 1)
+ov006	0x02136de8	data_ov006_02136de8	sPanelFlipCountdownSprites	DrawHud slide step 4: indexed by mSlideLeft, the flip count counting down
+ov006	0x02140400	data_ov006_02140400	sJump3DInputEnabled	Jump3D_EnableInput sets 1, Jump3D_DisableInput 0; Draw shows the spinning marker only then
+ov006	0x02134d1c	data_ov006_02134d1c	sJump3DMarkerSprite	spinning sprite Draw renders above each Mario while input is enabled
+ov006	0x02134d20	data_ov006_02134d20	sJump3DMarkerOam	OAM list of sJump3DMarkerSprite
+ov006	0x02139df4	data_ov006_02139df4	sCupSelectHudSprite	drawn at (0x92, 0x20) in StateSelect and StateResult
+ov006	0x02139dc4	data_ov006_02139dc4	sCupFrameSprite0	cup animation frame (ROM order) used by sCupAnim1/2
+ov006	0x02139dd4	data_ov006_02139dd4	sCupFrameSprite1	cup animation frame, last of sCupAnim1, first of sCupAnim2/5/6
+ov006	0x02139de4	data_ov006_02139de4	sCupFrameSprite2	cup animation frame
+ov006	0x02139e0c	data_ov006_02139e0c	sCupFrameSprite3	cup animation frame
+ov006	0x02139e2c	data_ov006_02139e2c	sCupFrameSprite4	cup animation frame
+ov006	0x02139e74	data_ov006_02139e74	sCupFrameSprite5	cup animation frame, the whole of sCupAnim0
+ov006	0x02139fdc	data_ov006_02139fdc	sCupFrameSprite6	cup animation frame, the whole of sCupAnim3
+ov006	0x0213a01c	data_ov006_0213a01c	sCupFrameSprite7	cup animation frame
+ov006	0x0213a064	data_ov006_0213a064	sCupFrameSprite8	cup animation frame
+ov006	0x0213a0ac	data_ov006_0213a0ac	sCupFrameSprite9	cup animation frame
+ov006	0x0213a0f4	data_ov006_0213a0f4	sCupFrameSprite10	cup animation frame
+ov006	0x0213a13c	data_ov006_0213a13c	sCupFrameSprite11	cup animation frame
+ov006	0x0213a18c	data_ov006_0213a18c	sCupFrameSprite12	cup animation frame
+ov006	0x0212eb24	data_ov006_0212eb24	sPachinkoPipeStartX	x of the two pipes in Pipe_ResetAll
+ov006	0x0212eb44	data_ov006_0212eb44	sPachinkoDecoRowX	x of the three deco rows (Deco_UpdateAll, Deco_ShowAll)
+ov006	0x02138c18	data_ov006_02138c18	sRouletteStopTileMarkerSprite	blinks over the stop tile while the spin is stopped
+ov006	0x0213e2e0	data_ov006_0213e2e0	sRouletteCameraPresetFov	mCamera.mFovAngle per camera preset (u16 per preset)
+ov006	0x0213e34c	data_ov006_0213e34c	sRouletteCameraPresetPosX	camera x per preset, stride 0xc
+ov006	0x0213e350	data_ov006_0213e350	sRouletteCameraPresetPosY	camera y per preset, stride 0xc
+ov006	0x0213e354	data_ov006_0213e354	sRouletteCameraPresetPosZ	camera z per preset, stride 0xc
+ov006	0x0213e370	data_ov006_0213e370	sRouletteCameraPresetLookAtX	camera look-at x per preset, stride 0xc
+ov006	0x0213e374	data_ov006_0213e374	sRouletteCameraPresetLookAtY	camera look-at y per preset, stride 0xc
+ov006	0x0213e378	data_ov006_0213e378	sRouletteCameraPresetLookAtZ	camera look-at z per preset, stride 0xc
+ov006	0x0213e5dc	data_ov006_0213e5dc	sSlot3MatchMarkerSprite	blinks under the row whose stopped reels show the win symbol
+ov006	0x0213e948	data_ov006_0213e948	sSlot3ReelStepByStoppedCount	reel step per frame, [stopped reel count * 3 + reel]
+ov006	0x0213c954	data_ov006_0213c954	sHanaStartCredits	mCredits at the start of the Hanachan game (10)
+ov006	0x021374b8	data_ov006_021374b8	sWigglerSprite0	entry 0 of sWigglerSprites
+ov006	0x021374bc	data_ov006_021374bc	sWigglerSprite0Oam	OAM list of sWigglerSprite0
+ov006	0x021374c4	data_ov006_021374c4	sWigglerSprite1	entry 1 of sWigglerSprites
+ov006	0x021374c8	data_ov006_021374c8	sWigglerSprite1Oam	OAM list of sWigglerSprite1
+ov006	0x021374ac	data_ov006_021374ac	sWigglerSprite2	entry 2 of sWigglerSprites
+ov006	0x021374b0	data_ov006_021374b0	sWigglerSprite2Oam	OAM list of sWigglerSprite2
+ov006	0x021374e8	data_ov006_021374e8	sWigglerSprite3	entry 3 of sWigglerSprites
+ov006	0x021374f4	data_ov006_021374f4	sWigglerSprite4	entry 4 of sWigglerSprites
+ov006	0x021374f8	data_ov006_021374f8	sWigglerSprite4Oam	OAM list of sWigglerSprite4
+ov006	0x021403b8	data_ov006_021403b8	sHeyhoTakenRows	rows already given to the extra Heyhos in Heyho_SpawnAll, so each picks a fresh one
+ov006	0x02137a60	data_ov006_02137a60	sSmartballDustSprites	dust puff frames, by age / 5
+ov006	0x02137a6c	data_ov006_02137a6c	sSmartballAnaTallySprites	result screen icon of the hole tally (mAnaTally)
+ov006	0x02137a78	data_ov006_02137a78	sSmartballDokanTallySprites	result screen icon of the pipe tally (mDokanTally)
+ov006	0x02138ae0	data_ov006_02138ae0	sSmartballTallySprites	result screen icons: [0] cell tally, [1..4] line tallies
+ov006	0x0213aee8	data_ov006_0213aee8	sFlowerFaceInitialMatrix	FlowerFace::Draw sets mModel's matrix from it
+ov006	0x0213c85c	data_ov006_0213c85c	sEsp3DModelHomeMatrix	dMg3DEspModel_c::ResetTransform; identity rotation at (0x8c, 0x8c, 0x40)
+ov006	0x02133f24	data_ov006_02133f24	sEsp3DCardFaceSprites	RenderCards: the sprite of each card by mFace
+ov006	0x02133f80	data_ov006_02133f80	sEsp3DCardFace0Oam	entry 0 of sEsp3DCardFaceSprites
+ov006	0x02133f68	data_ov006_02133f68	sEsp3DCardFace1Oam	entry 1 of sEsp3DCardFaceSprites
+ov006	0x02133f50	data_ov006_02133f50	sEsp3DCardFace2Oam	entry 2 of sEsp3DCardFaceSprites
+ov006	0x02133f38	data_ov006_02133f38	sEsp3DCardFace3Oam	entry 3 of sEsp3DCardFaceSprites
+ov006	0x02133f98	data_ov006_02133f98	sEsp3DCardFace4Oam	entry 4 of sEsp3DCardFaceSprites
+ov006	0x0213c818	data_ov006_0213c818	sEsp3DCardLayoutByCount	DealCards: card x/y list for n cards at [n - 2]
+ov006	0x0212e57c	data_ov006_0212e57c	sEsp3DSlotTypes	SlotSetup picks mType from it at random
+ov006	0x0212e58c	data_ov006_0212e58c	sEsp3DRowStartTimers	SpawnRows: each row's starting mTimer (0, 17, 34)
+ov006	0x02134028	data_ov006_02134028	sCardPayoutOverlaySprite	translucent sprite drawn at (40, 56) over the payout rows
+ov006	0x0213402c	data_ov006_0213402c	sCardPayoutOverlayOam	OAM list of sCardPayoutOverlaySprite
+type	-	Ent_8e10	EspCardOamAttr	OAM attribute triple of a card face (attr0..attr3, 0xffff ends the list)
+ov004	0x020be9ec	data_ov004_020be9ec	sMgSparkleSourceSprite4	sprite (OAM list) at +16 of sMgSparkleSourceSprites
+ov004	0x020be9f4	data_ov004_020be9f4	sMgSparkleSourceSprite3	sprite (OAM list) at +12 of sMgSparkleSourceSprites
+ov004	0x020be9fc	data_ov004_020be9fc	sMgSparkleSourceSprite2	sprite (OAM list) at +8 of sMgSparkleSourceSprites
+ov004	0x020bea04	data_ov004_020bea04	sMgSparkleSourceSprite1	sprite (OAM list) at +4 of sMgSparkleSourceSprites
+ov004	0x020bea0c	data_ov004_020bea0c	sMgSparkleSourceSprite0	sprite (OAM list) at +0 of sMgSparkleSourceSprites
+ov006	0x02136ce0	data_ov006_02136ce0	sPanelFace0Sprite2	sprite (OAM list) at +8 of sPanelFace0Sprites
+ov006	0x02136ce8	data_ov006_02136ce8	sPanelFace0Sprite0	sprite (OAM list) at +0 of sPanelFace0Sprites
+ov006	0x02136cfc	data_ov006_02136cfc	sPanelFace0Sprite1	sprite (OAM list) at +4 of sPanelFace0Sprites
+ov006	0x02136d0c	data_ov006_02136d0c	sPanelFace1Sprite2	sprite (OAM list) at +8 of sPanelFace1Sprites
+ov006	0x02136d14	data_ov006_02136d14	sPanelFace1Sprite0	sprite (OAM list) at +0 of sPanelFace1Sprites
+ov006	0x02136d28	data_ov006_02136d28	sPanelFace1Sprite1	sprite (OAM list) at +4 of sPanelFace1Sprites
+ov006	0x02136d98	data_ov006_02136d98	sPanelFlipCountdownSprite4	sprite (OAM list) at +16 of sPanelFlipCountdownSprites
+ov006	0x02136da8	data_ov006_02136da8	sPanelFlipCountdownSprite3	sprite (OAM list) at +12 of sPanelFlipCountdownSprites
+ov006	0x02136db8	data_ov006_02136db8	sPanelFlipCountdownSprite2	sprite (OAM list) at +8 of sPanelFlipCountdownSprites
+ov006	0x02136dc8	data_ov006_02136dc8	sPanelFlipCountdownSprite1	sprite (OAM list) at +4 of sPanelFlipCountdownSprites
+ov006	0x02136dd8	data_ov006_02136dd8	sPanelFlipCountdownSprite0	sprite (OAM list) at +0 of sPanelFlipCountdownSprites
+ov006	0x02137a48	data_ov006_02137a48	sSmartballDustSprite2	sprite (OAM list) at +8 of sSmartballDustSprites
+ov006	0x02137a50	data_ov006_02137a50	sSmartballDustSprite1	sprite (OAM list) at +4 of sSmartballDustSprites
+ov006	0x02137a58	data_ov006_02137a58	sSmartballDustSprite0	sprite (OAM list) at +0 of sSmartballDustSprites
+ov006	0x02137a70	data_ov006_02137a70	sSmartballAnaTallySprite0	sprite (OAM list) at +0 of sSmartballAnaTallySprites
+ov006	0x02137a7c	data_ov006_02137a7c	sSmartballDokanTallySprite0	sprite (OAM list) at +0 of sSmartballDokanTallySprites
+ov006	0x02138ad0	data_ov006_02138ad0	sSmartballTallySprite5	sprite (OAM list) at +20 of sSmartballTallySprites
+ov006	0x02138ad8	data_ov006_02138ad8	sSmartballTallySprite0	sprite (OAM list) at +0 of sSmartballTallySprites
+ov006	0x02138af8	data_ov006_02138af8	sSmartballTallySprite1	sprite (OAM list) at +4 of sSmartballTallySprites
+ov006	0x02138b28	data_ov006_02138b28	sSmartballTallySprite4	sprite (OAM list) at +16 of sSmartballTallySprites
+ov006	0x02138b60	data_ov006_02138b60	sSmartballTallySprite2	sprite (OAM list) at +8 of sSmartballTallySprites
+ov006	0x02138b98	data_ov006_02138b98	sSmartballTallySprite3	sprite (OAM list) at +12 of sSmartballTallySprites
+ov006	0x02138c1c	data_ov006_02138c1c	sRouletteStopTileMarkerOam	OAM list of the sprite at +0 of sRouletteStopTileMarkerSprite
+ov006	0x0213c6d4	data_ov006_0213c6d4	sEsp3DCardLayout2Cards	card x/y list DealCards uses for 2 cards (sEsp3DCardLayoutByCount[0])
+ov006	0x0213c7bc	data_ov006_0213c7bc	sEsp3DCardLayout3Cards	card x/y list DealCards uses for 3 cards (sEsp3DCardLayoutByCount[1])
+ov006	0x0213c7e4	data_ov006_0213c7e4	sEsp3DCardLayout4Cards	card x/y list DealCards uses for 4 cards (sEsp3DCardLayoutByCount[2])
+ov006	0x0213c804	data_ov006_0213c804	sEsp3DCardLayout5Cards	card x/y list DealCards uses for 5 cards (sEsp3DCardLayoutByCount[3])
+ov006	0x0213c82c	data_ov006_0213c82c	sEsp3DCardLayout6Cards	card x/y list DealCards uses for 6 cards (sEsp3DCardLayoutByCount[4])
+type	-	s20ad674	GetGameLanguageExterns	holds the extern declarations GetGameLanguage uses; the old name spelled its address
+type	-	s20ad79c	Mg_SaveRecordPairExterns	holds the extern declarations Mg_SaveRecordPair uses; the old name spelled its address
+type	-	s20ad878	Mg_GetSavedRecord1Externs	holds the extern declarations Mg_GetSavedRecord1 uses; the old name spelled its address
+type	-	s20ad8b8	Mg_GetSavedRecord0Externs	holds the extern declarations Mg_GetSavedRecord0 uses; the old name spelled its address
+type	-	s20ad90c	Mg_CommitRecordsExterns	holds the extern declarations Mg_CommitRecords uses; the old name spelled its address
+type	-	s20ad940	RankSessionBestExterns	holds the extern declarations dScMgBase_c::RankSessionBest uses; the old name spelled its address
+type	-	s20ada20	Mg_ClearNewRecordFlagExterns	holds the extern declarations Mg_ClearNewRecordFlag uses; the old name spelled its address
+type	-	s20ada40	Mg_SetSessionBestExterns	holds the extern declarations Mg_SetSessionBest uses; the old name spelled its address
+type	-	s20adafc	Mg_GetSessionBestExterns	holds the extern declarations Mg_GetSessionBest uses; the old name spelled its address
+type	-	s20adb1c	Mg_SubmitScoreExterns	holds the extern declarations Mg_SubmitScore uses; the old name spelled its address
+type	-	s20adbc0	Mg_GetSubmittedScoreExterns	holds the extern declarations Mg_GetSubmittedScore uses; the old name spelled its address
+type	-	s20adbe0	Mg_IsNewRecordExterns	holds the extern declarations Mg_IsNewRecord uses; the old name spelled its address
+type	-	s20adc00	Mg_SetTopRecordExterns	holds the extern declarations Mg_SetTopRecord uses; the old name spelled its address
+type	-	s20adc1c	Mg_GetTopRecordExterns	holds the extern declarations Mg_GetTopRecord uses; the old name spelled its address
+type	-	s20adc4c	Mg_GetWorkBufferExterns	holds the extern declarations Mg_GetWorkBuffer uses; the old name spelled its address
+type	-	s20adc5c	Ov004_DeallocateExterns	holds the extern declarations Ov004_Deallocate uses; the old name spelled its address
+type	-	s20adc68	Ov004_LoadFileExterns	holds the extern declarations Ov004_LoadFile uses; the old name spelled its address
+type	-	s20adc74	Ov004_LoadFileByPathExterns	holds the extern declarations Ov004_LoadFileByPath uses; the old name spelled its address
+type	-	s20adc80	DrawFlyToExterns	holds the extern declarations MgFx::DrawFlyTo uses; the old name spelled its address
+type	-	s20adcc8	DrawSparkleExterns	holds the extern declarations MgFx::DrawSparkle uses; the old name spelled its address
+type	-	s20add88	Mg_DrawFxExterns	holds the extern declarations Mg_DrawFx uses; the old name spelled its address
+type	-	s20addcc	UpdateFlyToExterns	holds the extern declarations MgFx::UpdateFlyTo uses; the old name spelled its address
+type	-	s20adf2c	Mg_UpdateFxExterns	holds the extern declarations Mg_UpdateFx uses; the old name spelled its address
+type	-	s20adf70	Mg_InitFxExterns	holds the extern declarations Mg_InitFx uses; the old name spelled its address
+type	-	s20adfc4	Mg_SpawnFxExterns	holds the extern declarations Mg_SpawnFx uses; the old name spelled its address
+type	-	s20ae1a8	Mg_GetScoringModeExterns	holds the extern declarations Mg_GetScoringMode uses; the old name spelled its address
+type	-	s20ae1cc	Mg_GetMusicModeExterns	holds the extern declarations Mg_GetMusicMode uses; the old name spelled its address
+type	-	s20ae1f0	Mg_GetMusicTrackExterns	holds the extern declarations Mg_GetMusicTrack uses; the old name spelled its address
+type	-	s20ae20c	Mg_RestoreMusicExterns	holds the extern declarations Mg_RestoreMusic uses; the old name spelled its address
+type	-	s20ae274	Mg_PlayJingleExterns	holds the extern declarations Mg_PlayJingle uses; the old name spelled its address
+type	-	s20ae2c8	Mg_StartMusicExterns	holds the extern declarations Mg_StartMusic uses; the old name spelled its address
+type	-	s20ae330	Mg_InitMusicExterns	holds the extern declarations Mg_InitMusic uses; the old name spelled its address
+type	-	s20ae858	DrawMenuExterns	holds the extern declarations dScMgBase_c::DrawMenu uses; the old name spelled its address
+type	-	s20aea30	Mg_DrawSpriteListExterns	holds the extern declarations Mg_DrawSpriteList uses; the old name spelled its address
+type	-	s20aea78	Mg_DrawSpriteListEntryExterns	holds the extern declarations Mg_DrawSpriteListEntry uses; the old name spelled its address
+type	-	s20af04c	CloseMenuExterns	holds the extern declarations dScMgBase_c::CloseMenu uses; the old name spelled its address
+type	-	s20af094	SaveScreenForMenuExterns	holds the extern declarations dScMgBase_c::SaveScreenForMenu uses; the old name spelled its address
+type	-	s20af5e0	Mg_CopySpriteListExterns	holds the extern declarations Mg_CopySpriteList uses; the old name spelled its address
+type	-	s20af68c	Hud_RenderSpriteExterns	holds the extern declarations Hud_RenderSprite uses; the old name spelled its address
+type	-	s20af770	Mg_RenderSubSpriteScaledExterns	holds the extern declarations Mg_RenderSubSpriteScaled uses; the old name spelled its address
+type	-	s20af868	Mg_RenderSubSpritePalMtxExterns	holds the extern declarations Mg_RenderSubSpritePalMtx uses; the old name spelled its address
+type	-	s20af948	Mg_RenderSubSpriteMtxExterns	holds the extern declarations Mg_RenderSubSpriteMtx uses; the old name spelled its address
+type	-	s20afa20	RenderOamMainScreenExterns	holds the extern declarations RenderOamMainScreen uses; the old name spelled its address
+type	-	s20afb20	Mg_RenderMainSpriteScaledExterns	holds the extern declarations Mg_RenderMainSpriteScaled uses; the old name spelled its address
+type	-	s20afc18	Mg_RenderMainSpritePalMtxExterns	holds the extern declarations Mg_RenderMainSpritePalMtx uses; the old name spelled its address
+type	-	s20afcf8	DrawOamSpriteExterns	holds the extern declarations DrawOamSprite uses; the old name spelled its address
+type	-	s20afdd0	Mg_RenderSpriteBothExterns	holds the extern declarations Mg_RenderSpriteBoth uses; the old name spelled its address
+type	-	s20aff38	Mg_RenderSpriteBothScaledExterns	holds the extern declarations Mg_RenderSpriteBothScaled uses; the old name spelled its address
+type	-	s20b0104	RenderOamBothScreensExterns	holds the extern declarations RenderOamBothScreens uses; the old name spelled its address
+type	-	s20b023c	Mg_RenderSpriteBothPalMtxExterns	holds the extern declarations Mg_RenderSpriteBothPalMtx uses; the old name spelled its address
+type	-	s20b0380	Mg_RenderSpriteBothMtxExterns	holds the extern declarations Mg_RenderSpriteBothMtx uses; the old name spelled its address
+type	-	s20b04c0	Mg_GetTopScreenYOffsetExterns	holds the extern declarations Mg_GetTopScreenYOffset uses; the old name spelled its address
+type	-	s20b04d0	Mg_SetTopScreenYOffsetExterns	holds the extern declarations Mg_SetTopScreenYOffset uses; the old name spelled its address
+type	-	s20b0a38	Mg_ResumeSharedStateExterns	holds the extern declarations Mg_ResumeSharedState uses; the old name spelled its address
+type	-	s20b0a54	Mg_SetSharedStateExterns	holds the extern declarations Mg_SetSharedState uses; the old name spelled its address
+type	-	s20b0aa0	FreeGfxSlotsByIdExterns	holds the extern declarations FreeGfxSlotsById uses; the old name spelled its address
+type	-	s20b0b1c	Mg_CheckBannerButtonExterns	holds the extern declarations Mg_CheckBannerButton uses; the old name spelled its address
+type	-	s20b0cac	Mg_ShowBannerExterns	holds the extern declarations Mg_ShowBanner uses; the old name spelled its address
+type	-	s20b0d30	Mg_ResetOverlaysExterns	holds the extern declarations Mg_ResetOverlays uses; the old name spelled its address
+type	-	s20b0d8c	DrawBlinkSpriteExterns	holds the extern declarations dScMgBase_c::DrawBlinkSprite uses; the old name spelled its address
+type	-	s20b0de0	DrawPromptExterns	holds the extern declarations dScMgBase_c::DrawPrompt uses; the old name spelled its address
+type	-	s20b0e84	DrawTallyExterns	holds the extern declarations dScMgBase_c::DrawTally uses; the old name spelled its address
+type	-	s20b1710	DrawRecordRowExterns	holds the extern declarations dScMgBase_c::DrawRecordRow uses; the old name spelled its address
+type	-	s20b19f0	Mg_DrawTopLeftCounterExterns	holds the extern declarations Mg_DrawTopLeftCounter uses; the old name spelled its address
+type	-	s20b1a5c	Mg_DrawTopRightCounterExterns	holds the extern declarations Mg_DrawTopRightCounter uses; the old name spelled its address
+type	-	s20b1aec	Mg_GetLevelExterns	holds the extern declarations Mg_GetLevel uses; the old name spelled its address
+type	-	s20b1b08	Mg_LoseCreditsExterns	holds the extern declarations Mg_LoseCredits uses; the old name spelled its address
+type	-	s20b1b40	Mg_GainCreditsExterns	holds the extern declarations Mg_GainCredits uses; the old name spelled its address
+type	-	s20b1c68	Mg_RenderSpriteOnMtxExterns	holds the extern declarations Mg_RenderSpriteOnMtx uses; the old name spelled its address
+type	-	s20b1cf0	Mg_RenderSpriteOnExterns	holds the extern declarations Mg_RenderSpriteOn uses; the old name spelled its address
+type	-	s20b1d60	Mg_RenderSpriteOnNoMtxExterns	holds the extern declarations Mg_RenderSpriteOnNoMtx uses; the old name spelled its address
+type	-	s20b1de8	Mg_DrawCreditsIconExterns	holds the extern declarations Mg_DrawCreditsIcon uses; the old name spelled its address
+type	-	s20b1e44	Mg_DrawTopCenterCounterExterns	holds the extern declarations Mg_DrawTopCenterCounter uses; the old name spelled its address
+type	-	s20b1ea4	Mg_DrawNumberExterns	holds the extern declarations Mg_DrawNumber uses; the old name spelled its address
+type	-	s20b2220	Mg_DrawNumberRotatedExterns	holds the extern declarations Mg_DrawNumberRotated uses; the old name spelled its address
+type	-	s20b2444	Mg_DrawBigNumberExterns	holds the extern declarations Mg_DrawBigNumber uses; the old name spelled its address
+type	-	s20b2574	Mg_DrawStockCounterExterns	holds the extern declarations Mg_DrawStockCounter uses; the old name spelled its address
+type	-	s20b265c	InitEnginesExterns	holds the extern declarations dScMgBase_c::InitEngines uses; the old name spelled its address
+type	-	s20b27f4	InitMainScreenBgExterns	holds the extern declarations dScMgBase_c::InitMainScreenBg uses; the old name spelled its address
+type	-	s20b2880	InitSubScreenBgExterns	holds the extern declarations dScMgBase_c::InitSubScreenBg uses; the old name spelled its address
+type	-	s20b290c	Mg_ResetBgOffsetsExterns	holds the extern declarations Mg_ResetBgOffsets uses; the old name spelled its address
+type	-	s20b2980	Mg_DisableAllBanksExterns	holds the extern declarations Mg_DisableAllBanks uses; the old name spelled its address
+type	-	s20b2adc	dScMgBase_cExterns	holds the extern declarations dScMgBase_c uses; the old name spelled its address
+type	-	s20b955c	StaticInitExterns	holds the extern declarations StaticInit uses; the old name spelled its address
+move	-	src/minigames/unit020b2c84.cpp	src/minigames/d_mg_banner.cpp	
+move	-	src/minigames/unit020b4aa4.cpp	src/minigames/d_mg_coins.cpp	
+move	-	src/minigames/unit020bfec0.cpp	src/minigames/d_mg_hosts.cpp	
+move	-	src/minigames/unit020c8a30.cpp	src/minigames/d_mg_puff.cpp	
+move	-	src/minigames/unit020cd744.cpp	src/minigames/d_mg_trmp_lines.cpp	

@@ -115,7 +115,7 @@ struct daDossy_c : dActor_c {
     void UpdateSwim();
 
     /* Walks the seven mPlatforms against the animated bones named by
-       data_ov065_0211c078: each platform's mRot, mClsnNextMat and
+       sPlatformBones: each platform's mRot, mClsnNextMat and
        dBgW_KcMbg::Transform. Platform 2 is the head, so it also derives
        mHeadRotX, mHomePos and the cap's mCapPos from that bone. */
     void UpdatePlatformMatrices();

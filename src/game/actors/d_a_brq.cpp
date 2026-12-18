@@ -9,22 +9,9 @@
  * defeats it instead: it counts a mega kill, flies off tumbling and poofs on
  * landing or after 45 frames (state 2).
  *
- * daBrq_c_classInit and g_profile_BIRIKYU are reconstructed source-style
- * names (historical aliases Amp_Spawn and Amp_SpawnInfo); the private
- * state-machine spellings are inferred.
- *
  * Source is reverse ROM order: the factory first, the destructor group
  * last. InitResources is the key function; the inline destructor in the
  * header emits retail D1 then D0 plus the complete class data group.
- *
- * Notes:
- * - UpdateDefeatedState calls the interworking veneer
- *   dBgCh_Actr_UpdateDiscreteNoLava_veneer (0x02038420), not the method
- *   body at 0x02037024.
- * - The data_ov070_* resource handles and the PMF state table keep linker
- *   names; their native initialization belongs to this TU.
- * - The factory's `new` odr-uses inline ~Vector3; its vague D1 is a
- *   deadstrip duplicate of arm9:0x020072c0.
  */
 
 #include "common.h"
@@ -44,22 +31,31 @@
 
 extern signed char gCurrentSublevel;
 
-ModelFile data_ov070_021235fc(0x02b1);  // BIRIKYU_BMD
-ModelFile data_ov070_02123604(0x02b3);  // BIRIKYU_ELEC_BMD
-AnimFile data_ov070_021235f4(0x02b2);   // BIRIKYU_ELEC_BCA
-AnimFile data_ov070_0212360c(0x02b5);   // BIRIKYU_ELEC_STOP_BCA
-TexSeqFile data_ov070_021235ec(0x02b4); // BIRIKYU_ELEC_BTP
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daBrq_c_AssetId {
+    ASSET_BIRIKYU_BMD = 0x02b1,
+    ASSET_BIRIKYU_ELEC_BCA = 0x02b2,
+    ASSET_BIRIKYU_ELEC_BMD = 0x02b3,
+    ASSET_BIRIKYU_ELEC_BTP = 0x02b4,
+    ASSET_BIRIKYU_ELEC_STOP_BCA = 0x02b5
+};
+
+ModelFile gBirikyuModelFile(ASSET_BIRIKYU_BMD);
+ModelFile gBirikyuElecModelFile(ASSET_BIRIKYU_ELEC_BMD);
+AnimFile gBirikyuElecAnimationFile(ASSET_BIRIKYU_ELEC_BCA);
+AnimFile gBirikyuElecStopAnimationFile(ASSET_BIRIKYU_ELEC_STOP_BCA);
+TexSeqFile gBirikyuElecTextureSequenceFile(ASSET_BIRIKYU_ELEC_BTP);
 
 /* Retail stores the six member-pointer constants in .data.brqPmf.
  * Definition order is the initializer's copy order; the manifest reorders
  * the equal-sized .data sections to address order. */
-daBrq_c::State data_ov070_02123668[3] = {
+daBrq_c::State sBrqStates[3] = {
     {&daBrq_c::EnterCooldownState, &daBrq_c::UpdateCooldownState},
     {&daBrq_c::EnterActiveState, &daBrq_c::UpdateActiveState},
     {&daBrq_c::EnterDefeatedState, &daBrq_c::UpdateDefeatedState},
 };
 
-Vector3 data_ov070_0212365c(0, -0x28000, 0);
+Vector3 sBrqCylinderOffset(0, -0x28000, 0);
 
 /* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
  * ROM materialize 0/1 before testing it. */
@@ -76,13 +72,13 @@ extern "C" SpawnInfo<daBrq_c> g_profile_BIRIKYU = {
 
 /* The BTA's texture-SRT keys: one scale, one translation, sixty rotation
  * keys and the single material record that names its target. */
-extern const fx32 data_ov070_02122244[1] = {0x1000};
-extern const fx32 data_ov070_02122248[1] = {0};
-extern char data_ov070_021231e4[16];
-extern const BTAMaterialRecord data_ov070_0212224c[1] = {
-    {0xffff, 0, (char *)data_ov070_021231e4, {1, 0}, {1, 0}, {60, 0}, {1, 0}, {1, 0}},
+extern const fx32 sBrqElecTexScaleKeys[1] = {0x1000};
+extern const fx32 sBrqElecTexTranslationKeys[1] = {0};
+extern char sBrqElecTexMaterialName[16];
+extern const BTAMaterialRecord sBrqElecTexMaterials[1] = {
+    {0xffff, 0, (char *)sBrqElecTexMaterialName, {1, 0}, {1, 0}, {60, 0}, {1, 0}, {1, 0}},
 };
-extern const u16 data_ov070_02122268[60] = {
+extern const u16 sBrqElecTexRotationKeys[60] = {
     0x0044, 0x0089, 0x00cd, 0x0111, 0x0155, 0x019a, 0x01de, 0x0222, 0x0266, 0x02ab, 0x02ef, 0x0333,
     0x0377, 0x03bc, 0x0400, 0x0444, 0x0489, 0x04cd, 0x0511, 0x0555, 0x059a, 0x05de, 0x0622, 0x0666,
     0x06ab, 0x06ef, 0x0733, 0x0777, 0x07bc, 0x0800, 0xf844, 0xf889, 0xf8cd, 0xf911, 0xf955, 0xf99a,
@@ -90,41 +86,41 @@ extern const u16 data_ov070_02122268[60] = {
     0xfd11, 0xfd55, 0xfd9a, 0xfdde, 0xfe22, 0xfe66, 0xfeab, 0xfeef, 0xff33, 0xff77, 0xffbc, 0x0000,
 };
 
-extern SharedFilePtr *const data_ov070_021222e0[2] = {
-    &data_ov070_021235f4,
-    &data_ov070_0212360c,
+extern SharedFilePtr *const sBrqAnimFiles[2] = {
+    &gBirikyuElecAnimationFile,
+    &gBirikyuElecStopAnimationFile,
 };
-extern char data_ov070_021231e4[16] = "mat_bilikyu2";
+extern char sBrqElecTexMaterialName[16] = "mat_bilikyu2";
 /* The BTA template Prepare rebases and resolves against the model. */
-BTA_File data_ov070_021231f4 = {
+BTA_File sBrqElecTexAnimation = {
     60,
     0,
-    (fx32 *)data_ov070_02122244,
-    (u16 *)data_ov070_02122268,
-    (fx32 *)data_ov070_02122248,
+    (fx32 *)sBrqElecTexScaleKeys,
+    (u16 *)sBrqElecTexRotationKeys,
+    (fx32 *)sBrqElecTexTranslationKeys,
     1,
     0,
-    (BTAMaterialRecord *)data_ov070_0212224c,
+    (BTAMaterialRecord *)sBrqElecTexMaterials,
 };
 
 int daBrq_c::InitResources() {
     BMD_File *bmd;
-    bmd = dExtSimpleModel_c::LoadFile(data_ov070_021235fc);
+    bmd = dExtSimpleModel_c::LoadFile(gBirikyuModelFile);
     mAnmModel.SetFile(bmd, 1, 1);
-    bmd = dExtSimpleModel_c::LoadFile(data_ov070_02123604);
+    bmd = dExtSimpleModel_c::LoadFile(gBirikyuElecModelFile);
     mModel.SetFile(bmd, 1, 1);
 
     int i;
     for (i = 0; i < 2; i++) {
-        dExtFrameCtrl_c::LoadFile(*data_ov070_021222e0[i]);
+        dExtFrameCtrl_c::LoadFile(*sBrqAnimFiles[i]);
     }
 
-    BMD_File *bmd2 = (BMD_File *)data_ov070_02123604.filePtr;
-    BTP_File *btp = dExtAnmTexPat_c::LoadFile(data_ov070_021235ec);
+    BMD_File *bmd2 = (BMD_File *)gBirikyuElecModelFile.filePtr;
+    BTP_File *btp = dExtAnmTexPat_c::LoadFile(gBirikyuElecTextureSequenceFile);
     dExtAnmTexPat_c::Prepare(*bmd2, *btp);
 
-    bmd2 = (BMD_File *)data_ov070_02123604.filePtr;
-    dExtAnmTexSRT_c::Prepare(*bmd2, data_ov070_021231f4);
+    bmd2 = (BMD_File *)gBirikyuElecModelFile.filePtr;
+    dExtAnmTexSRT_c::Prepare(*bmd2, sBrqElecTexAnimation);
 
     if (!mShadowModel.InitCylinder())
         return 0;
@@ -135,7 +131,7 @@ int daBrq_c::InitResources() {
         SetRanges(0, 0x2c1000, 0x1000000, 0xa28000);
     }
 
-    mdCcAcPos_c.Init(this, data_ov070_0212365c, 0x2d000, 0x50000, 0x200002, 0x8000);
+    mdCcAcPos_c.Init(this, sBrqCylinderOffset, 0x2d000, 0x50000, 0x200002, 0x8000);
     mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
 
     mVertAccel = 0;
@@ -150,7 +146,7 @@ int daBrq_c::InitResources() {
 
 int daBrq_c::Behavior() {
     UpdateState();
-    mCylinderOffset.y += data_ov070_0212365c.y;
+    mCylinderOffset.y += sBrqCylinderOffset.y;
     mdCcAcPos_c.SetPosRelativeToActor(mCylinderOffset);
     mdCcAcPos_c.Clear();
     mdCcAcPos_c.Update();
@@ -173,21 +169,21 @@ int daBrq_c::Render() {
 void daBrq_c::OnPendingDestroy() {}
 
 int daBrq_c::CleanupResources() {
-    data_ov070_021235fc.Release();
-    data_ov070_02123604.Release();
+    gBirikyuModelFile.Release();
+    gBirikyuElecModelFile.Release();
 
     int i = 0;
     do {
-        data_ov070_021222e0[i]->Release();
+        sBrqAnimFiles[i]->Release();
         i++;
     } while (i < 2);
 
-    data_ov070_021235ec.Release();
+    gBirikyuElecTextureSequenceFile.Release();
     return 1;
 }
 
 void daBrq_c::SetState(s32 state) {
-    mStateHandlers = &data_ov070_02123668[state];
+    mStateHandlers = &sBrqStates[state];
     EnterState();
 }
 
@@ -202,7 +198,7 @@ void daBrq_c::UpdateState() {
 }
 
 s32 daBrq_c::EnterCooldownState() {
-    mAnmModel.SetAnim((BCA_File *)data_ov070_0212360c.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mStateTimer = 60;
     mState = 0;
     return 1;
@@ -218,11 +214,11 @@ s32 daBrq_c::UpdateCooldownState() {
 }
 
 s32 daBrq_c::EnterActiveState() {
-    mAnmModel.SetAnim((BCA_File *)data_ov070_021235f4.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)data_ov070_021235ec.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gBirikyuElecTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mTextureSequence.speed = 0x1000;
-    mTextureTransformer.SetFile(data_ov070_021231f4, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sBrqElecTexAnimation, 0, 0x1000, 0);
     mTextureTransformer.speed = 0x2000;
     mStateTimer = 15;
     mTurnSpeed = 0;
@@ -285,15 +281,13 @@ s32 daBrq_c::EnterDefeatedState() {
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mStateTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)data_ov070_0212360c.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y, mPos.z);
     mState = 2;
     return 1;
 }
 
-/* The ROM calls the interworking veneer at 0x02038420, not the direct
- * dBgCh_Actr::UpdateDiscreteNoLava body at 0x02037024. */
 
 s32 daBrq_c::UpdateDefeatedState() {
     mAngle.x = (mAngle.x - 0x1000);

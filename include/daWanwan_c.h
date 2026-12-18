@@ -41,7 +41,7 @@ struct daWanwan_c : dEnemyBase_c {
     u8  pad_606[2];
     s32 mStumpUniqueID;     /* 0x608 -- STUMP (0x1b) spawned by InitResources */
     s32 mFenceUniqueID;     /* 0x60c -- CHAIN_CHOMP_FENCE (0x29), found by Behavior */
-    s32 mState;             /* 0x610 -- index into data_ov014_0211476c; SetState stores it */
+    s32 mState;             /* 0x610 -- index into sWanwanStates; SetState stores it */
     u8  pad_614[4];
     s32 mReleaseSpeed;      /* 0x618 -- release step 6 approach speed */
     u8 mIsOnGround;         /* 0x61c -- set when mPos.y was clamped to the rest height */

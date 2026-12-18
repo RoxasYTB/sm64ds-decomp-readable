@@ -40,7 +40,7 @@ _ZN17daWater_Suikomi_c12CheckContactEv kind:function(arm,size=0x30) addr:0x02112
 _ZN17daWater_Suikomi_c6State0Ev kind:function(arm,size=0x1c) addr:0x021122b0
 _ZN17daWater_Suikomi_c10InitState0Ev kind:function(arm,size=0x8) addr:0x021122cc
 _ZN17daWater_Suikomi_c8SetStateEPNS_5StateE kind:function(arm,size=0x50) addr:0x021122d4
-_ZN17daWater_Suikomi_c19func_ov026_02112324Ev kind:function(arm,size=0x4) addr:0x02112324
+_ZN17daWater_Suikomi_c16EmptySuikomiStepEv kind:function(arm,size=0x4) addr:0x02112324
 _ZN17daWater_Suikomi_c16CleanupResourcesEv kind:function(arm,size=0x8) addr:0x02112328
 _ZN17daWater_Suikomi_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x02112330
 _ZN17daWater_Suikomi_c6RenderEv kind:function(arm,size=0x8) addr:0x02112334
@@ -227,5 +227,5 @@ gWaterTatumakiModelFile kind:bss addr:0x02113f0c
 @743 kind:bss addr:0x02113f20
 sSpinState kind:bss addr:0x02113f2c
 sDragState kind:bss addr:0x02113f3c
-data_ov026_02113f4c kind:bss addr:0x02113f4c
-data_ov026_02113f58 kind:bss addr:0x02113f58
+sSuikomiColliderOffset kind:bss addr:0x02113f4c
+sSuikomiState kind:bss addr:0x02113f58

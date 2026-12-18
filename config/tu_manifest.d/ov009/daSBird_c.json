@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "class label(s): daSBird_c",
     "linker run 0x021111a0..0x02111a70, 13 functions: D1/D0 (key-function destructor), AttachToLeader, StateFly, StateLaunchFlock, StateWaitForPlayer, StateSpawnFlock, the five actor virtuals and the factory, contiguous in .text with d_a_obj_mc_water.cpp starting at 0x02111a70",
-    "membership: the four state bodies are the four records of the data_ov009_02113c48 PMF table (.data 0x02113914 / 0x0211390c / 0x021138fc / 0x02113904, each {code address, 0}); AttachToLeader is what the two spawn loops call on each spawned daSBird_c (profile SBIRD, actor id 0x157)",
+    "membership: the four state bodies are the four records of the sSBirdStates PMF table (.data 0x02113914 / 0x0211390c / 0x021138fc / 0x02113904, each {code address, 0}); AttachToLeader is what the two spawn loops call on each spawned daSBird_c (profile SBIRD, actor id 0x157)",
     "FOLD. Formerly two TUs (ov009/daSBird_c_head 0x021111a0..0x0211145c, text-only, and this one 0x021115d8..0x02111a70) around func_ov009_0211145c, which was kept as a one-function free routine. Its descriptor is the same {code address, 0} shape as the other three records, i.e. a non-virtual member-function pointer, so it is daSBird_c::StateLaunchFlock and the run is one TU. Under `#pragma defer_codegen off` the file is written ROM-ascending; the destructor comes out D1, D0, then a homeless D2 (deadstrip)."
   ],
   "sections": [
@@ -133,7 +133,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov009_021138fc",
+      "symbol": "sStateLaunchFlockPmf",
       "address": "0x021138fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -240,14 +240,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov009_02113c20",
+      "symbol": "gBirdModelFile",
       "address": "0x02113c20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 1080"
     },
     {
-      "symbol": "data_ov009_02113c28",
+      "symbol": "gBirdFlyAnimationFile",
       "address": "0x02113c28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -268,7 +268,7 @@
       "evidence": "compiler-local animation registration node; the initializer registers the animation destructor here"
     },
     {
-      "symbol": "data_ov009_02113c48",
+      "symbol": "sSBirdStates",
       "address": "0x02113c48",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -576,7 +576,7 @@
       "evidence": "compiler-local state 1 descriptor is a configured initializer relocation destination at 0x0211390c"
     },
     {
-      "symbol": "data_ov009_021138fc",
+      "symbol": "sStateLaunchFlockPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local state 2 descriptor is a configured initializer relocation destination at 0x021138fc"
@@ -646,7 +646,7 @@
       "source": "0x021124f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113c20",
+      "symbol": "gBirdModelFile",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113c20"
@@ -676,7 +676,7 @@
       "source": "0x02112500",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113c28",
+      "symbol": "gBirdFlyAnimationFile",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113c28"
@@ -726,7 +726,7 @@
       "source": "0x02112518",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_021138fc",
+      "symbol": "sStateLaunchFlockPmf",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x021138fc"
@@ -746,7 +746,7 @@
       "source": "0x02112520",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113c48",
+      "symbol": "sSBirdStates",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113c48"
@@ -815,7 +815,7 @@
     },
     {
       "from": "@519",
-      "to": "data_ov009_021138fc",
+      "to": "sStateLaunchFlockPmf",
       "evidence": "compiler temp: state 2 descriptor (StateLaunchFlock), formerly a named definition; re-keyed by relocation target after the daSBird_c fold (one TU, defer_codegen off) Re-keyed from @366 to @374 when Re-keyed when fx_trig.h was included for StateFly's FX_CosIdx/FX_SinIdx (#821).. Re-keyed from @374 to @357 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @357 to @498 when the TU included daPly_c.h to read the ClosestPlayer result's mPos, and an int[3] scratch became a Vector3 local (measured from the compiled object: same section, size and order). Re-keyed from @498 to @535 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @535 to @547 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @547 to @552 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @552 to @550 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @550 to @552 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @552 to @550 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @550 to @556 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @556 to @519 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {

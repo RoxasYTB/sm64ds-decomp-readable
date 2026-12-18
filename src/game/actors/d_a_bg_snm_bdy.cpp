@@ -14,9 +14,9 @@
  * away from the camera, then respawns there in State0.
  *
  * ov072 is BABY_PENGUIN / BIG_SNOWMAN / SNOWMAN_HEAD / SNOWMAN_BODY. RTTI
- * ov072:0x0212278c names this class; the class run is 0x0211f000..0x0211fedc
- * (28 functions), and the factory at 0x0211fedc allocates exactly
- * sizeof(daBgSnmBdy_c) and ends at the next class's D1 at 0x0211ff34.
+ * names this class; the class run is daBgSnmBdy_c..daBgSnmBdy_c_classInit
+ * (28 functions), and the factory at daBgSnmBdy_c_classInit allocates exactly
+ * sizeof(daBgSnmBdy_c) and ends at the next class's D1.
  *
  * Source is highest-ROM-address first: mwccarm emits ordinary sections in
  * reverse, so the factory leads and the inline destructor, declared last on
@@ -27,17 +27,17 @@
  * deslop leftovers:
  * - daPly_c::Hurt (HurtPlayer): not declared on daPly_c.h.
  * - dBgCh_Actr_UpdateContinuous_Veneer (UpdateGroundCollision): retail
- *   bl is 0x020383fc, the veneer, not UpdateContinuous at 0x020366b4.
+ *   bl goes to the arm9 veneer, not to UpdateContinuous itself.
  * - GetFloorResult returns an existing polygon through void *. The local
  *   cast names that borrowed dBgPi and accesses its real surface member.
  * - dBgCh_Actr::SetRadius / SetHeight (InitState0, State2) are out of
  *   line. Direct stores to mRadius / mHeight on State2 are 0x1a8 -> 0x1a0
  *   (2 words) and drop those bls.
- * - func_0201267c (State3): Sound::Play(3, id, pos) at 0x0201267c.
- *   Sound::PlayBank3 is the twin at 0x02012664, a different function.
+ * - func_0201267c (State3): Sound::Play(3, id, pos).
+ *   Sound::PlayBank3 is the twin, a different function.
  * - gBgSnmBdyModelFile, gBgSnmBdyStates, gBgSnmBdyReachPoint and
  *   gBgSnmBdyLandingPoint are descriptive names. Defining them here makes
- *   mwcc emit the retail initializer (0x02122018) itself.
+ *   mwcc emit the retail initializer itself.
  * - Vec3_Dist, Vec3_HorzDist and Vec3_HorzAngle are declared here on
  *   const void *, so their calls take the address of the X field.
  *

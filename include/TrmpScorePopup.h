@@ -12,7 +12,7 @@
  * step. The name is coined; no RTTI names it.
  *
  * The constructor and destructor are the class's own and empty, out of line in
- * src/minigames/d_s_mg_trampoline.cpp (ROM 0x021225a8 and 0x02120938); both
+ * src/minigames/d_s_mg_trampoline.cpp; both
  * scenes hand them to the array helpers. InitPool, Link and Unlink are methods;
  * Spawn, ClearAll, UpdateAll and DrawAll stay free over the live list. */
 struct TrmpScorePopup {

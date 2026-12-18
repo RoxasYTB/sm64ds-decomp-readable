@@ -50,7 +50,7 @@ struct daOwl_c : dEnemyBase_c {
     /* What mCurrentState points at: two pointers to member function, run by
        ChangeState (enter, once, on entry) and Behavior (main, every
        frame). ov094's __sinit copies each state from a pair of PMF constants
-       in .data into data_ov094_02136b30..02136b70. */
+       in .data into sOwlReturnState..02136b70. */
     struct State {
         int (daOwl_c::*mEnter)();   /* 0x00 */
         int (daOwl_c::*mMain)();    /* 0x08 */

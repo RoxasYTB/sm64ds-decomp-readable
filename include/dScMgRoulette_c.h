@@ -3,13 +3,6 @@
  * the racers on the tile it stops on pay out. Child of dScMgSingle3DBase_c,
  * size 0x5400.
  *
- * RTTI: dScMgRoulette_c : dScMgSingle3DBase_c (tools/rtti_extract.py).
- * Factory dScMgRoulette_c_classInit; historical alias MgMushroomRoulette_Spawn.
- * ROM: D1 0x0210788c below D0 0x02107920, no D2; out of line would emit
- * D2, D0, D1. InitResources is then the first declared non-inline virtual,
- * so it is the key function; this TU licenses _ZTV/_ZTI/_ZTS in
- * compiler_only_output.
- *
  * The destructor is inline and declared first, so D1 comes out before D0
  * and no D2 is emitted. Its body is empty: the compiler tears the members
  * down in reverse declaration order (mBoard's ball and wheel, the racer
@@ -28,8 +21,8 @@
 
 /* One racer the dealer hands out, 0x34 bytes; the scene holds five at
  * 0x51a8. The name is coined: the record has no vtable, so no RTTI names it.
- * Its constructor (ov006 0x0210a4ac, in d_s_mg_roulette.cpp) and destructor
- * (0x021079c8, in d_s_mg_roulette_methods.cpp) are both empty, and both are
+ * Its constructor and destructor
+ * are both empty, and both are
  * out of line: the scene builds and tears down the array through
  * __cxa_vec_ctor / __cxa_vec_cleanup, which take their addresses.
  * pos slides toward target by step. state: 0 handled with 3,
@@ -105,9 +98,9 @@ struct dScMgRoulette_c : dScMgSingle3DBase_c {
        table stays the base's width and no field moves. Declared AFTER the
        destructor so the destructor is still the first virtual declared. */
     virtual s32 InitResources();     /* slot 0 -- src/minigames/d_s_mg_roulette_methods.cpp */
-    virtual s32 CleanupResources();  /* slot 3 -- ov006 0x0210980c */
-    virtual s32 Behavior();          /* slot 6 -- ov006 0x02109aac */
-    virtual s32 Render();            /* slot 9 -- ov006 0x02109834 */
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void StartRound(int arg);               /* slot 18 */
     virtual int  CanEndState(int mode);              /* slot 19 */
 
@@ -117,7 +110,7 @@ struct dScMgRoulette_c : dScMgSingle3DBase_c {
     RouletteBoard mBoard;     /* 0x530c */
     s32   unk_53e0;        /* 0x53e0 -- reset to 0x100; not read in this TU */
     s16 mCameraPreset;     /* 0x53e4 -- Render copies row n of the camera
-                                tables (data_ov006_0213e34c / _0213e370 at stride
+                                tables (sRouletteCameraPresetPosX / _0213e370 at stride
                                 0xc, and _0213e2e0 for the angle) into
                                 mCamera's mPos/mLookAt/mFovAngle, then calls
                                 Camera_UpdateMatrices. 0 leaves the camera alone */

@@ -1,15 +1,9 @@
-/* class dScMgFlower_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgFlower_c : dScMgSingle3DBase_c, single edge, offset 0
- * (build/rtti.json). Its own vtable sits at ov006:0x02140140; the RTTI
- * pointer one word below it is _ZTI13dScMgFlower_c, which is what ties
- * that table to this class rather than to a neighbour.
- *
- * SIZE 0x5ff8, from the factory's own `_ZN7fBase_cnwEm(0x5ff8)`
+/* SIZE 0x5ff8, from the factory's own `_ZN7fBase_cnwEm(0x5ff8)`
  * (dScMgFlower_c_classInit, at the end of src/minigames/d_s_mg_flower.cpp).
  *
  * FACTORY AND DESTRUCTOR AGREE MEMBER FOR MEMBER. The factory builds
  * mPetals at 0x4f38 (0x16 elements of 0x20, with Petal's own constructor)
- * and then mFace at 0x51f8 (FlowerFace's constructor, ov006 0x020c3f54);
+ * and then mFace at 0x51f8;
  * the destructor destroys mFace first, then mPetals. Both are members, so
  * the compiler does it, and nothing is left over either way.
  *
@@ -30,32 +24,6 @@
  * slice's own siblings -- so the width and signedness in dScMgBase_c.h are
  * taken from that class's OWN render path instead. See its note.
  *
- * THE DESTRUCTOR STAYS DECLARED OUT OF LINE, AND THE MEASUREMENT THAT SETTLES
- * IT IS NOT THE ONE THE SIBLING CLASSES RECORD. ov006 puts D1 at 0x0212a554
- * BELOW D0 at 0x0212a5c8 and carries no D2 anywhere. include/dScMgRoulette_c.h
- * reports that only an INLINE, in-class destructor reaches that order, because
- * an out-of-line one emits D2, D0, D1. That holds under mwccarm's default
- * deferred code generation, which is the regime every one of those siblings
- * compiles in. This file's translation unit does not: it needs
- * `#pragma defer_codegen off` for an optimisation bracket to bind to a single
- * member (see src/minigames/d_s_mg_flower.cpp), and with deferral off the variant
- * group emits D1, D0, D2 instead. Four verify rounds, each the whole TU:
- *   (a) inline destructor, deferred, members in descending ROM order
- *                          -> 8/9, section order correct, Behavior cannot match
- *   (b) inline destructor, deferral off, ascending order
- *                          -> 9/9 bytes, but D1/D0 emit LAST, after the vtable,
- *                             so the linked range cannot be reproduced
- *   (c) out-of-line destructor, deferral off, ascending order
- *                          -> 9/9 bytes AND all nine in ROM-ascending section
- *                             order; D1 and D0 lead the object, exactly as the
- *                             cartridge has them
- *   (d) the same as (c) but with the bracket removed
- *                          -> the bracketed member regresses, so the bracket,
- *                             and therefore `defer_codegen off`, is load-bearing
- * (c) is what ships. The two legacy shards each carried an out-of-line copy of
- * the same body; both are absorbed into src/minigames/d_s_mg_flower.cpp and the
- * single definition lives there.
- *
  * THE D2 THE ROM DOES NOT HAVE IS NOT A CONTRADICTION -- IT IS THE REASON.
  * mwccarm emits _ZN13dScMgFlower_cD2Ev, but D1 and D0 reproduce the cartridge
  * with the body inlined rather than chained, so nothing references it, and
@@ -73,10 +41,6 @@
  *
  * No separate operator delete is needed -- dScMgBase_c, two levels up,
  * already provides one.
- *
- * SM64DS RTTI names the implementation dScMgFlower_c. The reconstructed factory
- * dScMgFlower_c_classInit (historical alias func_ov006_0212b7f8) installs this class's
- * cartridge vtable for the MG_FLOWER registry profile.
  */
 #ifndef DSCMGFLOWER_C_H
 #define DSCMGFLOWER_C_H
@@ -99,14 +63,7 @@ struct dScMgFlower_c : dScMgSingle3DBase_c {
        0x51f8 object. */
     dScMgFlower_c();
 
-    /* THIS CLASS'S OWN OVERRIDES ARE SLOTS 0, 6 AND 9 -- AND ONLY THOSE. Four
-       further addresses used to carry `recovered name: dScMgFlower_c_*` comments
-       (AfterInitResources, AfterCleanupResources, BeforeBehavior, BeforeRender);
-       all four are dScMgSingle3DBase_c's own, one level up, and commit 4f7406b9c
-       moved them there. Flower merely inherits them. The three below are the
-       slots where the ROM's own table really does differ from its parent's.
-
-       Spelled WITHOUT the `virtual` keyword, the way include/daObjMarioCap_c.h
+    /*       Spelled WITHOUT the `virtual` keyword, the way include/daObjMarioCap_c.h
        and include/daObjRc_Dorifu_c.h spell theirs -- an override of a virtual an
        ancestor already declares is implicitly virtual either way, so each reuses
        an existing slot and adds no field, and the 0x5ff8 assert below still
@@ -123,7 +80,7 @@ struct dScMgFlower_c : dScMgSingle3DBase_c {
     void DealPetals();   /* round setup / restart */
 
     /* The petal record. Its constructor and destructor are empty and out of
-       line (ov006 0x0212b88c and 0x0212a650): the scene's constructor and
+       line: the scene's constructor and
        destructor run them over mPetals through __cxa_vec_ctor and
        __cxa_vec_cleanup. */
     struct Petal {

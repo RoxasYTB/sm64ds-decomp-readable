@@ -171,21 +171,21 @@
   ],
   "data": [
     {
-      "symbol": "data_ov091_02134e44",
+      "symbol": "sStateForwardPmf",
       "address": "0x02134e44",
       "size": "0x8",
       "binding": "STB_LOCAL",
       "evidence": "compiler temporary for the state table's StateForward pointer-to-member (state 1); the initializer copies it into gLinelift2StateFuncs[1]"
     },
     {
-      "symbol": "data_ov091_02134e4c",
+      "symbol": "sStateReturnPmf",
       "address": "0x02134e4c",
       "size": "0x8",
       "binding": "STB_LOCAL",
       "evidence": "compiler temporary for the state table's StateReturn pointer-to-member (state 2); the initializer copies it into gLinelift2StateFuncs[2]"
     },
     {
-      "symbol": "data_ov091_02134e54",
+      "symbol": "sLinelift2StateWaitPmf",
       "address": "0x02134e54",
       "size": "0x8",
       "binding": "STB_LOCAL",
@@ -341,17 +341,17 @@
     },
     {
       "from": "@468",
-      "to": "data_ov091_02134e54",
+      "to": "sLinelift2StateWaitPmf",
       "evidence": "StateWait pointer-to-member constant (the initializer's first table copy source); ov100 already defines a global @485 Re-keyed from @482 to @460 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @460 to @468 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @468 to @502 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @502 to @504 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @504 to @501 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @501 to @499 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @499 to @505 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @505 to @468 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@470",
-      "to": "data_ov091_02134e44",
+      "to": "sStateForwardPmf",
       "evidence": "StateForward pointer-to-member constant (second table copy source); ov100 already defines a global @487 Re-keyed from @484 to @462 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @462 to @470 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @470 to @504 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @504 to @506 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @506 to @503 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @503 to @501 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @501 to @507 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @507 to @470 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@472",
-      "to": "data_ov091_02134e4c",
+      "to": "sStateReturnPmf",
       "evidence": "StateReturn pointer-to-member constant (third table copy source); ov100 already defines a global @489 Re-keyed from @486 to @464 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @464 to @472 when the TU took NitroSDK's FX_SinIdx/FX_CosIdx from nitro/fx/fx_trig.h (measured from the compiled object). Re-keyed from @472 to @506 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @506 to @508 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @508 to @505 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @505 to @503 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @503 to @509 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @509 to @472 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -551,7 +551,7 @@
       "source": "0x021346dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02134e54",
+      "symbol": "sLinelift2StateWaitPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02134e54"
@@ -561,7 +561,7 @@
       "source": "0x021346e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02134e44",
+      "symbol": "sStateForwardPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02134e44"
@@ -571,7 +571,7 @@
       "source": "0x021346e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02134e4c",
+      "symbol": "sStateReturnPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02134e4c"

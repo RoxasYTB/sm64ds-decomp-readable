@@ -150,28 +150,28 @@
   ],
   "data": [
     {
-      "symbol": "data_ov064_0211be90",
+      "symbol": "sExecuteFountainPmf",
       "address": "0x0211be90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for ExecuteFountain; __sinit copies it into the fountain state's execute slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov064_0211be98",
+      "symbol": "sExecuteJumpPmf",
       "address": "0x0211be98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for ExecuteJump; __sinit copies it into the jumping state's execute slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov064_0211bea0",
+      "symbol": "sEnterFountainPmf",
       "address": "0x0211bea0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for EnterFountain; __sinit copies it into the fountain state's enter slot. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov064_0211bea8",
+      "symbol": "sEnterJumpPmf",
       "address": "0x0211bea8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -180,14 +180,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov064_0211c7b8",
+      "symbol": "sFountainState",
       "address": "0x0211c7b8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "fountain state table; two pointer-to-member pairs copied from 0x0211bea0 and 0x0211be90"
     },
     {
-      "symbol": "data_ov064_0211c7c8",
+      "symbol": "sJumpState",
       "address": "0x0211c7c8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -543,25 +543,25 @@
       "evidence": "mwcc emits this local; DSD needs a global symbol at the retail address"
     },
     {
-      "symbol": "data_ov064_0211be90",
+      "symbol": "sExecuteFountainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ExecuteFountain member-pointer constant local; the configured symbol is the global relocation destination at 0x0211be90"
     },
     {
-      "symbol": "data_ov064_0211be98",
+      "symbol": "sExecuteJumpPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ExecuteJump member-pointer constant local; the configured symbol is the global relocation destination at 0x0211be98"
     },
     {
-      "symbol": "data_ov064_0211bea0",
+      "symbol": "sEnterFountainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterFountain member-pointer constant local; the configured symbol is the global relocation destination at 0x0211bea0"
     },
     {
-      "symbol": "data_ov064_0211bea8",
+      "symbol": "sEnterJumpPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterJump member-pointer constant local; the configured symbol is the global relocation destination at 0x0211bea8"
@@ -570,23 +570,23 @@
   "defined_symbol_renames": [
     {
       "from": "@616",
-      "to": "data_ov064_0211be90",
-      "evidence": "compiler temp for the ExecuteFountain member pointer; retail names that .data constant data_ov064_0211be90 Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sExecuteFountainPmf",
+      "evidence": "compiler temp for the ExecuteFountain member pointer; retail names that .data constant sExecuteFountainPmf Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@620",
-      "to": "data_ov064_0211be98",
-      "evidence": "compiler temp for the ExecuteJump member pointer; retail names that .data constant data_ov064_0211be98 Re-keyed from @657 to @620 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sExecuteJumpPmf",
+      "evidence": "compiler temp for the ExecuteJump member pointer; retail names that .data constant sExecuteJumpPmf Re-keyed from @657 to @620 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@614",
-      "to": "data_ov064_0211bea0",
-      "evidence": "compiler temp for the EnterFountain member pointer; retail names that .data constant data_ov064_0211bea0 Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterFountainPmf",
+      "evidence": "compiler temp for the EnterFountain member pointer; retail names that .data constant sEnterFountainPmf Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@618",
-      "to": "data_ov064_0211bea8",
-      "evidence": "compiler temp for the EnterJump member pointer; retail names that .data constant data_ov064_0211bea8 Re-keyed from @655 to @618 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterJumpPmf",
+      "evidence": "compiler temp for the EnterJump member pointer; retail names that .data constant sEnterJumpPmf Re-keyed from @655 to @618 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "relocations": [
@@ -595,7 +595,7 @@
       "source": "0x0211b1bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bea0",
+      "symbol": "sEnterFountainPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bea0"
@@ -605,7 +605,7 @@
       "source": "0x0211b1c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211be90",
+      "symbol": "sExecuteFountainPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211be90"
@@ -615,7 +615,7 @@
       "source": "0x0211b1c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bea8",
+      "symbol": "sEnterJumpPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bea8"
@@ -625,7 +625,7 @@
       "source": "0x0211b1c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211be98",
+      "symbol": "sExecuteJumpPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211be98"
@@ -635,7 +635,7 @@
       "source": "0x0211b1cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c7b8",
+      "symbol": "sFountainState",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c7b8"
@@ -645,7 +645,7 @@
       "source": "0x0211b1d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c7c8",
+      "symbol": "sJumpState",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c7c8"

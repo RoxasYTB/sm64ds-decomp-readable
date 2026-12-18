@@ -2,8 +2,8 @@
 /* DONKAKU / Grindel, the sliding crusher leaf of daDsnBase_c (sibling
  * daDsn_c / Thwomp). Overlay actor 162. daDgr_c in this overlay is DONGURU.
  *
- * ~daDkk_c() is inline in daDkk_c.h, which emits D1 0x021118c8 then D0
- * 0x02111928. InitResources is the key function. Definitions run from the
+ * ~daDkk_c() is inline in daDkk_c.h, which emits D1 daDkk_c then D0
+ * daDkk_c. InitResources is the key function. Definitions run from the
  * highest address back, which is the order this compiler emits.
  */
 // Kept shapes (each alternative was measured against the ROM):
@@ -18,7 +18,7 @@
 //   writing the near point first, shrinks the function.
 // - States 0..4 and the shadow/egg tail are daDsnBase_c's members
 //   (src/game/actors/d_a_dsn_base.cpp).
-// - data_ov025_02113814 is the file-table handle. g_profile_DONKAKU stays
+// - sDonkakuFileTable is the file-table handle. g_profile_DONKAKU stays
 //   overlay data.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -37,7 +37,7 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 
 /* Grindel's file table (daDsnBase_c.h); overlay .data owns the bytes.
  * Sound.h declares func_0201267c. */
-extern DsnBaseFileTable data_ov025_02113814;
+extern DsnBaseFileTable sDonkakuFileTable;
 
 /* DONKAKU factory. The `new` is the whole body. */
 daDkk_c *daDkk_c_classInit() {
@@ -47,7 +47,7 @@ daDkk_c *daDkk_c_classInit() {
 /* Stores the file table, then either starts already airborne or raycasts
  * up for the ceiling and lowers mRiseY, the top of the rise, under it. */
 int daDkk_c::InitResources() {
-    mFileTable = &data_ov025_02113814;
+    mFileTable = &sDonkakuFileTable;
     int r = Init();
     if (param1 & 1) {
         mState = 6;
@@ -189,6 +189,6 @@ ClsnFile gDonkakuCollisionFile(ASSET_DONKAKU_KCL);
 
 extern CLPS_Block data_ov025_02112d28;
 
-DsnBaseFileTable data_ov025_02113814 = {
+DsnBaseFileTable sDonkakuFileTable = {
     &gDonkakuModelFile, &gDonkakuCollisionFile, &data_ov025_02112d28, 0, 0x1a0000, 0x170000,
 };

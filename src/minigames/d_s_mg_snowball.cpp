@@ -1,15 +1,10 @@
 //cpp
-/* dScMgSnowball_c -- the snowball-rolling minigame scene: 43 functions
- * (.text 0x0212568c..0x0212a554), the destructor, eight virtual overrides, the
+/* dScMgSnowball_c -- the snowball-rolling minigame scene: 43 functions, the destructor, eight virtual overrides, the
  * constructor and the helpers they call, including the per-element helpers for
  * the 0x32-element array at this+0xbe94, and last the factory
- * dScMgSnowball_c_classInit (0x0212a520).
- * The constructor (0x021295ac) and the 18 functions after it were separate
+ * dScMgSnowball_c_classInit.
+ * The constructor and the 18 functions after it were separate
  * one-function files (the constructor through Bit_InitAll).
- *
- * _ZTS15dScMgSnowball_c 0x0213ffdc. _ZTI15dScMgSnowball_c 0x0213ffd0.
- * _ZTV15dScMgSnowball_c 0x0214000c. The destructor is the key function:
- * D1 at 0x0212568c, D0 at 0x0212573c.
  *
  * Functions run in ROM order under `#pragma defer_codegen off`; removing it
  * breaks five functions and the section order. The two bracketed optimizer
@@ -79,9 +74,9 @@ extern void RenderOamBothScreens(void *a, int b, int c, int d, int e, Matrix2x2 
 extern OamAttr *sSnowballBitSprites[];
 extern void func_02012718(int a, int b);
 extern union Matrix4x3 gScratchMtx;
-extern const unsigned char data_ov006_0212f3ac[4] = {1, 2, 0, 0};
-extern const unsigned char data_ov006_0212f3b0[4] = {1, 2, 0, 0};
-extern const int data_ov006_0212f3b4[2] = {1, 2};
+extern const unsigned char sSnowballBitBResumeStates[4] = {1, 2, 0, 0};
+extern const unsigned char sSnowballBitAResumeStates[4] = {1, 2, 0, 0};
+extern const int sSnowballBitKinds[2] = {1, 2};
 extern const u16 sSnowballCourseTiles[33][4] = {
     {0xf200, 0xf200, 0xf200, 0xf200}, {0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1},
     {0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4}, {0xf363, 0xf364, 0xf383, 0xf384},
@@ -1810,7 +1805,7 @@ s32 dScMgSnowball_c::InitResources() {
     G3X_AlphaBlend(true);
     InitialiseVramGlobals();
 
-    mBallBmd = (BMD_File *)Ov004_LoadFileByPath(&data_ov006_021400fc);
+    mBallBmd = (BMD_File *)Ov004_LoadFileByPath(&sSnowballSnowmanHeadBmdPath);
     dExtSimpleModel_c::UpdateFileOffsets(*mBallBmd);
 
     if (!mModel.SetFile(mBallBmd, 1, -1))
@@ -1828,9 +1823,7 @@ s32 dScMgSnowball_c::InitResources() {
 /* Everything but the `= 0` at 0xabf4 is compiler-generated: the base C2, the
    two vptr stores (dScMgSingle3DBase_c's, then this class's own, which lands
    on the cartridge's _ZTV15dScMgSnowball_c), the tracker at 0x471c, mModel,
-   and the three element arrays through __cxa_vec_ctor (mArray1 and mArray2
-   with Vector2's func_0203d738 / Vector2::~Vector2, mSprays with
-   SnowSpray's pair), in the order ~dScMgSnowball_c unwinds them. */
+   and the three element arrays through __cxa_vec_ctor, in the order ~dScMgSnowball_c unwinds them. */
 dScMgSnowball_c::dScMgSnowball_c() : mBallBmd(0) {}
 
 /* SnowSpray's empty inline constructor (dScMgSnowball_c.h), emitted here. */
@@ -1966,7 +1959,7 @@ void dScMgSnowball_c::BitA_StatePause(int i) {
         return;
     }
     mBits[i].vx = 0;
-    mBits[i].driftState = data_ov006_0212f3b0[MgRandom(2)];
+    mBits[i].driftState = sSnowballBitAResumeStates[MgRandom(2)];
     mBits[i].holdTimer = (u8)MgRandom(0x10);
     mBits[i].driftTimer = (u8)(MgRandom(0x40) + 0x60);
 }
@@ -2054,7 +2047,7 @@ void dScMgSnowball_c::BitB_StatePause(int idx) {
     }
     mBits[idx].vx = 0;
     mBits[idx].vy = (MgRandom(32) << 4) + 0x600;
-    mBits[idx].driftState = data_ov006_0212f3ac[MgRandom(2)];
+    mBits[idx].driftState = sSnowballBitBResumeStates[MgRandom(2)];
     mBits[idx].holdTimer = (u8)MgRandom(16);
     mBits[idx].driftTimer = (u8)(MgRandom(0x30) + 0x30);
 }
@@ -2071,7 +2064,7 @@ void dScMgSnowball_c::Bit_PickKind(int idx) {
     int b = 0;
     if (v == 5)
         b = 1;
-    mBits[idx].kind = data_ov006_0212f3b4[b];
+    mBits[idx].kind = sSnowballBitKinds[b];
     mBits[idx].driftState = 0;
 }
 
@@ -2163,8 +2156,6 @@ extern "C" PMF_0212a224 sSnowballBitBStateTable[4] = {
     &dScMgSnowball_c::BitB_StateDriftLeft,
     &dScMgSnowball_c::BitB_StateDriftStop,
 };
-/* Six slots so the symbol runs to the overlay bss end at 0x021430a0.
- * Only the first four are copied from descriptors; the tail stays zero. */
 Entry_02129d94 sSnowballBitAStateTable[6] = {
     {&dScMgSnowball_c::BitA_StatePause},
     {&dScMgSnowball_c::BitA_StateDriftRight},
@@ -2177,12 +2168,6 @@ Entry_02129d94 sSnowballBitStateTable[3] = {
     {&dScMgSnowball_c::Bit_StateFallSlowDown},
 };
 
-/* Reconstructed source-style name: SM64DS proves dScMgSnowball_c through RTTI,
- * allocation size, vtable identity, and the MG_SNOWBALL registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgSnowballSlalom_Spawn.
- * `new` goes through fBase_c's operator new for the 0xc59c bytes and runs
- * the real constructor above on them. */
 dScMgSnowball_c *dScMgSnowball_c_classInit(void) {
     return new dScMgSnowball_c;
 }

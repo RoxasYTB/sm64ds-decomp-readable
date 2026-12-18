@@ -1,11 +1,5 @@
 //cpp
 /* daHanachan_c: the Wiggler (HANACHAN), ov034. Was coined Wiggler.
- *
- * _ZTS12daHanachan_c at 0x02114478, _ZTI at 0x0211445c (base
- * _ZTI12dEnemyBase_c). Vtable address point 0x021144bc. Out-of-line
- * destructor is the key function: D1 0x021111a0, D0 0x021112b0, then a
- * deadstripped D2. .text 0x021111a0..0x02113820, ROM-ascending under
- * defer_codegen off. daHanachan_c_classInit closes ov034's .text.
  */
 /* leftovers:
  * - StateDemoWaitInit, UpdateSegmentModels and InitResources walk
@@ -76,24 +70,24 @@ enum daHanachan_c_AssetId {
 #include "SpawnInfo.h"
 #include "CLPS.h"
 
-extern daHanachan_c::State data_ov034_02114538[];
+extern daHanachan_c::State sHanachanStates[];
 
 extern "C" {
-extern AnimFile *const data_ov034_02113888[];
-extern AnimFile *const data_ov034_0211389c[];
-extern AnimFile *const data_ov034_02113860[];
+extern AnimFile *const sSegmentWalkStartAnims[];
+extern AnimFile *const sSegmentWalkEndAnims[];
+extern AnimFile *const sSegmentWaitAnims[];
 extern int Math_Function_0203b14c(void *base, int a, int b, int c, int d);
-extern const int data_ov034_021138c4[];
-extern const short data_ov034_02113820[];
-extern AnimFile *const data_ov034_021138b0[];
-extern int data_ov034_02114488[];
-extern ModelFile *const data_ov034_02113838[];
-extern TexSeqFile *const data_ov034_0211384c[];
-extern AnimFile *const data_ov034_02113874[];
-extern unsigned char data_ov034_0211433c[];
-extern const s32 data_ov034_021138d8[];
+extern const int sSegmentSpacing[];
+extern const short sTalkMessageIds[];
+extern AnimFile *const sSegmentDamageAnims[];
+extern int sWalkSpeedByIndex[];
+extern ModelFile *const sSegmentModelFiles[];
+extern TexSeqFile *const sSegmentTexSeqFiles[];
+extern AnimFile *const sSegmentWalkAnims[];
+extern unsigned char sDemoWaitTimeByHealth[];
+extern const s32 sSegmentClipRadius[];
 extern int func_020092c4(void *arg0, void *out, void *target);
-extern const u32 data_ov034_02113828[];
+extern const u32 sSegmentParticleIds[];
 extern dCamera_c *gCamera;
 }
 
@@ -107,14 +101,14 @@ void daHanachan_c::StateDamageStartMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)data_ov034_02113888[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, 0x40000000, 0x1000,
                                   0);
     }
     {
         int idx;
         for (idx = 0; idx < 5; idx++) {
             if (mAnmModels[idx].Finished())
-                mAnmModels[idx].SetAnim((BCA_File *)data_ov034_02113874[idx]->filePtr, 0, 0x1000,
+                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, 0, 0x1000,
                                         0);
         }
     }
@@ -123,7 +117,7 @@ void daHanachan_c::StateDamageStartMain() {
         int i;
         flag = 1;
         for (i = 0; i < 5; i++) {
-            if (mAnmModels[i].file != data_ov034_02113874[i]->filePtr)
+            if (mAnmModels[i].file != sSegmentWalkAnims[i]->filePtr)
                 flag = 0;
         }
         if (flag == 1)
@@ -137,8 +131,8 @@ void daHanachan_c::StateDamageStartMain() {
 /* DAMAGE_START entry. */
 void daHanachan_c::StateDamageStartInit() {
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)data_ov034_02113888[0]->filePtr, 0x40000000, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)data_ov034_02113888[1]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, 0x40000000, 0x1000, 0);
 }
 
 /* DAMAGE_WAIT: wait out the timer, then DAMAGE_START. */
@@ -161,14 +155,14 @@ void daHanachan_c::StateDamageStopMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)data_ov034_0211389c[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, 0x40000000, 0x1000,
                                   0);
     }
 
     if (mAnmModels[4].Finished()) {
         int i;
         for (i = 0; i < 5; i++)
-            mAnmModels[i].SetAnim((BCA_File *)data_ov034_02113860[i]->filePtr, 0, 0x1000, 0);
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, 0, 0x1000, 0);
     }
 
     {
@@ -176,7 +170,7 @@ void daHanachan_c::StateDamageStopMain() {
         int i;
         flag = 1;
         for (i = 0; i < 5; i++) {
-            if (mAnmModels[i].file != data_ov034_02113860[i]->filePtr)
+            if (mAnmModels[i].file != sSegmentWaitAnims[i]->filePtr)
                 flag = 0;
         }
         if (flag == 1)
@@ -191,8 +185,8 @@ void daHanachan_c::StateDamageStopMain() {
 /* DAMAGE_STOP entry. */
 void daHanachan_c::StateDamageStopInit() {
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)data_ov034_0211389c[0]->filePtr, 0x40000000, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)data_ov034_0211389c[1]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, 0x40000000, 0x1000, 0);
 }
 
 /* DEAD: poof one segment every five frames while the scales settle, then spawn the star and go to MOVE_START. */
@@ -221,7 +215,7 @@ void daHanachan_c::StateDeadMain() {
             break;
         mSegmentScale[i].z = mSegmentScale[i].x;
         mSegmentScale[i].y = mSegmentScale[i].z;
-        a = Math_Function_0203b14c(&mSegmentSpacing[i], data_ov034_021138c4[i] >> 1, 0x800, 0x20000,
+        a = Math_Function_0203b14c(&mSegmentSpacing[i], sSegmentSpacing[i] >> 1, 0x800, 0x20000,
                                    0x200) &
             0xff;
         b = Math_Function_0203b14c(&mSegmentScale[i], 0x800, 0x800, 0x2000, 0x200) & 0xff;
@@ -275,7 +269,7 @@ void daHanachan_c::StateDamageTalkMain() {
 void daHanachan_c::StateDamageTalkInit() {
     int i;
     for (i = 0; i < 5; i++)
-        mAnmModels[i].SetAnim((BCA_File *)data_ov034_02113860[i]->filePtr, 0, 0x1000, 0);
+        mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, 0, 0x1000, 0);
 }
 
 /* DAMAGE: stop, face the player and start the hurt message, then DAMAGETALK. */
@@ -308,7 +302,7 @@ void daHanachan_c::StateDamageMain() {
         unsigned int idx = (4 - mHealth) & 0xff;
         if (idx >= 4)
             idx = 0;
-        if (!talk->ShowMessage(*this, data_ov034_02113820[idx], &st, 1, 0))
+        if (!talk->ShowMessage(*this, sTalkMessageIds[idx], &st, 1, 0))
             return;
     }
 
@@ -320,7 +314,7 @@ void daHanachan_c::StateDamageMain() {
 void daHanachan_c::StateDamageInit() {
     mParticle = 0;
     for (int i = 0; i < 5; i++) {
-        mAnmModels[i].SetAnim((BCA_File *)data_ov034_021138b0[i]->filePtr, 0x40000000, 0x1000, 0);
+        mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, 0x40000000, 0x1000, 0);
         mdCc_cs1[i].flags |= 4;
     }
     if (mHealth > 1)
@@ -383,7 +377,7 @@ void daHanachan_c::StateMoveMain() {
         unsigned int idx = ((4 - mHealth) & 0xff);
         if (idx >= 4)
             idx = 0;
-        ApproachLinear(mHorzSpeed, data_ov034_02114488[idx], 0x1000);
+        ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[idx], 0x1000);
     }
 
     if (mDefeated != 0)
@@ -406,7 +400,7 @@ void daHanachan_c::StateMoveStartMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)data_ov034_02113888[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, 0x40000000, 0x1000,
                                   0);
     }
 
@@ -414,7 +408,7 @@ void daHanachan_c::StateMoveStartMain() {
         int idx;
         for (idx = 0; idx < 5; idx++) {
             if (mAnmModels[idx].Finished())
-                mAnmModels[idx].SetAnim((BCA_File *)data_ov034_02113874[idx]->filePtr, 0, 0x1000,
+                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, 0, 0x1000,
                                         0);
         }
     }
@@ -425,7 +419,7 @@ void daHanachan_c::StateMoveStartMain() {
         int i;
         flag = 1;
         for (i = 0; i < 5; i++) {
-            if (mAnmModels[i].file != data_ov034_02113874[i]->filePtr)
+            if (mAnmModels[i].file != sSegmentWalkAnims[i]->filePtr)
                 flag = 0;
         }
         if (flag == 1) {
@@ -455,8 +449,8 @@ void daHanachan_c::StateMoveStartInit() {
     for (i = 0; i < 5; i++)
         mdCc_cs1[i].flags &= ~4;
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)data_ov034_02113888[0]->filePtr, 0x40000000, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)data_ov034_02113888[1]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, 0x40000000, 0x1000, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, 0x40000000, 0x1000, 0);
 }
 
 /* MOVE_STOP: when the intro talk ends, start the music and enter MOVE_START. */
@@ -467,20 +461,20 @@ void daHanachan_c::StateMoveStopMain() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
 
     if (mStateTimer == 0) {
-        mAnmModels[0].SetAnim((BCA_File *)data_ov034_0211389c[0]->filePtr, 0x40000000, 0x1000, 0);
-        mAnmModels[1].SetAnim((BCA_File *)data_ov034_0211389c[1]->filePtr, 0x40000000, 0x1000, 0);
+        mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, 0x40000000, 0x1000, 0);
+        mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, 0x40000000, 0x1000, 0);
     }
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)data_ov034_0211389c[i]->filePtr, 0x40000000, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, 0x40000000, 0x1000,
                                   0);
     }
 
     if (mAnmModels[4].Finished()) {
         int i;
         for (i = 0; i < 5; i++)
-            mAnmModels[i].SetAnim((BCA_File *)data_ov034_02113860[i]->filePtr, 0, 0x1000, 0);
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, 0, 0x1000, 0);
     }
 
     player = mPlayer;
@@ -490,7 +484,7 @@ void daHanachan_c::StateMoveStopMain() {
         int i;
         flag = 1;
         for (i = 0; i < 5; i++) {
-            if (mAnmModels[i].file != data_ov034_02113860[i]->filePtr)
+            if (mAnmModels[i].file != sSegmentWaitAnims[i]->filePtr)
                 flag = 0;
         }
         if (flag == 1) {
@@ -521,7 +515,7 @@ void daHanachan_c::StateDemoCallMain() {
     v.y = mSegmentPos[0].y;
     v.z = mSegmentPos[0].z;
     v.y = v.y + 0x28000;
-    if (player->ShowMessage(*this, data_ov034_02113820[0], &v, 1, 0) == 0)
+    if (player->ShowMessage(*this, sTalkMessageIds[0], &v, 1, 0) == 0)
         return;
     Message::PrepareTalk();
     gCamera->SetFlag_3();
@@ -556,14 +550,14 @@ void daHanachan_c::StateDemoWaitMain() {
         } else {
             mTargetAngleY = HorzAngleToCPlayer();
         }
-        mStateTimer = data_ov034_0211433c[mHealth];
+        mStateTimer = sDemoWaitTimeByHealth[mHealth];
     }
 
     if (mWithMeshClsn.IsOnWall() || len > 0x5dc000) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        mStateTimer = data_ov034_0211433c[mHealth];
+        mStateTimer = sDemoWaitTimeByHealth[mHealth];
     }
-    ApproachLinear(mHorzSpeed, data_ov034_02114488[0], 0x1000);
+    ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[0], 0x1000);
 }
 
 /* DEMOWAIT entry: lay the body out in a line behind the head. */
@@ -574,7 +568,7 @@ void daHanachan_c::StateDemoWaitInit() {
     Vector3 sum;
 
     mPlayer = 0;
-    mHorzSpeed = data_ov034_02114488[0];
+    mHorzSpeed = sWalkSpeedByIndex[0];
     for (seg = 0; seg < 5; seg++) {
         if (seg == 0) {
             mSegmentPos[seg].x = mPos.x;
@@ -603,12 +597,12 @@ void daHanachan_c::StateDemoWaitInit() {
 /* Enters a state and runs its Init. */
 void daHanachan_c::SetState(int state) {
     mState = state;
-    (this->*data_ov034_02114538[mState].mInit)();
+    (this->*sHanachanStates[mState].mInit)();
 }
 
 /* Runs the current state's Main. */
 void daHanachan_c::ExecState() {
-    (this->*data_ov034_02114538[mState].mMain)();
+    (this->*sHanachanStates[mState].mMain)();
 }
 
 /* True when the actor is falling onto the cylinder from above. */
@@ -740,13 +734,13 @@ void daHanachan_c::UpdateSegmentModels() {
 int daHanachan_c::CleanupResources() {
     int i;
     for (i = 0; i < 5; i++) {
-        data_ov034_02113838[i]->Release();
-        data_ov034_0211384c[i]->Release();
-        data_ov034_02113860[i]->Release();
-        data_ov034_02113874[i]->Release();
-        data_ov034_02113888[i]->Release();
-        data_ov034_0211389c[i]->Release();
-        data_ov034_021138b0[i]->Release();
+        sSegmentModelFiles[i]->Release();
+        sSegmentTexSeqFiles[i]->Release();
+        sSegmentWaitAnims[i]->Release();
+        sSegmentWalkAnims[i]->Release();
+        sSegmentWalkStartAnims[i]->Release();
+        sSegmentWalkEndAnims[i]->Release();
+        sSegmentDamageAnims[i]->Release();
     }
     return 1;
 }
@@ -791,9 +785,9 @@ int daHanachan_c::Behavior() {
         LandingDust(true);
     }
 
-    if (mAnmModels[0].file == data_ov034_02113888[0]->filePtr ||
-        mAnmModels[0].file == data_ov034_02113874[0]->filePtr ||
-        mAnmModels[0].file == data_ov034_0211389c[0]->filePtr) {
+    if (mAnmModels[0].file == sSegmentWalkStartAnims[0]->filePtr ||
+        mAnmModels[0].file == sSegmentWalkAnims[0]->filePtr ||
+        mAnmModels[0].file == sSegmentWalkEndAnims[0]->filePtr) {
         if (mWithMeshClsn.IsOnGround() != 0) {
             if ((((u32)mAnmModels[0].currFrame << 4) >> 16) == 6) {
                 if (mHealth == 2)
@@ -807,7 +801,7 @@ int daHanachan_c::Behavior() {
         }
     }
 
-    animFile = data_ov034_021138b0[0];
+    animFile = sSegmentDamageAnims[0];
     if (mAnmModels[0].file == animFile->filePtr &&
         (((u32)mAnmModels[0].currFrame << 4) >> 16) == 0xf) {
         func_0201267c(0x11e, &mCamSpacePos);
@@ -874,7 +868,7 @@ int daHanachan_c::Behavior() {
             else
                 part.y += 0xb9000;
             if (mIntroDone != 0) {
-                mParticle = (void *)Particle::System::New((u32)mParticle, data_ov034_02113828[n],
+                mParticle = (void *)Particle::System::New((u32)mParticle, sSegmentParticleIds[n],
                                                           part.x, part.y, part.z, 0, 0);
             }
         }
@@ -921,7 +915,7 @@ int daHanachan_c::Behavior() {
 }
 
 int daHanachan_c::InitResources() {
-    /* Kept (#821 r73): every row as mSegmentPos[i] / mSegmentRot[i] /
+    /* Kept: every row as mSegmentPos[i] / mSegmentRot[i] /
        mSegmentScale[i] / mTextureSequences[i] / mSegmentRot[prev] is 0x468
        but 42 words off: the strength-reduced rows rank below segPos.
        r96: every row indexed under a block-scoped `for (s32 i ...)`, with
@@ -969,7 +963,7 @@ int daHanachan_c::InitResources() {
     cyl1Flags = 0x200000;
     cyl2Height = 0x32000;
     one = 1;
-    /* These three start at this and step by one element. Measured (#821):
+    /* These three start at this and step by one element. Measured:
        indexing mSegmentPos[i] / mSegmentRot[i] / mSegmentScale[i] /
        mTextureSequences[i] instead is 42/282 off; indexing segPos too is 27,
        and every pointer walk (texSeq, animRow, cyl1, cyl2) 26. What is left is
@@ -988,17 +982,17 @@ int daHanachan_c::InitResources() {
     zeroB = 0;
     zeroC = 0;
     do {
-        mSegmentSpacing[i] = data_ov034_021138c4[i];
-        modelFile = data_ov034_02113838[i];
+        mSegmentSpacing[i] = sSegmentSpacing[i];
+        modelFile = sSegmentModelFiles[i];
         dExtSimpleModel_c::LoadFile(*modelFile);
-        texFile = data_ov034_0211384c[i];
+        texFile = sSegmentTexSeqFiles[i];
         dExtAnmTexPat_c::LoadFile(*texFile);
-        animFile = data_ov034_02113860[i];
+        animFile = sSegmentWaitAnims[i];
         dExtFrameCtrl_c::LoadFile(*animFile);
-        dExtFrameCtrl_c::LoadFile(*data_ov034_02113874[i]);
-        dExtFrameCtrl_c::LoadFile(*data_ov034_02113888[i]);
-        dExtFrameCtrl_c::LoadFile(*data_ov034_0211389c[i]);
-        dExtFrameCtrl_c::LoadFile(*data_ov034_021138b0[i]);
+        dExtFrameCtrl_c::LoadFile(*sSegmentWalkAnims[i]);
+        dExtFrameCtrl_c::LoadFile(*sSegmentWalkStartAnims[i]);
+        dExtFrameCtrl_c::LoadFile(*sSegmentWalkEndAnims[i]);
+        dExtFrameCtrl_c::LoadFile(*sSegmentDamageAnims[i]);
         animRow->SetFile((BMD_File *)modelFile->filePtr, one, minusOne);
         (animRow)->SetAnim((BCA_File *)animFile->filePtr, zeroA, 0x1000, zeroA);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)modelFile->filePtr, *(BTP_File *)texFile->filePtr);
@@ -1032,7 +1026,7 @@ int daHanachan_c::InitResources() {
         ((daHanachan_c *)posRow)->mSegmentScale[0].x = 0x1000;
         ((daHanachan_c *)posRow)->mSegmentScale[0].y = 0x1000;
         ((daHanachan_c *)posRow)->mSegmentScale[0].z = 0x1000;
-        radius = data_ov034_021138d8[i];
+        radius = sSegmentClipRadius[i];
         cyl1->Init(this, *segPos, radius + 0xA000, cyl1Height, cyl1Flags, 0x26FE0);
         cyl2->Init(this, *segPos, radius, cyl2Height, 0x200004, 0x26FE0);
         texRow += 0x14;
@@ -1048,9 +1042,9 @@ int daHanachan_c::InitResources() {
 
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x64000;
-    mAnmModels[0].SetAnim((BCA_File *)data_ov034_02113874[0]->filePtr, 0, 0x1000, 0xc);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkAnims[0]->filePtr, 0, 0x1000, 0xc);
     for (j = 1; j < 5; j++) {
-        mAnmModels[j].SetAnim((BCA_File *)data_ov034_02113874[j]->filePtr, 0, 0x1000,
+        mAnmModels[j].SetAnim((BCA_File *)sSegmentWalkAnims[j]->filePtr, 0, 0x1000,
                               (s16)((5 - j) * 3));
     }
 
@@ -1064,11 +1058,6 @@ int daHanachan_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daHanachan_c through RTTI,
- * allocation size, vtable identity, and the HANACHAN registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Wiggler_Spawn.
- */
 daHanachan_c *daHanachan_c_classInit() {
     return new daHanachan_c;
 }
@@ -1121,52 +1110,52 @@ TexSeqFile gHanachanBody04TextureSequenceFile(ASSET_HANACHAN_BODY04_BTP);
 /* Tables the body-segment code indexes by part: talk message ids, particle
  * ids, the model/texture-sequence/animation handles, segment spacing and clip
  * radius. */
-const short data_ov034_02113820[4] = {0x00c6, 0x00c7, 0x00c8, 0x00c9};
-const u32 data_ov034_02113828[4] = {0x6a, 0x6b, 0x6c, 0};
-ModelFile *const data_ov034_02113838[5] = {
+const short sTalkMessageIds[4] = {0x00c6, 0x00c7, 0x00c8, 0x00c9};
+const u32 sSegmentParticleIds[4] = {0x6a, 0x6b, 0x6c, 0};
+ModelFile *const sSegmentModelFiles[5] = {
     &gHanachanHeadModelFile,   &gHanachanBody01ModelFile, &gHanachanBody02ModelFile,
     &gHanachanBody03ModelFile, &gHanachanBody04ModelFile,
 };
-TexSeqFile *const data_ov034_0211384c[5] = {
+TexSeqFile *const sSegmentTexSeqFiles[5] = {
     &gHanachanHeadTextureSequenceFile,   &gHanachanBody01TextureSequenceFile,
     &gHanachanBody02TextureSequenceFile, &gHanachanBody03TextureSequenceFile,
     &gHanachanBody04TextureSequenceFile,
 };
-AnimFile *const data_ov034_02113860[5] = {
+AnimFile *const sSegmentWaitAnims[5] = {
     &gHanachanHeadWaitAnimationFile,   &gHanachanBody01WaitAnimationFile,
     &gHanachanBody02WaitAnimationFile, &gHanachanBody03WaitAnimationFile,
     &gHanachanBody04WaitAnimationFile,
 };
-AnimFile *const data_ov034_02113874[5] = {
+AnimFile *const sSegmentWalkAnims[5] = {
     &gHanachanHeadWalkAnimationFile,   &gHanachanBody01WalkAnimationFile,
     &gHanachanBody02WalkAnimationFile, &gHanachanBody03WalkAnimationFile,
     &gHanachanBody04WalkAnimationFile,
 };
-AnimFile *const data_ov034_02113888[5] = {
+AnimFile *const sSegmentWalkStartAnims[5] = {
     &gHanachanHeadWalkStartAnimationFile,   &gHanachanBody01WalkStartAnimationFile,
     &gHanachanBody02WalkStartAnimationFile, &gHanachanBody03WalkStartAnimationFile,
     &gHanachanBody04WalkStartAnimationFile,
 };
-AnimFile *const data_ov034_0211389c[5] = {
+AnimFile *const sSegmentWalkEndAnims[5] = {
     &gHanachanHeadWalkEndAnimationFile,   &gHanachanBody01WalkEndAnimationFile,
     &gHanachanBody02WalkEndAnimationFile, &gHanachanBody03WalkEndAnimationFile,
     &gHanachanBody04WalkEndAnimationFile,
 };
-AnimFile *const data_ov034_021138b0[5] = {
+AnimFile *const sSegmentDamageAnims[5] = {
     &gHanachanHeadDamageAnimationFile,   &gHanachanBody01DamageAnimationFile,
     &gHanachanBody02DamageAnimationFile, &gHanachanBody03DamageAnimationFile,
     &gHanachanBody04DamageAnimationFile,
 };
-const int data_ov034_021138c4[5] = {0, 0x00057b2b, 0x000858c9, 0x0007afaf, 0x00081a98};
-const s32 data_ov034_021138d8[5] = {0x0004399a, 0x0003e666, 0x0004b666, 0x0003e666, 0x0004b666};
+const int sSegmentSpacing[5] = {0, 0x00057b2b, 0x000858c9, 0x0007afaf, 0x00081a98};
+const s32 sSegmentClipRadius[5] = {0x0004399a, 0x0003e666, 0x0004b666, 0x0003e666, 0x0004b666};
 
 /* Per-health state timer. */
-unsigned char data_ov034_0211433c[4] = {0x5e, 0x40, 0x22, 0x5e};
+unsigned char sDemoWaitTimeByHealth[4] = {0x5e, 0x40, 0x22, 0x5e};
 
 /* Per-segment walk speed targets (20.12: 16.0, 20.0, 24.0, 4.0). */
-int data_ov034_02114488[4] = {0x10000, 0x14000, 0x18000, 0x4000};
+int sWalkSpeedByIndex[4] = {0x10000, 0x14000, 0x18000, 0x4000};
 
-daHanachan_c::State data_ov034_02114538[11] = {
+daHanachan_c::State sHanachanStates[11] = {
     {&daHanachan_c::StateDemoWaitInit, &daHanachan_c::StateDemoWaitMain, "DEMOWAIT"},
     {&daHanachan_c::StateDemoCallInit, &daHanachan_c::StateDemoCallMain, "DEMOCALL"},
     {&daHanachan_c::StateMoveStopInit, &daHanachan_c::StateMoveStopMain, "MOVE_STOP"},

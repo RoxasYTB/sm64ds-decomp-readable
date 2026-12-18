@@ -1,22 +1,12 @@
 //cpp
-/**
+/* *
  * daShark_c -- the lake shark (SHARK), ov090.
  *
  * Swims a closed path. Behavior advances mPathNodeIdx once the actor is
  * within 0x258000 of the current node, turns toward that node, and moves
  * forward at 0x14000. The hurt cylinder cycles three lateral offsets.
  *
- * #pragma defer_codegen off emits .text in source order. The out-of-line
- * destructor is the key function, so it emits D1 then D0. The factory
- * (daShark_c_classInit, 0x02133ca0..0x02133ce8, historical alias
- * Shark_Spawn) hand-called fBase_c::operator new(0x3a0) + the inherited
- * dEnemyBase_c ctor + this class's vtable store + three member subobjects
- * in field order (dCcAcPos_c, dBgCh_Actr, dExtAnmModel_c). daShark_c has no
- * user-declared constructor, so `new daShark_c()` reproduces the identical
- * sequence; the factory now appends after InitResources, at the end of
- * source order, matching its ROM placement. g_profile_SHARK is not this TU.
- *
- * The two state slots live in data_ov090_021345cc as one SharkStateTable:
+ * The two state slots live in sSharkStates as one SharkStateTable:
  * enter is InitStateSwim and the per-frame body is StateSwim. Both are
  * static members taking the shark, so each .data descriptor is a
  * SharkFreeState function-pointer/PMF pair, and the table constructor
@@ -27,8 +17,7 @@
  * - CheckPlayerHit: `if (hit->actorID != 0xbf)` is size 0x120 to 0x114.
  *   The int temporary stays.
  * - Behavior: clamping with `speed < mTerminalVelocity` and dropping the
- *   mSpeed.z copy is size 0x1c0 to 0x1b8 and shifts the calls
- *   (WRONG-DEST, UpdateModelMatrix against 0x02010d40). The
+ *   mSpeed.z copy is size 0x1c0 to 0x1b8 and shifts the calls. The
  *   compare-into-terminal and the copy stay.
  */
 
@@ -65,24 +54,22 @@ union SharkFreeState {
     SharkFn pmf;
 };
 
-extern SharkFreeState data_ov090_021343a0;
-extern SharkFreeState data_ov090_021343a8;
+extern SharkFreeState sInitStateSwimPmf;
+extern SharkFreeState sStateSwimPmf;
 
 struct SharkStateTable {
     SharkFn slots[2];
-    /* Section-alignment fill: retail BSS runs 4 bytes past the second slot,
-     * to the section end at 0x021345e0. The constructor never stores here. */
     u8 tailFill[4];
 
     SharkStateTable() {
-        slots[0] = data_ov090_021343a0.pmf;
-        slots[1] = data_ov090_021343a8.pmf;
+        slots[0] = sInitStateSwimPmf.pmf;
+        slots[1] = sStateSwimPmf.pmf;
     }
 };
 
-extern ModelFile data_ov090_021345a4;
-extern AnimFile data_ov090_021345ac;
-extern SharkStateTable data_ov090_021345cc;
+extern ModelFile gHojiroModelFile;
+extern AnimFile gHojiroSwimAnimationFile;
+extern SharkStateTable sSharkStates;
 
 daShark_c::~daShark_c() {}
 
@@ -137,7 +124,7 @@ int daShark_c::StateSwim(daShark_c *self) {
 
 /* Swim enter: start the swim clip. */
 int daShark_c::InitStateSwim(daShark_c *self) {
-    self->mAnmModel.SetAnim((BCA_File *)data_ov090_021345ac.filePtr, 0, 0x1000, 0);
+    self->mAnmModel.SetAnim((BCA_File *)gHojiroSwimAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -165,8 +152,8 @@ void daShark_c::UpdateModelMatrix() {
 }
 
 int daShark_c::CleanupResources() {
-    data_ov090_021345a4.Release();
-    data_ov090_021345ac.Release();
+    gHojiroModelFile.Release();
+    gHojiroSwimAnimationFile.Release();
     return 1;
 }
 
@@ -236,8 +223,8 @@ int daShark_c::Behavior() {
 int daShark_c::InitResources() {
     /* Each PathPtr constructs at its declaration. The first call is
      * before the cylinder init and the second is after it. */
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov090_021345a4), 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov090_021345ac);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHojiroModelFile), 1, -1);
+    dExtFrameCtrl_c::LoadFile(gHojiroSwimAnimationFile);
     mPathID = param1 & 0xff;
     if (mPathID < 0)
         mPathID = 0;
@@ -257,7 +244,7 @@ int daShark_c::InitResources() {
         mPathNodeIdx = 1;
         path.GetNode(mPos, mPathNodeIdx);
     }
-    SetState(data_ov090_021345cc.slots);
+    SetState(sSharkStates.slots);
     return 1;
 }
 
@@ -269,10 +256,10 @@ daShark_c *daShark_c_classInit() {
  * Definition order is the retail initializer's construction order: the model
  * handle, then the animation handle, then the two state descriptors and
  * the state table they are copied into. */
-ModelFile data_ov090_021345a4(ASSET_HOJIRO_BMD);
-AnimFile data_ov090_021345ac(ASSET_HOJIRO_SWIM_BCA);
+ModelFile gHojiroModelFile(ASSET_HOJIRO_BMD);
+AnimFile gHojiroSwimAnimationFile(ASSET_HOJIRO_SWIM_BCA);
 
-SharkFreeState data_ov090_021343a0 = {&daShark_c::InitStateSwim};
-SharkFreeState data_ov090_021343a8 = {&daShark_c::StateSwim};
+SharkFreeState sInitStateSwimPmf = {&daShark_c::InitStateSwim};
+SharkFreeState sStateSwimPmf = {&daShark_c::StateSwim};
 
-SharkStateTable data_ov090_021345cc;
+SharkStateTable sSharkStates;

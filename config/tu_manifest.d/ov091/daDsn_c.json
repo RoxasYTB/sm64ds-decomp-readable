@@ -99,14 +99,14 @@
   ],
   "data": [
     {
-      "symbol": "data_ov091_02135138",
+      "symbol": "sDosuneFileTable",
       "address": "0x02135138",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "Thwomp model, collision, CLPS, texture sequence, and two shadow extents"
     },
     {
-      "symbol": "data_ov091_02135100",
+      "symbol": "sDosuneClpsBlock",
       "address": "0x02135100",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -119,21 +119,21 @@
       "address": "0x02135620",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "Thwomp model SharedFilePtr (file 0x2f4), constructed by __sinit_d_a_dsn.cpp; reached through the file table data_ov091_02135138"
+      "evidence": "Thwomp model SharedFilePtr (file 0x2f4), constructed by __sinit_d_a_dsn.cpp; reached through the file table sDosuneFileTable"
     },
     {
       "symbol": "gDosuneCollisionFile",
       "address": "0x02135618",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "Thwomp KCL SharedFilePtr (file 0x2f6), constructed by __sinit_d_a_dsn.cpp; reached through the file table data_ov091_02135138"
+      "evidence": "Thwomp KCL SharedFilePtr (file 0x2f6), constructed by __sinit_d_a_dsn.cpp; reached through the file table sDosuneFileTable"
     },
     {
       "symbol": "gDosuneTextureSequenceFile",
       "address": "0x02135610",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "Thwomp texture-sequence SharedFilePtr (file 0x2f5), constructed by __sinit_d_a_dsn.cpp; reached through the file table data_ov091_02135138"
+      "evidence": "Thwomp texture-sequence SharedFilePtr (file 0x2f5), constructed by __sinit_d_a_dsn.cpp; reached through the file table sDosuneFileTable"
     },
     {
       "symbol": "@795",
@@ -773,7 +773,7 @@
       "source": "0x02135140",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135100",
+      "symbol": "sDosuneClpsBlock",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135100"

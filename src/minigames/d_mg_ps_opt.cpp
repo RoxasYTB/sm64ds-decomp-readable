@@ -7,7 +7,6 @@
  * mActive is 1 while it takes touches, 2 while the close delay runs, 0 when
  * shut. dScMgBase_c owns the one instance, mTouchOptions.
  */
-// leftovers: Update calls the func_02012790 thunk, not Sound::Play2D
 // (the member call grows it 0x284 to 0x298 and retargets the callees).
 // PsOpt_PlaceIcon calls GetGameLanguage() twice per caption (one call shrinks
 // it 0x120 to 0x108). TouchIcon_c::Render keeps the volatile s16 xy pair
@@ -83,8 +82,7 @@ extern unsigned char gBacklightEnabled;
 }
 void PsOpt_PlaceIcon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, short x, short y);
 
-/* One icon's half extents. The destructor is the shared empty arm9 one
-   (~Short2, 0x0203b98c), so it is declared here and not defined. */
+/* One icon's half extents. The destructor is the shared empty arm9 one, so it is declared here and not defined. */
 struct PsOptHalfSize {
     PsOptHalfSize(short w, short h) : mHalfW(w), mHalfH(h) {}
     ~PsOptHalfSize();
@@ -96,7 +94,7 @@ struct PsOptHalfSize {
 /* Half extents per language: the sound-mode caption (sPsOptIconPosA), the
    backlight caption (sPsOptIconPosB), and per style for every other icon
    (sPsOptStylePos). mwcc builds and registers each element in this file's
-   static initializer (retail 0x020b9b24). */
+   static initializer. */
 PsOptHalfSize sPsOptIconPosA[5] = {
     PsOptHalfSize(0x20, 0x10), PsOptHalfSize(0x20, 0x10), PsOptHalfSize(0x18, 0x10),
     PsOptHalfSize(0x1c, 0x10), PsOptHalfSize(0x1c, 0x10),

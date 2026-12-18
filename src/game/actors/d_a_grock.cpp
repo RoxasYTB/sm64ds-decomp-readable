@@ -16,18 +16,6 @@
  * mStarRockOut when it falls. mTrackStarID is the signed TrackStar slot,
  * mStarID the star index (0xff when there is none).
  *
- * #pragma defer_codegen off stays above the includes. The out-of-line
- * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS, and the
- * pragma lays .text down D1, D0, then a D2 the cartridge does not keep.
- * daGrock_c_classInit (historical alias RollingRock_Spawn, folded in from
- * fold-lane-c-0929) is now the last function in the file, appended after
- * InitResources in ROM order; it hand-called fBase_c::operator new(968),
- * dEnemyBase_c::dEnemyBase_c(), stored _ZTV9daGrock_c, then dExtSimpleModel_c, then
- * dExtShadowModel_c, then dCcAcPos_c, then dBgCh_Actr in field order. daGrock_c
- * declares no constructor of its own, so the compiler-synthesized default
- * constructor emits exactly that sequence, and the factory is now
- * `return new daGrock_c();`. g_profile_GORO_ROCK is still not in this TU.
- *
  * Notes (measured spellings that do not match):
  * - SpawnStar: one UntrackAndSpawnStar with a chosen mode size-DIFFs
  *   (999 words). The two call sites, mode 2 and mode 4, match.
@@ -67,13 +55,13 @@ enum {
 };
 
 /* arm9 C helper with no shared header. func_02012694 has the same body as
- * Sound::PlayBank3 (0x02012664); the ROM calls this copy. */
+ * Sound::PlayBank3; the ROM calls this copy. */
 
 extern void func_02012694(unsigned int id, const Vector3 *pos);
 
 /* The GORO_ROCK model handle, constructed with file ID 1492 by the
  * compiler's __sinit_d_a_grock.cpp at overlay load. */
-extern ModelFile data_ov021_02114a50;
+extern ModelFile gCvGoroRockModelFile;
 
 /* D1 stores this vtable, destroys the members in reverse declaration order,
  * then dEnemyBase_c::~dEnemyBase_c. D0 adds dEnemyBase_c's operator delete. */
@@ -229,7 +217,7 @@ void daGrock_c::ApplyGravityAndMove() {
 }
 
 int daGrock_c::CleanupResources() {
-    data_ov021_02114a50.Release();
+    gCvGoroRockModelFile.Release();
     return 1;
 }
 
@@ -327,10 +315,10 @@ int daGrock_c::InitResources() {
     mTrackStarID = -1;
     mSpawnCount = 0;
 
-    dExtSimpleModel_c::LoadFile(data_ov021_02114a50);
+    dExtSimpleModel_c::LoadFile(gCvGoroRockModelFile);
 
     if (mType >= kGrockRolling) {
-        if (mModel.SetFile((BMD_File *)data_ov021_02114a50.filePtr, 1, 1) == 0)
+        if (mModel.SetFile((BMD_File *)gCvGoroRockModelFile.filePtr, 1, 1) == 0)
             return 0;
         if (mShadowModel.InitCylinder() == 0)
             return 0;
@@ -374,10 +362,6 @@ int daGrock_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daGrock_c through RTTI,
- * allocation size, vtable identity, and the GORO_ROCK registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: RollingRock_Spawn. */
 daGrock_c *daGrock_c_classInit() {
     return new daGrock_c();
 }
@@ -385,7 +369,7 @@ daGrock_c *daGrock_c_classInit() {
 /* File-scope model handle. __sinit_d_a_grock.cpp emits the construction
  * and registers the destructor; the registration node is a compiler
  * temporary. */
-ModelFile data_ov021_02114a50(ASSET_CV_GORO_ROCK_BMD);
+ModelFile gCvGoroRockModelFile(ASSET_CV_GORO_ROCK_BMD);
 
 extern "C" SpawnInfo<daGrock_c> g_profile_GORO_ROCK = {
     daGrock_c_classInit, 221, 70, 0x00000002, 0x00000000, 0x0012c000, 0x017d0000, 0x017d0000};

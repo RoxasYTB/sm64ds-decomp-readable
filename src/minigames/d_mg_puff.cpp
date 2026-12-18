@@ -1,19 +1,9 @@
 //cpp
-/* ov006 sprite pool, 0x020c8a30..0x020c8dd4.
- *
- * Three 0x20-byte Puff records at sPuffs. Jump, Jump2, Trampoline and
- * Trampoline2 reset the pool through Puff_ClearAll; dMgJump3DMario_c and
- * the Trampoline Mario unit claim records through Puff_Spawn.
- * No RTTI or vtable, so the record name is coined and the C entries keep
- * the names their callers use. Draw, Update and Clear act on one record and
- * are its members; the pool entries call them on each of sPuffs.
- *
- * The file defines the pool. mwcc builds sPuffs in this file's static
- * initializer (retail 0x0212f660) with __cxa_vec_ctor and registers the
- * array destructor __arraydtor, which it emits after the initializer.
- * The record's constructor and destructor are inline, so their used bodies
- * come after __arraydtor as on the cartridge (D1 0x020c8dcc, C1 0x020c8dd0).
- */
+/* The puff pool: three Puff records in sPuffs, the little smoke puffs of
+ * the Jump and Trampoline minigames. Those scenes reset the pool through
+ * Puff_ClearAll; dMgJump3DMario_c and the Trampoline Marios claim a puff
+ * through Puff_Spawn. Draw, Update and Clear act on one record; the pool
+ * functions call them on each puff. */
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/Approach.h"
@@ -49,30 +39,30 @@ void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
 
 /* sPuffSprites[language] holds one sprite list per puff slot; each of the
    fifteen lists below is three OamAttr records. */
-extern "C" OamAttr data_ov006_02134b90[3];
-extern "C" OamAttr data_ov006_02134ba8[3];
-extern "C" OamAttr data_ov006_02134bc0[3];
-extern "C" OamAttr data_ov006_02134bd8[3];
-extern "C" OamAttr data_ov006_02134bf0[3];
-extern "C" OamAttr data_ov006_02134c08[3];
-extern "C" OamAttr data_ov006_02134c20[3];
-extern "C" OamAttr data_ov006_02134c38[3];
-extern "C" OamAttr data_ov006_02134c50[3];
-extern "C" OamAttr data_ov006_02134c68[3];
-extern "C" OamAttr data_ov006_02134c80[3];
-extern "C" OamAttr data_ov006_02134c98[3];
-extern "C" OamAttr data_ov006_02134cb0[3];
-extern "C" OamAttr data_ov006_02134cc8[3];
-extern "C" OamAttr data_ov006_02134ce0[3];
-extern "C" OamAttr *data_ov006_02134b54[3];
-extern "C" OamAttr *data_ov006_02134b60[3];
-extern "C" OamAttr *data_ov006_02134b6c[3];
-extern "C" OamAttr *data_ov006_02134b78[3];
-extern "C" OamAttr *data_ov006_02134b84[3];
+extern "C" OamAttr sPuffGermanSprite1[3];
+extern "C" OamAttr sPuffGermanSprite2[3];
+extern "C" OamAttr sPuffItalianSprite1[3];
+extern "C" OamAttr sPuffFrenchSprite1[3];
+extern "C" OamAttr sPuffEnglishSprite0[3];
+extern "C" OamAttr sPuffFrenchSprite0[3];
+extern "C" OamAttr sPuffFrenchSprite2[3];
+extern "C" OamAttr sPuffSpanishSprite2[3];
+extern "C" OamAttr sPuffSpanishSprite1[3];
+extern "C" OamAttr sPuffEnglishSprite2[3];
+extern "C" OamAttr sPuffSpanishSprite0[3];
+extern "C" OamAttr sPuffGermanSprite0[3];
+extern "C" OamAttr sPuffEnglishSprite1[3];
+extern "C" OamAttr sPuffItalianSprite0[3];
+extern "C" OamAttr sPuffItalianSprite2[3];
+extern "C" OamAttr *sPuffSpritesItalian[3];
+extern "C" OamAttr *sPuffSpritesGerman[3];
+extern "C" OamAttr *sPuffSpritesEnglish[3];
+extern "C" OamAttr *sPuffSpritesSpanish[3];
+extern "C" OamAttr *sPuffSpritesFrench[3];
 
 OamAttr **sPuffSprites[5] = {
-    data_ov006_02134b6c, data_ov006_02134b78, data_ov006_02134b84,
-    data_ov006_02134b60, data_ov006_02134b54,
+    sPuffSpritesEnglish, sPuffSpritesSpanish, sPuffSpritesFrench,
+    sPuffSpritesGerman, sPuffSpritesItalian,
 };
 
 int sPuffNextIndex;
@@ -179,107 +169,107 @@ inline Puff::~Puff() {}
 inline Puff::Puff() {}
 
 /* The fifteen sprite lists, three per language. attr3 == 0xffff ends each. */
-OamAttr data_ov006_02134b90[3] = {
+OamAttr sPuffGermanSprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134ba8[3] = {
+OamAttr sPuffGermanSprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134bc0[3] = {
+OamAttr sPuffItalianSprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0040, 0x0000},
     {0x40f8, 0x81f8, 0x0044, 0xffff},
 };
-OamAttr data_ov006_02134bd8[3] = {
+OamAttr sPuffFrenchSprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134bf0[3] = {
+OamAttr sPuffEnglishSprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134c08[3] = {
+OamAttr sPuffFrenchSprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134c20[3] = {
+OamAttr sPuffFrenchSprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134c38[3] = {
+OamAttr sPuffSpanishSprite2[3] = {
     {0x00f8, 0x41d8, 0x001c, 0x0000},
     {0x40f8, 0x81e8, 0x0040, 0x0000},
     {0x40f8, 0x8008, 0x0044, 0xffff},
 };
-OamAttr data_ov006_02134c50[3] = {
+OamAttr sPuffSpanishSprite1[3] = {
     {0x00f8, 0x41d8, 0x001a, 0x0000},
     {0x40f8, 0x81e8, 0x0040, 0x0000},
     {0x40f8, 0x8008, 0x0044, 0xffff},
 };
-OamAttr data_ov006_02134c68[3] = {
+OamAttr sPuffEnglishSprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134c80[3] = {
+OamAttr sPuffSpanishSprite0[3] = {
     {0x00f8, 0x41d8, 0x0018, 0x0000},
     {0x40f8, 0x81e8, 0x0000, 0x0000},
     {0x40f8, 0x8008, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134c98[3] = {
+OamAttr sPuffGermanSprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134cb0[3] = {
+OamAttr sPuffEnglishSprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134cc8[3] = {
+OamAttr sPuffItalianSprite0[3] = {
     {0x00f8, 0x4018, 0x0018, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
     {0x40f8, 0x81f8, 0x0004, 0xffff},
 };
-OamAttr data_ov006_02134ce0[3] = {
+OamAttr sPuffItalianSprite2[3] = {
     {0x00f8, 0x4018, 0x001c, 0x0000},
     {0x40f8, 0x81d8, 0x0040, 0x0000},
     {0x40f8, 0x81f8, 0x0044, 0xffff},
 };
 
 /* One table per language, in its ROM order. */
-OamAttr *data_ov006_02134b54[3] = {
-    data_ov006_02134cc8,
-    data_ov006_02134bc0,
-    data_ov006_02134ce0,
+OamAttr *sPuffSpritesItalian[3] = {
+    sPuffItalianSprite0,
+    sPuffItalianSprite1,
+    sPuffItalianSprite2,
 };
-OamAttr *data_ov006_02134b60[3] = {
-    data_ov006_02134c98,
-    data_ov006_02134b90,
-    data_ov006_02134ba8,
+OamAttr *sPuffSpritesGerman[3] = {
+    sPuffGermanSprite0,
+    sPuffGermanSprite1,
+    sPuffGermanSprite2,
 };
-OamAttr *data_ov006_02134b6c[3] = {
-    data_ov006_02134bf0,
-    data_ov006_02134cb0,
-    data_ov006_02134c68,
+OamAttr *sPuffSpritesEnglish[3] = {
+    sPuffEnglishSprite0,
+    sPuffEnglishSprite1,
+    sPuffEnglishSprite2,
 };
-OamAttr *data_ov006_02134b78[3] = {
-    data_ov006_02134c80,
-    data_ov006_02134c50,
-    data_ov006_02134c38,
+OamAttr *sPuffSpritesSpanish[3] = {
+    sPuffSpanishSprite0,
+    sPuffSpanishSprite1,
+    sPuffSpanishSprite2,
 };
-OamAttr *data_ov006_02134b84[3] = {
-    data_ov006_02134c08,
-    data_ov006_02134bd8,
-    data_ov006_02134c20,
+OamAttr *sPuffSpritesFrench[3] = {
+    sPuffFrenchSprite0,
+    sPuffFrenchSprite1,
+    sPuffFrenchSprite2,
 };
 
 /* The goal-row halfword read by d_mg_trmpln2_mario. Two trailing bytes pad to the next BSS claim. */

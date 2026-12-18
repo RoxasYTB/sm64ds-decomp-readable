@@ -8,16 +8,6 @@
  * class also answers to Yoshi (OnYoshiTryEat) and to being turned into an egg
  * (OnTurnIntoEgg).
  *
- * The TU is the contiguous linker run 0x020aee40..0x020b0530, ROM ordinals
- * 0..35, 36 functions; config/tu_manifest.d/ov002/da1up_c.json names each one.
- *
- * IDENTITY IS THE CARTRIDGE'S, NOT THE TREE'S. ov002 file offset 0x5ad10 ==
- * address 0x02108370 holds `7da1up_c\0`, the length-prefixed Itanium type-name
- * string, and _ZTI7da1up_c at 0x0210837c is the matching __si_class_type_info
- * whose +8 word reaches _ZTI12dEnemyBase_c at 0x021081c0. The tree's former
- * spelling `OneUpMushroom` is in no image in any encoding tested; the fact
- * file kept at notes/data/class-facts/OneUpMushroom.json records the result.
- *
  * SOURCE ORDER IS ROM-ASCENDING AND `#pragma defer_codegen off` IS
  * LOAD-BEARING; they are ONE decision, exactly as on ov006/dScMgPanel_c. With
  * codegen deferred (the default) mwccarm 2004/b56 emits one .text section per
@@ -28,8 +18,8 @@
  * independently recovered view of a helper survives untouched.
  *
  * THE DESTRUCTOR STAYS OUT OF LINE AND IS DECLARED FIRST, SO THIS TU OWNS THE
- * CLASS'S KEY FUNCTION. The cartridge orders D1 (0x020aee40, 0x48) BELOW D0
- * (0x020aee88, 0x5c) and carries no D2; out-of-line + `defer_codegen off` emits
+ * CLASS'S KEY FUNCTION. The cartridge orders D1 BELOW D0
+ * and carries no D2; out-of-line + `defer_codegen off` emits
  * D1, D0, D2, which is that order with a homeless D2 trailing where it is
  * deadstripped. Ordinals 0 and 1 are two shards of ONE C++ definition, so only
  * one destructor body is written below. Owning the key function is also why
@@ -53,29 +43,6 @@
  * catch-all spellings would only add overloading-conflict surface
  * against them. ov002/daPly_c and ov006/dScMgPanel_c, the two largest
  * promoted TUs, exclude it for the same reason.
- *
- * 36 OF THE 38 SYMBOLS ARE MEMBERS, written as 35 `da1up_c::` definitions
- * (ordinals 0 and 1 are two shards of the one destructor). Nine are the
- * class's own vtable slots: ordinals 0/1 the destructor pair (slots 16/17),
- * 9 OnTurnIntoEgg (19), 10 OnYoshiTryEat (18), 31 CleanupResources (3),
- * 32 OnPendingDestroy (12), 33 Render (9), 34 Behavior (6) and 35
- * InitResources (0). The other 27 members are the former free helpers:
- * fourteen are ROM-proven non-static members -- the {function pointer, 0}
- * descriptors at 0x02108300..0x02108370 are pointer-to-member-function
- * objects with a zero `this` adjustment, and the static initializer copies
- * them into the 14-element dispatch array at 0x0210dc00 that Behavior
- * indexes by mMushroomType; the rest each took the actor as arg0 in a
- * `char *`/`void *`/`da1up_c *` spelling and recast it. Their member-ness
- * and index are proven; their original NAMES are not, so they keep
- * address-derived spellings. The 14 are, by index:
- * 0 020aff10, 1 020afe4c, 2 020afd10,
- * 3 020afc44, 4 020afbb4, 5 020afa98, 6 020afa6c, 7 020af950, 8 020af924,
- * 9 020af838, 10 020af7cc, 11 020afa50, 12 020af908, 13 020af724.
- * Behavior dispatches them as `void (da1up_c::*)()`; the opaque shadow
- * class the shard used for the PMF type is gone (the member-pointer call
- * shape is byte-identical under the real class).
- * Leftover fold adds the two classInit factories at 0x020b0530/0x020b0580,
- * so the licensed run is 38 functions through 0x020b05d0.
  *
  * deslop leftovers:
  * - Particle::System::New: no method declaration in include/
@@ -167,8 +134,8 @@ enum {
 
 /* The only two intra-TU calls that run UPWARD in ROM address order, so the only
    two that ROM-ascending source order cannot satisfy from the definition above:
-   ordinal 21 (0x020afa50) calls ordinal 22 (0x020afa6c), and ordinal 18
-   (0x020af908) calls ordinal 19 (0x020af924). Both spellings are the
+   ordinal 21 calls ordinal 22, and ordinal 18
+ calls ordinal 19. Both spellings are the
    definitions' own, so nothing below has to be adapted to them. */
 
 void GiveCoins(int, int);
@@ -223,14 +190,7 @@ void da1up_c::UpdateTrailEffect() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Sets bit 0x8000 in the cylinder's vulnFlags -- the "yoshi tongue" bit of the
-   table in include/dCc_c.h (a best-effort reading there) -- so the mushroom can
-   be eaten. UpdateShown calls it while the player is in range.
-   MEASURED: it returns nothing. An `int` version that returns the new flags
-   is one word longer (the value is kept out of r0 and moved back), so the
-   callers that used to tail-return it as `int` were reading r0 left over
-   from a `void` call. */
-void da1up_c::func_ov002_020aefa4() {
+void da1up_c::OpenToYoshiTongue() {
     mdCcAc_c.vulnFlags |= CC_VULN_YOSHI_TONGUE;
 }
 
@@ -328,7 +288,7 @@ daPly_c *da1up_c::GetTouchingPlayer() {
 /* -------------------------------------------------------------------------- */
 /* Stores in mShown whether the player is within `range` whole units
    (IsPlayerInRange shifts it into 20.12), and when it is calls
-   func_ov002_020aefa4 to open the mushroom to Yoshi. Every caller in this TU
+   OpenToYoshiTongue to open the mushroom to Yoshi. Every caller in this TU
    passes 0xbb8 (3000 units).
    The second parameter is FORWARDED, not merely declared. The callers
    below pass 0xbb8 in r1 and this body hands that same word to
@@ -342,7 +302,7 @@ void da1up_c::UpdateShown(int range) {
     mShown = IsPlayerInRange(range);
     if (mShown == 0)
         return;
-    func_ov002_020aefa4();
+    OpenToYoshiTongue();
 }
 
 /* -------------------------------------------------------------------------- */
@@ -372,15 +332,6 @@ void GiveLives(int count);
 }
 
 /* -------------------------------------------------------------------------- */
-/* Vtable slot 19, verified against config/arm9/overlays/ov002/relocs.txt:
-   _ZTV7da1up_c (0x021083c8) + 0x4c relocates to 0x020af2b0, this address.
-   Collects the mushroom for `player` (the hook for a mushroom being turned
-   into an egg, per its slot). Types 11 and 12 go through
-   UnlockTargetAndRemove with target 5 and 7, the same hand-off their touch
-   handlers make. Otherwise a 1-Up (actorID 276) plays sound 0x6e, gives one
-   life, spawns the 1UP logo actor (331) 180 units (0xb4000) above itself and
-   removes itself; any other actor ID calls daPly_c::InitMega on
-   `player` and removes itself. */
 void da1up_c::OnTurnIntoEgg(daPly_c &player) {
     if (mMushroomType == MUSHROOM_SPIN_TRIGGER_FOR_5) {
         return UnlockTargetAndRemove(MUSHROOM_HIDDEN_FLEE, &player);
@@ -665,7 +616,7 @@ void da1up_c::UpdateTriggerFor7() {
 /* -------------------------------------------------------------------------- */
 /* Dispatch-table index 7 (MUSHROOM_HIDDEN_CHASE). State 0: hidden (mShown 0)
    until mUnlockCount is 0; then it appears -- mSpeed.y 40 units (0x28000),
-   state 3, shown, opened to Yoshi (func_ov002_020aefa4), sound 0x68, mFlags bit
+   state 3, shown, opened to Yoshi (OpenToYoshiTongue), sound 0x68, mFlags bit
    0 cleared. State 3 is the launch arc (UpdateLaunchArc) under physics, with
    the trail effect once mStateTimer is past 17 (0x11); at mStateTimer 0x25 (37)
    it enables the cylinder (clears bit 0 of its flags), goes to state 1, sets
@@ -682,7 +633,7 @@ void da1up_c::UpdateHiddenChase() {
       mSpeed.y = 0x28000;
       mState = 3;
       mShown = 1;
-      func_ov002_020aefa4();
+      OpenToYoshiTongue();
       Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
       mFlags &= ~ACTOR_FLAG_CLIP_TEST;
       return;
@@ -746,7 +697,7 @@ void da1up_c::UpdateHiddenFlee() {
         mSpeed.y = 0x28000;
         mState = 3;
         mShown = 1;
-        func_ov002_020aefa4();
+        OpenToYoshiTongue();
         Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         mFlags &= ~ACTOR_FLAG_CLIP_TEST;
         return;
@@ -964,13 +915,9 @@ void da1up_c::UpdatePopOutDrift() {
 
 int IsStarCollectedInCurLevel(int a);
 
-/* Ordinal 34 dispatches through this pointer-to-member-function type: the
-   fourteen descriptors at 0x02108300..0x02108370 are {function pointer, 0}
-   records on da1up_c, copied into the 14-element array at 0x0210dc00 by
-   the file-scope static initializer. */
 typedef void (da1up_c::*PMF)();
 
-extern PMF data_ov002_0210dc00[14];
+extern PMF s1upStates[14];
 
 /* -------------------------------------------------------------------------- */
 /* Vtable slot 3. Releases the model file InitResources loaded -- the 1-Up's
@@ -1020,13 +967,6 @@ int da1up_c::Render()
 }
 
 /* -------------------------------------------------------------------------- */
-/* Vtable slot 6, and the only code reference to the 14-element dispatch array at
-   0x0210dc00 besides the static initializer, which fills it from the 14
-   descriptors at 0x02108300..0x02108370. mMushroomType is the index.
-   When UpdateYoshiEat returns nonzero only the matrix and shadow
-   (UpdateModelAndShadow) and the cylinder Clear run. Otherwise it zeroes
-   mEatingPlayer, calls the type's handler, advances mStateTimer and
-   mStateFrames by one, and if the handler changed mState zeroes both. */
 int da1up_c::Behavior()
 {
   if(UpdateYoshiEat(mWithMeshClsn) != 0){
@@ -1037,7 +977,7 @@ int da1up_c::Behavior()
   mEatingPlayer = 0;
   {
     int old = mState;
-    (this->*data_ov002_0210dc00[mMushroomType])();
+    (this->*s1upStates[mMushroomType])();
     /* Named ++mStateTimer / mStateTimer = 0 size-DIFF vs this recovered
        unsigned-short launder; keep MATCH form. */
     ++mStateTimer;
@@ -1062,9 +1002,9 @@ int da1up_c::Behavior()
    (types 6, 8, 11 and 12: radius 100 units, height 64 units, and 11 / 12 also
    get the yoshi-tongue bit in vulnFlags; otherwise 65 / 65 units for actorID 277
    and 50 / 50 for the other), with Init flags 0x100002 and vulnFlags 0; mState 0;
-   two 14-byte per-type tables -- data_ov002_020ff040, where a 0 sets bit 0 of
+   two 14-byte per-type tables -- sCollisionEnabledByType, where a 0 sets bit 0 of
    the cylinder's flags (disabled until a handler clears it; types 0, 1, 5, 7, 9,
-   10 and 13), and data_ov002_020ff050, where a 0 clears mFlags bit 0 (the
+   10 and 13), and sClipTestByType, where a 0 clears mFlags bit 0 (the
    clip-test bit; every type except 3, 6 and 8); mShown 1 for types 11 and 12 and
    0 for the rest; mBlinkOn 1; mUnlockCount from param1 bits 4..7; the spawn
    point; gravity -2 units (-0x2000) and terminal velocity -50 units (-0x32000);
@@ -1072,9 +1012,9 @@ int da1up_c::Behavior()
    LEVEL_ID (gCurrentSublevel) is 7 and the actor is at y = 3500 units (0xdac000),
    z = 0, and either STAR_ID (gCurrentStarId) is 1 or star 1 is not collected in
    the current level, it calls MarkForDestruction and returns 0. */
-extern const unsigned char data_ov002_020ff040[16] = {0, 0, 1, 1, 1, 0, 1, 0,
+extern const unsigned char sCollisionEnabledByType[16] = {0, 0, 1, 1, 1, 0, 1, 0,
                                                       1, 0, 0, 1, 1, 0, 0, 0};
-extern const unsigned char data_ov002_020ff050[16] = {0, 0, 0, 1, 0, 0, 1, 0,
+extern const unsigned char sClipTestByType[16] = {0, 0, 0, 1, 0, 0, 1, 0,
                                                       1, 0, 0, 0, 0, 0, 0, 0};
 
 int da1up_c::InitResources() {
@@ -1128,10 +1068,10 @@ int da1up_c::InitResources() {
     }
 
     mState = 0;
-    if (data_ov002_020ff040[mMushroomType] == 0) {
+    if (sCollisionEnabledByType[mMushroomType] == 0) {
         mdCcAc_c.flags |= CC_FLAGS_DISABLED;
     }
-    if (data_ov002_020ff050[mMushroomType] == 0) {
+    if (sClipTestByType[mMushroomType] == 0) {
         mFlags &= ~ACTOR_FLAG_CLIP_TEST;
     }
     if ((unsigned int)(mMushroomType - 0xb) <= 1) {
@@ -1179,7 +1119,7 @@ da1up_c *da1up_c_classInit_ONEUPKINOKO() {
    The definition lives at the bottom so the descriptor objects mwccarm
    materializes for the PMF constants are numbered clear of the anonymous
    objects earlier TUs already pinned (@NNN is a shared namespace). */
-PMF data_ov002_0210dc00[14] = {
+PMF s1upStates[14] = {
     &da1up_c::UpdatePopOutDrift,        /*  0 MUSHROOM_POP_OUT_DRIFT */
     &da1up_c::UpdatePopOutFlee,         /*  1 MUSHROOM_POP_OUT_FLEE */
     &da1up_c::UpdateWaitThenAccelerate, /*  2 MUSHROOM_WAIT_THEN_ACCELERATE */

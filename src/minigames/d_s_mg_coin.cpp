@@ -1,15 +1,10 @@
 //cpp
-/**
+/* *
  * Coincentration. Twenty-four coins fall into the blocks. A coin
  * keeps bouncing until it has bounced as many times as it is worth,
  * then sits and pops that value. Sparkles burst off it. The moneybag
  * hops down six stages and drops off the bottom. Phase 5 is the
  * result: a countdown, then this score against the other player's.
- *
- * This file is the whole ov006 unit 0x020dbe40..0x020de988: 63
- * functions in ROM order, from the destructor through InitResources to
- * the registry factory dScMgCoin_c_classInit. The destructor is the key
- * function, so the vtable and RTTI are emitted here too.
  *
  * The functions from Coin_StateWaitTouch up, and the three below
  * Bag_StateBounceDown, came from one-function files. Their bodies are
@@ -23,7 +18,6 @@
  * 02141810 and the blocks' at 02141840) are {pmf, delta} records on
  * dScMgCoin_c. They are defined here, and the TU's static initialiser
  * fills them from the pointer-to-member constants at data_ov006_0213be**.
- *
  */
 
 // Every helper reads the scene through plain members. The caption and the
@@ -105,60 +99,60 @@ extern const int sCoinBagRowTopY[];
 extern const int sCoinBagRowHeight[];
 extern const int sCoinBagHopVX[];
 /* The caption sprite lists, in sCoinCaptionSprites index order. */
-OamAttr data_ov006_0213a9a4 = {0x00f0, 0x81f0, 0x40a5, 0xffff};
-OamAttr data_ov006_0213a9ac[3] = {
+OamAttr sCoinCaptionSprite0 = {0x00f0, 0x81f0, 0x40a5, 0xffff};
+OamAttr sCoinCaptionSprite1[3] = {
     {0x00f0, 0x81f0, 0x40ae, 0x0000},
     {0x40e8, 0x01f8, 0x408f, 0x0000},
     {0x8000, 0x0010, 0x40f2, 0xffff},
 };
-OamAttr data_ov006_0213a9c4[3] = {
+OamAttr sCoinCaptionSprite2[3] = {
     {0x00f0, 0x81f0, 0x40a9, 0x0000},
     {0x40e8, 0x01f8, 0x408a, 0x0000},
     {0x8000, 0x0010, 0x40ed, 0xffff},
 };
-OamAttr data_ov006_0213a99c = {0x00f0, 0x81f0, 0x40b3, 0xffff};
-OamAttr data_ov006_0213ab1c[10] = {
+OamAttr sCoinCaptionSprite3 = {0x00f0, 0x81f0, 0x40b3, 0xffff};
+OamAttr sCoinCaptionSprite4[10] = {
     {0x00f0, 0x01f9, 0x40b4, 0x0000}, {0x00f8, 0x01f9, 0x40d4, 0x0000},
     {0x0000, 0x01f9, 0x40f4, 0x0000}, {0x0008, 0x01f9, 0x4118, 0x0000},
     {0x00ee, 0x4001, 0x40b5, 0x0000}, {0x40fe, 0x0001, 0x40f5, 0x0000},
     {0x4006, 0x0001, 0x4119, 0x0000}, {0x0006, 0x0011, 0x411b, 0x0000},
     {0x8000, 0x01f1, 0x40f7, 0x0000}, {0x00f0, 0x01f1, 0x40b7, 0xffff},
 };
-OamAttr data_ov006_0213aad4[9] = {
+OamAttr sCoinCaptionSprite5[9] = {
     {0x80e8, 0x800c, 0x40bc, 0x0000}, {0x80e8, 0x81f9, 0x4098, 0x0000},
     {0x80e8, 0x4009, 0x409a, 0x0000}, {0x4008, 0x01f9, 0x4118, 0x0000},
     {0x0008, 0x0009, 0x411a, 0x0000}, {0x80f0, 0x4011, 0x40bb, 0x0000},
     {0x80f8, 0x01f1, 0x40d7, 0x0000}, {0x0008, 0x01f1, 0x4117, 0x0000},
     {0x00f0, 0x01f1, 0x40b7, 0xffff},
 };
-OamAttr data_ov006_0213aa94[8] = {
+OamAttr sCoinCaptionSprite6[8] = {
     {0x80e8, 0x81f9, 0x4098, 0x0000}, {0x80e8, 0x4009, 0x409a, 0x0000},
     {0x4008, 0x01f9, 0x4118, 0x0000}, {0x0008, 0x0009, 0x411a, 0x0000},
     {0x80f0, 0x4011, 0x40bb, 0x0000}, {0x80f8, 0x01f1, 0x40d7, 0x0000},
     {0x0008, 0x01f1, 0x4117, 0x0000}, {0x00f0, 0x01f1, 0x40b7, 0xffff},
 };
-OamAttr data_ov006_0213aa5c[7] = {
+OamAttr sCoinCaptionSprite7[7] = {
     {0x80e5, 0x81f9, 0x4121, 0x0000}, {0x80e5, 0x4009, 0x4123, 0x0000},
     {0x4005, 0x01f9, 0x41a1, 0x0000}, {0x0005, 0x0009, 0x41a3, 0x0000},
     {0x80e5, 0x41f1, 0x4120, 0x0000}, {0x80ed, 0x0011, 0x4144, 0x0000},
     {0x00fd, 0x0011, 0x4184, 0xffff},
 };
-OamAttr data_ov006_0213a9dc[4] = {
+OamAttr sCoinCaptionSprite8[4] = {
     {0x40f8, 0x81fa, 0x4166, 0x0000},
     {0x4008, 0x41fa, 0x41a6, 0x0000},
     {0x0008, 0x001a, 0x41aa, 0x0000},
     {0x8000, 0x01f2, 0x4185, 0xffff},
 };
-OamAttr data_ov006_0213aa24[7] = {
+OamAttr sCoinCaptionSprite9[7] = {
     {0x00f8, 0x400a, 0x4168, 0x0000}, {0x4008, 0x000a, 0x41a8, 0x0000},
     {0x0008, 0x001a, 0x41aa, 0x0000}, {0x00f8, 0x41fa, 0x4126, 0x0000},
     {0x4008, 0x01f2, 0x41a5, 0x0000}, {0x0008, 0x0002, 0x41a7, 0x0000},
     {0x0000, 0x01f2, 0x4185, 0xffff},
 };
 OamAttr *sCoinCaptionSprites[] = {
-    &data_ov006_0213a9a4, data_ov006_0213a9ac, data_ov006_0213a9c4, &data_ov006_0213a99c,
-    data_ov006_0213ab1c,  data_ov006_0213aad4, data_ov006_0213aa94, data_ov006_0213aa5c,
-    data_ov006_0213a9dc,  data_ov006_0213aa24,
+    &sCoinCaptionSprite0, sCoinCaptionSprite1, sCoinCaptionSprite2, &sCoinCaptionSprite3,
+    sCoinCaptionSprite4,  sCoinCaptionSprite5, sCoinCaptionSprite6, sCoinCaptionSprite7,
+    sCoinCaptionSprite8,  sCoinCaptionSprite9,
 };
 extern const unsigned char sCoinCaptionLoopTimes[];
 extern const unsigned char sCoinCaptionLoopSprites[];
@@ -169,8 +163,8 @@ extern const u8 sCoinCaptionCountInSprites[];
 extern void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx);
 extern const int sCoinSparkleSpawnOffsets[];
 extern const u16 sCoinSparkleAngles[];
-OamAttr data_ov006_021341f0 = {0x40f8, 0x81f0, 0x100a, 0xffff};
-OamAttr *sCoinPopupSprites = &data_ov006_021341f0;
+OamAttr sCoinPopupSprite0 = {0x40f8, 0x81f0, 0x100a, 0xffff};
+OamAttr *sCoinPopupSprites = &sCoinPopupSprite0;
 extern const int sCoinPopupY[];
 extern "C" OamAttr *sMgTextSpritesEnglish[];
 extern "C" OamAttr *sMgTextSpritesSpanish[];
@@ -186,15 +180,15 @@ extern void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3);
 struct OamAttr;
 extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
-OamAttr data_ov006_02133f00 = {0x00f0, 0x81f0, 0x10a0, 0xffff};
-OamAttr data_ov006_02133f08 = {0x00f0, 0x81f0, 0x1004, 0xffff};
-OamAttr *sCoinValuesSprites[] = {&data_ov006_02133f08, &data_ov006_02133f00};
-OamAttr data_ov006_02136e14 = {0x00fc, 0x01fc, 0x1031, 0xffff};
-OamAttr data_ov006_02136e1c = {0x00fc, 0x01fc, 0x1030, 0xffff};
-OamAttr *sCoinSparkleSprites[] = {&data_ov006_02136e1c, &data_ov006_02136e14};
-OamAttr data_ov006_02134b3c = {0x00f0, 0x81f0, 0x512b, 0xffff};
-OamAttr data_ov006_02134b44 = {0x00f0, 0x81f0, 0x512f, 0xffff};
-OamAttr *sCoinBagSprites[] = {&data_ov006_02134b44, &data_ov006_02134b3c};
+OamAttr sCoinValuesSprite1 = {0x00f0, 0x81f0, 0x10a0, 0xffff};
+OamAttr sCoinValuesSprite0 = {0x00f0, 0x81f0, 0x1004, 0xffff};
+OamAttr *sCoinValuesSprites[] = {&sCoinValuesSprite0, &sCoinValuesSprite1};
+OamAttr sCoinSparkleSprite1 = {0x00fc, 0x01fc, 0x1031, 0xffff};
+OamAttr sCoinSparkleSprite0 = {0x00fc, 0x01fc, 0x1030, 0xffff};
+OamAttr *sCoinSparkleSprites[] = {&sCoinSparkleSprite0, &sCoinSparkleSprite1};
+OamAttr sCoinBagSprite1 = {0x00f0, 0x81f0, 0x512b, 0xffff};
+OamAttr sCoinBagSprite0 = {0x00f0, 0x81f0, 0x512f, 0xffff};
+OamAttr *sCoinBagSprites[] = {&sCoinBagSprite0, &sCoinBagSprite1};
 extern void Mg_RenderSpriteBothPalMtx(OamAttr *obj, int x, int y, int w, Matrix2x2 *mtx);
 extern const int sCoinRowY[];
 extern void RenderOamBothScreens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
@@ -202,10 +196,10 @@ extern void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
 extern const u16 sCoinBlockFrameSprites[];
 /* The three one-entry block sprite lists, defined beside the card scene's
    sprites; DrawBlocks picks one through sCoinBlockFrameSprites. */
-extern OamAttr data_ov006_021341d4[];
-extern OamAttr data_ov006_021341dc[];
-extern OamAttr data_ov006_021341e4[];
-OamAttr *sCoinBlocksSprites[] = {data_ov006_021341e4, data_ov006_021341dc, data_ov006_021341d4};
+extern OamAttr sCoinBlocksSprite2[];
+extern OamAttr sCoinBlocksSprite1[];
+extern OamAttr sCoinBlocksSprite0[];
+OamAttr *sCoinBlocksSprites[] = {sCoinBlocksSprite0, sCoinBlocksSprite1, sCoinBlocksSprite2};
 extern const int sCoinBlockFallRowY[];
 extern const int sCoinBlockDropRowY[];
 extern const int sCoinBlockWanderRowY[];
@@ -229,7 +223,7 @@ extern void func_020127a4(int a, int b, int c, int d);
 
 /* The per-state handler tables: {pmf, delta} records indexed by the
    record's own state byte. mwcc emits each &dScMgCoin_c:: initializer as
-   its own 8-byte {fn, 0} .data constant (0x0213be44..0x0213bf0c) and
+   its own 8-byte {fn, 0} .data constant and
    __sinit_d_s_mg_coin.cpp copies it into the table. The definitions are
    in the order the initialiser fills them. */
 typedef void (dScMgCoin_c::*CoinPmf)(int);
@@ -1456,10 +1450,6 @@ inline dScMgCoin_c::dScMgCoin_c() {
     func_0203b9b4(&mSeed, 1);
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgCoin_c through RTTI,
- * allocation size, vtable identity, and the MG_COIN registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgCoincentration_Spawn. */
 void *dScMgCoin_c_classInit() {
     return new dScMgCoin_c;
 }

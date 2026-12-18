@@ -958,77 +958,77 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov006_0212dff8",
+      "symbol": "sTrmp2RiseSpeedMaxDefault",
       "address": "0x0212dff8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp2RiseSpeedMax"
     },
     {
-      "symbol": "data_ov006_0212dffc",
+      "symbol": "sTrmp3DJumpOffSpeedDefault",
       "address": "0x0212dffc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp3DJumpOffSpeed"
     },
     {
-      "symbol": "data_ov006_0212e000",
+      "symbol": "sTrmp3DFallSpeedDefault",
       "address": "0x0212e000",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp3DFallSpeed"
     },
     {
-      "symbol": "data_ov006_0212e004",
+      "symbol": "sTrmp3DHardBounceScaleDefault",
       "address": "0x0212e004",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp3DHardBounceScale"
     },
     {
-      "symbol": "data_ov006_0212e008",
+      "symbol": "sTrmp3DBounceScaleDefault",
       "address": "0x0212e008",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp3DBounceScale"
     },
     {
-      "symbol": "data_ov006_0212e00c",
+      "symbol": "sTrmp2GravityStepDefault",
       "address": "0x0212e00c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp2GravityStep"
     },
     {
-      "symbol": "data_ov006_0212e010",
+      "symbol": "sTrmp2FallSpeedDefault",
       "address": "0x0212e010",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp2FallSpeed"
     },
     {
-      "symbol": "data_ov006_0212e014",
+      "symbol": "sTrmpSpeedScaleDefault",
       "address": "0x0212e014",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmpSpeedScale"
     },
     {
-      "symbol": "data_ov006_0212e018",
+      "symbol": "sTrmp2JumpOffSpeedDefault",
       "address": "0x0212e018",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "startup value copied into data_ov006_0214053c"
+      "evidence": "startup value copied into sTrmp2JumpOffSpeed"
     },
     {
-      "symbol": "data_ov006_0212e01c",
+      "symbol": "sTrmp2DriftScaleDefault",
       "address": "0x0212e01c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "startup value copied into sTrmp2DriftScale"
     },
     {
-      "symbol": "data_ov006_0212e020",
+      "symbol": "sTrmp3DGravityStepDefault",
       "address": "0x0212e020",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1058,7 +1058,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov006_0214053c",
+      "symbol": "sTrmp2JumpOffSpeed",
       "address": "0x0214053c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1219,7 +1219,7 @@
       "evidence": "zero-filled symbol inside the initializer span"
     },
     {
-      "symbol": "data_ov006_02140598",
+      "symbol": "sTrmp2MissTally",
       "address": "0x02140598",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1597,77 +1597,77 @@
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_02140784",
+      "symbol": "sTrmpGoalSlot1",
       "address": "0x02140784",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_02140790",
+      "symbol": "sTrmpGoalSlot2",
       "address": "0x02140790",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_0214079c",
+      "symbol": "sTrmpGoalSlot3",
       "address": "0x0214079c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407a8",
+      "symbol": "sTrmpGoalSlot4",
       "address": "0x021407a8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407b4",
+      "symbol": "sTrmpGoalSlot5",
       "address": "0x021407b4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407c0",
+      "symbol": "sTrmp2GoalSlots",
       "address": "0x021407c0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407cc",
+      "symbol": "sTrmp2GoalSlot1",
       "address": "0x021407cc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407d8",
+      "symbol": "sTrmp2GoalSlot2",
       "address": "0x021407d8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407e4",
+      "symbol": "sTrmp2GoalSlot3",
       "address": "0x021407e4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407f0",
+      "symbol": "sTrmp2GoalSlot4",
       "address": "0x021407f0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "goal slot registered with ~Vector3"
     },
     {
-      "symbol": "data_ov006_021407fc",
+      "symbol": "sTrmp2GoalSlot5",
       "address": "0x021407fc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -3564,7 +3564,7 @@
       "source": "0x0212fbc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e000",
+      "symbol": "sTrmp3DFallSpeedDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e000"
@@ -3584,7 +3584,7 @@
       "source": "0x0212fbc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e020",
+      "symbol": "sTrmp3DGravityStepDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e020"
@@ -3604,7 +3604,7 @@
       "source": "0x0212fbd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212dffc",
+      "symbol": "sTrmp3DJumpOffSpeedDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212dffc"
@@ -3624,7 +3624,7 @@
       "source": "0x0212fbd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e008",
+      "symbol": "sTrmp3DBounceScaleDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e008"
@@ -3644,7 +3644,7 @@
       "source": "0x0212fbe0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e004",
+      "symbol": "sTrmp3DHardBounceScaleDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e004"
@@ -3694,7 +3694,7 @@
       "source": "0x0212fbf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02140784",
+      "symbol": "sTrmpGoalSlot1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02140784"
@@ -3714,7 +3714,7 @@
       "source": "0x0212fbfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02140790",
+      "symbol": "sTrmpGoalSlot2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02140790"
@@ -3734,7 +3734,7 @@
       "source": "0x0212fc04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0214079c",
+      "symbol": "sTrmpGoalSlot3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0214079c"
@@ -3754,7 +3754,7 @@
       "source": "0x0212fc0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407a8",
+      "symbol": "sTrmpGoalSlot4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407a8"
@@ -3774,7 +3774,7 @@
       "source": "0x0212fc14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407b4",
+      "symbol": "sTrmpGoalSlot5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407b4"
@@ -3794,7 +3794,7 @@
       "source": "0x0212fc1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e010",
+      "symbol": "sTrmp2FallSpeedDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e010"
@@ -3814,7 +3814,7 @@
       "source": "0x0212fc24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e00c",
+      "symbol": "sTrmp2GravityStepDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e00c"
@@ -3834,7 +3834,7 @@
       "source": "0x0212fc2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e018",
+      "symbol": "sTrmp2JumpOffSpeedDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e018"
@@ -3844,7 +3844,7 @@
       "source": "0x0212fc30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0214053c",
+      "symbol": "sTrmp2JumpOffSpeed",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0214053c"
@@ -3854,7 +3854,7 @@
       "source": "0x0212fc34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e014",
+      "symbol": "sTrmpSpeedScaleDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e014"
@@ -3874,7 +3874,7 @@
       "source": "0x0212fc3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212dff8",
+      "symbol": "sTrmp2RiseSpeedMaxDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212dff8"
@@ -3894,7 +3894,7 @@
       "source": "0x0212fc44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0212e01c",
+      "symbol": "sTrmp2DriftScaleDefault",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212e01c"
@@ -3914,7 +3914,7 @@
       "source": "0x0212fc4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407c0",
+      "symbol": "sTrmp2GoalSlots",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407c0"
@@ -3934,7 +3934,7 @@
       "source": "0x0212fc54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407cc",
+      "symbol": "sTrmp2GoalSlot1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407cc"
@@ -3954,7 +3954,7 @@
       "source": "0x0212fc5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407d8",
+      "symbol": "sTrmp2GoalSlot2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407d8"
@@ -3974,7 +3974,7 @@
       "source": "0x0212fc64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407e4",
+      "symbol": "sTrmp2GoalSlot3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407e4"
@@ -3994,7 +3994,7 @@
       "source": "0x0212fc6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407f0",
+      "symbol": "sTrmp2GoalSlot4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407f0"
@@ -4014,7 +4014,7 @@
       "source": "0x0212fc74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021407fc",
+      "symbol": "sTrmp2GoalSlot5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021407fc"

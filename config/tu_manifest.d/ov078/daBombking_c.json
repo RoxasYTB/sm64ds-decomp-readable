@@ -406,259 +406,259 @@
   ],
   "data": [
     {
-      "symbol": "data_ov078_02126ce0",
+      "symbol": "sTickActivatePmf",
       "address": "0x02126ce0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126ce8",
+      "symbol": "sEnterActivatePmf",
       "address": "0x02126ce8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126cf0",
+      "symbol": "sTickGetUpPmf",
       "address": "0x02126cf0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126cf8",
+      "symbol": "sEnterIntroTalkPmf",
       "address": "0x02126cf8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d00",
+      "symbol": "sBombkingEnterChasePmf",
       "address": "0x02126d00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d08",
+      "symbol": "sEnterKnockbackPmf",
       "address": "0x02126d08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d10",
+      "symbol": "sEnterGetUpPmf",
       "address": "0x02126d10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d18",
+      "symbol": "sEnterThrowPlayerPmf",
       "address": "0x02126d18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d20",
+      "symbol": "sTickReturnHomePmf",
       "address": "0x02126d20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d28",
+      "symbol": "sEnterThrownPmf",
       "address": "0x02126d28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d30",
+      "symbol": "sEnterDamagedPmf",
       "address": "0x02126d30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d38",
+      "symbol": "sTickThrownPmf",
       "address": "0x02126d38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d40",
+      "symbol": "sTickInactivePmf",
       "address": "0x02126d40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d48",
+      "symbol": "sTickThrowPlayerPmf",
       "address": "0x02126d48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d50",
+      "symbol": "sTickBounceOffHillPmf",
       "address": "0x02126d50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d58",
+      "symbol": "sTickDefeatedPmf",
       "address": "0x02126d58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d60",
+      "symbol": "sEnterReturnHomePmf",
       "address": "0x02126d60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d68",
+      "symbol": "sEnterDefeatedPmf",
       "address": "0x02126d68",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d70",
+      "symbol": "sEnterHomeTalkPmf",
       "address": "0x02126d70",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d78",
+      "symbol": "sEnterInactivePmf",
       "address": "0x02126d78",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d80",
+      "symbol": "sTickKnockbackPmf",
       "address": "0x02126d80",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d88",
+      "symbol": "sTickHomeTalkPmf",
       "address": "0x02126d88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d90",
+      "symbol": "sEnterWalkHomePmf",
       "address": "0x02126d90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126d98",
+      "symbol": "sEnterBounceOffHillPmf",
       "address": "0x02126d98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126da0",
+      "symbol": "sTickDamagedPmf",
       "address": "0x02126da0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126da8",
+      "symbol": "sTickWalkHomePmf",
       "address": "0x02126da8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126db0",
+      "symbol": "sTickCarryPlayerPmf",
       "address": "0x02126db0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126db8",
+      "symbol": "sTickIntroTalkPmf",
       "address": "0x02126db8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126dc0",
+      "symbol": "sEnterCarryPlayerPmf",
       "address": "0x02126dc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126dc8",
+      "symbol": "sTickChasePmf",
       "address": "0x02126dc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126dd0",
+      "symbol": "sTickHeldByPlayerPmf",
       "address": "0x02126dd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126dd8",
+      "symbol": "sEnterHeldByPlayerPmf",
       "address": "0x02126dd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126de0",
+      "symbol": "sTickGrabPlayerPmf",
       "address": "0x02126de0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126de8",
+      "symbol": "sTickThrowBombPmf",
       "address": "0x02126de8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126df0",
+      "symbol": "sEnterThrowBombPmf",
       "address": "0x02126df0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126df8",
+      "symbol": "sEnterGrabPlayerPmf",
       "address": "0x02126df8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into a state record; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov078_02126e00",
+      "symbol": "sCollisionSphereOffset",
       "address": "0x02126e00",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -784,98 +784,98 @@
       "evidence": "AnimFile; this TU's initializer (__sinit_d_a_bombking.cpp) constructs runtime handle 0x2c3 (data/enemy/bombking/bombking_wait1.bca)."
     },
     {
-      "symbol": "data_ov078_02126f48",
+      "symbol": "sBombkingModelFileDtorNode",
       "address": "0x02126f48",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f54",
+      "symbol": "sBombkingGetupAnimationFileDtorNode",
       "address": "0x02126f54",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f60",
+      "symbol": "sBombkingDamageAnimationFileDtorNode",
       "address": "0x02126f60",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f6c",
+      "symbol": "sBombkingJumpAnimationFileDtorNode",
       "address": "0x02126f6c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f78",
+      "symbol": "sBombkingJumpedAnimationFileDtorNode",
       "address": "0x02126f78",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f84",
+      "symbol": "sBombkingLiftAnimationFileDtorNode",
       "address": "0x02126f84",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f90",
+      "symbol": "sBombkingStruggleAnimationFileDtorNode",
       "address": "0x02126f90",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126f9c",
+      "symbol": "sBombkingThrowAnimationFileDtorNode",
       "address": "0x02126f9c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126fa8",
+      "symbol": "sBombkingWait1AnimationFileDtorNode",
       "address": "0x02126fa8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126fb4",
+      "symbol": "sBombkingWait2AnimationFileDtorNode",
       "address": "0x02126fb4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126fc0",
+      "symbol": "sBombkingWalk1AnimationFileDtorNode",
       "address": "0x02126fc0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126fcc",
+      "symbol": "sBombkingWalk2AnimationFileDtorNode",
       "address": "0x02126fcc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126fd8",
+      "symbol": "sBombkingStartAnimationFileDtorNode",
       "address": "0x02126fd8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126fe4",
+      "symbol": "sHeldPlayerCarryOffsetsDtorNode",
       "address": "0x02126fe4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -889,133 +889,133 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov078_02126ffc",
+      "symbol": "sKnockbackState",
       "address": "0x02126ffc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212700c",
+      "symbol": "sIntroTalkState",
       "address": "0x0212700c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212701c",
+      "symbol": "sActivateState",
       "address": "0x0212701c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212702c",
+      "symbol": "sGetUpState",
       "address": "0x0212702c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212703c",
+      "symbol": "sBombkingChaseState",
       "address": "0x0212703c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212704c",
+      "symbol": "sThrowBombState",
       "address": "0x0212704c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212705c",
+      "symbol": "sDefeatedState",
       "address": "0x0212705c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212706c",
+      "symbol": "sGrabPlayerState",
       "address": "0x0212706c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212707c",
+      "symbol": "sHeldByPlayerState",
       "address": "0x0212707c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212708c",
+      "symbol": "sThrownState",
       "address": "0x0212708c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212709c",
+      "symbol": "sCarryPlayerState",
       "address": "0x0212709c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270ac",
+      "symbol": "sBounceOffHillState",
       "address": "0x021270ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270bc",
+      "symbol": "sReturnHomeState",
       "address": "0x021270bc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270cc",
+      "symbol": "sThrowPlayerState",
       "address": "0x021270cc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270dc",
+      "symbol": "sHomeTalkState",
       "address": "0x021270dc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270ec",
+      "symbol": "sDamagedState",
       "address": "0x021270ec",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_021270fc",
+      "symbol": "sWalkHomeState",
       "address": "0x021270fc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212710c",
+      "symbol": "sInactiveState",
       "address": "0x0212710c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "two-PMF state record {enter, tick} that the initializer fills from two literals; KingBobOmb_SetState stores its address in mState"
     },
     {
-      "symbol": "data_ov078_0212711c",
+      "symbol": "sHeldPlayerCarryOffsets",
       "address": "0x0212711c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -1095,7 +1095,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN7daPly_c9StartTalkER7fBase_cb' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN5Sound17ChangeMusicVolumeEj5Fix12IiE' differs between the legacy file that used to hold TickDefeated and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN7daPly_c11ShowMessageER7fBase_cjPK7Vector3hh' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_0212705c' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
+    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'sDefeatedState' differs between the legacy file that used to hold TickKnockback and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_0209f220' differs between the legacy file that used to hold TickCarryPlayer and the one that held TickThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN19dExtBlendAnmModel_c7SetAnimER8BCA_Fileii5Fix12IiEt' differs between the legacy file that used to hold EnterDefeated and the one that held EnterThrown; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
@@ -1105,7 +1105,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'MulVec3Mat4x3' differs between the legacy file that used to hold TickHomeTalk and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold TickGrabPlayer and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_0212703c' differs between the legacy file that used to hold TickHomeTalk and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
+    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'sBombkingChaseState' differs between the legacy file that used to hold TickHomeTalk and the one that held TickThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN19dExtBlendAnmModel_c7SetAnimER8BCA_Fileii5Fix12IiEt' differs between the legacy file that used to hold EnterDefeated and the one that held EnterThrowBomb; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'func_02012694' differs between the legacy file that used to hold TickDefeated and the one that held TickChase; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickChase; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
@@ -1121,7 +1121,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold TickGrabPlayer and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_020a0e68' differs between the legacy file that used to hold TickDefeated and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_0212703c' differs between the legacy file that used to hold TickHomeTalk and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
+    "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'sBombkingChaseState' differs between the legacy file that used to hold TickHomeTalk and the one that held TickActivate; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold TickWalkHome and the one that held TickIntroTalk; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_Z14ApproachLinearRsss' differs between the legacy file that used to hold TickHomeTalk and the one that held TickInactive; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold TickWalkHome and the one that held TickInactive; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
@@ -1149,7 +1149,7 @@
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'data_ov078_02126ef8' differs between the legacy file that used to hold EnterActivate and the one that held _ZN12daBombking_c13InitResourcesEv; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): extern declaration 'KingBobOmb_SetState' differs between the legacy file that used to hold CheckKnockbackHit and the one that held _ZN12daBombking_c13InitResourcesEv; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
     "tubuild create warning: CONFLICT (RESOLVED): local declaration ('typedef', 's16') differs between the legacy file that used to hold TickCarryPlayer and the one that held TickHomeTalk; kept the first. Resolved by hand: one canonical declaration per symbol was imposed across the merged TU and reconciled against include/ (decl_common.h and dActor_c.h are authoritative where they declare a symbol); the alternate was dropped, not left commented out.",
-    "Static initializer folded: the model and twelve animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the eighteen two-PMF state records are real definitions in d_a_bombking.cpp, replacing the handwritten src/unnamed/ov078/__sinit_ov078_02126660.cpp. mwcc emits __sinit_d_a_bombking.cpp (0x674), its .ctor word, the thirty-six PMF literals and the fifteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov078 holds one TU; its only .ctor word is 0x02126cd4. The 0x02126ffc record's tick handler, TickKnockback, was a free function; naming it in the record needs a member, and the member spelling now reproduces it byte for byte (match.py, ov078 0x021240a0 size 0x320), so it becomes daBombking_c::TickKnockback and its symbols.txt row and attribution override take the mangled name. The same change claims data_ov078_02126e00 (the collision-sphere offset {0, 0x3c000, 0}), so .data is one run 0x02126ce0..0x02126ec8. The carry-offset array data_ov078_0212711c is the terminal .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the two interior labels it covers to zero: data_ov078_02127124 stays for the ambiguous ov022/ov030 references, and data_ov078_02127128 stays because dsd resolves the initializer's element-1 pool word (0x02126bf4) to the nearest preceding label; the manifest records that word as data_ov078_0212711c + 0xc, as mwcc emits it.",
+    "Static initializer folded: the model and twelve animation handles gain declared constructors and destructors, and the two Vector3 carry offsets and the eighteen two-PMF state records are real definitions in d_a_bombking.cpp, replacing the handwritten src/unnamed/ov078/__sinit_ov078_02126660.cpp. mwcc emits __sinit_d_a_bombking.cpp (0x674), its .ctor word, the thirty-six PMF literals and the fifteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov078 holds one TU; its only .ctor word is 0x02126cd4. The 0x02126ffc record's tick handler, TickKnockback, was a free function; naming it in the record needs a member, and the member spelling now reproduces it byte for byte (match.py, ov078 0x021240a0 size 0x320), so it becomes daBombking_c::TickKnockback and its symbols.txt row and attribution override take the mangled name. The same change claims sCollisionSphereOffset (the collision-sphere offset {0, 0x3c000, 0}), so .data is one run 0x02126ce0..0x02126ec8. The carry-offset array sHeldPlayerCarryOffsets is the terminal .bss object, so symbols.txt gives it an explicit size (0x18) and sizes the two interior labels it covers to zero: data_ov078_02127124 stays for the ambiguous ov022/ov030 references, and data_ov078_02127128 stays because dsd resolves the initializer's element-1 pool word (0x02126bf4) to the nearest preceding label; the manifest records that word as sHeldPlayerCarryOffsets + 0xc, as mwcc emits it.",
     "Collision property member calls replace local helper declarations. Reconciled 51 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (152 sections, 634 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -2533,7 +2533,7 @@
       "source": "0x02126b5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f48",
+      "symbol": "sBombkingModelFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f48"
@@ -2563,7 +2563,7 @@
       "source": "0x02126b68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f54",
+      "symbol": "sBombkingGetupAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f54"
@@ -2583,7 +2583,7 @@
       "source": "0x02126b74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f60",
+      "symbol": "sBombkingDamageAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f60"
@@ -2603,7 +2603,7 @@
       "source": "0x02126b80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f6c",
+      "symbol": "sBombkingJumpAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f6c"
@@ -2623,7 +2623,7 @@
       "source": "0x02126b8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f78",
+      "symbol": "sBombkingJumpedAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f78"
@@ -2643,7 +2643,7 @@
       "source": "0x02126b98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f84",
+      "symbol": "sBombkingLiftAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f84"
@@ -2663,7 +2663,7 @@
       "source": "0x02126ba4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f90",
+      "symbol": "sBombkingStruggleAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f90"
@@ -2683,7 +2683,7 @@
       "source": "0x02126bb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126f9c",
+      "symbol": "sBombkingThrowAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126f9c"
@@ -2703,7 +2703,7 @@
       "source": "0x02126bbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126fa8",
+      "symbol": "sBombkingWait1AnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126fa8"
@@ -2723,7 +2723,7 @@
       "source": "0x02126bc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126fb4",
+      "symbol": "sBombkingWait2AnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126fb4"
@@ -2743,7 +2743,7 @@
       "source": "0x02126bd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126fc0",
+      "symbol": "sBombkingWalk1AnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126fc0"
@@ -2763,7 +2763,7 @@
       "source": "0x02126bdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126fcc",
+      "symbol": "sBombkingWalk2AnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126fcc"
@@ -2783,7 +2783,7 @@
       "source": "0x02126be4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126fd8",
+      "symbol": "sBombkingStartAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126fd8"
@@ -2793,7 +2793,7 @@
       "source": "0x02126be8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212711c",
+      "symbol": "sHeldPlayerCarryOffsets",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212711c"
@@ -2813,7 +2813,7 @@
       "source": "0x02126bf0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126fe4",
+      "symbol": "sHeldPlayerCarryOffsetsDtorNode",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126fe4"
@@ -2823,7 +2823,7 @@
       "source": "0x02126bf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212711c",
+      "symbol": "sHeldPlayerCarryOffsets",
       "addend": 12,
       "target_module": "ov078",
       "target_address": "0x02127128"
@@ -2843,7 +2843,7 @@
       "source": "0x02126bfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212710c",
+      "symbol": "sInactiveState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212710c"
@@ -2853,7 +2853,7 @@
       "source": "0x02126c00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d78",
+      "symbol": "sEnterInactivePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d78"
@@ -2863,7 +2863,7 @@
       "source": "0x02126c04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d40",
+      "symbol": "sTickInactivePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d40"
@@ -2873,7 +2873,7 @@
       "source": "0x02126c08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212700c",
+      "symbol": "sIntroTalkState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212700c"
@@ -2883,7 +2883,7 @@
       "source": "0x02126c0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126cf8",
+      "symbol": "sEnterIntroTalkPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126cf8"
@@ -2893,7 +2893,7 @@
       "source": "0x02126c10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126db8",
+      "symbol": "sTickIntroTalkPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126db8"
@@ -2903,7 +2903,7 @@
       "source": "0x02126c14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212701c",
+      "symbol": "sActivateState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212701c"
@@ -2913,7 +2913,7 @@
       "source": "0x02126c18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126ce8",
+      "symbol": "sEnterActivatePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126ce8"
@@ -2923,7 +2923,7 @@
       "source": "0x02126c1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126ce0",
+      "symbol": "sTickActivatePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126ce0"
@@ -2933,7 +2933,7 @@
       "source": "0x02126c20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212703c",
+      "symbol": "sBombkingChaseState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212703c"
@@ -2943,7 +2943,7 @@
       "source": "0x02126c24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d00",
+      "symbol": "sBombkingEnterChasePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d00"
@@ -2953,7 +2953,7 @@
       "source": "0x02126c28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126dc8",
+      "symbol": "sTickChasePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126dc8"
@@ -2963,7 +2963,7 @@
       "source": "0x02126c2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212704c",
+      "symbol": "sThrowBombState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212704c"
@@ -2973,7 +2973,7 @@
       "source": "0x02126c30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126df0",
+      "symbol": "sEnterThrowBombPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126df0"
@@ -2983,7 +2983,7 @@
       "source": "0x02126c34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126de8",
+      "symbol": "sTickThrowBombPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126de8"
@@ -2993,7 +2993,7 @@
       "source": "0x02126c38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212707c",
+      "symbol": "sHeldByPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212707c"
@@ -3003,7 +3003,7 @@
       "source": "0x02126c3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126dd8",
+      "symbol": "sEnterHeldByPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126dd8"
@@ -3013,7 +3013,7 @@
       "source": "0x02126c40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126dd0",
+      "symbol": "sTickHeldByPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126dd0"
@@ -3023,7 +3023,7 @@
       "source": "0x02126c44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212708c",
+      "symbol": "sThrownState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212708c"
@@ -3033,7 +3033,7 @@
       "source": "0x02126c48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d28",
+      "symbol": "sEnterThrownPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d28"
@@ -3043,7 +3043,7 @@
       "source": "0x02126c4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d38",
+      "symbol": "sTickThrownPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d38"
@@ -3053,7 +3053,7 @@
       "source": "0x02126c50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270ac",
+      "symbol": "sBounceOffHillState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270ac"
@@ -3063,7 +3063,7 @@
       "source": "0x02126c54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d98",
+      "symbol": "sEnterBounceOffHillPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d98"
@@ -3073,7 +3073,7 @@
       "source": "0x02126c58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d50",
+      "symbol": "sTickBounceOffHillPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d50"
@@ -3083,7 +3083,7 @@
       "source": "0x02126c5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270bc",
+      "symbol": "sReturnHomeState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270bc"
@@ -3093,7 +3093,7 @@
       "source": "0x02126c60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d60",
+      "symbol": "sEnterReturnHomePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d60"
@@ -3103,7 +3103,7 @@
       "source": "0x02126c64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d20",
+      "symbol": "sTickReturnHomePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d20"
@@ -3113,7 +3113,7 @@
       "source": "0x02126c68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270dc",
+      "symbol": "sHomeTalkState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270dc"
@@ -3123,7 +3123,7 @@
       "source": "0x02126c6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d70",
+      "symbol": "sEnterHomeTalkPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d70"
@@ -3133,7 +3133,7 @@
       "source": "0x02126c70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d88",
+      "symbol": "sTickHomeTalkPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d88"
@@ -3143,7 +3143,7 @@
       "source": "0x02126c74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270ec",
+      "symbol": "sDamagedState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270ec"
@@ -3153,7 +3153,7 @@
       "source": "0x02126c78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d30",
+      "symbol": "sEnterDamagedPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d30"
@@ -3163,7 +3163,7 @@
       "source": "0x02126c7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126da0",
+      "symbol": "sTickDamagedPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126da0"
@@ -3173,7 +3173,7 @@
       "source": "0x02126c80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126ffc",
+      "symbol": "sKnockbackState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126ffc"
@@ -3183,7 +3183,7 @@
       "source": "0x02126c84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d08",
+      "symbol": "sEnterKnockbackPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d08"
@@ -3193,7 +3193,7 @@
       "source": "0x02126c88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d80",
+      "symbol": "sTickKnockbackPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d80"
@@ -3203,7 +3203,7 @@
       "source": "0x02126c8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212702c",
+      "symbol": "sGetUpState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212702c"
@@ -3213,7 +3213,7 @@
       "source": "0x02126c90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d10",
+      "symbol": "sEnterGetUpPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d10"
@@ -3223,7 +3223,7 @@
       "source": "0x02126c94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126cf0",
+      "symbol": "sTickGetUpPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126cf0"
@@ -3233,7 +3233,7 @@
       "source": "0x02126c98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212706c",
+      "symbol": "sGrabPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212706c"
@@ -3243,7 +3243,7 @@
       "source": "0x02126c9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126df8",
+      "symbol": "sEnterGrabPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126df8"
@@ -3253,7 +3253,7 @@
       "source": "0x02126ca0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126de0",
+      "symbol": "sTickGrabPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126de0"
@@ -3263,7 +3263,7 @@
       "source": "0x02126ca4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212709c",
+      "symbol": "sCarryPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212709c"
@@ -3273,7 +3273,7 @@
       "source": "0x02126ca8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126dc0",
+      "symbol": "sEnterCarryPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126dc0"
@@ -3283,7 +3283,7 @@
       "source": "0x02126cac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126db0",
+      "symbol": "sTickCarryPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126db0"
@@ -3293,7 +3293,7 @@
       "source": "0x02126cb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270cc",
+      "symbol": "sThrowPlayerState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270cc"
@@ -3303,7 +3303,7 @@
       "source": "0x02126cb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d18",
+      "symbol": "sEnterThrowPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d18"
@@ -3313,7 +3313,7 @@
       "source": "0x02126cb8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d48",
+      "symbol": "sTickThrowPlayerPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d48"
@@ -3323,7 +3323,7 @@
       "source": "0x02126cbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_021270fc",
+      "symbol": "sWalkHomeState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x021270fc"
@@ -3333,7 +3333,7 @@
       "source": "0x02126cc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d90",
+      "symbol": "sEnterWalkHomePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d90"
@@ -3343,7 +3343,7 @@
       "source": "0x02126cc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126da8",
+      "symbol": "sTickWalkHomePmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126da8"
@@ -3353,7 +3353,7 @@
       "source": "0x02126cc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_0212705c",
+      "symbol": "sDefeatedState",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x0212705c"
@@ -3363,7 +3363,7 @@
       "source": "0x02126ccc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d68",
+      "symbol": "sEnterDefeatedPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d68"
@@ -3373,7 +3373,7 @@
       "source": "0x02126cd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov078_02126d58",
+      "symbol": "sTickDefeatedPmf",
       "addend": 0,
       "target_module": "ov078",
       "target_address": "0x02126d58"
@@ -3779,72 +3779,72 @@
   "defined_symbol_renames": [
     {
       "from": "@681",
-      "to": "data_ov078_02126f48",
+      "to": "sBombkingModelFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f48 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @637 to @573 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @573 to @649 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @649 to @686 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @686 to @698 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @698 to @703 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @706 to @708 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @708 to @712 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @712 to @718 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @718 to @681 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@682",
-      "to": "data_ov078_02126f54",
+      "to": "sBombkingGetupAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f54 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @638 to @574 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @574 to @650 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @650 to @687 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @687 to @699 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @699 to @704 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @707 to @709 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @709 to @713 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @713 to @719 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @719 to @682 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@683",
-      "to": "data_ov078_02126f60",
+      "to": "sBombkingDamageAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f60 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @639 to @575 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @575 to @651 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @651 to @688 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @688 to @700 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @700 to @705 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @708 to @710 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @710 to @714 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @714 to @720 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @720 to @683 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@684",
-      "to": "data_ov078_02126f6c",
+      "to": "sBombkingJumpAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f6c by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @640 to @576 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @576 to @652 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @652 to @689 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @689 to @701 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @701 to @706 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @709 to @711 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @711 to @715 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @715 to @721 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @721 to @684 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@685",
-      "to": "data_ov078_02126f78",
+      "to": "sBombkingJumpedAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f78 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @641 to @577 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @577 to @653 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @653 to @690 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @690 to @702 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @702 to @707 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @710 to @712 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @712 to @716 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @716 to @722 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @722 to @685 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@686",
-      "to": "data_ov078_02126f84",
+      "to": "sBombkingLiftAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f84 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @642 to @578 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @578 to @654 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @654 to @691 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @691 to @703 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @703 to @708 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @711 to @713 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @713 to @717 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @717 to @723 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @723 to @686 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@687",
-      "to": "data_ov078_02126f90",
+      "to": "sBombkingStruggleAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f90 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @643 to @579 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @579 to @655 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @655 to @692 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @692 to @704 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @704 to @709 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @712 to @714 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @714 to @718 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @718 to @724 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @724 to @687 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@688",
-      "to": "data_ov078_02126f9c",
+      "to": "sBombkingThrowAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126f9c by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @644 to @580 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @580 to @656 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @656 to @693 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @693 to @705 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @705 to @710 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @713 to @715 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @715 to @719 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @719 to @725 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @725 to @688 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@689",
-      "to": "data_ov078_02126fa8",
+      "to": "sBombkingWait1AnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126fa8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @645 to @581 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @581 to @657 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @657 to @694 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @694 to @706 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @706 to @711 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @714 to @716 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @716 to @720 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @720 to @726 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @726 to @689 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@690",
-      "to": "data_ov078_02126fb4",
+      "to": "sBombkingWait2AnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126fb4 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @646 to @582 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @582 to @658 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @658 to @695 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @695 to @707 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @707 to @712 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @715 to @717 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @717 to @721 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @721 to @727 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @727 to @690 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@691",
-      "to": "data_ov078_02126fc0",
+      "to": "sBombkingWalk1AnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126fc0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @647 to @583 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @583 to @659 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @659 to @696 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @696 to @708 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @708 to @713 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @716 to @718 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @718 to @722 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @722 to @728 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @728 to @691 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@692",
-      "to": "data_ov078_02126fcc",
+      "to": "sBombkingWalk2AnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126fcc by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @648 to @584 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @584 to @660 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @660 to @697 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @697 to @709 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @709 to @714 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @717 to @719 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @719 to @723 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @723 to @729 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @729 to @692 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@693",
-      "to": "data_ov078_02126fd8",
+      "to": "sBombkingStartAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02126fd8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @649 to @585 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @585 to @661 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @661 to @698 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @698 to @710 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @710 to @715 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @718 to @720 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @720 to @724 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @724 to @730 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @730 to @693 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@695",
-      "to": "data_ov078_02126fe4",
+      "to": "sHeldPlayerCarryOffsetsDtorNode",
       "evidence": "compiler temp mapped to 0x02126fe4 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @651 to @587 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @587 to @663 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @663 to @700 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @700 to @712 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @712 to @717 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @720 to @722 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @722 to @726 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @726 to @732 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @732 to @695 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -3854,182 +3854,182 @@
     },
     {
       "from": "@700",
-      "to": "data_ov078_02126d78",
+      "to": "sEnterInactivePmf",
       "evidence": "compiler temp mapped to 0x02126d78 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @656 to @592 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @592 to @668 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @668 to @705 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @705 to @717 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @717 to @722 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @725 to @727 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @727 to @731 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @731 to @737 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @737 to @700 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@702",
-      "to": "data_ov078_02126d40",
+      "to": "sTickInactivePmf",
       "evidence": "compiler temp mapped to 0x02126d40 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @658 to @594 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @594 to @670 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @670 to @707 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @707 to @719 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @719 to @724 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @727 to @729 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @729 to @733 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @733 to @739 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @739 to @702 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@704",
-      "to": "data_ov078_02126cf8",
+      "to": "sEnterIntroTalkPmf",
       "evidence": "compiler temp mapped to 0x02126cf8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @660 to @596 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @596 to @672 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @672 to @709 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @709 to @721 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @721 to @726 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @729 to @731 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @731 to @735 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @735 to @741 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @741 to @704 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@706",
-      "to": "data_ov078_02126db8",
+      "to": "sTickIntroTalkPmf",
       "evidence": "compiler temp mapped to 0x02126db8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @662 to @598 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @598 to @674 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @674 to @711 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @711 to @723 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @723 to @728 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @731 to @733 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @733 to @737 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @737 to @743 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @743 to @706 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@708",
-      "to": "data_ov078_02126ce8",
+      "to": "sEnterActivatePmf",
       "evidence": "compiler temp mapped to 0x02126ce8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @664 to @600 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @600 to @676 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @676 to @713 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @713 to @725 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @725 to @730 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @733 to @735 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @735 to @739 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @739 to @745 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @745 to @708 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@710",
-      "to": "data_ov078_02126ce0",
+      "to": "sTickActivatePmf",
       "evidence": "compiler temp mapped to 0x02126ce0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @666 to @602 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @602 to @678 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @678 to @715 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @715 to @727 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @727 to @732 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @735 to @737 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @737 to @741 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @741 to @747 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @747 to @710 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@712",
-      "to": "data_ov078_02126d00",
+      "to": "sBombkingEnterChasePmf",
       "evidence": "compiler temp mapped to 0x02126d00 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @668 to @604 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @604 to @680 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @680 to @717 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @717 to @729 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @729 to @734 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @737 to @739 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @739 to @743 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @743 to @749 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @749 to @712 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@714",
-      "to": "data_ov078_02126dc8",
+      "to": "sTickChasePmf",
       "evidence": "compiler temp mapped to 0x02126dc8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @670 to @606 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @606 to @682 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @682 to @719 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @719 to @731 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @731 to @736 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @739 to @741 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @741 to @745 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @745 to @751 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @751 to @714 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@716",
-      "to": "data_ov078_02126df0",
+      "to": "sEnterThrowBombPmf",
       "evidence": "compiler temp mapped to 0x02126df0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @672 to @608 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @608 to @684 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @684 to @721 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @721 to @733 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @733 to @738 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @741 to @743 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @743 to @747 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @747 to @753 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @753 to @716 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@718",
-      "to": "data_ov078_02126de8",
+      "to": "sTickThrowBombPmf",
       "evidence": "compiler temp mapped to 0x02126de8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @674 to @610 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @610 to @686 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @686 to @723 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @723 to @735 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @735 to @740 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @743 to @745 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @745 to @749 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @749 to @755 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @755 to @718 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@720",
-      "to": "data_ov078_02126dd8",
+      "to": "sEnterHeldByPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126dd8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @676 to @612 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @612 to @688 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @688 to @725 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @725 to @737 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @737 to @742 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @745 to @747 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @747 to @751 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @751 to @757 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @757 to @720 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@722",
-      "to": "data_ov078_02126dd0",
+      "to": "sTickHeldByPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126dd0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @678 to @614 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @614 to @690 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @690 to @727 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @727 to @739 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @739 to @744 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @747 to @749 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @749 to @753 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @753 to @759 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @759 to @722 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@724",
-      "to": "data_ov078_02126d28",
+      "to": "sEnterThrownPmf",
       "evidence": "compiler temp mapped to 0x02126d28 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @680 to @616 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @616 to @692 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @692 to @729 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @729 to @741 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @741 to @746 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @749 to @751 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @751 to @755 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @755 to @761 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @761 to @724 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@726",
-      "to": "data_ov078_02126d38",
+      "to": "sTickThrownPmf",
       "evidence": "compiler temp mapped to 0x02126d38 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @682 to @618 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @618 to @694 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @694 to @731 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @731 to @743 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @743 to @748 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @751 to @753 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @753 to @757 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @757 to @763 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @763 to @726 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@728",
-      "to": "data_ov078_02126d98",
+      "to": "sEnterBounceOffHillPmf",
       "evidence": "compiler temp mapped to 0x02126d98 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @684 to @620 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @620 to @696 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @696 to @733 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @733 to @745 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @745 to @750 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @753 to @755 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @759 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @759 to @765 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @765 to @728 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@730",
-      "to": "data_ov078_02126d50",
+      "to": "sTickBounceOffHillPmf",
       "evidence": "compiler temp mapped to 0x02126d50 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @686 to @622 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @622 to @698 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @698 to @735 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @735 to @747 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @747 to @752 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @757 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @761 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @761 to @767 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @767 to @730 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@732",
-      "to": "data_ov078_02126d60",
+      "to": "sEnterReturnHomePmf",
       "evidence": "compiler temp mapped to 0x02126d60 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @688 to @624 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @624 to @700 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @700 to @737 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @737 to @749 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @749 to @754 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @759 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @763 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @763 to @769 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @769 to @732 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@734",
-      "to": "data_ov078_02126d20",
+      "to": "sTickReturnHomePmf",
       "evidence": "compiler temp mapped to 0x02126d20 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @690 to @626 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @626 to @702 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @702 to @739 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @739 to @751 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @751 to @756 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @761 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @765 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @765 to @771 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @771 to @734 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@736",
-      "to": "data_ov078_02126d70",
+      "to": "sEnterHomeTalkPmf",
       "evidence": "compiler temp mapped to 0x02126d70 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @692 to @628 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @628 to @704 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @704 to @741 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @741 to @753 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @753 to @758 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @763 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @767 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @767 to @773 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @773 to @736 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@738",
-      "to": "data_ov078_02126d88",
+      "to": "sTickHomeTalkPmf",
       "evidence": "compiler temp mapped to 0x02126d88 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @694 to @630 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @630 to @706 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @706 to @743 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @743 to @755 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @760 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @765 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @769 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @769 to @775 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @775 to @738 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@740",
-      "to": "data_ov078_02126d30",
+      "to": "sEnterDamagedPmf",
       "evidence": "compiler temp mapped to 0x02126d30 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @696 to @632 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @632 to @708 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @708 to @745 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @745 to @757 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @762 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @767 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @771 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @771 to @777 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @777 to @740 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@742",
-      "to": "data_ov078_02126da0",
+      "to": "sTickDamagedPmf",
       "evidence": "compiler temp mapped to 0x02126da0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @698 to @634 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @634 to @710 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @710 to @747 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @747 to @759 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @764 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @769 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @773 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @773 to @779 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @779 to @742 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@744",
-      "to": "data_ov078_02126d08",
+      "to": "sEnterKnockbackPmf",
       "evidence": "compiler temp mapped to 0x02126d08 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @700 to @636 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @636 to @712 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @712 to @749 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @749 to @761 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @766 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @771 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @775 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @775 to @781 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @781 to @744 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@746",
-      "to": "data_ov078_02126d80",
+      "to": "sTickKnockbackPmf",
       "evidence": "compiler temp mapped to 0x02126d80 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @702 to @638 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @638 to @714 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @714 to @751 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @751 to @763 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @768 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @773 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @777 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @777 to @783 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @783 to @746 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@748",
-      "to": "data_ov078_02126d10",
+      "to": "sEnterGetUpPmf",
       "evidence": "compiler temp mapped to 0x02126d10 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @704 to @640 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @640 to @716 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @716 to @753 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @753 to @765 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @770 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @775 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @779 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @779 to @785 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @785 to @748 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@750",
-      "to": "data_ov078_02126cf0",
+      "to": "sTickGetUpPmf",
       "evidence": "compiler temp mapped to 0x02126cf0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @706 to @642 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @642 to @718 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @718 to @755 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @755 to @767 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @772 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @777 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @777 to @781 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @781 to @787 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @787 to @750 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@752",
-      "to": "data_ov078_02126df8",
+      "to": "sEnterGrabPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126df8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @708 to @644 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @644 to @720 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @720 to @757 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @757 to @769 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @774 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @777 to @779 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @779 to @783 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @783 to @789 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @789 to @752 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@754",
-      "to": "data_ov078_02126de0",
+      "to": "sTickGrabPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126de0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @710 to @646 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @646 to @722 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @722 to @759 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @759 to @771 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @776 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @779 to @781 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @781 to @785 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @785 to @791 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @791 to @754 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@756",
-      "to": "data_ov078_02126dc0",
+      "to": "sEnterCarryPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126dc0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @712 to @648 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @648 to @724 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @724 to @761 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @761 to @773 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @778 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @781 to @783 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @783 to @787 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @787 to @793 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @793 to @756 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@758",
-      "to": "data_ov078_02126db0",
+      "to": "sTickCarryPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126db0 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @714 to @650 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @650 to @726 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @726 to @763 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @763 to @775 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @780 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @783 to @785 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @785 to @789 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @789 to @795 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @795 to @758 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@760",
-      "to": "data_ov078_02126d18",
+      "to": "sEnterThrowPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126d18 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @716 to @652 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @652 to @728 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @728 to @765 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @777 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @777 to @782 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @785 to @787 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @787 to @791 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @791 to @797 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @797 to @760 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@762",
-      "to": "data_ov078_02126d48",
+      "to": "sTickThrowPlayerPmf",
       "evidence": "compiler temp mapped to 0x02126d48 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @718 to @654 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @654 to @730 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @730 to @767 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @779 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @779 to @784 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @787 to @789 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @789 to @793 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @793 to @799 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @799 to @762 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@764",
-      "to": "data_ov078_02126d90",
+      "to": "sEnterWalkHomePmf",
       "evidence": "compiler temp mapped to 0x02126d90 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @720 to @656 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @656 to @732 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @732 to @769 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @781 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @781 to @786 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @789 to @791 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @791 to @795 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @795 to @801 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @801 to @764 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@766",
-      "to": "data_ov078_02126da8",
+      "to": "sTickWalkHomePmf",
       "evidence": "compiler temp mapped to 0x02126da8 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @722 to @658 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @658 to @734 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @734 to @771 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @783 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @783 to @788 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @791 to @793 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @793 to @797 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @797 to @803 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @803 to @766 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@768",
-      "to": "data_ov078_02126d68",
+      "to": "sEnterDefeatedPmf",
       "evidence": "compiler temp mapped to 0x02126d68 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @724 to @660 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @660 to @736 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @736 to @773 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @785 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @785 to @790 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @793 to @795 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @795 to @799 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @799 to @805 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @805 to @768 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@770",
-      "to": "data_ov078_02126d58",
+      "to": "sTickDefeatedPmf",
       "evidence": "compiler temp mapped to 0x02126d58 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @726 to @662 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @662 to @738 when the TU included math/MtxStack.h in place of its local MTX_Concat43 and void * matrix externs (measured from the compiled object: same section, size and order). Re-keyed from @738 to @775 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @787 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @787 to @792 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @795 to @797 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @797 to @801 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @801 to @807 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @807 to @770 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -4047,301 +4047,301 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_ov078_02126ce0",
+      "symbol": "sTickActivatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126ce8",
+      "symbol": "sEnterActivatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126cf0",
+      "symbol": "sTickGetUpPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126cf8",
+      "symbol": "sEnterIntroTalkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d00",
+      "symbol": "sBombkingEnterChasePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d08",
+      "symbol": "sEnterKnockbackPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d10",
+      "symbol": "sEnterGetUpPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d18",
+      "symbol": "sEnterThrowPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d20",
+      "symbol": "sTickReturnHomePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d28",
+      "symbol": "sEnterThrownPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d30",
+      "symbol": "sEnterDamagedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d38",
+      "symbol": "sTickThrownPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d40",
+      "symbol": "sTickInactivePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d48",
+      "symbol": "sTickThrowPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d50",
+      "symbol": "sTickBounceOffHillPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d58",
+      "symbol": "sTickDefeatedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d60",
+      "symbol": "sEnterReturnHomePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d68",
+      "symbol": "sEnterDefeatedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d70",
+      "symbol": "sEnterHomeTalkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d78",
+      "symbol": "sEnterInactivePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d80",
+      "symbol": "sTickKnockbackPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d88",
+      "symbol": "sTickHomeTalkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d90",
+      "symbol": "sEnterWalkHomePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126d98",
+      "symbol": "sEnterBounceOffHillPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126da0",
+      "symbol": "sTickDamagedPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126da8",
+      "symbol": "sTickWalkHomePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126db0",
+      "symbol": "sTickCarryPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126db8",
+      "symbol": "sTickIntroTalkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126dc0",
+      "symbol": "sEnterCarryPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126dc8",
+      "symbol": "sTickChasePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126dd0",
+      "symbol": "sTickHeldByPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126dd8",
+      "symbol": "sEnterHeldByPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126de0",
+      "symbol": "sTickGrabPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126de8",
+      "symbol": "sTickThrowBombPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126df0",
+      "symbol": "sEnterThrowBombPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126df8",
+      "symbol": "sEnterGrabPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f48",
+      "symbol": "sBombkingModelFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f54",
+      "symbol": "sBombkingGetupAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f60",
+      "symbol": "sBombkingDamageAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f6c",
+      "symbol": "sBombkingJumpAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f78",
+      "symbol": "sBombkingJumpedAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f84",
+      "symbol": "sBombkingLiftAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f90",
+      "symbol": "sBombkingStruggleAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126f9c",
+      "symbol": "sBombkingThrowAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126fa8",
+      "symbol": "sBombkingWait1AnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126fb4",
+      "symbol": "sBombkingWait2AnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126fc0",
+      "symbol": "sBombkingWalk1AnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126fcc",
+      "symbol": "sBombkingWalk2AnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126fd8",
+      "symbol": "sBombkingStartAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov078_02126fe4",
+      "symbol": "sHeldPlayerCarryOffsetsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"

@@ -1,73 +1,25 @@
 //cpp
 /* daDoor_c -- the plain warp door (registry profile DOOR).
  *
- * param1's high halfword picks the door's entry in the 16-byte table at
- * data_ov100_02148204 (its model and key-model files, the star count or key
- * it needs, the save-flag bit it sets and the message it shows). Read off the
- * ROM, that table has 19 entries, indexed by what InitResources leaves in
- * param1 (the "variant"): 0 and 1 carry no star or key; 2..6 need 1, 1, 3, 3
- * and 8 stars; 7..13 are key doors holding key indices 0..6; 14..18 carry
- * neither. A door is a state machine: the pointer at +0x140 (mState) names
- * the current state, a pair of pointers-to-member -- enter, then execute --
- * that SetState stores and calls the enter member of, and Behavior
- * calls the execute member of every frame with the player
- * CalculateRelativePlayerPos returns. The nine states are the 16-byte tables
- * data_ov100_021488a4 .. data_ov100_02148924, which the module's static
- * initializer fills from the pointer-to-member constants at
- * 0x021480d4..0x02148144; the fourteen St_* members below are those
- * members, the rest are what they call. Which members each table holds
- * (enter / execute), read off that initializer:
- *
- *   021488a4  none                      / St_CharIntro_Main
+ *   sCharIntroState  none                      / St_CharIntro_Main
  *               -- the exit sequence of UpdateCharIntro
- *   021488b4  none                      / St_StayClosed_Main
+ *   sStayClosedState  none                      / St_StayClosed_Main
  *               -- the closed door
- *   021488c4  St_TalkingToPlayer_Init   / St_TalkingToPlayer_Main
+ *   sTalkingToPlayerState  St_TalkingToPlayer_Init   / St_TalkingToPlayer_Main
  *               -- a message was shown
- *   021488d4  St_UnlockingWithStar_Init / St_UnlockingWithStar_Main
+ *   sUnlockingWithStarState  St_UnlockingWithStar_Init / St_UnlockingWithStar_Main
  *               -- star door: TryTalkToDoor took
- *   021488e4  St_UnlockingWithKey_Init  / St_UnlockingWithKey_Main
+ *   sUnlockingWithKeyState  St_UnlockingWithKey_Init  / St_UnlockingWithKey_Main
  *               -- key door: TryTalkToKeyDoor took
- *   021488f4  St_OpenClose_Init         / St_OpenClose_Main
+ *   sOpenCloseState  St_OpenClose_Init         / St_OpenClose_Main
  *               -- the swing
- *   02148904  St_CharChange_Init        / St_CharChange_Main
+ *   sCharChangeState  St_CharChange_Init        / St_CharChange_Main
  *               -- animation, character switch, then on into the swing
- *   02148914  St_OpenClose_InitNearEnd  / St_OpenClose_Main
+ *   sOpenCloseNearEndState  St_OpenClose_InitNearEnd  / St_OpenClose_Main
  *               -- the swing, starting 0x18 frames from its end
- *   02148924  none                      / St_Wait_Main
+ *   sWaitState  none                      / St_Wait_Main
  *               -- wait for the countdown, then back to the closed door
- * ("none" is the null pointer-to-member the initializer copies from
- * 0x02086b58.)
  *
- * STATE NAMES. The fourteen state members and SetState carried their ROM
- * addresses until now; the names above are reconstructed, and the ROM records
- * none of them. They follow daStarGate_c (src/game/actors/d_a_star_gate.cpp,
- * include/daStarGate_c.h) -- the class whose code starts at 0x021458d4,
- * directly above this unit, and whose state machine is the same shape: a
- * 0x10 record of two pointers-to-member, a SetState that adopts a record
- * and runs its init half, a Behavior that runs the main half with the player,
- * and the same St_<state>_Init / St_<state>_Main spelling for the halves.
- * Four of its state names describe the same behaviour here and are reused
- * verbatim -- St_StayClosed_Main, St_OpenClose_Init/_Main,
- * St_TalkingToPlayer_Init/_Main and St_Wait_Main. This class splits
- * daStarGate_c's single St_Unlocking into St_UnlockingWithStar and
- * St_UnlockingWithKey because a door has both paths (one gated on the star
- * count, one on a held key) and they are separate state records here. Each
- * name is earned from the body below it. The helpers they call are coined
- * the same way (include/daDoor_c.h lists them): three take daStarGate_c's
- * names for identical bodies, and the four static *KuppaMsgBgm ones are
- * named for sub sequence 0x24, NCS_BGM_KUPPAMSG in the ROM's
- * sound_data.sdat.
- *
- * This file is the whole linker unit 0x021443f4..0x021458d4, 32 functions:
- * D1 and D0 (daWanwan2_c_classInit, src/game/actors/d_a_wanwan2.cpp, ends exactly at
- * 0x021443f4 below them), the 24 helpers in 0x02144468..0x021453d8
- * (St_CharIntro_Main first, SetState last), CleanupResources, OnPendingDestroy, Render,
- * Behavior, InitResources, and last the registry factory daDoor_c_classInit
- * (0x0214589c); daStarGate_c's first function
- * (src/game/actors/d_a_star_gate.cpp) starts exactly at 0x021458d4 above
- * it. The out-of-line destructor is the key function, so this TU also
- * emits the vtable and the RTTI.
  *
  * It replaces the one-function sources for _ZN8daDoor_cD1Ev,
  * _ZN8daDoor_cD0Ev, the 24 helpers (each of those sources was named for the
@@ -105,7 +57,8 @@
  *   installs the record by address.
  */
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
+/* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
+   0x9c00 + n is file n of ARCHIVE/ar1.narc. */
 enum daDoor_c_AssetId {
     ASSET_OBJ_DOOR0_STAR_BMD = 0x043e,
     ASSET_OBJ_DOOR0_STAR1_BMD = 0x043f,
@@ -114,7 +67,11 @@ enum daDoor_c_AssetId {
     ASSET_OBJ_DOOR1_BMD = 0x0443,
     ASSET_OBJ_DOOR2_BORO_BMD = 0x0444,
     ASSET_OBJ_DOOR4_YAMI_BMD = 0x0445,
-    ASSET_OBJ_DOOR5_HORROR_BMD = 0x0446
+    ASSET_OBJ_DOOR5_HORROR_BMD = 0x0446,
+    ASSET_DOOR_OPEN_BCA = 0x9c08,
+    ASSET_OBJ_DOOR0_BMD = 0x9c09,
+    ASSET_OBJ_DOOR0_KEYHOLE_BMD = 0x9c0a,
+    ASSET_OBJ_DOOR3_TETSU_BMD = 0x9c0b
 };
 
 #pragma defer_codegen off
@@ -196,7 +153,7 @@ enum DoorSaveFlag {
 enum { ACTOR_OBJ_KEY = 0x11a };
 
 /* One state: the 16-byte {enter, execute} pointer-to-member pair
-   data_ov100_021488a4 .. data_ov100_02148924 are built from. The player is
+   sCharIntroState .. sWaitState are built from. The player is
    handed over as an int. */
 typedef int (daDoor_c::*daDoor_StatePmf)(int);
 struct daDoor_StateRecord {
@@ -237,7 +194,7 @@ extern daDoor_StatePmf __ptmf_null;
 
 /* Indexed by mKeyModelIdx - 1: the character func_ov100_02144528 switches the
    player to. */
-unsigned char data_ov100_021480d0[4] = {0x00, 0x01, 0x02, 0x00};
+unsigned char sKeyModelCharacters[4] = {0x00, 0x01, 0x02, 0x00};
 
 /* The camera, and the player array indexed by the current player id. */
 extern dCamera_c *gCamera;
@@ -265,18 +222,18 @@ extern ModelFile *gKeyModelFiles[];
    gDoorOpenAnimationFile is the one the helpers release and hand to
    dExtFrameCtrl_c::LoadFile. */
 /* -------------------------------------------------------------------------- */
-ModelFile gRegularDoorModelFile(0x9c09);
-ModelFile gDoorKeyHoleModelFile(0x9c0a);
+ModelFile gRegularDoorModelFile(ASSET_OBJ_DOOR0_BMD);
+ModelFile gDoorKeyHoleModelFile(ASSET_OBJ_DOOR0_KEYHOLE_BMD);
 ModelFile gObjDoor0StarModelFile(ASSET_OBJ_DOOR0_STAR_BMD);
 ModelFile gObjDoor0Star1ModelFile(ASSET_OBJ_DOOR0_STAR1_BMD);
 ModelFile gObjDoor0Star3ModelFile(ASSET_OBJ_DOOR0_STAR3_BMD);
 ModelFile gObjDoor0Star10ModelFile(ASSET_OBJ_DOOR0_STAR10_BMD);
 ModelFile gObjDoor1ModelFile(ASSET_OBJ_DOOR1_BMD);
 ModelFile gObjDoor2BoroModelFile(ASSET_OBJ_DOOR2_BORO_BMD);
-ModelFile gRustedMetalDoorModelFile(0x9c0b);
+ModelFile gRustedMetalDoorModelFile(ASSET_OBJ_DOOR3_TETSU_BMD);
 ModelFile gObjDoor4YamiModelFile(ASSET_OBJ_DOOR4_YAMI_BMD);
 ModelFile gObjDoor5HorrorModelFile(ASSET_OBJ_DOOR5_HORROR_BMD);
-AnimFile gDoorOpenAnimationFile(0x9c08);
+AnimFile gDoorOpenAnimationFile(ASSET_DOOR_OPEN_BCA);
 
 DoorVariantInfo data_ov100_02148204[19] = {
     {&gRegularDoorModelFile, 0, -1, -1, -1, 0, -1, 0},
@@ -301,28 +258,23 @@ DoorVariantInfo data_ov100_02148204[19] = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* The nine door states, in static-initializer order. Each is a 16-byte
-   {enter, execute} pair; the enterless states copy the null record arm9
-   keeps at __ptmf_null. mwcc writes the member images this initializer
-   reads as the .data constants at 0x021480d4..0x02148144, as the
-   cartridge has them. */
 /* -------------------------------------------------------------------------- */
-daDoor_StateRecord data_ov100_021488b4 = {__ptmf_null,
+daDoor_StateRecord sStayClosedState = {__ptmf_null,
                                           (daDoor_StatePmf)&daDoor_c::St_StayClosed_Main};
-daDoor_StateRecord data_ov100_021488c4 = {(daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Init,
+daDoor_StateRecord sTalkingToPlayerState = {(daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Init,
                                           (daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Main};
-daDoor_StateRecord data_ov100_021488d4 = {(daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Init,
+daDoor_StateRecord sUnlockingWithStarState = {(daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Init,
                                           (daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Main};
-daDoor_StateRecord data_ov100_021488e4 = {(daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Init,
+daDoor_StateRecord sUnlockingWithKeyState = {(daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Init,
                                           (daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Main};
-daDoor_StateRecord data_ov100_021488f4 = {(daDoor_StatePmf)&daDoor_c::St_OpenClose_Init,
+daDoor_StateRecord sOpenCloseState = {(daDoor_StatePmf)&daDoor_c::St_OpenClose_Init,
                                           (daDoor_StatePmf)&daDoor_c::St_OpenClose_Main};
-daDoor_StateRecord data_ov100_02148904 = {(daDoor_StatePmf)&daDoor_c::St_CharChange_Init,
+daDoor_StateRecord sCharChangeState = {(daDoor_StatePmf)&daDoor_c::St_CharChange_Init,
                                           (daDoor_StatePmf)&daDoor_c::St_CharChange_Main};
-daDoor_StateRecord data_ov100_02148914 = {(daDoor_StatePmf)&daDoor_c::St_OpenClose_InitNearEnd,
+daDoor_StateRecord sOpenCloseNearEndState = {(daDoor_StatePmf)&daDoor_c::St_OpenClose_InitNearEnd,
                                           (daDoor_StatePmf)&daDoor_c::St_OpenClose_Main};
-daDoor_StateRecord data_ov100_02148924 = {__ptmf_null, (daDoor_StatePmf)&daDoor_c::St_Wait_Main};
-daDoor_StateRecord data_ov100_021488a4 = {__ptmf_null,
+daDoor_StateRecord sWaitState = {__ptmf_null, (daDoor_StatePmf)&daDoor_c::St_Wait_Main};
+daDoor_StateRecord sCharIntroState = {__ptmf_null,
                                           (daDoor_StatePmf)&daDoor_c::St_CharIntro_Main};
 
 /* recovered: real C++ destructor -- the compiler emits the whole body.
@@ -334,13 +286,12 @@ daDoor_StateRecord data_ov100_021488a4 = {__ptmf_null,
 daDoor_c::~daDoor_c() {}
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 2 -- St_CharIntro_Main, 0x02144468, size 0x80 */
 /* -------------------------------------------------------------------------- */
-/* State 021488a4, execute member. Once UpdateCharIntro lets the player
+/* State sCharIntroState, execute member. Once UpdateCharIntro lets the player
    out (it returns 0), clear the data_ov100_02148704 latch, call
    SaveData::SetCharacterIntro(mKeyModelIdx - 1) (or, for variant 0xd,
    Sound::ChangeMusicVolume(0x7f, 0xcb33 = 12.7 as fx32)) and go to state
-   data_ov100_021488b4. The player is taken as the int the member-pointer call
+   sStayClosedState. The player is taken as the int the member-pointer call
    passes. Was a C source. */
 int daDoor_c::St_CharIntro_Main(int p) {
     if (!UpdateCharIntro((daPly_c *)p)) {
@@ -350,30 +301,28 @@ int daDoor_c::St_CharIntro_Main(int p) {
         } else {
             Sound::ChangeMusicVolume(0x7f, 0xcb33);
         }
-        SetState(&data_ov100_021488b4, p);
+        SetState(&sStayClosedState, p);
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 3 -- St_Wait_Main, 0x021444e8, size 0x40 */
 /* -------------------------------------------------------------------------- */
-/* State 02148924, execute member. Go to state data_ov100_021488b4 once
+/* State sWaitState, execute member. Go to state sStayClosedState once
    FadeOutKuppaMsgBgm reports the shared countdown done. Was a C source. */
 int daDoor_c::St_Wait_Main(int a1) {
     if (daDoor_c::FadeOutKuppaMsgBgm()) {
-        SetState(&data_ov100_021488b4, a1);
+        SetState(&sStayClosedState, a1);
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- St_CharChange_Main, 0x02144528, size 0x1d0 */
 /* -------------------------------------------------------------------------- */
-/* State 02148904, execute member. Run the door animation; once it has
+/* State sCharChangeState, execute member. Run the door animation; once it has
    finished, and while mTimer is zero:
      - variants other than 0xd switch the player to
-       data_ov100_021480d0[mKeyModelIdx - 1] (character 3 when that is already
+       sKeyModelCharacters[mKeyModelIdx - 1] (character 3 when that is already
        the current character), daPly_c::SetRealCharacter. With the
        data_ov100_02148704 latch set they also set the player's mHasNoCap,
        play sound 0x7e, set mTimer to 0x40 (64) and call
@@ -392,7 +341,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
     if (mModel.Finished() != 0) {
         if (mTimer == 0) {
             if (param1 != DOOR_LAST_KEY_MODEL) {
-                unsigned int ch = data_ov100_021480d0[mKeyModelIdx - 1];
+                unsigned int ch = sKeyModelCharacters[mKeyModelIdx - 1];
                 if (ch == gSaveBlock.file.mCharacter)
                     ch = 3;
                 pl->SetRealCharacter(ch);
@@ -416,7 +365,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                           &mCamSpacePos);
         }
         if (DecIfAbove0_Byte(&mTimer) == 0) {
-            void *r1 = data_ov100_02148704 != 0 ? 0 : &data_ov100_021488f4;
+            void *r1 = data_ov100_02148704 != 0 ? 0 : &sOpenCloseState;
             if (TryOpenDoor(r1, pl) != 0) {
                 if (data_ov100_02148704 != 0)
                     pl->OpenBigDoor();
@@ -433,9 +382,8 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 5 -- St_CharChange_Init, 0x021446f8, size 0x38 */
 /* -------------------------------------------------------------------------- */
-/* State 02148904, enter member. Open the big door, zero mTimer and carry on
+/* State sCharChangeState, enter member. Open the big door, zero mTimer and carry on
    through St_OpenClose_Init. Was a C source. */
 void daDoor_c::St_CharChange_Init(daPly_c *r1) {
     r1->OpenBigDoor();
@@ -444,13 +392,12 @@ void daDoor_c::St_CharChange_Init(daPly_c *r1) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 6 -- St_OpenClose_Main, 0x02144730, size 0x1ec */
 /* -------------------------------------------------------------------------- */
-/* States 021488f4 and 02148914, execute member: the door swinging. Under the
+/* States sOpenCloseState and sOpenCloseNearEndState, execute member: the door swinging. Under the
    data_ov100_02148704 latch, once the current frame is past the animation's
    frame count minus 0x28 (40) it runs UpdateCharIntro every frame. When
-   the animation finishes it goes to state data_ov100_021488a4 (latch set) or
-   data_ov100_021488b4, stores the area id on the far side (the low byte of
+   the animation finishes it goes to state sCharIntroState (latch set) or
+   sStayClosedState, stores the area id on the far side (the low byte of
    mAngle.x when mScale.z is negative, else of mAngle.z -- see Render) as the
    player's mAreaId and ChangeArea's it, clears the DOOR_CAMERA_FLAGS camera
    bits and plays the swing-end sound. Before the end: with a nonzero
@@ -471,9 +418,9 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
     if (mModel.Finished() != 0) {
         int t;
         if (data_ov100_02148704 != 0)
-            SetState(&data_ov100_021488a4, (int)player);
+            SetState(&sCharIntroState, (int)player);
         else
-            SetState(&data_ov100_021488b4, (int)player);
+            SetState(&sStayClosedState, (int)player);
         if (mScale.z < 0)
             t = mAngle.x;
         else
@@ -505,9 +452,8 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 7 -- St_OpenClose_InitNearEnd, 0x0214491c, size 0x34 */
 /* -------------------------------------------------------------------------- */
-/* State 02148914, enter member: start the door animation 0x18 (24) frames
+/* State sOpenCloseNearEndState, enter member: start the door animation 0x18 (24) frames
    from its end (the current frame is 20.12, hence the << 12) and zero mTimer.
    Was a C source. */
 int daDoor_c::St_OpenClose_InitNearEnd() {
@@ -519,9 +465,8 @@ int daDoor_c::St_OpenClose_InitNearEnd() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 8 -- St_OpenClose_Init, 0x02144950, size 0x78 */
 /* -------------------------------------------------------------------------- */
-/* State 021488f4, enter member (and what St_CharChange_Init carries on
+/* State sOpenCloseState, enter member (and what St_CharChange_Init carries on
    with): rewind the door animation, show both areas the door joins (the low
    bytes of mAngle.x and mAngle.z), set the camera flag bits DOOR_CAMERA_FLAGS,
    play the swing-start sound and zero mTimer. Was a C source, which read the
@@ -539,11 +484,10 @@ int daDoor_c::St_OpenClose_Init(daPly_c *pl, int unused) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 9 -- St_UnlockingWithKey_Main, 0x021449c8, size 0x70 */
 /* -------------------------------------------------------------------------- */
-/* State 021488e4, execute member. Once daPly_c::Unk_020ca488 returns 0, set
+/* State sUnlockingWithKeyState, execute member. Once daPly_c::Unk_020ca488 returns 0, set
    this door's DOOR_SAVE_KEY_UNLOCKED save-flag bit and go to state
-   data_ov100_021488b4. */
+   sStayClosedState. */
 int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
     if (!a2->Unk_020ca488()) {
         signed char sh =
@@ -551,15 +495,14 @@ int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
              (param1
               << 4))[0xa]; /* flagShift; the array-indexed spelling compiles to a different load */
         gSaveBlock.file.flags1 |= DOOR_SAVE_KEY_UNLOCKED << sh;
-        SetState(&data_ov100_021488b4, (int)a2);
+        SetState(&sStayClosedState, (int)a2);
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 10 -- St_UnlockingWithKey_Init, 0x02144a38, size 0x1bc */
 /* -------------------------------------------------------------------------- */
-/* State 021488e4, enter member. Open the big door, place the player at the
+/* State sUnlockingWithKeyState, enter member. Open the big door, place the player at the
    door's front or back (PlacePlayer, offsets (75, 0, 110) and
    (75, 0, -110) units from the door), and spawn an OBJ_KEY (param1 = the
    door's key index) at (-76, 0, 109) units from the player, rotated by the
@@ -600,11 +543,10 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 11 -- St_UnlockingWithStar_Main, 0x02144bf4, size 0x70 */
 /* -------------------------------------------------------------------------- */
-/* State 021488d4, execute member. Unless the player is opening the door
+/* State sUnlockingWithStarState, execute member. Unless the player is opening the door
    with a star, set this door's DOOR_SAVE_STAR_UNLOCKED save-flag bit and
-   send the player through (state data_ov100_021488f4). */
+   send the player through (state sOpenCloseState). */
 int daDoor_c::St_UnlockingWithStar_Main(daPly_c *a2) {
     if (!a2->IsOpeningDoorWithStar()) {
         signed char sh =
@@ -612,39 +554,36 @@ int daDoor_c::St_UnlockingWithStar_Main(daPly_c *a2) {
              (param1
               << 4))[0xa]; /* flagShift; the array-indexed spelling compiles to a different load */
         gSaveBlock.file.flags1 |= DOOR_SAVE_STAR_UNLOCKED << sh;
-        TryOpenDoor(&data_ov100_021488f4, a2);
+        TryOpenDoor(&sOpenCloseState, a2);
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 12 -- St_UnlockingWithStar_Init, 0x02144c64, size 0x8 */
 /* -------------------------------------------------------------------------- */
-/* State 021488d4, enter member: does nothing. Was a C source. */
+/* State sUnlockingWithStarState, enter member: does nothing. Was a C source. */
 int daDoor_c::St_UnlockingWithStar_Init() {
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 13 -- St_TalkingToPlayer_Main, 0x02144c6c, size 0x60 */
 /* -------------------------------------------------------------------------- */
-/* State 021488c4, execute member. Tick the shared countdown; once
+/* State sTalkingToPlayerState, execute member. Tick the shared countdown; once
    daPly_c::GetTalkState() returns -1 and the player has left the door's box,
-   go to state data_ov100_02148924. Was a C source. */
+   go to state sWaitState. Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
     daDoor_c::UpdateKuppaMsgBgm();
     if (r1->GetTalkState() == -1) {
         if (IsInFrontOfPlayer(r1) == 0) {
-            SetState(&data_ov100_02148924, (int)r1);
+            SetState(&sWaitState, (int)r1);
         }
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 14 -- St_TalkingToPlayer_Init, 0x02144ccc, size 0x2c */
 /* -------------------------------------------------------------------------- */
-/* State 021488c4, enter member. Play sound 0xb8 at the door and start the
+/* State sTalkingToPlayerState, enter member. Play sound 0xb8 at the door and start the
    shared countdown at 0x87 (135). Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Init() {
     func_02012694(0xb8, &mCamSpacePos);
@@ -653,25 +592,24 @@ int daDoor_c::St_TalkingToPlayer_Init() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 15 -- St_StayClosed_Main, 0x02144cf8, size 0x28c */
 /* -------------------------------------------------------------------------- */
-/* State 021488b4, execute member: the closed door. When the player is in its
+/* State sStayClosedState, execute member: the closed door. When the player is in its
    box (IsInFrontOfPlayer), decide:
      - a star door (starsNeeded >= 0) that is not yet unlocked, with fewer
        stars than it needs: show its message (when IsKuppaMsgBgmOver
-       allows one) and go to state data_ov100_021488c4; with enough stars,
-       call TryTalkToDoor(0) and go to data_ov100_021488d4;
+       allows one) and go to state sTalkingToPlayerState; with enough stars,
+       call TryTalkToDoor(0) and go to sUnlockingWithStarState;
      - a key door (keyIndex >= 0) that is not yet unlocked: with
        DOOR_SAVE_HAVE_KEY << keyIndex set, call TryTalkToKeyDoor and go to
-       data_ov100_021488e4; without it, show a message and go to
-       data_ov100_021488c4. The message is 0x28 or 0x23 for key index 6 (by
+       sUnlockingWithKeyState; without it, show a message and go to
+       sTalkingToPlayerState. The message is 0x28 or 0x23 for key index 6 (by
        whether NumGlowingRabbitsFound is nonzero); otherwise the entry's
        message when the variant is 9..0xb or any of the flags1 bits 0xbe is
        set, else message 0x17. After the message for key index 5, flags2 bit
        16 is also set;
      - anything else: the player goes through (TryOpenDoor), into
-       data_ov100_02148904 for a nonzero mKeyModelIdx, else
-       data_ov100_021488f4.
+       sCharChangeState for a nonzero mKeyModelIdx, else
+       sOpenCloseState.
    Where ShowMessage, TryTalkToDoor or TryTalkToKeyDoor returns 0, control
    goes to the last case. The message position is mSpeed (see
    InitResources). Was a C source. */
@@ -686,11 +624,11 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                     if (daDoor_c::IsKuppaMsgBgmOver() == 0)
                         return 1;
                     if (b->ShowMessage(*this, entry->msg, &mSpeed, 0, 2) != 0) {
-                        SetState(&data_ov100_021488c4, (int)b);
+                        SetState(&sTalkingToPlayerState, (int)b);
                         return 1;
                     }
                 } else if (b->TryTalkToDoor(0) != 0) {
-                    SetState(&data_ov100_021488d4, (int)b);
+                    SetState(&sUnlockingWithStarState, (int)b);
                     return 1;
                 }
             }
@@ -718,26 +656,25 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                                 msg = sel ? entry->msg : 0x17;
                             }
                             if (b->ShowMessage(*this, (short)msg, &mSpeed, 0, 2) != 0) {
-                                SetState(&data_ov100_021488c4, (int)b);
+                                SetState(&sTalkingToPlayerState, (int)b);
                                 if (entry->keyIndex == 5)
                                     gSaveBlock.file.flags2 |= 0x10000;
                                 return 1;
                             }
                         }
                     } else if (b->TryTalkToKeyDoor() != 0) {
-                        SetState(&data_ov100_021488e4, (int)b);
+                        SetState(&sUnlockingWithKeyState, (int)b);
                         return 1;
                     }
                 }
             }
         }
-        TryOpenDoor((mKeyModelIdx != 0) ? &data_ov100_02148904 : &data_ov100_021488f4, b);
+        TryOpenDoor((mKeyModelIdx != 0) ? &sCharChangeState : &sOpenCloseState, b);
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 16 -- IsKuppaMsgBgmOver, 0x02144f84, size 0x48 */
 /* -------------------------------------------------------------------------- */
 /* 1 when the shared countdown is zero, the music volume gMusicVolume is at
    0x7f000 (127.0 as fx32) and the sub-channel volume gSubVolume is
@@ -747,7 +684,6 @@ int daDoor_c::IsKuppaMsgBgmOver() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 17 -- FadeOutKuppaMsgBgm, 0x02144fcc, size 0x48 */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown (UpdateKuppaMsgBgm); when it is done, call
    Sound::PlaySub(0x24, 0x7f, 0, 0x7222 = 7.13 as fx32, 0) and return its
@@ -760,7 +696,6 @@ int daDoor_c::FadeOutKuppaMsgBgm() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 18 -- UpdateKuppaMsgBgm, 0x02145014, size 0x5c */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown data_ov100_02148708 (DecIfAbove0_Short); while
    the ticked value is still nonzero, call Sound::PlaySub(0x24, 0x14, 0x7f,
@@ -775,7 +710,6 @@ int daDoor_c::UpdateKuppaMsgBgm() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 19 -- StartKuppaMsgBgm, 0x02145070, size 0x10 */
 /* -------------------------------------------------------------------------- */
 /* Start the shared countdown at v. Was a C source. */
 void daDoor_c::StartKuppaMsgBgm(int v) {
@@ -783,7 +717,6 @@ void daDoor_c::StartKuppaMsgBgm(int v) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 20 -- UpdateCharIntro, 0x02145080, size 0xf0 */
 /* -------------------------------------------------------------------------- */
 /* The exit timing, branching on the variant. Variant 0xd stores the 0/1
    result of daPly_c::TryExitWhiteDoorWithStar in mTimer. Every other variant
@@ -814,7 +747,6 @@ int daDoor_c::UpdateCharIntro(daPly_c *player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 21 -- PlacePlayer, 0x02145170, size 0x54 */
 /* -------------------------------------------------------------------------- */
 /* Place the player at the door: offset a, facing the door's mAngle.y turned
    half round, when mScale.z > 0; offset b, facing mAngle.y, otherwise -- the new facing also copied to the player's
@@ -834,17 +766,16 @@ void daDoor_c::PlacePlayer(daPly_c *pl, Vector3 *a, Vector3 *b) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 22 -- TryOpenDoor, 0x021451c4, size 0x120 */
 /* -------------------------------------------------------------------------- */
 /* Send the player through: unless no state was given (then
-   data_ov100_021488f4 is used without asking), the player must be able to
+   sOpenCloseState is used without asking), the player must be able to
    enter from its side (daPly_c::CanEnterDoor, told whether mScale.z <= 0);
    place it through PlacePlayer with the offsets (0, 0, 100) and
    (0, 0, -100) units, go to the given state and call SetTouchScreenDelay.
    Returns 0 when the player cannot enter. */
 int daDoor_c::TryOpenDoor(void *r5, daPly_c *r4) {
     if (r5 == 0) {
-        r5 = &data_ov100_021488f4;
+        r5 = &sOpenCloseState;
     } else if (r4->CanEnterDoor(mScale.z <= 0) == 0) {
         return 0;
     }
@@ -862,7 +793,6 @@ static inline int Abs(int v) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 23 -- IsInFrontOfPlayer, 0x021452e4, size 0x8c */
 /* -------------------------------------------------------------------------- */
 /* 1 when the player is inside the door's box (the player's door-relative
    offset in mScale within 75, 50 and 110 units, bounds inclusive) and
@@ -884,7 +814,6 @@ int daDoor_c::IsInFrontOfPlayer(daPly_c *r1) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 24 -- CalculateRelativePlayerPos, 0x02145370, size 0x68 */
 /* -------------------------------------------------------------------------- */
 /* The player's position in the door's frame (the offset from the door,
    rotated by minus mAngle.y), stored into the door's
@@ -899,7 +828,6 @@ daPly_c *daDoor_c::CalculateRelativePlayerPos() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 25 -- SetState, 0x021453d8, size 0x54 */
 /* -------------------------------------------------------------------------- */
 /* Enter a state: store the address of the state table at +0x140 (mState) and
    call its enter member with the player, if it has one. */
@@ -1000,9 +928,9 @@ inline u32 daDoor_c::GetParam1() const {
  * the door animation (speed 0x1000 = 1.0); build the model matrix from the
  * position >> 3 and mAngle.y and give it to the door model and, when the entry
  * has a second file, a freshly built key model; then choose the starting
- * state: data_ov100_02148914 if the player stands inside |mScale.x| <= 75,
+ * state: sOpenCloseNearEndState if the player stands inside |mScale.x| <= 75,
  * |mScale.y| <= 50, |mScale.z| <= 500 units of the door (mScale is the
- * player's offset, set by CalculateRelativePlayerPos), else data_ov100_021488b4.
+ * player's offset, set by CalculateRelativePlayerPos), else sStayClosedState.
  *
  * 0x05c/0x060/0x064 are mPos.x/.y/.z and 0x08e mAngle.y, so the opening call
  * moves the door by (75, 0, 0) units rotated by its own facing angle; the two
@@ -1096,19 +1024,14 @@ s32 daDoor_c::InitResources() {
     CalculateRelativePlayerPos();
 
     if (Abs(mScale.x) <= 0x4b000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x1f4000)
-        SetState(&data_ov100_02148914, r4);
+        SetState(&sOpenCloseNearEndState, r4);
     else
-        SetState(&data_ov100_021488b4, r4);
+        SetState(&sStayClosedState, r4);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 31 -- daDoor_c_classInit, 0x0214589c, size 0x38 */
 /* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daDoor_c through RTTI,
- * allocation size, vtable identity, and the DOOR registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Door_Spawn. */
 daDoor_c *daDoor_c_classInit() {
     return new daDoor_c;
 }

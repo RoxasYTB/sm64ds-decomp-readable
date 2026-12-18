@@ -557,7 +557,7 @@ banner-blink logic).
 
 ## The minigame camera, and the base fields it explains
 
-`Camera_UpdateMatrices` (in `src/minigames/unit020bfec0.cpp`) is the [ov006](../config/arm9/overlays/ov006/symbols.txt) routine every 3D minigame scene
+`Camera_UpdateMatrices` (in `src/minigames/d_mg_hosts.cpp`) is the [ov006](../config/arm9/overlays/ov006/symbols.txt) routine every 3D minigame scene
 calls once a frame. The 0xbc-byte record it works on is `MgCamera`, defined once
 in `include/MgCamera.h`:
 

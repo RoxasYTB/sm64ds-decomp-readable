@@ -5,8 +5,8 @@
  * burns a daPly_c it touches, and is knocked away when its collider reports
  * hitFlags bit 0x10 (mega character, by dCc_c.h's unverified table).
  * On expiry, a wall or water it puffs into dust and destroys itself.
- * ov002 0x020f8858..0x020f934c, 10 functions; the last is the registry
- * factory daFPknBall_c_classInit (0x020f9304), `new daFPknBall_c()`.
+ * 10 functions in ov002; the last is the registry factory
+ * daFPknBall_c_classInit, `new daFPknBall_c()`.
  *
  * RTTI names daFPknBall_c. One out-of-line destructor under defer_codegen
  * off emits D1, D0, then a homeless D2, and .text follows source order.
@@ -59,9 +59,9 @@ enum { HIT_MEGA_CHARACTER = 0x10 };
 
 /* Per-variant trail height and the two particle ids. mVariant is param1 & 7;
    the retail tables hold the five values the fireball actually indexes. */
-const s32 data_ov002_02100334[5] = {0xa0, 0x105, 0x7f, 0xa0, 0xaf};
-const s32 data_ov002_02100320[5] = {0x78000, 0x46000, 0x82000, 0x78000, 0x6e000};
-const s32 data_ov002_02100348[5] = {0xa1, 0x106, 0x80, 0xa1, 0xb0};
+const s32 sTrailParticleByVariant[5] = {0xa0, 0x105, 0x7f, 0xa0, 0xaf};
+const s32 sTrailHeightByVariant[5] = {0x78000, 0x46000, 0x82000, 0x78000, 0x6e000};
+const s32 sSparkParticleByVariant[5] = {0xa1, 0x106, 0x80, 0xa1, 0xb0};
 
 /* local extern: arm9/ov002 C helpers with no shared header yet. Vec3_Asr is
    not among them any more -- math/CalcLib.h, included above, declares it. */
@@ -143,12 +143,12 @@ void daFPknBall_c::UpdateVisuals() {
     pos = mPos;
     if (mMirrored != 0)
         pos.x *= -1;
-    pos.y += data_ov002_02100320[mVariant];
+    pos.y += sTrailHeightByVariant[mVariant];
 
-    mTrailEffect = Particle::System::NewCleanParticle(mTrailEffect, data_ov002_02100334[mVariant],
+    mTrailEffect = Particle::System::NewCleanParticle(mTrailEffect, sTrailParticleByVariant[mVariant],
                                                       pos.x, pos.y, pos.z, 0);
 
-    mSparkEffect = (void *)Particle::System::New((u32)mSparkEffect, data_ov002_02100348[mVariant],
+    mSparkEffect = (void *)Particle::System::New((u32)mSparkEffect, sSparkParticleByVariant[mVariant],
                                                  pos.x, pos.y, pos.z, 0, 0);
 
     pos = mPos;
@@ -164,7 +164,7 @@ int daFPknBall_c::Render() {
     return 1;
 }
 
-/* _ZN12daFPknBall_c8BehaviorEv at 0x020f8c94.
+/* _ZN12daFPknBall_c8BehaviorEv at daFPknBall_c::Behavior.
  *
  * Order of business: with the first Yoshi-mouth flag set only the visuals run;
  * with the second nothing runs. Then the clsn result: 2 puffs into dust, any

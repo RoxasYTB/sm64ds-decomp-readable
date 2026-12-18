@@ -54,7 +54,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+      "symbol": "_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv",
       "address": "0x0211f0a4",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov070_0211f0a4.cpp",
@@ -298,49 +298,49 @@
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_ov070_02123500",
+      "symbol": "gPropellerHeyhoFireAttackAnimationFile",
       "address": "0x02123500",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x416; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123508",
+      "symbol": "gPropellerHeyhoAttack04AnimationFile",
       "address": "0x02123508",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x415; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123510",
+      "symbol": "gPropellerHeyhoAttack02AnimationFile",
       "address": "0x02123510",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x413; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123518",
+      "symbol": "gPropellerHeyhoAttack01AnimationFile",
       "address": "0x02123518",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x412; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123520",
+      "symbol": "gPropellerHeyhoWaitAnimationFile",
       "address": "0x02123520",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x417; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123528",
+      "symbol": "gPropellerHeyhoAttack03AnimationFile",
       "address": "0x02123528",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x414; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123530",
+      "symbol": "gPropellerHeyhoModelFile",
       "address": "0x02123530",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -396,42 +396,42 @@
       "evidence": "compiler-generated destructor-registration node for the 0x415 animation handle"
     },
     {
-      "symbol": "data_ov070_0212358c",
+      "symbol": "sFireState",
       "address": "0x0212358c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "fire state record plain-copied from the ROM PMF constants 0x02123110/0x021230e0; FlyGuy_ChangeState indexes it as State"
     },
     {
-      "symbol": "data_ov070_0212359c",
+      "symbol": "sPropellerHeyhoWanderState",
       "address": "0x0212359c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "wander state record plain-copied from the ROM PMF constants 0x021230e8/0x021230c8; FlyGuy_ChangeState indexes it as State"
     },
     {
-      "symbol": "data_ov070_021235ac",
+      "symbol": "sPropellerHeyhoChaseState",
       "address": "0x021235ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "chase state record plain-copied from the ROM PMF constants 0x021230d8/0x021230f0; FlyGuy_ChangeState indexes it as State"
     },
     {
-      "symbol": "data_ov070_021235bc",
+      "symbol": "sKnockedState",
       "address": "0x021235bc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "knocked state record plain-copied from the ROM PMF constants 0x021230f8/0x02123100; FlyGuy_ChangeState indexes it as State"
     },
     {
-      "symbol": "data_ov070_021235cc",
+      "symbol": "sPropellerHeyhoDiveState",
       "address": "0x021235cc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dive state record plain-copied from the ROM PMF constants 0x021230c0/0x02123118; FlyGuy_ChangeState indexes it as State"
     },
     {
-      "symbol": "data_ov070_021235dc",
+      "symbol": "sSettleState",
       "address": "0x021235dc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1047,7 +1047,7 @@
       "source": "0x02122cdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123530",
+      "symbol": "gPropellerHeyhoModelFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123530"
@@ -1077,7 +1077,7 @@
       "source": "0x02122cec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123520",
+      "symbol": "gPropellerHeyhoWaitAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123520"
@@ -1107,7 +1107,7 @@
       "source": "0x02122cfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123518",
+      "symbol": "gPropellerHeyhoAttack01AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123518"
@@ -1127,7 +1127,7 @@
       "source": "0x02122d08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123510",
+      "symbol": "gPropellerHeyhoAttack02AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123510"
@@ -1147,7 +1147,7 @@
       "source": "0x02122d14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123528",
+      "symbol": "gPropellerHeyhoAttack03AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123528"
@@ -1167,7 +1167,7 @@
       "source": "0x02122d20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123508",
+      "symbol": "gPropellerHeyhoAttack04AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123508"
@@ -1187,7 +1187,7 @@
       "source": "0x02122d2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123500",
+      "symbol": "gPropellerHeyhoFireAttackAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123500"
@@ -1207,7 +1207,7 @@
       "source": "0x02122d38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212359c",
+      "symbol": "sPropellerHeyhoWanderState",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212359c"
@@ -1217,7 +1217,7 @@
       "source": "0x02122d3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230e8",
+      "symbol": "sWanderInitPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230e8"
@@ -1227,7 +1227,7 @@
       "source": "0x02122d40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230c8",
+      "symbol": "sWanderMainPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230c8"
@@ -1237,7 +1237,7 @@
       "source": "0x02122d44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235ac",
+      "symbol": "sPropellerHeyhoChaseState",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235ac"
@@ -1247,7 +1247,7 @@
       "source": "0x02122d48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230d8",
+      "symbol": "sChaseInitPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230d8"
@@ -1257,7 +1257,7 @@
       "source": "0x02122d4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230f0",
+      "symbol": "sChaseMainPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230f0"
@@ -1267,7 +1267,7 @@
       "source": "0x02122d50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235cc",
+      "symbol": "sPropellerHeyhoDiveState",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235cc"
@@ -1277,7 +1277,7 @@
       "source": "0x02122d54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230c0",
+      "symbol": "sDiveInitPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230c0"
@@ -1287,7 +1287,7 @@
       "source": "0x02122d58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123118",
+      "symbol": "sDiveMainPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123118"
@@ -1297,7 +1297,7 @@
       "source": "0x02122d5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235dc",
+      "symbol": "sSettleState",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235dc"
@@ -1307,7 +1307,7 @@
       "source": "0x02122d60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123108",
+      "symbol": "sSettleInitPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123108"
@@ -1317,7 +1317,7 @@
       "source": "0x02122d64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230d0",
+      "symbol": "sSettleMainPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230d0"
@@ -1327,7 +1327,7 @@
       "source": "0x02122d68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212358c",
+      "symbol": "sFireState",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212358c"
@@ -1337,7 +1337,7 @@
       "source": "0x02122d6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123110",
+      "symbol": "sFireInitPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123110"
@@ -1347,7 +1347,7 @@
       "source": "0x02122d70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230e0",
+      "symbol": "sFireMainPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230e0"
@@ -1357,7 +1357,7 @@
       "source": "0x02122d74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235bc",
+      "symbol": "sKnockedState",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235bc"
@@ -1367,7 +1367,7 @@
       "source": "0x02122d78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021230f8",
+      "symbol": "sKnockedInitPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021230f8"
@@ -1377,7 +1377,7 @@
       "source": "0x02122d7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123100",
+      "symbol": "sKnockedMainPmf",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123100"
@@ -1983,7 +1983,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv",
             "identical": true,
             "relocCount": 3,
             "differences": []
@@ -2230,7 +2230,7 @@
             "size": "0x0000005c"
           },
           {
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv",
             "section": ".text",
             "size": "0x0000005c"
           },
@@ -2767,7 +2767,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv",
             "identical": true,
             "relocCount": 3,
             "differences": []
@@ -3014,7 +3014,7 @@
             "size": "0x0000005c"
           },
           {
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv",
             "section": ".text",
             "size": "0x0000005c"
           },

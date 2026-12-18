@@ -1,10 +1,5 @@
 //cpp
-/* Shared scene for the single-camera 3D minigames: nine functions in
- * [0x0210a4b0, 0x0210a8c0), including the compiler-emitted destructor pair.
- * Keep this definition order: the compiler emits functions in reverse
- * source order.
- *
- * Ov004_Deallocate (ov004, 0x020adc5c) and Deallocate (arm9, 0x02018144)
+/* Ov004_Deallocate and Deallocate
  * are different functions; each call site keeps the one the ROM calls.
  *
  * leftovers:

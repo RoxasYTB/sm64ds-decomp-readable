@@ -184,7 +184,7 @@
       "evidence": "compiler-generated cylinder-offset destructor-registration node"
     },
     {
-      "symbol": "data_ov072_02122c70",
+      "symbol": "sBigSnowmanBodyOffset",
       "address": "0x02122c70",
       "size": "0xc",
       "evidence": "cylinder offset Vector3, initialized to (0, -0x50000, 0)"
@@ -410,7 +410,7 @@
       "source": "0x02122408",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov072_02122c70",
+      "symbol": "sBigSnowmanBodyOffset",
       "addend": 0,
       "target_module": "ov072",
       "target_address": "0x02122c70"

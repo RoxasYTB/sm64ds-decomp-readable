@@ -3,19 +3,15 @@
 
 #include "types.h"
 
-/* dMgTrmpObjAdapter_c, the jumper interface a drawn TrmpLine bounces (ROM RTTI
- * _ZTI19dMgTrmpObjAdapter_c 0x0213b19c, vtable 0x0213b3c4), and
- * dMgTrmpRingObjAdapter_c, the variant that also counts the item rings it hits
- * (_ZTI23dMgTrmpRingObjAdapter_c 0x0213b238, vtable 0x0213b3e0).
+/* dMgTrmpObjAdapter_c, the jumper interface a drawn TrmpLine bounces, and
+ * dMgTrmpRingObjAdapter_c, the variant that also counts the item rings it hits.
  * dMgTrmpln3DMario_c (Trampoline) is built on the first, dMgTrmpln2Mario_c
  * (Trampoline2) on the second.
  *
- * Both vtables are five slots: four zero words, then Clear (0x020cd720 /
- * 0x020cd6d8). The four zeros are the pure slots the Marios fill (their vtables
- * 0x0213b2c4 and 0x0213b2e0). Neither has a destructor slot, so the destructors are not
+ * Both vtables are five slots: four zero words, then Clear. The four zeros are the pure slots the Marios fill. Neither has a destructor slot, so the destructors are not
  * virtual; they are inline and empty, and each derived destructor ends by
  * storing the ring and then the base vptr, which is what they leave behind.
- * The constructors (C2 0x020cd72c and 0x020cd6f4) and both Clear methods are
+ * The constructors and both Clear methods are
  * out of line in src/minigames/d_mg_trmpln2_mario.cpp. Clear is each class's
  * key function, so that file emits the two vtables and typeinfos; its manifest
  * discards them against the cartridge's copies. */

@@ -2,22 +2,10 @@
 /* The MG_3DESP minigame scene (scene 0x185): dScMg3DEsp_c and
  * the two helper classes it embeds, dMg3DEspModel_c and dMg3DEspAnimSet_c.
  *
- * This TU is the minigame's whole linker unit: 68 functions, .text
- * 0x020e7660..0x020ea280. It opens with dScMg3DEsp_c's destructor, which
- * the header declares first and out of line, so this file owns the key
- * function and emits the vtable and the RTTI chain. Then come
- * dMg3DEspAnimSet_c (three animated models), dMg3DEspModel_c (an animated
- * model that dispatches through a member-function state), the scene's
- * slot, row and card state handlers and its round phases, and it closes
- * with dScMg3DEsp_c's own members, OnNewRecord through InitResources.
- * dScMg3DEsp_c_classInit, the scene factory, follows at 0x020ea1f0..0x020ea280
- * and ends the unit. Functions run in ROM order under
- * `#pragma defer_codegen off`; do not reorder.
- *
  * deslop leftovers:
  * - The scene's cards, rows and slots are the header's Card, Row and Slot
  *   arrays, indexed by element.
- * - Ent_8e10 stands in for a card sprite's part record; RenderCards walks
+ * - EspCardOamAttr stands in for a card sprite's part record; RenderCards walks
  *   the list until f6 is 0xffff.
  * - dMg3DEspModel_c's unk_000..unk_008 are set by its constructor
  *   (0x8c000, 0x8c000, 0) and read nowhere in this unit, so they stay
@@ -106,13 +94,13 @@ void DecompressLZ16(void *src, void *dst);
 extern BMA_File sEsp3DMaterialAnim;
 
 extern "C" {
-extern fx32 data_ov006_0212e584[];
-extern u16 data_ov006_0212e580[];
-extern fx32 data_ov006_0212e62c[];
-extern BTAMaterialRecord data_ov006_0212e5a8[];
+extern fx32 sEsp3DTextureAnimKeyScales[];
+extern u16 sEsp3DTextureAnimKeyRotations[];
+extern fx32 sEsp3DTextureAnimKeyTranslations[];
+extern BTAMaterialRecord sEsp3DTextureAnimMaterialRecords[];
 }
-BTA_File sEsp3DTextureAnim = {120, 0, data_ov006_0212e584, data_ov006_0212e580, data_ov006_0212e62c,
-                              1,   0, data_ov006_0212e5a8};
+BTA_File sEsp3DTextureAnim = {120, 0, sEsp3DTextureAnimKeyScales, sEsp3DTextureAnimKeyRotations, sEsp3DTextureAnimKeyTranslations,
+                              1,   0, sEsp3DTextureAnimMaterialRecords};
 
 extern unsigned char gMainScreenLayers;
 
@@ -122,7 +110,7 @@ extern int sMgClearBannerX;
 
 extern int sMgClearBannerY;
 
-Matrix4x3 data_ov006_0213c85c = {0x1000, 0x0, 0x0,    0x0,     0x1000,  0x0,
+Matrix4x3 sEsp3DModelHomeMatrix = {0x1000, 0x0, 0x0,    0x0,     0x1000,  0x0,
                                  0x0,    0x0, 0x1000, 0x8c000, 0x8c000, 0x40000};
 
 /* Both models' starting matrix. InitResources copies it through a stack
@@ -235,7 +223,7 @@ dMg3DEspAnimSet_c::dMg3DEspAnimSet_c() {}
 
 void dMg3DEspModel_c::ResetTransform()
 {
-    mAnmModel.mat4x3 = data_ov006_0213c85c;
+    mAnmModel.mat4x3 = sEsp3DModelHomeMatrix;
 }
 
 void dMg3DEspModel_c::Render()
@@ -448,17 +436,17 @@ void dScMg3DEsp_c::UpdateFlash() {
     (this->*s3DEspFlashTable[idx])();
 }
 
-OamAttr data_ov006_02133a34[1] = {{0x00fc, 0x01fc, 0x010c, 0xffff}};
-OamAttr data_ov006_02133a2c[1] = {{0x00fb, 0x01fc, 0x00ec, 0xffff}};
-OamAttr data_ov006_02133a24[1] = {{0x00fc, 0x01fc, 0x00cc, 0xffff}};
-OamAttr data_ov006_02133a1c[1] = {{0x00f8, 0x41f8, 0x008c, 0xffff}};
-OamAttr data_ov006_02133a14[1] = {{0x00f8, 0x41f8, 0x0006, 0xffff}};
-OamAttr data_ov006_02133a0c[1] = {{0x00f8, 0x41f8, 0x0004, 0xffff}};
-OamAttr data_ov006_02133a04[1] = {{0x00f8, 0x41f8, 0x0002, 0xffff}};
-OamAttr data_ov006_021339fc[1] = {{0x00f8, 0x41f8, 0x0000, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite0[1] = {{0x00fc, 0x01fc, 0x010c, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite1[1] = {{0x00fb, 0x01fc, 0x00ec, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite2[1] = {{0x00fc, 0x01fc, 0x00cc, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite3[1] = {{0x00f8, 0x41f8, 0x008c, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite4[1] = {{0x00f8, 0x41f8, 0x0006, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite5[1] = {{0x00f8, 0x41f8, 0x0004, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite6[1] = {{0x00f8, 0x41f8, 0x0002, 0xffff}};
+OamAttr sEsp3DAnimSetSlotsSprite7[1] = {{0x00f8, 0x41f8, 0x0000, 0xffff}};
 OamAttr *sEsp3DAnimSetSlotsSprites[] = {
-    data_ov006_02133a34, data_ov006_02133a2c, data_ov006_02133a24, data_ov006_02133a1c,
-    data_ov006_02133a14, data_ov006_02133a0c, data_ov006_02133a04, data_ov006_021339fc,
+    sEsp3DAnimSetSlotsSprite0, sEsp3DAnimSetSlotsSprite1, sEsp3DAnimSetSlotsSprite2, sEsp3DAnimSetSlotsSprite3,
+    sEsp3DAnimSetSlotsSprite4, sEsp3DAnimSetSlotsSprite5, sEsp3DAnimSetSlotsSprite6, sEsp3DAnimSetSlotsSprite7,
 };
 
 void dScMg3DEsp_c::RenderSlots() {
@@ -552,7 +540,7 @@ void dScMg3DEsp_c::SlotRise(int i)
     mSlots[i].mType = 3;
 }
 
-extern const unsigned char data_ov006_0212e57c[4] = {1, 2, 0, 0};
+extern const unsigned char sEsp3DSlotTypes[4] = {1, 2, 0, 0};
 
 void dScMg3DEsp_c::SlotSetup(int idx) {
     mSlots[idx].mVelX = 0;
@@ -561,7 +549,7 @@ void dScMg3DEsp_c::SlotSetup(int idx) {
     mSlots[idx].mVisible = 1;
     mSlots[idx].mDelay = (u8)(MG_RAND(16) + 8);
     mSlots[idx].mPushTime = (u8)(MG_RAND(32) + 16);
-    mSlots[idx].mType = data_ov006_0212e57c[MG_RAND(2)];
+    mSlots[idx].mType = sEsp3DSlotTypes[MG_RAND(2)];
 }
 
 void dScMg3DEsp_c::SlotFall(int idx)
@@ -627,8 +615,8 @@ void dScMg3DEsp_c::ResetSlots() {
     }
 }
 
-OamAttr data_ov006_02136e3c[1] = {{0x00e0, 0xc1e0, 0x1040, 0xffff}};
-OamAttr *sEsp3DAnimSetRowsSprites = data_ov006_02136e3c;
+OamAttr sEsp3DAnimSetRowsSprite0[1] = {{0x00e0, 0xc1e0, 0x1040, 0xffff}};
+OamAttr *sEsp3DAnimSetRowsSprites = sEsp3DAnimSetRowsSprite0;
 
 void dScMg3DEsp_c::RenderRows()
 {
@@ -698,7 +686,7 @@ void dScMg3DEsp_c::UpdateRows()
     }
 }
 
-extern const unsigned short data_ov006_0212e58c[4] = {0, 17, 34, 0};
+extern const unsigned short sEsp3DRowStartTimers[4] = {0, 17, 34, 0};
 
 void dScMg3DEsp_c::SpawnRows(int idx) {
     int i;
@@ -708,43 +696,43 @@ void dScMg3DEsp_c::SpawnRows(int idx) {
         mRows[i].mY = mCards[idx].mY;
         mRows[i].mVisible = 0;
         mRows[i].mState = 0;
-        mRows[i].mTimer = data_ov006_0212e58c[i];
+        mRows[i].mTimer = sEsp3DRowStartTimers[i];
         mRows[i].mPriority = 0;
         mRows[i].mScale = 0x1400;
     }
 }
 
-struct Ent_8e10 {
+struct EspCardOamAttr {
     u16 f0, f2, f4, f6;
 };
-Ent_8e10 data_ov006_02133f80[] = {
+EspCardOamAttr sEsp3DCardFace0Oam[] = {
     {0x00f0, 0x81f0, 0x2018, 0x0000},
     {0x00e8, 0x81f0, 0x2088, 0x0000},
     {0x4008, 0x81f0, 0x2108, 0xffff},
 };
-Ent_8e10 data_ov006_02133f68[] = {
+EspCardOamAttr sEsp3DCardFace1Oam[] = {
     {0x00f0, 0x81f0, 0x201c, 0x0000},
     {0x00e8, 0x81f0, 0x2088, 0x0000},
     {0x4008, 0x81f0, 0x2108, 0xffff},
 };
-Ent_8e10 data_ov006_02133f50[] = {
+EspCardOamAttr sEsp3DCardFace2Oam[] = {
     {0x00f0, 0x81f0, 0x2008, 0x0000},
     {0x00e8, 0x81f0, 0x2088, 0x0000},
     {0x4008, 0x81f0, 0x2108, 0xffff},
 };
-Ent_8e10 data_ov006_02133f38[] = {
+EspCardOamAttr sEsp3DCardFace3Oam[] = {
     {0x00f0, 0x81f0, 0x200c, 0x0000},
     {0x00e8, 0x81f0, 0x2088, 0x0000},
     {0x4008, 0x81f0, 0x2108, 0xffff},
 };
-Ent_8e10 data_ov006_02133f98[] = {
+EspCardOamAttr sEsp3DCardFace4Oam[] = {
     {0x00f0, 0x81f0, 0x2010, 0x0000},
     {0x00e8, 0x81f0, 0x2088, 0x0000},
     {0x4008, 0x81f0, 0x2108, 0xffff},
 };
-Ent_8e10 *data_ov006_02133f24[] = {
-    data_ov006_02133f80, data_ov006_02133f68, data_ov006_02133f50,
-    data_ov006_02133f38, data_ov006_02133f98,
+EspCardOamAttr *sEsp3DCardFaceSprites[] = {
+    sEsp3DCardFace0Oam, sEsp3DCardFace1Oam, sEsp3DCardFace2Oam,
+    sEsp3DCardFace3Oam, sEsp3DCardFace4Oam,
 };
 
 void dScMg3DEsp_c::RenderCards() {
@@ -754,7 +742,7 @@ void dScMg3DEsp_c::RenderCards() {
             int x = mCards[i].mX >> 12;
             int y = mCards[i].mY >> 12;
             int priority = mCards[i].mPriority;
-            Ent_8e10 *r7 = data_ov006_02133f24[mCards[i].mFace];
+            EspCardOamAttr *r7 = sEsp3DCardFaceSprites[mCards[i].mFace];
             for (;;) {
                 GXOamAttr *oam =
                     (GXOamAttr *)Mg_RenderSubSpriteScaled(r7, x, y, -1, priority, 0x1000, 0);
@@ -901,7 +889,7 @@ extern const unsigned char sEsp3DCardsPerDifficulty[4] = {2, 3, 4, 5};
    *[const]` pointer table, it is hoisted out of the deal loop (0x1b4 of 0x1bc). */
 /* Kept (#821 r79): an inline CardLayout(n) at both reads or the mY read only, and an inline
    CardLayoutWord(n, k), are 0x1b4. */
-extern int volatile data_ov006_0213c818[];
+extern int volatile sEsp3DCardLayoutByCount[];
 
 void dScMg3DEsp_c::DealCards() {
     int a[5];
@@ -941,8 +929,8 @@ void dScMg3DEsp_c::DealCards() {
     if (l < n) {
         o = 0;
         do {
-            mCards[l].mX = ((unsigned short *)data_ov006_0213c818[n - 2])[o] << 12;
-            mCards[l].mY = ((unsigned short *)data_ov006_0213c818[n - 2])[l * 2 + 1] << 12;
+            mCards[l].mX = ((unsigned short *)sEsp3DCardLayoutByCount[n - 2])[o] << 12;
+            mCards[l].mY = ((unsigned short *)sEsp3DCardLayoutByCount[n - 2])[l * 2 + 1] << 12;
             mCards[l].mActive = 1;
             mCards[l].mVisible = 1;
             mCards[l].mPriority = 1;
@@ -1320,10 +1308,6 @@ s32 dScMg3DEsp_c::InitResources()
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMg3DEsp_c through RTTI,
- * allocation size, vtable identity, and the MG_3DESP registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgPsycheOut_Spawn. */
 dScMg3DEsp_c *dScMg3DEsp_c_classInit(void) {
     return new dScMg3DEsp_c;
 }

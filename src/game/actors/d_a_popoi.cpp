@@ -1,21 +1,19 @@
 //cpp
-/* POPOI foe (ov077/daPopoi_c, aliased HeaveHo_Spawn), 22 functions, all
- * daPopoi_c members except the classInit factory. REVERSE ROM order (highest
- * address first); do not reorder.
+/* Heave-Ho (POPOI). All functions are daPopoi_c members except the
+ * classInit factory. They are in reverse ROM order; do not reorder.
  *
  * What the actor does, as far as these functions show: it wanders around the
  * spot it spawned at; when the daPly_c comes within 1000 units of that spot (and
  * is not Metal or Mega and GetHurtState() is negative) it chases; when its
  * sensor touches the daPly_c it enters the Grab state, which launches them
  * (KnockBack sets the daPly_c's heading, horizontal speed 0x28000 and
- * vertical speed 0x70000, then calls daPly_c::ChangeState with
- * data_ov002_02110094, which symbols/verified.tsv names _ZN7daPly_c7ST_HURTE).
+ * vertical speed 0x70000, then puts the player in daPly_c::ST_HURT).
  * It is driven by a five-record state table of {enter, update} PMF pairs on
  * this class, described with the fields in include/daPopoi_c.h; the state names
  * there and in the comments below say what the handlers do, they are not
- * recovered labels. The records are data_ov077_02127ce8 Wander, 02127cf8 Pause,
- * 02127d08 Chase, 02127d18 TurnAway, 02127cd8 Grab -- bss copies of the .data
- * templates at data_ov077_02127a00..02127a48, filled by __sinit_ov077_021275fc.
+ * recovered labels. The records are sPopoiWanderState, sPopoiPauseState,
+ * sPopoiChaseState, sPopoiTurnAwayState and sGrabState: bss copies of .data
+ * templates, filled by the file's static initializer.
  *
  * The Wander, Chase and Pause handlers read mStateTimer as an unsigned short
  * (ldrh; a plain read of dEnemyBase_c's s16 is ldrsh), so they convert it with
@@ -23,7 +21,7 @@
  * into mAngle.y every frame.
  *
  * deslop leftovers:
- *   - TurnAway (data_ov077_02127d18) is its own record, so ChangeState
+ *   - TurnAway (sPopoiTurnAwayState) is its own record, so ChangeState
  *     still takes that object's address as daPopoi_StateRecord *.
  *   - Render calls dExtAnmModel_c::Render through a dExtAnmModel_c pointer, so it
  *     dispatches through vtable slot 5 as the ROM does.
@@ -73,8 +71,6 @@ struct daPopoi_StateRecord {
 
 struct PopoiTurnAwayRec {
     daPopoi_StateRecord state;
-    /* Section-alignment fill: retail BSS runs 0x18 bytes past the update slot,
-     * to the section end at 0x02127d40. The constructor never stores here. */
     u8 tailFill[0x18];
 
     PopoiTurnAwayRec()
@@ -84,15 +80,15 @@ struct PopoiTurnAwayRec {
     }
 };
 
-extern ModelFile data_ov077_02127c88;
-extern AnimFile data_ov077_02127ca0;
-extern AnimFile data_ov077_02127c90;
-extern AnimFile data_ov077_02127c98;
-extern daPopoi_StateRecord data_ov077_02127ce8;
-extern daPopoi_StateRecord data_ov077_02127cf8;
-extern daPopoi_StateRecord data_ov077_02127d08;
-extern PopoiTurnAwayRec data_ov077_02127d18;
-extern daPopoi_StateRecord data_ov077_02127cd8;
+extern ModelFile gPopoiModelFile;
+extern AnimFile gPopoiAttackAnimationFile;
+extern AnimFile gPopoiMove1AnimationFile;
+extern AnimFile gPopoiMove2AnimationFile;
+extern daPopoi_StateRecord sPopoiWanderState;
+extern daPopoi_StateRecord sPopoiPauseState;
+extern daPopoi_StateRecord sPopoiChaseState;
+extern PopoiTurnAwayRec sPopoiTurnAwayState;
+extern daPopoi_StateRecord sGrabState;
 
 /* Member bodies have C++ linkage and mwccarm does not inherit C linkage into
  * their block-scope externs, so every external FUNCTION declaration lives in
@@ -101,7 +97,7 @@ extern daPopoi_StateRecord data_ov077_02127cd8;
 extern "C" {
 extern int gWaterHeight;                /* WATER_HEIGHT */
 extern signed char gCurrentSublevel;    /* LEVEL_ID */
-extern Vector3 data_ov077_02127a5c;     /* sensor offset (0, 0, 44 units) */
+extern Vector3 sPopoiSensorOffset;     /* sensor offset (0, 0, 44 units) */
 }
 void func_02012694(unsigned int id, const Vector3 *pos);
 
@@ -120,30 +116,28 @@ int *daPopoi_c_classInit(void) {
     return (int *)new daPopoi_c;
 }
 
-/* Loads the four files (data_ov077_02127c88 = file 0x40d, the model; 02127ca0 =
- * 0x40e, 02127c90 = 0x40f and 02127c98 = 0x410, the three animations, the way
- * __sinit_ov077_021275fc constructs them), sets gravity (-1.0 per frame squared)
+/* Loads the model and its three animations, sets gravity (-1.0 per frame squared)
  * and terminal fall speed (-30 units per frame), and initialises the three
  * collision objects:
  *   mdCcAc_c      radius 82, height 82 (0x52000), flags 0x800004
  *   mdCcAcPos_c   radius 84, height 50 (0x54000, 0x32000), flags 0x200004, offset
- *                 data_ov077_02127a5c = (0, 0, 44 units)
+ *                 sPopoiSensorOffset = (0, 0, 44 units)
  *   mWithMeshClsn both size arguments 100 units (0x64000)
  * then copies the spawn position into mHomePos and mSavedPos, starts the
  * animation at normal speed, and installs the Wander state. */
 int daPopoi_c::InitResources()
 {
     Vector3 v;
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov077_02127c88), 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov077_02127ca0);
-    dExtFrameCtrl_c::LoadFile(data_ov077_02127c90);
-    dExtFrameCtrl_c::LoadFile(data_ov077_02127c98);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gPopoiModelFile), 1, -1);
+    dExtFrameCtrl_c::LoadFile(gPopoiAttackAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPopoiMove1AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
     mdCcAc_c.Init(this, 0x52000, 0x52000, 0x800004, 0);
-    v.x = data_ov077_02127a5c.x;
-    v.y = data_ov077_02127a5c.y;
-    v.z = data_ov077_02127a5c.z;
+    v.x = sPopoiSensorOffset.x;
+    v.y = sPopoiSensorOffset.y;
+    v.z = sPopoiSensorOffset.z;
     mdCcAcPos_c.Init(this, v, 0x54000, 0x32000, 0x200004, 0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
@@ -155,7 +149,7 @@ int daPopoi_c::InitResources()
     mSavedPos.x = mPos.x;
     mSavedPos.y = mPos.y;
     mSavedPos.z = mPos.z;
-    ChangeState(&data_ov077_02127ce8); /* start in Wander */
+    ChangeState(&sPopoiWanderState); /* start in Wander */
     return 1;
 }
 
@@ -224,9 +218,9 @@ int daPopoi_c::Behavior()
     mAngle.y = mPrevAngle.y;
     UpdateModelTransform();
 
-    /* On the ground and not already in Grab (data_ov077_02127cd8): see whether the
+    /* On the ground and not already in Grab (sGrabState): see whether the
      * sensor is touching a daPly_c to grab. */
-    if (mWithMeshClsn.IsOnGround() && mState != &data_ov077_02127cd8) {
+    if (mWithMeshClsn.IsOnGround() && mState != &sGrabState) {
         TryGrabPlayer();
     }
     mdCcAc_c.Clear();
@@ -265,10 +259,10 @@ void daPopoi_c::OnPendingDestroy()
  */
 int daPopoi_c::CleanupResources()
 {
-    data_ov077_02127c88.Release();
-    data_ov077_02127ca0.Release();
-    data_ov077_02127c90.Release();
-    data_ov077_02127c98.Release();
+    gPopoiModelFile.Release();
+    gPopoiAttackAnimationFile.Release();
+    gPopoiMove1AnimationFile.Release();
+    gPopoiMove2AnimationFile.Release();
     return 1;
 }
 
@@ -284,8 +278,8 @@ void daPopoi_c::UpdateModelTransform() {
 
 /* Install a state and run its entry action on the same frame.
  *
- * `next` is a state record (data_ov077_02127cd8..02127d18, see
- * include/daPopoi_c.h); it lands in mState (+0x3fc). The record's first
+ * `next` is one of the five state records (see include/daPopoi_c.h); it
+ * lands in mState. The record's first
  * pointer-to-member word is the ENTER handler: a null one returns 1 without
  * calling anything, otherwise its result is returned.
  *
@@ -299,10 +293,10 @@ int daPopoi_c::ChangeState(daPopoi_StateRecord *next) {
     return (this->*mState->enter)();
 }
 
-/* Wander, ENTER handler (record data_ov077_02127ce8). Picks a random heading (one of
+/* Wander, ENTER handler (record sPopoiWanderState). Picks a random heading (one of
  * 16 multiples of 0x1000 = 22.5 degrees) as the target angle, a random duration of
  * 170..233 frames (0xaa + 0..63) in mStateTimer, sets the animation to normal
- * speed and plays file 0x40f's animation (data_ov077_02127c90), and starts walking
+ * speed and plays file 0x40f's animation (gPopoiMove1AnimationFile), and starts walking
  * at 8 units/frame (0x8000). Always returns 1. */
 int daPopoi_c::EnterWanderState() {
     mTargetAngleY = ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc);
@@ -310,14 +304,14 @@ int daPopoi_c::EnterWanderState() {
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0x8000;
     unk_41c = 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c90.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
-/* Wander, UPDATE handler (record data_ov077_02127ce8). Each frame:
+/* Wander, UPDATE handler (record sPopoiWanderState). Each frame:
  *   - distance from the actor to its home position, and the movement sound
  *     (daPopoi_SND_MOVE_LOOP) kept alive through mSoundHandle;
- *   - the ahead probe (IsBlockedAhead) firing -> TurnAway (data_ov077_02127d18),
+ *   - the ahead probe (IsBlockedAhead) firing -> TurnAway (sPopoiTurnAwayState),
  *     return;
  *   - against a wall -> position restored from mSavedPos;
  *   - more than 500 units (0x1f4000) from home -> the target heading becomes the
@@ -326,11 +320,11 @@ int daPopoi_c::EnterWanderState() {
  *   - the heading is stepped toward mTargetAngleY by 0x100 (1.4 degrees);
  *   - mStateTimer below 100: the animation speed becomes 0x1000 / (100 - timer)
  *     (raw fixed point, so it tapers from 1.0 over the last 99 frames);
- *   - mStateTimer == 0 -> Pause (data_ov077_02127cf8), return;
+ *   - mStateTimer == 0 -> Pause (sPopoiPauseState), return;
  *   - mCooldown nonzero -> return;
  *   - otherwise take the nearest daPly_c; if that daPly_c is within 1000 units
  *     (0x3e8000) of the HOME position (not of the actor), is not Metal or Mega,
- *     and GetHurtState() is negative -> Chase (data_ov077_02127d08).
+ *     and GetHurtState() is negative -> Chase (sPopoiChaseState).
  * Always returns 1. */
 int daPopoi_c::UpdateWanderState() {
     int dist;
@@ -341,7 +335,7 @@ int daPopoi_c::UpdateWanderState() {
     mSoundHandle = Sound::PlayLong(mSoundHandle, 3, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
 
     if (IsBlockedAhead() != 0) {
-        ChangeState(&data_ov077_02127d18.state); /* TurnAway */
+        ChangeState(&sPopoiTurnAwayState.state); /* TurnAway */
         return 1;
     }
 
@@ -363,7 +357,7 @@ int daPopoi_c::UpdateWanderState() {
         mAnmModel.speed = 0x1000 / (0x64 - mStateTimer);
 
     if (mStateTimer == 0) {
-        ChangeState(&data_ov077_02127cf8); /* Pause */
+        ChangeState(&sPopoiPauseState); /* Pause */
         return 1;
     }
 
@@ -378,61 +372,61 @@ int daPopoi_c::UpdateWanderState() {
         pp.z = src->z;
         if (Vec3_Dist(&mHomePos, &pp) < 0x3e8000 && player->mIsMetal == 0 && player->mIsMega == 0 &&
             player->GetHurtState() < 0) {
-            ChangeState(&data_ov077_02127d08); /* Chase */
+            ChangeState(&sPopoiChaseState); /* Chase */
             return 1;
         }
     }
     return 1;
 }
 
-/* Pause, ENTER handler (record data_ov077_02127cf8): stop (horizontal speed 0),
+/* Pause, ENTER handler (record sPopoiPauseState): stop (horizontal speed 0),
  * stand for 70 frames (mStateTimer = 0x46), normal animation speed, and play file
- * 0x410's animation (data_ov077_02127c98). Returns 1. */
+ * 0x410's animation (gPopoiMove2AnimationFile). Returns 1. */
 int daPopoi_c::EnterPauseState() {
     mHorzSpeed = 0;
     mStateTimer = 70;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c98.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove2AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
-/* Pause, UPDATE handler (record data_ov077_02127cf8): when mStateTimer reaches 0,
- * go back to Wander (data_ov077_02127ce8). Returns 1. */
+/* Pause, UPDATE handler (record sPopoiPauseState): when mStateTimer reaches 0,
+ * go back to Wander (sPopoiWanderState). Returns 1. */
 int daPopoi_c::UpdatePauseState() {
     unsigned short timer = mStateTimer;
     if (timer == 0) {
-        ChangeState(&data_ov077_02127ce8); /* Wander */
+        ChangeState(&sPopoiWanderState); /* Wander */
     }
     return 1;
 }
 
-/* TurnAway, ENTER handler (record data_ov077_02127d18): the target heading becomes
+/* TurnAway, ENTER handler (record sPopoiTurnAwayState): the target heading becomes
  * mAngle.y + 0x4000 (a quarter turn), animation at normal speed, file 0x40f's
- * animation (data_ov077_02127c90). Returns 1. */
+ * animation (gPopoiMove1AnimationFile). Returns 1. */
 int daPopoi_c::EnterTurnAwayState() {
     mTargetAngleY = mAngle.y + 0x4000;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c90.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
-/* TurnAway, UPDATE handler (record data_ov077_02127d18): step the heading toward
+/* TurnAway, UPDATE handler (record sPopoiTurnAwayState): step the heading toward
  * mTargetAngleY by 0x500 (7.0 degrees) per frame; once AngleDiff of the two is below
  * 0x100 (1.4 degrees), set mCooldown to 30 frames and go back to Wander
- * (data_ov077_02127ce8). Returns 1. */
+ * (sPopoiWanderState). Returns 1. */
 int daPopoi_c::UpdateTurnAwayState() {
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
     int diff = AngleDiff(mPrevAngle.y, mTargetAngleY);
     if (diff < 0x100) {
         mCooldown = 30;
-        ChangeState(&data_ov077_02127ce8); /* Wander */
+        ChangeState(&sPopoiWanderState); /* Wander */
     }
     return 1;
 }
 
-/* Chase, ENTER handler (record data_ov077_02127d08): random duration of 170..233
+/* Chase, ENTER handler (record sPopoiChaseState): random duration of 170..233
  * frames in mStateTimer, horizontal speed 6 units/frame (0x6000), turn rate zeroed,
- * and file 0x40f's animation (data_ov077_02127c90). The store of 0x2000 (2.0) to
+ * and file 0x40f's animation (gPopoiMove1AnimationFile). The store of 0x2000 (2.0) to
  * mAnmModel.speed is overwritten by SetAnim's speed argument 0x1000, so the
  * animation ends up at speed 1.0. Returns 1. */
 int daPopoi_c::EnterChaseState() {
@@ -441,11 +435,11 @@ int daPopoi_c::EnterChaseState() {
     mTurnRate = 0;
     unk_41c = 0;
     mAnmModel.speed = 0x2000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c90.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
-/* Chase, UPDATE handler (record data_ov077_02127d08). Each frame:
+/* Chase, UPDATE handler (record sPopoiChaseState). Each frame:
  *   - distance from the actor to its home position;
  *   - the ahead probe firing -> TurnAway, return;
  *   - against a wall -> position restored from mSavedPos;
@@ -457,7 +451,7 @@ int daPopoi_c::EnterChaseState() {
  *   - mStateTimer below 100: the animation speed becomes 0x1000 / (5 - timer / 20),
  *     which falls from 1.0 to 0.2 in five 20-frame bands (1/1, 1/2, 1/3, 1/4, 1/5);
  *   - more than 1500 units (0x5dc000) from home, or the timer at 0, or the ahead
- *     probe firing -> Pause (data_ov077_02127cf8).
+ *     probe firing -> Pause (sPopoiPauseState).
  * Always returns 1. */
 int daPopoi_c::UpdateChaseState() {
     struct Vector3 pv;
@@ -469,7 +463,7 @@ int daPopoi_c::UpdateChaseState() {
     dist = Vec3_Dist(&mPos, &mHomePos);
 
     if (IsBlockedAhead() != 0) {
-        ChangeState(&data_ov077_02127d18.state); /* TurnAway */
+        ChangeState(&sPopoiTurnAwayState.state); /* TurnAway */
         return 1;
     }
 
@@ -499,44 +493,28 @@ int daPopoi_c::UpdateChaseState() {
     }
 
     if (dist > 0x5dc000 || mStateTimer == 0 || IsBlockedAhead() != 0)
-        ChangeState(&data_ov077_02127cf8); /* Pause */
+        ChangeState(&sPopoiPauseState); /* Pause */
 
     return 1;
 }
 
-/* Grab, ENTER handler (record data_ov077_02127cd8): stop (horizontal speed 0),
- * normal animation speed, and play file 0x40e's animation (data_ov077_02127ca0) with
+/* Grab, ENTER handler (record sGrabState): stop (horizontal speed 0),
+ * normal animation speed, and play file 0x40e's animation (gPopoiAttackAnimationFile) with
  * SetAnim flags 0x40000000 (every other state passes 0). Returns 1. */
 int daPopoi_c::EnterGrabState() {
     mHorzSpeed = 0;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127ca0.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
-/* Grab, UPDATE handler (record data_ov077_02127cd8). Older note, kept as found:
- * "daTgz_c::Kill - recovered from vtable slot identity". That label does not fit:
- * this body is at 0x02126640, past the 0x0212624c end of daTgz_c's range (see
- * d_a_tgz.cpp), so it is daPopoi_c's.
- * While mCaughtPlayer is set: re-seat the
- * sensor (mdCcAcPos_c) at the (0, 0, 44 units) offset data_ov077_02127a5c; then,
- * if the sensor's otherOwner names an actor, and that actor is the caught daPly_c, and
- * the daPly_c is not Metal, not Mega, not mIsNoControl and has a negative
- * GetHurtState(), launch them with KnockBack (horizontal speed 0x28000 = 40
- * units/frame, vertical speed 0x70000 = 112 units/frame, heading argument mAngle.y +
- * 0x8000; the callee stores that argument as the daPly_c's mPrevAngle.y and the argument
- * + 0x8000 as the daPly_c's mAngle.y, so the daPly_c ends up facing this actor's heading,
- * and puts the daPly_c in ST_HURT). If that call returns nonzero, mCaughtPlayer = 0 and
- * daPopoi_SND_THROW_PLAYER plays at the actor's position.
- * Whether or not anything was caught, once the animation has Finished the state goes
- * to Pause (data_ov077_02127cf8). Returns 1. */
 int daPopoi_c::UpdateGrabState() {
     Vector3 v;
     daPly_c *a;
     if (mCaughtPlayer != 0) {
-        v.x = data_ov077_02127a5c.x;
-        v.y = data_ov077_02127a5c.y;
-        v.z = data_ov077_02127a5c.z;
+        v.x = sPopoiSensorOffset.x;
+        v.y = sPopoiSensorOffset.y;
+        v.z = sPopoiSensorOffset.z;
         mdCcAcPos_c.SetPosRelativeToActor(v);
         if (mdCcAcPos_c.otherOwner != 0) {
             a = (daPly_c *)dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
@@ -560,24 +538,24 @@ int daPopoi_c::UpdateGrabState() {
         }
     }
     if (mAnmModel.Finished() != 0) {
-        ChangeState(&data_ov077_02127cf8); /* Pause */
+        ChangeState(&sPopoiPauseState); /* Pause */
     }
     return 1;
 }
 
 /* Looks for a daPly_c to grab; called from Behavior while on the ground and not
  * already in Grab. Re-seats the sensor (mdCcAcPos_c) at the (0, 0, 44 units) offset
- * data_ov077_02127a5c, then returns without doing anything unless: the sensor's
+ * sPopoiSensorOffset, then returns without doing anything unless: the sensor's
  * otherOwner is nonzero and names a live actor; that actor's actorID is PLAYER; it is
  * not Metal and not Mega; mIsNoControl is zero; GetHurtState() is negative; and
  * IsCollectingCap() is zero. If every test passes, mCaughtPlayer = that daPly_c and
- * the Grab state (data_ov077_02127cd8) is installed. */
+ * the Grab state (sGrabState) is installed. */
 void daPopoi_c::TryGrabPlayer() {
     Vector3 v;
     daPly_c *a;
-    v.x = data_ov077_02127a5c.x;
-    v.y = data_ov077_02127a5c.y;
-    v.z = data_ov077_02127a5c.z;
+    v.x = sPopoiSensorOffset.x;
+    v.y = sPopoiSensorOffset.y;
+    v.z = sPopoiSensorOffset.z;
     mdCcAcPos_c.SetPosRelativeToActor(v);
     if (mdCcAcPos_c.otherOwner == 0) return;
     a = (daPly_c *)dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
@@ -593,7 +571,7 @@ void daPopoi_c::TryGrabPlayer() {
     if (a->GetHurtState() >= 0) return;
     if (a->IsCollectingCap() != 0) return;
     mCaughtPlayer = a;
-    ChangeState(&data_ov077_02127cd8); /* Grab */
+    ChangeState(&sGrabState); /* Grab */
 }
 
 /* Probe ahead for a wall or a missing floor. Returns 1 if the way is blocked,
@@ -719,29 +697,29 @@ int daPopoi_c::IsBlockedAhead() {
  * Definition order is the retail initializer's construction order: the model
  * handle, then the three animation handles, then the five state records in
  * Wander, Pause, Chase, TurnAway, Grab order. */
-ModelFile data_ov077_02127c88(ASSET_POPOI_BMD);
-AnimFile data_ov077_02127ca0(ASSET_POPOI_ATTACK_BCA);
-AnimFile data_ov077_02127c90(ASSET_POPOI_MOVE1_BCA);
-AnimFile data_ov077_02127c98(ASSET_POPOI_MOVE2_BCA);
+ModelFile gPopoiModelFile(ASSET_POPOI_BMD);
+AnimFile gPopoiAttackAnimationFile(ASSET_POPOI_ATTACK_BCA);
+AnimFile gPopoiMove1AnimationFile(ASSET_POPOI_MOVE1_BCA);
+AnimFile gPopoiMove2AnimationFile(ASSET_POPOI_MOVE2_BCA);
 
-daPopoi_StateRecord data_ov077_02127ce8 = {
+daPopoi_StateRecord sPopoiWanderState = {
     &daPopoi_c::EnterWanderState,
     &daPopoi_c::UpdateWanderState,
 };
 
-daPopoi_StateRecord data_ov077_02127cf8 = {
+daPopoi_StateRecord sPopoiPauseState = {
     &daPopoi_c::EnterPauseState,
     &daPopoi_c::UpdatePauseState,
 };
 
-daPopoi_StateRecord data_ov077_02127d08 = {
+daPopoi_StateRecord sPopoiChaseState = {
     &daPopoi_c::EnterChaseState,
     &daPopoi_c::UpdateChaseState,
 };
 
-PopoiTurnAwayRec data_ov077_02127d18;
+PopoiTurnAwayRec sPopoiTurnAwayState;
 
-daPopoi_StateRecord data_ov077_02127cd8 = {
+daPopoi_StateRecord sGrabState = {
     &daPopoi_c::EnterGrabState,
     &daPopoi_c::UpdateGrabState,
 };

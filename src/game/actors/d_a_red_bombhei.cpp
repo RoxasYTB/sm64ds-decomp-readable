@@ -1,24 +1,10 @@
 //cpp
-/* Bob-omb Buddy (RED_BOMBHEI), ov084 .text 0x0212c10c..0x0212d248,
- * twenty-three functions.
- *
- * Stands in the level turning to face the nearest player. When a player walks
+/* Stands in the level turning to face the nearest player. When a player walks
  * into its talk cylinder it starts a conversation. The red-coin variant picks
  * its message from the red coins collected; the cannon variants, while the
  * level's cannon is still closed, run a short cutscene that swings the camera
  * over to the cannon shutter, opens it, waits for it to finish and swings the
  * camera back.
- *
- * NAME: daRedBombhei_c is the cartridge's RTTI spelling (_ZTI14daRedBombhei_c
- * at 0x021309f4, _ZTS at 0x02130a00, vtable address point 0x02130a38). The
- * tree called the class BobOmbBuddy until then. daRedBombhei_c_classInit is
- * reconstructed (RTTI daRedBombhei_c, RED_BOMBHEI registry); retail does not
- * store that spelling. Historical alias: BobOmbBuddy_Spawn.
- *
- * Behavior runs one of three states out of a pointer-to-member table in .bss
- * at 0x02130dc4 that this module's static initializer (__sinit_ov084_02130558)
- * fills from the .data records at 0x021309c4. Each state is an {enter, update}
- * pair:
  *
  *   0 EnterIdle / UpdateIdle  idle: wait for a talk
  *   1 EnterTalk / UpdateTalk  talk
@@ -26,7 +12,7 @@
  *
  * Source order is the reverse of the ROM. The factory is written first.
  */
-/* leftovers: data_ov084_02130dc4 keeps its address name.
+/* leftovers: sRedBombheiStates keeps its address name.
  */
 
 #include "daRedBombhei_c.h"
@@ -84,11 +70,11 @@ struct RedBombheiState {
 enum daRedBombhei_c_AssetId { ASSET_RED_BOMBHEI_BMD = 0x02b9, ASSET_RED_WAIT_BCA = 0x02ba };
 
 /* This TU's file handles and state table, in the order the retail
-   initializer (0x02130558) builds them. */
+   initializer builds them. */
 ModelFile gRedBombheiModelFile(ASSET_RED_BOMBHEI_BMD);
 AnimFile gRedBombheiWaitAnimFile(ASSET_RED_WAIT_BCA);
 
-RedBombheiState data_ov084_02130dc4[3] = {
+RedBombheiState sRedBombheiStates[3] = {
     {&daRedBombhei_c::EnterIdle, &daRedBombhei_c::UpdateIdle},
     {&daRedBombhei_c::EnterTalk, &daRedBombhei_c::UpdateTalk},
     {&daRedBombhei_c::EnterCannonOpening, &daRedBombhei_c::UpdateCannonOpening},
@@ -388,13 +374,13 @@ void daRedBombhei_c::ShowTalkMessage(int msgID, u8 msgFlag) {
 
 void daRedBombhei_c::UpdateState() {
     int j = this->mState;
-    (this->*data_ov084_02130dc4[j].update)();
+    (this->*sRedBombheiStates[j].update)();
 }
 
 void daRedBombhei_c::ChangeState(int state) {
     this->mState = state;
     int j = this->mState;
-    (this->*data_ov084_02130dc4[j].enter)();
+    (this->*sRedBombheiStates[j].enter)();
 }
 
 void daRedBombhei_c::EnterIdle() {

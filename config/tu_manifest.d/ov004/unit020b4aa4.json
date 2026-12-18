@@ -1,8 +1,8 @@
 {
   "id": "ov004/unit020b4aa4",
   "module": "ov004",
-  "source": "src/minigames/unit020b4aa4.cpp",
-  "promoted_source": "src/minigames/unit020b4aa4.cpp",
+  "source": "src/minigames/d_mg_coins.cpp",
+  "promoted_source": "src/minigames/d_mg_coins.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -603,7 +603,7 @@
     "Text only: this unit's .data (0x020bc7d0..0x020bc83c) and .bss (0x020bf9e4..0x020bfa56) stay ROM-owned and are reached by extern, as the one-function sources did; __sinit_ov004_020b9ad0 stays its own enrolled source.",
     "Folded from 43 one-function sources. The per-source extern declarations disagreed on type for a handful of symbols (sMgCoinsStep, sMgCoins, gMgScene, the ApproachLinear / _ZN7Vector27SetDiffEPS_S0_ spellings); the single declaration set in the unit source picks one type each and the bodies cast to match. ApproachLinear and ApproachLinear2 are declared as the C++ overloads (int&, int, int) and (short&, short, short), which mangle to the ROM's _Z14ApproachLinearRiii and _Z15ApproachLinear2Rsss.",
     "Struct copies of the entry templates go through structs whose only member is an int[2]; plain {int a, b} structs scalarize under C++ and miss the ROM's block move by two words in eight functions.",
-    "2026-10-28 static-initializer fold: the file defines `Sprite sMgCoins[0x14]`. mwcc emits __sinit_unit020b4aa4.cpp byte- and relocation-identical to the retired src/unnamed/ov004/__sinit_ov004_020b9ad0.c, and the old MgCoins_Cleanup / Coin_Destroy / Coin_Construct are now the compiler's __arraydtor$192 and Sprite's inline D1/C1, emitted after the initializer in ROM order (the unit020cd744 TrmpLine shape).",
+    "2026-10-28 static-initializer fold: the file defines `Sprite sMgCoins[0x14]`. mwcc emits __sinit_d_mg_coins.cpp byte- and relocation-identical to the retired src/unnamed/ov004/__sinit_ov004_020b9ad0.c, and the old MgCoins_Cleanup / Coin_Destroy / Coin_Construct are now the compiler's __arraydtor$192 and Sprite's inline D1/C1, emitted after the initializer in ROM order (the unit020cd744 TrmpLine shape).",
     "2026-11-17 (#821): the seventeen Coin_ free functions (0x020b4aa4..0x020b5368) are Sprite members (Reset, Update, Draw, Hide, Launch, SendOff, Spend, Return, PlacePayout and the eight member-pointer states). They are Sprite's ROM member run ahead of its inline destructor/constructor, every caller passes the sprite in r0, and Update dispatches the states through (this->*mState)(). The nine free-function prototypes' named parameters went, so @198 / __arraydtor$197 re-key to @187 / __arraydtor$186. The pmf_Coin_* records stay extern: this unit's .data is unclaimed and open PR #5478 rewrites ov004's .data delinks. tubuild verify 43/43 TEXT-VERIFIED (base 43/43); linkcheck SCRATCH-DATA-VERIFIED."
   ],
   "verification": {
@@ -857,7 +857,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_unit020b4aa4.cpp",
+      "symbol": "__sinit_d_mg_coins.cpp",
       "address": "0x020b9ad0",
       "size": "0x54",
       "binding": "STB_GLOBAL",
@@ -866,7 +866,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_unit020b4aa4.cpp",
+      "symbol": ".p__sinit_d_mg_coins.cpp",
       "address": "0x020b9dec",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -876,13 +876,13 @@
   "undefined_symbol_aliases": [],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_unit020b4aa4.cpp",
+      "symbol": "__sinit_d_mg_coins.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_unit020b4aa4.cpp",
+      "symbol": ".p__sinit_d_mg_coins.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -966,7 +966,7 @@
       "source": "0x020bc828",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338c4",
+      "symbol": "sMgCoinsButtonSpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338c4"
@@ -976,7 +976,7 @@
       "source": "0x020bc82c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338ac",
+      "symbol": "sMgCoinsButtonSpritesSpanish",
       "addend": 0,
       "target_module": "overlays(6,91)",
       "target_address": "0x021338ac"
@@ -986,7 +986,7 @@
       "source": "0x020bc830",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338b8",
+      "symbol": "sMgCoinsButtonSpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338b8"
@@ -996,7 +996,7 @@
       "source": "0x020bc834",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338a0",
+      "symbol": "sMgCoinsButtonSpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338a0"
@@ -1006,7 +1006,7 @@
       "source": "0x020bc838",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021338d0",
+      "symbol": "sMgCoinsButtonSpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021338d0"
@@ -1136,7 +1136,7 @@
       "source": "0x020b9dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_unit020b4aa4.cpp",
+      "symbol": "__sinit_d_mg_coins.cpp",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020b9ad0"

@@ -1,43 +1,26 @@
 //cpp
-/* daKuriKing_c -- the goomba-king boss (KURIKING / KURIKING_VANISH). ROM RTTI
- * is daKuriKing_c (_ZTI12daKuriKing_c at ov074:0x02122e30, _ZTS12daKuriKing_c
- * at 0x02122e3c); the vtable it owns is at ov074:0x02122eb8. This tree used to
- * spell the class Goomboss; the rename is recorded in the manifest's
- * class-label note.
- *
- * Out-of-line destructor first and `#pragma defer_codegen off`: that pair
- * emits D1 then D0 at the head of this TU, so source order is ROM order.
- * The definition also emits an unused D2, licensed `deadstrip`. The
- * Vector3 lifecycle helpers reuse the original ARM9 callbacks through
- * duplicate policies. This TU supplies its own native RTTI and vtable;
- * inherited metadata keeps its canonical owner. It spans ov074 .text 0x0211f000..
- * 0x0212290c and ends with the two registry factories (KURIKING_VANISH,
- * then KURIKING).
- *
- * Most members are named from their bodies and callers (tier B, see
- * symbols/actor_renames.tsv); the empty state 8 enter member 0211fc34 and the state 4
- * tick 0211ffcc keep func_ov074_* names, as do the free functions.
+/* Goomboss (KURI_KING). Members are named from their bodies and callers.
  * All but six take the object as arg0 and touch only daKuriKing_c state, so
  * they are declared as ordinary out-of-line members here; member form is
- * byte-identical under 2004/b56.
+ * byte-identical.
  *
- * State machine (data_ov074_021230f8): ChangeState sets mState and
+ * State machine (sKuriKingStateTable): ChangeState sets mState and
  * runs the entry's first handler (enter); Behavior runs the second (tick)
  * every frame for the main boss (not param1 0x1111) through
  * UpdateState. The roles below are read off the
  * tick bodies.
- *   0  intro cutscene and first talk           tick 021201f0
- *   1  wait for the talk to close, boss music  tick 0212018c
- *   2  summon a wave of Goombas                enter 0211ffac, tick 0211fd74
- *   3  walk the arena ring                     enter 0212016c, tick 02120080
- *   4  player close behind: clip 5, then 3/2   tick 0211ffcc
- *   5  knocked back by a hit (mSizeIndex--)    enter 0211fd48, tick 0211fc38
- *   6  shrink one size step                    enter 0211fb84, tick 0211fa74
- *   7  defeat: talk, vanish wave and shrink,   enter 0211fa08, tick 0211f5b8
+ *   0  intro cutscene and first talk           UpdateIntroTalk
+ *   1  wait for the talk to close, boss music  UpdateIntroTalkEnd
+ *   2  summon a wave of Goombas                Enter/UpdateSummonGoombas
+ *   3  walk the arena ring                     Enter/UpdateWalk
+ *   4  player close behind: clip 5, then 3/2   UpdatePlayerBehind
+ *   5  knocked back by a hit (mSizeIndex--)    Enter/UpdateKnockback
+ *   6  shrink one size step                    Enter/UpdateScaleChange
+ *   7  defeat: talk, vanish wave and shrink,   Enter/UpdateDefeat
  *      burst, then spawns actor 0x11a (key)
- *   8  hit by a Mega player, slides to a stop  tick 0211fbd0
+ *   8  hit by a Mega player, slides to a stop  UpdateMegaKnockback
  * States 0, 1 and 4 enter through empty free stubs; state 8's enter is the
- * empty member 0211fc34.
+ * empty member EnterMegaKnockback.
  *
  * The compiler-numbered statics (the PMF descriptors and the static
  * initializer's registration nodes) are pinned by name in the TU manifest.
@@ -47,8 +30,8 @@
  * manifest's defined_symbol_renames.
  *
  * deslop leftovers:
- * - func_ov074_0212087c and func_ov074_02121270 take the object as arg1 (out
- *   param in arg0), and func_ov074_0212007c/021201ec/021203e0 are (void)
+ * - GoombaSpawnPos and KuriKing_GetBoneWorldPos take the object as arg1 (out
+ *   param in arg0), and KuriKing_EnterPlayerBehind/IntroTalkEnd/IntroTalk are (void)
  *   stubs whose data records don't carry `this`. Those five stay free.
  * - State dispatch stays a pointer-to-member on a non-virtual stand-in:
  *   daKuriKing_c has virtuals, so its own member pointers are wider than the
@@ -117,22 +100,22 @@ extern "C" void func_02011cfc();
 namespace Sound {
 void ChangeMusicVolume(u32 a, int f);
 }
-extern unsigned short data_ov074_02122e04[];
+extern unsigned short sMaterialFrames[];
 extern "C" int __aeabi_idiv(int a, int b);
 extern "C" int AngleDiff(int a, int b);
 extern "C" int Math_Function_0203b14c(int* p, int a, int b, int d, int e);
-extern unsigned short data_ov074_02122dfc[];
-extern const int data_ov074_0212290c[4] = {0, 0x320000, 0x258000, 0x190000};
-extern const int data_ov074_0212291c[4] = {0, 0, 0x70000, 0};
-extern float data_ov074_02122e4c[];
+extern unsigned short sMaxWalkSpeedBySize[];
+extern const int sQuakeBySize[4] = {0, 0x320000, 0x258000, 0x190000};
+extern const int sWalkAnimDivisorBySize[4] = {0, 0, 0x70000, 0};
+extern float sScaleBySize[];
 extern union Matrix4x3 gScratchMtx;
 struct KuriKingBoneIdx {
     int v[3];
 };
-KuriKingBoneIdx data_ov074_02122e24 = {{1, 8, 10}};
+KuriKingBoneIdx sCylinderBones = {{1, 8, 10}};
 
 /* Body scales, largest first, in the order the defeat sequence walks them. */
-float data_ov074_02122e4c[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
+float sScaleBySize[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
 
 extern char data_ov074_02122f3c[];
 extern char data_ov074_02122f38[];
@@ -164,21 +147,21 @@ extern BTA_File data_ov010_02112494;
 extern BTA_File data_ov010_021124c4;
 extern BTA_File data_ov010_02112464;
 extern BTA_File data_ov009_02112434;
-/* The BTA file each body size's texture-SRT pass loads. */
-BTA_File *data_ov074_02122e5c[7] = {
+/* The seven texture-SRT animations InitResources prepares on the king's model. */
+BTA_File *sKurikingTexSrtAnimations[7] = {
     &data_ov009_02112404, &data_ov009_0211244c, &data_ov010_02112494, &data_ov010_021124c4,
     &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
 };
 extern "C" int func_02037e20(int *p);
 extern "C" unsigned int func_0201277c(unsigned int a);
-u8 data_ov074_02122d80[4] = {16, 9, 6, 3};
+u8 sGoombasToSummonBySize[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
-extern ModelFile data_ov084_02130cf8;
-extern BMA_File data_ov084_0213089c;
-extern AnimFile data_ov084_02130cc8;
+extern ModelFile gKuriboModelModelFile;
+extern BMA_File sKuriboTumbleMaterialAnimation;
+extern AnimFile gKuriboWaitAnimationFile;
 extern ModelFile gKurikingModelModelFile;
 extern TexSeqFile gKurikingAngerTextureSequenceFile;
-extern AnimFile data_ov074_02123030;
+extern AnimFile gKurikingWaitAnimationFile;
 extern AnimFile gKurikingAngerAnimationFile;
 extern AnimFile gKurikingDamageBAnimationFile;
 extern AnimFile gKurikingDamageFAnimationFile;
@@ -194,21 +177,21 @@ extern SharedFilePtr *const sKurikingMinionAnimationFiles[7];
 extern SharedFilePtr *const sKurikingAnimationFiles[12];
 
 /* Intra-TU forward decls: calls run both ways across the file. */
-void func_ov074_02121270(Vector3 *, daKuriKing_c *, int);
-void func_ov074_021203e0(void);
-void func_ov074_021201ec(void);
-void func_ov074_0212007c(void);
+void KuriKing_GetBoneWorldPos(Vector3 *, daKuriKing_c *, int);
+void KuriKing_EnterIntroTalk(void);
+void KuriKing_EnterIntroTalkEnd(void);
+void KuriKing_EnterPlayerBehind(void);
 
-/* data_ov074_021230f8 is copied as 8-byte records (__sinit_ov074). daKuriKing_c
+/* sKuriKingStateTable is copied as 8-byte records (__sinit_ov074). daKuriKing_c
  * has virtuals, so a daKuriKing_c::* is wider than that; the call stays on this
  * stand-in. The word it reads is mState. */
 struct KuriKingPmf;
 typedef void (KuriKingPmf::*KuriKingPMF)();
 struct KuriKingPmfEntry { KuriKingPMF pmf[2]; };
 
-extern KuriKingFreeState data_ov074_02122d9c;
-extern KuriKingFreeState data_ov074_02122dbc;
-extern KuriKingFreeState data_ov074_02122e0c;
+extern KuriKingFreeState sPlayerBehindEnter;
+extern KuriKingFreeState sIntroTalkEnter;
+extern KuriKingFreeState sIntroTalkEndEnter;
 
 /* The state table this TU's static initializer fills. Nine entries of two
  * PMFs, copied in slot order. The constructor is defined inline so it
@@ -219,42 +202,36 @@ extern KuriKingFreeState data_ov074_02122e0c;
  * named below. */
 struct KuriKingStateTable {
     KuriKingPmfEntry entries[9];
-    /* Section-alignment fill: retail BSS runs 0x18 bytes past the ninth
-     * entry to the section end at 0x021231a0. The initializer never touches
-     * them; they are zeros. The intact claim has to span them because dsd
-     * sizes the trailing symbol to the section end. */
     u8 tailFill[0x18];
 
     KuriKingStateTable()
     {
-        entries[0].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122dbc.pmf);
+        entries[0].pmf[0] = reinterpret_cast<KuriKingPMF>(sIntroTalkEnter.pmf);
         entries[0].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateIntroTalk);
-        entries[1].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122e0c.pmf);
+        entries[1].pmf[0] = reinterpret_cast<KuriKingPMF>(sIntroTalkEndEnter.pmf);
         entries[1].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateIntroTalkEnd);
         entries[2].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterSummonGoombas);
         entries[2].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateSummonGoombas);
         entries[3].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterWalk);
         entries[3].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateWalk);
-        entries[4].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122d9c.pmf);
-        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211ffcc);
+        entries[4].pmf[0] = reinterpret_cast<KuriKingPMF>(sPlayerBehindEnter.pmf);
+        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdatePlayerBehind);
         entries[5].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterKnockback);
         entries[5].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateKnockback);
         entries[6].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterScaleChange);
         entries[6].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateScaleChange);
         entries[7].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterDefeat);
         entries[7].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateDefeat);
-        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211fc34);
+        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterMegaKnockback);
         entries[8].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateMegaKnockback);
     }
 };
 
-extern KuriKingStateTable data_ov074_021230f8;
+extern KuriKingStateTable sKuriKingStateTable;
 struct KuriKingPmf { char pad[0x5cc]; s32 mState; };
 
 #pragma defer_codegen off
 
-/* Out of line, and FIRST in this ROM-ascending file: that is what puts D1 and
- * D0 at 0x0211f000 / 0x0211f0a0, the two lowest addresses in the run. */
 daKuriKing_c::~daKuriKing_c() {}
 
 void daKuriKing_c::SetDefeatTalkCamera() {
@@ -323,8 +300,8 @@ void daKuriKing_c::SetOtherCopiesShouldRender(u8 value) {
 
 /* Release one KURIKING_VANISH copy (actor 0xc7, param 0x1111, drawn with the
    ov084 Goomba model) on a timer during the defeat (state 7, substate 2 of
-   0211f5b8), and report whether the whole wave has been released.  This is
-   not state 2's Goomba wave (0211fd74, actor 0xc8).  The wave is built in
+   daKuriKing_c::UpdateDefeat), and report whether the whole wave has been released.  This is
+   not state 2's Goomba wave (daKuriKing_c::UpdateSummonGoombas, actor 0xc8).  The wave is built in
    three tiers: the first seven copies ring the base, the next five sit higher
    on a narrower ring, the next three higher and narrower still, and the
    sixteenth onward spawns dead centre, highest of all.  The spawn count needed is a table lookup on mSizeIndex, with one
@@ -369,7 +346,7 @@ int daKuriKing_c::SpawnVanishCopy() {
         this->mSpawnedCount += 1;
         this->mTimer = 2;
     }
-    spawnTarget=data_ov074_02122d80[this->mSizeIndex];
+    spawnTarget=sGoombasToSummonBySize[this->mSizeIndex];
     player=this->ClosestPlayer();
     if (this->mSizeIndex == 1) {
         if (player->param1 != 3)
@@ -508,12 +485,12 @@ void daKuriKing_c::UpdateDefeat() {
 
 void daKuriKing_c::EnterDefeat() {
     this->mSizeIndex = 0;
-    int v = data_ov074_02122e4c[1];
+    int v = sScaleBySize[1];
     this->mScale.x = v;
     this->mScale.y = v;
     this->mScale.z = v;
     this->mTextureSequence.currFrame = 0x2000;
-    this->mMaterialChanger.currFrame = data_ov074_02122e04[1] << 0xc;
+    this->mMaterialChanger.currFrame = sMaterialFrames[1] << 0xc;
     this->mSubState = 0;
     PlayAnim(3);
     this->mScaleSteps = 3;
@@ -574,7 +551,7 @@ void daKuriKing_c::UpdateMegaKnockback() {
         WalkAlongRing();
 }
 
-void daKuriKing_c::func_ov074_0211fc34()
+void daKuriKing_c::EnterMegaKnockback()
 {
 }
 
@@ -625,7 +602,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
         return;
     }
 
-    int spawnTarget = data_ov074_02122d80[this->mSizeIndex];
+    int spawnTarget = sGoombasToSummonBySize[this->mSizeIndex];
     daPly_c *pl = this->ClosestPlayer();
     if (this->mSizeIndex == 1 && pl->param1 != 3)
         spawnTarget = spawnTarget + 1;
@@ -634,7 +611,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
         return;
     if (DecIfAbove0_Short(&this->mTimer) != 0) return;
 
-    Vector3 pos = this->func_ov074_0212087c(this->mSpawnedCount);
+    Vector3 pos = this->GoombaSpawnPos(this->mSpawnedCount);
     Vector3 pp;
     pp.x = pos.x;
     pp.y = pos.y;
@@ -677,7 +654,7 @@ void daKuriKing_c::EnterSummonGoombas() {
     this->mTimer = 0;
 }
 
-void daKuriKing_c::func_ov074_0211ffcc() {
+void daKuriKing_c::UpdatePlayerBehind() {
     if (IsAnimPlaying(5) == 0) {
         if (StopWalking() == 0)
             return;
@@ -696,7 +673,7 @@ void daKuriKing_c::func_ov074_0211ffcc() {
   ChangeState(2);
 }
 
-void func_ov074_0212007c(void) {}
+void KuriKing_EnterPlayerBehind(void) {}
 
 void daKuriKing_c::UpdateWalk() {
     if (this->mSpawnedCount == 0) {
@@ -734,7 +711,7 @@ void daKuriKing_c::UpdateIntroTalkEnd() {
     ChangeState(2);
 }
 
-void func_ov074_021201ec(void) {}
+void KuriKing_EnterIntroTalkEnd(void) {}
 
 /* daKuriKing_c state-0 tick -- the intro cutscene.
  *
@@ -801,26 +778,26 @@ void daKuriKing_c::UpdateIntroTalk() {
     ChangeState(1);
 }
 
-void func_ov074_021203e0(void) {}
+void KuriKing_EnterIntroTalk(void) {}
 
 void daKuriKing_c::ChangeState(int i) {
     mState = i;
     int j = mState;
     KuriKingPmf *c = (KuriKingPmf *)this;
-    (c->*data_ov074_021230f8.entries[j].pmf[0])();
+    (c->*sKuriKingStateTable.entries[j].pmf[0])();
 }
 
 void daKuriKing_c::UpdateState() {
     KuriKingPmf *c = (KuriKingPmf *)this;
     int j = mState;
-    (c->*data_ov074_021230f8.entries[j].pmf[1])();
+    (c->*sKuriKingStateTable.entries[j].pmf[1])();
 }
 
 int daKuriKing_c::AdvanceMaterialChanger() {
     this->mMaterialChanger.Advance();
     unsigned char idx = this->mSizeIndex;
     unsigned int val = this->mMaterialChanger.currFrame;
-    unsigned short tbl = data_ov074_02122e04[idx];
+    unsigned short tbl = sMaterialFrames[idx];
     unsigned int v = (val << 4) >> 0x10;
     if (v >= tbl) {
         this->mMaterialChanger.currFrame = tbl << 0xc;
@@ -831,7 +808,7 @@ int daKuriKing_c::AdvanceMaterialChanger() {
 
 /* daKuriKing_c shrink/grow interpolation tick.
  *
- * Called from UpdateDefeat and UpdateScaleChange. data_ov074_02122e4c holds
+ * Called from UpdateDefeat and UpdateScaleChange. sScaleBySize holds
  * the boss's four sizes as floats (3.0, 2.333, 1.666 and 1.0 in fx32 units);
  * mTargetScale is the next size plus the gap back to the current one,
  * divided by the steps left in mScaleSteps. Math_Function_0203b14c eases
@@ -845,8 +822,8 @@ int daKuriKing_c::StepScaleTransition() {
     struct Vector3 v;
     int d, k;
 
-    mTargetScale = data_ov074_02122e4c[mSizeIndex + 1] +
-                   FX_Div(data_ov074_02122e4c[mSizeIndex] - data_ov074_02122e4c[mSizeIndex + 1],
+    mTargetScale = sScaleBySize[mSizeIndex + 1] +
+                   FX_Div(sScaleBySize[mSizeIndex] - sScaleBySize[mSizeIndex + 1],
                           mScaleSteps << 12);
 
     if (Math_Function_0203b14c(&this->mCurrentScale, this->mTargetScale, 0x78, 0x100, 0x20) == 0) {
@@ -916,7 +893,7 @@ void daKuriKing_c::TurnIfPlayerBehind() {
     this->mDirection *= -1;
 }
 
-Vector3 daKuriKing_c::func_ov074_0212087c(int n_) {
+Vector3 daKuriKing_c::GoombaSpawnPos(int n_) {
     Vector3 result;
     Vector3 *out = &result;
     int n;
@@ -1000,7 +977,7 @@ int daKuriKing_c::CalcWalkAnimSpeed() {
     int den;
     int r;
     if (num < 0) num = -num;
-    den = data_ov074_0212291c[this->mSizeIndex] + (data_ov074_02122dfc[3] << 12) + 1;
+    den = sWalkAnimDivisorBySize[this->mSizeIndex] + (sMaxWalkSpeedBySize[3] << 12) + 1;
     r = FX_Div(num, den);
     if (r < 0x1000) return 0x1000;
     if (r > 0x3000) return 0x3000;
@@ -1010,7 +987,7 @@ int daKuriKing_c::CalcWalkAnimSpeed() {
 void daKuriKing_c::UpdateMaxWalkSpeed() {
     int idx = this->mSizeIndex;
     int base = this->mDirection;
-    unsigned short scale = data_ov074_02122dfc[idx];
+    unsigned short scale = sMaxWalkSpeedBySize[idx];
     this->mMaxWalkSpeed = base * scale;
 }
 
@@ -1209,7 +1186,7 @@ void daKuriKing_c::HandleCylinderHits() {
 /* World position of model bone `bone`: that bone's transform composed with
  * mBodyMatrix, translation row out, shifted back up from model
  * space (<< 3). */
-void func_ov074_02121270(Vector3 *out, daKuriKing_c *self, int bone) {
+void KuriKing_GetBoneWorldPos(Vector3 *out, daKuriKing_c *self, int bone) {
     Vector3 *v = out;
     Matrix4x3 *boneMat;
     v->x = 0;
@@ -1239,7 +1216,7 @@ void daKuriKing_c::UpdateBodyMatrix() {
  * feet are touching the ground this frame: a foot counts as stepped-on only
  * on the frame its ground test first reads below the body. */
 void daKuriKing_c::UpdateCylindersAndFootsteps() {
-    KuriKingBoneIdx bone = data_ov074_02122e24;
+    KuriKingBoneIdx bone = sCylinderBones;
     int yoff[3], rad[3], hgt[3];
     Vector3 v[3];
     int i;
@@ -1261,7 +1238,7 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     hgt[0] = FX_MUL(this->mScale.y, 0x104000);
     for (i = 0; i < 3; i++) {
         int ax, ay, az;
-        func_ov074_02121270(&v[2], this, bone.v[i]);
+        KuriKing_GetBoneWorldPos(&v[2], this, bone.v[i]);
         this->mCylClsnPos[i].x = v[2].x;
         this->mCylClsnPos[i].y = v[2].y;
         this->mCylClsnPos[i].z = v[2].z;
@@ -1381,7 +1358,7 @@ void daKuriKing_c::UpdateAnimation() {
     mTextureTransformer.Advance();
 }
 
-/* The animation table behind data_ov074_02122f34: one record per clip --
+/* The animation table behind sKuriKingAnims: one record per clip --
  * the SharedFilePtr that holds the BCA_File, the matching BTA_File for the
  * texture transformer, and SetAnim's animation index. */
 struct KuriKingAnimEntry {
@@ -1391,7 +1368,7 @@ struct KuriKingAnimEntry {
 };
 /* One record per clip, in the order PlayAnim indexes them. The last record is
    the null terminator. */
-KuriKingAnimEntry data_ov074_02122f34[14] = {
+KuriKingAnimEntry sKuriKingAnims[14] = {
     {&gKurikingAngerAnimationFile, &data_ov009_02112404, 0x40000000},
     {&gKurikingDamageBAnimationFile, &data_ov009_0211244c, 0x40000000},
     {&gKurikingDamageFAnimationFile, &data_ov009_0211244c, 0x40000000},
@@ -1399,29 +1376,29 @@ KuriKingAnimEntry data_ov074_02122f34[14] = {
     {&gKurikingDownAnimationFile, &data_ov010_021124c4, 0},
     {&gKurikingSerchWaitAnimationFile, &data_ov009_02112434, 0},
     {&gKurikingTurnAnimationFile, &data_ov010_021124ac, 0x40000000},
-    {&data_ov074_02123030, &data_ov010_021124ac, 0},
+    {&gKurikingWaitAnimationFile, &data_ov010_021124ac, 0},
     {&gKurikingWalkAnimationFile, &data_ov010_021124ac, 0},
     {&gKurikingWalkEndAnimationFile, &data_ov010_021124ac, 0x40000000},
     {&gKurikingWalkStartAnimationFile, &data_ov010_021124ac, 0x40000000},
     {&gKurikingSpawnAnimationFile, &data_ov009_02112404, 0x40000000},
-    {&data_ov074_02123030, &data_ov010_021124ac, 0x40000000},
+    {&gKurikingWaitAnimationFile, &data_ov010_021124ac, 0x40000000},
     {0, 0, 0},
 };
 
 /* Is clip `idx` the one currently playing: compare its file pointer with the
  * dExtAnmModel_c's. */
 int daKuriKing_c::IsAnimPlaying(int idx) {
-    SharedFilePtr *anim = data_ov074_02122f34[idx].anim;
+    SharedFilePtr *anim = sKuriKingAnims[idx].anim;
     return this->mAnmModel.file == anim->filePtr;
 }
 
 /* Start clip `idx`: its BCA on the dExtAnmModel_c and its BTA on the texture
  * transformer. */
 void daKuriKing_c::PlayAnim(int idx) {
-    void *file1 = data_ov074_02122f34[idx].anim->filePtr;
-    int flags = data_ov074_02122f34[idx].animArg;
+    void *file1 = sKuriKingAnims[idx].anim->filePtr;
+    int flags = sKuriKingAnims[idx].animArg;
     this->mAnmModel.SetAnim((BCA_File *)file1, flags, 0x1000, 0);
-    this->mTextureTransformer.SetFile(*data_ov074_02122f34[idx].btaFile, 0, 0x1000, 0);
+    this->mTextureTransformer.SetFile(*sKuriKingAnims[idx].btaFile, 0, 0x1000, 0);
 }
 
 int daKuriKing_c::CleanupResources()
@@ -1433,7 +1410,7 @@ int daKuriKing_c::CleanupResources()
     }
     gScaleUpKinokoModelFile.Release();
     UnloadKeyModels(2);
-    data_ov084_02130cf8.Release();
+    gKuriboModelModelFile.Release();
     for (i = 0; i < 7; i++)
         sKurikingMinionAnimationFiles[i]->Release();
     gKurikingModelModelFile.Release();
@@ -1493,7 +1470,7 @@ int daKuriKing_c::Behavior()
     }
 
     if (mState != 1 && mState != 0) {
-        quake = data_ov074_0212290c[mSizeIndex];
+        quake = sQuakeBySize[mSizeIndex];
 
         if (mLeftFootSteppedOnGround != 0) {
             if (mSizeIndex >= 2) {
@@ -1564,7 +1541,7 @@ int daKuriKing_c::InitResources()
 
     dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
     LoadKeyModels(2);
-    dExtSimpleModel_c::LoadFile(data_ov084_02130cf8);
+    dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
 
     i = 0;
     do {
@@ -1589,7 +1566,7 @@ int daKuriKing_c::InitResources()
     } while (j < 3);
 
     mSizeIndex = 3;
-    p = (void *)(s32)data_ov074_02122e4c[mSizeIndex];
+    p = (void *)(s32)sScaleBySize[mSizeIndex];
     mScale.x = (s32)p;
     mScale.y = (s32)p;
     mScale.z = (s32)p;
@@ -1606,7 +1583,7 @@ int daKuriKing_c::InitResources()
         k++;
     } while (k < 4);
 
-    mAnmModel.SetAnim((BCA_File *)data_ov074_02123030.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gKurikingWaitAnimationFile.filePtr, 0, 0x1000, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
                              *(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr, data_ov010_021123f4);
@@ -1614,7 +1591,7 @@ int daKuriKing_c::InitResources()
     i = 0;
     do {
         dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
-                                 *data_ov074_02122e5c[i]);
+                                 *sKurikingTexSrtAnimations[i]);
         i++;
     } while (i < 7);
 
@@ -1623,12 +1600,12 @@ int daKuriKing_c::InitResources()
     mTextureTransformer.SetFile(data_ov010_021124ac, 0, 0x1000, 0);
 
     mTextureSequence.speed = 0;
-    mMaterialChanger.currFrame = data_ov074_02122e04[mSizeIndex] << 0xc;
+    mMaterialChanger.currFrame = sMaterialFrames[mSizeIndex] << 0xc;
 
     mWithMeshClsn.Init(this, 0x14000, 0x14000, 0, 0);
 
     mDirection = -1;
-    mMaxWalkSpeed = (s16)(mDirection * data_ov074_02122dfc[mSizeIndex]);
+    mMaxWalkSpeed = (s16)(mDirection * sMaxWalkSpeedBySize[mSizeIndex]);
     mWalkSpeed = 0;
     mWalkAngle = 0x1000;
     mWalkAngle += mWalkSpeed;
@@ -1668,7 +1645,7 @@ int daKuriKing_c::InitResources()
 
 /* The vanish variant's file teardown, from CleanupResources. */
 int daKuriKing_c::CleanupVanishResources() {
-    data_ov084_02130cf8.Release();
+    gKuriboModelModelFile.Release();
     int i = 0;
     do {
         sKurikingMinionAnimationFiles[i]->Release();
@@ -1776,21 +1753,21 @@ int daKuriKing_c::BehaviorVanish() {
 int daKuriKing_c::InitVanishResources() {
     int i;
 
-    dExtSimpleModel_c::LoadFile(data_ov084_02130cf8);
+    dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
     for (i = 0; i < 7; i++)
         dExtFrameCtrl_c::LoadFile(*sKurikingMinionAnimationFiles[i]);
 
-    if (this->mAnmModel.SetFile((BMD_File *)data_ov084_02130cf8.filePtr, 1, 1) == 0)
+    if (this->mAnmModel.SetFile((BMD_File *)gKuriboModelModelFile.filePtr, 1, 1) == 0)
         return 0;
 
     if (this->mShadowModels[0].InitCylinder() == 0)
         return 0;
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)data_ov084_02130cf8.filePtr, data_ov084_0213089c);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, sKuriboTumbleMaterialAnimation);
 
-    this->mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
+    this->mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, 0x40000000, 0x1000, 0);
 
-    this->mAnmModel.SetAnim((BCA_File *)data_ov084_02130cc8.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gKuriboWaitAnimationFile.filePtr, 0, 0x1000, 0);
 
     this->mPrevAngle.x = this->mAngle.x;
     this->mPrevAngle.y = this->mAngle.y;
@@ -1818,7 +1795,7 @@ AnimFile gKurikingDownStartAnimationFile(ASSET_KURIKING_DOWN_START_BCA);
 AnimFile gKurikingDownAnimationFile(ASSET_KURIKING_DOWN_BCA);
 AnimFile gKurikingSerchWaitAnimationFile(ASSET_KURIKING_SERCH_WAIT_BCA);
 AnimFile gKurikingTurnAnimationFile(ASSET_KURIKING_TURN_BCA);
-AnimFile data_ov074_02123030(ASSET_KURIKING_WAIT_BCA);
+AnimFile gKurikingWaitAnimationFile(ASSET_KURIKING_WAIT_BCA);
 AnimFile gKurikingWalkAnimationFile(ASSET_KURIKING_WALK_BCA);
 AnimFile gKurikingWalkEndAnimationFile(ASSET_KURIKING_WALK_END_BCA);
 AnimFile gKurikingWalkStartAnimationFile(ASSET_KURIKING_WALK_START_BCA);
@@ -1828,54 +1805,45 @@ AnimFile gKurikingSpawnAnimationFile(ASSET_KURIKING_SPAWN_BCA);
  * here in ROM address order. The fifteen member descriptors are named
  * inline in the table initializer above; the compiler materializes those
  * as temporaries (a same-TU member PMF is not a static initializer). */
-KuriKingFreeState data_ov074_02122d9c = { (void (*)())func_ov074_0212007c };
-KuriKingFreeState data_ov074_02122dbc = { (void (*)())func_ov074_021203e0 };
+KuriKingFreeState sPlayerBehindEnter = { (void (*)())KuriKing_EnterPlayerBehind };
+KuriKingFreeState sIntroTalkEnter = { (void (*)())KuriKing_EnterIntroTalk };
 
 /* Size-indexed material parameters, in ROM order. Retail words are
  * 0x00d00000/0x00500080 here and 0x003c0059/0x0001001e below. */
-unsigned short data_ov074_02122dfc[4] = {0x0000, 0x00d0, 0x0080, 0x0050};
-unsigned short data_ov074_02122e04[4] = {0x0059, 0x003c, 0x001e, 0x0001};
+unsigned short sMaxWalkSpeedBySize[4] = {0x0000, 0x00d0, 0x0080, 0x0050};
+unsigned short sMaterialFrames[4] = {0x0059, 0x003c, 0x001e, 0x0001};
 
-KuriKingFreeState data_ov074_02122e0c = { (void (*)())func_ov074_021201ec };
+KuriKingFreeState sIntroTalkEndEnter = { (void (*)())KuriKing_EnterIntroTalkEnd };
 
-KuriKingStateTable data_ov074_021230f8;
+KuriKingStateTable sKuriKingStateTable;
 
-/* The two registry factories close the unit (ov074 .text 0x02122764..
- * 0x0212290c), KURIKING_VANISH first. Both construct the same 0x610-byte
+/* The two registry factories close the unit, KURIKING_VANISH first. Both construct the same 0x610-byte
  * class; the registry profile selects the actor variant. */
 
-/* Reconstructed source-style name: SM64DS proves daKuriKing_c through RTTI,
- * allocation size, vtable identity, and the KURIKING_VANISH registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: ExplosionGoomba_Spawn. */
 daKuriKing_c *daKuriKing_c_classInit_KURIKING_VANISH(void) {
     return new daKuriKing_c;
 }
 
-/* Reconstructed source-style name: SM64DS proves daKuriKing_c through RTTI,
- * allocation size, vtable identity, and the KURIKING registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Goomboss_Spawn. */
 daKuriKing_c *daKuriKing_c_classInit_KURIKING(void) {
     return new daKuriKing_c;
 }
-extern AnimFile data_ov084_02130ce8;
-extern AnimFile data_ov084_02130ce0;
-extern AnimFile data_ov084_02130cd0;
-extern AnimFile data_ov084_02130cc0;
+extern AnimFile gKuriboWalkAnimationFile;
+extern AnimFile gKuriboRollingAnimationFile;
+extern AnimFile gKuriboStretchAnimationFile;
+extern AnimFile gKuriboUnbalanceAnimationFile;
 extern AnimFile gKuriboRecoverAnimationFile;
-extern AnimFile data_ov084_02130cf0;
+extern AnimFile gKuriboRunAnimationFile;
 
 SharedFilePtr *const sKurikingMinionAnimationFiles[7] = {
-    &data_ov084_02130ce8,         &data_ov084_02130ce0, &data_ov084_02130cd0, &data_ov084_02130cc0,
-    &gKuriboRecoverAnimationFile, &data_ov084_02130cc8, &data_ov084_02130cf0,
+    &gKuriboWalkAnimationFile,         &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile, &gKuriboUnbalanceAnimationFile,
+    &gKuriboRecoverAnimationFile, &gKuriboWaitAnimationFile, &gKuriboRunAnimationFile,
 };
 
 SharedFilePtr *const sKurikingAnimationFiles[12] = {
     &gKurikingAngerAnimationFile,     &gKurikingDamageBAnimationFile,
     &gKurikingDamageFAnimationFile,   &gKurikingDownStartAnimationFile,
     &gKurikingDownAnimationFile,      &gKurikingSerchWaitAnimationFile,
-    &gKurikingTurnAnimationFile,      &data_ov074_02123030,
+    &gKurikingTurnAnimationFile,      &gKurikingWaitAnimationFile,
     &gKurikingWalkAnimationFile,      &gKurikingWalkEndAnimationFile,
     &gKurikingWalkStartAnimationFile, &gKurikingSpawnAnimationFile,
 };

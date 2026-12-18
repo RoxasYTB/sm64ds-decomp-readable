@@ -344,7 +344,7 @@
       "source": "0x02122b1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122e74",
+      "symbol": "sWaitInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122e74"
@@ -354,7 +354,7 @@
       "source": "0x02122b20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122e8c",
+      "symbol": "sWaitMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122e8c"
@@ -364,7 +364,7 @@
       "source": "0x02122b24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122e84",
+      "symbol": "sStandUpInitPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122e84"
@@ -374,7 +374,7 @@
       "source": "0x02122b28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov071_02122e7c",
+      "symbol": "sStandUpMainPmf",
       "addend": 0,
       "target_module": "ov071",
       "target_address": "0x02122e7c"

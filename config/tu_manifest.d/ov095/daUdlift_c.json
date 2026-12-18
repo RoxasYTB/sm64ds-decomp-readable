@@ -9,7 +9,7 @@
   "boundary_evidence": [
     "contiguous linker run: 0x2135ff4..0x213682c, 16 function(s): the 11-member body run, then the rider-collision pair and the three classInit factories, ending exactly where daObjFlamethrower_c's TU begins. The per-class factories sit immediately after each class's methods across this overlay (seesaw callbacks+factories precede this run, flamethrower follows), which is the layout of one original file per actor, so the whole span is claimed as one TU.",
     "class label(s): daUdlift_c -- the cartridge's own RTTI spelling. Read out of extracted/overlays/overlay_0095.bin (ov095 loads at 0x02135700): _ZTS at 0x021375bc is the string \"10daUdlift_c\" plus its NUL; _ZTI at 0x021375b0 reads [__si_class_type_info+8 (0x0209a764), that string, _ZTI10dBgActor_c (ov002 0x021089ec)]; and the typeinfo word of the two-word header before the _ZTV address point 0x02137628 reads 0x021375b0. The class carried the coined name UpDownLiftBbh until the commit before this one.",
-    "MEASURED: the five State* members are this class's states. __sinit_ov095_0213722c copies five pointer-to-member constants into the state table data_ov095_02137910 (.bss) that Behavior indexes by mState, and ov095 relocs.txt resolves them as state 0 -> 0x02136368 (StateWait), 1 -> 0x02136298 (StateMoveUp), 2 -> 0x02136178 (StateMoveDown), 3 -> 0x02136090 (StateStop), 4 -> 0x02136104 (StateStopAtBottom). Written in state order in the source, they come out in exactly the reverse ROM order. The State* names are reconstructed; the relocations resolve by address, so renaming the rows changes no linked byte.",
+    "MEASURED: the five State* members are this class's states. __sinit_ov095_0213722c copies five pointer-to-member constants into the state table sUdliftStates (.bss) that Behavior indexes by mState, and ov095 relocs.txt resolves them as state 0 -> 0x02136368 (StateWait), 1 -> 0x02136298 (StateMoveUp), 2 -> 0x02136178 (StateMoveDown), 3 -> 0x02136090 (StateStop), 4 -> 0x02136104 (StateStopAtBottom). Written in state order in the source, they come out in exactly the reverse ROM order. The State* names are reconstructed; the relocations resolve by address, so renaming the rows changes no linked byte.",
     "MEASURED: the empty inline destructor in the class header emits D1 ahead of D0, the cartridge's order (0x02135ff4 then 0x02136038), and no D2. Same lever as the promoted neighbour config/tu_manifest.d/ov095/daObjFlamethrower_c.json (include/daObjFlamethrower_c.h) and the ov022 dBgActor_c leaves daObjFl_Ring_c and daObjFl_UkiKi_c.",
     "SCOPE (resolved 2026-10-05): func_ov095_02136764 and func_ov095_02136788 -- the rider-collision callback InitResources installs at dBgW+0x1c via func_020393c4 -- and the three factories daUdlift_c_classInit_RC_RIFT02 / _UDLIFT / _UDLIFT_TERESA sit immediately right of the member run and are now folded in. tu_map.py had ended this candidate at 0x02136764 only because the callback pair is not a _ZN member; the folded source keeps both names verbatim since the ROM records no better ones, and the veneer must stay a free function because its raw address is stored as the collider callback.",
     "module sinit corroboration: 2 sinit(s) / 2 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU)"
@@ -162,14 +162,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov095_02136f68",
+      "symbol": "sUdliftModelFiles",
       "address": "0x02136f68",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant model handles"
     },
     {
-      "symbol": "data_ov095_02136f74",
+      "symbol": "sUdliftCollisionFiles",
       "address": "0x02136f74",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -178,35 +178,35 @@
   ],
   "data": [
     {
-      "symbol": "data_ov095_0213757c",
+      "symbol": "sStateMoveUpPmf",
       "address": "0x0213757c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor, StateMoveUp"
     },
     {
-      "symbol": "data_ov095_02137584",
+      "symbol": "sStateMoveDownPmf",
       "address": "0x02137584",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor, StateMoveDown"
     },
     {
-      "symbol": "data_ov095_0213758c",
+      "symbol": "sStateStopPmf",
       "address": "0x0213758c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor, StateStop"
     },
     {
-      "symbol": "data_ov095_02137594",
+      "symbol": "sUdliftStateWaitPmf",
       "address": "0x02137594",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor, StateWait"
     },
     {
-      "symbol": "data_ov095_0213759c",
+      "symbol": "sStateStopAtBottomPmf",
       "address": "0x0213759c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -299,7 +299,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x6bf model handle"
     },
     {
-      "symbol": "data_ov095_02137910",
+      "symbol": "sUdliftStates",
       "address": "0x02137910",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -727,27 +727,27 @@
     },
     {
       "from": "@682",
-      "to": "data_ov095_02137594",
+      "to": "sUdliftStateWaitPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateWait, 0}; retail word at 0x02137594 is 0x02136368 Re-keyed from @678 to @676 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @676 to @682 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@684",
-      "to": "data_ov095_0213757c",
+      "to": "sStateMoveUpPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateMoveUp, 0}; retail word at 0x0213757c is 0x02136298 Re-keyed from @680 to @678 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @678 to @684 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@686",
-      "to": "data_ov095_02137584",
+      "to": "sStateMoveDownPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateMoveDown, 0}; retail word at 0x02137584 is 0x02136178 Re-keyed from @682 to @680 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @680 to @686 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@688",
-      "to": "data_ov095_0213758c",
+      "to": "sStateStopPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateStop, 0}; retail word at 0x0213758c is 0x02136090 Re-keyed from @684 to @682 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @682 to @688 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@690",
-      "to": "data_ov095_0213759c",
+      "to": "sStateStopAtBottomPmf",
       "evidence": "Re-paired from the .init relocation against the overlay ROM. compiler PMF literal {StateStopAtBottom, 0}; retail word at 0x0213759c is 0x02136104 Re-keyed from @686 to @684 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @684 to @690 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -801,31 +801,31 @@
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x021378f8"
     },
     {
-      "symbol": "data_ov095_0213757c",
+      "symbol": "sStateMoveUpPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF record is a configured relocation destination"
     },
     {
-      "symbol": "data_ov095_02137584",
+      "symbol": "sStateMoveDownPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF record is a configured relocation destination"
     },
     {
-      "symbol": "data_ov095_0213758c",
+      "symbol": "sStateStopPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF record is a configured relocation destination"
     },
     {
-      "symbol": "data_ov095_02137594",
+      "symbol": "sUdliftStateWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF record is a configured relocation destination"
     },
     {
-      "symbol": "data_ov095_0213759c",
+      "symbol": "sStateStopAtBottomPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF record is a configured relocation destination"
@@ -1167,7 +1167,7 @@
       "source": "0x0213739c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137910",
+      "symbol": "sUdliftStates",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137910"
@@ -1177,7 +1177,7 @@
       "source": "0x021373a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137594",
+      "symbol": "sUdliftStateWaitPmf",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137594"
@@ -1187,7 +1187,7 @@
       "source": "0x021373a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_0213757c",
+      "symbol": "sStateMoveUpPmf",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x0213757c"
@@ -1197,7 +1197,7 @@
       "source": "0x021373a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137584",
+      "symbol": "sStateMoveDownPmf",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137584"
@@ -1207,7 +1207,7 @@
       "source": "0x021373ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_0213758c",
+      "symbol": "sStateStopPmf",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x0213758c"
@@ -1217,7 +1217,7 @@
       "source": "0x021373b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_0213759c",
+      "symbol": "sStateStopAtBottomPmf",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x0213759c"
