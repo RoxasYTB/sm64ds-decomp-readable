@@ -88,8 +88,8 @@ extern char sEwbIceClpsColumn[];
 extern char data_ov098_0213c384[];
 /* No longer defined (now daObjFloatBoard_c::StoodOnCallback); kept because its
    three named parameters hold @NNN numbers in every includer. */
-extern void func_ov002_020b5fc4(void *collider, void *board, void *other);
-extern void func_ov066_0211a35c(void *a, void *b, void *c);
+extern void UnusedDecl_FloatBoardStoodOnCallback(void *collider, void *board, void *other);
+extern void UnusedDecl_IwanteStoodOnCallback(void *a, void *b, void *c);
 extern char*data_ov002_02108ab8[];
 extern char*Particle_AllocFromHeap(int);
 extern char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
@@ -549,7 +549,7 @@ extern void StartFile(s8, u8);
 extern void UnloadArchive(int);
 extern void UnloadArchives(void);
 extern void MI_SendGXCommand(unsigned int, const void *, unsigned int);
-/* dScBoot_c::UpdateButtonPalettes removed: it is the member dScBoot_c::dScBoot_c::UpdateButtonPalettes(), declared in include/dScBoot_c.h */
+/* dScBoot_c::UpdateButtonPalettes removed: it is the member dScBoot_c::UpdateButtonPalettes(), declared in include/dScBoot_c.h */
 extern void Vec3fSetDistAndAngle(struct Vector3 *, const struct Vector3 *, int, short, short);
 extern void Vec3fGetDistAndAngle(const struct Vector3 *, const struct Vector3 *, int *, short *,
                                  short *);
@@ -572,7 +572,7 @@ extern void DestroyOverlayGapHeap(void);
    and a multiplier. Its two callers used to declare it locally and disagree -- `int
    Message::DrawCourseTitle(unsigned char)` in DisplayPauseText, `int Message::DrawCourseTitle(signed char)`
    in DisplayLevelClearText -- neither matching the definition's return type. */
-extern void func_0201d850(u32 course);
+extern void UnusedDecl_DrawCourseTitle(u32 course);
 extern void Message_DrawCenteredLine(int, int);
 extern void ParticleTrack_ScreenProjection(int *, short *, short *, int *);
 extern void ClearDebugFontLoaded(void);
@@ -687,7 +687,7 @@ extern void Follower_IntegrateXYZ(void *, int, int);
 extern void MenuState_Update(struct Ov007MenuState *);
 /* No longer defined (now daObjRc_Tikuwa_c::StoodOnCallback); kept because its
    three named parameters hold @NNN numbers in every includer. */
-extern void func_ov036_02111cc4(void *dBgW, void *self, void *clsn);
+extern void UnusedDecl_RcTikuwaStoodOnCallback(void *dBgW, void *self, void *clsn);
 
 
 extern void PutOut(void*);

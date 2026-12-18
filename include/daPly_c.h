@@ -933,7 +933,7 @@ struct daPly_c : dActor_c {
     Vector3 mPreClsnPos; /* 0x548 */
     /* Floor normal, fx12 (1.0 == 0x1000 -- already rescaled from KCL's 0x400).
      * Stored as three consecutive words by daPly_c::SetFloorSurfaceInfo,
-     * sourced from SurfaceInfo::CopyNormalTo (func_02037dcc).
+     * sourced from SurfaceInfo::CopyNormalTo.
      * mFloorNormal.y is the slope-test input: Slope_IsSteep compares it
      * against a per-floor-class cosine threshold. */
     Vector3 mFloorNormal; /* 0x554 */

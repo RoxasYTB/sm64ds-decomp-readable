@@ -24,7 +24,7 @@
  * dFader_c -> dFdBrightness_c -> dFdColor_c -> dFdDummy_c vtable chain and the
  * inherited fields (speed, currInterp, dFdColor_c's own u16 at 0xc) but
  * touches nothing past offset 0xc. dScDSMT_c's own destructor
- * (func_ov007_020cc03c / _020cc084) calls this class's base-object
+ * (D1 and D0) calls this class's base-object
  * destructor (dFdDummy_c::~dFdDummy_c) at the same offset.
  *
  * SIZE 0x10 -- identical to dFdColor_c's own sizeof, i.e. zero added fields.

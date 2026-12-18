@@ -200,3 +200,12 @@ ov047	0x02111b14	data_ov047_02111b14	sKm3YokoshisoClpsBlock	the CLPS block next 
 ov047	0x02111b94	data_ov047_02111b94	sKm3Dan3ClpsBlock	the CLPS block next to gKm3Dan3ModelFile in the ov047 {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
 ov047	0x02111bd4	data_ov047_02111bd4	sKm3Dan4ClpsBlock	the CLPS block next to gKm3Dan4ModelFile in the ov047 {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
 ov015	0x021135f4	data_ov015_021135f4	sBkFutaClpsBlock	the CLPS block next to gBkFutaModelFile in the ov002 {model, collision, CLPS} table after gBlockLLClps; the ROM has the CLPS magic here and the reloc names this overlay
+ov002	0x0210d974	data_ov002_0210d974	sObjSeesawClpsBlock	the CLPS block next to gObjSeesawModelFile in the ov095 seesaw {model, collision, CLPS} table; CLPS magic here
+ov014	0x02114598	data_ov014_02114598	sBSiSoClpsBlock	the CLPS block next to gBSiSoModelFile in the ov095 seesaw table; CLPS magic in the Bob-omb Battlefield (BombHei Map) overlay
+type	-	func_0201d850	UnusedDecl_DrawCourseTitle	a dead C declaration of Message::DrawCourseTitle kept for the compiler's @NNN numbering; nothing calls it
+type	-	func_ov002_020b5fc4	UnusedDecl_FloatBoardStoodOnCallback	dead declaration (now daObjFloatBoard_c::StoodOnCallback) kept for the @NNN numbering of its parameters
+type	-	func_ov066_0211a35c	UnusedDecl_IwanteStoodOnCallback	dead declaration (now daIwante_c::StoodOnCallback) kept for the @NNN numbering
+type	-	func_ov036_02111cc4	UnusedDecl_RcTikuwaStoodOnCallback	dead declaration (now daObjRc_Tikuwa_c::StoodOnCallback) kept for the @NNN numbering
+type	-	unk_190	mMipUniqueId	daMip_c stores its own uniqueID in the key it spawns (d_a_mip.cpp); the key's InitResources clears it
+type	-	unk308	mDefinitionCallbackParam	edStarKiraCallback_c::SpawnParticles copies it into the definition's callbackParam; StaffRoll::SpawnSparkle sets it
+type	-	unk30c	mSystemCallbackParam	edStarKiraCallback_c::SpawnParticles copies it into the system's callbackParam; StaffRoll::SpawnSparkle sets it

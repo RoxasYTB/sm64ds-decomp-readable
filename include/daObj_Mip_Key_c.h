@@ -25,7 +25,7 @@ struct daObj_Mip_Key_c : dEnemyBase_c {
     dExtShadowModel_c mShadowModel; /* 0x160 */
     MipKeyState *mState;            /* 0x188 */
     daPly_c *mPlayer;               /* 0x18c */
-    s32 unk_190;                    /* 0x190 */
+    s32 mMipUniqueId;                    /* 0x190 */
     s32 mTalkState;                 /* 0x194 */
     s32 mWaitForTalk;               /* 0x198 */
     s32 mKeyKind;                    /* 0x19c */

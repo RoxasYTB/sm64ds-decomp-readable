@@ -55,8 +55,8 @@ struct dPa_c {
             /* 64 independently initialized 0xc-byte tracking records. Their
              * historical element type name is not present in ROM RTTI. */
             trackingRecordStorage_c trackingRecords[0x40]; /* 0x008 */
-            s32 unk308;                                   /* 0x308 */
-            s16 unk30c;                                   /* 0x30c */
+            s32 mDefinitionCallbackParam;                                   /* 0x308 */
+            s16 mSystemCallbackParam;                                   /* 0x30c */
 
             edStarKiraCallback_c();
 
