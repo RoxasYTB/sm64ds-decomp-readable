@@ -152,9 +152,9 @@ gMonkeyWait2AnimationFile kind:bss addr:0x02115cd0
 gMonkeyWait4AnimationFile kind:bss addr:0x02115cd8
 gMonkeyHoldAnimationFile kind:bss addr:0x02115ce0
 gMonkeyRunStAnimationFile kind:bss addr:0x02115ce8
-data_ov030_02115cf0 kind:bss addr:0x02115cf0
+gMonkeyWait1AnimationFile kind:bss addr:0x02115cf0
 gMonkeyWait3AnimationFile kind:bss addr:0x02115cf8
-data_ov030_02115d00 kind:bss addr:0x02115d00
+gMonkeyModelFile kind:bss addr:0x02115d00
 gMonkeyJumpStAnimationFile kind:bss addr:0x02115d08
 gMonkeyJumpEdAnimationFile kind:bss addr:0x02115d10
 gMonkeyRunAnimationFile kind:bss addr:0x02115d18

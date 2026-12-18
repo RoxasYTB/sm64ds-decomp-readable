@@ -88,7 +88,7 @@
    "src/WBT_InitParent.cpp": ["return:int"],
    "src/unnamed/arm9/0206/func_02065af0.cpp": ["return:int"]
   },
-  "data_ov070_0212360c": {
+  "gBirikyuElecStopAnimationFile": {
    "include/decl_common.h": ["return:int []"]
   },
   "func_02018568": {

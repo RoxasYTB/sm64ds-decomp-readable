@@ -147,7 +147,7 @@ g_profile_CASKET kind:data(any) addr:0x02122eb0 ambiguous
 data_ov071_02122ecc kind:data(any) addr:0x02122ecc
 data_ov071_02122ef4 kind:data(any) addr:0x02122ef4
 _ZTV13daObjCasket_c kind:data(any) addr:0x02122efc
-data_ov071_02122f80 kind:bss addr:0x02122f80
+gSpiderModelFile kind:bss addr:0x02122f80
 gSpiderWalkAnimationFile kind:bss addr:0x02122f88
 @503 kind:bss addr:0x02122f90
 @502 kind:bss addr:0x02122f9c

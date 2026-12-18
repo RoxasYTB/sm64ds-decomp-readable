@@ -10,9 +10,8 @@
 struct dExtAnmTexPat_c;
 
 /* The nested model helpers below derive from the real model classes, which
- * carry the cartridge's RTTI spellings: dExtSimpleModel_c (_ZTI at
- * arm9:0x0208e794) and dExtAnmModel_c (_ZTI at arm9:0x0208e924), over the
- * root dExtModel_c (arm9:0x0208e73c). daDemo_c's typeinfo and vtable records
+ * carry the cartridge's RTTI spellings: dExtSimpleModel_c and dExtAnmModel_c, over the
+ * root dExtModel_c. daDemo_c's typeinfo and vtable records
  * are emitted by this translation unit, and their base pointers name those
  * records directly. notes/model-rtti-names.md maps the spellings. */
 
@@ -44,7 +43,7 @@ struct daDemo_c : dActor_c {
     };
 
     struct anmModel_c : param_c, dExtAnmModel_c {
-        /* One row of an animation table (data_ov002_0210bc88):
+        /* One row of an animation table:
            SetAnimEntry applies it and UpdateAnim follows
            `next` when the animation finishes. */
         struct AnimEntry {
@@ -105,7 +104,7 @@ struct daDemo_c : dActor_c {
         s16 bg1X;            /* 0x02 - SetSubBg1Offset x */
         s16 bg0Y;            /* 0x04 - SetSubBg0Offset y */
         s16 bg1Y;            /* 0x06 - SetSubBg1Offset y */
-        u16 centerSpriteY[2]; /* 0x08 - y of the two data_ov002_0210bddc sprites at x 0x80 */
+        u16 centerSpriteY[2];
         s16 spriteX[4];      /* 0x0c */
         s16 spriteY[4];      /* 0x14 */
         s16 spriteVelX[4];   /* 0x1c - +1 or -1 */
@@ -120,8 +119,8 @@ struct daDemo_c : dActor_c {
        sets up (Init: the D_2D_STAFF_ROLL_* and D_2D_ED_STAR
        assets), steps (Update) and draws (Draw). The step handlers and the
        cue handlers are its members, dispatched through member-pointer
-       tables (the cue tables are data_ov002_02110f34 and
-       data_ov002_02110f9c). Names describe what the code does with
+       tables (the cue tables are sStarCues and
+       sWindowCues). Names describe what the code does with
        each field; the source type is not recovered. */
     struct StaffRoll {
         /* One of the four main-screen stars, one per unlocked character
@@ -153,7 +152,7 @@ struct daDemo_c : dActor_c {
             u16 kiraTimer;    /* 0x34 - EaseStarSparkle counts it to 0x1e */
             u16 flyTimer;     /* 0x36 - frames since the fly-off began */
             u16 pad_38;       /* 0x38 - ActivateStars clears it; nothing reads it */
-            u16 frame;        /* 0x3a - index into data_ov002_021002a0 */
+            u16 frame;        /* 0x3a - index into sStarFrameTiles */
             /* Counts the frames on which frame and frameTimer are both 0
                (40fc, 4d70); the re-arm loops clear it and nothing else
                reads it. Medium confidence. */
@@ -163,7 +162,7 @@ struct daDemo_c : dActor_c {
             u16 angSpeed;    /* 0x42 - added to heading while orbiting */
             u8 active;       /* 0x44 - set by ActivateStars, cleared by DeactivateStars */
             u8 visible;      /* 0x45 - DrawStars draws the star while set */
-            u8 state;        /* 0x46 - index into data_ov002_02110e7c */
+            u8 state;        /* 0x46 - index into sStarStates */
             u8 step;         /* 0x47 - step index the state handlers dispatch on */
             u8 phase;        /* 0x48 - 0 approaching, then orbiting or flying off */
             u8 sparkling;    /* 0x49 - UpdateStars spawns its sparkle while set */
@@ -188,7 +187,7 @@ struct daDemo_c : dActor_c {
             u16 delay;    /* 0x28 - WidenWindow waits it out first */
             u8 pad_2a[2]; /* 0x2a */
             u8 active;    /* 0x2c - UpdateWindow does nothing while 0 */
-            u8 kind;      /* 0x2d - index into data_ov002_02110e4c */
+            u8 kind;      /* 0x2d - index into sWindowSteps */
             /* step index UpdateWidenWindow and UpdateOpenWindow
                dispatch on; the step handlers advance it. */
             u8 step;   /* 0x2e */
@@ -204,7 +203,7 @@ struct daDemo_c : dActor_c {
             u8 pad_08[8]; /* 0x08 */
             u8 active;    /* 0x10 - MoveDolls moves and AdvanceDollFrames animates it while set */
             u8 visible;   /* 0x11 - DrawDolls draws it while set */
-            u8 frame;     /* 0x12 - index into data_ov002_0210bba0 */
+            u8 frame;
             u8 priority;  /* 0x13 - OAM::RenderSub priority */
         };
 
@@ -215,7 +214,7 @@ struct daDemo_c : dActor_c {
             u16 timer;      /* 0x00 */
             u16 blendTimer; /* 0x02 - blend steps every 2 frames */
             u8 active;      /* 0x04 - UpdateCredit does nothing while 0 */
-            u8 step;        /* 0x05 - index into data_ov002_02110ebc */
+            u8 step;        /* 0x05 - index into sCreditSteps */
             u8 blend;       /* 0x06 - blend weight, 0..0x10 */
             u8 message;     /* 0x07 - DisplayCreditText's argument */
         };
@@ -224,7 +223,7 @@ struct daDemo_c : dActor_c {
         Window window[1]; /* 0x130 */
         Doll dolls[5];    /* 0x160 */
         Credit credit[1]; /* 0x1c4 */
-        /* The language's "The End" sprite (data_ov002_0210b988), drawn by
+        /* The language's "The End" sprite (sTheEndSpritesByLanguage), drawn by
            DrawTheEnd while endVisible is set. */
         s32 endX;      /* 0x1cc - fix12 */
         s32 endY;      /* 0x1d0 */
@@ -298,14 +297,14 @@ struct daDemo_c : dActor_c {
         void FlyStarToTarget(int);
         void StartStarSwoop(int);
         void UpdateStarSwoop(int);
-        void func_ov002_020f3de4(int);
-        void func_ov002_020f40fc(int);
-        void func_ov002_020f43cc(int);
-        void func_ov002_020f4710(int);
-        void func_ov002_020f4a2c(int);
-        void func_ov002_020f4d70(int);
-        void func_ov002_020f5010(int);
-        void func_ov002_020f5328(int);
+        void StarStep8FlyInAndOrbit(int);
+        void StarStep7OrbitAndLeave(int);
+        void StarStep6FlyInAndOrbit(int);
+        void StarStep5OrbitAndLeave(int);
+        void StarStep4FlyInAndOrbit(int);
+        void StarStep3OrbitAndLeave(int);
+        void StarStep2FlyInAndOrbit(int);
+        void StarStep1OrbitAndLeave(int);
         void RearmStarOrbit(int);
         void UpdateStarOrbit(int);
         void DimStarSparkle(int);
@@ -318,10 +317,10 @@ struct daDemo_c : dActor_c {
         int CountUnlockedCharacters();
         void Reset();
         void EndStaffRoll();
-        void func_ov002_020f5b7c();
-        void func_ov002_020f5b80();
-        void func_ov002_020f5b84();
-        void func_ov002_020f5b88();
+        void EmptyStarCue11();
+        void EmptyStarCue10();
+        void EmptyStarCue9();
+        void EmptyStarCue8();
         void SetHoldOrbit();
         void OrbitActiveStars();
         void HoldStarFrames();
@@ -337,8 +336,8 @@ struct daDemo_c : dActor_c {
         void SetupWindowPlaceDolls2();
         void SetupWindowPlaceDolls1();
         void SetupWindowPlaceDolls0();
-        void func_ov002_020f5ed8();
-        void func_ov002_020f5ee4();
+        void SetupWindowCue3();
+        void SetupWindowCue2();
         void OpenWindowCue();
         void LoadFontCue();
         void ApplyCue(int);
@@ -417,7 +416,7 @@ struct daDemo_c : dActor_c {
     s32 SetPoseFromRecord(unsigned char *data);
     int SetOpacity(unsigned char *src);
     int PlayAnimationEntry(unsigned char *src);
-    int func_ov002_020f6c60(void *src, int first, int last);
+    int FlyFromCamera(void *src, int first, int last);
     int PlaceFromRecord(unsigned char *p);
     void SteerTowardPoint(Vector3 *v, int amt);
     int DisableRenderClip();
@@ -427,7 +426,7 @@ struct daDemo_c : dActor_c {
     int UpdateRiseOrSink(unsigned char *flag, int val);
     int UpdateViewSpaceMessage(unsigned char *in, int sel);
     int UpdateViewSpaceSlide(unsigned char *src, int first);
-    int func_ov002_020f7780(void *unused, int mode);
+    int FlyOutBehindPlayer(void *unused, int mode);
     int UpdateOrbit(void *unused, int mode);
     int MoveAlongSplines(unsigned char *p, u16 id);
 };

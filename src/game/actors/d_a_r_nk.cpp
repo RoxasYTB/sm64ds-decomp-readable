@@ -118,10 +118,10 @@ typedef void (daRNk_c::*StateFunc)();
    plays them. */
 #define ANIM_IDLE      (gdaRNkNokonokoWait1AnimationFile.filePtr)   /* after talking, after stopping, at spawn */
 #define ANIM_TALK      (gdaRNkNokonokoWait2AnimationFile.filePtr)   /* turned to face the player and talking */
-#define ANIM_RUN_START (data_ov062_0211e014.filePtr)   /* at the start of the race; then ANIM_RUN */
-#define ANIM_RUN       (data_ov062_0211e024.filePtr)   /* the looping run; speed follows mHorzSpeed */
-#define ANIM_JUMP      (data_ov062_0211e02c.filePtr)   /* in the air */
-#define ANIM_LAND      (data_ov062_0211e004.filePtr)   /* on landing, or when the path ends; then ANIM_RUN */
+#define ANIM_RUN_START (gRNkNokonokoWalkStAnimationFile.filePtr)   /* at the start of the race; then ANIM_RUN */
+#define ANIM_RUN       (gRNkNokonokoWalkAnimationFile.filePtr)   /* the looping run; speed follows mHorzSpeed */
+#define ANIM_JUMP      (gNokonokoJumpStAnimationFile.filePtr)   /* in the air */
+#define ANIM_LAND      (gNokonokoJumpEdAnimationFile.filePtr)   /* on landing, or when the path ends; then ANIM_RUN */
 #define ANIM_BRAKE     (gdaRNkNokonokoWalkEdAnimationFile.filePtr)   /* STATE_PULL_UP's last frame to a stop */
 
 /* Play a BCA on Koopa's dExtAnmModel_c at normal speed (0x1000 = 1.0), from frame 0. */
@@ -160,13 +160,13 @@ extern Timer gRaceTimer;            /* TIME_TIMER: the course timer */
    evidenced actor view here; repairing the shared initializer is separate. */
 /* The files InitResources loads and CleanupResources releases; see ANIM_*. */
 extern ModelFile gdaRNkNokonokoModelFile;          /* the model (BMD) */
-extern AnimFile data_ov062_0211e014;               /* ANIM_RUN_START */
-extern AnimFile data_ov062_0211e024;               /* ANIM_RUN */
+extern AnimFile gRNkNokonokoWalkStAnimationFile;               /* ANIM_RUN_START */
+extern AnimFile gRNkNokonokoWalkAnimationFile;               /* ANIM_RUN */
 extern AnimFile gdaRNkNokonokoWalkEdAnimationFile; /* ANIM_BRAKE */
 extern AnimFile gdaRNkNokonokoWait1AnimationFile;  /* ANIM_IDLE */
 extern AnimFile gdaRNkNokonokoWait2AnimationFile;  /* ANIM_TALK */
-extern AnimFile data_ov062_0211e02c;               /* ANIM_JUMP */
-extern AnimFile data_ov062_0211e004;               /* ANIM_LAND */
+extern AnimFile gNokonokoJumpStAnimationFile;               /* ANIM_JUMP */
+extern AnimFile gNokonokoJumpEdAnimationFile;               /* ANIM_LAND */
 
 int *daRNk_c_classInit(void)
 {
@@ -179,13 +179,13 @@ int *daRNk_c_classInit(void)
 int daRNk_c::InitResources()
 {
     dExtSimpleModel_c::LoadFile(gdaRNkNokonokoModelFile);
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e014);
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e024);
+    dExtFrameCtrl_c::LoadFile(gRNkNokonokoWalkStAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gRNkNokonokoWalkAnimationFile);
     dExtFrameCtrl_c::LoadFile(gdaRNkNokonokoWalkEdAnimationFile);
     dExtFrameCtrl_c::LoadFile(gdaRNkNokonokoWait1AnimationFile);
     dExtFrameCtrl_c::LoadFile(gdaRNkNokonokoWait2AnimationFile);
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e02c);
-    dExtFrameCtrl_c::LoadFile(data_ov062_0211e004);
+    dExtFrameCtrl_c::LoadFile(gNokonokoJumpStAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gNokonokoJumpEdAnimationFile);
     if (mAnmModel.SetFile((BMD_File *)gdaRNkNokonokoModelFile.filePtr, 1, -1) == 0)
         return 0;
     if (mShadowModel.InitCylinder() == 0)
@@ -233,13 +233,13 @@ int daRNk_c::InitResources()
 int daRNk_c::CleanupResources()
 {
     gdaRNkNokonokoModelFile.Release();
-    data_ov062_0211e014.Release();
-    data_ov062_0211e024.Release();
+    gRNkNokonokoWalkStAnimationFile.Release();
+    gRNkNokonokoWalkAnimationFile.Release();
     gdaRNkNokonokoWalkEdAnimationFile.Release();
     gdaRNkNokonokoWait1AnimationFile.Release();
     gdaRNkNokonokoWait2AnimationFile.Release();
-    data_ov062_0211e02c.Release();
-    data_ov062_0211e004.Release();
+    gNokonokoJumpStAnimationFile.Release();
+    gNokonokoJumpEdAnimationFile.Release();
     if (mIsRacing)
         Sound::StopLoadedMusic_Layer2();
     return 1;
@@ -908,10 +908,10 @@ StateFunc data_ov062_0211e0a4[6] = {
     &daRNk_c::StateDecelerate,     &daRNk_c::StateStop,         &daRNk_c::StateAfterRace,
 };
 ModelFile gdaRNkNokonokoModelFile(ASSET_NOKONOKO_BMD);
-AnimFile data_ov062_0211e014(ASSET_NOKONOKO_WALK_ST_BCA);
-AnimFile data_ov062_0211e024(ASSET_NOKONOKO_WALK_BCA);
+AnimFile gRNkNokonokoWalkStAnimationFile(ASSET_NOKONOKO_WALK_ST_BCA);
+AnimFile gRNkNokonokoWalkAnimationFile(ASSET_NOKONOKO_WALK_BCA);
 AnimFile gdaRNkNokonokoWalkEdAnimationFile(ASSET_NOKONOKO_WALK_ED_BCA);
 AnimFile gdaRNkNokonokoWait1AnimationFile(ASSET_NOKONOKO_WAIT1_BCA);
 AnimFile gdaRNkNokonokoWait2AnimationFile(ASSET_NOKONOKO_WAIT2_BCA);
-AnimFile data_ov062_0211e02c(ASSET_NOKONOKO_JUMP_ST_BCA);
-AnimFile data_ov062_0211e004(ASSET_NOKONOKO_JUMP_ED_BCA);
+AnimFile gNokonokoJumpStAnimationFile(ASSET_NOKONOKO_JUMP_ST_BCA);
+AnimFile gNokonokoJumpEdAnimationFile(ASSET_NOKONOKO_JUMP_ED_BCA);

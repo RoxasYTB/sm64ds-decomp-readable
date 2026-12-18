@@ -186,10 +186,10 @@ _ZTI13daSlide_Box_c kind:data(any) addr:0x02114c4c
 _ZTS13daSlide_Box_c kind:data(any) addr:0x02114c58
 g_profile_SLIDE_BOX kind:data(any) addr:0x02114c68
 _ZTV13daSlide_Box_c kind:data(any) addr:0x02114c8c
-data_ov016_02114d20 kind:bss addr:0x02114d20
-data_ov016_02114d28 kind:bss addr:0x02114d28
-data_ov016_02114d30 kind:bss addr:0x02114d30
-data_ov016_02114d38 kind:bss addr:0x02114d38
+gMoraySearchAnimationFile kind:bss addr:0x02114d20
+gMoraySwimStartAnimationFile kind:bss addr:0x02114d28
+gMoraySwimAnimationFile kind:bss addr:0x02114d30
+gMorayModelFile kind:bss addr:0x02114d38
 @1093 kind:bss addr:0x02114d40
 data_ov016_02114d4c kind:bss addr:0x02114d4c
 @1090 kind:bss addr:0x02114d58

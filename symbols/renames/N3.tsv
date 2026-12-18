@@ -1,0 +1,324 @@
+module	addr	old	new	evidence
+ov002	0x02110b50	data_ov002_02110b50	gDemoPeachLetterModelFile	ov0 file 0x49b is data/normal_obj/opening/EUR/peach_letter_US.bmd
+ov002	0x02110b98	data_ov002_02110b98	gDemoPeachHighModelFile	ov0 file 0x3ef is data/enemy/peach/peach_high.bmd
+ov002	0x02110c18	data_ov002_02110c18	gDemoPeachLowModelFile	ov0 file 0x3f3 is data/enemy/peach/peach_low.bmd
+ov002	0x02110bf8	data_ov002_02110bf8	gDemoPeachOpeningWaitAnimationFile	ov0 file 0x3f4 is data/enemy/peach/peach_op_wait.bca
+ov002	0x02110c10	data_ov002_02110c10	gDemoPeachEndingEnterWaitAnimationFile	ov0 file 0x3d6 is data/enemy/peach/peach_ed_enter_wait.bca
+ov002	0x02110bd0	data_ov002_02110bd0	gDemoPeachEndingLandingAnimationFile	ov0 file 0x3da is data/enemy/peach/peach_ed_landing.bca
+ov002	0x02110b28	data_ov002_02110b28	gDemoPeachEndingWaitAnimationFile	ov0 file 0x3ea is data/enemy/peach/peach_ed_wait.bca
+ov002	0x02110bf0	data_ov002_02110bf0	gDemoPeachEndingLookAboutAnimationFile	ov0 file 0x3e0 is data/enemy/peach/peach_ed_look_about.bca
+ov002	0x02110b68	data_ov002_02110b68	gDemoPeachEndingNoticeMarioAnimationFile	ov0 file 0x3e2 is data/enemy/peach/peach_ed_notice_mario.bca
+ov002	0x02110ba0	data_ov002_02110ba0	gDemoPeachEndingNoticeYoshiAnimationFile	ov0 file 0x3e4 is data/enemy/peach/peach_ed_notice_yoshi.bca
+ov002	0x02110bb0	data_ov002_02110bb0	gDemoPeachEndingLookupAnimationFile	ov0 file 0x3dc is data/enemy/peach/peach_ed_lookup.bca
+ov002	0x02110b48	data_ov002_02110b48	gDemoPeachEndingLookupToWaitAnimationFile	ov0 file 0x3de is data/enemy/peach/peach_ed_lookup_to_wait.bca
+ov002	0x02110b30	data_ov002_02110b30	gDemoPeachEndingStepUpAnimationFile	ov0 file 0x3e6 is data/enemy/peach/peach_ed_step_up.bca
+ov002	0x02110be8	data_ov002_02110be8	gDemoPeachEndingKissAnimationFile	ov0 file 0x3d8 is data/enemy/peach/peach_ed_kiss.bca
+ov002	0x02110c08	data_ov002_02110c08	gDemoPeachEndingTurnAnimationFile	ov0 file 0x3e8 is data/enemy/peach/peach_ed_turn.bca
+ov002	0x02110c00	data_ov002_02110c00	gDemoPeachEndingWalkAnimationFile	ov0 file 0x3ec is data/enemy/peach/peach_ed_walk.bca
+ov002	0x02110bd8	data_ov002_02110bd8	gDemoPeachEndingWaveAnimationFile	ov0 file 0x3ed is data/enemy/peach/peach_ed_wave.bca
+ov002	0x02110b60	data_ov002_02110b60	gDemoPeachEndingEnterWaitTextureSequenceFile	ov0 file 0x3d7 is data/enemy/peach/peach_ed_enter_wait.btp
+ov002	0x02110be0	data_ov002_02110be0	gDemoPeachEndingKissTextureSequenceFile	ov0 file 0x3d9 is data/enemy/peach/peach_ed_kiss.btp
+ov002	0x02110b90	data_ov002_02110b90	gDemoPeachEndingLandingTextureSequenceFile	ov0 file 0x3db is data/enemy/peach/peach_ed_landing.btp
+ov002	0x02110bc0	data_ov002_02110bc0	gDemoPeachEndingLookupTextureSequenceFile	ov0 file 0x3dd is data/enemy/peach/peach_ed_lookup.btp
+ov002	0x02110b80	data_ov002_02110b80	gDemoPeachEndingLookupToWaitTextureSequenceFile	ov0 file 0x3df is data/enemy/peach/peach_ed_lookup_to_wait.btp
+ov002	0x02110b88	data_ov002_02110b88	gDemoPeachEndingLookAboutTextureSequenceFile	ov0 file 0x3e1 is data/enemy/peach/peach_ed_look_about.btp
+ov002	0x02110b38	data_ov002_02110b38	gDemoPeachEndingNoticeMarioTextureSequenceFile	ov0 file 0x3e3 is data/enemy/peach/peach_ed_notice_mario.btp
+ov002	0x02110ba8	data_ov002_02110ba8	gDemoPeachEndingNoticeYoshiTextureSequenceFile	ov0 file 0x3e5 is data/enemy/peach/peach_ed_notice_yoshi.btp
+ov002	0x02110b20	data_ov002_02110b20	gDemoPeachEndingStepUpTextureSequenceFile	ov0 file 0x3e7 is data/enemy/peach/peach_ed_step_up.btp
+ov002	0x02110b40	data_ov002_02110b40	gDemoPeachEndingTurnTextureSequenceFile	ov0 file 0x3e9 is data/enemy/peach/peach_ed_turn.btp
+ov002	0x02110b58	data_ov002_02110b58	gDemoPeachEndingWaitTextureSequenceFile	ov0 file 0x3eb is data/enemy/peach/peach_ed_wait.btp
+ov002	0x02110bb8	data_ov002_02110bb8	gDemoPeachEndingWaveTextureSequenceFile	ov0 file 0x3ee is data/enemy/peach/peach_ed_wave.btp
+ov002	0x02110b10	data_ov002_02110b10	gDemoPeachOpeningWinkTextureSequenceFile	ov0 file 0x3f5 is data/enemy/peach/peach_op_wink.btp
+ov002	0x02110bc8	data_ov002_02110bc8	gDemoPeachWaitTextureSequenceFile	ov0 file 0x3f8 is data/enemy/peach/peach_wait.btp
+ov002	0x02110b18	data_ov002_02110b18	gDemoPeachWalkTextureSequenceFile	ov0 file 0x3fa is data/enemy/peach/peach_walk.btp
+ov002	0x02110b70	data_ov002_02110b70	gDemoPipeModelFile	ov0 file 0x461 is data/normal_obj/obj_dokan/obj_dokan.bmd
+ov002	0x02110b78	data_ov002_02110b78	gDemoCloudModelFile	ov0 file 0x475 is data/normal_obj/obj_kumo/obj_kumo.bmd
+ov002	0x021000b8	data_ov002_021000b8	sStarStep6ArrivalHeadings	StarStep6FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000c0	data_ov002_021000c0	sStarStep8ArrivalHeadings	StarStep8FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000c8	data_ov002_021000c8	sStarStep4ArrivalHeadings	StarStep4FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000d0	data_ov002_021000d0	sStarStep2ArrivalHeadings	StarStep2FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000d8	data_ov002_021000d8	sStarOrbitStartHeadings	RearmStarOrbit sets stars[i].heading from it
+ov002	0x021000e0	data_ov002_021000e0	sStarStep3OrbitArcs	orbitTravel a star covers in step 3 before it leaves
+ov002	0x021000f0	data_ov002_021000f0	sStarStep3ReturnOrder	delay = order << 6 when step 3 ends
+ov002	0x02100100	data_ov002_02100100	sStarStep5OrbitArcs	orbitTravel a star covers in step 5 before it leaves
+ov002	0x02100110	data_ov002_02100110	sStarStep5ReturnOrder	delay = order << 6 when step 5 ends
+ov002	0x02100120	data_ov002_02100120	sStarStep7OrbitArcs	orbitTravel a star covers in step 7 before it leaves
+ov002	0x02100130	data_ov002_02100130	sStarStep7ReturnOrder	delay = order << 6 when step 7 ends
+ov002	0x02100140	data_ov002_02100140	sStarBurstTimes	UpdateBurst fires when burstTimer equals entry burstPeriods & 3
+ov002	0x02100150	data_ov002_02100150	sStarStep1OrbitArcs	orbitTravel a star covers in step 1 before it leaves
+ov002	0x02100160	data_ov002_02100160	sStarStep1ReturnOrder	delay = order << 6 when step 1 ends
+ov002	0x02100170	data_ov002_02100170	sStarFlyInVelocities	StartStarFlyIn speed/speedY pairs per star
+ov002	0x02100190	data_ov002_02100190	sStarFlyInTargets	MoveStarToTarget x/y pairs per star: top, bottom, left, right
+ov002	0x021001b0	data_ov002_021001b0	sDollLayout2Characters	PlaceDolls rows when CountUnlockedCharacters() <= 2
+ov002	0x02100200	data_ov002_02100200	sDollLayout3Characters	PlaceDolls rows when CountUnlockedCharacters() == 3
+ov002	0x02100250	data_ov002_02100250	sDollLayout4Characters	PlaceDolls rows when CountUnlockedCharacters() == 4
+ov002	0x021002a0	data_ov002_021002a0	sStarFrameTiles	UpdateStarFrame reads the tile for stars[idx].frame
+ov002	0x0210b600	data_ov002_0210b600	sDemoPeachOpeningTexSeqList	param1 0x13 BTP list: peach_op_wink
+ov002	0x0210b604	data_ov002_0210b604	sDemoBirdAnimList	param1 0x1a..0x2d BCA list: the bird animation
+ov002	0x0210b608	data_ov002_0210b608	sDemoLakituTexSeqList	param1 0x12 BTP list: Lakitu
+ov002	0x0210b60c	data_ov002_0210b60c	sDemoLakituAnimList	param1 0x12 BCA list: Lakitu
+ov002	0x0210b610	data_ov002_0210b610	sDemoPeachOpeningAnimList	param1 0x13 BCA list: peach_op_wait
+ov002	0x0210b614	data_ov002_0210b614	sLastCameraFlightSoundFrame	FlyFromCamera plays sound 0x6a once per start frame
+ov002	0x0210b630	data_ov002_0210b630	sStarSprite1	second entry of sStarSprites
+ov002	0x0210b638	data_ov002_0210b638	sStarSprite2	third entry of sStarSprites
+ov002	0x0210b658	data_ov002_0210b658	sStarSprite0	first entry of sStarSprites
+ov002	0x0210b6e8	data_ov002_0210b6e8	sStarSprite3	fourth entry of sStarSprites
+ov002	0x0210b6a8	data_ov002_0210b6a8	sSparkleSprites	DrawSparkles picks one of the two
+ov002	0x0210b768	data_ov002_0210b768	sSparkleSprite0	first entry of sSparkleSprites
+ov002	0x0210b868	data_ov002_0210b868	sSparkleSprite1	second entry of sSparkleSprites
+ov002	0x0210b958	data_ov002_0210b958	sCameraFlightViewTarget	view-space point FlyFromCamera steers to
+ov002	0x0210b964	data_ov002_0210b964	sOrbitCenter	UpdateOrbit turns the actor around it
+ov002	0x0210b970	data_ov002_0210b970	sFlyOutCameraOffset	FlyOutBehindPlayer places the actor at this offset from the camera
+ov002	0x0210b97c	data_ov002_0210b97c	sDollLayoutByCharacterCount	PlaceDolls index CountUnlockedCharacters() - 2
+ov002	0x0210b988	data_ov002_0210b988	sTheEndSpritesByLanguage	DrawTheEnd: English, German, French/Spanish, Italian
+ov002	0x0210b998	data_ov002_0210b998	sStarSprites	DrawStars renders entry i for star i
+ov002	0x0210b9cc	data_ov002_0210b9cc	sTheEndSpritesFrenchSpanish	sTheEndSpritesByLanguage[2], 3 sprites (FIN)
+ov002	0x0210ba7c	data_ov002_0210ba7c	sTheEndSpritesGerman	sTheEndSpritesByLanguage[1]
+ov002	0x0210ba9c	data_ov002_0210ba9c	sTheEndSpritesItalian	sTheEndSpritesByLanguage[3]
+ov002	0x0210bb5c	data_ov002_0210bb5c	sTheEndSpritesEnglish	sTheEndSpritesByLanguage[0]
+ov002	0x02110ddc	data_ov002_02110ddc	sOrbitOffset	UpdateOrbit writes the radius in [2] and rotates it around sOrbitCenter
+ov002	0x02110e24	data_ov002_02110e24	sWidenWindowSteps	UpdateWidenWindow dispatch
+ov002	0x02110e34	data_ov002_02110e34	sStarSwoopSteps	UpdateStarSwoop dispatch
+ov002	0x02110e4c	data_ov002_02110e4c	sWindowSteps	UpdateWindow dispatch by window[0].kind
+ov002	0x02110e64	data_ov002_02110e64	sStarFlyInSteps	UpdateStarFlyIn dispatch
+ov002	0x02110e7c	data_ov002_02110e7c	sStarStates	UpdateStars dispatch by stars[i].state
+ov002	0x02110e9c	data_ov002_02110e9c	sOpenWindowSteps	UpdateOpenWindow dispatch
+ov002	0x02110ebc	data_ov002_02110ebc	sCreditSteps	UpdateCredit dispatch by credit[0].step
+ov002	0x02110eec	data_ov002_02110eec	sStarOrbitSteps	UpdateStarOrbit dispatch by stars[idx].step
+ov002	0x02110f34	data_ov002_02110f34	sStarCues	SetCue dispatch
+ov002	0x02110f9c	data_ov002_02110f9c	sWindowCues	ApplyCue dispatch
+ov002	0x020f3de4	_ZN8daDemo_c9StaffRoll19func_ov002_020f3de4Ei	_ZN8daDemo_c9StaffRoll22StarStep8FlyInAndOrbitEi	sStarOrbitSteps[8]; loops back to step 1
+ov002	0x020f40fc	_ZN8daDemo_c9StaffRoll19func_ov002_020f40fcEi	_ZN8daDemo_c9StaffRoll22StarStep7OrbitAndLeaveEi	sStarOrbitSteps[7]
+ov002	0x020f43cc	_ZN8daDemo_c9StaffRoll19func_ov002_020f43ccEi	_ZN8daDemo_c9StaffRoll22StarStep6FlyInAndOrbitEi	sStarOrbitSteps[6]
+ov002	0x020f4710	_ZN8daDemo_c9StaffRoll19func_ov002_020f4710Ei	_ZN8daDemo_c9StaffRoll22StarStep5OrbitAndLeaveEi	sStarOrbitSteps[5]
+ov002	0x020f4a2c	_ZN8daDemo_c9StaffRoll19func_ov002_020f4a2cEi	_ZN8daDemo_c9StaffRoll22StarStep4FlyInAndOrbitEi	sStarOrbitSteps[4]
+ov002	0x020f4d70	_ZN8daDemo_c9StaffRoll19func_ov002_020f4d70Ei	_ZN8daDemo_c9StaffRoll22StarStep3OrbitAndLeaveEi	sStarOrbitSteps[3]
+ov002	0x020f5010	_ZN8daDemo_c9StaffRoll19func_ov002_020f5010Ei	_ZN8daDemo_c9StaffRoll22StarStep2FlyInAndOrbitEi	sStarOrbitSteps[2]
+ov002	0x020f5328	_ZN8daDemo_c9StaffRoll19func_ov002_020f5328Ei	_ZN8daDemo_c9StaffRoll22StarStep1OrbitAndLeaveEi	sStarOrbitSteps[1]: orbit, then fly off sideways for 96 frames
+ov002	0x020f5b88	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b88Ev	_ZN8daDemo_c9StaffRoll13EmptyStarCue8Ev	sStarCues[8], empty
+ov002	0x020f5b84	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b84Ev	_ZN8daDemo_c9StaffRoll13EmptyStarCue9Ev	sStarCues[9], empty
+ov002	0x020f5b80	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b80Ev	_ZN8daDemo_c9StaffRoll14EmptyStarCue10Ev	sStarCues[10], empty
+ov002	0x020f5b7c	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b7cEv	_ZN8daDemo_c9StaffRoll14EmptyStarCue11Ev	sStarCues[11], empty
+ov002	0x020f5ee4	_ZN8daDemo_c9StaffRoll19func_ov002_020f5ee4Ev	_ZN8daDemo_c9StaffRoll15SetupWindowCue2Ev	sWindowCues[2], calls SetupWindow
+ov002	0x020f5ed8	_ZN8daDemo_c9StaffRoll19func_ov002_020f5ed8Ev	_ZN8daDemo_c9StaffRoll15SetupWindowCue3Ev	sWindowCues[3], calls SetupWindow
+ov002	0x020f6c60	_ZN8daDemo_c19func_ov002_020f6c60EPvii	_ZN8daDemo_c13FlyFromCameraEPvii	handler 11: starts at the camera, steers to a fixed or view-space point
+ov002	0x020f7780	_ZN8daDemo_c19func_ov002_020f7780EPvi	_ZN8daDemo_c18FlyOutBehindPlayerEPvi	handler 2: placed behind the player relative to the camera, then pitches away
+ov032	0x02113a50	data_ov032_02113a50	gBakubakuSwimAnimationFile	ov0 file 0x297 is data/enemy/bakubaku/bakubaku_swim.bca (d_a_bakubaku.cpp)
+ov032	0x02113a48	data_ov032_02113a48	gBakubakuAttackAnimationFile	ov0 file 0x296 is data/enemy/bakubaku/bakubaku_attack.bca (d_a_bakubaku.cpp)
+ov065	0x0211d698	data_ov065_0211d698	gBasabasaModelFile	ov0 file 0x298 is data/enemy/basabasa/basabasa.bmd (d_a_basabasa.cpp)
+ov065	0x0211d6a8	data_ov065_0211d6a8	gBasabasaWaitModelFile	ov0 file 0x29b is data/enemy/basabasa/basabasa_wait.bmd (d_a_basabasa.cpp)
+ov065	0x0211d690	data_ov065_0211d690	gBasabasaFlyAnimationFile	ov0 file 0x299 is data/enemy/basabasa/basabasa_fly.bca (d_a_basabasa.cpp)
+ov065	0x0211d6a0	data_ov065_0211d6a0	gBasabasaWaitAnimationFile	ov0 file 0x29a is data/enemy/basabasa/basabasa_wait.bca (d_a_basabasa.cpp)
+ov020	0x02114aa0	data_ov020_02114aa0	gBookModelFile	ov0 file 0x2c8 is data/enemy/book/book.bmd (d_a_book.cpp)
+ov020	0x02114ab8	data_ov020_02114ab8	gNomBookModelFile	ov0 file 0x2cb is data/enemy/book/nom_book.bmd (d_a_book.cpp)
+ov020	0x02114aa8	data_ov020_02114aa8	gBookAttackAnimationFile	ov0 file 0x2c9 is data/enemy/book/book_attack.bca (d_a_book.cpp)
+ov020	0x02114ab0	data_ov020_02114ab0	gBookAttackLoopAnimationFile	ov0 file 0x2ca is data/enemy/book/book_attack_loop.bca (d_a_book.cpp)
+ov070	0x021235fc	data_ov070_021235fc	gBirikyuModelFile	ov0 file 0x2b1 is data/enemy/birikyu/birikyu.bmd (d_a_brq.cpp)
+ov070	0x02123604	data_ov070_02123604	gBirikyuElecModelFile	ov0 file 0x2b3 is data/enemy/birikyu/birikyu_elec.bmd (d_a_brq.cpp)
+ov070	0x021235f4	data_ov070_021235f4	gBirikyuElecAnimationFile	ov0 file 0x2b2 is data/enemy/birikyu/birikyu_elec.bca (d_a_brq.cpp)
+ov070	0x0212360c	data_ov070_0212360c	gBirikyuElecStopAnimationFile	ov0 file 0x2b5 is data/enemy/birikyu/birikyu_elec_stop.bca (d_a_brq.cpp)
+ov070	0x021235ec	data_ov070_021235ec	gBirikyuElecTextureSequenceFile	ov0 file 0x2b4 is data/enemy/birikyu/birikyu_elec.btp (d_a_brq.cpp)
+ov079	0x02128170	data_ov079_02128170	gBattanModelFile	ov0 file 0x29c is data/enemy/battan/battan.bmd (d_a_btn.cpp)
+ov079	0x02128168	data_ov079_02128168	gBattanKingModelFile	ov0 file 0x2a3 is data/enemy/battan_king/battan_king.bmd (d_a_btn.cpp)
+ov079	0x02128178	data_ov079_02128178	gBattanKingTextureSequenceFile	ov0 file 0x2a4 is data/enemy/battan_king/battan_king.btp (d_a_btn.cpp)
+ov079	0x021281b0	data_ov079_021281b0	gBattanKingDamageAnimationFile	ov0 file 0x2a8 is data/enemy/battan_king/battan_king_damage.bca (d_a_btn.cpp)
+ov085	0x0213074c	data_ov085_0213074c	gCJugemModelFile	ov0 file 0x2d7 is data/enemy/c_jugem/c_jugem.bmd (d_a_c_jugem.cpp)
+ov085	0x02130744	data_ov085_02130744	gCJugemWaitAnimationFile	ov0 file 0x2d8 is data/enemy/c_jugem/c_jugem_wait.bca (d_a_c_jugem.cpp)
+ov085	0x0213073c	data_ov085_0213073c	gCJugemWaitCTextureSequenceFile	ov0 file 0x2d9 is data/enemy/c_jugem/c_jugem_wait_c.btp (d_a_c_jugem.cpp)
+ov020	0x02114af0	data_ov020_02114af0	gChairModelFile	ov0 file 0x2d0 is data/enemy/chair/chair.bmd (d_a_chair.cpp)
+ov080	0x021283c0	data_ov080_021283c0	gChoropuModelFile	ov0 file 0x2d1 is data/enemy/choropu/choropu.bmd (d_a_choropu.cpp)
+ov080	0x021283c8	data_ov080_021283c8	gRockModelFile	ov0 file 0x2d6 is data/enemy/choropu/rock.bmd (d_a_choropu.cpp)
+ov080	0x021283e8	data_ov080_021283e8	gChoropuEndAnimationFile	ov0 file 0x2d2 is data/enemy/choropu/choropu_end.bca (d_a_choropu.cpp)
+ov080	0x021283d0	data_ov080_021283d0	gChoropuSearchAnimationFile	ov0 file 0x2d3 is data/enemy/choropu/choropu_search.bca (d_a_choropu.cpp)
+ov080	0x021283d8	data_ov080_021283d8	gChoropuStartAnimationFile	ov0 file 0x2d4 is data/enemy/choropu/choropu_start.bca (d_a_choropu.cpp)
+ov080	0x021283e0	data_ov080_021283e0	gChoropuThrowAnimationFile	ov0 file 0x2d5 is data/enemy/choropu/choropu_throw.bca (d_a_choropu.cpp)
+ov098	0x0213c8e8	data_ov098_0213c8e8	gHoudaiModelFile	ov0 file 0x45e is data/normal_obj/obj_cannon/houdai.bmd (d_a_cnn.cpp)
+ov025	0x02113a68	data_ov025_02113a68	gDonguruModelFile	ov0 file 0x2da is data/enemy/donguru/donguru.bmd (d_a_dgr.cpp)
+ov025	0x02113a60	data_ov025_02113a60	gDonguruCollisionFile	ov0 file 0x2db is data/enemy/donguru/donguru.kcl (d_a_dgr.cpp)
+ov065	0x0211d720	data_ov065_0211d720	gDossyModelFile	ov0 file 0x2e9 is data/enemy/dossy/dossy.bmd (d_a_dossy.cpp)
+ov065	0x0211d768	data_ov065_0211d768	gDossyHeadDownAnimationFile	ov0 file 0x2ee is data/enemy/dossy/dossy_head_down.bca (d_a_dossy.cpp)
+ov065	0x0211d748	data_ov065_0211d748	gDossyHeadUpAnimationFile	ov0 file 0x2ef is data/enemy/dossy/dossy_head_up.bca (d_a_dossy.cpp)
+ov065	0x0211d770	data_ov065_0211d770	gDossySwimAnimationFile	ov0 file 0x2f3 is data/enemy/dossy/dossy_swim.bca (d_a_dossy.cpp)
+ov025	0x02113ae0	data_ov025_02113ae0	gDpLiftModelFile	ov0 file 0x5e1 is data/special_obj/dp_lift/dp_lift.bmd (d_a_dp_lift.cpp)
+ov025	0x02113ad8	data_ov025_02113ad8	gDpLiftCollisionFile	ov0 file 0x5e2 is data/special_obj/dp_lift/dp_lift.kcl (d_a_dp_lift.cpp)
+ov060	0x0211b208	data_ov060_0211b208	gKpaShwaveModelFile	ov0 file 0x384 is data/enemy/kpa_shwave/kpa_shwave.bmd (d_a_f_ring.cpp)
+ov060	0x0211b1f8	data_ov060_0211b1f8	gKpaShwaveAnimationFile	ov0 file 0x383 is data/enemy/kpa_shwave/kpa_shwave.bca (d_a_f_ring.cpp)
+ov060	0x0211b200	data_ov060_0211b200	gKpaShwaveTextureSequenceFile	ov0 file 0x385 is data/enemy/kpa_shwave/kpa_shwave.btp (d_a_f_ring.cpp)
+ov100	0x021489cc	data_ov100_021489cc	gFishWaitAnimationFile	ov0 file 0x44c is data/normal_obj/fish/fish_wait.bca (d_a_fish.cpp)
+ov081	0x02128ed4	data_ov081_02128ed4	gGamaguchiModelFile	ov0 file 0x2fd is data/enemy/gamaguchi/gamaguchi.bmd (d_a_gmch.cpp)
+ov081	0x02128edc	data_ov081_02128edc	gGamaguchiWalkAnimationFile	ov0 file 0x300 is data/enemy/gamaguchi/gamaguchi_walk.bca (d_a_gmch.cpp)
+ov021	0x02114a50	data_ov021_02114a50	gCvGoroRockModelFile	ov0 file 0x5d4 is data/special_obj/cv_goro_rock/cv_goro_rock.bmd (d_a_grock.cpp)
+ov091	0x02135674	data_ov091_02135674	gHyuhyuModelFile	ov0 file 0x32f is data/enemy/hyuhyu/hyuhyu.bmd (d_a_hyuhyu.cpp)
+ov091	0x0213567c	data_ov091_0213567c	gHyuhyuAttackAnimationFile	ov0 file 0x330 is data/enemy/hyuhyu/hyuhyu_attack.bca (d_a_hyuhyu.cpp)
+ov091	0x02135684	data_ov091_02135684	gHyuhyuWaitAnimationFile	ov0 file 0x331 is data/enemy/hyuhyu/hyuhyu_wait.bca (d_a_hyuhyu.cpp)
+ov066	0x0211aeb4	data_ov066_0211aeb4	gIwanteLhandModelFile	ov0 file 0x33a is data/enemy/iwante/iwante_lhand.bmd (d_a_iwante.cpp)
+ov066	0x0211ae4c	data_ov066_0211ae4c	gIwanteRhandModelFile	ov0 file 0x33f is data/enemy/iwante/iwante_rhand.bmd (d_a_iwante.cpp)
+ov066	0x0211ae6c	data_ov066_0211ae6c	gIwanteDummyModelFile	ov0 file 0x339 is data/enemy/iwante/iwante_dummy.bmd (d_a_iwante.cpp)
+ov066	0x0211ae5c	data_ov066_0211ae5c	gIwanteDamageLAnimationFile	ov0 file 0x335 is data/enemy/iwante/iwante_damage_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae84	data_ov066_0211ae84	gIwanteDamageRAnimationFile	ov0 file 0x336 is data/enemy/iwante/iwante_damage_r.bca (d_a_iwante.cpp)
+ov066	0x0211aea4	data_ov066_0211aea4	gIwanteDeadLAnimationFile	ov0 file 0x337 is data/enemy/iwante/iwante_dead_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae8c	data_ov066_0211ae8c	gIwanteDeadRAnimationFile	ov0 file 0x338 is data/enemy/iwante/iwante_dead_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae54	data_ov066_0211ae54	gIwanteWaitEndLAnimationFile	ov0 file 0x340 is data/enemy/iwante/iwante_wait_end_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae94	data_ov066_0211ae94	gIwanteWaitEndRAnimationFile	ov0 file 0x341 is data/enemy/iwante/iwante_wait_end_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae64	data_ov066_0211ae64	gIwanteWaitLAnimationFile	ov0 file 0x342 is data/enemy/iwante/iwante_wait_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae44	data_ov066_0211ae44	gIwanteWaitRAnimationFile	ov0 file 0x344 is data/enemy/iwante/iwante_wait_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae74	data_ov066_0211ae74	gIwanteWakeUpLAnimationFile	ov0 file 0x346 is data/enemy/iwante/iwante_wake_up_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae7c	data_ov066_0211ae7c	gIwanteWakeUpRAnimationFile	ov0 file 0x347 is data/enemy/iwante/iwante_wake_up_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae3c	data_ov066_0211ae3c	gIwanteCloseLTextureSequenceFile	ov0 file 0x333 is data/enemy/iwante/iwante_close_l.btp (d_a_iwante.cpp)
+ov066	0x0211aebc	data_ov066_0211aebc	gIwanteCloseRTextureSequenceFile	ov0 file 0x334 is data/enemy/iwante/iwante_close_r.btp (d_a_iwante.cpp)
+ov066	0x0211ae2c	data_ov066_0211ae2c	gIwanteOpenLTextureSequenceFile	ov0 file 0x33d is data/enemy/iwante/iwante_open_l.btp (d_a_iwante.cpp)
+ov066	0x0211ae9c	data_ov066_0211ae9c	gIwanteOpenRTextureSequenceFile	ov0 file 0x33e is data/enemy/iwante/iwante_open_r.btp (d_a_iwante.cpp)
+ov066	0x0211ae24	data_ov066_0211ae24	gIwanteCollisionFile	ov0 file 0x332 is data/enemy/iwante/iwante.kcl (d_a_iwante.cpp)
+ov066	0x0211aeac	data_ov066_0211aeac	gIwanteMoveLCollisionFile	ov0 file 0x33b is data/enemy/iwante/iwante_move_l.kcl (d_a_iwante.cpp)
+ov066	0x0211ae14	data_ov066_0211ae14	gIwanteMoveRCollisionFile	ov0 file 0x33c is data/enemy/iwante/iwante_move_r.kcl (d_a_iwante.cpp)
+ov066	0x0211ae1c	data_ov066_0211ae1c	gIwanteWaitLCollisionFile	ov0 file 0x343 is data/enemy/iwante/iwante_wait_l.kcl (d_a_iwante.cpp)
+ov066	0x0211ae34	data_ov066_0211ae34	gIwanteWaitRCollisionFile	ov0 file 0x345 is data/enemy/iwante/iwante_wait_r.kcl (d_a_iwante.cpp)
+ov062	0x0211e0fc	data_ov062_0211e0fc	gJangoModelFile	ov0 file 0x348 is data/enemy/jango/jango.bmd (d_a_jango.cpp)
+ov062	0x0211e114	data_ov062_0211e114	gJangoAttackAnimationFile	ov0 file 0x349 is data/enemy/jango/jango_attack.bca (d_a_jango.cpp)
+ov062	0x0211e10c	data_ov062_0211e10c	gJangoDamageAnimationFile	ov0 file 0x34a is data/enemy/jango/jango_damage.bca (d_a_jango.cpp)
+ov062	0x0211e104	data_ov062_0211e104	gJangoFlyAnimationFile	ov0 file 0x34b is data/enemy/jango/jango_fly.bca (d_a_jango.cpp)
+ov077	0x02127b50	data_ov077_02127b50	gJugemModelFile	ov0 file 0x34c is data/enemy/jugem/jugem.bmd (d_a_jgm.cpp)
+ov077	0x02127b48	data_ov077_02127b48	gPaipoModelFile	ov0 file 0x429 is data/enemy/togezo/paipo.bmd (d_a_jgm.cpp)
+ov077	0x02127b38	data_ov077_02127b38	gTogezoModelFile	ov0 file 0x42a is data/enemy/togezo/togezo.bmd (d_a_jgm.cpp)
+ov077	0x02127b28	data_ov077_02127b28	gJugemWaitAnimationFile	ov0 file 0x34f is data/enemy/jugem/jugem_wait.bca (d_a_jgm.cpp)
+ov077	0x02127b40	data_ov077_02127b40	gJugemThrowAnimationFile	ov0 file 0x34d is data/enemy/jugem/jugem_throw.bca (d_a_jgm.cpp)
+ov077	0x02127b20	data_ov077_02127b20	gJugemWaitTextureSequenceFile	ov0 file 0x350 is data/enemy/jugem/jugem_wait.btp (d_a_jgm.cpp)
+ov077	0x02127b30	data_ov077_02127b30	gJugemThrowTextureSequenceFile	ov0 file 0x34e is data/enemy/jugem/jugem_throw.btp (d_a_jgm.cpp)
+ov060	0x0211b1c4	data_ov060_0211b1c4	gKoopaBombModelFile	ov0 file 0x382 is data/enemy/koopa_bomb/koopa_bomb.bmd (d_a_kirai.cpp)
+ov060	0x0211ac88	data_ov060_0211ac88	gKoopaDamageAnimationFile	ov0 file 0x35f is data/enemy/koopa/koopa_damage.bca (d_a_kpa.cpp)
+ov060	0x0211ac50	data_ov060_0211ac50	gKoopaDamage2StAnimationFile	ov0 file 0x362 is data/enemy/koopa/koopa_damage2_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac58	data_ov060_0211ac58	gKoopaDamage2EdAnimationFile	ov0 file 0x360 is data/enemy/koopa/koopa_damage2_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ac60	data_ov060_0211ac60	gKoopaDeadAnimationFile	ov0 file 0x364 is data/enemy/koopa/koopa_dead.bca (d_a_kpa.cpp)
+ov060	0x0211ac18	data_ov060_0211ac18	gKoopaDeadEdAnimationFile	ov0 file 0x366 is data/enemy/koopa/koopa_dead_ed.bca (d_a_kpa.cpp)
+ov060	0x0211acd0	data_ov060_0211acd0	gKoopaDeadStAnimationFile	ov0 file 0x367 is data/enemy/koopa/koopa_dead_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac68	data_ov060_0211ac68	gKoopaFireAnimationFile	ov0 file 0x36b is data/enemy/koopa/koopa_fire.bca (d_a_kpa.cpp)
+ov060	0x0211ac70	data_ov060_0211ac70	gKoopaFireEdAnimationFile	ov0 file 0x370 is data/enemy/koopa/koopa_fire_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ac20	data_ov060_0211ac20	gKoopaFireStAnimationFile	ov0 file 0x371 is data/enemy/koopa/koopa_fire_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac80	data_ov060_0211ac80	gKoopaHoldAnimationFile	ov0 file 0x372 is data/enemy/koopa/koopa_hold.bca (d_a_kpa.cpp)
+ov060	0x0211abe8	data_ov060_0211abe8	gKoopaHoldStAnimationFile	ov0 file 0x374 is data/enemy/koopa/koopa_hold_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac48	data_ov060_0211ac48	gKoopaJump1AnimationFile	ov0 file 0x375 is data/enemy/koopa/koopa_jump1.bca (d_a_kpa.cpp)
+ov060	0x0211ac38	data_ov060_0211ac38	gKoopaJump2AnimationFile	ov0 file 0x376 is data/enemy/koopa/koopa_jump2.bca (d_a_kpa.cpp)
+ov060	0x0211ac90	data_ov060_0211ac90	gKoopaStandUpAnimationFile	ov0 file 0x378 is data/enemy/koopa/koopa_stand_up.bca (d_a_kpa.cpp)
+ov060	0x0211ac98	data_ov060_0211ac98	gKoopaThrowAnimationFile	ov0 file 0x37a is data/enemy/koopa/koopa_throw.bca (d_a_kpa.cpp)
+ov060	0x0211abf8	data_ov060_0211abf8	gKoopaVexingAnimationFile	ov0 file 0x37c is data/enemy/koopa/koopa_vexing.bca (d_a_kpa.cpp)
+ov060	0x0211aca8	data_ov060_0211aca8	gKoopaWait1AnimationFile	ov0 file 0x37e is data/enemy/koopa/koopa_wait1.bca (d_a_kpa.cpp)
+ov060	0x0211acb0	data_ov060_0211acb0	gKoopaWalkAnimationFile	ov0 file 0x37f is data/enemy/koopa/koopa_walk.bca (d_a_kpa.cpp)
+ov060	0x0211ac00	data_ov060_0211ac00	gKoopaWalkEdAnimationFile	ov0 file 0x380 is data/enemy/koopa/koopa_walk_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ac08	data_ov060_0211ac08	gKoopaWalkStAnimationFile	ov0 file 0x381 is data/enemy/koopa/koopa_walk_st.bca (d_a_kpa.cpp)
+ov060	0x0211abe0	data_ov060_0211abe0	gKoopaFire2AnimationFile	ov0 file 0x36c is data/enemy/koopa/koopa_fire2.bca (d_a_kpa.cpp)
+ov060	0x0211acd8	data_ov060_0211acd8	gKoopaFire3AnimationFile	ov0 file 0x36d is data/enemy/koopa/koopa_fire3.bca (d_a_kpa.cpp)
+ov060	0x0211acf0	data_ov060_0211acf0	gKoopaFire3StAnimationFile	ov0 file 0x36f is data/enemy/koopa/koopa_fire3_st.bca (d_a_kpa.cpp)
+ov060	0x0211ace8	data_ov060_0211ace8	gKoopaFire3EdAnimationFile	ov0 file 0x36e is data/enemy/koopa/koopa_fire3_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ace0	data_ov060_0211ace0	gKoopaDushStAnimationFile	ov0 file 0x36a is data/enemy/koopa/koopa_dush_st.bca (d_a_kpa.cpp)
+ov060	0x0211aca0	data_ov060_0211aca0	gKoopaDushAnimationFile	ov0 file 0x368 is data/enemy/koopa/koopa_dush.bca (d_a_kpa.cpp)
+ov060	0x0211acc8	data_ov060_0211acc8	gKoopaDushEdAnimationFile	ov0 file 0x369 is data/enemy/koopa/koopa_dush_ed.bca (d_a_kpa.cpp)
+ov060	0x0211acc0	data_ov060_0211acc0	gKoopaStretchAnimationFile	ov0 file 0x379 is data/enemy/koopa/koopa_stretch.bca (d_a_kpa.cpp)
+ov060	0x0211ac40	data_ov060_0211ac40	gKoopaDamage2StTextureSequenceFile	ov0 file 0x363 is data/enemy/koopa/koopa_damage2_st.btp (d_a_kpa.cpp)
+ov060	0x0211acb8	data_ov060_0211acb8	gKoopaDamage2EdTextureSequenceFile	ov0 file 0x361 is data/enemy/koopa/koopa_damage2_ed.btp (d_a_kpa.cpp)
+ov060	0x0211ac10	data_ov060_0211ac10	gKoopaDeadTextureSequenceFile	ov0 file 0x365 is data/enemy/koopa/koopa_dead.btp (d_a_kpa.cpp)
+ov060	0x0211abf0	data_ov060_0211abf0	gKoopaThrowTextureSequenceFile	ov0 file 0x37b is data/enemy/koopa/koopa_throw.btp (d_a_kpa.cpp)
+ov060	0x0211ac28	data_ov060_0211ac28	gKoopaWaitTextureSequenceFile	ov0 file 0x37d is data/enemy/koopa/koopa_wait.btp (d_a_kpa.cpp)
+ov060	0x0211ac30	data_ov060_0211ac30	gKoopaHoldTextureSequenceFile	ov0 file 0x373 is data/enemy/koopa/koopa_hold.btp (d_a_kpa.cpp)
+ov060	0x0211b06c	data_ov060_0211b06c	gKb3AModelFile	ov0 file 0x625 is data/special_obj/kb3_stage/kb3_a.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b034	data_ov060_0211b034	gKb3BModelFile	ov0 file 0x627 is data/special_obj/kb3_stage/kb3_b.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b0a4	data_ov060_0211b0a4	gKb3CModelFile	ov0 file 0x629 is data/special_obj/kb3_stage/kb3_c.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b03c	data_ov060_0211b03c	gKb3DModelFile	ov0 file 0x62b is data/special_obj/kb3_stage/kb3_d.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b0b4	data_ov060_0211b0b4	gKb3EModelFile	ov0 file 0x62d is data/special_obj/kb3_stage/kb3_e.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b044	data_ov060_0211b044	gKb3FModelFile	ov0 file 0x62f is data/special_obj/kb3_stage/kb3_f.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b094	data_ov060_0211b094	gKb3GModelFile	ov0 file 0x631 is data/special_obj/kb3_stage/kb3_g.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b09c	data_ov060_0211b09c	gKb3HModelFile	ov0 file 0x633 is data/special_obj/kb3_stage/kb3_h.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b054	data_ov060_0211b054	gKb3IModelFile	ov0 file 0x635 is data/special_obj/kb3_stage/kb3_i.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b024	data_ov060_0211b024	gKb3JModelFile	ov0 file 0x637 is data/special_obj/kb3_stage/kb3_j.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b0ac	data_ov060_0211b0ac	gKb3ACollisionFile	ov0 file 0x626 is data/special_obj/kb3_stage/kb3_a.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b02c	data_ov060_0211b02c	gKb3BCollisionFile	ov0 file 0x628 is data/special_obj/kb3_stage/kb3_b.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b05c	data_ov060_0211b05c	gKb3CCollisionFile	ov0 file 0x62a is data/special_obj/kb3_stage/kb3_c.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b064	data_ov060_0211b064	gKb3DCollisionFile	ov0 file 0x62c is data/special_obj/kb3_stage/kb3_d.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b07c	data_ov060_0211b07c	gKb3ECollisionFile	ov0 file 0x62e is data/special_obj/kb3_stage/kb3_e.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b01c	data_ov060_0211b01c	gKb3FCollisionFile	ov0 file 0x630 is data/special_obj/kb3_stage/kb3_f.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b074	data_ov060_0211b074	gKb3GCollisionFile	ov0 file 0x632 is data/special_obj/kb3_stage/kb3_g.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b084	data_ov060_0211b084	gKb3HCollisionFile	ov0 file 0x634 is data/special_obj/kb3_stage/kb3_h.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b08c	data_ov060_0211b08c	gKb3ICollisionFile	ov0 file 0x636 is data/special_obj/kb3_stage/kb3_i.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b04c	data_ov060_0211b04c	gKb3JCollisionFile	ov0 file 0x638 is data/special_obj/kb3_stage/kb3_j.kcl (d_a_kpa3_bg.cpp)
+ov084	0x02130cf8	data_ov084_02130cf8	gKuriboModelModelFile	ov0 file 0x386 is data/enemy/kuribo/kuribo_model.bmd (d_a_krb.cpp)
+ov084	0x02130ce8	data_ov084_02130ce8	gKuriboWalkAnimationFile	ov0 file 0x38d is data/enemy/kuribo/kuribo_walk.bca (d_a_krb.cpp)
+ov084	0x02130ce0	data_ov084_02130ce0	gKuriboRollingAnimationFile	ov0 file 0x388 is data/enemy/kuribo/kuribo_rolling.bca (d_a_krb.cpp)
+ov084	0x02130cd0	data_ov084_02130cd0	gKuriboStretchAnimationFile	ov0 file 0x38a is data/enemy/kuribo/kuribo_stretch.bca (d_a_krb.cpp)
+ov084	0x02130cc0	data_ov084_02130cc0	gKuriboUnbalanceAnimationFile	ov0 file 0x38b is data/enemy/kuribo/kuribo_unbalance.bca (d_a_krb.cpp)
+ov084	0x02130cc8	data_ov084_02130cc8	gKuriboWaitAnimationFile	ov0 file 0x38c is data/enemy/kuribo/kuribo_wait.bca (d_a_krb.cpp)
+ov084	0x02130cf0	data_ov084_02130cf0	gKuriboRunAnimationFile	ov0 file 0x389 is data/enemy/kuribo/kuribo_run.bca (d_a_krb.cpp)
+ov074	0x02123030	data_ov074_02123030	gKurikingWaitAnimationFile	ov0 file 0x399 is data/enemy/kuriking/kuriking_wait.bca (d_a_kuri_king.cpp)
+ov009	0x02113eb8	data_ov009_02113eb8	gMcFlagModelFile	ov0 file 0x68d is data/special_obj/mc_flag/mc_flag.bmd (d_a_mc_flag.cpp)
+ov009	0x02113eb0	data_ov009_02113eb0	gMcFlagWaitAnimationFile	ov0 file 0x68e is data/special_obj/mc_flag/mc_flag_wait.bca (d_a_mc_flag.cpp)
+ov090	0x021344a0	data_ov090_021344a0	gMenboModelFile	ov0 file 0x39f is data/enemy/menbo/menbo.bmd (d_a_menbo.cpp)
+ov090	0x02134488	data_ov090_02134488	gMenboMove1AnimationFile	ov0 file 0x3a0 is data/enemy/menbo/menbo_move1.bca (d_a_menbo.cpp)
+ov090	0x02134480	data_ov090_02134480	gMenboMove2AnimationFile	ov0 file 0x3a1 is data/enemy/menbo/menbo_move2.bca (d_a_menbo.cpp)
+ov090	0x02134490	data_ov090_02134490	gMenboWait1AnimationFile	ov0 file 0x3a2 is data/enemy/menbo/menbo_wait1.bca (d_a_menbo.cpp)
+ov090	0x02134498	data_ov090_02134498	gMenboWait2AnimationFile	ov0 file 0x3a3 is data/enemy/menbo/menbo_wait2.bca (d_a_menbo.cpp)
+ov085	0x021305d8	data_ov085_021305d8	gMipKeyModelFile	ov0 file 0x452 is data/normal_obj/mip_key/mip_key.bmd (d_a_mip.cpp)
+ov085	0x021305e0	data_ov085_021305e0	gMipModelFile	ov0 file 0x3a4 is data/enemy/mip/mip.bmd (d_a_mip.cpp)
+ov085	0x021305b8	data_ov085_021305b8	gMipHoldAnimationFile	ov0 file 0x3a5 is data/enemy/mip/mip_hold.bca (d_a_mip.cpp)
+ov085	0x021305b0	data_ov085_021305b0	gMipRunEdAnimationFile	ov0 file 0x3a7 is data/enemy/mip/mip_run_ed.bca (d_a_mip.cpp)
+ov085	0x021305c8	data_ov085_021305c8	gMipRunStAnimationFile	ov0 file 0x3a8 is data/enemy/mip/mip_run_st.bca (d_a_mip.cpp)
+ov085	0x021305c0	data_ov085_021305c0	gMipWaitAnimationFile	ov0 file 0x3a9 is data/enemy/mip/mip_wait.bca (d_a_mip.cpp)
+ov030	0x02115d00	data_ov030_02115d00	gMonkeyModelFile	ov0 file 0x3aa is data/enemy/monkey/monkey.bmd (d_a_mky.cpp)
+ov030	0x02115cf0	data_ov030_02115cf0	gMonkeyWait1AnimationFile	ov0 file 0x3b1 is data/enemy/monkey/monkey_wait1.bca (d_a_mky.cpp)
+ov016	0x02114d38	data_ov016_02114d38	gMorayModelFile	ov0 file 0x3b5 is data/enemy/moray/moray.bmd (d_a_moray.cpp)
+ov016	0x02114d20	data_ov016_02114d20	gMoraySearchAnimationFile	ov0 file 0x3b6 is data/enemy/moray/moray_search.bca (d_a_moray.cpp)
+ov016	0x02114d30	data_ov016_02114d30	gMoraySwimAnimationFile	ov0 file 0x3b7 is data/enemy/moray/moray_swim.bca (d_a_moray.cpp)
+ov016	0x02114d28	data_ov016_02114d28	gMoraySwimStartAnimationFile	ov0 file 0x3b8 is data/enemy/moray/moray_swim_start.bca (d_a_moray.cpp)
+ov094	0x02136ae0	data_ov094_02136ae0	gOwlModelFile	ov0 file 0x3cb is data/enemy/owl/owl.bmd (d_a_owl.cpp)
+ov094	0x02136af8	data_ov094_02136af8	gOwlFly1AnimationFile	ov0 file 0x3cc is data/enemy/owl/owl_fly_1.bca (d_a_owl.cpp)
+ov094	0x02136ae8	data_ov094_02136ae8	gOwlFly2AnimationFile	ov0 file 0x3cd is data/enemy/owl/owl_fly_2.bca (d_a_owl.cpp)
+ov094	0x02136af0	data_ov094_02136af0	gOwlFlyFreeAnimationFile	ov0 file 0x3ce is data/enemy/owl/owl_fly_free.bca (d_a_owl.cpp)
+ov027	0x02113c7c	data_ov027_02113c7c	gPenguinModelFile	ov0 file 0x3fb is data/enemy/penguin/penguin.bmd (d_a_pg_dfdr.cpp)
+ov027	0x02113c84	data_ov027_02113c84	gPgDfdrPenguinWait1AnimationFile	ov0 file 0x406 is data/enemy/penguin/penguin_wait1.bca (d_a_pg_dfdr.cpp)
+ov027	0x02113c74	data_ov027_02113c74	gPenguinWalk2AnimationFile	ov0 file 0x409 is data/enemy/penguin/penguin_walk2.bca (d_a_pg_dfdr.cpp)
+ov027	0x02113c8c	data_ov027_02113c8c	gPenguinBackAnimationFile	ov0 file 0x3fe is data/enemy/penguin/penguin_back.bca (d_a_pg_dfdr.cpp)
+ov027	0x02113c94	data_ov027_02113c94	gPgDfdrPenguinWait1TextureSequenceFile	ov0 file 0x407 is data/enemy/penguin/penguin_wait1.btp (d_a_pg_dfdr.cpp)
+ov027	0x02113c6c	data_ov027_02113c6c	gPenguinCollisionFile	ov0 file 0x3fc is data/enemy/penguin/penguin.kcl (d_a_pg_dfdr.cpp)
+ov018	0x02113c00	data_ov018_02113c00	gPgMthrPenguinModelFile	ov0 file 0x3fb is data/enemy/penguin/penguin.bmd (d_a_pg_mthr.cpp)
+ov084	0x02130dfc	data_ov084_02130dfc	gPakkunModelModelFile	ov0 file 0x3d3 is data/enemy/pakkun/pakkun_model.bmd (d_a_pkn.cpp)
+ov084	0x02130e14	data_ov084_02130e14	gPakkunAttackAnimationFile	ov0 file 0x3cf is data/enemy/pakkun/pakkun_attack.bca (d_a_pkn.cpp)
+ov084	0x02130e24	data_ov084_02130e24	gPakkunDeadAnimationFile	ov0 file 0x3d0 is data/enemy/pakkun/pakkun_dead.bca (d_a_pkn.cpp)
+ov084	0x02130e0c	data_ov084_02130e0c	gPakkunSleepAnimationFile	ov0 file 0x3d4 is data/enemy/pakkun/pakkun_sleep.bca (d_a_pkn.cpp)
+ov084	0x02130df4	data_ov084_02130df4	gPakkunSleepLoopAnimationFile	ov0 file 0x3d5 is data/enemy/pakkun/pakkun_sleep_loop.bca (d_a_pkn.cpp)
+ov084	0x02130e04	data_ov084_02130e04	gPakkunFireAnimationFile	ov0 file 0x3d1 is data/enemy/pakkun/pakkun_fire.bca (d_a_pkn.cpp)
+ov084	0x02130e1c	data_ov084_02130e1c	gPakkunFireEdAnimationFile	ov0 file 0x3d2 is data/enemy/pakkun/pakkun_fire_ed.bca (d_a_pkn.cpp)
+ov077	0x02127c88	data_ov077_02127c88	gPopoiModelFile	ov0 file 0x40d is data/enemy/popoi/popoi.bmd (d_a_popoi.cpp)
+ov077	0x02127ca0	data_ov077_02127ca0	gPopoiAttackAnimationFile	ov0 file 0x40e is data/enemy/popoi/popoi_attack.bca (d_a_popoi.cpp)
+ov077	0x02127c90	data_ov077_02127c90	gPopoiMove1AnimationFile	ov0 file 0x40f is data/enemy/popoi/popoi_move1.bca (d_a_popoi.cpp)
+ov077	0x02127c98	data_ov077_02127c98	gPopoiMove2AnimationFile	ov0 file 0x410 is data/enemy/popoi/popoi_move2.bca (d_a_popoi.cpp)
+ov070	0x02123530	data_ov070_02123530	gPropellerHeyhoModelFile	ov0 file 0x411 is data/enemy/propeller_heyho/propeller_heyho.bmd (d_a_propeller_heyho.cpp)
+ov070	0x02123520	data_ov070_02123520	gPropellerHeyhoWaitAnimationFile	ov0 file 0x417 is data/enemy/propeller_heyho/propeller_heyho_wait.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123518	data_ov070_02123518	gPropellerHeyhoAttack01AnimationFile	ov0 file 0x412 is data/enemy/propeller_heyho/propeller_heyho_attack01.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123510	data_ov070_02123510	gPropellerHeyhoAttack02AnimationFile	ov0 file 0x413 is data/enemy/propeller_heyho/propeller_heyho_attack02.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123528	data_ov070_02123528	gPropellerHeyhoAttack03AnimationFile	ov0 file 0x414 is data/enemy/propeller_heyho/propeller_heyho_attack03.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123508	data_ov070_02123508	gPropellerHeyhoAttack04AnimationFile	ov0 file 0x415 is data/enemy/propeller_heyho/propeller_heyho_attack04.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123500	data_ov070_02123500	gPropellerHeyhoFireAttackAnimationFile	ov0 file 0x416 is data/enemy/propeller_heyho/propeller_heyho_fire_attack.bca (d_a_propeller_heyho.cpp)
+ov090	0x02134564	data_ov090_02134564	gPukupukuModelFile	ov0 file 0x418 is data/enemy/pukupuku/pukupuku.bmd (d_a_pukupuku.cpp)
+ov090	0x0213455c	data_ov090_0213455c	gPukupukuSwimAnimationFile	ov0 file 0x419 is data/enemy/pukupuku/pukupuku_swim.bca (d_a_pukupuku.cpp)
+ov062	0x0211e0d4	data_ov062_0211e0d4	gObjRaceFlagModelFile	ov0 file 0x488 is data/normal_obj/obj_race_flag/obj_race_flag.bmd (d_a_r_flag.cpp)
+ov062	0x0211e0dc	data_ov062_0211e0dc	gObjRaceFlagWaitAnimationFile	ov0 file 0x489 is data/normal_obj/obj_race_flag/obj_race_flag_wait.bca (d_a_r_flag.cpp)
+ov062	0x0211e014	data_ov062_0211e014	gRNkNokonokoWalkStAnimationFile	ov0 file 0x3c6 is data/enemy/nokonoko/nokonoko_walk_st.bca (d_a_r_nk.cpp)
+ov062	0x0211e024	data_ov062_0211e024	gRNkNokonokoWalkAnimationFile	ov0 file 0x3c4 is data/enemy/nokonoko/nokonoko_walk.bca (d_a_r_nk.cpp)
+ov062	0x0211e02c	data_ov062_0211e02c	gNokonokoJumpStAnimationFile	ov0 file 0x3bf is data/enemy/nokonoko/nokonoko_jump_st.bca (d_a_r_nk.cpp)
+ov062	0x0211e004	data_ov062_0211e004	gNokonokoJumpEdAnimationFile	ov0 file 0x3be is data/enemy/nokonoko/nokonoko_jump_ed.bca (d_a_r_nk.cpp)
+ov009	0x02113c20	data_ov009_02113c20	gBirdModelFile	ov0 file 0x438 is data/normal_obj/bird/bird.bmd (d_a_s_bird.cpp)
+ov009	0x02113c28	data_ov009_02113c28	gBirdFlyAnimationFile	ov0 file 0x439 is data/normal_obj/bird/bird_fly.bca (d_a_s_bird.cpp)
+ov090	0x021345a4	data_ov090_021345a4	gHojiroModelFile	ov0 file 0x325 is data/enemy/hojiro/hojiro.bmd (d_a_shark.cpp)
+ov090	0x021345ac	data_ov090_021345ac	gHojiroSwimAnimationFile	ov0 file 0x326 is data/enemy/hojiro/hojiro_swim.bca (d_a_shark.cpp)
+ov081	0x02128d90	data_ov081_02128d90	gSnowBallModelFile	ov0 file 0x424 is data/enemy/snowman/snow_ball.bmd (d_a_snowman.cpp)
+ov081	0x02128db0	data_ov081_02128db0	gSnowmanModelModelFile	ov0 file 0x420 is data/enemy/snowman/snowman_model.bmd (d_a_snowman.cpp)
+ov081	0x02128db8	data_ov081_02128db8	gSnowmanThrowAnimationFile	ov0 file 0x422 is data/enemy/snowman/snowman_throw.bca (d_a_snowman.cpp)
+ov081	0x02128da8	data_ov081_02128da8	gSnowmanSleepAnimationFile	ov0 file 0x421 is data/enemy/snowman/snowman_sleep.bca (d_a_snowman.cpp)
+ov071	0x02122f80	data_ov071_02122f80	gSpiderModelFile	ov0 file 0x425 is data/enemy/spider/spider.bmd (d_a_spd.cpp)
+ov002	0x0211093c	data_ov002_0211093c	gStarBaseModelFile	ov0 file 0x4a0 is data/normal_obj/star/star_base.bmd (d_a_star.cpp)
+ov063	0x0211edc4	data_ov063_0211edc4	gTeresaModelFile	ov0 file 0x427 is data/enemy/teresa/teresa.bmd (d_a_trs.cpp)
+ov063	0x0211edec	data_ov063_0211edec	gTBasketModelFile	ov0 file 0x6c9 is data/special_obj/t_basket/t_basket.bmd (d_a_trs.cpp)
+ov063	0x0211edf4	data_ov063_0211edf4	gBossTeresaModelFile	ov0 file 0x2cc is data/enemy/boss_teresa/boss_teresa.bmd (d_a_trs.cpp)
+ov063	0x0211eddc	data_ov063_0211eddc	gTeresaWaitAnimationFile	ov0 file 0x428 is data/enemy/teresa/teresa_wait.bca (d_a_trs.cpp)
+ov063	0x0211ede4	data_ov063_0211ede4	gBossTeresaWaitAnimationFile	ov0 file 0x2cf is data/enemy/boss_teresa/boss_teresa_wait.bca (d_a_trs.cpp)
+ov063	0x0211edd4	data_ov063_0211edd4	gBossTeresaFireAnimationFile	ov0 file 0x2cd is data/enemy/boss_teresa/boss_teresa_fire.bca (d_a_trs.cpp)
+ov063	0x0211edcc	data_ov063_0211edcc	gBossTeresaFireStAnimationFile	ov0 file 0x2ce is data/enemy/boss_teresa/boss_teresa_fire_st.bca (d_a_trs.cpp)
+ov098	0x0213c91c	data_ov098_0213c91c	gWaterBombModelFile	ov0 file 0x42c is data/enemy/water_bomb/water_bomb.bmd (d_a_wbm.cpp)
+ov065	0x0211d610	data_ov065_0211d610	gYureiMuchoBallModelFile	ov0 file 0x42f is data/enemy/yurei_mucho/yurei_mucho_ball.bmd (d_a_yurei_mucho.cpp)

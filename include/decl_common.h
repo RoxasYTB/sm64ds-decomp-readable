@@ -270,12 +270,12 @@ extern int data_ov063_0211e22c[];
 extern int data_ov063_0211edc0;
 extern const s8 *data_ov064_0211c198[];
 extern int data_ov066_0211ad18[];
-extern int data_ov070_0212360c[];
+extern int gBirikyuElecStopAnimationFile[];
 extern int data_ov074_0212290c[];
 extern int data_ov075_0211d304[];
 extern int data_ov075_0211d380;
 extern int data_ov075_0211d650[];
-/* data_ov084_02130cc0, data_ov084_02130cc8 and data_ov084_02130d74 are defined
+/* gKuriboUnbalanceAnimationFile, gKuriboWaitAnimationFile and data_ov084_02130d74 are defined
    by d_a_krb.cpp as typed handles and its pointer-to-member state table; the
    TU's own declarations carry the real types. */
 extern struct ModelFile *gKeyModelFiles[];

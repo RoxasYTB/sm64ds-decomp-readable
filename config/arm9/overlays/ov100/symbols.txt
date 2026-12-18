@@ -303,7 +303,7 @@ gFishAbSwimAnimationFile kind:bss addr:0x021489ac
 gFishBModelFile kind:bss addr:0x021489b4
 gFishAModelFile kind:bss addr:0x021489bc
 gFishSwimAnimationFile kind:bss addr:0x021489c4
-data_ov100_021489cc kind:bss addr:0x021489cc
+gFishWaitAnimationFile kind:bss addr:0x021489cc
 @152 kind:bss addr:0x021489d4
 @153 kind:bss addr:0x021489e0
 @154 kind:bss addr:0x021489ec

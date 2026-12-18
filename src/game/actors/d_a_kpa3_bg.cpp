@@ -260,35 +260,59 @@ void daKpa3Bg_c::StateFall() {
  * one ctor veneer plus destructor registration per file handle, then the
  * three pointer-to-member records copied into the dispatch table. Order
  * matches the retail initializer exactly. */
-ModelFile data_ov060_0211b06c(0x625);
-ModelFile data_ov060_0211b034(0x627);
-ModelFile data_ov060_0211b0a4(0x629);
-ModelFile data_ov060_0211b03c(0x62b);
-ModelFile data_ov060_0211b0b4(0x62d);
-ModelFile data_ov060_0211b044(0x62f);
-ModelFile data_ov060_0211b094(0x631);
-ModelFile data_ov060_0211b09c(0x633);
-ModelFile data_ov060_0211b054(0x635);
-ModelFile data_ov060_0211b024(0x637);
-ClsnFile data_ov060_0211b0ac(0x626);
-ClsnFile data_ov060_0211b02c(0x628);
-ClsnFile data_ov060_0211b05c(0x62a);
-ClsnFile data_ov060_0211b064(0x62c);
-ClsnFile data_ov060_0211b07c(0x62e);
-ClsnFile data_ov060_0211b01c(0x630);
-ClsnFile data_ov060_0211b074(0x632);
-ClsnFile data_ov060_0211b084(0x634);
-ClsnFile data_ov060_0211b08c(0x636);
-ClsnFile data_ov060_0211b04c(0x638);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daKpa3Bg_c_AssetId {
+    ASSET_KB3_A_BMD = 0x0625,
+    ASSET_KB3_A_KCL = 0x0626,
+    ASSET_KB3_B_BMD = 0x0627,
+    ASSET_KB3_B_KCL = 0x0628,
+    ASSET_KB3_C_BMD = 0x0629,
+    ASSET_KB3_C_KCL = 0x062a,
+    ASSET_KB3_D_BMD = 0x062b,
+    ASSET_KB3_D_KCL = 0x062c,
+    ASSET_KB3_E_BMD = 0x062d,
+    ASSET_KB3_E_KCL = 0x062e,
+    ASSET_KB3_F_BMD = 0x062f,
+    ASSET_KB3_F_KCL = 0x0630,
+    ASSET_KB3_G_BMD = 0x0631,
+    ASSET_KB3_G_KCL = 0x0632,
+    ASSET_KB3_H_BMD = 0x0633,
+    ASSET_KB3_H_KCL = 0x0634,
+    ASSET_KB3_I_BMD = 0x0635,
+    ASSET_KB3_I_KCL = 0x0636,
+    ASSET_KB3_J_BMD = 0x0637,
+    ASSET_KB3_J_KCL = 0x0638
+};
+
+ModelFile gKb3AModelFile(ASSET_KB3_A_BMD);
+ModelFile gKb3BModelFile(ASSET_KB3_B_BMD);
+ModelFile gKb3CModelFile(ASSET_KB3_C_BMD);
+ModelFile gKb3DModelFile(ASSET_KB3_D_BMD);
+ModelFile gKb3EModelFile(ASSET_KB3_E_BMD);
+ModelFile gKb3FModelFile(ASSET_KB3_F_BMD);
+ModelFile gKb3GModelFile(ASSET_KB3_G_BMD);
+ModelFile gKb3HModelFile(ASSET_KB3_H_BMD);
+ModelFile gKb3IModelFile(ASSET_KB3_I_BMD);
+ModelFile gKb3JModelFile(ASSET_KB3_J_BMD);
+ClsnFile gKb3ACollisionFile(ASSET_KB3_A_KCL);
+ClsnFile gKb3BCollisionFile(ASSET_KB3_B_KCL);
+ClsnFile gKb3CCollisionFile(ASSET_KB3_C_KCL);
+ClsnFile gKb3DCollisionFile(ASSET_KB3_D_KCL);
+ClsnFile gKb3ECollisionFile(ASSET_KB3_E_KCL);
+ClsnFile gKb3FCollisionFile(ASSET_KB3_F_KCL);
+ClsnFile gKb3GCollisionFile(ASSET_KB3_G_KCL);
+ClsnFile gKb3HCollisionFile(ASSET_KB3_H_KCL);
+ClsnFile gKb3ICollisionFile(ASSET_KB3_I_KCL);
+ClsnFile gKb3JCollisionFile(ASSET_KB3_J_KCL);
 
 extern SharedFilePtr *const data_ov060_02119514[] = {
-    &data_ov060_0211b06c, &data_ov060_0211b034, &data_ov060_0211b0a4, &data_ov060_0211b03c,
-    &data_ov060_0211b0b4, &data_ov060_0211b044, &data_ov060_0211b094, &data_ov060_0211b09c,
-    &data_ov060_0211b054, &data_ov060_0211b024};
+    &gKb3AModelFile, &gKb3BModelFile, &gKb3CModelFile, &gKb3DModelFile,
+    &gKb3EModelFile, &gKb3FModelFile, &gKb3GModelFile, &gKb3HModelFile,
+    &gKb3IModelFile, &gKb3JModelFile};
 extern SharedFilePtr *const data_ov060_0211953c[] = {
-    &data_ov060_0211b0ac, &data_ov060_0211b02c, &data_ov060_0211b05c, &data_ov060_0211b064,
-    &data_ov060_0211b07c, &data_ov060_0211b01c, &data_ov060_0211b074, &data_ov060_0211b084,
-    &data_ov060_0211b08c, &data_ov060_0211b04c};
+    &gKb3ACollisionFile, &gKb3BCollisionFile, &gKb3CCollisionFile, &gKb3DCollisionFile,
+    &gKb3ECollisionFile, &gKb3FCollisionFile, &gKb3GCollisionFile, &gKb3HCollisionFile,
+    &gKb3ICollisionFile, &gKb3JCollisionFile};
 extern const Kpa3BgPieceSpot data_ov060_02119564[10] = {
     {-770, -1000, -0x5200}, {-1155, 385, -0x4800}, {-1155, 385, -0x1e00}, {0, 1232, -0x1800},
     {0, 1232, 0x1800},      {1155, 385, 0x1e00},   {1155, 385, 0x4800},   {770, -1000, 0x5200},
