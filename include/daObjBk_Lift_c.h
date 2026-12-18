@@ -35,7 +35,7 @@ struct daObjBk_Lift_c : dBgActor_c {
 
     /* --- vtable --- */
     /* Inline empty dtor: mwccarm emits D1 then D0 and no D2, which is the
-       order the cartridge has -- D1 at 0x02112290, D0 at 0x021122dc. Same
+       order the cartridge has -- D1, D0. Same
        form as include/daObjBk_Rotebar_c.h in this overlay. */
     virtual ~daObjBk_Lift_c() {}
 
@@ -50,7 +50,7 @@ struct daObjBk_Lift_c : dBgActor_c {
     void OnStoodOn(dActor_c *);
     virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
     /* dBgActor_c's own slot, overridden here: _ZTV14daObjBk_Lift_c+0x7c relocates to
-       0x0211233c while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
+       daObjBk_Lift_c::Kill while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
        override, so it adds no slot and no field. */
     virtual void Kill(); /* slot 31 */
 };

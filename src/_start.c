@@ -1,5 +1,5 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only runtime primitive).
-// _start at 0x02004800 -- NitroSDK crt0, the ARM9 entry point the cartridge header names.
+// _start -- NitroSDK crt0, the ARM9 entry point the cartridge header names.
 // It disables IME, runs init_cp15, switches CPSR modes (SVC/IRQ/SYS) to set up the mode
 // stacks in DTCM, decompresses the static image and runs the autoloads, clears DTCM,
 // palette and OAM, stores the interrupt-check word, runs _fp_init, NitroStartUp and the

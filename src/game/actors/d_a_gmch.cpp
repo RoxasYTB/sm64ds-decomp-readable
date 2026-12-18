@@ -93,7 +93,7 @@ struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = 0x2000; v.z = 0; }
  * not redeclare the member constructors.
  *
  * Of the original 54 declarations, exactly NINE had more than one type spelling
- * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer, func_02038414,
+ * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer, UpdateDiscreteNoLava2Veneer,
  * dExtAnmModel_c::SetAnim, Vec3_HorzAngle, DecIfAbove0_Byte, Sound::PlayBank0,
  * ApproachLinear and RandomIntInternal.  Collapsing each onto ONE spelling was
  * measured, not assumed, and eight of the nine cost nothing:
@@ -103,7 +103,7 @@ struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = 0x2000; v.z = 0; }
  *   the same declaration written twice.
  *
  *   FIVE disagreed only about something no call site can see: a return value
- *   that every caller discards or compares against zero (func_02038414,
+ *   that every caller discards or compares against zero (UpdateDiscreteNoLava2Veneer,
  *   dExtAnmModel_c::SetAnim, DecIfAbove0_Byte) or which pointer type spells the same
  *   address (Vec3_HorzAngle, dExtAnmModel_c::SetAnim, and ApproachLinear, which
  *   takes the short & its mangled name encodes).
@@ -149,7 +149,7 @@ int daGmch_c::OnAimedAtWithEgg()
 
 void daGmch_c::ChooseNextState()
 {
-    extern int data_0209e650;
+    extern int gActorRng;
 
     fx32 distC;
     fx32 dist;
@@ -164,7 +164,7 @@ void daGmch_c::ChooseNextState()
     } else if (distC < 0x1f4000) {
         mNextState = 3;
     } else {
-        if ((unsigned int)RandomIntInternal(&data_0209e650) % 10 < 7)
+        if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < 7)
             mNextState = 3;
         else
             mNextState = 1;
@@ -271,7 +271,7 @@ void daGmch_c::CheckPlayerContact()
 void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava2Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {
@@ -344,7 +344,7 @@ int daGmch_c::UpdateState8()
     mAngle.x = mAngle.x - 0x1000;
     mAnmModel.Advance();
     UpdatePos(&mdCcAc_c);
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     if (mWithMeshClsn.JustHitGround() != 0 || DecIfAbove0_Byte(&mTimer) == 0) {
         SpawnCoinsAndDie();
     }
@@ -373,7 +373,7 @@ int daGmch_c::EnterState8()
 /* The angle reset is on the IsOnGround path, not the JustHitGround one. */
 int daGmch_c::UpdateState7()
 {
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     mAngle.x = mAngle.x + 0x1000;
     if (mWithMeshClsn.JustHitGround() != 0) {
         mSpeed.y = mSpeed.y * -0x3c / 100;
@@ -551,13 +551,13 @@ int daGmch_c::UpdateState3()
         if ((((unsigned int)mAnmModel.currFrame) << 4) >> 16 == 7) {
             mHorzSpeed = 0x12000;
             mSpeed.y = 0x1e000;
-            func_0201267c(0x77, &mCamSpacePos);
+            PlayBank3SoundAt(0x77, &mCamSpacePos);
             mPhase++;
         }
         break;
     case 1:
         if (mWithMeshClsn.JustHitGround()) {
-            func_0201267c(0x71, &mCamSpacePos);
+            PlayBank3SoundAt(0x71, &mCamSpacePos);
             ChooseNextState();
         }
         break;
@@ -574,12 +574,12 @@ int daGmch_c::UpdateState3()
 int daGmch_c::EnterState3()
 {
     extern AnimFile gGamaguchiJumpAnimationFile;
-    extern int data_0209e650[];
+    extern int gActorRng[];
 
     mFlags &= ~1;
     mAnmModel.SetAnim((BCA_File *)gGamaguchiJumpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mAnmModel.currFrame = 0;
-    mAngle.y = (short)RandomIntInternal(data_0209e650);
+    mAngle.y = (short)RandomIntInternal(gActorRng);
     mPrevAngle.y = mAngle.y;
     mHorzSpeed = 0;
     mPhase = 0;
@@ -629,13 +629,13 @@ int daGmch_c::UpdateState1()
 void daGmch_c::EnterState1()
 {
     extern AnimFile gGamaguchiWalkAnimationFile;
-    extern int data_0209e650[];
+    extern int gActorRng[];
 
     mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0xa000;
-    mTargetAngleY = (short)RandomIntInternal(data_0209e650);
-    mTimer = (unsigned char)((unsigned int)RandomIntInternal(data_0209e650) % 120);
+    mTargetAngleY = (short)RandomIntInternal(gActorRng);
+    mTimer = (unsigned char)((unsigned int)RandomIntInternal(gActorRng) % 120);
     mStateIndex = 1;
 }
 
@@ -652,7 +652,7 @@ int daGmch_c::UpdateState0()
     case 1:
         if (DistToCPlayer() < 0x1f4000) {
             mFlags |= 0x10000000;
-            func_0201267c(0x76, &mCamSpacePos);
+            PlayBank3SoundAt(0x76, &mCamSpacePos);
             mPhase++;
         }
         break;

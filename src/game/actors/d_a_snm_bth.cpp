@@ -33,9 +33,9 @@ extern Vector3 sSnowmanBreathOrigin;
 
 extern "C" {
 extern u8 gGameMode;
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 }
 
 
@@ -166,7 +166,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
     if (angle < 0x9de)
         angle = 0x9de;
     {
-        s32 random = RandomIntInternal(&data_0209e650.value);
+        s32 random = RandomIntInternal(&gActorRng.value);
         mAngleX = 0xc1c;
         mAngleY = (s16)(angle + ((random & 0x1fff) - 0x1000));
     }
@@ -205,9 +205,9 @@ int daSnmBth_c::IsPlayerInRange()
  * files the class holds; it never touches `this`. */
 int daSnmBth_c::CleanupResources()
 {
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     return 1;
 }
 
@@ -305,9 +305,9 @@ int daSnmBth_c::Behavior()
 
 int daSnmBth_c::InitResources()
 {
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mPos.x = 0x3fa770;
     mPos.y = 0xcb2000;
     mPos.z = 0x46988e;

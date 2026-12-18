@@ -9,12 +9,12 @@
  * daObjBk_Rotebar_c, BK_ROTEBAR registry). Retail does not store
  * that spelling.
  *
- * S41: RTTI daObjBk_Rotebar_c; D1 0x02112944 size 0x44, D0 0x02112988 size 0x58;
+ * S41: RTTI daObjBk_Rotebar_c; D1 daObjBk_Rotebar_c::~daObjBk_Rotebar_c size 0x44, D0 daObjBk_Rotebar_c::~daObjBk_Rotebar_c size 0x58;
  * inline dtor in daObjBk_Rotebar_c.h declared first emits D1 then D0, no D2.
  *
  * Notes:
- * - data_ov015_02114a84 / 02114a8c are this overlay's KCL/BMD handles.
- * - data_ov015_02113654 is the CLPS block in overlay .data this TU does
+ * - gBkRotebarCollisionFile / 02114a8c are this overlay's KCL/BMD handles.
+ * - sObjBkRotebarClps is the CLPS block in overlay .data this TU does
  *   not own.
  * - g_profile_BK_ROTEBAR lives outside this TU (S14).
  */
@@ -31,21 +31,21 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 struct KCL_File;
 struct CLPS_Block;
 
-extern ClsnFile data_ov015_02114a84;  /* collision KCL */
-extern ModelFile data_ov015_02114a8c; /* bar BMD */
-extern struct CLPS_Block data_ov015_02113654;
+extern ClsnFile gBkRotebarCollisionFile;  /* collision KCL */
+extern ModelFile gBkRotebarModelFile; /* bar BMD */
+extern struct CLPS_Block sObjBkRotebarClps;
 
 daObjBk_Rotebar_c *daObjBk_Rotebar_c_classInit() {
     return new daObjBk_Rotebar_c();
 }
 
 s32 daObjBk_Rotebar_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov015_02114a8c), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBkRotebarModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov015_02114a84);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov015_02113654);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gBkRotebarCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjBkRotebarClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
@@ -79,12 +79,11 @@ s32 daObjBk_Rotebar_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov015_02114a8c.Release();
-    data_ov015_02114a84.Release();
+    gBkRotebarModelFile.Release();
+    gBkRotebarCollisionFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjBk_Rotebar_c.h and declared FIRST. Two measurements force that:
@@ -105,5 +104,5 @@ s32 daObjBk_Rotebar_c::CleanupResources() {
 /* The ROM's initializer constructs the model handle with file ID 1435 and
  * the collision handle with file ID 1436, registering a destructor node for
  * each. mwcc emits __sinit_d_a_obj_bk_rotebar.cpp from these definitions. */
-ModelFile data_ov015_02114a8c(ASSET_BK_ROTEBAR_BMD);
-ClsnFile data_ov015_02114a84(ASSET_BK_ROTEBAR_KCL);
+ModelFile gBkRotebarModelFile(ASSET_BK_ROTEBAR_BMD);
+ClsnFile gBkRotebarCollisionFile(ASSET_BK_ROTEBAR_KCL);

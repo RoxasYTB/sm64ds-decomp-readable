@@ -7,7 +7,7 @@
 #include "math/Matrix.h"
 
 /* dExtModel_c sibling with a POINTER to pooled components, vtable
- * _ZTV17dExtCommonModel_c at 0x0208e8a4:
+ * _ZTV17dExtCommonModel_c:
  *
  *   slot 0  0x020161e0  ~dExtCommonModel_c (D1)
  *   slot 1  0x020161b4  ~dExtCommonModel_c (D0)
@@ -40,7 +40,7 @@ struct dExtCommonModel_c : dExtModel_c {
     /* DECLARED, NEVER DEFINED HERE -- same reasoning as dExtSimpleModel_c (include/dExtSimpleModel_c.h)
        and dExtModel_c: undeclared, the compiler synthesises this constructor and
        INLINES it into every holder; the ROM calls _ZN17dExtCommonModel_cC1Ev
-       (0x02016204) out of line instead. */
+       out of line instead. */
     dExtCommonModel_c();
 
     /* --- vtable, in ROM order. Do not reorder. --- */

@@ -10,8 +10,8 @@
   "FILE NAME: \"isdoverlay.c\" at 0x020868fc, the only source filename in the ROM (Nintendo's IS-Debugger SDK), is the FILE argument of every assert in the run. The assert expressions after it (0x0208690c..0x02086a30) are referenced from these six functions and nowhere else.",
   "REFERENCE ORDER: mwccarm emits .text in reverse source order, and the assert line numbers ascend the other way: func_0206d940 asserts at line 0x42, func_0206d8c4 at 0x55, _ISDbgLib_RegistOverlayInfo at 0x121..0x151, _ISDbgLib_UnregistOverlayInfo at 0x1a9..0x1ca.",
   "CALL GRAPH AND DATA: func_0206d868/func_0206d890 (save and restore IRQ, FIQ and MPU region 7) and func_0206d8c4/func_0206d940 (delete and insert an entry) are called only by _ISDbgLib_UnregistOverlayInfo and _ISDbgLib_RegistOverlayInfo. Those two are the only readers of the table pointers sIsdOverlayTables; their outside callers are FS_EndOverlay (0x0205dd88) and FS_LoadOverlayImage (0x02018be4).",
-  "BOTTOM EDGE: func_0206cf7c (0x0206cf7c..0x0206cf98) tests the debugger flags word for the print helpers below it; it asserts nothing and nothing in the run calls it.",
-  "TOP EDGE: func_0206d9cc and func_0206da18 are the hand-written IRQ primitives (IRQ::SetFIQState/SetIRQState entry labels inside them), and CP15 begins at 0x0206da64."
+  "BOTTOM EDGE: Isd_IsDebuggerFlagSet (0x0206cf7c..0x0206cf98) tests the debugger flags word for the print helpers below it; it asserts nothing and nothing in the run calls it.",
+  "TOP EDGE: DisableFiqGetPrevious and DisableIrqGetPrevious are the hand-written IRQ primitives (IRQ::SetFIQState/SetIRQState entry labels inside them), and CP15 begins at 0x0206da64."
  ],
  "sections": [
   {

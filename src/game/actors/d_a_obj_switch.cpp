@@ -2,11 +2,11 @@
 // Timed floor switches and the switch which reveals a star.
 //
 // The state handlers and their helpers are daObjSwitch_c members, and the
-// .data records at 0x0210987c.. store {init, exec} pointer-to-member pairs
-// over them (data_ov002_0210e00c). Reverse source order preserves the retail
+// .data records store {init, exec} pointer-to-member pairs
+// over them (sSwitchStates). Reverse source order preserves the retail
 // text order.
 //
-// The unit spans ov002 .text 0x020b9e64..0x020bab0c, 24 functions. The run
+// The unit spans ov002, 24 functions. The run
 // ends with OnStoodOn, the collision callback StoodOnCallback that
 // InitResources installs, and the two registry factories (STAR_SWITCH, then
 // HANSWITCH). They are the highest-address .text, so they sit at the top of
@@ -33,6 +33,14 @@ enum daObjSwitch_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSwitch_c_ActorId {
+    ACTOR_HANSWITCH = 11,
+    ACTOR_STAR_SWITCH = 12,
+    ACTOR_STAR = 178,
+    ACTOR_PLAYER = 191,
+};
+
 namespace Event { int ClearBit(unsigned int bit); void SetBit(unsigned int bit); }
 
 extern "C" {
@@ -40,17 +48,26 @@ extern u32 gNextActorUpdateMask;
 extern signed char gCurrentSublevel;
 extern ModelFile gStarBoxModelFile;
 extern daObjSwitch_c::Resources gSwitchResources[];
-extern daObjSwitch_c::StateEntry data_ov002_0210e00c[];
-extern ModelFile data_ov002_0210dfd4;
-extern ClsnFile data_ov002_0210dfc4;
-extern ModelFile data_ov002_0210dfcc;
-extern ClsnFile data_ov002_0210dfbc;
+extern daObjSwitch_c::StateEntry sSwitchStates[];
+
+/* mState: the row of sSwitchStates. */
+enum daObjSwitch_c_State {
+    SWITCH_STATE_IDLE = 0,
+    SWITCH_STATE_PRESSED = 1,
+    SWITCH_STATE_TICKING = 2,
+    SWITCH_STATE_UNPRESSED = 3,
+    SWITCH_STATE_EXPIRED = 4,
+};
+extern ModelFile gObjBoxSwitchModelFile;
+extern ClsnFile gObjBoxSwitchCollisionFile;
+extern ModelFile gObjStarSwitchModelFile;
+extern ClsnFile gObjStarSwitchCollisionFile;
 // local extern: the actual free definition accepts a scalar scale. The
 // genuine member call changes InitResources under 2004/b56; see the
 // committed experiment.
 extern void hold_d_a_obj_switch(void *self, void *file, const Matrix4x3 *matrix, int scale,
                                 s16 angle, void *clps);
-int func_02012310(int handle, int sound, short arg);
+int PlayBank2IfNotActive(int handle, int sound, short arg);
 }
 unsigned char IsAreaShowing(int area);
 void LoadSilverStarAndNumber();
@@ -60,11 +77,11 @@ void UnloadSilverStarAndNumber();
    HANSWITCH); 0xbf is PLAYER. These int-returning predicates are what make
    the ROM materialize 0/1 before testing it. */
 static inline int IsStarSwitch(dActor_c *actor) {
-    return actor->actorID == 0xc;
+    return actor->actorID == ACTOR_STAR_SWITCH;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjSwitch_c through RTTI,
@@ -179,7 +196,7 @@ int daObjSwitch_c::Behavior()
         mAreaId = mHomeAreaId;
         mTimer = 1;
         ScaleOverTime(2, 1, 0x333, 0x1000);
-        SetState(0);
+        SetState(SWITCH_STATE_IDLE);
         a = dActor_c::FindWithID(mTargetActorID);
         if (a != 0) {
             static_cast<daStar_c *>(a)->ResetAppearance();
@@ -262,13 +279,13 @@ int daObjSwitch_c::CleanupResources()
 
 void daObjSwitch_c::CallStateBehavior() {
     int state = mState;
-    (this->*data_ov002_0210e00c[state].exec)();
+    (this->*sSwitchStates[state].exec)();
 }
 
 void daObjSwitch_c::SetState(int nextState) {
     mState = nextState;
     int state = mState;
-    (this->*data_ov002_0210e00c[state].init)();
+    (this->*sSwitchStates[state].init)();
 }
 
 void daObjSwitch_c::ResetTimers() {
@@ -282,20 +299,20 @@ void daObjSwitch_c::StateIdleInit() {
     mTimer = 0;
     mPressTimer = 5;
     mMusicFadeDone = 0;
-    p = dActor_c::FindWithActorID(0xb, 0);
+    p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, 0);
     while (p != 0) {
         if (p != this) {
-            if (static_cast<daObjSwitch_c *>(p)->mState != 0) ok = 0;
+            if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
         }
-        p = dActor_c::FindWithActorID(0xb, p);
+        p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, p);
     }
     if (ok != 0) {
-        p = dActor_c::FindWithActorID(0xc, 0);
+        p = dActor_c::FindWithActorID(ACTOR_STAR_SWITCH, 0);
         while (p != 0) {
             if (p != this) {
-                if (static_cast<daObjSwitch_c *>(p)->mState != 0) ok = 0;
+                if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
             }
-            p = dActor_c::FindWithActorID(0xc, p);
+            p = dActor_c::FindWithActorID(ACTOR_STAR_SWITCH, p);
         }
     }
     if (ok != 0)
@@ -305,7 +322,7 @@ void daObjSwitch_c::StateIdleInit() {
 void daObjSwitch_c::StateIdleMain() {
     if (mPlayerNearby) {
         if (DecIfAbove0_Byte(&mPressTimer) != 0) return;
-        SetState(1);
+        SetState(SWITCH_STATE_PRESSED);
         return;
     }
     mPressTimer = 5;
@@ -327,7 +344,7 @@ void daObjSwitch_c::StatePressedMain() {
         }
         Event::SetBit(mEventBit);
     }
-    SetState(2);
+    SetState(SWITCH_STATE_TICKING);
 }
 
 void daObjSwitch_c::StateTickingInit() {
@@ -342,7 +359,7 @@ void daObjSwitch_c::StateTickingMain() {
     if (mSwitchType == 0) return;
     if (mSwitchType == 1) {
         if (mPlayerNearby == 0) {
-            SetState(3);
+            SetState(SWITCH_STATE_UNPRESSED);
             return;
         }
     }
@@ -351,18 +368,18 @@ void daObjSwitch_c::StateTickingMain() {
         if (diff == 45) {
             mTickSoundHandle = 0;
         } else if (diff < 45) {
-            mTickSoundHandle = func_02012310(mTickSoundHandle, 0x39, 0);
+            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, 0x39, 0);
         } else {
-            mTickSoundHandle = func_02012310(mTickSoundHandle, 0x38, 0);
+            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, 0x38, 0);
         }
     }
     if (mTimer > mTimeLimit) {
-        SetState(4);
+        SetState(SWITCH_STATE_EXPIRED);
         return;
     }
     if (mTargetActor == 0) return;
     if (static_cast<daStar_c *>(mTargetActor)->mState != 5) return;
-    SetState(4);
+    SetState(SWITCH_STATE_EXPIRED);
 }
 
 void daObjSwitch_c::StateUnpressedMain() {
@@ -378,13 +395,13 @@ void daObjSwitch_c::StateUnpressedMain() {
     } else {
         Event::ClearBit(mEventBit);
     }
-    SetState(0);
+    SetState(SWITCH_STATE_IDLE);
 }
 
 void daObjSwitch_c::StateExpiredMain() {
     if (!IsStarSwitch(this))
         Event::ClearBit(mEventBit);
-    SetState(3);
+    SetState(SWITCH_STATE_UNPRESSED);
 }
 
 void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target) {
@@ -401,8 +418,8 @@ void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target)
 
 void daObjSwitch_c::OnGroundPounded(dActor_c &other)
 {
-    if (mState != 0) return;
-    SetState(1);
+    if (mState != SWITCH_STATE_IDLE) return;
+    SetState(SWITCH_STATE_PRESSED);
 }
 
 void daObjSwitch_c::UpdateClsnMatrix() {
@@ -416,13 +433,13 @@ void daObjSwitch_c::UpdateClsnMatrix() {
 int daObjSwitch_c::FindTargetStar() {
     dActor_c *star;
     if (mTargetActorID) return 0;
-    star = dActor_c::FindWithActorID(0xb2, 0);
+    star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
     while (star) {
         if (mStarID == static_cast<daStar_c *>(star)->mStarID) {
             mTargetActorID = star->uniqueID;
             return 1;
         }
-        star = dActor_c::FindWithActorID(0xb2, star);
+        star = dActor_c::FindWithActorID(ACTOR_STAR, star);
     }
     return 0;
 }
@@ -433,12 +450,12 @@ int daObjSwitch_c::FindTargetStar() {
  * Their constructors and the destructor registrations make mwcc emit this TU's
  * static initializer; the five-entry state table adds the ten
  * pointer-to-member copies it performs afterwards. */
-ModelFile data_ov002_0210dfd4(ASSET_OBJ_BOX_SWITCH_BMD);
-ClsnFile data_ov002_0210dfc4(ASSET_OBJ_BOX_SWITCH_KCL);
-ModelFile data_ov002_0210dfcc(ASSET_OBJ_STAR_SWITCH_BMD);
-ClsnFile data_ov002_0210dfbc(ASSET_OBJ_STAR_SWITCH_KCL);
+ModelFile gObjBoxSwitchModelFile(ASSET_OBJ_BOX_SWITCH_BMD);
+ClsnFile gObjBoxSwitchCollisionFile(ASSET_OBJ_BOX_SWITCH_KCL);
+ModelFile gObjStarSwitchModelFile(ASSET_OBJ_STAR_SWITCH_BMD);
+ClsnFile gObjStarSwitchCollisionFile(ASSET_OBJ_STAR_SWITCH_KCL);
 
-daObjSwitch_c::StateEntry data_ov002_0210e00c[5] = {
+daObjSwitch_c::StateEntry sSwitchStates[5] = {
     {&daObjSwitch_c::StateIdleInit, &daObjSwitch_c::StateIdleMain},
     {&daObjSwitch_c::ResetTimers, &daObjSwitch_c::StatePressedMain},
     {&daObjSwitch_c::StateTickingInit, &daObjSwitch_c::StateTickingMain},

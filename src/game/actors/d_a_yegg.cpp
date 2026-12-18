@@ -79,7 +79,7 @@ extern const s16 sEggWobbleDirections[];
 /* local extern: math/MtxStack.h's spellings of the Matrix4x3_ calls below
    clash with these. */
 
-extern int func_02035638(dBgCh_Actr *clsn);
+extern int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
 extern ModelFile gYoshiEggModelFile;
 extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const sEggModelFiles[2];
@@ -251,10 +251,10 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
         coin = dActor_c::Spawn(ACTOR_BLUE_COIN, 2, *b, 0, mAreaId, -1);
         if (coin != 0) {
             do {
-                rv = (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) << 27) >>
+                rv = (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) << 27) >>
                      16;
             } while (rv == prev);
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             r = r >> 16;
             coin->mPrevAngle.x = zero;
             sl = sl * ((r % 50) + 100) / 100;
@@ -396,7 +396,7 @@ void daYegg_c::SeekStraight() {
                 if (HandleCylinderHit() != 0)
                     return;
                 onwall = mWithMeshClsn.IsOnWall();
-                if ((onwall | func_02035638(&mWithMeshClsn)) != 0) {
+                if ((onwall | dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) != 0) {
                     this->BurstAndPayOut();
                     return;
                 }
@@ -807,7 +807,7 @@ int daYegg_c::IsStalled() {
 /* Eases the X and Z tilt (mAngle.x, mAngle.z) toward a target pair, each by a
  * quarter of the remaining angle, at most 0x1000 (a 16th of a turn) a call
  * (UpdateAngle). On the ground the pair comes from the floor normal
- * (func_02010844 evaluated at the Y angle and at the Y angle minus 0x4000, a
+ * (GetPitchAlongHeading evaluated at the Y angle and at the Y angle minus 0x4000, a
  * quarter turn). In the air it is the daPly_c's own X and Z angles when mState
  * is 0 and there is a daPly_c, and 0 otherwise. */
 void daYegg_c::UpdateTilt() {
@@ -817,8 +817,8 @@ void daYegg_c::UpdateTilt() {
         struct Vector3 n;
         dBgPi *fr = mWithMeshClsn.GetFloorResult();
         fr->surface.CopyNormalTo(n);
-        e4 = func_02010844(&n, mAngle.y);
-        e6 = func_02010844(&n, (mAngle.y - 0x4000));
+        e4 = GetPitchAlongHeading(&n, mAngle.y);
+        e6 = GetPitchAlongHeading(&n, (mAngle.y - 0x4000));
     } else {
         if (mState == 0) {
             daPly_c *p = mPlayer;

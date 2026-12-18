@@ -1,12 +1,12 @@
 //cpp
 /* engine/gx/G3X.cpp -- the 3D engine's setup and register writers (the Nitro
- * SDK's gx_g3x.c), arm9 .text 0x02055454..0x02055998.
+ * SDK's gx_g3x.c), arm9 .text.
  *
  * mwccarm emits .text in reverse source order, so the file reads top-down
  * from G3X_Init at the top of the run. Every function is the SDK's, under
  * its SDK name with C linkage (include/nitro/gx/g3x.h; ntrtwl/NitroSDK
  * libraries/gx/src/g3x.c). The file's last function, the asm FIFO flush
- * GXi_NopClearFifo128_ (0x020553c0), is its own source: it is an asm primitive.
+ * GXi_NopClearFifo128_, is its own source: it is an asm primitive.
  * G3X_GetBoxTestResult, G3X_GetVectorMtx, G3X_GetClipMtx,
  * G3X_SetEdgeColorTable, G3X_SetDisp1DotDepth and the position/vector test
  * getters are not in this ROM. pret/pokediamond's GX_g3x.c has no
@@ -86,7 +86,7 @@ void G3X_Reset(void) {
 
 // Flushes the geometry FIFO, then waits until the engine is idle.
 void G3X_ClearFifo(void) {
-    GXi_NopClearFifo128_(0x4000400);
+    GXi_NopClearFifo128_(REG_GXFIFO_ADDR);
     while (REG_GXSTAT & 0x8000000)
         ;
 }

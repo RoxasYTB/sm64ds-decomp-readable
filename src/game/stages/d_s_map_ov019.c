@@ -1,89 +1,105 @@
+/* Stage data of level 11, "Snow Slider" in the debug stage select (files
+ * data/stage/snow_slider/: the Cool, Cool Mountain slide). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_SNOW_SLIDER_ALL_BMD = 0x07c4,
+    ASSET_SNOW_SLIDER_KCL = 0x07c2,
+    ASSET_SNOW_SLIDER_ICG_BIN = 0x07c5,
+    ASSET_SNOW_SLIDER_ICL_BIN = 0x07c6,
+};
+
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov019_02112b80[1];
-extern u32 data_ov019_02112b84[1];
-extern struct PathDef data_ov019_02112b88[1];
-extern SimpleEntry data_ov019_02112b90[1];
-extern SimpleEntry data_ov019_02112b98[1];
-extern ObjTable data_ov019_02112ba0;
-extern ObjTable data_ov019_02112ba8;
-extern SimpleEntry data_ov019_02112bb0[1];
-extern SimpleEntry data_ov019_02112bb8[1];
-extern SimpleEntry data_ov019_02112bc0[1];
-extern SimpleEntry data_ov019_02112bc8[1];
-extern Area data_ov019_02112bd0[1];
-extern DoorEntry data_ov019_02112bdc[1];
-extern ViewEntry data_ov019_02112be8[1];
-extern ExitEntry data_ov019_02112bf8[1];
-extern StandardEntry data_ov019_02112c08[1];
-extern StandardEntry data_ov019_02112c18[1];
-extern StandardEntry data_ov019_02112c28[1];
-extern StandardEntry data_ov019_02112c38[1];
-extern StandardEntry data_ov019_02112c48[1];
-extern StandardEntry data_ov019_02112c58[1];
-extern LevelRec data_ov019_02112c68;
-extern ObjSubTable data_ov019_02112c84[8];
-extern StandardEntry data_ov019_02112cc4[4];
-extern StandardEntry data_ov019_02112d04[5];
-extern CLPS_Block96 data_ov019_02112d54;
-extern ObjSubTable data_ov019_02112db4[14];
-extern PathNode data_ov019_02112e24[86];
-extern SimpleEntry data_ov019_02113028[73];
+extern u16 sSnowSliderMinimapTiles[1];
+extern u32 sSnowSliderStarCamera[1];
+extern struct PathDef sSnowSliderPaths[1];
+extern SimpleEntry sSnowSliderArea0Star3SimpleObjects[1];
+extern SimpleEntry sSnowSliderArea0Star6SimpleObjects[1];
+extern ObjTable sSnowSliderArea0ObjTable;
+extern ObjTable sSnowSliderObjTable;
+extern SimpleEntry sSnowSliderArea0Star5SimpleObjects[1];
+extern SimpleEntry sSnowSliderArea0Star7SimpleObjects[1];
+extern SimpleEntry sSnowSliderArea0Star4SimpleObjects[1];
+extern SimpleEntry sSnowSliderArea0Star2SimpleObjects[1];
+extern Area sSnowSliderAreas[1];
+extern DoorEntry sSnowSliderDoors[1];
+extern ViewEntry sSnowSliderViews[1];
+extern ExitEntry sSnowSliderExits[1];
+extern StandardEntry sSnowSliderArea0Star2Objects[1];
+extern StandardEntry sSnowSliderArea0Star3Objects[1];
+extern StandardEntry sSnowSliderArea0Star4Objects[1];
+extern StandardEntry sSnowSliderArea0Star5Objects[1];
+extern StandardEntry sSnowSliderArea0Star6Objects[1];
+extern StandardEntry sSnowSliderArea0Star7Objects[1];
+extern LevelRec sSnowSliderLevelInfo;
+extern ObjSubTable sSnowSliderObjSubTables[8];
+extern StandardEntry sSnowSliderEntrances[4];
+extern StandardEntry sSnowSliderArea0Objects[5];
+extern CLPS_Block96 sSnowSliderClps;
+extern ObjSubTable sSnowSliderArea0ObjSubTables[14];
+extern PathNode sSnowSliderPathNodes[86];
+extern SimpleEntry sSnowSliderArea0SimpleObjects[73];
 
-SimpleEntry data_ov019_02112b90[1] = {
+SimpleEntry sSnowSliderArea0Star3SimpleObjects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-struct PathDef data_ov019_02112b88[1] = {
+struct PathDef sSnowSliderPaths[1] = {
     {0x0000, 0x56, 0xff, 0xff, 0x7f},
 };
 
-ObjSubTable data_ov019_02112db4[14] = {{0x00, 0x05, {0x00, 0x00}, (void *)&data_ov019_02112d04},
-                                       {0x05, 0x49, {0x00, 0x00}, (void *)&data_ov019_02113028},
-                                       {0x40, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112c08},
-                                       {0x45, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112bc8},
-                                       {0x60, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112c18},
-                                       {0x65, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112b90},
-                                       {0x80, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112c28},
-                                       {0x85, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112bc0},
-                                       {0xa0, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112c38},
-                                       {0xa5, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112bb0},
-                                       {0xc0, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112c48},
-                                       {0xc5, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112b98},
-                                       {0xe0, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112c58},
-                                       {0xe5, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112bb8}};
+ObjSubTable sSnowSliderArea0ObjSubTables[14] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sSnowSliderArea0Objects},
+    {LVL_OBJ_SIMPLE, 73, {0, 0}, (void *)&sSnowSliderArea0SimpleObjects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star2Objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star2SimpleObjects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star3Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star3SimpleObjects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star4Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star4SimpleObjects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star5Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star5SimpleObjects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star6Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star6SimpleObjects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star7Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star7SimpleObjects},
+};
 
-StandardEntry data_ov019_02112c18[1] = {
+StandardEntry sSnowSliderArea0Star3Objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-StandardEntry data_ov019_02112cc4[4] = {
+StandardEntry sSnowSliderEntrances[4] = {
+    /* 0: from Snow Mt, sSnowMtExits[0] */
     {0x0000, (s16)0xe9bc, 0x1e3d, (s16)0xe890, 0x0000, 0x4000, 0x0000, 0x0200},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe82c, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe8f4, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe9bc, 0x0000, 0x4000, 0x0000, 0x0000},
 };
 
-u32 data_ov019_02112b84[1] = {0x31010114};
+u32 sSnowSliderStarCamera[1] = {0x31010114};
 
-SimpleEntry data_ov019_02112bb0[1] = {
+SimpleEntry sSnowSliderArea0Star5SimpleObjects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-SimpleEntry data_ov019_02112bc8[1] = {
+SimpleEntry sSnowSliderArea0Star2SimpleObjects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-ObjTable data_ov019_02112ba8 = {0x0008, {0x00, 0x00}, (void *)&data_ov019_02112c84};
+ObjTable sSnowSliderObjTable = {0x0008, {0x00, 0x00}, (void *)&sSnowSliderObjSubTables};
 
-SimpleEntry data_ov019_02113028[73] = {
+SimpleEntry sSnowSliderArea0SimpleObjects[73] = {
     {0xe225, (s16)0xfc18, 0x16d7, (s16)0xe890},
     {0xe225, 0x0834, 0x1478, (s16)0xe890},
     {0xe225, 0x1770, 0x1101, (s16)0xec78},
@@ -159,19 +175,19 @@ SimpleEntry data_ov019_02113028[73] = {
     {0x8a27, (s16)0xf0c4, 0x186c, (s16)0xe890},
 };
 
-StandardEntry data_ov019_02112c38[1] = {
+StandardEntry sSnowSliderArea0Star5Objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-DoorEntry data_ov019_02112bdc[1] = {
+DoorEntry sSnowSliderDoors[1] = {
     {(s16)0xe2e7, (s16)0xe9bc, (s16)0xe5a2, 0x4000, 0x0000, 0x0008},
 };
 
-StandardEntry data_ov019_02112c48[1] = {
+StandardEntry sSnowSliderArea0Star6Objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-CLPS_Block96 data_ov019_02112d54 = {
+CLPS_Block96 sSnowSliderClps = {
     0x53504c43,
     0x0008,
     0x0008,
@@ -188,24 +204,26 @@ CLPS_Block96 data_ov019_02112d54 = {
      {0xffffffff, 0xffffffff}},
 };
 
-ViewEntry data_ov019_02112be8[1] = {
+ViewEntry sSnowSliderViews[1] = {
     {0x02, 0xff, (s16)0xeb4c, 0x19c8, (s16)0xeab6, {0x00, 0x00}, (s16)0xa000, 0x0000},
 };
 
-ExitEntry data_ov019_02112bf8[1] = {
-    {(s16)0xe2e6, (s16)0xe9bc, (s16)0xe55c, 0x0000, 0x4000, {0x0a, 0x04, 0xff, 0x21}},
+ExitEntry sSnowSliderExits[1] = {
+    {(s16)0xe2e6, (s16)0xe9bc, (s16)0xe55c, 0x0000, 0x4000, {SUBLEVEL_SNOW_MT, 0x04, 0xff, 0x21}},
 };
 
-ObjSubTable data_ov019_02112c84[8] = {{0x02, 0x56, {0x00, 0x00}, (void *)&data_ov019_02112e24},
-                                      {0x03, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112b88},
-                                      {0x04, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112be8},
-                                      {0x0b, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112b80},
-                                      {0x01, 0x04, {0x00, 0x00}, (void *)&data_ov019_02112cc4},
-                                      {0x09, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112bdc},
-                                      {0x0e, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112b84},
-                                      {0x0a, 0x01, {0x00, 0x00}, (void *)&data_ov019_02112bf8}};
+ObjSubTable sSnowSliderObjSubTables[8] = {
+    {LVL_OBJ_PATH_NODE, 86, {0, 0}, (void *)&sSnowSliderPathNodes},
+    {LVL_OBJ_PATH, 1, {0, 0}, (void *)&sSnowSliderPaths},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sSnowSliderViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sSnowSliderMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sSnowSliderEntrances},
+    {LVL_OBJ_DOOR, 1, {0, 0}, (void *)&sSnowSliderDoors},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sSnowSliderStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sSnowSliderExits},
+};
 
-PathNode data_ov019_02112e24[86] = {
+PathNode sSnowSliderPathNodes[86] = {
     {(s16)0xeda4, 0x1964, (s16)0xe890},      {(s16)0xf338, 0x1842, (s16)0xe890},
     {(s16)0xf894, 0x172b, (s16)0xe890},      {(s16)0xfe7f, 0x1620, (s16)0xe890},
     {0x03d0, 0x1530, (s16)0xe890},           {0x09c4, 0x1423, (s16)0xe890},
@@ -251,35 +269,35 @@ PathNode data_ov019_02112e24[86] = {
     {(s16)0xe764, (s16)0xe9bc, (s16)0xe638}, {(s16)0xe50b, (s16)0xe9bc, (s16)0xe56a},
 };
 
-SimpleEntry data_ov019_02112bc0[1] = {
+SimpleEntry sSnowSliderArea0Star4SimpleObjects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-StandardEntry data_ov019_02112c28[1] = {
+StandardEntry sSnowSliderArea0Star4Objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-LevelRec data_ov019_02112c68 = {(struct CLPS_Block *)&data_ov019_02112d54,
-                                (struct ObjTable *)&data_ov019_02112ba8,
-                                0x07c4,
-                                0x07c2,
-                                0x07c5,
-                                0x07c6,
-                                (struct Area *)&data_ov019_02112bd0,
+LevelRec sSnowSliderLevelInfo = {(struct CLPS_Block *)&sSnowSliderClps,
+                                (struct ObjTable *)&sSnowSliderObjTable,
+                                ASSET_SNOW_SLIDER_ALL_BMD,
+                                ASSET_SNOW_SLIDER_KCL,
+                                ASSET_SNOW_SLIDER_ICG_BIN,
+                                ASSET_SNOW_SLIDER_ICL_BIN,
+                                (struct Area *)&sSnowSliderAreas,
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000000f};
 
-ObjTable data_ov019_02112ba0 = {0x000e, {0x00, 0x00}, (void *)&data_ov019_02112db4};
+ObjTable sSnowSliderArea0ObjTable = {0x000e, {0x00, 0x00}, (void *)&sSnowSliderArea0ObjSubTables};
 
-StandardEntry data_ov019_02112c08[1] = {
+StandardEntry sSnowSliderArea0Star2Objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-u16 data_ov019_02112b80[1] = {0x07c3};
+u16 sSnowSliderMinimapTiles[1] = {0x07c3};
 
-StandardEntry data_ov019_02112d04[5] = {
+StandardEntry sSnowSliderArea0Objects[5] = {
     {0x004c, (s16)0xeb4c, 0x1964, (s16)0xe700, (s16)0xffff, 0x0000, 0x0000, 0x0741},
     {0x0031, (s16)0xed40, 0x00ed, 0x0d48, 0x0000, 0x0000, 0x0000, 0x00f2},
     {0x001f, (s16)0xeab6, (s16)0xee9e, (s16)0xe69c, 0x0000, 0x0000, 0x0000, 0xff02},
@@ -287,17 +305,17 @@ StandardEntry data_ov019_02112d04[5] = {
     {0x0135, (s16)0xed6d, 0x06e4, (s16)0xfda1, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov019_02112c58[1] = {
+StandardEntry sSnowSliderArea0Star7Objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-SimpleEntry data_ov019_02112bb8[1] = {
+SimpleEntry sSnowSliderArea0Star7SimpleObjects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-SimpleEntry data_ov019_02112b98[1] = {
+SimpleEntry sSnowSliderArea0Star6SimpleObjects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-Area data_ov019_02112bd0[1] = {
-    {(struct ObjTable *)&data_ov019_02112ba0, (void *)0, 0, {0x00, 0x40, 0x1f}}};
+Area sSnowSliderAreas[1] = {
+    {(struct ObjTable *)&sSnowSliderArea0ObjTable, (void *)0, 0, {0x00, 0x40, 0x1f}}};

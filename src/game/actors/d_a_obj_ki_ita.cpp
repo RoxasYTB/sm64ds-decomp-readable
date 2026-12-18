@@ -9,7 +9,7 @@
  * daObjKi_Ita_c_classInit / g_profile_KI_ITA are reconstructed (RTTI
  * daObjKi_Ita_c, KI_ITA registry). Retail does not store those spellings.
  *
- * data_ov016_02114b8c is the model, collision and CLPS row between
+ * sKiItaResources is the model, collision and CLPS row between
  * this class's RTTI and type-name string.
  */
 
@@ -17,7 +17,7 @@
 #include "SpawnInfo.h"
 #include "SharedFilePtr.h"
 
-extern "C" daObjFloatBoard_c_Resources data_ov016_02114b8c;
+extern "C" daObjFloatBoard_c_Resources sKiItaResources;
 
 daObjKi_Ita_c *daObjKi_Ita_c_classInit() {
     return new daObjKi_Ita_c();
@@ -35,20 +35,26 @@ extern "C" SpawnInfo<daObjKi_Ita_c> g_profile_KI_ITA = {
 };
 
 int daObjKi_Ita_c::InitResources() {
-    return InitResourcesFrom(&data_ov016_02114b8c);
+    return InitResourcesFrom(&sKiItaResources);
 }
 
 /* Definitions stay after the last .text function so they do not insert
  * a function into the ROM-ascending run. Construction order is the model
  * handle, then the collision handle. */
-ModelFile data_ov016_02114e44(1601);
-ClsnFile data_ov016_02114e4c(1602);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjKi_Ita_c_AssetId {
+    ASSET_KI_ITA_BMD = 0x0641,
+    ASSET_KI_ITA_KCL = 0x0642
+};
 
-extern struct CLPS_Block data_ov016_02113bec;
-daObjFloatBoard_c_Resources data_ov016_02114b8c = {
-    &data_ov016_02114e44,
-    &data_ov016_02114e4c,
-    &data_ov016_02113bec,
+ModelFile gKiItaModelFile(ASSET_KI_ITA_BMD);
+ClsnFile gKiItaCollisionFile(ASSET_KI_ITA_KCL);
+
+extern struct CLPS_Block sObjKiItaClps;
+daObjFloatBoard_c_Resources sKiItaResources = {
+    &gKiItaModelFile,
+    &gKiItaCollisionFile,
+    &sObjKiItaClps,
 };
 
 /* CLPS property block for the floating plank: the 'CLPS' tag, the 8-byte

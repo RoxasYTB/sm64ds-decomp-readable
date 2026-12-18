@@ -16,7 +16,7 @@ struct daObjLava_c : dActor_c {
     u32 mEffectHandle; /* 0x0d4 -- live particle handle */
 
     /* Inline and first: out-of-line mwccarm emits D0 before D1; retail
-       has D1 at 0x020b6d28 below D0 at 0x020b6d4c. */
+       has D1 below D0. */
     virtual ~daObjLava_c() {}
     virtual s32 InitResources(); /* slot 0 */
     virtual s32 Behavior();      /* slot 6 */

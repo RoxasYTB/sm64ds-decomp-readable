@@ -96,7 +96,7 @@
       "evidence": "compiler emission of the class key function"
     },
     {
-      "symbol": "data_ov022_021140d4",
+      "symbol": "sFlUkiyukaResources",
       "address": "0x021140d4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -603,7 +603,7 @@
       "source": "0x021140dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211baec",
+      "symbol": "sFlUkiYukaClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211baec"
@@ -633,7 +633,7 @@
       "source": "0x021140e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bacc",
+      "symbol": "sFlShisoClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bacc"
@@ -1115,7 +1115,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     },
     {

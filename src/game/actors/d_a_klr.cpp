@@ -17,7 +17,7 @@
  *
  * What stays, and why:
  * - func_02012694 and Vec3_Add have no shared header, so
- *   they keep a local extern "C" block. data_ov079_02128300 / 021282f0 are
+ *   they keep a local extern "C" block. gKillerBodyModelFile / 021282f0 are
  *   the model handles, in overlay data this TU does not own.
  */
 
@@ -34,8 +34,8 @@
 
 struct BMD_File;
 
-extern ModelFile data_ov079_02128300;
-extern ModelFile data_ov079_021282f0;
+extern ModelFile gKillerBodyModelFile;
+extern ModelFile gKillerFaceModelFile;
 
 /* local extern: arm9 C helpers with no shared header yet. */
 void func_02012694(u32 id, const Vector3 *pos);
@@ -56,11 +56,11 @@ daKlr_c *daKlr_c_classInit() {
 }
 
 s32 daKlr_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov079_02128300);
-    dExtSimpleModel_c::LoadFile(data_ov079_021282f0);
-    if (mModel.SetFile((BMD_File *)data_ov079_02128300.filePtr, 1, -1) == 0)
+    dExtSimpleModel_c::LoadFile(gKillerBodyModelFile);
+    dExtSimpleModel_c::LoadFile(gKillerFaceModelFile);
+    if (mModel.SetFile((BMD_File *)gKillerBodyModelFile.filePtr, 1, -1) == 0)
         return 0;
-    if (mModel2.SetFile((BMD_File *)data_ov079_021282f0.filePtr, 1, -1) == 0)
+    if (mModel2.SetFile((BMD_File *)gKillerFaceModelFile.filePtr, 1, -1) == 0)
         return 0;
     if (mShadow.InitCylinder() == 0)
         return 0;
@@ -83,7 +83,7 @@ s32 daKlr_c::Behavior() {
     u32 which;
     u32 id;
 
-    func_0200f760(&mCylClsn);
+    MakeVanishLuigiWorkByPtr(&mCylClsn);
     UpdatePos(0);
 
     which = mState;
@@ -148,8 +148,8 @@ s32 daKlr_c::Render() {
 }
 
 s32 daKlr_c::CleanupResources() {
-    data_ov079_02128300.Release();
-    data_ov079_021282f0.Release();
+    gKillerBodyModelFile.Release();
+    gKillerFaceModelFile.Release();
     return 1;
 }
 
@@ -179,7 +179,7 @@ void daKlr_c::StateFly() {
         ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0x200);
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
-        func_0201267c(0xd4, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xd4, &this->mCamSpacePos);
         this->mCylClsn.flags &= ~1;
     }
     {

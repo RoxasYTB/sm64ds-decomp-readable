@@ -5,15 +5,16 @@
 #include "dGraph_c.h"
 
 /* One of dScene_c's ten direct children (see the census in dScene_c.h) --
- * the DS Multi-Play scene, per its own coinage (DSMT = "DS MulTi"). It had
+ * the main menu (save files A/B/C, VS, minigames, options). The class name
+ * is the ROM's own; what DSMT stands for is not known. It had
  * NO header under any name before this pass -- every one of its seven
  * resolvable vtable slots was blocked on it.
  *
  * BASE. dScene_c, confirmed independently two ways:
- *   - RTTI: dScDSMT_c's __si_class_type_info (ov007:0x02103278, name
- *     "dScDSMT_c" at 0x0210326c) names its single base dScene_c
+ *   - RTTI: dScDSMT_c's __si_class_type_info (name
+ *     "dScDSMT_c") names its single base dScene_c
  *     (build/rtti.json, tools/rtti_extract.py).
- *   - Vtable: _ZTV9dScDSMT_c (ov007:0x021032e8) is 18 slots, matching
+ *   - Vtable: _ZTV9dScDSMT_c is 18 slots, matching
  *     dScene_c's own 18 (tools/rtti_vtables.py --own dScDSMT_c). It
  *     overrides exactly seven of them -- 0, 3, 6, 9, 12, 16, 17 -- every
  *     other slot is still whatever dScene_c's own table holds there. This
@@ -46,7 +47,7 @@
  * constructor writes graphCallback_c's base-then-derived vptr pair at 0x50
  * and NOTHING ELSE below 0x54, and the 0x10 bytes from 0x54 are a
  * dFdDummy_c: `_ZN9dScDSMT_cD1Ev` calls `_ZN10dFdDummy_cD1Ev` at +0x54,
- * an arm_call relocation the ROM build checks (arm9 0x02017254; both D1 and
+ * an arm_call relocation the ROM build checks (both D1 and
  * D0 carry the call). tools/dtor_members.py recovers it; D1 and not D2, so
  * it is a member and not an inlined base. include/dFdDummy_c.h reached the
  * same placement from the other side -- its own construction note already

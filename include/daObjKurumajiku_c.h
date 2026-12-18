@@ -11,11 +11,11 @@
  * at its base; the tree named the base's base instead, so both descendants read
  * as direct dBgActor_c subclasses.
  *
- *   _ZTI17daObjKurumajiku_c  ov002 0x02109320-4 -> the record at 0x021092f8
- *   _ZTS17daObjKurumajiku_c  ov002 0x02109304   "17daObjKurumajiku_c"
- *   vtable                   ov002 0x02109320, 32 slots, same count as the base
+ * _ZTI17daObjKurumajiku_c _ZTV17daObjKurumajiku_c-4 -> the record
+ * _ZTS17daObjKurumajiku_c "17daObjKurumajiku_c"
+ * vtable _ZTV17daObjKurumajiku_c, 32 slots, same count as the base
  *   kind                     __si_class_type_info, ONE base, subobject offset 0
- *   base                     dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null.
  * Its own overrides are slots 6 (Behavior), 9 (Render), 16 (D1) and 17 (D0);
@@ -27,7 +27,7 @@
  * that derived from dBgActor_c directly would store two vptrs, not three.
  *
  * THE FOUR IDs AT 0x320 ARE THIS CLASS'S, not a descendant's. They are read by
- * `func_ov002_020b6b38`, which is THIS CLASS'S OWN Behavior (vtable slot 6, and
+ * daObjKurumajiku_c::Behavior, which is THIS CLASS'S OWN Behavior (vtable slot 6, and
  * it lives in ov002 with the class, not in either child's overlay). A method can
  * reach its own members and its ancestors', never a descendant's. Behavior walks
  * the four, looks each up with dActor_c::FindWithID and writes the actor's position
@@ -59,18 +59,18 @@ struct daObjKurumajiku_c : dBgActor_c {
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
        _ZN17daObjKurumajiku_cD1Ev (which does exist out of line, at ov002
-       0x020b6a3c, still under its func_ov002_ name). An out-of-line declaration
+       still under its func_ov002_ name). An out-of-line declaration
        here would make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjKurumajiku_c() {}
 
-    /* Slot 6, ov002 0x020b6b38 -- carries the four mounted actors around the
+    /* Slot 6, daObjKurumajiku_c::Behavior -- carries the four mounted actors around the
        axle. An override of the virtual fBase_c already declared, so it
        occupies a slot that exists rather than adding one, and no field moves.
        Spelled without `virtual` the way include/daObjFloatBoard_c.h spells its
        own slot-3 override: virtualness is inherited, and the destructor above
        stays the first virtual DECLARED in the class. */
     s32 Behavior();
-    s32 Render(); /* slot 9, ov002 0x020b6b10 -- mModel.Render(0) */
+    s32 Render(); /* slot 9, daObjKurumajiku_c::Render -- mModel.Render(0) */
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --
        there is no __cxa_pure_virtual in this image for it to point at -- so a zero

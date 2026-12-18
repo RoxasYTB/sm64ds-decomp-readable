@@ -1,4 +1,4 @@
-/* AutoloadCallback at 0x020049ec -- NitroSDK crt0's _start_AutoloadDoneCallback.
+/* AutoloadCallback -- NitroSDK crt0's _start_AutoloadDoneCallback.
  * do_autoload branches here once every autoload block is in place, with r0
  * pointing at the module params (BuildInfo). The SDK's default does nothing; a
  * program that needs to act at that point supplies its own. pret/pokediamond's

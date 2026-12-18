@@ -4,7 +4,7 @@
 #include "dActor_c.h"
 #include "dExtSimpleModel_c.h"
 
-/* Castle painting (profile C1_PEACH). ROM RTTI ov010:0x02112c24 names
+/* Castle painting (profile C1_PEACH). ROM RTTI _ZTI14daObjC1Peach_c names
  * daObjC1Peach_c as a direct dActor_c subclass. classInit allocates 0x128.
  * The typeinfo record points directly at dActor_c, and the 31-slot vtable
  * has the same extent as that base's table. */

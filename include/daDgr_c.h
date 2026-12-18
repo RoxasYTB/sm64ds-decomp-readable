@@ -9,13 +9,13 @@
 
 #include "dBgActor_c.h"
 
-/* Spindel (actor 163 DONGURU). RTTI ov025:0x02113730 names `7daDgr_c`.
- * g_profile_DONGURU (ov025:0x0211373c) is this class's registry descriptor.
+/* Spindel (actor 163 DONGURU). RTTI ov025 names `7daDgr_c`.
+ * g_profile_DONGURU is this class's registry descriptor.
  * overlay_actors lists SPINDEL(163) on ov021 because the actor is used in HMC;
  * the class TU is ov025. GRINDEL(162) on ov025 is daDkk_c (DONKAKU), not this
  * class. No pretty name is coined.
  *
- * BASE: dBgActor_c, direct. The RTTI edge (base_key ov002:0x021089ec, offset 0)
+ * BASE: dBgActor_c, direct. The RTTI edge (base_key ov002, offset 0)
  * agrees with the destructor: D1 stores exactly two vtables -- `_ZTV7daDgr_c`
  * then `_ZTV10dBgActor_c` -- one intermediate-free inlined base.
  *
@@ -73,7 +73,7 @@ struct daDgr_c : dBgActor_c {
 
     /* --- vtable, in ROM order. Do not reorder. ---
      * DECLARED INLINE, AND FIRST. This is measured against the cartridge, not
-     * a style choice: ov025 puts D1 at 0x021111a0 and D0 at 0x021111e4, i.e.
+     * a style choice: ov025 puts D1 and D0, i.e.
      * D1 BELOW D0, and carries no D2 at all. mwccarm 2004/b56 emits exactly
      * that pair, in exactly that order, only for a destructor defined in the
      * class body; the out-of-line form emits D2, D0, D1 plus a homeless D2 and

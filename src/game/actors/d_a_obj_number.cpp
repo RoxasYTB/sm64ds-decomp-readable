@@ -3,7 +3,7 @@
  * Object - floating score popup (NUMBER / 330)
  *
  * ov002/daObjNumber_c, one genuine translation unit, 8 functions,
- * .text 0x020f0894..0x020f0dd0. The class name is the cartridge's own
+ * The class name is the cartridge's own
  * (_ZTS13daObjNumber_c). Direct base dActor_c.
  *
  * mwccarm emits ordinary text in reverse source order, so the ROM-high
@@ -12,9 +12,9 @@
  *
  * What stays:
  * - gSilverNumberModelFile with gSNumberTextureSequenceFile (param1 bit
- *   4, the silver numbers), data_ov002_0210d9a8 with
+ *   4, the silver numbers), gNumberModelFile with
  *   gNumberTextureSequenceFile (the red ones): this TU consumes the four
- *   handles; ov002_handles.cpp owns them. data_ov002_0210d9a8 is named
+ *   handles; ov002_handles.cpp owns them. gNumberModelFile is named
  *   together with the player's handles, which share it.
  * - Particle::System::NewSimple(u32, const Vector3 &) is defined in this
  *   file, not in its header: Behavior's landing puff is its only user,
@@ -38,6 +38,11 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjNumber_c_ActorId {
+    ACTOR_STAR = 178,
+};
+
 inline void *Particle::System::NewSimple(u32 id, const Vector3 &pos) {
     return NewSimple(id, pos.x, pos.y, pos.z);
 }
@@ -45,11 +50,10 @@ inline void *Particle::System::NewSimple(u32 id, const Vector3 &pos) {
 extern TexSeqFile gSNumberTextureSequenceFile;
 extern ModelFile gSilverNumberModelFile;
 extern TexSeqFile gNumberTextureSequenceFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 
 extern u32 gNextActorUpdateMask;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjNumber_c through RTTI,
  * allocation size, vtable identity, and the OBJ_NUMBER registry profile;
@@ -57,7 +61,7 @@ extern u32 gNextActorUpdateMask;
  * preserved. Historical alias: Number_Spawn / daObjNumber_c_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x020f0d94 loads 336 = 0x150 -- the class's own size -- into
+ * daObjNumber_c_classInit loads 336 = 0x150 -- the class's own size -- into
  * fBase_c::operator new; dActor_c's C2, this class's vptr, dExtSimpleModel_c C1 at
  * +0xd4 and dExtAnmTexPat_c C1 at +0x124 are the implicit constructor. */
 daObjNumber_c *daObjNumber_c_classInit(void) {
@@ -76,7 +80,6 @@ extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::InitResources() {
     if (param1 & 0x10) {
         dExtAnmTexPat_c::LoadFile(gSNumberTextureSequenceFile);
@@ -90,10 +93,10 @@ s32 daObjNumber_c::InitResources() {
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
     } else {
         dExtAnmTexPat_c::LoadFile(gNumberTextureSequenceFile);
-        BMD_File *m = dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+        BMD_File *m = dExtSimpleModel_c::LoadFile(gNumberModelFile);
         if (mModel.SetFile(m, 1, 1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210d9a8.filePtr,
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gNumberModelFile.filePtr,
                                  *(BTP_File *)gNumberTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, 0x40000000, 0, 0);
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
@@ -112,7 +115,6 @@ s32 daObjNumber_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::Behavior() {
     Vector3 pos;
@@ -157,14 +159,13 @@ s32 daObjNumber_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::Render() {
     /* While gNextActorUpdateMask bit 0x4000000 is set, a power star (0xb2) of
        kind 6 at camera step 0x64 removes the popup. */
     if (gNextActorUpdateMask & 0x4000000) {
         daStar_c *a = 0;
         for (;;) {
-            if ((a = (daStar_c *)FindWithActorID(0xb2, a)) == 0)
+            if ((a = (daStar_c *)FindWithActorID(ACTOR_STAR, a)) == 0)
                 break;
             if (a->mKind == daStar_c::KIND_6 && a->mCamSeq == 0x64) {
                 MarkForDestruction();
@@ -184,22 +185,19 @@ s32 daObjNumber_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::CleanupResources() {
     if (param1 & 0x10) {
         gSilverNumberModelFile.Release();
         gSNumberTextureSequenceFile.Release();
     } else {
-        data_ov002_0210d9a8.Release();
+        gNumberModelFile.Release();
         gNumberTextureSequenceFile.Release();
     }
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* dActor_c::SpawnNumber's attach step (coined name; formerly
- * func_ov002_020f0918). Follows the owner by uniqueID, at this popup's
+/* dActor_c::SpawnNumber's attach step (coined name). Follows the owner by uniqueID, at this popup's
  * height above it. Returns this, which SpawnNumber hands back. */
 daObjNumber_c *daObjNumber_c::SetOwner(dActor_c *owner) {
     if (!owner)

@@ -1,9 +1,8 @@
 //cpp
 /* The Kuppa script interpreter: the cutscene sequencer behind the intro, the
  * castle-fall scene, the star-get camera moves, the ending flight and the
- * staff roll. One TU: arm9 .text 0x0200e494..0x0200f0bc, its static
- * initializer (.init 0x02073e6c), the scripts (.data 0x0208751c..0x0208a0e0)
- * and the state in .bss 0x0209b270..0x0209b2e4.
+ * staff roll. One TU: its .text, its static
+ * initializer, the scripts in .data and the state in .bss.
  *
  * A script is a run of variable-length command records, ended by a record
  * of size 0:
@@ -37,7 +36,7 @@
  * reproduces retail's .bss but not its .data, so the manifest places each
  * .data object at its retail address. The original order is not
  * recoverable. gRunningKuppaScript and gSavedKuppaScript are not here:
- * they sit in a second .bss run (0x0209fc48), apart from this file's
+ * they sit in a second .bss run, apart from this file's
  * other state, and one object cannot place a definition in two runs. By
  * link order that run is d_view.cpp's.
  *
@@ -88,7 +87,7 @@ void SetSoundMode(int mode);
 }
 int RunCameraCommand(dCamera_c *camera, u8 *command, int first, int last);
 #include "Message.h"
-void func_02011c8c();
+void RestoreSoundPlayerLimits();
 void CollectStarInLevel(s8 levelID, s32 starID);
 void DisableSoundPlayersForCredits();
 u8 GetStarCameraSetting(s32 star);
@@ -102,17 +101,17 @@ u32 gKuppaScriptPlayerIDs[4];
 u32 gDemoActorIDs[16];
 
 extern u8 gNumPlayers;                 /* NUM_PLAYERS */
-extern s8 data_0209f224;               /* STAR_OBTAINED_COPY */
+extern s8 gLastCollectedStarId;               /* STAR_OBTAINED_COPY */
 extern u8 gLocalPlayerId;              /* CURR_PLAYER_ID */
 extern u8 gGameMode;                   /* CURRENT_GAMEMODE */
 extern daPly_c *gPlayers[];            /* PLAYER_ARR */
 extern u32 gNextActorUpdateMask;       /* NEXT_ACTOR_UPDATE_FLAGS */
-extern dFdBrightness_c *data_0209d4b0; /* KS_FADER */
+extern dFdBrightness_c *gTransitionFader; /* KS_FADER */
 extern dFdBrightness_c *gSceneFader;   /* SCENE_FADER */
 extern u8 gMainScreenLayers;           /* TOP_SCREEN_RELATED */
-extern u8 data_0209d66c;               /* set to close the open message */
+extern u8 gMsgScriptCloseRequest;               /* set to close the open message */
 extern s8 gNextSublevel;               /* NEXT_LEVEL_ID */
-extern PadData data_020a0e58[];        /* BUTTON_INPUT_ARR, one per player */
+extern PadData gPadData[];        /* BUTTON_INPUT_ARR, one per player */
 extern dCamera_c *gCamera;             /* CAMERA */
 extern int gWaterfallSoundsDisabled[];
 
@@ -4589,7 +4588,7 @@ void KuppaScript::End() {
     if (script == sCutsceneIntroPeachLetter) {
         Sound::UnsetPlayerVoiceGroup();
     } else if (script == sCutsceneEndWaving) {
-        func_02011c8c();
+        RestoreSoundPlayerLimits();
         SetSoundMode(GetSoundMode());
     }
 
@@ -4640,7 +4639,7 @@ void KuppaScript::Process() {
             if (command == KS_SKIP_ON_INPUT) {
                 if (gSceneFader->IsBetweenStartAndEnd() == 0) {
                     u32 i = gActivePlayerSlot;
-                    if (data_020a0e58[i].pressed != 0 || IsTouchJustBegun(i)) {
+                    if (gPadData[i].pressed != 0 || IsTouchJustBegun(i)) {
                         dScene_c::StartSceneFade(1, 0, 0);
                         Sound::StopLoadedMusic_Layer1(0x3c);
                     }
@@ -4653,7 +4652,7 @@ void KuppaScript::Process() {
             } else if (command == KS_SOUND) {
                 Sound::Play2D(1, ReadUnalignedInt(s + 6));
             } else if (command == KS_SOUND_2) {
-                func_02012790(ReadUnalignedInt(s + 6));
+                Sound_PlayBank2_2D(ReadUnalignedInt(s + 6));
             } else if (command == KS_MESSAGE) {
                 if (first == frame) {
                     /* Message 0xd has a variant, 0x16, for a save that has
@@ -4664,7 +4663,7 @@ void KuppaScript::Process() {
                         first = 0x16;
                     Message::OpenMessage(first);
                 } else if (last == frame) {
-                    data_0209d66c = 1;
+                    gMsgScriptCloseRequest = 1;
                 }
             } else if (command == KS_LOAD_LEVEL) {
                 LoadLevelNoReturn((s8)s[6], s[7], (s8)s[8], 0);
@@ -4672,32 +4671,32 @@ void KuppaScript::Process() {
                 if (!IsCastleFallCutsceneRunning())
                     Sound::StopLoadedMusic_Layer1(0x3c);
                 dScene_c::SetAndStopColorFader();
-                data_0209d4b0 = 0;
+                gTransitionFader = 0;
             } else if (command == KS_WHITE_FADE_FORWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToStart();
                 f->color = 0x7fff;
                 f->SetForwardTime(14, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_WHITE_FADE_BACKWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToEnd();
                 f->color = 0x7fff;
                 f->SetBackwardTime(80, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_BLACK_FADE_FORWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToStart();
                 f->color = 0;
                 f->SetForwardTime(30, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_BLACK_FADE_BACKWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 gMainScreenLayers = DISPLAY_LAYER_OBJ;
                 f->SetToEnd();
                 f->color = 0;
                 f->SetBackwardTime(80, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_SCENE_FADE) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToEnd();
@@ -4742,7 +4741,7 @@ int KuppaScript::IsDanceRotateCutsceneRunning() {
  * reads it from the level's per-star nibbles. */
 void KuppaScript::StartDanceCutscene(s32 setting) {
     if (setting < 0)
-        setting = GetStarCameraSetting(data_0209f224);
+        setting = GetStarCameraSetting(gLastCollectedStarId);
     KuppaScript::Run(sDanceCutsceneTable[setting]);
 }
 

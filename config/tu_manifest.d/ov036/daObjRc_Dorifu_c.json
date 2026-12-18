@@ -122,78 +122,78 @@
       "evidence": "the class's spawn-registration profile (RcDorifuSpawnInfo), read directly from the ov036 overlay image via tools/modules.py: spawn=0x021120c8 (this TU's own daObjRc_Dorifu_c_classInit), behaviorPriority=0x7b, renderPriority=0xfd, flags=0, rangeOffsetY=0x500000, range=0x1000000, drawDistance=0x2000000, unk_18=0 -- the same field shape and two of the same range constants as sibling daObjKm1_Dorifu_c's StairsBdw_SpawnInfo and daObjRcCarpet_c's g_profile_RC_CARPET"
     },
     {
-      "symbol": "data_ov036_02113e88",
+      "symbol": "sRcDorifuResources",
       "address": "0x02113e88",
       "size": "0x3c",
-      "evidence": "the daObjDorifuResources[5] table InitResources/CleanupResources forward to daObjDorifu_c with, read directly from the ov036 overlay image via tools/modules.py: five 0xc-byte {SharedFilePtr*, SharedFilePtr*, CLPS_Block*} entries pointing into this overlay's own .bss/.data cells, the same shape as sibling daObjKm1_Dorifu_c's data_ov043_02112518"
+      "evidence": "the daObjDorifuResources[5] table InitResources/CleanupResources forward to daObjDorifu_c with, read directly from the ov036 overlay image via tools/modules.py: five 0xc-byte {SharedFilePtr*, SharedFilePtr*, CLPS_Block*} entries pointing into this overlay's own .bss/.data cells, the same shape as sibling daObjKm1_Dorifu_c's sKm1DorifuResources"
     }
   ],
   "bss": [
     {
-      "symbol": "data_ov036_021140d4",
+      "symbol": "gRcDorifu1CollisionFile",
       "address": "0x021140d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x69d; the dorifu table's second entry points at it"
     },
     {
-      "symbol": "data_ov036_021140dc",
+      "symbol": "gRcDorifu4CollisionFile",
       "address": "0x021140dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x6a3; the dorifu table's fifth entry points at it"
     },
     {
-      "symbol": "data_ov036_021140e4",
+      "symbol": "gRcDorifu2ModelFile",
       "address": "0x021140e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x69e; the dorifu table's third entry points at it"
     },
     {
-      "symbol": "data_ov036_021140ec",
+      "symbol": "gRcDorifu2CollisionFile",
       "address": "0x021140ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x69f; the dorifu table's third entry points at it"
     },
     {
-      "symbol": "data_ov036_021140f4",
+      "symbol": "gRcDorifu0CollisionFile",
       "address": "0x021140f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x69b; the dorifu table's first entry points at it"
     },
     {
-      "symbol": "data_ov036_021140fc",
+      "symbol": "gRcDorifu1ModelFile",
       "address": "0x021140fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x69c; the dorifu table's second entry points at it"
     },
     {
-      "symbol": "data_ov036_02114104",
+      "symbol": "gRcDorifu3ModelFile",
       "address": "0x02114104",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x6a0; the dorifu table's fourth entry points at it"
     },
     {
-      "symbol": "data_ov036_0211410c",
+      "symbol": "gRcDorifu4ModelFile",
       "address": "0x0211410c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x6a2; the dorifu table's fifth entry points at it"
     },
     {
-      "symbol": "data_ov036_02114114",
+      "symbol": "gRcDorifu3CollisionFile",
       "address": "0x02114114",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 0x6a1; the dorifu table's fourth entry points at it"
     },
     {
-      "symbol": "data_ov036_0211411c",
+      "symbol": "gRcDorifu0ModelFile",
       "address": "0x0211411c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -390,7 +390,7 @@
       "source": "0x02113ec0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112ae8",
+      "symbol": "sObjRcDorifuClps4",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112ae8"
@@ -400,7 +400,7 @@
       "source": "0x02113ebc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140dc",
+      "symbol": "gRcDorifu4CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140dc"
@@ -410,7 +410,7 @@
       "source": "0x02113eb8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_0211410c",
+      "symbol": "gRcDorifu4ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x0211410c"
@@ -420,7 +420,7 @@
       "source": "0x02113eb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112b88",
+      "symbol": "sObjRcDorifuClps3",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112b88"
@@ -430,7 +430,7 @@
       "source": "0x02113eb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02114114",
+      "symbol": "gRcDorifu3CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114114"
@@ -440,7 +440,7 @@
       "source": "0x02113eac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02114104",
+      "symbol": "gRcDorifu3ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114104"
@@ -450,7 +450,7 @@
       "source": "0x02113ea8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112a88",
+      "symbol": "sObjRcDorifuClps2",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112a88"
@@ -460,7 +460,7 @@
       "source": "0x02113ea4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140ec",
+      "symbol": "gRcDorifu2CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140ec"
@@ -470,7 +470,7 @@
       "source": "0x02113ea0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140e4",
+      "symbol": "gRcDorifu2ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140e4"
@@ -480,7 +480,7 @@
       "source": "0x02113e9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112c08",
+      "symbol": "sObjRcDorifuClps1",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112c08"
@@ -490,7 +490,7 @@
       "source": "0x02113e98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140d4",
+      "symbol": "gRcDorifu1CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140d4"
@@ -500,7 +500,7 @@
       "source": "0x02113e94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140fc",
+      "symbol": "gRcDorifu1ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140fc"
@@ -510,7 +510,7 @@
       "source": "0x02113e90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112be8",
+      "symbol": "sObjRcDorifuClps0",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112be8"
@@ -520,7 +520,7 @@
       "source": "0x02113e8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140f4",
+      "symbol": "gRcDorifu0CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140f4"
@@ -530,7 +530,7 @@
       "source": "0x02113e88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_0211411c",
+      "symbol": "gRcDorifu0ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x0211411c"
@@ -802,7 +802,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     },
     {
@@ -1070,7 +1070,7 @@
       "source": "0x021128c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_0211411c",
+      "symbol": "gRcDorifu0ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x0211411c"
@@ -1100,7 +1100,7 @@
       "source": "0x021128d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140fc",
+      "symbol": "gRcDorifu1ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140fc"
@@ -1120,7 +1120,7 @@
       "source": "0x021128e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140e4",
+      "symbol": "gRcDorifu2ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140e4"
@@ -1140,7 +1140,7 @@
       "source": "0x021128f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02114104",
+      "symbol": "gRcDorifu3ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114104"
@@ -1160,7 +1160,7 @@
       "source": "0x021128f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_0211410c",
+      "symbol": "gRcDorifu4ModelFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x0211410c"
@@ -1180,7 +1180,7 @@
       "source": "0x02112904",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140f4",
+      "symbol": "gRcDorifu0CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140f4"
@@ -1210,7 +1210,7 @@
       "source": "0x02112914",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140d4",
+      "symbol": "gRcDorifu1CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140d4"
@@ -1230,7 +1230,7 @@
       "source": "0x02112920",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140ec",
+      "symbol": "gRcDorifu2CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140ec"
@@ -1250,7 +1250,7 @@
       "source": "0x0211292c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02114114",
+      "symbol": "gRcDorifu3CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02114114"
@@ -1270,7 +1270,7 @@
       "source": "0x02112938",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_021140dc",
+      "symbol": "gRcDorifu4CollisionFile",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x021140dc"
@@ -1460,7 +1460,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112a88",
+            "section": ".data.sObjRcDorifuClps2",
             "original": [
               45
             ],
@@ -1469,7 +1469,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112ae8",
+            "section": ".data.sObjRcDorifuClps4",
             "original": [
               49
             ],
@@ -1478,7 +1478,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112b88",
+            "section": ".data.sObjRcDorifuClps3",
             "original": [
               46
             ],
@@ -1487,7 +1487,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112be8",
+            "section": ".data.sObjRcDorifuClps0",
             "original": [
               48
             ],
@@ -1496,7 +1496,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112c08",
+            "section": ".data.sObjRcDorifuClps1",
             "original": [
               47
             ],

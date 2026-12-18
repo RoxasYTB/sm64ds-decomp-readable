@@ -13,10 +13,10 @@
  * (ov027 base 0x021111a0, the `.text start:` on line 1 of
  * config/arm9/overlays/ov027/delinks.txt): the vtable object's preamble at
  * 0x02113928 is [offset-to-top 0, 0x021138b0], and the typeinfo record at
- * 0x021138b0 reads [0x0209a764, 0x021138c8, 0x021138bc] --
+ * 0x021138b0 reads [0x0209a764, 0x021138bc] --
  * _ZTVN3abi20__si_class_type_infoE (config/arm9/symbols.txt), a typeinfo name at
  * 0x021138c8 whose bytes are the string "12daIDonketu_c", and the base's record.
- * Following that base pointer gives "7daOts_c" at 0x021138a4, which is the name the
+ * Following that base pointer gives "7daOts_c", which is the name the
  * tree already uses for the parent.
  *
  * That rename is what makes the promotion to one translation unit possible at all:
@@ -24,11 +24,11 @@
  * word-compared against the cartridge and its key-function TU cannot declare a
  * verifiable compiler_only_output (tools/tubuild.py apply_compiler_only_policy).
  *
- *   _ZTS7daOts_c        ov027 0x021138a4   "7daOts_c"
- *   _ZTI12daIDonketu_c  ov027 0x021138b0
- *   _ZTI7daOts_c        ov027 0x021138bc
- *   _ZTS12daIDonketu_c  ov027 0x021138c8   "12daIDonketu_c"
- *   _ZTV12daIDonketu_c  ov027 0x02113930   (its record sits at V-4)
+ *   _ZTS7daOts_c        ov027   "7daOts_c"
+ *   _ZTI12daIDonketu_c  ov027
+ *   _ZTI7daOts_c        ov027
+ *   _ZTS12daIDonketu_c  ov027   "12daIDonketu_c"
+ *   _ZTV12daIDonketu_c  ov027   (its record sits at V-4)
  *   kind  __si_class_type_info, ONE base, subobject offset 0
  *
  * BOTH TYPEINFO RECORDS LIVE IN ov027, the leaf's and the base's, even though

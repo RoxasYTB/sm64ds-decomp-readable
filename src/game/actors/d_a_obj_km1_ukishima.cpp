@@ -1,11 +1,11 @@
 //cpp
 /* Production translation unit for ov043/daObjKm1_Ukishima_c, hand-curated.
- * 7 function(s), .text 0x021111a0..0x021113fc.
+ * 7 function(s).
  *
  * BitDW floating island of the KM1_UKISHIMA profile (DIAMOND_LIFT 135): a
  * dBgActor_c that drifts forward along its own yaw and turns a quarter
  * turn every 60 frames. ROM RTTI spells the class daObjKm1_Ukishima_c
- * (_ZTS at ov043 0x0211227c); _ZTI+8 at 0x02112270 points at
+ * _ZTI+8 points at
  * _ZTI10dBgActor_c. ov043 is daKpa_c in the Dark World.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
@@ -14,8 +14,8 @@
  * tools/rombuild.py refuses the object outright when the emitted order and the
  * ROM's disagree.
  *
- * What stays: data_ov043_021125e0 / 021125e8 are this overlay's KCL/BMD
- *   handles. data_ov043_02111c00 is the CLPS block in overlay .data this
+ * What stays: gKm1UkishimaCollisionFile / 021125e8 are this overlay's KCL/BMD
+ *   handles. sObjKm1UkishimaClps is the CLPS block in overlay .data this
  *   TU does not own.
  * What stays: inline destructor (out-of-line emits D0 before D1).
  */
@@ -35,13 +35,12 @@ enum d_a_obj_km1_ukishima_AssetId {
 struct KCL_File;
 struct CLPS_Block;
 
-extern ClsnFile data_ov043_021125e0;  /* the KCL  */
-extern ModelFile data_ov043_021125e8; /* the BMD  */
+extern ClsnFile gKm1UkishimaCollisionFile;  /* the KCL  */
+extern ModelFile gKm1UkishimaModelFile; /* the BMD  */
 
 /* The island's floor and wall pair. */
-extern CLPS_Block data_ov043_02111c00;
+extern CLPS_Block sObjKm1UkishimaClps;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjKm1_Ukishima_c through
    RTTI, allocation size, vtable identity, and the KM1_UKISHIMA registry
@@ -56,14 +55,13 @@ daObjKm1_Ukishima_c *daObjKm1_Ukishima_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov043_021125e8), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm1UkishimaModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov043_021125e0);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov043_02111c00);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gKm1UkishimaCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjKm1UkishimaClps);
 
     /* The mesh moves with the actor's velocity rather than its transform --
        the island slides, it does not carry a rotating platform's matrix. */
@@ -75,7 +73,6 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Behavior() {
     if (!DecIfAbove0_Byte(&mTurnTimer)) {
@@ -98,24 +95,21 @@ s32 daObjKm1_Ukishima_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov043_021125e8.Release();
-    data_ov043_021125e0.Release();
+    gKm1UkishimaModelFile.Release();
+    gKm1UkishimaCollisionFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjKm1_Ukishima_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
@@ -125,8 +119,8 @@ s32 daObjKm1_Ukishima_c::CleanupResources() {
 
 /* Source order is construction order: model file 1625, then the collision
  * file 1626. The compiler registers each destructor beside the object. */
-ModelFile data_ov043_021125e8(ASSET_KM1_UKISHIMA_BMD);
-ClsnFile data_ov043_021125e0(ASSET_KM1_UKISHIMA_KCL);
+ModelFile gKm1UkishimaModelFile(ASSET_KM1_UKISHIMA_BMD);
+ClsnFile gKm1UkishimaCollisionFile(ASSET_KM1_UKISHIMA_KCL);
 
 extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_KM1_UKISHIMA = {daObjKm1_Ukishima_c_classInit,
                                                                     135,

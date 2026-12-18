@@ -5,7 +5,7 @@
 
 /* An area-transition trigger box -- ov002/daChRoom_c.
  *
- * ROM RTTI at ov002 0x021085b8 names `10daChRoom_c`; its one base is
+ * ROM RTTI at ov002 names `10daChRoom_c`; its one base is
  * _ZTI8dActor_c. overlay_actors.md: VIRTUAL_DOOR(348). Ugly RTTI name is
  * final.
  *

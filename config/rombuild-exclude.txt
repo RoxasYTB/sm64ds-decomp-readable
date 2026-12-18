@@ -4,10 +4,10 @@
 # Lines starting with '#' are comments.
 
 # --- main: the 0x0206d9dc / 0x0206da28 secondary-entry-point cluster CAME OFF THIS LIST ---
-# func_0206ce90, func_0206cee0 and func_0206d868 arm_call 0x0206d9dc and 0x0206da28,
-# secondary entry points 0x10 bytes inside func_0206d9cc and func_0206da18. With no
+# Isd_UnlockCartridge, Isd_TryLockCartridge and func_0206d868 arm_call 0x0206d9dc and 0x0206da28,
+# secondary entry points 0x10 bytes inside DisableFiqGetPrevious and DisableIrqGetPrevious. With no
 # symbol there, dsd named them with local labels (.L_0206d9dc), which no other object can
-# import, so the whole run func_0206ce90..func_0206da18 used to stay in the gap.
+# import, so the whole run Isd_UnlockCartridge..DisableIrqGetPrevious used to stay in the gap.
 # config/arm9/symbols.txt now gives both addresses named label rows, the same shape as
 # the ITCM runtime's interior entries (_dadd_core, _dsub_core): _ZN3IRQ11SetFIQStateEb
 # and _ZN3IRQ11SetIRQStateEb, the names symbols/verified.tsv records. A label is not a

@@ -6,11 +6,11 @@
  * which is -1 modulo 0x36), a confirm that either fades to the picked level
  * or hands off to one of the two special entries, and a scrolling window,
  * gTitleListTop, that keeps the cursor on screen. Its startup use is not
- * established by these consumers. 11 functions,
- * .text 0x020ad660..0x020addfc: the seven dScene_c slots every direct child
+ * established by these consumers. 11 functions:
+ * the seven dScene_c slots every direct child
  * overrides (0, 3, 6, 9, 12, 16, 17 -- the class adds no new virtual), the
  * scroll helper TitleScrollLevelList, the factory dScTitle_c_classInit,
- * which abuts InitResources at 0x020adc10, and above it the two BG0 text
+ * which abuts InitResources, and above it the two BG0 text
  * writers only the scroll helper calls. D1/D0 are not written here: the
  * header's inline destructor plus the key function (InitResources) emits
  * them, D1 first, the ROM's order.
@@ -25,6 +25,9 @@
  */
 
 #include "dScTitle_c.h"
+#include "GameMode.h"
+#include "Sublevel.h"
+#include "ProfileId.h"
 #include "SpawnInfo.h"
 #include "decl_common.h"
 #include "Sound.h"
@@ -64,7 +67,7 @@ extern "C" {
  * ever read at [0]. */
 extern u32 gTitleCursor;
 extern dFdBrightness_c *gSceneFader;
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern u8 gGameMode;
 /* The scene-wide colour fader, dScene_c's dFdColor_c in
    src/game/stages/d_scene.cpp. */
@@ -85,27 +88,69 @@ struct TitleLevelEntry {
 };
 typedef char TitleLevelEntry_size_must_be_0x08[sizeof(TitleLevelEntry) == 0x08 ? 1 : -1];
 
+/* The two entries of the list that are not levels. */
+#define TITLE_ENTRY_MINIGAME (-1)
+#define TITLE_ENTRY_VS       (-2)
+/* sTitleLevelEntries' length: the 52 sublevels and the two entries above. */
+#define TITLE_LEVEL_COUNT 54
+
 /* Displayed strings retain their exact cartridge spelling. The compiler owns
  * the literal pool; the manifest binds its generated names to address labels. */
 extern const TitleLevelEntry sTitleLevelEntries[] = {
-    {"Test Map", 0, 0},        {"Main Castle Map", 1, 0}, {"Castle 1F", 2, 0},
-    {"Main Garden Map", 3, 0}, {"Castle B1", 4, 0},       {"Castle 2F", 5, 0},
-    {"BombHei Map", 6, 0},     {"Battan King Map", 7, 0}, {"Kaizoku Irie", 8, 0},
-    {"Kaizoku Ship", 9, 0},    {"Snow Mt", 10, 0},        {"Snow Slider", 11, 0},
-    {"Teresa House", 12, 0},   {"Cave", 13, 0},           {"Fire Land", 14, 0},
-    {"Fire Mt", 15, 0},        {"Desert Land", 16, 0},    {"Desert Py", 17, 0},
-    {"Water Land", 18, 0},     {"Snow Land", 19, 0},      {"Snow Kama", 20, 0},
-    {"Water City", 21, 0},     {"Hight Mt", 22, 0},       {"High Slider", 23, 0},
-    {"Tibi Deka D", 24, 0},    {"Tibi Deka T", 25, 0},    {"Tibi Deka In", 26, 0},
-    {"Clock Tower", 27, 0},    {"Rainbow Cruise", 28, 0}, {"Peach Slider Map", 29, 0},
-    {"Suisou", 30, 0},         {"Habatake", 31, 0},       {"Horisoko", 32, 0},
-    {"Metal Switch", 33, 0},   {"Rainbow Mario", 34, 0},  {"Koopa1 Map", 35, 0},
-    {"Koopa1 Boss", 36, 0},    {"Koopa2 Map", 37, 0},     {"Koopa2 Boss", 38, 0},
-    {"Koopa3 Map", 39, 0},     {"Koopa3 Boss", 40, 0},    {"Onimasu Test Map", 41, 0},
-    {"Vs Cross", 42, 0},       {"Vs Island", 43, 0},      {"Ex Mario Map", 44, 0},
-    {"Ex Mario Boss", 45, 0},  {"Ex Luigi Map", 46, 0},   {"Ex Luigi Boss", 47, 0},
-    {"Ex Wario Map", 48, 0},   {"Ex Wario Boss", 49, 0},  {"Play Room", 50, 0},
-    {"Vs Main", 51, 0},        {"VS Entry", -2, 0},       {"Mini Game", -1, 0},
+    {"Test Map", SUBLEVEL_TEST_MAP, 0},
+    {"Main Castle Map", SUBLEVEL_MAIN_CASTLE, 0},
+    {"Castle 1F", SUBLEVEL_CASTLE_1F, 0},
+    {"Main Garden Map", SUBLEVEL_MAIN_GARDEN, 0},
+    {"Castle B1", SUBLEVEL_CASTLE_B1, 0},
+    {"Castle 2F", SUBLEVEL_CASTLE_2F, 0},
+    {"BombHei Map", SUBLEVEL_BOMBHEI_MAP, 0},
+    {"Battan King Map", SUBLEVEL_BATTAN_KING_MAP, 0},
+    {"Kaizoku Irie", SUBLEVEL_KAIZOKU_IRIE, 0},
+    {"Kaizoku Ship", SUBLEVEL_KAIZOKU_SHIP, 0},
+    {"Snow Mt", SUBLEVEL_SNOW_MT, 0},
+    {"Snow Slider", SUBLEVEL_SNOW_SLIDER, 0},
+    {"Teresa House", SUBLEVEL_TERESA_HOUSE, 0},
+    {"Cave", SUBLEVEL_CAVE, 0},
+    {"Fire Land", SUBLEVEL_FIRE_LAND, 0},
+    {"Fire Mt", SUBLEVEL_FIRE_MT, 0},
+    {"Desert Land", SUBLEVEL_DESERT_LAND, 0},
+    {"Desert Py", SUBLEVEL_DESERT_PY, 0},
+    {"Water Land", SUBLEVEL_WATER_LAND, 0},
+    {"Snow Land", SUBLEVEL_SNOW_LAND, 0},
+    {"Snow Kama", SUBLEVEL_SNOW_KAMA, 0},
+    {"Water City", SUBLEVEL_WATER_CITY, 0},
+    {"Hight Mt", SUBLEVEL_HIGH_MT, 0},
+    {"High Slider", SUBLEVEL_HIGH_SLIDER, 0},
+    {"Tibi Deka D", SUBLEVEL_TIBI_DEKA_D, 0},
+    {"Tibi Deka T", SUBLEVEL_TIBI_DEKA_T, 0},
+    {"Tibi Deka In", SUBLEVEL_TIBI_DEKA_IN, 0},
+    {"Clock Tower", SUBLEVEL_CLOCK_TOWER, 0},
+    {"Rainbow Cruise", SUBLEVEL_RAINBOW_CRUISE, 0},
+    {"Peach Slider Map", SUBLEVEL_PEACH_SLIDER, 0},
+    {"Suisou", SUBLEVEL_SUISOU, 0},
+    {"Habatake", SUBLEVEL_HABATAKE, 0},
+    {"Horisoko", SUBLEVEL_HORISOKO, 0},
+    {"Metal Switch", SUBLEVEL_METAL_SWITCH, 0},
+    {"Rainbow Mario", SUBLEVEL_RAINBOW_MARIO, 0},
+    {"Koopa1 Map", SUBLEVEL_KOOPA1_MAP, 0},
+    {"Koopa1 Boss", SUBLEVEL_KOOPA1_BOSS, 0},
+    {"Koopa2 Map", SUBLEVEL_KOOPA2_MAP, 0},
+    {"Koopa2 Boss", SUBLEVEL_KOOPA2_BOSS, 0},
+    {"Koopa3 Map", SUBLEVEL_KOOPA3_MAP, 0},
+    {"Koopa3 Boss", SUBLEVEL_KOOPA3_BOSS, 0},
+    {"Onimasu Test Map", SUBLEVEL_TEST_MAP_B, 0},
+    {"Vs Cross", SUBLEVEL_VS_CROSS, 0},
+    {"Vs Island", SUBLEVEL_VS_ISLAND, 0},
+    {"Ex Mario Map", SUBLEVEL_EX_M_MAP, 0},
+    {"Ex Mario Boss", SUBLEVEL_EX_MARIO, 0},
+    {"Ex Luigi Map", SUBLEVEL_EX_L_MAP, 0},
+    {"Ex Luigi Boss", SUBLEVEL_EX_LUIGI, 0},
+    {"Ex Wario Map", SUBLEVEL_EX_W_MAP, 0},
+    {"Ex Wario Boss", SUBLEVEL_EX_WARIO, 0},
+    {"Play Room", SUBLEVEL_PLAYROOM, 0},
+    {"Vs Main", SUBLEVEL_VS_MAIN, 0},
+    {"VS Entry", TITLE_ENTRY_VS, 0},
+    {"Mini Game", TITLE_ENTRY_MINIGAME, 0},
 };
 }
 
@@ -120,7 +165,7 @@ static inline int IsTouchStarted() {
     return started;
 }
 
-/* [10] 0x020adcbc -- prints one row of the level list into the BG0 screen
+/* prints one row of the level list into the BG0 screen
  * map at (row, col): the level number in two digits (a blank for a leading
  * zero), a blank, the level's name from sTitleLevelEntries, then blanks out
  * to column 0x1d. Coined name. Called only from TitleScrollLevelList. Each
@@ -155,7 +200,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
     }
 }
 
-/* [9] 0x020adc74 -- copies a NUL-terminated string into the BG0 screen map
+/* copies a NUL-terminated string into the BG0 screen map
  * at (row, col), one tile per character. Called only from
  * TitleScrollLevelList, for the caption. Coined name. */
 void TitlePrintString(signed char *s, int row, int col) {
@@ -173,7 +218,7 @@ void TitlePrintString(signed char *s, int row, int col) {
  * Historical alias: func_ov003_020adc10.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x020adc10 loads 0x54 -- the class's own size -- into fBase_c::operator
+ * loads 0x54 -- the class's own size -- into fBase_c::operator
  * new; the inlined ctor runs fBase_c's C2, stores dBase_c then dScene_c's
  * vptrs, ORs pauseFlags 1 and 4 (dScene_c::dScene_c), then stores this
  * class's vptr. The null check is the one `new` itself emits. */
@@ -181,7 +226,7 @@ dScTitle_c *dScTitle_c_classInit(void) {
     return new dScTitle_c();
 }
 
-/* [7] 0x020ada9c -- vtable slot 0, KEY FUNCTION. Brings the 2D engines up
+/* vtable slot 0, KEY FUNCTION. Brings the 2D engines up
  * for the title screen: banks, graphics mode, BG0 char/palette and the OBJ
  * set, blanks the BG0 screen map, then seeds the scroll window from the
  * cursor and starts the title music. */
@@ -194,7 +239,7 @@ s32 dScTitle_c::InitResources() {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GXS_DispOn();
-    func_020233f4();
+    ClearDebugFontLoaded();
     G2_SetBG0Priority(0);
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
@@ -211,7 +256,7 @@ s32 dScTitle_c::InitResources() {
     }
     GX_LoadOBJ(gDebugLevelSelectArrowNcg, 0, 0x2000);
     GX_LoadOBJPltt(gFont2DNcl, 0, 0x200);
-    gMainScreenLayers = 0x11;
+    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
     gFrameStep = 2;
     this->TitleScrollLevelList();
@@ -223,65 +268,65 @@ s32 dScTitle_c::InitResources() {
     return 1;
 }
 
-/* [6] 0x020ada80 -- vtable slot 3. The title scene owns only its voice
+/* vtable slot 3. The title scene owns only its voice
  * group; releasing that is the whole teardown. */
 s32 dScTitle_c::CleanupResources() {
     Sound::UnsetPlayerVoiceGroup();
     return 1;
 }
 
-/* [5] 0x020ad814 -- vtable slot 6. Level-select cursor update: on confirm
+/* vtable slot 6. Level-select cursor update: on confirm
  * (A or START, or a new stylus touch) starts the scene fade / loads the
  * picked level from sTitleLevelEntries; otherwise D-pad up or down moves the
  * cursor one entry (up adds 0x35) with the repeat delay at mRepeatDelay,
  * wrapping the index modulo 0x36. */
 s32 dScTitle_c::Behavior() {
-    if (gSceneFader->IsAtStart() && ((data_020a0e58[0].pressed & 9) | IsTouchStarted()) != 0) {
+    if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & 9) | IsTouchStarted()) != 0) {
         u32 i;
         s8 t;
-        func_02012790(1);
+        Sound_PlayBank2_2D(1);
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
-        if (t == -1 || IsTouchStarted()) {
-            dScene_c::StartSceneFade(5, 0, 0);
+        if (t == TITLE_ENTRY_MINIGAME || IsTouchStarted()) {
+            dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
             Sound::StopLoadedMusic_Layer1(60);
-        } else if (t == -2) {
-            dScene_c::StartSceneFade(6, 0, 0);
+        } else if (t == TITLE_ENTRY_VS) {
+            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
             Sound::StopLoadedMusic_Layer1(60);
         } else {
-            gGameMode = 0;
+            gGameMode = GAME_MODE_ADVENTURE;
             LoadLevelNoReturn(t, sTitleLevelEntries[i].entranceID, 1, 0);
             SetPlayerGlobals();
             SetNumPlayers(1);
-            dScene_c::StartSceneFade(4, 0, 0);
-            gSceneColorFader.color = 0x7fff;
+            dScene_c::StartSceneFade(PROFILE_STAR_SELECT, 0, FADE_COLOR_BLACK);
+            gSceneColorFader.color = FADE_COLOR_WHITE;
         }
     } else {
-        u16 v = data_020a0e58[0].held;
+        u16 v = gPadData[0].held;
         if (v & 0x40) {
-            int h = data_020a0e58[0].pressed & 0x40;
+            int h = gPadData[0].pressed & 0x40;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
-                gTitleCursor += 53;
-                func_02012790(0);
+                gTitleCursor += TITLE_LEVEL_COUNT - 1;
+                Sound_PlayBank2_2D(0);
             }
         } else if (v & 0x80) {
-            int h = data_020a0e58[0].pressed & 0x80;
+            int h = gPadData[0].pressed & 0x80;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 1;
-                func_02012790(0);
+                Sound_PlayBank2_2D(0);
             }
         }
     }
 
-    gTitleCursor = gTitleCursor % 54;
+    gTitleCursor = gTitleCursor % TITLE_LEVEL_COUNT;
     DecIfAbove0_Short(&mRepeatDelay);
     this->TitleScrollLevelList();
     return 1;
 }
 
-/* [4] 0x020ad7a4 -- vtable slot 9. Real C++ method over the shared header;
+/* vtable slot 9. Real C++ method over the shared header;
  * this body never touches its own fields. */
 s32 dScTitle_c::Render() {
     OamTmp tmp;
@@ -296,11 +341,11 @@ s32 dScTitle_c::Render() {
     return 1;
 }
 
-/* [3] 0x020ad7a0 -- vtable slot 12. Nothing to unwind; the slot exists only
+/* vtable slot 12. Nothing to unwind; the slot exists only
  * so dScene_c's teardown has something to call. */
 void dScTitle_c::OnPendingDestroy() {}
 
-/* [2] 0x020ad6ec -- scrolls the level-list window so the cursor stays on
+/* scrolls the level-list window so the cursor stays on
  * screen: clamps the first shown entry, gTitleListTop, redraws the visible rows
  * through TitlePrintLevelRow, then repaints the caption. Coined name.
  * The body does not read this; both call sites still pass the receiver.
@@ -332,7 +377,7 @@ void dScTitle_c::TitleScrollLevelList() {
     TitlePrintString((signed char *)gBuildTimeString, 0, 0);
 }
 
-/* [1] [0] 0x020ad69c (D0) and 0x020ad660 (D1) -- neither is written here.
+/* D0 and D1: neither is written here.
  * The header's inline destructor is what emits the pair, D1 first, the
  * ROM's order (out of line mwccarm emits D2, D0, D1 plus a D2 the ROM never
  * carried). The key function is InitResources -- the first DECLARED

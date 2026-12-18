@@ -19,7 +19,7 @@
  *
  * Note: the BMD/KCL SharedFilePtrs and CLPS_Blocks keep their
  * data_ov036_* linker names. The CLPS words sit before this TU's claimed
- * .data (typeinfo at 0x02113e4c); the SharedFilePtrs are BSS.
+ * data (typeinfo); the SharedFilePtrs are BSS.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -41,26 +41,26 @@ enum d_a_obj_rc_dorifu_AssetId {
 
 /* The five drifting-stair collision blocks; each pairs a floor entry with a
    wall entry under it. */
-extern CLPS_Block data_ov036_02112a88;
+extern CLPS_Block sObjRcDorifuClps2;
 
-extern CLPS_Block data_ov036_02112b88;
+extern CLPS_Block sObjRcDorifuClps3;
 
-extern CLPS_Block data_ov036_02112c08;
+extern CLPS_Block sObjRcDorifuClps1;
 
-extern CLPS_Block data_ov036_02112be8;
+extern CLPS_Block sObjRcDorifuClps0;
 
-extern CLPS_Block data_ov036_02112ae8;
+extern CLPS_Block sObjRcDorifuClps4;
 
-extern ModelFile data_ov036_0211411c;
-extern ClsnFile data_ov036_021140f4;
-extern ModelFile data_ov036_021140fc;
-extern ClsnFile data_ov036_021140d4;
-extern ModelFile data_ov036_021140e4;
-extern ClsnFile data_ov036_021140ec;
-extern ModelFile data_ov036_02114104;
-extern ClsnFile data_ov036_02114114;
-extern ModelFile data_ov036_0211410c;
-extern ClsnFile data_ov036_021140dc;
+extern ModelFile gRcDorifu0ModelFile;
+extern ClsnFile gRcDorifu0CollisionFile;
+extern ModelFile gRcDorifu1ModelFile;
+extern ClsnFile gRcDorifu1CollisionFile;
+extern ModelFile gRcDorifu2ModelFile;
+extern ClsnFile gRcDorifu2CollisionFile;
+extern ModelFile gRcDorifu3ModelFile;
+extern ClsnFile gRcDorifu3CollisionFile;
+extern ModelFile gRcDorifu4ModelFile;
+extern ClsnFile gRcDorifu4CollisionFile;
 
 daObjRc_Dorifu_c *daObjRc_Dorifu_c_classInit() {
     return new daObjRc_Dorifu_c();
@@ -76,32 +76,32 @@ extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_RC_DORIFU = {
     0x02000000,
     0};
 
-daObjDorifuResources data_ov036_02113e88[5] = {
-    {&data_ov036_0211411c, &data_ov036_021140f4, &data_ov036_02112be8},
-    {&data_ov036_021140fc, &data_ov036_021140d4, &data_ov036_02112c08},
-    {&data_ov036_021140e4, &data_ov036_021140ec, &data_ov036_02112a88},
-    {&data_ov036_02114104, &data_ov036_02114114, &data_ov036_02112b88},
-    {&data_ov036_0211410c, &data_ov036_021140dc, &data_ov036_02112ae8}};
+daObjDorifuResources sRcDorifuResources[5] = {
+    {&gRcDorifu0ModelFile, &gRcDorifu0CollisionFile, &sObjRcDorifuClps0},
+    {&gRcDorifu1ModelFile, &gRcDorifu1CollisionFile, &sObjRcDorifuClps1},
+    {&gRcDorifu2ModelFile, &gRcDorifu2CollisionFile, &sObjRcDorifuClps2},
+    {&gRcDorifu3ModelFile, &gRcDorifu3CollisionFile, &sObjRcDorifuClps3},
+    {&gRcDorifu4ModelFile, &gRcDorifu4CollisionFile, &sObjRcDorifuClps4}};
 
 s32 daObjRc_Dorifu_c::InitResources() {
-    return daObjDorifu_c::InitResources(data_ov036_02113e88);
+    return daObjDorifu_c::InitResources(sRcDorifuResources);
 }
 
 s32 daObjRc_Dorifu_c::CleanupResources() {
-    return daObjDorifu_c::CleanupResources(data_ov036_02113e88);
+    return daObjDorifu_c::CleanupResources(sRcDorifuResources);
 }
 
 /* Static-init globals (was the handwritten __sinit_ov036_0211279c shard).
  * Definition order is the retail initializer's construction order: the five
  * model handles (files 1690/1692/1694/1696/1698), then the five collision
  * handles (files 1691/1693/1695/1697/1699). */
-ModelFile data_ov036_0211411c(ASSET_RC_DORIFU0_BMD);
-ModelFile data_ov036_021140fc(ASSET_RC_DORIFU1_BMD);
-ModelFile data_ov036_021140e4(ASSET_RC_DORIFU2_BMD);
-ModelFile data_ov036_02114104(ASSET_RC_DORIFU3_BMD);
-ModelFile data_ov036_0211410c(ASSET_RC_DORIFU4_BMD);
-ClsnFile data_ov036_021140f4(ASSET_RC_DORIFU0_KCL);
-ClsnFile data_ov036_021140d4(ASSET_RC_DORIFU1_KCL);
-ClsnFile data_ov036_021140ec(ASSET_RC_DORIFU2_KCL);
-ClsnFile data_ov036_02114114(ASSET_RC_DORIFU3_KCL);
-ClsnFile data_ov036_021140dc(ASSET_RC_DORIFU4_KCL);
+ModelFile gRcDorifu0ModelFile(ASSET_RC_DORIFU0_BMD);
+ModelFile gRcDorifu1ModelFile(ASSET_RC_DORIFU1_BMD);
+ModelFile gRcDorifu2ModelFile(ASSET_RC_DORIFU2_BMD);
+ModelFile gRcDorifu3ModelFile(ASSET_RC_DORIFU3_BMD);
+ModelFile gRcDorifu4ModelFile(ASSET_RC_DORIFU4_BMD);
+ClsnFile gRcDorifu0CollisionFile(ASSET_RC_DORIFU0_KCL);
+ClsnFile gRcDorifu1CollisionFile(ASSET_RC_DORIFU1_KCL);
+ClsnFile gRcDorifu2CollisionFile(ASSET_RC_DORIFU2_KCL);
+ClsnFile gRcDorifu3CollisionFile(ASSET_RC_DORIFU3_KCL);
+ClsnFile gRcDorifu4CollisionFile(ASSET_RC_DORIFU4_KCL);

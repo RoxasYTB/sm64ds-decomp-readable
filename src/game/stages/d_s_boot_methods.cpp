@@ -1,19 +1,21 @@
 //cpp
 /* leftovers:
  * - Source order stays highest address first.
- * - UpdateButtonPalettes (0x02005348) is a coined name. It is a
+ * - UpdateButtonPalettes is a coined name. It is a
  *   dScBoot_c method: Behavior is its only caller, and the body reads
  *   mSelectedButton and mButtonFlashTimer.
  * - The destructor pair and dScBoot_c_classInit live in src/game/stages/d_s_boot.cpp.
  *
  * dScBoot_c, the title screen. fBase_c, dBase_c, dScene_c, then this
- * leaf. .text 0x02005324..0x02005d94 is the button redraw, Behavior
+ * leaf. The file holds the button redraw, Behavior
  * and InitResources.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 
 #include "dScBoot_c.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx.h"
@@ -33,12 +35,26 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "private/controller_input.h"
 #include "nitro/pad/pad.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum BootFileId {
+    FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN = 0x9803,
+    FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
+    FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN = 0xa00d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN = 0xa40d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN = 0xa80d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN = 0xac0d,
+    FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN = 0xb00d,
+};
+
 extern "C" {
 extern dFdBrightness_c *gSceneFader;
 /* Whether the boot job InitResources starts has finished. d_s_boot's own
    .bss; only InitResources and Behavior read it. */
 extern u8 sBootJobDone;
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern int gFrameStep;
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
@@ -62,15 +78,15 @@ enum BootMenuState {
     STATE_POST_ERASE_WAIT = 7
 };
 
-/* dScBoot_c::InitResources -- vtable slot 0, arm9 0x02005a58.
+/* dScBoot_c::InitResources -- vtable slot 0.
  *
  * The very first thing the game draws. It hands the four VRAM banks to
  * BG/OBJ on both screens, brings up a text-mode main BG and three sub BGs,
- * decompresses the same 0x020918c4 tile set into both screens' character
- * memory with the 0x020914e0 palette, starts the boot countdown at 0x3c
- * frames, and starts the background job func_0201a244(func_0201a2f8, ...).
+ * decompresses the same tile set into both screens' character
+ * memory with the palette, starts the boot countdown at 0x3c
+ * frames, and starts the background job AsyncJob_Start(RunBootJob, ...).
  * Its return value, 1 when the job already ran synchronously, seeds
- * sBootJobDone; Behavior polls func_0201a1bc until the job has finished and
+ * sBootJobDone; Behavior polls AsyncJob_IsDone until the job has finished and
  * then loads the message text.
  *
  * The register writes use include/nitro/hw/registers.h's names (DISPCNT,
@@ -132,7 +148,7 @@ s32 dScBoot_c::InitResources() {
     DecompressLZ16(&data_02091570, G2S_GetBG2ScrPtr());
 
     gMainScreenLayers = DISPLAY_LAYER_BG0;
-    gSubScreenLayers = 4;
+    gSubScreenLayers = DISPLAY_LAYER_BG2;
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2);
 
@@ -141,11 +157,11 @@ s32 dScBoot_c::InitResources() {
     mButtonFlashTimer = 0;
     mInputLockTimer = 0;
     gFrameStep = 1;
-    func_020233f4();
+    ClearDebugFontLoaded();
 
     gSceneColorFader.color = 0x7fff;
     Sound::Play2D(4, 0);
-    sBootJobDone = func_0201a244(func_0201a2f8, 0, 0xf, 0, 0x1000);
+    sBootJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
     return 1;
 }
 
@@ -161,11 +177,11 @@ s32 dScBoot_c::Behavior() {
     int frameStep;
 
     frameStep = gFrameStep;
-    keysHeld = data_020a0e58[gActivePlayerSlot].held;
-    keysPressed = data_020a0e58[gActivePlayerSlot].pressed;
+    keysHeld = gPadData[gActivePlayerSlot].held;
+    keysPressed = gPadData[gActivePlayerSlot].pressed;
 
     if (sBootJobDone == 0) {
-        sBootJobDone = func_0201a1bc();
+        sBootJobDone = AsyncJob_IsDone();
         if (sBootJobDone == 0) {
             if (mFadeTimer > frameStep * 2) {
                 mFadeTimer -= frameStep;
@@ -193,38 +209,40 @@ s32 dScBoot_c::Behavior() {
             if (mFadeTimer != 0) {
                 mFadeTimer -= frameStep;
                 if (mFadeTimer == 0) {
-                    StartSceneFade(func_0203da3c() != 0 ? 6 : 1, 0, 0);
+                    StartSceneFade(Link_GetMode() != 0 ? PROFILE_ENTRY : PROFILE_DSMT, 0,
+                                   FADE_COLOR_BLACK);
                 } else if (mState == STATE_BOOT_WAIT &&
                            keysHeld == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y |
                                         PAD_BUTTON_L | PAD_BUTTON_R)) {
                     u16 langFileID;
                     void *palette;
 
-                    if (GetOwnerLanguage() == 5) {
-                        langFileID = 0xb00d;
-                    } else if (GetOwnerLanguage() == 4) {
-                        langFileID = 0xac0d;
-                    } else if (GetOwnerLanguage() == 3) {
-                        langFileID = 0xa80d;
-                    } else if (GetOwnerLanguage() == 2) {
-                        langFileID = 0xa40d;
+                    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN;
+                    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN;
+                    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN;
+                    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN;
                     } else {
-                        langFileID = 0xa00d;
+                        langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN;
                     }
                     LoadCompressedFileAt(langFileID, G2S_GetBG1CharPtr());
-                    palette = LoadFile(0x9807);
+                    palette = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
                     GXS_LoadBGPltt(palette, 0, 0x1c0);
                     Deallocate(palette);
                     LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN,
                                          G2S_GetBG1ScrPtr());
-                    LoadCompressedFileAt(0x9803, (char *)G2S_GetBG1ScrPtr() + 0x800);
+                    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN,
+                                         (char *)G2S_GetBG1ScrPtr() + 0x800);
                     Message::DisplayBootConfirmText(0x29a);
                     mSelectedButton = 1;
                     UpdateButtonPalettes();
                     SetSubBg0Offset(0, 0);
                     SetSubBg1Offset(0, 0);
-                    gSubScreenLayers |= 3;
-                    gSubScreenLayers &= ~4;
+                    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+                    gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
                     mState = STATE_CONFIRM_ERASE;
                 }
             }
@@ -255,7 +273,7 @@ s32 dScBoot_c::Behavior() {
                     }
                     mSelectedButton = 0;
                     UpdateButtonPalettes();
-                    func_02012790(0);
+                    Sound_PlayBank2_2D(0);
                     if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 80 &&
                         (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
                         mInputLockTimer = 32;
@@ -282,7 +300,7 @@ s32 dScBoot_c::Behavior() {
                         }
                         mSelectedButton = 1;
                         UpdateButtonPalettes();
-                        func_02012790(0);
+                        Sound_PlayBank2_2D(0);
                         if ((u8)(gTouchInfo[gActivePlayerSlot].x - 136) < 80) {
                             if ((u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
                                 mInputLockTimer = 32;
@@ -293,7 +311,7 @@ s32 dScBoot_c::Behavior() {
                         mButtonFlashTimer = 16;
                         mInputLockTimer = 32;
                         UpdateButtonPalettes();
-                        func_02012790(0);
+                        Sound_PlayBank2_2D(0);
                         if (mSelectedButton == 0) {
                             if (mState == STATE_CONFIRM_ERASE) {
                                 mState = STATE_OPEN_FINAL_CONFIRM;
@@ -336,8 +354,8 @@ s32 dScBoot_c::Behavior() {
                 if (eraseFramesLeft == 60) {
                     Message::DisplaySaveStatusText(0x29d);
                 } else if (eraseFramesLeft == 0) {
-                    gSubScreenLayers &= ~3;
-                    gSubScreenLayers |= 4;
+                    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+                    gSubScreenLayers |= DISPLAY_LAYER_BG2;
                     mFadeTimer = 60;
                     mState = STATE_POST_ERASE_WAIT;
                 }
@@ -345,8 +363,8 @@ s32 dScBoot_c::Behavior() {
             break;
 
         case STATE_CANCEL_ERASE:
-            gSubScreenLayers &= ~3;
-            gSubScreenLayers |= 4;
+            gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+            gSubScreenLayers |= DISPLAY_LAYER_BG2;
             mFadeTimer = 60;
             mState = STATE_BOOT_WAIT;
             break;
@@ -375,12 +393,12 @@ void dScBoot_c::UpdateButtonPalettes() {
     }
 }
 
-/* Absorbed from the retired arm9 helper func_02005324
- * (arm9 0x02005324..0x02005348): pre-talk camera backup plus event-flag
+/* Absorbed from the retired arm9 helper PrepareCameraForTalk:
+ * pre-talk camera backup plus event-flag
  * setup, returns 1. Defined last because this file emits .text in reverse
  * source order, so the lead body lands at the run's left edge. The camera
  * calls are spelled as the members they are (dCamera_c.h). */
-int func_02005324(void *p) {
+int PrepareCameraForTalk(void *p) {
     ((dCamera_c *)p)->SaveCameraStateBeforeTalk();
     ((dCamera_c *)p)->SetMode(0x19);
     return 1;

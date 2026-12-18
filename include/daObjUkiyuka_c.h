@@ -13,11 +13,10 @@
  * regenerate line is gone with the generated body: that tool deletes only files
  * that still carry it, and this one is hand-written now.
  *
- *   _ZTI14daObjUkiyuka_c  ov002 0x02109104
- *   _ZTS14daObjUkiyuka_c  ov002 0x02109110   "14daObjUkiyuka_c"
- *   vtable                ov002 0x0210912c, 32 slots, same count as the base
+ * _ZTS14daObjUkiyuka_c "14daObjUkiyuka_c"
+ * vtable _ZTV14daObjUkiyuka_c, 32 slots, same count as the base
  *   kind                  __si_class_type_info, ONE base, subobject offset 0
- *   base                  dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null. Its
  * own overrides are slots 6 (Behavior), 9 (Render), 16 (D1) and 17 (D0).
@@ -27,7 +26,7 @@
  * the same class with different parameters) and daObjKm2_Ukishima_c
  * (historical alias FloatingFloorBfs).
  *
- * FOUR FIELDS, all of them read by this class's own Behavior, ov002 0x020b6494
+ * FOUR FIELDS, all of them read by this class's own Behavior, daObjUkiyuka_c::Behavior
  * -- now `_ZN14daObjUkiyuka_c8BehaviorEv`:
  *
  *   0x320  the rest height. Behavior compares mPos.y against it
@@ -68,7 +67,7 @@ struct daObjUkiyuka_c : dBgActor_c {
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
        _ZN14daObjUkiyuka_cD1Ev (which does exist out of line, at ov002
-       0x020b63e0). An out-of-line declaration
+       ). An out-of-line declaration
        here would make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjUkiyuka_c() {}
 
@@ -86,7 +85,7 @@ struct daObjUkiyuka_c : dBgActor_c {
        function before eligible.py and rombuild.py judge it -- checked on this
        file, not assumed. */
     s32 Behavior();
-    s32 Render(); /* slot 9, ov002 0x020b646c -- mModel.Render(0) */
+    s32 Render(); /* slot 9, daObjUkiyuka_c::Render -- mModel.Render(0) */
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.
        mwccarm lays down a bare 0x00000000 with no relocation for a pure virtual --
        there is no __cxa_pure_virtual in this image for it to point at -- so a zero

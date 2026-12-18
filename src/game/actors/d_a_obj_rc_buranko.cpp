@@ -1,19 +1,19 @@
 //cpp
 /* Production translation unit for ov036/daObjRcBuranko_c, hand-curated.
- * 8 function(s), .text 0x021111a0..0x02111444.
+ * 8 function(s).
  *
  * The Rainbow Ride swinging platform (profile RC_BURANKO, SWINGING_PLATFORM
  * 127): a mesh collider hung like a pendulum, tipped 0x2000 to one side at
  * spawn and swinging back and forth about its Z axis forever.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  ov036 0x02113a60  "16daObjRcBuranko_c"
- *   _ZTI  ov036 0x02113a54  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (ov002 0x021089ec), so the DIRECT base is
+ * _ZTS _ZTS16daObjRcBuranko_c "16daObjRcBuranko_c"
+ * _ZTI _ZTI16daObjRcBuranko_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ * so the DIRECT base is
  *                           dBgActor_c and nothing else.
- *   _ZTV  ov036 0x02113a98  the ADDRESS POINT itself: V-8 is a zero
+ * _ZTV _ZTV16daObjRcBuranko_c the ADDRESS POINT itself: V-8 is a zero
  *                           offset-to-top, V-4 is &_ZTI, V+0 is slot 0
- *                           (InitResources, 0x0211137c). The vptr store is
+ * (InitResources, daObjRcBuranko_c::InitResources). The vptr store is
  *                           addend-0 against this symbol.
  *   size  0x320             daObjRcBuranko_c_classInit's own literal (800),
  *                           the same 0x320 dBgActor_c already rounds up to:
@@ -23,7 +23,7 @@
  *
  * Only slots 0, 3, 6, 9, 16 and 17 of the cartridge's 32-word table point
  * inside ov036; every other slot still holds dBgActor_c's arm9 word, including
- * slot 31 (Kill, 0x020ee55c), so nothing else is overridden.
+ * slot 31 (Kill), so nothing else is overridden.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
  * emits one .text section per function in the REVERSE of source order, so the
@@ -35,8 +35,8 @@
  *
  * What stays: Matrix4x3_FromRotationXYZExt has no shared header; declared
  *   locally like every other caller.
- * What stays: data_ov036_02114020 / 02114028 are this overlay's KCL/BMD
- *   handles; data_ov036_02112b68 is the CLPS block. This TU consumes them,
+ * What stays: gRcBurankoCollisionFile / 02114028 are this overlay's KCL/BMD
+ *   handles; sObjRcBurankoClps is the CLPS block. This TU consumes them,
  *   overlay .bss/.data owns them.
  * What stays: g_profile_RC_BURANKO lives outside this TU (S14).
  */
@@ -51,11 +51,10 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 #include "math/MtxStack.h"
 
 struct KCL_File;
-extern ClsnFile data_ov036_02114020;  /* the collision KCL  */
-extern ModelFile data_ov036_02114028; /* the platform's BMD */
-extern CLPS_Block data_ov036_02112b68;
+extern ClsnFile gRcBurankoCollisionFile;  /* the collision KCL  */
+extern ModelFile gRcBurankoModelFile; /* the platform's BMD */
+extern CLPS_Block sObjRcBurankoClps;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjRcBuranko_c through
    RTTI, allocation size, vtable identity, and the RC_BURANKO registry profile;
@@ -66,9 +65,8 @@ daObjRcBuranko_c *daObjRcBuranko_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov036_02114028), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gRcBurankoModelFile), 1, -1);
 
     /* The pendulum starts a quarter of the way over, not hanging straight
        down, so it is already moving on the frame the player first sees it. */
@@ -76,8 +74,8 @@ int daObjRcBuranko_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov036_02114020);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov036_02112b68);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gRcBurankoCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjRcBurankoClps);
 
     /* A rider is carried by the collider's whole transform, not by a position
        and a pair of angles: the platform tilts underfoot as it swings. */
@@ -86,7 +84,6 @@ int daObjRcBuranko_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::Behavior() {
     /* The whole pendulum is these four lines: a constant 4-unit acceleration
@@ -107,24 +104,21 @@ int daObjRcBuranko_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov036_02114028.Release();
-    data_ov036_02114020.Release();
+    gRcBurankoModelFile.Release();
+    gRcBurankoCollisionFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Private "put the model where the actor is" helper: rebuilds mModel.mat4x3
  * from the actor's three angles, then writes the actor position >> 3 into
@@ -137,7 +131,6 @@ void daObjRcBuranko_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjRcBuranko_c.h and declared FIRST. Two measurements force that:
@@ -158,5 +151,5 @@ void daObjRcBuranko_c::UpdateModelMatrix() {
 
 /* Source order is construction order: model file 1685, then the collision
  * file 1686. The compiler registers each destructor beside the object. */
-ModelFile data_ov036_02114028(ASSET_RC_BURANKO_BMD);
-ClsnFile data_ov036_02114020(ASSET_RC_BURANKO_KCL);
+ModelFile gRcBurankoModelFile(ASSET_RC_BURANKO_BMD);
+ClsnFile gRcBurankoCollisionFile(ASSET_RC_BURANKO_KCL);

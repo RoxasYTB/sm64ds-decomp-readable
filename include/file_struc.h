@@ -4,7 +4,7 @@
 #include "types.h"
 
 /*
- * MSL's file_struc.h: the FILE of the __files table (0x0209a330) and the
+ * MSL's file_struc.h: the FILE of the __files table and the
  * proc types of its read/write/close_proc. The console procs
  * (src/lib/runtime/semihosted_console_io.c) are
  * three of those procs; fflush, __flush_all, __flush_buffer and

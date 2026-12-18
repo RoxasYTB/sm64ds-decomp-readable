@@ -107,14 +107,14 @@ _ZTI16daKing_Donketu_c kind:data(any) addr:0x0212304c
 _ZTS16daKing_Donketu_c kind:data(any) addr:0x02123058
 g_profile_KING_DONKETU kind:data(any) addr:0x0212306c ambiguous
 _ZTV16daKing_Donketu_c kind:data(any) addr:0x02123090
-data_ov073_0212310c kind:data(any) addr:0x0212310c
-data_ov073_02123114 kind:data(any) addr:0x02123114
-data_ov073_0212311c kind:data(any) addr:0x0212311c
-data_ov073_02123124 kind:data(any) addr:0x02123124
-data_ov073_0212312c kind:data(any) addr:0x0212312c
-data_ov073_02123134 kind:data(any) addr:0x02123134
-data_ov073_0212313c kind:data(any) addr:0x0212313c
-data_ov073_02123144 kind:data(any) addr:0x02123144
+sEwbIceStateSinkUpdatePmf kind:data(any) addr:0x0212310c
+sEwbIceStateArenaEnterPmf kind:data(any) addr:0x02123114
+sEwbIceStateSinkEnterPmf kind:data(any) addr:0x0212311c
+sEwbIceStateArenaUpdatePmf kind:data(any) addr:0x02123124
+sEwbIceStateReportUpdatePmf kind:data(any) addr:0x0212312c
+sEwbIceStateReportEnterPmf kind:data(any) addr:0x02123134
+sEwbIceStateSettledUpdatePmf kind:data(any) addr:0x0212313c
+sEwbIceStateSettledEnterPmf kind:data(any) addr:0x02123144
 _ZTI13daObjEwbIce_c kind:data(any) addr:0x0212314c
 _ZTS13daObjEwbIce_c kind:data(any) addr:0x02123158
 g_profile_EWB_ICE_A kind:data(any) addr:0x02123168 ambiguous
@@ -157,8 +157,8 @@ sDefeatCutscene2State kind:bss addr:0x021233e0
 sDefeatFallState kind:bss addr:0x021233f0
 sFirstWaypointHopState kind:bss addr:0x02123400
 sDefeatCutscene3State kind:bss addr:0x02123410
-data_ov073_02123420 kind:bss addr:0x02123420
-data_ov073_02123424 kind:bss addr:0x02123424
+sEwbIceCSpawnCount kind:bss addr:0x02123420
+sEwbIceBSpawnCount kind:bss addr:0x02123424
 gEwbIceAModelFile kind:bss addr:0x02123428
 gEwbIceBModelFile kind:bss addr:0x02123430
 gEwbIceCCollisionFile kind:bss addr:0x02123438
@@ -171,7 +171,7 @@ gEwbIceBCollisionFile kind:bss addr:0x02123450
 @576 kind:bss addr:0x0212347c
 @577 kind:bss addr:0x02123488
 @574 kind:bss addr:0x02123494
-data_ov073_021234a0 kind:bss addr:0x021234a0
-data_ov073_021234b0 kind:bss addr:0x021234b0
-data_ov073_021234c0 kind:bss addr:0x021234c0
-data_ov073_021234d0 kind:bss addr:0x021234d0
+sEwbIceSettledState kind:bss addr:0x021234a0
+sEwbIceReportState kind:bss addr:0x021234b0
+sEwbIceSinkState kind:bss addr:0x021234c0
+sEwbIceArenaState kind:bss addr:0x021234d0

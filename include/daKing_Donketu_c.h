@@ -13,8 +13,8 @@
 
 /* Chief Chilly (KING_DONKETU 218) -- ov073/daKing_Donketu_c.
  *
- * RTTI ov073:0x02123058 is the length-prefixed string 16daKing_Donketu_c;
- * _ZTI16daKing_Donketu_c at 0x0212304c points its name word there and its
+ * RTTI ov073 is the length-prefixed string 16daKing_Donketu_c;
+ * _ZTI16daKing_Donketu_c points its name word there and its
  * base at dEnemyBase_c. The tree used to carry this class under the coined
  * English name ChiefChilly. Factory allocates 0x504.
  *

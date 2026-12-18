@@ -8,7 +8,7 @@
 /* The orange-ball billboard (profile KB1_BILLBOARD / ORANGE_BALL_BILLBOARD(301)).
  *
  * ROM-proven class identity: _ZTI19daObjKb1Billboard_c and
- * _ZTS19daObjKb1Billboard_c at ov044:0x021115bc/0x021115c8. Direct dActor_c
+ * _ZTS19daObjKb1Billboard_c. Direct dActor_c
  * subclass. Factory allocates 0x124: the 0xd4-byte dActor_c, then
  * dExtSimpleModel_c at 0xd4.
  */

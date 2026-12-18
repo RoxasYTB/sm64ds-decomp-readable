@@ -10,7 +10,7 @@
  * 0x584/0x588/0x58c).
  *
  * THE BASE IS dBgActor_c, and the destructor says so outright. _ZN15daObjTatefuda_cD1Ev
- * (ov002 0x020badd0) stores exactly two vtables -- _ZTV15daObjTatefuda_c, then
+ * stores exactly two vtables -- _ZTV15daObjTatefuda_c, then
  * _ZTV10dBgActor_c -- with this class's own three members destroyed between them
  * and dBgActor_c's dExtSimpleModel_c and dBgW_KcMbg destroyed after. Two stores is a
  * DIRECT child; an intermediate layer would have put a third one in between.
@@ -73,9 +73,9 @@ struct daObjTatefuda_c : dBgActor_c {
     /* The index of the state this sign is in. SetState stores a new
        index here and runs that state's ENTER routine; UpdateState runs
        the current state's UPDATE routine. Both go through the 5-row table
-       data_ov002_0210e084, whose rows are {enter, update} pointer-to-member
-       pairs copied in by this overlay's static initializer (the ROM words at
-       0x02109a64..0x02109ab3 are the ten functions); see State below.
+       sTatefudaStates, whose rows are {enter, update} pointer-to-member
+       pairs copied in by this overlay's static initializer (the ROM words
+       are the ten functions); see State below.
        Behavior reads it back after the update to special-case THROWN and to
        decide whether the drop shadow is refreshed. It sat inside pad_354 until
        Behavior was read, and was first named for a collider result code,
@@ -130,16 +130,16 @@ struct daObjTatefuda_c : dBgActor_c {
        Nothing derives from daObjTatefuda_c, so no subclass can be made to emit a `bl`
        the ROM does not have -- but keeping it inline also keeps this class
        without a key function, so no translation unit that merely includes this
-       header emits _ZTV15daObjTatefuda_c. The out-of-line D1 and D0 at ov002 0x020badd0
-       and 0x020bae2c are still C translation units defining extern "C" free
+       header emits _ZTV15daObjTatefuda_c. The out-of-line D1 and D0
+       are still C translation units defining extern "C" free
        functions under the mangled names, exactly as include/dActor_c.h describes;
        neither defines daObjTatefuda_c::~daObjTatefuda_c. */
     virtual ~daObjTatefuda_c() {}
 
     /* Slot 31, dBgActor_c's own new virtual (include/dBgActor_c.h). This class
-       overrides it: _ZTV15daObjTatefuda_c (ov002 0x02109af8) carries 0x020bb3b8 at
+       overrides it: _ZTV15daObjTatefuda_c carries at
        vtable + 0x7c where _ZTV10dBgActor_c carries _ZN10dBgActor_c4KillEv, and slot 30
-       is dActor_c's 0x020100dc in both. It adds no slot and no field, so the size
+       is dActor_c's in both. It adds no slot and no field, so the size
        assert below is unaffected.
 
        It is also this class's KEY FUNCTION, the destructor above being inline,
@@ -164,7 +164,7 @@ struct daObjTatefuda_c : dBgActor_c {
 
     /* The five-state machine on mState: SetState enters a state (mState =
        state, then runs the row's enter routine) and UpdateState runs the
-       current state's update routine through data_ov002_0210e084. The rest
+       current state's update routine through sTatefudaStates. The rest
        are the five enter/update pairs plus the two helpers IDLE's update
        calls, the respawn reset and the shadow-matrix rebuild.
        RebuildModelMatrix rebuilds the model matrix from the sign's own
@@ -184,7 +184,7 @@ struct daObjTatefuda_c : dBgActor_c {
     void RebuildModelMatrix();
     void AttachToHolder();
 
-    /* mState values, as the rows of data_ov002_0210e084 read. Each row is
+    /* mState values, as the rows of sTatefudaStates read. Each row is
        {enter, update}. */
     enum State {
         STATE_IDLE    = 0,   /* standing; polls for a talk or a grab */

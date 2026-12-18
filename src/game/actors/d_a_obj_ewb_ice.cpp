@@ -8,16 +8,16 @@
  * #pragma defer_codegen off is load-bearing. The out-of-line destructor is
  * the key function, so this TU emits D1, D0, then a D2 the cartridge does
  * not keep. The functions below stay in ROM order. The unit spans ov073
- * .text 0x02121f90..0x02122874 and closes with the touch helper, the
+ * and closes with the touch helper, the
  * collision callback InitResources installs, and the three registry
  * factories (EWB_ICE_C, EWB_ICE_B, EWB_ICE_A).
  *
  * The four states are {enter, update} records of member-function pointers:
- *   data_ov073_021234b0  Report   StateReport_Enter   StateReport_Update
- *   data_ov073_021234d0  Arena    StateArena_Enter    StateArena_Update
- *   data_ov073_021234c0  Sink     StateSink_Enter     StateSink_Update
- *   data_ov073_021234a0  Settled  StateSettled_Enter  StateSettled_Update
- * (ov073 relocs 0x0212310c..0x02123144 tie each PMF literal to its body.)
+ *   sEwbIceReportState  Report   StateReport_Enter   StateReport_Update
+ *   sEwbIceArenaState  Arena    StateArena_Enter    StateArena_Update
+ *   sEwbIceSinkState  Sink     StateSink_Enter     StateSink_Update
+ *   sEwbIceSettledState  Settled  StateSettled_Enter  StateSettled_Update
+ * (ov073 relocs tie each PMF literal to its body.)
  *
  * Notes (each measured with mwccarm 2004/b56):
  * - StateSettled_Enter: one Vector3 store then pos.y -= kSplashDrop is
@@ -89,9 +89,9 @@ extern ClsnFile gEwbIceCCollisionFile; /* clsn, file 0x5ec */
  * from the PMF literals in .data. */
 /* The eight .data member-pointer constants are owned by the state
  * initializers below. */
-extern daObjEwbIce_State data_ov073_021234b0;
-extern daObjEwbIce_State data_ov073_021234c0;
-extern daObjEwbIce_State data_ov073_021234d0;
+extern daObjEwbIce_State sEwbIceReportState;
+extern daObjEwbIce_State sEwbIceSinkState;
+extern daObjEwbIce_State sEwbIceArenaState;
 
 enum {
     ACTOR_EWB_ICE_A = 0xaa,
@@ -126,12 +126,12 @@ void func_02012694(unsigned int id, const Vector3 *pos);
 extern int gLevelMinY;
 /* Per-variant spawn counters. The ROM gives each a four-byte slot even
  * though the code steps a byte. */
-u8 data_ov073_02123420[4];
-u8 data_ov073_02123424[4];
+u8 sEwbIceCSpawnCount[4];
+u8 sEwbIceBSpawnCount[4];
 extern char sEwbIceModelColumn[];
 extern char sEwbIceCollisionColumn[];
 extern char sEwbIceClpsColumn[];
-extern daObjEwbIce_State data_ov073_021234a0;
+extern daObjEwbIce_State sEwbIceSettledState;
 
 daObjEwbIce_c::~daObjEwbIce_c() {}
 
@@ -189,7 +189,7 @@ int daObjEwbIce_c::StateArena_Update() {
             mTimer = 0;
             mVertAccel = 0;
             mSpeed.y = 0;
-            SetState(&data_ov073_021234a0);
+            SetState(&sEwbIceSettledState);
         }
     }
     return 1;
@@ -324,14 +324,14 @@ int daObjEwbIce_c::InitResources() {
         break;
     case ACTOR_EWB_ICE_B:
         mTimer = kReportFrames;
-        mSpawnIndex = data_ov073_02123424[0];
-        data_ov073_02123424[0]++;
+        mSpawnIndex = sEwbIceBSpawnCount[0];
+        sEwbIceBSpawnCount[0]++;
         mVariant = 1;
         break;
     case ACTOR_EWB_ICE_C:
         mTimer = kReportFrames;
-        mSpawnIndex = data_ov073_02123420[0];
-        data_ov073_02123420[0]++;
+        mSpawnIndex = sEwbIceCSpawnCount[0];
+        sEwbIceCSpawnCount[0]++;
         mVariant = 2;
         break;
     }
@@ -358,7 +358,7 @@ int daObjEwbIce_c::InitResources() {
 
     unk_338 = 0;
     mBossID = 0;
-    SetState(&data_ov073_021234b0);
+    SetState(&sEwbIceReportState);
     return 1;
 }
 
@@ -371,15 +371,15 @@ void daObjEwbIce_c::OnStoodOn(dActor_c *other) {
     int isBoss = other->actorID == ACTOR_KING_DONKETU;
     if (isBoss == 0)
         return;
-    if (mState != &data_ov073_021234b0)
+    if (mState != &sEwbIceReportState)
         return;
     boss->mWaypointCursor = mSpawnIndex;
     if (mSpawnIndex != boss->mLandedWaypoint)
         return;
     if (mVariant != 0)
-        SetState(&data_ov073_021234c0);
+        SetState(&sEwbIceSinkState);
     else
-        SetState(&data_ov073_021234d0);
+        SetState(&sEwbIceArenaState);
 }
 
 /* The stood-on callback InitResources installs in mMeshCollider's slot. The
@@ -433,19 +433,19 @@ ClsnFile gEwbIceACollisionFile(ASSET_EWB_ICE_A_KCL);
 ClsnFile gEwbIceBCollisionFile(ASSET_EWB_ICE_B_KCL);
 ClsnFile gEwbIceCCollisionFile(ASSET_EWB_ICE_C_KCL);
 
-daObjEwbIce_State data_ov073_021234b0 = {
+daObjEwbIce_State sEwbIceReportState = {
     &daObjEwbIce_c::StateReport_Enter,
     &daObjEwbIce_c::StateReport_Update,
 };
-daObjEwbIce_State data_ov073_021234c0 = {
+daObjEwbIce_State sEwbIceSinkState = {
     &daObjEwbIce_c::StateSink_Enter,
     &daObjEwbIce_c::StateSink_Update,
 };
-daObjEwbIce_State data_ov073_021234d0 = {
+daObjEwbIce_State sEwbIceArenaState = {
     &daObjEwbIce_c::StateArena_Enter,
     &daObjEwbIce_c::StateArena_Update,
 };
-daObjEwbIce_State data_ov073_021234a0 = {
+daObjEwbIce_State sEwbIceSettledState = {
     &daObjEwbIce_c::StateSettled_Enter,
     &daObjEwbIce_c::StateSettled_Update,
 };

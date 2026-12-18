@@ -13,9 +13,9 @@
  *
  * each with its path "/ARCHIVE/<file>.narc" (arc0.narc for ar0). LoadArchive
  * reads the file at path into one allocation from the default heap
- * (Memory::defaultHeapPtr) and mounts it under name (func_02018934);
- * UnloadArchive and UnloadArchives give it back (func_02018908). Ids below 0x8000 are plain FAT ids
- * (func_020185c0). Plain C types: the consumers are C. */
+ * (Memory::defaultHeapPtr) and mounts it under name (MountArchiveFromPath);
+ * UnloadArchive and UnloadArchives give it back (UnmountArchive). Ids below 0x8000 are plain FAT ids
+ * (OpenGameFile). Plain C types: the consumers are C. */
 struct S82;
 
 typedef struct ArchiveTableEntry {
@@ -36,8 +36,8 @@ typedef char ArchiveTableEntry_size_must_be_0x14[sizeof(ArchiveTableEntry) == 0x
 
 extern ArchiveTableEntry gArchiveTable[];
 
-/* The archive a file lookup had to mount itself (func_020185c0,
- * func_020186c0), -1 for none; func_02018770 unloads it. */
-extern signed char data_0208eb54;
+/* The archive a file lookup had to mount itself (OpenGameFile,
+ * GetArchivedFileData), -1 for none; UnloadAutoMountedArchive unloads it. */
+extern signed char gAutoMountedArchive;
 
 #endif

@@ -1,7 +1,7 @@
 //cpp
 /* MSL's NMWException.cp, the .text of as much of it as this game links: the
- * default terminate handler and std::terminate, arm9 0x020731fc..0x0207322c.
- * The file's handler variable, the .data word 0x0209a6fc, is not built from
+ * default terminate handler and std::terminate, arm9.
+ * The file's handler variable, the .data word, is not built from
  * here (see below).
  *
  * MSL declares `static terminate_handler thandler = dthandler;` beside
@@ -11,8 +11,8 @@
  * above it. MSL's duhandler, uhandler, set_terminate, set_unexpected and
  * unexpected are absent; nothing here calls them, so the linker dropped them.
  *
- * Not folded: __throw_catch_compare (0x02072fcc), the next MSL function in
- * the file, sits below __register_global_object (0x020731dc), which MSL
+ * Not folded: __throw_catch_compare, the next MSL function in
+ * the file, sits below __register_global_object, which MSL
  * keeps in another file (global_destructor_chain.c; Spirit Tracks' decomp
  * has it in a file of its own with __global_destructor_chain's .bss). So
  * either that function is in this file in this MSL, or __throw_catch_compare
@@ -21,7 +21,7 @@
  * Only the .text is built from here. In MSL, dthandler and thandler are
  * static and thandler is defined in this file. A TU that owns .data has to
  * go through the build's intact-object path, and that needs a scratch-link
- * proof this file does not have yet. Until it does, the word at 0x0209a6fc
+ * proof this file does not have yet. Until it does, the word
  * stays ROM bytes: thandler is declared extern, and dthandler has external
  * linkage because the ROM word's relocation reaches it from outside this
  * object. The mangled names are the same either way.

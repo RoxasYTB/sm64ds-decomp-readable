@@ -8,7 +8,7 @@
  "boundary_evidence": [
   "tu_map CANNOT segment this module: tools/tu_map.py emits `main` as ONE unit covering 0x20049f0..0x20707a4. HAND-BUILT manifest entry, the same route ov006/dScMgFlower_c_classInit and arm9/Scene took.",
   "contiguous linker run: 0x02023598..0x02023688, 3 function(s), gapless in config/arm9/delinks.txt.",
-  "TOP EDGE: func_02023544 (0x02023544..0x02023598) ends exactly where the run begins. It is a shared sound-state reset called by dScene_c and dScDSMT_c -- a system helper, not a dScBoot_c member. BOTTOM EDGE: _ZN5StageD1Ev begins exactly where the run ends and opens Stage's destructor unit at 0x02023688.",
+  "TOP EDGE: ClearSoftReset (0x02023544..0x02023598) ends exactly where the run begins. It is a shared sound-state reset called by dScene_c and dScDSMT_c -- a system helper, not a dScBoot_c member. BOTTOM EDGE: _ZN5StageD1Ev begins exactly where the run ends and opens Stage's destructor unit at 0x02023688.",
   "CONTENTS: the class's destructor pair and its registration factory in one TU. ~dScBoot_c is dScBoot_c's key function (first declared non-inline virtual), so this TU emits _ZTV9dScBoot_c and the typeinfo chain; those are licensed deadstrip-data against their configured arm9 homes, which sit outside the licensed .text.",
   "CLASS LABEL: the factory, the destructor pair and the header all carry the cartridge's RTTI name dScBoot_c (formerly the coinage BootScene). The class spans two TUs: this one and arm9/dScBoot_c, 0x1dc00 bytes below."
  ],
@@ -54,7 +54,7 @@
    "address": "0x0209f1e8",
    "size": "0x4",
    "binding": "STB_GLOBAL",
-   "evidence": "The boot job func_0201a244 starts; dScBoot_c::Behavior polls it."
+   "evidence": "The boot job AsyncJob_Start starts; dScBoot_c::Behavior polls it."
   }
  ],
  "compiler_only_output": [

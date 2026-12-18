@@ -12,7 +12,7 @@
  * The mangled names distinguish them -- `RN11LVL_Overlay8ObjTableE' versus
  * `RN11LVL_Overlay11ObjSubTableE' -- and so do the bodies:
  *
- *   ObjTable     LoadObjects (ov002:0x020fe33c) reads its count as
+ *   ObjTable     LoadObjects reads its count as
  *                `*(unsigned short *)t' -- a 16-bit load at offset 0x00.
  *
  *   ObjSubTable  twelve of the fifteen sub-table loaders read their count as
@@ -41,9 +41,9 @@
  *
  * On that packing, because an earlier revision of this comment had it backwards:
  * the object TYPE is the LOW FIVE bits (`b & 0x1f'), used to index the handler
- * table sObjectLoaders (ov002:0x0210cbb8). The TOP THREE bits (`(b >> 5) & 7')
+ * table sObjectLoaders. The TOP THREE bits (`(b >> 5) & 7')
  * are a filter -- LoadObjects skips the entry unless they are zero or equal to the global byte
- * at 0x0209f220. Type in the low bits, filter in the high bits, not the other
+ * gCurrentStarId. Type in the low bits, filter in the high bits, not the other
  * way round.
  */
 #ifndef LVL_OVERLAY_H
@@ -78,7 +78,7 @@ struct LVL_Overlay {
        s16 world units and shifted left by 12 into fx32 on the way out, which is
        why every one of them is a short and every loader does `<< 12'. */
 
-    /* 0xe bytes. LoadExitObjects (ov002:0x020fe420). */
+    /* 0xe bytes. LoadExitObjects. */
     struct ExitEntry {
         s16 x;                  /* 0x00 */
         s16 y;                  /* 0x02 */
@@ -89,10 +89,18 @@ struct LVL_Overlay {
                                    most significant. The rest of this file is
                                    little-endian, so this is a stored big-endian
                                    word and not an accident of the recovery --
-                                   the ROM really does shift 0x0a by 24. */
+                                   the ROM really does shift 0x0a by 24.
+                                   The EXIT actor (daChScene_c) reads it as:
+                                   [0] destination sublevel (enum Sublevel),
+                                   [1] destination entrance id,
+                                   [2] return entrance in this sublevel, 0xff
+                                       for none (LoadLevel's last argument),
+                                   [3] trigger size: low nibble the width,
+                                       high nibble the height, each + 1 in
+                                       steps of 100 units. */
     };
 
-    /* 0xc bytes. LoadDoorObjects (ov002:0x020fe4f0). param is the spawn
+    /* 0xc bytes. LoadDoorObjects. param is the spawn
        parameter, and its bits 8..15 are also the two rotation nibbles that go
        with the stored angle. The low five bits of type index sDoorActorIds
        and sDoorVariants. */
@@ -105,7 +113,7 @@ struct LVL_Overlay {
         u16 type;  /* 0x0a */
     };
 
-    /* 8 bytes. LoadTeleportSourceObjects (ov002:0x020fe5f4). No rotation: the
+    /* 8 bytes. LoadTeleportSourceObjects. No rotation: the
        spawn call passes NULL for it. */
     struct TeleportSourceEntry {
         s16 x;                  /* 0x00 */
@@ -114,10 +122,14 @@ struct LVL_Overlay {
         u16 param;              /* 0x06 */
     };
 
-    /* 0x10 bytes. LoadStandardObjects (ov002:0x020fe8ac) and
-       LoadEntranceObjects (ov002:0x020fe6c8). `raw' indexes
+    /* 0x10 bytes. LoadStandardObjects and
+       LoadEntranceObjects. `raw' indexes
        sObjToActorIdTable for the actor id; positions are s16 world units
-       shifted left by 12 into fx32 on spawn, same as every other loader. */
+       shifted left by 12 into fx32 on spawn, same as every other loader.
+       In an entrance table the row index is the entrance id: player N of a
+       game spawns at row (entrance id + N). An entrance's param holds the
+       area in bits 0..2, the camera spawn parameter in bits 3..6 and the
+       entrance kind the player is spawned with in bits 7..10. */
     struct StandardEntry {
         u16      raw;           /* 0x00 -- object id index */
         s16      x;             /* 0x02 */
@@ -130,7 +142,7 @@ struct LVL_Overlay {
 #endif
     };
 
-    /* 8 bytes. LoadSimpleObjects (ov002:0x020fe960). No rotation field: spawn
+    /* 8 bytes. LoadSimpleObjects. No rotation field: spawn
        passes NULL for it. `raw' packs a 9-bit actor index and a parameter in
        the high bits; 0x1ff is the special minimap-change sentinel. */
     struct SimpleEntry {

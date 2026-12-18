@@ -1,8 +1,7 @@
 //cpp
-/* arm9/cstd3 -- cstd::__assert plus the two card-wait register helpers at
- * .text 0x0206ccd8..0x0206ce90. The run is bounded by ISDi_WriteToDebugRing ending
- * at 0x0206ccd8 below and an undelinked ROM gap starting at 0x0206ce90
- * above; written in descending address order so reverse-source emission
+/* arm9/cstd3 -- cstd::__assert plus the two card-wait register helpers.
+ * The run is bounded by ISDi_WriteToDebugRing ending just below it and
+ * an undelinked ROM gap starting just above it; written in descending address order so reverse-source emission
  * lands the ROM-ascending run.
  *
  * leftovers:
@@ -22,15 +21,15 @@
 #pragma optimize_for_size on
 
 extern "C" {
-extern const char data_020868a0[52];
-extern const char data_020868d4[40];
-int func_0206cf7c(int mask);
-/* local extern: no header declares it; func_0206ccd8 formats through it */
+extern const char sAssertFailedFormat[52];
+extern const char sAssertWarningFormat[40];
+int Isd_IsDebuggerFlagSet(int mask);
+/* local extern: no header declares it; Isd_AssertPrintf formats through it */
 void ISDi_VFormat(void *ctx, const char *fmt, void *ap);
-/* local extern: no header declares it; func_0206ccd8 stores it as the print callback */
+/* local extern: no header declares it; Isd_AssertPrintf stores it as the print callback */
 void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count);
 }
-void func_0206ccd8(const char *fmt, ...);
+void Isd_AssertPrintf(const char *fmt, ...);
 
 struct CardBusState {
     unsigned short exmemcnt;
@@ -39,11 +38,11 @@ struct CardBusState {
 };
 
 extern "C" {
-void func_0206ce20(struct CardBusState* s){
+void Isd_BeginBusAccess(struct CardBusState* s){
   unsigned short v = REG_EXMEMCNT;
   s->exmemcnt = v;
   REG_EXMEMCNT = (v & 0xffe3) | 15;
-  if(func_0206cf7c(1) != 0){
+  if(Isd_IsDebuggerFlagSet(1) != 0){
     s->ready = 1;
     s->busMirror = ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror;
     *(volatile unsigned short*)0x9fe2ffe = 0x20;
@@ -53,13 +52,13 @@ void func_0206ce20(struct CardBusState* s){
 }
 
 extern "C" {
-void func_0206cd9c(struct CardBusState *s)
+void Isd_EndBusAccess(struct CardBusState *s)
 {
     /* The three reads of 0x9fe20f0 are dummy reads that let the debugger bus
        settle; the cartridge stores each one to this stack slot. */
     volatile unsigned short scratch;
 
-    if (func_0206cf7c(1) != 0 && s->ready != 0) {
+    if (Isd_IsDebuggerFlagSet(1) != 0 && s->ready != 0) {
         ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = s->busMirror;
         *(volatile unsigned short *)0x9fe2ffe = s->busMirror;
         scratch = *(volatile unsigned short *)0x9fe20f0;
@@ -77,16 +76,16 @@ void __builtin_trap();
 // The IS-NITRO debugger library's assert, the twin of the IS-AGB library's
 // AGBAssert (pret's pokeemerald/src/libisagbprn.c) down to its two format
 // strings: with stop set, print "ASSERTION FAILED  FILE=[%s] LINE=[%d]
-// EXP=[%s]" (data_020868a0) and trap forever; otherwise print the "WARING"
-// line (data_020868d4) and return. isdoverlay.c is its only caller.
+// EXP=[%s]" (sAssertFailedFormat) and trap forever; otherwise print the "WARING"
+// line (sAssertWarningFormat) and return. isdoverlay.c is its only caller.
 void __assert(const char *file, int line, const char *exp, int stop) {
     if (stop) {
-        func_0206ccd8(data_020868a0, file, line, exp);
+        Isd_AssertPrintf(sAssertFailedFormat, file, line, exp);
         __builtin_trap();
         for (;;) {
         }
     } else {
-        func_0206ccd8(data_020868d4, file, line, exp);
+        Isd_AssertPrintf(sAssertWarningFormat, file, line, exp);
     }
 }
 }
@@ -95,12 +94,12 @@ void __assert(const char *file, int line, const char *exp, int stop) {
  * through ISDi_VFormat with a print-argument struct and the ISDi_WriteToDebugRing
  * console callback. The print struct stays function-local. Lowest address
  * in the TU, so it goes last for reverse-source emission. */
-void func_0206ccd8(const char *fmt, ...) {
+void Isd_AssertPrintf(const char *fmt, ...) {
     struct S { int f0, f1, f2, f3; void *cb; };
     S s;
     int *p;
 
-    if (func_0206cf7c(0x20000) != 0) {
+    if (Isd_IsDebuggerFlagSet(0x20000) != 0) {
         s.f0 = 0;
         s.f3 = 0;
         s.f1 = -1;
@@ -111,8 +110,8 @@ void func_0206ccd8(const char *fmt, ...) {
     }
 }
 /* The fatal assert line. */
-const char data_020868a0[52] = "ASSERTION FAILED  FILE=[%s] LINE=[%d]  EXP=[%s] \n";
+const char sAssertFailedFormat[52] = "ASSERTION FAILED  FILE=[%s] LINE=[%d]  EXP=[%s] \n";
 
 /* The non-fatal assert line: prints the file, line and expression and
    returns, where the stop branch above traps. */
-const char data_020868d4[40] = "WARING FILE=[%s] LINE=[%d]  EXP=[%s] \n";
+const char sAssertWarningFormat[40] = "WARING FILE=[%s] LINE=[%d]  EXP=[%s] \n";

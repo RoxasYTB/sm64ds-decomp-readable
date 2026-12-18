@@ -75,7 +75,7 @@
       "evidence": "compiler emission of the class key function"
     },
     {
-      "symbol": "data_ov029_02113be8",
+      "symbol": "sWcObj01Resources",
       "address": "0x02113be8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -613,7 +613,7 @@
       "source": "0x02113bf0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_0211300c",
+      "symbol": "sObjWcObj01Clps",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x0211300c"
@@ -985,7 +985,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     }
   ],

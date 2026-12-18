@@ -4,7 +4,7 @@
  * arm9/asm/RUNTIME_CPLUS_StaticInitializers.s, which is the evidence they
  * are one translation unit here. __register_global_object, which pushes
  * the nodes this file pops, is not part of it: the cartridge links it
- * above __throw_catch_compare (0x02072fcc..0x020731dc), away from this
+ * above __throw_catch_compare, away from this
  * pair, and pokediamond's object does not carry it either.
  *
  * Written __call_static_initializers then __destroy_global_chain because

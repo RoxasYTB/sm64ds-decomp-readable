@@ -21,8 +21,7 @@
 
 #include "ResourceDescriptor.h"
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b660c (D0, 0x58) and 0x020b6664 (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjKaitendai_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -44,8 +43,7 @@ void daObjKaitendai_c_EmitDestructor(daObjKaitendai_c *p) {
     p->~daObjKaitendai_c();
 }
 
-/* ROM ordinal 2 -- ov002 0x020b66a8, size 0x48.
- * Teardown half the five leaves call. */
+/* Teardown half the five leaves call. */
 int daObjKaitendai_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -54,13 +52,11 @@ int daObjKaitendai_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
     return 1;
 }
 
-/* ROM ordinal 3 -- vtable slot 9, ov002 0x020b66f0. */
 s32 daObjKaitendai_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* ROM ordinal 4 -- vtable slot 6, ov002 0x020b6718. */
 s32 daObjKaitendai_c::Behavior() {
     mPrevAngle.y += mPrevAngle.z;
     mAngle.y = mPrevAngle.y;
@@ -70,8 +66,7 @@ s32 daObjKaitendai_c::Behavior() {
     return 1;
 }
 
-/* ROM ordinal 5 -- ov002 0x020b676c, size 0xa8.
- * Shared resource setup the five leaves call. Slot 0 is dExtSimpleModel_c::LoadFile,
+/* Shared resource setup the five leaves call. Slot 0 is dExtSimpleModel_c::LoadFile,
  * slot 1 is dBgW_Kc::LoadFile, slot 2 is CLPS into SetFile; then bind
  * UpdatePosAndAngs and seed mPrevAngle.z. */
 int daObjKaitendai_c::InitResourcesFrom(ResourceDescriptor *descriptor, s16 angle) {

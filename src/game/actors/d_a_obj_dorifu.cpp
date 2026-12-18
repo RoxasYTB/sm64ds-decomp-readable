@@ -4,16 +4,16 @@
  * The abstract base of the rickshaw drifting-platform family: five planks,
  * one of them solid at a time. `dorifu` is the katakana clipping of "drift".
  * include/daObjDorifu_c.h carries the layout evidence; this file carries the
- * six functions the cartridge places at ov002 0x020b4a70..0x020b4ed8.
+ * six functions the cartridge places.
  *
- * ROM class identity: _ZTI13daObjDorifu_c at ov002 0x02108d70 and
- * _ZTS13daObjDorifu_c at ov002 0x02108d7c ("13daObjDorifu_c"). The vtable
- * storage begins at 0x02108d8c and its public address point is
- * _ZTV13daObjDorifu_c at 0x02108d94, 32 slots, running to 0x02108e14.
+ * ROM class identity: _ZTI13daObjDorifu_c and
+ * _ZTS13daObjDorifu_c ("13daObjDorifu_c"). The vtable
+ * storage begins two words before its public address point,
+ * _ZTV13daObjDorifu_c: 32 slots, running up to _ZTI19daObjHatenaSwitch_c.
  * Behavior is the key function (first non-pure, non-inline virtual), so
  * this TU owns the RTTI/type name/vtable as compiler-only deadstrip output.
  *
- * The cartridge orders this run D0 (0x020b4a70) then D1 (0x020b4af8), but
+ * The cartridge orders this run D0 then D1, but
  * the header-inline destructor always emits D1-then-D0 under deferred
  * codegen (every other lever measured and refuted, and moving it out of
  * line breaks the three descendants' inlined vptr stores). So this file
@@ -62,7 +62,7 @@ void daObjDorifu_c_EmitDestructor(daObjDorifu_c *p) {
     p->~daObjDorifu_c();
 }
 
-/* ov002 0x020b4b6c. Shared cleanup for the three concrete drifting-platform
+/* daObjDorifu_c::CleanupResources. Shared cleanup for the three concrete drifting-platform
  * descendants. Their slot-3 overrides pass their own five-entry resource table here. */
 s32 daObjDorifu_c::CleanupResources(daObjDorifuResources *resources) {
     for (s32 i = 0; i < 5; ++i) {
@@ -74,9 +74,9 @@ s32 daObjDorifu_c::CleanupResources(daObjDorifuResources *resources) {
     return 1;
 }
 
-/* daObjDorifu_c::Render -- vtable slot 9, ov002 0x020b4bc4.
- * reloc: _ZTV13daObjDorifu_c+0x24 -> 0x020b4bc4, where
- * _ZTV10dBgActor_c+0x24 -> 0x02043af0, so this is a real override.
+/* daObjDorifu_c::Render -- vtable slot 9.
+ * reloc: _ZTV13daObjDorifu_c+0x24 -> daObjDorifu_c::Render, where
+ * _ZTV10dBgActor_c+0x24 -> fBase_c::Render, so this is a real override.
  *
  * Indexes the dExtSimpleModel_c[5] at 0x320 with the byte at 0xdc8 and calls the element's
  * vtable slot 5 with a literal 0 -- dExtSimpleModel_c::Render(const VecFx32 *), NULL. */
@@ -85,14 +85,14 @@ s32 daObjDorifu_c::Render() {
     return 1;
 }
 
-/* daObjDorifu_c::Behavior -- vtable slot 6, ov002 0x020b4bfc, and this class's
+/* daObjDorifu_c::Behavior -- vtable slot 6, and this class's
  * key function: the first non-pure, non-inline virtual the header declares, so
  * this definition is what anchors _ZTV13daObjDorifu_c / _ZTI13daObjDorifu_c
  * into this translation unit.
  *
  * The state machine include/daObjDorifu_c.h's banner describes, and the
  * function the four bytes at 0xdc8 were named from. Slot 6 of
- * _ZTV13daObjDorifu_c holds 0x020b4bfc where _ZTV10dBgActor_c holds something
+ * _ZTV13daObjDorifu_c holds daObjDorifu_c::Behavior where _ZTV10dBgActor_c holds something
  * else, so it is this class's own override of the virtual fBase_c declares.
  *
  * The three collider calls are spelled as methods: dBgW_KcMbg inherits
@@ -145,7 +145,7 @@ s32 daObjDorifu_c::Behavior() {
     return 1;
 }
 
-/* ov002 0x020b4d58. Shared initialization for the three concrete
+/* daObjDorifu_c::InitResources. Shared initialization for the three concrete
  * drifting-platform descendants. Each passes its own five-entry daObjDorifuResources table. The raw matrix
  * copies are load-bearing: ordinary C++ struct assignment scalarizes them
  * instead of emitting the ROM's ldm/stm sequence. */

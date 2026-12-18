@@ -4,11 +4,11 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 
 #include "Sound.h"
 /* Production translation unit for ov017/daObjKsWater_c, hand-curated.
- * 7 function(s), .text 0x021111a0..0x021114b8.
+ * 7 function(s).
  *
  * The draining water inside the sunken ship (profile KS_MIZU, actor 62).
- * RTTI ov017:0x02111bb4 names daObjKsWater_c; _ZTS at 0x02111bc0;
- * _ZTV address point 0x02111bf8; g_profile_KS_MIZU at 0x02111bd4.
+ * RTTI _ZTI14daObjKsWater_c names daObjKsWater_c; _ZTS;
+ * _ZTV address point _ZTV14daObjKsWater_c; g_profile_KS_MIZU.
  * overlay_actors.md: ov017 SHIP_WATER(62). Ugly RTTI name is final.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
@@ -18,7 +18,7 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
  * first and emits no D2 body.
  *
  * What stays:
- * - data_ov017_02111c80 / 02111c88 KCL / BMD handles; this TU constructs them,
+ * - gKsMizuCollisionFile / 02111c88 KCL / BMD handles; this TU constructs them,
  *   overlay .bss owns them. The BTA file and CLPS block it consumes live in
  *   the stage-map TU d_s_map_ov017.c.
  * - no daPly_c.h.
@@ -30,25 +30,29 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 #include "daObjTbox_c.h"
 #include "private/BTA_File.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_ks_water_ActorId {
+    ACTOR_TREASURE_BOX = 13,
+};
+
 struct BMD_File;
 struct KCL_File;
 
-extern ClsnFile data_ov017_02111c80;
-extern ModelFile data_ov017_02111c88;
+extern ClsnFile gKsMizuCollisionFile;
+extern ModelFile gKsMizuModelFile;
 
 /* The stage-map TU owns the water's texture animation and collision-property
  * block; this TU consumes them. */
-extern BTA_File data_ov017_02111a60;
-extern CLPS_Block data_ov017_02111a94;
+extern BTA_File sObjKsWaterTexAnim;
+extern CLPS_Block sObjKsWaterClps;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: ShipWater_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02111484 loads 0x340 -- the class's own size -- into the header's leaf
- * operator new; 0x02111494 calls dBgActor_c's C2, the store at 0x021114a0
+ * daObjKsWater_c_classInit loads 0x340 -- the class's own size -- into the header's leaf
+ * operator new, then calls dBgActor_c's C2, the store
  * lays down this class's vptr, and dExtAnmTexSRT_c C1 runs on the member
  * at 0x320. The null check is the one `new` itself emits. The implicit
  * constructor is what keeps the intervening construction inlined; declaring
@@ -58,26 +62,24 @@ daObjKsWater_c *daObjKsWater_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKsWater_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov017_02111c88), 1, -1);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov017_02111c88.filePtr, data_ov017_02111a60);
-    mTextureTransformer.SetFile(data_ov017_02111a60, 0, 0x1000, 0);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKsMizuModelFile), 1, -1);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKsMizuModelFile.filePtr, sObjKsWaterTexAnim);
+    mTextureTransformer.SetFile(sObjKsWaterTexAnim, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov017_02111c80), mClsnMat, 0x1000, mAngle.y,
-                          data_ov017_02111a94);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gKsMizuCollisionFile), mClsnMat, 0x1000, mAngle.y,
+                          sObjKsWaterClps);
     mMeshCollider.Enable(this);
     mOriginalPosY = mPos.y;
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKsWater_c::Behavior() {
     if (mChestsOpen == 0) {
         int ok = 1;
-        dActor_c *p = dActor_c::FindWithActorID(0xd, 0);
+        dActor_c *p = dActor_c::FindWithActorID(ACTOR_TREASURE_BOX, 0);
         while (p != 0) {
             int state = ((daObjTbox_c *)p)->mState;
             int cond = 1;
@@ -87,7 +89,7 @@ int daObjKsWater_c::Behavior() {
             }
             if (cond == 0)
                 ok = 0;
-            p = dActor_c::FindWithActorID(0xd, p);
+            p = dActor_c::FindWithActorID(ACTOR_TREASURE_BOX, p);
         }
         if (ok != 0)
             mChestsOpen = 1;
@@ -108,7 +110,6 @@ int daObjKsWater_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKsWater_c::Render() {
     mTextureTransformer.Update(mModel.data);
     mModel.Render(0);
@@ -116,17 +117,15 @@ int daObjKsWater_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKsWater_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov017_02111c88.Release();
-    data_ov017_02111c80.Release();
+    gKsMizuModelFile.Release();
+    gKsMizuCollisionFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjKsWater_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits
@@ -137,5 +136,5 @@ int daObjKsWater_c::CleanupResources() {
 
 /* File-scope objects, in __sinit_d_a_obj_ks_water.cpp construction order:
  * the ModelFile, then the ClsnFile. */
-ModelFile data_ov017_02111c88(ASSET_KS_MIZU_BMD);
-ClsnFile data_ov017_02111c80(ASSET_KS_MIZU_KCL);
+ModelFile gKsMizuModelFile(ASSET_KS_MIZU_BMD);
+ClsnFile gKsMizuCollisionFile(ASSET_KS_MIZU_KCL);

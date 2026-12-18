@@ -20,7 +20,7 @@
  *   by 20 words.
  * - OnMainMeshRide: copying mTargetRotation in a loop is 0x100 against
  *   0x104.
- * - Behavior: the reset assigns both quaternions from data_02092768 by
+ * - Behavior: the reset assigns both quaternions from gIdentityQuaternion by
  *   value, and each struct copy reloads its four words. A const
  *   Quaternion source lets the second copy reuse the first one's loads:
  *   0x594 against 0x5a4. Dropping (u16)(s16) on mWobblePhase is 0x59c, and so
@@ -34,7 +34,7 @@
  * - MainMeshCallback and Platform0Callback: testing actorID == 0xbf
  *   inline is 0x34 against 0x40. The int temporary stays on all five
  *   callbacks.
- * - data_02092768 stays an address name.
+ * - gIdentityQuaternion stays an address name.
  */
 
 #include "daObjCvNewsLift_c.h"
@@ -50,6 +50,11 @@
 #include "math/Quaternion.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjCvNewsLift_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjCvNewsLift_c_AssetId {
     ASSET_CV_LIFT_BTN_BMD = 0x05d5,
@@ -59,7 +64,7 @@ enum daObjCvNewsLift_c_AssetId {
 };
 
 /* This TU's file handles and platform offsets, in the order the retail
-   initializer (0x02113500) builds them. */
+   initializer builds them. */
 ModelFile gCvNewsLiftModelFile(ASSET_CV_NEWS_LIFT_BMD);
 ClsnFile gCvNewsLiftCollisionFile(ASSET_CV_NEWS_LIFT_KCL);
 ModelFile gCvLiftButtonModelFile(ASSET_CV_LIFT_BTN_BMD);
@@ -77,11 +82,11 @@ Vector3 gNewsLiftPlatformOffsets[4] = {
    SetFile. CLPS.h keeps CLPS_Block opaque: an eight-byte header whose
    halfword at +4 is the entry stride, then one eight-byte CLPS. */
 
-extern struct CLPS_Block data_ov021_02113a60;
-extern struct CLPS_Block data_ov021_02113a80;
+extern struct CLPS_Block sObjCvNewsLiftClps0;
+extern struct CLPS_Block sObjCvNewsLiftClps1;
 
 /* The identity quaternion. */
-extern Quaternion data_02092768;
+extern Quaternion gIdentityQuaternion;
 /* Yaw for the +Z, -Z, +X and -X platforms, in the transform loops' order. */
 u16 sNewsLiftPlatformYaws[4] = {0, 0x8000, 0x4000, 0xc000};
 
@@ -94,7 +99,7 @@ daObjCvNewsLift_c *daObjCvNewsLift_c_classInit() {
 /* One callback per collider. Only the player (actor 0xbf) is handled.
  * The comparison stays in an int; see the notes above. */
 void daObjCvNewsLift_c::MainMeshCallback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnMainMeshRide(other);
 }
@@ -105,7 +110,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
     mPlayerOnMesh = 1;
     mResetTimer = 300;
     if (mBumped) {
-        mTargetRotation = data_02092768;
+        mTargetRotation = gIdentityQuaternion;
     } else {
         gScratchMtx = mClsnMat;
         MTX_Inverse43(&gScratchMtx, &gScratchMtx);
@@ -123,7 +128,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform0Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform0Ride(other);
 }
@@ -134,7 +139,7 @@ void daObjCvNewsLift_c::OnPlatform0Ride(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform1Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform1Ride(other);
 }
@@ -145,7 +150,7 @@ void daObjCvNewsLift_c::OnPlatform1Ride(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform2Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform2Ride(other);
 }
@@ -156,7 +161,7 @@ void daObjCvNewsLift_c::OnPlatform2Ride(dActor_c *player) {
 }
 
 void daObjCvNewsLift_c::Platform3Callback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnPlatform3Ride(other);
 }
@@ -181,14 +186,14 @@ s32 daObjCvNewsLift_c::InitResources() {
     UpdateClsnTransforms();
 
     mMeshCollider.SetFile((KCL_File *)gCvNewsLiftCollisionFile.filePtr, mClsnMat, 0x199, mAngle.y,
-                          data_ov021_02113a60);
+                          sObjCvNewsLiftClps0);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&MainMeshCallback);
     mMeshCollider.Enable(this);
 
     for (int i = 0; i < 4; i++) {
         mPlatformColliders[i].SetFile((KCL_File *)gCvLiftButtonCollisionFile.filePtr,
-                                      mPlatformMats[i], 0x199, mAngle.y, data_ov021_02113a80);
+                                      mPlatformMats[i], 0x199, mAngle.y, sObjCvNewsLiftClps1);
         mPlatformColliders[i].SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
 
@@ -360,7 +365,7 @@ s32 daObjCvNewsLift_c::Behavior() {
             }
         }
         if (!DecIfAbove0_Byte(&mTiltHoldTimer)) {
-            mTargetRotation = data_02092768;
+            mTargetRotation = gIdentityQuaternion;
         }
     }
     Quaternion_SLerp((int *)&mRotation, (int *)&mTargetRotation, 0x199, (int *)&mRotation);
@@ -368,8 +373,8 @@ s32 daObjCvNewsLift_c::Behavior() {
         mResetTimer = 300;
     if (!DecIfAbove0_Short(&mResetTimer)) {
         mPos = mHomePos;
-        mRotation = data_02092768;
-        mTargetRotation = data_02092768;
+        mRotation = gIdentityQuaternion;
+        mTargetRotation = gIdentityQuaternion;
         mLoweredPlatform = -1;
         mWobblePhase = 0;
         mBumped = 0;

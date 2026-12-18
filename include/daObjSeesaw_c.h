@@ -18,10 +18,10 @@
  * reconstructed source-style names -- evidence-bounded proposals, not
  * recovered SM64DS symbols.
  *
- * daObjSeesaw_c_classInit_BOMB_SEESAW at 0x02135f94 (historical alias
+ * daObjSeesaw_c_classInit_BOMB_SEESAW (historical alias
  * SeesawBob_Spawn) allocates 0x328 and installs this class's cartridge
  * vtable. It backs the BOMB_SEESAW registry profile, whose descriptor at
- * 0x02137484 is reconstructed as g_profile_BOMB_SEESAW.
+ * is reconstructed as g_profile_BOMB_SEESAW.
  */
 
 #include "dBgActor_c.h"
@@ -41,11 +41,11 @@ struct daObjSeesaw_c : dBgActor_c {
     virtual ~daObjSeesaw_c();                      /* slots 16, 17 */
     virtual void OnGroundPounded(dActor_c &other); /* slot 21 */
 
-    int GetActorWeight(dActor_c *);                                   /* ov095 0x0213579c */
-    int SpringAngle(short *, short *, int, short, short, short);      /* ov095 0x021358cc */
-    void UpdateModelMatrix();                                         /* ov095 0x0213597c */
-    void OnStoodOn(dActor_c *);                                       /* ov095 0x02135cdc */
-    static void StoodOnCallback(void *, daObjSeesaw_c *, dActor_c *); /* ov095 0x02135e90 */
+    int GetActorWeight(dActor_c *);
+    int SpringAngle(short *, short *, int, short, short, short);
+    void UpdateModelMatrix();
+    void OnStoodOn(dActor_c *);
+    static void StoodOnCallback(void *, daObjSeesaw_c *, dActor_c *);
 };
 
 typedef char daObjSeesaw_c_size_must_be_0x328[sizeof(daObjSeesaw_c) == 0x328 ? 1 : -1];

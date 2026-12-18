@@ -35,7 +35,7 @@ struct daObjCtMecha09_c : dBgActor_c {
     virtual ~daObjCtMecha09_c();
 
     /* Behavior overrides fBase_c::Behavior: _ZTV16daObjCtMecha09_c slot 6 holds
-       _ZN16daObjCtMecha09_c8BehaviorEv (ov065 0x0211bd8c). No `virtual` keyword,
+       _ZN16daObjCtMecha09_c8BehaviorEv. No `virtual` keyword,
        matching the overrides beside it: a derived declaration of a base virtual
        overrides whether or not it repeats the word. */
     int Behavior();
@@ -43,7 +43,7 @@ struct daObjCtMecha09_c : dBgActor_c {
     int InitResources();
     int Render();
 
-    /* Drops the cuboid shadow onto mGroundY; ov065 0x0211bc88. */
+    /* Drops the cuboid shadow onto mGroundY; daObjCtMecha09_c::UpdateShadow. */
     void UpdateShadow();
 
     /* Tail padding. The field span stops short of the real size:

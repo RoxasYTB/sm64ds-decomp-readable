@@ -217,9 +217,9 @@ extern void DecompressLZ16(void *src, void *dst);
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern int gFrameStep;
-extern void func_0203b9b4(int *p, int v);
+extern void RandomState_Seed(int *p, int v);
 }
-extern void func_020127a4(int a, int b, int c, int d);
+extern void PlaySoundWithTrackPan(int a, int b, int c, int d);
 
 /* The per-state handler tables: {pmf, delta} records indexed by the
    record's own state byte. mwcc emits each &dScMgCoin_c:: initializer as
@@ -336,7 +336,7 @@ void dScMgCoin_c::Bag_StateBounceDown(int i) {
         mBouncer[i].vx = sCoinBagHopVX[MG_RAND(2)];
         mBouncer[i].vy = kHopVy;
         mBouncer[i].bouncesLeft--;
-        func_02012718(kSndBounce, mBouncer[i].x);
+        PlayBank2AtScreenX(kSndBounce, mBouncer[i].x);
         if (mBouncer[i].bouncesLeft == 0)
             mBouncer[i].stage++;
     } else {
@@ -768,7 +768,7 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
         pan = 0x3c;
     if (pan <= -0x3c)
         pan = -0x3c;
-    func_020127a4(2, 0xee, 0xffff, pan);
+    PlaySoundWithTrackPan(2, 0xee, 0xffff, pan);
     Sound::PlayBank2_2D(0xf2);
 
     mCoins[idx].state = 2;
@@ -843,7 +843,7 @@ void dScMgCoin_c::KickBlockUnderCoin(int id) {
                 pan = 0x3c;
             if (pan <= -0x3c)
                 pan = -0x3c;
-            func_020127a4(2, 0xef, 0xffff, pan);
+            PlaySoundWithTrackPan(2, 0xef, 0xffff, pan);
             return;
         }
     }
@@ -893,7 +893,7 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
             v = 0x3c;
         if (v <= -0x3c)
             v = -0x3c;
-        func_020127a4(2, 0xec, 0xffff, v);
+        PlaySoundWithTrackPan(2, 0xec, 0xffff, v);
     }
 
     {
@@ -1026,7 +1026,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
             pan = 0x3c;
         if (pan <= -0x3c)
             pan = -0x3c;
-        func_020127a4(2, 0x197, 0xffff, pan);
+        PlaySoundWithTrackPan(2, 0x197, 0xffff, pan);
 
         if (mBlocks[i].hops == 0)
             mBlocks[i].stage++;
@@ -1447,7 +1447,7 @@ int dScMgCoin_c::InitResources() {
 /* The base constructor and the vptr store are the compiler's; the body is
    the one member that needs construction. */
 inline dScMgCoin_c::dScMgCoin_c() {
-    func_0203b9b4(&mSeed, 1);
+    RandomState_Seed(&mSeed, 1);
 }
 
 void *dScMgCoin_c_classInit() {

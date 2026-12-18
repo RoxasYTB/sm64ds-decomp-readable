@@ -1,6 +1,19 @@
+/* Stage data of level 35, "Koopa1 Map" in the debug stage select (files
+ * data/stage/koopa1_map/: Bowser in the Dark World). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
+
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KOOPA1_MAP_ALL_BMD = 0x0772,
+    ASSET_KOOPA1_MAP_KCL = 0x076f,
+    ASSET_KOOPA1_MAP_ICG_BIN = 0x0773,
+    ASSET_KOOPA1_MAP_ICL_BIN = 0x0774,
+};
 
 /* Definition order is what makes the compiler's size sort match address order.
  */
@@ -8,58 +21,58 @@
 /* The small actor blocks reserve three entry slots. Counts of one or two leave
  * the remaining slots as all-ones padding. */
 
-extern u16 data_ov043_02111b00[1];
-extern u16 data_ov043_02111b04[2];
-extern ObjTable data_ov043_02111b08;
-extern ObjTable data_ov043_02111b10;
-extern Area data_ov043_02111b18[1];
-extern ExitEntry data_ov043_02111b24[1];
-extern ObjSubTable data_ov043_02111b34[2];
-extern LevelRec data_ov043_02111b44;
+extern u16 sKoopa1MapMinimapScales[1];
+extern u16 sKoopa1MapMinimapTiles[2];
+extern ObjTable sKoopa1MapObjTable;
+extern ObjTable sKoopa1MapArea0ObjTable;
+extern Area sKoopa1MapAreas[1];
+extern ExitEntry sKoopa1MapExits[1];
+extern ObjSubTable sKoopa1MapArea0ObjSubTables[2];
+extern LevelRec sKoopa1MapLevelInfo;
 extern CLPS_Block sKm1Dorifu1Clps;
-extern CLPS_Block data_ov043_02111b80;
+extern CLPS_Block sObjKm1KurumaClps;
 extern CLPS_Block sKm1Dorifu2Clps;
-extern CLPS_Block data_ov043_02111bc0;
+extern CLPS_Block sObjKm1KurumajikuClps;
 extern CLPS_Block data_ov043_02111be0;
-extern CLPS_Block data_ov043_02111c00;
+extern CLPS_Block sObjKm1UkishimaClps;
 extern CLPS_Block data_ov043_02111c20;
 extern CLPS_Block sKm1Dorifu0Clps;
 extern CLPS_Block sKm1Dorifu4Clps;
 extern CLPS_Block sKm1Dorifu3Clps;
-extern ObjSubTable data_ov043_02111ca0[5];
-extern ViewEntry data_ov043_02111cc8[5];
-extern StandardEntry data_ov043_02111d10[5];
-extern CLPS_Block96 data_ov043_02111d60;
-extern SimpleEntry data_ov043_02111dc0[66];
-extern StandardEntry data_ov043_02111fd0[42];
+extern ObjSubTable sKoopa1MapObjSubTables[5];
+extern ViewEntry sKoopa1MapViews[5];
+extern StandardEntry sKoopa1MapEntrances[5];
+extern CLPS_Block96 sKoopa1MapClps;
+extern SimpleEntry sKoopa1MapArea0SimpleObjects[66];
+extern StandardEntry sKoopa1MapArea0Objects[42];
 
-u16 data_ov043_02111b00[1] = {0x06a4};
+u16 sKoopa1MapMinimapScales[1] = {0x06a4};
 
-u16 data_ov043_02111b04[2] = {0x0770, 0x0771};
+u16 sKoopa1MapMinimapTiles[2] = {0x0770, 0x0771};
 
-ObjTable data_ov043_02111b10 = {0x0002, {0x00, 0x00}, &data_ov043_02111b34[0]};
+ObjTable sKoopa1MapArea0ObjTable = {0x0002, {0x00, 0x00}, &sKoopa1MapArea0ObjSubTables[0]};
 
-ObjTable data_ov043_02111b08 = {0x0005, {0x00, 0x00}, &data_ov043_02111ca0[0]};
+ObjTable sKoopa1MapObjTable = {0x0005, {0x00, 0x00}, &sKoopa1MapObjSubTables[0]};
 
-Area data_ov043_02111b18[1] = {{&data_ov043_02111b10, 0, 0x00, {0x00, 0xf0, 0x0a}}};
+Area sKoopa1MapAreas[1] = {{&sKoopa1MapArea0ObjTable, 0, 0x00, {0x00, 0xf0, 0x0a}}};
 
-ObjSubTable data_ov043_02111b34[2] = {
-    {0x00, 0x2a, {0x00, 0x00}, &data_ov043_02111fd0[0]},
-    {0x05, 0x42, {0x00, 0x00}, &data_ov043_02111dc0[0]},
+ObjSubTable sKoopa1MapArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 42, {0, 0}, &sKoopa1MapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 66, {0, 0}, &sKoopa1MapArea0SimpleObjects[0]},
 };
 
-ExitEntry data_ov043_02111b24[1] = {
-    0x19ff, 0x0b22, 0x005d, (s16)0xc000, 0x0000, {0x24, 0x00, 0x04, 0x11},
+ExitEntry sKoopa1MapExits[1] = {
+    0x19ff, 0x0b22, 0x005d, (s16)0xc000, 0x0000, {SUBLEVEL_KOOPA1_BOSS, 0x00, 0x04, 0x11},
 };
 
-LevelRec data_ov043_02111b44 = {
-    (struct CLPS_Block *)&data_ov043_02111d60,
-    &data_ov043_02111b08,
-    0x0772,
-    0x076f,
-    0x0773,
-    0x0774,
-    (struct Area *)&data_ov043_02111b18[0],
+LevelRec sKoopa1MapLevelInfo = {
+    (struct CLPS_Block *)&sKoopa1MapClps,
+    &sKoopa1MapObjTable,
+    ASSET_KOOPA1_MAP_ALL_BMD,
+    ASSET_KOOPA1_MAP_KCL,
+    ASSET_KOOPA1_MAP_ICG_BIN,
+    ASSET_KOOPA1_MAP_ICL_BIN,
+    (struct Area *)&sKoopa1MapAreas[0],
     0x01,
     0x00,
     0x0640,
@@ -73,7 +86,7 @@ CLPS_Block sKm1Dorifu4Clps = {
     {{0x00004fc0, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov043_02111c00 = {
+CLPS_Block sObjKm1UkishimaClps = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -87,7 +100,7 @@ CLPS_Block data_ov043_02111be0 = {
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov043_02111b80 = {
+CLPS_Block sObjKm1KurumaClps = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -101,7 +114,7 @@ CLPS_Block sKm1Dorifu2Clps = {
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov043_02111bc0 = {
+CLPS_Block sObjKm1KurumajikuClps = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -136,15 +149,15 @@ CLPS_Block sKm1Dorifu1Clps = {
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable data_ov043_02111ca0[5] = {
-    {0x04, 0x05, {0x00, 0x00}, &data_ov043_02111cc8[0]},
-    {0x0b, 0x02, {0x00, 0x00}, &data_ov043_02111b04[0]},
-    {0x01, 0x05, {0x00, 0x00}, &data_ov043_02111d10[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &data_ov043_02111b00[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &data_ov043_02111b24[0]},
+ObjSubTable sKoopa1MapObjSubTables[5] = {
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sKoopa1MapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, &sKoopa1MapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sKoopa1MapEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sKoopa1MapMinimapScales[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sKoopa1MapExits[0]},
 };
 
-ViewEntry data_ov043_02111cc8[5] = {
+ViewEntry sKoopa1MapViews[5] = {
     {0x02, 0xff, (s16)0xe250, (s16)0xf69d, 0x1194, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x02, 0xff, 0x0da8, (s16)0xf8f9, 0x140e, {0x00, 0x00}, (s16)0xa000, 0x0000},
     {0x02, 0xff, (s16)0xdf92, 0x03ed, 0x01a2, {0x00, 0x00}, 0x6000, 0x0000},
@@ -152,15 +165,17 @@ ViewEntry data_ov043_02111cc8[5] = {
     {0x02, 0xff, 0x173e, 0x0d48, 0x0226, {0x00, 0x00}, 0x6000, 0x0000},
 };
 
-StandardEntry data_ov043_02111d10[5] = {
+StandardEntry sKoopa1MapEntrances[5] = {
+    /* 0: from Castle 1F, sCastle1fExits[8] */
     {0x0000, (s16)0xe318, (s16)0xf768, 0x0ed8, 0x0000, 0x4000, 0x0000, 0x0200},
     {0x0000, (s16)0xe318, (s16)0xf768, 0x0d7a, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe318, (s16)0xf768, 0x0fa0, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe318, (s16)0xf768, 0x1068, 0x0000, 0x4000, 0x0000, 0x0000},
+    /* 4: back from Koopa1 Boss, sKoopa1MapExits[0] */
     {0x0000, 0x189a, 0x0e10, 0x0000, 0x0000, 0x4000, 0x0000, 0x0220},
 };
 
-CLPS_Block96 data_ov043_02111d60 = {
+CLPS_Block96 sKoopa1MapClps = {
     0x53504c43,
     0x0008,
     0x0009,
@@ -177,7 +192,7 @@ CLPS_Block96 data_ov043_02111d60 = {
      {0xffffffff, 0xffffffff}},
 };
 
-SimpleEntry data_ov043_02111dc0[66] = {
+SimpleEntry sKoopa1MapArea0SimpleObjects[66] = {
     {0x2226, (s16)0xe23c, (s16)0xf45c, 0x12c0}, {0x2226, (s16)0xf434, (s16)0xf527, 0x113a},
     {0xe225, (s16)0xf9a7, (s16)0xf4ac, 0x0dac}, {0xe225, (s16)0xf8df, (s16)0xf4ac, 0x0e10},
     {0xe225, (s16)0xf87b, (s16)0xf4ac, 0x0ed8}, {0xe225, (s16)0xf8df, (s16)0xf4ac, 0x0fa0},
@@ -213,7 +228,7 @@ SimpleEntry data_ov043_02111dc0[66] = {
     {0xe3ff, 0x09c4, (s16)0xf650, 0x0e10},      {0xc43f, (s16)0xfc31, 0x0802, 0x0032},
 };
 
-StandardEntry data_ov043_02111fd0[42] = {
+StandardEntry sKoopa1MapArea0Objects[42] = {
     {0x00ae, 0x05af, 0x04db, 0x01f4, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x00ae, (s16)0xff70, 0x0369, 0x01f4, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x00af, 0x1423, 0x06a4, (s16)0xfffa, 0x0000, 0x0000, 0x0000, 0xff00},

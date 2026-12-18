@@ -183,7 +183,7 @@
       "ordinal": 20
     },
     {
-      "symbol": "_Z19func_ov002_020eff90P4dBgWP8dActor_cS2_",
+      "symbol": "_Z17OnPathLiftStoodOnP4dBgWP8dActor_cS2_",
       "address": "0x020eff90",
       "size": "0x00000028",
       "legacy_source": "src/func_ov002_020eff90.cpp",
@@ -264,7 +264,7 @@
       "evidence": "compiler temporary for the PATH record's execute pointer-to-member; retail first word is 0x020ef670"
     },
     {
-      "symbol": "data_ov002_0210af00",
+      "symbol": "sPathModelScale",
       "address": "0x0210af00",
       "size": "0xc",
       "evidence": "the 0x2000-scale triple RenderPathModels applies to all three path models; retail bytes are three 0x2000 words"
@@ -282,7 +282,7 @@
       "evidence": "this class's own RTTI name string"
     },
     {
-      "symbol": "data_ov002_0210af2c",
+      "symbol": "sPathLiftStates",
       "address": "0x0210af2c",
       "size": "0x3c",
       "evidence": "the three PathLiftState records SetState and BaseBehavior index; pointer-to-member slots are zero in ROM and filled by __sinit_d_path_lift_actor.cpp, name slots link to the state-name slots"
@@ -455,7 +455,7 @@
       "source": "0x02107294",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210af2c",
+      "symbol": "sPathLiftStates",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210af2c"
@@ -593,7 +593,7 @@
   ],
   "notes": [
     "Partial production promotion, not completion of the class/TU assignment.",
-    "The state data data_ov002_0210af2c, the scale triple data_ov002_0210af00, the class metadata records and the __sinit_d_path_lift_actor.cpp static initializer are this TU's own emission; the handwritten __sinit_ov002_021071f4 source is retired. Foreign-home compiler metadata duplicates are measured at configured ROM homes; no coined or unowned metadata waiver.",
+    "The state data sPathLiftStates, the scale triple sPathModelScale, the class metadata records and the __sinit_d_path_lift_actor.cpp static initializer are this TU's own emission; the handwritten __sinit_ov002_021071f4 source is retired. Foreign-home compiler metadata duplicates are measured at configured ROM homes; no coined or unowned metadata waiver.",
     "Follow-up: independently reconstruct the complete lifecycle and state-data TU boundary; current 22-function slice (the destructor pair included) is the verified useful subset.",
     "The 17 helper member names are inferred from matched bodies/state-table use; RTTI proves dPathLiftActor_c class identity, not original English member spellings. Const qualification on HasNonzeroAngleZ, Param10ModeIs1, Param12ModeIs1, Param08ModeIs2, Param08ModeIs1Or2 and IsUnk42cSet is inferred from read-only bodies; ARM bytes cannot distinguish the original qualification. SetState(int) uses an inferred int spelling for a word-sized argument.",
     "FORCING FUNCTIONS AND PRAGMA. This TU compiles under `#pragma defer_codegen off` and carries two uncalled functions, dPathLiftActor_c_EmitDeletingDestructor and dPathLiftActor_c_EmitDestructor, recorded as compiler_only_output deadstrip rows. They are the parse-time trigger that places D0 then D1 ahead of the real members and are not in the ROM. The destructor itself stays inline in include/dPathLiftActor_c.h because the class's descendants inline its vptr store."
@@ -614,7 +614,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h declares an empty ~Vector3(), so every automatic Vector3 in this TU odr-uses it: StatePath declares six (prev, node, diff1, diff2, scaled1, scaled2), UpdatePathModels declares node and the block-scoped diff it hands to Vec3_Sub, and RenderPathModels copies data_ov002_0210af00 into the by-value local it passes to dExtSimpleModel_c::Render. mwccarm therefore re-emits Vector3's vague-linkage D1 (4 bytes, bx lr, STB_LOPROC, no relocation and no caller in this object) alongside the licensed text. tools/relocs.py load_symbol_homes reports exactly one configured home for this spelling, arm9:0x020072c0 kind:function(arm,size=0x4), owned by an already-enrolled source; rombuild byte-compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
+      "reason": "include/types.h declares an empty ~Vector3(), so every automatic Vector3 in this TU odr-uses it: StatePath declares six (prev, node, diff1, diff2, scaled1, scaled2), UpdatePathModels declares node and the block-scoped diff it hands to Vec3_Sub, and RenderPathModels copies sPathModelScale into the by-value local it passes to dExtSimpleModel_c::Render. mwccarm therefore re-emits Vector3's vague-linkage D1 (4 bytes, bx lr, STB_LOPROC, no relocation and no caller in this object) alongside the licensed text. tools/relocs.py load_symbol_homes reports exactly one configured home for this spelling, arm9:0x020072c0 kind:function(arm,size=0x4), owned by an already-enrolled source; rombuild byte-compares this object's body against those cartridge bytes and refuses anything but byte-identical vague-linkage output before discarding the duplicate."
     },
     {
       "symbol": "_ZTI7fBase_c",

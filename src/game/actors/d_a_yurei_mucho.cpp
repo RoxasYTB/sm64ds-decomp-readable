@@ -288,8 +288,8 @@ int daYurei_Mucho_c::ChangeState(State *s) {
 
 /* -------------------------------------------------------------------------- */
 int daYurei_Mucho_c::EnterIdle() {
-    mTargetAngle = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
-    mStateTimer = ((((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0x1f) + 50);
+    mTargetAngle = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
+    mStateTimer = ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 50);
     mAnmModel.SetAnim((BCA_File *)gYureiMuchoWaitAnimFile.filePtr, 0, 0x1000, 0);
     return 1;
 }

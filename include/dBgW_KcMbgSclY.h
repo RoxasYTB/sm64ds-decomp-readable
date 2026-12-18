@@ -5,7 +5,7 @@
 #include "dBgW_KcMbg.h"
 
 /* A moving mesh collider that stretches vertically (the Snowman's body,
- * lift chains), vtable _ZTV14dBgW_KcMbgSclY at 0x02099490. Derives
+ * lift chains), vtable _ZTV14dBgW_KcMbgSclY. Derives
  * from dBgW_KcMbg; its two fields sit at 0x1c8, which is what
  * pins the parent's size. GetTriangleOrigin stays on the parent's
  * implementation; GetNormal re-normalizes after scaling x and z by

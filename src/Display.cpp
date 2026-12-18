@@ -16,28 +16,28 @@
 #include "nitro/hw/mmap_global.h"
 #include "nitro/mi/memory.h"
 
-extern "C" void func_02011d5c(int mode);
-extern "C" void func_0203bd24(void);
-extern "C" void func_0200f468(void);
-extern "C" void func_0200f46c(void);
-extern void func_0200f4b4(void);
-extern void func_0200f4f4(void);
-extern void func_02018ec0(void);
-extern void func_02018efc(void);
-extern void func_0202345c(void);
-extern "C" int func_02019018(void);
+extern "C" void Sound_SetOutputEffect(int mode);
+extern "C" void DisplayPowerOnStub(void);
+extern "C" void FrameStartHookStub(void);
+extern "C" void DisplayInitHookStub(void);
+extern void ResetMatrixStacks(void);
+extern void Initialise3dGraphicsAndView(void);
+extern void AdvanceTransitionFader(void);
+extern void AdvanceActiveSceneFader(void);
+extern void AdvanceSoftResetFader(void);
+extern "C" int Are3dEnginesPowered(void);
 
 class dFdBrightness_c;
 
 /* 3D engines are powered at boot. The three zero bytes after this are
    ALIGNALL(4) before the next .data input. */
-u8 data_0208ee00 = 1;
+u8 g3dEnginesPowered = 1;
 
 u8 gSubScreenLayers;
-u8 data_0209d458;
+u8 gSubScreenWindows;
 u8 gMainScreenLayers;
-u8 data_0209d460;
-u8 data_0209d464;
+u8 gMainScreenWindows;
+u8 g3dSwapPending;
 short gBg0HOffset;
 short gBg0VOffset;
 short gSubBg2VOffset;
@@ -55,38 +55,38 @@ short gBg2HOffset;
 short gBg1VOffset;
 short gBg1HOffset;
 dGraph_c::callback_c *gGraphCallback;
-dFdBrightness_c *data_0209d4ac;
-dFdBrightness_c *data_0209d4b0;
+dFdBrightness_c *gActiveSceneFader;
+dFdBrightness_c *gTransitionFader;
 union SoundModeStorage {
     u8 byte;
     u32 word;
 };
-union SoundModeStorage data_0209d4b4;
+union SoundModeStorage gSoundMode;
 
 extern "C" int GetSoundMode(void) {
-    return data_0209d4b4.byte;
+    return gSoundMode.byte;
 }
 
 extern "C" void SetSoundMode(int mode) {
-    data_0209d4b4.byte = mode;
+    gSoundMode.byte = mode;
     switch (mode) {
     case 0:
-        func_02011d5c(1);
+        Sound_SetOutputEffect(1);
         break;
     case 1:
-        func_02011d5c(2);
+        Sound_SetOutputEffect(2);
         break;
     default:
-        func_02011d5c(0);
+        Sound_SetOutputEffect(0);
         break;
     }
 }
 
-void func_02019440(void) {
+void InitDisplayEngines(void) {
     volatile int b;
     volatile int a;
     volatile int c;
-    func_0203bd24();
+    DisplayPowerOnStub();
     GX_SetPower(GX_POWER_ALL);
     GX_VBlankIntr(1);
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
@@ -98,39 +98,39 @@ void func_02019440(void) {
     c = 0;
     MI_CpuFillFast((void *)HW_PLTT, c, HW_PLTT_SIZE);
     gGraphCallback = 0;
-    data_0209d4ac = 0;
-    data_0209d4b0 = 0;
-    func_0200f4f4();
-    func_0200f46c();
+    gActiveSceneFader = 0;
+    gTransitionFader = 0;
+    Initialise3dGraphicsAndView();
+    DisplayInitHookStub();
 }
 
-void func_02019404(void) {
+void RunGraphCallback1(void) {
     dGraph_c::callback_c *callback = gGraphCallback;
     if (!callback)
         return;
     callback->GraphCallback1();
 }
 
-void func_02019390(void) {
+void BeginFrame(void) {
     dGraph_c::callback_c *callback = gGraphCallback;
     if (callback != 0) {
         if (callback->GraphCallback0() == 0) {
-            func_0202345c();
-            func_02018efc();
+            AdvanceSoftResetFader();
+            AdvanceActiveSceneFader();
             return;
         }
     }
     OAM::Reset();
-    if (func_02019018() != 0) {
-        func_0200f4b4();
+    if (Are3dEnginesPowered() != 0) {
+        ResetMatrixStacks();
     }
-    func_0200f468();
-    func_0202345c();
-    func_02018efc();
-    func_02018ec0();
+    FrameStartHookStub();
+    AdvanceSoftResetFader();
+    AdvanceActiveSceneFader();
+    AdvanceTransitionFader();
 }
 
-void func_02019144(void) {
+void CommitDisplayState(void) {
     dGraph_c::callback_c *callback = gGraphCallback;
     if (callback != 0) {
         if (callback->GraphCallback2() == 0)
@@ -155,36 +155,36 @@ void func_02019144(void) {
     G2S_SetBG3Offset(gSubBg3HOffset, gSubBg3VOffset);
 }
 
-extern "C" void func_02019100(void) {
+extern "C" void RunGraphCallback3(void) {
     dGraph_c::callback_c *o = gGraphCallback;
     if (o)
         o->GraphCallback3();
-    data_0209d464 = 0;
+    g3dSwapPending = 0;
 }
 
-extern "C" void func_020190b8(void) {
-    if (func_02019018() == 0)
+extern "C" void SwapBuffers3d(void) {
+    if (Are3dEnginesPowered() == 0)
         return;
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_W);
-    data_0209d464 = 1;
+    g3dSwapPending = 1;
 }
 
 extern "C" void Enable3dEngines(void) {
-    func_020190b8();
+    SwapBuffers3d();
     REG_POWCNT1 |= 8;
     REG_POWCNT1 |= 4;
-    data_0208ee00 = 1;
+    g3dEnginesPowered = 1;
 }
 
 extern "C" void Disable3dEngines(void) {
-    func_020190b8();
+    SwapBuffers3d();
     REG_POWCNT1 &= ~8;
     REG_POWCNT1 &= ~4;
-    data_0208ee00 = 0;
+    g3dEnginesPowered = 0;
 }
 
-extern "C" int func_02019018(void) {
-    return data_0208ee00;
+extern "C" int Are3dEnginesPowered(void) {
+    return g3dEnginesPowered;
 }
 
 extern "C" void SetBg0Offset(int a, int b) {

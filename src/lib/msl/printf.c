@@ -44,20 +44,20 @@ enum {
 };
 
 extern void __num2dec(void *f, double x, void *d);
-extern int func_01ff9e2c(double a, double b);
+extern int _dls(double a, double b);
 extern double fabs(double x);
 extern const unsigned short __msl_ctype_map[132];
-extern char data_0209a5ec[];
-extern char data_0209a5f4[];
+extern char sNegInfUpperString[];
+extern char sNegInfLowerString[];
 /* The four specials whose sizes ascend. The signed forms on either side
    are shorter or longer and would sort out of address order. */
 char sInfUpperString[4] = "INF";
 char sInfLowerString[4] = "inf";
 char sNegNanUpperString[8] = "-NAN";
 char sNegNanLowerString[8] = "-nan";
-extern char data_0209a614[];
-extern char data_0209a618[];
-extern char data_0209a61c[];
+extern char sNanUpperString[];
+extern char sNanLowerString[];
+extern char sHexZeroString[];
 
 #define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (__msl_ctype_map[c] & 0x200))
 #define isdigit_(c) ((c) < 0 || (c) >= 128 ? 0 : __msl_ctype_map[c] & 8)
@@ -497,7 +497,7 @@ char *double2hex(double x, char *buff_end, print_format format) {
 
     if (fabs(x) == 0.0) {
         p = buff_end - 6;
-        strcpy(p, data_0209a61c);
+        strcpy(p, sHexZeroString);
         return p;
     }
 
@@ -505,9 +505,9 @@ char *double2hex(double x, char *buff_end, print_format format) {
         if (dec.sgn) {
             p = buff_end - 5;
             if (code == 'A')
-                strcpy(p, data_0209a5ec);
+                strcpy(p, sNegInfUpperString);
             else
-                strcpy(p, data_0209a5f4);
+                strcpy(p, sNegInfLowerString);
         } else {
             p = buff_end - 4;
             if (code == 'A')
@@ -526,9 +526,9 @@ char *double2hex(double x, char *buff_end, print_format format) {
         } else {
             p = buff_end - 4;
             if (code == 'A')
-                strcpy(p, data_0209a614);
+                strcpy(p, sNanUpperString);
             else
-                strcpy(p, data_0209a618);
+                strcpy(p, sNanLowerString);
         }
         return p;
     }
@@ -709,12 +709,12 @@ char *float2str(double x, char *buff_end, print_format format) {
         break;
 
     case 'I':
-        if (func_01ff9e2c(x, 0.0)) {
+        if (_dls(x, 0.0)) {
             p = (unsigned char *)buff_end - 5;
             if (ISUPPER(code))
-                strcpy((char *)p, data_0209a5ec);
+                strcpy((char *)p, sNegInfUpperString);
             else
-                strcpy((char *)p, data_0209a5f4);
+                strcpy((char *)p, sNegInfLowerString);
         } else {
             p = (unsigned char *)buff_end - 4;
             if (ISUPPER(code))
@@ -734,9 +734,9 @@ char *float2str(double x, char *buff_end, print_format format) {
         } else {
             p = (unsigned char *)buff_end - 4;
             if (ISUPPER(code))
-                strcpy((char *)p, data_0209a614);
+                strcpy((char *)p, sNanUpperString);
             else
-                strcpy((char *)p, data_0209a618);
+                strcpy((char *)p, sNanLowerString);
         }
         return (char *)p;
     }

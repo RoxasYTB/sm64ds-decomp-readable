@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_figure_scene -- ov007 unit 0x020b2764..0x020b2cdc: 4 functions, .text only.
+/* dsmt_figure_scene -- ov007 unit: 4 functions, .text only.
  *
  * The title menu's figure scene: the work block's model, its two figures
  * and the three full-screen quads drawn with them. ov007
@@ -35,7 +35,7 @@
  * FigureScene_LoadModel). FigureScene_Create references no ov007 data; it is
  * the one caller of FigureScene_LoadModel and builds what FigureScene_Destroy
  * frees. FigureScene_LoadModel alone uses the bss words
- * 0x02103348..0x02103360, which end where dsmt_cursor's (0x02103360)
+ * 0x02103348..0x02103360, which end where dsmt_cursor's
  * begin. The previous function, Title_DrawScreenSprites, draws a quad
  * (Sprite_Draw) and references no ov007 data, so it is left out;
  * the next one, Cursor_GetState, starts dsmt_cursor.
@@ -824,7 +824,7 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
         gFaceDemoBcaFiles[i] = FileCache_Get(setFiles[i]);
         gFaceDemoBtpFiles[i] = FileCache_Get(figureFiles[i]);
     }
-    ((BMD_File *)file)->func_02044efc();
+    ((BMD_File *)file)->BuildInverseBindMatrices();
     model = Model_Create(file, 6);
     Model_BindBoneAnims(model, gFaceDemoBcaFiles, 3);
     Model_BindTexPatternAnims(model, gFaceDemoBtpFiles, 3);

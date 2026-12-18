@@ -417,7 +417,7 @@ from:0x021265d0 kind:load to:0x02126e00 module:overlay(78)
 from:0x021265ec kind:load to:0x0209e650 module:main
 from:0x021265f0 kind:load to:0x0212710c module:overlay(78)
 from:0x02126604 kind:arm_call to:0x02043444 module:main
-from:0x02126610 kind:arm_call to:0x020aed98 module:overlays(2,7)
+from:0x02126610 kind:arm_call to:0x020aed98 module:overlay(2)
 from:0x02126620 kind:arm_call to:0x02037430 module:main
 from:0x02126628 kind:arm_call to:0x020166d4 module:main
 from:0x02126630 kind:arm_call to:0x02014a84 module:main

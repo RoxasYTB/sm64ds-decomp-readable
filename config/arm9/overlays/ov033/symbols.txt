@@ -13,22 +13,22 @@ _ZN14daObjTtWater_c6RenderEv kind:function(arm,size=0x34) addr:0x021114c4
 _ZN14daObjTtWater_c8BehaviorEv kind:function(arm,size=0xc4) addr:0x021114f8
 _ZN14daObjTtWater_c13InitResourcesEv kind:function(arm,size=0xd4) addr:0x021115bc
 _Z24daObjTtWater_c_classInitv kind:function(arm,size=0x38) addr:0x02111690
-data_ov033_021116c8 kind:data(any) addr:0x021116c8
-data_ov033_021116cc kind:data(any) addr:0x021116cc
-data_ov033_021116d0 kind:data(any) addr:0x021116d0
-data_ov033_021116d4 kind:data(any) addr:0x021116d4
-data_ov033_021116d8 kind:data(any) addr:0x021116d8
+sObjTtWaterTexAnimRotations kind:data(any) addr:0x021116c8
+sTibiDekaTArea0TexAnimRotations kind:data(any) addr:0x021116cc
+sObjTtWaterTexAnimScales kind:data(any) addr:0x021116d0
+sTibiDekaTArea0TexAnimScales kind:data(any) addr:0x021116d4
+sObjTtWaterTexAnimMaterials kind:data(any) addr:0x021116d8
 data_ov033_021116e0 kind:data(any) addr:0x021116e0 ambiguous
-data_ov033_021116f4 kind:data(any) addr:0x021116f4
+sTibiDekaTArea0TexAnimMaterials kind:data(any) addr:0x021116f4
 data_ov033_02111700 kind:data(any) addr:0x02111700 ambiguous
-data_ov033_02111710 kind:data(any) addr:0x02111710
+sTibiDekaTArea0TexAnimTranslations kind:data(any) addr:0x02111710
 data_ov033_02111720 kind:data(any) addr:0x02111720 ambiguous
 data_ov033_02111740 kind:data(any) addr:0x02111740 ambiguous
 data_ov033_02111760 kind:data(any) addr:0x02111760 ambiguous
 data_ov033_02111768 kind:data(any) addr:0x02111768 ambiguous
 data_ov033_02111834 kind:data(any) addr:0x02111834 ambiguous
 data_ov033_02111844 kind:data(any) addr:0x02111844 ambiguous
-data_ov033_0211187c kind:data(any) addr:0x0211187c
+sObjTtWaterTexAnimTranslations kind:data(any) addr:0x0211187c
 data_ov033_0211190c kind:data(any) addr:0x0211190c ambiguous
 data_ov033_02111928 kind:data(any) addr:0x02111928 ambiguous
 data_ov033_0211192c kind:data(any) addr:0x0211192c ambiguous
@@ -39,48 +39,48 @@ __sinit_d_a_obj_tt_futa.cpp kind:function(arm,size=0x6c) addr:0x021119e8
 __sinit_d_a_obj_tt_water.cpp kind:function(arm,size=0x6c) addr:0x02111a54
 .p__sinit_d_a_obj_tt_futa.cpp kind:data(word) addr:0x02111ac0
 .p__sinit_d_a_obj_tt_water.cpp kind:data(word) addr:0x02111ac4
-data_ov033_02111ae0 kind:data(any) addr:0x02111ae0
-data_ov033_02111ae4 kind:data(any) addr:0x02111ae4
-data_ov033_02111ae8 kind:data(any) addr:0x02111ae8
-data_ov033_02111aec kind:data(any) addr:0x02111aec
-data_ov033_02111af4 kind:data(any) addr:0x02111af4
-data_ov033_02111afc kind:data(any) addr:0x02111afc
-data_ov033_02111b04 kind:data(any) addr:0x02111b04
-data_ov033_02111b0c kind:data(any) addr:0x02111b0c
-data_ov033_02111b14 kind:data(any) addr:0x02111b14
-data_ov033_02111b20 kind:data(any) addr:0x02111b20
-data_ov033_02111b2c kind:data(any) addr:0x02111b2c
+sTibiDekaTMinimapTiles kind:data(any) addr:0x02111ae0
+sTibiDekaTMinimapScales kind:data(any) addr:0x02111ae4
+sTibiDekaTStarCamera kind:data(any) addr:0x02111ae8
+sTibiDekaTObjTable kind:data(any) addr:0x02111aec
+sTibiDekaTTeleportSources kind:data(any) addr:0x02111af4
+sTibiDekaTArea0ObjTable kind:data(any) addr:0x02111afc
+sTibiDekaTTeleportDests kind:data(any) addr:0x02111b04
+sTibiDekaTArea0Star4SimpleObjects kind:data(any) addr:0x02111b0c
+sObjTtWaterTexAnimMaterialName kind:data(any) addr:0x02111b14
+sTibiDekaTAreas kind:data(any) addr:0x02111b20
+sTibiDekaTArea0Star2Objects kind:data(any) addr:0x02111b2c
 data_ov033_02111b34 kind:data(any) addr:0x02111b34 ambiguous
-data_ov033_02111b3c kind:data(any) addr:0x02111b3c
+sTibiDekaTArea0Star4Objects kind:data(any) addr:0x02111b3c
 data_ov033_02111b44 kind:data(any) addr:0x02111b44 ambiguous
-data_ov033_02111b4c kind:data(any) addr:0x02111b4c
-data_ov033_02111b5c kind:data(any) addr:0x02111b5c
+sTibiDekaTArea0Star3Objects kind:data(any) addr:0x02111b4c
+sTibiDekaTArea0Star5Objects kind:data(any) addr:0x02111b5c
 data_ov033_02111b64 kind:data(any) addr:0x02111b64 ambiguous
 data_ov033_02111b68 kind:data(any) addr:0x02111b68 ambiguous
-data_ov033_02111b6c kind:data(any) addr:0x02111b6c
+sTibiDekaTArea0Star6Objects kind:data(any) addr:0x02111b6c
 data_ov033_02111b74 kind:data(any) addr:0x02111b74 ambiguous
-data_ov033_02111b7c kind:data(any) addr:0x02111b7c
+sTibiDekaTArea0Star7Objects kind:data(any) addr:0x02111b7c
 data_ov033_02111b88 kind:data(any) addr:0x02111b88 ambiguous
-data_ov033_02111b8c kind:data(any) addr:0x02111b8c
-data_ov033_02111b9c kind:data(any) addr:0x02111b9c
-data_ov033_02111bb0 kind:data(any) addr:0x02111bb0
-data_ov033_02111bc8 kind:data(any) addr:0x02111bc8
+sTibiDekaTArea0Star1Objects kind:data(any) addr:0x02111b8c
+sTibiDekaTPaths kind:data(any) addr:0x02111b9c
+sTibiDekaTArea0TexAnim kind:data(any) addr:0x02111bb0
+sObjTtWaterTexAnim kind:data(any) addr:0x02111bc8
 data_ov033_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
-data_ov033_02111be0 kind:data(any) addr:0x02111be0 ambiguous
-data_ov033_02111bfc kind:data(any) addr:0x02111bfc
-data_ov033_02111c1c kind:data(any) addr:0x02111c1c
+sTibiDekaTLevelInfo kind:data(any) addr:0x02111be0 ambiguous
+sObjTtFutaClps kind:data(any) addr:0x02111bfc
+sObjTtWaterClps kind:data(any) addr:0x02111c1c
 data_ov033_02111c20 kind:data(any) addr:0x02111c20 ambiguous
-data_ov033_02111c3c kind:data(any) addr:0x02111c3c
+sTibiDekaTExits kind:data(any) addr:0x02111c3c
 data_ov033_02111c54 kind:data(any) addr:0x02111c54 ambiguous
-data_ov033_02111c68 kind:data(any) addr:0x02111c68
-data_ov033_02111cb8 kind:data(any) addr:0x02111cb8
+sTibiDekaTArea0ObjSubTables kind:data(any) addr:0x02111c68
+sTibiDekaTObjSubTables kind:data(any) addr:0x02111cb8
 data_ov033_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
-data_ov033_02111d08 kind:data(any) addr:0x02111d08
-data_ov033_02111d6c kind:data(any) addr:0x02111d6c
-data_ov033_02111dd4 kind:data(any) addr:0x02111dd4
-data_ov033_02111e44 kind:data(any) addr:0x02111e44
-data_ov033_02111ee4 kind:data(any) addr:0x02111ee4
-data_ov033_02111f9c kind:data(any) addr:0x02111f9c
+sTibiDekaTViews kind:data(any) addr:0x02111d08
+sTibiDekaTPathNodes kind:data(any) addr:0x02111d6c
+sTibiDekaTEntrances kind:data(any) addr:0x02111dd4
+sTibiDekaTClps kind:data(any) addr:0x02111e44
+sTibiDekaTArea0SimpleObjects kind:data(any) addr:0x02111ee4
+sTibiDekaTArea0Objects kind:data(any) addr:0x02111f9c
 data_ov033_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
 data_ov033_0211208c kind:data(any) addr:0x0211208c ambiguous
 data_ov033_021120a4 kind:data(any) addr:0x021120a4 ambiguous
@@ -121,12 +121,12 @@ data_ov033_0211244c kind:data(any) addr:0x0211244c ambiguous
 data_ov033_02112464 kind:data(any) addr:0x02112464 ambiguous
 data_ov033_02112494 kind:data(any) addr:0x02112494 ambiguous
 data_ov033_021124ac kind:data(any) addr:0x021124ac ambiguous
-data_ov033_021124c0 kind:bss addr:0x021124c0
-data_ov033_021124c8 kind:bss addr:0x021124c8
+gTtObjFutaCollisionFile kind:bss addr:0x021124c0
+gTtObjFutaModelFile kind:bss addr:0x021124c8
 @424 kind:bss addr:0x021124d0
 @423 kind:bss addr:0x021124dc
-data_ov033_021124e8 kind:bss addr:0x021124e8
-data_ov033_021124f0 kind:bss addr:0x021124f0
+gTtObjWaterCollisionFile kind:bss addr:0x021124e8
+gTtObjWaterModelFile kind:bss addr:0x021124f0
 @334 kind:bss addr:0x021124f8
 @333 kind:bss addr:0x02112504
 data_ov033_02112510 kind:bss addr:0x02112510

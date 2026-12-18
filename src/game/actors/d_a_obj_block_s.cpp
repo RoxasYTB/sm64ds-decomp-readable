@@ -1,6 +1,6 @@
 //cpp
 /* daObjBlockS_c -- small breakable crate (BLOCK_S, ov098).
- * 37 functions, .text 0x02138040..0x02139f70, ending with classInit.
+ * 37 functions, ending with classInit.
  * (registry profile BLOCK_S): it sits where it is placed, can be picked up
  * and thrown by a player, spat out or swallowed, slides and bounces on
  * the floor, sinks into quicksand, and breaks (paying out three coins once)
@@ -12,16 +12,16 @@
  * kill it; quicksand and the off-screen respawn path send it to STATE_BROKEN
  * directly, without coins).
  *
- * _ZTS13daObjBlockS_c at ov098 0x0213c500, _ZTI at 0x0213c4d4
- * (base _ZTI10dBgActor_c), _ZTV13daObjBlockS_c at 0x0213c534.
+ * _ZTS13daObjBlockS_c, _ZTI
+ * (base _ZTI10dBgActor_c), _ZTV13daObjBlockS_c.
  * The tree previously called the class Crate (coined).
  *
- * Key function ~daObjBlockS_c (out-of-line): D1 0x02138040, D0 0x021380bc,
+ * Key function ~daObjBlockS_c (out-of-line): D1 daObjBlockS_c::~daObjBlockS_c, D0 daObjBlockS_c::~daObjBlockS_c,
  * D2 homeless. Under `#pragma defer_codegen off` .text is ROM-ascending.
  *
  * STATES. mState (daObjBlockS_c::State) indexes the table at
- * data_ov098_0213c878, built by __sinit_ov098_0213c058 from fourteen
- * member-pointer words in .data (0x0213c458..0x0213c4c0) into seven
+ * sBlockSStates, built by __sinit_ov098_0213c058 from fourteen
+ * member-pointer words in .data into seven
  * {enter, update} pairs. Rows read from the ROM:
  *   0 IDLE       enter 02138b18  update 021389f8
  *   1 CARRIED    enter 021389cc  update 021388bc
@@ -36,16 +36,16 @@
  *
  * Leftover: no member conversion was reverted. Each of the 25 helpers
  *   matched at its original size.
- * Leftover: NotifyWallAttacked1, func_ov002_020f02c8, func_ov002_020f030c
- *   and func_ov002_020f035c stay calls into ov002.
+ * Leftover: NotifyWallAttacked1, Slope_GetSlideAccel, Slope_GetSlideLossFactor
+ *   and Slope_IsSteep stay calls into ov002.
  * Leftover: mFlags bits 0x100 / 0x400 / 0x2000 / 0x4000 / 0x80000 / 0x4000000 and
  *   dCc_c flags bits 0x2000 / 0x8000 are not named in dActor_c.h / dCc_c.h;
  *   they are written as numbers and described by what reading them does.
  * Leftover: sound banks 0x41 / 0x51, the PlayLong id 0x93 and the particle ids
  *   0xe / 0x13a / 0x13b have no names in the tree.
- * Leftover: what func_02035638 tests beyond being a sibling of IsOnWall, what
+ * Leftover: what dBgCh_Actr_IsOnCeiling tests beyond being a sibling of IsOnWall, what
  *   NotifyWallAttacked1 computes, the result of
- *   func_ov002_020f030c (daPly_c.h names it a slide loss factor; the value
+ *   Slope_GetSlideLossFactor (daPly_c.h names it a slide loss factor; the value
  *   is discarded here), the extra arguments of Math_Function_0203b14c and
  *   IsClsnInRangeOnScreen, the 0x199 passed to dBgW_KcMbg::SetFile, and what
  *   daPly_c::Hurt's trailing arguments select.
@@ -125,25 +125,25 @@ enum {
 
 extern u32 gNextActorUpdateMask;
 extern CLPS_Block gBlockSClps;
-extern ResourceDescriptor data_ov098_0213c4c8;
+extern ResourceDescriptor sBlockSResources;
 namespace Particle {
 void RunningSlidingDustAt(s32, s32, s32);
 }
 int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
-int func_ov002_020f030c(int x);
+int Slope_GetSlideLossFactor(int x);
 
 extern "C" int Math_Function_0203b14c(int *dst, int a, int b, int c, int d);
 
 
-/* The state table: data_ov098_0213c878 holds one {enter, update} pair of
+/* The state table: sBlockSStates holds one {enter, update} pair of
    member pointers per state, indexed by mState. */
 typedef void (daObjBlockS_c::*BlockSStateFn)();
 struct BlockSStateEntry {
     BlockSStateFn enter;
     BlockSStateFn update;
 };
-extern BlockSStateEntry data_ov098_0213c878[];
+extern BlockSStateEntry sBlockSStates[];
 
 extern ModelFile gBrokenBlockSModelFile;
 extern ClsnFile gBrokenBlockSCollisionFile;
@@ -152,10 +152,10 @@ extern ClsnFile gBrokenBlockSCollisionFile;
    vertical, copied by value in EnterThrown. */
 /* Kept (#821 r72): copied element by element into u32[4] locals, EnterThrown
    is 0xc8 against 0xa4; u32[4] locals initialised in place match its code but
-   put the tables in .rodata, where the ROM has them in .data (0x0213c4e0). */
+   put the tables in .rodata, where the ROM has them in .data. */
 struct BlockSW4 { u32 w[4]; };
-BlockSW4 data_ov098_0213c4e0 = {{0x28000, 0x28000, 0x50000, 0x1e000}};
-BlockSW4 data_ov098_0213c4f0 = {{0x14000, 0x14000, 0x14000, 0xf000}};
+BlockSW4 sBlockSThrowHorzSpeeds = {{0x28000, 0x28000, 0x50000, 0x1e000}};
+BlockSW4 sBlockSThrowVertSpeeds = {{0x14000, 0x14000, 0x14000, 0xf000}};
 
 #pragma defer_codegen off
 
@@ -412,8 +412,8 @@ void daObjBlockS_c::UpdateThrown() {
  * crate: the player in mHoldingPlayer picks an index (its param1, which
  * daMky_c compares with daPly_c::mCharacter, clamped to 4; 0 when nobody
  * holds the crate) into two four-word tables copied from
- * data_ov098_0213c4e0 (horizontal speed: 40, 40, 80, 30 units) and
- * data_ov098_0213c4f0 (vertical speed: 20, 20, 20, 15 units); an index of 4
+ * sBlockSThrowHorzSpeeds (horizontal speed: 40, 40, 80, 30 units) and
+ * sBlockSThrowVertSpeeds (vertical speed: 20, 20, 20, 15 units); an index of 4
  * would read one word past each copy. mHoldingPlayer moves to mPrevHolder
  * and is cleared, and dCc_c flags bit 0x2000 is set on the first cylinder. */
 void daObjBlockS_c::EnterThrown() {
@@ -425,8 +425,8 @@ void daObjBlockS_c::EnterThrown() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
 
-    arr1 = data_ov098_0213c4e0;
-    arr2 = data_ov098_0213c4f0;
+    arr1 = sBlockSThrowHorzSpeeds;
+    arr2 = sBlockSThrowVertSpeeds;
 
     p = mHoldingPlayer;
     idx = 0;
@@ -503,7 +503,7 @@ void daObjBlockS_c::EnterCarried() {
 /* STATE_IDLE, update. While off screen (mFlags 0x8) with both speeds at 0
  * there is nothing to do and it returns at once. Otherwise: move, run the
  * collision and slide steps, then hit handling and the wall test. It is
- * killed on water or when func_ov098_02138bfc names one of its five
+ * killed on water or when IsTouchingCrusher names one of its five
  * actors. Updates both cylinders, the model matrix and
  * the shadow (while airborne), and refreshes the collider transform when
  * IsClsnInRangeOnScreen accepts the arguments (0x600000, 0). */
@@ -521,7 +521,7 @@ void daObjBlockS_c::UpdateIdle() {
     UpdateFloorContact();
     HandleHits();
     HandleWallHit();
-    if (IsOnWaterFloor() || func_ov098_02138bfc()) {
+    if (IsOnWaterFloor() || IsTouchingCrusher()) {
         Kill();
     }
     mdCcAcPos_c1.Clear();
@@ -545,18 +545,18 @@ void daObjBlockS_c::EnterIdle() {
 }
 
 /* Enters state `i`: stores it in mState and calls that row's enter member of
- * the table at data_ov098_0213c878. */
+ * the table at sBlockSStates. */
 void daObjBlockS_c::SetState(int state) {
     mState = state;
     int j = mState;
-    (this->*data_ov098_0213c878[j].enter)();
+    (this->*sBlockSStates[j].enter)();
 }
 
 /* Runs the update member of the current state's row (called once a frame
  * from the end of Behavior). */
 void daObjBlockS_c::CallStateUpdate() {
     int j = mState;
-    (this->*data_ov098_0213c878[j].update)();
+    (this->*sBlockSStates[j].update)();
 }
 
 /* Returns 1 when the crate is on the ground and the floor's CLPS entry has
@@ -574,15 +574,15 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Returns 1 when func_02035638 (a hit test on the crate's dBgCh_Actr, a
+/* Returns 1 when dBgCh_Actr_IsOnCeiling (a hit test on the crate's dBgCh_Actr, a
  * sibling of IsOnWall) holds and the actor owning the collision it reports is
  * a DOSUN, DONKAKU, DONGURU, BATAN or ONIMASU; STATE_IDLE kills the crate
- * on it. Which surface func_02035638 tests is not recovered here. */
-int daObjBlockS_c::func_ov098_02138bfc()
+ * on it. Which surface dBgCh_Actr_IsOnCeiling tests is not recovered here. */
+int daObjBlockS_c::IsTouchingCrusher()
 {
     dBgPi *r;
     dActor_c *a;
-    if (!func_02035638(&mWithMeshClsn))
+    if (!dBgCh_Actr_IsOnCeiling(&mWithMeshClsn))
         return 0;
     r = mWithMeshClsn.GetSphereResult();
     if (r->GetClsnID() == -1)
@@ -821,7 +821,7 @@ void daObjBlockS_c::HandleWallHit() {
  *
  * The slide: CopyNormalTo fills mFloorNormal.x/Y/Z, n is the floor's CLPS
  * floor class (CLPS::GetFloorClass; include/daPly_c.h calls it the slipperiness class),
- * hl its slide acceleration (func_ov002_020f02c8). a1 is the current
+ * hl its slide acceleration (Slope_GetSlideAccel). a1 is the current
  * velocity (mHorzSpeed along mPrevAngle.y, through the sin / cos table at
  * FX_SinCosTable_), a2 is hl in the direction atan2 of the normal's x and z
  * gives (through the same table), scaled by Vec3_HorzLen of the normal;
@@ -829,7 +829,7 @@ void daObjBlockS_c::HandleWallHit() {
  * 0x64000). mSpeed.y is set to -((normalX * mSpeed.x + normalZ * mSpeed.z)
  * / normalY + 8 units); mSpeed.x / mSpeed.z sit either side of mSpeed.y and
  * are treated here as its x and z companions, which this file does not
- * otherwise confirm. When func_ov002_020f035c(n, mFloorNormal.y) (the
+ * otherwise confirm. When Slope_IsSteep(n, mFloorNormal.y) (the
  * per-class slope test, include/daPly_c.h) is nonzero, the crate is nearly
  * level (|mAngle.x| and |mAngle.z| below 0x10) and mHorzSpeed is above 5 units
  * (0x5000), sound bank 0x51 plays if mSpeed.y is above 10 units and
@@ -838,7 +838,7 @@ void daObjBlockS_c::HandleWallHit() {
  * 0 and is above 10 units (0xa000) the sliding-dust particle and the slide
  * sound (mSlideSoundHandle) run (the extra compare of mClsnYOffsetTarget
  * with 0xa0 is true for every value this file stores there). Finally mAngle.x / mAngle.z ease (a quarter of the
- * difference, at most 0x1000 per call) toward the angles func_02010844 gives
+ * difference, at most 0x1000 per call) toward the angles GetPitchAlongHeading gives
  * for the floor normal, the crate's yaw and the yaw minus a quarter turn. */
 int daObjBlockS_c::UpdateFloorContact() {
     dBgPi *fr;
@@ -888,8 +888,8 @@ int daObjBlockS_c::UpdateFloorContact() {
     fr->surface.CopyNormalTo(mFloorNormal);
     n = fr->surface.clps.GetFloorClass();
     ang = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
-    hl = func_ov002_020f02c8(n);
-    func_ov002_020f030c(n);
+    hl = Slope_GetSlideAccel(n);
+    Slope_GetSlideLossFactor(n);
 
 
     {
@@ -917,7 +917,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         mSpeed.y = -(FX_Div(m0 + m1, mFloorNormal.y) + 0x8000);
     }
 
-    if (func_ov002_020f035c(n, mFloorNormal.y) != 0 && mHorzSpeed > 0x5000) {
+    if (Slope_IsSteep(n, mFloorNormal.y) != 0 && mHorzSpeed > 0x5000) {
         int q0 = mAngle.x;
         int q1;
         int sd;
@@ -943,8 +943,8 @@ int daObjBlockS_c::UpdateFloorContact() {
     }
 
     {
-        s16 r5 = func_02010844(&mFloorNormal, mAngle.y);
-        s16 r4 = func_02010844(&mFloorNormal, (s16)(mAngle.y - 0x4000));
+        s16 r5 = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
+        s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - 0x4000));
         UpdateAngle(mAngle.x, r5, 4, 0x1000);
         UpdateAngle(mAngle.z, r4, 4, 0x1000);
     }
@@ -1061,7 +1061,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
 }
 
 /* Disables the collider, then releases the model and collision files of
- * data_ov098_0213c4c8 when the actor is BLOCK_S. Always returns 1. */
+ * sBlockSResources when the actor is BLOCK_S. Always returns 1. */
 int daObjBlockS_c::CleanupResources()
 {
     ResourceDescriptor *res;
@@ -1069,7 +1069,7 @@ int daObjBlockS_c::CleanupResources()
         mMeshCollider.Disable();
     res = 0;
     if (actorID == ACTOR_BLOCK_S)
-        res = &data_ov098_0213c4c8;
+        res = &sBlockSResources;
     if (res) {
         res->model->Release();
         res->collision->Release();
@@ -1171,7 +1171,7 @@ int daObjBlockS_c::Behavior()
 
 /* Fails (returns 0) unless the actor is BLOCK_S. Saves the spawn position and
  * angles as the home, then builds the crate from the ResourceDescriptor at
- * data_ov098_0213c4c8 (model file, collision file, CLPS block): model,
+ * sBlockSResources (model file, collision file, CLPS block): model,
  * cuboid shadow, KCL mesh collider (SetFile with mClsnMat, an fx32 0x199
  * (about 0.1), mAngle.y and the CLPS block word) and the dBgCh_Actr (Init with radius 40 and height
  * 40 units, 0x28000 each) with water detection on. Gravity is -2 units per
@@ -1182,7 +1182,7 @@ int daObjBlockS_c::InitResources()
 {
     ResourceDescriptor *res = 0;
     if (actorID == ACTOR_BLOCK_S)
-        res = &data_ov098_0213c4c8;
+        res = &sBlockSResources;
     if (res == 0)
         return 0;
     mHomePos.x = mPos.x;
@@ -1259,39 +1259,39 @@ daObjBlockS_c *daObjBlockS_c_classInit() {
 ModelFile gBrokenBlockSModelFile(ASSET_BROKEN_BLOCK_S_BMD);    /* model */
 ClsnFile gBrokenBlockSCollisionFile(ASSET_BROKEN_BLOCK_S_KCL); /* collision */
 
-ResourceDescriptor data_ov098_0213c4c8 = {
+ResourceDescriptor sBlockSResources = {
     &gBrokenBlockSModelFile,
     &gBrokenBlockSCollisionFile,
     &gBlockSClps,
 };
 
 /* The fourteen state member-pointer records live in .data
- * (0x0213c458..0x0213c4c8); the static initializer copies them into the
+ * the static initializer copies them into the
  * .bss table below, an enter/update pair per state. A file-scope
  * definition of `&daObjBlockS_c::Method` is a BSS object filled from a
  * compiler temporary, so these stay the ROM descriptors the initializer
  * already loads. */
-extern BlockSStateFn data_ov098_0213c4a8;
-extern BlockSStateFn data_ov098_0213c488;
-extern BlockSStateFn data_ov098_0213c490;
-extern BlockSStateFn data_ov098_0213c468;
-extern BlockSStateFn data_ov098_0213c498;
-extern BlockSStateFn data_ov098_0213c470;
-extern BlockSStateFn data_ov098_0213c4b0;
-extern BlockSStateFn data_ov098_0213c480;
-extern BlockSStateFn data_ov098_0213c4a0;
-extern BlockSStateFn data_ov098_0213c478;
-extern BlockSStateFn data_ov098_0213c458;
-extern BlockSStateFn data_ov098_0213c460;
-extern BlockSStateFn data_ov098_0213c4c0;
-extern BlockSStateFn data_ov098_0213c4b8;
+extern BlockSStateFn sBlockSEnterIdlePmf;
+extern BlockSStateFn sBlockSUpdateIdlePmf;
+extern BlockSStateFn sBlockSEnterCarriedPmf;
+extern BlockSStateFn sBlockSUpdateCarriedPmf;
+extern BlockSStateFn sBlockSEnterThrownPmf;
+extern BlockSStateFn sBlockSUpdateThrownPmf;
+extern BlockSStateFn sBlockSEnterSpitOutPmf;
+extern BlockSStateFn sBlockSUpdateSpitOutPmf;
+extern BlockSStateFn sBlockSEnterBouncingPmf;
+extern BlockSStateFn sBlockSUpdateBouncingPmf;
+extern BlockSStateFn sBlockSEnterInMouthPmf;
+extern BlockSStateFn sBlockSUpdateInMouthPmf;
+extern BlockSStateFn sBlockSEnterBrokenPmf;
+extern BlockSStateFn sBlockSUpdateBrokenPmf;
 
-BlockSStateEntry data_ov098_0213c878[7] = {
-    { data_ov098_0213c4a8, data_ov098_0213c488 },   /* STATE_IDLE */
-    { data_ov098_0213c490, data_ov098_0213c468 },   /* STATE_CARRIED */
-    { data_ov098_0213c498, data_ov098_0213c470 },   /* STATE_THROWN */
-    { data_ov098_0213c4b0, data_ov098_0213c480 },   /* STATE_SPIT_OUT */
-    { data_ov098_0213c4a0, data_ov098_0213c478 },   /* STATE_BOUNCING */
-    { data_ov098_0213c458, data_ov098_0213c460 },   /* STATE_IN_MOUTH */
-    { data_ov098_0213c4c0, data_ov098_0213c4b8 },   /* STATE_BROKEN */
+BlockSStateEntry sBlockSStates[7] = {
+    { sBlockSEnterIdlePmf, sBlockSUpdateIdlePmf },   /* STATE_IDLE */
+    { sBlockSEnterCarriedPmf, sBlockSUpdateCarriedPmf },   /* STATE_CARRIED */
+    { sBlockSEnterThrownPmf, sBlockSUpdateThrownPmf },   /* STATE_THROWN */
+    { sBlockSEnterSpitOutPmf, sBlockSUpdateSpitOutPmf },   /* STATE_SPIT_OUT */
+    { sBlockSEnterBouncingPmf, sBlockSUpdateBouncingPmf },   /* STATE_BOUNCING */
+    { sBlockSEnterInMouthPmf, sBlockSUpdateInMouthPmf },   /* STATE_IN_MOUTH */
+    { sBlockSEnterBrokenPmf, sBlockSUpdateBrokenPmf },   /* STATE_BROKEN */
 };

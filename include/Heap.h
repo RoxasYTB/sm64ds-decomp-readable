@@ -11,7 +11,7 @@
  *
  * THE CLASS IS `mHeap::Heap_t', THE ROM'S OWN NAME. Its RTTI record at
  * arm9:0x02099ce4 spells `N5mHeap6Heap_tE', and its two subclasses are
- * `mHeap::SolidHeap_t' (0x02099cf8) and `mHeap::ExpHeap_t' (0x02099cec). Every
+ * `mHeap::SolidHeap_t' and `mHeap::ExpHeap_t'. Every
  * member symbol is mangled against those names. `Heap', `SolidHeap' and
  * `ExpandingHeap' survive only as typedefs, the tree's older spelling, so the
  * C++ callers that say `Heap*' did not have to change with the rename.
@@ -36,7 +36,7 @@
  *     (runbook section 2, "Observed is not correct").
  *
  *   - THERE IS NO FIELD AT 0x14 ON Heap. evidence_rom reports one, from a
- *     single witness: the *static* Heap::CreateRootHeap (0x0203c8e8), which
+ *     single witness: the *static* Heap::CreateRootHeap, which
  *     builds an ExpandingHeap in place and therefore writes the derived class's
  *     field through a pointer the pass attributed to Heap. Both derived
  *     constructors settle it -- _ZN9SolidHeapC1E... and
@@ -53,8 +53,8 @@
  * 2..15 are all NULL. Heap is an ABSTRACT BASE. Do not trust
  * `rtti_vtables.py --own Heap', which reports "2 slots": it trims trailing
  * nulls, and for an abstract base the nulls are the whole point. Read the raw
- * words -- the two tables that follow it, SolidHeap (0x02099d48) and
- * ExpandingHeap (0x02099dd8), are full 16-slot tables and fix the order:
+ * words -- the two tables that follow it, SolidHeap and
+ * ExpandingHeap, are full 16-slot tables and fix the order:
  *
  *   slot  0  ~Heap()  (D1)          slot  8  VReallocate
  *   slot  1  ~Heap()  (D0)          slot  9  VSizeof
@@ -73,7 +73,7 @@
  * of the two imported names was wrong -- and every sibling in the family
  * (Heap::Allocate, NNS_FndAllocFromFrmHeapEx, NNS_FndAllocFromExpHeapEx)
  * takes an int alignment. The ROM settles it directly:
- * NNS_FndAllocFromFrmHeapEx (0x0204eb70) does `cmp r2,#0' then `blt', a
+ * NNS_FndAllocFromFrmHeapEx does `cmp r2,#0' then `blt', a
  * SIGNED branch, and negates with `rsb' to allocate backwards -- a u32 would
  * compile to bcc/blo and make that path unreachable. Both VAllocates are
  * four-instruction thunks that forward r1/r2 untouched into it. The SolidHeap
@@ -89,12 +89,12 @@
  *
  *   slot 13  VSetNodeID  -> u32, NOT void. What the bytes observe is
  *            NON-VOIDNESS, and only that: _ZN5mHeap11SolidHeap_t10VSetNodeIDEj
- *            (0x0203c3f0) is eight bytes -- `mov r0,#0 / bx lr' -- so it
+ *            is eight bytes -- `mov r0,#0 / bx lr' -- so it
  *            materializes a return value that no void body can emit (measured:
  *            `void f(u32 id){id=0;}' loses the store to dead-code elimination
  *            at -O4,p and emits `bx lr' alone). `bool' and `int' produce the
  *            same eight bytes, so the bytes do not pick u32 over them; the
- *            width comes from NNS_FndSetGroupIDForExpHeap (0x0204e0e8),
+ *            width comes from NNS_FndSetGroupIDForExpHeap,
  *            which loads and returns the old id with `ldrh' -- zero-extended,
  *            hence unsigned. ExpandingHeap's override is a pure forward and
  *            matches under any of them.
@@ -243,8 +243,8 @@ struct Heap_t {
 
 typedef mHeap::Heap_t Heap;
 
-/* The root heap func_0201a458 builds over the overlay gap 0x0211d9c0..0x02140d80
-   (0 while there is none); dScDSMT_c destroys it through func_0201a428. */
-extern "C" mHeap::Heap_t *data_0209d524;
+/* The root heap CreateOverlayGapHeap builds over the overlay gap
+   (0 while there is none); dScDSMT_c destroys it through DestroyOverlayGapHeap. */
+extern "C" mHeap::Heap_t *gOverlayGapHeap;
 
 #endif

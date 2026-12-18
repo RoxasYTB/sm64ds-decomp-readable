@@ -1,16 +1,15 @@
 //cpp
-/* engine/particle/Particle_Manager.cpp -- Particle::Manager, arm9
- * 0x02049d60..0x0204a5bc.
+/* engine/particle/Particle_Manager.cpp -- Particle::Manager.
  *
  * Contiguous manager run, one function per legacy file until this fold.
- * Above it, func_02049cd8 (0x02049cd8..0x02049d60) is the sound-context
+ * Above it, CaptureEffect_Start is the sound-context
  * switch Sound.cpp calls, not a Manager method. Below it, SPLEmitter_Emit
- * (0x0204a5bc) is a tail veneer into SPLEmitter_EmitParticles, and the system update
+ * is a tail veneer into SPLEmitter_EmitParticles, and the system update
  * and draw helpers continue from there. SPLList_PopFront / SPLList_PushFront /
  * SPLEmitter_Init, the list and init callees AddSystem names, sit later
- * (0x0204ae2c, 0x0204d958, 0x0204d9a0) and are not part of this span.
- * Particle_Behavior.cpp owns 0x0204d4d0..0x0204d8e8, so this run cannot
- * move into Particle.cpp (0x020226d4..0x020233d4) either.
+ * and are not part of this span.
+ * Particle_Behavior.cpp owns, so this run cannot
+ * move into Particle.cpp either.
  *
  * mwccarm emits .text in reverse source order, so the definitions below
  * run ROM-descending.
@@ -20,10 +19,10 @@
  *   SPLManager_UploadTexturesEx  upload textures
  *   SPLManager_UploadPalettesEx  upload palettes
  *   SPLManager_Update            retire expired systems (dPa_c::Update)
- *   func_02049ee8                draw active systems (RenderAll)
+ *   ParticleManager_DrawAll                draw active systems (RenderAll)
  *   AddSystem                    spawn one system
- *   func_02049d78                return one system's particles and the system itself
- *   func_02049d60                hand a system the free-particle list
+ *   ParticleManager_FreeSystemParticles                return one system's particles and the system itself
+ *   ParticleManager_Emit                hand a system the free-particle list
  */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
@@ -278,7 +277,7 @@ extern "C" void SPLManager_Update(Particle::Manager *manager) {
     } while (next != 0);
 }
 
-void func_02049ee8(Particle::Manager *manager, Matrix4x3 *matrix) {
+void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *matrix) {
     Particle::System *system;
     G3X_AlphaBlend(true);
     manager->mDrawMatrix = matrix;
@@ -295,7 +294,7 @@ void func_02049ee8(Particle::Manager *manager, Matrix4x3 *matrix) {
 }
 
 /* Particle::Manager::AddSystem -- spawn a System, arm9
- * 0x02049e0c..0x02049ee8. SPLList_PopFront pops one off mFreeSystems,
+ * SPLList_PopFront pops one off mFreeSystems,
  * SPLEmitter_Init initializes it from the indexed SystemDefinition, the
  * manager's polygon-ID range seeds the system's, SPLList_PushFront pushes
  * it onto mActiveSystems, and a definition whose flags carry the
@@ -334,7 +333,7 @@ System *Manager::AddSystem(int definitionID, Vector3 &position) {
 
 }
 
-void func_02049d78(Particle::Manager *manager, Particle::System *system) {
+void ParticleManager_FreeSystemParticles(Particle::Manager *manager, Particle::System *system) {
     void *particle;
     particle = SPLList_PopFront(&system->particles);
     while (particle != 0) {
@@ -350,6 +349,6 @@ void func_02049d78(Particle::Manager *manager, Particle::System *system) {
     SPLList_PushFront(&manager->mFreeSystems, system);
 }
 
-void func_02049d60(Particle::Manager *manager, Particle::System *system) {
+void ParticleManager_Emit(Particle::Manager *manager, Particle::System *system) {
     SPLEmitter_Emit(system, &manager->mFreeParticles);
 }

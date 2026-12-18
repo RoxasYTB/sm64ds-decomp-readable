@@ -411,7 +411,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112b48",
+            "section": ".data.sObjRcTikuwaClps",
             "original": [
               5
             ],
@@ -875,7 +875,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     },
     {

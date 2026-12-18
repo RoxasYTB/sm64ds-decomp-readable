@@ -44,7 +44,7 @@ enum daTor_c_AssetId {
  * the level overlay, not here. ov096 relocs.txt lists the load
  * as ambiguous between ten level overlays; tools/overlay_residency.py settles
  * it to ov024, the only level whose tables load ov096. */
-extern BTA_File data_ov024_02112968;
+extern BTA_File sTorTexAnim;
 
 /* ------------------------------------------------------------------------
  * The model handle and the animation handle, in static-initializer order:
@@ -247,10 +247,10 @@ int daTor_c::InitResources()
 {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, 0x15);
     dExtFrameCtrl_c::LoadFile(gSandTornadoAnimationFile);
-    mAnmModel.func_02016aac(0x16, 1);
+    mAnmModel.SetMaterialPolygonIdAt(0x16, 1);
     mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), 0, 0x1000, 0);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gSandTornadoModelFile.filePtr, data_ov024_02112968);
-    mTextureTransformer.SetFile(data_ov024_02112968, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gSandTornadoModelFile.filePtr, sTorTexAnim);
+    mTextureTransformer.SetFile(sTorTexAnim, 0, 0x1000, 0);
     mdCcAc_c.Init(this, 0, 0, 0x200002, 0);
     mWithMeshClsn.Init(this, 0x50000, 0x50000, 0, 0);
 

@@ -265,126 +265,126 @@
   ],
   "data": [
     {
-      "symbol": "data_ov002_0210951c",
+      "symbol": "sMarioCapInitFallPmf",
       "address": "0x0210951c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitFall; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109524",
+      "symbol": "sMarioCapInitTimedWaitPmf",
       "address": "0x02109524",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitTimedWait; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210952c",
+      "symbol": "sMarioCapWaitPmf",
       "address": "0x0210952c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for Wait; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109534",
+      "symbol": "sMarioCapInitWaitPmf",
       "address": "0x02109534",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitWait; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210953c",
+      "symbol": "sMarioCapDormantPmf",
       "address": "0x0210953c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for Dormant; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109544",
+      "symbol": "sMarioCapTouchWaitPmf",
       "address": "0x02109544",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for TouchWait; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210954c",
+      "symbol": "sMarioCapTakenPmf",
       "address": "0x0210954c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for Taken; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109554",
+      "symbol": "sMarioCapAnimPmf",
       "address": "0x02109554",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for Anim; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210955c",
+      "symbol": "sMarioCapInitTimedWait2Pmf",
       "address": "0x0210955c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitTimedWait2; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109564",
+      "symbol": "sMarioCapTimedWait2Pmf",
       "address": "0x02109564",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for TimedWait2; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210956c",
+      "symbol": "sMarioCapInitSlidePmf",
       "address": "0x0210956c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitSlide; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109574",
+      "symbol": "sMarioCapSlidePmf",
       "address": "0x02109574",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for Slide; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210957c",
+      "symbol": "sMarioCapInitTakenPmf",
       "address": "0x0210957c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitTaken; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109584",
+      "symbol": "sMarioCapInitDormantPmf",
       "address": "0x02109584",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitDormant; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210958c",
+      "symbol": "sMarioCapTimedWaitPmf",
       "address": "0x0210958c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for TimedWait; second word is 0"
     },
     {
-      "symbol": "data_ov002_02109594",
+      "symbol": "sMarioCapInitAnimPmf",
       "address": "0x02109594",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitAnim; second word is 0"
     },
     {
-      "symbol": "data_ov002_0210959c",
+      "symbol": "sMarioCapInitTouchWaitPmf",
       "address": "0x0210959c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member constant for InitTouchWait; second word is 0"
     },
     {
-      "symbol": "data_ov002_021095a4",
+      "symbol": "sMarioCapFallPmf",
       "address": "0x021095a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -419,91 +419,91 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210de00",
+      "symbol": "gMarioCapEdWCapOffWaitAnimationFile",
       "address": "0x0210de00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x47d"
     },
     {
-      "symbol": "data_ov002_0210de08",
+      "symbol": "gMarioCapEdLCapOffAnimationFile",
       "address": "0x0210de08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x476"
     },
     {
-      "symbol": "data_ov002_0210de10",
+      "symbol": "gMarioCapEdLCapOffWaitAnimationFile",
       "address": "0x0210de10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x477"
     },
     {
-      "symbol": "data_ov002_0210de18",
+      "symbol": "gMarioCapEdMKissToPoseAnimationFile",
       "address": "0x0210de18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x47a"
     },
     {
-      "symbol": "data_ov002_0210de20",
+      "symbol": "gMarioCapEdWCapOffAnimationFile",
       "address": "0x0210de20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x47c"
     },
     {
-      "symbol": "data_ov002_0210de28",
+      "symbol": "gMarioCapEdMCapOffAnimationFile",
       "address": "0x0210de28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x478"
     },
     {
-      "symbol": "data_ov002_0210de30",
+      "symbol": "gMarioCapPutonAnimationFile",
       "address": "0x0210de30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x8012"
     },
     {
-      "symbol": "data_ov002_0210de38",
+      "symbol": "gMarioCapPutonTrueAnimationFile",
       "address": "0x0210de38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x8013"
     },
     {
-      "symbol": "data_ov002_0210de40",
+      "symbol": "gMarioCapEdMCapOffWaitAnimationFile",
       "address": "0x0210de40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x479"
     },
     {
-      "symbol": "data_ov002_0210de48",
+      "symbol": "gMarioCapMFirstChangeAnimationFile",
       "address": "0x0210de48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x47f"
     },
     {
-      "symbol": "data_ov002_0210de50",
+      "symbol": "gMarioCapWFirstChangeAnimationFile",
       "address": "0x0210de50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x480"
     },
     {
-      "symbol": "data_ov002_0210de58",
+      "symbol": "gMarioCapEdMKissWaitAnimationFile",
       "address": "0x0210de58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "SharedFilePtr resource handle constructed with file ID 0x47b"
     },
     {
-      "symbol": "data_ov002_0210de60",
+      "symbol": "gMarioCapLFirstChangeAnimationFile",
       "address": "0x0210de60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -601,63 +601,63 @@
       "evidence": "compiler-generated destructor-registration node for the 0x480 file handle"
     },
     {
-      "symbol": "data_ov002_0210df04",
+      "symbol": "sMarioCapTouchWaitState",
       "address": "0x0210df04",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df14",
+      "symbol": "sMarioCapFallState",
       "address": "0x0210df14",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df24",
+      "symbol": "sMarioCapTimedWait2State",
       "address": "0x0210df24",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df34",
+      "symbol": "sMarioCapSlideState",
       "address": "0x0210df34",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df44",
+      "symbol": "sMarioCapDormantState",
       "address": "0x0210df44",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df54",
+      "symbol": "sMarioCapTakenState",
       "address": "0x0210df54",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df64",
+      "symbol": "sMarioCapWaitState",
       "address": "0x0210df64",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df74",
+      "symbol": "sMarioCapAnimState",
       "address": "0x0210df74",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, per-frame} state record filled from ov002 .data pointer-to-member records at load"
     },
     {
-      "symbol": "data_ov002_0210df84",
+      "symbol": "sMarioCapTimedWaitState",
       "address": "0x0210df84",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -686,30 +686,30 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov002_020b6fcc' differs between the legacy file that used to hold func_ov002_020b781c and the one that held func_ov002_020b7e1c; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZNK10dBgCh_Actr10IsOnGroundEv' differs between the legacy file that used to hold func_ov002_020b781c and the one that held func_ov002_020b7f7c; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov002_020b7200 and the one that held _ZN15daObjMarioCap_c13OnTurnIntoEggER7daPly_c; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210df54' differs between the legacy file that used to hold func_ov002_020b7f7c and the one that held _ZN15daObjMarioCap_c13OnTurnIntoEggER7daPly_c; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de58' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c16CleanupResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de18' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c16CleanupResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de30' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c16CleanupResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210df54' differs between the legacy file that used to hold func_ov002_020b7f7c and the one that held _ZN15daObjMarioCap_c6RenderEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sMarioCapTakenState' differs between the legacy file that used to hold func_ov002_020b7f7c and the one that held _ZN15daObjMarioCap_c13OnTurnIntoEggER7daPly_c; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdMKissWaitAnimationFile' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c16CleanupResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdMKissToPoseAnimationFile' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c16CleanupResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapPutonAnimationFile' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c16CleanupResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sMarioCapTakenState' differs between the legacy file that used to hold func_ov002_020b7f7c and the one that held _ZN15daObjMarioCap_c6RenderEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c9UpdatePosEP5dCc_c' differs between the legacy file that used to hold func_ov002_020b7c30 and the one that held _ZN15daObjMarioCap_c8BehaviorEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN12dEnemyBase_c12UpdateWMClsnER10dBgCh_Actrj' differs between the legacy file that used to hold func_ov002_020b7c30 and the one that held _ZN15daObjMarioCap_c8BehaviorEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZNK10dBgCh_Actr10IsOnGroundEv' differs between the legacy file that used to hold func_ov002_020b781c and the one that held _ZN15daObjMarioCap_c8BehaviorEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov002_020b7f2c' differs between the legacy file that used to hold _ZN15daObjMarioCap_c13OnTurnIntoEggER7daPly_c and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov002_020b7f7c' differs between the legacy file that used to hold _ZN15daObjMarioCap_c8BehaviorEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de50' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de60' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de48' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de28' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de08' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de20' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de40' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de10' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de00' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de58' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de18' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de30' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210de38' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapWFirstChangeAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapLFirstChangeAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapMFirstChangeAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdMCapOffAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdLCapOffAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdWCapOffAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdMCapOffWaitAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdLCapOffWaitAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdWCapOffWaitAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdMKissWaitAnimationFile' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapEdMKissToPoseAnimationFile' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapPutonAnimationFile' differs between the legacy file that used to hold func_ov002_020b7330 and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMarioCapPutonTrueAnimationFile' differs between the legacy file that used to hold _ZN15daObjMarioCap_c16CleanupResourcesEv and the one that held _ZN15daObjMarioCap_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by hand-curating ONE declaration per symbol in the merged preamble (widest compatible spelling, casts added at the call sites that needed them) and deleting every TUBUILD CONFLICT marker from the source. 29/29 byte-match.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "Collision property member calls replace local helper declarations. Reconciled 13 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (80 sections, 376 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
@@ -1315,109 +1315,109 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "data_ov002_0210951c",
+      "symbol": "sMarioCapInitFallPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitFall pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109524",
+      "symbol": "sMarioCapInitTimedWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitTimedWait pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210952c",
+      "symbol": "sMarioCapWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the Wait pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109534",
+      "symbol": "sMarioCapInitWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitWait pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210953c",
+      "symbol": "sMarioCapDormantPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the Dormant pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109544",
+      "symbol": "sMarioCapTouchWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TouchWait pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210954c",
+      "symbol": "sMarioCapTakenPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the Taken pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109554",
+      "symbol": "sMarioCapAnimPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the Anim pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210955c",
+      "symbol": "sMarioCapInitTimedWait2Pmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitTimedWait2 pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109564",
+      "symbol": "sMarioCapTimedWait2Pmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TimedWait2 pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210956c",
+      "symbol": "sMarioCapInitSlidePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitSlide pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109574",
+      "symbol": "sMarioCapSlidePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the Slide pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210957c",
+      "symbol": "sMarioCapInitTakenPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitTaken pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109584",
+      "symbol": "sMarioCapInitDormantPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitDormant pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210958c",
+      "symbol": "sMarioCapTimedWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TimedWait pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_02109594",
+      "symbol": "sMarioCapInitAnimPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitAnim pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_0210959c",
+      "symbol": "sMarioCapInitTouchWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the InitTouchWait pointer-to-member constant local; DSD requires the configured global name"
     },
     {
-      "symbol": "data_ov002_021095a4",
+      "symbol": "sMarioCapFallPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the Fall pointer-to-member constant local; DSD requires the configured global name"
@@ -1780,7 +1780,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de30",
+      "symbol": "gMarioCapPutonAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de30"
     },
@@ -1810,7 +1810,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de38",
+      "symbol": "gMarioCapPutonTrueAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de38"
     },
@@ -1830,7 +1830,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de50",
+      "symbol": "gMarioCapWFirstChangeAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de50"
     },
@@ -1850,7 +1850,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de60",
+      "symbol": "gMarioCapLFirstChangeAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de60"
     },
@@ -1870,7 +1870,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de48",
+      "symbol": "gMarioCapMFirstChangeAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de48"
     },
@@ -1890,7 +1890,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de28",
+      "symbol": "gMarioCapEdMCapOffAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de28"
     },
@@ -1910,7 +1910,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de08",
+      "symbol": "gMarioCapEdLCapOffAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de08"
     },
@@ -1930,7 +1930,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de20",
+      "symbol": "gMarioCapEdWCapOffAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de20"
     },
@@ -1950,7 +1950,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de40",
+      "symbol": "gMarioCapEdMCapOffWaitAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de40"
     },
@@ -1970,7 +1970,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de10",
+      "symbol": "gMarioCapEdLCapOffWaitAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de10"
     },
@@ -1990,7 +1990,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de00",
+      "symbol": "gMarioCapEdWCapOffWaitAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de00"
     },
@@ -2010,7 +2010,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de58",
+      "symbol": "gMarioCapEdMKissWaitAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de58"
     },
@@ -2030,7 +2030,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210de18",
+      "symbol": "gMarioCapEdMKissToPoseAnimationFile",
       "target_module": "ov002",
       "target_address": "0x0210de18"
     },
@@ -2050,7 +2050,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df64",
+      "symbol": "sMarioCapWaitState",
       "target_module": "ov002",
       "target_address": "0x0210df64"
     },
@@ -2060,7 +2060,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109534",
+      "symbol": "sMarioCapInitWaitPmf",
       "target_module": "ov002",
       "target_address": "0x02109534"
     },
@@ -2070,7 +2070,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210952c",
+      "symbol": "sMarioCapWaitPmf",
       "target_module": "ov002",
       "target_address": "0x0210952c"
     },
@@ -2080,7 +2080,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df84",
+      "symbol": "sMarioCapTimedWaitState",
       "target_module": "ov002",
       "target_address": "0x0210df84"
     },
@@ -2090,7 +2090,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109524",
+      "symbol": "sMarioCapInitTimedWaitPmf",
       "target_module": "ov002",
       "target_address": "0x02109524"
     },
@@ -2100,7 +2100,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210958c",
+      "symbol": "sMarioCapTimedWaitPmf",
       "target_module": "ov002",
       "target_address": "0x0210958c"
     },
@@ -2110,7 +2110,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df04",
+      "symbol": "sMarioCapTouchWaitState",
       "target_module": "ov002",
       "target_address": "0x0210df04"
     },
@@ -2120,7 +2120,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210959c",
+      "symbol": "sMarioCapInitTouchWaitPmf",
       "target_module": "ov002",
       "target_address": "0x0210959c"
     },
@@ -2130,7 +2130,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109544",
+      "symbol": "sMarioCapTouchWaitPmf",
       "target_module": "ov002",
       "target_address": "0x02109544"
     },
@@ -2140,7 +2140,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df24",
+      "symbol": "sMarioCapTimedWait2State",
       "target_module": "ov002",
       "target_address": "0x0210df24"
     },
@@ -2150,7 +2150,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210955c",
+      "symbol": "sMarioCapInitTimedWait2Pmf",
       "target_module": "ov002",
       "target_address": "0x0210955c"
     },
@@ -2160,7 +2160,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109564",
+      "symbol": "sMarioCapTimedWait2Pmf",
       "target_module": "ov002",
       "target_address": "0x02109564"
     },
@@ -2170,7 +2170,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df34",
+      "symbol": "sMarioCapSlideState",
       "target_module": "ov002",
       "target_address": "0x0210df34"
     },
@@ -2180,7 +2180,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210956c",
+      "symbol": "sMarioCapInitSlidePmf",
       "target_module": "ov002",
       "target_address": "0x0210956c"
     },
@@ -2190,7 +2190,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109574",
+      "symbol": "sMarioCapSlidePmf",
       "target_module": "ov002",
       "target_address": "0x02109574"
     },
@@ -2200,7 +2200,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df54",
+      "symbol": "sMarioCapTakenState",
       "target_module": "ov002",
       "target_address": "0x0210df54"
     },
@@ -2210,7 +2210,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210957c",
+      "symbol": "sMarioCapInitTakenPmf",
       "target_module": "ov002",
       "target_address": "0x0210957c"
     },
@@ -2220,7 +2220,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210954c",
+      "symbol": "sMarioCapTakenPmf",
       "target_module": "ov002",
       "target_address": "0x0210954c"
     },
@@ -2230,7 +2230,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df74",
+      "symbol": "sMarioCapAnimState",
       "target_module": "ov002",
       "target_address": "0x0210df74"
     },
@@ -2240,7 +2240,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109594",
+      "symbol": "sMarioCapInitAnimPmf",
       "target_module": "ov002",
       "target_address": "0x02109594"
     },
@@ -2250,7 +2250,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109554",
+      "symbol": "sMarioCapAnimPmf",
       "target_module": "ov002",
       "target_address": "0x02109554"
     },
@@ -2260,7 +2260,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df14",
+      "symbol": "sMarioCapFallState",
       "target_module": "ov002",
       "target_address": "0x0210df14"
     },
@@ -2270,7 +2270,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210951c",
+      "symbol": "sMarioCapInitFallPmf",
       "target_module": "ov002",
       "target_address": "0x0210951c"
     },
@@ -2280,7 +2280,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021095a4",
+      "symbol": "sMarioCapFallPmf",
       "target_module": "ov002",
       "target_address": "0x021095a4"
     },
@@ -2290,7 +2290,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210df44",
+      "symbol": "sMarioCapDormantState",
       "target_module": "ov002",
       "target_address": "0x0210df44"
     },
@@ -2300,7 +2300,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02109584",
+      "symbol": "sMarioCapInitDormantPmf",
       "target_module": "ov002",
       "target_address": "0x02109584"
     },
@@ -2310,7 +2310,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210953c",
+      "symbol": "sMarioCapDormantPmf",
       "target_module": "ov002",
       "target_address": "0x0210953c"
     },
@@ -2329,7 +2329,7 @@
       "source": "0x020ff0b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de28",
+      "symbol": "gMarioCapEdMCapOffAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de28"
@@ -2339,7 +2339,7 @@
       "source": "0x020ff0bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de08",
+      "symbol": "gMarioCapEdLCapOffAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de08"
@@ -2349,7 +2349,7 @@
       "source": "0x020ff0c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de20",
+      "symbol": "gMarioCapEdWCapOffAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de20"
@@ -2359,7 +2359,7 @@
       "source": "0x020ff0c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de40",
+      "symbol": "gMarioCapEdMCapOffWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de40"
@@ -2369,7 +2369,7 @@
       "source": "0x020ff0c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de10",
+      "symbol": "gMarioCapEdLCapOffWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de10"
@@ -2379,7 +2379,7 @@
       "source": "0x020ff0cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de00",
+      "symbol": "gMarioCapEdWCapOffWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de00"
@@ -2389,7 +2389,7 @@
       "source": "0x020ff0a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de48",
+      "symbol": "gMarioCapMFirstChangeAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de48"
@@ -2399,7 +2399,7 @@
       "source": "0x020ff0a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de60",
+      "symbol": "gMarioCapLFirstChangeAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de60"
@@ -2409,7 +2409,7 @@
       "source": "0x020ff0a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210de50",
+      "symbol": "gMarioCapWFirstChangeAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210de50"
@@ -2419,7 +2419,7 @@
       "source": "0x020ff0ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210da40",
+      "symbol": "gMarioCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210da40"
@@ -2429,7 +2429,7 @@
       "source": "0x020ff0b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9a0",
+      "symbol": "gLuigiCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9a0"
@@ -2439,7 +2439,7 @@
       "source": "0x020ff0b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9c0",
+      "symbol": "gWarioCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9c0"
@@ -2988,92 +2988,92 @@
   "defined_symbol_renames": [
     {
       "from": "@1146",
-      "to": "data_ov002_0210951c",
+      "to": "sMarioCapInitFallPmf",
       "evidence": "compiler-emitted InitFall pointer-to-member constant, renamed onto its configured address Re-keyed from @1183 to @1146 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1122",
-      "to": "data_ov002_02109524",
+      "to": "sMarioCapInitTimedWaitPmf",
       "evidence": "compiler-emitted InitTimedWait pointer-to-member constant, renamed onto its configured address Re-keyed from @1159 to @1122 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1120",
-      "to": "data_ov002_0210952c",
+      "to": "sMarioCapWaitPmf",
       "evidence": "compiler-emitted Wait pointer-to-member constant, renamed onto its configured address Re-keyed from @1157 to @1120 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1118",
-      "to": "data_ov002_02109534",
+      "to": "sMarioCapInitWaitPmf",
       "evidence": "compiler-emitted InitWait pointer-to-member constant, renamed onto its configured address Re-keyed from @1155 to @1118 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1152",
-      "to": "data_ov002_0210953c",
+      "to": "sMarioCapDormantPmf",
       "evidence": "compiler-emitted Dormant pointer-to-member constant, renamed onto its configured address Re-keyed from @1189 to @1152 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1128",
-      "to": "data_ov002_02109544",
+      "to": "sMarioCapTouchWaitPmf",
       "evidence": "compiler-emitted TouchWait pointer-to-member constant, renamed onto its configured address Re-keyed from @1165 to @1128 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1140",
-      "to": "data_ov002_0210954c",
+      "to": "sMarioCapTakenPmf",
       "evidence": "compiler-emitted Taken pointer-to-member constant, renamed onto its configured address Re-keyed from @1177 to @1140 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1144",
-      "to": "data_ov002_02109554",
+      "to": "sMarioCapAnimPmf",
       "evidence": "compiler-emitted Anim pointer-to-member constant, renamed onto its configured address Re-keyed from @1181 to @1144 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1130",
-      "to": "data_ov002_0210955c",
+      "to": "sMarioCapInitTimedWait2Pmf",
       "evidence": "compiler-emitted InitTimedWait2 pointer-to-member constant, renamed onto its configured address Re-keyed from @1167 to @1130 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1132",
-      "to": "data_ov002_02109564",
+      "to": "sMarioCapTimedWait2Pmf",
       "evidence": "compiler-emitted TimedWait2 pointer-to-member constant, renamed onto its configured address Re-keyed from @1169 to @1132 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1134",
-      "to": "data_ov002_0210956c",
+      "to": "sMarioCapInitSlidePmf",
       "evidence": "compiler-emitted InitSlide pointer-to-member constant, renamed onto its configured address Re-keyed from @1171 to @1134 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1136",
-      "to": "data_ov002_02109574",
+      "to": "sMarioCapSlidePmf",
       "evidence": "compiler-emitted Slide pointer-to-member constant, renamed onto its configured address Re-keyed from @1173 to @1136 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1138",
-      "to": "data_ov002_0210957c",
+      "to": "sMarioCapInitTakenPmf",
       "evidence": "compiler-emitted InitTaken pointer-to-member constant, renamed onto its configured address Re-keyed from @1175 to @1138 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1150",
-      "to": "data_ov002_02109584",
+      "to": "sMarioCapInitDormantPmf",
       "evidence": "compiler-emitted InitDormant pointer-to-member constant, renamed onto its configured address Re-keyed from @1187 to @1150 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1124",
-      "to": "data_ov002_0210958c",
+      "to": "sMarioCapTimedWaitPmf",
       "evidence": "compiler-emitted TimedWait pointer-to-member constant, renamed onto its configured address Re-keyed from @1161 to @1124 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1142",
-      "to": "data_ov002_02109594",
+      "to": "sMarioCapInitAnimPmf",
       "evidence": "compiler-emitted InitAnim pointer-to-member constant, renamed onto its configured address Re-keyed from @1179 to @1142 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1126",
-      "to": "data_ov002_0210959c",
+      "to": "sMarioCapInitTouchWaitPmf",
       "evidence": "compiler-emitted InitTouchWait pointer-to-member constant, renamed onto its configured address Re-keyed from @1163 to @1126 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@1148",
-      "to": "data_ov002_021095a4",
+      "to": "sMarioCapFallPmf",
       "evidence": "compiler-emitted Fall pointer-to-member constant, renamed onto its configured address Re-keyed from @1185 to @1148 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -3144,24 +3144,24 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov002_020ff0b8",
+      "symbol": "sMarioCapEndingCapOffAnimationFiles",
       "address": "0x020ff0b8",
       "size": "0xc"
     },
     {
-      "symbol": "data_ov002_020ff0c4",
+      "symbol": "sMarioCapEndingCapOffWaitAnimationFiles",
       "address": "0x020ff0c4",
       "size": "0xc"
     },
     {
-      "symbol": "data_ov002_020ff0a0",
+      "symbol": "sMarioCapFirstChangeAnimationFiles",
       "address": "0x020ff0a0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "three animation handles"
     },
     {
-      "symbol": "data_ov002_020ff0ac",
+      "symbol": "sMarioCapModelFiles",
       "address": "0x020ff0ac",
       "size": "0xc",
       "binding": "STB_GLOBAL",

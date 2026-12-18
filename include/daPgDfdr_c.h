@@ -12,9 +12,9 @@
 
 /* Penguin Defender (PENGUIN_DEFENDER 258).
  *
- * RTTI ov027:0x021139e4 names the class daPgDfdr_c; the debug table at
+ * RTTI ov027 names the class daPgDfdr_c; the debug table at
  * 0x02090810 names the profile PENGUIN_DEFENDER. Base is dBgActor_c (RTTI
- * edge ov002:0x021089ec). ov027 is mixed (sliding ice / chill bully / Bubba
+ * edge ov002). ov027 is mixed (sliding ice / chill bully / Bubba
  * / snowman breath) -- this is the penguin, not those.
  *
  * SIZE 0x3dc, the literal daPgDfdr_c_classInit passes to operator new.
@@ -64,14 +64,14 @@ struct daPgDfdr_c : dBgActor_c {
     virtual s32 Render();            /* slot  9 */
     virtual void OnPendingDestroy(); /* slot 12 -- empty in the ROM */
 
-    void CallStateBehavior(); /* ov027 0x02111cfc */
-    void CallStateInit();     /* ov027 0x02111d38 */
-    void SetState(int idx);   /* ov027 0x02111d70 */
-    int StateWalk();          /* ov027 0x02111a28 */
-    void UpdateModelMatrix(); /* ov027 0x02111994 */
-    void InitStateWalk();     /* ov027 0x02111b2c */
-    int StateTurn();          /* ov027 0x02111c48 */
-    int InitStateTurn();      /* ov027 0x02111ca8 */
+    void CallStateBehavior(); /* ov027 */
+    void CallStateInit();     /* ov027 */
+    void SetState(int idx);   /* ov027 */
+    int StateWalk();          /* ov027 */
+    void UpdateModelMatrix(); /* ov027 */
+    void InitStateWalk();     /* ov027 */
+    int StateTurn();          /* ov027 */
+    int InitStateTurn();      /* ov027 */
 
     /* slot 31 (Kill) is NOT overridden: vtable word at data_ov027_02113a90
        + 0x7c is 0x020ee55c, identical to dBgActor_c's own slot 31. */

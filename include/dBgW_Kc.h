@@ -6,7 +6,7 @@
 #include "dBgW.h"
 #include "CLPS_BlockRef.h"
 
-/* The static-mesh collider, vtable _ZTV7dBgW_Kc at 0x020993dc.
+/* The static-mesh collider, vtable _ZTV7dBgW_Kc.
  * Thirteen slots: it overrides Virtual08 and supplies the six collision
  * workers (the three pures at slots 3..5 and the DetectClsn triple at
  * 6..8) from ITCM - 0x01ffd920, 0x01ffd8d8, 0x01ffd890, 0x01ffd3f8,
@@ -32,12 +32,12 @@ struct SharedFilePtr;
    vectors read <<2 (dBgW_KcMbg::GetTriangleOrigin / GetNormal). */
 struct KCL_Tri {
     /* The prism's extent along its third edge normal, read as one 32-bit word by
-       dBgW_Kc::DetectClsn(dBgCh_Gnd&) at 0x01ffd3f8 (`ldr r0,[r7]`). */
+       dBgW_Kc::DetectClsn(dBgCh_Gnd&) (`ldr r0,[r7]`). */
     s32 length;            /* 0x00 */
     u16 posIdx;            /* 0x04 */
     u16 normalIdx;         /* 0x06 */
     /* The three edge normals and the surface attribute, read by the ITCM octree
-       walk dBgW_Kc::DetectClsn(dBgCh_Lin&) at 0x01ffb0fc. `attribute` goes
+       walk dBgW_Kc::DetectClsn(dBgCh_Lin&). `attribute` goes
        to the CLPS lookup as a RAW INDEX with no masking, so in this game the KCL
        attribute word is the CLPS index. */
     u16 edgeNormal1Idx;    /* 0x08 */
@@ -134,7 +134,7 @@ struct dBgW_Kc : dBgW {
        GetUnkOctreeY adds the octree's Y extent, giving its far edge. */
     fx32 GetOctreeOriginY() const; /* 0x01ffb0ec */
     fx32 GetUnkOctreeY() const;    /* 0x01ffb0d0 */
-    /* The ITCM accessors directly below GetUnkOctreeY, 0x01ffb07c..0x01ffb0c8:
+    /* The ITCM accessors directly below GetUnkOctreeY:
        kclFile and the depth policy's switches and direction. Named for the
        fields they write; the callers are the derived colliders and the actors
        that aim the policy (daBtn_c, daObjBk_Dossunbar_c). */

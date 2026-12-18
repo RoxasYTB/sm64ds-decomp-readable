@@ -8,10 +8,10 @@
  * THE NAME IS THE CARTRIDGE'S, NOT COINED. The tree called this class `Thwomp`
  * until the rename that preceded its TU promotion. Measured from
  * extracted/overlays/overlay_0091.bin (module base 0x02130f00): the vtable
- * address point 0x02135174 carries its typeinfo pointer at 0x02135170, whose
+ * address point 0x02135174 carries its typeinfo pointer, whose
  * value 0x0213512c is _ZTI7daDsn_c; that record's words are
  * { 0x0209a764 (__si_class_type_info vtable), 0x02135120 (name), 0x021137f8
- * (_ZTI11daDsnBase_c) }, and the name string at 0x02135120 reads literally
+ * (_ZTI11daDsnBase_c) }, and the name string reads literally
  * "7daDsn_c". No `Thwomp` RTTI record exists anywhere in the image.
  *
  * IT DOES NOT DERIVE FROM dBgActor_c. It derives from daDsnBase_c, which derives
@@ -21,11 +21,11 @@
  * between the second and the third. A one-level chain emits two vptr stores and
  * neither member call.
  *
- *   _ZTI7daDsn_c  ov091 0x0213512c
- *   _ZTS7daDsn_c  ov091 0x02135120
- *   _ZTV7daDsn_c  ov091 0x02135174  (its record sits at V-4)
+ *   _ZTI7daDsn_c  ov091
+ *   _ZTS7daDsn_c  ov091
+ *   _ZTV7daDsn_c  ov091  (its record sits at V-4)
  *   kind  __si_class_type_info, ONE base, subobject offset 0
- *   base  daDsnBase_c, ov025 0x021137f8 -- whose vtable is in ov091
+ *   base  daDsnBase_c, ov025 -- whose vtable is in ov091
  *
  * TWO OF THE METHODS THIS HEADER USED TO DECLARE WERE NOT THIS CLASS'S, and they
  * have been moved. CleanupResources and Render are slots 3 and 9, and the
@@ -71,9 +71,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daDsn_c_classInit at 0x02132cb8 (historical alias Thwomp_Spawn) allocates
+ * daDsn_c_classInit (historical alias Thwomp_Spawn) allocates
  * 0x3a4 and installs this class's cartridge vtable. It backs the DOSUN
- * registry profile, whose descriptor at 0x02135150 is reconstructed as
+ * registry profile, whose descriptor is reconstructed as
  * g_profile_DOSUN.
  */
 

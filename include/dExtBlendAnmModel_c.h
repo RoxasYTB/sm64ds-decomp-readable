@@ -5,7 +5,7 @@
 #include "dExtAnmModel_c.h"
 
 /* dExtAnmModel_c child that cross-fades between the previous pose and the new
- * animation, vtable _ZTV19dExtBlendAnmModel_c at 0x0208e94c (same seven-slot
+ * animation, vtable _ZTV19dExtBlendAnmModel_c (same seven-slot
  * shape as dExtAnmModel_c, every slot overridden) plus its own secondary
  * dExtFrameCtrl_c table at _ZTV19dExtBlendAnmModel_c + 0x24
  * (VTable_dExtFrameCtrl_c_dExtBlendAnmModel_cThunk).
@@ -18,7 +18,7 @@
  *
  * LAYOUT: dExtAnmModel_c 0x00..0x64, then the blend state. blendWeight ramps
  * 0 -> 0x1000 (1.0) by blendStep per Advance; below 1.0 UpdateVerts and
- * Virtual10 route through the blending func_0204531c instead of
+ * Virtual10 route through the blending BlendBones instead of
  * UpdateVertsUsingBones. mBlendBuffer is a buffer the destructor frees and
  * InitBlendBuffer (DoSetFile's tail) sets up.
  *
@@ -49,7 +49,7 @@ struct dExtBlendAnmModel_c : dExtAnmModel_c {
     dExtBlendAnmModel_c();
     void Advance();
     void SetAnim(BCA_File &animFile, int numBlendFrames, int flags, fx32 speed, u16 startFrame);
-    int InitBlendBuffer(char *); /* DoSetFile's tail (0x020165c4); coined */
+    int InitBlendBuffer(char *); /* DoSetFile's tail; coined */
 };
 
 typedef char dExtBlendAnmModel_c_size_must_be_0x70[sizeof(dExtBlendAnmModel_c) == 0x70 ? 1 : -1];

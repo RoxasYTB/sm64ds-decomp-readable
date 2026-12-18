@@ -9,9 +9,9 @@
 
 /* Wet-Dry World's Cage Lift (CAGE_LIFT 99).
  *
- * RTTI ov029:0x02113e30 names `15daObjWc_Obj05_c`; the type string at
- * 0x02113e3c is that spelling, and the sole base is dBgActor_c
- * (ov002:0x021089ec). The vtable address point is ov029:0x02113e74.
+ * RTTI _ZTI15daObjWc_Obj05_c names `15daObjWc_Obj05_c`; the type string
+ * _ZTS15daObjWc_Obj05_c is that spelling, and the sole base is dBgActor_c
+ * The vtable address point is _ZTV15daObjWc_Obj05_c.
  * overlay_actors maps ov029 profile 99 to CAGE_LIFT; the registry
  * descriptor is g_profile_WC_OBJ05. Ugly RTTI names are final -- this is
  * not a compatibility alias, and it is not daObjWc_Obj02_c / Obj03_c /
@@ -28,7 +28,7 @@
  *   0x32b  mPrevPlayerOnTop -- previous-frame copy of mPlayerOnTop
  *   0x32c  mState         -- 0 idle, 1 descend, 2 dwell+ascend, 3 locked
  *
- * LEAF: a scan of extracted/ for the word 0x02113e30 finds only this
+ * LEAF: a scan of extracted/ for the word &_ZTI15daObjWc_Obj05_c finds only this
  * class's own _ZTV-4. Nothing names it as a base, so `return new` is
  * legal and the inline destructor is safe.
  */
@@ -65,8 +65,8 @@ struct daObjWc_Obj05_c : dBgActor_c {
     virtual s32 Behavior();         /* slot  6 */
     virtual s32 Render();           /* slot  9 */
 
-    void OnStoodOn(dActor_c *);                                         /* ov029 0x02111e40 */
-    static void StoodOnCallback(void *, daObjWc_Obj05_c *, dActor_c *); /* ov029 0x02111e60 */
+    void OnStoodOn(dActor_c *);
+    static void StoodOnCallback(void *, daObjWc_Obj05_c *, dActor_c *);
 };
 
 typedef char daObjWc_Obj05_c_size_must_be_0x330[sizeof(daObjWc_Obj05_c) == 0x330 ? 1 : -1];

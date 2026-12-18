@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-/* Event bitfield helpers over the single event-flag word sEventFlags (0x0209f34c,
+/* Event bitfield helpers over the single event-flag word sEventFlags (
  * a static of d_s_stage_methods.cpp).
  * `bit` is an index into that word, not a mask.
  */

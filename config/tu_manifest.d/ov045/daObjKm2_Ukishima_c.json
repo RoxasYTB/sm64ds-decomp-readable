@@ -79,7 +79,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov045_02112f08",
+      "symbol": "sKm2UkishimaResources",
       "address": "0x02112f08",
       "size": "0xc",
       "binding": "STB_GLOBAL"
@@ -546,7 +546,7 @@
       "source": "0x02112f10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02112550",
+      "symbol": "sObjKm2UkishimaClps",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02112550"

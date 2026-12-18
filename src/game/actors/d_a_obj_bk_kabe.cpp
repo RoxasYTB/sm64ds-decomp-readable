@@ -13,8 +13,8 @@
  * param1, with 0xff read as star 0. The g_profile rows are the next ROM
  * run, not this file.
  *
- * daObjBk_Kabe_c_classInit_BK_KABE01 (0x0212757c, historical alias
- * FortressWall_Spawn) and daObjBk_Kabe_c_classInit_BK_KABE00 (0x021275ac,
+ * daObjBk_Kabe_c_classInit_BK_KABE01 (historical alias
+ * FortressWall_Spawn) and daObjBk_Kabe_c_classInit_BK_KABE00 (
  * historical alias FortressWallBreakable_Spawn) are reconstructed names
  * (RTTI daObjBk_Kabe_c, the two registry profiles); retail does not store
  * them. Each hand-called fBase_c::operator new(804) + the inherited
@@ -69,7 +69,7 @@ extern ModelFile gBkKabe01ModelFile;
 extern ClsnFile gBkKabe01CollisionFile;
 extern char data_ov009_021136d4;
 extern char data_ov009_02113534;
-KabeFiles data_ov079_02128058[2] = {
+KabeFiles sBkKabeFiles[2] = {
     {&gBkKabe00ModelFile, &gBkKabe00CollisionFile, (CLPS_Block *)&data_ov009_021136d4},
     {&gBkKabe01ModelFile, &gBkKabe01CollisionFile, (CLPS_Block *)&data_ov009_02113534},
 };
@@ -111,8 +111,8 @@ void daObjBk_Kabe_c::OnHitByCannonBlastedChar(dActor_c &other) {
 int daObjBk_Kabe_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov079_02128058[mVariant].model->Release();
-    data_ov079_02128058[mVariant].kcl->Release();
+    sBkKabeFiles[mVariant].model->Release();
+    sBkKabeFiles[mVariant].kcl->Release();
     return 1;
 }
 
@@ -154,13 +154,13 @@ int daObjBk_Kabe_c::InitResources() {
         mVariant = 1;
     }
     int idx = mVariant;
-    BMD_File *mdl = dExtSimpleModel_c::LoadFile(*data_ov079_02128058[idx].model);
+    BMD_File *mdl = dExtSimpleModel_c::LoadFile(*sBkKabeFiles[idx].model);
     mModel.SetFile(mdl, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     int idx2 = mVariant;
-    KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov079_02128058[idx2].kcl);
-    mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, *(data_ov079_02128058[idx2].clps));
+    KCL_File *kcl = dBgW_Kc::LoadFile(*sBkKabeFiles[idx2].kcl);
+    mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, *(sBkKabeFiles[idx2].clps));
     return 1;
 }
 

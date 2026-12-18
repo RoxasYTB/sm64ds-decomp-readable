@@ -91,7 +91,7 @@
       "address": "0x020a0dcc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for data_020a0db8. mwcc emits @22, which ov002 already defines, so it is renamed to the unused same-length @19. The next symbol is data_020a0dd8."
+      "evidence": "destructor-registration node for data_020a0db8. mwcc emits @22, which ov002 already defines, so it is renamed to the unused same-length @19. The next symbol is gTouchPoint."
     }
   ],
   "init": [

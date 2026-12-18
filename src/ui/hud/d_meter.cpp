@@ -1,5 +1,5 @@
 //cpp
-/* dMeter_c -- the in-game HUD (METER), ov002 0x020fb8f8..0x020fe190.
+/* dMeter_c -- the in-game HUD (METER), ov002.
  *
  * One translation unit, twenty functions, the way the cartridge's own build
  * had it: nineteen members, which replaced nineteen one-function shards, plus
@@ -10,9 +10,9 @@
  * field names, and the destructor is inline in the header.
  *
  * dMeter_c derives from dBase_c, and the cartridge says so itself: the
- * __si_class_type_info record _ZTI8dMeter_c at ov002:0x0210c224 points its name
+ * __si_class_type_info record _ZTI8dMeter_c points its name
  * word at _ZTS8dMeter_c (0x0210c218, the ten bytes "8dMeter_c" and a NUL) and
- * its base word at arm9:0x02086e78, which is _ZTI7dBase_c. So the class name is
+ * its base word, which is _ZTI7dBase_c. So the class name is
  * the ROM's own, not a coinage. _ZTV8dMeter_c is an eighteen-slot table, the
  * fBase_c shape dBase_c passes down unchanged, and six of those slots plus both
  * destructor variants resolve into this range.
@@ -24,8 +24,8 @@
  * records it drags in for the whole ancestor chain (dMeter_c, dBase_c, fBase_c).
  * None of that data lies inside this entry's licensed .text range, and it could
  * not be licensed as one interval even if it were: the cartridge puts four
- * unnamed sprite tables between this class's typeinfo pair at 0x0210c218 and the
- * vtable storage at 0x0210c2c0, and g_profile_METER immediately below the pair.
+ * unnamed sprite tables between this class's typeinfo pair and the
+ * vtable storage, and g_profile_METER immediately below the pair.
  * So dsd keeps supplying the cartridge's own bytes and production isolation
  * discards the emitted duplicates; the manifest's compiler_only_output block
  * licenses each one at its measured ROM home.
@@ -35,10 +35,10 @@
  * the licensed .text is no longer ROM-ascending; inlining additionally deletes
  * the homeless D2 that no module gives a symbol to.
  *
- * The registry factory dMeter_c_classInit (0x020fe154..0x020fe190) closes the
+ * The registry factory dMeter_c_classInit closes the
  * unit, written as `return new dMeter_c();`. dMap_c's translation unit ends
- * immediately below, at 0x020fb8f8; src/game/stages/LevelObjects.cpp starts
- * immediately above, at 0x020fe190.
+ * immediately below; src/game/stages/LevelObjects.cpp starts
+ * immediately above.
  *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm 2004/b56 emits one
  * .text section per function in reverse source order, so the highest-address ROM
@@ -104,10 +104,10 @@ struct OamAttr;
 extern daPly_c *gPlayers[];
 extern u8 gZoomButtonActiveTimer;
 extern dCamera_c *gCamera;
-extern ControllerInput data_0209f498[];
+extern ControllerInput gControllerInputs[];
 extern int gFrameStep;
 extern u32 gNextActorUpdateMask;
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern signed char gNumStageStars[];
 extern unsigned char gGameMode;
 extern unsigned char gPrevReturnState;
@@ -118,12 +118,12 @@ extern signed char gNumRedCoins[];
 extern signed char gCurrentSublevel;
 extern int SublevelToLevel(int i);
 extern unsigned char gGamePaused;
-extern unsigned char data_0209f20c;
+extern unsigned char gLevelClearScreenActive;
 extern unsigned char gVsExitScreenActive;
-extern unsigned char data_0209f204;
+extern unsigned char gGameOverScreenActive;
 extern int GetOwnerLanguage(void);
 
-extern unsigned char data_0209f2bc;
+extern unsigned char gVsCountdownNumber;
 extern unsigned short gVsTimerTickTimer;
 extern unsigned char gSubScreenLayers;
 extern unsigned char gMeterShownHealth;
@@ -153,7 +153,7 @@ static inline int StarCountVisible(void) {
     return 1;
 }
 
-/* ROM ordinal 19 -- dMeter_c_classInit, 0x020fe154, size 0x3c.
+/* ROM ordinal 19 -- dMeter_c_classInit, size 0x3c.
  * Reconstructed source-style name: SM64DS proves dMeter_c through RTTI,
  * allocation size, vtable identity, and the METER registry profile;
  * later EAD lineage supplies classInit. Exact original spelling is not
@@ -225,7 +225,7 @@ extern "C" short gHealthMeterPalettes[64] = {
     0x082a, 0x042d, 0x084d, 0x0432, 0x1095, 0x043b, 0x149b, 0x14bf, 0x18df,
 };
 
-/* ROM ordinal 18 -- dMeter_c::InitResources(), 0x020fda04, size 0x750 */
+/* ROM ordinal 18 -- dMeter_c::InitResources(), size 0x750 */
 int dMeter_c::InitResources() {
     if (IsVsMode()) {
         void *h;
@@ -341,7 +341,7 @@ int dMeter_c::InitResources() {
         if (gCurrentSublevel == 0x33)
             mVsTimer = 30;
         else if (gCurrentSublevel == 0x2B)
-            /* Kept (#821, measured 2026-11-16 against ov002 0x020fda04,
+            /* Kept (#821, measured 2026-11-16 against ov002,
                0x750). The ROM keeps three separate 30-stores (strheq,
                strheq, strhne) after cmp #0x33 and cmp #0x2b.
                  plain `mVsTimer = 30` here: 0x740, -4 words (this arm
@@ -423,7 +423,7 @@ int dMeter_c::InitResources() {
     return 1;
 }
 
-/* ROM ordinal 17 -- dMeter_c::Behavior(), 0x020fd7a4, size 0x260 */
+/* ROM ordinal 17 -- dMeter_c::Behavior(), size 0x260 */
 int dMeter_c::Behavior() {
     int vs;
 
@@ -518,23 +518,23 @@ int dMeter_c::Behavior() {
     return 1;
 }
 
-/* ROM ordinal 16 -- dMeter_c::Render(), 0x020fd5e0, size 0x1c4 */
+/* ROM ordinal 16 -- dMeter_c::Render(), size 0x1c4 */
 int dMeter_c::Render() {
     if (IsVsMode()) {
-        if (data_0209fc9c == 0) {
-            if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) == 0) {
+        if (gVsMsgBoxOpen == 0) {
+            if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) == 0) {
                 RenderVsTimer();
                 RenderStarCount();
                 RenderCoinCount();
                 RenderCameraButtons();
             } else {
-                if (data_0209f204 != 0) {
+                if (gGameOverScreenActive != 0) {
                     RenderVsTimer();
                 }
             }
         }
     } else if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) != 0) {
-        unsigned char v = data_0209f20c;
+        unsigned char v = gLevelClearScreenActive;
         if (((gGamePaused | v | gVsExitScreenActive) & 0xff) == 0) {
             RenderHealthMeter();
             if (Event::GetBit(EVENT_COLLECTING_STAR) == 0) {
@@ -552,7 +552,7 @@ int dMeter_c::Render() {
                 RenderStarCount();
             }
         }
-        unsigned char v2 = data_0209f20c;
+        unsigned char v2 = gLevelClearScreenActive;
         if (((gGamePaused | v2 | gVsExitScreenActive) & 0xff) == 0 ||
             (v2 != 0 && gLevelClearStep < 3)) {
             RenderStarCount();
@@ -563,14 +563,14 @@ int dMeter_c::Render() {
     return 1;
 }
 
-/* ROM ordinal 15 -- dMeter_c::OnPendingDestroy(), 0x020fd5dc, size 0x4 */
-/* dMeter_c::OnPendingDestroy() at 0x020fd5dc (ov002) -- vtable slot 12.
+/* ROM ordinal 15 -- dMeter_c::OnPendingDestroy(), size 0x4 */
+/* dMeter_c::OnPendingDestroy() (ov002) -- vtable slot 12.
  * Empty override; the dMeter_c does nothing when marked for destruction.
  */
 void dMeter_c::OnPendingDestroy() {}
 
-/* ROM ordinal 14 -- dMeter_c::CleanupResources(), 0x020fd5d4, size 0x8 */
-/* dMeter_c::CleanupResources() at 0x020fd5d4 (ov002) -- vtable slot 3.
+/* ROM ordinal 14 -- dMeter_c::CleanupResources(), size 0x8 */
+/* dMeter_c::CleanupResources() (ov002) -- vtable slot 3.
  * Returns VS_FAIL (1); the dMeter_c holds no SharedFilePtr/heap resources to
  * release on death. dMeter_c : dBase_c : fBase_c.
  */
@@ -578,12 +578,12 @@ s32 dMeter_c::CleanupResources() {
     return 1;
 }
 
-/* ROM ordinal 13 -- dMeter_c::UpdateHealthMeter(), 0x020fd218, size 0x3bc */
+/* ROM ordinal 13 -- dMeter_c::UpdateHealthMeter(), size 0x3bc */
 void dMeter_c::UpdateHealthMeter() {
     int chr = gLocalPlayerId;
     daPly_c *player = gPlayers[chr];
     unsigned int health = (gPlayerHealth[chr] >> 8) & 0xff;
-    if ((unsigned char)(gGamePaused | data_0209f20c | gVsExitScreenActive) != 0)
+    if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) != 0)
         return;
     if (mHealthMeterHoldTimer != 0)
         mHealthMeterHoldTimer -= gFrameStep;
@@ -626,12 +626,12 @@ void dMeter_c::UpdateHealthMeter() {
             if (cur < health) {
                 if ((int)(health - cur) > 1) {
                     gMeterShownHealth = cur + 1;
-                    func_02012790(0xd);
+                    Sound_PlayBank2_2D(0xd);
                     mHealthTickTimer = 16;
                     return;
                 }
                 gMeterShownHealth = health;
-                func_02012790(0xd);
+                Sound_PlayBank2_2D(0xd);
                 if (player->mIsUnderwater != 0)
                     return;
                 if (health != 8)
@@ -675,7 +675,7 @@ void dMeter_c::UpdateHealthMeter() {
         if (mHealthMeterHoldTimer != 0)
             return;
         GiveLives(-1);
-        func_02012790(0x40);
+        Sound_PlayBank2_2D(0x40);
         gMeterCounterSlideState = 5;
         mHealthMeterHoldTimer = 60;
         mHealthMeterState = 4;
@@ -700,7 +700,7 @@ void dMeter_c::UpdateHealthMeter() {
     }
 }
 
-/* ROM ordinal 12 -- dMeter_c::RenderHealthMeter(), 0x020fcfec, size 0x22c */
+/* ROM ordinal 12 -- dMeter_c::RenderHealthMeter(), size 0x22c */
 void dMeter_c::RenderHealthMeter() {
     if (gPlayers[gLocalPlayerId]->IsInsideOfCannon())
         return;
@@ -723,19 +723,19 @@ void dMeter_c::RenderHealthMeter() {
     GX_LoadOBJPltt(&gHealthMeterPalettes[gHealthMeterPaletteOffsets[gMeterShownHealth]], 0x60, 0x20);
 }
 
-/* ROM ordinal 11 -- dMeter_c::UpdateVsTimer(), 0x020fce9c, size 0x150 */
+/* ROM ordinal 11 -- dMeter_c::UpdateVsTimer(), size 0x150 */
 void dMeter_c::UpdateVsTimer() {
     unsigned int v;
 
-    if (data_0209f2bc != 0)
+    if (gVsCountdownNumber != 0)
         return;
-    if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) != 0)
+    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0)
         return;
 
     if (gVsTimerTickTimer != 0)
         gVsTimerTickTimer = gVsTimerTickTimer - gFrameStep;
 
-    if (data_0209f204 != 0)
+    if (gGameOverScreenActive != 0)
         return;
 
     if (gVsTimerTickTimer == 0) {
@@ -743,11 +743,11 @@ void dMeter_c::UpdateVsTimer() {
         mVsTimer -= 1;
         v = mVsTimer;
         if (v <= 3 && v != 0)
-            func_02012790(0x28);
+            Sound_PlayBank2_2D(0x28);
         if (mVsTimer == 0) {
-            data_0209f204 = 1;
+            gGameOverScreenActive = 1;
             gVsTimerTickTimer = 60;
-            func_02012790(0x29);
+            Sound_PlayBank2_2D(0x29);
             gSubScreenLayers &= ~4;
         }
     }
@@ -761,7 +761,7 @@ void dMeter_c::UpdateVsTimer() {
     }
 }
 
-/* ROM ordinal 10 -- dMeter_c::RenderVsTimer(), 0x020fca18, size 0x484 */
+/* ROM ordinal 10 -- dMeter_c::RenderVsTimer(), size 0x484 */
 /* The VS-mode countdown: a localised "TIME" caption, and below it either the
  * remaining seconds or a localised "TIME UP".
  *
@@ -784,7 +784,7 @@ void dMeter_c::UpdateVsTimer() {
 void dMeter_c::RenderVsTimer() {
     int t = mVsTimer;
 
-    if ((unsigned char)(gGamePaused | data_0209f20c | gVsExitScreenActive) == 0) {
+    if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) == 0) {
         if (GetOwnerLanguage() == 5) {
             OAM::Render(0, &OAM::VS_TIME_ES, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
         } else if (GetOwnerLanguage() == 4) {
@@ -798,7 +798,7 @@ void dMeter_c::RenderVsTimer() {
         }
     }
 
-    if (data_0209f204 == 0) {
+    if (gGameOverScreenActive == 0) {
         int pal = (mVsTimer <= 5) ? 0xb : -1;
         unsigned short tens = t / 10;
         if (tens != 0) {
@@ -827,7 +827,7 @@ void dMeter_c::RenderVsTimer() {
     }
 }
 
-/* ROM ordinal 9 -- dMeter_c::RenderCoinCount(), 0x020fc81c, size 0x1fc */
+/* ROM ordinal 9 -- dMeter_c::RenderCoinCount(), size 0x1fc */
 void dMeter_c::RenderCoinCount() {
     if (IsVsMode()) {
         int sb = 0xf0;
@@ -859,7 +859,7 @@ void dMeter_c::RenderCoinCount() {
     }
 }
 
-/* ROM ordinal 8 -- dMeter_c::RenderRedCoins(), 0x020fc77c, size 0xa0 */
+/* ROM ordinal 8 -- dMeter_c::RenderRedCoins(), size 0xa0 */
 /* Draws one sprite per red coin collected so far, stepping 0xb across from
  * x=0x10. Both the count (gNumRedCoins) and the row selector (gNumStageStars)
  * are indexed by the same gLocalPlayerId.
@@ -886,7 +886,7 @@ void dMeter_c::RenderRedCoins() {
     }
 }
 
-/* ROM ordinal 7 -- dMeter_c::RenderStarCount(), 0x020fc458, size 0x324 */
+/* ROM ordinal 7 -- dMeter_c::RenderStarCount(), size 0x324 */
 /* Draws the star counter: the star icon, an "x", and up to three digits laid
  * out RIGHT to LEFT from mStarCountX, skipping the -1 slots CalculateDigits
  * blanked.
@@ -957,7 +957,7 @@ void dMeter_c::RenderStarCount() {
     OAM::Render(true, &OAM::POWER_STAR, x - 16, 10, -1, 1, 0);
 }
 
-/* ROM ordinal 6 -- dMeter_c::RenderSilverStars(), 0x020fc3c4, size 0x94 */
+/* ROM ordinal 6 -- dMeter_c::RenderSilverStars(), size 0x94 */
 /* Draws one sprite per silver star collected, in a row starting at x=0x10 and
  * stepping 0x11 across at y=0xa. The count comes from gNumStageStars indexed by
  * gLocalPlayerId -- the same byte dMeter_c::RenderRedCoins reads, where a non-zero
@@ -983,12 +983,12 @@ void dMeter_c::RenderSilverStars() {
     }
 }
 
-/* ROM ordinal 5 -- dMeter_c::RenderCameraButtons(), 0x020fc04c, size 0x378 */
+/* ROM ordinal 5 -- dMeter_c::RenderCameraButtons(), size 0x378 */
 /* Takes the object only because its caller in this TU passes it; the body
  * never reads it, which is why the legacy source could spell it static. */
 void dMeter_c::RenderCameraButtons() {
     int idx = gActivePlayerSlot;
-    u8 mode = data_0209f498[idx].mode;
+    u8 mode = gControllerInputs[idx].mode;
     dCamera_c *cam = gCamera;
     u8 t = gZoomButtonActiveTimer;
 
@@ -1000,14 +1000,14 @@ void dMeter_c::RenderCameraButtons() {
 
     if (cam->mFlags & 0x1000) {
         if (mode == 0) {
-            if (data_0209f498[idx].held & 0x200) {
+            if (gControllerInputs[idx].held & 0x200) {
                 OAM::RenderSub(&OAM::CAM_BUTTON_L_PRESSED, 0x19, 0xa5, -1, 1);
                 OAM::RenderSub(&OAM::CAM_BUTTON_L_PRESSED, 0xbf, 0xa5, -1, 1);
             } else {
                 OAM::RenderSub(&OAM::CAM_BUTTON_L, 0x19, 0xa5, -1, 1);
                 OAM::RenderSub(&OAM::CAM_BUTTON_L, 0xbf, 0xa5, -1, 1);
             }
-            if (data_0209f498[gActivePlayerSlot].held & 0x100) {
+            if (gControllerInputs[gActivePlayerSlot].held & 0x100) {
                 OAM::RenderSub(&OAM::CAM_BUTTON_R_PRESSED, 0x41, 0xa5, -1, 1);
                 OAM::RenderSub(&OAM::CAM_BUTTON_R_PRESSED, 0xe7, 0xa5, -1, 1);
             } else {
@@ -1015,12 +1015,12 @@ void dMeter_c::RenderCameraButtons() {
                 OAM::RenderSub(&OAM::CAM_BUTTON_R, 0xe7, 0xa5, -1, 1);
             }
         } else if (mode == 2) {
-            if (data_0209f498[idx].held & 0x200) {
+            if (gControllerInputs[idx].held & 0x200) {
                 OAM::RenderSub(&OAM::S_CAM_BUTTON_L_PRESSED, 0xbf, 0xad, -1, 1);
             } else {
                 OAM::RenderSub(&OAM::S_CAM_BUTTON_L, 0xbf, 0xad, -1, 1);
             }
-            if (data_0209f498[gActivePlayerSlot].held & 0x100) {
+            if (gControllerInputs[gActivePlayerSlot].held & 0x100) {
                 OAM::RenderSub(&OAM::S_CAM_BUTTON_R_PRESSED, 0xe7, 0xad, -1, 1);
             } else {
                 OAM::RenderSub(&OAM::S_CAM_BUTTON_R, 0xe7, 0xad, -1, 1);
@@ -1030,7 +1030,7 @@ void dMeter_c::RenderCameraButtons() {
 
     if (mode == 0)
         return;
-    if (data_0209d660 != 0)
+    if (gMsgBoxOpen != 0)
         return;
 
     int y = (mode == 1) ? 0xa5 : 0x85;
@@ -1049,7 +1049,7 @@ void dMeter_c::RenderCameraButtons() {
     OAM::RenderSub(&OAM::S_CAM_ZOOM_BUTTON, 0xe7, y, -1, 1);
 }
 
-/* ROM ordinal 4 -- dMeter_c::RenderLifeCount(), 0x020fbe38, size 0x214 */
+/* ROM ordinal 4 -- dMeter_c::RenderLifeCount(), size 0x214 */
 void dMeter_c::RenderLifeCount() {
     unsigned char idx = gLocalPlayerId;
     daPly_c *player = gPlayers[idx];
@@ -1084,7 +1084,7 @@ void dMeter_c::RenderLifeCount() {
     }
 }
 
-/* ROM ordinal 3 -- dMeter_c::CalculateDigits(unsigned short), 0x020fbdac, size 0x8c */
+/* ROM ordinal 3 -- dMeter_c::CalculateDigits(unsigned short), size 0x8c */
 /* Splits a count into the three decimal digits the dMeter_c draws, most significant
  * first, and blanks leading zeros by writing -1 rather than a digit.
  *
@@ -1114,7 +1114,7 @@ void dMeter_c::CalculateDigits(unsigned short value) {
     }
 }
 
-/* ROM ordinal 2 -- dMeter_c::RenderTimeTimer(), 0x020fb96c, size 0x440 */
+/* ROM ordinal 2 -- dMeter_c::RenderTimeTimer(), size 0x440 */
 void dMeter_c::RenderTimeTimer() {
     unsigned long long t;
     unsigned long long min;
@@ -1160,7 +1160,7 @@ void dMeter_c::RenderTimeTimer() {
     OAM::Render(false, OAM::NUMBERS[centi % 10], 0xf0, 0x16, -1, 1, 0);
 }
 
-/* ROM ordinal 1 -- dMeter_c::~dMeter_c() (deleting, D0), 0x020fb928, size 0x44 */
+/* ROM ordinal 1 -- dMeter_c::~dMeter_c() (deleting, D0), size 0x44 */
 /* No body here, and none is possible: D0 is the deleting destructor and the
  * compiler writes all of it. The inline `~dMeter_c() {}` in include/dMeter_c.h
  * is the whole source, and mwccarm emits D1 and D0 from it in that order, which
@@ -1168,13 +1168,13 @@ void dMeter_c::RenderTimeTimer() {
  *
  * What the cartridge's 0x44 bytes do: the same two vptr stores and the same
  * fBase_c chain call as D1 below, then `ldr r1, =GAME_HEAP_PTR; ldr r1, [r1]`
- * and `bl Memory::Deallocate(void*, mHeap::Heap_t*)` (arm9 0x0203c1e8) before returning
+ * and `bl Memory::Deallocate(void*, mHeap::Heap_t*)` (arm9) before returning
  * the object in r0. So the deallocation is fBase_c's operator delete inlined
  * here, and it does name a heap -- the global game heap, loaded from
- * arm9 0x020a0eac.
+ * arm9.
  */
 
-/* ROM ordinal 0 -- dMeter_c::~dMeter_c() (complete, D1), 0x020fb8f8, size 0x30 */
+/* ROM ordinal 0 -- dMeter_c::~dMeter_c() (complete, D1), size 0x30 */
 /* No body here either, for the same reason. The cartridge's 0x30 bytes are two
  * vtable stores and one call, and every one of the three follows from
  * `struct dMeter_c : dBase_c`:

@@ -12,7 +12,7 @@
  * off emits D1, D0, then a homeless D2, and .text follows source order.
  */
 // What stays, and why:
-// - Vec3_Asr, func_02012694 and func_ov002_020ad660 have no shared header,
+// - Vec3_Asr, func_02012694 and UpdateKillByWallOrGround have no shared header,
 //   so they keep a local extern "C" block.
 // - Behavior tests the two Yoshi-mouth flags and the hitter's actor ID
 //   through int flag locals. Tested inline, the branches change shape.
@@ -76,7 +76,7 @@ daFPknBall_c::~daFPknBall_c() {}
  * its velocity words. Called when a variant-4 ball ends by range or water. */
 void daFPknBall_c::TryDropCoin() {
     dActor_c *coin;
-    if (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 >= 4)
+    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 >= 4)
         return;
     coin = dActor_c::Spawn(ACTOR_COIN, 0, mPos, 0, mAreaId, -1);
     if (coin != 0) {
@@ -92,7 +92,7 @@ void daFPknBall_c::TryDropCoin() {
  * random unlocked character 0..2 and sets Bowser's mCapActorAlive. If none
  * of that happens, a roll below 4 spawns a coin as TryDropCoin does. */
 void daFPknBall_c::TryDropItem() {
-    u8 roll = (((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10);
+    u8 roll = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10);
     if (roll >= 4) {
         if (ClosestWithActorID(ACTOR_FPAKUN_BALL) != 0)
             return;
@@ -112,7 +112,7 @@ void daFPknBall_c::TryDropItem() {
                 }
             }
             do {
-                idx = ((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) % 3;
+                idx = ((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 3;
             } while ((unlocked & (1 << idx)) == 0);
             if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, (idx << 8) | 0xb, mPos, &mAngle, mAreaId,
                                 -1) != 0) {
@@ -199,7 +199,7 @@ int daFPknBall_c::Behavior() {
             return 1;
     }
 
-    clsnResult = this->func_ov002_020ad660(&mWithMeshClsn, 0, 2);
+    clsnResult = this->UpdateKillByWallOrGround(&mWithMeshClsn, 0, 2);
     if (clsnResult != 0) {
         if (clsnResult == 2) {
             dustPos1 = mPos;

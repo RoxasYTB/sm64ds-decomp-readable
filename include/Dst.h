@@ -7,7 +7,7 @@ struct Desc;
 struct ElemA;
 struct ElemB;
 
-/* Runtime model built from a BMD file by func_020462d0 (Model4.cpp). */
+/* Runtime model built from a BMD file by BuildFromBmd (Model4.cpp). */
 struct RuntimeModel {
     Desc *f0;
     ElemA *f4;
@@ -15,7 +15,7 @@ struct RuntimeModel {
     ElemA *fc;
     int f10;
 
-    void func_020462d0(Desc *h, ElemA *arr);
+    void BuildFromBmd(Desc *h, ElemA *arr);
 };
 
 #endif

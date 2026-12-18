@@ -62,18 +62,18 @@ extern "C" {
    and the normal into 0x8.
    local extern: no header in include/ declares them. */
 }
-s16 func_020396dc(dBgW_Kc *self, KCL_Tri *tri); /* prism -> triangle index */
-void func_020381cc(void *block, int idx, void **out);
-void func_02037eb0(SurfaceInfo *info, CLPS clps, Vector3 *normal);
+s16 dBgW_Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri); /* prism -> triangle index */
+void CLPS_GetEntry(void *block, int idx, void **out);
+void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal);
 
-/* The shared scratch dBgPc at 0x020a0cec, defined (and constructed) by
+/* The shared scratch dBgPc, defined (and constructed) by
    d_bg_w_kc.cpp. GetSurfaceInfo fills its surface record, which
    ShouldPassThroughImpl and the hit record read straight back.
    local extern: no header in include/ declares it. */
-extern dBgPc data_020a0cec;
+extern dBgPc gKcScratchPc;
 
 /* The ROM issues the hardware sqrt inline at four sites, through the SDK's
-   CP_SetSqrt64 / CP_WaitSqrt -- NOT cstd::sqrt(u64) (0x0203d744), which
+   CP_SetSqrt64 / CP_WaitSqrt -- NOT cstd::sqrt(u64), which
    pre-shifts `x << 2` and rounds its result `(r + 1) >> 1`. */
 /* The sqrt unit's result register.  Read through a CONST pointer, not a volatile
    one, and that is load-bearing rather than sloppy: mwccarm coalesces a local that is
@@ -155,7 +155,7 @@ extern dBgPc data_020a0cec;
 #define EDGE_FILTER(d, hypv)                                                       \
     if (!(sphere.flags & 2)) {                                                     \
         if (cls == 1) {                                                            \
-            if (data_020a0cec.surface.clps.GetFloorClass() == 1) {                         \
+            if (gKcScratchPc.surface.clps.GetFloorClass() == 1) {                         \
                 if ((d) > (faceDot >> edgeToleranceShift))                         \
                     continue;                                                      \
             } else if (tolerantWallEdges) {                                        \
@@ -208,8 +208,8 @@ void dBgW_Kc::GetSurfaceInfo(s16 triID, SurfaceInfo &res)
     KCL_Tri *tri = &kclFile->tris[triID];
 
     GetNormal(triID, normal);
-    func_020381cc(&clps, tri->attribute, (void **)&entry);
-    func_02037eb0(&res, *entry, &normal);
+    CLPS_GetEntry(&clps, tri->attribute, (void **)&entry);
+    SurfaceInfo_Set(&res, *entry, &normal);
 }
 
 void dBgW_Kc::GetNormal(s16 triID, Vector3 &res)
@@ -319,8 +319,8 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             if ((s64)dx * normal[0] + (s64)dyv * normal[1]
               + (s64)dz * normal[2] < 0) continue;
 
-            GetSurfaceInfo(func_020396dc(this, tri), data_020a0cec.surface);
-            if (dBgCh::ShouldPassThroughImpl(this, data_020a0cec.surface.clps, ray, false))
+            GetSurfaceInfo(dBgW_Kc_GetTriIndex(this, tri), gKcScratchPc.surface);
+            if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, ray, false))
                 continue;
 
             if (dy + vtx[1] < file->origin.y) continue;   /* below the octree */
@@ -332,7 +332,7 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             /* through the REFERENCE: a pointer-level upcast makes mwcc emit
                the null-checked MI adjustment (movs/addne), the ROM's is
                unconditional */
-            ((dBgPi &)ray).RecordHit(func_020396dc(this, tri), &data_020a0cec.surface);
+            ((dBgPi &)ray).RecordHit(dBgW_Kc_GetTriIndex(this, tri), &gKcScratchPc.surface);
         }
 
         /* Snap to the bottom of the node just tested and drop one cell. */
@@ -642,26 +642,26 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         /* Accepted. The overlap along the face normal is what gets
                            accumulated; depth * normal is the pushback vector. */
                         depth = rsc - faceDot;
-                        triID = func_020396dc(this, tri);
+                        triID = dBgW_Kc_GetTriIndex(this, tri);
 
                         /* A REAL virtual call -- slot 3. Same lever as
                            dBgW_Kc::GetSurfaceInfo and the dBgCh_Gnd twin:
                            mwccarm's dispatch reads `this` from r0, a hand-rolled
                            one reads it from the callee-saved copy. */
-                        GetSurfaceInfo(triID, data_020a0cec.surface);
-                        data_020a0cec.surface.CopyNormalTo(sn);
+                        GetSurfaceInfo(triID, gKcScratchPc.surface);
+                        gKcScratchPc.surface.CopyNormalTo(sn);
 
                         /* 0 = floor, 1 = wall, 2 = underside -- and those select
                            the 0x74 / 0x9c / 0xc4 result slots and the 4 / 8 / 0x10
                            flag bits respectively. */
                         cls = ClassifyNormalY(sn.y);
-                        /* contactKind (sp+0xa8), seeded per prism at 0x01ffbe8c, set
+                        /* contactKind (sp+0xa8), seeded per prism, set
                            to 3 by the vertex tail and defaulted to 2 by the shared
                            tail. The seed is sp+0x114, which 0x01ffba10 loads from
                            sp+0x28 one instruction after 0x01ffb9c8 zeroed it -- so
                            it is the hoisted constant 0, not a value from anywhere. */
                         contactKind = k0;
-                        if (dBgCh::ShouldPassThroughImpl(this, data_020a0cec.surface.clps, sphere,
+                        if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, sphere,
                                                          cls == 1))
                             continue;
 
@@ -876,12 +876,12 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         if (!contactKind)
                             contactKind = k1;
 
-                        ((dBgPi &)sphere).RecordHit(triID, &data_020a0cec.surface);
+                        ((dBgPi &)sphere).RecordHit(triID, &gKcScratchPc.surface);
                         sphere.flags |= 1;
 
                         if (cls == 0) {
                             if (!(sphere.flags & 4)) {
-                                sphere.RecordFloorHit(triID, &data_020a0cec.surface);
+                                sphere.RecordFloorHit(triID, &gKcScratchPc.surface);
                                 hitFlags |= 1;
                             }
                             hitFlags2 = k1;
@@ -891,7 +891,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 sphere.SetFloorNormal((const s32 *)&sn);
                         } else if (cls == 1) {
                             sphere.flags |= 8;
-                            sphere.RecordWallHit(triID, &data_020a0cec.surface);
+                            sphere.RecordWallHit(triID, &gKcScratchPc.surface);
                             hitFlags |= 2;
                             if (contactKind == 1) {
                                 WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
@@ -903,7 +903,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                             }
                         } else {
                             sphere.flags |= 0x10;
-                            sphere.RecordUnderHit(triID, &data_020a0cec.surface);
+                            sphere.RecordUnderHit(triID, &gKcScratchPc.surface);
                             hitFlags |= 4;
                             WIDEN_PUSH_OUT(loPX, hiPX, sn.x)
                             WIDEN_PUSH_OUT(loPY, hiPY, sn.y)
@@ -934,7 +934,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
    macro, not a local: a named local for the normal spills the leaf pointer. */
 #define REL_DOT(n) ((n)[0] * rel.x + (n)[1] * rel.y + (n)[2] * rel.z)
 
-/* dBgW_Kc::DetectClsn(dBgCh_Lin&) at 0x01ffb0fc (ITCM), 0x734 bytes.
+/* dBgW_Kc::DetectClsn(dBgCh_Lin&) (ITCM), 0x734 bytes.
  * vtable slot 7. The ray march: walk the KCL octree over the line's AABB,
  * plane-test each prism, edge-test the crossing point and keep the nearest
  * accepted hit. The leaf pointer is re-checked per cell against prevLeaf so a
@@ -1129,7 +1129,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         {
                             dBgPc pc;
                             Vector3 normal;
-                            triIdx = func_020396dc(this, prism);
+                            triIdx = dBgW_Kc_GetTriIndex(this, prism);
                             GetSurfaceInfo(triIdx, pc.surface);
                             pc.surface.CopyNormalTo(normal);
                             if (!dBgCh::ShouldPassThroughImpl(this, pc.surface.clps, ray,

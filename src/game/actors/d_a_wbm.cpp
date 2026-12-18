@@ -29,7 +29,7 @@
  * - The hit check and the placement helper are members but keep their
  *   func_ov098_* address names.
  * - The fragment angle table (sBurstFragmentAngles), defined here, keeps its
- *   address name; func_0201267c, the sound call, is an unnamed arm9
+ *   address name; PlayBank3SoundAt, the sound call, is an unnamed arm9
  *   function.
  * - Sound ids, particle ids and timer lengths stay numeric.
  */
@@ -70,7 +70,7 @@ extern const WbmCarryOffset sWbmCarryOffsets[4] = {
 
 extern "C" {
 /* dExtSimpleModel_c files: the fragment's, which the other variants load too. */
-extern ModelFile data_ov002_0210da38;
+extern ModelFile gAbukuModelFile;
 /* The five fragments' launch angles. */
 extern const u16 sBurstFragmentAngles[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000};
 }
@@ -85,14 +85,14 @@ ModelFile gWaterBombModelFile(ASSET_WATER_BOMB_BMD);
 
 /* The member pointers the initializer copies into the table. Each record is one
    eight-byte {fn, adj} pair. */
-extern State data_ov098_0213c724;
-extern State data_ov098_0213c72c;
-extern State data_ov098_0213c71c;
+extern State sWbmStateDropPmf;
+extern State sWbmStateFallPmf;
+extern State sWbmStateBouncePmf;
 
 State sWbmStates[3] = {
-    data_ov098_0213c724,
-    data_ov098_0213c72c,
-    data_ov098_0213c71c,
+    sWbmStateDropPmf,
+    sWbmStateFallPmf,
+    sWbmStateBouncePmf,
 };
 
 int *daWbm_c_classInit(void) {
@@ -107,13 +107,13 @@ int daWbm_c::InitResources()
 
     if (mVariant == 2)
     {
-        bmd = dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+        bmd = dExtSimpleModel_c::LoadFile(gAbukuModelFile);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
             return 0;
     }
     else
     {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+        dExtSimpleModel_c::LoadFile(gAbukuModelFile);
         bmd = dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
             return 0;
@@ -203,9 +203,9 @@ int daWbm_c::Render()
 int daWbm_c::CleanupResources()
 {
     if (mVariant == 2) {
-        data_ov002_0210da38.Release();
+        gAbukuModelFile.Release();
     } else {
-        data_ov002_0210da38.Release();
+        gAbukuModelFile.Release();
         gWaterBombModelFile.Release();
     }
     return 1;
@@ -285,7 +285,7 @@ void daWbm_c::StateDrop()
     spawnPos.z = z;
     dActor_c::Spawn(ACTOR_WATERBOMB, 1, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
     mStateTimer = 150;
-    func_0201267c(0xd8, &mCamSpacePos);
+    PlayBank3SoundAt(0xd8, &mCamSpacePos);
 }
 
 /* State 2, after a landing. Phase 0 squashes, and on the third landing the
@@ -396,7 +396,7 @@ void daWbm_c::Burst()
         frag->mPrevAngle.y = sBurstFragmentAngles[i];
         frag->mPrevAngle.z = 0;
     }
-    func_0201267c(0xda, &mCamSpacePos);
+    PlayBank3SoundAt(0xda, &mCamSpacePos);
     MarkForDestruction();
 }
 
@@ -421,7 +421,7 @@ void daWbm_c::Land()
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mBouncePhase = 0;
-    func_0201267c(0xd9, &mCamSpacePos);
+    PlayBank3SoundAt(0xd9, &mCamSpacePos);
 }
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */

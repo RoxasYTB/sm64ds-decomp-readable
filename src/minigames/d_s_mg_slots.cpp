@@ -324,12 +324,12 @@ void dScMgSlot3_c::StateJudge() {
     if (payout > 0) {
         mPayoutRemaining = payout;
         mState = 3;
-        func_02012790(0x26);
+        Sound_PlayBank2_2D(0x26);
         mStateTimer = 40;
         score += 1;
     } else {
         mState = 4;
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         mStateTimer = 80;
     }
     Mg_SubmitScore(score);
@@ -481,7 +481,7 @@ void dScMgSlot3_c::StartRound(int mode) {
             mReelReverse[2] = 1;
         } else {
             for (i = 0; i < 3; i++) {
-                if ((u8)(((u32)RandomIntInternal(&data_0209e650.value) >> 16) & 1)) {
+                if ((u8)(((u32)RandomIntInternal(&gActorRng.value) >> 16) & 1)) {
                     mReelReverse[i] = 1;
                 } else {
                     mReelReverse[i] = 0;
@@ -489,13 +489,13 @@ void dScMgSlot3_c::StartRound(int mode) {
             }
         }
 
-        mNextWinSymbol = ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % mStripLength;
+        mNextWinSymbol = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % mStripLength;
         if (mode != 4) {
             mReelDrawY = 0;
             mWinSymbol = mNextWinSymbol;
         } else {
             mReelDrawY = 0x50;
-            func_02012790(0x1aa);
+            Sound_PlayBank2_2D(0x1aa);
         }
 
         for (j = 0; j < 3; j++) {
@@ -725,7 +725,7 @@ s32 dScMgSlot3_c::Behavior() {
         }
     }
 
-    lightsOn = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 1;
+    lightsOn = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 1;
     if (lightsOn)
         gMainScreenLayers |= DISPLAY_LAYER_BG1;
     else
@@ -804,7 +804,7 @@ s32 dScMgSlot3_c::InitResources() {
     mReelDrawY = 0;
 
     for (int i = 0; i < 3; i++) {
-        u32 rnd = RandomIntInternal(&data_0209e650.value);
+        u32 rnd = RandomIntInternal(&gActorRng.value);
         u32 divisor = mStripLength;
         u32 val = (rnd >> 16) % divisor;
         mReelPos[i] = val * 0x50000;
@@ -1180,7 +1180,7 @@ s32 dScMgSlot1_c::Behavior() {
                                 mBetIcon.mReady = 0;
                                 Mg_SaveRecordPair(mCredits, mHudScore);
                             }
-                            func_02012718(0x162, sSlot1ReelPos[i][0] << 12);
+                            PlayBank2AtScreenX(0x162, sSlot1ReelPos[i][0] << 12);
                             break;
                         }
                     }
@@ -1225,11 +1225,11 @@ s32 dScMgSlot1_c::Behavior() {
                 mState = 5;
                 mStateTimer = 100;
                 mPayoutLamp.Start();
-                func_02012790(0x26);
+                Sound_PlayBank2_2D(0x26);
             } else {
                 mState = 7;
                 mStateTimer = 60;
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
             mPromptEnabled = 0;
         }
@@ -1275,7 +1275,7 @@ s32 dScMgSlot1_c::Behavior() {
             mReelScroll[idx] = 0;
             mStateTimer = 10;
             mState++;
-            func_02012718(0x164, sSlot1ReelPos[idx][0] << 12);
+            PlayBank2AtScreenX(0x164, sSlot1ReelPos[idx][0] << 12);
             if (idx == 0) {
                 Mg_PlayJingle((void *)2);
             }
@@ -1288,7 +1288,7 @@ s32 dScMgSlot1_c::Behavior() {
             mReelScroll[2] = 0;
             mStateTimer = 60;
             mState = 8;
-            func_02012718(0x164, sSlot1ReelPos[2][0] << 12);
+            PlayBank2AtScreenX(0x164, sSlot1ReelPos[2][0] << 12);
         }
         break;
     case 8:

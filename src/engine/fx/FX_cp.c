@@ -1,5 +1,5 @@
 /* NitroSDK libraries/fx/src/fx_cp.c: coprocessor divide and square-root
- * routines, arm9 .text 0x02052ef4..0x02053274.
+ * routines, arm9 .text.
  *
  * mwccarm emits .text in reverse source order here, so definitions run from
  * the highest address (FX_Div) down to the lowest (FX_ModS32), the

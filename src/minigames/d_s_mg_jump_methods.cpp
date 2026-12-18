@@ -190,7 +190,7 @@ int dScMgJump_c::CanEndState(int sel)
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
                 if (sJump3DMariosLeft < 3) {
                     Jump3D_RestoreCount();
-                    func_02012790(0x26);
+                    Sound_PlayBank2_2D(0x26);
                     mStateTimer = 60;
                     return 0;
                 }
@@ -440,7 +440,7 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -0xff8;
-        func_0203cd80(&m, -0x2000);
+        Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -451,7 +451,7 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -0xff8;
-        func_0203cd80(&m, -0x2000);
+        Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_1, m.x, m.y, m.z);
     }
 
@@ -467,7 +467,7 @@ s32 dScMgJump_c::Render()
 
         obj = &mModel.data;
         mat = (MaterialState *)obj->materials;
-        obj->func_02045e44(1, 0);
+        obj->SetMaterialTexCoordGen(1, 0);
         mat->texTransT = mAccum;
 
         mModel.Render(&t);

@@ -372,7 +372,7 @@ from:0x02113938 kind:load to:0x0211123c module:overlay(18)
 from:0x0211393c kind:load to:0x0201012c module:main
 from:0x02113940 kind:load to:0x02010124 module:main
 from:0x02113944 kind:load to:0x020100dc module:main
-from:0x02113948 kind:load to:0x020ee55c module:overlays(2,7)
+from:0x02113948 kind:load to:0x020ee55c module:overlay(2)
 from:0x0211394c kind:load to:0x021122ec module:overlay(18)
 from:0x02113954 kind:load to:0x021121dc module:overlay(18)
 from:0x0211395c kind:load to:0x02111f1c module:overlay(18)

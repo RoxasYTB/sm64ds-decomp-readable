@@ -5,8 +5,8 @@
 
 /* One of dScene_c's ten direct children -- the game-over screen.
  *
- * BASE dScene_c, confirmed by the RTTI edge (dScGameOver_c ov003:0x020b1758
- * -> dScene_c arm9:0x020914d4) and the vtable: 18 slots like dScene_c's own,
+ * BASE dScene_c, confirmed by the RTTI edge (dScGameOver_c
+ * -> dScene_c) and the vtable: 18 slots like dScene_c's own,
  * overriding the same seven every direct child gets (0, 3, 6, 9, 12, 16,
  * 17). No new virtual is added.
  *
@@ -38,7 +38,7 @@ struct dScGameOver_c : dScene_c {
     /* Declared first and DEFINED INLINE, both deliberately -- the same form
        dScene_c.h and dBase_c.h use one and two levels up. Inline-in-class is
        the only source form that makes mwccarm emit D1 before D0, and the
-       cartridge puts D1 at 0x020b0580 below D0 at 0x020b05bc; out of line it
+       cartridge puts D1 below D0; out of line it
        emits D2, D0, D1 plus a D2 the ROM never carried. An inline virtual
        cannot be the key function, so InitResources (the first DECLARED
        non-inline virtual) is -- and defining it here is what emits the
@@ -55,8 +55,8 @@ struct dScGameOver_c : dScene_c {
     virtual void OnPendingDestroy();                      /* slot 12 */
 
     /* Non-virtual; no new vtable slot. Both names are coined from the
-       bodies: 0x020b060c steps the glyph drop-in through mIntroPhase, and
-       0x020b0730 is dScBoot_c::UpdateButtonPalettes' routine on the yes/no
+       bodies: UpdateIntro steps the glyph drop-in through mIntroPhase, and
+       UpdateButtonPalettes is dScBoot_c::UpdateButtonPalettes' routine on the yes/no
        boxes. */
     void UpdateIntro();
     void UpdateButtonPalettes(int unselectAll);

@@ -23,8 +23,7 @@
 #include "SharedFilePtr.h"
 #include "math/CalcLib.h"
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b6388 (D0, 0x58) and 0x020b63e0 (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjUkiyuka_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -46,8 +45,7 @@ void daObjUkiyuka_c_EmitDestructor(daObjUkiyuka_c *p) {
     p->~daObjUkiyuka_c();
 }
 
-/* ROM ordinal 2 -- ov002 0x020b6424, size 0x48.
- * Teardown half both leaves call. */
+/* Teardown half both leaves call. */
 int daObjUkiyuka_c::CleanupResourcesFrom(Resources *resources) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -56,14 +54,12 @@ int daObjUkiyuka_c::CleanupResourcesFrom(Resources *resources) {
     return 1;
 }
 
-/* ROM ordinal 3 -- vtable slot 9, ov002 0x020b646c. */
 s32 daObjUkiyuka_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* ROM ordinal 4 -- vtable slot 6, ov002 0x020b6494.
- * mRestTimer is passed to DecIfAbove0_Short by address. */
+/* mRestTimer is passed to DecIfAbove0_Short by address. */
 s32 daObjUkiyuka_c::Behavior() {
     if (DecIfAbove0_Short(&mRestTimer) != 0) {
         IsClsnInRange(0, 0);
@@ -87,8 +83,7 @@ s32 daObjUkiyuka_c::Behavior() {
     return 1;
 }
 
-/* ROM ordinal 5 -- ov002 0x020b6584, size 0x88.
- * Shared resource setup both leaves call. Slot 0 is dExtSimpleModel_c::LoadFile, slot 1
+/* Shared resource setup both leaves call. Slot 0 is dExtSimpleModel_c::LoadFile, slot 1
  * is dBgW_Kc::LoadFile, slot 2 is CLPS into SetFile; then mRestY = mPos.y
  * and mBobAmplitude = bobAmplitude. */
 int daObjUkiyuka_c::InitResourcesFrom(Resources *resources, int bobAmplitude) {

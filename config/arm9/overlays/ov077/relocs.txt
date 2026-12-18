@@ -536,7 +536,7 @@ from:0x021271c0 kind:load to:0x02127c98 module:overlay(77)
 from:0x021271c8 kind:load to:0x02127a5c module:overlay(77)
 from:0x021271d0 kind:load to:0x02127ce8 module:overlay(77)
 from:0x021271dc kind:arm_call to:0x02043444 module:main
-from:0x021271e8 kind:arm_call to:0x020aed98 module:overlays(2,7)
+from:0x021271e8 kind:arm_call to:0x020aed98 module:overlay(2)
 from:0x021271f8 kind:arm_call to:0x020149c8 module:main
 from:0x02127200 kind:arm_call to:0x02014a84 module:main
 from:0x02127208 kind:arm_call to:0x02037430 module:main

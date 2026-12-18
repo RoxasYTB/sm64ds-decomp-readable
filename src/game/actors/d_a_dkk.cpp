@@ -12,7 +12,7 @@
 // - StateFall keeps `mLandCount++` and `Vector3 v[2]`. Adding
 //   one as `mLandCount = mLandCount + 1` shrinks 0xe0 to 0xd4. Two separate
 //   Vector3 locals DIFF 8 words.
-// - The ROM plays the impact through func_0201267c, not Sound::Play.
+// - The ROM plays the impact through PlayBank3SoundAt, not Sound::Play.
 // - InitResources writes the ray's far point before the near point, and
 //   calls GetClsnPos twice. The first result is unread. One call, or
 //   writing the near point first, shrinks the function.
@@ -36,7 +36,7 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #include "ParticleIds.h"
 
 /* Grindel's file table (daDsnBase_c.h); overlay .data owns the bytes.
- * Sound.h declares func_0201267c. */
+ * Sound.h declares PlayBank3SoundAt. */
 extern DsnBaseFileTable sDonkakuFileTable;
 
 /* DONKAKU factory. The `new` is the whole body. */
@@ -139,7 +139,7 @@ void daDkk_c::StateFall() {
     v[0].z = mPos.z;
     v[0].y = v[0].y + 0x3c000;
     Particle::System::NewSimple(kPtclGrindelLanding, v[0].x, v[0].y, v[0].z);
-    func_0201267c(0xc7, &mCamSpacePos);
+    PlayBank3SoundAt(0xc7, &mCamSpacePos);
 }
 
 /* mState 6, the pause after landing. Counts mTimer down; at zero it either
@@ -152,7 +152,7 @@ void daDkk_c::StateLandPause() {
     if (mLandCount != 4) {
         mState = 5;
         mSpeed.y = 0x3c000;
-        func_0201267c(0xf4, &mCamSpacePos);
+        PlayBank3SoundAt(0xf4, &mCamSpacePos);
         return;
     }
     mState = 7;
@@ -187,8 +187,8 @@ ClsnFile gDonkakuCollisionFile(ASSET_DONKAKU_KCL);
 
 /* Grindel's collision-property block and the resource table that names it. */
 
-extern CLPS_Block data_ov025_02112d28;
+extern CLPS_Block sDkkClps;
 
 DsnBaseFileTable sDonkakuFileTable = {
-    &gDonkakuModelFile, &gDonkakuCollisionFile, &data_ov025_02112d28, 0, 0x1a0000, 0x170000,
+    &gDonkakuModelFile, &gDonkakuCollisionFile, &sDkkClps, 0, 0x1a0000, 0x170000,
 };

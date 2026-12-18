@@ -124,7 +124,7 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_ov029_02112b2c",
+      "symbol": "sWcMizuWaterLevels",
       "address": "0x02112b2c",
       "size": "0xc",
       "binding": "STB_GLOBAL"

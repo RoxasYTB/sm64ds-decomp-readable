@@ -94,7 +94,7 @@ struct daObjPowerUpItem_c : dActor_c {
 
     /* The three-state machine mState 0..2 drives: each state has an enter
        action (Begin*) and a per-frame update (State*), dispatched through the
-       runtime-filled PMF table data_ov002_021097bc. SetState writes mState and
+       runtime-filled PMF table sPowerUpItemStates. SetState writes mState and
        runs the enter action; UpdateState runs the current update. */
     void BeginLaunched();
     void StateLaunched();

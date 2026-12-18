@@ -223,9 +223,9 @@ int daBakubaku_c::SetState(void *pv) {
 
 /* Wander enter: random yaw and a state timer. */
 int daBakubaku_c::EnterWander() {
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     mAngTarget = ((r >> 8) & 0xf) << 0xc;
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x3f) + 50;
     mAnmModel.speed = 0x1000;
     return 1;
@@ -263,7 +263,7 @@ int daBakubaku_c::ExecuteWander() {
         return 1;
     }
     if (mStateTimer == 0) {
-        unsigned int r = RandomIntInternal(&data_0209e650.value);
+        unsigned int r = RandomIntInternal(&gActorRng.value);
         if (((r >> 8) & 3) == 0) {
             SetState(&sBakubakuPauseState);
         } else {
@@ -275,7 +275,7 @@ int daBakubaku_c::ExecuteWander() {
 
 /* Pause enter: short timer, kill the velocity. */
 int daBakubaku_c::EnterPause() {
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x1f) + 20;
     mAnmModel.speed = 0x1000;
     mSpeed.x = 0;
@@ -314,7 +314,7 @@ int daBakubaku_c::ExecuteChase() {
     }
 
     mAngTarget = Vec3_HorzAngle(&mPos, &mTargetPos);
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     int s5 = (int)(((r >> 8) & 3) << 0x1c) >> 0x10;
     ApproachLinear(mPrevAngle.y, mAngTarget, 0x200);
     if (Vec3_HorzDist(&mPos, &mTargetPos) < 0x258000) {

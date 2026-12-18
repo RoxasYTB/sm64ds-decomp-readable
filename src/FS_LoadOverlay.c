@@ -1,6 +1,6 @@
 #include "nitro/fs/overlay.h"
 #include "nitro/os/system.h"
-extern int func_02018b64(FSOverlayInfo *info);
+extern int myFS_LoadOverlayImage(FSOverlayInfo *info);
 /* The lcf: the end of main's .bss, where the overlay region starts (ov000 and
  * ov001 load there). */
 extern char ARM9_BSS_END[];
@@ -12,7 +12,7 @@ int FS_LoadOverlay(MIProcessor target, FSOverlayID id) {
     FSOverlayInfo info;
     unsigned int ram;
     unsigned int sum;
-    if (!func_02018c00(&info, target, id) || !func_02018b64(&info))
+    if (!myFS_LoadOverlayInfo(&info, target, id) || !myFS_LoadOverlayImage(&info))
         return 0;
     ram = (unsigned int)info.header.ram_address;
     if (!(ram >= (unsigned int)ARM9_BSS_END &&

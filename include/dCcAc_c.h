@@ -14,7 +14,7 @@
  *   slot 2  0x02014948  GetPos()      - `ldr r0,[r0,#0x30]' then + 0x5c
  *   slot 3  0x0201493c  GetOwnerID()  - `ldr r0,[r0,#0x30]; ldr r0,[r0,#4]'
  *
- * Derives from dCc_c: its typeinfo at 0x0208e698 is the 12-byte
+ * Derives from dCc_c: its typeinfo is the 12-byte
  * __si_class_type_info kind whose base pointer resolves to dCc_c, and the
  * ROM names this class dCcAc_c. C2 confirms it -- it calls dCc_c's C2,
  * stores this vtable, then nulls the owner.

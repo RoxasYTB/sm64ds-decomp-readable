@@ -1,7 +1,20 @@
+/* Stage data of level 9, "Kaizoku Ship" in the debug stage select (files
+ * data/stage/kaizoku_ship/: the Jolly Roger Bay ship). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
+
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_KAIZOKU_SHIP_ALL_BMD = 0x0766,
+    ASSET_KAIZOKU_SHIP_KCL = 0x0764,
+    ASSET_KAIZOKU_SHIP_ICG_BIN = 0x0767,
+    ASSET_KAIZOKU_SHIP_ICL_BIN = 0x0768,
+};
 
 /* Definition order is what makes the compiler's size sort match address order.
  */
@@ -13,120 +26,121 @@
 
 /* The 0xe-byte view record is followed by two zero bytes before the next
  * label. */
-extern const u16 data_ov017_021114b8[1];
-extern const fx32 data_ov017_021114bc[1];
-extern const BTAMaterialRecord data_ov017_021114c0[1];
-extern const fx32 data_ov017_021114dc[300];
-extern u16 data_ov017_02111a00[1];
-extern u32 data_ov017_02111a04[1];
-extern ObjTable data_ov017_02111a08;
-extern ObjTable data_ov017_02111a10;
-extern char data_ov017_02111a18[];
-extern Area data_ov017_02111a24[1];
-extern ViewEntry data_ov017_02111a30[1];
-extern FogEntry data_ov017_02111a40[2];
-extern ObjSubTable data_ov017_02111a50[2];
-extern BTA_File data_ov017_02111a60;
-extern LevelRec data_ov017_02111a78;
-extern CLPS_Block data_ov017_02111a94;
-extern CLPS_Block data_ov017_02111ab4;
-extern ObjSubTable data_ov017_02111ad4[5];
-extern StandardEntry data_ov017_02111afc[3];
-extern StandardEntry data_ov017_02111b2c[4];
-extern SimpleEntry data_ov017_02111b6c[9];
+extern const u16 sObjKsWaterTexAnimRotations[1];
+extern const fx32 sObjKsWaterTexAnimScales[1];
+extern const BTAMaterialRecord sObjKsWaterTexAnimMaterials[1];
+extern const fx32 sObjKsWaterTexAnimTranslations[300];
+extern u16 sKaizokuShipMinimapTiles[1];
+extern u32 sKaizokuShipStarCamera[1];
+extern ObjTable sKaizokuShipObjTable;
+extern ObjTable sKaizokuShipArea0ObjTable;
+extern char sObjKsWaterTexAnimMaterialName[];
+extern Area sKaizokuShipAreas[1];
+extern ViewEntry sKaizokuShipViews[1];
+extern FogEntry sKaizokuShipFog[2];
+extern ObjSubTable sKaizokuShipArea0ObjSubTables[2];
+extern BTA_File sObjKsWaterTexAnim;
+extern LevelRec sKaizokuShipLevelInfo;
+extern CLPS_Block sObjKsWaterClps;
+extern CLPS_Block sKaizokuShipClps;
+extern ObjSubTable sKaizokuShipObjSubTables[5];
+extern StandardEntry sKaizokuShipArea0Objects[3];
+extern StandardEntry sKaizokuShipEntrances[4];
+extern SimpleEntry sKaizokuShipArea0SimpleObjects[9];
 
-u32 data_ov017_02111a04[1] = {0x00000004};
+u32 sKaizokuShipStarCamera[1] = {0x00000004};
 
-const u16 data_ov017_021114b8[1] = {0x0000};
+const u16 sObjKsWaterTexAnimRotations[1] = {0x0000};
 
-const fx32 data_ov017_021114bc[1] = {0x00001000};
+const fx32 sObjKsWaterTexAnimScales[1] = {0x00001000};
 
-u16 data_ov017_02111a00[1] = {0x0765};
+u16 sKaizokuShipMinimapTiles[1] = {0x0765};
 
-ObjTable data_ov017_02111a08 = {0x0005, {0x00, 0x00}, &data_ov017_02111ad4[0]};
+ObjTable sKaizokuShipObjTable = {0x0005, {0x00, 0x00}, &sKaizokuShipObjSubTables[0]};
 
-ObjTable data_ov017_02111a10 = {0x0002, {0x00, 0x00}, &data_ov017_02111a50[0]};
+ObjTable sKaizokuShipArea0ObjTable = {0x0002, {0x00, 0x00}, &sKaizokuShipArea0ObjSubTables[0]};
 
-Area data_ov017_02111a24[1] = {
-    {&data_ov017_02111a10, 0, 0x00, {0x00, 0x2b, 0x0c}},
+Area sKaizokuShipAreas[1] = {
+    {&sKaizokuShipArea0ObjTable, 0, 0x00, {0x00, 0x2b, 0x0c}},
 };
 
-char data_ov017_02111a18[] = "water_mat";
+char sObjKsWaterTexAnimMaterialName[] = "water_mat";
 
-ViewEntry data_ov017_02111a30[1] = {
+ViewEntry sKaizokuShipViews[1] = {
     {0x02, 0xff, 0x0384, 0x03b6, (s16)0xfc18, {0x00, 0x00}, (s16)0x8000, 0x0000}};
 
-FogEntry data_ov017_02111a40[2] = {
+FogEntry sKaizokuShipFog[2] = {
     {0x01, {0x57, 0x87, 0xba}, 0x2af8, 0xb3b0},
     {0x01, {0x00, 0x70, 0xc0}, 0x0000, 0x9470},
 };
 
-ObjSubTable data_ov017_02111a50[2] = {
-    {0x00, 0x03, {0x00, 0x00}, &data_ov017_02111afc[0]},
-    {0x05, 0x09, {0x00, 0x00}, &data_ov017_02111b6c[0]},
+ObjSubTable sKaizokuShipArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 3, {0, 0}, &sKaizokuShipArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 9, {0, 0}, &sKaizokuShipArea0SimpleObjects[0]},
 };
 
-BTA_File data_ov017_02111a60 = {
+BTA_File sObjKsWaterTexAnim = {
     0x012c,
     0,
-    (fx32 *)&data_ov017_021114bc[0],
-    (u16 *)&data_ov017_021114b8[0],
-    (fx32 *)&data_ov017_021114dc[0],
+    (fx32 *)&sObjKsWaterTexAnimScales[0],
+    (u16 *)&sObjKsWaterTexAnimRotations[0],
+    (fx32 *)&sObjKsWaterTexAnimTranslations[0],
     0x0001,
     0,
-    (BTAMaterialRecord *)&data_ov017_021114c0[0],
+    (BTAMaterialRecord *)&sObjKsWaterTexAnimMaterials[0],
 };
 
-LevelRec data_ov017_02111a78 = {
-    (struct CLPS_Block *)&data_ov017_02111ab4,
-    &data_ov017_02111a08,
-    0x0766,
-    0x0764,
-    0x0767,
-    0x0768,
-    &data_ov017_02111a24[0],
+LevelRec sKaizokuShipLevelInfo = {
+    (struct CLPS_Block *)&sKaizokuShipClps,
+    &sKaizokuShipObjTable,
+    ASSET_KAIZOKU_SHIP_ALL_BMD,
+    ASSET_KAIZOKU_SHIP_KCL,
+    ASSET_KAIZOKU_SHIP_ICG_BIN,
+    ASSET_KAIZOKU_SHIP_ICL_BIN,
+    &sKaizokuShipAreas[0],
     0x01,
     0x00,
     0x0320,
     0x0000000f,
 };
 
-CLPS_Block data_ov017_02111ab4 = {
+CLPS_Block sKaizokuShipClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00030fc0, 0x000000ff}, {0x00030fc5, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov017_02111a94 = {
+CLPS_Block sObjKsWaterClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fe0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable data_ov017_02111ad4[5] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov017_02111a30[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov017_02111a00[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov017_02111b2c[0]},
-    {0x08, 0x02, {0x00, 0x00}, &data_ov017_02111a40[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov017_02111a04[0]},
+ObjSubTable sKaizokuShipObjSubTables[5] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sKaizokuShipViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKaizokuShipMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKaizokuShipEntrances[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &sKaizokuShipFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sKaizokuShipStarCamera[0]},
 };
 
-StandardEntry data_ov017_02111afc[3] = {
+StandardEntry sKaizokuShipArea0Objects[3] = {
     {0x001f, 0x0000, 0x05c6, 0x0b54, 0x0000, 0x0000, 0x0000, 0x0101},
     {0x0124, 0x0000, (s16)0xfea9, (s16)0xf862, 0x0000, 0x0000, 0x0000, 0xff01},
     {0x00b9, 0x0000, 0x0809, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov017_02111b2c[4] = {
+StandardEntry sKaizokuShipEntrances[4] = {
+    /* 0: from Kaizoku Irie, sKaizokuIrieExits[0] */
     {0x0000, 0x0384, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x028a, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x047e, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x0546, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
 };
 
-SimpleEntry data_ov017_02111b6c[9] = {
+SimpleEntry sKaizokuShipArea0SimpleObjects[9] = {
     {0x423f, 0x0000, 0x05c6, 0x0b54},           {0xe225, 0x012c, (s16)0xfeac, (s16)0xf574},
     {0xe225, (s16)0xff06, (s16)0xffba, 0x02bc}, {0xe225, 0x0226, (s16)0xfeac, (s16)0xf5d8},
     {0xe225, 0x02ee, 0x039d, 0x0a5a},           {0xe225, 0x0320, (s16)0xfeac, (s16)0xf63c},
@@ -134,10 +148,10 @@ SimpleEntry data_ov017_02111b6c[9] = {
     {0xe225, (s16)0xff06, 0x02a8, 0x076c},
 };
 
-const BTAMaterialRecord data_ov017_021114c0[1] = {
+const BTAMaterialRecord sObjKsWaterTexAnimMaterials[1] = {
     {0xffff,
      0x0000,
-     (char *)&data_ov017_02111a18[0],
+     (char *)&sObjKsWaterTexAnimMaterialName[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -145,7 +159,7 @@ const BTAMaterialRecord data_ov017_021114c0[1] = {
      {0x012c, 0x0000}},
 };
 
-const fx32 data_ov017_021114dc[300] = {
+const fx32 sObjKsWaterTexAnimTranslations[300] = {
     0x00000000, 0x0000000e, 0x0000001b, 0x00000029, 0x00000037, 0x00000044, 0x00000052, 0x00000060,
     0x0000006e, 0x0000007b, 0x00000089, 0x00000097, 0x000000a4, 0x000000b2, 0x000000c0, 0x000000cd,
     0x000000db, 0x000000e9, 0x000000f7, 0x00000104, 0x00000112, 0x00000120, 0x0000012d, 0x0000013b,

@@ -49,13 +49,13 @@ static inline int IsBeingEaten(dActor_c *actor) {
 }
 
 /* Collision reaction, run from state 0's update: a carrier found by
- * func_02010304 is stored in mCarrier and enters state 1; otherwise, against
+ * GetGrabbingPlayer is stored in mCarrier and enters state 1; otherwise, against
  * actor id 0xbf, mFlags bit 17 enters state 2 and a hitFlags bit 4 contact
  * breaks the crate (daPly_c::IncMegaKillCount, dust, five coins). */
 void daBttBk_c::HandleCollision() {
     if (mdCcAc_c.otherOwner == 0)
         return;
-    void *p = func_02010304(&mdCcAc_c);
+    void *p = GetGrabbingPlayer(&mdCcAc_c);
     if (p != 0) {
         mCarrier = (dActor_c *)p;
         SetState(1);

@@ -44,7 +44,7 @@ extern "C" int RandomIntInternal(int *seed);
 void func_02012694(unsigned int id, const Vector3 *pos);
 
 int SurfaceInfo_TestFlag0x20(int *p);
-extern "C" int func_02035638(dBgCh_Actr *clsn);
+extern "C" int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
 
 extern int gLevelMinY;
 extern unsigned char gGameMode;
@@ -318,7 +318,7 @@ int daMenbo_c::St_Patrol_Main() {
     s16 ha;
     s32 *p390;
 
-    rnd = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
+    rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
     dist = Vec3_Dist(&mPos, &mAnchorPos);
 
     if (((((u32)mAnmModel.currFrame) << 4) >> 0x10 & 0xf) == 0) {
@@ -466,7 +466,7 @@ int daMenbo_c::St_WaterRest_Main() {
         mAnchorPos.x = mPos.x;
         mAnchorPos.y = mPos.y;
         mAnchorPos.z = mPos.z;
-        mTargetAngleY = (u16)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) << 0xd);
+        mTargetAngleY = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xd);
         this->SetState(sIdleState);
     }
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x100, 0x100);
@@ -480,13 +480,13 @@ int daMenbo_c::St_WaterRest_Main() {
 int daMenbo_c::St_WaterRest_Init() {
     unsigned int r;
     short *s;
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     s = &mTargetAngleY;
     *s = (*s + ((int)(((r >> 8) & 3) << 0x1e) >> 16));
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     s = &mTargetAngleY;
     *s = (*s + ((int)(((r >> 8) & 7) << 0x1d) >> 16));
-    r = RandomIntInternal(&data_0209e650.value);
+    r = RandomIntInternal(&gActorRng.value);
     mStateTimer = (short)(((r >> 8) & 0x1f) + 150);
     mAnimSpeed = 0x1000;
     mAnmModel.SetAnim((BCA_File *)gMenboWait1AnimationFile.filePtr, 0, 0x1000, 0);
@@ -523,7 +523,7 @@ int daMenbo_c::St_WaterChase_Main() {
         mAnchorPos.x = mPos.x;
         mAnchorPos.y = mPos.y;
         mAnchorPos.z = mPos.z;
-        mTargetAngleY = (u16)(((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) << 13);
+        mTargetAngleY = (u16)(((unsigned)RandomIntInternal(&gActorRng.value) >> 8) << 13);
         this->SetState(sIdleState);
     }
 
@@ -638,7 +638,7 @@ int daMenbo_c::Behavior()
         UpdateSurfaceY();
         if (gCurrentSublevel == 0x15 && mAreaId == 1) {
             UpdateWMClsn(mWithMeshClsn, 2);
-            if (func_02035638(&mWithMeshClsn)) {
+            if (dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
                 mVertAccel = 0;
                 mSpeed.x = 0;
                 mSpeed.y = 0;
@@ -661,7 +661,7 @@ int daMenbo_c::Behavior()
     UpdateWMClsn(mWithMeshClsn, 2);
     if (mPos.y <= mSurfaceY)
         mPos.y = mSurfaceY;
-    if (gCurrentSublevel == 0x15 && mAreaId == 1 && func_02035638(&mWithMeshClsn)) {
+    if (gCurrentSublevel == 0x15 && mAreaId == 1 && dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
         mVertAccel = 0;
         mSpeed.x = 0;
         mSpeed.y = 0;
@@ -770,7 +770,7 @@ int daMenbo_c::InitResources()
         }
 
         {
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             short ang = (short)(((r >> 8) & 0xf) << 12);
             mTargetAngleY = ang;
             mPrevAngle.y = mTargetAngleY;

@@ -1,6 +1,6 @@
 //cpp
 /* Asynchronous geometry-command DMA (the Nitro SDK's mi_dma_gxcommand.c), arm9
- * .text 0x0205a21c..0x0205a448.
+ * .text.
  *
  * MI_SendGXCommandAsync feeds a command list to the geometry FIFO in chunks
  * of at most MIi_GX_LENGTH_ONCE bytes. While it runs, it takes over the
@@ -23,7 +23,6 @@
 #include "nitro/hw/registers.h"
 
 #define MIi_GX_LENGTH_ONCE 0x1d8
-#define REG_GXFIFO_ADDR 0x04000400
 
 /* MI_CNT_SEND32: enable, 32-bit, destination fixed, start immediately */
 #define MI_CNT_SEND32(size) (0x84400000 | ((size) >> 2))

@@ -1,5 +1,5 @@
 //cpp
-/* Minimap Mario cap icons. ov001 .data 0x020ab800..0x020ab850.
+/* Minimap Mario cap icons. ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

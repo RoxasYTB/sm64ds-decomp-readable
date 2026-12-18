@@ -27,7 +27,7 @@ struct PathPtr {
        inline-defined constructor would be synthesised into every constructing
        TU, and src/engine/path/PathPtr.cpp needs the compiler to emit the
        constructor as its own function instead. See notes/ctor-migration.md
-       section 2. The ROM body is two zero stores at 0x0203ad74, 0x10 bytes --
+       section 2. The ROM body is two zero stores, 0x10 bytes --
        exactly this declaration plus the init list below it. */
     PathPtr();
     void FromID(unsigned int id);

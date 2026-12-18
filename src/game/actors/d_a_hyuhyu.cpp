@@ -48,9 +48,9 @@ enum d_a_hyuhyu_AssetId {
 struct BCA_File;
 struct BMD_File;
 
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern daHyuhyu_c_State sHyuhyuBlowState; /* cloud: blowing */
 extern daHyuhyu_c_State sHyuhyuGustFlyState; /* gust: flying */
 extern daHyuhyu_c_State sHyuhyuWaitState; /* cloud: waiting */
@@ -82,19 +82,19 @@ typedef int (daHyuhyu_c::*HyuhyuStateFn)();
 
 /* The six state member-pointer records live in .data; the static initializer copies them into the
  * three state records below, one {enter, execute} pair each. */
-extern HyuhyuStateFn data_ov091_02135364; /* StateWaitInit */
-extern HyuhyuStateFn data_ov091_0213535c; /* StateWaitMain */
-extern HyuhyuStateFn data_ov091_0213534c; /* StateBlowInit */
-extern HyuhyuStateFn data_ov091_02135354; /* StateBlowMain */
-extern HyuhyuStateFn data_ov091_02135344; /* StateGustFlyInit */
-extern HyuhyuStateFn data_ov091_0213533c; /* StateGustFlyMain */
+extern HyuhyuStateFn sHyuhyuWaitInitPmf; /* StateWaitInit */
+extern HyuhyuStateFn sHyuhyuWaitMainPmf; /* StateWaitMain */
+extern HyuhyuStateFn sHyuhyuBlowInitPmf; /* StateBlowInit */
+extern HyuhyuStateFn sHyuhyuBlowMainPmf; /* StateBlowMain */
+extern HyuhyuStateFn sHyuhyuGustFlyInitPmf; /* StateGustFlyInit */
+extern HyuhyuStateFn sHyuhyuGustFlyMainPmf; /* StateGustFlyMain */
 
-daHyuhyu_c_State sHyuhyuWaitState = {data_ov091_02135364,
-                                        data_ov091_0213535c}; /* cloud: waiting */
-daHyuhyu_c_State sHyuhyuBlowState = {data_ov091_0213534c,
-                                        data_ov091_02135354}; /* cloud: blowing */
-daHyuhyu_c_State sHyuhyuGustFlyState = {data_ov091_02135344,
-                                        data_ov091_0213533c}; /* gust: flying */
+daHyuhyu_c_State sHyuhyuWaitState = {sHyuhyuWaitInitPmf,
+                                        sHyuhyuWaitMainPmf}; /* cloud: waiting */
+daHyuhyu_c_State sHyuhyuBlowState = {sHyuhyuBlowInitPmf,
+                                        sHyuhyuBlowMainPmf}; /* cloud: blowing */
+daHyuhyu_c_State sHyuhyuGustFlyState = {sHyuhyuGustFlyInitPmf,
+                                        sHyuhyuGustFlyMainPmf}; /* gust: flying */
 
 /* The dEnemyBase_c C2, the vptr store and the dCcAc_c / dBgCh_Actr /
    dExtAnmModel_c C1s at 0x110 / 0x144 / 0x300 all fall out of the one `new`. */
@@ -128,9 +128,9 @@ int daHyuhyu_c::InitResources() {
     }
     mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200002, 0x4a010);
     mFlags = 0x10000000;
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHyuhyuModelFile), 1, -1);
     dExtFrameCtrl_c::LoadFile(gHyuhyuAttackAnimationFile);
     dExtFrameCtrl_c::LoadFile(gHyuhyuWaitAnimationFile);
@@ -198,9 +198,9 @@ void daHyuhyu_c::OnPendingDestroy() {}
 int daHyuhyu_c::CleanupResources() {
     if (mVariant == 1)
         return 1;
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     gHyuhyuModelFile.Release();
     gHyuhyuAttackAnimationFile.Release();
     gHyuhyuWaitAnimationFile.Release();
@@ -306,7 +306,7 @@ int daHyuhyu_c::StateBlowMain() {
                         s16 base = mPrevAngle.y;
                         heading =
                             base + (s16)(0x2000 -
-                                         ((((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 3)
+                                         ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & 3)
                                           << 12));
                     }
 

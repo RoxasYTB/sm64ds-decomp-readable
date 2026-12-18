@@ -1,5 +1,5 @@
 /* The power-management PXI channel (the Nitro SDK's spi/ARM9/pm.c),
- * arm9 .text 0x0205f5c0..0x0205ff70.
+ * arm9 .text.
  *
  * Each command sender takes the channel lock (PMi_Lock) and sends one to
  * three words to the ARM7 on PXI tag 8 (PMi_SendPxiData); all but

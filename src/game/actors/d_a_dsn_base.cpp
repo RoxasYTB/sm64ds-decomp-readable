@@ -117,7 +117,7 @@ void daDsnBase_c::StateRest() {
     if (DecIfAbove0_Byte(&mTimer) != 0)
         return;
     mState = 4;
-    unsigned int roll = RandomIntInternal(&data_0209e650.value);
+    unsigned int roll = RandomIntInternal(&gActorRng.value);
     unsigned int rollHigh = roll >> 16;
     mTimer = (rollHigh % 10 + 20);
 }
@@ -154,7 +154,7 @@ void daDsnBase_c::StateSlam() {
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;
     Earthquake(quakePos, 0x7d0000);
-    func_0201267c(0xc7, &mCamSpacePos);
+    PlayBank3SoundAt(0xc7, &mCamSpacePos);
 }
 
 /* State 1, the hover. Spends the timer state 0 rolled, then drops to
@@ -174,7 +174,7 @@ void daDsnBase_c::StateRise() {
         return;
     mPos.y = mRiseY;
     mState = 1;
-    mTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 30 + 10);
+    mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 30 + 10);
 }
 
 /* The per-frame shadow refresh both Behaviors run after the state step.

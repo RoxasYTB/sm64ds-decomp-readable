@@ -21,7 +21,7 @@ void Model_BlendPose(Ov007Model *m) {
     if (animPlayer->anim != -1)
         model->UpdateBones(entry, animPlayer->frame);
 
-    model->func_0204531c(quot);
+    model->BlendBones(quot);
 
     if (m->animTick == 0)
         return;

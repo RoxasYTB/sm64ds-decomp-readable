@@ -7,9 +7,9 @@
  * g_profile_<ID> global holds. Every field name follows the code that reads it.
  *
  *   +0x00 classInit   fBase_c::fBase_make (the framework create entry) calls
- *                     (*data_020a4bb8[idx])(), the first word of the
+ *                     (*gActorInfoTable[idx])(), the first word of the
  *                     registry entry: the allocating factory.
- *   +0x04/+0x06       fBase_c::fBase_c reads data_020a4bb8[actorID] and
+ *   +0x04/+0x06       fBase_c::fBase_c reads gActorInfoTable[actorID] and
  *                     hands these two halfwords to SetBehaviorPriority and
  *                     SetRenderPriority (both take u16). No consumer reads
  *                     +0x04 as an id, but in every registry entry its value

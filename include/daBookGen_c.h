@@ -8,7 +8,7 @@
  * Behavior identifies the only derived field as the book-shot cooldown.
  *
  * NAME. The cartridge's RTTI names this class daBookGen_c: _ZTI11daBookGen_c
- * at ov020 0x02114838, _ZTS11daBookGen_c at 0x02114850, _ZTV11daBookGen_c at
+ * at ov020, _ZTS11daBookGen_c, _ZTV11daBookGen_c at
  * 0x021148d8. It was carried here under the coined name BookShotSpawner until
  * that was replaced by the ROM's.
  */

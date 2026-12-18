@@ -24,7 +24,7 @@
  * class's sizeof.
  *
  * NAME. The cartridge's RTTI names this class daBook_c: _ZTS8daBook_c at
- * ov020 0x0211482c, _ZTI8daBook_c at 0x02114844, _ZTV8daBook_c at 0x0211495c.
+ * ov020, _ZTI8daBook_c, _ZTV8daBook_c.
  * It was carried here under the coined name BookShot until that was replaced
  * by the ROM's. The reconstructed factory
  * daBook_c_classInit_SHOOT_BOOK (historical alias BookShot_Spawn) installs this class's

@@ -8,7 +8,7 @@
 /**
  * Castle light beam (profile C1_HIKARI / LIGHT_BEAM(37)).
  *
- * ROM RTTI ov010:0x02112b64 names daObjC1Hikari_c as a direct dActor_c
+ * ROM RTTI _ZTI15daObjC1Hikari_c names daObjC1Hikari_c as a direct dActor_c
  * subclass. daObjC1Hikari_c_classInit allocates 0x16c.
  *
  * UpdateModelTransform is an inferred private helper: class ownership,

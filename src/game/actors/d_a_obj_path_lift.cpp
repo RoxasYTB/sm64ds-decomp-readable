@@ -2,12 +2,12 @@
 /* ov100/daObjPathLift_c -- PATH_LIFT (31).
  *
  * SM64DS proves daObjPathLift_c through RTTI (_ZTI/_ZTS at ov100
- * 0x02148538/0x02148544), the PATH_LIFT registry profile, and the factory's
+ * ), the PATH_LIFT registry profile, and the factory's
  * allocation/vptr shape. ov100 is mixed; this is the path lift, not STAR_DOOR
  * / daStarGate_c. Historical project alias: PathLift.
  *
  * mwccarm emits ordinary function sections in reverse source order.
- * classInit is this TU's highest ROM address (0x02147328), so it comes
+ * classInit is this TU's highest ROM address, so it comes
  * first, ahead of InitResources. The inline destructor declared in
  * daObjPathLift_c emits the retail D1/D0 pair itself and emits no leaf D2
  * body.
@@ -37,10 +37,17 @@ extern CLPS_Block gPathLiftClps;
 extern signed char gCurrentSublevel;
 extern unsigned char gGameMode;
 
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gKokutenModelFile;
 
-extern ModelFile data_ov100_02148a54;
-extern ClsnFile data_ov100_02148a5c;
+/* Runtime asset handles: below 0x8000 resolved through the overlay 0 file table,
+ * from 0x8000 file n of ARCHIVE/arc0.narc, from 0x9c00 file n of ARCHIVE/ar1.narc. */
+enum daObjPathLift_c_AssetId {
+    ASSET_OBJ_PATHLIFT_BMD = 0x9c0d,
+    ASSET_OBJ_PATHLIFT_KCL = 0x9c0e
+};
+
+extern ModelFile gObjPathliftModelFile;
+extern ClsnFile gObjPathliftCollisionFile;
 
 daObjPathLift_c *daObjPathLift_c_classInit() {
     return new daObjPathLift_c();
@@ -52,12 +59,12 @@ extern "C" SpawnInfo<daObjPathLift_c> g_profile_PATH_LIFT = {
 
 int daObjPathLift_c::InitResources() {
     Vector3 pos;
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0);
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_02148a54), 1, -1);
+    dExtSimpleModel_c::LoadFile(gKokutenModelFile);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gObjPathliftModelFile), 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov100_02148a5c), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gObjPathliftCollisionFile), mClsnMat, 0x1000, mAngle.y,
                           gPathLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = 0xa000;
@@ -125,9 +132,9 @@ int daObjPathLift_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_0210d9f0.Release();
-    data_ov100_02148a54.Release();
-    data_ov100_02148a5c.Release();
+    gKokutenModelFile.Release();
+    gObjPathliftModelFile.Release();
+    gObjPathliftCollisionFile.Release();
     return 1;
 }
 
@@ -191,5 +198,5 @@ void daObjPathLift_c::UpdateShadow() {
 /* Static-init globals (was the handwritten __sinit_ov100_02147d7c shard).
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x9c0d), then the collision handle (file 0x9c0e). */
-ModelFile data_ov100_02148a54(0x9c0d);
-ClsnFile data_ov100_02148a5c(0x9c0e);
+ModelFile gObjPathliftModelFile(ASSET_OBJ_PATHLIFT_BMD);
+ClsnFile gObjPathliftCollisionFile(ASSET_OBJ_PATHLIFT_KCL);

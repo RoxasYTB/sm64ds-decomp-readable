@@ -5,7 +5,7 @@
 #include "private/watchdog_alarm.h"
 
 extern int AllocAssetHandleTable(int count);
-extern int func_020189f0(const char *path);
+extern int ConvertPathToFileID(const char *path);
 extern void SetAssetHandleFileID(unsigned handle, int fileId);
 
 enum { ASSET_HANDLE_COUNT = 2058, ASSET_LOOKUP_PRIORITY = 31 };
@@ -2076,7 +2076,7 @@ static const char *sAssetPaths[ASSET_HANDLE_COUNT] = {
 
 void InitializeAssetHandleTable(void) {
     /* Suspend the timer callback and allocate the zeroed file-ID table. */
-    unsigned char savedTimerState = func_0201a9ec(&gWatchdog);
+    unsigned char savedTimerState = Watchdog_Suspend(&gWatchdog);
     AllocAssetHandleTable(ASSET_HANDLE_COUNT);
 
     OSThread *currentThread = OSi_ThreadInfo.current;
@@ -2086,7 +2086,7 @@ void InitializeAssetHandleTable(void) {
     /* Resolve each path once so later loads can use numeric file IDs. */
     int handle;
     for (handle = 0; handle < ASSET_HANDLE_COUNT; handle++) {
-        int fileId = func_020189f0(sAssetPaths[handle]);
+        int fileId = ConvertPathToFileID(sAssetPaths[handle]);
         if (fileId != 0) {
             SetAssetHandleFileID(handle, fileId);
         }
@@ -2095,6 +2095,6 @@ void InitializeAssetHandleTable(void) {
     OS_SetThreadPriority(currentThread, savedPriority);
 
     /* Reset elapsed time before restoring the timer's previous state. */
-    func_0201a9fc(&gWatchdog);
-    func_0201a96c(&gWatchdog, savedTimerState);
+    Watchdog_ResetBase(&gWatchdog);
+    Watchdog_SetSuspended(&gWatchdog, savedTimerState);
 }

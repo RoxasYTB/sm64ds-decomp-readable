@@ -94,6 +94,7 @@
 /* Windows: WIN0H/WIN1H are the x ranges, WIN0V/WIN1V the y ranges, WININ and
    WINOUT the layers shown inside and outside them. */
 #define REG_WIN0H     (*(volatile u16 *)0x04000040)
+#define REG_WIN0H_ADDR 0x04000040
 #define REG_WIN1H     (*(volatile u16 *)0x04000042)
 #define REG_WIN0V     (*(volatile u16 *)0x04000044)
 #define REG_WIN1V     (*(volatile u16 *)0x04000046)
@@ -118,6 +119,7 @@
 /* The geometry command FIFO port: a command word, then its parameter words.
    Packed and immediate-mode senders (nitro/gx/g3.h opcodes) write here. */
 #define REG_GXFIFO       (*(volatile u32 *)0x04000400)
+#define REG_GXFIFO_ADDR  0x04000400
 
 /* 3D geometry commands: the material colours, and a light's vector and colour
    (bits 30-31 of each pick the light). */
@@ -127,8 +129,13 @@
 #define REG_LIGHT_COLOR  (*(volatile u32 *)0x040004cc)
 
 /* 3D geometry commands: matrix stack, polygon setup and the vertex list. The
-   texture-parameter pair (0x040004a8, 0x040004ac) is in nitro/gx/g3imm.h. */
+   reg_G3_* spellings are NitroSDK's (ioreg_G3.h), kept where the SDK code uses them. */
 #define REG_MTX_MODE     (*(volatile u32 *)0x04000440)
+#define reg_G3_MTX_MODE     (*(volatile u32 *)0x04000440)
+#define reg_G3_MTX_LOAD_4x4 (*(volatile s32 *)0x04000458)
+#define reg_G3_MTX_LOAD_4x3 (*(volatile s32 *)0x0400045c)
+#define reg_G3_TEXIMAGE_PARAM (*(volatile u32 *)0x040004a8)
+#define reg_G3_TEXPLTT_BASE   (*(volatile u32 *)0x040004ac)
 #define REG_MTX_PUSH     (*(volatile u32 *)0x04000444)
 #define REG_MTX_POP      (*(volatile u32 *)0x04000448)
 #define REG_MTX_STORE    (*(volatile u32 *)0x0400044c)
@@ -173,6 +180,11 @@
 /* Timer 0. The counter and the control word share an address: reads see the live
    count, writes set the reload value. */
 #define REG_TM0CNT_L (*(volatile u16 *)0x04000100)
+#define REG_TM0CNT_H (*(volatile u16 *)0x04000102)
+
+/* Timer 1: OS_Alarm's hardware timer. */
+#define REG_TM1CNT_L (*(volatile u16 *)0x04000104)
+#define REG_TM1CNT_H (*(volatile u16 *)0x04000106)
 
 /* VRAM bank control, one byte per bank. VRAMCNT is A-D as one word and
    VRAM_HI_CNT is H-I as one halfword; WRAMCNT sits between G and H. */
@@ -214,6 +226,8 @@
 #define REG_DIVCNT             (*(volatile u16 *)0x04000280)
 #define REG_DIV_NUMER_ADDR     0x04000290
 #define REG_DIV_DENOM_ADDR     0x04000298
+#define reg_CP_DIV_NUMER       (*(volatile u64 *)REG_DIV_NUMER_ADDR)
+#define reg_CP_DIV_DENOM       (*(volatile u64 *)REG_DIV_DENOM_ADDR)
 #define REG_DIV_RESULT_ADDR    0x040002a0
 #define REG_DIVREM_RESULT_ADDR 0x040002a8
 #define REG_SQRTCNT            (*(volatile u16 *)0x040002b0)
@@ -239,10 +253,10 @@
 
 /* DMA channels: source, destination, and control are three u32 registers each. */
 #define REG_DMA_BASE ((volatile u32 *)0x040000b0)
+#define REG_DMA0SAD_ADDR 0x040000b0
 #define REG_DMA_CNT_PTR(channel) \
     (REG_DMA_BASE + ((channel) * 3 + 2))
-#define REG_DMA_FILL_ADDR(channel) \
-    ((u32)0x040000e0 + ((channel) << 2))
+#define REG_DMA_FILL_ADDR(channel) ((u32)0x040000e0 + ((channel) << 2))
 
 #define DMA_CONTROL_SRC_FIXED (1u << 24)
 #define DMA_CONTROL_32_BIT    (1u << 26)

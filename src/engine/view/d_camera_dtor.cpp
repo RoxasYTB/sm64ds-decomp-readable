@@ -1,24 +1,23 @@
 //cpp
 /* dCamera_c's destructors and the first three camera helpers.
- * arm9 .text 0x0200705c..0x020072c4.
  *
- *   ~dCamera_c     D1 then D0 (0x0200705c, 0x02007098)
- *   func_020070e8  orbit pos around the target player: ease the distance and
+ *   ~dCamera_c     D1 then D0
+ *   Camera_ApproachOrbitAroundTarget  orbit pos around the target player: ease the distance and
  *                  the two angles from the player to pos, then rebuild pos
  *   StarDanceBoundYaw  set mOrbitTargetYaw to ang once the yaw from mTargetPos
  *                  to pos is more than threshold past it
  *   CutsceneGrandStarFlyAppCvars  scripted state: rotate savedLookAt / savedPos by the target
  *                  player's facing and ease pos and lookAt onto them
  *   Vector3::~Vector3
- *                  the cartridge's copy (0x020072c0), emitted at the end of
+ *                  the cartridge's copy, emitted at the end of
  *                  the object for CutsceneGrandStarFlyAppCvars's Vector3 locals
  *
  * The emitted Vector3 destructor ends the object, so CutsceneGrandStarFlyMarioOffscreen starts
- * the next one, src/engine/view/d_camera.cpp (0x020072c4..0x0200e494).
+ * the next one, src/engine/view/d_camera.cpp.
  * This object is built with defer_codegen off and that one is not.
  *
  * defer_codegen off emits the functions in source order: D1, D0, a homeless
- * D2, then the helpers. Retail _ZTV9dCamera_c stays at 0x02086f84; this TU's
+ * D2, then the helpers. Retail _ZTV9dCamera_c stays; this TU's
  * copy is discarded. The helpers keep their ROM names under C linkage;
  * the other camera states call them by those names.
  */
@@ -35,7 +34,7 @@ extern void Vec3fGetDistAndAngle(const Vector3 *from, const Vector3 *to, int *ou
                                  short *outVertAng, short *outHorzAng);
 extern void Vec3fSetDistAndAngle(Vector3 *res, const Vector3 *trans, int mag, short ang,
                                  short angY);
-extern void func_02007cec(void *a, const Vector3 *b, int c);
+extern void ApproachVec3fAsymptoticUniform(void *a, const Vector3 *b, int c);
 extern void Math_Function_0203b0fc(int *value, int target, int step, int max);
 extern int AngleDiff(int a, int b);
 }
@@ -45,7 +44,7 @@ extern void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int sx, i
 
 dCamera_c::~dCamera_c() {}
 
-void func_020070e8(dCamera_c *cam, int distTarget, int distStep, short vertTarget, short vertDiv,
+void Camera_ApproachOrbitAroundTarget(dCamera_c *cam, int distTarget, int distStep, short vertTarget, short vertDiv,
                    short horzTarget, short horzDiv) {
     int dist;
     short vertAng;
@@ -87,7 +86,7 @@ int CutsceneGrandStarFlyAppCvars(dCamera_c *cam) {
     Vec3fGetDistAndAngle(&va, &cam->pos, &dist, &ang, &angY);
     ApproachLinear(dist, 0, cam->mScriptParam);
     Vec3fSetDistAndAngle(&cam->pos, &va, dist, ang, angY);
-    func_02007cec(&cam->pos, &va, 0x28);
+    ApproachVec3fAsymptoticUniform(&cam->pos, &va, 0x28);
     ApproachVec3fAsymptotic(&cam->lookAt, &vb, 0x800, 0xccc, 0x800);
     return 1;
 }

@@ -113,7 +113,7 @@ int daBgSnmHed_c::State2() {
             pos.y = mPos.y;
             pos.z = mPos.z;
             Earthquake(pos, 0x5dc000);
-            func_0201267c(0x115, &mCamSpacePos);
+            PlayBank3SoundAt(0x115, &mCamSpacePos);
             Particle::System::NewSimple(kPtclBigSnowmanHeadLandA, mPos.x, mPos.y, mPos.z);
             Particle::System::NewSimple(kPtclBigSnowmanHeadLandB, mPos.x, mPos.y, mPos.z);
             Sound::PlaySub(0x20, 0x14, 0x7f, 0x15666, 0);

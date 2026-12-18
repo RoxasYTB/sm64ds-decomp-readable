@@ -1,10 +1,10 @@
 //cpp
 /* d_s_boot.cpp -- dScBoot_c's registration unit: the destructor pair and
- * the dScBoot_c_classInit factory, .text 0x02023598..0x02023688. The class's
+ * the dScBoot_c_classInit factory. The class's
  * scene methods live in the separate TU src/game/stages/d_s_boot_methods.cpp.
  *
- * THE DESTRUCTOR. The cartridge places D1 (0x02023598) BELOW D0
- * (0x020235d4); under deferred codegen an out-of-line destructor emits D2,
+ * THE DESTRUCTOR. The cartridge places D1 BELOW D0;
+ * under deferred codegen an out-of-line destructor emits D2,
  * D0, D1 -- the wrong order. With `#pragma defer_codegen off` and the file
  * in ascending order, the same out-of-line definition emits D1, D0, D2: the
  * cartridge's order, written first so they land first. The extra D2 is
@@ -35,6 +35,6 @@ dScBoot_c *dScBoot_c_classInit(void) {
     return new dScBoot_c();
 }
 
-/* The boot job func_0201a244 starts; dScBoot_c::Behavior polls it. It sits
-   between func_0202345c's 0x10-byte run and d_s_stage_methods' bss. */
+/* The boot job AsyncJob_Start starts; dScBoot_c::Behavior polls it. It sits
+   between AdvanceSoftResetFader's 0x10-byte run and d_s_stage_methods' bss. */
 u8 sBootJobDone[4];

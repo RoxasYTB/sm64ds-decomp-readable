@@ -17,8 +17,8 @@
  * D2, so they are members and not inlined bases.
  *
  * BASE: dBgActor_c, direct. The __si_class_type_info record _ZTI15daObjFl_KomaU_c
- * at ov064 0x0211bdcc points at _ZTS15daObjFl_KomaU_c (0x0211bdd8) and at
- * _ZTI10dBgActor_c, and the vtable at 0x0211be10 carries that _ZTI at its
+ * points at _ZTS15daObjFl_KomaU_c and at
+ * _ZTI10dBgActor_c, and the vtable carries that _ZTI at its
  * address point minus 4. The tree previously called the class RotatingFirebar
  * (coined). SIZE 0x540 is the literal the factory daObjFl_KomaU_c_classInit
  * passes to fBase_c::operator new.

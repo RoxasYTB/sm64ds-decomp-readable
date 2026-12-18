@@ -122,7 +122,7 @@ void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock);
 u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap);
 u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment);
 /* groupID is u16 in the SDK. Here it is word-wide: ExpHeap_t::VSetNodeID
-   (0x0203c3f8) hands its u32 id straight through, and a u16 parameter makes
+   hands its u32 id straight through, and a u16 parameter makes
    the caller narrow it first (measured: 0x10 -> 0x18 bytes). */
 u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u32 groupID);
 u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle heap);

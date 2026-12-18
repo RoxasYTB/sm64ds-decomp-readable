@@ -3,17 +3,17 @@
  * has a 1-based order. The wrong order shocks the player and resets the
  * room. The last chest spawns the star.
  *
- * _ZTS 0x0211c4d8, _ZTI 0x0211c4cc (base _ZTI8dActor_c 0x0208e390),
- * _ZTV 0x0211c50c. Was TreasureChest. .text 0x0211a200..0x0211a930.
+ * _ZTS _ZTS11daObjTbox_c, _ZTI _ZTI11daObjTbox_c (base _ZTI8dActor_c),
+ * _ZTV _ZTV11daObjTbox_c. Was TreasureChest..
  * The destructor is inline in daObjTbox_c.h: D1 then D0, no D2.
  * Highest address first.
  */
 // Notes:
-// - func_02012790 (Sound.h) and func_02012694 keep their linker names. State0
+// - Sound_PlayBank2_2D (Sound.h) and func_02012694 keep their linker names. State0
 //   calls them with a sound id, and the second also takes a position.
-// - data_ov002_0210d9a8 and data_ov002_0210da38 are ov002 handles this TU
+// - gNumberModelFile and gAbukuModelFile are ov002 handles this TU
 //   borrows.
-// - g_profile_TREASURE_BOX stays at 0x0211c4e8, outside this text span.
+// - g_profile_TREASURE_BOX stays, outside this text span.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04a7 };
@@ -25,18 +25,24 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjTbox_c_ActorId {
+    ACTOR_TREASURE_BOX = 13,
+    ACTOR_OBJ_ABUKU = 291,
+};
+
 extern "C" {
 s32 AngleDiff(s32 a, s32 b);
 }
 void func_02012694(u32 code, const Vector3 *pos);
 
 /* The overlay's three {init, behavior} pointer-to-member pairs, filled by the
- * static initializer this TU now carries at 0x0211b59c. */
-extern daObjTbox_c::StateFunc data_ov064_0211c98c[][2];
-extern ModelFile data_ov064_0211c96c;
-extern AnimFile data_ov064_0211c964;
-extern ModelFile data_ov002_0210d9a8;
-extern ModelFile data_ov002_0210da38;
+ * static initializer this TU now carries. */
+extern daObjTbox_c::StateFunc sTboxStates[][2];
+extern ModelFile gTBoxModelFile;
+extern AnimFile gTBoxOpenAnimationFile;
+extern ModelFile gNumberModelFile;
+extern ModelFile gAbukuModelFile;
 
 /* TREASURE_BOX factory. */
 daObjTbox_c *daObjTbox_c_classInit() {
@@ -44,10 +50,10 @@ daObjTbox_c *daObjTbox_c_classInit() {
 }
 
 int daObjTbox_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov064_0211c96c), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov064_0211c964), 0x40000000, 0x1000, 0);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTBoxModelFile), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), 0x40000000, 0x1000, 0);
     mCylinder.Init(this, 0x96000, 0x96000, 0x200004, 0);
     UpdateModelTransform();
     mOrder = param1;
@@ -74,22 +80,22 @@ int daObjTbox_c::Render() {
  * overlay and two in ov002, borrowed from the always-resident module. The
  * ROM's order is own-first, borrowed-after. */
 int daObjTbox_c::CleanupResources() {
-    data_ov064_0211c96c.Release();
-    data_ov064_0211c964.Release();
-    data_ov002_0210d9a8.Release();
-    data_ov002_0210da38.Release();
+    gTBoxModelFile.Release();
+    gTBoxOpenAnimationFile.Release();
+    gNumberModelFile.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 
 void daObjTbox_c::CallStateBehavior() {
     s32 index = mState;
-    (this->*data_ov064_0211c98c[index][1])();
+    (this->*sTboxStates[index][1])();
 }
 
 void daObjTbox_c::SetState(s32 state) {
     mState = state;
     s32 index = mState;
-    (this->*data_ov064_0211c98c[index][0])();
+    (this->*sTboxStates[index][0])();
 }
 
 void daObjTbox_c::InitState0() {
@@ -100,7 +106,7 @@ void daObjTbox_c::State0() {
     DecIfAbove0_Short(&mStateTimer);
 
     if (mStateTimer == 88)
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
 
     u32 id = mCylinder.otherOwner;
     if (id == 0)
@@ -123,7 +129,7 @@ void daObjTbox_c::State0() {
         if (AngleDiff(Vec3_HorzAngle(&mPos, &playerPos), mAngle.y) < 0x4000) {
             int openCount = 0;
             int chestCount = 0;
-            dActor_c *chest = FindWithActorID(0xd, 0);
+            dActor_c *chest = FindWithActorID(ACTOR_TREASURE_BOX, 0);
             while (chest != 0) {
                 chestCount++;
                 if (chest != this) {
@@ -136,7 +142,7 @@ void daObjTbox_c::State0() {
                     if (isOpen != 0)
                         openCount++;
                 }
-                chest = FindWithActorID(0xd, chest);
+                chest = FindWithActorID(ACTOR_TREASURE_BOX, chest);
             }
 
             if (openCount + 1 == mOrder) {
@@ -144,7 +150,7 @@ void daObjTbox_c::State0() {
                     SpawnSoundObj(0);
                     mIsLastChest = 1;
                 } else {
-                    func_02012790(0x26);
+                    Sound_PlayBank2_2D(0x26);
                 }
                 if (player->mIsUnderwater != 0)
                     func_02012694(0x22, &mCamSpacePos);
@@ -159,7 +165,7 @@ void daObjTbox_c::State0() {
                     player->Shock(1);
 
                 for (;;) {
-                    chest = FindWithActorID(0xd, chest);
+                    chest = FindWithActorID(ACTOR_TREASURE_BOX, chest);
                     if (chest == 0)
                         break;
                     if (chest != this)
@@ -197,7 +203,7 @@ void daObjTbox_c::State1() {
         }
 
         if (player->mIsUnderwater != 0) {
-            dActor_c *bubble = dActor_c::Spawn(0x123, 0, spawnPos, 0, mAreaId, -1);
+            dActor_c *bubble = dActor_c::Spawn(ACTOR_OBJ_ABUKU, 0, spawnPos, 0, mAreaId, -1);
             bubble->mSpeed.x = 0;
             bubble->mSpeed.y = 0x800;
             bubble->mSpeed.z = 0;
@@ -244,13 +250,13 @@ void daObjTbox_c::UpdateModelTransform() {
 
 /* The two file-scope resource handles, in retail initializer order: the
    model file, then the animation file. */
-ModelFile data_ov064_0211c96c(ASSET_T_BOX_BMD);
-AnimFile data_ov064_0211c964(ASSET_T_BOX_OPEN_BCA);
+ModelFile gTBoxModelFile(ASSET_T_BOX_BMD);
+AnimFile gTBoxOpenAnimationFile(ASSET_T_BOX_OPEN_BCA);
 
 /* One {init, behavior} pointer-to-member pair per state. mwcc cannot
    link-time-initialize them, so the initializer copies six descriptor
    records in. */
-daObjTbox_c::StateFunc data_ov064_0211c98c[3][2] = {
+daObjTbox_c::StateFunc sTboxStates[3][2] = {
     {&daObjTbox_c::InitState0, &daObjTbox_c::State0},
     {&daObjTbox_c::InitState1, &daObjTbox_c::State1},
     {&daObjTbox_c::InitState2, &daObjTbox_c::State2},

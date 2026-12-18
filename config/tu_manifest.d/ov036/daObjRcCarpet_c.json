@@ -131,10 +131,10 @@
       "evidence": "compiler-emitted single-inheritance RTTI record; its base relocation resolves to the ROM-proven dPathLiftActor_c typeinfo at ov002:0x0210af0c"
     },
     {
-      "symbol": "data_ov036_02113f58",
+      "symbol": "sRcCarpetResources",
       "address": "0x02113f58",
       "size": "0x0c",
-      "evidence": "typed resource-pointer table; all 12 bytes and relocations to gRcCarpetModelFile, gRcCarpetCollisionFile, and data_ov036_02112b28 match ov036"
+      "evidence": "typed resource-pointer table; all 12 bytes and relocations to gRcCarpetModelFile, gRcCarpetCollisionFile, and sObjRcCarpetClps0 match ov036"
     },
     {
       "symbol": "_ZTS15daObjRcCarpet_c",
@@ -473,7 +473,7 @@
       "source": "0x02113f60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112b28",
+      "symbol": "sObjRcCarpetClps0",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112b28"
@@ -815,7 +815,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     },
     {
@@ -825,7 +825,7 @@
       "kind": "load",
       "symbol": "_ZN16dPathLiftActor_c9AfterClsnEi",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020eff18"
     }
   ],
@@ -946,7 +946,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112b28",
+            "section": ".data.sObjRcCarpetClps0",
             "original": [
               33
             ],
@@ -1543,7 +1543,7 @@
           "_ZTI15daObjRcCarpet_c",
           "_ZTS15daObjRcCarpet_c",
           "_ZTV15daObjRcCarpet_c",
-          "data_ov036_02113f58"
+          "sRcCarpetResources"
         ],
         "deferredOutputs": [
           {
@@ -1851,10 +1851,10 @@
         "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
         "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
         "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
+        "[ERROR] Symbol '_fls' in ITCM at 0x01ff98f4 not found in linked binary",
+        "[ERROR] Symbol '_fgr' in ITCM at 0x01ff99a4 not found in linked binary",
         "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
+        "[ERROR] Symbol '_dls' in ITCM at 0x01ff9e2c not found in linked binary",
         "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
         "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
       ],
@@ -1862,10 +1862,10 @@
         "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
         "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
         "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
+        "[ERROR] Symbol '_fls' in ITCM at 0x01ff98f4 not found in linked binary",
+        "[ERROR] Symbol '_fgr' in ITCM at 0x01ff99a4 not found in linked binary",
         "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
+        "[ERROR] Symbol '_dls' in ITCM at 0x01ff9e2c not found in linked binary",
         "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
         "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
       ],
@@ -2079,7 +2079,7 @@
           "_ZTI15daObjRcCarpet_c",
           "_ZTS15daObjRcCarpet_c",
           "_ZTV15daObjRcCarpet_c",
-          "data_ov036_02113f58"
+          "sRcCarpetResources"
         ],
         "deferredOutputs": [
           {
@@ -2387,10 +2387,10 @@
         "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
         "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
         "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
+        "[ERROR] Symbol '_fls' in ITCM at 0x01ff98f4 not found in linked binary",
+        "[ERROR] Symbol '_fgr' in ITCM at 0x01ff99a4 not found in linked binary",
         "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
+        "[ERROR] Symbol '_dls' in ITCM at 0x01ff9e2c not found in linked binary",
         "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
         "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
       ],
@@ -2398,10 +2398,10 @@
         "[ERROR] Symbol '_deq' in ITCM at 0x01ff9d40 not found in linked binary",
         "[ERROR] Symbol 'data_020ad524' in ARM9 main at 0x020ad524 not found in linked binary",
         "[ERROR] Symbol 'data_020ad560' in ARM9 main at 0x020ad560 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff98f4' in ITCM at 0x01ff98f4 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff99a4' in ITCM at 0x01ff99a4 not found in linked binary",
+        "[ERROR] Symbol '_fls' in ITCM at 0x01ff98f4 not found in linked binary",
+        "[ERROR] Symbol '_fgr' in ITCM at 0x01ff99a4 not found in linked binary",
         "[ERROR] Symbol 'func_01ff9d40' in ITCM at 0x01ff9d40 not found in linked binary",
-        "[ERROR] Symbol 'func_01ff9e2c' in ITCM at 0x01ff9e2c not found in linked binary",
+        "[ERROR] Symbol '_dls' in ITCM at 0x01ff9e2c not found in linked binary",
         "[ERROR] Symbol 'overlay_100' in ARM9 main at 0x00000064 not found in linked binary",
         "[ERROR] Symbol 'overlay_102' in ARM9 main at 0x00000066 not found in linked binary"
       ],

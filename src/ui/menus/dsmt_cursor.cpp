@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_cursor -- ov007 unit 0x020b2cdc..0x020b3edc: 12 functions, .text only.
+/* dsmt_cursor -- ov007 unit: 12 functions, .text only.
  *
  * The title menu's cursor. ov007 is the title and file-select menu program
  * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so
@@ -22,7 +22,7 @@
  * move's nudge; Cursor_TouchItem turns a confirm into a stylus touch on
  * the current item.
  *
- * Edges: the bss words 0x02103360 (the cursor) and 0x02103364 (a confirm
+ * Edges: the bss words (the cursor) and 0x02103364 (a confirm
  * toggle) are referenced only by these functions, and every function here
  * touches the cursor or is called only from one that does
  * (Cursor_GetModeOffset, Cursor_SetSpriteMode). The previous function,

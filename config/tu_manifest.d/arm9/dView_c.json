@@ -48,7 +48,7 @@
       "ordinal": 2
     },
     {
-      "symbol": "_Z13func_0202fd2cv",
+      "symbol": "_Z17ClearKuppaScriptsv",
       "address": "0x0202fd2c",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0202/func_0202fd2c.c",

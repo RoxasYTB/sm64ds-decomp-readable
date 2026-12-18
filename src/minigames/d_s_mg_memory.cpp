@@ -268,12 +268,12 @@ void dScMgMemory_c::JudgePair() {
         mCards[first].visible = 0;
         mCards[second].active = 0;
         mCards[second].visible = 0;
-        func_02012790(0x26);
+        Sound_PlayBank2_2D(0x26);
         Sound::PlayBank2_2D(0x13d);
         mPairsFound++;
         mSelectedCount = 0;
     } else {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         mMisses++;
         MgCoins_StartLoseOneMore();
         Sound::PlayBank2_2D(0x13e);
@@ -438,7 +438,7 @@ void dScMgMemory_c::CardSelect(int card) {
     mSelectedCards[mSelectedCount] = (u8)card;
     ++mSelectedCount;
     mCards[card].state = CARD_FLIPPING_UP;
-    func_02012718(0x143, mCards[card].x);
+    PlayBank2AtScreenX(0x143, mCards[card].x);
     if (mInputSeen != 0) {
         return;
     }
@@ -511,7 +511,7 @@ void dScMgMemory_c::ResultFinish() {
         return;
     }
 
-    func_02012790(0x62);
+    Sound_PlayBank2_2D(0x62);
 
     if (mCredits == 0) {
         if (mDifficulty == 1) {

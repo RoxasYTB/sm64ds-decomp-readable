@@ -10,36 +10,36 @@
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE
  * (MEASURED 2026-09-04 by reading extracted/dsd/arm9_overlays/ov036.bin
- * directly; ov036 base 0x021111a0, from extracted/dsd/arm9_overlays/overlays.yaml):
+ * directly; ov036 base, from extracted/dsd/arm9_overlays/overlays.yaml):
  *
- *   _ZTS  ov036 0x02113c00  "14daObjRc_Hane_c"  (length-prefixed)
- *   _ZTI  ov036 0x02113bf4  __si_class_type_info; +4 -> 0x02113c00 (the string
- *                           above), +8 -> 0x0208e390 = _ZTI8dActor_c, so the
+ *   _ZTS  "14daObjRc_Hane_c" (length-prefixed)
+ *   _ZTI  __si_class_type_info; +4 -> the string above,
+ *         +8 -> _ZTI8dActor_c, so the
  *                           DIRECT base is dActor_c and nothing else.
- *   _ZTV  ov036 0x02113c38  the ADDRESS POINT itself: V-8 is a zero
- *                           offset-to-top, V-4 is 0x02113bf4 (&_ZTI), V+0 is
- *                           slot 0 = 0x02111854 (InitResources).
+ *   _ZTV  the ADDRESS POINT itself: V-8 is a zero
+ *                           offset-to-top, V-4 is &_ZTI, V+0 is
+ *                           slot 0 (InitResources).
  *   size  0x11c             daObjRc_Hane_c_classInit's own literal (284).
  *
  * IT DERIVES FROM dActor_c, NOT dBgActor_c, AND THE TABLE LENGTH SAYS SO.
- * This vtable is 31 words, not 32: it runs 0x02113c38..0x02113cb4, and
- * 0x02113cb4 is already the next class's typeinfo record (_ZTI for
+ * This vtable is 31 words, not 32: it runs, and
+ * is already the next class's typeinfo record (_ZTI for
  * daObjRc_Tikuwa_c -- its first word is the __si_class_type_info vptr
- * 0x0209a764 and its +4 string reads "16daObjRc_Tikuwa_c"). _ZTV8dActor_c at
- * arm9 0x0208e3a4 is the same 31 words long, ending at 0x0208e420. Its
+ * and its +4 string reads "16daObjRc_Tikuwa_c"). _ZTV8dActor_c
+ * is the same 31 words long. Its
  * dBgActor_c-derived neighbours in this very overlay are 32 words and carry
- * Kill (0x020ee55c) in slot 31 -- daObjRc_Kaitendai_c's table runs
- * 0x02113b74..0x02113bf4 and ends on exactly that word. There is no slot 31
+ * Kill in slot 31 -- daObjRc_Kaitendai_c's table runs
+ * and ends on exactly that word. There is no slot 31
  * here to override, because dActor_c has no slot 31.
  *
  * Of the 31 words, only slots 0, 3, 6, 9, 16 and 17 point inside ov036:
  *
- *   slot  0  0x02111854  InitResources
- *   slot  3  0x021115f4  CleanupResources
- *   slot  6  0x021116c0  Behavior
- *   slot  9  0x0211169c  Render
- *   slot 16  0x02111580  ~daObjRc_Hane_c (D1)
- *   slot 17  0x021115b0  ~daObjRc_Hane_c (D0)
+ * slot 0 InitResources
+ * slot 3 CleanupResources
+ * slot 6 Behavior
+ * slot 9 Render
+ * slot 16 ~daObjRc_Hane_c (D1)
+ * slot 17 ~daObjRc_Hane_c (D0)
  *
  * Every other word is still dActor_c's own arm9 address, so nothing else is
  * overridden. The coined ShipWing alias that used to sit on this vtable is
@@ -57,8 +57,8 @@ struct daObjRc_Hane_c : dActor_c {
     /* --- vtable --- */
     /* MEASURED -- INLINE AND FIRST ON PURPOSE. This TU is the only place the
        two destructor variants are emitted; with the body out of line mwcc
-       emits D0 ahead of D1 and the cartridge has D1 first (0x02111580 before
-       0x021115b0), which rombuild refuses outright. An inline body also drops
+       emits D0 ahead of D1 and the cartridge has D1 first (D1 before
+       D0), which rombuild refuses outright. An inline body also drops
        the D2 base-object variant the cartridge never carried, and declaring
        it FIRST is what makes this TU the vtable's home, so _ZTV and the RTTI
        pair land here rather than in whichever other TU happens to name them.

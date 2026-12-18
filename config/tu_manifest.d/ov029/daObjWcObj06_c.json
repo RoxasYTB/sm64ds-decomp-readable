@@ -69,7 +69,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov029_02113f00",
+      "symbol": "sWcObj06Resources",
       "address": "0x02113f00",
       "size": "0xc",
       "binding": "STB_GLOBAL"
@@ -503,7 +503,7 @@
       "source": "0x02113f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_0211308c",
+      "symbol": "sObjWcObj06Clps",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x0211308c"

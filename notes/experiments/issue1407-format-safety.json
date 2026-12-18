@@ -57,8 +57,8 @@
       "src/unnamed/arm9/0200/func_020048d8.c",
       "src/unnamed/arm9/0205/func_020593f4.c",
       "src/unnamed/arm9/0205/func_0205947c.c",
-      "src/unnamed/arm9/0206/func_0206d9cc.cpp",
-      "src/unnamed/arm9/0206/func_0206da18.cpp",
+      "src/system/cpu/DisableFiqGetPrevious.cpp",
+      "src/system/cpu/DisableIrqGetPrevious.cpp",
       "src/unnamed/arm9/0207/func_02071974.c",
       "src/unnamed/arm9/0207/func_02071988.c",
       "src/unnamed/arm9/0207/func_0207199c.c"
@@ -231,11 +231,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206d9cc.cpp": [
-        "src/unnamed/arm9/0206/func_0206d9cc.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.cpp": [
+        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206da18.cpp": [
-        "src/unnamed/arm9/0206/func_0206da18.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.cpp": [
+        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -596,11 +596,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206d9cc.cpp": [
-        "src/unnamed/arm9/0206/func_0206d9cc.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.cpp": [
+        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206da18.cpp": [
-        "src/unnamed/arm9/0206/func_0206da18.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.cpp": [
+        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -780,11 +780,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206d9cc.cpp": [
-        "src/unnamed/arm9/0206/func_0206d9cc.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.cpp": [
+        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206da18.cpp": [
-        "src/unnamed/arm9/0206/func_0206da18.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.cpp": [
+        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"
@@ -1011,11 +1011,11 @@
       "src/unnamed/arm9/0205/func_0205a74c.c": [
         "src/unnamed/arm9/0205/func_0205a74c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206d9cc.cpp": [
-        "src/unnamed/arm9/0206/func_0206d9cc.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableFiqGetPrevious.cpp": [
+        "src/system/cpu/DisableFiqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/0206/func_0206da18.cpp": [
-        "src/unnamed/arm9/0206/func_0206da18.cpp: assembly requires original instruction line boundaries"
+      "src/system/cpu/DisableIrqGetPrevious.cpp": [
+        "src/system/cpu/DisableIrqGetPrevious.cpp: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/0207/func_02071974.c": [
         "src/unnamed/arm9/0207/func_02071974.c: assembly requires original instruction line boundaries"

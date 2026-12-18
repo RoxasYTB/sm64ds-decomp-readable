@@ -12,10 +12,10 @@
  *    pointer in ActFree; the overwritten first pos[] stores in RunIntroTalk;
  *    the gotos in ActHolding; the sBowsertiltPlatformData[i][0..2] reads; and
  *    the `obj` copy of `this` in Bowser_IsAnimAtLastFrame.
- *  - Address-named callees with a known body but no header: func_020092c4 eases
- *    a camera vector toward a target (d_camera.cpp); func_0200fa04 spawns the
- *    boss landing dust (d_actor.cpp); func_02038408 is the
- *    UpdateContinuousExceptSlot0 veneer; func_02011d50 / func_02011cfc are the
+ *  - Address-named callees with a known body but no header: Camera_EaseOutToward eases
+ *    a camera vector toward a target (d_camera.cpp); SpawnBossLandingDust spawns the
+ *    boss landing dust (d_actor.cpp); dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer is the
+ *    UpdateContinuousExceptSlot0 veneer; Sound_SetRange1 / Sound_SetRange0 are the
  *    Sound.cpp init/cleanup veneers; HitByBowserLanding is a daPly_c state
  *    transition. The unnamed arguments of daPly_c::Hurt and
  *    Sound::ChangeMusicVolume and the KOOPAFIRE spawn-parameter bits are still
@@ -236,7 +236,7 @@ extern "C" {
 /* The dCamera_c; Bowser publishes himself into its mFramedActor. */
 extern dCamera_c *gCamera;
 /* Eases a camera vector toward a target; 1 when it arrives (d_camera.cpp). */
-extern int func_020092c4(void *, void *, void *);
+extern int Camera_EaseOutToward(void *, void *, void *);
 extern AnimFile gKoopaDeadStAnimationFile;
 extern const unsigned char sHealthByVariant[];
 extern PmfEnt sBowserHoldStateTable[];
@@ -255,7 +255,7 @@ extern AnimFile gKoopaFireAnimationFile;
 extern AnimFile gKoopaFireEdAnimationFile;
 extern s16 sIntroTalkMessages[];
 /* Sound.cpp 0xc-byte cleanup veneer. */
-extern void func_02011cfc(void);
+extern void Sound_SetRange0(void);
 /* One declaration per resource handle, typed from how InitResources and
  * CleanupResources use it:
  *
@@ -298,7 +298,7 @@ extern const short data_ov060_02119298[];
 extern const unsigned char sStateKeepsOnStage[];
 }
 extern void func_02012694(unsigned int id, const Vector3 *v);
-void func_02038408(dBgCh_Actr *self);
+void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self);
 extern unsigned char NumStars(void);
 
 /* The two destructor bodies are defined first so their D1/D0 groups lead the
@@ -448,7 +448,7 @@ int daKpa_c::InitResources()
     this->mFootfallLatch = 0;
     this->mSoundHandle = 0;
     this->mSoundID = 0;
-    func_02011d50();
+    Sound_SetRange1();
     return 1;
 }
 
@@ -488,7 +488,7 @@ int daKpaTail_c::Behavior()
  * model. */
 int daKpa_c::Behavior()
 {
-    RandomIntInternal(&data_0209e650.value);
+    RandomIntInternal(&gActorRng.value);
     mTargetPlayer = ClosestPlayer();
     if (mTargetPlayer != 0) {
         mAngleToTarget = Vec3_HorzAngle(&mPos, &mTargetPlayer->mPos);
@@ -557,7 +557,7 @@ int daKpaTail_c::CleanupResources()
 /* Release the whole fight. One single, then the 0x1c-entry and six-entry
  * tables walked by index, then two more singles, the last in ov089. The tables
  * hold POINTERS to handles; the singles are handles. The loops stay loops:
- * 0x1c and 6 are the counts the ROM compares against. func_02011cfc is the
+ * 0x1c and 6 are the counts the ROM compares against. Sound_SetRange0 is the
  * Sound.cpp cleanup veneer. Always 1. */
 int daKpa_c::CleanupResources()
 {
@@ -569,7 +569,7 @@ int daKpa_c::CleanupResources()
         sKoopaTextureSequenceFiles[i]->Release();
     gKpaShwaveModelFile.Release();
     gKoopaKeyModelFile.Release();
-    func_02011cfc();
+    Sound_SetRange0();
     return 1;
 }
 
@@ -768,7 +768,7 @@ bool daKpa_c::Bowser_IsAnimAtLastFrame(){
 /*
 Per-frame model placement, called from Behavior. 1) On the ground and not held,
 set mAngle.x from the floor normal mGroundNormal and mAngle.y, and mAngle.z from the
-normal and mAngle.y - 0x4000 (a quarter turn), both through func_02010844.
+normal and mAngle.y - 0x4000 (a quarter turn), both through GetPitchAlongHeading.
 2) Build the model matrix in gScratchMtx: translation = position >> 3
 (Vec3_Asr by 3; the foot points below are shifted left 3 on the way back out),
 then rotations about Y, X and Z; copy it into the model and apply opacity
@@ -787,8 +787,8 @@ void daKpa_c::UpdateModelMatrix() {
     Vector3 v2;
 
     if (this->mWithMeshClsn.IsOnGround() != 0 && this->mHoldState == BOWSER_HOLD_NONE) {
-        this->mAngle.x = func_02010844(&this->mGroundNormal, this->mAngle.y);
-        this->mAngle.z = func_02010844(&this->mGroundNormal, (s16)(this->mAngle.y - 0x4000));
+        this->mAngle.x = GetPitchAlongHeading(&this->mGroundNormal, this->mAngle.y);
+        this->mAngle.z = GetPitchAlongHeading(&this->mGroundNormal, (s16)(this->mAngle.y - 0x4000));
     }
     Vec3_Asr(&v, &this->mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
@@ -1030,7 +1030,7 @@ void daKpa_c::BitdwActions() {
     } else {
         this->mPickToggle = 0;
         if (this->mSkipIdleRoll == 0) {
-            unsigned int v = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10;
+            unsigned int v = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
             if (v % 10 == 0)
                 this->mState = BOWSER_STATE_PLAY_ANIM_0F;
             else
@@ -1059,7 +1059,7 @@ void daKpa_c::BitfsActions() {
     if (this->mPickToggle == 0) {
         if ((this->mCondFlags & BOWSER_COND_FACING_TARGET) != 0) {
             if (this->DistToCPlayer() < 0x514000) {
-                m = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10;
+                m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
                 if (m < this->mVanishChance) {
                     this->mState = BOWSER_STATE_VANISH_DASH;
                     if (this->mVanishChance > 3)
@@ -1073,7 +1073,7 @@ void daKpa_c::BitfsActions() {
             } else {
                 this->mState = BOWSER_STATE_CHARGE;
                 if (this->mDistToCenter > 0x1f4000 && this->mDistToCenter < 0x5dc000) {
-                    m = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10;
+                    m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
                     if (m < 5)
                         this->mState = BOWSER_STATE_JUMP;
                 }
@@ -1100,16 +1100,16 @@ void daKpa_c::BitsActionList() {
     dActor_c *a = this;
     if (this->mCondFlags & BOWSER_COND_FACING_TARGET) {
         if (a->DistToCPlayer() < 0x3e8000) {
-            if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 < 4) {
+            if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 4) {
                 this->mState = BOWSER_STATE_FIREBALLS;
-            } else if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 < 8) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 8) {
                 this->mState = BOWSER_STATE_FIRE_BREATH;
             } else {
                 this->mState = BOWSER_STATE_ANIM_CHAIN;
             }
             this->mFireTimer = 0;
             this->mAnimSpeed = 0x1000;
-        } else if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 0x10) % 10 < 5) {
+        } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 5) {
             this->mState = BOWSER_STATE_JUMP;
         } else {
             this->mState = BOWSER_STATE_CHARGE;
@@ -1392,12 +1392,12 @@ void daKpa_c::ActSpitFireIntoSky() {
             pos.z += FX_CosIdx((u16)mPrevAngle.y >> 4) * 0xc8;
             if (frame >= 0xf && frame < 0x14) {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
-                                ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % 10 << 10 |
+                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 |
                                     0x11,
                                 pos, &mPrevAngle, mAreaId, -1);
             } else {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
-                                ((u32)RandomIntInternal(&data_0209e650.value) >> 16) % 10 << 10 | 1,
+                                ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 10 << 10 | 1,
                                 pos, &mPrevAngle, mAreaId, -1);
             }
         }
@@ -1499,7 +1499,7 @@ int daKpa_c::SetAnimJump() {
 
 /*
 Jump landing check. If the floor collider says he is on the ground: zero both
-speeds, call func_0200fa04 with his position, play animation 0xc once, play sound
+speeds, call SpawnBossLandingDust with his position, play animation 0xc once, play sound
 0xb6; for variant 0 also call HitByBowserLanding with the target daPly_c and
 (mDistToTarget >= 0x352000, 850 units) when that daPly_c is not in the air; return
 1. Otherwise return 0. */
@@ -1512,7 +1512,7 @@ int daKpa_c::BowserLand() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        func_0200fa04(&v, 0);
+        SpawnBossLandingDust(&v, 0);
         InitAnimation(0xc, 0x40000000);
         func_02012694(BOWSER_SND_LAND, &mCamSpacePos);
         if(this->mVariantID == 0){
@@ -1583,7 +1583,7 @@ void daKpa_c::ActBigJump() {
         }
         if (this->mSpeed.y != 0) {
             vec = this->mPos;
-            func_0200fa04(&vec, 0);
+            SpawnBossLandingDust(&vec, 0);
             InitAnimation(0xc, 0x40000000);
         }
         this->mCondFlags &= ~BOWSER_COND_RECOVERING;
@@ -1661,7 +1661,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
     if (this->mTimer == 0) {
         daPly_c *player = this->mTargetPlayer;
         if (player == 0 || player->GetHealth() > 4) {
-            u32 rnd = RandomIntInternal(&data_0209e650.value);
+            u32 rnd = RandomIntInternal(&gActorRng.value);
             u32 hi = rnd >> 16;
             u32 m = hi % 10u;
             this->mFireballShots = (char)((m % 3u) + 1);
@@ -2486,7 +2486,7 @@ handler for mState from the table at sBowserStateTable (each row is a slot and
 a packed target; target bit 0 selects a call through the vtable slot, the rest
 is the this-adjustment), count mTimer, and on a state change reset mStep and
 mTimer. Then: dActor_c::UpdatePos with the body collider; update the floor
-collider (variant 1 uses func_02038408, others the continuous update); on the
+collider (variant 1 uses dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer, others the continuous update); on the
 ground, copy the floor normal into mGroundNormal and remember mLastGroundPos;
 with mBounceOnLand set, a fresh ground hit makes mSpeed.y -60 percent of itself,
 at most 0x14000 (20.0); otherwise, when the floor normal's Y is non-zero,
@@ -2524,7 +2524,7 @@ void daKpa_c::FreeUpdate() {
     this->UpdatePos(&this->mdCcAcPos_c);
 
     if (this->mVariantID == 1)
-        func_02038408(&this->mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(&this->mWithMeshClsn);
     else
         dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
 
@@ -2762,15 +2762,15 @@ daPly_c, and otherwise only when step 3 completes. Step 0: Camera::SetFlag_3; ai
 the camera at the daPly_c's position with Y replaced by Bowser's own (kept in
 mCamLookAt); place the camera 0.625 times the horizontal distance to that point
 away from Bowser, at the angle toward it minus 0x2000 (45 degrees), and 0xc8000
-(200 units) above him (kept in mCamPos); Camera::SetPos. Step 1: func_020092c4
+(200 units) above him (kept in mCamPos); Camera::SetPos. Step 1: Camera_EaseOutToward
 on the look-at; count frames the daPly_c is not in the air (the count resets
 while he is) and go on once it exceeds 0x1e (30). Step 2: ease the camera
 position toward a spot at 0.375 times the horizontal distance to the daPly_c (at least 0x1f4000 = 500 units) at the
 angle minus 0x1000 (22.5 degrees) by 0x4000 (4.0) per frame per axis, and the
-look-at X and Z toward Bowser's by 0x1e000 (30.0); go on when func_020092c4 on
+look-at X and Z toward Bowser's by 0x1e000 (30.0); go on when Camera_EaseOutToward on
 the look-at returns non-zero. Step 3: ease the look-at, by 0xa000 (10.0) per
 axis, to a point 0xc0 (192) units ahead along mAngle.y and 0xfa000 (250 units) up;
-return 1 when func_020092c4 returns non-zero. Step 4: clear bit 0x8 of
+return 1 when Camera_EaseOutToward returns non-zero. Step 4: clear bit 0x8 of
 Camera::mFlags. */
 int daKpa_c::UpdateIntroCamera() {
     dCamera_c *cam = gCamera;
@@ -2803,7 +2803,7 @@ int daKpa_c::UpdateIntroCamera() {
         this->mCutsceneStep++;
         break;
     case 1:
-        func_020092c4(cam, &cam->lookAt, &this->mCamLookAt);
+        Camera_EaseOutToward(cam, &cam->lookAt, &this->mCamLookAt);
         if (player->IsInAir() != 0)
             this->mCutsceneTimer = 0;
         else
@@ -2825,8 +2825,8 @@ int daKpa_c::UpdateIntroCamera() {
         ApproachLinear(this->mCamPos.z, sp.z, 0x4000);
         ApproachLinear(this->mCamLookAt.x, this->mPos.x, 0x1e000);
         ApproachLinear(this->mCamLookAt.z, this->mPos.z, 0x1e000);
-        func_020092c4(cam, &cam->pos, &this->mCamPos);
-        if (func_020092c4(cam, &cam->lookAt, &this->mCamLookAt) != 0)
+        Camera_EaseOutToward(cam, &cam->pos, &this->mCamPos);
+        if (Camera_EaseOutToward(cam, &cam->lookAt, &this->mCamLookAt) != 0)
             this->mCutsceneStep++;
         break;
     case 3: {
@@ -2841,7 +2841,7 @@ int daKpa_c::UpdateIntroCamera() {
         ApproachLinear(this->mCamLookAt.x, sp.x, 0xa000);
         ApproachLinear(this->mCamLookAt.y, sp.y, 0xa000);
         ApproachLinear(this->mCamLookAt.z, sp.z, 0xa000);
-        if (func_020092c4(cam, &cam->lookAt, &this->mCamLookAt) != 0)
+        if (Camera_EaseOutToward(cam, &cam->lookAt, &this->mCamLookAt) != 0)
             return 1;
         break;
     case 4:

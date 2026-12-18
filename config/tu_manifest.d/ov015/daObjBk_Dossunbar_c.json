@@ -218,7 +218,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov015_02114534",
+      "symbol": "sBkDossunbarFiles",
       "address": "0x02114534",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -283,14 +283,14 @@
       "evidence": "The original initializer and its exact relocation targets identify this 12-byte compiler registration node."
     },
     {
-      "symbol": "data_ov015_021149ec",
+      "symbol": "sBkDossunbarExecuteStates",
       "address": "0x021149ec",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "The original initializer and its exact relocation targets identify this seven-entry, eight-byte-record dispatch table."
     },
     {
-      "symbol": "data_ov015_02114a24",
+      "symbol": "sBkDossunbarEnterStates",
       "address": "0x02114a24",
       "size": "0x38",
       "binding": "STB_GLOBAL",
@@ -915,7 +915,7 @@
       "source": "0x02113224",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114a24",
+      "symbol": "sBkDossunbarEnterStates",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114a24"
@@ -925,7 +925,7 @@
       "source": "0x02113228",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144b0",
+      "symbol": "sBkDossunbarEnterWaitOutPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144b0"
@@ -935,7 +935,7 @@
       "source": "0x0211322c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144f8",
+      "symbol": "sBkDossunbarEnterEaseToMidPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144f8"
@@ -945,7 +945,7 @@
       "source": "0x02113230",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144c8",
+      "symbol": "sBkDossunbarEnterWaitMidPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144c8"
@@ -955,7 +955,7 @@
       "source": "0x02113234",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144c0",
+      "symbol": "sBkDossunbarEnterEaseHomePmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144c0"
@@ -965,7 +965,7 @@
       "source": "0x02113238",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144a8",
+      "symbol": "sBkDossunbarEnterCoastHomePmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144a8"
@@ -975,7 +975,7 @@
       "source": "0x0211323c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144b8",
+      "symbol": "sBkDossunbarEnterWaitHomePmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144b8"
@@ -985,7 +985,7 @@
       "source": "0x02113240",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144a0",
+      "symbol": "sBkDossunbarEnterTravelOutPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144a0"
@@ -995,7 +995,7 @@
       "source": "0x02113244",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021149ec",
+      "symbol": "sBkDossunbarExecuteStates",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021149ec"
@@ -1005,7 +1005,7 @@
       "source": "0x02113248",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114500",
+      "symbol": "sBkDossunbarExecuteWaitOutPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114500"
@@ -1015,7 +1015,7 @@
       "source": "0x0211324c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144f0",
+      "symbol": "sBkDossunbarExecuteEaseToMidPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144f0"
@@ -1025,7 +1025,7 @@
       "source": "0x02113250",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144e0",
+      "symbol": "sBkDossunbarExecuteWaitMidPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144e0"
@@ -1035,7 +1035,7 @@
       "source": "0x02113254",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144d0",
+      "symbol": "sBkDossunbarExecuteEaseHomePmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144d0"
@@ -1045,7 +1045,7 @@
       "source": "0x02113258",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114508",
+      "symbol": "sBkDossunbarExecuteCoastHomePmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114508"
@@ -1055,7 +1055,7 @@
       "source": "0x0211325c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144d8",
+      "symbol": "sBkDossunbarExecuteWaitHomePmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144d8"
@@ -1065,7 +1065,7 @@
       "source": "0x02113260",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021144e8",
+      "symbol": "sBkDossunbarExecuteTravelOutPmf",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021144e8"
@@ -1095,7 +1095,7 @@
       "source": "0x0211453c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_021135b4",
+      "symbol": "sObjBkDossunbarClps0",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x021135b4"
@@ -1125,7 +1125,7 @@
       "source": "0x02114548",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02113634",
+      "symbol": "sObjBkDossunbarClps1",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02113634"

@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_menu_main -- ov007 unit 0x020b6eb4..0x020b72a0: 5 functions, .text only.
+/* dsmt_menu_main -- ov007 unit: 5 functions, .text only.
  *
  * The title menu's entry points. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
@@ -19,7 +19,7 @@
  * teardown start, and set once the bring-up or the frame's drawing is done;
  * Menu_UpdateDisplay does nothing until it is set.
  *
- * Edges: the bss word 0x02103430 is referenced by these five functions and
+ * Edges: the bss word is referenced by these five functions and
  * nothing else in the overlay, and the range is the one build/tu_map.json
  * cuts between its unattributed ov007 units 0x020ad660..0x020b6eb4 and
  * 0x020b72a0..0x020cc028. The previous function, Work_CreateDisplay, is one
@@ -50,7 +50,7 @@
  * bring-up, the frame's logic and the teardown start */
 int sFrameReady;
 
-void func_02045d9c(void);
+void InitialiseRenderState(void);
 extern void Menu_UpdateScreens(void);
 extern void Cursor_Update(TPData *sample);
 extern void Cursor_Destroy(void);
@@ -100,7 +100,7 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     MenuGfx_InitMainEngine();
     MenuGfx_InitSubEngine();
     MenuGfx_SetBgMode(1);
-    func_02045d9c();
+    InitialiseRenderState();
     G2_SetBlendBrightness(0x3f, -16);
     G2S_SetBlendBrightness(0x3f, -16);
     GX_SetVisiblePlane(0);

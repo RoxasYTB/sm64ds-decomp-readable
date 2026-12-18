@@ -784,7 +784,7 @@
       "source": "0x2134b48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135364",
+      "symbol": "sHyuhyuWaitInitPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135364"
@@ -794,7 +794,7 @@
       "source": "0x2134b4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_0213535c",
+      "symbol": "sHyuhyuWaitMainPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x0213535c"
@@ -814,7 +814,7 @@
       "source": "0x2134b54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_0213534c",
+      "symbol": "sHyuhyuBlowInitPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x0213534c"
@@ -824,7 +824,7 @@
       "source": "0x2134b58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135354",
+      "symbol": "sHyuhyuBlowMainPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135354"
@@ -844,7 +844,7 @@
       "source": "0x2134b60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135344",
+      "symbol": "sHyuhyuGustFlyInitPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135344"
@@ -854,7 +854,7 @@
       "source": "0x2134b64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_0213533c",
+      "symbol": "sHyuhyuGustFlyMainPmf",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x0213533c"

@@ -5,10 +5,10 @@
 
 /* The collision-property entry a KCL triangle's attribute word indexes into.
  *
- * EIGHT BYTES, two words, pinned by the lookup func_020381cc:
+ * EIGHT BYTES, two words, pinned by the lookup CLPS_GetEntry:
  *
  *     e = *(u8 **)block;
- *     if (e == 0 || *(u16 *)(e + 4) != 8) -> the default entry at data_020a0c78
+ *     if (e == 0 || *(u16 *)(e + 4) != 8) -> the default entry at gDefaultClps
  *     *out = e + 8 + (index << 3);
  *
  * so the block is an 8-byte header carrying the entry stride at +4 (checked to
@@ -33,7 +33,7 @@
  *   (w0 >> 19) & 0x1f    CLPS::GetSurfaceType    dBgCh::ShouldPassThrough
  *                                                Impl special-cases 0x11 and 0x14
  *   w0 & 0x01000000      CLPS::IsCameraPassThrough
- *   w0 & 0x02000000      func_02037e20           toxic (dBgCh::IsDetectingToxic)
+ *   w0 & 0x02000000      CLPS_IsToxic           toxic (dBgCh::IsDetectingToxic)
  *   w0 & 0x04000000      CLPS::IsCameraOnly
  *   w1 & 0xff            CLPS::GetPathID         daPly_c's current push hands it to
  *                                                PathPtr::FromID; 0xff is "no path"

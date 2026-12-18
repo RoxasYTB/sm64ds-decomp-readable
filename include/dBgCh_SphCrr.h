@@ -57,9 +57,9 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     s32 mWallRejectHalfExtent; /* 0x0ec */
     u8 pad_0f0[0xc];
     /* Normal of the floor contact with the greatest Y component. The retail
-       KCL query copies SurfaceInfo's normal at 0x01ffbe6c, then compares its
+       KCL query copies SurfaceInfo's normal, then compares its
        Y against mFloorNormal.y before saving all three words at
-       0x01ffd094..0x01ffd0a8 through SetFloorNormal. Reset (ResetQuery)
+       through SetFloorNormal. Reset (ResetQuery)
        uses (0, -0x1000, 0), so the first accepted floor replaces it;
        dBgCh_Actr copies it into its mGroundNormal on a grounded frame. */
     Vector3 mFloorNormal; /* 0x0fc */

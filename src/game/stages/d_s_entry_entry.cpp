@@ -15,9 +15,18 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 
-/* ROM order: the ENTRY factory, then EntryMesh (0x0211a948..0x0211b524). */
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum EntryMeshFileId {
+    FILE_RAINBOW_BMD = 0x8418,
+};
+
+/* ROM order: the ENTRY factory, then EntryMesh. */
 #pragma defer_codegen off
 
+/* The ENTRY profile's factory. */
 void *dScEntry_c_classInit_ENTRY(void) {
     return new dScEntry_c;
 }
@@ -34,8 +43,8 @@ extern "C" {
 void G3_LoadMtx43(void *);
 }
 /* local extern: the BMD texture and palette VRAM loaders. */
-unsigned int func_02045ad8(const void *, unsigned int);
-unsigned int func_02045a50(const void *, unsigned int);
+unsigned int Vram_AllocPalette(const void *, unsigned int);
+unsigned int Vram_AllocPaletteFromEnd(const void *, unsigned int);
 /* local extern: the camera matrix, declared per consumer (d_ext_model.cpp,
    d_ent_obj.cpp). */
 extern Matrix4x3 gViewMtx;
@@ -98,9 +107,9 @@ int EntryMesh::LoadTexture(BMD_File *file) {
         dExtSimpleModel_c::LoadCompressedTextureToVram(tex->data, tex->size, tex->data + tex->size);
     sz = pal->size;
     if (sz <= 8)
-        mMaterial.pltAddr = func_02045ad8(pal->data, sz);
+        mMaterial.pltAddr = Vram_AllocPalette(pal->data, sz);
     else
-        mMaterial.pltAddr = func_02045a50(pal->data, sz);
+        mMaterial.pltAddr = Vram_AllocPaletteFromEnd(pal->data, sz);
     /* d is the first BMD_Material. */
     mMaterial.difAmb = ((BMDMaterialColors *)d)->difAmb;
     mMaterial.speEmi = ((BMDMaterialColors *)d)->speEmi;
@@ -193,7 +202,7 @@ void EntryMesh::PinBorder() {
  * distance. 0 once the ripple is over or before its front reaches dist. */
 int EntryMesh::RippleHeight(int dist) {
     int cnt = mRippleTimer;
-    int amp, slope, v, r2, idx, t;
+    int amp, slope, decay, envelope, idx, sine;
     short phase;
     if (cnt == 0)
         return 0;
@@ -202,13 +211,13 @@ int EntryMesh::RippleHeight(int dist) {
     phase = RipplePhase(dist);
     amp = RippleAmplitude(100 - mRippleTimer);
     slope = FX_Div(amp, 0x384000);
-    v = FX_MUL((-slope), dist);
-    r2 = amp + v;
-    if (r2 < 0)
-        r2 = 0;
+    decay = FX_MUL((-slope), dist);
+    envelope = amp + decay;
+    if (envelope < 0)
+        envelope = 0;
     idx = (unsigned short)phase >> 4;
-    t = FX_SinCosTable_[idx * 2];
-    return FX_MUL(t, r2);
+    sine = FX_SinCosTable_[idx * 2];
+    return FX_MUL(sine, envelope);
 }
 
 /* The ripple's amplitude after age frames. */
@@ -362,7 +371,7 @@ int EntryMesh::Init(const Vector3 *pos, int angleY) {
     mGridDim[1] = 20;
     mNumVertices = mGridDim[0] * mGridDim[1];
     mVertices = (EntryMeshVertex *)::operator new[](mNumVertices * sizeof(EntryMeshVertex));
-    LoadTexture((BMD_File *)EntryMeshTextureFile.func_0201787c());
+    LoadTexture((BMD_File *)EntryMeshTextureFile.LoadBmdRebased());
     EntryMeshTextureFile.Release();
     mState = EntryMeshHandlers;
     (this->*(*mState))();
@@ -376,7 +385,7 @@ int EntryMesh::Init(const Vector3 *pos, int angleY) {
     return 1;
 }
 
-ModelFileB EntryMeshTextureFile(0x8418);
+ModelFileB EntryMeshTextureFile(FILE_RAINBOW_BMD);
 
 extern "C" EntryMeshHandler EntryMeshHandlers[3] = {
     &EntryMesh::InitGrid,

@@ -1,6 +1,6 @@
 //cpp
 /* daObjCtMecha03_c -- TTC swinging pendulum (CT_MECHA03, ov065).
- * It swings under mSwingAccel; in clock mode 2 (data_0209f2c0) each stop
+ * It swings under mSwingAccel; in clock mode 2 (gClockTowerSetting) each stop
  * rolls a new push strength and an occasional pause. Shadow follows the
  * bob (UpdateShadow); UpdateModelMatrix builds the model matrix.
  *
@@ -28,7 +28,7 @@
  *   mSwingAngle = mSwingAngle + mSwingSpeed sizes Behavior 0x190->0x184.
  *   if (vx * vy > 0) stays 0x190 and differs by 4 words. if (mSoundTimer != 0)
  *   stays 0x190 and differs by 1 word.
- * - The data_ov065_* handles, g_profile_CT_MECHA03, and data_ov035_02112198
+ * - The data_ov065_* handles, g_profile_CT_MECHA03, and sObjCtMecha03Clps
  *   are not this TU's data.
  */
 
@@ -50,16 +50,16 @@ enum daObjCtMecha03_c_AssetId {
 
 struct CLPS_Block;
 
-extern u8 data_0209f2c0;
+extern u8 gClockTowerSetting;
 extern const s16 sTTCPendulumInitialAccels[4] = {
     13,
     22,
     13,
     0,
 };
-extern ModelFile data_ov065_0211d88c;
-extern ClsnFile data_ov065_0211d894;
-extern CLPS_Block data_ov035_02112198;
+extern ModelFile gCtMechaObj03ModelFile;
+extern ClsnFile gCtMechaObj03CollisionFile;
+extern CLPS_Block sObjCtMecha03Clps;
 
 daObjCtMecha03_c *daObjCtMecha03_c_classInit() {
     return new daObjCtMecha03_c();
@@ -69,32 +69,32 @@ int daObjCtMecha03_c::InitResources() {
     void *bmd;
     void *kcl;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov065_0211d88c);
+    bmd = dExtSimpleModel_c::LoadFile(gCtMechaObj03ModelFile);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
     mShadowModel.InitCuboid();
 
     mSwingDir = 1;
-    mSwingAccel = sTTCPendulumInitialAccels[data_0209f2c0];
+    mSwingAccel = sTTCPendulumInitialAccels[gClockTowerSetting];
     mSwingAngle = 0x1964;
     mAngle.z = mSwingAngle;
 
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
-    kcl = dBgW_Kc::LoadFile(data_ov065_0211d894);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112198);
+    kcl = dBgW_Kc::LoadFile(gCtMechaObj03CollisionFile);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha03Clps);
 
     mMeshCollider.SetClipRadius(0x300000);
     mMeshCollider.SetClipOffsetY(-0x200000);
 
-    if (data_0209f2c0 != 3) {
+    if (gClockTowerSetting != 3) {
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
     return 1;
 }
 
 int daObjCtMecha03_c::Behavior() {
-    if (data_0209f2c0 != 3) {
+    if (gClockTowerSetting != 3) {
         if (mSoundTimer != 0) {
             if (DecIfAbove0_Short(&mSoundTimer) == 0) {
                 Sound::PlayBank3(0x38, mCamSpacePos);
@@ -110,8 +110,8 @@ int daObjCtMecha03_c::Behavior() {
                 }
                 mSwingSpeed += mSwingAccel * mSwingDir;
             }
-            if (data_0209f2c0 == 2 && mSwingSpeed == 0) {
-                u32 roll = RandomIntInternal(&data_0209e650.value);
+            if (gClockTowerSetting == 2 && mSwingSpeed == 0) {
+                u32 roll = RandomIntInternal(&gActorRng.value);
                 if (roll % 3 != 0)
                     mSwingAccel = 0xd;
                 else
@@ -143,8 +143,8 @@ int daObjCtMecha03_c::Render() {
 int daObjCtMecha03_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211d88c.Release();
-    data_ov065_0211d894.Release();
+    gCtMechaObj03ModelFile.Release();
+    gCtMechaObj03CollisionFile.Release();
     return 1;
 }
 
@@ -199,5 +199,5 @@ void daObjCtMecha03_c::UpdateShadow() {
  * the otherwise homeless D2 variant. */
 
 /* Resource handles constructed by this TU's static initializer. */
-ModelFile data_ov065_0211d88c(ASSET_CT_MECHA_OBJ03_BMD);
-ClsnFile data_ov065_0211d894(ASSET_CT_MECHA_OBJ03_KCL);
+ModelFile gCtMechaObj03ModelFile(ASSET_CT_MECHA_OBJ03_BMD);
+ClsnFile gCtMechaObj03CollisionFile(ASSET_CT_MECHA_OBJ03_KCL);

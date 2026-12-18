@@ -1,21 +1,21 @@
 //cpp
 /* Production translation unit for ov102/daObjSimpleBg_c.
- * 12 function(s), .text 0x02148a80..0x02148fbc. One mesh and one moving
+ * 12 function(s). One mesh and one moving
  * collider, shared by the six profiles named in the header. BK_TOWER (actor
  * 0x31) in sublevel 7 does not spawn above y 0xdac000 until star 1 is
  * collected, unless the level was entered for that star.
  *
- * NAME: _ZTS15daObjSimpleBg_c is "15daObjSimpleBg_c" at ov102 0x0214e0cc;
- * _ZTI at 0x0214e0c0 reads [__si_class_type_info, that string,
+ * NAME: _ZTS15daObjSimpleBg_c is "15daObjSimpleBg_c";
+ * _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class FortressTower
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x02148a80), D0
- * (0x02148ac4), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is ROM-ascending.
  *
- * The six daObjSimpleBg_c_classInit_* factories (0x02148e9c..0x02148fbc) are
+ * The six daObjSimpleBg_c_classInit_* factories are
  * reconstructed names (RTTI daObjSimpleBg_c, the six registry profiles above);
  * retail does not store them. Historical aliases: RopeBarrier_Spawn
  * (MC_HAZAD), CgStairs_Spawn (MC_DODAI), WarpPipe_Spawn (DOKAN),
@@ -26,14 +26,14 @@
  * of its own. They append here, after InitResources, in ROM order, following
  * the same '#pragma defer_codegen off' source-order emission as the rest of
  * this file (compare src/game/actors/d_a_obj_hatena_block.cpp immediately downstream
- * at 0x02148fbc, which has no such pragma and so emits in the reverse of
+ * which has no such pragma and so emits in the reverse of
  * source order -- its classInit block sits at the top of its file instead).
  *
- * The 0xc-stride asset rows are this TU's own .data (0x0214e188..0x0214e1d0);
+ * The 0xc-stride asset rows are this TU's own .data;
  * only this TU indexes them. The CLPS blocks they name are shared course
  * data in the co-resident overlays, so the pointers bind cross-module.
  *
- * What stays: the class's own _ZTI/_ZTS/profiles/_ZTV at 0x0214e0c0..0x0214e258.
+ * What stays: the class's own _ZTI/_ZTS/profiles/_ZTV.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -56,7 +56,17 @@ enum daObjSimpleBg_c_AssetId {
 #include "daObjSimpleBg_c.h"
 #include "SharedFilePtr.h"
 
-/* One row of the table at 0x0214e188, indexed by mVariant. */
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSimpleBg_c_ActorId {
+    ACTOR_BK_TOWER = 49,
+    ACTOR_KI_HASIRA_DAI = 59,
+    ACTOR_KI_IWA = 61,
+    ACTOR_DOKAN = 298,
+    ACTOR_MC_DODAI = 340,
+    ACTOR_MC_HAZAD = 341,
+};
+
+/* One row of the table, indexed by mVariant. */
 struct SimpleBgAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;
@@ -66,7 +76,7 @@ typedef char SimpleBgAssets_size_must_be_0xc[sizeof(SimpleBgAssets) == 0xc ? 1 :
 
 /* The model, KCL and CLPS for each variant. Retail order: KI_IWA,
  * KI_HASIRA_DAI, BK_TOWER, DOKAN, MC_DODAI, MC_HAZAD. */
-extern SimpleBgAssets data_ov102_0214e188[6];
+extern SimpleBgAssets sSimpleBgAssets[6];
 
 /* CLPS blocks the rows above name: shared course data, duplicated at the same
  * address in every overlay that uses the object, so these bind cross-module. */
@@ -75,8 +85,8 @@ extern struct CLPS_Block data_ov009_02113ccc;
 extern struct CLPS_Block data_ov009_02113cec;
 extern struct CLPS_Block data_ov009_021136f4;
 extern struct CLPS_Block gObjDokanClps;
-extern struct CLPS_Block data_ov019_02112c18;
-extern struct CLPS_Block data_ov019_02112c58;
+extern struct CLPS_Block sSnowSliderArea0Star3Objects;
+extern struct CLPS_Block sSnowSliderArea0Star7Objects;
 }
 extern s8 gCurrentSublevel;
 extern u8 gCurrentStarId;
@@ -89,7 +99,7 @@ int IsStarCollectedInCurLevel(int starID);
  * (symbols/verified.tsv). These int-returning predicates are what make the
  * ROM materialize 0/1 before testing it. */
 static inline int IsBkTower(dActor_c *actor) {
-    return actor->actorID == 0x31;
+    return actor->actorID == ACTOR_BK_TOWER;
 }
 
 static inline int IsGameMode(int mode) {
@@ -104,8 +114,8 @@ daObjSimpleBg_c::~daObjSimpleBg_c() {}
 int daObjSimpleBg_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov102_0214e188[mVariant].modelFile->Release();
-    data_ov102_0214e188[mVariant].clsnFile->Release();
+    sSimpleBgAssets[mVariant].modelFile->Release();
+    sSimpleBgAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
@@ -117,22 +127,22 @@ int daObjSimpleBg_c::Render() {
 int daObjSimpleBg_c::Behavior() {
     int range = 0;
     switch (actorID) {
-    case 0x31:
+    case ACTOR_BK_TOWER:
         range = 0x900000;
         break;
-    case 0x3b:
+    case ACTOR_KI_HASIRA_DAI:
         range = 0x600000;
         break;
-    case 0x3d:
+    case ACTOR_KI_IWA:
         range = 0x600000;
         break;
-    case 0x12a:
+    case ACTOR_DOKAN:
         range = 0x600000;
         break;
-    case 0x154:
+    case ACTOR_MC_DODAI:
         range = 0x300000;
         break;
-    case 0x155:
+    case ACTOR_MC_HAZAD:
         range = 0x300000;
         break;
     }
@@ -171,17 +181,17 @@ int daObjSimpleBg_c::InitResources() {
     }
 
     idx = mVariant;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov102_0214e188[idx].modelFile), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sSimpleBgAssets[idx].modelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     idx = mVariant;
     if (idx == 0 || idx == 2) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov102_0214e188[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov102_0214e188[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleBgAssets[idx].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sSimpleBgAssets[idx].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov102_0214e188[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov102_0214e188[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleBgAssets[idx].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleBgAssets[idx].clps);
     }
 
     if (IsBkTower(this) && gCurrentSublevel == 7) {
@@ -232,13 +242,13 @@ ClsnFile gMcDodaiCollisionFile(ASSET_MC_DODAI_KCL);
 ClsnFile gMcHazadCollisionFile(ASSET_MC_HAZAD_KCL);
 
 /* Per-variant asset rows, in registry order. The interior labels
-   data_ov102_0214e18c/0214e190 name the first row's collision and CLPS
-   words. */
-SimpleBgAssets data_ov102_0214e188[6] = {
+   sSimpleBgCollisionColumn and sSimpleBgClpsColumn name the first row's
+   collision and CLPS words. */
+SimpleBgAssets sSimpleBgAssets[6] = {
     {&gKiIwaModelFile, &gKiIwaCollisionFile, &data_ov009_02113ccc},
     {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &data_ov009_02113cec},
     {&gBkTowerModelFile, &gBkTowerCollisionFile, &data_ov009_021136f4},
     {&gdaObjSimpleBgObjDokanModelFile, &gObjDokanCollisionFile, &gObjDokanClps},
-    {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &data_ov019_02112c18},
-    {&gMcHazadModelFile, &gMcHazadCollisionFile, &data_ov019_02112c58},
+    {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &sSnowSliderArea0Star3Objects},
+    {&gMcHazadModelFile, &gMcHazadCollisionFile, &sSnowSliderArea0Star7Objects},
 };

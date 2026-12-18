@@ -48,13 +48,13 @@ struct Off9 { int v[9]; };
 extern u8 gMgSaveDirty;
 extern u8 gMgMenuPage;
 extern MgEntry gMgMenuRow;
-extern MinigameSaveData data_0209cae4;
+extern MinigameSaveData gMinigameSave;
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
 extern short gSubBg3HOffset;
 extern short gSubBg0HOffset;
 extern dFdBrightness_c *gSceneFader; /* the installed screen fader */
-extern u8 data_0209f5f8;
+extern u8 gWipeMainScreenOnly;
 extern int gFrameStep;
 extern unsigned short data_020a0e5a[];
 
@@ -225,10 +225,10 @@ OamAttr *sMiniGmSavingCaption = sMiniGmSavingCaptionOam;
 OamAttr *sMiniGmCaption = sMiniGmCaptionOam;
 }
 /* ---- arm9 / cross-overlay externals ---- */
-void func_02013568(int a, int b, int v);
-int  func_02013580(int a, int b);
-void func_02013598(int x);
-int  func_020135d0(int r0);
+void SetMinigameRecord(int a, int b, int v);
+int  GetMinigameRecord(int a, int b);
+void MarkMinigameSeen(int x);
+int  IsMinigameUnseen(int r0);
 int IsMinigameUnlocked(int n);
 extern "C" void *LoadFile(int id);
 extern "C" void DecompressLZ16(void *src, void *dst);
@@ -252,7 +252,7 @@ s32 dScMiniGm_c::InitResources()
 
     LoadTextNarcs();
     LoadArchive(0);
-    data_0209f5f8 = 0;
+    gWipeMainScreenOnly = 0;
     Sound::LoadGroupAndSetBank(0x27, 5);
     Disable3dEngines();
 
@@ -327,7 +327,7 @@ s32 dScMiniGm_c::InitResources()
     InitialiseVramGlobals();
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
-    func_020233f4();
+    ClearDebugFontLoaded();
 
     G2_SetBG2Priority(1);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
@@ -444,11 +444,11 @@ s32 dScMiniGm_c::InitResources()
         gSoftResetDisabled = 1;
     }
     gFrameStep = 1;
-    if (data_0209b2fc != 0) {
+    if (gMiniGmLaunchedGame != 0) {
         dScene_c::SetFaders(&gSceneWipe);
     }
 
-    data_0209b2fc = 0;
+    gMiniGmLaunchedGame = 0;
     gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gSubScreenLayers |= 0x11;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
@@ -618,14 +618,14 @@ s32 dScMiniGm_c::CleanupResources()
 s32 dScMiniGm_c::Behavior()
 {
     if ((data_020a0e5a[gActivePlayerSlot << 1] & 0xfff) != 0) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
     }
     if (gMgSaveDirty == 1) {
         SaveIfDirty();
         return 1;
     }
-    RandomIntInternal(&data_0209d4b8.value);
-    RandomIntInternal(&data_0209e650.value);
+    RandomIntInternal(&gMinigameRng.value);
+    RandomIntInternal(&gActorRng.value);
 
     if (mPrevPageTimer > 0) {
         mPrevPageTimer -= 1;
@@ -915,7 +915,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
                     if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
                         gMgGroupBase = e;
                         mGroupBase = e;
-                        func_02012790(0);
+                        Sound_PlayBank2_2D(0);
                         LoadGroupIcons();
                         mScrollDelay = 30;
                     }
@@ -939,7 +939,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
                     TouchInfo *touch = &gTouchInfo[ix];
                     if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
                         mGroupBase = e;
-                        func_02012790(0);
+                        Sound_PlayBank2_2D(0);
                         mScrollDelay = 30;
                     }
                 }
@@ -980,7 +980,7 @@ void dScMiniGm_c::UpdatePageArrows() {
                 return;
             if (gTouchInfo[idx].y > 0x80)
                 return;
-            func_02012790(0);
+            Sound_PlayBank2_2D(0);
             mNextPageTimer = 18;
             return;
         } else {
@@ -991,7 +991,7 @@ void dScMiniGm_c::UpdatePageArrows() {
                 return;
             if (gTouchInfo[idx].y > 0x80)
                 return;
-            func_02012790(0);
+            Sound_PlayBank2_2D(0);
             mPrevPageTimer = 18;
             return;
         }
@@ -1059,7 +1059,7 @@ void dScMiniGm_c::UpdateGameSelect()
         gMgMenuRow.level = src->level;
     }
     LoadIconPalette(sel);
-    func_02012790(0x1e);
+    Sound_PlayBank2_2D(0x1e);
     dScene_c::SetFaders(&gSceneWipe);
     gSceneWipe.SetType(0);
     gMgMenuRow.level = mStartLevel;
@@ -1067,7 +1067,7 @@ void dScMiniGm_c::UpdateGameSelect()
                              sMiniGmRows[gMgLastSelected[0]].sceneParam, 0);
     Sound::StopLoadedMusic_Layer1(30);
     mExiting = 1;
-    data_0209b2fc = 1;
+    gMiniGmLaunchedGame = 1;
 }
 
 void dScMiniGm_c::UpdateExitButton() {
@@ -1096,7 +1096,7 @@ void dScMiniGm_c::UpdateExitButton() {
     unsigned char y = gTouchInfo[i].y;
     if (y < 0x90) return;
     if (y > 0xb0) return;
-    func_02012790(0x63);
+    Sound_PlayBank2_2D(0x63);
     mExitTimer = 28;
 }
 
@@ -1152,9 +1152,9 @@ int dScMiniGm_c::IsUnlocked(int n) {
 
 int dScMiniGm_c::IsNew(int n) {
     if (n < 8) {
-        return func_020135d0(n + 0x1c);
+        return IsMinigameUnseen(n + 0x1c);
     } else {
-        return func_020135d0(n - 8);
+        return IsMinigameUnseen(n - 8);
     }
 }
 
@@ -1163,9 +1163,9 @@ void dScMiniGm_c::ClearNew(int n) {
     if (seen == 0)
         return;
     if (n < 8)
-        func_02013598(n + 0x1c);
+        MarkMinigameSeen(n + 0x1c);
     else
-        func_02013598(n - 8);
+        MarkMinigameSeen(n - 8);
     gMgSaveDirty = 1;
 }
 
@@ -1175,21 +1175,21 @@ int dScMiniGm_c::GetSaveTable(int i) {
 
 int dScMiniGm_c::GetRecord(int b, int c) {
     int res = GetSaveTable(b);
-    return func_02013580(res, c);
+    return GetMinigameRecord(res, c);
 }
 
 void dScMiniGm_c::SetRecord(int a1, int r2, int r3) {
     int r5 = r2;
     int r4 = r3;
     int r0 = GetSaveTable(a1);
-    func_02013568(r0, r5, r4);
+    SetMinigameRecord(r0, r5, r4);
 }
 
 void dScMiniGm_c::SaveIfDirty() {
     if (gMgSaveDirty != 1) return;
     if (gSceneFader->IsAtStart() == 0)
         return;
-    SaveData::SaveMinigames(&data_0209cae4);
+    SaveData::SaveMinigames(&gMinigameSave);
     gMgSaveDirty = 0;
     gSoftResetDisabled = 0;
 }

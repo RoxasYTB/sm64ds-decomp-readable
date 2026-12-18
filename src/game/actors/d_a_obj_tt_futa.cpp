@@ -3,7 +3,7 @@
  * particles, plays the bank sound, sets the drain event bit and destroys
  * it. The lid stays shut until event bit 0xe opens it.
  */
-/* data_ov033_02111bfc is the CLPS block InitResources hands SetFile. */
+/* sObjTtFutaClps is the CLPS block InitResources hands SetFile. */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_KCL = 0x06c6 };
@@ -17,10 +17,10 @@ enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_K
 
 /* BSS file homes; Init loads them, Cleanup releases them. Defined at the
    end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov033_021124c8;
-extern ClsnFile data_ov033_021124c0;
+extern ModelFile gTtObjFutaModelFile;
+extern ClsnFile gTtObjFutaCollisionFile;
 
-extern CLPS_Block data_ov033_02111bfc;
+extern CLPS_Block sObjTtFutaClps;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -45,8 +45,8 @@ s32 daObjTtFuta_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov033_021124c8.Release();
-    data_ov033_021124c0.Release();
+    gTtObjFutaModelFile.Release();
+    gTtObjFutaCollisionFile.Release();
     return 1;
 }
 
@@ -61,12 +61,12 @@ s32 daObjTtFuta_c::Behavior() {
 }
 
 s32 daObjTtFuta_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov033_021124c8);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gTtObjFutaModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    KCL_File *k = dBgW_Kc::LoadFile(data_ov033_021124c0);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, data_ov033_02111bfc);
+    KCL_File *k = dBgW_Kc::LoadFile(gTtObjFutaCollisionFile);
+    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjTtFutaClps);
     return Event::GetBit(0xe) == 0;
 }
 
@@ -78,5 +78,5 @@ daObjTtFuta_c *daObjTtFuta_c_classInit() {
 /* Source order is construction order: model file 1733, collision file 1734.
  * __sinit_d_a_obj_tt_futa.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov033_021124c8(ASSET_TT_OBJ_FUTA_BMD);
-ClsnFile data_ov033_021124c0(ASSET_TT_OBJ_FUTA_KCL);
+ModelFile gTtObjFutaModelFile(ASSET_TT_OBJ_FUTA_BMD);
+ClsnFile gTtObjFutaCollisionFile(ASSET_TT_OBJ_FUTA_KCL);

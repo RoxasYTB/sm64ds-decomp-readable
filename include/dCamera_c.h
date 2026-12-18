@@ -100,7 +100,7 @@ struct dCamera_c : dView_c {
     /* Current state. ChangeState compares its argument against this, and only
        swaps it -- and clears mTurningToTarget -- when they differ. */
     struct State* mState;            /* 0x138 */
-    /* The current 0x28-byte mode record, entry N of the table at 0x02086fcc
+    /* The current 0x28-byte mode record, entry N of the table
        (SetMode stores table + N * 0x28). Its +0x10/+0x14/+0x20 are the
        distances PlaceBehindTargetPlayer places lookAt and pos by, +0x24 the
        field-of-view angle UpdateState eases mFovAngle toward, and +0x26 a
@@ -175,8 +175,8 @@ struct dCamera_c : dView_c {
     /* The yaw ApproachLookAtAndAngles and UpdateDefaultCamera turn mAngleY toward while
        mTurningToTarget is set. */
     s16 mTargetAngleY; /* 0x186 */
-    /* Behavior hands mAngleY + mInputYawLag to func_0203dafc, which stores it
-       at +0x10 of the pad-input record data_020a1040, then eases the lag to 0
+    /* Behavior hands mAngleY + mInputYawLag to Link_SetLocalInputYaw, which stores it
+       at +0x10 of the pad-input record gLocalInputRecord, then eases the lag to 0
        by 0x400 a frame. UpdateDefaultCamera subtracts each orbit swing of mAngleY
        from it, so the yaw the input sees catches up instead of jumping. */
     s16 mInputYawLag; /* 0x188 */
@@ -201,7 +201,7 @@ struct dCamera_c : dView_c {
     u16 mStateTimer; /* 0x196 */
     /* The path segment MovePointAlongSpline is in; ResetPathProgress clears it. */
     s16 mPathIndex; /* 0x198 */
-    /* The yaw func_020070e8 orbits pos toward: CutsceneDanceCloseupFlyAbove always passes
+    /* The yaw Camera_ApproachOrbitAroundTarget orbits pos toward: CutsceneDanceCloseupFlyAbove always passes
        it, and ApproachOrbit passes it when the script's yaw is -1. Seeded from
        mFixedViewPos or per level (CutsceneDanceFlyAwayStart) and from mAngleY
        (StartDanceCutscene). */

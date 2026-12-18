@@ -5,11 +5,11 @@
 
 /* daKpa_c's castle walls. BK_KABE00 (actor 0x30) breaks, plays the secret
  * jingle and spawns a star; BK_KABE01 (actor 0x2f) is destroyed on Kill.
- * Cartridge RTTI is _ZTS14daObjBk_Kabe_c at ov079 0x02128044, and this
- * class's vtable at 0x021280b0 points at that typeinfo.
+ * Cartridge RTTI is _ZTS14daObjBk_Kabe_c, and this
+ * class's vtable points at that typeinfo.
  *
- * Real inheritance: _ZTI14daObjBk_Kabe_c at 0x02128038 names _ZTI10dBgActor_c
- * (ov002 0x021089ec) as its base. The destructor stores this class's vtable,
+ * Real inheritance: _ZTI14daObjBk_Kabe_c names _ZTI10dBgActor_c
+ * as its base. The destructor stores this class's vtable,
  * then dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and
  * the dExtSimpleModel_c at 0xd4 before chaining to dActor_c. All three belong to
  * dBgActor_c; this class adds no member with a destructor of its own, and
@@ -50,7 +50,7 @@ struct daObjBk_Kabe_c : dBgActor_c {
     virtual int Render();                                  /* slot  9 */
     virtual void OnHitByCannonBlastedChar(dActor_c &other); /* slot 26 */
     /* dBgActor_c's own slot, overridden here: _ZTV14daObjBk_Kabe_c+0x7c holds
-       0x02127280 where _ZTV10dBgActor_c+0x7c holds _ZN10dBgActor_c4KillEv. An
+       daObjBk_Kabe_c::Kill where _ZTV10dBgActor_c+0x7c holds _ZN10dBgActor_c4KillEv. An
        override, so it adds no slot and no field. */
     virtual void Kill(); /* slot 31 */
 };

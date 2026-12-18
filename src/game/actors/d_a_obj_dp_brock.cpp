@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov025/daObjDpBrock_c.
- * 9 function(s), .text 0x02111d40..0x021120e4, the factory included.
+ * 9 functions, the factory included.
  *
  * DP_BROCK, a pyramid step block (ov025). It sinks 5 units a frame for 100
  * frames, rises for 100, and repeats; param1 & 3 picks the phase it starts in.
@@ -9,8 +9,8 @@
  * keep them on the actor's position and heading.
  *
  * NAME: daObjDpBrock_c is the cartridge's RTTI spelling. _ZTS at ov025
- * 0x021138dc is the string "14daObjDpBrock_c", and the _ZTI at 0x021138d0
- * names the vtable at 0x02113914 as this class's. The tree called the class
+ * _ZTS14daObjDpBrock_c is the string "14daObjDpBrock_c", and the _ZTI
+ * names the vtable as this class's. The tree called the class
  * PyramidStep until then.
  *
  * The destructor is inline and empty in the class header, so Behavior is the
@@ -43,10 +43,10 @@ enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 
 
 /* The block's model file and collision file (ov025 .bss), and the CLPS
    block handed to dBgW_KcMbg::SetFile. */
-extern ModelFile data_ov025_02113ab8;
-extern ClsnFile data_ov025_02113ab0;
+extern ModelFile gDpBrockModelFile;
+extern ClsnFile gDpBrockCollisionFile;
 
-extern CLPS_Block data_ov025_02112ce8;
+extern CLPS_Block sObjDpBrockClps;
 
 /* mState values, how long each lasts, and the 20.12 step.
  * kVertStep is 5.0 per frame. A full drop is that times
@@ -85,11 +85,11 @@ extern "C" SpawnInfo<daObjDpBrock_c> g_profile_DP_BROCK = {
 };
 
 int daObjDpBrock_c::InitResources() {
-    mStepModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov025_02113ab8), 1, -1);
+    mStepModel.SetFile(dExtSimpleModel_c::LoadFile(gDpBrockModelFile), 1, -1);
     UpdateStepModelPosAndRotY();
     UpdateStepClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov025_02113ab0), mClsnMat2, 0x1000, mAngle.y,
-                          data_ov025_02112ce8);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gDpBrockCollisionFile), mClsnMat2, 0x1000, mAngle.y,
+                          sObjDpBrockClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
     int phase = param1 & 3;
@@ -146,8 +146,8 @@ int daObjDpBrock_c::Render() {
 
 int daObjDpBrock_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov025_02113ab8.Release();
-    data_ov025_02113ab0.Release();
+    gDpBrockModelFile.Release();
+    gDpBrockCollisionFile.Release();
     return 1;
 }
 
@@ -172,7 +172,7 @@ void daObjDpBrock_c::UpdateStepClsnPosAndRot() {
     mMeshCollider.Transform(mClsnMat2, mAngle.y);
 }
 
-/* D1 (0x02111d40) and D0 (0x02111d8c) have no text here. include/
+/* D1 and D0 have no text here. include/
  * daObjDpBrock_c.h defines ~daObjDpBrock_c() in the class body, and that
  * alone makes mwccarm emit the pair last, in the cartridge's D1-then-D0
  * order, with no D2. */
@@ -180,5 +180,5 @@ void daObjDpBrock_c::UpdateStepClsnPosAndRot() {
 /* Source order is construction order: model file 1503, collision file 1504.
  * __sinit_d_a_obj_dp_brock.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov025_02113ab8(ASSET_DP_BROCK_BMD);
-ClsnFile data_ov025_02113ab0(ASSET_DP_BROCK_KCL);
+ModelFile gDpBrockModelFile(ASSET_DP_BROCK_BMD);
+ClsnFile gDpBrockCollisionFile(ASSET_DP_BROCK_KCL);

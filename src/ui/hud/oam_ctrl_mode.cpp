@@ -1,5 +1,5 @@
 //cpp
-/* OAM::CONTROLLER_MODE_TEXTS and its three mode strings. ov001 .data 0x020ad04c..0x020ad450.
+/* OAM::CONTROLLER_MODE_TEXTS and its three mode strings. ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

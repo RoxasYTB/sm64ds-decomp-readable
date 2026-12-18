@@ -7,7 +7,7 @@
  * a 12-byte point) is rotated by mAngle.y and added to the spawn position.
  * Variant 0 is the default path, variant 1 when gCurrentSublevel (the level
  * id) is 7, variant 2 when the actor is HS_UPDOWN_LIFT. The step along
- * the path is data_ov091_021344e8[variant] (0x5000 for all three).
+ * the path is sRotateUpdownLiftStepLengths[variant] (0x5000 for all three).
  *
  * param1 0xffff is not a riding lift. InitResources spawns one of those
  * at node 2, at the path's first point plus the Y of node 5.
@@ -26,7 +26,7 @@
  * location.
  *
  * leftovers (member spellings measured and rejected on size):
- * - func_ov091_02131160: a Matrix4x3 * local for mShadowMat is +4
+ * - UpdateShadowAndClip: a Matrix4x3 * local for mShadowMat is +4
  *   (0x1e0 -> 0x1e4); the translation row is stored through `this`.
  * - Behavior: one this+0x3a2 halfword for the arrived pitch is
  *   -0xc (0x488 -> 0x47c); &mPitchBase is a pool add of 0x3a2 and the
@@ -60,6 +60,12 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjRotateUpdownLift_c_ActorId {
+    ACTOR_UPDOWN_LIFT = 29,
+    ACTOR_HS_UPDOWN_LIFT = 30,
+};
+
 /* Ten nodes, 0x78 bytes. Three of these sit at sUpdownPaths. The nodes
    are the SDK's plain VecFx32 words: a Vector3 array would register an
    exit-time destructor the retail .init does not have, and MTX_MultVec43 and
@@ -68,7 +74,7 @@ struct UpdownPath {
     VecFx32 node[10];
 };
 
-/* The file table at 0x02134c30 is three records of
+/* The file table is three records of
    { SharedFilePtr *model, SharedFilePtr *collision, CLPS_Block *clps }.
    Each symbol below is one field of that record, so [variant] on that
    symbol is that field and the stride stays 0xc. */
@@ -85,7 +91,7 @@ struct UpdownClpsSlot {
 };
 
 extern UpdownPath sUpdownPaths[3];
-extern const s32 data_ov091_021344e8[3] = {
+extern const s32 sRotateUpdownLiftStepLengths[3] = {
     0x5000,
     0x5000,
     0x5000,
@@ -93,12 +99,12 @@ extern const s32 data_ov091_021344e8[3] = {
 /* Per-variant word triples copied onto the stack. The shadow-width
    triple lives in its own file: it sits between this class's typeinfo
    and its name. */
-VariantWords data_ov091_02134ba0 = {{0x200000, 0x200000, 0x500000}};
-VariantWords data_ov091_02134bac = {{0x3c000, 0x3c000, 0x78000}};
-VariantWords data_ov091_02134bb8 = {{0x32000, 0x32000, 0x78000}};
-extern VariantWords data_ov091_02134bd0;
-extern UpdownFileSlot data_ov091_02134c34[];
-extern UpdownClpsSlot data_ov091_02134c38[];
+VariantWords sRotateUpdownLiftClipHeights = {{0x200000, 0x200000, 0x500000}};
+VariantWords sRotateUpdownLiftShadowBaseY = {{0x3c000, 0x3c000, 0x78000}};
+VariantWords sRotateUpdownLiftShadowSizeZ = {{0x32000, 0x32000, 0x78000}};
+extern VariantWords sRotateUpdownLiftShadowSizeX;
+extern UpdownFileSlot sRotateUpdownLiftCollisionColumn[];
+extern UpdownClpsSlot sRotateUpdownLiftClpsColumn[];
 
 /* The three file rows: the default and level-7 variants share the object
  * files, the HS variant has its own. The CLPS blocks are the course
@@ -116,7 +122,7 @@ extern ClsnFile gHsUpdownLiftCollisionFile;
 extern CLPS_Block gRotateUpdownLiftClps;
 extern CLPS_Block data_ov008_02111244;
 
-UpdownFileRow data_ov091_02134c30[3] = {
+UpdownFileRow sRotateUpdownLiftFiles[3] = {
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
     {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &data_ov008_02111244},
@@ -169,12 +175,10 @@ extern void hold_d_a_obj_rotate_updown_lift(dBgW_KcMbg *self, KCL_File *file, co
 }
 void func_02012694(unsigned int id, const Vector3 *pos);
 
-// 0x02130f00 (0x4c)
 daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 {
 }
 
-// 0x02130fac (0xc4)
 static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & 8) != 0;
 }
@@ -200,7 +204,6 @@ void daObjRotateUpdownLift_c::ResetToHome() {
     mPos.z = pos.z;
 }
 
-// 0x02131070 (0x8c)
 void daObjRotateUpdownLift_c::Kill()
 {
     Particle::System::NewSimple(kPtclUpdownLiftBreak, mPos.x, mPos.y, mPos.z);
@@ -221,11 +224,10 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-// 0x021310fc (0x64)
 /* HS_UPDOWN_LIFT ignores the hit. The others count it, play 0x1e, and
    snap yaw back to the previous angle. */
 void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
-    if (IsActorID(this, 0x1e))
+    if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
         return;
     player.IncMegaKillCount();
     func_02012694(0x1e, &mCamSpacePos);
@@ -233,17 +235,16 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
     mAngle.y = mPrevAngle.y;
 }
 
-// 0x02131160 (0x1e0)
 /* Aim the cuboid shadow and the clip volume. Called every frame except
    for HS_UPDOWN_LIFT. */
-void daObjRotateUpdownLift_c::func_ov091_02131160() {
+void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
     /* Holding mShadowMat in a Matrix4x3 * local steals r4 from `this` and
        the function grows. The three translation words are stored from
        `this`, not from that pointer. */
-    VariantWords shadowBaseY = data_ov091_02134bac;
-    VariantWords shadowSizeX = data_ov091_02134bd0;
-    VariantWords shadowSizeZ = data_ov091_02134bb8;
-    VariantWords clipCap = data_ov091_02134ba0;
+    VariantWords shadowBaseY = sRotateUpdownLiftShadowBaseY;
+    VariantWords shadowSizeX = sRotateUpdownLiftShadowSizeX;
+    VariantWords shadowSizeZ = sRotateUpdownLiftShadowSizeZ;
+    VariantWords clipCap = sRotateUpdownLiftClipHeights;
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
@@ -279,9 +280,8 @@ void daObjRotateUpdownLift_c::func_ov091_02131160() {
                        shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), 15);
 }
 
-// 0x02131340 (0x48)
 /* Write the model matrix: full rotation, translation at 1/8 of position. */
-void daObjRotateUpdownLift_c::func_ov091_02131340()
+void daObjRotateUpdownLift_c::WriteModelMatrix()
 {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -289,19 +289,17 @@ void daObjRotateUpdownLift_c::func_ov091_02131340()
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-// 0x02131388 (0x80)
 int daObjRotateUpdownLift_c::CleanupResources()
 {
     if (param1 == 0xffff)
         return 1;
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov091_02134c30[mVariant].file->Release();
-    data_ov091_02134c34[mVariant].file->Release();
+    sRotateUpdownLiftFiles[mVariant].file->Release();
+    sRotateUpdownLiftCollisionColumn[mVariant].file->Release();
     return 1;
 }
 
-// 0x02131408 (0x60)
 int daObjRotateUpdownLift_c::Render()
 {
     if (mIsDead)
@@ -312,7 +310,6 @@ int daObjRotateUpdownLift_c::Render()
     return 1;
 }
 
-// 0x02131468 (0x488)
 int daObjRotateUpdownLift_c::Behavior()
 {
     Vector3 pos;
@@ -344,7 +341,7 @@ int daObjRotateUpdownLift_c::Behavior()
             daObjRotateUpdownLift_c *platform1;
             if (mPlatform0 == 0 || mPlatform1 == 0) {
                 daObjRotateUpdownLift_c *nearby;
-                nearby = (daObjRotateUpdownLift_c *)FindWithActorID(0x1d, 0);
+                nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, 0);
                 if (nearby != 0) {
                     do {
                         if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < 0xa0000) {
@@ -353,7 +350,7 @@ int daObjRotateUpdownLift_c::Behavior()
                             else if (mPlatform1 == 0)
                                 mPlatform1 = nearby;
                         }
-                        nearby = (daObjRotateUpdownLift_c *)FindWithActorID(0x1d, nearby);
+                        nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, nearby);
                     } while (nearby != 0);
                 }
             }
@@ -400,7 +397,7 @@ int daObjRotateUpdownLift_c::Behavior()
         mGroundY = ground.clsnY;
 
     arrived = 0;
-    stepLen = data_ov091_021344e8[mVariant];
+    stepLen = sRotateUpdownLiftStepLengths[mVariant];
     prevIndex = mWaypointIndex - 1;
     if (prevIndex < 0)
         prevIndex = 9;
@@ -437,13 +434,13 @@ int daObjRotateUpdownLift_c::Behavior()
             mPitchStep = 0;
     }
 
-    func_ov091_02131340();
+    WriteModelMatrix();
 
     {
         int isHs = actorID;
         isHs = (isHs == 0x1e);
         if (isHs == 0) {
-            func_ov091_02131160();
+            UpdateShadowAndClip();
             mMeshCollider.SetClipRadius(0x150000);
             mMeshCollider.SetClipOffsetY(0x1000);
             if (IsClsnInRange(0x150000, 0x1000) != 0)
@@ -457,7 +454,6 @@ int daObjRotateUpdownLift_c::Behavior()
     return 1;
 }
 
-// 0x021318f0 (0x2b4)
 int daObjRotateUpdownLift_c::InitResources()
 {
     Vector3 spawnAt;
@@ -481,7 +477,7 @@ int daObjRotateUpdownLift_c::InitResources()
 
     mVariant = 0;
     {
-        if (IsActorID(this, 0x1e))
+        if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
             mVariant = 2;
         else if (gCurrentSublevel == 7)
             mVariant = 1;
@@ -503,16 +499,16 @@ int daObjRotateUpdownLift_c::InitResources()
     mPos.z = placed.z;
 
     variant = mVariant;
-    bmd = dExtSimpleModel_c::LoadFile(*data_ov091_02134c30[variant].file);
+    bmd = dExtSimpleModel_c::LoadFile(*sRotateUpdownLiftFiles[variant].file);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    func_ov091_02131340();
+    WriteModelMatrix();
     UpdateClsnPosAndRot();
 
     variant = mVariant;
-    kcl = dBgW_Kc::LoadFile(*data_ov091_02134c34[variant].file);
+    kcl = dBgW_Kc::LoadFile(*sRotateUpdownLiftCollisionColumn[variant].file);
     mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y,
-                          *(data_ov091_02134c38[variant].clps));
+                          *(sRotateUpdownLiftClpsColumn[variant].clps));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
     {
@@ -535,12 +531,10 @@ int daObjRotateUpdownLift_c::InitResources()
     return 1;
 }
 
-// 0x02131ba4 (0x38)
 daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_HS_UPDOWN_LIFT() {
     return new daObjRotateUpdownLift_c();
 }
 
-// 0x02131bdc (0x38)
 daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_UPDOWN_LIFT() {
     return new daObjRotateUpdownLift_c();
 }
@@ -548,7 +542,7 @@ daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_UPDOWN_LIFT() {
 /* The four resource handles (model files 0x493/0x61f, collision files
  * 0x494/0x620), in the retail initializer's construction order: mwcc emits
  * __sinit_d_a_obj_rotate_updown_lift.cpp from these definitions. No
- * function uses them directly; the UpdownFileRow table data_ov091_02134c30
+ * function uses them directly; the UpdownFileRow table sRotateUpdownLiftFiles
  * points at them. */
 ModelFile gObjUpdnliftModelFile(ASSET_OBJ_UPDNLIFT_BMD);
 ClsnFile gObjUpdnliftCollisionFile(ASSET_OBJ_UPDNLIFT_KCL);

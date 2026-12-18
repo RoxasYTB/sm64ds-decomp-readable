@@ -10,10 +10,10 @@
 /* daKrpa_c is the ROM's own RTTI name for this class (this tree once coined it
  * FlameChomp): the typeinfo at ov070
  * 0x02123340 names dActor_c as the sole base at offset 0, and the class's
- * vtable at 0x02123370 (31 slots, same count as dActor_c's) is what pairs it
+ * vtable (31 slots, same count as dActor_c's) is what pairs it
  * to daKrpa_c_classInit (historical aliases daKrpa_c_Spawn and
  * FlameChomp_Spawn). ov070 is mixed FLY_GUY/AMP/FLAME_CHOMP/FLAME_CHOMP_FIRE;
- * the debug table at 0x0208f8f8 names KERONPA (270), which overlay_actors.md
+ * the debug table names KERONPA (270), which overlay_actors.md
  * maps to FLAME_CHOMP. AMP is 266 / BIRIKYU / daBrq_c; flame-chomp fire is
  * 271 / KERONPA_FIRE / daKpFr_c.
  *

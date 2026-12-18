@@ -17,13 +17,13 @@ struct Vector3_16 {
 #include "fListNode.h"
 #endif
 
-/* The base of every enemy and object class, 0x020100dc..0x020113e4.
+/* The base of every enemy and object class.
  *
  * The chain is fBase_c -> dBase_c -> dActor_c; fBase_c takes 0x00..0x4f, so this
  * class's own fields start at 0x50.
  *
  * DO NOT REORDER THE VIRTUALS. Slot index follows declaration order, and
- * _ZTV8dActor_c (0x0208e3a4) is 31 slots: ten overrides of the eighteen
+ * _ZTV8dActor_c is 31 slots: ten overrides of the eighteen
  * inherited, the destructor at 16/17, and thirteen new ones at 18..30.
  *
  * THE DESTRUCTOR IS DECLARED FIRST ON PURPOSE. CW emits the vtable into the TU
@@ -135,11 +135,11 @@ struct dActor_c : dBase_c {
        unnaming one, renumbers them all, so a change here must be paid for
        elsewhere in this header.
 
-       Still unnamed although d_actor.cpp names them: func_0200fccc's
+       Still unnamed although d_actor.cpp names them: SpawnGroundPuffHere's
        `doRaycast`, the dExtShadowModel_c & `shadow` of DropShadowScaleXYZ and
        DropShadowRadHeight, and the parameters of SetRanges,
-       IsTooFarAwayFromPlayer, Earthquake, func_02010844, func_020105cc,
-       func_0200fa04, func_0200fa8c and func_0200fc44. Naming them would put
+       IsTooFarAwayFromPlayer, Earthquake, GetPitchAlongHeading, PlayLandingSound,
+       SpawnBossLandingDust, SpawnBossLandingDustHere and SpawnGroundPuff. Naming them would put
        every consumer's @NNN above the ROM's; what the original header did
        differently is not known. */
 
@@ -211,9 +211,9 @@ struct dActor_c : dBase_c {
     int BumpedUnderneathByPlayer(daPly_c &player);
     int  GetSubtraction(short a, short b);
     /* The ground normal projected onto the heading, against its y. */
-    s16 func_02010844(Vector3 *, s16);
+    s16 GetPitchAlongHeading(Vector3 *, s16);
 
-    /* Rebuilds the scratch matrix at 0x020a0e68 from the carrying player's hand
+    /* Rebuilds the scratch matrix from the carrying player's hand
        transform, writes this actor's own position out of it, and returns it. */
     Matrix4x3 *UpdateCarry(daPly_c &player, const Vector3 &vec);
 
@@ -231,15 +231,15 @@ struct dActor_c : dBase_c {
     void MakeVanishLuigiWork(dCc_c &clsn);
     int JumpedOnByPlayer(dCc_c &clsn, daPly_c &player);
     /* The landing thump's sound: 0xa for 0x380, 9 for 0x40. */
-    void func_020105cc(u32);
+    void PlayLandingSound(u32);
     void UpdatePos(dCc_c *clsn);
     void UpdatePosWithOnlySpeed(dCc_c *clsn);
     /* MakeVanishLuigiWork again, taking the cylinder by pointer; the ROM keeps
        both copies. */
-    void func_0200f760(dCc_c *clsn);
+    void MakeVanishLuigiWorkByPtr(dCc_c *clsn);
     /* The player behind the cylinder's last hit, if that hit carried hitFlags
        0x1000 and the player then grabbed this actor; otherwise null. */
-    daPly_c *func_02010304(dCc_c *clsn);
+    daPly_c *GetGrabbingPlayer(dCc_c *clsn);
     /* Clamps each axis of mPos to the world bounds, +-32000.0. */
     void ClampPosToWorldBounds();
 
@@ -248,8 +248,8 @@ struct dActor_c : dBase_c {
        calls it.
 
        NOT A TYPO: each landing-dust wrapper calls the OTHER name's worker.
-       HugeLandingDust (0x0200fb4c) calls LandingDustAt and LandingDust
-       (0x0200fc0c) calls HugeLandingDustAt -- verified against both bl targets.
+       HugeLandingDust calls LandingDustAt and LandingDust
+       calls HugeLandingDustAt -- verified against both bl targets.
        One side of each pair carries the wrong adjective; these are imported
        names and nothing in the bytes says which side. Deliberately not renamed. */
     void PoofDust();
@@ -263,14 +263,14 @@ struct dActor_c : dBase_c {
     void HugeLandingDustAt(Vector3 &pos, bool doRaycast);  /* particle 0xb2 */
     void LandingDustAt(Vector3 &pos, bool doRaycast);      /* particle 0xb1 */
     /* The boss landing-dust worker and its no-argument wrapper. */
-    void *func_0200fa04(Vector3 *, int);
-    void func_0200fa8c(int);
-    /* func_0200fc44 (particle 0xb3) at this actor's position. The flag stays
+    void *SpawnBossLandingDust(Vector3 *, int);
+    void SpawnBossLandingDustHere(int);
+    /* SpawnGroundPuff (particle 0xb3) at this actor's position. The flag stays
        int: every caller passes a constant and the body forwards it unmasked. */
-    int func_0200fccc(int);
-    /* The worker behind func_0200fccc; pos is moved onto the ground and raised
+    int SpawnGroundPuffHere(int);
+    /* The worker behind SpawnGroundPuffHere; pos is moved onto the ground and raised
        25.0. The flag stays int for the same reason. */
-    int func_0200fc44(Vector3 *, int);
+    int SpawnGroundPuff(Vector3 *, int);
 
     /* The death table: actors already killed, so they do not respawn. All three
        key off mDeathTableID. */
@@ -293,7 +293,7 @@ struct dActor_c : dBase_c {
     static dActor_c *FindWithID(u32 id);
 
     /* Star tracking. A star marker is the on-screen glint showing where an
-       uncollected star will appear; STAR_MARKERS (0x0209f40c) holds twelve.
+       uncollected star will appear; STAR_MARKERS holds twelve.
        TrackStar claims the first free slot and returns its index, or -1.
        howToSpawnStar is u8 and the symbol must say so -- declared u32 the body
        picks up an extra `and #0xff` and misses. */

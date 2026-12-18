@@ -17,7 +17,7 @@ struct dExtModel_c;
  * produce _ZN13SharedFilePtr7ReleaseEv the ordinary way.
  *
  * The layout comes from the class's own translation unit, src/SharedFilePtr.cpp:
- * every member defined there reads it. func_02017e0c stores the FAT file ID with a
+ * every member defined there reads it. InitHandle stores the FAT file ID with a
  * halfword store and clears the reference count with a byte store; Load caches the
  * buffer in the word at +4; LoadFile counts holders in the byte at +2; Release frees
  * the buffer when that count reaches zero. Eight bytes, word-aligned.
@@ -25,7 +25,7 @@ struct dExtModel_c;
  * A handle is constructed with the overlay-0 file ID and destroyed by publishing
  * its file ID, and in the ROM every handle is one of the derived kinds below.
  * The base constructor and destructor are only ever entered from a derived one: the ROM
- * keeps their base-object variants (C2 0x02017e48, D2 0x02017e34) and no caller
+ * keeps their base-object variants (C2, D2) and no caller
  * outside this unit reaches them.
  */
 struct SharedFilePtr {
@@ -50,11 +50,10 @@ struct SharedFilePtr {
        went unnoticed. A return type is not part of an Itanium mangled name,
        so this changes no symbol. */
     void *Load();
-    /* Address-named. */
-    void func_02017e0c(unsigned int);
-    void func_02017c24();
-    int func_020179b4(dExtModel_c *, int);
-    void *func_0201787c();
+    void InitHandle(unsigned int);
+    void FreeFile();
+    int SetModelFileOf(dExtModel_c *, int);
+    void *LoadBmdRebased();
 };
 
 typedef char SharedFilePtr_size_must_be_0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -1];
@@ -67,47 +66,47 @@ typedef char SharedFilePtr_size_must_be_0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -
  *   - each kind's complete-object constructor (C1) and destructor (D1) is called
  *     by the static initializers and cleanup of the files that hold one, and
  *     each enters SharedFilePtr's C2 / D2;
- *   - ModelFile alone also keeps its base-object variants (C2 0x02017ae4,
- *     D2 0x02017a9c), and the only callers of those are ModelFileA's and
+ *   - ModelFile alone also keeps its base-object variants (C2
+ *     and D2), and the only callers of those are ModelFileA's and
  *     ModelFileB's C1 / D1: both derive from ModelFile.
  *
  * mwcc emits all four variants of every constructor and destructor defined in
  * src/SharedFilePtr.cpp; the variants the cartridge does not carry are recorded
  * as deadstripped compiler output in its manifest. */
 
-/* A KCL collision file: C1 0x02017b4c, D1 0x02017b34. */
+/* A KCL collision file: C1, D1. */
 struct ClsnFile : SharedFilePtr {
     ClsnFile(unsigned int);
     ~ClsnFile();
 };
 
-/* A BMD model file: C1 0x02017acc, C2 0x02017ae4, D1 0x02017ab4, D2 0x02017a9c. */
+/* A BMD model file: C1, C2, D1, D2. */
 struct ModelFile : SharedFilePtr {
     ModelFile(unsigned int);
     ~ModelFile();
 };
 
 /* A BMD model file the minigames hand to a dExtModel_c through
-   SharedFilePtr::func_020179b4: C1 0x02017a24, D1 0x02017a0c. */
+   SharedFilePtr::SetModelFileOf: C1, D1. */
 struct ModelFileA : ModelFile {
     ModelFileA(unsigned int);
     ~ModelFileA();
 };
 
-/* A BCA animation file: C1 0x0201799c, D1 0x02017984. */
+/* A BCA animation file: C1, D1. */
 struct AnimFile : SharedFilePtr {
     AnimFile(unsigned int);
     ~AnimFile();
 };
 
-/* A BTP texture-sequence file: C1 0x02017934, D1 0x0201791c. */
+/* A BTP texture-sequence file: C1, D1. */
 struct TexSeqFile : SharedFilePtr {
     TexSeqFile(unsigned int);
     ~TexSeqFile();
 };
 
 /* A BMD file read for its textures and rebased through
-   SharedFilePtr::func_0201787c: C1 0x020178cc, D1 0x020178b4. */
+   SharedFilePtr::LoadBmdRebased: C1, D1. */
 struct ModelFileB : ModelFile {
     ModelFileB(unsigned int);
     ~ModelFileB();

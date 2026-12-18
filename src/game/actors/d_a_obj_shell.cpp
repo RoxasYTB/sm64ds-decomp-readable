@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov064/daObjShell_c.
- * 8 function(s), .text 0x0211a930..0x0211adb0.
+ * 8 function(s).
  *
  * The giant clams of Jolly Roger Bay and the sunken ship (profile OBJ_SHELL).
  * A clam idles shut; once its state timer passes 150 frames and the player is
@@ -9,17 +9,17 @@
  * anything it touches carrying the player's actor ID is hurt for 2.
  *
  * What the cartridge proves:
- *   _ZTS  ov064 0x0211c594  "12daObjShell_c"
- *   _ZTI  ov064 0x0211c588  __si_class_type_info; one direct base, dActor_c
- *                           at arm9:0x0208e390, at offset zero
- *   _ZTV  ov064 0x0211c5c8  the address point; 31 slots, the same extent as
+ *   _ZTS  "12daObjShell_c"
+ *   _ZTI  __si_class_type_info; one direct base, dActor_c
+ *                           at offset zero
+ *   _ZTV  the address point; 31 slots, the same extent as
  *                           dActor_c, with 0, 3, 6, 9, 16 and 17 overridden
- *   profile ov064 0x0211c5a4  g_profile_OBJ_SHELL, whose factory word is
- *                           daObjShell_c_classInit at 0x0211ad70
+ *   profile  g_profile_OBJ_SHELL, whose factory word is
+ *                           daObjShell_c_classInit
  *   size  0x174             the literal the factory hands operator new
  * The RTTI name is the ROM's own; no class name here is coined.
  *
- * The TU is the contiguous run 0x0211a930..0x0211adb0 ending this overlay's
+ * The TU is the contiguous run that ends this overlay's
  * .text: daObjTbox_c stops on its left edge, and every function inside is a
  * daObjShell_c member, its factory or its own unnamed helper.
  *
@@ -30,9 +30,9 @@
  * first and emits no D2 body.
  *
  * What stays:
- * - func_0201267c is still a linker name; it is the positional-sound entry
+ * - PlayBank3SoundAt is still a linker name; it is the positional-sound entry
  *   point both state transitions use.
- * - the three file handles at 0x0211c9bc/0x0211c9c4/0x0211c9cc are defined at
+ * - the three file handles are defined at
  *   the end of this file. Their constructors are not written out here.
  * - Behavior's hurtFrom is an int[3] handed to Hurt as a Vector3. Declaring
  *   it as a Vector3 in the frame struct changes the codegen.
@@ -63,13 +63,13 @@ enum { STATE_SHUT = 0, STATE_LUNGE = 1 };
  * idle animation. InitResources loads all three, CleanupResources releases
  * them, and Behavior swaps between the two animations. Defined at the end
  * of this file so the constructors do not enter .text. */
-extern AnimFile data_ov064_0211c9bc;
-extern ModelFile data_ov064_0211c9c4;
-extern AnimFile data_ov064_0211c9cc;
+extern AnimFile gObjShellCloseAnimationFile;
+extern ModelFile gObjShellModelFile;
+extern AnimFile gObjShellOpenAnimationFile;
 
 /* Reconstructed source-style name: the cartridge proves daObjShell_c through
  * RTTI, allocation size and vtable identity, and the OBJ_SHELL profile at
- * 0x0211c5a4 takes this function's address as its factory slot; later EAD
+ * g_profile_OBJ_SHELL takes this function's address as its factory slot; later EAD
  * lineage supplies the classInit spelling. The exact original spelling is not
  * preserved. Historical alias: Clam_Spawn.
  *
@@ -91,14 +91,14 @@ daObjShell_c *daObjShell_c_classInit() {
 }
 
 /* Both animations are loaded, then the model; the clam starts on the idle
- * animation at 0x0211c9bc. The cylinder is 0x64000 in both radius and height.
+ * animation. The cylinder is 0x64000 in both radius and height.
  */
 int daObjShell_c::InitResources() {
-    dExtFrameCtrl_c::LoadFile(data_ov064_0211c9cc);
-    dExtFrameCtrl_c::LoadFile(data_ov064_0211c9bc);
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov064_0211c9c4);
+    dExtFrameCtrl_c::LoadFile(gObjShellOpenAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gObjShellCloseAnimationFile);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gObjShellModelFile);
     mAnmModel.SetFile(modelFile, 1, -1);
-    mAnmModel.SetAnim((BCA_File *)data_ov064_0211c9bc.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200004, 0);
     UpdateModelTransform();
     mState = STATE_SHUT;
@@ -129,7 +129,7 @@ int daObjShell_c::Behavior() {
     switch (mState) {
     case STATE_SHUT:
         if (mAnmModel.WillHitFrame(0x19)) {
-            func_0201267c(0x27, &mCamSpacePos);
+            PlayBank3SoundAt(0x27, &mCamSpacePos);
             Vector3 shutPuff = mPos;
             shutPuff.y += 0x32000;
             Particle::System::NewSimple(kPtclClamShut, shutPuff.x, shutPuff.y, shutPuff.z);
@@ -138,13 +138,13 @@ int daObjShell_c::Behavior() {
             mdCcAc_c.flags &= ~1;
         } else {
             if (mStateTimer > 150 && DistToCPlayer() < 0x1f4000) {
-                func_0201267c(0x26, &mCamSpacePos);
+                PlayBank3SoundAt(0x26, &mCamSpacePos);
                 Vector3 lungePuff = mPos;
                 lungePuff.y += 0x32000;
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);
                 mStateTimer = 0;
                 mState = STATE_LUNGE;
-                mAnmModel.SetAnim((BCA_File *)data_ov064_0211c9cc.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             } else {
                 if (mShutTimer != 0)
                     mShutTimer--;
@@ -154,7 +154,7 @@ int daObjShell_c::Behavior() {
     case STATE_LUNGE:
         if (mStateTimer > 150) {
             mState = STATE_SHUT;
-            mAnmModel.SetAnim((BCA_File *)data_ov064_0211c9bc.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mStateTimer = 0;
         } else {
             if (!mAnmModel.WillHitFrame(8)) {
@@ -196,9 +196,9 @@ int daObjShell_c::Render() {
  * is model-first, which is the ROM's and is reproduced verbatim.
  */
 int daObjShell_c::CleanupResources() {
-    data_ov064_0211c9c4.Release();
-    data_ov064_0211c9cc.Release();
-    data_ov064_0211c9bc.Release();
+    gObjShellModelFile.Release();
+    gObjShellOpenAnimationFile.Release();
+    gObjShellCloseAnimationFile.Release();
     return 1;
 }
 
@@ -213,7 +213,7 @@ void daObjShell_c::UpdateModelTransform() {
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* The destructors (D0 0x0211a968, D1 0x0211a930) are not written here on
+/* The destructors are not written here on
  * purpose. The inline `~daObjShell_c() {}` in the header is
  * the whole source of both variants: from an inline body mwccarm emits D1 and
  * then D0 -- the cartridge's own order -- and no leaf D2. Written out of line
@@ -229,6 +229,6 @@ void daObjShell_c::UpdateModelTransform() {
 
 /* Source order is construction order: model 1164, lunge anim 1166, idle anim
  * 1165. Registration nodes are compiler temps. */
-ModelFile data_ov064_0211c9c4(ASSET_OBJ_SHELL_BMD);
-AnimFile data_ov064_0211c9cc(ASSET_OBJ_SHELL_OPEN_BCA);
-AnimFile data_ov064_0211c9bc(ASSET_OBJ_SHELL_CLOSE_BCA);
+ModelFile gObjShellModelFile(ASSET_OBJ_SHELL_BMD);
+AnimFile gObjShellOpenAnimationFile(ASSET_OBJ_SHELL_OPEN_BCA);
+AnimFile gObjShellCloseAnimationFile(ASSET_OBJ_SHELL_CLOSE_BCA);

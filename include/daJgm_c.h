@@ -24,7 +24,7 @@ typedef char DaJgmStateHandlers_size_must_be_0x10[
 /* Lakitu (JUGEM 265) -- ov077/daJgm_c.
  *
  * ov077 is mixed (HEAVE_HO 238 / SPINY 260 / LAKITU 265). RTTI
- * ov077:0x02127830 names daJgm_c; the debug table names JUGEM.
+ * ov077 names daJgm_c; the debug table names JUGEM.
  * Direct base is dActor_c. Not daC_Jugem_c (C_JUGEM 235, ov085).
  *
  * Factory allocates 0x420. Member NAMES below are from this TU's

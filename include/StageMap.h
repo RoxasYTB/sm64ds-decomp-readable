@@ -5,6 +5,7 @@
  * LVL_Overlay.h; these are the same widths, for the stage-map translation
  * units, which are C. */
 #include "types.h"
+#include "Sublevel.h"
 
 struct CLPS_Block;
 
@@ -20,6 +21,30 @@ typedef struct ObjSubTable {
     u8 pad[2];          /* 0x02 */
     void *entries;      /* 0x04 */
 } ObjSubTable;
+
+/* Low 5 bits of categoryAndStar: which loader of sObjectLoaders reads the
+ * entries (LevelObjects.cpp). */
+enum LevelObjCategory {
+    LVL_OBJ_STANDARD = 0,
+    LVL_OBJ_ENTRANCE,
+    LVL_OBJ_PATH_NODE,
+    LVL_OBJ_PATH,
+    LVL_OBJ_VIEW,
+    LVL_OBJ_SIMPLE,
+    LVL_OBJ_TELEPORT_SOURCE,
+    LVL_OBJ_TELEPORT_DEST,
+    LVL_OBJ_FOG,
+    LVL_OBJ_DOOR,
+    LVL_OBJ_EXIT,
+    LVL_OBJ_MINIMAP_TILE,
+    LVL_OBJ_MINIMAP_SCALE,
+    LVL_OBJ_UNUSED_13,
+    LVL_OBJ_STAR_CAMERA
+};
+
+/* Top 3 bits of categoryAndStar: the sub-table loads only when it matches
+ * the current star (0 = every star). */
+#define LVL_OBJ_STAR(star) ((star) << 5)
 
 typedef struct SimpleEntry {
     u16 raw; /* 0x00 */
@@ -60,6 +85,8 @@ typedef struct ExitEntry {
     s16 z;       /* 0x04 */
     s16 rotX;    /* 0x06 */
     s16 rotY;    /* 0x08 */
+    /* The warp: destination sublevel, destination entrance, return entrance
+     * (0xff none), trigger size (see LVL_Overlay::ExitEntry). */
     u8 param[4]; /* 0x0a */
 } ExitEntry;
 

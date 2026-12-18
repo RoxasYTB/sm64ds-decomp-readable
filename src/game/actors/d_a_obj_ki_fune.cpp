@@ -1,14 +1,14 @@
 //cpp
 /* What stays:
  * - FX_SinCosTable_ is the sine table. gCurrentStarId is the star index.
- * - data_ov016_021136dc, 021136e4 and 021149d4 are the file and CLPS
+ * - sKiFuneCollisionFiles, 021136e4 and 021149d4 are the file and CLPS
  *   tables, indexed by mModelIndex.
  * - UpdateModelMatrix is a coined name; the ROM records none.
  *
  * daObjKi_Fune_c, the Jolly Roger Bay ship (KI_FUNE / KI_FUNE_UP).
- * ov016 .text 0x0211260c..0x02112a00. Actor 0x39 is the rocking hull;
+ * ov016. Actor 0x39 is the rocking hull;
  * the other index is the still hull, and the two never coexist.
- * D1 is 0x0211260c and D0 is 0x02112650, both from the inline
+ * D1 is daObjKi_Fune_c::~daObjKi_Fune_c and D0 is daObjKi_Fune_c::~daObjKi_Fune_c, both from the inline
  * destructor in daObjKi_Fune_c.h. InitResources is the key function.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -26,18 +26,23 @@ enum d_a_obj_ki_fune_AssetId {
 #include "dBgW.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_ki_fune_ActorId {
+    ACTOR_KI_FUNE_UP = 57,
+};
+
 /* local extern: no shared header declares these. */
 extern "C" {
 
 extern unsigned char gCurrentStarId;
 }
 extern int IsStarCollected(int a, int b);
-extern SharedFilePtr *const data_ov016_021136e4[2];
-extern SharedFilePtr *const data_ov016_021136dc[2];
+extern SharedFilePtr *const sKiFuneModelFiles[2];
+extern SharedFilePtr *const sKiFuneCollisionFiles[2];
 
 /* Actor 0x39 is the rocking hull, which uses model/collision index 0. */
 static inline int IsRockingHull(daObjKi_Fune_c *ship) {
-    return ship->actorID == 0x39;
+    return ship->actorID == ACTOR_KI_FUNE_UP;
 }
 
 daObjKi_Fune_c *daObjKi_Fune_c_classInit_KI_FUNE() {
@@ -51,20 +56,20 @@ daObjKi_Fune_c *daObjKi_Fune_c_classInit_KI_FUNE_UP() {
 int daObjKi_Fune_c::InitResources() {
     void *clpsBlocks[2];
     unsigned int idx;
-    clpsBlocks[0] = data_ov016_021149d4[0];
-    clpsBlocks[1] = data_ov016_021149d4[1];
+    clpsBlocks[0] = sKiFuneClpsBlocks[0];
+    clpsBlocks[1] = sKiFuneClpsBlocks[1];
     if (IsRockingHull(this))
         mModelIndex = 0;
     else
         mModelIndex = 1;
     idx = mModelIndex;
-    SharedFilePtr *modelFile = data_ov016_021136e4[idx];
+    SharedFilePtr *modelFile = sKiFuneModelFiles[idx];
     BMD_File *model = dExtSimpleModel_c::LoadFile(*modelFile);
     mModel.SetFile(model, 1, -1);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     idx = mModelIndex;
-    SharedFilePtr *collisionFile = data_ov016_021136dc[idx];
+    SharedFilePtr *collisionFile = sKiFuneCollisionFiles[idx];
     KCL_File *collision = dBgW_Kc::LoadFile(*collisionFile);
     CLPS_Block *clps = (CLPS_Block *)clpsBlocks[idx];
     mMeshCollider.SetFile(collision, mClsnMat, 0x1000, mAngle.y, *clps);
@@ -108,8 +113,8 @@ int daObjKi_Fune_c::Render() {
 int daObjKi_Fune_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov016_021136e4[mModelIndex]->Release();
-    data_ov016_021136dc[mModelIndex]->Release();
+    sKiFuneModelFiles[mModelIndex]->Release();
+    sKiFuneCollisionFiles[mModelIndex]->Release();
     return 1;
 }
 
@@ -129,18 +134,18 @@ ClsnFile gKiFuneDownACollisionFile(ASSET_KI_FUNE_DOWN_A_KCL);
 /* Collision-property blocks, one per hull: the 'CLPS' tag, the 8-byte
  * stride header with one entry, then the default entries. */
 
-extern struct CLPS_Block data_ov016_02113c4c;
-extern struct CLPS_Block data_ov016_02113c6c;
+extern struct CLPS_Block sObjKiFuneClps1;
+extern struct CLPS_Block sObjKiFuneClps0;
 
-void *data_ov016_021149d4[2] = {
-    &data_ov016_02113c6c,
-    &data_ov016_02113c4c,
+void *sKiFuneClpsBlocks[2] = {
+    &sObjKiFuneClps0,
+    &sObjKiFuneClps1,
 };
-extern SharedFilePtr *const data_ov016_021136e4[2] = {
+extern SharedFilePtr *const sKiFuneModelFiles[2] = {
     &gKiFuneUpModelFile,
     &gKiFuneDownAModelFile,
 };
-extern SharedFilePtr *const data_ov016_021136dc[2] = {
+extern SharedFilePtr *const sKiFuneCollisionFiles[2] = {
     &gKiFuneUpCollisionFile,
     &gKiFuneDownACollisionFile,
 };

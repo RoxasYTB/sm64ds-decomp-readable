@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_02073534",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0207/func_02073534.cpp",
-  "promoted_source": "src/unnamed/arm9/0207/func_02073534.cpp",
+  "source": "src/system/runtime/cxx/DestroyPartialArray.cpp",
+  "promoted_source": "src/system/runtime/cxx/DestroyPartialArray.cpp",
   "status": "text-verified",
   "boundary_confidence": "high",
   "boundary_evidence": [
@@ -29,7 +29,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_02073534",
+      "symbol": "DestroyPartialArray",
       "address": "0x02073534",
       "size": "0x00000068",
       "legacy_source": "src/func_02073534.c",
@@ -41,7 +41,7 @@
   "bss": [],
   "exception": [
     {
-      "symbol": "@ET@func_02073534",
+      "symbol": "@ET@DestroyPartialArray",
       "address": "0x02073794",
       "size": "0x14",
       "evidence": "compiler-emitted exception frame record for this function's single try; STB_LOCAL STT_OBJECT at offset 0 of the object's only .exception section, and the 20 bytes are identical to the cartridge with no relocation slots at all"
@@ -49,7 +49,7 @@
   ],
   "exceptix": [
     {
-      "symbol": "@EX@func_02073534",
+      "symbol": "@EX@DestroyPartialArray",
       "address": "0x020739b8",
       "size": "0xc",
       "evidence": "compiler-emitted unwind index entry: function pointer, length 0x68, frame pointer. The middle word is the literal 0x00000068 on both sides, which is the cartridge declaring this function's length; the two pointer words are relocation slots and both resolve"
@@ -58,7 +58,7 @@
   "compiler_only_output": [],
   "notes": [
     "PRODUCTION MODE IS DELIBERATELY ABSENT, and that is the honest state of this entry. tools/rombuild.py intact_tu_policies admits an intact-object TU only on a scratch-data-verified ordinary link that proves every claimed range, all modules and the full ROM. That proof cannot be produced anywhere the dsd delink step aborts, which is every worktree tried so far ('function Div could not be analyzed: IllegalIns { address: 200407e, ins: Thumb(Ins { code: ede6, op: BlxI }) }'). Requesting the intact-object path without it is a hard BuildError, so this entry records the measured shape and does not request the path. config/arm9/delinks.txt therefore claims only the .text range, which is exactly what the build produces.",
-    "WHAT THE BUILD DOES TODAY. src/unnamed/arm9/0207/func_02073534.cpp is enrolled as an ordinary single-function source, so tools/objisolate.py takes the one selected symbol and drops the two unwind sections to size 0. The cartridge's copies of those 32 bytes come from the dsd gap objects, as they did before this file existed. Nothing in this entry changes a ROM byte.",
+    "WHAT THE BUILD DOES TODAY. src/system/runtime/cxx/DestroyPartialArray.cpp is enrolled as an ordinary single-function source, so tools/objisolate.py takes the one selected symbol and drops the two unwind sections to size 0. The cartridge's copies of those 32 bytes come from the dsd gap objects, as they did before this file existed. Nothing in this entry changes a ROM byte.",
     "This is the third entry in the manifest to claim any of arm9's 636 bytes of retail .exceptix, after arm9/__cxa_vec_cleanup and arm9/func_02073300."
   ],
   "relocations": [
@@ -67,7 +67,7 @@
       "source": "0x020739b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "func_02073534",
+      "symbol": "DestroyPartialArray",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02073534"
@@ -77,7 +77,7 @@
       "source": "0x020739c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "@ET@func_02073534",
+      "symbol": "@ET@DestroyPartialArray",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02073794"

@@ -22,7 +22,7 @@
    so mwcc emits __sinit_d_bg_w_kc_mbg.cpp to construct it and register
    ~dBgCh_Lin() (was the handwritten __sinit_0207501c). dBgW_KcMbgSclY
    borrows it by this address name. */
-dBgCh_Lin data_020a0d0c;
+dBgCh_Lin gKcMbgScratchLine;
 
 dBgW_KcMbg::dBgW_KcMbg() {}
 
@@ -207,13 +207,13 @@ int dBgW_KcMbg::DetectClsn(dBgCh_Gnd &ray) {
 
     WorldToLocalPosition(probePos, localStart);
     WorldToLocalPosition(lineEnd, localEnd);
-    data_020a0d0c.SetObjAndLine(localStart, localEnd, 0);
-    (dBgCh &)data_020a0d0c = ray;
+    gKcMbgScratchLine.SetObjAndLine(localStart, localEnd, 0);
+    (dBgCh &)gKcMbgScratchLine = ray;
 
-    int hit = dBgW_Kc::DetectClsn(data_020a0d0c);
+    int hit = dBgW_Kc::DetectClsn(gKcMbgScratchLine);
     if (hit != 0) {
-        LocalToWorldPosition(data_020a0d0c.lineEnd, worldPos);
-        (dBgPi &)ray = (data_020a0d0c);
+        LocalToWorldPosition(gKcMbgScratchLine.lineEnd, worldPos);
+        (dBgPi &)ray = (gKcMbgScratchLine);
         ray.clsnY = worldPos.y;
         ray.hasClsn = 1;
     }
@@ -280,18 +280,18 @@ int dBgW_KcMbg::DetectClsn(dBgCh_Lin &ray) {
     WorldToLocalPosition(ray.lineEnd, end);
 
     u8 hadClsn = ray.hasClsn;
-    data_020a0d0c.SetObjAndLine(start, end, 0);
+    gKcMbgScratchLine.SetObjAndLine(start, end, 0);
     if (hadClsn != 0)
-        data_020a0d0c.hasClsn = 1;
-    (dBgCh &)data_020a0d0c = ray;
+        gKcMbgScratchLine.hasClsn = 1;
+    (dBgCh &)gKcMbgScratchLine = ray;
 
-    int hit = dBgW_Kc::DetectClsn(data_020a0d0c);
+    int hit = dBgW_Kc::DetectClsn(gKcMbgScratchLine);
     if (hit != 0) {
-        fx32 distance = data_020a0d0c.clsnDist;
-        LocalToWorldPosition(data_020a0d0c.lineEnd, worldPos);
+        fx32 distance = gKcMbgScratchLine.clsnDist;
+        LocalToWorldPosition(gKcMbgScratchLine.lineEnd, worldPos);
         ray.SetClsnPos(worldPos);
         ray.clsnDist = distance;
-        (dBgPi &)ray = data_020a0d0c;
+        (dBgPi &)ray = gKcMbgScratchLine;
         ray.hasClsn = 1;
     }
     return hit;

@@ -1,15 +1,15 @@
 //cpp
-/* cstd tail -- MSL runtime helpers, 0x0206dab4..0x0206ece0.
+/* cstd tail -- MSL runtime helpers.
  * __builtin_trap through __pformatter. The five CP15 coprocessor functions
  * ahead of this run live in src/engine/cp15/CP154.cpp. */
-/* leftovers: float2str..long2str (0x0206ece0..0x0206fd6c) stay one-function
+/* leftovers: float2str..long2str stay one-function
  * sources. They match under -lang c++, but enrolling them is unresolvable:
- * float2str calls func_01ff9e2c and double2hex calls _deq, both inner
+ * float2str calls _dls and double2hex calls _deq, both inner
  * addresses of the enrolled itcm asm blob func_01ff97d8.o, which exports only
  * its outer symbol. A TU claims one contiguous .text span, so those two walls
  * stop the absorb before round_decimal/longlong2str/long2str as well.
  * parse_format is C-only under -lang c++ and stays a one-function source;
- * cstd6 (0x02070348..0x020707a4) sits beyond it. Whole-function asm is
+ * cstd6 sits beyond it. Whole-function asm is
  * emitted in source order; compiled bodies are too, under a
  * per-function defer_codegen off. */
 #include "types.h"
@@ -24,7 +24,7 @@ extern "C" {
 // HAND-ASM PRIMITIVE: `swp` atomic swap has no C equivalent under mwccarm, so asm is the source.
 // Store value to *lock and return the word it held. The isdoverlay table
 // edits (_ISDbgLib_UnregistOverlayInfo, _ISDbgLib_RegistOverlayInfo) spin on it with 0x80 to take a lock.
-asm u32 func_0206dab4(u32 value, void *lock) { swp r0, r0, [r1]; bx lr }
+asm u32 AtomicSwap(u32 value, void *lock) { swp r0, r0, [r1]; bx lr }
 }
 
 #pragma push
@@ -54,8 +54,8 @@ extern void (*__console_exit)(void);
    abort_exit_arm_eabi.c: run __atexit_funcs newest first inside the
    inlined atexit_funcs_access critical region, call __console_exit once,
    fflush(NULL), then leave through _ExitProcess (the runtime's tail call
-   to the SYS_EXIT semihosting call sys_exit). That file's five globals sit in .bss at
-   0x020a9ec8..0x020a9fd8 in reverse declaration order: __console_exit,
+   to the SYS_EXIT semihosting call sys_exit). That file's five globals sit in .bss
+   in reverse declaration order: __console_exit,
    __stdio_exit, __atexit_curr_func, __aborting, then __atexit_funcs[64]. */
 void __exit(int status)
 {
@@ -131,57 +131,57 @@ typedef union Pair {
     float f;
     struct { int x, y; } w;
 } Pair;
-void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags);
+void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags);
 
 #pragma push
 #pragma defer_codegen off
-float func_0206dc7c(double a, double b, int op) {
+float SoftFp_TrapDoubleFloatResult(double a, double b, int op) {
     Pair u1, u2, out;
     u1.d = a;
     u2.d = b;
-    func_0206de14((int)&out, u1, u2, op);
+    SoftFp_DispatchTrap((int)&out, u1, u2, op);
     return out.f;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-double func_0206dcd4(double a, double b, int op) {
+double SoftFp_TrapDoubleDoubleResult(double a, double b, int op) {
     Pair u1, u2, out;
     u1.d = a;
     u2.d = b;
-    func_0206de14((int)&out, u1, u2, op);
+    SoftFp_DispatchTrap((int)&out, u1, u2, op);
     return out.d;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-float func_0206dd30(float a, float b, int op) {
+float SoftFp_TrapFloatFloatResult(float a, float b, int op) {
     Pair u1, u2, out;
     u1.f = a;
     u2.f = b;
-    func_0206de14((int)&out, u1, u2, op);
+    SoftFp_DispatchTrap((int)&out, u1, u2, op);
     return out.f;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-double func_0206dd7c(double a, int op) {
+double SoftFp_TrapDoubleUnary(double a, int op) {
     Pair u1, out;
     u1.d = a;
-    func_0206de14((int)&out, u1, u1, op);
+    SoftFp_DispatchTrap((int)&out, u1, u1, op);
     return out.d;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-float func_0206ddcc(float a, int op) {
+float SoftFp_TrapFloatUnary(float a, int op) {
     Pair u1, out;
     u1.f = a;
-    func_0206de14((int)&out, u1, u1, op);
+    SoftFp_DispatchTrap((int)&out, u1, u1, op);
     return out.f;
 }
 #pragma pop
@@ -213,11 +213,11 @@ typedef struct FpHandlerTable {
     unsigned int head;
     DispatchFn handler[5];
 } FpHandlerTable;
-extern void *func_02073238(void);
+extern void *SoftFp_GetHandlerTable(void);
 
-void func_0206de14(int a0, Pair p1, Pair p2, unsigned int flags)
+void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
 {
-  FpHandlerTable *table = (FpHandlerTable *) func_02073238();
+  FpHandlerTable *table = (FpHandlerTable *) SoftFp_GetHandlerTable();
   DispatchFn fn;
   if ((flags & 0xc00000) == 0)
   {
@@ -674,7 +674,7 @@ int __StringWrite(void *osc, const char *Buffer, size_t NumChars) {
 
 #pragma push
 #pragma defer_codegen off
-/* __pformatter @ 0x0206e4a4 (arm9, size 0x83c)
+/* __pformatter
  * MSL __pformatter: the printf formatting engine. Walks the format string,
  * hands each %-specifier to parse_format, pulls the matching
  * argument off the va_list, renders it with the long/float/hex-float helpers

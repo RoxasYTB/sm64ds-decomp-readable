@@ -8,7 +8,7 @@
  */
 /* What stays, and why:
  * - dBgW::SetBeforeClsnCallback stores dBgW::UpdatePosAndAngs on the collider.
- * - data_ov046_021115bc is the CLPS block SetFile takes. gScratchMtx is
+ * - sKpa2BgClps is the CLPS block SetFile takes. gScratchMtx is
  *   the scratch matrix both matrix helpers write.
  */
 
@@ -29,7 +29,7 @@ struct CLPS_Block;
 
 extern ModelFile daKpa2Bg_c_ModelFile;
 extern ClsnFile daKpa2Bg_c_ClsnFile;
-extern CLPS_Block data_ov046_021115bc;
+extern CLPS_Block sKpa2BgClps;
 
 int Sound_PlayIfNotActive(int handle, int a, int b, short c);
 
@@ -90,7 +90,7 @@ int daKpa2Bg_c::InitResources() {
     mModel2.SetFile(dExtSimpleModel_c::LoadFile(daKpa2Bg_c_ModelFile), 1, -1);
     UpdateClsnMatrix();
     mMovingMeshCollider2.SetFile(dBgW_Kc::LoadFile(daKpa2Bg_c_ClsnFile), mClsnMat, 0x1000, mAngle.y,
-                                 *(&data_ov046_021115bc));
+                                 *(&sKpa2BgClps));
     mMovingMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMovingMeshCollider2.Enable(this);
     mAngleXSpeed = 0;

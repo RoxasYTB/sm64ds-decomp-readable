@@ -1,63 +1,75 @@
+/* Stage data of level 16, "Desert Land" in the debug stage select (files
+ * data/stage/desert_land/: Shifting Sand Land). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
+/* The level files the record names: model, collision, minimap tiles and
+ * palette, named after their ROM paths. */
+enum {
+    ASSET_DESERT_LAND_ALL_BMD = 0x0713,
+    ASSET_DESERT_LAND_KCL = 0x0711,
+    ASSET_DESERT_LAND_ICG_BIN = 0x0714,
+    ASSET_DESERT_LAND_ICL_BIN = 0x0715,
+};
+
 /* Definition order is what makes the compiler size sort match address order. */
 
-extern const u16 data_ov024_021118ac[1];
-extern const fx32 data_ov024_021118b0[1];
-extern const fx32 data_ov024_021118b4[2];
-extern const BTAMaterialRecord data_ov024_021118bc[2];
-extern const BTAMaterialRecord data_ov024_021118f4[3];
-extern const fx32 data_ov024_02111948[40];
-extern const u16 data_ov024_021119e8[361];
-extern const fx32 data_ov024_02111cbc[723];
-extern u16 data_ov024_02112880[1];
-extern u32 data_ov024_02112884[1];
-extern ObjTable data_ov024_02112888;
-extern SimpleEntry data_ov024_02112890[1];
-extern SimpleEntry data_ov024_02112898[1];
-extern ObjTable data_ov024_021128a0;
-extern Area data_ov024_021128a8[1];
-extern char data_ov024_021128b4[12];
-extern char data_ov024_021128c0[12];
-extern char data_ov024_021128cc[12];
-extern char data_ov024_021128d8[16];
-extern char data_ov024_021128e8[16];
-extern TeleportDest data_ov024_021128f8[2];
-extern StandardEntry data_ov024_02112908[1];
-extern StandardEntry data_ov024_02112918[1];
-extern StandardEntry data_ov024_02112928[1];
-extern StandardEntry data_ov024_02112938[1];
-extern StandardEntry data_ov024_02112948[1];
-extern TeleportSourceEntry data_ov024_02112958[2];
-extern BTA_File data_ov024_02112968;
-extern BTA_File data_ov024_02112980;
-extern ExitEntry data_ov024_02112998[2];
-extern LevelRec data_ov024_021129b4;
-extern StandardEntry data_ov024_021129d0[2];
-extern CLPS_Block data_ov024_021129f0;
-extern ViewEntry data_ov024_02112a10[3];
-extern StandardEntry data_ov024_02112a3c[4];
-extern ObjSubTable data_ov024_02112a7c[9];
-extern ObjSubTable data_ov024_02112ac4[10];
-extern SimpleEntry data_ov024_02112b14[26];
-extern struct PathDef data_ov024_02112be4[47];
-extern PathNode data_ov024_02112d00[96];
-extern StandardEntry data_ov024_02112f40[50];
-extern CLPS_Block1376 data_ov024_02113260;
+extern const u16 sTorTexAnimRotations[1];
+extern const fx32 sDesertLandArea0TexAnimScales[1];
+extern const fx32 sTorTexAnimScales[2];
+extern const BTAMaterialRecord sTorTexAnimMaterials[2];
+extern const BTAMaterialRecord sDesertLandArea0TexAnimMaterials[3];
+extern const fx32 sTorTexAnimTranslations[40];
+extern const u16 sDesertLandArea0TexAnimRotations[361];
+extern const fx32 sDesertLandArea0TexAnimTranslations[723];
+extern u16 sDesertLandMinimapTiles[1];
+extern u32 sDesertLandStarCamera[1];
+extern ObjTable sDesertLandObjTable;
+extern SimpleEntry sDesertLandArea0Star1SimpleObjects[1];
+extern SimpleEntry sDesertLandArea0Star3SimpleObjects[1];
+extern ObjTable sDesertLandArea0ObjTable;
+extern Area sDesertLandAreas[1];
+extern char sTorTexAnimMaterialName0[12];
+extern char sDesertLandArea0TexAnimMaterialName1[12];
+extern char sTorTexAnimMaterialName1[12];
+extern char sDesertLandArea0TexAnimMaterialName2[16];
+extern char sDesertLandArea0TexAnimMaterialName0[16];
+extern TeleportDest sDesertLandTeleportDests[2];
+extern StandardEntry sDesertLandArea0Star2Objects[1];
+extern StandardEntry sDesertLandArea0Star3Objects[1];
+extern StandardEntry sDesertLandArea0Star4Objects[1];
+extern StandardEntry sDesertLandArea0Star6Objects[1];
+extern StandardEntry sDesertLandArea0Star1Objects[1];
+extern TeleportSourceEntry sDesertLandTeleportSources[2];
+extern BTA_File sTorTexAnim;
+extern BTA_File sDesertLandArea0TexAnim;
+extern ExitEntry sDesertLandExits[2];
+extern LevelRec sDesertLandLevelInfo;
+extern StandardEntry sDesertLandArea0Star7Objects[2];
+extern CLPS_Block sObjDlPyramidClps;
+extern ViewEntry sDesertLandViews[3];
+extern StandardEntry sDesertLandEntrances[4];
+extern ObjSubTable sDesertLandObjSubTables[9];
+extern ObjSubTable sDesertLandArea0ObjSubTables[10];
+extern SimpleEntry sDesertLandArea0SimpleObjects[26];
+extern struct PathDef sDesertLandPaths[47];
+extern PathNode sDesertLandPathNodes[96];
+extern StandardEntry sDesertLandArea0Objects[50];
+extern CLPS_Block1376 sDesertLandClps;
 
-const fx32 data_ov024_021118b0[1] = {0x00001000};
+const fx32 sDesertLandArea0TexAnimScales[1] = {0x00001000};
 
-const u16 data_ov024_021118ac[1] = {0x0000};
+const u16 sTorTexAnimRotations[1] = {0x0000};
 
-const fx32 data_ov024_021118b4[2] = {0x00000800, 0x00001000};
+const fx32 sTorTexAnimScales[2] = {0x00000800, 0x00001000};
 
-const BTAMaterialRecord data_ov024_021118bc[2] = {{0xffff,
+const BTAMaterialRecord sTorTexAnimMaterials[2] = {{0xffff,
                                                    0x0000,
-                                                   &data_ov024_021128b4[0],
+                                                   &sTorTexAnimMaterialName0[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0001},
                                                    {0x0001, 0x0000},
@@ -65,16 +77,16 @@ const BTAMaterialRecord data_ov024_021118bc[2] = {{0xffff,
                                                    {0x0001, 0x0000}},
                                                   {0xffff,
                                                    0x0000,
-                                                   &data_ov024_021128cc[0],
+                                                   &sTorTexAnimMaterialName1[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0001},
                                                    {0x0001, 0x0000},
                                                    {0x0028, 0x0000},
                                                    {0x0001, 0x0000}}};
 
-const BTAMaterialRecord data_ov024_021118f4[3] = {{0xffff,
+const BTAMaterialRecord sDesertLandArea0TexAnimMaterials[3] = {{0xffff,
                                                    0x0000,
-                                                   &data_ov024_021128e8[0],
+                                                   &sDesertLandArea0TexAnimMaterialName0[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0169, 0x0000},
@@ -82,7 +94,7 @@ const BTAMaterialRecord data_ov024_021118f4[3] = {{0xffff,
                                                    {0x0001, 0x0000}},
                                                   {0xffff,
                                                    0x0000,
-                                                   &data_ov024_021128c0[0],
+                                                   &sDesertLandArea0TexAnimMaterialName1[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
@@ -90,21 +102,21 @@ const BTAMaterialRecord data_ov024_021118f4[3] = {{0xffff,
                                                    {0x0169, 0x0001}},
                                                   {0xffff,
                                                    0x0000,
-                                                   &data_ov024_021128d8[0],
+                                                   &sDesertLandArea0TexAnimMaterialName2[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0169, 0x016a},
                                                    {0x0169, 0x016a}}};
 
-const fx32 data_ov024_02111948[40] = {
+const fx32 sTorTexAnimTranslations[40] = {
     0x00000000, 0x0000019a, 0x00000333, 0x000004cd, 0x00000666, 0x00000800, 0x0000099a, 0x00000b33,
     0x00000ccd, 0x00000e66, 0x00001000, 0x0000119a, 0x00001333, 0x000014cd, 0x00001666, 0x00001800,
     0x0000199a, 0x00001b33, 0x00001ccd, 0x00001e66, 0x00002000, 0x0000219a, 0x00002333, 0x000024cd,
     0x00002666, 0x00002800, 0x0000299a, 0x00002b33, 0x00002ccd, 0x00002e66, 0x00003000, 0x0000319a,
     0x00003333, 0x000034cd, 0x00003666, 0x00003800, 0x0000399a, 0x00003b33, 0x00003ccd, 0x00003e66};
 
-const u16 data_ov024_021119e8[361] = {
+const u16 sDesertLandArea0TexAnimRotations[361] = {
     0x0000, 0x000b, 0x0017, 0x0022, 0x002e, 0x0039, 0x0044, 0x0050, 0x005b, 0x0066, 0x0072, 0x007d,
     0x0089, 0x0094, 0x009f, 0x00ab, 0x00b6, 0x00c1, 0x00cd, 0x00d8, 0x00e4, 0x00ef, 0x00fa, 0x0106,
     0x0111, 0x011c, 0x0128, 0x0133, 0x013f, 0x014a, 0x0155, 0x0161, 0x016c, 0x0177, 0x0183, 0x018e,
@@ -137,7 +149,7 @@ const u16 data_ov024_021119e8[361] = {
     0xff77, 0xff83, 0xff8e, 0xff9a, 0xffa5, 0xffb0, 0xffbc, 0xffc7, 0xffd2, 0xffde, 0xffe9, 0xfff5,
     0x0000};
 
-const fx32 data_ov024_02111cbc[723] = {
+const fx32 sDesertLandArea0TexAnimTranslations[723] = {
     0x00000000, 0x00000000, 0xffffffc7, 0xffffff8e, 0xffffff55, 0xffffff1c, 0xfffffee4, 0xfffffeab,
     0xfffffe72, 0xfffffe39, 0xfffffe00, 0xfffffdc7, 0xfffffd8e, 0xfffffd55, 0xfffffd1c, 0xfffffce4,
     0xfffffcab, 0xfffffc72, 0xfffffc39, 0xfffffc00, 0xfffffbc7, 0xfffffb8e, 0xfffffb55, 0xfffffb1c,
@@ -230,130 +242,137 @@ const fx32 data_ov024_02111cbc[723] = {
     0x00000f8e, 0x00000f9a, 0x00000fa5, 0x00000fb0, 0x00000fbc, 0x00000fc7, 0x00000fd2, 0x00000fde,
     0x00000fe9, 0x00000ff5, 0x00001000};
 
-u32 data_ov024_02112884[1] = {0x00000104};
+u32 sDesertLandStarCamera[1] = {0x00000104};
 
-u16 data_ov024_02112880[1] = {0x0712};
+u16 sDesertLandMinimapTiles[1] = {0x0712};
 
-SimpleEntry data_ov024_02112898[1] = {{0xe63d, (s16)0xf82f, 0x0693, (s16)0xfbf6}};
+SimpleEntry sDesertLandArea0Star3SimpleObjects[1] = {{0xe63d, (s16)0xf82f, 0x0693, (s16)0xfbf6}};
 
-ObjTable data_ov024_021128a0 = {0x000a, {0x00, 0x00}, &data_ov024_02112ac4[0]};
+ObjTable sDesertLandArea0ObjTable = {0x000a, {0x00, 0x00}, &sDesertLandArea0ObjSubTables[0]};
 
-ObjTable data_ov024_02112888 = {0x0009, {0x00, 0x00}, &data_ov024_02112a7c[0]};
+ObjTable sDesertLandObjTable = {0x0009, {0x00, 0x00}, &sDesertLandObjSubTables[0]};
 
-SimpleEntry data_ov024_02112890[1] = {{0x423f, (s16)0xea41, 0x00d8, (s16)0xfc21}};
+SimpleEntry sDesertLandArea0Star1SimpleObjects[1] = {{0x423f, (s16)0xea41, 0x00d8, (s16)0xfc21}};
 
-char data_ov024_021128cc[12] = "tornado_00u";
+char sTorTexAnimMaterialName1[12] = "tornado_00u";
 
-char data_ov024_021128c0[12] = "mat_ryusa_a";
+char sDesertLandArea0TexAnimMaterialName1[12] = "mat_ryusa_a";
 
-char data_ov024_021128b4[12] = "tornado_01o";
+char sTorTexAnimMaterialName0[12] = "tornado_01o";
 
-Area data_ov024_021128a8[1] = {
-    {&data_ov024_021128a0, &data_ov024_02112980, 0x0000, {0x0000, 0x0014, 0x0005}}};
+Area sDesertLandAreas[1] = {
+    {&sDesertLandArea0ObjTable, &sDesertLandArea0TexAnim, 0x0000, {0x0000, 0x0014, 0x0005}}};
 
-char data_ov024_021128d8[16] = "mat_zx_water";
+char sDesertLandArea0TexAnimMaterialName2[16] = "mat_zx_water";
 
-TeleportSourceEntry data_ov024_02112958[2] = {{0x1a5e, 0x0000, (s16)0xed40, 0x0002},
+TeleportSourceEntry sDesertLandTeleportSources[2] = {{0x1a5e, 0x0000, (s16)0xed40, 0x0002},
                                               {(s16)0xe926, 0x0000, (s16)0xed72, 0x1000}};
 
-char data_ov024_021128e8[16] = "mat_zy_ryusa_b";
+char sDesertLandArea0TexAnimMaterialName0[16] = "mat_zy_ryusa_b";
 
-StandardEntry data_ov024_02112938[1] = {
+StandardEntry sDesertLandArea0Star6Objects[1] = {
     {0x00fc, (s16)0xeb4c, 0x020d, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0xf000}};
 
-TeleportDest data_ov024_021128f8[2] = {{(s16)0xe9d4, 0x0000, (s16)0xed35, 0x00a0},
+TeleportDest sDesertLandTeleportDests[2] = {{(s16)0xe9d4, 0x0000, (s16)0xed35, 0x00a0},
                                        {0x1a5e, 0x0000, (s16)0xed40, 0x0060}};
 
-StandardEntry data_ov024_02112908[1] = {
+StandardEntry sDesertLandArea0Star2Objects[1] = {
     {0x00fc, (s16)0xeb4c, 0x020d, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0xf000}};
 
-StandardEntry data_ov024_02112948[1] = {
+StandardEntry sDesertLandArea0Star1Objects[1] = {
     {0x00fc, 0x06d5, 0x0504, 0x0066, 0x0000, 0x0000, 0x0000, 0x1100}};
 
-StandardEntry data_ov024_02112918[1] = {
+StandardEntry sDesertLandArea0Star3Objects[1] = {
     {0x00fc, (s16)0xeb4c, 0x020d, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0xf000}};
 
-StandardEntry data_ov024_02112928[1] = {
+StandardEntry sDesertLandArea0Star4Objects[1] = {
     {0x00fc, (s16)0xeb4c, 0x020d, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0xf000}};
 
-BTA_File data_ov024_02112968 = {0x0028,
+BTA_File sTorTexAnim = {0x0028,
                                 0,
-                                (fx32 *)&data_ov024_021118b4[0],
-                                (u16 *)&data_ov024_021118ac[0],
-                                (fx32 *)&data_ov024_02111948[0],
+                                (fx32 *)&sTorTexAnimScales[0],
+                                (u16 *)&sTorTexAnimRotations[0],
+                                (fx32 *)&sTorTexAnimTranslations[0],
                                 0x0002,
                                 0,
-                                (BTAMaterialRecord *)&data_ov024_021118bc[0]};
+                                (BTAMaterialRecord *)&sTorTexAnimMaterials[0]};
 
-BTA_File data_ov024_02112980 = {0x0169,
+BTA_File sDesertLandArea0TexAnim = {0x0169,
                                 0,
-                                (fx32 *)&data_ov024_021118b0[0],
-                                (u16 *)&data_ov024_021119e8[0],
-                                (fx32 *)&data_ov024_02111cbc[0],
+                                (fx32 *)&sDesertLandArea0TexAnimScales[0],
+                                (u16 *)&sDesertLandArea0TexAnimRotations[0],
+                                (fx32 *)&sDesertLandArea0TexAnimTranslations[0],
                                 0x0003,
                                 0,
-                                (BTAMaterialRecord *)&data_ov024_021118f4[0]};
+                                (BTAMaterialRecord *)&sDesertLandArea0TexAnimMaterials[0]};
 
-ExitEntry data_ov024_02112998[2] = {
-    {(s16)0xf830, (s16)0xffdc, 0x00ad, (s16)0xf8e4, 0x0000, {0x0011, 0x0000, 0x00ff, 0x0042}},
-    {(s16)0xf830, 0x032a, (s16)0xfc7c, (s16)0xc000, 0x0000, {0x0011, 0x0004, 0x00ff, 0x0011}}};
+ExitEntry sDesertLandExits[2] = {
+    {(s16)0xf830, (s16)0xffdc, 0x00ad, (s16)0xf8e4, 0x0000,
+     {SUBLEVEL_DESERT_PY, 0x0000, 0x00ff, 0x0042}},
+    {(s16)0xf830, 0x032a, (s16)0xfc7c, (s16)0xc000, 0x0000,
+     {SUBLEVEL_DESERT_PY, 0x0004, 0x00ff, 0x0011}}};
 
-LevelRec data_ov024_021129b4 = {(struct CLPS_Block *)&data_ov024_02113260,
-                                (struct ObjTable *)&data_ov024_02112888,
-                                0x0713,
-                                0x0711,
-                                0x0714,
-                                0x0715,
-                                (struct Area *)&data_ov024_021128a8[0],
+LevelRec sDesertLandLevelInfo = {(struct CLPS_Block *)&sDesertLandClps,
+                                (struct ObjTable *)&sDesertLandObjTable,
+                                ASSET_DESERT_LAND_ALL_BMD,
+                                ASSET_DESERT_LAND_KCL,
+                                ASSET_DESERT_LAND_ICG_BIN,
+                                ASSET_DESERT_LAND_ICL_BIN,
+                                (struct Area *)&sDesertLandAreas[0],
                                 0x0001,
                                 0x0000,
                                 0x0640,
                                 0x0000006f};
 
-StandardEntry data_ov024_021129d0[2] = {
+StandardEntry sDesertLandArea0Star7Objects[2] = {
     {0x00fc, (s16)0xeb4c, 0x020d, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0xf000},
     {0x0014, 0x1676, 0x0258, 0x0e74, 0x0003, 0x0000, 0x0000, 0xffff}};
 
-CLPS_Block data_ov024_021129f0 = {
+CLPS_Block sObjDlPyramidClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00003fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ViewEntry data_ov024_02112a10[3] = {
+ViewEntry sDesertLandViews[3] = {
     {0x0000, 0x00ff, (s16)0xf830, 0x05cc, (s16)0xfc18, {0x0000, 0x0000}, 0x0000, 0x0000},
     {0x0002, 0x00ff, 0x02ee, 0x015e, 0x1edc, {0x0000, 0x0000}, (s16)0x8000, 0x0000},
     {0x0007, 0x00ff, (s16)0xf830, 0x0000, (s16)0xfc18, {0x0000, 0x0000}, 0x0000, 0x0000}};
 
-StandardEntry data_ov024_02112a3c[4] = {
+StandardEntry sDesertLandEntrances[4] = {
+    /* 0: from Castle B1, sCastleB1Exits[3] */
     {0x0000, 0x02bc, 0x06c9, 0x1806, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x01c2, 0x0025, 0x186a, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, 0x01c2, 0x0025, 0x1964, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, 0x02bc, 0x0025, 0x19c8, 0x0000, 0x4000, 0x0000, 0x0008}};
 
-ObjSubTable data_ov024_02112a7c[9] = {{0x0002, 0x0060, {0x00, 0x00}, &data_ov024_02112d00[0]},
-                                      {0x0003, 0x002f, {0x00, 0x00}, &data_ov024_02112be4[0]},
-                                      {0x0004, 0x0003, {0x00, 0x00}, &data_ov024_02112a10[0]},
-                                      {0x000b, 0x0001, {0x00, 0x00}, &data_ov024_02112880[0]},
-                                      {0x0001, 0x0004, {0x00, 0x00}, &data_ov024_02112a3c[0]},
-                                      {0x0006, 0x0002, {0x00, 0x00}, &data_ov024_02112958[0]},
-                                      {0x0007, 0x0002, {0x00, 0x00}, &data_ov024_021128f8[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &data_ov024_02112884[0]},
-                                      {0x000a, 0x0002, {0x00, 0x00}, &data_ov024_02112998[0]}};
+ObjSubTable sDesertLandObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 96, {0, 0}, &sDesertLandPathNodes[0]},
+    {LVL_OBJ_PATH, 47, {0, 0}, &sDesertLandPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sDesertLandViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sDesertLandMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sDesertLandEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sDesertLandTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sDesertLandTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sDesertLandStarCamera[0]},
+    {LVL_OBJ_EXIT, 2, {0, 0}, &sDesertLandExits[0]},
+};
 
-ObjSubTable data_ov024_02112ac4[10] = {{0x0000, 0x0032, {0x00, 0x00}, &data_ov024_02112f40[0]},
-                                       {0x0005, 0x001a, {0x00, 0x00}, &data_ov024_02112b14[0]},
-                                       {0x0020, 0x0001, {0x00, 0x00}, &data_ov024_02112948[0]},
-                                       {0x0025, 0x0001, {0x00, 0x00}, &data_ov024_02112890[0]},
-                                       {0x0040, 0x0001, {0x00, 0x00}, &data_ov024_02112908[0]},
-                                       {0x0060, 0x0001, {0x00, 0x00}, &data_ov024_02112918[0]},
-                                       {0x0065, 0x0001, {0x00, 0x00}, &data_ov024_02112898[0]},
-                                       {0x0080, 0x0001, {0x00, 0x00}, &data_ov024_02112928[0]},
-                                       {0x00c0, 0x0001, {0x00, 0x00}, &data_ov024_02112938[0]},
-                                       {0x00e0, 0x0002, {0x00, 0x00}, &data_ov024_021129d0[0]}};
+ObjSubTable sDesertLandArea0ObjSubTables[10] = {
+    {LVL_OBJ_STANDARD, 50, {0, 0}, &sDesertLandArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 26, {0, 0}, &sDesertLandArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sDesertLandArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sDesertLandArea0Star3SimpleObjects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, &sDesertLandArea0Star7Objects[0]},
+};
 
-SimpleEntry data_ov024_02112b14[26] = {{0x0e3f, 0x1676, 0x028a, 0x0c80},
+SimpleEntry sDesertLandArea0SimpleObjects[26] = {{0x0e3f, 0x1676, 0x028a, 0x0c80},
                                        {0xe226, 0x0cb2, 0x0000, (s16)0xed7c},
                                        {0xe226, (s16)0xebb0, (s16)0xff5d, (s16)0xe69c},
                                        {0xe225, (s16)0xe98a, 0x04e2, (s16)0xf63c},
@@ -380,7 +399,7 @@ SimpleEntry data_ov024_02112b14[26] = {{0x0e3f, 0x1676, 0x028a, 0x0c80},
                                        {0xe226, (s16)0xe570, 0x0032, 0x1ce8},
                                        {0xca3f, (s16)0xe5ff, 0x00fa, (s16)0xe989}};
 
-struct PathDef data_ov024_02112be4[47] = {
+struct PathDef sDesertLandPaths[47] = {
     {0x0000, 0x0004, 0x00ff, 0x00ff, 0x00ff}, {0x0004, 0x0002, 0x00ff, 0x0002, 0x007f},
     {0x0006, 0x0002, 0x00ff, 0x0002, 0x007f}, {0x0008, 0x0002, 0x00ff, 0x0002, 0x007f},
     {0x000a, 0x0002, 0x00ff, 0x0002, 0x007f}, {0x000c, 0x0002, 0x00ff, 0x0002, 0x007f},
@@ -406,7 +425,7 @@ struct PathDef data_ov024_02112be4[47] = {
     {0x005a, 0x0002, 0x00ff, 0x0002, 0x007f}, {0x005c, 0x0002, 0x00ff, 0x0002, 0x007f},
     {0x005e, 0x0002, 0x00ff, 0x0002, 0x007f}};
 
-PathNode data_ov024_02112d00[96] = {{0x06d5, 0x050c, 0x02ee},
+PathNode sDesertLandPathNodes[96] = {{0x06d5, 0x050c, 0x02ee},
                                     {(s16)0xe98b, 0x050c, 0x02ee},
                                     {(s16)0xe988, 0x050c, (s16)0xf643},
                                     {0x06d5, 0x050c, (s16)0xf63e},
@@ -503,7 +522,7 @@ PathNode data_ov024_02112d00[96] = {{0x06d5, 0x050c, 0x02ee},
                                     {0x1cf4, (s16)0xffd5, (s16)0xf060},
                                     {0x1b42, (s16)0xff06, (s16)0xf060}};
 
-StandardEntry data_ov024_02112f40[50] = {
+StandardEntry sDesertLandArea0Objects[50] = {
     {0x00bd, 0x0d48, 0x003c, 0x1644, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0067, (s16)0xf830, 0x05dc, (s16)0xfc18, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0068, 0x06d6, 0x03e8, 0x02ee, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -555,7 +574,7 @@ StandardEntry data_ov024_02112f40[50] = {
     {0x00fe, (s16)0xe977, 0x0017, 0x007c, 0x0000, 0x0000, 0x0000, 0x0004},
     {0x001c, (s16)0xe7be, 0x0000, 0x00ec, 0x0000, 0x0000, 0x0000, 0xffff}};
 
-CLPS_Block1376 data_ov024_02113260 = {
+CLPS_Block1376 sDesertLandClps = {
     0x53504c43,
     0x0008,
     0x00a8,

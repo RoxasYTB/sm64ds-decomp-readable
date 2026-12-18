@@ -683,8 +683,8 @@ extern Pmf sTeresaBooStateTable[];        /* per-Boo states, one call per live r
 extern PmfEntry sTeresaSceneStateTable[]; /* scene states, by mSceneState */
 
 } /* extern "C" */
-extern int func_020126e8(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int ScreenXToPan(int a);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 namespace Sound { void PlayBank2_2D(unsigned int id); }
 
@@ -922,7 +922,7 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
     {
         /* The draw lands in its own int: through MG_RAND the pick colours
            differently (5 words). */
-        u32 rnd = RandomIntInternal(&data_0209d4b8.value);
+        u32 rnd = RandomIntInternal(&gMinigameRng.value);
         mBigBoo[i].state = sTeresaBigBooHoverPicks[(((rnd >> 16) & 0x7fff) * 2) >> 15];
     }
     mBigBoo[i].frameTimer = 0;
@@ -1552,7 +1552,7 @@ void dScMgTeresa_c::TouchTestBoo(int idx)
     mBoos[idx].mTimer = 64;
     mFoundCount++;
     Exclaim_Spawn(idx);
-    func_02012718(0x1f0, mBoos[idx].mX);
+    PlayBank2AtScreenX(0x1f0, mBoos[idx].mX);
     if (mFirstFoundBoo == 0xff)
         mFirstFoundBoo = idx;
 }
@@ -1936,9 +1936,9 @@ void dScMgTeresa_c::UpdateRubbing() {
             int snd;
             int cur;
             Mg_DrawLine(mRubPrevX, mRubPrevY, mRubX, mRubY, 0, 8);
-            snd = func_020126e8(mRubX << 12);
+            snd = ScreenXToPan(mRubX << 12);
             cur = mRubSound;
-            mRubSound = func_02012468(cur, 2, 0x1F8, 4, 0, 0, snd, 0);
+            mRubSound = Sound_KeepLoopingWithTrackParams(cur, 2, 0x1F8, 4, 0, 0, snd, 0);
         }
     }
     if (close == 0) {

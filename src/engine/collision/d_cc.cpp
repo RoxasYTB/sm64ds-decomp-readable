@@ -1,5 +1,5 @@
 //cpp
-/* The cylinder-collision root (arm9 .text 0x02014aa8..0x020150e8): dCc_c, the
+/* The cylinder-collision root: dCc_c, the
  * intrusive-list node that dCcPos_c, dCcAc_c and dCcAcPos_c derive from.
  * Process() walks the global list whose head is listHead, finds pairs
  * whose flags interlock, and writes per-node pushback; the two file-static
@@ -11,7 +11,7 @@
  * ~dCc_c() is the key function: mwcc emits D2, D0 and D1 from the one
  * definition and the cartridge keeps all three (0x02015058 / 0x0201507c /
  * 0x020150a8). The complete-object ctor variant C1 is the homeless copy --
- * the ROM keeps only C2 at 0x020150cc, which every derived constructor
+ * the ROM keeps only C2, which every derived constructor
  * enters through the base chain. The vtable/RTTI records land in .data as
  * compiler-emitted output externalized to the canonical bytes
  * (_ZTS5dCc_c 0x0208e658, _ZTI5dCc_c 0x0208e660, _ZTV5dCc_c 0x0208e6ec).
@@ -87,14 +87,14 @@ static inline int IsPlayer(dActor_c *actor) {
     return actor->actorID == PLAYER_ACTOR_ID;
 }
 
-void dCc_c::func_02014f5c(u32 id) {
+void dCc_c::StartPlayerClimb(u32 id) {
     dActor_c *actor = dActor_c::FindWithID(id);
     if (actor && IsPlayer(actor))
         static_cast<daPly_c *>(actor)->StartClimb(this);
 }
 
-void func_02014f44(u32 id, dCc_c *self) {
-    self->func_02014f5c(id);
+void dCc_c_StartPlayerClimb(u32 id, dCc_c *self) {
+    self->StartPlayerClimb(id);
 }
 
 void dCc_c::Process() {
@@ -191,7 +191,7 @@ void dCc_c::Process() {
                                 overlap = 0;
                             else
                                 overlap = FX_Div(adjustedOverlap, horizontalDistance);
-                            func_02014f44(listHead->otherOwner, listHead);
+                            dCc_c_StartPlayerClimb(listHead->otherOwner, listHead);
                         } else
                             overlap = FX_Div(overlap, horizontalDistance);
                         other->pushback.x = FX_MUL(separation.x, overlap);
@@ -211,7 +211,7 @@ void dCc_c::Process() {
                             overlap = 0;
                         else
                             overlap = FX_Div(adjustedOverlap, horizontalDistance);
-                        func_02014f44(other->otherOwner, other);
+                        dCc_c_StartPlayerClimb(other->otherOwner, other);
                     } else
                         overlap = FX_Div(overlap, horizontalDistance);
                     listHead->pushback.x = -FX_MUL(separation.x, overlap);

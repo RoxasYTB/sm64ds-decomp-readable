@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_figure -- ov007 unit 0x020be0dc..0x020bed60: 14 functions, .text only.
+/* dsmt_figure -- ov007 unit: 14 functions, .text only.
  *
  * The title menu's figures and the particle-tracking sprites that follow
  * them. ov007 is the title and
@@ -9,7 +9,7 @@
  *
  * What the code does. The module owns one 0x108-byte record,
  * sParticleSprites (Ov007ParticleSprites): a sprite group on the sub
- * screen, the tracking records func_0204dab4 fills for it, and sixteen OBJ
+ * screen, the tracking records Particle_UpdateTracking fills for it, and sixteen OBJ
  * affine matrices. ParticleSprites_Create (called from the init dispatcher,
  * StartMenu) builds the group and fills the matrices
  * (ParticleSprites_InitAffine); ParticleSprites_Destroy (called from
@@ -28,7 +28,7 @@
  * bone 0's motion; StartAnim starts an animation on it and
  * HoldAnim holds that animation.
  *
- * Edges: the bss word 0x02104bc0 is referenced by 0x020be0dc..0x020be964
+ * Edges: the bss word is referenced by 0x020be0dc..0x020be964
  * and nothing else in the overlay. The .rodata tables put the figure
  * functions in the same unit: gFigureStarAnimSlots (DestroyFigure,
  * Figure_Create) lies between gFigureSubScreenYOffsets
@@ -86,8 +86,8 @@ typedef struct Vec3sWords {
    `prevPos = *pos;` gives AimParticles 0x1f0 and
    `sys->position = *pos;` 0x1ec (ROM 0x1e0). */
 
-/* One 0xc-byte particle tracking record of the kind func_0204dab4 fills (as
- * dPa_c's edStarKiraCallback_c::trackingRecords). func_0204dab4 claims a free
+/* One 0xc-byte particle tracking record of the kind Particle_UpdateTracking fills (as
+ * dPa_c's edStarKiraCallback_c::trackingRecords). Particle_UpdateTracking claims a free
  * record for each particle of the system, tagging it with its mask argument
  * (only when that is < 4), and calls the callback, here
  * ParticleSprites_ProjectParticle, which writes the particle's screen point. */
@@ -96,12 +96,12 @@ struct TrackingRecord {
     short screenX; /* 0x00: ParticleSprites_ProjectParticle's first output, in pixels */
     short screenY; /* 0x02: its second output */
     /* 0x04: the callback's 0xfff, scaled down by the particle's age over its
-   * lifetime (func_0204dab4); this file turns it into an affine index */
+   * lifetime (Particle_UpdateTracking); this file turns it into an affine index */
     short lifeScale;
     /* 0x06 bits 0-1: the mask the record was claimed with; this file passes
    * an OAM priority and copies it back into the node */
     unsigned char priority : 2;
-    /* 0x06 bits 2-7: bit 2 is set while func_0204dab4 sees the particle */
+    /* 0x06 bits 2-7: bit 2 is set while Particle_UpdateTracking sees the particle */
     unsigned char flags : 6;
     unsigned char pad_07;
     void *particle; /* 0x08: the tracked particle, 0 = free */
@@ -143,9 +143,9 @@ extern char gParticleSpritesHeapName[]; /* "2DEffect" */
 extern int gParticleSpriteLayout;
 extern const u16 gFigureSubScreenYOffsets[];
 
-extern "C" void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
+extern "C" void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask,
                               void *cb);
-extern "C" void func_0204dc84(char *self);
+extern "C" void ParticleTrack_Clear(char *self);
 extern "C" void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
                                     int frame);
 extern void *MenuEffect_GetSystem(int i);
@@ -365,7 +365,7 @@ Ov007Figure *Figure_GetShown(void) {
     return res;
 }
 
-/* func_0204dab4's callback: projects a particle at pos through camera 0 into
+/* Particle_UpdateTracking's callback: projects a particle at pos through camera 0 into
  * screen pixels, lifted by the figure's row (or 0x14b for camera preset
  * 4), with a full life scale. */
 void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned short *outY, int *outScale) {
@@ -385,7 +385,7 @@ void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned s
     *outScale = 0xfff;
 }
 
-/* Moves each item's node onto the particle it tracks: func_0204dab4 updates
+/* Moves each item's node onto the particle it tracks: Particle_UpdateTracking updates
  * the tracking records (claiming new ones at the extra node's priority while
  * that node is visible), then every item shows while its record holds a
  * particle, at the record's screen point. */
@@ -401,7 +401,7 @@ void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
         priority = extra->priority;
     else
         priority = 4;
-    func_0204dab4(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
+    Particle_UpdateTracking(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
                   (void *)&ParticleSprites_ProjectParticle);
 
     for (i = 0; i < *grp->layout; i++) {
@@ -441,7 +441,7 @@ void ParticleSprites_Create(void) {
         item->node->anims[0] = &banks[2]->anims[1];
         item->margin = 8;
         Sprite_SetAnimation(item->node, 0, 1, 0, 0);
-        func_0204dc84((char *)&sParticleSprites->tracking[i]);
+        ParticleTrack_Clear((char *)&sParticleSprites->tracking[i]);
     }
 
     item = sParticleSprites->group->extra;

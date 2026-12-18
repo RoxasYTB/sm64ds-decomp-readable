@@ -21,9 +21,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daKinopio_c_classInit at 0x02129cd0 (historical alias Toad_Spawn)
+ * daKinopio_c_classInit (historical alias Toad_Spawn)
  * allocates 0x210 and installs this class's cartridge vtable. It backs the
- * KINOPIO registry profile, whose descriptor at 0x0212fe6c is reconstructed
+ * KINOPIO registry profile, whose descriptor is reconstructed
  * as g_profile_KINOPIO.
  */
 #ifndef DAKINOPIO_C_H
@@ -70,7 +70,7 @@ struct daKinopio_c : dActor_c {
 
     /* Out of line, and the position is load-bearing. mwccarm emits D2, D0 and
      * D1 from one definition; with deferred code generation off it emits them
-     * where that definition stands, which is what puts D1 at 0x02129020 and D0
+     * where that definition stands, which is what puts D1 and D0
      * at 0x02129060 at the head of this class's text, with the homeless D2
      * discarded. The two sibling classes in this same overlay, daMip_c and
      * daC_Jugem_c, declare theirs the same way for the same reason. An inline

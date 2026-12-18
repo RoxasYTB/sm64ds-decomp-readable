@@ -34,7 +34,7 @@ extern int SublevelToLevel(int);
 extern int IsStarCollected(int r0, int r1);
 
 extern ModelFile gWRingModelFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentStarId;
 
@@ -127,7 +127,7 @@ int daWater_Hakidasi_c::State0() {
                         if (slot == uid) {
                             mMatchedSlot = i;
                             mRingsPassed++;
-                            func_02012790(0x25);
+                            Sound_PlayBank2_2D(0x25);
                             hit = mPassedRing;
                             posp = &hit->mPos;
                             hitPos1.x = posp->x;
@@ -150,7 +150,7 @@ int daWater_Hakidasi_c::State0() {
                             u32 slot = mSpawnedIDs[i];
                             if (slot == uid) {
                                 mRingsPassed++;
-                                func_02012790(0x25);
+                                Sound_PlayBank2_2D(0x25);
                                 hit = mPassedRing;
                                 posp = &hit->mPos;
                                 hitPos2.x = posp->x;
@@ -217,7 +217,7 @@ void daWater_Hakidasi_c::EmptyHakidasiStep() {}
  * owns, so the handles are released rather than freed. */
 s32 daWater_Hakidasi_c::CleanupResources() {
     gWRingModelFile.Release();
-    data_ov002_0210d9a8.Release();
+    gNumberModelFile.Release();
     return 1;
 }
 
@@ -248,7 +248,7 @@ s32 daWater_Hakidasi_c::Behavior() {
 
 s32 daWater_Hakidasi_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gWRingModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
     mStarID = (param1 >> 0xc) & 0xf;
     mNoRings = param1 & 1;
     if ((param1 & 0xf) > 1)

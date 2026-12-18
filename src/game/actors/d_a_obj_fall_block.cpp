@@ -6,7 +6,7 @@
  * and the leaves construct the object.
  *
  * The file is in ROM order under `#pragma defer_codegen off`, with the two
- * destructors first (D0 0x02139f70, D1 0x02139fc8): the inline destructor
+ * destructors first: the inline destructor
  * emits D1 then D0 under deferred codegen, and the ROM has D0 below D1.
  */
 
@@ -50,8 +50,7 @@ int AngleDiff(int a, int b);
 
 extern signed char gCurrentSublevel; /* current level id */
 
-/* ROM ordinals 0 and 1 -- ov098 0x02139f70 (D0, 0x58) and 0x02139fc8 (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjFallBlock_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -145,7 +144,7 @@ void daObjFallBlock_c::ResetMotion() {
     mStateTimer = 4;
 }
 
-/* daObjFallBlock_c::Kill() at ov098 0x0213a17c, 0xc0 bytes -- vtable slot 31.
+/* daObjFallBlock_c::Kill(), 0xc0 bytes -- vtable slot 31.
  *
  * The block plays its poof where it stands, 0x32000 -- fifty 20.12 units --
  * above itself, then does NOT destroy itself: it teleports back to mRestPos,

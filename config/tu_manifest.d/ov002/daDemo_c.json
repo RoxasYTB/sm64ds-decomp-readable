@@ -2638,7 +2638,7 @@
       "canonicalDuplicates": [
         {
           "symbol": "_ZN7Vector3C1Ev",
-          "canonicalSymbol": "func_0203d384",
+          "canonicalSymbol": "Vector3_EmptyConstructor",
           "module": "arm9",
           "address": "0x0203d384",
           "size": 4,
@@ -3977,10 +3977,10 @@
     {
       "symbol": "_ZN7Vector3C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d384",
+      "canonical_symbol": "Vector3_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d384",
-      "reason": "param_c's constructor builds its Vector3 mScale[1] through __cxa_vec_ctor(this, 1, 0xc, func_0203d384, _ZN7Vector3D1Ev), as the retail body at 0x020f6a50 does. The emitted 4-byte inline Vector3 default constructor is that arm9 callback; this copy is discarded."
+      "reason": "param_c's constructor builds its Vector3 mScale[1] through __cxa_vec_ctor(this, 1, 0xc, Vector3_EmptyConstructor, _ZN7Vector3D1Ev), as the retail body at 0x020f6a50 does. The emitted 4-byte inline Vector3 default constructor is that arm9 callback; this copy is discarded."
     },
     {
       "symbol": "_ZN8daDemo_c7param_cC1Ev",

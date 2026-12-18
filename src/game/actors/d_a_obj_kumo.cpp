@@ -19,7 +19,7 @@
  *
  * What stays: g_profile_OBJ_KUMO lives outside this TU (S14).
  * What stays: inline destructor (out-of-line emits D0 before D1).
- * What stays: data_ov039_021118e0 is this TU's own load-count int, kept as a
+ * What stays: sKumoLoadCount is this TU's own load-count int, kept as a
  *   plain definition below; gOV039ObjKumoModelFile is the model handle the
  *   compiler constructs at load (file ID 1141), so it is a ModelFile
  *   object, not an extern array.
@@ -35,13 +35,17 @@ enum d_a_obj_kumo_AssetId { ASSET_OBJ_KUMO_BMD = 0x0475 };
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_kumo_ActorId {
+    ACTOR_OBJ_KUMO = 314,
+};
+
 extern ModelFile gOV039ObjKumoModelFile;
-extern int data_ov039_021118e0;
+extern int sKumoLoadCount;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Every instruction the cartridge has here falls out of the one `new`.
-   0x02111380 loads 0x124 -- the class's own size -- into the header's inline
+   daObjKumo_c_classInit loads 0x124 -- the class's own size -- into the header's inline
    operator new; the implicit ctor calls dActor_c's C2, stores this class's
    vptr, then dExtSimpleModel_c's C1 at 0xd4. The null check is the one `new` itself
    emits. */
@@ -50,29 +54,27 @@ daObjKumo_c *daObjKumo_c_classInit(void) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKumo_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gOV039ObjKumoModelFile);
     mModel.SetFile(f, 1, 2);
     UpdateModelMatrix();
-    data_ov039_021118e0++;
+    sKumoLoadCount++;
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjKumo_c::Behavior() {
     int d = Vec3_Dist(&mCamSpacePos, &mPos);
     int rank = 1;
     int polyID = 2;
-    dActor_c *actor = FindWithActorID(0x13a, 0);
+    dActor_c *actor = FindWithActorID(ACTOR_OBJ_KUMO, 0);
     while (actor) {
         if (actor != this) {
             int d2 = Vec3_Dist(&mCamSpacePos, &actor->mPos);
             if (d > d2)
                 rank++;
         }
-        actor = FindWithActorID(0x13a, actor);
+        actor = FindWithActorID(ACTOR_OBJ_KUMO, actor);
     }
     polyID += rank;
     mModel.SetPolygonID(polyID & 0xff);
@@ -80,20 +82,17 @@ int daObjKumo_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKumo_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKumo_c::CleanupResources() {
     gOV039ObjKumoModelFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjKumo_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
@@ -102,7 +101,6 @@ void daObjKumo_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjKumo_c() {}` in the header is
    the whole source of both variants: from an inline body mwcc emits D1 and
@@ -116,18 +114,17 @@ void daObjKumo_c::UpdateModelMatrix() {
    heap. */
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The load-count InitResources bumps, then the model file handle. Defining
  * the handle here lets the compiler emit __sinit_d_a_obj_kumo.cpp: it
  * constructs the handle with file ID 1141 and registers its destructor,
  * exactly the two calls the retired handwritten sinit transcribed. */
-int data_ov039_021118e0;
+int sKumoLoadCount;
 ModelFile gOV039ObjKumoModelFile(ASSET_OBJ_KUMO_BMD);
 
 /* Trailing .bss the module reserves but no relocation names. MEASURED: the
- * overlay header keeps 0x20 .bss bytes (0x021118e0..0x02111900) while the
+ * overlay header keeps 0x20 .bss bytes while the
  * counter (4), the handle (8) and the compiler's destructor record (0xc)
- * cover only 0x18; no relocation in the module references 0x021118f8, so
+ * cover only 0x18; no relocation in the module references, so
  * the 8 bytes carry no recoverable name or type. dsd sizes a trailing
  * symbol to the section end and the intact-object isolate refuses a claim
  * the emissions do not tile, so the retail TU necessarily emitted these 8

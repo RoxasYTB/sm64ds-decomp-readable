@@ -29,7 +29,7 @@
 
 extern "C" {
 
-extern unsigned char data_0209d684;                /* talk-script choice */
+extern unsigned char gMsgChoiceResult;                /* talk-script choice */
 }
 extern unsigned char NumStars(void);
 
@@ -221,7 +221,7 @@ int daPgRcer_c::StateWaitForMario() {
 /* State 1: invite. */
 int daPgRcer_c::InitStateShowInitText() {
     mActionStep = 0;
-    func_0201267c(0xdf, &mCamSpacePos);
+    PlayBank3SoundAt(0xdf, &mCamSpacePos);
     mAction = 1;
     return 1;
 }
@@ -255,12 +255,12 @@ int daPgRcer_c::StateShowInitText() {
     }
     case 1:
         if (mTalkPlayer->GetTalkState() == 2) {
-            unsigned char choice = data_0209d684;
+            unsigned char choice = gMsgChoiceResult;
             if (choice == 1) {
-                func_02012790(0x98);
+                Sound_PlayBank2_2D(0x98);
                 SetState(2);
             } else if (choice == 2) {
-                func_02012790(0x63);
+                Sound_PlayBank2_2D(0x63);
                 mTalkWaitTimer = 90;
                 mTalkPlayer->HasFinishedTalking();
                 SetState(0);
@@ -279,7 +279,7 @@ int daPgRcer_c::InitStatePrepareForRace() {
     mSpeed.y = 0x16000;
     mActionStep = 0;
     Sound::PlaySub(0x1f, 0x14, 0x7f, 0x15666, 0);
-    func_0201267c(0x138, &mCamSpacePos);
+    PlayBank3SoundAt(0x138, &mCamSpacePos);
     mAction = 2;
     return 1;
 }
@@ -308,7 +308,7 @@ int daPgRcer_c::StatePrepareForRace() {
         }
         if (mTalkPlayer->GetTalkState() == -1) {
             Sound::PlaySub(0x1f, 0x7f, 0, 0x15666, 0);
-            func_0201267c(0x4d, &mCamSpacePos);
+            PlayBank3SoundAt(0x4d, &mCamSpacePos);
             SetState(3);
         }
         break;
@@ -469,7 +469,7 @@ int daPgRcer_c::StateFinishRace() {
         {
             unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
             if (frame == 9 || frame == 0x15) {
-                func_0201267c(0xde, &mCamSpacePos);
+                PlayBank3SoundAt(0xde, &mCamSpacePos);
             }
         }
         break;
@@ -485,7 +485,7 @@ int daPgRcer_c::StateFinishRace() {
     {
         unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
         if (frame == 9 || frame == 0x15) {
-            func_0201267c(0xf3, &mCamSpacePos);
+            PlayBank3SoundAt(0xf3, &mCamSpacePos);
         }
     }
     return 1;
@@ -535,7 +535,7 @@ int daPgRcer_c::StateShowFinalText() {
                     id = 0xa8;
             }
             if (mTalkPlayer->ShowMessage(*this, id, &v, 1, 2) != 0) {
-                func_0201267c(0xdf, &mCamSpacePos);
+                PlayBank3SoundAt(0xdf, &mCamSpacePos);
                 ++mActionStep;
             }
         }
@@ -567,7 +567,7 @@ void daPgRcer_c::UpdateModelMatrix() {
 void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava2Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {

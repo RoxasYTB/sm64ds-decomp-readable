@@ -26,19 +26,19 @@
   "__ptmf_null": {
    "src/minigames/d_mg_banner.cpp": ["return:ElemFn"]
   },
-  "data_02092114": {
+  "gStarSelectPickedCharacter": {
    "src/game/player/d_a_ply_methods.cpp": ["return:signed char"],
    "src/ui/hud/CapIconMgr.cpp": ["return:signed char"]
   },
-  "data_0209b2e4": {
+  "gVsCourseIndex": {
    "src/game/stages/d_s_entry.cpp": ["return:unsigned char"],
    "src/game/stages/d_s_entry_methods.cpp": ["return:unsigned char"]
   },
   "data_0209d5b8": {
-   "src/unnamed/arm9/0201/func_0201a1bc.cpp": ["return:OSThread"],
-   "src/unnamed/arm9/0201/func_0201a244.cpp": ["return:OSThread"]
+   "src/system/thread/AsyncJob_IsDone.cpp": ["return:OSThread"],
+   "src/system/thread/AsyncJob_Start.cpp": ["return:OSThread"]
   },
-  "data_0209d6f4": {
+  "gMsgTextCursor": {
    "src/Message2.cpp": ["return:unsigned char *"]
   },
   "data_0209e660": {
@@ -48,24 +48,24 @@
    "src/engine/view/d_camera.cpp": ["return:int []"],
    "src/unnamed/arm9/0201/func_020197b8.cpp": ["return:unsigned char []"]
   },
-  "data_0209f224": {
+  "gLastCollectedStarId": {
    "src/KuppaScript.cpp": ["return:signed char"]
   },
-  "data_0209f5f8": {
+  "gWipeMainScreenOnly": {
    "src/minigames/d_s_mg_d3d_base.cpp": ["return:unsigned char"],
    "src/minigames/d_s_mini_gm.cpp": ["return:unsigned char"]
   },
-  "data_020a0c78": {
+  "gDefaultClps": {
    "src/engine/collision/d_bg_ch_sph_crr_query.cpp": ["return:CLPS"]
   },
   "data_020a0dbc": {
    "src/minigames/d_s_mg_trampoline.cpp": ["return:Vec2s"],
    "src/minigames/d_s_mg_trampoline2.cpp": ["return:Vec2s"]
   },
-  "data_020a0dd8": {
-   "src/unnamed/arm9/0203/func_0203b9bc.c": ["return:TPData"]
+  "gTouchPoint": {
+   "src/system/input/ReadTouchPanel.c": ["return:TPData"]
   },
-  "data_020a0ebc": {
+  "gZeroVector3": {
    "src/game/actors/d_a_ch_room.cpp": ["return:Vector3"],
    "src/game/actors/d_a_door.cpp": ["return:Vector3"],
    "src/game/actors/d_a_mugen_bgm.cpp": ["return:Vector3"],
@@ -78,10 +78,10 @@
    "src/game/actors/d_a_obj_hatena_block.cpp": ["return:char []"],
    "src/minigames/d_mg_hosts.cpp": ["return:Vector3_16"]
   },
-  "data_020a4bb8": {
+  "gActorInfoTable": {
    "src/runtime/actor/ActorBase.cpp": ["return:fBaseActorInfo * *"],
    "src/runtime/actor/d_actor.cpp": ["return:void *"],
-   "src/unnamed/arm9/0201/func_0201a054.cpp": ["return:void *"]
+   "src/system/boot/InitGame.cpp": ["return:void *"]
   },
   "sWbtBssTail": {
    "src/WBT_InitChild.cpp": ["return:int"],
@@ -91,13 +91,13 @@
   "gBirikyuElecStopAnimationFile": {
    "include/decl_common.h": ["return:int []"]
   },
-  "func_02018568": {
+  "IsLZ77Tagged": {
    "src/unnamed/arm9/0201/func_0201834c.cpp": ["param:#1 void *"]
   },
-  "func_02045e2c": {
+  "ModelComponents_SetBoneAnimation": {
    "src/engine/model/d_ext_model.cpp": ["param:#4 int"]
   },
-  "func_02046e28": {
+  "BMA_ApplyFrame": {
    "src/engine/model/d_ext_model.cpp": ["param:#1 ModelComponents *", "param:#2 BMA_File *"]
   },
   "func_ov079_02123d4c": {

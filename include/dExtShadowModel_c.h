@@ -49,7 +49,7 @@ struct dExtShadowModel_c : dExtModel_c {
     /* DECLARED, NEVER DEFINED HERE -- same reasoning as dExtSimpleModel_c (include/dExtSimpleModel_c.h)
        and dExtModel_c: undeclared, the compiler synthesises this constructor and
        INLINES it into every holder; the ROM calls _ZN17dExtShadowModel_cC1Ev
-       (0x02016068) out of line instead. */
+       out of line instead. */
     dExtShadowModel_c();
 
     /* --- vtable, in ROM order. Do not reorder. --- */

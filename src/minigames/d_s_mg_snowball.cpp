@@ -72,7 +72,7 @@ enum dScMgSnowball_c_AssetId {
 extern "C" {
 extern void RenderOamBothScreens(void *a, int b, int c, int d, int e, Matrix2x2 *f);
 extern OamAttr *sSnowballBitSprites[];
-extern void func_02012718(int a, int b);
+extern void PlayBank2AtScreenX(int a, int b);
 extern union Matrix4x3 gScratchMtx;
 extern const unsigned char sSnowballBitBResumeStates[4] = {1, 2, 0, 0};
 extern const unsigned char sSnowballBitAResumeStates[4] = {1, 2, 0, 0};
@@ -99,7 +99,7 @@ extern const u16 sSnowballCourseTiles[33][4] = {
 
 /* A random integer in [0, n): the generator's top 15 bits, scaled. */
 static inline u32 MgRandom(u32 n) {
-    return (((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * n >> 15;
+    return (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * n >> 15;
 }
 extern void DrawOamSprite(OamAttr *attr, int x, int y, struct Matrix2x2 *mtx);
 extern void Mg_SetTopScreenYOffset(int);
@@ -107,7 +107,7 @@ extern void SetBg2Offset(int, int);
 extern void SetBg3Offset(int, int);
 extern void SetSubBg2Offset(int, int);
 extern void SetSubBg3Offset(int, int);
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 void Mg_DrawNumberRotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 s32 GetGameLanguage(void);
@@ -577,15 +577,15 @@ void dScMgSnowball_c::UpdateSnowball() {
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
-                func_02012718(0x169, hit.x);
+                PlayBank2AtScreenX(0x169, hit.x);
                 if (mSoundPending == 1) {
-                    func_02012718(0x16a, mHitSound.x);
+                    PlayBank2AtScreenX(0x16a, mHitSound.x);
                     mSoundPending = 0;
                 }
             }
         }
     } else if (fastWallHit == 1 && mState == 1) {
-        func_02012718(0x168, hit.x);
+        PlayBank2AtScreenX(0x168, hit.x);
     }
 
     k = 0;
@@ -1235,12 +1235,12 @@ void dScMgSnowball_c::ResetScene() {
     static Vector3 sUnitY(0, 0x1000, 0);
 
     mSpinAxis = sUnitY;
-    func_0203ce80(&axis, &mSpinAxis);
+    Vec3_NormalizeTo(&axis, &mSpinAxis);
 
-    mSpinQuat[0] = data_02092768.x;
-    mSpinQuat[1] = data_02092768.y;
-    mSpinQuat[2] = data_02092768.z;
-    mSpinQuat[3] = data_02092768.w;
+    mSpinQuat[0] = gIdentityQuaternion.x;
+    mSpinQuat[1] = gIdentityQuaternion.y;
+    mSpinQuat[2] = gIdentityQuaternion.z;
+    mSpinQuat[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mSpinQuat, &sUnitY, &mSpinAxis);
     Quaternion_Normalize(mSpinQuat);
 
@@ -1289,7 +1289,7 @@ s32 dScMgSnowball_c::Render() {
     light.z = -0xff8;
     light.y = 0;
     light.x = 0;
-    func_0203cd80(&light, -0x2000);
+    Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
 
@@ -1432,9 +1432,9 @@ s32 dScMgSnowball_c::Behavior() {
         if (v == 0x3c) {
             mState = 1;
             Mg_ShowBanner(0xc, 0x80, 0x60, 0, -1, 0xd);
-            func_02012790(0x2a);
+            Sound_PlayBank2_2D(0x2a);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
-            func_02012790(0x2b);
+            Sound_PlayBank2_2D(0x2b);
         }
         break;
 
@@ -1512,11 +1512,11 @@ s32 dScMgSnowball_c::Behavior() {
         if (gate != 0) {
             mSoundPos = mPos;
             if (mBallSize < 0x10000)
-                func_02012718(0x165, mPos.x);
+                PlayBank2AtScreenX(0x165, mPos.x);
             else if (mBallSize < 0x20000)
-                func_02012718(0x166, mPos.x);
+                PlayBank2AtScreenX(0x166, mPos.x);
             else
-                func_02012718(0x167, mPos.x);
+                PlayBank2AtScreenX(0x167, mPos.x);
         }
 
         mScroll.y = mPos.y - 0x190000;
@@ -1544,12 +1544,12 @@ s32 dScMgSnowball_c::Behavior() {
         mScore += 1;
         t = mTimeLeft;
         if (t % 60 == 0) {
-            func_02012790(0x2b);
+            Sound_PlayBank2_2D(0x2b);
         } else {
             if (t < 0x258 && t % 30 == 0)
-                func_02012790(0x2b);
+                Sound_PlayBank2_2D(0x2b);
             else if (t < 0xb4 && t % 15 == 0)
-                func_02012790(0x2b);
+                Sound_PlayBank2_2D(0x2b);
         }
         if (mPos.y - mBallSize < (mGoalY << 12) + 0x10000) {
             Mg_SubmitScore(mScore);
@@ -1654,7 +1654,7 @@ s32 dScMgSnowball_c::Behavior() {
                         p->callbackParam = 0x4b17;
                         p->callbackScale = 0x3999;
                     }
-                    func_02012718(0x16b, mPos.x);
+                    PlayBank2AtScreenX(0x16b, mPos.x);
                     mCrashTimer += 1;
                 }
             }
@@ -2116,7 +2116,7 @@ void dScMgSnowball_c::Bit_InitAll() {
 
     for (j = 0; j < BIT_NUM; j++) {
         mBits[j].x = MgRandom(32) << 15;
-        r = RandomIntInternal(&data_0209d4b8.value);
+        r = RandomIntInternal(&gMinigameRng.value);
         q = (((r >> 16) & 0x7fff) * 0x18) >> 15;
         mBits[j].y = mScroll.y - 0x8000 + (q << 15);
         mBits[j].active = 1;
@@ -2124,7 +2124,7 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[j].kind = 0;
         mBits[j].driftState = 0;
         mBits[j].spriteA = MgRandom(5);
-        r = RandomIntInternal(&data_0209d4b8.value);
+        r = RandomIntInternal(&gMinigameRng.value);
         v = mBits[j].spriteA + ((((r >> 16) & 0x7fff) * 4) >> 15) + 1;
         v = v & 0xff;
         if (v >= 5)

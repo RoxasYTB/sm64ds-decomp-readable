@@ -10,9 +10,9 @@
  * SM64DS proves this class as daOnms_c through RTTI, allocation size and
  * vtable identity. The factory and profile spellings are reconstructed
  * source-style names, not recovered SM64DS symbols:
- * daOnms_c_classInit at 0x02132018 (historical alias ToxBox_Spawn) installs
+ * daOnms_c_classInit (historical alias ToxBox_Spawn) installs
  * this class's vtable and backs the ONIMASU registry profile, whose
- * descriptor at 0x021322ac is reconstructed as g_profile_ONIMASU.
+ * descriptor is reconstructed as g_profile_ONIMASU.
  * Provenance table: notes/butterfly-tornado-provenance.md. */
 #ifndef DAONMS_C_H
 #define DAONMS_C_H
@@ -82,9 +82,9 @@ struct daOnms_c : dBgActor_c {
     /* ov092 .rodata. Launch indexes the speeds by `how` (punch, kick,
        bump); Roll indexes sBankAxis by mOrientBits for the angle a sideways
        roll turns. Coined names. */
-    static const s32 sLaunchVertSpeed[3];   /* 0x02132074 */
-    static const s32 sLaunchHorzSpeed[3];   /* 0x02132080 */
-    static const s8  sBankAxis[64];         /* 0x0213208c */
+    static const s32 sLaunchVertSpeed[3];
+    static const s32 sLaunchHorzSpeed[3];
+    static const s8  sBankAxis[64];
 };
 
 typedef char daOnms_c_size_must_be_0x594[sizeof(struct daOnms_c) == 0x594 ? 1 : -1];

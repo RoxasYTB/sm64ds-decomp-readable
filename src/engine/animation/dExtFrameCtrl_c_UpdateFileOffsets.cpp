@@ -1,6 +1,6 @@
 //cpp
 /* dExtFrameCtrl_c::UpdateFileOffsets -- the BCA load-time fixup, arm9
- * 0x020469ac..0x020469e0. The four offsets in a freshly loaded BCA file
+ * The four offsets in a freshly loaded BCA file
  * are file-relative; rebase them into pointers.
  *
  * The four words are the scale, rotation and translation value arrays and

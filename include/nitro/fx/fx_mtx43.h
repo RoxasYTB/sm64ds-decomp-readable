@@ -3,7 +3,7 @@
 
 /*
  * NitroSDK's 4x3 matrix library (nitro/fx/fx_mtx43.h, libraries/fx/src/
- * fx_mtx43.c), arm9 .text 0x020527c0..0x02052ec8, under the SDK's own
+ * fx_mtx43.c), arm9 .text, under the SDK's own
  * signatures. Only the routines some caller names are declared so far; the
  * rest of the library (MTX_Concat43, MTX_Identity43_, ...) is still declared
  * with the game's Matrix4x3 in include/math/MtxStack.h.

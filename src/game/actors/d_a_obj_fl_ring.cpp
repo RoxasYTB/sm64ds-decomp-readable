@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov022/daObjFl_Ring_c, hand-curated.
- * 9 function(s), .text 0x021111a0..0x021115a8.
+ * 9 function(s).
  *
  * FL_RING, the fire ring of Lethal Lava Land (ov022): a dBgActor_c that turns
  * about Y at a rate kept in its own Z channel (mPrevAngle.z). It starts at
@@ -10,7 +10,7 @@
  * down. Then the rate returns to -0x100.
  *
  * NAME: daObjFl_Ring_c is the cartridge's RTTI spelling -- _ZTS at ov022
- * 0x02113ce0 is the byte string "14daObjFl_Ring_c", and _ZTI at 0x02113cd4
+ * _ZTS14daObjFl_Ring_c is the byte string "14daObjFl_Ring_c", and _ZTI
  * reads [__si_class_type_info+8, that string, _ZTI10dBgActor_c].
  *
  * The destructor is the key function, so this TU also emits _ZTV14daObjFl_Ring_c,
@@ -25,16 +25,15 @@
  * pair on its own.
  *
  * Notes:
- * - The three pointers this class's file table holds -- the ov022 .bss
- *   SharedFilePtrs at 0x02114500 and 0x02114508, and the ov064 CLPS block at
- *   0x0211bbac -- are unnamed rows in their modules' data. The two handles
+ * - The three pointers this class's file table holds: gFlRingModelFile,
+ *   gFlRingCollisionFile and sFlRingClpsBlock. The two handles
  *   are this TU's own .bss, defined at the bottom; the CLPS block is
  *   ov064's.
  * - The run ends with the trigger helper OnStoodOn, the collision callback
  *   StoodOnCallback that InitResources installs, and the registry factory
  *   daObjFl_Ring_c_classInit.
  * - g_profile_FL_RING, the registry row that names that factory, is ov022
- *   .data at 0x02113cf4 and lives outside this TU.
+ * data and lives outside this TU.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -47,18 +46,21 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "Sound.h"
 #include "math/CalcLib.h"
 
-/* This class's own file table, ov022 .data at 0x02113cc8: the model and
- * collision SharedFilePtrs (ov022 .bss 0x02114500 / 0x02114508, defined at
- * the bottom of this file) and the CLPS block SetFile is handed (ov064
- * 0x0211bbac). All three targets are unnamed rows in their modules' symbol
- * tables, so the table keeps its address-derived name. */
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Ring_c_ActorId {
+    ACTOR_OBJ_VOLCANO_CANNON = 243,
+};
+
+/* This class's own file table, ov022 .data: the model and
+ * collision SharedFilePtrs (ov022, defined at
+ * the bottom of this file) and the CLPS block SetFile is handed (ov064). */
 struct daObjFl_Ring_c_Files {
     SharedFilePtr *mModelFile;
     SharedFilePtr *mClsnFile;
     CLPS_Block *mClps;
 };
 
-extern daObjFl_Ring_c_Files data_ov022_02113cc8;
+extern daObjFl_Ring_c_Files sFlRingFiles;
 extern ModelFile gFlRingModelFile;
 extern ClsnFile gFlRingCollisionFile;
 
@@ -102,13 +104,13 @@ void daObjFl_Ring_c::OnStoodOn(dActor_c *other) {
 }
 
 s32 daObjFl_Ring_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(*data_ov022_02113cc8.mModelFile);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(*sFlRingFiles.mModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *k = dBgW_Kc::LoadFile(*data_ov022_02113cc8.mClsnFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *data_ov022_02113cc8.mClps);
+    KCL_File *k = dBgW_Kc::LoadFile(*sFlRingFiles.mClsnFile);
+    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *sFlRingFiles.mClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)StoodOnCallback);
@@ -158,7 +160,7 @@ s32 daObjFl_Ring_c::Behavior() {
             v[1] = mPos.y;
             v[2] = mPos.z;
             v[1] = mPos.y + 0x1f4000;
-            s = (daObj_volcanoCannon_c *)dActor_c::Spawn(0xf3, 0, *(Vector3 *)v, 0, mAreaId, -1);
+            s = (daObj_volcanoCannon_c *)dActor_c::Spawn(ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3 *)v, 0, mAreaId, -1);
             s->mSpawner = this;
             s->mKillPosY = mPos.y;
             mSpawnCount++;
@@ -189,8 +191,8 @@ s32 daObjFl_Ring_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov022_02113cc8.mModelFile->Release();
-    data_ov022_02113cc8.mClsnFile->Release();
+    sFlRingFiles.mModelFile->Release();
+    sFlRingFiles.mClsnFile->Release();
     return 1;
 }
 
@@ -205,10 +207,10 @@ extern "C" SpawnInfo<daObjFl_Ring_c> g_profile_FL_RING = {
 
 /* This class's own file table: the two SharedFilePtrs constructed below and
  * the ov064 collision-property block the mesh collider is handed. */
-extern "C" u32 data_ov064_0211bbac[];
+extern "C" u32 sFlRingClpsBlock[];
 
-daObjFl_Ring_c_Files data_ov022_02113cc8 = {
+daObjFl_Ring_c_Files sFlRingFiles = {
     &gFlRingModelFile,
     &gFlRingCollisionFile,
-    (CLPS_Block *)data_ov064_0211bbac,
+    (CLPS_Block *)sFlRingClpsBlock,
 };

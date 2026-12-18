@@ -86,7 +86,7 @@ extern TexSeqFile *const sSegmentTexSeqFiles[];
 extern AnimFile *const sSegmentWalkAnims[];
 extern unsigned char sDemoWaitTimeByHealth[];
 extern const s32 sSegmentClipRadius[];
-extern int func_020092c4(void *arg0, void *out, void *target);
+extern int Camera_EaseOutToward(void *arg0, void *out, void *target);
 extern const u32 sSegmentParticleIds[];
 extern dCamera_c *gCamera;
 }
@@ -250,7 +250,7 @@ void daHanachan_c::StateDeadInit() {
     mDeathSegment = 0;
     mDefeated = 1;
     mStateTimer = 5;
-    func_0201267c(287, &mCamSpacePos);
+    PlayBank3SoundAt(287, &mCamSpacePos);
 }
 
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
@@ -306,7 +306,7 @@ void daHanachan_c::StateDamageMain() {
             return;
     }
 
-    func_0201267c(0x11b, &mCamSpacePos);
+    PlayBank3SoundAt(0x11b, &mCamSpacePos);
     SetState(6);
 }
 
@@ -325,7 +325,7 @@ void daHanachan_c::StateDamageInit() {
    compiler temporary like VEC_Mag's: StateMoveMain's len and rnd then colour
    in the ROM's order (len r5, rnd r4). */
 static inline int LevelRandom() {
-    return RandomIntInternal(&data_0209e650.value);
+    return RandomIntInternal(&gActorRng.value);
 }
 
 /* MOVE: wander and keep near home, checking player contact. Once defeated, fall away when a player comes near. */
@@ -520,7 +520,7 @@ void daHanachan_c::StateDemoCallMain() {
     Message::PrepareTalk();
     gCamera->SetFlag_3();
     mDriveCamera = 1;
-    func_0201267c(0x11b, &mCamSpacePos);
+    PlayBank3SoundAt(0x11b, &mCamSpacePos);
     SetState(2);
 }
 
@@ -642,7 +642,7 @@ void daHanachan_c::HandlePlayerHits() {
         playerPos = *src;
         if (IsStompedBy(cyl, a) != 0) {
             ((daPly_c *)a)->Bounce(0x28000);
-            func_0201267c(0x11c, &mCamSpacePos);
+            PlayBank3SoundAt(0x11c, &mCamSpacePos);
             if ((unsigned int)i > 1) {
                 mSegmentBounceTimer[i] = 0x1e;
                 return;
@@ -791,9 +791,9 @@ int daHanachan_c::Behavior() {
         if (mWithMeshClsn.IsOnGround() != 0) {
             if ((((u32)mAnmModels[0].currFrame << 4) >> 16) == 6) {
                 if (mHealth == 2)
-                    func_0201267c(0x10a, &mCamSpacePos);
+                    PlayBank3SoundAt(0x10a, &mCamSpacePos);
                 else
-                    func_0201267c(0x11d, &mCamSpacePos);
+                    PlayBank3SoundAt(0x11d, &mCamSpacePos);
             }
             if (mHealth == 2) {
                 Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
@@ -804,7 +804,7 @@ int daHanachan_c::Behavior() {
     animFile = sSegmentDamageAnims[0];
     if (mAnmModels[0].file == animFile->filePtr &&
         (((u32)mAnmModels[0].currFrame << 4) >> 16) == 0xf) {
-        func_0201267c(0x11e, &mCamSpacePos);
+        PlayBank3SoundAt(0x11e, &mCamSpacePos);
     }
 
     for (i = 0; i < 5; i++) {
@@ -907,8 +907,8 @@ int daHanachan_c::Behavior() {
         MTX_MultVec43(&camB, &gScratchMtx, &scratch);
         Vec3_Add(&t1, &mPos, &scratch);
         camB = t1;
-        func_020092c4(cam, &cam->lookAt, &camA);
-        func_020092c4(cam, &cam->pos, &camB);
+        Camera_EaseOutToward(cam, &cam->lookAt, &camA);
+        Camera_EaseOutToward(cam, &cam->pos, &camB);
     }
 
     return 1;

@@ -3,8 +3,8 @@
 
 #include "types.h"
 
-/* The root of the mesh-collision hierarchy, vtable _ZTV4dBgW
- * at 0x02099388. The chain: dBgW -> dBgW_Kc (static KCL
+/* The root of the mesh-collision hierarchy, vtable _ZTV4dBgW.
+ * The chain: dBgW -> dBgW_Kc (static KCL
  * mesh) and dBgW -> ... -> dBgW_KcMbg ->
  * dBgW_KcMbgSclY.
  *
@@ -13,7 +13,7 @@
  *   slot  0/1  ~dBgW (see THE TWO DESTRUCTOR BODIES below)
  *   slot  2    Virtual08()                      - no-op here
  *   slot  3    null - pure; derived tables hold GetSurfaceInfo in ITCM
- *              (0x01ffd920, named in config/arm9/itcm/symbols.txt)
+ *              (named in config/arm9/itcm/symbols.txt)
  *   slot  4    null - pure; GetNormal(s16, Vector3 &) in derived tables
  *   slot  5    null - pure; GetTriangleOrigin(s16, Vector3 &) in derived
  *   slot  6    DetectClsn(dBgCh_Gnd &)      - returns false here
@@ -42,7 +42,7 @@
  * derive. #1203 settled it.
  *
  * Re-verified 2026-08-19 against the cartridge: the word in vtable slot 0
- * (0x02099388) is 0x0203968c; that address has ONE reference in
+ * is 0x0203968c; that address has ONE reference in
  * config/arm9/relocs.txt -- the vtable itself -- and 0x02039658 has THREE,
  * the direct calls. D1-in-vtable, D2-direct-called, as the rule requires.
  *

@@ -1,0 +1,9 @@
+module	addr	old	new	evidence
+ov053	0x021123f4	data_ov053_021123f4	gKurikingMaterialAnimationFile	Goomboss level data: d_a_kuri_king binds it with dExtAnmMaterial_c::Prepare and mMaterialChanger.SetFile
+ov053	0x02112404	data_ov053_02112404	gKurikingAngerTexSrtAnimation	Goomboss level data: sKuriKingAnims pairs it with the anger and spawn clips
+ov053	0x0211244c	data_ov053_0211244c	gKurikingDamageTexSrtAnimation	Goomboss level data: sKuriKingAnims pairs it with the damage-back and damage-front clips
+ov053	0x02112464	data_ov053_02112464	gKurikingDownStartTexSrtAnimation	Goomboss level data: sKuriKingAnims pairs it with the down-start clip
+ov053	0x021124c4	data_ov053_021124c4	gKurikingDownTexSrtAnimation	Goomboss level data: sKuriKingAnims pairs it with the down clip
+ov053	0x02112434	data_ov053_02112434	gKurikingSerchWaitTexSrtAnimation	Goomboss level data: sKuriKingAnims pairs it with the search-wait clip
+ov053	0x021124ac	data_ov053_021124ac	gKurikingWalkTexSrtAnimation	Goomboss level data: sKuriKingAnims pairs it with the wait, walk and turn clips
+ov053	0x02112494	data_ov053_02112494	gKurikingUnplayedTexSrtAnimation	Goomboss level data: prepared in sKurikingTexSrtAnimations, no sKuriKingAnims clip plays it

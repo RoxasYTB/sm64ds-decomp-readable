@@ -9,15 +9,15 @@ class daPly_c;
 struct ModelFile;
 
 /* The plain warp door -- the leaf dActor_c child whose code is the ov100
- * linker unit 0x021443f4..0x021458d4, src/game/actors/d_a_door.cpp (its registry
- * factory included; daStarGate_c starts at 0x021458d4). Distinct from
+ * linker unit, src/game/actors/d_a_door.cpp (its registry
+ * factory included; daStarGate_c starts). Distinct from
  * StarDoor and daChRoom_c, which are their own classes/headers.
  *
- * DERIVATION. tools/rtti_extract.py has the RTTI record at ov100 0x02148158,
+ * DERIVATION. tools/rtti_extract.py has the RTTI record at ov100,
  * mangled "8daDoor_c", with ONE base, dActor_c, at subobject offset 0.
  *
- * NAME. The cartridge names this class: _ZTS8daDoor_c at 0x0214814c,
- * _ZTI8daDoor_c at 0x02148158, and the vtable _ZTV8daDoor_c at 0x02148188
+ * NAME. The cartridge names this class: _ZTS8daDoor_c,
+ * _ZTI8daDoor_c, and the vtable _ZTV8daDoor_c
  * that the factory and destructor store. Earlier work coined the name
  * "Door" for it (_ZTV4Door, _ZN4DoorD1Ev and so on); every one of those now
  * spells the ROM's name. It is a leaf: nothing in the image derives from it.
@@ -25,15 +25,15 @@ struct ModelFile;
  * VTABLE. data_02148188 (_ZTV8daDoor_c) is 31 slots, the same count as dActor_c's
  * own table -- confirmed with tools/rtti_vtables.py --own daDoor_c, which also
  * shows the destructor pair already migrated as a method pair
- * (_ZN8daDoor_cD1Ev / _ZN8daDoor_cD0Ev, ov100 0x021443f4 / 0x02144424) by earlier
+ * (_ZN8daDoor_cD1Ev / _ZN8daDoor_cD0Ev, ov100 / 0x02144424) by earlier
  * work, before this class had its own header. This class overrides five
  * slots beyond the destructor:
  *
- *   0   InitResources      ov100 0x021455a0
- *   3   CleanupResources   ov100 0x0214542c
- *   6   Behavior           ov100 0x02145550
- *   9   Render             ov100 0x021454c8
- *   12  OnPendingDestroy   ov100 0x021454c4
+ *   0   InitResources      ov100
+ *   3   CleanupResources   ov100
+ *   6   Behavior           ov100
+ *   9   Render             ov100
+ *   12  OnPendingDestroy   ov100
  *
  * all five in src/game/actors/d_a_door.cpp.
  *

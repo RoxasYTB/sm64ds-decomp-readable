@@ -1,11 +1,11 @@
 //cpp
-/* Mutexes (the Nitro SDK's os_mutex.c), arm9 .text 0x02058960..0x02058bb0.
+/* Mutexes (the Nitro SDK's os_mutex.c), arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_mutex.c has, in this order, OS_InitMutex,
  * OS_LockMutex, OS_UnlockMutex, OSi_UnlockAllMutex, OS_TryLockMutex,
  * OSi_EnqueueTail and OSi_DequeueItem. mwccarm defers the bodies and emits
- * them in reverse, so the ROM runs bottom-up: OSi_DequeueHead at 0x02058960,
- * OS_InitMutex at 0x02058b9c.
+ * them in reverse, so the ROM runs bottom-up: OSi_DequeueHead,
+ * OS_InitMutex.
  *
  * This SDK is older than pret's. Its thread queue is a 16-bit mask of thread
  * ids (nitro/os/thread.h), OS_TryLockMutex does not put the mutex on the

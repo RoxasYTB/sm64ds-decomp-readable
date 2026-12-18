@@ -1,12 +1,12 @@
 //cpp
 /* The rotating fire bar (registry profile FL_KOMA_U),
- * .text 0x02118138..0x021185c0. The out-of-line destructor is the key
+ * The out-of-line destructor is the key
  * function, so this TU emits _ZTV/_ZTI/_ZTS15daObjFl_KomaU_c: _ZTS is
- * "15daObjFl_KomaU_c" at ov064 0x0211bdd8 and _ZTI at 0x0211bdcc reads
+ * "15daObjFl_KomaU_c" and _ZTI reads
  * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
  * previously called the class RotatingFirebar (coined). #pragma
  * defer_codegen off lays .text down in source order. The last function is
- * the registry factory daObjFl_KomaU_c_classInit (0x02118564),
+ * the registry factory daObjFl_KomaU_c_classInit,
  * `new daObjFl_KomaU_c()`; the dCcPos_c array's user-declared constructor
  * and destructor are what make the implicit constructor emit the ROM's
  * __cxa_vec_ctor over mColliders.
@@ -25,6 +25,11 @@ enum daObjFl_KomaU_c_AssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_KomaU_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 #pragma defer_codegen off
 
 struct FileTable {
@@ -33,15 +38,15 @@ struct FileTable {
     CLPS_Block *clps;
 };
 
-extern const FileTable data_ov064_0211adbc;
+extern const FileTable sFlKomaUFiles;
 
 daObjFl_KomaU_c::~daObjFl_KomaU_c() {}
 
 s32 daObjFl_KomaU_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov064_0211adbc.model->Release();
-    data_ov064_0211adbc.collision->Release();
+    sFlKomaUFiles.model->Release();
+    sFlKomaUFiles.collision->Release();
     return 1;
 }
 
@@ -58,7 +63,7 @@ static inline int IsOffScreen(dActor_c *actor) {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 s32 daObjFl_KomaU_c::Behavior() {
@@ -120,13 +125,13 @@ s32 daObjFl_KomaU_c::Behavior() {
 s32 daObjFl_KomaU_c::InitResources() {
     int i;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov064_0211adbc.model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlKomaUFiles.model), 1, -1);
     for (i = 0; i < 8; i++)
         mColliders[i].Init(mPos, 0x4b000, 0x96000, 0x200002, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov064_0211adbc.collision), mClsnMat, 0x199,
-                          mAngle.y, *data_ov064_0211adbc.clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sFlKomaUFiles.collision), mClsnMat, 0x199,
+                          mAngle.y, *sFlKomaUFiles.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     return 1;
 }
@@ -143,12 +148,12 @@ daObjFl_KomaU_c *daObjFl_KomaU_c_classInit() {
 ModelFile gFlKomaUModelFile(ASSET_FL_KOMA_U_BMD);
 ClsnFile gFlKomaUCollisionFile(ASSET_FL_KOMA_U_KCL);
 
-CLPS_Block data_ov064_0211bdac = {
+CLPS_Block sFlKomaUClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-extern const FileTable data_ov064_0211adbc = {&gFlKomaUModelFile, &gFlKomaUCollisionFile,
-                                              &data_ov064_0211bdac};
+extern const FileTable sFlKomaUFiles = {&gFlKomaUModelFile, &gFlKomaUCollisionFile,
+                                              &sFlKomaUClpsBlock};

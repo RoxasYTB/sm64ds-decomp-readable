@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov079/daObjBkKillerdai_c.
- * 9 function(s), .text 0x02126dbc..0x021271e4. The Bullet Bill launcher
+ * 9 function(s). The Bullet Bill launcher
  * (BK_KILLER_DAI).
  *
  * Behavior fires actor 0xde when none is already out and the player
@@ -8,17 +8,17 @@
  * and mesh, and leaves the actor dormant on two courses.
  *
  * NAME: _ZTS18daObjBkKillerdai_c is "18daObjBkKillerdai_c" at ov079
- * 0x02127f7c; _ZTI at 0x02127f70 reads [__si_class_type_info, that string,
+ * _ZTS18daObjBkKillerdai_c; _ZTI reads [__si_class_type_info, that string,
  * _ZTI10dBgActor_c]. The tree previously called the class BillBlaster
  * (coined; vtable address only).
  *
  * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x02126dbc), D0
- * (0x02126e00), then a D2 the cartridge has no home for (manifest: deadstrip);
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
+ * then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is
  * ROM-ascending, and the classInit factory appends after InitResources.
  *
- * daObjBkKillerdai_c_classInit (0x021271b4..0x021271e4, historical alias
+ * daObjBkKillerdai_c_classInit (historical alias
  * BillBlaster_Spawn) hand-called fBase_c::operator new(804) + the inherited
  * dBgActor_c ctor + this class's vtable store. daObjBkKillerdai_c has no
  * user-declared constructor, so `new daObjBkKillerdai_c()` reproduces the
@@ -49,6 +49,11 @@
 #include "SaveBlock.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjBkKillerdai_c_ActorId {
+    ACTOR_KILLER = 222,
+};
+
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjBkKillerdai_c_AssetId {
     ASSET_KILLER_BODY_BMD = 0x0352,
@@ -57,17 +62,17 @@ enum daObjBkKillerdai_c_AssetId {
     ASSET_BK_KILLER_DAI_KCL = 0x0598
 };
 
-/* This TU's statics, in the order the retail initializer (0x02127a10)
+/* This TU's statics, in the order the retail initializer
  * builds them: the bill's face and body models (d_a_klr.cpp reads both
  * through externs), then the launcher model and mesh. */
-ModelFile data_ov079_021282f0(ASSET_KILLER_FACE_BMD);
-ModelFile data_ov079_02128300(ASSET_KILLER_BODY_BMD);
+ModelFile gKillerFaceModelFile(ASSET_KILLER_FACE_BMD);
+ModelFile gKillerBodyModelFile(ASSET_KILLER_BODY_BMD);
 ModelFile gBkKillerDaiModelFile(ASSET_BK_KILLER_DAI_BMD);
 ClsnFile gBkKillerDaiCollisionFile(ASSET_BK_KILLER_DAI_KCL);
 
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with one
  * entry, then the default entries. */
-CLPS_Block data_ov079_02127e7c = {
+CLPS_Block sBkKillerDaiClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -80,10 +85,10 @@ struct BkKillerFiles {
     SharedFilePtr *collision;
     CLPS_Block *clps;
 };
-BkKillerFiles data_ov079_02127f64 = {
+BkKillerFiles sBkKillerDaiFiles = {
     &gBkKillerDaiModelFile,
     &gBkKillerDaiCollisionFile,
-    &data_ov079_02127e7c,
+    &sBkKillerDaiClpsBlock,
 };
 
 extern s8 gCurrentSublevel;
@@ -124,10 +129,10 @@ void daObjBkKillerdai_c::OnHitByMegaChar(daPly_c &player) {
 s32 daObjBkKillerdai_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov079_02127f64.model->Release();
-    data_ov079_02127f64.collision->Release();
-    data_ov079_02128300.Release();
-    data_ov079_021282f0.Release();
+    sBkKillerDaiFiles.model->Release();
+    sBkKillerDaiFiles.collision->Release();
+    gKillerBodyModelFile.Release();
+    gKillerFaceModelFile.Release();
     return 1;
 }
 
@@ -154,7 +159,7 @@ s32 daObjBkKillerdai_c::Behavior() {
             pos.x = x;
             pos.z = z;
             pos.y = y;
-            dActor_c *spawned = dActor_c::Spawn(0xde, 0, pos, &mAngle, mAreaId, -1);
+            dActor_c *spawned = dActor_c::Spawn(ACTOR_KILLER, 0, pos, &mAngle, mAreaId, -1);
             mSpawnedUniqueID = spawned->uniqueID;
             static_cast<daKlr_c *>(spawned)->mLauncher = this;
         }
@@ -167,14 +172,14 @@ s32 daObjBkKillerdai_c::InitResources() {
     void *file;
     s8 course;
 
-    dExtSimpleModel_c::LoadFile(data_ov079_02128300);
-    dExtSimpleModel_c::LoadFile(data_ov079_021282f0);
-    file = dExtSimpleModel_c::LoadFile(*data_ov079_02127f64.model);
+    dExtSimpleModel_c::LoadFile(gKillerBodyModelFile);
+    dExtSimpleModel_c::LoadFile(gKillerFaceModelFile);
+    file = dExtSimpleModel_c::LoadFile(*sBkKillerDaiFiles.model);
     mModel.SetFile((BMD_File *)file, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    file = dBgW_Kc::LoadFile(*data_ov079_02127f64.collision);
-    mMeshCollider.SetFile((KCL_File *)(file), mClsnMat, 0x199, mAngle.y, *data_ov079_02127f64.clps);
+    file = dBgW_Kc::LoadFile(*sBkKillerDaiFiles.collision);
+    mMeshCollider.SetFile((KCL_File *)(file), mClsnMat, 0x199, mAngle.y, *sBkKillerDaiFiles.clps);
 
     mSpawnedUniqueID = 0;
 

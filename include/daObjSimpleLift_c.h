@@ -8,13 +8,13 @@
  * at 0x2ec, all inherited. Layout evidence: notes/platform-provenance.md.
  *
  * SM64DS proves this class as daObjSimpleLift_c through RTTI, allocation
- * size and vtable identity: the vtable at ov091:0x02135080 carries
- * _ZTI17daObjSimpleLift_c (0x02134f40) in its typeinfo word, and that
- * record's type-name string at 0x02134f4c reads "17daObjSimpleLift_c".
+ * size and vtable identity: the vtable carries
+ * _ZTI17daObjSimpleLift_c in its typeinfo word, and that
+ * record's type-name string reads "17daObjSimpleLift_c".
  * The factory and profile spellings below are reconstructed source-style
  * names -- evidence-bounded proposals, not recovered SM64DS symbols.
  *
- * The seven daObjSimpleLift_c_classInit_* factories (0x021327e8..0x02132938,
+ * The seven daObjSimpleLift_c_classInit_* factories (
  * one per registry profile) each allocate 0x330 and install this class's
  * cartridge vtable; they are `new daObjSimpleLift_c()` and live in
  * src/game/actors/d_a_obj_simple_lift.cpp alongside the rest of the class. */

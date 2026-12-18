@@ -179,7 +179,7 @@ asm void MTX_Identity43_(Matrix4x3 *m)
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_Scale43_ @ 0x020527e8 (arm9, Thumb): build 4x3 fx32 scale matrix
+// MTX_Scale43_ (arm9, Thumb): build 4x3 fx32 scale matrix
 // from (sx, sy, sz): rows {sx,0,0},{0,sy,0},{0,0,sz},{0,0,0}.
 
 #pragma thumb on
@@ -201,7 +201,7 @@ asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotX43_ @ 0x02052800 (arm9, Thumb): build 4x3 fx32 X-rotation matrix
+// MTX_RotX43_ (arm9, Thumb): build 4x3 fx32 X-rotation matrix
 // from (sin, cos): rows {1,0,0},{0,c,s},{0,-s,c},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
@@ -227,7 +227,7 @@ asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotY43_ @ 0x02052820 (arm9, Thumb): build 4x3 fx32 Y-rotation matrix
+// MTX_RotY43_ (arm9, Thumb): build 4x3 fx32 Y-rotation matrix
 // from (sin, cos): rows {c,0,-s},{0,1,0},{s,0,c},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
@@ -251,7 +251,7 @@ asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotZ43_ @ 0x0205283c (arm9, Thumb): build 4x3 fx32 Z-rotation matrix
+// MTX_RotZ43_ (arm9, Thumb): build 4x3 fx32 Z-rotation matrix
 // from (sin, cos): rows {c,s,0},{-s,c,0},{0,0,1},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 

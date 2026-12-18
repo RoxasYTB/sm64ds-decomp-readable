@@ -6,7 +6,7 @@
  * This is the water plane, not daObjMc_Metalnet_c / daMcFlag_c / daSBird_c.
  *
  * This one file is the production source for the whole class. It licenses
- * the contiguous .text run 0x02111a70..0x02111dc4 in ov009
+ * the contiguous .text run in ov009
  * (config/tu_manifest.d/ov009/daObjMcWater_c.json).
  *
  * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
@@ -29,6 +29,11 @@
 #include "private/BTA_File.h"
 #include "SpawnInfo.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjMcWater_c_ActorId {
+    ACTOR_WATERFALL = 197,
+};
+
 struct BMD_File;
 struct KCL_File;
 
@@ -37,20 +42,20 @@ extern int gWaterHeight;
 
 /* Stage data owned by d_s_map_ov009.c: the water texture animation and
  * surface collision properties. */
-extern BTA_File data_ov009_02112bc4;
-extern CLPS_Block data_ov009_02112c38;
+extern BTA_File sObjMcWaterTexAnim;
+extern CLPS_Block sObjMcWaterClps;
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjMcWater_c_AssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
 
 /* This TU's file handles and spawn tables, in the order the retail
-   initializer (0x02112524) builds them. */
+   initializer builds them. */
 ModelFile gMcWaterModelFile(ASSET_MC_WATER_BMD);
 ClsnFile gMcWaterCollisionFile(ASSET_MC_WATER_KCL);
 
 /* SpawnWaterfalls spawns actor 0xc5 at each of the seven positions in one
    of these tables. Its default table: */
-Vector3 data_ov009_02113d8c[7] = {
+Vector3 sMcWaterWaterfallPositions[7] = {
     Vector3(-0x16b2000, -0x5a000, -0x9f6000),  Vector3(-0x15e0000, -0x5a000, -0xad2000),
     Vector3(-0x1540000, -0x5a000, -0xbc2000),  Vector3(-0x14aa000, -0x5a000, -0xcbc000),
     Vector3(-0x1450000, -0x5a000, -0xdca000),  Vector3(-0x141e000, -0x5a000, -0xeec000),
@@ -58,7 +63,7 @@ Vector3 data_ov009_02113d8c[7] = {
 };
 
 /* ... when bit 0x80000 of gSaveBlock.file.flags2 is set: */
-Vector3 data_ov009_02113e34[7] = {
+Vector3 sMcWaterLoweredWaterfallPositions[7] = {
     Vector3(-0x152c000, -0x320000, -0x97e000), Vector3(-0x1450000, -0x320000, -0xa46000),
     Vector3(-0x13a6000, -0x320000, -0xb2c000), Vector3(-0x1324000, -0x320000, -0xc30000),
     Vector3(-0x12ac000, -0x320000, -0xd34000), Vector3(-0x12ac000, -0x320000, -0xda2000),
@@ -66,14 +71,13 @@ Vector3 data_ov009_02113e34[7] = {
 };
 
 /* ... and when gGameMode is 1: */
-Vector3 data_ov009_02113de0[7] = {
+Vector3 sMcWaterVsWaterfallPositions[7] = {
     Vector3(-0x14d2000, -0x42e000, -0x960000), Vector3(-0x140a000, -0x42e000, -0xa32000),
     Vector3(-0x136a000, -0x42e000, -0xb18000), Vector3(-0x12f2000, -0x42e000, -0xc12000),
     Vector3(-0x1284000, -0x42e000, -0xd0c000), Vector3(-0x1266000, -0x42e000, -0xe1a000),
     Vector3(-0x128e000, -0x42e000, -0xf32000),
 };
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: CastleWater_Spawn. */
@@ -86,7 +90,6 @@ static inline int IsVsMode(void) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::InitResources() {
     if (!IsVsMode()) {
         if (gSaveBlock.file.flags2 & 0x80000) {
@@ -97,13 +100,13 @@ int daObjMcWater_c::InitResources() {
         BMD_File *bmd = dExtSimpleModel_c::LoadFile(gMcWaterModelFile);
         mModel.SetFile(bmd, 1, 0x14);
     }
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, data_ov009_02112bc4);
-    mTexTransformer.SetFile(data_ov009_02112bc4, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, sObjMcWaterTexAnim);
+    mTexTransformer.SetFile(sObjMcWaterTexAnim, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gMcWaterCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov009_02112c38);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjMcWaterClps);
     }
     mMeshCollider.Enable(this);
     {
@@ -116,7 +119,6 @@ int daObjMcWater_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Behavior() {
     mTexTransformer.speed = 0x1000;
     mTexTransformer.Advance();
@@ -124,14 +126,12 @@ int daObjMcWater_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Render() {
     mTexTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjMcWater_c::CleanupResources() {
     gMcWaterModelFile.Release();
@@ -142,23 +142,21 @@ int daObjMcWater_c::CleanupResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjMcWater_c::SpawnWaterfalls() {
     Vector3 *vec;
     int i;
     if (IsVsMode()) {
         if (mPos.x > 0)
             return;
-        vec = data_ov009_02113de0;
+        vec = sMcWaterVsWaterfallPositions;
     } else {
-        vec = (gSaveBlock.file.flags2 & 0x80000) ? data_ov009_02113e34 : data_ov009_02113d8c;
+        vec = (gSaveBlock.file.flags2 & 0x80000) ? sMcWaterLoweredWaterfallPositions : sMcWaterWaterfallPositions;
     }
     for (i = 0; i < 7; i++) {
-        dActor_c::Spawn(0xc5, 0, vec[i], 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_WATERFALL, 0, vec[i], 0, mAreaId, -1);
     }
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjMcWater_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

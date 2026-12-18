@@ -50,7 +50,7 @@ enum {
 
 extern ModelFile gMantaModelFile;
 extern ModelFile gWRingModelFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern AnimFile gMantaSwimAnimationFile;
 extern unsigned char gGameMode;
 
@@ -126,7 +126,7 @@ int daManta_c::ExecuteSwim() {
                     if (slot == key) {
                         mRingRead = i;
                         mRingCount += 1;
-                        func_02012790(MANTA_COLLECT_JINGLE);
+                        Sound_PlayBank2_2D(MANTA_COLLECT_JINGLE);
                         num1 = mHitRing->mPos;
                         SpawnNumber(num1, mRingCount, 0, 0, 0);
                         mHitRing = 0;
@@ -147,7 +147,7 @@ int daManta_c::ExecuteSwim() {
                 slot = ids[slot];
                 if (slot == ringId) {
                     mRingCount += 1;
-                    func_02012790(MANTA_COLLECT_JINGLE);
+                    Sound_PlayBank2_2D(MANTA_COLLECT_JINGLE);
                     num2 = mHitRing->mPos;
                     SpawnNumber(num2, mRingCount, 0, 0, 0);
                     mHitRing = 0;
@@ -217,7 +217,7 @@ void daManta_c::UpdateModelAndRingPos() {
 int daManta_c::CleanupResources() {
     gMantaModelFile.Release();
     gWRingModelFile.Release();
-    data_ov002_0210d9a8.Release();
+    gNumberModelFile.Release();
     gMantaSwimAnimationFile.Release();
     return 1;
 }
@@ -286,7 +286,7 @@ static inline int IsGameMode(int mode) {
 int daManta_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMantaModelFile), 1, -1);
     dExtSimpleModel_c::LoadFile(gWRingModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
     dExtFrameCtrl_c::LoadFile(gMantaSwimAnimationFile);
 
     mPathID = param1 & 0xff;

@@ -33,7 +33,7 @@ void StartExitFaderWipe(int);
 void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
 int IsStarCollectedInLevel(signed char levelID, int starID);
 
-extern u8 data_0209f2c0;
+extern u8 gClockTowerSetting;
 extern unsigned char gLocalPlayerId;
 extern daPly_c *gPlayers[];
 extern signed char gNextSublevel;
@@ -165,11 +165,11 @@ s32 daChScene_c::Behavior() {
                                             o = dActor_c::FindWithActorID(0x12a, o);
                                         }
                                         if (o != 0) {
-                                            func_02012790(0x16);
+                                            Sound_PlayBank2_2D(0x16);
                                         } else if (gNextSublevel == 0xd) {
-                                            func_02012790(0x1e);
+                                            Sound_PlayBank2_2D(0x1e);
                                         } else {
-                                            func_02012790(0x19);
+                                            Sound_PlayBank2_2D(0x19);
                                         }
                                     } else {
                                         int t = (signed char)(int)((param1 >> 24));
@@ -180,7 +180,7 @@ s32 daChScene_c::Behavior() {
                                         }
                                         mHorzSpeed = out2.z;
                                         cam->LookAtExit(*this);
-                                        func_02012790(0x1e);
+                                        Sound_PlayBank2_2D(0x1e);
                                     }
                                 }
                             }
@@ -216,7 +216,7 @@ s32 daChScene_c::CleanupResources() {
    names: level in the top byte, entrance in the next, and LoadLevel's last
    argument in the third (0xff passes as -1). */
 void daChScene_c::LoadDestinationLevel() {
-    data_0209f2c0 = (u8)mAngle.z;
+    gClockTowerSetting = (u8)mAngle.z;
     {
         u32 v = param1;
         u32 hi = v >> 24;

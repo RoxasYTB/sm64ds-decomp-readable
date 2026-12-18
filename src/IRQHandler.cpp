@@ -1,6 +1,5 @@
 //cpp
-/* IRQ entry and thread switch (SDK os_irqHandler.c, the ITCM part),
- * itcm .text 0x01ffd97c..0x01ffdb28.
+/* IRQ entry and thread switch (SDK os_irqHandler.c, the ITCM part).
  *
  * OS_IrqHandler (pret/pokediamond OS_irqHandler.c): read IE & IF,
  * acknowledge the highest-priority (lowest) set bit and jump to its handler

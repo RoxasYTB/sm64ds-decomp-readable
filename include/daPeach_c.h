@@ -9,14 +9,14 @@
 
 struct daPly_c;
 
-/* The cartridge RTTI names this class daPeach_c: the word at 0x0212ffbc loads
- * the __si_class_type_info record at 0x0212ff90, whose name string at
+/* The cartridge RTTI names this class daPeach_c: the word loads
+ * the __si_class_type_info record, whose name string at
  * 0x0212ff84 reads `9daPeach_c`. The tree previously coined it `PrincessPeach`.
  * That record points directly at dActor_c at offset zero, and its vtable has
  * the same 31 slots as that base's table.
  *
  * The five state pairs below are not inferred from address adjacency. Ten
- * eight-byte ROM PMF constants at 0x0212ff34..0x0212ff83 are copied into
+ * eight-byte ROM PMF constants are copied into
  * sPeachStates. SetState selects one pair and calls its first member;
  * Behavior calls the second member. The descriptive helper names are useful
  * source names, not names authenticated by the cartridge.
@@ -26,9 +26,9 @@ struct daPly_c;
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daPeach_c_classInit at 0x0212a684 (historical alias PrincessPeach_Spawn)
+ * daPeach_c_classInit (historical alias PrincessPeach_Spawn)
  * allocates 0x36c and installs this class's cartridge vtable. It backs the
- * PEACH_PRINCESS registry profile, whose descriptor at 0x0212ff9c is
+ * PEACH_PRINCESS registry profile, whose descriptor is
  * reconstructed as g_profile_PEACH_PRINCESS.
  */
 struct daPeach_c : dActor_c {
@@ -46,7 +46,7 @@ struct daPeach_c : dActor_c {
     };
     StateEntry *mState;                 /* 0x0350 */
     s32 mStateValue;                    /* 0x0354 */
-    u32 unk_358;                        /* 0x0358 */
+    u32 mFireVariant;                        /* 0x0358 */
     daPly_c *mTalkPlayer;               /* 0x035c */
     s16 mLookVertAngle;                 /* 0x0360 */
     s16 mLookHorzAngle;                 /* 0x0362 */

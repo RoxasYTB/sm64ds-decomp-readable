@@ -1,16 +1,16 @@
 //cpp
 /* dScMB_c -- the multi-boot download scene, arm9.
  *
- * .text 0x02034a78..0x02035354. Twelve class functions plus the factory
+ * Twelve class functions plus the factory
  * dScMB_c_classInit, which abuts InitResources and stores this class's
  * vtable. The next symbol, dBgCh::IsOwnedBy, opens the collision-query
  * run and is not part of the scene.
  *
- * _ZTS7dScMB_c 0x02094364. _ZTI7dScMB_c 0x02094370, base word _ZTI8dScene_c.
- * Nested _ZTIN7dScMB_c15graphCallback_cE 0x0209437c,
- * _ZTSN7dScMB_c15graphCallback_cE 0x020943a0. _ZTV7dScMB_c 0x020943c4.
+ * _ZTS7dScMB_c. _ZTI7dScMB_c, base word _ZTI8dScene_c.
+ * Nested _ZTIN7dScMB_c15graphCallback_cE,
+ * _ZTSN7dScMB_c15graphCallback_cE. _ZTV7dScMB_c.
  * The out-of-line destructor is the key function. Under
- * `#pragma defer_codegen off` it emits D1 (0x02034a78), D0 (0x02034ac0),
+ * `#pragma defer_codegen off` it emits D1, D0,
  * then a base-object D2 the cartridge does not carry. That pragma also
  * makes emission ROM-ascending, so this file is written in ROM order.
  */
@@ -20,7 +20,9 @@
 // parameter is measured (see the note on it below).
 // LoadMultiBootResources stays free (no receiver).
 #include "dScMB_c.h"
+#include "ProfileId.h"
 #include "nitro/hw/registers.h"
+#include "nitro/hw/mmap_global.h"
 #include "AsyncJob.h"
 #include "decl_common.h"
 #include "Heap.h"
@@ -34,12 +36,12 @@
 #include "nitro/mi/memory.h"
 
 extern "C" {
-/* Multiboot OBJ palette and LZ16 tile blob. */
-u8 data_0209444c[32] = {
+/* The multiboot scene's OBJ graphics: palettes 0 and 5 and the LZ16 tiles. */
+u8 sMultibootObjPalette[32] = {
     0x7f, 0x1a, 0x00, 0x00, 0x9c, 0x7f, 0xb5, 0x7e, 0x31, 0x7e, 0xac, 0x7d, 0x28, 0x7d, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-u8 data_0209446c[356] = {
+u8 sMultibootObjTilesLz[356] = {
     0x10, 0x40, 0x05, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0x4f, 0x44, 0x44, 0x44, 0x82, 0x10, 0x07,
     0x5f, 0x55, 0x55, 0x55, 0x5f, 0x00, 0x05, 0x5f, 0x63, 0x4f, 0x00, 0x03, 0x10, 0x07, 0xf5, 0x55,
     0x55, 0x10, 0x17, 0x00, 0x1e, 0x74, 0xf4, 0x10, 0x07, 0x00, 0x1e, 0x00, 0x11, 0x66, 0x20, 0x03,
@@ -64,37 +66,37 @@ u8 data_0209446c[356] = {
     0xd1, 0xf0, 0x01, 0xf0, 0x01, 0xa0, 0xff, 0xf8, 0xf0, 0x7f, 0xa0, 0x7f, 0x73, 0xeb, 0x10, 0x03,
     0xd0, 0x7f, 0x00, 0x00,
 };
-u8 data_020945d0[32] = {
+u8 sMultibootObjPalette5[32] = {
     0x44, 0x76, 0xff, 0x02, 0x7f, 0x1e, 0x7b, 0x18, 0x7f, 0x39, 0xff, 0x7f, 0x9c, 0x73, 0xd6, 0x5a,
     0xc6, 0x18, 0x00, 0x00, 0x00, 0x00, 0xc7, 0x26, 0x67, 0x06, 0x8c, 0x31, 0x00, 0x00, 0x00, 0x00,
 };
 void DecompressLZ16(void *src, void *dst);
 
-void func_020308b4(void);
+void Session_ArmHandshake(void);
 
-void func_0201a5f8(int t);
+void RunSceneOverlayHooks(int t);
 /* Linker-defined overlay IDs: the address is the overlay number. */
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
-extern struct OamAttr *data_0208a0f8[];
+extern struct OamAttr *gLanguageObjSprites[];
 
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
 }
-void *func_0201a3e4(void);
+void *CreateHeapInSoundMemory(void);
 
 /* Whether the loader job Behavior waits on has finished: InitResources seeds
-   it from func_0201a244's return value (1 when the job ran synchronously) and
-   Behavior's step 1 polls func_0201a1bc into it. It is this TU's .bss, sorted
+   it from AsyncJob_Start's return value (1 when the job ran synchronously) and
+   Behavior's step 1 polls AsyncJob_IsDone into it. It is this TU's .bss, sorted
    between LoadMultiBootResources's static and sMBGraphCallback. d_s_boot keeps
    the same flag for its own job as sBootJobDone. */
 int sMBJobDone;
@@ -122,6 +124,8 @@ void dScMB_c::graphCallback_c::Init(void *owner) {
     callback->mUnusedFlag = 0;
 }
 
+/* Each frame: the fader, then the waiting text on both screens, spinning, then still
+ * for 120 frames. */
 int dScMB_c::graphCallback_c::GraphCallback3() {
     if (mOwner != 0) {
         ((dScMB_c *)mOwner)->UpdateFader();
@@ -130,7 +134,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
 
     if (mEnabled != 0) {
         int language = GetLanguageIndex();
-        OamAttr *sprite = data_0208a0f8[language];
+        OamAttr *sprite = gLanguageObjSprites[language];
 
         if (mStillTimer == 0) {
             int spriteAngle = mSpinAngle;
@@ -168,16 +172,18 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
         }
     }
 
-    func_0203083c();
+    Session_DrawLinkIcon();
     OAM::Flush();
     OAM::Load();
     return 1;
 }
 
+/* Nothing on this graph stage. */
 int dScMB_c::graphCallback_c::GraphCallback2() {
     return 0;
 }
 
+/* Nothing on this graph stage. */
 int dScMB_c::graphCallback_c::GraphCallback0() {
     return 0;
 }
@@ -189,32 +195,36 @@ void dScMB_c::UpdateFader() {
     fader.AdvanceFade();
 }
 
+/* Unregisters the graph callback and stops the color fader. */
 s32 dScMB_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
     return 1;
 }
 
+/* Everything is drawn by the graph callback. */
 s32 dScMB_c::Render() {
     return 1;
 }
 
+/* Steps of the multiboot download: show the waiting text, load the resources in a
+ * job, wait for the session, then fade to the VS entry scene; gives up after 5400 frames. */
 s32 dScMB_c::Behavior() {
     switch (mStep) {
     case 0:
-        if (func_0203d8fc() == 0)
+        if (Link_IsLoadSignalRaised() == 0)
             break;
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2_GetOBJCharPtr());
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2S_GetOBJCharPtr());
         gMainScreenLayers = DISPLAY_LAYER_OBJ;
-        gSubScreenLayers = 0x10;
+        gSubScreenLayers = DISPLAY_LAYER_OBJ;
         GX_SetVisiblePlane(DISPLAY_LAYER_OBJ);
         GXS_SetVisiblePlane(DISPLAY_LAYER_OBJ);
         mStep++;
         break;
 
     case 1: {
-        int done = func_0201a1bc();
+        int done = AsyncJob_IsDone();
         sMBJobDone = done;
         if (done == 0)
             break;
@@ -228,28 +238,28 @@ s32 dScMB_c::Behavior() {
         mStep++;
         /* fallthrough */
     case 4:
-        func_0201a244(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
+        AsyncJob_Start(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
         mStep++;
         /* fallthrough */
     case 5:
-        if (func_0201a1bc() == 0)
+        if (AsyncJob_IsDone() == 0)
             break;
         mStep++;
         /* fallthrough */
     case 6:
-        if (func_0203d7b8() != 0)
+        if (Link_HasFileReadFailed() != 0)
             break;
-        func_0200f220();
-        func_0200f13c();
-        func_0203d930();
-        func_020308b4();
+        MultiplayerScreens_LoadSubGraphics();
+        MultiplayerScreens_LoadMainGraphics();
+        Link_DropLoadRequest();
+        Session_ArmHandshake();
         mStep++;
         /* fallthrough */
     case 7:
-        if (func_020308a8() == 0)
+        if (Session_IsHandshakeDone() == 0)
             break;
-        dScene_c::StartSceneFade(6, 0, 0x7fff);
-        func_02012790(0x11f);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
+        Sound_PlayBank2_2D(0x11f);
         mStep++;
         break;
     }
@@ -257,39 +267,41 @@ s32 dScMB_c::Behavior() {
     if (mStep < 8) {
         mTimeout++;
         if (mTimeout >= 5400) {
-            data_0209fc54 = 1;
+            gSessionAbortRequested = 1;
         }
     }
 
     return 1;
 }
 
+/* The download job: the archives, the text, the VS overlays and their heaps. */
 void LoadMultiBootResources(int unused) {
     LoadArchive(0);
-    mHeap::Heap_t *heap = (mHeap::Heap_t *)func_0201a458();
+    mHeap::Heap_t *heap = (mHeap::Heap_t *)CreateOverlayGapHeap();
     /* The default heap to restore after each load. */
     static mHeap::Heap_t *sPrevHeap = heap->SetDefault();
     LoadTextNarcs();
     LoadArchive(1);
     sPrevHeap->SetDefault();
-    func_0201a5f8(6);
+    RunSceneOverlayHooks(6);
     LoadOverlay((int)&OVERLAY_100_ID);
     LoadOverlay((int)&OVERLAY_102_ID);
-    sPrevHeap = ((mHeap::Heap_t *)func_0201a3e4())->SetDefault();
+    sPrevHeap = ((mHeap::Heap_t *)CreateHeapInSoundMemory())->SetDefault();
     LoadArchive(7);
     sPrevHeap->SetDefault();
 }
 
+/* Sets up both screens for the waiting text: backgrounds, palettes and OBJ tiles. */
 s32 dScMB_c::InitResources() {
     volatile u16 fillMain;
     volatile u16 fillSub;
 
     GX_DispOff();
     GXS_DispOff();
-    func_02030aa4(2);
+    Session_Start(2);
 
     GX_SetPower(GX_POWER_ALL);
-    func_0200f2cc();
+    MultiplayerScreens_SetUpDisplay();
 
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3800,
                      GX_BG_CHARBASE_0x04000, GX_BG_EXTPLTT_01);
@@ -299,15 +311,15 @@ s32 dScMB_c::InitResources() {
     G2S_BG1Mosaic(0);
 
     fillMain = 0xffff;
-    MI_CpuFill16((char *)0x5000000, fillMain, 2);
+    MI_CpuFill16((char *)HW_BG_PLTT, fillMain, 2);
     fillSub = 0xffff;
-    MI_CpuFill16((char *)0x5000400, fillSub, 2);
+    MI_CpuFill16((char *)HW_DB_BG_PLTT, fillSub, 2);
 
     /* From OBJ tile 0x94 onwards; a 4bpp tile is 0x20 bytes. */
-    DecompressLZ16(&data_0209446c, (u8 *)G2_GetOBJCharPtr() + 0x94 * 0x20);
-    GX_LoadOBJPltt(&data_0209444c, 0, 0x20);
-    GX_LoadOBJPltt(&data_020945d0, 0xa0, 0x20);
-    GXS_LoadOBJPltt(&data_0209444c, 0, 0x20);
+    DecompressLZ16(&sMultibootObjTilesLz, (u8 *)G2_GetOBJCharPtr() + 0x94 * 0x20);
+    GX_LoadOBJPltt(&sMultibootObjPalette, 0, 0x20);
+    GX_LoadOBJPltt(&sMultibootObjPalette5, 0xa0, 0x20);
+    GXS_LoadOBJPltt(&sMultibootObjPalette, 0, 0x20);
 
     G2_SetBG1Priority(0);
     G2S_SetBG1Priority(0);
@@ -330,11 +342,12 @@ s32 dScMB_c::InitResources() {
 
     fader.color = 0x7fff;
     gFrameStep = 1;
-    sMBJobDone = func_0201a244(func_0201a2f8, 0, 0xf, 0, 0x1000);
+    sMBJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
 
     return 1;
 }
 
+/* The MULTIBOOT profile's factory. */
 void *dScMB_c_classInit(void) {
     return new dScMB_c;
 }

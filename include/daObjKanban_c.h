@@ -18,9 +18,9 @@
  * reconstructed source-style names -- evidence-bounded proposals, not
  * recovered SM64DS symbols.
  *
- * daObjKanban_c_classInit at 0x0212f244 (historical alias WallSign_Spawn)
+ * daObjKanban_c_classInit (historical alias WallSign_Spawn)
  * allocates 0x368 and installs this class's cartridge vtable. It backs the
- * KANBAN registry profile, whose descriptor at 0x021303dc is reconstructed
+ * KANBAN registry profile, whose descriptor is reconstructed
  * as g_profile_KANBAN.
  */
 

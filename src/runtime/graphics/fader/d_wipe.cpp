@@ -1,23 +1,23 @@
 //cpp
-/* The hardware screen wipe (arm9 .text 0x0202ec9c..0x0202fc98): dWipe_c, a
+/* The hardware screen wipe: dWipe_c, a
  * dFdColor_c child that closes or opens the screen through a star (type 0)
  * or a circle (type 2) instead of a plain colour fade (type 1). The shape is
  * the two hardware windows: each scanline's WIN0H/WIN1H come from a 4-byte
  * table entry that the HBlank IRQ copies in, and outside the windows only the
  * backdrop colour shows. A single static instance lives in BSS at
  * gSceneWipe; scenes pick the shape with SetType. The CPU builds the next
- * frame's table in one of the two 0x300-byte tables at data_0209f648 while
+ * frame's table in one of the two 0x300-byte tables at gWipeScanlineTables while
  * the IRQ reads the other. mwccarm emits .text in reverse source order, so
  * the definitions below run ROM-descending.
  *
  * ~dWipe_c() is the key function: mwcc emits D2, D0 and D1 with the
- * definition, the cartridge keeps D0 (0x0202fbc8) and D1 (0x0202fc08), and
- * the vtable/RTTI records land in .data at 0x020926d0..0x02092718.
+ * definition, the cartridge keeps D0 and D1, and
+ * the vtable/RTTI records land in .data.
  *
  * leftovers:
- * - the data_0209f5f8..data_0209f648 table
- *   state (shared with the Luigi minigame's iris, d_s_mg_luigi.cpp) and the
- *   0x400xxxx registers stay address-named.
+ * - the 0x400xxxx registers stay address-named. The table state
+ *   (gWipeMainScreenOnly..gWipeScanlineTables) is shared with the Luigi
+ *   minigame's iris, d_s_mg_luigi.cpp.
  */
 #include "types.h"
 #include "dWipe_c.h"
@@ -35,16 +35,17 @@
 void Wipe_HBlankHandler(void);
 
 extern "C" {
-/* White backdrop colours the circle and star wipes load. Each symbol runs
-   four bytes, up to _ZTS7dWipe_c. */
-u8 data_020926c8[4] = {0xff, 0x7f, 0x00, 0x00};
-u8 data_020926cc[4] = {0xff, 0x7f, 0x00, 0x00};
-u8 data_0209f5f8[0x18]; /* display engine, fresh-line flag, and the two table cursors */
+/* White backdrop colours the star wipe loads; the circle wipe's are
+   sCircleWipeCloseColor and sCircleWipeOpenColor in .bss (black). Each
+   symbol runs four bytes, up to _ZTS7dWipe_c. */
+u8 sStarWipeCloseColor[4] = {0xff, 0x7f, 0x00, 0x00};
+u8 sStarWipeOpenColor[4] = {0xff, 0x7f, 0x00, 0x00};
+u8 gWipeMainScreenOnly[0x18]; /* display engine, then the line-ready flag, the two backdrop colours and the two table cursors */
 }
-extern volatile u8  data_0209f5fc;   /* the next HBlank has a fresh line */
-extern volatile u32 data_0209f608;   /* table index the IRQ reads */
-extern volatile u32 data_0209f60c;   /* table index the CPU fills */
-int data_0209f648[2][192];           /* the two 0x300-byte scanline tables */
+extern volatile u8  gWipeLineReady;   /* the next HBlank has a fresh line */
+extern volatile u32 gWipeIrqTableIndex;   /* table index the IRQ reads */
+extern volatile u32 gWipeFillTableIndex;   /* table index the CPU fills */
+int gWipeScanlineTables[2][192];           /* the two 0x300-byte scanline tables */
 
 /* NitroSDK's inline IME helpers (os/common/interrupt.h): each returns the
    previous master enable. File-local because an inline body in a shared
@@ -112,13 +113,13 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         }
 
         if (type == 2) {
-            DC_FlushRange(data_0209f604, 2);
-            GX_LoadBGPltt(data_0209f604, 0, 2);
-            GXS_LoadBGPltt(data_0209f604, 0, 2);
+            DC_FlushRange(sCircleWipeOpenColor, 2);
+            GX_LoadBGPltt(sCircleWipeOpenColor, 0, 2);
+            GXS_LoadBGPltt(sCircleWipeOpenColor, 0, 2);
         } else {
-            DC_FlushRange(data_020926cc, 2);
-            GX_LoadBGPltt(data_020926cc, 0, 2);
-            GXS_LoadBGPltt(data_020926cc, 0, 2);
+            DC_FlushRange(sStarWipeOpenColor, 2);
+            GX_LoadBGPltt(sStarWipeOpenColor, 0, 2);
+            GXS_LoadBGPltt(sStarWipeOpenColor, 0, 2);
         }
 
         wipeInterp = 0;
@@ -174,13 +175,13 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
         }
 
         if (type == 2) {
-            DC_FlushRange(data_0209f600, 2);
-            GX_LoadBGPltt(data_0209f600, 0, 2);
-            GXS_LoadBGPltt(data_0209f600, 0, 2);
+            DC_FlushRange(sCircleWipeCloseColor, 2);
+            GX_LoadBGPltt(sCircleWipeCloseColor, 0, 2);
+            GXS_LoadBGPltt(sCircleWipeCloseColor, 0, 2);
         } else {
-            DC_FlushRange(data_020926c8, 2);
-            GX_LoadBGPltt(data_020926c8, 0, 2);
-            GXS_LoadBGPltt(data_020926c8, 0, 2);
+            DC_FlushRange(sStarWipeCloseColor, 2);
+            GX_LoadBGPltt(sStarWipeCloseColor, 0, 2);
+            GXS_LoadBGPltt(sStarWipeCloseColor, 0, 2);
         }
 
         wipeInterp = 0x200000;
@@ -211,7 +212,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
 
 /* Arm the windows: everything shows inside WIN0/WIN1 (WININ), nothing but
    the backdrop outside them (WINOUT), and DISPCNT enables WIN0|WIN1 on the
-   main engine, and on the sub engine unless data_0209f5f8 is set. Then fill
+   main engine, and on the sub engine unless gWipeMainScreenOnly is set. Then fill
    both tables back to back so the first HBlank reads a finished one, and
    clear BLDCNT if a brightness effect (bit 7) is still selected. */
 void dWipe_c::EnableWindows() {
@@ -235,19 +236,19 @@ void dWipe_c::EnableWindows() {
 
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
 
-    if (data_0209f5f8[0] != 0) {
+    if (gWipeMainScreenOnly[0] != 0) {
         GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     } else {
         GXS_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     }
 
-    data_0209f608 = 0;
-    data_0209f60c = 0;
+    gWipeIrqTableIndex = 0;
+    gWipeFillTableIndex = 0;
     BuildTable();
 
-    data_0209f608 = 1;
-    data_0209f60c = 1;
-    data_0209f5fc = 0;
+    gWipeIrqTableIndex = 1;
+    gWipeFillTableIndex = 1;
+    gWipeLineReady = 0;
     BuildTable();
 
     if ((REG_BLDCNT & 0x80) == 0x80)
@@ -306,10 +307,10 @@ void dWipe_c::AdvanceFade()
 /* Latch the staged table into the IRQ-visible index and seed both engines'
    line-0 windows from it. */
 void Wipe_LatchTable(void) {
-    data_0209f608 = data_0209f60c;
-    MI_CpuCopy32(&data_0209f648[data_0209f608][0], (int *)0x4000040, 4);
-    MI_CpuCopy32(&data_0209f648[data_0209f608][0], (int *)0x4001040, 4);
-    data_0209f5fc = 1;
+    gWipeIrqTableIndex = gWipeFillTableIndex;
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)0x4000040, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)0x4001040, 4);
+    gWipeLineReady = 1;
 }
 
 /* The HBlank handler, installed for IRQ bit 2 while a wipe runs. Past the
@@ -324,7 +325,7 @@ void Wipe_HBlankHandler(void) {
     line = REG_VCOUNT + 1;
 
     if (line >= 192) {
-        if (data_0209f5fc != 1)
+        if (gWipeLineReady != 1)
             Wipe_LatchTable();
         return;
     }
@@ -332,10 +333,10 @@ void Wipe_HBlankHandler(void) {
     if ((REG_DISPSTAT & 2) == 0)
         return;
 
-    MI_CpuCopy32(&data_0209f648[data_0209f608][line], (int *)0x4000040, 4);
-    MI_CpuCopy32(&data_0209f648[data_0209f608][line], (int *)0x4001040, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)0x4000040, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)0x4001040, 4);
 
-    data_0209f5fc = 0;
+    gWipeLineReady = 0;
 }
 
 void dWipe_c::BuildTable() {
@@ -368,8 +369,8 @@ void dWipe_c::BuildStarTable() {
     int a, b;
     s64 d64;
 
-    idx = data_0209f608 == 0;
-    buf = (struct WindowEdges *)&data_0209f648[idx];
+    idx = gWipeIrqTableIndex == 0;
+    buf = (struct WindowEdges *)&gWipeScanlineTables[idx];
     fill = 0x80807F7F;
     i = 0;
     MI_CpuFill32(buf, fill, 0x300);
@@ -448,8 +449,8 @@ void dWipe_c::BuildStarTable() {
         }
     }
 
-    DC_FlushRange(data_0209f648, 0x600);
-    data_0209f60c = idx;
+    DC_FlushRange(gWipeScanlineTables, 0x600);
+    gWipeFillTableIndex = idx;
 }
 
 /* The type-2 table: a circle. Lines inside the radius get edges at
@@ -467,9 +468,9 @@ void dWipe_c::BuildCircleTable() {
     int j;
     volatile int fill;
 
-    idx = data_0209f608 == 0;
+    idx = gWipeIrqTableIndex == 0;
     fill = 0x80807f7f;
-    buf = (struct WindowEdges *)&data_0209f648[idx];
+    buf = (struct WindowEdges *)&gWipeScanlineTables[idx];
 
     MI_CpuFill32(buf, fill, 0x300);
 
@@ -498,8 +499,8 @@ void dWipe_c::BuildCircleTable() {
         src--;
     }
 
-    DC_FlushRange(data_0209f648, 0x600);
-    data_0209f60c = idx;
+    DC_FlushRange(gWipeScanlineTables, 0x600);
+    gWipeFillTableIndex = idx;
 }
 
 /* Vtable slot 5. Type 1 is the plain brightness fade, which the base answers.

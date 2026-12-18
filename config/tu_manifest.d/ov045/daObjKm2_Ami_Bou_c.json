@@ -134,13 +134,13 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov045_021131a8",
+      "symbol": "gKm2AmiBouCollisionFile",
       "address": "0x021131a8",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1630; InitResources loads the KCL through it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov045_021131b0",
+      "symbol": "gKm2AmiBouModelFile",
       "address": "0x021131b0",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1629; InitResources loads the BMD through it and CleanupResources releases it"
@@ -525,7 +525,7 @@
     "note": "Believed to belong to this TU in the ROM. Not declared, not compiled from source, not verified. Listed so a later data phase has a starting inventory rather than a fresh search. After the 2026-10-01 profile fold, _ZTI/_ZTV are licensed data (in .data) and removed from this list.",
     "data": [
       {
-        "symbol": "data_ov045_02112510",
+        "symbol": "sObjKm2AmiBouClps",
         "address": "0x02112510",
         "note": "the CLPS_Block InitResources hands to dBgW_KcMbg::SetFile; ownership not established"
       }
@@ -642,7 +642,7 @@
       "source": "0x02112260",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_021131b0",
+      "symbol": "gKm2AmiBouModelFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x021131b0"
@@ -672,7 +672,7 @@
       "source": "0x02112270",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_021131a8",
+      "symbol": "gKm2AmiBouCollisionFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x021131a8"
@@ -1044,7 +1044,7 @@
       "kind": "load",
       "symbol": "_ZN10dBgActor_c4KillEv",
       "addend": 0,
-      "target_module": "overlays(2,7)",
+      "target_module": "ov002",
       "target_address": "0x020ee55c"
     }
   ],

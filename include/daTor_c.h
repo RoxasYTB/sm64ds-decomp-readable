@@ -34,9 +34,9 @@
 #include "dBgCh_Actr.h"
 #include "dExtAnmTexSRT_c.h"
 
-/* BASE: dActor_c, direct. _ZTI7daTor_c at ov096 0x02137a60 reads
- * [__si_class_type_info, _ZTS7daTor_c (0x02137a54), _ZTI8dActor_c], and the
- * vtable at 0x02137a90 carries that _ZTI at its address point minus 4. The
+/* BASE: dActor_c, direct. _ZTI7daTor_c at ov096 reads
+ * [__si_class_type_info, _ZTS7daTor_c, _ZTI8dActor_c], and the
+ * vtable carries that _ZTI at its address point minus 4. The
  * vtable has exactly the 31 dActor_c slots; daTor_c overrides 0/3/6/9 and
  * the destructor pair 16/17. The tree previously called the class Tornado
  * (coined). */

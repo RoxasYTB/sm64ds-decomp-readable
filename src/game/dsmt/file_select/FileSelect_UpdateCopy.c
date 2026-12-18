@@ -5,7 +5,7 @@
 #include "Ov007Pad.h"
 #include "nitro/os/system.h"
 
-extern int data_ov007_020ccc20[];
+extern int sCopyTargetItemIds[];
 
 extern void InputLock_Clear(int i);
 extern void FileSelect_ResetSlotChoice(void);
@@ -116,7 +116,7 @@ void FileSelect_UpdateCopy(void)
             if (MessageWindow_IsShown() == 0)
                 return;
             result = gMenuWork->callback(
-                ((int(*)[3])data_ov007_020ccc20)[gMenuWork->selectedSlot][gMenuWork->targetSlot]);
+                ((int(*)[3])sCopyTargetItemIds)[gMenuWork->selectedSlot][gMenuWork->targetSlot]);
             FileSelect_CountStars();
             switch (result) {
             case SAVE_OK:

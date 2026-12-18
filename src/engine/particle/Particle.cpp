@@ -1,5 +1,5 @@
 //cpp
-/* engine/particle/Particle.cpp -- Particle TU (arm9 0x020226d4..0x020233d4)
+/* engine/particle/Particle.cpp -- Particle TU
  *
  * The singleton particle engine's core translation unit: dPa_c's lifecycle
  * (construct, Initialise, Update, destruct; the tree called the class
@@ -24,7 +24,7 @@
 #include "Memory.h"
 #include "private/particle_resource_header.h"
 
-void func_02049ee8(Particle::Manager *manager, Matrix4x3 *renderState);
+void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *renderState);
 extern "C" {
 
 void DecompressLZ16(const void* src, void* dst);
@@ -37,7 +37,7 @@ extern signed char gCurrentSublevel;
 
 /* Magic Initialise compares against a resource file. The last four bytes stay zero. */
 #pragma cplusplus off
-unsigned char data_0208f668[8] = {'L', 'Z', '7', '7'};
+unsigned char sLz77Magic[8] = {'L', 'Z', '7', '7'};
 #pragma cplusplus on
 
 dPa_c::dPa_c() {
@@ -68,7 +68,7 @@ dPa_c::~dPa_c() {
     gParticleControl = 0;
 }
 
-extern "C" char *func_02023178(int size) {
+extern "C" char *Particle_AllocFromHeap(int size) {
     char *block = (char *)sParticleHeapCursor;
     sParticleHeapCursor = block + size;
     return block;
@@ -124,14 +124,14 @@ void dPa_c::Initialise() {
         sParticleHeapEnd = end;
     }
 
-    sParticleTex4x4VramCursor = func_02045d10();
-    sParticlePalVramLowCursor = func_02045cf0();
-    sParticlePalVramHighCursor = func_02045ce0();
+    sParticleTex4x4VramCursor = Vram_GetTex4x4TexelDataStart();
+    sParticlePalVramLowCursor = Vram_GetPaletteStart();
+    sParticlePalVramHighCursor = Vram_GetPaletteEnd();
 
-    mManager = (Particle::Manager *)SPLManager_New(func_02023178, countA, countB, 0x1a, 0x3e);
+    mManager = (Particle::Manager *)SPLManager_New(Particle_AllocFromHeap, countA, countB, 0x1a, 0x3e);
     mManager->mPolygonAttr = 0x8000;
 
-    if (memcmp((u8 *)data_02075f14, data_0208f668, 4) != 0) {
+    if (memcmp((u8 *)data_02075f14, sLz77Magic, 4) != 0) {
         mResourceFile = (void *)data_02075f14;
     } else {
         /* The compressed stream starts at +4; its header word carries the
@@ -172,7 +172,7 @@ void RenderAll()
     if (!particle)
         return;
 
-    func_02049ee8(particle->mManager, &gViewMtx);
+    ParticleManager_DrawAll(particle->mManager, &gViewMtx);
 }
 
 void *System::NewSimple(u32 uniqueID, fx32 x, fx32 y, fx32 z) {

@@ -1,4 +1,4 @@
-/* CPU memory fill and copy (SDK mi_memory.c), .text 0x0205a448..0x0205a74c.
+/* CPU memory fill and copy (SDK mi_memory.c), .text.
  *
  * HAND-ASM PRIMITIVE: every function in the SDK's mi_memory.c is an asm
  * function (ldm/stm block moves and the halfword-safe byte fill/copy

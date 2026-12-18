@@ -1,6 +1,6 @@
 //cpp
 /* Cartridge-slot common code (the Nitro SDK's ctrdg_common.c),
- * arm9 .text 0x0206a318..0x0206a600.
+ * arm9 .text.
  *
  * pret/pokediamond's NitroSDK CTRDG_common.c has these seven functions in this
  * order, with the same bodies: CTRDGi_InitCommon, CTRDG_IsExisting,
@@ -10,7 +10,7 @@
  * CTRDG_CpuCopy and CTRDG_Read routines, CTRDG_Enable) is not in this ROM.
  *
  * mwccarm defers C bodies and emits them in reverse, so the ROM runs
- * bottom-up: CTRDGi_SendtoPxi at 0x0206a318, CTRDGi_InitCommon at 0x0206a5c0.
+ * bottom-up: CTRDGi_SendtoPxi, CTRDGi_InitCommon.
  *
  * The lock-info and access-cycle records are int arrays; see
  * nitro/ctrdg/ctrdg_common.h.

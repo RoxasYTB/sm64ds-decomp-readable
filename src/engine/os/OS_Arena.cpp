@@ -1,12 +1,12 @@
 //cpp
-/* OS arenas (the Nitro SDK's os_arena.c), arm9 .text 0x02058cd0..0x02059040.
+/* OS arenas (the Nitro SDK's os_arena.c), arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_arena.c defines, in this order:
  * OS_InitArena, OS_InitArenaEx, OS_GetArenaHi, OS_GetArenaLo,
  * OS_GetInitArenaHi, OS_GetInitArenaLo, OS_SetArenaHi, OS_SetArenaLo,
  * OS_AllocFromArenaLo, OS_AllocFromArenaHi. mwccarm defers C bodies and emits
  * them in reverse, so the ROM runs bottom-up from OS_AllocFromArenaLo at
- * 0x02058cd0 to OS_InitArena at 0x02058f28. Nothing calls
+ * 0x02058cd0 to OS_InitArena. Nothing calls
  * OS_AllocFromArenaHi, so the linker dropped it.
  *
  * The arena bounds live in the OSArenaInfo block shared with the ARM7

@@ -10,11 +10,11 @@
  * tools/rtti_reconcile.py graded `flattened`. #1521 modelled three and PR 1524
  * seven; this is the one whose shape did not fit either batch.
  *
- *   _ZTI11daDsnBase_c  ov025 0x021137f8
- *   _ZTS11daDsnBase_c  ov025 0x02113804   "11daDsnBase_c"
- *   vtable             ov091 0x021351fc, 32 slots, same count as the base
+ *   _ZTI11daDsnBase_c  ov025
+ *   _ZTS11daDsnBase_c  ov025   "11daDsnBase_c"
+ *   vtable             ov091, 32 slots, same count as the base
  *   kind               __si_class_type_info, ONE base, subobject offset 0
- *   base               dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ *   base               dBgActor_c, ov002 -- the tree's dBgActor_c
  *
  * SO IT IS PLATFORM-FAMILY AFTER ALL, by base chain: the same dBgActor_c the
  * other ten sit on, not a family of its own. Two things make it read differently.
@@ -40,7 +40,7 @@
  *
  * SLOTS 3 AND 9 BELONG TO THIS CLASS, NOT TO daDsn_c, and they are declared here
  * now. Dumping the cartridge's own _ZTV11daDsnBase_c settles it: slot 3 holds
- * ov091 0x021331b8 and slot 9 holds 0x02133210, and daDsn_c's vtable inherits both
+ * ov091 and slot 9 holds 0x02133210, and daDsn_c's vtable inherits both
  * words rather than overriding them. The ROM spelled the two symbols
  * `_ZN6Thwomp16CleanupResourcesEv` and `_ZN6Thwomp6RenderEv`, which is why they
  * sat on the leaf (then coined Thwomp) until now; this pass does the config change that header deferred
@@ -118,7 +118,7 @@ struct daDsnBase_c : dBgActor_c {
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
-       _ZN11daDsnBase_cD1Ev (which does exist out of line, at ov091 0x02132d6c,
+       _ZN11daDsnBase_cD1Ev (which does exist out of line, at ov091,
        still under its func_ov091_ name). An out-of-line declaration here would
        make each descendant emit a `bl` the ROM does not have.
 
@@ -144,8 +144,8 @@ struct daDsnBase_c : dBgActor_c {
        declared virtual that is neither inline nor pure, so _ZTV11daDsnBase_c is
        emitted by the TU that defines it rather than weakly by all six TUs that
        merely mention the class. */
-    virtual s32 CleanupResources(); /* slot 3 -- ov091:0x021331b8 */
-    virtual s32 Render();           /* slot 9 -- ov091:0x02133210 */
+    virtual s32 CleanupResources(); /* slot 3 -- ov091 */
+    virtual s32 Render();           /* slot 9 -- ov091 */
 
     /* Shared resource setup both leaves' InitResources call after storing
        their file table. Not a vtable slot -- InitResources itself is pure

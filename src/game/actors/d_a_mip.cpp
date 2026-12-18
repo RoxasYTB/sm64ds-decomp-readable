@@ -64,10 +64,10 @@ int SurfaceInfo_TestFlag0x20(int *);
 extern "C" int AngleDiff(int, int);
 extern "C" void MTX_Concat33(void *, void *, void *);
 u8 NumStars(void);
-extern "C" int func_02013890(int, int);
-void func_02013944(void);
+extern "C" int IsRabbitCaught(int, int);
+void MarkGlowingRabbitFound(void);
 void func_02012694(unsigned int id, const Vector3 *pos);
-extern "C" void func_0203c178(void *, int, int, int);
+extern "C" void MTX_Scale43_Veneer(void *, int, int, int);
 
 typedef int (daMip_c::*daMip_cStateFn)();
 
@@ -195,8 +195,8 @@ void daMip_c::UpdateGrab()
    Message::DisplaySaving, then Released. */
 int daMip_c::StateSaveTalkMain()
 {
-    extern unsigned char data_0209d684;
-    extern unsigned char data_0209d660;
+    extern unsigned char gMsgChoiceResult;
+    extern unsigned char gMsgBoxOpen;
     extern MipStatePair sReleasedState;
 
     daPly_c *player = mSaveTalkPlayer;
@@ -207,7 +207,7 @@ int daMip_c::StateSaveTalkMain()
     mTargetAngY = Vec3_HorzAngle(&mPos, &player->mPos);
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
 
-    gb = data_0209d684;
+    gb = gMsgChoiceResult;
     vec = mPos;
     vec.y += 0x3c000;
 
@@ -215,18 +215,18 @@ int daMip_c::StateSaveTalkMain()
     switch (state) {
     case 0:
         if (player->ShowMessage(*this, 0x148, &vec, 0, 0)) {
-            func_02012790(0xa);
+            Sound_PlayBank2_2D(0xa);
             mActionStep++;
         }
         break;
     case 1:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             if (gb == 1) {
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 Message::DisplaySaving(0x295);
                 mActionStep++;
             } else if (gb == 2) {
-                func_02012790(0x98);
+                Sound_PlayBank2_2D(0x98);
                 player->mStateFlags &= ~0x800;
                 Message::EndTalk();
                 SetState(&sReleasedState);
@@ -234,7 +234,7 @@ int daMip_c::StateSaveTalkMain()
         }
         break;
     case 2:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             player->mStateFlags &= ~0x800;
             Message::EndTalk();
             SetState(&sReleasedState);
@@ -249,7 +249,7 @@ int daMip_c::StateSaveTalkInit()
     extern AnimFile gMipWaitAnimationFile;
 
     mActionStep = 0;
-    func_02013944();
+    MarkGlowingRabbitFound();
     mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -389,8 +389,8 @@ int daMip_c::StateCaughtMain()
     extern MipStatePair sMipIdleState;
     extern MipStatePair sReleasedState;
     extern MipStatePair sSaveTalkState;
-    extern u8 data_0209d660;
-    extern u8 data_0209d6bc;
+    extern u8 gMsgBoxOpen;
+    extern u8 gMsgState;
 
     daPly_c *pl;
     Vector3 pv;
@@ -424,7 +424,7 @@ int daMip_c::StateCaughtMain()
             soundId = 0;
 
             if (mRabbitId != 7) {
-                if (func_02013890(mRabbitId, pl->param1) == 0) {
+                if (IsRabbitCaught(mRabbitId, pl->param1) == 0) {
                     if (pl->param1 != 3) {
                         Message::PrepareTalk();
                         Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
@@ -495,8 +495,8 @@ int daMip_c::StateCaughtMain()
         return 1;
 
     if (pl->GetTalkState() != -1) {
-        if (data_0209d660 != 0 && data_0209d6bc == 9 &&
-            (mRabbitId == 7 || func_02013890(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
+        if (gMsgBoxOpen != 0 && gMsgState == 9 &&
+            (mRabbitId == 7 || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
             Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
         }
         return 1;
@@ -514,21 +514,21 @@ int daMip_c::StateCaughtMain()
             if (spawned != 0)
                 ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
         }
-        func_02012790(0xa);
+        Sound_PlayBank2_2D(0xa);
         mTalkState = 0;
         mTalkingPlayer = 0;
         SetState(&sReleasedState);
         return 1;
     }
 
-    if (func_02013890(mRabbitId, pl->param1) == 0 ||
+    if (IsRabbitCaught(mRabbitId, pl->param1) == 0 ||
         (mIsGlowing != 0 && SaveData::NumGlowingRabbitsFound() == 7)) {
         posR = mPos;
         {
             u32 param = mRabbitId;
             if (mIsGlowing != 0) {
                 param = 0x4d;
-                func_02013944();
+                MarkGlowingRabbitFound();
             }
             posR.y += 0x32000;
             {
@@ -536,7 +536,7 @@ int daMip_c::StateCaughtMain()
                 if (spawned != 0)
                     ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
             }
-            func_02012790(0xa);
+            Sound_PlayBank2_2D(0xa);
             mTalkState = 0;
             pl->mStateFlags |= 0x800;
         }
@@ -798,7 +798,7 @@ int daMip_c::StateIdleMain()
         }
     }
 
-    u32 r = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
+    u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8;
     if (mRabbitId == 1) {
         if (Vec3_HorzDist(&mPos, &pp) < 0x4b0000) {
             mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + 0x8000;
@@ -995,7 +995,7 @@ void daMip_c::RenderMirrorImage()
     Matrix4x3 saved;
     saved = mAnmModel.mat4x3;
     mAnmModel.mat4x3.t.x = 0x421800 - mAnmModel.mat4x3.t.x;
-    func_0203c178(&gScratchMtx, -0x1000, 0x1000, 0x1000);
+    MTX_Scale43_Veneer(&gScratchMtx, -0x1000, 0x1000, 0x1000);
     MTX_Concat33(&mAnmModel.mat4x3, &gScratchMtx, &mAnmModel.mat4x3);
     mAnmModel.ClearMaterialFlags(0x80);
     mAnmModel.SetMaterialFlags(0x40);
@@ -1080,7 +1080,7 @@ int daMip_c::Behavior()
                         Message::PrepareTalk();
                         t = mRabbitId;
                         if (t != 7) {
-                            if (func_02013890(t, talker->param1) == 0) {
+                            if (IsRabbitCaught(t, talker->param1) == 0) {
                                 Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, 0);
                                 if (mRabbitId != 6) { soundId = 0x162; messageId = 0x11e; }
                                 else { soundId = 0x160; messageId = 0x126; }
@@ -1284,8 +1284,8 @@ int daMip_c::InitResources()
             v = ((daPly_c *)closest)->param1;
             if (gCurrentSublevel == 0x32)
                 v = 1;
-            if (func_02013890(mRabbitId, v) != 0 && sGlowingRabbitsFound < 8) {
-                u32 rnd = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
+            if (IsRabbitCaught(mRabbitId, v) != 0 && sGlowingRabbitsFound < 8) {
+                u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
                 if (NumStars() >= 0x51) {
                     if (((daPly_c *)closest)->param1 == 3) {
                         if ((rnd & 0xf) == 0)

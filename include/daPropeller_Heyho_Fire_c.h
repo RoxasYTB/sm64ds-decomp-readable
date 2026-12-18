@@ -5,8 +5,8 @@
 
 /* The propeller Shy Guy's fireball (registry profile PROPELLER_HEYHO_FIRE).
  * The cartridge's RTTI names the class: _ZTI24daPropeller_Heyho_Fire_c at
- * 0x0210d608, _ZTS24daPropeller_Heyho_Fire_c at 0x0210d614, and the vtable
- * _ZTV24daPropeller_Heyho_Fire_c at 0x0210d654 that the factory and destructor store.
+ * 0x0210d608, _ZTS24daPropeller_Heyho_Fire_c, and the vtable
+ * _ZTV24daPropeller_Heyho_Fire_c that the factory and destructor store.
  *
  * Derives from dEnemyBase_c, on the evidence of its own destructor: `_ZN24daPropeller_Heyho_Fire_cD1Ev`
  * stores this vtable, destroys its members in reverse declaration order, then
@@ -61,11 +61,11 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
     /* --- non-virtual --- */
-    void CheckPlayerHit();    /* ov002 0x020feb50 */
-    int State0();             /* ov002 0x020fec94 */
-    int InitState0();         /* ov002 0x020fed18 */
-    int SetState(State *);    /* ov002 0x020fed2c */
-    void UpdateModelMatrix(); /* ov002 0x020fed7c */
+    void CheckPlayerHit();    /* ov002 */
+    int State0();             /* ov002 */
+    int InitState0();         /* ov002 */
+    int SetState(State *);    /* ov002 */
+    void UpdateModelMatrix(); /* ov002 */
 };
 
 typedef char

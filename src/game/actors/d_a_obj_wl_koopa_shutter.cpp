@@ -7,12 +7,12 @@
  * system state word vetoes; CleanupResources disables the collider
  * and releases both files; Render draws the model.
  *
- * Seven functions, ov026 .text 0x021116c8..0x021118b8: the D1/D0 pair,
+ * Seven functions, ov026: the D1/D0 pair,
  * the four virtual overrides, and the registry factory
  * daObjWlKoopaShutter_c_classInit last.
  *
  * NOTES:
- * - data_ov026_02112f74 is the unnamed CLPS block this TU feeds SetFile.
+ * - sObjWlKoopaShutterClps is the unnamed CLPS block this TU feeds SetFile.
  * - gSaveBlock.file.flags1: either of its unnamed bits
  *   0x204 keeps the collider disabled.
  */
@@ -35,7 +35,7 @@ extern ClsnFile BowserShutter_ClsnFile;
 
 /* The shutter's own collision block in the stage-map TU, fed to the mesh
  * collider by InitResources. Its entries are sized there. */
-extern CLPS_Block data_ov026_02112f74;
+extern CLPS_Block sObjWlKoopaShutterClps;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -71,7 +71,7 @@ s32 daObjWlKoopaShutter_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *k = dBgW_Kc::LoadFile(BowserShutter_ClsnFile);
-        mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, data_ov026_02112f74);
+        mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjWlKoopaShutterClps);
     }
     if (gSaveBlock.file.flags1 & 0x204)
         return 0;

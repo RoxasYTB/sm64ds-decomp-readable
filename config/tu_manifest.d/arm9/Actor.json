@@ -13,7 +13,7 @@
     "CONSTRUCTOR TAIL: one dActor_c::dActor_c() emits C1 (0x020113c0) and C2 (0x0201150c), both byte-identical to the ROM once relocations are applied. mwcc places the class's vague-linkage member dtors between those two variants. An unreachable Vector3s[2] in the constructor body odr-uses _ZN8Vector3sD1Ev into that slot and adds no instructions (both variants stay 0x148). The four union dtors and _ZN7dBase_cD2Ev in the same slot have no ROM home and are deadstripped, leaving the kept order C1, Vector3sD1 (0x02011508), C2. Sound.cpp still begins at 0x02011654.",
     "NEIGHBOURS ARE A DIFFERENT SUBJECT: below, Initialise3dGraphics (0x0200f558..0x0200f658) writes 0x4000060/0x4000580/0x400044c and calls G3X/G3i - 3D hardware setup, no Actor anywhere. Above, func_02011654 and func_02011698 (0x02011654..0x020116c4) are the unlink/link pair of an intrusive hash-bucket list at +0x508, a matched pair of their own.",
     "IT COMPILES AS ONE OBJECT: all 97 licensed members, including the folded destructor and constructor tail, reproduce the cartridge byte-for-byte from a single compile of this source file.",
-    "static initializer: __sinit_02074d90 (.init 0x02074d90..0x02074da8, .ctor word 0x02086b68) is the first arm9 initializer and empties only data_0209b468, the actor list every dActor_c constructor in this TU links into. arm9 .init and .ctor follow .text TU order: the next initializer, 0x02074da8, builds Sound.cpp's data_0209b53c, and Sound.cpp (0x02011654) is the TU directly above this one. The object is the top word pair of this TU's .bss and Sound.cpp's data_0209b470 follows it."
+    "static initializer: __sinit_02074d90 (.init 0x02074d90..0x02074da8, .ctor word 0x02086b68) is the first arm9 initializer and empties only data_0209b468, the actor list every dActor_c constructor in this TU links into. arm9 .init and .ctor follow .text TU order: the next initializer, 0x02074da8, builds Sound.cpp's gSoundRegistry, and Sound.cpp (0x02011654) is the TU directly above this one. The object is the top word pair of this TU's .bss and Sound.cpp's data_0209b470 follows it."
   ],
   "sections": [
     {
@@ -63,7 +63,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200f760EP5dCc_c",
+      "symbol": "_ZN8dActor_c24MakeVanishLuigiWorkByPtrEP5dCc_c",
       "address": "0x0200f760",
       "size": "0x00000048",
       "legacy_source": "src/func_0200f760.c",
@@ -133,14 +133,14 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fa04EP7Vector3i",
+      "symbol": "_ZN8dActor_c20SpawnBossLandingDustEP7Vector3i",
       "address": "0x0200fa04",
       "size": "0x00000088",
       "legacy_source": "src/func_0200fa04.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fa8cEi",
+      "symbol": "_ZN8dActor_c24SpawnBossLandingDustHereEi",
       "address": "0x0200fa8c",
       "size": "0x00000038",
       "legacy_source": "src/func_0200fa8c.c",
@@ -175,14 +175,14 @@
       "ordinal": 17
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fc44EP7Vector3i",
+      "symbol": "_ZN8dActor_c15SpawnGroundPuffEP7Vector3i",
       "address": "0x0200fc44",
       "size": "0x00000088",
       "legacy_source": "src/func_0200fc44.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fcccEi",
+      "symbol": "_ZN8dActor_c19SpawnGroundPuffHereEi",
       "address": "0x0200fccc",
       "size": "0x00000038",
       "legacy_source": "src/func_0200fccc.c",
@@ -392,7 +392,7 @@
       "ordinal": 48
     },
     {
-      "symbol": "_ZN8dActor_c13func_02010304EP5dCc_c",
+      "symbol": "_ZN8dActor_c17GetGrabbingPlayerEP5dCc_c",
       "address": "0x02010304",
       "size": "0x00000070",
       "legacy_source": "src/func_02010304.cpp",
@@ -462,7 +462,7 @@
       "ordinal": 58
     },
     {
-      "symbol": "_ZN8dActor_c13func_020105ccEj",
+      "symbol": "_ZN8dActor_c16PlayLandingSoundEj",
       "address": "0x020105cc",
       "size": "0x00000050",
       "legacy_source": "src/func_020105cc.c",
@@ -483,7 +483,7 @@
       "ordinal": 61
     },
     {
-      "symbol": "_ZN8dActor_c13func_02010844EP7Vector3s",
+      "symbol": "_ZN8dActor_c20GetPitchAlongHeadingEP7Vector3s",
       "address": "0x02010844",
       "size": "0x00000080",
       "legacy_source": "src/func_02010844.c",
@@ -602,7 +602,7 @@
       "ordinal": 78
     },
     {
-      "symbol": "_ZN8SpawnArg13func_02010e78EPK10Vector3_16as",
+      "symbol": "_ZN8SpawnArg14StageNextSpawnEPK10Vector3_16as",
       "address": "0x02010e78",
       "size": "0x00000054",
       "legacy_source": "src/func_02010e78.c",
@@ -730,19 +730,19 @@
   ],
   "data": [
     {
-      "symbol": "data_0208e378",
+      "symbol": "gSpawnDeathTableID",
       "address": "0x0208e378",
       "size": "0x2",
       "evidence": "death-table id staged by Spawn and copied into mDeathTableID; the stored halfword is -1 and the next configured symbol is four bytes later"
     },
     {
-      "symbol": "data_0208e37c",
+      "symbol": "gFarthestPlayerDist",
       "address": "0x0208e37c",
       "size": "0x4",
       "evidence": "cached distance to the farthest player; ClosestPlayer resets it to 0x80000000"
     },
     {
-      "symbol": "data_0208e380",
+      "symbol": "gClosestPlayerDist",
       "address": "0x0208e380",
       "size": "0x4",
       "evidence": "cached distance to the closest player; ClosestPlayer resets it to 0x7fffffff"
@@ -770,7 +770,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_0209b2e4",
+      "symbol": "gVsCourseIndex",
       "address": "0x0209b2e4",
       "size": "0x184",
       "binding": "STB_GLOBAL",
@@ -806,7 +806,7 @@
     "ONE unlicensed .text body remains: _ZN7Vector3D1Ev, 4 bytes, STB_LOPROC, already defined at arm9:0x020072c0, declared deadstrip-duplicate below. It is emitted because include/types.h gives Vector3 an inline empty destructor and this TU instantiates Vector3 arrays; the same body comes out of the legacy per-function objects today.",
     "include/dActor_c.h's three new declarations were re-verified against the tree: all 1,126 src/ files that transitively include dActor_c.h were rebuilt under build_pin.verify. 1,124 reproduce; the 2 that do not (_ZN15daObjMarioCap_c13InitResourcesEv, _ZN7daIbl_c13InitResourcesEv) fail identically with the header reverted and carry no `complete` marker, so they are neither enrolled nor this change's.",
     "LINK-VERIFIED on the licensed range 0x0200f658..0x02011654 and byte-identical through production: see verification and the PR description for the recorded numbers.",
-    "Static initializer folded: data_0209b468, the global actor list, is now defined in this TU as an ActorList (first/last links, inline constructor that empties it). It was an extern void* here, built by the handwritten src/unnamed/arm9/0207/__sinit_02074d90.c. mwcc emits __sinit_d_actor.cpp and its .ctor word; both plus the object's .bss are byte- and relocation-identical to retail. ActorList is a file-local coined name: the type has no RTTI, and its list helpers (func_0203b244/func_0203b27c and ActorBase.cpp's searches) are still unnamed.",
+    "Static initializer folded: data_0209b468, the global actor list, is now defined in this TU as an ActorList (first/last links, inline constructor that empties it). It was an extern void* here, built by the handwritten src/unnamed/arm9/0207/__sinit_02074d90.c. mwcc emits __sinit_d_actor.cpp and its .ctor word; both plus the object's .bss are byte- and relocation-identical to retail. ActorList is a file-local coined name: the type has no RTTI, and its list helpers (LinkedList_PushBack/func_0203b27c and ActorBase.cpp's searches) are still unnamed.",
     "INTACT-OBJECT .data 0x0208e378..0x0208e420 holds the death-table id, the two cached player distances, and this key function's own RTTI: _ZTS (0xa), _ZTI (0xc, base _ZTI7dBase_c), and _ZTV (public 0x0208e3a4, storage 0x0208e39c, bias 8, size 0x84). fBase and dBase records stay canonical-import."
   ],
   "verification": {
@@ -1475,21 +1475,21 @@
   ],
   "rodata": [
     {
-      "symbol": "data_02075230",
+      "symbol": "sCoinActorIDs",
       "address": "0x02075230",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Yellow, red and blue coin actor ids, then a zero."
     },
     {
-      "symbol": "data_02075238",
+      "symbol": "sCoinValues",
       "address": "0x02075238",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "What a yellow, red and blue coin is worth."
     },
     {
-      "symbol": "data_02075244",
+      "symbol": "sWdwWaterHeights",
       "address": "0x02075244",
       "size": "0xc",
       "binding": "STB_GLOBAL",

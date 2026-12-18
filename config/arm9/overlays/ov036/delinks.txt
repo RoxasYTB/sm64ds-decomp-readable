@@ -2,12 +2,12 @@
     .init       start:0x021125b0 end:0x021129dc kind:code align:4
     .ctor       start:0x021129dc end:0x021129f8 kind:rodata align:4
     .data       start:0x02112a00 end:0x02113b18 kind:data align:32
-    .data.data_ov036_02113b18 start:0x02113b18 end:0x02113b1c kind:data align:4
-    .data.data_ov036_02113b1c start:0x02113b1c end:0x02113b20 kind:data align:4
+    .data.sRcKaitendaiSpinStep start:0x02113b18 end:0x02113b1c kind:data align:4
+    .data.sRcKaitendaiReverseSpinStep start:0x02113b1c end:0x02113b20 kind:data align:4
     .data.gap5 start:0x02113b20 end:0x02113b2c kind:data align:4
-    .data.data_ov036_02113b2c start:0x02113b2c end:0x02113b38 kind:data align:4
+    .data.sRcKaitendaiResources start:0x02113b2c end:0x02113b38 kind:data align:4
     .data.gap7 start:0x02113b38 end:0x02113d78 kind:data align:4
-    .data.data_ov036_02113d78 start:0x02113d78 end:0x02113d84 kind:data align:4
+    .data.sRcGuruguruAssets start:0x02113d78 end:0x02113d84 kind:data align:4
     .data.gap8 start:0x02113d84 end:0x02113e4c kind:data align:4
     .data.data_ov036_02113e4c start:0x02113e4c end:0x02113f4c kind:data align:4
     .data.data_ov036_02113f4c start:0x02113f4c end:0x02114020 kind:data align:4
@@ -25,9 +25,9 @@ src/game/actors/d_a_obj_rc_kaitendai.cpp:
     .init start:0x0211261c end:0x02112688
     .ctor start:0x021129e0 end:0x021129e4
     .bss start:0x02114048 end:0x02114070
-    .data.data_ov036_02113b2c start:0x02113b2c end:0x02113b38
-    .data.data_ov036_02113b18 start:0x02113b18 end:0x02113b1c
-    .data.data_ov036_02113b1c start:0x02113b1c end:0x02113b20
+    .data.sRcKaitendaiResources start:0x02113b2c end:0x02113b38
+    .data.sRcKaitendaiSpinStep start:0x02113b18 end:0x02113b1c
+    .data.sRcKaitendaiReverseSpinStep start:0x02113b1c end:0x02113b20
 
 src/game/actors/d_a_obj_rc_hane.cpp:
     complete
@@ -52,7 +52,7 @@ src/game/actors/d_a_obj_rc_guruguru.cpp:
     .init start:0x02112730 end:0x0211279c
     .ctor start:0x021129ec end:0x021129f0
     .bss start:0x021140ac end:0x021140d4
-    .data.data_ov036_02113d78 start:0x02113d78 end:0x02113d84
+    .data.sRcGuruguruAssets start:0x02113d78 end:0x02113d84
 
 src/game/actors/d_a_obj_rc_dorifu.cpp:
     complete

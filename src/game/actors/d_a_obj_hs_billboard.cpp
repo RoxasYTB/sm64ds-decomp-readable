@@ -2,7 +2,7 @@
 /* ov031/daObjHsBillboard_c -- the slide's four decoration billboards.
  *
  * One class, four profiles (HS_MOON / HS_STAR / HS_Y_STAR / HS_B_STAR).
- * .text 0x021111a0..0x02111424: D1/D0, a file-local helper, Cleanup/Render/
+ * D1/D0, a file-local helper, Cleanup/Render/
  * InitResources, then the four factories.
  *
  * mwccarm emits ordinary function sections in reverse source order. Keep the
@@ -10,7 +10,7 @@
  * first and emits no leaf D2 body.
  *
  * Notes:
- * - data_ov031_02111424 is the four-variant SharedFilePtr table
+ * - sHsBillboardModelFiles is the four-variant SharedFilePtr table
  *   InitResources indexes by mVariant. This TU defines it after the four
  *   gHs*ModelFile handles; the static initializer constructs those.
  * - The actorID switch stays defaultless in matched form; the registry
@@ -30,8 +30,16 @@ enum d_a_obj_hs_billboard_AssetId {
 #include "BMD_File.h"
 #include "math/MtxStack.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_hs_billboard_ActorId {
+    ACTOR_HS_MOON = 302,
+    ACTOR_HS_STAR = 303,
+    ACTOR_HS_Y_STAR = 304,
+    ACTOR_HS_B_STAR = 305,
+};
+
 /* The four model handles by mVariant; defined after the handles below. */
-extern SharedFilePtr *const data_ov031_02111424[4];
+extern SharedFilePtr *const sHsBillboardModelFiles[4];
 
 /* Four C-linkage factories: one `new`, four names. The EAD classInit spelling
  * would collide, so each profile keeps its HS_* suffix. */
@@ -53,21 +61,21 @@ daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_B_STAR() {
 
 int daObjHsBillboard_c::InitResources() {
     switch (actorID) {
-    case 0x12e:
+    case ACTOR_HS_MOON:
         mVariant = 0;
         break; /* HS_MOON */
-    case 0x12f:
+    case ACTOR_HS_STAR:
         mVariant = 1;
         break; /* HS_STAR */
-    case 0x130:
+    case ACTOR_HS_Y_STAR:
         mVariant = 2;
         break; /* HS_Y_STAR */
-    case 0x131:
+    case ACTOR_HS_B_STAR:
         mVariant = 3;
         break; /* HS_B_STAR */
     }
 
-    BMD_File *file = dExtSimpleModel_c::LoadFile(*data_ov031_02111424[mVariant]);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(*sHsBillboardModelFiles[mVariant]);
     mModel.SetFile(file, 1, -1);
     UpdateModelTransform();
     return 1;
@@ -79,7 +87,7 @@ int daObjHsBillboard_c::Render() {
 }
 
 int daObjHsBillboard_c::CleanupResources() {
-    data_ov031_02111424[mVariant]->Release();
+    sHsBillboardModelFiles[mVariant]->Release();
     return 1;
 }
 
@@ -107,7 +115,7 @@ ModelFile gHsStarModelFile(ASSET_HS_STAR_BMD);
 ModelFile gHsYStarModelFile(ASSET_HS_Y_STAR_BMD);
 ModelFile gHsBStarModelFile(ASSET_HS_B_STAR_BMD);
 
-extern SharedFilePtr *const data_ov031_02111424[4] = {
+extern SharedFilePtr *const sHsBillboardModelFiles[4] = {
     &gHsMoonModelFile,
     &gHsStarModelFile,
     &gHsYStarModelFile,

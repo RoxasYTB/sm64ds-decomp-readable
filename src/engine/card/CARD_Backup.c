@@ -9,7 +9,7 @@
  * ends through -- is out of line at the end of the file.
  *
  * mwccarm emits the bodies in reverse, so the ROM runs bottom-up:
- * CARDi_SelectBackupSpec at 0x02060364, CARDi_EndTask at 0x0206081c.
+ * CARDi_SelectBackupSpec, CARDi_EndTask.
  */
 #include "types.h"
 #include "nitro/os/system.h"
@@ -192,7 +192,7 @@ int CARD_GetCurrentBackupType(void) {
 
 // @symbol CARD_GetBackupTotalSize
 /* NitroSDK CARD_GetBackupTotalSize: gCurrentBackupSpec is the backup spec
- * CARD_IdentifyBackup selected from the table at 0x020867bc ({type,
+ * CARD_IdentifyBackup selected from the table ({type,
  * total_size, sect_size, ...}). */
 u32 CARD_GetBackupTotalSize(void) {
     return gCurrentBackupSpec->totalSize;

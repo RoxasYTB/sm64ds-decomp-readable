@@ -6,11 +6,11 @@
 /* The per-player input records, four of each (gActivePlayerSlot indexes
  * them; see PlayerInput.h). Plain C types: some consumers are C.
  *
- * PadData is the 4-byte key word pair at data_020a0e58 (pressed is the
+ * PadData is the 4-byte key word pair at gPadData (pressed is the
  * data_020a0e5a lane). dScStage_c::CheckInput reads both into the
  * controller record below.
  *
- * ControllerInput is the 0x18-byte record at data_0209f498. CheckInput
+ * ControllerInput is the 0x18-byte record at gControllerInputs. CheckInput
  * fills it from the pad and the touch screen every frame and ResetInput
  * clears it; SetControllerMode and InitControllerMode write its mode byte.
  * The layout is CheckInput's; d_s_stage_methods.cpp still

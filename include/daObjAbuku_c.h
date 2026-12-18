@@ -4,10 +4,10 @@
 #include "dActor_c.h"
 #include "dCcAc_c.h"
 
-/* ov002 water bubble. RTTI ov002:0x02108924 names daObjAbuku_c
+/* ov002 water bubble. RTTI _ZTI12daObjAbuku_c names daObjAbuku_c
  * (_ZTS12daObjAbuku_c); overlay_actors.md maps profile BUBBLE (291).
  * Not daObjLava_c / LAVA_BUBBLE (#2513). Direct base is dActor_c
- * (arm9:0x0208e390, offset 0).
+ * (_ZTI8dActor_c, offset 0).
  *
  * SIZE 0x114 is the factory's own literal; mParticle at 0x110 closes on it.
  * dActor_c ends at 0x0d4, where dCcAc_c sits. The old "Bubble" alias also

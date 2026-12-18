@@ -233,7 +233,7 @@ void dScMgBSC_c::StateDealCards() {
     for (cardIndex = 0; cardIndex < 2; cardIndex++) {
         mCardPos[cardIndex].x = 0x80000;
         mCardPos[cardIndex].y = -0x40000;
-        cardValue = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) % 5u;
+        cardValue = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 5u;
         for (;;) {
             if (valueUsed[cardValue] == 0) {
                 mCardValue[cardIndex] = cardValue;

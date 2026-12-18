@@ -1,5 +1,5 @@
 /* The multiboot library's use of the wireless manager (the Nitro SDK's
- * mb_wm_base.c), arm9 .text 0x0206879c..0x0206a318.
+ * mb_wm_base.c), arm9 .text.
  *
  * The parent side sets up the WmWork (sWmWork, the BW2 reconstruction's name;
  * ntrtwl's p_mbi_param) in
@@ -21,7 +21,7 @@
  * read from the top down, is that order with the newer SDK's extras missing:
  * a reconstruction counterpart for every function here, the same body shape
  * for each, and MBi_SetMaxScanTime and MBi_GetParentMaxSize the only two out of
- * place (they sit just above MBi_IsStarted). sWmWork (0x020a9db4), the
+ * place (they sit just above MBi_IsStarted). sWmWork, the
  * scan parameter (sScanParam, 0x020a9dc0) and the DMA channel
  * (sDmaNo, 0x020a9db0) are that file's statics; nothing outside this run
  * writes them except through these functions.
@@ -663,7 +663,7 @@ int MBi_IsCommSizeValid(int parentMaxSize, int childMaxSize, int maxEntry) {
 
 /* MB_SetParentCommParam: set the MP sizes and the parent's maxEntry. Refused
  * (0) once the wireless layer is initialized, or if MBi_IsCommSizeValid rejects
- * them. The game's link setup func_0203e20c passes (0x1fe, 8, 3). Lead: the
+ * them. The game's link setup Link_StepDownloadPlayParent passes (0x1fe, 8, 3). Lead: the
  * reconstruction's takes (sendSize, maxChildren), fixes the child size at 8
  * and disables interrupts around it; this one takes all three sizes and
  * disables nothing. */

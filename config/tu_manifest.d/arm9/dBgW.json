@@ -58,7 +58,7 @@
    "ordinal": 3
   },
   {
-   "symbol": "_Z13func_02039218v",
+   "symbol": "_Z24ClearActiveMeshCollidersv",
    "address": "0x02039218",
    "size": "0x00000024",
    "legacy_source": "src/func_02039218.c",
@@ -334,11 +334,11 @@
  ],
  "bss": [
   {
-   "symbol": "data_020a0c78",
+   "symbol": "gDefaultClps",
    "address": "0x020a0c78",
    "size": "0x68",
    "binding": "STB_GLOBAL",
-   "evidence": "The default CLPS entry at data_020a0c78 (8 bytes, reset by CLPS::SetDefault) followed by the enabled-collider registry: Enable stores the collider in a free slot, Disable clears it, IsEnabled scans it, and dScStage_c::ResetMeshColliders clears all 0x18 slots."
+   "evidence": "The default CLPS entry at gDefaultClps (8 bytes, reset by CLPS::SetDefault) followed by the enabled-collider registry: Enable stores the collider in a free slot, Disable clears it, IsEnabled scans it, and dScStage_c::ResetMeshColliders clears all 0x18 slots."
   }
  ],
  "notes": [

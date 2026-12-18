@@ -14,11 +14,10 @@
  * the generated body: that tool deletes only files that still carry it, and this
  * one is hand-written now.
  *
- *   _ZTI13daObjDorifu_c  ov002 0x02108d70
- *   _ZTS13daObjDorifu_c  ov002 0x02108d7c   "13daObjDorifu_c"
- *   vtable               ov002 0x02108d94, 32 slots, same count as the base
+ * _ZTS13daObjDorifu_c "13daObjDorifu_c"
+ * vtable _ZTV13daObjDorifu_c, 32 slots, same count as the base
  *   kind                 __si_class_type_info, ONE base, subobject offset 0
- *   base                 dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null.
  * Its own overrides are slots 6 (Behavior), 9 (Render), 16 (D1) and 17 (D0);
@@ -30,7 +29,7 @@
  * the RTTI records, arrived at from the other direction.
  *
  * THE TWO ARRAYS ARE THIS CLASS'S. Its own destructor --
- * daObjDorifu_c::~daObjDorifu_c at ov002 0x020b4af8 -- destroys a
+ * daObjDorifu_c::~daObjDorifu_c -- destroys a
  * dBgW_KcMbg[5] at
  * 0x4b0 and a dExtSimpleModel_c[5] at 0x320 while the vptr is this class's, before storing
  * dBgActor_c's and destroying dBgActor_c's own two. Both arrays close exactly on the
@@ -83,7 +82,7 @@ struct daObjDorifu_c : dBgActor_c {
     /* --- vtable --- */
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
-       _ZN13daObjDorifu_cD1Ev (which does exist out of line at ov002 0x020b4af8).
+       _ZN13daObjDorifu_cD1Ev (which does exist out of line).
        An out-of-line declaration here would
        make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjDorifu_c() {}
@@ -94,7 +93,7 @@ struct daObjDorifu_c : dBgActor_c {
     virtual s32 InitResources() = 0;        /* slot 0 */
     virtual s32 CleanupResources() = 0;     /* slot 3 */
 
-    /* Slot 6, ov002 0x020b4bfc -- the state machine the banner above describes.
+    /* Slot 6, daObjDorifu_c::Behavior -- the state machine the banner above describes.
        An override of the virtual fBase_c already declared, so it occupies a
        slot that exists rather than adding one, and no field moves. Spelled
        without `virtual` for the same reason include/daObjFloatBoard_c.h spells
@@ -102,7 +101,7 @@ struct daObjDorifu_c : dBgActor_c {
        destructor above stays the first virtual DECLARED in the class. */
     s32 Behavior();
 
-    /* Slot 9, ov002 0x020b4bc4. Indexes mPlankModels with mActivePlank and
+    /* Slot 9, daObjDorifu_c::Render. Indexes mPlankModels with mActivePlank and
        calls dExtSimpleModel_c::Render(NULL) -- the shadow-struct recovery's `Base::m(0)`
        at vtable slot 5, which is dExtSimpleModel_c's own Render(const VecFx32*) taking
        a null scale pointer (spelled 0, matching every other Render(0) call

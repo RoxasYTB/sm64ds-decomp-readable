@@ -3,10 +3,10 @@
  * mesh collider you can stand on until a ground pound or a mega-Mario
  * hit breaks it -- one sound, three particle systems, then gone.
  *
- * _ZTS15daObjIceBoard_c 0x02113afc. _ZTI15daObjIceBoard_c 0x02113af0.
- * _ZTV15daObjIceBoard_c 0x02113b34. InitResources is the key function;
+ * _ZTS15daObjIceBoard_c. _ZTI15daObjIceBoard_c.
+ * _ZTV15daObjIceBoard_c. InitResources is the key function;
  * the destructor stays inline in the header, declared last: D1 at
- * 0x021127bc, D0 at 0x02112800, in cartridge order.
+ * daObjIceBoard_c::~daObjIceBoard_c, D0, in cartridge order.
  *
  * Order is load-bearing: source runs REVERSE of ROM (highest address
  * first). Do not reorder.
@@ -42,8 +42,8 @@ extern ClsnFile daObjIceBoard_c_ClsnFile;
 extern CLPS_Block gIceBoardClps;
 
 /* Every instruction the cartridge has here falls out of the one `new`.
- * 0x02112a48 loads 0x320 -- the class's own size -- into the header's leaf
- * operator new; 0x02112a58 calls dBgActor_c's C2 and the store at 0x02112a64
+ * daObjIceBoard_c_classInit loads 0x320 -- the class's own size -- into the header's leaf
+ * operator new, then calls dBgActor_c's C2 and the store
  * lays down this class's vptr. The null check is the one `new` itself emits.
  * The implicit constructor is what keeps the intervening dBgActor_c
  * construction inlined; declaring a constructor of our own would emit a `bl`
@@ -83,7 +83,7 @@ int daObjIceBoard_c::CleanupResources() {
     return 1;
 }
 
-/* daObjIceBoard_c::OnGroundPounded -- vtable slot 21, ov018 0x021128e0.
+/* daObjIceBoard_c::OnGroundPounded -- vtable slot 21.
  *
  * param1 is the player's character id; 2 is Wario. The trailing unqualified
  * Kill() reaches this class's own slot-31 override through the vtable. */
@@ -95,14 +95,14 @@ void daObjIceBoard_c::OnGroundPounded(dActor_c &other) {
     Kill();
 }
 
-/* daObjIceBoard_c::Kill() at ov018 0x02112880, 0x60 bytes -- vtable slot 31.
+/* daObjIceBoard_c::Kill(), 0x60 bytes -- vtable slot 31.
  *
- * ATTRIBUTED BY THE VTABLE. _ZTV15daObjIceBoard_c (ov018 0x02113b34) carries
- * 0x02112880 at slot 31 (0x02113bb0) and _ZTV10dBgActor_c carries
+ * ATTRIBUTED BY THE VTABLE. _ZTV15daObjIceBoard_c carries
+ * daObjIceBoard_c::Kill at slot 31 and _ZTV10dBgActor_c carries
  * _ZN10dBgActor_c4KillEv at the same slot, so this is this class's own
  * override of dBgActor_c's Kill. The RTTI agrees on the class:
- * _ZTI15daObjIceBoard_c (ov018 0x02113af0) is a __si_class_type_info with ONE
- * base at subobject offset 0, ov002 0x021089ec -- dBgActor_c.
+ * _ZTI15daObjIceBoard_c is a __si_class_type_info with ONE
+ * base at subobject offset 0, _ZTI10dBgActor_c -- dBgActor_c.
  *
  * The sheet shatters: the sound first, then three particle systems -- 0x74,
  * 0x75, 0x76 -- all at the actor's own position, and then it is gone.
@@ -121,7 +121,7 @@ void daObjIceBoard_c::Kill() {
     MarkForDestruction();
 }
 
-/* daObjIceBoard_c::OnHitByMegaChar -- vtable slot 27, ov018 0x02112858.
+/* daObjIceBoard_c::OnHitByMegaChar -- vtable slot 27.
  *
  * daPly_c::IncMegaKillCount is a real method, and the trailing unqualified
  * Kill() reaches this class's own slot-31 override. */

@@ -16,7 +16,7 @@
  *
  * The factory is `return new` in this file.
  *
- * S41: D1 0x0211ab60 size 0x4c, D0 0x0211abac size 0x60; no separate body,
+ * S41: D1 daObjCtMecha05_c::~daObjCtMecha05_c size 0x4c, D0 daObjCtMecha05_c::~daObjCtMecha05_c size 0x60; no separate body,
  * inline virtual destructor + vtable emits D1 then D0, no D2.
  */
 
@@ -48,7 +48,7 @@ enum daObjCtMecha05_c_AssetId {
 extern ModelFile TTC_MovingBar_ModelFile;
 extern ClsnFile TTC_MovingBar_ClsnFile;
 
-extern u8 data_0209f2c0;
+extern u8 gClockTowerSetting;
 extern const s16 sTTCMovingBarDelays[4] = {
     55,
     30,
@@ -61,21 +61,19 @@ s8 sTTCMovingBarRandomDelays[4] = {
     55,
     100,
 };
-extern CLPS_Block data_ov035_02112258;
+extern CLPS_Block sObjCtMecha05Clps;
 
 /* CT_MECHA05 is the literal ROM registry ID. The g_profile spelling is a
- * lineage-supported reconstruction. The descriptor is at ov065:0x0211d290. */
+ * lineage-supported reconstruction. */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit();
 extern "C" SpawnInfo<daObjCtMecha05_c> g_profile_CT_MECHA05 = {
     daObjCtMecha05_c_classInit, 0x0071, 0x00ec, 0x00000002, 0, 0x00600000, 0x01000000, 0x02000000};
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit() {
     return new daObjCtMecha05_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::InitResources() {
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(TTC_MovingBar_ModelFile);
@@ -84,7 +82,7 @@ int daObjCtMecha05_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(TTC_MovingBar_ClsnFile);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, data_ov035_02112258);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, sObjCtMecha05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetClipRadius(0x1c0000);
     mMeshCollider.SetClipOffsetY(0x1000);
@@ -92,7 +90,7 @@ int daObjCtMecha05_c::InitResources() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mStateTimer = sTTCMovingBarDelays[data_0209f2c0];
+    mStateTimer = sTTCMovingBarDelays[gClockTowerSetting];
 
     Vector3 position;
     position.x = mPos.x;
@@ -108,11 +106,10 @@ int daObjCtMecha05_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* mHorzSpeed is reused here as a fix12 travel accumulator rather than a
  * physical speed. */
 int daObjCtMecha05_c::Behavior() {
-    if (data_0209f2c0 == 3) {
+    if (gClockTowerSetting == 3) {
         int ang;
         /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
@@ -133,8 +130,8 @@ int daObjCtMecha05_c::Behavior() {
     case 0:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
-        if (data_0209f2c0 == 2) {
-            int v = (u16)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+        if (gClockTowerSetting == 2) {
+            int v = (u16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
             if (v % 2 == 0) {
                 mStateTimer = v % 100 + 20;
             }
@@ -174,11 +171,11 @@ int daObjCtMecha05_c::Behavior() {
         else
             delta = FX_MUL(m, 0x2599);
         mHorzSpeed += delta;
-        if (data_0209f2c0 != 2)
+        if (gClockTowerSetting != 2)
             break;
         if (FX_MUL(mTravel, mPrevTravel) >= 0)
             break;
-        if ((RandomIntInternal(&data_0209e650.value) & 3) != 0)
+        if ((RandomIntInternal(&gActorRng.value) & 3) != 0)
             break;
         ResetToHome();
         break;
@@ -202,7 +199,6 @@ int daObjCtMecha05_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::ResetToHome() {
     mState = 0;
     mTravel = 0;
@@ -211,23 +207,21 @@ void daObjCtMecha05_c::ResetToHome() {
     mPos.y = mHomePos.y;
     mPos.z = mHomePos.z;
 
-    u8 setting = data_0209f2c0;
+    u8 setting = gClockTowerSetting;
     mStateTimer = sTTCMovingBarDelays[setting];
     if (setting != 2)
         return;
 
     mStateTimer =
-        sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&data_0209e650.value) >> 16) & 3];
+        sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&gActorRng.value) >> 16) & 3];
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
@@ -237,7 +231,6 @@ int daObjCtMecha05_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::UpdateShadow() {
     int distance = mPos.y - mGroundY;
@@ -266,7 +259,6 @@ void daObjCtMecha05_c::UpdateShadow() {
 
     DropShadowScaleXYZ(mShadowModel, mShadowMatrix, 0xdc000, 0x32000, 0x28a000, 0xf);
 }
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* No separate body lives here. The inline virtual destructor in the class
  * declaration and this TU's vtable instantiation make mwccarm emit retail's

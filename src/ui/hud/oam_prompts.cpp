@@ -1,5 +1,5 @@
 //cpp
-/* Pointer, bouncing arrow and the Spanish controller-mode texts (gControllerModeTextsEs; GetOwnerLanguage() == 5). ov001 .data 0x020abd78..0x020ac218.
+/* Pointer, bouncing arrow and the Spanish controller-mode texts (gControllerModeTextsEs; GetOwnerLanguage() == 5). ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

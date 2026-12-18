@@ -136,9 +136,9 @@ extern s32 sAmidaLaneTargets[];
 extern s32 sAmidaLaneSaved[];
 }
 extern void func_02012dbc(int a);
-extern int func_020126e8(int a);
-extern void func_020126ac(int a0, int a1, int a2, int a3, int a4);
-extern int func_02012468(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
+extern int ScreenXToPan(int a);
+extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int a4);
+extern int Sound_KeepLoopingWithTrackParams(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
 extern void Amida_RestoreBgChars(void *);
 extern void Amida_SaveBgChars(void *sb);
 extern void *dScMgAmida_c_classInit(void);
@@ -248,7 +248,7 @@ void dScMgAmida_c::ShuffleGoals(int count) {
         count = 1;
         do {
             for (i = 0; i < 4; i++) {
-                t = RandomIntInternal(&data_0209d4b8.value);
+                t = RandomIntInternal(&gMinigameRng.value);
                 u = mLaneResult[i];
                 j = (((t >> 16) & 0x7fff) * 4) >> 15;
                 mLaneResult[i] = mLaneResult[j];
@@ -269,7 +269,7 @@ void dScMgAmida_c::ShuffleGoals(int count) {
         for (; count < 4; count++)
             mLaneResult[count] = 0;
         for (i = 0; i < 4; i++) {
-            t = RandomIntInternal(&data_0209d4b8.value);
+            t = RandomIntInternal(&gMinigameRng.value);
             u = mLaneResult[i];
             j = (((t >> 16) & 0x7fff) * 4) >> 15;
             mLaneResult[i] = mLaneResult[j];
@@ -536,7 +536,7 @@ void dScMgAmida_c::HandlePen() {
         if (this->mPenStart.x == -1 || this->mPenStart.y == -1) {
             this->mPenStart.x = newX;
             this->mPenStart.y = newY;
-            func_02012718(0xdc, this->mPenStart.x << 12);
+            PlayBank2AtScreenX(0xdc, this->mPenStart.x << 12);
         }
         if (oldX == -1 && oldY == -1)
             return;
@@ -546,12 +546,12 @@ void dScMgAmida_c::HandlePen() {
         }
         Mg_DrawLine(oldX, oldY, this->mPen.x, this->mPen.y, this->mLineColor, 1);
         if (this->mPenTapped == 1) {
-            this->mPenSoundHandle = func_02012468(this->mPenSoundHandle, 2, 0xde, 4, 0, 0,
-                                                  func_020126e8(this->mPen.x << 12), 0);
+            this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, 2, 0xde, 4, 0, 0,
+                                                  ScreenXToPan(this->mPen.x << 12), 0);
             return;
         }
-        this->mPenSoundHandle = func_02012468(this->mPenSoundHandle, 2, 0xdd, 4, 0, 0,
-                                              func_020126e8(this->mPen.x << 12), 0);
+        this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, 2, 0xdd, 4, 0, 0,
+                                              ScreenXToPan(this->mPen.x << 12), 0);
         return;
     } else {
         int released;
@@ -653,7 +653,7 @@ void dScMgAmida_c::HandlePen() {
 
             if (this->mLineStartSet == 0 || this->mLineEndSet == 0) {
                 if (this->mPenLocked == 0 && this->mHurry == 0)
-                    func_02012790(0xe);
+                    Sound_PlayBank2_2D(0xe);
                 ClearStroke();
                 this->mLineStart.x = -1;
                 this->mLineStart.y = -1;
@@ -686,7 +686,7 @@ void dScMgAmida_c::HandlePen() {
                 {
                     if (ProbeRung(a, b) == 1) {
                         if (this->mPenLocked == 0 && this->mHurry == 0)
-                            func_02012790(0xe);
+                            Sound_PlayBank2_2D(0xe);
                         ClearStroke();
                         this->mLineStart.x = -1;
                         this->mLineStart.y = -1;
@@ -727,7 +727,7 @@ void dScMgAmida_c::HandlePen() {
                     Sound::PlayBank2_2D(0xdf);
                 } else {
                     if (this->mPenLocked == 0 && this->mHurry == 0)
-                        func_02012790(0xe);
+                        Sound_PlayBank2_2D(0xe);
                     ClearStroke();
                     this->mLineStart.x = -1;
                     this->mLineStart.y = -1;
@@ -831,8 +831,8 @@ int dScMgAmida_c::StepWalker(int walker, int dir) {
         mWalkerCell[walker].y = gridY - 0xc0;
 
         progress500 = (mWalkerCell[walker].y + 0xd4) * 0x1f4 / (mLineEndY + 0xd4);
-        soundPosition = func_020126e8(mWalkerCell[walker].x << 0xc);
-        func_020126ac(0x1bf, 6, 0, progress500, soundPosition);
+        soundPosition = ScreenXToPan(mWalkerCell[walker].x << 0xc);
+        PlayBank2WithTrackParams(0x1bf, 6, 0, progress500, soundPosition);
         return 1;
     }
 }
@@ -981,26 +981,26 @@ void dScMgAmida_c::StepWalkers() {
                     if (reachedGoal == 1) {
                         if (IsVariant2() != 0) {
                             if (mRoundFailed == 0) {
-                                func_02012718(0xe0, *walkerX << 0xc);
+                                PlayBank2AtScreenX(0xe0, *walkerX << 0xc);
                                 u32 wantedGoal = mLaneWants[walker];
                                 switch (wantedGoal) {
                                 default:
                                     break;
                                 case 0:
-                                    func_02012718(0xbf, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(0xbf, *walkerX << 0xc);
                                     break;
                                 case 1:
-                                    func_02012718(0xc7, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(0xc7, *walkerX << 0xc);
                                     break;
                                 case 2:
-                                    func_02012718(0xcf, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(0xcf, *walkerX << 0xc);
                                     break;
                                 case 3:
-                                    func_02012718(0xd7, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(0xd7, *walkerX << 0xc);
                                     break;
                                 }
                             } else {
-                                func_02012718(0x1c3, *walkerX << 0xc);
+                                PlayBank2AtScreenX(0x1c3, *walkerX << 0xc);
                             }
                             *done = 1;
                             mWalkersDone += 1;
@@ -1021,8 +1021,8 @@ void dScMgAmida_c::StepWalkers() {
                             s32 *walkerX =
                                 &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
                             s32 speedMode;
-                            func_02012718(0xe0, *walkerX << 0xc);
-                            func_02012718(0x1c1, *walkerX << 0xc);
+                            PlayBank2AtScreenX(0xe0, *walkerX << 0xc);
+                            PlayBank2AtScreenX(0x1c1, *walkerX << 0xc);
                             *done = 1;
                             mWalkersDone += 1;
                             if (mWalkersDone < mWalkerCount) {
@@ -1063,9 +1063,9 @@ void dScMgAmida_c::StepWalkers() {
                     if (IsVariant2() != 0) {
                         func_02012dbc(5);
                         if (mRoundFailed == 0) {
-                            func_02012718(0x1c2, mWalkerCell[walker].x << 0xc);
+                            PlayBank2AtScreenX(0x1c2, mWalkerCell[walker].x << 0xc);
                         } else {
-                            func_02012718(0x1c3, mWalkerCell[walker].x << 0xc);
+                            PlayBank2AtScreenX(0x1c3, mWalkerCell[walker].x << 0xc);
                         }
                         *done = 1;
                         mRoundFailed = 1;
@@ -1075,7 +1075,7 @@ void dScMgAmida_c::StepWalkers() {
                         }
                         return;
                     }
-                    func_02012718(0xe1, mWalkerCell[walker].x << 0xc);
+                    PlayBank2AtScreenX(0xe1, mWalkerCell[walker].x << 0xc);
                     mResultWaitTimer = 60;
                     mState = 2;
                     mRoundFailed = 1;
@@ -1109,8 +1109,8 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX -= 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                func_020126ac(0x1c0, 6, 0, progress500,
-                                              func_020126e8(*walkerX << 0xc));
+                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                              ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 0) == 0 && StepWalker(walker, 1) == 0 &&
                                    StepWalker(walker, 3) == 0 && StepWalker(walker, 5) == 0) {
@@ -1136,8 +1136,8 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX += 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                func_020126ac(0x1c0, 6, 0, progress500,
-                                              func_020126e8(*walkerX << 0xc));
+                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                              ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 2) == 0 && StepWalker(walker, 1) == 0 &&
                                    StepWalker(walker, 4) == 0 && StepWalker(walker, 0) == 0) {
@@ -1155,8 +1155,8 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX -= 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                func_020126ac(0x1c0, 6, 0, progress500,
-                                              func_020126e8(*walkerX << 0xc));
+                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                              ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 3) == 0 && StepWalker(walker, 0) == 0 &&
                                    StepWalker(walker, 5) == 0 && StepWalker(walker, 1) == 0) {
@@ -1174,8 +1174,8 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX += 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                func_020126ac(0x1c0, 6, 0, progress500,
-                                              func_020126e8(*walkerX << 0xc));
+                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                              ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 4) == 0 && StepWalker(walker, 2) == 0 &&
                                    StepWalker(walker, 7) == 0 && StepWalker(walker, 1) == 0) {
@@ -1193,8 +1193,8 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX -= 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                func_020126ac(0x1c0, 6, 0, progress500,
-                                              func_020126e8(*walkerX << 0xc));
+                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                              ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 5) == 0 && StepWalker(walker, 6) == 0 &&
                                    StepWalker(walker, 3) == 0 && StepWalker(walker, 0) == 0) {
@@ -1220,8 +1220,8 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX += 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                func_020126ac(0x1c0, 6, 0, progress500,
-                                              func_020126e8(*walkerX << 0xc));
+                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                              ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 7) == 0 && StepWalker(walker, 6) == 0 &&
                                    StepWalker(walker, 4) == 0 && StepWalker(walker, 5) == 0 &&
@@ -1273,7 +1273,7 @@ void dScMgAmida_c::InitWalkers() {
         }
         do {
             for (k = 0; k < 4; k++) {
-                rand = (u32)RandomIntInternal(&data_0209d4b8.value) >> 16;
+                rand = (u32)RandomIntInternal(&gMinigameRng.value) >> 16;
                 pick = ((rand & 0x7fff) * 4) >> 15;
                 lane = this->mLanePerm[k];
                 this->mLanePerm[k] = this->mLanePerm[pick];
@@ -1348,7 +1348,7 @@ void dScMgAmida_c::InitWalkers() {
                 this->mLanePerm[i] = i;
             }
             for (k = 0; k < 4; k++) {
-                rand = (u32)RandomIntInternal(&data_0209d4b8.value) >> 16;
+                rand = (u32)RandomIntInternal(&gMinigameRng.value) >> 16;
                 pick = ((rand & 0x7fff) * 4) >> 15;
                 lane = this->mLanePerm[k];
                 this->mLanePerm[k] = this->mLanePerm[pick];
@@ -1941,8 +1941,8 @@ s32 dScMgAmida_c::Behavior() {
                 slot = 0;
                 do {
                     if (mPieces[slot].active != 1) {
-                        randA = RandomIntInternal(&data_0209d4b8.value);
-                        randB = RandomIntInternal(&data_0209d4b8.value);
+                        randA = RandomIntInternal(&gMinigameRng.value);
+                        randB = RandomIntInternal(&gMinigameRng.value);
                         randBits15 = (randB >> 16) & 0x7fff;
                         randAngle15 = (randA >> 16) & 0x7fff;
                         cosB = FX_CosIdx((int)((randBits15 << 15) >> 16) >> 4);

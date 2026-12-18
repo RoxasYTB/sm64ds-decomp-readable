@@ -10,7 +10,7 @@
  * daObjBSwdoor_c_classInit is reconstructed (RTTI daObjBSwdoor_c,
  * SWITCHDOOR / SHUTTER_BOB registry). Retail does not store that spelling.
  *
- * S41: RTTI daObjBSwdoor_c; D1 0x021111a0 size 0x50, D0 0x021111f0 size 0x64;
+ * S41: RTTI daObjBSwdoor_c; D1 daObjBSwdoor_c::~daObjBSwdoor_c size 0x50, D0 daObjBSwdoor_c::~daObjBSwdoor_c size 0x64;
  * inline ~daObjBSwdoor_c() in daObjBSwdoor_c.h emits D1 then D0, no D2.
  *
  * Notes:
@@ -61,12 +61,10 @@ s32 daObjBSwdoor_c::CleanupResources() {
 }
 #pragma long_calls off
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* vtable: VT0 = _ZTV14daObjBSwdoor_c; VT1 = _ZTV13daObjSwdoor_c.
  * No definition here: the inline ~daObjBSwdoor_c() emits D0 and D1
  * together. */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* No definition here either: `virtual ~daObjBSwdoor_c() {}` is in
  * include/daObjBSwdoor_c.h. Defined out of line in this file, the pair came

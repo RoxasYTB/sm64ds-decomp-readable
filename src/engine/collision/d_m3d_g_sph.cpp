@@ -1,6 +1,6 @@
 //cpp
 /* dM3dGSph -- the cartridge's sphere primitive: a centre, a radius and a
- * vtable, 0x14 bytes. ROM's own RTTI name (_ZTS8dM3dGSph @ 0x020992ec).
+ * vtable, 0x14 bytes. ROM's own RTTI name (_ZTS8dM3dGSph).
  * Lives as a base of dBgCh_SphCrr at 0x38 (the query sphere) and as
  * dBgCh_Lin's bounding-sphere member at 0x64.
  *

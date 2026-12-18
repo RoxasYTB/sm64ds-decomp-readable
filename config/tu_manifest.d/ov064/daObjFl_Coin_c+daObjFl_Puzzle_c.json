@@ -10,7 +10,7 @@
     "HISTORY: contiguous linker run: 0x2118b50..0x211929c, 21 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjFl_Coin_c, daObjFl_Puzzle_c",
     "module sinit corroboration: 11 sinit(s) / 11 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "CLASSINIT TAIL FOLD (2026-10-09): the four one-function sources right of this run -- MarkTouchedByPlayer (0x20), func_ov064_021192bc (0x14), daObjFl_Coin_c_classInit (0x30) and daObjFl_Puzzle_c_classInit (0x30), 0x0211929c..0x02119330 -- abut its .text end with no gap and are now inside it. All four belong to this two-class TU: func_ov064_0211929c stores 1 to byte 0x338 of its first argument (daObjFl_Puzzle_c::mHadClsn, which the piece's Behavior reads) when the second argument's actor ID is 0xbf; func_ov064_021192bc is the collision callback this TU's daObjFl_Puzzle_c::InitResources installs in mMeshCollider and only forwards its last two arguments to func_ov064_0211929c (pooled long-call tail call); daObjFl_Coin_c_classInit allocates sizeof(daObjFl_Coin_c) (0xd8), runs dActor_c's base ctor and stores _ZTV14daObjFl_Coin_c; daObjFl_Puzzle_c_classInit allocates sizeof(daObjFl_Puzzle_c) (0x33c), runs dBgActor_c's base ctor and stores _ZTV16daObjFl_Puzzle_c. The next .text entry in ov064 delinks (src/game/actors/d_a_water_hakidasi.cpp) starts exactly at 0x02119330. Written at the top of the file, Puzzle factory first, because the TU emits .text in reverse source order. The TU no longer includes decl_common.h: its only uses were the `int func_ov064_021192bc()` prototype, which C++ cannot overload with the three-argument definition, and data_ov064_0211c198, now declared locally with the header's exact type."
+    "CLASSINIT TAIL FOLD (2026-10-09): the four one-function sources right of this run -- MarkTouchedByPlayer (0x20), func_ov064_021192bc (0x14), daObjFl_Coin_c_classInit (0x30) and daObjFl_Puzzle_c_classInit (0x30), 0x0211929c..0x02119330 -- abut its .text end with no gap and are now inside it. All four belong to this two-class TU: func_ov064_0211929c stores 1 to byte 0x338 of its first argument (daObjFl_Puzzle_c::mHadClsn, which the piece's Behavior reads) when the second argument's actor ID is 0xbf; func_ov064_021192bc is the collision callback this TU's daObjFl_Puzzle_c::InitResources installs in mMeshCollider and only forwards its last two arguments to func_ov064_0211929c (pooled long-call tail call); daObjFl_Coin_c_classInit allocates sizeof(daObjFl_Coin_c) (0xd8), runs dActor_c's base ctor and stores _ZTV14daObjFl_Coin_c; daObjFl_Puzzle_c_classInit allocates sizeof(daObjFl_Puzzle_c) (0x33c), runs dBgActor_c's base ctor and stores _ZTV16daObjFl_Puzzle_c. The next .text entry in ov064 delinks (src/game/actors/d_a_water_hakidasi.cpp) starts exactly at 0x02119330. Written at the top of the file, Puzzle factory first, because the TU emits .text in reverse source order. The TU no longer includes decl_common.h: its only uses were the `int func_ov064_021192bc()` prototype, which C++ cannot overload with the three-argument definition, and sFlPuzzleStepScripts, now declared locally with the header's exact type."
   ],
   "sections": [
     {
@@ -229,7 +229,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov064_0211adc8",
+      "symbol": "sFlCoinModelFiles",
       "address": "0x0211adc8",
       "size": "0x38",
       "binding": "STB_GLOBAL",
@@ -350,7 +350,7 @@
       "evidence": "spawn profile for the puzzle coin"
     },
     {
-      "symbol": "data_ov064_0211baac",
+      "symbol": "sFlCoinClpsBlock",
       "address": "0x0211baac",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -394,7 +394,7 @@
       "evidence": "resource handle constructed with file ID 0x60b (model)"
     },
     {
-      "symbol": "data_ov064_0211c800",
+      "symbol": "gFl1400CollisionFile",
       "address": "0x0211c800",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -569,7 +569,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x601 model handle"
     },
     {
-      "symbol": "data_ov064_0211c904",
+      "symbol": "sFlPuzzleStates",
       "address": "0x0211c904",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -2055,7 +2055,7 @@
       "source": "0x0211b4b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c800",
+      "symbol": "gFl1400CollisionFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c800"
@@ -2085,7 +2085,7 @@
       "source": "0x0211b4c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c904",
+      "symbol": "sFlPuzzleStates",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c904"
@@ -2095,7 +2095,7 @@
       "source": "0x0211b4c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf80",
+      "symbol": "sFlPuzzleStateInitPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf80"
@@ -2105,7 +2105,7 @@
       "source": "0x0211b4c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf68",
+      "symbol": "sFlPuzzleStateWaitPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf68"
@@ -2115,7 +2115,7 @@
       "source": "0x0211b4cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf90",
+      "symbol": "sFlPuzzleStateMoveNegXPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf90"
@@ -2125,7 +2125,7 @@
       "source": "0x0211b4d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf70",
+      "symbol": "sFlPuzzleStateMovePosXPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf70"
@@ -2135,7 +2135,7 @@
       "source": "0x0211b4d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf88",
+      "symbol": "sFlPuzzleStateMoveNegZPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf88"
@@ -2145,7 +2145,7 @@
       "source": "0x0211b4d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf78",
+      "symbol": "sFlPuzzleStateMovePosZPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf78"

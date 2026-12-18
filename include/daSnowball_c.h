@@ -28,9 +28,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daSnowball_c_classInit at 0x021264b4 (historical alias Snowball_Spawn)
+ * daSnowball_c_classInit (historical alias Snowball_Spawn)
  * allocates 0x38c and installs this class's cartridge vtable. It backs the
- * SNOWBALL registry profile, whose descriptor at 0x02128a98 is reconstructed
+ * SNOWBALL registry profile, whose descriptor is reconstructed
  * as g_profile_SNOWBALL.
  */
 
@@ -79,11 +79,11 @@ struct daSnowball_c : dEnemyBase_c {
     int CleanupResources();
     void OnPendingDestroy();
 
-    void HandleContact();                /* ov081 0x02125fb8 */
-    int State0();                        /* ov081 0x021260fc */
-    int InitState0();                    /* ov081 0x021261b8 */
-    int SetState(daSnowball_StateRec *); /* ov081 0x021261d4 */
-    void UpdateModelMatrix();            /* ov081 0x02126224 */
+    void HandleContact();                /* ov081 */
+    int State0();                        /* ov081 */
+    int InitState0();                    /* ov081 */
+    int SetState(daSnowball_StateRec *); /* ov081 */
+    void UpdateModelMatrix();            /* ov081 */
 };
 
 typedef char daSnowball_c_size_must_be_0x38c[sizeof(daSnowball_c) == 0x38c ? 1 : -1];

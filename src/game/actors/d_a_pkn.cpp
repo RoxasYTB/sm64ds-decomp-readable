@@ -45,7 +45,7 @@ AnimFile gPakkunSleepLoopAnimationFile(ASSET_PAKKUN_SLEEP_LOOP_BCA); /* idle ani
 AnimFile gPakkunFireAnimationFile(ASSET_PAKKUN_FIRE_BCA);       /* spit animation */
 AnimFile gPakkunFireEdAnimationFile(ASSET_PAKKUN_FIRE_ED_BCA);    /* post-spit animation */
 
-extern ModelFile data_ov002_0210da38; /* BUBBLE_MODEL_PTR -- sleep bubble, shared out of ov002 */
+extern ModelFile gAbukuModelFile; /* BUBBLE_MODEL_PTR -- sleep bubble, shared out of ov002 */
 
 /* Six animation handles, held indirectly: the table is pointers, not objects. */
 extern SharedFilePtr *const sPknAnimFiles[6];
@@ -118,10 +118,10 @@ int daPkn_c::InitResources()
         dExtFrameCtrl_c::LoadFile(*sPknAnimFiles[i]);
     LoadBlueCoinModel();
     dExtSimpleModel_c::LoadFile(gPakkunModelModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     if (mAnmModel.SetFile((BMD_File *)gPakkunModelModelFile.filePtr, 1, -1) == 0)
         return 0;
-    if (mModel.SetFile((BMD_File *)data_ov002_0210da38.filePtr, 1, -1) == 0)
+    if (mModel.SetFile((BMD_File *)gAbukuModelFile.filePtr, 1, -1) == 0)
         return 0;
     mdCcAc_c1.Init(this, 0x32000, 0x64000, 0x200004, 0x423e0);
     mdCcAc_c2.Init(this, 0x82000, 0x64000, 2, 0x423e0);
@@ -250,7 +250,7 @@ int daPkn_c::CleanupResources()
     for (i = 0; i < 6; i++)
         sPknAnimFiles[i]->Release();
     UnloadBlueCoinModel();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 
@@ -314,7 +314,7 @@ void daPkn_c::StateBite()
 
     if (mAnmModel.WillHitFrame(0x10) || mAnmModel.WillHitFrame(0x20) ||
         mAnmModel.WillHitFrame(0x34) || mAnmModel.WillHitFrame(0x4b)) {
-        func_0201267c(0xc0, &mCamSpacePos);
+        PlayBank3SoundAt(0xc0, &mCamSpacePos);
     }
 
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
@@ -593,7 +593,7 @@ int daPkn_c::CheckHits()
                         actor->IncMegaKillCount();
                         func_02012694(0x1d, &mCamSpacePos);
                     }
-                    func_020105cc(flags);
+                    PlayLandingSound(flags);
                     Die();
                 } else if (JumpedOnByPlayer(mdCcAc_c1, *actor) != 0) {
                     actor->Bounce(0x28000);
@@ -633,7 +633,7 @@ int daPkn_c::CheckHits()
                         actor->IncMegaKillCount();
                         func_02012694(0x1d, &mCamSpacePos);
                     }
-                    func_020105cc(flags);
+                    PlayLandingSound(flags);
                     Die();
                     return 1;
                 }
@@ -746,7 +746,7 @@ void daPkn_c::EnterLunge(int frame)
 /* Kills the plant: death animation and state 5. */
 void daPkn_c::Die()
 {
-    func_0201267c(0xc1, &mCamSpacePos);
+    PlayBank3SoundAt(0xc1, &mCamSpacePos);
     mState = 5;
     mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
 }

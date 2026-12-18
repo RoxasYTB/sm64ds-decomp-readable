@@ -8,7 +8,7 @@
 
 /* Castle grounds birds (SBIRD 343) -- ov009/daSBird_c.
  *
- * RTTI ov009:0x02113928 / 0x0211391c names daSBird_c. The debug table names
+ * RTTI ov009 / 0x0211391c names daSBird_c. The debug table names
  * SBIRD. Historical aliases: Bird, Bird_Spawn. SIZE 0x184 is the literal
  * daSBird_c_classInit passes to operator new.
  *
@@ -21,7 +21,7 @@
  * are inherited and must not be redeclared.
  *
  * Behavior indexes sSBirdStates, a 4-entry member-pointer table
- * filled by ov009 sinit from the PMF records at 0x02113914 / 0x0211390c /
+ * filled by ov009 sinit from the PMF records / 0x0211390c /
  * 0x021138fc / 0x02113904: StateSpawnFlock, StateWaitForPlayer,
  * StateLaunchFlock, StateFly. The member names are descriptive (ROM has no
  * symbol names); the table order and the mState stores in the TU are
@@ -55,11 +55,11 @@ struct daSBird_c : dActor_c {
 
     /* PMF-table states, in sSBirdStates order, then the follower
        attach the spawn loops call on each child. */
-    void StateSpawnFlock();    /* 0x021116ec, state 0 -- leader spawn/setup */
-    void StateWaitForPlayer(); /* 0x021115d8, state 1 -- proximity check */
-    void StateLaunchFlock();   /* 0x0211145c, state 2 -- spawn and take off */
-    void StateFly();           /* 0x02111234, state 3 -- fly/steer */
-    void AttachToLeader(int);  /* 0x02111224, follower attach */
+    void StateSpawnFlock();    /* state 0 -- leader spawn/setup */
+    void StateWaitForPlayer(); /* state 1 -- proximity check */
+    void StateLaunchFlock();   /* state 2 -- spawn and take off */
+    void StateFly();           /* state 3 -- fly/steer */
+    void AttachToLeader(int);  /* follower attach */
 };
 
 /* The bird's resource handles, which ov009's static initializer constructs

@@ -8,9 +8,9 @@
 
 /* Wet-Dry World's Arrow Lift (ARROW_LIFT 96).
  *
- * RTTI ov029:0x02113cac names `15daObjWc_Obj02_c`; the type string at
- * 0x02113cb8 is that spelling, and the sole base is dBgActor_c
- * (ov002:0x021089ec). The vtable address point is ov029:0x02113cf0.
+ * RTTI _ZTI15daObjWc_Obj02_c names `15daObjWc_Obj02_c`; the type string
+ * _ZTS15daObjWc_Obj02_c is that spelling, and the sole base is dBgActor_c
+ * The vtable address point is _ZTV15daObjWc_Obj02_c.
  * overlay_actors maps ov029 profile 96 to ARROW_LIFT; the registry
  * descriptor is g_profile_WC_OBJ02. Ugly RTTI names are final -- this is
  * not a compatibility alias.
@@ -42,8 +42,8 @@ struct daObjWc_Obj02_c : dBgActor_c {
     int Behavior();
     int Render();
 
-    void OnStoodOn(dActor_c *);                                         /* ov029 0x021116c4 */
-    static void StoodOnCallback(void *, daObjWc_Obj02_c *, dActor_c *); /* ov029 0x021116e4 */
+    void OnStoodOn(dActor_c *);
+    static void StoodOnCallback(void *, daObjWc_Obj02_c *, dActor_c *);
 };
 
 typedef char daObjWc_Obj02_c_size_must_be_0x328[sizeof(daObjWc_Obj02_c) == 0x328 ? 1 : -1];

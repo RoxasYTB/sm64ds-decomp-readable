@@ -1,11 +1,11 @@
 //cpp
-/* Four free helpers between dPathLiftActor_c (0x020ef320..0x020effb8)
- * and daSCoin_c (0x020f03c4..):
+/* Four free helpers between dPathLiftActor_c
+ * and daSCoin_c:
  *
  * - EvaluateCubicSpline: a uniform cubic B-spline through four Vector3
  *   control points, SM64's evaluate_cubic_spline (camera.c). Its one caller
  *   is arm9 MovePointAlongSpline, the path interpolator.
- * - func_ov002_020f02c8, func_ov002_020f030c and func_ov002_020f035c: the
+ * - Slope_GetSlideAccel, Slope_GetSlideLossFactor and Slope_IsSteep: the
  *   per-surface slope tables daPly_c.h describes (slide acceleration, slide
  *   loss factor, slope threshold). daPly_c, daObjBlockS_c and
  *   daObjMarioCap_c call them.
@@ -22,7 +22,7 @@
 
 /* Returns whether the floor normal's Y (normalY) is at most the
  * threshold for surface class sel. */
-int func_ov002_020f035c(unsigned int sel, int normalY) {
+int Slope_IsSteep(unsigned int sel, int normalY) {
     int threshold;
     switch (sel) {
     case 4:
@@ -46,7 +46,7 @@ int func_ov002_020f035c(unsigned int sel, int normalY) {
 }
 
 /* Returns the slide loss factor (fx12) for surface class sel. */
-int func_ov002_020f030c(int sel) {
+int Slope_GetSlideLossFactor(int sel) {
     switch (sel) {
     case 4:
     case 5:
@@ -63,7 +63,7 @@ int func_ov002_020f030c(int sel) {
 }
 
 /* Returns the slide acceleration (fx12) for surface class sel. */
-int func_ov002_020f02c8(int sel) {
+int Slope_GetSlideAccel(int sel) {
     switch (sel) {
     case 4:
     case 5:

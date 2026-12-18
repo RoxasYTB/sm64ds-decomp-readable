@@ -175,8 +175,8 @@ extern "C" void Mg_CommitRecords(void);
 extern "C" int GetGameLanguage(void);
 extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 extern "C" void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
-int func_020126e8(int a);
-int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+int ScreenXToPan(int a);
+int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 /* The three models, mTexAnim and mUnusedVec are all built before the
    empty body, in declaration order. */
@@ -348,7 +348,7 @@ void dScMgTrampoline2_c::StateIntro() {
         }
 
         TrmpLine::CreateStartLineT2();
-        func_02012718(0x1af, 0x8000);
+        PlayBank2AtScreenX(0x1af, 0x8000);
         BeginPlay();
         return;
     }
@@ -374,7 +374,7 @@ void dScMgTrampoline2_c::StateIntro() {
         Mg_DrawLine(old9c, old9e, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mixRaw), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mixRaw), 0, 0);
     }
 }
 
@@ -432,7 +432,7 @@ void dScMgTrampoline2_c::StatePlay() {
             vecA.x = 0;
             vecA.y = 0x1000;
             vecA.z = 0;
-            func_0203cc28(&vecA, d->angles[i]);
+            Vec3_RotateZ(&vecA, d->angles[i]);
             TrmpItem::Spawn(&d->positions[i], &vecA, d->itemTypes[i], d->motionTypes[i]);
         }
         if (ApproachLinear(mPattern, 6, 1)) {
@@ -441,7 +441,7 @@ void dScMgTrampoline2_c::StatePlay() {
         }
     } else {
         if (ApproachLinear(mWaveStep, 4, 1)) {
-            unsigned int rnd = RandomIntInternal(&data_0209e650.value) & 0x7fffffff;
+            unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
             const Trampoline2WaveDef *d = &sTrmp2SpawnDefs[(int)((rnd >> 19) * 6) >> 12];
             int i;
             Vector3 vecB;
@@ -449,7 +449,7 @@ void dScMgTrampoline2_c::StatePlay() {
                 vecB.x = 0;
                 vecB.y = 0x1000;
                 vecB.z = 0;
-                func_0203cc28(&vecB, d->angles[i]);
+                Vec3_RotateZ(&vecB, d->angles[i]);
                 TrmpItem::Spawn(&d->positions[i], &vecB, d->itemTypes[i], d->motionTypes[i]);
             }
             mWaveStep = 0;
@@ -533,7 +533,7 @@ void dScMgTrampoline2_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[i].x;
         mTouch.y = gTouchInfo[i].y;
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mTouch.x << 12), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         b = (gTouchInfo[i].held == 0 && gTouchInfo[i].edge != 0);
         if (b != 0) {
@@ -637,18 +637,18 @@ void dScMgTrampoline2_c::SpawnWave() {
     occupancy = 0;
     for (i = 0; i < 5; i++) {
         do {
-            kind = (int)((((unsigned int)RandomIntInternal(&data_0209e650.value) & 0x7fffffff) >>
+            kind = (int)((((unsigned int)RandomIntInternal(&gActorRng.value) & 0x7fffffff) >>
                           0x13) *
                          11) >>
                    12;
         } while ((kind == 7 || kind == 10) &&
-                 (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) & 0x7fffffff) >>
+                 (int)(((unsigned int)RandomIntInternal(&gActorRng.value) & 0x7fffffff) >>
                        0x13) > 0x400);
 
         for (;;) {
             for (j = 0; j < i; j++) {
                 if (kind == kinds[j]) {
-                    kind = (int)((((unsigned int)RandomIntInternal(&data_0209e650.value) &
+                    kind = (int)((((unsigned int)RandomIntInternal(&gActorRng.value) &
                                    0x7fffffff) >>
                                   0x13) *
                                  11) >>
@@ -669,7 +669,7 @@ void dScMgTrampoline2_c::SpawnWave() {
                         if (ApproachLinear(kind, 11, 1) != 0)
                             kind = 0;
                     } while ((kind == 7 || kind == 10) &&
-                             (int)(((unsigned int)RandomIntInternal(&data_0209e650.value) &
+                             (int)(((unsigned int)RandomIntInternal(&gActorRng.value) &
                                     0x7fffffff) >>
                                    0x13) > 0x800);
                     continue;
@@ -706,7 +706,7 @@ void dScMgTrampoline2_c::SpawnWave() {
         up.y = 0x1000;
         up.z = 0;
         if (kind >= 5 || ((kind & 1) != 0 && (faces[i] == 8 || faces[i] == 5))) {
-            func_0203cc28(&up, 0x4000);
+            Vec3_RotateZ(&up, 0x4000);
         }
 
         variant = 1;
@@ -750,7 +750,7 @@ s32 dScMgTrampoline2_c::Render() {
     m.x = 0;
     m.y = 0;
     m.z = -0xff8;
-    func_0203cd80(&m, -0x4000);
+    Vec3_RotateX(&m, -0x4000);
 
     G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -846,16 +846,16 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
     if (mTouchReleased != 0) {
         s16 a = PointX(&mTouchStart);
         if ((a < 0x18 && mTouch.x < 0x18) || (a > 0xe8 && mTouch.x > 0xe8)) {
-            func_02012790(0xe);
+            Sound_PlayBank2_2D(0xe);
         } else {
             buf[1] = mTouchStart.x;
             buf[2] = mTouchStart.y;
             buf[3] = mTouch.x;
             buf[4] = mTouch.y;
             if (TrmpLine::Create(&buf[1], &buf[3])) {
-                func_02012718(0x1af, (mTouchStart.x + mTouch.x) << 11);
+                PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
         }
         {
@@ -1074,7 +1074,7 @@ void Trmp2Spinner_Init(void *r0, int value) {
     } else {
         idx = 3;
     }
-    spinner->mModel.func_020169f4(sTrmp2SpinnerColors[idx]);
+    spinner->mModel.SetEmissionColor(sTrmp2SpinnerColors[idx]);
     int scale = value * 0xA00;
     spinner->mLifeTimer = 240;
     if (scale > 0x4000) {
@@ -1093,8 +1093,8 @@ void Trmp2Spinner_Init(void *r0, int value) {
     spinner->mPos.x += (RAND_FX() - 0x800) * 0x40;
     spinner->mVel.x -= RAND_FX() >> 1;
     spinner->mVel.y -= RAND_FX() >> 1;
-    spinner->mModel.func_02016a14(0);
-    spinner->mModel.func_02016a04(0);
+    spinner->mModel.SetDiffuseColor(0);
+    spinner->mModel.SetAmbientColor(0);
 }
 
 void Trmp2Spinner_Update(char *raw) {

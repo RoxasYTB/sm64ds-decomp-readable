@@ -277,11 +277,11 @@ void MgCoins_AddBetCoin(void) {
         x = 0;
     }
     if (x == 0) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         return;
     }
     if (sMgCoinsBetPlaced != 0 || gMgCoinsInPlay >= sMgCoinsBetCap) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         return;
     }
     if (sMgCoinsLaunchPending != 0) {

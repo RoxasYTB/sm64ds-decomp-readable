@@ -32,9 +32,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daMip_c_classInit at 0x0212cc2c allocates
+ * daMip_c_classInit allocates
  * 0x474 and installs this class's cartridge vtable. It backs the MIP
- * registry profile, whose descriptor at 0x021300d4 is reconstructed as
+ * registry profile, whose descriptor is reconstructed as
  * g_profile_MIP.
  */
 
@@ -128,7 +128,7 @@ struct daMip_c : dEnemyBase_c {
     /* --- helpers ---
        Member-ness is ROM-proven for SetState and for every State* below: each
        is the target of an 8-byte {fnptr, 0} pointer-to-member-function constant
-       in ov085 .data at 0x0213003c..0x021300bc, and such a record can point at
+       in ov085 .data, and such a record can point at
        nothing but a member of this class. The other six take the object in r0
        and address it this-relatively throughout; whether the original source
        spelled them members or file-local functions taking a daMip_c* is NOT
@@ -146,21 +146,21 @@ struct daMip_c : dEnemyBase_c {
     /* --- the eight animation states ---
        Each pair is one 16-byte .bss record = {Init, Main}; the pairing and the
        order are proven by __sinit_ov085_0212f5ec, which builds all eight. */
-    int  StateStartleInit();               /* record 0x0213066c */
+    int  StateStartleInit();               /* record */
     int  StateStartleMain();
-    int  StateFleeInit();                  /* record 0x0213067c */
+    int  StateFleeInit();                  /* record */
     int  StateFleeMain();
-    int  StateSaveTalkInit();              /* record 0x0213068c */
+    int  StateSaveTalkInit();              /* record */
     int  StateSaveTalkMain();
-    int  StateRestInit();                  /* record 0x0213069c */
+    int  StateRestInit();                  /* record */
     int  StateRestMain();
-    int  StateCaughtInit();                /* record 0x021306ac */
+    int  StateCaughtInit();                /* record */
     int  StateCaughtMain();
-    int  StateReleasedInit();              /* record 0x021306bc */
+    int  StateReleasedInit();              /* record */
     int  StateReleasedMain();
-    int  StateIdleInit();                  /* record 0x021306cc */
+    int  StateIdleInit();                  /* record */
     int  StateIdleMain();
-    int  StateTalkInit();                  /* record 0x021306dc */
+    int  StateTalkInit();                  /* record */
     int  StateTalkMain();
 };
 

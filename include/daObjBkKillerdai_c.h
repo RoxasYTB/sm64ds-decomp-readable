@@ -9,7 +9,7 @@ struct daPly_c;
 /* Bullet Bill launcher. The tail word is the unique ID of the bill it
  * last fired: InitResources clears it, Behavior hands it to FindWithID.
  *
- * BASE: dBgActor_c, direct -- _ZTI18daObjBkKillerdai_c at ov079 0x02127f70
+ * BASE: dBgActor_c, direct -- _ZTI18daObjBkKillerdai_c
  * names _ZTI10dBgActor_c.
  *
  * TWO WITNESSES, and they close on each other:
@@ -36,7 +36,7 @@ struct daObjBkKillerdai_c : dBgActor_c {
     virtual s32 Render();                         /* slot  9 */
     virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
     /* dBgActor_c's own slot, overridden here: _ZTV18daObjBkKillerdai_c+0x7c relocates
-       to 0x02126e58 while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
+       to daObjBkKillerdai_c::Kill while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
        override, so it adds no slot and no field. */
     virtual void Kill(); /* slot 31 */
 };

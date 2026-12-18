@@ -11,7 +11,7 @@
    trampoline scenes' touch origin) and data_020a0db8 = (1, 1), the
    initializer that registers ~Short2() for each with __register_global_object,
    and the destructor itself, 0x0203b98c, emitted ahead of everything else the
-   TU defines because the statics are its first use. SetDiff (0x0203b958) is
+   TU defines because the statics are its first use. SetDiff is
    its one member.
 
    THE DESTRUCTOR IS THE SHARED EMPTY ONE. Retail has a single 4-byte `bx lr`

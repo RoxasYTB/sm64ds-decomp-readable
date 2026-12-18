@@ -1,0 +1,496 @@
+module	addr	old	new	evidence
+main	0x0203d7b8	func_0203d7b8	Link_HasFileReadFailed	returns link error bit 0x80, set by Link_CheckFileResult; LoadOverlay/UnloadOverlay leave the overlay RAM alone then
+main	0x0203d7d4	func_0203d7d4	Link_CheckFileResult	nonzero passes; zero sets link error bit 0x80 and returns whether this is a download-play child
+main	0x0203d81c	func_0203d81c	Link_PollHandshake	keeps flag 0x1000 raised and returns 1 once Link_StepWireless latched the handshake (Session_IsHandshakeDone)
+main	0x0203d854	func_0203d854	Link_ClearHandshakeLatch	clears the handshake's passed latch (Session_ArmHandshake)
+main	0x0203d868	func_0203d868	Link_RaiseHandshakeFlag	raises flag 0x1000 of this console's input record (Session_ArmHandshake)
+main	0x0203d890	func_0203d890	Link_GetPostedPlayerCount	the player count the parent posts in its packet (byte 0xd)
+main	0x0203d8a0	func_0203d8a0	Link_GetPlayerProfile	player idx's MBUserInfo: the download-play table in link mode 3, else the link table
+main	0x0203d8d4	func_0203d8d4	Link_RequestDownloadPlayStop	raises the flag that tells the mode-3 (download-play parent) step to wind down; Session_Stop calls it
+main	0x0203d8e8	func_0203d8e8	Link_ReleaseDownloadPlayWait	raises the flag the mode-3 step waits on in steps 3 and 7 (dScEntry_c)
+main	0x0203d8fc	func_0203d8fc	Link_IsLoadSignalRaised	flag 0x2000 of player 0's record: the load signal the parent raises once every child requested it
+main	0x0203d918	func_0203d918	Link_RaiseLoadRequest	raises flag 0x4000 of this console's record, the load request (dScEntry_c::EnterMatchLoading)
+main	0x0203d930	func_0203d930	Link_DropLoadRequest	drops the load request flag 0x4000 once the course resources are in
+main	0x0203d950	func_0203d950	Link_IsPlayerPresent	whether player i's record carries the presence flag 0x8000
+main	0x0203d974	func_0203d974	Link_IsNotHost	download-play child or any player but 0
+main	0x0203d9b4	func_0203d9b4	Link_IsHost	not a download-play child and player 0: the inverse of Link_IsNotHost
+main	0x0203d9f4	func_0203d9f4	Link_GetSignalLevel	WM_GetLinkLevel while link bit 0x8000 is set, else 0; Session_DrawLinkIcon indexes the link icons with it
+main	0x0203da2c	func_0203da2c	Link_SetMode	sets the link mode (0 local only, 1-2 wireless, 3 download-play parent)
+main	0x0203da3c	func_0203da3c	Link_GetMode	returns the link mode Link_SetMode stores
+main	0x0203daac	func_0203daac	Link_GetPresentPlayerCount	how many players are present (1 for local play)
+main	0x0203dabc	func_0203dabc	Link_GetPlayerTouch	player idx's touch sample (UpdateTouchInfo, the DSMT scene)
+main	0x0203dad4	func_0203dad4	Link_GetFrameCounter	the input record's frame counter Link_Step counts up; the VS stage seeds from it
+main	0x0203dae4	func_0203dae4	Link_GetPlayerKeys	player idx's held buttons (UpdatePadData, the DSMT scene)
+main	0x0203dafc	func_0203dafc	Link_SetLocalInputYaw	stores the camera's input yaw in this console's record (dCamera_c::Behavior)
+main	0x0203db0c	func_0203db0c	Link_SetPlayerInputYaw	sets player idx's input yaw; GetAngleToCamera reads it back
+main	0x0203db64	func_0203db64	Link_Init	copies the parent parameters and game registry, clears every record, then (download-play child) waits for the parent or (else) fills in the owner's profile
+main	0x0203df40	func_0203df40	Link_Step	samples this frame's local input, runs the link step of the current mode and counts the frame
+main	0x0203e0ac	func_0203e0ac	Link_StepLocal	mode 0: copies this frame's input record into all four player records
+main	0x0203e20c	func_0203e20c	Link_StepDownloadPlayParent	mode 3: the download-play parent's step (seat children, wait bootable, answer, end)
+main	0x0203ea5c	func_0203ea5c	Link_StepWireless	modes 1 and 2: pack the local record into the send packet, share it, unpack every player's packet
+main	0x0203e978	func_0203e978	Link_OnChannelMeasured	the channel-measure callback Link_StepDownloadPlayParent hands over: keeps the channel and raises the done flag
+main	0x0203e9a8	func_0203e9a8	Link_OnParentStateChanged	the MB parent state callback: keeps a connecting child's MAC address, raises the end flag on MB_COMM_PSTATE_END
+main	0x02040704	func_02040704	Wireless_GetAid	this console's AID (0 for the parent)
+main	0x02040714	func_02040714	Wireless_GetStatus	the wireless status: 0 idle, 1 error, 2 starting, 3 running as parent, 4 running as child
+main	0x02040724	func_02040724	Wireless_Shutdown	shuts the link down by its status (clear the target mode, reset when running)
+main	0x0204068c	func_0204068c	Wireless_GetSharedData	player aid's packet in the last data-sharing step (WM_GetSharedDataAddress)
+main	0x020406b4	func_020406b4	Wireless_StepDataSharing	WM_StepDataSharing; stores the received bitmap and returns 1 on success
+main	0x02040638	func_02040638	Wireless_ReloadParentParam	reloads the parent parameters from the template and gives the session the next tgid
+main	0x0204271c	func_0204271c	MacAddress_IsZero	1 if a 6-byte MAC address is all zero
+main	0x02042748	func_02042748	MacAddress_Equals	1 if two 6-byte MAC addresses are equal
+main	0x020a1040	data_020a1040	gLocalInputRecord	the input record this console samples every frame and sends (Link_Step)
+main	0x020a1154	data_020a1154	gPlayerInputRecords	the four players' input records the link step fills in
+main	0x020a0f04	data_020a0f04	gLinkMode	the link mode Link_SetMode/Link_GetMode keep
+main	0x020a0f10	data_020a0f10	gLinkLocalPlayerId	this console's player index on the link (GetLocalPlayerId returns it)
+main	0x02099e18	data_02099e18	gLinkPresentPlayerCount	how many players are present (Link_GetPresentPlayerCount)
+main	0x020a0f08	data_020a0f08	gLinkPostedPlayerCount	the player count the parent posts (Link_GetPostedPlayerCount)
+main	0x020a0f30	data_020a0f30	gLinkHandshakePassed	the latch Link_StepWireless sets when every present record carries 0x1000
+main	0x020a0f40	data_020a0f40	gDownloadPlayStopRequest	Link_RequestDownloadPlayStop raises it; the mode-3 step winds down
+main	0x020a0f70	data_020a0f70	gDownloadPlayWaitReleased	Link_ReleaseDownloadPlayWait / the parent state callback raise it; the mode-3 step waits on it
+main	0x020a0f00	data_020a0f00	gOwnerLanguage	the owner's language (OS_GetOwnerInfo), sent in the packet; GetOwnerLanguage returns it
+main	0x020a10a4	data_020a10a4	gPlayerProfiles	the four players' MBUserInfo profiles exchanged over the link
+main	0x020a10fc	data_020a10fc	gDownloadPlayProfiles	the four MBUserInfo profiles in link mode 3 (entries 1..3 the download-play children)
+main	0x020a1064	data_020a1064	gLinkParentParamTemplate	the WMParentParam template Link_Init keeps (Wireless_ReloadParentParam reloads it)
+main	0x020a0fec	data_020a0fec	gLinkGameRegistry	the MBGameRegistry Link_Init copies in
+main	0x020a1020	data_020a1020	gLinkSendPacket	the packet this console sends each frame, packed from gLocalInputRecord
+main	0x020a0f94	data_020a0f94	gWirelessStatus	the wireless status Wireless_GetStatus returns
+main	0x020a0f24	data_020a0f24	gWirelessAid	this console's AID Wireless_GetAid returns
+main	0x020a0ef0	data_020a0ef0	gLinkInitialized	Link_Init clears it first and sets it once done
+main	0x0203f604	func_0203f604	Link_AllocateOrFree	the allocator callback: allocates size bytes (32-aligned) when ptr is 0, else frees ptr
+main	0x0203f650	func_0203f650	ChannelMeasure_Report	reports the measurement outcome to the caller's callback: a channel with result 0, or the error with channel 0
+main	0x0203f6a4	func_0203f6a4	ChannelMeasure_SetState	sets the measurement state (0 init WM, 1 measuring, 2 ending WM, 3 idle)
+main	0x0203f6b4	func_0203f6b4	ChannelMeasure_EndWm	WM_End after a measurement, with ChannelMeasure_WmCallback as the callback
+main	0x0203f6e8	func_0203f6e8	ChannelMeasure_Finish	keeps the outcome for the WM_End callback, starts WM_End and enters state 2
+main	0x0203f818	func_0203f818	ChannelMeasure_MeasureNext	WM_MeasureChannel on the next allowed channel from `channel` on (1 none left, 2 refused)
+main	0x0203f8a4	func_0203f8a4	ChannelMeasure_Begin	once WM is initialized: seeds the best busy ratio and measures from channel 1
+main	0x0203f920	func_0203f920	ChannelMeasure_WmCallback	the WM callback of the measurement, by the API id of the result (Initialize, MeasureChannel, End)
+main	0x0203f9d4	func_0203f9d4	ChannelMeasure_Start	picks a quiet wireless channel: initializes WM, measures every allowed channel, draws one of the least busy
+main	0x0203fa50	func_0203fa50	Wireless_StartDataSharing	WM_StartDataSharing on port 0xc for AIDs 0..3, 0x20 bytes per station
+main	0x0203faa8	func_0203faa8	Wireless_StartMP	WM_StartMPEx with Wireless_OnStartMP as the callback
+main	0x0203fb5c	func_0203fb5c	Wireless_StartConnect	WM_StartConnect on the chosen parent's WMBssDesc
+main	0x0203fb98	func_0203fb98	Wireless_StartParent	WM_StartParent with Wireless_OnStartParent as the callback
+main	0x0203fbc4	func_0203fbc4	Wireless_SetParentParameter	WM_SetParentParameter with Wireless_OnSetParentParameter as the callback
+main	0x0203fc38	func_0203fc38	Wireless_SetIndicationCallback	installs the (empty) WM indication callback; a refusal sets the error status
+main	0x0203fc74	func_0203fc74	Wireless_PowerOff	WM_PowerOff with Wireless_OnPowerOff as the callback
+main	0x0203fcb0	func_0203fcb0	Wireless_PowerOn	WM_PowerOn with Wireless_OnPowerOn as the callback
+main	0x0203fcec	func_0203fcec	Wireless_Disable	WM_Disable with Wireless_OnDisable as the callback
+main	0x0203fd28	func_0203fd28	Wireless_Enable	WM_Enable with Wireless_OnEnable as the callback
+main	0x0203fd64	func_0203fd64	Wireless_SetEntry	opens or closes the parent to new children (WMi_SetMPParentFlag), what the SDK's WM_SetEntry does
+main	0x0203fdac	func_0203fdac	Wireless_OnStartMP	the WM_StartMP callback: starts data sharing as parent or child, resets on error
+main	0x0203fec4	func_0203fec4	Wireless_OnStartConnect	the WM_StartConnect callback: keeps the AID once connected and starts MP
+main	0x02040014	func_02040014	Wireless_OnStartParent	the WM_StartParent callback: admits only the known children's MAC addresses
+main	0x020401e8	func_020401e8	Wireless_OnSetParentParameter	the WM_SetParentParameter callback: starts the parent for target mode 3
+main	0x020402a0	func_020402a0	Wireless_OnReset	the WM_Reset callback: goes on by target mode (power off, set the parent up, reconnect)
+main	0x02040384	func_02040384	Wireless_OnIndication	empty: the WM indication callback
+main	0x02040388	func_02040388	Wireless_OnPowerOff	the WM_PowerOff callback: disables the hardware or powers it on again
+main	0x02040408	func_02040408	Wireless_OnPowerOn	the WM_PowerOn callback: sets the parent up or connects as a child
+main	0x02040504	func_02040504	Wireless_OnDisable	the WM_Disable callback: drops to idle and starts a pending target mode
+main	0x020405b4	func_020405b4	Wireless_OnEnable	the WM_Enable callback: disables again or powers on
+main	0x02040634	func_02040634	Wireless_OnSetEntry	empty: the Wireless_SetEntry callback
+main	0x02040790	func_02040790	Wireless_StartAsChild	starts the link as a child (target mode 4)
+main	0x02040820	func_02040820	Wireless_StartAsParent	starts the link as the parent (target mode 3)
+main	0x020408b0	func_020408b0	Link_AllocateBuffers	allocates the link's buffers; on a download-play child rebuilds the parent's WMBssDesc
+main	0x02042784	func_02042784	Tick_GetMicroseconds	the OS tick count in microseconds (ticks * 64 * 1000 / (HW_SYSTEM_CLOCK / 1000))
+main	0x020427c4	func_020427c4	Tick_GetMilliseconds	the OS tick count in milliseconds (ShowCrashScreen prints it)
+main	0x020a0f5c	data_020a0f5c	gWirelessTargetMode	the mode the WM callback chain works towards (0 off, 3 parent, 4 child)
+main	0x020a0f90	data_020a0f90	gChannelMeasureCallback	the caller's callback ChannelMeasure_Report reports to
+main	0x020a0f18	data_020a0f18	gChannelMeasureOutcome	the outcome kept for the WM_End callback to report
+main	0x02099e20	data_02099e20	gChannelMeasureState	the measurement state ChannelMeasure_SetState sets (3 idle)
+main	0x020a0f34	data_020a0f34	gChannelMeasureBestRatio	the least busy ratio measured so far
+main	0x020a0fd0	data_020a0fd0	gChannelMeasureCandidates	the channels sharing the least busy ratio
+main	0x020a0ef4	data_020a0ef4	gChannelMeasureCandidateCount	how many channels gChannelMeasureCandidates holds
+main	0x020a0f54	data_020a0f54	gParentBssDesc	the chosen parent's WMBssDesc Wireless_StartConnect connects to
+main	0x020a0f28	data_020a0f28	gLinkChannel	the wireless channel (Link_OnChannelMeasured, Link_AllocateBuffers)
+main	0x020a0f0c	data_020a0f0c	gChannelMeasureDone	raised by Link_OnChannelMeasured
+main	0x020a0f2c	data_020a0f2c	gWirelessEntryOpen	whether the parent is open to new children (Wireless_SetEntry)
+main	0x020a0f44	data_020a0f44	gWirelessParentParam	the WMParentParam Wireless_SetParentParameter hands WM
+main	0x020a0f74	data_020a0f74	gDataSharingInfo	the WMDataSharingInfo Wireless_StartDataSharing runs on
+main	0x020a0f80	data_020a0f80	gDataSharingSet	the WMDataSet the data-sharing step receives into
+main	0x0203f714	_ZN24WMMeasureChannelCallback13func_0203f714Ev	_ZN24WMMeasureChannelCallback17OnChannelMeasuredEv	one channel measured: keeps the least busy ones, measures the next, finally draws one at random
+move	-	src/engine/link/unit0203d7b8.cpp	src/engine/link/Link.cpp	
+main	0x02075150	__sinit_unit0203d7b8.cpp	__sinit_Link.cpp	mwcc names the static initializer after its file (moved)
+main	0x02086bb4	.p__sinit_unit0203d7b8.cpp	.p__sinit_Link.cpp	the .ctors word naming that initializer
+main	0x02045d10	func_02045d10	Vram_GetTex4x4TexelDataStart	returns sVramTex4x4TexelDataStart (handoff N1: Menu_InitVramAllocators)
+main	0x02045cf0	func_02045cf0	Vram_GetPaletteStart	returns sVramPalStart (handoff N1: Menu_InitVramAllocators)
+main	0x02045d00	_Z13func_02045d00v	_Z14Vram_GetTexEndv	returns sVramTexEnd, the sibling of Vram_GetTex4x4TexelDataStart
+main	0x02045ce0	func_02045ce0	Vram_GetPaletteEnd	returns sVramPalEnd, the sibling of Vram_GetPaletteStart
+main	0x02045ad8	_Z13func_02045ad8PKvj	_Z17Vram_AllocPalettePKvj	loads a palette at sVramPalStart and advances it (16-byte steps)
+main	0x02045a50	_Z13func_02045a50PKvj	_Z24Vram_AllocPaletteFromEndPKvj	lowers sVramPalEnd by the palette size and loads the palette there
+main	0x02046564	func_02046564	BMD_GetTransformBufferSize	byte size of a model's per-bone transform buffer: matrices, materials and bones (handoff N1)
+main	0x020462bc	func_020462bc	BMD_GetBlendBufferSize	byte size of one matrix per bone, the blend buffer (handoff N1)
+main	0x020462b4	_Z13func_020462b4Pii	_Z20Model_SetBlendBufferPii	stores the blend buffer in the runtime model (handoff N1: Model_Init)
+main	0x020462d0	_ZN12RuntimeModel13func_020462d0EP4DescP5ElemA	_ZN12RuntimeModel12BuildFromBmdEP4DescP5ElemA	RuntimeModel: builds the runtime model from its BMD file and transform buffer (handoff N1: Model_Init)
+main	0x02046590	func_02046590	BMD_FindMaterial	the index of the material named `name` (strcmp over the BMD's materials); terminates when none
+main	0x0204531c	_ZN15ModelComponents13func_0204531cEi	_ZN15ModelComponents10BlendBonesEi	ModelComponents: poses blendTransforms, then blends each bone towards it by a Q12 weight (handoff N1: Model_BlendPose)
+main	0x02044dc4	_Z13func_02044dc4P15ModelComponents	_Z38ModelComponents_UpdateWeightedMatricesP15ModelComponents	rebuilds the weighted (skinning) matrices, one per BMD weighted matrix (handoff N1: Model_Update)
+main	0x02044e50	_Z13func_02044e50P15ModelComponentsiiP9Matrix4x3	_Z35ModelComponents_BlendWeightedMatrixP15ModelComponentsiiP9Matrix4x3	sums count bone matrices times their inverse bind matrices, weighted, into out
+main	0x02044efc	_ZN8BMD_File13func_02044efcEv	_ZN8BMD_File24BuildInverseBindMatricesEv	BMD_File: composes the bind pose over the bone tree and inverts each bone's matrix
+main	0x02044f74	_Z13func_02044f74PvP4Node	_Z23BMD_ComposeBindPoseTreePvP4Node	walks the BMD bone tree composing each bone's bind matrix with its parent's
+main	0x02045074	_ZN15ModelComponents13func_02045074EP8BMD_Bone	_ZN15ModelComponents15ComposeBoneTreeEP8BMD_Bone	ModelComponents: walks the bone tree building each bone's matrix and concatenating its parent's
+main	0x020453c0	_ZN15ModelComponents13func_020453c0EP8BMD_BoneP8BCA_Filei	_ZN15ModelComponents14SampleBoneTreeEP8BMD_BoneP8BCA_Filei	ModelComponents: the bone-tree walk UpdateBones forwards to, sampling each bone's pose from the BCA
+main	0x02045178	_Z13func_02045178P9Matrix4x3iiiiii	_Z33Matrix4x3_FromRotationTranslationP9Matrix4x3iiiiii	a rotation (x, y, z angles) plus translation matrix; the unscaled twin of Matrix4x3_FromScaleRotationTranslation
+main	0x02044b30	_ZN15ModelComponents13func_02044b30Ei	_ZN15ModelComponents12BindMaterialEi	ModelComponents: sends material idx's polygon attributes, colours and texture parameters before its display list
+main	0x0204488c	_ZN15ModelComponents13func_0204488cEiPK7VecFx32	_ZN15ModelComponents15DrawDisplayListEiPK7VecFx32	ModelComponents: loads each part's bone matrices and sends its display list (Render, bones without the billboard flag)
+main	0x02044534	_ZN15ModelComponents13func_02044534EiP9Matrix4x3PK7VecFx32	_ZN15ModelComponents24DrawBillboardDisplayListEiP9Matrix4x3PK7VecFx32	ModelComponents: Render's path for bones with flag 1 (the BMD billboard flag)
+main	0x02045e2c	func_02045e2c	ModelComponents_SetBoneAnimation	gives bone i its own animation file and frame (SampleBoneTree prefers it); dExtAnm2Model_c poses a bone from its second animation with it
+main	0x02045e44	_ZN15ModelComponents13func_02045e44Eji	_ZN15ModelComponents22SetMaterialTexCoordGenEji	ModelComponents: sets the texture-coordinate generation bits (30-31 of texImageParam) of material index (BindMaterial switches on them)
+main	0x02046208	_ZN15ModelComponents13func_02046208Eji	_ZN15ModelComponents16SetMaterialAlphaEji	ModelComponents: sets the polygon alpha bits (16-20) of material index; SetAlpha loops it
+main	0x02045d9c	_Z13func_02045d9cv	_Z21InitialiseRenderStatev	enables DTCM, alpha test and blending, the clear colour, and checks the texture VRAM banks
+main	0x020162a4	_ZN15dExtAnm2Model_c13func_020162a4Ei	_ZN15dExtAnm2Model_c21PoseBoneFromOtherAnimEi	dExtAnm2Model_c: poses bone `bone` from the second animation at its current frame
+main	0x0201628c	_ZN15dExtAnm2Model_c13func_0201628cEi	_ZN15dExtAnm2Model_c21ReleaseBoneToMainAnimEi	dExtAnm2Model_c: releases bone `bone` back to the primary animation
+main	0x020167a4	_ZN14dExtAnmModel_c13func_020167a4Ev	_ZN14dExtAnmModel_c15UpdateBonesOnlyEv	dExtAnmModel_c: refreshes the bones at the current frame without touching the verts
+main	0x02016a14	_ZN17dExtSimpleModel_c13func_02016a14Ei	_ZN17dExtSimpleModel_c15SetDiffuseColorEi	dExtSimpleModel_c: forwards to ModelComponents::SetDiffuse
+main	0x02016a04	_ZN17dExtSimpleModel_c13func_02016a04Ei	_ZN17dExtSimpleModel_c15SetAmbientColorEi	dExtSimpleModel_c: forwards to ModelComponents::SetAmbient
+main	0x020169f4	_ZN17dExtSimpleModel_c13func_020169f4Ei	_ZN17dExtSimpleModel_c16SetEmissionColorEi	dExtSimpleModel_c: forwards to ModelComponents::SetEmission
+main	0x020169d8	_ZN17dExtSimpleModel_c13func_020169d8Eij	_ZN17dExtSimpleModel_c24SetMaterialEmissionColorEij	dExtSimpleModel_c: forwards to ModelComponents::SetMaterialEmission
+main	0x02016aac	_ZN17dExtSimpleModel_c13func_02016aacEii	_ZN17dExtSimpleModel_c22SetMaterialPolygonIdAtEii	dExtSimpleModel_c: forwards to ModelComponents::SetMaterialPolygonID
+main	0x0208e738	data_0208e738	gLoadTexturesOnRegister	starts set; when clear, registering a model skips LoadTexAndPal (dKpa3Bg clears it around its loads)
+main	0x020a4bd0	data_020a4bd0	gModelRenderMatrix	the matrix ModelComponents::Render was given (identity when null), loaded before each display list
+main	0x020a4bd4	data_020a4bd4	gModelRenderScale	1 << (scaleShift + 12), the BMD's scale Render applies after the bone matrices
+main	0x020a4bbc	data_020a4bbc	gTexCoordGenMode	BindMaterial keeps the material's texture-coordinate generation mode for the draw
+main	0x020a4bc0	data_020a4bc0	gTexGenScaleS	half the texture width BindMaterial keeps for the normal-texgen matrix
+main	0x020a4bc4	data_020a4bc4	gTexGenScaleT	minus half the texture height, the same for T
+main	0x02082190	data_02082190	sIdentityMatrix4x3	the identity rotation and zero translation Render uses when no matrix is given
+main	0x02099f88	data_02099f88	sUnitScale	{1.0, 1.0, 1.0}, Render's default scale
+main	0x02099f94	data_02099f94	sTextureHalfSizes	half of each texture size 8..1024 (4..512), indexed by the size field
+main	0x0209b008	data_0209b008	sCameraDefaultState	the dCamera_c::State (enter/main pair) SetDefaultState (InitResources, Behavior) enters
+main	0x0209b018	data_0209b018	sCameraWaterSurfaceState	the dCamera_c::State (enter/main pair) SetWaterSurfaceState enters
+main	0x0209b028	data_0209b028	sCameraUnderwaterState	the dCamera_c::State (enter/main pair) SetUnderwaterState enters
+main	0x0209b038	data_0209b038	sCameraFlyState	the dCamera_c::State (enter/main pair) SetFlyState enters
+main	0x0209b048	data_0209b048	sCameraCarriedState	the dCamera_c::State (enter/main pair) SetCarriedState enters
+main	0x0209b058	data_0209b058	sCameraSpinState	the dCamera_c::State (enter/main pair) SetSpinState enters
+main	0x0209b068	data_0209b068	sCameraFloatState	the dCamera_c::State (enter/main pair) SetFloatState enters
+main	0x0209b078	data_0209b078	sCameraClimbState	the dCamera_c::State (enter/main pair) SetClimbState, SetClimbLowState and SetHeadstandState enters
+main	0x0209b088	data_0209b088	sCameraSlideState	the dCamera_c::State (enter/main pair) SetSlideState enters
+main	0x0209b098	data_0209b098	sCameraCameraZoomState	the dCamera_c::State (enter/main pair) SetCameraZoomState enters
+main	0x0209b0a8	data_0209b0a8	sCameraNoControlState	the dCamera_c::State (enter/main pair) SetNoControlState enters
+main	0x0209b0b8	data_0209b0b8	sCameraEnterCannonState	the dCamera_c::State (enter/main pair) SetEnterCannonState enters
+main	0x0209b0c8	data_0209b0c8	sCameraInsideCannonState	the dCamera_c::State (enter/main pair) SetInsideCannonState enters
+main	0x0209b0d8	data_0209b0d8	sCameraLookTargetState	the dCamera_c::State (enter/main pair) SetLookTargetState enters
+main	0x0209b0e8	data_0209b0e8	sCameraBehindPlayerState	the dCamera_c::State (enter/main pair) GoBehindPlayer enters
+main	0x0209b0f8	data_0209b0f8	sCameraLookAtExitState	the dCamera_c::State (enter/main pair) LookAtExit enters
+main	0x0209b108	data_0209b108	sCameraTalkState	the dCamera_c::State (enter/main pair) SetTalkState enters
+main	0x0209b118	data_0209b118	sCameraFocusPlayerState	the dCamera_c::State (enter/main pair) SetFocusPlayerState enters
+main	0x0209b128	data_0209b128	sCameraGrabBowserTailState	the dCamera_c::State (enter/main pair) SetGrabBowserTailState enters
+main	0x02007cec	func_02007cec	ApproachVec3fAsymptoticUniform	ApproachVec3fAsymptotic with one rate for all three axes
+main	0x020092c4	func_020092c4	Camera_EaseOutToward	shrinks the distance from target to out (Math_Function_0203b14c) along the same line; 1 on arrival
+main	0x020070e8	_Z13func_020070e8P9dCamera_ciissss	_Z32Camera_ApproachOrbitAroundTargetP9dCamera_ciissss	takes the target player's distance and angles to the camera, approaches each goal and rebuilds the camera position
+main	0x02051e60	func_02051e60	NNS_SndArcPlayerStartSeqArcEx	NitroSystem snd_arc_player.c: (handle, playerNo, bankNo, playerPrio, seqArcNo, index), negatives fall back to the sequence's own values
+main	0x02051bd0	func_02051bd0	SndArcPlayer_StartSeq	snd_arc_player.c's static worker NNS_SndArcPlayerStartSeq ends in (handle, playerNo, bankNo, playerPrio, info, seqNo)
+main	0x02051a98	func_02051a98	SndArcPlayer_StartSeqArc	the same worker for sequence archives, which NNS_SndArcPlayerStartSeqArc(Ex) end in
+main	0x02051918	func_02051918	NNS_SndArcLoadGroup	NitroSystem snd_arc_loader.c: loads every entry of group id (sequence, bank, wave archive, sequence archive)
+main	0x020518dc	func_020518dc	NNS_SndArcLoadSeqArc	loads sequence archive id (NNS_SndArcGetSeqArcInfo, LoadSeqArc)
+main	0x020518a0	func_020518a0	NNS_SndArcLoadWaveArc	loads wave archive id (NNS_SndArcGetWaveArcInfo, LoadWaveArc)
+main	0x0205179c	func_0205179c	NNS_SndArcLoadSeqEx	loads sequence id and its bank by load flags (id, flags, heap)
+main	0x020516d4	func_020516d4	NNS_SndArcLoadBankEx	loads bank id and its wave archives by load flags (id, flags, heap)
+main	0x0204ee40	func_0204ee40	NNS_FndMountArchive	NitroSystem fnd archive.c: mounts a NARC binary (FATB, FNTB, FIMG) under a name, (archive, name, binary)
+main	0x0204ee10	func_0204ee10	NNS_FndUnmountArchive	FS_UnloadArchive then FS_ReleaseArchiveName
+main	0x0204ede8	func_0204ede8	NNS_FndGetArchiveFileByIndex	the address of file idx in a mounted archive image, 0 past the file count
+main	0x0204eda4	func_0204eda4	NNS_FndOpenArchiveFileByIndex	FS_OpenFileFast on file idx of a mounted archive, 0 past the file count
+main	0x0204ef9c	func_0204ef9c	IsValidArchiveBinary	archive.c's check: magic NARC, byte order 0xfffe, version 0x100
+main	0x0200f760	_ZN8dActor_c13func_0200f760EP5dCc_c	_ZN8dActor_c24MakeVanishLuigiWorkByPtrEP5dCc_c	dActor_c: MakeVanishLuigiWork again, taking the cylinder by pointer (the ROM keeps both copies)
+main	0x0200fa04	_ZN8dActor_c13func_0200fa04EP7Vector3i	_ZN8dActor_c20SpawnBossLandingDustEP7Vector3i	dActor_c: particle kPtclBossLandingDust 120.0 above pos, optionally dropped onto the ground first
+main	0x0200fa8c	_ZN8dActor_c13func_0200fa8cEi	_ZN8dActor_c24SpawnBossLandingDustHereEi	dActor_c: SpawnBossLandingDust at the actor's position
+main	0x0200fc44	_ZN8dActor_c13func_0200fc44EP7Vector3i	_ZN8dActor_c15SpawnGroundPuffEP7Vector3i	dActor_c: particle kPtclGroundPuff 25.0 above pos, optionally dropped onto the ground first
+main	0x0200fccc	_ZN8dActor_c13func_0200fcccEi	_ZN8dActor_c19SpawnGroundPuffHereEi	dActor_c: SpawnGroundPuff at the actor's position
+main	0x02010304	_ZN8dActor_c13func_02010304EP5dCc_c	_ZN8dActor_c17GetGrabbingPlayerEP5dCc_c	dActor_c: the player behind clsn's last hit when it carried hit flag 0x1000 and the player grabs this actor, else null
+main	0x020105cc	_ZN8dActor_c13func_020105ccEj	_ZN8dActor_c16PlayLandingSoundEj	dActor_c: the landing thump's sound, 0xa for flags 0x380, 9 for 0x40
+main	0x02010844	_ZN8dActor_c13func_02010844EP7Vector3s	_ZN8dActor_c20GetPitchAlongHeadingEP7Vector3s	dActor_c: atan2 of v's horizontal length projected on heading `angle` against v->y
+main	0x02010e78	_ZN8SpawnArg13func_02010e78EPK10Vector3_16as	_ZN8SpawnArg14StageNextSpawnEPK10Vector3_16as	SpawnArg: stages the position, rotation, area and death table the next actor constructor reads
+main	0x0209b460	data_0209b460	gSpawnPos	the spawn position SpawnArg::StageNextSpawn stages for the constructor
+main	0x0209b45c	data_0209b45c	gSpawnRot	the spawn rotation SpawnArg::StageNextSpawn stages
+main	0x0209b44c	data_0209b44c	gSpawnAreaID	the area id SpawnArg::StageNextSpawn stages (mAreaId)
+main	0x0208e378	data_0208e378	gSpawnDeathTableID	the death-table id SpawnArg::StageNextSpawn stages (mDeathTableID)
+main	0x0209b458	data_0209b458	gClosestPlayerCache	ClosestPlayer's cached result, cleared when an actor is staged or runs
+main	0x0209b450	data_0209b450	gFarthestPlayerCache	the farthest player ClosestPlayer records on the same pass (FarthestPlayer)
+main	0x0208e380	data_0208e380	gClosestPlayerDist	the closest player's distance (DistToCPlayer returns it)
+main	0x0208e37c	data_0208e37c	gFarthestPlayerDist	the farthest player's distance from the same pass
+main	0x02075230	data_02075230	sCoinActorIDs	the coin actor spawned for each coin kind (0x120, 0x121, 0x122)
+main	0x02075238	data_02075238	sCoinValues	how many coins each coin kind gives
+main	0x02075244	data_02075244	sWdwWaterHeights	GetWaterHeightWDW: the water height for each of the three WDW water levels
+main	0x0209b2e4	data_0209b2e4	gVsCourseIndex	dScEntry_c::StartMatch indexes the VS course sublevels with it, UpdateCourseSelect posts it with SetParentCourseIndex, 4 = no course yet (N5 handoff)
+main	0x0209b340	data_0209b340	gDsmtBootArgs	the Ov007BootArgs the title menu fills and dScDSMT_c reads back (handoff N1)
+main	0x02099e74	data_02099e74	sBeforeRenderSlot	the fBase_c::BeforeRender member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099e7c	data_02099e7c	sBeforeCleanupResourcesSlot	the fBase_c::BeforeCleanupResources member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099e84	data_02099e84	sAfterCleanupResourcesSlot	the fBase_c::AfterCleanupResources member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099e8c	data_02099e8c	sCleanupResourcesSlot	the fBase_c::CleanupResources member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099e94	data_02099e94	sAfterInitResourcesSlot	the fBase_c::AfterInitResources member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099e9c	data_02099e9c	sAfterRenderSlot	the fBase_c::AfterRender member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099ea4	data_02099ea4	sBehaviorSlot	the fBase_c::Behavior member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099eac	data_02099eac	sBeforeBehaviorSlot	the fBase_c::BeforeBehavior member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099eb4	data_02099eb4	sAfterBehaviorSlot	the fBase_c::AfterBehavior member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099ebc	data_02099ebc	sInitResourcesSlot	the fBase_c::InitResources member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099ec4	data_02099ec4	sBeforeInitResourcesSlot	the fBase_c::BeforeInitResources member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02099ecc	data_02099ecc	sRenderSlot	the fBase_c::Render member-function constant the create/delete/execute/draw packs hand to Process
+main	0x02043060	_Z13func_02043060i	_Z19RunBeforeCreateHooki	calls gBeforeCreateHook with the actor ID, 2 when none is installed
+main	0x0204302c	_Z13func_0204302ci	_Z18RunAfterDeleteHooki	calls gAfterDeleteHook with the actor ID after a delete (deletePack)
+main	0x020a4b58	data_020a4b58	gBeforeCreateHook	the scene-installed hook run before a create (InstallSceneOverlayHooks: LoadSceneOverlayBeforeCreate)
+main	0x020a4b5c	data_020a4b5c	gAfterDeleteHook	the scene-installed hook run after a delete (KeepSceneOverlayAfterDelete)
+main	0x020a4b68	data_020a4b68	gExecutingProcessNode	the process-list node whose callback is running (RunEachNode)
+main	0x02043fdc	_ZN14Absorb02043fdc21ProcessListDescriptor13func_02043fdcEv	_ZN14Absorb02043fdc21ProcessListDescriptor11RunEachNodeEv	ProcessListDescriptor: runs the list's fBase_c callback on every node, keeping the next node first
+main	0x0204405c	_ZN14Absorb0204405c1L13func_0204405cEPv	_ZN14Absorb0204405c1L16InsertByPriorityEPv	inserts a process node after the last node of lower or equal priority
+main	0x02043f98	_ZN9ActorList13func_02043f98Ej	_ZN9ActorList14FindByUniqueIDEj	ActorList: the node whose owner has this unique ID
+main	0x02043f4c	_ZN9ActorList13func_02043f4cEjP9fLiNdBa_c	_ZN9ActorList17FindNextByActorIDEjP9fLiNdBa_c	ActorList: the next node after `after` whose owner has this actor ID
+main	0x0203b394	_ZN6TreeNd13func_0203b394Ev	_ZN6TreeNd11GetTreeNextEv	TreeNd: the first child, else the next node outside this subtree (the scene-tree walk) (the role and name of cLib cTreeNd_c/cTreeMg_c in other EAD code)
+main	0x0203b358	_ZN6TreeNd13func_0203b358Ev	_ZN6TreeNd19GetTreeNextNotChildEv	TreeNd: the next sibling of this node or of its nearest ancestor that has one (the role and name of cLib cTreeNd_c/cTreeMg_c in other EAD code)
+main	0x0203b438	_ZN14Absorb0203b4381N13func_0203b438EPS0_S1_	_ZN14Absorb0203b4381N11AddTreeNodeEPS0_S1_	adds node b as the last child of c (or as the root when c is null) (the role and name of cLib cTreeNd_c/cTreeMg_c in other EAD code)
+main	0x0203b3c0	_ZN14Absorb0203b3c04Node13func_0203b3c0EPS0_	_ZN14Absorb0203b3c04Node14RemoveTreeNodeEPS0_	unlinks a childless node from its parent and siblings; 0 when it has children (the role and name of cLib cTreeNd_c/cTreeMg_c in other EAD code)
+main	0x02037dc4	_Z13func_02037dc4i	_Z21SurfaceInfo_GetNormali	the address of a SurfaceInfo's face normal (+8, after the CLPS words); callers read its y
+main	0x02037e20	func_02037e20	CLPS_IsToxic	CLPS bit 0x2000000: the surface rule that applies while the query detects toxic gas (sibling of CLPS::IsCameraOnly)
+main	0x02037eb0	_Z13func_02037eb0P11SurfaceInfo4CLPSP7Vector3	_Z15SurfaceInfo_SetP11SurfaceInfo4CLPSP7Vector3	fills a SurfaceInfo from a CLPS entry and a face normal
+main	0x020381cc	_Z13func_020381ccPviPS_	_Z13CLPS_GetEntryPviPS_	entry idx of a CLPS block, or the default entry when the block is missing or its entries are not 8 bytes
+main	0x020383e4	func_020383e4	dBgCh_Actr_UpdateExtraContinous_Veneer	tail-call veneer to dBgCh_Actr::UpdateExtraContinous (like dBgCh_Actr_UpdateContinuous_Veneer)
+main	0x020383f0	func_020383f0	dBgCh_Actr_UpdateContinuousNoLava_Veneer	tail-call veneer to dBgCh_Actr::UpdateContinuousNoLava
+main	0x02038408	_Z13func_02038408P10dBgCh_Actr	_Z45dBgCh_Actr_UpdateContinuousExceptSlot0_VeneerP10dBgCh_Actr	tail-call veneer to dBgCh_Actr::UpdateContinuousExceptSlot0
+main	0x02038414	_ZN10dBgCh_Actr13func_02038414Ev	_ZN10dBgCh_Actr27UpdateDiscreteNoLava2VeneerEv	dBgCh_Actr: tail-call veneer to UpdateDiscreteNoLava_2
+main	0x0203589c	_ZN10dBgCh_Actr12Unk_0203589cEv	_ZN10dBgCh_Actr16ResetSphereQueryEv	dBgCh_Actr: mSphereClsn.ResetQuery()
+main	0x02035638	func_02035638	dBgCh_Actr_IsOnCeiling	the sphere query's ceiling bit 0x10 (sibling of dBgCh_Actr::IsOnWall's 0x8)
+main	0x02035644	_Z13func_02035644Pii	_Z37dBgCh_Actr_SetWallRejectionHalfExtentPii	stores the sphere query's wall-rejection half extent
+main	0x0203564c	func_0203564c	dBgCh_Actr_GetUnderResult	mSphereClsn.GetUnderResult()
+main	0x02035798	_Z13func_02035798P10dBgCh_Actri	_Z24dBgCh_Actr_SetMaxNormalYP10dBgCh_Actri	stores mMaxNormalY
+main	0x02035860	_Z13func_02035860P10dBgCh_ActrPK7Vector3	_Z22dBgCh_Actr_SetActorPosP10dBgCh_ActrPK7Vector3	copies a vector into the actor's current and previous positions
+main	0x020371fc	_ZN10dBgCh_Actr13func_020371fcEv	_ZN10dBgCh_Actr21SnapToGroundOnLandingEv	dBgCh_Actr: the ground-snap step run once per landing onto a probed dBgCh_Gnd surface
+main	0x02037318	_Z13func_02037318P10dBgCh_Actr	_Z28dBgCh_Actr_LatchGroundNormalP10dBgCh_Actr	latches the sphere query's floor normal into mGroundNormal on a grounded frame (flag 0x100)
+main	0x020396dc	_Z13func_020396dcP7dBgW_KcP7KCL_Tri	_Z19dBgW_Kc_GetTriIndexP7dBgW_KcP7KCL_Tri	a prism record's index in the KCL triangle table (records are 0x10 bytes)
+main	0x02039218	_Z13func_02039218v	_Z24ClearActiveMeshCollidersv	clears the 24 gActiveMeshColliders slots (dScStage_c::ResetMeshColliders' twin)
+main	0x02014f5c	_ZN5dCc_c13func_02014f5cEj	_ZN5dCc_c16StartPlayerClimbEj	dCc_c: when actor id is a player, starts its climb on this collider
+main	0x02014f44	_Z13func_02014f44jP5dCc_c	_Z22dCc_c_StartPlayerClimbjP5dCc_c	(id, collider) wrapper of dCc_c::StartPlayerClimb
+main	0x0203ad84	_Z13func_0203ad84v	_Z19LoadBuildTimeStringv	reads the ROM file /BUILDTIME into gBuildTimeString (at most 31 chars)
+main	0x020994d4	data_020994d4	sBuildTimePath	the ROM string "/BUILDTIME"
+main	0x0203cbf0	_Z13func_0203cbf0Pv	_Z22DefaultHeap_DeallocatePv	frees a block on the default heap: the body of operator delete and delete[]
+main	0x0203cc0c	_Z13func_0203cc0cj	_Z20DefaultHeap_Allocatej	allocates from the default heap with the default alignment: the body of operator new and new[]
+main	0x02049d60	_Z13func_02049d60PN8Particle7ManagerEPNS_6SystemE	_Z20ParticleManager_EmitPN8Particle7ManagerEPNS_6SystemE	SPLEmitter_Emit of a system into the manager's free particles
+main	0x02049d78	_Z13func_02049d78PN8Particle7ManagerEPNS_6SystemE	_Z35ParticleManager_FreeSystemParticlesPN8Particle7ManagerEPNS_6SystemE	moves every particle of a system back to the manager's free list
+main	0x02049ee8	_Z13func_02049ee8PN8Particle7ManagerEP9Matrix4x3	_Z23ParticleManager_DrawAllPN8Particle7ManagerEP9Matrix4x3	draws every active particle system with the given matrix
+main	0x0204dab4	func_0204dab4	Particle_UpdateTracking	fills a system's tracking records with the projected positions of its particles (default projection ParticleTrack_DefaultProjection)
+main	0x0204dc84	func_0204dc84	ParticleTrack_Clear	clears one 0xc-byte particle tracking record
+main	0x0204dcc0	func_0204dcc0	ParticleTrack_DefaultProjection	the default projection of a tracked particle: x, -y whole parts and weight 0xfff
+main	0x02023178	func_02023178	Particle_AllocFromHeap	bumps sParticleHeapCursor by size and returns the old cursor
+main	0x02005d94	_ZN11dCapEnemy_c12Unk_02005d94Ev	_ZN11dCapEnemy_c19RefreshCapOwnershipEv	dCapEnemy_c: while off screen or in VS, re-evaluates the 0x80 'a player has this cap' bit of mCapId
+main	0x02005e28	_ZN11dCapEnemy_c13func_02005e28Ev	_ZN11dCapEnemy_c20IsCapCharacterInPlayEv	dCapEnemy_c: whether a player (VS: any, else the closest) plays the character of this cap
+main	0x02005ed8	_ZN11dCapEnemy_c13func_02005ed8Ev	_ZN11dCapEnemy_c13UnlinkCapIconEv	dCapEnemy_c: unlinks mCapIcon unless its flag bit 2 is set
+ov002	0x020ae87c	_ZN12dEnemyBase_c19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr	_ZN12dEnemyBase_c14StartFireDeathEP8dActor_cP10dBgCh_Actr	dEnemyBase_c death slot 4: daKrb_c, daMenbo_c, daBasabasa_c, daHyuhyu_c and daYureiMucho_c pick it for a 0x40000 (fire) hit
+ov002	0x020ae4cc	_ZN12dEnemyBase_c19func_ov002_020ae4ccER10dBgCh_Actr	_ZN12dEnemyBase_c15UpdateFireDeathER10dBgCh_Actr	dEnemyBase_c death slot 4: trails kPtclDeathA/B until the enemy lands, then coin and kill
+ov002	0x020aea2c	_ZN12dEnemyBase_c19func_ov002_020aea2cEP8dActor_cP10dBgCh_Actr	_ZN12dEnemyBase_c24StartInvincibleCharDeathEP8dActor_cP10dBgCh_Actr	dEnemyBase_c death slot 8: empty; KillByInvincibleChar (and daFPknBall_c) set state 8 and the launch themselves
+ov002	0x020aea24	_ZN12dEnemyBase_c19func_ov002_020aea24ER10dBgCh_Actr	_ZN12dEnemyBase_c25UpdateInvincibleCharDeathER10dBgCh_Actr	dEnemyBase_c death slot 8: returns 0
+main	0x02013568	_Z13func_02013568iii	_Z17SetMinigameRecordiii	SaveData: writes gMinigameRecords[table][index]
+main	0x02013580	_Z13func_02013580ii	_Z17GetMinigameRecordii	SaveData: reads gMinigameRecords[table][index]
+main	0x02013598	_Z13func_02013598i	_Z16MarkMinigameSeeni	SaveData: sets the minigame's bit in mg.seenLo/seenHi
+main	0x020135d0	_Z13func_020135d0i	_Z16IsMinigameUnseeni	SaveData: the minigame's mg.seenLo/seenHi bit is clear
+main	0x02013890	func_02013890	IsRabbitCaught	SaveData: minigameRabbits bit (rabbit*4 + character), all four characters when character < 0
+main	0x020138dc	_Z13func_020138dcv	_Z16NumRabbitsCaughtv	SaveData: counts the 28 minigameRabbits bits
+main	0x02013944	_Z13func_02013944v	_Z22MarkGlowingRabbitFoundv	SaveData: sets the next glowing-rabbit bit after NumGlowingRabbitsFound; flags1 0x80 at 7
+main	0x02013a00	_Z13func_02013a00v	_Z16SetCapHeldByToadv	SaveData: sets flags1 0x8000000<<character (counterpart of ClearCapHeldByToad)
+main	0x02013a44	func_02013a44	IsCapHeldByToad	SaveData: tests flags1 0x8000000<<character
+main	0x02013a88	_Z13func_02013a88v	_Z15PlayerRegainCapv	SaveData: clears PlayerLoseCap's bit and ClearCapHeldByToad
+main	0x02013c84	func_02013c84	CopyFileSaveData	SaveData: copies a 0x44-byte file block, records the active file or SaveFile
+main	0x0209caf4	data_0209caf4	gMinigameRecords	SaveData: the minigame record tables at gSaveBlock + 0x54, five words each
+main	0x0200f4b4	_Z13func_0200f4b4v	_Z17ResetMatrixStacksv	Graphics3D: G3X_Reset, identity texture matrix, back to position-vector mode
+main	0x0200f4f4	_Z13func_0200f4f4v	_Z27Initialise3dGraphicsAndViewv	Graphics3D: Initialise3dGraphics, texture VRAM banks, render state, identity view
+main	0x02013edc	_Z13func_02013edciii	_Z9SpawnRootiii	ActorDerived: wraps fBase_c::createRoot
+main	0x02013f28	_ZN9FatalSpin13func_02013f28Ev	_ZN9FatalSpin17SpinOnCrashScreenEv	FatalSpin: IRQ off, RunCrashScreenFrame forever
+ov002	0x020ee5d0	_ZN10dBgActor_c19func_ov002_020ee5d0Ei	_ZN10dBgActor_c27UpdateModelMatrixAboutPivotEi	dBgActor_c: model matrix rotated about a pivot pivotY above the actor
+ov002	0x020eff90	_Z19func_ov002_020eff90P4dBgWP8dActor_cS2_	_Z17OnPathLiftStoodOnP4dBgWP8dActor_cS2_	d_path_lift_actor: the mesh collider's stoodOnCallback, forwards to AfterClsn
+ov002	0x0210af00	data_ov002_0210af00	sPathModelScale	d_path_lift_actor: the path-follow scale applied to the path models
+ov002	0x0210af2c	data_ov002_0210af2c	sPathLiftStates	d_path_lift_actor: the PathLiftState table
+main	0x0203c178	func_0203c178	MTX_Scale43_Veneer	Matrix4x3.c: tail-call veneer to MTX_Scale43_
+main	0x02022260	func_02022260	ParticleTrack_ScreenProjection	d_pa: tracked-particle projection, 2D point and unit scale
+main	0x0201ffcc	func_0201ffcc	Link_RunFrame	LinkSettings: per-frame link step with the watchdog held
+main	0x02042f68	_Z13func_02042f68iPh	_Z12InitSaveCardiPh	SaveData2: CARD_Init, CARD_IdentifyBackup and the save magic
+main	0x020a4b40	data_020a4b40	gSaveMagic	SaveData2: the 8-byte save-block magic ("ds mario")
+main	0x0202fd2c	_Z13func_0202fd2cv	_Z17ClearKuppaScriptsv	d_view: zeroes gRunningKuppaScript and gSavedKuppaScript
+main	0x02082158	data_02082158	gWbtBlockUserData	Link: the 32 zero bytes passed as WBT_RegisterBlock's user data
+main	0x02099e1c	data_02099e1c	gLinkNeedsBuffers	Link: starts 1; the first wireless start calls Link_AllocateBuffers(2) and clears it
+main	0x02099e24	data_02099e24	sForceWakeupCardMessage	Link: the string WFSi_ForceWakeupCard prints
+main	0x02099e6c	data_02099e6c	sWfsRomArchiveName	Link: "rom", the archive name FS_FindArchive looks up
+main	0x020a0f20	data_020a0f20	gParentTgid	Link: the tgid Wireless_ReloadParentParam steps and MB_Init takes
+main	0x020a0f3c	data_020a0f3c	gMbWorkBuffer	Link: MB_Init's work buffer
+main	0x020a0f4c	data_020a0f4c	gWmSystemBuffer	Link: the 0x1300-byte buffer WM_Init takes
+main	0x020a0f58	data_020a0f58	gMpSendBufferSize	Link: WM_StartMPEx's send buffer size
+main	0x020a0f60	data_020a0f60	gMpSendBuffer	Link: WM_StartMPEx's send buffer
+main	0x020a0f64	data_020a0f64	gMpRecvBufferSize	Link: WM_StartMPEx's receive buffer size
+main	0x020a0f68	data_020a0f68	gMpRecvBuffer	Link: WM_StartMPEx's receive buffer
+main	0x020a0f7c	data_020a0f7c	gMbSegmentBuffer	Link: the MB_ReadSegment buffer MB_RegisterFile registers
+main	0x020a0f84	data_020a0f84	gWfsInitialized	Link: WFS_Init sets it, WFS_End tests it
+main	0x020a0f8c	data_020a0f8c	gWfsWakeupCardCounter	Link: frames until WFSi_ForceWakeupCard (60)
+main	0x020a0f98	data_020a0f98	gPrevLinkMode	Link: gLinkMode as of the previous Link_Step
+main	0x020a0f9c	data_020a0f9c	gDownloadPlayChildAccepted	Link: per-AID flag, the download-play child was accepted (MB_CommGetChildUser)
+main	0x020a0fa0	data_020a0fa0	gPlayerMacAddresses	Link: per-AID MAC address of the MP session (slot 0 = own)
+main	0x020a0fb8	data_020a0fb8	gDownloadPlayMacAddresses	Link: per-AID MAC address of the download-play children (slot 0 = own)
+main	0x0203f644	func_0203f644	Link_OnWfsStateChanged	Link: the WFS state callback handed to WFS_Init
+main	0x02040c34	func_02040c34	WFS_Init	Link: NitroSDK WFS_Init(is_parent, port, state_func, alloc_func, alloc_arg)
+main	0x02042778	func_02042778	WaitForVBlank_Veneer	Link: tail-call veneer to WaitForVBlank
+main	0x020427f8	func_020427f8	OS_InitTick_Veneer	Link: tail-call veneer to OS_InitTick
+main	0x020926c8	data_020926c8	sStarWipeCloseColor	d_wipe: backdrop colour SetForwardTime loads for the star wipe (white)
+main	0x020926cc	data_020926cc	sStarWipeOpenColor	d_wipe: backdrop colour SetBackwardTime loads for the star wipe (white)
+main	0x0209f600	data_0209f600	sCircleWipeCloseColor	d_wipe: backdrop colour SetForwardTime loads for the circle wipe (type 2)
+main	0x0209f604	data_0209f604	sCircleWipeOpenColor	d_wipe: backdrop colour SetBackwardTime loads for the circle wipe (type 2)
+main	0x0209f5f8	data_0209f5f8	gWipeMainScreenOnly	d_wipe: EnableWindows leaves the sub engine's windows off when set; the 3D minigames set it
+main	0x0209f5fc	data_0209f5fc	gWipeLineReady	d_wipe: the next HBlank has a fresh line
+main	0x0209f608	data_0209f608	gWipeIrqTableIndex	d_wipe: scanline table the HBlank IRQ reads
+main	0x0209f60c	data_0209f60c	gWipeFillTableIndex	d_wipe: scanline table the CPU fills
+main	0x0209f648	data_0209f648	gWipeScanlineTables	d_wipe: the two 192-line WIN0H/WIN1H tables
+main	0x020755a0	data_020755a0	sObjWidths	OAM: OBJ width by size and shape (GetObjWidth)
+main	0x020755ac	data_020755ac	sObjHeights	OAM: OBJ height by size and shape (GetObjHeight)
+main	0x020a4bb8	data_020a4bb8	gActorInfoTable	the actor profile table InitGame installs (ACTOR_SPAWN_TABLE), indexed by actor ID
+main	0x020a0c78	data_020a0c78	gDefaultClps	collision: the default CLPS entry CLPS::SetDefault resets
+main	0x020a0cec	data_020a0cec	gKcScratchPc	d_bg_w_kc: the shared scratch dBgPc
+main	0x020a0d0c	data_020a0d0c	gKcMbgScratchLine	d_bg_w_kc_mbg: the scratch line, in collider space
+main	0x020147bc	func_020147bc	PutPrintGlyph	print helper: writes the font tile base plus the glyph to dst
+main	0x020a0ebc	data_020a0ebc	gZeroVector3	Heap.cpp: arm9's zero Vector3
+main	0x0208f668	data_0208f668	sLz77Magic	Particle: "LZ77", the magic Initialise compares a resource file against
+main	0x0209d3ac	data_0209d3ac	sFaderBlackBackdrop	d_fader: the black backdrop colour AdvanceFade reloads
+main	0x02086fcc	data_02086fcc	sCameraModes	d_camera: the 32 CamMode records SetMode indexes
+main	0x02011654	_Z13func_02011654PcS_	_Z18SndRegTable_UnlinkPcS_	Sound: takes an entry out of its id&0xf bucket list
+main	0x02011698	_Z13func_02011698P11SndRegTableP11SndRegEntry	_Z16SndRegTable_LinkP11SndRegTableP11SndRegEntry	Sound: puts an entry at the head of its id&0xf bucket list
+main	0x020116c4	_ZN11SndRegTable13func_020116c4EiiPK7Vector3is	_ZN11SndRegTable12AddSoundAtExEiiPK7Vector3is	SndRegTable: free entry, new id, SndRegEntry::StartSoundAtEx, link
+main	0x0201179c	_ZN11SndRegTable13func_0201179cEiiPK7Vector3s	_ZN11SndRegTable10AddSoundAtEiiPK7Vector3s	SndRegTable: free entry, new id, SndRegEntry::StartSoundAt, link
+main	0x0201186c	_ZN11SndRegTable13func_0201186cEiis	_ZN11SndRegTable8AddSoundEiis	SndRegTable: free entry, new id, SndRegEntry::StartSound, link
+main	0x02011934	_Z13func_02011934P11SndRegTablei	_Z16SndRegTable_FindP11SndRegTablei	Sound: the entry registered under id, or 0
+main	0x02011974	_Z13func_02011974Pv	_Z21SndRegTable_UnlinkAllPv	Sound: unlinks every registered entry
+main	0x020119c8	_Z13func_020119c8Pv	_Z17SndRegTable_SweepPv	Sound: unlinks entries not marked in use since the last sweep, clears the mark on the others
+main	0x02011a28	_ZN11SndRegTable13func_02011a28Ev	_ZN11SndRegTable11InitHandlesEv	SndRegTable: NNS_SndHandleInit on the 64 entries
+main	0x02011a5c	_Z13func_02011a5cPv	_Z17SndRegTable_ClearPv	Sound: zero ids, counter, cursor and buckets
+main	0x02011aa0	_ZN11SndRegEntry13func_02011aa0Ev	_ZN11SndRegEntry9StopSoundEv	SndRegEntry: NNS_SndPlayerStopSeq with the entry's fade, id 0
+main	0x02011ac4	_ZN11SndRegEntry13func_02011ac4EiiiPK7Vector3is	_ZN11SndRegEntry14StartSoundAtExEiiiPK7Vector3is	SndRegEntry: StartSound, then func_02048c30 (distance volume and pan, extra parameter)
+main	0x02011af8	_ZN11SndRegEntry13func_02011af8EiiiPK7Vector3s	_ZN11SndRegEntry12StartSoundAtEiiiPK7Vector3s	SndRegEntry: StartSound, then the per-sound position update
+main	0x02011b38	_ZN11SndRegEntry13func_02011b38Eiiis	_ZN11SndRegEntry10StartSoundEiiis	SndRegEntry: sets id and fade, marks it in use, Player_PlaySoundEffect
+main	0x02011c8c	_Z13func_02011c8cv	_Z24RestoreSoundPlayerLimitsv	Sound: sPlayerSeqLimits back on the ten players (counterpart of DisableSoundPlayersForCredits)
+main	0x02011cfc	func_02011cfc	Sound_SetRange0	Sound: SetSoundRange(0) through Sound2's thunk
+main	0x02011d08	func_02011d08	Sound_SetRange7	Sound: SetSoundRange(7) through Sound2's thunk
+main	0x02011d14	_Z13func_02011d14v	_Z15Sound_SetRange6v	Sound: SetSoundRange(6) through Sound2's thunk
+main	0x02011d20	_Z13func_02011d20v	_Z15Sound_SetRange5v	Sound: SetSoundRange(5) through Sound2's thunk
+main	0x02011d2c	func_02011d2c	Sound_SetRange4	Sound: SetSoundRange(4) through Sound2's thunk
+main	0x02011d38	_Z13func_02011d38v	_Z15Sound_SetRange3v	Sound: SetSoundRange(3) through Sound2's thunk
+main	0x02011d44	func_02011d44	Sound_SetRange2	Sound: SetSoundRange(2) through Sound2's thunk
+main	0x02011d50	func_02011d50	Sound_SetRange1	Sound: SetSoundRange(1) through Sound2's thunk
+main	0x02048f24	func_02048f24	SetSoundRange1	Sound2: thunk, SetSoundRange(1)
+main	0x02048f14	func_02048f14	SetSoundRange2	Sound2: thunk, SetSoundRange(2)
+main	0x02048f04	func_02048f04	SetSoundRange3	Sound2: thunk, SetSoundRange(3)
+main	0x02048ef4	func_02048ef4	SetSoundRange4	Sound2: thunk, SetSoundRange(4)
+main	0x02048ee4	_ZN5Sound13Func_02048ee4Ev	_ZN5Sound14SetSoundRange5Ev	Sound2: thunk, SetSoundRange(5)
+main	0x02048ed4	func_02048ed4	SetSoundRange6	Sound2: thunk, SetSoundRange(6)
+main	0x02048ec4	_ZN5Sound13Func_02048ec4Ev	_ZN5Sound14SetSoundRange7Ev	Sound2: thunk, SetSoundRange(7)
+main	0x02048eb4	_ZN5Sound13Func_02048eb4Ev	_ZN5Sound14SetSoundRange0Ev	Sound2: thunk, SetSoundRange(0)
+main	0x020821c0	data_020821c0	sSoundRanges	Sound2: the near/far range pairs SetSoundRange copies
+main	0x02099fa8	data_02099fa8	gSoundNearRange	Sound2: near range of the current sound mode
+main	0x02099fac	data_02099fac	gSoundFarRange	Sound2: far range of the current sound mode
+main	0x02049018	func_02049018	Sound_DistanceTo	Sound2: whole-unit distance with y counted twice
+main	0x02048a1c	func_02048a1c	Sound_IsInRange	Sound2: is the sound inside its audible range (per-sound overrides)
+main	0x02011d5c	func_02011d5c	Sound_SetOutputEffect	Sound: SetSoundMode's worker; voice count per mode, then CaptureEffect_SetKind
+main	0x02049c48	_Z13func_02049c48i	_Z21CaptureEffect_SetKindi	CaptureEffect: switches the capture effect kind (1 = surround decay)
+main	0x02011dcc	_Z13func_02011dccP12NNSSndHandlei	_Z14Sound_StartSeqP12NNSSndHandlei	Sound: NNS_SndArcPlayerStartSeq; on the music handle also the track-mode update
+main	0x02011e94	_Z13func_02011e94Pi	_Z19Sound_AllocFreeHeapPi	Sound: allocates the whole free sound heap, optionally returning its size
+main	0x02011ee4	_Z13func_02011ee4Pv	_Z26Sound_LoadGroupAboveVoicesPv	Sound: back to the heap state after the voices, then LoadSoundGroup
+main	0x02011f7c	_Z13func_02011f7cPv	_Z20Sound_LoadVoiceGroupPv	Sound: back to the heap state before the voices, load the group, save the state after
+main	0x0209b484	data_0209b484	sHeapStateBeforeVoices	Sound: sound-heap state level before the voice group
+main	0x0209b488	data_0209b488	sHeapStateAfterVoices	Sound: sound-heap state level after the voice group
+main	0x0209b53c	data_0209b53c	gSoundRegistry	Sound: the 16-bucket sound-object registry
+main	0x02075250	data_02075250	sVoiceBankOffsets	Sound: per-character (bank) offsets added to a voice ID
+main	0x02012120	_Z13func_02012120jjjPK7Vector3s	_Z17PlayCharVoiceLongjjjPK7Vector3s	Sound: PlayLong on group 1 at the character's voice offset
+main	0x02012174	_Z13func_02012174jj	_Z15PlayCharVoice2Djj	Sound: Play2D on group 1 at the character's voice offset
+main	0x02012310	func_02012310	PlayBank2IfNotActive	Sound: Sound_PlayIfNotActive on bank 2
+main	0x020126e8	_Z13func_020126e8i	_Z12ScreenXToPani	Sound: a 20.12 screen x (0..256) to a track pan 26..102
+main	0x02012718	func_02012718	PlayBank2AtScreenX	Sound: bank-2 sound panned from a screen x
+main	0x020127a4	_Z13func_020127a4iiii	_Z21PlaySoundWithTrackPaniiii	Sound: plays on the shared handle and sets the track pan
+main	0x020127ec	_Z13func_020127eciiiiii	_Z24PlaySoundWithTrackParamsiiiiii	Sound: plays on the shared handle and applies SetTrackParams
+main	0x02012860	_Z13func_02012860P12NNSSndHandleiiii	_Z14SetTrackParamsP12NNSSndHandleiiii	Sound: flags 1 volume, 2 pitch, 4 pan on all tracks
+main	0x020126ac	_Z13func_020126aciiiii	_Z24PlayBank2WithTrackParamsiiiii	Sound: PlaySoundWithTrackParams on bank 2
+main	0x02012d64	_Z13func_02012d64v	_Z17UpdateMusicVolumev	Sound: eases gMusicVolume toward its target and applies it
+main	0x02012e1c	_Z13func_02012e1cv	_Z18RestoreMusicVolumev	Sound: undoes DuckMusicVolume
+main	0x02012e78	func_02012e78	DuckMusicVolume	Sound: saves the music and sub targets and drops both to 0x40
+main	0x02013078	_Z13func_02013078v	_Z21ComputeMusicTrackModev	Sound: the music track mode for the local player's sublevel and water state, or -1
+main	0x020132d8	func_020132d8	Sound_Update	Sound: the per-frame update (music and sub volumes)
+main	0x020133bc	_Z13func_020133bcv	_Z17Sound_InitArchivev	Sound: NNS_SndInit, the 0x100000 sound heap, /data/sound_data.sdat
+main	0x020134c8	_Z13func_020134c8v	_Z9InitSoundv	Sound: InitGame's entry; calls Sound_InitArchive
+main	0x020134d8	_Z13func_020134d8PvP7SndHeap	_Z14LoadSoundGroupPvP7SndHeap	Sound: NNS_SndArcLoadGroup with the watchdog held
+main	0x02013524	_Z13func_02013524P12NNSSndHandleii	_Z21MoveVolumeUnlessMutedP12NNSSndHandleii	Sound: NNS_SndPlayerMoveVolume, zero while muted
+main	0x02049ba8	func_02049ba8	CaptureEffect_Callback	CaptureEffect: the NNS_SndCaptureStartEffect callback, dispatches on the kind
+main	0x020499bc	func_020499bc	CaptureEffect_ApplySurround	CaptureEffect: kind 1, the left-right difference pass SNDi_SetSurroundDecay goes with
+main	0x020497a0	func_020497a0	CaptureEffect_ApplyEcho	CaptureEffect: kind 2, mixes the work echo buffers in
+main	0x02049cd8	func_02049cd8	CaptureEffect_Start	CaptureEffect: clears the work, sets the kind and starts the capture effect
+main	0x02011dc0	func_02011dc0	Sound_EnterSleep	Sound: the lid check calls it before sleeping; forwards to BeginSleep
+main	0x02011db4	func_02011db4	Sound_LeaveSleep	Sound: the lid check calls it on wake; forwards to SoundEngine_EndSleep
+main	0x0204efe0	func_0204efe0	SoundEngine_EndSleep	SoundEngine: NNSi_SndCaptureEndSleep, then the stream players resume
+main	0x02048d80	func_02048d80	Sound_SetVolumePanFromPos	Sound2: volume linear between the near and far range, pan from x
+main	0x02048c30	func_02048c30	Sound_SetVolumePanFromPosScaled	Sound2: as Sound_SetVolumePanFromPos, volume scaled by a 0..40 strength; stops the sound out of range
+main	0x02048af4	func_02048af4	Sound_SetVolumePanPitchFromPos	Sound2: volume and pan from the position, track-3 pitch from the strength
+main	0x02048908	func_02048908	SoundSlot_SetVolumePanFromPos	Sound2: a voice slot's volume and pan, with per-sound ranges
+main	0x020485f0	func_020485f0	Sound_SetVolumePanLongRange	Sound2: the far-reaching bank-3 sounds (0x81, 0x100..0x103)
+main	0x02048528	func_02048528	Sound_SetVolumePanShortRange	Sound2: bank-3 sound 0x18d, 500-unit range with a floor of 30
+main	0x02048720	func_02048720	Sound_PickVoiceSlot	Sound2: a free (or the weakest) voice slot for a sound
+main	0x02048f34	func_02048f34	Sound2_Init	Sound2: stores the owner, clears the voice slots, range mode 0
+main	0x02099fa4	data_02099fa4	gPanTrackMask	Sound2: the track mask the pan is set on
+main	0x020123c8	_Z13func_020123c8P12NNSSndHandleiiPK7Vector3	_Z19Sound_ApplyPositionP12NNSSndHandleiiPK7Vector3	Sound: the per-sound position update (long range, short range, default)
+main	0x020a4bf8	data_020a4bf8	gSeqPlayer2Slots	Sound2: the two voice slots for sounds on sequence player 2 (Sound_PickVoiceSlot)
+main	0x020a4c18	data_020a4c18	gSeqPlayer9Slots	Sound2: the voice slots for sounds on sequence player 9
+main	0x02099fb0	data_02099fb0	gSeqPlayer9SlotCount	Sound2: how many of gSeqPlayer9Slots are used (4)
+main	0x020a0ef8	data_020a0ef8	gProfileExchangeCountdown	Link: while nonzero the send packet carries a profile chunk instead of input; set to 5 when every peer is ready
+main	0x020a1680	data_020a1680	gWmStatus	Link: the WMStatus WM_ReadStatus fills
+main	0x020a1fc0	data_020a1fc0	gWfsWork	Link: the WFS file-share work block
+main	0x020a11e4	data_020a11e4	gWfsTaskBlock	Link: the WFSiTask block of the file-share loader thread (WFSi_CreateTaskThread)
+main	0x020a15e4	data_020a15e4	gWfsTaskThread	Link: the loader thread inside gWfsTaskBlock, at +0x400
+main	0x0209b33c	data_0209b33c	gDsmtSaveFiles	d_s_dsmt: the three save files read for the DS menu; CopyFileSaveData takes the chosen one
+main	0x0209b34b	data_0209b34b	gDsmtBootArgsFileUsed	inside gDsmtBootArgs: per save file, the file-used flag (Ov007BootArgs fileUsed)
+main	0x0209b34e	data_0209b34e	gDsmtBootArgsHighestUnlockedPlusOne	inside gDsmtBootArgs: per save file, highestUnlockedPlusOne
+main	0x0209b3d8	data_0209b3d8	gDsmtBootArgsLevel1dStars	inside gDsmtBootArgs: per save file, level1dStars (stars shown for level 0x1d)
+main	0x0204fce8	_ZN1C13func_0204fce8EPv	_ZN1C12AdvanceBlockEPv	hands each channel's next block to the stream callback, then steps the block index that wraps at blockCount
+main	0x0204fda4	func_0204fda4	SoundStream_Release	frees the stream's alarm, takes it off the stream list and clears its listed and running flags
+main	0x0204fde8	func_0204fde8	SoundStream_StopAndRelease	stops the channel timer if running, waits for the command queue, then SoundStream_Release
+main	0x0204fe5c	func_0204fe5c	SoundStream_SetVolume	stores the volume and sets every stream channel's SND_SetChannelVolume from it
+main	0x0204fed0	func_0204fed0	SoundStream_EndSleep	catches up the pending blocks then restarts the timer; only caller StreamPlayers_EndSleep from SoundEngine_EndSleep
+main	0x0204ff48	func_0204ff48	SoundStream_BeginSleep	stops the running stream's timer and waits for the command queue; only caller StreamPlayers_BeginSleep from BeginSleep
+main	0x0204ff9c	func_0204ff9c	SoundStream_Stop	stops and releases the stream when it is on the stream list
+main	0x0204ffcc	_ZN1C13func_0204ffccEv	_ZN1C17StartChannelTimerEv	SND_StartTimer on the stream's channels and sets the running flag
+main	0x02050008	func_02050008	SoundStream_UnlockChannels	NNS_SndUnlockChannel on the stream's channel mask, then clears mask and count
+main	0x02050038	func_02050038	CaptureThread_Main	thread procedure: receives each capture block message, invalidates both buffers and calls the capture callback
+main	0x020506fc	func_020506fc	CaptureThread_Start	creates and wakes the capture thread once, with the given priority (Sound.cpp passes 2)
+main	0x02050d54	func_02050d54	SndArc_LoadInfoTables	allocates and reads the archive's info block, file table and optional symbol block
+main	0x02051a28	func_02051a28	AllocClearedPlayerHeap	NNSi_SndPlayerAllocHeap followed by NNS_SndHeapClear
+main	0x02051a48	func_02051a48	LoadedWaveArcDisposeCallback	heap dispose callback for a loaded wave archive: invalidate and SND_DestroyWaveArc
+main	0x02051a68	func_02051a68	LoadedBankDisposeCallback	heap dispose callback for a loaded bank: invalidate and SND_DestroyBank
+main	0x02051a88	func_02051a88	LoadedSeqDisposeCallback	heap dispose callback for loaded sequence data: SND_InvalidateSeqData
+main	0x020520dc	func_020520dc	StreamPlayer_DropChannelUse	decrements the channel use count and unlocks the channels on the last drop
+main	0x0205212c	func_0205212c	StreamPlayer_Free	closes the stream file, frees its queued command buffers and clears its flags
+main	0x02052208	func_02052208	StreamPlayer_Stop	stops the stream when running, then StreamPlayer_Free
+main	0x02052234	func_02052234	StreamPlayers_EndSleep	SoundStream_EndSleep on each running stream player; called by SoundEngine_EndSleep
+main	0x0205227c	func_0205227c	StreamPlayers_BeginSleep	SoundStream_BeginSleep on each running stream player; called by BeginSleep
+main	0x020522c4	func_020522c4	StreamPlayers_Update	per-frame step of the four stream players: pending stop, pending start, volume fade
+main	0x020490b0	_Z13func_020490b0P12NNSSndHandle	_Z22MusicTrackFades_UpdateP12NNSSndHandle	steps both track-volume fades toward their targets and applies mute and track volume (Sound_Update, every frame)
+main	0x0204921c	func_0204921c	MusicTrackFades_SetMode	sets the two fades' tracks and volumes at once for a track mode (Sound_StartSeq)
+main	0x020494cc	func_020494cc	MusicTrackFades_FadeToMode	sets the two fades' tracks, targets and steps for a track mode (Sound_Update with ComputeMusicTrackMode)
+main	0x02049764	func_02049764	MusicTrackFades_Reset	puts both fades at full volume with no step (Sound_StartSeq)
+main	0x020a4c48	data_020a4c48	sTrackFadeTracks	the track mask each of the two fades drives
+main	0x020a4c4c	data_020a4c4c	sTrackFadeSteps	per-frame step of each fade, 0 when idle
+main	0x020a4c54	data_020a4c54	sTrackFadeTargets	the 20.12 volume each fade stops at
+main	0x020a4c5c	data_020a4c5c	sTrackFadeVolumes	the current 20.12 volume of each fade
+main	0x02082200	data_02082200	sTrackFadeStepModes0And1	fade step of track modes 0 and 1: full volume in 100 frames
+main	0x02082204	data_02082204	sTrackFadeStepMode2	fade step of track mode 2: full volume in 200 frames
+main	0x02082208	data_02082208	sTrackFadeStepModes5And6	fade step of track modes 5 and 6: full volume in 100 frames
+main	0x0208220c	data_0208220c	sTrackFadeStepMode4	fade step of track mode 4: full volume in 100 frames
+main	0x02082210	data_02082210	sTrackFadeStepMode3	fade step of track mode 3: full volume in 10 frames
+main	0x02011b7c	_Z13func_02011b7cv	_Z17ResetMusicVolumesv	music volume and target back to full, sub sequence stopped, layer 2 and 3 music and the saved volume cleared (d_scene, Sound.cpp)
+main	0x02011c54	_Z13func_02011c54v	_Z19StopPlayersForPausev	stops every player in sPlayersStoppedOnPause at once; Sound::PauseMusic calls it
+main	0x02011c24	_Z13func_02011c24v	_Z21PauseMusicImmediatelyv	pauses music players 0 and 1 at once then StopPlayersForPause (connection-error path)
+main	0x02075258	data_02075258	sPlayersStoppedOnPause	the eleven sound-player numbers StopPlayersForPause stops
+main	0x02012194	func_02012194	Sound_KeepLoopingAtWithPitch	keeps a looping sound alive at a position with a track pitch, starting it when its id is gone (Sound.h)
+main	0x0201226c	func_0201226c	Sound_KeepLoopingAtScaled	keeps a looping sound alive at a position with a scaled volume, starting it when its id is gone (Sound.h)
+main	0x02012468	_Z13func_02012468iiiiiiis	_Z32Sound_KeepLoopingWithTrackParamsiiiiiiis	Sound_PlayIfNotActive then SetTrackParams on the registry entry
+main	0x0201251c	func_0201251c	Sound_PlayAtWithPitch	one-shot on the effect handle when in range, then volume, pan and pitch from the position and speed
+main	0x0201267c	func_0201267c	PlayBank3SoundAt	C-linkage Sound::Play(3, id, *pos) (Sound.h)
+main	0x0201277c	func_0201277c	Sound_PlayBank3_2D	C-linkage Sound::Play2D(3, id) (name from the N7 handoff)
+main	0x02012790	func_02012790	Sound_PlayBank2_2D	C-linkage Sound::Play2D(2, id) (Sound.h) (name from the N7 handoff)
+main	0x0209b4a4	data_0209b4a4	sSoundEffectHandle	the handle Player_PlaySoundEffect plays the one-shot wrappers on
+main	0x0209b4a8	data_0209b4a8	sHeapStateAfterBaseGroup	sound-heap state saved after group 0 loads and restored before another group loads
+main	0x0209baa0	data_0209baa0	gCaptureEffectBuffer	the 0x1000-byte buffer Sound.cpp hands CaptureEffect_Start
+main	0x0209cab4	data_0209cab4	gCourseStarBits	save block + 0x14, star bits per course (IsStarCollected, CollectStar)
+main	0x0209cad2	data_0209cad2	gCourseCoinRecords	save block + 0x32, coin record per course (GetCoinRecord, SetCoinRecordIfHigher)
+main	0x0209cae4	data_0209cae4	gMinigameSave	save block + 0x44, the MinigameSaveData
+main	0x02048e94	func_02048e94	SetPlayerLimitsForSurround	Sound_SetOutputEffect's case for capture kind 1 (surround); sets player 9 to 4 playable sequences
+main	0x02048e74	func_02048e74	SetPlayerLimitsForEcho	Sound_SetOutputEffect's case for capture kind 2 (echo); sets player 9 to 4 playable sequences
+main	0x02048e54	func_02048e54	SetPlayerLimitsForNoEffect	Sound_SetOutputEffect's default case (no capture effect); sets player 9 to 4 playable sequences
+main	0x020a4d44	data_020a4d44	sSoundLibraryInitialized	NNS_SndInit returns early once it is set
+main	0x0209b2e8	data_0209b2e8	gSessionWaitingScreen	the waiting screen dScEntry_c loads (file 0x8409), queues to BG2 in EnterSessionStart and deallocates
+main	0x0209b2ec	data_0209b2ec	gVsRoundWins	per player: rounds won, counted up to 99 by dScEntry_c::TallyRoundWinners
+main	0x0209b2f0	data_0209b2f0	gVsRoundWinners	per player: 1 when TallyRoundWinners finds them top on stars, ties broken by coins; d_ent_obj picks the win pose from it
+main	0x0209b2fc	data_0209b2fc	gMiniGmLaunchedGame	set when the minigame menu starts a minigame; the menu's next init sets the faders from it, ClearSoftReset clears it

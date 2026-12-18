@@ -4,7 +4,7 @@
  * NAME: daDossy_c is the cartridge's own RTTI spelling. _ZTS at ov065
  * 0x0211cd34 is the length-prefixed byte string "9daDossy_c"
  * (39 64 61 44 6f 73 73 79 5f 63 00), and the type-info word four bytes below
- * the vtable address point at 0x0211ce48 reads _ZTI9daDossy_c (0x0211cd40), so
+ * the vtable address point reads _ZTI9daDossy_c, so
  * the vtable this tree used to spell _ZTV6Dorrie is this type's. Dorrie was a
  * coined name; the ROM-owned vtable still has to be checked directly for its
  * exact 31-slot dActor_c shape.
@@ -95,7 +95,7 @@ struct daDossy_c : dActor_c {
        the result. */
     int UpdatePlatformClsn();
 
-    /* The three mState handlers of the table at ov065 0x0211d7fc, declared
+    /* The three mState handlers of the table at ov065, declared
        highest address first as the TU emits them. Each is named for the
        animation the handler that enters it installs:
          0 UpdateSwim      ASSET_DOSSY_SWIM_BCA, set by InitResources and by

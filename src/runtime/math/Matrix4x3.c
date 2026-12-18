@@ -7,7 +7,7 @@
 #include "math/Matrix.h"
 #include "math/MtxStack.h"
 
-/* Matrix4x3_ApplyInPlaceToTranslation at 0x0203c184
+/* Matrix4x3_ApplyInPlaceToTranslation
  * Builds a translation matrix on the stack, then multiplies mF by it in-place.
  */
 
@@ -17,20 +17,20 @@ void Matrix4x3_ApplyInPlaceToTranslation(union Matrix4x3 *mF, fx32 x, fx32 y, fx
     MTX_Concat43(&trans, mF, mF);
 }
 
-/* func_0203c178 @ 0x203c178 (arm9) -- tail-call veneer to MTX_Scale43_ (0x20527e8).
- * ldr ip, [pc]; bx ip; .word 0x20527e9 (Thumb bit set on the BX target; the
- * real symbol, config/arm9/symbols.txt, is MTX_Scale43_ thumb size 0x16)
+/* MTX_Scale43_Veneer -- tail-call veneer to MTX_Scale43_: ldr ip, [pc];
+ * bx ip; then the target's address with the Thumb bit set (MTX_Scale43_ is
+ * a Thumb function).
  */
 
 extern void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz);
 
 /* (m, sx, sy, sz) pass straight through in r0-r3 to the Thumb body, which
    builds the 4x3 scale matrix (NitroSDK's MTX_Scale43_ shape). */
-void func_0203c178(void *m, int sx, int sy, int sz) {
+void MTX_Scale43_Veneer(void *m, int sx, int sy, int sz) {
     MTX_Scale43_(m, sx, sy, sz);
 }
 
-/* Matrix4x3_ApplyInPlaceToScale at 0x0203c148
+/* Matrix4x3_ApplyInPlaceToScale
  * Builds a scale matrix on the stack (Thumb), then multiplies mF by it in-place.
  */
 
@@ -75,7 +75,7 @@ void Matrix4x3_ApplyInPlaceToRotationZXYExt(Matrix4x3 *m, int x, int y, int z) {
     }
 }
 
-/* Matrix4x3_ApplyInPlaceToRotationX at 0x0203bff0
+/* Matrix4x3_ApplyInPlaceToRotationX
  * Builds a rotation-X matrix on the stack, then multiplies mF by it in-place.
  */
 
@@ -85,7 +85,7 @@ void Matrix4x3_ApplyInPlaceToRotationX(union Matrix4x3 *mF, s16 angX) {
     MTX_Concat43(&rot, mF, mF);
 }
 
-/* Matrix4x3_ApplyInPlaceToRotationY at 0x0203bfc0
+/* Matrix4x3_ApplyInPlaceToRotationY
  * Builds a rotation-Y matrix on the stack, then multiplies mF by it in-place.
  */
 
@@ -95,7 +95,7 @@ void Matrix4x3_ApplyInPlaceToRotationY(union Matrix4x3 *mF, s16 angY) {
     MTX_Concat43(&rot, mF, mF);
 }
 
-/* Matrix4x3_ApplyInPlaceToRotationZ at 0x0203bf90
+/* Matrix4x3_ApplyInPlaceToRotationZ
  * Builds a rotation-Z matrix on the stack, then multiplies mF by it in-place.
  */
 

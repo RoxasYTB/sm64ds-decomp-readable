@@ -396,7 +396,7 @@ int WBTi_MakeChildSendPacket(void *buf, int size) {
  * make callback the system command's callback, forget each peer's last
  * command counter, queue an empty command (WBTi_QueueCommand copies its 0x9c
  * bytes into queued_cmd), and set the two packet sizes less the 0xe-byte
- * header (WBTi_SetOwnPacketSize, WBTi_SetPeerPacketSize). func_02040c34 passes the file-share
+ * header (WBTi_SetOwnPacketSize, WBTi_SetPeerPacketSize). WFS_Init passes the file-share
  * packet sizes and WFSi_OnParentSystemCallback, the file-share parent's callback. */
 void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback callback) {
     OSIntrMode saved = OS_DisableInterrupts();
@@ -435,7 +435,7 @@ void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback call
 
 /* NitroSDK WBT_InitChild(callback): as WBT_InitParent (WBT_InitParent), but
  * stores -1 through WBT_SetOwnAid and sets both packet sizes to 0. The
- * callback becomes the system command's callback; func_02040c34
+ * callback becomes the system command's callback; WFS_Init
  * passes WFSi_OnChildSystemCallback, the file-share child's. */
 void WBT_InitChild(WBTCallback callback) {
     OSIntrMode saved = OS_DisableInterrupts();

@@ -9,15 +9,14 @@
  * setting 2 picks a sign and holds still for the first five frames of each
  * burst. A cuboid shadow sits on the floor under it and scales with the tilt.
  *
- * NAME: the cartridge spells this class daObjCtMecha11_c. The typeinfo word
- * of the vtable header, at ov035 0x02112bc8 (address point - 4), is
- * 0x02112b88. That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x02112b94, 0x021089ec], and the string
- * at 0x02112b94 is "16daObjCtMecha11_c". The tree previously called the class
+ * NAME: the cartridge spells this class daObjCtMecha11_c. The typeinfo word of
+ * the vtable header (address point - 4) is _ZTI16daObjCtMecha11_c, an
+ * __si_class_type_info record whose name string is "16daObjCtMecha11_c".
+ * The tree previously called the class
  * SpinningPlatform, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct, at offset zero -- the record's third word is
- * _ZTI10dBgActor_c at ov002 0x021089ec.
+ * _ZTI10dBgActor_c.
  *
  * MEMBERS: the dExtShadowModel_c at 0x328 is named twice -- the factory calls
  * _ZN17dExtShadowModel_cC1Ev at +0x328, and D1/D0 call _ZN17dExtShadowModel_cD1Ev there
@@ -30,7 +29,7 @@
  * SpinningPlatform_Spawn) passes to fBase_c::operator new; the shadow-update
  * body's mShadowMat closes the object exactly there.
  *
- * THE VTABLE at ov035 0x02112bcc has the same 32 slots as dBgActor_c. Only
+ * THE VTABLE has the same 32 slots as dBgActor_c. Only
  * slots 0, 3, 6, 9, 16 and 17 differ, exactly the overrides declared here.
  */
 struct daObjCtMecha11_c : dBgActor_c {

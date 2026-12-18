@@ -5,10 +5,10 @@
 
 /* Cannon Shutter (CANNON_SHUTTER 14).
  *
- * RTTI ov002:0x02109cf0 names the class daObjCannonShutter_c
- * (_ZTS at 0x02109cfc is `20daObjCannonShutter_c`); overlay_actors and the
+ * RTTI _ZTI20daObjCannonShutter_c names the class daObjCannonShutter_c
+ * (_ZTS is `20daObjCannonShutter_c`); overlay_actors and the
  * debug table name the profile CANNON_SHUTTER. Base is dBgActor_c
- * (RTTI edge ov002:0x021089ec). The factory spelling
+ * (RTTI edge _ZTI10dBgActor_c). The factory spelling
  * daObjCannonShutter_c_classInit (historical alias daObjCannonShutter_c_Spawn)
  * and g_profile_CANNON_SHUTTER (historical alias daObjCannonShutter_c_SpawnInfo)
  * are Tier B reconstructions -- evidence-bounded proposals, not recovered
@@ -33,7 +33,7 @@ struct daObjCannonShutter_c : dBgActor_c {
     u8 mCannonOpen; /* 0x32e */
 
     /* INLINE IS LOAD-BEARING. Out of line, mwccarm emits D0 before D1
-       (cartridge is 0x020bc8f4 D1 then 0x020bc938 D0) plus a D2 with no ROM
+       (cartridge is D1 then D0) plus a D2 with no ROM
        home. Empty body: this class adds no member with a destructor; the
        vptr store and dBgActor_c's two member teardowns are synthesised. */
     virtual ~daObjCannonShutter_c() {}

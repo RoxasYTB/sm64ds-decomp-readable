@@ -96,7 +96,7 @@ namespace Sound {
 void StopLoadedMusic_Layer3();
 void LoadAndSetMusic_Layer3(unsigned int musicId);
 }
-extern "C" void func_02011cfc();
+extern "C" void Sound_SetRange0();
 namespace Sound {
 void ChangeMusicVolume(u32 a, int f);
 }
@@ -137,23 +137,23 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 void UnloadKeyModels(int i);
 void LoadKeyModels(int idx);
-/* Boss-overlay resource blobs, linked into the co-resident 0x0211xxxx
-   overlay; ov074's image has no copy, so these bind cross-module. */
-extern BMA_File data_ov010_021123f4;
-extern BTA_File data_ov010_021124ac;
-extern BTA_File data_ov009_02112404;
-extern BTA_File data_ov009_0211244c;
-extern BTA_File data_ov010_02112494;
-extern BTA_File data_ov010_021124c4;
-extern BTA_File data_ov010_02112464;
-extern BTA_File data_ov009_02112434;
+/* Goomboss resources held by the level overlay this actor bank loads with
+   (ov053, the Goomboss arena); ov074's image has no copy, so they bind there. */
+extern BMA_File gKurikingMaterialAnimationFile;
+extern BTA_File gKurikingWalkTexSrtAnimation;
+extern BTA_File gKurikingAngerTexSrtAnimation;
+extern BTA_File gKurikingDamageTexSrtAnimation;
+extern BTA_File gKurikingUnplayedTexSrtAnimation;
+extern BTA_File gKurikingDownTexSrtAnimation;
+extern BTA_File gKurikingDownStartTexSrtAnimation;
+extern BTA_File gKurikingSerchWaitTexSrtAnimation;
 /* The seven texture-SRT animations InitResources prepares on the king's model. */
 BTA_File *sKurikingTexSrtAnimations[7] = {
-    &data_ov009_02112404, &data_ov009_0211244c, &data_ov010_02112494, &data_ov010_021124c4,
-    &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
+    &gKurikingAngerTexSrtAnimation, &gKurikingDamageTexSrtAnimation, &gKurikingUnplayedTexSrtAnimation, &gKurikingDownTexSrtAnimation,
+    &gKurikingDownStartTexSrtAnimation, &gKurikingSerchWaitTexSrtAnimation, &gKurikingWalkTexSrtAnimation,
 };
-extern "C" int func_02037e20(int *p);
-extern "C" unsigned int func_0201277c(unsigned int a);
+extern "C" int CLPS_IsToxic(int *p);
+extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a);
 u8 sGoombasToSummonBySize[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gKuriboModelModelFile;
@@ -265,7 +265,7 @@ void daKuriKing_c::LaunchVanishCopies() {
         if (a != this) {
             daKuriKing_c *t = a;
             t->mVertAccel = -0xa000;
-            int rv = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 8;
+            int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
             t->mTimer = 48;
             t->mHorzSpeed = ((rv & 0xf) << 0xc) + 0x16000;
             t->mSpeed.x = 0;
@@ -388,7 +388,7 @@ void daKuriKing_c::UpdateDefeat() {
             } else {
                 if (player->ShowMessage(*this, (s16)msgId, &vmsg, 1, 2) == 0)
                     return;
-                func_0201277c(0x15a);
+                Sound_PlayBank3_2D(0x15a);
                 return;
             }
         }
@@ -463,7 +463,7 @@ void daKuriKing_c::UpdateDefeat() {
         cam->mFlags &= ~8;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_SetRange0();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         this->mNoShadow = 1;
         this->mTimer = 15;
@@ -700,13 +700,13 @@ void daKuriKing_c::EnterWalk() {
     UpdateMaxWalkSpeed();
 }
 
-void func_02011d20(void);
+void Sound_SetRange5(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != -1)
         return;
     gCamera->mFlags &= ~8;
     Sound::LoadAndSetMusic_Layer3(0x2d);
-    func_02011d20();
+    Sound_SetRange5();
     Message::EndTalk();
     ChangeState(2);
 }
@@ -1369,19 +1369,19 @@ struct KuriKingAnimEntry {
 /* One record per clip, in the order PlayAnim indexes them. The last record is
    the null terminator. */
 KuriKingAnimEntry sKuriKingAnims[14] = {
-    {&gKurikingAngerAnimationFile, &data_ov009_02112404, 0x40000000},
-    {&gKurikingDamageBAnimationFile, &data_ov009_0211244c, 0x40000000},
-    {&gKurikingDamageFAnimationFile, &data_ov009_0211244c, 0x40000000},
-    {&gKurikingDownStartAnimationFile, &data_ov010_02112464, 0x40000000},
-    {&gKurikingDownAnimationFile, &data_ov010_021124c4, 0},
-    {&gKurikingSerchWaitAnimationFile, &data_ov009_02112434, 0},
-    {&gKurikingTurnAnimationFile, &data_ov010_021124ac, 0x40000000},
-    {&gKurikingWaitAnimationFile, &data_ov010_021124ac, 0},
-    {&gKurikingWalkAnimationFile, &data_ov010_021124ac, 0},
-    {&gKurikingWalkEndAnimationFile, &data_ov010_021124ac, 0x40000000},
-    {&gKurikingWalkStartAnimationFile, &data_ov010_021124ac, 0x40000000},
-    {&gKurikingSpawnAnimationFile, &data_ov009_02112404, 0x40000000},
-    {&gKurikingWaitAnimationFile, &data_ov010_021124ac, 0x40000000},
+    {&gKurikingAngerAnimationFile, &gKurikingAngerTexSrtAnimation, 0x40000000},
+    {&gKurikingDamageBAnimationFile, &gKurikingDamageTexSrtAnimation, 0x40000000},
+    {&gKurikingDamageFAnimationFile, &gKurikingDamageTexSrtAnimation, 0x40000000},
+    {&gKurikingDownStartAnimationFile, &gKurikingDownStartTexSrtAnimation, 0x40000000},
+    {&gKurikingDownAnimationFile, &gKurikingDownTexSrtAnimation, 0},
+    {&gKurikingSerchWaitAnimationFile, &gKurikingSerchWaitTexSrtAnimation, 0},
+    {&gKurikingTurnAnimationFile, &gKurikingWalkTexSrtAnimation, 0x40000000},
+    {&gKurikingWaitAnimationFile, &gKurikingWalkTexSrtAnimation, 0},
+    {&gKurikingWalkAnimationFile, &gKurikingWalkTexSrtAnimation, 0},
+    {&gKurikingWalkEndAnimationFile, &gKurikingWalkTexSrtAnimation, 0x40000000},
+    {&gKurikingWalkStartAnimationFile, &gKurikingWalkTexSrtAnimation, 0x40000000},
+    {&gKurikingSpawnAnimationFile, &gKurikingAngerTexSrtAnimation, 0x40000000},
+    {&gKurikingWaitAnimationFile, &gKurikingWalkTexSrtAnimation, 0x40000000},
     {0, 0, 0},
 };
 
@@ -1586,7 +1586,7 @@ int daKuriKing_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)gKurikingWaitAnimationFile.filePtr, 0, 0x1000, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
                              *(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr);
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr, data_ov010_021123f4);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr, gKurikingMaterialAnimationFile);
 
     i = 0;
     do {
@@ -1596,8 +1596,8 @@ int daKuriKing_c::InitResources()
     } while (i < 7);
 
     mTextureSequence.SetFile(*(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    mMaterialChanger.SetFile(data_ov010_021123f4, 0x40000000, 0x1000, 0);
-    mTextureTransformer.SetFile(data_ov010_021124ac, 0, 0x1000, 0);
+    mMaterialChanger.SetFile(gKurikingMaterialAnimationFile, 0x40000000, 0x1000, 0);
+    mTextureTransformer.SetFile(gKurikingWalkTexSrtAnimation, 0, 0x1000, 0);
 
     mTextureSequence.speed = 0;
     mMaterialChanger.currFrame = sMaterialFrames[mSizeIndex] << 0xc;
@@ -1721,7 +1721,7 @@ int daKuriKing_c::BehaviorVanish() {
     rg.StopDetectingOrdinary();
     rg.SetObjAndPos(pos, this);
 
-    if (rg.DetectClsn() != 0 && func_02037e20((int *)&rg.surface) != 0 &&
+    if (rg.DetectClsn() != 0 && CLPS_IsToxic((int *)&rg.surface) != 0 &&
         rg.clsnY != (int)0x80000000 && this->mPos.y < rg.clsnY) {
         this->PoofDust();
         this->MarkForDestruction();

@@ -4,14 +4,13 @@
  * spawn height, and rises back to that height once it is left alone.
  *
  * daObjFl_Block_c is the cartridge's RTTI spelling: _ZTS at ov022
- * 0x02113e74 is "15daObjFl_Block_c", and _ZTI at 0x02113e68 names
+ * _ZTS15daObjFl_Block_c is "15daObjFl_Block_c", and _ZTI names
  * dBgActor_c. The empty destructor is inline in the class header. It is
  * the key function, so this TU emits the vtable and the typeinfo records
  * and has no destructor body of its own. mwccarm emits one .text section
  * per function in reverse source order. Do not reorder these seven: the
  * registry factory, the collision callback and its touch helper sit at the
  * top because they are the highest-address .text in the run
- * (.text 0x021116c4..0x02111980).
  */
 
 // Notes (each measured with mwccarm 2004/b56):
@@ -24,7 +23,7 @@
 //   (`mMaxPosY - 0xc8000 > mPos.y`, `mMaxPosY < mPos.y`) keeps Behavior at
 //   0xa4 and changes its words. mPos.y on the left matches.
 // - g_profile_FL_BLOCK lives outside this TU.
-// - data_ov064_0211bb0c is an unnamed row in its own module.
+// - sFlBlockClpsBlock is a row outside this TU.
 // - The two file handles live at the bottom of this file; the compiler's
 //   __sinit_d_a_obj_fl_block.cpp constructs them at overlay load.
 
@@ -36,12 +35,17 @@ enum daObjFl_Block_c_AssetId { ASSET_FL_BLOCK_BMD = 0x05f1, ASSET_FL_BLOCK_KCL =
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Block_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* This TU's two file handles: the block model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
  * end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov022_02114558;
-extern ClsnFile data_ov022_02114550;
-extern CLPS_Block data_ov064_0211bb0c;
+extern ModelFile gFlBlockModelFile;
+extern ClsnFile gFlBlockCollisionFile;
+extern CLPS_Block sFlBlockClpsBlock;
 
 extern "C" {
 /* local extern: stores the callbacks at dBgW+0x18 and +0x1c. d_bg_w.cpp
@@ -73,18 +77,18 @@ void daObjFl_Block_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *
 /* The player (actor 0xbf) touched the block: raise mHadClsn, which Behavior
  * reads to decide whether to sink. */
 void daObjFl_Block_c::OnStoodOn(dActor_c *other) {
-    u8 isPlayer = other->actorID == 0xbf;
+    u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = 1;
 }
 
 s32 daObjFl_Block_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov022_02114558), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gFlBlockModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov022_02114550);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov064_0211bb0c);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gFlBlockCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sFlBlockClpsBlock);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
@@ -124,16 +128,16 @@ s32 daObjFl_Block_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov022_02114558.Release();
-    data_ov022_02114550.Release();
+    gFlBlockModelFile.Release();
+    gFlBlockCollisionFile.Release();
     return 1;
 }
 
 /* Source order is construction order: model file 1521, collision file 1522.
  * __sinit_d_a_obj_fl_block.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov022_02114558(ASSET_FL_BLOCK_BMD);
-ClsnFile data_ov022_02114550(ASSET_FL_BLOCK_KCL);
+ModelFile gFlBlockModelFile(ASSET_FL_BLOCK_BMD);
+ClsnFile gFlBlockCollisionFile(ASSET_FL_BLOCK_KCL);
 
 extern "C" SpawnInfo<daObjFl_Block_c> g_profile_FL_BLOCK = {
     daObjFl_Block_c_classInit, 74, 282, 0x00000002, 0x00080000, 0x00150000, 0x02000000, 0x02000000};

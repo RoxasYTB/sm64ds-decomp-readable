@@ -28,7 +28,7 @@
  *   BCA_File * SetAnim takes.
  * - gSaveBlock / gWaterHeight are the arm9 level-state words that
  *   carry the "has water" flag and the water height; neither is named yet.
- * - func_0203b9b4, Vec3_Sub and Vec3_Asr have no shared header, so they
+ * - RandomState_Seed, Vec3_Sub and Vec3_Asr have no shared header, so they
  *   keep a local extern "C" block.
  */
 
@@ -83,7 +83,7 @@ extern int gWaterHeight;
 
 /* local extern: arm9 C helpers with no shared header yet. */
 extern "C" {
-void func_0203b9b4(s32 *value, s32 initial);
+void RandomState_Seed(s32 *value, s32 initial);
 }
 
 enum {
@@ -97,7 +97,7 @@ static inline BCA_File *LoadedBCA(SharedFilePtr *ptr) {
 }
 
 inline daFish_c::daFish_c() {
-    func_0203b9b4(&mSeed, 1);
+    RandomState_Seed(&mSeed, 1);
 }
 
 daFish_c *daFish_c_classInit() {
@@ -206,21 +206,21 @@ void daFish_c::StateWaitForPlayer() {
     for (i = 0; i < n; i++) {
         u32 r;
         if (this->mVariant != 0) {
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             pos.x = this->mPos.x + ((r % 0x140) - 0xa0) * 0x1000;
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             pos.z = this->mPos.z + ((r % 0x140) - 0xa0) * 0x1000;
         } else {
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             pos.x = this->mPos.x + ((r % 0x2bc) - 0x15e) * 0x1000;
-            r = RandomIntInternal(&data_0209e650.value);
+            r = RandomIntInternal(&gActorRng.value);
             pos.z = this->mPos.z + ((r % 0x2bc) - 0x15e) * 0x1000;
         }
 
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         pos.y = (this->mSurfaceY - 0x64000) - ((r >> 11 & 0xfff) * 0xc8);
 
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         rot.y = rot.y + (s16)(r >> 16);
 
         {
@@ -257,9 +257,9 @@ void daFish_c::StateIdle() {
     Vector3 d;
     int st = this->mStateTimer;
     if (st == 0) {
-        unsigned r = RandomIntInternal(&data_0209e650.value);
+        unsigned r = RandomIntInternal(&gActorRng.value);
         this->mHorzSpeed = ((r >> 15) & 0x1fff) + 0x3000;
-        r = RandomIntInternal(&data_0209e650.value);
+        r = RandomIntInternal(&gActorRng.value);
         this->mTriggerDist = ((r % 500) + 0x96) << 0xc;
         this->mAnmModel.speed = 0x2000;
     } else if (st == 0xa) {
@@ -292,10 +292,10 @@ void daFish_c::StateFlee() {
     daPly_c *pl;
     Vector3 v;
     if (this->mStateTimer == 0) {
-        this->mMaxSpeed = (RandomIntInternal(&data_0209e650.value) & 0x3fff) + 0xd000;
+        this->mMaxSpeed = (RandomIntInternal(&gActorRng.value) & 0x3fff) + 0xd000;
         this->mTriggerDist =
-            (((unsigned int)RandomIntInternal(&data_0209e650.value) % 0x12c) + 0x1f4) << 12;
-        this->mTurnSpeed = (RandomIntInternal(&data_0209e650.value) & 0x3ff) + 0x400;
+            (((unsigned int)RandomIntInternal(&gActorRng.value) % 0x12c) + 0x1f4) << 12;
+        this->mTurnSpeed = (RandomIntInternal(&gActorRng.value) & 0x3ff) + 0x400;
         this->mAnmModel.speed = 0x4000;
     } else if (this->mStateTimer == 20) {
         this->mAnmModel.speed = 0x1000;
@@ -312,7 +312,7 @@ void daFish_c::StateFlee() {
         return;
     this->mStateTimer = -1;
     this->mState = 3;
-    func_0201267c(kFleeSound, &this->mCamSpacePos);
+    PlayBank3SoundAt(kFleeSound, &this->mCamSpacePos);
 }
 
 /* Fish state 5: wander until the timer runs out or it strays too far. */
@@ -342,9 +342,9 @@ void daFish_c::StateTurnAbout() {
     if (Vec3_HorzLen(&v) >= 0xfa000)
         return;
     this->mHorzSpeed =
-        (((unsigned)RandomIntInternal(&data_0209e650.value) >> 15) & 0x1fff) + 0x2000;
+        (((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x1fff) + 0x2000;
     this->mAnmModel.speed = 0x1000;
-    this->mWanderTimer = ((((unsigned)RandomIntInternal(&data_0209e650.value) >> 15) & 0x7f) + 60);
+    this->mWanderTimer = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x7f) + 60);
     this->mState = 5;
 }
 
@@ -357,7 +357,7 @@ int daFish_c::IsSpawnerIdle() {
 void daFish_c::InitFromSpawner(u32 spawnerID) {
     this->mVertAccel = 0;
     this->mTerminalVelocity = -0x1e000;
-    unsigned int r = RandomIntInternal(&data_0209e650.value);
+    unsigned int r = RandomIntInternal(&gActorRng.value);
     int fc = this->mAnmModel.GetFrameCount();
     this->mAnmModel.currFrame = (unsigned short)(r % fc) << 12;
     this->mIsSpawner = 0;
@@ -373,9 +373,9 @@ void daFish_c::InitFromSpawner(u32 spawnerID) {
             this->mPrevAngle.y |= 0x4000;
         }
         this->mHorzSpeed =
-            (((unsigned)RandomIntInternal(&data_0209e650.value) >> 15) & 0x1fff) + 0x2000;
+            (((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x1fff) + 0x2000;
         this->mWanderTimer =
-            ((((unsigned)RandomIntInternal(&data_0209e650.value) >> 15) & 0x7f) + 60);
+            ((((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x7f) + 60);
         this->mState = 5;
     } else {
         this->mState = 3;

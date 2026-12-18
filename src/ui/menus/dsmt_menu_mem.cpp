@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_menu_mem -- ov007 unit 0x020c3ce4..0x020c3e7c: 9 functions, .text only.
+/* dsmt_menu_mem -- ov007 unit: 9 functions, .text only.
  *
  * The title menu's memory hooks. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
@@ -21,7 +21,7 @@
  * MenuMem_DefaultFree and MenuMem_DefaultAlloc, which go to the OS heap:
  * arena 0, the current heap.
  *
- * Edges: the two .data hook words 0x02103254 / 0x02103258 and the bss word
+ * Edges: the two .data hook words / 0x02103258 and the bss word
  * 0x02104c14 are referenced only by these functions, and the two defaults
  * are referenced only by those .data words (no code calls or loads them).
  * The next function, SpriteGroup_Destroy, frees a sprite group and only
@@ -36,7 +36,7 @@
  *
  * The MenuMem_* names are coined from the bodies and their callers; ov007
  * records no names. The third hook is word 2 of dScDSMT_c's hook
- * table data_ov007_02103290 (0x020cca80 in the ROM image), whose body is
+ * table sDsmtMenuHooks (0x020cca80 in the ROM image), whose body is
  * Heap::MaxAllocationUnitSize on the game heap; that names
  * MenuMem_SetMaxAllocSizeHook and MenuMem_GetMaxAllocSize.
  */

@@ -8,7 +8,7 @@
  * This one file is the production source for the whole class: the ROM build
  * takes every one of these functions from a single object, the way the
  * cartridge's own build did. It licenses the contiguous .text run
- * 0x02111728..0x02111ac4 in ov029 (config/tu_manifest.d/ov029/daObjWc_Obj03_c.json,
+ * in ov029 (config/tu_manifest.d/ov029/daObjWc_Obj03_c.json,
  * config/arm9/overlays/ov029/delinks.txt).
  *
  * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
@@ -19,8 +19,7 @@
  * where the cartridge has it.
  *
  * What stays:
- * - data_ov029_02114270 is the ModelFile, defined here; symbols.txt
- *   has no recovered name, so it is not coined.
+ * - gWcObj03ModelFile is the ModelFile, defined here.
  * - Address-valued `&mAngle.y` in Behavior: a named increment CSEs the field
  *   address. The cartridge keeps r1 as &mAngle.y for both the halfword load
  *   and store.
@@ -38,27 +37,32 @@ enum d_a_obj_wc_obj03_AssetId {
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_wc_obj03_ActorId {
+    ACTOR_WC_MIZU = 101,
+    ACTOR_PLAYER = 191,
+};
+
 /* This TU's file handle: the water-diamond model, file 0x6d0. InitResources
  * loads it, CleanupResources releases it. Defined at the end of this file so
  * the constructor does not enter .text. */
-extern ModelFile data_ov029_02114270;
+extern ModelFile gWcObj03ModelFile;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Actor 0xbf is the player. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Historical alias: WaterDiamond_Spawn -- this entry point carried the
  * project's coined class name until the ROM's RTTI name was adopted.
  * The ROM proves the class through RTTI (_ZTS15daObjWc_Obj03_c at
- * 0x02113d7c), the 0x160 allocation, the vtable at 0x02113db4 and
- * the WC_OBJ03 registry profile at 0x02113d90.
+ * _ZTS15daObjWc_Obj03_c), the 0x160 allocation, the vtable and
+ * the WC_OBJ03 registry profile.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x02111a88 loads 0x160 -- the class's own size -- into the header's leaf
- * operator new; 0x02111a98 calls dActor_c's C2, the store at 0x02111aa4 lays
+ * daObjWc_Obj03_c_classInit loads 0x160 -- the class's own size -- into the header's leaf
+ * operator new; daObjWc_Obj03_c_classInit calls dActor_c's C2, the store lays
  * down this class's vptr, and the two member ctors (dExtSimpleModel_c at 0xd4, dCcAc_c
  * at 0x124) follow. The null check is the one `new` itself emits. The
  * implicit constructor is what keeps the intervening construction inlined;
@@ -69,10 +73,9 @@ daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::InitResources()
 {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov029_02114270), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
     mCylinder.Init(this, 0x32000, 0x64000, 0x800002, 0);
     mWaterID = 0;
     mWaterParam = param1 & 1;
@@ -81,7 +84,6 @@ int daObjWc_Obj03_c::InitResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::Behavior()
 {
@@ -109,7 +111,6 @@ int daObjWc_Obj03_c::Behavior()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::Render()
 {
     mModel.Render(0);
@@ -117,17 +118,15 @@ int daObjWc_Obj03_c::Render()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* daObjWc_Obj03_c::CleanupResources -- vtable slot 3. Releases the one shared
  * file the class holds; it never touches `this`, which is why the legacy C form
  * could declare itself nullary and still reproduce. */
 int daObjWc_Obj03_c::CleanupResources()
 {
-    data_ov029_02114270.Release();
+    gWcObj03ModelFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::UpdateModelTransform()
 {
@@ -138,14 +137,13 @@ void daObjWc_Obj03_c::UpdateModelTransform()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::SetWaterID()
 {
   dActor_c *water;
   if (mWaterID != 0) return;
   water = 0;
   for (;;) {
-    water = dActor_c::FindWithActorID(0x65, water);
+    water = dActor_c::FindWithActorID(ACTOR_WC_MIZU, water);
     if (water == 0)
         break;
     if (mWaterParam == ((daObjWc_Mizu_c *)water)->mUseSpawnPosY) {
@@ -157,7 +155,6 @@ void daObjWc_Obj03_c::SetWaterID()
   MarkForDestruction();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::CheckClsnWithPlayer()
 {
@@ -183,7 +180,6 @@ void daObjWc_Obj03_c::CheckClsnWithPlayer()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjWc_Obj03_c.h and declared LAST. Two measurements force that:
  *   - out of line, mwcc emits D0 ahead of D1 and the cartridge has D1 first,
@@ -199,7 +195,7 @@ void daObjWc_Obj03_c::CheckClsnWithPlayer()
  * the actor heap through dActor_c's inline operator delete.
  */
 
-ModelFile data_ov029_02114270(ASSET_WC_OBJ03_BMD);
+ModelFile gWcObj03ModelFile(ASSET_WC_OBJ03_BMD);
 
 extern "C" SpawnInfo<daObjWc_Obj03_c> g_profile_WC_OBJ03 = {
     daObjWc_Obj03_c_classInit, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000};

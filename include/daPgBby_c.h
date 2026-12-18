@@ -12,10 +12,10 @@ struct daPly_c;
 /* PENGUIN_BABY -- ov072/daPgBby_c, the lost baby penguin of Cool, Cool
  * Mountain that the player carries back to its mother.
  *
- * IDENTITY. ROM RTTI names the class: _ZTS9daPgBby_c at 0x02122a54, and the
- * __si_class_type_info at 0x02122a60 names dActor_c as its single base. The
+ * IDENTITY. ROM RTTI names the class: _ZTS9daPgBby_c, and the
+ * __si_class_type_info names dActor_c as its single base. The
  * vtable's address point is 0x02122a90 and it is exactly dActor_c's 31
- * slots long. The PENGUIN_BABY profile at 0x02122a6c relocates to
+ * slots long. The PENGUIN_BABY profile relocates to
  * daPgBby_c_classInit.
  *
  * SIZE 0x370 is the factory's own fBase_c::operator new literal. The
@@ -33,7 +33,7 @@ struct daPly_c;
  *   4  StateEatenEnter / StateEatenUpdate
  *   5  StateSpatOutEnter / StateSpatOutUpdate
  *
- * (pairs read from the ROM member-pointer literals at 0x021229f4..0x02122a54
+ * (pairs read from the ROM member-pointer literals
  * and the static initializer that copies them into the table).
  *
  * VTABLE. daPgBby_c overrides dActor_c slots 0 (InitResources), 3

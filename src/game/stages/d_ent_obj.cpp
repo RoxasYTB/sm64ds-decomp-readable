@@ -1,5 +1,5 @@
 //cpp
-/* dEntObj_c and UnknownVsPlayer. ov075 0x02113ee0..0x02115ab8, 43 functions.
+/* dEntObj_c and UnknownVsPlayer: 43 functions in ov075.
  *
  * The versus-mode entry scene's stage object: four player figures on the
  * entry stage. Each figure runs two pointer-to-member state tables, one for
@@ -9,8 +9,8 @@
  * what each body does. The state handlers take Move/Anim plus the name of
  * the MovementState/AnimationState index the table files them under.
  *
- * The class name is the ROM's own: _ZTS9dEntObj_c at 0x0211c648, with
- * _ZTI9dEntObj_c at 0x0211c66c and the vtable _ZTV9dEntObj_c at 0x0211c6a0.
+ * The class name is the ROM's own: _ZTS9dEntObj_c, with
+ * _ZTI9dEntObj_c and the vtable _ZTV9dEntObj_c.
  * UnknownVsPlayer has no vtable and no RTTI, so the cartridge gives no name
  * for it and the project's name stays.
  *
@@ -45,6 +45,35 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* The archive files this unit loads, named after their ROM file names. An id
+ * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
+ * language from 0xa000: English, French, German, Italian, Spanish) plus the
+ * file index inside it. */
+enum EntObjFileId {
+    FILE_Y_HEAD_EAT_BCA = 0x8043,
+    FILE_Y_RUN_BCA = 0x8048,
+    FILE_Y_TX_SLEEP_WAIT_BTP = 0x804e,
+    FILE_Y_TX_WAIT_BTP = 0x804f,
+    FILE_Y_WAIT_BCA = 0x8050,
+    FILE_Y_WALK_BCA = 0x8051,
+    FILE_JUMP_BCA = 0x8078,
+    FILE_YOSHI_HEAD_BMD = 0x80c2,
+    FILE_YOSHI_MODEL_BMD = 0x80c4,
+    FILE_ARROW_BCA = 0x8416,
+    FILE_ARROW_BMD = 0x8417,
+    FILE_Y_VS_HAND_UP_BCA = 0x8419,
+    FILE_Y_VS_HANDUP_WAIT_BCA = 0x841a,
+    FILE_Y_VS_LOSE_A_BCA = 0x841b,
+    FILE_Y_VS_LOSE_B_BCA = 0x841c,
+    FILE_Y_VS_LOSE_C_BCA = 0x841d,
+    FILE_Y_VS_WAIT_1P_BCA = 0x841e,
+    FILE_Y_VS_WAIT_2P_BCA = 0x8420,
+    FILE_Y_VS_WAIT_3P_BCA = 0x8422,
+    FILE_Y_VS_WAIT_4P_BCA = 0x8424,
+    FILE_Y_VS_WIN_WAIT_BCA = 0x8426,
+    FILE_E3_START_MAP_R00_BMD = 0x9c05,
+};
+
 struct BTP_File;
 
 namespace Particle {
@@ -59,42 +88,42 @@ int Math_Function_0203b14c(int *p, int target, int a, int b, int c);
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern short data_02082614[];
-extern u8 data_0209fc5c[];
-extern signed char data_0209fc64[];
+extern u8 gSessionSlotPresent[];
+extern signed char gSessionSlotRank[];
 
 /* The model, animation and texture-sequence handles; the loaded file sits
    at .filePtr. */
-extern AnimFile data_ov075_0211d384;
-extern AnimFile data_ov075_0211d38c;
-extern AnimFile data_ov075_0211d394;
-extern AnimFile data_ov075_0211d39c;
-extern AnimFile data_ov075_0211d3a4;
-extern AnimFile data_ov075_0211d3ac;
-extern AnimFile data_ov075_0211d3b4;
-extern ModelFile data_ov075_0211d3bc;
-extern ModelFile data_ov075_0211d3c4;
-extern AnimFile data_ov075_0211d3cc;
-extern AnimFile data_ov075_0211d3d4;
-extern TexSeqFile data_ov075_0211d3dc;
-extern AnimFile data_ov075_0211d3e4;
-extern AnimFile data_ov075_0211d3ec;
-extern AnimFile data_ov075_0211d3f4;
-extern ModelFile data_ov075_0211d3fc;
-extern ModelFile data_ov075_0211d404;
-extern TexSeqFile data_ov075_0211d40c;
-extern AnimFile data_ov075_0211d414;
-extern AnimFile data_ov075_0211d41c;
-extern AnimFile data_ov075_0211d424;
-extern AnimFile data_ov075_0211d42c;
+extern AnimFile sEntObjYWaitAnim;
+extern AnimFile sEntObjYVsLoseCAnim;
+extern AnimFile sEntObjYVsWait1PAnim;
+extern AnimFile sEntObjYVsWait3PAnim;
+extern AnimFile sEntObjYVsHandUpAnim;
+extern AnimFile sEntObjYVsWinWaitAnim;
+extern AnimFile sEntObjYVsLoseAAnim;
+extern ModelFile sArrowModel;
+extern ModelFile sEntObjYoshiHeadModel;
+extern AnimFile sEntObjYVsWait2PAnim;
+extern AnimFile sEntObjYVsWait4PAnim;
+extern TexSeqFile sEntObjYTxSleepWaitTexSeq;
+extern AnimFile sArrowAnim;
+extern AnimFile sEntObjYVsHandupWaitAnim;
+extern AnimFile sEntObjYVsLoseBAnim;
+extern ModelFile sE3StartMapR00Model;
+extern ModelFile sEntObjYoshiModel;
+extern TexSeqFile sEntObjYTxWaitTexSeq;
+extern AnimFile sEntObjYHeadEatAnim;
+extern AnimFile sEntObjJumpAnim;
+extern AnimFile sEntObjYWalkAnim;
+extern AnimFile sEntObjYRunAnim;
 struct EntAnimSlot {
     u16 fileID;
     u8 numRefs;
     BCA_File *file;
 };
-extern EntAnimSlot *data_ov075_0211c678[];
-extern EntAnimSlot *data_ov075_0211c688[];
+extern EntAnimSlot *sWaitAnimsByPlayer[];
+extern EntAnimSlot *sLosePoseAnims[];
 
-extern const unsigned char data_ov075_0211b524[];
+extern const unsigned char sPosePatterns[];
 /* Q12 takeoff thresholds and speed limits, indexed by the four player slots.
  * These descriptive names are inferred from the consumers. */
 extern const int sVsPlayerTakeoffZ[4] = {-2662400, -2703360, -2867200, -2785280};
@@ -110,7 +139,7 @@ extern const int sVsPlayerExitX[16] = {0,       1843200, 1843200, 1843200, -2048
                                        1843200, 1843200, -368640, 0,       368640,  1843200,
                                        -491520, -163840, 163840,  491520};
 }
-unsigned int func_02012174(unsigned int a, unsigned int b);
+unsigned int PlayCharVoice2D(unsigned int a, unsigned int b);
 
 /* A pointer-to-member row: the two per-figure state tables are arrays of
  * these. __sinit_ov075_0211b5e0 fills them, which fixes each index:
@@ -134,7 +163,7 @@ extern "C" UnknownVsPlayerStateRow sVsPlayerAnimStates[];
 #pragma defer_codegen off
 
 /* -------------------------------------------------------------------------- */
-/* 0x02113ee0 _ZN9dEntObj_cD1Ev, 0x02113f54 _ZN9dEntObj_cD0Ev                 */
+/* _ZN9dEntObj_cD1Ev, _ZN9dEntObj_cD0Ev                 */
 /* -------------------------------------------------------------------------- */
 dEntObj_c::~dEntObj_c() {}
 
@@ -142,7 +171,7 @@ dEntObj_c::~dEntObj_c() {}
    it from the definition above. */
 
 /* -------------------------------------------------------------------------- */
-/* 0x02113fdc _ZN15UnknownVsPlayerD1Ev                                        */
+/* _ZN15UnknownVsPlayerD1Ev                                        */
 /* -------------------------------------------------------------------------- */
 UnknownVsPlayer::~UnknownVsPlayer() {}
 
@@ -151,7 +180,7 @@ UnknownVsPlayer::~UnknownVsPlayer() {}
  * (the footfalls) play a step sound at the figure's screen position. */
 void UnknownVsPlayer::AnimFastGait() {
     if (mSpeed < mMaxSpeed / 2) {
-        mModel.SetAnim(*(BCA_File *)data_ov075_0211d424.filePtr, 4, 0, 0x1000, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, 4, 0, 0x1000, 0);
         mAnimState = ANIM_SLOW_GAIT;
     }
     mModel.speed = FX_Div(mSpeed, mMaxSpeed) + 0x1000;
@@ -161,14 +190,14 @@ void UnknownVsPlayer::AnimFastGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 4, the slow gait: the mirror of state 5, switching up to
  * it at half speed. */
 void UnknownVsPlayer::AnimSlowGait() {
     if (mSpeed >= mMaxSpeed / 2) {
-        mModel.SetAnim(*(BCA_File *)data_ov075_0211d42c.filePtr, 4, 0, 0x1000, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, 0, 0x1000, 0);
         mAnimState = ANIM_FAST_GAIT;
     }
     mModel.speed = FX_Div(mSpeed, mMaxSpeed) + 0x1000;
@@ -178,15 +207,15 @@ void UnknownVsPlayer::AnimSlowGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 3: once the current animation finishes, switch to the
- * one in data_ov075_0211d3ec and drop to state 0. */
+ * one in sEntObjYVsHandupWaitAnim and drop to state 0. */
 void UnknownVsPlayer::AnimWaitForIdle() {
     if (!mModel.Finished())
         return;
-    mModel.SetAnim(*(BCA_File *)data_ov075_0211d3ec.filePtr, 4, 0, 0x1000, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandupWaitAnim.filePtr, 4, 0, 0x1000, 0);
     mAnimState = ANIM_NONE;
 }
 
@@ -195,7 +224,7 @@ void UnknownVsPlayer::AnimWaitForIdle() {
 void UnknownVsPlayer::AnimWaitForNext() {
     if (!mModel.Finished())
         return;
-    mModel.SetAnim(*(BCA_File *)data_ov075_0211d3a4.filePtr, 4, 0x40000000, 0x1000, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, 4, 0x40000000, 0x1000, 0);
     mAnimState = ANIM_WAIT_FOR_IDLE;
 }
 
@@ -207,7 +236,7 @@ void UnknownVsPlayer::AnimWalkSounds() {
             return;
     }
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 void UnknownVsPlayer::AnimNone() {}
@@ -239,35 +268,35 @@ void UnknownVsPlayer::MoveWaitForPoseSound() {
         mInAir = 1;
         return;
     }
-    func_02012174(mPlayerNo, 0x1c);
+    PlayCharVoice2D(mPlayerNo, 0x1c);
     mMoveState = MOVE_IDLE;
 }
 
-/* Movement state 7: pick the pose. Characters flagged in data_0209b2f0 take
+/* Movement state 7: pick the pose. Characters flagged in gVsRoundWinners take
  * the one fixed animation and go to state 8; the rest draw two bits at a
- * time from a shared random pattern (refilled from data_ov075_0211b524 when
+ * time from a shared random pattern (refilled from sPosePatterns when
  * it runs out) and go to state 9. The texture sequence starts at a
  * random frame. */
 void UnknownVsPlayer::MoveChoosePose() {
     BTP_File *textureFile;
-    if (data_ov075_0211d380 < 0) {
-        data_ov075_0211d380 =
-            data_ov075_0211b524[((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) % 6];
+    if (sPosePattern < 0) {
+        sPosePattern =
+            sPosePatterns[((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 6];
     }
-    if (data_0209b2f0[mPlayerNo] != 0) {
-        mModel.SetAnim(*(BCA_File *)data_ov075_0211d3ac.filePtr, 0, 0, 0x1000, 0);
-        textureFile = (BTP_File *)data_ov075_0211d40c.filePtr;
+    if (gVsRoundWinners[mPlayerNo] != 0) {
+        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, 0, 0x1000, 0);
+        textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_WAIT_FOR_POSE_SOUND;
     } else {
-        mModel.SetAnim(*data_ov075_0211c688[data_ov075_0211d380 & 3]->file, 0, 0, 0x1000, 0);
-        textureFile = (BTP_File *)data_ov075_0211d3dc.filePtr;
+        mModel.SetAnim(*sLosePoseAnims[sPosePattern & 3]->file, 0, 0, 0x1000, 0);
+        textureFile = (BTP_File *)sEntObjYTxSleepWaitTexSeq.filePtr;
         mMoveState = MOVE_POSE_PARTICLES;
-        data_ov075_0211d380 >>= 2;
+        sPosePattern >>= 2;
     }
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov075_0211d3c4.filePtr, *textureFile);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
     mTextureSequence.SetFile(*textureFile, 0, 0x1000, 0);
     {
-        unsigned int randomValue = RandomIntInternal(&data_0209e650.value);
+        unsigned int randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
         mTextureSequence.currFrame = (u16)((randomValue >> 16) % frameCount) << 12;
     }
@@ -282,7 +311,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
     if (mPosition.z < sVsPlayerTakeoffZ[mPlayerNo] && mInAir == 0) {
         mVertSpeed = 0x2a000;
         mInAir = 1;
-        mModel.SetAnim(*(BCA_File *)data_ov075_0211d41c.filePtr, 4, 0x40000000, 0x1000, 0);
+        mModel.SetAnim(*(BCA_File *)sEntObjJumpAnim.filePtr, 4, 0x40000000, 0x1000, 0);
         mAnimState = ANIM_NONE;
     }
 
@@ -310,7 +339,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
         if (mFellOff == 0) {
             mFellOff = 1;
             mFellOffThisFrame = 1;
-            func_02012790(0x121);
+            Sound_PlayBank2_2D(0x121);
         }
     }
 
@@ -325,7 +354,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
 void UnknownVsPlayer::MoveTurnToExit() {
     s16 angle = Vec3_HorzAngle(&mPosition, &mExitPos);
     unsigned char playerNo = mPlayerNo;
-    short step = data_ov075_0211b52c[playerNo];
+    short step = sTurnRateByPlayer[playerNo];
     if (ApproachLinear(mAngleY, angle, step)) {
         mMoveState = MOVE_AT_EXIT;
         mAnimState = ANIM_NONE;
@@ -371,7 +400,7 @@ void UnknownVsPlayer::MoveNone() {}
 void UnknownVsPlayer::StartRunOffStage() {
     mSpeed = 0;
     mVertSpeed = 0;
-    mModel.SetAnim(*(BCA_File *)data_ov075_0211d424.filePtr, 4, 0, 0x1000, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, 4, 0, 0x1000, 0);
     mMoveState = MOVE_RUN_OFF_STAGE;
     mAnimState = ANIM_SLOW_GAIT;
     mInAir = 0;
@@ -385,8 +414,8 @@ int UnknownVsPlayer::IsAtExit() {
 /* Send the figure toward the exit at x = exitX after a short random wait
  * (movement state 2). */
 void UnknownVsPlayer::GoToExit(int exitX) {
-    mModel.SetAnim(*(BCA_File *)data_ov075_0211d384.filePtr, 8, 0x40000000, 0x1000, 0);
-    mWaitTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) + 30) & 15;
+    mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, 8, 0x40000000, 0x1000, 0);
+    mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + 30) & 15;
     mExitPos.x = exitX;
     mExitPos.y = 0;
     mExitPos.z = -0x3e8000;
@@ -396,7 +425,7 @@ void UnknownVsPlayer::GoToExit(int exitX) {
 
 /* The selected figure's one-shot, followed by animation state 3. */
 int UnknownVsPlayer::PlaySelectAnim() {
-    mModel.SetAnim(*(BCA_File *)data_ov075_0211d3a4.filePtr, 8, 0x40000000, 0x1000, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, 8, 0x40000000, 0x1000, 0);
     mAnimState = ANIM_WAIT_FOR_IDLE;
     return 3;
 }
@@ -412,7 +441,7 @@ void UnknownVsPlayer::WalkToSlot(int targetX) {
         mSpeed = -0x8000;
     mMoveState = MOVE_TO_SLOT;
     mAnimState = ANIM_WALK_SOUNDS;
-    mModel.SetAnim(*(BCA_File *)data_ov075_0211d42c.filePtr, 4, 0, 0x1000, 0);
+    mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, 0, 0x1000, 0);
     mModel.speed = 0x1000;
 }
 
@@ -424,7 +453,7 @@ int UnknownVsPlayer::IsIdle() {
 /* Go idle in the player's own standing animation. */
 int UnknownVsPlayer::StartIdle() {
     unsigned char playerNo = mPlayerNo;
-    mModel.SetAnim(*data_ov075_0211c678[playerNo]->file, 4, 0, 0x1000, 0);
+    mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 4, 0, 0x1000, 0);
     mModel.speed = 0x1000;
     mMoveState = MOVE_IDLE;
     mAnimState = ANIM_NONE;
@@ -481,9 +510,9 @@ void UnknownVsPlayer::Render() {
     BMD_File *file;
     BMD_Material *mat;
 
-    mModel.func_020167a4();
+    mModel.UpdateBonesOnly();
     RestoreBoneTranslations();
-    mModel.data.func_0204531c(mModel.blendWeight);
+    mModel.data.BlendBones(mModel.blendWeight);
 
     {
         ModelComponents *components = &mModel.data;
@@ -538,26 +567,26 @@ void UnknownVsPlayer::Behavior() {
 int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
     BTP_File *textureFile;
 
-    mModel.SetFile((BMD_File *)data_ov075_0211d404.filePtr, 1, 1);
+    mModel.SetFile((BMD_File *)sEntObjYoshiModel.filePtr, 1, 1);
     mMaterialColor = mModel.data.materials->texImageParam + (playerNo << 1);
-    mAnimation.SetFile((BMD_File *)data_ov075_0211d3c4.filePtr, 1, 1);
-    mAnimation.SetAnim((BCA_File *)data_ov075_0211d414.filePtr, 0, 0x1000, 0);
+    mAnimation.SetFile((BMD_File *)sEntObjYoshiHeadModel.filePtr, 1, 1);
+    mAnimation.SetAnim((BCA_File *)sEntObjYHeadEatAnim.filePtr, 0, 0x1000, 0);
 
     if (kind == 0 || kind == 2) {
-        mModel.SetAnim(*data_ov075_0211c678[playerNo]->file, 0, 0, 0x1000, 0);
-        textureFile = (BTP_File *)data_ov075_0211d40c.filePtr;
+        mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, 0, 0, 0x1000, 0);
+        textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_IDLE;
     } else {
-        mModel.SetAnim(*(BCA_File *)data_ov075_0211d3ac.filePtr, 0, 0, 0x1000, 0);
-        textureFile = (BTP_File *)data_ov075_0211d40c.filePtr;
+        mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, 0, 0x1000, 0);
+        textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_CHOOSE_POSE;
     }
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov075_0211d3c4.filePtr, *textureFile);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
     mTextureSequence.SetFile(*textureFile, 0, 0x1000, 0);
 
     {
-        unsigned randomValue = RandomIntInternal(&data_0209e650.value);
+        unsigned randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
         mTextureSequence.currFrame = (((randomValue >> 16) % (unsigned)frameCount) << 16) >> 4;
     }
@@ -581,7 +610,7 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
  * camera follows: player 2, else 1, else 3, else 0. */
 void dEntObj_c::SendPlayersToExits() {
     int i;
-    unsigned char *present = data_0209fc5c;
+    unsigned char *present = gSessionSlotPresent;
     UnknownVsPlayer *player = mPlayers;
     for (i = 0; i < 4; i++) {
         if (*present != 0) {
@@ -592,11 +621,11 @@ void dEntObj_c::SendPlayersToExits() {
         player++;
     }
 
-    if (data_0209fc5c[2] != 0)
+    if (gSessionSlotPresent[2] != 0)
         mFocusedPlayer = 2;
-    else if (data_0209fc5c[1] != 0)
+    else if (gSessionSlotPresent[1] != 0)
         mFocusedPlayer = 1;
-    else if (data_0209fc5c[3] != 0)
+    else if (gSessionSlotPresent[3] != 0)
         mFocusedPlayer = 3;
     else
         mFocusedPlayer = 0;
@@ -605,7 +634,7 @@ void dEntObj_c::SendPlayersToExits() {
 }
 
 /* Stop the selection animation and return the chosen figure to idle. */
-void dEntObj_c::func_ov075_0211505c() {
+void dEntObj_c::StopSelectAnim() {
     int localPlayer;
     if (mAnimActive == 0)
         return;
@@ -617,7 +646,7 @@ void dEntObj_c::func_ov075_0211505c() {
 /* Once every figure is idle, play the selection one-shot on player
  * playerNo's figure (if it is this console's player) and put the selection
  * model over it. Returns 0 while any figure is still moving. */
-int dEntObj_c::func_ov075_02115098(int playerNo) {
+int dEntObj_c::PlaySelectAnimWhenIdle(int playerNo) {
     if (mAnimActive != 0)
         return 1;
     int i;
@@ -638,7 +667,7 @@ int dEntObj_c::func_ov075_02115098(int playerNo) {
 
 /* Walk every figure to its slot for the current player count, and play the
  * join or leave sound when the count changed. */
-void dEntObj_c::func_ov075_02115134() {
+void dEntObj_c::WalkPlayersToSlots() {
     s32 i;
     UnknownVsPlayer *player = mPlayers;
     u8 playerCount, previousCount;
@@ -646,12 +675,12 @@ void dEntObj_c::func_ov075_02115134() {
         player->WalkToSlot(GetStandingX(i));
         player++;
     }
-    playerCount = data_0209fc50;
+    playerCount = gSessionPlayerCount;
     previousCount = mPlayerCount;
     if (previousCount > playerCount)
-        func_02012790(0x12a);
+        Sound_PlayBank2_2D(0x12a);
     else if (previousCount < playerCount)
-        func_02012790(0x129);
+        Sound_PlayBank2_2D(0x129);
     mPlayerCount = playerCount;
 }
 
@@ -674,13 +703,13 @@ void dEntObj_c::SetMarkerPosition(int playerNo) {
  * count. The column-map byte is widened unsigned, unlike the standing table
  * lookup below, and the negative check never fires. */
 int dEntObj_c::GetExitX(int playerNo) {
-    unsigned int count = data_0209fc50;
+    unsigned int count = gSessionPlayerCount;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = (unsigned char)data_0209fc64[playerNo];
+        playerNo = (unsigned char)gSessionSlotRank[playerNo];
         if (playerNo < 0)
             playerNo = 3;
     }
@@ -691,13 +720,13 @@ int dEntObj_c::GetExitX(int playerNo) {
 /* The standing x for player slot playerNo, laid out the same way as the
  * exit table above. Here the signed column-map value -1 selects column 3. */
 int dEntObj_c::GetStandingX(int playerNo) {
-    u32 count = data_0209fc50;
+    u32 count = gSessionPlayerCount;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = data_0209fc64[playerNo];
+        playerNo = gSessionSlotRank[playerNo];
         if (playerNo < 0)
             playerNo = 3;
     }
@@ -709,44 +738,46 @@ void dEntObj_c::SetCamera() {
     Matrix4x3 view;
     G3i_PerspectiveW_(data_02082614[10], data_02082614[11], 0x1555, 0x1000, 0x1388000, 0x1000, true,
                       0);
-    G3i_LookAt_(&mCamPos, &data_ov075_0211c660, &mCamTarget, true, &view);
+    G3i_LookAt_(&mCamPos, &sEntObjCameraUp, &mCamTarget, true, &view);
     CopyToViewMat(&view);
     gClipper.Func_020156DC(0x1555, 0x105b, 0x1000, 0x1388000);
 }
 
+/* Releases the models and animations InitResources loaded. */
 int dEntObj_c::CleanupResources() {
     CleanCommonModelDataArr();
-    data_ov075_0211d404.Release();
-    data_ov075_0211d3c4.Release();
-    data_ov075_0211d414.Release();
-    if (param1 != 1) {
-        data_ov075_0211d394.Release();
-        data_ov075_0211d3cc.Release();
-        data_ov075_0211d39c.Release();
-        data_ov075_0211d3d4.Release();
-        data_ov075_0211d3a4.Release();
-        data_ov075_0211d3ec.Release();
-        data_ov075_0211d384.Release();
-        data_ov075_0211d424.Release();
-        data_ov075_0211d42c.Release();
-        data_ov075_0211d41c.Release();
+    sEntObjYoshiModel.Release();
+    sEntObjYoshiHeadModel.Release();
+    sEntObjYHeadEatAnim.Release();
+    if (param1 != ENT_OBJ_RESULTS) {
+        sEntObjYVsWait1PAnim.Release();
+        sEntObjYVsWait2PAnim.Release();
+        sEntObjYVsWait3PAnim.Release();
+        sEntObjYVsWait4PAnim.Release();
+        sEntObjYVsHandUpAnim.Release();
+        sEntObjYVsHandupWaitAnim.Release();
+        sEntObjYWaitAnim.Release();
+        sEntObjYWalkAnim.Release();
+        sEntObjYRunAnim.Release();
+        sEntObjJumpAnim.Release();
     } else {
-        data_ov075_0211d3ac.Release();
-        data_ov075_0211d3b4.Release();
-        data_ov075_0211d3f4.Release();
-        data_ov075_0211d38c.Release();
-        data_ov075_0211d3dc.Release();
+        sEntObjYVsWinWaitAnim.Release();
+        sEntObjYVsLoseAAnim.Release();
+        sEntObjYVsLoseBAnim.Release();
+        sEntObjYVsLoseCAnim.Release();
+        sEntObjYTxSleepWaitTexSeq.Release();
     }
-    data_ov075_0211d40c.Release();
-    data_ov075_0211d3fc.Release();
-    if (param1 != 1) {
-        data_ov075_0211d3bc.Release();
-        data_ov075_0211d3e4.Release();
+    sEntObjYTxWaitTexSeq.Release();
+    sE3StartMapR00Model.Release();
+    if (param1 != ENT_OBJ_RESULTS) {
+        sArrowModel.Release();
+        sArrowAnim.Release();
     }
     mMesh.Destroy();
     return 1;
 }
 
+/* Draws the stage model, shadows, particles, the four figures and the arrow. */
 int dEntObj_c::Render() {
     mModel.Render(0);
     dExtShadowModel_c::RenderAll();
@@ -766,6 +797,8 @@ int dEntObj_c::Render() {
     return 1;
 }
 
+/* Per frame: moves the four figures, puts back those that fell off, and notes when
+ * all have reached the exits. */
 int dEntObj_c::Behavior() {
     if (mSuspended == 0) {
         int i;
@@ -783,7 +816,7 @@ int dEntObj_c::Behavior() {
                 position.z = playerPosition->z;
                 mMesh.TouchAt(&position);
             }
-            if (data_0209fc5c[i]) {
+            if (gSessionSlotPresent[i]) {
                 if (player->IsAtExit() == 0)
                     allAtExit = 0;
             }
@@ -791,7 +824,7 @@ int dEntObj_c::Behavior() {
 
         if (mState == STATE_WAIT_FOR_EXIT && allAtExit != 0) {
             for (int j = 0; j < 4; j++) {
-                if (data_0209fc5c[j])
+                if (gSessionSlotPresent[j])
                     mPlayers[j].StartRunOffStage();
             }
             mState = STATE_RUN_OFF_STAGE;
@@ -810,55 +843,57 @@ int dEntObj_c::Behavior() {
     return 1;
 }
 
+/* Loads the entry stage model, the arrow (not on the results screen) and the Yoshi
+ * models and animations, then places the four figures. */
 int dEntObj_c::InitResources() {
     int i;
     int kind;
     UnknownVsPlayer *player;
 
     InitialiseVramGlobals();
-    dExtSimpleModel_c::LoadFile(data_ov075_0211d3fc);
-    if (param1 != 1) {
-        dExtSimpleModel_c::LoadFile(data_ov075_0211d3bc);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3e4);
+    dExtSimpleModel_c::LoadFile(sE3StartMapR00Model);
+    if (param1 != ENT_OBJ_RESULTS) {
+        dExtSimpleModel_c::LoadFile(sArrowModel);
+        dExtFrameCtrl_c::LoadFile(sArrowAnim);
     }
-    dExtSimpleModel_c::LoadFile(data_ov075_0211d404);
-    dExtSimpleModel_c::LoadFile(data_ov075_0211d3c4);
-    dExtFrameCtrl_c::LoadFile(data_ov075_0211d414);
+    dExtSimpleModel_c::LoadFile(sEntObjYoshiModel);
+    dExtSimpleModel_c::LoadFile(sEntObjYoshiHeadModel);
+    dExtFrameCtrl_c::LoadFile(sEntObjYHeadEatAnim);
 
-    if (param1 != 1) {
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d394);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3cc);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d39c);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3d4);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3a4);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3ec);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d384);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d424);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d42c);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d41c);
+    if (param1 != ENT_OBJ_RESULTS) {
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait1PAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait2PAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait3PAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsWait4PAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsHandUpAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsHandupWaitAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYWaitAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYWalkAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYRunAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjJumpAnim);
     } else {
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3ac);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3b4);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3f4);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d38c);
-        dExtAnmTexPat_c::LoadFile(data_ov075_0211d3dc);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsWinWaitAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsLoseAAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsLoseBAnim);
+        dExtFrameCtrl_c::LoadFile(sEntObjYVsLoseCAnim);
+        dExtAnmTexPat_c::LoadFile(sEntObjYTxSleepWaitTexSeq);
     }
 
-    dExtAnmTexPat_c::LoadFile(data_ov075_0211d40c);
+    dExtAnmTexPat_c::LoadFile(sEntObjYTxWaitTexSeq);
 
     G3X_SetFog(false, 0, 2, 0x1000);
     dExtShadowModel_c::CleanAll();
 
-    mModel.SetFile((BMD_File *)data_ov075_0211d3fc.filePtr, 1, -1);
+    mModel.SetFile((BMD_File *)sE3StartMapR00Model.filePtr, 1, -1);
 
-    func_0203c178(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
+    MTX_Scale43_Veneer(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
     /* 0x888 is +0x1c inside the dExtSimpleModel_c at 0x86c -- its mat4x3. The cartridge's own
        ~dEntObj_c proves the extent; see tools/dtor_members.py. */
     mModel.mat4x3 = gScratchMtx;
 
-    if (param1 != 1) {
-        mAnmModel.SetFile((BMD_File *)data_ov075_0211d3bc.filePtr, 1, -1);
-        mAnmModel.SetAnim((BCA_File *)data_ov075_0211d3e4.filePtr, 0, 0x1000, 0);
+    if (param1 != ENT_OBJ_RESULTS) {
+        mAnmModel.SetFile((BMD_File *)sArrowModel.filePtr, 1, -1);
+        mAnmModel.SetAnim((BCA_File *)sArrowAnim.filePtr, 0, 0x1000, 0);
     }
 
     mMesh.Init(&data_ov075_0211c654, 0);
@@ -875,12 +910,12 @@ int dEntObj_c::InitResources() {
         player++;
     } while (i < 4);
 
-    data_ov075_0211d380 = -1;
+    sPosePattern = -1;
     mAnimActive = 0;
 
-    if (param1 == 2) {
+    if (param1 == ENT_OBJ_COURSE_SELECT) {
         int localPlayer = GetLocalPlayerId();
-        func_ov075_02115098(localPlayer);
+        PlaySelectAnimWhenIdle(localPlayer);
     }
 
     mCamTarget.x = 0;
@@ -895,7 +930,7 @@ int dEntObj_c::InitResources() {
     mSuspended = 0;
     mState = STATE_IDLE;
     mFocusedPlayer = 0;
-    mPlayerCount = data_0209fc50;
+    mPlayerCount = gSessionPlayerCount;
     if (mPlayerCount < 1)
         mPlayerCount = 1;
 
@@ -903,7 +938,7 @@ int dEntObj_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 0x021159f4 dEntObj_c_classInit                                             */
+/* dEntObj_c_classInit                                             */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves dEntObj_c through RTTI,
  * allocation size, vtable identity, and the ENTRY_OBJECT registry profile;
@@ -916,34 +951,34 @@ dEntObj_c *dEntObj_c_classInit(void) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 0x02115a88 _ZN15UnknownVsPlayerC1Ev                                        */
+/* _ZN15UnknownVsPlayerC1Ev                                        */
 /* -------------------------------------------------------------------------- */
 UnknownVsPlayer::UnknownVsPlayer() {}
 /* The twenty-two file-scope resource handles, in retail initializer order:
    four model files, sixteen animation files, then two texture-sequence
    files. */
-ModelFile data_ov075_0211d3fc(0x9c05);
-ModelFile data_ov075_0211d3bc(0x8417);
-AnimFile data_ov075_0211d3e4(0x8416);
-ModelFile data_ov075_0211d404(0x80c4);
-ModelFile data_ov075_0211d3c4(0x80c2);
-AnimFile data_ov075_0211d414(0x8043);
-AnimFile data_ov075_0211d394(0x841e);
-AnimFile data_ov075_0211d3cc(0x8420);
-AnimFile data_ov075_0211d39c(0x8422);
-AnimFile data_ov075_0211d3d4(0x8424);
-AnimFile data_ov075_0211d3a4(0x8419);
-AnimFile data_ov075_0211d3ec(0x841a);
-AnimFile data_ov075_0211d3ac(0x8426);
-AnimFile data_ov075_0211d3b4(0x841b);
-AnimFile data_ov075_0211d3f4(0x841c);
-AnimFile data_ov075_0211d38c(0x841d);
-AnimFile data_ov075_0211d384(0x8050);
-AnimFile data_ov075_0211d424(0x8051);
-AnimFile data_ov075_0211d42c(0x8048);
-AnimFile data_ov075_0211d41c(0x8078);
-TexSeqFile data_ov075_0211d40c(0x804f);
-TexSeqFile data_ov075_0211d3dc(0x804e);
+ModelFile sE3StartMapR00Model(FILE_E3_START_MAP_R00_BMD);
+ModelFile sArrowModel(FILE_ARROW_BMD);
+AnimFile sArrowAnim(FILE_ARROW_BCA);
+ModelFile sEntObjYoshiModel(FILE_YOSHI_MODEL_BMD);
+ModelFile sEntObjYoshiHeadModel(FILE_YOSHI_HEAD_BMD);
+AnimFile sEntObjYHeadEatAnim(FILE_Y_HEAD_EAT_BCA);
+AnimFile sEntObjYVsWait1PAnim(FILE_Y_VS_WAIT_1P_BCA);
+AnimFile sEntObjYVsWait2PAnim(FILE_Y_VS_WAIT_2P_BCA);
+AnimFile sEntObjYVsWait3PAnim(FILE_Y_VS_WAIT_3P_BCA);
+AnimFile sEntObjYVsWait4PAnim(FILE_Y_VS_WAIT_4P_BCA);
+AnimFile sEntObjYVsHandUpAnim(FILE_Y_VS_HAND_UP_BCA);
+AnimFile sEntObjYVsHandupWaitAnim(FILE_Y_VS_HANDUP_WAIT_BCA);
+AnimFile sEntObjYVsWinWaitAnim(FILE_Y_VS_WIN_WAIT_BCA);
+AnimFile sEntObjYVsLoseAAnim(FILE_Y_VS_LOSE_A_BCA);
+AnimFile sEntObjYVsLoseBAnim(FILE_Y_VS_LOSE_B_BCA);
+AnimFile sEntObjYVsLoseCAnim(FILE_Y_VS_LOSE_C_BCA);
+AnimFile sEntObjYWaitAnim(FILE_Y_WAIT_BCA);
+AnimFile sEntObjYWalkAnim(FILE_Y_WALK_BCA);
+AnimFile sEntObjYRunAnim(FILE_Y_RUN_BCA);
+AnimFile sEntObjJumpAnim(FILE_JUMP_BCA);
+TexSeqFile sEntObjYTxWaitTexSeq(FILE_Y_TX_WAIT_BTP);
+TexSeqFile sEntObjYTxSleepWaitTexSeq(FILE_Y_TX_SLEEP_WAIT_BTP);
 
 /* The entry-stage object's base profile: the factory, then the same priority
    in both halfwords. */
@@ -975,23 +1010,23 @@ extern "C" UnknownVsPlayerStateRow sVsPlayerAnimStates[6] = {
     {&UnknownVsPlayer::AnimSlowGait},    {&UnknownVsPlayer::AnimFastGait},
 };
 
-const unsigned char data_ov075_0211b524[8] = {70, 137, 18, 152, 33, 100, 0, 0};
-short data_ov075_0211b52c[4] = {0x1000, 0x0c00, 0x0a00, 0x0e00};
-EntAnimSlot *data_ov075_0211c678[4] = {
-    (EntAnimSlot *)&data_ov075_0211d394,
-    (EntAnimSlot *)&data_ov075_0211d3cc,
-    (EntAnimSlot *)&data_ov075_0211d39c,
-    (EntAnimSlot *)&data_ov075_0211d3d4,
+const unsigned char sPosePatterns[8] = {70, 137, 18, 152, 33, 100, 0, 0};
+short sTurnRateByPlayer[4] = {0x1000, 0x0c00, 0x0a00, 0x0e00};
+EntAnimSlot *sWaitAnimsByPlayer[4] = {
+    (EntAnimSlot *)&sEntObjYVsWait1PAnim,
+    (EntAnimSlot *)&sEntObjYVsWait2PAnim,
+    (EntAnimSlot *)&sEntObjYVsWait3PAnim,
+    (EntAnimSlot *)&sEntObjYVsWait4PAnim,
 };
-EntAnimSlot *data_ov075_0211c688[4] = {
-    (EntAnimSlot *)&data_ov075_0211d3b4,
-    (EntAnimSlot *)&data_ov075_0211d3f4,
-    (EntAnimSlot *)&data_ov075_0211d38c,
+EntAnimSlot *sLosePoseAnims[4] = {
+    (EntAnimSlot *)&sEntObjYVsLoseAAnim,
+    (EntAnimSlot *)&sEntObjYVsLoseBAnim,
+    (EntAnimSlot *)&sEntObjYVsLoseCAnim,
     0,
 };
 
 /* Animation-sequence selector. -1 asks the next Update to pick a fresh pattern
  * index; otherwise StatePose uses it to choose a handle from
- * data_ov075_0211c688 and shifts it right by two. Zero-filled storage, so it
+ * sLosePoseAnims and shifts it right by two. Zero-filled storage, so it
  * sits in .bss immediately ahead of the animation file handles. */
-int data_ov075_0211d380;
+int sPosePattern;

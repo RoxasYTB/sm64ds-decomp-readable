@@ -7,7 +7,7 @@
  * library (see math/MtxStack.h): the short and byte timers at
  * 0x0203adbc..0x0203add4, the linear and angle steppers at
  * 0x0203adec..0x0203b0e8, and the Vector3 distance/angle helpers (with the
- * random seed step at 0x0203b990) at 0x0203b770..0x0203d170. One run of the
+ * random seed step). One run of the
  * ROM, most likely one library file, in the place EAD's GameCube code keeps
  * cLib_calcTimer, cLib_chaseS, cLib_addCalcAngleS2 and cLib_targetAngleY.
  *
@@ -72,9 +72,9 @@ int Vec3_HorzDist(const Vector3 *, const Vector3 *);
 
 /* Rotate v in place about the X, Y and Z axes by angle, with the table sine
    and cosine at angle >> 4; the axis component is kept. */
-void func_0203cd80(Vector3 *, short);
-void func_0203ccd4(Vector3 *, short);
-void func_0203cc28(Vector3 *, int);
+void Vec3_RotateX(Vector3 *, short);
+void Vec3_RotateY(Vector3 *, short);
+void Vec3_RotateZ(Vector3 *, int);
 
 /* The in-place normalizer: 0 when the vector was too short. */
 int NormalizeVec3IfNonZero(Vector3 *);

@@ -2,7 +2,7 @@
 /**
  * daObjCloset_c -- the rec-room cupboard (PL_CLOSET, actor 182), ov058.
  *
- * daObjCloset_c_classInit (0x02111688..0x021116e4, historical alias
+ * daObjCloset_c_classInit (historical alias
  * RecRoomCupboard_Spawn) is a reconstructed name (RTTI daObjCloset_c, the
  * sole PL_CLOSET registry profile); retail does not store it. It hand-called
  * fBase_c::operator new(0x21c) + the inherited dActor_c ctor + this class's
@@ -13,9 +13,9 @@
  * With nobody talking, Behavior offers talk to a colliding PLAYER (actor
  * 0xbf) standing within a quarter turn of the cupboard's front. With a
  * talker, it turns them to face the cupboard, then runs message 0xb09.
- * data_0209d684 picks the ending: 1 waits out the talk (jingle 0x98),
+ * gMsgChoiceResult picks the ending: 1 waits out the talk (jingle 0x98),
  * 2 puts up the saving banner (jingle 0x97, text 0x295), and anything
- * else opens the minigame menu while data_0209d660 is clear.
+ * else opens the minigame menu while gMsgBoxOpen is clear.
  *
  * InitResources plants all five cylinders on the actor (radius 110.0,
  * height 140.0, flags 0x4800002). Behavior spreads them every frame,
@@ -29,9 +29,9 @@
  *   FX_CosIdx re-read mAngle.y, as the ROM does.
  * - Behavior: the player's and the touching actor's positions are copied
  *   through a `const Vector3 &`; a direct `= actor->mPos` is a word short.
- * - Behavior: the jingles call func_02012790 (Sound.h), the ROM's wrapper
+ * - Behavior: the jingles call Sound_PlayBank2_2D (Sound.h), the ROM's wrapper
  *   for Sound::Play2D(2, id). Calling Play2D directly is 0x3e8 and
- *   relocates to _ZN5Sound6Play2DEjj, not 0x02012790.
+ * relocates to _ZN5Sound6Play2DEjj, not.
  */
 
 #include "daObjCloset_c.h"
@@ -69,8 +69,8 @@ int AngleDiff(int a, int b);
 }
 void StartMinigameMenu(unsigned char returnToRecRoom);
 
-extern u8 data_0209d684;
-extern u8 data_0209d660;
+extern u8 gMsgChoiceResult;
+extern u8 gMsgBoxOpen;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -120,11 +120,11 @@ s32 daObjCloset_c::Behavior() {
             /* The message is up. Wait. */
             break;
         default: {
-            u8 result = data_0209d684;
+            u8 result = gMsgChoiceResult;
             if (mMessageID == kMenuMessage) {
                 if (result == kResultFinish) {
                     if (mSoundStarted == 0) {
-                        func_02012790(kMenuJingle);
+                        Sound_PlayBank2_2D(kMenuJingle);
                         mSoundStarted = 1;
                     }
                     if (target->HasFinishedTalking() != 0) {
@@ -134,11 +134,11 @@ s32 daObjCloset_c::Behavior() {
                     }
                 } else if (result == kResultSaving) {
                     if (mSoundStarted == 0) {
-                        func_02012790(kSaveJingle);
+                        Sound_PlayBank2_2D(kSaveJingle);
                         mSoundStarted = 1;
                     }
                     Message::DisplaySaving(kSavingMessage);
-                } else if (data_0209d660 == 0) {
+                } else if (gMsgBoxOpen == 0) {
                     StartMinigameMenu(1);
                     mTalkingPlayer = 0;
                     mSoundStarted = 0;

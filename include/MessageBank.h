@@ -5,7 +5,7 @@
 
 /* The BMG-family message bank, as the five western msg_data_*.bin carry it.
  *
- * WHAT THE ROM PINS. Message::SetTextGlobals (0x0201cb2c) does all of the
+ * WHAT THE ROM PINS. Message::SetTextGlobals does all of the
  * offset arithmetic this file encodes, and only this:
  *
  *   info    = base + 0x20                 -> the header is 0x20 bytes

@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ll_sdiv at 0x01ffaa34 (ITCM) -- signed 64-bit divide, the runtime helper behind `/`
+// _ll_sdiv (ITCM) -- signed 64-bit divide, the runtime helper behind `/`
 // and `%` on `long long`. Arguments arrive in r0:r1 and r2:r3 and both the quotient and
 // the remainder come back, which no C signature can express; like the rest of the block
 // it was assembly in the toolchain's own runtime.

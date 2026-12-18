@@ -149,30 +149,30 @@
       "symbol": "@132",
       "address": "0x02108b5c",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dd30; content relocates to _ZN19daObjBlockItemTag_c17SpawnMegaMushroomEv"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sBlockItemTagActions; content relocates to _ZN19daObjBlockItemTag_c17SpawnMegaMushroomEv"
     },
     {
       "symbol": "@134",
       "address": "0x02108b64",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dd30; content relocates to _ZN19daObjBlockItemTag_c15SpawnSilverStarEv"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sBlockItemTagActions; content relocates to _ZN19daObjBlockItemTag_c15SpawnSilverStarEv"
     },
     {
       "symbol": "@131",
       "address": "0x02108b6c",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dd30; content relocates to _ZN19daObjBlockItemTag_c18SpawnOneUpMushroomEv"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sBlockItemTagActions; content relocates to _ZN19daObjBlockItemTag_c18SpawnOneUpMushroomEv"
     },
     {
       "symbol": "@133",
       "address": "0x02108b74",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dd30; content relocates to _ZN19daObjBlockItemTag_c15SpawnKoopaShellEv"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sBlockItemTagActions; content relocates to _ZN19daObjBlockItemTag_c15SpawnKoopaShellEv"
     }
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210dd30",
+      "symbol": "sBlockItemTagActions",
       "address": "0x0210dd30",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -613,7 +613,7 @@
       "source": "0x02100ec0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dd30",
+      "symbol": "sBlockItemTagActions",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dd30"
@@ -669,7 +669,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov002_020ff090",
+      "symbol": "sBlockItemTagSpawnHeights",
       "address": "0x020ff090",
       "size": "0x10",
       "binding": "STB_GLOBAL",

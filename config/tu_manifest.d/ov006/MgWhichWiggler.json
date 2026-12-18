@@ -44,10 +44,10 @@
     {
       "symbol": "_ZN7Vector2C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d738",
+      "canonical_symbol": "Vector2_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d738",
-      "reason": "Wiggler's inline constructor (emitted here at 0x020ede80) builds Vector2 seg[5] at +0x18 (stride 8) through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c; ov006/dScMgBSC_c does the same for Vector2)."
+      "reason": "Wiggler's inline constructor (emitted here at 0x020ede80) builds Vector2 seg[5] at +0x18 (stride 8) through __cxa_vec_ctor with Vector2_EmptyConstructor as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c; ov006/dScMgBSC_c does the same for Vector2)."
     },
     {
       "symbol": "_ZN7Vector2D1Ev",

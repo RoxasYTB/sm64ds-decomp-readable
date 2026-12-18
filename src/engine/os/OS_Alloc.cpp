@@ -6,7 +6,7 @@
  * DLExtract, DLInsert, OS_AllocFromHeap and OS_FreeToHeap. pret leaves out
  * OS_InitAlloc, which comes after them in the SDK's file; 0x02059040 is it by
  * body. mwccarm defers the bodies and emits them in reverse, so the ROM runs
- * bottom-up: OS_InitAlloc at 0x02059040, DLAddFront at 0x0205938c. The SDK's
+ * bottom-up: OS_InitAlloc, DLAddFront. The SDK's
  * other heap functions (OS_CreateHeap, OS_SetCurrentHeap, ...) are not called
  * and were dropped by the linker.
  */

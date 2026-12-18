@@ -1,5 +1,5 @@
 /* GXS -- 2D VRAM uploads (the Nitro SDK's gx_load2d.c).
- * Owns .text 0x02055dec..0x020568cc: the VRAM load family -- BG character and
+ * Owns .text: the VRAM load family -- BG character and
  * screen loads, the OBJ/OAM/palette loads, and the extended-palette banked
  * upload family (GXS_EndLoadOBJExtPltt .. GXS_BeginLoadBGExtPltt). The file
  * holds both engines' loaders, GX_ and GXS_ alike, under pret's names

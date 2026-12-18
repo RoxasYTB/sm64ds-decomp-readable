@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_message_window -- ov007 unit 0x020b797c..0x020b8f50: 27 functions, .text only.
+/* dsmt_message_window -- ov007 unit: 27 functions, .text only.
  *
  * The title menu's message window and its text renderer. ov007 is the title
  * and file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it
@@ -17,7 +17,7 @@
  * centred or right-aligned, MenuText_DrawNumber draws a number of up to
  * three digits and MenuText_DrawSlotHeading a slot heading.
  * MenuText_MessageIDToIndex maps a message id to the bank's message index
- * through the arm9 range table at data_0208eeec. MenuText_Init binds the
+ * through the arm9 range table at sObjectMessageRanges. MenuText_Init binds the
  * bank, the glyph sheet and the planes and lays out the three BG screens
  * (gMenuTextSourceScreen / 02103f98 / 02104598, which MenuText_GetSourceScreen
  * / GetSubScreen / GetMainScreen hand out); MenuText_LoadFontPalette loads
@@ -34,7 +34,7 @@
  * MenuText_ScrollRecordBoard scrolls the record board through planes 0 and 1.
  *
  * Edges. The bss block 0x02103458..0x02103488 and the screens 0x02103998,
- * 0x02103f98 and 0x02104598, the .data words 0x02102dd8..0x02102ef8 and the
+ * 0x02103f98 and 0x02104598, the .data words and the
  * .rodata tables 0x020d7a34..0x020d7b04 are referenced by functions in
  * 0x020b797c..0x020b8ec0 and by nothing else in the overlay. The previous
  * function, MenuEffect_AllocTextureVram, ends dsmt_menu_effect (bss
@@ -81,14 +81,14 @@ typedef struct Ov007MessageWindow {
 
 typedef char Ov007MessageWindow_size_must_be_0x1c[sizeof(Ov007MessageWindow) == 0x1c ? 1 : -1];
 
-/* The range table at data_0208eeec: message ids from firstId on map to
+/* The range table at sObjectMessageRanges: message ids from firstId on map to
  * message indices from firstIndex on. A firstId of 0x1f40 or more ends it. */
 typedef struct Ov007MessageRange {
     u16 firstId;
     u16 firstIndex;
 } Ov007MessageRange;
 
-extern Ov007MessageRange data_0208eeec[];
+extern Ov007MessageRange sObjectMessageRanges[];
 
 extern s32 gMenuTextColor;                /* text colour: gTextColorMasks index */
 extern Ov007MessageWindow gMessageWindow; /* the window */
@@ -143,13 +143,13 @@ static inline int GlyphWidth(int glyph) {
 int MenuText_MessageIDToIndex(int id) {
     int i = 0;
     for (;;) {
-        int first = data_0208eeec[i].firstId;
-        int next = data_0208eeec[i + 1].firstId;
+        int first = sObjectMessageRanges[i].firstId;
+        int next = sObjectMessageRanges[i + 1].firstId;
         if (first <= id && id < next) {
-            return data_0208eeec[i].firstIndex + (id - first);
+            return sObjectMessageRanges[i].firstIndex + (id - first);
         }
         if (next >= 0x1f40) {
-            return data_0208eeec[i + 1].firstIndex + (id - next);
+            return sObjectMessageRanges[i + 1].firstIndex + (id - next);
         }
         i++;
     }
@@ -528,7 +528,7 @@ extern "C" void *MenuText_GetSourceScreen(void) {
     return gMenuTextSourceScreen;
 }
 
-/* Draws the record board of save slot `slot` into plane 2 (ov007 0x020b8188,
+/* Draws the record board of save slot `slot` into plane 2 (ov007,
  * 0x360 bytes). Line 0 prints the slot heading and the slot's star count;
  * line 1 prints one of two headings by `alt`; line 0x11 prints the level-0x1d
  * star count. Lines 2..0x10 print one course each: its other-star count

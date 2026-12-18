@@ -1,22 +1,21 @@
 //cpp
 /* leftovers:
- * func_020147bc keeps its address name: a print helper shared with
- * nds_print.c and nds_printt.cpp, which keep their own declarations and call
- * sites.
- * data_0208e500 keeps its address name: ROM data resolved from
- * config/arm9/symbols.txt, defined by no TU.
+ * PutPrintGlyph is a print helper shared with nds_print.c and
+ * nds_printt.cpp, which keep their own declarations and call sites.
+ * sPrintGlyphTileBase is ROM data resolved from config/arm9/symbols.txt,
+ * defined by no TU.
  */
-/* Positional collision cylinders (arm9 .text 0x020147bc..0x0201489c):
+/* Positional collision cylinders:
  * dCcPos_c, the dCc_c leaf that carries its own position -- a fixed
  * cylinder, not bound to an actor, which is why GetOwnerID is a constant
  * 0 and GetPos returns the member at +0x30.
  * mwccarm emits .text in reverse source order, so the definitions below
  * run ROM-descending.
  *
- * ~dCcPos_c() is the key function: the vtable _ZTV8dCcPos_c (0x0208e6bc)
+ * ~dCcPos_c() is the key function: the vtable _ZTV8dCcPos_c
  * emits from this TU with slots [D1 0x02014854, D0 0x02014828, GetPos
  * 0x02014820, GetOwnerID 0x02014818]. The class's RTTI records exist in
- * the cartridge -- _ZTS8dCcPos_c at 0x0208e674 and _ZTI8dCcPos_c at
+ * the cartridge -- _ZTS8dCcPos_c and _ZTI8dCcPos_c at
  * 0x0208e68c, a __si_class_type_info on dCc_c -- so the records
  * externalize as deadstrip-data at their configured homes; C2 and D2 are
  * the homeless variants, licensed compiler-only.
@@ -26,7 +25,7 @@
 extern "C" {
 /* local extern: ROM data no TU defines and no header declares -- the
    font-base halfword the absorbed print helper below adds the glyph index to. */
-extern unsigned short data_0208e500;
+extern unsigned short sPrintGlyphTileBase;
 }
 
 /* pos is left uninitialised: the body is empty and the compiler emits the
@@ -70,6 +69,6 @@ void dCcPos_c::Init(const Vector3 &pos, fx32 radius, fx32 height, u32 flags, u32
  * nds_printt.cpp, which keep their own matching extern declarations and call
  * sites; only the definition moves. Body as recovered. */
 
-extern "C" void func_020147bc(unsigned short *dst, int glyph) {
-    *dst = (data_0208e500 + glyph);
+extern "C" void PutPrintGlyph(unsigned short *dst, int glyph) {
+    *dst = (sPrintGlyphTileBase + glyph);
 }

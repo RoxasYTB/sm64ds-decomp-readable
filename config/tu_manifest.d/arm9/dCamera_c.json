@@ -9,9 +9,9 @@
     "Contiguous linker run 0x020072c4..0x0200e494: the 16 named dCamera_c members and 37 state handlers from 0x0200bec4 up, and below them the 88 follow modes, states and script ops CutsceneGrandStarFlyMoveToMario..Mode8DirectionsCamera (fold of 86 shards). Bounded above by the cutscene-actor helpers at 0x0200e494 (different data table, no camera receiver).",
     "CLASS IDENTITY FROM ROM RTTI: _ZTS9dCamera_c at arm9 0x02086e6c, _ZTI9dCamera_c at 0x02086ee4, _ZTV9dCamera_c at 0x02086f84 with InitResources/Render/Behavior/CleanupResources/OnPendingDestroy in the inherited fBase_c slots; dCamera_c_classInit (0x0200e444) writes the dBase_c->dView_c->dCamera_c vptr sequence. The tree's `Camera` name was stale; class_rename carried the rename Camera->dCamera_c across 145 files.",
     "ChangeState's mangling _ZN9dCamera_c11ChangeStateEPNS_5StateE proves the nested State type the header forward-declares.",
-    "LOWER EDGE (private data): CutsceneGrandStarFlyMoveToMario is the lowest function that reads this TU's .data -- data_02086ed8, an offset triple between _ZTI7dView_c (0x02086ecc) and _ZTI9dCamera_c (0x02086ee4), read by nothing else. The run's other private .data (the triples 0x02086e84..0x02086ec0, the script-op member-function constants 0x02086bc0..0x02086e38 loaded by RunCameraCommand, the follow rates 0x02086cc8/0x02086d50 of Mode8DirectionsCamera) is interleaved with g_profile_CAMERA and the dCamera_c RTTI, and the mode records 0x02086fcc..0x0208747c are shared between func_02009e70 and func_0200c394/func_0200c66c/Behavior/GoBehindPlayer. The controller records data_0209f49c (bss) are read only by Mode8DirectionsCamera and func_02009e70. the D1/D0 pair and its helpers at 0x0200705c..0x020072c4 are their own TU (src/engine/view/d_camera_dtor.cpp).",
+    "LOWER EDGE (private data): CutsceneGrandStarFlyMoveToMario is the lowest function that reads this TU's .data -- data_02086ed8, an offset triple between _ZTI7dView_c (0x02086ecc) and _ZTI9dCamera_c (0x02086ee4), read by nothing else. The run's other private .data (the triples 0x02086e84..0x02086ec0, the script-op member-function constants 0x02086bc0..0x02086e38 loaded by RunCameraCommand, the follow rates 0x02086cc8/0x02086d50 of Mode8DirectionsCamera) is interleaved with g_profile_CAMERA and the dCamera_c RTTI, and the mode records 0x02086fcc..0x0208747c are shared between func_02009e70 and func_0200c394/func_0200c66c/Behavior/GoBehindPlayer. The controller records gControllerInputsHeld (bss) are read only by Mode8DirectionsCamera and func_02009e70. the D1/D0 pair and its helpers at 0x0200705c..0x020072c4 are their own TU (src/engine/view/d_camera_dtor.cpp).",
     "Pragmas: none added. #4479 showed opt_common_subs off inert for Mode8DirectionsCamera, which matches under the file's defaults.",
-    "CutsceneGrandStarFlyMarioOffscreen (0x020072c4..0x020073a0) folded in as the low edge. Its only reference is the script-op member-function constant data_02086ca8 in this TU's .data, between the constants for CutsceneGrandStarFlyAppCvars and CutsceneGrandStarFlyMoveToMario. Below it, _ZN7Vector3D1Ev at 0x020072c0 ends the d_camera_dtor.cpp object, so no other TU can sit between. Defined last in source; deferred codegen emits it first.",
+    "CutsceneGrandStarFlyMarioOffscreen (0x020072c4..0x020073a0) folded in as the low edge. Its only reference is the script-op member-function constant sCamOp_CutsceneGrandStarFlyMarioOffscreen in this TU's .data, between the constants for CutsceneGrandStarFlyAppCvars and CutsceneGrandStarFlyMoveToMario. Below it, _ZN7Vector3D1Ev at 0x020072c0 ends the d_camera_dtor.cpp object, so no other TU can sit between. Defined last in source; deferred codegen emits it first.",
     "BSS SPAN 0x0209b000..0x0209b270: arm9 .bss starts at 0x0209b000 with this TU (the TUs below it in .text order own no .bss) and runs size-ascending, 4, 4, nineteen 0x10 State records, then the 0x138 script-op table. KuppaScript.cpp's run starts at 0x0209b270 with the 1-byte gKuppaScriptNumPlayers, a drop from 0x138 to 1, so the TU owns the whole 0x270."
   ],
   "sections": [
@@ -197,7 +197,7 @@
       "ordinal": 56
     },
     {
-      "symbol": "func_02007cec",
+      "symbol": "ApproachVec3fAsymptoticUniform",
       "address": "0x02007cec",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0200/func_02007cec.c",
@@ -421,7 +421,7 @@
       "ordinal": 88
     },
     {
-      "symbol": "func_020092c4",
+      "symbol": "Camera_EaseOutToward",
       "address": "0x020092c4",
       "size": "0x000000b0",
       "legacy_source": "src/unnamed/arm9/0200/func_020092c4.cpp",
@@ -1039,7 +1039,7 @@
   ],
   "data": [
     {
-      "symbol": "data_02086fcc",
+      "symbol": "sCameraModes",
       "address": "0x02086fcc",
       "size": "0x500",
       "evidence": "32 CamMode records; SetMode indexes the table by 0x28"
@@ -1051,7 +1051,7 @@
       "address": "0x0209b000",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "func_02009e70's function-local static s32: last frame's turn-button bits; it plays sound 0xe (func_02012790) only when the bits go nonzero while this is still 0, then stores them, and clears it when no turn button is held. Its only reference is func_02009e70 (0x0200af08); the crt0 words at 0x02004ae0/0x02004ae4 are the arm9 .bss-start bounds, not a reader. No initializer, so no guard."
+      "evidence": "func_02009e70's function-local static s32: last frame's turn-button bits; it plays sound 0xe (Sound_PlayBank2_2D) only when the bits go nonzero while this is still 0, then stores them, and clears it when no turn button is held. Its only reference is func_02009e70 (0x0200af08); the crt0 words at 0x02004ae0/0x02004ae4 are the arm9 .bss-start bounds, not a reader. No initializer, so no guard."
     },
     {
       "symbol": "_ZGVsScriptOps$2629",
@@ -1061,133 +1061,133 @@
       "evidence": "guard word of RunCameraCommand's function-local static sScriptOps; mwcc emits the ands #1 test, the orr #1 store and the 39 copies ahead of the dispatch exactly as retail (0x020088d8)"
     },
     {
-      "symbol": "data_0209b008",
+      "symbol": "sCameraDefaultState",
       "address": "0x0209b008",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b018",
+      "symbol": "sCameraWaterSurfaceState",
       "address": "0x0209b018",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b028",
+      "symbol": "sCameraUnderwaterState",
       "address": "0x0209b028",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b038",
+      "symbol": "sCameraFlyState",
       "address": "0x0209b038",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b048",
+      "symbol": "sCameraCarriedState",
       "address": "0x0209b048",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b058",
+      "symbol": "sCameraSpinState",
       "address": "0x0209b058",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b068",
+      "symbol": "sCameraFloatState",
       "address": "0x0209b068",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b078",
+      "symbol": "sCameraClimbState",
       "address": "0x0209b078",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b088",
+      "symbol": "sCameraSlideState",
       "address": "0x0209b088",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b098",
+      "symbol": "sCameraCameraZoomState",
       "address": "0x0209b098",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0a8",
+      "symbol": "sCameraNoControlState",
       "address": "0x0209b0a8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0b8",
+      "symbol": "sCameraEnterCannonState",
       "address": "0x0209b0b8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0c8",
+      "symbol": "sCameraInsideCannonState",
       "address": "0x0209b0c8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0d8",
+      "symbol": "sCameraLookTargetState",
       "address": "0x0209b0d8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0e8",
+      "symbol": "sCameraBehindPlayerState",
       "address": "0x0209b0e8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0f8",
+      "symbol": "sCameraLookAtExitState",
       "address": "0x0209b0f8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b108",
+      "symbol": "sCameraTalkState",
       "address": "0x0209b108",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b118",
+      "symbol": "sCameraFocusPlayerState",
       "address": "0x0209b118",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b128",
+      "symbol": "sCameraGrabBowserTailState",
       "address": "0x0209b128",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1198,7 +1198,7 @@
       "address": "0x0209b138",
       "size": "0x138",
       "binding": "STB_GLOBAL",
-      "evidence": "RunCameraCommand's function-local static CamScriptOp[39] (8-byte member-function pointers), initialised on first call from the .data constants data_02086bc0..data_02086e38 and indexed by command byte 6; only RunCameraCommand references it (0x020088e0)"
+      "evidence": "RunCameraCommand's function-local static CamScriptOp[39] (8-byte member-function pointers), initialised on first call from the .data constants sCamOp_ApproachHeightsAboveDemoActor..sCamOp_FollowPathsAboveDemoActor and indexed by command byte 6; only RunCameraCommand references it (0x020088e0)"
     }
   ],
   "init": [
@@ -1274,7 +1274,7 @@
       "source": "0x02073d88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086d28",
+      "symbol": "sCameraDefaultStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086d28"
@@ -1284,7 +1284,7 @@
       "source": "0x02073d8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c28",
+      "symbol": "sCameraDefaultStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c28"
@@ -1294,7 +1294,7 @@
       "source": "0x02073d90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b008",
+      "symbol": "sCameraDefaultState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b008"
@@ -1304,7 +1304,7 @@
       "source": "0x02073d94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086da8",
+      "symbol": "sCameraWaterSurfaceStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086da8"
@@ -1314,7 +1314,7 @@
       "source": "0x02073d98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b018",
+      "symbol": "sCameraWaterSurfaceState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b018"
@@ -1324,7 +1324,7 @@
       "source": "0x02073d9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c30",
+      "symbol": "sCameraWaterSurfaceStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c30"
@@ -1334,7 +1334,7 @@
       "source": "0x02073da0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c48",
+      "symbol": "sCameraUnderwaterStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c48"
@@ -1344,7 +1344,7 @@
       "source": "0x02073da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c40",
+      "symbol": "sCameraUnderwaterStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c40"
@@ -1354,7 +1354,7 @@
       "source": "0x02073da8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b028",
+      "symbol": "sCameraUnderwaterState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b028"
@@ -1364,7 +1364,7 @@
       "source": "0x02073dac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c98",
+      "symbol": "sCameraFlyStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c98"
@@ -1374,7 +1374,7 @@
       "source": "0x02073db0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b038",
+      "symbol": "sCameraFlyState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b038"
@@ -1384,7 +1384,7 @@
       "source": "0x02073db4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c70",
+      "symbol": "sCameraFloatStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c70"
@@ -1394,7 +1394,7 @@
       "source": "0x02073db8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c58",
+      "symbol": "sCameraFlyStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c58"
@@ -1404,7 +1404,7 @@
       "source": "0x02073dbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c68",
+      "symbol": "sCameraCarriedStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c68"
@@ -1414,7 +1414,7 @@
       "source": "0x02073dc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086bf8",
+      "symbol": "sCameraCarriedStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086bf8"
@@ -1424,7 +1424,7 @@
       "source": "0x02073dc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b048",
+      "symbol": "sCameraCarriedState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b048"
@@ -1434,7 +1434,7 @@
       "source": "0x02073dc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086d58",
+      "symbol": "sCameraSpinStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086d58"
@@ -1444,7 +1444,7 @@
       "source": "0x02073dcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b058",
+      "symbol": "sCameraSpinState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b058"
@@ -1454,7 +1454,7 @@
       "source": "0x02073dd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086d48",
+      "symbol": "sCameraSpinStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086d48"
@@ -1464,7 +1464,7 @@
       "source": "0x02073dd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b068",
+      "symbol": "sCameraFloatState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b068"
@@ -1474,7 +1474,7 @@
       "source": "0x02073dd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086bf0",
+      "symbol": "sCameraFloatStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086bf0"
@@ -1484,7 +1484,7 @@
       "source": "0x02073ddc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086db8",
+      "symbol": "sCameraClimbStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086db8"
@@ -1494,7 +1494,7 @@
       "source": "0x02073de0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086d30",
+      "symbol": "sCameraClimbStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086d30"
@@ -1504,7 +1504,7 @@
       "source": "0x02073de4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b078",
+      "symbol": "sCameraClimbState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b078"
@@ -1514,7 +1514,7 @@
       "source": "0x02073de8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c10",
+      "symbol": "sCameraSlideStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c10"
@@ -1524,7 +1524,7 @@
       "source": "0x02073dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086d90",
+      "symbol": "sCameraSlideStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086d90"
@@ -1534,7 +1534,7 @@
       "source": "0x02073df0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b088",
+      "symbol": "sCameraSlideState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b088"
@@ -1544,7 +1544,7 @@
       "source": "0x02073df4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086be8",
+      "symbol": "sCameraCameraZoomStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086be8"
@@ -1554,7 +1554,7 @@
       "source": "0x02073df8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086be0",
+      "symbol": "sCameraCameraZoomStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086be0"
@@ -1564,7 +1564,7 @@
       "source": "0x02073dfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b098",
+      "symbol": "sCameraCameraZoomState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b098"
@@ -1574,7 +1574,7 @@
       "source": "0x02073e00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086d10",
+      "symbol": "sCameraNoControlStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086d10"
@@ -1584,7 +1584,7 @@
       "source": "0x02073e04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0a8",
+      "symbol": "sCameraNoControlState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0a8"
@@ -1594,7 +1594,7 @@
       "source": "0x02073e08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c08",
+      "symbol": "sCameraEnterCannonStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c08"
@@ -1604,7 +1604,7 @@
       "source": "0x02073e0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c00",
+      "symbol": "sCameraNoControlStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c00"
@@ -1614,7 +1614,7 @@
       "source": "0x02073e10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0b8",
+      "symbol": "sCameraEnterCannonState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0b8"
@@ -1624,7 +1624,7 @@
       "source": "0x02073e14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086bc8",
+      "symbol": "sCameraEnterCannonStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086bc8"
@@ -1634,7 +1634,7 @@
       "source": "0x02073e18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086c18",
+      "symbol": "sCameraInsideCannonStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086c18"
@@ -1644,7 +1644,7 @@
       "source": "0x02073e1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0c8",
+      "symbol": "sCameraInsideCannonState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0c8"
@@ -1654,7 +1654,7 @@
       "source": "0x02073e20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086db0",
+      "symbol": "sCameraInsideCannonStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086db0"
@@ -1664,7 +1664,7 @@
       "source": "0x02073e24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086bd0",
+      "symbol": "sCameraLookTargetStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086bd0"
@@ -1674,7 +1674,7 @@
       "source": "0x02073e28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086e40",
+      "symbol": "sCameraLookTargetStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086e40"
@@ -1684,7 +1684,7 @@
       "source": "0x02073e2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086ce0",
+      "symbol": "sCameraBehindPlayerStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086ce0"
@@ -1694,7 +1694,7 @@
       "source": "0x02073e30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0d8",
+      "symbol": "sCameraLookTargetState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0d8"
@@ -1704,7 +1704,7 @@
       "source": "0x02073e34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0e8",
+      "symbol": "sCameraBehindPlayerState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0e8"
@@ -1714,7 +1714,7 @@
       "source": "0x02073e38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086e28",
+      "symbol": "sCameraBehindPlayerStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086e28"
@@ -1724,7 +1724,7 @@
       "source": "0x02073e3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086e18",
+      "symbol": "sCameraLookAtExitStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086e18"
@@ -1734,7 +1734,7 @@
       "source": "0x02073e40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086e10",
+      "symbol": "sCameraLookAtExitStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086e10"
@@ -1744,7 +1744,7 @@
       "source": "0x02073e44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086df8",
+      "symbol": "sCameraTalkStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086df8"
@@ -1754,7 +1754,7 @@
       "source": "0x02073e48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086e00",
+      "symbol": "sCameraTalkStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086e00"
@@ -1764,7 +1764,7 @@
       "source": "0x02073e4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086de8",
+      "symbol": "sCameraFocusPlayerStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086de8"
@@ -1774,7 +1774,7 @@
       "source": "0x02073e50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086de0",
+      "symbol": "sCameraFocusPlayerStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086de0"
@@ -1784,7 +1784,7 @@
       "source": "0x02073e54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086dd0",
+      "symbol": "sCameraGrabBowserTailStateInit",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086dd0"
@@ -1794,7 +1794,7 @@
       "source": "0x02073e58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02086dc8",
+      "symbol": "sCameraGrabBowserTailStateMain",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02086dc8"
@@ -1804,7 +1804,7 @@
       "source": "0x02073e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0f8",
+      "symbol": "sCameraLookAtExitState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0f8"
@@ -1814,7 +1814,7 @@
       "source": "0x02073e60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b108",
+      "symbol": "sCameraTalkState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b108"
@@ -1824,7 +1824,7 @@
       "source": "0x02073e64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b118",
+      "symbol": "sCameraFocusPlayerState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b118"
@@ -1834,7 +1834,7 @@
       "source": "0x02073e68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b128",
+      "symbol": "sCameraGrabBowserTailState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b128"
@@ -1855,7 +1855,7 @@
     "Leftovers: the C bodies keep raw-offset member access ((char*)self + 0xNNN) where the real field names are not yet recovered, and the camera state records are TU-local opaque typedefs (CamEntryE, CamFixedTab, CamViewObj, CamStateBase, CamStateIdx, CamJitter, the dBgCh_* shadows). POD `Vec3` shadows replace Vector3 inside the C regions because Vector3's empty destructor makes it non-POD and inflates the stack frame by 8 bytes (measured on func_0200c394).",
     "The 88 functions below 0x0200bec4 were one-function shards (66 C, 20 C++); they now use dCamera_c/dActor_c/daPly_c member names in C++ under extern \"C\" (no cplusplus-off regions), share the file's CamMode/CamViewObj/Entry3 records, and keep their ROM names.",
     "Static initializer folded: the nineteen dCamera_c::State records (two CamPmf each) are defined in this TU. mwcc emits __sinit_d_camera.cpp, byte- and relocation-identical to retail __sinit_02073a24, plus the .ctor word at 0x02086b60 and the .bss span 0x0209b008..0x0209b138. The .data PMF constants stay unowned. No destructor-registration nodes and no @ temps.",
-    "Function-local statics folded (0x0209b000..0x0209b008, 0x0209b138..0x0209b270): RunCameraCommand's hand-written `if ((data_0209b004 & 1) == 0) { data_0209b004 |= 1; data_0209b138[i] = ...; }` was the decompiler's rendering of a function-local static with a dynamic initializer. It is now `static CamScriptOp sScriptOps[39] = { data_02086c80, ... };`, and mwcc emits the guard test, the guard store and the 39 copies itself, byte- and relocation-identical. func_02009e70's data_0209b000 is its function-local `static s32 sPrevTurnInput;`. The compiler names are sScriptOps$2629, _ZGVsScriptOps$2629 and sPrevTurnInput$1927; the .data member-function constants still stay unowned, so the initializer names them by address."
+    "Function-local statics folded (0x0209b000..0x0209b008, 0x0209b138..0x0209b270): RunCameraCommand's hand-written `if ((data_0209b004 & 1) == 0) { data_0209b004 |= 1; data_0209b138[i] = ...; }` was the decompiler's rendering of a function-local static with a dynamic initializer. It is now `static CamScriptOp sScriptOps[39] = { sCamOp_SetLookAtFromRecord, ... };`, and mwcc emits the guard test, the guard store and the 39 copies itself, byte- and relocation-identical. func_02009e70's data_0209b000 is its function-local `static s32 sPrevTurnInput;`. The compiler names are sScriptOps$2629, _ZGVsScriptOps$2629 and sPrevTurnInput$1927; the .data member-function constants still stay unowned, so the initializer names them by address."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

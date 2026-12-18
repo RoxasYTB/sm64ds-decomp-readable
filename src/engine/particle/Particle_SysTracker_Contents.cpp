@@ -1,5 +1,5 @@
 //cpp
-/* dPa_c::level_c, arm9 .text 0x02021a04..0x02021e40.
+/* dPa_c::level_c.
  *
  * The level-emitter registry: 64 emitter_c slots chained in 16 hash
  * buckets by id & 0xf. emitter_c::entry and emitter_c::cleanup set one

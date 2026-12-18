@@ -93,14 +93,14 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN23daObjRotateUpdownLift_c19func_ov091_02131160Ev",
+      "symbol": "_ZN23daObjRotateUpdownLift_c19UpdateShadowAndClipEv",
       "address": "0x02131160",
       "size": "0x000001e0",
       "legacy_source": "src/func_ov091_02131160.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN23daObjRotateUpdownLift_c19func_ov091_02131340Ev",
+      "symbol": "_ZN23daObjRotateUpdownLift_c16WriteModelMatrixEv",
       "address": "0x02131340",
       "size": "0x00000048",
       "legacy_source": "src/func_ov091_02131340.c",
@@ -151,28 +151,28 @@
   ],
   "data": [
     {
-      "symbol": "data_ov091_02134ba0",
+      "symbol": "sRotateUpdownLiftClipHeights",
       "address": "0x02134ba0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant clip cap {0x200000, 0x200000, 0x500000}, copied to the stack by InitResources"
     },
     {
-      "symbol": "data_ov091_02134bac",
+      "symbol": "sRotateUpdownLiftShadowBaseY",
       "address": "0x02134bac",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant shadow base Y {0x3c000, 0x3c000, 0x78000}, copied to the stack by InitResources"
     },
     {
-      "symbol": "data_ov091_02134bb8",
+      "symbol": "sRotateUpdownLiftShadowSizeZ",
       "address": "0x02134bb8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant shadow size Z {0x32000, 0x32000, 0x78000}, copied to the stack by InitResources"
     },
     {
-      "symbol": "data_ov091_02134c30",
+      "symbol": "sRotateUpdownLiftFiles",
       "address": "0x02134c30",
       "size": "0x24",
       "binding": "STB_GLOBAL",
@@ -188,7 +188,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov091_021344e8",
+      "symbol": "sRotateUpdownLiftStepLengths",
       "address": "0x021344e8",
       "size": "0xc",
       "binding": "STB_GLOBAL",

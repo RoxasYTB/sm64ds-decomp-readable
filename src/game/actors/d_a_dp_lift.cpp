@@ -35,15 +35,15 @@ enum daDpLift_c_AssetId { ASSET_DP_LIFT_BMD = 0x05e1, ASSET_DP_LIFT_KCL = 0x05e2
  * This TU's two handles are defined at the end of this file so the
  * constructors do not enter .text. */
 extern ModelFile gDpLiftModelFile;
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gKokutenModelFile;
 extern ClsnFile gDpLiftCollisionFile;
 
-extern CLPS_Block data_ov025_02112d08;
+extern CLPS_Block sDpLiftClps;
 
 daDpLift_c::~daDpLift_c() {}
 
 s32 daDpLift_c::CleanupResources() {
-    data_ov002_0210d9f0.Release();
+    gKokutenModelFile.Release();
     gDpLiftModelFile.Release();
     gDpLiftCollisionFile.Release();
     return 1;
@@ -114,11 +114,11 @@ s32 daDpLift_c::Behavior() {
 
 s32 daDpLift_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gDpLiftModelFile), 1, -1);
-    mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0), 1, -1);
+    mModel2.SetFile(dExtSimpleModel_c::LoadFile(gKokutenModelFile), 1, -1);
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gDpLiftCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov025_02112d08);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sDpLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
@@ -161,7 +161,7 @@ void daDpLift_c::StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider
 }
 
 /* The inline Vector3 default constructor gives mMarkerPositions the ROM's
- * __cxa_vec_ctor(..., func_0203d384, _ZN7Vector3D1Ev); the manifest binds
+ * __cxa_vec_ctor(..., Vector3_EmptyConstructor, _ZN7Vector3D1Ev); the manifest binds
  * the emitted _ZN7Vector3C1Ev to that arm9 body. */
 daDpLift_c *daDpLift_c_classInit(void) {
     return new daDpLift_c;

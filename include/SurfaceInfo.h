@@ -9,14 +9,14 @@
  *
  * 0x14 BYTES, and the two halves are pinned by different functions.
  *
- * The writer is func_02037eb0, which takes the CLPS entry BY VALUE as a pair of
+ * The writer is SurfaceInfo_Set, which takes the CLPS entry BY VALUE as a pair of
  * words and the normal by pointer:
  *
  *     o->a = ab.a;  o->b = ab.b;                 -> 0x00, 0x04   the CLPS entry
  *     o->v.x = v->x; o->v.y = v->y; o->v.z = v->z;  -> 0x08..0x13  the normal
  *
- * The reader is SurfaceInfo::CopyNormalTo (0x02037dcc), which copies the
- * Vector3 at 0x08. dBgW_Kc::GetSurfaceInfo (ITCM 0x01ffd920) is what fills
+ * The reader is SurfaceInfo::CopyNormalTo, which copies the
+ * Vector3 at 0x08. dBgW_Kc::GetSurfaceInfo is what fills
  * one: a real virtual call to GetNormal, then the CLPS lookup, then this.
  *
  * WHY THIS HEADER EXISTS. Before it, seven src/ files each declared their own

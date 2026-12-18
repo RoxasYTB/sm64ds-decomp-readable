@@ -25,7 +25,7 @@
  *   mVariant        param1 & 7: which of eight behaviours this fire runs. The
  *                   per-variant handler/init pairs are the pointer-to-member
  *                   tables sUpdateByVariant / sInitByVariant, filled by
- *                   __sinit_d_a_kpa_fire.cpp at 0x02119df0 (the .cpp banner
+ *                   __sinit_d_a_kpa_fire.cpp (the .cpp banner
  *                   lists them).
  *   mSubVariant     (param1 >> 4) & 3, a sub-selector several variants read: it
  *                   indexes the terminal-velocity and particle-id tables and
@@ -70,8 +70,8 @@
 #include "dExtShadowModel_c.h"
 
 /* ROM identity (SM64DS proves daKpaFire_c, not the coined BowserFire):
- * _ZTI11daKpaFire_c at ov060 0x0211a7b4, _ZTS11daKpaFire_c at 0x0211a7c0
- * ("11daKpaFire_c"), _ZTV11daKpaFire_c at 0x0211a7f4 whose typeinfo word
+ * _ZTI11daKpaFire_c at ov060, _ZTS11daKpaFire_c
+ * ("11daKpaFire_c"), _ZTV11daKpaFire_c whose typeinfo word
  * points at that _ZTI. daKpaFire_c_classInit (0x02117938, KOOPAFIRE profile)
  * stores this vtable; the D1/D0 below fill its slots 16/17. */
 struct daKpaFire_c : dEnemyBase_c {

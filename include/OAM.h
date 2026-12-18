@@ -111,7 +111,7 @@ struct OAM {
     static OamAttr *MM_CAP_ICONS[];
     static OamAttr *MM_VS_CAP_ICONS[];
     /* Minimap cap icons for each character. One OamAttr, or a 2- or 3-entry
-       list ending in attr3 0xffff. ov001 .data 0x020ab800..0x020ab938. */
+       list ending in attr3 0xffff. ov001. */
     static OamAttr MM_MARIO_ICON;
     static OamAttr MM_MARIO_W_CAP_ICON[];
     static OamAttr MM_MARIO_L_CAP_ICON[];

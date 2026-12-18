@@ -44,8 +44,7 @@ extern int gWaterHeight;    /* the stage water's global height (written by d_a_o
 }
 int SurfaceInfo_TestFlag0x20(int *p);
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b5a18 (D0, 0x58) and 0x020b5a70 (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjFloatBoard_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -67,8 +66,7 @@ void daObjFloatBoard_c_EmitDestructor(daObjFloatBoard_c *p) {
     p->~daObjFloatBoard_c();
 }
 
-/* ROM ordinal 2 -- ov002 0x020b5ab4. Asks whether the board is on water and
- * writes the surface height to mWaterY: on stage 0x15 from the class's own
+/* writes the surface height to mWaterY: on stage 0x15 from the class's own
  * fallback level, otherwise from a downward water raycast. Reached only from
  * this TU's Behavior. */
 int daObjFloatBoard_c::UpdateWaterY() {
@@ -103,8 +101,7 @@ int daObjFloatBoard_c::UpdateWaterY() {
     return 0;
 }
 
-/* ROM ordinal 3 -- ov002 0x020b5b98. Writes the model matrix from the actor's
- * Euler angles and its translation row from the position >> 3. Also called
+/* Euler angles and its translation row from the position >> 3. Also called
  * from InitResourcesFrom below. */
 void daObjFloatBoard_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
@@ -113,8 +110,7 @@ void daObjFloatBoard_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* ROM ordinal 4 -- vtable slot 3, ov002 0x020b5be0. THE KEY FUNCTION: the
- * first out-of-line virtual this class declares, so this TU emits the class's
+/* first out-of-line virtual this class declares, so this TU emits the class's
  * _ZTV/_ZTI/_ZTS and both destructor variants.
  *
  * mFileTable is reloaded between the two Release() calls because the ROM
@@ -133,14 +129,13 @@ int daObjFloatBoard_c::CleanupResources() {
     return 1;
 }
 
-/* ROM ordinal 5 -- vtable slot 9, ov002 0x020b5c24. Dispatches through
- * dBgActor_c's own mModel (0xd4), as every sibling in this series does. */
+/* dBgActor_c's own mModel (0xd4), as every sibling in this series does. */
 s32 daObjFloatBoard_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* ROM ordinal 6 -- vtable slot 6, ov002 0x020b5c4c.
+/* Vtable slot 6.
  *
  * TWO SPELLINGS OF mBobPhase ON PURPOSE: the store goes through `ctr` and the
  * reload two lines later goes through a separate `char *` base. Collapsing
@@ -202,8 +197,7 @@ int daObjFloatBoard_c::Behavior() {
     return 1;
 }
 
-/* ROM ordinal 7 -- ov002 0x020b5e58. The shared Init helper: every leaf's
- * InitResources calls it with that overlay's model/collision/CLPS table.
+/* InitResources calls it with that overlay's model/collision/CLPS table.
  * Loads the model, wires the mesh collider (StoodOnCallback below plus the
  * stock dBgW position updater), and seeds the rest pose, water level and
  * rider state. */
@@ -252,8 +246,7 @@ int daObjFloatBoard_c::InitResourcesFrom(daObjFloatBoard_c_Resources *fp) {
     return 1;
 }
 
-/* ROM ordinal 8 -- ov002 0x020b5f9c. The mesh callback's real body: when the
- * touching actor is the daPly_c (actorID 0xbf) it becomes mRider and the
+/* touching actor is the daPly_c (actorID 0xbf) it becomes mRider and the
  * timeout reloads to 5. The `eq` staging is load-bearing: `if (actorID ==
  * 0xbf)` folds to a 0x1c body; the ROM's 0x28 keeps the widened bool. */
 void daObjFloatBoard_c::OnStoodOn(dActor_c *rider) {
@@ -266,8 +259,7 @@ void daObjFloatBoard_c::OnStoodOn(dActor_c *rider) {
     }
 }
 
-/* ROM ordinal 9 -- ov002 0x020b5fc4. The registration thunk the Init helper
- * stores on the mesh collider: the callback ABI hands it an extra leading
+/* stores on the mesh collider: the callback ABI hands it an extra leading
  * argument, which the real callback does not take. A static member: its
  * address is stored as a raw callback word, which a static member's address
  * is. */

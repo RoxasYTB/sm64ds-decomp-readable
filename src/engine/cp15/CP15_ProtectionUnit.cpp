@@ -1,5 +1,5 @@
 //cpp
-/* Protection unit on/off (SDK os_protectionUnit.c), .text 0x020593cc..0x020593ec.
+/* Protection unit on/off (SDK os_protectionUnit.c), .text.
  * HAND-ASM PRIMITIVE: mrc/mcr p15 read-modify-write the CP15 control register
  * c1, which no C construct compiles to, so the asm blocks are the faithful
  * source. Bit 0 enables the MPU. The names are pret/pokediamond's

@@ -33,14 +33,14 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_02086384",
+      "symbol": "SNDi_DecibelTable",
       "address": "0x02086384",
       "size": "0x100",
       "binding": "STB_GLOBAL",
       "evidence": "const s16[128] SNDi_DecibelTable: the decibel scale SND volume arguments index, 0..-723 hundredths of a decibel below full scale"
     },
     {
-      "symbol": "data_02086484",
+      "symbol": "sVolumeTable",
       "address": "0x02086484",
       "size": "0x2d4",
       "binding": "STB_GLOBAL",

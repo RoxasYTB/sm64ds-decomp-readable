@@ -62,7 +62,7 @@ extern CLPS_Block data_ov008_02111720;
 extern CLPS_Block data_ov008_021116a0;
 extern CLPS_Block data_ov008_02111760;
 extern CLPS_Block data_ov008_02111660;
-extern int data_0208e738;
+extern int gLoadTexturesOnRegister;
 
 typedef void (daKpa3Bg_c::*Handler)();
 struct HandlerEntry { Handler pmf; };
@@ -97,10 +97,10 @@ void daKpa3Bg_c::OnStoodOn(dActor_c *other) {
 s32 daKpa3Bg_c::InitResources()
 {
     mVariant = (param1 & 15);
-    data_0208e738 = 0;
+    gLoadTexturesOnRegister = 0;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sKpa3BgModelFiles[mVariant]), 1, -1);
     CopyTexPalFromLevelModel(&mModel.data);
-    data_0208e738 = 1;
+    gLoadTexturesOnRegister = 1;
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sKpa3BgCollisionFiles[mVariant]), mClsnMat, 0x1000,
                           mAngle.y, *sKpa3BgClpsBlocks[mVariant]);

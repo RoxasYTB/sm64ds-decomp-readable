@@ -1,5 +1,5 @@
 //cpp
-/* The view clipper (arm9 .text 0x020150e8..0x0201577c): dClipper culls actor
+/* The view clipper: dClipper culls actor
  * positions against the camera frustum. The lone instance, gClipper in
  * bss, is a file-scope object of d_s_stage_methods.cpp; the camera setup path feeds it the
  * projection parameters through Func_020156DC, and dActor_c::BeforeBehavior
@@ -7,9 +7,9 @@
  *
  * The file is in ROM order under `#pragma defer_codegen off`, which emits
  * each function as it is parsed. ~dClipper is the only virtual (vtable
- * _ZTV8dClipper at 0x0208e730, slots D1/D0) and is inline in dClipper.h;
- * the cartridge stores D0 (0x020156fc) below D1 (0x02015720) with C1
- * (0x02015730) behind them, so two uncalled functions below ask for the
+ * _ZTV8dClipper, slots D1/D0) and is inline in dClipper.h;
+ * the cartridge stores D0 below D1 with C1
+ * behind them, so two uncalled functions below ask for the
  * destructor's variants in that order before the constructor is written.
  *
  * leftovers:

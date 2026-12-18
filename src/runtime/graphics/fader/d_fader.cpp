@@ -1,5 +1,5 @@
 //cpp
-/* The screen-fade family (arm9 .text 0x020171c8..0x0201787c): abstract dFader_c,
+/* The screen-fade family: abstract dFader_c,
  * dFdBrightness_c driving MASTER_BRIGHT, dFdColor_c driving BLDY, dFdWipe_c
  * covering the screen with a scaled model, and the no-op dFdDummy_c embedded
  * in dScDSMT_c. mwccarm emits .text sections in reverse source order, so the
@@ -7,7 +7,7 @@
  *
  * ~dFader_c() defines the whole destructor family here: mwccarm emits the
  * synthesized variants with the definition, so D2, D0 and D1 land at
- * 0x02017838..0x0201787c in cartridge order.
+ * in cartridge order.
  *
  * leftovers:
  * - The 0x400xxxx MMIO addresses stay literal; no shared register-name
@@ -30,9 +30,9 @@
 int ApproachLinear(fx32 &value, fx32 target, fx32 step);
 
 /* Black backdrop colour AdvanceFade reloads (first halfword). The symbol
-   runs to FileLoader's data_0209d3b0, so the object is four zero bytes. */
+   runs to FileLoader's gAssetHandleCount, so the object is four zero bytes. */
 extern "C" {
-char data_0209d3ac[4];
+char sFaderBlackBackdrop[4];
 }
 
 dFader_c::~dFader_c()
@@ -63,9 +63,9 @@ void dFdBrightness_c::AdvanceFade()
     if (level > -16)
         return;
 
-    DC_FlushRange(data_0209d3ac, 2);
-    GX_LoadBGPltt(data_0209d3ac, 0, 2);
-    GXS_LoadBGPltt(data_0209d3ac, 0, 2);
+    DC_FlushRange(sFaderBlackBackdrop, 2);
+    GX_LoadBGPltt(sFaderBlackBackdrop, 0, 2);
+    GXS_LoadBGPltt(sFaderBlackBackdrop, 0, 2);
 }
 
 /* Fade out over `frames` frames: the same rate with the sign flipped.

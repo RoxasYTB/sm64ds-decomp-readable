@@ -693,7 +693,7 @@ void dMgState_c::Results_Update() {
     }
     if (ok == 0)
         return;
-    func_02012790(0x62);
+    Sound_PlayBank2_2D(0x62);
     FreeGfxSlotsById(7);
     mRender = __ptmf_null;
     RetryPromptWide_Enter();
@@ -724,7 +724,7 @@ void dMgState_c::ResultsNewRecord_Update() {
         }
         if (flag != 0) {
             FreeGfxSlotsById(7);
-            func_02012790(0x62);
+            Sound_PlayBank2_2D(0x62);
             mRender = __ptmf_null;
             RetryPromptWide_Enter();
         }

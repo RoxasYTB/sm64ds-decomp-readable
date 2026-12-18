@@ -12,7 +12,7 @@
  *
  * Behavior turns the cog toward mTargetAngleY at a fixed 0xc8 per frame. When
  * it arrives and mStepTimer runs out, the target advances by mAngleYStep and
- * the timer is re-seeded from data_ov035_02111ef4[state][clock setting]. Under
+ * the timer is re-seeded from sCtMecha10StepTimers[state][clock setting]. Under
  * clock setting 2 the dwell is re-rolled instead, and every time mDirTimer
  * expires the step direction is re-picked at random (forward two times in
  * three, otherwise reversed). Setting 3 stops the
@@ -21,18 +21,17 @@
  *
  * ROM: this TU owns text only. ov035 delinks no .data here, so the _ZTV /
  * _ZTI / _ZTS group the class names is compiler-only output, compared against
- * the cartridge's own copies at ov035 0x02112b00 / 0x02112a84 / 0x02112a90.
+ * the cartridge's own copies.
  * Source order is reverse ROM order: mwccarm 2004/b56 emits .text back to
  * front under this tree's flags, so the three classInit factories are
  * written first, then InitResources, and CleanupResources last. The
  * destructor pair comes off the in-class `~daObjCtMecha10_c() {}` in
  * include/daObjCtMecha10_c.h and lands ahead of everything, D1 then D0,
- * which is the order the cartridge has (0x021111a0, then 0x021111e4).
+ * which is the order the cartridge has.
  *
  * daObjCtMecha10_c_classInit_CT_MECHA10/_CT_MECHA12L/_CT_MECHA12S are
  * reconstructed factory names (RTTI daObjCtMecha10_c, three registry
- * profiles); historical aliases: RotatingClockHand_Spawn (CT_MECHA10),
- * func_ov035_0211168c (CT_MECHA12L).
+ * profiles); historical alias: RotatingClockHand_Spawn (CT_MECHA10).
  */
 
 // Notes (each measured): the actorID tests go through IsActorID (testing
@@ -42,7 +41,7 @@
 // Both sTTC2DRotatorSpeeds stores stay (one local
 // shrinks InitResources). unk_326 is written with no reader in this TU.
 // DecIfAbove0_Short, RandomIntInternal, the data_ov035_* files/tables/CLPS
-// block, data_0209f2c0, data_0209e650 keep linker names. The three
+// block, gClockTowerSetting, gActorRng keep linker names. The three
 // g_profile_* descriptors live outside this TU. func_ov035_0211168c is the
 // historical alias of classInit_CT_MECHA12L, not a function defined here.
 
@@ -62,7 +61,7 @@ enum daObjCtMecha10_c_AssetId {
 #include "math/CalcLib.h"
 
 /* Actor ids are the registry profile ids. Clock settings are the byte at
- * data_0209f2c0: 2 re-rolls the dwell, 3 holds the cog still. */
+ * gClockTowerSetting: 2 re-rolls the dwell, 3 holds the cog still. */
 enum {
     ACTOR_CT_MECHA10 = 0x77,
     ACTOR_CT_MECHA12L = 0x79,
@@ -75,15 +74,15 @@ extern ModelFile gCtMechaObj12sModelFile;   /* model of the fall-through profile
 extern ClsnFile gCtMechaObj10CollisionFile; /* collision KCL of the id 0x77 cog */
 extern ModelFile gCtMechaObj12lModelFile;   /* model of id 0x79 (CT_MECHA12L) */
 extern ModelFile gCtMechaObj10ModelFile;    /* model of id 0x77 (CT_MECHA10) */
-extern CLPS_Block data_ov035_021121d8;
+extern CLPS_Block sObjCtMecha10Clps;
 
 extern const s16 sTTC2DRotatorSpeeds[2] = {0xfbbc, 0xf334};
 
-extern const s16 data_ov035_02111ef4[2][4] = {
+extern const s16 sCtMecha10StepTimers[2][4] = {
     {20, 5, 5, 0},
     {20, 5, 5, 0},
 };
-extern u8 data_0209f2c0; /* arm9 clock setting */
+extern u8 gClockTowerSetting; /* arm9 clock setting */
 
 daObjCtMecha10_c *daObjCtMecha10_c_classInit_CT_MECHA10() {
     return new daObjCtMecha10_c();
@@ -111,7 +110,7 @@ int daObjCtMecha10_c::InitResources() {
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
         mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, 0x1000,
-                              mAngle.y, data_ov035_021121d8);
+                              mAngle.y, sObjCtMecha10Clps);
         mMeshCollider.SetEdgeToleranceShift(0);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
         mRotationState = 0;
@@ -124,7 +123,7 @@ int daObjCtMecha10_c::InitResources() {
         mRotationState = 1;
     }
 
-    mStepTimer = data_ov035_02111ef4[mRotationState][data_0209f2c0];
+    mStepTimer = sCtMecha10StepTimers[mRotationState][gClockTowerSetting];
     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
     unk_326 = sTTC2DRotatorSpeeds[mRotationState];
     return 1;
@@ -137,7 +136,7 @@ int daObjCtMecha10_c::InitResources() {
    random: forward two times in three for 0x5a..0x10e frames, otherwise
    reversed for 0x1e frames. */
 int daObjCtMecha10_c::Behavior() {
-    if (data_0209f2c0 == CLOCK_SETTING_STOPPED) {
+    if (gClockTowerSetting == CLOCK_SETTING_STOPPED) {
         UpdateModelPosAndRotY();
         if (mRotationState == 0 && IsClsnInRange(0, 0))
             UpdateClsnPosAndRot();
@@ -147,10 +146,10 @@ int daObjCtMecha10_c::Behavior() {
     if (ApproachLinear(mAngle.y, mTargetAngleY, 0xc8) && DecIfAbove0_Short(&mStepTimer) == 0) {
         mTargetAngleY += mAngleYStep;
 
-        u8 setting = data_0209f2c0;
-        mStepTimer = data_ov035_02111ef4[mRotationState][setting];
+        u8 setting = gClockTowerSetting;
+        mStepTimer = sCtMecha10StepTimers[mRotationState][setting];
         if (setting == CLOCK_SETTING_RANDOM) {
-            u32 rnd = RandomIntInternal(&data_0209e650.value);
+            u32 rnd = RandomIntInternal(&gActorRng.value);
             if (DecIfAbove0_Short(&mDirTimer) == 0) {
                 if (rnd % 3 != 0) {
                     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];

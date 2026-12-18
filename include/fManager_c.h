@@ -27,7 +27,7 @@ struct Thing;
  * manager types keep this tree's ProcessList and ProcessTree::Thing
  * (NSMBW's fLiMgBaFuPr_c and fTrMgBaFu_c).
  *
- * The executing process node (data_020a4b68; fListNode.cpp's destructors
+ * The executing process node (gExecutingProcessNode; fListNode.cpp's destructors
  * clear it, and the crash screen reads it) is state NSMBW's fManager_c does
  * not have, so it keeps its address name and is not a member here.
  *

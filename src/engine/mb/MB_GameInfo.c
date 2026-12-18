@@ -20,14 +20,14 @@
  *   is that list, less MB_DeleteGameInfo, from MBi_SendVolatBeacon up to
  *   MBi_MakeGameInfo, read top to bottom. This file keeps the source order.
  *   Lego Star Wars II's symbols.txt has the same thirteen names in the
- *   same order (0x020daa6c..0x020db2a8).
+ *   same order.
  * - The send status mbss and the beacon buffer bsendBuf
  *   are used by these functions and by no other code.
  * - Bottom edge: MBi_BlockHeaderEnd (mb_common.c: cache flush, then
  *   MBi_SendMP) is not game record code. The SDK file's other functions (MB_DeleteGameInfo and the
  *   child's beacon-receive side) are not in this ROM, nor in Lego Star
  *   Wars II's: nothing calls them, so they were dead-stripped. Top edge:
- *   arm9/MB_WmBase begins at 0x0206879c.
+ *   arm9/MB_WmBase begins.
  *
  * This SDK is older than ntrtwl's, so its record is 8 bytes shorter
  * (no userVolatData) and has no send-volat callback. MB_SendGameInfoBeacon

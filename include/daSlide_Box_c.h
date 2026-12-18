@@ -6,9 +6,9 @@
 
 /* Jolly Roger Bay's sliding crate (SLIDE_BOX).
  *
- * RTTI: _ZTS at ov016 0x02114c58 is "13daSlide_Box_c". _ZTI at 0x02114c4c is
+ * RTTI: _ZTS at ov016 is "13daSlide_Box_c". _ZTI is
  * [__si_class_type_info+8, that string, _ZTI10dBgActor_c]. The vtable address
- * point is 0x02114c8c; the word at 0x02114c88 is that same _ZTI. One base,
+ * point is 0x02114c8c; the word is that same _ZTI. One base,
  * dBgActor_c at offset zero, and the 32-slot table differs from the base only
  * at slots 0, 3, 6, 9, 16 and 17. The tree previously called the class
  * SlidingBox (coined).
@@ -37,7 +37,7 @@ struct daSlide_Box_c : dBgActor_c {
     virtual s32 Render();               /* slot  9 */
 
     /* dExtSimpleModel_c matrix from all three angles, then position at 1/8 scale. The
-     * anonymous ROM member at 0x021130a4 is called only by InitResources and
+     * anonymous ROM member is called only by InitResources and
      * Behavior, both in this TU, and takes this in r0. */
     void UpdateModel();
 };

@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* One material colour channel's key: the value for frame f is
- * keyValues[firstKey + (perFrame ? f : 0)] (func_02046e28). */
+ * keyValues[firstKey + (perFrame ? f : 0)] (BMA_ApplyFrame). */
 typedef struct BMAKey {
     u8 pad_00;
     u8 perFrame;
@@ -12,7 +12,7 @@ typedef struct BMAKey {
 } BMAKey;
 
 /* A material's colour animation, resolved by name to a BMD material
- * (func_020470e8): diffuse, ambient, specular and emission RGB, then alpha. */
+ * (BMA_BindToModel): diffuse, ambient, specular and emission RGB, then alpha. */
 typedef struct BMAMaterialRecord {
     u16 materialId;
     u16 pad_02;
@@ -21,7 +21,7 @@ typedef struct BMAMaterialRecord {
 } BMAMaterialRecord;
 
 /* Pointers in a BMA file are relative until UpdateFileOffsets rebases them.
- * Layout read from func_020470e8 and func_02046e28; nothing past
+ * Layout read from BMA_BindToModel and BMA_ApplyFrame; nothing past
  * materialRecords is established, so do not size or allocate this view. */
 typedef struct BMA_File {
     u16 numFrames;

@@ -5,7 +5,7 @@
  * InitResourcesFrom / CleanupResourcesFrom with their own file tables.
  *
  * The slab tilts mTilt toward mTiltTarget, arms mSettleDelay on a landing,
- * and reloads the rest pose from data_02092768 when that countdown hits 0.
+ * and reloads the rest pose from gIdentityQuaternion when that countdown hits 0.
  *
  * What stays, and why:
  * - StoodOnCallback keeps #pragma long_calls -- the ROM veneer is the
@@ -13,7 +13,7 @@
  *   `b` to TiltToward in this same TU is 0xc.
  * - Quaternion_SLerp / FromVector3 / Normalize stay untyped (mTilt
  *   is s32[4]).
- * - Rest-pose data_02092768 and scratch matrix gScratchMtx (arm9).
+ * - Rest-pose gIdentityQuaternion and scratch matrix gScratchMtx (arm9).
  *   math/MtxStack.h types MTX_Concat43 as const int *, so this file
  *   keeps its own Matrix4x3 * spellings of the matrix helpers.
  * - Toucher position is (Vector3 *)(arg + 0x5c); the callback arg
@@ -31,7 +31,7 @@
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
 
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
  * off screen. This int-returning predicate is what makes the ROM
@@ -40,8 +40,7 @@ static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & 8) != 0;
 }
 
-/* ROM ordinals 0 and 1 -- ov002 0x020b5fd8 (D0, 0x58) and 0x020b6030 (D1,
- * 0x44). No source here: both destructor variants come from the ONE
+/* No source here: both destructor variants come from the ONE
  * inline body in include/daObjGuragura_c.h, which the class's descendants need
  * visible to inline its vptr store.
  *
@@ -63,8 +62,7 @@ void daObjGuragura_c_EmitDestructor(daObjGuragura_c *p) {
     p->~daObjGuragura_c();
 }
 
-/* ROM ordinal 2 -- 0x020b6074, size 0x88.
- * Per-frame tilt: live quaternion to a matrix, offset by position >> 3,
+/* Per-frame tilt: live quaternion to a matrix, offset by position >> 3,
  * apply mAngle.y, publish as the model matrix. */
 void daObjGuragura_c::UpdateModelMatrix() {
     Matrix4x3 q;
@@ -77,8 +75,7 @@ void daObjGuragura_c::UpdateModelMatrix() {
     mModel.mat4x3 = gScratchMtx;
 }
 
-/* ROM ordinal 3 -- 0x020b60fc, size 0x48.
- * Teardown half both leaves call: disable the mesh if live, then release
+/* Teardown half both leaves call: disable the mesh if live, then release
  * the leaf's two SharedFilePtrs. */
 s32 daObjGuragura_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
     if (mMeshCollider.IsEnabled())
@@ -88,13 +85,11 @@ s32 daObjGuragura_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
     return 1;
 }
 
-/* ROM ordinal 4 -- vtable slot 9, ov002 0x020b6144. Key function. */
 s32 daObjGuragura_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* ROM ordinal 5 -- vtable slot 6, ov002 0x020b616c. */
 s32 daObjGuragura_c::Behavior() {
     if (IsOffScreen(this)) {
         if (mMeshCollider.IsEnabled()) {
@@ -103,10 +98,10 @@ s32 daObjGuragura_c::Behavior() {
         return 1;
     }
     if (DecIfAbove0_Byte(&mSettleDelay) == 0) {
-        mTiltTarget[0] = data_02092768.x;
-        mTiltTarget[1] = data_02092768.y;
-        mTiltTarget[2] = data_02092768.z;
-        mTiltTarget[3] = data_02092768.w;
+        mTiltTarget[0] = gIdentityQuaternion.x;
+        mTiltTarget[1] = gIdentityQuaternion.y;
+        mTiltTarget[2] = gIdentityQuaternion.z;
+        mTiltTarget[3] = gIdentityQuaternion.w;
     }
     Quaternion_SLerp(mTilt, mTiltTarget, 0x199, mTilt);
     UpdateModelMatrix();
@@ -117,8 +112,7 @@ s32 daObjGuragura_c::Behavior() {
     return 1;
 }
 
-/* ROM ordinal 6 -- 0x020b6244, size 0x88.
- * Shared resource setup both leaves call. Slot 0 is dExtSimpleModel_c::LoadFile, slot 1
+/* Shared resource setup both leaves call. Slot 0 is dExtSimpleModel_c::LoadFile, slot 1
  * is dBgW_Kc::LoadFile, slot 2 is CLPS into SetFile; then install
  * StoodOnCallback as the collider callback. */
 s32 daObjGuragura_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
@@ -131,8 +125,7 @@ s32 daObjGuragura_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
     return 1;
 }
 
-/* ROM ordinal 7 -- 0x020b62cc, size 0xa8.
- * Landing on the slab: flag mBumped, invert mClsnMat through the arm9
+/* Landing on the slab: flag mBumped, invert mClsnMat through the arm9
  * scratch matrix, double the toucher's vertical component in slab space,
  * and make mTiltTarget the rotation that carries +Y onto it. Arms
  * mSettleDelay with 10 frames. */
@@ -152,8 +145,7 @@ void daObjGuragura_c::TiltToward(unsigned char *rider) {
     mSettleDelay = 10;
 }
 
-/* ROM ordinal 8 -- 0x020b6374, size 0x14.
- * dBgW callback InitResourcesFrom installs: drops the collider and forwards
+/* dBgW callback InitResourcesFrom installs: drops the collider and forwards
  * the other two into TiltToward. long_calls is the ROM's pooled absolute
  * tail-call. */
 #pragma long_calls on

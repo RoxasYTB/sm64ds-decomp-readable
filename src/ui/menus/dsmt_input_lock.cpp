@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_input_lock -- ov007 unit 0x020c1d78..0x020c1db0: 3 functions, .text only.
+/* dsmt_input_lock -- ov007 unit: 3 functions, .text only.
  *
  * The menu's input locks. ov007 is the title and file-select menu program
  * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so
@@ -14,10 +14,10 @@
  * views' touch selection all ignore input while it is set. Three sites load
  * InputLock_Clear or InputLock_Set as a function pointer.
  *
- * Edges: the table (the 0x28-byte bss block at 0x02104bec) is referenced by
+ * Edges: the table (the 0x28-byte bss block) is referenced by
  * these three functions and nothing else in the overlay. It sits in link
  * order between the bss words dsmt_texture's functions use
- * (0x02104bdc..0x02104be8) and the one dsmt_menu_mem's use (0x02104c14). The
+ * (0x02104bdc..0x02104be8) and the one dsmt_menu_mem's use. The
  * neighbours Stroke_DrawRibbon and Touch_Update (the touch-record
  * update) reference none of it.
  *

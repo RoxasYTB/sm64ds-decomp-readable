@@ -1643,10 +1643,10 @@
     {
       "symbol": "_ZN7Vector3C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d384",
+      "canonical_symbol": "Vector3_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d384",
-      "reason": "Native daIwante_c construction uses the actual Vector3 mDustPos[20] array at +0x4dc, stride12. Retail factory +0xa0 names func_0203d384 as its constructor callback and +0x98 names Vector3D1 at arm9:0x020072c0; the native D1 tears down that same array. The complete emitted Vector3C1 body is the exact4-byte retail callback and contains no relocations; the existing canonical-duplicate policy proves it before externalizing this spelling."
+      "reason": "Native daIwante_c construction uses the actual Vector3 mDustPos[20] array at +0x4dc, stride12. Retail factory +0xa0 names Vector3_EmptyConstructor as its constructor callback and +0x98 names Vector3D1 at arm9:0x020072c0; the native D1 tears down that same array. The complete emitted Vector3C1 body is the exact4-byte retail callback and contains no relocations; the existing canonical-duplicate policy proves it before externalizing this spelling."
     },
     {
       "symbol": "_ZN10dBgActor_cD2Ev",

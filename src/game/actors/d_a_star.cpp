@@ -12,7 +12,7 @@
  * give decimal values); angles are s16 (0x10000 = a full turn); a model or
  * shadow matrix takes the position >> 3. Hit-flag bits and sound ids stay
  * numbers; the sound calls are func_02012694 (positional, bank 3) and
- * func_02012790 (2D, bank 2).
+ * Sound_PlayBank2_2D (2D, bank 2).
  *
  * Leftover. The first three items were tried in their clean form and moved
  * the bytes; the rest are names or types the evidence does not give:
@@ -98,11 +98,11 @@ enum { CUTSCENE_FLAG = 0x4000000 };
 extern "C" {
 /* dExtAnmModel_c::SetAnim, called with a scalar speed. */
 extern char data_02082714[];
-extern int func_0203d024(struct Vector3*, struct Vector3*);
+extern int Vec3_NotEqual(struct Vector3*, struct Vector3*);
 }
 
 extern "C" void DeathTable_ClearBit(int);
-extern "C" void FUN_0202a130(void);
+extern "C" void ShowVsNewStarBanner(void);
 
 extern void UnloadSilverStarAndNumber(void);
 extern "C" {
@@ -127,7 +127,7 @@ static inline int IsSilverStar(dActor_c *actor) {
     return actor->actorID == ACTOR_SILVER_STAR;
 }
 
-extern void func_02035860(dBgCh_Actr *o, const Vector3 *src);
+extern void dBgCh_Actr_SetActorPos(dBgCh_Actr *o, const Vector3 *src);
 extern "C" {
 extern dCamera_c *gCamera;
 }
@@ -157,7 +157,7 @@ extern "C" {
 extern u8 gCollectedStarId;
 extern u8 gNewStarCollected;
 extern s16 gNumCoins[];
-extern u8 data_0209d684;
+extern u8 gMsgChoiceResult;
 }
 
 extern "C" s16 GetAngleToCamera(int i);
@@ -166,7 +166,7 @@ extern u8 *gVsStarSpawnOrder;
 }
 
 extern "C" {
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern s8 gNumStageStars[];
 extern signed char gNumStageStars[];
 }
@@ -177,7 +177,7 @@ extern ModelFile gStarBoxModelFile;
 extern ModelFile gStarBaseModelFile;
 extern AnimFile gPowerStarSwimGetAnimationFile;
 extern AnimFile gPowerStarWaitAnimationFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern int gStarClsnOffset[3];
 extern StateHandler sPowerStarStates[];
 extern u8 gCurrentStarId;
@@ -548,7 +548,7 @@ int daStarBase_c::InitResources()
     }
 
     if (mState != 0) {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+        dExtSimpleModel_c::LoadFile(gNumberModelFile);
         if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, 0x19) == 0) {
             return 0;
         }
@@ -775,7 +775,7 @@ int daStarBase_c::CleanupResources()
 {
     if (mState != 0) {
         gStarBoxModelFile.Release();
-        data_ov002_0210d9a8.Release();
+        gNumberModelFile.Release();
     } else {
         gStarBaseModelFile.Release();
     }
@@ -1018,7 +1018,7 @@ void daStar_c::StateIdle() {
             if (mAppearTimer >= lim + 0xa &&
                 !mBits.appeared) {
                 mBits.appeared = 1;
-                func_02012790(0x41);
+                Sound_PlayBank2_2D(0x41);
             }
             mStateTimer = 0;
         } else {
@@ -1028,7 +1028,7 @@ void daStar_c::StateIdle() {
             } else if (mScale.x != 0) {
                 int step2;
                 if (mStateTimer == 0)
-                    func_02012790(0x42);
+                    Sound_PlayBank2_2D(0x42);
                 spd2 = mScale.x;
                 if (mStateTimer <= 15) {
                     mStateTimer += 1;
@@ -1295,15 +1295,15 @@ void daStar_c::StateCollectTalk() {
 LA:
         if (mBits.answer == 0) {
             u16 *starFlags = &mStarFlags;
-            *starFlags = (*starFlags & ~0xc00) | ((data_0209d684 & 3) << 10);
+            *starFlags = (*starFlags & ~0xc00) | ((gMsgChoiceResult & 3) << 10);
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
-                    func_02012790(0x57);
+                    Sound_PlayBank2_2D(0x57);
                 } else if (b3 != 2) {
                     mBits.answer = 0;
                 } else {
-                    func_02012790(0x5c);
+                    Sound_PlayBank2_2D(0x5c);
                 }
             }
         }
@@ -1335,7 +1335,7 @@ LA:
 /* STATE_SAVE_MESSAGE: walks the save prompt one mTalkStep at a time. Step 2
  * waits for the talk to end (answer 1 shows saving message 0x295 and goes to
  * 3, answer 2 ends the talk and skips to 4), 3 and 5 wait for the message box
- * to close (data_0209d660), 4 asks ShowStarCountMessage whether there is more
+ * to close (gMsgBoxOpen), 4 asks ShowStarCountMessage whether there is more
  * to say, and 6 hides the star and finishes the collection. Kind 9 keeps
  * adjusting the music. */
 void daStar_c::StateSaveMessage() {
@@ -1363,7 +1363,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case 3:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             mTalkStep++;
         }
         break;
@@ -1375,7 +1375,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case 5:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             Message::EndTalk();
             mTalkStep++;
         }
@@ -1697,7 +1697,7 @@ int daStar_c::Collect(daPly_c *player) {
             mSeqTimer = 0;
             mParticle[1] = 0;
             mParticle[0] = mParticle[1];
-            func_02012790(0x2d);
+            Sound_PlayBank2_2D(0x2d);
             mdCc_c.flags |= 1;
             mdCc_c.Clear();
             SpawnCollectSoundObj(0x14);
@@ -1772,7 +1772,7 @@ int daStar_c::Collect(daPly_c *player) {
         if (mHomeState == STATE_WAIT_MARKER) {
             gNumVsStarsCollected++;
         }
-        func_02012790(0x2d);
+        Sound_PlayBank2_2D(0x2d);
         mState = STATE_COLLECT_BEGIN;
         mPlayer = player;
         {
@@ -1790,7 +1790,7 @@ int daStar_c::Collect(daPly_c *player) {
             }
         }
         StopMotion();
-        data_0209d684 = 0;
+        gMsgChoiceResult = 0;
         return 1;
     }
     return 0;
@@ -1884,7 +1884,7 @@ void daStar_c::AddStarMarker()
             if (gNumVsStarsCollected == 0)
                 return;
         }
-        FUN_0202a130();
+        ShowVsNewStarBanner();
         return;
     }
 }
@@ -1935,7 +1935,7 @@ void daStar_c::ReturnToHome() {
 
     if (mHomeState == STATE_WAIT_MARKER) {
         mPos = mHomePos;
-        func_02035860((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
+        dBgCh_Actr_SetActorPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
         mState = mHomeState;
         StopMotion();
         mdCc_c.flags |= 1;
@@ -1961,7 +1961,7 @@ void daStar_c::ReturnToHome() {
     }
 
     mPos = mHomePos;
-    func_02035860((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
+    dBgCh_Actr_SetActorPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
     mState = mHomeState;
     mSpeed.y = 0x20000;
     SetDefaultGravity();
@@ -2209,7 +2209,7 @@ Vector3 daStar_c::ComputeStarCenter() {
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;
-    if (func_0203d024(&b->mCenter, &zero) != 0) {
+    if (Vec3_NotEqual(&b->mCenter, &zero) != 0) {
         out->x = b->mCenter.x;
         out->y = b->mCenter.y;
         out->z = b->mCenter.z;
@@ -2606,7 +2606,7 @@ void daStar_c::LinkRandomFreeMarker() {
         }
     } while (cnt < 5);
 
-    idx = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) % (unsigned int)cnt;
+    idx = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % (unsigned int)cnt;
     found = arr[idx];
     if (found == 0) return;
     mMarkerID = found->uniqueID;
@@ -2627,7 +2627,7 @@ void daStar_c::RelinkMarker() {
     mPos.x = s[0];
     mPos.y = s[1];
     mPos.z = s[2];
-    func_02035860((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
+    dBgCh_Actr_SetActorPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
     if (a->mState == STATE_LAND) {
         mHomeState = a->mLinkedStarState;
         mState = mHomeState;
@@ -2780,7 +2780,7 @@ void daStar_c::CollectNoPose(daPly_c *arg) {
     mSoundObjMode = 1;
     StopMotion();
     CollectStarInCurLevel(mStarID);
-    func_02012790(0x2d);
+    Sound_PlayBank2_2D(0x2d);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2876,7 +2876,7 @@ void force_daStarBase_c_dtor_order() {
     daStarBase_c *p = 0;
     delete p;
     p->~daStarBase_c();
-    func_02012790(0);
+    Sound_PlayBank2_2D(0);
 }
 
 /* The nine file-scope resource handles, in retail initializer order: five

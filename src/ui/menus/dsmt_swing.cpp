@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_swing -- ov007 unit 0x020c9a84..0x020ca1d4: 6 functions, .text only.
+/* dsmt_swing -- ov007 unit: 6 functions, .text only.
  *
  * The menu's item swings. ov007 is the title and file-select menu program
  * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so

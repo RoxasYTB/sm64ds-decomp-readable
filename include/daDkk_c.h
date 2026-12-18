@@ -14,7 +14,7 @@
  * this base). daDsnBase_c's own destructor is defined inline in its class
  * body specifically so descendants inline its teardown rather than emitting
  * a `bl` to it; this class defines its own destructor inline for the
- * separate reason spelled out at the declaration below. D1 (0x021118c8) and D0
+ * separate reason spelled out at the declaration below. D1 and D0
  * (0x02111928) both walk: own vptr, then daDsnBase_c's (inlined --
  * dExtShadowModel_c@0x338 then dExtAnmTexPat_c@0x324), then dBgActor_c's (also
  * inlined, per its own header's convention -- dBgW_KcMbg@0x124 and
@@ -64,7 +64,7 @@ struct daDkk_c : daDsnBase_c {
        style choice. mwccarm 2004/b56's destructor-variant order is a closed,
        measured lever set: a destructor DEFINED IN THE CLASS BODY emits D1 then
        D0 and nothing else, while an out-of-line definition emits D2, D0, D1 and
-       adds a homeless D2. The cartridge holds D1 at 0x021118c8 BELOW D0 at
+       adds a homeless D2. The cartridge holds D1 BELOW D0 at
        0x02111928 and carries no D2 at all, so only the in-class form reproduces
        it. The out-of-line spelling this header used to carry came from the
        one-function shards, each of which compiled alone and so never exposed

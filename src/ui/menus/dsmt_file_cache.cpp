@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_file_cache -- ov007 unit 0x020b3edc..0x020b413c: 4 functions and the
+/* dsmt_file_cache -- ov007 unit: 4 functions and the
  * file-cache bss 0x02103368..0x02103428.
  *
  * The title menu's file cache. ov007 is the title and file-select menu
@@ -19,7 +19,7 @@
  * FileCache_Release releases one slot and FileCache_ReleaseAll releases
  * them all and clears the callbacks.
  *
- * Edges: the bss words 0x02103368..0x02103428 are referenced by these
+ * Edges: the bss words are referenced by these
  * four functions and nothing else in the overlay. The previous function,
  * Cursor_TouchItem, belongs to the module of bss 0x02103360
  * (dsmt_cursor); the next one, ItemView_DrawNumber, touches none of this

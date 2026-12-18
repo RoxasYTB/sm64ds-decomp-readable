@@ -6,13 +6,13 @@
 /* Tall, Tall Mountain's rolling log. `hm` is the ROM's tag for that stage.
  *
  * NAME. The cartridge spells this class daObjHmMaruta_c. Read straight out of
- * extracted/overlays/overlay_0030.bin (ov030 loads at 0x021111a0):
+ * extracted/overlays/overlay_0030.bin (ov030 loads):
  *
- *   _ZTV15daObjHmMaruta_c  ov030 0x02115a48  address point; storage starts at
- *                          0x02115a40 = [0x00000000, 0x021159f8]
- *   _ZTI15daObjHmMaruta_c  ov030 0x021159f8  = [0x0209a764 __si_class_type_info,
- *                          0x02115a10, 0x02114350 _ZTI13daObjMaruta_c (ov022)]
- *   _ZTS15daObjHmMaruta_c  ov030 0x02115a10  = "15daObjHmMaruta_c\0"
+ *   _ZTV15daObjHmMaruta_c  address point; the two words before it are
+ *                          [0 (offset-to-top), &_ZTI15daObjHmMaruta_c]
+ *   _ZTI15daObjHmMaruta_c  [__si_class_type_info, &_ZTS15daObjHmMaruta_c,
+ *                          _ZTI13daObjMaruta_c (ov022)]
+ *   _ZTS15daObjHmMaruta_c  "15daObjHmMaruta_c\0"
  *
  * So the vtable's typeinfo word names the same triple, and the tree's former
  * spelling, RollingLogTtm, was coined: it lived on the vtable and the five
@@ -39,7 +39,7 @@ struct daObjHmMaruta_c : daObjMaruta_c {
        key function and mwccarm lowers it as D0 ahead of D1 plus a D2 the
        cartridge has no home for; defined here, the key function moves to
        Behavior and the vtable's slots 16 and 17 emit D1 then D0, which is the
-       ROM order (D1 0x0211155c, D0 0x021115ac). The three vptr stores are
+       ROM order. The three vptr stores are
        daObjMaruta_c's inline destructor and dBgActor_c's, not a body here. */
     virtual ~daObjHmMaruta_c() {} /* slots 16 (D1), 17 (D0) */
 

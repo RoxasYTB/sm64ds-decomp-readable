@@ -1,5 +1,5 @@
 //cpp
-/* German controller-mode texts (gControllerModeTextsDe; GetOwnerLanguage() == 3). ov001 .data 0x020ac64c..0x020acb68.
+/* German controller-mode texts (gControllerModeTextsDe; GetOwnerLanguage() == 3). ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

@@ -25,15 +25,15 @@ enum d_a_obj_wc_obj01_AssetId { ASSET_WC_OBJ01_BMD = 0x06cc, ASSET_WC_OBJ01_KCL 
 
 /* The board's model, collision and collision-properties table. The handles
    themselves are constructed below, with the TU's other static-init globals. */
-extern CLPS_Block data_ov029_0211300c;
+extern CLPS_Block sObjWcObj01Clps;
 
 extern ModelFile gWcObj01ModelFile;
 extern ClsnFile gWcObj01CollisionFile;
 
-daObjFloatBoard_c_Resources data_ov029_02113be8 = {
+daObjFloatBoard_c_Resources sWcObj01Resources = {
     &gWcObj01ModelFile,
     &gWcObj01CollisionFile,
-    &data_ov029_0211300c,
+    &sObjWcObj01Clps,
 };
 
 daObjWcObj01_c *daObjWcObj01_c_classInit();
@@ -54,7 +54,7 @@ int daObjWcObj01_c::InitResources() {
     int waterY;
     int x, y, z;
 
-    if (InitResourcesFrom(&data_ov029_02113be8) != 0) {
+    if (InitResourcesFrom(&sWcObj01Resources) != 0) {
         waterY = GetWaterHeightWDW();
         if (mPos.y > waterY) {
             dBgCh_Lin line;

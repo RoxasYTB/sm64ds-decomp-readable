@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* The screen-fade interpolator base at 0x020175e8..0x0201786c.
+/* The screen-fade interpolator base.
  *
  * VTABLE NAMES. The ROM proves the three address points and their contents:
  * data_0208eafc (dFader_c), data_0208eacc (dFdBrightness_c) and data_0208eb2c
@@ -16,7 +16,7 @@
  * LAYOUT. dFader_c is polymorphic -- the ROM carries its vtable at data_0208eafc,
  * and dFader_c::~dFader_c stores it into [this+0x0]. So the vptr is at 0x0 and the first
  * data member starts at 0x4. dFader_c::AdvanceInterp reads an fx32 at 0x8 and
- * passes &[this+0x4] to the 20.12 approach helper at 0x0203ae58, which pins
+ * passes &[this+0x4] to the 20.12 approach helper, which pins
  * currInterp=0x4 and speed=0x8, both 4 bytes. dFdWipe_c::dFdWipe_c writes
  * 0x1000 to [this+0x4] and 0 to [this+0x8] on the way up the chain, which is
  * the same two fields seen from the constructor side.
@@ -38,11 +38,11 @@
  * A null slot is a pure virtual, so dFader_c is ABSTRACT and declares eight of
  * them -- which is why nothing in the ROM ever instantiates one. The names and
  * order come from the concrete tables, where every slot resolves: data_0208eacc,
- * data_0208eb2c and _ZTV9dFdWipe_c (0x0208ea9c) are each ten entries long and
+ * data_0208eb2c and _ZTV9dFdWipe_c are each ten entries long and
  * agree slot for slot.
  *
  * THE CHAIN is dFader_c -> dFdBrightness_c -> dFdColor_c -> dFdWipe_c, and
- * _ZN9dFdWipe_cC1Ev (0x02017480) is the single clearest statement of it: it
+ * _ZN9dFdWipe_cC1Ev is the single clearest statement of it: it
  * writes all four vtables into [this+0x0] in that exact order, 0x0208eafc then
  * 0x0208eacc then 0x0208eb2c then 0x0208ea9c, one per sub-object constructor.
  * The ROM's own type graph says the same -- tools/rtti_extract.py reads

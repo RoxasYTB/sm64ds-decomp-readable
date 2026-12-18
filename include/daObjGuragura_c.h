@@ -13,11 +13,10 @@
  * regenerate line is gone with the generated body: that tool deletes only files
  * that still carry it, and this one is hand-written now.
  *
- *   _ZTI15daObjGuragura_c  ov002 0x0210905c
- *   _ZTS15daObjGuragura_c  ov002 0x02109068   "15daObjGuragura_c"
- *   vtable                 ov002 0x02109084, 32 slots, same count as the base
+ * _ZTS15daObjGuragura_c "15daObjGuragura_c"
+ * vtable _ZTV15daObjGuragura_c, 32 slots, same count as the base
  *   kind                   __si_class_type_info, ONE base, subobject offset 0
- *   base                   dBgActor_c, ov002 0x021089ec -- the tree's dBgActor_c
+ * base dBgActor_c, _ZTI10dBgActor_c -- the tree's dBgActor_c
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null. Its
  * own overrides are slots 6 (Behavior), 9 (Render), 16 (D1) and 17 (D0).
@@ -29,13 +28,13 @@
  * SIZE 0x350, the literal both factories pass to fBase_c::operator new.
  *
  * TWO QUATERNIONS, AND THEY CLOSE ON EACH OTHER. This class's own Behavior,
- * `daObjGuragura_c::Behavior` (0x020b616c), ends with
+ * `daObjGuragura_c::Behavior`, ends with
  *
  *     Quaternion_SLerp(this+0x320, this+0x330, 0x199, this+0x320)
  *
  * so 0x320 is the current orientation and 0x330 the target, both 4 x s32 = 0x10.
  * 0x320 + 0x10 = 0x330 and 0x330 + 0x10 = 0x340, and the same function writes the
- * target as exactly four words from data_02092768[0..3]. The generated body had
+ * target as exactly four words from gIdentityQuaternion[0..3]. The generated body had
  * those four words as four separate s32 at 0x330/0x334/0x338/0x33c and no 0x320 at
  * all; they are one quaternion.
  *
@@ -68,7 +67,7 @@ struct daObjGuragura_c : dBgActor_c {
     /* INLINE ON PURPOSE, for the reason include/dBgActor_c.h gives for its own:
        every descendant's destructor inlines this body rather than calling
        _ZN15daObjGuragura_cD1Ev (which does exist out of line, at ov002
-       0x020b6030, still under its func_ov002_ name). An out-of-line declaration
+       still under its func_ov002_ name). An out-of-line declaration
        here would make each descendant emit a `bl` the ROM does not have. */
     virtual ~daObjGuragura_c() {}
 
@@ -85,11 +84,11 @@ struct daObjGuragura_c : dBgActor_c {
        non-inline virtual declared in the class -- is whichever of these comes
        first, and the key function's translation unit is the one mwccarm asks to
        emit _ZTV15daObjGuragura_c. That symbol is already delinked data (ov002
-       0x02109084, config/arm9/overlays/ov002/symbols.txt), and tools/eligible.py
+       config/arm9/overlays/ov002/symbols.txt), and tools/eligible.py
        drops any file whose object carries a section other than .text -- so a TU
        that KEPT it would be dropped from the build entirely and the functions it
        defines would stop being compiled, with every gate still reporting green.
-       Render's definition (ov002 0x020b6144) now lives in
+       Render's definition now lives in
        src/game/actors/d_a_obj_guragura.cpp, so that file IS this class's key-function
        TU. It stays eligible anyway: mwccarm dead-strips the vtable and RTTI it
        asks for, and `python tools/tubuild.py verify ov002/daObjGuragura_c` records

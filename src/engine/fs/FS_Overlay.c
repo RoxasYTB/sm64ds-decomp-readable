@@ -1,4 +1,4 @@
-/* Overlays (the Nitro SDK's FS_overlay.c), arm9 .text 0x0205db88..0x0205e0f4.
+/* Overlays (the Nitro SDK's FS_overlay.c), arm9 .text.
  *
  * FS_LoadOverlayInfo reads an overlay's 0x20-byte table entry, from the
  * in-memory table when one is attached (fsi_ovt9 and fsi_ovt7) and
@@ -21,7 +21,7 @@
  * - FS_EndOverlay takes a destructor in the image or an object in the bss,
  *   where the later SDK takes either anywhere in the overlay.
  * The game keeps its own copies of the loaders: FS_LoadOverlay at
- * 0x02018ad0, func_02018b64 (FS_LoadOverlayImage) and func_02018c00
+ * 0x02018ad0, myFS_LoadOverlayImage (FS_LoadOverlayImage) and myFS_LoadOverlayInfo
  * (FS_LoadOverlayInfo).
  */
 #include "types.h"

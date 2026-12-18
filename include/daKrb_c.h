@@ -10,8 +10,8 @@
 
 /* Goomba (KURIBO 200 / KURIBO_S 201 / KURIBO_L 202) -- ov084/daKrb_c.
  *
- * RTTI ov084:0x021308d4 is the length-prefixed string 7daKrb_c;
- * _ZTI7daKrb_c at 0x021308e0 points its name word there and its base
+ * RTTI ov084 is the length-prefixed string 7daKrb_c;
+ * _ZTI7daKrb_c points its name word there and its base
  * at dCapEnemy_c. The tree used to carry this class under the coined
  * English name Goomba.
  *

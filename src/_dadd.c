@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _dadd at 0x01ff8000 (ITCM), also known as func_01ff8000 -- double-precision add. The
+// _dadd (ITCM), also known as func_01ff8000 -- double-precision add. The
 // compiler emits a call to this for every `+` on a double; it is the toolchain's own
 // runtime, shipped as assembly, and there is no C source for it in the game.
 //
@@ -9,24 +9,24 @@
 // into this function's own magnitude-ADD core (right after the header, no branch taken);
 // differing signs need a magnitude SUBTRACT instead, so the taken branch tail-jumps into
 // `func_01ff8e10` (the double-subtract primitive two rows down) at its OWN magnitude-
-// subtract core, `_dsub_core` (0x01ff8e20, its header's +0x10). `func_01ff8e10` is built
+// subtract core, `_dsub_core` (its header's +0x10). `func_01ff8e10` is built
 // the same way in reverse: its own same-sign case IS a subtract (falls into its local
 // core) and its differing-sign case tail-jumps back into THIS function's magnitude-add
-// core, `_dadd_core` (0x01ff8010, this function's header's +0x10) -- a live entry into
+// core, `_dadd_core` (this function's header's +0x10) -- a live entry into
 // the middle of a sibling function's body, which no C construct can express (there is no
 // way to jump into another function's interior and keep executing with its register
 // state, let alone have two functions each be the other's continuation).
 // config/arm9/itcm/symbols.txt carries `_dadd_core` and `_dsub_core` as the two label
 // aliases this cross-linkage needs.
 //
-// Every exceptional path reads the FP status word through func_0207322c and, when the
-// matching trap is enabled, leaves through func_0206dd7c or func_0206dcd4 with a packed
+// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
+// matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
 // exception code -- the same helpers func_01ff8708 (_dmul) uses, confirming this is one
 // hand-written runtime block, not compiled C.
 
-extern unsigned int *func_0207322c(void);
-extern double func_0206dd7c(double a, int op);
-extern double func_0206dcd4(double a, double b, int op);
+extern unsigned int *__rt_fp_status_addr(void);
+extern double SoftFp_TrapDoubleUnary(double a, int op);
+extern double SoftFp_TrapDoubleDoubleResult(double a, double b, int op);
 extern void _dsub_core(void);
 
 asm double _dadd(double a, double b)
@@ -104,7 +104,7 @@ _L0e4:
     ldmeqia sp!, {r4, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -246,7 +246,7 @@ _L2ec:
     ldmeqia sp!, {r4, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -315,7 +315,7 @@ _L3f8:
     ldmneia sp!, {r4, lr}
     bxne lr
     stmdb sp!, {r0, r1, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, ip, lr}
     ldr r3, [r2]
@@ -328,7 +328,7 @@ _L3f8:
     bx lr
 _L444:
     stmdb sp!, {r0, r1, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, ip, lr}
     ldr r3, [r2]
@@ -347,7 +347,7 @@ _L47c:
     movge lr, #0x80000000
     movlt lr, #0
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov ip, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [ip]
@@ -385,7 +385,7 @@ _L510:
     add sp, sp, #0x10
     sub r1, r1, #0x60000000
     ldr r2, =0x10000091
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr
 _L528:
@@ -398,21 +398,21 @@ _L528:
     orr r1, r1, r2, lsl #20
     orr r1, r1, lr
     ldr r2, =0x10000091
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr
 _L558:
     ldmia sp!, {r0, r1, r2, r3}
     ldr ip, =0x04000091
     stmdb sp!, {ip}
-    bl func_0206dcd4
+    bl SoftFp_TrapDoubleDoubleResult
     add sp, sp, #4
     ldmia sp!, {r4, lr}
     bx lr
 _L574:
     add sp, sp, #0x10
     ldr r2, =0x40000091
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr
 }

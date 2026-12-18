@@ -91,7 +91,7 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN10daObjKey_c19func_ov089_0213115cEi",
+      "symbol": "_ZN10daObjKey_c14SetCollectAnimEi",
       "address": "0x0213115c",
       "size": "0x00000064",
       "legacy_source": "src/func_ov089_0213115c.cpp",
@@ -119,14 +119,14 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN10daObjKey_c19func_ov089_02131dccER7daPly_c",
+      "symbol": "_ZN10daObjKey_c14CollectLastKeyER7daPly_c",
       "address": "0x02131dcc",
       "size": "0x00000028",
       "legacy_source": "src/func_ov089_02131dcc.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN10daObjKey_c19func_ov089_02131df4ER7daPly_c",
+      "symbol": "_ZN10daObjKey_c12StartCollectER7daPly_c",
       "address": "0x02131df4",
       "size": "0x00000110",
       "legacy_source": "src/func_ov089_02131df4.c",
@@ -263,14 +263,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov089_02132880",
+      "symbol": "sKeyAnimationFiles",
       "address": "0x02132880",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "five collect-animation handles indexed by mAnimID; the first slot is null"
     },
     {
-      "symbol": "data_ov089_021328b4",
+      "symbol": "sKeyModelFiles",
       "address": "0x021328b4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -356,7 +356,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x44f animation handle"
     },
     {
-      "symbol": "data_ov089_02132ca4",
+      "symbol": "sKeyColliderOffset",
       "address": "0x02132ca4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -398,7 +398,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x44e animation handle"
     },
     {
-      "symbol": "data_ov089_02132cec",
+      "symbol": "sKeyStates",
       "address": "0x02132cec",
       "size": "0x54",
       "binding": "STB_GLOBAL",
@@ -1124,7 +1124,7 @@
       "source": "0x021328bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210da40",
+      "symbol": "gMarioCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210da40"
@@ -1134,7 +1134,7 @@
       "source": "0x021328c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9a0",
+      "symbol": "gLuigiCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9a0"
@@ -1144,7 +1144,7 @@
       "source": "0x021328c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9c0",
+      "symbol": "gWarioCapModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9c0"
@@ -1494,7 +1494,7 @@
       "source": "0x02132ad0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov089_02132cec",
+      "symbol": "sKeyStates",
       "addend": 0,
       "target_module": "ov089",
       "target_address": "0x02132cec"

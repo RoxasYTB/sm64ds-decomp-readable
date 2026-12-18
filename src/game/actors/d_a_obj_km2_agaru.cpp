@@ -1,7 +1,7 @@
 //cpp
 /* What stays:
- * - data_ov045_02113180 and 02113188 are this TU's KCL and BMD handles.
- *   data_ov045_021125d0, the CLPS block, stays overlay data.
+ * - gKm2AgaruCollisionFile and 02113188 are this TU's KCL and BMD handles.
+ *   sObjKm2AgaruClps, the CLPS block, stays overlay data.
  *
  * daObjKm2_Agaru_c, the Fire Sea rising platform. It waits, pauses 20
  * frames, rises 10.0 a frame to 1500.0, pauses, then sinks back.
@@ -17,9 +17,9 @@ enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_K
 
 struct KCL_File;
 
-extern ClsnFile data_ov045_02113180;  /* the KCL */
-extern ModelFile data_ov045_02113188; /* the BMD */
-extern CLPS_Block data_ov045_021125d0;
+extern ClsnFile gKm2AgaruCollisionFile;  /* the KCL */
+extern ModelFile gKm2AgaruModelFile; /* the BMD */
+extern CLPS_Block sObjKm2AgaruClps;
 
 enum {
     kPlayerActorID = 0xbf,
@@ -44,12 +44,12 @@ void daObjKm2_Agaru_c::OnStoodOn(dActor_c *other) {
 }
 
 s32 daObjKm2_Agaru_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov045_02113188), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm2AgaruModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov045_02113180);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov045_021125d0);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gKm2AgaruCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjKm2AgaruClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
@@ -106,8 +106,8 @@ s32 daObjKm2_Agaru_c::Render() {
 
 s32 daObjKm2_Agaru_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov045_02113188.Release();
-    data_ov045_02113180.Release();
+    gKm2AgaruModelFile.Release();
+    gKm2AgaruCollisionFile.Release();
     return 1;
 }
 
@@ -116,5 +116,5 @@ s32 daObjKm2_Agaru_c::CleanupResources() {
 
 /* The static-init globals -- mwcc emits __sinit_d_a_obj_km2_agaru.cpp
    from these: one ctor veneer plus destructor registration per handle. */
-ModelFile data_ov045_02113188(ASSET_KM2_AGARU_BMD);
-ClsnFile data_ov045_02113180(ASSET_KM2_AGARU_KCL);
+ModelFile gKm2AgaruModelFile(ASSET_KM2_AGARU_BMD);
+ClsnFile gKm2AgaruCollisionFile(ASSET_KM2_AGARU_KCL);

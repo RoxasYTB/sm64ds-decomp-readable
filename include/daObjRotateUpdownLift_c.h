@@ -18,10 +18,10 @@
  * below are reconstructed source-style names -- evidence-bounded proposals,
  * not recovered SM64DS symbols.
  *
- * daObjRotateUpdownLift_c_classInit_HS_UPDOWN_LIFT at 0x02131ba4 (historical
+ * daObjRotateUpdownLift_c_classInit_HS_UPDOWN_LIFT (historical
  * alias RotatingUpDownPlatformUtm_Spawn) allocates 0x3a8 and installs this
  * class's cartridge vtable. It backs the HS_UPDOWN_LIFT registry profile,
- * whose descriptor at 0x02134c14 is reconstructed as
+ * whose descriptor is reconstructed as
  * g_profile_HS_UPDOWN_LIFT.
  */
 #ifndef DAOBJROTATEUPDOWNLIFT_C_H
@@ -42,7 +42,7 @@ struct daObjRotateUpdownLift_c : dBgActor_c {
     /* Named by the class's own destructor calling dExtShadowModel_c's D1 at +0x320
        -- a relocation the ROM build checks. Was a u8 marker. */
     dExtShadowModel_c mShadowModel;    /* 0x320 */
-    /* The drop shadow's matrix: func_ov091_02131160 builds a Y rotation here,
+    /* The drop shadow's matrix: UpdateShadowAndClip builds a Y rotation here,
        stores position >> 3 in its translation row (0x36c..0x374) and hands it
        to dActor_c::DropShadowScaleXYZ as the Matrix4x3 & after mShadowModel.
        Was pad_348. */
@@ -72,9 +72,9 @@ struct daObjRotateUpdownLift_c : dBgActor_c {
     virtual ~daObjRotateUpdownLift_c();
 
     /* Slot 31, dBgActor_c's own new virtual (include/dBgActor_c.h). Attributed
-       by the vtable: _ZTV23daObjRotateUpdownLift_c carries 0x02131070 at
+       by the vtable: _ZTV23daObjRotateUpdownLift_c carries at
        slot 31, matching config/arm9/overlays/ov091/relocs.txt
-       (0x02134cd8 -> 0x02131070). NOT the key function: the destructor above
+       NOT the key function: the destructor above
        is declared out of line and defined identically in both D1Ev.cpp and
        D0Ev.cpp, so those two TUs keep emitting the vtable -- checked with
        objisolate, not assumed. */
@@ -86,11 +86,12 @@ struct daObjRotateUpdownLift_c : dBgActor_c {
     int Render();
 
     void ResetToHome();
-    void func_ov091_02131160();
-    void func_ov091_02131340();
+    void UpdateShadowAndClip();
+    void WriteModelMatrix();
 
     /* Slot 27, dActor_c's combat-callback override (include/dActor_c.h).
-       Attributed by the vtable: 0x02134cc8 -> 0x021310fc
+       Attributed by the vtable: slot 27 of _ZTV23daObjRotateUpdownLift_c
+       relocates to daObjRotateUpdownLift_c::OnHitByMegaChar
        (config/arm9/overlays/ov091/relocs.txt). */
     void OnHitByMegaChar(daPly_c &player); /* slot 27 */
 };

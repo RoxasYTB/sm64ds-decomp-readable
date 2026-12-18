@@ -12,10 +12,10 @@ _ZN14daObjEmmYuka_c6RenderEv kind:function(arm,size=0x28) addr:0x02111524
 _ZN14daObjEmmYuka_c8BehaviorEv kind:function(arm,size=0x230) addr:0x0211154c
 _ZN14daObjEmmYuka_c13InitResourcesEv kind:function(arm,size=0xb4) addr:0x0211177c
 _Z24daObjEmmYuka_c_classInitv kind:function(arm,size=0x38) addr:0x02111830
-data_ov052_02111868 kind:data(any) addr:0x02111868
-data_ov052_0211186c kind:data(any) addr:0x0211186c
-data_ov052_02111870 kind:data(any) addr:0x02111870
-data_ov052_0211188c kind:data(any) addr:0x0211188c
+sExMMapArea0TexAnimRotations kind:data(any) addr:0x02111868
+sExMMapArea0TexAnimScales kind:data(any) addr:0x0211186c
+sExMMapArea0TexAnimMaterials kind:data(any) addr:0x02111870
+sExMMapArea0TexAnimTranslations kind:data(any) addr:0x0211188c
 data_ov052_0211190c kind:data(any) addr:0x0211190c ambiguous
 data_ov052_02111928 kind:data(any) addr:0x02111928 ambiguous
 data_ov052_0211192c kind:data(any) addr:0x0211192c ambiguous
@@ -35,24 +35,24 @@ __sinit_d_a_obj_emm_log.cpp kind:function(arm,size=0x6c) addr:0x02111b64
 __sinit_d_a_obj_emm_yuka.cpp kind:function(arm,size=0x6c) addr:0x02111bd0
 .p__sinit_d_a_obj_emm_log.cpp kind:data(word) addr:0x02111c3c
 .p__sinit_d_a_obj_emm_yuka.cpp kind:data(word) addr:0x02111c40
-data_ov052_02111c60 kind:data(any) addr:0x02111c60
-data_ov052_02111c64 kind:data(any) addr:0x02111c64
-data_ov052_02111c6c kind:data(any) addr:0x02111c6c
-data_ov052_02111c74 kind:data(any) addr:0x02111c74
-data_ov052_02111c7c kind:data(any) addr:0x02111c7c
-data_ov052_02111c84 kind:data(any) addr:0x02111c84
-data_ov052_02111c90 kind:data(any) addr:0x02111c90
-data_ov052_02111ca0 kind:data(any) addr:0x02111ca0
-data_ov052_02111cb0 kind:data(any) addr:0x02111cb0
-data_ov052_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
-data_ov052_02111ce4 kind:data(any) addr:0x02111ce4
-data_ov052_02111d04 kind:data(any) addr:0x02111d04
-data_ov052_02111d34 kind:data(any) addr:0x02111d34
-data_ov052_02111d6c kind:data(any) addr:0x02111d6c
-data_ov052_02111da4 kind:data(any) addr:0x02111da4
-data_ov052_02111e04 kind:data(any) addr:0x02111e04
-data_ov052_02111e84 kind:data(any) addr:0x02111e84
-data_ov052_02111f44 kind:data(any) addr:0x02111f44
+sExMMapMinimapTiles kind:data(any) addr:0x02111c60
+sExMMapFog kind:data(any) addr:0x02111c64
+sExMMapObjTable kind:data(any) addr:0x02111c6c
+sExMMapArea0ObjTable kind:data(any) addr:0x02111c74
+sExMMapArea0TexAnimMaterialName kind:data(any) addr:0x02111c7c
+sExMMapAreas kind:data(any) addr:0x02111c84
+sExMMapExits kind:data(any) addr:0x02111c90
+sExMMapArea0ObjSubTables kind:data(any) addr:0x02111ca0
+sExMMapArea0TexAnim kind:data(any) addr:0x02111cb0
+sExMMapLevelInfo kind:data(any) addr:0x02111cc8 ambiguous
+sExMMapEntrances kind:data(any) addr:0x02111ce4
+sExMMapPaths kind:data(any) addr:0x02111d04
+sExMMapObjSubTables kind:data(any) addr:0x02111d34
+sExMMapViews kind:data(any) addr:0x02111d6c
+sExMMapPathNodes kind:data(any) addr:0x02111da4
+sExMMapArea0SimpleObjects kind:data(any) addr:0x02111e04
+sExMMapClps kind:data(any) addr:0x02111e84
+sExMMapArea0Objects kind:data(any) addr:0x02111f44
 data_ov052_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
 data_ov052_0211208c kind:data(any) addr:0x0211208c ambiguous
 data_ov052_021120a4 kind:data(any) addr:0x021120a4 ambiguous
@@ -88,7 +88,7 @@ data_ov052_02112464 kind:data(any) addr:0x02112464 ambiguous
 data_ov052_02112494 kind:data(any) addr:0x02112494 ambiguous
 data_ov052_021124ac kind:data(any) addr:0x021124ac ambiguous
 data_ov052_021124c4 kind:data(any) addr:0x021124c4 ambiguous
-data_ov052_021124d4 kind:data(any) addr:0x021124d4
+sEmmLogResources kind:data(any) addr:0x021124d4
 _ZTI13daObjEmmLog_c kind:data(any) addr:0x021124e0
 _ZTS13daObjEmmLog_c kind:data(any) addr:0x021124ec
 data_ov052_021124f8 kind:data(any) addr:0x021124f8 ambiguous
@@ -97,7 +97,7 @@ _ZTV13daObjEmmLog_c kind:data(any) addr:0x02112520
 data_ov052_02112530 kind:data(any) addr:0x02112530 ambiguous
 data_ov052_02112570 kind:data(any) addr:0x02112570 ambiguous
 data_ov052_02112590 kind:data(any) addr:0x02112590 ambiguous
-data_ov052_021125a0 kind:data(any) addr:0x021125a0
+sEmmYukaResources kind:data(any) addr:0x021125a0
 _ZTI14daObjEmmYuka_c kind:data(any) addr:0x021125ac
 _ZTS14daObjEmmYuka_c kind:data(any) addr:0x021125b8
 g_profile_EMM_YUKA kind:data(any) addr:0x021125cc ambiguous

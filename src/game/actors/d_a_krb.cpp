@@ -157,7 +157,7 @@ extern AnimFile gKuriboRunAnimationFile;
 extern ModelFile gKuriboModelModelFile;
 extern ModelFile gKuriboLowModelModelFile;
 extern StateHandler sKrbStates[];
-extern "C" int func_02037e20(int *p);
+extern "C" int CLPS_IsToxic(int *p);
 void func_02012694(unsigned int id, const Vector3 *pos);
 int SurfaceInfo_TestFlag0x20(int *p);
 extern u8 gNumVsStarsCollected;
@@ -258,7 +258,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
     mState = daKrb_c::STATE_TUMBLE;
     mEatenByYoshi = 0;
     mWithMeshClsn.SetLimMovFlag();
-    mWithMeshClsn.Unk_0203589c();
+    mWithMeshClsn.ResetSphereQuery();
     mWithMeshClsn.ClearJustHitGroundFlag();
     mWithMeshClsn.ClearGroundFlag();
     func_02012694(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
@@ -268,7 +268,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
 /* Water / toxic-floor check, run every frame while the Goomba is off the
  * ground. A probe is cast from 400.0 units above it that looks only for water
  * and toxic surfaces (ordinary ground is switched off). If it finds a surface
- * for which func_02037e20 (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
+ * for which CLPS_IsToxic (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
  * the Goomba is below the height of the hit, the Goomba is lost: it drops its
  * coin, poofs, is removed (RemoveSelf), has its cap released and is
  * put back at mHomePos (RespawnIfHasCap). */
@@ -292,7 +292,7 @@ void daKrb_c::CheckHazardBelow() {
         rg.StopDetectingOrdinary();
         rg.SetObjAndPos(pos, this);
         if (rg.DetectClsn() != 0) {
-            if (func_02037e20((int *)&rg.surface) != 0) {
+            if (CLPS_IsToxic((int *)&rg.surface) != 0) {
                 if (rg.clsnY != 0x80000000) {
                     if (mPos.y < rg.clsnY) {
                         SpawnCoin();
@@ -1227,12 +1227,12 @@ void daKrb_c::UpdateWalk() {
 
             if (mHeadingHoldTimer != 0) {
                 mHeadingHoldTimer--;
-            } else if (((unsigned)RandomIntInternal(&data_0209e650.value) >> 16) & 3) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 3) {
                 mTargetAngleY =
-                    mPrevAngle.y + (s16)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+                    mPrevAngle.y + (s16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
                 mHeadingHoldTimer = 100;
             } else {
-                mTargetAngleY = ((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+                mTargetAngleY = ((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
                 BeginJump();
             }
         }
@@ -1325,7 +1325,7 @@ void daKrb_c::UpdateMinionWalk() {
             } else {
                 if (DecIfAbove0_Short(reinterpret_cast<unsigned short *>(&mWanderRerollTimer)) ==
                     0) {
-                    rnd = RandomIntInternal(&data_0209e650.value);
+                    rnd = RandomIntInternal(&gActorRng.value);
                     mWanderRerollTimer = ((rnd >> 0x1b) + 30);
                     mInitAngleY = (rnd >> 0x10);
                 }
@@ -1497,7 +1497,7 @@ int daKrb_c::Render()
  * (chase radius and unstick timer). GetCapState 0 ends the frame; 1 sets
  * mFlags bit 0x10000000 and poofs. A Goomba that is not a king minion,
  * tumbling, held by Yoshi or dying, and more than 1500.0 from the player, is
- * handed to Unk_02005d94 and the frame ends. While mDeathState != 0 the death
+ * handed to RefreshCapOwnership and the frame ends. While mDeathState != 0 the death
  * runs (UpdateKillByInvincibleChar, then UpdateDeathState, which ends it)
  * and the frame ends. UpdateYoshiEatAndHit (Yoshi / hit front end) may end the
  * frame. The animation speed is 1.0 in STATE_TUMBLE and STATE_PAUSE and for a
@@ -1532,7 +1532,7 @@ int daKrb_c::Behavior() {
     if (mGoombaType != GOOMBA_KING_MINION && mState != STATE_TUMBLE && mEatenByYoshi == 0 &&
         mDeathState == DEATH_NONE && IsTooFarAwayFromPlayer(0x5dc000) != 0) /* 1500.0 */
     {
-        Unk_02005d94();
+        RefreshCapOwnership();
         return 1;
     }
 

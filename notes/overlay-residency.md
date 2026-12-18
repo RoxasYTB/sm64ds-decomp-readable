@@ -53,7 +53,7 @@ Note what this does **not** say: [ov000](../config/arm9/overlays/ov000/symbols.t
 
 ## 3. [ov000](../config/arm9/overlays/ov000/symbols.txt) is a boot overlay (**E1**)
 
-`src/func_0201a2f8.cpp` -- loaded, entered at its own base address, unloaded, all
+`src/system/boot/RunBootJob.cpp` -- loaded, entered at its own base address, unloaded, all
 before anything else exists:
 
 ```c
@@ -81,7 +81,7 @@ backwards, which is why `possible()` takes the referring function.
 
 ## 4. The scene slot (**E3**, **E4**)
 
-`GetSceneOverlayID` (`src/unnamed/arm9/0201/func_0201a5cc.c`) is the scene -> overlay map:
+`GetSceneOverlayID` (`src/system/overlay/SceneOverlayHooks.c`) is the scene -> overlay map:
 
 | scene | overlay |
 |---|---|
@@ -95,7 +95,7 @@ backwards, which is why `possible()` takes the referring function.
 single word `data_0208ee4c`, so **exactly one of {[ov002](../config/arm9/overlays/ov002/symbols.txt), [ov003](../config/arm9/overlays/ov003/symbols.txt), [ov005](../config/arm9/overlays/ov005/symbols.txt), [ov006](../config/arm9/overlays/ov006/symbols.txt), [ov007](../config/arm9/overlays/ov007/symbols.txt)}
 is resident**. Scene 6 additionally loads [ov075](../config/arm9/overlays/ov075/symbols.txt) once (file select).
 
-And `src/unnamed/arm9/0201/func_0201a5cc.c:8`:
+And `src/system/overlay/SceneOverlayHooks.c:8`:
 
 ```c
 if (id == (int)&overlay_6) LoadOverlay((int)&overlay_4);
@@ -203,8 +203,8 @@ ambiguity -- and it is now the biggest single block of work left.
 | `src/_ZN8CapEnemy6AddCapEj.c` | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) vs [ov007](../config/arm9/overlays/ov007/symbols.txt); arm9 spans both. |
 | `src/engine/view/d_camera.cpp` (func_02008b4c) | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) vs [ov006](../config/arm9/overlays/ov006/symbols.txt); both hold a real function. |
 | `func_02029408` (in `src/game/stages/d_s_stage_methods.cpp`) | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) `_ZN7daPly_c8CanPauseEv` vs [ov004](../config/arm9/overlays/ov004/symbols.txt) (see below). |
-| `src/unnamed/arm9/0201/func_0201a428.cpp` | [arm9](../config/arm9/symbols.txt) | [ov062](../config/arm9/overlays/ov062/symbols.txt) vs [ov065](../config/arm9/overlays/ov065/symbols.txt), and [ov006](../config/arm9/overlays/ov006/symbols.txt) vs [ov100](../config/arm9/overlays/ov100/symbols.txt) (see below). |
-| `src/func_0201a2f8.cpp` | [arm9](../config/arm9/symbols.txt) | the one place [ov000](../config/arm9/overlays/ov000/symbols.txt) *is* the answer. The tool refuses instead of answering ov001, which is the point of passing the function; the source above settles it by inspection. |
+| `src/system/memory/OverlayGapHeap.cpp` | [arm9](../config/arm9/symbols.txt) | [ov062](../config/arm9/overlays/ov062/symbols.txt) vs [ov065](../config/arm9/overlays/ov065/symbols.txt), and [ov006](../config/arm9/overlays/ov006/symbols.txt) vs [ov100](../config/arm9/overlays/ov100/symbols.txt) (see below). |
+| `src/system/boot/RunBootJob.cpp` | [arm9](../config/arm9/symbols.txt) | the one place [ov000](../config/arm9/overlays/ov000/symbols.txt) *is* the answer. The tool refuses instead of answering ov001, which is the point of passing the function; the source above settles it by inspection. |
 
 Four of these have a second, weaker line of evidence available. **dsd flags a symbol
 `ambiguous` in `symbols.txt` when it invented it only to have a name for a possible

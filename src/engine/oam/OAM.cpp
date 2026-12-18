@@ -1,10 +1,10 @@
 //cpp
-/* arm9/OAM -- the sprite/OAM manager. 0x02020820..0x02021a04, 13 functions.
+/* arm9/OAM -- the sprite/OAM manager, 13 functions.
  *
  * OAM is not polymorphic (no RTTI, no vtable, no ctor/dtor -- include/OAM.h):
  * every member is static, the two OAM staging buffers and their counters
  * included, so the key-function/vtable partition rules never engage. The run is
- * contiguous and exhaustive: bounded below by func_02020768 and above by
+ * contiguous and exhaustive: bounded below by OamAnimation_Update and above by
  * dPa_c::level_c::cutTable. OamAnimation::Init, which arms an animation
  * player from a {frames, count} pair, opens the run.
  *
@@ -23,7 +23,7 @@
  *
  * deslop leftovers:
  * - GetObjWidth/GetObjHeight read single bytes out of the stride-4
- *   slots in data_020755a0/data_020755ac, and the double cast is
+ *   slots in sObjWidths/sObjHeights, and the double cast is
  *   load-bearing.
  */
 
@@ -50,15 +50,15 @@ extern u8 data_0209e660[]; /* sub-OAM suppress flag / single-buffer select */
 extern int data_0209e67c[];
 extern int data_0209e694[];
 /* OBJ width, then height. Each row is stride 4. */
-extern const unsigned char data_020755a0[12] = {
+extern const unsigned char sObjWidths[12] = {
     8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32,
 };
-extern const unsigned char data_020755ac[12] = {
+extern const unsigned char sObjHeights[12] = {
     8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64,
 };
 
 extern "C" {
-int func_0202043c(OamAnimation *anim);
+int OamAnimation_Restart(OamAnimation *anim);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -66,7 +66,7 @@ int func_0202043c(OamAnimation *anim);
 void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) {
     this->frames = (const OamAnimFrame *)src[0];
     this->frameCount = src[1];
-    func_0202043c(this);
+    OamAnimation_Restart(this);
     this->palette = -1;
     this->priority = -1;
     this->scaleX = 0x1000;
@@ -79,8 +79,7 @@ void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) 
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 1 -- OAM::LoadAffineParams(OamAttr *, int *, Matrix2x2 *)
- * 0x02020884  size 0xe8 */
+/* ROM ordinal 1 -- OAM::LoadAffineParams(OamAttr *, int *, Matrix2x2 *) */
 
 /* Write a 2x2 matrix into the four consecutive entries an affine slot spans
  * (attr3 of each, in 8.8 fixed point). Inline, not open-coded: the ROM
@@ -121,29 +120,26 @@ int OAM::LoadAffineParams(OamAttr *oam, int *count, Matrix2x2 *mtx)
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 2 -- OAM::GetObjHeight(int, int)
- * 0x0202096c  size 0x14 */
+/* ROM ordinal 2 -- OAM::GetObjHeight(int, int) */
 u8 OAM::GetObjHeight(int shape, int sizeBits)
 {
     /* The twin over the height table, 12 bytes past the width table -- one
      * row of four entries further on. */
-    return *(unsigned char *)&((int *)(data_020755ac + sizeBits))[shape];
+    return *(unsigned char *)&((int *)(sObjHeights + sizeBits))[shape];
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 3 -- OAM::GetObjWidth(int, int)
- * 0x02020980  size 0x14 */
+/* ROM ordinal 3 -- OAM::GetObjWidth(int, int) */
 u8 OAM::GetObjWidth(int shape, int sizeBits)
 {
     /* OBJ shape (square / wide / tall) and size bits together pick one of
      * twelve widths. `sizeBits` is a BYTE offset added before the `[shape]`
      * index; the entry is then read as a single byte out of a stride-4 slot. */
-    return *(unsigned char *)&((int *)(data_020755a0 + sizeBits))[shape];
+    return *(unsigned char *)&((int *)(sObjWidths + sizeBits))[shape];
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- OAM::Render(bool, OamAttr *, int, int, int, int, int, int, int, int)
- * 0x02020994  size 0x690 */
+/* ROM ordinal 4 -- OAM::Render(bool, OamAttr *, int, int, int, int, int, int, int, int) */
 /* Kept, measured 2026-11-16 (#821). Render is the only function in the
  * bracket, and it needs both settings: without either it is the right size
  * but 279 words off; propagation off alone 0x698, loop invariants off alone
@@ -559,8 +555,7 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 6 -- OAM::Render(bool, OamAttr *, int, int, int, int, Matrix2x2 *)
- * 0x020214a4  size 0x2e4 */
+/* ROM ordinal 6 -- OAM::Render(bool, OamAttr *, int, int, int, int, Matrix2x2 *) */
 void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Matrix2x2 *mtx) {
     /* Place one object into whichever OAM buffer is being written this frame,
      * clipping it against the screen first. `draw' is bool because the
@@ -673,8 +668,7 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 7 -- OAM::Reset()
- * 0x02021788  size 0xdc */
+/* ROM ordinal 7 -- OAM::Reset() */
 void OAM::Reset() {
     int i;
     if (data_0209e660[0] != 0) {
@@ -696,8 +690,7 @@ void OAM::Reset() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 8 -- OAM::Flush()
- * 0x02021864  size 0x34 */
+/* ROM ordinal 8 -- OAM::Flush() */
 void OAM::Flush()
 {
     /* Flush the two 0x400-byte staging buffers out of the data cache so the
@@ -708,8 +701,7 @@ void OAM::Flush()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 9 -- OAM::Load()
- * 0x02021898  size 0xb4 */
+/* ROM ordinal 9 -- OAM::Load() */
 void OAM::Load()
 {
     /* Push the assembled OAM buffers to the hardware. The single-buffer case
@@ -731,8 +723,7 @@ void OAM::Load()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 10 -- OAM::RenderSub(OamAttr *, int, int)
- * 0x0202194c  size 0x50 */
+/* ROM ordinal 10 -- OAM::RenderSub(OamAttr *, int, int) */
 void OAM::RenderSub(OamAttr *data, s32 x, s32 y)
 {
     /* The short form of the sub-screen sprite call: unscaled, unrotated, with
@@ -744,8 +735,7 @@ void OAM::RenderSub(OamAttr *data, s32 x, s32 y)
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 11 -- OAM::RenderSub(OamAttr *, int, int, int, int)
- * 0x0202199c  size 0x54 */
+/* ROM ordinal 11 -- OAM::RenderSub(OamAttr *, int, int, int, int) */
 void OAM::RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority)
 {
     /* The long form: same as the three-argument overload but with palette and
@@ -756,8 +746,7 @@ void OAM::RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority)
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 12 -- OAM::EnableSubOAM(OamTmp *)
- * 0x020219f0  size 0x14 */
+/* ROM ordinal 12 -- OAM::EnableSubOAM(OamTmp *) */
 u32 OAM::EnableSubOAM(OamTmp *tmp) {
     /* Despite the name it only writes zero -- the flag is "sub OAM
      * suppressed", so enabling is clearing it. tmp is the caller's stack

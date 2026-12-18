@@ -117,7 +117,7 @@ asm void MTX_Copy33To44_(void *src, void *dst) {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotX33_ @ 0x02052550 (arm9, Thumb): build 3x3 fx32 X-rotation matrix
+// MTX_RotX33_ (arm9, Thumb): build 3x3 fx32 X-rotation matrix
 // from (sin, cos): {1, 0, 0, 0, c, s, 0, -s, c} with 4096 = 1.0. Identified as
 // the Nitro SDK's FX_mtx33.c MTX_RotX33_ from pret's FX_mtx33.c, whose body
 // is the same instructions. Like its siblings MTX_RotY33_, MTX_RotZ33_ and
@@ -147,7 +147,7 @@ asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotY33_ @ 0x0205256c (arm9, Thumb): build 3x3 fx32 Y-rotation matrix
+// MTX_RotY33_ (arm9, Thumb): build 3x3 fx32 Y-rotation matrix
 // from (sin, cos): {c, 0, -s, 0, 1, 0, s, 0, c} with 4096 = 1.0. Identified as
 // the Nitro SDK's FX_mtx33.c MTX_RotY33_ from pret's FX_mtx33.c, whose body
 // is the same instructions.
@@ -173,7 +173,7 @@ asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
 // in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
 // switch, etc.), so there is no C to decompile it to -- the asm block is the
 // faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotZ33_ @ 0x02052588 (arm9, Thumb): build 3x3 fx32 Z-rotation
+// MTX_RotZ33_ (arm9, Thumb): build 3x3 fx32 Z-rotation
 // matrix from (sin, cos): {c, s, 0, -s, c, 0, 0, 0, 1} with 4096 = 1.0.
 
 asm void MTX_RotZ33_(Matrix3x3 *m, int s, int c) {

@@ -2,8 +2,8 @@
 /**
  * Lethal Lava Land lava bridge -- ov022/daObjFl_London_c (8 functions).
  *
- * ROM run 0x02111980..0x02111cac, plus the class's .data run at
- * 0x02113f2c..0x02113ff0 (_ZTI, _ZTS, g_profile_FL_LONDON, _ZTV). The run
+ * One .text run, plus the class's .data run
+ * (_ZTI, _ZTS, g_profile_FL_LONDON, _ZTV). The run
  * ends where _ZTI16daObjFl_Seesaw_c begins.
  *
  * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
@@ -13,8 +13,8 @@
  * LAVA_BRIDGE / FL_LONDON registry). Retail does not store that spelling.
  *
  * What stays, and why:
- * - data_ov022_02114580 / data_ov022_02114578 SharedFilePtr handles
- *   and data_ov064_0211bb2c CLPS; symbols.txt has no recovered names.
+ * - gFlLondonModelFile / gFlLondonCollisionFile are the SharedFilePtr
+ *   handles and sFlLondonClpsBlock the CLPS block.
  * - Behavior writes mPrevAngle.z through a short* (member assignment
  *   size-DIFFs).
  * - Inline destructor (out-of-line emits D0 before D1 plus a homeless D2).
@@ -35,16 +35,22 @@ struct CLPS_Block;
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x5fd, collision file 0x5fe). mwcc emits
  * __sinit_d_a_obj_fl_london.cpp from those definitions. */
-extern ModelFile data_ov022_02114580;
-extern ClsnFile data_ov022_02114578;
-extern CLPS_Block data_ov064_0211bb2c;
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjFl_London_c_AssetId {
+    ASSET_FL_LONDON_BMD = 0x05fd,
+    ASSET_FL_LONDON_KCL = 0x05fe
+};
+
+extern ModelFile gFlLondonModelFile;
+extern ClsnFile gFlLondonCollisionFile;
+extern CLPS_Block sFlLondonClpsBlock;
 
 daObjFl_London_c *daObjFl_London_c_classInit() {
     return new daObjFl_London_c();
 }
 
 /* The actor profile the registry points at. Word 0 relocates to the
- * factory above; the rest is the ROM's, read back at 0x02113f4c. */
+ * factory above; the rest is the ROM's, read back. */
 extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
     daObjFl_London_c_classInit,
     0x0049,
@@ -57,12 +63,12 @@ extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
 };
 
 s32 daObjFl_London_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov022_02114580);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gFlLondonModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    KCL_File *k = dBgW_Kc::LoadFile(data_ov022_02114578);
-    mMeshCollider.SetFile(k, mClsnMat, 0x1000, mAngle.y, data_ov064_0211bb2c);
+    KCL_File *k = dBgW_Kc::LoadFile(gFlLondonCollisionFile);
+    mMeshCollider.SetFile(k, mClsnMat, 0x1000, mAngle.y, sFlLondonClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mFlag = 0;
     mCooldown = 15;
@@ -112,8 +118,8 @@ s32 daObjFl_London_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov022_02114580.Release();
-    data_ov022_02114578.Release();
+    gFlLondonModelFile.Release();
+    gFlLondonCollisionFile.Release();
     return 1;
 }
 
@@ -131,7 +137,7 @@ void daObjFl_London_c::UpdateModelMatrix() {
  * include/daObjFl_London_c.h -- there is deliberately no body here.
  *
  * Defining ~daObjFl_London_c() out of line HERE instead would break the TU two
- * ways: mwccarm would emit D0 at 0x021119c4 before D1 at 0x02111980, reversing
+ * ways: mwccarm would emit D0 before D1, reversing
  * ROM order so objisolate refuses the entire TU, and it would emit a third
  * symbol, D2, which has no address anywhere in the cartridge.
  */
@@ -139,5 +145,5 @@ void daObjFl_London_c::UpdateModelMatrix() {
 /* Static-init globals (was the handwritten __sinit_ov022_02112dec shard).
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x5fd), then the collision handle (file 0x5fe). */
-ModelFile data_ov022_02114580(0x5fd);
-ClsnFile data_ov022_02114578(0x5fe);
+ModelFile gFlLondonModelFile(ASSET_FL_LONDON_BMD);
+ClsnFile gFlLondonCollisionFile(ASSET_FL_LONDON_KCL);

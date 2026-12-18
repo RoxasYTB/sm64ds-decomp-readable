@@ -857,7 +857,7 @@ struct daPly_c : dActor_c {
            exactly at mSleepBubbleModel; mAnimation2 at 0x1c4 was its dExtFrameCtrl_c base. */
         dExtAnmModel_c mAnmModel2; /* 0x174 */
         /* LoadModelsAndAnims news a 0x50-byte dExtSimpleModel_c here (_ZN17dExtSimpleModel_cC1Ev) and SetFiles it
-           from data_ov002_0210da38 (file 0x8004, the bubble d_a_pkn also sleeps
+           from gAbukuModelFile (file 0x8004, the bubble d_a_pkn also sleeps
            with); UpdatePlayerMatrices places it in front of the face, Render draws
            it at mSleepBubbleScale while HasSleepBubble (Yoshi, sleep stage 2)
            holds, and CleanupResources deletes it. */
@@ -934,7 +934,7 @@ struct daPly_c : dActor_c {
     /* Floor normal, fx12 (1.0 == 0x1000 -- already rescaled from KCL's 0x400).
      * Stored as three consecutive words by daPly_c::SetFloorSurfaceInfo,
      * sourced from SurfaceInfo::CopyNormalTo (func_02037dcc).
-     * mFloorNormal.y is the slope-test input: func_ov002_020f035c compares it
+     * mFloorNormal.y is the slope-test input: Slope_IsSteep compares it
      * against a per-floor-class cosine threshold. */
     Vector3 mFloorNormal; /* 0x554 */
     /* Wall normal, fx12, and the exact counterpart of the floor normal above.
@@ -1008,7 +1008,7 @@ struct daPly_c : dActor_c {
        St_Swim_Main and SnapToFloor (no floor snap over water). */
     s32 mWaterSurfaceY; /* 0x64c */
     /* Height of the toxic-gas surface: ProbeSurfaces's water/toxic
-       probe stores clsnY when the hit's CLPS has the toxic bit (0x02000000).
+       probe stores clsnY when the hit's CLPS has the toxic bit.
        More than 0x64000 below it, UpdateToxicDamage hurts the player and
        St_Wait_Init plays anim 5. */
     s32 mToxicSurfaceY; /* 0x650 */
@@ -1025,9 +1025,9 @@ struct daPly_c : dActor_c {
      * exact even where the meaning is not yet known.
      *
      * mFloorClass is the slipperiness class, 0..5. It drives five separate
-     * tables: the slope threshold (func_ov002_020f035c), slope accel
-     * (ApplySlopeAccel), slide accel (func_ov002_020f02c8), slide loss
-     * factor (func_ov002_020f030c) and slope decel (GetSlopeDecel).
+     * tables: the slope threshold (Slope_IsSteep), slope accel
+     * (ApplySlopeAccel), slide accel (Slope_GetSlideAccel), slide loss
+     * factor (Slope_GetSlideLossFactor) and slope decel (GetSlopeDecel).
      * It is the DS equivalent of N64's SURFACE_CLASS_*, but authored per
      * triangle in the collision data rather than derived from a surface ID.
      * NOTE the latch in SetFloorSurfaceInfo: if mFloorClass is already 1 the function
@@ -1193,7 +1193,7 @@ struct daPly_c : dActor_c {
        non-water ground after a water run. ChangeState clears it. */
     u8 mDetectWater; /* 0x6ec */
     /* 0x1e once UpdateWaitAnim has ramped mStateWork to 0x1e with input
-       flag 0x800 (data_0209f49c) held; UpdateWalkingSpeed then counts it
+       flag 0x800 (gControllerInputsHeld) held; UpdateWalkingSpeed then counts it
        down while the flag stays set, scaling walk speed by 0x1333 with accel
        0x1e000, and clears it when the flag drops. While it is nonzero,
        St_Walk_Init and St_Crouch_Init play a voice. */
@@ -1203,7 +1203,7 @@ struct daPly_c : dActor_c {
     u8  unk_6ee;            /* 0x6ee */
     u8 pad_6ef[0x1];
     /* Turn ramp in UpdateWalkingSpeed's walk turning (input mode byte
-       data_0209f4ac == 0, stick at least 0xa00): counts up to 0x18 while the
+       gControllerInputsTouching == 0, stick at least 0xa00): counts up to 0x18 while the
        stick is 0x1000 or more off mPrevAngle.y and drops by 2 otherwise. The
        ApproachAngle divisor is 0x10 - ramp / 2, so the longer a sharp turn is
        held, the faster the player swings round. */

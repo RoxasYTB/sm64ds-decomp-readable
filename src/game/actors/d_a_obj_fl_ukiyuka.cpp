@@ -9,7 +9,7 @@
  * CleanupResources hands the same record to CleanupResourcesFrom.
  *
  * Notes:
- * - The file table is still data_ov022_021140d4 (two Resources rows,
+ * - The file table is still sFlUkiyukaResources (two Resources rows,
  *   indexed by mVariant). The four handles it points at are defined at the
  *   bottom of this file; __sinit_d_a_obj_fl_ukiyuka.cpp constructs them.
  * - dBgW::SetClipRadius is the out-of-line range setter both
@@ -19,7 +19,7 @@
  *   emits a real instruction and breaks the match. A host-port caller
  *   reading the result gets garbage.
  * The two registry factories (FL_UKIYUKA_L, then FL_UKIYUKA) close the
- *   unit, ov022 .text 0x02111f6c..0x02112130. The g_profile rows that
+ * unit, ov022. The g_profile rows that
  *   name them stay in this overlay's .data, outside this TU.
  */
 
@@ -36,9 +36,15 @@ enum daObjFl_Ukiyuka_c_AssetId {
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
-extern "C" daObjUkiyuka_c::Resources data_ov022_021140d4[];
-extern CLPS_Block data_ov064_0211baec;
-extern CLPS_Block data_ov064_0211bacc;
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Ukiyuka_c_ActorId {
+    ACTOR_FL_UKIYUKA = 75,
+    ACTOR_FL_UKIYUKA_L = 76,
+};
+
+extern "C" daObjUkiyuka_c::Resources sFlUkiyukaResources[];
+extern CLPS_Block sFlUkiYukaClpsBlock;
+extern CLPS_Block sFlShisoClpsBlock;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -53,7 +59,7 @@ daObjFl_Ukiyuka_c::~daObjFl_Ukiyuka_c() {}
 /* Indexes the ov022 parameter table with mVariant, the one field this
  * class adds. */
 int daObjFl_Ukiyuka_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov022_021140d4[mVariant]);
+    return CleanupResourcesFrom(&sFlUkiyukaResources[mVariant]);
 }
 
 /* 20.12 fixed-point amplitude InitResourcesFrom stores at mBobAmplitude. */
@@ -61,16 +67,16 @@ enum { kBobAmplitude = 0x1051 };
 
 int daObjFl_Ukiyuka_c::InitResources() {
     switch (actorID) {
-    case 0x4b:
+    case ACTOR_FL_UKIYUKA:
         mVariant = 0;
         mMeshCollider.SetClipRadius(0x650000);
         break;
-    case 0x4c:
+    case ACTOR_FL_UKIYUKA_L:
         mVariant = 1;
         mMeshCollider.SetClipRadius(0x1000000);
         break;
     }
-    return InitResourcesFrom(&data_ov022_021140d4[mVariant], kBobAmplitude);
+    return InitResourcesFrom(&sFlUkiyukaResources[mVariant], kBobAmplitude);
 }
 
 /* Source order is construction order. __sinit_d_a_obj_fl_ukiyuka.cpp emits
@@ -81,10 +87,10 @@ ClsnFile gFlUkiYukaCollisionFile(ASSET_FL_UKI_YUKA_KCL);
 ModelFile gdaObjFl_UkiyukaFlShisoModelFile(ASSET_FL_SHISO_BMD);
 ClsnFile gdaObjFl_UkiyukaFlShisoCollisionFile(ASSET_FL_SHISO_KCL);
 
-daObjUkiyuka_c::Resources data_ov022_021140d4[2] = {
-    {&gFlUkiYukaModelFile, &gFlUkiYukaCollisionFile, &data_ov064_0211baec},
+daObjUkiyuka_c::Resources sFlUkiyukaResources[2] = {
+    {&gFlUkiYukaModelFile, &gFlUkiYukaCollisionFile, &sFlUkiYukaClpsBlock},
     {&gdaObjFl_UkiyukaFlShisoModelFile, &gdaObjFl_UkiyukaFlShisoCollisionFile,
-     &data_ov064_0211bacc},
+     &sFlShisoClpsBlock},
 };
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Ukiyuka_c through RTTI,

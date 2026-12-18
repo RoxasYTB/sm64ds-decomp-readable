@@ -9,13 +9,13 @@
  * donut block / swinging platform / ROTATING_PLATFORM_RR / flying carpet);
  * this is the spinning platform, not kaitendai/carpet/buranko/hane.
  *
- * RTTI ov036:0x02113d90 spells daObjRc_Guruguru_c. _ZTI+8 at 0x02113d84
+ * RTTI _ZTS18daObjRc_Guruguru_c spells daObjRc_Guruguru_c. _ZTI+8
  * points at _ZTI10dBgActor_c, so dBgActor_c is the direct and only base.
  * SIZE 0x320 is the factory's own literal: one s16 in dBgActor_c's tail
  * padding at 0x31e, and sizeof stays 0x320.
  *
  * Historical alias: ArmedRotatingPlatform. The coined name that sat on
- * vtable 0x02113dcc is gone; the ROM type string is the class name.
+ * vtable is gone; the ROM type string is the class name.
  *
  * Vtable diff against _ZTV10dBgActor_c: only slots 0, 3, 6, 9, 16 and 17
  * differ. Every other slot holds the base's word and is inherited.

@@ -1,6 +1,6 @@
 //cpp
 /* The file system's archives and their command queues (the Nitro SDK's
- * FS_archive.c), arm9 .text 0x0205c7c4..0x0205d368.
+ * FS_archive.c), arm9 .text.
  *
  * An archive is a named view of some medium: base, the FAT and the FNT
  * locate its data, read_func and write_func reach it (the memory callbacks

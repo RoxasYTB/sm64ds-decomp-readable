@@ -1,6 +1,6 @@
 //cpp
 /* The ARM9 side of the sound driver's command interface (the Nitro SDK's
- * SND_interface.c), arm9 .text 0x0205a86c..0x0205adf8.
+ * SND_interface.c), arm9 .text.
  *
  * Each call packs its arguments into one SNDCommand from SND_command.c's
  * pool and queues it for the ARM7 driver. SNDi_SetPlayerParam and
@@ -10,7 +10,7 @@
  *
  * pret's pokediamond SND_interface.c defines these in this order, with
  * PushCommand_impl last. mwccarm emits the bodies in reverse, so the ROM
- * runs from PushCommand_impl at 0x0205a86c up to SND_StartSeq at 0x0205adc4.
+ * runs from PushCommand_impl up to SND_StartSeq.
  * The linker dropped what the game never calls. This SDK is older than
  * pret's, and its command numbers are lower (see SND_CMD_* below).
  * SND_SetTrackModDepth and SND_SetTrackModSpeed, which pret's file leaves

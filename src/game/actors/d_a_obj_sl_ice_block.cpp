@@ -27,12 +27,17 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSlIceBlock_c_ActorId {
+    ACTOR_SL_ICEBLOCK_SHOT = 93,
+};
+
 /* The sliding ice block's collision-property block handed to dBgW_KcMbg::SetFile. */
 
-extern CLPS_Block data_ov027_02113108;
+extern CLPS_Block sObjSlIceBlockClps;
 
-extern ModelFile data_ov027_02113be8;
-extern ClsnFile data_ov027_02113be0;
+extern ModelFile gSlIceBrockModelFile;
+extern ClsnFile gSlIceBrockCollisionFile;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -52,17 +57,17 @@ void daObjSlIceBlock_c::OnHitByMegaChar(daPly_c &player) {
 }
 
 int daObjSlIceBlock_c::CleanupResources() {
-    unsigned char ok = (actorID == 0x5d);
+    unsigned char ok = (actorID == ACTOR_SL_ICEBLOCK_SHOT);
     if (ok) {
         mMeshCollider.Disable();
     }
-    data_ov027_02113be8.Release();
-    data_ov027_02113be0.Release();
+    gSlIceBrockModelFile.Release();
+    gSlIceBrockCollisionFile.Release();
     return 1;
 }
 
 int daObjSlIceBlock_c::Render() {
-    int x = actorID == 0x5d;
+    int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
@@ -76,7 +81,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 int daObjSlIceBlock_c::Behavior() {
-    if (IsActorID(this, 0x5d)) {
+    if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
         if (DecIfAbove0_Short(&mDelayTimer) == 0) {
             ApproachLinear(mHorzSpeed, 0, 0x3000);
             if (ApproachLinear(mPos.y, mMinPosY, 0xa000) != 0) {
@@ -100,23 +105,23 @@ int daObjSlIceBlock_c::Behavior() {
             }
             unsigned char cnt = mNumToBigIce;
             mDelayTimer = (cnt + 1) * 20;
-            dActor_c::Spawn(0x5d, spawnType, pos, &mAngle, mAreaId, -1);
+            dActor_c::Spawn(ACTOR_SL_ICEBLOCK_SHOT, spawnType, pos, &mAngle, mAreaId, -1);
         }
     }
     return 1;
 }
 
 int daObjSlIceBlock_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov027_02113be8);
-    dBgW_Kc::LoadFile(data_ov027_02113be0);
+    dExtSimpleModel_c::LoadFile(gSlIceBrockModelFile);
+    dBgW_Kc::LoadFile(gSlIceBrockCollisionFile);
 
-    if (IsActorID(this, 0x5d)) {
-        if (mModel.SetFile((BMD_File *)data_ov027_02113be8.filePtr, 1, -1) == 0)
+    if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
+        if (mModel.SetFile((BMD_File *)gSlIceBrockModelFile.filePtr, 1, -1) == 0)
             return 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mMeshCollider.SetFile((KCL_File *)data_ov027_02113be0.filePtr, mClsnMat, 0x1000, mAngle.y,
-                              data_ov027_02113108);
+        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
+                              sObjSlIceBlockClps);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
         mMeshCollider.edgeContacts = false;
         mMeshCollider.Enable(this);
@@ -150,5 +155,5 @@ daObjSlIceBlock_c *daObjSlIceBlock_c_classInit_SL_ICEBLOCK() {
 /* The ice block's shared file handles: the model, then the collision map.
  * Their constructors and the destructor registrations make mwcc emit this
  * TU's __sinit. */
-ModelFile data_ov027_02113be8(ASSET_SL_ICE_BROCK_BMD);
-ClsnFile data_ov027_02113be0(ASSET_SL_ICE_BROCK_KCL);
+ModelFile gSlIceBrockModelFile(ASSET_SL_ICE_BROCK_BMD);
+ClsnFile gSlIceBrockCollisionFile(ASSET_SL_ICE_BROCK_KCL);

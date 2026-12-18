@@ -2,7 +2,7 @@
 /**
  * Rainbow Ride flying carpet (ov036 FLYING_CARPET 130).
  *
- * RTTI ov036:0x02113f4c names daObjRcCarpet_c; overlay_actors maps
+ * RTTI _ZTI15daObjRcCarpet_c names daObjRcCarpet_c; overlay_actors maps
  * profile 130 to FLYING_CARPET. ov036 is RR. Not buranko / hane /
  * guruguru (siblings in this overlay).
  *
@@ -10,7 +10,7 @@
  * - classInit is `return new daObjRcCarpet_c()`; dPathLiftActor_c's
  *   implicit constructor inlines into it, as in d_a_obj_path_lift.cpp.
  * - Matrix4x3_FromRotationXYZExt has no shared header.
- * - data_ov002_0210d9f0 and data_ov036_02112b28 CLPS stay outside this TU.
+ * - gKokutenModelFile and sObjRcCarpetClps0 CLPS stay outside this TU.
  *   The three ov036 handles are file-scope objects at the bottom of this
  *   file.
  */
@@ -39,21 +39,21 @@ struct FlyingCarpetResources {
 typedef char
     FlyingCarpetResources_size_must_be_0x0c[sizeof(FlyingCarpetResources) == 0x0c ? 1 : -1];
 
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gKokutenModelFile;
 extern ModelFile gRcCarpetModelFile;
 extern AnimFile gRcCarpetWaitAnimationFile;
 extern ClsnFile gRcCarpetCollisionFile;
 
 /* The flying carpet's floor entry. */
-extern CLPS_Block data_ov036_02112b28;
+extern CLPS_Block sObjRcCarpetClps0;
 
-/* Same single-entry floor block at 0x02112ba8. No ov036 instruction
+/* Same single-entry floor block. No ov036 instruction
    relocates to it; the symbol is the retail label. */
-extern CLPS_Block data_ov036_02112ba8;
+extern CLPS_Block sObjRcCarpetClps1;
 
-/* Retail resource-pointer table at ov036:0x02113f58. */
-FlyingCarpetResources data_ov036_02113f58 = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
-                                             &data_ov036_02112b28};
+/* Retail resource-pointer table. */
+FlyingCarpetResources sRcCarpetResources = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
+                                             &sObjRcCarpetClps0};
 
 daObjRcCarpet_c *daObjRcCarpet_c_classInit() {
     return new daObjRcCarpet_c();
@@ -71,15 +71,15 @@ extern "C" SpawnInfo<daObjRcCarpet_c> g_profile_RC_CARPET = {
 };
 
 int daObjRcCarpet_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0);
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*data_ov036_02113f58.model);
+    dExtSimpleModel_c::LoadFile(gKokutenModelFile);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*sRcCarpetResources.model);
     mAnmModel.SetFile(modelFile, 1, -1);
     dExtFrameCtrl_c::LoadFile(gRcCarpetWaitAnimationFile);
     mAnmModel.SetAnim((BCA_File *)gRcCarpetWaitAnimationFile.filePtr, 0, 0x1000, 0);
     UpdateModelTransform();
     UpdateClsnPosAndRot();
-    KCL_File *collisionFile = dBgW_Kc::LoadFile(*data_ov036_02113f58.collision);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *data_ov036_02113f58.clps);
+    KCL_File *collisionFile = dBgW_Kc::LoadFile(*sRcCarpetResources.collision);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *sRcCarpetResources.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = 0xa000;
     mHorzSpeed = mPathSpeed;
@@ -112,9 +112,9 @@ int daObjRcCarpet_c::Render() {
 int daObjRcCarpet_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov002_0210d9f0.Release();
-    data_ov036_02113f58.model->Release();
-    data_ov036_02113f58.collision->Release();
+    gKokutenModelFile.Release();
+    sRcCarpetResources.model->Release();
+    sRcCarpetResources.collision->Release();
     gRcCarpetWaitAnimationFile.Release();
     return 1;
 }

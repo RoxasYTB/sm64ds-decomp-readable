@@ -661,7 +661,7 @@
       "source": "0x02134e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov058_02111af4",
+      "symbol": "sKm3RiftClpsBlock",
       "addend": 0,
       "target_module": "overlays(8,12,13,17,24,33,41,43,47,52,53,54,55,56,58)",
       "target_address": "0x02111af4"

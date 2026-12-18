@@ -1,5 +1,5 @@
 //cpp
-/* engine/gx/G3i.cpp -- the Nitro SDK's gx_g3_util.c (arm9 0x02055998..0x02055dec)
+/* engine/gx/G3i.cpp -- the Nitro SDK's gx_g3_util.c (arm9)
  *
  * The geometry engine's matrix builders, under the SDK's names with C
  * linkage (include/nitro/gx/g3_util.h; ntrtwl/NitroSDK
@@ -22,12 +22,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/gx/g3imm_cmd.h"
 #include "math/CalcLib.h"
-
-#define reg_CP_DIV_NUMER    (*(volatile u64 *)0x04000290)
-#define reg_CP_DIV_DENOM    (*(volatile u64 *)0x04000298)
-#define reg_G3_MTX_MODE     (*(volatile u32 *)0x04000440)
-#define reg_G3_MTX_LOAD_4x4 (*(volatile s32 *)0x04000458)
-#define reg_G3_MTX_LOAD_4x3 (*(volatile s32 *)0x0400045c)
+#include "nitro/hw/registers.h"
 
 /* The SDK's fx_cp.h inlines: start a 64/32 division without waiting. */
 static inline void FX_DivAsyncImm(fx32 numer, fx32 denom) {

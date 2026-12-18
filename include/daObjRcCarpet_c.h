@@ -9,9 +9,9 @@
 #include "dExtAnmModel_c.h"
 
 /* Rainbow Ride flying carpet (ov036 FLYING_CARPET 130). RTTI
- * _ZTI15daObjRcCarpet_c at ov036:0x02113f4c names this class;
- * the debug table at 0x0208fef4 names profile RC_CARPET. Direct
- * base is dPathLiftActor_c (_ZTI at ov002:0x0210af0c).
+ * _ZTI15daObjRcCarpet_c names this class;
+ * the debug table names profile RC_CARPET. Direct
+ * base is dPathLiftActor_c.
  *
  * SIZE 0x4c0, the literal daObjRcCarpet_c_classInit passes to
  * fBase_c::operator new. dPathLiftActor_c ends at 0x450; dExtAnmModel_c

@@ -15,28 +15,28 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_02013568iii",
+      "symbol": "_Z17SetMinigameRecordiii",
       "address": "0x02013568",
       "size": "0x18",
       "ordinal": 0,
       "legacy_source": "src/unnamed/arm9/0201/func_02013568.c"
     },
     {
-      "symbol": "_Z13func_02013580ii",
+      "symbol": "_Z17GetMinigameRecordii",
       "address": "0x02013580",
       "size": "0x18",
       "ordinal": 1,
       "legacy_source": "src/unnamed/arm9/0201/func_02013568.c"
     },
     {
-      "symbol": "_Z13func_02013598i",
+      "symbol": "_Z16MarkMinigameSeeni",
       "address": "0x02013598",
       "size": "0x38",
       "ordinal": 2,
       "legacy_source": "src/unnamed/arm9/0201/func_02013598.c"
     },
     {
-      "symbol": "_Z13func_020135d0i",
+      "symbol": "_Z16IsMinigameUnseeni",
       "address": "0x020135d0",
       "size": "0x4c",
       "ordinal": 3,
@@ -155,14 +155,14 @@
       "legacy_source": "src/unnamed/arm9/0201/func_02013868.c"
     },
     {
-      "symbol": "func_02013890",
+      "symbol": "IsRabbitCaught",
       "address": "0x02013890",
       "size": "0x4c",
       "ordinal": 20,
       "legacy_source": "src/unnamed/arm9/0201/func_02013890.c"
     },
     {
-      "symbol": "_Z13func_020138dcv",
+      "symbol": "_Z16NumRabbitsCaughtv",
       "address": "0x020138dc",
       "size": "0x34",
       "ordinal": 21,
@@ -183,7 +183,7 @@
       "legacy_source": "src/_ZN8SaveData19IsCharacterUnlockedEj.cpp"
     },
     {
-      "symbol": "_Z13func_02013944v",
+      "symbol": "_Z22MarkGlowingRabbitFoundv",
       "address": "0x02013944",
       "size": "0x40",
       "ordinal": 24,
@@ -204,21 +204,21 @@
       "legacy_source": "src/unnamed/arm9/0201/func_020139b8.c"
     },
     {
-      "symbol": "_Z13func_02013a00v",
+      "symbol": "_Z16SetCapHeldByToadv",
       "address": "0x02013a00",
       "size": "0x44",
       "ordinal": 27,
       "legacy_source": "src/unnamed/arm9/0201/func_02013a00.c"
     },
     {
-      "symbol": "func_02013a44",
+      "symbol": "IsCapHeldByToad",
       "address": "0x02013a44",
       "size": "0x44",
       "ordinal": 28,
       "legacy_source": "src/unnamed/arm9/0201/func_02013a44.c"
     },
     {
-      "symbol": "_Z13func_02013a88v",
+      "symbol": "_Z15PlayerRegainCapv",
       "address": "0x02013a88",
       "size": "0x4c",
       "ordinal": 29,
@@ -274,7 +274,7 @@
       "legacy_source": "src/_ZN8SaveData18SetDefaultValuesMgEP16MinigameSaveData.cpp"
     },
     {
-      "symbol": "func_02013c84",
+      "symbol": "CopyFileSaveData",
       "address": "0x02013c84",
       "size": "0x50",
       "ordinal": 37,

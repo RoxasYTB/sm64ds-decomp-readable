@@ -28,52 +28,52 @@ data_ov035_02111c54 kind:data(any) addr:0x02111c54 ambiguous
 data_ov035_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
 data_ov035_02111d84 kind:data(any) addr:0x02111d84
 sTTC2DRotatorSpeeds kind:data(any) addr:0x02111ef0
-data_ov035_02111ef4 kind:data(any) addr:0x02111ef4
+sCtMecha10StepTimers kind:data(any) addr:0x02111ef4
 __sinit_d_a_obj_ct_mecha10.cpp kind:function(arm,size=0xbc) addr:0x02111f04
 __sinit_d_a_obj_ct_mecha11.cpp kind:function(arm,size=0x68) addr:0x02111fc0
 .p__sinit_d_a_obj_ct_mecha10.cpp kind:data(word) addr:0x02112028
 .p__sinit_d_a_obj_ct_mecha11.cpp kind:data(word) addr:0x0211202c
-data_ov035_02112040 kind:data(any) addr:0x02112040
-data_ov035_02112044 kind:data(any) addr:0x02112044
-data_ov035_02112048 kind:data(any) addr:0x02112048
-data_ov035_0211204c kind:data(any) addr:0x0211204c
-data_ov035_02112054 kind:data(any) addr:0x02112054
-data_ov035_0211205c kind:data(any) addr:0x0211205c
+sClockTowerMinimapScales kind:data(any) addr:0x02112040
+sClockTowerMinimapTiles kind:data(any) addr:0x02112044
+sClockTowerStarCamera kind:data(any) addr:0x02112048
+sClockTowerObjTable kind:data(any) addr:0x0211204c
+sClockTowerArea0ObjTable kind:data(any) addr:0x02112054
+sClockTowerFog kind:data(any) addr:0x0211205c
 data_ov035_02112064 kind:data(any) addr:0x02112064
-data_ov035_02112070 kind:data(any) addr:0x02112070
-data_ov035_0211207c kind:data(any) addr:0x0211207c
+sClockTowerAreas kind:data(any) addr:0x02112070
+sClockTowerArea0Star6Objects kind:data(any) addr:0x0211207c
 data_ov035_0211208c kind:data(any) addr:0x0211208c ambiguous
 data_ov035_021120a4 kind:data(any) addr:0x021120a4 ambiguous
-data_ov035_021120bc kind:data(any) addr:0x021120bc ambiguous
+sClockTowerLevelInfo kind:data(any) addr:0x021120bc ambiguous
 data_ov035_021120d8 kind:data(any) addr:0x021120d8 ambiguous
 data_ov035_021120f8 kind:data(any) addr:0x021120f8 ambiguous
 data_ov035_02112104 kind:data(any) addr:0x02112104 ambiguous
-data_ov035_02112118 kind:data(any) addr:0x02112118 ambiguous
+sObjCtMecha09Clps kind:data(any) addr:0x02112118 ambiguous
 data_ov035_02112138 kind:data(any) addr:0x02112138 ambiguous
 data_ov035_02112158 kind:data(any) addr:0x02112158 ambiguous
 data_ov035_02112178 kind:data(any) addr:0x02112178 ambiguous
-data_ov035_02112198 kind:data(any) addr:0x02112198 ambiguous
-data_ov035_021121b8 kind:data(any) addr:0x021121b8 ambiguous
+sObjCtMecha03Clps kind:data(any) addr:0x02112198 ambiguous
+sObjCtMecha08Clps kind:data(any) addr:0x021121b8 ambiguous
 data_ov035_021121c0 kind:data(any) addr:0x021121c0 ambiguous
-data_ov035_021121d8 kind:data(any) addr:0x021121d8
+sObjCtMecha10Clps kind:data(any) addr:0x021121d8
 data_ov035_021121dc kind:data(any) addr:0x021121dc ambiguous
 data_ov035_021121f8 kind:data(any) addr:0x021121f8 ambiguous
-data_ov035_02112218 kind:data(any) addr:0x02112218
-data_ov035_02112238 kind:data(any) addr:0x02112238
-data_ov035_02112258 kind:data(any) addr:0x02112258 ambiguous
-data_ov035_02112278 kind:data(any) addr:0x02112278
+sClockTowerArea0ObjSubTables kind:data(any) addr:0x02112218
+sObjCtMecha11Clps kind:data(any) addr:0x02112238
+sObjCtMecha05Clps kind:data(any) addr:0x02112258 ambiguous
+sClockTowerObjSubTables kind:data(any) addr:0x02112278
 data_ov035_0211227c kind:data(any) addr:0x0211227c ambiguous
 data_ov035_02112294 kind:data(any) addr:0x02112294 ambiguous
 data_ov035_0211229c kind:data(any) addr:0x0211229c ambiguous
-data_ov035_021122a8 kind:data(any) addr:0x021122a8
-data_ov035_021122d8 kind:data(any) addr:0x021122d8
-data_ov035_02112318 kind:data(any) addr:0x02112318
+sClockTowerArea0Star7SimpleObjects kind:data(any) addr:0x021122a8
+sClockTowerEntrances kind:data(any) addr:0x021122d8
+sClockTowerViews kind:data(any) addr:0x02112318
 data_ov035_02112320 kind:data(any) addr:0x02112320 ambiguous
 data_ov035_02112358 kind:data(any) addr:0x02112358 ambiguous
 data_ov035_02112368 kind:data(any) addr:0x02112368 ambiguous
-data_ov035_0211236c kind:data(any) addr:0x0211236c
+sClockTowerClps kind:data(any) addr:0x0211236c
 data_ov035_021123e4 kind:data(any) addr:0x021123e4 ambiguous
-data_ov035_021123ec kind:data(any) addr:0x021123ec
+sClockTowerArea0SimpleObjects kind:data(any) addr:0x021123ec
 data_ov035_021123f4 kind:data(any) addr:0x021123f4 ambiguous
 data_ov035_02112404 kind:data(any) addr:0x02112404 ambiguous
 data_ov035_0211241c kind:data(any) addr:0x0211241c ambiguous
@@ -86,7 +86,7 @@ data_ov035_02112494 kind:data(any) addr:0x02112494 ambiguous
 data_ov035_021124ac kind:data(any) addr:0x021124ac ambiguous
 data_ov035_021124c4 kind:data(any) addr:0x021124c4 ambiguous
 data_ov035_021124d4 kind:data(any) addr:0x021124d4 ambiguous
-data_ov035_021124e4 kind:data(any) addr:0x021124e4
+sClockTowerArea0Objects kind:data(any) addr:0x021124e4
 data_ov035_021124ec kind:data(any) addr:0x021124ec ambiguous
 data_ov035_021124f8 kind:data(any) addr:0x021124f8 ambiguous
 data_ov035_021124fc kind:data(any) addr:0x021124fc ambiguous

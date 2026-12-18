@@ -80,7 +80,7 @@ int AngleDiff(int, int);
 /* local extern: no header declares these; each is spelled as its
    definition is (d_bg_actor.cpp, d_a_ply_methods.cpp, src/). */
 int Math_Function_0203b14c(int *out, int a1, int a2, int a3, int a4);
-/* Real definition: func_0201267c (arm9). The methods call through it so the
+/* Real definition: PlayBank3SoundAt (arm9). The methods call through it so the
    name stays unmangled. */
 
 extern signed char gCurrentSublevel;
@@ -414,7 +414,7 @@ void daBmb_c::State0() {
 extern "C" {
 
 void daBmb_c::BeginTurn() {
-    extern int data_0209e650;
+    extern int gActorRng;
 
     mState = 1;
     mTurnCount += 1;
@@ -423,7 +423,7 @@ void daBmb_c::BeginTurn() {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
         if (Vec3_Dist(&mPos, &mHomePos) >= 0x500000)
             return;
-        unsigned int r = RandomIntInternal(&data_0209e650);
+        unsigned int r = RandomIntInternal(&gActorRng);
         mTargetAngY += (short)(r >> 0x10);
         return;
     }
@@ -458,7 +458,7 @@ void daBmb_c::State1() {
 
 /* ==========================================================================
  *
- * mState arm 2. It calls the inherited dActor_c::func_0200fc44 at this
+ * mState arm 2. It calls the inherited dActor_c::SpawnGroundPuff at this
  * Bob-omb's position.
  * ======================================================================== */
 
@@ -468,7 +468,7 @@ void daBmb_c::State2() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        func_0200fc44(&v, 1);
+        SpawnGroundPuff(&v, 1);
     }
     if (mWithMeshClsn.IsOnGround()) {
         if (mChasePlayer == 0) {
@@ -903,7 +903,7 @@ void daBmb_c::CheckInteractions() {
         mHorzSpeed = 0;
         return;
     }
-    t = (int)func_02010304(&mdCc_c);
+    t = (int)GetGrabbingPlayer(&mdCc_c);
     if (t) {
         PickUp(t);
         return;
@@ -933,7 +933,7 @@ void daBmb_c::CheckInteractions() {
 void daBmb_c::UpdateState() {
     if (mState < 2 && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
         if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(0x10) != 0) {
-            func_0201267c(0x132, &mCamSpacePos);
+            PlayBank3SoundAt(0x132, &mCamSpacePos);
         }
     }
     switch (mState) {
@@ -978,7 +978,7 @@ void daBmb_c::Explode() {
         dActor_c::Spawn(0x120, 2, v, 0, mAreaId, -1);
         mCoinType = 0;
     }
-    func_0201267c(0x10c, &mCamSpacePos);
+    PlayBank3SoundAt(0x10c, &mCamSpacePos);
     v.y = mPos.y + 0x64000;
     Particle::System::NewSimple(kPtclBobOmbExplodeA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeB, v.x, v.y, v.z);
@@ -1160,7 +1160,7 @@ int daBmb_c::UpdateInertVariant() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            func_0200fc44(&v, 1);
+            SpawnGroundPuff(&v, 1);
         }
         if (mWithMeshClsn.IsOnGround() == 0)
             return 1;

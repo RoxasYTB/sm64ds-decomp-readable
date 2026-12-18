@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* The Lava Bubble (Podoboo) of the lava levels, registry profile BUBBLE.
- * RTTI names the class: _ZTS7daBbl_c at ov064 0x0211beb0, _ZTI7daBbl_c at
+ * RTTI names the class: _ZTS7daBbl_c at ov064, _ZTI7daBbl_c at
  * 0x0211bebc with dEnemyBase_c the single base. The BUBBLE profile row at
  * 0x0211bec8 takes daBbl_c_classInit as its factory, which allocates 0x31c.
  *
@@ -21,8 +21,8 @@ struct daBbl_c : dEnemyBase_c {
     /* The bubble runs a two-entry state table. Each entry is an enter hook
      * the transition calls once and an execute hook Behavior calls every
      * frame, both pointer-to-member -- the cartridge stores them as the
-     * eight-byte {ptr, adjustment} pairs at ov064 0x0211be90..0x0211beb0.
-     * The tables themselves live in this overlay's .bss at 0x0211c7b8 and
+     * eight-byte {ptr, adjustment} pairs at ov064.
+     * The tables themselves live in this overlay's .bss and
      * 0x0211c7c8, filled by the module's static initializer. */
     typedef int (daBbl_c::*StateFn)();
 
@@ -44,7 +44,7 @@ struct daBbl_c : dEnemyBase_c {
     s32 mSmokeParticle; /* 0x318 */
 
     /* Inline empty body on purpose. From an inline destructor mwccarm emits D1
-     * and then D0 -- the cartridge's own order at 0x021185c0 and 0x021185f8 --
+     * and then D0 -- the cartridge's own order and 0x021185f8 --
      * and no leaf D2. Written out of line in the translation unit instead, the
      * same two bodies come out D0-before-D1 and the isolation step rejects the
      * object. Every instruction in both is compiler-generated: this class's
@@ -64,7 +64,7 @@ struct daBbl_c : dEnemyBase_c {
     /* SetState adopts a table and runs its enter hook; the two tables pair
      * EnterFountain/ExecuteFountain (the fixed flame, which spawns a jumping
      * bubble every 180 frames) and EnterJump/ExecuteJump. The ROM records no
-     * names; the pointer-to-member records at 0x0211be90..0x0211beb0 prove
+     * names; the pointer-to-member records prove
      * the hooks are members. */
     int ExecuteJump();
     int EnterJump();

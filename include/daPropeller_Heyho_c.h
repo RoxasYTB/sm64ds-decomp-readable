@@ -22,7 +22,7 @@
  * `fBase_c::operator new(1000)` -- 0x3e8 -- and stores `_ZTV19daPropeller_Heyho_c`,
  * so that literal IS this class's sizeof. mTargetAngY closes the object at 0x3e8.
  *
- * THE NAME IS THE CARTRIDGE'S OWN. ov070 0x0212312c holds the length-prefixed
+ * THE NAME IS THE CARTRIDGE'S OWN. ov070 holds the length-prefixed
  * string `19daPropeller_Heyho_c`. Fly Guy is the English enemy; the class is
  * not a sibling of daKrpa_c / daKpFr_c in this mixed overlay.
  */
