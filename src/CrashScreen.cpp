@@ -36,7 +36,7 @@ extern void *gExecutingProcessNode;
 extern u16 gCurrentSpawnID;
 extern u8 gBaseCreationState;
 extern unsigned int gLastUsedFileID;
-extern int data_020a0f38;
+extern int gWfsStat;
 extern char sCrashTimeTemplate[];
 /* These seven are contiguous and nondecreasing in size, so they survive
    mwccarm's .data sort. The format strings on either side do not. */
@@ -150,8 +150,8 @@ void ShowCrashScreen(void) {
         nds_printf(scr + 0x140, sCrashIrqFormat, dispa, dispb);
     }
 
-    if (data_020a0f38 != 0)
-        nds_printf(scr + 0x160, sCrashWfsStatFormat, data_020a0f38);
+    if (gWfsStat != 0)
+        nds_printf(scr + 0x160, sCrashWfsStatFormat, gWfsStat);
 
     {
         int *regs = gSavedRegisterValues;

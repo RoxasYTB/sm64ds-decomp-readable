@@ -437,7 +437,7 @@ static u8 sNumMenuButtons;
    60; the menu moves on at 0. */
 static u8 sSaveMenuTimer;
 u8 gVsCountdownNumber;
-u8 gClockTowerSetting;
+u8 gLevelEntryBand;
 /* Non-zero while the pause screen is up. dActor_c::BeforeBehavior, the
    camera, the meter and the map stand still while it is set. */
 u8 gGamePaused;
@@ -613,7 +613,7 @@ static inline int IsTouchJustBegun(int slot) {
 
 extern u8 gVsMsgState;
 extern PadData gPadData[];
-extern u16 data_020a0e5a[];
+extern u16 gPadDataPressed[];
 extern u16 gVsTimerTickTimer;
 }
 
@@ -2868,23 +2868,23 @@ extern "C" int IsButtonInputValid(void) {
         gVsExitScreenActive == 0) {
         mode = gSaveBlock.file.controllerMode;
         if (mode == 0) {
-            val = data_020a0e5a[gActivePlayerSlot * 2];
+            val = gPadDataPressed[gActivePlayerSlot * 2];
             if (val & 0xf)
                 return 1;
         }
         if (mode == 1) {
-            val = data_020a0e5a[gActivePlayerSlot * 2];
+            val = gPadDataPressed[gActivePlayerSlot * 2];
             if (val & 0xc0f)
                 return 1;
         }
         if (mode == 2) {
-            val = data_020a0e5a[gActivePlayerSlot * 2];
+            val = gPadDataPressed[gActivePlayerSlot * 2];
             if (val & 0xcff)
                 return 1;
         }
         return 0;
     }
-    val = data_020a0e5a[gActivePlayerSlot * 2];
+    val = gPadDataPressed[gActivePlayerSlot * 2];
     if (val & 0xc) {
         sBuzzerSoundJustPlayed = 0;
         return 1;
@@ -4084,7 +4084,7 @@ int dScStage_c::CanPause() {
 void dScStage_c::OnPendingDestroy() {
 }
 
-void func_020391f0(void);
+void StageRenderHookStub(void);
 extern "C" void Session_DrawLinkIcon(void);
 void CapIconMgr_Update(void);
 /* Draws the stage: area texture animations, particles, fog, skybox and level model. */
@@ -4098,7 +4098,7 @@ int dScStage_c::Render() {
         }
         mParticle.Update();
     }
-    func_020391f0();
+    StageRenderHookStub();
     RenderFog();
     {
         dExtSimpleModel_c *skybox = mSkyboxModel;

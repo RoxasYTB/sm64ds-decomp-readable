@@ -69,7 +69,7 @@ struct CtRotateBlockFiles {
 };
 extern CtRotateBlockFiles sCtRotateBlockFiles[2];
 
-extern u8 gClockTowerSetting;
+extern u8 gLevelEntryBand;
 
 #pragma defer_codegen off
 
@@ -144,7 +144,7 @@ int daObjCtRotateBlock_c::Render() {
 }
 
 int daObjCtRotateBlock_c::Behavior() {
-    if (gClockTowerSetting != 3) {
+    if (gLevelEntryBand != 3) {
         switch (mState) {
         case 0:
             if (DecIfAbove0_Short(&mWaitTimer) != 0)
@@ -169,8 +169,8 @@ int daObjCtRotateBlock_c::Behavior() {
                 break;
             Sound::PlayBank3(0x40, mCamSpacePos);
             mState = 0;
-            mWaitTimer = sTTCRotatingSolidInitialDelays[gClockTowerSetting];
-            if (gClockTowerSetting == 2)
+            mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
+            if (gLevelEntryBand == 2)
                 mWaitTimer = (unsigned int)RandomIntInternal(&gActorRng.value) % 7 * 20 + 5;
             mTargetAngleZ += sCtRotateBlockTurnSteps[mVariant];
             break;
@@ -226,7 +226,7 @@ int daObjCtRotateBlock_c::InitResources() {
     {
         Vector3 va;
         Vector3 vb;
-        mWaitTimer = sTTCRotatingSolidInitialDelays[gClockTowerSetting];
+        mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
         va.x = 0;
         va.z = 0;
         vb.x = 0;

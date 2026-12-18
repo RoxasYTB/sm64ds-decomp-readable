@@ -41,7 +41,7 @@
 // Both sTTC2DRotatorSpeeds stores stay (one local
 // shrinks InitResources). unk_326 is written with no reader in this TU.
 // DecIfAbove0_Short, RandomIntInternal, the data_ov035_* files/tables/CLPS
-// block, gClockTowerSetting, gActorRng keep linker names. The three
+// block, gLevelEntryBand, gActorRng keep linker names. The three
 // g_profile_* descriptors live outside this TU. func_ov035_0211168c is the
 // historical alias of classInit_CT_MECHA12L, not a function defined here.
 
@@ -61,7 +61,7 @@ enum daObjCtMecha10_c_AssetId {
 #include "math/CalcLib.h"
 
 /* Actor ids are the registry profile ids. Clock settings are the byte at
- * gClockTowerSetting: 2 re-rolls the dwell, 3 holds the cog still. */
+ * gLevelEntryBand: 2 re-rolls the dwell, 3 holds the cog still. */
 enum {
     ACTOR_CT_MECHA10 = 0x77,
     ACTOR_CT_MECHA12L = 0x79,
@@ -82,7 +82,7 @@ extern const s16 sCtMecha10StepTimers[2][4] = {
     {20, 5, 5, 0},
     {20, 5, 5, 0},
 };
-extern u8 gClockTowerSetting; /* arm9 clock setting */
+extern u8 gLevelEntryBand; /* arm9 clock setting */
 
 daObjCtMecha10_c *daObjCtMecha10_c_classInit_CT_MECHA10() {
     return new daObjCtMecha10_c();
@@ -123,7 +123,7 @@ int daObjCtMecha10_c::InitResources() {
         mRotationState = 1;
     }
 
-    mStepTimer = sCtMecha10StepTimers[mRotationState][gClockTowerSetting];
+    mStepTimer = sCtMecha10StepTimers[mRotationState][gLevelEntryBand];
     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
     unk_326 = sTTC2DRotatorSpeeds[mRotationState];
     return 1;
@@ -136,7 +136,7 @@ int daObjCtMecha10_c::InitResources() {
    random: forward two times in three for 0x5a..0x10e frames, otherwise
    reversed for 0x1e frames. */
 int daObjCtMecha10_c::Behavior() {
-    if (gClockTowerSetting == CLOCK_SETTING_STOPPED) {
+    if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
         UpdateModelPosAndRotY();
         if (mRotationState == 0 && IsClsnInRange(0, 0))
             UpdateClsnPosAndRot();
@@ -146,7 +146,7 @@ int daObjCtMecha10_c::Behavior() {
     if (ApproachLinear(mAngle.y, mTargetAngleY, 0xc8) && DecIfAbove0_Short(&mStepTimer) == 0) {
         mTargetAngleY += mAngleYStep;
 
-        u8 setting = gClockTowerSetting;
+        u8 setting = gLevelEntryBand;
         mStepTimer = sCtMecha10StepTimers[mRotationState][setting];
         if (setting == CLOCK_SETTING_RANDOM) {
             u32 rnd = RandomIntInternal(&gActorRng.value);

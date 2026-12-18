@@ -265,7 +265,7 @@ void dScStage_c::ResetMeshColliders() {
         gActiveMeshColliders[slot] = 0;
 }
 
-void func_020391f0(void) {}
+void StageRenderHookStub(void) {}
 
 int dBgW::Enable(dActor_c *actor) {
     for (s32 slot = 0; slot < 24; slot++) {

@@ -52,7 +52,7 @@ typedef struct { PMF enter, run; } ScuttlebugStateRow;
 
 extern "C" int AngleDiff(int a, int b);
 
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 /* dBgCh_Actr::Init's last two parameters are Vector3_16* (the S5_
  * back-references the pointer type). */
@@ -515,7 +515,7 @@ void daSpd_c::KillWithCoins() {
     v.z = mPos.z;
     SpawnCoins(v, mCoinCount, 0xf000, 0);
     PoofDust();
-    func_02012694(0xc4, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0xc4, &mCamSpacePos);
     if (param1) {
         mCoinCount = 0;
         SetState(0);

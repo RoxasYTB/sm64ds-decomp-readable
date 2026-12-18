@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ffix (ITCM), also known as func_01ffa344 -- float to signed 32-bit integer
+// _ffix (ITCM) -- float to signed 32-bit integer
 // conversion. Toolchain runtime, shipped as assembly; there is no C source for it in the
 // game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(int)f` (checked
 // by compiling that expression). The signed reading is in the body: the 0x9e bias (127 +

@@ -14,7 +14,7 @@
  *
  * Starter per param, from the seven {ptr,0} pairs this file copies into
  * sSoundObjStartersByParam: 0 PlaySecretSound, 1 PlaySmallSecretSound,
- * 2 func_0200f7f0, 3/5/6 func_ov002_020f9468, 4 func_ov002_020f93a8.
+ * 2 PlayStarSound, 3/5/6 SoundObj_PlayRowSound, 4 SoundObj_PlayRowSoundLooped.
  * Slot 7 is unfilled, and row 7 of the sound table is the
  * _ZTV12daSoundObj_c header, so 7 is not a real param even though
  * InitResources only rejects above 7.
@@ -26,7 +26,7 @@
  *   the callback table are arm9 Sound:: starters, not daSoundObj_c
  *   members, and the sinit fills the table as non-polymorphic {ptr,0}
  *   pairs, so the owner cannot be the polymorphic leaf.
- * Leftover: func_ov002_020f9468/func_ov002_020f93a8 keep their linker names; the
+ * Leftover: SoundObj_PlayRowSound/func_ov002_020f93a8 keep their linker names; the
  *   cartridge spells no member for them and both are table entries.
  * Leftover: the file-level #pragma opt_loop_invariants off is
  *   load-bearing for the FindWithActorID loop (dropping it un-matches
@@ -79,9 +79,9 @@ extern int gMusicVolume;                  /* MUSIC_VOLUME_LSL_12 */
 extern int gSubVolume;                    /* MESSAGE_SOUND_VOLUME_LSL_12 */
 }
 
-extern int func_0200f7f0(dActor_c *actor, u16 *counter);
-int func_ov002_020f9468(daSoundObj_c *self, u16 *counter);
-int func_ov002_020f93a8(daSoundObj_c *self, u16 *counter);
+extern int PlayStarSound(dActor_c *actor, u16 *counter);
+int SoundObj_PlayRowSound(daSoundObj_c *self, u16 *counter);
+int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter);
 
 namespace Sound {
 int PlaySecretSound(dActor_c *actor, u16 *counter);
@@ -96,20 +96,20 @@ struct SoundObjStarter {
 };
 
 SoundObjStarter sPlaySmallSecretSoundStarter = {(int)&Sound::PlaySmallSecretSound, 0};
-SoundObjStarter data_ov002_0210c018 = {(int)&func_ov002_020f9468, 0};
-SoundObjStarter data_ov002_0210c020 = {(int)&func_0200f7f0, 0};
-SoundObjStarter data_ov002_0210c028 = {(int)&func_ov002_020f9468, 0};
-SoundObjStarter data_ov002_0210c030 = {(int)&func_ov002_020f93a8, 0};
-SoundObjStarter data_ov002_0210c038 = {(int)&func_ov002_020f9468, 0};
+SoundObjStarter sSoundObjParam5Starter = {(int)&SoundObj_PlayRowSound, 0};
+SoundObjStarter sPlayStarSoundStarter = {(int)&PlayStarSound, 0};
+SoundObjStarter sSoundObjParam6Starter = {(int)&SoundObj_PlayRowSound, 0};
+SoundObjStarter sSoundObjParam4Starter = {(int)&SoundObj_PlayRowSoundLooped, 0};
+SoundObjStarter sSoundObjParam3Starter = {(int)&SoundObj_PlayRowSound, 0};
 SoundObjStarter sPlaySecretSoundStarter = {(int)&Sound::PlaySecretSound, 0};
 
 SoundObjectCallback sSoundObjStartersByParam[7] = {
     /* Kept: entries 0-2 are arm9 free functions, so no pointer-to-member constant names
        them; that needs Sound's starters to become members, which is class-identity work. */
     *(SoundObjectCallback *)&sPlaySecretSoundStarter, *(SoundObjectCallback *)&sPlaySmallSecretSoundStarter,
-    *(SoundObjectCallback *)&data_ov002_0210c020, *(SoundObjectCallback *)&data_ov002_0210c038,
-    *(SoundObjectCallback *)&data_ov002_0210c030, *(SoundObjectCallback *)&data_ov002_0210c018,
-    *(SoundObjectCallback *)&data_ov002_0210c028,
+    *(SoundObjectCallback *)&sPlayStarSoundStarter, *(SoundObjectCallback *)&sSoundObjParam3Starter,
+    *(SoundObjectCallback *)&sSoundObjParam4Starter, *(SoundObjectCallback *)&sSoundObjParam5Starter,
+    *(SoundObjectCallback *)&sSoundObjParam6Starter,
 };
 
 daSoundObj_c *daSoundObj_c_classInit() {
@@ -171,15 +171,15 @@ int daSoundObj_c::Behavior()
 }
 
 /* kPoolDist is the tree's existing spelling for this literal, not coined here:
-   src/runtime/actor/d_actor.cpp (func_0200f7f0 and the two Sound::Play*SecretSound members) gives the same
-   0x8777 the same name. Its sibling 0xcb33 in func_ov002_020f93a8 has no such
+   src/runtime/actor/d_actor.cpp (PlayStarSound and the two Sound::Play*SecretSound members) gives the same
+   0x8777 the same name. Its sibling 0xcb33 in SoundObj_PlayRowSoundLooped has no such
    precedent and is left bare. */
 static const int kPoolDist = 0x8777;
 
 // leftover: member form DIFFs
-int func_ov002_020f9468(daSoundObj_c *self, u16 *counter) {
+int SoundObj_PlayRowSound(daSoundObj_c *self, u16 *counter) {
     /* The starter shape PlaySecretSound, PlaySmallSecretSound and
-       func_0200f7f0 share: the pool fallback is an else-if, so the
+       PlayStarSound share: the pool fallback is an else-if, so the
        steady-state branch falls through to the one `return 0`. */
     if (*counter < self->mCounterLimit - 15) {
         int vol = self->mVolume;
@@ -192,7 +192,7 @@ int func_ov002_020f9468(daSoundObj_c *self, u16 *counter) {
 }
 
 // leftover: member form DIFFs
-int func_ov002_020f93a8(daSoundObj_c *self, u16 *counter) {
+int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter) {
     if (counter[0] < self->mCounterLimit) {
         int vol = self->mVolume;
         if (Sound::PlaySub(self->mSoundID, vol, 127, ((127 - vol) << 12) / 5, 1) != 0)

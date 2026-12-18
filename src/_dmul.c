@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _dmul (ITCM), also known as func_01ff8708 -- double-precision multiply.
+// _dmul (ITCM) -- double-precision multiply.
 // The compiler emits a call to this for every `*` on a double; it is the toolchain's own
 // runtime, shipped as assembly, and there is no C source for it in the game.
 //
@@ -13,7 +13,7 @@
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
 // matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
 // exception code. Those `bl` sites and the five pool words are its only references
-// outside the body. The six eors after the pool are the fallthrough into func_01ff8e10.
+// outside the body. The six eors after the pool are the fallthrough into _dsub.
 
 extern unsigned int *__rt_fp_status_addr(void);
 extern double SoftFp_TrapDoubleUnary(double a, int op);

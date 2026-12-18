@@ -53,7 +53,7 @@ extern const int sWcMizuWaterLevels[3] = {
     0x003e8000,
     0x00abe000,
 };
-extern u8 gClockTowerSetting;
+extern u8 gLevelEntryBand;
 extern int gWaterHeight;
 
 /* Stage data owned by d_s_map_ov029.c: the water's texture animation and
@@ -80,7 +80,7 @@ int daObjWc_Mizu_c::InitResources() {
 
     mUseSpawnPosY = (u8)(param1 & 1);
     if (mUseSpawnPosY == 0) {
-        unsigned int idx = gClockTowerSetting;
+        unsigned int idx = gLevelEntryBand;
         if (idx >= 3)
             idx = 2;
         mPos.y = sWcMizuWaterLevels[idx];

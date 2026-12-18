@@ -35,7 +35,7 @@ struct BMD_File;
 struct KCL_File;
 struct CLPS_Block;
 
-void func_02012694(unsigned int, const Vector3 *);
+void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 extern "C" int CopyTexPalFromLevelModel(void *);
 
 /* One row per mVariant: where that platform piece sits (whole units,
@@ -182,7 +182,7 @@ void daKpa3Bg_c::StateCheck() {
 
 /* mState 2, N64's falling_bowser_plat_act_fall: the platform lifts, then
  * falls away. On mPhase 0 and 22 it plays sound 0xbc at a point computed
- * from this variant's (x, z, angle) row: func_02012694 takes its position
+ * from this variant's (x, z, angle) row: PlayBank3SoundAtPosition takes its position
  * from mCamSpacePos, so the point is written there and the old value put
  * back afterwards. Before mPhase 22 it calls Earthquake and moves up at
  * mSpeed.y 0x8000 (8.0) with no gravity; from 22 mVertAccel is -0x4000.
@@ -205,7 +205,7 @@ void daKpa3Bg_c::StateFall() {
         pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
         Vec3_AsrInPlace(&pos, 3);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
-        func_02012694(0xbc, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0xbc, &mCamSpacePos);
         mCamSpacePos = saved;
     }
 

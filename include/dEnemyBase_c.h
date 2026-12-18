@@ -195,12 +195,12 @@ struct dEnemyBase_c : dActor_c {
     void StartFireDeath(dActor_c *, dBgCh_Actr *);
     void StartDiveDeath(dActor_c *, dBgCh_Actr *);
     void StartExplosionDeath(dActor_c *, dBgCh_Actr *);
-    void func_ov002_020ae73c(dActor_c *, dBgCh_Actr *);
+    void StartShortKnockbackDeath(dActor_c *, dBgCh_Actr *);
     void StartInvincibleCharDeath(dActor_c *, dBgCh_Actr *);
     int UpdateStompDeath(dBgCh_Actr &);
     int UpdateKnockbackDeath(dBgCh_Actr &);
     int UpdateFireDeath(dBgCh_Actr &);
-    int func_ov002_020ae454(dBgCh_Actr &);
+    int UpdateShortKnockbackDeath(dBgCh_Actr &);
     int UpdateInvincibleCharDeath(dBgCh_Actr &);
     /* Knock-back speeds from the attacker (a player's param1 indexes the
        strength table), shared by the death start handlers: the punch and

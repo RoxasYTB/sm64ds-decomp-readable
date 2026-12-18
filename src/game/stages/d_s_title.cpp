@@ -75,7 +75,7 @@ extern dFdColor_c gSceneColorFader;
 extern char gBuildTimeString[];
 extern u8 gMainScreenLayers;
 extern int gFrameStep;
-extern char data_0209ee90[];
+extern char gDebugSettings[];
 extern void Enable3dEngines(void);
 /* The print helper reads name; Behavior reads the signed level ID and entrance.
  * IDs -2 and -1 select the versus and minigame scenes. The two trailing bytes
@@ -261,8 +261,8 @@ s32 dScTitle_c::InitResources() {
     gFrameStep = 2;
     this->TitleScrollLevelList();
     G2_SetBG0Offset(0, 0);
-    data_0209ee90[0x340] = 0;
-    data_0209ee90[0x341] = 0;
+    gDebugSettings[0x340] = 0;
+    gDebugSettings[0x341] = 0;
     Sound::LoadInitialGroup(2);
     Sound::LoadAndSetMusic_Layer1(0x38);
     return 1;

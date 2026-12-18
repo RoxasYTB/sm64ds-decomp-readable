@@ -12,7 +12,7 @@
 // - dScStage_c::SetVramBanks and GX::DisableAllBanks sit between the scene
 //   graphics methods in this span; co-residence is inferred from the
 //   contiguous run, not from an object map.
-// - func_02053fxx and data_02092660/68 keep linker names: no header home
+// - func_02053fxx and gSceneAlive/68 keep linker names: no header home
 //   proven for them yet.
 #include "dScene_c.h"
 #include "ProfileId.h"
@@ -47,7 +47,7 @@ extern dFader_c *gSoftResetFader;
 struct SndRegTable;
 extern SndRegTable gSoundRegistry;
 
-extern u8 data_02092660;
+extern u8 gSceneAlive;
 
 extern u8 gSoftResetPending;
 
@@ -273,7 +273,7 @@ int dScene_c::BeforeCleanupResources()
 void dScene_c::AfterCleanupResources(u32 vfSuccess)
 {
     if (vfSuccess == 2)
-        data_02092660 = 0;
+        gSceneAlive = 0;
     fBase_c::AfterCleanupResources(vfSuccess);
 }
 
@@ -371,21 +371,21 @@ void dScene_c::PrepareToSpawnBoot()
         gNextSceneId = PROFILE_BOOT;
     else
         gNextSceneId = PROFILE_MULTIBOOT;
-    data_02092660 = 0;
+    gSceneAlive = 0;
 }
 
 /* Spawns the queued scene once the previous one is gone; returns it, or 0. */
 int dScene_c::SpawnIfNecessary()
 {
     u16 sceneID;
-    if (data_02092660 != 0 || (sceneID = gNextSceneId) == NO_SCENE_PENDING)
+    if (gSceneAlive != 0 || (sceneID = gNextSceneId) == NO_SCENE_PENDING)
         return 0;
     {
         int spawned = SpawnRoot(sceneID, gNextSceneParam, 1);
         if (spawned == 0)
             return 0;
         gNextSceneId = NO_SCENE_PENDING;
-        data_02092660 = 1;
+        gSceneAlive = 1;
         return spawned;
     }
 }

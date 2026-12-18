@@ -11,7 +11,7 @@
  * Units: positions, speeds and scales are fx32 (0x1000 = 1.0; the comments
  * give decimal values); angles are s16 (0x10000 = a full turn); a model or
  * shadow matrix takes the position >> 3. Hit-flag bits and sound ids stay
- * numbers; the sound calls are func_02012694 (positional, bank 3) and
+ * numbers; the sound calls are PlayBank3SoundAtPosition (positional, bank 3) and
  * Sound_PlayBank2_2D (2D, bank 2).
  *
  * Leftover. The first three items were tried in their clean form and moved
@@ -133,7 +133,7 @@ extern dCamera_c *gCamera;
 }
 
 extern unsigned char IsAreaShowing(int idx);
-extern void func_02012694(unsigned int a, const Vector3 *p);
+extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 extern int SurfaceInfo_TestFlag0x20(int *p);
 extern "C" {
@@ -822,7 +822,7 @@ void daStar_c::StateLaunch() {
     mFlags |= CUTSCENE_FLAG;
     gNextActorUpdateMask |= CUTSCENE_FLAG;
     mCamSeq = 0;
-    func_02012694(0x57, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x57, &mCamSpacePos);
     mSpeed.y = 0x20000;
     SetDefaultGravity();
     other = dActor_c::FindWithID(mMarkerID);
@@ -1446,7 +1446,7 @@ void daStar_c::StateWaitMarker() {
 
         mBits.visible = 1;
         MaybeAddStarMarker();
-        func_02012694(0x54, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x54, &mCamSpacePos);
         return;
     }
 
@@ -1988,7 +1988,7 @@ void daStar_c::OnBounceLand() {
         mBits.noPickup = 0;
         mStateTimer = 0;
     }
-    func_02012694(0x55, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x55, &mCamSpacePos);
     if (mBits.water == WATER_IN) {
         mHorzSpeed = 0xc000;
         mSpeed.y = 0xe000;
@@ -2366,7 +2366,7 @@ int daStar_c::RearmSoundObj6() {
  * hides it, clears its touch volume and bursts effects 0x12c, 0x12d and 0x12e. */
 void daStarBase_c::Collect()
 {
-    func_02012694(0x53, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x53, &mCamSpacePos);
     {
         mBits.hold = 1;
         mBits.visible = 0;

@@ -1,6 +1,6 @@
 //cpp
 /* daObjCtMecha03_c -- TTC swinging pendulum (CT_MECHA03, ov065).
- * It swings under mSwingAccel; in clock mode 2 (gClockTowerSetting) each stop
+ * It swings under mSwingAccel; in clock mode 2 (gLevelEntryBand) each stop
  * rolls a new push strength and an occasional pause. Shadow follows the
  * bob (UpdateShadow); UpdateModelMatrix builds the model matrix.
  *
@@ -50,7 +50,7 @@ enum daObjCtMecha03_c_AssetId {
 
 struct CLPS_Block;
 
-extern u8 gClockTowerSetting;
+extern u8 gLevelEntryBand;
 extern const s16 sTTCPendulumInitialAccels[4] = {
     13,
     22,
@@ -74,7 +74,7 @@ int daObjCtMecha03_c::InitResources() {
     mShadowModel.InitCuboid();
 
     mSwingDir = 1;
-    mSwingAccel = sTTCPendulumInitialAccels[gClockTowerSetting];
+    mSwingAccel = sTTCPendulumInitialAccels[gLevelEntryBand];
     mSwingAngle = 0x1964;
     mAngle.z = mSwingAngle;
 
@@ -87,14 +87,14 @@ int daObjCtMecha03_c::InitResources() {
     mMeshCollider.SetClipRadius(0x300000);
     mMeshCollider.SetClipOffsetY(-0x200000);
 
-    if (gClockTowerSetting != 3) {
+    if (gLevelEntryBand != 3) {
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
     return 1;
 }
 
 int daObjCtMecha03_c::Behavior() {
-    if (gClockTowerSetting != 3) {
+    if (gLevelEntryBand != 3) {
         if (mSoundTimer != 0) {
             if (DecIfAbove0_Short(&mSoundTimer) == 0) {
                 Sound::PlayBank3(0x38, mCamSpacePos);
@@ -110,7 +110,7 @@ int daObjCtMecha03_c::Behavior() {
                 }
                 mSwingSpeed += mSwingAccel * mSwingDir;
             }
-            if (gClockTowerSetting == 2 && mSwingSpeed == 0) {
+            if (gLevelEntryBand == 2 && mSwingSpeed == 0) {
                 u32 roll = RandomIntInternal(&gActorRng.value);
                 if (roll % 3 != 0)
                     mSwingAccel = 0xd;

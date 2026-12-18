@@ -72,7 +72,7 @@ int Vector2::Cross(const Vector2 *b) const {
     return FX_MUL(x, b->y) - FX_MUL(y, b->x);
 }
 
-int func_0203d4d0(void *p, int *a, int *b) {
+int Vector2_CrossProduct(void *p, int *a, int *b) {
     int t1 = FX_MUL(a[0], b[1]);
     int t2 = FX_MUL(a[1], b[0]);
     return t1 - t2;

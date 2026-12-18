@@ -75,7 +75,7 @@ extern int gWaterHeight;
 extern signed char gCurrentSublevel;
 }
 int SurfaceInfo_TestFlag0x20(int *p);
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 /* Vtable slot 16. The compiler writes the whole body: one vtable store, the
  * members in reverse, then ~dActor_c. Slot 17 (D0) is the deleting variant of
@@ -154,7 +154,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
         if (rc.DetectClsn()) {
             if (CLPS_IsToxic((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
                 this->PoofDust();
-                func_02012694(0xc4, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(0xc4, &this->mCamSpacePos);
                 this->MarkForDestruction();
                 return;
             }
@@ -191,7 +191,7 @@ void daTgz_c::HandlePlayerCollision() {
         v.z = this->mPos.z;
         this->SpawnCoins(v, 1, 0x2000, 0);
         this->PoofDust();
-        func_02012694(0xc4, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0xc4, &this->mCamSpacePos);
         this->MarkForDestruction();
         return;
     }
@@ -353,7 +353,7 @@ int daTgz_c::St_KnockedAway_Main() {
         v.z = mPos.z;
         SpawnCoins(v, 1, 0x2000, 0);
         PoofDust();
-        func_02012694(0xc4, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0xc4, &mCamSpacePos);
         MarkForDestruction();
     }
     return 1;
@@ -412,7 +412,7 @@ int daTgz_c::St_Spit_Main() {
     d = mWaterY ? mPos.y - mWaterY : 0;
     if (d < -0xc8000) {
         PoofDust();
-        func_02012694(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
         MarkForDestruction();
     }
 
@@ -531,7 +531,7 @@ int daTgz_c::St_Knockback_Main() {
 
     if (v < -0xc8000) {
         PoofDust();
-        func_02012694(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
         MarkForDestruction();
     }
 
@@ -569,7 +569,7 @@ int daTgz_c::St_Walk_Main() {
         d = 0;
     if (d < -0xc8000) {
         PoofDust();
-        func_02012694(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
         MarkForDestruction();
     }
     UpdatePos(&mdCcAc_c);
@@ -610,7 +610,7 @@ int daTgz_c::St_Spin_Main() {
     underwater = this->IsUnderwater();
     if (underwater) {
         if (mInWater == 0) {
-            func_02012694(0xe2, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0xe2, &mCamSpacePos);
             Particle::System::NewBigSplash(mPos.x, gWaterHeight, mPos.z);
             mRippleId =
                 Particle::System::New(mRippleId, kPtclRipple, mPos.x, gWaterHeight, mPos.z, 0, 0);
@@ -630,7 +630,7 @@ int daTgz_c::St_Spin_Main() {
         d = mWaterY ? mPos.y - mWaterY : 0;
         if (d < -0xc8000) {
             PoofDust();
-            func_02012694(0x166, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
             MarkForDestruction();
         } else if (mSpeed.y < 0xa000) {
             mSpeed.y = 0;
@@ -722,7 +722,7 @@ int daTgz_c::Behavior()
         this->UpdateMatrixAndShadow();
         if (gCurrentSublevel == 0x1c && mPos.y <= -0x1600000) {
             PoofDust();
-            func_02012694(0xc4, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0xc4, &mCamSpacePos);
             MarkForDestruction();
         }
     }

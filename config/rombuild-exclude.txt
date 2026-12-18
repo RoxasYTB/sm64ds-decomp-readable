@@ -51,11 +51,11 @@
 # two causes to look for if anything is added.
 
 # --- itcm: two unreferenced argument-swap entries that fall THROUGH into their successor ---
-# 0x01ff8df8 (0x18) xor-swaps both double argument pairs and falls into func_01ff8e10;
-# 0x01ffa588 (0xc) xor-swaps the single pair and falls into func_01ffa594. They stay
+# 0x01ff8df8 (0x18) xor-swaps both double argument pairs and falls into _dsub;
+# 0x01ffa588 (0xc) xor-swaps the single pair and falls into _fsub. They stay
 # kind:label. dsd delink refuses them as functions (InvalidStart on eor, not a prologue).
-# The bytes are the tail of _dmul and func_01ffa4bc, after each routine's literal pool,
+# The bytes are the tail of _dmul and _fflt, after each routine's literal pool,
 # so the enrolled object owns them and the gap does not.
 
-# _ffltu (0x01ffa440) is enrolled. Its two branches into func_01ffa4bc are raw
+# _ffltu (0x01ffa440) is enrolled. Its two branches into _fflt are raw
 # PC-relative words (dcd), not relocations.

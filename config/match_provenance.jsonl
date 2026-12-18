@@ -336,7 +336,7 @@
 {"id":"itcm:0x01ffabe4","module":"itcm","addr":33532900,"name":"_s32_div_f","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/_s32_div_f.c"}
 {"id":"itcm:0x01ffadf0","module":"itcm","addr":33533424,"name":"_u32_div_f","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/_u32_div_f.c"}
 {"id":"itcm:0x01ff859c","module":"itcm","addr":33523100,"name":"func_01ff859c","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/_ll_ufrom_d.c"}
-{"id":"itcm:0x01ff97d8","module":"itcm","addr":33527768,"name":"func_01ff97d8","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/unnamed/arm9/01ff/func_01ff97d8.c"}
+{"id":"itcm:0x01ff97d8","module":"itcm","addr":33527768,"name":"SoftFp_Compare3Way","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/system/runtime/fp/SoftFp_Compare3Way.c"}
 {"id":"itcm:0x01ffa344","module":"itcm","addr":33530692,"name":"func_01ffa344","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/_ffix.c"}
 {"id":"itcm:0x01ffa4bc","module":"itcm","addr":33531068,"name":"func_01ffa4bc","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/_fflt.c"}
 {"id":"itcm:0x01ffafd4","module":"itcm","addr":33533908,"name":"func_01ffafd4","matchProvenance":{"kind":"ai","model":"claude-opus-5","reasoning":"high","harness":"tangos-console"},"author":"ruspecial","srcPath":"src/unnamed/arm9/01ff/func_01ffafd4.c"}
@@ -349,7 +349,7 @@
 {"id":"arm9:0x01ffabe4","module":"arm9","addr":33532900,"name":"_s32_div_f","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/_s32_div_f.c"}
 {"id":"arm9:0x01ffadf0","module":"arm9","addr":33533424,"name":"_u32_div_f","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/_u32_div_f.c"}
 {"id":"arm9:0x01ff859c","module":"arm9","addr":33523100,"name":"func_01ff859c","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/_ll_ufrom_d.c"}
-{"id":"arm9:0x01ff97d8","module":"arm9","addr":33527768,"name":"func_01ff97d8","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/unnamed/arm9/01ff/func_01ff97d8.c"}
+{"id":"arm9:0x01ff97d8","module":"arm9","addr":33527768,"name":"SoftFp_Compare3Way","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/system/runtime/fp/SoftFp_Compare3Way.c"}
 {"id":"arm9:0x01ffa344","module":"arm9","addr":33530692,"name":"func_01ffa344","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/_ffix.c"}
 {"id":"arm9:0x01ffa4bc","module":"arm9","addr":33531068,"name":"func_01ffa4bc","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/_fflt.c"}
 {"id":"arm9:0x01ffafd4","module":"arm9","addr":33533908,"name":"func_01ffafd4","matchProvenance":{"kind":"human","note":"hand-written assembly"},"author":"ruspecial","srcPath":"src/unnamed/arm9/01ff/func_01ffafd4.c"}

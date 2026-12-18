@@ -31,7 +31,7 @@
  * Known limits:
  * - OnHitByEgg's one caller is daYegg_c::HandleWallHit, a Yoshi egg hitting
  *   the body; the call's relocation is ambiguous across ov077..ov080.
- * - func_ov079_02123d4c is really a Vector3-by-value member of daBtn_c, but
+ * - Btn_GetBodyCenter is really a Vector3-by-value member of daBtn_c, but
  *   that spelling gives the named return local its own stack home (no NRVO,
  *   +0xc): it stays a free function and callers use the vecret view.
  * - StoodOnCallback is the mesh collider's contact-callback trampoline;
@@ -89,13 +89,13 @@ struct CLPS_Block;
 
 extern "C" {
 /* ---- this TU ---- */
-void func_ov079_02123d4c(Vector3 *out, daBtn_c *self);
+void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self);
 }
 
 int IsStarCollectedInCurLevel(int a);
 extern "C" void Sound_SetRange0(void);
 void Sound_SetRange3(void);
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern "C" {
 /* ---- arm9 / ov002 ---- */
 int AngleDiff(int, int);
@@ -186,11 +186,11 @@ daBtn_c::StateFunc sBtnStates[12] = {
     &daBtn_c::UpdateKingBeaten, &daBtn_c::UpdateWobbling,      &daBtn_c::UpdateKnockedOver,
 };
 
-/* OnAimedAtWithEggReturnVec's view of func_ov079_02123d4c: the (out, this)
+/* OnAimedAtWithEggReturnVec's view of Btn_GetBodyCenter: the (out, this)
    pair of the definition is exactly the hidden-return-pointer shape of a
    Vector3-by-value call, so this view lets the virtual forward to it. */
 namespace vecret {
-extern "C" Vector3 func_ov079_02123d4c(void *thiz);
+extern "C" Vector3 Btn_GetBodyCenter(void *thiz);
 }
 
 daBtn_c *daBtn_c_classInit_BATAN() {
@@ -831,10 +831,10 @@ void daBtn_c::UpdateSlammingDown() {
     mState = 6;
     mMovingMeshCollider.SetStoodOnCallback(daBtn_c::StoodOnCallback);
     if (mIsKing != 0) {
-        func_ov079_02123d4c(&a, this);
+        Btn_GetBodyCenter(&a, this);
         SpawnBossLandingDust(&a, 0);
     } else {
-        func_ov079_02123d4c(&b, this);
+        Btn_GetBodyCenter(&b, this);
         LandingDustAt(b, false);
     }
 }
@@ -917,7 +917,7 @@ void daBtn_c::KingOnGround() {
         if (mPounded != 0) {
             mPounded = 0;
             mHitPoints--;
-            func_02012694(0x134, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x134, &mCamSpacePos);
             {
                 s32 *p = &mPounder->mPos.x;
                 Particle::System::NewSimple(kPtclWhompPounded, p[0], p[1], p[2]);
@@ -1161,7 +1161,7 @@ void daBtn_c::UpdateDefeated() {
             PlayBank3SoundAt(0xc6, &mCamSpacePos);
             Sound::StopLoadedMusic_Layer3();
             Sound_SetRange0();
-            func_ov079_02123d4c(&v, this);
+            Btn_GetBodyCenter(&v, this);
             v.y += 0x50000;
             dp = v;
             TriplePoofDustAt(dp);
@@ -1175,7 +1175,7 @@ void daBtn_c::UpdateDefeated() {
         }
     } else {
         PlayBank3SoundAt(0xc6, &mCamSpacePos);
-        func_ov079_02123d4c(&v2, this);
+        Btn_GetBodyCenter(&v2, this);
         v2.y += 0x28000;
         dp2 = v2;
         PoofDustAt(dp2);
@@ -1432,9 +1432,9 @@ void daBtn_c::OnHitByMegaChar(daPly_c &player) {
     if (mDeathState == 8)
         return;
     player.IncMegaKillCount();
-    func_02012694(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
     Vector3 pos;
-    func_ov079_02123d4c(&pos, this);
+    Btn_GetBodyCenter(&pos, this);
     Vector3 dust;
     pos.y = pos.y + 0x28000;
     dust.x = pos.x;
@@ -1454,7 +1454,7 @@ void daBtn_c::OnHitByMegaChar(daPly_c &player) {
    gives the named local its own stack home (no NRVO, +0xc); the (out, this)
    free form is the byte-exact shape, and the callers that need the member
    view reach it through vecret below. */
-extern "C" void func_ov079_02123d4c(Vector3 *out, daBtn_c *self) {
+extern "C" void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self) {
     out->x = self->mPos.x;
     out->y = self->mPos.y;
     out->z = self->mPos.z;
@@ -1542,7 +1542,7 @@ s32 daBtn_c::OnAimedAtWithEgg() {
 }
 
 Vector3 daBtn_c::OnAimedAtWithEggReturnVec() {
-    return vecret::func_ov079_02123d4c(this);
+    return vecret::Btn_GetBodyCenter(this);
 }
 
 /* The mesh collider also stays on while the nearest actor of ID 9 is within

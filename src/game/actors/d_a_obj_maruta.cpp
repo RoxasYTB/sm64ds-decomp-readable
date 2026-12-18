@@ -18,7 +18,7 @@
  * - daObjFlMaruta_c (ov022) and daObjHmMaruta_c (ov030) forward
  *   InitResources, Behavior and CleanupResources into InitResourcesFrom,
  *   UpdateRolling and CleanupResourcesFrom.
- * - func_02012694 (sound 0x1e at mCamSpacePos), Matrix4x3_FromRotationXYZExt,
+ * - PlayBank3SoundAtPosition (sound 0x1e at mCamSpacePos), Matrix4x3_FromRotationXYZExt,
  *   Vec3_Sub and AngleDiff are arm9 C helpers no header declares yet.
  * - Abstract class: the leaves own classInit.
  */
@@ -44,7 +44,7 @@ enum daObjMaruta_c_ActorId {
     ACTOR_PLAYER = 191,
 };
 
-void func_02012694(unsigned int a, const Vector3 *b);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 extern "C" int AngleDiff(int a, int b);
 
 
@@ -78,7 +78,7 @@ void daObjMaruta_c_EmitDestructor(daObjMaruta_c *p) {
    direct `bl` the ROM has. */
 void daObjMaruta_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
-    func_02012694(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
     KillByMegaChar(player);
 }
 

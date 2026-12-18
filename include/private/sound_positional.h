@@ -51,7 +51,7 @@ void Sound_SetVolumePanShortRange(NNSSndHandle *, const Vector3 *);
 int Sound_IsInRange(const Vector3 *, int, int);
 
 /* Returns its first argument. */
-int func_02048a18(int, int);
+int Sound_SelectIdForPitch(int, int);
 
 /* Pick a free (or the weakest) voice slot for the sound (kind, id), or 0. */
 SoundSlot *Sound_PickVoiceSlot(const Vector3 *, int, int);

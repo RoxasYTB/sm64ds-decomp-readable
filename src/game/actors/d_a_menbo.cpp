@@ -41,7 +41,7 @@ extern "C" int AngleDiff(int a, int b);
 extern "C" int ApproachAngle(s16 *cur, s16 target, int divisor, int band, int maxStep);
 extern "C" u16 DecIfAbove0_Short(u16 *p);
 extern "C" int RandomIntInternal(int *seed);
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 int SurfaceInfo_TestFlag0x20(int *p);
 extern "C" int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
@@ -187,7 +187,7 @@ void daMenbo_c::HandleContact() {
         hv.y = 0;
         hv.z = 0;
         KillByInvincibleChar(hv, *(daPly_c *)p, 0);
-        func_02012694(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
@@ -322,7 +322,7 @@ int daMenbo_c::St_Patrol_Main() {
     dist = Vec3_Dist(&mPos, &mAnchorPos);
 
     if (((((u32)mAnmModel.currFrame) << 4) >> 0x10 & 0xf) == 0) {
-        func_02012694(0xfc, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0xfc, &mCamSpacePos);
     }
 
     angleSet = 0;
@@ -501,7 +501,7 @@ int daMenbo_c::St_WaterChase_Main() {
         mHorzSpeed = 0x19000;
 
     if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 == 4)
-        func_02012694(0xfd, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0xfd, &mCamSpacePos);
 
     if (mTurnTimer == 0 && mWithMeshClsn.IsOnWall() &&
         AngleDiff(mPrevAngle.y, mTargetAngleY) < 0x200) {

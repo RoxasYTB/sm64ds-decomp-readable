@@ -24,7 +24,7 @@ extern unsigned short gHeldKeysHistory[];
 extern int gLastHeldKeys;
 extern int gGlobalTimer;
 extern unsigned char gWaitingForFrame;
-extern char data_0209ee90[];
+extern char gDebugSettings[];
 extern int gVBlanksThisFrame;
 extern unsigned char gSoundInitialized;
 extern unsigned char gLinkStarted;
@@ -305,7 +305,7 @@ void RunMainLoop(void) {
         gWaitingForFrame = 0;
         gMainLoopStep = 0x15;
         Link_RunFrame();
-        if ((*(int *)(data_0209ee90 + 0x108) & 0x10) == 0)
+        if ((*(int *)(gDebugSettings + 0x108) & 0x10) == 0)
             gVBlanksThisFrame = 0;
         gMainLoopStep = 9;
         if (gSoundInitialized != 0)

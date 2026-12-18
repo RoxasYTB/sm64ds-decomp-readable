@@ -56,7 +56,7 @@ extern short gSubBg0HOffset;
 extern dFdBrightness_c *gSceneFader; /* the installed screen fader */
 extern u8 gWipeMainScreenOnly;
 extern int gFrameStep;
-extern unsigned short data_020a0e5a[];
+extern unsigned short gPadDataPressed[];
 
 /* ---- ov005 tables ---- */
 extern "C" {
@@ -617,7 +617,7 @@ s32 dScMiniGm_c::CleanupResources()
 
 s32 dScMiniGm_c::Behavior()
 {
-    if ((data_020a0e5a[gActivePlayerSlot << 1] & 0xfff) != 0) {
+    if ((gPadDataPressed[gActivePlayerSlot << 1] & 0xfff) != 0) {
         Sound_PlayBank2_2D(0xe);
     }
     if (gMgSaveDirty == 1) {

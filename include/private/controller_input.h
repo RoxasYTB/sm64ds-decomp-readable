@@ -7,7 +7,7 @@
  * them; see PlayerInput.h). Plain C types: some consumers are C.
  *
  * PadData is the 4-byte key word pair at gPadData (pressed is the
- * data_020a0e5a lane). dScStage_c::CheckInput reads both into the
+ * gPadDataPressed lane). dScStage_c::CheckInput reads both into the
  * controller record below.
  *
  * ControllerInput is the 0x18-byte record at gControllerInputs. CheckInput

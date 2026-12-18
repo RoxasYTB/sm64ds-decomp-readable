@@ -219,8 +219,8 @@ extern u8 gVsRoundWins[];
 extern u8 data_0209b2ed[];
 extern u8 gSessionPlayerCount;
 extern u8 gSessionDisconnectBits;
-/* Raw on purpose: data_0209ee90 (untyped arm9 .bss, 8 TUs) has no recovered layout. */
-extern char data_0209ee90[];
+/* Raw on purpose: gDebugSettings (untyped arm9 .bss, 8 TUs) has no recovered layout. */
+extern char gDebugSettings[];
 extern u8 gBacklightEnabled;
 extern PadData gPadData[];
 extern ControllerInput gControllerInputs[];
@@ -1099,7 +1099,7 @@ void dScEntry_c::EnterRematchSync() {
 }
 
 /* Renders each joined player's two-digit count (the shared base at
- * data_0209ee90+0x1d4 plus that player's gVsRoundWins, mod 100) as
+ * gDebugSettings+0x1d4 plus that player's gVsRoundWins, mod 100) as
  * tens/ones OAM digits, then every 3 calls toggles a blink flag and has
  * SetSlotBorderPalette repaint each round winner's slot border bright or
  * dim by it. mStepWork[0] counts frames and mStepWork[1] is the flag. */
@@ -1117,7 +1117,7 @@ void dScEntry_c::RenderWinCounts() {
         do {
             int *p;
 
-            n = *(int *)(data_0209ee90 + 0x1d4) + gVsRoundWins[Session_GetSlotOfRank(i)];
+            n = *(int *)(gDebugSettings + 0x1d4) + gVsRoundWins[Session_GetSlotOfRank(i)];
             n = n % 100;
             tens = n / 10;
             if (tens != 0) {

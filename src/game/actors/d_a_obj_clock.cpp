@@ -20,7 +20,7 @@
  *   Vector3 assignment there sized it 0x50 against 0x48.
  * - sClockHandSpeeds (per-hand speeds) and sClockHandModelFiles (model
  *   handles) keep linker names: this TU reads them; it does not own that
- *   .data. gNextSublevel (the pending level, -1 when none) and gClockTowerSetting
+ *   .data. gNextSublevel (the pending level, -1 when none) and gLevelEntryBand
  *   (the clock setting) are arm9's. The two factories stay CLOCK_SHORT / CLOCK_LONG, because one
  *   C name cannot cover both.
  * - Matrix4x3_FromRotationZXYExt and IsAreaShowing stay local externs;
@@ -35,7 +35,7 @@
 u8 IsAreaShowing(int areaId);
 
 extern s8 gNextSublevel; /* hands advance while it is not positive */
-extern u8 gClockTowerSetting; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
+extern u8 gLevelEntryBand; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
 extern ModelFile gC2HariShortModelFile;
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjClock_c_AssetId {
@@ -124,15 +124,15 @@ int daObjClock_c::Behavior() {
     } else if (IsAreaShowing(mAreaId) && mHandIndex == 0) {
         u16 angle = -mAngle.z;
         if (angle < 0x2000)
-            gClockTowerSetting = CLOCK_SETTING_STOPPED;
+            gLevelEntryBand = CLOCK_SETTING_STOPPED;
         else if (angle < 0x6000 && angle >= 0x2000)
-            gClockTowerSetting = CLOCK_SETTING_SLOW;
+            gLevelEntryBand = CLOCK_SETTING_SLOW;
         else if (angle < 0xa000 && angle >= 0x6000)
-            gClockTowerSetting = CLOCK_SETTING_RANDOM;
+            gLevelEntryBand = CLOCK_SETTING_RANDOM;
         else if (angle < 0xe000 && angle >= 0xa000)
-            gClockTowerSetting = CLOCK_SETTING_FAST;
+            gLevelEntryBand = CLOCK_SETTING_FAST;
         else if (angle >= 0xe000)
-            gClockTowerSetting = CLOCK_SETTING_STOPPED;
+            gLevelEntryBand = CLOCK_SETTING_STOPPED;
     }
     UpdateModelTransform();
     return 1;

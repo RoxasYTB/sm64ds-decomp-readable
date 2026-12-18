@@ -287,7 +287,7 @@ void dEnemyBase_c::StartExplosionDeath(dActor_c *a, dBgCh_Actr *) {
     SetHighKnockback(a);
 }
 
-void dEnemyBase_c::func_ov002_020ae73c(dActor_c *a, dBgCh_Actr *) {
+void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
     mPrevAngle.y = Vec3_HorzAngle(&a->mPos, &mPos);
     mSpeed.y = 0xa000;
 
@@ -391,7 +391,7 @@ int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
     return 0;
 }
 
-int dEnemyBase_c::func_ov002_020ae454(dBgCh_Actr &clsn) {
+int dEnemyBase_c::UpdateShortKnockbackDeath(dBgCh_Actr &clsn) {
     if (mDeathTimer == 0 || clsn.IsOnGround() != 0 || clsn.IsOnWall() != 0) {
         SpawnCoin();
         KillAndTrackInDeathTable();
@@ -763,14 +763,14 @@ DeathStartPMF sEnemyDeathStartFuncs[8] = {
     &dEnemyBase_c::StartStompDeath,     &dEnemyBase_c::StartPunchDeath,
     &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::StartFireDeath,
     &dEnemyBase_c::StartDiveDeath,      &dEnemyBase_c::StartExplosionDeath,
-    &dEnemyBase_c::func_ov002_020ae73c, &dEnemyBase_c::StartInvincibleCharDeath,
+    &dEnemyBase_c::StartShortKnockbackDeath, &dEnemyBase_c::StartInvincibleCharDeath,
 };
 
 DeathPMF sEnemyDeathFuncs[8] = {
     &dEnemyBase_c::UpdateStompDeath,     &dEnemyBase_c::UpdateKnockbackDeath,
     &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateFireDeath,
     &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateKnockbackDeath,
-    &dEnemyBase_c::func_ov002_020ae454,  &dEnemyBase_c::UpdateInvincibleCharDeath,
+    &dEnemyBase_c::UpdateShortKnockbackDeath,  &dEnemyBase_c::UpdateInvincibleCharDeath,
 };
 
 /* Initialized data this file is the only complete referrer for. */

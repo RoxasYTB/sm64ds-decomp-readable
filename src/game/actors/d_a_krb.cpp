@@ -121,7 +121,7 @@ enum {
     HIT_PLAYER = 0x400000
 };
 
-/* Sound ids for func_02012694(id, &camSpacePos), which plays an id at the
+/* Sound ids for PlayBank3SoundAtPosition(id, &camSpacePos), which plays an id at the
    actor's camera-space position. Named by where they are played; the sounds
    themselves are not identified. */
 enum {
@@ -158,7 +158,7 @@ extern ModelFile gKuriboModelModelFile;
 extern ModelFile gKuriboLowModelModelFile;
 extern StateHandler sKrbStates[];
 extern "C" int CLPS_IsToxic(int *p);
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 int SurfaceInfo_TestFlag0x20(int *p);
 extern u8 gNumVsStarsCollected;
 extern u8 *gVsStarSpawnOrder;
@@ -261,7 +261,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
     mWithMeshClsn.ResetSphereQuery();
     mWithMeshClsn.ClearJustHitGroundFlag();
     mWithMeshClsn.ClearGroundFlag();
-    func_02012694(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
+    PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
     mBounceCount = 0;
 }
 
@@ -343,7 +343,7 @@ void daKrb_c::PlayFootstepSound() {
         if (kind <= 4 || (kind >= 0xc && kind <= 0x10)) {
             if (((Flags *)&mMoveFlags)->flag)
                 return;
-            func_02012694(SND_FOOTSTEP, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_FOOTSTEP, &mCamSpacePos);
             mMoveFlags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
             return;
         }
@@ -355,7 +355,7 @@ void daKrb_c::PlayFootstepSound() {
         if (kind <= 3 || (kind >= 0x10 && kind <= 0x13)) {
             if (((Flags *)&mMoveFlags)->flag)
                 return;
-            func_02012694(SND_FOOTSTEP, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_FOOTSTEP, &mCamSpacePos);
             mMoveFlags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
             return;
         }
@@ -522,7 +522,7 @@ int daKrb_c::UpdateDeathState() {
         }
     }
     if (deathState != 0) {
-        func_02012694(sDeathSoundByType[mGoombaType], &mCamSpacePos);
+        PlayBank3SoundAtPosition(sDeathSoundByType[mGoombaType], &mCamSpacePos);
         PayOutReward();
         if ((mCapId & 0xf) < 6 || mRewardType == daKrb_c::REWARD_SILVER_STAR_IF_CURRENT) {
             mPos.x = mHomePos.x;
@@ -633,7 +633,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
  * a size-scaled upward speed (50/3 * oGoombaScale there, a per-type table
  * here). */
 void daKrb_c::BeginJump() {
-    func_02012694(SND_HOP, &mCamSpacePos);
+    PlayBank3SoundAtPosition(SND_HOP, &mCamSpacePos);
     mState = daKrb_c::STATE_JUMP;
     mHorzSpeed = 0;
     mSpeed.y = sJumpSpeedByType[mGoombaType];
@@ -805,7 +805,7 @@ void daKrb_c::ReactToCollision() {
         mScale.x = FX32_ONE;
         mScale.y = FX32_ONE;
         mScale.z = FX32_ONE;
-        func_02012694(SND_STOMPED, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
     } else if (flags & HIT_FIRE) {
         turnAround = 1;
         mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
@@ -854,7 +854,7 @@ void daKrb_c::ReactToCollision() {
                                           0x1000, 0);
                     } else if (JumpedOnByPlayer(mdCcAc_c, *other) != 0) {
                         other->Bounce(0x28000); /* 40.0 */
-                        func_02012694(SND_STOMPED, &mCamSpacePos);
+                        PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
                         mDeathState = daKrb_c::DEATH_STOMPED;
                         mScale.x = FX32_ONE;
                         mScale.y = FX32_ONE;
@@ -868,7 +868,7 @@ void daKrb_c::ReactToCollision() {
                                 hurtOriginFirstHit = mPos;
                                 other->Hurt(hurtOriginFirstHit, 0, hurtKnockback, 1, 0, 1);
                                 RemoveSelf();
-                                func_02012694(SND_DEATH_SMALL, &mCamSpacePos);
+                                PlayBank3SoundAtPosition(SND_DEATH_SMALL, &mCamSpacePos);
                                 return;
                             }
                             if ((mdCcAc_c.hitFlags & HIT_PLAYER) == 0)
@@ -890,7 +890,7 @@ void daKrb_c::ReactToCollision() {
                 }
                 if (JumpedOnByPlayer(mdCcAc_c, *other) != 0) {
                     other->Bounce(0x28000); /* 40.0 */
-                    func_02012694(SND_STOMPED, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
                     mDeathState = daKrb_c::DEATH_STOMPED;
                     mScale.x = FX32_ONE;
                     mScale.y = FX32_ONE;
@@ -1068,9 +1068,9 @@ void daKrb_c::ActTumble() {
         }
 
         if (mBounceCount == 0) {
-            func_02012694(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
         } else if (mBounceCount <= 2) {
-            func_02012694(SND_TUMBLE_BOUNCE_LATER, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_LATER, &mCamSpacePos);
         }
         mBounceCount += 1;
     } else {

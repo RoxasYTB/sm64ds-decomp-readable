@@ -271,7 +271,7 @@ extern void DecompressLZ16(void *src, void *dst);
 
 extern "C" void Deallocate(void *p);
 
-extern void func_02012694(unsigned int, const Vector3 *);
+extern void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 extern "C" {
 
 /* The animation table of the anmModel_c variants: handlers 6c34 and 7038
@@ -309,8 +309,8 @@ extern SharedFilePtr *sDemoBirdAnimList[1];
 extern SharedFilePtr *sDemoLakituTexSeqList[1];
 extern SharedFilePtr *sDemoLakituAnimList[1];
 extern SharedFilePtr *sDemoPeachOpeningAnimList[1];
-extern SharedFilePtr *data_ov002_0210bcf0[];
-extern SharedFilePtr *data_ov002_0210bd24[];
+extern SharedFilePtr *sDemoPeachEndingAnimList[];
+extern SharedFilePtr *sDemoPeachEndingTexSeqList[];
 extern int sLastCameraFlightSoundFrame;
 /* Lakitu's texture-sequence and animation handles, also d_a_c_jugem.cpp's. */
 extern TexSeqFile gCJugemWaitCTextureSequenceFile;
@@ -2588,7 +2588,7 @@ int daDemo_c::PlayLongSound(unsigned char *p) {
 
 int daDemo_c::PlayBank3Sound(unsigned char *p) {
     unsigned int v = ReadUnalignedInt(p);
-    func_02012694(v, &mCamSpacePos);
+    PlayBank3SoundAtPosition(v, &mCamSpacePos);
     return 1;
 }
 
@@ -3178,7 +3178,7 @@ int daDemo_c::Render() {
         s.p = &mModel->mat4x3;
         s.cur = s.p;
         *s.cur = *s.src;
-        int *tbl = data_ov002_0210bb7c;
+        int *tbl = sDemoCloudViewPositions;
         int i = 0;
         do {
             s.p->t.x = tbl[0];
@@ -3296,8 +3296,8 @@ int daDemo_c::InitResources()
                 return 0;
         } else {
             if (((anmModel_c *)this->mAnmModel)
-                    ->LoadFiles(&gDemoPeachLowModelFile, 0xD, data_ov002_0210bcf0, 1, 0xD,
-                                data_ov002_0210bd24, 0x16) == 0)
+                    ->LoadFiles(&gDemoPeachLowModelFile, 0xD, sDemoPeachEndingAnimList, 1, 0xD,
+                                sDemoPeachEndingTexSeqList, 0x16) == 0)
                 return 0;
         }
     } else if (param1 >= 0x14 && param1 <= 0x16) {

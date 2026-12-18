@@ -52,7 +52,7 @@ extern CLPS_Block gIceBlockClps;
 extern "C" {
 /* local extern: arm9 sound helper, no header declares it. */
 }
-void func_02012694(u32 soundID, const Vector3 *pos);
+void PlayBank3SoundAtPosition(u32 soundID, const Vector3 *pos);
 
 enum {
     kStarActorID = 0xb2,
@@ -119,7 +119,7 @@ s32 daObjIceBlock_c::Behavior() {
     if (mCollider.otherOwner != 0) {
         if (mCollider.hitFlags & 0x40000) { /* fire: start melting */
             mMeltTimer = kMeltFrames;
-            func_02012694(0x7a, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x7a, &mCamSpacePos);
             ReleaseStar();
         }
         if (mCollider.hitFlags & 0x4000) /* explosion: shatter */

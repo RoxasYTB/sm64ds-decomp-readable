@@ -55,14 +55,14 @@
       "ordinal": 1
     },
     {
-      "symbol": "_Z19func_ov002_020f93a8P12daSoundObj_cPt",
+      "symbol": "_Z27SoundObj_PlayRowSoundLoopedP12daSoundObj_cPt",
       "address": "0x020f93a8",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov002_020f93a8.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_Z21SoundObj_PlayRowSoundP12daSoundObj_cPt",
       "address": "0x020f9468",
       "size": "0x00000094",
       "legacy_source": "src/func_ov002_020f9468.c",
@@ -99,35 +99,35 @@
       "evidence": "starter 1 descriptor; retail first word relocates to Sound::PlaySmallSecretSound"
     },
     {
-      "symbol": "data_ov002_0210c018",
+      "symbol": "sSoundObjParam5Starter",
       "address": "0x0210c018",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "starter 5 descriptor; retail first word relocates to func_ov002_020f9468"
     },
     {
-      "symbol": "data_ov002_0210c020",
+      "symbol": "sPlayStarSoundStarter",
       "address": "0x0210c020",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "starter 2 descriptor; retail first word relocates to func_0200f7f0"
     },
     {
-      "symbol": "data_ov002_0210c028",
+      "symbol": "sSoundObjParam6Starter",
       "address": "0x0210c028",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "starter 6 descriptor; retail first word relocates to func_ov002_020f9468"
     },
     {
-      "symbol": "data_ov002_0210c030",
+      "symbol": "sSoundObjParam4Starter",
       "address": "0x0210c030",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "starter 4 descriptor; retail first word relocates to func_ov002_020f93a8"
     },
     {
-      "symbol": "data_ov002_0210c038",
+      "symbol": "sSoundObjParam3Starter",
       "address": "0x0210c038",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -198,7 +198,7 @@
       "source": "0x0210c018",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_Z21SoundObj_PlayRowSoundP12daSoundObj_cPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f9468"
@@ -208,7 +208,7 @@
       "source": "0x0210c020",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z13func_0200f7f0P8dActor_cPt",
+      "symbol": "_Z13PlayStarSoundP8dActor_cPt",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0200f7f0"
@@ -218,7 +218,7 @@
       "source": "0x0210c028",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_Z21SoundObj_PlayRowSoundP12daSoundObj_cPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f9468"
@@ -228,7 +228,7 @@
       "source": "0x0210c030",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f93a8P12daSoundObj_cPt",
+      "symbol": "_Z27SoundObj_PlayRowSoundLoopedP12daSoundObj_cPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f93a8"
@@ -238,7 +238,7 @@
       "source": "0x0210c038",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_Z21SoundObj_PlayRowSoundP12daSoundObj_cPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f9468"
@@ -278,7 +278,7 @@
       "source": "0x02108034",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210c020",
+      "symbol": "sPlayStarSoundStarter",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210c020"
@@ -288,7 +288,7 @@
       "source": "0x02108038",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210c038",
+      "symbol": "sSoundObjParam3Starter",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210c038"
@@ -298,7 +298,7 @@
       "source": "0x0210803c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210c030",
+      "symbol": "sSoundObjParam4Starter",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210c030"
@@ -308,7 +308,7 @@
       "source": "0x02108040",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210c018",
+      "symbol": "sSoundObjParam5Starter",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210c018"
@@ -318,7 +318,7 @@
       "source": "0x02108044",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210c028",
+      "symbol": "sSoundObjParam6Starter",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210c028"

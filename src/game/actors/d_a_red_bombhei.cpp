@@ -102,7 +102,7 @@ int Math_Function_0203b14c(int *value, int target, int a, int b, int c);
 }
 int  IsStarCollected(int level, int star);
 s8   NumRedCoins(void);
-void func_02012694(unsigned int soundID, const Vector3 *camSpacePos);
+void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *camSpacePos);
 
 /* This int-returning predicate is what makes the ROM materialize 0/1
  * before testing it. */
@@ -184,7 +184,7 @@ s32 daRedBombhei_c::Behavior()
     }
     mAnmModel.Advance();
     if ((unsigned short)(mAnmModel.currFrame >> 12) == 0)
-        func_02012694(0xd7, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0xd7, &mCamSpacePos);
     UpdateModelTransform();
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
@@ -368,7 +368,7 @@ void daRedBombhei_c::ShowTalkMessage(int msgID, u8 msgFlag) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    func_02012694(0x108, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x108, &this->mCamSpacePos);
     player->ShowMessage(*this, (s16)msgID, &pos, msgFlag, 0);
 }
 

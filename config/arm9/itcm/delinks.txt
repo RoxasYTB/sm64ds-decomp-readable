@@ -20,7 +20,7 @@ src/_fadd.c:
     complete
     .text start:0x01ff9378 end:0x01ff97d8
 
-src/unnamed/arm9/01ff/func_01ff97d8.c:
+src/system/runtime/fp/SoftFp_Compare3Way.c:
     complete
     .text start:0x01ff97d8 end:0x01ffa344
 

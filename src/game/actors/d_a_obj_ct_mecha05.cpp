@@ -48,7 +48,7 @@ enum daObjCtMecha05_c_AssetId {
 extern ModelFile TTC_MovingBar_ModelFile;
 extern ClsnFile TTC_MovingBar_ClsnFile;
 
-extern u8 gClockTowerSetting;
+extern u8 gLevelEntryBand;
 extern const s16 sTTCMovingBarDelays[4] = {
     55,
     30,
@@ -90,7 +90,7 @@ int daObjCtMecha05_c::InitResources() {
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mStateTimer = sTTCMovingBarDelays[gClockTowerSetting];
+    mStateTimer = sTTCMovingBarDelays[gLevelEntryBand];
 
     Vector3 position;
     position.x = mPos.x;
@@ -109,7 +109,7 @@ int daObjCtMecha05_c::InitResources() {
 /* mHorzSpeed is reused here as a fix12 travel accumulator rather than a
  * physical speed. */
 int daObjCtMecha05_c::Behavior() {
-    if (gClockTowerSetting == 3) {
+    if (gLevelEntryBand == 3) {
         int ang;
         /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
@@ -130,7 +130,7 @@ int daObjCtMecha05_c::Behavior() {
     case 0:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
-        if (gClockTowerSetting == 2) {
+        if (gLevelEntryBand == 2) {
             int v = (u16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
             if (v % 2 == 0) {
                 mStateTimer = v % 100 + 20;
@@ -171,7 +171,7 @@ int daObjCtMecha05_c::Behavior() {
         else
             delta = FX_MUL(m, 0x2599);
         mHorzSpeed += delta;
-        if (gClockTowerSetting != 2)
+        if (gLevelEntryBand != 2)
             break;
         if (FX_MUL(mTravel, mPrevTravel) >= 0)
             break;
@@ -207,7 +207,7 @@ void daObjCtMecha05_c::ResetToHome() {
     mPos.y = mHomePos.y;
     mPos.z = mHomePos.z;
 
-    u8 setting = gClockTowerSetting;
+    u8 setting = gLevelEntryBand;
     mStateTimer = sTTCMovingBarDelays[setting];
     if (setting != 2)
         return;

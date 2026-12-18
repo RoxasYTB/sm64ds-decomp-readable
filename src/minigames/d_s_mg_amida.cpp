@@ -135,7 +135,7 @@ extern AmidaBoardFrames sAmidaBoardAnimationFrames;
 extern s32 sAmidaLaneTargets[];
 extern s32 sAmidaLaneSaved[];
 }
-extern void func_02012dbc(int a);
+extern void StopMinigameSounds(int a);
 extern int ScreenXToPan(int a);
 extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int a4);
 extern int Sound_KeepLoopingWithTrackParams(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
@@ -1061,7 +1061,7 @@ void dScMgAmida_c::StepWalkers() {
                     }
 
                     if (IsVariant2() != 0) {
-                        func_02012dbc(5);
+                        StopMinigameSounds(5);
                         if (mRoundFailed == 0) {
                             PlayBank2AtScreenX(0x1c2, mWalkerCell[walker].x << 0xc);
                         } else {

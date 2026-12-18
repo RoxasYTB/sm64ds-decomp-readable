@@ -66,7 +66,7 @@ extern "C" void MTX_Concat33(void *, void *, void *);
 u8 NumStars(void);
 extern "C" int IsRabbitCaught(int, int);
 void MarkGlowingRabbitFound(void);
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 extern "C" void MTX_Scale43_Veneer(void *, int, int, int);
 
 typedef int (daMip_c::*daMip_cStateFn)();
@@ -485,7 +485,7 @@ int daMip_c::StateCaughtMain()
             if (pl->ShowMessage(*this, msg, &pos, 0, 0) == 1) {
                 mActionStep = 1;
                 if (soundId != 0)
-                    func_02012694(soundId, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(soundId, &mCamSpacePos);
             }
             return 1;
         }
@@ -617,10 +617,10 @@ int daMip_c::StateFleeMain() {
         u16 t = mAnmModel.currFrame >> 12;
         if (t == 0) {
             if (TestWaterBelow() == 1) {
-                func_02012694(0x124, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0x124, &mCamSpacePos);
                 Particle::System::NewSplash(mPos.x, mFloorY + 0x3000, mPos.z);
             } else {
-                func_02012694(0x123, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0x123, &mCamSpacePos);
             }
         }
     }
@@ -1099,7 +1099,7 @@ int daMip_c::Behavior()
                         }
                         pos.y += 0x64000;
                         if (talker->ShowMessage(*this, messageId, 0, 0, 0) == 1) {
-                            func_02012694(soundId, &mCamSpacePos);
+                            PlayBank3SoundAtPosition(soundId, &mCamSpacePos);
                             mTalkState = 1;
                         }
                     } else if (talkStep == 1 && talker->GetTalkState() == -1) {

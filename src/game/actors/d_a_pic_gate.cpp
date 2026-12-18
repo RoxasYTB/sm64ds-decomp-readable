@@ -64,7 +64,7 @@
    calls use the game's matrix stack, so their outputs are Vector3. */
 
 extern "C" void G3_LoadMtx43(void *m);
-void func_02012694(u32 id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 u32   Vram_AllocPalette(const void *src, u32 size);
 unsigned int Vram_AllocPaletteFromEnd(const void *src, unsigned int size);
 
@@ -221,7 +221,7 @@ void daPicGate_c::HitTest() {
     if (y > lim)
         return;
     BeginWave(x, y, 0);
-    func_02012694(0x7b, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x7b, &mCamSpacePos);
 }
 
 /* BuildNormals: each cell's normal is the cross product of its column and

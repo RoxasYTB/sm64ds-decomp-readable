@@ -70,7 +70,7 @@ extern ChoropuStateRow sChoropuStates[6];
 
 #define LAUND(p) ((void*)(p))
 
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 extern const int data_ov080_0212767c[18] = {
     90, 78, 62, 116, 176, 228, 252, 264, 288, 288, 288, 248, 208, 128, 32, 0, 0, 0,
@@ -539,7 +539,7 @@ void daChoropu_c::HandleCollision() {
     }
 
     if ((mdCcAc_c.hitFlags & daChoropu_HIT_MEGA) != 0) {
-        func_02012694(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
         p->IncMegaKillCount();
         KnockUnderground();
         return;

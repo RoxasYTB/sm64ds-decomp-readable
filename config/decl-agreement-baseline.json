@@ -41,10 +41,10 @@
   "gMsgTextCursor": {
    "src/Message2.cpp": ["return:unsigned char *"]
   },
-  "data_0209e660": {
+  "gOamMainScreenOnly": {
    "src/minigames/d_s_mg_d3d_base.cpp": ["return:unsigned char"]
   },
-  "data_0209ee90": {
+  "gDebugSettings": {
    "src/engine/view/d_camera.cpp": ["return:int []"],
    "src/unnamed/arm9/0201/func_020197b8.cpp": ["return:unsigned char []"]
   },
@@ -100,7 +100,7 @@
   "BMA_ApplyFrame": {
    "src/engine/model/d_ext_model.cpp": ["param:#1 ModelComponents *", "param:#2 BMA_File *"]
   },
-  "func_ov079_02123d4c": {
+  "Btn_GetBodyCenter": {
    "src/game/actors/d_a_btn.cpp": ["arity:1", "return:Vector3"]
   },
   "gMessageBankBase": {

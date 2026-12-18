@@ -54,10 +54,10 @@ enum {
     kGrockStill = 4
 };
 
-/* arm9 C helper with no shared header. func_02012694 has the same body as
+/* arm9 C helper with no shared header. PlayBank3SoundAtPosition has the same body as
  * Sound::PlayBank3; the ROM calls this copy. */
 
-extern void func_02012694(unsigned int id, const Vector3 *pos);
+extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 /* The GORO_ROCK model handle, constructed with file ID 1492 by the
  * compiler's __sinit_d_a_grock.cpp at overlay load. */
@@ -112,7 +112,7 @@ void daGrock_c::HandleCylinderHit() {
 
     hit = mdCcAcPos_c.hitFlags;
     if ((hit & 0x10) != 0) {
-        func_02012694(0x17a, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x17a, &mCamSpacePos);
         ((daPly_c *)other)->IncMegaKillCount();
         TriplePoofDust();
         Particle::System::NewSimple(kPtclBigSteelieBreak, mPos.x, mPos.y, mPos.z);
@@ -129,7 +129,7 @@ void daGrock_c::HandleCylinderHit() {
 
     if ((hit & 0x3c0) != 0) {
         if (other->param1 == 2) {
-            func_02012694(0x17a, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x17a, &mCamSpacePos);
             MarkForDestruction();
             TriplePoofDust();
             Particle::System::NewSimple(kPtclBigSteelieBreak, mPos.x, mPos.y, mPos.z);
@@ -274,7 +274,7 @@ int daGrock_c::Behavior() {
                 UntrackStar(mTrackStarID);
                 TriplePoofDust();
                 Particle::System::NewSimple(kPtclBigSteelieBreak, mPos.x, mPos.y, mPos.z);
-                func_02012694(0x17a, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0x17a, &mCamSpacePos);
             }
         }
     } else {

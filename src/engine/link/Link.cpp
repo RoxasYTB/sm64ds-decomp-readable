@@ -67,7 +67,6 @@ static inline int FS_IsBusy(const FSFile *p_file) {
    file-scope object. */
 
 #define HW_SYSTEM_CLOCK 33514000
-#define gGameCardSentinel   data_020a0f38
 
 typedef struct {
     int start;
@@ -152,13 +151,13 @@ char sWfsRomArchiveName[] = "rom";
 u8 gLinkInitialized;
 u8 gChannelMeasureCandidateCount;
 u8 gProfileExchangeCountdown;
-u8 data_020a0efc;
+u8 gLinkResyncCountdown;
 u8 gOwnerLanguage;
 u8 gLinkMode;
 u8 gLinkPostedPlayerCount;
 unsigned char gChannelMeasureDone;
 u8 gLinkLocalPlayerId;
-unsigned short data_020a0f14;
+unsigned short gLinkBufferMode;
 s16 gChannelMeasureOutcome;
 u16 gLinkStatusFlags;
 u16 gParentTgid;
@@ -167,7 +166,7 @@ unsigned short gLinkChannel;
 unsigned short gWirelessEntryOpen;
 u16 gLinkHandshakePassed;
 unsigned short gChannelMeasureBestRatio;
-int data_020a0f38;
+int gWfsStat;
 void *gMbWorkBuffer;
 s32 gDownloadPlayStopRequest;
 
@@ -176,7 +175,7 @@ WMParentParam *gWirelessParentParam;
 
 void *data_020a0f48;
 void *gWmSystemBuffer;
-s32 data_020a0f50;
+s32 gDownloadPlayParentStep;
 WMBssDesc *gParentBssDesc;
 unsigned int gMpSendBufferSize;
 int gWirelessTargetMode;
@@ -195,11 +194,11 @@ int gWfsWakeupCardCounter;
 ChannelMeasureCallback gChannelMeasureCallback;
 int gWirelessStatus;
 int gPrevLinkMode;
-u8 gDownloadPlayChildAccepted[4]; /* slot 0 is unused; uses start at data_020a0f9d */
-extern u8 data_020a0f9d[];
+u8 gDownloadPlayChildAccepted[4]; /* slot 0 is unused; uses start at gDownloadPlayChildAcceptedFromAid1 */
+extern u8 gDownloadPlayChildAcceptedFromAid1[];
 u16 gPlayerMacAddresses[4][3];
 u16 gDownloadPlayMacAddresses[4][3];
-extern u16 data_020a0fbe[][3];
+extern u16 gDownloadPlayMacAddressesFromAid1[][3];
 u16 gChannelMeasureCandidates[0xe];
 MBGameRegistry gLinkGameRegistry;
 
@@ -235,10 +234,10 @@ extern OSThread gWfsTaskThread;
 
 WMStatus gWmStatus __attribute__((aligned(32)));
 WFSWork gWfsWork __attribute__((aligned(32)));
-extern char data_020a2400[];
-extern char data_020a2404[];
-extern u8 data_020a2408[];
-extern u8 data_020a2409[];
+extern char gWfsWorkContext[];
+extern char gWfsRecvMsgArgs[];
+extern u8 gWfsRecvMsgPacketLows[];
+extern u8 gWfsRecvMsgTailBytes[];
 
 int Wireless_Reset(void);
 int Link_PollHandshake(void);
@@ -571,7 +570,7 @@ void WFSi_TaskThread(void) {
     WFSiFileList *node;
     FSArchive *arc = FS_FindArchive(sWfsRomArchiveName, 3);
     WFSWork *work = &gWfsWork;
-    char *base = data_020a2400;
+    char *base = gWfsWorkContext;
 
     while (1) {
         OSIntrMode irq = OS_DisableInterrupts();
@@ -1045,14 +1044,14 @@ void WFSi_ForceWakeupCard(void) {
     if ((iflags & OS_IE_CARD_DATA) && !(ie & OS_IE_CARD_DATA)) {
         OS_EnableIrqMask(OS_IE_CARD_DATA);
         OS_PutString(sForceWakeupCardMessage);
-        gGameCardSentinel = 0x80000000;
+        gWfsStat = 0x80000000;
     }
 
     OS_RestoreInterrupts(state);
 }
 
 /* WFSi_OnParentSystemCallback   [mwccarm 2004/b56]
- * Lever (notes 6y.1 refinement): the byte-triple store into data_020a2409 needs the
+ * Lever (notes 6y.1 refinement): the byte-triple store into gWfsRecvMsgTailBytes needs the
  * pooled base in r3 and the derived pointer (base + r6) in r2; every plain spelling
  * inverts them and stalls at 5 divergences. Three things must hold at once: the base
  * is a NAMED local, d9 is derived from that local rather than from the array symbol
@@ -1067,7 +1066,7 @@ void WFSi_ForceWakeupCard(void) {
  * reads, 5 words (r2/r3 swapped); with plain reads, 7; the byte temps read before
  * d9 is formed, 8; d9 declared first, d9 taken as &b9b[r6], or d9 from the array
  * symbol, 7; three b9b[r6 + k] stores, 0x470; a 12-byte reply struct indexed off
- * data_020a2400, 0x454. With the booster in place the volatile b9/ba reads and the
+ * gWfsWorkContext, 0x454. With the booster in place the volatile b9/ba reads and the
  * (Msg *)(int) casts on the word-0 and kind reads change nothing, so they are gone.
  */
 
@@ -1095,15 +1094,15 @@ void WFSi_OnParentSystemCallback(void *arg) {
     case 0xa: {
         r6 = sb * 0xc;
         RawMsg *m = (RawMsg *)cmd->u.user_data.data;
-        char *base = data_020a2400;
+        char *base = gWfsWorkContext;
         WFSParentContext *area = (WFSParentContext *)base;
         int kind;
 
         *(int *)(base + r6) = *(int *)m;
-        *(int *)(data_020a2404 + r6) = m->w1;
-        data_020a2408[r6] = m->b8;
+        *(int *)(gWfsRecvMsgArgs + r6) = m->w1;
+        gWfsRecvMsgPacketLows[r6] = m->b8;
         {
-            u8 *b9b = data_020a2409;
+            u8 *b9b = gWfsRecvMsgTailBytes;
             u8 *d9 = b9b + r6;
             u8 b9v = m->b9;
             u8 bav = m->ba;
@@ -1167,7 +1166,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
     }
 
     case 0xd: {
-        char *base = data_020a2400;
+        char *base = gWfsWorkContext;
         int key;
 
         n = &cmd->u.prepare_send_data;
@@ -1497,7 +1496,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
 
 void WFS_Start(void) {
     int old;
-    data_020a0f38 = 1;
+    gWfsStat = 1;
     old = gWfsWork.is_parent;
     gWfsWork.send_idle = 1;
     if (old == 0) {
@@ -1585,7 +1584,7 @@ void WFS_EnableSync(u32 val) {
 /* Allocate the link's buffers. On a download-play child, rebuild the parent's WMBssDesc into gParentBssDesc, keep its
    channel in gLinkChannel (and in gLinkParentParamTemplate's channel) and step its tgid. */
 void Link_AllocateBuffers(unsigned short arg) {
-    data_020a0f14 = arg;
+    gLinkBufferMode = arg;
     gWirelessStatus = 0;
     gWirelessAid = 0;
     gWirelessEntryOpen = 1;
@@ -1905,8 +1904,8 @@ void Wireless_OnSetParentParameter(void *arg) {
 }
 
 /* The parent's WM_StartParent callback. A connecting child stays only when
- * its MAC address equals one of the three entries of data_020a0fbe whose
- * data_020a0f9d flag is set (MacAddress_Equals compares the three halfwords);
+ * its MAC address equals one of the three entries of gDownloadPlayMacAddressesFromAid1 whose
+ * gDownloadPlayChildAcceptedFromAid1 flag is set (MacAddress_Equals compares the three halfwords);
  * gPlayerMacAddresses[aid] then takes the address. Any other child is
  * disconnected (WM_Disconnect). */
 void Wireless_OnStartParent(void *arg) {
@@ -1948,8 +1947,8 @@ void Wireless_OnStartParent(void *arg) {
             matched = 0;
             MI_CpuCopy8(cb->macAddress, buf, 6);
 
-            flag_p = data_020a0f9d;
-            item_p = data_020a0fbe[0];
+            flag_p = gDownloadPlayChildAcceptedFromAid1;
+            item_p = gDownloadPlayMacAddressesFromAid1[0];
             cnt = 1;
             do {
                 if (*flag_p != 0) {
@@ -2214,10 +2213,10 @@ int Wireless_StartMP(void) {
 /* Start data sharing once MP is running: WM_StartDataSharing
    on the 0x420-byte WMDataSharingInfo Link_AllocateBuffers allocates
    into gDataSharingInfo, port 0xc, the four AIDs 0..3 (0xf), 0x20 bytes per
-   station, and double mode when data_020a0f14 (Link_AllocateBuffers's argument) is
+   station, and double mode when gLinkBufferMode (Link_AllocateBuffers's argument) is
    at most 1. 1 when it succeeds, 0 when it fails. */
 int Wireless_StartDataSharing(void) {
-    int flag = (data_020a0f14 <= 1) ? 1 : 0;
+    int flag = (gLinkBufferMode <= 1) ? 1 : 0;
     if (WM_StartDataSharing(gDataSharingInfo, 0xc, 0xf, 0x20, flag) != WM_ERRCODE_SUCCESS)
         return 0;
     return 1;
@@ -2612,7 +2611,7 @@ void Link_StepWireless(void) {
                                                 user = &gPlayerProfiles[1];
                                                  slot < 4; mac++, user++, slot++) {
                                                 if (MacAddress_IsZero(*mac) == 0) {
-                                                    for (peerMac = data_020a0fbe,
+                                                    for (peerMac = gDownloadPlayMacAddressesFromAid1,
                                                         info = &gDownloadPlayProfiles[1], peer = 1;
                                                          peer < 4; peerMac++, info++, peer++) {
                                                         if (MacAddress_Equals(*mac, *peerMac) != 0) {
@@ -2666,7 +2665,7 @@ void Link_StepWireless(void) {
                                     (frameRec->frame != gPlayerInputRecords[gLinkLocalPlayerId].frame)) {
                                     gLocalInputRecord.frame = gPlayerInputRecords[0].frame;
                                     gLinkStatusFlags |= 2;
-                                    if (data_020a0efc == 0) {
+                                    if (gLinkResyncCountdown == 0) {
                                         synced = 0;
                                     }
                                     break;
@@ -2712,17 +2711,17 @@ void Link_StepWireless(void) {
             }
         }
         if ((gPlayerInputRecords[0].flags & 0x2000) || (gLocalInputRecord.flags & 0x4000)) {
-            data_020a0efc = 3;
+            gLinkResyncCountdown = 3;
         }
-        if (data_020a0efc != 0) {
+        if (gLinkResyncCountdown != 0) {
             gLinkStatusFlags &= 0xFF60;
             gLocalInputRecord.settings[LINK_BYTE_SYNC_POSITION] = 0;
             gLocalInputRecord.settings[LINK_BYTE_SYNC_WINGS] = 0;
             gLinkHandshakePassed = 0;
             gLocalInputRecord.flags &= 0xEFFF;
-            data_020a0efc--;
+            gLinkResyncCountdown--;
         }
-        if (data_020a0efc != 0) {
+        if (gLinkResyncCountdown != 0) {
             return;
         }
         allEnd = 1;
@@ -2807,31 +2806,31 @@ void Link_OnChannelMeasured(ChannelMeasureReply *reply) {
    four records of gPlayerInputRecords, and the channel goes into bits 8-11 of
    gLinkStatusFlags. */
 void Link_StepDownloadPlayParent(void) {
-    if (gDownloadPlayStopRequest != 0 && data_020a0f50 == 3) {
-        data_020a0f50 = 6;
+    if (gDownloadPlayStopRequest != 0 && gDownloadPlayParentStep == 3) {
+        gDownloadPlayParentStep = 6;
     }
-    if (data_020a0f50 > 3 && data_020a0f50 < 6 &&
+    if (gDownloadPlayParentStep > 3 && gDownloadPlayParentStep < 6 &&
         (gLinkPostedPlayerCount != (u8)(MB_CommGetChildrenNumber() + 1) ||
          (u32)MB_CommGetChildrenNumber() < 1)) {
         gDownloadPlayStopRequest = 1;
-        data_020a0f50 = 6;
+        gDownloadPlayParentStep = 6;
         gLinkStatusFlags |= 4;
     }
 
-    switch (data_020a0f50) {
+    switch (gDownloadPlayParentStep) {
     case 0: {
         void *ptr = Memory::Allocate(0xB000, 0x20);
         gMbWorkBuffer = ptr;
         gChannelMeasureDone = 0;
         ChannelMeasure_Start(ptr, Link_OnChannelMeasured);
-        data_020a0f50 += 1;
+        gDownloadPlayParentStep += 1;
         gLinkStatusFlags &= 0xFFFB;
         break;
     }
 
     case 1:
         if (gChannelMeasureDone != 0) {
-            data_020a0f50 += 1;
+            gDownloadPlayParentStep += 1;
         }
         break;
 
@@ -2851,7 +2850,7 @@ void Link_StepDownloadPlayParent(void) {
             MB_RegisterFile(&gLinkGameRegistry, gMbSegmentBuffer);
         }
         gDownloadPlayWaitReleased = 0;
-        data_020a0f50 += 1;
+        gDownloadPlayParentStep += 1;
         break;
     }
 
@@ -2869,7 +2868,7 @@ void Link_StepDownloadPlayParent(void) {
 
         cnt2 = 1;
         i2 = cnt2;
-        p9 = data_020a0f9d;
+        p9 = gDownloadPlayChildAcceptedFromAid1;
         profile = &gDownloadPlayProfiles[1];
 
         gLinkStatusFlags |= 0x9000;
@@ -2884,7 +2883,7 @@ void Link_StepDownloadPlayParent(void) {
 
         WM_ReadStatus(&gWmStatus);
 
-        pIdx = data_020a0f9d;
+        pIdx = gDownloadPlayChildAcceptedFromAid1;
         childProfile = &gDownloadPlayProfiles[1];
         idx = 1;
         sel1 = MB_COMM_RESPONSE_REQUEST_ACCEPT;
@@ -2927,14 +2926,14 @@ void Link_StepDownloadPlayParent(void) {
                 } while ((u32)j <= 15);
                 result = cnt != 0;
             }
-            data_020a0f50 += 1;
+            gDownloadPlayParentStep += 1;
         }
         break;
     }
 
     case 4: {
         int ok = 1;
-        u8 *p = data_020a0f9d;
+        u8 *p = gDownloadPlayChildAcceptedFromAid1;
         int k = 1;
         do {
             if (*p != 0 && MB_CommIsBootable(k) != 1) {
@@ -2944,7 +2943,7 @@ void Link_StepDownloadPlayParent(void) {
             p += 1;
         } while (k < 4);
         if (ok != 0) {
-            data_020a0f50 += 1;
+            gDownloadPlayParentStep += 1;
             data_020a0f6c = 0;
             data_020a0f78 = 1;
         }
@@ -2968,31 +2967,31 @@ void Link_StepDownloadPlayParent(void) {
                 result = cnt != 0;
             } while (result == 0);
         }
-        data_020a0f50 += 1;
+        gDownloadPlayParentStep += 1;
         break;
 
     case 6:
         gDownloadPlayWaitReleased = 0;
         gLinkStatusFlags &= 0x6FFF;
         MB_End();
-        data_020a0f50 += 1;
+        gDownloadPlayParentStep += 1;
         break;
 
     case 7:
         if (gDownloadPlayWaitReleased != 0) {
-            data_020a0f50 += 1;
+            gDownloadPlayParentStep += 1;
         }
         break;
 
     default:
-        data_020a0f50 = 0;
+        gDownloadPlayParentStep = 0;
         gLinkMode = 0;
         Memory::Deallocate(gMbWorkBuffer);
         Memory::Deallocate(gMbSegmentBuffer);
         if (gDownloadPlayStopRequest != 0) {
-            u8 *p9d = data_020a0f9d;
+            u8 *p9d = gDownloadPlayChildAcceptedFromAid1;
             MBUserInfo *profile = &gDownloadPlayProfiles[1];
-            u16(*pbe)[3] = data_020a0fbe;
+            u16(*pbe)[3] = gDownloadPlayMacAddressesFromAid1;
             int sl;
             gDownloadPlayStopRequest = 0;
             gLinkPostedPlayerCount = 0;

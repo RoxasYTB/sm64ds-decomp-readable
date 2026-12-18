@@ -22,8 +22,8 @@
  * - OnHitByMegaChar: `Vector3 poofPosCopy = poofPos` is ldm/stm and shrinks
  *   the function 0x9c to 0x94. The three field stores are the ROM copies.
  * - OnHitByMegaChar: Sound::Play(3, 0x1e, &mCamSpacePos) grows it 0x9c to
- *   0xa0 and the reloc is _ZN5Sound4PlayEjjRK7Vector3, not func_02012694.
- *   func_02012694 is the bank-3 veneer the ROM calls.
+ *   0xa0 and the reloc is _ZN5Sound4PlayEjjRK7Vector3, not PlayBank3SoundAtPosition.
+ *   PlayBank3SoundAtPosition is the bank-3 veneer the ROM calls.
  * - The seven cycle helpers (StateRise .. StateRecover, UpdateDropShadow,
  *   WakeNearYoshiEgg) are daDsnBase_c members defined in
  *   src/game/actors/d_a_dsn_base.cpp; daDkk_c calls the same ones.
@@ -70,7 +70,7 @@ DsnBaseFileTable sDosuneFileTable = {
 };
 
 /* The bank-3 sound veneer (src/engine/sound/Sound.cpp); no shared header. */
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 /* -------------------------------------------------------------------------- */
 
@@ -179,7 +179,7 @@ int daDsn_c::Behavior() {
 /* Vtable slot 27. Credit the mega kill, burst particle 0x48 at the
    actor position plus OnAimedAtWithEgg's height (real virtual call),
    poof, remove, and play bank-3 sound 0x1e at the camera-space position.
-   func_02012694 is that veneer (src/engine/sound/Sound.cpp -> Sound::Play). */
+   PlayBank3SoundAtPosition is that veneer (src/engine/sound/Sound.cpp -> Sound::Play). */
 void daDsn_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     Vector3 poofPos;
@@ -194,7 +194,7 @@ void daDsn_c::OnHitByMegaChar(daPly_c &player) {
     poofPosCopy.z = poofPos.z;
     PoofDustAt(poofPosCopy);
     MarkForDestruction();
-    func_02012694(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
 }
 
 /* Vtable slot 29. Constant aim height, 206.0 in 20.12. */

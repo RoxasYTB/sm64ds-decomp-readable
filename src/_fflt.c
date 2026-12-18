@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _fflt (ITCM), also known as func_01ffa4bc -- signed 32-bit integer to float
+// _fflt (ITCM) -- signed 32-bit integer to float
 // conversion. Toolchain runtime, shipped as assembly; there is no C source for it in the
 // game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(float)i` on an
 // int (checked by compiling that expression).

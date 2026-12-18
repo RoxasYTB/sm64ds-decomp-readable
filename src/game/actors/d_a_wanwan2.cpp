@@ -102,7 +102,7 @@ enum {
     daWanwan2_HIT_EXPLOSION = 0x4000    /* proven: FindExplosionActor's mask */
 };
 
-/* Sound IDs, as the callers pass them to func_02012694 (with the chomp's
+/* Sound IDs, as the callers pass them to PlayBank3SoundAtPosition (with the chomp's
    camera-space position); named by when they play, not by what they are. */
 enum {
     daWanwan2_SND_FLOOR_HIT   = 0x39,   /* the floor probe hit, in Behavior's walking path */
@@ -136,7 +136,7 @@ extern AnimFile gWanwan2AttackAnimationFile;
 struct Vector3_16;
 struct dCc_c;
 
-void func_02012694(unsigned int, const Vector3 *);
+void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 void LoadSilverStarAndNumber();
 void UnloadSilverStarAndNumber();
 
@@ -572,7 +572,7 @@ int daWanwan2_c::Behavior()
 
     if (ProbeFloorBelow() != 0) {
         if (mMuteSoundTimer == 0) {
-            func_02012694(daWanwan2_SND_FLOOR_HIT, &mCamSpacePos);
+            PlayBank3SoundAtPosition(daWanwan2_SND_FLOOR_HIT, &mCamSpacePos);
         }
         mSpeed.y = 0x14000;
         HugeLandingDust(true);
@@ -588,7 +588,7 @@ int daWanwan2_c::Behavior()
         dActor_c *sp =
             dActor_c::Spawn(daWanwan2_ACTOR_COIN, 2, mPos, (const Vector3_16 *)0, mAreaId, -1);
         if (mMuteSoundTimer == 0) {
-            func_02012694(daWanwan2_SND_COIN_SPAWN, &mCamSpacePos);
+            PlayBank3SoundAtPosition(daWanwan2_SND_COIN_SPAWN, &mCamSpacePos);
         }
         if (sp != 0) {
             sp->mPrevAngle.x = 0;

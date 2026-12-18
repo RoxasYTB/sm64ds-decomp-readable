@@ -111,7 +111,7 @@ typedef struct Vector3s {
        cleanup, and 0x02011508 is four bytes of `bx lr`. 6 is sizeof(Vector3s). */
     ~Vector3s() {}
     /* Empty default construction: daHanachan_c's factory passes
-       func_0203d73c, four bytes of `bx lr`, to __cxa_vec_ctor(this + 0x444,
+       Vector3s_EmptyConstructor, four bytes of `bx lr`, to __cxa_vec_ctor(this + 0x444,
        5, 6, ...). The body is defined in Vector3s.h, so a C++ file that
        default-constructs a Vector3s (a local, an array, or a class holding
        one) must include that header, or it calls an undefined

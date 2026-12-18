@@ -101,7 +101,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "func_ov079_02123d4c",
+      "symbol": "Btn_GetBodyCenter",
       "address": "0x02123d4c",
       "size": "0x00000114",
       "legacy_source": "src/func_ov079_02123d4c.cpp",

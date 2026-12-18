@@ -20,7 +20,7 @@
  *                  the near and far range, with per-sound overrides) and its
  *                  pan from the position's x
  *   Sound_IsInRange  is the sound inside its audible range?
- *   func_02048a18  returns its first argument unchanged
+ *   Sound_SelectIdForPitch  returns its first argument unchanged
  *   Sound_PickVoiceSlot  pick a free (or the weakest) voice slot for a sound
  *
  * Edges: Matrix4x3_FromScaleRotationTranslation below is a matrix builder ModelComponents calls, and
@@ -299,7 +299,7 @@ extern "C" int Sound_IsInRange(const Vector3 *pos, int kind, int id) {
     return 1;
 }
 
-extern "C" int func_02048a18(int a, int b) {
+extern "C" int Sound_SelectIdForPitch(int a, int b) {
     return a;
 }
 

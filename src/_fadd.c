@@ -1,23 +1,23 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _fadd (ITCM), also known as func_01ff9378 -- single-precision float add.
+// _fadd (ITCM) -- single-precision float add.
 // Toolchain runtime, shipped as assembly; there is no C source for it in the game. The name
 // is the one mwccarm 2004/b56 itself emits a `bl` to for `float + float` (checked by
 // compiling that expression). It agrees with the `_fadd_core` label at this function's
-// +0x14 that func_01ffa594 (_fsub) branches to.
+// +0x14 that _fsub branches to.
 //
 // Operands arrive as two 32-bit floats in r0 and r1 (not a register pair for one value --
 // the exponent sits at bit 23, the 8-bit IEEE-754 single field, not the bit-52 double
-// field _dadd/func_01ff8e10 use two rows up) and the sum comes back in r0. Structurally
+// field _dadd/_dsub use two rows up) and the sum comes back in r0. Structurally
 // this is _dadd's single-precision twin: the entry XORs the two sign bits, same sign
 // falls into this function's own magnitude-ADD core, differing signs tail-jump into
-// `func_01ffa594` (the float-subtract primitive, three rows down) at ITS magnitude-
+// `_fsub` (the float-subtract primitive, three rows down) at ITS magnitude-
 // subtract core, `_fsub_core` (that function's header +0x14).
-// `func_01ffa594` tail-jumps back the same way into `_fadd_core` (this
+// `_fsub` tail-jumps back the same way into `_fadd_core` (this
 // function's header +0x14) on its own differing-sign path -- each function is the
 // other's continuation on that path, which no C construct can express (there is no way
 // to jump into another function's interior and keep executing with its register state).
-// Each function also pushes a small literal (1 here, 2 in func_01ffa594) that is later
+// Each function also pushes a small literal (1 here, 2 in _fsub) that is later
 // OR'd into the packed exception code SoftFp_TrapFloatUnary/SoftFp_TrapFloatFloatResult receive, tagging which
 // of the two operations raised the trap -- another thing a plain C signature cannot do.
 // config/arm9/itcm/symbols.txt carries `_fadd_core` and `_fsub_core` as the two label

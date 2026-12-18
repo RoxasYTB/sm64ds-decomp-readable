@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _dadd (ITCM), also known as func_01ff8000 -- double-precision add. The
+// _dadd (ITCM) -- double-precision add. The
 // compiler emits a call to this for every `+` on a double; it is the toolchain's own
 // runtime, shipped as assembly, and there is no C source for it in the game.
 //
@@ -8,8 +8,8 @@
 // C ABI for doubles. The entry XORs the two sign bits into `ip`: same sign falls straight
 // into this function's own magnitude-ADD core (right after the header, no branch taken);
 // differing signs need a magnitude SUBTRACT instead, so the taken branch tail-jumps into
-// `func_01ff8e10` (the double-subtract primitive two rows down) at its OWN magnitude-
-// subtract core, `_dsub_core` (its header's +0x10). `func_01ff8e10` is built
+// `_dsub` (the double-subtract primitive two rows down) at its OWN magnitude-
+// subtract core, `_dsub_core` (its header's +0x10). `_dsub` is built
 // the same way in reverse: its own same-sign case IS a subtract (falls into its local
 // core) and its differing-sign case tail-jumps back into THIS function's magnitude-add
 // core, `_dadd_core` (this function's header's +0x10) -- a live entry into
@@ -21,7 +21,7 @@
 //
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
 // matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
-// exception code -- the same helpers func_01ff8708 (_dmul) uses, confirming this is one
+// exception code -- the same helpers _dmul uses, confirming this is one
 // hand-written runtime block, not compiled C.
 
 extern unsigned int *__rt_fp_status_addr(void);

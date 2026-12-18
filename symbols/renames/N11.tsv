@@ -1,0 +1,53 @@
+module	addr	old	new	evidence
+main	0x02092660	data_02092660	gSceneAlive	dScene_c::SpawnIfNecessary sets it when it spawns the queued scene and waits while it is set; AfterCleanupResources (success) and PrepareToSpawnBoot clear it
+main	0x0209e660	data_0209e660	gOamMainScreenOnly	OAM: while set, every sprite goes to the main buffer, OAM::Reset clears all 128 main entries and OAM::Load sends only the main buffer; the 3D minigame scene sets it around its one-screen setups
+main	0x0209ee90	data_0209ee90	gDebugSettings	a block of switches read in gameplay and mostly never written by retail: +0x248 skips daPly_c damage, +0x345 the debug font flag (SetDebugFontLoaded), +0x108 bit 4 keeps the VBlank count (RunMainLoop); InitGame sets +0x44, the projection W scale dCamera_c reads
+main	0x020a0e5a	data_020a0e5a	gPadDataPressed	the pressed halfword of gPadData[0] (controller_input.h: PadData.pressed at +2); readers index it [slot * 2]
+main	0x020a0efc	data_020a0efc	gLinkResyncCountdown	Link_StepWireless: set to 3 when the host record (flag 0x2000) or the local one (0x4000) asks; while non-zero it clears the sync bytes and the handshake, counts down and returns early
+main	0x020a0f14	data_020a0f14	gLinkBufferMode	Link_AllocateBuffers stores its argument here (Link_StepWireless passes 2); Wireless_StartDataSharing uses double mode when it is at most 1
+main	0x020a0f38	data_020a0f38	gWfsStat	the crash screen prints it as "WFS STAT:%08x" (sCrashWfsStatFormat) when non-zero; WFSi_ForceWakeupCard sets 0x80000000
+main	0x020a0f50	data_020a0f50	gDownloadPlayParentStep	Link_StepDownloadPlayParent's switch: steps 0-6 (allocate and measure, start parent, seat children, wait bootable, answer, end)
+main	0x020a0f9d	data_020a0f9d	gDownloadPlayChildAcceptedFromAid1	gDownloadPlayChildAccepted + 1: the three children's flags (AID 1-3); Wireless_OnStartParent and Link_StepDownloadPlayParent walk it
+main	0x020a0fa6	data_020a0fa6	gPlayerMacAddressesFromAid1	gPlayerMacAddresses[1]: the children's three MAC addresses (AID 1-3)
+main	0x020a0fbe	data_020a0fbe	gDownloadPlayMacAddressesFromAid1	gDownloadPlayMacAddresses[1]: the three accepted children's MAC addresses Wireless_OnStartParent compares a connecting child against
+main	0x020a2400	data_020a2400	gWfsWorkContext	gWfsWork.context (gWfsWork + 0x440, arm9_a1fc0_file_share.h): WFSi_TaskThread and WFSi_OnParentSystemCallback take the parent context through it
+main	0x020a2404	data_020a2404	gWfsRecvMsgArgs	gWfsWorkContext + 4: the arg word of recv_msg[0]; WFSi_OnParentSystemCallback stores each child's message arg at [aid * 0xc]
+main	0x020a2408	data_020a2408	gWfsRecvMsgPacketLows	gWfsWorkContext + 8: the pck_l byte of recv_msg[0]; WFSi_OnParentSystemCallback stores each child's at [aid * 0xc]
+main	0x020a2409	data_020a2409	gWfsRecvMsgTailBytes	gWfsWorkContext + 9: bytes 9-11 of recv_msg[0]; WFSi_OnParentSystemCallback copies the message's last three bytes there per child
+main	0x0200f7f0	_Z13func_0200f7f0P8dActor_cPt	_Z13PlayStarSoundP8dActor_cPt	the PlaySecretSound starter shape on sub-sound 0x21, NCS_BGM_STAR in sound_data.sdat, for 105 frames; daSoundObj_c param 2
+main	0x02012694	_Z13func_02012694jPK7Vector3	_Z24PlayBank3SoundAtPositionjPK7Vector3	Sound::Play(3, id, *pos): the C++ twin of PlayBank3SoundAt (same body)
+main	0x02012dbc	_Z13func_02012dbci	_Z18StopMinigameSoundsi	NNS_SndPlayerStopSeqByPlayerNo(0xe = NCS_PLAYER_SE_MINIGAME in sound_data.sdat, fade); dScMgAmida_c calls it
+main	0x02012dd0	_Z13func_02012dd0Pv	_Z26StopMinigameMusicAndSoundsPv	stops players 0, 1, 0xe, 0x15, 0x1f (NCS_PLAYER_BGM_MAIN, BGM_SUB, SE_MINIGAME, SE_MG_PRIORITY, SE_MG_COIN in sound_data.sdat) with one fade; the minigame state machine calls it
+main	0x020391f0	_Z13func_020391f0v	_Z19StageRenderHookStubv	empty; dScStage_c::Render calls it between the particles and the fog
+main	0x0203d4d0	_Z13func_0203d4d0PvPiS0_	_Z20Vector2_CrossProductPvPiS0_	a[0]*b[1] - a[1]*b[0] in fx32 (Vector2::Cross's body on two int[2]); its first argument is unused
+main	0x0203d73c	func_0203d73c	Vector3s_EmptyConstructor	four bytes of bx lr that daHanachan_c's factory hands __cxa_vec_ctor for its 6-byte Vector3s array (types.h); twin of Vector2_EmptyConstructor
+main	0x02048a18	func_02048a18	Sound_SelectIdForPitch	returns its first argument: Sound_PlayAtWithPitch passes (id, pitch) and plays the id it returns
+ov079	0x02123d4c	func_ov079_02123d4c	Btn_GetBodyCenter	daBtn_c's mPos moved forward by sin(pitch) * 200 (400 for the king) along its yaw, plus OnAimedAtWithEgg's height: where its body lands dust and where an egg aims
+ov002	0x020ae73c	_ZN12dEnemyBase_c19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr	_ZN12dEnemyBase_c24StartShortKnockbackDeathEP8dActor_cP10dBgCh_Actr	death start slot 7 (sEnemyDeathStartFuncs): away from the attacker at 10 up and a sixth of the punch knockback, timer 8, NCS_SE_PT_HIT_H
+ov002	0x020ae454	_ZN12dEnemyBase_c19func_ov002_020ae454ER10dBgCh_Actr	_ZN12dEnemyBase_c25UpdateShortKnockbackDeathER10dBgCh_Actr	death update slot 7 (sEnemyDeathFuncs): when the timer runs out or the enemy touches ground or a wall, spawns its coin and dies
+ov002	0x020f9468	_Z19func_ov002_020f9468P12daSoundObj_cPt	_Z21SoundObj_PlayRowSoundP12daSoundObj_cPt	daSoundObj_c starter (params 3, 5, 6): plays the row's sub-sound for counterLimit - 15 frames at the row's volume, then waits for it to end
+ov002	0x020f93a8	_Z19func_ov002_020f93a8P12daSoundObj_cPt	_Z27SoundObj_PlayRowSoundLoopedP12daSoundObj_cPt	daSoundObj_c starter (param 4, NCS_BGM_CLEAR): plays the row's sub-sound always looped with a five times slower volume ramp
+ov002	0x0210c018	data_ov002_0210c018	sSoundObjParam5Starter	{SoundObj_PlayRowSound, 0}: sSoundObjStartersByParam[5]
+ov002	0x0210c020	data_ov002_0210c020	sPlayStarSoundStarter	{PlayStarSound, 0}: sSoundObjStartersByParam[2]
+ov002	0x0210c028	data_ov002_0210c028	sSoundObjParam6Starter	{SoundObj_PlayRowSound, 0}: sSoundObjStartersByParam[6]
+ov002	0x0210c030	data_ov002_0210c030	sSoundObjParam4Starter	{SoundObj_PlayRowSoundLooped, 0}: sSoundObjStartersByParam[4]
+ov002	0x0210c038	data_ov002_0210c038	sSoundObjParam3Starter	{SoundObj_PlayRowSound, 0}: sSoundObjStartersByParam[3]
+ov100	0x02148204	data_ov100_02148204	gDoorVariantTable	DoorVariantInfo[19] indexed by the door's param1 (model, decoration, stars needed, key index, save bit, message)
+ov100	0x02148704	data_ov100_02148704	gDoorCharacterIntroActive	daDoor_c: set when a character door is unlocked with its key (St_UnlockingWithKey_Init), cleared when the character intro ends (St_CharIntro_Main)
+ov055	0x02111b64	data_ov055_02111b64	gMirrorLuigiFadeDither	daLuigi_c::Behavior adds kFadeFull - gMirrorLuigiFade to it each frame; its carry bit 0x20000 hides the mirror Luigi, and Player_RenderMirrorReflection draws the player's own reflection only while it is set or the fade is 0
+ov055	0x02111b68	data_ov055_02111b68	gMirrorLuigiRequest	daLuigi_c's request word: bit 0 resets the fade (daObjKey_c on landing), bit 1 fades Luigi in (daLuigi_c::RequestAppearFade, the Boo in daTrs_c)
+ov055	0x02111b6c	data_ov055_02111b6c	gMirrorLuigiFade	the mirror Luigi's fade, 0 (hidden) to 0x1ffff; daTrs_c waits for it, daLuigi_c::Render and the player's mirror reflection test it
+ov002	0x0210bb7c	data_ov002_0210bb7c	sDemoCloudViewPositions	daDemo_c's cloud render draws the obj_kumo model at these three view-space translations (handoff N7)
+ov002	0x0210bcf0	data_ov002_0210bcf0	sDemoPeachEndingAnimList	gGameMode 2 BCA list: the 13 peach_ed animations, sibling of sDemoPeachOpeningAnimList (handoff N7)
+ov002	0x0210bd24	data_ov002_0210bd24	sDemoPeachEndingTexSeqList	gGameMode 2 BTP list: the 13 matching texture sequences, sibling of sDemoPeachOpeningTexSeqList (handoff N7)
+main	0x0209f2c0	gClockTowerSetting	gLevelEntryBand	was gClockTowerSetting: daChScene_c::LoadDestinationLevel stores the entry band (mAngle.z) before LoadLevel; the TTC objects index their speed tables by it and WC_MIZU picks the water level by it (handoff N4)
+itcm	0x01ff97d8	func_01ff97d8	SoftFp_Compare3Way	the soft-float comparison block; its first entry compares two floats and returns 0 equal, 1 less, 2 greater (the asm body); _fls, _fgr, _deq, _dls are entries inside it
+move	-	src/unnamed/arm9/01ff/func_01ff97d8.c	src/system/runtime/fp/SoftFp_Compare3Way.c	
+itcm	0x01ff8000	func_01ff8000	_dadd	alias collapsed: _dadd was the zero-size alias at the same address and the name src/_dadd.c defines; the sized row takes it and the address name goes
+itcm	0x01ff8708	func_01ff8708	_dmul	alias collapsed: _dmul was the zero-size alias at the same address and the name src/_dmul.c defines; the sized row takes it and the address name goes
+itcm	0x01ff8e10	func_01ff8e10	_dsub	alias collapsed: _dsub was the zero-size alias at the same address and the name src/_dsub.c defines; the sized row takes it and the address name goes
+itcm	0x01ff9378	func_01ff9378	_fadd	alias collapsed: _fadd was the zero-size alias at the same address and the name src/_fadd.c defines; the sized row takes it and the address name goes
+itcm	0x01ffa344	func_01ffa344	_ffix	alias collapsed: _ffix was the zero-size alias at the same address and the name src/_ffix.c defines; the sized row takes it and the address name goes
+itcm	0x01ffa4bc	func_01ffa4bc	_fflt	alias collapsed: _fflt was the zero-size alias at the same address and the name src/_fflt.c defines; the sized row takes it and the address name goes
+itcm	0x01ffa594	func_01ffa594	_fsub	alias collapsed: _fsub was the zero-size alias at the same address and the name src/_fsub.c defines; the sized row takes it and the address name goes
+itcm	0x01ffaa34	func_01ffaa34	_ll_sdiv	alias collapsed: _ll_sdiv was the zero-size alias at the same address and the name src/_ll_sdiv.c defines; the sized row takes it and the address name goes

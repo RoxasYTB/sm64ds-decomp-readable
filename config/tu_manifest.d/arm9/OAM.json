@@ -122,7 +122,7 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_0209e660",
+      "symbol": "gOamMainScreenOnly",
       "address": "0x0209e660",
       "size": "0xb78",
       "binding": "STB_GLOBAL",

@@ -191,7 +191,7 @@ _ZTS8daDoor_c kind:data(any) addr:0x0214814c
 _ZTI8daDoor_c kind:data(any) addr:0x02148158
 g_profile_DOOR kind:data(any) addr:0x02148164
 _ZTV8daDoor_c kind:data(any) addr:0x02148188
-data_ov100_02148204 kind:data(any) addr:0x02148204
+gDoorVariantTable kind:data(any) addr:0x02148204
 @26 kind:data(any) addr:0x02148334
 @25 kind:data(any) addr:0x0214833c
 @491 kind:data(any) addr:0x02148344
@@ -237,7 +237,7 @@ gWanwan2ModelFile kind:bss addr:0x021486bc
 @171 kind:bss addr:0x021486dc
 @172 kind:bss addr:0x021486e8
 sWanwan2WalkState kind:bss addr:0x021486f4
-data_ov100_02148704 kind:bss addr:0x02148704
+gDoorCharacterIntroActive kind:bss addr:0x02148704
 data_ov100_02148708 kind:bss addr:0x02148708
 _ZGVsEnterPos$1008 kind:bss addr:0x0214870c
 _ZGVsDoorOff$1180 kind:bss addr:0x02148710

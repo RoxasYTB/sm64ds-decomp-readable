@@ -16,7 +16,7 @@
  * vanished, the fireball bursts and hurts it -- unless the player is metal.
  * Then the fireball flips its facing half a turn, stops its horizontal
  * motion and launches upward (mSpeed.y 0x1e000, mVertAccel -0x4000). Each burst
- * plays sound 0x166 through func_02012694, which tail-calls
+ * plays sound 0x166 through PlayBank3SoundAtPosition, which tail-calls
  * Sound::Play(3, id, pos).
  */
 #pragma defer_codegen off
@@ -42,7 +42,7 @@ extern ModelFile gYureiMuchoBallModelFile;
 extern daPropeller_Heyho_Fire_c::State sPropellerHeyhoFireState;
 
 /* local extern: no shared header declares these. */
-void func_02012694(unsigned int a, const Vector3 *v);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *v);
 
 /* Empty. D1 then D0 follow from the members. */
 daPropeller_Heyho_Fire_c::~daPropeller_Heyho_Fire_c() {}
@@ -90,7 +90,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
     }
     flags = mdCcAc_c.hitFlags;
     SmallPoofDust();
-    func_02012694(0x166, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
     MarkForDestruction();
     if ((flags & 0x10) != 0) {
         return;
@@ -106,7 +106,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
 int daPropeller_Heyho_Fire_c::State0() {
     if (mStateTimer == 0 || mWithMeshClsn.IsOnGround() || mWithMeshClsn.IsOnWall()) {
         SmallPoofDust();
-        func_02012694(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
         MarkForDestruction();
         return 1;
     }

@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// func_01ff97d8 (ITCM) -- not one routine but the soft-float runtime's
+// SoftFp_Compare3Way (ITCM) -- not one routine but the soft-float runtime's
 // comparison entries, 0xb6c bytes laid end to end and transcribed as one asm block.
 // Counting every entry that starts right after an unconditional return: thirteen float
 // compares (each opening with `mov r3, #0xff000000` and a
@@ -22,7 +22,7 @@ extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
 extern float SoftFp_TrapDoubleFloatResult(double a, double b, int op);
 
-asm double func_01ff97d8(double a, double b)
+asm double SoftFp_Compare3Way(double a, double b)
 {
     mov r3, #0xff000000
     cmp r3, r0, lsl #1

@@ -106,7 +106,7 @@ extern struct CamMode data_020873dc;
 extern struct CamMode data_0208742c;
 extern u8 data_0208738c;
 extern s8 gNextSublevel;
-extern s32 data_0209ee90[];
+extern s32 gDebugSettings[];
 extern u8 gNumViewObjs;
 extern u8 gLevelClearScreenActive;
 extern u8 gLocalPlayerId;
@@ -589,7 +589,7 @@ int dCamera_c::Render()
     if (gCurrentSublevel == 0x28) {
         scaleW = 0x10;
     } else {
-        scaleW = data_0209ee90[0x44 / 4];
+        scaleW = gDebugSettings[0x44 / 4];
     }
 
     G3i_PerspectiveW_(FX_SinIdx((u16)fov >> 4), FX_CosIdx((u16)fov >> 4), mAspect, mNear, mFar,

@@ -742,7 +742,7 @@ int daPropeller_Heyho_c::St_Fire_Init() {
 }
 
 /* -------------------------------------------------------------------------- */
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 int FlyGuy_ChangeState(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 
@@ -782,7 +782,7 @@ int daPropeller_Heyho_c::St_Fire_Main() {
             vel.x = Vec3_VertAngle(&mPos, &fp);
         }
         SpawnFireball(mPos, &vel, 0x1e000, 0xa000, 1);
-        func_02012694(kSndFireSpit, &mCamSpacePos);
+        PlayBank3SoundAtPosition(kSndFireSpit, &mCamSpacePos);
     }
     if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
         mAnmModel.currFrame = 0;
@@ -851,7 +851,7 @@ extern daPropeller_Heyho_c::State sKnockedState;
 extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
 
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
-extern void func_02012694(unsigned int a, const Vector3 *b);
+extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 /* Hit reaction, run once per frame outside the knocked state. Takes the colliding
  * actor from the collider (mdCcAc_c.otherOwner) and reads hitFlags: fire sends it
  * to the knocked state with mStateStep = 1 (particles); 0x20 kills it through
@@ -906,7 +906,7 @@ void daPropeller_Heyho_c::HandleContact() {
     if (hitFlags & kHitMegaChar) {
         this->SpawnMegaCharParticles(*hitPlayer, (char *)0);
         hitPlayer->IncMegaKillCount();
-        func_02012694(kSndMegaKill, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(kSndMegaKill, &this->mCamSpacePos);
         FlyGuy_ChangeState(this, &sKnockedState);
         return;
     }

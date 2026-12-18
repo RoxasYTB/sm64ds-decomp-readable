@@ -46,7 +46,7 @@
       "src/engine/cp15/CP15.cpp",
       "src/engine/cp15/CP154.cpp",
       "src/unnamed/arm9/01ff/func_01ff859c.c",
-      "src/unnamed/arm9/01ff/func_01ff97d8.c",
+      "src/system/runtime/fp/SoftFp_Compare3Way.c",
       "src/unnamed/arm9/01ff/func_01ffa344.c",
       "src/unnamed/arm9/01ff/func_01ffa4bc.c",
       "src/unnamed/arm9/01ff/func_01ffafd4.c",
@@ -192,8 +192,8 @@
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/01ff/func_01ff97d8.c": [
-        "src/unnamed/arm9/01ff/func_01ff97d8.c: assembly requires original instruction line boundaries"
+      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
+        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -557,8 +557,8 @@
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/01ff/func_01ff97d8.c": [
-        "src/unnamed/arm9/01ff/func_01ff97d8.c: assembly requires original instruction line boundaries"
+      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
+        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -741,8 +741,8 @@
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/01ff/func_01ff97d8.c": [
-        "src/unnamed/arm9/01ff/func_01ff97d8.c: assembly requires original instruction line boundaries"
+      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
+        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"
@@ -972,8 +972,8 @@
       "src/unnamed/arm9/01ff/func_01ff859c.c": [
         "src/unnamed/arm9/01ff/func_01ff859c.c: assembly requires original instruction line boundaries"
       ],
-      "src/unnamed/arm9/01ff/func_01ff97d8.c": [
-        "src/unnamed/arm9/01ff/func_01ff97d8.c: assembly requires original instruction line boundaries"
+      "src/system/runtime/fp/SoftFp_Compare3Way.c": [
+        "src/system/runtime/fp/SoftFp_Compare3Way.c: assembly requires original instruction line boundaries"
       ],
       "src/unnamed/arm9/01ff/func_01ffa344.c": [
         "src/unnamed/arm9/01ff/func_01ffa344.c: assembly requires original instruction line boundaries"

@@ -16,7 +16,7 @@
  * compiler-ordered.
  *
  * deslop
- * Leftover: func_02012694 sound at mCamSpacePos (TalkingToPlayer_Init,
+ * Leftover: PlayBank3SoundAtPosition sound at mCamSpacePos (TalkingToPlayer_Init,
  *   OpenClose_Init / Main).
  * Leftover: POD VecFx32 for sStarGateLocalSpeed -- Vector3's inline
  *   dtor is non-POD; a Vector3 BSS object would register in sinit.
@@ -40,7 +40,7 @@ enum d_a_star_gate_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-void func_02012694(unsigned int soundID, const Vector3 *position);
+void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
 void ShowArea(int areaID);
 unsigned char NumStars(void);
@@ -265,7 +265,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
-    func_02012694(0xb8, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0xb8, &mCamSpacePos);
     daDoor_c::StartKuppaMsgBgm(0x87);
     return true;
 }
@@ -310,7 +310,7 @@ bool daStarGate_c::St_OpenClose_Init(daPly_c *) {
     ShowArea((s8)mAngle.z);
     gCamera->SetFlag_3();
     mTerminalVelocity = -0x8a000;
-    func_02012694(0x4e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x4e, &mCamSpacePos);
     return true;
 }
 
@@ -328,7 +328,7 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
                 mCloseDoorTimer = 28;
             } else if (DecIfAbove0_Byte(&mCloseDoorTimer) == 0) {
                 mTerminalVelocity = 0;
-                func_02012694(0x4f, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0x4f, &mCamSpacePos);
             } else if (mCloseDoorTimer == 8) {
                 gCamera->GoBehindPlayer(gLocalPlayerId);
             }

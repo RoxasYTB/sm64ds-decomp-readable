@@ -97,7 +97,7 @@ enum {
 
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentStarId;
-void func_02012694(unsigned int a, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *pos);
 int IsStarCollectedInCurLevel(int);
 extern "C" {
 int GetOwlGripState(void *c);
@@ -212,7 +212,7 @@ int daOwl_c::UpdateCarrying() {
 
     if (OWL_TIMER(this) != 0) {
         if (unk_3e8 == 0 && OWL_FRAME(this) <= 2) {
-            func_02012694(0x139, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x139, &mCamSpacePos);
             unk_3e8 = 1;
         } else {
             if (OWL_FRAME(this) > 2)
@@ -274,7 +274,7 @@ int daOwl_c::UpdateHover() {
                 if (busy == 0) {
                     if (player->StartTalk(*this, 1) != 0) {
                         if (mTalkTarget->ShowMessage(*this, 0xa2, &mPos, 0, 0) == 1) {
-                            func_02012694(0x176, &mCamSpacePos);
+                            PlayBank3SoundAtPosition(0x176, &mCamSpacePos);
                             mTalkState = TALK_TALKING;
                             ChangeState(OWL_STATE_TALK);
                             return 1;
@@ -490,7 +490,7 @@ int daOwl_c::Behavior()
         if ((m == OWL_STATE_TALK || m == OWL_STATE_HOVER ||
              m == OWL_STATE_RETURN) &&
             (unsigned short)(mAnmModel.currFrame >> 0xc) == 0) {
-            func_02012694(0x139, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x139, &mCamSpacePos);
         }
     }
     /* The ROM tests this state twice; the else is unreachable. */

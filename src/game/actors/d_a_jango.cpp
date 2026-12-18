@@ -107,7 +107,7 @@ enum Bool { FALSE, TRUE };
 struct BCA_File;
 
 extern signed char gCurrentSublevel;
-void func_02012694(unsigned int, const Vector3 *);
+void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 extern ModelFile gMarioCapModelFile;
 extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
@@ -127,7 +127,7 @@ enum { SPAWN_ITEM_SILVER_STAR = 2 };
 enum { CARRIES_NO_STAR = 0, CARRIES_STAR = 1 };
 
 /* Sound ids, named by where they are played (the sounds themselves are not
-   identified): Sound_PlayBank2_2D(id) plays an id without a position, func_02012694(id,
+   identified): Sound_PlayBank2_2D(id) plays an id without a position, PlayBank3SoundAtPosition(id,
    &camSpacePos) plays it at the actor's camera-space position. */
 enum {
     SND_HELD_RELEASED = 0xa,      /* the held actor was let go */
@@ -779,7 +779,7 @@ int daJango_c::EnterSwoopState() {
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
-    func_02012694(SND_AT_SWOOP_ENTER, &mCamSpacePos);
+    PlayBank3SoundAtPosition(SND_AT_SWOOP_ENTER, &mCamSpacePos);
     mStateParam = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 3) << 8) + 0x300;
     mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, 0, 0x1000, 0);
     return 1;
@@ -886,7 +886,7 @@ int daJango_c::EnterHurtState() {
         mHeldActorID = 0;
         mTimer = 30;
     }
-    func_02012694(SND_AT_HURT_ENTER, &mCamSpacePos);
+    PlayBank3SoundAtPosition(SND_AT_HURT_ENTER, &mCamSpacePos);
     Particle::System::NewSimple(PARTICLE_AT_HURT_ENTER, mPos.x, mPos.y, mPos.z);
     mSpeed.x = 0;
     mSpeed.y = 0;

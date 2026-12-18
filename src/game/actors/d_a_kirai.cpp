@@ -13,7 +13,7 @@
  * - gKoopaBombModelFile is the model handle (LoadFile / Release).
  * - The armed state tests IsPlayerActor, an int-returning predicate: a bool
  *   local there misses.
- * - func_02012694 plays sound 0x2f at mCamSpacePos.
+ * - PlayBank3SoundAtPosition plays sound 0x2f at mCamSpacePos.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -39,7 +39,7 @@ typedef void (daKirai_c::*KiraiState)();
 /* arm9 C helpers with no shared header. */
 void ClearSpikeBomb(int idx);
 extern "C" int AddSpikeBomb(dActor_c *p);
-void func_02012694(unsigned int a, const Vector3 *b);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 
 extern ModelFile gKoopaBombModelFile;
 extern KiraiState sKiraiStates[4];
@@ -108,7 +108,7 @@ void daKirai_c::Explode() {
     Particle::System::NewSimple(kPtclSpikeBombExplodeC, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeD, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeE, mPos.x, mPos.y, mPos.z);
-    func_02012694(0x2f, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x2f, &mCamSpacePos);
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
@@ -231,7 +231,7 @@ void daKirai_c::StateArmed() {
     Particle::System::NewSimple(kPtclSpikeBombExplodeC, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeD, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeE, mPos.x, mPos.y, mPos.z);
-    func_02012694(0x2f, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x2f, &mCamSpacePos);
     quakePos.x = mPos.x;
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;
