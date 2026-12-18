@@ -107,8 +107,8 @@ extern int SublevelToLevel(int);
 extern int VT[];
 extern int __aeabi_idiv(int, int);
 extern int __aeabi_idivmod(int, int);
-extern int data_02086f38[];
-extern int data_02086f48[];
+extern int sPauseViewBoundsBombHei[];
+extern int sPauseViewBoundsWaterCity[];
 extern int gMgGroupBase;
 extern int gMgLastSelected[];
 extern int gFarthestPlayerDist;
@@ -139,7 +139,7 @@ extern int sStuckInGroundStartAnims[];
 extern int sJumpComboSpeeds[];
 extern int sJumpComboAnims[];
 extern int sSetSeSoundIds[];
-extern int data_ov002_0210bb7c[];
+extern int sDemoCloudViewPositions[];
 extern int data_ov002_0210c084[];
 extern int gHealthMeterPaletteOffsets[];
 extern int gPileClps[];
@@ -257,9 +257,9 @@ extern struct daObjFloatBoard_c_Resources sWcObj06Resources;
 extern struct CLPS_Block sObjRcTikuwaClps;
 extern int data_ov055_02111a90;
 extern int data_ov055_02111b60;
-extern int data_ov055_02111b64;
-extern int data_ov055_02111b68;
-extern int data_ov055_02111b6c;
+extern int gMirrorLuigiFadeDither;
+extern int gMirrorLuigiRequest;
+extern int gMirrorLuigiFade;
 extern int sExWMapArea0TexAnimTranslations[];
 extern int data_ov056_02112158[];
 extern int sVsMainStarCamera[];
@@ -331,7 +331,7 @@ extern int Presenter_Destruct(char *);
 extern int FlowerFace_IsIdle(char *);
 extern int Trmp2Mario_InitPool(void *, int);
 extern int Trmp3DMario_InitPool(unsigned char *, int);
-/* The former func_ov006_020f9000..020f9f40 range is owned by the real
+/* The former dScMgMCarlo2_c::UpdateBoard..020f9f40 range is owned by the real
    dScMgMCarlo2_c / dMgMCarlo2CardObj_c classes. Every caller is in that
    original TU, so none of those private members belongs in this header. */
 extern int Math_Random(int);
@@ -549,7 +549,7 @@ extern void StartFile(s8, u8);
 extern void UnloadArchive(int);
 extern void UnloadArchives(void);
 extern void MI_SendGXCommand(unsigned int, const void *, unsigned int);
-/* func_02005348 removed: it is the member dScBoot_c::func_02005348(), declared in include/dScBoot_c.h */
+/* dScBoot_c::UpdateButtonPalettes removed: it is the member dScBoot_c::dScBoot_c::UpdateButtonPalettes(), declared in include/dScBoot_c.h */
 extern void Vec3fSetDistAndAngle(struct Vector3 *, const struct Vector3 *, int, short, short);
 extern void Vec3fGetDistAndAngle(const struct Vector3 *, const struct Vector3 *, int *, short *,
                                  short *);
@@ -570,7 +570,7 @@ extern void DestroyOverlayGapHeap(void);
 /* Course/star index, 0..0x15. Matches the definition in src/Message.cpp, which
    compares it unsigned (`arg0 < 0xf`, `arg0 >= 0x15`) and uses it as an array index
    and a multiplier. Its two callers used to declare it locally and disagree -- `int
-   func_0201d850(unsigned char)` in DisplayPauseText, `int func_0201d850(signed char)`
+   Message::DrawCourseTitle(unsigned char)` in DisplayPauseText, `int Message::DrawCourseTitle(signed char)`
    in DisplayLevelClearText -- neither matching the definition's return type. */
 extern void func_0201d850(u32 course);
 extern void Message_DrawCenteredLine(int, int);
@@ -589,7 +589,7 @@ extern void Vec3_CrossInto(struct Vector3 *, struct Vector3 *, struct Vector3 *,
 extern void Vec3_Cross(struct Vector3 *, struct Vector3 *, struct Vector3 *);
 extern void Link_DropLoadRequest(void);
 extern void Link_SetLocalInputYaw(int);
-/* 0x020440e8 is NOT `func_020440e8`. config/arm9/symbols.txt:1842 exports it as
+/* 0x020440e8 is NOT `fLiNdBaPr_c::~fLiNdBaPr_c`. config/arm9/symbols.txt:1842 exports it as
    _ZN11fLiNdBaPr_cD1Ev, and src/fListNode.cpp is its source. The row
    that used to sit here declared a name no module exports; anything that called
    it compiled and byte-matched and then failed the ROM link. Removed rather than

@@ -20,7 +20,7 @@
  *   0x18 and 0x19 have no level names here, and neither do the distances,
  *   speeds and kill heights chosen from them.
  * - dBgCh_Actr_UpdateContinuousNoLava_Veneer and UpdateDiscreteNoLava2Veneer are the two probes picked by that
- *   level id. func_02012694 plays a bank-3 sound at a position.
+ *   level id. PlayBank3SoundAtPosition plays a bank-3 sound at a position.
  * - InitResources shifts param1 through GetParam1(); see the accessor.
  */
 
@@ -83,7 +83,7 @@ enum {
 /* Particle played at the ball's position where it breaks up. */
 enum { daIbl_PTCL_BREAK = 0xf };
 
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 extern signed char gCurrentSublevel;
 extern int gLevelMinY;
@@ -166,7 +166,7 @@ void daIbl_c::CheckContact() {
             Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos.x, mPos.y, mPos.z);
             PoofDust();
             MarkForDestruction();
-            func_02012694(daIbl_SND_BREAK, &mCamSpacePos);
+            PlayBank3SoundAtPosition(daIbl_SND_BREAK, &mCamSpacePos);
             return;
         }
         Sound::PlayBank0(daIbl_SND_HIT_NOT_BROKEN, mCamSpacePos);
@@ -375,7 +375,7 @@ void daIbl_c::PathBehavior() {
         if (r != 2)
             return;
         Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos.x, mPos.y, mPos.z);
-        func_02012694(daIbl_SND_BREAK, &mCamSpacePos);
+        PlayBank3SoundAtPosition(daIbl_SND_BREAK, &mCamSpacePos);
         return;
     }
 
@@ -404,7 +404,7 @@ void daIbl_c::PathBehavior() {
             mRollSoundHandle = 0;
         } else if (mWithMeshClsn.IsOnGround() != 0) {
             if (mWithMeshClsn.JustHitGround() != 0) {
-                func_02012694(daIbl_SND_LAND, &mCamSpacePos);
+                PlayBank3SoundAtPosition(daIbl_SND_LAND, &mCamSpacePos);
                 LandingDust(1);
                 if (vy < -0x14000)
                     mSpeed.y = (int)(-vy + ((u32)-vy >> 31)) >> 1;
@@ -451,7 +451,7 @@ void daIbl_c::RollOffBehavior() {
             return;
 
         Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos.x, mPos.y, mPos.z);
-        func_02012694(daIbl_SND_BREAK, &mCamSpacePos);
+        PlayBank3SoundAtPosition(daIbl_SND_BREAK, &mCamSpacePos);
         return;
     }
 
@@ -460,7 +460,7 @@ void daIbl_c::RollOffBehavior() {
 
     if (mPos.y < mKillY || mHitWall != 0) {
         Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos);
-        func_02012694(daIbl_SND_BREAK, &mCamSpacePos);
+        PlayBank3SoundAtPosition(daIbl_SND_BREAK, &mCamSpacePos);
         TriplePoofDust();
         MarkForDestruction();
         return;
@@ -474,7 +474,7 @@ void daIbl_c::RollOffBehavior() {
         mPrevAngle.y = cstd::atan2(mSpeed.x, mSpeed.z);
 
         if (mWithMeshClsn.JustHitGround()) {
-            func_02012694(daIbl_SND_LAND, &mCamSpacePos);
+            PlayBank3SoundAtPosition(daIbl_SND_LAND, &mCamSpacePos);
             LandingDust(1);
 
             if (mSpeed.y < -0x8000)
@@ -510,7 +510,7 @@ void daIbl_c::FreeRollBehavior() {
         if (r != 2)
             return;
         Particle::System::NewSimple(daIbl_PTCL_BREAK, mPos.x, mPos.y, mPos.z);
-        func_02012694(daIbl_SND_BREAK, &mCamSpacePos);
+        PlayBank3SoundAtPosition(daIbl_SND_BREAK, &mCamSpacePos);
         return;
     }
 
@@ -537,7 +537,7 @@ void daIbl_c::FreeRollBehavior() {
         }
 
         if (mWithMeshClsn.JustHitGround()) {
-            func_02012694(daIbl_SND_LAND, &mCamSpacePos);
+            PlayBank3SoundAtPosition(daIbl_SND_LAND, &mCamSpacePos);
             LandingDust(1);
         } else {
             mRollSoundHandle =

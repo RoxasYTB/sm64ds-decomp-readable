@@ -1,12 +1,12 @@
 """Define, at link time, ROM functions that live inside another source's body.
 
 A hand-asm source can cover several ROM functions in one asm block.
-`src/unnamed/arm9/01ff/func_01ff97d8.c` is the ITCM soft-float routine at
+`src/system/runtime/fp/SoftFp_Compare3Way.c` is the ITCM soft-float routine at
 0x01ff97d8..0x01ffa344: symbols.txt splits it into five functions (97d8, 98f4,
 99a4, 9d40 `_deq`, 9e2c), but branches cross every boundary into interior
 labels, so it is one asm block. mwccarm cannot export a second name from an asm
 block (no `entry`, `.global` or `sym+off`), so that object defines only
-`func_01ff97d8`.
+`SoftFp_Compare3Way`.
 
 A delinked caller never notices: dsd leaves a `module:none` call as raw bytes
 and imports nothing. A compiled caller does. `bl func_01ff99a4` carries a
@@ -423,7 +423,7 @@ def _elf_names(data):
 
 
 # Object basenames whose asm block replaced a gap object that exported every
-# symbols.txt row. The older complete ITCM block (func_01ff97d8.c) is not here:
+# symbols.txt row. The older complete ITCM block (SoftFp_Compare3Way.c) is not here:
 # `patch` defines its interior rows inside `.itcm`, which satisfies dsd as well.
 _ALIAS_OBJECTS = {
     "_dadd.o": "src/_dadd.c",

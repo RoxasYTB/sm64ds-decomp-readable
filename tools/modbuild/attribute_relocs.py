@@ -6,7 +6,7 @@ a load address) as module:overlays(a,b,...). The delinker then binds it to
 the first overlay listed, which is right only while all of them move by the
 same amount. A row becomes module:overlay(N) when one overlay is certain:
 
-  1. the level table (data_02092208, one LevelInfo per level): entry i points
+  1. the level table (gLevelInfoTable, one LevelInfo per level): entry i points
      into level i's overlay, sLevelOverlayIds[i];
   2. from an overlay the game loads for some levels only (a level overlay or
      an actor bank, sLevelActorBanks/sActorBankOverlayIds): exactly one
@@ -14,6 +14,23 @@ same amount. A row becomes module:overlay(N) when one overlay is certain:
   3. otherwise, outside the level overlays: exactly one listed overlay has an
      actor profile (g_profile_*, for a data pointer) or a function (for a
      call) at that address. ACTOR_SPAWN_TABLE is the bulk of these.
+
+  1b. the actor spawn table (ACTOR_SPAWN_TABLE, one profile pointer per actor
+     id): entry i points at g_profile_<name of actor i>
+     (symbols/actor_debug_names.tsv), and exactly one listed overlay has it;
+  0. before all of these, config/modbuild/reloc-attributions.txt: rows settled by
+     hand from what the code does (MODULE FROM OVERLAY EVIDENCE), for the rows
+     the tables cannot settle.
+
+  0b. then, for a data pointer: exactly one listed overlay holds a CLPS block at
+     the target (its "CLPS" magic): the collision parameters an object takes
+     from the course overlay it is spawned in. Bytes beat the tables below (an
+     actor profile at the same address in another overlay is a coincidence).
+  0c. then, for a data pointer: exactly one listed overlay has a typeinfo (_ZTI)
+     at the target: a base-class pointer or a vtable's typeinfo word.
+
+  The Bowser fight overlay (60) loads with the three Bowser fight sublevels
+  (LoadOrUnloadObjectOverlays), so it takes part in rule 2 like a bank.
 
   4. otherwise, by scene: overlays 2, 3, 4 and 7 load at one base (player and
      level code, title and menus, minigame scene, DS Mario Tech demo), and the
@@ -28,7 +45,7 @@ it. Rows inside source-owned sections take the same rules with --sources: the
 relocs.txt row and the TU manifest row both get the overlay, and the source's
 extern has to name that overlay's symbol (a dsd placeholder of another listed
 overlay at the same address is respelled; ./build.sh check refuses any other).
-Usage: attribute_relocs.py [--write] [--sources [--leave FILE ...]]
+Usage: attribute_relocs.py [--write] [--verbose] [--sources [--leave FILE ...]]
   --leave: source files to leave alone (another brief is editing them).
 """
 import json
@@ -69,8 +86,73 @@ def level_tables():
                 ovs.add(bank_ov[s][v])
         for o in ovs:
             loaded.setdefault(o, set()).add(lv)
+    # LoadOrUnloadObjectOverlays: overlay 60 with the three Bowser fights (Sublevel.h:
+    # SUBLEVEL_KOOPA1_BOSS 36, KOOPA2_BOSS 38, KOOPA3_BOSS 40)
+    for lv in BOWSER_FIGHTS:
+        loaded.setdefault(BOWSER_FIGHT_OVERLAY, set()).add(lv)
     coload = {lv: {o for o, lvs in loaded.items() if lv in lvs} for lv in range(LEVELS)}
     return level_ov, loaded, coload
+
+
+BOWSER_FIGHT_OVERLAY = 60
+BOWSER_FIGHTS = (36, 38, 40)
+
+
+def actor_names():
+    """{actor id: name} (symbols/actor_debug_names.tsv, the ROM's actor debug names)."""
+    out = {}
+    for l in (REPO / "symbols" / "actor_debug_names.tsv").read_text(encoding="utf-8").splitlines():
+        p = l.split("\t")
+        if len(p) >= 2 and p[0].isdigit():
+            out[int(p[0])] = p[1]
+    return out
+
+
+def overlay_bytes():
+    """{overlay id: (base address, bytes)} of the retail overlays (extracted/dsd)."""
+    d = REPO / "extracted" / "dsd" / "arm9_overlays"
+    out, cur = {}, None
+    for l in (d / "overlays.yaml").read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*- id: (\d+)", l)
+        if m:
+            cur = int(m[1])
+        m = re.match(r"\s*base_address: (\d+)", l)
+        if m and cur is not None:
+            out[cur] = (int(m[1]), (d / f"ov{cur:03d}.bin").read_bytes())
+    return out
+
+
+def by_clps(kind, to, cands, ovbytes):
+    """The one listed overlay with a CLPS block at `to`, for a data pointer."""
+    if kind.endswith("call"):
+        return None
+    hit = []
+    for n in cands:
+        base, data = ovbytes[n]
+        if data[to - base:to - base + 4] == b"CLPS":
+            hit.append(n)
+    return hit[0] if len(hit) == 1 else None
+
+
+def by_typeinfo(kind, to, cands, syms):
+    """The one listed overlay with a class's typeinfo (_ZTI) at `to`: a base-class
+    pointer of another typeinfo, or a vtable's typeinfo word. A class has one
+    typeinfo in the whole program."""
+    if kind.endswith("call"):
+        return None
+    hit = [n for n in cands if any(x.startswith("_ZTI") for x, _ in syms[n].get(to, ()))]
+    return hit[0] if len(hit) == 1 else None
+
+
+def hand_rows():
+    """{(module, from): (overlay, evidence)} of config/modbuild/reloc-attributions.txt."""
+    out = {}
+    f = REPO / "config" / "modbuild" / "reloc-attributions.txt"
+    for l in f.read_text(encoding="utf-8").splitlines():
+        p = l.split(None, 3)
+        if p and not p[0].startswith("#"):
+            out[(p[0], int(p[1], 16))] = (int(p[2]), p[3] if len(p) > 3 else "")
+    return out
 
 
 def overlay_symbols():
@@ -179,14 +261,20 @@ def manifest_rows(module):
 def main():
     write = "--write" in sys.argv[1:]
     sources = "--sources" in sys.argv[1:]
+    verbose = "--verbose" in sys.argv[1:]
     argv = sys.argv[1:]
     leave = set(argv[argv.index("--leave") + 1:]) if "--leave" in argv else set()
     syms = overlay_symbols()
     level_ov, loaded, coload = level_tables()
-    table = symbol_addr("data_02092208")
+    table = symbol_addr("gLevelInfoTable")
+    spawn = symbol_addr("ACTOR_SPAWN_TABLE")
+    names = actor_names()
+    hand = hand_rows()
+    ovbytes = overlay_bytes()
+    used = set()
     total = 0
-    how = {"level table": 0, "loaded together": 0, "profile or function": 0, "scene": 0,
-           "in source (left)": 0}
+    how = {"by hand": 0, "level table": 0, "spawn table": 0, "loaded together": 0,
+           "profile or function": 0, "CLPS block": 0, "typeinfo": 0, "scene": 0, "in source (left)": 0}
     respelled = []
     manifests = {}
     for f in [ROOT / "relocs.txt"] + sorted((ROOT / "overlays").glob("ov*/relocs.txt")):
@@ -208,7 +296,24 @@ def main():
                 continue
             cands = [int(x) for x in m[4].split(",")]
             n = None
-            if me is None and table <= frm < table + 4 * LEVELS:
+            if (module, frm) in hand:
+                n, why = hand[(module, frm)][0], "by hand"
+                used.add((module, frm))
+                if n not in cands:
+                    sys.exit(f"!! {l}: reloc-attributions.txt names ov{n:03d}, not listed")
+            elif by_clps(kind, to, cands, ovbytes) is not None:
+                n, why = by_clps(kind, to, cands, ovbytes), "CLPS block"
+            elif by_typeinfo(kind, to, cands, syms) is not None:
+                n, why = by_typeinfo(kind, to, cands, syms), "typeinfo"
+            elif me is None and spawn <= frm < spawn + 4 * (max(names) + 1) and \
+                    (frm - spawn) // 4 in names:
+                want = "g_profile_" + names[(frm - spawn) // 4]
+                hit = [c for c in cands if any(x == want for x, _ in syms[c].get(to, ()))]
+                if len(hit) == 1:
+                    n, why = hit[0], "spawn table"
+                else:
+                    n, why = by_symbol(kind, to, cands, syms), "profile or function"
+            elif me is None and table <= frm < table + 4 * LEVELS:
                 n, why = level_ov[(frm - table) // 4], "level table"
                 if n not in cands:
                     sys.exit(f"!! {l}: level {(frm - table) // 4} loads ov{n:03d}, not listed")
@@ -223,7 +328,11 @@ def main():
             if n is None:
                 if owner:
                     how["in source (left)"] += 1
+                if verbose:
+                    print(f"  left    {module} 0x{frm:08x} -> 0x{to:08x} {owner or 'gap'} {cands}")
                 continue
+            if verbose:
+                print(f"  {why:8.8} {module} 0x{frm:08x} -> 0x{to:08x} ov{n:03d} {owner or 'gap'}")
             if not syms[n].get(to):
                 sys.exit(f"!! {l}: ov{n:03d} has no symbol at 0x{to:08x}")
             lines[i] = f"from:0x{m[1]} kind:{kind} to:0x{m[3]} module:overlay({n}){m[5]}"
@@ -255,6 +364,8 @@ def main():
             if f'"symbol": "{old}"' in text:
                 mf.write_text(text.replace(f'"symbol": "{old}"', f'"symbol": "{new}"'),
                               encoding="utf-8")
+    for k in sorted(set(hand) - used):
+        print(f"  reloc-attributions.txt: {k[0]} 0x{k[1]:08x} is no longer an ambiguous row")
     print(f"{total} ambiguous relocation(s): " + ", ".join(f"{v} {k}" for k, v in how.items())
           + f", {sum(len(v) for v in manifests.values())} manifest row(s)"
           + ("" if write else " (dry run: --write to apply)"))

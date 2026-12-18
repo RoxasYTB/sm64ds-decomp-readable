@@ -429,7 +429,7 @@
    "ordinal": 53
   },
   {
-   "symbol": "_Z13func_02012694jPK7Vector3",
+   "symbol": "_Z24PlayBank3SoundAtPositionjPK7Vector3",
    "address": "0x02012694",
    "legacy_source": "src/func_02012694.cpp",
    "size": "0x00000018",
@@ -576,14 +576,14 @@
    "ordinal": 74
   },
   {
-   "symbol": "_Z13func_02012dbci",
+   "symbol": "_Z18StopMinigameSoundsi",
    "address": "0x02012dbc",
    "legacy_source": "src/func_02012dbc.c",
    "size": "0x00000014",
    "ordinal": 75
   },
   {
-   "symbol": "_Z13func_02012dd0Pv",
+   "symbol": "_Z26StopMinigameMusicAndSoundsPv",
    "address": "0x02012dd0",
    "legacy_source": "src/func_02012dd0.c",
    "size": "0x0000004c",

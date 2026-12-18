@@ -372,7 +372,7 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
  *
  * Each row emits three things through OAM::Render: the player icon at y = 0x98, the
  * character-index sprite at x + 0x1c, and a three-digit score at y = 0xb0. The score is
- * the shared base at data_0209ee90+0x1d4 plus this player's delta from gNumCoins,
+ * the shared base at gDebugSettings+0x1d4 plus this player's delta from gNumCoins,
  * split by / 100, / 10 and % 10. Leading zeros are suppressed and the pen advances by 8
  * for a drawn digit and 4 for a skipped one, so the number stays centred. Where a call
  * returns an OAM attribute block, the low ten bits of the second word are the tile
@@ -397,7 +397,7 @@ extern OamAttr sDigitSprite[];
 extern OamAttr data_ov075_0211c870[];
 extern s8 gNumStageStars[];
 extern s16 gNumCoins[];
-extern char data_0209ee90[];
+extern char gDebugSettings[];
 }
 
 static inline int EntryPlayerIndex(int slot) {
@@ -433,7 +433,7 @@ void dScEntry_c::RenderPlayerScores() {
             int n;
             int dx = 20;
             int rem;
-            n = (*((int *)(data_0209ee90 + 0x1d4))) + gNumCoins[pid];
+            n = (*((int *)(gDebugSettings + 0x1d4))) + gNumCoins[pid];
             hundreds = n / 100;
             rem = n % 100;
             tens = rem / 10;

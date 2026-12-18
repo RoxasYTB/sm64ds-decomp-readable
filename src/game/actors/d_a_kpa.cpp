@@ -297,7 +297,7 @@ extern const short data_ov060_02119298[];
 /* Defined at the bottom of this file; read by the per-state ground check. */
 extern const unsigned char sStateKeepsOnStage[];
 }
-extern void func_02012694(unsigned int id, const Vector3 *v);
+extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
 void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self);
 extern unsigned char NumStars(void);
 
@@ -754,7 +754,7 @@ void daKpa_c::BounceEffects(u16 *counter) {
     v.y = this->mPos.y;
     v.z = this->mPos.z;
     this->LandingDustAt(v, 0);
-    func_02012694(BOWSER_SND_LAND_SOFT, &mCamSpacePos);
+    PlayBank3SoundAtPosition(BOWSER_SND_LAND_SOFT, &mCamSpacePos);
 }
 
 /*
@@ -938,7 +938,7 @@ void daKpa_c::RunIntroTalk() {
                 }
             }
             this->mTalkStep++;
-            func_02012694(BOWSER_SND_TALK_START, &mCamSpacePos);
+            PlayBank3SoundAtPosition(BOWSER_SND_TALK_START, &mCamSpacePos);
             return;
 
         case 2:
@@ -1207,7 +1207,7 @@ void daKpa_c::ActBreathFire() {
     this->mHorzSpeed = 0;
     if ((int)this->mAnmModel.file == (int)gKoopaFireStAnimationFile.filePtr) {
         if (this->mAnmModel.WillHitFrame(8)) {
-            func_02012694(BOWSER_SND_B5, &mCamSpacePos);
+            PlayBank3SoundAtPosition(BOWSER_SND_B5, &mCamSpacePos);
         }
     }
     if (Bowser_IsAnimAtLastFrame() == 0) return;
@@ -1305,7 +1305,7 @@ void daKpa_c::ActTeleport() {
             this->mStepCounter = 0x1e;
             if ((this->mTimer) == 0)
             {
-                func_02012694(BOWSER_SND_VANISH, &mCamSpacePos);
+                PlayBank3SoundAtPosition(BOWSER_SND_VANISH, &mCamSpacePos);
             }
             if ((this->mOpacity) != 0)
             {
@@ -1412,7 +1412,7 @@ void daKpa_c::ActSpitFireIntoSky() {
     {
         case 0:
             InitAnimation(0x16, 0x40000000);
-            func_02012694(BOWSER_SND_B5, &mCamSpacePos);
+            PlayBank3SoundAtPosition(BOWSER_SND_B5, &mCamSpacePos);
             this->mStep++;
             return;
 
@@ -1452,7 +1452,7 @@ void daKpa_c::ActHitMine() {
         this->mAngle.y = this->mAngleToCenter + 0x8000;
         this->unk_422 = 1;
         this->mAngle.x = -0xc00;
-        func_02012694(BOWSER_SND_LEAP, &mCamSpacePos);
+        PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
     } else {
         if ((u16)this->mAngle.x > 0xc00) {
             this->mAngle.x -= 0xc00;
@@ -1514,7 +1514,7 @@ int daKpa_c::BowserLand() {
         v.z = this->mPos.z;
         SpawnBossLandingDust(&v, 0);
         InitAnimation(0xc, 0x40000000);
-        func_02012694(BOWSER_SND_LAND, &mCamSpacePos);
+        PlayBank3SoundAtPosition(BOWSER_SND_LAND, &mCamSpacePos);
         if(this->mVariantID == 0){
             b = (this->mDistToTarget >= 0x352000);
             if (!this->mTargetPlayer->IsInAir())
@@ -1561,7 +1561,7 @@ void daKpa_c::ActBigJump() {
         } else {
             this->mSpeed.y = 0x32000;
         }
-        func_02012694(BOWSER_SND_LEAP, &mCamSpacePos);
+        PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
         this->mStepCounter = 0;
         this->mHorzSpeed = 0;
         ShortSecondHop();
@@ -1621,7 +1621,7 @@ void daKpa_c::ActQuickJump() {
         this->mHorzSpeed = 0x19000;
         this->mStepCounter = 0;
         this->mStep++;
-        func_02012694(BOWSER_SND_LEAP, &mCamSpacePos);
+        PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
     } else if (k == 1) {
         if (!BowserLand())
             return;
@@ -1678,7 +1678,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
             pos.z += FX_CosIdx((u16)dir.y >> 4) * 0xe8;
             dir.x = 0x1000;
             SpawnFireball(pos, &dir, 0x1e000, 0xa000, 0);
-            func_02012694(BOWSER_SND_FIREBALL, &mCamSpacePos);
+            PlayBank3SoundAtPosition(BOWSER_SND_FIREBALL, &mCamSpacePos);
         }
     }
     if (Bowser_IsAnimAtLastFrame() != 0) {
@@ -1996,7 +1996,7 @@ void daKpa_c::ActJumpOntoStage() {
             this->mAngle.y = this->mAngleToCenter;
             this->mPrevAngle.y = this->mAngle.y;
             this->mSpeed.y = 0x28000;
-            func_02012694(BOWSER_SND_LEAP, &mCamSpacePos);
+            PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
             this->mVertAccel = 0;
             this->mTargetOpacity = 0xff;
             this->mStepCounter = 0;
@@ -2086,7 +2086,7 @@ void daKpa_c::SpawnCollectable() {
         daObjKey_c *key =
             (daObjKey_c *)dActor_c::Spawn(BOWSER_ACTOR_OBJ_KEY, mVariantID, mPos, 0, mAreaId, -1);
         key->mSpinSpeed = mSpinSpeed;
-        func_02012694(BOWSER_SND_DEFEATED, &mCamSpacePos);
+        PlayBank3SoundAtPosition(BOWSER_SND_DEFEATED, &mCamSpacePos);
     }
 }
 
@@ -2109,7 +2109,7 @@ void daKpa_c::FlyBackDead() {
     this->mStepCounter = 0;
     this->mStep += 1;
     this->mdCcAcPos_c.radius = 0xb4000;
-    func_02012694(BOWSER_SND_LEAP, &mCamSpacePos);
+    PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
 }
 
 /*
@@ -2579,7 +2579,7 @@ void daKpa_c::HeldUpdate() {
     switch (this->mHoldStep) {
     case 0:
         this->mdCcAcPos_c.flags |= BOWSER_CC_DISABLED;
-        func_02012694(BOWSER_SND_GRABBED, &mCamSpacePos);
+        PlayBank3SoundAtPosition(BOWSER_SND_GRABBED, &mCamSpacePos);
         this->mState = BOWSER_STATE_THROWN;
         InitAnimation(0xa, 0);
         this->mAnimSpeed = 0x1000;

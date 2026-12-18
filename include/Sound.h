@@ -129,7 +129,7 @@ void StopLoadedMusic_Layer2();
 void LoadAndSetMusic_Layer3(u32);
 void StopLoadedMusic_Layer3();
 
-/* func_02048fd4 wrappers, defined in src/engine/sound/Sound2.cpp. */
+/* SetSoundRange wrappers, defined in src/engine/sound/Sound2.cpp. */
 void SetSoundRange0();
 void SetSoundRange7();
 void SetSoundRange5();

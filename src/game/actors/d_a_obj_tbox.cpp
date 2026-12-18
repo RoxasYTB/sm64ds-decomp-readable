@@ -9,7 +9,7 @@
  * Highest address first.
  */
 // Notes:
-// - Sound_PlayBank2_2D (Sound.h) and func_02012694 keep their linker names. State0
+// - Sound_PlayBank2_2D (Sound.h) and PlayBank3SoundAtPosition keep their linker names. State0
 //   calls them with a sound id, and the second also takes a position.
 // - gNumberModelFile and gAbukuModelFile are ov002 handles this TU
 //   borrows.
@@ -34,7 +34,7 @@ enum daObjTbox_c_ActorId {
 extern "C" {
 s32 AngleDiff(s32 a, s32 b);
 }
-void func_02012694(u32 code, const Vector3 *pos);
+void PlayBank3SoundAtPosition(u32 code, const Vector3 *pos);
 
 /* The overlay's three {init, behavior} pointer-to-member pairs, filled by the
  * static initializer this TU now carries. */
@@ -153,9 +153,9 @@ void daObjTbox_c::State0() {
                     Sound_PlayBank2_2D(0x26);
                 }
                 if (player->mIsUnderwater != 0)
-                    func_02012694(0x22, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(0x22, &mCamSpacePos);
                 else
-                    func_02012694(0x20, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(0x20, &mCamSpacePos);
                 SetState(1);
             } else {
                 mStateTimer = 90;

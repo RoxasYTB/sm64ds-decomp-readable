@@ -57,7 +57,7 @@ extern daHyuhyu_c_State sHyuhyuWaitState; /* cloud: waiting */
 
 /* C helpers with no shared header. */
 
-void func_02012694(u32 id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 
 extern ModelFile gHyuhyuModelFile; /* BMD */
 extern AnimFile gHyuhyuAttackAnimationFile;  /* BCA: blow */
@@ -277,7 +277,7 @@ int daHyuhyu_c::StateBlowMain() {
 
     u16 frame = (u16)(mAnmModel.currFrame >> 12);
     if (frame == 31)
-        func_02012694(0x164, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x164, &mCamSpacePos);
 
     if ((u16)(mAnmModel.currFrame >> 12) > 30) {
         rot.x = FX_SinIdx((u16)mAngle.y >> 4);
@@ -390,7 +390,7 @@ void daHyuhyu_c::HandleCylinderHit() {
         PoofDust();
         SpawnMegaCharParticles(*player, 0);
         player->IncMegaKillCount();
-        func_02012694(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
         MarkForDestruction();
         return;
     }

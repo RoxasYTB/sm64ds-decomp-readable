@@ -655,7 +655,7 @@
       "source": "0x0211c968",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02098be8",
+      "symbol": "sRecruitTextSpritesEn",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02098be8"
@@ -665,7 +665,7 @@
       "source": "0x0211c96c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02098c98",
+      "symbol": "sRecruitTextSpritesFr",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02098c98"
@@ -675,7 +675,7 @@
       "source": "0x0211c970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02098dd8",
+      "symbol": "sRecruitTextSpritesDe",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02098dd8"
@@ -685,7 +685,7 @@
       "source": "0x0211c974",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02098ef8",
+      "symbol": "sRecruitTextSpritesIt",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02098ef8"
@@ -695,7 +695,7 @@
       "source": "0x0211c978",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020990f8",
+      "symbol": "sRecruitTextSpritesEs",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020990f8"

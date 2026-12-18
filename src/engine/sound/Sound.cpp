@@ -426,7 +426,7 @@ void RestoreMusicVolume(void) {
     sSavedMusicVolume = -1;
 }
 
-void func_02012dd0(void *c) {
+void StopMinigameMusicAndSounds(void *c) {
     NNS_SndPlayerStopSeqByPlayerNo(0, (int)c);
     NNS_SndPlayerStopSeqByPlayerNo(1, (int)c);
     NNS_SndPlayerStopSeqByPlayerNo(0xe, (int)c);
@@ -434,7 +434,7 @@ void func_02012dd0(void *c) {
     NNS_SndPlayerStopSeqByPlayerNo(0x1f, (int)c);
 }
 
-void func_02012dbc(int a) {
+void StopMinigameSounds(int a) {
     NNS_SndPlayerStopSeqByPlayerNo(0xe, a);
 }
 
@@ -644,7 +644,7 @@ void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0) {
     PlaySoundWithTrackParams(2, a0, a1, a2, a3, s0);
 }
 
-void func_02012694(unsigned int id, const Vector3 *v) {
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v) {
     Sound::Play(3, id, *v);
 }
 
@@ -685,7 +685,7 @@ void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
 }
 
 extern "C" void Sound_PlayAtWithPitch(int a, int b, const Vector3 *c, int d) {
-    int r4 = func_02048a18(b, d);
+    int r4 = Sound_SelectIdForPitch(b, d);
     if (Sound_IsInRange(c, a, r4) == 0)
         return;
     Player_PlaySoundEffect(&sSoundEffectHandle, a, r4);

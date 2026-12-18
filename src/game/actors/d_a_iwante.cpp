@@ -136,7 +136,7 @@ enum {
     HIT_HAND_VULNERABLE = 0x427e0
 };
 
-/* Positional sound effects passed to func_02012694 (id, camera-space
+/* Positional sound effects passed to PlayBank3SoundAtPosition (id, camera-space
  * position), named only by where this file plays them. */
 enum {
     SE_ANIM_FRAME_0 = 0x140,  /* a hand's animation is on its first whole frame */
@@ -305,7 +305,7 @@ extern "C" int ApproachAngle(s16 *angle, s16 target, int a, int b, int max);
 extern "C" int Camera_EaseOutToward(void *cam, void *out, void *target);
 extern "C" void Sound_SetRange0(void);
 extern "C" void Sound_SetRange4(void);
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 /* Unreferenced. */
 extern "C" void hold_d_a_iwante(void *self, void *kcl, void *mtx, int fix, short s, void *clps);
@@ -416,7 +416,7 @@ int daIwante_c::CheckAttacked() {
                     mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000,
                                              0x1000, 0);
                 }
-                func_02012694(SE_HAND_HIT, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SE_HAND_HIT, &mCamSpacePos);
                 return 1;
             }
 
@@ -428,7 +428,7 @@ int daIwante_c::CheckAttacked() {
                 sCompletionCount = (u8)(x + 1);
                 sSpecialPatternThreshold = -3;
             }
-            func_02012694(SE_HAND_DEFEATED, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_HAND_DEFEATED, &mCamSpacePos);
             SetState(&sHandDefeatState);
             return 2;
         }
@@ -668,7 +668,7 @@ void daIwante_c::PoundGround(int strength) {
         mPos.x += 0x80000;
     mPos.z += 0x80000;
     HugeLandingDust(true);
-    func_02012694(SE_LANDING, &mCamSpacePos);
+    PlayBank3SoundAtPosition(SE_LANDING, &mCamSpacePos);
     mPos = saved;
 }
 
@@ -736,7 +736,7 @@ int daIwante_c::HandDefeatExecute() {
             v.z = mPos.z;
             TriplePoofDustAt(v);
         }
-        func_02012694(SE_DEFEAT_POOF, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SE_DEFEAT_POOF, &mCamSpacePos);
         MarkForDestruction();
     }
     return 1;
@@ -812,11 +812,11 @@ int daIwante_c::HandPattern9Execute() {
             }
 
             if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0)
-                func_02012694(SE_ANIM_FRAME_0, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SE_ANIM_FRAME_0, &mCamSpacePos);
 
             if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0) {
                 BeginVulnerable();
-                func_02012694(SE_START_MOVING, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
             }
 
             ang = Vec3_HorzAngle(&mPos, &mTargetPos);
@@ -950,7 +950,7 @@ int daIwante_c::HandPattern8Execute() {
                 mTargetPos.x -= 0xf2000;
             }
         }
-        func_02012694(SE_START_MOVING, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
         mTargetPos.y = mRestPos.y + 0x1c2000;
         mSubState = 1;
         break;
@@ -1106,7 +1106,7 @@ int daIwante_c::HandPattern7Execute() {
                 else if (mTargetPos.z > -0x73a000)
                     mTargetPos.z = -0x73a000;
             }
-            func_02012694(SE_START_MOVING, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
             mTargetPos.y = mRestPos.y + 0x1c2000;
             mSubState = 1;
         } else if (mTimer1 == 0) {
@@ -1174,7 +1174,7 @@ int daIwante_c::HandPattern7Execute() {
     case 4:
         BeginVulnerable();
         if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0)
-            func_02012694(SE_ANIM_FRAME_0, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_ANIM_FRAME_0, &mCamSpacePos);
         if (mStateWork1 == 1) {
             int r = CheckAttacked();
             UpdateTexturePattern();
@@ -1301,7 +1301,7 @@ int daIwante_c::HandPattern6Execute() {
                         mTargetPos.x -= 0x1c2000;
                 }
             }
-            func_02012694(SE_START_MOVING, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
             mSubState = 1;
         } else if (mTimer1 == 0) {
             SetLoweredPose();
@@ -1350,7 +1350,7 @@ int daIwante_c::HandPattern6Execute() {
     case 3:
         BeginVulnerable();
         if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0)
-            func_02012694(SE_ANIM_FRAME_0, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_ANIM_FRAME_0, &mCamSpacePos);
         if (mStateWork1 == 1) {
             int r = CheckAttacked();
             UpdateTexturePattern();
@@ -1481,7 +1481,7 @@ int daIwante_c::HandPattern5Execute() {
         }
 
         if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0) {
-            func_02012694(SE_ANIM_FRAME_0, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_ANIM_FRAME_0, &mCamSpacePos);
         }
 
         BeginVulnerable();
@@ -1651,7 +1651,7 @@ int daIwante_c::HandRiseExecute() {
                 mVertAccel = -0x800;
             }
             mStateWork0 = 1;
-            func_02012694(SE_START_MOVING, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
         }
         return 1;
     }
@@ -2051,7 +2051,7 @@ int daIwante_c::BodyTalkExecute() {
             Message::PrepareTalk();
             if (mTalkPlayer->ShowMessage(*this, msgid, &out, 0, 0) == 1) {
                 mStateWork1 = 1;
-                func_02012694(SE_TALK_STARTED, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SE_TALK_STARTED, &mCamSpacePos);
             }
         }
     } else {

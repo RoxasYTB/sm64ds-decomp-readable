@@ -28,7 +28,7 @@ enum daBasabasa_c_AssetId {
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
 
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 extern AnimFile gBasabasaFlyAnimationFile;  /* flying animation */
 extern ModelFile gBasabasaModelFile; /* flying model */
@@ -63,7 +63,7 @@ void daBasabasa_c::CheckTouch() {
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         mDeathState = 2;
         KillByAttack(p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x10) {
@@ -72,7 +72,7 @@ void daBasabasa_c::CheckTouch() {
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x40000) {
@@ -80,7 +80,7 @@ void daBasabasa_c::CheckTouch() {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         KillByAttack(p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
@@ -88,7 +88,7 @@ void daBasabasa_c::CheckTouch() {
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         mDeathState = 3;
         KillByAttack(p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x40) {
@@ -96,13 +96,13 @@ void daBasabasa_c::CheckTouch() {
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         mDeathState = 2;
         KillByAttack(p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
         mDeathState = 1;
         KillByAttack(p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
 
@@ -115,7 +115,7 @@ void daBasabasa_c::CheckTouch() {
         Vector3 pos;
         SmallPoofDust();
         KillAndTrackInDeathTable();
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
@@ -127,7 +127,7 @@ void daBasabasa_c::CheckTouch() {
         p->Bounce(0x28000);
         mDeathState = 1;
         KillByAttack(p, 0);
-        func_02012694(0x112, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x112, &mCamSpacePos);
         return;
     }
     Vector3 pos;
@@ -188,7 +188,7 @@ int daBasabasa_c::EnterReturn() {
     mTargetAngleY = ((r >> 8) & 0xf) << 0xc;
     r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x1f) + 50;
-    func_02012694(0xf9, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0xf9, &mCamSpacePos);
     mAnmModel1.speed = 0x1000;
     mFlags &= ~1;
     return 1;
@@ -250,7 +250,7 @@ int daBasabasa_c::EnterDrop() {
     mStateTimer = 25;
     if (mPos.y == 0x898000)
         mStateTimer = 50;
-    func_02012694(0xf9, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0xf9, &mCamSpacePos);
     return 1;
 }
 
@@ -352,7 +352,7 @@ int daBasabasa_c::Behavior() {
         /* Three wingbeat frames, one flap sound. */
         if (mAnmModel1.WillHitFrame(3) != 0 || mAnmModel1.WillHitFrame(0xf) != 0 ||
             mAnmModel1.WillHitFrame(0x1b) != 0) {
-            func_02012694(0xe1, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0xe1, &mCamSpacePos);
         }
     }
     {

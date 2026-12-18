@@ -1382,7 +1382,7 @@ src/engine/fader/_ZN9dFdWipe_cD1Ev.c	DTOR-ONLY	arm9	dFdWipe_c	dFdWipe_c/dFdWipe_
 src/ui/messages/func_0201cb2c.c	PURE-C	arm9				1		None		-
 src/ui/messages/func_0201fe08.c	PURE-C	arm9				1		None		-
 src/_ll_ufrom_d.c	PURE-C					0		None		not-in-delinks
-src/unnamed/arm9/01ff/func_01ff97d8.c	PURE-C					0		None		not-in-delinks
+src/system/runtime/fp/SoftFp_Compare3Way.c	PURE-C					0		None		not-in-delinks
 src/_ffix.c	PURE-C					0		None		not-in-delinks
 src/_fflt.c	PURE-C					0		None		not-in-delinks
 src/unnamed/arm9/01ff/func_01ffafd4.c	PURE-C					0		None		not-in-delinks

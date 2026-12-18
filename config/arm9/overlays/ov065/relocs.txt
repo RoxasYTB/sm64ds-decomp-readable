@@ -1413,8 +1413,8 @@ from:0x0211d15c kind:load to:0x0201012c module:main
 from:0x0211d160 kind:load to:0x02010124 module:main
 from:0x0211d164 kind:load to:0x020100dc module:main
 from:0x0211d168 kind:load to:0x020ee55c module:overlay(2)
-from:0x0211d16c kind:load to:0x0211208c module:overlays(12,13,23,24,33,35,43,45,47,52,53,56)
-from:0x0211d170 kind:load to:0x021120a4 module:overlays(12,13,23,24,33,35,43,45,47,52,53,56)
+from:0x0211d16c kind:load to:0x0211208c module:overlay(35)
+from:0x0211d170 kind:load to:0x021120a4 module:overlay(35)
 from:0x0211d174 kind:load to:0x0209a764 module:main
 from:0x0211d178 kind:load to:0x0211d180 module:overlay(65)
 from:0x0211d17c kind:load to:0x021089ec module:overlay(2)

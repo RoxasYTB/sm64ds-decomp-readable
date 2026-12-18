@@ -121,7 +121,7 @@ enum {
 extern "C" {
 /* local extern: d_bg_w.cpp defines these; no header declares them. */
 }
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 extern int gLevelMinY;
 /* Per-variant spawn counters. The ROM gives each a four-byte slot even
@@ -158,7 +158,7 @@ int daObjEwbIce_c::StateSettled_Enter() {
     pos.y = y - kSplashDrop;
     Particle::System::NewSimple(kPtclEwbIceSettleA, pos.x, pos.y, pos.z);
     Particle::System::NewSimple(kPtclEwbIceSettleB, pos.x, pos.y, pos.z);
-    func_02012694(0x172, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x172, &mCamSpacePos);
     return 1;
 }
 
@@ -209,7 +209,7 @@ int daObjEwbIce_c::StateSink_Update() {
         mVertAccel = 0;
         mSpeed.y = 0;
         if (mTimer == kSinkSoundAt)
-            func_02012694(0x171, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x171, &mCamSpacePos);
         if (mTimer < kSinkSoundAt) {
             mVertAccel = -kFallAccel;
             ApproachLinear(mAngle.x, kTiltTarget, kTiltStep);

@@ -20,7 +20,7 @@
 //   daPly_c::Hurt's (2, 0xc000, 1, 0, 1) / (1, 0xc000, 1, 0, 1), are still
 //   literals. Sound ids 0xd2, 0xd5, 0x116, 0x1d and particles 0x29, 0x2a,
 //   0x2b are named only by when they fire.
-// - data_ov080_0212767c and data_ov080_021276c4
+// - sChoropuLeapCylinderHeights and sChoropuEmergeCylinderHeights
 //   (leap and emerge cylinder heights) are read as int arrays. The
 //   hit-flag mask 0x66fe0 stays a literal.
 
@@ -70,12 +70,12 @@ extern ChoropuStateRow sChoropuStates[6];
 
 #define LAUND(p) ((void*)(p))
 
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
-extern const int data_ov080_0212767c[18] = {
+extern const int sChoropuLeapCylinderHeights[18] = {
     90, 78, 62, 116, 176, 228, 252, 264, 288, 288, 288, 248, 208, 128, 32, 0, 0, 0,
 };
-extern const int data_ov080_021276c4[20] = {
+extern const int sChoropuEmergeCylinderHeights[20] = {
     24, 32, 40, 48, 56, 68, 76, 80, 88, 94, 100, 100, 100, 100, 100, 100, 100, 100, 90, 80,
 };
 extern ModelFile gOneUpMushroomModelFile;
@@ -106,7 +106,7 @@ s32 daChoropu_c::OnAimedAtWithEgg()
 /* State 5 (Leap) update handler (table row 5, data_ov080_02127f90).
  *
  * dExtFrameCtrl_c file 0x2d2 (gChoropuEndAnimationFile). The collision cylinder's height follows
- * a table of whole units indexed by frame (data_ov080_0212767c, 18 words: 90, 78,
+ * a table of whole units indexed by frame (sChoropuLeapCylinderHeights, 18 words: 90, 78,
  * 62, 116, 176, 228, 252, 264, 288, 288, 288, 248, 208, 128, 32, 0, 0, 0; frames 15 to 17
  * read 0, and the handler does not bound the index). From
  * frame 15 on the cylinder is disabled and the mFlags bit is cleared; on frame 15
@@ -128,7 +128,7 @@ void daChoropu_c::UpdateLeap() {
     }
     {
         int raw = mAnmModel.currFrame;
-        int *tbl = (int *)(int)(data_ov080_0212767c);
+        int *tbl = (int *)(int)(sChoropuLeapCylinderHeights);
         idx = (unsigned int)(raw << 4) >> 16;
         mdCcAc_c.height = tbl[idx] << 12;
     }
@@ -250,7 +250,7 @@ void daChoropu_c::UpdateThrowRock() {
  * dExtFrameCtrl_c file 0x2d4 (gChoropuStartAnimationFile). The collision cylinder's height is 0
  * for frames 0..5; the cylinder is already enabled and the mFlags bit already set from
  * the start of Emerge (UpdateHidden does both), and frame 6 does both again. From
- * frame 6 through 25 the height follows data_ov080_021276c4 (24, 32, 40, 48, 56, 68,
+ * frame 6 through 25 the height follows sChoropuEmergeCylinderHeights (24, 32, 40, 48, 56, 68,
  * 76, 80, 88, 94, 100, 100 x8, 90, 80 whole units, indexed by frame - 6) and particle
  * effect 0x29 is refreshed at the mole's position every frame (its ID is kept in
  * mEmergeSystemID); from frame 26 on the height is 80 units (0x50000).
@@ -280,7 +280,7 @@ void daChoropu_c::UpdateEmerge() {
         if (state >= 26) {
             amt = 0x50000;
         } else {
-            amt = data_ov080_021276c4[state - 6] << 12;
+            amt = sChoropuEmergeCylinderHeights[state - 6] << 12;
             mEmergeSystemID = Particle::System::New(mEmergeSystemID, kPtclMontyMoleEmerge, mPos.x,
                                                     mPos.y, mPos.z, 0, 0);
         }
@@ -539,7 +539,7 @@ void daChoropu_c::HandleCollision() {
     }
 
     if ((mdCcAc_c.hitFlags & daChoropu_HIT_MEGA) != 0) {
-        func_02012694(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
         p->IncMegaKillCount();
         KnockUnderground();
         return;

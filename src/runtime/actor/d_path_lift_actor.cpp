@@ -64,7 +64,7 @@ extern "C" {
 /* Defined last: the ROM-ascending order puts the collider callback after
    BaseInitResources, which stores its address. */
 }
-void func_02012694(unsigned int id, const Vector3 *camSpacePos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *camSpacePos);
 void OnPathLiftStoodOn(dBgW *collider, dActor_c *lift, dActor_c *rider);
 
 extern PathLiftState sPathLiftStates[];
@@ -446,7 +446,7 @@ void dPathLiftActor_c::AfterClsn(int)
         mState == 0 &&
         DecIfAbove0_Byte(&mTriggerDelay) == 0) {
         if (IsActorID(this, 0x1f))
-            func_02012694(0x6f, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x6f, &mCamSpacePos);
         SetState(1);
     }
     mAfterClsnRan = 1;

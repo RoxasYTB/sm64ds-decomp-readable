@@ -350,7 +350,7 @@ void TrmpLine_ClearAll(u32);
    pair into mTouchStart and mTouch, and the two struct copies are what keep
    retail's second pair of reads (field-by-field halfword copies would be
    folded into one). */
-extern Vec2s data_020a0dbc;
+extern Vec2s gShort2Zero;
 
 void dScMgTrampoline_c::StartRound(int /* arg */) {
     volatile unsigned short fill;
@@ -358,8 +358,8 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
 
     G2_SetBlendAlpha(1, 0x3e, 0x10, 0x10);
 
-    mTouchStart = data_020a0dbc;
-    mTouch = data_020a0dbc;
+    mTouchStart = gShort2Zero;
+    mTouch = gShort2Zero;
 
     sTrmpAnyOnLedge[0] = 0;
     mLevel = 0;

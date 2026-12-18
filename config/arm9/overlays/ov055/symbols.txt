@@ -46,7 +46,7 @@ data_ov055_02111b14 kind:data(any) addr:0x02111b14 ambiguous
 data_ov055_02111b34 kind:data(any) addr:0x02111b34 ambiguous
 data_ov055_02111b44 kind:data(any) addr:0x02111b44 ambiguous
 data_ov055_02111b60 kind:bss addr:0x02111b60
-data_ov055_02111b64 kind:bss addr:0x02111b64
-data_ov055_02111b68 kind:bss addr:0x02111b68
-data_ov055_02111b6c kind:bss addr:0x02111b6c
+gMirrorLuigiFadeDither kind:bss addr:0x02111b64
+gMirrorLuigiRequest kind:bss addr:0x02111b68
+gMirrorLuigiFade kind:bss addr:0x02111b6c
 sMirrorState kind:bss addr:0x02111b70

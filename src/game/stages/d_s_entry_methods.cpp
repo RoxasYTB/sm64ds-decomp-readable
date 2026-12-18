@@ -219,8 +219,8 @@ extern u8 gVsRoundWins[];
 extern u8 data_0209b2ed[];
 extern u8 gSessionPlayerCount;
 extern u8 gSessionDisconnectBits;
-/* Raw on purpose: data_0209ee90 (untyped arm9 .bss, 8 TUs) has no recovered layout. */
-extern char data_0209ee90[];
+/* Raw on purpose: gDebugSettings (untyped arm9 .bss, 8 TUs) has no recovered layout. */
+extern char gDebugSettings[];
 extern u8 gBacklightEnabled;
 extern PadData gPadData[];
 extern ControllerInput gControllerInputs[];
@@ -1099,7 +1099,7 @@ void dScEntry_c::EnterRematchSync() {
 }
 
 /* Renders each joined player's two-digit count (the shared base at
- * data_0209ee90+0x1d4 plus that player's gVsRoundWins, mod 100) as
+ * gDebugSettings+0x1d4 plus that player's gVsRoundWins, mod 100) as
  * tens/ones OAM digits, then every 3 calls toggles a blink flag and has
  * SetSlotBorderPalette repaint each round winner's slot border bright or
  * dim by it. mStepWork[0] counts frames and mStepWork[1] is the flag. */
@@ -1117,7 +1117,7 @@ void dScEntry_c::RenderWinCounts() {
         do {
             int *p;
 
-            n = *(int *)(data_0209ee90 + 0x1d4) + gVsRoundWins[Session_GetSlotOfRank(i)];
+            n = *(int *)(gDebugSettings + 0x1d4) + gVsRoundWins[Session_GetSlotOfRank(i)];
             n = n % 100;
             tens = n / 10;
             if (tens != 0) {
@@ -2228,11 +2228,11 @@ dScEntry_c::icon_c::icon_c() {}
  * Five languages, so each pointer or id row is five words. The animation
  * pairs are the {frames, count} records Init copies. Definition order
  * inside one section is address order: equal sizes keep source order. */
-extern OamAttr data_02098be8[];
-extern OamAttr data_02098c98[];
-extern OamAttr data_02098dd8[];
-extern OamAttr data_02098ef8[];
-extern OamAttr data_020990f8[];
+extern OamAttr sRecruitTextSpritesEn[];
+extern OamAttr sRecruitTextSpritesFr[];
+extern OamAttr sRecruitTextSpritesDe[];
+extern OamAttr sRecruitTextSpritesIt[];
+extern OamAttr sRecruitTextSpritesEs[];
 extern OamAttr *gControllerModeTextsEs[];
 extern OamAttr *gControllerModeTextsIt[];
 extern OamAttr *gControllerModeTextsDe[];
@@ -2255,8 +2255,8 @@ OamAttr sSelectionCursorSprite[1] = {
     {0x00f8, 0x41f8, 0xf5d2, 0xffff},
 };
 
-OamAttr *sRecruitTextSpritesByLanguage[5] = {data_02098be8, data_02098c98, data_02098dd8, data_02098ef8,
-                                   data_020990f8};
+OamAttr *sRecruitTextSpritesByLanguage[5] = {sRecruitTextSpritesEn, sRecruitTextSpritesFr, sRecruitTextSpritesDe, sRecruitTextSpritesIt,
+                                   sRecruitTextSpritesEs};
 int sResultsBottomCharFiles[5] = {
     FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ENG,
     FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_FRA,

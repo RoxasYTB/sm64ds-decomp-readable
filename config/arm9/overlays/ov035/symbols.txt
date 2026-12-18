@@ -16,17 +16,17 @@ _ZN16daObjCtMecha11_c6RenderEv kind:function(arm,size=0x28) addr:0x02111934
 _ZN16daObjCtMecha11_c8BehaviorEv kind:function(arm,size=0x13c) addr:0x0211195c
 _ZN16daObjCtMecha11_c13InitResourcesEv kind:function(arm,size=0x100) addr:0x02111a98
 _Z26daObjCtMecha11_c_classInitv kind:function(arm,size=0x38) addr:0x02111b98
-data_ov035_02111bd0 kind:data(any) addr:0x02111bd0
-data_ov035_02111bd4 kind:data(any) addr:0x02111bd4
-data_ov035_02111bd8 kind:data(any) addr:0x02111bd8
-data_ov035_02111bdc kind:data(any) addr:0x02111bdc
-data_ov035_02111be0 kind:data(any) addr:0x02111be0
-data_ov035_02111bfc kind:data(any) addr:0x02111bfc
-data_ov035_02111c18 kind:data(any) addr:0x02111c18
+sCtMecha04STextureAnimKeyRotations kind:data(any) addr:0x02111bd0
+sCtMecha04LTextureAnimKeyRotations kind:data(any) addr:0x02111bd4
+sCtMecha04STextureAnimKeyScales kind:data(any) addr:0x02111bd8
+sCtMecha04LTextureAnimKeyScales kind:data(any) addr:0x02111bdc
+sCtMecha04STextureAnimMaterials kind:data(any) addr:0x02111be0
+sCtMecha04LTextureAnimMaterials kind:data(any) addr:0x02111bfc
+sCtMecha04STextureAnimKeyTranslations kind:data(any) addr:0x02111c18
 data_ov035_02111c20 kind:data(any) addr:0x02111c20 ambiguous
 data_ov035_02111c54 kind:data(any) addr:0x02111c54 ambiguous
 data_ov035_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
-data_ov035_02111d84 kind:data(any) addr:0x02111d84
+sCtMecha04LTextureAnimKeyTranslations kind:data(any) addr:0x02111d84
 sTTC2DRotatorSpeeds kind:data(any) addr:0x02111ef0
 sCtMecha10StepTimers kind:data(any) addr:0x02111ef4
 __sinit_d_a_obj_ct_mecha10.cpp kind:function(arm,size=0xbc) addr:0x02111f04
@@ -39,25 +39,25 @@ sClockTowerStarCamera kind:data(any) addr:0x02112048
 sClockTowerObjTable kind:data(any) addr:0x0211204c
 sClockTowerArea0ObjTable kind:data(any) addr:0x02112054
 sClockTowerFog kind:data(any) addr:0x0211205c
-data_ov035_02112064 kind:data(any) addr:0x02112064
+sCtMecha04ConveyorMaterialName kind:data(any) addr:0x02112064
 sClockTowerAreas kind:data(any) addr:0x02112070
 sClockTowerArea0Star6Objects kind:data(any) addr:0x0211207c
-data_ov035_0211208c kind:data(any) addr:0x0211208c ambiguous
-data_ov035_021120a4 kind:data(any) addr:0x021120a4 ambiguous
+sCtMecha04LTextureAnimation kind:data(any) addr:0x0211208c ambiguous
+sCtMecha04STextureAnimation kind:data(any) addr:0x021120a4 ambiguous
 sClockTowerLevelInfo kind:data(any) addr:0x021120bc ambiguous
-data_ov035_021120d8 kind:data(any) addr:0x021120d8 ambiguous
-data_ov035_021120f8 kind:data(any) addr:0x021120f8 ambiguous
+sCtMechaObj04lClpsBlock kind:data(any) addr:0x021120d8 ambiguous
+sCtMechaObj06ClpsBlock kind:data(any) addr:0x021120f8 ambiguous
 data_ov035_02112104 kind:data(any) addr:0x02112104 ambiguous
 sObjCtMecha09Clps kind:data(any) addr:0x02112118 ambiguous
-data_ov035_02112138 kind:data(any) addr:0x02112138 ambiguous
-data_ov035_02112158 kind:data(any) addr:0x02112158 ambiguous
-data_ov035_02112178 kind:data(any) addr:0x02112178 ambiguous
+sCtMechaObj01ClpsBlock kind:data(any) addr:0x02112138 ambiguous
+sCtMechaObj07ClpsBlock kind:data(any) addr:0x02112158 ambiguous
+sCtMechaObj02ClpsBlock kind:data(any) addr:0x02112178 ambiguous
 sObjCtMecha03Clps kind:data(any) addr:0x02112198 ambiguous
 sObjCtMecha08Clps kind:data(any) addr:0x021121b8 ambiguous
 data_ov035_021121c0 kind:data(any) addr:0x021121c0 ambiguous
 sObjCtMecha10Clps kind:data(any) addr:0x021121d8
 data_ov035_021121dc kind:data(any) addr:0x021121dc ambiguous
-data_ov035_021121f8 kind:data(any) addr:0x021121f8 ambiguous
+sCtMechaObj04sClpsBlock kind:data(any) addr:0x021121f8 ambiguous
 sClockTowerArea0ObjSubTables kind:data(any) addr:0x02112218
 sObjCtMecha11Clps kind:data(any) addr:0x02112238
 sObjCtMecha05Clps kind:data(any) addr:0x02112258 ambiguous

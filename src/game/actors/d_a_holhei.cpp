@@ -49,7 +49,7 @@ struct HolheiState {
     HolheiStateFn update; /* 0x8 */
 };
 
-extern void func_02012694(unsigned int a, const Vector3 *p);
+extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern int gLevelMinY;
 extern dCamera_c *gCamera;
 extern "C" int Math_Function_0203b14c(void *, int, int, int, int);
@@ -539,7 +539,7 @@ int daHolhei_c::St_Thrown_Init() {
     mSpeed.y = 0x3c000;
     mHorzSpeed = 0xa000;
     mTerminalVelocity = -0x64000;
-    func_02012694(0xf7, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0xf7, &mCamSpacePos);
     mFlags = 0;
     return 1;
 }
@@ -554,7 +554,7 @@ int daHolhei_c::St_Thrown_Main() {
     if (mMeshClsn.IsOnGround() != 0) {
         TriplePoofDust();
         KillAndTrackInDeathTable();
-        func_02012694(0x125, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x125, &mCamSpacePos);
         gCamera->ShakeFromPoint(&mPos, 0x7d0000);
         v[0].x = mPos.x;
         v[0].y = mPos.y;
@@ -613,7 +613,7 @@ int daHolhei_c::St_Throw_Main() {
     if (mHeld != 0 && mModel.WillHitFrame(0x14)) {
         (mHeld)->BeThrown(0x28000, 0x50000, mAngle.y);
         mHeld = 0;
-        func_02012694(0x126, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x126, &mCamSpacePos);
     }
     if (mModel.Finished()) {
         mdCc_c.flags &= ~2;
@@ -639,7 +639,7 @@ void daHolhei_c::HandleCylinderHit() {
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *(daPly_c *)a, 0);
-        func_02012694(0x125, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x125, &mCamSpacePos);
         return;
     }
 

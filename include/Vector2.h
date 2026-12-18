@@ -55,7 +55,7 @@ typedef struct Vector2 {
 #ifdef __cplusplus
 /* Between SetNormalized and Cross in src/Vector2.cpp; its first argument is
    unused (dScMgSmartball_c passes a Vector2 anyway) and a and b are int[2]. */
-int func_0203d4d0(void *, int *, int *);
+int Vector2_CrossProduct(void *, int *, int *);
 
 typedef char Vector2_size_must_be_0x8[sizeof(Vector2) == 8 ? 1 : -1];
 #endif

@@ -1018,9 +1018,9 @@
       "source": "0x02134c50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov008_02111244",
+      "symbol": "sHsUpdownLiftClpsBlock",
       "addend": 0,
-      "target_module": "overlays(8,11,28,37,38,40,41,42,46,48,49,50,51,53,54,57,59)",
+      "target_module": "ov040",
       "target_address": "0x02111244"
     }
   ]

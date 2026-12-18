@@ -42,6 +42,6 @@ unsigned short gHeldKeysHistory[32];
 WatchdogAlarm gWatchdog;
 
 /* The OSThread AsyncJob_IsDone runs the card/IRQ work on, laid out after this
-   file's own .bss (data_0209d528..data_0209d5b8). One object so the thread
+   file's own .bss (data_0209d528..gAsyncJobThread). One object so the thread
    structure's configured interior labels keep their addresses. */
-u8 data_0209d5b8[0x94];
+u8 gAsyncJobThread[0x94];

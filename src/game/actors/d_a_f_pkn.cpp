@@ -71,7 +71,7 @@ enum {
     HIT_DAMAGE = 0x66ff0          /* every hit kind that defeats the plant */
 };
 
-/* Sound ids for PlayBank3SoundAt / func_02012694 (bank-3 veneers that play an
+/* Sound ids for PlayBank3SoundAt / PlayBank3SoundAtPosition (bank-3 veneers that play an
    id at the actor's camera-space position) and Sound::PlayBank0. Named by
    where they are played; the sounds themselves are not identified. */
 enum {
@@ -93,7 +93,7 @@ enum {
 /* daPkn_c::EnterLunge, declared on the class's own header: hands the
    spawned PAKUN the grow-in frame. */
 
-void func_02012694(u32 id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 int IsStarCollectedInCurLevel(s32 flag);
 void SetStarMarker(int i, dActor_c *self, int v);
 
@@ -259,7 +259,7 @@ void daFPkn_c::CheckClsnHits()
     if (hitBits != 0) {
         cmp = (actorID == ACTOR_FIREPAKUN);
         if (cmp != 0)
-            func_02012694(SND_HIT, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_HIT, &mCamSpacePos);
         else
             Sound::PlayBank0(SND_HIT_S, mCamSpacePos);
     activate_path:
@@ -286,7 +286,7 @@ void daFPkn_c::CheckClsnHits()
         if (hitter == 0)
             goto second;
         ((daPly_c *)hitter)->IncMegaKillCount();
-        func_02012694(SND_MEGA_KILL, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_MEGA_KILL, &mCamSpacePos);
         goto second;
     }
 
@@ -334,11 +334,11 @@ second:
     if (hitBits != 0) {
         if ((hitBits & HIT_MEGA_CHARACTER) != 0) {
             ((daPly_c *)hitter)->IncMegaKillCount();
-            func_02012694(SND_MEGA_KILL, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_MEGA_KILL, &mCamSpacePos);
         } else {
             cmp = (actorID == ACTOR_FIREPAKUN);
             if (cmp != 0)
-                func_02012694(SND_HIT, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SND_HIT, &mCamSpacePos);
             else
                 Sound::PlayBank0(SND_HIT_S, mCamSpacePos);
         }
@@ -471,7 +471,7 @@ void daFPkn_c::StateWait()
         mSpinCount--;
         if (mSpinCount != 0)
             return;
-        func_02012694(SND_SPUN_DOWN, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_SPUN_DOWN, &mCamSpacePos);
         mParticleHandle2 = 0;
         mParticleHandle1 = mParticleHandle2;
         return;

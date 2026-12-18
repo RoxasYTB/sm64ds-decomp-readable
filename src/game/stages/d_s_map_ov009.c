@@ -38,9 +38,9 @@ extern BTA_File sMainCastleArea0TexAnim;
 extern BTA_File sObjMcWaterTexAnim;
 extern LevelRec sMainCastleLevelInfo;
 extern CLPS_Block sObjMcMetalnetClps;
-extern CLPS_Block data_ov009_02112c18;
+extern CLPS_Block sMcDodaiClpsBlock;
 extern CLPS_Block sObjMcWaterClps;
-extern CLPS_Block data_ov009_02112c58;
+extern CLPS_Block sMcHazadClpsBlock;
 extern DoorEntry sMainCastleDoors[3];
 extern ObjSubTable sMainCastleArea0ObjSubTables[6];
 extern ExitEntry sMainCastleStar1Exits[4];
@@ -151,7 +151,7 @@ LevelRec sMainCastleLevelInfo = {(struct CLPS_Block *)&sMainCastleClps,
                                 0x0640,
                                 0x0000001f};
 
-CLPS_Block data_ov009_02112c18 = {
+CLPS_Block sMcDodaiClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -165,7 +165,7 @@ CLPS_Block sObjMcWaterClps = {
     {{0x00000fe0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov009_02112c58 = {
+CLPS_Block sMcHazadClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

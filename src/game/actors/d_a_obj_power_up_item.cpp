@@ -91,7 +91,7 @@ extern dCamera_c *gCamera;
 extern ModelFile gPFlowerCloseModelFile;
 extern ModelFile gPFlowerOpenModelFile;
 }
-extern void func_02012694(unsigned int id, const Vector3 *v);
+extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
 
 daObjPowerUpItem_c::~daObjPowerUpItem_c()
 {
@@ -184,7 +184,7 @@ void daObjPowerUpItem_c::BeginOpening()
     pos.y = y;
     pos.z = z;
     Particle::System::NewSimple(kPtclPowerFlowerOpen, pos.x, pos.y, pos.z);
-    func_02012694(0x7d, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x7d, &mCamSpacePos);
     mEffectHandle = 0;
     mAngle.y = gCamera->mAngleY;
     mWobbleTimer = 27;
@@ -264,7 +264,7 @@ void daObjPowerUpItem_c::StateLaunched()
  * (0xd000). */
 void daObjPowerUpItem_c::BeginLaunched()
 {
-    func_02012694(0x7c, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x7c, &mCamSpacePos);
     mEffectHandle = 0;
     mVertAccel = 0xfffff998;
     mTerminalVelocity = -0xf000;

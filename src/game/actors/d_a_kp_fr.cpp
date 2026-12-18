@@ -189,7 +189,7 @@ void daKpFr_c::FollowGround(dBgCh_Actr *clsn) {
         PutOut();
 }
 
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 void daKpFr_c::BurnTouchedPlayer(){
   dActor_c* found;
@@ -214,7 +214,7 @@ void daKpFr_c::BurnTouchedPlayer(){
 
 void daKpFr_c::PutOut()
 {
-    func_02012694(0x166, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
     SmallPoofDust();
     MarkForDestruction();
 }

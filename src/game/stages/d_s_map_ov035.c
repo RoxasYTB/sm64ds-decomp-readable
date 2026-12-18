@@ -18,36 +18,36 @@ enum {
 
 /* Definition order is what makes the compiler's size sort match address order. */
 
-extern const u16 data_ov035_02111bd0[2];
-extern const u16 data_ov035_02111bd4[2];
-extern const fx32 data_ov035_02111bd8[1];
-extern const fx32 data_ov035_02111bdc[1];
-extern const BTAMaterialRecord data_ov035_02111be0[1];
-extern const BTAMaterialRecord data_ov035_02111bfc[1];
-extern const fx32 data_ov035_02111c18[91];
-extern const fx32 data_ov035_02111d84[91];
+extern const u16 sCtMecha04STextureAnimKeyRotations[2];
+extern const u16 sCtMecha04LTextureAnimKeyRotations[2];
+extern const fx32 sCtMecha04STextureAnimKeyScales[1];
+extern const fx32 sCtMecha04LTextureAnimKeyScales[1];
+extern const BTAMaterialRecord sCtMecha04STextureAnimMaterials[1];
+extern const BTAMaterialRecord sCtMecha04LTextureAnimMaterials[1];
+extern const fx32 sCtMecha04STextureAnimKeyTranslations[91];
+extern const fx32 sCtMecha04LTextureAnimKeyTranslations[91];
 extern u16 sClockTowerMinimapScales[1];
 extern u16 sClockTowerMinimapTiles[1];
 extern u32 sClockTowerStarCamera[1];
 extern ObjTable sClockTowerObjTable;
 extern ObjTable sClockTowerArea0ObjTable;
 extern FogEntry sClockTowerFog;
-extern char data_ov035_02112064[12];
+extern char sCtMecha04ConveyorMaterialName[12];
 extern Area sClockTowerAreas;
 extern StandardEntry sClockTowerArea0Star6Objects[1];
-extern BTA_File data_ov035_0211208c;
-extern BTA_File data_ov035_021120a4;
+extern BTA_File sCtMecha04LTextureAnimation;
+extern BTA_File sCtMecha04STextureAnimation;
 extern LevelRec sClockTowerLevelInfo;
-extern CLPS_Block data_ov035_021120d8;
-extern CLPS_Block data_ov035_021120f8;
+extern CLPS_Block sCtMechaObj04lClpsBlock;
+extern CLPS_Block sCtMechaObj06ClpsBlock;
 extern CLPS_Block sObjCtMecha09Clps;
-extern CLPS_Block data_ov035_02112138;
-extern CLPS_Block data_ov035_02112158;
-extern CLPS_Block data_ov035_02112178;
+extern CLPS_Block sCtMechaObj01ClpsBlock;
+extern CLPS_Block sCtMechaObj07ClpsBlock;
+extern CLPS_Block sCtMechaObj02ClpsBlock;
 extern CLPS_Block sObjCtMecha03Clps;
 extern CLPS_Block sObjCtMecha08Clps;
 extern CLPS_Block sObjCtMecha10Clps;
-extern CLPS_Block data_ov035_021121f8;
+extern CLPS_Block sCtMechaObj04sClpsBlock;
 extern ObjSubTable sClockTowerArea0ObjSubTables[4];
 extern CLPS_Block sObjCtMecha11Clps;
 extern CLPS_Block sObjCtMecha05Clps;
@@ -59,33 +59,33 @@ extern CLPS_Block128 sClockTowerClps;
 extern SimpleEntry sClockTowerArea0SimpleObjects[31];
 extern StandardEntry sClockTowerArea0Objects[90];
 
-const u16 data_ov035_02111bd4[2] = {0x0000, 0x0000};
+const u16 sCtMecha04LTextureAnimKeyRotations[2] = {0x0000, 0x0000};
 
-const fx32 data_ov035_02111bd8[1] = {0x00001000};
+const fx32 sCtMecha04STextureAnimKeyScales[1] = {0x00001000};
 
-const fx32 data_ov035_02111bdc[1] = {0x00001000};
+const fx32 sCtMecha04LTextureAnimKeyScales[1] = {0x00001000};
 
-const u16 data_ov035_02111bd0[2] = {0x0000, 0x0000};
+const u16 sCtMecha04STextureAnimKeyRotations[2] = {0x0000, 0x0000};
 
-const BTAMaterialRecord data_ov035_02111be0[1] = {{0xffff,
+const BTAMaterialRecord sCtMecha04STextureAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov035_02112064,
+                                                   (char *)&sCtMecha04ConveyorMaterialName,
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x0001, 0x0000}}};
 
-const BTAMaterialRecord data_ov035_02111bfc[1] = {{0xffff,
+const BTAMaterialRecord sCtMecha04LTextureAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov035_02112064,
+                                                   (char *)&sCtMecha04ConveyorMaterialName,
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x0001, 0x0000}}};
 
-const fx32 data_ov035_02111c18[91] = {
+const fx32 sCtMecha04STextureAnimKeyTranslations[91] = {
     0x00000000, 0xffffff4a, 0xfffffe94, 0xfffffdde, 0xfffffd28, 0xfffffc72, 0xfffffbbc, 0xfffffb06,
     0xfffffa50, 0xfffff99a, 0xfffff8e4, 0xfffff82e, 0xfffff777, 0xfffff6c1, 0xfffff60b, 0xfffff555,
     0xfffff49f, 0xfffff3e9, 0xfffff333, 0xfffff27d, 0xfffff1c7, 0xfffff111, 0xfffff05b, 0xffffefa5,
@@ -99,7 +99,7 @@ const fx32 data_ov035_02111c18[91] = {
     0xffffc71c, 0xffffc666, 0xffffc5b0, 0xffffc4fa, 0xffffc444, 0xffffc38e, 0xffffc2d8, 0xffffc222,
     0xffffc16c, 0xffffc0b6, 0xffffc000};
 
-const fx32 data_ov035_02111d84[91] = {
+const fx32 sCtMecha04LTextureAnimKeyTranslations[91] = {
     0x00000000, 0xffffff4a, 0xfffffe94, 0xfffffdde, 0xfffffd28, 0xfffffc72, 0xfffffbbc, 0xfffffb06,
     0xfffffa50, 0xfffff99a, 0xfffff8e4, 0xfffff82e, 0xfffff777, 0xfffff6c1, 0xfffff60b, 0xfffff555,
     0xfffff49f, 0xfffff3e9, 0xfffff333, 0xfffff27d, 0xfffff1c7, 0xfffff111, 0xfffff05b, 0xffffefa5,
@@ -132,29 +132,29 @@ ObjTable sClockTowerArea0ObjTable = {0x0004, {0x00, 0x00}, &sClockTowerArea0ObjS
 Area sClockTowerAreas = {
     (struct ObjTable *)&sClockTowerArea0ObjTable, 0x0000, 0x00, {0x00, 0x40, 0x1f}};
 
-char data_ov035_02112064[12] = "mecha_conv";
+char sCtMecha04ConveyorMaterialName[12] = "mecha_conv";
 
 StandardEntry sClockTowerArea0Star6Objects[1] = {
     {0x0014, 0x05dc, (s16)0xed9a, 0x04b0, 0x0003, (s16)0xa000, 0x0000, 0xffff},
 };
 
-BTA_File data_ov035_0211208c = {0x005b,
+BTA_File sCtMecha04LTextureAnimation = {0x005b,
                                 0,
-                                (fx32 *)&data_ov035_02111bdc,
-                                (u16 *)&data_ov035_02111bd4,
-                                (fx32 *)&data_ov035_02111d84,
+                                (fx32 *)&sCtMecha04LTextureAnimKeyScales,
+                                (u16 *)&sCtMecha04LTextureAnimKeyRotations,
+                                (fx32 *)&sCtMecha04LTextureAnimKeyTranslations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov035_02111bfc};
+                                (BTAMaterialRecord *)&sCtMecha04LTextureAnimMaterials};
 
-BTA_File data_ov035_021120a4 = {0x005b,
+BTA_File sCtMecha04STextureAnimation = {0x005b,
                                 0,
-                                (fx32 *)&data_ov035_02111bd8,
-                                (u16 *)&data_ov035_02111bd0,
-                                (fx32 *)&data_ov035_02111c18,
+                                (fx32 *)&sCtMecha04STextureAnimKeyScales,
+                                (u16 *)&sCtMecha04STextureAnimKeyRotations,
+                                (fx32 *)&sCtMecha04STextureAnimKeyTranslations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov035_02111be0};
+                                (BTAMaterialRecord *)&sCtMecha04STextureAnimMaterials};
 
 LevelRec sClockTowerLevelInfo = {(struct CLPS_Block *)&sClockTowerClps,
                                 (struct ObjTable *)&sClockTowerObjTable,
@@ -168,7 +168,7 @@ LevelRec sClockTowerLevelInfo = {(struct CLPS_Block *)&sClockTowerClps,
                                 0x0258,
                                 0x0000000f};
 
-CLPS_Block data_ov035_02112178 = {
+CLPS_Block sCtMechaObj02ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -203,14 +203,14 @@ CLPS_Block sObjCtMecha11Clps = {
     {{0x01000fc0, 0x000000ff}, {0x01001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_021120d8 = {
+CLPS_Block sCtMechaObj04lClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_021120f8 = {
+CLPS_Block sCtMechaObj06ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -224,14 +224,14 @@ CLPS_Block sObjCtMecha09Clps = {
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_02112138 = {
+CLPS_Block sCtMechaObj01ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_02112158 = {
+CLPS_Block sCtMechaObj07ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -245,7 +245,7 @@ CLPS_Block sObjCtMecha03Clps = {
     {{0x00000fc5, 0x000000ff}, {0x01003fc5, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_021121f8 = {
+CLPS_Block sCtMechaObj04sClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

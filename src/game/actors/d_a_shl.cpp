@@ -9,10 +9,10 @@
  * of them and spit it back out sliding, and a sliding shell that hits a
  * wall breaks.
  *
- *     data_ov102_0214ea68  idle     enter daShl_c::St_Idle_Init  tick daShl_c::St_Idle_Main
- *     data_ov102_0214ea48  ridden   enter daShl_c::St_Ridden_Init  tick daShl_c::St_Ridden_Main
- *     data_ov102_0214ea58  held     enter daShl_c::St_Held_Init  tick daShl_c::St_Held_Main
- *     data_ov102_0214ea78  sliding  enter daShl_c::St_Sliding_Init  tick daShl_c::St_Sliding_Main
+ *     sShellIdleState  idle     enter daShl_c::St_Idle_Init  tick daShl_c::St_Idle_Main
+ *     sShellRiddenState  ridden   enter daShl_c::St_Ridden_Init  tick daShl_c::St_Ridden_Main
+ *     sShellHeldState  held     enter daShl_c::St_Held_Init  tick daShl_c::St_Held_Main
+ *     sShellSlidingState  sliding  enter daShl_c::St_Sliding_Init  tick daShl_c::St_Sliding_Main
  *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
  * section per function in the reverse of source order.
@@ -22,7 +22,7 @@
  *   handles; it and the four state records (.bss) are defined here.
  *
  * deslop leftovers:
- * - UpdateKillByWallOrGround, func_ov002_020cc16c and PlayLandingSound are other
+ * - UpdateKillByWallOrGround, daPly_c::StartShellRide and PlayLandingSound are other
  *   TUs' helpers and stay free externs.
  * - daShl_c_classInit stays a free factory and the destructor stays
  *   inline (D1-then-D0 cartridge order).
@@ -55,10 +55,10 @@ struct ShlStateEnd {
 extern "C" {
 
 /* -- the four state records (.bss, defined below) and the ov002 shell model handles -- */
-extern ShlState data_ov102_0214ea48;
-extern ShlState data_ov102_0214ea58;
-extern ShlState data_ov102_0214ea68;
-extern ShlStateEnd data_ov102_0214ea78;
+extern ShlState sShellRiddenState;
+extern ShlState sShellHeldState;
+extern ShlState sShellIdleState;
+extern ShlStateEnd sShellSlidingState;
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gShellRedModelFile;
 extern SharedFilePtr *const sShlModelFiles[2] = {
@@ -105,7 +105,7 @@ s32 daShl_c::InitResources()
     mCarrier = 0;
     mMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
     mMeshClsn.StartDetectingWater();
-    SetState(&data_ov102_0214ea68);
+    SetState(&sShellIdleState);
     mParticleHandle_3d4 = 0;
     mParticleHandle_3d0 = mParticleHandle_3d4;
     mParticleHandle_3cc = mParticleHandle_3d0;
@@ -124,7 +124,7 @@ s32 daShl_c::Behavior()
     if (UpdateYoshiEat(mMeshClsn) != 0) {
         if (mEatenByYoshi != 0) {
             mSpawnAngleY = mPrevAngle.y;
-            SetState(&data_ov102_0214ea78.rec);
+            SetState(&sShellSlidingState.rec);
             mFlags &= ~0x80000u;
             mEatenByYoshi = 0;
         }
@@ -135,7 +135,7 @@ s32 daShl_c::Behavior()
 
     /* The despawn countdown only runs while idle; any other state resets it,
        so a shell that is picked back up stops expiring. */
-    if (mDespawnTimer != 0 && mState == &data_ov102_0214ea68) {
+    if (mDespawnTimer != 0 && mState == &sShellIdleState) {
         if (DecIfAbove0_Byte(&mDespawnTimer) == 0) {
             MarkForDestruction();
             return 1;
@@ -165,19 +165,19 @@ s32 daShl_c::Behavior()
         if (mMeshClsn.IsOnGround() != 0 || mMeshClsn.IsOnWall() != 0) {
             /* Hitting a wall while spat out breaks the shell. */
             if (mMeshClsn.IsOnWall() != 0) {
-                if (mState == &data_ov102_0214ea78.rec) {
+                if (mState == &sShellSlidingState.rec) {
                     PoofDust();
                     MarkForDestruction();
                     return 0;
                 }
             }
             if (mMeshClsn.IsOnGround() != 0) {
-                if (mState == &data_ov102_0214ea68) {
+                if (mState == &sShellIdleState) {
                     mVertAccel = 0;
                     mSpeed.y = 0;
                 }
-                if (mState != &data_ov102_0214ea48 &&
-                    mState != &data_ov102_0214ea58)
+                if (mState != &sShellRiddenState &&
+                    mState != &sShellHeldState)
                     VanishOnWater();
             }
         }
@@ -187,7 +187,7 @@ s32 daShl_c::Behavior()
         UpdateRideTrail();
     UpdateModelAndShadow();
     mdCc_c.Clear();
-    if (mState != &data_ov102_0214ea48)
+    if (mState != &sShellRiddenState)
         mdCc_c.Update();
     return 1;
 }
@@ -314,17 +314,17 @@ int daShl_c::OnJumpedOn(dActor_c *player) {
     if (mCarrier != 0)
         return 0;
     mCarrier = static_cast<daPly_c *>(player);
-    if (mState != &data_ov102_0214ea48)
-        SetState(&data_ov102_0214ea48);
+    if (mState != &sShellRiddenState)
+        SetState(&sShellRiddenState);
     return 1;
 }
 
 /* Kicked: take the kicker's heading and switch to the sliding state. */
 int daShl_c::OnKicked(dActor_c *kicker) {
-    if (mState == &data_ov102_0214ea78.rec)
+    if (mState == &sShellSlidingState.rec)
         return 0;
     mSpawnAngleY = kicker->mAngle.y;
-    SetState(&data_ov102_0214ea78.rec);
+    SetState(&sShellSlidingState.rec);
     return 1;
 }
 
@@ -392,14 +392,14 @@ void daShl_c::HandlePlayerTouch() {
     }
 
     if (mVariant != 0) {
-        if (mState != &data_ov102_0214ea68)
+        if (mState != &sShellIdleState)
             return;
         if (!(hit & 0x1000))
             return;
         if (player->TryGrab(*this) == 0)
             return;
         mCarrier = player;
-        SetState(&data_ov102_0214ea58);
+        SetState(&sShellHeldState);
         return;
     }
 
@@ -410,7 +410,7 @@ void daShl_c::HandlePlayerTouch() {
             OnKicked(player);
             return;
         }
-        if (mState != &data_ov102_0214ea78.rec)
+        if (mState != &sShellSlidingState.rec)
             return;
         v1.x = mPos.x;
         v1.y = mPos.y;
@@ -419,7 +419,7 @@ void daShl_c::HandlePlayerTouch() {
         return;
     }
 
-    if (mState == &data_ov102_0214ea78.rec) {
+    if (mState == &sShellSlidingState.rec) {
         v2.x = mPos.x;
         v2.y = mPos.y;
         v2.z = mPos.z;
@@ -427,7 +427,7 @@ void daShl_c::HandlePlayerTouch() {
         return;
     }
 
-    if (mState != &data_ov102_0214ea68)
+    if (mState != &sShellIdleState)
         return;
     if (hit & 0x26fe0)
         return;
@@ -444,7 +444,7 @@ void daShl_c::HandlePlayerTouch() {
 void daShl_c::UpdateRideTrail() {
     Vector3 trail = mPos;
 
-    if (mState == &data_ov102_0214ea48 && mCarrier != 0 && mCarrier->mIsAirborne == 0) {
+    if (mState == &sShellRiddenState && mCarrier != 0 && mCarrier->mIsAirborne == 0) {
         dBgCh_Gnd ground;
         ground.StartDetectingWater();
         Vector3 probe(mPos.x, mPos.y + 0x32000, mPos.z);
@@ -532,18 +532,18 @@ void daShl_c::VanishOnWater() {
 
 /* Source order is the retail copy order. Each field is an 8-byte
    {function, 0} descriptor; __sinit_d_a_shl.cpp copies them in. */
-extern "C" ShlState data_ov102_0214ea68 = {
+extern "C" ShlState sShellIdleState = {
     &daShl_c::St_Idle_Init,
     &daShl_c::St_Idle_Main,
 };
-extern "C" ShlStateEnd data_ov102_0214ea78 = {
+extern "C" ShlStateEnd sShellSlidingState = {
     {&daShl_c::St_Sliding_Init, &daShl_c::St_Sliding_Main},
 };
-extern "C" ShlState data_ov102_0214ea48 = {
+extern "C" ShlState sShellRiddenState = {
     &daShl_c::St_Ridden_Init,
     &daShl_c::St_Ridden_Main,
 };
-extern "C" ShlState data_ov102_0214ea58 = {
+extern "C" ShlState sShellHeldState = {
     &daShl_c::St_Held_Init,
     &daShl_c::St_Held_Main,
 };

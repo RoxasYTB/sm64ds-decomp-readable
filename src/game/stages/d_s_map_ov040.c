@@ -29,7 +29,7 @@ extern ExitEntry sHorisokoExits[1];
 extern ObjSubTable sHorisokoArea0ObjSubTables[2];
 extern PathNode sHorisokoPathNodes[4];
 extern LevelRec sHorisokoLevelInfo;
-extern CLPS_Block data_ov040_02111244;
+extern CLPS_Block sHsUpdownLiftClpsBlock;
 extern ViewEntry sHorisokoViews[3];
 extern StandardEntry sHorisokoEntrances[4];
 extern ObjSubTable sHorisokoObjSubTables[8];
@@ -80,7 +80,7 @@ LevelRec sHorisokoLevelInfo = {(struct CLPS_Block *)&sHorisokoClps,
                                 0x0578,
                                 0x0000000f};
 
-CLPS_Block data_ov040_02111244 = {
+CLPS_Block sHsUpdownLiftClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

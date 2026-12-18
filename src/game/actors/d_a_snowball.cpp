@@ -24,7 +24,7 @@
  * - The file-scope record sSnowballState is what the compiler's
  *   __sinit_d_a_snowball.cpp copies the two pointer-to-member descriptors
  *   into.
- * - func_02012694's sound id 0x3c and the particle id 0x11c are bare numbers;
+ * - PlayBank3SoundAtPosition's sound id 0x3c and the particle id 0x11c are bare numbers;
  *   the SND3_/PTCL_ enum names only say where they are used.
  * - The hit-flag bits (0x10, 0x40000) follow dCc_c's best-effort table and are
  *   named by value here for that reason.
@@ -49,7 +49,7 @@ extern daSnowball_StateRec sSnowballState;
 
 /* local extern: no shared header declares these. */
 
-void func_02012694(unsigned int a0, const Vector3 *a1);
+void PlayBank3SoundAtPosition(unsigned int a0, const Vector3 *a1);
 
 /* The key function. D1 stores the vtable, destroys the members in reverse
  * declaration order, then runs dEnemyBase_c::~dEnemyBase_c; D0 does the
@@ -68,7 +68,7 @@ enum { ACTOR_ID_PLAYER = 191 };
  * burst below. Only the number is known here. */
 enum { PTCL_SNOWBALL_BURST = 0x11c };
 
-/* Sound id handed to func_02012694, the bank-3 wrapper (it calls
+/* Sound id handed to PlayBank3SoundAtPosition, the bank-3 wrapper (it calls
  * Sound::Play(3, id, pos)). Played at the camera-space position (mCamSpacePos)
  * on two of the four burst paths: timer expiry or mesh-collision ground in the
  * update helper, and after daPly_c::Hurt in the contact handler. The two
@@ -136,7 +136,7 @@ void daSnowball_c::HandleContact() {
                 pos.y = mPos.y;
                 pos.z = mPos.z;
                 player->Hurt(pos, 1, 0xc000, 1, 0, 1);
-                func_02012694(SND3_SNOWBALL_BURST, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SND3_SNOWBALL_BURST, &mCamSpacePos);
                 Particle::System::NewSimple(PTCL_SNOWBALL_BURST, mPos.x, mPos.y, mPos.z);
                 MarkForDestruction();
                 return;
@@ -167,7 +167,7 @@ int daSnowball_c::State0() {
         }
     }
     if (this->mStateTimer == 0 || mWithMeshClsn.IsOnGround() != 0) {
-        func_02012694(SND3_SNOWBALL_BURST, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(SND3_SNOWBALL_BURST, &this->mCamSpacePos);
         Particle::System::NewSimple(PTCL_SNOWBALL_BURST, this->mPos.x, this->mPos.y, this->mPos.z);
         MarkForDestruction();
     }

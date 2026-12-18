@@ -280,28 +280,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov102_0214ea48",
+      "symbol": "sShellRiddenState",
       "address": "0x0214ea48",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "ridden state record; the initializer copies its two descriptors into it"
     },
     {
-      "symbol": "data_ov102_0214ea58",
+      "symbol": "sShellHeldState",
       "address": "0x0214ea58",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "held state record; the initializer copies its two descriptors into it"
     },
     {
-      "symbol": "data_ov102_0214ea68",
+      "symbol": "sShellIdleState",
       "address": "0x0214ea68",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "idle state record; the initializer copies its two descriptors into it"
     },
     {
-      "symbol": "data_ov102_0214ea78",
+      "symbol": "sShellSlidingState",
       "address": "0x0214ea78",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -783,7 +783,7 @@
       "source": "0x0214e090",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214ea68",
+      "symbol": "sShellIdleState",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214ea68"
@@ -793,7 +793,7 @@
       "source": "0x0214e094",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214ea78",
+      "symbol": "sShellSlidingState",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214ea78"
@@ -803,7 +803,7 @@
       "source": "0x0214e098",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214ea48",
+      "symbol": "sShellRiddenState",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214ea48"
@@ -813,7 +813,7 @@
       "source": "0x0214e09c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214ea58",
+      "symbol": "sShellHeldState",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214ea58"

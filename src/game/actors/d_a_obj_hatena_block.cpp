@@ -80,7 +80,7 @@
  *   FX_SinCosTable_ -- NitroSDK's sin/cos table; the bounce squash indexes it
  *     by mBounceAng.
  *   gSaveBlock, gGameMode, gCurrentSublevel, gWaterHeight, gCamera,
- *     gActorRng, data_020a0edc -- arm9 globals.
+ *     gActorRng, gZeroRotation -- arm9 globals.
  *
  * deslop leftovers:
  * - GetPrizeSpawnPos stays free: it writes the prize point into a
@@ -167,7 +167,7 @@ extern signed char gCurrentSublevel;
 extern int gWaterHeight;
 extern unsigned char gGameMode;
 extern dCamera_c *gCamera;
-extern char data_020a0edc[];
+extern char gZeroRotation[];
 
 /* The ov002 model-file handles (src/ov002_handles.cpp defines all of them). */
 extern ModelFile gLuigiCapModelFile;
@@ -956,7 +956,7 @@ void daObjHatenaBlock_c::SpawnPrizeShell() {
 }
 
 /* FEATHER prize: spawns a FEATHER at the prize point with rotation taken
-   from the three u16 words at data_020a0edc, except Y: the block's own
+   from the three u16 words at gZeroRotation, except Y: the block's own
    mAngle.y when gGameMode (CURRENT_GAMEMODE) is 1, else the camera's
    mAngle.y + 0x4000. */
 void daObjHatenaBlock_c::SpawnPrizeFeather() {
@@ -965,9 +965,9 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
     GetPrizeSpawnPos(&pos, this);
     /* Raw: as Vector3_16 the three loads become ldrsh where the ROM has ldrh
        (copy and field-wise both, measured 2026-11-14). */
-    rot.x = *(u16 *)(data_020a0edc);
-    rot.y = *(u16 *)(data_020a0edc + 2);
-    rot.z = *(u16 *)(data_020a0edc + 4);
+    rot.x = *(u16 *)(gZeroRotation);
+    rot.y = *(u16 *)(gZeroRotation + 2);
+    rot.z = *(u16 *)(gZeroRotation + 4);
     if (IsVsMode()) {
         rot.y = mAngle.y;
     } else {

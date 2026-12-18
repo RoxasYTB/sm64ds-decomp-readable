@@ -119,7 +119,7 @@ extern u8 gShowTouchScreenArrows;
 extern unsigned int gNextActorUpdateMask;
 extern CLPS_Block gTatefudaClps;
 }
-extern void func_02012694(unsigned int a, const Vector3 *b);
+extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 
 /* -------------------------------------------------------------------------- */
 /* recovered: vtable identified, globals resolved, declarations from a shared header */
@@ -841,7 +841,7 @@ void daObjTatefuda_c::Kill()
  * dActor_c's own field pair (include/dActor_c.h, 0x08e/0x094). */
 void daObjTatefuda_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
-    func_02012694(0x1d, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
     KillByMegaChar(player);
     mAngle.y = mPrevAngle.y;
 }

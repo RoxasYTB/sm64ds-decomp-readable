@@ -391,7 +391,7 @@
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_0214491c copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_02148204",
+      "symbol": "gDoorVariantTable",
       "address": "0x02148204",
       "size": "0x130",
       "binding": "STB_GLOBAL",
@@ -760,7 +760,7 @@
   "notes": [
     "Thirty-two-function unit 0x021443f4..0x021458d4: D1 and D0 from the out-of-line destructor, the twenty-four helpers in 0x02144468..0x021453d8 (St_CharIntro_Main first, SetState last), CleanupResources, OnPendingDestroy, Render, Behavior, InitResources, and the folded registry factory daDoor_c_classInit as `return new daDoor_c;`.",
     "Written in ROM order under `#pragma defer_codegen off`, which keeps D1 ahead of D0. None of the legacy shards carried a pragma.",
-    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed (SetState's argument types, the int/void* return of func_ov100_02145370, data_0209caa0 as bytes, words or a three-word struct, data_ov100_02148204 as bytes or a 16-byte entry) the TU keeps one spelling and casts at the call sites; every caller reproduces with it. The nine state tables are declared as the int include/decl_common.h gives two of them, and the helpers' daPly_c calls are member calls through include/daPly_c.h.",
+    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed (SetState's argument types, the int/void* return of func_ov100_02145370, data_0209caa0 as bytes, words or a three-word struct, gDoorVariantTable as bytes or a 16-byte entry) the TU keeps one spelling and casts at the call sites; every caller reproduces with it. The nine state tables are declared as the int include/decl_common.h gives two of them, and the helpers' daPly_c calls are member calls through include/daPly_c.h.",
     "Eighteen of the helpers, InitResources and the factory were C sources; they compile as C++ here. Their stack vectors stay a plain three-word struct so they carry no destructor. The six static offsets are function-local Vector3s. InitResources copies the door matrix into both models through a twelve-word array struct (the struct-copy lever of notes/cpp-class-form.md).",
     "InitResources is now the real daDoor_c::InitResources method rather than a C free function taking the object explicitly; the redundant (u32) cast on the param1 shift is still what keeps the offset folded into both accesses.",
     "Fourteen helpers (the St_* members, 0x02144468..0x02144cf8) are the enter/execute members of the door's nine states: pointer-to-member constants at ov100 0x021480d4..0x02148144, copied by the module's static initializer into the 16-byte tables sCharIntroState..sWaitState. SetState stores a state at +0x140 and calls its enter half; Behavior calls the execute half.",

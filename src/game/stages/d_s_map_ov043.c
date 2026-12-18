@@ -33,9 +33,9 @@ extern CLPS_Block sKm1Dorifu1Clps;
 extern CLPS_Block sObjKm1KurumaClps;
 extern CLPS_Block sKm1Dorifu2Clps;
 extern CLPS_Block sObjKm1KurumajikuClps;
-extern CLPS_Block data_ov043_02111be0;
+extern CLPS_Block sKm1DeruClpsBlock;
 extern CLPS_Block sObjKm1UkishimaClps;
-extern CLPS_Block data_ov043_02111c20;
+extern CLPS_Block sKm1ShisoClpsBlock;
 extern CLPS_Block sKm1Dorifu0Clps;
 extern CLPS_Block sKm1Dorifu4Clps;
 extern CLPS_Block sKm1Dorifu3Clps;
@@ -93,7 +93,7 @@ CLPS_Block sObjKm1UkishimaClps = {
     {{0x00000fc0, 0x000000ff}, {0x00002fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov043_02111be0 = {
+CLPS_Block sKm1DeruClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -121,7 +121,7 @@ CLPS_Block sObjKm1KurumajikuClps = {
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov043_02111c20 = {
+CLPS_Block sKm1ShisoClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

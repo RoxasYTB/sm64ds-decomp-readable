@@ -16,8 +16,8 @@
  * dFdColor_c and its bases.
  *
  * DERIVATION. _ZN9dFdWipe_cC1Ev writes four vtables into
- * [this+0x0] in chain order -- data_0208eafc, data_0208eacc,
- * data_0208eb2c, _ZTV9dFdWipe_c -- one per sub-object constructor. The ROM's
+ * [this+0x0] in chain order -- _ZTV8dFader_c, _ZTV15dFdBrightness_c,
+ * _ZTV10dFdColor_c, _ZTV9dFdWipe_c -- one per sub-object constructor. The ROM's
  * __si_class_type_info records say the same: dFdWipe_c's single base is
  * dFdColor_c.
  *

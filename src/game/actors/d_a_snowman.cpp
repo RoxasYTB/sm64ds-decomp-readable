@@ -74,7 +74,7 @@ struct daSnowmanTurnRate {
 extern daSnowmanTurnRate sTurnParams[2];
 extern "C" int AngleDiff(int a, int b);
 /* Sound::Play(3, id, pos) — PlayBank3. This TU calls the wrapper. */
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 /* Cylinder offset (0, 0x1e000, 0): a POD twin, since a Vector3 global
  * would carry its constructor into .bss. */
 struct SnowmanCylinderOffset {
@@ -231,7 +231,7 @@ void daSnowman_c::CheckAttacks() {
         hit = 1;
     }
     if (flags & 0x40000) {
-        func_02012694(0xdb, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0xdb, &this->mCamSpacePos);
         hit = 1;
         SetState(&sMeltState);
     }
@@ -249,7 +249,7 @@ void daSnowman_c::CheckAttacks() {
             vv.y = 0;
             vv.z = 0;
             KillByInvincibleChar(vv, *found, 0);
-            func_02012694(0x1d, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x1d, &this->mCamSpacePos);
             hit = 1;
         }
         if ((flags & 0x40) && found->param1 == 2) {
@@ -391,7 +391,7 @@ int daSnowman_c::StateDeathEnter() {
             this->mSnowballID = 0;
         }
     }
-    func_02012694(0xdb, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0xdb, &this->mCamSpacePos);
     this->mInitAngleY = 0;
     this->mTimer = 0;
     return 1;
@@ -567,7 +567,7 @@ int daSnowman_c::StateRiseFromGroundEnter() {
 
     this->mSpeed.y = 0x3c000;
     this->mVertAccel = -0x4000;
-    func_02012694(0xdc, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0xdc, &this->mCamSpacePos);
     pos.x = this->mHomePos.x;
     pos.y = this->mHomePos.y;
     pos.z = this->mHomePos.z;
@@ -606,7 +606,7 @@ int daSnowman_c::StateHopExecute() {
     int len;
 
     if (this->mWithMeshClsn.IsOnGround()) {
-        func_02012694(0xe5, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0xe5, &this->mCamSpacePos);
         SetState(&sSnowmanWalkState);
         this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, 0x40000000, 0x1000,
                                 0);
@@ -644,7 +644,7 @@ int daSnowman_c::StateWalkExecute() {
             this->mSpeed.y = 0x14000;
             this->mVertAccel = -0x4000;
             this->mStep = 2;
-            func_02012694(0xdd, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0xdd, &this->mCamSpacePos);
         }
 
         PathPtr p;
@@ -657,7 +657,7 @@ int daSnowman_c::StateWalkExecute() {
             int st = this->mStep;
             if (st != 0) {
                 if (st == 1)
-                    func_02012694(0xe5, &this->mCamSpacePos);
+                    PlayBank3SoundAtPosition(0xe5, &this->mCamSpacePos);
                 this->mStep++;
                 if (this->mStep < 0xb)
                     return 1;
@@ -667,7 +667,7 @@ int daSnowman_c::StateWalkExecute() {
             this->mVertAccel = -0x4000;
             this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, 0x40000000,
                                     0x1000, 0);
-            func_02012694(0xdd, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0xdd, &this->mCamSpacePos);
             SetState(&sHopState);
         }
     }
@@ -837,7 +837,7 @@ int daSnowman_c::Behavior()
             mType = 0;
         }
         if (mDeathState == 0 && mDeathSound != 0) {
-            func_02012694(0x166, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
             mDeathSound = 0;
         }
         UpdateModelMatrices();

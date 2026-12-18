@@ -52,19 +52,19 @@
 #define CARD_ALIGN_HI_BIT(n) (((n)) & ~(CARD_ROM_PAGE_SIZE - 1))
 #define CARD_ALIGN_LO_BIT(n) (((n)) & (CARD_ROM_PAGE_SIZE - 1))
 
-/* The ITCM's start address, relocated: the ROM points it at 0x01ff8000,
- * where the symbol table names the first function autoloaded there. */
-extern char func_01ff8000;
+/* The lcf: where the ITCM autoload starts (the ITCM's first byte). The ROM
+ * keeps it as a relocated pointer, so it is a link symbol here too. */
+extern char ITCM_TEXT_START;
 
 /* The card's read state: the installed read function, ROMCTRL, the cached
    page pointer and the page cache itself (CARDRomStat, card_rom.h). */
 CARDRomStat rom_stat;
 
-/* Whether [buf, buf + len) touches the ITCM (it ends) or the
- * DTCM. */
+/* Whether [buf, buf + len) touches the ITCM (from its first byte up to the
+ * start of main RAM) or the DTCM. */
 static inline int CARDi_IsInTcm(u32 buf, u32 len) {
     const u32 d = OS_GetDTCMAddress();
-    return (buf + len > (u32)&func_01ff8000 && buf < 0x2000000) ||
+    return (buf + len > (u32)&ITCM_TEXT_START && buf < HW_MAIN_MEM) ||
            (d < buf + len && d + HW_DTCM_SIZE > buf);
 }
 

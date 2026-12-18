@@ -15,7 +15,7 @@ typedef short s16;
 #include "nitro/fx/fx_cp.h"
 
 extern "C" {
-s32 func_01ffa4bc(s32 a);
+s32 _fflt(s32 a);
 s32 _fls(s32 a, s32 b);
 extern unsigned short gArctanTable[];
 }
@@ -46,7 +46,7 @@ s16 atan2(s32 y, s32 x) {
             else
                 r = 0x8000 - gArctanTable[FX_Div(y, -x) >> 2];
         }
-    } else if (_fls(func_01ffa4bc(x), 0)) {
+    } else if (_fls(_fflt(x), 0)) {
         if (x <= y)
             r = gArctanTable[FX_Div(-y, -x) >> 2] + 0x8000;
         else

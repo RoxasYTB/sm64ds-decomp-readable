@@ -16,7 +16,7 @@
  * section per function in the reverse of source order.
  *
  * What stays, and why:
- * - func_02012694 and Vec3_Add have no shared header, so
+ * - PlayBank3SoundAtPosition and Vec3_Add have no shared header, so
  *   they keep a local extern "C" block. gKillerBodyModelFile / 021282f0 are
  *   the model handles, in overlay data this TU does not own.
  */
@@ -38,7 +38,7 @@ extern ModelFile gKillerBodyModelFile;
 extern ModelFile gKillerFaceModelFile;
 
 /* local extern: arm9 C helpers with no shared header yet. */
-void func_02012694(u32 id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 
 /* Indexed by mState: [0] StateFly, [1] StateShotDown.
    Defined at the end of this file so it does not insert a function into .text. */
@@ -96,7 +96,7 @@ s32 daKlr_c::Behavior() {
             ((daPly_c *)FindWithID(id))->IncMegaKillCount();
             Particle::System::NewSimple(kBurstParticle, mPos.x, mPos.y, mPos.z);
             MarkForDestruction();
-            func_02012694(0x78, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x78, &mCamSpacePos);
         } else if (flags & 0x3c0) {
             mState = 1;
             Sound::PlayBank0(0xb5, mCamSpacePos);
@@ -199,10 +199,10 @@ void daKlr_c::StateFly() {
             return;
     }
     if (this->mStateTimer > 150) {
-        func_02012694(0x79, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x79, &this->mCamSpacePos);
         this->PoofDust();
     } else {
-        func_02012694(0x78, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x78, &this->mCamSpacePos);
         Particle::System::NewSimple(kBurstParticle, nose.x, nose.y, nose.z);
     }
     this->MarkForDestruction();
@@ -219,7 +219,7 @@ void daKlr_c::StateShotDown() {
     if (this->mStateTimer <= 90)
         return;
     Particle::System::NewSimple(kBurstParticle, this->mPos.x, this->mPos.y, this->mPos.z);
-    func_02012694(0x78, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x78, &this->mCamSpacePos);
     this->MarkForDestruction();
 }
 

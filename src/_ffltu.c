@@ -1,11 +1,11 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ffltu (ITCM), formerly catalogued as func_01ffa440 -- unsigned 32-bit integer to
+// _ffltu (ITCM), formerly catalogued as _ffltu -- unsigned 32-bit integer to
 // float conversion. Toolchain runtime, shipped as assembly; there is no C source for it in
 // the game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(float)u` on
 // an unsigned (checked by compiling that expression).
 //
-// It skips the sign work func_01ffa4bc opens with. Zero returns straight away, and the
+// It skips the sign work _fflt opens with. Zero returns straight away, and the
 // `bmi` skips the `clz` / `lsls` normalisation whenever bit 31 is already set, because a
 // value with the top bit set is already in range at the 0x9e exponent bias (127 + 31).
 // From there it runs the same tail its signed twin does: the eight bits shifted out of
@@ -15,8 +15,8 @@
 // `ands r1, r2, #0x7f` / `andeqs r1, r0, #1` pair), toward +infinity, or toward zero.
 //
 // Two of the branches leave the function body. The `bne` at +0x48 goes to 0x01ffa558 and
-// the `bne` at +0x60 goes to 0x01ffa538, both of which sit inside func_01ffa4bc's address
-// range on instructions that are unreachable from func_01ffa4bc's own entry: the
+// the `bne` at +0x60 goes to 0x01ffa538, both of which sit inside _fflt's address
+// range on instructions that are unreachable from _fflt's own entry: the
 // assembler laid this routine's two out-of-line tails out inside its neighbour.
 // 0x01ffa538 is the `add r0, r0, #1; bx lr` round-away-from-zero tail, and 0x01ffa558 is
 // the enabled-trap exit that leaves through SoftFp_TrapFloatUnary with the packed exception code
@@ -28,7 +28,7 @@
 // from the linked binary.
 //
 // The two branches are raw PC-relative words, not symbol relocations, so this
-// file is enrolled on its own. The landing sites stay inside func_01ffa4bc.
+// file is enrolled on its own. The landing sites stay inside _fflt.
 //
 // The argument registers are pushed across the call as they are in every other routine in
 // this block, which is the tell that these are one hand-written assembly file.

@@ -672,7 +672,7 @@ from:0x0213c5a4 kind:load to:0x0201012c module:main
 from:0x0213c5a8 kind:load to:0x02010124 module:main
 from:0x0213c5ac kind:load to:0x020100dc module:main
 from:0x0213c5b0 kind:load to:0x02139070 module:overlay(98)
-from:0x0213c5b8 kind:load to:0x02114874 module:overlays(14,15,16,20,21,34)
+from:0x0213c5b8 kind:load to:0x02114874 module:overlay(15)
 from:0x0213c5c0 kind:load to:0x02011268 module:main
 from:0x0213c5c4 kind:load to:0x02011244 module:main
 from:0x0213c5cc kind:load to:0x02011220 module:main

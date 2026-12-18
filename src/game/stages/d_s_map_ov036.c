@@ -32,10 +32,10 @@ extern StandardEntry sRainbowCruiseArea0Star3Objects[1];
 extern ObjSubTable sRainbowCruiseArea0ObjSubTables[3];
 extern LevelRec sRainbowCruiseLevelInfo;
 extern CLPS_Block sObjRcDorifuClps2;
-extern CLPS_Block data_ov036_02112aa8;
+extern CLPS_Block sRcRift02ClpsBlock;
 extern CLPS_Block sObjRcGuruguruClps;
 extern CLPS_Block sObjRcDorifuClps4;
-extern CLPS_Block data_ov036_02112b08;
+extern CLPS_Block sRcRift01ClpsBlock;
 extern CLPS_Block sObjRcCarpetClps0;
 extern CLPS_Block sObjRcTikuwaClps;
 extern CLPS_Block sObjRcBurankoClps;
@@ -153,7 +153,7 @@ CLPS_Block sObjRcDorifuClps2 = {
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112aa8 = {
+CLPS_Block sRcRift02ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -167,7 +167,7 @@ CLPS_Block sObjRcGuruguruClps = {
     {{0x01000fc0, 0x000000ff}, {0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112b08 = {
+CLPS_Block sRcRift01ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

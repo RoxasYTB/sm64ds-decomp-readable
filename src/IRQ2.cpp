@@ -8,7 +8,7 @@
  *   is up: WaitForNextFrame, the main loop's frame wait, sleeps on it.
  *
  * Edges: the two queues are referenced by these four functions and nothing
- * else in arm9. func_0201a490 before the run calls a hook on another
+ * else in arm9. PutStartupNewlines before the run calls a hook on another
  * object; InstallSceneOverlayHooks after it installs the scene's actor create hooks.
  *
  * leftovers:

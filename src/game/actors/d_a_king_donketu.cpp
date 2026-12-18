@@ -140,7 +140,7 @@ enum KingDonketuActorID {
     ACTOR_OBJ_BLUE_FIRE = 317     /* 0x13d */
 };
 
-/* Sound ids passed to func_02012694, which, going by its call sites here,
+/* Sound ids passed to PlayBank3SoundAtPosition, which, going by its call sites here,
    plays a sound at the boss's camera-space position (mCamSpacePos). Named for the site that plays them;
    no sound table was consulted, so the meanings are the call sites', not the
    cartridge's. */
@@ -228,7 +228,7 @@ extern u16 DecIfAbove0_Short(void* p);
 extern int RandomIntInternal(int *seed);
 }
 int ChiefChilly_ChangeState(C *c, PMF *p);
-extern void func_02012694(unsigned int a, const Vector3 *b);
+extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 extern "C" {
 extern void Matrix4x3_ApplyInPlaceToRotationX(union Matrix4x3 *m, short angX);
 /* local extern: the Vector3 spelling math/CalcLib.h declares. This TU's
@@ -459,7 +459,7 @@ s32 daKing_Donketu_c::HandleHit() {
         s32 rnd;
 
         mHitCooldown = 16;
-        func_02012694(SND_HIT_REGISTERED, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_HIT_REGISTERED, &mCamSpacePos);
         rnd = RandomIntInternal(&gActorRng.value);
         if (((rnd >> 8) & 7) == 0) {
             v.x = mPos.x;
@@ -516,11 +516,11 @@ s32 daKing_Donketu_c::HandleHit() {
         s32 *pv = &target->mPos.x;
         Particle::System::NewSimple(kPtclChiefChillyHitPlayer, pv[0], pv[1], pv[2]);
         if (mState == &sEdgeWobbleState) {
-            func_02012694(SND_HIT_REGISTERED, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_HIT_REGISTERED, &mCamSpacePos);
             return 1;
         }
         mPrevAngle.y += 0x8000;
-        func_02012694(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
         mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, 0x40000000,
                                0x1000, 0);
@@ -586,7 +586,7 @@ int daKing_Donketu_c::UpdateDefeat() {
 
         spawned = dActor_c::Spawn(ACTOR_OBJ_KEY, 4, pos, 0, mAreaId, -1);
         found = dActor_c::FindWithActorID(ACTOR_OBJ_BLUE_FIRE, 0);
-        func_02012694(SND_POOF, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_POOF, &mCamSpacePos);
         if (found != 0) {
             struct Vector3 fp;
             const s32 *pv = &found->mPos.x;
@@ -690,7 +690,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene2() {
         if (mTalkPlayer->StartTalk(*this, 1)) {
             cam->SetFlag_3();
             if (mTalkPlayer->ShowMessage(*this, msg, &msgpos[1], 0, 2)) {
-                func_02012694(SND_TALK_DONE, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SND_TALK_DONE, &mCamSpacePos);
                 ChiefChilly_ChangeState((C *)(this), (PMF *)(&sDefeatCutscene3State));
             }
         }
@@ -812,7 +812,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
             mLandedWaypoint = 0xff;
             mVertAccel = -0x3000;
             if (mEdgeRecovered != 0) {
-                func_02012694(SND_HOP_LAUNCH, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SND_HOP_LAUNCH, &mCamSpacePos);
             }
         }
         return 1;
@@ -867,7 +867,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
             mSpeed.y = 0;
             mSpeed.z = 0;
             SpawnLandingEffects(0x1388000);
-            func_02012694(SND_HOP_LANDING, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         }
         if (mHitsRemaining == 1 && mEdgeRecovered == 0) {
             mLandedWaypoint = 0;
@@ -950,7 +950,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         mSpeed.y = 0;
         mSpeed.z = 0;
         SpawnLandingEffects(0x7d0000);
-        func_02012694(SND_HOP_LANDING, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount++;
         if (mJumpCount > 7) {
             ChiefChilly_ChangeState((C *)this, (PMF *)&sLeapToSpawnState);
@@ -1025,7 +1025,7 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
         mSpeed.y = 0;
         mSpeed.z = 0;
         SpawnLandingEffects(0x7d0000);
-        func_02012694(SND_HOP_LANDING, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount = 1;
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sWaypointHopState);
     }
@@ -1052,7 +1052,7 @@ int daKing_Donketu_c::UpdateDefeatFall() {
     mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x170, mCamSpacePos, 0);
     if (mSpawnPos.y > mPos.y && mWithMeshClsn.IsOnGround()) {
         SpawnLandingEffects(0x7d0000);
-        func_02012694(SND_BIG_LANDING, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
         mHorzSpeed = 0;
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatCutscene1State);
     }
@@ -1157,7 +1157,7 @@ int daKing_Donketu_c::UpdateKnockedOffEdge() {
             mHorzSpeed = 0;
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
             mAngle.y = mPrevAngle.y;
-            func_02012694(SND_BIG_LANDING, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
             ChiefChilly_ChangeState((C *)(this), (PMF *)&sFirstWaypointHopState);
         }
     }
@@ -1304,7 +1304,7 @@ int daKing_Donketu_c::UpdateChase() {
                 mStateTimer = 0;
                 mStateParam = 0x1000;
                 (mPhase)++;
-                func_02012694(SND_CHASE_BRAKE, &mCamSpacePos);
+                PlayBank3SoundAtPosition(SND_CHASE_BRAKE, &mCamSpacePos);
                 break;
             }
         } else {
@@ -1385,7 +1385,7 @@ int daKing_Donketu_c::UpdateChase() {
     if (mPhase == 0) {
         if (mBlendAnmModel.WillHitFrame(0) != 0 || mBlendAnmModel.WillHitFrame(0xe) != 0) {
             SpawnLandingEffects(0x3e8000);
-            func_02012694(SND_CHASE_STEP, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_CHASE_STEP, &mCamSpacePos);
         }
     }
     return 1;
@@ -1509,7 +1509,7 @@ int daKing_Donketu_c::UpdateIntroTalk() {
         }
 
         if (mTalkPlayer->ShowMessage(*this, msg, &vmsg, 0, 2)) {
-            func_02012694(SND_TALK_DONE, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_TALK_DONE, &mCamSpacePos);
             ChiefChilly_ChangeState((C *)(this), (PMF *)&sIntroTalkEndState);
         }
     }
@@ -1729,7 +1729,7 @@ int daKing_Donketu_c::Behavior()
         bonePos.z = gScratchMtx.t.z;
         Vec3_Lsl(&shifted, &bonePos, 3);
         bonePos = shifted;
-        func_02012694(SND_ANIM_FRAME_STOMP, &mCamSpacePos);
+        PlayBank3SoundAtPosition(SND_ANIM_FRAME_STOMP, &mCamSpacePos);
         dustPos = bonePos;
         HugeLandingDustAt(dustPos, 1);
     }

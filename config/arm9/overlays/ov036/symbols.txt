@@ -76,12 +76,12 @@ sRainbowCruiseArea0ObjSubTables kind:data(any) addr:0x02112a54
 sRainbowCruiseLevelInfo kind:data(any) addr:0x02112a6c ambiguous
 sObjRcDorifuClps2 kind:data(any) addr:0x02112a88
 data_ov036_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
-data_ov036_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
+sRcRift02ClpsBlock kind:data(any) addr:0x02112aa8 ambiguous
 data_ov036_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
 sObjRcGuruguruClps kind:data(any) addr:0x02112ac8
 data_ov036_02112adc kind:data(any) addr:0x02112adc ambiguous
 sObjRcDorifuClps4 kind:data(any) addr:0x02112ae8
-data_ov036_02112b08 kind:data(any) addr:0x02112b08 ambiguous
+sRcRift01ClpsBlock kind:data(any) addr:0x02112b08 ambiguous
 sObjRcCarpetClps0 kind:data(any) addr:0x02112b28
 sObjRcTikuwaClps kind:data(any) addr:0x02112b48
 sObjRcBurankoClps kind:data(any) addr:0x02112b68

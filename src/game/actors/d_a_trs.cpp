@@ -132,7 +132,7 @@ unsigned int Sound_PlayBank3_2D(unsigned int a);
 extern dCamera_c *gCamera;
 extern void Sound_SetRange0(void);
 extern const s16 sKeyBooTalkMessages[4] = {223, 224, 225, 226};
-extern int data_ov008_02111b6c;
+extern int gMirrorLuigiFade;
 extern const s16 sKeyBooIntroMessages[4] = {219, 220, 221, 222};
 extern const s16 sKeyBooIntroMessagesAlt[4] = {235, 220, 221, 222};
 extern const s16 sKeyBooTurnSpeedByHitPoints[4] = {0x380, 0x240, 0x180, 0x0};
@@ -141,7 +141,7 @@ extern int gMusicVolume;
 extern u8 gMsgBoxOpen;
 extern TrsAngleTable sBooHitRotations;
 }
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 #include "daLuigi_c.h"
 extern void Sound_SetRange6(void);
@@ -755,7 +755,7 @@ void daTrs_c::UpdateKeyBooRelocate() {
             this->mParticle1 = 0;
             this->mParticle0 = this->mParticle1;
             this->mRelocateTimer = 120;
-            func_02012694(0x154, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x154, &this->mCamSpacePos);
             return;
         }
         pos.y += this->mClsnScale * 0xaf;
@@ -921,7 +921,7 @@ void daTrs_c::UpdateKeyBooHit() {
     this->mTargetOpacity = 0;
     Stop();
     this->mRelocateTimer = 120;
-    func_02012694(0x153, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x153, &this->mCamSpacePos);
 }
 
 void daTrs_c::UpdateKeyBooTalk() {
@@ -1066,7 +1066,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         return;
     case 5: {
         int v0;
-        if (data_ov008_02111b6c == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
+        if (gMirrorLuigiFade == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
             v0 = 1;
         } else {
             v0 = 0;
@@ -1184,13 +1184,13 @@ void daTrs_c::UpdateKeyBooAttack() {
     if (this->mAnmModel.Finished()) {
         if (VanishOrAppear()) {
             if (this->mAnmModel.file == (BCA_File *)gBossTeresaFireStAnimationFile.filePtr) {
-                func_02012694(0x158, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(0x158, &this->mCamSpacePos);
                 this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireAnimationFile.filePtr, 0x40000000, 0x1000,
                                         0);
             } else if (this->mAttackRepeats != 0) {
                 this->mAttackRepeats -= 1;
                 this->mAnmModel.currFrame = 0;
-                func_02012694(0x158, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(0x158, &this->mCamSpacePos);
             } else {
                 int rnd;
                 this->mState = 1;
@@ -1215,7 +1215,7 @@ void daTrs_c::UpdateKeyBooAttack() {
             v.z += FX_CosIdx((u16)this->mAngle.y >> 4) * 0x78;
             dActor_c *fb;
             this->mAngle.x = 0x1000;
-            func_02012694(0x156, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x156, &this->mCamSpacePos);
             fb = SpawnFireball(v, &this->mAngle, 0x14000, 0x6999, 4);
             this->mAngle.x = 0;
             if (this->mBooFlags.mirrored)
@@ -1223,7 +1223,7 @@ void daTrs_c::UpdateKeyBooAttack() {
             else
                 ((daFPknBall_c *)fb)->mMirrored = 0;
             ((daFPknBall_c *)fb)->mMaxDistance = 0x3e8000;
-            func_02012694(0x122, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x122, &this->mCamSpacePos);
         }
     }
 
@@ -1234,7 +1234,7 @@ void daTrs_c::UpdateKeyBooAttack() {
     if (status != 1)
         return;
     this->mState = 3;
-    func_02012694(0x152, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x152, &this->mCamSpacePos);
 }
 
 void daTrs_c::UpdateKeyBooChase() {
@@ -1266,9 +1266,9 @@ void daTrs_c::UpdateKeyBooChase() {
     if (r == 1) {
         this->mState = 3;
         if (this->mHitPoints == 1)
-            func_02012694(0x155, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x155, &this->mCamSpacePos);
         else
-            func_02012694(0x152, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x152, &this->mCamSpacePos);
         return;
     }
     if (this->mNextRelocateTimer == 0) {
@@ -1278,7 +1278,7 @@ void daTrs_c::UpdateKeyBooChase() {
         this->mHorzSpeed = 0;
         Stop();
         this->mRelocateTimer = 120;
-        func_02012694(0x153, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x153, &this->mCamSpacePos);
         return;
     }
     if (this->mAttackTimer != 0)
@@ -1286,7 +1286,7 @@ void daTrs_c::UpdateKeyBooChase() {
     this->mState = 4;
     this->mSpeed.y = 0;
     this->mVertAccel = 0;
-    func_02012694(0x159, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x159, &this->mCamSpacePos);
     this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     {
         unsigned int rnd = RandomIntInternal(&gActorRng.value);
@@ -1461,7 +1461,7 @@ void daTrs_c::SpawnKey() {
         s = -s;
     v.x = s;
     dActor_c::Spawn(TRS_ID_OBJ_KEY, 3, v, (0), this->mAreaIdx, -1);
-    func_02012694(0xbb, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0xbb, &this->mCamSpacePos);
 }
 
 void daTrs_c::AwardStarAndArmTrap() {

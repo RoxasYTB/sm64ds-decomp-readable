@@ -69,7 +69,7 @@ struct KaitendaiResources {
 
 typedef char KaitendaiResources_size_must_be_0x0c[sizeof(KaitendaiResources) == 0x0c ? 1 : -1];
 
-extern u8 gClockTowerSetting; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
+extern u8 gLevelEntryBand; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
 s16 sTTCCogNormalSpeeds[2] = {
     200,
     400,
@@ -124,10 +124,10 @@ int daObjCtKaitendai_c::InitResources() {
 }
 
 int daObjCtKaitendai_c::Behavior() {
-    switch (gClockTowerSetting) {
+    switch (gLevelEntryBand) {
     case 0: /* slow hand */
     case 1: /* fast hand */
-        mPrevAngle.z = sTTCCogNormalSpeeds[gClockTowerSetting];
+        mPrevAngle.z = sTTCCogNormalSpeeds[gLevelEntryBand];
         break;
 
     case 2: /* random hand */

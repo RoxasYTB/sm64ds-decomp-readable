@@ -3206,9 +3206,9 @@ int cMgSmartball_object_c::PointInTriangle(Vector2 *p, Vector2 *q0, Vector2 *q1,
     t2.SetDiff(p, q2);
     v2[0] = t2.x;
     v2[1] = t2.y;
-    d0 = func_0203d4d0(p, v0, v1);
-    d1 = func_0203d4d0(p, v1, v2);
-    d2 = func_0203d4d0(p, v2, v0);
+    d0 = Vector2_CrossProduct(p, v0, v1);
+    d1 = Vector2_CrossProduct(p, v1, v2);
+    d2 = Vector2_CrossProduct(p, v2, v0);
     return (d0 >= 0 && d1 >= 0 && d2 >= 0) || (d0 <= 0 && d1 <= 0 && d2 <= 0);
 }
 

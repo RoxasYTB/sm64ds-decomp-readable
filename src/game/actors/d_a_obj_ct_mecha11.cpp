@@ -47,7 +47,7 @@ enum daObjCtMecha11_c_AssetId {
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile RotatingClockHand_ClsnFile;
 extern ModelFile RotatingClockHand_ModelFile;
-extern unsigned char gClockTowerSetting;
+extern unsigned char gLevelEntryBand;
 extern CLPS_Block sObjCtMecha11Clps;
 
 short sTTCSpinnerSpeeds[4] = {
@@ -102,7 +102,7 @@ int daObjCtMecha11_c::Render() {
 }
 
 int daObjCtMecha11_c::Behavior() {
-    unsigned char idx = gClockTowerSetting;
+    unsigned char idx = gLevelEntryBand;
     mPrevAngle.x = sTTCSpinnerSpeeds[idx];
     if (idx == 2) {
         if (DecIfAbove0_Short(&mRandTimer) == 0) {

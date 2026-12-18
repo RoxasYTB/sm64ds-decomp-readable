@@ -108,22 +108,22 @@ extern ClsnFile gBkTransbarCollisionFile;
 
 /* The seven asset rows. The CLPS blocks live in the course overlays that
  * spawn these lifts; the model and collision handles are this TU's own. */
-extern CLPS_Block data_ov008_02111be0;
-extern CLPS_Block data_ov008_02111b34;
-extern CLPS_Block data_ov008_02111b74;
-extern CLPS_Block data_ov022_02112b08;
-extern CLPS_Block data_ov010_02112530;
-extern CLPS_Block data_ov010_02112590;
-extern CLPS_Block data_ov009_02113554;
+extern CLPS_Block sKm1DeruClpsBlock;
+extern CLPS_Block sKm3Deru01ClpsBlock;
+extern CLPS_Block sKm3Deru02ClpsBlock;
+extern CLPS_Block sRcRift01ClpsBlock;
+extern CLPS_Block sKm2Rift01ClpsBlock;
+extern CLPS_Block sKm2Rift02ClpsBlock;
+extern CLPS_Block sBkTransbarClpsBlock;
 
 SimpleLiftAssets sSimpleLiftAssets[7] = {
-    {&gKm1DeruModelFile, &gKm1DeruCollisionFile, &data_ov008_02111be0},
-    {&gKm3Deru01ModelFile, &gKm3Deru01CollisionFile, &data_ov008_02111b34},
-    {&gKm3Deru02ModelFile, &gKm3Deru02CollisionFile, &data_ov008_02111b74},
-    {&gRcRift01ModelFile, &gRcRift01CollisionFile, &data_ov022_02112b08},
-    {&gKm2Rift01ModelFile, &gKm2Rift01CollisionFile, &data_ov010_02112530},
-    {&gKm2Rift02ModelFile, &gKm2Rift02CollisionFile, &data_ov010_02112590},
-    {&gBkTransbarModelFile, &gBkTransbarCollisionFile, &data_ov009_02113554},
+    {&gKm1DeruModelFile, &gKm1DeruCollisionFile, &sKm1DeruClpsBlock},
+    {&gKm3Deru01ModelFile, &gKm3Deru01CollisionFile, &sKm3Deru01ClpsBlock},
+    {&gKm3Deru02ModelFile, &gKm3Deru02CollisionFile, &sKm3Deru02ClpsBlock},
+    {&gRcRift01ModelFile, &gRcRift01CollisionFile, &sRcRift01ClpsBlock},
+    {&gKm2Rift01ModelFile, &gKm2Rift01CollisionFile, &sKm2Rift01ClpsBlock},
+    {&gKm2Rift02ModelFile, &gKm2Rift02CollisionFile, &sKm2Rift02ClpsBlock},
+    {&gBkTransbarModelFile, &gBkTransbarCollisionFile, &sBkTransbarClpsBlock},
 };
 
 /* Emission order is ROM order. Do not reorder. */

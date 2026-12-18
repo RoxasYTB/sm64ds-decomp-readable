@@ -102,7 +102,7 @@ extern s32 gFrameStep;
 extern u32 gNextActorUpdateMask;
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
-extern u16 data_020a0e5a[];
+extern u16 gPadDataPressed[];
 extern s32 gGlobalTimer;
 extern struct OamAttr gMessageWaitMarkerTinted;
 extern struct OamAttr gMessageWaitMarker;
@@ -189,7 +189,7 @@ extern void *LoadFile(int handle);
 #include "OAM.h"
 #include "nitro/mi/memory.h"
 
-/* Slot 0's nx/ny are gControllerInputsNx/data_0209f4a4. The record stride is 0x18. */
+/* Slot 0's nx/ny are gControllerInputsNx/gControllerInputsNy. The record stride is 0x18. */
 extern ControllerInput gControllerInputs[];
 }
 extern u8 NumStars(void);
@@ -943,7 +943,7 @@ void Message::UpdateVS(void) {
         } else if (t < -0x80) {
             gVsMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
-                   (data_020a0e5a[gActivePlayerSlot * 2] & 0x30)) {
+                   (gPadDataPressed[gActivePlayerSlot * 2] & 0x30)) {
             gVsMsgChoiceIndex ^= 1;
         }
         {
@@ -970,7 +970,7 @@ void Message::UpdateVS(void) {
         } else if (t < -0x80) {
             gVsMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
-                   (data_020a0e5a[gActivePlayerSlot * 2] & 0xC0)) {
+                   (gPadDataPressed[gActivePlayerSlot * 2] & 0xC0)) {
             gVsMsgChoiceIndex ^= 1;
         }
         {
@@ -1036,7 +1036,7 @@ void Message::UpdateVS(void) {
                 break;
             }
         } else if (gSaveBlock.file.controllerMode == 0) {
-            u16 mask = data_020a0e5a[idx * 2];
+            u16 mask = gPadDataPressed[idx * 2];
             if (mask & 0xC0) {
                 u8 target = (mask & 0x40) ? 0 : 2;
                 if (gVsMsgChoiceIndex != target) {

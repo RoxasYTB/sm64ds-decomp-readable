@@ -177,15 +177,15 @@ extern Vector3 sKeyStarColliderOffset;
 extern VecFx32 sKeyColliderOffset;
 /* The power-star model file (0x8015). d_a_star.cpp defines it. */
 extern ModelFile gPowerStarModelFile;
-extern int data_0209cef0;
+extern int gStageResourcesReady;
 /* The collect animations, by mAnimID. */
 extern AnimFile *const sKeyAnimationFiles[];
 /* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
    overlays, and ov055 is the one that names unambiguous kind:bss
    (the Player_RenderMirrorReflection precedent for its two neighbours). */
-extern int data_ov055_02111b68;
+extern int gMirrorLuigiRequest;
 }
-extern void func_02012694(unsigned int id, const Vector3 *pos);
+extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 extern void LoadKeyModels(int idx);
 
 /* The key function, defined first. Under defer_codegen off it emits D1, D0 and
@@ -484,7 +484,7 @@ void daObjKey_c::StateStarJump()
         cam->SetLookAt(v);
         if (mWithMeshClsn.JustHitGround()) {
             mSpeed.y = -mSpeed.y >> 1;
-            func_02012694(SND_LAND, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_LAND, &mCamSpacePos);
             return;
         }
         if (mWithMeshClsn.IsOnGround() == 0)
@@ -493,7 +493,7 @@ void daObjKey_c::StateStarJump()
         mdCcAcPos_c.flags &= ~CC_DISABLED;
         mParticleID[0] = 0;
         mStateTimer = 0;
-        data_ov055_02111b68 = 1;
+        gMirrorLuigiRequest = 1;
         return;
 
     case 3:
@@ -586,7 +586,7 @@ void daObjKey_c::StateDrop()
         mParticleID[0] = Particle::System::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
         if (mWithMeshClsn.JustHitGround()) {
             mSpeed.y = -mSpeed.y >> 1;
-            func_02012694(SND_LAND, &mCamSpacePos);
+            PlayBank3SoundAtPosition(SND_LAND, &mCamSpacePos);
             return;
         }
         if (mWithMeshClsn.IsOnGround() == 0)
@@ -872,7 +872,7 @@ int daObjKey_c::InitResources()
     mAnimID = 0;
     mPlayer = 0;
     mParticleID[0] = mParticleID[1] = mParticleID[2] = 0;
-    if (data_0209cef0 == 0)
+    if (gStageResourcesReady == 0)
         Event::ClearBit(EVENT_KEY);
     return 1;
 }

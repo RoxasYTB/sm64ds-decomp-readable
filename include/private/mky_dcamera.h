@@ -153,7 +153,7 @@ struct dCamera_c : dView_c {
     /* The mode record ChooseAreaMode last chose from the floor's camera
        behaviour and view object (it skips data_02087094); ResetCamera seeds
        it with entry 10. Behavior clears mFlags 0x60 unless it is
-       data_0208733c, and ZoomOut tests its +0x26 bit 0. */
+       sCameraMode8Directions, and ZoomOut tests its +0x26 bit 0. */
     struct CamMode *mAreaMode; /* 0x140 */
     /* The view object ChooseAreaMode last chose (GetViewObj's record).
        Mode8DirectionsCamera re-reads the base angle only when the object differs. */
@@ -199,7 +199,7 @@ struct dCamera_c : dView_c {
     /* The camera's horizontal facing angle. Width is observed, not assumed:
      * every reader in the tree loads it with a 16-bit access --
      * daMugenBGM_c::Behavior and daObjPowerUpItem_c::BeginOpening read it plain,
-     * WingFeather::Behavior and func_ov102_021492d4 add 0x4000 to turn it
+     * WingFeather::Behavior and daObjHatenaBlock_c::SpawnPrizeFeather add 0x4000 to turn it
      * into a billboard facing, and daTree_c::Render feeds it straight to
      * Matrix4x3_FromRotationY. Behavior and RestoreCameraStateAfterTalk write it from
      * Vec3_HorzAngle(lookAt, pos), and mAngleX beside it from

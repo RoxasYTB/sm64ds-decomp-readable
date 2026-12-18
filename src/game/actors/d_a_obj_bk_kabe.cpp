@@ -67,11 +67,11 @@ extern ModelFile gBkKabe00ModelFile;
 extern ClsnFile gBkKabe00CollisionFile;
 extern ModelFile gBkKabe01ModelFile;
 extern ClsnFile gBkKabe01CollisionFile;
-extern char data_ov009_021136d4;
-extern char data_ov009_02113534;
+extern char sBkKabe00ClpsBlock;
+extern char sBkKabe01ClpsBlock;
 KabeFiles sBkKabeFiles[2] = {
-    {&gBkKabe00ModelFile, &gBkKabe00CollisionFile, (CLPS_Block *)&data_ov009_021136d4},
-    {&gBkKabe01ModelFile, &gBkKabe01CollisionFile, (CLPS_Block *)&data_ov009_02113534},
+    {&gBkKabe00ModelFile, &gBkKabe00CollisionFile, (CLPS_Block *)&sBkKabe00ClpsBlock},
+    {&gBkKabe01ModelFile, &gBkKabe01CollisionFile, (CLPS_Block *)&sBkKabe01ClpsBlock},
 };
 
 enum {

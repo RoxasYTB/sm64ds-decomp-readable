@@ -4,10 +4,6 @@
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/g3imm_cmd.h"
 
-/* The VTX_XY geometry port: registers.h names the other vertex ports but not
- * this one, and g3imm_cmd.h has no G3_VtxXY. */
-#define REG_VTX_XY (*(volatile u32 *)0x04000494)
-
 extern "C" {
 extern void MTX_RotZ33_(Matrix3x3 *matrix, int sine, int cosine);
 extern void G3_MultTransMtx33(int *mtx, int *trans);

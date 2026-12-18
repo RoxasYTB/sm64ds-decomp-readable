@@ -65,7 +65,7 @@ extern ClsnFile gOnimasuCollisionFile;
 extern daOnms_cStateEntry sOnmsStates[9];
 
 /* Sound::Play(3, id, pos). The overlay calls this wrapper, not Sound::Play. */
-void func_02012694(unsigned int id, const Vector3 *v);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
 /* Stores mRadius: p[6] = value, the word at dBgCh_Actr + 0x18. */
 extern "C" void hold_d_a_onms(dBgW_KcMbg *self, KCL_File *file, const Matrix4x3 *mat, int scale,
                               short angY, void *clps);
@@ -151,7 +151,7 @@ int daOnms_c::StateBounce()
     eq.y = mPos.y;
     eq.z = mPos.z;
     Earthquake(eq, 0x5dc000);
-    func_02012694(0x46, CamPos(this));
+    PlayBank3SoundAtPosition(0x46, CamPos(this));
 
     /* dustPos is a dead copy the ROM keeps; building dust directly differs. */
     dustPos.x = mPos.x;
@@ -205,7 +205,7 @@ void daOnms_c::StateKnocked()
         mMoveDir = kDirSink;
         mHorzSpeed = 0;
         mSpeed.y = 0;
-        func_02012694(0x178, CamPos(this));
+        PlayBank3SoundAtPosition(0x178, CamPos(this));
     } else if (floor->surface.clps.GetSoundType() == 8) {
         /* The player's position is read through p: reading o->mPos.x
            directly changes the code. */
@@ -222,7 +222,7 @@ void daOnms_c::StateKnocked()
         mPos.x = saved.x;
         mPos.y = saved.y;
         mPos.z = saved.z;
-        func_02012694(0x178, CamPos(this));
+        PlayBank3SoundAtPosition(0x178, CamPos(this));
     } else {
         dActor_c *o;
         int *p;
@@ -303,7 +303,7 @@ void daOnms_c::StateLand()
         v.y = mPos.y;
         v.z = mPos.z;
         Earthquake(v, 0x860000);
-        func_02012694(0x46, CamPos(this));
+        PlayBank3SoundAtPosition(0x46, CamPos(this));
     }
     mPos.y = mRestPos.y + 0x3000;
     StateSitStill();
@@ -400,7 +400,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     if ((t & 3) != 0) return;
     if ((player->param1 & 3) != 2) return;
     if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= 0xd2000) return;
-    func_02012694(0x177, CamPos(this));
+    PlayBank3SoundAtPosition(0x177, CamPos(this));
     mMoveDir = kDirKnocked;
     mVertAccel = -0xc000;
     mTerminalVelocity = -0x48000;

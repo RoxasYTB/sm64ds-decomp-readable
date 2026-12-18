@@ -27,7 +27,7 @@ enum daDonketu_c_AssetId {
 #include "math/CalcLib.h"
 
 /* The Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
-extern BullyResourceConfig data_ov064_0211b834;
+extern BullyResourceConfig sDonketuFileTable;
 
 /* DONKETU factory. Written first so it emits last. */
 daDonketu_c *daDonketu_c_classInit() {
@@ -36,7 +36,7 @@ daDonketu_c *daDonketu_c_classInit() {
 
 int daDonketu_c::InitResources() {
     mBigBullyID = 0;
-    mFileTable = &data_ov064_0211b834;
+    mFileTable = &sDonketuFileTable;
     return InitResourcesCommon();
 }
 
@@ -148,7 +148,7 @@ void daDonketu_c::PlayDeathSound() {
 }
 
 /* The small Bully's model and animation handles, in the sinit call order the
- * data_ov064_0211b834 file table repeats. */
+ * sDonketuFileTable file table repeats. */
 ModelFile gDonketuModelFile(ASSET_DONKETU_BMD);
 AnimFile gDonketuDeadAnimationFile(ASSET_DONKETU_DEAD_BCA);
 AnimFile gDonketuHitAnimationFile(ASSET_DONKETU_HIT_BCA);

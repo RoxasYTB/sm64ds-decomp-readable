@@ -53,7 +53,7 @@ extern ClsnFile gDonguruCollisionFile;
 extern CLPS_Block sDgrClps;
 
 /* local extern: arm9 C helpers with no shared header yet. */
-void func_02012694(unsigned int, const Vector3 *);
+void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 
 daDgr_c *daDgr_c_classInit() {
     return new daDgr_c();
@@ -144,7 +144,7 @@ s32 daDgr_c::Behavior() {
         mPos.z += mSpeed.z;
         mAngle.x += mAngleXSpeed;
         if ((mAngle.x & kGrindAngleMask) < kGrindWindow && mAngleXSpeed != 0)
-            func_02012694(kGrindSound, &mCamSpacePos);
+            PlayBank3SoundAtPosition(kGrindSound, &mCamSpacePos);
 
         {
             s32 bob = FX_SinIdx((u16)(s16)(mAngle.x << 2) >> 4) * kBobScale;

@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _dsub (ITCM), also known as func_01ff8e10 -- double-precision subtract. The
+// _dsub (ITCM) -- double-precision subtract. The
 // compiler emits a call to this for every `-` on a double; it is the toolchain's own
 // runtime, shipped as assembly, and there is no C source for it in the game. The name is
 // the one mwccarm 2004/b56 itself emits for `double - double` (`bl _dsub`, checked by
@@ -22,7 +22,7 @@
 //
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
 // matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
-// exception code -- the same helpers _dadd and func_01ff8708 (_dmul) use, confirming this
+// exception code -- the same helpers _dadd and _dmul use, confirming this
 // is one hand-written runtime block, not compiled C.
 
 extern unsigned int *__rt_fp_status_addr(void);

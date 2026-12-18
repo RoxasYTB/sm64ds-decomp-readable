@@ -5,7 +5,7 @@
 /* leftovers: float2str..long2str stay one-function
  * sources. They match under -lang c++, but enrolling them is unresolvable:
  * float2str calls _dls and double2hex calls _deq, both inner
- * addresses of the enrolled itcm asm blob func_01ff97d8.o, which exports only
+ * addresses of the enrolled itcm asm blob SoftFp_Compare3Way.o, which exports only
  * its outer symbol. A TU claims one contiguous .text span, so those two walls
  * stop the absorb before round_decimal/longlong2str/long2str as well.
  * parse_format is C-only under -lang c++ and stays a one-function source;

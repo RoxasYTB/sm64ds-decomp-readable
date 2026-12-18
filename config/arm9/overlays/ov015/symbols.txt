@@ -111,21 +111,21 @@ sBattanKingMapArea0Star4SimpleObjects kind:data(any) addr:0x021134e0
 sBattanKingMapTeleportSources kind:data(any) addr:0x021134f0
 sBattanKingMapArea0TexAnim kind:data(any) addr:0x02113500
 sBattanKingMapLevelInfo kind:data(any) addr:0x02113518 ambiguous
-data_ov015_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov015_02113554 kind:data(any) addr:0x02113554 ambiguous
+sBkKabe01ClpsBlock kind:data(any) addr:0x02113534 ambiguous
+sBkTransbarClpsBlock kind:data(any) addr:0x02113554 ambiguous
 sObjBkBotaosiClps kind:data(any) addr:0x02113574
 sObjBkLiftClps kind:data(any) addr:0x02113594
 sObjBkDossunbarClps0 kind:data(any) addr:0x021135b4
 sBtnClps kind:data(any) addr:0x021135d4 ambiguous
-data_ov015_021135f4 kind:data(any) addr:0x021135f4 ambiguous
+sBkFutaClpsBlock kind:data(any) addr:0x021135f4 ambiguous
 sObjBkUkisimaClps kind:data(any) addr:0x02113614
 sObjBkDossunbarClps1 kind:data(any) addr:0x02113634
 sObjBkRotebarClps kind:data(any) addr:0x02113654
 sBattanKingMapArea0Star1Objects kind:data(any) addr:0x02113674
 sBattanKingMapArea0Star2Objects kind:data(any) addr:0x02113694
 sObjBkFallBlockClps kind:data(any) addr:0x021136b4
-data_ov015_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov015_021136f4 kind:data(any) addr:0x021136f4 ambiguous
+sBkKabe00ClpsBlock kind:data(any) addr:0x021136d4 ambiguous
+sBkTowerClpsBlock kind:data(any) addr:0x021136f4 ambiguous
 sBattanKingMapArea0Star5Objects kind:data(any) addr:0x02113714
 data_ov015_0211373c kind:data(any) addr:0x0211373c ambiguous
 sBattanKingMapArea0Star6Objects kind:data(any) addr:0x02113744

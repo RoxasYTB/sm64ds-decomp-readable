@@ -146,7 +146,7 @@ static inline int IsTouchStarted() {
 /* Reconstructed source-style name: SM64DS proves dScGameOver_c through RTTI,
  * allocation size, vtable identity, and the GAME_OVER registry profile;
  * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: func_ov003_020b1118.
+ * preserved. Historical alias: dScGameOver_c_classInit.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * loads 0x98 -- the class's own size -- into fBase_c::operator

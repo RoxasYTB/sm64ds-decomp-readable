@@ -1,28 +1,28 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _fsub (ITCM), also known as func_01ffa594 -- single-precision float
+// _fsub (ITCM) -- single-precision float
 // subtract. Toolchain runtime, shipped as assembly; there is no C source for it in the
 // game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `float - float`
 // (checked by compiling that expression). It agrees with the `_fsub_core` label at this
-// function's +0x14 that func_01ff9378 (_fadd) branches to.
+// function's +0x14 that _fadd branches to.
 //
-// This is func_01ff9378's (float-add) mirror image, the same relationship _dadd and
-// func_01ff8e10 (double add/subtract) have four rows up: operands arrive as two 32-bit
+// This is _fadd's (float-add) mirror image, the same relationship _dadd and
+// _dsub (double add/subtract) have four rows up: operands arrive as two 32-bit
 // floats in r0 and r1, the difference comes back in r0. The entry XORs the two sign
 // bits; same sign here means an effective magnitude SUBTRACT, so it falls into this
 // function's own core. Differing signs mean an effective magnitude ADD, so the taken
-// branch tail-jumps into `func_01ff9378` at ITS magnitude-add core, `_fadd_core`
-// (that function's header +0x14); `func_01ff9378` tail-jumps back into this
+// branch tail-jumps into `_fadd` at ITS magnitude-add core, `_fadd_core`
+// (that function's header +0x14); `_fadd` tail-jumps back into this
 // function's own core, `_fsub_core` (this function's header +0x14), on its
 // own differing-sign path -- each function is, in turn, the other's continuation, which
-// no C construct can express. It also pushes the literal 2 (func_01ff9378 pushes 1) that
+// no C construct can express. It also pushes the literal 2 (_fadd pushes 1) that
 // later gets OR'd into the packed exception code, tagging which operation raised the
 // trap. config/arm9/itcm/symbols.txt carries `_fadd_core` and `_fsub_core` as the two
 // label aliases this cross-linkage needs.
 //
 // Every exceptional path reads the FP status word through __rt_fp_status_addr and leaves
 // through SoftFp_TrapFloatUnary or SoftFp_TrapFloatFloatResult with a packed exception code, the same helpers
-// func_01ff9378 uses, confirming this is one hand-written runtime block, not compiled C.
+// _fadd uses, confirming this is one hand-written runtime block, not compiled C.
 
 extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);

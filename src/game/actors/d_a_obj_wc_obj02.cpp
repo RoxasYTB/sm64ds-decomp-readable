@@ -11,7 +11,7 @@
  * What stays:
  * - dBgW::SetBeforeClsnCallback / dBgW::SetStoodOnCallback: InitResources stores
  *   dBgW::UpdatePosWithTransform and &StoodOnCallback on mMeshCollider.
- * - func_02012694: Behavior plays 0x17b at mCamSpacePos.
+ * - PlayBank3SoundAtPosition: Behavior plays 0x17b at mCamSpacePos.
  * - gWcObj02ModelFile / 02114248 are this TU's BMD/KCL file handles;
  *   sObjWcObj02Clps, the CLPS block, is defined in the stage-map TU
  *   (d_s_map_ov029.c).
@@ -32,7 +32,7 @@ enum d_a_obj_wc_obj02_ActorId {
 };
 
 /* local extern: no shared header declares these. */
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 extern ModelFile gWcObj02ModelFile;
 extern ClsnFile gWcObj02CollisionFile;
@@ -94,7 +94,7 @@ int daObjWc_Obj02_c::Behavior() {
     switch (mState) {
     case 0:
         if (mTriggered != 0) {
-            func_02012694(0x17b, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x17b, &mCamSpacePos);
             mState++;
         }
         mHorzSpeed = 0xa000;
@@ -117,7 +117,7 @@ int daObjWc_Obj02_c::Behavior() {
                 mState = 0;
             } else {
                 mState++;
-                func_02012694(0x17b, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0x17b, &mCamSpacePos);
             }
             mStateTimer = 0;
         } else {

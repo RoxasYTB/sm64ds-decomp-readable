@@ -4,8 +4,8 @@
 #include "private/mb_views.h"
 #include "nitro/mb/mb.h"
 
-/* The wireless-download parent work block that data_020a9db8 points at
- * (arm9 func_02065c2c .. MBi_ParentCallback). Only the fields those functions
+/* The wireless-download parent work block that mbc points at
+ * (arm9 MBi_SetRecvBufferFromChild .. MBi_ParentCallback). Only the fields those functions
  * read are placed; everything else is padding at its measured offset.
  *
  * Message types 3/4 sent and 7/8/9 received, fifteen per-child state words

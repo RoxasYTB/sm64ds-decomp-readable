@@ -81,12 +81,12 @@ extern SimpleBgAssets sSimpleBgAssets[6];
 /* CLPS blocks the rows above name: shared course data, duplicated at the same
  * address in every overlay that uses the object, so these bind cross-module. */
 extern "C" {
-extern struct CLPS_Block data_ov009_02113ccc;
-extern struct CLPS_Block data_ov009_02113cec;
-extern struct CLPS_Block data_ov009_021136f4;
+extern struct CLPS_Block sKiIwaClpsBlock;
+extern struct CLPS_Block sKiHasiraDaiClpsBlock;
+extern struct CLPS_Block sBkTowerClpsBlock;
 extern struct CLPS_Block gObjDokanClps;
-extern struct CLPS_Block sSnowSliderArea0Star3Objects;
-extern struct CLPS_Block sSnowSliderArea0Star7Objects;
+extern struct CLPS_Block sMcDodaiClpsBlock;
+extern struct CLPS_Block sMcHazadClpsBlock;
 }
 extern s8 gCurrentSublevel;
 extern u8 gCurrentStarId;
@@ -245,10 +245,10 @@ ClsnFile gMcHazadCollisionFile(ASSET_MC_HAZAD_KCL);
    sSimpleBgCollisionColumn and sSimpleBgClpsColumn name the first row's
    collision and CLPS words. */
 SimpleBgAssets sSimpleBgAssets[6] = {
-    {&gKiIwaModelFile, &gKiIwaCollisionFile, &data_ov009_02113ccc},
-    {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &data_ov009_02113cec},
-    {&gBkTowerModelFile, &gBkTowerCollisionFile, &data_ov009_021136f4},
+    {&gKiIwaModelFile, &gKiIwaCollisionFile, &sKiIwaClpsBlock},
+    {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &sKiHasiraDaiClpsBlock},
+    {&gBkTowerModelFile, &gBkTowerCollisionFile, &sBkTowerClpsBlock},
     {&gdaObjSimpleBgObjDokanModelFile, &gObjDokanCollisionFile, &gObjDokanClps},
-    {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &sSnowSliderArea0Star3Objects},
-    {&gMcHazadModelFile, &gMcHazadCollisionFile, &sSnowSliderArea0Star7Objects},
+    {&gMcDodaiModelFile, &gMcDodaiCollisionFile, &sMcDodaiClpsBlock},
+    {&gMcHazadModelFile, &gMcHazadCollisionFile, &sMcHazadClpsBlock},
 };

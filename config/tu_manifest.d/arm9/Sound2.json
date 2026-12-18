@@ -59,7 +59,7 @@
       "ordinal": 3
     },
     {
-      "symbol": "func_02048a18",
+      "symbol": "Sound_SelectIdForPitch",
       "address": "0x02048a18",
       "size": "0x00000004",
       "legacy_source": "src/unnamed/arm9/0204/func_02048a18.c",

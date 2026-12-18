@@ -257,7 +257,7 @@ data_ov102_0214ea20 kind:bss addr:0x0214ea20
 data_ov102_0214ea24 kind:bss addr:0x0214ea24
 data_ov102_0214ea30 kind:bss addr:0x0214ea30
 data_ov102_0214ea3c kind:bss addr:0x0214ea3c
-data_ov102_0214ea48 kind:bss addr:0x0214ea48
-data_ov102_0214ea58 kind:bss addr:0x0214ea58
-data_ov102_0214ea68 kind:bss addr:0x0214ea68
-data_ov102_0214ea78 kind:bss addr:0x0214ea78
+sShellRiddenState kind:bss addr:0x0214ea48
+sShellHeldState kind:bss addr:0x0214ea58
+sShellIdleState kind:bss addr:0x0214ea68
+sShellSlidingState kind:bss addr:0x0214ea78

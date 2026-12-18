@@ -11,8 +11,8 @@
  * `unk_004` is currInterp and `pad_008` covered speed. Only the u16 at 0xc is
  * dFdColor_c's own.
  *
- * DERIVATION. _ZN9dFdWipe_cC1Ev writes data_0208eafc, then
- * data_0208eacc, then data_0208eb2c, then _ZTV9dFdWipe_c, in that
+ * DERIVATION. _ZN9dFdWipe_cC1Ev writes _ZTV8dFader_c, then
+ * _ZTV15dFdBrightness_c, then _ZTV10dFdColor_c, then _ZTV9dFdWipe_c, in that
  * order -- so dFdColor_c sits between dFdBrightness_c and dFdWipe_c. The ROM's
  * own __si_class_type_info records agree: dFdColor_c's single base is
  * dFdBrightness_c.
@@ -21,12 +21,12 @@
  * initialised (`strh r2,[r4,#0xc]`), dFdWipe_c's own sub-object constructor is
  * handed `add r0, r4, #0x10`. The first byte past dFdColor_c is 0x10.
  *
- * VTABLE. data_0208eb2c is ten slots and overrides exactly one,
+ * VTABLE. _ZTV10dFdColor_c is ten slots and overrides exactly one,
  * slot 2 -- AdvanceFade. Slots 3..9 still point at dFdBrightness_c's functions.
  * AdvanceFade is NOT declared first here: the destructor is, so that ~dFdColor_c
  * is the key function. Its D0/D1/D2 sources now define the real destructor;
  * mwcc's `_ZTV10dFdColor_c` relocation binds to the same ROM-proven address
- * point as data_0208eb2c. The ROM RTTI name remains dFdColor_c. An override
+ * point as _ZTV10dFdColor_c. The ROM RTTI name remains dFdColor_c. An override
  * takes its base's slot whatever order it is declared in, so this costs nothing.
  */
 struct dFdColor_c : dFdBrightness_c {

@@ -21,16 +21,16 @@ enum {
  * file's section order equals the ROM's address order.
  */
 
-extern const u16 data_ov026_02112490[2];
+extern const u16 sWhirlpoolBtaKeyRotations[2];
 extern const u16 sWaterLandArea0TexAnimRotations[2];
 extern const fx32 sWaterLandArea0TexAnimScales[1];
 extern const fx32 sWaterLandArea1TexAnimScales[1];
 extern const u16 sWaterLandArea1TexAnimRotations[2];
-extern const fx32 data_ov026_021124a4[2];
+extern const fx32 sWhirlpoolBtaKeyScales[2];
 extern const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2];
-extern const BTAMaterialRecord data_ov026_021124e4[2];
+extern const BTAMaterialRecord sWhirlpoolBtaMaterials[2];
 extern const BTAMaterialRecord sWaterLandArea1TexAnimMaterials[2];
-extern const fx32 data_ov026_02112554[30];
+extern const fx32 sWhirlpoolBtaKeyTranslations[30];
 extern const fx32 sWaterLandArea0TexAnimTranslations[91];
 extern const fx32 sWaterLandArea1TexAnimTranslations[273];
 extern u16 sWaterLandMinimapTiles[2];
@@ -76,7 +76,7 @@ extern StandardEntry sWaterLandArea1Objects[45];
 
 const fx32 sWaterLandArea0TexAnimScales[1] = {0x00001000};
 
-const u16 data_ov026_02112490[2] = {0x0000, 0x0000};
+const u16 sWhirlpoolBtaKeyRotations[2] = {0x0000, 0x0000};
 
 const u16 sWaterLandArea0TexAnimRotations[2] = {0x0000, 0x0000};
 
@@ -84,7 +84,7 @@ const fx32 sWaterLandArea1TexAnimScales[1] = {0x00001000};
 
 const u16 sWaterLandArea1TexAnimRotations[2] = {0xfad8, 0x0000};
 
-const fx32 data_ov026_021124a4[2] = {0x00000800, 0x00001000};
+const fx32 sWhirlpoolBtaKeyScales[2] = {0x00000800, 0x00001000};
 
 char sWaterLandArea1TexAnimMaterialName0[16] = "mat_zz_light_1";
 
@@ -159,12 +159,12 @@ StandardEntry sWaterLandArea0Star2Objects[1] = {
 BTA_File sWhirlpoolBta = {
     0x001e,
     0,
-    (fx32 *)&data_ov026_021124a4[0],
-    (u16 *)&data_ov026_02112490[0],
-    (fx32 *)&data_ov026_02112554[0],
+    (fx32 *)&sWhirlpoolBtaKeyScales[0],
+    (u16 *)&sWhirlpoolBtaKeyRotations[0],
+    (fx32 *)&sWhirlpoolBtaKeyTranslations[0],
     0x0002,
     0,
-    (BTAMaterialRecord *)&data_ov026_021124e4[0],
+    (BTAMaterialRecord *)&sWhirlpoolBtaMaterials[0],
 };
 
 FogEntry sWaterLandFog[2] = {
@@ -503,7 +503,7 @@ const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2] = {
      {0x005b, 0x0000}},
 };
 
-const BTAMaterialRecord data_ov026_021124e4[2] = {
+const BTAMaterialRecord sWhirlpoolBtaMaterials[2] = {
     {0xffff,
      0x0000,
      (char *)&data_ov026_02112dd0[0],
@@ -541,7 +541,7 @@ const BTAMaterialRecord sWaterLandArea1TexAnimMaterials[2] = {
      {0x005b, 0x00b6}},
 };
 
-const fx32 data_ov026_02112554[30] = {
+const fx32 sWhirlpoolBtaKeyTranslations[30] = {
     0x00000000, 0xfffffeef, 0xfffffdde, 0xfffffccd, 0xfffffbbc, 0xfffffaab, 0xfffff99a, 0xfffff889,
     0xfffff777, 0xfffff666, 0xfffff555, 0xfffff444, 0xfffff333, 0xfffff222, 0xfffff111, 0xfffff000,
     0xffffeeef, 0xffffedde, 0xffffeccd, 0xffffebbc, 0xffffeaab, 0xffffe99a, 0xffffe889, 0xffffe777,

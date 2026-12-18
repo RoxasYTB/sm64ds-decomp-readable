@@ -663,7 +663,7 @@
       "kind": "load",
       "symbol": "sKm3RiftClpsBlock",
       "addend": 0,
-      "target_module": "overlays(8,12,13,17,24,33,41,43,47,52,53,54,55,56,58)",
+      "target_module": "ov047",
       "target_address": "0x02111af4"
     },
     {
@@ -671,9 +671,9 @@
       "source": "0x02134e60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov056_02112610",
+      "symbol": "sKm2SusumuClpsBlock",
       "addend": 0,
-      "target_module": "overlays(10,22,24,26,35,43,45,47,52,56)",
+      "target_module": "ov045",
       "target_address": "0x02112610"
     }
   ],

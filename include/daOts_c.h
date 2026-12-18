@@ -91,7 +91,7 @@
 struct SharedFilePtr;
 
 /* The per-variant resource block mFileTable points at: the Bully's at
- * data_ov064_0211b834, the Big Bully's at data_ov064_0211b93c, the Chill
+ * sDonketuFileTable, the Big Bully's at sBDonketuFileTable, the Chill
  * Bully's at sIDonketuFileTable. Each child's InitResources stores its own;
  * the leaf overlays own the bytes. CleanupResources releases files[0..4];
  * SetAnim loads each file's BCA through filePtr; OnAimedAtWithEgg reads

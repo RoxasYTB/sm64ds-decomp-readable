@@ -108,9 +108,9 @@
     {
       "path": "src/game/stages/d_s_entry_methods.cpp",
       "rule": "raw-offset",
-      "match": "(int*)(data_0209ee90+0x1d4",
+      "match": "(int*)(gDebugSettings+0x1d4",
       "count": 1,
-      "reason": "dScEntry_c::RenderWinCounts, folded from src/unnamed/ov075/func_ov075_02117fe4.cpp, reads the base score at data_0209ee90+0x1d4 then adds the player's win count, the same access d_s_entry.cpp's 0211621c helper carries an exception for. The arm9 global's layout is not reconstructed. Follow-up: recover its owning arm9 type and verify all consumers before substituting a shared field.",
+      "reason": "dScEntry_c::RenderWinCounts, folded from src/unnamed/ov075/func_ov075_02117fe4.cpp, reads the base score at gDebugSettings+0x1d4 then adds the player's win count, the same access d_s_entry.cpp's 0211621c helper carries an exception for. The arm9 global's layout is not reconstructed. Follow-up: recover its owning arm9 type and verify all consumers before substituting a shared field.",
       "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021165b0..0x0211a854. 67/67 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked (tools/tubuild.py verify ov075/d_s_entry_methods); rombuild 106/106 exact."
     },
     {
@@ -124,7 +124,7 @@
     {
       "path": "src/game/stages/d_s_entry.cpp",
       "rule": "raw-offset",
-      "match": "(int*)(data_0209ee90+0x1d4",
+      "match": "(int*)(gDebugSettings+0x1d4",
       "count": 1,
       "reason": "Inherited score field access in absorbed helper 0211621c; ROM loads the base score at offset 0x1d4 then adds the per-player delta. The cross-overlay global layout is not yet reconstructed. Follow-up: recover its owning arm9 type and verify all consumers before substituting a shared field.",
       "evidence": "Original helpers at main 67bf07b, ov075 02116128..021165b0; retained 15-function entry TU strictly verified in 6f196502, full 106/106 module proof. Formatting preserves complete raw ELF; follow-up scope recorded in overlay-functions1016 handoff."
@@ -1652,7 +1652,7 @@
     {
       "path": "src/system/boot/MainLoop.cpp",
       "rule": "raw-offset",
-      "match": "(int*)(data_0209ee90+0x108",
+      "match": "(int*)(gDebugSettings+0x108",
       "count": 1,
       "reason": "Carried verbatim from the absorbed func_020197b8.cpp main loop. The folded TU is byte-identical; no field name or owner type is established by the tree, so the fold preserves the existing access rather than inventing one.",
       "evidence": "present verbatim in pre-fold src/unnamed/arm9/0201/func_020197b8.cpp; arm9/func_02019dfc linkcheck DATA-VERIFIED, full ROM identical"

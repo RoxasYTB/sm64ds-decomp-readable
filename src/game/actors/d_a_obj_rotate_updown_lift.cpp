@@ -120,12 +120,12 @@ extern ClsnFile gObjUpdnliftCollisionFile;
 extern ModelFile gHsUpdownLiftModelFile;
 extern ClsnFile gHsUpdownLiftCollisionFile;
 extern CLPS_Block gRotateUpdownLiftClps;
-extern CLPS_Block data_ov008_02111244;
+extern CLPS_Block sHsUpdownLiftClpsBlock;
 
 UpdownFileRow sRotateUpdownLiftFiles[3] = {
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
-    {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &data_ov008_02111244},
+    {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &sHsUpdownLiftClpsBlock},
 };
 
 /* Node 5's Y of each path is the watcher's spawn height. */
@@ -173,7 +173,7 @@ extern "C" {
 extern void hold_d_a_obj_rotate_updown_lift(dBgW_KcMbg *self, KCL_File *file, const Matrix4x3 *mat,
                                             int scale, s16 angY, CLPS_Block *clps);
 }
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 {
@@ -230,7 +230,7 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
     if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
         return;
     player.IncMegaKillCount();
-    func_02012694(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
     KillByMegaChar(player);
     mAngle.y = mPrevAngle.y;
 }

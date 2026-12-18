@@ -93,7 +93,7 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
 
     /* Result-slot accessors. mClsnResult1/2/3 are the floor / wall /
        underneath hit records: dBgCh_Actr::GetFloorResult and
-       ::GetWallResult return through func_02037938 / func_020378dc, and the
+       ::GetWallResult return through dBgCh_SphCrr::GetFloorResult / dBgCh_SphCrr::GetWallResult, and the
        dBgW_KcMbg DetectClsn merges into the same slots behind flag bits
        4 / 8 / 0x10. */
     dBgPi *GetFloorResult();

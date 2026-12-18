@@ -12,7 +12,7 @@
  * off emits D1, D0, then a homeless D2, and .text follows source order.
  */
 // What stays, and why:
-// - Vec3_Asr, func_02012694 and UpdateKillByWallOrGround have no shared header,
+// - Vec3_Asr, PlayBank3SoundAtPosition and UpdateKillByWallOrGround have no shared header,
 //   so they keep a local extern "C" block.
 // - Behavior tests the two Yoshi-mouth flags and the hitter's actor ID
 //   through int flag locals. Tested inline, the branches change shape.
@@ -65,7 +65,7 @@ const s32 sSparkParticleByVariant[5] = {0xa1, 0x106, 0x80, 0xa1, 0xb0};
 
 /* local extern: arm9/ov002 C helpers with no shared header yet. Vec3_Asr is
    not among them any more -- math/CalcLib.h, included above, declares it. */
-void func_02012694(unsigned int, const Vector3 *);
+void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 
 /* D1: own vptr, then the members in reverse declaration order (dExtShadowModel_c,
  * dBgCh_Actr, dCcAc_c), then dEnemyBase_c's destructor. D0 is the same body
@@ -264,7 +264,7 @@ int daFPknBall_c::Behavior() {
                             DisappearPoofDustAt(dustArg2);
                         }
                         if (mVariant == VARIANT_COIN_DROP)
-                            func_02012694(0x157, &mCamSpacePos);
+                            PlayBank3SoundAtPosition(0x157, &mCamSpacePos);
                         MarkForDestruction();
                     }
                 }
@@ -311,7 +311,7 @@ int daFPknBall_c::Behavior() {
             DisappearPoofDustAt(dustArg3);
         }
         if (mVariant == VARIANT_COIN_DROP)
-            func_02012694(0x157, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x157, &mCamSpacePos);
         MarkForDestruction();
     }
 

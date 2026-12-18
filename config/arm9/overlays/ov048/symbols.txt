@@ -33,16 +33,16 @@ sFRingMatAnim kind:data(any) addr:0x021115e4 ambiguous
 sFRingTexAnim kind:data(any) addr:0x021115f4 ambiguous
 sKoopa3BossObjSubTables kind:data(any) addr:0x0211160c
 sKoopa3BossLevelInfo kind:data(any) addr:0x02111624 ambiguous
-data_ov048_02111640 kind:data(any) addr:0x02111640 ambiguous
-data_ov048_02111660 kind:data(any) addr:0x02111660 ambiguous
-data_ov048_02111680 kind:data(any) addr:0x02111680 ambiguous
-data_ov048_021116a0 kind:data(any) addr:0x021116a0 ambiguous
-data_ov048_021116c0 kind:data(any) addr:0x021116c0 ambiguous
-data_ov048_021116e0 kind:data(any) addr:0x021116e0 ambiguous
-data_ov048_02111700 kind:data(any) addr:0x02111700 ambiguous
-data_ov048_02111720 kind:data(any) addr:0x02111720 ambiguous
-data_ov048_02111740 kind:data(any) addr:0x02111740 ambiguous
-data_ov048_02111760 kind:data(any) addr:0x02111760 ambiguous
+sKb3DClpsBlock kind:data(any) addr:0x02111640 ambiguous
+sKb3JClpsBlock kind:data(any) addr:0x02111660 ambiguous
+sKb3EClpsBlock kind:data(any) addr:0x02111680 ambiguous
+sKb3HClpsBlock kind:data(any) addr:0x021116a0 ambiguous
+sKb3AClpsBlock kind:data(any) addr:0x021116c0 ambiguous
+sKb3FClpsBlock kind:data(any) addr:0x021116e0 ambiguous
+sKb3BClpsBlock kind:data(any) addr:0x02111700 ambiguous
+sKb3GClpsBlock kind:data(any) addr:0x02111720 ambiguous
+sKb3CClpsBlock kind:data(any) addr:0x02111740 ambiguous
+sKb3IClpsBlock kind:data(any) addr:0x02111760 ambiguous
 data_ov048_02111768 kind:data(any) addr:0x02111768 ambiguous
 sKoopa3BossClps kind:data(any) addr:0x02111780
 sKoopa3BossEntrances kind:data(any) addr:0x021117c0

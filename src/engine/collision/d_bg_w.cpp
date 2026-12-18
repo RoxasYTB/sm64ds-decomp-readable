@@ -20,7 +20,7 @@ extern "C" {
 
 /* The default CLPS entry (gDefaultClps, 8 bytes) precedes the enabled
    colliders, one slot per dBgW instance (dBgW.h). The linker defines
-   data_020a0c80, inside this object's .bss run. */
+   gActiveMeshColliders, inside this object's .bss run. */
 u8 gDefaultClps[0x68];
 }
 extern int SurfaceInfo_TestFlag0x20(int *clpsWords);
@@ -265,7 +265,7 @@ void dScStage_c::ResetMeshColliders() {
         gActiveMeshColliders[slot] = 0;
 }
 
-void func_020391f0(void) {}
+void StageRenderHookStub(void) {}
 
 int dBgW::Enable(dActor_c *actor) {
     for (s32 slot = 0; slot < 24; slot++) {

@@ -28,7 +28,7 @@
  * - dBgW::SetClipOffsetY / dBgW::SetClipRadius store the collider words at +0x10
  *   and +0x0c (0xc0000 / 0xe0000, the profile ranges). Those names belong
  *   to dBgW.
- * - func_02012694 is Sound::Play of bank 3 at a pointer
+ * - PlayBank3SoundAtPosition is Sound::Play of bank 3 at a pointer
  *   (src/engine/sound/Sound.cpp). OnHitByMegaChar passes &mCamSpacePos. It is
  * not Sound::PlayBank3.
  * - OnAttacked1 and OnHitByMegaChar take coined references. A
@@ -66,7 +66,7 @@ struct ArrowSignAssets {
 
 /* local extern: this file does not include the header that declares it. */
 extern "C" void Matrix4x3_FromRotationY(void *mtx, int angle);
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 /* The model, KCL and CLPS for each of the two variants. */
 extern "C" ArrowSignAssets sYajirusiAssets[];
@@ -135,7 +135,7 @@ int daObjYajirusi_c::CleanupResources() {
 
 void daObjYajirusi_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
-    func_02012694(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
     KillByMegaChar(player);
 }
 

@@ -78,7 +78,7 @@ struct ModelFile;
  * 0x13c is a ModelFile *: all three of its sources (gPowerStarModelFile,
  * a gKeyModelFiles entry, gKoopaKeyModelFile) are ModelFile objects.
  * 0x140 stays void*: mState below holds a state record's address, which
- * func_ov100_021453d8 installs (see the note in d_a_door.cpp).
+ * daDoor_c::SetState installs (see the note in d_a_door.cpp).
  *
  * Field NAMES elsewhere are placeholders and cannot change codegen. Offsets
  * and widths are observed.
@@ -97,7 +97,7 @@ struct daDoor_c : dActor_c {
 
     /* This class's own storage, 0x138..0x147 -- see SIZE above.
        The decoration group. A door variant may hang a second model off itself. Only
-       InitResources fills it and only when data_ov100_02148204[param1] carries
+       InitResources fills it and only when gDoorVariantTable[param1] carries
        a second file (`e->keyFile`). Which doors carry one: variant 1, the
        star doors (the file is chosen by star count) and the key doors (one
        shared file); what each of those models shows is not identified.

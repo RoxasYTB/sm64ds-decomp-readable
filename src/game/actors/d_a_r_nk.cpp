@@ -147,7 +147,7 @@ extern StateFunc sRNkStates[6];
 extern "C" unsigned int Sound_PlayBank3_2D(unsigned int id);
 extern signed char gCurrentSublevel; /* LEVEL_ID */
 extern u8 gShowRaceTimer;            /* nonzero: dMeter_c draws the race timer */
-void func_02012694(u32 a, const Vector3 *b);
+void PlayBank3SoundAtPosition(u32 a, const Vector3 *b);
 extern u8 gMsgChoiceResult;            /* MESSAGE_RESULT: which answer the player picked (1 or 2) */
 extern Timer gRaceTimer;            /* TIME_TIMER: the course timer */
 /* The existing C initializer erases pointer slots to integers. Keep the
@@ -439,7 +439,7 @@ void daRNk_c::StateRace() {
         if (this->mPlayer->GetTalkState() != -1)
             return;
         Sound::PlaySub(0x1f, 0x7f, 0, 0x7f000, 0);
-        func_02012694(kSfx4D, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
         Sound::LoadAndSetMusic_Layer2(kMusicRace);
         this->mIsRacing = 1;
         this->mStep++;

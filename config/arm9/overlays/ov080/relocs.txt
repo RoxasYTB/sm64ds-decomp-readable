@@ -720,7 +720,7 @@ from:0x02128320 kind:load to:0x02010130 module:main
 from:0x02128324 kind:load to:0x0201012c module:main
 from:0x02128328 kind:load to:0x02010124 module:main
 from:0x0212832c kind:load to:0x020100dc module:main
-from:0x02128334 kind:load to:0x02114350 module:overlays(14,15,16,20,21,22,29,34)
+from:0x02128334 kind:load to:0x02114350 module:overlay(22)
 from:0x0212833c kind:load to:0x02011268 module:main
 from:0x02128340 kind:load to:0x02011244 module:main
 from:0x02128348 kind:load to:0x02011220 module:main

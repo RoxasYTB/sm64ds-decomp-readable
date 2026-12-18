@@ -35,7 +35,7 @@ struct BMD_File;
 struct KCL_File;
 struct CLPS_Block;
 
-void func_02012694(unsigned int, const Vector3 *);
+void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 extern "C" int CopyTexPalFromLevelModel(void *);
 
 /* One row per mVariant: where that platform piece sits (whole units,
@@ -52,16 +52,16 @@ extern Matrix4x3 gViewMtx;
 extern SharedFilePtr *const sKpa3BgModelFiles[];
 extern SharedFilePtr *const sKpa3BgCollisionFiles[];
 extern CLPS_Block *sKpa3BgClpsBlocks[];
-extern CLPS_Block data_ov008_021116c0;
-extern CLPS_Block data_ov008_02111700;
-extern CLPS_Block data_ov008_02111740;
-extern CLPS_Block data_ov008_02111640;
-extern CLPS_Block data_ov008_02111680;
-extern CLPS_Block data_ov008_021116e0;
-extern CLPS_Block data_ov008_02111720;
-extern CLPS_Block data_ov008_021116a0;
-extern CLPS_Block data_ov008_02111760;
-extern CLPS_Block data_ov008_02111660;
+extern CLPS_Block sKb3AClpsBlock;
+extern CLPS_Block sKb3BClpsBlock;
+extern CLPS_Block sKb3CClpsBlock;
+extern CLPS_Block sKb3DClpsBlock;
+extern CLPS_Block sKb3EClpsBlock;
+extern CLPS_Block sKb3FClpsBlock;
+extern CLPS_Block sKb3GClpsBlock;
+extern CLPS_Block sKb3HClpsBlock;
+extern CLPS_Block sKb3IClpsBlock;
+extern CLPS_Block sKb3JClpsBlock;
 extern int gLoadTexturesOnRegister;
 
 typedef void (daKpa3Bg_c::*Handler)();
@@ -182,7 +182,7 @@ void daKpa3Bg_c::StateCheck() {
 
 /* mState 2, N64's falling_bowser_plat_act_fall: the platform lifts, then
  * falls away. On mPhase 0 and 22 it plays sound 0xbc at a point computed
- * from this variant's (x, z, angle) row: func_02012694 takes its position
+ * from this variant's (x, z, angle) row: PlayBank3SoundAtPosition takes its position
  * from mCamSpacePos, so the point is written there and the old value put
  * back afterwards. Before mPhase 22 it calls Earthquake and moves up at
  * mSpeed.y 0x8000 (8.0) with no gravity; from 22 mVertAccel is -0x4000.
@@ -205,7 +205,7 @@ void daKpa3Bg_c::StateFall() {
         pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
         Vec3_AsrInPlace(&pos, 3);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
-        func_02012694(0xbc, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0xbc, &mCamSpacePos);
         mCamSpacePos = saved;
     }
 
@@ -318,7 +318,7 @@ HandlerEntry sKpa3BgStates[3] = {
 /* One row per mVariant: the CLPS block of the course overlay that spawns
  * this platform. The block itself is shared with that course. */
 CLPS_Block *sKpa3BgClpsBlocks[10] = {
-    &data_ov008_021116c0, &data_ov008_02111700, &data_ov008_02111740, &data_ov008_02111640,
-    &data_ov008_02111680, &data_ov008_021116e0, &data_ov008_02111720, &data_ov008_021116a0,
-    &data_ov008_02111760, &data_ov008_02111660,
+    &sKb3AClpsBlock, &sKb3BClpsBlock, &sKb3CClpsBlock, &sKb3DClpsBlock,
+    &sKb3EClpsBlock, &sKb3FClpsBlock, &sKb3GClpsBlock, &sKb3HClpsBlock,
+    &sKb3IClpsBlock, &sKb3JClpsBlock,
 };

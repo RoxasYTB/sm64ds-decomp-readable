@@ -36,10 +36,10 @@ void Session_SeatLocalPlayers(int n);
 
 /* The per-language compressed OBJ graphics and OAM template tables point
    at file data other translation units own. */
-extern u8 data_02096f08[], data_02097230[], data_020975d4[], data_02097950[], data_02097ca4[];
+extern u8 sLanguageObjGraphicsEn[], sLanguageObjGraphicsFr[], sLanguageObjGraphicsDe[], sLanguageObjGraphicsIt[], sLanguageObjGraphicsEs[];
 struct OamAttr;
-extern struct OamAttr data_02098b58[], data_02098d20[], data_02098e60[], data_02098fa0[],
-    data_02099068[];
+extern struct OamAttr sLanguageObjSpritesEn[], sLanguageObjSpritesFr[], sLanguageObjSpritesDe[], sLanguageObjSpritesIt[],
+    sLanguageObjSpritesEs[];
 
 /* The archived files these loaders read (en1.narc from 0x8400, c2d.narc from 0x9800). */
 enum MultiplayerScreensFile {
@@ -61,10 +61,10 @@ unsigned char gMatchPlayerCount = 1;
 
 /* Per-language file pointers, then OAM templates, indexed by GetLanguageIndex(). */
 void *gLanguageObjGraphics[5] = {
-    data_02096f08, data_02097230, data_020975d4, data_02097950, data_02097ca4,
+    sLanguageObjGraphicsEn, sLanguageObjGraphicsFr, sLanguageObjGraphicsDe, sLanguageObjGraphicsIt, sLanguageObjGraphicsEs,
 };
 struct OamAttr *gLanguageObjSprites[5] = {
-    data_02098b58, data_02098d20, data_02098e60, data_02098fa0, data_02099068,
+    sLanguageObjSpritesEn, sLanguageObjSpritesFr, sLanguageObjSpritesDe, sLanguageObjSpritesIt, sLanguageObjSpritesEs,
 };
 
 /* Per-language file IDs, indexed by GetLanguageIndex(). */

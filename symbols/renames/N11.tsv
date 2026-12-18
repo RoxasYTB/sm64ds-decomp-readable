@@ -1,0 +1,202 @@
+module	addr	old	new	evidence
+main	0x02092660	data_02092660	gSceneAlive	dScene_c::SpawnIfNecessary sets it when it spawns the queued scene and waits while it is set; AfterCleanupResources (success) and PrepareToSpawnBoot clear it
+main	0x0209e660	data_0209e660	gOamMainScreenOnly	OAM: while set, every sprite goes to the main buffer, OAM::Reset clears all 128 main entries and OAM::Load sends only the main buffer; the 3D minigame scene sets it around its one-screen setups
+main	0x0209ee90	data_0209ee90	gDebugSettings	a block of switches read in gameplay and mostly never written by retail: +0x248 skips daPly_c damage, +0x345 the debug font flag (SetDebugFontLoaded), +0x108 bit 4 keeps the VBlank count (RunMainLoop); InitGame sets +0x44, the projection W scale dCamera_c reads
+main	0x020a0e5a	data_020a0e5a	gPadDataPressed	the pressed halfword of gPadData[0] (controller_input.h: PadData.pressed at +2); readers index it [slot * 2]
+main	0x020a0efc	data_020a0efc	gLinkResyncCountdown	Link_StepWireless: set to 3 when the host record (flag 0x2000) or the local one (0x4000) asks; while non-zero it clears the sync bytes and the handshake, counts down and returns early
+main	0x020a0f14	data_020a0f14	gLinkBufferMode	Link_AllocateBuffers stores its argument here (Link_StepWireless passes 2); Wireless_StartDataSharing uses double mode when it is at most 1
+main	0x020a0f38	data_020a0f38	gWfsStat	the crash screen prints it as "WFS STAT:%08x" (sCrashWfsStatFormat) when non-zero; WFSi_ForceWakeupCard sets 0x80000000
+main	0x020a0f50	data_020a0f50	gDownloadPlayParentStep	Link_StepDownloadPlayParent's switch: steps 0-6 (allocate and measure, start parent, seat children, wait bootable, answer, end)
+main	0x020a0f9d	data_020a0f9d	gDownloadPlayChildAcceptedFromAid1	gDownloadPlayChildAccepted + 1: the three children's flags (AID 1-3); Wireless_OnStartParent and Link_StepDownloadPlayParent walk it
+main	0x020a0fa6	data_020a0fa6	gPlayerMacAddressesFromAid1	gPlayerMacAddresses[1]: the children's three MAC addresses (AID 1-3)
+main	0x020a0fbe	data_020a0fbe	gDownloadPlayMacAddressesFromAid1	gDownloadPlayMacAddresses[1]: the three accepted children's MAC addresses Wireless_OnStartParent compares a connecting child against
+main	0x020a2400	data_020a2400	gWfsWorkContext	gWfsWork.context (gWfsWork + 0x440, arm9_a1fc0_file_share.h): WFSi_TaskThread and WFSi_OnParentSystemCallback take the parent context through it
+main	0x020a2404	data_020a2404	gWfsRecvMsgArgs	gWfsWorkContext + 4: the arg word of recv_msg[0]; WFSi_OnParentSystemCallback stores each child's message arg at [aid * 0xc]
+main	0x020a2408	data_020a2408	gWfsRecvMsgPacketLows	gWfsWorkContext + 8: the pck_l byte of recv_msg[0]; WFSi_OnParentSystemCallback stores each child's at [aid * 0xc]
+main	0x020a2409	data_020a2409	gWfsRecvMsgTailBytes	gWfsWorkContext + 9: bytes 9-11 of recv_msg[0]; WFSi_OnParentSystemCallback copies the message's last three bytes there per child
+main	0x0200f7f0	_Z13func_0200f7f0P8dActor_cPt	_Z13PlayStarSoundP8dActor_cPt	the PlaySecretSound starter shape on sub-sound 0x21, NCS_BGM_STAR in sound_data.sdat, for 105 frames; daSoundObj_c param 2
+main	0x02012694	_Z13func_02012694jPK7Vector3	_Z24PlayBank3SoundAtPositionjPK7Vector3	Sound::Play(3, id, *pos): the C++ twin of PlayBank3SoundAt (same body)
+main	0x02012dbc	_Z13func_02012dbci	_Z18StopMinigameSoundsi	NNS_SndPlayerStopSeqByPlayerNo(0xe = NCS_PLAYER_SE_MINIGAME in sound_data.sdat, fade); dScMgAmida_c calls it
+main	0x02012dd0	_Z13func_02012dd0Pv	_Z26StopMinigameMusicAndSoundsPv	stops players 0, 1, 0xe, 0x15, 0x1f (NCS_PLAYER_BGM_MAIN, BGM_SUB, SE_MINIGAME, SE_MG_PRIORITY, SE_MG_COIN in sound_data.sdat) with one fade; the minigame state machine calls it
+main	0x020391f0	_Z13func_020391f0v	_Z19StageRenderHookStubv	empty; dScStage_c::Render calls it between the particles and the fog
+main	0x0203d4d0	_Z13func_0203d4d0PvPiS0_	_Z20Vector2_CrossProductPvPiS0_	a[0]*b[1] - a[1]*b[0] in fx32 (Vector2::Cross's body on two int[2]); its first argument is unused
+main	0x0203d73c	func_0203d73c	Vector3s_EmptyConstructor	four bytes of bx lr that daHanachan_c's factory hands __cxa_vec_ctor for its 6-byte Vector3s array (types.h); twin of Vector2_EmptyConstructor
+main	0x02048a18	func_02048a18	Sound_SelectIdForPitch	returns its first argument: Sound_PlayAtWithPitch passes (id, pitch) and plays the id it returns
+ov079	0x02123d4c	func_ov079_02123d4c	Btn_GetBodyCenter	daBtn_c's mPos moved forward by sin(pitch) * 200 (400 for the king) along its yaw, plus OnAimedAtWithEgg's height: where its body lands dust and where an egg aims
+ov002	0x020ae73c	_ZN12dEnemyBase_c19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr	_ZN12dEnemyBase_c24StartShortKnockbackDeathEP8dActor_cP10dBgCh_Actr	death start slot 7 (sEnemyDeathStartFuncs): away from the attacker at 10 up and a sixth of the punch knockback, timer 8, NCS_SE_PT_HIT_H
+ov002	0x020ae454	_ZN12dEnemyBase_c19func_ov002_020ae454ER10dBgCh_Actr	_ZN12dEnemyBase_c25UpdateShortKnockbackDeathER10dBgCh_Actr	death update slot 7 (sEnemyDeathFuncs): when the timer runs out or the enemy touches ground or a wall, spawns its coin and dies
+ov002	0x020f9468	_Z19func_ov002_020f9468P12daSoundObj_cPt	_Z21SoundObj_PlayRowSoundP12daSoundObj_cPt	daSoundObj_c starter (params 3, 5, 6): plays the row's sub-sound for counterLimit - 15 frames at the row's volume, then waits for it to end
+ov002	0x020f93a8	_Z19func_ov002_020f93a8P12daSoundObj_cPt	_Z27SoundObj_PlayRowSoundLoopedP12daSoundObj_cPt	daSoundObj_c starter (param 4, NCS_BGM_CLEAR): plays the row's sub-sound always looped with a five times slower volume ramp
+ov002	0x0210c018	data_ov002_0210c018	sSoundObjParam5Starter	{SoundObj_PlayRowSound, 0}: sSoundObjStartersByParam[5]
+ov002	0x0210c020	data_ov002_0210c020	sPlayStarSoundStarter	{PlayStarSound, 0}: sSoundObjStartersByParam[2]
+ov002	0x0210c028	data_ov002_0210c028	sSoundObjParam6Starter	{SoundObj_PlayRowSound, 0}: sSoundObjStartersByParam[6]
+ov002	0x0210c030	data_ov002_0210c030	sSoundObjParam4Starter	{SoundObj_PlayRowSoundLooped, 0}: sSoundObjStartersByParam[4]
+ov002	0x0210c038	data_ov002_0210c038	sSoundObjParam3Starter	{SoundObj_PlayRowSound, 0}: sSoundObjStartersByParam[3]
+ov100	0x02148204	data_ov100_02148204	gDoorVariantTable	DoorVariantInfo[19] indexed by the door's param1 (model, decoration, stars needed, key index, save bit, message)
+ov100	0x02148704	data_ov100_02148704	gDoorCharacterIntroActive	daDoor_c: set when a character door is unlocked with its key (St_UnlockingWithKey_Init), cleared when the character intro ends (St_CharIntro_Main)
+ov055	0x02111b64	data_ov055_02111b64	gMirrorLuigiFadeDither	daLuigi_c::Behavior adds kFadeFull - gMirrorLuigiFade to it each frame; its carry bit 0x20000 hides the mirror Luigi, and Player_RenderMirrorReflection draws the player's own reflection only while it is set or the fade is 0
+ov055	0x02111b68	data_ov055_02111b68	gMirrorLuigiRequest	daLuigi_c's request word: bit 0 resets the fade (daObjKey_c on landing), bit 1 fades Luigi in (daLuigi_c::RequestAppearFade, the Boo in daTrs_c)
+ov055	0x02111b6c	data_ov055_02111b6c	gMirrorLuigiFade	the mirror Luigi's fade, 0 (hidden) to 0x1ffff; daTrs_c waits for it, daLuigi_c::Render and the player's mirror reflection test it
+ov002	0x0210bb7c	data_ov002_0210bb7c	sDemoCloudViewPositions	daDemo_c's cloud render draws the obj_kumo model at these three view-space translations (handoff N7)
+ov002	0x0210bcf0	data_ov002_0210bcf0	sDemoPeachEndingAnimList	gGameMode 2 BCA list: the 13 peach_ed animations, sibling of sDemoPeachOpeningAnimList (handoff N7)
+ov002	0x0210bd24	data_ov002_0210bd24	sDemoPeachEndingTexSeqList	gGameMode 2 BTP list: the 13 matching texture sequences, sibling of sDemoPeachOpeningTexSeqList (handoff N7)
+main	0x0209f2c0	gClockTowerSetting	gLevelEntryBand	was gClockTowerSetting: daChScene_c::LoadDestinationLevel stores the entry band (mAngle.z) before LoadLevel; the TTC objects index their speed tables by it and WC_MIZU picks the water level by it (handoff N4)
+itcm	0x01ff97d8	func_01ff97d8	SoftFp_Compare3Way	the soft-float comparison block; its first entry compares two floats and returns 0 equal, 1 less, 2 greater (the asm body); _fls, _fgr, _deq, _dls are entries inside it
+move	-	src/unnamed/arm9/01ff/func_01ff97d8.c	src/system/runtime/fp/SoftFp_Compare3Way.c	
+itcm	0x01ff8000	func_01ff8000	_dadd	alias collapsed: _dadd was the zero-size alias at the same address and the name src/_dadd.c defines; the sized row takes it and the address name goes
+itcm	0x01ff8708	func_01ff8708	_dmul	alias collapsed: _dmul was the zero-size alias at the same address and the name src/_dmul.c defines; the sized row takes it and the address name goes
+itcm	0x01ff8e10	func_01ff8e10	_dsub	alias collapsed: _dsub was the zero-size alias at the same address and the name src/_dsub.c defines; the sized row takes it and the address name goes
+itcm	0x01ff9378	func_01ff9378	_fadd	alias collapsed: _fadd was the zero-size alias at the same address and the name src/_fadd.c defines; the sized row takes it and the address name goes
+itcm	0x01ffa344	func_01ffa344	_ffix	alias collapsed: _ffix was the zero-size alias at the same address and the name src/_ffix.c defines; the sized row takes it and the address name goes
+itcm	0x01ffa4bc	func_01ffa4bc	_fflt	alias collapsed: _fflt was the zero-size alias at the same address and the name src/_fflt.c defines; the sized row takes it and the address name goes
+itcm	0x01ffa594	func_01ffa594	_fsub	alias collapsed: _fsub was the zero-size alias at the same address and the name src/_fsub.c defines; the sized row takes it and the address name goes
+itcm	0x01ffaa34	func_01ffaa34	_ll_sdiv	alias collapsed: _ll_sdiv was the zero-size alias at the same address and the name src/_ll_sdiv.c defines; the sized row takes it and the address name goes
+ov058	0x02111af4	sKm3RiftClpsBlock	data_ov058_02111af4	back to a placeholder: the Playroom overlay is all zeros here; the CLPS block daLinelift2_c reads is the Koopa3 Map one (ov047)
+ov047	0x02111af4	data_ov047_02111af4	sKm3RiftClpsBlock	the CLPS block daLinelift2_c pairs with km3_rift (first entry of gLinelift2ClpsBlocks); CLPS magic in the Koopa3 Map overlay
+main	0x020a0edc	data_020a0edc	gZeroRotation	a zero Vector3s (cstd_sqrt.cpp builds it to 0,0,0); the ? block's feather prize and the minigame hosts copy their starting angles from it
+main	0x020a0dbc	data_020a0dbc	gShort2Zero	the Short2 (0, 0) Vec3_ApproachHorz.cpp owns; the trampoline minigames reset mTouchStart and mTouch to it
+main	0x020a0db8	data_020a0db8	gShort2One	the Short2 (1, 1) defined right after gShort2Zero in Vec3_ApproachHorz.cpp (see Short2.h)
+main	0x0209d5b8	data_0209d5b8	gAsyncJobThread	the OSThread AsyncJob_Start creates, sets the stack warning on and wakes for the job callback
+main	0x0209cef0	data_0209cef0	gStageResourcesReady	dScStage_c::InitResources sets it once the level files, fog, skybox and texture animations are loaded; CleanCommonModelDataArr clears it; the star and the key clear their event bits only while it is 0
+main	0x02086efc	data_02086efc	sCameraUpVector	(0, 1.0, 0): the up vector dCamera_c passes to G3i_LookAt_
+main	0x02086f08	data_02086f08	sCameraUpVectorOverhead	(0, 0, -1.0): the up vector dCamera_c uses instead when the eye is straight above the target (horizontal distance 0)
+main	0x02086f14	data_02086f14	sSnapPosOffset	(0, 0, -dist): SnapToPlayer writes the scaled posDist into z and rotates it by the player's facing to place pos
+main	0x02086f20	data_02086f20	sPlaceBehindPosOffset	same as sSnapPosOffset for PlaceBehindTargetPlayer
+main	0x02086f2c	data_02086f2c	sLookAtOffset	(0, 0, dist): SnapToPlayer, PlaceBehindTargetPlayer and the follow handler write the scaled lookAtDist into z and rotate it by the player's facing
+main	0x02086f38	data_02086f38	sPauseViewBoundsBombHei	four fx32 bounds CalcPauseView clamps to in SUBLEVEL_BOMBHEI_MAP
+main	0x02086f48	data_02086f48	sPauseViewBoundsWaterCity	four fx32 bounds CalcPauseView clamps to in SUBLEVEL_WATER_CITY (only above y 0)
+main	0x02086f58	data_02086f58	sFixedCameraLimits	the Entry3 rows UpdateFixedCamera reads (row p1): max distance, max distance with mFlags 0xc00, fraction
+ov102	0x0214ea48	data_ov102_0214ea48	sShellRiddenState	daShl_c state record: St_Ridden_Init / St_Ridden_Main
+ov102	0x0214ea58	data_ov102_0214ea58	sShellHeldState	daShl_c state record: St_Held_Init / St_Held_Main
+ov102	0x0214ea68	data_ov102_0214ea68	sShellIdleState	daShl_c state record: St_Idle_Init / St_Idle_Main
+ov102	0x0214ea78	data_ov102_0214ea78	sShellSlidingState	daShl_c state record: St_Sliding_Init / St_Sliding_Main
+ov053	0x021123a4	data_ov053_021123a4	sKurikingFaceMaterialName	"mat_face", the material the Goomboss material animation record names
+ov053	0x021123b0	data_ov053_021123b0	sKurikingEyeLMaterialName	"mat_eye_l", the material the Goomboss texture SRT animation records name first
+ov053	0x021123bc	data_ov053_021123bc	sKurikingEyeRMaterialName	"mat_eye_r", the second material of the Goomboss texture SRT animation records
+main	0x0208715c	data_0208715c	sCameraModeDefault	the CamMode DefaultState_Init sets and ResetCamera puts in mAreaMode: the area-chosen default follow
+main	0x0208733c	data_0208733c	sCameraMode8Directions	the CamMode of the turn-by-buttons follow, Super Mario 64's mode_8_directions_camera
+main	0x020873dc	data_020873dc	sCameraModeFixed	the CamMode of the fixed-point follow, Super Mario 64's update_fixed_camera
+main	0x02087404	data_02087404	sCameraModeSpiralStairs	the CamMode of the view-object orbit, Super Mario 64's update_spiral_stairs_camera
+main	0x0208742c	data_0208742c	sCameraModeParallelTracking	the CamMode of the path follow, Super Mario 64's update_parallel_tracking_camera
+main	0x0208729c	data_0208729c	sCameraModeZoom	the CamMode CameraZoomState_Init sets (the camera-zoom state daPly_c::St_CameraZoom_Init enters)
+main	0x0208747c	data_0208747c	sCameraModeHold	the CamMode used while CAM_FLAG_HOLD_MODE is set, until the player gets away
+main	0x020874cc	data_020874cc	sCameraModeGrabBowserTailTurn	the CamMode GrabBowserTailState_Init sets while it eases mBaseAngleOffset back to 0
+main	0x020874f4	data_020874f4	sCameraModeGrabBowserTail	the CamMode GrabBowserTailState_Main switches to once mBaseAngleOffset is back to 0
+ov100	0x02148708	data_ov100_02148708	sKuppaMsgBgmCountdown	the countdown daDoor_c::StartKuppaMsgBgm starts, UpdateKuppaMsgBgm ticks (DecIfAbove0_Short) and IsKuppaMsgBgmOver tests for zero
+ov002	0x020ff014	data_ov002_020ff014	sEnemyCoinActorIds	{COIN, RED_COIN, BLUE_COIN, 0}: dEnemyBase_c spawns entry mCoinType - 1 as its coin drop
+ov048	0x021116c0	data_ov048_021116c0	sKb3AClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_a (row A of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111700	data_ov048_02111700	sKb3BClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_b (row B of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111740	data_ov048_02111740	sKb3CClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_c (row C of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111640	data_ov048_02111640	sKb3DClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_d (row D of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111680	data_ov048_02111680	sKb3EClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_e (row E of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x021116e0	data_ov048_021116e0	sKb3FClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_f (row F of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111720	data_ov048_02111720	sKb3GClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_g (row G of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x021116a0	data_ov048_021116a0	sKb3HClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_h (row H of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111760	data_ov048_02111760	sKb3IClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_i (row I of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov048	0x02111660	data_ov048_02111660	sKb3JClpsBlock	the CLPS block daKpa3Bg_c pairs with kb3_j (row J of its CLPS table, d_a_kpa3_bg.cpp); the ROM has the CLPS magic here in the Koopa3 Boss overlay
+ov043	0x02111be0	data_ov043_02111be0	sKm1DeruClpsBlock	the CLPS block daObjSimpleLift_c pairs with km1_deru (d_a_obj_simple_lift.cpp); CLPS magic in the Koopa1 Map overlay
+ov047	0x02111b34	data_ov047_02111b34	sKm3Deru01ClpsBlock	the CLPS block daObjSimpleLift_c pairs with km3_deru01; CLPS magic in the Koopa3 Map overlay
+ov047	0x02111b74	data_ov047_02111b74	sKm3Deru02ClpsBlock	the CLPS block daObjSimpleLift_c pairs with km3_deru02; CLPS magic in the Koopa3 Map overlay
+ov036	0x02112b08	data_ov036_02112b08	sRcRift01ClpsBlock	the CLPS block daObjSimpleLift_c pairs with rc_rift01; CLPS magic in the Rainbow Cruise overlay
+ov045	0x02112530	data_ov045_02112530	sKm2Rift01ClpsBlock	the CLPS block daObjSimpleLift_c pairs with km2_rift01; CLPS magic in the Koopa2 Map overlay
+ov045	0x02112590	data_ov045_02112590	sKm2Rift02ClpsBlock	the CLPS block daObjSimpleLift_c pairs with km2_rift02; CLPS magic in the Koopa2 Map overlay
+ov045	0x02112610	data_ov045_02112610	sKm2SusumuClpsBlock	the CLPS block daLinelift2_c pairs with km2_susumu (d_a_linelift2.cpp); CLPS magic in the Koopa2 Map overlay
+ov015	0x02113554	data_ov015_02113554	sBkTransbarClpsBlock	the CLPS block daObjSimpleLift_c pairs with bk_transbar; CLPS magic in the Whomp's Fortress (Battan King Map) overlay
+ov015	0x021136f4	data_ov015_021136f4	sBkTowerClpsBlock	the CLPS block daObjSimpleBg_c pairs with bk_tower (d_a_obj_simple_bg.cpp); CLPS magic in the Whomp's Fortress (Battan King Map) overlay
+ov015	0x021136d4	data_ov015_021136d4	sBkKabe00ClpsBlock	the CLPS block daObjBk_Kabe_c pairs with bk_kabe00 (d_a_obj_bk_kabe.cpp); CLPS magic in the Whomp's Fortress (Battan King Map) overlay
+ov015	0x02113534	data_ov015_02113534	sBkKabe01ClpsBlock	the CLPS block daObjBk_Kabe_c pairs with bk_kabe01; CLPS magic in the Whomp's Fortress (Battan King Map) overlay
+ov016	0x02113ccc	data_ov016_02113ccc	sKiIwaClpsBlock	the CLPS block daObjSimpleBg_c pairs with ki_iwa; CLPS magic in the Jolly Roger Bay (Kaizoku Irie) overlay
+ov016	0x02113cec	data_ov016_02113cec	sKiHasiraDaiClpsBlock	the CLPS block daObjSimpleBg_c pairs with ki_hasira_dai; CLPS magic in the Jolly Roger Bay (Kaizoku Irie) overlay
+ov009	0x02112c18	data_ov009_02112c18	sMcDodaiClpsBlock	the CLPS block daObjSimpleBg_c pairs with mc_dodai; CLPS magic in the Main Castle overlay
+ov009	0x02112c58	data_ov009_02112c58	sMcHazadClpsBlock	the CLPS block daObjSimpleBg_c pairs with mc_hazad; CLPS magic in the Main Castle overlay
+ov040	0x02111244	data_ov040_02111244	sHsUpdownLiftClpsBlock	the CLPS block daObjRotateUpdownLift_c pairs with hs_updown_lift (d_a_obj_rotate_updown_lift.cpp); CLPS magic in the Horisoko overlay
+ov035	0x0211208c	data_ov035_0211208c	sCtMecha04LTextureAnimation	the BTA daObjCtMecha04_c hands mTextureTransformer.SetFile for variant 0 (CT_MECHA04L); the Clock Tower overlay holds it
+ov035	0x021120a4	data_ov035_021120a4	sCtMecha04STextureAnimation	the BTA daObjCtMecha04_c hands mTextureTransformer.SetFile for variant 1 (CT_MECHA04S); the Clock Tower overlay holds it
+ov026	0x02112490	data_ov026_02112490	sWhirlpoolBtaKeyRotations	the keyRotations array of the BTA_File WhirlpoolBta (d_s_map_ov026.c)
+ov026	0x021124a4	data_ov026_021124a4	sWhirlpoolBtaKeyScales	the keyScales array of the BTA_File WhirlpoolBta (d_s_map_ov026.c)
+ov026	0x021124e4	data_ov026_021124e4	sWhirlpoolBtaMaterials	the materialRecords array of the BTA_File WhirlpoolBta (d_s_map_ov026.c)
+ov026	0x02112554	data_ov026_02112554	sWhirlpoolBtaKeyTranslations	the keyTranslations array of the BTA_File WhirlpoolBta (d_s_map_ov026.c)
+ov035	0x02111bd0	data_ov035_02111bd0	sCtMecha04STextureAnimKeyRotations	the keyRotations array of the BTA_File CtMecha04STextureAnim (d_s_map_ov035.c)
+ov035	0x02111bd4	data_ov035_02111bd4	sCtMecha04LTextureAnimKeyRotations	the keyRotations array of the BTA_File CtMecha04LTextureAnim (d_s_map_ov035.c)
+ov035	0x02111bd8	data_ov035_02111bd8	sCtMecha04STextureAnimKeyScales	the keyScales array of the BTA_File CtMecha04STextureAnim (d_s_map_ov035.c)
+ov035	0x02111bdc	data_ov035_02111bdc	sCtMecha04LTextureAnimKeyScales	the keyScales array of the BTA_File CtMecha04LTextureAnim (d_s_map_ov035.c)
+ov035	0x02111be0	data_ov035_02111be0	sCtMecha04STextureAnimMaterials	the materialRecords array of the BTA_File CtMecha04STextureAnim (d_s_map_ov035.c)
+ov035	0x02111bfc	data_ov035_02111bfc	sCtMecha04LTextureAnimMaterials	the materialRecords array of the BTA_File CtMecha04LTextureAnim (d_s_map_ov035.c)
+ov035	0x02111c18	data_ov035_02111c18	sCtMecha04STextureAnimKeyTranslations	the keyTranslations array of the BTA_File CtMecha04STextureAnim (d_s_map_ov035.c)
+ov035	0x02111d84	data_ov035_02111d84	sCtMecha04LTextureAnimKeyTranslations	the keyTranslations array of the BTA_File CtMecha04LTextureAnim (d_s_map_ov035.c)
+ov053	0x021111a0	data_ov053_021111a0	sKurikingDownTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingDownTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111a4	data_ov053_021111a4	sKurikingAngerTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingAngerTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111a8	data_ov053_021111a8	sKurikingDamageTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingDamageTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111ac	data_ov053_021111ac	sKurikingWalkTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingWalkTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111b0	data_ov053_021111b0	sKurikingUnplayedTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingUnplayedTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111b8	data_ov053_021111b8	sKurikingSerchWaitTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingSerchWaitTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111bc	data_ov053_021111bc	sKurikingDownStartTexSrtAnimKeyRotations	the keyRotations array of the BTA_File KurikingDownStartTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111c0	data_ov053_021111c0	sKurikingDownStartTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingDownStartTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111c4	data_ov053_021111c4	sKurikingWalkTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingWalkTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111c8	data_ov053_021111c8	sKurikingDownTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingDownTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111d0	data_ov053_021111d0	sKurikingDamageTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingDamageTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111d4	data_ov053_021111d4	sKurikingSerchWaitTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingSerchWaitTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111d8	data_ov053_021111d8	sKurikingAngerTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingAngerTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111dc	data_ov053_021111dc	sKurikingUnplayedTexSrtAnimKeyScales	the keyScales array of the BTA_File KurikingUnplayedTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021111fc	data_ov053_021111fc	sKurikingSerchWaitTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingSerchWaitTexSrtAnim (d_s_map_ov053.c)
+ov053	0x02111234	data_ov053_02111234	sKurikingDamageTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingDamageTexSrtAnim (d_s_map_ov053.c)
+ov053	0x0211126c	data_ov053_0211126c	sKurikingDownStartTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingDownStartTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021112a4	data_ov053_021112a4	sKurikingUnplayedTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingUnplayedTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021112dc	data_ov053_021112dc	sKurikingDownTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingDownTexSrtAnim (d_s_map_ov053.c)
+ov053	0x02111314	data_ov053_02111314	sKurikingAngerTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingAngerTexSrtAnim (d_s_map_ov053.c)
+ov053	0x0211134c	data_ov053_0211134c	sKurikingWalkTexSrtAnimMaterials	the materialRecords array of the BTA_File KurikingWalkTexSrtAnim (d_s_map_ov053.c)
+ov053	0x02111384	data_ov053_02111384	sKurikingMaterialAnimMaterials	the materialRecords array of the BMA_File KurikingMaterialAnim (d_s_map_ov053.c)
+ov053	0x021113c0	data_ov053_021113c0	sKurikingDownTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingDownTexSrtAnim (d_s_map_ov053.c)
+ov053	0x02111404	data_ov053_02111404	sKurikingWalkTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingWalkTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021114f8	data_ov053_021114f8	sKurikingDownStartTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingDownStartTexSrtAnim (d_s_map_ov053.c)
+ov053	0x021115ec	data_ov053_021115ec	sKurikingDamageTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingDamageTexSrtAnim (d_s_map_ov053.c)
+ov053	0x02111750	data_ov053_02111750	sKurikingUnplayedTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingUnplayedTexSrtAnim (d_s_map_ov053.c)
+ov053	0x0211194c	data_ov053_0211194c	sKurikingMaterialAnimKeyValues	the keyValues array of the BMA_File KurikingMaterialAnim (d_s_map_ov053.c)
+ov053	0x02111b68	data_ov053_02111b68	sKurikingAngerTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingAngerTexSrtAnim (d_s_map_ov053.c)
+ov053	0x02112098	data_ov053_02112098	sKurikingSerchWaitTexSrtAnimKeyTranslations	the keyTranslations array of the BTA_File KurikingSerchWaitTexSrtAnim (d_s_map_ov053.c)
+ov035	0x02112064	data_ov035_02112064	sCtMecha04ConveyorMaterialName	"mecha_conv", the material both CT_MECHA04 texture animations (L and S) name
+ov080	0x0212767c	data_ov080_0212767c	sChoropuLeapCylinderHeights	18 whole-unit heights by frame the Leap state gives the collision cylinder (d_a_choropu.cpp)
+ov080	0x021276c4	data_ov080_021276c4	sChoropuEmergeCylinderHeights	20 whole-unit heights the Emerge state gives the collision cylinder from frame 6 (indexed by frame - 6)
+ov064	0x0211b834	data_ov064_0211b834	sDonketuFileTable	the Bully's (DONKETU) BullyResourceConfig, which daDonketu_c::InitResources stores in mFileTable
+ov064	0x0211b93c	data_ov064_0211b93c	sBDonketuFileTable	the Big Bully's (BOSS_DONKETU) BullyResourceConfig, stored in mFileTable by d_a_b_donketu.cpp
+ov064	0x0211c3d0	data_ov064_0211c3d0	sWaterRingColliderOffset	the Vector3 collider offset the water ring copies (d_a_water_ring.cpp)
+main	0x02098be8	data_02098be8	sRecruitTextSpritesEn	entry 0 of sRecruitTextSpritesByLanguage (ENG, FRA, GER, ITA, SPA, the order of sResultsBottomCharFiles)
+main	0x02098b58	data_02098b58	sLanguageObjSpritesEn	entry 0 of gLanguageObjSprites, the OAM templates indexed by GetLanguageIndex() (ENG, FRA, GER, ITA, SPA)
+main	0x02096f08	data_02096f08	sLanguageObjGraphicsEn	entry 0 of gLanguageObjGraphics, the compressed OBJ graphics indexed by GetLanguageIndex()
+main	0x02098c98	data_02098c98	sRecruitTextSpritesFr	entry 1 of sRecruitTextSpritesByLanguage (ENG, FRA, GER, ITA, SPA, the order of sResultsBottomCharFiles)
+main	0x02098d20	data_02098d20	sLanguageObjSpritesFr	entry 1 of gLanguageObjSprites, the OAM templates indexed by GetLanguageIndex() (ENG, FRA, GER, ITA, SPA)
+main	0x02097230	data_02097230	sLanguageObjGraphicsFr	entry 1 of gLanguageObjGraphics, the compressed OBJ graphics indexed by GetLanguageIndex()
+main	0x02098dd8	data_02098dd8	sRecruitTextSpritesDe	entry 2 of sRecruitTextSpritesByLanguage (ENG, FRA, GER, ITA, SPA, the order of sResultsBottomCharFiles)
+main	0x02098e60	data_02098e60	sLanguageObjSpritesDe	entry 2 of gLanguageObjSprites, the OAM templates indexed by GetLanguageIndex() (ENG, FRA, GER, ITA, SPA)
+main	0x020975d4	data_020975d4	sLanguageObjGraphicsDe	entry 2 of gLanguageObjGraphics, the compressed OBJ graphics indexed by GetLanguageIndex()
+main	0x02098ef8	data_02098ef8	sRecruitTextSpritesIt	entry 3 of sRecruitTextSpritesByLanguage (ENG, FRA, GER, ITA, SPA, the order of sResultsBottomCharFiles)
+main	0x02098fa0	data_02098fa0	sLanguageObjSpritesIt	entry 3 of gLanguageObjSprites, the OAM templates indexed by GetLanguageIndex() (ENG, FRA, GER, ITA, SPA)
+main	0x02097950	data_02097950	sLanguageObjGraphicsIt	entry 3 of gLanguageObjGraphics, the compressed OBJ graphics indexed by GetLanguageIndex()
+main	0x020990f8	data_020990f8	sRecruitTextSpritesEs	entry 4 of sRecruitTextSpritesByLanguage (ENG, FRA, GER, ITA, SPA, the order of sResultsBottomCharFiles)
+main	0x02099068	data_02099068	sLanguageObjSpritesEs	entry 4 of gLanguageObjSprites, the OAM templates indexed by GetLanguageIndex() (ENG, FRA, GER, ITA, SPA)
+main	0x02097ca4	data_02097ca4	sLanguageObjGraphicsEs	entry 4 of gLanguageObjGraphics, the compressed OBJ graphics indexed by GetLanguageIndex()
+main	0x020a4bec	data_020a4bec	gSound2SndArc	the sound archive Sound2_Init stores (Sound.cpp passes &sSndArc); Sound2 asks the sequence-archive parameters only while it is set
+main	0x02086e90	data_02086e90	sZoomTurnOffset	the point off the player the camera-zoom state (CameraZoomState_Main) turns to
+main	0x02086e9c	data_02086e9c	sTalkTurnOffset	the point off the player the talk state (TalkState_Main) turns to
+main	0x02086ea8	data_02086ea8	sLookAtExitOffset	the offset LookAtExitState_Main carries the look target toward, turned by mTargetAngleY
+main	0x02086eb4	data_02086eb4	sFocusPlayerPosOffset	the offset from mTargetPos, turned by the player's yaw, where FocusPlayerState_Init puts pos
+main	0x02086ec0	data_02086ec0	sGrandStarStartLookAtOffset	savedLookAt's offset in front of the player in the grand star start script op (Super Mario 64's cutscene_grand_star_start)
+main	0x02086ed8	data_02086ed8	sGrandStarFlyLookAtGoal	the point savedLookAt steps toward in the grand star fly script op (Super Mario 64's cutscene_grand_star_fly_move_to_mario)
+ov035	0x021120d8	data_ov035_021120d8	sCtMechaObj04lClpsBlock	the CLPS block next to gCtMechaObj04lModelFile in sCtMecha04ClpsColumn row 0 (ov065); the ROM has the CLPS magic here and the reloc names this overlay
+ov035	0x021121f8	data_ov035_021121f8	sCtMechaObj04sClpsBlock	the CLPS block next to gCtMechaObj04sModelFile in sCtMecha04ClpsColumn row 1 (ov065); the ROM has the CLPS magic here and the reloc names this overlay
+ov035	0x021120f8	data_ov035_021120f8	sCtMechaObj06ClpsBlock	the CLPS block next to gCtMechaObj06ModelFile in an ov065 {model, collision, CLPS} row; the ROM has the CLPS magic here and the reloc names this overlay
+ov035	0x02112158	data_ov035_02112158	sCtMechaObj07ClpsBlock	the CLPS block next to gCtMechaObj07ModelFile in an ov065 {model, collision, CLPS} row; the ROM has the CLPS magic here and the reloc names this overlay
+ov035	0x02112138	data_ov035_02112138	sCtMechaObj01ClpsBlock	the CLPS block next to gCtMechaObj01ModelFile in an ov065 {model, collision, CLPS} row; the ROM has the CLPS magic here and the reloc names this overlay
+ov035	0x02112178	data_ov035_02112178	sCtMechaObj02ClpsBlock	the CLPS block next to gCtMechaObj02ModelFile in an ov065 {model, collision, CLPS} row; the ROM has the CLPS magic here and the reloc names this overlay
+ov057	0x0211153c	data_ov057_0211153c	sEwbIceAClpsBlock	the CLPS block next to gEwbIceAModelFile in sEwbIceClpsColumn row 0 (ov073); the ROM has the CLPS magic here and the reloc names this overlay
+ov057	0x0211155c	data_ov057_0211155c	sEwbIceBClpsBlock	the CLPS block next to gEwbIceBModelFile in sEwbIceClpsColumn row 1 (ov073); the ROM has the CLPS magic here and the reloc names this overlay
+ov057	0x0211159c	data_ov057_0211159c	sEwbIceCClpsBlock	the CLPS block next to gEwbIceCModelFile in sEwbIceClpsColumn row 2 (ov073); the ROM has the CLPS magic here and the reloc names this overlay
+ov021	0x02113aa0	data_ov021_02113aa0	sCvUdLiftClpsBlock	the CLPS block next to gCvUdLiftModelFile in sUdliftClpsBlocks[1] (ov095); the ROM has the CLPS magic here and the reloc names this overlay
+ov036	0x02112aa8	data_ov036_02112aa8	sRcRift02ClpsBlock	the CLPS block next to gRcRift02ModelFile in sUdliftClpsBlocks[2] (ov095); the ROM has the CLPS magic here and the reloc names this overlay
+ov043	0x02111c20	data_ov043_02111c20	sKm1ShisoClpsBlock	the CLPS block next to gKm1ShisoModelFile in the ov095 seesaw {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
+ov045	0x02112570	data_ov045_02112570	sKm2YokoshisoClpsBlock	the CLPS block next to gKm2YokoshisoModelFile in the ov095 seesaw {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
+ov047	0x02111ad4	data_ov047_02111ad4	sKm3ShisoClpsBlock	the CLPS block next to gKm3ShisoModelFile in the ov095 seesaw {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
+ov047	0x02111b14	data_ov047_02111b14	sKm3YokoshisoClpsBlock	the CLPS block next to gKm3YokoshisoModelFile in the ov095 seesaw {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
+ov047	0x02111b94	data_ov047_02111b94	sKm3Dan3ClpsBlock	the CLPS block next to gKm3Dan3ModelFile in the ov047 {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
+ov047	0x02111bd4	data_ov047_02111bd4	sKm3Dan4ClpsBlock	the CLPS block next to gKm3Dan4ModelFile in the ov047 {model, collision, CLPS} table; the ROM has the CLPS magic here and the reloc names this overlay
+ov015	0x021135f4	data_ov015_021135f4	sBkFutaClpsBlock	the CLPS block next to gBkFutaModelFile in the ov002 {model, collision, CLPS} table after gBlockLLClps; the ROM has the CLPS magic here and the reloc names this overlay

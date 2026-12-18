@@ -28,7 +28,7 @@
  * - OnHitByMegaChar and OnGroundPounded keep the reference-null tests
  *   (`if (&player == 0)`, `if (&other == 0)`). OnGroundPounded's flag is int:
  *   the callee compares the full register, and the caller materializes 0
- *   then optionally 1. func_02012694 plays bank 3 at mCamSpacePos. It is not
+ *   then optionally 1. PlayBank3SoundAtPosition plays bank 3 at mCamSpacePos. It is not
  * Sound::PlayBank3.
  * - Do not name mPos.
  * - NotifyTagPileGone and Sink are coined names; the ROM records none. A
@@ -56,7 +56,7 @@ enum daObjPile_c_ActorId {
 
 /* local extern: no shared header declares these. */
 
-void func_02012694(unsigned int a, const Vector3 *b);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 
 /* This TU's two file handles: the pile model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
@@ -123,7 +123,7 @@ void daObjPile_c::OnHitByMegaChar(daPly_c &player) {
         return;
     player.IncMegaKillCount();
     PoofDust();
-    func_02012694(0x62, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x62, &mCamSpacePos);
     Sink(1);
 }
 

@@ -39,7 +39,7 @@ enum daObjCtMecha09_c_AssetId {
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile gCtMechaObj09CollisionFile;
 extern ModelFile gCtMechaObj09ModelFile;
-extern u8 gClockTowerSetting;
+extern u8 gLevelEntryBand;
 s32 sTTCElevatorSpeeds[4] = {
     0x6000,
     0xa000,
@@ -80,11 +80,11 @@ int daObjCtMecha09_c::Render() {
     return 1;
 }
 
-/* Clock setting gClockTowerSetting picks a vertical speed from sTTCElevatorSpeeds.
+/* Clock setting gLevelEntryBand picks a vertical speed from sTTCElevatorSpeeds.
  * Setting 2 rerolls direction and a countdown; the last five frames of a leg
  * hold the beam still. Travel is clamped to [mStartPosY, mEndPosY]. */
 int daObjCtMecha09_c::Behavior() {
-    u8 setting = gClockTowerSetting;
+    u8 setting = gLevelEntryBand;
     mSpeed.y = mDirection * sTTCElevatorSpeeds[setting];
 
     if (setting == 2) {

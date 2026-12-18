@@ -60,10 +60,10 @@ extern SharedFilePtr *const gLinelift2ModelFiles[2] = {
     &gKm2SusumuModelFile,
 };
 extern CLPS_Block sKm3RiftClpsBlock;
-extern CLPS_Block data_ov056_02112610;
+extern CLPS_Block sKm2SusumuClpsBlock;
 CLPS_Block *gLinelift2ClpsBlocks[2] = {
     &sKm3RiftClpsBlock,
-    &data_ov056_02112610,
+    &sKm2SusumuClpsBlock,
 };
 extern StateFunc gLinelift2StateFuncs[];          /* by mState */
 

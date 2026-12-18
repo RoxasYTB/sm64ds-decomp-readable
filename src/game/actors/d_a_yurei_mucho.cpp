@@ -41,7 +41,7 @@ struct V3A { int w[3]; };
 /* Scalar ABI declarations retained by this TU. */
 
 /* arm9 scalar ABI and unnamed helpers; see the remaining work above. */
-extern void func_02012694(unsigned int id, const Vector3 *v);
+extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daYurei_Mucho_c_AssetId {
@@ -411,7 +411,7 @@ int daYurei_Mucho_c::UpdateShoot() {
             void *spawned = dActor_c::Spawn(0xe9, 1, mShotPos, 0, mAreaId, -1);
             if (spawned != 0) {
                 dActor_c *shot = (dActor_c *)spawned;
-                func_02012694(0xfb, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0xfb, &mCamSpacePos);
                 shotSpeed.x = 0;
                 shotSpeed.y = 0;
                 shotSpeed.z = 0x1e000;
@@ -495,23 +495,23 @@ void daYurei_Mucho_c::HandleCollision() {
     if (flags & 0x40000) {
         mDeathState = 4;
         KillByAttack(p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     if (flags & 0x2400) {
         mDeathState = 2;
         KillByAttack(p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
         mDeathState = 3;
         KillByAttack(p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     if (BumpedUnderneathByPlayer(*p) == 1) {
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         ChangeState(&sBumpedState);
         return;
     }
@@ -520,19 +520,19 @@ void daYurei_Mucho_c::HandleCollision() {
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     if (flags & 0x40) {
         mDeathState = 2;
         KillByAttack(p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
         mDeathState = 1;
         KillByAttack(p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     {
@@ -547,7 +547,7 @@ void daYurei_Mucho_c::HandleCollision() {
         p->Bounce(0x28000);
         mDeathState = 1;
         KillByAttack(p, 0);
-        func_02012694(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
         return;
     }
     hv.x = mPos.x;
@@ -566,7 +566,7 @@ void daYurei_Mucho_c::KillWithCoins() {
     v.z = mPos.z;
     SpawnCoins(v, mExtraCoinCount + 1, 0xa000, 0);
     KillAndTrackInDeathTable();
-    func_02012694(0x11e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
 }
 
 /* -------------------------------------------------------------------------- */

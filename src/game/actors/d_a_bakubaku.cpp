@@ -71,7 +71,7 @@ extern VecFx32 sBakubakuHeadOffset; /* head cylinder */
 extern "C" int AngleDiff(int a, int b);
 
 /* Sound::Play with bank 3. */
-void func_02012694(unsigned int a, const Vector3 *p);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
 /* Both predicates are int-returning, as the ROM materializes the 0/1
    before testing it. dActor_c::mFlags bit 0x40000 is set while the actor
@@ -530,13 +530,13 @@ void daBakubaku_c::HandleCylinderHit() {
                 SpawnMegaCharParticles(*f, 0);
                 PoofDust();
                 f->IncMegaKillCount();
-                func_02012694(0x1e, &mCamSpacePos);
+                PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
                 KillAndTrackInDeathTable();
                 return;
             }
             if (mMouthOpen != 0) {
                 if (f->EatenByBubba(this) == 1) {
-                    func_02012694(0xf6, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(0xf6, &mCamSpacePos);
                     return;
                 }
             }

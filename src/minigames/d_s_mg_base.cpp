@@ -87,7 +87,7 @@ extern void *sMgWorkBuffer;
 extern dGraph_c::callback_c *gGraphCallback;
 void Mg_UpdateFx(MgFx *c);
 extern dFdBrightness_c *gSceneFader; /* the installed screen fader */
-extern unsigned short data_020a0e5a[];
+extern unsigned short gPadDataPressed[];
 extern int gFrameStep;
 extern void Mg_CommitRecords(void);
 extern void FreeGfxSlotsById(int arg);
@@ -1754,7 +1754,7 @@ extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2
 }
 }
 
-extern void func_02012dd0(void *a);
+extern void StopMinigameMusicAndSounds(void *a);
 
 static inline short Abs(short v) {
     if (v < 0)
@@ -1772,7 +1772,7 @@ static inline short Abs(short v) {
    mTouchOptions.Open() and clears the highlight. */
 void dScMgBase_c::UpdateMenu() {
     unsigned char idx = gActivePlayerSlot;
-    unsigned short flags = data_020a0e5a[idx * 2];
+    unsigned short flags = gPadDataPressed[idx * 2];
     int unlocked;
     short touchPos[2];
     Short2 d0;
@@ -1833,7 +1833,7 @@ void dScMgBase_c::UpdateMenu() {
         dScene_c::StartSceneFade(5, 0, 0);
         if (mQuitFadeStarted != 0)
             return;
-        func_02012dd0((void *)0x3c);
+        StopMinigameMusicAndSounds((void *)0x3c);
         mQuitFadeStarted = 1;
         return;
     case 2:
@@ -2561,7 +2561,7 @@ int dScMgBase_c::BeforeBehavior()
 
     if (gSceneFader->IsAtStart()) {
         mode = gActivePlayerSlot;
-        flags = data_020a0e5a[mode * 2];
+        flags = gPadDataPressed[mode * 2];
         if ((flags & 8) || (flags & 4) || (flags & 1) || (flags & 2)) {
             if (mMenuOpen != 0) {
                 if (mMenuCursor < 0) {

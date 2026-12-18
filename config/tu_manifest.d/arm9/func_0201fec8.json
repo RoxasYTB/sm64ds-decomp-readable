@@ -102,7 +102,7 @@
       "address": "0x0209e654",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for gActorRng. mwcc emits it as @49, so it is renamed to the unused @18. Retail __sinit_02074e44 passes it as the third __register_global_object argument. data_0209e660 follows it."
+      "evidence": "compiler-generated destructor-registration node for gActorRng. mwcc emits it as @49, so it is renamed to the unused @18. Retail __sinit_02074e44 passes it as the third __register_global_object argument. gOamMainScreenOnly follows it."
     }
   ],
   "compiler_only_output": [],

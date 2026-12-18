@@ -53,7 +53,7 @@
  * - the six door offsets are function-local static Vector3s: the player's
  *   front and back, the key spawn, the two enter offsets, and the spawn nudge.
  * - the state tables and the helpers that take one are declared
- *   daDoor_StateRecord; mState stays void * because func_ov100_021453d8
+ *   daDoor_StateRecord; mState stays void * because daDoor_c::SetState
  *   installs the record by address.
  */
 
@@ -93,7 +93,7 @@ enum daDoor_c_AssetId {
 #include "math/MtxStack.h"
 
 /* The vector temps below are VecFx32: a stack Vector3 would run its destructor. */
-/* One entry of data_ov100_02148204, indexed by param1 (the variant). */
+/* One entry of gDoorVariantTable, indexed by param1 (the variant). */
 struct DoorVariantInfo {
     ModelFile *file;        /* 0x0: the door model */
     ModelFile *keyFile;     /* 0x4: a decoration model hung on the door, or
@@ -119,7 +119,7 @@ enum DoorVariant {
     DOOR_ALT_SOUND = 0x10      /* plays the _ALT swing sounds below */
 };
 
-/* Sound ids the swing plays through func_02012694 (the sound is placed at the
+/* Sound ids the swing plays through PlayBank3SoundAtPosition (the sound is placed at the
    door's camera-space position). Named by when they play; what the
    cartridge called them is not recovered. */
 enum DoorSound {
@@ -167,7 +167,7 @@ struct Vector3_16;
    countdown helpers -- free functions, not members: d_a_ply_methods.cpp, daMugenBGM_c
    and d_a_star_gate.cpp call them too, and none takes the door. */
 extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a);
-void func_02012694(unsigned int a, const Vector3 *b);
+void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 unsigned char NumStars(void);
 extern "C" void ChangeArea(int areaID);
 void ShowArea(int idx);
@@ -180,19 +180,19 @@ int TryStartCharacterIntro(void *p);
 int AngleDiff(int a, int b);
 }
 
-extern DoorVariantInfo data_ov100_02148204[19];
+extern DoorVariantInfo gDoorVariantTable[19];
 /* Latch: set (St_UnlockingWithKey_Init) when the door being opened has a nonzero
    mKeyModelIdx, cleared by St_CharIntro_Main; the swing and exit states
    branch on it. */
-extern unsigned char data_ov100_02148704;
+extern unsigned char gDoorCharacterIntroActive;
 /* The shared countdown: ticked by UpdateKuppaMsgBgm, started by
    StartKuppaMsgBgm. */
-extern unsigned short data_ov100_02148708[];
+extern unsigned short sKuppaMsgBgmCountdown[];
 /* The null member the initializer copies for the states that have no enter
    member. */
 extern daDoor_StatePmf __ptmf_null;
 
-/* Indexed by mKeyModelIdx - 1: the character func_ov100_02144528 switches the
+/* Indexed by mKeyModelIdx - 1: the character daDoor_c::St_CharChange_Main switches the
    player to. */
 unsigned char sKeyModelCharacters[4] = {0x00, 0x01, 0x02, 0x00};
 
@@ -235,7 +235,7 @@ ModelFile gObjDoor4YamiModelFile(ASSET_OBJ_DOOR4_YAMI_BMD);
 ModelFile gObjDoor5HorrorModelFile(ASSET_OBJ_DOOR5_HORROR_BMD);
 AnimFile gDoorOpenAnimationFile(ASSET_DOOR_OPEN_BCA);
 
-DoorVariantInfo data_ov100_02148204[19] = {
+DoorVariantInfo gDoorVariantTable[19] = {
     {&gRegularDoorModelFile, 0, -1, -1, -1, 0, -1, 0},
     {&gRegularDoorModelFile, &gObjDoor0StarModelFile, -1, -1, -1, 0, -1, 0},
     {&gRegularDoorModelFile, &gObjDoor0Star1ModelFile, 1, -1, 0, 0, 25, 0},
@@ -288,14 +288,14 @@ daDoor_c::~daDoor_c() {}
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* State sCharIntroState, execute member. Once UpdateCharIntro lets the player
-   out (it returns 0), clear the data_ov100_02148704 latch, call
+   out (it returns 0), clear the gDoorCharacterIntroActive latch, call
    SaveData::SetCharacterIntro(mKeyModelIdx - 1) (or, for variant 0xd,
    Sound::ChangeMusicVolume(0x7f, 0xcb33 = 12.7 as fx32)) and go to state
    sStayClosedState. The player is taken as the int the member-pointer call
    passes. Was a C source. */
 int daDoor_c::St_CharIntro_Main(int p) {
     if (!UpdateCharIntro((daPly_c *)p)) {
-        data_ov100_02148704 = 0;
+        gDoorCharacterIntroActive = 0;
         if (param1 != DOOR_LAST_KEY_MODEL) {
             SaveData::SetCharacterIntro(mKeyModelIdx - 1);
         } else {
@@ -324,7 +324,7 @@ int daDoor_c::St_Wait_Main(int a1) {
      - variants other than 0xd switch the player to
        sKeyModelCharacters[mKeyModelIdx - 1] (character 3 when that is already
        the current character), daPly_c::SetRealCharacter. With the
-       data_ov100_02148704 latch set they also set the player's mHasNoCap,
+       gDoorCharacterIntroActive latch set they also set the player's mHasNoCap,
        play sound 0x7e, set mTimer to 0x40 (64) and call
        Sound::ChangeMusicVolume(0, 0x19666 = 25.4 as fx32); with it clear
        they play sound 0x7f;
@@ -345,7 +345,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                 if (ch == gSaveBlock.file.mCharacter)
                     ch = 3;
                 pl->SetRealCharacter(ch);
-                if (data_ov100_02148704 != 0) {
+                if (gDoorCharacterIntroActive != 0) {
                     pl->mHasNoCap = 1;
                     Sound_PlayBank3_2D(0x7e);
                     mTimer = 64;
@@ -355,25 +355,25 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                 }
             } else {
                 mTimer = 64;
-                if (data_ov100_02148704 != 0)
+                if (gDoorCharacterIntroActive != 0)
                     Sound_PlayBank2_2D(0xa1);
                 else
                     Sound_PlayBank2_2D(0xa2);
                 Sound::ChangeMusicVolume(0, 0x19666);
             }
-            func_02012694(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END,
+            PlayBank3SoundAtPosition(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END,
                           &mCamSpacePos);
         }
         if (DecIfAbove0_Byte(&mTimer) == 0) {
-            void *r1 = data_ov100_02148704 != 0 ? 0 : &sOpenCloseState;
+            void *r1 = gDoorCharacterIntroActive != 0 ? 0 : &sOpenCloseState;
             if (TryOpenDoor(r1, pl) != 0) {
-                if (data_ov100_02148704 != 0)
+                if (gDoorCharacterIntroActive != 0)
                     pl->OpenBigDoor();
             } else {
                 mTimer += 1;
             }
         } else {
-            if (data_ov100_02148704 == 0 && mTimer == 10 && param1 == DOOR_LAST_KEY_MODEL) {
+            if (gDoorCharacterIntroActive == 0 && mTimer == 10 && param1 == DOOR_LAST_KEY_MODEL) {
                 Sound::ChangeMusicVolume(0x7f, 0xcb33);
             }
         }
@@ -394,7 +394,7 @@ void daDoor_c::St_CharChange_Init(daPly_c *r1) {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* States sOpenCloseState and sOpenCloseNearEndState, execute member: the door swinging. Under the
-   data_ov100_02148704 latch, once the current frame is past the animation's
+   gDoorCharacterIntroActive latch, once the current frame is past the animation's
    frame count minus 0x28 (40) it runs UpdateCharIntro every frame. When
    the animation finishes it goes to state sCharIntroState (latch set) or
    sStayClosedState, stores the area id on the far side (the low byte of
@@ -409,7 +409,7 @@ void daDoor_c::St_CharChange_Init(daPly_c *r1) {
    zeroes the animation's speed. */
 int daDoor_c::St_OpenClose_Main(daPly_c *player) {
     mModel.Advance();
-    if (data_ov100_02148704 != 0) {
+    if (gDoorCharacterIntroActive != 0) {
         int f = mModel.currFrame;
         if ((unsigned)(f << 4) >> 16 > (u16)(mModel.GetFrameCount() - 0x28))
             UpdateCharIntro(player);
@@ -417,7 +417,7 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
 
     if (mModel.Finished() != 0) {
         int t;
-        if (data_ov100_02148704 != 0)
+        if (gDoorCharacterIntroActive != 0)
             SetState(&sCharIntroState, (int)player);
         else
             SetState(&sStayClosedState, (int)player);
@@ -431,13 +431,13 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
         {
             gCamera->mFlags &= ~DOOR_CAMERA_FLAGS;
         }
-        func_02012694(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &mCamSpacePos);
+        PlayBank3SoundAtPosition(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &mCamSpacePos);
     } else if (mKeyModelIdx != 0) {
         if (mModel.WillHitFrame((u16)(mModel.GetFrameCount() - 0x1c)) != 0) {
             gCamera->mFlags &= ~DOOR_CAMERA_FLAGS;
             if (param1 != DOOR_LAST_KEY_MODEL) {
                 Sound::PlayCharVoice(gSaveBlock.file.mCharacter, 0x21, mCamSpacePos);
-            } else if (data_ov100_02148704 == 0) {
+            } else if (gDoorCharacterIntroActive == 0) {
                 player->PlayMammaMiaSound();
             }
         }
@@ -477,7 +477,7 @@ int daDoor_c::St_OpenClose_Init(daPly_c *pl, int unused) {
     ShowArea((signed char)mAngle.x);
     ShowArea((signed char)mAngle.z);
     gCamera->mFlags |= DOOR_CAMERA_FLAGS;
-    func_02012694((param1 == DOOR_ALT_SOUND) ? SND_SWING_START_ALT : SND_SWING_START,
+    PlayBank3SoundAtPosition((param1 == DOOR_ALT_SOUND) ? SND_SWING_START_ALT : SND_SWING_START,
                   &mCamSpacePos);
     mTimer = 0;
     return 1;
@@ -491,7 +491,7 @@ int daDoor_c::St_OpenClose_Init(daPly_c *pl, int unused) {
 int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
     if (!a2->IsUnlockingKeyDoor()) {
         signed char sh =
-            (((signed char *)data_ov100_02148204) +
+            (((signed char *)gDoorVariantTable) +
              (param1
               << 4))[0xa]; /* flagShift; the array-indexed spelling compiles to a different load */
         gSaveBlock.file.flags1 |= DOOR_SAVE_KEY_UNLOCKED << sh;
@@ -508,7 +508,7 @@ int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
    door's key index) at (-76, 0, 109) units from the player, rotated by the
    player's facing, then start the key's animation 2 through
    SetCollectAnim. A nonzero mKeyModelIdx sets the
-   data_ov100_02148704 latch. Was a C source. */
+   gDoorCharacterIntroActive latch. Was a C source. */
 int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     Vector3 pos;
     DoorVariantInfo *e;
@@ -524,7 +524,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     /* Key sits 76 units back and 109 to the side of the player. */
     static Vector3 sKeyOff(-0x4c000, 0, 0x6d000);
 
-    e = &data_ov100_02148204[param1];
+    e = &gDoorVariantTable[param1];
 
     Vec3_RotateYAndTranslate(&pos, &p->mPos, p->mAngle.y, &sKeyOff);
 
@@ -536,7 +536,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     }
 
     if (mKeyModelIdx != 0) {
-        data_ov100_02148704 = 1;
+        gDoorCharacterIntroActive = 1;
     }
 
     return 1;
@@ -550,7 +550,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
 int daDoor_c::St_UnlockingWithStar_Main(daPly_c *a2) {
     if (!a2->IsOpeningDoorWithStar()) {
         signed char sh =
-            (((signed char *)data_ov100_02148204) +
+            (((signed char *)gDoorVariantTable) +
              (param1
               << 4))[0xa]; /* flagShift; the array-indexed spelling compiles to a different load */
         gSaveBlock.file.flags1 |= DOOR_SAVE_STAR_UNLOCKED << sh;
@@ -586,7 +586,7 @@ int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
 /* State sTalkingToPlayerState, enter member. Play sound 0xb8 at the door and start the
    shared countdown at 0x87 (135). Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Init() {
-    func_02012694(0xb8, &mCamSpacePos);
+    PlayBank3SoundAtPosition(0xb8, &mCamSpacePos);
     daDoor_c::StartKuppaMsgBgm(0x87);
     return 1;
 }
@@ -617,7 +617,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
     DoorVariantInfo *entry;
 
     if (IsInFrontOfPlayer(b)) {
-        entry = &data_ov100_02148204[param1];
+        entry = &gDoorVariantTable[param1];
         if (entry->starsNeeded >= 0) {
             if ((gSaveBlock.file.flags1 & (DOOR_SAVE_STAR_UNLOCKED << entry->flagShift)) == 0) {
                 if (NumStars() < entry->starsNeeded) {
@@ -680,7 +680,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
    0x7f000 (127.0 as fx32) and the sub-channel volume gSubVolume is
    zero. Was a C source. */
 int daDoor_c::IsKuppaMsgBgmOver() {
-    return *data_ov100_02148708 == 0 && gMusicVolume == 0x7f000 && gSubVolume == 0;
+    return *sKuppaMsgBgmCountdown == 0 && gMusicVolume == 0x7f000 && gSubVolume == 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -697,23 +697,23 @@ int daDoor_c::FadeOutKuppaMsgBgm() {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* Tick the shared countdown data_ov100_02148708 (DecIfAbove0_Short); while
+/* Tick the shared countdown sKuppaMsgBgmCountdown (DecIfAbove0_Short); while
    the ticked value is still nonzero, call Sound::PlaySub(0x24, 0x14, 0x7f,
    0x15666 = 21.4 as fx32, 0). Returns 1 once the countdown is zero. Was a C
    source. */
 int daDoor_c::UpdateKuppaMsgBgm() {
-    int r = DecIfAbove0_Short(data_ov100_02148708);
+    int r = DecIfAbove0_Short(sKuppaMsgBgmCountdown);
     if (r) {
         Sound::PlaySub(0x24, 0x14, 0x7f, 0x15666, 0);
     }
-    return data_ov100_02148708[0] == 0;
+    return sKuppaMsgBgmCountdown[0] == 0;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Start the shared countdown at v. Was a C source. */
 void daDoor_c::StartKuppaMsgBgm(int v) {
-    data_ov100_02148708[0] = v;
+    sKuppaMsgBgmCountdown[0] = v;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -844,7 +844,7 @@ int daDoor_c::SetState(void *p, int a2) {
  * where the doubled null check comes from: the explicit `if` emits one and
  * `delete` emits its own. */
 s32 daDoor_c::CleanupResources() {
-    DoorVariantInfo *e = &data_ov100_02148204[param1];
+    DoorVariantInfo *e = &gDoorVariantTable[param1];
     dExtSimpleModel_c *key;
     e->file->Release();
     gDoorOpenAnimationFile.Release();
@@ -964,7 +964,7 @@ s32 daDoor_c::InitResources() {
     Vec3_RotateYAndTranslate(&mPos, &mPos, mAngle.y, &sDoorOff);
 
     idx = param1;
-    e = &data_ov100_02148204[idx];
+    e = &gDoorVariantTable[idx];
     f = dExtSimpleModel_c::LoadFile(*e->file);
     mModel.SetFile((BMD_File *)f, 1, 1);
 

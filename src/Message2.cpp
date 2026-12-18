@@ -112,7 +112,7 @@ extern u8 sLargeFontGlyphWidths[];
 extern u32 gNextActorUpdateMask;
 extern u8 gGameMode;
 extern ControllerInput gControllerInputs[];
-extern u16 data_020a0e5a[];
+extern u16 gPadDataPressed[];
 extern s32 gGlobalTimer;
 extern struct OamAttr gMessageWaitMarkerTinted;
 extern struct OamAttr gMessageWaitMarker;
@@ -810,7 +810,7 @@ void Message::Update() {
             }
             gMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
-                   (*(u16 *)((u8 *)data_020a0e5a + gActivePlayerSlot * 4) & 0x30)) {
+                   (*(u16 *)((u8 *)gPadDataPressed + gActivePlayerSlot * 4) & 0x30)) {
             gMsgChoiceIndex ^= 1;
             Sound_PlayBank2_2D(0x96);
         }
@@ -844,7 +844,7 @@ void Message::Update() {
             }
             gMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
-                   (*(u16 *)((u8 *)data_020a0e5a + gActivePlayerSlot * 4) & 0xC0)) {
+                   (*(u16 *)((u8 *)gPadDataPressed + gActivePlayerSlot * 4) & 0xC0)) {
             gMsgChoiceIndex ^= 1;
             Sound_PlayBank2_2D(0x96);
         }
@@ -915,7 +915,7 @@ void Message::Update() {
                 break;
             }
         } else if (gSaveBlock.file.controllerMode == 0) {
-            u16 mask = data_020a0e5a[idx * 2];
+            u16 mask = gPadDataPressed[idx * 2];
             if (mask & 0xC0) {
                 u8 target = (mask & 0x40) ? 0 : 2;
                 if (gMsgChoiceIndex != target) {

@@ -6,14 +6,14 @@
 /* The screen-fade interpolator base.
  *
  * VTABLE NAMES. The ROM proves the three address points and their contents:
- * data_0208eafc (dFader_c), data_0208eacc (dFdBrightness_c) and data_0208eb2c
+ * _ZTV8dFader_c (dFader_c), _ZTV15dFdBrightness_c (dFdBrightness_c) and _ZTV10dFdColor_c
  * (dFdColor_c). Its RTTI records (_ZTS8dFader_c, _ZTS15dFdBrightness_c,
  * _ZTS10dFdColor_c) name the classes the same way, so `_ZTV8dFader_c`,
  * `_ZTV15dFdBrightness_c` and `_ZTV10dFdColor_c` are the names mwcc emits for
  * those vtables directly, with no separate spelling to reconcile. Layout and
  * wiring claims below use the ROM-proven addresses.
  *
- * LAYOUT. dFader_c is polymorphic -- the ROM carries its vtable at data_0208eafc,
+ * LAYOUT. dFader_c is polymorphic -- the ROM carries its vtable at _ZTV8dFader_c,
  * and dFader_c::~dFader_c stores it into [this+0x0]. So the vptr is at 0x0 and the first
  * data member starts at 0x4. dFader_c::AdvanceInterp reads an fx32 at 0x8 and
  * passes &[this+0x4] to the 20.12 approach helper, which pins
@@ -28,7 +28,7 @@
  * members -- three functions the ROM dispatches through the vtable that no
  * header said were virtual.
  *
- * Read the vtable at data_0208eafc and the table is unambiguous, because eight of
+ * Read the vtable at _ZTV8dFader_c and the table is unambiguous, because eight of
  * its ten words are zero:
  *
  *     0208eafc  0201786c  _ZN8dFader_cD1Ev          slot 0
@@ -37,8 +37,8 @@
  *
  * A null slot is a pure virtual, so dFader_c is ABSTRACT and declares eight of
  * them -- which is why nothing in the ROM ever instantiates one. The names and
- * order come from the concrete tables, where every slot resolves: data_0208eacc,
- * data_0208eb2c and _ZTV9dFdWipe_c are each ten entries long and
+ * order come from the concrete tables, where every slot resolves: _ZTV15dFdBrightness_c,
+ * _ZTV10dFdColor_c and _ZTV9dFdWipe_c are each ten entries long and
  * agree slot for slot.
  *
  * THE CHAIN is dFader_c -> dFdBrightness_c -> dFdColor_c -> dFdWipe_c, and
@@ -70,7 +70,7 @@ struct dFader_c {
        licensed variant and binds `_ZTV8dFader_c` to the ROM-proven address point. */
     virtual ~dFader_c();                                /* slots 0 (D1), 1 (D0) */
 
-    /* Pure, all eight: the corresponding words in data_0208eafc are null. */
+    /* Pure, all eight: the corresponding words in _ZTV8dFader_c are null. */
     virtual void AdvanceFade() = 0;                  /* slot 2 */
     virtual int SetBackwardTime(u32 frames, u32) = 0; /* slot 3 */
     virtual int SetForwardTime(u32 frames, u32) = 0;  /* slot 4 */

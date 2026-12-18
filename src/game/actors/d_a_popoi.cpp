@@ -99,7 +99,7 @@ extern int gWaterHeight;                /* WATER_HEIGHT */
 extern signed char gCurrentSublevel;    /* LEVEL_ID */
 extern Vector3 sPopoiSensorOffset;     /* sensor offset (0, 0, 44 units) */
 }
-void func_02012694(unsigned int id, const Vector3 *pos);
+void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 /* Actor ID daPopoi_ACTOR_PLAYER (0xbf) is the daPly_c. These int-returning
  * predicates are what make the ROM materialize 0/1 before testing it. */
@@ -527,7 +527,7 @@ int daPopoi_c::UpdateGrabState() {
                                     if ((a)->KnockBack(0x28000, 0x70000,
                                                        (short)(mAngle.y + 0x8000)) != 0) {
                                         mCaughtPlayer = 0;
-                                        func_02012694(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
+                                        PlayBank3SoundAtPosition(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
                                     }
                                 }
                             }

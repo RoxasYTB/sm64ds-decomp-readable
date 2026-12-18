@@ -8,7 +8,7 @@
  * What stays, and why (each alternative measured):
  * - InitResources: a local holding dExtSimpleModel_c::LoadFile's return, reused by
  *   Prepare, differs by 34 words (size stays 0x1ec).
- * - Behavior: or-ing the fade into data_ov055_02111b64 differs by 1 word.
+ * - Behavior: or-ing the fade into gMirrorLuigiFadeDither differs by 1 word.
  *   The ROM adds.
  * - Render: *dst = *src in the bone loop differs by 8 words (size stays
  *   0x1b0). The u64 destination round trip stays.
@@ -57,9 +57,9 @@
  * reader. Player_RenderMirrorReflection reads b6c and b64. */
 int data_ov055_02111a90 = kFadeFull;
 extern int data_ov055_02111b60;
-extern int data_ov055_02111b64;
-extern int data_ov055_02111b68;
-extern int data_ov055_02111b6c;
+extern int gMirrorLuigiFadeDither;
+extern int gMirrorLuigiRequest;
+extern int gMirrorLuigiFade;
 extern daLuigiState sMirrorState;
 
 /* Body model 0x8080, second model 0x807e, body anim 0x8029, texture
@@ -121,9 +121,9 @@ int daLuigi_c::InitResources() {
 
     SetState(&sMirrorState, CurrentPlayer());
 
-    data_ov055_02111b68 = 0;
+    gMirrorLuigiRequest = 0;
     data_ov055_02111a90 = kFadeFull;
-    data_ov055_02111b6c = 0;
+    gMirrorLuigiFade = 0;
     return 1;
 }
 
@@ -131,13 +131,13 @@ int daLuigi_c::Behavior() {
     int depth, radius;
     daPly_c *player;
 
-    if (data_ov055_02111b68 & kReqReset) {
-        data_ov055_02111b6c = 0;
+    if (gMirrorLuigiRequest & kReqReset) {
+        gMirrorLuigiFade = 0;
         data_ov055_02111a90 = kFadeFull;
         data_ov055_02111b60 = 0;
-    } else if ((data_ov055_02111b68 & kReqFade) && !(gSaveBlock.file.flags1 & kSysHold)) {
-        ApproachLinear(data_ov055_02111b6c, kFadeFull, kFadeStep);
-        data_ov055_02111b64 = (data_ov055_02111b64 & ~kHideBit) + (kFadeFull - data_ov055_02111b6c);
+    } else if ((gMirrorLuigiRequest & kReqFade) && !(gSaveBlock.file.flags1 & kSysHold)) {
+        ApproachLinear(gMirrorLuigiFade, kFadeFull, kFadeStep);
+        gMirrorLuigiFadeDither = (gMirrorLuigiFadeDither & ~kHideBit) + (kFadeFull - gMirrorLuigiFade);
     }
     player = CurrentPlayer();
     if (mState->execute)
@@ -160,7 +160,7 @@ int daLuigi_c::Render() {
     Mtx43 *dst;
     Mtx43 *src;
 
-    if (data_ov055_02111b6c == 0)
+    if (gMirrorLuigiFade == 0)
         return 1;
 
     player = CurrentPlayer();
@@ -185,7 +185,7 @@ int daLuigi_c::Render() {
     MTX_Concat33((const int *)mat, (const int *)&gScratchMtx, (int *)mat);
     mModel.mat4x3 = *mat;
 
-    if (data_ov055_02111b64 & kHideBit)
+    if (gMirrorLuigiFadeDither & kHideBit)
         return 1;
 
     mAnmModel.dExtSimpleModel_c::Render(0);
@@ -234,7 +234,7 @@ int daLuigi_c::ExecuteMirror(daPly_c *player) {
 }
 
 void daLuigi_c::RequestAppearFade() {
-    data_ov055_02111b68 = kReqFade;
+    gMirrorLuigiRequest = kReqFade;
     Sound_PlayBank3_2D(kAppearSound);
 }
 

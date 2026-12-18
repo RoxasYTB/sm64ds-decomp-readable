@@ -9,7 +9,7 @@
  * Behavior still use the raw offset on that other actor.
  * dBgCh_Actr::SetWaterTrackFlag is the call
  * that ORs 0x4000 into dBgCh_Actr::mFlags; inlining the or deletes the call.
- * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3. dCamera_c::ShakeFromPoint shakes the camera.
+ * PlayBank3SoundAtPosition plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3. dCamera_c::ShakeFromPoint shakes the camera.
  * BeThrown launches the grabbed player; GrabbedBy
  * starts the hold state. LightFuse arms a bob-omb fuse;
  * ChaseClosestPlayer makes it chase. GetHealth in TickGrabPlayer is
@@ -141,7 +141,7 @@ extern dCamera_c *gCamera;
 extern int gLevelMinY;
 }
 
-extern void func_02012694(unsigned int a, const Vector3 *p);
+extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern "C" void Sound_SetRange0(void);
 
 /* `defer_codegen off` flips .text emission from reversed to source order,
@@ -201,7 +201,7 @@ int daBombking_c::TickDefeated() {
     v.x = t.x;
     v.y = t.y;
     v.z = t.z;
-    func_02012694(0x130, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x130, &this->mCamSpacePos);
 
     this->UntrackAndSpawnStar(this->mStarTracked, this->mStarID, v, 4);
     Particle::System::NewSimple(kPtclKingBobOmbDefeat, v.x, v.y, v.z);
@@ -250,7 +250,7 @@ int daBombking_c::TickWalkHome() {
         }
     }
     if (this->mSoundCooldown == 0) {
-        func_02012694(0x12d, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x12d, &this->mCamSpacePos);
         this->mSoundCooldown = 5;
     }
     ApproachAngle(&this->mPrevAngle.y, ang, 5, 0x1000, 0x100);
@@ -287,7 +287,7 @@ int daBombking_c::TickThrowPlayer() {
             (this->mHeldActor)->BeThrown(0x28000, 0x50000, this->mAngle.y);
             this->mTalkingPlayer = this->mHeldActor;
             this->mHeldActor = 0;
-            func_02012694(0x131, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x131, &this->mCamSpacePos);
         }
     }
     if ((&this->mBlendAnmModel)->Finished()) {
@@ -339,13 +339,13 @@ int daBombking_c::TickCarryPlayer() {
 
     if (Vec3_Dist(&this->mPos, &v) > 0x1e000) {
         if (this->mSoundCooldown == 0) {
-            func_02012694(0x12d, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x12d, &this->mCamSpacePos);
             this->mSoundCooldown = 15;
         }
     } else {
         if (this->mSoundCooldown == 0) {
             this->mSoundCooldown = 20;
-            func_02012694(0x12f, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x12f, &this->mCamSpacePos);
         }
     }
 
@@ -443,7 +443,7 @@ int daBombking_c::TickKnockback() {
                     }
                     Sound::ChangeMusicVolume(0x14, 0x15666);
                     if (pl->ShowMessage(*this, msg, &mPos, 0, 0) != 0) {
-                        func_02012694(0x12a, &mCamSpacePos);
+                        PlayBank3SoundAtPosition(0x12a, &mCamSpacePos);
                         KingBobOmb_SetState(&sDefeatedState);
                     }
                 }
@@ -452,7 +452,7 @@ int daBombking_c::TickKnockback() {
         }
 
         if (mActionStep == 0) {
-            func_02012694(0x128, &mCamSpacePos);
+            PlayBank3SoundAtPosition(0x128, &mCamSpacePos);
             ShakeScreen(0x7d0000);
             HugeLandingDust(1);
             mActionStep = 1;
@@ -552,7 +552,7 @@ int daBombking_c::TickHomeTalk() {
     cam = gCamera;
     if ((&this->mBlendAnmModel)->WillHitFrame(0x46)) {
         ShakeScreen(0x7d0000);
-        func_02012694(0x12c, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x12c, &this->mCamSpacePos);
         a.x = 0;
         a.y = 0;
         a.z = 0;
@@ -685,7 +685,7 @@ int daBombking_c::TickReturnHome() {
                                          0x40000000, 0x1000, 0);
             this->mVertAccel = -0x2000;
             this->mFlags = 0x10000002;
-            func_02012694(0x12c, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x12c, &this->mCamSpacePos);
             ShakeScreen(0xfa0000);
             SpawnBossLandingDustHere(1);
             this->mActionStep = 2;
@@ -704,7 +704,7 @@ int daBombking_c::TickReturnHome() {
             if (m == 0) {
                 if (pl2->ShowMessage(*this, 0x94, &E, 0, 0) != 0) {
                     gCamera->SetFlag_3();
-                    func_02012694(0x12a, &this->mCamSpacePos);
+                    PlayBank3SoundAtPosition(0x12a, &this->mCamSpacePos);
                     KingBobOmb_SetState(&sHomeTalkState);
                 }
             }
@@ -719,7 +719,7 @@ int daBombking_c::TickReturnHome() {
 int daBombking_c::EnterReturnHome() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, 0x40000000,
                                  0x1000, 0);
-    func_02012694(0x129, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(0x129, &this->mCamSpacePos);
     this->mWithMeshClsn.ClearGroundFlag();
     this->mPrevAngle.x = 0;
     this->mHorzSpeed = 0;
@@ -744,7 +744,7 @@ int daBombking_c::TickBounceOffHill() {
         if (this->mActionStep == 0) {
             ShakeScreen(0x7d0000);
             SpawnBossLandingDustHere(1);
-            func_02012694(0x128, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x128, &this->mCamSpacePos);
             this->mStateTimer = 5;
             this->mSpeed.y = 0x14000;
             this->mHorzSpeed = 0xa000;
@@ -775,12 +775,12 @@ int daBombking_c::TickThrown() {
     if (this->mWithMeshClsn.IsOnGround() != 0) {
         this->mHorzSpeed = 0;
         if ((this->mArenaPos.y - 0x28000) > this->mPos.y) {
-            func_02012694(0x128, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(0x128, &this->mCamSpacePos);
             KingBobOmb_SetState(&sBounceOffHillState);
         } else {
             if (this->mActionStep == 0) {
-                func_02012694(0x128, &this->mCamSpacePos);
-                func_02012694(0x12b, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(0x128, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(0x12b, &this->mCamSpacePos);
                 ShakeScreen(0x7d0000);
                 SpawnBossLandingDustHere(1);
                 this->mActionStep = 1;
@@ -801,7 +801,7 @@ int daBombking_c::TickThrown() {
                     }
 
                     if (other->ShowMessage(*this, msg, &this->mPos, 0, 0) != 0) {
-                        func_02012694(0x12a, &this->mCamSpacePos);
+                        PlayBank3SoundAtPosition(0x12a, &this->mCamSpacePos);
                         KingBobOmb_SetState(&sDefeatedState);
                     }
                 }
@@ -989,7 +989,7 @@ int daBombking_c::TickChase() {
     int slot;
 
     if (this->mSoundCooldown == 0) {
-        func_02012694(0x12d, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x12d, &this->mCamSpacePos);
         this->mSoundCooldown = 15;
     }
     if (CheckKnockbackHit() == 1) {
@@ -1096,7 +1096,7 @@ int daBombking_c::TickActivate() {
     this->mAngle.y = this->mPrevAngle.y;
     if ((&this->mBlendAnmModel)->WillHitFrame(0x46)) {
         ShakeScreen(0x7d0000);
-        func_02012694(0x12c, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(0x12c, &this->mCamSpacePos);
         s.x = 0;
         s.y = 0;
         s.z = 0;
@@ -1203,7 +1203,7 @@ int daBombking_c::TickInactive() {
                     Message::PrepareTalk();
                     b = (gCurrentStarId != 1) ? 0x93 : (short)(player->param1 + 0x96);
                     if (player->ShowMessage(*this, b, &v, 0, 0)) {
-                        func_02012694(0x12a, &this->mCamSpacePos);
+                        PlayBank3SoundAtPosition(0x12a, &this->mCamSpacePos);
                         this->mIntroTalked = 1;
                         KingBobOmb_SetState(&sIntroTalkState);
                     }

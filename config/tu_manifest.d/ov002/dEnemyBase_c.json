@@ -95,7 +95,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae454ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c25UpdateShortKnockbackDeathER10dBgCh_Actr",
       "address": "0x020ae454",
       "size": "0x00000078",
       "legacy_source": "src/func_ov002_020ae454.cpp",
@@ -137,7 +137,7 @@
       "ordinal": 13
     },
     {
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c24StartShortKnockbackDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae73c",
       "size": "0x000000d0",
       "legacy_source": "src/func_ov002_020ae73c.c",
@@ -1190,7 +1190,7 @@
       "source": "0x02108140",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae73cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c24StartShortKnockbackDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae73c"
@@ -1270,7 +1270,7 @@
       "source": "0x02108180",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae454ER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c25UpdateShortKnockbackDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae454"
@@ -1348,7 +1348,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov002_020ff014",
+      "symbol": "sEnemyCoinActorIds",
       "address": "0x020ff014",
       "size": "0x8"
     },

@@ -7452,7 +7452,7 @@
       "kind": "load",
       "symbol": "gBirdFlyAnimationFile",
       "addend": 0,
-      "target_module": "overlays(9,14,15,16,18,20,21,22,26,27,29,36)",
+      "target_module": "ov009",
       "target_address": "0x02113c28"
     },
     {

@@ -134,7 +134,7 @@ extern short sTrmpStartTouchX;
    pair into mTouchStart and mTouch, and the two struct copies are what keep
    retail's second pair of reads (field-by-field halfword copies would be
    folded into one). */
-extern Vec2s data_020a0dbc;
+extern Vec2s gShort2Zero;
 extern u8 gMainScreenLayers;
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
@@ -273,8 +273,8 @@ s32 dScMgTrampoline2_c::InitResources() {
 void dScMgTrampoline2_c::StartRound(int /* arg */) {
     G2_SetBlendAlpha(1, 0x2e, 0x10, 0x10);
 
-    mTouchStart = data_020a0dbc;
-    mTouch = data_020a0dbc;
+    mTouchStart = gShort2Zero;
+    mTouch = gShort2Zero;
 
     mLevel = 0;
     if (mLevel > 0x270e)

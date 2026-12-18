@@ -20,7 +20,7 @@
  *                  the near and far range, with per-sound overrides) and its
  *                  pan from the position's x
  *   Sound_IsInRange  is the sound inside its audible range?
- *   func_02048a18  returns its first argument unchanged
+ *   Sound_SelectIdForPitch  returns its first argument unchanged
  *   Sound_PickVoiceSlot  pick a free (or the weakest) voice slot for a sound
  *
  * Edges: Matrix4x3_FromScaleRotationTranslation below is a matrix builder ModelComponents calls, and
@@ -55,7 +55,7 @@ int gSeqPlayer9SlotCount = 4;
 extern const u32 sSoundRanges[16] = {
     90, 550, 200, 1500, 200, 750, 150, 400, 40, 400, 90, 1000, 50, 400, 200, 1500,
 };
-extern void *data_020a4bec;
+extern void *gSound2SndArc;
 /* the registry owner */
 extern SoundSlot gSeqPlayer9Slots[];
 extern SoundSlot data_020a4c08[];
@@ -94,7 +94,7 @@ void SetSoundRange(int mode) {
 
 extern "C" void Sound2_Init(void *owner) {
     int i;
-    data_020a4bec = owner;
+    gSound2SndArc = owner;
     for (i = 0; i < 6; i++)
         NNS_SndHandleInit(&gSeqPlayer9Slots[i].handle);
     for (i = 0; i < 2; i++)
@@ -292,14 +292,14 @@ extern "C" int Sound_IsInRange(const Vector3 *pos, int kind, int id) {
         return 0;
     }
 
-    if (data_020a4bec == 0) {
+    if (gSound2SndArc == 0) {
         return 1;
     }
     NNS_SndArcGetSeqArcParam(kind, id);
     return 1;
 }
 
-extern "C" int func_02048a18(int a, int b) {
+extern "C" int Sound_SelectIdForPitch(int a, int b) {
     return a;
 }
 
