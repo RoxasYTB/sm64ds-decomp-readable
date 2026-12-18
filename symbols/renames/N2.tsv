@@ -351,8 +351,8 @@ ov002	0x020ca488	_ZN7daPly_c12Unk_020ca488Ev	_ZN7daPly_c18IsUnlockingKeyDoorEv	d
 ov002	0x020ca78c	_ZN7daPly_c19func_ov002_020ca78cEv	_ZN7daPly_c22TryStartCharacterIntroEv	daDoor_c::UpdateCharIntro: SetNoControlState(16) unless already waiting at the big door
 ov002	0x020ca8f8	_ZN7daPly_c12Unk_020ca8f8Ev	_ZN7daPly_c18GetCameraZoomStateEv	dMap_c::Behavior: 1 in St_CameraZoom, 2 in St_Null, else 0
 ov002	0x020cac60	_ZN7daPly_c19func_ov002_020cac60Ev	_ZN7daPly_c22TryEnterEndingFromZoomEv	St_CameraZoom_Main on surface 0xd with 14+ stars looking at the camera: LoadLevel(0x1f), white fade
-ov002	0x020cb354	_ZN7daPly_c19func_ov002_020cb354Ev	_ZN7daPly_c18PlayClimbStepSoundEv	St_Climb_Main: tree_climb frame < 8 plays the pole (0xd) or tree (0xb0) step once
-ov002	0x020cb400	_ZN7daPly_c19func_ov002_020cb400Ev	_ZN7daPly_c19PlayClimbSlideSoundEv	St_Climb_Main: looping slide sound 0x105/0x107 by the climb collider's flag
+ov002	0x020cb354	_ZN7daPly_c19func_ov002_020cb354Ev	_ZN7daPly_c18PlayClimbStepSoundEv	St_Climb_Main: tree_climb frame < 8 plays the tree (NCS_SE_PT_TREE_UP, collider flag 0x1000000) or pole (NCS_SE_PT_POLE_UP) step once
+ov002	0x020cb400	_ZN7daPly_c19func_ov002_020cb400Ev	_ZN7daPly_c19PlayClimbSlideSoundEv	St_Climb_Main: looping slide sound NCS_SE_PL_TREE_DOWN or NCS_SE_PL_POLEDOWN by the climb collider's tree flag
 ov002	0x020cb474	_ZN7daPly_c19func_ov002_020cb474Ev	_ZN7daPly_c23SpawnClimbSlideParticleEv	St_Climb_Main on a pole: the slide particle, per sublevel
 ov002	0x020cbea8	_ZN7daPly_c19func_ov002_020cbea8Ev	_ZN7daPly_c24PushApartClimbingPlayersEv	St_Climb_Main: two players on one climb collider push each other's mAttachOffsetY apart
 ov002	0x020cc01c	_ZN7daPly_c19func_ov002_020cc01cEv	_ZN7daPly_c15TryFallOffClimbEv	mWalkTimer still running: St_Fall
@@ -377,7 +377,7 @@ ov002	0x020d6790	_ZN7daPly_c19func_ov002_020d6790Ev	_ZN7daPly_c15ReleaseMouthful
 ov002	0x020d6998	_ZN7daPly_c19func_ov002_020d6998Ev	_ZN7daPly_c14CheckTongueHitEv	St_YoshiPower_Main: the tongue's hit, a wall, a player or an edible actor
 ov002	0x020d71ec	_ZN7daPly_c19func_ov002_020d71ecEi	_ZN7daPly_c9EndTongueEi	Yoshi's tongue anims: 0 eat_fail, 1 eat_success (frame synced), 2 pulls back
 ov002	0x020d7430	func_ov002_020d7430	Player_TurnMouthfulIntoEgg	OnYoshiTryEat 2 hurts Yoshi; otherwise the mouthful becomes an egg
-ov002	0x020d8360	_ZN7daPly_c19func_ov002_020d8360EPS_j	_ZN7daPly_c16TakePlayerAttackEPS_j	hit by another player's attack: clash, or hurt and knocked back by sPlayerKnockback
+ov002	0x020d8360	_ZN7daPly_c19func_ov002_020d8360EPS_j	_ZN7daPly_c16TakePlayerAttackEPS_j	hit by another player's attack: clash, or hurt and knocked back by sPlayerVsPlayerKnockback
 ov002	0x020d853c	_ZN7daPly_c19func_ov002_020d853cEP8dActor_c	_ZN7daPly_c18IsOpenToAttackFromEP8dActor_c	0 only while this punch/kick is in its active frames facing the attacker
 ov002	0x020d85fc	_ZN7daPly_c19func_ov002_020d85fcEPS_i	_ZN7daPly_c17TryGrabbedByWarioEPS_i	a dizzy or hurt player touched by Wario's grab (flag 0x1000)
 ov002	0x020d869c	_ZN7daPly_c19func_ov002_020d869cEv	_ZN7daPly_c19UpdatePlayerContactEv	Behavior: player against player: attacks, Wario grabs, head bounces
@@ -395,7 +395,7 @@ ov002	0x020dec70	_ZN7daPly_c19func_ov002_020dec70Ev	_ZN7daPly_c17TryEnterWindCar
 ov002	0x020df300	func_ov002_020df300	Player_StartCannonAim	daCnn_c::StateLoad: step 1 and the inside-cannon camera
 ov002	0x020df7f4	_ZN7daPly_c19func_ov002_020df7f4Ev	_ZN7daPly_c15GetOwlGripStateEv	daOwl_c::UpdateCarrying: -1 when not riding it, else whether the player lets go
 ov002	0x020e04a4	_ZN7daPly_c19func_ov002_020e04a4Ev	_ZN7daPly_c19SpawnLandingRunDustEv	St_Land_Main: ground dust when the stick is pushed
-ov002	0x020e0f38	_ZN7daPly_c19func_ov002_020e0f38Ei	_ZN7daPly_c19BounceOnCrazedCrateEi	St_CrazedCrate: bounce speed by stage (sCrazedCrateBounceSpeeds), dust, sound
+ov002	0x020e0f38	_ZN7daPly_c19func_ov002_020e0f38Ei	_ZN7daPly_c19BounceOnCrazedCrateEi	St_CrazedCrate: bounce speed by stage (sCrazedCrateBounceVertSpeeds, sCrazedCrateBounceHorzSpeeds), dust, sound
 ov002	0x020e1e70	func_ov002_020e1e70	Player_UpdateLuigiScuttle	sCharacterAirHandlers[1]: holding B while falling plays the scuttle and cuts gravity
 ov002	0x020e200c	func_ov002_020e200c	Player_UpdateJumpGravity	sCharacterAirHandlers[0] and [2] (Mario, Wario): hold-jump gravity and the wing glide
 ov002	0x020e25d4	_ZN7daPly_c19func_ov002_020e25d4Ev	_ZN7daPly_c13PlayLandVoiceEv	St_Land_Init: voice 0x10
@@ -1175,3 +1175,6 @@ ov002	0x0210bba0	data_ov002_0210bba0	gStaffRollDollSprites	daDemo_c::StaffRoll::
 ov002	0x0210be1c	data_ov002_0210be1c	gScrollSprites	daDemo_c::StepSprites draws gScrollSprites[i] at mScroll->spriteX/Y[i]
 ov002	0x0210bddc	data_ov002_0210bddc	gScrollCenterSprite	daDemo_c::DrawCenterSprites draws it twice at x 0x80, mScroll->centerSpriteY[0/1]
 ov002	0x0210bc88	data_ov002_0210bc88	gDemoAnimEntries	the animation table of daDemo_c anmModel_c variants: SetAnimEntry starts an entry, Behavior chains through it
+ov002	0x0210895c	data_ov002_0210895c	daObjAbuku_c_vtblHeader	the two words before _ZTV12daObjAbuku_c: offset to top 0 and &_ZTI12daObjAbuku_c
+ov002	0x0210af68	data_ov002_0210af68	dPathLiftActor_c_vtblHeader	the two words before _ZTV16dPathLiftActor_c: offset to top 0 and &_ZTI16dPathLiftActor_c
+ov002	0x0210bce8	data_ov002_0210bce8	daDemo_anmModel_frameCtrlVtbl	the destructor slots of anmModel_c's dExtFrameCtrl_c base (+0x50): the _ZThn80_ D1 and D0 thunks

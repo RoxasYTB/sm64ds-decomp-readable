@@ -1727,7 +1727,7 @@ _ZTV11daFeather_c kind:data(any) addr:0x021088a8
 _ZTI12daObjAbuku_c kind:data(any) addr:0x02108924
 _ZTS12daObjAbuku_c kind:data(any) addr:0x02108930
 g_profile_OBJ_ABUKU kind:data(any) addr:0x02108940
-data_ov002_0210895c kind:data(any) addr:0x0210895c
+daObjAbuku_c_vtblHeader kind:data(any) addr:0x0210895c
 _ZTV12daObjAbuku_c kind:data(any) addr:0x02108964
 data_ov002_021089e0 kind:data(any) addr:0x021089e0
 _ZTI10dBgActor_c kind:data(any) addr:0x021089ec
@@ -2225,7 +2225,7 @@ data_ov002_0210af00 kind:data(any) addr:0x0210af00
 _ZTI16dPathLiftActor_c kind:data(any) addr:0x0210af0c
 _ZTS16dPathLiftActor_c kind:data(any) addr:0x0210af18
 data_ov002_0210af2c kind:data(any) addr:0x0210af2c
-data_ov002_0210af68 kind:data(any) addr:0x0210af68
+dPathLiftActor_c_vtblHeader kind:data(any) addr:0x0210af68
 _ZTV16dPathLiftActor_c kind:data(any) addr:0x0210af70
 _ZTS9daSCoin_c kind:data(any) addr:0x0210aff4
 _ZTI9daSCoin_c kind:data(any) addr:0x0210b000
@@ -2403,7 +2403,7 @@ data_ov002_0210bc58 kind:data(any) addr:0x0210bc58
 gDemoAnimEntries kind:data(any) addr:0x0210bc88
 _ZTVN8daDemo_c10anmModel_cE kind:data(any) addr:0x0210bcc4
 daDemo_anmModel_vtbl kind:data(any) addr:0x0210bcc4
-data_ov002_0210bce8 kind:data(any) addr:0x0210bce8
+daDemo_anmModel_frameCtrlVtbl kind:data(any) addr:0x0210bce8
 data_ov002_0210bcf0 kind:data(any) addr:0x0210bcf0
 data_ov002_0210bd24 kind:data(any) addr:0x0210bd24
 _ZTV8daDemo_c kind:data(any) addr:0x0210bd60

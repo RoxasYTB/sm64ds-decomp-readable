@@ -56,7 +56,7 @@ extern char data_020916d8;
 extern char data_020918c4;
 extern char data_0209d3ac[];
 extern char data_ov002_021098f0[];
-extern char data_ov002_0210bce8;
+extern char daDemo_anmModel_frameCtrlVtbl;
 extern struct CLPS_Block gPushblockClps;
 extern char data_ov002_0210f7f4[];
 extern char sMgMenuBgPltt[];
