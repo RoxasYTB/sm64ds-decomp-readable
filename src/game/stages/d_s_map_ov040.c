@@ -1,6 +1,6 @@
-/* Stage data of level 32 (files data/stage/horisoko/: Vanish Cap Under the Moat). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 32, "Horisoko" in the debug stage select (files
+ * data/stage/horisoko/: Vanish Cap Under the Moat). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -47,8 +47,8 @@ ExitEntry sHorisokoExits[1] = {
     {(s16)0xfce0, (s16)0xe890, 0x1900, (s16)0xc000, 0x0000, {0x01, 0x06, 0xff, 0x00}}};
 
 ObjSubTable sHorisokoArea0ObjSubTables[2] = {
-    {0x00, 0x23, {0x00, 0x00}, &sHorisokoArea0Objects[0]},
-    {0x05, 0x2e, {0x00, 0x00}, &sHorisokoArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 35, {0, 0}, &sHorisokoArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 46, {0, 0}, &sHorisokoArea0SimpleObjects[0]},
 };
 
 PathNode sHorisokoPathNodes[4] = {
@@ -91,14 +91,14 @@ StandardEntry sHorisokoEntrances[4] = {
 };
 
 ObjSubTable sHorisokoObjSubTables[8] = {
-    {0x02, 0x04, {0x00, 0x00}, &sHorisokoPathNodes[0]},
-    {0x03, 0x01, {0x00, 0x00}, &sHorisokoPaths[0]},
-    {0x04, 0x03, {0x00, 0x00}, &sHorisokoViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sHorisokoMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sHorisokoEntrances[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sHorisokoMinimapScales[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sHorisokoStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sHorisokoExits[0]},
+    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &sHorisokoPathNodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, &sHorisokoPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sHorisokoViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sHorisokoMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sHorisokoEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sHorisokoMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sHorisokoStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sHorisokoExits[0]},
 };
 
 CLPS_Block96 sHorisokoClps = {

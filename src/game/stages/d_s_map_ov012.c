@@ -1,6 +1,6 @@
-/* Stage data of level 4 (files data/stage/castle_b1/: the castle basement). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 4, "Castle B1" in the debug stage select (files
+ * data/stage/castle_b1/: the castle basement). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -107,7 +107,9 @@ const fx32 sObjC0WaterTexAnimTranslations[91] = {
 
 u32 sCastleB1StarCamera[1] = {0x00000004};
 
-ObjSubTable sCastleB1Area3ObjSubTables[1] = {{0x0000, 0x0005, {0x00, 0x00}, &sCastleB1Area3Objects[0]}};
+ObjSubTable sCastleB1Area3ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, &sCastleB1Area3Objects[0]},
+};
 
 ObjTable sCastleB1Area4ObjTable = {0x0002, {0x00, 0x00}, &sCastleB1Area4ObjSubTables[0]};
 
@@ -117,9 +119,13 @@ ObjTable sCastleB1Area2ObjTable = {0x0001, {0x00, 0x00}, &sCastleB1Area2ObjSubTa
 
 ObjTable sCastleB1Area1ObjTable = {0x0001, {0x00, 0x00}, &sCastleB1Area1ObjSubTables[0]};
 
-ObjSubTable sCastleB1Area1ObjSubTables[1] = {{0x0000, 0x0001, {0x00, 0x00}, &sCastleB1Area1Objects[0]}};
+ObjSubTable sCastleB1Area1ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 1, {0, 0}, &sCastleB1Area1Objects[0]},
+};
 
-ObjSubTable sCastleB1Area2ObjSubTables[1] = {{0x0000, 0x0014, {0x00, 0x00}, &sCastleB1Area2Objects[0]}};
+ObjSubTable sCastleB1Area2ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 20, {0, 0}, &sCastleB1Area2Objects[0]},
+};
 
 ObjTable sCastleB1Area3ObjTable = {0x0001, {0x00, 0x00}, &sCastleB1Area3ObjSubTables[0]};
 
@@ -134,8 +140,10 @@ u16 sCastleB1MinimapTiles[5] = {0x06fe, 0x06ff, 0x0700, 0x0701, 0x0702};
 SimpleEntry sCastleB1Area4SimpleObjects[2] = {{0x443f, 0x0772, (s16)0xfaec, (s16)0xf7a2},
                                       {0xe43c, 0x0777, (s16)0xfb70, (s16)0xf501}};
 
-ObjSubTable sCastleB1Area4ObjSubTables[2] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastleB1Area4Objects[0]},
-                                      {0x0005, 0x0002, {0x00, 0x00}, &sCastleB1Area4SimpleObjects[0]}};
+ObjSubTable sCastleB1Area4ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sCastleB1Area4Objects[0]},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, &sCastleB1Area4SimpleObjects[0]},
+};
 
 StandardEntry sCastleB1Area1Objects[1] = {
     {0x002a, 0x0d16, (s16)0xfbe6, 0x079e, 0x0000, (s16)0xc000, 0x0000, 0x2777}};
@@ -201,15 +209,17 @@ Area sCastleB1Areas[5] = {
     {&sCastleB1Area3ObjTable, 0, 0x0003, {0x0002, 0x0006, 0x00ff}},
     {&sCastleB1Area4ObjTable, 0, 0x0004, {0x0002, 0x00a2, 0x00fe}}};
 
-ObjSubTable sCastleB1ObjSubTables[9] = {{0x0002, 0x004c, {0x00, 0x00}, &sCastleB1PathNodes[0]},
-                                      {0x0003, 0x0005, {0x00, 0x00}, &sCastleB1Paths[0]},
-                                      {0x0004, 0x0006, {0x00, 0x00}, &sCastleB1Views[0]},
-                                      {0x000b, 0x0005, {0x00, 0x00}, &sCastleB1MinimapTiles[0]},
-                                      {0x0001, 0x000b, {0x00, 0x00}, &sCastleB1Entrances[0]},
-                                      {0x0009, 0x0008, {0x00, 0x00}, &sCastleB1Doors[0]},
-                                      {0x000c, 0x0005, {0x00, 0x00}, &sCastleB1MinimapScales[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sCastleB1StarCamera[0]},
-                                      {0x000a, 0x0008, {0x00, 0x00}, &sCastleB1Exits[0]}};
+ObjSubTable sCastleB1ObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 76, {0, 0}, &sCastleB1PathNodes[0]},
+    {LVL_OBJ_PATH, 5, {0, 0}, &sCastleB1Paths[0]},
+    {LVL_OBJ_VIEW, 6, {0, 0}, &sCastleB1Views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &sCastleB1MinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 11, {0, 0}, &sCastleB1Entrances[0]},
+    {LVL_OBJ_DOOR, 8, {0, 0}, &sCastleB1Doors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, &sCastleB1MinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sCastleB1StarCamera[0]},
+    {LVL_OBJ_EXIT, 8, {0, 0}, &sCastleB1Exits[0]},
+};
 
 StandardEntry sCastleB1Area3Objects[5] = {
     {0x00e4, 0x1af4, (s16)0xfb82, (s16)0xfce0, 0x0000, (s16)0xc000, 0x0000, 0xffff},

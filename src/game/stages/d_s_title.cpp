@@ -6,11 +6,11 @@
  * which is -1 modulo 0x36), a confirm that either fades to the picked level
  * or hands off to one of the two special entries, and a scrolling window,
  * gTitleListTop, that keeps the cursor on screen. Its startup use is not
- * established by these consumers. 11 functions,
- * .text 0x020ad660..0x020addfc: the seven dScene_c slots every direct child
+ * established by these consumers. 11 functions:
+ * the seven dScene_c slots every direct child
  * overrides (0, 3, 6, 9, 12, 16, 17 -- the class adds no new virtual), the
  * scroll helper TitleScrollLevelList, the factory dScTitle_c_classInit,
- * which abuts InitResources at 0x020adc10, and above it the two BG0 text
+ * which abuts InitResources, and above it the two BG0 text
  * writers only the scroll helper calls. D1/D0 are not written here: the
  * header's inline destructor plus the key function (InitResources) emits
  * them, D1 first, the ROM's order.
@@ -120,7 +120,7 @@ static inline int IsTouchStarted() {
     return started;
 }
 
-/* [10] 0x020adcbc -- prints one row of the level list into the BG0 screen
+/* prints one row of the level list into the BG0 screen
  * map at (row, col): the level number in two digits (a blank for a leading
  * zero), a blank, the level's name from sTitleLevelEntries, then blanks out
  * to column 0x1d. Coined name. Called only from TitleScrollLevelList. Each
@@ -155,7 +155,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
     }
 }
 
-/* [9] 0x020adc74 -- copies a NUL-terminated string into the BG0 screen map
+/* copies a NUL-terminated string into the BG0 screen map
  * at (row, col), one tile per character. Called only from
  * TitleScrollLevelList, for the caption. Coined name. */
 void TitlePrintString(signed char *s, int row, int col) {
@@ -173,7 +173,7 @@ void TitlePrintString(signed char *s, int row, int col) {
  * Historical alias: func_ov003_020adc10.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
- * 0x020adc10 loads 0x54 -- the class's own size -- into fBase_c::operator
+ * loads 0x54 -- the class's own size -- into fBase_c::operator
  * new; the inlined ctor runs fBase_c's C2, stores dBase_c then dScene_c's
  * vptrs, ORs pauseFlags 1 and 4 (dScene_c::dScene_c), then stores this
  * class's vptr. The null check is the one `new` itself emits. */
@@ -181,7 +181,7 @@ dScTitle_c *dScTitle_c_classInit(void) {
     return new dScTitle_c();
 }
 
-/* [7] 0x020ada9c -- vtable slot 0, KEY FUNCTION. Brings the 2D engines up
+/* vtable slot 0, KEY FUNCTION. Brings the 2D engines up
  * for the title screen: banks, graphics mode, BG0 char/palette and the OBJ
  * set, blanks the BG0 screen map, then seeds the scroll window from the
  * cursor and starts the title music. */
@@ -223,14 +223,14 @@ s32 dScTitle_c::InitResources() {
     return 1;
 }
 
-/* [6] 0x020ada80 -- vtable slot 3. The title scene owns only its voice
+/* vtable slot 3. The title scene owns only its voice
  * group; releasing that is the whole teardown. */
 s32 dScTitle_c::CleanupResources() {
     Sound::UnsetPlayerVoiceGroup();
     return 1;
 }
 
-/* [5] 0x020ad814 -- vtable slot 6. Level-select cursor update: on confirm
+/* vtable slot 6. Level-select cursor update: on confirm
  * (A or START, or a new stylus touch) starts the scene fade / loads the
  * picked level from sTitleLevelEntries; otherwise D-pad up or down moves the
  * cursor one entry (up adds 0x35) with the repeat delay at mRepeatDelay,
@@ -281,7 +281,7 @@ s32 dScTitle_c::Behavior() {
     return 1;
 }
 
-/* [4] 0x020ad7a4 -- vtable slot 9. Real C++ method over the shared header;
+/* vtable slot 9. Real C++ method over the shared header;
  * this body never touches its own fields. */
 s32 dScTitle_c::Render() {
     OamTmp tmp;
@@ -296,11 +296,11 @@ s32 dScTitle_c::Render() {
     return 1;
 }
 
-/* [3] 0x020ad7a0 -- vtable slot 12. Nothing to unwind; the slot exists only
+/* vtable slot 12. Nothing to unwind; the slot exists only
  * so dScene_c's teardown has something to call. */
 void dScTitle_c::OnPendingDestroy() {}
 
-/* [2] 0x020ad6ec -- scrolls the level-list window so the cursor stays on
+/* scrolls the level-list window so the cursor stays on
  * screen: clamps the first shown entry, gTitleListTop, redraws the visible rows
  * through TitlePrintLevelRow, then repaints the caption. Coined name.
  * The body does not read this; both call sites still pass the receiver.
@@ -332,7 +332,7 @@ void dScTitle_c::TitleScrollLevelList() {
     TitlePrintString((signed char *)gBuildTimeString, 0, 0);
 }
 
-/* [1] [0] 0x020ad69c (D0) and 0x020ad660 (D1) -- neither is written here.
+/* D0 and D1: neither is written here.
  * The header's inline destructor is what emits the pair, D1 first, the
  * ROM's order (out of line mwccarm emits D2, D0, D1 plus a D2 the ROM never
  * carried). The key function is InitResources -- the first DECLARED

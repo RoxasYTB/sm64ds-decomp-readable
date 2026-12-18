@@ -1,6 +1,6 @@
-/* Stage data of level 22 (files data/stage/high_mt/: Tall, Tall Mountain). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 22, "Hight Mt" in the debug stage select (files
+ * data/stage/high_mt/: Tall, Tall Mountain). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -178,15 +178,15 @@ ViewEntry sHighMtViews[4] = {
 };
 
 ObjSubTable sHighMtObjSubTables[9] = {
-    {0x02, 0x14, {0x00, 0x00}, (void *)&sHighMtPathNodes[0]},
-    {0x03, 0x05, {0x00, 0x00}, (void *)&sHighMtPaths},
-    {0x04, 0x04, {0x00, 0x00}, (void *)&sHighMtViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&sHighMtMinimapTiles},
-    {0x01, 0x05, {0x00, 0x00}, (void *)&sHighMtEntrances[0]},
-    {0x06, 0x02, {0x00, 0x00}, (void *)&sHighMtTeleportSources[0]},
-    {0x07, 0x02, {0x00, 0x00}, (void *)&sHighMtTeleportDests[0]},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&sHighMtStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, (void *)&sHighMtExits},
+    {LVL_OBJ_PATH_NODE, 20, {0, 0}, (void *)&sHighMtPathNodes[0]},
+    {LVL_OBJ_PATH, 5, {0, 0}, (void *)&sHighMtPaths},
+    {LVL_OBJ_VIEW, 4, {0, 0}, (void *)&sHighMtViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHighMtMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&sHighMtEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&sHighMtTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&sHighMtTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHighMtStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sHighMtExits},
 };
 
 StandardEntry sHighMtEntrances[5] = {
@@ -198,16 +198,16 @@ StandardEntry sHighMtEntrances[5] = {
 };
 
 ObjSubTable sHighMtArea0ObjSubTables[10] = {
-    {0x00, 0x42, {0x00, 0x00}, (void *)&sHighMtArea0Objects[0]},
-    {0x05, 0x65, {0x00, 0x00}, (void *)&sHighMtArea0SimpleObjects[0]},
-    {0x25, 0x01, {0x00, 0x00}, (void *)&sHighMtArea0Star1SimpleObjects[0]},
-    {0x40, 0x03, {0x00, 0x00}, (void *)&sHighMtArea0Star2Objects[0]},
-    {0x45, 0x01, {0x00, 0x00}, (void *)&sHighMtArea0Star2SimpleObjects[0]},
-    {0x60, 0x02, {0x00, 0x00}, (void *)&sHighMtArea0Star3Objects[0]},
-    {0x80, 0x01, {0x00, 0x00}, (void *)&sHighMtArea0Star4Objects[0]},
-    {0xa0, 0x01, {0x00, 0x00}, (void *)&sHighMtArea0Star5Objects[0]},
-    {0xc0, 0x01, {0x00, 0x00}, (void *)&sHighMtArea0Star6Objects[0]},
-    {0xe0, 0x01, {0x00, 0x00}, (void *)&sHighMtArea0Star7Objects[0]},
+    {LVL_OBJ_STANDARD, 66, {0, 0}, (void *)&sHighMtArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 101, {0, 0}, (void *)&sHighMtArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sHighMtArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sHighMtArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sHighMtArea0Star2SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sHighMtArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star7Objects[0]},
 };
 
 PathNode sHighMtPathNodes[20] = {

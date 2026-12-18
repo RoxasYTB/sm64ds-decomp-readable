@@ -1,6 +1,6 @@
-/* Stage data of level 28 (files data/stage/rainbow_cruise/: Rainbow Ride). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 28, "Rainbow Cruise" in the debug stage select (files
+ * data/stage/rainbow_cruise/: Rainbow Ride). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -69,9 +69,9 @@ TeleportDest sRainbowCruiseTeleportDests[2] = {
 };
 
 ObjSubTable sRainbowCruiseArea0ObjSubTables[3] = {
-    {0x00, 0x6d, {0x00, 0x00}, &sRainbowCruiseArea0Objects[0]},
-    {0x05, 0x63, {0x00, 0x00}, &sRainbowCruiseArea0SimpleObjects[0]},
-    {0x60, 0x01, {0x00, 0x00}, &sRainbowCruiseArea0Star3Objects[0]},
+    {LVL_OBJ_STANDARD, 109, {0, 0}, &sRainbowCruiseArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 99, {0, 0}, &sRainbowCruiseArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sRainbowCruiseArea0Star3Objects[0]},
 };
 
 LevelRec sRainbowCruiseLevelInfo = {
@@ -194,14 +194,14 @@ StandardEntry sRainbowCruiseEntrances[4] = {
 };
 
 ObjSubTable sRainbowCruiseObjSubTables[8] = {
-    {0x02, 0x68, {0x00, 0x00}, &sRainbowCruisePathNodes[0]},
-    {0x03, 0x07, {0x00, 0x00}, &sRainbowCruisePaths[0]},
-    {0x04, 0x05, {0x00, 0x00}, &sRainbowCruiseViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sRainbowCruiseMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sRainbowCruiseEntrances[0]},
-    {0x06, 0x02, {0x00, 0x00}, &sRainbowCruiseTeleportSources[0]},
-    {0x07, 0x02, {0x00, 0x00}, &sRainbowCruiseTeleportDests[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sRainbowCruiseStarCamera[0]},
+    {LVL_OBJ_PATH_NODE, 104, {0, 0}, &sRainbowCruisePathNodes[0]},
+    {LVL_OBJ_PATH, 7, {0, 0}, &sRainbowCruisePaths[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sRainbowCruiseViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sRainbowCruiseMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sRainbowCruiseEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sRainbowCruiseTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sRainbowCruiseTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sRainbowCruiseStarCamera[0]},
 };
 
 ViewEntry sRainbowCruiseViews[5] = {

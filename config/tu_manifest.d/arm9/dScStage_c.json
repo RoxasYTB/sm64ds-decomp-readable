@@ -9,14 +9,14 @@
     "contiguous linker run: 0x02023688..0x0202e118, 123 function(s), gapless in config/arm9/symbols.txt (every function ARM) and tiled with no gap by the 105 delinks entries this TU replaces.",
     "BOTTOM EDGE: d_s_boot.c ends exactly at 0x02023688, where the destructor pair opens the run. TOP EDGE: the factory dScStage_c_classInit (0x0202e088..0x0202e118) closes it, the way every scene TU in this module ends (dScBoot_c, dScene_c, dScGameOver_c); GetStageDebugName (src/GetStageDebugName.c) and then src/game/stages/d_scene.cpp (dScene_c, 0x0202e140) begin the next TU.",
     "ONE TU, not several: the only non-.text relocations into the range are the class's own -- g_profile_STAGE (to the factory), the graph-callback table data_02092188 (to GraphCallback1/2) and _ZTV10dScStage_c (to InitResources, BeforeInitResources, CleanupResources, Behavior, Render, OnPendingDestroy). No other class's vtable, RTTI or profile points into the run.",
-    "The ~80 interleaved C free functions share the stage's .bss block 0x0209f1ec..0x0209f5b8 with the members (current sublevel gCurrentSublevel, the per-level table pointers and counts their setters store, data_0209f314 = this->mAreas, data_0209f340 = the level record InitResources loads), so they are the class's file-scope layer, not a foreign TU interleaved by the linker.",
+    "The ~80 interleaved C free functions share the stage's .bss block 0x0209f1ec..0x0209f5b8 with the members (current sublevel gCurrentSublevel, the per-level table pointers and counts their setters store, sStageAreas = this->mAreas, data_0209f340 = the level record InitResources loads), so they are the class's file-scope layer, not a foreign TU interleaved by the linker.",
     "Event's three bit accessors (0x02029ea4..0x02029ef8) sit mid-run over data_0209f34c, a stage .bss word InitResources clears; the old standalone arm9/Event manifest is subsumed. Fog::Init (0x0202c830) is a non-virtual member of the Fog record dScStage_c embeds twice (mFog at 0x96c); LoadFog is its caller here (daMugenBGM reuses it on its own fog), and it sits between LoadFog and Render with no foreign neighbour.",
     "UpdateMessage (0x0201cb7c) is a dScStage_c static that the linker placed with the message system, far below this range; it is not claimed here.",
     "func_02029408, previously described as a foreign helper, is the pause-gate query (daPly_c::CanPause on the current player, gPlayers[gLocalPlayerId]) that PS_Init opens with.",
     "module sinit corroboration: arm9 is one under-segmented unit, so sinit attribution does not narrow this TU.",
     "static initializer: __sinit_02074e84 (.init 0x02074e84..0x02074edc, .ctor word 0x02086b88) stores _ZTVN8dGraph_c10callback_cE then _ZTVN10dScStage_c15graphCallback_cE into sStageGraphCallback and constructs data_0209f43c with _ZN8dClipperC1Ev, registering _ZN8dClipperD1Ev through the node at data_0209f388. The node, the player list, the graph callback (data_0209f3c8 is its +4), the nine cap slots, STAR_MARKERS and the clipper sit inside this TU's .bss. The next initializer, 0x02074edc, is d_scene.cpp.",
     ".bss EDGES: 0x0209f1ec..0x0209f5b8 is one size-sorted run. mwcc places a TU's .bss objects in ascending size, so it climbs from the 1-byte flags at 0x0209f1ec through the u16s (0x0209f300), the words, the u16[4]/u8[9]/u8[12] arrays, the 0x10/0x20/0x24/0x30 tables and dClipper, to the ControllerInput[4] records (0x0209f498) and the 0xc0 death table (0x0209f4f8). BOTTOM: 0x0209f1e8 is d_s_boot's (its only readers are dScBoot_c::InitResources and dScBoot_c::Behavior), and 0x0209f1d8..0x0209f1e8 belongs to the soft-reset TU below it. TOP: the death table ends at 0x0209f5b8, where the size drops back to d_scene.cpp's objects.",
-    "All but five objects are read from this TU's .text or .init (config/arm9/relocs.txt); data_0209f224, gShowRedCoinMarkers, data_0209f28c, data_0209f2c0 and data_0209f33c are read only by other TUs, and they are claimed because they sit between this TU's own objects in its size-sorted run, and a linker never interleaves two TUs' .bss. 57 have no reader outside it (config/**/relocs.txt, overlays included) and are file-scope statics here, published global through symbol_binding_rewrites; the rest are read by other TUs or overlays and stay global. Interior labels (data_0209f30d, data_0209f311, data_0209f3c8, data_0209f49c..data_0209f4ae) name addresses inside owned objects and are left as externs."
+    "All but five objects are read from this TU's .text or .init (config/arm9/relocs.txt); gLastCollectedStarId, gShowRedCoinMarkers, data_0209f28c, gClockTowerSetting and data_0209f33c are read only by other TUs, and they are claimed because they sit between this TU's own objects in its size-sorted run, and a linker never interleaves two TUs' .bss. 57 have no reader outside it (config/**/relocs.txt, overlays included) and are file-scope statics here, published global through symbol_binding_rewrites; the rest are read by other TUs or overlays and stay global. Interior labels (gNumRedCoinsOfPlayer1, gNumStageStarsOfPlayer1, data_0209f3c8, gControllerInputsHeld..gControllerInputsMode) name addresses inside owned objects and are left as externs."
   ],
   "sections": [
     {
@@ -164,7 +164,7 @@
       "ordinal": 15
     },
     {
-      "symbol": "_Z13func_02029408v",
+      "symbol": "_Z19CanLocalPlayerPausev",
       "address": "0x02029408",
       "size": "0x00000024",
       "legacy_source": "src/unnamed/arm9/0202/func_02029408.cpp",
@@ -178,7 +178,7 @@
       "ordinal": 17
     },
     {
-      "symbol": "_Z13func_02029600i",
+      "symbol": "_Z23IsActorOnCurrentMinimapi",
       "address": "0x02029600",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0202/func_02029600.c",
@@ -234,35 +234,35 @@
       "ordinal": 25
     },
     {
-      "symbol": "FUN_02029934",
+      "symbol": "ReleaseTransitionFaderIfIdle",
       "address": "0x02029934",
       "size": "0x0000004c",
       "legacy_source": "src/unnamed/arm9/0202/FUN_02029934.cpp",
       "ordinal": 26
     },
     {
-      "symbol": "FUN_02029980",
+      "symbol": "OpenCircleWipe",
       "address": "0x02029980",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/arm9/0202/FUN_02029980.cpp",
       "ordinal": 27
     },
     {
-      "symbol": "_Z12FUN_020299f4v",
+      "symbol": "_Z15CloseCircleWipev",
       "address": "0x020299f4",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/arm9/0202/FUN_020299f4.cpp",
       "ordinal": 28
     },
     {
-      "symbol": "FUN_02029a68",
+      "symbol": "EndCannonViewWipe",
       "address": "0x02029a68",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0202/FUN_02029a68.c",
       "ordinal": 29
     },
     {
-      "symbol": "_Z12FUN_02029ab0v",
+      "symbol": "_Z19StartCannonViewWipev",
       "address": "0x02029ab0",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/arm9/0202/FUN_02029ab0.c",
@@ -360,7 +360,7 @@
       "ordinal": 43
     },
     {
-      "symbol": "FUN_0202a130",
+      "symbol": "ShowVsNewStarBanner",
       "address": "0x0202a130",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/arm9/0202/FUN_0202a130.c",
@@ -479,7 +479,7 @@
       "ordinal": 60
     },
     {
-      "symbol": "func_0202a850",
+      "symbol": "SetLevelHeightBounds",
       "address": "0x0202a850",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0202/func_0202a850.c",
@@ -500,7 +500,7 @@
       "ordinal": 63
     },
     {
-      "symbol": "_Z13func_0202a8e0ih",
+      "symbol": "_Z19ClaimMapCapIconSlotih",
       "address": "0x0202a8e0",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/arm9/0202/func_0202a8e0.c",
@@ -514,7 +514,7 @@
       "ordinal": 65
     },
     {
-      "symbol": "_Z13func_0202a958v",
+      "symbol": "_Z20GetLevelMinimapScalev",
       "address": "0x0202a958",
       "size": "0x00000014",
       "legacy_source": "src/unnamed/arm9/0202/func_0202a958.c",
@@ -619,7 +619,7 @@
       "ordinal": 80
     },
     {
-      "symbol": "func_0202ae74",
+      "symbol": "ContinueAfterGameOver",
       "address": "0x0202ae74",
       "size": "0x00000014",
       "legacy_source": "src/unnamed/arm9/0202/func_0202ae74.c",
@@ -922,7 +922,7 @@
       "evidence": "s8, -1 while no level change is pending; SetNextLevel/LoadLevel name the destination and InitResources resets it."
     },
     {
-      "symbol": "data_02092114",
+      "symbol": "gStarSelectPickedCharacter",
       "address": "0x02092114",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -957,7 +957,7 @@
       "evidence": "s8, the last course sublevel; SublevelToLevel maps it into the 0xf..0x15 course range."
     },
     {
-      "symbol": "data_02092128",
+      "symbol": "gPlayerCharacters",
       "address": "0x02092128",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -994,21 +994,21 @@
   ],
   "rodata": [
     {
-      "symbol": "data_020755b8",
+      "symbol": "sDecimalDivisors",
       "address": "0x020755b8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "decimal place divisors 100, 10, 1 and a padding byte"
     },
     {
-      "symbol": "data_020755bc",
+      "symbol": "sCharacterExitWipes",
       "address": "0x020755bc",
       "size": "0x134",
       "binding": "STB_GLOBAL",
       "evidence": "stage OAM/camera tables and the 48-byte overlay-target pointer record"
     },
     {
-      "symbol": "data_020756f0",
+      "symbol": "sStageCommonModelFiles",
       "address": "0x020756f0",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1022,7 +1022,7 @@
       "evidence": "the six orders in which a course's five Power Stars spawn"
     },
     {
-      "symbol": "data_02075768",
+      "symbol": "sStageSoundGroups",
       "address": "0x02075768",
       "size": "0x9c",
       "binding": "STB_GLOBAL",
@@ -1070,7 +1070,7 @@
       "address": "0x0209f1f4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Read here by FUN_0202a130 and dScStage_c::RenderVsModeNewStar. No reader outside this TU, so static."
+      "evidence": "u8. Read here by ShowVsNewStarBanner and dScStage_c::RenderVsModeNewStar. No reader outside this TU, so static."
     },
     {
       "symbol": "gNumViewObjs",
@@ -1094,7 +1094,7 @@
       "evidence": "u8. Read here by LoadLevel and SetNextLevel. Read outside this TU by daPly_c::InitResources and daPly_c::func_ov002_020c94a4 (ov002), so global."
     },
     {
-      "symbol": "data_0209f204",
+      "symbol": "gGameOverScreenActive",
       "address": "0x0209f204",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -1108,7 +1108,7 @@
       "evidence": "u8. Read here by dScStage_c::InitResources. Read outside this TU by daKrb_c::OnTurnIntoEgg, daKrb_c::PayOutReward, daKrb_c::TrackSilverStar, daStarBase_c::Behavior, daStar_c::AddStarMarker, daStar_c::Collect and 1 more (ov002, ov084), so global."
     },
     {
-      "symbol": "data_0209f20c",
+      "symbol": "gLevelClearScreenActive",
       "address": "0x0209f20c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -1150,7 +1150,7 @@
       "evidence": "u8. Read here by LoadLevel, SetNextLevel and dScStage_c::InitResources. Read outside this TU by LoadObjects, ShowCrashScreen, dActor_c::TrackStar, dMap_c::UpdateLevelSpecific, da1up_c::InitResources, daBmb_c::Behavior and 26 more (arm9, ov002, ov015, ov016, ov064, ov078, ov079, ov084, ov094, ov102), so global."
     },
     {
-      "symbol": "data_0209f224",
+      "symbol": "gLastCollectedStarId",
       "address": "0x0209f224",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -1234,7 +1234,7 @@
       "evidence": "u8. Read here by dScStage_c::InitResources, dScStage_c::PS_Render, dScStage_c::PS_Update and func_02029408. Read outside this TU by FindScriptPlayer, LoadEntranceObjects, Sound::EndMusic, Sound::SetMusic, dCamera_c::GoBehindPlayer, dCamera_c::InitResources and 54 more (arm9, ov002, ov055, ov100), so global."
     },
     {
-      "symbol": "data_0209f254",
+      "symbol": "gCarriedYoshiEggParams",
       "address": "0x0209f254",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -1290,11 +1290,11 @@
       "evidence": "u8. Read here by LoadLevel. No reader outside this TU, so static."
     },
     {
-      "symbol": "data_0209f274",
+      "symbol": "gInCannonView",
       "address": "0x0209f274",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Read here by FUN_02029a68, FUN_02029ab0 and dScStage_c::InitResources. Read outside this TU by dActor_c::BeforeBehavior (arm9), so global."
+      "evidence": "u8. Read here by EndCannonViewWipe, FUN_02029ab0 and dScStage_c::InitResources. Read outside this TU by dActor_c::BeforeBehavior (arm9), so global."
     },
     {
       "symbol": "sLevelOverlaysPreloaded",
@@ -1416,14 +1416,14 @@
       "evidence": "u8. Read here by dScStage_c::LC_Update and dScStage_c::PS_Update. No reader outside this TU, so static."
     },
     {
-      "symbol": "data_0209f2bc",
+      "symbol": "gVsCountdownNumber",
       "address": "0x0209f2bc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8. Read here by FUN_0202a130, dScStage_c::Behavior, dScStage_c::CanPause, dScStage_c::InitResources and dScStage_c::RenderVsModeCountdown. Read outside this TU by dMeter_c::UpdateVsTimer and daPly_c::func_ov002_020c71e0 (ov002), so global."
+      "evidence": "u8. Read here by ShowVsNewStarBanner, dScStage_c::Behavior, dScStage_c::CanPause, dScStage_c::InitResources and dScStage_c::RenderVsModeCountdown. Read outside this TU by dMeter_c::UpdateVsTimer and daPly_c::func_ov002_020c71e0 (ov002), so global."
     },
     {
-      "symbol": "data_0209f2c0",
+      "symbol": "gClockTowerSetting",
       "address": "0x0209f2c0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -1553,7 +1553,7 @@
       "address": "0x0209f308",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "u16. Read here by FUN_0202a130, dScStage_c::InitResources and dScStage_c::RenderVsModeNewStar. No reader outside this TU, so static."
+      "evidence": "u16. Read here by ShowVsNewStarBanner, dScStage_c::InitResources and dScStage_c::RenderVsModeNewStar. No reader outside this TU, so static."
     },
     {
       "symbol": "gNumRedCoins",
@@ -1570,7 +1570,7 @@
       "evidence": "s8[4]. Read here by GiveVsStars, NumVsStarsObtained and dScStage_c::InitResources. Read outside this TU by dMeter_c::RenderRedCoins, dMeter_c::RenderSilverStars, dMeter_c::RenderStarCount, dScEntry_c::TallyRoundWinners, daPly_c::DropStar, daStar_c::SeekNewMarker and 6 more (ov002, ov075), so global."
     },
     {
-      "symbol": "data_0209f314",
+      "symbol": "sStageAreas",
       "address": "0x0209f314",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1602,7 +1602,7 @@
       "address": "0x0209f324",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "void *. Read here by FUN_02029980, FUN_020299f4, FUN_02029a68, FUN_02029ab0, StartEntranceFaderWipe, StartExitFaderWipe and 2 more. No reader outside this TU, so static."
+      "evidence": "void *. Read here by OpenCircleWipe, FUN_020299f4, EndCannonViewWipe, FUN_02029ab0, StartEntranceFaderWipe, StartExitFaderWipe and 2 more. No reader outside this TU, so static."
     },
     {
       "symbol": "sEntranceObjs",
@@ -1752,7 +1752,7 @@
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209f3e8",
+      "symbol": "gMapCapIconOwners",
       "address": "0x0209f3e8",
       "size": "0x24",
       "binding": "STB_GLOBAL",
@@ -1769,15 +1769,15 @@
       "symbol": "gClipper",
       "address": "0x0209f43c",
       "size": "0x5c",
-      "evidence": "the file-scope dClipper. Retail __sinit_02074e84 calls _ZN8dClipperC1Ev and registers _ZN8dClipperD1Ev. sizeof is 0x5c; the next symbol is data_0209f498.",
+      "evidence": "the file-scope dClipper. Retail __sinit_02074e84 calls _ZN8dClipperC1Ev and registers _ZN8dClipperD1Ev. sizeof is 0x5c; the next symbol is gControllerInputs.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209f498",
+      "symbol": "gControllerInputs",
       "address": "0x0209f498",
       "size": "0x60",
       "binding": "STB_GLOBAL",
-      "evidence": "ControllerInput[4]. The four per-player ControllerInput records (0x18 each): CheckInput fills them, ResetInput clears them. The player, camera, meter and map read their fields through interior labels (data_0209f49c..data_0209f4ae), so the object is global."
+      "evidence": "ControllerInput[4]. The four per-player ControllerInput records (0x18 each): CheckInput fills them, ResetInput clears them. The player, camera, meter and map read their fields through interior labels (gControllerInputsHeld..gControllerInputsMode), so the object is global."
     },
     {
       "symbol": "sActorDeathTable",
@@ -3100,7 +3100,7 @@
       "evidence": "file-scope static; mwcc emits it local, and dsd cannot record a local symbol in symbols.txt, so the owned object is published global at 0x0209f308"
     },
     {
-      "symbol": "data_0209f314",
+      "symbol": "sStageAreas",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "file-scope static; mwcc emits it local, and dsd cannot record a local symbol in symbols.txt, so the owned object is published global at 0x0209f314"

@@ -7,9 +7,9 @@
 /* One of dScene_c's ten direct children (see the census in dScene_c.h) --
  * the star-select screen shown before entering a course.
  *
- * BASE. dScene_c, confirmed by the RTTI edge (dScStarSel_c ov003:0x020b16bc
- * -> dScene_c arm9:0x020914d4, kind "si") and independently by the vtable:
- * _ZTV12dScStarSel_c (0x020b1704, ov003) is 18 slots, matching dScene_c's
+ * BASE. dScene_c, confirmed by the RTTI edge (dScStarSel_c
+ * -> dScene_c, kind "si") and independently by the vtable:
+ * _ZTV12dScStarSel_c is 18 slots, matching dScene_c's
  * own 18, and dScStarSel_c overrides exactly the same seven dScene_c gives
  * every other direct child -- 0, 3, 6, 9, 12, 16, 17 (rtti_vtables.py --own
  * dScStarSel_c). No new virtual is added.
@@ -20,10 +20,10 @@
  * shared "construct N elements of size S" helper, __cxa_vec_ctor(p+0x64, 2,
  * 0x50, dExtSimpleModel_c::dExtSimpleModel_c, dExtSimpleModel_c::~dExtSimpleModel_c) -- two dExtSimpleModel_c objects (include/dExtSimpleModel_c.h,
  * itself confirmed sizeof(dExtSimpleModel_c) == 0x50) back to back at 0x064..0x104.
- * The matching destructor (D1 0x020addfc / D0 0x020ade54) tears the same
+ * The matching destructor (D1 and D0) tears the same
  * range down with __cxa_vec_cleanup(p+0x64, 2, 0x50, dExtSimpleModel_c::~dExtSimpleModel_c) before
  * calling fBase_c's D2 -- two independent witnesses agreeing on both count
- * and stride. InitResources (0x020af8a0) confirms the same two
+ * and stride. InitResources confirms the same two
  * offsets from the other side: it calls dExtSimpleModel_c::LoadAndSetFile at arg0+0x64
  * and arg0+0xB4 (0x64 + 0x50), i.e. models[0] and models[1].
  *
@@ -37,9 +37,9 @@
  * VTABLE ORDER follows dScene_c's (unchanged slot indices; dScStarSel_c
  * adds no new virtual). The destructor pair is at slots 16/17, same
  * convention as dScEntry_c and every other fBase_c-family class
- * (dScene_c.h/dScEntry_c.h): D1 (0x020addfc) tears down the dExtSimpleModel_c
+ * (dScene_c.h/dScEntry_c.h): D1 tears down the dExtSimpleModel_c
  * pair then writes dScene_c's/dBase_c's vptrs before fBase_c::~fBase_c;
- * D0 (0x020ade54) does the same then calls
+ * D0 does the same then calls
  * Memory::Deallocate(this, GAME_HEAP_PTR) -- dScStarSel_c declares no
  * operator delete of its own, so this finds dScene_c's inline copy on its
  * immediate base, same as dScEntry_c.
@@ -147,13 +147,13 @@ struct dScStarSel_c : dScene_c {
        passes this, and every access in each body is a this-relative field of
        this class. The names are coined from the bodies; the three counters and
        the digit splitter follow dMeter_c's Render*Count and CalculateDigits. */
-    s32 GetCharacterSlot(u32 chr);   /* 0x020adec0 */
-    s32 GetCursorCharacter();        /* 0x020adf50 */
-    void RenderCoinScore();          /* 0x020adfc8 */
-    void RenderStarCount();          /* 0x020ae0b0 */
-    void CalculateDigits(s32 value); /* 0x020ae1a4 */
-    void RenderLifeCount();          /* 0x020ae238 */
-    void UpdateCharacterSelect();    /* 0x020ae358 */
+    s32 GetCharacterSlot(u32 chr);
+    s32 GetCursorCharacter();
+    void RenderCoinScore();
+    void RenderStarCount();
+    void CalculateDigits(s32 value);
+    void RenderLifeCount();
+    void UpdateCharacterSelect();
 };
 
 typedef char dScStarSel_c_size_must_be_0x13c[sizeof(dScStarSel_c) == 0x13c ? 1 : -1];

@@ -1,6 +1,6 @@
-/* Stage data of level 47 (files data/stage/ex_luigi/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 47, "Ex Luigi Boss" in the debug stage select (files
+ * data/stage/ex_luigi/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -49,8 +49,8 @@ StandardEntry sExLuigiEntrances[1] = {
 };
 
 ObjSubTable sExLuigiArea0ObjSubTables[2] = {
-    {0x00, 0x03, {0x00, 0x00}, &sExLuigiArea0Objects[0]},
-    {0x05, 0x0c, {0x00, 0x00}, &sExLuigiArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 3, {0, 0}, &sExLuigiArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 12, {0, 0}, &sExLuigiArea0SimpleObjects[0]},
 };
 
 ViewEntry sExLuigiViews[2] = {
@@ -84,12 +84,12 @@ StandardEntry sExLuigiArea0Objects[3] = {
 };
 
 ObjSubTable sExLuigiObjSubTables[6] = {
-    {0x02, 0x02, {0x00, 0x00}, &sExLuigiPathNodes[0]},
-    {0x03, 0x01, {0x00, 0x00}, &sExLuigiPaths[0]},
-    {0x04, 0x02, {0x00, 0x00}, &sExLuigiViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sExLuigiMinimapTiles[0]},
-    {0x01, 0x01, {0x00, 0x00}, &sExLuigiEntrances[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sExLuigiMinimapScales[0]},
+    {LVL_OBJ_PATH_NODE, 2, {0, 0}, &sExLuigiPathNodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, &sExLuigiPaths[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &sExLuigiViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExLuigiMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExLuigiEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sExLuigiMinimapScales[0]},
 };
 
 SimpleEntry sExLuigiArea0SimpleObjects[12] = {

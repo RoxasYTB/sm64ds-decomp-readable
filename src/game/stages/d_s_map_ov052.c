@@ -1,6 +1,6 @@
-/* Stage data of level 44 (files data/stage/ex_m_map/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 44, "Ex Mario Map" in the debug stage select (files
+ * data/stage/ex_m_map/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -45,8 +45,8 @@ Area sExMMapAreas[1] = {
 ExitEntry sExMMapExits[1] = {
     {0x0f6e, 0x1acd, (s16)0xebe2, (s16)0xc000, 0x0000, {0x2d, 0x00, 0x01, 0x55}}};
 ObjSubTable sExMMapArea0ObjSubTables[2] = {
-    {0x00, 0x59, {0x00, 0x00}, &sExMMapArea0Objects[0]},
-    {0x05, 0x10, {0x00, 0x00}, &sExMMapArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 89, {0, 0}, &sExMMapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 16, {0, 0}, &sExMMapArea0SimpleObjects[0]},
 };
 BTA_File sExMMapArea0TexAnim = {0x00b5,
                                 0,
@@ -86,13 +86,13 @@ struct PathDef sExMMapPaths[8] = {
     {0x000c, 0x02, 0xff, 0xff, 0x7f}, {0x000e, 0x02, 0xff, 0xff, 0x7f},
 };
 ObjSubTable sExMMapObjSubTables[7] = {
-    {0x02, 0x10, {0x00, 0x00}, &sExMMapPathNodes[0]},
-    {0x03, 0x08, {0x00, 0x00}, &sExMMapPaths[0]},
-    {0x04, 0x04, {0x00, 0x00}, &sExMMapViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sExMMapMinimapTiles[0]},
-    {0x01, 0x02, {0x00, 0x00}, &sExMMapEntrances[0]},
-    {0x08, 0x01, {0x00, 0x00}, &sExMMapFog[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sExMMapExits[0]},
+    {LVL_OBJ_PATH_NODE, 16, {0, 0}, &sExMMapPathNodes[0]},
+    {LVL_OBJ_PATH, 8, {0, 0}, &sExMMapPaths[0]},
+    {LVL_OBJ_VIEW, 4, {0, 0}, &sExMMapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExMMapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 2, {0, 0}, &sExMMapEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sExMMapFog[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sExMMapExits[0]},
 };
 ViewEntry sExMMapViews[4] = {
     {0x02, 0xff, (s16)0xf128, 0x1674, 0x203a, {0x00, 0x00}, (s16)0x8000, 0x0000},

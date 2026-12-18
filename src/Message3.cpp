@@ -189,8 +189,8 @@ extern void *LoadFile(int handle);
 #include "OAM.h"
 #include "nitro/mi/memory.h"
 
-/* Slot 0's nx/ny are data_0209f4a2/data_0209f4a4. The record stride is 0x18. */
-extern ControllerInput data_0209f498[];
+/* Slot 0's nx/ny are gControllerInputsNx/data_0209f4a4. The record stride is 0x18. */
+extern ControllerInput gControllerInputs[];
 }
 extern u8 NumStars(void);
 extern int func_020138dc(void);
@@ -937,7 +937,7 @@ void Message::UpdateVS(void) {
             data_0209fcb8 = 1;
             return;
         }
-        t = data_0209f498[gActivePlayerSlot].nx;
+        t = gControllerInputs[gActivePlayerSlot].nx;
         if (t > 0x80) {
             data_0209fcd0 = 1;
         } else if (t < -0x80) {
@@ -964,7 +964,7 @@ void Message::UpdateVS(void) {
             data_0209fcb8 = 1;
             return;
         }
-        t = data_0209f498[gActivePlayerSlot].ny;
+        t = gControllerInputs[gActivePlayerSlot].ny;
         if (t > 0x80) {
             data_0209fcd0 = 1;
         } else if (t < -0x80) {

@@ -1,6 +1,6 @@
-/* Stage data of level 39 (files data/stage/koopa3_map/: Bowser in the Sky). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 39, "Koopa3 Map" in the debug stage select (files
+ * data/stage/koopa3_map/: Bowser in the Sky). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -63,8 +63,8 @@ Area sKoopa3MapAreas[1] = {
 u16 sKoopa3MapMinimapTiles[6] = {0x078b, 0x078c, 0x078d, 0x078e, 0x078f, 0x0790};
 
 ObjSubTable sKoopa3MapArea0ObjSubTables[2] = {
-    {0x00, 0x38, {0x00, 0x00}, &sKoopa3MapArea0Objects[0]},
-    {0x05, 0x2f, {0x00, 0x00}, &sKoopa3MapArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 56, {0, 0}, &sKoopa3MapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 47, {0, 0}, &sKoopa3MapArea0SimpleObjects[0]},
 };
 
 ExitEntry sKoopa3MapExits[1] = {
@@ -189,13 +189,13 @@ ViewEntry sKoopa3MapViews[4] = {
 };
 
 ObjSubTable sKoopa3MapObjSubTables[7] = {
-    {0x02, 0x04, {0x00, 0x00}, &sKoopa3MapPathNodes[0]},
-    {0x03, 0x02, {0x00, 0x00}, &sKoopa3MapPaths[0]},
-    {0x04, 0x04, {0x00, 0x00}, &sKoopa3MapViews[0]},
-    {0x0b, 0x06, {0x00, 0x00}, &sKoopa3MapMinimapTiles[0]},
-    {0x01, 0x05, {0x00, 0x00}, &sKoopa3MapEntrances[0]},
-    {0x0c, 0x06, {0x00, 0x00}, &sKoopa3MapMinimapScales[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sKoopa3MapExits[0]},
+    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &sKoopa3MapPathNodes[0]},
+    {LVL_OBJ_PATH, 2, {0, 0}, &sKoopa3MapPaths[0]},
+    {LVL_OBJ_VIEW, 4, {0, 0}, &sKoopa3MapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 6, {0, 0}, &sKoopa3MapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sKoopa3MapEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 6, {0, 0}, &sKoopa3MapMinimapScales[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sKoopa3MapExits[0]},
 };
 
 StandardEntry sKoopa3MapEntrances[5] = {

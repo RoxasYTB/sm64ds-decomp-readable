@@ -193,10 +193,10 @@ extern Matrix4x3 gViewMtx;
 /* world -> camera */
 extern dClipper gClipper;
 /* the dClipper instance */
-extern u8 data_0209f274;
+extern u8 gInCannonView;
 /* doubles the clip distance when set */
 extern u8 gGamePaused;
-extern u8 data_0209f20c;
+extern u8 gLevelClearScreenActive;
 extern u8 gVsExitScreenActive;
 /* This frame's actor update mask, copied from gNextActorUpdateMask; see
    ACTOR_UPDATE_MASK_STAGE_ENDING in dActor_c.h. */
@@ -235,7 +235,7 @@ int dActor_c::BeforeBehavior()
         if (mFlags & 0x10003) {
             int r = gClipper.ClipSphere(mCamSpacePos, mClipRadius, &mClipResult);
             int thresh = mClipDistance;
-            if (data_0209f274)
+            if (gInCannonView)
                 thresh <<= 1;
             if (r > thresh) {
                 mFlags |= 0x18;
@@ -251,7 +251,7 @@ int dActor_c::BeforeBehavior()
         }
     }
 
-    if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) != 0 ||
+    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0 ||
         (((mFlags & 9) == 9 || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
          data_0209fc68 == 0))
         return 0;
@@ -943,7 +943,7 @@ dActor_c *dActor_c::UntrackAndSpawnStar(s8 &trackStarID, u32 starID,
                  mAreaId, -1);
 }
 
-extern unsigned char data_0209f2c0;
+extern unsigned char gClockTowerSetting;
 /* WDW's water level, 0..2 */
 /* WDW's water heights by level, in 20.12; GetWaterHeightWDW indexes it by
    the level. */
@@ -960,7 +960,7 @@ s32 dActor_c::GetWaterHeightWDW()
 {
     s32 height = mPos.y;
     if (gCurrentSublevel == 0x15 && mAreaId == 0) {
-        unsigned int level = data_0209f2c0;
+        unsigned int level = gClockTowerSetting;
         if (level >= 3)
             level = 2;
         height = data_02075244[level];

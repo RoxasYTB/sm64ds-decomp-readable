@@ -1,6 +1,6 @@
-/* Stage data of level 19 (files data/stage/snow_land/: Snowman's Land). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 19, "Snow Land" in the debug stage select (files
+ * data/stage/snow_land/: Snowman's Land). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -159,25 +159,29 @@ SimpleEntry sSnowLandArea0Star5SimpleObjects[6] = {
     {0x0a3e, (s16)0xe764, 0x067e, 0x12c0},      {0x0a3e, (s16)0xeed0, 0x054b, (s16)0xec78},
     {0x0a3e, (s16)0xe5d4, 0x08fc, (s16)0xea84}, {0xca3d, 0x1194, 0x04e2, (s16)0xff38}};
 
-ObjSubTable sSnowLandObjSubTables[9] = {{0x0002, 0x0002, {0x00, 0x00}, &sSnowLandPathNodes[0]},
-                                      {0x0003, 0x0001, {0x00, 0x00}, &sSnowLandPaths[0]},
-                                      {0x0004, 0x0003, {0x00, 0x00}, &sSnowLandViews[0]},
-                                      {0x000b, 0x0001, {0x00, 0x00}, &sSnowLandMinimapTiles[0]},
-                                      {0x0001, 0x0005, {0x00, 0x00}, &sSnowLandEntrances[0]},
-                                      {0x0006, 0x0002, {0x00, 0x00}, &sSnowLandTeleportSources[0]},
-                                      {0x0007, 0x0002, {0x00, 0x00}, &sSnowLandTeleportDests[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sSnowLandStarCamera[0]},
-                                      {0x000a, 0x0001, {0x00, 0x00}, &sSnowLandExits[0]}};
+ObjSubTable sSnowLandObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 2, {0, 0}, &sSnowLandPathNodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, &sSnowLandPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sSnowLandViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sSnowLandMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sSnowLandEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sSnowLandTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sSnowLandTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sSnowLandStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sSnowLandExits[0]},
+};
 
-ObjSubTable sSnowLandArea0ObjSubTables[9] = {{0x0000, 0x0039, {0x00, 0x00}, &sSnowLandArea0Objects[0]},
-                                      {0x0005, 0x001e, {0x00, 0x00}, &sSnowLandArea0SimpleObjects[0]},
-                                      {0x0040, 0x0001, {0x00, 0x00}, &sSnowLandArea0Star2Objects[0]},
-                                      {0x0060, 0x0001, {0x00, 0x00}, &sSnowLandArea0Star3Objects[0]},
-                                      {0x0080, 0x0001, {0x00, 0x00}, &sSnowLandArea0Star4Objects[0]},
-                                      {0x00a0, 0x0001, {0x00, 0x00}, &sSnowLandArea0Star5Objects[0]},
-                                      {0x00a5, 0x0006, {0x00, 0x00}, &sSnowLandArea0Star5SimpleObjects[0]},
-                                      {0x00c0, 0x0001, {0x00, 0x00}, &sSnowLandArea0Star6Objects[0]},
-                                      {0x00e0, 0x0001, {0x00, 0x00}, &sSnowLandArea0Star7Objects[0]}};
+ObjSubTable sSnowLandArea0ObjSubTables[9] = {
+    {LVL_OBJ_STANDARD, 57, {0, 0}, &sSnowLandArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 30, {0, 0}, &sSnowLandArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowLandArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowLandArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowLandArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowLandArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 6, {0, 0}, &sSnowLandArea0Star5SimpleObjects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowLandArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowLandArea0Star7Objects[0]},
+};
 
 StandardEntry sSnowLandEntrances[5] = {
     {0x0000, 0x1518, 0x0a8c, 0x0258, 0x0000, (s16)0xc000, 0x0000, 0x0500},

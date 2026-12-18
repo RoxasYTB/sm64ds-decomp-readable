@@ -1,6 +1,6 @@
-/* Stage data of level 50 (files data/stage/playroom/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 50, "Play Room" in the debug stage select (files
+ * data/stage/playroom/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -40,11 +40,17 @@ ObjTable sPlayroomArea2ObjTable = {0x0001, {0x00, 0x00}, &sPlayroomArea2ObjSubTa
 
 ObjTable sPlayroomArea0ObjTable = {0x0001, {0x00, 0x00}, &sPlayroomArea0ObjSubTables[0]};
 
-ObjSubTable sPlayroomArea1ObjSubTables[1] = {{0x00, 0x03, {0x00, 0x00}, &sPlayroomArea1Objects[0]}};
+ObjSubTable sPlayroomArea1ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 3, {0, 0}, &sPlayroomArea1Objects[0]},
+};
 
-ObjSubTable sPlayroomArea2ObjSubTables[1] = {{0x00, 0x02, {0x00, 0x00}, &sPlayroomArea2Objects[0]}};
+ObjSubTable sPlayroomArea2ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sPlayroomArea2Objects[0]},
+};
 
-ObjSubTable sPlayroomArea0ObjSubTables[1] = {{0x00, 0x01, {0x00, 0x00}, &sPlayroomArea0Objects[0]}};
+ObjSubTable sPlayroomArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 1, {0, 0}, &sPlayroomArea0Objects[0]},
+};
 
 struct PathDef sPlayroomPaths[1] = {{0x0000, 0x03, 0xff, 0xff, 0xff}};
 
@@ -89,13 +95,13 @@ StandardEntry sPlayroomArea1Objects[3] = {
 };
 
 ObjSubTable sPlayroomObjSubTables[7] = {
-    {0x02, 0x03, {0x00, 0x00}, &sPlayroomPathNodes[0]},
-    {0x03, 0x01, {0x00, 0x00}, &sPlayroomPaths[0]},
-    {0x04, 0x05, {0x00, 0x00}, &sPlayroomViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sPlayroomMinimapTiles[0]},
-    {0x01, 0x06, {0x00, 0x00}, &sPlayroomEntrances[0]},
-    {0x09, 0x0c, {0x00, 0x00}, &sPlayroomDoors[0]},
-    {0x0a, 0x05, {0x00, 0x00}, &sPlayroomExits[0]},
+    {LVL_OBJ_PATH_NODE, 3, {0, 0}, &sPlayroomPathNodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, &sPlayroomPaths[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sPlayroomViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sPlayroomMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 6, {0, 0}, &sPlayroomEntrances[0]},
+    {LVL_OBJ_DOOR, 12, {0, 0}, &sPlayroomDoors[0]},
+    {LVL_OBJ_EXIT, 5, {0, 0}, &sPlayroomExits[0]},
 };
 
 ViewEntry sPlayroomViews[5] = {

@@ -1,6 +1,7 @@
-/* Stage data of level 40 (files data/stage/koopa3_boss/: the Bowser in the Sky fight).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 40, "Koopa3 Boss" in the debug stage select (files
+ * data/stage/koopa3_boss/: the Bowser in the Sky fight). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BMA_File.h"
@@ -52,7 +53,9 @@ ObjTable sKoopa3BossObjTable = {0x0003, {0x00, 0x00}, &sKoopa3BossObjSubTables[0
 
 ObjTable sKoopa3BossArea0ObjTable = {0x0001, {0x00, 0x00}, &sKoopa3BossArea0ObjSubTables[0]};
 
-ObjSubTable sKoopa3BossArea0ObjSubTables[1] = {{0x00, 0x10, {0x00, 0x00}, &sKoopa3BossArea0Objects[0]}};
+ObjSubTable sKoopa3BossArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 16, {0, 0}, &sKoopa3BossArea0Objects[0]},
+};
 
 char sFRingTexAnimMaterialName[] = "shockwave";
 
@@ -75,9 +78,9 @@ BTA_File sFRingTexAnim = {0x0064,
                                 (BTAMaterialRecord *)&sFRingTexAnimMaterials[0]};
 
 ObjSubTable sKoopa3BossObjSubTables[3] = {
-    {0x04, 0x01, {0x00, 0x00}, &sKoopa3BossViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sKoopa3BossMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sKoopa3BossEntrances[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sKoopa3BossViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKoopa3BossMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKoopa3BossEntrances[0]},
 };
 
 const BTAMaterialRecord sFRingTexAnimMaterials[1] = {{0xffff,

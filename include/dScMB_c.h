@@ -17,8 +17,8 @@
  * informal coinage "MultiBootScene" -- the boot/demo path used when the DS
  * downloads the game over multiplayer.
  *
- * BASE. dScene_c, confirmed by the RTTI edge (dScMB_c arm9:0x02094370 ->
- * dScene_c arm9:0x020914d4) and independently by the vtable: _ZTV7dScMB_c
+ * BASE. dScene_c, confirmed by the RTTI edge (dScMB_c ->
+ * dScene_c) and independently by the vtable: _ZTV7dScMB_c
  * (18 slots, matching dScene_c's own 18) overrides exactly six --
  * 0, 3, 6, 9, 16, 17 -- and every other slot is still whatever dScene_c's
  * own table holds there.

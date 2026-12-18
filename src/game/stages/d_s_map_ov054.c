@@ -1,6 +1,6 @@
-/* Stage data of level 46 (files data/stage/ex_l_map/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 46, "Ex Luigi Map" in the debug stage select (files
+ * data/stage/ex_l_map/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -64,18 +64,18 @@ s16 sExLMapMinimapScales[5] = {
 };
 
 ObjSubTable sExLMapArea0ObjSubTables[2] = {
-    {0x00, 0x05, {0x00, 0x00}, &sExLMapArea0Objects[0]},
-    {0x05, 0x02, {0x00, 0x00}, &sExLMapArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 5, {0, 0}, &sExLMapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, &sExLMapArea0SimpleObjects[0]},
 };
 
 ObjSubTable sExLMapArea4ObjSubTables[2] = {
-    {0x00, 0x27, {0x00, 0x00}, &sExLMapArea4Objects[0]},
-    {0x05, 0x03, {0x00, 0x00}, &sExLMapArea4SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 39, {0, 0}, &sExLMapArea4Objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, &sExLMapArea4SimpleObjects[0]},
 };
 
 ObjSubTable sExLMapArea1ObjSubTables[2] = {
-    {0x00, 0x1f, {0x00, 0x00}, &sExLMapArea1Objects[0]},
-    {0x05, 0x03, {0x00, 0x00}, &sExLMapArea1SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 31, {0, 0}, &sExLMapArea1Objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, &sExLMapArea1SimpleObjects[0]},
 };
 
 SimpleEntry sExLMapArea0SimpleObjects[2] = {
@@ -84,13 +84,13 @@ SimpleEntry sExLMapArea0SimpleObjects[2] = {
 };
 
 ObjSubTable sExLMapArea2ObjSubTables[2] = {
-    {0x00, 0x06, {0x00, 0x00}, &sExLMapArea2Objects[0]},
-    {0x05, 0x0b, {0x00, 0x00}, &sExLMapArea2SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 6, {0, 0}, &sExLMapArea2Objects[0]},
+    {LVL_OBJ_SIMPLE, 11, {0, 0}, &sExLMapArea2SimpleObjects[0]},
 };
 
 ObjSubTable sExLMapArea3ObjSubTables[2] = {
-    {0x00, 0x0b, {0x00, 0x00}, &sExLMapArea3Objects[0]},
-    {0x05, 0x03, {0x00, 0x00}, &sExLMapArea3SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 11, {0, 0}, &sExLMapArea3Objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, &sExLMapArea3SimpleObjects[0]},
 };
 
 SimpleEntry sExLMapArea3SimpleObjects[3] = {
@@ -139,14 +139,14 @@ Area sExLMapAreas[5] = {
 };
 
 ObjSubTable sExLMapObjSubTables[8] = {
-    {0x02, 0x0e, {0x00, 0x00}, &sExLMapPathNodes[0]},
-    {0x03, 0x07, {0x00, 0x00}, &sExLMapPaths[0]},
-    {0x04, 0x08, {0x00, 0x00}, &sExLMapViews[0]},
-    {0x0b, 0x05, {0x00, 0x00}, &sExLMapMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sExLMapEntrances[0]},
-    {0x09, 0x0d, {0x00, 0x00}, &sExLMapDoors[0]},
-    {0x0c, 0x05, {0x00, 0x00}, &sExLMapMinimapScales[0]},
-    {0x0a, 0x1a, {0x00, 0x00}, &sExLMapExits[0]},
+    {LVL_OBJ_PATH_NODE, 14, {0, 0}, &sExLMapPathNodes[0]},
+    {LVL_OBJ_PATH, 7, {0, 0}, &sExLMapPaths[0]},
+    {LVL_OBJ_VIEW, 8, {0, 0}, &sExLMapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &sExLMapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sExLMapEntrances[0]},
+    {LVL_OBJ_DOOR, 13, {0, 0}, &sExLMapDoors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, &sExLMapMinimapScales[0]},
+    {LVL_OBJ_EXIT, 26, {0, 0}, &sExLMapExits[0]},
 };
 
 StandardEntry sExLMapEntrances[4] = {

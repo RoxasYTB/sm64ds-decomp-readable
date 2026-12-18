@@ -1,6 +1,6 @@
-/* Stage data of level 37 (files data/stage/koopa2_map/: Bowser in the Fire Sea). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 37, "Koopa2 Map" in the debug stage select (files
+ * data/stage/koopa2_map/: Bowser in the Fire Sea). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -110,8 +110,8 @@ Area sKoopa2MapAreas[1] = {
 };
 
 ObjSubTable sKoopa2MapArea0ObjSubTables[2] = {
-    {0x00, 0x37, {0x00, 0x00}, &sKoopa2MapArea0Objects[0]},
-    {0x05, 0x38, {0x00, 0x00}, &sKoopa2MapArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 55, {0, 0}, &sKoopa2MapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 56, {0, 0}, &sKoopa2MapArea0SimpleObjects[0]},
 };
 
 ExitEntry sKoopa2MapExits[1] = {
@@ -216,13 +216,13 @@ ViewEntry sKoopa2MapViews[3] = {
 };
 
 ObjSubTable sKoopa2MapObjSubTables[7] = {
-    {0x02, 0x0a, {0x00, 0x00}, &sKoopa2MapPathNodes[0]},
-    {0x03, 0x01, {0x00, 0x00}, &sKoopa2MapPaths[0]},
-    {0x04, 0x03, {0x00, 0x00}, &sKoopa2MapViews[0]},
-    {0x0b, 0x04, {0x00, 0x00}, &sKoopa2MapMinimapTiles[0]},
-    {0x01, 0x05, {0x00, 0x00}, &sKoopa2MapEntrances[0]},
-    {0x0c, 0x04, {0x00, 0x00}, &sKoopa2MapMinimapScales[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sKoopa2MapExits[0]},
+    {LVL_OBJ_PATH_NODE, 10, {0, 0}, &sKoopa2MapPathNodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, &sKoopa2MapPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sKoopa2MapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 4, {0, 0}, &sKoopa2MapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sKoopa2MapEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 4, {0, 0}, &sKoopa2MapMinimapScales[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sKoopa2MapExits[0]},
 };
 
 PathNode sKoopa2MapPathNodes[10] = {

@@ -1,7 +1,7 @@
 //cpp
 /* dScStage_c -- the playable level scene, arm9.
  *
- * .text 0x02023688..0x0202e118, in ROM order: the destructor pair; the VE_
+ * In ROM order: the destructor pair; the VE_
  * (VS exit), LC_ (level clear) and PS_ (pause screen) groups; the stage's
  * free-function layer (level loading and the player/minigame start paths,
  * the per-level tables and their setters, minimap areas, the Event bit
@@ -10,14 +10,14 @@
  * LoadModel/LoadFog/LoadSkybox, Render, Behavior, CheckInput,
  * CleanupResources, InitResources, LoadGraphics2D); the level-overlay loaders;
  * and the factory dScStage_c_classInit last, the way every scene TU ends.
- * UpdateMessage (0x0201cb7c) sits with the message code and is not part of
+ * UpdateMessage sits with the message code and is not part of
  * this range. The free functions are C++ linkage; symbols.txt records
  * the Itanium names.
  *
- * _ZTS10dScStage_c 0x02092170. _ZTI10dScStage_c 0x02092158, base word
- * _ZTI8dScene_c. _ZTV10dScStage_c 0x020921c0. The out-of-line destructor is
- * the key function. Under `#pragma defer_codegen off` it emits D1
- * (0x02023688), D0 (0x020236f0), then a base-object D2 the cartridge does
+ * _ZTS10dScStage_c. _ZTI10dScStage_c, base word
+ * _ZTI8dScene_c. _ZTV10dScStage_c. The out-of-line destructor is
+ * the key function. Under `#pragma defer_codegen off` it emits D1,
+ * D0, then a base-object D2 the cartridge does
  * not carry; the factory's inlined `new` adds dScene_c's and dBase_c's D2,
  * which the cartridge does not carry either (manifest compiler_only_output).
  */
@@ -103,7 +103,7 @@ extern "C" int SublevelToLevel(int lv);
 extern "C" int GetOwnerLanguage(void);
 extern "C" void GiveLives(int n);
 extern "C" void Deallocate(void *ptr);
-int func_02029408(void);
+int CanLocalPlayerPause(void);
 void SetControllerMode(unsigned char m);
 int IsStarCollected(int lv, int star);
 extern "C" {
@@ -133,14 +133,14 @@ extern s16 gPlayerHealth[];
    and save-and-quit paths. */
 extern unsigned int gNextActorUpdateMask;
 extern unsigned int gActorUpdateMask;
-extern const u8 data_020755b8[];
+extern const u8 sDecimalDivisors[];
 /* Kept (#821 r79): the bound read through an inline ButtonTileCount(idx), the loop as a while
-   on it, and *(data_02075610 + idx) are all 0x148 against 0x154. */
-extern volatile int data_02075610[];
-extern u16 data_020755cc[];
-extern u16 data_020755c0[];
-extern u16 data_020755c4[];
-extern s16 data_020756d0[];
+   on it, and *(sOkBackButtonTileWidths + idx) are all 0x148 against 0x154. */
+extern volatile int sOkBackButtonTileWidths[];
+extern u16 sOkBackButtonTileOffsets[];
+extern u16 sOptionsMenuButtonTileOffsets[];
+extern u16 sBacklightButtonTileOffsets[];
+extern s16 sCourseNameMessageIds[];
 extern u8 data_0209d660;
 /* The main engine's enabled layers, the same byte for DISPCNT bits 8..12:
    func_02019144 commits it every VBlank. BG0 is the 3D scene, BG3 the message
@@ -166,7 +166,7 @@ extern OamAttr *gControllerModeTextsFr[];
 /* The level-state globals the stage's free functions below read and write: the
    level/entrance/star selection, the per-player lives, coins and stars, the
    area, minimap and overlay tables. Byte flags sit in the stage's .bss block
-   at 0x0209f1ec..0x0209f5e8 together with the pause-screen state above. */
+   together with the pause-screen state above. */
 /* One array member, not four words: C++ scalarizes a struct copy of four
    named fields, and the ROM's copy is a single ldm/stm block move. */
 struct MinimapDesc {
@@ -205,7 +205,7 @@ struct LevelInfo {
     unsigned char count;    /* 0x14 */
     /* Bit 0: StartWithFarCamera. */
     u8 cameraFlags; /* 0x15 */
-    /* func_0202a958; dMap_c stores it as mScale. */
+    /* GetLevelMinimapScale; dMap_c stores it as mScale. */
     s16 minimapScale; /* 0x16 */
 };
 
@@ -214,17 +214,17 @@ extern int OVERLAY_60_ID;
 extern int OVERLAY_98_ID;
 extern int OVERLAY_102_ID;
 extern const char VS_STAR_SPAWN_ORDERS[][0xC];
-extern const u8 data_020755bc[];
-extern u16 data_020755e0[7];
-extern u16 data_020755f0[7];
-extern u16 data_02075600[7];
-extern u16 data_02075620[];
-extern struct LevelReturnEntry data_02075638[];
-extern s16 data_020756b0[];
-extern SharedFilePtr *const data_020756f0[12];
-extern const unsigned char data_02075768[];
-extern u8 data_02075769[];
-extern s8 data_0207576a[];
+extern const u8 sCharacterExitWipes[];
+extern u16 sWipeFileIds[7];
+extern u16 sCastle2fWipeFileIds[7];
+extern u16 sVsWipeFileIds[7];
+extern u16 sSkyboxFileIds[];
+extern struct LevelReturnEntry sLevelReturnTable[];
+extern s16 sDPadAngles[];
+extern SharedFilePtr *const sStageCommonModelFiles[12];
+extern const unsigned char sStageSoundGroups[];
+extern u8 sStageSoundBanks[];
+extern s8 sStageMusicIds[];
 extern const OvTbl sActorBankOverlayIds[];
 extern const int sLevelOverlayIds[];
 extern const unsigned char sLevelActorBanks[][7];
@@ -243,12 +243,12 @@ extern u8 data_0208a0e0;
 /* The cartridge gives each of these a four-byte slot; the byte-sized ones
    keep s8/u8 because that is the width every reader loads. */
 s8 gNextSublevel = -1;
-u8 data_02092114 = 0xff;
+u8 gStarSelectPickedCharacter = 0xff;
 s8 gCheckpointSublevel = -1;
 s8 gReturnSublevel = -1;
 s8 gCurrentAreaId = -1;
 s8 gLastCourseSublevel = 6;
-u8 data_02092128[4] = {0, 1, 2, 3};
+u8 gPlayerCharacters[4] = {0, 1, 2, 3};
 int gLevelMaxY = 0x7fffffff;
 int sLoadedLevelOverlay = -1;
 unsigned int gStarCameraSettings = 0x44444444;
@@ -263,7 +263,7 @@ extern s32 data_0209cef0;
    (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
-/* The stage's .bss, 0x0209f1ec..0x0209f5b8: the pause, VS-exit and
+/* The stage's .bss: the pause, VS-exit and
    level-clear screens' state, the level and player globals the free
    functions keep, and the per-level tables. mwcc sorts a TU's objects by
    size, so the run ascends from bytes to the death table. The graph callback
@@ -280,13 +280,13 @@ static u8 sVsNewStarSoundPlayed;
 u8 gNumViewObjs;
 static u8 data_0209f1fc;
 u8 gReturnEntranceId;
-u8 data_0209f204;
+u8 gGameOverScreenActive;
 /* How many stars of gVsStarSpawnOrder have been collected: InitResources
    zeroes it, daStar_c bumps it when a star that waited for its marker is
    collected, and daStar_c and daKrb_c compare their star id against
    gVsStarSpawnOrder[gNumVsStarsCollected]. */
 u8 gNumVsStarsCollected;
-u8 data_0209f20c;
+u8 gLevelClearScreenActive;
 /* Counts down from 3 frames after a pause arrow is touched; PS_Update clears
    sPressedPauseArrow when it reaches 0. */
 static u8 sPauseArrowPressTimer;
@@ -298,7 +298,7 @@ static u8 sPausedWithSelect;
    the player loops run to it. */
 u8 gNumPlayers;
 u8 gCurrentStarId;
-u8 data_0209f224;
+u8 gLastCollectedStarId;
 u8 gCollectedStarId;
 static u8 sMenuWaitTimer;
 static u8 data_0209f230;
@@ -332,7 +332,7 @@ static u8 sCheckpointEntranceId;
    player number, so the HUD, the pause screen and the camera index the
    per-player arrays (gPlayers, gPlayerHealth, gNumStageStars) by it. */
 u8 gLocalPlayerId;
-u8 data_0209f254;
+u8 gCarriedYoshiEggParams;
 static u8 sNumFogObjs;
 static u8 sNumMinimapScaleObjs;
 static u8 sLevelClearCoinCount;
@@ -340,7 +340,7 @@ u8 gCurrentEntranceId;
 static u8 sNextEntranceId;
 static u8 sReturnState;
 static u8 sCheckpointStarId;
-u8 data_0209f274;
+u8 gInCannonView;
 static u8 sLevelOverlaysPreloaded;
 static u8 sBuzzerSoundJustPlayed;
 static u8 sStopMusicDuringFade;
@@ -359,7 +359,7 @@ static u8 sVsExitScreenStep;
    dimmed) until the next InitResources; sVsExitScreenStep above is that
    screen's step (0 waiting for a choice, 1 chosen, 2 scene fade started).
    Every "is play suspended" test ORs it with gGamePaused (pause) and
-   data_0209f20c, so while it is set the HUD, camera, actor behaviour and
+   gLevelClearScreenActive, so while it is set the HUD, camera, actor behaviour and
    button input all stand still. */
 u8 gVsExitScreenActive;
 /* StartMinigameMenu's argument: ExitMinigameMenu loads the rec room when it
@@ -389,8 +389,8 @@ static u8 sNumMenuButtons;
    menus: set to 120, the file is saved at 120 and the "saved" text shown at
    60; the menu moves on at 0. */
 static u8 sSaveMenuTimer;
-u8 data_0209f2bc;
-u8 data_0209f2c0;
+u8 gVsCountdownNumber;
+u8 gClockTowerSetting;
 /* Non-zero while the pause screen is up. dActor_c::BeforeBehavior, the
    camera, the meter and the map stand still while it is set. */
 u8 gGamePaused;
@@ -441,23 +441,23 @@ u8 gPrevReturnState;
    to 0xf and Behavior counts it down; the pages return while it is
    non-zero, and the pause cannot be opened again until it is 0. */
 static u16 sPauseInputLockout;
-/* Frames left on the current VS start-countdown number (40 each); data_0209f2bc
+/* Frames left on the current VS start-countdown number (40 each); gVsCountdownNumber
    is the number. When the number reaches 0 it is rearmed once more, and
    RenderVsModeCountdown draws the closing banner while it runs. */
 static u16 sVsCountdownTimer;
-/* Frames left on the VS "new star appeared" banner: FUN_0202a130 sets 180,
+/* Frames left on the VS "new star appeared" banner: ShowVsNewStarBanner sets 180,
    RenderVsModeNewStar counts it down and blinks the banner. */
 static u16 sVsNewStarTimer;
 s8 gNumRedCoins[4];
 /* gNumRedCoins + 1 and gNumStageStars + 1: NumRedCoins and NumVsStarsObtained
    load each sum's second element through its own literal. */
-extern s8 data_0209f30d;
+extern s8 gNumRedCoinsOfPlayer1;
 /* Stars collected in this stage, one count per player: the silver stars of a
    course (shown as that many star icons on the HUD; the next silver star's
    sound is 0x19 + it) and each player's stars in a VS match. */
 s8 gNumStageStars[4];
-extern s8 data_0209f311;
-static StageArea *data_0209f314;
+extern s8 gNumStageStarsOfPlayer1;
+static StageArea *sStageAreas;
 /* The stage's camera: LoadEntranceObjects spawns it (profile 0x14c) once the
    players are placed, and CleanupResources clears it. */
 dCamera_c *gCamera;
@@ -501,8 +501,8 @@ static u16 sMenuButtonTileOffsets[4];
 /* Per player: the camera-button mask (0x100 or 0x200) the pen held last
    frame, so CheckCameraInput reports a press only when it changes. */
 static u16 sCameraTouchMasks[4];
-/* Per cap slot (data_0209f3e8, nine of them): the character whose cap it is,
-   0 Mario, 1 Luigi, 2 Wario. func_0202a8e0 stores its caller's byte when it
+/* Per cap slot (gMapCapIconOwners, nine of them): the character whose cap it is,
+   0 Mario, 1 Luigi, 2 Wario. ClaimMapCapIconSlot stores its caller's byte when it
    claims the slot, and dMap_c::Render picks the map icon by it. */
 u8 gMapCapIconCharacters[9];
 /* Per STAR_MARKERS slot: the marker type SetStarMarker stores. dMap_c::Render
@@ -518,15 +518,15 @@ dActor_c *gSpikeBombs[8];
 /* The graph callback's minimap descriptor, its +4. */
 extern MinimapDesc data_0209f3c8;
 /* The cap slots: the actor whose cap each of the nine holds, 0 when free.
-   func_0202a8e0 claims one, dCapIcon_c::Unlink frees it. */
-int data_0209f3e8[9];
+   ClaimMapCapIconSlot claims one, dCapIcon_c::Unlink frees it. */
+int gMapCapIconOwners[9];
 /* The map's star markers, twelve slots: SetStarMarker stores the actor and
    gStarMarkerTypes its type; InitResources clears them. */
 dActor_c *STAR_MARKERS[12];
 /* The per-player input records. CheckInput fills them from the pad and the
    touch screen each frame and ResetInput clears them; the player, camera,
    meter and map read them. */
-ControllerInput data_0209f498[4];
+ControllerInput gControllerInputs[4];
 /* The actor death table: a 16-word bit row per level part, indexed by an
    actor's deathTableID. InitResources clears it only when the course
    changes, so it survives a reload of the same course. */
@@ -573,12 +573,12 @@ extern u16 gVsTimerTickTimer;
    (the ones decl_common.h and the block above already declare are not
    repeated). */
 struct ObjTeleport;
-int func_02029600(int x);
+int IsActorOnCurrentMinimap(int x);
 void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d);
 void StartEntranceFaderWipe(int index);
 void StartExitCharacterWipe(void);
-void FUN_020299f4(void);
-void FUN_02029ab0(void);
+void CloseCircleWipe(void);
+void StartCannonViewWipe(void);
 void EnterBigBoosHaunt(void);
 void HitDeathPlane(int arg);
 void ExitLevel(void);
@@ -596,8 +596,8 @@ int GiveRedCoins(int i, int amt);
 short NumCoins(void);
 void GiveCoins(int idx, int amount);
 void InitControllerMode(int idx, u8 val);
-int func_0202a8e0(int a, unsigned char b);
-int func_0202a958(void);
+int ClaimMapCapIconSlot(int a, unsigned char b);
+int GetLevelMinimapScale(void);
 int GetMinimapPaletteFile(void);
 int GetMinimapTilesFile(void);
 void HideArea(int idx);
@@ -791,7 +791,7 @@ void dScStage_c::LC_Render() {
     if (sLevelClearPaletteTimer >= 12)
         sLevelClearPaletteTimer = 0;
 
-    if (data_0209f20c == 0)
+    if (gLevelClearScreenActive == 0)
         return;
 
     {
@@ -816,7 +816,7 @@ void dScStage_c::LC_Render() {
     }
 
     if (sLevelClearNewRecord != 0) {
-        if (data_0209f20c != 0 && SublevelToLevel(gLastCourseSublevel) >= 0xf) {
+        if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= 0xf) {
             if (GetOwnerLanguage() == 5)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
             else if (GetOwnerLanguage() == 4)
@@ -1052,7 +1052,7 @@ void dScStage_c::LC_Update() {
         sSelectedMenuButton = 0;
         gLevelClearStep = 0;
         sLevelClearNewRecord = 0;
-        data_0209f20c = 0;
+        gLevelClearScreenActive = 0;
         return;
     default:
         return;
@@ -1062,12 +1062,12 @@ void dScStage_c::LC_Update() {
  * is 0x450 against the ROM's 0x460, with the loop's gTouchInfo[i] and
  * sCameraTouchMasks[i] reads reduced to walking pointers. Reading the mode
  * through cam->mode at either site alone leaves 0x450; at both 0x440, where
- * the ROM forms data_0209f498[i] with mla. Looping to the cached player
+ * the ROM forms gControllerInputs[i] with mla. Looping to the cached player
  * count 0x450. */
 #pragma opt_strength_reduction off
 void dScStage_c::CheckCameraInput() {
-    ControllerInput *cam = data_0209f498;
-    if ((u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 && data_0209d660 == 0) {
+    ControllerInput *cam = gControllerInputs;
+    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 && data_0209d660 == 0) {
         int i = 0;
         int n1 = gNumPlayers;
         if (n1 > 0) {
@@ -1078,7 +1078,7 @@ void dScStage_c::CheckCameraInput() {
                 if (gTouchInfo[i].held != 0) {
                     if (gCamera->mFlags & 0x1000) {
                         // cam->mode here builds 32 bytes shorter; the indexed read is the ROM shape.
-                        u8 state = data_0209f498[i].mode;
+                        u8 state = gControllerInputs[i].mode;
                         if ((state == 0 && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) ||
                                             (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) ||
                             (state == 2 && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) {
@@ -1115,7 +1115,7 @@ void dScStage_c::CheckCameraInput() {
                     sCameraTouchMasks[i] = 0;
                 }
                 {
-                    u8 state2 = data_0209f498[i].mode;
+                    u8 state2 = gControllerInputs[i].mode;
                     if (state2 != 0) {
                         if (IsTouchJustBegun(i) &&
                             ((state2 == 1 && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) ||
@@ -1165,7 +1165,7 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        int digit = num / data_020755b8[i];
+        int digit = num / sDecimalDivisors[i];
         if (digit != 0 || leading != 0 || i == 2) {
             if (b == 0) {
                 OAM::Render(true, OAM::NUMBERS[digit], x, y, p5, -1, mtx);
@@ -1175,11 +1175,11 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
             leading = 1;
             x += 9;
         }
-        num = num % data_020755b8[i];
+        num = num % sDecimalDivisors[i];
     }
 }
 void dScStage_c::PS_Render() {
-    if (func_02029408() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != 0xb &&
+    if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != 0xb &&
         sPauseState != 0xe && sPauseState != 0xf && (sPauseState < 7U || sPauseState > 8U)) {
         dScStage_c::RenderBouncingArrows();
     }
@@ -1341,7 +1341,7 @@ void dScStage_c::PS_Render() {
     OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0);
 }
 /* Lever (notes 6au): TWO coupled changes that only work together.
- *   1. the array object is declared `extern volatile int data_02075610[];`
+ *   1. the array object is declared `extern volatile int sOkBackButtonTileWidths[];`
  *   2. there is NO named pointer local -- the array is indexed INLINE in the loop bound.
  * A named pointer local puts the base in mwcc's address-constant class, which is colored
  * after every normal web and lands it in r7; that alone was the whole 9-word miss, and it
@@ -1385,8 +1385,8 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
         }
 
         idx = i + base;
-        u16 *scr = (u16 *)G2S_GetBG1ScrPtr() + data_020755cc[idx];
-        for (j = 0; j < data_02075610[idx]; j++) {
+        u16 *scr = (u16 *)G2S_GetBG1ScrPtr() + sOkBackButtonTileOffsets[idx];
+        for (j = 0; j < sOkBackButtonTileWidths[idx]; j++) {
             scr[0] = (scr[0] & 0x3ff) | sl;
             scr[0x20] = (scr[0x20] & 0x3ff) | sl;
             scr[0x40] = (scr[0x40] & 0x3ff) | sl;
@@ -1411,7 +1411,7 @@ void dScStage_c::PS_UpdateSaveMenu(bool b) {
                 t = 0x1000;
             v = t;
         }
-        p = (u16 *)G2S_GetBG1ScrPtr() + data_020755c8[i];
+        p = (u16 *)G2S_GetBG1ScrPtr() + sSaveMenuButtonTileOffsets[i];
         for (j = 0; j < 10; j++) {
             p[0] = (p[0] & 0x3ff) | v;
             p[0x20] = (p[0x20] & 0x3ff) | v;
@@ -1440,7 +1440,7 @@ void dScStage_c::PS_UpdateOptionsMenu() {
     }
 
     for (j = 0; j < 2; j++) {
-        scr = (u16 *)G2S_GetBG1ScrPtr() + data_020755c0[j];
+        scr = (u16 *)G2S_GetBG1ScrPtr() + sOptionsMenuButtonTileOffsets[j];
         v = (sSelectedMenuButton == j) ? 0x4000 : 0x3000;
         counter = 0;
         for (; counter < 10; counter++) {
@@ -1451,7 +1451,7 @@ void dScStage_c::PS_UpdateOptionsMenu() {
     }
 
     for (i = 0; i < 2; i++) {
-        scr = (u16 *)G2S_GetBG1ScrPtr() + data_020755c4[i];
+        scr = (u16 *)G2S_GetBG1ScrPtr() + sBacklightButtonTileOffsets[i];
         v = (sSelectedBacklightButton == i && sBacklightFlashTimer == 0) ? 0x6000 : 0x5000;
         counter = 0;
         for (; counter < 7; counter++) {
@@ -1608,7 +1608,7 @@ void dScStage_c::PS_Update() {
             }
             sCourseArrowsHidden = 0;
         }
-        Message::Display(data_020756d0[sPauseDisplayedCourse]);
+        Message::Display(sCourseNameMessageIds[sPauseDisplayedCourse]);
         sMenuButtonTileOffsets[0] = 0x80;
         sMenuButtonTileOffsets[1] = 0x120;
         sMenuButtonTileOffsets[2] = 0x1c0;
@@ -1767,7 +1767,7 @@ void dScStage_c::PS_Update() {
         }
         if (changed == 0)
             return;
-        Message::DisplayText(data_020756d0[sPauseDisplayedCourse]);
+        Message::DisplayText(sCourseNameMessageIds[sPauseDisplayedCourse]);
         return;
     }
     case 2: {
@@ -1787,7 +1787,7 @@ void dScStage_c::PS_Update() {
         dScStage_c::UpdateMenuButtons(1);
         SetBg3Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG3;
-        if (func_02029408() != 0 && gPlayerHealth[gLocalPlayerId] != 0) {
+        if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0) {
             SetBg2Offset(0, 0);
             SetSubBg0Offset(0, 0);
             SetSubBg1Offset(0, 0);
@@ -1889,7 +1889,7 @@ void dScStage_c::PS_Update() {
         sNumMenuButtons = 3;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
-        if (func_02029408() == 0) {
+        if (CanLocalPlayerPause() == 0) {
             sNextPauseState = 0xb;
             return;
         }
@@ -2006,7 +2006,7 @@ void dScStage_c::PS_Update() {
         sNumMenuButtons = 3;
         sNextPauseState = 8;
         {
-            u8 cur = data_0209f498[gActivePlayerSlot].mode;
+            u8 cur = gControllerInputs[gActivePlayerSlot].mode;
             sSelectedControllerMode = cur;
             sSelectedMenuButton = cur;
         }
@@ -2708,7 +2708,7 @@ void dScStage_c::PS_Update() {
  * entry of the live player list (gPlayers, indexed by gLocalPlayerId).
  * dScStage_c polls it before opening the pause menu. */
 
-int func_02029408(void) {
+int CanLocalPlayerPause(void) {
     return gPlayers[gLocalPlayerId]->CanPause();
 }
 
@@ -2774,7 +2774,7 @@ void dScStage_c::PS_Init() {
     G2S_SetBlendBrightness(subBlendTargets | 0x20, -7);
 }
 
-int func_02029600(int x) {
+int IsActorOnCurrentMinimap(int x) {
     if (!IsCastleFallCutsceneRunning()) {
         unsigned char saved = *&gCurrentMinimapID;
         int r = GetMinimapID((dActor_c *)x, -1);
@@ -2788,7 +2788,7 @@ extern "C" int IsButtonInputValid(void) {
     int mode;
     int val;
 
-    if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) == 0 && data_0209f204 == 0 &&
+    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) == 0 && gGameOverScreenActive == 0 &&
         gVsExitScreenActive == 0) {
         mode = gSaveBlock.file.controllerMode;
         if (mode == 0) {
@@ -2865,7 +2865,7 @@ void StartEntranceFaderWipe(int index) {
 
 /* Start the exit wipe for the current character (per-character wipe table). */
 void StartExitCharacterWipe(void) {
-    StartExitFaderWipe(data_020755bc[gSaveBlock.file.mCharacter]);
+    StartExitFaderWipe(sCharacterExitWipes[gSaveBlock.file.mCharacter]);
 }
 
 extern "C" void StartExitFaderWipe(int index) {
@@ -2874,7 +2874,7 @@ extern "C" void StartExitFaderWipe(int index) {
     f->SetToStart();
 }
 
-extern "C" void FUN_02029934(void) {
+extern "C" void ReleaseTransitionFaderIfIdle(void) {
     dFdBrightness_c *o = gSceneFader;
     if (o->IsBetweenStartAndEnd() == 0) {
         data_0209d4b0 = 0;
@@ -2897,7 +2897,7 @@ struct WipeFader {
     virtual void w8();
     virtual void w9();
 };
-extern "C" void FUN_02029980(void) {
+extern "C" void OpenCircleWipe(void) {
     if (gSceneFader->IsBetweenStartAndEnd() != 0)
         return;
     dFdWipe_c *wipe = sWipes + 6;
@@ -2907,7 +2907,7 @@ extern "C" void FUN_02029980(void) {
     o2->w3(30, 0);
 }
 
-void FUN_020299f4(void) {
+void CloseCircleWipe(void) {
     if (gSceneFader->IsBetweenStartAndEnd() != 0)
         return;
     dFdWipe_c *wipe = sWipes + 6;
@@ -2917,12 +2917,12 @@ void FUN_020299f4(void) {
     o2->w4(30, 0);
 }
 
-extern "C" void FUN_02029a68(void) {
+extern "C" void EndCannonViewWipe(void) {
     if (data_0209d4b0 == sWipes + 6) {
         data_0209d4b0 = 0;
         G2_BlendNone();
     }
-    data_0209f274 = 0;
+    gInCannonView = 0;
 }
 
 /* One entry past the six wipes' 0x240 bytes: two words at +0x4/+0x8. */
@@ -2932,7 +2932,7 @@ typedef struct WipeEntry {
     u32 field8;
 } WipeEntry;
 
-void FUN_02029ab0(void) {
+void StartCannonViewWipe(void) {
     WipeEntry *entry;
     dScene_c::SetAndStopColorFader();
     dFdWipe_c *wipe = sWipes + 6;
@@ -2940,7 +2940,7 @@ void FUN_02029ab0(void) {
     data_0209d4b0 = wipe;
     entry->field4 = 0xc00;
     entry->field8 = 0;
-    data_0209f274 = 1;
+    gInCannonView = 1;
 }
 
 void EnterBigBoosHaunt(void) {
@@ -2986,7 +2986,7 @@ void SetNextLevel(int arg) {
             gReturnEntranceId = 0xa;
         }
     } else {
-        p = data_02075638;
+        p = sLevelReturnTable;
         for (i = 0; i < 8; i++) {
             if (v == p->level) {
                 gReturnSublevel = p->returnLevel;
@@ -3082,7 +3082,7 @@ void dScStage_c::RenderVsModeNewStar() {
     u16 timer = sVsNewStarTimer;
     if (timer == 0)
         return;
-    if (data_0209f204 != 0)
+    if (gGameOverScreenActive != 0)
         return;
     sVsNewStarTimer = timer - gFrameStep;
     if (sVsNewStarTimer % 60 >= 10) {
@@ -3105,8 +3105,8 @@ void dScStage_c::RenderVsModeNewStar() {
     sVsNewStarSoundPlayed = 0;
 }
 
-extern "C" void FUN_0202a130(void) {
-    if (data_0209f2bc != 0)
+extern "C" void ShowVsNewStarBanner(void) {
+    if (gVsCountdownNumber != 0)
         return;
     sVsNewStarTimer = 180;
     sVsNewStarSoundPlayed = 0;
@@ -3125,7 +3125,7 @@ void dScStage_c::RenderVsModeCountdown() {
         return;
     if (count < data_0209fc50)
         return;
-    if (data_0209f2bc != 0) {
+    if (gVsCountdownNumber != 0) {
         if (GetOwnerLanguage() == 5)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
         else if (GetOwnerLanguage() == 4)
@@ -3136,7 +3136,7 @@ void dScStage_c::RenderVsModeCountdown() {
             OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
         else
             OAM::Render(0, &OAM::VS_GET_THE_STAR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        OAM::Render(0, OAM::VS_RED_NUMBERS[3 - data_0209f2bc], 128, 80, -1, -1, 0x1000, 0x1000, 0,
+        OAM::Render(0, OAM::VS_RED_NUMBERS[3 - gVsCountdownNumber], 128, 80, -1, -1, 0x1000, 0x1000, 0,
                     -1);
         return;
     }
@@ -3160,7 +3160,7 @@ extern "C" s32 NumVsStarsObtained(void) {
     signed char *p;
     if (i >= gNumPlayers)
         return sum;
-    p = &data_0209f311;
+    p = &gNumStageStarsOfPlayer1;
     do {
         sum = (sum + *p);
         i++;
@@ -3173,7 +3173,7 @@ void GiveVsStars(int idx, int delta) {
     gNumStageStars[idx] += delta;
 }
 
-/* dScStage_c::IsPauseDisabled() at 0x0202c8f8. Static: reads only globals, and no
+/* dScStage_c::IsPauseDisabled(). Static: reads only globals, and no
  * caller sets up an object. */
 
 int dScStage_c::IsPauseDisabled() {
@@ -3229,7 +3229,7 @@ signed char NumRedCoins(void) {
     signed char *p;
     if (i >= gNumPlayers)
         return sum;
-    p = &data_0209f30d;
+    p = &gNumRedCoinsOfPlayer1;
     do {
         sum = (sum + *p);
         i++;
@@ -3300,7 +3300,7 @@ extern "C" int GiveHealth(int idx, int amt) {
     return v;
 }
 
-extern "C" void func_0202a850(int a, int b) {
+extern "C" void SetLevelHeightBounds(int a, int b) {
     gLevelMinY = a;
     gLevelMaxY = b;
     gLevelMinY -= 0x64000;
@@ -3310,21 +3310,21 @@ extern "C" void func_0202a850(int a, int b) {
 /* The save file keeps the active player's controller mode at
    gSaveBlock+0x42 (FileSaveData::controllerMode, include/SaveBlock.h). */
 void InitControllerMode(int idx, u8 val) {
-    data_0209f498[idx].mode = val;
+    gControllerInputs[idx].mode = val;
     if (idx == gActivePlayerSlot)
         gSaveBlock.file.controllerMode = val;
 }
 
 void SetControllerMode(unsigned char mode) {
-    data_0209f498[gActivePlayerSlot].mode = mode;
+    gControllerInputs[gActivePlayerSlot].mode = mode;
     gSaveBlock.file.controllerMode = mode;
 }
 
-int func_0202a8e0(int a, unsigned char b) {
+int ClaimMapCapIconSlot(int a, unsigned char b) {
     int i;
     for (i = 0; i < 9; i++) {
-        if (data_0209f3e8[i] == 0) {
-            data_0209f3e8[i] = a;
+        if (gMapCapIconOwners[i] == 0) {
+            gMapCapIconOwners[i] = a;
             gMapCapIconCharacters[i] = b;
             return i;
         }
@@ -3334,14 +3334,14 @@ int func_0202a8e0(int a, unsigned char b) {
 
 /* Member, not static: LoadSkybox reaches it with r0 still holding `this` and
  * no argument set up. The body reads the level record through the global at
- * 0x0209f340 rather than through a field, so the bytes cannot show the
+ * rather than through a field, so the bytes cannot show the
  * `this` -- the call site is the evidence. */
 int dScStage_c::GetSkyboxID() {
     unsigned int *p = (unsigned int *)sLevelInfo;
     return (p[6] >> 4) & 0x1f;
 }
 
-int func_0202a958(void) {
+int GetLevelMinimapScale(void) {
     return sLevelInfo->minimapScale;
 }
 
@@ -3353,7 +3353,7 @@ int GetMinimapTilesFile(void) {
     return sLevelInfo->minimapTilesFile;
 }
 
-/* data_0209f314 points at mAreas (InitResources stores it). In each
+/* sStageAreas points at mAreas (InitResources stores it). In each
    0xc-byte area record, HideArea/ShowArea toggle mShowing, and
    mBlockList heads a sorted list of these minimap-change
    records, threshold at +0, next at +0xc (the link CleanupResources walks
@@ -3371,7 +3371,7 @@ struct MinimapChangeNode {
 
 void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
     struct MinimapChangeNode *nn = (MinimapChangeNode *)::operator new(sizeof(MinimapChangeNode));
-    StageArea *e = &data_0209f314[idx];
+    StageArea *e = &sStageAreas[idx];
     struct MinimapChangeNode *cur = (MinimapChangeNode *)e->mBlockList;
     struct MinimapChangeNode *prev = cur;
     if (cur != 0) {
@@ -3403,15 +3403,15 @@ void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
 }
 
 void HideArea(int idx) {
-    data_0209f314[idx].mShowing = 0;
+    sStageAreas[idx].mShowing = 0;
 }
 
 void ShowArea(int idx) {
-    data_0209f314[idx].mShowing = 1;
+    sStageAreas[idx].mShowing = 1;
 }
 
 unsigned char IsAreaShowing(int idx) {
-    return data_0209f314[idx].mShowing;
+    return sStageAreas[idx].mShowing;
 }
 
 extern "C" void ChangeArea(int areaID) {
@@ -3495,13 +3495,13 @@ extern "C" void SetPlayerGlobals(void) {
     } while (i < 4);
     /* A signed byte here: decl_common.h types it unsigned for its other readers.
        Measured (#821 r68): declared signed char, dScStarSel_c's two stores
-       lose the `and #0xff` they share with data_02092128[0]. */
+       lose the `and #0xff` they share with gPlayerCharacters[0]. */
     /* Kept (#821 r76): no block-copy or type lever (r72-r75) applies to this scalar pin; the r68
        measurement above stands.
        Kept (#821 r80): getter tried -> a store with no read to route; `= -1` and `= 0xff` emit
        mov r3,#0xff, not mvn r3,#0. */
-    *(s8 *)&data_02092114 = -1;
-    data_0209f254 = 0;
+    *(s8 *)&gStarSelectPickedCharacter = -1;
+    gCarriedYoshiEggParams = 0;
 }
 
 /* Leave the minigame menu, either back to the rec room or fading to the main
@@ -3533,18 +3533,18 @@ void PrepareVsMode(void) {
     SaveData::SetDefaultValues(&gSaveBlock.file);
 }
 
-extern "C" void func_0202ae74(void) {
+extern "C" void ContinueAfterGameOver(void) {
     StartFile(1, 0);
 }
 
 /* Start a single-player file: clear the game mode, load the level, set the
-   player globals, copy the current character to data_02092128, one player,
+   player globals, copy the current character to gPlayerCharacters, one player,
    clear the star/level flags, then start the scene fade. */
 extern "C" void StartFile(s8 levelID, u8 entranceID) {
     gGameMode = 0;
     LoadLevelNoReturn(levelID, entranceID, 1, 0);
     SetPlayerGlobals();
-    data_02092128[0] = gSaveBlock.file.mCharacter;
+    gPlayerCharacters[0] = gSaveBlock.file.mCharacter;
     SetNumPlayers(1);
     gLastCourseSublevel = 6;
     gCollectedStarId = 0;
@@ -3587,7 +3587,7 @@ int GetMinimapID(dActor_c *actor, int arg) {
     struct MinimapChangeNode *node;
     if (idx < 0)
         idx = gCurrentAreaId;
-    areas = data_0209f314;
+    areas = sStageAreas;
     if (areas != 0) {
         node = (MinimapChangeNode *)areas[idx].mBlockList;
         if (node != 0) {
@@ -3660,7 +3660,7 @@ void dScStage_c::LoadSkybox() {
     if (!skyboxID)
         return;
     mSkyboxModel = new dExtSimpleModel_c;
-    u16 fileID = data_02075620[skyboxID - 1];
+    u16 fileID = sSkyboxFileIds[skyboxID - 1];
     mSkyboxModel->LoadAndSetFile(fileID, 0, 2);
 }
 
@@ -3704,7 +3704,7 @@ void dScStage_c::RenderModelTransparent() {
             }
         }
     }
-    mModel.Render(&data_020755d4);
+    mModel.Render(&sStageModelScale);
 }
 
 void dScStage_c::RenderModel() {
@@ -3748,7 +3748,7 @@ void dScStage_c::RenderModel() {
         bone++;
     }
 
-    mModel.Render(&data_020755d4);
+    mModel.Render(&sStageModelScale);
 }
 
 /* Copy each material's texture/palette parameters from the level model's
@@ -3922,12 +3922,12 @@ int dScStage_c::CanPause() {
         return 1;
     if (data_0209fc68 != 0)
         return 0;
-    if (data_0209f2bc != 0 || (gVsTimerTickTimer == 0 && data_0209f204 != 0))
+    if (gVsCountdownNumber != 0 || (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0))
         return 0;
     return 1;
 }
 
-/* dScStage_c::OnPendingDestroy() at 0x0202b8a0
+/* dScStage_c::OnPendingDestroy()
  * fBase_c vtable slot 12 (0x30), called when the dScStage_c scene is marked for
  * destruction, before CleanupResources(). dScStage_c overrides it with an empty body
  * -- no teardown work needed at this point.
@@ -3941,7 +3941,7 @@ void func_020391f0(void);
 extern "C" void func_0203083c(void);
 void CapIconMgr_Update(void);
 int dScStage_c::Render() {
-    if (((gVsExitScreenActive | (gGamePaused | data_0209f20c)) & 0xff) == 0) {
+    if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) {
         StageArea *area = mAreas;
         int areaIndex;
         for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++, area++) {
@@ -4001,7 +4001,7 @@ int dScStage_c::Render() {
     }
     if (gGamePaused != 0) {
         PS_Render();
-    } else if (data_0209f20c != 0 && gLevelClearStep != 0) {
+    } else if (gLevelClearScreenActive != 0 && gLevelClearStep != 0) {
         int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < 0xf) ? 128 : 112;
         if (sLevelClearNewRecord != 0)
             coinCounterY += 16;
@@ -4078,15 +4078,15 @@ int dScStage_c::Behavior() {
                     }
                 }
                 if (cnt >= data_0209fc50) {
-                    if (sVsCountdownTimer == 40 && data_0209f2bc == 3)
+                    if (sVsCountdownTimer == 40 && gVsCountdownNumber == 3)
                         func_02012790(0x2b);
                     if (gGamePaused == 0) {
-                        if (sVsCountdownTimer != 0 || data_0209f2bc != 0) {
+                        if (sVsCountdownTimer != 0 || gVsCountdownNumber != 0) {
                             sVsCountdownTimer -= gFrameStep;
-                            if (sVsCountdownTimer == 0 && data_0209f2bc != 0) {
-                                data_0209f2bc -= 1;
+                            if (sVsCountdownTimer == 0 && gVsCountdownNumber != 0) {
+                                gVsCountdownNumber -= 1;
                                 sVsCountdownTimer = 40;
-                                if (data_0209f2bc != 0) {
+                                if (gVsCountdownNumber != 0) {
                                     func_02012790(0x2b);
                                 } else {
                                     func_02012790(0x2a);
@@ -4097,7 +4097,7 @@ int dScStage_c::Behavior() {
                     }
                 }
             }
-            if (gVsTimerTickTimer == 0 && data_0209f204 != 0) {
+            if (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0) {
                 if (data_0209fc68 == 0) {
                     if (gNextSublevel < 0 && data_0209d4b0 == 0) {
                         if (gVsExitScreenActive == 0 && sVsExitScreenStep == 0)
@@ -4130,7 +4130,7 @@ int dScStage_c::Behavior() {
             if (!IsCastleFallCutsceneRunning())
                 Sound::StopLoadedMusic_Layer1(60);
         }
-    } else if (data_0209f20c != 0) {
+    } else if (gLevelClearScreenActive != 0) {
         LC_Update();
     } else if (gGamePaused != 0) {
         PS_Update();
@@ -4139,7 +4139,7 @@ int dScStage_c::Behavior() {
         u16 h1 = data_020a0e58[pi].held;
         if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (data_020a0e58[pi].pressed & 8) == 0) &&
             data_0209d660 == 0 && data_0209d4b0 == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
-            (u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 &&
+            (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
             MaskOff(gNextActorUpdateMask, 0) == 0) {
             int isVsMode = IsVsMode();
             if ((isVsMode && data_0209fc68 == 0) ||
@@ -4171,7 +4171,7 @@ int dScStage_c::Behavior() {
             }
         }
     }
-    if ((u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0) {
+    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0) {
         if ((gNextActorUpdateMask & ~0x20000000) == 0)
             dExtShadowModel_c::CleanAll();
     }
@@ -4183,7 +4183,7 @@ void dScStage_c::CheckInput() {
         if (IsCastleFallCutsceneRunning() || !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
             (data_0209d660 == 0 && IsKuppaScriptRunning())) {
             {
-                ControllerInput *control = data_0209f498;
+                ControllerInput *control = gControllerInputs;
                 int playerIndex;
                 for (playerIndex = 0; playerIndex < 4; playerIndex++) {
                     control->touching = 0;
@@ -4201,7 +4201,7 @@ void dScStage_c::CheckInput() {
             return;
         }
     }
-    ControllerInput *control = data_0209f498;
+    ControllerInput *control = gControllerInputs;
     int playerIndex = 0;
     int playerCount = gNumPlayers;
     int touchX;
@@ -4292,7 +4292,7 @@ void dScStage_c::CheckInput() {
             directionButtons = 0;
             if (control->mode == 0)
                 directionButtons = data_020a0e58[playerIndex].held & 0xf0;
-            control->ang = data_020756b0[directionButtons >> 4];
+            control->ang = sDPadAngles[directionButtons >> 4];
             if (directionButtons != 0) {
                 control->mag = 0x1000;
                 control->nx = FX_SinIdx((u16)control->ang >> 4);
@@ -4363,7 +4363,7 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
 }
 
 void SetTouchScreenDelay(void) {
-    ControllerInput *p = data_0209f498;
+    ControllerInput *p = gControllerInputs;
     int i;
     for (i = 0; i < gNumPlayers; i++) {
         p->delay = 5;
@@ -4372,7 +4372,7 @@ void SetTouchScreenDelay(void) {
 }
 
 void ResetInput(void) {
-    ControllerInput *p = data_0209f498;
+    ControllerInput *p = gControllerInputs;
     int i;
     for (i = 0; i < gNumPlayers; i++) {
         u8 mode;
@@ -4387,7 +4387,7 @@ void ResetInput(void) {
     }
 }
 
-/* dScStage_c::CleanupResources() @ 0x0202c9a8 (arm9, size 0x264)
+/* dScStage_c::CleanupResources() (arm9, size 0x264)
  * Releases the level file handles, tears down fader/mesh-collider/message
  * state and unloads the level overlays/archive. Returns 1.
  */
@@ -4405,7 +4405,7 @@ int dScStage_c::CleanupResources() {
     u32 fileIndex;
 
     for (fileIndex = 0; fileIndex < 12; fileIndex++)
-        data_020756f0[fileIndex]->Release();
+        sStageCommonModelFiles[fileIndex]->Release();
 
     {
         if (!IsCastleFallCutsceneRunning())
@@ -4439,7 +4439,7 @@ int dScStage_c::CleanupResources() {
     }
 
     sLevelModelData = 0;
-    data_0209f314 = 0;
+    sStageAreas = 0;
     dScene_c::SetAndStopColorFader();
     data_0209d4b0 = 0;
     delete[] sWipes;
@@ -4468,7 +4468,7 @@ int dScStage_c::CleanupResources() {
         gLevelClearStep = 0;
         sMenuHighlightDelay = 0;
         sLevelClearNewRecord = 0;
-        data_0209f20c = 0;
+        gLevelClearScreenActive = 0;
         if (mode == 1)
             resetSequenceCounts = 1;
         if (resetSequenceCounts) {
@@ -4479,11 +4479,11 @@ int dScStage_c::CleanupResources() {
     return 1;
 }
 
-// MATCHING. dScStage_c::InitResources @ 0x0202cc0c (arm9, size 0xa84), mwccarm 2004/b56.
+// MATCHING. dScStage_c::InitResources (arm9, size 0xa84), mwccarm 2004/b56.
 //
 // This function sat at a declared floor of 3-4 words for two campaigns. The residue was
 // never an allocator preference: GetSoundGroupID takes TWO arguments and this file
-// declared it with one. The callee (0x0202de24) reads r1 before it ever writes it --
+// declared it with one. The callee reads r1 before it ever writes it --
 // `cmp r1,#1`, `cmp r1,#4`, `cmp r1,#2` -- so the second argument is real, and
 // GetSoundGroupID (later in this file) is defined as `(int group, int sub)`. A `bl` is
 // byte-identical whether or not an argument is passed, so no byte gate, linkcheck or
@@ -4595,9 +4595,9 @@ int dScStage_c::InitResources() {
         gCurrentEntranceId = sNextEntranceId;
         gCurrentStarId = gNextStarId;
         gCurrentAreaId = -1;
-        data_0209f314 = mAreas;
+        sStageAreas = mAreas;
         gWaterHeight = 0x80000000;
-        data_0209f274 = 0;
+        gInCannonView = 0;
         SublevelToLevel(gCurrentSublevel);
 
         s32 levelArchive = 0xBF;
@@ -4648,18 +4648,18 @@ int dScStage_c::InitResources() {
                          GX_BG_CHARBASE_0x1c000, GX_BG_EXTPLTT_01);
         G2_BG1Mosaic(false);
         gSubScreenLayers = 0x18;
-        data_0209f204 = 0;
+        gGameOverScreenActive = 0;
         gGraphCallback = &sStageGraphCallback;
         gNextActorUpdateMask = 0;
         func_02039218();
         KuppaScript::Reset();
 
         if (IsVsMode()) {
-            data_0209f2bc = 3;
+            gVsCountdownNumber = 3;
             sVsCountdownTimer = 40;
             sVsNewStarTimer = 0;
         } else {
-            data_0209f2bc = 0;
+            gVsCountdownNumber = 0;
             sVsCountdownTimer = 0;
         }
 
@@ -4672,7 +4672,7 @@ int dScStage_c::InitResources() {
         {
             int i;
             for (i = 0; i < 9; i++) {
-                data_0209f3e8[i] = 0;
+                gMapCapIconOwners[i] = 0;
             }
         }
         CapIconMgr_ResetLists();
@@ -4709,7 +4709,7 @@ int dScStage_c::InitResources() {
             if (soundGroup == 0) {
                 int idx = sublevel * 3;
                 soundGroup = GetSoundGroupID(sublevel, gCurrentStarId);
-                bank = data_02075769[idx];
+                bank = sStageSoundBanks[idx];
             }
             Sound::LoadGroupAndSetBank(soundGroup, bank);
         }
@@ -4720,17 +4720,17 @@ int dScStage_c::InitResources() {
         {
             u32 i;
             for (i = 0; i < 12; i++) {
-                dExtSimpleModel_c::LoadFile(*data_020756f0[i]);
+                dExtSimpleModel_c::LoadFile(*sStageCommonModelFiles[i]);
             }
         }
 
         u16 *faderFileIds;
         if (IsVsMode() && levelArchive != 0xBF) {
-            faderFileIds = data_02075600;
+            faderFileIds = sVsWipeFileIds;
         } else if (gCurrentSublevel == 5) {
-            faderFileIds = data_020755f0;
+            faderFileIds = sCastle2fWipeFileIds;
         } else {
-            faderFileIds = data_020755e0;
+            faderFileIds = sWipeFileIds;
         }
 
         sWipes = new dFdWipe_c[7];
@@ -4755,7 +4755,7 @@ int dScStage_c::InitResources() {
                     if (!IsLevelTinyHugeIslandOutside(gCurrentSublevel) ||
                         !IsLevelTinyHugeIslandOutside(previousSublevel)) {
                         if (gCurrentSublevel != 2 || (gSaveBlock.file.flags2 & 0x200)) {
-                            Sound::LoadAndSetMusic_Layer1(data_0207576a[gCurrentSublevel * 3]);
+                            Sound::LoadAndSetMusic_Layer1(sStageMusicIds[gCurrentSublevel * 3]);
                             u8 localPlayer = gLocalPlayerId;
                             if (gPlayers[localPlayer]->mHasWings != 0) {
                                 Sound::SetMusic(localPlayer, 0x33);
@@ -4782,7 +4782,7 @@ int dScStage_c::InitResources() {
         gShowTouchScreenArrows = 0;
         sPauseInputLockout = 0;
         if (f2fc != 1) {
-            data_0209f20c = 0;
+            gLevelClearScreenActive = 0;
             gLevelClearStep = 0;
         }
         gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
@@ -5017,7 +5017,7 @@ int IsLevelInsideCastle(int level) {
 }
 
 int GetSoundGroupID(int group, int sub) {
-    unsigned char v = data_02075768[group * 3];
+    unsigned char v = sStageSoundGroups[group * 3];
     if (group != 6)
         return v;
     if (sub == 1 || sub == 4)
@@ -5100,13 +5100,13 @@ extern "C" {
 /* The decimal divisors RenderNumber uses, the stage OAM/camera tables and the
    twelve-overlay pointer record, the six VS star spawn orders, and the stage
    sound records GetSoundGroupID and LoadAndSetMusic_Layer1 read. */
-extern const u8 data_020755b8[4] = {
+extern const u8 sDecimalDivisors[4] = {
     0x64,
     0x0a,
     0x01,
     0x00,
 };
-extern const u8 data_020755bc[308] = {
+extern const u8 sCharacterExitWipes[308] = {
     0x00, 0x01, 0x02, 0x03, 0xc3, 0x00, 0x83, 0x01, 0x6e, 0x01, 0x76, 0x01, 0x65, 0x02, 0x71, 0x02,
     0x6c, 0x02, 0x7b, 0x02, 0x6a, 0x02, 0x7b, 0x02, 0x00, 0xd0, 0x07, 0x00, 0x00, 0xd0, 0x07, 0x00,
     0x00, 0xd0, 0x07, 0x00, 0x05, 0x08, 0x04, 0x08, 0x07, 0x08, 0x08, 0x08, 0x03, 0x08, 0x06, 0x08,
@@ -5141,7 +5141,7 @@ extern ModelFile data_ov002_0210e3a0;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
 extern ModelFile data_ov002_0210d9a8;
-extern SharedFilePtr *const data_020756f0[12] = {
+extern SharedFilePtr *const sStageCommonModelFiles[12] = {
     &gCoinYellowPoly4ModelFile,  // 0x8006
     &gCoinYellowPoly32ModelFile, // 0x8005
     &gCoinRedPoly4ModelFile,     // 0x8008
@@ -5160,7 +5160,7 @@ extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 2, 1, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 2, 3, 1, 4, 0, 0, 0, 0, 0, 0, 0},
     {0, 3, 2, 1, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 3, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0},
 };
-extern const u8 data_02075768[156] = {
+extern const u8 sStageSoundGroups[156] = {
     0x03, 0x20, 0xff, 0x03, 0x20, 0xff, 0x03, 0x20, 0x39, 0x03, 0x20, 0xff, 0x03, 0x20, 0x39, 0x03,
     0x20, 0x39, 0x06, 0x21, 0x3a, 0x07, 0x22, 0x3a, 0x08, 0x23, 0x3b, 0x08, 0x23, 0x3b, 0x09, 0x24,
     0x3c, 0x09, 0x24, 0x41, 0x0a, 0x25, 0x3d, 0x0b, 0x28, 0x3e, 0x0c, 0x29, 0x3f, 0x0c, 0x29, 0x3f,

@@ -1,6 +1,6 @@
-/* Stage data of level 3 (files data/stage/main_garden/: the castle courtyard). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 3, "Main Garden Map" in the debug stage select (files
+ * data/stage/main_garden/: the castle courtyard). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -62,8 +62,8 @@ Area sMainGardenAreas[1] = {
     {(struct ObjTable *)&sMainGardenArea0ObjTable, &sMainGardenArea0TexAnim, 0x00, {0x00, 0x28, 0x0a}}};
 
 ObjSubTable sMainGardenArea0ObjSubTables[2] = {
-    {0x00, 0x13, {0x00, 0x00}, &sMainGardenArea0Objects[0]},
-    {0x05, 0x1b, {0x00, 0x00}, &sMainGardenArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 19, {0, 0}, &sMainGardenArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 27, {0, 0}, &sMainGardenArea0SimpleObjects[0]},
 };
 
 BTA_File sMainGardenArea0TexAnim = {0x005b,
@@ -108,14 +108,14 @@ ViewEntry sMainGardenViews[3] = {
 };
 
 ObjSubTable sMainGardenObjSubTables[8] = {
-    {0x02, 0x0c, {0x00, 0x00}, &sMainGardenPathNodes[0]},
-    {0x03, 0x02, {0x00, 0x00}, &sMainGardenPaths[0]},
-    {0x04, 0x03, {0x00, 0x00}, &sMainGardenViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sMainGardenMinimapTiles[0]},
-    {0x01, 0x07, {0x00, 0x00}, &sMainGardenEntrances[0]},
-    {0x09, 0x01, {0x00, 0x00}, &sMainGardenDoors[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sMainGardenStarCamera[0]},
-    {0x0a, 0x02, {0x00, 0x00}, &sMainGardenExits[0]},
+    {LVL_OBJ_PATH_NODE, 12, {0, 0}, &sMainGardenPathNodes[0]},
+    {LVL_OBJ_PATH, 2, {0, 0}, &sMainGardenPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sMainGardenViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sMainGardenMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 7, {0, 0}, &sMainGardenEntrances[0]},
+    {LVL_OBJ_DOOR, 1, {0, 0}, &sMainGardenDoors[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sMainGardenStarCamera[0]},
+    {LVL_OBJ_EXIT, 2, {0, 0}, &sMainGardenExits[0]},
 };
 
 CLPS_Block64 sMainGardenClps = {

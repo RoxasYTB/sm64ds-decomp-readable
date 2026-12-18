@@ -1,6 +1,7 @@
-/* Stage data of level 33 (files data/stage/metal_switch/: Cavern of the Metal Cap).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 33, "Metal Switch" in the debug stage select (files
+ * data/stage/metal_switch/: Cavern of the Metal Cap). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -60,8 +61,10 @@ ExitEntry sMetalSwitchExits[1] = {
     {0x0000, (s16)0xfe3e, 0x1068, (s16)0xc000, 0x0000, {0x01, 0x09, 0xff, 0x6c}},
 };
 
-ObjSubTable sMetalSwitchArea0ObjSubTables[2] = {{0x00, 0x13, {0, 0}, &sMetalSwitchArea0Objects[0]},
-                                      {0x05, 0x34, {0, 0}, &sMetalSwitchArea0SimpleObjects}};
+ObjSubTable sMetalSwitchArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 19, {0, 0}, &sMetalSwitchArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 52, {0, 0}, &sMetalSwitchArea0SimpleObjects},
+};
 
 struct PathDef sMetalSwitchPaths[4] = {{0x0000, 0x02, 0xff, 0x03, 0x7f},
                                          {0x0002, 0x02, 0xff, 0x02, 0x7f},
@@ -103,10 +106,15 @@ const BTAMaterialRecord sMetalSwitchArea0TexAnimMaterials[2] = {
     {0xffff, 0, (char *)&sMetalSwitchArea0TexAnimMaterialName1[0], {1, 0}, {1, 0}, {1, 0}, {210, 210}, {1, 0}}};
 
 ObjSubTable sMetalSwitchObjSubTables[8] = {
-    {0x02, 0x08, {0, 0}, &sMetalSwitchPathNodes[0]}, {0x03, 0x04, {0, 0}, &sMetalSwitchPaths[0]},
-    {0x04, 0x02, {0, 0}, &sMetalSwitchViews[0]}, {0x0b, 0x01, {0, 0}, &sMetalSwitchMinimapTiles},
-    {0x01, 0x04, {0, 0}, &sMetalSwitchEntrances[0]}, {0x0c, 0x01, {0, 0}, &sMetalSwitchMinimapScales},
-    {0x0e, 0x01, {0, 0}, &sMetalSwitchStarCamera},    {0x0a, 0x01, {0, 0}, &sMetalSwitchExits}};
+    {LVL_OBJ_PATH_NODE, 8, {0, 0}, &sMetalSwitchPathNodes[0]},
+    {LVL_OBJ_PATH, 4, {0, 0}, &sMetalSwitchPaths[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &sMetalSwitchViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sMetalSwitchMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sMetalSwitchEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sMetalSwitchMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sMetalSwitchStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sMetalSwitchExits},
+};
 
 StandardEntry sMetalSwitchEntrances[4] = {
     {0x0000, (s16)0xef98, 0x01a4, (s16)0xffce, 0x0000, 0x4000, 0x0000, 0x0208},

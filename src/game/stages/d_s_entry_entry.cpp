@@ -15,7 +15,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 
-/* ROM order: the ENTRY factory, then EntryMesh (0x0211a948..0x0211b524). */
+/* ROM order: the ENTRY factory, then EntryMesh. */
 #pragma defer_codegen off
 
 void *dScEntry_c_classInit_ENTRY(void) {

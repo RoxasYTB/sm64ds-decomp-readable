@@ -1,6 +1,6 @@
-/* Stage data of level 45 (files data/stage/ex_mario/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 45, "Ex Mario Boss" in the debug stage select (files
+ * data/stage/ex_mario/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -107,7 +107,7 @@ const fx32 data_ov053_021111c4[1] = {0x00001000};
 char sExMarioArea0TexAnimMaterialName[8] = "gas_mat";
 
 ObjSubTable sExMarioArea0ObjSubTables[1] = {
-    {0x00, 0x01, {0x00, 0x00}, &sExMarioArea0Objects[0]},
+    {LVL_OBJ_STANDARD, 1, {0, 0}, &sExMarioArea0Objects[0]},
 };
 
 ObjTable sExMarioObjTable = {0x0003, {0x00, 0x00}, &sExMarioObjSubTables[0]};
@@ -179,9 +179,9 @@ BTA_File data_ov053_02112464 = {30,
                                 (BTAMaterialRecord *)&data_ov053_0211126c[0]};
 
 ObjSubTable sExMarioObjSubTables[3] = {
-    {0x04, 0x02, {0x00, 0x00}, &sExMarioViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sExMarioMinimapTiles[0]},
-    {0x01, 0x01, {0x00, 0x00}, &sExMarioEntrances[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &sExMarioViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExMarioMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExMarioEntrances[0]},
 };
 
 BTA_File data_ov053_02112494 = {63,

@@ -1,6 +1,7 @@
-/* Stage data of level 36 (files data/stage/koopa1_boss/: the Bowser in the Dark World
- * fight). The level record dScStage_c loads, its object tables (level-wide, per area,
- * per star) and the blocks its actors use. */
+/* Stage data of level 36, "Koopa1 Boss" in the debug stage select (files
+ * data/stage/koopa1_boss/: the Bowser in the Dark World fight). The level record
+ * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
+ * its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -24,7 +25,7 @@ extern StandardEntry sKoopa1BossArea0Objects[25];
 ObjTable sKoopa1BossArea0ObjTable = {0x0001, {0x0, 0x0}, (void *)&sKoopa1BossArea0ObjSubTables[0]};
 
 ObjSubTable sKoopa1BossArea0ObjSubTables[1] = {
-    {0x00, 0x19, {0x00, 0x00}, (void *)&sKoopa1BossArea0Objects[0]},
+    {LVL_OBJ_STANDARD, 25, {0, 0}, (void *)&sKoopa1BossArea0Objects[0]},
 };
 
 ObjTable sKoopa1BossObjTable = {0x0003, {0x0, 0x0}, (void *)&sKoopa1BossObjSubTables[0]};
@@ -40,9 +41,9 @@ ViewEntry sKoopa1BossViews[1] = {
 };
 
 ObjSubTable sKoopa1BossObjSubTables[3] = {
-    {0x04, 0x01, {0x00, 0x00}, (void *)&sKoopa1BossViews},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&sKoopa1BossMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&sKoopa1BossEntrances[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sKoopa1BossViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sKoopa1BossMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sKoopa1BossEntrances[0]},
 };
 
 LevelRec sKoopa1BossLevelInfo = {(struct CLPS_Block *)&sKoopa1BossClps,

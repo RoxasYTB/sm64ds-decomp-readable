@@ -1,6 +1,6 @@
-/* Stage data of level 29 (model and collision in the vs3 archive, /ARCHIVE/vs3.narc).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 29, "Peach Slider Map" in the debug stage select (model and
+ * collision in the vs3 archive, /ARCHIVE/vs3.narc). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -8,66 +8,66 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 sVs3MinimapTiles[1];
-extern u32 sVs3StarCamera[1];
-extern ObjTable sVs3ObjTable;
-extern ObjTable sVs3Area0ObjTable;
-extern u8 sVs3Fog[8];
-extern Area sVs3Areas[1];
-extern LevelRec sVs3LevelInfo;
-extern ObjSubTable sVs3Area0ObjSubTables[4];
-extern ObjSubTable sVs3ObjSubTables[5];
-extern ViewEntry sVs3Views[5];
-extern StandardEntry sVs3Entrances[5];
-extern CLPS_Block96 sVs3Clps;
-extern StandardEntry sVs3Area0Star1Objects[9];
-extern SimpleEntry sVs3Area0Star2SimpleObjects[27];
-extern StandardEntry sVs3Area0Star2Objects[15];
-extern SimpleEntry sVs3Area0Star1SimpleObjects[58];
+extern u16 sPeachSliderMinimapTiles[1];
+extern u32 sPeachSliderStarCamera[1];
+extern ObjTable sPeachSliderObjTable;
+extern ObjTable sPeachSliderArea0ObjTable;
+extern u8 sPeachSliderFog[8];
+extern Area sPeachSliderAreas[1];
+extern LevelRec sPeachSliderLevelInfo;
+extern ObjSubTable sPeachSliderArea0ObjSubTables[4];
+extern ObjSubTable sPeachSliderObjSubTables[5];
+extern ViewEntry sPeachSliderViews[5];
+extern StandardEntry sPeachSliderEntrances[5];
+extern CLPS_Block96 sPeachSliderClps;
+extern StandardEntry sPeachSliderArea0Star1Objects[9];
+extern SimpleEntry sPeachSliderArea0Star2SimpleObjects[27];
+extern StandardEntry sPeachSliderArea0Star2Objects[15];
+extern SimpleEntry sPeachSliderArea0Star1SimpleObjects[58];
 
-u16 sVs3MinimapTiles[1] = {0x9001};
+u16 sPeachSliderMinimapTiles[1] = {0x9001};
 
-u32 sVs3StarCamera[1] = {0x00000204};
+u32 sPeachSliderStarCamera[1] = {0x00000204};
 
-u8 sVs3Fog[8] = {
+u8 sPeachSliderFog[8] = {
     0x01, 0x00, 0x00, 0x00, 0x98, 0x3a, 0x30, 0x75,
 };
 
-ObjTable sVs3Area0ObjTable = {0x0004, {0x00, 0x00}, &sVs3Area0ObjSubTables[0]};
+ObjTable sPeachSliderArea0ObjTable = {0x0004, {0x00, 0x00}, &sPeachSliderArea0ObjSubTables[0]};
 
-ObjTable sVs3ObjTable = {0x0005, {0x00, 0x00}, &sVs3ObjSubTables[0]};
+ObjTable sPeachSliderObjTable = {0x0005, {0x00, 0x00}, &sPeachSliderObjSubTables[0]};
 
-Area sVs3Areas[1] = {
-    {(struct ObjTable *)&sVs3Area0ObjTable, 0, 0x00, {0x00, 0x4c, 0x1d}}};
+Area sPeachSliderAreas[1] = {
+    {(struct ObjTable *)&sPeachSliderArea0ObjTable, 0, 0x00, {0x00, 0x4c, 0x1d}}};
 
-LevelRec sVs3LevelInfo = {(struct CLPS_Block *)&sVs3Clps,
-                                (struct ObjTable *)&sVs3ObjTable,
+LevelRec sPeachSliderLevelInfo = {(struct CLPS_Block *)&sPeachSliderClps,
+                                (struct ObjTable *)&sPeachSliderObjTable,
                                 0x9002,
                                 0x9000,
                                 0x9003,
                                 0x9004,
-                                (struct Area *)&sVs3Areas[0],
+                                (struct Area *)&sPeachSliderAreas[0],
                                 0x01,
                                 0x00,
                                 0x05dc,
                                 0x0000000f};
 
-ObjSubTable sVs3Area0ObjSubTables[4] = {
-    {0x20, 0x09, {0x00, 0x00}, &sVs3Area0Star1Objects[0]},
-    {0x25, 0x3a, {0x00, 0x00}, &sVs3Area0Star1SimpleObjects[0]},
-    {0x40, 0x0f, {0x00, 0x00}, &sVs3Area0Star2Objects[0]},
-    {0x45, 0x1b, {0x00, 0x00}, &sVs3Area0Star2SimpleObjects[0]},
+ObjSubTable sPeachSliderArea0ObjSubTables[4] = {
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 9, {0, 0}, &sPeachSliderArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 58, {0, 0}, &sPeachSliderArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 15, {0, 0}, &sPeachSliderArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 27, {0, 0}, &sPeachSliderArea0Star2SimpleObjects[0]},
 };
 
-ObjSubTable sVs3ObjSubTables[5] = {
-    {0x04, 0x05, {0x00, 0x00}, &sVs3Views[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sVs3MinimapTiles[0]},
-    {0x01, 0x05, {0x00, 0x00}, &sVs3Entrances[0]},
-    {0x08, 0x01, {0x00, 0x00}, &sVs3Fog[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sVs3StarCamera[0]},
+ObjSubTable sPeachSliderObjSubTables[5] = {
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sPeachSliderViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sPeachSliderMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sPeachSliderEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sPeachSliderFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sPeachSliderStarCamera[0]},
 };
 
-ViewEntry sVs3Views[5] = {
+ViewEntry sPeachSliderViews[5] = {
     {0x02, 0xff, 0x1644, 0x18ce, (s16)0xea84, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x170c, 0x1838, (s16)0xe9ee, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x170c, 0x1838, (s16)0xeb1a, {0x00, 0x00}, (s16)0xc000, 0x0000},
@@ -75,7 +75,7 @@ ViewEntry sVs3Views[5] = {
     {0x02, 0xff, 0x170c, 0x1838, (s16)0xec46, {0x00, 0x00}, (s16)0xc000, 0x0000},
 };
 
-StandardEntry sVs3Entrances[5] = {
+StandardEntry sPeachSliderEntrances[5] = {
     {0x0000, 0x157c, 0x1770, (s16)0xe9ee, 0x0000, (s16)0xc000, 0x0000, 0x0008},
     {0x0000, 0x157c, 0x1770, (s16)0xeb1a, 0x0000, (s16)0xc000, 0x00b6, 0x0010},
     {0x0000, 0x157c, 0x1770, (s16)0xe8c2, 0x0000, (s16)0xc000, 0x00b6, 0x0018},
@@ -83,7 +83,7 @@ StandardEntry sVs3Entrances[5] = {
     {0x0000, 0x13ec, 0x1ce8, (s16)0xea84, 0x0000, (s16)0xc000, 0x0000, 0x0200},
 };
 
-CLPS_Block96 sVs3Clps = {
+CLPS_Block96 sPeachSliderClps = {
     0x53504c43,
     0x0008,
     0x0008,
@@ -100,7 +100,7 @@ CLPS_Block96 sVs3Clps = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry sVs3Area0Star1Objects[9] = {
+StandardEntry sPeachSliderArea0Star1Objects[9] = {
     {0x001f, (s16)0xe7c8, (s16)0xefca, 0x15e0, 0x0000, 0x0000, 0x0000, 0x0101},
     {0x004c, 0x0cac, 0x1770, (s16)0xec8e, (s16)0xffff, 0x4000, 0x0000, 0x06d7},
     {0x0031, 0x06d6, (s16)0xfc4a, 0x0e10, 0x0000, (s16)0x8000, 0x0000, 0x00f2},
@@ -112,7 +112,7 @@ StandardEntry sVs3Area0Star1Objects[9] = {
     {0x0031, (s16)0xe7c8, (s16)0xee80, 0x183a, 0x0000, 0x0000, 0x0000, 0x00f6},
 };
 
-SimpleEntry sVs3Area0Star2SimpleObjects[27] = {
+SimpleEntry sPeachSliderArea0Star2SimpleObjects[27] = {
     {0x9a25, 0x0960, 0x16e3, (s16)0xea84},
     {0xfa25, (s16)0xe85e, 0x0fb9, (s16)0xf15a},
     {0x8a25, (s16)0xf1fd, 0x0b4a, 0x084c},
@@ -142,7 +142,7 @@ SimpleEntry sVs3Area0Star2SimpleObjects[27] = {
     {0x083d, (s16)0xe3d6, (s16)0xefac, 0x182d},
 };
 
-StandardEntry sVs3Area0Star2Objects[15] = {
+StandardEntry sPeachSliderArea0Star2Objects[15] = {
     {0x00fe, 0x0ea6, 0x1770, (s16)0xe958, 0x0000, 0x4000, 0x0000, 0x1204},
     {0x00fe, 0x0ea6, 0x1770, (s16)0xebb0, 0x0000, 0x4000, 0x0000, 0x1104},
     {0x00fe, 0x0ea6, 0x1770, (s16)0xea84, 0x0000, 0x4000, 0x0000, 0x1004},
@@ -160,7 +160,7 @@ StandardEntry sVs3Area0Star2Objects[15] = {
     {0x00fe, (s16)0xe6b4, (s16)0xeee4, 0x14dd, 0x0000, (s16)0x8000, 0x0000, 0x0004},
 };
 
-SimpleEntry sVs3Area0Star1SimpleObjects[58] = {
+SimpleEntry sPeachSliderArea0Star1SimpleObjects[58] = {
     {0xe225, 0x0ce4, 0x1770, (s16)0xea84},
     {0xe225, 0x0c1c, 0x1770, (s16)0xea84},
     {0xe225, 0x0b54, 0x1770, (s16)0xea84},

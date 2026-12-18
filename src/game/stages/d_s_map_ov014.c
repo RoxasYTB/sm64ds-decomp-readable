@@ -1,6 +1,6 @@
-/* Stage data of level 6 (files data/stage/bombhei_map/: Bob-omb Battlefield). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 6, "BombHei Map" in the debug stage select (files
+ * data/stage/bombhei_map/: Bob-omb Battlefield). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -114,32 +114,36 @@ StandardEntry sBombheiMapEntrances[4] = {
     {0x0000, (s16)0xe6ad, 0x0000, 0x12ff, 0x0000, 0x4000, 0x0000, 0x0078},
     {0x0000, (s16)0xe752, 0x0000, 0x17fd, 0x0000, 0x4000, 0x0000, 0x0078}};
 
-ObjSubTable sBombheiMapObjSubTables[9] = {{0x0002, 0x0031, {0x00, 0x00}, &sBombheiMapPathNodes[0]},
-                                      {0x0003, 0x0004, {0x00, 0x00}, &sBombheiMapPaths[0]},
-                                      {0x0004, 0x0004, {0x00, 0x00}, &sBombheiMapViews[0]},
-                                      {0x000b, 0x0001, {0x00, 0x00}, &sBombheiMapMinimapTiles[0]},
-                                      {0x0001, 0x0004, {0x00, 0x00}, &sBombheiMapEntrances[0]},
-                                      {0x0006, 0x0004, {0x00, 0x00}, &sBombheiMapTeleportSources[0]},
-                                      {0x0007, 0x0004, {0x00, 0x00}, &sBombheiMapTeleportDests[0]},
-                                      {0x0008, 0x0001, {0x00, 0x00}, &sBombheiMapFog[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sBombheiMapStarCamera[0]}};
+ObjSubTable sBombheiMapObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 49, {0, 0}, &sBombheiMapPathNodes[0]},
+    {LVL_OBJ_PATH, 4, {0, 0}, &sBombheiMapPaths[0]},
+    {LVL_OBJ_VIEW, 4, {0, 0}, &sBombheiMapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sBombheiMapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sBombheiMapEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 4, {0, 0}, &sBombheiMapTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 4, {0, 0}, &sBombheiMapTeleportDests[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sBombheiMapFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sBombheiMapStarCamera[0]},
+};
 
-ObjSubTable sBombheiMapArea0ObjSubTables[16] = {{0x0000, 0x0059, {0x00, 0x00}, &sBombheiMapArea0Objects[0]},
-                                       {0x0005, 0x0058, {0x00, 0x00}, &sBombheiMapArea0SimpleObjects[0]},
-                                       {0x0020, 0x000c, {0x00, 0x00}, &sBombheiMapArea0Star1Objects[0]},
-                                       {0x0025, 0x0001, {0x00, 0x00}, &sBombheiMapArea0Star1SimpleObjects[0]},
-                                       {0x0040, 0x000b, {0x00, 0x00}, &sBombheiMapArea0Star2Objects[0]},
-                                       {0x0045, 0x0001, {0x00, 0x00}, &sBombheiMapArea0Star2SimpleObjects[0]},
-                                       {0x0060, 0x000a, {0x00, 0x00}, &sBombheiMapArea0Star3Objects[0]},
-                                       {0x0065, 0x0003, {0x00, 0x00}, &sBombheiMapArea0Star3SimpleObjects[0]},
-                                       {0x0080, 0x0013, {0x00, 0x00}, &sBombheiMapArea0Star4Objects[0]},
-                                       {0x0085, 0x0003, {0x00, 0x00}, &sBombheiMapArea0Star4SimpleObjects[0]},
-                                       {0x00a0, 0x000a, {0x00, 0x00}, &sBombheiMapArea0Star5Objects[0]},
-                                       {0x00a5, 0x0002, {0x00, 0x00}, &sBombheiMapArea0Star5SimpleObjects[0]},
-                                       {0x00c0, 0x000b, {0x00, 0x00}, &sBombheiMapArea0Star6Objects[0]},
-                                       {0x00c5, 0x0002, {0x00, 0x00}, &sBombheiMapArea0Star6SimpleObjects[0]},
-                                       {0x00e0, 0x000a, {0x00, 0x00}, &sBombheiMapArea0Star7Objects[0]},
-                                       {0x00e5, 0x0002, {0x00, 0x00}, &sBombheiMapArea0Star7SimpleObjects[0]}};
+ObjSubTable sBombheiMapArea0ObjSubTables[16] = {
+    {LVL_OBJ_STANDARD, 89, {0, 0}, &sBombheiMapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 88, {0, 0}, &sBombheiMapArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 12, {0, 0}, &sBombheiMapArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sBombheiMapArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 11, {0, 0}, &sBombheiMapArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sBombheiMapArea0Star2SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 10, {0, 0}, &sBombheiMapArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 3, {0, 0}, &sBombheiMapArea0Star3SimpleObjects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 19, {0, 0}, &sBombheiMapArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 3, {0, 0}, &sBombheiMapArea0Star4SimpleObjects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 10, {0, 0}, &sBombheiMapArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 2, {0, 0}, &sBombheiMapArea0Star5SimpleObjects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 11, {0, 0}, &sBombheiMapArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 2, {0, 0}, &sBombheiMapArea0Star6SimpleObjects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 10, {0, 0}, &sBombheiMapArea0Star7Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 2, {0, 0}, &sBombheiMapArea0Star7SimpleObjects[0]},
+};
 
 StandardEntry sBombheiMapArea0Star3Objects[10] = {
     {0x0014, (s16)0xea84, 0x0096, 0x16a8, 0x0001, 0x0000, 0x0000, 0x0b22},

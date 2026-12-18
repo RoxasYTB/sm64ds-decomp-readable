@@ -1,16 +1,16 @@
 //cpp
 /* dScMB_c -- the multi-boot download scene, arm9.
  *
- * .text 0x02034a78..0x02035354. Twelve class functions plus the factory
+ * Twelve class functions plus the factory
  * dScMB_c_classInit, which abuts InitResources and stores this class's
  * vtable. The next symbol, dBgCh::IsOwnedBy, opens the collision-query
  * run and is not part of the scene.
  *
- * _ZTS7dScMB_c 0x02094364. _ZTI7dScMB_c 0x02094370, base word _ZTI8dScene_c.
- * Nested _ZTIN7dScMB_c15graphCallback_cE 0x0209437c,
- * _ZTSN7dScMB_c15graphCallback_cE 0x020943a0. _ZTV7dScMB_c 0x020943c4.
+ * _ZTS7dScMB_c. _ZTI7dScMB_c, base word _ZTI8dScene_c.
+ * Nested _ZTIN7dScMB_c15graphCallback_cE,
+ * _ZTSN7dScMB_c15graphCallback_cE. _ZTV7dScMB_c.
  * The out-of-line destructor is the key function. Under
- * `#pragma defer_codegen off` it emits D1 (0x02034a78), D0 (0x02034ac0),
+ * `#pragma defer_codegen off` it emits D1, D0,
  * then a base-object D2 the cartridge does not carry. That pragma also
  * makes emission ROM-ascending, so this file is written in ROM order.
  */

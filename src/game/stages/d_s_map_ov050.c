@@ -1,6 +1,6 @@
-/* Stage data of level 42 (model and collision in the vs4 archive, /ARCHIVE/vs4.narc).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 42, "Vs Cross" in the debug stage select (model and collision in
+ * the vs4 archive, /ARCHIVE/vs4.narc). The level record dScStage_c loads, its object
+ * tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -9,94 +9,94 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 sVs4MinimapTiles[1];
-extern ObjTable sVs4Area0ObjTable;
-extern ObjTable sVs4ObjTable;
-extern Area sVs4Areas[1];
-extern struct PathDef sVs4Paths[2];
-extern PathNode sVs4PathNodes[4];
-extern LevelRec sVs4LevelInfo;
-extern ObjSubTable sVs4ObjSubTables[5];
-extern ObjSubTable sVs4Area0ObjSubTables[5];
-extern StandardEntry sVs4Area0Objects[3];
-extern ViewEntry sVs4Views[4];
-extern StandardEntry sVs4Entrances[4];
-extern CLPS_Block96 sVs4Clps;
-extern StandardEntry sVs4Area0Star2Objects[8];
-extern SimpleEntry sVs4Area0Star2SimpleObjects[18];
-extern SimpleEntry sVs4Area0Star1SimpleObjects[29];
-extern StandardEntry sVs4Area0Star1Objects[46];
+extern u16 sVsCrossMinimapTiles[1];
+extern ObjTable sVsCrossArea0ObjTable;
+extern ObjTable sVsCrossObjTable;
+extern Area sVsCrossAreas[1];
+extern struct PathDef sVsCrossPaths[2];
+extern PathNode sVsCrossPathNodes[4];
+extern LevelRec sVsCrossLevelInfo;
+extern ObjSubTable sVsCrossObjSubTables[5];
+extern ObjSubTable sVsCrossArea0ObjSubTables[5];
+extern StandardEntry sVsCrossArea0Objects[3];
+extern ViewEntry sVsCrossViews[4];
+extern StandardEntry sVsCrossEntrances[4];
+extern CLPS_Block96 sVsCrossClps;
+extern StandardEntry sVsCrossArea0Star2Objects[8];
+extern SimpleEntry sVsCrossArea0Star2SimpleObjects[18];
+extern SimpleEntry sVsCrossArea0Star1SimpleObjects[29];
+extern StandardEntry sVsCrossArea0Star1Objects[46];
 
-u16 sVs4MinimapTiles[1] = {0x9401};
+u16 sVsCrossMinimapTiles[1] = {0x9401};
 
-ObjTable sVs4ObjTable = {0x0005, {0x00, 0x00}, &sVs4ObjSubTables[0]};
+ObjTable sVsCrossObjTable = {0x0005, {0x00, 0x00}, &sVsCrossObjSubTables[0]};
 
-ObjTable sVs4Area0ObjTable = {0x0005, {0x00, 0x00}, &sVs4Area0ObjSubTables[0]};
+ObjTable sVsCrossArea0ObjTable = {0x0005, {0x00, 0x00}, &sVsCrossArea0ObjSubTables[0]};
 
-struct PathDef sVs4Paths[2] = {
+struct PathDef sVsCrossPaths[2] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f},
     {0x0002, 0x02, 0xff, 0xff, 0x7f},
 };
 
-Area sVs4Areas[1] = {
-    {(struct ObjTable *)&sVs4Area0ObjTable, 0, 0x00, {0x00, 0x9a, 0x10}}};
+Area sVsCrossAreas[1] = {
+    {(struct ObjTable *)&sVsCrossArea0ObjTable, 0, 0x00, {0x00, 0x9a, 0x10}}};
 
-PathNode sVs4PathNodes[4] = {
+PathNode sVsCrossPathNodes[4] = {
     {(s16)0xf4de, 0x0000, 0x03e8},
     {0x0960, 0x0000, 0x03e8},
     {0x03e8, 0x0000, 0x0b22},
     {0x03e8, 0x0000, (s16)0xf6a0},
 };
 
-LevelRec sVs4LevelInfo = {(struct CLPS_Block *)&sVs4Clps,
-                                (struct ObjTable *)&sVs4ObjTable,
+LevelRec sVsCrossLevelInfo = {(struct CLPS_Block *)&sVsCrossClps,
+                                (struct ObjTable *)&sVsCrossObjTable,
                                 0x9402,
                                 0x9400,
                                 0x9403,
                                 0x9404,
-                                (struct Area *)&sVs4Areas[0],
+                                (struct Area *)&sVsCrossAreas[0],
                                 0x01,
                                 0x00,
                                 0x0320,
                                 0x0000001f};
 
-ObjSubTable sVs4ObjSubTables[5] = {
-    {0x02, 0x04, {0x00, 0x00}, &sVs4PathNodes[0]},
-    {0x03, 0x02, {0x00, 0x00}, &sVs4Paths[0]},
-    {0x04, 0x04, {0x00, 0x00}, &sVs4Views[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sVs4MinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sVs4Entrances[0]},
+ObjSubTable sVsCrossObjSubTables[5] = {
+    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &sVsCrossPathNodes[0]},
+    {LVL_OBJ_PATH, 2, {0, 0}, &sVsCrossPaths[0]},
+    {LVL_OBJ_VIEW, 4, {0, 0}, &sVsCrossViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sVsCrossMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sVsCrossEntrances[0]},
 };
 
-ObjSubTable sVs4Area0ObjSubTables[5] = {
-    {0x00, 0x03, {0x00, 0x00}, &sVs4Area0Objects[0]},
-    {0x20, 0x2e, {0x00, 0x00}, &sVs4Area0Star1Objects[0]},
-    {0x25, 0x1d, {0x00, 0x00}, &sVs4Area0Star1SimpleObjects[0]},
-    {0x40, 0x08, {0x00, 0x00}, &sVs4Area0Star2Objects[0]},
-    {0x45, 0x12, {0x00, 0x00}, &sVs4Area0Star2SimpleObjects[0]},
+ObjSubTable sVsCrossArea0ObjSubTables[5] = {
+    {LVL_OBJ_STANDARD, 3, {0, 0}, &sVsCrossArea0Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 46, {0, 0}, &sVsCrossArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 29, {0, 0}, &sVsCrossArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 8, {0, 0}, &sVsCrossArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 18, {0, 0}, &sVsCrossArea0Star2SimpleObjects[0]},
 };
 
-StandardEntry sVs4Area0Objects[3] = {
+StandardEntry sVsCrossArea0Objects[3] = {
     {0x00f3, 0x0190, 0x0000, 0x0190, 0x0000, 0x0000, 0x0000, 0x0195},
     {0x000d, 0x03e8, 0x0000, 0x0b22, 0x0000, (s16)0x8000, 0x0000, 0x0140},
     {0x000d, (s16)0xf4de, 0x0000, 0x03e8, 0x0000, 0x4000, 0x0000, 0x0040},
 };
 
-ViewEntry sVs4Views[4] = {
+ViewEntry sVsCrossViews[4] = {
     {0x02, 0xff, (s16)0xf4de, 0x07d0, (s16)0xfa24, {0x00, 0x00}, 0x31c7, 0x0000},
     {0x02, 0xff, (s16)0xf8f8, 0x07d0, (s16)0xf4de, {0x00, 0x00}, 0x0e38, 0x0000},
     {0x02, 0xff, (s16)0xfa56, 0x07d0, (s16)0xf574, {0x00, 0x00}, 0x0e38, 0x0000},
     {0x02, 0xff, (s16)0xf510, 0x07d0, (s16)0xf8f8, {0x00, 0x00}, 0x31c7, 0x0000},
 };
 
-StandardEntry sVs4Entrances[4] = {
+StandardEntry sVsCrossEntrances[4] = {
     {0x0000, (s16)0xf6a0, 0x09c4, (s16)0xf95c, 0x0000, 0x2000, 0x0000, 0x0518},
     {0x0000, (s16)0xfaba, 0x09c4, (s16)0xf736, 0x0000, 0x2000, 0x0000, 0x0510},
     {0x0000, (s16)0xf95c, 0x09c4, (s16)0xf6a0, 0x0000, 0x2000, 0x0000, 0x0508},
     {0x0000, (s16)0xf6a0, 0x09c4, (s16)0xfa88, 0x0000, 0x2000, 0x0000, 0x0500},
 };
 
-CLPS_Block96 sVs4Clps = {
+CLPS_Block96 sVsCrossClps = {
     0x53504c43,
     0x0008,
     0x000a,
@@ -113,7 +113,7 @@ CLPS_Block96 sVs4Clps = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry sVs4Area0Star2Objects[8] = {
+StandardEntry sVsCrossArea0Star2Objects[8] = {
     {0x0020, (s16)0xf510, 0x060e, (s16)0xf510, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0020, 0x0af0, 0x028a, 0x0af0, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00fe, (s16)0xfed4, 0x0000, (s16)0xfed4, 0x0000, 0x6000, 0x0000, 0x1004},
@@ -124,7 +124,7 @@ StandardEntry sVs4Area0Star2Objects[8] = {
     {0x00fe, 0x0708, 0x0000, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0204},
 };
 
-SimpleEntry sVs4Area0Star2SimpleObjects[18] = {
+SimpleEntry sVsCrossArea0Star2SimpleObjects[18] = {
     {0x603d, 0x0190, 0x06d6, 0x0190},           {0x663d, 0x0af0, 0x028a, (s16)0xf510},
     {0x643d, (s16)0xf704, 0x05dc, (s16)0xf704}, {0x683d, 0x0708, 0x00fa, 0x0708},
     {0x623d, (s16)0xf510, 0x028a, 0x0af0},      {0x203f, 0x0190, 0x06d6, 0x0190},
@@ -136,7 +136,7 @@ SimpleEntry sVs4Area0Star2SimpleObjects[18] = {
     {0xe225, 0x0708, 0x0032, (s16)0xf92a},      {0xe225, 0x0258, 0x0546, 0x0258},
 };
 
-SimpleEntry sVs4Area0Star1SimpleObjects[29] = {
+SimpleEntry sVsCrossArea0Star1SimpleObjects[29] = {
     {0xc23d, (s16)0xf510, 0x05dc, (s16)0xf510}, {0x1e3e, 0x0258, 0x060e, 0x0258},
     {0x3f10, 0x0708, 0x0000, (s16)0xf92a},      {0xff10, (s16)0xf4ac, 0x0190, 0x0b54},
     {0xe225, (s16)0xfe3e, 0x0465, (s16)0xfe3e}, {0xe225, (s16)0xfed4, 0x0465, (s16)0xfed4},
@@ -154,7 +154,7 @@ SimpleEntry sVs4Area0Star1SimpleObjects[29] = {
     {0xe23c, (s16)0xf736, 0x060e, (s16)0xf736},
 };
 
-StandardEntry sVs4Area0Star1Objects[46] = {
+StandardEntry sVsCrossArea0Star1Objects[46] = {
     {0x004c, (s16)0xf510, 0x0514, (s16)0xf5d8, (s16)0xffff, 0x2000, 0x0000, 0x074a},
     {0x000f, (s16)0xf92a, 0x0000, 0x0096, 0x0000, (s16)0x8000, 0x0000, 0xffff},
     {0x000f, (s16)0xfd12, 0x0190, (s16)0xf7fe, 0x0000, 0x6000, 0x0000, 0xffff},

@@ -1,6 +1,6 @@
-/* Stage data of level 27 (files data/stage/clock_tower/: Tick Tock Clock). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 27, "Clock Tower" in the debug stage select (files
+ * data/stage/clock_tower/: Tick Tock Clock). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -181,10 +181,10 @@ CLPS_Block sObjCtMecha10Clps = {
 };
 
 ObjSubTable sClockTowerArea0ObjSubTables[4] = {
-    {0x00, 0x5a, {0x00, 0x00}, &sClockTowerArea0Objects},
-    {0x05, 0x1f, {0x00, 0x00}, &sClockTowerArea0SimpleObjects},
-    {0xc0, 0x01, {0x00, 0x00}, &sClockTowerArea0Star6Objects},
-    {0xe5, 0x06, {0x00, 0x00}, &sClockTowerArea0Star7SimpleObjects},
+    {LVL_OBJ_STANDARD, 90, {0, 0}, &sClockTowerArea0Objects},
+    {LVL_OBJ_SIMPLE, 31, {0, 0}, &sClockTowerArea0SimpleObjects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sClockTowerArea0Star6Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 6, {0, 0}, &sClockTowerArea0Star7SimpleObjects},
 };
 
 CLPS_Block sObjCtMecha11Clps = {
@@ -251,12 +251,12 @@ CLPS_Block sObjCtMecha05Clps = {
 };
 
 ObjSubTable sClockTowerObjSubTables[6] = {
-    {0x04, 0x06, {0x00, 0x00}, &sClockTowerViews},
-    {0x0b, 0x01, {0x00, 0x00}, &sClockTowerMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, &sClockTowerEntrances},
-    {0x08, 0x01, {0x00, 0x00}, &sClockTowerFog},
-    {0x0c, 0x01, {0x00, 0x00}, &sClockTowerMinimapScales},
-    {0x0e, 0x01, {0x00, 0x00}, &sClockTowerStarCamera},
+    {LVL_OBJ_VIEW, 6, {0, 0}, &sClockTowerViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sClockTowerMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sClockTowerEntrances},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sClockTowerFog},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sClockTowerMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sClockTowerStarCamera},
 };
 
 SimpleEntry sClockTowerArea0Star7SimpleObjects[6] = {

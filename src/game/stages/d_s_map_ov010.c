@@ -1,6 +1,6 @@
-/* Stage data of level 2 (files data/stage/castle_1f/: the castle, ground floor). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 2, "Castle 1F" in the debug stage select (files
+ * data/stage/castle_1f/: the castle, ground floor). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -61,40 +61,56 @@ ObjTable sCastle1fArea1ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea1ObjSubTa
 
 ObjTable sCastle1fArea2ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea2ObjSubTables[0]};
 
-ObjSubTable sCastle1fArea3ObjSubTables[1] = {{0x0000, 0x0004, {0x00, 0x00}, &sCastle1fArea3Objects[0]}};
+ObjSubTable sCastle1fArea3ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 4, {0, 0}, &sCastle1fArea3Objects[0]},
+};
 
-ObjSubTable sCastle1fArea1ObjSubTables[1] = {{0x0000, 0x0005, {0x00, 0x00}, &sCastle1fArea1Objects[0]}};
+ObjSubTable sCastle1fArea1ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, &sCastle1fArea1Objects[0]},
+};
 
 ObjTable sCastle1fArea5ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea5ObjSubTables[0]};
 
-ObjSubTable sCastle1fArea4ObjSubTables[1] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastle1fArea4Objects[0]}};
+ObjSubTable sCastle1fArea4ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sCastle1fArea4Objects[0]},
+};
 
 ObjTable sCastle1fArea0ObjTable = {0x0002, {0x00, 0x00}, &sCastle1fArea0ObjSubTables[0]};
 
 ObjTable sCastle1fArea7ObjTable = {0x0002, {0x00, 0x00}, &sCastle1fArea7ObjSubTables[0]};
 
-ObjSubTable sCastle1fArea6ObjSubTables[1] = {{0x0000, 0x0001, {0x00, 0x00}, &sCastle1fArea6Objects[0]}};
+ObjSubTable sCastle1fArea6ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 1, {0, 0}, &sCastle1fArea6Objects[0]},
+};
 
 ObjTable sCastle1fArea4ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea4ObjSubTables[0]};
 
-ObjSubTable sCastle1fArea2ObjSubTables[1] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastle1fArea2Objects[0]}};
+ObjSubTable sCastle1fArea2ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sCastle1fArea2Objects[0]},
+};
 
 ObjTable sCastle1fObjTable = {0x0009, {0x00, 0x00}, &sCastle1fObjSubTables[0]};
 
-ObjSubTable sCastle1fArea5ObjSubTables[1] = {{0x0000, 0x0004, {0x00, 0x00}, &sCastle1fArea5Objects[0]}};
+ObjSubTable sCastle1fArea5ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 4, {0, 0}, &sCastle1fArea5Objects[0]},
+};
 
 u16 sCastle1fMinimapTiles[5] = {0x06e9, 0x0000, 0x06eb, 0x0000, 0x06ed};
 
 u16 sCastle1fMinimapScales[7] = {0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898};
 
-ObjSubTable sCastle1fArea7ObjSubTables[2] = {{0x0000, 0x0006, {0x00, 0x00}, &sCastle1fArea7Objects[0]},
-                                      {0x0005, 0x000a, {0x00, 0x00}, &sCastle1fArea7SimpleObjects[0]}};
+ObjSubTable sCastle1fArea7ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 6, {0, 0}, &sCastle1fArea7Objects[0]},
+    {LVL_OBJ_SIMPLE, 10, {0, 0}, &sCastle1fArea7SimpleObjects[0]},
+};
 
 StandardEntry sCastle1fArea6Objects[1] = {
     {0x004b, 0x047f, 0x02d5, (s16)0xf6b7, (s16)0xffff, 0x4000, 0x0000, 0x070d}};
 
-ObjSubTable sCastle1fArea0ObjSubTables[2] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastle1fArea0Objects[0]},
-                                      {0x0005, 0x0004, {0x00, 0x00}, &sCastle1fArea0SimpleObjects[0]}};
+ObjSubTable sCastle1fArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sCastle1fArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 4, {0, 0}, &sCastle1fArea0SimpleObjects[0]},
+};
 
 struct PathDef sCastle1fPaths[3] = {{0x0000, 0x000e, 0x00ff, 0x00ff, 0x00ff},
                                          {0x000e, 0x000c, 0x00ff, 0x00ff, 0x00ff},
@@ -148,15 +164,17 @@ StandardEntry sCastle1fArea5Objects[4] = {
     {0x004b, 0x01a9, 0x007d, (s16)0xfbaa, (s16)0xffff, (s16)0x8000, 0x0000, 0x070c},
     {0x00ed, (s16)0xfed4, (s16)0xff9c, (s16)0xf830, 0x0000, (s16)0x8000, 0x0000, 0x2102}};
 
-ObjSubTable sCastle1fObjSubTables[9] = {{0x0002, 0x0026, {0x00, 0x00}, &sCastle1fPathNodes[0]},
-                                      {0x0003, 0x0003, {0x00, 0x00}, &sCastle1fPaths[0]},
-                                      {0x0004, 0x000b, {0x00, 0x00}, &sCastle1fViews[0]},
-                                      {0x000b, 0x0005, {0x00, 0x00}, &sCastle1fMinimapTiles[0]},
-                                      {0x0001, 0x0013, {0x00, 0x00}, &sCastle1fEntrances[0]},
-                                      {0x0009, 0x000f, {0x00, 0x00}, &sCastle1fDoors[0]},
-                                      {0x000c, 0x0007, {0x00, 0x00}, &sCastle1fMinimapScales[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sCastle1fStarCamera[0]},
-                                      {0x000a, 0x000f, {0x00, 0x00}, &sCastle1fExits[0]}};
+ObjSubTable sCastle1fObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 38, {0, 0}, &sCastle1fPathNodes[0]},
+    {LVL_OBJ_PATH, 3, {0, 0}, &sCastle1fPaths[0]},
+    {LVL_OBJ_VIEW, 11, {0, 0}, &sCastle1fViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &sCastle1fMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 19, {0, 0}, &sCastle1fEntrances[0]},
+    {LVL_OBJ_DOOR, 15, {0, 0}, &sCastle1fDoors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 7, {0, 0}, &sCastle1fMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sCastle1fStarCamera[0]},
+    {LVL_OBJ_EXIT, 15, {0, 0}, &sCastle1fExits[0]},
+};
 
 StandardEntry sCastle1fArea1Objects[5] = {
     {0x002a, (s16)0xec14, 0x0190, (s16)0xfe3e, 0x0000, 0x4000, 0x0000, 0x0055},

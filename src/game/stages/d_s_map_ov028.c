@@ -1,6 +1,6 @@
-/* Stage data of level 20 (files data/stage/snow_kama/: the Snowman's Land igloo). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 20, "Snow Kama" in the debug stage select (files
+ * data/stage/snow_kama/: the Snowman's Land igloo). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
@@ -61,9 +61,9 @@ StandardEntry sSnowKamaArea0Star7Objects[1] = {
     {0x0014, 0x04b0, 0x0000, 0x0802, 0x0003, (s16)0xa000, 0x0000, 0xffff}};
 
 ObjSubTable sSnowKamaArea0ObjSubTables[3] = {
-    {0x00, 0x10, {0x00, 0x00}, &sSnowKamaArea0Objects[0]},
-    {0x05, 0x1e, {0x00, 0x00}, &sSnowKamaArea0SimpleObjects[0]},
-    {0xe0, 0x01, {0x00, 0x00}, &sSnowKamaArea0Star7Objects[0]},
+    {LVL_OBJ_STANDARD, 16, {0, 0}, &sSnowKamaArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 30, {0, 0}, &sSnowKamaArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowKamaArea0Star7Objects[0]},
 };
 
 BTA_File sSnowKamaArea0TexAnim = {0x005b,
@@ -97,11 +97,11 @@ const BTAMaterialRecord sSnowKamaArea0TexAnimMaterials[1] = {{0xffff,
                                                    {0x005b, 0x0000}}};
 
 ObjSubTable sSnowKamaObjSubTables[5] = {
-    {0x04, 0x01, {0x00, 0x00}, &sSnowKamaViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sSnowKamaMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sSnowKamaEntrances[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sSnowKamaStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sSnowKamaExits[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sSnowKamaViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sSnowKamaMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sSnowKamaEntrances[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sSnowKamaStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sSnowKamaExits[0]},
 };
 
 CLPS_Block64 sSnowKamaClps = {

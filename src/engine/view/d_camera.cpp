@@ -108,7 +108,7 @@ extern u8 data_0208738c;
 extern s8 gNextSublevel;
 extern s32 data_0209ee90[];
 extern u8 gNumViewObjs;
-extern u8 data_0209f20c;
+extern u8 gLevelClearScreenActive;
 extern u8 gLocalPlayerId;
 extern u8 gVsExitScreenActive;
 extern u8 gGamePaused;
@@ -431,7 +431,7 @@ int dCamera_c::Behavior()
         UpdateTargetPos();
     }
 
-    if ((u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 &&
+    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
         !(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING)) {
         if (!IsKuppaScriptRunning()) {
             if (mFlags & CAM_FLAG_FOV_BLEND)
@@ -558,8 +558,8 @@ int dCamera_c::Render()
             if (blend != 0x1000) {
                 fov += (s16)FX_MUL(0xaaa - fov, blend);
             }
-            if (data_0209f20c == 0 && gVsExitScreenActive == 0 &&
-                (u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) != 0) {
+            if (gLevelClearScreenActive == 0 && gVsExitScreenActive == 0 &&
+                (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) != 0) {
                 CalcPauseView(&target, &eye, &fov);
             }
         }
@@ -955,7 +955,7 @@ void dCamera_c::SetFlag_3()
     u32 *p = &mFlags;
     u32 v = *p | CAM_FLAG_SCRIPT_HOLD;
     *p = v;
-    ((void (*)(u32))FUN_02029a68)(v);
+    ((void (*)(u32))EndCannonViewWipe)(v);
 }
 
 /* Set the camera up when it is created (InitResources) or the player respawns
@@ -1105,7 +1105,7 @@ int dCamera_c::ChangeState(State * state)
         return 0;
     if (state != mState) {
         if (mState == &data_0209b0c8) {
-            FUN_02029a68();
+            EndCannonViewWipe();
             UpdateTargetPos();
         }
         mState = state;
@@ -1512,7 +1512,7 @@ extern long long func_0203cf94(int *a, int *b);
 extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2,
                                 Vector3 *p3);
 
-extern void FUN_02029ab0(void);
+extern void StartCannonViewWipe(void);
 extern int Sound_PlayIfNotActive(int handle, int bank, int id, short arg);
 extern void func_020070e8(dCamera_c *cam, int distTarget, int distStep, short vertTarget,
                           short vertDiv, short horzTarget, short horzDiv);
@@ -1520,11 +1520,11 @@ extern void StarDanceBoundYaw(dCamera_c *cam, short ang, int threshold);
 
 extern dActor_c *STAR_MARKERS[12];
 extern Matrix4x3 gScratchMtx;
-extern u8 data_0209f224;
+extern u8 gLastCollectedStarId;
 /* The per-player controller records, indexed by gActivePlayerSlot: the
    camera reads the turn buttons (held, pressed), the camera-input scale (mag)
    and axes (nx, ny), and the control mode. */
-extern ControllerInput data_0209f498[];
+extern ControllerInput gControllerInputs[];
 extern u8 gGameMode;
 extern int data_02086cc8[2];
 extern int data_02086d50[2];
@@ -1565,10 +1565,10 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
 
     mFlags |= CAM_FLAG_USER_TURN;
 
-    behindHeld = data_0209f498[gActivePlayerSlot].held & CAM_BUTTON_BEHIND;
+    behindHeld = gControllerInputs[gActivePlayerSlot].held & CAM_BUTTON_BEHIND;
 
     if (behindHeld != 0 || mRecentering != 0) {
-        if (data_0209f498[gActivePlayerSlot].pressed & CAM_BUTTON_BEHIND) {
+        if (gControllerInputs[gActivePlayerSlot].pressed & CAM_BUTTON_BEHIND) {
             func_02012790(0x1a);
         }
         if (behindHeld != 0) {
@@ -1597,9 +1597,9 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
             /* Here mStateTimer is the delay before a held turn button
                repeats. */
             DecIfAbove0_Short(&mStateTimer);
-            held = data_0209f498[gActivePlayerSlot].held & CAM_BUTTON_TURN;
+            held = gControllerInputs[gActivePlayerSlot].held & CAM_BUTTON_TURN;
             if (held != 0) {
-                s32 pressed = data_0209f498[gActivePlayerSlot].pressed & CAM_BUTTON_TURN;
+                s32 pressed = gControllerInputs[gActivePlayerSlot].pressed & CAM_BUTTON_TURN;
                 if (pressed != 0) {
                     mTurnButtons = pressed;
                 } else if (!(mTurnButtons & held)) {
@@ -2226,7 +2226,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
         }
         lookAtGroundY = UpdateFollowLookAt(&mTargetPos, r6, (char *)mode, r7);
         turnInput =
-            data_0209f498[gActivePlayerSlot].pressed & (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
+            gControllerInputs[gActivePlayerSlot].pressed & (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
         if (mFocusActor != 0) {
             mAngleY = Vec3_HorzAngle(&lookAt, &pos);
         } else if (mode == &data_0208733c) {
@@ -2316,7 +2316,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                             mTurningToTarget = 0;
                         } else {
                             if (mTurningToTarget == 0) {
-                                turnInput = data_0209f498[gActivePlayerSlot].held &
+                                turnInput = gControllerInputs[gActivePlayerSlot].held &
                                             (CAM_BUTTON_BEHIND | CAM_BUTTON_TURN);
                             }
                         }
@@ -2617,7 +2617,7 @@ int dCamera_c::CameraZoomState_Main() {
 
         this->lookAt = lookAtGoal;
 
-        yawInput = data_0209f498[gActivePlayerSlot].nx;
+        yawInput = gControllerInputs[gActivePlayerSlot].nx;
         this->mAngleY -= FX_MUL(yawInput, 0x200);
 
         yawDelta = (s16)(this->mAngleY - newAngle);
@@ -2635,7 +2635,7 @@ int dCamera_c::CameraZoomState_Main() {
         this->mTargetPlayer->mAngle.y += excess;
         this->mTargetAngleY += excess;
 
-        pitchInput = data_0209f498[gActivePlayerSlot].ny;
+        pitchInput = gControllerInputs[gActivePlayerSlot].ny;
         this->mAngleX += FX_MUL(pitchInput, 0x200);
 
         pitch = this->mAngleX;
@@ -2674,7 +2674,7 @@ int dCamera_c::TalkState_Main() {
             mTurningToTarget = 0;
         }
     } else {
-        s16 t1 = data_0209f498[gActivePlayerSlot].nx;
+        s16 t1 = gControllerInputs[gActivePlayerSlot].nx;
         int scaled1 = FX_MUL(t1, 0x200);
 
         mAngleY -= scaled1;
@@ -2690,7 +2690,7 @@ int dCamera_c::TalkState_Main() {
         }
 
         {
-            s16 t2 = data_0209f498[gActivePlayerSlot].ny;
+            s16 t2 = gControllerInputs[gActivePlayerSlot].ny;
             int scaled2 = FX_MUL(t2, 0x200);
             mAngleX += scaled2;
         }
@@ -2758,11 +2758,11 @@ int dCamera_c::InsideCannonState_Main() {
     int step;
     short prevTargetYaw, prevPitch;
 
-    FUN_02029ab0();
+    StartCannonViewWipe();
     this->UpdateInputScale();
 
-    if (data_0209f498[gActivePlayerSlot].mag != 0) {
-        step = (data_0209f498[gActivePlayerSlot].mode == 2) ? 0x240 : 0x200;
+    if (gControllerInputs[gActivePlayerSlot].mag != 0) {
+        step = (gControllerInputs[gActivePlayerSlot].mode == 2) ? 0x240 : 0x200;
         prevTargetYaw = this->mTargetAngleY;
         {
             int a = this->GetScaledInputX();
@@ -3145,20 +3145,20 @@ int MovePointAlongSpline(Vector3 *pos, s16 *segment, s32 *progress, CutsceneSpli
 /* Ease mInputScale toward the active player's camera-input entry: slowly
    while it is nonzero, quickly back to 0. */
 int dCamera_c::UpdateInputScale() {
-    s16 dest = data_0209f498[gActivePlayerSlot].mag;
+    s16 dest = gControllerInputs[gActivePlayerSlot].mag;
     return ApproachLinear2(this->mInputScale, dest, dest != 0 ? 0xa0 : 0x400);
 }
 
 /* The camera's horizontal input axis, scaled by mInputScale. */
 short dCamera_c::GetScaledInputX() {
-    short axis = data_0209f498[gActivePlayerSlot].nx;
+    short axis = gControllerInputs[gActivePlayerSlot].nx;
     short scale = this->mInputScale;
     return FX_MUL(axis, scale);
 }
 
 /* The camera's vertical input axis, scaled by mInputScale. */
 short dCamera_c::GetScaledInputY() {
-    short axis = data_0209f498[gActivePlayerSlot].ny;
+    short axis = gControllerInputs[gActivePlayerSlot].ny;
     short scale = this->mInputScale;
     return FX_MUL(axis, scale);
 }
@@ -3441,13 +3441,13 @@ int CutsceneDanceFlyAwayStart(dCamera_c *cam) {
         cam->mOrbitTargetYaw = Vec3_HorzAngle((const Vector3 *)p, &cam->pos);
     }
     lvl = SublevelToLevel(gCurrentSublevel);
-    if (lvl == 3 && data_0209f224 == 4) {
+    if (lvl == 3 && gLastCollectedStarId == 4) {
         StarDanceBoundYaw(cam, 0x5600, 0x800);
-    } else if (lvl == 0xb && data_0209f224 == 2) {
+    } else if (lvl == 0xb && gLastCollectedStarId == 2) {
         StarDanceBoundYaw(cam, 0, 0x800);
-    } else if (lvl == 9 && data_0209f224 == 1) {
+    } else if (lvl == 9 && gLastCollectedStarId == 1) {
         StarDanceBoundYaw(cam, 0x2000, 0x800);
-    } else if (lvl == 0xe && data_0209f224 == 3) {
+    } else if (lvl == 0xe && gLastCollectedStarId == 3) {
         StarDanceBoundYaw(cam, 0, 0x800);
     }
     return 1;
@@ -3600,9 +3600,9 @@ int CutsceneDanceCloseupStart(dCamera_c *cam) {
     dCamera_c *camera = cam;
     int lvl = SublevelToLevel(gCurrentSublevel);
 
-    if (lvl == 2 && data_0209f224 == 5) {
+    if (lvl == 2 && gLastCollectedStarId == 5) {
         StarDanceBoundYaw(camera, 0, 0x4000);
-    } else if (lvl == 8 && data_0209f224 == 1) {
+    } else if (lvl == 8 && gLastCollectedStarId == 1) {
         StarDanceBoundYaw(camera, 0x8000, 0x5000);
     }
 
@@ -3614,7 +3614,7 @@ int CutsceneDanceCloseupStart(dCamera_c *cam) {
 int CutsceneDanceCloseupFlyAbove(dCamera_c *cam) {
     short amt = 0x1800;
     int level = SublevelToLevel(gCurrentSublevel);
-    if ((level == 9 && data_0209f224 == 6) || (level == 0xd && data_0209f224 == 4))
+    if ((level == 9 && gLastCollectedStarId == 6) || (level == 0xd && gLastCollectedStarId == 4))
         amt = 0x800;
     func_020070e8(cam, 0x320000, 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
     return 1;

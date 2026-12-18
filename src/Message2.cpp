@@ -111,7 +111,7 @@ extern u8 data_0208f074[];
 extern u8 data_0208f174[];
 extern u32 gNextActorUpdateMask;
 extern u8 gGameMode;
-extern ControllerInput data_0209f498[];
+extern ControllerInput gControllerInputs[];
 extern u16 data_020a0e5a[];
 extern s32 gGlobalTimer;
 extern struct OamAttr data_ov002_0210c390;
@@ -798,7 +798,7 @@ void Message::Update() {
             data_0209d670 = 1;
             return;
         }
-        t = data_0209f498[gActivePlayerSlot].nx;
+        t = gControllerInputs[gActivePlayerSlot].nx;
         if (t > 0x80) {
             if (gMsgChoiceIndex == 0) {
                 func_02012790(0x96);
@@ -832,7 +832,7 @@ void Message::Update() {
             data_0209d670 = 1;
             return;
         }
-        t = data_0209f498[gActivePlayerSlot].ny;
+        t = gControllerInputs[gActivePlayerSlot].ny;
         if (t > 0x80) {
             if (gMsgChoiceIndex == 0) {
                 func_02012790(0x96);

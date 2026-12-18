@@ -1,6 +1,6 @@
-/* Stage data of level 31 (files data/stage/habatake/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 31, "Habatake" in the debug stage select (files
+ * data/stage/habatake/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -59,8 +59,8 @@ Area sHabatakeAreas[1] = {
 };
 
 ObjSubTable sHabatakeArea0ObjSubTables[2] = {
-    {0x00, 0x14, {0x00, 0x00}, (void *)&sHabatakeArea0Objects[0]},
-    {0x05, 0x38, {0x00, 0x00}, (void *)&sHabatakeArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 20, {0, 0}, (void *)&sHabatakeArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 56, {0, 0}, (void *)&sHabatakeArea0SimpleObjects[0]},
 };
 
 LevelRec sHabatakeLevelInfo = {(struct CLPS_Block *)&sHabatakeClps,
@@ -81,11 +81,11 @@ ViewEntry sHabatakeViews[2] = {
 };
 
 ObjSubTable sHabatakeObjSubTables[5] = {
-    {0x04, 0x02, {0x00, 0x00}, (void *)&sHabatakeViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&sHabatakeMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&sHabatakeEntrances[0]},
-    {0x0c, 0x01, {0x00, 0x00}, (void *)&sHabatakeMinimapScales},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&sHabatakeStarCamera[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, (void *)&sHabatakeViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHabatakeMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sHabatakeEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, (void *)&sHabatakeMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHabatakeStarCamera[0]},
 };
 
 StandardEntry sHabatakeArea0Objects[20] = {

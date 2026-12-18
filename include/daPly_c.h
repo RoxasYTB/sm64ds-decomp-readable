@@ -504,7 +504,7 @@ struct daPly_c : dActor_c {
        non-water ground after a water run. ChangeState clears it. */
     u8 mDetectWater; /* 0x6ec */
     /* 0x1e once func_ov002_020d2fdc has ramped mStateWork to 0x1e with input
-       flag 0x800 (data_0209f49c) held; UpdateWalkingSpeed then counts it
+       flag 0x800 (gControllerInputsHeld) held; UpdateWalkingSpeed then counts it
        down while the flag stays set, scaling walk speed by 0x1333 with accel
        0x1e000, and clears it when the flag drops. While it is nonzero,
        St_Walk_Init and St_Crouch_Init play a voice. */
@@ -514,7 +514,7 @@ struct daPly_c : dActor_c {
     u8  unk_6ee;            /* 0x6ee */
     u8 pad_6ef[0x1];
     /* Turn ramp in UpdateWalkingSpeed's walk turning (input mode byte
-       data_0209f4ac == 0, stick at least 0xa00): counts up to 0x18 while the
+       gControllerInputsTouching == 0, stick at least 0xa00): counts up to 0x18 while the
        stick is 0x1000 or more off mPrevAngle.y and drops by 2 otherwise. The
        ApproachAngle divisor is 0x10 - ramp / 2, so the longer a sharp turn is
        held, the faster the player swings round. */

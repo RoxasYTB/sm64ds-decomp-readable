@@ -1,6 +1,6 @@
-/* Stage data of level 49 (files data/stage/ex_wario/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 49, "Ex Wario Boss" in the debug stage select (files
+ * data/stage/ex_wario/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
@@ -45,7 +45,9 @@ const fx32 sExWarioArea0TexAnimScales[1] = {0x00001000};
 
 ObjTable sExWarioObjTable = {0x0006, {0x00, 0x00}, &sExWarioObjSubTables[0]};
 
-ObjSubTable sExWarioArea0ObjSubTables[1] = {{0x00, 0x12, {0x00, 0x00}, &sExWarioArea0Objects[0]}};
+ObjSubTable sExWarioArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 18, {0, 0}, &sExWarioArea0Objects[0]},
+};
 
 u8 sExWarioFog[8] = {
     0x01, 0xdd, 0xff, 0xff, 0x10, 0x27, 0xd8, 0xd6,
@@ -123,12 +125,12 @@ CLPS_Block data_ov057_0211159c = {
 };
 
 ObjSubTable sExWarioObjSubTables[6] = {
-    {0x04, 0x01, {0x00, 0x00}, &sExWarioViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sExWarioMinimapTiles[0]},
-    {0x01, 0x01, {0x00, 0x00}, &sExWarioEntrances[0]},
-    {0x08, 0x01, {0x00, 0x00}, &sExWarioFog[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sExWarioMinimapScales[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sExWarioStarCamera[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sExWarioViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExWarioMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExWarioEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sExWarioFog[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sExWarioMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sExWarioStarCamera[0]},
 };
 
 StandardEntry sExWarioArea0Objects[18] = {

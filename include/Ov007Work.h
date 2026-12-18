@@ -89,7 +89,7 @@ typedef struct Ov007Work {
     struct Ov007Touch *touch; /* 0x050 */
     struct Ov007Pad *pad;     /* 0x054 */
     /* medium confidence: the tapped slot and its target, -1 = none;
-     * FileSelect_UpdateCopy indexes data_ov007_020ccc20[selectedSlot][targetSlot] */
+     * FileSelect_UpdateCopy indexes sCopyTargetItemIds[selectedSlot][targetSlot] */
     int selectedSlot; /* 0x058 */
     int targetSlot;   /* 0x05c */
     /* FileSelect_UpdateRecordBoard passes it as MenuText_DrawRecordBoard's `alt`: the

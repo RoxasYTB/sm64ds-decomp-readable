@@ -1,6 +1,6 @@
-/* Stage data of level 8 (files data/stage/kaizoku_irie/: Jolly Roger Bay). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 8, "Kaizoku Irie" in the debug stage select (files
+ * data/stage/kaizoku_irie/: Jolly Roger Bay). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -214,26 +214,26 @@ StandardEntry sKaizokuIrieEntrances[4] = {
 };
 
 ObjSubTable sKaizokuIrieObjSubTables[8] = {
-    {0x02, 0x16, {0x00, 0x00}, (void *)&sKaizokuIriePathNodes},
-    {0x03, 0x02, {0x00, 0x00}, (void *)&sKaizokuIriePaths},
-    {0x04, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieViews},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&sKaizokuIrieEntrances},
-    {0x08, 0x02, {0x00, 0x00}, (void *)&sKaizokuIrieFog},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieStarCamera},
-    {0x0a, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieExits},
+    {LVL_OBJ_PATH_NODE, 22, {0, 0}, (void *)&sKaizokuIriePathNodes},
+    {LVL_OBJ_PATH, 2, {0, 0}, (void *)&sKaizokuIriePaths},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sKaizokuIrieViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sKaizokuIrieMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sKaizokuIrieEntrances},
+    {LVL_OBJ_FOG, 2, {0, 0}, (void *)&sKaizokuIrieFog},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sKaizokuIrieStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sKaizokuIrieExits},
 };
 
 ObjSubTable sKaizokuIrieArea0ObjSubTables[9] = {
-    {0x00, 0x6c, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Objects},
-    {0x05, 0x5c, {0x00, 0x00}, (void *)&sKaizokuIrieArea0SimpleObjects},
-    {0x20, 0x02, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star1Objects},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star2Objects},
-    {0x60, 0x02, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star3Objects},
-    {0x80, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star4Objects},
-    {0xa0, 0x02, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star5Objects},
-    {0xc0, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star6Objects},
-    {0xe0, 0x01, {0x00, 0x00}, (void *)&sKaizokuIrieArea0Star7Objects},
+    {LVL_OBJ_STANDARD, 108, {0, 0}, (void *)&sKaizokuIrieArea0Objects},
+    {LVL_OBJ_SIMPLE, 92, {0, 0}, (void *)&sKaizokuIrieArea0SimpleObjects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star1Objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star2Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star3Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sKaizokuIrieArea0Star4Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sKaizokuIrieArea0Star5Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sKaizokuIrieArea0Star6Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sKaizokuIrieArea0Star7Objects},
 };
 
 CLPS_Block128 sKaizokuIrieClps = {

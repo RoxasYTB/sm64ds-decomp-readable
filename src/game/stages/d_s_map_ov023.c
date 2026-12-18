@@ -1,6 +1,7 @@
-/* Stage data of level 15 (files data/stage/fire_mt/: the Lethal Lava Land volcano).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 15, "Fire Mt" in the debug stage select (files
+ * data/stage/fire_mt/: the Lethal Lava Land volcano). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -82,13 +83,15 @@ const fx32 sFireMtArea0TexAnimTranslations[201] = {
 
 u16 sFireMtMinimapTiles[2] = {0x0746, 0x0747};
 
-ObjSubTable sFireMtObjSubTables[7] = {{0x02, 0x19, {0x00, 0x00}, (void *)&sFireMtPathNodes},
-                                      {0x03, 0x02, {0x00, 0x00}, (void *)&sFireMtPaths},
-                                      {0x04, 0x02, {0x00, 0x00}, (void *)&sFireMtViews},
-                                      {0x0b, 0x02, {0x00, 0x00}, (void *)&sFireMtMinimapTiles},
-                                      {0x01, 0x04, {0x00, 0x00}, (void *)&sFireMtEntrances},
-                                      {0x08, 0x01, {0x00, 0x00}, (void *)&sFireMtFog},
-                                      {0x0e, 0x01, {0x00, 0x00}, (void *)&sFireMtStarCamera}};
+ObjSubTable sFireMtObjSubTables[7] = {
+    {LVL_OBJ_PATH_NODE, 25, {0, 0}, (void *)&sFireMtPathNodes},
+    {LVL_OBJ_PATH, 2, {0, 0}, (void *)&sFireMtPaths},
+    {LVL_OBJ_VIEW, 2, {0, 0}, (void *)&sFireMtViews},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, (void *)&sFireMtMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sFireMtEntrances},
+    {LVL_OBJ_FOG, 1, {0, 0}, (void *)&sFireMtFog},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sFireMtStarCamera},
+};
 
 LevelRec sFireMtLevelInfo = {(struct CLPS_Block *)&sFireMtClps,
                                 (struct ObjTable *)&sFireMtObjTable,
@@ -118,8 +121,10 @@ StandardEntry sFireMtEntrances[4] = {
     {0x0000, (s16)0xfd12, 0x0064, (s16)0xfd12, 0x0000, 0x5555, 0x0000, 0x0008},
 };
 
-ObjSubTable sFireMtArea0ObjSubTables[2] = {{0x00, 0x19, {0x00, 0x00}, (void *)&sFireMtArea0Objects},
-                                      {0x05, 0x1c, {0x00, 0x00}, (void *)&sFireMtArea0SimpleObjects}};
+ObjSubTable sFireMtArea0ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 25, {0, 0}, (void *)&sFireMtArea0Objects},
+    {LVL_OBJ_SIMPLE, 28, {0, 0}, (void *)&sFireMtArea0SimpleObjects},
+};
 
 ObjTable sFireMtArea0ObjTable = {0x0002, {0x00, 0x00}, (void *)&sFireMtArea0ObjSubTables};
 

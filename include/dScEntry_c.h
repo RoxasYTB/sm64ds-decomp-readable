@@ -96,7 +96,7 @@ struct dScEntry_c : dScene_c {
     void RenderResults();
     void UpdateResults();
     void EnterResults();
-    void func_ov075_02118a78();
+    void ArmLinkHandshake();
     void SetSteps(const StepSet *steps);
     void ChangeStepsAfterDelay(const StepSet *steps, s32 delay);
     void ChangeStepsWithFade(const StepSet *steps);
@@ -164,7 +164,7 @@ extern dScEntry_c::StepSet EntryCourseSelectSteps;
 extern dScEntry_c::StepSet EntryMatchLoadingSteps;
 extern dScEntry_c::StepSet EntryDelaySteps;
 extern dScEntry_c::StepSet EntryFadeOutSteps;
-extern dScEntry_c::StepSet data_ov075_0211d930;
+extern dScEntry_c::StepSet sEntryQuitMessageSteps;
 
 /* A touch icon's width and height, in pixels. d_s_entry.cpp defines the
  * per-language tables the sound-settings and type icons are sized from;
@@ -195,7 +195,7 @@ struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
     void QueueBg2Screen(void *);
 };
 
-/* The entry scene's one graph callback (ov075 .bss 0x0211d71c). */
+/* The entry scene's one graph callback. */
 extern dScEntry_c::graphCallback_c sEntryGraphCallback;
 
 typedef char dScEntry_c_size_must_be_0x288[sizeof(dScEntry_c) == 0x288 ? 1 : -1];

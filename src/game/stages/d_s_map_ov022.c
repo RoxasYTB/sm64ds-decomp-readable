@@ -1,6 +1,6 @@
-/* Stage data of level 14 (files data/stage/fire_land/: Lethal Lava Land). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 14, "Fire Land" in the debug stage select (files
+ * data/stage/fire_land/: Lethal Lava Land). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -178,25 +178,29 @@ StandardEntry sFireLandEntrances[4] = {
     {0x0000, (s16)0xf1f0, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xf0c4, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000}};
 
-ObjSubTable sFireLandObjSubTables[9] = {{0x0002, 0x0004, {0x00, 0x00}, &sFireLandPathNodes[0]},
-                                      {0x0003, 0x0002, {0x00, 0x00}, &sFireLandPaths[0]},
-                                      {0x0004, 0x0002, {0x00, 0x00}, &sFireLandViews[0]},
-                                      {0x000b, 0x0001, {0x00, 0x00}, &sFireLandMinimapTiles[0]},
-                                      {0x0001, 0x0004, {0x00, 0x00}, &sFireLandEntrances[0]},
-                                      {0x0006, 0x0002, {0x00, 0x00}, &sFireLandTeleportSources[0]},
-                                      {0x0007, 0x0002, {0x00, 0x00}, &sFireLandTeleportDests[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sFireLandStarCamera[0]},
-                                      {0x000a, 0x0001, {0x00, 0x00}, &sFireLandExits[0]}};
+ObjSubTable sFireLandObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 4, {0, 0}, &sFireLandPathNodes[0]},
+    {LVL_OBJ_PATH, 2, {0, 0}, &sFireLandPaths[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &sFireLandViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sFireLandMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sFireLandEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sFireLandTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sFireLandTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sFireLandStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sFireLandExits[0]},
+};
 
-ObjSubTable sFireLandArea0ObjSubTables[9] = {{0x0000, 0x005d, {0x00, 0x00}, &sFireLandArea0Objects[0]},
-                                      {0x0005, 0x006a, {0x00, 0x00}, &sFireLandArea0SimpleObjects[0]},
-                                      {0x0060, 0x0001, {0x00, 0x00}, &sFireLandArea0Star3Objects[0]},
-                                      {0x00a0, 0x0001, {0x00, 0x00}, &sFireLandArea0Star5Objects[0]},
-                                      {0x00a5, 0x0001, {0x00, 0x00}, &sFireLandArea0Star5SimpleObjects[0]},
-                                      {0x00c0, 0x0001, {0x00, 0x00}, &sFireLandArea0Star6Objects[0]},
-                                      {0x00c5, 0x0001, {0x00, 0x00}, &sFireLandArea0Star6SimpleObjects[0]},
-                                      {0x00e0, 0x0001, {0x00, 0x00}, &sFireLandArea0Star7Objects[0]},
-                                      {0x00e5, 0x0007, {0x00, 0x00}, &sFireLandArea0Star7SimpleObjects[0]}};
+ObjSubTable sFireLandArea0ObjSubTables[9] = {
+    {LVL_OBJ_STANDARD, 93, {0, 0}, &sFireLandArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 106, {0, 0}, &sFireLandArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sFireLandArea0Star5SimpleObjects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sFireLandArea0Star6SimpleObjects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sFireLandArea0Star7Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 7, {0, 0}, &sFireLandArea0Star7SimpleObjects[0]},
+};
 
 SimpleEntry sFireLandArea0SimpleObjects[106] = {
     {0xe225, (s16)0xe570, 0x0024, 0x0ed8},      {0xe225, (s16)0xe606, 0x00ba, 0x11c6},

@@ -1,6 +1,7 @@
-/* Stage data of level 9 (files data/stage/kaizoku_ship/: the Jolly Roger Bay ship).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 9, "Kaizoku Ship" in the debug stage select (files
+ * data/stage/kaizoku_ship/: the Jolly Roger Bay ship). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
@@ -65,8 +66,8 @@ FogEntry sKaizokuShipFog[2] = {
 };
 
 ObjSubTable sKaizokuShipArea0ObjSubTables[2] = {
-    {0x00, 0x03, {0x00, 0x00}, &sKaizokuShipArea0Objects[0]},
-    {0x05, 0x09, {0x00, 0x00}, &sKaizokuShipArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 3, {0, 0}, &sKaizokuShipArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 9, {0, 0}, &sKaizokuShipArea0SimpleObjects[0]},
 };
 
 BTA_File sObjKsWaterTexAnim = {
@@ -109,11 +110,11 @@ CLPS_Block sObjKsWaterClps = {
 };
 
 ObjSubTable sKaizokuShipObjSubTables[5] = {
-    {0x04, 0x01, {0x00, 0x00}, &sKaizokuShipViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sKaizokuShipMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sKaizokuShipEntrances[0]},
-    {0x08, 0x02, {0x00, 0x00}, &sKaizokuShipFog[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sKaizokuShipStarCamera[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sKaizokuShipViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKaizokuShipMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKaizokuShipEntrances[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &sKaizokuShipFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sKaizokuShipStarCamera[0]},
 };
 
 StandardEntry sKaizokuShipArea0Objects[3] = {

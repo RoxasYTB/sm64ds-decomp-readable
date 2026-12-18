@@ -1,6 +1,6 @@
-/* Stage data of level 13 (files data/stage/cave/: Hazy Maze Cave). The level record
- * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
- * its actors use. */
+/* Stage data of level 13, "Cave" in the debug stage select (files data/stage/cave/:
+ * Hazy Maze Cave). The level record dScStage_c loads, its object tables (level-wide,
+ * per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -103,7 +103,7 @@ struct PathDef sCavePaths[1] = {
 ObjTable sCaveArea3ObjTable = {0x0002, {0x00, 0x00}, (void *)&sCaveArea3ObjSubTables};
 
 ObjSubTable sCaveArea4ObjSubTables[1] = {
-    {0x00, 0x01, {0x00, 0x00}, (void *)&sCaveArea4Objects},
+    {LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sCaveArea4Objects},
 };
 
 ObjTable sCaveArea1ObjTable = {0x0003, {0x00, 0x00}, (void *)&sCaveArea1ObjSubTables};
@@ -115,7 +115,7 @@ ObjTable sCaveArea2ObjTable = {0x0002, {0x00, 0x00}, (void *)&sCaveArea2ObjSubTa
 ObjTable sCaveObjTable = {0x0009, {0x00, 0x00}, (void *)&sCaveObjSubTables};
 
 ObjSubTable sCaveArea7ObjSubTables[1] = {
-    {0x00, 0x01, {0x00, 0x00}, (void *)&sCaveArea7Objects},
+    {LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sCaveArea7Objects},
 };
 
 FogEntry sCaveFog[1] = {
@@ -155,8 +155,8 @@ StandardEntry sCaveArea6Objects[1] = {
 };
 
 ObjSubTable sCaveArea6ObjSubTables[2] = {
-    {0x00, 0x01, {0x00, 0x00}, (void *)&sCaveArea6Objects},
-    {0x05, 0x01, {0x00, 0x00}, (void *)&sCaveArea6SimpleObjects},
+    {LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sCaveArea6Objects},
+    {LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sCaveArea6SimpleObjects},
 };
 
 StandardEntry sCaveArea4Objects[1] = {
@@ -164,8 +164,8 @@ StandardEntry sCaveArea4Objects[1] = {
 };
 
 ObjSubTable sCaveArea2ObjSubTables[2] = {
-    {0x00, 0x1e, {0x00, 0x00}, (void *)&sCaveArea2Objects},
-    {0x05, 0x0d, {0x00, 0x00}, (void *)&sCaveArea2SimpleObjects},
+    {LVL_OBJ_STANDARD, 30, {0, 0}, (void *)&sCaveArea2Objects},
+    {LVL_OBJ_SIMPLE, 13, {0, 0}, (void *)&sCaveArea2SimpleObjects},
 };
 
 StandardEntry sCaveArea7Objects[1] = {
@@ -173,14 +173,14 @@ StandardEntry sCaveArea7Objects[1] = {
 };
 
 ObjSubTable sCaveArea3ObjSubTables[2] = {
-    {0x00, 0x0a, {0x00, 0x00}, (void *)&sCaveArea3Objects},
-    {0x05, 0x0d, {0x00, 0x00}, (void *)&sCaveArea3SimpleObjects},
+    {LVL_OBJ_STANDARD, 10, {0, 0}, (void *)&sCaveArea3Objects},
+    {LVL_OBJ_SIMPLE, 13, {0, 0}, (void *)&sCaveArea3SimpleObjects},
 };
 
 ObjSubTable sCaveArea1ObjSubTables[3] = {
-    {0x00, 0x21, {0x00, 0x00}, (void *)&sCaveArea1Objects},
-    {0x05, 0x0a, {0x00, 0x00}, (void *)&sCaveArea1SimpleObjects},
-    {0x40, 0x01, {0x00, 0x00}, (void *)&sCaveArea1Star2Objects},
+    {LVL_OBJ_STANDARD, 33, {0, 0}, (void *)&sCaveArea1Objects},
+    {LVL_OBJ_SIMPLE, 10, {0, 0}, (void *)&sCaveArea1SimpleObjects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sCaveArea1Star2Objects},
 };
 
 BTA_File sCaveArea2TexAnim = {0x00b5,
@@ -322,38 +322,38 @@ StandardEntry sCaveArea5Star1Objects[3] = {
 };
 
 ObjSubTable sCaveArea0ObjSubTables[8] = {
-    {0x00, 0x0a, {0x00, 0x00}, (void *)&sCaveArea0Objects},
-    {0x05, 0x05, {0x00, 0x00}, (void *)&sCaveArea0SimpleObjects},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star2Objects},
-    {0x60, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star3Objects},
-    {0x80, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star4Objects},
-    {0xa0, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star5Objects},
-    {0xc0, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star6Objects},
-    {0xe0, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star7Objects},
+    {LVL_OBJ_STANDARD, 10, {0, 0}, (void *)&sCaveArea0Objects},
+    {LVL_OBJ_SIMPLE, 5, {0, 0}, (void *)&sCaveArea0SimpleObjects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea0Star2Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea0Star3Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea0Star4Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea0Star5Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea0Star6Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea0Star7Objects},
 };
 
 ObjSubTable sCaveObjSubTables[9] = {
-    {0x02, 0x31, {0x00, 0x00}, (void *)&sCavePathNodes},
-    {0x03, 0x01, {0x00, 0x00}, (void *)&sCavePaths},
-    {0x04, 0x01, {0x00, 0x00}, (void *)&sCaveViews},
-    {0x0b, 0x02, {0x00, 0x00}, (void *)&sCaveMinimapTiles},
-    {0x01, 0x05, {0x00, 0x00}, (void *)&sCaveEntrances},
-    {0x08, 0x01, {0x00, 0x00}, (void *)&sCaveFog},
-    {0x09, 0x0c, {0x00, 0x00}, (void *)&sCaveDoors},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&sCaveStarCamera},
-    {0x0a, 0x01, {0x00, 0x00}, (void *)&sCaveExits},
+    {LVL_OBJ_PATH_NODE, 49, {0, 0}, (void *)&sCavePathNodes},
+    {LVL_OBJ_PATH, 1, {0, 0}, (void *)&sCavePaths},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sCaveViews},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, (void *)&sCaveMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&sCaveEntrances},
+    {LVL_OBJ_FOG, 1, {0, 0}, (void *)&sCaveFog},
+    {LVL_OBJ_DOOR, 12, {0, 0}, (void *)&sCaveDoors},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sCaveStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sCaveExits},
 };
 
 ObjSubTable sCaveArea5ObjSubTables[9] = {
-    {0x00, 0x0e, {0x00, 0x00}, (void *)&sCaveArea5Objects},
-    {0x05, 0x18, {0x00, 0x00}, (void *)&sCaveArea5SimpleObjects},
-    {0x20, 0x03, {0x00, 0x00}, (void *)&sCaveArea5Star1Objects},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star2Objects},
-    {0x60, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star3Objects},
-    {0x80, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star4Objects},
-    {0xa0, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star5Objects},
-    {0xc0, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star6Objects},
-    {0xe0, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star7Objects},
+    {LVL_OBJ_STANDARD, 14, {0, 0}, (void *)&sCaveArea5Objects},
+    {LVL_OBJ_SIMPLE, 24, {0, 0}, (void *)&sCaveArea5SimpleObjects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sCaveArea5Star1Objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea5Star2Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea5Star3Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea5Star4Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea5Star5Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea5Star6Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sCaveArea5Star7Objects},
 };
 
 SimpleEntry sCaveArea1SimpleObjects[10] = {

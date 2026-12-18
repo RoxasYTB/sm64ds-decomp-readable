@@ -1,6 +1,6 @@
-/* Stage data of level 16 (files data/stage/desert_land/: Shifting Sand Land). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 16, "Desert Land" in the debug stage select (files
+ * data/stage/desert_land/: Shifting Sand Land). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -335,26 +335,30 @@ StandardEntry sDesertLandEntrances[4] = {
     {0x0000, 0x01c2, 0x0025, 0x1964, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, 0x02bc, 0x0025, 0x19c8, 0x0000, 0x4000, 0x0000, 0x0008}};
 
-ObjSubTable sDesertLandObjSubTables[9] = {{0x0002, 0x0060, {0x00, 0x00}, &sDesertLandPathNodes[0]},
-                                      {0x0003, 0x002f, {0x00, 0x00}, &sDesertLandPaths[0]},
-                                      {0x0004, 0x0003, {0x00, 0x00}, &sDesertLandViews[0]},
-                                      {0x000b, 0x0001, {0x00, 0x00}, &sDesertLandMinimapTiles[0]},
-                                      {0x0001, 0x0004, {0x00, 0x00}, &sDesertLandEntrances[0]},
-                                      {0x0006, 0x0002, {0x00, 0x00}, &sDesertLandTeleportSources[0]},
-                                      {0x0007, 0x0002, {0x00, 0x00}, &sDesertLandTeleportDests[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sDesertLandStarCamera[0]},
-                                      {0x000a, 0x0002, {0x00, 0x00}, &sDesertLandExits[0]}};
+ObjSubTable sDesertLandObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 96, {0, 0}, &sDesertLandPathNodes[0]},
+    {LVL_OBJ_PATH, 47, {0, 0}, &sDesertLandPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sDesertLandViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sDesertLandMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sDesertLandEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sDesertLandTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sDesertLandTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sDesertLandStarCamera[0]},
+    {LVL_OBJ_EXIT, 2, {0, 0}, &sDesertLandExits[0]},
+};
 
-ObjSubTable sDesertLandArea0ObjSubTables[10] = {{0x0000, 0x0032, {0x00, 0x00}, &sDesertLandArea0Objects[0]},
-                                       {0x0005, 0x001a, {0x00, 0x00}, &sDesertLandArea0SimpleObjects[0]},
-                                       {0x0020, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star1Objects[0]},
-                                       {0x0025, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star1SimpleObjects[0]},
-                                       {0x0040, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star2Objects[0]},
-                                       {0x0060, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star3Objects[0]},
-                                       {0x0065, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star3SimpleObjects[0]},
-                                       {0x0080, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star4Objects[0]},
-                                       {0x00c0, 0x0001, {0x00, 0x00}, &sDesertLandArea0Star6Objects[0]},
-                                       {0x00e0, 0x0002, {0x00, 0x00}, &sDesertLandArea0Star7Objects[0]}};
+ObjSubTable sDesertLandArea0ObjSubTables[10] = {
+    {LVL_OBJ_STANDARD, 50, {0, 0}, &sDesertLandArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 26, {0, 0}, &sDesertLandArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sDesertLandArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sDesertLandArea0Star3SimpleObjects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sDesertLandArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, &sDesertLandArea0Star7Objects[0]},
+};
 
 SimpleEntry sDesertLandArea0SimpleObjects[26] = {{0x0e3f, 0x1676, 0x028a, 0x0c80},
                                        {0xe226, 0x0cb2, 0x0000, (s16)0xed7c},

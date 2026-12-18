@@ -6,9 +6,9 @@
 /* One of dScene_c's ten direct children (see the census in dScene_c.h) --
  * the title screen.
  *
- * BASE. dScene_c, confirmed by the RTTI edge (dScTitle_c ov003:0x020b1498
- * -> dScene_c arm9:0x020914d4, kind "si") and independently by the vtable:
- * _ZTV10dScTitle_c (0x020b1650, ov003) is 18 slots, matching dScene_c's own
+ * BASE. dScene_c, confirmed by the RTTI edge (dScTitle_c
+ * -> dScene_c, kind "si") and independently by the vtable:
+ * _ZTV10dScTitle_c is 18 slots, matching dScene_c's own
  * 18, and dScTitle_c overrides exactly the same seven dScene_c gives every
  * other direct child -- 0, 3, 6, 9, 12, 16, 17 (rtti_vtables.py --own
  * dScTitle_c). No new virtual is added.
@@ -34,9 +34,9 @@
  * VTABLE ORDER follows dScene_c's (unchanged slot indices; dScTitle_c adds
  * no new virtual). The destructor pair is at slots 16/17, same convention as
  * dScEntry_c and every other fBase_c-family class (dScene_c.h/dScEntry_c.h),
- * confirmed here too: 0x020ad660 (D1) writes _ZTV10dScTitle_c then
+ * confirmed here too: D1 writes _ZTV10dScTitle_c then
  * tail-calls into dScene_c's/dBase_c's vptr writes before fBase_c::~fBase_c;
- * 0x020ad69c (D0) does the same then calls
+ * D0 does the same then calls
  * Memory::Deallocate(this, GAME_HEAP_PTR) -- dScTitle_c declares no
  * operator delete of its own, so this finds dScene_c's inline copy on its
  * immediate base, same as dScEntry_c.
@@ -51,7 +51,7 @@ struct dScTitle_c : dScene_c {
     /* Declared first and DEFINED INLINE, both deliberately -- the same form
        dScene_c.h and dBase_c.h use one and two levels up. Inline-in-class is
        the only source form that makes mwccarm emit D1 before D0, and the
-       cartridge puts D1 at 0x020ad660 below D0 at 0x020ad69c; out of line it
+       cartridge puts D1 below D0; out of line it
        emits D2, D0, D1 plus a D2 the ROM never carried. An inline virtual
        cannot be the key function, so InitResources (the first DECLARED
        non-inline virtual) is -- and defining it in the class TU is what emits

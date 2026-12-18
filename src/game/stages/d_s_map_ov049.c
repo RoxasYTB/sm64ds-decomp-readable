@@ -1,6 +1,7 @@
-/* Stage data of level 41 (files data/stage/test_map_b/: a second unused test stage).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 41, "Onimasu Test Map" in the debug stage select (files
+ * data/stage/test_map_b/: a second unused test stage). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -21,7 +22,9 @@ extern StandardEntry sTestMapBEntrances[4];
 extern StandardEntry sTestMapBArea0Objects[10];
 extern PathNode sTestMapBPathNodes[64];
 
-ObjSubTable sTestMapBArea0ObjSubTables[1] = {{0x00, 0x0a, {0x00, 0x00}, &sTestMapBArea0Objects[0]}};
+ObjSubTable sTestMapBArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 10, {0, 0}, &sTestMapBArea0Objects[0]},
+};
 
 ObjTable sTestMapBObjTable = {0x0003, {0x00, 0x00}, &sTestMapBObjSubTables[0]};
 
@@ -31,9 +34,9 @@ Area sTestMapBAreas[1] = {
     {(struct ObjTable *)&sTestMapBArea0ObjTable, 0, (s8)0xff, {0x00, 0x00, 0x00}}};
 
 ObjSubTable sTestMapBObjSubTables[3] = {
-    {0x02, 0x40, {0x00, 0x00}, &sTestMapBPathNodes[0]},
-    {0x03, 0x0a, {0x00, 0x00}, &sTestMapBPaths[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sTestMapBEntrances[0]},
+    {LVL_OBJ_PATH_NODE, 64, {0, 0}, &sTestMapBPathNodes[0]},
+    {LVL_OBJ_PATH, 10, {0, 0}, &sTestMapBPaths[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sTestMapBEntrances[0]},
 };
 
 LevelRec sTestMapBLevelInfo = {(struct CLPS_Block *)&sTestMapBClps,

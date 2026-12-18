@@ -1,6 +1,7 @@
-/* Stage data of level 26 (files data/stage/tibi_deka_in/: inside Tiny-Huge Island).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 26, "Tibi Deka In" in the debug stage select (files
+ * data/stage/tibi_deka_in/: inside Tiny-Huge Island). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -37,9 +38,9 @@ StandardEntry sTibiDekaInArea0Star5Objects[1] = {
 };
 
 ObjSubTable sTibiDekaInArea0ObjSubTables[3] = {
-    {0, 6, {0, 0}, &sTibiDekaInArea0Objects},
-    {5, 24, {0, 0}, &sTibiDekaInArea0SimpleObjects},
-    {0xa0, 1, {0, 0}, &sTibiDekaInArea0Star5Objects},
+    {LVL_OBJ_STANDARD, 6, {0, 0}, &sTibiDekaInArea0Objects},
+    {LVL_OBJ_SIMPLE, 24, {0, 0}, &sTibiDekaInArea0SimpleObjects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaInArea0Star5Objects},
 };
 
 LevelRec sTibiDekaInLevelInfo = {
@@ -57,10 +58,13 @@ LevelRec sTibiDekaInLevelInfo = {
 };
 
 ObjSubTable sTibiDekaInObjSubTables[7] = {
-    {4, 1, {0, 0}, &sTibiDekaInViews},  {11, 2, {0, 0}, &sTibiDekaInMinimapTiles},
-    {1, 5, {0, 0}, &sTibiDekaInEntrances},  {8, 1, {0, 0}, &sTibiDekaInFog},
-    {12, 2, {0, 0}, &sTibiDekaInMinimapScales}, {14, 1, {0, 0}, &sTibiDekaInStarCamera},
-    {10, 1, {0, 0}, &sTibiDekaInExits},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sTibiDekaInViews},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, &sTibiDekaInMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sTibiDekaInEntrances},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sTibiDekaInFog},
+    {LVL_OBJ_MINIMAP_SCALE, 2, {0, 0}, &sTibiDekaInMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sTibiDekaInStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sTibiDekaInExits},
 };
 
 StandardEntry sTibiDekaInEntrances[5] = {

@@ -1,28 +1,28 @@
-sVs3MinimapTiles kind:data(any) addr:0x021111c0
-sVs3StarCamera kind:data(any) addr:0x021111c4
-sVs3ObjTable kind:data(any) addr:0x021111c8
-sVs3Area0ObjTable kind:data(any) addr:0x021111d0
-sVs3Fog kind:data(any) addr:0x021111d8
-sVs3Areas kind:data(any) addr:0x021111e0
-sVs3LevelInfo kind:data(any) addr:0x021111ec ambiguous
+sPeachSliderMinimapTiles kind:data(any) addr:0x021111c0
+sPeachSliderStarCamera kind:data(any) addr:0x021111c4
+sPeachSliderObjTable kind:data(any) addr:0x021111c8
+sPeachSliderArea0ObjTable kind:data(any) addr:0x021111d0
+sPeachSliderFog kind:data(any) addr:0x021111d8
+sPeachSliderAreas kind:data(any) addr:0x021111e0
+sPeachSliderLevelInfo kind:data(any) addr:0x021111ec ambiguous
 data_ov037_021111fc kind:data(any) addr:0x021111fc ambiguous
 data_ov037_02111204 kind:data(any) addr:0x02111204 ambiguous
-sVs3Area0ObjSubTables kind:data(any) addr:0x02111208
+sPeachSliderArea0ObjSubTables kind:data(any) addr:0x02111208
 data_ov037_02111210 kind:data(any) addr:0x02111210 ambiguous
 data_ov037_02111218 kind:data(any) addr:0x02111218 ambiguous
-sVs3ObjSubTables kind:data(any) addr:0x02111228
+sPeachSliderObjSubTables kind:data(any) addr:0x02111228
 data_ov037_02111244 kind:data(any) addr:0x02111244 ambiguous
-sVs3Views kind:data(any) addr:0x02111250
-sVs3Entrances kind:data(any) addr:0x02111298
+sPeachSliderViews kind:data(any) addr:0x02111250
+sPeachSliderEntrances kind:data(any) addr:0x02111298
 data_ov037_021112b0 kind:data(any) addr:0x021112b0 ambiguous
-sVs3Clps kind:data(any) addr:0x021112e8
-sVs3Area0Star1Objects kind:data(any) addr:0x02111348
+sPeachSliderClps kind:data(any) addr:0x021112e8
+sPeachSliderArea0Star1Objects kind:data(any) addr:0x02111348
 data_ov037_021113ac kind:data(any) addr:0x021113ac ambiguous
 data_ov037_021113b0 kind:data(any) addr:0x021113b0 ambiguous
 data_ov037_021113d0 kind:data(any) addr:0x021113d0 ambiguous
-sVs3Area0Star2SimpleObjects kind:data(any) addr:0x021113d8
+sPeachSliderArea0Star2SimpleObjects kind:data(any) addr:0x021113d8
 data_ov037_02111438 kind:data(any) addr:0x02111438 ambiguous
-sVs3Area0Star2Objects kind:data(any) addr:0x021114b0
+sPeachSliderArea0Star2Objects kind:data(any) addr:0x021114b0
 data_ov037_0211150c kind:data(any) addr:0x0211150c ambiguous
 data_ov037_02111520 kind:data(any) addr:0x02111520 ambiguous
 data_ov037_0211153c kind:data(any) addr:0x0211153c ambiguous
@@ -30,7 +30,7 @@ data_ov037_02111548 kind:data(any) addr:0x02111548 ambiguous
 data_ov037_0211155c kind:data(any) addr:0x0211155c ambiguous
 data_ov037_02111560 kind:data(any) addr:0x02111560 ambiguous
 data_ov037_0211159c kind:data(any) addr:0x0211159c ambiguous
-sVs3Area0Star1SimpleObjects kind:data(any) addr:0x021115a0
+sPeachSliderArea0Star1SimpleObjects kind:data(any) addr:0x021115a0
 data_ov037_021115bc kind:data(any) addr:0x021115bc ambiguous
 data_ov037_021115e0 kind:data(any) addr:0x021115e0 ambiguous
 data_ov037_021115e4 kind:data(any) addr:0x021115e4 ambiguous

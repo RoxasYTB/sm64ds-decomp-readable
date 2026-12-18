@@ -1,6 +1,7 @@
-/* Stage data of level 24 (files data/stage/tibi_deka_d/: Tiny-Huge Island, huge side).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 24, "Tibi Deka D" in the debug stage select (files
+ * data/stage/tibi_deka_d/: Tiny-Huge Island, huge side). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -170,24 +171,24 @@ StandardEntry sTibiDekaDArea0Star3Objects[3] = {
 };
 
 ObjSubTable sTibiDekaDArea0ObjSubTables[7] = {
-    {0x00, 0x31, {0x00, 0x00}, &sTibiDekaDArea0Objects[0]},
-    {0x05, 0x20, {0x00, 0x00}, &sTibiDekaDArea0SimpleObjects[0]},
-    {0x60, 0x03, {0x00, 0x00}, &sTibiDekaDArea0Star3Objects[0]},
-    {0x80, 0x01, {0x00, 0x00}, &sTibiDekaDArea0Star4Objects[0]},
-    {0xa0, 0x01, {0x00, 0x00}, &sTibiDekaDArea0Star5Objects[0]},
-    {0xc0, 0x01, {0x00, 0x00}, &sTibiDekaDArea0Star6Objects[0]},
-    {0xe0, 0x01, {0x00, 0x00}, &sTibiDekaDArea0Star7Objects[0]},
+    {LVL_OBJ_STANDARD, 49, {0, 0}, &sTibiDekaDArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 32, {0, 0}, &sTibiDekaDArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 3, {0, 0}, &sTibiDekaDArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaDArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaDArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaDArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaDArea0Star7Objects[0]},
 };
 
 ObjSubTable sTibiDekaDObjSubTables[8] = {
-    {0x02, 0x1b, {0x00, 0x00}, &sTibiDekaDPathNodes[0]},
-    {0x03, 0x04, {0x00, 0x00}, &sTibiDekaDPaths[0]},
-    {0x04, 0x09, {0x00, 0x00}, &sTibiDekaDViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sTibiDekaDMinimapTiles[0]},
-    {0x01, 0x08, {0x00, 0x00}, &sTibiDekaDEntrances[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sTibiDekaDMinimapScales[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sTibiDekaDStarCamera[0]},
-    {0x0a, 0x05, {0x00, 0x00}, &sTibiDekaDExits[0]},
+    {LVL_OBJ_PATH_NODE, 27, {0, 0}, &sTibiDekaDPathNodes[0]},
+    {LVL_OBJ_PATH, 4, {0, 0}, &sTibiDekaDPaths[0]},
+    {LVL_OBJ_VIEW, 9, {0, 0}, &sTibiDekaDViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sTibiDekaDMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 8, {0, 0}, &sTibiDekaDEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sTibiDekaDMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sTibiDekaDStarCamera[0]},
+    {LVL_OBJ_EXIT, 5, {0, 0}, &sTibiDekaDExits[0]},
 };
 
 ExitEntry sTibiDekaDExits[5] = {

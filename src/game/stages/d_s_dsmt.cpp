@@ -1,12 +1,12 @@
 //cpp
-/* dScDSMT_c -- the DS Multi-Play ("DS MulTi") scene, ov007: the host side of
- * single-card download play. It brings the engines up, registers a
- * graphCallback_c with the graph, pumps the session state machine every
- * frame, answers the client's command codes (sound mode, backlight,
- * erase/copy save files, minigame records) and leaves for a save file, the
- * minigame overlays or the minigame menu when the session ends.
+/* dScDSMT_c -- the main menu scene, ov007. It brings the engines up,
+ * registers a graphCallback_c with the graph, starts the touch-screen menu
+ * module (Menu_*) and pumps it every frame, answers its command codes (sound
+ * mode, backlight, erase/copy save files, music, minigame records) and leaves
+ * when the menu returns: save file A, B or C, the VS scene (overlays 100 and
+ * 102), the minigame menu, or back to scene 1.
  *
- * 20 functions, .text 0x020cc028..0x020ccb54, one TU: the seven dScene_c
+ * 20 functions, one TU: the seven dScene_c
  * slots it overrides (0, 3, 6, 9, 12, 16, 17 -- the class adds no new
  * virtual), two slots of the nested dScDSMT_c::graphCallback_c, four small
  * free helpers (DSMT_GetFileBuffer, DSMT_SetFileBuffers, DSMT_SetPendingMusic
@@ -90,7 +90,7 @@ void StartMinigameMenu(u8 returnToRecRoom);
 
 /* The download-play table, and the menu hooks InitResources hands it with. */
 extern Ov007BootArgs data_0209b340;
-extern Ov007MenuHooks data_ov007_02103290;
+extern Ov007MenuHooks sDsmtMenuHooks;
 
 /* Factory: the registry's spawn entry point. */
 dScDSMT_c *dScDSMT_c_classInit(void) {
@@ -98,7 +98,7 @@ dScDSMT_c *dScDSMT_c_classInit(void) {
 }
 
 /* The menu hooks. InitResources hands StartMenu the table at
- * data_ov007_02103290, which holds them in Ov007MenuHooks order: alloc,
+ * sDsmtMenuHooks, which holds them in Ov007MenuHooks order: alloc,
  * free, query, fileLoad, fileRelease, callback.
  *
  * Heap thunks onto the game heap; `bx ip` sibcalls. */
@@ -234,8 +234,8 @@ s32 dScDSMT_c::InitResources() {
     dScene_c::SetFaders(&fader);
     gFrameStep = 1;
     GX::DisableAllBanks();
-    data_ov007_02103260 = -1;
-    data_ov007_02103290.StartMenu(&data_0209b340);
+    sPendingMusicId = -1;
+    sDsmtMenuHooks.StartMenu(&data_0209b340);
     Menu_Update(0, 0, 0, 0, 0);
     Sound::LoadInitialGroup(2);
     return 1;
@@ -257,9 +257,9 @@ s32 dScDSMT_c::CleanupResources() {
 s32 dScDSMT_c::Behavior() {
     int result;
 
-    if (data_ov007_02103260 >= 0 && DecIfAbove0_Short(&gPendingMusicDelay) == 0) {
-        Sound::LoadAndSetMusic_Layer1(data_ov007_02103260);
-        data_ov007_02103260 = -1;
+    if (sPendingMusicId >= 0 && DecIfAbove0_Short(&gPendingMusicDelay) == 0) {
+        Sound::LoadAndSetMusic_Layer1(sPendingMusicId);
+        sPendingMusicId = -1;
     }
 
     {
@@ -347,10 +347,10 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
 
 /* Arm the deferred music change Behavior commits. Declines if one is pending. */
 int DSMT_SetPendingMusic(int musicId, unsigned int delayFrames) {
-    if (data_ov007_02103260 >= 0) {
+    if (sPendingMusicId >= 0) {
         return 0;
     }
-    data_ov007_02103260 = musicId;
+    sPendingMusicId = musicId;
     gPendingMusicDelay = delayFrames;
     Sound::StopLoadedMusic_Layer1(delayFrames);
     return 1;
@@ -380,13 +380,13 @@ FileSaveData *DSMT_GetFileBuffer(int slot) {
 extern "C" {
 /* Behavior consumes a nonnegative pending music ID after the delay; -1 is idle.
  * Keep the configured identity while its shared declaration is reserved. */
-int data_ov007_02103260 = -1;
+int sPendingMusicId = -1;
 BaseSpawnInfo<dScDSMT_c> g_profile_DSMT = {dScDSMT_c_classInit, 1, 3};
 
 /* The menu's memory and file hooks plus its command callback, in
  * Ov007MenuHooks order. InitResources hands the record to
  * StartMenu, which installs the six entries. */
-Ov007MenuHooks data_ov007_02103290 = {
+Ov007MenuHooks sDsmtMenuHooks = {
     (int)DSMT_MenuAlloc,    (int)DSMT_MenuFree,        (int)DSMT_MenuMaxAllocSize,
     (int)DSMT_MenuLoadFile, (int)DSMT_MenuReleaseFile, (int (*)(int))DSMT_MenuCallback,
 };
@@ -395,36 +395,36 @@ Ov007MenuHooks data_ov007_02103290 = {
 extern unsigned short gPendingMusicDelay;
 }
 
-/* Animation-index bytes, ROM order, one array from 0x020ccb54 up to
- * data_ov007_020ccb7c. ItemNode_Create reaches a row only through that
+/* Animation-index bytes, ROM order, one array that runs up to
+ * sItemNodeSprites. ItemNode_Create reaches a row only through that
  * table's animIndices word. */
-extern "C" const u8 data_ov007_020ccb54[40] = {
+extern "C" const u8 sItemNodeAnimIndices[40] = {
     0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     4, 0, 0, 0, 2, 0, 0, 0, 0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 0, 0,
 };
 
 /* One row per menu item: the sprite bank, the node's animation count and the
  * index bytes above that select entries in that bank. */
-extern "C" const Ov007NodeSprites data_ov007_020ccb7c[9] = {
-    {5, 1, {0}, data_ov007_020ccb54},      {0, 10, {0}, &data_ov007_020ccb54[28]},
-    {0, 1, {0}, &data_ov007_020ccb54[20]}, {3, 1, {0}, &data_ov007_020ccb54[16]},
-    {3, 1, {0}, &data_ov007_020ccb54[8]},  {3, 1, {0}, &data_ov007_020ccb54[24]},
-    {3, 1, {0}, &data_ov007_020ccb54[16]}, {4, 1, {0}, &data_ov007_020ccb54[4]},
-    {0, 1, {0}, &data_ov007_020ccb54[12]},
+extern "C" const Ov007NodeSprites sItemNodeSprites[9] = {
+    {5, 1, {0}, sItemNodeAnimIndices},      {0, 10, {0}, &sItemNodeAnimIndices[28]},
+    {0, 1, {0}, &sItemNodeAnimIndices[20]}, {3, 1, {0}, &sItemNodeAnimIndices[16]},
+    {3, 1, {0}, &sItemNodeAnimIndices[8]},  {3, 1, {0}, &sItemNodeAnimIndices[24]},
+    {3, 1, {0}, &sItemNodeAnimIndices[16]}, {4, 1, {0}, &sItemNodeAnimIndices[4]},
+    {0, 1, {0}, &sItemNodeAnimIndices[12]},
 };
 
 /* The nine item placement rows ItemNode_Create hands
  * Item_Create: kind, home position and slide distance. */
-extern "C" const Ov007ItemLayout data_ov007_020ccbc4[9] = {
+extern "C" const Ov007ItemLayout sItemNodeLayouts[9] = {
     {1, 12, 176, 0, 64}, {1, 128, 164, 0, 64}, {1, 232, 11, 0, -32},
     {5, 33, 93, 0, 0},   {5, 162, 61, 0, 0},   {5, 230, 78, 0, 0},
     {5, 213, 67, 0, 0},  {7, 14, 40, 0, -256}, {9, 128, 136, 0, 100},
 };
 
 /* Menu selection table: [selected slot * 3 + target slot] -> item id. */
-extern "C" const int data_ov007_020ccc20[9] = {
+extern "C" const int sCopyTargetItemIds[9] = {
     0, 11, 12, 13, 0, 14, 15, 16, 0,
 };
 
 /* BG map palette index for the unselected (0) and selected (1) mode. */
-extern "C" const u8 data_ov007_020ccc44[4] = {3, 4, 0, 0};
+extern "C" const u8 sSettingsRowPalettes[4] = {3, 4, 0, 0};

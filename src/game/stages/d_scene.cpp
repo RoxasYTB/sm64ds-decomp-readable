@@ -2,10 +2,10 @@
 /* The scene base class: lifecycle, transitions and graphics setup for every
  * playable level and minigame scene.
  *
- * _ZTS8dScene_c 0x020914b0. _ZTI8dScene_c 0x020914d4, base word _ZTI8dBase_c
- * (fBase_c -> dBase_c -> dScene_c). _ZTV8dScene_c 0x02092680. The destructor is the key
- * function: D1 at 0x0202e140, D0 at 0x0202e170, both inline through the
- * vtable. 21 functions, .text 0x0202e140..0x0202ec9c, in reverse ROM order.
+ * _ZTS8dScene_c. _ZTI8dScene_c, base word _ZTI8dBase_c
+ * (fBase_c -> dBase_c -> dScene_c). _ZTV8dScene_c. The destructor is the key
+ * function: D1, D0, both inline through the
+ * vtable. 21 functions, in reverse ROM order.
  */
 
 // leftovers:

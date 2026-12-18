@@ -1,6 +1,6 @@
-/* Stage data of level 5 (files data/stage/castle_2f/: the castle upper floors). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 5, "Castle 2F" in the debug stage select (files
+ * data/stage/castle_2f/: the castle upper floors). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -61,7 +61,9 @@ SimpleEntry sCastle2fArea1SimpleObjects[2] = {
     {0xe63c, (s16)0xfcc8, 0x05d8, (s16)0xfd81},
 };
 
-ObjSubTable sCastle2fArea3ObjSubTables[1] = {{0x00, 0x10, {0x00, 0x00}, (void *)&sCastle2fArea3Objects}};
+ObjSubTable sCastle2fArea3ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 16, {0, 0}, (void *)&sCastle2fArea3Objects},
+};
 
 ExitEntry sCastle2fExits[12] = {
     {(s16)0xedb5, 0x05c3, (s16)0xe3d1, 0x0000, 0x0000, {0x18, 0x00, 0x07, 0xff}},
@@ -125,15 +127,17 @@ StandardEntry sCastle2fArea3Objects[16] = {
 
 ObjTable sCastle2fArea2ObjTable = {0x0001, {0x00, 0x00}, (void *)&sCastle2fArea2ObjSubTables};
 
-ObjSubTable sCastle2fObjSubTables[9] = {{0x02, 0x4c, {0x00, 0x00}, (void *)&sCastle2fPathNodes},
-                                      {0x03, 0x08, {0x00, 0x00}, (void *)&sCastle2fPaths},
-                                      {0x04, 0x0f, {0x00, 0x00}, (void *)&sCastle2fViews},
-                                      {0x0b, 0x06, {0x00, 0x00}, (void *)&sCastle2fMinimapTiles},
-                                      {0x01, 0x0f, {0x00, 0x00}, (void *)&sCastle2fEntrances},
-                                      {0x09, 0x08, {0x00, 0x00}, (void *)&sCastle2fDoors},
-                                      {0x0c, 0x06, {0x00, 0x00}, (void *)&sCastle2fMinimapScales},
-                                      {0x0e, 0x01, {0x00, 0x00}, (void *)&sCastle2fStarCamera},
-                                      {0x0a, 0x0c, {0x00, 0x00}, (void *)&sCastle2fExits}};
+ObjSubTable sCastle2fObjSubTables[9] = {
+    {LVL_OBJ_PATH_NODE, 76, {0, 0}, (void *)&sCastle2fPathNodes},
+    {LVL_OBJ_PATH, 8, {0, 0}, (void *)&sCastle2fPaths},
+    {LVL_OBJ_VIEW, 15, {0, 0}, (void *)&sCastle2fViews},
+    {LVL_OBJ_MINIMAP_TILE, 6, {0, 0}, (void *)&sCastle2fMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 15, {0, 0}, (void *)&sCastle2fEntrances},
+    {LVL_OBJ_DOOR, 8, {0, 0}, (void *)&sCastle2fDoors},
+    {LVL_OBJ_MINIMAP_SCALE, 6, {0, 0}, (void *)&sCastle2fMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sCastle2fStarCamera},
+    {LVL_OBJ_EXIT, 12, {0, 0}, (void *)&sCastle2fExits},
+};
 
 ObjTable sCastle2fArea3ObjTable = {0x0001, {0x00, 0x00}, (void *)&sCastle2fArea3ObjSubTables};
 
@@ -194,11 +198,15 @@ StandardEntry sCastle2fArea2Objects[4] = {
     {0x00ed, (s16)0xe570, 0x04fb, (s16)0xf894, 0x0000, 0x4000, 0x0000, 0x2400},
 };
 
-ObjSubTable sCastle2fArea6ObjSubTables[1] = {{0x05, 0x01, {0x00, 0x00}, (void *)&sCastle2fArea6SimpleObjects}};
+ObjSubTable sCastle2fArea6ObjSubTables[1] = {
+    {LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sCastle2fArea6SimpleObjects},
+};
 
 ObjTable sCastle2fArea1ObjTable = {0x0002, {0x00, 0x00}, (void *)&sCastle2fArea1ObjSubTables};
 
-ObjSubTable sCastle2fArea5ObjSubTables[1] = {{0x05, 0x01, {0x00, 0x00}, (void *)&sCastle2fArea5SimpleObjects}};
+ObjSubTable sCastle2fArea5ObjSubTables[1] = {
+    {LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sCastle2fArea5SimpleObjects},
+};
 
 StandardEntry sCastle2fArea4Objects[7] = {
     {0x00a9, (s16)0xff38, 0x09f6, 0x0bb8, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -210,10 +218,14 @@ StandardEntry sCastle2fArea4Objects[7] = {
     {0x00ed, (s16)0xff38, 0x0898, 0x0384, 0x0000, 0x0000, 0x0000, 0x2506},
 };
 
-ObjSubTable sCastle2fArea2ObjSubTables[1] = {{0x00, 0x04, {0x00, 0x00}, (void *)&sCastle2fArea2Objects}};
+ObjSubTable sCastle2fArea2ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&sCastle2fArea2Objects},
+};
 
-ObjSubTable sCastle2fArea1ObjSubTables[2] = {{0x00, 0x0b, {0x00, 0x00}, (void *)&sCastle2fArea1Objects},
-                                      {0x05, 0x02, {0x00, 0x00}, (void *)&sCastle2fArea1SimpleObjects}};
+ObjSubTable sCastle2fArea1ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 11, {0, 0}, (void *)&sCastle2fArea1Objects},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sCastle2fArea1SimpleObjects},
+};
 
 SimpleEntry sCastle2fArea6SimpleObjects[1] = {
     {0x0a3d, 0x1db6, 0x05c3, (s16)0xf768},
@@ -239,8 +251,10 @@ ViewEntry sCastle2fViews[15] = {
 
 ObjTable sCastle2fObjTable = {0x0009, {0x00, 0x00}, (void *)&sCastle2fObjSubTables};
 
-ObjSubTable sCastle2fArea4ObjSubTables[2] = {{0x00, 0x07, {0x00, 0x00}, (void *)&sCastle2fArea4Objects},
-                                      {0x05, 0x02, {0x00, 0x00}, (void *)&sCastle2fArea4SimpleObjects}};
+ObjSubTable sCastle2fArea4ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 7, {0, 0}, (void *)&sCastle2fArea4Objects},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sCastle2fArea4SimpleObjects},
+};
 
 u16 sCastle2fMinimapTiles[6] = {0x06f4, 0x06f5, 0x06f6, 0x06f7, 0x06f8, 0x06f9};
 

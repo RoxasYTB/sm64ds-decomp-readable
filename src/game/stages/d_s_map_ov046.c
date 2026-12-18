@@ -1,6 +1,7 @@
-/* Stage data of level 38 (files data/stage/koopa2_boss/: the Bowser in the Fire Sea
- * fight). The level record dScStage_c loads, its object tables (level-wide, per area,
- * per star) and the blocks its actors use. */
+/* Stage data of level 38, "Koopa2 Boss" in the debug stage select (files
+ * data/stage/koopa2_boss/: the Bowser in the Fire Sea fight). The level record
+ * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
+ * its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
@@ -42,7 +43,9 @@ char sKoopa2BossArea0TexAnimMaterialName[] = "yogan";
 
 ObjTable sKoopa2BossObjTable = {0x0004, {0x00, 0x00}, &sKoopa2BossObjSubTables[0]};
 
-ObjSubTable sKoopa2BossArea0ObjSubTables[1] = {{0x00, 0x0b, {0x00, 0x00}, &sKoopa2BossArea0Objects[0]}};
+ObjSubTable sKoopa2BossArea0ObjSubTables[1] = {
+    {LVL_OBJ_STANDARD, 11, {0, 0}, &sKoopa2BossArea0Objects[0]},
+};
 
 ObjTable sKoopa2BossArea0ObjTable = {0x0001, {0x00, 0x00}, &sKoopa2BossArea0ObjSubTables[0]};
 
@@ -94,10 +97,10 @@ CLPS_Block sKoopa2BossClps = {
 };
 
 ObjSubTable sKoopa2BossObjSubTables[4] = {
-    {0x04, 0x01, {0x00, 0x00}, &sKoopa2BossViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sKoopa2BossMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sKoopa2BossEntrances[0]},
-    {0x08, 0x01, {0x00, 0x00}, &sKoopa2BossFog[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sKoopa2BossViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKoopa2BossMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKoopa2BossEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sKoopa2BossFog[0]},
 };
 
 CLPS_Block sKpa2BgClps = {

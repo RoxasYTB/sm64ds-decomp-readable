@@ -1,6 +1,7 @@
-/* Stage data of level 34 (files data/stage/rainbow_mario/: Wing Mario Over the
- * Rainbow). The level record dScStage_c loads, its object tables (level-wide, per
- * area, per star) and the blocks its actors use. */
+/* Stage data of level 34, "Rainbow Mario" in the debug stage select (files
+ * data/stage/rainbow_mario/: Wing Mario Over the Rainbow). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -44,8 +45,8 @@ ExitEntry sRainbowMarioExits[1] = {
     {0x0000, (s16)0xe2b4, 0x1f40, (s16)0xc000, 0x0000, {0x01, 0x0a, 0xff, 0x00}}};
 
 ObjSubTable sRainbowMarioArea0ObjSubTables[2] = {
-    {0x00, 0x1c, {0x00, 0x00}, &sRainbowMarioArea0Objects[0]},
-    {0x05, 0x24, {0x00, 0x00}, &sRainbowMarioArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 28, {0, 0}, &sRainbowMarioArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 36, {0, 0}, &sRainbowMarioArea0SimpleObjects[0]},
 };
 
 LevelRec sRainbowMarioLevelInfo = {(struct CLPS_Block *)&sRainbowMarioClps,
@@ -61,12 +62,12 @@ LevelRec sRainbowMarioLevelInfo = {(struct CLPS_Block *)&sRainbowMarioClps,
                                 0x0000002f};
 
 ObjSubTable sRainbowMarioObjSubTables[6] = {
-    {0x04, 0x01, {0x00, 0x00}, &sRainbowMarioViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sRainbowMarioMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sRainbowMarioEntrances[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sRainbowMarioMinimapScales[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sRainbowMarioStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sRainbowMarioExits[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sRainbowMarioViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sRainbowMarioMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sRainbowMarioEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sRainbowMarioMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sRainbowMarioStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sRainbowMarioExits[0]},
 };
 
 StandardEntry sRainbowMarioEntrances[4] = {

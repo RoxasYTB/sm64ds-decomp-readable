@@ -1,6 +1,6 @@
-/* Stage data of level 7 (files data/stage/battan_king_map/: Whomp's Fortress). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 7, "Battan King Map" in the debug stage select (files
+ * data/stage/battan_king_map/: Whomp's Fortress). The level record dScStage_c loads,
+ * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -289,12 +289,12 @@ StandardEntry sBattanKingMapArea0Star3Objects[3] = {
 };
 
 ObjSubTable sBattanKingMapObjSubTables[6] = {
-    {0x04, 0x07, {0x00, 0x00}, (void *)&sBattanKingMapViews},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&sBattanKingMapMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&sBattanKingMapEntrances},
-    {0x06, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapTeleportSources},
-    {0x07, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapTeleportDests},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&sBattanKingMapStarCamera},
+    {LVL_OBJ_VIEW, 7, {0, 0}, (void *)&sBattanKingMapViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sBattanKingMapMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sBattanKingMapEntrances},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&sBattanKingMapTeleportSources},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&sBattanKingMapTeleportDests},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sBattanKingMapStarCamera},
 };
 
 StandardEntry sBattanKingMapEntrances[4] = {
@@ -322,22 +322,22 @@ ViewEntry sBattanKingMapViews[7] = {
 };
 
 ObjSubTable sBattanKingMapArea0ObjSubTables[16] = {
-    {0x00, 0x5c, {0x00, 0x00}, (void *)&sBattanKingMapArea0Objects},
-    {0x05, 0x56, {0x00, 0x00}, (void *)&sBattanKingMapArea0SimpleObjects},
-    {0x20, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star1Objects},
-    {0x25, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star1SimpleObjects},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star2Objects},
-    {0x45, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star2SimpleObjects},
-    {0x60, 0x03, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star3Objects},
-    {0x65, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star3SimpleObjects},
-    {0x80, 0x04, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star4Objects},
-    {0x85, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star4SimpleObjects},
-    {0xa0, 0x03, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star5Objects},
-    {0xa5, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star5SimpleObjects},
-    {0xc0, 0x03, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star6Objects},
-    {0xc5, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star6SimpleObjects},
-    {0xe0, 0x03, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star7Objects},
-    {0xe5, 0x02, {0x00, 0x00}, (void *)&sBattanKingMapArea0Star7SimpleObjects},
+    {LVL_OBJ_STANDARD, 92, {0, 0}, (void *)&sBattanKingMapArea0Objects},
+    {LVL_OBJ_SIMPLE, 86, {0, 0}, (void *)&sBattanKingMapArea0SimpleObjects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sBattanKingMapArea0Star1Objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star1SimpleObjects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sBattanKingMapArea0Star2Objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star2SimpleObjects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star3Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star3SimpleObjects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&sBattanKingMapArea0Star4Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star4SimpleObjects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star5Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star5SimpleObjects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star6Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star6SimpleObjects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sBattanKingMapArea0Star7Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sBattanKingMapArea0Star7SimpleObjects},
 };
 
 CLPS_Block320 sBattanKingMapClps = {

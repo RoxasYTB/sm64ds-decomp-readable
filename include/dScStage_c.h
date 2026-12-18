@@ -135,8 +135,8 @@ struct dScStage_c : dScene_c {
 
 /* The stage's one graph-callback object, sStageGraphCallback.
 
-   RTTI names the class: _ZTIN10dScStage_c15graphCallback_cE at 0x02092164 and
-   _ZTSN10dScStage_c15graphCallback_cE at 0x02092198, with the vtable between
+   RTTI names the class: _ZTIN10dScStage_c15graphCallback_cE and
+   _ZTSN10dScStage_c15graphCallback_cE, with the vtable between
    them. The static initializer in d_s_stage_methods.cpp writes the base vptr
    and then this vtable. The matrix and the four affine words stay zero there;
    UpdateMinimap fills them. */

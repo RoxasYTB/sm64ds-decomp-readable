@@ -107,7 +107,7 @@ extern int func_0203d024(struct Vector3*, struct Vector3*);
 }
 
 extern "C" void DeathTable_ClearBit(int);
-extern "C" void FUN_0202a130(void);
+extern "C" void ShowVsNewStarBanner(void);
 
 extern void UnloadSilverStarAndNumber(void);
 extern "C" {
@@ -1937,7 +1937,7 @@ void daStar_c::AddStarMarker()
             if (gNumVsStarsCollected == 0)
                 return;
         }
-        FUN_0202a130();
+        ShowVsNewStarBanner();
         return;
     }
 }

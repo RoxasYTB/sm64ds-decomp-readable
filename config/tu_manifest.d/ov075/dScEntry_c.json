@@ -356,14 +356,14 @@
   "reconstruction_followup": "The gap contained 60 loose helpers, not 69 (nine upper functions already promoted). Two absorbed here; 58 remain. The next helper 021165b0 overlaps PR #3947. Mesh helpers are a separate dEntObj embedded object. Historical proof records retain their original ranges.",
   "data": [
     {
-      "symbol": "data_ov075_0211c6e8",
+      "symbol": "sScoreRowStartX",
       "address": "0x0211c6e8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "left x of the first player row, indexed by 4 - players in the joined-player layout RenderVsPlayers draws"
     },
     {
-      "symbol": "data_ov075_0211c6ec",
+      "symbol": "sVsCourseSublevels",
       "address": "0x0211c6ec",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -384,14 +384,14 @@
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c720",
+      "symbol": "sLeftArrowSprite",
       "address": "0x211c720",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c730",
+      "symbol": "sRightArrowSprite",
       "address": "0x211c730",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -459,7 +459,7 @@
       "address_point_bias": 8
     },
     {
-      "symbol": "data_ov075_0211c954",
+      "symbol": "sCharacterIconSprites",
       "address": "0x211c954",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -491,7 +491,7 @@
       "size": "0x20"
     },
     {
-      "symbol": "data_ov075_0211cb64",
+      "symbol": "sChoiceIconSprites",
       "address": "0x211cb64",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -1946,7 +1946,7 @@
       "source": "0x0211c418",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8d0",
+      "symbol": "sUpdateStepDelayStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8d0"
@@ -1966,7 +1966,7 @@
       "source": "0x0211c420",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c700",
+      "symbol": "sEnterStepFadeOutStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c700"
@@ -1976,7 +1976,7 @@
       "source": "0x0211c424",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c750",
+      "symbol": "sUpdateStepFadeOutStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c750"
@@ -1986,7 +1986,7 @@
       "source": "0x0211c428",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d888",
+      "symbol": "sEntryRecruitSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d888"
@@ -1996,7 +1996,7 @@
       "source": "0x0211c42c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c850",
+      "symbol": "sEnterRecruitStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c850"
@@ -2006,7 +2006,7 @@
       "source": "0x0211c430",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c828",
+      "symbol": "sUpdateRecruitStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c828"
@@ -2016,7 +2016,7 @@
       "source": "0x0211c434",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8c8",
+      "symbol": "sRenderRecruitTextStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8c8"
@@ -2026,7 +2026,7 @@
       "source": "0x0211c438",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d8a0",
+      "symbol": "sEntrySoloConfirmSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d8a0"
@@ -2036,7 +2036,7 @@
       "source": "0x0211c43c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c6f8",
+      "symbol": "sEnterSoloConfirmStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c6f8"
@@ -2046,7 +2046,7 @@
       "source": "0x0211c440",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7d8",
+      "symbol": "sUpdateSoloConfirmStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7d8"
@@ -2056,7 +2056,7 @@
       "source": "0x0211c444",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d8d0",
+      "symbol": "sEntrySessionStartSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d8d0"
@@ -2066,7 +2066,7 @@
       "source": "0x0211c448",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8c0",
+      "symbol": "sEnterSessionStartStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8c0"
@@ -2076,7 +2076,7 @@
       "source": "0x0211c44c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8d8",
+      "symbol": "sUpdateSessionStartStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8d8"
@@ -2086,7 +2086,7 @@
       "source": "0x0211c450",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c718",
+      "symbol": "sRenderWaitingTextStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c718"
@@ -2096,7 +2096,7 @@
       "source": "0x0211c454",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d900",
+      "symbol": "sEntrySoloStartSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d900"
@@ -2106,7 +2106,7 @@
       "source": "0x0211c458",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7b0",
+      "symbol": "sEnterSoloStartStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7b0"
@@ -2116,7 +2116,7 @@
       "source": "0x0211c45c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8b8",
+      "symbol": "sUpdateSoloStartStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8b8"
@@ -2126,7 +2126,7 @@
       "source": "0x0211c460",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d918",
+      "symbol": "sEntryPlayerSyncSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d918"
@@ -2136,7 +2136,7 @@
       "source": "0x0211c464",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c878",
+      "symbol": "sEnterPlayerSyncStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c878"
@@ -2146,7 +2146,7 @@
       "source": "0x0211c468",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c760",
+      "symbol": "sUpdatePlayerSyncStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c760"
@@ -2156,7 +2156,7 @@
       "source": "0x0211c46c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c780",
+      "symbol": "sRenderWaitingTextStep2",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c780"
@@ -2176,7 +2176,7 @@
       "source": "0x0211c474",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c810",
+      "symbol": "sEnterPlayerSelectIntroStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c810"
@@ -2186,7 +2186,7 @@
       "source": "0x0211c478",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7e8",
+      "symbol": "sUpdatePlayerSelectIntroStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7e8"
@@ -2206,7 +2206,7 @@
       "source": "0x0211c480",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c768",
+      "symbol": "sEnterCourseSelectStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c768"
@@ -2216,7 +2216,7 @@
       "source": "0x0211c484",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c898",
+      "symbol": "sUpdateCourseSelectStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c898"
@@ -2226,7 +2226,7 @@
       "source": "0x0211c488",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c738",
+      "symbol": "sRenderCourseSelectTitleStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c738"
@@ -2246,7 +2246,7 @@
       "source": "0x0211c490",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8a8",
+      "symbol": "sEnterMatchLoadingStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8a8"
@@ -2256,7 +2256,7 @@
       "source": "0x0211c494",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c840",
+      "symbol": "sUpdateMatchLoadingStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c840"
@@ -2266,7 +2266,7 @@
       "source": "0x0211c498",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d7c8",
+      "symbol": "sEntryArmLinkHandshakeSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d7c8"
@@ -2276,7 +2276,7 @@
       "source": "0x0211c49c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7b8",
+      "symbol": "sArmLinkHandshakeStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7b8"
@@ -2286,7 +2286,7 @@
       "source": "0x0211c4a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d7e0",
+      "symbol": "sEntryResultsSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d7e0"
@@ -2296,7 +2296,7 @@
       "source": "0x0211c4a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c728",
+      "symbol": "sEnterResultsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c728"
@@ -2306,7 +2306,7 @@
       "source": "0x0211c4a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c830",
+      "symbol": "sUpdateResultsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c830"
@@ -2316,7 +2316,7 @@
       "source": "0x0211c4ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c860",
+      "symbol": "sRenderResultsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c860"
@@ -2326,7 +2326,7 @@
       "source": "0x0211c4b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d810",
+      "symbol": "sEntryRematchPromptSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d810"
@@ -2336,7 +2336,7 @@
       "source": "0x0211c4b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c818",
+      "symbol": "sEnterRematchPromptStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c818"
@@ -2346,7 +2346,7 @@
       "source": "0x0211c4b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c770",
+      "symbol": "sUpdateRematchPromptStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c770"
@@ -2356,7 +2356,7 @@
       "source": "0x0211c4bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c888",
+      "symbol": "sRenderWinCountsStep2",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c888"
@@ -2366,7 +2366,7 @@
       "source": "0x0211c4c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d870",
+      "symbol": "sEntryRematchSyncSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d870"
@@ -2376,7 +2376,7 @@
       "source": "0x0211c4c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c858",
+      "symbol": "sEnterRematchSyncStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c858"
@@ -2386,7 +2386,7 @@
       "source": "0x0211c4c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c808",
+      "symbol": "sUpdateRematchSyncStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c808"
@@ -2396,7 +2396,7 @@
       "source": "0x0211c4cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c798",
+      "symbol": "sRenderWinCountsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c798"
@@ -2406,7 +2406,7 @@
       "source": "0x0211c4d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d8b8",
+      "symbol": "sEntryQuitConfirmSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d8b8"
@@ -2416,7 +2416,7 @@
       "source": "0x0211c4d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7a8",
+      "symbol": "sEnterQuitConfirmStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7a8"
@@ -2426,7 +2426,7 @@
       "source": "0x0211c4d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7c8",
+      "symbol": "sUpdateQuitConfirmStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7c8"
@@ -2436,7 +2436,7 @@
       "source": "0x0211c4dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d8e8",
+      "symbol": "sEntryQuitSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d8e8"
@@ -2446,7 +2446,7 @@
       "source": "0x0211c4e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7f0",
+      "symbol": "sEnterQuitStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7f0"
@@ -2456,7 +2456,7 @@
       "source": "0x0211c4e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c748",
+      "symbol": "sUpdateQuitStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c748"
@@ -2466,7 +2466,7 @@
       "source": "0x0211c4e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d930",
+      "symbol": "sEntryQuitMessageSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d930"
@@ -2476,7 +2476,7 @@
       "source": "0x0211c4ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c8a0",
+      "symbol": "sEnterQuitMessageStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c8a0"
@@ -2486,7 +2486,7 @@
       "source": "0x0211c4f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d798",
+      "symbol": "sEntryControlSettingsSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d798"
@@ -2496,7 +2496,7 @@
       "source": "0x0211c4f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c758",
+      "symbol": "sEnterControlSettingsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c758"
@@ -2506,7 +2506,7 @@
       "source": "0x0211c4f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c740",
+      "symbol": "sUpdateControlSettingsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c740"
@@ -2516,7 +2516,7 @@
       "source": "0x0211c4fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c7a0",
+      "symbol": "sRenderControlSettingsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c7a0"
@@ -2526,7 +2526,7 @@
       "source": "0x0211c500",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d7f8",
+      "symbol": "sEntrySoundSettingsSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d7f8"
@@ -2536,7 +2536,7 @@
       "source": "0x0211c504",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c868",
+      "symbol": "sEnterSoundSettingsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c868"
@@ -2546,7 +2546,7 @@
       "source": "0x0211c508",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c800",
+      "symbol": "sUpdateSoundSettingsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c800"
@@ -2556,7 +2556,7 @@
       "source": "0x0211c50c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c838",
+      "symbol": "sRenderSoundSettingsStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c838"
@@ -2566,7 +2566,7 @@
       "source": "0x0211c510",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d828",
+      "symbol": "sEntrySettingsSyncSteps",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d828"
@@ -2576,7 +2576,7 @@
       "source": "0x0211c514",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c848",
+      "symbol": "sEnterSettingsSyncStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c848"
@@ -2586,7 +2586,7 @@
       "source": "0x0211c518",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c820",
+      "symbol": "sUpdateSettingsSyncStep",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211c820"
@@ -3788,7 +3788,7 @@
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d798",
+      "symbol": "sEntryControlSettingsSteps",
       "address": "0x0211d798",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
@@ -3802,35 +3802,35 @@
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d7c8",
+      "symbol": "sEntryArmLinkHandshakeSteps",
       "address": "0x0211d7c8",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d7e0",
+      "symbol": "sEntryResultsSteps",
       "address": "0x0211d7e0",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d7f8",
+      "symbol": "sEntrySoundSettingsSteps",
       "address": "0x0211d7f8",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d810",
+      "symbol": "sEntryRematchPromptSteps",
       "address": "0x0211d810",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d828",
+      "symbol": "sEntrySettingsSyncSteps",
       "address": "0x0211d828",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
@@ -3851,63 +3851,63 @@
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d870",
+      "symbol": "sEntryRematchSyncSteps",
       "address": "0x0211d870",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d888",
+      "symbol": "sEntryRecruitSteps",
       "address": "0x0211d888",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d8a0",
+      "symbol": "sEntrySoloConfirmSteps",
       "address": "0x0211d8a0",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d8b8",
+      "symbol": "sEntryQuitConfirmSteps",
       "address": "0x0211d8b8",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d8d0",
+      "symbol": "sEntrySessionStartSteps",
       "address": "0x0211d8d0",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d8e8",
+      "symbol": "sEntryQuitSteps",
       "address": "0x0211d8e8",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d900",
+      "symbol": "sEntrySoloStartSteps",
       "address": "0x0211d900",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d918",
+      "symbol": "sEntryPlayerSyncSteps",
       "address": "0x0211d918",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
       "evidence": "step set copied from pointer-to-member literals by the static initializer"
     },
     {
-      "symbol": "data_ov075_0211d930",
+      "symbol": "sEntryQuitMessageSteps",
       "address": "0x0211d930",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",

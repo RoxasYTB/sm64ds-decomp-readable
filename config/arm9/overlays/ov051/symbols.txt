@@ -1,7 +1,7 @@
-sVs2Area0TexAnimRotations kind:data(any) addr:0x021111a0
-sVs2Area0TexAnimScales kind:data(any) addr:0x021111a4
-sVs2Area0TexAnimMaterials kind:data(any) addr:0x021111a8
-sVs2Area0TexAnimTranslations kind:data(any) addr:0x021111c4
+sVsIslandArea0TexAnimRotations kind:data(any) addr:0x021111a0
+sVsIslandArea0TexAnimScales kind:data(any) addr:0x021111a4
+sVsIslandArea0TexAnimMaterials kind:data(any) addr:0x021111a8
+sVsIslandArea0TexAnimTranslations kind:data(any) addr:0x021111c4
 data_ov051_021111ec kind:data(any) addr:0x021111ec ambiguous
 data_ov051_021111fc kind:data(any) addr:0x021111fc ambiguous
 data_ov051_02111204 kind:data(any) addr:0x02111204 ambiguous
@@ -14,47 +14,47 @@ data_ov051_021113ac kind:data(any) addr:0x021113ac ambiguous
 data_ov051_021113b0 kind:data(any) addr:0x021113b0 ambiguous
 data_ov051_021113d0 kind:data(any) addr:0x021113d0 ambiguous
 data_ov051_02111438 kind:data(any) addr:0x02111438 ambiguous
-sVs2MinimapScales kind:data(any) addr:0x021114a0
-sVs2MinimapTiles kind:data(any) addr:0x021114a4
-sVs2StarCamera kind:data(any) addr:0x021114a8
-sVs2Paths kind:data(any) addr:0x021114ac
-sVs2Area0ObjTable kind:data(any) addr:0x021114b4
-sVs2ObjTable kind:data(any) addr:0x021114bc
-sVs2Area0TexAnimMaterialName kind:data(any) addr:0x021114c4
-sVs2Areas kind:data(any) addr:0x021114d0
-sVs2Area0TexAnim kind:data(any) addr:0x021114dc
-sVs2PathNodes kind:data(any) addr:0x021114f4
-sVs2LevelInfo kind:data(any) addr:0x0211150c ambiguous
+sVsIslandMinimapScales kind:data(any) addr:0x021114a0
+sVsIslandMinimapTiles kind:data(any) addr:0x021114a4
+sVsIslandStarCamera kind:data(any) addr:0x021114a8
+sVsIslandPaths kind:data(any) addr:0x021114ac
+sVsIslandArea0ObjTable kind:data(any) addr:0x021114b4
+sVsIslandObjTable kind:data(any) addr:0x021114bc
+sVsIslandArea0TexAnimMaterialName kind:data(any) addr:0x021114c4
+sVsIslandAreas kind:data(any) addr:0x021114d0
+sVsIslandArea0TexAnim kind:data(any) addr:0x021114dc
+sVsIslandPathNodes kind:data(any) addr:0x021114f4
+sVsIslandLevelInfo kind:data(any) addr:0x0211150c ambiguous
 data_ov051_02111520 kind:data(any) addr:0x02111520 ambiguous
-sVs2Area0ObjSubTables kind:data(any) addr:0x02111528
+sVsIslandArea0ObjSubTables kind:data(any) addr:0x02111528
 data_ov051_0211153c kind:data(any) addr:0x0211153c ambiguous
 data_ov051_02111548 kind:data(any) addr:0x02111548 ambiguous
-sVs2ObjSubTables kind:data(any) addr:0x02111550
+sVsIslandObjSubTables kind:data(any) addr:0x02111550
 data_ov051_0211155c kind:data(any) addr:0x0211155c ambiguous
 data_ov051_02111560 kind:data(any) addr:0x02111560 ambiguous
-sVs2Views kind:data(any) addr:0x02111588
+sVsIslandViews kind:data(any) addr:0x02111588
 data_ov051_0211159c kind:data(any) addr:0x0211159c ambiguous
 data_ov051_021115bc kind:data(any) addr:0x021115bc ambiguous
-sVs2Entrances kind:data(any) addr:0x021115c0
+sVsIslandEntrances kind:data(any) addr:0x021115c0
 data_ov051_021115e0 kind:data(any) addr:0x021115e0 ambiguous
 data_ov051_021115e4 kind:data(any) addr:0x021115e4 ambiguous
 data_ov051_021115f4 kind:data(any) addr:0x021115f4 ambiguous
-sVs2Area0Objects kind:data(any) addr:0x02111600
+sVsIslandArea0Objects kind:data(any) addr:0x02111600
 data_ov051_02111624 kind:data(any) addr:0x02111624 ambiguous
 data_ov051_02111640 kind:data(any) addr:0x02111640 ambiguous
-sVs2Clps kind:data(any) addr:0x02111650
+sVsIslandClps kind:data(any) addr:0x02111650
 data_ov051_02111660 kind:data(any) addr:0x02111660 ambiguous
 data_ov051_02111680 kind:data(any) addr:0x02111680 ambiguous
 data_ov051_021116a0 kind:data(any) addr:0x021116a0 ambiguous
-sVs2Area0Star2Objects kind:data(any) addr:0x021116b0
+sVsIslandArea0Star2Objects kind:data(any) addr:0x021116b0
 data_ov051_021116c0 kind:data(any) addr:0x021116c0 ambiguous
 data_ov051_021116e0 kind:data(any) addr:0x021116e0 ambiguous
 data_ov051_02111700 kind:data(any) addr:0x02111700 ambiguous
-sVs2Area0Star1SimpleObjects kind:data(any) addr:0x02111720
+sVsIslandArea0Star1SimpleObjects kind:data(any) addr:0x02111720
 data_ov051_02111740 kind:data(any) addr:0x02111740 ambiguous
 data_ov051_02111760 kind:data(any) addr:0x02111760 ambiguous
 data_ov051_02111768 kind:data(any) addr:0x02111768 ambiguous
-sVs2Area0Star2SimpleObjects kind:data(any) addr:0x02111798
-sVs2Area0Star1Objects kind:data(any) addr:0x02111828
+sVsIslandArea0Star2SimpleObjects kind:data(any) addr:0x02111798
+sVsIslandArea0Star1Objects kind:data(any) addr:0x02111828
 data_ov051_02111834 kind:data(any) addr:0x02111834 ambiguous
 data_ov051_02111844 kind:data(any) addr:0x02111844 ambiguous

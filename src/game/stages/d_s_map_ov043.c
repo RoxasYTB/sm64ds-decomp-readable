@@ -1,6 +1,7 @@
-/* Stage data of level 35 (files data/stage/koopa1_map/: Bowser in the Dark World). The
- * level record dScStage_c loads, its object tables (level-wide, per area, per star)
- * and the blocks its actors use. */
+/* Stage data of level 35, "Koopa1 Map" in the debug stage select (files
+ * data/stage/koopa1_map/: Bowser in the Dark World). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -47,8 +48,8 @@ ObjTable sKoopa1MapObjTable = {0x0005, {0x00, 0x00}, &sKoopa1MapObjSubTables[0]}
 Area sKoopa1MapAreas[1] = {{&sKoopa1MapArea0ObjTable, 0, 0x00, {0x00, 0xf0, 0x0a}}};
 
 ObjSubTable sKoopa1MapArea0ObjSubTables[2] = {
-    {0x00, 0x2a, {0x00, 0x00}, &sKoopa1MapArea0Objects[0]},
-    {0x05, 0x42, {0x00, 0x00}, &sKoopa1MapArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 42, {0, 0}, &sKoopa1MapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 66, {0, 0}, &sKoopa1MapArea0SimpleObjects[0]},
 };
 
 ExitEntry sKoopa1MapExits[1] = {
@@ -140,11 +141,11 @@ CLPS_Block sKm1Dorifu1Clps = {
 };
 
 ObjSubTable sKoopa1MapObjSubTables[5] = {
-    {0x04, 0x05, {0x00, 0x00}, &sKoopa1MapViews[0]},
-    {0x0b, 0x02, {0x00, 0x00}, &sKoopa1MapMinimapTiles[0]},
-    {0x01, 0x05, {0x00, 0x00}, &sKoopa1MapEntrances[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sKoopa1MapMinimapScales[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sKoopa1MapExits[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sKoopa1MapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, &sKoopa1MapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sKoopa1MapEntrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sKoopa1MapMinimapScales[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sKoopa1MapExits[0]},
 };
 
 ViewEntry sKoopa1MapViews[5] = {

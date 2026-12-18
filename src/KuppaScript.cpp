@@ -102,7 +102,7 @@ u32 gKuppaScriptPlayerIDs[4];
 u32 gDemoActorIDs[16];
 
 extern u8 gNumPlayers;                 /* NUM_PLAYERS */
-extern s8 data_0209f224;               /* STAR_OBTAINED_COPY */
+extern s8 gLastCollectedStarId;               /* STAR_OBTAINED_COPY */
 extern u8 gLocalPlayerId;              /* CURR_PLAYER_ID */
 extern u8 gGameMode;                   /* CURRENT_GAMEMODE */
 extern daPly_c *gPlayers[];            /* PLAYER_ARR */
@@ -4742,7 +4742,7 @@ int KuppaScript::IsDanceRotateCutsceneRunning() {
  * reads it from the level's per-star nibbles. */
 void KuppaScript::StartDanceCutscene(s32 setting) {
     if (setting < 0)
-        setting = GetStarCameraSetting(data_0209f224);
+        setting = GetStarCameraSetting(gLastCollectedStarId);
     KuppaScript::Run(sDanceCutsceneTable[setting]);
 }
 

@@ -66,7 +66,7 @@ extern u8 gCurrentStarId;
 extern "C" int SublevelToLevel(int i);
 int IsStarCollected(int level, int star);
 extern "C" {
-extern u8 data_0209f20c;
+extern u8 gLevelClearScreenActive;
 extern u8 gGamePaused;
 extern u8 gVsExitScreenActive;
 extern u8 gLocalPlayerId;
@@ -91,14 +91,14 @@ extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
 extern u8 gCameraPressState[];
 extern s8 gNextSublevel;
-extern u8 data_0209f204;
+extern u8 gGameOverScreenActive;
 extern u8 gVsExitingCourse;
-extern ControllerInput data_0209f498[];
+extern ControllerInput gControllerInputs[];
 extern u8 gSubScreenLayers;
 extern u8 gMapIntroRotating;
 extern u8 gMapIntroZooming;
 extern dActor_c *STAR_MARKERS[12];
-extern int data_0209f3e8[];
+extern int gMapCapIconOwners[];
 extern dActor_c *gSpikeBombs[];
 extern dActor_c *gCastleKeyRabbit;
 extern void SetSubBg2Offset(s32 a, s32 b);
@@ -367,7 +367,7 @@ static inline int IsVsMode(void) {
 }
 
 int dMap_c::Render() {
-    u8 flag20c = data_0209f20c;
+    u8 flag20c = gLevelClearScreenActive;
     u8 flag2c4 = gGamePaused;
     u8 flag294 = gVsExitScreenActive;
     int i;
@@ -562,19 +562,19 @@ s32 dMap_c::Behavior() {
             this->mTouchCircleTimer -= gFrameStep;
         }
 
-        flagsOr = gGamePaused | data_0209f20c | gVsExitScreenActive;
-        if (!(u8)flagsOr && gNextSublevel < 0 && data_0209f204 == 0 && gVsExitingCourse == 0 &&
+        flagsOr = gGamePaused | gLevelClearScreenActive | gVsExitScreenActive;
+        if (!(u8)flagsOr && gNextSublevel < 0 && gGameOverScreenActive == 0 && gVsExitingCourse == 0 &&
             data_0209d660 == 0 &&
-            ((touching = data_0209f498[gActivePlayerSlot].touching) != 0 ||
+            ((touching = gControllerInputs[gActivePlayerSlot].touching) != 0 ||
              this->mTouchCircleTimer != 0)) {
             gSubScreenLayers |= 4;
             if (touching != 0) {
                 this->mTouchCircleTimer = 30;
-                SetSubBg2Offset(256 - data_0209f498[gActivePlayerSlot].tx,
-                                128 - data_0209f498[gActivePlayerSlot].ty);
+                SetSubBg2Offset(256 - gControllerInputs[gActivePlayerSlot].tx,
+                                128 - gControllerInputs[gActivePlayerSlot].ty);
             }
             G2S_SetBlendAlpha(4, 0x28, 4, 0xd);
-            if (data_0209f498[gActivePlayerSlot].mode != 2)
+            if (gControllerInputs[gActivePlayerSlot].mode != 2)
                 G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16,
                                       GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x00000);
             else
@@ -742,7 +742,7 @@ s32 dMap_c::Behavior() {
         }
 
         for (i = 0; i < 9; i++) {
-            dActor_c *o = (dActor_c *)data_0209f3e8[i];
+            dActor_c *o = (dActor_c *)gMapCapIconOwners[i];
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
                                 &miniPos);
@@ -820,7 +820,7 @@ void DecompressLZ16(void *src, void *dst);
 extern "C" void Deallocate(void *ptr);
 int GetMinimapPaletteFile(void);
 
-int func_0202a958(void);
+int GetLevelMinimapScale(void);
 extern "C" {
 extern u8 gNumMinimapTileObjs;
 extern u16 *gMinimapTileObjs;
@@ -949,7 +949,7 @@ int dMap_c::InitResources() {
     mUnk98 = 0;
     mUnk9c = 0;
 
-    mScale = func_0202a958();
+    mScale = GetLevelMinimapScale();
     mScale = ((mMapWidth) << 12) / (mScale) / 10;
 
     return 1;

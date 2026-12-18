@@ -1,6 +1,6 @@
-/* Stage data of level 0 (files data/stage/test_map/: an unused test stage). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 0, "Test Map" in the debug stage select (files
+ * data/stage/test_map/: an unused test stage). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -138,14 +138,14 @@ StandardEntry sTestMapEntrances[4] = {
 };
 
 ObjSubTable sTestMapObjSubTables[8] = {
-    {0x02, 0x06, {0x00, 0x00}, &sTestMapPathNodes[0]},
-    {0x03, 0x03, {0x00, 0x00}, &sTestMapPaths},
-    {0x04, 0x01, {0x00, 0x00}, &sTestMapViews},
-    {0x0b, 0x01, {0x00, 0x00}, &sTestMapMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, &sTestMapEntrances[0]},
-    {0x06, 0x04, {0x00, 0x00}, &sTestMapTeleportSources[0]},
-    {0x07, 0x04, {0x00, 0x00}, &sTestMapTeleportDests[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sTestMapStarCamera},
+    {LVL_OBJ_PATH_NODE, 6, {0, 0}, &sTestMapPathNodes[0]},
+    {LVL_OBJ_PATH, 3, {0, 0}, &sTestMapPaths},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sTestMapViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sTestMapMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sTestMapEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 4, {0, 0}, &sTestMapTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 4, {0, 0}, &sTestMapTeleportDests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sTestMapStarCamera},
 };
 
 StandardEntry sTestMapArea0Star3Objects[5] = {
@@ -157,17 +157,17 @@ StandardEntry sTestMapArea0Star3Objects[5] = {
 };
 
 ObjSubTable sTestMapArea0ObjSubTables[11] = {
-    {0x00, 0x2f, {0x00, 0x00}, &sTestMapArea0Objects[0]},
-    {0x05, 0x05, {0x00, 0x00}, &sTestMapArea0SimpleObjects[0]},
-    {0x20, 0x03, {0x00, 0x00}, &sTestMapArea0Star1Objects[0]},
-    {0x25, 0x01, {0x00, 0x00}, &sTestMapArea0Star1SimpleObjects[0]},
-    {0x45, 0x0c, {0x00, 0x00}, &sTestMapArea0Star2SimpleObjects[0]},
-    {0x60, 0x05, {0x00, 0x00}, &sTestMapArea0Star3Objects[0]},
-    {0x65, 0x04, {0x00, 0x00}, &sTestMapArea0Star3SimpleObjects[0]},
-    {0x85, 0x04, {0x00, 0x00}, &sTestMapArea0Star4SimpleObjects[0]},
-    {0xa5, 0x05, {0x00, 0x00}, &sTestMapArea0Star5SimpleObjects[0]},
-    {0xc5, 0x06, {0x00, 0x00}, &sTestMapArea0Star6SimpleObjects[0]},
-    {0xe5, 0x6b, {0x00, 0x00}, &sTestMapArea0Star7SimpleObjects},
+    {LVL_OBJ_STANDARD, 47, {0, 0}, &sTestMapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 5, {0, 0}, &sTestMapArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, {0, 0}, &sTestMapArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sTestMapArea0Star1SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 12, {0, 0}, &sTestMapArea0Star2SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 5, {0, 0}, &sTestMapArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 4, {0, 0}, &sTestMapArea0Star3SimpleObjects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 4, {0, 0}, &sTestMapArea0Star4SimpleObjects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 5, {0, 0}, &sTestMapArea0Star5SimpleObjects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 6, {0, 0}, &sTestMapArea0Star6SimpleObjects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 107, {0, 0}, &sTestMapArea0Star7SimpleObjects},
 };
 
 SimpleEntry sTestMapArea0Star2SimpleObjects[12] = {

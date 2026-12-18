@@ -1,6 +1,7 @@
-/* Stage data of level 17 (files data/stage/desert_py/: the Shifting Sand Land
- * pyramid). The level record dScStage_c loads, its object tables (level-wide, per
- * area, per star) and the blocks its actors use. */
+/* Stage data of level 17, "Desert Py" in the debug stage select (files
+ * data/stage/desert_py/: the Shifting Sand Land pyramid). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -115,8 +116,10 @@ DoorEntry sDesertPyDoors[1] = {{0x0000, 0x015e, (s16)0xfc4a, 0x0000, 0x0122, 0x0
 
 char sDesertPyArea0TexAnimMaterialName0[16] = "mat_ryusa_taki";
 
-ObjSubTable sDesertPyArea1ObjSubTables[2] = {{0x0000, 0x0002, {0x00, 0x00}, &sDesertPyArea1Objects[0]},
-                                      {0x0005, 0x0001, {0x00, 0x00}, &sDesertPyArea1SimpleObjects[0]}};
+ObjSubTable sDesertPyArea1ObjSubTables[2] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sDesertPyArea1Objects[0]},
+    {LVL_OBJ_SIMPLE, 1, {0, 0}, &sDesertPyArea1SimpleObjects[0]},
+};
 
 SimpleEntry sDesertPyArea0Star3SimpleObjects[2] = {{0xe63d, 0x01f3, 0x08a9, (s16)0xfda8},
                                       {0xe63d, 0x01f3, (s16)0xff9c, (s16)0xfda8}};
@@ -195,10 +198,12 @@ CLPS_Block sDgrClps = {
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable sDesertPyArea0ObjSubTables[4] = {{0x0000, 0x002b, {0x00, 0x00}, &sDesertPyArea0Objects[0]},
-                                      {0x0005, 0x002d, {0x00, 0x00}, &sDesertPyArea0SimpleObjects[0]},
-                                      {0x0065, 0x0002, {0x00, 0x00}, &sDesertPyArea0Star3SimpleObjects[0]},
-                                      {0x00c5, 0x0006, {0x00, 0x00}, &sDesertPyArea0Star6SimpleObjects[0]}};
+ObjSubTable sDesertPyArea0ObjSubTables[4] = {
+    {LVL_OBJ_STANDARD, 43, {0, 0}, &sDesertPyArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 45, {0, 0}, &sDesertPyArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 2, {0, 0}, &sDesertPyArea0Star3SimpleObjects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 6, {0, 0}, &sDesertPyArea0Star6SimpleObjects[0]},
+};
 
 StandardEntry sDesertPyArea1Objects[2] = {
     {0x0117, 0x0000, (s16)0xfa24, (s16)0xf380, 0x0000, 0x0000, 0x0000, 0x4000},
@@ -223,14 +228,16 @@ SimpleEntry sDesertPyArea0Star6SimpleObjects[6] = {
     {0x0c3e, (s16)0xfefb, 0x0b69, (s16)0xfdb4}, {0x0c3e, 0x00fa, 0x0f1f, (s16)0xfdc4},
     {0x0c3e, (s16)0xf894, 0x04e2, (s16)0xfd77}, {0x0c3e, (s16)0xf89e, 0x04e2, 0x08d9}};
 
-ObjSubTable sDesertPyObjSubTables[8] = {{0x0002, 0x002a, {0x00, 0x00}, &sDesertPyPathNodes[0]},
-                                      {0x0003, 0x0015, {0x00, 0x00}, &sDesertPyPaths[0]},
-                                      {0x0004, 0x0005, {0x00, 0x00}, &sDesertPyViews[0]},
-                                      {0x000b, 0x0004, {0x00, 0x00}, &sDesertPyMinimapTiles[0]},
-                                      {0x0001, 0x0005, {0x00, 0x00}, &sDesertPyEntrances[0]},
-                                      {0x0009, 0x0001, {0x00, 0x00}, &sDesertPyDoors[0]},
-                                      {0x000c, 0x0004, {0x00, 0x00}, &sDesertPyMinimapScales[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &sDesertPyStarCamera[0]}};
+ObjSubTable sDesertPyObjSubTables[8] = {
+    {LVL_OBJ_PATH_NODE, 42, {0, 0}, &sDesertPyPathNodes[0]},
+    {LVL_OBJ_PATH, 21, {0, 0}, &sDesertPyPaths[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &sDesertPyViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 4, {0, 0}, &sDesertPyMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sDesertPyEntrances[0]},
+    {LVL_OBJ_DOOR, 1, {0, 0}, &sDesertPyDoors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 4, {0, 0}, &sDesertPyMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sDesertPyStarCamera[0]},
+};
 
 ViewEntry sDesertPyViews[5] = {
     {0x0001, 0x00ff, 0x0000, 0x1388, 0x00fa, {0x0000, 0x0000}, 0x0000, 0x0000},

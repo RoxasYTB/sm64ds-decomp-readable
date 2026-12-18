@@ -3514,3 +3514,341 @@ ov000	0x020bd398	data_ov000_020bd398	sPath_data_2D_cad_EUR_d_2d_scenario_player_
 ov000	0x020bd3e0	data_ov000_020bd3e0	sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_G_ncg_bin	asset path literal "data/2D_cad/EUR/d_2d_scenario_player_select_course_number_BG_G_ncg.bin" (sAssetPaths entry, read from the overlay bytes)
 ov000	0x020bd428	data_ov000_020bd428	sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_I_ncg_bin	asset path literal "data/2D_cad/EUR/d_2d_scenario_player_select_course_number_BG_I_ncg.bin" (sAssetPaths entry, read from the overlay bytes)
 ov000	0x020bd470	data_ov000_020bd470	sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_S_ncg_bin	asset path literal "data/2D_cad/EUR/d_2d_scenario_player_select_course_number_BG_S_ncg.bin" (sAssetPaths entry, read from the overlay bytes)
+main	0x02005324	_Z13func_02005324Pv	_Z20PrepareCameraForTalkPv	saves the camera state before a talk (SaveCameraStateBeforeTalk) and sets camera mode 0x19
+main	0x02029408	_Z13func_02029408v	_Z19CanLocalPlayerPausev	returns gPlayers[gLocalPlayerId]->CanPause(); polled before the pause menu opens
+main	0x02029600	_Z13func_02029600i	_Z23IsActorOnCurrentMinimapi	1 when GetMinimapID(actor) equals gCurrentMinimapID and the castle fall cutscene is not running; CapIconMgr filters icons with it
+main	0x02029934	FUN_02029934	ReleaseTransitionFaderIfIdle	clears the active transition fader (data_0209d4b0) and blending once gSceneFader is idle; end of St_Respawn
+main	0x02029980	FUN_02029980	OpenCircleWipe	wipe 6 (archive file 0x80c5 = data/wipe/wipe_circle.bmd): SetToEnd then played backward over 30 frames; St_Respawn
+main	0x020299f4	_Z12FUN_020299f4v	_Z15CloseCircleWipev	wipe 6 (wipe_circle.bmd): SetToStart then played forward over 30 frames; the VS fall before a respawn
+main	0x02029a68	FUN_02029a68	EndCannonViewWipe	drops wipe 6 if it is the active fader and clears gInCannonView; dCamera_c leaving the cannon state
+main	0x02029ab0	_Z12FUN_02029ab0v	_Z19StartCannonViewWipev	makes wipe 6 (wipe_circle.bmd) the active fader with radius 0xc00 and sets gInCannonView; dCamera_c::InsideCannonState_Main
+main	0x0202a130	FUN_0202a130	ShowVsNewStarBanner	arms the VS "new star appeared" banner (sVsNewStarTimer 180) unless the countdown runs; daStar_c calls it
+main	0x0202a850	func_0202a850	SetLevelHeightBounds	stores gLevelMinY/gLevelMaxY from the collision octree, widened by 100 units each way; LoadClsnAndObjects
+main	0x0202a8e0	_Z13func_0202a8e0ih	_Z19ClaimMapCapIconSlotih	first free of the nine map cap icon slots: stores the owner and character, returns the slot or -1
+main	0x0202a958	_Z13func_0202a958v	_Z20GetLevelMinimapScalev	returns sLevelInfo->minimapScale; dMap_c stores it as mScale
+main	0x0202ae74	func_0202ae74	ContinueAfterGameOver	StartFile(1, 0): dScGameOver_c's "continue" answer
+main	0x020755b8	data_020755b8	sDecimalDivisors	{100, 10, 1}: RenderNumber's digit divisors
+main	0x020755bc	data_020755bc	sCharacterExitWipes	per character (save file mCharacter) the exit wipe index StartExitCharacterWipe plays
+main	0x020755c0	data_020755c0	sOptionsMenuButtonTileOffsets	BG1 screen offsets of the two options-page buttons PS_UpdateOptionsMenu repaints
+main	0x020755c4	data_020755c4	sBacklightButtonTileOffsets	BG1 screen offsets of the two backlight buttons PS_UpdateOptionsMenu repaints
+main	0x020755c8	data_020755c8	sSaveMenuButtonTileOffsets	BG1 screen offsets of the two save-menu buttons PS_UpdateSaveMenu repaints
+main	0x020755cc	data_020755cc	sOkBackButtonTileOffsets	BG1 screen offsets of the OK/Back buttons, two per language layout; PS_UpdateOkAndBackButtons
+main	0x02075610	data_02075610	sOkBackButtonTileWidths	tile widths of the OK/Back buttons, same index as sOkBackButtonTileOffsets
+main	0x020755d4	data_020755d4	sStageModelScale	the scale vector dScStage_c passes to mModel.Render
+main	0x020755e0	data_020755e0	sWipeFileIds	the seven stage wipe models: wipe_mario, wipe_luigi, wipe_wario, wipe_yoshi, wipe_koopa, wipe_star, wipe_circle (asset paths)
+main	0x020755f0	data_020755f0	sCastle2fWipeFileIds	the wipe models for sublevel 5 (castle_2f): the character wipes replaced by wipe_circle
+main	0x02075600	data_02075600	sVsWipeFileIds	the wipe models in VS mode: wipe_circle for all seven
+main	0x02075620	data_02075620	sSkyboxFileIds	skybox id - 1 -> file data/vrbox/vr01.bmd..vr11.bmd; LoadSkybox
+main	0x02075638	data_02075638	sLevelReturnTable	SetNextLevel's eight {level, return level, entrance} rows
+main	0x020756b0	data_020756b0	sDPadAngles	the stick angle for each D-pad direction combination (held >> 4); CheckInput
+main	0x020756d0	data_020756d0	sCourseNameMessageIds	message id of each course name the pause screen shows (sPauseDisplayedCourse)
+main	0x020756f0	data_020756f0	sStageCommonModelFiles	the twelve shared model files (coins, caps, stars, eggs) every stage loads and releases
+main	0x02075768	data_02075768	sStageSoundGroups	per sublevel {sound group, bank, music}: GetSoundGroupID reads the group
+main	0x02075769	data_02075769	sStageSoundBanks	second byte of each sStageSoundGroups row: the sound bank InitResources selects
+main	0x0207576a	data_0207576a	sStageMusicIds	third byte of each sStageSoundGroups row: the music LoadAndSetMusic_Layer1 starts
+main	0x02092114	data_02092114	gStarSelectPickedCharacter	the character picked by touching a cap on the star-select screen, -1 for none; ApplyPendingHatCharacter consumes it
+main	0x02092128	data_02092128	gPlayerCharacters	the character of each player number ({0,1,2,3} initially); StartFile and the star select write player 0's
+main	0x0209f204	data_0209f204	gGameOverScreenActive	set by dScGameOver_c's init, cleared by the stage's InitResources; blocks input and the VS banners
+main	0x0209f20c	data_0209f20c	gLevelClearScreenActive	set at a frame of the player's star animation, cleared when the level-clear screen ends; suspends play and selects the level-clear texts
+main	0x0209f224	data_0209f224	gLastCollectedStarId	the star CollectStar last stored; the dance cutscene camera and dCamera_c read it
+main	0x0209f254	data_0209f254	gCarriedYoshiEggParams	the egg Yoshi holds (daYegg_c mParamHigh), carried into the next stage where the player restores mEggParams
+main	0x0209f274	data_0209f274	gInCannonView	set while the cannon view's circle wipe is up: dActor_c doubles its clip distance
+main	0x0209f2bc	data_0209f2bc	gVsCountdownNumber	the number of the VS start countdown (3..1), see sVsCountdownTimer
+main	0x0209f2c0	data_0209f2c0	gClockTowerSetting	Tick Tock Clock speed setting: daChScene stores it, the clock_tower mechanisms index their delay tables with it
+main	0x0209f30d	data_0209f30d	gNumRedCoinsOfPlayer1	&gNumRedCoins[1]: the literal NumRedCoins sums from
+main	0x0209f311	data_0209f311	gNumStageStarsOfPlayer1	&gNumStageStars[1]: the literal NumVsStarsObtained sums from
+main	0x0209f314	data_0209f314	sStageAreas	points at dScStage_c::mAreas (InitResources stores it)
+main	0x0209f3e8	data_0209f3e8	gMapCapIconOwners	the owner of each of the nine map cap icon slots, 0 when free
+main	0x0209f498	data_0209f498	gControllerInputs	the four ControllerInput records CheckInput fills every frame
+main	0x0209f49c	data_0209f49c	gControllerInputsHeld	&gControllerInputs[0].held: the field literal the player code indexes
+main	0x0209f49e	data_0209f49e	gControllerInputsPressed	&gControllerInputs[0].pressed
+main	0x0209f4a0	data_0209f4a0	gControllerInputsMag	&gControllerInputs[0].mag
+main	0x0209f4a2	data_0209f4a2	gControllerInputsNx	&gControllerInputs[0].nx
+main	0x0209f4a4	data_0209f4a4	gControllerInputsNy	&gControllerInputs[0].ny
+main	0x0209f4a6	data_0209f4a6	gControllerInputsAng	&gControllerInputs[0].ang
+main	0x0209f4a8	data_0209f4a8	gControllerInputsTx	&gControllerInputs[0].tx
+main	0x0209f4a9	data_0209f4a9	gControllerInputsTy	&gControllerInputs[0].ty
+main	0x0209f4ab	data_0209f4ab	gControllerInputsCnt	&gControllerInputs[0].cnt
+main	0x0209f4ac	data_0209f4ac	gControllerInputsTouching	&gControllerInputs[0].touching
+main	0x0209f4ae	data_0209f4ae	gControllerInputsMode	&gControllerInputs[0].mode
+ov037	0x021111ec	sVs3LevelInfo	sPeachSliderLevelInfo	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021112e8	sVs3Clps	sPeachSliderClps	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021111e0	sVs3Areas	sPeachSliderAreas	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021111c8	sVs3ObjTable	sPeachSliderObjTable	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x02111228	sVs3ObjSubTables	sPeachSliderObjSubTables	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x02111250	sVs3Views	sPeachSliderViews	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021111c0	sVs3MinimapTiles	sPeachSliderMinimapTiles	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x02111298	sVs3Entrances	sPeachSliderEntrances	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021111d8	sVs3Fog	sPeachSliderFog	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021111c4	sVs3StarCamera	sPeachSliderStarCamera	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021111d0	sVs3Area0ObjTable	sPeachSliderArea0ObjTable	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x02111208	sVs3Area0ObjSubTables	sPeachSliderArea0ObjSubTables	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x02111348	sVs3Area0Star1Objects	sPeachSliderArea0Star1Objects	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021115a0	sVs3Area0Star1SimpleObjects	sPeachSliderArea0Star1SimpleObjects	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021114b0	sVs3Area0Star2Objects	sPeachSliderArea0Star2Objects	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov037	0x021113d8	sVs3Area0Star2SimpleObjects	sPeachSliderArea0Star2SimpleObjects	level 29 is "Peach Slider Map" in sTitleLevelEntries (debug stage select); its files are in the vs3 archive
+ov050	0x02111204	sVs4LevelInfo	sVsCrossLevelInfo	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111318	sVs4Clps	sVsCrossClps	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021111d4	sVs4Areas	sVsCrossAreas	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021111cc	sVs4ObjTable	sVsCrossObjTable	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111220	sVs4ObjSubTables	sVsCrossObjSubTables	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021111ec	sVs4PathNodes	sVsCrossPathNodes	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021111e0	sVs4Paths	sVsCrossPaths	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021112a0	sVs4Views	sVsCrossViews	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021111c0	sVs4MinimapTiles	sVsCrossMinimapTiles	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021112d8	sVs4Entrances	sVsCrossEntrances	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021111c4	sVs4Area0ObjTable	sVsCrossArea0ObjTable	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111248	sVs4Area0ObjSubTables	sVsCrossArea0ObjSubTables	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111270	sVs4Area0Objects	sVsCrossArea0Objects	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111570	sVs4Area0Star1Objects	sVsCrossArea0Star1Objects	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111488	sVs4Area0Star1SimpleObjects	sVsCrossArea0Star1SimpleObjects	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x02111378	sVs4Area0Star2Objects	sVsCrossArea0Star2Objects	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov050	0x021113f8	sVs4Area0Star2SimpleObjects	sVsCrossArea0Star2SimpleObjects	level 42 is "Vs Cross" in sTitleLevelEntries (debug stage select); its files are in the vs4 archive
+ov051	0x0211150c	sVs2LevelInfo	sVsIslandLevelInfo	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111650	sVs2Clps	sVsIslandClps	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114d0	sVs2Areas	sVsIslandAreas	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114dc	sVs2Area0TexAnim	sVsIslandArea0TexAnim	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114bc	sVs2ObjTable	sVsIslandObjTable	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111550	sVs2ObjSubTables	sVsIslandObjSubTables	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114f4	sVs2PathNodes	sVsIslandPathNodes	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114ac	sVs2Paths	sVsIslandPaths	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111588	sVs2Views	sVsIslandViews	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114a4	sVs2MinimapTiles	sVsIslandMinimapTiles	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021115c0	sVs2Entrances	sVsIslandEntrances	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114a0	sVs2MinimapScales	sVsIslandMinimapScales	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114a8	sVs2StarCamera	sVsIslandStarCamera	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114b4	sVs2Area0ObjTable	sVsIslandArea0ObjTable	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111528	sVs2Area0ObjSubTables	sVsIslandArea0ObjSubTables	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111600	sVs2Area0Objects	sVsIslandArea0Objects	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111828	sVs2Area0Star1Objects	sVsIslandArea0Star1Objects	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111720	sVs2Area0Star1SimpleObjects	sVsIslandArea0Star1SimpleObjects	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021116b0	sVs2Area0Star2Objects	sVsIslandArea0Star2Objects	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x02111798	sVs2Area0Star2SimpleObjects	sVsIslandArea0Star2SimpleObjects	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov059	0x02111548	sVs1LevelInfo	sVsMainLevelInfo	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111690	sVs1Clps	sVsMainClps	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114e8	sVs1Areas	sVsMainAreas	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111530	sVs1Area0TexAnim	sVsMainArea0TexAnim	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114cc	sVs1ObjTable	sVsMainObjTable	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111564	sVs1ObjSubTables	sVsMainObjSubTables	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021115dc	sVs1PathNodes	sVsMainPathNodes	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114f4	sVs1Paths	sVsMainPaths	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111510	sVs1Views	sVsMainViews	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114c0	sVs1MinimapTiles	sVsMainMinimapTiles	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x0211159c	sVs1Entrances	sVsMainEntrances	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114c4	sVs1MinimapScales	sVsMainMinimapScales	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114c8	sVs1StarCamera	sVsMainStarCamera	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114d4	sVs1Area0ObjTable	sVsMainArea0ObjTable	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111520	sVs1Area0ObjSubTables	sVsMainArea0ObjSubTables	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111818	sVs1Area0Objects	sVsMainArea0Objects	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111750	sVs1Area0SimpleObjects	sVsMainArea0SimpleObjects	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov051	0x021111a4	sVs2Area0TexAnimScales	sVsIslandArea0TexAnimScales	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021111a0	sVs2Area0TexAnimRotations	sVsIslandArea0TexAnimRotations	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021111c4	sVs2Area0TexAnimTranslations	sVsIslandArea0TexAnimTranslations	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021111a8	sVs2Area0TexAnimMaterials	sVsIslandArea0TexAnimMaterials	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov051	0x021114c4	sVs2Area0TexAnimMaterialName	sVsIslandArea0TexAnimMaterialName	level 43 is "Vs Island" in sTitleLevelEntries (debug stage select); its files are in the vs2 archive
+ov059	0x021111a4	sVs1Area0TexAnimScales	sVsMainArea0TexAnimScales	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021111a0	sVs1Area0TexAnimRotations	sVsMainArea0TexAnimRotations	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021111e0	sVs1Area0TexAnimTranslations	sVsMainArea0TexAnimTranslations	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021111a8	sVs1Area0TexAnimMaterials	sVsMainArea0TexAnimMaterials	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x021114dc	sVs1Area0TexAnimMaterialName0	sVsMainArea0TexAnimMaterialName0	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov059	0x02111500	sVs1Area0TexAnimMaterialName1	sVsMainArea0TexAnimMaterialName1	level 51 is "Vs Main" in sTitleLevelEntries (debug stage select); its files are in the vs1 archive
+ov003	0x020b1360	data_ov003_020b1360	sTitleLevelNameCave	string literal "Cave" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1368	data_ov003_020b1368	sTitleLevelNameSuisou	string literal "Suisou" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1370	data_ov003_020b1370	sTitleLevelNameSnowMt	string literal "Snow Mt" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1378	data_ov003_020b1378	sTitleLevelNameVsMain	string literal "Vs Main" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1388	data_ov003_020b1388	sTitleLevelNameFireMt	string literal "Fire Mt" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1390	data_ov003_020b1390	sTitleLevelNameVsCross	string literal "Vs Cross" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b139c	data_ov003_020b139c	sTitleLevelNameHightMt	string literal "Hight Mt" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13a8	data_ov003_020b13a8	sTitleLevelNameTestMap	string literal "Test Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13b4	data_ov003_020b13b4	sTitleLevelNameHabatake	string literal "Habatake" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13c0	data_ov003_020b13c0	sTitleLevelNameVSEntry	string literal "VS Entry" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13cc	data_ov003_020b13cc	sTitleLevelNameHorisoko	string literal "Horisoko" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13d8	data_ov003_020b13d8	sTitleLevelNameCastleB1	string literal "Castle B1" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13e4	data_ov003_020b13e4	sTitleLevelNameDesertPy	string literal "Desert Py" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13f0	data_ov003_020b13f0	sTitleLevelNameFireLand	string literal "Fire Land" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b13fc	data_ov003_020b13fc	sTitleLevelNameSnowLand	string literal "Snow Land" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1408	data_ov003_020b1408	sTitleLevelNameCastle2F	string literal "Castle 2F" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1414	data_ov003_020b1414	sTitleLevelNameCastle1F	string literal "Castle 1F" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1420	data_ov003_020b1420	sTitleLevelNameMiniGame	string literal "Mini Game" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b142c	data_ov003_020b142c	sTitleLevelNameSnowKama	string literal "Snow Kama" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1438	data_ov003_020b1438	sTitleLevelNamePlayRoom	string literal "Play Room" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1444	data_ov003_020b1444	sTitleLevelNameVsIsland	string literal "Vs Island" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1450	data_ov003_020b1450	sTitleLevelNameKoopa1Map	string literal "Koopa1 Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b145c	data_ov003_020b145c	sTitleLevelNameKoopa3Map	string literal "Koopa3 Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1468	data_ov003_020b1468	sTitleLevelNameWaterLand	string literal "Water Land" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1474	data_ov003_020b1474	sTitleLevelNameWaterCity	string literal "Water City" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1480	data_ov003_020b1480	sTitleLevelNameKoopa2Map	string literal "Koopa2 Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b148c	data_ov003_020b148c	sTitleLevelNameKoopa1Boss	string literal "Koopa1 Boss" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14a4	data_ov003_020b14a4	sTitleLevelNameKoopa2Boss	string literal "Koopa2 Boss" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14b0	data_ov003_020b14b0	sTitleLevelNameKoopa3Boss	string literal "Koopa3 Boss" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14bc	data_ov003_020b14bc	sTitleLevelNameDesertLand	string literal "Desert Land" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14c8	data_ov003_020b14c8	sTitleLevelNameHighSlider	string literal "High Slider" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14d4	data_ov003_020b14d4	sTitleLevelNameTibiDekaD	string literal "Tibi Deka D" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14e0	data_ov003_020b14e0	sTitleLevelNameTibiDekaT	string literal "Tibi Deka T" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14ec	data_ov003_020b14ec	sTitleLevelNameBombHeiMap	string literal "BombHei Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b14f8	data_ov003_020b14f8	sTitleLevelNameClockTower	string literal "Clock Tower" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1504	data_ov003_020b1504	sTitleLevelNameSnowSlider	string literal "Snow Slider" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1510	data_ov003_020b1510	sTitleLevelNameKaizokuIrie	string literal "Kaizoku Irie" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1520	data_ov003_020b1520	sTitleLevelNameKaizokuShip	string literal "Kaizoku Ship" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1530	data_ov003_020b1530	sTitleLevelNameTeresaHouse	string literal "Teresa House" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1540	data_ov003_020b1540	sTitleLevelNameExMarioMap	string literal "Ex Mario Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1550	data_ov003_020b1550	sTitleLevelNameTibiDekaIn	string literal "Tibi Deka In" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1560	data_ov003_020b1560	sTitleLevelNameExLuigiMap	string literal "Ex Luigi Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1570	data_ov003_020b1570	sTitleLevelNameExWarioMap	string literal "Ex Wario Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1580	data_ov003_020b1580	sTitleLevelNameMetalSwitch	string literal "Metal Switch" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b15a0	data_ov003_020b15a0	sTitleLevelNameRainbowMario	string literal "Rainbow Mario" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b15b0	data_ov003_020b15b0	sTitleLevelNameExMarioBoss	string literal "Ex Mario Boss" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b15c0	data_ov003_020b15c0	sTitleLevelNameExLuigiBoss	string literal "Ex Luigi Boss" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b15d0	data_ov003_020b15d0	sTitleLevelNameExWarioBoss	string literal "Ex Wario Boss" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b15e0	data_ov003_020b15e0	sTitleLevelNameRainbowCruise	string literal "Rainbow Cruise" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b15f0	data_ov003_020b15f0	sTitleLevelNameMainGardenMap	string literal "Main Garden Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1600	data_ov003_020b1600	sTitleLevelNameBattanKingMap	string literal "Battan King Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1610	data_ov003_020b1610	sTitleLevelNameMainCastleMap	string literal "Main Castle Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1620	data_ov003_020b1620	sTitleLevelNameOnimasuTestMap	string literal "Onimasu Test Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1634	data_ov003_020b1634	sTitleLevelNamePeachSliderMap	string literal "Peach Slider Map" of sTitleLevelEntries (debug stage select), read from the overlay bytes
+ov003	0x020b1180	data_ov003_020b1180	sTitleLevelEntriesLevelId	&sTitleLevelEntries[0].levelID: the field literal the stage select indexes
+ov003	0x020b1181	data_ov003_020b1181	sTitleLevelEntriesEntranceId	&sTitleLevelEntries[0].entranceID
+ov003	0x020b132c	data_ov003_020b132c	sStarSelectCameraPos	G3i_LookAt eye of the star-select 3D view
+ov003	0x020b1338	data_ov003_020b1338	sStarSelectCameraUp	G3i_LookAt up vector {0, 1, 0}
+ov003	0x020b1344	data_ov003_020b1344	sStarSelectCameraTarget	G3i_LookAt target {0, 0, 0}
+ov003	0x020b1764	data_ov003_020b1764	sGameOverGlyphStartX	start x of each of the eight GAME OVER glyphs (mGlyphX), four off each side
+ov007	0x020ccb54	data_ov007_020ccb54	sItemNodeAnimIndices	the animation-index bytes sItemNodeSprites rows point into
+ov007	0x020ccb7c	data_ov007_020ccb7c	sItemNodeSprites	per menu item: sprite bank, animation count and index bytes; ItemNode_Create
+ov007	0x020ccb7d	data_ov007_020ccb7d	sItemNodeSpritesAnimCount	&sItemNodeSprites[0].animCount: the field literal ItemNode_Create indexes
+ov007	0x020ccbc4	data_ov007_020ccbc4	sItemNodeLayouts	the nine item placement rows ItemNode_Create hands Item_Create
+ov007	0x020ccc20	data_ov007_020ccc20	sCopyTargetItemIds	[selected slot][target slot] -> item id; FileSelect_UpdateCopy
+ov007	0x020ccc44	data_ov007_020ccc44	sSettingsRowPalettes	BG palette of an unselected / selected settings row; Settings_HighlightRow
+ov007	0x02103260	data_ov007_02103260	sPendingMusicId	music id Behavior starts once gPendingMusicDelay runs out, -1 for none
+ov007	0x02103290	data_ov007_02103290	sDsmtMenuHooks	the menu's memory/file hooks and command callback InitResources hands StartMenu
+ov075	0x0211505c	_ZN9dEntObj_c19func_ov075_0211505cEv	_ZN9dEntObj_c14StopSelectAnimEv	puts the local player's figure back to idle and clears mAnimActive
+ov075	0x02115098	_ZN9dEntObj_c19func_ov075_02115098Ei	_ZN9dEntObj_c22PlaySelectAnimWhenIdleEi	once all four figures are idle plays the local player's select animation and places the marker; 0 while any moves
+ov075	0x02115134	_ZN9dEntObj_c19func_ov075_02115134Ev	_ZN9dEntObj_c18WalkPlayersToSlotsEv	walks every figure to its slot for the player count, join/leave sound when it changed
+ov075	0x02118a78	_ZN10dScEntry_c19func_ov075_02118a78Ev	_ZN10dScEntry_c16ArmLinkHandshakeEv	the step behaviour that only calls func_020308b4 (arms the link handshake)
+ov075	0x0211b524	data_ov075_0211b524	sPosePatterns	random two-bit pose patterns MoveChoosePose draws from
+ov075	0x0211b52c	data_ov075_0211b52c	sTurnRateByPlayer	MoveTurnToExit's turn step for each player number
+ov075	0x0211c678	data_ov075_0211c678	sWaitAnimsByPlayer	Y_vs_wait_1P..4P.bca handles, by player number
+ov075	0x0211c688	data_ov075_0211c688	sLosePoseAnims	Y_vs_lose_A/B/C.bca handles the losers' pose picks from
+ov075	0x0211d380	data_ov075_0211d380	sPosePattern	the pose pattern being consumed two bits at a time, -1 to draw a new one
+ov075	0x0211c6e8	data_ov075_0211c6e8	sScoreRowStartX	x of the first results row by 4 - player count; RenderPlayerScores
+ov075	0x0211c6ec	data_ov075_0211c6ec	sVsCourseSublevels	the sublevel of each VS course (data_0209b2e4); StartMatch, PreloadLevelOverlays
+ov075	0x0211c720	data_ov075_0211c720	sLeftArrowSprite	icon kind 3: drawn 2 px further left while pressed
+ov075	0x0211c730	data_ov075_0211c730	sRightArrowSprite	icon kind 4: drawn 2 px further right while pressed
+ov075	0x0211c954	data_ov075_0211c954	sCharacterIconSprites	icon kind 13 sprite list by character, the fifth the initial selection
+ov075	0x0211cb64	data_ov075_0211cb64	sChoiceIconSprites	icon kind 7 sprites: four choices, then their ready variants
+ov075	0x0211c790	data_ov075_0211c790	sSelectionCursorSprite	the cursor RenderSub draws on the selected icon
+ov075	0x0211c968	data_ov075_0211c968	sRecruitTextSpritesByLanguage	RenderRecruitText's glyph list per language
+ov075	0x0211c97c	data_ov075_0211c97c	sResultsBottomCharFiles	per language: data/2D_cad/EUR/<lang>/d_2d_battle_btm_results_EU_ncg.bin (archives cee..ces)
+ov075	0x0211c990	data_ov075_0211c990	sResultsTopCharFiles	per language: d_2d_battle_upr_results_ncg.bin
+ov075	0x0211c9a4	data_ov075_0211c9a4	sCoursePlayerSelectCharFiles	per language: d_2d_battle_upr_course_player_select_EU_ncg.bin
+ov075	0x0211c9b8	data_ov075_0211c9b8	sPlayModeSelectScreenFiles	per language: d_2d_battle_btm_framework_play_mode_select_E_nsc.bin
+ov075	0x0211ca08	data_ov075_0211ca08	sOptionScreenFiles	per language: d_2d_battle_framework_option_E_nsc.bin
+ov075	0x0211c9cc	data_ov075_0211c9cc	sControllerModeTextsByLanguage	the controller-mode text sprite table of each language; RenderControlSettings
+ov075	0x0211c9e0	data_ov075_0211c9e0	sLoseTextSpritesByLanguage	results text of a non-winner (data_0209b2f0 clear), per language
+ov075	0x0211c9f4	data_ov075_0211c9f4	sWinTextSpritesByLanguage	results text of a winner (data_0209b2f0 set), per language
+ov075	0x0211ca64	data_ov075_0211ca64	sWinnerOamAnim0	first of the three OAM animations a winner's results screen plays
+ov075	0x0211ca6c	data_ov075_0211ca6c	sWinnerOamAnim1	second winner OAM animation
+ov075	0x0211ca74	data_ov075_0211ca74	sWinnerOamAnim2	third winner OAM animation
+ov075	0x0211cb84	data_ov075_0211cb84	sResultsTitleSprite	the title RenderResults draws at the top
+ov075	0x0211cba4	data_ov075_0211cba4	sCourseSelectTitleSprite	the title RenderCourseSelectTitle draws
+ov075	0x0211d3fc	data_ov075_0211d3fc	sE3StartMapR00Model	ModelFile(0x9c05) = ar1 data/entry/e3_start_map_r00.bmd
+ov075	0x0211d3bc	data_ov075_0211d3bc	sArrowModel	ModelFile(0x8417) = en1 data/normal_obj/arrow/arrow.bmd
+ov075	0x0211d3e4	data_ov075_0211d3e4	sArrowAnim	AnimFile(0x8416) = en1 data/normal_obj/arrow/arrow.bca
+ov075	0x0211d404	data_ov075_0211d404	sEntObjYoshiModel	ModelFile(0x80c4) = ar0 data/player/yoshi_model.bmd
+ov075	0x0211d3c4	data_ov075_0211d3c4	sEntObjYoshiHeadModel	ModelFile(0x80c2) = ar0 data/player/yoshi_head.bmd
+ov075	0x0211d414	data_ov075_0211d414	sEntObjYHeadEatAnim	AnimFile(0x8043) = ar0 data/player/Y_head_eat.bca
+ov075	0x0211d394	data_ov075_0211d394	sEntObjYVsWait1PAnim	AnimFile(0x841e) = en1 data/player/Y_vs_wait_1P.bca
+ov075	0x0211d3cc	data_ov075_0211d3cc	sEntObjYVsWait2PAnim	AnimFile(0x8420) = en1 data/player/Y_vs_wait_2P.bca
+ov075	0x0211d39c	data_ov075_0211d39c	sEntObjYVsWait3PAnim	AnimFile(0x8422) = en1 data/player/Y_vs_wait_3P.bca
+ov075	0x0211d3d4	data_ov075_0211d3d4	sEntObjYVsWait4PAnim	AnimFile(0x8424) = en1 data/player/Y_vs_wait_4P.bca
+ov075	0x0211d3a4	data_ov075_0211d3a4	sEntObjYVsHandUpAnim	AnimFile(0x8419) = en1 data/player/Y_vs_hand_up.bca
+ov075	0x0211d3ec	data_ov075_0211d3ec	sEntObjYVsHandupWaitAnim	AnimFile(0x841a) = en1 data/player/Y_vs_handup_wait.bca
+ov075	0x0211d3ac	data_ov075_0211d3ac	sEntObjYVsWinWaitAnim	AnimFile(0x8426) = en1 data/player/Y_vs_win_wait.bca
+ov075	0x0211d3b4	data_ov075_0211d3b4	sEntObjYVsLoseAAnim	AnimFile(0x841b) = en1 data/player/Y_vs_lose_A.bca
+ov075	0x0211d3f4	data_ov075_0211d3f4	sEntObjYVsLoseBAnim	AnimFile(0x841c) = en1 data/player/Y_vs_lose_B.bca
+ov075	0x0211d38c	data_ov075_0211d38c	sEntObjYVsLoseCAnim	AnimFile(0x841d) = en1 data/player/Y_vs_lose_C.bca
+ov075	0x0211d384	data_ov075_0211d384	sEntObjYWaitAnim	AnimFile(0x8050) = ar0 data/player/Y_wait.bca
+ov075	0x0211d424	data_ov075_0211d424	sEntObjYWalkAnim	AnimFile(0x8051) = ar0 data/player/Y_walk.bca
+ov075	0x0211d42c	data_ov075_0211d42c	sEntObjYRunAnim	AnimFile(0x8048) = ar0 data/player/Y_run.bca
+ov075	0x0211d41c	data_ov075_0211d41c	sEntObjJumpAnim	AnimFile(0x8078) = ar0 data/player/jump.bca
+ov075	0x0211d40c	data_ov075_0211d40c	sEntObjYTxWaitTexSeq	TexSeqFile(0x804f) = ar0 data/player/Y_tx_wait.btp
+ov075	0x0211d3dc	data_ov075_0211d3dc	sEntObjYTxSleepWaitTexSeq	TexSeqFile(0x804e) = ar0 data/player/Y_tx_sleep_wait.btp
+ov075	0x0211c6f8	data_ov075_0211c6f8	sEnterSoloConfirmStep	Step record: pointer to member dScEntry_c::EnterSoloConfirm (ROM word)
+ov075	0x0211c700	data_ov075_0211c700	sEnterStepFadeOutStep	Step record: pointer to member dScEntry_c::EnterStepFadeOut (ROM word)
+ov075	0x0211c718	data_ov075_0211c718	sRenderWaitingTextStep	Step record: pointer to member dScEntry_c::RenderWaitingText (ROM word)
+ov075	0x0211c728	data_ov075_0211c728	sEnterResultsStep	Step record: pointer to member dScEntry_c::EnterResults (ROM word)
+ov075	0x0211c738	data_ov075_0211c738	sRenderCourseSelectTitleStep	Step record: pointer to member dScEntry_c::RenderCourseSelectTitle (ROM word)
+ov075	0x0211c740	data_ov075_0211c740	sUpdateControlSettingsStep	Step record: pointer to member dScEntry_c::UpdateControlSettings (ROM word)
+ov075	0x0211c748	data_ov075_0211c748	sUpdateQuitStep	Step record: pointer to member dScEntry_c::UpdateQuit (ROM word)
+ov075	0x0211c750	data_ov075_0211c750	sUpdateStepFadeOutStep	Step record: pointer to member dScEntry_c::UpdateStepFadeOut (ROM word)
+ov075	0x0211c758	data_ov075_0211c758	sEnterControlSettingsStep	Step record: pointer to member dScEntry_c::EnterControlSettings (ROM word)
+ov075	0x0211c760	data_ov075_0211c760	sUpdatePlayerSyncStep	Step record: pointer to member dScEntry_c::UpdatePlayerSync (ROM word)
+ov075	0x0211c768	data_ov075_0211c768	sEnterCourseSelectStep	Step record: pointer to member dScEntry_c::EnterCourseSelect (ROM word)
+ov075	0x0211c770	data_ov075_0211c770	sUpdateRematchPromptStep	Step record: pointer to member dScEntry_c::UpdateRematchPrompt (ROM word)
+ov075	0x0211c780	data_ov075_0211c780	sRenderWaitingTextStep2	Step record: pointer to member dScEntry_c::RenderWaitingText (ROM word)
+ov075	0x0211c798	data_ov075_0211c798	sRenderWinCountsStep	Step record: pointer to member dScEntry_c::RenderWinCounts (ROM word)
+ov075	0x0211c7a0	data_ov075_0211c7a0	sRenderControlSettingsStep	Step record: pointer to member dScEntry_c::RenderControlSettings (ROM word)
+ov075	0x0211c7a8	data_ov075_0211c7a8	sEnterQuitConfirmStep	Step record: pointer to member dScEntry_c::EnterQuitConfirm (ROM word)
+ov075	0x0211c7b0	data_ov075_0211c7b0	sEnterSoloStartStep	Step record: pointer to member dScEntry_c::EnterSoloStart (ROM word)
+ov075	0x0211c7b8	data_ov075_0211c7b8	sArmLinkHandshakeStep	Step record: pointer to member dScEntry_c::ArmLinkHandshake (ROM word)
+ov075	0x0211c7c8	data_ov075_0211c7c8	sUpdateQuitConfirmStep	Step record: pointer to member dScEntry_c::UpdateQuitConfirm (ROM word)
+ov075	0x0211c7d8	data_ov075_0211c7d8	sUpdateSoloConfirmStep	Step record: pointer to member dScEntry_c::UpdateSoloConfirm (ROM word)
+ov075	0x0211c7e8	data_ov075_0211c7e8	sUpdatePlayerSelectIntroStep	Step record: pointer to member dScEntry_c::UpdatePlayerSelectIntro (ROM word)
+ov075	0x0211c7f0	data_ov075_0211c7f0	sEnterQuitStep	Step record: pointer to member dScEntry_c::EnterQuit (ROM word)
+ov075	0x0211c800	data_ov075_0211c800	sUpdateSoundSettingsStep	Step record: pointer to member dScEntry_c::UpdateSoundSettings (ROM word)
+ov075	0x0211c808	data_ov075_0211c808	sUpdateRematchSyncStep	Step record: pointer to member dScEntry_c::UpdateRematchSync (ROM word)
+ov075	0x0211c810	data_ov075_0211c810	sEnterPlayerSelectIntroStep	Step record: pointer to member dScEntry_c::EnterPlayerSelectIntro (ROM word)
+ov075	0x0211c818	data_ov075_0211c818	sEnterRematchPromptStep	Step record: pointer to member dScEntry_c::EnterRematchPrompt (ROM word)
+ov075	0x0211c820	data_ov075_0211c820	sUpdateSettingsSyncStep	Step record: pointer to member dScEntry_c::UpdateSettingsSync (ROM word)
+ov075	0x0211c828	data_ov075_0211c828	sUpdateRecruitStep	Step record: pointer to member dScEntry_c::UpdateRecruit (ROM word)
+ov075	0x0211c830	data_ov075_0211c830	sUpdateResultsStep	Step record: pointer to member dScEntry_c::UpdateResults (ROM word)
+ov075	0x0211c838	data_ov075_0211c838	sRenderSoundSettingsStep	Step record: pointer to member dScEntry_c::RenderSoundSettings (ROM word)
+ov075	0x0211c840	data_ov075_0211c840	sUpdateMatchLoadingStep	Step record: pointer to member dScEntry_c::UpdateMatchLoading (ROM word)
+ov075	0x0211c848	data_ov075_0211c848	sEnterSettingsSyncStep	Step record: pointer to member dScEntry_c::EnterSettingsSync (ROM word)
+ov075	0x0211c850	data_ov075_0211c850	sEnterRecruitStep	Step record: pointer to member dScEntry_c::EnterRecruit (ROM word)
+ov075	0x0211c858	data_ov075_0211c858	sEnterRematchSyncStep	Step record: pointer to member dScEntry_c::EnterRematchSync (ROM word)
+ov075	0x0211c860	data_ov075_0211c860	sRenderResultsStep	Step record: pointer to member dScEntry_c::RenderResults (ROM word)
+ov075	0x0211c868	data_ov075_0211c868	sEnterSoundSettingsStep	Step record: pointer to member dScEntry_c::EnterSoundSettings (ROM word)
+ov075	0x0211c878	data_ov075_0211c878	sEnterPlayerSyncStep	Step record: pointer to member dScEntry_c::EnterPlayerSync (ROM word)
+ov075	0x0211c888	data_ov075_0211c888	sRenderWinCountsStep2	Step record: pointer to member dScEntry_c::RenderWinCounts (ROM word)
+ov075	0x0211c898	data_ov075_0211c898	sUpdateCourseSelectStep	Step record: pointer to member dScEntry_c::UpdateCourseSelect (ROM word)
+ov075	0x0211c8a0	data_ov075_0211c8a0	sEnterQuitMessageStep	Step record: pointer to member dScEntry_c::EnterQuitMessage (ROM word)
+ov075	0x0211c8a8	data_ov075_0211c8a8	sEnterMatchLoadingStep	Step record: pointer to member dScEntry_c::EnterMatchLoading (ROM word)
+ov075	0x0211c8b8	data_ov075_0211c8b8	sUpdateSoloStartStep	Step record: pointer to member dScEntry_c::UpdateSoloStart (ROM word)
+ov075	0x0211c8c0	data_ov075_0211c8c0	sEnterSessionStartStep	Step record: pointer to member dScEntry_c::EnterSessionStart (ROM word)
+ov075	0x0211c8c8	data_ov075_0211c8c8	sRenderRecruitTextStep	Step record: pointer to member dScEntry_c::RenderRecruitText (ROM word)
+ov075	0x0211c8d0	data_ov075_0211c8d0	sUpdateStepDelayStep	Step record: pointer to member dScEntry_c::UpdateStepDelay (ROM word)
+ov075	0x0211c8d8	data_ov075_0211c8d8	sUpdateSessionStartStep	Step record: pointer to member dScEntry_c::UpdateSessionStart (ROM word)
+ov075	0x0211d888	data_ov075_0211d888	sEntryRecruitSteps	StepSet {enter, behavior, render} = {EnterRecruit, UpdateRecruit, RenderRecruitText}
+ov075	0x0211d8a0	data_ov075_0211d8a0	sEntrySoloConfirmSteps	StepSet {enter, behavior, render} = {EnterSoloConfirm, UpdateSoloConfirm, 0}
+ov075	0x0211d8d0	data_ov075_0211d8d0	sEntrySessionStartSteps	StepSet {enter, behavior, render} = {EnterSessionStart, UpdateSessionStart, RenderWaitingText}
+ov075	0x0211d900	data_ov075_0211d900	sEntrySoloStartSteps	StepSet {enter, behavior, render} = {EnterSoloStart, UpdateSoloStart, 0}
+ov075	0x0211d918	data_ov075_0211d918	sEntryPlayerSyncSteps	StepSet {enter, behavior, render} = {EnterPlayerSync, UpdatePlayerSync, RenderWaitingText}
+ov075	0x0211d7c8	data_ov075_0211d7c8	sEntryArmLinkHandshakeSteps	StepSet {enter, behavior, render} = {0, ArmLinkHandshake, 0}
+ov075	0x0211d7e0	data_ov075_0211d7e0	sEntryResultsSteps	StepSet {enter, behavior, render} = {EnterResults, UpdateResults, RenderResults}
+ov075	0x0211d810	data_ov075_0211d810	sEntryRematchPromptSteps	StepSet {enter, behavior, render} = {EnterRematchPrompt, UpdateRematchPrompt, RenderWinCounts}
+ov075	0x0211d870	data_ov075_0211d870	sEntryRematchSyncSteps	StepSet {enter, behavior, render} = {EnterRematchSync, UpdateRematchSync, RenderWinCounts}
+ov075	0x0211d8b8	data_ov075_0211d8b8	sEntryQuitConfirmSteps	StepSet {enter, behavior, render} = {EnterQuitConfirm, UpdateQuitConfirm, 0}
+ov075	0x0211d8e8	data_ov075_0211d8e8	sEntryQuitSteps	StepSet {enter, behavior, render} = {EnterQuit, UpdateQuit, 0}
+ov075	0x0211d930	data_ov075_0211d930	sEntryQuitMessageSteps	StepSet {enter, behavior, render} = {EnterQuitMessage, 0, 0}
+ov075	0x0211d798	data_ov075_0211d798	sEntryControlSettingsSteps	StepSet {enter, behavior, render} = {EnterControlSettings, UpdateControlSettings, RenderControlSettings}
+ov075	0x0211d7f8	data_ov075_0211d7f8	sEntrySoundSettingsSteps	StepSet {enter, behavior, render} = {EnterSoundSettings, UpdateSoundSettings, RenderSoundSettings}
+ov075	0x0211d828	data_ov075_0211d828	sEntrySettingsSyncSteps	StepSet {enter, behavior, render} = {EnterSettingsSync, UpdateSettingsSync, 0}
+ov075	0x0211c660	data_ov075_0211c660	sEntObjCameraUp	dEntObj_c::SetCamera's G3i_LookAt up vector
+ov075	0x0211c8b0	data_ov075_0211c8b0	sDigitSprite	sprite whose tile index the score code adds a digit (or a star count) to before it is drawn
+ov075	0x0211cc44	data_ov075_0211cc44	sLoserOamAnim0	first of the four OAM animations a non-winner's results screen plays
+ov075	0x0211cc4c	data_ov075_0211cc4c	sLoserOamAnim1	second non-winner OAM animation
+ov075	0x0211cc54	data_ov075_0211cc54	sLoserOamAnim2	third non-winner OAM animation
+ov075	0x0211cc5c	data_ov075_0211cc5c	sLoserOamAnim3	fourth non-winner OAM animation
+ov075	0x0211cd54	data_ov075_0211cd54	sWinnerOamAnim0Frames	frames of sWinnerOamAnim0
+ov075	0x0211ca4c	data_ov075_0211ca4c	sWinnerOamAnim1Frames	frames of sWinnerOamAnim1
+ov075	0x0211cd7c	data_ov075_0211cd7c	sWinnerOamAnim2Frames	frames of sWinnerOamAnim2
+ov075	0x0211cc8c	data_ov075_0211cc8c	sLoseTextSpritesEn	sLoseTextSpritesByLanguage[0] (English; the language archives are cee, cef, ceg, cei, ces)
+ov075	0x0211d04c	data_ov075_0211d04c	sLoseTextSpritesFr	sLoseTextSpritesByLanguage[1] (French)
+ov075	0x0211d104	data_ov075_0211d104	sLoseTextSpritesDe	sLoseTextSpritesByLanguage[2] (German)
+ov075	0x0211ccb4	data_ov075_0211ccb4	sLoseTextSpritesIt	sLoseTextSpritesByLanguage[3] (Italian)
+ov075	0x0211d264	data_ov075_0211d264	sLoseTextSpritesEs	sLoseTextSpritesByLanguage[4] (Spanish)
+ov075	0x0211cc64	data_ov075_0211cc64	sWinTextSpritesEn	sWinTextSpritesByLanguage[0] (English)
+ov075	0x0211d014	data_ov075_0211d014	sWinTextSpritesFr	sWinTextSpritesByLanguage[1] (French)
+ov075	0x0211d0c4	data_ov075_0211d0c4	sWinTextSpritesDe	sWinTextSpritesByLanguage[2] (German)
+ov075	0x0211cda4	data_ov075_0211cda4	sWinTextSpritesIt	sWinTextSpritesByLanguage[3] (Italian)
+ov075	0x0211d2ac	data_ov075_0211d2ac	sWinTextSpritesEs	sWinTextSpritesByLanguage[4] (Spanish)

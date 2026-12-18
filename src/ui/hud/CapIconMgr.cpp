@@ -21,7 +21,7 @@
  * NSMBW lineage matches it. They keep C linkage.
  *
  * deslop leftovers:
- * - gPlayers and data_0209f3e8 are arm9 globals this TU does not own;
+ * - gPlayers and gMapCapIconOwners are arm9 globals this TU does not own;
  *   the player array's type remains outside this reconstruction.
  * - CapIconMgr_Dispatch and CapIconMgr_DispatchVs read mFlags bits 0, 1
  *   and 3 through the CapIconFlags view below; a mask test on the u8
@@ -37,8 +37,8 @@
 /* Per cap slot: dMap_c::Render draws the slot's cap icon while it is set. */
 extern unsigned char gMapCapIconShown[];
 extern unsigned char data_0208a0e0;
-extern signed char data_02092114;
-extern int data_0209f3e8[];
+extern signed char gStarSelectPickedCharacter;
+extern int gMapCapIconOwners[];
 /* The daPly_c*[] array. The shards disagreed scalar-vs-array; the array
  * spelling gives the same ldr for both uses ([0] = first element). */
 extern daPly_c *gPlayers[];
@@ -46,10 +46,10 @@ extern unsigned char gShowTouchScreenArrows;
 extern unsigned char gGameMode;
 extern signed char gCurrentSublevel;
 
-/* local extern: func_0202a8e0's first parameter is an address the callers
+/* local extern: ClaimMapCapIconSlot's first parameter is an address the callers
  * pass as object pointers; the definition spells it int. */
-int func_0202a8e0(int a, u8 b);
-int func_02029600(int x);
+int ClaimMapCapIconSlot(int a, u8 b);
+int IsActorOnCurrentMinimap(int x);
 extern "C" int SublevelToLevel(int i);
 
 extern "C" void CapIconMgr_DispatchVs(void);
@@ -145,7 +145,7 @@ void CapIconMgr_DispatchNoCap(void) {
             node->mFlags &= ~2;
             if (node->mSlot != -1) {
                 CapIconMgr_SetMapIconShown(node, 0);
-                data_0209f3e8[node->mSlot] = 0;
+                gMapCapIconOwners[node->mSlot] = 0;
             }
             node = node->mNext;
         }
@@ -164,7 +164,7 @@ void CapIconMgr_DispatchNoCap(void) {
             if (found != 0 || found != node->mOwner) {
                 if (node->mIconKind == 4) {
                     node->mFlags |= 2;
-                    node->mSlot = func_0202a8e0((int)node->mOwner, node->mCharacter);
+                    node->mSlot = ClaimMapCapIconSlot((int)node->mOwner, node->mCharacter);
                     CapIconMgr_SetMapIconShown(node, 1);
                     CapIconMgr_Commit(i, node->mIconKind, 0);
                     *dispatchFlags |= 2;
@@ -223,7 +223,7 @@ void CapIconMgr_Dispatch(void) {
                             if (flags->bank) {
                                 if (node->mSlot == -1) {
                                     node->mSlot =
-                                        func_0202a8e0((int)node->mOwner, node->mCharacter);
+                                        ClaimMapCapIconSlot((int)node->mOwner, node->mCharacter);
                                     node->mFlags |= 2;
                                     CapIconMgr_SetMapIconShown(node, 1);
                                 } else {
@@ -265,7 +265,7 @@ void CapIconMgr_Dispatch(void) {
 
             if (CapIconMgr_ShouldCommit(character, best, requestState, realSeen, bankSeen) != 0) {
                 best->mFlags |= 2;
-                best->mSlot = func_0202a8e0((int)best->mOwner, best->mCharacter);
+                best->mSlot = ClaimMapCapIconSlot((int)best->mOwner, best->mCharacter);
                 CapIconMgr_SetMapIconShown(best, 1);
                 CapIconMgr_Commit(character, best->mIconKind, best);
             } else {
@@ -321,7 +321,7 @@ int CapIconMgr_ShouldDispatch(int character, daPly_c *player) {
 /* The fifth parameter is passed by the caller and never read. */
 int CapIconMgr_ShouldCommit(int character, dCapIcon_c *best, int requestState, int realSeen,
                             int bankSeen) {
-    if (requestState == 0 && character == data_02092114) {
+    if (requestState == 0 && character == gStarSelectPickedCharacter) {
         gCapIconRequestFlags[character] |= 0x40;
         gCapIconDispatchFlags[character] |= 0x80;
         return 0;
@@ -374,7 +374,7 @@ void CapIconMgr_Commit(int character, unsigned iconKind, dCapIcon_c *icon) {
             return;
         if (iconKind >= 3)
             return;
-        if (func_02029600((int)icon->mOwner) == 0)
+        if (IsActorOnCurrentMinimap((int)icon->mOwner) == 0)
             return;
         gShowTouchScreenArrows = 1;
         func_02012790(0x24);
@@ -446,7 +446,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
             if (found != 0 || found != node->mOwner) {
                 if (((CapIconFlags *)&node->mFlags)->bank) {
                     if (node->mSlot == -1) {
-                        node->mSlot = func_0202a8e0((int)node->mOwner, node->mCharacter);
+                        node->mSlot = ClaimMapCapIconSlot((int)node->mOwner, node->mCharacter);
                         node->mFlags |= 2;
                         CapIconMgr_SetMapIconShown(node, 1);
                     }
@@ -472,7 +472,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
 
         if (CapIconMgr_ShouldCommitVs(character, best) != 0) {
             best->mFlags |= 2;
-            best->mSlot = func_0202a8e0((int)best->mOwner, best->mCharacter);
+            best->mSlot = ClaimMapCapIconSlot((int)best->mOwner, best->mCharacter);
             CapIconMgr_SetMapIconShown(best, 1);
             CapIconMgr_Commit(character, best->mIconKind, best);
             continue;

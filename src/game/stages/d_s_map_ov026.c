@@ -1,6 +1,6 @@
-/* Stage data of level 18 (files data/stage/water_land/: Dire, Dire Docks). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 18, "Water Land" in the debug stage select (files
+ * data/stage/water_land/: Dire, Dire Docks). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -217,14 +217,14 @@ CLPS_Block160 sWaterLandClps = {
 ObjTable sWaterLandArea1ObjTable = {0x0003, {0x00, 0x00}, &sWaterLandArea1ObjSubTables[0]};
 
 ObjSubTable sWaterLandArea0ObjSubTables[8] = {
-    {0x00, 0x1a, {0x00, 0x00}, &sWaterLandArea0Objects[0]},
-    {0x05, 0x38, {0x00, 0x00}, &sWaterLandArea0SimpleObjects[0]},
-    {0x40, 0x01, {0x00, 0x00}, &sWaterLandArea0Star2Objects[0]},
-    {0x60, 0x01, {0x00, 0x00}, &sWaterLandArea0Star3Objects[0]},
-    {0x80, 0x01, {0x00, 0x00}, &sWaterLandArea0Star4Objects[0]},
-    {0xa0, 0x01, {0x00, 0x00}, &sWaterLandArea0Star5Objects[0]},
-    {0xc0, 0x01, {0x00, 0x00}, &sWaterLandArea0Star6Objects[0]},
-    {0xe0, 0x01, {0x00, 0x00}, &sWaterLandArea0Star7Objects[0]},
+    {LVL_OBJ_STANDARD, 26, {0, 0}, &sWaterLandArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 56, {0, 0}, &sWaterLandArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star7Objects[0]},
 };
 
 char sWaterLandArea0TexAnimMaterialName1[16] = "mat_zy_water_0";
@@ -297,15 +297,15 @@ BTA_File sWaterLandArea1TexAnim = {
 };
 
 ObjSubTable sWaterLandObjSubTables[9] = {
-    {0x02, 0x2d, {0x00, 0x00}, &sWaterLandPathNodes[0]},
-    {0x03, 0x0e, {0x00, 0x00}, &sWaterLandPaths[0]},
-    {0x04, 0x01, {0x00, 0x00}, &sWaterLandViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sWaterLandMinimapTiles[0]},
-    {0x01, 0x05, {0x00, 0x00}, &sWaterLandEntrances[0]},
-    {0x08, 0x02, {0x00, 0x00}, &sWaterLandFog[0]},
-    {0x09, 0x01, {0x00, 0x00}, &sWaterLandDoors[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sWaterLandStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sWaterLandExits[0]},
+    {LVL_OBJ_PATH_NODE, 45, {0, 0}, &sWaterLandPathNodes[0]},
+    {LVL_OBJ_PATH, 14, {0, 0}, &sWaterLandPaths[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sWaterLandViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sWaterLandMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sWaterLandEntrances[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &sWaterLandFog[0]},
+    {LVL_OBJ_DOOR, 1, {0, 0}, &sWaterLandDoors[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sWaterLandStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sWaterLandExits[0]},
 };
 
 SimpleEntry sWaterLandArea0SimpleObjects[56] = {
@@ -360,9 +360,9 @@ CLPS_Block64 sObjWlSubmarineClps = {
 };
 
 ObjSubTable sWaterLandArea1ObjSubTables[3] = {
-    {0x00, 0x2d, {0x00, 0x00}, &sWaterLandArea1Objects[0]},
-    {0x05, 0x36, {0x00, 0x00}, &sWaterLandArea1SimpleObjects[0]},
-    {0x60, 0x01, {0x00, 0x00}, &sWaterLandArea1Star3Objects[0]},
+    {LVL_OBJ_STANDARD, 45, {0, 0}, &sWaterLandArea1Objects[0]},
+    {LVL_OBJ_SIMPLE, 54, {0, 0}, &sWaterLandArea1SimpleObjects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea1Star3Objects[0]},
 };
 
 ViewEntry sWaterLandViews[1] = {

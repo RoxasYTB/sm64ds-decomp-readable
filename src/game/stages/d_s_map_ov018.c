@@ -1,6 +1,6 @@
-/* Stage data of level 10 (files data/stage/snow_mt/: Cool, Cool Mountain). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 10, "Snow Mt" in the debug stage select (files
+ * data/stage/snow_mt/: Cool, Cool Mountain). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -101,16 +101,18 @@ const fx32 sSnowMtArea0TexAnimTranslations[91] = {
 
 ObjTable sSnowMtArea0ObjTable = {0x000b, {0x00, 0x00}, (void *)&sSnowMtArea0ObjSubTables};
 
-ObjSubTable sSnowMtObjSubTables[10] = {{0x02, 0x1c, {0x00, 0x00}, (void *)&sSnowMtPathNodes},
-                                       {0x03, 0x04, {0x00, 0x00}, (void *)&sSnowMtPaths},
-                                       {0x04, 0x04, {0x00, 0x00}, (void *)&sSnowMtViews},
-                                       {0x0b, 0x01, {0x00, 0x00}, (void *)&sSnowMtMinimapTiles},
-                                       {0x01, 0x05, {0x00, 0x00}, (void *)&sSnowMtEntrances},
-                                       {0x06, 0x02, {0x00, 0x00}, (void *)&sSnowMtTeleportSources},
-                                       {0x07, 0x02, {0x00, 0x00}, (void *)&sSnowMtTeleportDests},
-                                       {0x09, 0x01, {0x00, 0x00}, (void *)&sSnowMtDoors},
-                                       {0x0e, 0x01, {0x00, 0x00}, (void *)&sSnowMtStarCamera},
-                                       {0x0a, 0x01, {0x00, 0x00}, (void *)&sSnowMtExits}};
+ObjSubTable sSnowMtObjSubTables[10] = {
+    {LVL_OBJ_PATH_NODE, 28, {0, 0}, (void *)&sSnowMtPathNodes},
+    {LVL_OBJ_PATH, 4, {0, 0}, (void *)&sSnowMtPaths},
+    {LVL_OBJ_VIEW, 4, {0, 0}, (void *)&sSnowMtViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sSnowMtMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&sSnowMtEntrances},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&sSnowMtTeleportSources},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&sSnowMtTeleportDests},
+    {LVL_OBJ_DOOR, 1, {0, 0}, (void *)&sSnowMtDoors},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sSnowMtStarCamera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sSnowMtExits},
+};
 
 SimpleEntry sSnowMtArea0SimpleObjects[63] = {
     {0x5e29, (s16)0xf941, 0x09c4, (s16)0xf929},
@@ -370,17 +372,19 @@ StandardEntry sSnowMtArea0Star3Objects[2] = {
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
 };
 
-ObjSubTable sSnowMtArea0ObjSubTables[11] = {{0x00, 0x30, {0x00, 0x00}, (void *)&sSnowMtArea0Objects},
-                                       {0x05, 0x3f, {0x00, 0x00}, (void *)&sSnowMtArea0SimpleObjects},
-                                       {0x20, 0x03, {0x00, 0x00}, (void *)&sSnowMtArea0Star1Objects},
-                                       {0x25, 0x01, {0x00, 0x00}, (void *)&sSnowMtArea0Star1SimpleObjects},
-                                       {0x40, 0x04, {0x00, 0x00}, (void *)&sSnowMtArea0Star2Objects},
-                                       {0x60, 0x02, {0x00, 0x00}, (void *)&sSnowMtArea0Star3Objects},
-                                       {0x80, 0x03, {0x00, 0x00}, (void *)&sSnowMtArea0Star4Objects},
-                                       {0xa0, 0x03, {0x00, 0x00}, (void *)&sSnowMtArea0Star5Objects},
-                                       {0xa5, 0x01, {0x00, 0x00}, (void *)&sSnowMtArea0Star5SimpleObjects},
-                                       {0xc0, 0x02, {0x00, 0x00}, (void *)&sSnowMtArea0Star6Objects},
-                                       {0xe0, 0x02, {0x00, 0x00}, (void *)&sSnowMtArea0Star7Objects}};
+ObjSubTable sSnowMtArea0ObjSubTables[11] = {
+    {LVL_OBJ_STANDARD, 48, {0, 0}, (void *)&sSnowMtArea0Objects},
+    {LVL_OBJ_SIMPLE, 63, {0, 0}, (void *)&sSnowMtArea0SimpleObjects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sSnowMtArea0Star1Objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowMtArea0Star1SimpleObjects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&sSnowMtArea0Star2Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sSnowMtArea0Star3Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sSnowMtArea0Star4Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sSnowMtArea0Star5Objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowMtArea0Star5SimpleObjects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sSnowMtArea0Star6Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sSnowMtArea0Star7Objects},
+};
 
 Area sSnowMtAreas[1] = {
     {(struct ObjTable *)&sSnowMtArea0ObjTable, (void *)&sSnowMtArea0TexAnim, 0, {0x00, 0x7c, 0x15}}};

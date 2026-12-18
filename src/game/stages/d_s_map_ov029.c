@@ -1,6 +1,6 @@
-/* Stage data of level 21 (files data/stage/water_city/: Wet-Dry World). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 21, "Water City" in the debug stage select (files
+ * data/stage/water_city/: Wet-Dry World). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -127,9 +127,9 @@ TeleportSourceEntry sWaterCityTeleportSources[2] = {
 };
 
 ObjSubTable sWaterCityArea1ObjSubTables[3] = {
-    {0x00, 0x1e, {0x00, 0x00}, &sWaterCityArea1Objects[0]},
-    {0x05, 0x23, {0x00, 0x00}, &sWaterCityArea1SimpleObjects[0]},
-    {0xa0, 0x01, {0x00, 0x00}, &sWaterCityArea1Star5Objects[0]},
+    {LVL_OBJ_STANDARD, 30, {0, 0}, &sWaterCityArea1Objects[0]},
+    {LVL_OBJ_SIMPLE, 35, {0, 0}, &sWaterCityArea1SimpleObjects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea1Star5Objects[0]},
 };
 
 Area sWaterCityAreas[2] = {
@@ -237,27 +237,27 @@ StandardEntry sWaterCityEntrances[4] = {
 };
 
 ObjSubTable sWaterCityObjSubTables[8] = {
-    {0x04, 0x04, {0x00, 0x00}, &sWaterCityViews[0]},
-    {0x0b, 0x02, {0x00, 0x00}, &sWaterCityMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sWaterCityEntrances[0]},
-    {0x06, 0x02, {0x00, 0x00}, &sWaterCityTeleportSources[0]},
-    {0x07, 0x02, {0x00, 0x00}, &sWaterCityTeleportDests[0]},
-    {0x08, 0x02, {0x00, 0x00}, &sWaterCityFog[0]},
-    {0x09, 0x01, {0x00, 0x00}, &sWaterCityDoors[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sWaterCityStarCamera[0]},
+    {LVL_OBJ_VIEW, 4, {0, 0}, &sWaterCityViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, &sWaterCityMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sWaterCityEntrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sWaterCityTeleportSources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sWaterCityTeleportDests[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &sWaterCityFog[0]},
+    {LVL_OBJ_DOOR, 1, {0, 0}, &sWaterCityDoors[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sWaterCityStarCamera[0]},
 };
 
 ObjSubTable sWaterCityArea0ObjSubTables[10] = {
-    {0x00, 0x51, {0x00, 0x00}, &sWaterCityArea0Objects[0]},
-    {0x05, 0x22, {0x00, 0x00}, &sWaterCityArea0SimpleObjects[0]},
-    {0x20, 0x01, {0x00, 0x00}, &sWaterCityArea0Star1Objects[0]},
-    {0x40, 0x01, {0x00, 0x00}, &sWaterCityArea0Star2Objects[0]},
-    {0x60, 0x01, {0x00, 0x00}, &sWaterCityArea0Star3Objects[0]},
-    {0x80, 0x01, {0x00, 0x00}, &sWaterCityArea0Star4Objects[0]},
-    {0xa0, 0x01, {0x00, 0x00}, &sWaterCityArea0Star5Objects[0]},
-    {0xc0, 0x01, {0x00, 0x00}, &sWaterCityArea0Star6Objects[0]},
-    {0xe0, 0x01, {0x00, 0x00}, &sWaterCityArea0Star7Objects[0]},
-    {0xe5, 0x06, {0x00, 0x00}, &sWaterCityArea0Star7SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 81, {0, 0}, &sWaterCityArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 34, {0, 0}, &sWaterCityArea0SimpleObjects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star1Objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star2Objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star3Objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star4Objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star5Objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star6Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterCityArea0Star7Objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 6, {0, 0}, &sWaterCityArea0Star7SimpleObjects[0]},
 };
 
 CLPS_Block192 sWaterCityClps = {

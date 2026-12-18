@@ -1,6 +1,7 @@
-/* Stage data of level 23 (files data/stage/high_slider/: the Tall, Tall Mountain
- * slide). The level record dScStage_c loads, its object tables (level-wide, per area,
- * per star) and the blocks its actors use. */
+/* Stage data of level 23, "High Slider" in the debug stage select (files
+ * data/stage/high_slider/: the Tall, Tall Mountain slide). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -42,8 +43,8 @@ ExitEntry sHighSliderExits[1] = {
 };
 
 ObjSubTable sHighSliderArea0ObjSubTables[2] = {
-    {0x00, 0x0f, {0x00, 0x00}, (void *)&sHighSliderArea0Objects[0]},
-    {0x05, 0x32, {0x00, 0x00}, (void *)&sHighSliderArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 15, {0, 0}, (void *)&sHighSliderArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 50, {0, 0}, (void *)&sHighSliderArea0SimpleObjects[0]},
 };
 
 FogEntry sHighSliderFog[1] = {
@@ -67,12 +68,12 @@ LevelRec sHighSliderLevelInfo = {(struct CLPS_Block *)&sHighSliderClps,
                                 0x0000000f};
 
 ObjSubTable sHighSliderObjSubTables[6] = {
-    {0x04, 0x01, {0x00, 0x00}, (void *)&sHighSliderViews},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&sHighSliderMinimapTiles},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&sHighSliderEntrances[0]},
-    {0x08, 0x01, {0x00, 0x00}, (void *)&sHighSliderFog[0]},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&sHighSliderStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, (void *)&sHighSliderExits},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sHighSliderViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHighSliderMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sHighSliderEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, (void *)&sHighSliderFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHighSliderStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sHighSliderExits},
 };
 
 StandardEntry sHighSliderEntrances[4] = {

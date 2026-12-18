@@ -23,7 +23,7 @@
  *   case 13. Naming belongs in arm9.
  * Leftover: ApproachLinear2 stays mangled. No header. This TU's
  *   icon_c::Behavior.
- * Leftover: data_ov075_0211cb64 / 0211c720 / 0211c730 / 0211c954 are
+ * Leftover: sChoiceIconSprites / 0211c720 / 0211c730 / 0211c954 are
  *   OAM. 0211d72c / 0211d72e / 0211d740 / 0211d742 / 0211d754 /
  *   0211d756 / 0211d948 / 0211d94a are language- or type-indexed
  *   width/height pairs (4-byte stride). Their BSS remains external. The
@@ -44,9 +44,9 @@
  * its own and nested-class metadata now use complete native data ranges;
  * ancestor copies retain their separately configured homes.
  *
- * .text 0x02115ab8..0x021165b0. The unit goes on to 0x0211a854.
- * 37 separately owned functions still sit in the hole 0x021165b0..0x021190a4,
- * each its own file. d_s_entry_methods.cpp now owns 0x021190a4..0x0211a854
+ * The unit goes on past this file.
+ * 37 separately owned functions still sit in the hole after it,
+ * each its own file. d_s_entry_methods.cpp now owns the rest
  * (the player-select and sync steps, the helpers through
  * SetSteps, the six scene methods, the RESULT factory and the
  * OamAnimation and icon_c constructors). A licensed range cannot step
@@ -74,10 +74,10 @@ extern int func_0203d974(void);
 
 int GetLanguageIndex(void);
 
-extern OamAttr *data_ov075_0211cb64[];
-extern OamAttr data_ov075_0211c720[];
-extern OamAttr data_ov075_0211c730[];
-extern OamAttr *data_ov075_0211c954[];
+extern OamAttr *sChoiceIconSprites[];
+extern OamAttr sLeftArrowSprite[];
+extern OamAttr sRightArrowSprite[];
+extern OamAttr *sCharacterIconSprites[];
 extern short data_ov075_0211d72e[];
 extern short data_ov075_0211d742[];
 extern short data_ov075_0211d756[];
@@ -133,7 +133,7 @@ void dScEntry_c::icon_c::Render() {
             if (mReady != 0)
                 spriteIndex += 4;
         }
-        spriteData = (void *)data_ov075_0211cb64[spriteIndex];
+        spriteData = (void *)sChoiceIconSprites[spriteIndex];
 
         scale = mPressTimer;
         if (scale <= 0) {
@@ -182,19 +182,19 @@ void dScEntry_c::icon_c::Render() {
     case 3:
         if (mOn != 0)
             xy[0] = (s16)(xy[0] - 2);
-        sprite = data_ov075_0211c720;
+        sprite = sLeftArrowSprite;
         break;
 
     case 4:
         if (mOn != 0)
             xy[0] = (s16)(xy[0] + 2);
-        sprite = data_ov075_0211c730;
+        sprite = sRightArrowSprite;
         break;
 
     case 13:
         if (func_0203d974() != 0 && unk_020 >= 4)
             return;
-        sprite = data_ov075_0211c954[unk_020];
+        sprite = sCharacterIconSprites[unk_020];
         break;
 
     case 5:
@@ -357,7 +357,7 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
 /* recovered: dScEntry_c draws the per-player rows of the VS/wireless entry menu.
  *
  * One row per joined player (data_0209fc50 of them). With d = 4 - players, the rows
- * start at x = data_ov075_0211c6e8[d] and step by 16d + 0x38, which is how the layout
+ * start at x = sScoreRowStartX[d] and step by 16d + 0x38, which is how the layout
  * spreads two players wider apart than four.
  *
  * Each row emits three things through OAM::Render: the player icon at y = 0x98, the
@@ -381,9 +381,9 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
  *     operand order decides which of r0/r1 holds the shifted attribute word.
  */
 extern "C" {
-extern u8 data_ov075_0211c6e8[4];
+extern u8 sScoreRowStartX[4];
 extern OamAttr data_ov075_0211c7c0[];
-extern OamAttr data_ov075_0211c8b0[];
+extern OamAttr sDigitSprite[];
 extern OamAttr data_ov075_0211c870[];
 extern s8 gNumStageStars[];
 extern s16 gNumCoins[];
@@ -402,14 +402,14 @@ void dScEntry_c::RenderPlayerScores() {
     int i;
     int d = 4 - count;
     int xbase;
-    xbase = data_ov075_0211c6e8[d];
+    xbase = sScoreRowStartX[d];
     stride = (d * 16) + 56;
     for (i = 0; i < count; i++) {
         int *p;
         int pid = EntryPlayerIndex(i);
         OAM::Render(false, data_ov075_0211c7c0, xbase + i * stride, 152, -1, -1, 0x1000, 0x1000, 0,
                     -1);
-        p = (int *)OAM::Render(false, data_ov075_0211c8b0, xbase + 28 + i * stride, 152, -1, -1,
+        p = (int *)OAM::Render(false, sDigitSprite, xbase + 28 + i * stride, 152, -1, -1,
                                0x1000, 0);
         if (p != 0) {
             int *q = p + 1;
@@ -427,7 +427,7 @@ void dScEntry_c::RenderPlayerScores() {
             rem = n % 100;
             tens = rem / 10;
             if (hundreds != 0) {
-                p = (int *)OAM::Render(false, data_ov075_0211c8b0, xbase + 20 + i * stride, 176, -1,
+                p = (int *)OAM::Render(false, sDigitSprite, xbase + 20 + i * stride, 176, -1,
                                        -1, 0x1000, 0);
                 if (p != 0) {
                     int *q = p + 1;
@@ -439,7 +439,7 @@ void dScEntry_c::RenderPlayerScores() {
                 dx = dx + 4;
             }
             if ((tens != 0) || (hundreds != 0)) {
-                p = (int *)OAM::Render(false, data_ov075_0211c8b0, xbase + dx + i * stride, 176, -1,
+                p = (int *)OAM::Render(false, sDigitSprite, xbase + dx + i * stride, 176, -1,
                                        -1, 0x1000, 0);
                 if (p != 0) {
                     int *q = p + 1;
@@ -450,7 +450,7 @@ void dScEntry_c::RenderPlayerScores() {
             } else {
                 dx = dx + 4;
             }
-            p = (int *)OAM::Render(false, data_ov075_0211c8b0, xbase + dx + i * stride, 176, -1, -1,
+            p = (int *)OAM::Render(false, sDigitSprite, xbase + dx + i * stride, 176, -1, -1,
                                    0x1000, 0);
             if (p != 0) {
                 int *q = p + 1;
@@ -488,10 +488,10 @@ OamAttr data_ov075_0211c6f0[1] = {
 OamAttr data_ov075_0211c708[1] = {
     {0x00e0, 0xc1e0, 0x6080, 0xffff},
 };
-OamAttr data_ov075_0211c720[1] = {
+OamAttr sLeftArrowSprite[1] = {
     {0x00f8, 0x41f8, 0xf590, 0xffff},
 };
-OamAttr data_ov075_0211c730[1] = {
+OamAttr sRightArrowSprite[1] = {
     {0x00f8, 0x41f8, 0xf5d0, 0xffff},
 };
 OamAttr data_ov075_0211c778[1] = {
@@ -542,10 +542,10 @@ OamAttr data_ov075_0211d144[36] = {
     {0x4000, 0x81e8, 0x9194, 0x0000}, {0x0000, 0x4008, 0x9198, 0x0000},
     {0x4010, 0x41e8, 0x91d4, 0x0000}, {0x4010, 0x0008, 0x91d8, 0xffff},
 };
-OamAttr *data_ov075_0211c954[5] = {data_ov075_0211cac4, &data_ov075_0211cac4[4],
+OamAttr *sCharacterIconSprites[5] = {data_ov075_0211cac4, &data_ov075_0211cac4[4],
                                    &data_ov075_0211cac4[8], &data_ov075_0211cac4[12],
                                    data_ov075_0211d084};
-OamAttr *data_ov075_0211cb64[8] = {
+OamAttr *sChoiceIconSprites[8] = {
     data_ov075_0211c890, data_ov075_0211d144,      data_ov075_0211c778, &data_ov075_0211d144[9],
     data_ov075_0211c708, &data_ov075_0211d144[18], data_ov075_0211c6f0, &data_ov075_0211d144[27]};
 }
@@ -555,52 +555,52 @@ OamAttr *data_ov075_0211cb64[8] = {
    every pair registers the same empty destructor. Groups of five are what
    makes the language stores schedule like the ROM. Definition order is the
    static-init order. */
-extern dScEntry_c::Step data_ov075_0211c6f8;
-extern dScEntry_c::Step data_ov075_0211c700;
-extern dScEntry_c::Step data_ov075_0211c718;
-extern dScEntry_c::Step data_ov075_0211c728;
-extern dScEntry_c::Step data_ov075_0211c738;
-extern dScEntry_c::Step data_ov075_0211c740;
-extern dScEntry_c::Step data_ov075_0211c748;
-extern dScEntry_c::Step data_ov075_0211c750;
-extern dScEntry_c::Step data_ov075_0211c758;
-extern dScEntry_c::Step data_ov075_0211c760;
-extern dScEntry_c::Step data_ov075_0211c768;
-extern dScEntry_c::Step data_ov075_0211c770;
-extern dScEntry_c::Step data_ov075_0211c780;
-extern dScEntry_c::Step data_ov075_0211c798;
-extern dScEntry_c::Step data_ov075_0211c7a0;
-extern dScEntry_c::Step data_ov075_0211c7a8;
-extern dScEntry_c::Step data_ov075_0211c7b0;
-extern dScEntry_c::Step data_ov075_0211c7b8;
-extern dScEntry_c::Step data_ov075_0211c7c8;
-extern dScEntry_c::Step data_ov075_0211c7d8;
-extern dScEntry_c::Step data_ov075_0211c7e8;
-extern dScEntry_c::Step data_ov075_0211c7f0;
-extern dScEntry_c::Step data_ov075_0211c800;
-extern dScEntry_c::Step data_ov075_0211c808;
-extern dScEntry_c::Step data_ov075_0211c810;
-extern dScEntry_c::Step data_ov075_0211c818;
-extern dScEntry_c::Step data_ov075_0211c820;
-extern dScEntry_c::Step data_ov075_0211c828;
-extern dScEntry_c::Step data_ov075_0211c830;
-extern dScEntry_c::Step data_ov075_0211c838;
-extern dScEntry_c::Step data_ov075_0211c840;
-extern dScEntry_c::Step data_ov075_0211c848;
-extern dScEntry_c::Step data_ov075_0211c850;
-extern dScEntry_c::Step data_ov075_0211c858;
-extern dScEntry_c::Step data_ov075_0211c860;
-extern dScEntry_c::Step data_ov075_0211c868;
-extern dScEntry_c::Step data_ov075_0211c878;
-extern dScEntry_c::Step data_ov075_0211c888;
-extern dScEntry_c::Step data_ov075_0211c898;
-extern dScEntry_c::Step data_ov075_0211c8a0;
-extern dScEntry_c::Step data_ov075_0211c8a8;
-extern dScEntry_c::Step data_ov075_0211c8b8;
-extern dScEntry_c::Step data_ov075_0211c8c0;
-extern dScEntry_c::Step data_ov075_0211c8c8;
-extern dScEntry_c::Step data_ov075_0211c8d0;
-extern dScEntry_c::Step data_ov075_0211c8d8;
+extern dScEntry_c::Step sEnterSoloConfirmStep;
+extern dScEntry_c::Step sEnterStepFadeOutStep;
+extern dScEntry_c::Step sRenderWaitingTextStep;
+extern dScEntry_c::Step sEnterResultsStep;
+extern dScEntry_c::Step sRenderCourseSelectTitleStep;
+extern dScEntry_c::Step sUpdateControlSettingsStep;
+extern dScEntry_c::Step sUpdateQuitStep;
+extern dScEntry_c::Step sUpdateStepFadeOutStep;
+extern dScEntry_c::Step sEnterControlSettingsStep;
+extern dScEntry_c::Step sUpdatePlayerSyncStep;
+extern dScEntry_c::Step sEnterCourseSelectStep;
+extern dScEntry_c::Step sUpdateRematchPromptStep;
+extern dScEntry_c::Step sRenderWaitingTextStep2;
+extern dScEntry_c::Step sRenderWinCountsStep;
+extern dScEntry_c::Step sRenderControlSettingsStep;
+extern dScEntry_c::Step sEnterQuitConfirmStep;
+extern dScEntry_c::Step sEnterSoloStartStep;
+extern dScEntry_c::Step sArmLinkHandshakeStep;
+extern dScEntry_c::Step sUpdateQuitConfirmStep;
+extern dScEntry_c::Step sUpdateSoloConfirmStep;
+extern dScEntry_c::Step sUpdatePlayerSelectIntroStep;
+extern dScEntry_c::Step sEnterQuitStep;
+extern dScEntry_c::Step sUpdateSoundSettingsStep;
+extern dScEntry_c::Step sUpdateRematchSyncStep;
+extern dScEntry_c::Step sEnterPlayerSelectIntroStep;
+extern dScEntry_c::Step sEnterRematchPromptStep;
+extern dScEntry_c::Step sUpdateSettingsSyncStep;
+extern dScEntry_c::Step sUpdateRecruitStep;
+extern dScEntry_c::Step sUpdateResultsStep;
+extern dScEntry_c::Step sRenderSoundSettingsStep;
+extern dScEntry_c::Step sUpdateMatchLoadingStep;
+extern dScEntry_c::Step sEnterSettingsSyncStep;
+extern dScEntry_c::Step sEnterRecruitStep;
+extern dScEntry_c::Step sEnterRematchSyncStep;
+extern dScEntry_c::Step sRenderResultsStep;
+extern dScEntry_c::Step sEnterSoundSettingsStep;
+extern dScEntry_c::Step sEnterPlayerSyncStep;
+extern dScEntry_c::Step sRenderWinCountsStep2;
+extern dScEntry_c::Step sUpdateCourseSelectStep;
+extern dScEntry_c::Step sEnterQuitMessageStep;
+extern dScEntry_c::Step sEnterMatchLoadingStep;
+extern dScEntry_c::Step sUpdateSoloStartStep;
+extern dScEntry_c::Step sEnterSessionStartStep;
+extern dScEntry_c::Step sRenderRecruitTextStep;
+extern dScEntry_c::Step sUpdateStepDelayStep;
+extern dScEntry_c::Step sUpdateSessionStartStep;
 
 dScEntry_c::graphCallback_c sEntryGraphCallback;
 extern "C" EntryPair data_ov075_0211d948[14] __attribute__((aligned(4))) = {
@@ -618,41 +618,41 @@ extern "C" EntryPair data_ov075_0211d754[5] __attribute__((aligned(4))) = {
     EntryPair(0x20, 0x10), EntryPair(0x20, 0x10), EntryPair(0x28, 0x10), EntryPair(0x20, 0x10),
     EntryPair(0x30, 0x10)};
 
-dScEntry_c::StepSet EntryDelaySteps = {0, data_ov075_0211c8d0, 0};
-dScEntry_c::StepSet EntryFadeOutSteps = {data_ov075_0211c700, data_ov075_0211c750, 0};
-dScEntry_c::StepSet data_ov075_0211d888 = {data_ov075_0211c850, data_ov075_0211c828,
-                                           data_ov075_0211c8c8};
-dScEntry_c::StepSet data_ov075_0211d8a0 = {data_ov075_0211c6f8, data_ov075_0211c7d8, 0};
-dScEntry_c::StepSet data_ov075_0211d8d0 = {data_ov075_0211c8c0, data_ov075_0211c8d8,
-                                           data_ov075_0211c718};
-dScEntry_c::StepSet data_ov075_0211d900 = {data_ov075_0211c7b0, data_ov075_0211c8b8, 0};
-dScEntry_c::StepSet data_ov075_0211d918 = {data_ov075_0211c878, data_ov075_0211c760,
-                                           data_ov075_0211c780};
-dScEntry_c::StepSet EntryPlayerSelectIntroSteps = {data_ov075_0211c810, data_ov075_0211c7e8, 0};
-dScEntry_c::StepSet EntryCourseSelectSteps = {data_ov075_0211c768, data_ov075_0211c898,
-                                              data_ov075_0211c738};
-dScEntry_c::StepSet EntryMatchLoadingSteps = {data_ov075_0211c8a8, data_ov075_0211c840, 0};
-dScEntry_c::StepSet data_ov075_0211d7c8 = {0, data_ov075_0211c7b8, 0};
-dScEntry_c::StepSet data_ov075_0211d7e0 = {data_ov075_0211c728, data_ov075_0211c830,
-                                           data_ov075_0211c860};
-dScEntry_c::StepSet data_ov075_0211d810 = {data_ov075_0211c818, data_ov075_0211c770,
-                                           data_ov075_0211c888};
-dScEntry_c::StepSet data_ov075_0211d870 = {data_ov075_0211c858, data_ov075_0211c808,
-                                           data_ov075_0211c798};
-dScEntry_c::StepSet data_ov075_0211d8b8 = {data_ov075_0211c7a8, data_ov075_0211c7c8, 0};
-dScEntry_c::StepSet data_ov075_0211d8e8 = {data_ov075_0211c7f0, data_ov075_0211c748, 0};
-dScEntry_c::StepSet data_ov075_0211d930 = {data_ov075_0211c8a0, 0, 0};
-dScEntry_c::StepSet data_ov075_0211d798 = {data_ov075_0211c758, data_ov075_0211c740,
-                                           data_ov075_0211c7a0};
-dScEntry_c::StepSet data_ov075_0211d7f8 = {data_ov075_0211c868, data_ov075_0211c800,
-                                           data_ov075_0211c838};
-dScEntry_c::StepSet data_ov075_0211d828 = {data_ov075_0211c848, data_ov075_0211c820, 0};
+dScEntry_c::StepSet EntryDelaySteps = {0, sUpdateStepDelayStep, 0};
+dScEntry_c::StepSet EntryFadeOutSteps = {sEnterStepFadeOutStep, sUpdateStepFadeOutStep, 0};
+dScEntry_c::StepSet sEntryRecruitSteps = {sEnterRecruitStep, sUpdateRecruitStep,
+                                           sRenderRecruitTextStep};
+dScEntry_c::StepSet sEntrySoloConfirmSteps = {sEnterSoloConfirmStep, sUpdateSoloConfirmStep, 0};
+dScEntry_c::StepSet sEntrySessionStartSteps = {sEnterSessionStartStep, sUpdateSessionStartStep,
+                                           sRenderWaitingTextStep};
+dScEntry_c::StepSet sEntrySoloStartSteps = {sEnterSoloStartStep, sUpdateSoloStartStep, 0};
+dScEntry_c::StepSet sEntryPlayerSyncSteps = {sEnterPlayerSyncStep, sUpdatePlayerSyncStep,
+                                           sRenderWaitingTextStep2};
+dScEntry_c::StepSet EntryPlayerSelectIntroSteps = {sEnterPlayerSelectIntroStep, sUpdatePlayerSelectIntroStep, 0};
+dScEntry_c::StepSet EntryCourseSelectSteps = {sEnterCourseSelectStep, sUpdateCourseSelectStep,
+                                              sRenderCourseSelectTitleStep};
+dScEntry_c::StepSet EntryMatchLoadingSteps = {sEnterMatchLoadingStep, sUpdateMatchLoadingStep, 0};
+dScEntry_c::StepSet sEntryArmLinkHandshakeSteps = {0, sArmLinkHandshakeStep, 0};
+dScEntry_c::StepSet sEntryResultsSteps = {sEnterResultsStep, sUpdateResultsStep,
+                                           sRenderResultsStep};
+dScEntry_c::StepSet sEntryRematchPromptSteps = {sEnterRematchPromptStep, sUpdateRematchPromptStep,
+                                           sRenderWinCountsStep2};
+dScEntry_c::StepSet sEntryRematchSyncSteps = {sEnterRematchSyncStep, sUpdateRematchSyncStep,
+                                           sRenderWinCountsStep};
+dScEntry_c::StepSet sEntryQuitConfirmSteps = {sEnterQuitConfirmStep, sUpdateQuitConfirmStep, 0};
+dScEntry_c::StepSet sEntryQuitSteps = {sEnterQuitStep, sUpdateQuitStep, 0};
+dScEntry_c::StepSet sEntryQuitMessageSteps = {sEnterQuitMessageStep, 0, 0};
+dScEntry_c::StepSet sEntryControlSettingsSteps = {sEnterControlSettingsStep, sUpdateControlSettingsStep,
+                                           sRenderControlSettingsStep};
+dScEntry_c::StepSet sEntrySoundSettingsSteps = {sEnterSoundSettingsStep, sUpdateSoundSettingsStep,
+                                           sRenderSoundSettingsStep};
+dScEntry_c::StepSet sEntrySettingsSyncSteps = {sEnterSettingsSyncStep, sUpdateSettingsSyncStep, 0};
 
 /* Left x of the first player row, indexed by 4 - players. */
-extern "C" u8 data_ov075_0211c6e8[4] = {0x20, 0x2c, 0x48, 0x00};
+extern "C" u8 sScoreRowStartX[4] = {0x20, 0x2c, 0x48, 0x00};
 
 /* Course id started for each VS course slot. */
-extern "C" s8 data_ov075_0211c6ec[4] = {0x33, 0x2b, 0x1d, 0x2a};
+extern "C" s8 sVsCourseSublevels[4] = {0x33, 0x2b, 0x1d, 0x2a};
 
 /* X the language tag is drawn at, indexed by language. Read-only, so the
    compiler files it in .rodata where the cartridge keeps it. */

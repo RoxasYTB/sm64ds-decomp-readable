@@ -2,8 +2,8 @@
 /* leftovers:
  * - defer_codegen off stays, and the file stays in ROM order.
  *   Reordering moves the run.
- * - The destructor is written so D1 lands at 0x020addfc and D0 at
- *   0x020ade54. The extra D2 is unreferenced and dropped at link.
+ * - The destructor is written so D1 lands below D0.
+ * The extra D2 is unreferenced and dropped at link.
  *   It is the key function, so this file emits the vtable. The
  *   native vtable, typeinfo and profile now own their complete data range.
  * - common.h stays before dScStarSel_c.h. The other order grows
@@ -14,8 +14,7 @@
  * - data_020a0e58 is PadData[], so the 4-byte record stride is in the
  *   type. A flat u16[i*2] form costs UpdateCharacterSelect seventeen words.
  *
- * dScStarSel_c, the star-select screen. ov003 .text
- * 0x020addfc..0x020b0580. Base is dScene_c.
+ * dScStarSel_c, the star-select screen. ov003 code. Base is dScene_c.
  */
 #pragma defer_codegen off
 #include "common.h"
@@ -29,9 +28,9 @@
 /* Eye, focus, and up for G3i_LookAt_. 20.12 fixed-point.
    extern keeps the retail global binding; a plain const would be local.
    The first two are declared out of address order: mwcc emits that pair reversed. */
-extern const VecFx32 data_ov003_020b1338 = {0, 0x1000, 0};
-extern const VecFx32 data_ov003_020b132c = {0, 0, 0x00f60000};
-extern const VecFx32 data_ov003_020b1344 = {0, 0, 0};
+extern const VecFx32 sStarSelectCameraUp = {0, 0x1000, 0};
+extern const VecFx32 sStarSelectCameraPos = {0, 0, 0x00f60000};
+extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #include "dFdBrightness_c.h"
 #include "dFdColor_c.h"
 #include "OAM.h"
@@ -59,7 +58,7 @@ extern PadData data_020a0e58[];
 void OamRender10_d_s_star_sel_methods(int, void *, int, int, int, int, int, int, int, int);
 extern s8 gNextSublevel;
 extern s32 gGlobalTimer;
-extern u8 data_02092128[];
+extern u8 gPlayerCharacters[];
 extern signed char gNumLives;
 extern OamAttr gStarSelPlateMarkSelected;
 extern OamAttr gStarSelPlateMarkUnselected;
@@ -79,17 +78,17 @@ int IsStarCollectedInLevel(s8 levelID, s32 starID);
 
 void CopyToViewMat(const Matrix4x3 *);
 
-// ROM 0x020addfc, size 0x58; vtable slot 16. Written first so D1 and D0 are
+// vtable slot 16. Written first so D1 and D0 are
 // emitted first, as in the cartridge. The body is empty: tearing down the
 // dExtSimpleModel_c pair (__cxa_vec_cleanup) and the base destructors is all
 // compiler-generated.
 dScStarSel_c::~dScStarSel_c() {}
 
-// ROM 0x020ade54, size 0x6c; vtable slot 17. The deleting destructor has no
+// vtable slot 17. The deleting destructor has no
 // source of its own: mwccarm emits it from the definition above, directly
 // after D1, ending with dScene_c's inline operator delete.
 
-// ROM 0x020adec0, size 0x90. The inverse of GetCursorCharacter: maps a
+// The inverse of GetCursorCharacter: maps a
 // character index to its strip slot, or 0 when it has none.
 int dScStarSel_c::GetCharacterSlot(unsigned int chr) {
     unsigned char mode = mStripMode;
@@ -117,7 +116,7 @@ int dScStarSel_c::GetCharacterSlot(unsigned int chr) {
     return 0;
 }
 
-// ROM 0x020adf50, size 0x78. Maps the strip slot mCharCursor to a character
+// Maps the strip slot mCharCursor to a character
 // index: through sStarSelectCharacterOrder when mStripMode is 4, otherwise the
 // mCharCursor-th unlocked character when mStripMode is 2 or more; else 0.
 int dScStarSel_c::GetCursorCharacter() {
@@ -140,7 +139,7 @@ int dScStarSel_c::GetCursorCharacter() {
     return 0;
 }
 
-// ROM 0x020adfc8, size 0xe8. Draws the coin record of the current level
+// Draws the coin record of the current level
 // (SaveData::GetCoinRecord) as three digits drawn right to left, then the
 // TIMES and COIN sprites.
 void dScStarSel_c::RenderCoinScore() {
@@ -160,7 +159,7 @@ void dScStarSel_c::RenderCoinScore() {
     OAM::Render(0, &OAM::COIN, x - 16, 76, -1, -1, 0);
 }
 
-// ROM 0x020ae0b0, size 0xf4. Draws the power-star count: NumStars() as three
+// Draws the power-star count: NumStars() as three
 // digits, drawn right to left, then the TIMES and POWER_STAR sprites.
 void dScStarSel_c::RenderStarCount() {
     int x;
@@ -188,7 +187,7 @@ void dScStarSel_c::RenderStarCount() {
     OAM::Render(0, &OAM::POWER_STAR, x - 16, y + 8, -1, -1, 0);
 }
 
-// ROM 0x020ae1a4, size 0x94. Splits value into three decimal digits in
+// Splits value into three decimal digits in
 // mDigits[0..2], dividing by sStarSelectDecimalDivisors[i] in turn; leading
 // zeros are stored as -1 (blank) except the last digit.
 void dScStarSel_c::CalculateDigits(int value) {
@@ -207,7 +206,7 @@ void dScStarSel_c::CalculateDigits(int value) {
     }
 }
 
-// ROM 0x020ae238, size 0x120. Draws the life counter: the LIFE_ICONS entry for
+// Draws the life counter: the LIFE_ICONS entry for
 // mLifeIcon, the TIMES sprite, and the three digits of gNumLives.
 void dScStarSel_c::RenderLifeCount() {
     int x;
@@ -236,7 +235,7 @@ void dScStarSel_c::RenderLifeCount() {
     }
 }
 
-// ROM 0x020ae358, size 0x398. Per-frame selection handling: record hit
+// Per-frame selection handling: record hit
 // tests and the D-pad.
 //
 // gActivePlayerSlot selects the active TouchInfo in gTouchInfo. If that record is
@@ -247,8 +246,8 @@ void dScStarSel_c::RenderLifeCount() {
 // Failing that (and only with mStripMode above 1 and gSaveBlock.file.mCharacter == 3),
 // the three characters are scanned in order: for each unlocked i, x and y
 // of the same record are tested against mCharX/mCharY, and a hit sets
-// mCursorTarget 1, mCharCursor to its strip slot, and mPickedChar, data_02092128
-// and data_02092114 to the character, mAnimMode 2, and plays the same sound.
+// mCursorTarget 1, mCharCursor to its strip slot, and mPickedChar, gPlayerCharacters
+// and gStarSelectPickedCharacter to the character, mAnimMode 2, and plays the same sound.
 //
 // With no record active, the d-pad bits of data_020a0e58[0].held move the
 // selection: mCharRepeatTimer counts down, and while it is zero a held left/right
@@ -295,8 +294,8 @@ void dScStarSel_c::UpdateCharacterSelect() {
                     if (((unsigned short)((gTouchInfo[ri].y - mCharY[i]) + 24)) < 43) {
                         mCursorTarget = 1;
                         mCharCursor = GetCharacterSlot(i);
-                        data_02092128[0] = i;
-                        data_02092114 = i;
+                        gPlayerCharacters[0] = i;
+                        gStarSelectPickedCharacter = i;
                         mPickedChar = i;
                         mPickPressTimer = (gFrameStep * 3);
                         mAnimMode = 2;
@@ -356,10 +355,10 @@ void dScStarSel_c::UpdateCharacterSelect() {
     mCharRepeatTimer = 0;
 }
 
-// ROM 0x020ae6f0, size 0x4; vtable slot 12. Empty override.
+// vtable slot 12. Empty override.
 void dScStarSel_c::OnPendingDestroy() {}
 
-// ROM 0x020ae6f4, size 0x944; vtable slot 9. Draws the whole screen: level
+// vtable slot 9. Draws the whole screen: level
 // number, the star plates, the character strip, the cursor and the bottom sprite.
 //
 // The two-digit level-number block was the last residue (13 words): the cartridge
@@ -399,7 +398,7 @@ s32 dScStarSel_c::Render() {
 
     if (SublevelToLevel(gNextSublevel) <= 0xe) {
         G3i_PerspectiveW_(FX_SinIdx(0xb), FX_CosIdx(0xb), 0x1555, 0x1000, 0x1388000, 0x1000, 1, 0);
-        G3i_LookAt_(&data_ov003_020b132c, &data_ov003_020b1338, &data_ov003_020b1344, true,
+        G3i_LookAt_(&sStarSelectCameraPos, &sStarSelectCameraUp, &sStarSelectCameraTarget, true,
                     (MtxFx43 *)&mtx);
         CopyToViewMat(&mtx);
 
@@ -547,7 +546,7 @@ s32 dScStarSel_c::Render() {
     return 1;
 }
 
-// ROM 0x020af038, size 0x834; vtable slot 6.
+// vtable slot 6.
 //
 // The stylus-hit loop takes the touch x through a pointer to the slot's TouchInfo.
 // The y byte is not a named local: it is read in the loop condition straight off
@@ -606,8 +605,8 @@ s32 dScStarSel_c::Behavior() {
             } else if (mAnimMode == 0) {
                 if (val == 1) {
                     num = GetCursorCharacter();
-                    data_02092128[0] = num;
-                    data_02092114 = num;
+                    gPlayerCharacters[0] = num;
+                    gStarSelectPickedCharacter = num;
                     mPickedChar = num;
                     mPickPressTimer = gFrameStep * 3;
                     mAnimMode = 2;
@@ -797,7 +796,7 @@ s32 dScStarSel_c::Behavior() {
     return 1;
 }
 
-// ROM 0x020af86c, size 0x34; vtable slot 3.
+// vtable slot 3.
 s32 dScStarSel_c::CleanupResources() {
     CleanCommonModelDataArr();
     Sound::UnsetPlayerVoiceGroup();
@@ -1020,7 +1019,7 @@ s32 dScStarSel_c::InitResources() {
     file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_NCL_BIN);
     GXS_LoadOBJPltt(file, 0, 0x200);
     Deallocate(file);
-    data_02092128[0] = gSaveBlock.file.mCharacter;
+    gPlayerCharacters[0] = gSaveBlock.file.mCharacter;
     switch (gSaveBlock.file.mCharacter) {
     case 0:
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCG_BIN);

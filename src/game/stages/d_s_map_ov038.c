@@ -1,6 +1,6 @@
-/* Stage data of level 30 (files data/stage/suisou/: the Secret Aquarium). The level
- * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
- * blocks its actors use. */
+/* Stage data of level 30, "Suisou" in the debug stage select (files
+ * data/stage/suisou/: the Secret Aquarium). The level record dScStage_c loads, its
+ * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -41,8 +41,8 @@ ViewEntry sSuisouViews[1] = {
     {0x02, 0xff, 0x0000, (s16)0xfed4, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
 ObjSubTable sSuisouArea0ObjSubTables[2] = {
-    {0x00, 0x02, {0x00, 0x00}, &sSuisouArea0Objects[0]},
-    {0x05, 0x41, {0x00, 0x00}, &sSuisouArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &sSuisouArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 65, {0, 0}, &sSuisouArea0SimpleObjects[0]},
 };
 
 u8 sSuisouFog[16] = {
@@ -74,12 +74,12 @@ CLPS_Block sSuisouClps = {
 };
 
 ObjSubTable sSuisouObjSubTables[6] = {
-    {0x04, 0x01, {0x00, 0x00}, &sSuisouViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sSuisouMinimapTiles[0]},
-    {0x01, 0x04, {0x00, 0x00}, &sSuisouEntrances[0]},
-    {0x08, 0x02, {0x00, 0x00}, &sSuisouFog[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &sSuisouMinimapScales[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sSuisouStarCamera[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &sSuisouViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sSuisouMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sSuisouEntrances[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &sSuisouFog[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sSuisouMinimapScales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sSuisouStarCamera[0]},
 };
 
 StandardEntry sSuisouEntrances[4] = {

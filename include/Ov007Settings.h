@@ -72,7 +72,7 @@ typedef struct Ov007Settings {
 typedef char Ov007Settings_size_must_be_0x3c[sizeof(Ov007Settings) == 0x3c ? 1 : -1];
 
 /* StartMenu's first argument: the hooks dScDSMT_c hands the menu
- * (data_ov007_02103290). */
+ * (sDsmtMenuHooks). */
 struct Ov007MenuHooks {
     int alloc;               /* 0x00: installed by MenuMem_SetAllocHook */
     int free;                /* 0x04: MenuMem_SetFreeHook */

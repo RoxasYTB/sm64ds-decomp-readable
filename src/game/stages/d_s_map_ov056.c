@@ -1,6 +1,6 @@
-/* Stage data of level 48 (files data/stage/ex_w_map/). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
+/* Stage data of level 48, "Ex Wario Map" in the debug stage select (files
+ * data/stage/ex_w_map/). The level record dScStage_c loads, its object tables (level-
+ * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -48,8 +48,8 @@ char sExWMapArea0TexAnimMaterialName1[12] = "mat_nagare";
 char sExWMapArea0TexAnimMaterialName0[12] = "mat_water";
 char sExWMapArea0TexAnimMaterialName2[16] = "mat_nagare_kiwa";
 ObjSubTable sExWMapArea0ObjSubTables[2] = {
-    {0x00, 0x2c, {0x00, 0x00}, &sExWMapArea0Objects[0]},
-    {0x05, 0x3a, {0x00, 0x00}, &sExWMapArea0SimpleObjects[0]},
+    {LVL_OBJ_STANDARD, 44, {0, 0}, &sExWMapArea0Objects[0]},
+    {LVL_OBJ_SIMPLE, 58, {0, 0}, &sExWMapArea0SimpleObjects[0]},
 };
 ExitEntry sExWMapExits[1] = {
     {(s16)0xd8fa, (s16)0xf56b, 0x1a96, (s16)0xc000, 0x0000, {0x31, 0x00, 0x01, 0xff}}};
@@ -82,14 +82,14 @@ ViewEntry sExWMapViews[3] = {
     {0x02, 0xff, (s16)0xdf14, (s16)0xf96b, 0x1674, {0x00, 0x00}, (s16)0xaaab, 0x0000},
 };
 ObjSubTable sExWMapObjSubTables[8] = {
-    {0x02, 0x20, {0x00, 0x00}, &sExWMapPathNodes[0]},
-    {0x03, 0x0d, {0x00, 0x00}, &sExWMapPaths[0]},
-    {0x04, 0x03, {0x00, 0x00}, &sExWMapViews[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &sExWMapMinimapTiles[0]},
-    {0x01, 0x02, {0x00, 0x00}, &sExWMapEntrances[0]},
-    {0x08, 0x01, {0x00, 0x00}, &sExWMapFog[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &sExWMapStarCamera[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &sExWMapExits[0]},
+    {LVL_OBJ_PATH_NODE, 32, {0, 0}, &sExWMapPathNodes[0]},
+    {LVL_OBJ_PATH, 13, {0, 0}, &sExWMapPaths[0]},
+    {LVL_OBJ_VIEW, 3, {0, 0}, &sExWMapViews[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExWMapMinimapTiles[0]},
+    {LVL_OBJ_ENTRANCE, 2, {0, 0}, &sExWMapEntrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &sExWMapFog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sExWMapStarCamera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &sExWMapExits[0]},
 };
 struct PathDef sExWMapPaths[13] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f}, {0x0002, 0x02, 0xff, 0x01, 0x7f},

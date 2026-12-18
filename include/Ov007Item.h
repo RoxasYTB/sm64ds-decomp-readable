@@ -8,7 +8,7 @@
 /* Reconstructed layouts and names, not recovered class identity: the ov007
  * menu's selectable items, all allocated by Item_Create. Two callers
  * build separate sets: ItemNode_Create builds nine from
- * data_ov007_020ccbc4 with no hit box, each paired with its own OAM node;
+ * sItemNodeLayouts with no hit box, each paired with its own OAM node;
  * ItemView_Create builds 0x18 item views from gItemLayouts with
  * hit boxes, each paired with an Ov007Sprite. Item_UpdateState ticks an
  * item's state. */
@@ -26,7 +26,7 @@ enum ItemState {
 };
 
 /* The 10-byte layout row an item points at (ItemNode_Create passes
- * data_ov007_020ccbc4 + index * 10, ItemView_Create gItemLayouts
+ * sItemNodeLayouts + index * 10, ItemView_Create gItemLayouts
  * + index * 10). Item_ResetPosition seeds the item position from home;
  * Item_SetSlidePosition slides it by slide. */
 typedef struct Ov007ItemLayout {
@@ -37,7 +37,7 @@ typedef struct Ov007ItemLayout {
     s16 slideY; /* 0x8 */
 } Ov007ItemLayout;
 
-/* The 8-byte record of data_ov007_020ccb7c, one per menu item:
+/* The 8-byte record of sItemNodeSprites, one per menu item:
  * ItemNode_Create reads the item's sprite bank and node animation count
  * (OamNode_Create) from it, and uses animIndices for the node's
  * per-animation entries in that bank. */

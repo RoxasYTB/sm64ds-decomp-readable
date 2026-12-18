@@ -1,6 +1,7 @@
-/* Stage data of level 25 (files data/stage/tibi_deka_t/: Tiny-Huge Island, tiny side).
- * The level record dScStage_c loads, its object tables (level-wide, per area, per
- * star) and the blocks its actors use. */
+/* Stage data of level 25, "Tibi Deka T" in the debug stage select (files
+ * data/stage/tibi_deka_t/: Tiny-Huge Island, tiny side). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -220,29 +221,29 @@ ExitEntry sTibiDekaTExits[3] = {
 };
 
 ObjSubTable sTibiDekaTObjSubTables[10] = {
-    {0x02, 0x11, {0x00, 0x00}, &sTibiDekaTPathNodes},
-    {0x03, 0x03, {0x00, 0x00}, &sTibiDekaTPaths},
-    {0x04, 0x07, {0x00, 0x00}, &sTibiDekaTViews},
-    {0x0b, 0x01, {0x00, 0x00}, &sTibiDekaTMinimapTiles},
-    {0x01, 0x07, {0x00, 0x00}, &sTibiDekaTEntrances},
-    {0x06, 0x01, {0x00, 0x00}, &sTibiDekaTTeleportSources},
-    {0x07, 0x01, {0x00, 0x00}, &sTibiDekaTTeleportDests},
-    {0x0c, 0x01, {0x00, 0x00}, &sTibiDekaTMinimapScales},
-    {0x0e, 0x01, {0x00, 0x00}, &sTibiDekaTStarCamera},
-    {0x0a, 0x03, {0x00, 0x00}, &sTibiDekaTExits},
+    {LVL_OBJ_PATH_NODE, 17, {0, 0}, &sTibiDekaTPathNodes},
+    {LVL_OBJ_PATH, 3, {0, 0}, &sTibiDekaTPaths},
+    {LVL_OBJ_VIEW, 7, {0, 0}, &sTibiDekaTViews},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sTibiDekaTMinimapTiles},
+    {LVL_OBJ_ENTRANCE, 7, {0, 0}, &sTibiDekaTEntrances},
+    {LVL_OBJ_TELEPORT_SOURCE, 1, {0, 0}, &sTibiDekaTTeleportSources},
+    {LVL_OBJ_TELEPORT_DEST, 1, {0, 0}, &sTibiDekaTTeleportDests},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sTibiDekaTMinimapScales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sTibiDekaTStarCamera},
+    {LVL_OBJ_EXIT, 3, {0, 0}, &sTibiDekaTExits},
 };
 
 ObjSubTable sTibiDekaTArea0ObjSubTables[10] = {
-    {0x00, 0x3a, {0x00, 0x00}, &sTibiDekaTArea0Objects},
-    {0x05, 0x17, {0x00, 0x00}, &sTibiDekaTArea0SimpleObjects},
-    {0x20, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star1Objects},
-    {0x40, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star2Objects},
-    {0x60, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star3Objects},
-    {0x80, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star4Objects},
-    {0x85, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star4SimpleObjects},
-    {0xa0, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star5Objects},
-    {0xc0, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star6Objects},
-    {0xe0, 0x01, {0x00, 0x00}, &sTibiDekaTArea0Star7Objects},
+    {LVL_OBJ_STANDARD, 58, {0, 0}, &sTibiDekaTArea0Objects},
+    {LVL_OBJ_SIMPLE, 23, {0, 0}, &sTibiDekaTArea0SimpleObjects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star1Objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star2Objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star3Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star4Objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 1, {0, 0}, &sTibiDekaTArea0Star4SimpleObjects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star5Objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star6Objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaTArea0Star7Objects},
 };
 
 ViewEntry sTibiDekaTViews[7] = {
