@@ -1,0 +1,3301 @@
+{
+ "meta": {
+  "generated": "2026-12-18T05:22:35+01:00",
+  "base": {
+   "rev": "9453bca729ff0660a0051d42ea85e7679361eb60",
+   "subject": "Import tangosdev/sm64ds-decomp @ d26f276 (MIT)",
+   "upstream": "tangosdev/sm64ds-decomp@d26f276",
+   "same_tree_as_upstream": true
+  },
+  "head": {
+   "rev": "ceb4c5cfa19edc32c8f7236e58e3b051b119bf1e",
+   "subject": "Merge names/N2: the player",
+   "date": "2026-12-18T04:53:55+01:00"
+  },
+  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals other than 0 and 1 inside function bodies,\n               outside asm blocks (\"magic numbers\"); named constants are numeric\n               #defines, enumerators and file-scope const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments. The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
+ },
+ "base": {
+  "lines": {
+   "files": 1811,
+   "total": 393992,
+   "comment": 65801,
+   "code": 286641,
+   "blank": 36932,
+   "comment_text": 65736,
+   "asm": 4618
+  },
+  "identifiers": {
+   "occurrences": {
+    "member": 406,
+    "function": 6967,
+    "embeds_address": 28654,
+    "local": 2975,
+    "data": 21545
+   },
+   "distinct": {
+    "member": 146,
+    "function": 1241,
+    "embeds_address": 6985,
+    "local": 518,
+    "data": 5731
+   },
+   "all_distinct": 34512
+  },
+  "types": {
+   "struct_class_union_definitions": 1468,
+   "enum_definitions": 562,
+   "named_types": 1563,
+   "placeholder_type_names": 6,
+   "members_declared": 10126,
+   "members_placeholder": 158,
+   "members_padding": 789
+  },
+  "constants": {
+   "function_bodies": 11033,
+   "magic_literals_in_function_bodies": 48668,
+   "named_defines": 835,
+   "enumerators": 3260,
+   "const_scalars": 24,
+   "named_constants_total": 4119,
+   "top_magic_values": [
+    [
+     "2",
+     4839
+    ],
+    [
+     "3",
+     3562
+    ],
+    [
+     "4",
+     2883
+    ],
+    [
+     "0x1000",
+     2363
+    ],
+    [
+     "12",
+     1803
+    ],
+    [
+     "8",
+     1507
+    ],
+    [
+     "5",
+     1342
+    ],
+    [
+     "6",
+     953
+    ],
+    [
+     "7",
+     751
+    ],
+    [
+     "0x800",
+     670
+    ],
+    [
+     "0x10",
+     623
+    ],
+    [
+     "16",
+     612
+    ]
+   ]
+  },
+  "addresses": {
+   "source_literals": {
+    "module": 11,
+    "tcm": 11,
+    "shared": 12,
+    "mmio": 94,
+    "hw": 96,
+    "defs": 133
+   },
+   "source_literals_total_excluding_defs": 224,
+   "address_comments": 5274
+  },
+  "files": {
+   "src_include_files": 1811,
+   "src_unnamed_files": 403
+  }
+ },
+ "head": {
+  "lines": {
+   "files": 1811,
+   "total": 392031,
+   "comment": 62541,
+   "code": 287915,
+   "blank": 36957,
+   "comment_text": 63512,
+   "asm": 4618
+  },
+  "identifiers": {
+   "occurrences": {
+    "member": 360,
+    "function": 3630,
+    "embeds_address": 15613,
+    "local": 2780,
+    "data": 11875
+   },
+   "distinct": {
+    "member": 138,
+    "function": 575,
+    "embeds_address": 3524,
+    "local": 480,
+    "data": 2942
+   },
+   "all_distinct": 35803
+  },
+  "types": {
+   "struct_class_union_definitions": 1468,
+   "enum_definitions": 611,
+   "named_types": 1610,
+   "placeholder_type_names": 6,
+   "members_declared": 10126,
+   "members_placeholder": 155,
+   "members_padding": 789
+  },
+  "constants": {
+   "function_bodies": 11033,
+   "magic_literals_in_function_bodies": 47357,
+   "named_defines": 856,
+   "enumerators": 4346,
+   "const_scalars": 24,
+   "named_constants_total": 5226,
+   "top_magic_values": [
+    [
+     "2",
+     4720
+    ],
+    [
+     "3",
+     3466
+    ],
+    [
+     "4",
+     2834
+    ],
+    [
+     "0x1000",
+     2333
+    ],
+    [
+     "12",
+     1797
+    ],
+    [
+     "8",
+     1478
+    ],
+    [
+     "5",
+     1306
+    ],
+    [
+     "6",
+     919
+    ],
+    [
+     "7",
+     710
+    ],
+    [
+     "0x800",
+     670
+    ],
+    [
+     "0x10",
+     617
+    ],
+    [
+     "16",
+     610
+    ]
+   ]
+  },
+  "addresses": {
+   "source_literals": {
+    "module": 6,
+    "tcm": 0,
+    "shared": 2,
+    "mmio": 89,
+    "hw": 94,
+    "defs": 134
+   },
+   "source_literals_total_excluding_defs": 191,
+   "address_comments": 3532
+  },
+  "files": {
+   "src_include_files": 1811,
+   "src_unnamed_files": 90
+  }
+ },
+ "symbols": {
+  "before": {
+   "data_total": 19983,
+   "data_named": 6876,
+   "functions_total": 11401,
+   "functions_placeholder": 1240,
+   "functions_named": 10161,
+   "data_placeholder": 13107
+  },
+  "after": {
+   "data_total": 19983,
+   "data_named": 11428,
+   "functions_total": 11401,
+   "functions_placeholder": 574,
+   "functions_named": 10827,
+   "data_placeholder": 8555
+  },
+  "renamed_same_address": {
+   "data": 4586,
+   "functions": 692
+  }
+ },
+ "identifier_diff": {
+  "function_names_gone": 666,
+  "data_names_gone": 2789,
+  "identifiers_gone": 3630,
+  "identifiers_new": 4921,
+  "type_names_gone": 2,
+  "type_names_new": 49,
+  "placeholder_members_gone": 10,
+  "members_renamed_in_place": 17,
+  "members_compared": 9256
+ },
+ "ledger": {
+  "by_brief": {
+   "N1": {
+    "symbols": 845,
+    "moves": 313
+   },
+   "N2": {
+    "symbols": 1193
+   },
+   "N3": {
+    "symbols": 1377,
+    "members": 3
+   },
+   "N6": {
+    "symbols": 336,
+    "moves": 23,
+    "members": 8
+   },
+   "N7": {
+    "symbols": 1281,
+    "members": 85,
+    "moves": 5
+   },
+   "N9": {
+    "symbols": 203,
+    "members": 1
+   }
+  },
+  "total": {
+   "symbols": 5235,
+   "moves": 341,
+   "members": 97
+  }
+ },
+ "files": {
+  "moved_out_of_unnamed": 125,
+  "moved_to": [
+   [
+    "src/game/dsmt",
+    125
+   ]
+  ],
+  "unnamed_before": 403,
+  "unnamed_after": 90
+ },
+ "shift": {
+  "log": "/home/yohan/Projets/nuit-1812/gate-N7.log",
+  "pins_before": 2814,
+  "pins_after": 0,
+  "insertions": 267,
+  "insertion_bytes": "0x40",
+  "address_words_moved": 46472,
+  "address_words_stuck": 0,
+  "pointers_at_risk": 313,
+  "pointers_broken": 0,
+  "ambiguous_relocs": 120,
+  "bugs": [
+   {
+    "commit": "b9b3877",
+    "what": "ACTOR_SPAWN_TABLE: the CANNON entry was bound to ov006 instead of ov098",
+    "effect": "the shifted ROM crashed on entering the castle grounds; 233 ambiguous relocations got their real overlay"
+   },
+   {
+    "commit": "34bbece",
+    "what": "the level table entry 10 was bound to ov045's profile instead of ov018",
+    "effect": "a pointer into the wrong overlay as soon as the two overlays move apart"
+   },
+   {
+    "commit": "1aa0399",
+    "what": "FS_LoadOverlay bounded the overlay region by ov001's first function",
+    "effect": "an overlay shifted on its own failed the check and stopped in OS_Terminate"
+   },
+   {
+    "commit": "d310987",
+    "what": "ov030's RTTI base pointer (daObjHmMaruta_c) had no relocation to ov022",
+    "effect": "the pointer stayed at its retail value when ov022 moved"
+   }
+  ],
+  "meaning": "./build.sh shift inserts 0x40 bytes in main and in every overlay, links again and boots the result: anything that still assumes a retail address breaks there instead of in a mod."
+ },
+ "duplicates": {
+  "functions_scanned": 11389,
+  "min_size_bytes": 16,
+  "near_min_size_bytes": 64,
+  "near_ratio": 0.9,
+  "identical": {
+   "groups": 134,
+   "functions": 420,
+   "bytes_duplicated": 19332,
+   "groups_across_modules": 37,
+   "groups_same_name": 18,
+   "compiler_emitted_groups": 10,
+   "compiler_emitted_bytes": 548,
+   "written_code_groups": 124,
+   "written_code_functions": 400,
+   "written_code_bytes": 18784
+  },
+  "same_code_other_addresses": {
+   "groups": 316,
+   "functions": 1581,
+   "bytes_duplicated": 77500,
+   "groups_across_modules": 142,
+   "groups_same_name": 0,
+   "compiler_emitted_groups": 65,
+   "compiler_emitted_bytes": 34736,
+   "written_code_groups": 251,
+   "written_code_functions": 1025,
+   "written_code_bytes": 42764
+  },
+  "near": {
+   "groups": 194,
+   "functions": 586,
+   "bytes_duplicated": 48496,
+   "groups_across_modules": 83,
+   "groups_same_name": 0,
+   "compiler_emitted_groups": 52,
+   "compiler_emitted_bytes": 18112,
+   "written_code_groups": 142,
+   "written_code_functions": 367,
+   "written_code_bytes": 30384
+  },
+  "tiny_functions_below_min": 676,
+  "tiny_functions_in_repeated_shapes": 523,
+  "top_groups": [
+   {
+    "kind": "near",
+    "count": 77,
+    "size": 108,
+    "compiler_emitted": true,
+    "bytes_duplicated": 8208,
+    "modules": 34,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "__sinit_d_a_obj_pushblock.cpp",
+      "addr": "0x02101478"
+     },
+     {
+      "module": "ov002",
+      "name": "__sinit_d_a_obj_wakame.cpp",
+      "addr": "0x02101894"
+     },
+     {
+      "module": "ov002",
+      "name": "__sinit_d_a_obj1up_logo.cpp",
+      "addr": "0x02107298"
+     },
+     {
+      "module": "ov002",
+      "name": "__sinit_d_a_obj_bc_switch.cpp",
+      "addr": "0x02107304"
+     },
+     {
+      "module": "ov009",
+      "name": "__sinit_d_a_obj_mc_metalnet.cpp",
+      "addr": "0x02112a5c"
+     },
+     {
+      "module": "ov009",
+      "name": "__sinit_d_a_mc_flag.cpp",
+      "addr": "0x02112ac8"
+     },
+     {
+      "module": "ov012",
+      "name": "__sinit_d_a_obj_c0_switch.cpp",
+      "addr": "0x02111a88"
+     },
+     {
+      "module": "ov012",
+      "name": "__sinit_d_a_obj_c0_water.cpp",
+      "addr": "0x02111af4"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 57,
+    "size": 88,
+    "compiler_emitted": true,
+    "bytes_duplicated": 4928,
+    "modules": 31,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c::~daObjBlockL_c()",
+      "addr": "0x020b35e4"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::~daObjFloatBoard_c()",
+      "addr": "0x020b5a18"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjGuragura_c::~daObjGuragura_c()",
+      "addr": "0x020b5fd8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjUkiyuka_c::~daObjUkiyuka_c()",
+      "addr": "0x020b6388"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKaitendai_c::~daObjKaitendai_c()",
+      "addr": "0x020b660c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKuruma_c::~daObjKuruma_c()",
+      "addr": "0x020b6814"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKurumajiku_c::~daObjKurumajiku_c()",
+      "addr": "0x020b69e4"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjSwitch_c::~daObjSwitch_c()",
+      "addr": "0x020b9ea8"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 57,
+    "size": 68,
+    "compiler_emitted": true,
+    "bytes_duplicated": 3808,
+    "modules": 31,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c::~daObjBlockL_c()",
+      "addr": "0x020b35a0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::~daObjFloatBoard_c()",
+      "addr": "0x020b5a70"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjGuragura_c::~daObjGuragura_c()",
+      "addr": "0x020b6030"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjUkiyuka_c::~daObjUkiyuka_c()",
+      "addr": "0x020b63e0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKaitendai_c::~daObjKaitendai_c()",
+      "addr": "0x020b6664"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKuruma_c::~daObjKuruma_c()",
+      "addr": "0x020b686c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKurumajiku_c::~daObjKurumajiku_c()",
+      "addr": "0x020b6a3c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjSwitch_c::~daObjSwitch_c()",
+      "addr": "0x020b9e64"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "identical",
+    "count": 81,
+    "size": 40,
+    "compiler_emitted": false,
+    "bytes_duplicated": 3200,
+    "modules": 38,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::Render()",
+      "addr": "0x020b5c24"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjGuragura_c::Render()",
+      "addr": "0x020b6144"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjUkiyuka_c::Render()",
+      "addr": "0x020b646c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKaitendai_c::Render()",
+      "addr": "0x020b66f0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKuruma_c::Render()",
+      "addr": "0x020b68f8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKurumajiku_c::Render()",
+      "addr": "0x020b6b10"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjPushblock_c::Render()",
+      "addr": "0x020b8dac"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjSwdoor_c::Render()",
+      "addr": "0x020babf0"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 41,
+    "size": 68,
+    "compiler_emitted": false,
+    "bytes_duplicated": 2720,
+    "modules": 21,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjPushblock_c::CleanupResources()",
+      "addr": "0x020b8d68"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjTatefuda_c::CleanupResources()",
+      "addr": "0x020bbdec"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjCannonShutter_c::CleanupResources()",
+      "addr": "0x020bc9b0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBC_Switch_c::CleanupResources()",
+      "addr": "0x020f124c"
+     },
+     {
+      "module": "ov009",
+      "name": "daObjMc_Metalnet_c::CleanupResources()",
+      "addr": "0x02111e60"
+     },
+     {
+      "module": "ov012",
+      "name": "daObjC0Water_c::CleanupResources()",
+      "addr": "0x021114fc"
+     },
+     {
+      "module": "ov014",
+      "name": "daObjWanwanShutter_c::CleanupResources()",
+      "addr": "0x02112f3c"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Botaosi_c::CleanupResources()",
+      "addr": "0x021116b4"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 24,
+    "size": 100,
+    "compiler_emitted": true,
+    "bytes_duplicated": 2300,
+    "modules": 13,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov014",
+      "name": "daObjBSwdoor_c::~daObjBSwdoor_c()",
+      "addr": "0x021111f0"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Ukisima_c::~daObjBk_Ukisima_c()",
+      "addr": "0x02112c20"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Fall_Block_c::~daObjBk_Fall_Block_c()",
+      "addr": "0x02112d44"
+     },
+     {
+      "module": "ov016",
+      "name": "daObjKi_Ita_c::~daObjKi_Ita_c()",
+      "addr": "0x02112f44"
+     },
+     {
+      "module": "ov021",
+      "name": "daObjCvShutter_c::~daObjCvShutter_c()",
+      "addr": "0x02112e04"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Koma_D_c::~daObjFl_Koma_D_c()",
+      "addr": "0x021115f8"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Ukiyuka_c::~daObjFl_Ukiyuka_c()",
+      "addr": "0x02111fbc"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Fall_Block_c::~daObjFl_Fall_Block_c()",
+      "addr": "0x021123d0"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 63,
+    "size": 36,
+    "compiler_emitted": true,
+    "bytes_duplicated": 2232,
+    "modules": 10,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "dBase_c::~dBase_c()",
+      "addr": "0x02013e80"
+     },
+     {
+      "module": "main",
+      "name": "dCcPos_c::~dCcPos_c()",
+      "addr": "0x02014854"
+     },
+     {
+      "module": "main",
+      "name": "dCcAc_c::~dCcAc_c()",
+      "addr": "0x02014954"
+     },
+     {
+      "module": "main",
+      "name": "dCcAc_c::~dCcAc_c()",
+      "addr": "0x020149a4"
+     },
+     {
+      "module": "main",
+      "name": "dCcAcPos_c::~dCcAcPos_c()",
+      "addr": "0x02014a60"
+     },
+     {
+      "module": "main",
+      "name": "dCc_c::~dCc_c()",
+      "addr": "0x02015058"
+     },
+     {
+      "module": "main",
+      "name": "dCc_c::~dCc_c()",
+      "addr": "0x020150a8"
+     },
+     {
+      "module": "main",
+      "name": "dClipper::~dClipper()",
+      "addr": "0x020156fc"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 24,
+    "size": 80,
+    "compiler_emitted": true,
+    "bytes_duplicated": 1840,
+    "modules": 13,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov014",
+      "name": "daObjBSwdoor_c::~daObjBSwdoor_c()",
+      "addr": "0x021111a0"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Ukisima_c::~daObjBk_Ukisima_c()",
+      "addr": "0x02112bd0"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Fall_Block_c::~daObjBk_Fall_Block_c()",
+      "addr": "0x02112cf4"
+     },
+     {
+      "module": "ov016",
+      "name": "daObjKi_Ita_c::~daObjKi_Ita_c()",
+      "addr": "0x02112ef4"
+     },
+     {
+      "module": "ov021",
+      "name": "daObjCvShutter_c::~daObjCvShutter_c()",
+      "addr": "0x02112db4"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Koma_D_c::~daObjFl_Koma_D_c()",
+      "addr": "0x021115a8"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Ukiyuka_c::~daObjFl_Ukiyuka_c()",
+      "addr": "0x02111f6c"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Fall_Block_c::~daObjFl_Fall_Block_c()",
+      "addr": "0x02112380"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 20,
+    "size": 96,
+    "compiler_emitted": true,
+    "bytes_duplicated": 1824,
+    "modules": 18,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjPushblock_c::~daObjPushblock_c()",
+      "addr": "0x020b8c3c"
+     },
+     {
+      "module": "ov009",
+      "name": "daObjMcWater_c::~daObjMcWater_c()",
+      "addr": "0x02111abc"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1_Trap_c::~daObjC1_Trap_c()",
+      "addr": "0x021111ec"
+     },
+     {
+      "module": "ov012",
+      "name": "daObjC0Water_c::~daObjC0Water_c()",
+      "addr": "0x0211149c"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Botaosi_c::~daObjBk_Botaosi_c()",
+      "addr": "0x02111360"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Lift_c::~daObjBk_Lift_c()",
+      "addr": "0x021122dc"
+     },
+     {
+      "module": "ov017",
+      "name": "daObjKsWater_c::~daObjKsWater_c()",
+      "addr": "0x021111ec"
+     },
+     {
+      "module": "ov024",
+      "name": "daObjDlPyramid_c::~daObjDlPyramid_c()",
+      "addr": "0x021111ec"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 28,
+    "size": 56,
+    "compiler_emitted": true,
+    "bytes_duplicated": 1512,
+    "modules": 9,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "dBase_c::~dBase_c()",
+      "addr": "0x02013ea4"
+     },
+     {
+      "module": "ov002",
+      "name": "dEnemyBase_c::~dEnemyBase_c()",
+      "addr": "0x020aed3c"
+     },
+     {
+      "module": "ov002",
+      "name": "daCamTag_c::~daCamTag_c()",
+      "addr": "0x020b076c"
+     },
+     {
+      "module": "ov002",
+      "name": "daChRoom_c::~daChRoom_c()",
+      "addr": "0x020b081c"
+     },
+     {
+      "module": "ov002",
+      "name": "daChScene_c::~daChScene_c()",
+      "addr": "0x020b09d4"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockItemTag_c::~daObjBlockItemTag_c()",
+      "addr": "0x020b4180"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjLava_c::~daObjLava_c()",
+      "addr": "0x020b6d4c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjWaterfall_c::~daObjWaterfall_c()",
+      "addr": "0x020b6e2c"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 20,
+    "size": 76,
+    "compiler_emitted": true,
+    "bytes_duplicated": 1444,
+    "modules": 18,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjPushblock_c::~daObjPushblock_c()",
+      "addr": "0x020b8bf0"
+     },
+     {
+      "module": "ov009",
+      "name": "daObjMcWater_c::~daObjMcWater_c()",
+      "addr": "0x02111a70"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1_Trap_c::~daObjC1_Trap_c()",
+      "addr": "0x021111a0"
+     },
+     {
+      "module": "ov012",
+      "name": "daObjC0Water_c::~daObjC0Water_c()",
+      "addr": "0x02111450"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Botaosi_c::~daObjBk_Botaosi_c()",
+      "addr": "0x02111314"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Lift_c::~daObjBk_Lift_c()",
+      "addr": "0x02112290"
+     },
+     {
+      "module": "ov017",
+      "name": "daObjKsWater_c::~daObjKsWater_c()",
+      "addr": "0x021111a0"
+     },
+     {
+      "module": "ov024",
+      "name": "daObjDlPyramid_c::~daObjDlPyramid_c()",
+      "addr": "0x021111a0"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 16,
+    "size": 96,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1440,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "GXS_LoadBG3Char",
+      "addr": "0x02055fb4"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG3Char",
+      "addr": "0x02056014"
+     },
+     {
+      "module": "main",
+      "name": "GXS_LoadBG2Char",
+      "addr": "0x02056074"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG2Char",
+      "addr": "0x020560d4"
+     },
+     {
+      "module": "main",
+      "name": "GXS_LoadBG1Char",
+      "addr": "0x02056134"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG1Char",
+      "addr": "0x02056194"
+     },
+     {
+      "module": "main",
+      "name": "GXS_LoadBG0Char",
+      "addr": "0x020561f4"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG0Char",
+      "addr": "0x02056254"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 22,
+    "size": 68,
+    "compiler_emitted": true,
+    "bytes_duplicated": 1428,
+    "modules": 13,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daBar_c::~daBar_c()",
+      "addr": "0x020b0600"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjAbuku_c::~daObjAbuku_c()",
+      "addr": "0x020b32c8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKinokoTag_c::~daObjKinokoTag_c()",
+      "addr": "0x020b46d0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjWakame_c::~daObjWakame_c()",
+      "addr": "0x020bc444"
+     },
+     {
+      "module": "ov002",
+      "name": "daWarpkun_c::~daWarpkun_c()",
+      "addr": "0x020ec3b8"
+     },
+     {
+      "module": "ov002",
+      "name": "daSCoin_c::~daSCoin_c()",
+      "addr": "0x020f03f4"
+     },
+     {
+      "module": "ov002",
+      "name": "daESwitch_c::~daESwitch_c()",
+      "addr": "0x020f162c"
+     },
+     {
+      "module": "ov009",
+      "name": "daMcFlag_c::~daMcFlag_c()",
+      "addr": "0x021120a8"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 18,
+    "size": 80,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1360,
+    "modules": 14,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daPropeller_Heyho_Fire_c::SetState(daPropeller_Heyho_Fire_c::State*)",
+      "addr": "0x020fed2c"
+     },
+     {
+      "module": "ov016",
+      "name": "daMoray_c::SetState(daMoray_c::State*)",
+      "addr": "0x02111bf0"
+     },
+     {
+      "module": "ov022",
+      "name": "daObj_volcanoCannon_c::ChangeState(daObj_volcanoCannon_c::State*)",
+      "addr": "0x02112790"
+     },
+     {
+      "module": "ov026",
+      "name": "daWater_Tatumaki_c::SetState(daWater_Tatumaki_c::State const*)",
+      "addr": "0x02111ee0"
+     },
+     {
+      "module": "ov026",
+      "name": "daWater_Suikomi_c::SetState(daWater_Suikomi_c::State*)",
+      "addr": "0x021122d4"
+     },
+     {
+      "module": "ov032",
+      "name": "daBakubaku_c::SetState(void*)",
+      "addr": "0x02111ff4"
+     },
+     {
+      "module": "ov062",
+      "name": "daJango_c::ChangeState(void*)",
+      "addr": "0x0211c658"
+     },
+     {
+      "module": "ov066",
+      "name": "daIwante_c::SetState(void*)",
+      "addr": "0x02119454"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 17,
+    "size": 72,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1152,
+    "modules": 13,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::UpdateModelMatrix()",
+      "addr": "0x020b5b98"
+     },
+     {
+      "module": "ov013",
+      "name": "daObjClockHuriko_c::UpdateModelTransform()",
+      "addr": "0x02111238"
+     },
+     {
+      "module": "ov013",
+      "name": "daObjClock_c::UpdateModelTransform()",
+      "addr": "0x02111430"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Botaosi_c::UpdateModelMatrix()",
+      "addr": "0x0211166c"
+     },
+     {
+      "module": "ov016",
+      "name": "daObjKi_Fune_c::UpdateModelMatrix()",
+      "addr": "0x021126a8"
+     },
+     {
+      "module": "ov016",
+      "name": "daObjKi_Hasira_c::UpdateModelMatrix()",
+      "addr": "0x02112a9c"
+     },
+     {
+      "module": "ov016",
+      "name": "daSlide_Box_c::UpdateModel()",
+      "addr": "0x021130a4"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_London_c::UpdateModelMatrix()",
+      "addr": "0x02111a1c"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 1048,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1048,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "dBgCh_Actr::UpdateContinuous()",
+      "addr": "0x020366b4"
+     },
+     {
+      "module": "main",
+      "name": "dBgCh_Actr::UpdateContinuousExceptSlot0()",
+      "addr": "0x02036acc"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 1020,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1020,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "Message::LayoutLine()",
+      "addr": "0x0201b7cc"
+     },
+     {
+      "module": "main",
+      "name": "Message::LayoutLineVS()",
+      "addr": "0x02031e00"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 22,
+    "size": 48,
+    "compiler_emitted": true,
+    "bytes_duplicated": 1008,
+    "modules": 13,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daBar_c::~daBar_c()",
+      "addr": "0x020b05d0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjAbuku_c::~daObjAbuku_c()",
+      "addr": "0x020b3298"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKinokoTag_c::~daObjKinokoTag_c()",
+      "addr": "0x020b46a0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjWakame_c::~daObjWakame_c()",
+      "addr": "0x020bc414"
+     },
+     {
+      "module": "ov002",
+      "name": "daWarpkun_c::~daWarpkun_c()",
+      "addr": "0x020ec388"
+     },
+     {
+      "module": "ov002",
+      "name": "daSCoin_c::~daSCoin_c()",
+      "addr": "0x020f03c4"
+     },
+     {
+      "module": "ov002",
+      "name": "daESwitch_c::~daESwitch_c()",
+      "addr": "0x020f15fc"
+     },
+     {
+      "module": "ov009",
+      "name": "daMcFlag_c::~daMcFlag_c()",
+      "addr": "0x02112078"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 21,
+    "size": 48,
+    "compiler_emitted": false,
+    "bytes_duplicated": 960,
+    "modules": 5,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_BK_FUTA()",
+      "addr": "0x020b406c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_BLOCK_LL()",
+      "addr": "0x020b409c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_SW_BLOCK_L()",
+      "addr": "0x020b40cc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_DP_BLOCK_L()",
+      "addr": "0x020b40fc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_BLOCK_L()",
+      "addr": "0x020b412c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjCannonShutter_c_classInit()",
+      "addr": "0x020bcccc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBC_Switch_c_classInit()",
+      "addr": "0x020f15cc"
+     },
+     {
+      "module": "ov029",
+      "name": "daObjWc_Obj05_c_classInit()",
+      "addr": "0x02111e74"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 13,
+    "size": 80,
+    "compiler_emitted": false,
+    "bytes_duplicated": 960,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop12_Update(int)",
+      "addr": "0x02119eec"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop11_Update(int)",
+      "addr": "0x0211a0d8"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop10_Update(int)",
+      "addr": "0x0211a2c4"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop09_Update(int)",
+      "addr": "0x0211a4b0"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop08_Update(int)",
+      "addr": "0x0211a648"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop07_Update(int)",
+      "addr": "0x0211a7ac"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop06_Update(int)",
+      "addr": "0x0211aa44"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop05_Update(int)",
+      "addr": "0x0211abdc"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 956,
+    "compiler_emitted": false,
+    "bytes_duplicated": 956,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "SPLDraw_Child_DirectionalBillboard",
+      "addr": "0x0204b460"
+     },
+     {
+      "module": "main",
+      "name": "SPLDraw_DirectionalBillboard",
+      "addr": "0x0204b81c"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 27,
+    "size": 36,
+    "compiler_emitted": false,
+    "bytes_duplicated": 936,
+    "modules": 20,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daFeather_c::CleanupResources()",
+      "addr": "0x020b2e30"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKinokoTag_c::CleanupResources()",
+      "addr": "0x020b482c"
+     },
+     {
+      "module": "ov002",
+      "name": "daSCoin_c::CleanupResources()",
+      "addr": "0x020f069c"
+     },
+     {
+      "module": "ov002",
+      "name": "daECreate_c::CleanupResources()",
+      "addr": "0x020f1814"
+     },
+     {
+      "module": "ov002",
+      "name": "daPropeller_Heyho_Fire_c::CleanupResources()",
+      "addr": "0x020fedf0"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1Hikari_c::CleanupResources()",
+      "addr": "0x02111a94"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1Peach_c::CleanupResources()",
+      "addr": "0x02111ec4"
+     },
+     {
+      "module": "ov013",
+      "name": "daObjClockHuriko_c::CleanupResources()",
+      "addr": "0x02111214"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 46,
+    "size": 20,
+    "compiler_emitted": false,
+    "bytes_duplicated": 900,
+    "modules": 14,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daPly_c::StartEndingFly()",
+      "addr": "0x020c3dbc"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::StartWalk()",
+      "addr": "0x020c3e8c"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::StartOpeningWakeUp()",
+      "addr": "0x020c3f2c"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::IsStateNoControl()",
+      "addr": "0x020ca0f4"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::IsHangingFromCeiling()",
+      "addr": "0x020cf700"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::FallOffClimb()",
+      "addr": "0x020dd8f4"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::IsTornadoSpinning()",
+      "addr": "0x020de328"
+     },
+     {
+      "module": "ov014",
+      "name": "daObjBSwdoor_c::CleanupResources()",
+      "addr": "0x02111254"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 16,
+    "size": 60,
+    "compiler_emitted": false,
+    "bytes_duplicated": 900,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "dCamera_c::SetGrabBowserTailState(unsigned char)",
+      "addr": "0x0200d10c"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetFocusPlayerState(unsigned char)",
+      "addr": "0x0200d148"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetInsideCannonState(unsigned char)",
+      "addr": "0x0200d438"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetEnterCannonState(unsigned char)",
+      "addr": "0x0200d474"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetNoControlState(unsigned char)",
+      "addr": "0x0200d508"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetSlideState(unsigned char)",
+      "addr": "0x0200d544"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetClimbState(unsigned char)",
+      "addr": "0x0200d5c0"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetFloatState(unsigned char)",
+      "addr": "0x0200d63c"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 836,
+    "compiler_emitted": false,
+    "bytes_duplicated": 836,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daDemo_c::StaffRoll::StarStep6FlyInAndOrbit(int)",
+      "addr": "0x020f43cc"
+     },
+     {
+      "module": "ov002",
+      "name": "daDemo_c::StaffRoll::StarStep4FlyInAndOrbit(int)",
+      "addr": "0x020f4a2c"
+     }
+    ],
+    "functions_listed": 2
+   }
+  ],
+  "top_written_groups": [
+   {
+    "kind": "identical",
+    "count": 81,
+    "size": 40,
+    "compiler_emitted": false,
+    "bytes_duplicated": 3200,
+    "modules": 38,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::Render()",
+      "addr": "0x020b5c24"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjGuragura_c::Render()",
+      "addr": "0x020b6144"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjUkiyuka_c::Render()",
+      "addr": "0x020b646c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKaitendai_c::Render()",
+      "addr": "0x020b66f0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKuruma_c::Render()",
+      "addr": "0x020b68f8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKurumajiku_c::Render()",
+      "addr": "0x020b6b10"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjPushblock_c::Render()",
+      "addr": "0x020b8dac"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjSwdoor_c::Render()",
+      "addr": "0x020babf0"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 41,
+    "size": 68,
+    "compiler_emitted": false,
+    "bytes_duplicated": 2720,
+    "modules": 21,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjPushblock_c::CleanupResources()",
+      "addr": "0x020b8d68"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjTatefuda_c::CleanupResources()",
+      "addr": "0x020bbdec"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjCannonShutter_c::CleanupResources()",
+      "addr": "0x020bc9b0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBC_Switch_c::CleanupResources()",
+      "addr": "0x020f124c"
+     },
+     {
+      "module": "ov009",
+      "name": "daObjMc_Metalnet_c::CleanupResources()",
+      "addr": "0x02111e60"
+     },
+     {
+      "module": "ov012",
+      "name": "daObjC0Water_c::CleanupResources()",
+      "addr": "0x021114fc"
+     },
+     {
+      "module": "ov014",
+      "name": "daObjWanwanShutter_c::CleanupResources()",
+      "addr": "0x02112f3c"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Botaosi_c::CleanupResources()",
+      "addr": "0x021116b4"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 16,
+    "size": 96,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1440,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "GXS_LoadBG3Char",
+      "addr": "0x02055fb4"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG3Char",
+      "addr": "0x02056014"
+     },
+     {
+      "module": "main",
+      "name": "GXS_LoadBG2Char",
+      "addr": "0x02056074"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG2Char",
+      "addr": "0x020560d4"
+     },
+     {
+      "module": "main",
+      "name": "GXS_LoadBG1Char",
+      "addr": "0x02056134"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG1Char",
+      "addr": "0x02056194"
+     },
+     {
+      "module": "main",
+      "name": "GXS_LoadBG0Char",
+      "addr": "0x020561f4"
+     },
+     {
+      "module": "main",
+      "name": "GX_LoadBG0Char",
+      "addr": "0x02056254"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 18,
+    "size": 80,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1360,
+    "modules": 14,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daPropeller_Heyho_Fire_c::SetState(daPropeller_Heyho_Fire_c::State*)",
+      "addr": "0x020fed2c"
+     },
+     {
+      "module": "ov016",
+      "name": "daMoray_c::SetState(daMoray_c::State*)",
+      "addr": "0x02111bf0"
+     },
+     {
+      "module": "ov022",
+      "name": "daObj_volcanoCannon_c::ChangeState(daObj_volcanoCannon_c::State*)",
+      "addr": "0x02112790"
+     },
+     {
+      "module": "ov026",
+      "name": "daWater_Tatumaki_c::SetState(daWater_Tatumaki_c::State const*)",
+      "addr": "0x02111ee0"
+     },
+     {
+      "module": "ov026",
+      "name": "daWater_Suikomi_c::SetState(daWater_Suikomi_c::State*)",
+      "addr": "0x021122d4"
+     },
+     {
+      "module": "ov032",
+      "name": "daBakubaku_c::SetState(void*)",
+      "addr": "0x02111ff4"
+     },
+     {
+      "module": "ov062",
+      "name": "daJango_c::ChangeState(void*)",
+      "addr": "0x0211c658"
+     },
+     {
+      "module": "ov066",
+      "name": "daIwante_c::SetState(void*)",
+      "addr": "0x02119454"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 17,
+    "size": 72,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1152,
+    "modules": 13,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::UpdateModelMatrix()",
+      "addr": "0x020b5b98"
+     },
+     {
+      "module": "ov013",
+      "name": "daObjClockHuriko_c::UpdateModelTransform()",
+      "addr": "0x02111238"
+     },
+     {
+      "module": "ov013",
+      "name": "daObjClock_c::UpdateModelTransform()",
+      "addr": "0x02111430"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Botaosi_c::UpdateModelMatrix()",
+      "addr": "0x0211166c"
+     },
+     {
+      "module": "ov016",
+      "name": "daObjKi_Fune_c::UpdateModelMatrix()",
+      "addr": "0x021126a8"
+     },
+     {
+      "module": "ov016",
+      "name": "daObjKi_Hasira_c::UpdateModelMatrix()",
+      "addr": "0x02112a9c"
+     },
+     {
+      "module": "ov016",
+      "name": "daSlide_Box_c::UpdateModel()",
+      "addr": "0x021130a4"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_London_c::UpdateModelMatrix()",
+      "addr": "0x02111a1c"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 1048,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1048,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "dBgCh_Actr::UpdateContinuous()",
+      "addr": "0x020366b4"
+     },
+     {
+      "module": "main",
+      "name": "dBgCh_Actr::UpdateContinuousExceptSlot0()",
+      "addr": "0x02036acc"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 1020,
+    "compiler_emitted": false,
+    "bytes_duplicated": 1020,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "Message::LayoutLine()",
+      "addr": "0x0201b7cc"
+     },
+     {
+      "module": "main",
+      "name": "Message::LayoutLineVS()",
+      "addr": "0x02031e00"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 21,
+    "size": 48,
+    "compiler_emitted": false,
+    "bytes_duplicated": 960,
+    "modules": 5,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_BK_FUTA()",
+      "addr": "0x020b406c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_BLOCK_LL()",
+      "addr": "0x020b409c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_SW_BLOCK_L()",
+      "addr": "0x020b40cc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_DP_BLOCK_L()",
+      "addr": "0x020b40fc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBlockL_c_classInit_BLOCK_L()",
+      "addr": "0x020b412c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjCannonShutter_c_classInit()",
+      "addr": "0x020bcccc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBC_Switch_c_classInit()",
+      "addr": "0x020f15cc"
+     },
+     {
+      "module": "ov029",
+      "name": "daObjWc_Obj05_c_classInit()",
+      "addr": "0x02111e74"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 13,
+    "size": 80,
+    "compiler_emitted": false,
+    "bytes_duplicated": 960,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop12_Update(int)",
+      "addr": "0x02119eec"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop11_Update(int)",
+      "addr": "0x0211a0d8"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop10_Update(int)",
+      "addr": "0x0211a2c4"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop09_Update(int)",
+      "addr": "0x0211a4b0"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop08_Update(int)",
+      "addr": "0x0211a648"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop07_Update(int)",
+      "addr": "0x0211a7ac"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop06_Update(int)",
+      "addr": "0x0211aa44"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop05_Update(int)",
+      "addr": "0x0211abdc"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 956,
+    "compiler_emitted": false,
+    "bytes_duplicated": 956,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "SPLDraw_Child_DirectionalBillboard",
+      "addr": "0x0204b460"
+     },
+     {
+      "module": "main",
+      "name": "SPLDraw_DirectionalBillboard",
+      "addr": "0x0204b81c"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 27,
+    "size": 36,
+    "compiler_emitted": false,
+    "bytes_duplicated": 936,
+    "modules": 20,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daFeather_c::CleanupResources()",
+      "addr": "0x020b2e30"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKinokoTag_c::CleanupResources()",
+      "addr": "0x020b482c"
+     },
+     {
+      "module": "ov002",
+      "name": "daSCoin_c::CleanupResources()",
+      "addr": "0x020f069c"
+     },
+     {
+      "module": "ov002",
+      "name": "daECreate_c::CleanupResources()",
+      "addr": "0x020f1814"
+     },
+     {
+      "module": "ov002",
+      "name": "daPropeller_Heyho_Fire_c::CleanupResources()",
+      "addr": "0x020fedf0"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1Hikari_c::CleanupResources()",
+      "addr": "0x02111a94"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1Peach_c::CleanupResources()",
+      "addr": "0x02111ec4"
+     },
+     {
+      "module": "ov013",
+      "name": "daObjClockHuriko_c::CleanupResources()",
+      "addr": "0x02111214"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 46,
+    "size": 20,
+    "compiler_emitted": false,
+    "bytes_duplicated": 900,
+    "modules": 14,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daPly_c::StartEndingFly()",
+      "addr": "0x020c3dbc"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::StartWalk()",
+      "addr": "0x020c3e8c"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::StartOpeningWakeUp()",
+      "addr": "0x020c3f2c"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::IsStateNoControl()",
+      "addr": "0x020ca0f4"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::IsHangingFromCeiling()",
+      "addr": "0x020cf700"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::FallOffClimb()",
+      "addr": "0x020dd8f4"
+     },
+     {
+      "module": "ov002",
+      "name": "daPly_c::IsTornadoSpinning()",
+      "addr": "0x020de328"
+     },
+     {
+      "module": "ov014",
+      "name": "daObjBSwdoor_c::CleanupResources()",
+      "addr": "0x02111254"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 16,
+    "size": 60,
+    "compiler_emitted": false,
+    "bytes_duplicated": 900,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "dCamera_c::SetGrabBowserTailState(unsigned char)",
+      "addr": "0x0200d10c"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetFocusPlayerState(unsigned char)",
+      "addr": "0x0200d148"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetInsideCannonState(unsigned char)",
+      "addr": "0x0200d438"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetEnterCannonState(unsigned char)",
+      "addr": "0x0200d474"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetNoControlState(unsigned char)",
+      "addr": "0x0200d508"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetSlideState(unsigned char)",
+      "addr": "0x0200d544"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetClimbState(unsigned char)",
+      "addr": "0x0200d5c0"
+     },
+     {
+      "module": "main",
+      "name": "dCamera_c::SetFloatState(unsigned char)",
+      "addr": "0x0200d63c"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 836,
+    "compiler_emitted": false,
+    "bytes_duplicated": 836,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daDemo_c::StaffRoll::StarStep6FlyInAndOrbit(int)",
+      "addr": "0x020f43cc"
+     },
+     {
+      "module": "ov002",
+      "name": "daDemo_c::StaffRoll::StarStep4FlyInAndOrbit(int)",
+      "addr": "0x020f4a2c"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "identical",
+    "count": 14,
+    "size": 64,
+    "compiler_emitted": false,
+    "bytes_duplicated": 832,
+    "modules": 10,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjWakame_c::UpdateModelTransform()",
+      "addr": "0x020bc488"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjHeart_c::UpdateModelMatrix()",
+      "addr": "0x020bc664"
+     },
+     {
+      "module": "ov002",
+      "name": "dBgActor_c::UpdateModelPosAndRotY()",
+      "addr": "0x020ee830"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1Hikari_c::UpdateModelTransform()",
+      "addr": "0x02111a54"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1Peach_c::UpdateModelTransform()",
+      "addr": "0x02111e84"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBkBillboard_c::UpdateModelMatrix()",
+      "addr": "0x02111214"
+     },
+     {
+      "module": "ov026",
+      "name": "daObjWlPolelift_c::UpdateModelTransform()",
+      "addr": "0x021112a4"
+     },
+     {
+      "module": "ov029",
+      "name": "daObjWc_Obj03_c::UpdateModelTransform()",
+      "addr": "0x021118c8"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 18,
+    "size": 48,
+    "compiler_emitted": false,
+    "bytes_duplicated": 816,
+    "modules": 11,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov009",
+      "name": "daObjMc_Metalnet_c_classInit()",
+      "addr": "0x02112048"
+     },
+     {
+      "module": "ov012",
+      "name": "daObjC0_Switch_c_classInit()",
+      "addr": "0x02111420"
+     },
+     {
+      "module": "ov014",
+      "name": "daObjWanwanShutter_c_classInit()",
+      "addr": "0x0211307c"
+     },
+     {
+      "module": "ov018",
+      "name": "daObjIceBoard_c_classInit()",
+      "addr": "0x02112a44"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_London_c_classInit()",
+      "addr": "0x02111c7c"
+     },
+     {
+      "module": "ov026",
+      "name": "daObjWlKoopaShutter_c_classInit()",
+      "addr": "0x02111888"
+     },
+     {
+      "module": "ov026",
+      "name": "daObjWlSubmarine_c_classInit()",
+      "addr": "0x02111a70"
+     },
+     {
+      "module": "ov032",
+      "name": "daObjTdFuta_c_classInit()",
+      "addr": "0x02112668"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 792,
+    "compiler_emitted": false,
+    "bytes_duplicated": 792,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daDemo_c::StaffRoll::StarStep8FlyInAndOrbit(int)",
+      "addr": "0x020f3de4"
+     },
+     {
+      "module": "ov002",
+      "name": "daDemo_c::StaffRoll::StarStep2FlyInAndOrbit(int)",
+      "addr": "0x020f5010"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 17,
+    "size": 48,
+    "compiler_emitted": false,
+    "bytes_duplicated": 768,
+    "modules": 12,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjPowerUpItem_c::CleanupResources()",
+      "addr": "0x020b9a7c"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjWakame_c::CleanupResources()",
+      "addr": "0x020bc4c8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjHeart_c::CleanupResources()",
+      "addr": "0x020bc6a4"
+     },
+     {
+      "module": "ov002",
+      "name": "daObj1UpLogo_c::CleanupResources()",
+      "addr": "0x020f0e78"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMg3DEsp_c::CleanupResources()",
+      "addr": "0x020e9cec"
+     },
+     {
+      "module": "ov009",
+      "name": "daSBird_c::CleanupResources()",
+      "addr": "0x0211183c"
+     },
+     {
+      "module": "ov009",
+      "name": "daMcFlag_c::CleanupResources()",
+      "addr": "0x021120ec"
+     },
+     {
+      "module": "ov026",
+      "name": "daWater_Tatumaki_c::CleanupResources()",
+      "addr": "0x02111fa4"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 14,
+    "size": 48,
+    "compiler_emitted": false,
+    "bytes_duplicated": 624,
+    "modules": 6,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov016",
+      "name": "daObjKi_Hasira_c_classInit()",
+      "addr": "0x02112ec4"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Ring_c_classInit()",
+      "addr": "0x02111578"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_Block_c_classInit()",
+      "addr": "0x02111950"
+     },
+     {
+      "module": "ov022",
+      "name": "daObjFl_UkiKi_c_classInit()",
+      "addr": "0x02112350"
+     },
+     {
+      "module": "ov029",
+      "name": "daObjWc_Obj02_c_classInit()",
+      "addr": "0x021116f8"
+     },
+     {
+      "module": "ov045",
+      "name": "daObjKm2_Agaru_c_classInit()",
+      "addr": "0x021114dc"
+     },
+     {
+      "module": "ov052",
+      "name": "daObjEmmLog_c_classInit()",
+      "addr": "0x02111410"
+     },
+     {
+      "module": "ov095",
+      "name": "daObjSeesaw_c_classInit_RC_SEESAW()",
+      "addr": "0x02135ea4"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 616,
+    "compiler_emitted": false,
+    "bytes_duplicated": 616,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "SPLDraw_Child_Billboard",
+      "addr": "0x0204bbd8"
+     },
+     {
+      "module": "main",
+      "name": "SPLDraw_Billboard",
+      "addr": "0x0204be40"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "identical",
+    "count": 2,
+    "size": 608,
+    "compiler_emitted": false,
+    "bytes_duplicated": 608,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov004",
+      "name": "MgBanner::DrawZoomA()",
+      "addr": "0x020b4360"
+     },
+     {
+      "module": "ov004",
+      "name": "MgBanner::DrawZoomB()",
+      "addr": "0x020b45c0"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 11,
+    "size": 60,
+    "compiler_emitted": false,
+    "bytes_duplicated": 600,
+    "modules": 11,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov025",
+      "name": "daDpLift_c::CleanupResources()",
+      "addr": "0x021121c0"
+     },
+     {
+      "module": "ov027",
+      "name": "daSnmBth_c::CleanupResources()",
+      "addr": "0x02112700"
+     },
+     {
+      "module": "ov032",
+      "name": "daBakubaku_c::CleanupResources()",
+      "addr": "0x02112124"
+     },
+     {
+      "module": "ov055",
+      "name": "daLuigi_c::CleanupResources()",
+      "addr": "0x02111318"
+     },
+     {
+      "module": "ov060",
+      "name": "daFRing_c::CleanupResources()",
+      "addr": "0x02118de0"
+     },
+     {
+      "module": "ov064",
+      "name": "daObjShell_c::CleanupResources()",
+      "addr": "0x0211a9f4"
+     },
+     {
+      "module": "ov072",
+      "name": "daBgSnwmn_c::CleanupResources()",
+      "addr": "0x02120980"
+     },
+     {
+      "module": "ov077",
+      "name": "daTgz_c::CleanupResources()",
+      "addr": "0x02125eb0"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 30,
+    "size": 20,
+    "compiler_emitted": false,
+    "bytes_duplicated": 580,
+    "modules": 20,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjHatenaSwitch_c::AfterClsnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x020b56c4"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjFloatBoard_c::StoodOnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x020b5fc4"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjGuragura_c::StoodOnCallback(void*, daObjGuragura_c*, unsigned char*)",
+      "addr": "0x020b6374"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjSwitch_c::StoodOnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x020baa98"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjBC_Switch_c::StoodOnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x020f15b8"
+     },
+     {
+      "module": "ov010",
+      "name": "daObjC1_Trap_c::StoodOnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x02111984"
+     },
+     {
+      "module": "ov015",
+      "name": "daObjBk_Lift_c::StoodOnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x021128f8"
+     },
+     {
+      "module": "ov018",
+      "name": "daObjSm_Lift_c::StoodOnCallback(dBgW*, dActor_c*, dActor_c*)",
+      "addr": "0x02111804"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 9,
+    "size": 72,
+    "compiler_emitted": false,
+    "bytes_duplicated": 576,
+    "modules": 8,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov014",
+      "name": "daWanwan_c::CleanupResources()",
+      "addr": "0x0211294c"
+     },
+     {
+      "module": "ov016",
+      "name": "daMoray_c::CleanupResources()",
+      "addr": "0x02111f38"
+     },
+     {
+      "module": "ov064",
+      "name": "daObjTbox_c::CleanupResources()",
+      "addr": "0x0211a77c"
+     },
+     {
+      "module": "ov065",
+      "name": "daYurei_Mucho_c::CleanupResources()",
+      "addr": "0x02116ae8"
+     },
+     {
+      "module": "ov065",
+      "name": "daBasabasa_c::CleanupResources()",
+      "addr": "0x02117aa4"
+     },
+     {
+      "module": "ov077",
+      "name": "daPopoi_c::CleanupResources()",
+      "addr": "0x02126dec"
+     },
+     {
+      "module": "ov090",
+      "name": "daManta_c::CleanupResources()",
+      "addr": "0x02132c1c"
+     },
+     {
+      "module": "ov094",
+      "name": "daOwl_c::CleanupResources()",
+      "addr": "0x021363e0"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 9,
+    "size": 72,
+    "compiler_emitted": false,
+    "bytes_duplicated": 576,
+    "modules": 7,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjSwitch_c::CallStateBehavior()",
+      "addr": "0x020ba520"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjTatefuda_c::UpdateState()",
+      "addr": "0x020bbda4"
+     },
+     {
+      "module": "ov002",
+      "name": "daYegg_c::RunState()",
+      "addr": "0x020ed684"
+     },
+     {
+      "module": "ov063",
+      "name": "daPiano_c::CallStateBehavior()",
+      "addr": "0x0211ddf4"
+     },
+     {
+      "module": "ov064",
+      "name": "daObjTbox_c::CallStateBehavior()",
+      "addr": "0x0211a734"
+     },
+     {
+      "module": "ov074",
+      "name": "daKuriKing_c::UpdateState()",
+      "addr": "0x0212042c"
+     },
+     {
+      "module": "ov084",
+      "name": "daRedBombhei_c::UpdateState()",
+      "addr": "0x0212c9a8"
+     },
+     {
+      "module": "ov098",
+      "name": "daObjBlockS_c::CallStateUpdate()",
+      "addr": "0x02138b70"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 5,
+    "size": 144,
+    "compiler_emitted": false,
+    "bytes_duplicated": 576,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop12_Start(int)",
+      "addr": "0x02119e5c"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop10_Start(int)",
+      "addr": "0x0211a234"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop09_Start(int)",
+      "addr": "0x0211a420"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop03_Start(int)",
+      "addr": "0x0211aed0"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop02_Start(int)",
+      "addr": "0x0211b0ec"
+     }
+    ],
+    "functions_listed": 5
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 540,
+    "compiler_emitted": false,
+    "bytes_duplicated": 540,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "SPLDraw_Child_Polygon",
+      "addr": "0x0204b028"
+     },
+     {
+      "module": "main",
+      "name": "SPLDraw_Polygon",
+      "addr": "0x0204b244"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 22,
+    "size": 24,
+    "compiler_emitted": false,
+    "bytes_duplicated": 504,
+    "modules": 2,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "ModelFileB::~ModelFileB()",
+      "addr": "0x020178b4"
+     },
+     {
+      "module": "main",
+      "name": "ModelFileB::ModelFileB(unsigned int)",
+      "addr": "0x020178cc"
+     },
+     {
+      "module": "main",
+      "name": "TexSeqFile::~TexSeqFile()",
+      "addr": "0x0201791c"
+     },
+     {
+      "module": "main",
+      "name": "TexSeqFile::TexSeqFile(unsigned int)",
+      "addr": "0x02017934"
+     },
+     {
+      "module": "main",
+      "name": "AnimFile::~AnimFile()",
+      "addr": "0x02017984"
+     },
+     {
+      "module": "main",
+      "name": "AnimFile::AnimFile(unsigned int)",
+      "addr": "0x0201799c"
+     },
+     {
+      "module": "main",
+      "name": "ModelFileA::~ModelFileA()",
+      "addr": "0x02017a0c"
+     },
+     {
+      "module": "main",
+      "name": "ModelFileA::ModelFileA(unsigned int)",
+      "addr": "0x02017a24"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "identical",
+    "count": 8,
+    "size": 72,
+    "compiler_emitted": false,
+    "bytes_duplicated": 504,
+    "modules": 3,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "daObjGuragura_c::CleanupResourcesFrom(ResourceDescriptor*)",
+      "addr": "0x020b60fc"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjUkiyuka_c::CleanupResourcesFrom(daObjUkiyuka_c::Resources*)",
+      "addr": "0x020b6424"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKaitendai_c::CleanupResourcesFrom(ResourceDescriptor*)",
+      "addr": "0x020b66a8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKuruma_c::CleanupResourcesFrom(daObjKuruma_c::Resources*)",
+      "addr": "0x020b68b0"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjKurumajiku_c::CleanupResourcesFrom(daObjKurumajiku_c::Resources*)",
+      "addr": "0x020b6ac8"
+     },
+     {
+      "module": "ov002",
+      "name": "daObjSwdoor_c::CleanupResourcesFrom(ResourceDescriptor*)",
+      "addr": "0x020baba8"
+     },
+     {
+      "module": "ov080",
+      "name": "daObjMaruta_c::CleanupResourcesFrom(ResourceDescriptor*)",
+      "addr": "0x021270dc"
+     },
+     {
+      "module": "ov098",
+      "name": "daObjFallBlock_c::CleanupResourcesFrom(ResourceDescriptor*)",
+      "addr": "0x0213a2cc"
+     }
+    ],
+    "functions_listed": 8
+   },
+   {
+    "kind": "near",
+    "count": 6,
+    "size": 100,
+    "compiler_emitted": false,
+    "bytes_duplicated": 500,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "NNS_SndArcGetGroupInfo",
+      "addr": "0x02050a84"
+     },
+     {
+      "module": "main",
+      "name": "NNS_SndArcGetPlayerInfo",
+      "addr": "0x02050ae8"
+     },
+     {
+      "module": "main",
+      "name": "NNS_SndArcGetWaveArcInfo",
+      "addr": "0x02050b4c"
+     },
+     {
+      "module": "main",
+      "name": "Sound::InfoInstrumentBankEntry::GetWithID(int)",
+      "addr": "0x02050bb0"
+     },
+     {
+      "module": "main",
+      "name": "NNS_SndArcGetSeqArcInfo",
+      "addr": "0x02050c14"
+     },
+     {
+      "module": "main",
+      "name": "Sound::InfoSequenceEntry::GetWithID(int)",
+      "addr": "0x02050c78"
+     }
+    ],
+    "functions_listed": 6
+   },
+   {
+    "kind": "near",
+    "count": 5,
+    "size": 124,
+    "compiler_emitted": false,
+    "bytes_duplicated": 496,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c*)",
+      "addr": "0x020eeca8"
+     },
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyWallHitByCannonBlastedChar(dActor_c*)",
+      "addr": "0x020eedc0"
+     },
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyWallPushed(dActor_c*)",
+      "addr": "0x020eee3c"
+     },
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyWallAttacked1(dActor_c*)",
+      "addr": "0x020ef228"
+     },
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyFloorGroundPounded(dActor_c*)",
+      "addr": "0x020ef2a4"
+     }
+    ],
+    "functions_listed": 5
+   },
+   {
+    "kind": "identical",
+    "count": 2,
+    "size": 484,
+    "compiler_emitted": false,
+    "bytes_duplicated": 484,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov004",
+      "name": "MgBanner::DrawPopSpinA()",
+      "addr": "0x020b3cb8"
+     },
+     {
+      "module": "ov004",
+      "name": "MgBanner::DrawPopSpinB()",
+      "addr": "0x020b3e9c"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "identical",
+    "count": 4,
+    "size": 152,
+    "compiler_emitted": false,
+    "bytes_duplicated": 456,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop12_Fly(int)",
+      "addr": "0x02119dc4"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop11_Fly(int)",
+      "addr": "0x02119fb0"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop10_Fly(int)",
+      "addr": "0x0211a19c"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSound_c::Pop09_Fly(int)",
+      "addr": "0x0211a388"
+     }
+    ],
+    "functions_listed": 4
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 440,
+    "compiler_emitted": false,
+    "bytes_duplicated": 440,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyFrontKicked(dActor_c*)",
+      "addr": "0x020eeeb8"
+     },
+     {
+      "module": "ov002",
+      "name": "BgChEvt::NotifyFrontAttacked2(dActor_c*)",
+      "addr": "0x020ef070"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 2,
+    "size": 432,
+    "compiler_emitted": false,
+    "bytes_duplicated": 432,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "Message_DrawCenteredLine",
+      "addr": "0x0201d6a0"
+     },
+     {
+      "module": "main",
+      "name": "Message_DrawCenteredLineVS",
+      "addr": "0x020341a8"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 432,
+    "compiler_emitted": false,
+    "bytes_duplicated": 432,
+    "modules": 2,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov075",
+      "name": "EntryMesh::CalcNormals()",
+      "addr": "0x0211abb0"
+     },
+     {
+      "module": "ov080",
+      "name": "daPicGate_c::BuildNormals()",
+      "addr": "0x02125940"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "near",
+    "count": 3,
+    "size": 212,
+    "compiler_emitted": false,
+    "bytes_duplicated": 424,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "dScMgCurling_c::Bit_StateFallSpeedUp(int)",
+      "addr": "0x020e07b0"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgCurling2_c::StepYRampUp(int)",
+      "addr": "0x020e3ce0"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgSnowball_c::Bit_StateFallSpeedUp(int)",
+      "addr": "0x021297c0"
+     }
+    ],
+    "functions_listed": 3
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 424,
+    "compiler_emitted": false,
+    "bytes_duplicated": 424,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "Heyho::StartMotionRegroup(HeyhoPath const*)",
+      "addr": "0x020c68f4"
+     },
+     {
+      "module": "ov006",
+      "name": "Heyho::StartMotionFlyIn(HeyhoPath const*)",
+      "addr": "0x020c6ca4"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "near",
+    "count": 2,
+    "size": 424,
+    "compiler_emitted": false,
+    "bytes_duplicated": 424,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "ov006",
+      "name": "dScMgMemory_c::CardMove(int)",
+      "addr": "0x020f43c4"
+     },
+     {
+      "module": "ov006",
+      "name": "dScMgMemory2_c::CardMove(int)",
+      "addr": "0x020f6088"
+     }
+    ],
+    "functions_listed": 2
+   },
+   {
+    "kind": "same_code_other_addresses",
+    "count": 6,
+    "size": 84,
+    "compiler_emitted": false,
+    "bytes_duplicated": 420,
+    "modules": 1,
+    "same_name": false,
+    "functions": [
+     {
+      "module": "main",
+      "name": "ModelComponents::SetEmission(unsigned int)",
+      "addr": "0x02045e70"
+     },
+     {
+      "module": "main",
+      "name": "ModelComponents::SetAmbient(unsigned int)",
+      "addr": "0x02045ef8"
+     },
+     {
+      "module": "main",
+      "name": "ModelComponents::SetDiffuse(unsigned int)",
+      "addr": "0x02045f80"
+     },
+     {
+      "module": "main",
+      "name": "ModelComponents::SetPolygonID(int)",
+      "addr": "0x02046008"
+     },
+     {
+      "module": "main",
+      "name": "ModelComponents::SetAlpha(unsigned int)",
+      "addr": "0x020461b4"
+     },
+     {
+      "module": "main",
+      "name": "ModelComponents::SetPolygonMode(int)",
+      "addr": "0x02046234"
+     }
+    ],
+    "functions_listed": 6
+   }
+  ]
+ },
+ "lines_saved": {
+  "code_lines_before": 286641,
+  "code_lines_after": 287915,
+  "code_lines_saved": -1274,
+  "asm_lines_before": 4618,
+  "asm_lines_after": 4618,
+  "comment_lines_before": 65801,
+  "comment_lines_after": 62541,
+  "total_lines_before": 393992,
+  "total_lines_after": 392031
+ },
+ "charts": [
+  {
+   "section": "Names",
+   "label": "Functions with a real name",
+   "before": 10161,
+   "after": 10827,
+   "better": "higher",
+   "unit": "",
+   "total": 11401
+  },
+  {
+   "section": "Names",
+   "label": "Data symbols with a real name",
+   "before": 6876,
+   "after": 11428,
+   "better": "higher",
+   "unit": "",
+   "total": 19983
+  },
+  {
+   "section": "Names",
+   "label": "func_ names in the source",
+   "before": 1241,
+   "after": 575,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Names",
+   "label": "data_ names in the source",
+   "before": 5731,
+   "after": 2942,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Names",
+   "label": "Unknown members (unk_)",
+   "before": 158,
+   "after": 155,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Constants",
+   "label": "Magic numbers in functions",
+   "before": 48668,
+   "after": 47357,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Constants",
+   "label": "Named constants",
+   "before": 4119,
+   "after": 5226,
+   "better": "higher",
+   "unit": ""
+  },
+  {
+   "section": "Constants",
+   "label": "Enums",
+   "before": 562,
+   "after": 611,
+   "better": "higher",
+   "unit": ""
+  },
+  {
+   "section": "Addresses",
+   "label": "Address literals in the code",
+   "before": 224,
+   "after": 191,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Addresses",
+   "label": "Address comments",
+   "before": 5274,
+   "after": 3532,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Addresses",
+   "label": "Names that embed an address",
+   "before": 6985,
+   "after": 3524,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Addresses",
+   "label": "Absolute pins in the linker script",
+   "before": 2814,
+   "after": 0,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Files and lines",
+   "label": "Files in src/unnamed",
+   "before": 403,
+   "after": 90,
+   "better": "lower",
+   "unit": ""
+  },
+  {
+   "section": "Files and lines",
+   "label": "Lines of C/C++ code",
+   "before": 286641,
+   "after": 287915,
+   "better": "info",
+   "unit": ""
+  },
+  {
+   "section": "Files and lines",
+   "label": "Comment lines",
+   "before": 65801,
+   "after": 62541,
+   "better": "info",
+   "unit": ""
+  },
+  {
+   "section": "Duplicated code (report only)",
+   "label": "Identical functions",
+   "value": 420,
+   "groups": 134,
+   "bytes": 19332
+  },
+  {
+   "section": "Duplicated code (report only)",
+   "label": "Same code, other addresses",
+   "value": 1581,
+   "groups": 316,
+   "bytes": 77500
+  },
+  {
+   "section": "Duplicated code (report only)",
+   "label": "Near-identical (90%+)",
+   "value": 586,
+   "groups": 194,
+   "bytes": 48496
+  }
+ ]
+}
