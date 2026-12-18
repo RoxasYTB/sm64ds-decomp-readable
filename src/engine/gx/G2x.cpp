@@ -1,5 +1,5 @@
 //cpp
-/* engine/gx/G2x.cpp -- the Nitro SDK's gx_g2.c (arm9 0x020551f0..0x0205532c)
+/* engine/gx/G2x.cpp -- the Nitro SDK's gx_g2.c (arm9)
  *
  * The 2D engine's blend/affine register writers, under the SDK's names with
  * C linkage (include/nitro/gx/g2.h; ntrtwl/NitroSDK libraries/gx/src/g2.c).

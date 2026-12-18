@@ -1,5 +1,5 @@
 /* The inter-processor FIFO (the Nitro SDK's pxi_fifo.c), arm9 .text
- * 0x0205b864..0x0205bbdc, .bss 0x020a7fc4..0x020a8048.
+ * 0x0205b864..0x0205bbdc, .bss.
  *
  * Each library registers one callback per PXIFifoTag; a set bit in the
  * system work's pxiHandleChecker tells the ARM7 that the ARM9 listens on

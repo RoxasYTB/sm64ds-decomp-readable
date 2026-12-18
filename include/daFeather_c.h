@@ -25,7 +25,7 @@
  *   dExtShadowModel_c  0x314..0x33c
  *   (own fields) 0x33c..0x388
  *
- * The vtable at ov002 0x021088a8 overrides slots 0, 3, 6, 9 and the
+ * The vtable at ov002 overrides slots 0, 3, 6, 9 and the
  * destructor at 16/17; every other slot is inherited and not redeclared.
  */
 struct daFeather_c : dActor_c {

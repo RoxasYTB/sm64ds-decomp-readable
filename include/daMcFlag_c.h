@@ -7,7 +7,7 @@
 /* FLAG (342) -- ov009/daMcFlag_c, castle grounds flag.
  *
  * ov009 is mixed (DOCK_POLE / CASTLE_WATER / METAL_NET / FLAG / BIRD).
- * RTTI ov009:0x02113b60 names daMcFlag_c; the debug table names MC_FLAG.
+ * RTTI ov009 names daMcFlag_c; the debug table names MC_FLAG.
  * This is the flag, not metalnet and not castle water.
  *
  * SIZE 0x138, the literal daMcFlag_c_classInit passes to operator new.

@@ -8,7 +8,7 @@
 
 /* Castle grounds birds (SBIRD 343) -- ov009/daSBird_c.
  *
- * RTTI ov009:0x02113928 / 0x0211391c names daSBird_c. The debug table names
+ * RTTI ov009 / 0x0211391c names daSBird_c. The debug table names
  * SBIRD. Historical aliases: Bird, Bird_Spawn. SIZE 0x184 is the literal
  * daSBird_c_classInit passes to operator new.
  *
@@ -21,7 +21,7 @@
  * are inherited and must not be redeclared.
  *
  * Behavior indexes sSBirdStates, a 4-entry member-pointer table
- * filled by ov009 sinit from the PMF records at 0x02113914 / 0x0211390c /
+ * filled by ov009 sinit from the PMF records / 0x0211390c /
  * 0x021138fc / 0x02113904: StateSpawnFlock, StateWaitForPlayer,
  * StateLaunchFlock, StateFly. The member names are descriptive (ROM has no
  * symbol names); the table order and the mState stores in the TU are

@@ -30,7 +30,7 @@
  * emitted lifecycle code is checked separately from that source distinction.
  *
  * Every function of the class reproduces, in one translation unit:
- * src/game/actors/d_a_ibl.cpp is the whole linker unit 0x02141f04..0x021431c4,
+ * src/game/actors/d_a_ibl.cpp is the whole linker unit,
  * factory included.
  *
  * SIZE IS THE ROM'S OWN: `daIbl_c_classInit` calls
@@ -38,7 +38,7 @@
  * vtable, so that literal IS this class's sizeof.
  *
  * SM64DS RTTI names the implementation daIbl_c: _ZTS7daIbl_c at
- * 0x02147f40, _ZTI7daIbl_c at 0x02147f4c, and the vtable _ZTV7daIbl_c at
+ * 0x02147f40, _ZTI7daIbl_c, and the vtable _ZTV7daIbl_c at
  * 0x02147f7c that the factory and destructor store. The reconstructed
  * factory daIbl_c_classInit (historical alias
  * RollingIronBall_Spawn) constructs it for the IRONBALL

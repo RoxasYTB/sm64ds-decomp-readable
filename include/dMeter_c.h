@@ -2,9 +2,9 @@
 #define DMETER_C_H
 
 /* RECONSTRUCTED NAMES USED IN THIS HEADER. SM64DS RTTI names the class itself
- * -- _ZTS8dMeter_c at ov002:0x0210c218 stores the literal string "8dMeter_c",
- * and _ZTI8dMeter_c at 0x0210c224 points its name word there and its base word
- * at arm9:0x02086e78, which is _ZTI7dBase_c. The registry profile object, the
+ * -- _ZTS8dMeter_c stores the literal string "8dMeter_c",
+ * and _ZTI8dMeter_c points its name word there and its base word
+ * at arm9, which is _ZTI7dBase_c. The registry profile object, the
  * factory spelling and the member and field names below are Tier B
  * reconstructions -- evidence-bounded proposals, not recovered SM64DS symbols.
  * Exact original spellings are not preserved.
@@ -71,7 +71,7 @@ struct dMeter_c : dBase_c {
     /* --- vtable --- */
     /* DEFINED INLINE, the same shape dBase_c uses and for the same reason: an
        inline body is what makes mwccarm emit D1 ahead of D0 and emit no D2 at
-       all, which is the order the cartridge records at 0x020fb8f8 and
+       all, which is the order the cartridge records and
        0x020fb928. It also moves the key function down to InitResources, the
        first virtual below it that is left out of line -- and that one is defined
        in this class's own translation unit, so the vtable and the RTTI chain are
@@ -82,7 +82,7 @@ struct dMeter_c : dBase_c {
        are already decompiled and byte-matching in this tree, which is what makes
        them worth reading twice. _ZTV8dMeter_c slot 0 pointed at fBase_c::InitResources
        and slot 6 at fBase_c::Behavior, while the ROM has
-       ov002:_ZN8dMeter_c13InitResourcesEv (0x020fda04) and ov002:_ZN8dMeter_c8BehaviorEv
+       ov002:_ZN8dMeter_c13InitResourcesEv and ov002:_ZN8dMeter_c8BehaviorEv
        (0x020fd7a4).
        No `virtual` keyword, matching the overrides beside it: a derived declaration
        of a base virtual overrides whether or not it repeats the word.

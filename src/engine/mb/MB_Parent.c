@@ -1,5 +1,5 @@
 /* The wireless-download parent's protocol (the Nitro SDK's mb_parent.c),
- * arm9 .text 0x02065eb8..0x020672d0.
+ * arm9 .text.
  *
  * pPwork holds a state word per child (AID 1..15) and a sixteen-entry file
  * table. MBi_CommParentCallback is the WM parent callback: it moves children

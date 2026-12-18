@@ -10,7 +10,7 @@
 
 /* Chuckya (HOLHEI 190) -- ov062/daHolhei_c.
  *
- * RTTI ov062:0x0211d9ac is the string 10daHolhei_c. The factory
+ * RTTI ov062 is the string 10daHolhei_c. The factory
  * daHolhei_c_classInit allocates 0x438 bytes. Member names below are from
  * this TU's own reads and writes. d_a_holhei.cpp defines g_profile_HOLHEI.
  */
@@ -66,7 +66,7 @@ struct daHolhei_c : dEnemyBase_c {
     Vector3 mCarryOffs; /* 0x42c */
 
     /* INLINE IS LOAD-BEARING. Out-of-line, mwccarm emits D0 before D1 plus
-       a homeless D2; the cartridge has D1 at 0x02115ee0 then D0 at 0x02115f28
+       a homeless D2; the cartridge has D1 then D0
        and no D2. */
     virtual ~daHolhei_c() {}
 

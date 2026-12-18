@@ -12,9 +12,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daSnowman_c_classInit at 0x02125ec0 (historical alias MrBlizzard_Spawn)
+ * daSnowman_c_classInit (historical alias MrBlizzard_Spawn)
  * allocates 0x46c and installs this class's cartridge vtable. It backs the
- * SNOWMAN registry profile, whose descriptor at 0x021289cc is reconstructed
+ * SNOWMAN registry profile, whose descriptor is reconstructed
  * as g_profile_SNOWMAN.
  *
  * Field names from 0x398 down marked "coined" are named for what the matched
@@ -31,7 +31,7 @@ struct daSnowman_c : dEnemyBase_c {
     /* One state: `enter` runs once from SetState, `execute` every
        frame from Behavior. The ten records live in ov081 .bss
        (0x02128e14..0x02128ea4, 0x10 apart); __sinit_ov081_02128154 copies
-       each pair of member pointers in from .data 0x021288f8..0x02128998.
+       each pair of member pointers in from .data.
        State, enter and execute are coined names. */
     struct State {
         int (daSnowman_c::*enter)();

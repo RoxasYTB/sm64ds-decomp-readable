@@ -5,7 +5,7 @@
 
 /* dCamera_c-tag position marker -- ov002/daCamTag_c.
  *
- * ROM RTTI at ov002 0x021084fc names `10daCamTag_c`; its one base is
+ * ROM RTTI at ov002 names `10daCamTag_c`; its one base is
  * _ZTI8dActor_c. overlay_actors.md: CAMERA_TAG(333). Ugly RTTI name is
  * final.
  *
@@ -15,7 +15,7 @@
  * that never read `this`. daBar_c next door is a different class (0x108,
  * own vtable, own dCcAc_c); do not re-merge them.
  *
- * Vtable at ov002 0x0210853c matches _ZTV8dActor_c except slots 0, 3, 6,
+ * Vtable at ov002 matches _ZTV8dActor_c except slots 0, 3, 6,
  * 9, 12, 16, 17.
  *
  * daCamTag_c_classInit is reconstructed (RTTI daCamTag_c, CAMERA_TAG

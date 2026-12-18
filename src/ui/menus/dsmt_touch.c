@@ -1,4 +1,4 @@
-/* dsmt_touch -- ov007 unit 0x020c1db0..0x020c2090: 4 functions, .text + .data.
+/* dsmt_touch -- ov007 unit: 4 functions, .text + .data.
  *
  * The title menu's touch-panel record: once-per-frame sampling and button-like
  * press/release/drag state, plus its create, clear and destroy entry points.

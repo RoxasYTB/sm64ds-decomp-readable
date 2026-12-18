@@ -1,5 +1,5 @@
 /* The 2D engines' BG base-address getters (the Nitro SDK's gx_bgcnt.c),
- * arm9 .text 0x02054d38..0x020551f0.
+ * arm9 .text.
  *
  * For each of BG0..BG3 there is a screen-base and a character-base getter
  * for the main engine (G2_, VRAM at HW_BG_VRAM) and for the sub engine
@@ -14,7 +14,7 @@
  * pret's pokediamond GX_bgcnt.c defines the sixteen getters in this order,
  * each G2S_ getter directly after its G2_ twin: BG0 screen through BG3
  * character. mwccarm emits the bodies in reverse, so G2S_GetBG3CharPtr is
- * lowest at 0x02054d38 and G2_GetBG0ScrPtr highest at 0x020551bc.
+ * lowest and G2_GetBG0ScrPtr highest.
  *
  * Declared in include/nitro/gx/gx_bgcnt.h.
  */

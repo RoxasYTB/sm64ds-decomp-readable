@@ -34,8 +34,8 @@
  * calls `fBase_c::operator new(1016)` -- 0x3f8 -- and stores `_ZTV7daOwl_c`.
  * The fields below span to 0x3f4; the rest is trailing space no source reads.
  *
- * daOwl_c_classInit at 0x02136798 allocates 0x3f8 and installs the vtable. It
- * backs the OWL registry profile, whose descriptor at 0x02136a34 is
+ * daOwl_c_classInit allocates 0x3f8 and installs the vtable. It
+ * backs the OWL registry profile, whose descriptor is
  * reconstructed as g_profile_OWL. The factory and profile spellings are
  * source-style names, not recovered SM64DS symbols.
  */

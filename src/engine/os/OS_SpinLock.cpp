@@ -1,6 +1,6 @@
 //cpp
 /* Inter-processor lock words (the Nitro SDK's os_spinLock.c),
- * arm9 .text 0x02057014..0x02057410.
+ * arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_spinLock.c, compiled with its pinned
  * mwccarm 1.2/sp2p3, emits 19 functions; 18 of them land here in the same
@@ -10,7 +10,7 @@
  *
  * mwccarm emits an asm function where it stands and defers the C bodies,
  * which come out in reverse. So the three asm functions open the run and the
- * C functions read bottom-up: OSi_WaitByLoop at 0x020570a8, OS_InitLock at
+ * C functions read bottom-up: OSi_WaitByLoop, OS_InitLock at
  * 0x02057320.
  */
 #include "nitro/os/system.h"

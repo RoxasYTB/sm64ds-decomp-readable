@@ -15,7 +15,7 @@
 struct daBakubaku_c : dEnemyBase_c {
     /* The { enter, main } record the state machine runs; the five tables
      * live in ov032 .bss, filled by __sinit_d_a_bakubaku.cpp from the PMF
-     * constants at 0x0211377c..0x021137c4. Both slots take the address
+     * constants. Both slots take the address
      * of int-returning members. */
     typedef int (daBakubaku_c::*StateFn)();
     struct State {
@@ -57,7 +57,7 @@ struct daBakubaku_c : dEnemyBase_c {
     int SetState(void *state);
 
     /* The state hooks and helpers. The ROM records no English names; the
-     * pointer-to-member constants at 0x0211377c..0x021137c4 prove ten of
+     * pointer-to-member constants prove ten of
      * them are members. The hooks take the EnterX/ExecuteX spelling of
      * daBasabasa_c and daBbl_c, which use the same { enter, main } record. */
     int EnterWander();        /* wander enter */

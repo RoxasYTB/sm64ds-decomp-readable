@@ -340,7 +340,7 @@ extern int Math_Random(int);
    consumers, and the intact-TU stage refused ten or more actor TUs
    ("rename source @555 has 0 symbols"). */
 extern void *MenuMem_Alloc(const char *, int);
-/* Returns nothing: ov018 0x02111d18..0x02111d24 pops straight to bx lr with no
+/* Returns nothing: ov018 pops straight to bx lr with no
    r0 set. Definition in src/game/actors/d_a_pg_mthr.cpp. */
 extern int func_ov080_0212714c(void *, void *);
 extern struct MessageInfoSection *gMessageInfoSection;
@@ -672,7 +672,7 @@ extern void Trmp2Mario_SetTuning(int);
 extern void Trmp3DMario_DrawAll(void);
 extern void Trmp3DMario_ResetAll(unsigned int, int);
 /* RouletteBoard_FreeModels is deliberately NOT declared here. Its recorded return
-   type was void; the cartridge's own bytes at 0x0210858c end `mov r0, #1`,
+   type was void; the cartridge's own bytes end `mov r0, #1`,
    so it returns int. Nothing outside src/minigames/d_s_mg_roulette_methods.cpp, which
    now defines it, references the symbol, so the wrong declaration is
    dropped rather than corrected. */

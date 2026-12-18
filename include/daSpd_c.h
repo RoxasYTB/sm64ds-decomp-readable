@@ -21,7 +21,7 @@
  * so it is deliberately not redeclared here.
  *
  * THE FACTORY daSpd_c_classInit (historical alias Scuttlebug_Spawn) constructs the
- * object for the SPIDER registry profile at 0x02122c08.
+ * object for the SPIDER registry profile.
  */
 
 /* ROM RTTI: _ZTS7daSpd_c 0x02122bf0, _ZTI7daSpd_c 0x02122bfc, vtable

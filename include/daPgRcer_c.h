@@ -12,9 +12,9 @@
 
 struct daPly_c;
 
-/* Cool Cool Mountain racing penguin. RTTI ov019:0x021132d0 names daPgRcer_c;
+/* Cool Cool Mountain racing penguin. RTTI ov019 names daPgRcer_c;
  * overlay_actors maps ov019 RACING_PENGUIN (259). Direct base is dActor_c
- * (_ZTI word 0x0208e390). SIZE 0x398 is daPgRcer_c_classInit's allocation.
+ * (_ZTI word). SIZE 0x398 is daPgRcer_c_classInit's allocation.
  *
  * Factory is `return new daPgRcer_c()`; fBase_c::operator new(unsigned long)
  * is inherited. daPgRcer_c_classInit is reconstructed (RTTI + PENGUIN_RACER
@@ -72,31 +72,31 @@ struct daPgRcer_c : dActor_c {
     virtual int Render();             /* slot 9 */
     virtual void OnPendingDestroy();  /* slot 12 */
 
-    int GetTargetSpeed(int playerLead);                       /* 0x02111254 */
-    int IsNearPathNode(Vector3 *pos, unsigned int nodeIndex); /* 0x0211127c */
-    void CheckFallCheat();                                    /* 0x021112b8 */
-    int FollowPath();                                         /* 0x0211131c */
-    void AdvancePathNode();                                   /* 0x021113b0 */
-    void UpdateFloorAndWalls(dBgCh_Actr *clsn);               /* 0x0211140c */
-    void UpdateModelMatrix();                                 /* 0x021114ec */
+    int GetTargetSpeed(int playerLead);
+    int IsNearPathNode(Vector3 *pos, unsigned int nodeIndex);
+    void CheckFallCheat();
+    int FollowPath();
+    void AdvancePathNode();
+    void UpdateFloorAndWalls(dBgCh_Actr *clsn);
+    void UpdateModelMatrix();
 
     /* The six states, after N64 racing_penguin_act_*; InitStateX runs once
        from SetState, StateX every frame from CallStateBehavior. */
-    int StateShowFinalText();      /* 0x02111558 */
-    int InitStateShowFinalText();  /* 0x02111754 */
-    int StateFinishRace();         /* 0x021117a8 */
-    int InitStateFinishRace();     /* 0x02111904 */
-    int StateRace();               /* 0x0211197c */
-    int InitStateRace();           /* 0x02111d58 */
-    int StatePrepareForRace();     /* 0x02111dec */
-    int InitStatePrepareForRace(); /* 0x02111f54 */
-    int StateShowInitText();       /* 0x02111fec */
-    int InitStateShowInitText();   /* 0x0211213c */
-    int StateWaitForMario();       /* 0x02112168 */
-    int InitStateWaitForMario();   /* 0x021121f8 */
-    void CallStateBehavior();      /* 0x02112268 */
-    void CallStateInit();          /* 0x021122a4 */
-    void SetState(int state);      /* 0x021122dc */
+    int StateShowFinalText();
+    int InitStateShowFinalText();
+    int StateFinishRace();
+    int InitStateFinishRace();
+    int StateRace();
+    int InitStateRace();
+    int StatePrepareForRace();
+    int InitStatePrepareForRace();
+    int StateShowInitText();
+    int InitStateShowInitText();
+    int StateWaitForMario();
+    int InitStateWaitForMario();
+    void CallStateBehavior();
+    void CallStateInit();
+    void SetState(int state);
 };
 
 typedef char daPgRcer_c_size_must_be_0x398[

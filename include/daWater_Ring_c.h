@@ -39,7 +39,7 @@
 struct daWater_Ring_c : dEnemyBase_c {
     /* One state is two member-function pointers: init runs once, when
        SetState installs the state, and execute runs every frame
-       from Behavior. The tables (0x0211c944, 0x0211c954, 0x10 each) are
+       from Behavior. The tables (0x0211c944, 0x10 each) are
        filled in by the overlay's static initializer. */
     struct State {
         int (daWater_Ring_c::*init)();
@@ -83,7 +83,7 @@ struct daWater_Ring_c : dEnemyBase_c {
     int StatePassed();                /* 0x02119c60: grow, fade, destroy */
     int InitStatePassed();            /* 0x02119ce4: tell the spawner */
     int StateActive();                /* 0x02119d28: wobble, spin, wait */
-    s32 InitStateActive();            /* 0x02119ea0 */
+    s32 InitStateActive();
     int SetState(const State *state); /* 0x02119ecc: install a state, run its init */
     void UpdateModel();               /* 0x02119f1c: matrix and opacity */
 };

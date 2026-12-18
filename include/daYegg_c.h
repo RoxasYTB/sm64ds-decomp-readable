@@ -8,8 +8,8 @@
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
 
-/* The Yoshi egg. The cartridge's RTTI names the class: _ZTS8daYegg_c at 0x0210ad78,
- * _ZTI8daYegg_c at 0x0210ad84, and the vtable _ZTV8daYegg_c at 0x0210adb4 that the
+/* The Yoshi egg. The cartridge's RTTI names the class: _ZTS8daYegg_c,
+ * _ZTI8daYegg_c, and the vtable _ZTV8daYegg_c that the
  * factory and destructor store. Derives from dEnemyBase_c, and both witnesses agree:
  * daYegg_c_classInit allocates 0x42c, calls _ZN12dEnemyBase_cC2Ev, stores _ZTV8daYegg_c and
  * constructs the four members below in order; _ZN8daYegg_cD1Ev destroys the same four

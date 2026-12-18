@@ -3,9 +3,9 @@
  * and a texture transformer. mFrame counts up from 0; Behavior shocks
  * the player while it is still below 70.
  *
- * BASE: dActor_c, direct. _ZTI9daFRing_c at ov060 0x0211ab14 reads
- * [__si_class_type_info, _ZTS9daFRing_c (0x0211ab08), _ZTI8dActor_c], and the
- * vtable at 0x0211ab54 carries that _ZTI at its address point minus 4. The
+ * BASE: dActor_c, direct. _ZTI9daFRing_c at ov060 reads
+ * [__si_class_type_info, _ZTS9daFRing_c, _ZTI8dActor_c], and the
+ * vtable carries that _ZTI at its address point minus 4. The
  * tree previously called the class BowserShockwaves (coined).
  *
  * EIGHT sub-objects in two identical groups of four, and every one closes

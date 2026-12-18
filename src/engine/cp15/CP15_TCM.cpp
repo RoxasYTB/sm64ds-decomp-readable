@@ -1,5 +1,5 @@
 //cpp
-/* DTCM control (SDK os_tcm.c), .text 0x020593a8..0x020593cc.
+/* DTCM control (SDK os_tcm.c), .text.
  * HAND-ASM PRIMITIVE: mrc/mcr p15 read and write the CP15 control and TCM
  * region registers, which no C construct compiles to, so the asm blocks are
  * the faithful source.

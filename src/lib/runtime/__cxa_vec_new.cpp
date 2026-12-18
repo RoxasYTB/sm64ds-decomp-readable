@@ -1,8 +1,8 @@
 //cpp
-// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record at 0x020739ac (length 0xc4) exists only because this pragma turns exceptions back on for this file.
+// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record (length 0xc4) exists only because this pragma turns exceptions back on for this file.
 #pragma exceptions on
 
-// The family is complete: the last member, __cxa_vec_ctor at 0x020733a8, is the
+// The family is complete: the last member, __cxa_vec_ctor, is the
 // plain array construct loop this one wraps with an allocation and a cookie.
 //
 // MSL C++ runtime array construct-with-cleanup, the fourth of the family that
@@ -10,12 +10,12 @@
 // the array cookie (element count just below the array, element size a word
 // below that when the cookie is big enough), then constructs the elements
 // forward. If an element constructor throws, the handler destroys the elements
-// already built by calling the partial destroyer at 0x02073534, frees the
+// already built by calling the partial destroyer, frees the
 // block, and rethrows.
 //
-// The handler is out of line at 0x020734f4 and normal flow jumps over it, which
+// The handler is out of line and normal flow jumps over it, which
 // is why it reads as unreachable; it is the try's landing pad and the cartridge
-// counts it inside this function. The .exceptix record at 0x020739ac declares
+// counts it inside this function. The .exceptix record declares
 // the length as 0xc4, which is the whole range including the pad, so the symbol
 // table already had this one boundary right.
 //

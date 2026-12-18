@@ -1,6 +1,6 @@
 //cpp
 /* The file system's command dispatch (the Nitro SDK's fs_command.c),
- * arm9 .text 0x0205c5e4..0x0205c7c4.
+ * arm9 .text.
  *
  * FSi_TranslateCommand runs one command for a file. The archive's proc gets
  * the command first when proc_flag has its bit; the default table

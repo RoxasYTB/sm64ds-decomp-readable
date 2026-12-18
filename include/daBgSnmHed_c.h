@@ -8,7 +8,7 @@
 #include "dBgCh_Actr.h"
 
 /* The snowman's head. The cartridge RTTI names this class daBgSnmHed_c.
- * Its __si_class_type_info record (_ZTI12daBgSnmHed_c, ov072 0x0212287c) has
+ * Its __si_class_type_info record (_ZTI12daBgSnmHed_c, ov072) has
  * dActor_c as the sole base at offset zero, and its vtable has the same 31
  * slots as dActor_c. The D1/D0 pair and factory independently pin the four
  * owned subobjects and the total allocation size.

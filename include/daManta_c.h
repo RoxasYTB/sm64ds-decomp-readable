@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* Jolly Roger Bay manta. ROM RTTI ov090:0x021341f4 names daManta_c; the
+/* Jolly Roger Bay manta. ROM RTTI ov090 names daManta_c; the
  * debug table names MANTA (226). One direct base, dEnemyBase_c.
  *
  * The destructor and daManta_c_classInit agree on the owned objects:

@@ -28,8 +28,8 @@
  * Field provenance: notes/enemy-leaf-provenance.md.
  *
  * The cartridge names this class daKuriKing_c: _ZTI12daKuriKing_c at
- * ov074:0x02122e30 and _ZTS12daKuriKing_c at 0x02122e3c, with the vtable
- * this class owns at 0x02122eb8. The tree used to spell it Goomboss; the
+ * ov074 and _ZTS12daKuriKing_c, with the vtable
+ * this class owns. The tree used to spell it Goomboss; the
  * rename and its ABI argument are in the manifest's class-label note. The
  * reconstructed factory daKuriKing_c_classInit_KURIKING (historical alias
  * Goomboss_Spawn) constructs it for the KURIKING registry profile.
@@ -108,7 +108,7 @@ struct daKuriKing_c : dEnemyBase_c {
     /* Layer-3 music one-shot during the intro talk. */
     u8  mMusicStarted;                        /* 0x60c */
     /* The field span ends at 0x60d, but a span is only a LOWER BOUND. Both factories
-       that store _ZTV12daKuriKing_c (ov074:0x02122eb8) -- daKuriKing_c_classInit_KURIKING and
+       that store _ZTV12daKuriKing_c -- daKuriKing_c_classInit_KURIKING and
        daKuriKing_c_classInit_KURIKING_VANISH -- call fBase_c::operator new(0x610). Two factories
        building one actor is a spawn-info variant, not a second class. */
     u8  pad_60d[0x3];                         /* 0x60d, to the ROM's 0x610 */

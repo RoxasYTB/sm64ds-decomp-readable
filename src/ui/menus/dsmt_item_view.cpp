@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_item_view -- ov007 unit 0x020b413c..0x020b58e4: 13 functions, .text only.
+/* dsmt_item_view -- ov007 unit: 13 functions, .text only.
  *
  * The title menu's items. ov007 is the title and file-select menu program
  * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so no

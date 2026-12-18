@@ -27,8 +27,8 @@
  *
  * ~daTrs_c() is declared here and defined once, out of line and first, in
  * src/game/actors/d_a_trs.cpp, the TU it shares with daTBasket_c and daTrsIcon_c.
- * Under that file's `#pragma defer_codegen off` it emits D1 (0x02115ee0) and
- * D0 (0x02115f48) in ROM order; the extra D2 is licensed as homeless.
+ * Under that file's `#pragma defer_codegen off` it emits D1 and
+ * D0 in ROM order; the extra D2 is licensed as homeless.
  *
  * This header has one consumer, src/game/actors/d_a_trs.cpp. Its member names are
  * descriptive readings of how that file uses each field, not ROM names.

@@ -584,7 +584,7 @@ int Presenter::IsIdle() {
     return mState == &Presenter::StateIdle;
 }
 
-/* Presenter::IsAnimDone @ 0x20c2984 (ov006) -- veneer: add r0,r0,#0x58; b dExtFrameCtrl_c::Finished(). */
+/* Presenter::IsAnimDone (ov006) -- veneer: add r0,r0,#0x58; b dExtFrameCtrl_c::Finished(). */
 
 int Presenter::IsAnimDone() {
     return mFace.Finished();
@@ -765,7 +765,7 @@ void Mascot::Load() {
     mRot[2] = 0;
 }
 
-/* Mascot::Update @ 0x20c2144 (ov006) -- veneer: add r0,r0,#0x10; b dExtBlendAnmModel_c::Advance(). */
+/* Mascot::Update (ov006) -- veneer: add r0,r0,#0x10; b dExtBlendAnmModel_c::Advance(). */
 
 void Mascot::Update() {
     mModel.Advance();
@@ -1185,7 +1185,7 @@ int Dealer::IsBusy() {
     return mState == &Dealer::StateDeal || mState == &Dealer::StateReveal;
 }
 
-/* Dealer::IsAnimDone @ 0x20c0efc (ov006) -- veneer: add r0,r0,#0x6c; b dExtFrameCtrl_c::Finished(). */
+/* Dealer::IsAnimDone (ov006) -- veneer: add r0,r0,#0x6c; b dExtFrameCtrl_c::Finished(). */
 
 int Dealer::IsAnimDone() {
     return mModel.Finished();

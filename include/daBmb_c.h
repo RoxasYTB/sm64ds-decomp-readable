@@ -28,7 +28,7 @@
  * so that literal IS this class's sizeof. Particle handles at 0x3f8 / 0x3fc
  * are written and read (0214b53c).
  *
- * THE NAME IS THE CARTRIDGE'S OWN. ov102 0x0214e4fc holds the bytes
+ * THE NAME IS THE CARTRIDGE'S OWN. ov102 holds the bytes
  * "7daBmb_c\0" -- the length-prefixed mangled type name -- and _ZTI7daBmb_c at
  * 0x0214e508 points its +4 word back at that string, while the vtable's -4
  * header word points at the _ZTI. The class was carried here under the coined
@@ -101,7 +101,7 @@ struct daBmb_c : dEnemyBase_c {
 
     /* --- vtable --- */
 
-    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 at 0x0214a96c below D0
+    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 below D0
        at 0x0214a9b4 and carries no D2 anywhere, which is what mwccarm 2004/b56
        emits for an inline in-class destructor; the out-of-line form emits
        D2/D0/D1 in the wrong order plus a homeless D2. The typed member list

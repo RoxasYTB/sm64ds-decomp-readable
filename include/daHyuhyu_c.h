@@ -5,7 +5,7 @@
 
 /* Fwoosh, the cloud that blows (profile HYUHYU, ov091). ROM RTTI
  * daHyuhyu_c; direct base dEnemyBase_c (_ZTI10daHyuhyu_c word 2 is
- * ov002:0x021081c0, _ZTI12dEnemyBase_c). daHyuhyu_c_classInit allocates
+ * ov002, _ZTI12dEnemyBase_c). daHyuhyu_c_classInit allocates
  * 0x378.
  *
  * One class, two roles, picked by param1's low byte (mVariant):
@@ -20,7 +20,7 @@
  * sHyuhyuWaitState (cloud waiting), sHyuhyuBlowState (cloud
  * blowing) and sHyuhyuGustFlyState (gust flying).
  *
- * The vtable at ov091:0x021353ac is 31 slots, the same as dEnemyBase_c's,
+ * The vtable is 31 slots, the same as dEnemyBase_c's,
  * and differs from it only in the slots declared below.
  *
  * Historical aliases: Fwoosh (the class), Fwoosh_Spawn (the factory),

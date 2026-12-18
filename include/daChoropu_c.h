@@ -124,7 +124,7 @@ struct daChoropu_c : dActor_c {
        The cartridge keeps no English spelling; every name below is
        reconstructed from what the body does and from the state table slot it
        sits in (symbols/actor_renames.tsv records the evidence per address).
-       The matrix builder at 0x02124418 is NOT one of these: its first
+       The matrix builder is NOT one of these: its first
        argument is a rock, so it is daChoro_Rock_c::UpdateModelMatrix. */
     void UpdateLeap();        /* 0x02123860 -- state 5 */
     void UpdateWait();        /* 0x02123924 -- state 4 */
@@ -135,7 +135,7 @@ struct daChoropu_c : dActor_c {
     void KnockUnderground();  /* 0x02124088 -- the knock-back, from HandleCollision */
     void HandleCollision();   /* 0x02124208 -- run by Behavior after the state handler */
     void *PassTurn();         /* 0x02124360 -- hands mHasTurn to a partner, returns it */
-    void UpdateModelMatrix(); /* 0x021243d8 */
+    void UpdateModelMatrix();
 };
 
 typedef char daChoropu_c_size_must_be_0x18c[sizeof(daChoropu_c) == 0x18c ? 1 : -1];

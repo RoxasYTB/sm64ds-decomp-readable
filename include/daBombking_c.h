@@ -31,8 +31,8 @@ struct daPly_c;
 struct daBombking_c : dEnemyBase_c {
     /* Declared first, DEFINED OUT OF LINE at the top of src/game/actors/d_a_bombking.cpp.
      * Measured on this TU under `#pragma defer_codegen off`: an out-of-line
-     * definition emits D1, D0, D2 in that order, which puts D1 (0x02123740) and
-     * D0 (0x02123798) at the head of .text exactly as the cartridge has them.
+     * definition emits D1, D0, D2 in that order, which puts D1 and
+     * D0 at the head of .text exactly as the cartridge has them.
      * An INLINE body emits D1 then D0 too, but at the END of the TU -- one
      * ordinal inversion (50, 0) and a hard linkcheck [4b/8] refusal.
      * D2 is homeless (the ROM has no D2) and is licensed as `deadstrip`. */

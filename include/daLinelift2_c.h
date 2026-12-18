@@ -10,7 +10,7 @@
  * factories allocate 0x358 and construct PathPtr at +0x344, and
  * mIsPressed's padding closes exactly on it.
  *
- * The vtable at ov091:0x02134ec0 is 32 slots, the same as dBgActor_c's,
+ * The vtable is 32 slots, the same as dBgActor_c's,
  * and differs from it only in the slots declared below.
  *
  * mState indexes a three-entry pointer-to-member table that ov091's static

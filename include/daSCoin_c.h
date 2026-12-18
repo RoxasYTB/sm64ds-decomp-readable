@@ -5,7 +5,7 @@
 #include "dActor_c.h"
 #include "dCcAc_c.h"
 
-/* Secret Coin (SECRET_COIN 329). RTTI ov002:0x0210b000 names daSCoin_c; the
+/* Secret Coin (SECRET_COIN 329). RTTI ov002 names daSCoin_c; the
  * debug table names SECRET_COIN (overlay_actors spells it INVISIBLE_SECRET).
  * Coins sit in a level in groups of five; collecting the fifth spawns
  * POWER_STAR at the STARBASE marker whose mStarID matches the group's

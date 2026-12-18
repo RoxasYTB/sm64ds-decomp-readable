@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_figure -- ov007 unit 0x020be0dc..0x020bed60: 14 functions, .text only.
+/* dsmt_figure -- ov007 unit: 14 functions, .text only.
  *
  * The title menu's figures and the particle-tracking sprites that follow
  * them. ov007 is the title and
@@ -28,7 +28,7 @@
  * bone 0's motion; StartAnim starts an animation on it and
  * HoldAnim holds that animation.
  *
- * Edges: the bss word 0x02104bc0 is referenced by 0x020be0dc..0x020be964
+ * Edges: the bss word is referenced by 0x020be0dc..0x020be964
  * and nothing else in the overlay. The .rodata tables put the figure
  * functions in the same unit: gFigureStarAnimSlots (DestroyFigure,
  * Figure_Create) lies between gFigureSubScreenYOffsets

@@ -1008,7 +1008,7 @@ struct daPly_c : dActor_c {
        St_Swim_Main and SnapToFloor (no floor snap over water). */
     s32 mWaterSurfaceY; /* 0x64c */
     /* Height of the toxic-gas surface: ProbeSurfaces's water/toxic
-       probe stores clsnY when the hit's CLPS has the toxic bit (0x02000000).
+       probe stores clsnY when the hit's CLPS has the toxic bit.
        More than 0x64000 below it, UpdateToxicDamage hurts the player and
        St_Wait_Init plays anim 5. */
     s32 mToxicSurfaceY; /* 0x650 */

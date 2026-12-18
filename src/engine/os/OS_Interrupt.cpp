@@ -1,10 +1,10 @@
 //cpp
 /* The interrupt table and its masks (the Nitro SDK's os_interrupt.c), under
  * pret/pokediamond's OS_interrupt.c names.
- * Owns arm9 .text 0x02056d64..0x02057014: the table init, the handler
+ * Owns arm9 .text: the table init, the handler
  * setter and getter, the DMA and timer callback hooks and the IE/IF mask
  * setters. mwccarm emits .text in reverse source order, so the file reads
- * top-down from OS_InitIrqTable at 0x02057000 to OS_ResetRequestIrqMask at
+ * top-down from OS_InitIrqTable to OS_ResetRequestIrqMask at
  * 0x02056d64.
  *
  * OS_IRQTable is the handler table, one entry per IE bit.

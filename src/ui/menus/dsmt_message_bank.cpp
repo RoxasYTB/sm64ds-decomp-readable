@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_message_bank -- ov007 unit 0x020c94a0..0x020c95fc: 3 functions, .text only.
+/* dsmt_message_bank -- ov007 unit: 3 functions, .text only.
  *
  * The menu's message bank. ov007 is the title and file-select menu program
  * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so

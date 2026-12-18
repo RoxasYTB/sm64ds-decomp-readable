@@ -271,7 +271,7 @@ void daPicGate_c::BuildNormals() {
 
 /* FlattenFrame: every cell on the picture's border (x at 0 or the full
  * width, y at 0 or the full height) is reset to z = 0 and the flat packed
- * normal (0x1ff00000); interior cells are left as they are. */
+ * normal; interior cells are left as they are. */
 void daPicGate_c::FlattenFrame() {
     for (int i = 0; i < mNumCells; i++) {
         Vertex *e = mCells + i;

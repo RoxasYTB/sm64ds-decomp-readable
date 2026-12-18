@@ -21,7 +21,7 @@
  * shipped game; it is reproduced because the cartridge has it.
  *
  * The factory and profile names (daUdlift_c_classInit_UDLIFT_TERESA at
- * 0x021367fc, its descriptor g_profile_UDLIFT_TERESA at 0x021375cc) are
+ * 0x021367fc, its descriptor g_profile_UDLIFT_TERESA) are
  * reconstructed, not recovered SM64DS symbols.
  */
 #ifndef DAUDLIFT_C_H

@@ -9,7 +9,7 @@
 struct daPly_c;
 
 /* The cannon (CANNON profile). The cartridge's RTTI names the class daCnn_c:
- * _ZTS at ov098 0x0213c664 reads "7daCnn_c", and the _ZTI at 0x0213c670 is
+ * _ZTS at ov098 reads "7daCnn_c", and the _ZTI is
  * {__si_class_type_info vtable+8, &_ZTS, _ZTI8dActor_c}, so the direct base is
  * dActor_c. The tree called the class Cannon until then.
  *

@@ -1,8 +1,8 @@
 #ifndef ENEMYSPAWNER_H
 #define ENEMYSPAWNER_H
 
-/* daECreate_c is the cartridge RTTI name at ov002:0x0210b304.
- * Its typeinfo at 0x0210b2f8 identifies dActor_c as the base.
+/* daECreate_c is the cartridge RTTI name.
+ * Its typeinfo identifies dActor_c as the base.
  * The factory and profile spellings remain reconstructed names.
  */
 

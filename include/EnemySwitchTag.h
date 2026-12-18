@@ -1,5 +1,5 @@
-/* daESwitch_c is the cartridge RTTI name at ov002:0x0210b314.
- * Its typeinfo at 0x0210b2ec identifies dActor_c as the base. The vtable
+/* daESwitch_c is the cartridge RTTI name.
+ * Its typeinfo identifies dActor_c as the base. The vtable
  * address point is 0x0210b3e8, with overrides at slots 0/3/6 and the
  * destructor pair at 16/17. Field names are reconstructed from behavior.
  */

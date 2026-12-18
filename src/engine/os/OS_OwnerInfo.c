@@ -1,5 +1,5 @@
 /* The owner's firmware settings (the Nitro SDK's os_ownerInfo.c), arm9
- * .text 0x02059eb0..0x02059f48.
+ * .text.
  *
  * Both functions read the copy of the firmware's user settings that the
  * boot code leaves in the system work area (OS_GetSystemWork()->

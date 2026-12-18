@@ -11,7 +11,7 @@
 #include "dActor_c.h"
 
 /* daBrq_c is the ROM-proven class identity: ov070 owns _ZTS7daBrq_c at
- * 0x0212323c, _ZTI7daBrq_c at 0x02123248, and the public vtable address point
+ * 0x0212323c, _ZTI7daBrq_c, and the public vtable address point
  * at 0x02123278. daBrq_c_classInit (historical alias Amp_Spawn) allocates
  * 0x434 bytes, constructs dActor_c, then
  * constructs the seven owned subobjects below at 0xd4..0x218. D1 destroys
@@ -21,7 +21,7 @@
  */
 struct daBrq_c : dActor_c {
     /* The { enter, update } record the state machine runs; the tables live
-     * in ov070 BSS at 0x02123668, initialized natively in d_a_brq.cpp. */
+     * in ov070 BSS, initialized natively in d_a_brq.cpp. */
     typedef s32 (daBrq_c::*StateFn)();
     struct State {
         StateFn enter;

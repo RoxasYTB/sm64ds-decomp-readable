@@ -11,7 +11,7 @@
  *
  * pret's pokediamond SND_alarm.c defines these four functions in this
  * order. mwccarm emits the bodies in reverse, so the ROM runs from
- * SNDi_CallAlarmHandler at 0x0205b470 up to SND_AlarmInit at 0x0205b524.
+ * SNDi_CallAlarmHandler up to SND_AlarmInit.
  */
 #include "types.h"
 #include "nitro/snd/alarm.h"

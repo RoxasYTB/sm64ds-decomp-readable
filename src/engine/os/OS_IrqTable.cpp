@@ -1,10 +1,10 @@
 //cpp
 /* The DMA and timer interrupt stubs (the Nitro SDK's os_irqTable.c).
- * Owns arm9 .text 0x02056c40..0x02056d64: OS_IrqDummy, the shared DMA/timer
+ * Owns arm9 .text: OS_IrqDummy, the shared DMA/timer
  * callback dispatch OSi_IrqCallback and its eight per-channel stubs, under
  * pret/pokediamond's OS_irqTable.c names. mwccarm emits .text in reverse
- * source order, so the file reads top-down from OS_IrqDummy at 0x02056d60 to
- * OSi_IrqTimer3 at 0x02056c40.
+ * source order, so the file reads top-down from OS_IrqDummy to
+ * OSi_IrqTimer3.
  *
  * The four DMA channels (IE bits 8-11) and the four timers (IE bits 3-6) are
  * not dispatched through the IE handler table: their callbacks live in

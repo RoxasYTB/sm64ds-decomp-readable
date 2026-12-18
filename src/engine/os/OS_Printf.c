@@ -10,17 +10,17 @@
  * pret's pokediamond OS_printf.c defines string_put_char, string_fill_char,
  * string_put_string, OS_SPrintf, OS_VSPrintf, OS_SNPrintf and OS_VSNPrintf
  * in this order. mwccarm emits the bodies in reverse, so the ROM runs from
- * OS_VSNPrintf at 0x02057410 up to string_put_char at 0x02057e00.
+ * OS_VSNPrintf up to string_put_char.
  * OS_SNPrintf is not in this ROM: nothing calls it, so the linker dropped it.
  *
  * The SDK file opens with the debug-output hook OS_PutString, a function
  * pointer that starts at OS_PutStringInit (ntrtwl/NitroSDK os_printf.c). On
  * a development unit OS_PutStringInit picks the real console writer; in a
  * final ROM its body is compiled out, so it is empty and OS_PutString never
- * prints. Defined first, it lands highest, at 0x02057e30 above
+ * prints. Defined first, it lands highest, above
  * string_put_char.
  *
- * leftover: the pointer is this file's one .data word, 0x0209a03c, still
+ * leftover: the pointer is this file's one .data word, still
  * unclaimed: owning .data makes this an intact-object TU, which needs its
  * own linkcheck admission. Until then OS_PutStringInit is global, not the
  * SDK's static, because the pointer that names it is defined outside.

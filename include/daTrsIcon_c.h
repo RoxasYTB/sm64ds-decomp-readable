@@ -3,7 +3,7 @@
 
 #include "dActor_c.h"
 
-/* ICON_TERESA, actor 0xd3 (g_profile_ICON_TERESA at 0x0211e7c4). The ROM RTTI
+/* ICON_TERESA, actor 0xd3 (g_profile_ICON_TERESA). The ROM RTTI
  * names this class daTrsIcon_c; BigBooIcon is its historical descriptive
  * spawn-table name. The factory and TU now use the daTrsIcon_c identity.
  * A Big Boo spawns it

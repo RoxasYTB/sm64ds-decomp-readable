@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_picker_scene -- ov007 unit 0x020b8f50..0x020bbe60: 24 functions, .text only.
+/* dsmt_picker_scene -- ov007 unit: 24 functions, .text only.
  *
  * The title menu's drawing-board scene. ov007 is the title and file-select
  * menu program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI
@@ -30,12 +30,12 @@
  * (it loads a portrait drawing into the picker), but it stays in its own
  * file, the intact object ov007/AnimationPathSets that owns the portrait
  * stroke tables. The .rodata layout does not let one TU hold both: the
- * tables these functions read (0x020d7b54..0x020d7c28) lie between the
+ * tables these functions read lie between the
  * ones dsmt_message_window and Menu_SetupScene3D read, in text order, while
- * the stroke counts at 0x020cdb34 lie inside the portrait coordinate
+ * the stroke counts lie inside the portrait coordinate
  * block that follows the .rodata dsmt_figure_scene's functions read. The
  * previous function, MenuText_MessageIDToIndex, touches no data and is called
- * only by the module whose bss block ends at 0x02104b98.
+ * only by the module whose bss block ends.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

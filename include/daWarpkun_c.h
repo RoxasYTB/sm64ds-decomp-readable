@@ -31,20 +31,20 @@ struct daWarpkun_c : dActor_c {
 
     /* INLINE, AND THAT IS WHAT LETS THIS CLASS OWN A TRANSLATION UNIT. Declared
        out of line, mwccarm 2004/b56 emits D0 before D1 -- the reverse of the
-       cartridge, which has D1 at 0x020ec388 and D0 at 0x020ec3b8 -- and adds a
+       cartridge, which has D1 and D0 -- and adds a
        third, homeless D2 that no ROM address claims; tools/objisolate.py then
        refuses the whole TU rather than one function. (The manifest's old
        compiler_only_output licensed exactly that D2 as `deadstrip`; defined
        here, there is no D2 to license.)
 
        SAFE ONLY BECAUSE THIS CLASS IS A LEAF, and that is measured rather than
-       assumed: _ZTI11daWarpkun_c, ov002 0x0210ac7c, occurs at exactly one
+       assumed: _ZTI11daWarpkun_c, ov002, occurs at exactly one
        logical place anywhere under extracted/ -- ov002 file offset 0x5d658,
        which is 0x0210acb8, the typeinfo slot of its own vtable header at
        _ZTV-4. No other class's __si_class_type_info points at it, so no
        descendant exists to inline this body where the ROM has a `bl`.
 
-       THE BODY IS EMPTY BUT THE DESTRUCTOR IS NOT. D1 at 0x020ec388 is 0x30
+       THE BODY IS EMPTY BUT THE DESTRUCTOR IS NOT. D1 is 0x30
        bytes -- 0xc more than a memberless class's 0x24 -- and disassembles to
        `push {r4,lr} / mov r4,r0 / ldr r1,[pc,#0x1c] / add r0,r4,#0xd4 /
        str r1,[r4] / bl _ZN7dCcAc_cD1Ev / mov r0,r4 / bl _ZN8dActor_cD2Ev /
