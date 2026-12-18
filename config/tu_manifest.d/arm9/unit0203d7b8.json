@@ -1090,7 +1090,7 @@
       "evidence": "WMParentParam* the heap-allocated parent template Wireless_SetParentParameter fills"
     },
     {
-      "symbol": "data_020a0f48",
+      "symbol": "gLinkUnusedBuffer",
       "address": "0x020a0f48",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1153,7 +1153,7 @@
       "evidence": "void* pointer word"
     },
     {
-      "symbol": "data_020a0f6c",
+      "symbol": "gDownloadPlayUnusedStep",
       "address": "0x020a0f6c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1174,7 +1174,7 @@
       "evidence": "WMDataSharingInfo* the data-sharing descriptor pointer"
     },
     {
-      "symbol": "data_020a0f78",
+      "symbol": "gDownloadPlayAllBootable",
       "address": "0x020a0f78",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -1202,7 +1202,7 @@
       "evidence": "int link word"
     },
     {
-      "symbol": "data_020a0f88",
+      "symbol": "gWfsUnusedFlag",
       "address": "0x020a0f88",
       "size": "0x4",
       "binding": "STB_GLOBAL",

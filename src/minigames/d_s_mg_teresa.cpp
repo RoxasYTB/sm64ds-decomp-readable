@@ -65,6 +65,7 @@ extern void Mg_DrawNumberRotated(int, int, int, int, int, int, u16);
 extern int Mg_IsNewRecord(void);
 #include "OAM.h"
 #include "nitro/mi/memory.h"
+#include "sound_data.h"
 
 extern unsigned char gSubScreenLayers;
 extern unsigned char gMainScreenLayers;
@@ -1046,11 +1047,11 @@ void dScMgTeresa_c::Reveal_StateFinish(int idx) {
     Marker_Hide();
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= 1;
-    Sound::PlayBank2_2D(0x1f6);
+    Sound::PlayBank2_2D(NCS_SE_MGS_TOFF);
     mSceneState = 2;
     StartBoosHiding();
     BigBoo_Start();
-    Sound::PlayBank2_2D(0x1f5);
+    Sound::PlayBank2_2D(NCS_SE_MGS_TKIERU);
 }
 
 #define AT(p, off) (((p)+(off)))
@@ -1098,7 +1099,7 @@ void dScMgTeresa_c::Reveal_StateAnimate(int i) {
         mReveal[i].state = 3;
         mReveal[i].timer = 0;
         mReveal[i].vy = 0x1000;
-        Sound::PlayBank2_2D(0x1f9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_TURNOFF);
     } else {
         mReveal[i].sprite = sTeresaRevealAnimFrames[mReveal[i].frame];
     }
@@ -1124,7 +1125,7 @@ void dScMgTeresa_c::Reveal_StateSlideIn(int i) {
         mReveal[i].timer -= 1;
         return;
     }
-    Sound::PlayBank2_2D(0x1f3);
+    Sound::PlayBank2_2D(NCS_SE_MGS_TTRICK);
     mReveal[i].state = 2;
     mReveal[i].frame = 0;
     mReveal[i].sprite = 0;
@@ -1216,7 +1217,7 @@ void dScMgTeresa_c::FoundNumber_UpdateAll() {
                     mFoundNumbers[i].timer = 0;
                 }
             } else {
-                Sound::PlayBank2_2D(0x1bc);
+                Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
                 mFoundNumbers[i].vy = -0x400;
                 mFoundNumbers[i].timer = 16;
                 mFoundNumbers[i].state += 1;
@@ -1328,9 +1329,9 @@ void dScMgTeresa_c::UpdateCountdown()
         if ((s16)mTimeLeft < 0)
             mTimeLeft = 0;
         if (mTimeLeft != 0)
-            Sound::PlayBank2_2D(0xa7);
+            Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
         else
-            Sound::PlayBank2_2D(0xa6);
+            Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
     }
     if (mTimeLeft == 0) {
         mTimeLeft = 0;
@@ -1350,7 +1351,7 @@ void dScMgTeresa_c::StartCountdown() {
     mCountdownFrames = 0;
     mCountdownShown = 1;
     mCountdownRunning = 1;
-    Sound::PlayBank2_2D(0xa7);
+    Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
 }
 
 /* decl_common.h declares this one with a `void *` parameter. */
@@ -1552,7 +1553,7 @@ void dScMgTeresa_c::TouchTestBoo(int idx)
     mBoos[idx].mTimer = 64;
     mFoundCount++;
     Exclaim_Spawn(idx);
-    PlayBank2AtScreenX(0x1f0, mBoos[idx].mX);
+    PlayBank2AtScreenX(NCS_SE_MGS_TFOUND, mBoos[idx].mX);
     if (mFirstFoundBoo == 0xff)
         mFirstFoundBoo = idx;
 }
@@ -1596,7 +1597,7 @@ void dScMgTeresa_c::Boo_StateFadeAway(int i) {
     if (mBoos[i].mDelay != 0) {
         mBoos[i].mDelay--;
         if (mBoos[i].mDelay == 0)
-            Sound::PlayBank2_2D(0x1f1);
+            Sound::PlayBank2_2D(NCS_SE_MGS_TFLYING);
     }
 
     if (mBoos[i].mFrame != 6) {
@@ -1624,7 +1625,7 @@ void dScMgTeresa_c::Boo_StateFadeAway(int i) {
         mBoos[i].mHeading = mBoos[i].mHeading + 0x8000;
         mBoos[i].mFrame = 6;
         if (mBoos[i].mPlaySettleSound != 0)
-            Sound::PlayBank2_2D(0x1f4);
+            Sound::PlayBank2_2D(NCS_SE_MGS_TDISAP);
         return;
     }
 
@@ -1648,7 +1649,7 @@ void dScMgTeresa_c::Boo_StateFadeIn(int i) {
         mBoos[i].mDelay--;
         if (mBoos[i].mDelay == 0) {
             if (mBoos[i].mPlaySettleSound != 0)
-                Sound::PlayBank2_2D(0x1f1);
+                Sound::PlayBank2_2D(NCS_SE_MGS_TFLYING);
         }
     }
 
@@ -1704,7 +1705,7 @@ void dScMgTeresa_c::Boo_StateFound(int idx) {
     mBoos[idx].mInPlay = 0;
     if (mFirstFoundBoo != idx)
         return;
-    Sound::PlayBank2_2D(0x1c7);
+    Sound::PlayBank2_2D(NCS_SE_MGS_KIERU);
 }
 
 void dScMgTeresa_c::Boo_StateHiddenTimed(int idx) {
@@ -1938,7 +1939,7 @@ void dScMgTeresa_c::UpdateRubbing() {
             Mg_DrawLine(mRubPrevX, mRubPrevY, mRubX, mRubY, 0, 8);
             snd = ScreenXToPan(mRubX << 12);
             cur = mRubSound;
-            mRubSound = Sound_KeepLoopingWithTrackParams(cur, 2, 0x1F8, 4, 0, 0, snd, 0);
+            mRubSound = Sound_KeepLoopingWithTrackParams(cur, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SCRATCH, 4, 0, 0, snd, 0);
         }
     }
     if (close == 0) {
@@ -2087,11 +2088,11 @@ void dScMgTeresa_c::Scene_StateRoundEnd() {
     mSceneTimer = 96;
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     gSubScreenLayers = gSubScreenLayers & ~1;
-    Sound::PlayBank2_2D(0x1f7);
+    Sound::PlayBank2_2D(NCS_SE_MGS_THOJHO);
     BigBoo_ShowResult();
     if (mRoundCleared == 0)
         return;
-    Sound::PlayBank2_2D(0x1f2);
+    Sound::PlayBank2_2D(NCS_SE_MGS_TDOWN);
 }
 
 void dScMgTeresa_c::Scene_StatePlay() {

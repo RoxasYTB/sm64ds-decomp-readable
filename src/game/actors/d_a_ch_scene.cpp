@@ -24,6 +24,8 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 extern "C" {
 /* local extern: these three have no shared header yet. LoadLevel takes the
@@ -68,7 +70,7 @@ extern "C" SpawnInfo<daChScene_c> g_profile_CH_SCENE = {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daChScene_c::InitResources() {
-    if (gCurrentSublevel == 8 && gCurrentStarId != 1) {
+    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && gCurrentStarId != 1) {
         if (IsStarCollectedInLevel(8, 1) != 0)
             return 0;
     }
@@ -79,10 +81,10 @@ s32 daChScene_c::InitResources() {
         }
     }
 
-    if (gCurrentSublevel == 0x20) {
+    if (gCurrentSublevel == SUBLEVEL_HORISOKO) {
         mScale.x = 0x2bc0000;
         mScale.y = 0x3200000;
-    } else if (gCurrentSublevel == 0x22) {
+    } else if (gCurrentSublevel == SUBLEVEL_RAINBOW_MARIO) {
         mScale.x = 0x3e80000;
         mScale.y = 0x3e80000;
     } else {
@@ -165,11 +167,11 @@ s32 daChScene_c::Behavior() {
                                             o = dActor_c::FindWithActorID(0x12a, o);
                                         }
                                         if (o != 0) {
-                                            Sound_PlayBank2_2D(0x16);
-                                        } else if (gNextSublevel == 0xd) {
-                                            Sound_PlayBank2_2D(0x1e);
+                                            Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
+                                        } else if (gNextSublevel == SUBLEVEL_CAVE) {
+                                            Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
                                         } else {
-                                            Sound_PlayBank2_2D(0x19);
+                                            Sound_PlayBank2_2D(NCS_SE_SYS_PIPEWARP);
                                         }
                                     } else {
                                         int t = (signed char)(int)((param1 >> 24));
@@ -180,7 +182,7 @@ s32 daChScene_c::Behavior() {
                                         }
                                         mHorzSpeed = out2.z;
                                         cam->LookAtExit(*this);
-                                        Sound_PlayBank2_2D(0x1e);
+                                        Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
                                     }
                                 }
                             }

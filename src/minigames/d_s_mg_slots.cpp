@@ -55,6 +55,7 @@ enum dScMgSlots_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56, which is why its
@@ -250,7 +251,7 @@ void dScMgSlot3_c::StatePayout() {
             return;
         mPayoutRemaining -= 1;
         AddCredits(1);
-        Sound::PlayBank2_2D(0x149);
+        Sound::PlayBank2_2D(NCS_SE_MGM_COIN_GET);
         mStateTimer += 5;
         return;
     }
@@ -265,7 +266,7 @@ void dScMgSlot3_c::StatePayout() {
     }
 
     SubCredits(1);
-    Sound::PlayBank2_2D(0x14a);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_LOST);
 }
 
 void dScMgSlot3_c::StateJudge() {
@@ -324,12 +325,12 @@ void dScMgSlot3_c::StateJudge() {
     if (payout > 0) {
         mPayoutRemaining = payout;
         mState = 3;
-        Sound_PlayBank2_2D(0x26);
+        Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
         mStateTimer = 40;
         score += 1;
     } else {
         mState = 4;
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         mStateTimer = 80;
     }
     Mg_SubmitScore(score);
@@ -386,12 +387,12 @@ void dScMgSlot3_c::StateSpin() {
                     mReelStopped[reelIndex] = 1;
                     mStoppedReelCount++;
                     mFrameCounter = 0;
-                    Sound::PlayBank2_2D(0x1a9);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_MSLOT_STOP);
                 }
             }
         }
     }
-    mSpinSoundHandle = Sound_PlayIfNotActive(mSpinSoundHandle, 2, 0x1a8, 0);
+    mSpinSoundHandle = Sound_PlayIfNotActive(mSpinSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_MSLOT_DRUM, 0);
     if (mStoppedReelCount >= 3u) {
         mStateTimer = 30;
         mState = 2;
@@ -495,7 +496,7 @@ void dScMgSlot3_c::StartRound(int mode) {
             mWinSymbol = mNextWinSymbol;
         } else {
             mReelDrawY = 0x50;
-            Sound_PlayBank2_2D(0x1aa);
+            Sound_PlayBank2_2D(NCS_SE_MGM_MSLOT_CHANGE);
         }
 
         for (j = 0; j < 3; j++) {
@@ -965,7 +966,7 @@ void dScMgSlot1_c::betIcon_c::Behavior() {
     if (val != 0) {
         if ((val & 3) == 0) {
             Mg_GainCredits(1);
-            Sound::PlayBank2_2D(0x149);
+            Sound::PlayBank2_2D(NCS_SE_MGM_COIN_GET);
         }
         BET_ICON(this)->mPayoutTicks -= 1;
     }
@@ -1130,7 +1131,7 @@ s32 dScMgSlot1_c::Behavior() {
         break;
     case 1:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-            Sound::PlayBank2_2D(0x160);
+            Sound::PlayBank2_2D(NCS_SE_MGM_SLOT_START);
             mStateTimer = 30;
             mState = 2;
         }
@@ -1158,7 +1159,7 @@ s32 dScMgSlot1_c::Behavior() {
             }
         }
         if (moving != 0) {
-            mSpinSoundHandle = Sound_PlayIfNotActive(mSpinSoundHandle, 2, 0x161, 0);
+            mSpinSoundHandle = Sound_PlayIfNotActive(mSpinSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_SLOT_DRUM, 0);
         }
         if (mStoppedReelCount < 3) {
             int hit = 0;
@@ -1180,7 +1181,7 @@ s32 dScMgSlot1_c::Behavior() {
                                 mBetIcon.mReady = 0;
                                 Mg_SaveRecordPair(mCredits, mHudScore);
                             }
-                            PlayBank2AtScreenX(0x162, sSlot1ReelPos[i][0] << 12);
+                            PlayBank2AtScreenX(NCS_SE_MGM_SLOT_STOP, sSlot1ReelPos[i][0] << 12);
                             break;
                         }
                     }
@@ -1225,11 +1226,11 @@ s32 dScMgSlot1_c::Behavior() {
                 mState = 5;
                 mStateTimer = 100;
                 mPayoutLamp.Start();
-                Sound_PlayBank2_2D(0x26);
+                Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
             } else {
                 mState = 7;
                 mStateTimer = 60;
-                Sound_PlayBank2_2D(0xe);
+                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             }
             mPromptEnabled = 0;
         }
@@ -1275,7 +1276,7 @@ s32 dScMgSlot1_c::Behavior() {
             mReelScroll[idx] = 0;
             mStateTimer = 10;
             mState++;
-            PlayBank2AtScreenX(0x164, sSlot1ReelPos[idx][0] << 12);
+            PlayBank2AtScreenX(NCS_SE_MGM_SLOT_OVER, sSlot1ReelPos[idx][0] << 12);
             if (idx == 0) {
                 Mg_PlayJingle((void *)2);
             }
@@ -1288,7 +1289,7 @@ s32 dScMgSlot1_c::Behavior() {
             mReelScroll[2] = 0;
             mStateTimer = 60;
             mState = 8;
-            PlayBank2AtScreenX(0x164, sSlot1ReelPos[2][0] << 12);
+            PlayBank2AtScreenX(NCS_SE_MGM_SLOT_OVER, sSlot1ReelPos[2][0] << 12);
         }
         break;
     case 8:

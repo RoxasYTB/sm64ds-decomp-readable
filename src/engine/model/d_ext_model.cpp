@@ -548,7 +548,7 @@ dExtAnm2Model_c::~dExtAnm2Model_c() {}
 
 /* The second animation's SetAnim, fast path and all: the same body as
    dExtAnmModel_c::SetAnim, run on otherFile and otherAnim. */
-void dExtAnm2Model_c::Func_020162C4(BCA_File *animFile, int flags, fx32 speed, u16 startFrame) {
+void dExtAnm2Model_c::SetOtherAnim(BCA_File *animFile, int flags, fx32 speed, u16 startFrame) {
     if (animFile == otherFile) {
         otherAnim.SetFlags(flags);
         otherAnim.speed = speed;

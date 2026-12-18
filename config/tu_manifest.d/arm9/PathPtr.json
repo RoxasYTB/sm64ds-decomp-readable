@@ -160,7 +160,7 @@
       "evidence": "Word that finishes the claimed BSS run."
     },
     {
-      "symbol": "data_020a0db4",
+      "symbol": "gUnusedGlobalTimer",
       "address": "0x020a0db4",
       "size": "0x4",
       "binding": "STB_GLOBAL",

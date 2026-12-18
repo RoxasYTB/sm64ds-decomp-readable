@@ -176,4 +176,4 @@ ModelFile gCtMechaObj09ModelFile(ASSET_CT_MECHA_OBJ09_BMD);
 ClsnFile gCtMechaObj09CollisionFile(ASSET_CT_MECHA_OBJ09_KCL);
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
-u8 data_ov065_0211d9f4[0xc];
+u8 sCtMecha09BssTail[0xc];

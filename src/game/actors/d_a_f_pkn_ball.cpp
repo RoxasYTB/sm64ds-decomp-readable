@@ -37,6 +37,7 @@
 #include "nitro/fx/fx.h"
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Actor IDs, from symbols/actor_debug_names.tsv. */
 enum {
@@ -239,7 +240,7 @@ int daFPknBall_c::Behavior() {
                     mDeathState = 8;
                     mVertAccel = -0x2000;
                     mTerminalVelocity = -0x32000;
-                    Sound::PlayBank0(9, mCamSpacePos);
+                    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
                     sparkPos = mPos;
                     sparkPos.y += OnAimedAtWithEgg();
                     Particle::System::NewSimple(kPtclKnockAwayA, sparkPos.x, sparkPos.y,
@@ -264,7 +265,7 @@ int daFPknBall_c::Behavior() {
                             DisappearPoofDustAt(dustArg2);
                         }
                         if (mVariant == VARIANT_COIN_DROP)
-                            PlayBank3SoundAtPosition(0x157, &mCamSpacePos);
+                            PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_FIRE_GO_OUT, &mCamSpacePos);
                         MarkForDestruction();
                     }
                 }
@@ -311,7 +312,7 @@ int daFPknBall_c::Behavior() {
             DisappearPoofDustAt(dustArg3);
         }
         if (mVariant == VARIANT_COIN_DROP)
-            PlayBank3SoundAtPosition(0x157, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_FIRE_GO_OUT, &mCamSpacePos);
         MarkForDestruction();
     }
 

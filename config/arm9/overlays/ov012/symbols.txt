@@ -120,6 +120,6 @@ gC0WaterCollisionFile kind:bss addr:0x021124c8
 gC0WaterModelFile kind:bss addr:0x021124d0
 @414 kind:bss addr:0x021124d8
 @413 kind:bss addr:0x021124e4
-data_ov012_021124f0 kind:bss addr:0x021124f0
+sC0WaterBssTail kind:bss addr:0x021124f0
 data_ov012_021124f8 kind:bss addr:0x021124f8 ambiguous
 data_ov012_021124fc kind:bss addr:0x021124fc ambiguous

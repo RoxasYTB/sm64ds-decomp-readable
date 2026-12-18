@@ -30,6 +30,7 @@
 #include "PlayerInput.h"
 #include "nitro/mi/memory.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
@@ -348,7 +349,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
             mBg2State = 2;
             shifted = 0xc0;
             mBg2Hold = shifted;
-            Sound::PlayBank2_2D(0x1de);
+            Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
             HideExplodedBombs();
         }
         SetBg2Offset(0, shifted);
@@ -364,7 +365,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
         if (mBg2Hold != 0) {
             return;
         }
-        Sound::PlayBank2_2D(0x1df);
+        Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT2);
         return;
     }
 
@@ -378,7 +379,7 @@ void dScMgBomroom_c::UpdateBg2Lift() {
             shifted = 0;
             mBg2Y = 0;
             mBg2State = 0;
-            Sound::PlayBank2_2D(0x1de);
+            Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
         }
         SetBg2Offset(0, shifted);
     }
@@ -450,12 +451,12 @@ void Bomroom_DrawScore(void)
 
 void dScMgBomroom_c::TopDoor_Close() {
     mTopDoor[0].state = 3;
-    Sound::PlayBank2_2D(0x1e3);
+    Sound::PlayBank2_2D(NCS_SE_MGS_DOORCLS);
 }
 
 void dScMgBomroom_c::TopDoor_Open() {
     mTopDoor[0].state = 1;
-    Sound::PlayBank2_2D(0x1e2);
+    Sound::PlayBank2_2D(NCS_SE_MGS_DOOROPN);
 }
 
 void dScMgBomroom_c::TopDoor_Draw() {
@@ -706,7 +707,7 @@ void dScMgBomroom_c::HatchPanel_Activate(int index) {
     if (mHatchPanels[index].state != 0)
         return;
     mHatchPanels[index].state = 1;
-    Sound::PlayBank2_2D(0x1e2);
+    Sound::PlayBank2_2D(NCS_SE_MGS_DOOROPN);
     if (index != 0) return;
     Marker_Show(index);
 }
@@ -734,7 +735,7 @@ void dScMgBomroom_c::CountSortedBombs() {
         mWinColor = 0;
         SetSceneLevel(this, mLevel + 1);
         mFusesFrozen = 1;
-        Sound::PlayBank2_2D(0x1e6);
+        Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
     } else if (colored >= 0x28) {
         mSceneState = 3;
         mSubState = 0;
@@ -742,7 +743,7 @@ void dScMgBomroom_c::CountSortedBombs() {
         mWinColor = 1;
         SetSceneLevel(this, mLevel + 1);
         mFusesFrozen = 1;
-        Sound::PlayBank2_2D(0x1e6);
+        Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
     }
 }
 
@@ -794,7 +795,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
     frame = mBombs[index].frame;
 
     if (type != 3 && type != 0 && mSceneState != 3) {
-        mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, 2, 0x1db, 4, 0, 0,
+        mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BSMOKE, 4, 0, 0,
                                ScreenXToPan(mBombs[index].x), 0);
     }
 
@@ -805,14 +806,14 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
         if (type != 3 && mBombs[index].state != 2 && (type != 0 || mBombs[index].state != 5)) {
             if (mBombs[index].active == 1 && mSceneState != 3) {
                 if (mBombs[index].color != 0) {
-                    PlayBank2AtScreenX(0x1d9, mBombs[index].x);
+                    PlayBank2AtScreenX(NCS_SE_MGS_BSTEP_B, mBombs[index].x);
                 } else {
-                    PlayBank2AtScreenX(0x1da, mBombs[index].x);
+                    PlayBank2AtScreenX(NCS_SE_MGS_BSTPE_R, mBombs[index].x);
                 }
             }
         }
         if (type == 3 && frame == 1) {
-            PlayBank2AtScreenX(0x1e1, mBombs[index].x);
+            PlayBank2AtScreenX(NCS_SE_MGS_BOMBOM, mBombs[index].x);
         }
     }
 
@@ -842,7 +843,7 @@ void dScMgBomroom_c::Bomb_CheckSorted(int index) {
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
         mBombs[index].speed = 0x999;
-        PlayBank2AtScreenX(0x1dc, mBombs[index].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_BSMKDWN, mBombs[index].x);
     } else {
         if (x >= 0x40) return;
         if (y <= 0x40) return;
@@ -852,7 +853,7 @@ void dScMgBomroom_c::Bomb_CheckSorted(int index) {
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
         mBombs[index].speed = 0x999;
-        PlayBank2AtScreenX(0x1dc, mBombs[index].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_BSMKDWN, mBombs[index].x);
     }
 }
 
@@ -919,7 +920,7 @@ void dScMgBomroom_c::Bomb_CheckGrab(int index) {
     mBombs[index].grabX = dx << 0xc;
     mBombs[index].grabY = dy << 0xc;
     mBombs[index].overPen = 0;
-    PlayBank2AtScreenX(0x1d2, mBombs[index].x);
+    PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mBombs[index].x);
 }
 
 void dScMgBomroom_c::Bomb_PushApart(int index) {
@@ -1179,9 +1180,9 @@ void dScMgBomroom_c::BombMarch_ToLine(int index) {
         if (targetX == curX && targetY == curY) {
             mBombs[index].substate = 4;
             if (mBombs[index].color != 0)
-                PlayBank2AtScreenX(0x1d9, mBombs[index].x);
+                PlayBank2AtScreenX(NCS_SE_MGS_BSTEP_B, mBombs[index].x);
             else
-                PlayBank2AtScreenX(0x1da, mBombs[index].x);
+                PlayBank2AtScreenX(NCS_SE_MGS_BSTPE_R, mBombs[index].x);
             return;
         }
         if (targetY != curY) {
@@ -1334,7 +1335,7 @@ void dScMgBomroom_c::Bomb_StateExploding(int i) {
         return;
     if (mBombs[i].frame != 0) return;
     if (mBombs[i].counter != 1) return;
-    Sound::PlayBank2_2D(0x1e0);
+    Sound::PlayBank2_2D(NCS_SE_MGS_BYOYOMI);
     mDispatchDelay = 96;
 }
 
@@ -1397,10 +1398,10 @@ void dScMgBomroom_c::Bomb_StateHeld(int idx) {
         }
 
         if (was == 0 && mBombs[idx].overPen != 0) {
-            PlayBank2AtScreenX(0x1e4, mBombs[idx].x);
+            PlayBank2AtScreenX(NCS_SE_MGS_BOMEREA, mBombs[idx].x);
         }
 
-        mBombs[idx].dragSound = Sound_KeepLoopingWithTrackParams(mBombs[idx].dragSound, 2, 0x1e5, 4, 0, 0,
+        mBombs[idx].dragSound = Sound_KeepLoopingWithTrackParams(mBombs[idx].dragSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BOMDRAG, 4, 0, 0,
                                               ScreenXToPan(mBombs[idx].x), 0);
         mBombs[idx].prevX = mBombs[idx].x;
         mBombs[idx].prevY = mBombs[idx].y;
@@ -1711,7 +1712,7 @@ void dScMgBomroom_c::RoundEnd_Tally() {
         mTallyDelay = 16;
         if (AnyBombMarching() != 0) {
             mBg2State = 1;
-            Sound::PlayBank2_2D(0x1dd);
+            Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT0);
         }
         return;
     }
@@ -1737,7 +1738,7 @@ void dScMgBomroom_c::RoundEnd_Tally() {
         mBombs[found - 1].active = 2;
         mTallyTick = 0;
         (mTallyCount)++;
-        Sound::PlayBank2_2D(0x1bc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
     } else {
         mTallyTick = 0;
         mStateTimer = 64;
@@ -1809,7 +1810,7 @@ void dScMgBomroom_c::RoundEnd_StartMarch() {
             i++;
         } while (i < 112);
         if (count != 0) {
-            Sound::PlayBank2_2D(0x1e6);
+            Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
             if (mBlastPen == 1) {
                 PenGate_Open(0);
                 PenGate_Open(1);
@@ -1829,7 +1830,7 @@ void dScMgBomroom_c::RoundEnd_StartMarch() {
             }
             i++;
         } while (i < 112);
-        Sound::PlayBank2_2D(0x1e6);
+        Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
         PenGate_Open(mWinColor);
     }
     mSubState = 1;

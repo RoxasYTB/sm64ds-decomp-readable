@@ -79,6 +79,10 @@ enum daKrb_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 #include "daStar_c.h"
+#include "Sublevel.h"
+
+/* 25000.0: the distance kept while there is nothing to chase. */
+#define KRB_NO_TARGET_DIST 0x61a8000
 
 typedef struct {
     unsigned char b0 : 1;
@@ -172,7 +176,7 @@ extern const int sScaleByType[4];
 extern const int sRunSpeedByType[4];
 extern BMA_File sKuriboEatenMaterialAnimation;
 extern BMA_File sKuriboTumbleMaterialAnimation;
-extern "C" int Math_Function_0203b14c(int *v, int target, int a, int b, int c);
+extern "C" int ApproachAsymptoticMinStep(int *v, int target, int a, int b, int c);
 extern s8 gCurrentSublevel;
 void LoadSilverStarAndNumber(void);
 extern SharedFilePtr *const sKuriboAnimationFiles[7];
@@ -642,7 +646,7 @@ void daKrb_c::BeginJump() {
 }
 
 /* Choose what the Goomba is heading for. Sets mClosestPlayer, mDistToPlayer
- * (the distance to the target, or 0x61a8000 = 25000.0 for "nothing to
+ * (the distance to the target, or KRB_NO_TARGET_DIST = 25000.0 for "nothing to
  * react to"; 0x7fffffff until the first call) and mInitAngleY (the heading
  * the Goomba should move on: toward home, toward the player, or away from the
  * player, as listed below).
@@ -664,7 +668,7 @@ void daKrb_c::ChooseTarget(fx32 distThresh) {
 
     if (mClosestPlayer == 0 || (Vec3_Dist(&mPos, &mHomePos) > distThresh && mCapId >= 6)) {
         mInitAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        mDistToPlayer = 0x61a8000;
+        mDistToPlayer = KRB_NO_TARGET_DIST;
         return;
     }
 
@@ -677,7 +681,7 @@ void daKrb_c::ChooseTarget(fx32 distThresh) {
 
     if (mCapId < 6) {
         if (Vec3_Dist(&mPos, &mHomePos) > distThresh && !mWithMeshClsn.IsOnWall()) {
-            mDistToPlayer = 0x61a8000;
+            mDistToPlayer = KRB_NO_TARGET_DIST;
             mInitAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
             return;
         }
@@ -691,12 +695,12 @@ void daKrb_c::ChooseTarget(fx32 distThresh) {
             mInitAngleY = Vec3_HorzAngle(&ppos, &mPos);
             return;
         }
-        mDistToPlayer = 0x61a8000;
+        mDistToPlayer = KRB_NO_TARGET_DIST;
         return;
     }
 
     if (Vec3_Dist(&mHomePos, &ppos) > distThresh) {
-        mDistToPlayer = 0x61a8000;
+        mDistToPlayer = KRB_NO_TARGET_DIST;
         return;
     }
     mDistToPlayer = Vec3_Dist(&mPos, &ppos);
@@ -1150,7 +1154,7 @@ void daKrb_c::ActAttackedMario() {
  *    or below walk speed, otherwise plays the faster animation, targets the
  *    run speed and mInitAngleY, step 0x800 (11.25 degrees). One without a cap
  *    targets the walk speed and the heading toward mHomePos, step 0x400.
- *  - No target (mDistToPlayer 0x61a8000 = 25000.0 or more): the heading is
+ *  - No target (mDistToPlayer KRB_NO_TARGET_DIST = 25000.0 or more): the heading is
  *    mInitAngleY and mHeadingHoldTimer is set to 25. AngleAwayFromWallOrCliff
  *    then sets MOVE_AVOIDING from its result.
  *  - Not avoiding: with a target inside mChaseRadius (or a capped Goomba more
@@ -1196,7 +1200,7 @@ void daKrb_c::UpdateWalk() {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, step);
         return;
     }
-    if (mDistToPlayer >= 0x61a8000) {
+    if (mDistToPlayer >= KRB_NO_TARGET_DIST) {
         mTargetAngleY = mInitAngleY;
         mHeadingHoldTimer = 25;
     }
@@ -1347,7 +1351,7 @@ void daKrb_c::UpdateMinionWalk() {
                 s32 v = sRunSpeedByType[idx];
                 mTargetHorzSpeed = v + king->mGoombaTargetSpeed;
             }
-            Math_Function_0203b14c(&mHorzSpeed, mTargetHorzSpeed, 0x800, 0x10000, 4);
+            ApproachAsymptoticMinStep(&mHorzSpeed, mTargetHorzSpeed, 0x800, 0x10000, 4);
         }
     }
 
@@ -1615,7 +1619,7 @@ int daKrb_c::Behavior() {
         int lvl = mGoombaType;
         if (lvl == GOOMBA_SMALL) {
             UpdateWMClsn(mWithMeshClsn, 0);
-        } else if (gCurrentSublevel == 6 || gCurrentSublevel == 0x1b) {
+        } else if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP || gCurrentSublevel == SUBLEVEL_CLOCK_TOWER) {
             if (mTargetHorzSpeed == sWalkSpeedByType[lvl] && mDeathState != DEATH_HIT_20000)
                 UpdateWMClsn(mWithMeshClsn, 3);
             else

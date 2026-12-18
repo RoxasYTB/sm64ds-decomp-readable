@@ -653,7 +653,7 @@
       "symbol": "gZeroVector3",
       "address": "0x020a0ebc",
       "size": "0xc",
-      "evidence": "zero Vector3 registered with ~Vector3. Readers keep their existing extern spellings. The next bss symbol is data_020a0ec8.",
+      "evidence": "zero Vector3 registered with ~Vector3. Readers keep their existing extern spellings. The next bss symbol is gVector2Zero.",
       "binding": "STB_GLOBAL"
     }
   ],

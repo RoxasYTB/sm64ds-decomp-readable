@@ -163,7 +163,7 @@ _ZTS9daMoray_c kind:data(any) addr:0x021148c8
 _ZTI9daMoray_c kind:data(any) addr:0x021148d4
 g_profile_MORAY kind:data(any) addr:0x021148e0 ambiguous
 data_ov016_021148f0 kind:data(any) addr:0x021148f0 ambiguous
-data_ov016_021148fc kind:data(word[3]) addr:0x021148fc
+sMorayZeroData kind:data(word[3]) addr:0x021148fc
 sMorayRenderSteps kind:data(any) addr:0x02114908
 _ZTV9daMoray_c kind:data(any) addr:0x02114958
 sKiFuneClpsBlocks kind:data(any) addr:0x021149d4
@@ -220,4 +220,4 @@ gKiSlideBoxCollisionFile kind:bss addr:0x02114e6c
 gKiSlideBoxModelFile kind:bss addr:0x02114e74
 @580 kind:bss addr:0x02114e7c
 @579 kind:bss addr:0x02114e88
-data_ov016_02114e94 kind:bss addr:0x02114e94
+sSlideBoxBssTail kind:bss addr:0x02114e94

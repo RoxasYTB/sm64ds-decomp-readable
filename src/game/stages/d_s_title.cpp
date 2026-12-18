@@ -46,6 +46,7 @@
 #include "nitro/gx/gxcommon.h"
 #include "math/CalcLib.h"
 #include "dFdColor_c.h"
+#include "sound_data.h"
 
 /* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
 
@@ -244,7 +245,7 @@ s32 dScTitle_c::InitResources() {
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     G2_BG0Mosaic(0);
-    GX_LoadBG0Char(data_0208a178, 0, 0x2000);
+    GX_LoadBG0Char(gDebugFontChars, 0, 0x2000);
     GX_LoadBGPltt(gFont2DNcl, 0, 0x200);
     {
         u16 *scr = (u16 *)G2_GetBG0ScrPtr();
@@ -264,7 +265,7 @@ s32 dScTitle_c::InitResources() {
     gDebugSettings[0x340] = 0;
     gDebugSettings[0x341] = 0;
     Sound::LoadInitialGroup(2);
-    Sound::LoadAndSetMusic_Layer1(0x38);
+    Sound::LoadAndSetMusic_Layer1(NCS_BGM_SELECT);
     return 1;
 }
 
@@ -284,7 +285,7 @@ s32 dScTitle_c::Behavior() {
     if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & 9) | IsTouchStarted()) != 0) {
         u32 i;
         s8 t;
-        Sound_PlayBank2_2D(1);
+        Sound_PlayBank2_2D(NCS_SE_SYS_ENTER);
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
         if (t == TITLE_ENTRY_MINIGAME || IsTouchStarted()) {
@@ -308,14 +309,14 @@ s32 dScTitle_c::Behavior() {
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += TITLE_LEVEL_COUNT - 1;
-                Sound_PlayBank2_2D(0);
+                Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
             }
         } else if (v & 0x80) {
             int h = gPadData[0].pressed & 0x80;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 1;
-                Sound_PlayBank2_2D(0);
+                Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
             }
         }
     }

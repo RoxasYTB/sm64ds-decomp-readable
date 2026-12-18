@@ -13,7 +13,7 @@
 // the file.
 //
 // leftovers:
-//   - The daStar_c fields at +0x438/+0x440 and unk_49d are unnamed upstream;
+//   - The daStar_c fields at +0x438/+0x440 and mStarID are unnamed upstream;
 //     the int*/unk_ puns stay until daStar_c.h names them.
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjSwitch_c_AssetId {
@@ -32,6 +32,8 @@ enum daObjSwitch_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSwitch_c_ActorId {
@@ -331,7 +333,7 @@ void daObjSwitch_c::StateIdleMain() {
 void daObjSwitch_c::StatePressedMain() {
     ScaleOverTime(2, 3, 0x1000, 0x333);
     if (mTimer != 3) return;
-    Sound::PlayBank3(0x3e, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
         dActor_c *p = mTargetActor;
         if (p != 0) {
@@ -339,7 +341,7 @@ void daObjSwitch_c::StatePressedMain() {
             mAreaId = -1;
         }
     } else {
-        if (gCurrentSublevel == 0xd && mPos.x == -0x140000) {
+        if (gCurrentSublevel == SUBLEVEL_CAVE && mPos.x == -0x140000) {
             SpawnSoundObj(0);
         }
         Event::SetBit(mEventBit);
@@ -368,9 +370,9 @@ void daObjSwitch_c::StateTickingMain() {
         if (diff == 45) {
             mTickSoundHandle = 0;
         } else if (diff < 45) {
-            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, 0x39, 0);
+            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, NCS_SE_SYS_TIMER_FAST, 0);
         } else {
-            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, 0x38, 0);
+            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, NCS_SE_SYS_TIMER_SLOW, 0);
         }
     }
     if (mTimer > mTimeLimit) {
@@ -385,7 +387,7 @@ void daObjSwitch_c::StateTickingMain() {
 void daObjSwitch_c::StateUnpressedMain() {
     ScaleOverTime(2, 3, 0x333, 0x1000);
     if (mTimer != 3) return;
-    Sound::PlayBank3(0x3e, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
         dActor_c *p = mTargetActor;
         if (p != 0 && static_cast<daStar_c *>(p)->mPlayer == 0) {

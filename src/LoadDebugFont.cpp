@@ -6,11 +6,11 @@ extern "C" {
 
 extern void SetDebugFontLoaded(void);
 
-extern u8 data_0208a178[];
+extern u8 gDebugFontChars[];
 extern u8 gFont2DNcl[];
 
 void LoadDebugFont(void) {
-    GX_LoadBG1Char(data_0208a178, 0, 0x2000);
+    GX_LoadBG1Char(gDebugFontChars, 0, 0x2000);
     GX_LoadBGPltt(gFont2DNcl, 0x1a0, 0x60);
     SetDebugFontLoaded();
 }

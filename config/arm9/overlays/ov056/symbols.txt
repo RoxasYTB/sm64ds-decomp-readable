@@ -155,5 +155,5 @@ gEwmIceBrockModelFile kind:bss addr:0x02113400
 gEwmIceBrockCollisionFile kind:bss addr:0x02113408
 @490 kind:bss addr:0x02113410
 @60 kind:bss addr:0x0211341c
-data_ov056_02113428 kind:bss addr:0x02113428
+sEwmIceBlockBssTail kind:bss addr:0x02113428
 data_ov056_02113434 kind:bss addr:0x02113434 ambiguous

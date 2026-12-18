@@ -59,7 +59,7 @@ typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1
 Ov007MeshScene *sMeshScene;
 extern VecFx32 gMeshDrawOrigin;
 extern Ov007MeshParams gMeshTemplate;
-extern u8 data_ov007_020d7c98[];
+extern u8 gMeshMaterialTextureIds[];
 extern Ov007MeshWaveParams gMeshWaveTemplate;
 extern Ov007SwingParams gMeshSwingTemplate;
 extern Ov007MeshMaterial gMeshMaterialTemplates[2];
@@ -134,7 +134,7 @@ extern "C" void MeshScene_Create(void) {
     sMeshScene->mesh = Mesh_Create(15, 14, 0x6000, &gMeshTemplate);
 
     w = gMeshMaterialTemplates;
-    bp = data_ov007_020d7c98;
+    bp = gMeshMaterialTextureIds;
     for (i = 0; i < 2; i++) {
         ret = MeshMaterial_Create(w);
         w++;

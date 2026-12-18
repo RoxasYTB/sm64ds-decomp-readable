@@ -117,7 +117,7 @@
       "address_point_bias": "0x8"
     },
     {
-      "symbol": "data_ov009_02113c1c",
+      "symbol": "sMcFlagZeroData",
       "address": "0x02113c1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -198,7 +198,7 @@
       "evidence": "compiler-local destructor-registration node for gMcFlagWaitAnimationFile"
     },
     {
-      "symbol": "data_ov009_02113ed8",
+      "symbol": "sMcFlagBssTail",
       "address": "0x02113ed8",
       "size": "0x8",
       "binding": "STB_GLOBAL",

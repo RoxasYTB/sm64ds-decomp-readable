@@ -62,12 +62,12 @@ ModelFile gMcFlagModelFile(ASSET_MC_FLAG_BMD);
 AnimFile gMcFlagWaitAnimationFile(ASSET_MC_FLAG_WAIT_BCA);
 
 extern "C" {
-u32 data_ov009_02113ed8[2];
+u32 sMcFlagBssTail[2];
 }
 
 extern "C" SpawnInfo<daMcFlag_c> g_profile_MC_FLAG = {
     daMcFlag_c_classInit, 342, 342, 0x20000003, 0x000c8000, 0x000c8000, 0x03000000, 0x00000000};
 
 #pragma explicit_zero_data on
-extern "C" u32 data_ov009_02113c1c[1] = {0};
+extern "C" u32 sMcFlagZeroData[1] = {0};
 #pragma explicit_zero_data off

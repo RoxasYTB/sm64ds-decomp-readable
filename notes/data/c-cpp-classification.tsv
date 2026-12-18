@@ -235,8 +235,8 @@ src/LoadOverlay.c	PURE-C	arm9				1		None		-
 src/LoadSilverStarAndNumber.c	WEAK-refs-only	ov002				1		None		-
 src/LoadTextNarcs.c	PURE-C	arm9				1		None		-
 src/d_a_manta.c	WEAK-refs-only	ov090				1		None		-
-src/Math_Function_0203b0fc.c	PURE-C	arm9				1		None		-
-src/Math_Function_0203b14c.c	PURE-C	arm9				1		None		-
+src/ApproachAsymptotic.c	PURE-C	arm9				1		None		-
+src/ApproachAsymptoticMinStep.c	PURE-C	arm9				1		None		-
 src/Matrix3x3_FromQuaternion.c	PURE-C	arm9				1		None		-
 src/Matrix3x3_LoadIdentity.c	PURE-C	arm9				1		None		-
 src/Matrix3x3_SetRotationZ.c	PURE-C					0		None		not-in-delinks

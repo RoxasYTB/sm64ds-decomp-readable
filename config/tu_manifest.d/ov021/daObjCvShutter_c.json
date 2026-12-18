@@ -118,7 +118,7 @@
       "evidence": "compiler-generated collision resource destructor-registration node"
     },
     {
-      "symbol": "data_ov021_02114a8c",
+      "symbol": "sCvShutterBssTail",
       "address": "0x02114a8c",
       "size": "0x14",
       "binding": "STB_GLOBAL",

@@ -53,4 +53,4 @@ _ZTV11daObjKumo_c kind:data(any) addr:0x02111858
 sKumoLoadCount kind:bss addr:0x021118e0
 gOV039ObjKumoModelFile kind:bss addr:0x021118e4
 @273 kind:bss addr:0x021118ec
-data_ov039_021118f8 kind:bss addr:0x021118f8
+sKumoBssTail kind:bss addr:0x021118f8

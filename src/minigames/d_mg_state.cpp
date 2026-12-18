@@ -33,6 +33,7 @@
 #include "PlayerInput.h"
 #include "Sound.h"
 #include "math/Approach.h"
+#include "sound_data.h"
 
 extern "C" {
 extern void FreeGfxSlotsById(int arg);
@@ -340,7 +341,7 @@ void dMgState_c::Win_Enter() {
         id = prevId;
     }
     Mg_ShowBanner(id, sMgWinBannerX, sMgWinBannerY, -1, -1, 0xd);
-    Sound::PlayBank2_2D(0x136);
+    Sound::PlayBank2_2D(NCS_SE_MGM_CASINO_WIN);
     mBehavior = &dMgState_c::Win_Update;
 }
 
@@ -367,7 +368,7 @@ void dMgState_c::Win_Update() {
 void dMgState_c::Lose_Enter() {
     mTimer = 120;
     Mg_ShowBanner(0xa, sMgLoseBannerX, sMgLoseBannerY, -1, -1, 0xd);
-    Sound::PlayBank2_2D(0x137);
+    Sound::PlayBank2_2D(NCS_SE_MGM_CASINO_BAD);
     mBehavior = &dMgState_c::Lose_Update;
 }
 
@@ -432,7 +433,7 @@ void dMgState_c::UpdateGameOverToMenu() {
 void dMgState_c::LoseResume_Enter() {
     mTimer = 120;
     Mg_ShowBanner(0xa, sMgLoseBannerX, sMgLoseBannerY, -1, -1, 0xd);
-    Sound::PlayBank2_2D(0x137);
+    Sound::PlayBank2_2D(NCS_SE_MGM_CASINO_BAD);
     mBehavior = &dMgState_c::LoseResume_Update;
 }
 
@@ -693,7 +694,7 @@ void dMgState_c::Results_Update() {
     }
     if (ok == 0)
         return;
-    Sound_PlayBank2_2D(0x62);
+    Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
     FreeGfxSlotsById(7);
     mRender = __ptmf_null;
     RetryPromptWide_Enter();
@@ -724,7 +725,7 @@ void dMgState_c::ResultsNewRecord_Update() {
         }
         if (flag != 0) {
             FreeGfxSlotsById(7);
-            Sound_PlayBank2_2D(0x62);
+            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
             mRender = __ptmf_null;
             RetryPromptWide_Enter();
         }

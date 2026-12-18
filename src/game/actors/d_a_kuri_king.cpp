@@ -77,6 +77,7 @@ enum daKuriKing_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 typedef void (daKuriKing_c::*KuriKingStateFn)();
 
@@ -103,7 +104,7 @@ void ChangeMusicVolume(u32 a, int f);
 extern unsigned short sMaterialFrames[];
 extern "C" int __aeabi_idiv(int a, int b);
 extern "C" int AngleDiff(int a, int b);
-extern "C" int Math_Function_0203b14c(int* p, int a, int b, int d, int e);
+extern "C" int ApproachAsymptoticMinStep(int* p, int a, int b, int d, int e);
 extern unsigned short sMaxWalkSpeedBySize[];
 extern const int sQuakeBySize[4] = {0, 0x320000, 0x258000, 0x190000};
 extern const int sWalkAnimDivisorBySize[4] = {0, 0, 0x70000, 0};
@@ -117,8 +118,6 @@ KuriKingBoneIdx sCylinderBones = {{1, 8, 10}};
 /* Body scales, largest first, in the order the defeat sequence walks them. */
 float sScaleBySize[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
 
-extern char data_ov074_02122f3c[];
-extern char data_ov074_02122f38[];
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
@@ -388,7 +387,7 @@ void daKuriKing_c::UpdateDefeat() {
             } else {
                 if (player->ShowMessage(*this, (s16)msgId, &vmsg, 1, 2) == 0)
                     return;
-                Sound_PlayBank3_2D(0x15a);
+                Sound_PlayBank3_2D(NCS_SE_SCT_KRK_MESSAGE);
                 return;
             }
         }
@@ -431,7 +430,7 @@ void daKuriKing_c::UpdateDefeat() {
         }
         if (this->mSpawnedCount != 0)
             return;
-        PlayBank3SoundAtPosition(0x15c, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
         this->mSubState += 1;
         this->mSpawnedCount = 0;
         return;
@@ -457,7 +456,7 @@ void daKuriKing_c::UpdateDefeat() {
         vzero.y += 0x190000;
         Particle::System::NewSimple(kPtclGoombossVanishA, vzero.x, vzero.y, vzero.z);
         Particle::System::NewSimple(kPtclGoombossVanishB, vzero.x, vzero.y, vzero.z);
-        PlayBank3SoundAtPosition(0x15f, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_DOWN, &this->mCamSpacePos);
         SetOtherCopiesShouldRender(1);
         LaunchVanishCopies();
         cam->mFlags &= ~8;
@@ -475,7 +474,7 @@ void daKuriKing_c::UpdateDefeat() {
         vzero.z = this->mPos.z;
         vzero.y = vzero.y + 0x12c000;
         dActor_c::Spawn(0x11a, 2, vzero, 0, this->mAreaId, -1);
-        PlayBank3SoundAtPosition(0xbb, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_KUPPA_KEYFALL, &this->mCamSpacePos);
         this->fBase_c::MarkForDestruction();
         return;
     default:
@@ -510,7 +509,7 @@ void daKuriKing_c::UpdateScaleChange() {
             p = (unsigned char*)(((int)&this->mSubState));
             *p = *p + 1;
             PlayAnim(0);
-            PlayBank3SoundAtPosition(0x15c, &this->mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
             return;
         }
         {
@@ -518,7 +517,7 @@ void daKuriKing_c::UpdateScaleChange() {
             *p = *p + 1;
         }
         PlayAnim(0);
-        PlayBank3SoundAtPosition(0x15c, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
         return;
     case 1:
         {
@@ -705,7 +704,7 @@ void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != -1)
         return;
     gCamera->mFlags &= ~8;
-    Sound::LoadAndSetMusic_Layer3(0x2d);
+    Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
     Sound_SetRange5();
     Message::EndTalk();
     ChangeState(2);
@@ -769,12 +768,12 @@ void daKuriKing_c::UpdateIntroTalk() {
     if (player->StartTalk(*this, 1) == 0) return;
     Message::PrepareTalk();
     if (this->mMusicStarted == 0) {
-        Sound::LoadAndSetMusic_Layer3(0x2c);
+        Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSSINTRO);
         this->mMusicStarted = 1;
     }
     msg = (unsigned short)((int)player->param1 + 0xd3);
     if (player->ShowMessage(*this, msg, &msgpos[1], 0, 2) == 0) return;
-    PlayBank3SoundAtPosition(0x15a, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
     ChangeState(1);
 }
 
@@ -811,7 +810,7 @@ int daKuriKing_c::AdvanceMaterialChanger() {
  * Called from UpdateDefeat and UpdateScaleChange. sScaleBySize holds
  * the boss's four sizes as floats (3.0, 2.333, 1.666 and 1.0 in fx32 units);
  * mTargetScale is the next size plus the gap back to the current one,
- * divided by the steps left in mScaleSteps. Math_Function_0203b14c eases
+ * divided by the steps left in mScaleSteps. ApproachAsymptoticMinStep eases
  * mCurrentScale toward that target; unless the last step has just finished,
  * the scale triple then gets a wobble from the sine and cosine of
  * mScalePhase, which advances 0x1230 per frame. In state 6, each finished
@@ -826,7 +825,7 @@ int daKuriKing_c::StepScaleTransition() {
                    FX_Div(sScaleBySize[mSizeIndex] - sScaleBySize[mSizeIndex + 1],
                           mScaleSteps << 12);
 
-    if (Math_Function_0203b14c(&this->mCurrentScale, this->mTargetScale, 0x78, 0x100, 0x20) == 0) {
+    if (ApproachAsymptoticMinStep(&this->mCurrentScale, this->mTargetScale, 0x78, 0x100, 0x20) == 0) {
         if (this->mScalePhase == 0) {
             this->mScale.x = this->mCurrentScale;
             this->mScale.y = this->mCurrentScale;
@@ -1123,7 +1122,7 @@ void daKuriKing_c::HandleCylinderHits() {
                         PlayAnim(7);
                         ChangeState(8);
                         SpawnHitParticles(pl, cur, 0);
-                        PlayBank3SoundAtPosition(0x15a, &this->mCamSpacePos);
+                        PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
                         this->mWalkSpeed = dir * (this->mDirection * -0xc8);
                     }
                 } else {
@@ -1167,7 +1166,7 @@ void daKuriKing_c::HandleCylinderHits() {
     }
     if (hit == 0)
         return;
-    PlayBank3SoundAtPosition(0x15b, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_DAMAGE, &this->mCamSpacePos);
     {
         int ang2 = Vec3_HorzAngle(&this->mPos, &player->mPos);
         dir2 = 1;
@@ -1349,7 +1348,7 @@ void daKuriKing_c::UpdateAnimation() {
         mAnmModel.speed = CalcWalkAnimSpeed();
     } else if (IsAnimPlaying(0xb)) {
         if ((((unsigned int)mAnmModel.currFrame << 4) >> 0x10) == 8) {
-            PlayBank3SoundAtPosition(0x15d, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_GENERATE, &mCamSpacePos);
         }
     } else {
         mAnmModel.speed = 0x1000;
@@ -1486,7 +1485,7 @@ int daKuriKing_c::Behavior()
                 v.z = mCylClsnPos[2].z;
                 LandingDustAt(v, 1);
             }
-            PlayBank3SoundAtPosition(0x15e, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_WALK, &mCamSpacePos);
             {
                 Vector3 v;
                 v.x = mCylClsnPos[2].x;
@@ -1510,7 +1509,7 @@ int daKuriKing_c::Behavior()
                 v.z = mCylClsnPos[1].z;
                 LandingDustAt(v, 1);
             }
-            PlayBank3SoundAtPosition(0x15e, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_WALK, &mCamSpacePos);
             {
                 Vector3 v;
                 v.x = mCylClsnPos[1].x;
@@ -1695,9 +1694,9 @@ int daKuriKing_c::BehaviorVanish() {
     if (this->mWithMeshClsn.JustHitGround()) {
         if (!IsOffScreen(this)) {
             if (this->mSubState == 0) {
-                PlayBank3SoundAtPosition(0x13a, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_KRB_BOUND, &this->mCamSpacePos);
             } else {
-                PlayBank3SoundAtPosition(0x13b, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_KRB_BOUND_S, &this->mCamSpacePos);
             }
         }
         this->mSubState++;

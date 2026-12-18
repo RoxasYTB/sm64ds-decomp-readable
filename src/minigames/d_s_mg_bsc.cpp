@@ -22,6 +22,7 @@ enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 #include "nitro/gx/gx_bgcnt.h"
 #include "SpawnInfo.h"
 #include "OamAttr.h"
+#include "sound_data.h"
 
 int sBscBigSmallNcgByLanguage[5] = {178, 180, 175, 176, 177};
 
@@ -74,7 +75,7 @@ extern StateHandler sBSCStateTable[];
 
 extern "C" {
 extern short gMgCoinsStatus;
-extern int Math_Function_0203b14c(int *ptr, int target, int rate, int limit, int step);
+extern int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step);
 extern void Mg_ResumeSharedState(void);
 extern int gMgCoinsInPlay;
 extern void Mg_SubmitScore(int self);
@@ -271,13 +272,13 @@ void dScMgBSC_c::StateWaitDeal() {
 
     cardsArrived = 0;
     for (cardIndex = 0; cardIndex < mCardsDealt; cardIndex++) {
-        if (Math_Function_0203b14c(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], 0x800, 0x10000,
+        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], 0x800, 0x10000,
                                    0x200) == 0)
             xReached = 1;
         else
             xReached = 0;
 
-        if (Math_Function_0203b14c(&mCardPos[cardIndex].y, 0x60000, 0x800, 0x10000, 0x200) == 0) {
+        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].y, 0x60000, 0x800, 0x10000, 0x200) == 0) {
             if (xReached != 0)
                 cardsArrived++;
         }
@@ -316,7 +317,7 @@ void dScMgBSC_c::StateChooseCard() {
         mRevealTick = 0;
         mState += 1;
         sMgCoinsBetPlaced = 1;
-        Sound::PlayBank2_2D(0x153);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_TOUCH);
     }
 }
 
@@ -340,7 +341,7 @@ void dScMgBSC_c::StateWaitMove() {
     mStateTimer = mStateTimer - 1;
     if (mStateTimer > 0)
         return;
-    Sound::PlayBank2_2D(0x148);
+    Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_LS);
     mState = mState + 1;
 }
 
@@ -452,7 +453,7 @@ void dScMgBSC_c::StateReturnCards() {
         if (mCardsDealt > 0) {
             cardPos = &mCardPos[0];
             do {
-                if (Math_Function_0203b14c((int *)cardPos, -0x40000, 0x800, 0xc000, 0x200) == 0) {
+                if (ApproachAsymptoticMinStep((int *)cardPos, -0x40000, 0x800, 0xc000, 0x200) == 0) {
                     cardsReturned++;
                 }
                 cardIndex++;

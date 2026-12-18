@@ -261,7 +261,7 @@
       "evidence": "CLPS block"
     },
     {
-      "symbol": "data_ov063_0211ec38",
+      "symbol": "sThUnusedClpsBlock",
       "address": "0x0211ec38",
       "size": "0x20",
       "binding": "STB_GLOBAL",

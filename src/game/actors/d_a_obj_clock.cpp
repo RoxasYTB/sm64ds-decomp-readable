@@ -171,5 +171,5 @@ ModelFile gC2HariLongModelFile(ASSET_C2_HARI_LONG_BMD);
 ModelFile gC2HariShortModelFile(ASSET_C2_HARI_SHORT_BMD);
 
 extern "C" {
-u32 data_ov013_021122bc[1];
+u32 sClockBssTail[1];
 }

@@ -190,7 +190,7 @@
       "evidence": "compiler-local destructor-registration node for gC2HariLongModelFile"
     },
     {
-      "symbol": "data_ov013_021122bc",
+      "symbol": "sClockBssTail",
       "address": "0x021122bc",
       "size": "0x4",
       "binding": "STB_GLOBAL",

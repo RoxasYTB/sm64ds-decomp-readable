@@ -180,7 +180,7 @@ struct dPa_c {
      * level_c and the callbacks. The tree
      * called it Particle::SysTracker until notes/particle-dpa-naming.md.
      *
-     *   0x000 mResourceFile: Initialise stores either data_02075f14 in place
+     *   0x000 mResourceFile: Initialise stores either gEmbeddedParticleResource in place
      *         or a heap buffer it fills with DecompressLZ16, then hands it to
      *         the manager via SPLManager_LoadResources; ~dPa_c frees it only in the
      *         second case.

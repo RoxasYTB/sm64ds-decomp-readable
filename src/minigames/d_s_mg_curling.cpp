@@ -37,6 +37,7 @@ enum dScMgCurling_c_AssetId {
 #include "math/CalcLib.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
+#include "sound_data.h"
 
 /* The state handler shapes the pointer-to-member tables hold. */
 typedef void (dScMgCurling_c::*PMF)(int);
@@ -439,7 +440,7 @@ void dScMgCurling_c::Popup_UpdateAll() {
         if (mPopup[i].countdown != 0)
             continue;
         mPopup[i].shown = 1;
-        Sound::PlayBank2_2D(0x1bc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
     }
 }
 
@@ -549,7 +550,7 @@ void dScMgCurling_c::Aim_Swing() {
 
         diff = (mAimY - mAimHomeY) >> 12;
         if (mSwingState == 0) {
-            PlayBank2AtScreenX(0x1d6, mAimX);
+            PlayBank2AtScreenX(NCS_SE_MGT_CUR_TOUCH_BAR, mAimX);
             mSwingState = 2;
             mLastSwingDeltaY = (mAimY - mAimHomeY) >> 12;
             mAimHomeY = mAimY;
@@ -638,7 +639,7 @@ void dScMgCurling_c::Aim_WaitTouch() {
     mStylusHeld = 1;
     mSwingAng = 0xc000;
     if (mSwingTimer == 0) {
-        PlayBank2AtScreenX(0x1d2, mAimX);
+        PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mAimX);
         mSwingTimer = 6;
     }
     unk_4ecc = 0;
@@ -743,7 +744,7 @@ void dScMgCurling_c::SeparateStones(int stoneIndex) {
                     nextContactSin = FX_SinIdx(nextContactAngle >> 4);
                     nextSeparationY = FX_MUL(nextContactSin, 0x1a);
                     mStone[nextIndex].y = mStone[hitIndex].y + (nextSeparationY << 12);
-                    PlayBank2AtScreenX(0xe8, mStone[stoneIndex].x);
+                    PlayBank2AtScreenX(NCS_SE_MGT_CUR_KORA_CLASH, mStone[stoneIndex].x);
                     return;
                 }
             }
@@ -887,7 +888,7 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             } else {
                 mStone[hitIndex].fast = 0;
             }
-            PlayBank2AtScreenX(0xe8, mStone[stoneIndex].x);
+            PlayBank2AtScreenX(NCS_SE_MGT_CUR_KORA_CLASH, mStone[stoneIndex].x);
             return;
         }
     }
@@ -977,21 +978,21 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     if (xi + 0xc >= 0x100) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xf4000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     } else if (xi - 0xc < 0) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xc000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     }
 
     if (zi + 0xc > 0xc0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = 0xb4000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     } else if (zi - 0xc < -0xe0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = -0xd4000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     }
 
     zi = mStone[stoneIndex].speed;
@@ -1038,7 +1039,7 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     p = v >> 7;
     if (p >= 0x7f)
         p = 0x7f;
-    mStone[stoneIndex].slideSnd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].slideSnd, 2, 0xe7, 7, p, w,
+    mStone[stoneIndex].slideSnd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].slideSnd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, 7, p, w,
                                                 ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 
@@ -1090,7 +1091,7 @@ void dScMgCurling_c::Stone_WaitRelease(int idx) {
     vol = 0x7f;
     if (mStone[idx].fast == 0)
         vol = 0x3f;
-    PlayBank2WithTrackParams(0x1d3, 5, vol, 0, ScreenXToPan(mStone[idx].x));
+    PlayBank2WithTrackParams(NCS_SE_MGS_KORAAT, 5, vol, 0, ScreenXToPan(mStone[idx].x));
 }
 
 /* Brings out the next stone once the mStoneDelay delay has run down: it starts
@@ -1118,7 +1119,7 @@ void dScMgCurling_c::BringOutNextStone() {
         mStone[idx].fast = 0;
     }
     if (mThrown != 0)
-        Sound::PlayBank2_2D(0x1d7);
+        Sound::PlayBank2_2D(NCS_SE_MGS_RESET_BAR);
     mThrown++;
     mAimX = 0x80000;
     mAimY = 0xb0000;
@@ -1178,7 +1179,7 @@ void dScMgCurling_c::Scene_Score() {
         mStateDelay = 128;
         mRoundOver = 1;
         sum = 0;
-        Sound::PlayBank2_2D(0x1bc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
         for (i = 0; i < 5; i++)
             sum += mPopup[i].points;
         Mg_SubmitScore(sum);

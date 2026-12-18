@@ -173,7 +173,7 @@ s32 gDownloadPlayStopRequest;
 /* The WMParentParam Wireless_SetParentParameter hands to WM_SetParentParameter. */
 WMParentParam *gWirelessParentParam;
 
-void *data_020a0f48;
+void *gLinkUnusedBuffer;
 void *gWmSystemBuffer;
 s32 gDownloadPlayParentStep;
 WMBssDesc *gParentBssDesc;
@@ -182,14 +182,14 @@ int gWirelessTargetMode;
 void *gMpSendBuffer;
 unsigned int gMpRecvBufferSize;
 void *gMpRecvBuffer;
-s32 data_020a0f6c;
+s32 gDownloadPlayUnusedStep;
 int gDownloadPlayWaitReleased;
 WMDataSharingInfo *gDataSharingInfo;
-s32 data_020a0f78;
+s32 gDownloadPlayAllBootable;
 void *gMbSegmentBuffer;
 WMDataSet *gDataSharingSet;
 int gWfsInitialized;
-int data_020a0f88;
+int gWfsUnusedFlag;
 int gWfsWakeupCardCounter;
 ChannelMeasureCallback gChannelMeasureCallback;
 int gWirelessStatus;
@@ -1397,7 +1397,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
         G->table = 0;
         G->parent_packet_size = 0;
         G->child_packet_size = 0xe;
-        data_020a0f88 = 0;
+        gWfsUnusedFlag = 0;
         if (WM_SetPortCallback((u16)port, WFSi_PortCallback, 0) != 0)
             OS_Terminate();
         FS_Init(FS_DMA_NOT_USE);
@@ -1590,7 +1590,7 @@ void Link_AllocateBuffers(unsigned short arg) {
     gWirelessEntryOpen = 1;
     gWmSystemBuffer = Memory::Allocate(0x1300, 0x20);
     gWirelessParentParam = (WMParentParam *)Memory::Allocate(sizeof(WMParentParam), 0x20);
-    data_020a0f48 = Memory::Allocate(0x20, 0x20);
+    gLinkUnusedBuffer = Memory::Allocate(0x20, 0x20);
     gParentBssDesc = (WMBssDesc *)Memory::Allocate(sizeof(WMBssDesc), 0x20);
     if (MB_IsMultiBootChild()) {
         MB_ReadMultiBootParentBssDesc(gParentBssDesc, 0x200, 0x20, 0, 1);
@@ -2944,8 +2944,8 @@ void Link_StepDownloadPlayParent(void) {
         } while (k < 4);
         if (ok != 0) {
             gDownloadPlayParentStep += 1;
-            data_020a0f6c = 0;
-            data_020a0f78 = 1;
+            gDownloadPlayUnusedStep = 0;
+            gDownloadPlayAllBootable = 1;
         }
         break;
     }

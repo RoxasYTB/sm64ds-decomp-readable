@@ -173,7 +173,7 @@ data_ov009_02113b90 kind:data(any) addr:0x02113b90 ambiguous
 _ZTV10daMcFlag_c kind:data(any) addr:0x02113ba0
 data_ov009_02113c08 kind:data(any) addr:0x02113c08 ambiguous
 data_ov009_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov009_02113c1c kind:data(any) addr:0x02113c1c
+sMcFlagZeroData kind:data(any) addr:0x02113c1c
 gBirdModelFile kind:bss addr:0x02113c20
 gBirdFlyAnimationFile kind:bss addr:0x02113c28
 @381 kind:bss addr:0x02113c30
@@ -243,4 +243,4 @@ gMcFlagWaitAnimationFile kind:bss addr:0x02113eb0
 gMcFlagModelFile kind:bss addr:0x02113eb8
 @286 kind:bss addr:0x02113ec0
 @287 kind:bss addr:0x02113ecc
-data_ov009_02113ed8 kind:bss addr:0x02113ed8
+sMcFlagBssTail kind:bss addr:0x02113ed8

@@ -221,7 +221,7 @@ ModelFile gKiSlideBoxModelFile(ASSET_KI_SLIDE_BOX_BMD);
 ClsnFile gKiSlideBoxCollisionFile(ASSET_KI_SLIDE_BOX_KCL);
 
 extern "C" {
-u32 data_ov016_02114e94[3];
+u32 sSlideBoxBssTail[3];
 }
 
 /* The four zero bytes this class's data points at, then the texture keys. */

@@ -42,6 +42,7 @@ enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 #include "SpawnInfo.h"
 #include "Sound.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 extern signed char gNextSublevel;
 extern ModelFile gC2HurikoModelFile;
@@ -85,7 +86,7 @@ s32 daObjClockHuriko_c::Behavior() {
         mAngle.z += mAngSpeed;
         s16 speed = mAngSpeed;
         if (speed == 0x10 || speed == -0x10) {
-            Sound::PlayBank3(0x16, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_FURIKO_S, mCamSpacePos);
         }
     }
     UpdateModelTransform();

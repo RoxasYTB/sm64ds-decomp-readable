@@ -57,6 +57,7 @@ enum dScMgCoin_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/gx_load.h"
 #include "Vector2.h"
+#include "sound_data.h"
 
 #pragma defer_codegen off /* ROM-ascending emission; dropping this inverts it */
 
@@ -768,8 +769,8 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
         pan = 0x3c;
     if (pan <= -0x3c)
         pan = -0x3c;
-    PlaySoundWithTrackPan(2, 0xee, 0xffff, pan);
-    Sound::PlayBank2_2D(0xf2);
+    PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_BLOCK, 0xffff, pan);
+    Sound::PlayBank2_2D(NCS_SE_MGT_COIN_WARIO_VO_1);
 
     mCoins[idx].state = 2;
     if (((gMgScene != 0) ? gMgScene->mCredits : 0) > mPlayerScore)
@@ -843,7 +844,7 @@ void dScMgCoin_c::KickBlockUnderCoin(int id) {
                 pan = 0x3c;
             if (pan <= -0x3c)
                 pan = -0x3c;
-            PlaySoundWithTrackPan(2, 0xef, 0xffff, pan);
+            PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_PUNCH, 0xffff, pan);
             return;
         }
     }
@@ -893,7 +894,7 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
             v = 0x3c;
         if (v <= -0x3c)
             v = -0x3c;
-        PlaySoundWithTrackPan(2, 0xec, 0xffff, v);
+        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_COIN, 0xffff, v);
     }
 
     {
@@ -1026,7 +1027,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
             pan = 0x3c;
         if (pan <= -0x3c)
             pan = -0x3c;
-        PlaySoundWithTrackPan(2, 0x197, 0xffff, pan);
+        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGM_COIN_BOUNCE, 0xffff, pan);
 
         if (mBlocks[i].hops == 0)
             mBlocks[i].stage++;
@@ -1084,7 +1085,7 @@ void dScMgCoin_c::Block_UpdateAll() {
         return;
     mPhase = 2;
     mScore.running = 1;
-    Sound::PlayBank2_2D(0x151);
+    Sound::PlayBank2_2D(NCS_SE_MGM_C_CHANGE);
 }
 
 /* Steps one block's four-frame animation; sCoinBlockFrameTimes holds each
@@ -1191,7 +1192,7 @@ void dScMgCoin_c::Phase_StateResult() {
         touched = 1;
     if (touched != 0 && mCountdown <= 128) {
         mCountdown = 0;
-        Sound::PlayBank2_2D(0x62);
+        Sound::PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
     } else {
         mCountdown = 128;
     }

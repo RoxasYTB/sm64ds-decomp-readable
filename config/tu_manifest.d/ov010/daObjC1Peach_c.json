@@ -142,7 +142,7 @@
       "address_point_bias": "0x8"
     },
     {
-      "symbol": "data_ov010_02112ce4",
+      "symbol": "sC1PeachZeroData",
       "address": "0x02112ce4",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
@@ -165,7 +165,7 @@
       "evidence": "compiler-generated model resource destructor-registration node"
     },
     {
-      "symbol": "data_ov010_02112d78",
+      "symbol": "sC1PeachBssTail",
       "address": "0x02112d78",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -663,7 +663,7 @@
     "The inline virtual destructor plus out-of-line InitResources key function emits retail's D1 then D0 pair with no D2 and no forcing or dummy output.",
     "daObjC1Peach_c_classInit (historical alias PeachPainting_Spawn) retains C ABI linkage. The factory is `return new daObjC1Peach_c()`; fBase_c::operator new(unsigned long) forwards _ZN7fBase_cnwEj. The emitting TU stores &_ZTV14daObjC1Peach_c[2] inside that new.",
     "g_profile_C1_PEACH remains externally owned. After the sinit fold this entry also claims .init, .ctor and .bss 0x02112d64..0x02112d78 for the model handle and its destructor-registration node.",
-    "FOLD 2026-10-10. The handwritten src/unnamed/ov010/__sinit_ov010_0211215c.c initializer folded into this TU as the typed SharedFilePtr wrapper global at its end (model file ID 1454). mwcc emits the same 0x40 initializer into .init, the same .ctor word, and the 0xc destructor-registration node the retail .bss map shows; the wrapper ctor/dtor and __register_global_object imports alias onto the retail ARM9 symbols the handwritten file called directly. The emitted node keeps its compiler name @264, unused on main and across in-flight folds. The gap-owned bound row data_ov010_02112d78 was added in symbols.txt to cap @264's inferred extent at the emitted 0xc; the 8 bytes at 0x02112d78..0x02112d80 stay unowned retail gap.",
+    "FOLD 2026-10-10. The handwritten src/unnamed/ov010/__sinit_ov010_0211215c.c initializer folded into this TU as the typed SharedFilePtr wrapper global at its end (model file ID 1454). mwcc emits the same 0x40 initializer into .init, the same .ctor word, and the 0xc destructor-registration node the retail .bss map shows; the wrapper ctor/dtor and __register_global_object imports alias onto the retail ARM9 symbols the handwritten file called directly. The emitted node keeps its compiler name @264, unused on main and across in-flight folds. The gap-owned bound row sC1PeachBssTail was added in symbols.txt to cap @264's inferred extent at the emitted 0xc; the 8 bytes at 0x02112d78..0x02112d80 stay unowned retail gap.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40, identical to its own stock control. The recorded verification.linkcheck.rom.sha256 is the fleet-canonical US-dump hash every intact entry shares, per #3691."
   ],
   "verification": {

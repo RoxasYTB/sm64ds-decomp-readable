@@ -136,7 +136,7 @@
       "evidence": "compiler-generated model destructor-registration node"
     },
     {
-      "symbol": "data_ov081_02128ff8",
+      "symbol": "sIceBlockBssTail",
       "address": "0x02128ff8",
       "size": "0x8",
       "binding": "STB_GLOBAL",

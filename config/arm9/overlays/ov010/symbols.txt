@@ -137,7 +137,7 @@ data_ov010_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 data_ov010_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 data_ov010_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
 data_ov010_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
-data_ov010_02112ce4 kind:data(any) addr:0x02112ce4
+sC1PeachZeroData kind:data(any) addr:0x02112ce4
 gC1TrapCollisionFile kind:bss addr:0x02112d00
 gC1TrapModelFile kind:bss addr:0x02112d08
 @744 kind:bss addr:0x02112d10
@@ -147,4 +147,4 @@ gC1HikariModelFile kind:bss addr:0x02112d50
 @555 kind:bss addr:0x02112d58
 gC1PeachModelFile kind:bss addr:0x02112d64
 @264 kind:bss addr:0x02112d6c
-data_ov010_02112d78 kind:bss addr:0x02112d78
+sC1PeachBssTail kind:bss addr:0x02112d78

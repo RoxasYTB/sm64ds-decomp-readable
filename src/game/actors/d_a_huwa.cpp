@@ -34,6 +34,7 @@ enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_B
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* dExtSimpleModel_c file (sinit id 813) and animation (sinit id 814). */
 extern ModelFile gHuwahuwaModelModelFile;
@@ -105,7 +106,7 @@ void daHuwa_c::KillWithCoins() {
     VEC_Add(&dust, &mPos, &dust);
 
     Particle::System::NewSimple(kPtclHuwahuwaDefeat, dust.x, dust.y, dust.z);
-    PlayBank3SoundAt(0xd5, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_CHO_DOWN, &mCamSpacePos);
     KillAndTrackInDeathTable();
 }
 

@@ -39,6 +39,7 @@ enum d_a_star_gate_AssetId {
 #include "SaveBlock.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
@@ -265,7 +266,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
-    PlayBank3SoundAtPosition(0xb8, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
     daDoor_c::StartKuppaMsgBgm(0x87);
     return true;
 }
@@ -310,7 +311,7 @@ bool daStarGate_c::St_OpenClose_Init(daPly_c *) {
     ShowArea((s8)mAngle.z);
     gCamera->SetFlag_3();
     mTerminalVelocity = -0x8a000;
-    PlayBank3SoundAtPosition(0x4e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_AUTODOOR_OPEN, &mCamSpacePos);
     return true;
 }
 
@@ -328,7 +329,7 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
                 mCloseDoorTimer = 28;
             } else if (DecIfAbove0_Byte(&mCloseDoorTimer) == 0) {
                 mTerminalVelocity = 0;
-                PlayBank3SoundAtPosition(0x4f, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_AUTODOOR_CLOSE, &mCamSpacePos);
             } else if (mCloseDoorTimer == 8) {
                 gCamera->GoBehindPlayer(gLocalPlayerId);
             }

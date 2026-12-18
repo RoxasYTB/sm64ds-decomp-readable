@@ -22,7 +22,7 @@
  * Notes:
  * - gIceBlockClps is the CLPS block, in ov002 data this TU does not
  *   own.
- * - daStar_c's unk_49f (written when the star is let go) lives on another
+ * - daStar_c's mInIceBlock (written when the star is let go) lives on another
  *   class's header, which has not named it yet.
  */
 
@@ -40,6 +40,7 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 #include "nitro/fx/fx.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
 
 struct KCL_File;
 struct CLPS_Block;
@@ -86,7 +87,7 @@ s32 daObjIceBlock_c::Behavior() {
         if (DecIfAbove0_Byte(&mMeltTimer) == 0) {
             dActor_c *star = mContainedActor;
             if (star != 0 && star->actorID == kStarActorID)
-                ((daStar_c *)star)->unk_49f = 0;
+                ((daStar_c *)star)->mInIceBlock = 0;
             MarkForDestruction();
         } else {
             Vector3 pos;
@@ -119,7 +120,7 @@ s32 daObjIceBlock_c::Behavior() {
     if (mCollider.otherOwner != 0) {
         if (mCollider.hitFlags & 0x40000) { /* fire: start melting */
             mMeltTimer = kMeltFrames;
-            PlayBank3SoundAtPosition(0x7a, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_ICEBLOCK_MELT, &mCamSpacePos);
             ReleaseStar();
         }
         if (mCollider.hitFlags & 0x4000) /* explosion: shatter */
@@ -158,7 +159,7 @@ s32 daObjIceBlock_c::CleanupResources() {
 void daObjIceBlock_c::Kill() {
     Vector3 pos;
     Vector3 dustPos;
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     int x = mPos.x;
     int y = mPos.y + kShardHeight;
     int z = mPos.z;
@@ -222,4 +223,4 @@ ClsnFile gIceBlockLlCollisionFile(ASSET_ICE_BLOCK_LL_KCL);
 
 /* Two words of section-tail storage no function reads; the ROM keeps them
  * inside this TU's .bss run. */
-u32 data_ov081_02128ff8[2];
+u32 sIceBlockBssTail[2];

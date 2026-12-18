@@ -34,6 +34,7 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/mi/memory.h"
+#include "sound_data.h"
 
 extern "C" {
 /* The multiboot scene's OBJ graphics: palettes 0 and 5 and the LZ16 tiles. */
@@ -259,7 +260,7 @@ s32 dScMB_c::Behavior() {
         if (Session_IsHandshakeDone() == 0)
             break;
         dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
-        Sound_PlayBank2_2D(0x11f);
+        Sound_PlayBank2_2D(NCS_SE_BTL_FINISH_DOWNLOAD);
         mStep++;
         break;
     }

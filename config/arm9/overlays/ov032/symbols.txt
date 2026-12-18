@@ -139,7 +139,7 @@ _ZTV14daObjTdWater_c kind:data(any) addr:0x021139a4
 data_ov032_021139b0 kind:data(any) addr:0x021139b0 ambiguous
 data_ov032_021139f4 kind:data(any) addr:0x021139f4 ambiguous
 data_ov032_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov032_02113a24 kind:data(any) addr:0x02113a24
+sTdWaterZeroData kind:data(any) addr:0x02113a24
 gBakubakuModelFile kind:bss addr:0x02113a40
 gBakubakuAttackAnimationFile kind:bss addr:0x02113a48
 gBakubakuSwimAnimationFile kind:bss addr:0x02113a50
@@ -159,4 +159,4 @@ gTdObjWaterCollisionFile kind:bss addr:0x02113af4
 gTdObjWaterModelFile kind:bss addr:0x02113afc
 @395 kind:bss addr:0x02113b04
 @394 kind:bss addr:0x02113b10
-data_ov032_02113b1c kind:bss addr:0x02113b1c
+sTdWaterBssTail kind:bss addr:0x02113b1c

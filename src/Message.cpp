@@ -50,6 +50,7 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
 #include "nitro/gx/gx.h"
+#include "sound_data.h"
 
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
@@ -1095,7 +1096,7 @@ void Message::DisplaySaving(unsigned short n)
     gMsgBoxWinLeft = 0x7f;
     gMsgBoxWinTop = 0x87;
     gMsgBoxStyle = 0;
-    Sound_PlayBank2_2D(4);
+    Sound_PlayBank2_2D(NCS_SE_SYS_WIN_OPEN);
 
     idx = gCurrentMsgId;
     base = gMessageEntries;
@@ -1327,11 +1328,11 @@ void Message::OpenMessage(int msgID) {
     gMsgBoxWinTop = 0x87;
     if (gCurrentMsgId >= 0x2a && gCurrentMsgId < 0x83) {
         gMsgBoxStyle = 1;
-        Sound_PlayBank2_2D(0x20);
+        Sound_PlayBank2_2D(NCS_SE_SYS_KANBAN_OPEN);
     } else {
         gMsgBoxStyle = 0;
         if (!IsGameMode(2))
-            Sound_PlayBank2_2D(4);
+            Sound_PlayBank2_2D(NCS_SE_SYS_WIN_OPEN);
     }
 
     entry = &gMessageEntries[gCurrentMsgId];

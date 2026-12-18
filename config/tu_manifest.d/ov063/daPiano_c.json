@@ -249,7 +249,7 @@
       "evidence": "the 2x2 pointer-to-member state table the two state dispatchers at 0x0211ddf0 and 0x0211de38 index; the initializer copies the four descriptors into it"
     },
     {
-      "symbol": "data_ov063_0211efdc",
+      "symbol": "sPianoBssTail",
       "address": "0x0211efdc",
       "size": "0x4",
       "binding": "STB_GLOBAL",

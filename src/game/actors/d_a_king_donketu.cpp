@@ -129,6 +129,7 @@ enum daKing_Donketu_c_AssetId {
 #include "cstd.h"
 #include "math/Approach.h"
 #include "LevelRng.h"
+#include "sound_data.h"
 
 /* Actor ids (symbols/actor_debug_names.tsv gives them in decimal) that this
    boss looks up or spawns. */
@@ -1435,7 +1436,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
 
     if (player->GetTalkState() == -1) {
         cam->mFlags &= ~8;
-        Sound::LoadAndSetMusic_Layer3(0x2d);
+        Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
         Sound_SetRange7();
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
     }
@@ -1504,7 +1505,7 @@ int daKing_Donketu_c::UpdateIntroTalk() {
     msg = (short)(p->param1 + 0xe3);
     if (p->StartTalk(*this, 1)) {
         if (mPhase == 0) {
-            Sound::LoadAndSetMusic_Layer3(0x2c);
+            Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSSINTRO);
             mPhase = 0;
         }
 

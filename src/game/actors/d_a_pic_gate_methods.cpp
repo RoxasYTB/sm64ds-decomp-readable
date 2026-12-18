@@ -413,7 +413,7 @@ extern const daPicGate_c::WaveParams sWaveParamsByShapeRest[6] = {
    the loaded flag. LoadTexture walks both with the same offset. */
 unsigned char sPictureTextureRecords[0x14];
 unsigned char sPictureTextureLoaded[0x1bc];
-u32 data_ov080_02128858[2];
+u32 sPicGateBssTail[2];
 
 daPicGate_c::State sStates[4] = {
     {&daPicGate_c::InitProximityRipple, &daPicGate_c::UpdateProximityRipple,

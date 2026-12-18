@@ -51,6 +51,7 @@
 #include "decl_ActorBase.h"
 #include "decl_Platform.h"
 #include "decl_ShadowModel.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjYajirusi_c_ActorId {
@@ -135,7 +136,7 @@ int daObjYajirusi_c::CleanupResources() {
 
 void daObjYajirusi_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
     KillByMegaChar(player);
 }
 
@@ -175,7 +176,7 @@ void daObjYajirusi_c::Kill() {
     dustPos.y = pos.y;
     dustPos.z = pos.z;
     DisappearPoofDustAt(dustPos);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 

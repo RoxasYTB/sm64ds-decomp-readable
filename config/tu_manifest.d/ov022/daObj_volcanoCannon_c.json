@@ -138,7 +138,7 @@
       "address_point_bias": "0x8"
     },
     {
-      "symbol": "data_ov022_021144f8",
+      "symbol": "sVolcanoCannonZeroData",
       "address": "0x021144f8",
       "size": "0x8",
       "binding": "STB_GLOBAL",

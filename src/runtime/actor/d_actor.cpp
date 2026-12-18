@@ -53,6 +53,11 @@
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
+#include "Sublevel.h"
+
+/* The edge of the world on each axis, 32000.0 (ClampPosToWorldBounds). */
+#define ACTOR_WORLD_LIMIT 0x7d00000
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -355,20 +360,20 @@ void dActor_c::SetRanges(fx32 clipOffsetY, fx32 clipRadius, fx32 clipDistance, f
 void dActor_c::ClampPosToWorldBounds() {
     s32 v;
     v = mPos.x;
-    if (v < -0x7d00000)
-        mPos.x = -0x7d00000;
-    else if (v > 0x7d00000)
-        mPos.x = 0x7d00000;
+    if (v < -ACTOR_WORLD_LIMIT)
+        mPos.x = -ACTOR_WORLD_LIMIT;
+    else if (v > ACTOR_WORLD_LIMIT)
+        mPos.x = ACTOR_WORLD_LIMIT;
     v = mPos.y;
-    if (v < -0x7d00000)
-        mPos.y = -0x7d00000;
-    else if (v > 0x7d00000)
-        mPos.y = 0x7d00000;
+    if (v < -ACTOR_WORLD_LIMIT)
+        mPos.y = -ACTOR_WORLD_LIMIT;
+    else if (v > ACTOR_WORLD_LIMIT)
+        mPos.y = ACTOR_WORLD_LIMIT;
     v = mPos.z;
-    if (v < -0x7d00000)
-        mPos.z = -0x7d00000;
-    else if (v > 0x7d00000)
-        mPos.z = 0x7d00000;
+    if (v < -ACTOR_WORLD_LIMIT)
+        mPos.z = -ACTOR_WORLD_LIMIT;
+    else if (v > ACTOR_WORLD_LIMIT)
+        mPos.z = ACTOR_WORLD_LIMIT;
 }
 
 /* Adds the velocity (mSpeed) to mPos, then the
@@ -626,9 +631,9 @@ void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
         return;
 
     if (player.mIsUnderwater)
-        Sound::PlayBank3(0x12, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_WATER, mCamSpacePos);
     else
-        Sound::PlayBank3(0x11, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
 
     s32 amount = count * sCoinValues[coinKind];
     GiveCoins(player.mPlayerNo, amount);
@@ -656,11 +661,11 @@ void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
 /* The landing thump's sound: 0xa for 0x380, 9 for 0x40. */
 void dActor_c::PlayLandingSound(u32 flags) {
     if (flags & 0x380) {
-        Sound::PlayBank0(0xa, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
         return;
     }
     if (flags & 0x40) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         return;
     }
 }
@@ -957,7 +962,7 @@ extern const int sWdwWaterHeights[3] = {
 s32 dActor_c::GetWaterHeightWDW()
 {
     s32 height = mPos.y;
-    if (gCurrentSublevel == 0x15 && mAreaId == 0) {
+    if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 0) {
         unsigned int level = gLevelEntryBand;
         if (level >= 3)
             level = 2;

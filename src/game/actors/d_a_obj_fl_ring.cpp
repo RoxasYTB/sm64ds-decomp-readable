@@ -45,6 +45,7 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "daObj_volcanoCannon_c.h"
 #include "Sound.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Ring_c_ActorId {
@@ -136,7 +137,7 @@ s32 daObjFl_Ring_c::Behavior() {
             break;
         mCooldown = 150;
         mState = 1;
-        Sound::PlayBank3(0xc, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_VOLCANO, mCamSpacePos);
         break;
 
     case 1:

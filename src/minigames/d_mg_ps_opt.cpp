@@ -19,6 +19,7 @@
 #include "Sound.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* The blitter's 2x2 matrix. This panel always passes none. */
 struct Matrix2x2;
@@ -70,7 +71,7 @@ u16 sPsOptSoundNextSprite[] = {0x00f8, 0x41f8, 0xd247, 0xffff};
 extern int GetGameLanguage(void);
 /* Writes the icon center, half extents, touch kind, and clears the blink. */
 /* Toggles mOn, drops mReady, and reloads mPressTimer from mPressTime. */
-/* Sound::Play2D(2, id). The ROM calls this thunk, not Play2D. */
+/* Sound::Play2D(NCS_SEQARC_SYSTEM, id). The ROM calls this thunk, not Play2D. */
 int GetSoundMode(void);
 void SetSoundMode(int mode);
 void TurnBacklightOn(void);

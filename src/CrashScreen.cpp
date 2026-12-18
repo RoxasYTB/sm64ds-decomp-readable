@@ -19,6 +19,7 @@
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
 #include "dScene_c.h"
+#include "nitro/hw/mmap_global.h"
 
 extern "C" void PutPrintGlyph(unsigned short *dst, int glyph);
 extern "C" int vsnprintf(char *s, size_t n, const char *format, char *arg);
@@ -26,7 +27,7 @@ extern "C" u64 Tick_GetMilliseconds(void);
 extern "C" char *GetStageDebugName(void);
 extern "C" int GetActorDebugName(unsigned int i);
 
-extern u8 data_0208a178[];
+extern u8 gDebugFontChars[];
 extern u8 gFont2DNcl[];
 extern signed char gCurrentSublevel;
 extern u8 gCurrentEntranceId;
@@ -212,8 +213,8 @@ void InitCrashScreen(void) {
     GX_SetVisiblePlane(DISPLAY_LAYER_BG1);
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf000,
                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
-    GX_LoadBG1Char(data_0208a178, 0, 0x2000);
-    *(volatile short *)0x5000000 = 0x7c00;
+    GX_LoadBG1Char(gDebugFontChars, 0, 0x2000);
+    *(volatile short *)HW_BG_PLTT = 0x7c00;
     GX_LoadBGPltt(gFont2DNcl, 0x1a0, 0x60);
     ResetCrashScreen();
     ShowCrashScreen();

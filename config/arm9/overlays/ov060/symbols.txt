@@ -388,4 +388,4 @@ gKpaShwaveModelFile kind:bss addr:0x0211b208
 @130 kind:bss addr:0x0211b210
 @541 kind:bss addr:0x0211b21c
 @543 kind:bss addr:0x0211b228
-data_ov060_0211b234 kind:bss addr:0x0211b234
+sFRingBssTail kind:bss addr:0x0211b234

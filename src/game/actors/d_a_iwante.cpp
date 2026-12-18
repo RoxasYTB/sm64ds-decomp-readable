@@ -81,6 +81,7 @@ enum Eyerok_AssetId {
 #include "LevelRng.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 enum {
@@ -2060,7 +2061,7 @@ int daIwante_c::BodyTalkExecute() {
                 cam->mFlags &= ~8;
                 Message::EndTalk();
                 if (sHandsAlive == HANDS_BOTH) {
-                    Sound::LoadAndSetMusic_Layer3(0x2d);
+                    Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
                     Sound_SetRange4();
                     SetState(&sBodyDecisionState);
                 } else {

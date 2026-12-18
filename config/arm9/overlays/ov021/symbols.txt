@@ -236,4 +236,4 @@ gCvShutterCollisionFile kind:bss addr:0x02114a64
 gCvShutterModelFile kind:bss addr:0x02114a6c
 @373 kind:bss addr:0x02114a74
 @374 kind:bss addr:0x02114a80
-data_ov021_02114a8c kind:bss addr:0x02114a8c
+sCvShutterBssTail kind:bss addr:0x02114a8c

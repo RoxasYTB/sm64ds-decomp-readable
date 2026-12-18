@@ -34,6 +34,7 @@ enum dScMgCurling2_c_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
+#include "sound_data.h"
 
 /* The state handler shapes the pointer-to-member tables hold. */
 typedef void (dScMgCurling2_c::*PMF)(int);
@@ -581,7 +582,7 @@ void dScMgCurling2_c::AgeMarks() {
         if (mMark[i].countdown != 0)
             continue;
         mMark[i].drawn = 1;
-        Sound::PlayBank2_2D(0x1bc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
     }
 }
 
@@ -652,7 +653,7 @@ void dScMgCurling2_c::DragUpdate() {
         }
         diff = (mDragY - mSwingReferenceY) >> 12;
         if (mSwingState == 0) {
-            PlayBank2AtScreenX(0x1d6, mDragX);
+            PlayBank2AtScreenX(NCS_SE_MGT_CUR_TOUCH_BAR, mDragX);
             mSwingState = 2;
             mLastSwingDeltaY = (mDragY - mSwingReferenceY) >> 12;
             mSwingReferenceY = mDragY;
@@ -732,7 +733,7 @@ void dScMgCurling2_c::DragBegin() {
     mThrowAngle = 0xc000;
 
     if (sndCooldown == 0) {
-        PlayBank2AtScreenX(0x1d2, mDragX);
+        PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mDragX);
         sndCooldown = 6;
     }
 
@@ -846,7 +847,7 @@ void dScMgCurling2_c::SeparateStones(int stoneIndex) {
                     nextContactSin = FX_SinIdx(nextContactAngle >> 4);
                     nextSeparationY = FX_MUL(nextContactSin, 0x1a);
                     mStone[nextIndex].y = mStone[hitIndex].y + (nextSeparationY << 12);
-                    PlayBank2AtScreenX(0xe8, mStone[stoneIndex].x);
+                    PlayBank2AtScreenX(NCS_SE_MGT_CUR_KORA_CLASH, mStone[stoneIndex].x);
                     SpawnValue(stoneIndex, hitIndex);
                     return;
                 }
@@ -979,7 +980,7 @@ void dScMgCurling2_c::ResolveStoneCollision(int stoneIndex) {
             } else {
                 mStone[hitIndex].fast = 0;
             }
-            PlayBank2AtScreenX(0xe8, *pX);
+            PlayBank2AtScreenX(NCS_SE_MGT_CUR_KORA_CLASH, *pX);
             SpawnValue(stoneIndex, hitIndex);
             return;
         }
@@ -1064,21 +1065,21 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     if (xi + 0xc >= 0x100) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xf4000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     } else if (xi - 0xc < 0) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xc000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     }
 
     if (zi + 0xc > 0xc0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = 0xb4000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     } else if (zi - 0xc < -0xe0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = -0xd4000;
-        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
     }
 
     zi = mStone[stoneIndex].speed;
@@ -1101,7 +1102,7 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     p = v >> 7;
     if (p >= 0x7f)
         p = 0x7f;
-    mStone[stoneIndex].snd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].snd, 2, 0xe7, 7, p, w,
+    mStone[stoneIndex].snd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].snd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, 7, p, w,
                                            ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 
@@ -1153,7 +1154,7 @@ void dScMgCurling2_c::StoneWait(int idx) {
     int vol = 0x7f;
     if (mStone[idx].fast == 0)
         vol = 0x3f;
-    PlayBank2WithTrackParams(0x1d3, 5, vol, 0, ScreenXToPan(mStone[idx].x));
+    PlayBank2WithTrackParams(NCS_SE_MGS_KORAAT, 5, vol, 0, ScreenXToPan(mStone[idx].x));
 }
 
 /* Queue and deal the next stone: while spawning is set and the timer has
@@ -1187,7 +1188,7 @@ void dScMgCurling2_c::NextStone() {
         if (thrown == 0) {
             SeedStones();
         } else {
-            Sound::PlayBank2_2D(0x1d7);
+            Sound::PlayBank2_2D(NCS_SE_MGS_RESET_BAR);
         }
         thrown += 1;
         mDragX = 0x80000;
@@ -1269,7 +1270,7 @@ void dScMgCurling2_c::NextThrow() {
         mState = 3;
         mStateTimer = 64;
         gameOver = 1;
-        Sound::PlayBank2_2D(0x1d8);
+        Sound::PlayBank2_2D(NCS_SE_MGS_END_WHIST);
     }
     for (i = 0; i < 5; i++) {
         mMark[i].x = 0;

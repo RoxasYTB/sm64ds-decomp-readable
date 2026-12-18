@@ -41,6 +41,7 @@ enum daObjPushblock_c_AssetId {
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjPushblock_c_ActorId {
@@ -287,7 +288,7 @@ void daObjPushblock_c::Kill() {
     vec2.y = vec.y;
     vec2.z = vec.z;
     PoofDustAt(vec2);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 

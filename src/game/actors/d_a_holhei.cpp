@@ -39,6 +39,7 @@
 #include "SpawnInfo.h"
 #include "LevelRng.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* A state record: ChangeState stores its address in mState
    and calls a non-null enter; past the UpdateKillByInvincibleChar check,
@@ -52,7 +53,7 @@ struct HolheiState {
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern int gLevelMinY;
 extern dCamera_c *gCamera;
-extern "C" int Math_Function_0203b14c(void *, int, int, int, int);
+extern "C" int ApproachAsymptoticMinStep(void *, int, int, int, int);
 extern signed char gCurrentSublevel;
 extern "C" int AngleDiff(int a, int b);
 
@@ -262,9 +263,9 @@ void daHolhei_c::HomeCarryOffset() {
     int idx = 0;
     if (mHeld->param1 == 2)
         idx = 1;
-    Math_Function_0203b14c(&mCarryOffs.x, sHolheiCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
-    Math_Function_0203b14c(&mCarryOffs.y, sHolheiCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
-    Math_Function_0203b14c(&mCarryOffs.z, sHolheiCarryOffsets[idx].z, 0x800, 0x3e8000, 4);
+    ApproachAsymptoticMinStep(&mCarryOffs.x, sHolheiCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
+    ApproachAsymptoticMinStep(&mCarryOffs.y, sHolheiCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
+    ApproachAsymptoticMinStep(&mCarryOffs.z, sHolheiCarryOffsets[idx].z, 0x800, 0x3e8000, 4);
     Matrix4x3 *r = UpdateCarry(*mHeld, mCarryOffs);
     mModel.mat4x3 = *r;
 }
@@ -539,7 +540,7 @@ int daHolhei_c::St_Thrown_Init() {
     mSpeed.y = 0x3c000;
     mHorzSpeed = 0xa000;
     mTerminalVelocity = -0x64000;
-    PlayBank3SoundAtPosition(0xf7, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_THROW_B, &mCamSpacePos);
     mFlags = 0;
     return 1;
 }
@@ -554,7 +555,7 @@ int daHolhei_c::St_Thrown_Main() {
     if (mMeshClsn.IsOnGround() != 0) {
         TriplePoofDust();
         KillAndTrackInDeathTable();
-        PlayBank3SoundAtPosition(0x125, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_DOWN, &mCamSpacePos);
         gCamera->ShakeFromPoint(&mPos, 0x7d0000);
         v[0].x = mPos.x;
         v[0].y = mPos.y;
@@ -613,7 +614,7 @@ int daHolhei_c::St_Throw_Main() {
     if (mHeld != 0 && mModel.WillHitFrame(0x14)) {
         (mHeld)->BeThrown(0x28000, 0x50000, mAngle.y);
         mHeld = 0;
-        PlayBank3SoundAtPosition(0x126, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_THROW, &mCamSpacePos);
     }
     if (mModel.Finished()) {
         mdCc_c.flags &= ~2;
@@ -639,7 +640,7 @@ void daHolhei_c::HandleCylinderHit() {
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *(daPly_c *)a, 0);
-        PlayBank3SoundAtPosition(0x125, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_DOWN, &mCamSpacePos);
         return;
     }
 

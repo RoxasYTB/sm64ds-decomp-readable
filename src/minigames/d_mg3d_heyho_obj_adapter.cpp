@@ -52,7 +52,7 @@ extern Heyho *sHeyhos;
 extern int sHeyhoCount;
 extern int sHeyhoTakenRows[];
 extern char *sJumpAdapters[];
-extern void *data_ov006_021402fc;
+extern void *sHeyhoSpawnOwner;
 /* Path tables, smallest first so equal-size ties stay in address order. */
 extern const HeyhoPath sHeyhoFlyInPaths[4][4] = {
     {
@@ -2035,7 +2035,7 @@ int Heyho_InitPool(Heyho *heyhos, int count) {
 void Heyho_SpawnAll(void *arg0, int layout) {
     int i;
     sHeyhoLayout = layout;
-    data_ov006_021402fc = arg0;
+    sHeyhoSpawnOwner = arg0;
     sHeyhoUnsettledCount = sHeyhoCount;
     sJumpComboCount = 0;
     for (i = 0; i < sHeyhoCount; i++) {
@@ -2154,7 +2154,7 @@ dMg3DHeyhoObjAdapter_c::dMg3DHeyhoObjAdapter_c() : mCommand(0) {}
  * the model handle, then the animation handle. The plain counters have
  * no initializer: one would grow the sinit. */
 extern "C" {
-void *data_ov006_021402fc;
+void *sHeyhoSpawnOwner;
 int sHeyhoUnsettledCount;
 int sJumpComboCount;
 int sHeyhoScorePopups;

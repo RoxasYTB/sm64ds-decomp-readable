@@ -36,6 +36,7 @@
 #include "nitro/os/cache.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 #pragma defer_codegen off
 
@@ -44,7 +45,7 @@ struct SpriteAttr {
     int a, b;
 };
 /* The petal's template. */
-extern SpriteAttr *data_ov006_0213abe0;
+extern SpriteAttr *sFlowerPetalSprite;
 
 extern "C" {
 char sFlowerBgUpNcgPath[36] = "/MG/d_2d_mg_bg_flower_up_ncg.bin";
@@ -221,7 +222,7 @@ s32 dScMgFlower_c::Render() {
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (mPetals[i].active != 0) {
-            SpriteAttr *spriteTemplate = data_ov006_0213abe0;
+            SpriteAttr *spriteTemplate = sFlowerPetalSprite;
             struct SpriteAttr attr = *spriteTemplate;
             int palette = 1;
             attr.a = (attr.a & 0xc1fffcff) | 0x100;
@@ -282,7 +283,7 @@ s32 dScMgFlower_c::Behavior() {
                     mPetals[releaseIndex].counted = 1;
                 }
                 mPetalsLeft = 0;
-                Sound::PlayBank2_2D(0x10d);
+                Sound::PlayBank2_2D(NCS_SE_MGH_CHIGIRU_ALL);
                 FreeGfxSlotsById(0x1d);
             }
         } else if (mHeldPetal < 0) {
@@ -301,7 +302,7 @@ s32 dScMgFlower_c::Behavior() {
                         toCursor.SetDiff(&mPetals[attachedIndex].pos, &mCursor);
                         withinGrabRadius = toCursor.Len() < 0x18000;
                         if (withinGrabRadius != 0) {
-                            Sound::PlayBank2_2D(0x109);
+                            Sound::PlayBank2_2D(NCS_SE_MGH_HANA_CHIGIRU);
                             mPetals[attachedIndex].held = 1;
                             mPetals[attachedIndex].driftX = 0;
                             mPetals[attachedIndex].fallSpeed = 0;
@@ -361,7 +362,7 @@ s32 dScMgFlower_c::Behavior() {
                         FreeGfxSlotsById(0x1d);
                         Mg_ShowBanner(0x13, 0x80, 0x18, 0, -1, 0xd);
                         mFaceSprite = 3;
-                        Sound::PlayBank2_2D(0x104);
+                        Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_KIRAI);
                     }
                 } else {
                     mPetalToggle = 1;
@@ -369,7 +370,7 @@ s32 dScMgFlower_c::Behavior() {
                         FreeGfxSlotsById(0x1d);
                         Mg_ShowBanner(0x10, 0x80, 0x18, 0, -1, 0xd);
                         mFaceSprite = 1;
-                        Sound::PlayBank2_2D(0x103);
+                        Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_SUKI);
                     }
                 }
                 mHintTimer = 60;
@@ -392,7 +393,7 @@ s32 dScMgFlower_c::Behavior() {
                 FreeGfxSlotsById(0x1d);
                 if (mHoldTimer > 20) {
                     if (mPetalsSettled == 1) {
-                        Sound::PlayBank2_2D(0x106);
+                        Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
                         mFaceSprite = 4;
                         mResultTimer = 60;
                     }
@@ -403,13 +404,13 @@ s32 dScMgFlower_c::Behavior() {
                         mLoseStreak = 0;
                         if (mWinStreak >= 3) {
                             Mg_ShowBanner(0x12, 0x80, 0x18, 0, -1, 0xd);
-                            Sound::PlayBank2_2D(0x107);
+                            Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI);
                             mScore += 3;
                             if (mScore > 0x270f)
                                 mScore = 0x270f;
                         } else {
                             Mg_ShowBanner(0x10, 0x80, 0x18, 0, -1, 0xd);
-                            Sound::PlayBank2_2D(0x108);
+                            Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI2);
                             mScore += 1;
                             if (mScore > 0x270f)
                                 mScore = 0x270f;
@@ -420,10 +421,10 @@ s32 dScMgFlower_c::Behavior() {
                         mWinStreak = 0;
                         if (mLoseStreak >= 3) {
                             Mg_ShowBanner(0x11, 0x80, 0x18, 0, -1, 0xd);
-                            Sound::PlayBank2_2D(0x105);
+                            Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI);
                         } else {
                             Mg_ShowBanner(0x13, 0x80, 0x18, 0, -1, 0xd);
-                            Sound::PlayBank2_2D(0x106);
+                            Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
                         }
                     }
                     mResultTimer = 60;

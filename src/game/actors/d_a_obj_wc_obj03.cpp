@@ -36,6 +36,7 @@ enum d_a_obj_wc_obj03_AssetId {
 #include "Sound.h"
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj03_ActorId {
@@ -176,7 +177,7 @@ void daObjWc_Obj03_c::CheckClsnWithPlayer()
         return;
     mActive = 1;
     water->mTargetPosY = mPos.y;
-    Sound::PlayBank3(0x63, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_WATERLEVEL_SWITCH, mCamSpacePos);
 }
 
 /* -------------------------------------------------------------------------- */

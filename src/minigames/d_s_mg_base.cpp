@@ -172,7 +172,7 @@ int *sMgMenuItem2SpritesByLanguage[] = {
     sMgMenuItem2SpritesEnglish, sMgMenuItem2SpritesSpanish, sMgMenuItem2SpritesFrench,
     sMgMenuItem2SpritesGerman, sMgMenuItem2SpritesItalian,
 };
-extern OamAttr *data_ov006_021346bc;
+extern OamAttr *sMgButtonFrameSprites;
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern const char sMgBrushPalette[0x20] = {
@@ -753,6 +753,8 @@ extern void RestoreMusicVolume(void);
 int GetMinigameRecord(int table, int index);
 void SetMinigameRecord(int table, int index, int value);
 #include "Message.h"
+#include "sound_data.h"
+#include "nitro/hw/mmap_global.h"
 extern void Banner_Free(MgBanner *e);
 extern void Banner_Press(MgBanner *e);
 extern int Banner_IsPressFinished(MgBanner *e);
@@ -1713,11 +1715,11 @@ void dScMgBase_c::DrawMenu() {
                 cursor++;
             } while (v != 0xffff);
 
-            Mg_DrawSpriteList(data_ov006_021346bc, tbl[i][0], tbl[i][1], 0);
+            Mg_DrawSpriteList(sMgButtonFrameSprites, tbl[i][0], tbl[i][1], 0);
         } else {
             s16 *pos = tbl[i];
             Mg_DrawSpriteList((OamAttr *)extra[i], pos[0], pos[1], 0);
-            Mg_DrawSpriteList(data_ov006_021346bc, pos[0], pos[1], 0);
+            Mg_DrawSpriteList(sMgButtonFrameSprites, pos[0], pos[1], 0);
         }
     }
 }
@@ -1780,7 +1782,7 @@ void dScMgBase_c::UpdateMenu() {
     Short2 d2;
 
     if ((flags & 0x40) || (flags & 0x80) || (flags & 0x20) || (flags & 0x10)) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
     if (mTouchOptions.Update() != 0)
         return;
@@ -1801,16 +1803,16 @@ void dScMgBase_c::UpdateMenu() {
         d1.SetDiff(touchPos, &mMenuItem1X);
         d2.SetDiff(touchPos, &mMenuItem2X);
         if (Abs(d0.x) < 0x60 && Abs(d0.y) < 0x18) {
-            Sound_PlayBank2_2D(0x62);
+            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
             mMenuCursor = 0;
             /* 0x10 for item 0 and 0 for the others */
             mMenuPickDelay = 16;
         } else if (Abs(d1.x) < 0x40 && Abs(d1.y) < 0x13) {
-            Sound_PlayBank2_2D(0x63);
+            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
             mMenuCursor = 1;
             mMenuPickDelay = 0;
         } else if (Abs(d2.x) < 0x40 && Abs(d2.y) < 0x13) {
-            Sound_PlayBank2_2D(0x62);
+            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
             mMenuCursor = 2;
             mMenuPickDelay = 0;
         }
@@ -1952,8 +1954,8 @@ void dScMgBase_c::SaveScreenForMenu() {
     REG_DISPCNT &= ~0xe000;
     REG_DISPCNT_SUB &= ~0xe000;
 
-    MI_CpuCopy32((int *)0x5000020, mSavedBgPltt, 0x1e0);
-    MI_CpuCopy32((int *)0x5000400, (u16 *)mSavedBgPltt + 0x100, 0x80);
+    MI_CpuCopy32((int *)(HW_BG_PLTT + 0x20), mSavedBgPltt, 0x1e0);
+    MI_CpuCopy32((int *)HW_DB_BG_PLTT, (u16 *)mSavedBgPltt + 0x100, 0x80);
     DC_FlushRange(mSavedBgPltt, 0x400);
 
     GX_LoadBGPltt((const void *)sMgMenuBgPltt, 0x20, 0xa0);
@@ -1961,11 +1963,11 @@ void dScMgBase_c::SaveScreenForMenu() {
 
     {
         volatile unsigned short fill = 0;
-        MI_CpuFill16((char *)0x5000000, fill, 2);
+        MI_CpuFill16((char *)HW_BG_PLTT, fill, 2);
     }
     {
         volatile unsigned short fill = 0;
-        MI_CpuFill16((char *)0x5000400, fill, 2);
+        MI_CpuFill16((char *)HW_DB_BG_PLTT, fill, 2);
     }
 
     Message::OpenMessage(mSceneKind);
@@ -2944,7 +2946,7 @@ void dScMgBase_c::DrawTally(int sb) {
         if (t < sb) {
             mTallyAnimTimer = 1;
             mTallyShown = sb;
-            Sound_PlayBank2_2D(0x1bb);
+            Sound_PlayBank2_2D(NCS_SE_MGS_STAR2);
         } else if (t > sb) {
             mTallyAnimTimer = 0;
             mTallyShown = sb;
@@ -3012,10 +3014,10 @@ void dScMgBase_c::DrawTally(int sb) {
             int b = mTimeLimit;
             int c = mTallyAnimTimer;
             if (c == b || c == b + 1) {
-                Sound_PlayBank2_2D(0x1ba);
+                Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
             }
         } else if (mTallyAnimTimer == mTimeLimit) {
-            Sound_PlayBank2_2D(0x1ba);
+            Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
         }
         if (mTallyAnimTimer >= mTimeLimit + 32) {
             mTallyAnimTimer = 0;
@@ -3061,10 +3063,10 @@ void dScMgBase_c::DrawTally(int sb) {
                 int b = mTimeLimit;
                 int c = mTallyAnimTimer;
                 if (c == b || c == b + 1) {
-                    Sound_PlayBank2_2D(0x1ba);
+                    Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
                 }
             } else if (mTallyAnimTimer == mTimeLimit) {
-                Sound_PlayBank2_2D(0x1ba);
+                Sound_PlayBank2_2D(NCS_SE_MGS_STAR1);
             }
             if (mTallyAnimTimer >= mTimeLimit + 32) {
                 mTallyAnimTimer = 0;

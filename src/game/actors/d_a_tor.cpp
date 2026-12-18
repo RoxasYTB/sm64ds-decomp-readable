@@ -279,4 +279,4 @@ daTor_c *daTor_c_classInit() {
 }
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
-u8 data_ov096_02137bd0[0x10];
+u8 sTorBssTail[0x10];

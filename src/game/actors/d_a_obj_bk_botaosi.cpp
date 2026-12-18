@@ -53,6 +53,8 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 extern ClsnFile gBkBotaosiCollisionFile;  /* collision KCL */
 extern ModelFile gBkBotaosiModelFile; /* plank BMD */
@@ -235,7 +237,7 @@ int daObjBk_Botaosi_c::Behavior() {
                 pos.y = mPos.y;
                 pos.z = mPos.z;
                 Earthquake(pos, 0x2000000);
-                Sound::PlayBank3(0x44, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
             }
         } else {
             mJumpSpeed += 0x2000;
@@ -254,7 +256,7 @@ int daObjBk_Botaosi_c::Behavior() {
                 pos.y = mPos.y;
                 pos.z = mPos.z;
                 Earthquake(pos, 0x2000000);
-                Sound::PlayBank3(0x44, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
             }
         }
         break;
@@ -322,7 +324,7 @@ int daObjBk_Botaosi_c::InitResources() {
     mOriginalPosY = mPos.y;
     mKnockDir = one;
 
-    if (gCurrentSublevel == 7 && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(one) == 0) &&
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(one) == 0) &&
         mPos.y >= 0xdac000) {
         return 0;
     }

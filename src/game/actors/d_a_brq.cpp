@@ -28,6 +28,8 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 extern signed char gCurrentSublevel;
 
@@ -271,7 +273,7 @@ s32 daBrq_c::UpdateActiveState() {
 }
 
 s32 daBrq_c::EnterDefeatedState() {
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     mFlags &= ~1;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
@@ -324,7 +326,7 @@ void daBrq_c::UpdateModelTransform() {
     }
 
     shadowDepth = 0x1f4000;
-    if (gCurrentSublevel == 0x11) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_PY) {
         Vector3 pos;
         int y;
         pos.x = mPos.x;

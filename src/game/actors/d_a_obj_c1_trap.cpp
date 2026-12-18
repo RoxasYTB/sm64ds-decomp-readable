@@ -32,6 +32,7 @@ enum d_a_obj_c1_trap_AssetId { ASSET_C1_TRAP_BMD = 0x05af, ASSET_C1_TRAP_KCL = 0
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_c1_trap_ActorId {
@@ -270,7 +271,7 @@ void daObjC1_Trap_c::StateClosed() {
     if (!spawner || !spawner->mTrapActive)
         return;
     mState = C1_TRAP_STATE_OPENING;
-    Sound::PlayBank3(0xe, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_OTOSHIANA, mCamSpacePos);
 }
 
 void daObjC1_Trap_c::StateOpening() {

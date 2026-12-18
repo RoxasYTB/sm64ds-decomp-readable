@@ -76,6 +76,8 @@ enum d_a_btn_AssetId {
 #include "math/Approach.h"
 #include "Particle__System.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* local extern: include/Sound.h does not declare the layer-3 pair yet. It
    sits outside the extern "C" block below, where the names would come out
@@ -341,7 +343,7 @@ int daBtn_c::InitResources() {
         }
     }
 
-    if (mIsKing != 0 && gCurrentSublevel == 7 && gCurrentStarId != 1 &&
+    if (mIsKing != 0 && gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && gCurrentStarId != 1 &&
         IsStarCollectedInCurLevel(1) != 0) {
         MarkForDestruction();
         return 0;
@@ -493,7 +495,7 @@ void daBtn_c::UpdateWaiting() {
                 if (mPlayers[mNearestPlayer]->ShowMessage(*this, 0xa4, &pos, 0, 0) != 0) {
                     mSubState++;
                     Message::PrepareTalk();
-                    PlayBank3SoundAt(0x133, &mCamSpacePos);
+                    PlayBank3SoundAt(NCS_SE_SCT_BTK_VOICE, &mCamSpacePos);
                 }
             }
             break;
@@ -504,7 +506,7 @@ void daBtn_c::UpdateWaiting() {
             break;
         case 4:
             if (gMsgBoxOpen == 0) {
-                Sound::LoadAndSetMusic_Layer3(0x2d);
+                Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
                 Sound_SetRange3();
                 Message::EndTalk();
                 mSubState++;
@@ -570,7 +572,7 @@ void daBtn_c::UpdateWalking() {
         mHorzSpeed = sWalkSpeedByKind[king];
     }
 
-    if (gCurrentSublevel == 0x27)
+    if (gCurrentSublevel == SUBLEVEL_KOOPA3_MAP)
         lim = 0xc8000;
     else
         lim = 0x2bc000;
@@ -598,7 +600,7 @@ void daBtn_c::UpdateWalking() {
             mHorzSpeed = 0;
             if (mStepPlayed == 0) {
                 mStepPlayed = 1;
-                PlayBank3SoundAt(0xc5, &mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_BTN_WALK, &mCamSpacePos);
             }
         } else {
             mStepPlayed = 0;
@@ -720,7 +722,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         if (mStepPlayed != 0)
             return;
         mStepPlayed = 1;
-        PlayBank3SoundAt(0xc5, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_BTN_WALK, &mCamSpacePos);
 
         if ((gNextActorUpdateMask & 0x800000) == 0) {
             v[1].x = mPos.x;
@@ -793,7 +795,7 @@ void daBtn_c::UpdateFallingOnFace() {
         mPitchSpeed = 0;
         mAngle.x = 0x4000;
         mState = 5;
-        PlayBank3SoundAt(0xc6, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
     }
     if (mIsKing) {
         mTipLift = mAngle.x * 0x15;
@@ -917,7 +919,7 @@ void daBtn_c::KingOnGround() {
         if (mPounded != 0) {
             mPounded = 0;
             mHitPoints--;
-            PlayBank3SoundAtPosition(0x134, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_BTK_DOWN, &mCamSpacePos);
             {
                 s32 *p = &mPounder->mPos.x;
                 Particle::System::NewSimple(kPtclWhompPounded, p[0], p[1], p[2]);
@@ -1146,7 +1148,7 @@ void daBtn_c::UpdateDefeated() {
                 if (mPounder->ShowMessage(*this, 0xa5, &pos, 0, 0) == 0)
                     return;
                 mSubState++;
-                PlayBank3SoundAt(0x133, &mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_BTK_VOICE, &mCamSpacePos);
             }
             return;
         case 2:
@@ -1158,7 +1160,7 @@ void daBtn_c::UpdateDefeated() {
             mState = 9;
             starPos = mPos;
             starPos.y += 0x64000;
-            PlayBank3SoundAt(0xc6, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
             Sound::StopLoadedMusic_Layer3();
             Sound_SetRange0();
             Btn_GetBodyCenter(&v, this);
@@ -1174,7 +1176,7 @@ void daBtn_c::UpdateDefeated() {
             return;
         }
     } else {
-        PlayBank3SoundAt(0xc6, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
         Btn_GetBodyCenter(&v2, this);
         v2.y += 0x28000;
         dp2 = v2;
@@ -1225,7 +1227,7 @@ void daBtn_c::UpdateKnockedOver() {
             mPitchSpeed = 0;
             mAngle.x = 0x4000;
             mState = 5;
-            PlayBank3SoundAt(0xc6, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_BTN_PRESS, &mCamSpacePos);
         }
         if (mIsKing) {
             mTipLift = mAngle.x * 0x15;
@@ -1432,7 +1434,7 @@ void daBtn_c::OnHitByMegaChar(daPly_c &player) {
     if (mDeathState == 8)
         return;
     player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
     Vector3 pos;
     Btn_GetBodyCenter(&pos, this);
     Vector3 dust;

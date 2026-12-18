@@ -34,6 +34,7 @@
 #include "dCamera_c.h"
 #include "Sound.h"
 #include "SaveData.h"
+#include "Sublevel.h"
 
 /* Sound ids indexed by param1. Ten entries; a following zero word is the vtable preamble. */
 int sSetSeSoundIds[] = {
@@ -79,7 +80,7 @@ int daSetSE_c::InitResources()
 {
     int disabled;
 
-    if (gCurrentSublevel == 8 && (gCurrentStarId == 1 || IsStarCollectedInLevel(8, 1) == 0))
+    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && (gCurrentStarId == 1 || IsStarCollectedInLevel(8, 1) == 0))
         return 0;
 
     /* The int local is load-bearing: a u32 temporary or `param1 &= 0xf`

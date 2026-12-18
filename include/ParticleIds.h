@@ -2,7 +2,7 @@
 #define PARTICLE_IDS_H
 
 /* Effect IDs: indices into the SPA particle resource that arm9 embeds
- * (data_02075f14, 321 definitions). The resource carries no names, so an ID
+ * (gEmbeddedParticleResource, 321 definitions). The resource carries no names, so an ID
  * is named for the code that spawns it -- the actor and the event -- and
  * takes a word for its look (Flame, Smoke, Ripple, Splash, Sparkle...) only
  * where a ROM callback class, an existing member name or a runtime check

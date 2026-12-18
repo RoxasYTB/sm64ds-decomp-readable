@@ -69,6 +69,7 @@ enum daHanachan_c_AssetId {
 #include "LVL_Overlay.h"
 #include "SpawnInfo.h"
 #include "CLPS.h"
+#include "sound_data.h"
 
 extern daHanachan_c::State sHanachanStates[];
 
@@ -76,7 +77,7 @@ extern "C" {
 extern AnimFile *const sSegmentWalkStartAnims[];
 extern AnimFile *const sSegmentWalkEndAnims[];
 extern AnimFile *const sSegmentWaitAnims[];
-extern int Math_Function_0203b14c(void *base, int a, int b, int c, int d);
+extern int ApproachAsymptoticMinStep(void *base, int a, int b, int c, int d);
 extern const int sSegmentSpacing[];
 extern const short sTalkMessageIds[];
 extern AnimFile *const sSegmentDamageAnims[];
@@ -215,10 +216,10 @@ void daHanachan_c::StateDeadMain() {
             break;
         mSegmentScale[i].z = mSegmentScale[i].x;
         mSegmentScale[i].y = mSegmentScale[i].z;
-        a = Math_Function_0203b14c(&mSegmentSpacing[i], sSegmentSpacing[i] >> 1, 0x800, 0x20000,
+        a = ApproachAsymptoticMinStep(&mSegmentSpacing[i], sSegmentSpacing[i] >> 1, 0x800, 0x20000,
                                    0x200) &
             0xff;
-        b = Math_Function_0203b14c(&mSegmentScale[i], 0x800, 0x800, 0x2000, 0x200) & 0xff;
+        b = ApproachAsymptoticMinStep(&mSegmentScale[i], 0x800, 0x800, 0x2000, 0x200) & 0xff;
     }
 
     if (a != 0)
@@ -250,7 +251,7 @@ void daHanachan_c::StateDeadInit() {
     mDeathSegment = 0;
     mDefeated = 1;
     mStateTimer = 5;
-    PlayBank3SoundAt(287, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_HNA_SMALL, &mCamSpacePos);
 }
 
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
@@ -306,7 +307,7 @@ void daHanachan_c::StateDamageMain() {
             return;
     }
 
-    PlayBank3SoundAt(0x11b, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_HNA_MESSAGE, &mCamSpacePos);
     SetState(6);
 }
 
@@ -489,7 +490,7 @@ void daHanachan_c::StateMoveStopMain() {
         }
         if (flag == 1) {
             if (player->GetTalkState() == 2) {
-                Sound::LoadAndSetMusic_Layer3(0x2d);
+                Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
                 Message::EndTalk();
                 SetState(3);
             }
@@ -520,7 +521,7 @@ void daHanachan_c::StateDemoCallMain() {
     Message::PrepareTalk();
     gCamera->SetFlag_3();
     mDriveCamera = 1;
-    PlayBank3SoundAt(0x11b, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_HNA_MESSAGE, &mCamSpacePos);
     SetState(2);
 }
 
@@ -642,7 +643,7 @@ void daHanachan_c::HandlePlayerHits() {
         playerPos = *src;
         if (IsStompedBy(cyl, a) != 0) {
             ((daPly_c *)a)->Bounce(0x28000);
-            PlayBank3SoundAt(0x11c, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_HNA_DAMAGE, &mCamSpacePos);
             if ((unsigned int)i > 1) {
                 mSegmentBounceTimer[i] = 0x1e;
                 return;
@@ -791,9 +792,9 @@ int daHanachan_c::Behavior() {
         if (mWithMeshClsn.IsOnGround() != 0) {
             if ((((u32)mAnmModels[0].currFrame << 4) >> 16) == 6) {
                 if (mHealth == 2)
-                    PlayBank3SoundAt(0x10a, &mCamSpacePos);
+                    PlayBank3SoundAt(NCS_SE_SCT_HNA_WALK, &mCamSpacePos);
                 else
-                    PlayBank3SoundAt(0x11d, &mCamSpacePos);
+                    PlayBank3SoundAt(NCS_SE_SCT_HNA_SLOWWALK, &mCamSpacePos);
             }
             if (mHealth == 2) {
                 Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
@@ -804,7 +805,7 @@ int daHanachan_c::Behavior() {
     animFile = sSegmentDamageAnims[0];
     if (mAnmModels[0].file == animFile->filePtr &&
         (((u32)mAnmModels[0].currFrame << 4) >> 16) == 0xf) {
-        PlayBank3SoundAt(0x11e, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
     }
 
     for (i = 0; i < 5; i++) {
@@ -1170,5 +1171,5 @@ daHanachan_c::State sHanachanStates[11] = {
 };
 
 extern "C" {
-u32 data_ov034_021148dc[1];
+u32 sHanachanBssTail[1];
 }

@@ -46,7 +46,7 @@
  * Leftover: what dBgCh_Actr_IsOnCeiling tests beyond being a sibling of IsOnWall, what
  *   NotifyWallAttacked1 computes, the result of
  *   Slope_GetSlideLossFactor (daPly_c.h names it a slide loss factor; the value
- *   is discarded here), the extra arguments of Math_Function_0203b14c and
+ *   is discarded here), the extra arguments of ApproachAsymptoticMinStep and
  *   IsClsnInRangeOnScreen, the 0x199 passed to dBgW_KcMbg::SetFile, and what
  *   daPly_c::Hurt's trailing arguments select.
  * Leftover: SurfaceInfo_TestFlag0x20 is declared here (and at its
@@ -131,9 +131,10 @@ void RunningSlidingDustAt(s32, s32, s32);
 }
 int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
+#include "sound_data.h"
 int Slope_GetSlideLossFactor(int x);
 
-extern "C" int Math_Function_0203b14c(int *dst, int a, int b, int c, int d);
+extern "C" int ApproachAsymptoticMinStep(int *dst, int a, int b, int c, int d);
 
 
 /* The state table: sBlockSStates holds one {enter, update} pair of
@@ -270,7 +271,7 @@ void daObjBlockS_c::UpdateBouncing() {
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     ApproachLinear(mHorzSpeed, 0, 0x555);
     if (mWithMeshClsn.IsOnGround() != 0) {
-        Sound::PlayBank3(0x51, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
         DecIfAbove0_Byte(&mBounceCount);
         mSpeed.y = mBounceCount * 0xa000;
         mHorzSpeed = mBounceCount * 0x5000;
@@ -763,7 +764,7 @@ void daObjBlockS_c::Kill()
     vec2.y = vec.y;
     vec2.z = vec.z;
     DisappearPoofDustAt(vec2);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     SetState(STATE_BROKEN);
 }
 
@@ -929,7 +930,7 @@ int daObjBlockS_c::UpdateFloorContact() {
                 sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa);
                 if (sd < 0) sd = -sd;
                 if (mSpeed.y > 0xa000)
-                    Sound::PlayBank3(0x51, mCamSpacePos);
+                    Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
                 if (mSpeed.y > sd)
                     mSpeed.y = sd;
             }
@@ -1033,9 +1034,9 @@ void daObjBlockS_c::UpdateModelMatrix() {
             if (mHoldingPlayer->param1 == 2) {
                 r5 = (r5 + 2) & 0xff;
             }
-            Math_Function_0203b14c(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);
-            Math_Function_0203b14c(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, 0x3e8000, 4);
-            Math_Function_0203b14c(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, 0x3e8000, 4);
             {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;

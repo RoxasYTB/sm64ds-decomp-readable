@@ -34,6 +34,7 @@ enum d_s_mg_memory_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
+#include "sound_data.h"
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -268,15 +269,15 @@ void dScMgMemory_c::JudgePair() {
         mCards[first].visible = 0;
         mCards[second].active = 0;
         mCards[second].visible = 0;
-        Sound_PlayBank2_2D(0x26);
-        Sound::PlayBank2_2D(0x13d);
+        Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_PAIR);
         mPairsFound++;
         mSelectedCount = 0;
     } else {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         mMisses++;
         MgCoins_StartLoseOneMore();
-        Sound::PlayBank2_2D(0x13e);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_NOPAIR);
         if (mMisses < mMaxMisses) {
             *firstState = CARD_FLIPPING_DOWN;
             *secondState = CARD_FLIPPING_DOWN;
@@ -438,7 +439,7 @@ void dScMgMemory_c::CardSelect(int card) {
     mSelectedCards[mSelectedCount] = (u8)card;
     ++mSelectedCount;
     mCards[card].state = CARD_FLIPPING_UP;
-    PlayBank2AtScreenX(0x143, mCards[card].x);
+    PlayBank2AtScreenX(NCS_SE_MGM_C_TURN, mCards[card].x);
     if (mInputSeen != 0) {
         return;
     }
@@ -511,7 +512,7 @@ void dScMgMemory_c::ResultFinish() {
         return;
     }
 
-    Sound_PlayBank2_2D(0x62);
+    Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
 
     if (mCredits == 0) {
         if (mDifficulty == 1) {
@@ -562,9 +563,9 @@ void dScMgMemory_c::ResultTurnCards() {
         }
     }
     if (flipped <= 2)
-        Sound::PlayBank2_2D(0x145);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
     else
-        Sound::PlayBank2_2D(0x146);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
     mSubstate = RESULT_FINISH;
     ShowCursor();
     mCardTimer = 32;

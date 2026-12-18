@@ -24,6 +24,7 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
 #include "Vector2.h"
+#include "sound_data.h"
 extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" void Mg_CommitRecords(void);
@@ -181,7 +182,7 @@ int dScMgMCarlo2_c::CanEndState(int /* mode */)
         }
         if (found != 0) {
             short *p;
-            Sound_PlayBank2_2D(0x62);
+            Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
             mTimer = 30;
             dScMgMCarlo2_c::FlipDealtCards();
             p = &mRoundState;
@@ -447,19 +448,19 @@ void dMgMCarlo2CardObj_c::Update(int slot)
         if (sMCarlo2FirstPick == 0) {
             sMCarlo2FirstPick = this;
             mState = 3;
-            Sound::PlayBank2_2D(0x153);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_TOUCH);
             return;
         }
         if (IsPairWith(sMCarlo2FirstPick) != 0) {
             sMCarlo2SecondPick = this;
             sMCarlo2BoardDelay[0] = 32;
             mState = 3;
-            Sound::PlayBank2_2D(0x154);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_SOROU);
             return;
         }
         sMCarlo2FirstPick->mState = 2;
         sMCarlo2FirstPick = 0;
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     case 3:
         if (HitTest() == 0)
@@ -469,7 +470,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
             return;
         if (sMCarlo2SecondPick != 0)
             return;
-        Sound::PlayBank2_2D(0x155);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_CANCEL);
         sMCarlo2FirstPick = 0;
         return;
     case 1:

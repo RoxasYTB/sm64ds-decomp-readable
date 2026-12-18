@@ -1,7 +1,7 @@
 # Particle effect IDs
 
 Evidence for the names in `include/ParticleIds.h`. The SPA resource
-(arm9 `data_02075f14`, 321 definitions) carries no names, so each ID is named
+(arm9 `gEmbeddedParticleResource`, 321 definitions) carries no names, so each ID is named
 for the code that spawns it; a look word (Flame, Smoke, Ripple, Splash,
 Sparkle, ...) needs a ROM callback class, an existing member or local name, a
 source comment, or a runtime check behind it.

@@ -36,6 +36,7 @@
 #include "SaveBlock.h"
 #include "Sound.h"
 #include "math/CalcLib.h"
+#include "Sublevel.h"
 
 struct BCA_File;
 struct BMD_File;
@@ -106,7 +107,7 @@ int daKinopio_c::GetMessageID() {
     daPly_c *player = mTalkPlayer;
     u16 messageID = mMessageID;
 
-    if (gCurrentSublevel == 0x32) {
+    if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
         int state = NumRabbitsCaught();
         switch (state) {
         case 0x1c:
@@ -157,7 +158,7 @@ void daKinopio_c::St_Talk_Main()
     case 0: {
         if (ApproachLinear(mAngle.y, angleToPlayer, 0x800) == 0)
             return;
-        if (gCurrentSublevel == 0x32) {
+        if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
             if ((gSaveBlock.file.flags1 & 0x40000000) == 0)
                 gSaveBlock.file.flags1 |= 0x40000000;
         }
@@ -367,7 +368,7 @@ int daKinopio_c::Behavior()
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
         s32 threshold = 0xfa000;
-        if (gCurrentSublevel == 0x32)
+        if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
             threshold = 0x1f4000;
 
         Vector3 *psrc = &player->mPos;
@@ -395,7 +396,7 @@ int daKinopio_c::Behavior()
         if (horzDist < threshold && AngleDiff(yawToPlayer, mAngle.y) < 0x3000) {
             mHeadYawTarget = (s16)(yawToPlayer - mAngle.y);
             mHeadPitchTarget = pitchToPlayer;
-        } else if (gCurrentSublevel != 0x32) {
+        } else if (gCurrentSublevel != SUBLEVEL_PLAYROOM) {
             mHeadYawTarget = 0;
             mHeadPitchTarget = 0;
         } else {
@@ -415,7 +416,7 @@ int daKinopio_c::Behavior()
         }
     }
 
-    if (gCurrentSublevel == 0x32)
+    if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
         mTargetOpacity = 255;
 
     ApproachLinear(mHeadYaw, mHeadYawTarget, 0x250);

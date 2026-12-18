@@ -36,10 +36,10 @@ extern const fx32 sWaterLandArea1TexAnimTranslations[273];
 extern u16 sWaterLandMinimapTiles[2];
 extern u32 sWaterLandStarCamera[1];
 extern ObjTable sWaterLandObjTable;
-extern char data_ov026_02112dd0[8];
+extern char sWhirlpoolMaterialName[8];
 extern ObjTable sWaterLandArea1ObjTable;
 extern ObjTable sWaterLandArea0ObjTable;
-extern char data_ov026_02112de8[12];
+extern char sWhirlpool1MaterialName[12];
 extern DoorEntry sWaterLandDoors[1];
 extern ExitEntry sWaterLandExits[1];
 extern ViewEntry sWaterLandViews[1];
@@ -142,7 +142,7 @@ PathNode sWaterLandPathNodes[45] = {
     {0x1de2, (s16)0xfd16, (s16)0xe638},
 };
 
-char data_ov026_02112de8[12] = "uzumaki1";
+char sWhirlpool1MaterialName[12] = "uzumaki1";
 
 StandardEntry sWaterLandArea1Star3Objects[1] = {
     {0x0014, 0x28d2, 0x0546, 0x1004, 0x0003, (s16)0xc000, 0x0000, 0xffff},
@@ -150,7 +150,7 @@ StandardEntry sWaterLandArea1Star3Objects[1] = {
 
 u32 sWaterLandStarCamera[1] = {0x00000004};
 
-char data_ov026_02112dd0[8] = "uzumaki";
+char sWhirlpoolMaterialName[8] = "uzumaki";
 
 StandardEntry sWaterLandArea0Star2Objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
@@ -506,7 +506,7 @@ const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2] = {
 const BTAMaterialRecord sWhirlpoolBtaMaterials[2] = {
     {0xffff,
      0x0000,
-     (char *)&data_ov026_02112dd0[0],
+     (char *)&sWhirlpoolMaterialName[0],
      {0x0001, 0x0000},
      {0x0001, 0x0001},
      {0x0001, 0x0000},
@@ -514,7 +514,7 @@ const BTAMaterialRecord sWhirlpoolBtaMaterials[2] = {
      {0x0001, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&data_ov026_02112de8[0],
+     (char *)&sWhirlpool1MaterialName[0],
      {0x0001, 0x0000},
      {0x0001, 0x0001},
      {0x0001, 0x0000},

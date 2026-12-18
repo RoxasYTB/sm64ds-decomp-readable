@@ -1030,7 +1030,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x318 texture-sequence handle"
     },
     {
-      "symbol": "data_ov034_021148dc",
+      "symbol": "sHanachanBssTail",
       "address": "0x021148dc",
       "size": "0x4",
       "binding": "STB_GLOBAL",

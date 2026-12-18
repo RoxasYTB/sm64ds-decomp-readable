@@ -16,7 +16,7 @@
  * - InitResources keeps the param1 mask as an offset read, and the yaw
  *   adjust and node-index add as writes through a pointer to the member.
  *   Plain member arithmetic changed the function size.
- * - AngleDiff, Vec3_Sub, Vec3_MulScalar and Math_Function_0203b14c are arm9 C helpers no header declares yet.
+ * - AngleDiff, Vec3_Sub, Vec3_MulScalar and ApproachAsymptoticMinStep are arm9 C helpers no header declares yet.
  * The file ends with the mesh-collider hook HandlePlayerContact, the
  * veneer StoodOnCallback that InitResources installs, and the registry
  * factory daObjSm_Lift_c_classInit.
@@ -47,7 +47,7 @@ extern CLPS_Block sObjSmLiftClps;
 
 extern "C" {
 int AngleDiff(int, int);
-int Math_Function_0203b14c(void *p, int a, int b, int c, int d);
+int ApproachAsymptoticMinStep(void *p, int a, int b, int c, int d);
 }
 
 extern ModelFile gSmLiftModelFile;
@@ -144,7 +144,7 @@ int daObjSm_Lift_c::Behavior() {
         }
         path.GetNode(nodeB, idx2);
 
-        Math_Function_0203b14c(&mHorzSpeed, 0xa000, 0x200, 0x2000, 0x200);
+        ApproachAsymptoticMinStep(&mHorzSpeed, 0xa000, 0x200, 0x2000, 0x200);
 
         Vec3_Sub(&diff, &mPos, &nodeA);
         {

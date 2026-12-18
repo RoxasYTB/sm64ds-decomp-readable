@@ -394,5 +394,5 @@ extern "C" EntryMeshHandler EntryMeshHandlers[3] = {
 };
 
 extern "C" {
-u32 data_ov075_0211d9ac[5];
+u32 sEntryEntryBssTail[5];
 }

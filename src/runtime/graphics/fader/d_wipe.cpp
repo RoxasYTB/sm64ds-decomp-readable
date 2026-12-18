@@ -308,8 +308,8 @@ void dWipe_c::AdvanceFade()
    line-0 windows from it. */
 void Wipe_LatchTable(void) {
     gWipeIrqTableIndex = gWipeFillTableIndex;
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)0x4000040, 4);
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)0x4001040, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_WIN0H_ADDR, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][0], (int *)REG_DB_WIN0H_ADDR, 4);
     gWipeLineReady = 1;
 }
 
@@ -333,8 +333,8 @@ void Wipe_HBlankHandler(void) {
     if ((REG_DISPSTAT & 2) == 0)
         return;
 
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)0x4000040, 4);
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)0x4001040, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_WIN0H_ADDR, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][line], (int *)REG_DB_WIN0H_ADDR, 4);
 
     gWipeLineReady = 0;
 }

@@ -33,7 +33,7 @@ Vector3_16 *PATH_NODES;
 int NUM_PATHS;
 char gBuildTimeString[0x20];
 int gGlobalTimer;
-int data_020a0db4;
+int gUnusedGlobalTimer;
 }
 
 void LoadBuildTimeString(void) {

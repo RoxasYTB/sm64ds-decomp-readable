@@ -218,7 +218,7 @@
       "evidence": "compiler-generated animation resource destructor-registration node"
     },
     {
-      "symbol": "data_ov036_021141d8",
+      "symbol": "sRcCarpetBssTail",
       "address": "0x021141d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",

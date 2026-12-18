@@ -43,6 +43,7 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "ParticleIds.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjDlPyramid_c_ActorId {
@@ -160,12 +161,12 @@ int daObjDlPyramid_c::Behavior() {
     case 1:
         Sound::PlaySecretSound(this, &mSoundTimer);
         if (mStateTimer == 0)
-            Sound::PlayBank3(0x4b, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_PYRAMID_SHAKE, mCamSpacePos);
         Descend();
         break;
     case 2:
         if (Sound::PlaySecretSound(this, &mSoundTimer)) {
-            Sound::PlayBank3(0x4c, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_PYRAMID_EXPLODE, mCamSpacePos);
             FinishDescent();
         } else {
             Descend();

@@ -47,8 +47,6 @@
 #include "nitro/gx/gx_load.h"
 
 extern u8 gOamMainScreenOnly[]; /* sub-OAM suppress flag / single-buffer select */
-extern int data_0209e67c[];
-extern int data_0209e694[];
 /* OBJ width, then height. Each row is stride 4. */
 extern const unsigned char sObjWidths[12] = {
     8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32,
@@ -679,8 +677,8 @@ void OAM::Reset() {
     } else {
         bufferMain[0].attr01 = 0xc0;
         bufferMain[0].attr2 = 0;
-        MI_CpuCopy32(bufferMain, data_0209e67c, 0x18);
-        MI_CpuCopyFast(bufferMain, data_0209e694, 0x3e0);
+        MI_CpuCopy32(bufferMain, &bufferMain[1], 0x18);
+        MI_CpuCopyFast(bufferMain, &bufferMain[4], 0x3e0);
         MI_CpuCopyFast(bufferMain, bufferSub, 0x400);
         objCountSub = 0;
         curAffineSetSub = 0;

@@ -151,7 +151,7 @@ struct dCamera_c : dView_c {
        read it see only the tag. */
     struct CamMode *mMode; /* 0x13c */
     /* The mode record ChooseAreaMode last chose from the floor's camera
-       behaviour and view object (it skips data_02087094); ResetCamera seeds
+       behaviour and view object (it skips sCameraModeClimbLow); ResetCamera seeds
        it with entry 10. Behavior clears mFlags 0x60 unless it is
        sCameraMode8Directions, and ZoomOut tests its +0x26 bit 0. */
     struct CamMode *mAreaMode; /* 0x140 */

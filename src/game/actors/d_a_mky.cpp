@@ -25,6 +25,7 @@
 #include "Vector3s.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* The animation handles, declared here ahead of the members that read
  * them; defined at the bottom in retail __sinit order. */
@@ -138,32 +139,32 @@ void daMky_c::PlayRunFootstepSound() {
         return;
     int v = (short)((unsigned int)this->mAnmModel.currFrame << 4 >> 16);
     if (v == 0xa || v == 0xc)
-        PlayBank3SoundAt(0xea, &this->mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_UKY_RUNNING, &this->mCamSpacePos);
 }
 void daMky_c::PlayIdleSounds() {
     int frame = (short)(((unsigned)(this->mAnmModel.currFrame << 4)) >> 16);
 
     if (IsPlayingAnim(this, gMonkeyWait1AnimationFile)) {
         if (frame == 7 || frame == 0x28)
-            PlayBank3SoundAt(0xeb, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_UKY_SCRATCH, &this->mCamSpacePos);
     } else if (IsPlayingAnim(this, gMonkeyWait2AnimationFile)) {
         if (frame == 1) {
-            PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
-            PlayBank3SoundAt(0xe8, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE1, &this->mCamSpacePos);
         }
     } else if (IsPlayingAnim(this, gMonkeyWait3AnimationFile)) {
         if (frame == 8)
-            PlayBank3SoundAt(0xe9, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE2, &this->mCamSpacePos);
     }
 }
 int daMky_c::CycleIdleAnimation() {
-    extern void** data_ov030_02115bc8[];
+    extern void** sMonkeyIdleAnimFiles[];
     PlayIdleSounds();
     if (this->mAnmModel.WillHitFrame(0) != 0 || (!IsPlayingAnim(this, gMonkeyWait1AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait2AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait3AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait4AnimationFile))) {
-        this->mAnmModel.SetAnim((BCA_File *)(data_ov030_02115bc8[this->mAnimIdx][1]), 0, 0x1000, 0);
+        this->mAnmModel.SetAnim((BCA_File *)(sMonkeyIdleAnimFiles[this->mAnimIdx][1]), 0, 0x1000, 0);
         {
             this->mAnmModel.speed = 0x1000;
             this->mAnimIdx++;
@@ -472,7 +473,7 @@ int daMky_c::St_PushCage_Main() {
         if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait3AnimationFile.filePtr, 0, 0x1000, 0);
             this->mAnmModel.SetFlags(0);
-            PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
             this->mSubState++;
         }
         break;
@@ -491,7 +492,7 @@ int daMky_c::St_PushCage_Main() {
             this->mPrevAngle.y = this->mAngle.y;
             this->mHorzSpeed = 0xf000;
             this->mSpeed.y = 0x2f000;
-            PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &this->mCamSpacePos);
             this->mSubState++;
         }
         break;
@@ -678,7 +679,7 @@ int daMky_c::St_StarEaten_Main() {
         if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 &&
             this->mPos.y > this->mPerchPos.y - 0x12c000) {
             if (this->mPlayer->ShowMessage(*this, 0xc1, 0, 0, 0) != 0) {
-                PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                 this->mSubState++;
             }
         }
@@ -752,7 +753,7 @@ int daMky_c::St_ThiefEaten_Main() {
     case 1: {
         s16 msg = (this->mHasSpawnedCap != 0) ? 0xc2 : 0xc3;
         if (this->mPlayer->ShowMessage(*this, msg, 0, 0, 0) != 0) {
-            PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
             this->mSubState++;
         }
         if (IsFlagSet(this, 0x80000))
@@ -853,7 +854,7 @@ int daMky_c::St_StarGrabbed_Main() {
                 msgPos.y = this->mPos.y + 0x64000;
 
                 if (this->mPlayer->ShowMessage(*this, 0xc0, &msgPos, 0, 2) != 0) {
-                    PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+                    PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                     this->mSubState++;
                 }
             }
@@ -941,7 +942,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             }
         } else {
             if (this->mPlayerWasOwnCharacter != 0)
-                Sound_PlayBank2_2D(0xa);
+                Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
         }
         this->mSubState++;
         /* fall through */
@@ -975,7 +976,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             msgPos.z = mz;
             msgPos.y = this->mPos.y + 0x64000;
             if (this->mPlayer->ShowMessage(*this, msgArg, &msgPos, 0, 2) != 0) {
-                PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
                 this->mSubState++;
             }
         }
@@ -1106,8 +1107,8 @@ int daMky_c::EnterState2() {
 
     this->mWithMeshClsn.SetLimMovFlag();
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
-    PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &this->mCamSpacePos);
     this->mState = 2;
     return 1;
 }
@@ -1261,7 +1262,7 @@ extern "C" {
 extern ModelFile gMarioCapModelFile;
 extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
-extern SharedFilePtr *data_ov030_02114824[10];
+extern SharedFilePtr *sMonkeyAnimFiles[10];
 }
 
 /* Vtable slot 3.  Releases the four shared files the class holds plus its
@@ -1275,7 +1276,7 @@ s32 daMky_c::CleanupResources()
     gWarioCapModelFile.Release();
     gMonkeyModelFile.Release();
     for (i = 0; i < 10; i++)
-        data_ov030_02114824[i]->Release();
+        sMonkeyAnimFiles[i]->Release();
     return 1;
 }
 
@@ -1329,7 +1330,7 @@ s32 daMky_c::InitResources()
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMonkeyModelFile), 1, 1);
     for (i = 0; i < 10; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov030_02114824[i]);
+        dExtFrameCtrl_c::LoadFile(*sMonkeyAnimFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mAnmModel.SetAnim((BCA_File *)gMonkeyWait1AnimationFile.filePtr, 0, 0x1000, 0);

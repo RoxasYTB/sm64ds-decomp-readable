@@ -30,6 +30,7 @@
 #include "daObjPushblock_c.h"
 #include "Sound.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 extern ModelFile gNumberModelFile;
 
@@ -160,7 +161,7 @@ void daSCoin_c::LinkToBlock()
 
 /* Collection handler. Finds the group leader by mLeaderUniqueID; unless this
  * coin is mGroupId 0xf, its mGroupId must equal the leader's mCollectedCount.
- * Plays Sound_PlayBank2_2D(0x25), bumps the leader's count, spawns the count as a
+ * Plays Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT), bumps the leader's count, spawns the count as a
  * number, and marks the collider flags. The fifth collection starts this
  * coin's mDeathTimer at 0x1e frames; otherwise a mGroupRole 2 coin destroys
  * itself. */
@@ -169,7 +170,7 @@ void daSCoin_c::Collect()
     daSCoin_c *leader = (daSCoin_c *)dActor_c::FindWithID(mLeaderUniqueID);
     if (!leader) return;
     if (mGroupId != 0xf && mGroupId != leader->mCollectedCount) return;
-    Sound_PlayBank2_2D(0x25);
+    Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
     leader->mCollectedCount++;
     {
         Vector3 v = mPos;

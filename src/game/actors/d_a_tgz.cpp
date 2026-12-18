@@ -40,6 +40,8 @@
 #include "LevelRng.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 #pragma defer_codegen off
 
@@ -154,7 +156,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
         if (rc.DetectClsn()) {
             if (CLPS_IsToxic((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
                 this->PoofDust();
-                PlayBank3SoundAtPosition(0xc4, &this->mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &this->mCamSpacePos);
                 this->MarkForDestruction();
                 return;
             }
@@ -191,7 +193,7 @@ void daTgz_c::HandlePlayerCollision() {
         v.z = this->mPos.z;
         this->SpawnCoins(v, 1, 0x2000, 0);
         this->PoofDust();
-        PlayBank3SoundAtPosition(0xc4, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &this->mCamSpacePos);
         this->MarkForDestruction();
         return;
     }
@@ -219,7 +221,7 @@ void daTgz_c::HandlePlayerCollision() {
     if ((this->mdCcAc_c.hitFlags & 0x403c0) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
         if (this->mState != 1)
             return;
-        Sound::PlayBank0(0xb5, this->mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);
         this->mChasePlayer = player;
         this->SetState(2);
         return;
@@ -353,7 +355,7 @@ int daTgz_c::St_KnockedAway_Main() {
         v.z = mPos.z;
         SpawnCoins(v, 1, 0x2000, 0);
         PoofDust();
-        PlayBank3SoundAtPosition(0xc4, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
         MarkForDestruction();
     }
     return 1;
@@ -361,7 +363,7 @@ int daTgz_c::St_KnockedAway_Main() {
 
 /* State 5 entry: launch upward at 40.0 and arm the 45-frame tumble. */
 int daTgz_c::St_KnockedAway_Init() {
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mAngle.x = 0;
@@ -400,7 +402,7 @@ int daTgz_c::St_Spit_Main() {
             vec.y = y;
             vec.z = z;
             Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            PlayBank3SoundAt(0x109, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_TGZ_BOUND, &mCamSpacePos);
         } else {
             mSpeed.y = 0;
             mAngle.x = 0;
@@ -412,7 +414,7 @@ int daTgz_c::St_Spit_Main() {
     d = mWaterY ? mPos.y - mWaterY : 0;
     if (d < -0xc8000) {
         PoofDust();
-        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
     }
 
@@ -531,7 +533,7 @@ int daTgz_c::St_Knockback_Main() {
 
     if (v < -0xc8000) {
         PoofDust();
-        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
     }
 
@@ -569,7 +571,7 @@ int daTgz_c::St_Walk_Main() {
         d = 0;
     if (d < -0xc8000) {
         PoofDust();
-        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
     }
     UpdatePos(&mdCcAc_c);
@@ -610,7 +612,7 @@ int daTgz_c::St_Spin_Main() {
     underwater = this->IsUnderwater();
     if (underwater) {
         if (mInWater == 0) {
-            PlayBank3SoundAtPosition(0xe2, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_DIVE, &mCamSpacePos);
             Particle::System::NewBigSplash(mPos.x, gWaterHeight, mPos.z);
             mRippleId =
                 Particle::System::New(mRippleId, kPtclRipple, mPos.x, gWaterHeight, mPos.z, 0, 0);
@@ -630,7 +632,7 @@ int daTgz_c::St_Spin_Main() {
         d = mWaterY ? mPos.y - mWaterY : 0;
         if (d < -0xc8000) {
             PoofDust();
-            PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
             MarkForDestruction();
         } else if (mSpeed.y < 0xa000) {
             mSpeed.y = 0;
@@ -648,7 +650,7 @@ int daTgz_c::St_Spin_Main() {
             vec.y = y;
             vec.z = z;
             Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            PlayBank3SoundAt(0x109, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_TGZ_BOUND, &mCamSpacePos);
         }
     }
 
@@ -720,9 +722,9 @@ int daTgz_c::Behavior()
         this->CallStateUpdate();
         MakeVanishLuigiWork(mdCcAc_c);
         this->UpdateMatrixAndShadow();
-        if (gCurrentSublevel == 0x1c && mPos.y <= -0x1600000) {
+        if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE && mPos.y <= -0x1600000) {
             PoofDust();
-            PlayBank3SoundAtPosition(0xc4, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
             MarkForDestruction();
         }
     }

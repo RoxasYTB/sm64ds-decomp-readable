@@ -29,6 +29,7 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx.h"
+#include "sound_data.h"
 
 /* Per-member opt brackets bind only when codegen is not deferred, and that
  * also lays .text down in source order. The file is therefore ROM-ascending. */
@@ -108,7 +109,7 @@ void daKirai_c::Explode() {
     Particle::System::NewSimple(kPtclSpikeBombExplodeC, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeD, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeE, mPos.x, mPos.y, mPos.z);
-    PlayBank3SoundAtPosition(0x2f, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KUPPABOMB, &mCamSpacePos);
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
@@ -231,7 +232,7 @@ void daKirai_c::StateArmed() {
     Particle::System::NewSimple(kPtclSpikeBombExplodeC, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeD, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclSpikeBombExplodeE, mPos.x, mPos.y, mPos.z);
-    PlayBank3SoundAtPosition(0x2f, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KUPPABOMB, &mCamSpacePos);
     quakePos.x = mPos.x;
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;

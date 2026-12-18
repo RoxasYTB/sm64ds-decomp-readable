@@ -43,6 +43,8 @@ BaseSpawnInfo<dScMgJump_c> g_profile_MG_JUMP = {
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
+extern const s16 FX_SinCosTable_[];
 
 /* The 0x30-byte runtime material ModelComponents::materials points at
    (ModelComponents.cpp's MaterialState; dExtModel_c.h types the pointer as
@@ -91,7 +93,6 @@ int Jump3D_InitPool(void *base, int count);
 int sJumpLastPick = -1;
 VecFx32 sJumpRenderScale = {0x2800, 0x2800, 0x1000};
 extern u8 gMainScreenLayers;
-extern s16 data_02082614[];
 extern int sJump3DMarioCount;
 extern int sHeyhoUnsettledCount;
 extern int sJump3DRisenOutCount;
@@ -190,7 +191,7 @@ int dScMgJump_c::CanEndState(int sel)
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
                 if (sJump3DMariosLeft < 3) {
                     Jump3D_RestoreCount();
-                    Sound_PlayBank2_2D(0x26);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
                     mStateTimer = 60;
                     return 0;
                 }
@@ -224,7 +225,7 @@ s32 dScMgJump_c::InitResources()
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, data_02082614[0]);
+    fov = FX_Div(0xc0000, FX_SinCosTable_[256 * 2]);
 
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -0x64000;

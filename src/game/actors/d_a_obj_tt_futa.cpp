@@ -14,6 +14,7 @@ enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_K
 #include "Event.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "sound_data.h"
 
 /* BSS file homes; Init loads them, Cleanup releases them. Defined at the
    end of this file so the constructors do not enter .text. */
@@ -36,7 +37,7 @@ daObjTtFuta_c::~daObjTtFuta_c() {}
 void daObjTtFuta_c::OnGroundPounded(dActor_c &other) {
     Vector3 *v = &other.mPos;
     Particle::System::NewSimple(kPtclDrainLidPounded, v->x, v->y, v->z);
-    Sound::PlayBank3(0xf, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_WALLCRASH, mCamSpacePos);
     Event::SetBit(0xe);
     MarkForDestruction();
 }

@@ -27,6 +27,7 @@
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 extern ModelFile sPianoModelFile;
 extern ClsnFile sPianoCollisionFile;
@@ -254,7 +255,7 @@ void daPiano_c::StateAttack() {
     }
 
     if ((u16)(this->mAnmModel.currFrame >> 12) == 0)
-        PlayBank3SoundAt(0x106, &this->mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_PIA_ATTACK, &this->mCamSpacePos);
 
     target = this->mTarget;
     if (target != 0) {
@@ -389,4 +390,4 @@ PianoStateEntry sPianoStates[2] = {
 };
 
 /* Tail word of the piano unit's bss; no source reference. */
-u32 data_ov063_0211efdc[1];
+u32 sPianoBssTail[1];

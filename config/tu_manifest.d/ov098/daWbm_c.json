@@ -165,7 +165,7 @@
       "evidence": "the three-entry member-pointer state table the initializer fills from .data"
     },
     {
-      "symbol": "data_ov098_0213c948",
+      "symbol": "sWbmBssTail",
       "address": "0x0213c948",
       "size": "0x18",
       "binding": "STB_GLOBAL",

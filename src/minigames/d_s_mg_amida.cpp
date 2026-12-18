@@ -83,6 +83,7 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
+#include "sound_data.h"
 
 extern "C" {
 /* --- shared ov004 and main helpers --- */
@@ -452,7 +453,7 @@ void dScMgAmida_c::CheckHurryButton() {
     if (touchY >= 0xc0)
         return;
     mHurry = 1;
-    Sound::PlayBank2_2D(0x151);
+    Sound::PlayBank2_2D(NCS_SE_MGM_C_CHANGE);
 }
 
 void dScMgAmida_c::CheckEdgeBoost() {
@@ -536,7 +537,7 @@ void dScMgAmida_c::HandlePen() {
         if (this->mPenStart.x == -1 || this->mPenStart.y == -1) {
             this->mPenStart.x = newX;
             this->mPenStart.y = newY;
-            PlayBank2AtScreenX(0xdc, this->mPenStart.x << 12);
+            PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_DRAW, this->mPenStart.x << 12);
         }
         if (oldX == -1 && oldY == -1)
             return;
@@ -546,11 +547,11 @@ void dScMgAmida_c::HandlePen() {
         }
         Mg_DrawLine(oldX, oldY, this->mPen.x, this->mPen.y, this->mLineColor, 1);
         if (this->mPenTapped == 1) {
-            this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, 2, 0xde, 4, 0, 0,
+            this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGT_AMIDA_DRAW_LV_1, 4, 0, 0,
                                                   ScreenXToPan(this->mPen.x << 12), 0);
             return;
         }
-        this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, 2, 0xdd, 4, 0, 0,
+        this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGT_AMIDA_DRAW_LV, 4, 0, 0,
                                               ScreenXToPan(this->mPen.x << 12), 0);
         return;
     } else {
@@ -653,7 +654,7 @@ void dScMgAmida_c::HandlePen() {
 
             if (this->mLineStartSet == 0 || this->mLineEndSet == 0) {
                 if (this->mPenLocked == 0 && this->mHurry == 0)
-                    Sound_PlayBank2_2D(0xe);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
                 ClearStroke();
                 this->mLineStart.x = -1;
                 this->mLineStart.y = -1;
@@ -686,7 +687,7 @@ void dScMgAmida_c::HandlePen() {
                 {
                     if (ProbeRung(a, b) == 1) {
                         if (this->mPenLocked == 0 && this->mHurry == 0)
-                            Sound_PlayBank2_2D(0xe);
+                            Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
                         ClearStroke();
                         this->mLineStart.x = -1;
                         this->mLineStart.y = -1;
@@ -724,10 +725,10 @@ void dScMgAmida_c::HandlePen() {
                     this->mLineCommit = 0;
                     Amida_SaveBgChars(this);
                     this->mLineCount++;
-                    Sound::PlayBank2_2D(0xdf);
+                    Sound::PlayBank2_2D(NCS_SE_MGT_AMIDA_LINE);
                 } else {
                     if (this->mPenLocked == 0 && this->mHurry == 0)
-                        Sound_PlayBank2_2D(0xe);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
                     ClearStroke();
                     this->mLineStart.x = -1;
                     this->mLineStart.y = -1;
@@ -832,7 +833,7 @@ int dScMgAmida_c::StepWalker(int walker, int dir) {
 
         progress500 = (mWalkerCell[walker].y + 0xd4) * 0x1f4 / (mLineEndY + 0xd4);
         soundPosition = ScreenXToPan(mWalkerCell[walker].x << 0xc);
-        PlayBank2WithTrackParams(0x1bf, 6, 0, progress500, soundPosition);
+        PlayBank2WithTrackParams(NCS_SE_MGS_TURN1, 6, 0, progress500, soundPosition);
         return 1;
     }
 }
@@ -981,26 +982,26 @@ void dScMgAmida_c::StepWalkers() {
                     if (reachedGoal == 1) {
                         if (IsVariant2() != 0) {
                             if (mRoundFailed == 0) {
-                                PlayBank2AtScreenX(0xe0, *walkerX << 0xc);
+                                PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_OK, *walkerX << 0xc);
                                 u32 wantedGoal = mLaneWants[walker];
                                 switch (wantedGoal) {
                                 default:
                                     break;
                                 case 0:
-                                    PlayBank2AtScreenX(0xbf, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_M, *walkerX << 0xc);
                                     break;
                                 case 1:
-                                    PlayBank2AtScreenX(0xc7, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_L, *walkerX << 0xc);
                                     break;
                                 case 2:
-                                    PlayBank2AtScreenX(0xcf, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_W, *walkerX << 0xc);
                                     break;
                                 case 3:
-                                    PlayBank2AtScreenX(0xd7, *walkerX << 0xc);
+                                    PlayBank2AtScreenX(NCS_SE_MGT_LUIGI_WRONG_Y, *walkerX << 0xc);
                                     break;
                                 }
                             } else {
-                                PlayBank2AtScreenX(0x1c3, *walkerX << 0xc);
+                                PlayBank2AtScreenX(NCS_SE_MGS_MIAILATE, *walkerX << 0xc);
                             }
                             *done = 1;
                             mWalkersDone += 1;
@@ -1021,8 +1022,8 @@ void dScMgAmida_c::StepWalkers() {
                             s32 *walkerX =
                                 &((dScMgAmida_c *)(sceneBytes + walker * 8))->mWalkerCell[0].x;
                             s32 speedMode;
-                            PlayBank2AtScreenX(0xe0, *walkerX << 0xc);
-                            PlayBank2AtScreenX(0x1c1, *walkerX << 0xc);
+                            PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_OK, *walkerX << 0xc);
+                            PlayBank2AtScreenX(NCS_SE_MGS_MVJOY6, *walkerX << 0xc);
                             *done = 1;
                             mWalkersDone += 1;
                             if (mWalkersDone < mWalkerCount) {
@@ -1063,9 +1064,9 @@ void dScMgAmida_c::StepWalkers() {
                     if (IsVariant2() != 0) {
                         StopMinigameSounds(5);
                         if (mRoundFailed == 0) {
-                            PlayBank2AtScreenX(0x1c2, mWalkerCell[walker].x << 0xc);
+                            PlayBank2AtScreenX(NCS_SE_MGS_MIAIMISS, mWalkerCell[walker].x << 0xc);
                         } else {
-                            PlayBank2AtScreenX(0x1c3, mWalkerCell[walker].x << 0xc);
+                            PlayBank2AtScreenX(NCS_SE_MGS_MIAILATE, mWalkerCell[walker].x << 0xc);
                         }
                         *done = 1;
                         mRoundFailed = 1;
@@ -1075,7 +1076,7 @@ void dScMgAmida_c::StepWalkers() {
                         }
                         return;
                     }
-                    PlayBank2AtScreenX(0xe1, mWalkerCell[walker].x << 0xc);
+                    PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_NG, mWalkerCell[walker].x << 0xc);
                     mResultWaitTimer = 60;
                     mState = 2;
                     mRoundFailed = 1;
@@ -1109,7 +1110,7 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX -= 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                PlayBank2WithTrackParams(NCS_SE_MGS_TURN2, 6, 0, progress500,
                                               ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 0) == 0 && StepWalker(walker, 1) == 0 &&
@@ -1136,7 +1137,7 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX += 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                PlayBank2WithTrackParams(NCS_SE_MGS_TURN2, 6, 0, progress500,
                                               ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 2) == 0 && StepWalker(walker, 1) == 0 &&
@@ -1155,7 +1156,7 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX -= 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                PlayBank2WithTrackParams(NCS_SE_MGS_TURN2, 6, 0, progress500,
                                               ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 3) == 0 && StepWalker(walker, 0) == 0 &&
@@ -1174,7 +1175,7 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX += 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                PlayBank2WithTrackParams(NCS_SE_MGS_TURN2, 6, 0, progress500,
                                               ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 4) == 0 && StepWalker(walker, 2) == 0 &&
@@ -1193,7 +1194,7 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX -= 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                PlayBank2WithTrackParams(NCS_SE_MGS_TURN2, 6, 0, progress500,
                                               ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 5) == 0 && StepWalker(walker, 6) == 0 &&
@@ -1220,7 +1221,7 @@ void dScMgAmida_c::StepWalkers() {
                                 *walkerX += 1;
                                 *walkerDir = 6;
                                 *walkerMark = 1;
-                                PlayBank2WithTrackParams(0x1c0, 6, 0, progress500,
+                                PlayBank2WithTrackParams(NCS_SE_MGS_TURN2, 6, 0, progress500,
                                               ScreenXToPan(*walkerX << 0xc));
                             }
                         } else if (StepWalker(walker, 7) == 0 && StepWalker(walker, 6) == 0 &&

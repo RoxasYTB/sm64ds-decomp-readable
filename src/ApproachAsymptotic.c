@@ -1,5 +1,5 @@
 #include "nitro/fx/fx.h"
-void Math_Function_0203b0fc(int *p, int target, int scale, int max)
+void ApproachAsymptotic(int *p, int target, int scale, int max)
 {
     int delta;
     int d;

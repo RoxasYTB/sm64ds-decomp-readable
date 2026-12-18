@@ -62,6 +62,7 @@ struct OamAttr;
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 extern "C" {
 struct OamAttr;
@@ -217,19 +218,19 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
     if (anim == 6) {
         if (frame == 4) {
-            PlayBank2AtScreenX(0x1cf, mCup[cup].x);
+            PlayBank2AtScreenX(NCS_SE_MGS_YGENKI, mCup[cup].x);
         } else if (frame == 5 || frame == 0xb) {
-            PlayBank2AtScreenX(0x1d0, mCup[cup].x);
+            PlayBank2AtScreenX(NCS_SE_MGS_YKJUMP, mCup[cup].x);
         }
     }
     if (anim == 5 && frame == 6 && cup == mRevealCup) {
-        PlayBank2AtScreenX(0x1ce, mCup[cup].x);
+        PlayBank2AtScreenX(NCS_SE_MGS_YFALL, mCup[cup].x);
     }
     if (anim != 1 && anim != 4)
         return;
     if (frame != 4)
         return;
-    Sound::PlayBank2_2D(0x1cc);
+    Sound::PlayBank2_2D(NCS_SE_MGS_GOTORI);
 }
 
 void dScMgCup_c::DrawOamList(OamAttr *list, int x, int y, int scale, int cupContent) {
@@ -361,7 +362,7 @@ void dScMgCup_c::StateResult() {
             mTimer = 30;
             mModel.PlayLose();
         }
-        Sound_PlayBank2_2D(0x12f);
+        Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
     }
     Mg_SubmitScore(score);
     mState = 6;
@@ -417,7 +418,7 @@ void dScMgCup_c::StateSelect() {
             mModel.mTouchX = lockedTouchX;
             mModel.mTouchY = lockedTouchY;
         }
-        Sound::PlayBank2_2D(0x1cd);
+        Sound::PlayBank2_2D(NCS_SE_MGS_SITAHIT);
         return;
     }
 }
@@ -441,7 +442,7 @@ void dScMgCup_c::StateShuffle() {
         volume = (absoluteSpeed * 0x1f4) / 0x1000;
         if (volume >= 0x1f4)
             volume = 0x1f4;
-        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
+        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2, 0, volume, 0, 0);
     }
 
     mShuffleAngle += mShuffleSpeed;

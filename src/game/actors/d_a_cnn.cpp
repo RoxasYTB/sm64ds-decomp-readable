@@ -35,7 +35,7 @@
  *   as a Vector3_16 the compiler loads it with ldrsh, the ROM with ldrh.
  * Leftover: the water bomb's model file handles (gWaterBombModelFile,
  *   d_a_wbm.cpp's; gAbukuModelFile, ov002's) and the particle rotation
- *   (data_ov098_0213c63c) are unnamed rows this TU does not own;
+ *   (sCnnUpAxis) are unnamed rows this TU does not own;
  *   Player_StartCannonAim / daPly_c::TryEnterCannonState is an unnamed
  *   daPly_c helper.
  */
@@ -56,6 +56,7 @@ enum d_a_cnn_AssetId { ASSET_HOUDAI_BMD = 0x045e };
 #include "ParticleIds.h"
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 typedef void (daCnn_c::*State)();
 
@@ -64,7 +65,7 @@ typedef void (daCnn_c::*State)();
 extern ModelFile gWaterBombModelFile;
 extern ModelFile gAbukuModelFile;
 /* The smoke particles' base rotation, x/y/z. */
-extern u16 data_ov098_0213c63c[3];
+extern u16 sCnnUpAxis[3];
 
 /* local extern: arm9/ov002/ov102 C helpers with no shared header yet. The
    two daPly_c helpers are defined in d_a_ply_methods.cpp, the Bob-omb one in
@@ -199,7 +200,7 @@ void daCnn_c::StateAim() {
     {
         short target = mTargetAngleY;
         if (prevAngleY != target && mPrevAngle.y == target)
-            Sound::PlayBank3(0x14d, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_THO_SET1_1, mCamSpacePos);
     }
     if (mPrevAngle.x != mTargetPitch)
         return;
@@ -240,7 +241,7 @@ void daCnn_c::StateFire() {
     if (timer == 0) {
         mState = 0;
         PickNextAim();
-        Sound::PlayBank3(0x14c, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_THO_SET1, mCamSpacePos);
         return;
     }
 
@@ -300,9 +301,9 @@ void daCnn_c::StateFire() {
             mMuzzlePos.z = pz + (vz << 1);
         }
 
-        rot.x = data_ov098_0213c63c[0];
-        rot.y = data_ov098_0213c63c[1];
-        rot.z = data_ov098_0213c63c[2];
+        rot.x = sCnnUpAxis[0];
+        rot.y = sCnnUpAxis[1];
+        rot.z = sCnnUpAxis[2];
         rot.x = FX_SinIdx((u16)mPrevAngle.y >> 4);
         rot.z = FX_CosIdx((u16)mPrevAngle.y >> 4);
 
@@ -311,7 +312,7 @@ void daCnn_c::StateFire() {
         Particle::System::New(0, kPtclCannonShotB, mMuzzlePos.x, mMuzzlePos.y, mMuzzlePos.z,
                               (const Vector3_16f *)(&rot), 0);
 
-        Sound::PlayBank3(0xd4, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_TAIHOU, mCamSpacePos);
         mRecoilSpeed = -0x1800;
         return;
     }
@@ -355,7 +356,7 @@ void daCnn_c::StateWaitForRider() {
         mLoadStep = 0;
         mPlayer = player;
         mdCcAc_c.flags |= 1;
-        Sound::PlayBank3(0x14b, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_THO_SET0, mCamSpacePos);
     }
 }
 
@@ -412,7 +413,7 @@ void daCnn_c::StateLoad() {
         quakePos.y = mPos.y;
         quakePos.z = mPos.z;
         Earthquake(quakePos, 0x1f4000);
-        Sound::PlayBank3(0x14c, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_THO_SET1, mCamSpacePos);
         break;
 
     case 1:
@@ -422,7 +423,7 @@ void daCnn_c::StateLoad() {
             break;
         mLoadStep++;
         mTimer = 0;
-        Sound::PlayBank3(0x14d, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_THO_SET1_1, mCamSpacePos);
         break;
 
     case 2:
@@ -432,7 +433,7 @@ void daCnn_c::StateLoad() {
             break;
         if (!Player_StartCannonAim(mPlayer))
             break;
-        Sound::PlayBank3(0x14e, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_THO_SET2, mCamSpacePos);
         mTimer = 0;
         mLoadStep++;
         break;

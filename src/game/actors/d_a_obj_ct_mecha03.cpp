@@ -47,6 +47,7 @@ enum daObjCtMecha03_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "LevelRng.h"
+#include "sound_data.h"
 
 struct CLPS_Block;
 
@@ -97,7 +98,7 @@ int daObjCtMecha03_c::Behavior() {
     if (gLevelEntryBand != 3) {
         if (mSoundTimer != 0) {
             if (DecIfAbove0_Short(&mSoundTimer) == 0) {
-                Sound::PlayBank3(0x38, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_FURIKO, mCamSpacePos);
             }
         }
         if (DecIfAbove0_Short(&mPauseTimer) == 0) {

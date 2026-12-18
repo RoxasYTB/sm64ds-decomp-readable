@@ -39,6 +39,7 @@ enum daRNk_c_AssetId {
 #include "Sound.h"
 #include "math/Approach.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -140,10 +141,10 @@ enum {
    __sinit_d_a_r_nk.cpp. */
 extern StateFunc sRNkStates[6];
 
-/* Positional sound at the actor's camera-space position (Sound::Play(3, id, pos)). */
+/* Positional sound at the actor's camera-space position (Sound::Play(NCS_SEQARC_SCENE, id, pos)). */
 /* This scalar entry follows its C definition, including u16 startFrame.
    dExtAnmModel_c.h instead declares u32; that shared contract is still unresolved. */
-/* Play2D(3, id): a sound with no position. */
+/* Play2D(NCS_SEQARC_SCENE, id): a sound with no position. */
 extern "C" unsigned int Sound_PlayBank3_2D(unsigned int id);
 extern signed char gCurrentSublevel; /* LEVEL_ID */
 extern u8 gShowRaceTimer;            /* nonzero: dMeter_c draws the race timer */
@@ -324,7 +325,7 @@ void daRNk_c::StateWaitBeforeRace() {
 /* STATE_OFFER_RACE. Offer the race after the player finishes talking.
  *   step 0  turn toward the player (0x800 a frame, mAngle.y following); once
  *           facing, switch to the talk animation, play the cue, and for Mario
- *           note it in mIsTalkingToMario (Sound_PlayBank2_2D(0xa) is called too;
+ *           note it in mIsTalkingToMario (Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY) is called too;
  *           its meaning is not recovered)
  *   step 1  when the player's talk state reads 0, show the offer (a different
  *           message for a player who is not Mario, and for LEVEL_ID 0x18)
@@ -343,7 +344,7 @@ void daRNk_c::StateShowInitText() {
             this->mStep += 1;
             PlayBank3SoundAt(kSfxTurnToTalk, &this->mCamSpacePos);
             if (this->mPlayer->param1 == 0) {
-                Sound_PlayBank2_2D(0xa);
+                Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
                 this->mIsTalkingToMario = 1;
             }
         }

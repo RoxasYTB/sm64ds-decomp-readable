@@ -219,7 +219,7 @@ g_profile_CHAIR kind:data(any) addr:0x021149f0 ambiguous
 data_ov020_021149fc kind:data(any) addr:0x021149fc ambiguous
 _ZTV9daChair_c kind:data(any) addr:0x02114a14
 data_ov020_02114a18 kind:data(any) addr:0x02114a18 ambiguous
-data_ov020_02114a90 kind:data(any) addr:0x02114a90
+sChairZeroData kind:data(any) addr:0x02114a90
 gBookModelFile kind:bss addr:0x02114aa0
 gBookAttackAnimationFile kind:bss addr:0x02114aa8
 gBookAttackLoopAnimationFile kind:bss addr:0x02114ab0
@@ -230,4 +230,4 @@ gNomBookModelFile kind:bss addr:0x02114ab8
 @1238 kind:bss addr:0x02114ae4
 gChairModelFile kind:bss addr:0x02114af0
 @678 kind:bss addr:0x02114af8
-data_ov020_02114b04 kind:bss addr:0x02114b04 ambiguous
+sChairBssTail kind:bss addr:0x02114b04 ambiguous

@@ -45,6 +45,7 @@
 
 #pragma defer_codegen off
 #include "types.h"
+#include "sound_data.h"
 #include "KuppaScript.h"
 #include "nitro/hw/registers.h"
 #include "dActor_c.h"
@@ -66,8 +67,8 @@ enum KuppaScriptCommand {
     KS_SKIP_ON_INPUT = 5,         /* a button press or a new touch fades the scene out */
     KS_JUMP = 6,                  /* continue with another script */
     KS_MUSIC = 7,                 /* start a music sequence */
-    KS_SOUND = 8,                 /* Sound::Play2D(1, id) */
-    KS_SOUND_2 = 9,               /* Sound::Play2D(2, id) */
+    KS_SOUND = 8,                 /* Sound::Play2D(NCS_SEQARC_VOICE, id) */
+    KS_SOUND_2 = 9,               /* Sound::Play2D(NCS_SEQARC_SYSTEM, id) */
     KS_MESSAGE = 0xa,             /* open a message on the first frame, close it on the last */
     KS_LOAD_LEVEL = 0xb,          /* load a level, then resume a script there */
     KS_WHITE_FADE_FORWARD = 0xc,  /* gKuppaScriptFader from its start, 14 frames */
@@ -4650,7 +4651,7 @@ void KuppaScript::Process() {
             } else if (command == KS_MUSIC) {
                 Sound::LoadAndSetMusic_Layer1(ReadUnalignedInt(s + 6));
             } else if (command == KS_SOUND) {
-                Sound::Play2D(1, ReadUnalignedInt(s + 6));
+                Sound::Play2D(NCS_SEQARC_VOICE, ReadUnalignedInt(s + 6));
             } else if (command == KS_SOUND_2) {
                 Sound_PlayBank2_2D(ReadUnalignedInt(s + 6));
             } else if (command == KS_MESSAGE) {

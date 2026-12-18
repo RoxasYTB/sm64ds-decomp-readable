@@ -61,6 +61,7 @@ enum dScMgSnowball_c_AssetId {
 #include "math/CalcLib.h"
 #include "nitro/mi/memory.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Declarations the recovered sources need that no project header supplies.
  * Each one was checked against include/*.h first; these are the residue. */
@@ -577,15 +578,15 @@ void dScMgSnowball_c::UpdateSnowball() {
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
-                PlayBank2AtScreenX(0x169, hit.x);
+                PlayBank2AtScreenX(NCS_SE_MGM_SB_CRASH, hit.x);
                 if (mSoundPending == 1) {
-                    PlayBank2AtScreenX(0x16a, mHitSound.x);
+                    PlayBank2AtScreenX(NCS_SE_MGM_SB_PENGUIN, mHitSound.x);
                     mSoundPending = 0;
                 }
             }
         }
     } else if (fastWallHit == 1 && mState == 1) {
-        PlayBank2AtScreenX(0x168, hit.x);
+        PlayBank2AtScreenX(NCS_SE_MGM_SB_COL, hit.x);
     }
 
     k = 0;
@@ -625,7 +626,7 @@ void dScMgSnowball_c::UpdateSnowball() {
 }
 
 void dScMgSnowball_c::UpdateCamera() {
-    int t = FX_Div(0xc0000, data_02082314[0]);
+    int t = FX_Div(0xc0000, FX_SinCosTable_[64 * 2]);
     Vector3 v;
     int x, y;
     if (mScreensSwapped == 0) {
@@ -1432,9 +1433,9 @@ s32 dScMgSnowball_c::Behavior() {
         if (v == 0x3c) {
             mState = 1;
             Mg_ShowBanner(0xc, 0x80, 0x60, 0, -1, 0xd);
-            Sound_PlayBank2_2D(0x2a);
+            Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
-            Sound_PlayBank2_2D(0x2b);
+            Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
         }
         break;
 
@@ -1512,11 +1513,11 @@ s32 dScMgSnowball_c::Behavior() {
         if (gate != 0) {
             mSoundPos = mPos;
             if (mBallSize < 0x10000)
-                PlayBank2AtScreenX(0x165, mPos.x);
+                PlayBank2AtScreenX(NCS_SE_MGM_SB_SMALL, mPos.x);
             else if (mBallSize < 0x20000)
-                PlayBank2AtScreenX(0x166, mPos.x);
+                PlayBank2AtScreenX(NCS_SE_MGM_SB_MEDIUM, mPos.x);
             else
-                PlayBank2AtScreenX(0x167, mPos.x);
+                PlayBank2AtScreenX(NCS_SE_MGM_SB_LARGE, mPos.x);
         }
 
         mScroll.y = mPos.y - 0x190000;
@@ -1544,17 +1545,17 @@ s32 dScMgSnowball_c::Behavior() {
         mScore += 1;
         t = mTimeLeft;
         if (t % 60 == 0) {
-            Sound_PlayBank2_2D(0x2b);
+            Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
         } else {
             if (t < 0x258 && t % 30 == 0)
-                Sound_PlayBank2_2D(0x2b);
+                Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
             else if (t < 0xb4 && t % 15 == 0)
-                Sound_PlayBank2_2D(0x2b);
+                Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
         }
         if (mPos.y - mBallSize < (mGoalY << 12) + 0x10000) {
             Mg_SubmitScore(mScore);
             mState = 2;
-            Sound::PlayBank2_2D(0x10e);
+            Sound::PlayBank2_2D(NCS_SE_MGH_SB_GOAL);
         }
         break;
 
@@ -1654,7 +1655,7 @@ s32 dScMgSnowball_c::Behavior() {
                         p->callbackParam = 0x4b17;
                         p->callbackScale = 0x3999;
                     }
-                    PlayBank2AtScreenX(0x16b, mPos.x);
+                    PlayBank2AtScreenX(NCS_SE_MGM_SB_OVER, mPos.x);
                     mCrashTimer += 1;
                 }
             }
@@ -1964,12 +1965,12 @@ void dScMgSnowball_c::BitA_StatePause(int i) {
     mBits[i].driftTimer = (u8)(MgRandom(0x40) + 0x60);
 }
 
-typedef void (dScMgSnowball_c::*PMF_02129d94)(int);
-struct Entry_02129d94 {
-    PMF_02129d94 pmf;
+typedef void (dScMgSnowball_c::*SnowballBitStatePmf)(int);
+struct SnowballBitStateEntry {
+    SnowballBitStatePmf pmf;
 };
-extern Entry_02129d94 sSnowballBitAStateTable[];
-extern Entry_02129d94 sSnowballBitStateTable[];
+extern SnowballBitStateEntry sSnowballBitAStateTable[];
+extern SnowballBitStateEntry sSnowballBitStateTable[];
 /* Through a dScMgSnowball_c * copy of this: bare mBits[i] renumbers @NNN. */
 void dScMgSnowball_c::Bit_RunKindA(int i) {
     (this->*sSnowballBitAStateTable[mBits[i].driftState].pmf)(i);
@@ -2052,8 +2053,8 @@ void dScMgSnowball_c::BitB_StatePause(int idx) {
     mBits[idx].driftTimer = (u8)(MgRandom(0x30) + 0x30);
 }
 
-typedef void (dScMgSnowball_c::*PMF_0212a224)(int);
-extern "C" PMF_0212a224 sSnowballBitBStateTable[];
+typedef void (dScMgSnowball_c::*SnowballBitBStatePmf)(int);
+extern "C" SnowballBitBStatePmf sSnowballBitBStateTable[];
 
 void dScMgSnowball_c::Bit_RunKindB(int idx) {
     (this->*sSnowballBitBStateTable[mBits[idx].driftState])(idx);
@@ -2068,9 +2069,9 @@ void dScMgSnowball_c::Bit_PickKind(int idx) {
     mBits[idx].driftState = 0;
 }
 
-typedef void (dScMgSnowball_c::*PMF_0212a2e0)(int);
+typedef void (dScMgSnowball_c::*SnowballBitKindPmf)(int);
 
-extern "C" PMF_0212a2e0 sSnowballBitKindTable[];
+extern "C" SnowballBitKindPmf sSnowballBitKindTable[];
 
 void dScMgSnowball_c::Bit_UpdateAll() {
     int i;
@@ -2145,24 +2146,24 @@ BaseSpawnInfo<dScMgSnowball_c> g_profile_MG_SNOWBALL = {
 
 /* Source order is copy order. Each entry is a {function, 0} descriptor;
  * __sinit_d_s_mg_snowball.cpp copies them into the tables. */
-extern "C" PMF_0212a2e0 sSnowballBitKindTable[3] = {
+extern "C" SnowballBitKindPmf sSnowballBitKindTable[3] = {
     &dScMgSnowball_c::Bit_PickKind,
     &dScMgSnowball_c::Bit_RunKindB,
     &dScMgSnowball_c::Bit_RunKindA,
 };
-extern "C" PMF_0212a224 sSnowballBitBStateTable[4] = {
+extern "C" SnowballBitBStatePmf sSnowballBitBStateTable[4] = {
     &dScMgSnowball_c::BitB_StatePause,
     &dScMgSnowball_c::BitB_StateDriftRight,
     &dScMgSnowball_c::BitB_StateDriftLeft,
     &dScMgSnowball_c::BitB_StateDriftStop,
 };
-Entry_02129d94 sSnowballBitAStateTable[6] = {
+SnowballBitStateEntry sSnowballBitAStateTable[6] = {
     {&dScMgSnowball_c::BitA_StatePause},
     {&dScMgSnowball_c::BitA_StateDriftRight},
     {&dScMgSnowball_c::BitA_StateDriftLeft},
     {&dScMgSnowball_c::BitA_StateDriftStop},
 };
-Entry_02129d94 sSnowballBitStateTable[3] = {
+SnowballBitStateEntry sSnowballBitStateTable[3] = {
     {&dScMgSnowball_c::Bit_StateFallStart},
     {&dScMgSnowball_c::Bit_StateFallSpeedUp},
     {&dScMgSnowball_c::Bit_StateFallSlowDown},

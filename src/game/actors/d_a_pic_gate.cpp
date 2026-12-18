@@ -53,6 +53,7 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
 
 #pragma defer_codegen off
 
@@ -221,7 +222,7 @@ void daPicGate_c::HitTest() {
     if (y > lim)
         return;
     BeginWave(x, y, 0);
-    PlayBank3SoundAtPosition(0x7b, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_PICT_TREMBLE, &mCamSpacePos);
 }
 
 /* BuildNormals: each cell's normal is the cross product of its column and

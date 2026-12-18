@@ -161,5 +161,5 @@ extern "C" SpawnInfo<daObj_volcanoCannon_c> g_profile_OBJ_VOLCANO_CANNON = {
     0x00000000};
 
 #pragma explicit_zero_data on
-extern "C" u32 data_ov022_021144f8[2] = {0, 0};
+extern "C" u32 sVolcanoCannonZeroData[2] = {0, 0};
 #pragma explicit_zero_data off

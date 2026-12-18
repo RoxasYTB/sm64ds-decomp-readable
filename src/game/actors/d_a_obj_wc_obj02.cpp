@@ -25,6 +25,7 @@ enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL 
 #include "decl_common.h"
 #include "SharedFilePtr.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj02_ActorId {
@@ -94,7 +95,7 @@ int daObjWc_Obj02_c::Behavior() {
     switch (mState) {
     case 0:
         if (mTriggered != 0) {
-            PlayBank3SoundAtPosition(0x17b, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_MMLIFT_START, &mCamSpacePos);
             mState++;
         }
         mHorzSpeed = 0xa000;
@@ -117,7 +118,7 @@ int daObjWc_Obj02_c::Behavior() {
                 mState = 0;
             } else {
                 mState++;
-                PlayBank3SoundAtPosition(0x17b, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_MMLIFT_START, &mCamSpacePos);
             }
             mStateTimer = 0;
         } else {

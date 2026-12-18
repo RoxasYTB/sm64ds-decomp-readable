@@ -50,6 +50,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* One row of the state table: enter action (pmf[0]), per-frame update
  * (pmf[1]) and a name literal. */
@@ -184,7 +185,7 @@ void daObjPowerUpItem_c::BeginOpening()
     pos.y = y;
     pos.z = z;
     Particle::System::NewSimple(kPtclPowerFlowerOpen, pos.x, pos.y, pos.z);
-    PlayBank3SoundAtPosition(0x7d, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_FLOWER_BLOOM, &mCamSpacePos);
     mEffectHandle = 0;
     mAngle.y = gCamera->mAngleY;
     mWobbleTimer = 27;
@@ -264,7 +265,7 @@ void daObjPowerUpItem_c::StateLaunched()
  * (0xd000). */
 void daObjPowerUpItem_c::BeginLaunched()
 {
-    PlayBank3SoundAtPosition(0x7c, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_FLOWER_LAND, &mCamSpacePos);
     mEffectHandle = 0;
     mVertAccel = 0xfffff998;
     mTerminalVelocity = -0xf000;

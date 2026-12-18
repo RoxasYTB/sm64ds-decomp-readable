@@ -47,7 +47,7 @@
  * leftovers:
  * - The HUD globals are data_ names: symbols.txt has no recovered name for them.
  * - InitResources keeps one launder: the `u16 *` pun on mVsTimer in the
- *   gCurrentSublevel == 0x2B branch (a plain member store emits different code).
+ *   gCurrentSublevel == SUBLEVEL_VS_ISLAND branch (a plain member store emits different code).
  * - gGameMode is CURRENT_GAMEMODE (symbols/verified.tsv); mode 1 is the one
  *   dMap_c draws its VS icons for.
  */
@@ -64,6 +64,7 @@ enum dMeter_c_AssetId {
 };
 
 #include "dMeter_c.h"
+#include "Sublevel.h"
 #include "OAM.h"
 #include "nitro/gx/gx_load.h"
 #include "Timer.h"
@@ -82,6 +83,7 @@ enum dMeter_c_AssetId {
 #include "Event.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "Link.h"
+#include "sound_data.h"
 
 /* The declarations below are the union of what the nineteen shards declared
  * locally, minus everything a shared header already supplies. What is left is
@@ -338,9 +340,9 @@ int dMeter_c::InitResources() {
     mUnk64 = 0xB4;
     mVsTimerY = 0xA;
     if (IsVsMode()) {
-        if (gCurrentSublevel == 0x33)
+        if (gCurrentSublevel == SUBLEVEL_VS_MAIN)
             mVsTimer = 30;
-        else if (gCurrentSublevel == 0x2B)
+        else if (gCurrentSublevel == SUBLEVEL_VS_ISLAND)
             /* Kept (#821, measured 2026-11-16 against ov002,
                0x750). The ROM keeps three separate 30-stores (strheq,
                strheq, strhne) after cmp #0x33 and cmp #0x2b.
@@ -626,12 +628,12 @@ void dMeter_c::UpdateHealthMeter() {
             if (cur < health) {
                 if ((int)(health - cur) > 1) {
                     gMeterShownHealth = cur + 1;
-                    Sound_PlayBank2_2D(0xd);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_RECOVER);
                     mHealthTickTimer = 16;
                     return;
                 }
                 gMeterShownHealth = health;
-                Sound_PlayBank2_2D(0xd);
+                Sound_PlayBank2_2D(NCS_SE_SYS_RECOVER);
                 if (player->mIsUnderwater != 0)
                     return;
                 if (health != 8)
@@ -675,7 +677,7 @@ void dMeter_c::UpdateHealthMeter() {
         if (mHealthMeterHoldTimer != 0)
             return;
         GiveLives(-1);
-        Sound_PlayBank2_2D(0x40);
+        Sound_PlayBank2_2D(NCS_SE_SYS_REST_DECLIMENT);
         gMeterCounterSlideState = 5;
         mHealthMeterHoldTimer = 60;
         mHealthMeterState = 4;
@@ -743,11 +745,11 @@ void dMeter_c::UpdateVsTimer() {
         mVsTimer -= 1;
         v = mVsTimer;
         if (v <= 3 && v != 0)
-            Sound_PlayBank2_2D(0x28);
+            Sound_PlayBank2_2D(NCS_SE_SYS_TIMER_T);
         if (mVsTimer == 0) {
             gGameOverScreenActive = 1;
             gVsTimerTickTimer = 60;
-            Sound_PlayBank2_2D(0x29);
+            Sound_PlayBank2_2D(NCS_SE_SYS_FINISH);
             gSubScreenLayers &= ~4;
         }
     }

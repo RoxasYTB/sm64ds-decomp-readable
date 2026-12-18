@@ -29,6 +29,7 @@
 #include "dBgW_Kc.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 struct CLPS_Block;
 
@@ -97,9 +98,9 @@ s32 daObjFl_London_c::Behavior() {
     } else {
         if (mCooldown == 1) {
             if (mFlag == 0)
-                Sound::PlayBank3(0x34, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_OPENBRIDGE, mCamSpacePos);
             else
-                Sound::PlayBank3(0x35, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_CLOSEBRIDGE, mCamSpacePos);
         }
     }
     mAngle.z = mPrevAngle.z;

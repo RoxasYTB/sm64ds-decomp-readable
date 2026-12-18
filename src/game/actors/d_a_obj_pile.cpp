@@ -48,6 +48,7 @@ enum daObjPile_c_AssetId { ASSET_PILE_BMD = 0x0481, ASSET_PILE_KCL = 0x0482 };
 #include "SharedFilePtr.h"
 #include "daObjKinokoTag_c.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjPile_c_ActorId {
@@ -123,7 +124,7 @@ void daObjPile_c::OnHitByMegaChar(daPly_c &player) {
         return;
     player.IncMegaKillCount();
     PoofDust();
-    PlayBank3SoundAtPosition(0x62, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_PILE_HIT, &mCamSpacePos);
     Sink(1);
 }
 
@@ -134,7 +135,7 @@ void daObjPile_c::OnGroundPounded(dActor_c &other) {
         return;
     if (mAttackCooldown)
         return;
-    Sound::PlayBank3(0x62, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_PILE_HIT, mCamSpacePos);
     int f = 0;
     if (other.param1 == 2 || ((daPly_c &)other).mIsMega != 0)
         f = 1;

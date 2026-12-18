@@ -27,6 +27,7 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "Sound.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjHeart_c_ActorId {
@@ -37,7 +38,7 @@ extern ModelFile gObjHeartModelFile;
 extern AnimFile gObjHeartWaitAnimationFile;
 
 /* local extern: no shared header declares it. */
-extern "C" int Math_Function_0203b14c(int *ptr, int target, int rate, int limit, int step);
+extern "C" int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step);
 
 daObjHeart_c::~daObjHeart_c() {}
 
@@ -83,7 +84,7 @@ s32 daObjHeart_c::Behavior() {
                         amount = (scaled / 4 + 1) << 8;
                     }
                     ((daPly_c *)other)->Heal(amount);
-                    Sound::PlayBank3(0x61, mCamSpacePos);
+                    Sound::PlayBank3(NCS_SE_SCT_HEART_TOUCH, mCamSpacePos);
                 }
             }
             mHealTimer = 90;
@@ -94,7 +95,7 @@ s32 daObjHeart_c::Behavior() {
 
     if (mHealTimer > 45)
         spin = 0x8000;
-    Math_Function_0203b14c(&mAnimSpeed, spin, 0x400, 0x2000, 0x80);
+    ApproachAsymptoticMinStep(&mAnimSpeed, spin, 0x400, 0x2000, 0x80);
     mAnmModel.speed = mAnimSpeed;
     mAnmModel.Advance();
     mdCcAc_c.Clear();

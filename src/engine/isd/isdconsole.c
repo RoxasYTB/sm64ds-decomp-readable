@@ -4,6 +4,7 @@
 #include "types.h"
 #include "nitro/hw/mmap_shared.h"
 #include "private/debugger_block.h"
+#include "nitro/hw/mmap_isd.h"
 
 /* Load-bearing: deleting this changes all three debug-ring bodies. */
 #pragma optimize_for_size on
@@ -96,9 +97,9 @@ void ISDi_PutCartridgeRingByte(void *obj, int val) {
     u16 next = (idx + 1) & 0x7fff;
     unsigned char *bank;
     if (Isd_IsDebuggerFlagSet(0x2000)) {
-        bank = (unsigned char *)0x09fd0000;
+        bank = (unsigned char *)HW_ISD_CONSOLE_BUFFER_ALT;
     } else {
-        bank = (unsigned char *)0x08fd0000;
+        bank = (unsigned char *)HW_ISD_CONSOLE_BUFFER;
     }
     if (next != self[2]) {
         u16 *p = (u16 *)(bank + (idx & ~1));

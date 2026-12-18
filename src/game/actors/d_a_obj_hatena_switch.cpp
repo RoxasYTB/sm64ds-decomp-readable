@@ -40,6 +40,7 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hatena_switch_ActorId {
@@ -223,7 +224,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
         } else if (mAnmModel.Finished() == 0) {
             mAnmModel.Advance();
             if (mAnmModel.Finished() != 0)
-                Sound::PlayBank3(0, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_BIGSWITCH, mCamSpacePos);
         }
         UpdateModelTransform();
         UpdateClsnTransform();

@@ -91,6 +91,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "Sublevel.h"
 
 /* Actor IDs, from the profile ids in symbols/actor_debug_names.tsv: 276 and
    277 are this class's two profiles, 331 is the 1UP logo it spawns. */
@@ -1090,7 +1091,7 @@ int da1up_c::InitResources() {
     mWithMeshClsn.SetLimMovFlag();
     mParticleID = 0;
 
-    if (gCurrentSublevel == 7 && mPos.y == 0xdac000 && mPos.z == 0 &&
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && mPos.y == 0xdac000 && mPos.z == 0 &&
         (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0)) {
         MarkForDestruction();
         return 0;

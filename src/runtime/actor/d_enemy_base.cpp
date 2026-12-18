@@ -61,6 +61,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Written as the real constructor, which is the form the legacy shard recovered
    and byte-matched. Two steps, and neither is spelled below: the dActor_c
@@ -236,7 +237,7 @@ void dEnemyBase_c::SetLowKnockback(dActor_c *arg) {
         mHorzSpeed = 0x14000;
     }
     mFlags &= ~1;
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
 }
 
 void dEnemyBase_c::StartPunchDeath(dActor_c *a, dBgCh_Actr *) {
@@ -265,7 +266,7 @@ void dEnemyBase_c::SetHighKnockback(dActor_c *arg) {
 void dEnemyBase_c::StartKickDeath(dActor_c *a, dBgCh_Actr *) {
     mPrevAngle.y = a->mAngle.y;
     SetHighKnockback(a);
-    Sound::PlayBank0(0xa, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
 }
 
 void dEnemyBase_c::StartFireDeath(dActor_c *a, dBgCh_Actr *) {
@@ -299,7 +300,7 @@ void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
     mHorzSpeed /= 6;
     mDeathTimer = 8;
     mFlags &= ~1;
-    Sound::PlayBank0(0xa, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
 }
 
 /* mDeathState selects which death handler from a table of POINTERS TO MEMBER
@@ -687,7 +688,7 @@ void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player,
     mDeathState = 8;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x32000;
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     Vector3 pos = mPos;
     pos.y += OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayA, pos.x, pos.y, pos.z);

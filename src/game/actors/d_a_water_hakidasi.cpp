@@ -20,6 +20,8 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 #pragma defer_codegen off
 
@@ -127,7 +129,7 @@ int daWater_Hakidasi_c::State0() {
                         if (slot == uid) {
                             mMatchedSlot = i;
                             mRingsPassed++;
-                            Sound_PlayBank2_2D(0x25);
+                            Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
                             hit = mPassedRing;
                             posp = &hit->mPos;
                             hitPos1.x = posp->x;
@@ -150,7 +152,7 @@ int daWater_Hakidasi_c::State0() {
                             u32 slot = mSpawnedIDs[i];
                             if (slot == uid) {
                                 mRingsPassed++;
-                                Sound_PlayBank2_2D(0x25);
+                                Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT);
                                 hit = mPassedRing;
                                 posp = &hit->mPos;
                                 hitPos2.x = posp->x;
@@ -253,7 +255,7 @@ s32 daWater_Hakidasi_c::InitResources() {
     mNoRings = param1 & 1;
     if ((param1 & 0xf) > 1)
         mNoRings = 0;
-    if (gCurrentSublevel == 8 &&
+    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE &&
         (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0)) {
         return 0;
     }

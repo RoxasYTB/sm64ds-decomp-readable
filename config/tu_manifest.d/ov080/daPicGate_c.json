@@ -528,7 +528,7 @@
       "evidence": "per-picture texture-loaded flags, parallel to the mat slots"
     },
     {
-      "symbol": "data_ov080_02128858",
+      "symbol": "sPicGateBssTail",
       "address": "0x02128858",
       "size": "0x8",
       "binding": "STB_GLOBAL",

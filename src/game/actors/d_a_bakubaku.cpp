@@ -40,6 +40,7 @@ enum daBakubaku_c_AssetId {
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* dCc_c bit table: flags/vulnFlags/hitFlags share it. */
 enum {
@@ -530,13 +531,13 @@ void daBakubaku_c::HandleCylinderHit() {
                 SpawnMegaCharParticles(*f, 0);
                 PoofDust();
                 f->IncMegaKillCount();
-                PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
                 KillAndTrackInDeathTable();
                 return;
             }
             if (mMouthOpen != 0) {
                 if (f->EatenByBubba(this) == 1) {
-                    PlayBank3SoundAtPosition(0xf6, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(NCS_SE_SCT_PAK_BITE, &mCamSpacePos);
                     return;
                 }
             }

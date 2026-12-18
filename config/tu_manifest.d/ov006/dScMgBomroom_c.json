@@ -1411,7 +1411,7 @@
       "address": "0x02141768",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "three words; sCardSwapRequested at +4 and data_ov006_02141770 at +8"
+      "evidence": "three words; sCardSwapRequested at +4 and sCardUnusedFlag at +8"
     }
   ],
   "init": [

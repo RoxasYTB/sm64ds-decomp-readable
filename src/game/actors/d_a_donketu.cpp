@@ -25,6 +25,7 @@ enum daDonketu_c_AssetId {
 #include "Sound.h"
 #include "LevelRng.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* The Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sDonketuFileTable;
@@ -132,19 +133,19 @@ void daDonketu_c::PlayStepSound() {
         if (mAnmModel.WillHitFrame(7) == 0)
             return;
     }
-    PlayBank3SoundAt(0xca, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_DON_WALK, &mCamSpacePos);
 }
 
 void daDonketu_c::PlayHitSound() {
-    PlayBank3SoundAt(0xcb, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_DON_HIT, &mCamSpacePos);
 }
 
 void daDonketu_c::PlayShellHitSound() {
-    PlayBank3SoundAt(0xc9, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_DON_ATTACK, &mCamSpacePos);
 }
 
 void daDonketu_c::PlayDeathSound() {
-    PlayBank3SoundAt(0xc8, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_DON_FALL, &mCamSpacePos);
 }
 
 /* The small Bully's model and animation handles, in the sinit call order the

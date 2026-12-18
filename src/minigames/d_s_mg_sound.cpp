@@ -32,6 +32,7 @@ enum dScMgSound_c_AssetId {
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_trig.h"
 #include "Matrix2x2.h"
+#include "sound_data.h"
 
 /* The state/phase dispatch tables hold pointers to members. The compiler
    gives each &dScMgSound_c::... its own {pmf, delta} constant in .data and
@@ -402,7 +403,7 @@ void dScMgSound_c::StartRound(int mode) {
     mIntroTimer = 32;
     Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
 
-    Sound::LoadAndSetMusic_Layer1(6);
+    Sound::LoadAndSetMusic_Layer1(NCS_BGM_OTOATE);
 }
 
 /* Slot 20, OnNewRecord: plays the table model's win animation. */
@@ -604,7 +605,7 @@ void dScMgSound_c::Note_StateWait(int slot) {
     mNotes[slot].timer = 0;
     mNotes[slot].frame = 0;
     mTouchCount++;
-    Sound::PlayBank2_2D(0x201);
+    Sound::PlayBank2_2D(NCS_SE_MGS_SSOPEN);
 }
 
 void dScMgSound_c::Note_StateOpening(int idx) {
@@ -782,14 +783,14 @@ void dScMgSound_c::CheckPair() {
     if ((mQueue[0] & 0xff) == (mQueue[1] & 0xff)) {
         mNotes[mQueue[0] >> 8].alive = 0;
         mNotes[mQueue[1] >> 8].alive = 0;
-        Sound_PlayBank2_2D(0x26);
+        Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
         mTable.PlayMatch();
     } else {
         mNotes[mQueue[0] >> 8].state = 3;
         mNotes[mQueue[1] >> 8].state = 3;
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         mTries--;
-        Sound_PlayBank2_2D(0x12f);
+        Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
         mTable.PlayMiss();
     }
     mQueue[1] = 0;

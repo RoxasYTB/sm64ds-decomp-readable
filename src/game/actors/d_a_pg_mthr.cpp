@@ -1,7 +1,7 @@
 //cpp
 /* leftovers:
  * - GetFloorResult and GetWallResult are not on the header.
- * - PlayBank3SoundAt is Sound::Play(3, id, pos).
+ * - PlayBank3SoundAt is Sound::Play(NCS_SEQARC_SCENE, id, pos).
  * - data_ov018_* handles are constructed by the sinit. g_profile is
  *   not this TU.
  * - CheckFollow keeps the (int) actorID compare. UpdateModelAndShadow
@@ -22,6 +22,7 @@ enum d_a_pg_mthr_AssetId {
 };
 
 #include "common.h"
+#include "sound_data.h"
 #include "daPgMthr_c.h"
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -82,8 +83,8 @@ extern TexSeqFile gPenguinWait1TextureSequenceFile;
 extern AnimFile gPenguinWait1AnimationFile;
 extern PgMthrState sPgMthrStates[3];
 extern ModelFile gPgMthrPenguinModelFile;
-extern SharedFilePtr *data_ov018_02112c04[2];
-extern SharedFilePtr *data_ov018_02112c0c[2];
+extern SharedFilePtr *sPgMthrTexPatFiles[2];
+extern SharedFilePtr *sPgMthrAnimFiles[2];
 }
 
 daPgMthr_c *daPgMthr_c_classInit() {
@@ -95,9 +96,9 @@ int daPgMthr_c::InitResources()
     BMD_File *m = dExtSimpleModel_c::LoadFile(gPgMthrPenguinModelFile);
     mAnmModel.SetFile(m, 1, 1);
     for (int i = 0; i < 2; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov018_02112c0c[i]);
+        dExtFrameCtrl_c::LoadFile(*sPgMthrAnimFiles[i]);
     for (int i = 0; i < 2; i++) {
-        SharedFilePtr *t = data_ov018_02112c04[i];
+        SharedFilePtr *t = sPgMthrTexPatFiles[i];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gPgMthrPenguinModelFile.filePtr, *(BTP_File *)t->filePtr);
     }
@@ -158,9 +159,9 @@ int daPgMthr_c::CleanupResources()
 {
     gPgMthrPenguinModelFile.Release();
     for (int i = 0; i < 2; i++)
-        data_ov018_02112c0c[i]->Release();
+        sPgMthrAnimFiles[i]->Release();
     for (int i = 0; i < 2; i++)
-        data_ov018_02112c04[i]->Release();
+        sPgMthrTexPatFiles[i]->Release();
     return 1;
 }
 
@@ -212,7 +213,7 @@ int daPgMthr_c::StateStandUpdate() {
     if (mGaveStar == 0 && mHoldingBaby == 0) {
         unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 16;
         if (frame == 0x10 || frame == 0x25)
-            PlayBank3SoundAt(0xdf, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
     }
     return 1;
 }
@@ -248,7 +249,7 @@ int daPgMthr_c::StateTalkUpdate() {
                 mouth.y = gScratchMtx.t.y;
                 mouth.z = gScratchMtx.t.z;
                 if (mPlayer->ShowMessage(*this, mMessageId, &mouth, 0, 0)) {
-                    PlayBank3SoundAt(0xdf, &mCamSpacePos);
+                    PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
                     mTalkStep++;
                 }
             }
@@ -277,7 +278,7 @@ int daPgMthr_c::StateTalkUpdate() {
     if (mGaveStar == 0 && mHoldingBaby == 0) {
         unsigned frame = ((unsigned)mAnmModel.currFrame << 4) >> 0x10;
         if (frame == 0x10 || frame == 0x25)
-            PlayBank3SoundAt(0xdf, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
     }
     return 1;
 }
@@ -301,7 +302,7 @@ int daPgMthr_c::StateFollowUpdate() {
     TurnHeadToward((char *)mPlayer);
     unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
     if (frame == 9 || frame == 0x15)
-        PlayBank3SoundAt(0xde, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_LPN_WALK, &mCamSpacePos);
     int holding;
     if (mPlayer->param1 == CHAR_YOSHI)
         holding = (mPlayer->mObjInMouth != 0);

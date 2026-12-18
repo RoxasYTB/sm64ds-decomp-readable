@@ -17,10 +17,11 @@
  *   daPly_c::GetBodyModel.
  * - ExecuteMirror: direct mPos.x, mPos.z, mPos.y reads differ (size stays
  *   0x034). One pointer, x then z then y, stays.
- * - RequestAppearFade: Sound::Play2D(3, 0x179) differs (size stays 0x024,
- *   the relocation target is Sound_PlayBank3_2D). That wrapper is Play2D(3, id).
+ * - RequestAppearFade: Sound::Play2D(NCS_SEQARC_SCENE, NCS_SE_SCT_MARIO2LUIGI) differs (size stays 0x024,
+ *   the relocation target is Sound_PlayBank3_2D). That wrapper is Play2D(NCS_SEQARC_SCENE, id).
  */
 #include "daLuigi_c.h"
+#include "sound_data.h"
 #include "SharedFilePtr.h"
 #include "daPly_c.h"
 #include "dCamera_c.h"
@@ -55,8 +56,8 @@
  * copies its two pointer-to-member descriptors into it at overlay load.
  * a90 is written full on reset and b60 is cleared; neither has a matched
  * reader. Player_RenderMirrorReflection reads b6c and b64. */
-int data_ov055_02111a90 = kFadeFull;
-extern int data_ov055_02111b60;
+int gMirrorLuigiUnusedFade = kFadeFull;
+extern int gMirrorLuigiUnusedWord;
 extern int gMirrorLuigiFadeDither;
 extern int gMirrorLuigiRequest;
 extern int gMirrorLuigiFade;
@@ -76,7 +77,7 @@ extern dCamera_c *gCamera;
 
 /* local extern: arm9/ov002 C helpers with no shared header yet. */
 extern "C" {
-/* Sound::Play2D(3, id). The ROM calls this wrapper, not Play2D. */
+/* Sound::Play2D(NCS_SEQARC_SCENE, id). The ROM calls this wrapper, not Play2D. */
 unsigned int Sound_PlayBank3_2D(unsigned int soundID);
 
 /* Depth from mModelOffsetY, mPos.y, mSinkDepth and mGroundY; radius from that,
@@ -122,7 +123,7 @@ int daLuigi_c::InitResources() {
     SetState(&sMirrorState, CurrentPlayer());
 
     gMirrorLuigiRequest = 0;
-    data_ov055_02111a90 = kFadeFull;
+    gMirrorLuigiUnusedFade = kFadeFull;
     gMirrorLuigiFade = 0;
     return 1;
 }
@@ -133,8 +134,8 @@ int daLuigi_c::Behavior() {
 
     if (gMirrorLuigiRequest & kReqReset) {
         gMirrorLuigiFade = 0;
-        data_ov055_02111a90 = kFadeFull;
-        data_ov055_02111b60 = 0;
+        gMirrorLuigiUnusedFade = kFadeFull;
+        gMirrorLuigiUnusedWord = 0;
     } else if ((gMirrorLuigiRequest & kReqFade) && !(gSaveBlock.file.flags1 & kSysHold)) {
         ApproachLinear(gMirrorLuigiFade, kFadeFull, kFadeStep);
         gMirrorLuigiFadeDither = (gMirrorLuigiFadeDither & ~kHideBit) + (kFadeFull - gMirrorLuigiFade);

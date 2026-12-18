@@ -1087,7 +1087,7 @@ gSceneLight0Sources kind:data(any) addr:0x020d7c34
 gFigureSubScreenYOffsets kind:data(any) addr:0x020d7c58
 gFigureStarAnimSlots kind:data(any) addr:0x020d7c5c
 gParticleSpriteLayout kind:data(any) addr:0x020d7c6c
-data_ov007_020d7c98 kind:data(any) addr:0x020d7c98
+gMeshMaterialTextureIds kind:data(any) addr:0x020d7c98
 gMeshWaveTemplate kind:data(any) addr:0x020d7c9c
 gMeshTemplate kind:data(any) addr:0x020d7cb0
 gMeshSwingTemplate kind:data(any) addr:0x020d7cc8

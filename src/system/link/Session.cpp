@@ -12,6 +12,7 @@
 #include "GX.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/g2.h"
+#include "sound_data.h"
 
 extern "C" {
 
@@ -24,7 +25,7 @@ u8 gSessionPlayerCount;
 u8 gSessionAbortRequested;
 u8 gSessionDisconnectBits;
 u8 gSessionSlotPresent[4];
-int data_0209fc60;
+int sSessionUnusedWord;
 s8 gSessionSlotRank[4];
 int gSessionState;
 
@@ -33,11 +34,11 @@ extern u8 gSoftResetDisabled;
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern void *sConnectionErrorChars[];
-extern void *data_020927c4[];
-extern void *data_020927d8[];
+extern void *sConnectionErrorScreens[];
+extern void *sConnectionLostScreens[];
 extern u8 sConnectionErrorPalette;
 extern u8 gSessionActive;
-extern int data_0209277c;
+extern int gSessionUnusedFlag;
 extern u8 gLinkStarted;
 extern u8 gSoundInitialized;
 extern u8 gLinkedPlayerCount;
@@ -231,7 +232,7 @@ void Session_Start(int arg) {
         gSessionState = 1;
     else
         gSessionState = 3;
-    data_0209fc60 = 0;
+    sSessionUnusedWord = 0;
     gSessionAbortRequested = 0;
     gSoftResetDisabled = 1;
 }
@@ -372,10 +373,10 @@ extern "C" void Session_EndOnError(void) {
         return;
     Link_SetMode(0);
     ShowConnectionErrorScreen();
-    data_0209277c = 0;
+    gSessionUnusedFlag = 0;
     TurnScreensBackOn();
     if (gLinkStarted != 0 && gSoundInitialized != 0) {
-        Sound_PlayBank2_2D(0x123);
+        Sound_PlayBank2_2D(NCS_SE_BTL_CONNECT_ERROR);
         Sound::StopLoadedMusic_Layer1(4);
         Sound_Update();
     }
@@ -429,9 +430,9 @@ void ShowConnectionErrorScreen(void) {
     GXS_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
 
     if (gSessionDisconnectBits & 0x30) {
-        p = data_020927d8[GetLanguageIndexVS()];
+        p = sConnectionLostScreens[GetLanguageIndexVS()];
     } else {
-        p = data_020927c4[GetLanguageIndexVS()];
+        p = sConnectionErrorScreens[GetLanguageIndexVS()];
     }
     DecompressLZ16(p, G2_GetBG1ScrPtr());
     DecompressLZ16(p, G2S_GetBG1ScrPtr());

@@ -156,5 +156,5 @@ EwmIceFileTable sEwmIceBlockFiles = {
 };
 
 extern "C" {
-u32 data_ov056_02113428[6];
+u32 sEwmIceBlockBssTail[6];
 }

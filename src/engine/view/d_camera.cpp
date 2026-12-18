@@ -58,6 +58,8 @@
 #include "nitro/gx/g3_util.h"
 #include "nitro/gx/g3imm_cmd.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* Defined at the bottom of this file; every use here only takes the address. */
 extern dCamera_c::State sCameraDefaultState;
@@ -88,23 +90,23 @@ extern Vector3 sSnapPosOffset;
 extern Vector3 sPlaceBehindPosOffset;
 extern Vector3 sLookAtOffset;
 struct CamMode;
-extern struct CamMode data_02086ff4;
-extern struct CamMode data_02087094;
-extern struct CamMode data_0208706c;
+extern struct CamMode sCameraModeWaterSurface;
+extern struct CamMode sCameraModeClimbLow;
+extern struct CamMode sCameraModeFloat;
 extern struct CamMode sCameraModeDefault;
-extern int data_02087184;
-extern int data_020871fc;
-extern int data_02087224;
-extern int data_02087274;
-extern int data_02087314;
+extern int sCameraModeForArea6;
+extern int sCameraModeForAreaA;
+extern int sCameraModeForAreaB;
+extern int sCameraModeFrameTarget;
+extern int sCameraModeForArea2;
 extern struct CamMode sCameraModeHold;
-extern struct CamMode data_020871ac;
-extern struct CamMode data_020871d4;
+extern struct CamMode sCameraModeRadial;
+extern struct CamMode sCameraModeRadialFar;
 extern struct CamMode sCameraModeSpiralStairs;
 extern struct CamMode sCameraMode8Directions;
 extern struct CamMode sCameraModeFixed;
 extern struct CamMode sCameraModeParallelTracking;
-extern u8 data_0208738c;
+extern u8 sCameraModeInsideCannon;
 extern s8 gNextSublevel;
 extern s32 gDebugSettings[];
 extern u8 gNumViewObjs;
@@ -118,13 +120,13 @@ extern daPly_c *gPlayers[];
 extern dClipper gClipper;
 extern s32 gRunningKuppaScript;
 extern Matrix4x3 gScratchMtx;
-extern struct OamAttr data_ov002_0210c3b0;
+extern struct OamAttr sCannonReticleSprite;
 extern OamAttr *gCameraTurnArrows[2];
 
 extern "C" {
 /* Siblings below UpdateFollowLookAt (defined at the end of the file). */
 extern int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target);
-extern s32 Math_Function_0203b14c(s32 *p, s32 tgt, s32 rate, s32 lim, s32 step);
+extern s32 ApproachAsymptoticMinStep(s32 *p, s32 tgt, s32 rate, s32 lim, s32 step);
 }
 
 extern int StartWithFarCamera();
@@ -172,6 +174,10 @@ typedef struct Entry3 {
     int a, b, c;
 } Entry3; /* sFixedCameraLimits: max distance, max distance with mFlags 0xc00, fraction */
 extern Entry3 sFixedCameraLimits[];
+/* The largest and smallest fx32 distances, 32768.0 and -32768.0: a mode record
+   field that is never reached. */
+#define CAM_DIST_UNLIMITED 0x07ffffff
+#define CAM_DIST_NONE ((s32)0xf8000000)
 /* The 0x28-byte mode record dCamera_c::mMode and mAreaMode point at, entry N
    of the table (SetMode). UpdateDefaultCamera calls it CamMode.
    Only the fields this file reads are named. */
@@ -209,69 +215,69 @@ typedef struct CamMode {
     u16 flags; /* 0x26 */
 } CamMode;
 CamMode sCameraModes[32] = {
-    {0x00000000, 0x07ffffff, 0xfffff0f7, 0x00000f09, 0x00060000, 0x00000000, 0x07ffffff, 0x000dfe60,
+    {0x00000000, CAM_DIST_UNLIMITED, 0xfffff0f7, 0x00000f09, 0x00060000, 0x00000000, CAM_DIST_UNLIMITED, 0x000dfe60,
      0x00131d00, 0x105b, 0x00a2},
-    {0x00000000, 0x07ffffff, 0x00000fc2, 0x00000400, 0x00094780, 0x0001b4e0, 0x07ffffff, 0x000dfe60,
+    {0x00000000, CAM_DIST_UNLIMITED, 0x00000fc2, 0x00000400, 0x00094780, 0x0001b4e0, CAM_DIST_UNLIMITED, 0x000dfe60,
      0x00131d00, 0x105b, 0x00a2},
-    {0x00000000, 0x000aec00, 0x00000f21, 0x00000f21, 0x00024780, 0x0001b4e0, 0x07ffffff, 0x00130000,
+    {0x00000000, 0x000aec00, 0x00000f21, 0x00000f21, 0x00024780, 0x0001b4e0, CAM_DIST_UNLIMITED, 0x00130000,
      0x00150000, 0x105b, 0x00a6},
-    {0xf8000000, 0x000aec00, 0x0000083e, 0x0000083e, 0x00002000, 0x00000000, 0x00000000, 0x00130000,
+    {CAM_DIST_NONE, 0x000aec00, 0x0000083e, 0x0000083e, 0x00002000, 0x00000000, 0x00000000, 0x00130000,
      0x00150000, 0x105b, 0x0006},
-    {0xf8000000, 0x000aec00, 0xfffffc21, 0x00000a49, 0x00002000, 0x00000000, 0x07ffffff, 0x00150000,
+    {CAM_DIST_NONE, 0x000aec00, 0xfffffc21, 0x00000a49, 0x00002000, 0x00000000, CAM_DIST_UNLIMITED, 0x00150000,
      0x00170000, 0x105b, 0x008e},
-    {0x07ffffff, 0x000aec00, 0xfffff5b7, 0x00000000, 0x00000000, 0xfffa8a00, 0x07ffffff, 0x00130000,
+    {CAM_DIST_UNLIMITED, 0x000aec00, 0xfffff5b7, 0x00000000, 0x00000000, 0xfffa8a00, CAM_DIST_UNLIMITED, 0x00130000,
      0x001c0000, 0x105b, 0x01e2},
-    {0x00000000, 0x07ffffff, 0x00000000, 0x00000800, 0x00024780, 0x0001b4e0, 0x07ffffff, 0x00000000,
+    {0x00000000, CAM_DIST_UNLIMITED, 0x00000000, 0x00000800, 0x00024780, 0x0001b4e0, CAM_DIST_UNLIMITED, 0x00000000,
      0x00131d00, 0x11c7, 0x00a6},
-    {0x07ffffff, 0x000aec00, 0x00000000, 0x00000000, 0x00000000, 0xfffa8a00, 0x07ffffff, 0x00130000,
+    {CAM_DIST_UNLIMITED, 0x000aec00, 0x00000000, 0x00000000, 0x00000000, 0xfffa8a00, CAM_DIST_UNLIMITED, 0x00130000,
      0x00160000, 0x105b, 0x0162},
-    {0x07ffffff, 0x000aec00, 0x00000000, 0x00000000, 0x00094780, 0x00057600, 0x07ffffff, 0x00130000,
+    {CAM_DIST_UNLIMITED, 0x000aec00, 0x00000000, 0x00000000, 0x00094780, 0x00057600, CAM_DIST_UNLIMITED, 0x00130000,
      0x00160000, 0x105b, 0x0162},
-    {0x00000000, 0x07ffffff, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
+    {0x00000000, CAM_DIST_UNLIMITED, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
      0xffece300, 0x105b, 0x0021},
     {0x00000000, 0x000aec00, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x001a},
-    {0xf8000000, 0x000aec00, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x001a},
-    {0x00000000, 0x07ffffff, 0x00000354, 0x00000800, 0x00094780, 0x0005b4e0, 0x00000000, 0x0013fe60,
+    {0x00000000, CAM_DIST_UNLIMITED, 0x00000354, 0x00000800, 0x00094780, 0x0005b4e0, 0x00000000, 0x0013fe60,
      0x00161d00, 0x105b, 0x001a},
-    {0x00000000, 0x07ffffff, 0x00000600, 0x00000700, 0x00094780, 0x00070000, 0x00000000, 0x0016fe5f,
+    {0x00000000, CAM_DIST_UNLIMITED, 0x00000600, 0x00000700, 0x00094780, 0x00070000, 0x00000000, 0x0016fe5f,
      0x0019ff62, 0x105b, 0x0012},
-    {0x07ffffff, 0x000aec00, 0x00000354, 0x00000800, 0x00094780, 0x0003b4e0, 0x00000000, 0x000ffe60,
+    {CAM_DIST_UNLIMITED, 0x000aec00, 0x00000354, 0x00000800, 0x00094780, 0x0003b4e0, 0x00000000, 0x000ffe60,
      0x00151d00, 0x105b, 0x011a},
-    {0x07ffffff, 0x00050000, 0xfffffcf2, 0x0000030e, 0x00050000, 0x00002000, 0x00000000, 0x00070000,
+    {CAM_DIST_UNLIMITED, 0x00050000, 0xfffffcf2, 0x0000030e, 0x00050000, 0x00002000, 0x00000000, 0x00070000,
      0x00080000, 0x105b, 0x0112},
-    {0x00000000, 0x07ffffff, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000afe60,
+    {0x00000000, CAM_DIST_UNLIMITED, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000afe60,
      0x00101d00, 0x127d, 0x0012},
-    {0xf8000000, 0x000aec00, 0x00000800, 0x00000800, 0x00000000, 0x00000000, 0x00000000, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0x00000800, 0x00000800, 0x00000000, 0x00000000, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0012},
     {0x00000000, 0x00000000, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0021},
-    {0xf8000000, 0xf8000000, 0x000002c7, 0x000002c7, 0x000b4780, 0x00000000, 0x00000000, 0xf8000000,
+    {CAM_DIST_NONE, CAM_DIST_NONE, 0x000002c7, 0x000002c7, 0x000b4780, 0x00000000, 0x00000000, CAM_DIST_NONE,
      0x00100000, 0x105b, 0x0061},
-    {0xf8000000, 0xf8000000, 0x000002c7, 0x000002c7, 0x000b4780, 0x00000000, 0x00000000, 0xf8000000,
+    {CAM_DIST_NONE, CAM_DIST_NONE, 0x000002c7, 0x000002c7, 0x000b4780, 0x00000000, 0x00000000, CAM_DIST_NONE,
      0x000c0000, 0x105b, 0x0061},
     {0x00000000, 0x000aec00, 0x00000a49, 0x00000a49, 0x00094780, 0x0001b4e0, 0x00000000, 0x00160000,
      0x00180000, 0x105b, 0x001a},
-    {0x00000000, 0x07ffffff, 0x00000400, 0x00000400, 0x00094780, 0x00090000, 0x00000000, 0x00160000,
+    {0x00000000, CAM_DIST_UNLIMITED, 0x00000400, 0x00000400, 0x00094780, 0x00090000, 0x00000000, 0x00160000,
      0x00180000, 0x105b, 0x0012},
-    {0xf8000000, 0xf8000000, 0x00000000, 0x00000000, 0x000a0000, 0x00000000, 0x07ffffff, 0x00100000,
+    {CAM_DIST_NONE, CAM_DIST_NONE, 0x00000000, 0x00000000, 0x000a0000, 0x00000000, CAM_DIST_UNLIMITED, 0x00100000,
      0x00120000, 0x105b, 0x0061},
     {0x00000000, 0x00000000, 0xfffff800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0061},
-    {0xf8000000, 0x000aec00, 0x00000800, 0x00000800, 0x00094780, 0x0001b4e0, 0x07ffffff, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0x00000800, 0x00000800, 0x00094780, 0x0001b4e0, CAM_DIST_UNLIMITED, 0x000dfe60,
      0x00131d00, 0x105b, 0x0061},
-    {0xf8000000, 0x000aec00, 0xfffff800, 0x00000800, 0x00080000, 0x00030000, 0x00000000, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0xfffff800, 0x00000800, 0x00080000, 0x00030000, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0011},
-    {0xf8000000, 0x000aec00, 0xfffff800, 0x00000800, 0x00080000, 0x00000000, 0x00000000, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0xfffff800, 0x00000800, 0x00080000, 0x00000000, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0011},
-    {0xf8000000, 0x000aec00, 0xfffff800, 0x00000800, 0x00080000, 0x00000000, 0x00000000, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0xfffff800, 0x00000800, 0x00080000, 0x00000000, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0011},
-    {0xf8000000, 0x000aec00, 0x00000800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
+    {CAM_DIST_NONE, 0x000aec00, 0x00000800, 0x00000800, 0x00094780, 0x0001b4e0, 0x00000000, 0x000dfe60,
      0x00131d00, 0x105b, 0x0021},
-    {0xf8000000, 0x000aec00, 0x00000000, 0x00000100, 0x00078000, 0x00000000, 0x00000000, 0x00080000,
+    {CAM_DIST_NONE, 0x000aec00, 0x00000000, 0x00000100, 0x00078000, 0x00000000, 0x00000000, 0x00080000,
      0x000c0000, 0x105b, 0x0021},
-    {0xf8000000, 0xf8000000, 0x000002c7, 0x000002c7, 0x0007d000, 0x00000000, 0x00000000, 0xf8000000,
+    {CAM_DIST_NONE, CAM_DIST_NONE, 0x000002c7, 0x000002c7, 0x0007d000, 0x00000000, 0x00000000, CAM_DIST_NONE,
      0x00100000, 0x105b, 0x0061},
 };
 /* GetViewObj record. type 2 gives the camera a yaw (angleY); p1 is a
@@ -316,7 +322,7 @@ enum {
     CAM_MIN_ABOVE_TARGET = 0x25bc8, /* pos never sits lower than this over the floor it follows */
     CAM_FRAMING_DIST = 0xdfe60,     /* follow distance while an actor is being framed */
     CAM_LOOK_PITCH_MAX = 0x1c00,    /* angle units: the look-around pitch limit either way */
-    CAM_NO_STEP_LIMIT = 0x7fffffff  /* Math_Function_0203b0fc's step cap, when there is none */
+    CAM_NO_STEP_LIMIT = 0x7fffffff  /* ApproachAsymptotic's step cap, when there is none */
 };
 /* The controller-record bits the camera reads: the two turn buttons and the
    one that swings the camera round behind the player. */
@@ -396,12 +402,12 @@ static inline int IsPlayer(dActor_c *actor) {
 }
 
 static inline int IsSnowWeatherLevel() {
-    return gCurrentSublevel == 0xa || gCurrentSublevel == 0x13;
+    return gCurrentSublevel == SUBLEVEL_SNOW_MT || gCurrentSublevel == SUBLEVEL_SNOW_LAND;
 }
 
 static inline int IsRainWeatherLevel() {
-    return gCurrentSublevel == 0x8 || gCurrentSublevel == 0x12 || gCurrentSublevel == 0x15 ||
-           gCurrentSublevel == 0x1e;
+    return gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE || gCurrentSublevel == SUBLEVEL_WATER_LAND || gCurrentSublevel == SUBLEVEL_WATER_CITY ||
+           gCurrentSublevel == SUBLEVEL_SUISOU;
 }
 
 /* Per-frame update: remember last frame's eye and target, run the camera state
@@ -435,9 +441,9 @@ int dCamera_c::Behavior()
         !(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING)) {
         if (!IsKuppaScriptRunning()) {
             if (mFlags & CAM_FLAG_FOV_BLEND)
-                Math_Function_0203b0fc(&mFovBlend, 0x1000, 0x88, CAM_NO_STEP_LIMIT);
+                ApproachAsymptotic(&mFovBlend, 0x1000, 0x88, CAM_NO_STEP_LIMIT);
             else
-                Math_Function_0203b0fc(&mFovBlend, 0, 0x88, CAM_NO_STEP_LIMIT);
+                ApproachAsymptotic(&mFovBlend, 0, 0x88, CAM_NO_STEP_LIMIT);
             UpdateState();
             if (mShakeY != 0) {
                 ApproachLinear(mShakeY, 0, 0x1000);
@@ -459,7 +465,7 @@ int dCamera_c::Behavior()
             weather = 0x112;
         else if (IsRainWeatherLevel())
             weather = 0xbc;
-        else if (gCurrentSublevel == 0x31)
+        else if (gCurrentSublevel == SUBLEVEL_EX_WARIO)
             weather = 0x86;
         else
             weather = -1;
@@ -541,8 +547,8 @@ int dCamera_c::Render()
     if (!IsKuppaScriptRunning()) {
         s32 flags = mFlags;
         if (!(flags & CAM_FLAG_SCRIPT_HOLD)) {
-            if ((u8 *)mMode == &data_0208738c) {
-                OAM::Render(0, &data_ov002_0210c3b0, 0x80, 0x60, -1, -1, 0x1000, 0x1000, 0, -1);
+            if ((u8 *)mMode == &sCameraModeInsideCannon) {
+                OAM::Render(0, &sCannonReticleSprite, 0x80, 0x60, -1, -1, 0x1000, 0x1000, 0, -1);
                 G2_SetBlendAlpha(0x10, 0x2f, 0xc, 6);
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {
@@ -586,7 +592,7 @@ int dCamera_c::Render()
     G3_ViewPort(mViewport[0], mViewport[1], mViewport[2], mViewport[3]);
 
     s32 scaleW;
-    if (gCurrentSublevel == 0x28) {
+    if (gCurrentSublevel == SUBLEVEL_KOOPA3_BOSS) {
         scaleW = 0x10;
     } else {
         scaleW = gDebugSettings[0x44 / 4];
@@ -635,7 +641,7 @@ void dCamera_c::SetFovAngle(short arg) {
     int idx = (u16)arg >> 4;
     mInvSinFov = FX_Inv(FX_SinIdx(idx));
     mInvCosFov = FX_Inv(FX_CosIdx(idx));
-    gClipper.Func_020156DC(mAspect, arg, mNear, mFar);
+    gClipper.SetProjection(mAspect, arg, mNear, mFar);
 }
 
 /* Shake from a point (landings, bonks, ground pounds, boss steps): if the
@@ -933,7 +939,7 @@ int dCamera_c::ZoomOut(unsigned int playerID) {
             return 0;
         }
         mFlags |= CAM_FLAG_ZOOMED_OUT;
-        Sound_PlayBank2_2D(7);
+        Sound_PlayBank2_2D(NCS_SE_SYS_ZOOM_OUT);
     }
     return 1;
 }
@@ -942,7 +948,7 @@ int dCamera_c::ZoomOut(unsigned int playerID) {
 void dCamera_c::ZoomIn(unsigned char playerID) {
     if (playerID == gLocalPlayerId) {
         mFlags &= ~CAM_FLAG_ZOOMED_OUT;
-        Sound_PlayBank2_2D(6);
+        Sound_PlayBank2_2D(NCS_SE_SYS_ZOOM_IN);
     }
 }
 
@@ -1212,7 +1218,7 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
         player = target;
     }
 
-    if (player != 0 && gCurrentSublevel != 0x1c) {
+    if (player != 0 && gCurrentSublevel != SUBLEVEL_RAINBOW_CRUISE) {
         areaType = player->mFloorCameraBehavior & 0xff;
         viewId = player->mFloorViewID & 0xff;
         floorY = groundY;
@@ -1249,7 +1255,7 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
         if (viewId != 0x3f)
             *outView = GetViewObj(viewId);
         if (ChooseModeForAreaType(areaType, *outView, pos, outMode, outFramed) == 0) {
-            if ((u32)mMode <= (u32)&data_02086ff4 || *outMode == &data_02087274) {
+            if ((u32)mMode <= (u32)&sCameraModeWaterSurface || *outMode == &sCameraModeFrameTarget) {
                 if (*outView != 0 && ((CamViewObj *)*outView)->type == 6)
                     *outMode = &sCameraModeParallelTracking;
             }
@@ -1266,19 +1272,19 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
                 *outMode = &sCameraModeParallelTracking;
             } else if ((mMode->flags & 4) == 0) {
                 if (type == 0) {
-                    if (*outMode == &data_02087274 && gCurrentSublevel == 0x2d) {
+                    if (*outMode == &sCameraModeFrameTarget && gCurrentSublevel == SUBLEVEL_EX_MARIO) {
                         mLookTargetPos = mTargetPos;
                     }
-                    *outMode = &data_020871ac;
+                    *outMode = &sCameraModeRadial;
                 } else if (type == 1) {
-                    *outMode = &data_020871d4;
+                    *outMode = &sCameraModeRadialFar;
                 } else if (type == 5) {
                     *outMode = &sCameraModeSpiralStairs;
                 }
             }
             mFlags &= ~CAM_FLAG_HOLD_MODE;
         }
-        if (*outMode != &data_02087094)
+        if (*outMode != &sCameraModeClimbLow)
             mAreaMode = (CamMode *)*outMode;
         if (*outMode != &sCameraMode8Directions) {
             if (*outView != 0 && ((CamViewObj *)*outView)->type != 2)
@@ -1338,27 +1344,27 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
             VEC_Add(&mLookTargetPos, pos, &mLookTargetPos);
             Vec3_AsrInPlace(&mLookTargetPos, 1);
         }
-        *outMode = &data_02087274;
+        *outMode = &sCameraModeFrameTarget;
         return inLevel2d;
     }
 
     if (modeFlags & 4)
-        return mode != &data_0208706c;
+        return mode != &sCameraModeFloat;
     if (mode == &sCameraModeDefault) {
         if (locked)
             *outMode = &sCameraModeHold;
         else if (areaType == 8)
             *outMode = &sCameraModeDefault;
         else if (areaType == 6)
-            *outMode = &data_02087184;
+            *outMode = &sCameraModeForArea6;
         else if (areaType == 0xa)
-            *outMode = &data_020871fc;
+            *outMode = &sCameraModeForAreaA;
         else if (areaType == 0xb)
-            *outMode = &data_02087224;
+            *outMode = &sCameraModeForAreaB;
         else if (areaType == 9)
             *outMode = &sCameraMode8Directions;
         else if (areaType == 2)
-            *outMode = &data_02087314;
+            *outMode = &sCameraModeForArea2;
     }
     return 1;
 }
@@ -1440,7 +1446,7 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
             int left = horzDist;
             int frac;
             if (horzDist != 0) {
-                Math_Function_0203b14c(&left, 0, 0x100, FX_MUL(speed, 0x600), 0x1000);
+                ApproachAsymptoticMinStep(&left, 0, 0x100, FX_MUL(speed, 0x600), 0x1000);
                 frac = FX_Div(left, horzDist);
                 mLookAtOffset.x = goal.x - FX_MUL(delta.x, frac);
                 mLookAtOffset.z = goal.z - FX_MUL(delta.z, frac);
@@ -1537,9 +1543,9 @@ extern Vector3 sGrandStarStartLookAtOffset;
 extern Vector3 sGrandStarFlyLookAtGoal;
 extern int sPauseViewBoundsBombHei[4];
 extern int sPauseViewBoundsWaterCity[4];
-extern struct CamMode data_020870e4;
-extern struct CamMode data_0208710c;
-extern struct CamMode data_0208724c;
+extern struct CamMode sCameraModeClimb;
+extern struct CamMode sCameraModeHeadstand;
+extern struct CamMode sCameraModeSlide;
 extern struct CamMode sCameraModeZoom;
 extern struct CamMode sCameraModeGrabBowserTailTurn;
 extern "C" void Vec3fSetDistAndAngle(Vector3 *res, const Vector3 *trans, int mag, short ang,
@@ -1569,7 +1575,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
 
     if (behindHeld != 0 || mRecentering != 0) {
         if (gControllerInputs[gActivePlayerSlot].pressed & CAM_BUTTON_BEHIND) {
-            Sound_PlayBank2_2D(0x1a);
+            Sound_PlayBank2_2D(NCS_SE_SYS_CAMERA_CHANGE);
         }
         if (behindHeld != 0) {
             mBehindAngleY = (mTargetPlayer->mAngle.y + 0x8000);
@@ -1638,7 +1644,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
     if (mFlags & CAM_FLAG_SNAP_POS) {
         pos = vout;
     }
-    Math_Function_0203b14c(&pos.y, vout.y, 0x300, 0x18000, 0x100);
+    ApproachAsymptoticMinStep(&pos.y, vout.y, 0x300, 0x18000, 0x100);
     vout.y = pos.y;
     if (ApproachLinear(pos, vout, behindHeld != 0 ? 0xc0000 : 0x40000) != 0 && behindHeld == 0) {
         mFlags &= ~CAM_FLAG_TURNING;
@@ -1646,7 +1652,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
     mAngleY = mEasedAngleY;
 }
 
-/* The orbit for modes data_020871ac and data_020871d4, the radial camera of
+/* The orbit for modes sCameraModeRadial and sCameraModeRadialFar, the radial camera of
    Super Mario 64's update_radial_camera and radial_camera_move, which turn
    around the area's centre point: ease mAngleY, at a rate scaled by how far
    the player moved this frame, toward the yaw from the view object (the
@@ -1689,7 +1695,7 @@ void dCamera_c::UpdateRadialCamera(CamViewObj *obj, int speed) {
             step = 0x2000;
         } else {
             step = 0;
-            rate = (gCurrentSublevel == 0x2d) ? 0x12 : 0xf;
+            rate = (gCurrentSublevel == SUBLEVEL_EX_MARIO) ? 0x12 : 0xf;
         }
     } else {
         step = 0x6800;
@@ -1993,7 +1999,7 @@ void dCamera_c::UpdateParallelTrackingCamera(CamViewObj *obj, int floorY) {
         pullFactor = path.GetPullFactor() << 4;
     }
 
-    if (gCurrentSublevel == 0x2f) {
+    if (gCurrentSublevel == SUBLEVEL_EX_LUIGI) {
         projSide = projSide - FX_MUL(mFocusDist, 0x5000);
         if (projSide < 0) {
             targetPos.y -= FX_MUL(projSide, 0x400);
@@ -2080,7 +2086,7 @@ void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
     }
 
     *out = 0xe38;
-    gClipper.Func_020156DC(mAspect, *out, mNear, mFar);
+    gClipper.SetProjection(mAspect, *out, mNear, mFar);
     mFlags &= ~CAM_FLAG_UNDERWATER;
 }
 
@@ -2143,7 +2149,7 @@ static inline s32 LimitMidpointCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 c
  * so the near limit reuses the mode-flags local and the far limit reuses the
  * rate/near-distance local; that reuse is what places them in fp and sl. */
 s32 dCamera_c::UpdateDefaultCamera() {
-    /* Last frame's turn buttons (turnInput at the bottom): Sound_PlayBank2_2D(0xe) fires
+    /* Last frame's turn buttons (turnInput at the bottom): Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER) fires
        only on the frame they go from released to held. */
     static s32 sPrevTurnInput;
     s32 lookAtGroundY;
@@ -2195,7 +2201,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
             r4 = 0x1000;
             VEC_Subtract(&mLookTargetPos, &mTargetPos, &mLookTargetPos);
         }
-        Math_Function_0203b14c(&mFocusBlend, r4, 0x100, 0x80, 0x10);
+        ApproachAsymptoticMinStep(&mFocusBlend, r4, 0x100, 0x80, 0x10);
 
         fp = mode->flags;
         r4 = mode->minDist;
@@ -2312,7 +2318,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                         Vector3 midAbove;
                         if (turnInput != 0) {
                             if (turnInput & CAM_BUTTON_BEHIND)
-                                Sound_PlayBank2_2D(0x1a);
+                                Sound_PlayBank2_2D(NCS_SE_SYS_CAMERA_CHANGE);
                             mTurningToTarget = 0;
                         } else {
                             if (mTurningToTarget == 0) {
@@ -2354,10 +2360,10 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                     mTurningToTarget = 0;
                             } else {
                                 m = mode;
-                                if (m == &data_020871ac || m == &data_020871d4) {
+                                if (m == &sCameraModeRadial || m == &sCameraModeRadialFar) {
                                     UpdateRadialCamera(view, r7);
                                 } else if (framing == 0) {
-                                    if (m == &data_0208724c)
+                                    if (m == &sCameraModeSlide)
                                         t0 = mTargetPlayer->mPrevAngle.y;
                                     else
                                         t0 = mTargetPlayer->mAngle.y;
@@ -2390,10 +2396,10 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                     offset.x = FX_MUL(offset.x, t0);
                                     offset.z = FX_MUL(offset.z, t0);
                                 }
-                                Math_Function_0203b14c(&dist, r4, 0x400, r7 + 0x20000, 0x100);
+                                ApproachAsymptoticMinStep(&dist, r4, 0x400, r7 + 0x20000, 0x100);
                                 Vec3_MulScalarInPlace(&offset, FX_Div(dist, prevDist));
                             } else if (dist < fp) {
-                                Math_Function_0203b14c(&dist, fp, 0x400, r7 + 0x20000, 0x100);
+                                ApproachAsymptoticMinStep(&dist, fp, 0x400, r7 + 0x20000, 0x100);
                                 {
                                     s64 distanceSq = dist;
                                     distanceSq *= dist;
@@ -2413,7 +2419,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                             Vec3_RotateYAndTranslate(&pos, &lookAt, mAngleY, &offset);
                         } else {
                             if (sb > r4) {
-                                Math_Function_0203b14c(&dist, r4, 0x400, r7 + 0x20000, 0x100);
+                                ApproachAsymptoticMinStep(&dist, r4, 0x400, r7 + 0x20000, 0x100);
                                 Vec3_MulScalarInPlace(&offset, FX_Div(dist, sb));
                                 MoveCameraPosition(this, offset);
                             }
@@ -2444,7 +2450,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                         if (mode > sCameraModes)
                             ground.StartDetectingWater();
                         sb = (ground.DetectClsn() != 0) ? ground.clsnY : y;
-                        if (mode == &data_02086ff4) {
+                        if (mode == &sCameraModeWaterSurface) {
                             if (sb < gWaterHeight)
                                 sb = gWaterHeight;
                             goalY = sb + 0x64000;
@@ -2464,7 +2470,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                             maxRise = mode->maxRiseSlope;
                             ApplyRiseSlopeFlags(&minRise, &maxRise);
                             offset.y = goalY - lookAt.y;
-                            if (mode == &data_0208706c && targetMove.y < 0)
+                            if (mode == &sCameraModeFloat && targetMove.y < 0)
                                 t0 = 0xa49;
                             else
                                 t0 = minRise;
@@ -2474,7 +2480,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                 goalY = lookAt.y + r6;
                             else if (offset.y > t0)
                                 goalY = lookAt.y + t0;
-                            if (gCurrentSublevel == 0x26) {
+                            if (gCurrentSublevel == SUBLEVEL_KOOPA2_BOSS) {
                                 if (pos.y < sb + CAM_MIN_ABOVE_TARGET)
                                     pos.y = sb + CAM_MIN_ABOVE_TARGET;
                             }
@@ -2483,14 +2489,14 @@ s32 dCamera_c::UpdateDefaultCamera() {
                             if (sb + CAM_MIN_ABOVE_TARGET > (s32)0x80000000)
                                 minY = sb + CAM_MIN_ABOVE_TARGET;
                         }
-                        if (mode != &data_02087094 && mode != &data_020870e4 &&
-                            mode != &data_0208710c) {
+                        if (mode != &sCameraModeClimbLow && mode != &sCameraModeClimb &&
+                            mode != &sCameraModeHeadstand) {
                             if ((s32)goalY < minY)
                                 goalY = minY;
                             else if ((s32)goalY > ceil)
                                 goalY = ceil;
                         }
-                        Math_Function_0203b14c(&pos.y, goalY, 0x300, 0x14000, 0x100);
+                        ApproachAsymptoticMinStep(&pos.y, goalY, 0x300, 0x14000, 0x100);
                         mAngleY = Vec3_HorzAngle(&lookAt, &pos);
                     }
                 }
@@ -2498,12 +2504,12 @@ s32 dCamera_c::UpdateDefaultCamera() {
         }
         if (turnInput != 0) {
             if (sPrevTurnInput == 0)
-                Sound_PlayBank2_2D(0xe);
+                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             sPrevTurnInput = turnInput;
         } else {
             sPrevTurnInput = 0;
             if (mFlags & CAM_FLAG_TURNING) {
-                mTurnSound = Sound_PlayIfNotActive(mTurnSound, 2, 0x43, 0);
+                mTurnSound = Sound_PlayIfNotActive(mTurnSound, NCS_SEQARC_SYSTEM, NCS_SE_SYS_CAMERA_LV, 0);
             }
         }
     }
@@ -2788,7 +2794,7 @@ int dCamera_c::InsideCannonState_Main() {
             this->mAngleX = angle;
         }
         if (this->mTargetAngleY != prevTargetYaw || this->mAngleX != prevPitch) {
-            this->mTurnSound = Sound_PlayIfNotActive(this->mTurnSound, 3, 0x181, 0);
+            this->mTurnSound = Sound_PlayIfNotActive(this->mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_THO_AIM, 0);
         }
     }
 
@@ -2907,7 +2913,7 @@ int dCamera_c::IsTargetNearStarMarker() {
 }
 
 /* Ease out toward target: shrink the distance from target to out with
-   Math_Function_0203b14c and rebuild out along the same line. Returns 1 on
+   ApproachAsymptoticMinStep and rebuild out along the same line. Returns 1 on
    arrival. */
 int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target) {
     struct Vector3 offset;
@@ -2919,7 +2925,7 @@ int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target) {
     if (len == 0)
         return 1;
     remaining = len;
-    arrived = Math_Function_0203b14c(&remaining, 0, 0x200, 0x40000, 0x8000);
+    arrived = ApproachAsymptoticMinStep(&remaining, 0, 0x200, 0x40000, 0x8000);
     Vec3_MulScalarInPlace(&offset, FX_Div(remaining, len));
     {
         struct Vector3 res;
@@ -2957,7 +2963,7 @@ int dCamera_c::ApproachDist(int dist) {
     int r;
     Vec3_Sub(&v, &pos, &lookAt);
     len = VEC_Mag(&v);
-    r = Math_Function_0203b14c(&len, dist, 0x300, 0x60000, 0x200);
+    r = ApproachAsymptoticMinStep(&len, dist, 0x300, 0x60000, 0x200);
     SetVec(v, 0, 0, len);
     Matrix4x3_FromTranslation(&gScratchMtx, lookAt.x, lookAt.y, lookAt.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
@@ -3308,7 +3314,7 @@ int dCamera_c::ClampLookAtAboveScriptPlayer(u8 *data, int first) {
     diff = a->mPos.y - a->mGroundY;
     val = FX_MUL(diff, 0x1199);
     target = a->mGroundY + 0x50000 + val;
-    Math_Function_0203b0fc(&this->savedLookAt.y, target, 0xa3, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&this->savedLookAt.y, target, 0xa3, CAM_NO_STEP_LIMIT);
     if (this->lookAt.y < this->savedLookAt.y)
         this->lookAt.y = this->savedLookAt.y;
     return 1;
@@ -3340,9 +3346,9 @@ int dCamera_c::ApproachHeightsAboveDemoActor() {
     dActor_c *actor = KuppaScript::FindDemoActor(0x13);
     Vector3 *pos = &actor->mPos;
     int v1 = pos->y;
-    Math_Function_0203b0fc(&this->pos.y, v1 + 0x23000, 0x51, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&this->pos.y, v1 + 0x23000, 0x51, CAM_NO_STEP_LIMIT);
     int v2 = pos->y;
-    Math_Function_0203b0fc(&this->lookAt.y, v2 + 0x7d000, 0x266, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&this->lookAt.y, v2 + 0x7d000, 0x266, CAM_NO_STEP_LIMIT);
     return 1;
 }
 
@@ -3375,7 +3381,7 @@ int dCamera_c::FollowPathsAboveDemoActor() {
     y = this->pos.y;
     this->MoveAlongPaths();
     obj = KuppaScript::FindDemoActor(0x13);
-    Math_Function_0203b0fc(&y, this->pos.y + obj->mPos.y, 0x11e, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&y, this->pos.y + obj->mPos.y, 0x11e, CAM_NO_STEP_LIMIT);
     this->pos.y = y;
     return 1;
 }
@@ -3397,9 +3403,9 @@ int dCamera_c::ApproachScriptParam(u8 *data) {
 /* Ease each axis of cur toward goal by its own rate (Super Mario 64's
    approach_vec3f_asymptotic). */
 static inline void ApproachVecAsymptotic(Vector3 &cur, const Vector3 &goal, const Vector3 &rate) {
-    Math_Function_0203b0fc(&cur.x, goal.x, rate.x, CAM_NO_STEP_LIMIT);
-    Math_Function_0203b0fc(&cur.y, goal.y, rate.y, CAM_NO_STEP_LIMIT);
-    Math_Function_0203b0fc(&cur.z, goal.z, rate.z, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&cur.x, goal.x, rate.x, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&cur.y, goal.y, rate.y, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&cur.z, goal.z, rate.z, CAM_NO_STEP_LIMIT);
 }
 
 /* Script op: step each lookAt axis toward a whole-unit target by its own
@@ -3457,9 +3463,9 @@ int CutsceneDanceFlyAwayStart(dCamera_c *cam) {
    of self toward src by its own fraction of the gap (0x1000 = all of it).
    self is a Vector3, not the camera: callers pass &camera->lookAt. */
 void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int stepX, int stepY, int stepZ) {
-    Math_Function_0203b0fc(&self->x, src->x, stepX, CAM_NO_STEP_LIMIT);
-    Math_Function_0203b0fc(&self->y, src->y, stepY, CAM_NO_STEP_LIMIT);
-    Math_Function_0203b0fc(&self->z, src->z, stepZ, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&self->x, src->x, stepX, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&self->y, src->y, stepY, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&self->z, src->z, stepZ, CAM_NO_STEP_LIMIT);
 }
 
 /* The same with one rate for all three axes. Its callers' declaration
@@ -3710,8 +3716,8 @@ int CutsceneGrandStarApproachMario(dCamera_c *cam) {
 
     Vector3 *target = &cam->mTargetPlayer->mPos;
 
-    Math_Function_0203b0fc(&cam->pos.x, target->x, 0x28, CAM_NO_STEP_LIMIT);
-    Math_Function_0203b0fc(&cam->pos.z, target->z, 0x28, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&cam->pos.x, target->x, 0x28, CAM_NO_STEP_LIMIT);
+    ApproachAsymptotic(&cam->pos.z, target->z, 0x28, CAM_NO_STEP_LIMIT);
 
     return 1;
 }

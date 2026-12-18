@@ -4,17 +4,16 @@
  * an undelinked ROM gap starting just above it; written in descending address order so reverse-source emission
  * lands the ROM-ascending run.
  *
- * leftovers:
- * - The debugger bus pokes at 0x9fe2ffe / 0x9fe20f0 stay raw addresses:
- *   these two helpers are their only consumers and no header names them.
- *   The value written there is mirrored in the debugger block
- *   (DebuggerBlock::busMirror, private/debugger_block.h).
+ * The debugger bus registers are named in nitro/hw/mmap_isd.h. The value
+ * written to HW_ISD_BUS_CONTROL is mirrored in the debugger block
+ * (DebuggerBlock::busMirror, private/debugger_block.h).
  */
 
 #include "types.h"
 #include "nitro/hw/registers.h"
 #include "nitro/hw/mmap_shared.h"
 #include "private/debugger_block.h"
+#include "nitro/hw/mmap_isd.h"
 
 /* optimize_for_size is this library's own build setting, not a matching lever:
    the ISD debug console and its soft-float helpers were shipped size-optimized. */
@@ -45,7 +44,7 @@ void Isd_BeginBusAccess(struct CardBusState* s){
   if(Isd_IsDebuggerFlagSet(1) != 0){
     s->ready = 1;
     s->busMirror = ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror;
-    *(volatile unsigned short*)0x9fe2ffe = 0x20;
+    *(volatile unsigned short *)HW_ISD_BUS_CONTROL = 0x20;
     ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = 0x20;
   }
 }
@@ -54,16 +53,16 @@ void Isd_BeginBusAccess(struct CardBusState* s){
 extern "C" {
 void Isd_EndBusAccess(struct CardBusState *s)
 {
-    /* The three reads of 0x9fe20f0 are dummy reads that let the debugger bus
+    /* The three reads of HW_ISD_BUS_SETTLE are dummy reads that let the debugger bus
        settle; the cartridge stores each one to this stack slot. */
     volatile unsigned short scratch;
 
     if (Isd_IsDebuggerFlagSet(1) != 0 && s->ready != 0) {
         ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = s->busMirror;
-        *(volatile unsigned short *)0x9fe2ffe = s->busMirror;
-        scratch = *(volatile unsigned short *)0x9fe20f0;
-        scratch = *(volatile unsigned short *)0x9fe20f0;
-        scratch = *(volatile unsigned short*)0x9fe20f0;
+        *(volatile unsigned short *)HW_ISD_BUS_CONTROL = s->busMirror;
+        scratch = *(volatile unsigned short *)HW_ISD_BUS_SETTLE;
+        scratch = *(volatile unsigned short *)HW_ISD_BUS_SETTLE;
+        scratch = *(volatile unsigned short *)HW_ISD_BUS_SETTLE;
     }
     REG_EXMEMCNT = s->exmemcnt;
 }

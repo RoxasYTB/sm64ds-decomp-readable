@@ -178,7 +178,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x596 collision handle"
     },
     {
-      "symbol": "data_ov079_02128390",
+      "symbol": "sBkKabeBssTail",
       "address": "0x02128390",
       "size": "0x10",
       "binding": "STB_GLOBAL",

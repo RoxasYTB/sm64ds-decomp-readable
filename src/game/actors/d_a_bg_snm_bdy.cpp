@@ -33,7 +33,7 @@
  * - dBgCh_Actr::SetRadius / SetHeight (InitState0, State2) are out of
  *   line. Direct stores to mRadius / mHeight on State2 are 0x1a8 -> 0x1a0
  *   (2 words) and drop those bls.
- * - PlayBank3SoundAt (State3): Sound::Play(3, id, pos).
+ * - PlayBank3SoundAt (State3): Sound::Play(NCS_SEQARC_SCENE, id, pos).
  *   Sound::PlayBank3 is the twin, a different function.
  * - gBgSnmBdyModelFile, gBgSnmBdyStates, gBgSnmBdyReachPoint and
  *   gBgSnmBdyLandingPoint are descriptive names. Defining them here makes
@@ -47,6 +47,7 @@
  */
 
 #include "common.h"
+#include "sound_data.h"
 #include "daBgSnmBdy_c.h"
 #include "SpawnInfo.h"
 #include "daBgSnmHed_c.h"
@@ -366,7 +367,7 @@ int daBgSnmBdy_c::State3() {
             daBgSnmHed_c *head =
                 (daBgSnmHed_c *)dActor_c::FindWithActorID(0x111, 0); /* BIG_SNOWMAN_HEAD */
             head->mBodyArriving = 1;
-            PlayBank3SoundAt(0x114, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_GYK_JUMP, &mCamSpacePos);
             mSpeed.y = 0x1d000;
             mHorzSpeed = 0xe000;
             mSubstate++;

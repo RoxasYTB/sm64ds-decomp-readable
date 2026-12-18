@@ -67,4 +67,4 @@ void CopyToViewMat(const Matrix4x3 *src) {
 }
 
 /* OS_Terminate-screen and title font. 0x2000 bytes; the tail is zero. */
-extern u8 data_0208a178[0x2000];
+extern u8 gDebugFontChars[0x2000];

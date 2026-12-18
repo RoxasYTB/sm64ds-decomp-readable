@@ -132,7 +132,7 @@ _ZTS13daObjBlockS_c kind:data(any) addr:0x0213c500
 g_profile_BLOCK_S kind:data(any) addr:0x0213c510 ambiguous
 _ZTV13daObjBlockS_c kind:data(any) addr:0x0213c534
 _ZTV16daObjFallBlock_c kind:data(any) addr:0x0213c5bc
-data_ov098_0213c63c kind:data(any) addr:0x0213c63c
+sCnnUpAxis kind:data(any) addr:0x0213c63c
 sCnnStateLoadPmf kind:data(any) addr:0x0213c644
 sCnnStateAimPmf kind:data(any) addr:0x0213c64c
 sCnnStateWaitForRiderPmf kind:data(any) addr:0x0213c654
@@ -168,4 +168,4 @@ sCnnStates kind:bss addr:0x0213c8fc
 gWaterBombModelFile kind:bss addr:0x0213c91c
 @513 kind:bss addr:0x0213c924
 sWbmStates kind:bss addr:0x0213c930
-data_ov098_0213c948 kind:bss addr:0x0213c948
+sWbmBssTail kind:bss addr:0x0213c948

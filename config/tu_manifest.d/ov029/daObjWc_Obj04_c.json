@@ -145,7 +145,7 @@
       "evidence": "compiler-generated model resource destructor-registration node"
     },
     {
-      "symbol": "data_ov029_0211434c",
+      "symbol": "sWcObj04BssTail",
       "address": "0x0211434c",
       "size": "0x14",
       "binding": "STB_GLOBAL",

@@ -44,6 +44,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -83,11 +84,10 @@ void CopyToViewMat(const Matrix4x3 *m);
 
 extern "C" {
 
-int Math_Function_0203b14c(int *p, int target, int a, int b, int c);
+int ApproachAsymptoticMinStep(int *p, int target, int a, int b, int c);
 
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
-extern short data_02082614[];
 extern u8 gSessionSlotPresent[];
 extern signed char gSessionSlotRank[];
 
@@ -190,7 +190,7 @@ void UnknownVsPlayer::AnimFastGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
 }
 
 /* Animation state 4, the slow gait: the mirror of state 5, switching up to
@@ -207,7 +207,7 @@ void UnknownVsPlayer::AnimSlowGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
 }
 
 /* Animation state 3: once the current animation finishes, switch to the
@@ -236,7 +236,7 @@ void UnknownVsPlayer::AnimWalkSounds() {
             return;
     }
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
 }
 
 void UnknownVsPlayer::AnimNone() {}
@@ -339,7 +339,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
         if (mFellOff == 0) {
             mFellOff = 1;
             mFellOffThisFrame = 1;
-            Sound_PlayBank2_2D(0x121);
+            Sound_PlayBank2_2D(NCS_SE_BTL_COURSE_IN);
         }
     }
 
@@ -473,8 +473,8 @@ int UnknownVsPlayer::UpdateCamera(Vector3 *at, Vector3 *pos) {
     }
     if (state != MOVE_FINISHED)
         return 0;
-    Math_Function_0203b0fc(&pos->y, 0x2bc00, 0x66, 0x1c00);
-    Math_Function_0203b14c(&pos->z, at->z, 1, 0x4000, 0x100);
+    ApproachAsymptotic(&pos->y, 0x2bc00, 0x66, 0x1c00);
+    ApproachAsymptoticMinStep(&pos->z, at->z, 1, 0x4000, 0x100);
     at->y = pos->y;
     return 1;
 }
@@ -678,9 +678,9 @@ void dEntObj_c::WalkPlayersToSlots() {
     playerCount = gSessionPlayerCount;
     previousCount = mPlayerCount;
     if (previousCount > playerCount)
-        Sound_PlayBank2_2D(0x12a);
+        Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
     else if (previousCount < playerCount)
-        Sound_PlayBank2_2D(0x129);
+        Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_APPENDED);
     mPlayerCount = playerCount;
 }
 
@@ -736,11 +736,11 @@ int dEntObj_c::GetStandingX(int playerNo) {
 /* Rebuild the projection and the view from the camera eye and target. */
 void dEntObj_c::SetCamera() {
     Matrix4x3 view;
-    G3i_PerspectiveW_(data_02082614[10], data_02082614[11], 0x1555, 0x1000, 0x1388000, 0x1000, true,
+    G3i_PerspectiveW_(FX_SinCosTable_[261 * 2], FX_SinCosTable_[261 * 2 + 1], 0x1555, 0x1000, 0x1388000, 0x1000, true,
                       0);
     G3i_LookAt_(&mCamPos, &sEntObjCameraUp, &mCamTarget, true, &view);
     CopyToViewMat(&view);
-    gClipper.Func_020156DC(0x1555, 0x105b, 0x1000, 0x1388000);
+    gClipper.SetProjection(0x1555, 0x105b, 0x1000, 0x1388000);
 }
 
 /* Releases the models and animations InitResources loaded. */
@@ -896,7 +896,7 @@ int dEntObj_c::InitResources() {
         mAnmModel.SetAnim((BCA_File *)sArrowAnim.filePtr, 0, 0x1000, 0);
     }
 
-    mMesh.Init(&data_ov075_0211c654, 0);
+    mMesh.Init(&sEntryMeshPos, 0);
     mParticle.Initialise();
 
     player = mPlayers;

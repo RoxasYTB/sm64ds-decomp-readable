@@ -34,6 +34,7 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* local extern: no shared header declares these. */
 
@@ -115,7 +116,7 @@ void daShark_c::CheckPlayerHit() {
  * the hit check. */
 int daShark_c::StateSwim(daShark_c *self) {
     if ((u16)(self->mAnmModel.currFrame >> 12) == 0)
-        PlayBank3SoundAtPosition(9, &self->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_FISH, &self->mCamSpacePos);
     self->mAnmModel.speed = 0x1000;
     self->mAnmModel.Advance();
     self->CheckPlayerHit();

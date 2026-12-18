@@ -55,4 +55,4 @@ ModelFile gKm2KuzureModelFile(ASSET_KM2_KUZURE_BMD);
 ClsnFile gKm2KuzureCollisionFile(ASSET_KM2_KUZURE_KCL);
 
 /* ROM picture of the unclaimed run. Interior labels stay in symbols.txt. */
-u8 data_ov045_02113270[0x10];
+u8 sKm2FallBlockBssTail[0x10];

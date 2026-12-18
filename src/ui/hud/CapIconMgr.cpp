@@ -33,6 +33,7 @@
 #include "dActor_c.h"
 #include "daPly_c.h"
 #include "Sound.h"
+#include "sound_data.h"
 
 /* Per cap slot: dMap_c::Render draws the slot's cap icon while it is set. */
 extern unsigned char gMapCapIconShown[];
@@ -377,7 +378,7 @@ void CapIconMgr_Commit(int character, unsigned iconKind, dCapIcon_c *icon) {
         if (IsActorOnCurrentMinimap((int)icon->mOwner) == 0)
             return;
         gShowTouchScreenArrows = 1;
-        Sound_PlayBank2_2D(0x24);
+        Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
         icon->mFlashFrames = 60;
         gCapIconFlashTimer = icon->mFlashFrames;
         return;

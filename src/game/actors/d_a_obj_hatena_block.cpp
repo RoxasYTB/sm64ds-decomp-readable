@@ -124,6 +124,8 @@ enum daObjHatenaBlock_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 struct CLPS_Block;
 struct KCL_File;
@@ -432,7 +434,7 @@ int daObjHatenaBlock_c::Behavior()
         if (mMeshCollider.IsEnabled() == 0) {
             mMeshCollider.Enable(this);
         }
-    } else if (gCurrentSublevel == 0x1c) { /* LEVEL_ID 0x1c */
+    } else if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE) { /* LEVEL_ID 0x1c */
         if (IsClsnInRange(0x460000, 0x46000) != 0) {
             UpdateMeshCollider();
         }
@@ -705,7 +707,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
             ((daSCoin_c *)held)->Collect();
         mHeldActor = 0;
     }
-    Sound::PlayBank3(0, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BIGSWITCH, mCamSpacePos);
     Particle::System::NewSimple(kPtclBlockBreakA, pos.x, pos.y, pos.z);
     Particle::System::NewSimple(kPtclBlockBreakB, pos.x, pos.y, pos.z);
     typ = actorID;
@@ -738,7 +740,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
         break;
     }
     case 0:     /* HATENA_BLOCK */
-        if (SaveData::HasPlayerLostCap() == 0 || gCurrentSublevel == 0x1f) {
+        if (SaveData::HasPlayerLostCap() == 0 || gCurrentSublevel == SUBLEVEL_HABATAKE) {
             PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
             u8 content = mContentType;
             if (ch >= 4) ch = 0;
@@ -1041,11 +1043,11 @@ void daObjHatenaBlock_c::SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed,
    The levels are LEVEL_ID values (gCurrentSublevel); 0x15 is Wet-Dry World per
    dActor_c::GetWaterHeightWDW, the tree does not name 0x21. */
 int daObjHatenaBlock_c::IsHitBlocked() {
-    if (gCurrentSublevel == 0x15) {
+    if (gCurrentSublevel == SUBLEVEL_WATER_CITY) {
         if ((mHomePosY - 0x32000) <= gWaterHeight)
             return 1;
     } else {
-        if (gCurrentSublevel == 0x21)
+        if (gCurrentSublevel == SUBLEVEL_METAL_SWITCH)
             return 0;
         if (ClosestPlayer()->mIsUnderwater)
             return 1;

@@ -17,6 +17,7 @@ enum d_a_obj_wanwan_shutter_AssetId {
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "SharedFilePtr.h"
+#include "sound_data.h"
 
 /* This overlay's file handles and collision-parameter block. The two handles
    are constructed by this TU's static initializer. */
@@ -76,7 +77,7 @@ int daObjWanwanShutter_c::CleanupResources() {
    so Behavior/Render go idle, and drops the collider out of the world. */
 void daObjWanwanShutter_c::Break() {
     Vector3 v[2];
-    Sound::PlayBank3(0xf, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_WALLCRASH, mCamSpacePos);
     {
         int ty = mPos.y;
         int tz = mPos.z;

@@ -16,7 +16,7 @@
  *   a time beside the pos walker; see the note there.
  * - ModelComponents::UpdateBones grows Render. Render keeps
  *   UpdateBonesOnly, which is that wrapper.
- * - Sound::Play(3, 0xfa, pos) grows daMoray_c::StateLungeInit. PlayBank3SoundAtPosition is Play
+ * - Sound::Play(NCS_SEQARC_SCENE, 0xfa, pos) grows daMoray_c::StateLungeInit. PlayBank3SoundAtPosition is Play
  *   with bank 3.
  * - Deleting the dead mVariant == 0xff and mPathID < 0 tests, or the
  *   unused second PathPtr::FromID, shrinks InitResources. mwcc still
@@ -34,6 +34,7 @@ enum daMoray_c_AssetId {
 };
 
 #include "common.h"
+#include "sound_data.h"
 #include "daMoray_c.h"
 #include "SpawnInfo.h"
 #include "SharedFilePtr.h"
@@ -75,7 +76,7 @@ extern unsigned char gCurrentStarId; /* the selected star */
 
 int AngleDiff(int a, int b);
 int SublevelToLevel(int sub);
-/* Sound::Play(3, id, pos). Calling Play directly is one word larger
+/* Sound::Play(NCS_SEQARC_SCENE, id, pos). Calling Play directly is one word larger
    (StateLungeInit 0x54 -> 0x58). */
 /* UpdateBones(model.data, model.file, frame). Inlining that grows Render
    0x8c -> 0x9c. */
@@ -284,7 +285,7 @@ int daMoray_c::StatePathSwimMain() {
         this->mPathNodeIndex++;
         if (this->mPathNodeIndex >= this->mPathNodeCount)
             this->mPathNodeIndex = 0;
-        PlayBank3SoundAtPosition(0xfa, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     } else {
         Vec3_MulScalar(&scaled, &diff, FX_Div(0xa000, len));
         VEC_Subtract(&this->mPos, &scaled, &this->mPos);
@@ -334,7 +335,7 @@ int daMoray_c::StateLungeMain() {
 int daMoray_c::StateLungeInit() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, 0x40000000, 0x1000,
                                  0);
-    PlayBank3SoundAtPosition(0xfa, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     return 1;
 }
 
@@ -355,7 +356,7 @@ int daMoray_c::StateSwimOutMain() {
     worldTarget.z += this->mHomePos.z;
     ApproachLinear(this->mPos, worldTarget, 0x14000);
     if (Vec3_Dist(&this->mPos, &worldTarget) < 0x14000) {
-        PlayBank3SoundAtPosition(0xfa, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
         SetState(&sPathSwimState);
     }
     return 1;
@@ -364,7 +365,7 @@ int daMoray_c::StateSwimOutMain() {
 /* Swim-out init: idle animation and the same sound. */
 int daMoray_c::StateSwimOutInit() {
     this->unk_400 = 0;
-    PlayBank3SoundAtPosition(0xfa, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
@@ -742,7 +743,7 @@ extern "C" SpawnInfo<daMoray_c> g_profile_MORAY = {
 
 /* Twelve zero bytes between the profile and the bend table. */
 #pragma explicit_zero_data on
-extern "C" u32 data_ov016_021148fc[3] = {0, 0, 0};
+extern "C" u32 sMorayZeroData[3] = {0, 0, 0};
 #pragma explicit_zero_data off
 
 /* Construction order is source order: the four file handles first, then the

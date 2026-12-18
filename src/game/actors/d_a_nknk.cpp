@@ -49,6 +49,10 @@ enum d_a_nknk_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "LevelRng.h"
+#include "sound_data.h"
+
+/* 25000.0: the distance kept while there is nothing to chase. */
+#define NKNK_NO_TARGET_DIST 0x61a8000
 
 /* File-scope resource handles: the two models and the nine animation
  * handles. The code reaches them through the sNknkModelFiles,
@@ -350,7 +354,7 @@ void daNknk_c::UpdateWalkWithShell() {
     if (mTurning) {
         mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
     } else {
-        if (mPlayerDist >= 0x61a8000) {
+        if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
             mTargetAngle = mAimAngle;
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
@@ -390,7 +394,7 @@ void daNknk_c::UpdateRun() {
         return;
     }
 
-    if (mPlayerDist >= 0x61a8000) {
+    if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
         mAimAngle += 0x8000;
         mPlayerDist = 0;
     }
@@ -457,7 +461,7 @@ void daNknk_c::UpdateChaseShell() {
     if (mTurning) {
         mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
     } else {
-        if (mPlayerDist >= 0x61a8000)
+        if (mPlayerDist >= NKNK_NO_TARGET_DIST)
             mTargetAngle = mAimAngle;
 
         other = FindNearestShell();
@@ -567,7 +571,7 @@ void daNknk_c::UpdateWalkNoShell() {
     if (mTurning) {
         mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
     } else {
-        if (mPlayerDist >= 0x61a8000)
+        if (mPlayerDist >= NKNK_NO_TARGET_DIST)
             mTargetAngle = mAimAngle;
         other = FindNearestShell();
         if (other) {
@@ -615,7 +619,7 @@ void daNknk_c::UpdateClosestPlayer(int lim) {
 
     if (mClosestPlayer == 0 || Vec3_Dist(&mPos, &mHomePos) > lim) {
         mAimAngle = Vec3_HorzAngle(&mPos, &mHomePos);
-        mPlayerDist = 0x61a8000;
+        mPlayerDist = NKNK_NO_TARGET_DIST;
     } else {
         Vector3 v;
         int *src = &mClosestPlayer->mPos.x;
@@ -742,7 +746,7 @@ void daNknk_c::HandleCollision() {
                 mDeathState = 6;
             else {
                 mDeathState = 1;
-                PlayBank3SoundAt(0x113, &mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
                 mScale.x = 0x1000;
                 mScale.y = 0x1000;
                 mScale.z = 0x1000;
@@ -782,7 +786,7 @@ void daNknk_c::HandleCollision() {
                         mScale.x = 0x1000;
                         mScale.y = 0x1000;
                         mScale.z = 0x1000;
-                        PlayBank3SoundAt(0x113, &mCamSpacePos);
+                        PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
                     }
                     ((daPly_c *)found)->Bounce(0x28000);
                     return;
@@ -811,7 +815,7 @@ void daNknk_c::HandleCollision() {
 }
 
 void daNknk_c::DropShell() {
-    PlayBank3SoundAt(0xed, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_NOK_CRY, &mCamSpacePos);
     mKoopaVariant = 1;
     mState = 3;
     mHorzSpeed = 0x14000;
@@ -826,7 +830,7 @@ void daNknk_c::DropShell() {
         dActor_c::Spawn(0x11d /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
     mInvincibleTimer = 10;
-    PlayBank3SoundAt(1, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
 }
 
 dActor_c *daNknk_c::FindNearestShell() {
@@ -847,7 +851,7 @@ dActor_c *daNknk_c::FindNearestShell() {
 
 int daNknk_c::DistToClosestPlayer() {
     daPly_c *target = mClosestPlayer;
-    if (!target) return 0x61a8000;
+    if (!target) return NKNK_NO_TARGET_DIST;
     return Vec3_Dist(&mPos, &target->mPos);
 }
 
@@ -934,7 +938,7 @@ void daNknk_c::SpawnFootstepDust(
         Particle::System *ps;
         if (mFootstep != 0) return;
         mFootstep = 1;
-        PlayBank3SoundAt(0xe4, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_LNK_WALK, &mCamSpacePos);
         if (mAnimIndex == 1) return;
         ang = (mAngle.y + 0x4000);
         pos.x = mPos.x;

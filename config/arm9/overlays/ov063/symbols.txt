@@ -194,7 +194,7 @@ _ZTV20daObjTh_Fall_Block_c kind:data(any) addr:0x0211eb58
 sCasketClpsBlock kind:data(any) addr:0x0211ebd8
 sThTrapClpsBlock kind:data(any) addr:0x0211ebf8
 sThMeryGoClpsBlock kind:data(any) addr:0x0211ec18
-data_ov063_0211ec38 kind:data(any) addr:0x0211ec38
+sThUnusedClpsBlock kind:data(any) addr:0x0211ec38
 sThKaidanClpsBlock kind:data(any) addr:0x0211ec58
 sThHondanaClpsBlock kind:data(any) addr:0x0211ec78
 sThFallBlockClpsBlock kind:data(any) addr:0x0211ec98
@@ -256,4 +256,4 @@ sPianoAttackAnimationFile kind:bss addr:0x0211ef90
 @793 kind:bss addr:0x0211efa4
 @794 kind:bss addr:0x0211efb0
 sPianoStates kind:bss addr:0x0211efbc
-data_ov063_0211efdc kind:bss addr:0x0211efdc
+sPianoBssTail kind:bss addr:0x0211efdc

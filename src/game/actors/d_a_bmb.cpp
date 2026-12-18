@@ -79,7 +79,7 @@ int AngleDiff(int, int);
 /* The out-of-line stores of mWithMeshClsn's radius and height. */
 /* local extern: no header declares these; each is spelled as its
    definition is (d_bg_actor.cpp, d_a_ply_methods.cpp, src/). */
-int Math_Function_0203b14c(int *out, int a1, int a2, int a3, int a4);
+int ApproachAsymptoticMinStep(int *out, int a1, int a2, int a3, int a4);
 /* Real definition: PlayBank3SoundAt (arm9). The methods call through it so the
    name stays unmangled. */
 
@@ -90,6 +90,8 @@ extern unsigned char gGameMode;
 void GiveCoins(int who, int count);
 int SurfaceInfo_TestFlag0x20(int *si);
 #include "BgChEvt.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* ==========================================================================
  *
@@ -255,7 +257,7 @@ int daBmb_c::Behavior()
             }
 
             UpdatePos(&mdCc_c);
-            if (gCurrentSublevel == 6 && gCurrentStarId == 3) {
+            if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 3) {
                 if (mHorzSpeed == 0x5000) {
                     UpdateWMClsn(mWithMeshClsn, 3);
                 } else {
@@ -713,9 +715,9 @@ void daBmb_c::UpdateAttachedPose() {
             if (mCarrier->param1 == 2) {
                 idx = (idx + 2);
             }
-            Math_Function_0203b14c(mCarryOff, gBmbCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
-            Math_Function_0203b14c(&mCarryOff[1], gBmbCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
-            Math_Function_0203b14c(&mCarryOff[2], gBmbCarryOffsets[idx].z, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(mCarryOff, gBmbCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOff[1], gBmbCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOff[2], gBmbCarryOffsets[idx].z, 0x800, 0x3e8000, 4);
             Matrix4x3 *rmtx = UpdateCarry(*mCarrier, *(Vector3 *)mCarryOff);
             mAnmModel.mat4x3 = *rmtx;
         } else {
@@ -933,7 +935,7 @@ void daBmb_c::CheckInteractions() {
 void daBmb_c::UpdateState() {
     if (mState < 2 && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
         if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(0x10) != 0) {
-            PlayBank3SoundAt(0x132, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_BMH_WALK, &mCamSpacePos);
         }
     }
     switch (mState) {
@@ -978,7 +980,7 @@ void daBmb_c::Explode() {
         dActor_c::Spawn(0x120, 2, v, 0, mAreaId, -1);
         mCoinType = 0;
     }
-    PlayBank3SoundAt(0x10c, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_BMH_EXPLOSION, &mCamSpacePos);
     v.y = mPos.y + 0x64000;
     Particle::System::NewSimple(kPtclBobOmbExplodeA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeB, v.x, v.y, v.z);
@@ -1024,7 +1026,7 @@ void daBmb_c::Explode() {
 
 void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
     if (mCoinType == 1) {
-        Sound::PlayBank3(0x11, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
         GiveCoins(player.mPlayerNo, 1);
         player.Heal(0x100);
     }

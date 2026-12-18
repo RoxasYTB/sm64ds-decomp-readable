@@ -19,11 +19,12 @@
  *   no ROM home and are deadstripped in the manifest.
  * UpdateModelMatrix and UpdateShadow are coined names; the ROM records none.
  *
- * What stays: gCurrentSublevel == 13 is a level-ID check (the current
+ * What stays: gCurrentSublevel == SUBLEVEL_CAVE is a level-ID check (the current
  *   level); gGameMode == 1 is the mode-1 check used tree-wide.
  */
 
 #include "daObjPathLift_c.h"
+#include "Sublevel.h"
 #include "SpawnInfo.h"
 #include "dBgCh_Gnd.h"
 #include "SharedFilePtr.h"
@@ -155,7 +156,7 @@ void daObjPathLift_c::UpdateShadow() {
     int cosVal;
     int t;
 
-    if (gCurrentSublevel == 13)
+    if (gCurrentSublevel == SUBLEVEL_CAVE)
         return;
     if (mGroundY > mPos.y)
         return;

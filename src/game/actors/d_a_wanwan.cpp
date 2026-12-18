@@ -29,6 +29,7 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 enum {
     kYoshiEggId = 9,
@@ -64,7 +65,7 @@ extern int sWanwanContactOffset[]; /* collision offset (0, -200, 0) */
 extern dCamera_c *gCamera;  /* CAMERA */
 
 int AngleDiff(int a, int b);
-int Math_Function_0203b14c(void *p, int a, int b, int c, int d);
+int ApproachAsymptoticMinStep(void *p, int a, int b, int c, int d);
 }
 
 namespace cstd {
@@ -538,7 +539,7 @@ void daWanwan_c::RestrictToChain() {
 
 /* Landing one-shot. Sound 0x39 at camera-space position, then the dust. */
 void daWanwan_c::PlayLandingEffects() {
-    PlayBank3SoundAt(0x39, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_WANWAN_WALK, &mCamSpacePos);
     HugeLandingDust(true);
 }
 
@@ -655,7 +656,7 @@ void daWanwan_c::StateAttackInit() {
     int v;
 
     mVertAccel = 0;
-    PlayBank3SoundAt(0x3a, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_WANWAN_ATTACK, &mCamSpacePos);
     SetChompAnim(this, gWanwanAttackAnimationFile);
     player = ClosestPlayer();
 
@@ -685,7 +686,7 @@ void daWanwan_c::StateAttackInit() {
 void daWanwan_c::StateAttackMain() {
     if (TryStartReleaseCutscene())
         return;
-    if (!Math_Function_0203b14c(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) &&
+    if (!ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) &&
         !DecIfAbove0_Short(&mActionTimer))
         SetState(1);
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
@@ -822,7 +823,7 @@ void daWanwan_c::StateEscapeDemoMain() {
 
 /* State 4 enter: sound 0x3a and a hard upward speed. */
 void daWanwan_c::StateBombDamageInit() {
-    PlayBank3SoundAt(0x3a, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_WANWAN_ATTACK, &mCamSpacePos);
     mSpeed.y = 0x12c000;
     mVertAccel = 0;
 }
@@ -834,7 +835,7 @@ void daWanwan_c::StateBombDamageMain() {
     mScale.z = mScale.x;
     mScale.y = mScale.z;
     ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
-    if (Math_Function_0203b14c(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
+    if (ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
         if (DecIfAbove0_Short(&mActionTimer) == 0)
             SetState(1);
     }

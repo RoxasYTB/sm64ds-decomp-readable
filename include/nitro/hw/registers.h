@@ -101,6 +101,7 @@
 #define REG_WININ     (*(volatile u16 *)0x04000048)
 #define REG_WINOUT    (*(volatile u16 *)0x0400004a)
 #define REG_DB_WIN0H  (*(volatile u16 *)0x04001040)
+#define REG_DB_WIN0H_ADDR 0x04001040
 #define REG_DB_WIN1H  (*(volatile u16 *)0x04001042)
 #define REG_DB_WIN0V  (*(volatile u16 *)0x04001044)
 #define REG_DB_WIN1V  (*(volatile u16 *)0x04001046)

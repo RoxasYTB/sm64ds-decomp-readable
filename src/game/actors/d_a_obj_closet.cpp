@@ -30,11 +30,12 @@
  * - Behavior: the player's and the touching actor's positions are copied
  *   through a `const Vector3 &`; a direct `= actor->mPos` is a word short.
  * - Behavior: the jingles call Sound_PlayBank2_2D (Sound.h), the ROM's wrapper
- *   for Sound::Play2D(2, id). Calling Play2D directly is 0x3e8 and
+ *   for Sound::Play2D(NCS_SEQARC_SYSTEM, id). Calling Play2D directly is 0x3e8 and
  * relocates to _ZN5Sound6Play2DEjj, not.
  */
 
 #include "daObjCloset_c.h"
+#include "sound_data.h"
 #include "daPly_c.h"
 #include "Message.h"
 #include "Sound.h"

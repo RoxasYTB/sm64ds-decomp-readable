@@ -57,8 +57,8 @@ typedef struct {
     int *p10;
 } Ctx;
 
-extern B3 data_02099f80;
-extern const struct B3c data_02099f84;
+extern B3 sBcaTrackKeyStride;
+extern const struct B3c sBcaAngleKeyStride;
 
 int BCA_InterpolateTrack(int v, int idx, int shift, int flag, int *tbl) {
     B3 buf;
@@ -86,7 +86,7 @@ int BCA_InterpolateTrack(int v, int idx, int shift, int flag, int *tbl) {
     hi = tbl[t + 1];
     aligned = t << shift;
     rem = idx - aligned;
-    buf = data_02099f80;
+    buf = sBcaTrackKeyStride;
 
     frac = buf.b[shift] - rem;
 
@@ -117,7 +117,7 @@ unsigned short BCA_InterpolateAngle(int a0, int a1, int shift, int a3, short *tb
     lo = tbl[i];
     hi = tbl[i + 1];
 
-    buf = data_02099f84;
+    buf = sBcaAngleKeyStride;
 
     sfrac = (short)frac;
     srange = (short)(buf.b[shift] - sfrac);

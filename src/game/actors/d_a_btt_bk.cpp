@@ -24,6 +24,7 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
@@ -94,7 +95,7 @@ void daBttBk_c::HandleCollision() {
     v3.y = t;
     v3.z = v.z;
     SpawnCoins(v3, 5, 0xf000, 0);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 
@@ -218,7 +219,7 @@ int daBttBk_c::StateCarriedMain() {
             SpawnCoins(v3, 5, 0xf000, 0);
         }
 
-        Sound::PlayBank3(0x41, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
         MarkForDestruction();
     }
     mdCcAc_c.Clear();
@@ -345,7 +346,7 @@ void daBttBk_c::OnTurnIntoEgg(daPly_c &player) {
     vec2.z = vec.z;
     PoofDustAt(vec2);
     Particle::System::NewSimple(kPtclBattaBlockBreak, vec.x, vec.y, vec.z);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 

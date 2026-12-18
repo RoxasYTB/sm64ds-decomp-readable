@@ -217,6 +217,7 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 }
 
 #include "Message.h"
+#include "sound_data.h"
 extern "C" {
 
 extern struct OamAttr *gStaffRollDollSprites[];
@@ -285,7 +286,7 @@ extern VecFx32 sCameraFlightViewTarget;
 /* local extern dropped: decl_common.h declares gInvViewMtx */
 extern "C" {
 
-extern void Math_Function_0203b0fc(int* p, int target, int scale, int max);
+extern void ApproachAsymptotic(int* p, int target, int scale, int max);
 
 /* local extern dropped: decl_common.h declares gInvViewMtx */
 extern int gFrameStep;
@@ -2576,7 +2577,7 @@ int daDemo_c::Despawn() {
 
 int daDemo_c::PlayBank1Sound(unsigned char *p) {
     unsigned int id = ReadUnalignedInt(p);
-    Sound::Play(1, id, mCamSpacePos);
+    Sound::Play(NCS_SEQARC_VOICE, id, mCamSpacePos);
     return 1;
 }
 
@@ -2655,7 +2656,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
             this->mPos.y -= 0x96000;
         }
         if (first != sLastCameraFlightSoundFrame) {
-            PlayBank3SoundAt(0x6a, &this->mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_BIRD_FLY, &this->mCamSpacePos);
             sLastCameraFlightSoundFrame = first;
         }
     }
@@ -2827,12 +2828,12 @@ int daDemo_c::UpdateSpin() {
 int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     if (*flag != 0) {
         if (val == gKuppaScriptFrame)
-            Sound_PlayBank2_2D(0x17);
+            Sound_PlayBank2_2D(NCS_SE_SYS_POWER_UP);
         ApproachLinear(this->mPos.y, 0xfa000, 0xa000);
         this->mOpacity = 0x1f;
     } else {
         if (val == gKuppaScriptFrame)
-            Sound_PlayBank2_2D(0x16);
+            Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
         if (ApproachLinear(this->mPos.y, 0x32000, 0x5000) != 0)
             this->mOpacity = 0;
     }
@@ -2878,7 +2879,7 @@ int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
 
 /* Script handler 3: keeps the actor at a view-space point that mRate slides
  * toward sViewEnd. On the start frame, when src[0] is non-zero, it sets fixed
- * angles and clears mRate. Every frame Math_Function_0203b0fc moves mRate
+ * angles and clears mRate. Every frame ApproachAsymptotic moves mRate
  * toward 1.0 (src[0] non-zero) or 0, and the anim model's mScale (the param_c
  * tail base) becomes base + (sViewEnd - base) * mRate, with base sViewStart or
  * sViewIdle by the same test. mPos = that point times gInvViewMtx, then << 3;
@@ -2912,7 +2913,7 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
         scale = 0;
     }
 
-    Math_Function_0203b0fc(&this->mRate, scale, 0x40, 0x100);
+    ApproachAsymptotic(&this->mRate, scale, 0x40, 0x100);
     Vec3_Sub(&diff, &sViewEnd, base);
     delta.x = diff.x;
     delta.y = diff.y;
@@ -2966,7 +2967,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
         short state = *&this->mPhase;
         if (state <= 0x6a) {
             if (state > 0x3c) {
-                Math_Function_0203b0fc(&this->mMagnitude, -0xa000, 0xcc, 0x7fffffff);
+                ApproachAsymptotic(&this->mMagnitude, -0xa000, 0xcc, 0x7fffffff);
                 this->mPrevAngle.y += 0x78;
                 this->mPrevAngle.x += 0x40;
 
@@ -2979,7 +2980,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
                 this->mPrevAngle.x = 0xe00;
             }
         } else {
-            Math_Function_0203b0fc(&this->mMagnitude, 0x3c000, 0xcc, 0x7fffffff);
+            ApproachAsymptotic(&this->mMagnitude, 0x3c000, 0xcc, 0x7fffffff);
 
             short h = Vec3_HorzAngle((&this->mPos), &cam->pos);
             ApproachLinear2(this->mAngle.y, h, 0x200);
@@ -3032,7 +3033,7 @@ int daDemo_c::UpdateOrbit(void *unused, int mode) {
         int t;
 
         this->mPrevAngle.y += 0x200;
-        Math_Function_0203b0fc(&this->mMagnitude, 0x64000, 0x7a, 0x7fffffff);
+        ApproachAsymptotic(&this->mMagnitude, 0x64000, 0x7a, 0x7fffffff);
 
         this->mAngle.x = cstd::atan2(this->mPos.y - 0x190000, 0xc8000);
 
@@ -3055,7 +3056,7 @@ int daDemo_c::UpdateOrbit(void *unused, int mode) {
         ApproachAngle(&this->mPhaseStep, 0x200, 0x14, 0x4000, 0);
 
         this->mPos.x += this->mRate;
-        Math_Function_0203b0fc(&this->mRate, 0, 0xcc, 0x7fffffff);
+        ApproachAsymptotic(&this->mRate, 0, 0xcc, 0x7fffffff);
     }
     return 1;
 }

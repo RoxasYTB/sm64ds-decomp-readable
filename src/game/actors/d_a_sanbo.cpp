@@ -39,6 +39,7 @@ enum daSanbo_c_AssetId {
 };
 
 #include "common.h"
+#include "sound_data.h"
 #include "math/CalcLib.h"
 #include "daSanbo_c.h"
 #include "dBgPi.h"
@@ -422,7 +423,7 @@ int daSanbo_c::EnterMegaKill() {
     if (IsActorID(this, SANBO_HEAD)) {
         dActor_c::Spawn(0x122, 2, mPos, 0, mAreaId, -1);
     }
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
     rnd = RandomIntInternal(&gActorRng.value);
@@ -539,7 +540,7 @@ void daSanbo_c::HandleAttacks() {
 
     if (FindEgg(mdCcAc_c) != 0 ||
         FindExplosionActor(mdCcAc_c) != 0) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         UnlinkSegment();
         {
             if (IsActorID(this, SANBO_HEAD))
@@ -592,12 +593,12 @@ void daSanbo_c::HandleAttacks() {
             mParticle0 = Particle::System::New(mParticle0, kPtclDeathA, pos.x, pos.y, pos.z, 0, 0);
             mParticle1 =
                 Particle::System::NewCleanParticle(mParticle1, kPtclDeathB, pos.x, pos.y, pos.z, 0);
-            Sound::PlayBank0(9, mCamSpacePos);
+            Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
             ChangeState(2);
         } else if ((flags & 0x26fe0) || player->IsOnShell() != 0 ||
                    player->mIsMetal != 0) {
-            Sound::PlayBank0(9, mCamSpacePos);
+            Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
             ChangeState(2);
         } else if (mdCcAc_c.hitFlags & 0x10) {

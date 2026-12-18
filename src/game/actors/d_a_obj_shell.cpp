@@ -53,6 +53,7 @@ enum daObjShell_c_AssetId {
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Actor ids are from symbols/actor_debug_names.tsv. */
 enum { ACTOR_PLAYER = 191 };
@@ -129,7 +130,7 @@ int daObjShell_c::Behavior() {
     switch (mState) {
     case STATE_SHUT:
         if (mAnmModel.WillHitFrame(0x19)) {
-            PlayBank3SoundAt(0x27, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_SHELL_CLOSE, &mCamSpacePos);
             Vector3 shutPuff = mPos;
             shutPuff.y += 0x32000;
             Particle::System::NewSimple(kPtclClamShut, shutPuff.x, shutPuff.y, shutPuff.z);
@@ -138,7 +139,7 @@ int daObjShell_c::Behavior() {
             mdCcAc_c.flags &= ~1;
         } else {
             if (mStateTimer > 150 && DistToCPlayer() < 0x1f4000) {
-                PlayBank3SoundAt(0x26, &mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_SHELL_OPEN, &mCamSpacePos);
                 Vector3 lungePuff = mPos;
                 lungePuff.y += 0x32000;
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);

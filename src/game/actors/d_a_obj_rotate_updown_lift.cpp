@@ -59,6 +59,8 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjRotateUpdownLift_c_ActorId {
@@ -213,7 +215,7 @@ void daObjRotateUpdownLift_c::Kill()
     v.y = mPos.y;
     v.z = mPos.z;
     PoofDustAt(v);
-    Sound::PlayBank3(0xf, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_WALLCRASH, mCamSpacePos);
     mIsDead = 1;
     mMegaKnockback = 0;
     if (mMeshCollider.IsEnabled())
@@ -230,7 +232,7 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
     if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
         return;
     player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
     KillByMegaChar(player);
     mAngle.y = mPrevAngle.y;
 }
@@ -479,7 +481,7 @@ int daObjRotateUpdownLift_c::InitResources()
     {
         if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
             mVariant = 2;
-        else if (gCurrentSublevel == 7)
+        else if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP)
             mVariant = 1;
     }
 

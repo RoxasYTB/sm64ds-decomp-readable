@@ -51,6 +51,7 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -359,7 +360,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
                 return;
             }
             mCharCursor = next;
-            Sound_PlayBank2_2D(0x12e);
+            Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
             return;
         }
     }
@@ -615,7 +616,7 @@ s32 dScStarSel_c::Behavior() {
             val = mCursorTarget;
             if (val == 0 && mStripMode > 1 && gSaveBlock.file.mCharacter == 3) {
                 mCursorTarget = 2;
-                Sound_PlayBank2_2D(0x12e);
+                Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
             } else if (mAnimMode == 0) {
                 if (val == 1) {
                     num = GetCursorCharacter();
@@ -653,7 +654,7 @@ s32 dScStarSel_c::Behavior() {
                             }
                             if (cur != i) {
                                 cur = i;
-                                Sound_PlayBank2_2D(0x12e);
+                                Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                             }
                             mCursorTarget = 0;
                             found = 1;
@@ -675,7 +676,7 @@ s32 dScStarSel_c::Behavior() {
                             while (!((mask >> cur) & 1)) {
                                 cur--;
                             }
-                            Sound_PlayBank2_2D(0x12e);
+                            Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                         }
                     }
                 } else if (gPadData[0].held & 0x10) {
@@ -688,7 +689,7 @@ s32 dScStarSel_c::Behavior() {
                             while (!((mask >> cur) & 1)) {
                                 cur++;
                             }
-                            Sound_PlayBank2_2D(0x12e);
+                            Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                         }
                     }
                 }
@@ -708,7 +709,7 @@ s32 dScStarSel_c::Behavior() {
                 if (IsButtonInputValid() != 0 ||
                     (gSaveBlock.file.controllerMode == 0 &&
                      (gPadData[gActivePlayerSlot].pressed & 0xf0))) {
-                    Sound_PlayBank2_2D(0x12e);
+                    Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                     if (gSaveBlock.file.controllerMode == 0 && (gPadData[0].pressed & 0x30)) {
                         mCursorShown = 1;
                     } else {
@@ -747,7 +748,7 @@ s32 dScStarSel_c::Behavior() {
                                 mCursorTarget = 0;
                             }
                         }
-                        Sound_PlayBank2_2D(0x12e);
+                        Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                     }
                 } else if (keys & 0x80) {
                     if (mCursorTarget != 2) {
@@ -763,7 +764,7 @@ s32 dScStarSel_c::Behavior() {
                                 mCursorTarget = 2;
                             }
                         }
-                        Sound_PlayBank2_2D(0x12e);
+                        Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                     }
                 }
             }
@@ -907,10 +908,10 @@ s32 dScStarSel_c::InitResources() {
     Sound::LoadInitialGroup(3);
     if (gNextSublevel == SUBLEVEL_KOOPA1_BOSS || gNextSublevel == SUBLEVEL_KOOPA2_BOSS ||
         gNextSublevel == SUBLEVEL_KOOPA3_BOSS) {
-        Sound::LoadAndSetMusic_Layer1(0x24);
-        Sound_PlayBank3_2D(0xB8);
+        Sound::LoadAndSetMusic_Layer1(NCS_BGM_KUPPAMSG);
+        Sound_PlayBank3_2D(NCS_SE_SCT_KPP_MESSAGE_MUTE);
     } else {
-        Sound::LoadAndSetMusic_Layer1(0x16);
+        Sound::LoadAndSetMusic_Layer1(NCS_BGM_START);
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     ::Initialise3dGraphics(0);

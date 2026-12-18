@@ -35,6 +35,7 @@ enum d_a_jgm_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* File-scope objects at the end of this file construct the seven resource
  * handles (model files 0x34c/0x429/0x42a, animation files 0x34f/0x34d,
@@ -236,7 +237,7 @@ s32 daJgm_c::UpdateThrowState()
     unsigned int frame = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
     if (frame == 0x3a) {
         dActor_c::Spawn(0x104, 0, mThrowPos, &mAngle, mAreaId, -1);
-        PlayBank3SoundAt(0xd2, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_THROW_S, &mCamSpacePos);
     }
     if (mAnmModel.Finished())
         SetState(0);
@@ -325,7 +326,7 @@ s32 daJgm_c::UpdateSpitState()
 
 s32 daJgm_c::EnterFallState()
 {
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mHorzSpeed = 0xa000;
@@ -440,7 +441,7 @@ void daJgm_c::HandlePlayerCollision()
     int b;
 
     if (FindEgg(mdCcAcPos_c) != 0) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         DieAndDropCoins();
         return;
     }
@@ -469,7 +470,7 @@ void daJgm_c::HandlePlayerCollision()
         || BumpedUnderneathByPlayer(*player) != 0
         || player->IsOnShell() != 0
         || player->mIsMetal != 0) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         DieAndDropCoins();
         return;
     }

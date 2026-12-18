@@ -20,21 +20,21 @@ OUT_DIR = REPO / "build" / "cartridge"
 # Each symbol is (name, start, end, ctype). ctype "u8" is a byte array; anything
 # else is a little-endian word array of that C type.
 TABLES = (
-    ("src/data/arm9/data_02075f14.c", (
+    ("src/data/arm9/gEmbeddedParticleResource.c", (
         # ' APS10_1' particle archive; IDENTITY_MATRIX4X3 follows at 0x02082128.
-        ("data_02075f14", 0x02075F14, 0x02082128, "const u32"),
+        ("gEmbeddedParticleResource", 0x02075F14, 0x02082128, "const u32"),
     )),
-    ("src/data/arm9/data_0208a178.c", (
-        ("data_0208a178", 0x0208A178, 0x0208C178, "u8"),
+    ("src/data/arm9/gDebugFontChars.c", (
+        ("gDebugFontChars", 0x0208A178, 0x0208C178, "u8"),
     )),
-    ("src/data/arm9/data_0209289c.c", (
-        ("data_0209289c", 0x0209289C, 0x02092D3C, "int"),
+    ("src/data/arm9/sVsMessagesFrench.c", (
+        ("sVsMessagesFrench", 0x0209289C, 0x02092D3C, "int"),
     )),
-    ("src/data/arm9/data_02092d3c.c", (
-        ("data_02092d3c", 0x02092D3C, 0x0209325C, "int"),
-        ("data_0209325c", 0x0209325C, 0x020937BC, "int"),
-        ("data_020937bc", 0x020937BC, 0x02093D7C, "int"),
-        ("data_02093d7c", 0x02093D7C, 0x0209435C, "int"),
+    ("src/data/arm9/sVsMessagesEnglish.c", (
+        ("sVsMessagesEnglish", 0x02092D3C, 0x0209325C, "int"),
+        ("sVsMessagesItalian", 0x0209325C, 0x020937BC, "int"),
+        ("sVsMessagesSpanish", 0x020937BC, 0x02093D7C, "int"),
+        ("sVsMessagesGerman", 0x02093D7C, 0x0209435C, "int"),
     )),
 )
 BY_REL = {rel: symbols for rel, symbols in TABLES}
