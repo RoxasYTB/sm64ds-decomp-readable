@@ -21,7 +21,7 @@
  * first and emits no D2 body.
  *
  * What stays:
- * - gTdObjWaterModelFile / 02113af4 BMD / KCL handles live here; the BTA /
+ * - gTdObjWaterModelFile / gTdObjWaterCollisionFile BMD / KCL handles live here; the BTA /
  *   CLPS stage data is in d_s_map_ov032.c.
  * - S14: g_profile_TD_WATER stays outside the licensed .text.
  * - no daPly_c.h / dCamera_c.h.

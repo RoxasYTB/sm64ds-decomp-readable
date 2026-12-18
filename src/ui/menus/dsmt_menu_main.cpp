@@ -21,8 +21,8 @@
  *
  * Edges: the bss word is referenced by these five functions and
  * nothing else in the overlay, and the range is the one build/tu_map.json
- * cuts between its unattributed ov007 units 0x020ad660..0x020b6eb4 and
- * 0x020b72a0..0x020cc028. The previous function, Work_CreateDisplay, is one
+ * cuts between its unattributed ov007 units (LayerSlot_Update up to
+ * Menu_UpdateDisplay, and Display_Upload up to ~dScDSMT_c). The previous function, Work_CreateDisplay, is one
  * of the init dispatcher's builders; the next, Display_Upload, is the
  * display hook Menu_UpdateDisplay calls.
  *

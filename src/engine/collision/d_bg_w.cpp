@@ -1,8 +1,8 @@
 //cpp
 /* The CLPS water/toxic tests still use free-function interfaces. The
  * enabled-collider table is shared with the query scans. */
-/* dBgW: root of the KCL collider family. Type name 0x02099370, typeinfo
- * 0x02099378, vtable 0x02099388, 13 slots. This TU also defines
+/* dBgW: root of the KCL collider family. RTTI _ZTS4dBgW and _ZTI4dBgW,
+ * vtable _ZTV4dBgW, 13 slots. This TU also defines
  * dScStage_c::ResetMeshColliders and dBgCh::ShouldPassThroughImpl.
  */
 #include "dBgW.h"
@@ -72,7 +72,7 @@ bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, c
                                   bool checkType14) {
     /* Each special surface asks whether the query detects its kind, through
        dBgCh::mDetectFlags: a water surface (CLPS 0x20) needs the water bit
-       (2), CLPS bit 0x02000000 needs the toxic bit (8). Surface types 0x11
+       (2), a toxic surface (CLPS_IsToxic) needs the toxic bit (8). Surface types 0x11
        and 0x14 run the other way: the query passes through them when it is
        ignoring them. A surface no rule covers stops only queries that detect
        ordinary ground (bit 1). Camera mode skips camera-pass-through

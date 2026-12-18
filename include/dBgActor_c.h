@@ -55,15 +55,14 @@ struct dBgActor_c : dActor_c {
     void UpdateClsnPosAndRot();
     void UpdateModelPosAndRotY();
 
-    /* Both take the scalar fx32 and reproduce ov002 0x020ee870/0xc4 and
-       0x020ee934/0x11c.
+    /* Both take the scalar fx32, which reproduces the ROM bodies.
        Parameters (radius, yOffset) are unnamed on purpose: a named
        class-scope parameter consumes an @NNN number in every consumer. */
     int IsClsnInRange(fx32, fx32);
     int IsClsnInRangeOnScreen(fx32, fx32);
 
     /* Takes the scalar fx32, under _ZN10dBgActor_c20UpdateKillByMegaCharEsssi.
-       The body at ov002 0x020ee674 only forwards the pivot height in a
+       The ROM body only forwards the pivot height in a
        register, so the scalar reproduces it (2026-10-26), and callers can
        call it as a method. notes/mwccarm-codegen.md 6az. */
     int UpdateKillByMegaChar(s16 a, s16 b, s16 c, fx32 d);

@@ -12,7 +12,7 @@ void TouchBootStub(void) {}
 /* A file-scope object with an empty inline constructor. mwcc emits the
    4-byte bx lr. The object stays static so the linker drops
    it: the cartridge has no storage for it. This file sits among the touch
-   functions, and their .bss from gTouchPoint to 0x020a0e40 is all live
+   functions, and their .bss from gTouchPoint up to gActivePlayerSlot is all live
    touch state, gTouchInfo's four records included. */
 struct EmptyInit {
     EmptyInit() {}

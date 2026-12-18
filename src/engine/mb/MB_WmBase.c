@@ -22,8 +22,8 @@
  * a reconstruction counterpart for every function here, the same body shape
  * for each, and MBi_SetMaxScanTime and MBi_GetParentMaxSize the only two out of
  * place (they sit just above MBi_IsStarted). sWmWork, the
- * scan parameter (sScanParam, 0x020a9dc0) and the DMA channel
- * (sDmaNo, 0x020a9db0) are that file's statics; nothing outside this run
+ * scan parameter (sScanParam) and the DMA channel (sDmaNo) are that
+ * file's statics; nothing outside this run
  * writes them except through these functions.
  *
  * Names: seven functions take the SDK name where the body is the

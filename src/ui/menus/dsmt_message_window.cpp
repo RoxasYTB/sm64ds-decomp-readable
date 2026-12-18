@@ -19,7 +19,7 @@
  * MenuText_MessageIDToIndex maps a message id to the bank's message index
  * through the arm9 range table at sObjectMessageRanges. MenuText_Init binds the
  * bank, the glyph sheet and the planes and lays out the three BG screens
- * (gMenuTextSourceScreen / 02103f98 / 02104598, which MenuText_GetSourceScreen
+ * (gMenuTextSourceScreen / gMenuTextSubScreen / gMenuTextMainScreen, which MenuText_GetSourceScreen
  * / GetSubScreen / GetMainScreen hand out); MenuText_LoadFontPalette loads
  * the font palette.
  *
@@ -33,12 +33,14 @@
  * draws the file-select header and MenuText_DrawRecordBoard the record board;
  * MenuText_ScrollRecordBoard scrolls the record board through planes 0 and 1.
  *
- * Edges. The bss block 0x02103458..0x02103488 and the screens 0x02103998,
- * 0x02103f98 and 0x02104598, the .data words and the
- * .rodata tables 0x020d7a34..0x020d7b04 are referenced by functions in
- * 0x020b797c..0x020b8ec0 and by nothing else in the overlay. The previous
- * function, MenuEffect_AllocTextureVram, ends dsmt_menu_effect (bss
- * 0x02103434..0x02103458). MenuText_MessageIDToIndex touches no overlay
+ * Edges. The bss block from gGlyphSheetFirstTile on and the screens
+ * gMenuTextSourceScreen, gMenuTextSubScreen and gMenuTextMainScreen, the
+ * .data words and the .rodata tables gSlotHeadingGlyphs up to
+ * gMessageWindowFirstLines are referenced by the functions from
+ * MenuText_ClearMainPlane up to MenuText_MessageIDToIndex and by nothing
+ * else in the overlay. The previous function, MenuEffect_AllocTextureVram,
+ * ends dsmt_menu_effect (bss gMenuEffectPaletteVramHigh up to
+ * gGlyphSheetFirstTile). MenuText_MessageIDToIndex touches no overlay
  * data; it sits between this block's last user and dsmt_picker_scene, whose start
  * edge leaves it out, and every caller of it is here.
  *

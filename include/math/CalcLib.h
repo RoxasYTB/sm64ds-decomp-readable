@@ -4,9 +4,9 @@
 #include "common.h"
 
 /* The arm9 scalar and vector helpers that sit just ahead of the matrix
- * library (see math/MtxStack.h): the short and byte timers at
- * 0x0203adbc..0x0203add4, the linear and angle steppers at
- * 0x0203adec..0x0203b0e8, and the Vector3 distance/angle helpers (with the
+ * library (see math/MtxStack.h): the short and byte timers
+ * (DecIfAbove0_Short, DecIfAbove0_Byte), the linear and angle steppers
+ * (ApproachLinear up to AngleDiff), and the Vector3 distance/angle helpers (with the
  * random seed step). One run of the
  * ROM, most likely one library file, in the place EAD's GameCube code keeps
  * cLib_calcTimer, cLib_chaseS, cLib_addCalcAngleS2 and cLib_targetAngleY.

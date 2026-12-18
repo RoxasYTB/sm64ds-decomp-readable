@@ -527,7 +527,7 @@ u32 PMi_SendLEDPatternCommand(PMLEDPattern pattern) {
 }
 
 /* The PM/SPI state: PMi_IsInit, the sync/sleep flags, the LCD count,
-   PMi_Work, the mutex and the register buffer through 0x020a8160. One object
+   PMi_Work, the mutex and the register buffer, up to cardi_arg. One object
    so the interior labels keep their symbols.txt addresses; the card
    interface's own bss (cardi_arg on) belongs to card_common.c. */
 u8 PMi_IsInit[0x5c];

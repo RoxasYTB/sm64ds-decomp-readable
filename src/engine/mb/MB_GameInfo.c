@@ -16,8 +16,8 @@
  *   MB_InitSendGameInfoStatus, MBi_ClearSendStatus, MB_SendGameInfoBeacon,
  *   MBi_ReadyBeaconSendStatus, MBi_InitSendFixedBeacon,
  *   MBi_SendFixedBeacon, MBi_InitSendVolatBeacon, MBi_SendVolatBeacon.
- *   mwccarm emits .text in reverse source order, and 0x02067f68..0x0206879c
- *   is that list, less MB_DeleteGameInfo, from MBi_SendVolatBeacon up to
+ *   mwccarm emits .text in reverse source order, and this file's run is
+ *   that list, less MB_DeleteGameInfo, from MBi_SendVolatBeacon up to
  *   MBi_MakeGameInfo, read top to bottom. This file keeps the source order.
  *   Lego Star Wars II's symbols.txt has the same thirteen names in the
  *   same order.

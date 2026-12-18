@@ -5,8 +5,8 @@
 
 /* The animation-playback root, vtable _ZTV15dExtFrameCtrl_c:
  *
- *   slot 0  0x02015ce8  ~dExtFrameCtrl_c (D1)
- *   slot 1  0x02015cc4  ~dExtFrameCtrl_c (D0)
+ *   slot 0  ~dExtFrameCtrl_c (D1)
+ *   slot 1  ~dExtFrameCtrl_c (D0)
  *
  * TWO slots, nothing else. The zero word after them is adjacent data,
  * not a pure-virtual slot -- it is the offset-to-top word of the vtable

@@ -86,7 +86,7 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     u8  mTouchCount;                 /* 0x5624 */
     u8  mQueueLen;                   /* 0x5625 write index into mQueue */
     u8  mTries;                      /* 0x5626 counts down from 3 */
-    u8  mPattern;                    /* 0x5627 0..4; indexes 0212ee10/ee18 */
+    u8  mPattern;                    /* 0x5627 0..4; indexes sSoundPitchCounts/sSoundDealCounts */
     u8  mPrevPattern;                /* 0x5628 */
     u8  pad_5629[3];
 

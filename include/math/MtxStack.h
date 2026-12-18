@@ -6,8 +6,9 @@
 #include "nitro/fx/fx_mtx33.h"
 #include "nitro/fx/fx_mtx43.h"
 
-/* The arm9 matrix library (0x0203bd28..0x0203c1b4; MTX_Concat43 sits apart
- * at 0x02052914, beside MTX_MultVec43 and MTX_Inverse43) and the scratch matrix
+/* The arm9 matrix library (from Matrix4x3_FromRotationZ up to
+ * Memory::Deallocate; MTX_Concat43 sits apart, beside MTX_MultVec43 and
+ * MTX_Inverse43) and the scratch matrix
  * the actors build in.
  *
  * Every routine comes as a "set" form (FromRotationY: overwrite with a

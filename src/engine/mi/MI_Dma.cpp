@@ -1,6 +1,5 @@
 //cpp
-/* DMA transfers (the Nitro SDK's mi_dma.c), arm9 .text
- * 0x02059f58..0x0205a21c.
+/* DMA transfers (the Nitro SDK's mi_dma.c), in arm9 .text.
  *
  * pret's pokediamond MI_dma.c defines, after the MIi_DmaSetParams family,
  * MI_DmaFill32, MI_DmaCopy32, MI_DmaCopy16, MI_DmaFill32Async,

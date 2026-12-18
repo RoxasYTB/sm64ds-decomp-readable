@@ -30,7 +30,8 @@
 struct daSnowman_c : dEnemyBase_c {
     /* One state: `enter` runs once from SetState, `execute` every
        frame from Behavior. The ten records live in ov081 .bss
-       (0x02128e14..0x02128ea4, 0x10 apart); __sinit_ov081_02128154 copies
+       (sRotateState up to sRiseFromGroundState, 0x10 apart);
+       __sinit_ov081_02128154 copies
        each pair of member pointers in from .data.
        State, enter and execute are coined names. */
     struct State {

@@ -1,8 +1,8 @@
 /* daDossy_c, reconstructed from its factory, destructor pair, vtable/RTTI and
  * five matched methods.
  *
- * NAME: daDossy_c is the cartridge's own RTTI spelling. _ZTS at ov065
- * 0x0211cd34 is the length-prefixed byte string "9daDossy_c"
+ * NAME: daDossy_c is the cartridge's own RTTI spelling. _ZTS9daDossy_c in
+ * ov065 is the length-prefixed byte string "9daDossy_c"
  * (39 64 61 44 6f 73 73 79 5f 63 00), and the type-info word four bytes below
  * the vtable address point reads _ZTI9daDossy_c, so
  * the vtable this tree used to spell _ZTV6Dorrie is this type's. Dorrie was a

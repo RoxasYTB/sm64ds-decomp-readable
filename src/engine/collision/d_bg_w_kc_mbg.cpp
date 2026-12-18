@@ -4,7 +4,7 @@
  * SetFile and dBgCh_SphCrr::SetObjAndSphere are scalar fx32 methods.
  */
 /* dBgW_KcMbg: KCL mesh under a Matrix4x3, with a uniform scale.
- * Type name 0x0209941c, typeinfo 0x02099410, vtable 0x02099434.
+ * RTTI _ZTS10dBgW_KcMbg and _ZTI10dBgW_KcMbg, vtable _ZTV10dBgW_KcMbg.
  */
 #include "types.h"
 #include "dBgW_KcMbg.h"

@@ -1,15 +1,15 @@
 /* MEASURED, from the cartridge -- this class's name is the ROM's own, not a coined one.
  *
  *   _ZTS  ov060  "10daKpa3Bg_c"
- *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c
- *                           (0x021089ec), so the DIRECT base is dBgActor_c.
- *   _ZTV  ov060  the address point; 0x0211a9ac holds &_ZTI10daKpa3Bg_c.
+ *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c,
+ *                           so the DIRECT base is dBgActor_c.
+ *   _ZTV  ov060  the address point; the word before it holds &_ZTI10daKpa3Bg_c.
  *                           No 17BowserSkyPlatform string exists in the overlay.
  *   size  0x32c             daKpa3Bg_c_classInit's own literal (812).
  *
  * Overridden slots, by diffing the table against dBgActor_c's: 0
- * (InitResources, 0x021182b0), 3 (CleanupResources, 0x021181e8), 6 (Behavior,
- * 0x02118254), 9 (Render, 0x0211822c), 16/17 (D1 0x02117d1c, D0 0x02117d60).
+ * (InitResources), 3 (CleanupResources), 6 (Behavior), 9 (Render), 16/17
+ * (D1, D0).
  * The tree used to call this class BowserSkyPlatform. That coined vtable row
  * was the same address as this one.
  *
@@ -23,7 +23,8 @@
  *     mActive          0x32a
  *     mTouchedKoopa    0x32b  set by OnStoodOn when the other actor is 0x117
  *
- * src/game/actors/d_a_kpa3_bg.cpp licenses 0x02117d1c..0x02118438: D1 through
+ * src/game/actors/d_a_kpa3_bg.cpp licenses the run from D1 up to daKirai_c's
+ * D1: D1 through
  * InitResources, then OnStoodOn, its collider veneer StoodOnCallback and
  * daKpa3Bg_c_classInit. The factory
  * (historical alias BowserSkyPlatform_Spawn) installs _ZTV10daKpa3Bg_c for

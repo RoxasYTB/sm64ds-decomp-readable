@@ -1,7 +1,7 @@
 //cpp
 /* ModelComponents -- the bone/skeleton half of a loaded model (transforms at
  * +0x0c rebuilt from the BMD bone list),
- * 14 functions: Render, DrawBillboardDisplayList/0204488c/02044b30, UpdateVertsUsingBones,
+ * 14 functions: Render, DrawBillboardDisplayList/DrawDisplayList/BindMaterial, UpdateVertsUsingBones,
  * UpdateBones, SampleBoneTree + 10 helpers.
  * The file takes the class name already used in the tree (include/dExtModel_c.h),
  * per Juan 2026-10-11.

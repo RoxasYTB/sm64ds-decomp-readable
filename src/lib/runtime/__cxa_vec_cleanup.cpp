@@ -17,8 +17,8 @@
 // by the bulk rename in d944e22d0 with no recorded evidence; it described the role
 // and is kept here only as this comment. Its counterpart took the
 // same move for the same reason and on stronger evidence: mwccarm's own probe output
-// names `__cxa_vec_ctor`, and two objects in this tree import it, so 0x020733a8 is
-// now `__cxa_vec_ctor` with a source file of its own.
+// names `__cxa_vec_ctor`, and two objects in this tree import it, so that function
+// is now `__cxa_vec_ctor` with a source file of its own.
 
 #include "MWCPlusLib.h"
 

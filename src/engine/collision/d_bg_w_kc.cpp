@@ -6,7 +6,7 @@
  * in d_bg_w_kc_itcm.cpp.
  */
 /* dBgW_Kc: static-mesh collider, the base KcMbg and KcMbgSclY share.
- * Type name 0x020993bc, typeinfo 0x020993c8, vtable 0x020993dc.
+ * RTTI _ZTS7dBgW_Kc and _ZTI7dBgW_Kc, vtable _ZTV7dBgW_Kc.
  */
 #include "dBgW_Kc.h"
 #include "dBgW.h"

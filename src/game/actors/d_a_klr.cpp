@@ -17,7 +17,7 @@
  *
  * What stays, and why:
  * - PlayBank3SoundAtPosition and Vec3_Add have no shared header, so
- *   they keep a local extern "C" block. gKillerBodyModelFile / 021282f0 are
+ *   they keep a local extern "C" block. gKillerBodyModelFile / gKillerFaceModelFile are
  *   the model handles, in overlay data this TU does not own.
  */
 

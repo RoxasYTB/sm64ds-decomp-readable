@@ -109,7 +109,7 @@ struct daDgr_c : dBgActor_c {
     void UpdateModelMatrix();
 
     /* slot 31 (Kill) is NOT overridden: the vtable word at _ZTV7daDgr_c
-       + 0x7c is 0x020ee55c, identical to dBgActor_c's own slot 31 -- confirmed
+       + 0x7c is dBgActor_c::Kill, identical to dBgActor_c's own slot 31 -- confirmed
        by reloc, not assumed. */
 };
 

@@ -20,8 +20,8 @@
  *   declares both. The ROM mangle is RK7Vector3 (const Vector3 &); a pointer
  *   argument is byte-identical, so this caller alone does not prove the
  *   reference spelling -- the header's definition-side reading does.
- * - sObjC0WaterTexAnim / 02111c90 BTA / CLPS handles; this TU consumes
- *   them, overlay .data owns them. The 021124c8 / 021124d0 KCL / BMD
+ * - sObjC0WaterTexAnim / sObjC0WaterClps BTA / CLPS handles; this TU consumes
+ *   them, overlay .data owns them. The gC0WaterCollisionFile / gC0WaterModelFile KCL / BMD
  *   handles are defined at the end of this file.
  * - gSaveBlock.file.flags2 & 0x80000 is the same group flag
  *   daObjC0_Switch_c::OnGroundPounded writes; this water drains when it is

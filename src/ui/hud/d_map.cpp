@@ -1,9 +1,9 @@
 //cpp
 /* dMap_c -- the touch-screen minimap actor (ov002). It derives from dBase_c; the class
- * name is the cartridge's RTTI spelling (_ZTS6dMap_c, _ZTI6dMap_c
- * at 0x0210c168, _ZTV6dMap_c).
+ * name is the cartridge's RTTI spelling (_ZTS6dMap_c, _ZTI6dMap_c,
+ * _ZTV6dMap_c).
  *
- * One translation unit, twelve functions, 0x020f975c..0x020fb8f8: the
+ * One translation unit, twelve functions, from ~dMap_c up to dMeter_c's: the
  * destructor pair, the two coordinate helpers FixTHIPaintingRoomPos and
  * UpdateLevelSpecific, the five fBase_c/dBase_c virtuals it overrides
  * (InitResources, CleanupResources, OnPendingDestroy, Render, Behavior), the

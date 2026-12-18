@@ -9,9 +9,9 @@
 struct daPly_c;
 
 /* Bob-omb Buddy, the pink Bob-omb that opens a level's cannon (profile
- * RED_BOMBHEI). ROM RTTI daRedBombhei_c: _ZTI14daRedBombhei_c at ov084
- * 0x021309f4 names the string "14daRedBombhei_c" and its base
- * as _ZTI8dActor_c; the vtable's address point is 0x02130a38.
+ * RED_BOMBHEI). ROM RTTI daRedBombhei_c: _ZTI14daRedBombhei_c in ov084
+ * names the string "14daRedBombhei_c" and its base as _ZTI8dActor_c; the
+ * vtable is _ZTV14daRedBombhei_c.
  *
  * daRedBombhei_c_classInit allocates 0x1f0, runs dActor_c's
  * C2, stores the vtable and constructs the three members below. Only the

@@ -13,8 +13,10 @@ struct Thing;
  * and the ROM matches that file on every point checked:
  *
  *   - each manager is built from NSMBW's callback. The member-pointer
- *     constants are 0x02099f60 connectProc, 0x02099f70 createPack,
- *     0x02099f48 executePack, 0x02099f68 drawPack and 0x02099f50 deletePack;
+ *     constants are gConnectProcessFunction (connectProc),
+ *     gCreateProcessFunction (createPack), gExecuteProcessFunction
+ *     (executePack), gDrawProcessFunction (drawPack) and
+ *     gDeleteProcessFunction (deletePack);
  *   - src/fListNode.cpp defines them in NSMBW's definition order (connect,
  *     create, execute, draw, delete), which __sinit_fListNode.cpp follows;
  *   - mainLoop walks delete, create, execute, draw, then connect, NSMBW's

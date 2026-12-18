@@ -153,21 +153,21 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     /* mBits records: the 50 on-course objects, dispatched by the four
        sinit-built PMF tables at sSnowballBitStateTable/38/50/70 */
     void Bit_DrawAll();                   /* render live mBits records */
-    void Bit_StateFallSlowDown(int idx);  /* table 02143020 entry 2: cooldown tick */
-    void Bit_StateFallSpeedUp(int idx);   /* table 02143020 entry 1 */
-    void Bit_StateFallStart(int i);       /* table 02143020 entry 0 */
-    void BitA_StateDriftStop(int idx);    /* table 02143070 entry 3 */
-    void BitA_StateDriftLeft(int i);      /* table 02143070 entry 2 */
-    void BitA_StateDriftRight(int index); /* table 02143070 entry 1 */
-    void BitA_StatePause(int i);          /* table 02143070 entry 0 */
-    void Bit_RunKindA(int i);      /* table 02143038 entry 2: dispatches 02143070 + 02143020 on elem i */
-    void BitB_StateDriftStop(int i);      /* table 02143050 entry 3 */
-    void BitB_StateDriftLeft(int idx);    /* table 02143050 entry 2 */
-    void BitB_StateDriftRight(int index); /* table 02143050 entry 1 */
-    void BitB_StatePause(int idx);        /* table 02143050 entry 0 */
-    void Bit_RunKindB(int idx);    /* table 02143038 entry 1: dispatches 02143050 on state */
-    void Bit_PickKind(int idx);    /* table 02143038 entry 0 */
-    void Bit_UpdateAll();          /* walk mBits, dispatch table 02143038 */
+    void Bit_StateFallSlowDown(int idx);  /* table sSnowballBitStateTable entry 2: cooldown tick */
+    void Bit_StateFallSpeedUp(int idx);   /* table sSnowballBitStateTable entry 1 */
+    void Bit_StateFallStart(int i);       /* table sSnowballBitStateTable entry 0 */
+    void BitA_StateDriftStop(int idx);    /* table sSnowballBitAStateTable entry 3 */
+    void BitA_StateDriftLeft(int i);      /* table sSnowballBitAStateTable entry 2 */
+    void BitA_StateDriftRight(int index); /* table sSnowballBitAStateTable entry 1 */
+    void BitA_StatePause(int i);          /* table sSnowballBitAStateTable entry 0 */
+    void Bit_RunKindA(int i);      /* table sSnowballBitKindTable entry 2: dispatches sSnowballBitAStateTable + sSnowballBitStateTable on elem i */
+    void BitB_StateDriftStop(int i);      /* table sSnowballBitBStateTable entry 3 */
+    void BitB_StateDriftLeft(int idx);    /* table sSnowballBitBStateTable entry 2 */
+    void BitB_StateDriftRight(int index); /* table sSnowballBitBStateTable entry 1 */
+    void BitB_StatePause(int idx);        /* table sSnowballBitBStateTable entry 0 */
+    void Bit_RunKindB(int idx);    /* table sSnowballBitKindTable entry 1: dispatches sSnowballBitBStateTable on state */
+    void Bit_PickKind(int idx);    /* table sSnowballBitKindTable entry 0 */
+    void Bit_UpdateAll();          /* walk mBits, dispatch table sSnowballBitKindTable */
     void Bit_InitAll();            /* reset the mBits records */
 
     /* 0x4f38 -- the generated course, 0x10 lanes of 0x2e0 rows. The stride

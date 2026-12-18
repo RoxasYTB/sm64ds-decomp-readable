@@ -1,6 +1,6 @@
 //cpp
-/* dsmt_file_cache -- ov007 unit: 4 functions and the
- * file-cache bss 0x02103368..0x02103428.
+/* dsmt_file_cache -- ov007 unit: 4 functions and the file-cache bss
+ * (gFileCacheLoadHook up to gChoiceState).
  *
  * The title menu's file cache. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
@@ -21,8 +21,7 @@
  *
  * Edges: the bss words are referenced by these
  * four functions and nothing else in the overlay. The previous function,
- * Cursor_TouchItem, belongs to the module of bss 0x02103360
- * (dsmt_cursor); the next one, ItemView_DrawNumber, touches none of this
+ * Cursor_TouchItem, belongs to the module of bss sCursor (dsmt_cursor); the next one, ItemView_DrawNumber, touches none of this
  * module's data.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

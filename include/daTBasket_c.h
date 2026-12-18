@@ -25,7 +25,7 @@
  * helper and daTrs_c::CleanupResources; Render, Behavior, InitResources and
  * the factory each sit between other classes' members), so every member is
  * defined in src/game/actors/d_a_trs.cpp, in ROM order. ~daTBasket_c is defined
- * there once, out of line: D1 0x02115fc4, D0 0x0211600c, homeless D2 licensed.
+ * there once, out of line: D1, then D0, homeless D2 licensed.
  *
  * deslop leftovers:
  * - Sound::PlaySecretSound uses the shared declaration in Sound.h.

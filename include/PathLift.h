@@ -6,8 +6,8 @@
 #include "dBgW_KcMbg.h"
 #include "PathPtr.h"
 
-/* The ROM names this class dPathLiftActor_c in its RTTI record at
- * ov002:0x0210af0c. It is the shared base for the path-lift actors, derives
+/* The ROM names this class dPathLiftActor_c in its RTTI record
+ * (_ZTI16dPathLiftActor_c, ov002). It is the shared base for the path-lift actors, derives
  * from dBgActor_c, and its own data starts
  * in the base's tail padding at 0x31e (dBgActor_c's last field ends there and its
  * size rounds to 0x320).

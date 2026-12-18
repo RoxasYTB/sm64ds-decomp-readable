@@ -41,7 +41,7 @@ struct daTrsTrap_c : dActor_c {
     u8  mStepIndex;              /* 0x151 */
     u8  mInitLatch;              /* 0x152 -- merry-go-round skips occupancy once, then latches this */
     /* Merry-go-round occupancy: a rider stands on the mesh or the area is
-       showing. Written every frame; the Boo (daTrs_c, 021163d0) reads it. */
+       showing. Written every frame; the Boo (daTrs_c, daTrs_c::IsTrapOccupied) reads it. */
     u8  mOccupiedFlag;           /* 0x153 */
     u8 mUnk154;                  /* 0x154 -- zeroed by InitResources, no reader recovered */
     /* KAIDAN release: the Boo's death path finds the master
@@ -73,10 +73,10 @@ struct daTrsTrap_c : dActor_c {
        dispatch table sTrsTrapStates. Nothing in the ROM names them; three
        follow N64's bhv_*_loop names for the same objects, the staircase's is
        coined to match. */
-    void UpdateStaircase();    /* 0 KAIDAN    -- staircase rise, 0x0211cc18 */
-    void UpdateTiltingTrap();  /* 1 TERESAPIT -- trapdoor tilt,  0x0211cb54 */
-    void UpdateBookshelf();    /* 2 BOOKSHELF -- shelf slide,   0x0211c89c */
-    void UpdateMerryGoRound(); /* 3 MERRYGOROUND -- spin,       0x0211c7b0 */
+    void UpdateStaircase();    /* 0 KAIDAN    -- staircase rise */
+    void UpdateTiltingTrap();  /* 1 TERESAPIT -- trapdoor tilt */
+    void UpdateBookshelf();    /* 2 BOOKSHELF -- shelf slide */
+    void UpdateMerryGoRound(); /* 3 MERRYGOROUND -- spin */
 
     /* Called from Behavior and the merry-go-round state: the model matrix
        refresh and the merry-go-round occupancy test. */

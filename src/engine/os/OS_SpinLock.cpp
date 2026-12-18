@@ -10,8 +10,7 @@
  *
  * mwccarm emits an asm function where it stands and defers the C bodies,
  * which come out in reverse. So the three asm functions open the run and the
- * C functions read bottom-up: OSi_WaitByLoop, OS_InitLock at
- * 0x02057320.
+ * C functions read bottom-up: OSi_WaitByLoop, OS_InitLock.
  */
 #include "nitro/os/system.h"
 #include "nitro/hw/registers.h"

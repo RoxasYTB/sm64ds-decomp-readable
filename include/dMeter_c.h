@@ -71,8 +71,7 @@ struct dMeter_c : dBase_c {
     /* --- vtable --- */
     /* DEFINED INLINE, the same shape dBase_c uses and for the same reason: an
        inline body is what makes mwccarm emit D1 ahead of D0 and emit no D2 at
-       all, which is the order the cartridge records and
-       0x020fb928. It also moves the key function down to InitResources, the
+       all, which is the order the cartridge records (D1, then D0). It also moves the key function down to InitResources, the
        first virtual below it that is left out of line -- and that one is defined
        in this class's own translation unit, so the vtable and the RTTI chain are
        still emitted there. */
@@ -82,8 +81,7 @@ struct dMeter_c : dBase_c {
        are already decompiled and byte-matching in this tree, which is what makes
        them worth reading twice. _ZTV8dMeter_c slot 0 pointed at fBase_c::InitResources
        and slot 6 at fBase_c::Behavior, while the ROM has
-       ov002:_ZN8dMeter_c13InitResourcesEv and ov002:_ZN8dMeter_c8BehaviorEv
-       (0x020fd7a4).
+       ov002:_ZN8dMeter_c13InitResourcesEv and ov002:_ZN8dMeter_c8BehaviorEv.
        No `virtual` keyword, matching the overrides beside it: a derived declaration
        of a base virtual overrides whether or not it repeats the word.
        Measured by tools/romdata_check.py, the only gate that reads vtable bytes --

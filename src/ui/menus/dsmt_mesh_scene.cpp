@@ -23,7 +23,7 @@
  * is called only by MeshScene_Poke. The previous function,
  * AimParticles, references no ov007 data and is called only from
  * PoseFigure; the next one, ScreenFade_Update, starts the
- * screen-fade module (dsmt_screen_fade, bss 0x02104bd8).
+ * screen-fade module (dsmt_screen_fade, bss sScreenFade).
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

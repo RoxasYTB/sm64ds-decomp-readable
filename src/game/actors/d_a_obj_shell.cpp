@@ -190,8 +190,8 @@ int daObjShell_c::Render() {
 }
 
 /* Three releases, all of this overlay's own handles, and they are the same
- * three InitResources loads: the model at 0211c9c4 and the two animations at
- * 0211c9cc (the lunge) and 0211c9bc (the idle) that Behavior switches
+ * three InitResources loads: the model at gObjShellModelFile and the two animations at
+ * gObjShellOpenAnimationFile (the lunge) and gObjShellCloseAnimationFile (the idle) that Behavior switches
  * between. InitResources loads them animations-first; the release order here
  * is model-first, which is the ROM's and is reproduced verbatim.
  */

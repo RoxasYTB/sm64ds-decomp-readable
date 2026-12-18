@@ -15,18 +15,18 @@
  * Menu_Shutdown, which tears every menu module down) releases file
  * 0x17 and frees the block.
  * MenuEffect_UploadVram seeds the four counters gMenuEffectPaletteVramHigh..
- * 02103440 and installs MenuEffect_AllocTextureVram / MenuEffect_AllocPaletteVram as manager
+ * gMenuEffectTextureVramLow and installs MenuEffect_AllocTextureVram / MenuEffect_AllocPaletteVram as manager
  * callbacks; each callback returns one counter and moves it by its
  * argument. MenuEffect_Spawn spawns a system into an empty slot,
  * MenuEffect_Remove / MenuEffect_RemoveAll remove one or both, MenuEffect_GetSystem returns a slot and
  * MenuEffect_UpdateAndDraw runs the manager.
  *
  * Edges: every function here touches this module's bss block
- * 0x02103434..0x02103458 or calls one that does, and nothing outside the
+ * (gMenuEffectPaletteVramHigh up to gGlyphSheetFirstTile) or calls one that does, and nothing outside the
  * range touches it. The previous function, Display_Create, is a
  * helper of Work_CreateDisplay and touches none of it; the next one,
  * MenuText_ClearMainPlane, belongs to the module whose bss block starts at
- * 0x02103458.
+ * gGlyphSheetFirstTile.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

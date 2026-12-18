@@ -31,19 +31,19 @@
  * storing the vtable word, and they are byte-identical -- but the compiler
  * emitted BOTH, so this is not a one-body alias:
  *
- *   0x0203968c  sits in vtable slot 0, and nothing bl's it   -> D1
- *   0x02039658  bl'd by dBgW_Kc's D0/D1/D2, never in a
- *               vtable (currently named _ZN4dBgWD2Ev)       -> D2
+ *   one copy  sits in vtable slot 0, and nothing bl's it    -> D1
+ *   other     bl'd by dBgW_Kc's D0/D1/D2, never in a
+ *             vtable (currently named _ZN4dBgWD2Ev)         -> D2
  *
  * By the #774 rule (a class vtable carries [D1, D0] and never D2; D2 is
  * reached by direct call alone) the symbol names are CORRECT as they stand:
- * symbols.txt calls 0x0203968c `_ZN4dBgWD1Ev' and 0x02039658
+ * symbols.txt calls the first `_ZN4dBgWD1Ev' and the second
  * `_ZN4dBgWD2Ev', which is exactly what the two bullets above
  * derive. #1203 settled it.
  *
  * Re-verified 2026-08-19 against the cartridge: the word in vtable slot 0
- * is 0x0203968c; that address has ONE reference in
- * config/arm9/relocs.txt -- the vtable itself -- and 0x02039658 has THREE,
+ * is _ZN4dBgWD1Ev; that function has ONE reference in
+ * config/arm9/relocs.txt -- the vtable itself -- and _ZN4dBgWD2Ev has THREE,
  * the direct calls. D1-in-vtable, D2-direct-called, as the rule requires.
  *
  * This paragraph used to conclude the opposite ("the symbol names are on the
@@ -51,8 +51,8 @@
  * it asked for a symbols.txt rename. Do not make that rename; nothing here
  * is misnamed.
  *
- * dBgW_Kc next door emits a byte-identical D1/D2 pair too (0x02039864
- * in the vtable, 0x020397fc direct-called), so "only one body is ever
+ * dBgW_Kc next door emits a byte-identical D1/D2 pair too (D1 in the
+ * vtable, D2 direct-called), so "only one body is ever
  * emitted" does not hold for this family.
  *
  * LAYOUT is pinned by the Reset member (called from C2) and

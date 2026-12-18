@@ -3,8 +3,8 @@
 
 /* THE CLASS NAME IS THE CARTRIDGE'S. ov002 holds the length-prefixed Itanium
  * type-name string `7da1up_c\0`, and _ZTI7da1up_c
- * is the matching __si_class_type_info whose +8 word reaches _ZTI12dEnemyBase_c
- * at 0x021081c0. The project used to call this class OneUpMushroom; that word
+ * is the matching __si_class_type_info whose +8 word reaches _ZTI12dEnemyBase_c.
+ * The project used to call this class OneUpMushroom; that word
  * is absent from every executable image in every encoding tested, so it was a
  * coined name and is gone.
  *
@@ -12,7 +12,7 @@
  * the two factories da1up_c_classInit_ONEUPKINOKO / _SCALEUP_KINOKO and the two
  * registry descriptors g_profile_ONEUPKINOKO / _SCALEUP_KINOKO. ONEUPKINOKO and
  * SCALEUP_KINOKO themselves are NOT coined -- they are ROM-attested ASCII in
- * arm9's actor debug-name table and 0x02090658, profile ids 276
+ * arm9's actor debug-name table (sActorDebugNameScaleupKinoko), profile ids 276
  * and 277 -- but the `classInit` and `g_profile_` affixes are later EAD lineage,
  * not SM64DS symbols. Every FIELD NAME below is a project invention too.
  * Constructor/destructor calls support the owned-subobject types and offsets;
@@ -124,8 +124,7 @@ struct da1up_c : dEnemyBase_c {
        non-virtual function into an override or repair five vtable slots.
 
        The destructor stays OUT OF LINE and declared FIRST, so it is this
-       class's key function: the ROM puts D1 below D0 at
-       0x020aee88 with no D2, and out-of-line plus `#pragma defer_codegen off`
+       class's key function: the ROM puts D1 below D0 with no D2, and out-of-line plus `#pragma defer_codegen off`
        is the form that reproduces that order. */
     virtual ~da1up_c();
 

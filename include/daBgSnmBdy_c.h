@@ -17,7 +17,7 @@
  * was a coined readable spelling with no cartridge attestation; it is retired.
  *
  * BASE. dActor_c directly. _ZTI12daBgSnmBdy_c is a three-word
- * __si_class_type_info whose +8 word is 0x0208e390 == _ZTI8dActor_c, so
+ * __si_class_type_info whose +8 word is _ZTI8dActor_c, so
  * dActor_c is the sole base at offset zero. The vtable is 31
  * slots -- exactly dActor_c's own length, which a dBgActor_c child could not
  * be (dBgActor_c adds a 32nd slot). Seven of the 31 are overridden: 0, 3, 6,

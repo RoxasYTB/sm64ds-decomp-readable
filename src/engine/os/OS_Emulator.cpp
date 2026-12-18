@@ -1,6 +1,5 @@
 //cpp
-/* Console detection (the Nitro SDK's os_emulator.c), arm9 .text
- * 0x0205865c..0x020587e4.
+/* Console detection (the Nitro SDK's os_emulator.c), in arm9 .text.
  *
  * OS_GetConsoleType works out once what the game runs on, caches it in
  * OSi_ConsoleTypeCache (OSi_ConsoleTypeCache) and returns it. The high nibble says

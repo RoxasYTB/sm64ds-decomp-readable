@@ -4,8 +4,8 @@
 #include "types.h"
 
 /* Derives from dEnemyBase_c. Two independent witnesses agree on the layout:
- * the class's own destructor destroys each member, and the factory at
- * 0x0212ed54 (historical alias LakituBro_Spawn) constructs the same types at
+ * the class's own destructor destroys each member, and the factory
+ * daC_Jugem_c_classInit (historical alias LakituBro_Spawn) constructs the same types at
  * the same offsets before storing _ZTV11daC_Jugem_c.
  *
  *     0x110 dExtAnmModel_c                  0x64    -> 0x174

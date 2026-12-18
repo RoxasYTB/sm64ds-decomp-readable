@@ -7,11 +7,10 @@
  *
  * THE NAME IS THE CARTRIDGE'S, NOT COINED. The tree called this class `Thwomp`
  * until the rename that preceded its TU promotion. Measured from
- * extracted/overlays/overlay_0091.bin (module base 0x02130f00): the vtable
- * address point 0x02135174 carries its typeinfo pointer, whose
- * value 0x0213512c is _ZTI7daDsn_c; that record's words are
- * { 0x0209a764 (__si_class_type_info vtable), 0x02135120 (name), 0x021137f8
- * (_ZTI11daDsnBase_c) }, and the name string reads literally
+ * extracted/overlays/overlay_0091.bin: the vtable _ZTV7daDsn_c carries its
+ * typeinfo pointer, _ZTI7daDsn_c; that record's words are
+ * { the __si_class_type_info vtable, _ZTS7daDsn_c (name),
+ * _ZTI11daDsnBase_c }, and the name string reads literally
  * "7daDsn_c". No `Thwomp` RTTI record exists anywhere in the image.
  *
  * IT DOES NOT DERIVE FROM dBgActor_c. It derives from daDsnBase_c, which derives
@@ -100,7 +99,7 @@ struct daDsn_c : daDsnBase_c {
        Behavior, the first declared virtual that is neither inline nor pure,
        which src/game/actors/d_a_dsn.cpp defines, so that TU emits _ZTV7daDsn_c. And
        an out-of-line definition makes mwccarm emit D0 ahead of D1, the reverse
-       of the cartridge (0x02132938 D1, 0x02132998 D0). */
+       of the cartridge (D1, then D0). */
     virtual ~daDsn_c() {}
 
     /* The two the base declares `= 0`; this class supplies both. */

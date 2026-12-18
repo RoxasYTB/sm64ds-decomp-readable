@@ -47,7 +47,8 @@ struct dBase_c : fBase_c {
     virtual void AfterInitResources(u32 vfSuccess);
 
     /* Static: no `this`. In the ROM this is a 0xc-byte veneer that tail-calls
-       0x02042ffc (ldr ip,[pc]; bx ip; .word), so it has no body of its own.
+       fBase_c::createChild (ldr ip,[pc]; bx ip; .word), so it has no body of
+       its own.
 
        It RETURNS the actor it built, and a veneer is exactly the shape that
        cannot say so: three words of `ldr ip,[pc]; bx ip; .word` evidence no

@@ -1,6 +1,6 @@
 //cpp
-/* The ARM9 sound command queue (the Nitro SDK's SND_command.c), arm9 .text
- * 0x0205adf8..0x0205b470.
+/* The ARM9 sound command queue (the Nitro SDK's SND_command.c), in arm9
+ * .text.
  *
  * The 256 SNDCommand records start on the free list. SND_AllocCommand takes
  * one, SND_PushCommand appends it to the reserve list, and

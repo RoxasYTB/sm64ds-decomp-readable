@@ -12,7 +12,7 @@
  * - dBgW::SetBeforeClsnCallback / dBgW::SetStoodOnCallback: InitResources stores
  *   dBgW::UpdatePosWithTransform and &StoodOnCallback on mMeshCollider.
  * - PlayBank3SoundAtPosition: Behavior plays 0x17b at mCamSpacePos.
- * - gWcObj02ModelFile / 02114248 are this TU's BMD/KCL file handles;
+ * - gWcObj02ModelFile / gWcObj02CollisionFile are this TU's BMD/KCL file handles;
  *   sObjWcObj02Clps, the CLPS block, is defined in the stage-map TU
  *   (d_s_map_ov029.c).
  */

@@ -37,9 +37,9 @@
  * `fBase_c::operator new(1020)` -- 0x3fc -- and stores this class's
  * vtable, so that literal IS this class's sizeof.
  *
- * SM64DS RTTI names the implementation daIbl_c: _ZTS7daIbl_c at
- * 0x02147f40, _ZTI7daIbl_c, and the vtable _ZTV7daIbl_c at
- * 0x02147f7c that the factory and destructor store. The reconstructed
+ * SM64DS RTTI names the implementation daIbl_c: _ZTS7daIbl_c,
+ * _ZTI7daIbl_c, and the vtable _ZTV7daIbl_c that the factory and
+ * destructor store. The reconstructed
  * factory daIbl_c_classInit (historical alias
  * RollingIronBall_Spawn) constructs it for the IRONBALL
  * registry profile.

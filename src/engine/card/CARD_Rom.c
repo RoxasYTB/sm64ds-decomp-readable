@@ -1,5 +1,4 @@
-/* Card ROM reads (the Nitro SDK's card_rom.c), arm9 .text
- * 0x02060890..0x02060f60.
+/* Card ROM reads (the Nitro SDK's card_rom.c), in arm9 .text.
  *
  * ntrtwl/NitroSDK libraries/card/src/card_rom.c (and pret/pokediamond's
  * arm9/lib/NitroSDK/src/CARD_rom.c) define, in this order,

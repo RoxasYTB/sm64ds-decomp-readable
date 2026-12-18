@@ -8,8 +8,7 @@
 #include "math/Matrix.h"
 
 /* daEyBm_c is the ROM's own RTTI name for this class (this tree once coined it
- * MrI_Projectile): the typeinfo at ov071
- * 0x02122db8 names dActor_c as the sole base at offset 0, and the class's
+ * MrI_Projectile): the typeinfo _ZTI8daEyBm_c in ov071 names dActor_c as the sole base at offset 0, and the class's
  * vtable (31 slots, same count as dActor_c's) is what pairs it
  * to daEyBm_c_classInit (historical alias MrI_Projectile_Spawn), which stores
  * that address after allocating 0x334

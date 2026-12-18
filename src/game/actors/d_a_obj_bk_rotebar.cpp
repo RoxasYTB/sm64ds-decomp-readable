@@ -13,7 +13,7 @@
  * inline dtor in daObjBk_Rotebar_c.h declared first emits D1 then D0, no D2.
  *
  * Notes:
- * - gBkRotebarCollisionFile / 02114a8c are this overlay's KCL/BMD handles.
+ * - gBkRotebarCollisionFile / gBkRotebarModelFile are this overlay's KCL/BMD handles.
  * - sObjBkRotebarClps is the CLPS block in overlay .data this TU does
  *   not own.
  * - g_profile_BK_ROTEBAR lives outside this TU (S14).

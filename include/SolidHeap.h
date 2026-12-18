@@ -4,8 +4,8 @@
  *
  * class SolidHeap: 15 matched functions, 1 own field, 16 vtable slots.
  *
- * THE CLASS IS `mHeap::SolidHeap_t', THE ROM'S OWN NAME (RTTI record at
- * arm9:0x02099cf8, mangled N5mHeap11SolidHeap_tE). `SolidHeap' is a typedef
+ * THE CLASS IS `mHeap::SolidHeap_t', THE ROM'S OWN NAME (RTTI record
+ * _ZTIN5mHeap11SolidHeap_tE). `SolidHeap' is a typedef
  * kept for the tree's older spelling; see include/Heap.h.
  *
  * ==== IT DERIVES FROM Heap, AND IT DID NOT SAY SO ====

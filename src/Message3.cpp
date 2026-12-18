@@ -1948,7 +1948,7 @@ void LoadFont3D(void) {
  * to SetTextGlobalsVS to split it into the four pointers the renderer reads.
  * The order is a descending chain rather than a switch, and the final `else` is the
  * default rather than a sixth language -- languages 5..2 have their own tables and
- * everything else falls back to 0x02092d3c. */
+ * everything else falls back to the last table. */
 void Message::LoadTextVS() {
     if (GetOwnerLanguage() == 5) {
         gVsMessageBankBase = (int)&data_020937bc;

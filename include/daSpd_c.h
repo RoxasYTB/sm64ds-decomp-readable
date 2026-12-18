@@ -24,8 +24,7 @@
  * object for the SPIDER registry profile.
  */
 
-/* ROM RTTI: _ZTS7daSpd_c 0x02122bf0, _ZTI7daSpd_c 0x02122bfc, vtable
- * _ZTV7daSpd_c 0x02122c2c. d_a_spd.cpp emits all three and the manifest
+/* ROM RTTI: _ZTS7daSpd_c, _ZTI7daSpd_c, vtable _ZTV7daSpd_c. d_a_spd.cpp emits all three and the manifest
  * compares them against the cartridge. */
 struct daSpd_c : dActor_c {
     dExtAnmModel_c mAnmModel;                /* 0x0d4 */
@@ -50,8 +49,8 @@ struct daSpd_c : dActor_c {
     u8  mCoinCount;                          /* 0x3aa */
     u8  pad_3ab[0x1];
 
-    /* Inline: mwcc emits D1 then D0 and no D2, which is the cartridge pair
-       (0x0211f000, 0x0211f048). The body stays on this line so the header
+    /* Inline: mwcc emits D1 then D0 and no D2, which is the cartridge pair.
+       The body stays on this line so the header
        field walk still sees the brace. */
     virtual ~daSpd_c() {} /* slots 16 (D1), 17 (D0) */
 

@@ -19,9 +19,9 @@
  * STATES. mState (daObjHatenaBlock_c::State) indexes the {enter, update}
  * table at sHatenaBlockStates: ChangeState enters a state,
  * CallStateUpdate (top of Behavior) runs its update:
- *   IDLE      enter 02149d80  update 02149ccc  (mega-player check)
- *   BOUNCING  enter 02149c78  update 021498e0  (squash, then the prize)
- *   POPPED    enter 021498c4  update 02149878  (300-frame wait)
+ *   IDLE      EnterIdle      UpdateIdle      (mega-player check)
+ *   BOUNCING  EnterBouncing  UpdateBouncing  (squash, then the prize)
+ *   POPPED    EnterPopped    UpdatePopped    (300-frame wait)
  * The names are descriptive; the ROM stores none. Prize rows are
  * sHatenaBlockPrizeSpawners (rows 0..7 by content, 4 columns by hitter) and
  * sHatenaBlockVsPrizeSpawners (VS); the spawners are the func_ov102_02149xxx
@@ -60,7 +60,8 @@
  *   spawn parameters handed to the prizes (STAR |0x40, COIN 2, BOMBHEI 4);
  *   what dBgActor_c::IsClsnInRange's two arguments and
  *   the two mesh-collider words poked in Behavior are; the files loaded at
- *   gFeatherModelFile and gLuigiCapModelFile / 0210d9c0 / 0210da40; why
+ *   gFeatherModelFile, gLuigiCapModelFile, gWarioCapModelFile and
+ *   gMarioCapModelFile; why
  *   the hitter's param1 picks the prize column (it is clamped to 0..3 and
  *   the table has no column names); and why a lost cap swaps the prize for a
  *   BOMBHEI.

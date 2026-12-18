@@ -392,7 +392,7 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
 #pragma opt_propagation on
 
 /* -------------------------------------------------------------------------- */
-/* 0x02021024  size 0x480. One object, one scale, one rotation.
+/* One object, one scale, one rotation.
  * Scale and rotation are ints. */
 OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, int scale0,
                      int rot0) {

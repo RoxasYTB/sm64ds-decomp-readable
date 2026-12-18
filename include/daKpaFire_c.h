@@ -72,7 +72,7 @@
 /* ROM identity (SM64DS proves daKpaFire_c, not the coined BowserFire):
  * _ZTI11daKpaFire_c at ov060, _ZTS11daKpaFire_c
  * ("11daKpaFire_c"), _ZTV11daKpaFire_c whose typeinfo word
- * points at that _ZTI. daKpaFire_c_classInit (0x02117938, KOOPAFIRE profile)
+ * points at that _ZTI. daKpaFire_c_classInit (KOOPAFIRE profile)
  * stores this vtable; the D1/D0 below fill its slots 16/17. */
 struct daKpaFire_c : dEnemyBase_c {
     dBgCh_Actr mWithMeshClsn;       /* 0x110 */

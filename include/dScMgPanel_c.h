@@ -25,7 +25,7 @@ struct dScMgPanel_Banner {
     u8 pad_0f;
 };
 
-/* Sub-screen BG0 shake after a miss (Shake_StateLoseTry/02104a10);
+/* Sub-screen BG0 shake after a miss (Shake_StateLoseTry/Shake_StateShake);
    state indexes sPanelShakeStateTable. */
 struct dScMgPanel_Shake {
     s32 unk_00;
@@ -129,8 +129,8 @@ struct dScMgPanel_c : dScMgBase_c {
     u8 mFace[0x24];    /* 0x4f1e current face, flipped by the deal and by touches */
     u8 mGoal[0x24];    /* 0x4f42 solved pattern; set by the deal, compared
                                 against mFace, drawn as the overlay sprite */
-    u8 mVisible[0x24]; /* 0x4f66 drawn only while non-zero (02105ab4);
-                                02106048 sets every entry at intro end */
+    u8 mVisible[0x24]; /* 0x4f66 drawn only while non-zero (DrawPanels);
+                                ShowAllPanels sets every entry at intro end */
     u8 mFastFlip[0x24]; /* 0x4f8a set (with mKind 1) where Answer_StateFind-
                            Solution, _StateResetBoard and UpdateMoves flip a
                            panel: Panel_StateFlip then steps every 4 frames,

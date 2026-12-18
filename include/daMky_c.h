@@ -67,10 +67,10 @@ struct daMky_c : dActor_c {
        [src/game/actors/d_a_mky.cpp: daMky_c_classInit_MONKEY_THIEF,
         daMky_c_classInit_MONKEY_STAR, daMky_c::~daMky_c] */
     dBgCh_Actr mWithMeshClsn;            /* 0x194 */
-    /* 02112094 builds the cap attachment matrix here and stores
+    /* UpdateModelAndCap builds the cap attachment matrix here and stores
        &mCapMtx on the spawned cap at +0xc8. */
     Matrix4x3 mCapMtx; /* 0x350 */
-    /* Init copies mPos then adds 0x64000 to Y. 02111734 restores from here. */
+    /* Init copies mPos then adds 0x64000 to Y. ReturnToPerch restores from here. */
     Vector3 mPerchPos; /* 0x380 */
     /* Copy of mPos seeded in InitResources. UpdateSafePos updates
        it after a ground check; ReturnToPerch also resets it.
@@ -81,8 +81,8 @@ struct daMky_c : dActor_c {
        call at +0x398. Trivial (no dtor), so _ZN7daMky_cD0Ev does not destroy
        it. */
     PathPtr mPathPtr;            /* 0x398 */
-    s32 mPathNode;               /* 0x3a0 -- 02111b20 GetNode index */
-    /* 021141a8 stores &sMkyStates[idx]; 02114170/02114134 call through. */
+    s32 mPathNode;               /* 0x3a0 -- FollowPath GetNode index */
+    /* ChangeState stores &sMkyStates[idx]; CallStateEnter/CallStateUpdate call through. */
     StateFunctions *mStateDesc; /* 0x3a4 */
     daPly_c *mPlayer;           /* 0x3a8 -- closest/contact player or mEatingPlayer copy */
     /* The cap-thief group. Only actor 0x10b (the MONKEY_THIEF profile) runs it: it reads the
@@ -96,14 +96,14 @@ struct daMky_c : dActor_c {
     s32 mCapUniqueID;            /* 0x3ac */
     u32 mCapPlayerNo;            /* 0x3b0 */
     s32 mState;             /* 0x3b4 -- EnterState0..10 each write 0..10 */
-    s32 mPrevState;         /* 0x3b8 -- 02111bc4 snapshots mState; 021141a8(this, mPrevState) */
+    s32 mPrevState;         /* 0x3b8 -- HandleContact snapshots mState; ChangeState(this, mPrevState) */
     s32 mCagePushProgress;  /* 0x3bc */
     u8  pad_3c0[6];
     u8  mActionTimer;       /* 0x3c6 -- EnterState10 arms 0x1e; DecIfAbove0_Byte */
     u8 mSubState;           /* 0x3c7 -- this TU switches on it; not padding */
     u8  mHasSpawnedCap;     /* 0x3c8 */
     u8 mPlayerWasOwnCharacter; /* 0x3c9 -- St_ThiefGrabbed_Main: daPly_c mCharacter == param1 */
-    u8  mAnimIdx;           /* 0x3ca -- 02111a00 indexes data_ov030_02115bc8 */
+    u8  mAnimIdx;           /* 0x3ca -- CycleIdleAnimation indexes data_ov030_02115bc8 */
     u8 mResetTimer;         /* 0x3cb -- counts down from 0x96 before perch-reset checks */
 
     /* The state machine.  Entered through ChangeState(this, N),
@@ -142,17 +142,17 @@ struct daMky_c : dActor_c {
        order is what pairs a tick with the EnterState above that writes that
        number. The words are coined from what each body does.
 
-           state  0  St_Follow_Main        0x02113ff0  PMF record 19 of 22
-           state  1  St_KeepAway_Main      0x02113d20  PMF record 17 of 22
-           state  2  St_Jump_Main          0x02113b38  PMF record 15 of 22
-           state  3  St_ThiefGrabbed_Main  0x021136b0  PMF record 10 of 22
-           state  4  St_StarGrabbed_Main   0x02113324  PMF record  2 of 22
-           state  5  St_ThiefEaten_Main    0x02113094  PMF record 11 of 22
-           state  6  St_StarEaten_Main     0x02112da0  PMF record 12 of 22
-           state  7  St_LeaveMouth_Main    0x02112a84  PMF record 13 of 22
-           state  8  St_PushCage_Main      0x02112578  PMF record  1 of 22
-           state  9  St_Wait_Main          0x02112400  PMF record 21 of 22
-           state 10  St_Flee_Main          0x021122b0  PMF record 14 of 22 */
+           state  0  St_Follow_Main        PMF record 19 of 22
+           state  1  St_KeepAway_Main      PMF record 17 of 22
+           state  2  St_Jump_Main          PMF record 15 of 22
+           state  3  St_ThiefGrabbed_Main  PMF record 10 of 22
+           state  4  St_StarGrabbed_Main   PMF record  2 of 22
+           state  5  St_ThiefEaten_Main    PMF record 11 of 22
+           state  6  St_StarEaten_Main     PMF record 12 of 22
+           state  7  St_LeaveMouth_Main    PMF record 13 of 22
+           state  8  St_PushCage_Main      PMF record  1 of 22
+           state  9  St_Wait_Main          PMF record 21 of 22
+           state 10  St_Flee_Main          PMF record 14 of 22 */
     int St_Flee_Main();
     int St_Wait_Main();
     int St_PushCage_Main();

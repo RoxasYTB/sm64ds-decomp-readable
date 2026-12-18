@@ -10,8 +10,8 @@
 struct daPly_c;
 
 /* The cartridge RTTI names this class daPeach_c: the word loads
- * the __si_class_type_info record, whose name string at
- * 0x0212ff84 reads `9daPeach_c`. The tree previously coined it `PrincessPeach`.
+ * the __si_class_type_info record, whose name string (_ZTS9daPeach_c)
+ * reads `9daPeach_c`. The tree previously coined it `PrincessPeach`.
  * That record points directly at dActor_c at offset zero, and its vtable has
  * the same 31 slots as that base's table.
  *

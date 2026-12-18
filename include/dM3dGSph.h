@@ -4,8 +4,8 @@
 #include "types.h"
 
 /* The cartridge's own sphere primitive: a centre and a radius, with a vtable.
- * Named by the ROM's RTTI -- _ZTS8dM3dGSph, _ZTI8dM3dGSph at
- * 0x020992e4, vtable, named _ZTV8dM3dGSph in symbols.txt so
+ * Named by the ROM's RTTI -- _ZTS8dM3dGSph, _ZTI8dM3dGSph, and the
+ * vtable, named _ZTV8dM3dGSph in symbols.txt so
  * objisolate can rebind vptr stores against it (the dExtSimpleModel_c-family arrangement;
  * the addend loses 8 per the standing vtable-preamble rule).
  *
@@ -16,7 +16,7 @@
  *   SetRadius       p[4] = v                  the radius  at 0x10
  *   Set             calls both of the above   -- SetCentreAndRadius
  *   _ZN8dM3dGSphD1Ev / _ZN8dM3dGSphD0Ev       D1 / D0
- *   _ZN8dM3dGSphD2Ev @0x0203ac1c               D2, already named
+ *   _ZN8dM3dGSphD2Ev                          D2, already named
  *
  * WHERE IT APPEARS. Twice, in two different roles:
  *

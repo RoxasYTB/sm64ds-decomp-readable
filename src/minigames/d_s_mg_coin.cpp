@@ -14,8 +14,8 @@
  * slot 35 through a stand-in vtable; they now call IsAltVariant.
  *
  * The five state tables (the coin handlers at sCoinCoinStateTable, the
- * moneybag's at 021417c8, the caption's at 021417e8, the phases' at
- * 02141810 and the blocks' at 02141840) are {pmf, delta} records on
+ * moneybag's at sCoinBagStateTable, the caption's at sCoinCaptionStateTable, the phases' at
+ * sCoinPhaseStateTable and the blocks' at sCoinBlockStateTable) are {pmf, delta} records on
  * dScMgCoin_c. They are defined here, and the TU's static initialiser
  * fills them from the pointer-to-member constants at data_ov006_0213be**.
  */

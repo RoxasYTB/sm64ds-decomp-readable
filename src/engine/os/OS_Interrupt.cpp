@@ -4,8 +4,7 @@
  * Owns arm9 .text: the table init, the handler
  * setter and getter, the DMA and timer callback hooks and the IE/IF mask
  * setters. mwccarm emits .text in reverse source order, so the file reads
- * top-down from OS_InitIrqTable to OS_ResetRequestIrqMask at
- * 0x02056d64.
+ * top-down from OS_InitIrqTable to OS_ResetRequestIrqMask.
  *
  * OS_IRQTable is the handler table, one entry per IE bit.
  * The four DMA channels (IE bits 8-11) and the four timers (IE bits 3-6) are

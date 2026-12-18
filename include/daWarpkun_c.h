@@ -40,8 +40,7 @@ struct daWarpkun_c : dActor_c {
        SAFE ONLY BECAUSE THIS CLASS IS A LEAF, and that is measured rather than
        assumed: _ZTI11daWarpkun_c, ov002, occurs at exactly one
        logical place anywhere under extracted/ -- ov002 file offset 0x5d658,
-       which is 0x0210acb8, the typeinfo slot of its own vtable header at
-       _ZTV-4. No other class's __si_class_type_info points at it, so no
+       the typeinfo slot of its own vtable header at _ZTV-4. No other class's __si_class_type_info points at it, so no
        descendant exists to inline this body where the ROM has a `bl`.
 
        THE BODY IS EMPTY BUT THE DESTRUCTOR IS NOT. D1 is 0x30

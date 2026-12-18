@@ -8,7 +8,7 @@
  * pret's pokediamond OS_reset.c defines OS_InitReset, OSi_CommonCallback
  * and OSi_SendToPxi in this order, then OS_ResetSystem and its helpers.
  * mwccarm emits the bodies in reverse, so the ROM runs from OSi_SendToPxi
- * at 0x02059dd4 up to OS_InitReset. The rest of the file is
+ * up to OS_InitReset. The rest of the file is
  * ITCM code: config/arm9/itcm/symbols.txt has OSi_DoBoot, OSReadROMArea,
  * OSi_ReloadRomData and OS_ResetSystem at 0x01ffdb28..0x01ffde00, and
  * src/OSi_ReloadRomData.c defines OS_ResetSystem.

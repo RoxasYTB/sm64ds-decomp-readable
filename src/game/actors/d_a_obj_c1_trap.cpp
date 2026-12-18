@@ -14,7 +14,7 @@
  * What stays, and why:
  * - InitResources adds to mAngle.y through a pointer local (plain
  *   `mAngle.y += 0x8000` CSE/size-DIFFs)
- * - gC1TrapModelFile / 02112d00 are this file's resource handles;
+ * - gC1TrapModelFile / gC1TrapCollisionFile are this file's resource handles;
  *   sC1TrapStates is the state record the compiler copies into .bss;
  *   sObjC1TrapClps is CLPS
  * - StoodOnCallback three-argument C ABI collider adapter

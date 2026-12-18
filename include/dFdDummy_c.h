@@ -5,8 +5,8 @@
 /* A no-op fade variant: overrides five of dFdColor_c's ten slots with trivial
  * or pass-through bodies and adds no fields of its own -- "dummy" fits.
  *
- * BASE. dFdColor_c, confirmed by the RTTI edge (dFdDummy_c
- * arm9:0x0208ea0c -> dFdColor_c arm9:0x0208ea00) and independently by the
+ * BASE. dFdColor_c, confirmed by the RTTI edge (_ZTI10dFdDummy_c ->
+ * _ZTI10dFdColor_c) and independently by the
  * vtable: _ZTV10dFdDummy_c (10 slots, matching dFdColor_c's own 10) overrides
  * exactly slots 0, 1, 2, 3, 4 against _ZTV10dFdColor_c (dFdColor_c's table);
  * slots 5..9 are still whatever dFdColor_c/dFdBrightness_c holds there.
@@ -46,7 +46,7 @@
  * convention (see dWipe_c.h), not Platform's 16/17.
  */
 struct dFdDummy_c : dFdColor_c {
-    dFdDummy_c();                                /* 0x02017278 */
+    dFdDummy_c();
     virtual ~dFdDummy_c();                       /* slots 0 (D1), 1 (D0) */
     virtual void AdvanceFade();                  /* slot 2 */
     virtual int SetBackwardTime(u32 frames, u32); /* slot 3 */

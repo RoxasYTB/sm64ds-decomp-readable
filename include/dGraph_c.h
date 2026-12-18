@@ -27,7 +27,7 @@
  * Neither is this class. An earlier reading
  * ("a table of plain function addresses, therefore static") is falsified by
  * the RTTI header on that table and by the base-then-derived vptr store
- * pairs in the derived classes' constructors (e.g. 0x02074edc).
+ * pairs in the derived classes' constructors (e.g. __sinit_d_scene.cpp).
  *
  * The declarations are virtual so derived callback types retain all four
  * inherited slots when they override only one hook.
@@ -40,10 +40,10 @@ class dGraph_c {
 public:
     class callback_c {
     public:
-        virtual int GraphCallback0(); /* slot 0 -- 0x02018eb8, `mov r0,#1; bx lr` */
-        virtual int GraphCallback1(); /* slot 1 -- 0x02018eb0, same */
-        virtual int GraphCallback2(); /* slot 2 -- 0x02018ea8, same */
-        virtual int GraphCallback3(); /* slot 3 -- 0x02018ea0, same */
+        virtual int GraphCallback0(); /* slot 0 -- `mov r0,#1; bx lr` */
+        virtual int GraphCallback1(); /* slot 1 -- same */
+        virtual int GraphCallback2(); /* slot 2 -- same */
+        virtual int GraphCallback3(); /* slot 3 -- same */
     };
 };
 

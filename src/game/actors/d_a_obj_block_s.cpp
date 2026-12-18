@@ -23,13 +23,13 @@
  * sBlockSStates, built by __sinit_ov098_0213c058 from fourteen
  * member-pointer words in .data into seven
  * {enter, update} pairs. Rows read from the ROM:
- *   0 IDLE       enter 02138b18  update 021389f8
- *   1 CARRIED    enter 021389cc  update 021388bc
- *   2 THROWN     enter 02138818  update 02138734
- *   3 SPIT_OUT   enter 021385e0  update 021384fc
- *   4 BOUNCING   enter 02138484  update 02138344
- *   5 IN_MOUTH   enter 02138318  update 02138238
- *   6 BROKEN     enter 021381e8  update 0213814c
+ *   0 IDLE       EnterIdle      UpdateIdle
+ *   1 CARRIED    EnterCarried   UpdateCarried
+ *   2 THROWN     EnterThrown    UpdateThrown
+ *   3 SPIT_OUT   EnterSpitOut   UpdateSpitOut
+ *   4 BOUNCING   EnterBouncing  UpdateBouncing
+ *   5 IN_MOUTH   EnterInMouth   UpdateInMouth
+ *   6 BROKEN     EnterBroken    UpdateBroken
  * The names describe what the handlers do; the ROM stores none. The unnamed
  * helpers (reset, hit handling, wall test, slide step, shadow, collider
  * transform, model matrix) are commented where they are defined.

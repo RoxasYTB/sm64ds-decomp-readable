@@ -12,8 +12,8 @@
 
 /* Penguin Defender (PENGUIN_DEFENDER 258).
  *
- * RTTI ov027 names the class daPgDfdr_c; the debug table at
- * 0x02090810 names the profile PENGUIN_DEFENDER. Base is dBgActor_c (RTTI
+ * RTTI ov027 names the class daPgDfdr_c; the debug table
+ * (sActorDebugNamePenguinDefender) names the profile PENGUIN_DEFENDER. Base is dBgActor_c (RTTI
  * edge ov002). ov027 is mixed (sliding ice / chill bully / Bubba
  * / snowman breath) -- this is the penguin, not those.
  *
@@ -52,7 +52,7 @@ struct daPgDfdr_c : dBgActor_c {
     u8 pad_3da[0x2];
 
     /* INLINE IS LOAD-BEARING. Out of line, mwccarm emits D0 before D1
-       (cartridge is 0x021118c8 D1 then 0x02111924 D0) plus a D2 with no ROM
+       (the cartridge has D1 then D0) plus a D2 with no ROM
        home. Empty body: the three member teardowns, the vptr store and
        dBgActor_c's two member teardowns are synthesised. Key function is
        InitResources, the first declared non-inline virtual. */
@@ -74,7 +74,7 @@ struct daPgDfdr_c : dBgActor_c {
     int InitStateTurn();      /* ov027 */
 
     /* slot 31 (Kill) is NOT overridden: vtable word at _ZTV10daPgDfdr_c
-       + 0x7c is 0x020ee55c, identical to dBgActor_c's own slot 31. */
+       + 0x7c is dBgActor_c::Kill, identical to dBgActor_c's own slot 31. */
 };
 
 typedef char daPgDfdr_c_size_must_be_0x3dc[sizeof(daPgDfdr_c) == 0x3dc ? 1 : -1];

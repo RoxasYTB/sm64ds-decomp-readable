@@ -3040,8 +3040,8 @@ void Link_StepDownloadPlayParent(void) {
    player records of gPlayerInputRecords. Each field is copied with one chained
    assignment, record 3 first: the cartridge reads every record back before
    it stores the next, which is how mwccarm evaluates a = b = c, and takes
-   the touch samples of records 3, 2 and 1 from their own addresses (the
-   pool's 0x020a11c4, 0x020a11a0 and 0x020a117c). The byte loop runs 0x11
+   the touch samples of records 3, 2 and 1 from their own addresses (three
+   literal-pool words, one per record). The byte loop runs 0x11
    times, over every settings byte. */
 void Link_StepLocal(void) {
     int i;

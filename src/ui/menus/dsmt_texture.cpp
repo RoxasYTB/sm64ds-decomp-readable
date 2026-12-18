@@ -28,7 +28,7 @@
  * record the rest of the unit builds. The previous function,
  * Cell_Free, is a callee of SpriteBank_Destroy's module; the
  * next one, Stroke_DrawRibbon, references no ov007 data and is called
- * only from Picker_DrawToLimit / 020c4e98 / 020c4f50. Both edges are
+ * only from Picker_DrawToLimit / Picker_DrawHighlighted / Picker_DrawAll. Both edges are
  * medium.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

@@ -5,8 +5,8 @@
  * OS_InitArena, OS_InitArenaEx, OS_GetArenaHi, OS_GetArenaLo,
  * OS_GetInitArenaHi, OS_GetInitArenaLo, OS_SetArenaHi, OS_SetArenaLo,
  * OS_AllocFromArenaLo, OS_AllocFromArenaHi. mwccarm defers C bodies and emits
- * them in reverse, so the ROM runs bottom-up from OS_AllocFromArenaLo at
- * 0x02058cd0 to OS_InitArena. Nothing calls
+ * them in reverse, so the ROM runs bottom-up from OS_AllocFromArenaLo to
+ * OS_InitArena. Nothing calls
  * OS_AllocFromArenaHi, so the linker dropped it.
  *
  * The arena bounds live in the OSArenaInfo block shared with the ARM7

@@ -57,17 +57,19 @@ enum {
 };
 
 /* The state machine is a pointer (mState) to one of five 16-byte records built at
- * startup by __sinit_ov077_021275fc into sGrabState..02127d18. Each record
+ * startup by __sinit_ov077_021275fc into sGrabState..sPopoiTurnAwayState. Each record
  * is two pointer-to-member words: an ENTER handler (run once by ChangeState as
  * the state is installed) then an UPDATE handler (run each frame by Behavior). The
  * names below describe what each pair does; they are not labels from the cartridge.
  *
- *   record (data_ov077_...)   enter / update               what it does
- *   02127ce8  Wander          02126cd4 / 02126ad0          random heading, walks; home pull, chase trigger
- *   02127cf8  Pause           02126a84 / 02126a50          stands still 70 frames, then back to Wander
- *   02127d08  Chase           02126930 / 0212679c          turns toward the daPly_c; gives up to Pause
- *   02127d18  TurnAway        02126a04 / 021269a8          turns a quarter turn after the ahead probe fires (only in level 0x2a)
- *   02127cd8  Grab            02126758 / 02126640          plays its animation; launches the daPly_c; then Pause
+ *   record               state     what it does
+ *   sPopoiWanderState    Wander    random heading, walks; home pull, chase trigger
+ *   sPopoiPauseState     Pause     stands still 70 frames, then back to Wander
+ *   sPopoiChaseState     Chase     turns toward the daPly_c; gives up to Pause
+ *   sPopoiTurnAwayState  TurnAway  turns a quarter turn after the ahead probe fires
+ *                                  (only in level 0x2a)
+ *   sGrabState           Grab      plays its animation; launches the daPly_c; then Pause
+ * Each state's handlers are Enter<State>State and Update<State>State.
  */
 struct daPopoi_StateRecord;
 
@@ -138,15 +140,15 @@ struct daPopoi_c : dEnemyBase_c {
     void UpdateModelTransform();
 
     /* The five state records' handler pairs; see the table above. */
-    int EnterGrabState();      /* Grab    enter  (record 02127cd8) */
+    int EnterGrabState();      /* Grab    enter  (record sGrabState) */
     int UpdateGrabState();     /* Grab    update */
-    int EnterWanderState();    /* Wander  enter  (record 02127ce8) */
+    int EnterWanderState();    /* Wander  enter  (record sPopoiWanderState) */
     int UpdateWanderState();   /* Wander  update */
-    int EnterPauseState();     /* Pause   enter  (record 02127cf8) */
+    int EnterPauseState();     /* Pause   enter  (record sPopoiPauseState) */
     int UpdatePauseState();    /* Pause   update */
-    int EnterChaseState();     /* Chase   enter  (record 02127d08) */
+    int EnterChaseState();     /* Chase   enter  (record sPopoiChaseState) */
     int UpdateChaseState();    /* Chase   update */
-    int EnterTurnAwayState();  /* TurnAway enter (record 02127d18) */
+    int EnterTurnAwayState();  /* TurnAway enter (record sPopoiTurnAwayState) */
     int UpdateTurnAwayState(); /* TurnAway update */
 };
 

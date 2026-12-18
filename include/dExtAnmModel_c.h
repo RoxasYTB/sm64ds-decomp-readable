@@ -15,14 +15,14 @@
  *
  * Primary vtable _ZTV14dExtAnmModel_c:
  *
- *   slot 0  0x0201691c  ~dExtAnmModel_c (D1)
- *   slot 1  0x020168d8  ~dExtAnmModel_c (D0)
- *   slot 2  0x02016bf8  dExtSimpleModel_c::DoSetFile   -- INHERITED, deliberately not
- *                                             redeclared here
- *   slot 3  0x0201686c  UpdateVerts
- *   slot 4  0x0201682c  Virtual10(Matrix4x3 &)
- *   slot 5  0x020167f8  Render(VecFx32 const *)
- *   slot 6  0x020167c4  Virtual18(u32, Vector3 const *)
+ *   slot 0  ~dExtAnmModel_c (D1)
+ *   slot 1  ~dExtAnmModel_c (D0)
+ *   slot 2  dExtSimpleModel_c::DoSetFile   -- INHERITED, deliberately not
+ *                                   redeclared here
+ *   slot 3  UpdateVerts
+ *   slot 4  Virtual10(Matrix4x3 &)
+ *   slot 5  Render(VecFx32 const *)
+ *   slot 6  Virtual18(u32, Vector3 const *)
  *
  * Secondary (dExtFrameCtrl_c-in-dExtAnmModel_c) vtable at _ZTV14dExtAnmModel_c
  * + 0x24, inside the same vtable group (preamble -0x50 / _ZTI14dExtAnmModel_c,
@@ -36,7 +36,7 @@
  * code instantiates one directly." The ROM refutes it, and not subtly: the
  * COMPLETE-OBJECT structors exist as symbols --
  *
- *   _ZN14dExtAnmModel_cC1Ev  0x02016958      _ZN14dExtAnmModel_cD1Ev  0x0201691c
+ *   _ZN14dExtAnmModel_cC1Ev      _ZN14dExtAnmModel_cD1Ev
  *
  * -- and are called from 103 and 131 source files respectively. A compiler
  * emits C1/D1 only for a type something actually creates; a class that can
@@ -60,7 +60,7 @@
  * stores, zeroes +0x60), D2 (both vptr restores, both base D2 calls) and
  * SetAnim/UpdateVerts reading +0x60.
  *
- * SetAnim (0x02016748/0x5c) is _ZN14dExtAnmModel_c7SetAnimEP8BCA_Fileiit. `speed` is a
+ * SetAnim is _ZN14dExtAnmModel_c7SetAnimEP8BCA_Fileiit. `speed` is a
  * scalar fx32: retail reads it straight out of r3 (`mov r4, r3`) in both branches.
  * startFrame is the u16 the body loads with `ldrh`.
  */

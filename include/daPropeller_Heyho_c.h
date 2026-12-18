@@ -57,8 +57,8 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
     /* InitResources copies mPos.x/.y/.z here. Wander/chase compare Vec3_Dist
        against this triple; several states rewrite it from the live position
        and add a Y lift (0xc8000 / 0x12c000). Keep both component names and
-       the Vector3 view over the same 0x3c0-0x3cc storage. 0211fd98 only reads
-       it; 0211f62c writes `+= 0x12c000`.
+       the Vector3 view over the same 0x3c0-0x3cc storage. St_Wander_Main only reads
+       it; St_Settle_Main writes `+= 0x12c000`.
        [InitResources / St_Settle_Main / St_Chase_Main /
         St_Dive_Main, in src/game/actors/d_a_propeller_heyho.cpp] */
     union {
@@ -80,19 +80,19 @@ struct daPropeller_Heyho_c : dEnemyBase_c {
        [St_Knocked_Main, in src/game/actors/d_a_propeller_heyho.cpp] */
     u32                          mParticle0;            /* 0x3d0 */
     u32                          mParticle1;            /* 0x3d4 */
-    /* Per-state step/sub-phase word. Dive init (0211fa80), settle init
-       (0211f694), and settle main on its way back to wander (0211f62c) write 0;
-       the dive main (0211f6e0) sets it to 1 when it starts its second
-       animation and back to 0 when it returns to wander; 0211f100 writes 1 for a fire hit and for a dive contact that
-       starts the 02123528 animation, and 0 for the attack-mask and metal/shell
-       knock-outs; the mega-character knock-out leaves it unchanged. The knocked-state main (0211f368) spawns its particles only
+    /* Per-state step/sub-phase word. Dive init (St_Dive_Init), settle init
+       (St_Settle_Init), and settle main on its way back to wander (St_Settle_Main) write 0;
+       the dive main (St_Dive_Main) sets it to 1 when it starts its second
+       animation and back to 0 when it returns to wander; HandleContact writes 1 for a fire hit and for a dive contact that
+       starts the gPropellerHeyhoAttack03AnimationFile animation, and 0 for the attack-mask and metal/shell
+       knock-outs; the mega-character knock-out leaves it unchanged. The knocked-state main (St_Knocked_Main) spawns its particles only
        while it is non-zero.
        [St_Dive_Init / St_Settle_Init / St_Settle_Main /
         HandleContact, in src/game/actors/d_a_propeller_heyho.cpp] */
     s32                          mStateStep;            /* 0x3d8 */
-    /* Set 1 by 0211f100 when a contact that called daPly_c::Hurt starts the
-       02123528 animation during the dive state; only the dive init (0211fa80)
-       clears it. 0211f694 only reads it. Dive's finished-anim path only
+    /* Set 1 by HandleContact when a contact that called daPly_c::Hurt starts the
+       gPropellerHeyhoAttack03AnimationFile animation during the dive state; only the dive init (St_Dive_Init)
+       clears it. St_Settle_Init only reads it. Dive's finished-anim path only
        returns to wander while this is 1.
        [HandleContact / St_Dive_Init / St_Dive_Main /
         St_Settle_Init, in src/game/actors/d_a_propeller_heyho.cpp] */

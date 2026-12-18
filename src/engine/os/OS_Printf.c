@@ -1,5 +1,4 @@
-/* String formatting (the Nitro SDK's os_printf.c), arm9 .text
- * 0x02057410..0x02057e30.
+/* String formatting (the Nitro SDK's os_printf.c), in arm9 .text.
  *
  * OS_VSNPrintf is a small vsnprintf: flags, width and precision (each may be
  * '*'), the h/hh/l/ll size modifiers and the d i o u x X p c s n % specs. A

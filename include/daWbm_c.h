@@ -4,8 +4,8 @@
 #include "types.h"
 
 /* The water bomb (WATERBOMB profile). The cartridge's RTTI names the class
- * daWbm_c: _ZTS at ov098 reads "7daWbm_c", and the _ZTI at
- * 0x0213c740 names the vtable as this class's. The tree called
+ * daWbm_c: _ZTS at ov098 reads "7daWbm_c", and the _ZTI (_ZTI7daWbm_c)
+ * names the vtable as this class's. The tree called
  * it WaterBomb until then.
  *
  * Derives from dEnemyBase_c, and TWO INDEPENDENT WITNESSES agree on the layout:

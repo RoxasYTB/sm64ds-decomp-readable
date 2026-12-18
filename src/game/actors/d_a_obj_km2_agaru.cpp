@@ -1,6 +1,6 @@
 //cpp
 /* What stays:
- * - gKm2AgaruCollisionFile and 02113188 are this TU's KCL and BMD handles.
+ * - gKm2AgaruCollisionFile and gKm2AgaruModelFile are this TU's KCL and BMD handles.
  *   sObjKm2AgaruClps, the CLPS block, stays overlay data.
  *
  * daObjKm2_Agaru_c, the Fire Sea rising platform. It waits, pauses 20

@@ -14,8 +14,7 @@
  * OS_SetThreadPriority.
  *
  * mwccarm defers C bodies and emits them in reverse, so the ROM runs
- * bottom-up: OSi_IdleThreadProc, OSi_GetUnusedThreadId at
- * 0x02058538.
+ * bottom-up: OSi_IdleThreadProc, OSi_GetUnusedThreadId.
  *
  * This SDK predates thread queues as linked lists. A queue is a 16-bit mask
  * of thread ids, OSThreadInfo keeps a 16-entry id table, a thread id is the

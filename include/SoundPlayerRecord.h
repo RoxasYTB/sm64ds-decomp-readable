@@ -4,8 +4,8 @@
 #include "types.h"
 #include "nnsys/fnd.h"
 
-/* One record of the 32-record table at sPlayer (stride 0x1c, ending at
-   0x020a50ec). NNSi_SndPlayerInit initializes an NNSFndList at +0x00 and another
+/* One record of the 32-record table at sPlayer (stride 0x1c, ending where
+   sSeqPlayer starts). NNSi_SndPlayerInit initializes an NNSFndList at +0x00 and another
    at +0x0c and sets mPlayableSeqCount to 1; NNSi_SndPlayerAllocSeqPlayer compares the first
    list's count against it before it takes a voice, and
    Sound::Player::SetPlayableSeqCount writes it. The table's other users still

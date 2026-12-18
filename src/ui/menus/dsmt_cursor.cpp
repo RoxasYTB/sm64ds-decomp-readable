@@ -22,13 +22,13 @@
  * move's nudge; Cursor_TouchItem turns a confirm into a stylus touch on
  * the current item.
  *
- * Edges: the bss words (the cursor) and 0x02103364 (a confirm
- * toggle) are referenced only by these functions, and every function here
+ * Edges: the bss words (the cursor, sCursor) and gCursorConfirmToggle are
+ * referenced only by these functions, and every function here
  * touches the cursor or is called only from one that does
  * (Cursor_GetModeOffset, Cursor_SetSpriteMode). The previous function,
- * FigureScene_LoadModel (bss 0x02103348 / 0x02103354), and the next one,
- * FileCache_Release (the file loader's release, bss 0x0210336c /
- * 0x02103370), touch none of it.
+ * FigureScene_LoadModel (gFaceDemoBcaFiles / gFaceDemoBtpFiles), and the
+ * next one, FileCache_Release (the file loader's release,
+ * gFileCacheReleaseHook / gFileCacheSlots), touch none of it.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

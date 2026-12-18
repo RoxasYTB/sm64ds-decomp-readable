@@ -15,7 +15,7 @@
      dExtAnmMaterial_c    dExtFrameCtrl_c over a BMA file
 
    One object, from two independent pieces of evidence. The .text run tiles
-   from dClipper's C1 (ends 0x0201577c) to dFdDummy_c with no
+   from dClipper's C1 to dFdDummy_c with no
    foreign class between. And the .data block, between
    dClipper's vtable and dFader_c's typeinfo, holds every one of these
    classes' _ZTI, _ZTS and _ZTV records interleaved with one another, led by
@@ -99,7 +99,7 @@ void Model_SetBlendBuffer(int *data, int buf);
    between it and the pool, so one .bss claim cannot cover both. */
 extern u8 sShadowModelsRendered;
 /* The two shadow model files live in the shared overlay-0/1 region: arm9's own
- * symbols.txt rows for 0x020ad524/0x020ad560 sit past .bss and name nothing
+ * symbols.txt rows for these two addresses sit past .bss and name nothing
  * the link defines. In overlay 0 both addresses fall inside asset path
  * strings, so the objects are overlay 1's .data. */
 extern BMD_File gShadowCubeModel;
@@ -697,7 +697,7 @@ int dExtShadowModel_c::InitCylinder() {
     return SetFile(&gShadowCylinderModel, 1, -1);
 }
 
-/* Reproduces 0x02015e64/0x58; the three scales are fx32 scalars. */
+/* The three scales are fx32 scalars. */
 void dExtShadowModel_c::InitModel(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz, u8 opacity) {
     mat = m;
     scale.x = sx;

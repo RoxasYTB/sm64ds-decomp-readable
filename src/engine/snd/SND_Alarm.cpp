@@ -1,6 +1,5 @@
 //cpp
-/* Sound alarm callbacks (the Nitro SDK's SND_alarm.c), arm9 .text
- * 0x0205b470..0x0205b554.
+/* Sound alarm callbacks (the Nitro SDK's SND_alarm.c), in arm9 .text.
  *
  * The ARM7 driver's alarms call back into the ARM9 through the sound PXI
  * FIFO with the alarm index in the low byte and its id in the next.

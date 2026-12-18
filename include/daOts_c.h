@@ -20,8 +20,8 @@
  *
  *   _ZN7daOts_cD1Ev (ov064, 0x48) -- this class's own destructor. It stores
  *   _ZTV7daOts_c and destroys dExtShadowModel_c 0x370, dCcAc_c 0x33c,
- *   dBgCh_Actr 0x174, dExtAnmModel_c 0x110, then chains to _ZN12dEnemyBase_cD2Ev. D0 at
- *   0x02115f28 is the same plus Memory::Deallocate.
+ *   dBgCh_Actr 0x174, dExtAnmModel_c 0x110, then chains to _ZN12dEnemyBase_cD2Ev. D0
+ *   is the same plus Memory::Deallocate.
  *
  *   An out-of-line D1/D0 pair and the inline destructor below are not in conflict:
  *   mwcc inlines a virtual destructor at every direct-call site AND emits one
@@ -33,9 +33,9 @@
  *   this class's, from the inlined base constructor, and then its own -- with the
  *   four members constructed between them at those same four offsets.
  *
- * The vtable is _ZTV7daOts_c: the word before it is 0x021138bc, which is
- * _ZTI7daOts_c. (Reading that address out of the merged symbol table answers
- * `data_ov009_021138bc`, and the destructor answers `_ZN10daHolhei_cD1Ev` -- ov062
+ * The vtable is _ZTV7daOts_c: the word before it is _ZTI7daOts_c. (Looking
+ * that word up in the merged symbol table answers an ov009 data label, and
+ * the destructor's address answers `_ZN10daHolhei_cD1Ev` -- ov062
  * through ov066 all load their .text. Resolve inside ov064 or the
  * table will lie to you.)
  *
@@ -59,16 +59,16 @@
  *
  *   slot 0  InitResources    LITERAL ZERO here -- pure virtual. All three children
  *   slot 6  Behavior         override both, which is why they must.
- *   slot 3  CleanupResources 0x02116ca0 in ALL FOUR tables, so it is this class's.
- *   slot 9  Render           0x02116cf0 here, in daDonketu_c and in daIDonketu_c; daBDonketu_c
- *                            is the only one that overrides it.
- *   slot 29 OnAimedAtWithEgg 0x02115f84 in all four, so also this class's.
+ *   slot 3  CleanupResources the same word in ALL FOUR tables, so it is this class's.
+ *   slot 9  Render           the same word here, in daDonketu_c and in daIDonketu_c;
+ *                            daBDonketu_c is the only one that overrides it.
+ *   slot 29 OnAimedAtWithEgg the same word in all four, so also this class's.
  *   slot 16/17               the destructor pair, one per class.
  *
- * THE NAMING DEFECT THIS NOTE USED TO RECORD IS NOW FIXED. The tree called 0x02116ca0
- * and 0x02116cf0 `_ZN11daDonketu_c16CleanupResourcesEv` and `_ZN11daDonketu_c6RenderEv`; the table
+ * THE NAMING DEFECT THIS NOTE USED TO RECORD IS NOW FIXED. The tree called these
+ * two `_ZN11daDonketu_c16CleanupResourcesEv` and `_ZN11daDonketu_c6RenderEv`; the table
  * above says they are daOts_c's, because daDonketu_c does not override either -- it inherits
- * them. Both are renamed, and so are the three placeholders: 0x02115f84 (which carried
+ * them. Both are renamed, and so are the three placeholders: OnAimedAtWithEgg (which carried
  * a `daBDonketu_c::OnAimedAtWithEgg -- recovered from vtable slot identity` comment,
  * naming a BASE's method after a CHILD) and the destructor pair.
  *
@@ -95,8 +95,8 @@ struct SharedFilePtr;
  * Bully's at sIDonketuFileTable. Each child's InitResources stores its own;
  * the leaf overlays own the bytes. CleanupResources releases files[0..4];
  * SetAnim loads each file's BCA through filePtr; OnAimedAtWithEgg reads
- * eggAimHeight (slot-29 return, added to pos.y); 02115f98 / 021165d8 /
- * 0211616c read the rest. */
+ * eggAimHeight (slot-29 return, added to pos.y); SpawnHitParticles / Step /
+ * UpdateDeathSink read the rest. */
 struct BullyResourceConfig {
     SharedFilePtr *files[5]; /* +0x00 -- see kFileModel / kAnim* in d_a_ots.cpp */
     /* +0x14 -- dCcAc_c radius; also how far along the aim direction

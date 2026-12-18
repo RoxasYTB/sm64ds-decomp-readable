@@ -26,8 +26,8 @@
  * is not independent evidence about the ROM.
  *
  * SM64DS proves this class as daFPkn_c through RTTI, allocation size and
- * vtable identity: _ZTI8daFPkn_c at ov084 names "8daFPkn_c" at
- * 0x02130ab4. This header called the class FirePiranhaPlantBig, a readable
+ * vtable identity: _ZTI8daFPkn_c in ov084 names "8daFPkn_c"
+ * (_ZTS8daFPkn_c). This header called the class FirePiranhaPlantBig, a readable
  * invention, until the rename that promoted src/game/actors/d_a_f_pkn.cpp. The factory and profile spellings below are reconstructed
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.

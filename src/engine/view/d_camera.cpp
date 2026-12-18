@@ -6,11 +6,11 @@
  * nested State. The D1/D0 pair is its own TU
  * (src/engine/view/d_camera_dtor.cpp), outside this run.
  *
- * Below 0x0200bec4 sit the follow modes, states and script ops
+ * Below UpdateFollowLookAt sit the follow modes, states and script ops
  * (CutsceneGrandStarFlyMarioOffscreen..Mode8DirectionsCamera). They share this file's .data block
  * (the script-op member-function constants, the
- * mode records and the offset triples) and the controller records at
- * 0x0209f498 with UpdateFollowLookAt and up.
+ * mode records and the offset triples) and the controller records
+ * (gControllerInputs) with UpdateFollowLookAt and up.
  *
  * leftovers:
  * - The func_0200* handlers whose names are not recovered keep their
@@ -28,8 +28,8 @@
  *   values in turn, and that reuse is what places them in registers.
  * - The mode records are still compared by address; the SetMode numbers are
  *   their indices in the table.
- * - The 0x0209b008 state table is nineteen dCamera_c::State records defined
- *   at the bottom of this file; __sinit_d_camera.cpp copies their PMFs.
+ * - The state table (sCameraDefaultState and on) is nineteen dCamera_c::State
+ *   records defined at the bottom of this file; __sinit_d_camera.cpp copies their PMFs.
  * - CleanupResources keeps both null checks. The second is the inlined
  *   deleting destructor.
  */
@@ -122,7 +122,7 @@ extern struct OamAttr data_ov002_0210c3b0;
 extern OamAttr *gCameraTurnArrows[2];
 
 extern "C" {
-/* Siblings below 0x0200bec4 (defined at the end of the file). */
+/* Siblings below UpdateFollowLookAt (defined at the end of the file). */
 extern int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target);
 extern s32 Math_Function_0203b14c(s32 *p, s32 tgt, s32 rate, s32 lim, s32 step);
 }
@@ -1478,9 +1478,9 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
 /* ---------------------------------------------------------------------------
  * The camera's states and script ops.
  *
- * The states run through the State records in the 0x0209b008 table, and the
- * script ops through the member-function table RunCameraCommand builds from
- * 0x02086bc0. Their names are not recovered: both dispatches reach them as
+ * The states run through the State records of the sCameraDefaultState table,
+ * and the script ops through the member-function table RunCameraCommand
+ * builds from the sCamOp_* constants. Their names are not recovered: both dispatches reach them as
  * the code words of the .data PMF constants, whose symbol is the address
  * label. The follow and placement helpers among them are dCamera_c members;
  * the rest stay free and take the camera as their first argument.
@@ -2511,8 +2511,8 @@ s32 dCamera_c::UpdateDefaultCamera() {
     return 1;
 }
 
-/* The states' entry ops: each switches to mode record N of the table at
-   0x02086fcc. This one is the entry of the state SetWaterSurfaceState enters
+/* The states' entry ops: each switches to mode record N of sCameraModes.
+   This one is the entry of the state SetWaterSurfaceState enters
    (sCameraWaterSurfaceState). */
 int dCamera_c::WaterSurfaceState_Init() {
     SetMode(1);

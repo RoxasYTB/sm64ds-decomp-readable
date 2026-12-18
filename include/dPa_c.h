@@ -3,9 +3,10 @@
 
 #include "types.h"
 
-/* The ROM's RTTI records and 0x0208f360 prove both nested
- * class names and the single-inheritance edge below. Their address-point
- * vtables and 0x0208f3c4 each contain two virtual slots.
+/* The ROM's RTTI records (_ZTIN5dPa_c7level_c16simpleCallback_cE among them)
+ * prove both nested class names and the single-inheritance edge below. Their
+ * vtables (_ZTVN5dPa_c7level_c16simpleCallback_cE among them) each contain
+ * two virtual slots.
  *
  * The callback bodies and dispatch ABI prove that their first explicit
  * parameter is a reference-sized Particle system object. `Particle::System`

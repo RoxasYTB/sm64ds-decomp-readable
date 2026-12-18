@@ -40,8 +40,8 @@
 struct daWater_Tatumaki_c : dEnemyBase_c {
     /* One state of the whirlpool: `enter` runs once when the state is
        installed (SetState), `execute` every frame from Behavior.
-       The two records live in ov026 .bss (0x02113f2c, 0x02113f3c); the
-       static initializer 0x02112c94 copies each pair of member pointers in
+       The two records live in ov026 .bss (sSpinState, sDragState); the
+       static initializer (__sinit_d_a_water_tatumaki.cpp) copies each pair of member pointers in
        from .data. State, enter and execute are coined
        names. */
     struct State {

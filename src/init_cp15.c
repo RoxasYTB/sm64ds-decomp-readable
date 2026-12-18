@@ -22,8 +22,8 @@
  * directly at `mrc' and runs to its literal pool, so the terminating `bx lr' is
  * written out here instead of being left to the compiler. */
 
-/* The DTCM base, the linker's SDK_AUTOLOAD_DTCM_START (0x023c0000 here):
-   init_cp15 is what puts the DTCM there. */
+/* The DTCM base, the linker's SDK_AUTOLOAD_DTCM_START: init_cp15 is what puts
+   the DTCM there. */
 #include "nitro/hw/mmap_global.h"
 
 asm void init_cp15(void)

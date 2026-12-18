@@ -8,8 +8,7 @@
 #include "dActor_c.h"
 
 /* daKrpa_c is the ROM's own RTTI name for this class (this tree once coined it
- * FlameChomp): the typeinfo at ov070
- * 0x02123340 names dActor_c as the sole base at offset 0, and the class's
+ * FlameChomp): the typeinfo _ZTI8daKrpa_c in ov070 names dActor_c as the sole base at offset 0, and the class's
  * vtable (31 slots, same count as dActor_c's) is what pairs it
  * to daKrpa_c_classInit (historical aliases daKrpa_c_Spawn and
  * FlameChomp_Spawn). ov070 is mixed FLY_GUY/AMP/FLAME_CHOMP/FLAME_CHOMP_FIRE;

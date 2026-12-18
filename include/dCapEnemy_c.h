@@ -66,7 +66,7 @@ struct dCapEnemy_c : dEnemyBase_c {
     void UnloadCapModel();
     void RefreshCapOwnership();
     void UpdateCapPos(const Vector3 & pos, const Vector3_16 & rot);
-    /* 0x02005e28 / 0x02005ed8. Address names: the cartridge has no English ones.
+    /* Names from the bodies: the cartridge has no English ones.
        Both take this enemy (mCapId, mCapIcon), not another class. */
     int IsCapCharacterInPlay();
     void UnlinkCapIcon();

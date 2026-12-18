@@ -12,8 +12,8 @@
  * that spelling.
  *
  * Notes:
- * - The two start-angle slots 02113b18 / 02113b1c and the CLPS block
- *   02112bc8 are defined here.
+ * - The two start-angle slots sRcKaitendaiSpinStep / sRcKaitendaiReverseSpinStep and the CLPS block
+ *   sObjRcKaitendaiClps are defined here.
  * - g_profile_RC_KAITEN lives outside this TU.
  */
 

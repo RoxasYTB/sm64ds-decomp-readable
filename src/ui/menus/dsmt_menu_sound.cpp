@@ -25,11 +25,11 @@
  * MenuSound_StopAll stops all of them, with the caller's fade argument.
  *
  * Edges: every function here touches this module's bss block
- * 0x02104ba4..0x02104bc0 or calls one that does, and nothing outside the
+ * (gSpeedLoopLoudFrames up to sParticleSprites) or calls one that does, and nothing outside the
  * range touches it. The previous function, MenuGfx_ResetVram, is one of
  * the init dispatcher's own helpers and touches none of it; the next one,
  * ParticleSprites_Update, belongs to the module whose bss block starts at
- * 0x02104bc0.
+ * sParticleSprites.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written
@@ -108,7 +108,7 @@ int *MenuSound_UpdateLoops(void) {
                 NNS_SndPlayerStopSeq(&gMenuSoundHandles[sound], 1);
                 /* Never true (i is a loop index, 0..3): the reset of
                  * MenuSound_UpdateSpeedLoop's smoothed input looks meant for
-                 * sound 0x35. The ROM keeps the test; without it 020bdebc
+                 * sound 0x35. The ROM keeps the test; without it MenuSound_UpdateLoops
                  * does not match. */
                 if (i == 0x35) {
                     gSpeedLoopInputX = 0;

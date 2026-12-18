@@ -38,7 +38,7 @@ struct SurfaceInfo {
     struct Vector3 normal;      /* 0x08 - the face normal */
 
     void CopyNormalTo(struct Vector3 &out) const;
-    void CopyFrom(const SurfaceInfo &); /* 0x02037de8; coined */
+    void CopyFrom(const SurfaceInfo &); /* coined name */
 };
 
 typedef char SurfaceInfo_size_must_be_0x14[sizeof(SurfaceInfo) == 0x14 ? 1 : -1];

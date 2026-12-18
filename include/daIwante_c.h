@@ -73,9 +73,9 @@ struct daIwante_c : dBgActor_c {
        the message before the fight and the one after it. */
     daPly_c *mTalkPlayer; /* 0x490 */
     /* Per-state scratch; most enter handlers clear both (the dormant enter
-       handler does nothing). mStateWork0: attacking-hand toggle (02118cdc),
+       handler does nothing). mStateWork0: attacking-hand toggle (BodyPattern4Execute),
        stomp count (pattern 8), 20-frame stand-down counter (pattern 5),
-       rise-started flag. mStateWork1: ShowMessage latch (0211903c),
+       rise-started flag. mStateWork1: ShowMessage latch (BodyTalkExecute),
        hit-volume-armed flag (BeginVulnerable). */
     s32 mStateWork0;                                        /* 0x494 */
     s32 mStateWork1;                                        /* 0x498 */
@@ -162,8 +162,8 @@ struct daIwante_c : dBgActor_c {
     int Render();
 
     /* Slot 29, dActor_c's egg-aim callback (include/dActor_c.h). Attributed
-       by the vtable: _ZTV10daIwante_c + 4*29 = 0x0211ad64 + 0x74 = 0x0211ade8;
-       config/arm9/overlays/ov066/relocs.txt confirms 0x0211ade8 -> 0x0211a2dc. */
+       by the vtable: the word at _ZTV10daIwante_c + 4*29 (+0x74);
+       config/arm9/overlays/ov066/relocs.txt confirms it points at this function. */
     int OnAimedAtWithEgg();  /* slot 29 */
 
     /* The state handlers the descriptors' pointer-to-member pairs name

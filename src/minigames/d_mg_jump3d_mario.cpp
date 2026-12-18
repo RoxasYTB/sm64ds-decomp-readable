@@ -63,7 +63,7 @@ int sJump3DMariosLeft;
 int sJump3DRisenOutCount;
 
 /* The six anim files LoadResources loads. The destructor clears only
- * five of them; 0214041c survives in the ROM too. */
+ * five of them; sJump3DAnimRollJump survives in the ROM too. */
 BCA_File *sJump3DAnimSdown;
 BCA_File *sJump3DAnimDoubleJump1;
 BCA_File *sJump3DAnimRollJump;

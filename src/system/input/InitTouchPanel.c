@@ -21,6 +21,6 @@ void InitTouchPanel(void)
 }
 
 /* The nine-entry auto-sampling ring ReadTouchPanel reads: nine TPData,
-   0x48 bytes. The words the ROM keeps right after it (0x020a0e40 on) are
+   0x48 bytes. The words the ROM keeps right after it (gActivePlayerSlot on) are
    the player-slot, pad and heap data of other translation units. */
 volatile TPData gTouchSampleRing[9];

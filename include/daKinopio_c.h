@@ -1,16 +1,16 @@
 /* daKinopio_c, reconstructed from the ov085 RTTI record, vtable, factory,
  * destructor pair, state table, and matched methods.
  *
- * The cartridge calls this class `daKinopio_c`: its __si_class_type_info at
- * 0x0212fe50 points directly at dActor_c, and its 31-slot vtable at
- * 0x0212feb8 overrides only the usual fBase_c lifecycle slots. The word at
- * 0x0212feb4 loads that record, and the name string it points to at
- * 0x0212fe5c reads `11daKinopio_c`, so this spelling is the cartridge's own.
+ * The cartridge calls this class `daKinopio_c`: its __si_class_type_info
+ * (_ZTI11daKinopio_c) points directly at dActor_c, and its 31-slot vtable
+ * (_ZTV11daKinopio_c) overrides only the usual fBase_c lifecycle slots. The
+ * vtable's typeinfo word loads that record, and the name string it points to
+ * (_ZTS11daKinopio_c) reads `11daKinopio_c`, so this spelling is the cartridge's own.
  * The tree previously coined this class `Toad`; metadata emitted by isolated
  * destructor objects is discard-only.
  *
- * SIZE 0x210 is the literal passed to fBase_c::operator new by the factory at
- * 0x02129cd0 (historical alias Toad_Spawn).
+ * SIZE 0x210 is the literal passed to fBase_c::operator new by the factory
+ * daKinopio_c_classInit (historical alias Toad_Spawn).
  * Member subobjects are pinned independently by both constructor and
  * destructor calls: dCcAc_c at 0x0d4, dExtAnmModel_c at 0x108, and dExtShadowModel_c at
  * 0x16c. The two Matrix4x3 objects and state fields are addressed by the
@@ -71,7 +71,7 @@ struct daKinopio_c : dActor_c {
     /* Out of line, and the position is load-bearing. mwccarm emits D2, D0 and
      * D1 from one definition; with deferred code generation off it emits them
      * where that definition stands, which is what puts D1 and D0
-     * at 0x02129060 at the head of this class's text, with the homeless D2
+     * at the head of this class's text, with the homeless D2
      * discarded. The two sibling classes in this same overlay, daMip_c and
      * daC_Jugem_c, declare theirs the same way for the same reason. An inline
      * definition here is instead materialized only when the vtable is, which in

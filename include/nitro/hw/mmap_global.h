@@ -7,7 +7,7 @@
  * sub engine's. Each engine's palette and OAM block is 0x400 bytes.
  *
  * DTCM sits wherever the linker put the DTCM autoload: HW_DTCM is the
- * linker's SDK_AUTOLOAD_DTCM_START, 0x023c0000 in this ROM. The first object
+ * linker's SDK_AUTOLOAD_DTCM_START. The first object
  * in that autoload is os_irqHandler.c's OSi_IrqThreadQueue, so the two names
  * share an address. */
 

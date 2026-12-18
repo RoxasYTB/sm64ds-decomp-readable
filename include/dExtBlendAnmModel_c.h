@@ -23,7 +23,7 @@
  * InitBlendBuffer (DoSetFile's tail) sets up.
  *
  * SetAnim is a real method taking the scalar fx32 speed; it reproduces
- * 0x020163e0/0x9c.
+ * the ROM body.
  */
 
 struct dExtBlendAnmModel_c : dExtAnmModel_c {

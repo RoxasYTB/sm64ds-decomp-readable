@@ -14,9 +14,9 @@
  *
  * VTABLE is read out of the ROM:
  *
- *   slot 0  0x02017120  ~dExtModel_c (D1)
- *   slot 1  0x020170e8  ~dExtModel_c (D0)
- *   slot 2  0x00000000  DoSetFile -- null, so it is pure virtual here
+ *   slot 0  ~dExtModel_c (D1)
+ *   slot 1  ~dExtModel_c (D0)
+ *   slot 2  DoSetFile -- null, so it is pure virtual here
  *
  * Slot 2 being real is pinned by dExtModel_c::SetFile, which
  * dispatches vtable+0x8 on a dExtModel_c*; every derived vtable (dExtCommonModel_c,
@@ -102,7 +102,7 @@ typedef char ModelBone_size_must_be_0x34[sizeof(struct ModelBone) == 0x34 ? 1 : 
 /* 0x14 bytes, at +0x8 of a dExtSimpleModel_c (embedded) or behind +0x8 of a dExtCommonModel_c
    or dExtShadowModel_c (pointer to a pool entry from GetCommonModelComponents). The runtime
    view of a loaded model: built from the BMD file by BuildFromBmd,
-   rendered by 0x020443c8. */
+   rendered by Render below. */
 struct ModelComponents {
     BMD_File *modelFile;        /* 0x00 */
     BMD_Material *materials;    /* 0x04 - 0x30-byte records, flags at +0x24 */
@@ -110,9 +110,9 @@ struct ModelComponents {
     Matrix4x3 *transforms;      /* 0x0c - one per bone */
     Matrix4x3 *blendTransforms; /* 0x10 - mBlendBuffer, BlendBones's blend target */
 
-    void UpdateVertsUsingBones();               /* 0x02044dcc */
+    void UpdateVertsUsingBones();
     void UpdateBones(BCA_File *file, int frame);
-    void Render(Matrix4x3 *mat, const VecFx32 *scale); /* 0x020443c8 */
+    void Render(Matrix4x3 *mat, const VecFx32 *scale);
 
     /* Render's material bind and its two display-list submitters, and the
        two bone-tree walks. Under melonDS each one's r0 is the ModelComponents
@@ -172,7 +172,7 @@ struct dExtModel_c {
        flows straight out. Callers corroborate: daShl_c::InitResources tests
        the result and bails on 0. */
     int SetFile(BMD_File *file, int a, int b);       /* dispatches DoSetFile */
-    /* SetFile's loading twin (0x02016ff4; coined name): rebases the file's
+    /* SetFile's loading twin (coined name): rebases the file's
        offsets, runs DoSetFile, and on success shrinks the file to its
        reported size. */
     int SetLoadedFile(BMD_File *, int, int);

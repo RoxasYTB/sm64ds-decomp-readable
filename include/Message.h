@@ -9,7 +9,7 @@
  * Message is NOT polymorphic -- no RTTI record, no vtable, no ctor or dtor -- so
  * the key-function rule (runbook section 7) does not apply and its methods migrate
  * freely. They are STATIC: the ROM bodies take no `this` and drive a set of file
- * globals around 0x0209d660. */
+ * globals (gMsgBoxOpen and its neighbours). */
 #ifndef MESSAGE_H
 #define MESSAGE_H
 #include "types.h"

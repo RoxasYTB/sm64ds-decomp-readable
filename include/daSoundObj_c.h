@@ -27,7 +27,7 @@ struct daSoundObj_c : dActor_c {
     u8  pad_0e1[0x3];
 
     /* INLINE: out of line, mwccarm emits D0 before D1 (the reverse of the
-       ROM's 0x020f934c/0x020f9370 pair) plus a homeless D2, and objisolate
+       ROM's D1/D0 pair) plus a homeless D2, and objisolate
        refuses the TU. Safe because this class is a leaf: _ZTI12daSoundObj_c
        occurs exactly once in the image, in its own vtable header. */
     virtual ~daSoundObj_c() {}          /* slots 16 (D1), 17 (D0) */

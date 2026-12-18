@@ -33,8 +33,8 @@ struct SaveData {
     static void SetDefaultValues(FileSaveData * fsd_);
     static void SetDefaultValuesMg(MinigameSaveData * mg_);
 
-    /* Static: the ROM bodies take no `this` and reach the global instance at
-       0x0209caa0 directly. Declared here so the compiler mangles the names
+    /* Static: the ROM bodies take no `this` and reach the global instance,
+       gSaveBlock, directly. Declared here so the compiler mangles the names
        instead of each file spelling them by hand.
 
        Every parameter type below is read off the mangled name, not chosen:

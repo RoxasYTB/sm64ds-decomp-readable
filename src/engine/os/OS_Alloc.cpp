@@ -1,11 +1,10 @@
 //cpp
-/* Heaps inside an arena (the Nitro SDK's os_alloc.c), arm9 .text
- * 0x02059040..0x020593a8.
+/* Heaps inside an arena (the Nitro SDK's os_alloc.c), in arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_alloc.c has, in this order, DLAddFront,
  * DLExtract, DLInsert, OS_AllocFromHeap and OS_FreeToHeap. pret leaves out
- * OS_InitAlloc, which comes after them in the SDK's file; 0x02059040 is it by
- * body. mwccarm defers the bodies and emits them in reverse, so the ROM runs
+ * OS_InitAlloc, which comes after them in the SDK's file; the first function
+ * of this run is it by body. mwccarm defers the bodies and emits them in reverse, so the ROM runs
  * bottom-up: OS_InitAlloc, DLAddFront. The SDK's
  * other heap functions (OS_CreateHeap, OS_SetCurrentHeap, ...) are not called
  * and were dropped by the linker.

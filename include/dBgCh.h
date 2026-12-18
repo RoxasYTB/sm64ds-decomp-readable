@@ -7,14 +7,14 @@
  *
  * VTABLE, 2 slots, read out of the ROM:
  *
- *   slot 0  0x02035504  ~dBgCh (D1)
- *   slot 1  0x020354e0  ~dBgCh (D0)
+ *   slot 0  ~dBgCh (D1)
+ *   slot 1  ~dBgCh (D0)
  *
- * Exactly two: the word after slot 1 is 0x0209a764, the __si_class_type_info
- * kind pointer that opens dBgCh_Actr's typeinfo record, not a third slot.
- * The base-object destructor D2 is 0x020354d0, reached by direct call from
+ * Exactly two: the word after slot 1 is the __si_class_type_info kind
+ * pointer (its vtable) that opens dBgCh_Actr's typeinfo record, not a third slot.
+ * The base-object destructor D2 is reached by direct call from
  * derived destructors and present in no vtable -- the #774 shape. The
- * constructor (C2) is 0x02035514.
+ * constructor is C2 only.
  *
  * A ROOT. Its typeinfo is the 8-byte __class_type_info kind,
  * which carries no base pointer, and the ROM's own name for the class is

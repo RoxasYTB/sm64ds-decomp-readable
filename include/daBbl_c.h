@@ -4,9 +4,9 @@
 #include "types.h"
 
 /* The Lava Bubble (Podoboo) of the lava levels, registry profile BUBBLE.
- * RTTI names the class: _ZTS7daBbl_c at ov064, _ZTI7daBbl_c at
- * 0x0211bebc with dEnemyBase_c the single base. The BUBBLE profile row at
- * 0x0211bec8 takes daBbl_c_classInit as its factory, which allocates 0x31c.
+ * RTTI names the class: _ZTS7daBbl_c and _ZTI7daBbl_c in ov064, with
+ * dEnemyBase_c the single base. The BUBBLE profile row (g_profile_BUBBLE)
+ * takes daBbl_c_classInit as its factory, which allocates 0x31c.
  *
  * Members:
  *     0x110 dCcAc_c      0x34   -> 0x144
@@ -22,8 +22,8 @@ struct daBbl_c : dEnemyBase_c {
      * the transition calls once and an execute hook Behavior calls every
      * frame, both pointer-to-member -- the cartridge stores them as the
      * eight-byte {ptr, adjustment} pairs at ov064.
-     * The tables themselves live in this overlay's .bss and
-     * 0x0211c7c8, filled by the module's static initializer. */
+     * The tables themselves live in this overlay's .bss (sJumpState and its
+     * neighbours), filled by the module's static initializer. */
     typedef int (daBbl_c::*StateFn)();
 
     struct State {
@@ -44,7 +44,7 @@ struct daBbl_c : dEnemyBase_c {
     s32 mSmokeParticle; /* 0x318 */
 
     /* Inline empty body on purpose. From an inline destructor mwccarm emits D1
-     * and then D0 -- the cartridge's own order and 0x021185f8 --
+     * and then D0 -- the cartridge's own order --
      * and no leaf D2. Written out of line in the translation unit instead, the
      * same two bodies come out D0-before-D1 and the isolation step rejects the
      * object. Every instruction in both is compiler-generated: this class's

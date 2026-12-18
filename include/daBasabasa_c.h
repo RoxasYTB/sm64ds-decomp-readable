@@ -33,8 +33,9 @@
 
 struct daBasabasa_c : dEnemyBase_c {
     /* One state: `enter` runs once from SetState, `execute` every frame from
-       Behavior. The four records live in ov065 .bss (0x0211d6e0,
-       0x0211d700, 0x0211d710); the static initializer copies each pair of
+       Behavior. The four records live in ov065 .bss (sBasabasaChaseState,
+       sBasabasaReturnState, sPerchState, sDropState); the static initializer
+       copies each pair of
        member pointers in from .data. State, enter and
        execute are coined names. */
     struct State {
