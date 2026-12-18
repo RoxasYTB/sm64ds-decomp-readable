@@ -7,7 +7,7 @@
    and restart. dScene_c::BeforeBehavior runs the fade out with
    gSoftResetFader and then destroys the scene. */
 
-extern unsigned char data_0209b2fc;
+extern unsigned char gMiniGmLaunchedGame;
 extern unsigned char gMgSaveDirty;
 extern void ClearKuppaScripts(void);
 extern void Wipe_Reset(void);
@@ -42,14 +42,14 @@ u8 gSoftResetDisabled;
    clears it. */
 dFader_c *gSoftResetFader;
 
-/* Clear the soft reset request, with data_0209b2fc and gMgSaveDirty, and
+/* Clear the soft reset request, with gMiniGmLaunchedGame and gMgSaveDirty, and
    re-apply the current sound mode. dScene_c::BeforeBehavior calls it when
    the request lands on a scene whose actorID is 0; dScDSMT_c::InitResources
    calls it too. */
 extern "C" void ClearSoftReset(void) {
     gSoftResetPending = 0;
     ClearKuppaScripts();
-    data_0209b2fc = 0;
+    gMiniGmLaunchedGame = 0;
     gMgSaveDirty = 0;
     Wipe_Reset();
     RestoreSoundPlayerLimits();

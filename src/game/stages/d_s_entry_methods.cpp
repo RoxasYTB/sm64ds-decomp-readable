@@ -155,8 +155,8 @@ extern struct OamAttr data_ov075_0211cba4[];
 
 extern s8 gNumStageStars[];
 extern s16 gNumCoins[];
-extern u8 data_0209b2f0[];
-extern u8 data_0209b2ec[];
+extern u8 gVsRoundWinners[];
+extern u8 gVsRoundWins[];
 extern u8 data_0209b2ed[];
 extern u8 gSessionPlayerCount;
 extern u8 gSessionDisconnectBits;
@@ -234,7 +234,7 @@ void dScEntry_c::TallyRoundWinners() {
     u8 *pc;
 
     i = 0;
-    pc = data_0209b2f0;
+    pc = gVsRoundWinners;
     do {
         i = i + 1;
         *pc = 0;
@@ -258,7 +258,7 @@ void dScEntry_c::TallyRoundWinners() {
 
         n = 0;
         pb = (u8 *)gNumStageStars;
-        pc = data_0209b2f0;
+        pc = gVsRoundWinners;
         i = n;
         do {
             t = (s8)*pb;
@@ -277,7 +277,7 @@ void dScEntry_c::TallyRoundWinners() {
             {
                 int w;
                 w = 0;
-                pc = data_0209b2f0;
+                pc = gVsRoundWinners;
                 i = w;
                 do {
                     if (*pc != 0 && w < gNumCoins[i]) {
@@ -287,7 +287,7 @@ void dScEntry_c::TallyRoundWinners() {
                     pc = pc + 1;
                 } while (i < 4);
 
-                pc = data_0209b2f0;
+                pc = gVsRoundWinners;
                 i = 0;
                 do {
                     if (*pc != 0 && gNumCoins[i] < w) {
@@ -299,8 +299,8 @@ void dScEntry_c::TallyRoundWinners() {
             }
         }
 
-        pc = data_0209b2f0;
-        pb = data_0209b2ec;
+        pc = gVsRoundWinners;
+        pb = gVsRoundWins;
         i = 0;
         do {
             if (*pc != 0 && *pb < 99) {
@@ -312,7 +312,7 @@ void dScEntry_c::TallyRoundWinners() {
         } while (i < 4);
     }
 
-    b = data_0209b2ec[0];
+    b = gVsRoundWins[0];
     pc = data_0209fc5d;
     pb = data_0209b2ed;
     i = 1;
@@ -328,7 +328,7 @@ void dScEntry_c::TallyRoundWinners() {
     } while (i < 4);
 
     pc = gSessionSlotPresent;
-    pb = data_0209b2ec;
+    pb = gVsRoundWins;
     i = 0;
     do {
         if (*pc != 0 && *pb >= b && b != 0) {
@@ -405,12 +405,12 @@ s32 dScEntry_c::InitResultResources() {
     TallyRoundWinners();
 
     found = -1;
-    if (data_0209b2f0[GetLocalPlayerId()] != 0) {
+    if (gVsRoundWinners[GetLocalPlayerId()] != 0) {
         found = GetLocalPlayerId();
     } else {
         j = 0;
         do {
-            if (data_0209b2f0[(u8)j] != 0) {
+            if (gVsRoundWinners[(u8)j] != 0) {
                 found = j;
                 break;
             }
@@ -552,8 +552,8 @@ int dScEntry_c::CheckMenuConfirm(int player) {
 void dScEntry_c::ResetMatchRecords() {
     int i;
     for (i = 0; i < 4; i++) {
-        data_0209b2f0[i] = 0;
-        data_0209b2ec[i] = 0;
+        gVsRoundWinners[i] = 0;
+        gVsRoundWins[i] = 0;
     }
     gVsCourseIndex = 0;
 }
@@ -1014,7 +1014,7 @@ void dScEntry_c::EnterRematchSync() {
 }
 
 /* Renders each joined player's two-digit count (the shared base at
- * data_0209ee90+0x1d4 plus that player's data_0209b2ec, mod 100) as
+ * data_0209ee90+0x1d4 plus that player's gVsRoundWins, mod 100) as
  * tens/ones OAM digits, then every 3 calls toggles a blink flag and has
  * SetSlotBorderPalette repaint each round winner's slot border bright or
  * dim by it. mStepWork[0] counts frames and mStepWork[1] is the flag. */
@@ -1032,7 +1032,7 @@ void dScEntry_c::RenderWinCounts() {
         do {
             int *p;
 
-            n = *(int *)(data_0209ee90 + 0x1d4) + data_0209b2ec[Session_GetSlotOfRank(i)];
+            n = *(int *)(data_0209ee90 + 0x1d4) + gVsRoundWins[Session_GetSlotOfRank(i)];
             n = n % 100;
             tens = n / 10;
             if (tens != 0) {
@@ -1066,7 +1066,7 @@ void dScEntry_c::RenderWinCounts() {
     {
         int j = 0;
         do {
-            if (data_0209b2f0[Session_GetSlotOfRank(j)] != 0)
+            if (gVsRoundWinners[Session_GetSlotOfRank(j)] != 0)
                 SetSlotBorderPalette(j, mStepWork[1]);
             j++;
         } while (j < count);
@@ -1131,7 +1131,7 @@ void dScEntry_c::RenderResults() {
     OAM::Render(false, data_ov075_0211cb84, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
     RenderPlayerScores();
 
-    u8 *p = data_0209b2f0 + id;
+    u8 *p = gVsRoundWinners + id;
     OamAttr *sb;
     if (*p != 0)
         sb = data_ov075_0211c9f4[GetLanguageIndex()];
@@ -1218,7 +1218,7 @@ void dScEntry_c::UpdateResults() {
     OamAnimation_Update(&mOamAnimations[0]);
     OamAnimation_Update(&mOamAnimations[1]);
     OamAnimation_Update(&mOamAnimations[2]);
-    p = data_0209b2f0 + id;
+    p = gVsRoundWinners + id;
     if (*p == 0)
         OamAnimation_Update(&mOamAnimations[3]);
     if (mOamAnimations[0].enabled == 0) {
@@ -1244,7 +1244,7 @@ void dScEntry_c::EnterResults() {
     mStepWork[0] = 0;
     mStepWork[1] = 0;
 
-    if (data_0209b2f0[id] != 0) {
+    if (gVsRoundWinners[id] != 0) {
         LoadCompressedFileAt(0x8404, G2S_GetBG3ScrPtr());
         mOamAnimations[0].Init((int *)&data_ov075_0211ca64, 1, 1, 1, 1);
         mOamAnimations[1].Init((int *)&data_ov075_0211ca6c, 1, 0, 0, 0);
@@ -1650,8 +1650,8 @@ void dScEntry_c::UpdateSessionStart() {
 void dScEntry_c::EnterSessionStart() {
     mEntObj->func_ov075_02115134();
     gSubScreenLayers &= ~5;
-    sEntryGraphCallback.QueueBg2Screen(data_0209b2e8);
-    data_0209b2e8 = 0;
+    sEntryGraphCallback.QueueBg2Screen(gSessionWaitingScreen);
+    gSessionWaitingScreen = 0;
     Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
     gSubScreenLayers |= 5;
     mIconCount = 0;
@@ -1666,8 +1666,8 @@ void dScEntry_c::UpdateSoloStart() {
     int linkMode = Link_GetMode();
     if (linkMode != 0)
         return;
-    Deallocate(data_0209b2e8);
-    data_0209b2e8 = 0;
+    Deallocate(gSessionWaitingScreen);
+    gSessionWaitingScreen = 0;
     LoadTextNarcs();
     LoadArchive(0);
     LoadArchive(1);
@@ -1941,9 +1941,9 @@ void dScEntry_c::SetSteps(const StepSet *steps) {
  * model-data array. */
 s32 dScEntry_c::CleanupResources() {
     Session_ArmHandshake();
-    if (data_0209b2e8 != 0) {
-        Deallocate(data_0209b2e8);
-        data_0209b2e8 = 0;
+    if (gSessionWaitingScreen != 0) {
+        Deallocate(gSessionWaitingScreen);
+        gSessionWaitingScreen = 0;
     }
     gGraphCallback = 0;
     Sound::UnsetPlayerVoiceGroup();
@@ -2049,9 +2049,9 @@ s32 dScEntry_c::InitResources() {
     mFadeTick = 0;
     mIsFading = 0;
 
-    if (data_0209b2e8 != 0) {
-        Deallocate(data_0209b2e8);
-        data_0209b2e8 = 0;
+    if (gSessionWaitingScreen != 0) {
+        Deallocate(gSessionWaitingScreen);
+        gSessionWaitingScreen = 0;
     }
     mDisconnectHideMask = 0;
     LoadFont3D();
@@ -2061,7 +2061,7 @@ s32 dScEntry_c::InitResources() {
             InitEntryResources();
             if (param1 == 0) {
                 if (Link_GetMode() == 0) {
-                    data_0209b2e8 = LoadFile(0x8409);
+                    gSessionWaitingScreen = LoadFile(0x8409);
                     UnloadArchive(0);
                     Session_Start(3);
                 }
@@ -2085,7 +2085,7 @@ s32 dScEntry_c::InitResources() {
                 Sound::LoadAndSetMusic_Layer1(0x4c);
             }
         } else {
-            if (data_0209b2f0[GetLocalPlayerId()] != 0) {
+            if (gVsRoundWinners[GetLocalPlayerId()] != 0) {
                 Sound::LoadAndSetMusic_Layer1(0x51);
             } else {
                 Sound::LoadAndSetMusic_Layer1(0x52);

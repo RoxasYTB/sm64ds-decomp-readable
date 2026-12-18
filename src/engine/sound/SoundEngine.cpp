@@ -291,7 +291,7 @@ struct HeapAllocator_205212c {
 struct Obj_205212c : C {
     /* 0x044 */ FSFile file;
     /* 0x088 */ char pad1[0xc8 - 0x88];
-    /* volume ramp StreamPlayers_Update steps; its value >> 8 indexes data_02086384 */
+    /* volume ramp StreamPlayers_Update steps; its value >> 8 indexes SNDi_DecibelTable */
     /* 0x0c8 */ NNSSndFader fade;
     /* 0x0d8 */ char pad1b[0xf0 - 0xd8];
     /* 0x0f0 */ u32 uf0;
@@ -307,7 +307,7 @@ struct Obj_205212c : C {
     /* 0x104 */ char pad3[0x114 - 0x104];
     /* 0x114 */ int *u114;
     /* 0x118 */ char pad4[0x11c - 0x118];
-    /* 0x11c */ int volumeIndex; /* indexes data_02086384; StreamPlayers_Update adds the fade term */
+    /* 0x11c */ int volumeIndex; /* indexes SNDi_DecibelTable; StreamPlayers_Update adds the fade term */
     /* 0x120 */ int lastVolume;  /* last value StreamPlayers_Update sent with SoundStream_SetVolume */
     /* 0x124 */ char pad5[0x12c - 0x124];
 };
@@ -326,7 +326,7 @@ extern "C" {
 /* Foreign callees and data. */
 
 extern int __aeabi_idiv(int a, int b);
-extern const s16 data_02086384[];
+extern const s16 SNDi_DecibelTable[];
 /* Player table through the 16 sequence players. Later BSS in this file is a
    separate cluster: its sizes drop back under these arrays, so it stays extern. */
 #pragma cplusplus off
@@ -595,8 +595,8 @@ extern "C" void StreamPlayers_Update(void) {
                 if (((int)stream->uf0 << 30) >> 31) {
                     unsigned long t2;
                     NNSi_SndFaderUpdate(&stream->fade);
-                    t1 = data_02086384[stream->volumeIndex];
-                    t2 = data_02086384[NNSi_SndFaderGet(&stream->fade) >> 8];
+                    t1 = SNDi_DecibelTable[stream->volumeIndex];
+                    t2 = SNDi_DecibelTable[NNSi_SndFaderGet(&stream->fade) >> 8];
                     t1 = t2 + t1;
                     if (t1 != stream->lastVolume) {
                         SoundStream_SetVolume(stream, t1);
@@ -1881,9 +1881,9 @@ extern "C" void NNSi_SndPlayerMain(void) {
         } else {
             int t1, t2, t3;
             NNSi_SndFaderUpdate(&node->fader);
-            t1 = data_02086384[node->extVolume];
-            t2 = data_02086384[node->initVolume];
-            t3 = data_02086384[NNSi_SndFaderGet(&node->fader) >> 8];
+            t1 = SNDi_DecibelTable[node->extVolume];
+            t2 = SNDi_DecibelTable[node->initVolume];
+            t3 = SNDi_DecibelTable[NNSi_SndFaderGet(&node->fader) >> 8];
             v = t3 + (t2 + t1);
             if (v < -0x2d3) {
                 v = -0x2d3;
@@ -2017,12 +2017,12 @@ extern "C" void NNS_SndPlayerSetTrackMute(NNSSndHandle *handle, int trackBitMask
 /* NitroSystem's NNS_SndPlayerSetTrackVolume: if the handle holds a player,
    set the tracks in trackBitMask to volume (0..127) through
    SND_SetTrackVolume, converted by SND_CalcDecibel, which
-   is the SNDi_DecibelTable lookup data_02086384[volume]. */
+   is the SNDi_DecibelTable lookup SNDi_DecibelTable[volume]. */
 extern "C" void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, int trackBitMask, int volume) {
     NNSSndSeqPlayer *player = handle->player;
     if (player == 0)
         return;
-    SND_SetTrackVolume(player->playerNo, trackBitMask, data_02086384[volume]);
+    SND_SetTrackVolume(player->playerNo, trackBitMask, SNDi_DecibelTable[volume]);
 }
 
 /* NitroSystem's NNS_SndPlayerSetTrackPitch: SND_SetTrackPitch

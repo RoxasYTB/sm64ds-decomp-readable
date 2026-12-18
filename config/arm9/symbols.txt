@@ -3104,7 +3104,7 @@ sCoinValues kind:data(any) addr:0x02075238
 sWdwWaterHeights kind:data(any) addr:0x02075244
 sVoiceBankOffsets kind:data(any) addr:0x02075250
 sPlayersStoppedOnPause kind:data(any) addr:0x02075258
-data_02075264 kind:data(any) addr:0x02075264
+sLevelPartTable kind:data(any) addr:0x02075264
 SUBLEVEL_LEVEL_TABLE kind:data(any) addr:0x02075298
 sDownloadPlayRegistries kind:data(any) addr:0x020752cc
 sDownloadPlayRegistryES kind:data(any) addr:0x020752e8
@@ -3145,7 +3145,7 @@ data_0207576a kind:data(any) addr:0x0207576a
 sActorBankOverlayIds kind:data(any) addr:0x02075804
 sLevelOverlayIds kind:data(any) addr:0x020758c8
 sLevelActorBanks kind:data(any) addr:0x02075998
-data_02075b04 kind:data(any) addr:0x02075b04
+sIdentityQuat kind:data(any) addr:0x02075b04
 sJapaneseGlyphToUnicode kind:data(any) addr:0x02075b14
 sLatinGlyphToUnicode kind:data(any) addr:0x02075d14
 data_02075f14 kind:data(any) addr:0x02075f14
@@ -3173,8 +3173,8 @@ sTexPlttStartAddrTable kind:data(any) addr:0x02086314
 sTexStartAddrTable kind:data(any) addr:0x02086324
 sTexStartAddrTableBlk2 kind:data(any) addr:0x02086326
 sTexStartAddrTableSzBlk1 kind:data(any) addr:0x02086328
-data_02086384 kind:data(any) addr:0x02086384
-data_02086484 kind:data(any) addr:0x02086484
+SNDi_DecibelTable kind:data(any) addr:0x02086384
+sVolumeTable kind:data(any) addr:0x02086484
 fsi_default_command kind:data(any) addr:0x02086758
 fsi_def_digest_key kind:data(any) addr:0x0208677c
 sBackupSpecTable kind:data(any) addr:0x020867bc
@@ -3676,8 +3676,8 @@ MSG_GEN_TEXT_FUNCS kind:data(any) addr:0x0208ee80
 sGlyphRowLowMasks kind:data(any) addr:0x0208ee8c
 sGlyphRowHighMasks kind:data(any) addr:0x0208eeac
 sTextColorMasks kind:data(any) addr:0x0208eecc
-data_0208eeec kind:data(any) addr:0x0208eeec
-data_0208eeee kind:data(any) addr:0x0208eeee
+sObjectMessageRanges kind:data(any) addr:0x0208eeec
+sObjectMessageRangeTargets kind:data(any) addr:0x0208eeee
 sSmallFontGlyphWidths kind:data(any) addr:0x0208f074
 sLargeFontGlyphWidths kind:data(any) addr:0x0208f174
 gLinkedPlayerCount kind:data(any) addr:0x0208f274
@@ -4206,7 +4206,7 @@ STAGE_DEBUG_NAMES kind:data(any) addr:0x02092584
 sStageDebugNameNotStage kind:data(any) addr:0x02092654
 data_02092660 kind:data(any) addr:0x02092660
 gNextSceneId kind:data(any) addr:0x02092664
-data_02092668 kind:data(any) addr:0x02092668
+sIdentityMatrix2x2 kind:data(any) addr:0x02092668
 _ZTV8dScene_c kind:data(any) addr:0x02092680
 sStarWipeCloseColor kind:data(any) addr:0x020926c8
 sStarWipeOpenColor kind:data(any) addr:0x020926cc
@@ -4496,13 +4496,13 @@ gKuppaScriptPlayerIDs kind:bss addr:0x0209b284
 gKuppaScriptFader kind:bss addr:0x0209b294
 gDemoActorIDs kind:bss addr:0x0209b2a4
 gVsCourseIndex kind:bss addr:0x0209b2e4
-data_0209b2e8 kind:bss addr:0x0209b2e8
-data_0209b2ec kind:bss addr:0x0209b2ec
+gSessionWaitingScreen kind:bss addr:0x0209b2e8
+gVsRoundWins kind:bss addr:0x0209b2ec
 data_0209b2ed kind:bss addr:0x0209b2ed
-data_0209b2f0 kind:bss addr:0x0209b2f0
+gVsRoundWinners kind:bss addr:0x0209b2f0
 gTitleCursor kind:bss addr:0x0209b2f4
 gTitleListTop kind:bss addr:0x0209b2f8
-data_0209b2fc kind:bss addr:0x0209b2fc
+gMiniGmLaunchedGame kind:bss addr:0x0209b2fc
 gMgSaveDirty kind:bss addr:0x0209b300
 gMgMenuPage kind:bss addr:0x0209b304
 gMgMenuRow kind:bss addr:0x0209b308

@@ -444,11 +444,11 @@ s32 dScMiniGm_c::InitResources()
         gSoftResetDisabled = 1;
     }
     gFrameStep = 1;
-    if (data_0209b2fc != 0) {
+    if (gMiniGmLaunchedGame != 0) {
         dScene_c::SetFaders(&gSceneWipe);
     }
 
-    data_0209b2fc = 0;
+    gMiniGmLaunchedGame = 0;
     gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gSubScreenLayers |= 0x11;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
@@ -1067,7 +1067,7 @@ void dScMiniGm_c::UpdateGameSelect()
                              sMiniGmRows[gMgLastSelected[0]].sceneParam, 0);
     Sound::StopLoadedMusic_Layer1(30);
     mExiting = 1;
-    data_0209b2fc = 1;
+    gMiniGmLaunchedGame = 1;
 }
 
 void dScMiniGm_c::UpdateExitButton() {

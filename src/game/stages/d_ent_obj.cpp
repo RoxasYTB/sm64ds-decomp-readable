@@ -243,7 +243,7 @@ void UnknownVsPlayer::MoveWaitForPoseSound() {
     mMoveState = MOVE_IDLE;
 }
 
-/* Movement state 7: pick the pose. Characters flagged in data_0209b2f0 take
+/* Movement state 7: pick the pose. Characters flagged in gVsRoundWinners take
  * the one fixed animation and go to state 8; the rest draw two bits at a
  * time from a shared random pattern (refilled from data_ov075_0211b524 when
  * it runs out) and go to state 9. The texture sequence starts at a
@@ -254,7 +254,7 @@ void UnknownVsPlayer::MoveChoosePose() {
         data_ov075_0211d380 =
             data_ov075_0211b524[((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 6];
     }
-    if (data_0209b2f0[mPlayerNo] != 0) {
+    if (gVsRoundWinners[mPlayerNo] != 0) {
         mModel.SetAnim(*(BCA_File *)data_ov075_0211d3ac.filePtr, 0, 0, 0x1000, 0);
         textureFile = (BTP_File *)data_ov075_0211d40c.filePtr;
         mMoveState = MOVE_WAIT_FOR_POSE_SOUND;

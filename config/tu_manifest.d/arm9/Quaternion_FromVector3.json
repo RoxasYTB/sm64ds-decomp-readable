@@ -33,7 +33,7 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_02075b04",
+      "symbol": "sIdentityQuat",
       "address": "0x02075b04",
       "size": "0x10",
       "binding": "STB_GLOBAL",

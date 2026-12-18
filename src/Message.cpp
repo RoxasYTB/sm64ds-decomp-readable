@@ -1504,11 +1504,11 @@ struct Pair { unsigned short v; unsigned short pad; };
 
 extern "C" int ObjectMessageIDToActualMessageID(s16 id) {
     int i;
-    extern struct Pair data_0208eeec[];
-    extern struct Pair data_0208eeee[];
+    extern struct Pair sObjectMessageRanges[];
+    extern struct Pair sObjectMessageRangeTargets[];
     for (i = 0x61; i > 0; i--) {
-        if (data_0208eeec[i].v > id && data_0208eeec[i - 1].v <= id) {
-            return (unsigned short)((id - data_0208eeec[i - 1].v) + data_0208eeee[i - 1].v);
+        if (sObjectMessageRanges[i].v > id && sObjectMessageRanges[i - 1].v <= id) {
+            return (unsigned short)((id - sObjectMessageRanges[i - 1].v) + sObjectMessageRangeTargets[i - 1].v);
         }
     }
     return id;

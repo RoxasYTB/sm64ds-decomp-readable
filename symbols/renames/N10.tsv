@@ -1123,3 +1123,10 @@ main	0x020a5684	data_020a5684	sCaptureThread	the OSThread CaptureThread_Start cr
 main	0x020a5718	data_020a5718	sCaptureMessages	the 8-entry ring of capture block messages posted to sCaptureQueue
 main	0x020a5bc8	data_020a5bc8	sStreamCommandList	command buffers in use by a stream player; StreamPlayer_Free frees the ones it owns
 main	0x020a5bd4	data_020a5bd4	sStreamPlayers	the four stream players StreamPlayers_Update steps
+main	0x02086384	data_02086384	SNDi_DecibelTable	NitroSDK SND_util.c (pret pokediamond): 128 decibel steps, -723..0; the file's comment already names it
+main	0x02086484	data_02086484	sVolumeTable	NitroSDK SND_util.c (pret pokediamond): channel volume byte and data shift per decibel; the file's comment already names it
+main	0x02075264	data_02075264	sLevelPartTable	GetLevelPart returns its entry: which part of a course each sublevel belongs to
+main	0x02075b04	data_02075b04	sIdentityQuat	the identity quaternion (0,0,0,0x1000) Quaternion_FromVector3 returns for parallel vectors
+main	0x02092668	data_02092668	sIdentityMatrix2x2	ROM value (0x1000,0,0,0x1000); dScene_c::ResetHardwareRegisters loads the BG affine matrices from it
+main	0x0208eeec	data_0208eeec	sObjectMessageRanges	the range table ObjectMessageIDToActualMessageID and MenuText walk: first object message id of each range
+main	0x0208eeee	data_0208eeee	sObjectMessageRangeTargets	second halfword of each sObjectMessageRanges pair: the actual message id the range starts at

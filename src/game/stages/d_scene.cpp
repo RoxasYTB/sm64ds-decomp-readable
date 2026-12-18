@@ -31,7 +31,7 @@
 namespace GX { void DisableAllBanks(); }
 
 extern "C" {
-extern Matrix2x2 data_02092668;
+extern Matrix2x2 sIdentityMatrix2x2;
 
 extern void Initialise3dGraphics(int arg);
 
@@ -82,7 +82,7 @@ dFdBrightness_c gSoftResetBrightnessFader;
 
 void dScene_c::ResetHardwareRegisters()
 {
-    Matrix2x2 m = data_02092668;
+    Matrix2x2 m = sIdentityMatrix2x2;
 
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_SetPower(GX_POWER_ALL);

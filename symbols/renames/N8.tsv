@@ -490,3 +490,7 @@ main	0x02048e94	func_02048e94	SetPlayerLimitsForSurround	Sound_SetOutputEffect's
 main	0x02048e74	func_02048e74	SetPlayerLimitsForEcho	Sound_SetOutputEffect's case for capture kind 2 (echo); sets player 9 to 4 playable sequences
 main	0x02048e54	func_02048e54	SetPlayerLimitsForNoEffect	Sound_SetOutputEffect's default case (no capture effect); sets player 9 to 4 playable sequences
 main	0x020a4d44	data_020a4d44	sSoundLibraryInitialized	NNS_SndInit returns early once it is set
+main	0x0209b2e8	data_0209b2e8	gSessionWaitingScreen	the waiting screen dScEntry_c loads (file 0x8409), queues to BG2 in EnterSessionStart and deallocates
+main	0x0209b2ec	data_0209b2ec	gVsRoundWins	per player: rounds won, counted up to 99 by dScEntry_c::TallyRoundWinners
+main	0x0209b2f0	data_0209b2f0	gVsRoundWinners	per player: 1 when TallyRoundWinners finds them top on stars, ties broken by coins; d_ent_obj picks the win pose from it
+main	0x0209b2fc	data_0209b2fc	gMiniGmLaunchedGame	set when the minigame menu starts a minigame; the menu's next init sets the faders from it, ClearSoftReset clears it
