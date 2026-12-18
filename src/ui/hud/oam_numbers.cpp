@@ -1,5 +1,5 @@
 //cpp
-/* HUD digit sprites and OAM::NUMBERS. ov001 .data 0x020ab9c8..0x020abac0.
+/* HUD digit sprites and OAM::NUMBERS. ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

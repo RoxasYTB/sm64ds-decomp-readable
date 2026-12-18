@@ -18,7 +18,7 @@
  *
  * FOUR WITNESSES, which is one more than a leaf class ever gets:
  *
- *   _ZN7daOts_cD1Ev (ov064 0x02115ee0, 0x48) -- this class's own destructor. It stores
+ *   _ZN7daOts_cD1Ev (ov064, 0x48) -- this class's own destructor. It stores
  *   _ZTV7daOts_c and destroys dExtShadowModel_c 0x370, dCcAc_c 0x33c,
  *   dBgCh_Actr 0x174, dExtAnmModel_c 0x110, then chains to _ZN12dEnemyBase_cD2Ev. D0 at
  *   0x02115f28 is the same plus Memory::Deallocate.
@@ -36,7 +36,7 @@
  * The vtable is _ZTV7daOts_c: the word before it is 0x021138bc, which is
  * _ZTI7daOts_c. (Reading that address out of the merged symbol table answers
  * `data_ov009_021138bc`, and the destructor answers `_ZN10daHolhei_cD1Ev` -- ov062
- * through ov066 all load their .text at 0x02115ee0. Resolve inside ov064 or the
+ * through ov066 all load their .text. Resolve inside ov064 or the
  * table will lie to you.)
  *
  * SIZE 0x398, and every member closes exactly on the next: dExtAnmModel_c 0x64 ends at

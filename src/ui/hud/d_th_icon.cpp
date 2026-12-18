@@ -4,7 +4,7 @@
  * RTTI names dThIcon_c. Both virtuals are defined out of line here;
  * constructor and destructor are inline in include/dThIcon_c.h, so this
  * TU anchors the vague-linkage group and emits no C1/C2/D0/D1/D2.
- * The unit spans ov001 .text 0x020ab41c..0x020ab5f8: Select, the pen
+ * The unit spans ov001 .text: Select, the pen
  * test TouchArea_Update, Render, Behavior, then Place. The press pulse,
  * dThIcon_c::Press, just below it is defined in d_cap_icon.cpp.
  *

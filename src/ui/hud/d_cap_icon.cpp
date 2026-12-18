@@ -1,6 +1,6 @@
 //cpp
 /* dCapIcon_c -- the cap-icon list node and its per-character lists, ov001.
- * .text 0x020ab110..0x020ab41c.
+ * .text.
  *
  * RTTI names dCapIcon_c. This TU owns Unlink, Link, the list reset, the
  * constructor, and the destructor pair.
@@ -107,7 +107,7 @@ void dCapIcon_c::Link(dActor_c *owner, int character, int iconKind, unsigned cha
 
 /* Deferred half, descending ROM order: ctor, dtor pair, then reset. The
  * absorbed helper below is defined first so reverse emission puts it
- * highest (0x020ab3f0). */
+ * highest. */
 
 void dThIcon_c::Press() {
     if (mOn != 0) {

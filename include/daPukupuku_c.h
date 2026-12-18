@@ -16,9 +16,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daPukupuku_c_classInit at 0x02133634 (historical alias CheepCheep_Spawn)
+ * daPukupuku_c_classInit (historical alias CheepCheep_Spawn)
  * allocates 0x388 and installs this class's cartridge vtable. It backs the
- * PUKUPUKU registry profile, whose descriptor at 0x02134300 is reconstructed
+ * PUKUPUKU registry profile, whose descriptor is reconstructed
  * as g_profile_PUKUPUKU.
  */
 
@@ -52,13 +52,13 @@ struct daPukupuku_c : dEnemyBase_c {
     int InitResources();
     void OnPendingDestroy();
     int Render();
-    void CheckPlayerHit();         /* ov090 0x021330c8 */
-    int StatePause();              /* ov090 0x02133190 */
-    int InitStatePause();          /* ov090 0x021331c4 */
-    int StateSwim();               /* ov090 0x02133200 */
-    int InitStateSwim();           /* ov090 0x02133290 */
-    int SetState(PukuStatePMF *p); /* ov090 0x021332e8 */
-    void UpdateModelMatrix();      /* ov090 0x02133338 */
+    void CheckPlayerHit();         /* ov090 */
+    int StatePause();              /* ov090 */
+    int InitStatePause();          /* ov090 */
+    int StateSwim();               /* ov090 */
+    int InitStateSwim();           /* ov090 */
+    int SetState(PukuStatePMF *p); /* ov090 */
+    void UpdateModelMatrix();      /* ov090 */
 
     /* The field span stops short of the real size:
        daPukupuku_c_classInit calls fBase_c::operator new(0x388), read off

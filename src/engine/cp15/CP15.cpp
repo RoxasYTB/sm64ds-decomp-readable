@@ -1,5 +1,5 @@
 //cpp
-/* ARM9 cache primitives (SDK os_cache.c), .text 0x02058bb0..0x02058c84.
+/* ARM9 cache primitives (SDK os_cache.c), .text.
  * HAND-ASM PRIMITIVE: the CP15 cache operations require coprocessor writes.
  * Ordinary C helpers following this range have separate compiler inputs.
  *

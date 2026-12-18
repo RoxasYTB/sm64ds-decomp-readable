@@ -41,7 +41,7 @@ struct daChoro_Rock_c : dEnemyBase_c {
     virtual s32 InitResources();
     virtual s32 Render();
 
-    void UpdateModelMatrix(); /* 0x02124418 -- same body as daChoropu_c's, on mModel */
+    void UpdateModelMatrix(); /* same body as daChoropu_c's, on mModel */
 };
 
 typedef char daChoro_Rock_c_size_must_be_0x354[sizeof(daChoro_Rock_c) == 0x354 ? 1 : -1];

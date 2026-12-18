@@ -54,16 +54,16 @@ struct daPiano_c : dBgActor_c {
     /* --- non-virtual --- */
     /* The two-state PMF table stores the four state routines as member
        pointers. */
-    void StateAttack();             /* ov063 0x0211d8cc */
-    void InitStateAttack();         /* ov063 0x0211dba4 */
-    void StateSearch();             /* ov063 0x0211dbb8 */
-    void InitStateSearch();         /* ov063 0x0211dd78 */
-    int IsTargetMoving(dActor_c *); /* ov063 0x0211dd84 */
-    void SetState(int);             /* ov063 0x0211ddac */
-    void CallStateBehavior();       /* ov063 0x0211ddf4 */
-    void UpdateModelMatrix();       /* ov063 0x0211d88c */
-    void UpdateClsnMatrix();        /* ov063 0x0211d828 */
-    void UpdateShadows();           /* ov063 0x0211d5f4 */
+    void StateAttack();             /* ov063 */
+    void InitStateAttack();         /* ov063 */
+    void StateSearch();             /* ov063 */
+    void InitStateSearch();         /* ov063 */
+    int IsTargetMoving(dActor_c *); /* ov063 */
+    void SetState(int);             /* ov063 */
+    void CallStateBehavior();       /* ov063 */
+    void UpdateModelMatrix();       /* ov063 */
+    void UpdateClsnMatrix();        /* ov063 */
+    void UpdateShadows();           /* ov063 */
 };
 
 typedef char daPiano_c_size_must_be_0x6e4[sizeof(struct daPiano_c) == 0x6e4 ? 1 : -1];

@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_menu_sound -- ov007 unit 0x020bd9e4..0x020be0dc: 11 functions, .text only.
+/* dsmt_menu_sound -- ov007 unit: 11 functions, .text only.
  *
  * The title menu's sound module. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or

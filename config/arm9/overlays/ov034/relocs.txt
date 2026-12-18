@@ -255,7 +255,7 @@ from:0x0211368c kind:load to:0x021138b0 module:overlay(34)
 from:0x02113690 kind:load to:0x020a0e68 module:main
 from:0x02113694 kind:load to:0x021138d8 module:overlay(34)
 from:0x021136b0 kind:arm_call to:0x02043444 module:main
-from:0x021136bc kind:arm_call to:0x020aed98 module:overlays(2,7)
+from:0x021136bc kind:arm_call to:0x020aed98 module:overlay(2)
 from:0x021136e0 kind:arm_call to:0x020733a8 module:main
 from:0x021136fc kind:arm_call to:0x020733a8 module:main
 from:0x02113718 kind:arm_call to:0x020733a8 module:main

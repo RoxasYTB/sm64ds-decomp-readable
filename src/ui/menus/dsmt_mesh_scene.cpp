@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_mesh_scene -- ov007 unit 0x020bed60..0x020bf690: 7 functions, .text only.
+/* dsmt_mesh_scene -- ov007 unit: 7 functions, .text only.
  *
  * The title menu's rippling mesh backdrop. ov007 is the title and
  * file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it has no
@@ -18,7 +18,7 @@
  * MeshScene_BindSwing binds a swing to its item's sprite and
  * MeshScene_Draw draws the mesh with both materials.
  *
- * Edges: the bss word 0x02104bd4 is referenced by these functions and
+ * Edges: the bss word is referenced by these functions and
  * nothing else in the overlay; PickVertex references no data and
  * is called only by MeshScene_Poke. The previous function,
  * AimParticles, references no ov007 data and is called only from

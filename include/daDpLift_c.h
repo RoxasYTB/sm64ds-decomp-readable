@@ -2,14 +2,14 @@
  * pair, vtable and five matched methods.
  *
  * NAME: the cartridge spells this class daDpLift_c. In ov025 (base 0x021111a0)
- * the typeinfo word of the vtable header, at 0x021139d0 (address point - 4),
+ * the typeinfo word of the vtable header, (address point - 4),
  * is 0x02113994. That __si_class_type_info record reads [0x0209a764
- * (_ZTVN3abi20__si_class_type_infoE), 0x021139a0, 0x021089ec], and the
- * string at 0x021139a0 is "10daDpLift_c\0". The tree previously called the
+ * (_ZTVN3abi20__si_class_type_infoE), 0x021089ec], and the
+ * string is "10daDpLift_c\0". The tree previously called the
  * class PyramidLift, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at
- * ov002 0x021089ec, with subobject offset zero.
+ * ov002, with subobject offset zero.
  *
  * SIZE 0x3fc is the literal passed by daDpLift_c_classInit (historically
  * PyramidLift_Spawn) to fBase_c::operator new. dBgActor_c occupies
@@ -19,7 +19,7 @@
  * in reverse construction order. Together those independent witnesses close
  * every non-padding span below.
  *
- * THE VTABLE at ov025 0x021139d4 has the same 32 slots as dBgActor_c. Only
+ * THE VTABLE at ov025 has the same 32 slots as dBgActor_c. Only
  * slots 0, 3, 6, 9, 16 and 17 differ, exactly the overrides declared here.
  */
 #ifndef DADPLIFT_C_H

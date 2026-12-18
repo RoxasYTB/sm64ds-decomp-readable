@@ -1,9 +1,9 @@
 /* MEASURED, from the cartridge -- this class's name is the ROM's own, not a coined one.
  *
- *   _ZTS  ov060 0x0211a954  "10daKpa3Bg_c"
- *   _ZTI  ov060 0x0211a948  __si_class_type_info; +8 -> _ZTI10dBgActor_c
+ *   _ZTS  ov060  "10daKpa3Bg_c"
+ *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c
  *                           (0x021089ec), so the DIRECT base is dBgActor_c.
- *   _ZTV  ov060 0x0211a9b0  the address point; 0x0211a9ac holds &_ZTI10daKpa3Bg_c.
+ *   _ZTV  ov060  the address point; 0x0211a9ac holds &_ZTI10daKpa3Bg_c.
  *                           No 17BowserSkyPlatform string exists in the overlay.
  *   size  0x32c             daKpa3Bg_c_classInit's own literal (812).
  *
@@ -25,7 +25,7 @@
  *
  * src/game/actors/d_a_kpa3_bg.cpp licenses 0x02117d1c..0x02118438: D1 through
  * InitResources, then OnStoodOn, its collider veneer StoodOnCallback and
- * daKpa3Bg_c_classInit at 0x02118408. The factory
+ * daKpa3Bg_c_classInit. The factory
  * (historical alias BowserSkyPlatform_Spawn) installs _ZTV10daKpa3Bg_c for
  * g_profile_KOOPA3BG (historical alias BowserSkyPlatform_SpawnInfo).
  */
@@ -45,7 +45,7 @@ struct daKpa3Bg_c : dBgActor_c {
     u8  mTouchedKoopa;    /* 0x32b */
 
     /* Out of line in the cpp, under defer_codegen off: one definition emits
-       D1 (0x02117d1c) then D0 (0x02117d60). The homeless D2 is deadstripped. */
+       D1 then D0. The homeless D2 is deadstripped. */
     virtual ~daKpa3Bg_c();                 /* slots 16 (D1), 17 (D0) */
 
     virtual s32 InitResources();           /* slot  0 */

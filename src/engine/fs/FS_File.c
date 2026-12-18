@@ -1,5 +1,5 @@
 /* The file system's file and directory handles (the Nitro SDK's fs_file.c),
- * arm9 .text 0x0205d368..0x0205d8d8.
+ * arm9 .text.
  *
  * FS_Init brings the ROM archive up once. An FSFile is opened on an archive
  * by path (FS_OpenFile, through FS_ConvertPathToFileID and FSi_FindPath), by

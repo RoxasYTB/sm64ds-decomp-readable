@@ -2,6 +2,7 @@
 #define NITRO_GX_G3IMM_H
 
 #include "types.h"
+#include "nitro/hw/registers.h"
 
 /* NitroSDK's texture-parameter enums (gxcommon.h), packing macros (g3.h)
  * and immediate-mode inlines (g3imm.h), for the sources that bind a texture
@@ -65,8 +66,6 @@ typedef enum {
 
 typedef enum { GX_TEXPLTTCOLOR0_USE = 0, GX_TEXPLTTCOLOR0_TRNS = 1 } GXTexPlttColor0;
 
-#define reg_G3_TEXIMAGE_PARAM (*(volatile u32 *)0x040004a8)
-#define reg_G3_TEXPLTT_BASE (*(volatile u32 *)0x040004ac)
 
 #define GX_PACK_TEXIMAGE_PARAM(texFmt, texGen, s, t, repeat, flip, pltt0, addr)                \
     ((u32)(((addr) >> 3) | ((texFmt) << 26) | ((texGen) << 30) | ((s) << 20) | ((t) << 23) | \

@@ -19,15 +19,15 @@
  * The dExtFrameCtrl_c base of mAnmModel sits at 0x160 and mAnmModel.file at 0x170.
  *
  * SIZE IS THE ROM'S OWN, and the observed field span agrees with it:
- * daPkn_c_classInit loads the literal 0x47c from ov084 0x0213016c and hands it
+ * daPkn_c_classInit loads the literal 0x47c from ov084 and hands it
  * to fBase_c::operator new, and the last touched word (0x478) closes on 0x47c.
  *
- * THE NAME IS THE CARTRIDGE'S OWN. ov084 0x02130bec holds the bytes
+ * THE NAME IS THE CARTRIDGE'S OWN. ov084 holds the bytes
  * "7daPkn_c\0" -- the length-prefixed mangled type name -- _ZTI7daPkn_c at
  * 0x02130bf8 points its +4 word back at that string, and the vtable's -4 header
- * word at 0x02130c24 points back at the _ZTI. The factory daPkn_c_classInit
+ * word points back at the _ZTI. The factory daPkn_c_classInit
  * (historical alias PiranhaPlant_Spawn) constructs it for the PAKUN registry
- * profile at 0x02130c04, whose id is 0xfa.
+ * profile, whose id is 0xfa.
  */
 
 #include "dEnemyBase_c.h"
@@ -64,7 +64,7 @@ struct daPkn_c : dEnemyBase_c {
 
     /* --- vtable --- */
 
-    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 at 0x0212eaf0 below D0
+    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 below D0
        at 0x0212eb48 and carries no D2 anywhere, which is what mwccarm 2004/b56
        emits for an inline in-class destructor; the out-of-line form emits
        D2/D0/D1 in the wrong order plus a homeless D2. The typed member list

@@ -11,7 +11,7 @@
  *
  * pret's pokediamond SND_command.c defines these fifteen functions in this
  * order. mwccarm emits the bodies in reverse, so the ROM runs from the
- * static AllocCommand at 0x0205adf8 up to SND_CommandInit at 0x0205b358.
+ * static AllocCommand up to SND_CommandInit.
  * This SDK is older than pret's. Nothing disables interrupts around the
  * lists, nothing spins with OS_SpinWait while the FIFO is full, and
  * SND_FlushCommand has no SND_CMD_FLAG_IMMEDIATE. There is no

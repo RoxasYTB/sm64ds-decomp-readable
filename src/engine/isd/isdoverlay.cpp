@@ -1,8 +1,8 @@
 //cpp
 /* isdoverlay.c: the IS-NITRO debugger's overlay table, from Nintendo's
  * IS-Debugger SDK. It is the only source file the ROM names. The string
- * "isdoverlay.c" at 0x020868fc is the FILE argument of every assert here,
- * and the assert expressions after it (0x0208690c..0x02086a30) give the
+ * "isdoverlay.c" is the FILE argument of every assert here,
+ * and the assert expressions after it give the
  * field and parameter names this file uses: m_header.m_nInfoCount,
  * m_info[i].m_VMA, m_info[i].m_SIZE, nVMA, nIndex and nWrapSize.
  *
@@ -22,7 +22,7 @@
  * - Bottom edge: Isd_IsDebuggerFlagSet tests the debugger flags word for the
  *   print helpers below it. It asserts nothing and nothing here calls it.
  *   Top edge: DisableFiqGetPrevious and DisableIrqGetPrevious are the hand-written IRQ
- *   primitives. CP15 starts at 0x0206da64.
+ *   primitives. CP15 starts.
  *
  * The cartridge has .exceptix records for all six functions
  * (0x0207385c..0x02073898), so the original file was built with

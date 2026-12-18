@@ -1,7 +1,7 @@
 #ifndef SM64DS_MATH_APPROACH_H
 #define SM64DS_MATH_APPROACH_H
 
-/* The C++ steppers in src/ApproachAngle.cpp (0x0203adec..0x0203b000), and
+/* The C++ steppers in src/ApproachAngle.cpp, and
  * the Vector3 one beside Vec3_ApproachHorz: move a
  * value toward a target by a bounded step each frame. EAD's GameCube code
  * keeps the same pair as cLib_chaseS / cLib_addCalcAngleS2.

@@ -1,4 +1,4 @@
-/* dsmt_transition -- ov007 unit 0x020c8498..0x020c8de0: 12 functions, .text only.
+/* dsmt_transition -- ov007 unit: 12 functions, .text only.
  *
  * The title menu's screen-transition engine. A transition record is created
  * empty, configured by its callers, started forwards or backwards, advanced

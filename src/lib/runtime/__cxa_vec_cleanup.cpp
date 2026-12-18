@@ -1,11 +1,11 @@
 //cpp
-// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record at 0x02073988 (length 0x74) exists only because this pragma turns exceptions back on for this file.
+// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record (length 0x74) exists only because this pragma turns exceptions back on for this file.
 #pragma exceptions on
 
 // MSL C++ runtime array-destroy helper. Runs `dtor` over the `n` elements of
 // `size` bytes in reverse order; if an element destructor throws, the catch
 // hands off to the terminate path. The compiler places that handler out of
-// line at 0x020732e8 and emits the matching .exception / .exceptix unwind
+// line and emits the matching .exception / .exceptix unwind
 // records, so the whole 0x74-byte range plus both unwind entries come from
 // this one function.
 //
@@ -15,7 +15,7 @@
 // resolve once this range is compiled from source instead of carved out of a dsd
 // gap object. `__destroy_arr` was the tree's own name for the same address, given
 // by the bulk rename in d944e22d0 with no recorded evidence; it described the role
-// and is kept here only as this comment. Its counterpart at 0x020733a8 took the
+// and is kept here only as this comment. Its counterpart took the
 // same move for the same reason and on stronger evidence: mwccarm's own probe output
 // names `__cxa_vec_ctor`, and two objects in this tree import it, so 0x020733a8 is
 // now `__cxa_vec_ctor` with a source file of its own.

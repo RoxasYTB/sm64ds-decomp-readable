@@ -42,7 +42,7 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
        installed (SetState), `execute` every frame from Behavior.
        The two records live in ov026 .bss (0x02113f2c, 0x02113f3c); the
        static initializer 0x02112c94 copies each pair of member pointers in
-       from .data 0x02113cec..0x02113d04. State, enter and execute are coined
+       from .data. State, enter and execute are coined
        names. */
     struct State {
         int (daWater_Tatumaki_c::*enter)();
@@ -71,12 +71,12 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
     virtual ~daWater_Tatumaki_c();
 
     /* --- non-virtual --- */
-    int StateDrag();             /* ov026 0x02111b24 */
-    int InitStateDrag();         /* ov026 0x02111cb4 */
-    int StateSpin();             /* ov026 0x02111d4c */
-    int InitStateSpin();         /* ov026 0x02111ed8 */
-    int SetState(const State *); /* ov026 0x02111ee0 */
-    void UpdateModelMatrix();    /* ov026 0x02111f30 */
+    int StateDrag();             /* ov026 */
+    int InitStateDrag();         /* ov026 */
+    int StateSpin();             /* ov026 */
+    int InitStateSpin();         /* ov026 */
+    int SetState(const State *); /* ov026 */
+    void UpdateModelMatrix();    /* ov026 */
 
     int Behavior();
     int InitResources();

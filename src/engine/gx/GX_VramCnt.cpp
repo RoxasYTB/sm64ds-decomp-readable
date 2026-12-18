@@ -3,7 +3,7 @@
  * 0x02053e1c..0x02054d38: the LCDC mapper, the GX_SetBankFor* setters, the
  * reset and disable families, the bank getters and the bank-size helper.
  * mwccarm emits .text in reverse source order, so the file reads top-down
- * from the mapper at 0x02054c80 to the size getters at 0x02053e1c.
+ * from the mapper to the size getters.
  *
  * Banks are the GX_VRAM_A..GX_VRAM_I bits, and each setter's cases are the
  * SDK's names for the bank sets that user can take (nitro/gx/gx_vramcnt.h).

@@ -1,13 +1,13 @@
 //cpp
 /* The file system's default commands (the Nitro SDK's fs_command_default.c),
- * arm9 .text 0x0205bbdc..0x0205c5e4.
+ * arm9 .text.
  *
  * FSi_TranslateCommand (src/engine/fs/FS_Command.cpp) falls back to the table
  * fsi_default_command when an archive's proc leaves a command to the
  * default: entry n runs FS_COMMAND n. pret/pokediamond's NitroSDK
  * FS_command_default.c has the same nine commands in the same table order.
  * mwccarm emits the bodies in reverse, so the ROM runs bottom-up from
- * FSi_CloseFileCommand at 0x0205bbdc to FSi_ReadTable at 0x0205c528.
+ * FSi_CloseFileCommand to FSi_ReadTable.
  *
  * This SDK is older than pret's. FSi_ReadTable returns nothing and its
  * callers do not check a result, the read and write commands do not return

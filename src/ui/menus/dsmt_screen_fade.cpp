@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_screen_fade -- ov007 unit 0x020bf690..0x020bfd70: 7 functions, .text only.
+/* dsmt_screen_fade -- ov007 unit: 7 functions, .text only.
  *
  * The title menu's screen fade. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
@@ -21,7 +21,7 @@
  * camera and ScreenFade_Draw sizes it to fill that camera's view and
  * renders it while it is visible.
  *
- * Edges: the bss word 0x02104bd8 is referenced by these functions and
+ * Edges: the bss word is referenced by these functions and
  * nothing else in the overlay. The previous function, PickVertex,
  * and the next one, Camera_Project, reference no ov007 data; the next
  * one is called only from ParticleSprites_Update / 020be7a0 (the module whose

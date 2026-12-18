@@ -1,5 +1,5 @@
 /* MSL ansi_fp.c, the decimal conversions behind printf's floating-point
- * formats: arm9 .text 0x02070b98..0x02071784, 10 functions.
+ * formats: arm9 .text, 10 functions.
  *
  * The run is MSL's ansi_fp.c in its own order. mwccarm emits .text in
  * reverse source order, and read from the highest address down the run is
@@ -11,7 +11,7 @@
  * __dec2num; Spirit Tracks' ARM MSL ansi_fp.c, which has this run's order
  * exactly, has none of them.
  *
- * BOTTOM EDGE: ldexp (0x020708b4..0x02070b98) is MSL's s_ldexp.c, its own
+ * BOTTOM EDGE: ldexp is MSL's s_ldexp.c, its own
  * file. TOP EDGE: _ExitProcess begins where the run ends.
  *
  * __two_exp's digit strings are its own literals: the file also claims .data

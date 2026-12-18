@@ -2,7 +2,7 @@
  * the tilting trapdoor (TERESAPIT), the sliding bookshelf (BOOKSHELF) and the
  * spinning merry-go-round (MERRYGOROUND). One class, four registry profiles --
  * every factory allocates 852 = 0x354 and stores _ZTV11daTrsTrap_c
- * (ov063:0x0211ea88), which is what proves a single class rather than four.
+ * (ov063), which is what proves a single class rather than four.
  * mIndex (from the spawn profile's actor id) selects the resource row and the
  * per-frame state body; the bodies themselves live in unnamed ov063 shards and
  * are reached through the .bss dispatch table, not through this header. */
@@ -44,7 +44,7 @@ struct daTrsTrap_c : dActor_c {
        showing. Written every frame; the Boo (daTrs_c, 021163d0) reads it. */
     u8  mOccupiedFlag;           /* 0x153 */
     u8 mUnk154;                  /* 0x154 -- zeroed by InitResources, no reader recovered */
-    /* KAIDAN release: the Boo's death path (ov063:0x02118b98) finds the master
+    /* KAIDAN release: the Boo's death path finds the master
        step and raises this, and the rise state waits on it. */
     u8  mTriggered;              /* 0x155 */
     u8  mVisible;                /* 0x156 -- Render skips the model while clear */
@@ -63,11 +63,11 @@ struct daTrsTrap_c : dActor_c {
      * function. It is defined out of line at the top of d_a_trs_trap.cpp, so
      * that TU is the one whose object carries the vtable. */
     virtual ~daTrsTrap_c();          /* slots 16 (D1), 17 (D0) */
-    virtual s32 InitResources();     /* slot  0 -- ov063:0x0211cf00 */
-    virtual s32 CleanupResources();  /* slot  3 -- ov063:0x0211cdec */
-    virtual s32 Behavior();          /* slot  6 -- ov063:0x0211ce74 */
-    virtual s32 Render();            /* slot  9 -- ov063:0x0211ce34 */
-    virtual void OnPendingDestroy(); /* slot 12 -- ov063:0x0211ce30 */
+    virtual s32 InitResources();     /* slot  0 -- ov063 */
+    virtual s32 CleanupResources();  /* slot  3 -- ov063 */
+    virtual s32 Behavior();          /* slot  6 -- ov063 */
+    virtual s32 Render();            /* slot  9 -- ov063 */
+    virtual void OnPendingDestroy(); /* slot 12 -- ov063 */
 
     /* The four per-variant state bodies, indexed by mIndex through the .bss
        dispatch table sTrsTrapStates. Nothing in the ROM names them; three

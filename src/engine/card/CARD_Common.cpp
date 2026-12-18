@@ -1,6 +1,6 @@
 //cpp
 /* Card access common code (the Nitro SDK's card_common.c),
- * arm9 .text 0x0205ff70..0x02060364.
+ * arm9 .text.
  *
  * pret/pokediamond's NitroSDK CARD_common.c has these nine functions in this
  * order: CARDi_SetTask, CARDi_LockResource, CARDi_UnlockResource,
@@ -10,7 +10,7 @@
  * not in this ROM.
  *
  * mwccarm defers C bodies and emits them in reverse, so the ROM runs
- * bottom-up: CARD_UnlockBackup at 0x0205ff70, CARDi_SetTask at 0x02060228.
+ * bottom-up: CARD_UnlockBackup, CARDi_SetTask.
  *
  * This SDK is older than pret's. CARDiCommon is smaller (no request type,
  * retry or mode fields), CARDi_InitCommon has no multiboot-child checks and

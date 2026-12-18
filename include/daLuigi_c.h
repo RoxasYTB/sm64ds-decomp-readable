@@ -1,8 +1,8 @@
 /* daLuigi_c: the mirror-room Luigi reflection actor (ov055).
  *
- * The cartridge's RTTI names this class: _ZTS9daLuigi_c at ov055 0x02111aa4,
- * _ZTI9daLuigi_c at 0x02111ab0 (one zero-offset dActor_c base), and the
- * vtable address point _ZTV9daLuigi_c at 0x02111ae0. The tree called it
+ * The cartridge's RTTI names this class: _ZTS9daLuigi_c at ov055,
+ * _ZTI9daLuigi_c (one zero-offset dActor_c base), and the
+ * vtable address point _ZTV9daLuigi_c. The tree called it
  * MirrorLuigi until it was renamed to that ROM name.
  *
  * The 0x20c allocation literal in daLuigi_c_classInit fixes the total size. Its
@@ -53,8 +53,8 @@ struct daLuigi_c : dActor_c {
     virtual s32 Render();            /* slot  9 */
     virtual void OnPendingDestroy(); /* slot 12 */
 
-    /* Coined names. SetState (0x021112c4) enters a state; EnterMirror
-       (0x021112bc) and ExecuteMirror (0x02111288) are the one state, which
+    /* Coined names. SetState enters a state; EnterMirror
+       (0x021112bc) and ExecuteMirror are the one state, which
        mirrors the player's position and facing. */
     int SetState(daLuigiState *state, daPly_c *player);
     int EnterMirror(daPly_c *player);

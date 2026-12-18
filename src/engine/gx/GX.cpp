@@ -1,8 +1,8 @@
 /* GX -- 3D VRAM uploads (the Nitro SDK's gx_load3d.c).
- * Owns .text 0x020568cc..0x02056c1c: the texture and texture-palette upload
+ * Owns .text: the texture and texture-palette upload
  * family (GX_EndLoadTexPltt .. GX_BeginLoadTex). Below sits GX_LoadBGPltt at
  * 0x02056870, the last function of gx_load2d.c (src/engine/gx/GXS.cpp);
- * above is GX_SendFifo48B at 0x02056c1c.
+ * above is GX_SendFifo48B.
  *
  * A Begin call takes the texture (or texture-palette) banks into LCDC mode and
  * records where their slots appear there; Load copies into that window; End

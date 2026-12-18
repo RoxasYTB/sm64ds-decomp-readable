@@ -2,8 +2,8 @@
  * NitroSDK libraries/mb/src/mb_common.c (ntrtwl's NitroSDK): the multiboot
  * code shared by parent and child.
  *
- * The cartridge links two of its functions, MBi_calc_cksum (0x02067ee4) and
- * MBi_BlockHeaderEnd (0x02067f2c); mwcc emits C bodies in reverse source
+ * The cartridge links two of its functions, MBi_calc_cksum and
+ * MBi_BlockHeaderEnd; mwcc emits C bodies in reverse source
  * order, so the higher-addressed MBi_BlockHeaderEnd comes first here.
  * MBi_BlockHeaderBegin and MB_GetParentSystemBufSize /
  * MB_GetChildSystemBufSize are not in the ROM; the debug-output macros are

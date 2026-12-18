@@ -9,8 +9,8 @@
 /* BIG_SNOWMAN (272) -- ov072/daBgSnwmn_c, the snowman manager/head assembly.
  *
  * BASE. dActor_c DIRECTLY -- not dBgActor_c. Two independent readings agree:
- *   - RTTI: daBgSnwmn_c's __si_class_type_info (ov072:0x02122938, name
- *     "daBgSnwmn_c" at 0x02122944) names its single base dActor_c
+ *   - RTTI: daBgSnwmn_c's __si_class_type_info (ov072, name
+ *     "daBgSnwmn_c") names its single base dActor_c
  *     (build/rtti.json edge, resolved_by "arm9").
  *   - Vtable: tools/rtti_vtables.py --own daBgSnwmn_c reports
  *     "daBgSnwmn_c : dActor_c   31 slots (base 31)" -- daBgSnwmn_c's own

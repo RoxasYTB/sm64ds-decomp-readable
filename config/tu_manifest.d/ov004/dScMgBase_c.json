@@ -1919,7 +1919,7 @@
       "kind": "load",
       "symbol": "sMgTextSpritesSpanish",
       "addend": 0,
-      "target_module": "overlays(6,95)",
+      "target_module": "ov006",
       "target_address": "0x021373fc"
     },
     {
@@ -1949,7 +1949,7 @@
       "kind": "load",
       "symbol": "sMgTextSpritesItalian",
       "addend": 0,
-      "target_module": "overlays(6,95)",
+      "target_module": "ov006",
       "target_address": "0x02137454"
     },
     {

@@ -9,9 +9,9 @@
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
 
-/* Moneybag. ROM name daGmch_c (_ZTS8daGmch_c at 0x02128bc8). The factory
-   daGmch_c_classInit at 0x02127adc allocates 0x3f4 and stores _ZTV8daGmch_c.
-   The destructor is the key function: D1 at 0x02126504, D0 at 0x02126554,
+/* Moneybag. ROM name daGmch_c (_ZTS8daGmch_c). The factory
+   daGmch_c_classInit allocates 0x3f4 and stores _ZTV8daGmch_c.
+   The destructor is the key function: D1, D0,
    and the D2 mwccarm also emits is deadstripped. Only the vtable slots
    declared below differ from dActor_c. */
 
@@ -93,44 +93,44 @@ struct daGmch_c : dActor_c {
     /* State machine: slot 0 of state N's pair is the enter half, slot 1 the
        update half.  Enter halves end by writing N to mStateIndex; update halves
        run one frame and return 1. */
-    int  EnterState0();      /* 0x021276b0 */
-    int  UpdateState0();     /* 0x02127558 */
-    void EnterState1();      /* 0x021274c8 */
-    int  UpdateState1();     /* 0x02127440 */
-    int  EnterState2();      /* 0x021273e8 */
-    int  UpdateState2();     /* 0x02127398 */
-    int  EnterState3();      /* 0x02127314 */
-    int  UpdateState3();     /* 0x02127240 */
-    int  EnterState4();      /* 0x021271e8 */
-    int  UpdateState4();     /* 0x02127188 */
-    int  EnterState5();      /* 0x02127134 */
-    int  UpdateState5();     /* 0x02127070 */
-    int  EnterState6();      /* 0x02127044 */
-    int  UpdateState6();     /* 0x02126fa4 */
-    int  EnterState7();      /* 0x02126e28 */
-    int  UpdateState7();     /* 0x02126d64 */
-    int  EnterState8();      /* 0x02126c8c */
-    int  UpdateState8();     /* 0x02126c20 */
+    int  EnterState0();
+    int  UpdateState0();
+    void EnterState1();
+    int  UpdateState1();
+    int  EnterState2();
+    int  UpdateState2();
+    int  EnterState3();
+    int  UpdateState3();
+    int  EnterState4();
+    int  UpdateState4();
+    int  EnterState5();
+    int  UpdateState5();
+    int  EnterState6();
+    int  UpdateState6();
+    int  EnterState7();
+    int  UpdateState7();
+    int  EnterState8();
+    int  UpdateState8();
 
     /* The three state-machine primitives, all proven by the bytes: SetState
        stores &table[n] in mStatePmfPair and tail-calls the enter half;
        CallStateEnter invokes pair slot 0 and CallStateUpdate pair slot 1. */
     /* int (Ei) is a reconstruction choice; the original state-index parameter
        type is not recovered from the shift/add and table store. */
-    void SetState(int n);    /* 0x0212777c */
-    void CallStateEnter();   /* 0x02127744 */
-    void CallStateUpdate();  /* 0x02127708 */
+    void SetState(int n);
+    void CallStateEnter();
+    void CallStateUpdate();
 
     /* Five file-local helpers.  ChooseNextState is proven by what it writes and
        tail-calls; the other four are named for the callees they are built out
        of, which is weaker -- see the notes on each definition. */
-    void ChooseNextState();          /* 0x021265c8 */
-    void SpawnCoinsAndDie();         /* 0x02126700 */
-    void CheckPlayerContact();       /* 0x02126758 */
+    void ChooseNextState();
+    void SpawnCoinsAndDie();
+    void CheckPlayerContact();
     /* void* (EPv) is a reconstruction choice; the original parameter type
        and pointer/reference spelling are not recovered from the body. */
-    void ApplySlopeToVertSpeed(dBgCh_Actr *clsn); /* 0x02126950 */
-    void UpdateDrawMatrices();       /* 0x02126a20 */
+    void ApplySlopeToVertSpeed(dBgCh_Actr *clsn);
+    void UpdateDrawMatrices();
 
     int Behavior();
     int CleanupResources();                  /* slot  3 */

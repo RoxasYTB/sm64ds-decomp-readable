@@ -1,6 +1,6 @@
 //cpp
 /* Thread scheduler (the Nitro SDK's os_thread.c),
- * arm9 .text 0x02057e34..0x02058568.
+ * arm9 .text.
  *
  * pret/pokediamond's NitroSDK OS_thread.c is a later revision of this file.
  * Its functions that this ROM keeps appear here in the same source order:
@@ -14,7 +14,7 @@
  * OS_SetThreadPriority.
  *
  * mwccarm defers C bodies and emits them in reverse, so the ROM runs
- * bottom-up: OSi_IdleThreadProc at 0x02057e34, OSi_GetUnusedThreadId at
+ * bottom-up: OSi_IdleThreadProc, OSi_GetUnusedThreadId at
  * 0x02058538.
  *
  * This SDK predates thread queues as linked lists. A queue is a 16-bit mask

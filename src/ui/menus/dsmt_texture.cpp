@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_texture -- ov007 unit 0x020c1404..0x020c19cc: 13 functions, .text only.
+/* dsmt_texture -- ov007 unit: 13 functions, .text only.
  *
  * The title menu's textures. ov007 is the title and file-select menu
  * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
@@ -21,7 +21,7 @@
  * slots back. BindTexImageParam and Texture_BindPalette bind a record for
  * drawing, writing its TEXIMAGE_PARAM and PLTT_BASE.
  *
- * Edges: the four bss words 0x02104bdc..0x02104be8 are referenced by these
+ * Edges: the four bss words are referenced by these
  * functions and nothing else in the overlay. BindTexImageParam and
  * Texture_BindPalette touch no data; their callers (Sprite_DrawQuad,
  * Mesh_Draw) are outside the run, but both functions take the

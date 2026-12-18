@@ -10,7 +10,7 @@
  * pret's pmd-sky os_emulator.c defines OS_IsRunOnEmulator,
  * OS_GetConsoleType, OSi_GetDeviceType and OSi_IsRunOnDebugger in this
  * order. mwccarm emits the bodies in reverse, so the ROM runs from
- * OSi_IsRunOnDebugger at 0x0205865c up to OS_IsRunOnEmulator at 0x020587dc.
+ * OSi_IsRunOnDebugger up to OS_IsRunOnEmulator.
  * Here OS_IsRunOnEmulator always returns FALSE, the same as pret's
  * pokediamond, while OS_GetConsoleType still does the full detection.
  */

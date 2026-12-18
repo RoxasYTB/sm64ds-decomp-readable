@@ -5,7 +5,7 @@
  * pret/pokediamond's NitroSDK OS_message.c has, in this order,
  * OS_InitMessageQueue, OS_SendMessage, OS_ReceiveMessage, OS_JamMessage and
  * OS_ReadMessage. mwccarm defers the bodies and emits them in reverse, so the
- * ROM runs bottom-up: OS_ReceiveMessage at 0x020587e4, OS_InitMessageQueue at
+ * ROM runs bottom-up: OS_ReceiveMessage, OS_InitMessageQueue at
  * 0x02058940. Nothing calls OS_JamMessage or OS_ReadMessage, so the linker
  * dropped them.
  *

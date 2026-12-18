@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_message_window -- ov007 unit 0x020b797c..0x020b8f50: 27 functions, .text only.
+/* dsmt_message_window -- ov007 unit: 27 functions, .text only.
  *
  * The title menu's message window and its text renderer. ov007 is the title
  * and file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it
@@ -34,7 +34,7 @@
  * MenuText_ScrollRecordBoard scrolls the record board through planes 0 and 1.
  *
  * Edges. The bss block 0x02103458..0x02103488 and the screens 0x02103998,
- * 0x02103f98 and 0x02104598, the .data words 0x02102dd8..0x02102ef8 and the
+ * 0x02103f98 and 0x02104598, the .data words and the
  * .rodata tables 0x020d7a34..0x020d7b04 are referenced by functions in
  * 0x020b797c..0x020b8ec0 and by nothing else in the overlay. The previous
  * function, MenuEffect_AllocTextureVram, ends dsmt_menu_effect (bss
@@ -528,7 +528,7 @@ extern "C" void *MenuText_GetSourceScreen(void) {
     return gMenuTextSourceScreen;
 }
 
-/* Draws the record board of save slot `slot` into plane 2 (ov007 0x020b8188,
+/* Draws the record board of save slot `slot` into plane 2 (ov007,
  * 0x360 bytes). Line 0 prints the slot heading and the slot's star count;
  * line 1 prints one of two headings by `alt`; line 0x11 prints the level-0x1d
  * star count. Lines 2..0x10 print one course each: its other-star count

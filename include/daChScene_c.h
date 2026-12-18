@@ -1,4 +1,4 @@
-/* daChScene_c, ov002 0x020b09b0..0x020b0f54 -- five virtual overrides, the
+/* daChScene_c, ov002 -- five virtual overrides, the
  * destructor pair, a helper and the factory, all in
  * src/game/actors/d_a_ch_scene.cpp. Offsets/widths are observed, not guessed.
  * Gaps are explicit padding. Field NAMES are placeholders - renaming cannot
@@ -65,8 +65,8 @@ struct daChScene_c : dActor_c {
     Matrix4x3 mInvMat; /* 0x0d4 */
 
     /* MEASURED -- INLINE ON PURPOSE, do not move this body out of line.
-     * Out of line, mwcc emits D2, D0, D1; the ROM has D1 at ov002 0x020b09b0
-     * then D0 at 0x020b09d4 and no D2 at all. Production isolation lays .text
+     * Out of line, mwcc emits D2, D0, D1; the ROM has D1 at ov002
+     * then D0 and no D2 at all. Production isolation lays .text
      * into the spanning delink in EMISSION order, so the out-of-line spelling
      * fails tubuild linkcheck even when every function's bytes match and
      * objisolate calls the object clean -- objisolate checks one object's

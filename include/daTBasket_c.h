@@ -8,20 +8,20 @@
  * Big Boo's Haunt furniture: the bouncing cage that plays the secret chime
  * while airborne and lets a grounded player jump inside it
  * (daPly_c::JumpIntoBooCage). The class name is the ROM's own: _ZTS11daTBasket_c
- * at ov063:0x0211e750, with _ZTI11daTBasket_c reaching _ZTI12dEnemyBase_c, so
+ * at ov063, with _ZTI11daTBasket_c reaching _ZTI12dEnemyBase_c, so
  * the direct base is dEnemyBase_c. The member shape is da1up_c's exactly --
  * same four types at the same four offsets -- which is what a shared
  * spawn-and-hold idiom looks like; the classes differ only in total size.
  *
- * LAYOUT IS READ TWICE, not once. daTBasket_c_classInit (0x0211c4d0) allocates
+ * LAYOUT IS READ TWICE, not once. daTBasket_c_classInit allocates
  * 0x380, chains dEnemyBase_c's constructor, stores this vtable, and constructs
  * dCcAc_c at +0x110, dBgCh_Actr at +0x144, dExtSimpleModel_c at +0x300 and dExtShadowModel_c at
- * +0x350; _ZN11daTBasket_cD1Ev (0x02115fc4) destroys the same four at the same
+ * +0x350; _ZN11daTBasket_cD1Ev destroys the same four at the same
  * offsets in exactly the reverse order. It closes: 0x350 + sizeof(dExtShadowModel_c)
  * 0x28 = 0x378, and the tail fields reach the 0x380 the ROM allocates.
  *
  * ONE TU WITH THE BOO FAMILY. The ROM interleaves five of this class's seven
- * functions with daTrs_c/daTrsIcon_c (Cleanup at 0x0211ae1c sits between a
+ * functions with daTrs_c/daTrsIcon_c (Cleanup sits between a
  * helper and daTrs_c::CleanupResources; Render, Behavior, InitResources and
  * the factory each sit between other classes' members), so every member is
  * defined in src/game/actors/d_a_trs.cpp, in ROM order. ~daTBasket_c is defined
@@ -58,15 +58,15 @@ struct daTBasket_c : dEnemyBase_c {
 
     /* --- vtable ---
      * Overrides of fBase_c virtuals, so each takes the base's slot regardless of
-     * the order declared here; the ROM's _ZTV11daTBasket_c @ 0x0211e930 puts
+     * the order declared here; the ROM's _ZTV11daTBasket_c puts
      * ov063 code in exactly these five and inherits every other entry.
      * The destructor is declared FIRST and stays OUT OF LINE: it is this
      * class's key function, so the TU that defines it emits the vtable. */
     virtual ~daTBasket_c();          /* slots 16 (D1), 17 (D0) */
-    virtual s32 InitResources();     /* slot  0 -- ov063:0x0211c35c */
-    virtual s32 CleanupResources();  /* slot  3 -- ov063:0x0211ae1c */
-    virtual s32 Behavior();          /* slot  6 -- ov063:0x0211b888 */
-    virtual s32 Render();            /* slot  9 -- ov063:0x0211b078 */
+    virtual s32 InitResources();     /* slot  0 -- ov063 */
+    virtual s32 CleanupResources();  /* slot  3 -- ov063 */
+    virtual s32 Behavior();          /* slot  6 -- ov063 */
+    virtual s32 Render();            /* slot  9 -- ov063 */
 
     /* The shadow-drop helper: rebuilds mModel.mat4x3 from the position and
        calls DropShadowRadHeight on mShadowModel. r0 is this basket. */

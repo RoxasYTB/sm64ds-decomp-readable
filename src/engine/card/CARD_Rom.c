@@ -7,8 +7,8 @@
  * CARDi_TryReadCardDma, CARDi_ReadCard, CARDi_ReadRomIDCore,
  * CARDi_ReadRomSyncCore, CARDi_ReadRom, CARD_Init, CARD_WaitRomAsync,
  * CARD_TryWaitRomAsync and CARDi_GetRomAccessor. mwccarm emits the bodies in
- * reverse, so the ROM runs bottom-up: CARD_Init at 0x02060890,
- * CARDi_ReadFromCache at 0x02060ebc.
+ * reverse, so the ROM runs bottom-up: CARD_Init,
+ * CARDi_ReadFromCache.
  *
  * This SDK is older than both. CARDi_ReadEnd is a function of the file, not
  * the private header's inline, and does no pulled-out check, so there is no
@@ -60,7 +60,7 @@ extern char func_01ff8000;
    page pointer and the page cache itself (CARDRomStat, card_rom.h). */
 CARDRomStat rom_stat;
 
-/* Whether [buf, buf + len) touches the ITCM (it ends at 0x02000000) or the
+/* Whether [buf, buf + len) touches the ITCM (it ends) or the
  * DTCM. */
 static inline int CARDi_IsInTcm(u32 buf, u32 len) {
     const u32 d = OS_GetDTCMAddress();
@@ -170,7 +170,7 @@ typedef struct {
 static void CARDi_SetCardDma(void) {
     CARDiCommon *const c = &cardi_common;
     CARDRomStat *const p = &rom_stat;
-    DmaCh *ch = (DmaCh *)(0x040000b0 + c->dma * 12);
+    DmaCh *ch = (DmaCh *)(REG_DMA0SAD_ADDR + c->dma * 12);
     ch->src = REG_CARD_DATA_ADDR;
     ch->dst = c->dst;
     ch->ctrl = 0xaf000001;

@@ -1,12 +1,12 @@
 //cpp
-// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record at 0x020739a0 (length 0xc8) exists only because this pragma turns exceptions back on for this file.
+// Load-bearing: the ROM build passes -Cpp_exceptions off and has no per-file CFLAGS mechanism; the .exceptix record (length 0xc8) exists only because this pragma turns exceptions back on for this file.
 #pragma exceptions on
 
 // MSL C++ runtime array construct helper, the last of the family that starts
 // at __cxa_vec_cleanup. Runs `ctor` forward over the `n` elements of
 // `elem_size` bytes at `base`. If an element constructor throws, the handler
 // destroys the prefix that was already constructed by calling the partial
-// destroyer at 0x02073534 and rethrows.
+// destroyer and rethrows.
 //
 // The destructor argument decides the shape rather than the behaviour: with no
 // destructor there is nothing to unwind, so the compiler emits a second, plain
@@ -15,9 +15,9 @@
 // stay live in its own register across the guarded one: the landing pad needs
 // it while the plain loop is free to walk the same register.
 //
-// The handler is out of line at 0x02073414 and normal flow jumps over it, which
+// The handler is out of line and normal flow jumps over it, which
 // is why it reads as unreachable; it is the try's landing pad and the cartridge
-// counts it inside this function. The .exceptix record at 0x020739a0 declares
+// counts it inside this function. The .exceptix record declares
 // the length as 0xc8, which is the whole range including the pad, so the symbol
 // table already had this boundary right and no symbol merge was needed.
 //

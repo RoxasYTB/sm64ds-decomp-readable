@@ -12,8 +12,8 @@
  * is not independent evidence about the ROM.
  *
  * THE CLASS NAME IS READ OUT OF THE CARTRIDGE, NOT COINED. `_ZTV9daShark_c`
- * sits at 0x021343ec; the word before it, at 0x021343e8, is the type_info
- * pointer and resolves to `_ZTI9daShark_c` at 0x021343bc. That record's name
+ * sits; the word before it,, is the type_info
+ * pointer and resolves to `_ZTI9daShark_c`. That record's name
  * pointer reaches 0x021343b0, where the overlay image literally spells
  * `9daShark_c`. This header used to call the class Shark, which was a
  * readable invention; the cartridge had a name for it all along.
@@ -22,9 +22,9 @@
  * They are reconstructed source-style names -- evidence-bounded proposals,
  * not recovered SM64DS symbols.
  *
- * daShark_c_classInit at 0x02133ca0 (historical alias Shark_Spawn) allocates
+ * daShark_c_classInit (historical alias Shark_Spawn) allocates
  * 0x3a0 and installs this class's cartridge vtable. It backs the SHARK
- * registry profile, whose descriptor at 0x021343c8 is reconstructed as
+ * registry profile, whose descriptor is reconstructed as
  * g_profile_SHARK.
  */
 
@@ -63,13 +63,13 @@ struct daShark_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
 
-    void CheckPlayerHit(); /* ov090 0x02133710 */
+    void CheckPlayerHit(); /* ov090 */
     /* The two state routines are static: the state descriptors hold plain
        function addresses. Behavior still calls them with the shark in r0. */
-    static int StateSwim(daShark_c *);     /* ov090 0x02133830 */
-    static int InitStateSwim(daShark_c *); /* ov090 0x0213387c */
-    int SetState(StateFn *);               /* ov090 0x021338b4 */
-    void UpdateModelMatrix();              /* ov090 0x02133904 */
+    static int StateSwim(daShark_c *);     /* ov090 */
+    static int InitStateSwim(daShark_c *); /* ov090 */
+    int SetState(StateFn *);               /* ov090 */
+    void UpdateModelMatrix();              /* ov090 */
 
     /* Tail padding. The field span stops short of the real size:
        daShark_c_classInit calls fBase_c::operator new(0x3a0), read off the

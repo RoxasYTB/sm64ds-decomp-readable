@@ -28,9 +28,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daHuwa_c_classInit at 0x02124040 (historical alias Spindrift_Spawn)
+ * daHuwa_c_classInit (historical alias Spindrift_Spawn)
  * allocates 0x39c and installs this class's cartridge vtable. It backs the
- * HUWAHUWA registry profile, whose descriptor at 0x02128858 is reconstructed
+ * HUWAHUWA registry profile, whose descriptor is reconstructed
  * as g_profile_HUWAHUWA.
  */
 

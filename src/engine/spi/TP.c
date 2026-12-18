@@ -1,5 +1,5 @@
 /* The touch panel (the Nitro SDK's spi/ARM9/tp.c), arm9 .text
- * 0x0205e9fc..0x0205f5c0, .bss 0x020a80c8..0x020a8104.
+ * 0x0205e9fc..0x0205f5c0, .bss.
  *
  * TP_Init installs TPi_TpCallback on PXI tag 6. Each request sends one or
  * two words to the ARM7, which replies through that callback: it copies the

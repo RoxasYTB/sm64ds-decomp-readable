@@ -32,8 +32,8 @@ enum { daWanwan2_NUM_LINKS = 6 };
  * constructor or destructor to witness it).
  *
  * SM64DS RTTI names the implementation daWanwan2_c: _ZTI11daWanwan2_c at
- * 0x02148014, _ZTS11daWanwan2_c at 0x02148020, and the vtable
- * _ZTV11daWanwan2_c at 0x02148054 that the factory and destructor store.
+ * 0x02148014, _ZTS11daWanwan2_c, and the vtable
+ * _ZTV11daWanwan2_c that the factory and destructor store.
  * The reconstructed factory daWanwan2_c_classInit (historical alias
  * UnchainedChomp_Spawn) constructs it for the WANWAN2
  * registry profile.

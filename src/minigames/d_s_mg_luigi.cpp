@@ -142,13 +142,13 @@ void Luigi_PrepareScanlines(void) {
         Luigi_PushScanlineRecord();
     } else if (nextLine <= 0xc0) {
         if (REG_DISPSTAT & DISPSTAT_HBLANK) {
-            MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][nextLine], (int *)0x04000040, 4);
+            MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][nextLine], (int *)REG_WIN0H_ADDR, 4);
         }
     }
 }
 
 /* Latches the pending table index and copies its first four-byte scanline
-   entry to 0x04000040. The record type retains the table stride. */
+   entry to WIN0H and WIN1H (REG_WIN0H_ADDR). The record type retains the table stride. */
 void Luigi_PushScanlineRecord(void) {
     extern u32 gWipeFillTableIndex;
     /* Kept volatile, measured (#821 r49): the H-blank copy above reads it; as a
@@ -156,7 +156,7 @@ void Luigi_PushScanlineRecord(void) {
     extern volatile u32 gWipeIrqTableIndex;
     extern struct IrisScanlineTable gWipeScanlineTables[];
     gWipeIrqTableIndex = gWipeFillTableIndex;
-    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex], (int *)0x04000040, 4);
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex], (int *)REG_WIN0H_ADDR, 4);
 }
 
 void dScMgLuigi_c::BuildIrisTable(int irisIndex) {

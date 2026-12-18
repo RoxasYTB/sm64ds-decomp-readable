@@ -9,7 +9,7 @@
 #include "dCcAc_c.h"
 
 /* Koopa shell (profile SHELL). ROM RTTI daShl_c; direct base dEnemyBase_c
- * (the __si_class_type_info at ov102:0x0214e620 names _ZTI12dEnemyBase_c).
+ * (the __si_class_type_info names _ZTI12dEnemyBase_c).
  * daShl_c_classInit allocates 0x3e0.
  *
  * Six boundaries close on sizes other headers assert:
@@ -24,7 +24,7 @@
  * Two cylinder collisions: mdCc_c is set up in InitResources, mdCc_c2 only
  * when the shell is spat out and sent sliding (St_Sliding_Init).
  *
- * The vtable (ov102:0x0214e650, 31 slots) was read slot by slot: only the
+ * The vtable (ov102, 31 slots) was read slot by slot: only the
  * slots declared below differ from dEnemyBase_c's inherited words.
  *
  * daShl_c_classInit is reconstructed (RTTI daShl_c, SHELL registry).

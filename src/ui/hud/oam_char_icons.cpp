@@ -1,5 +1,5 @@
 //cpp
-/* Star-select character strip sprites. ov001 .data 0x020abc34..0x020abd78.
+/* Star-select character strip sprites. ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

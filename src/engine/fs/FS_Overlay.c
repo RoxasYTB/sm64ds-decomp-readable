@@ -1,4 +1,4 @@
-/* Overlays (the Nitro SDK's FS_overlay.c), arm9 .text 0x0205db88..0x0205e0f4.
+/* Overlays (the Nitro SDK's FS_overlay.c), arm9 .text.
  *
  * FS_LoadOverlayInfo reads an overlay's 0x20-byte table entry, from the
  * in-memory table when one is attached (fsi_ovt9 and fsi_ovt7) and

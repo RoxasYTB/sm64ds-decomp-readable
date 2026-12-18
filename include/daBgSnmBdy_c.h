@@ -10,27 +10,27 @@
 
 /* The big rolling snowman's BODY actor.
  *
- * NAME. The cartridge names this class itself: ov072 0x0212278c holds the
+ * NAME. The cartridge names this class itself: ov072 holds the
  * length-prefixed Itanium _ZTS payload "12daBgSnmBdy_c" NUL-terminated,
- * _ZTI12daBgSnmBdy_c at 0x02122780 points its +4 word at that string, and the
- * vtable's -4 header word at 0x021227bc points back at the _ZTI. `SnowmanBody`
+ * _ZTI12daBgSnmBdy_c points its +4 word at that string, and the
+ * vtable's -4 header word points back at the _ZTI. `SnowmanBody`
  * was a coined readable spelling with no cartridge attestation; it is retired.
  *
  * BASE. dActor_c directly. _ZTI12daBgSnmBdy_c is a three-word
  * __si_class_type_info whose +8 word is 0x0208e390 == _ZTI8dActor_c, so
- * dActor_c is the sole base at offset zero. The vtable at 0x021227c0 is 31
+ * dActor_c is the sole base at offset zero. The vtable is 31
  * slots -- exactly dActor_c's own length, which a dBgActor_c child could not
  * be (dBgActor_c adds a 32nd slot). Seven of the 31 are overridden: 0, 3, 6,
  * 9, 12, 16 and 17, read word-by-word out of the cartridge table.
  *
- * SIZE. 0x3a8. daBgSnmBdy_c_classInit at 0x0211fedc opens with
+ * SIZE. 0x3a8. daBgSnmBdy_c_classInit opens with
  * fBase_c::operator new(936), and the five subobjects it constructs after the
  * dActor_c base -- dExtSimpleModel_c at 0xd4, dExtShadowModel_c at 0x124, dCcAc_c at 0x14c,
  * dBgCh_Actr at 0x180 and PathPtr at 0x380 -- are declared typed below in that
  * same order, which is what makes the compiler emit that exact call sequence.
  *
  * THE SIX STATE PAIRS are not guesses from code adjacency. The static
- * initializer at 0x02122018 copies twelve ROM pointer-to-member constants into
+ * initializer copies twelve ROM pointer-to-member constants into
  * gBgSnmBdyStates in the exact pairs documented below. SetState indexes
  * that table at state * 0x10 and CallStateInit invokes the first PMF of the
  * pair; CallStateBehavior invokes the second. Descriptive original names are

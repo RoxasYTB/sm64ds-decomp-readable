@@ -1,6 +1,6 @@
 //cpp
 /* The sound driver's shared work block (the Nitro SDK's SND_work.c), arm9
- * .text 0x0205b554..0x0205b63c.
+ * .text.
  *
  * SNDi_SharedWork (SNDi_SharedWork) points at the SNDSharedWork block the ARM7
  * driver writes its status into. SND_CommandInit points it at

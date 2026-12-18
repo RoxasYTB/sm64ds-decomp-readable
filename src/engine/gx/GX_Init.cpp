@@ -1,10 +1,10 @@
 //cpp
 /* GX -- display-engine bring-up and display control (the Nitro SDK's gx.c).
- * Owns arm9 .text 0x02053a90..0x02053d9c: GX_Init, the H/VBlank interrupt
+ * Owns arm9 .text: GX_Init, the H/VBlank interrupt
  * toggles, display off/on, the two graphics-mode setters and the
  * master-brightness helper. mwccarm emits .text in reverse source order, so
- * the file reads top-down from GX_Init at 0x02053c40 to the brightness
- * helper at 0x02053a90.
+ * the file reads top-down from GX_Init to the brightness
+ * helper.
  *
  * GX_DispOff parks the display mode (DISPCNT bits 16-17) in sDispMode
  * and clears it, which blanks engine A; GX_DispOn puts it back, or selects
@@ -31,8 +31,8 @@
 /* The 2D registers GX_Init clears: engine A 0x60 bytes from BG0CNT, up to
    (not including) DISP_MMEM_FIFO at 0x04000068; engine B 0x70 bytes from
    its DISPCNT, through (including) its MASTER_BRIGHT at 0x0400106c. */
-#define REG_BG0CNT_ADDR   ((void *)0x04000008)
-#define REG_DB_DISPCNT_ADDR ((void *)0x04001000)
+#define REG_BG0CNT_ADDR   ((void *)&REG_BG0CNT)
+#define REG_DB_DISPCNT_ADDR ((void *)&REG_DISPCNT_SUB)
 
 #define POWCNT_DISPLAY_SWAP 0x8000
 #define POWCNT_ALL_ENGINES  0x020e  /* 2D A, 3D render, 3D geometry, 2D B */

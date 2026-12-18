@@ -2,8 +2,8 @@
  * real base and real member types by hand.
  *
  * The ROM RTTI calls this class daPgMthr_c and identifies dActor_c as its base:
- * overlay_0018.bin holds the type-name string `10daPgMthr_c` at 0x02113988, and
- * the type_info record at 0x0211397c points its base word at 0x0208e390, which
+ * overlay_0018.bin holds the type-name string `10daPgMthr_c`, and
+ * the type_info record points its base word, which
  * config/arm9/symbols.txt names _ZTI8dActor_c. The class name here is the
  * cartridge's own spelling, so the compiler-emitted _ZTS reproduces the ROM
  * string exactly rather than a coined one.
@@ -60,7 +60,7 @@ struct daPgMthr_c : dActor_c {
 
     /* --- vtable overrides. Slots are inherited from fBase_c/dActor_c. --- */
     /* Defined here, in the class body, and not out of line in the .cpp: the
-     * cartridge keeps D1 (0x02111848) BELOW D0 (0x02111898), and an out-of-line
+     * cartridge keeps D1 BELOW D0, and an out-of-line
      * member definition makes mwccarm emit the D2/D1/D0 group in the order
      * D0-then-D1, which the whole-range link refuses (`licensed .text functions
      * are not emitted in ROM address order`). Written in the class body the

@@ -2800,9 +2800,9 @@
       "source": "0x02122e74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -2810,9 +2810,9 @@
       "source": "0x02122e70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02112434",
+      "symbol": "gKurikingSerchWaitTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,22,24,33,35,43,45,47,52,53,56,60)",
+      "target_module": "ov053",
       "target_address": "0x02112434"
     },
     {
@@ -2820,9 +2820,9 @@
       "source": "0x02122e6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112464",
+      "symbol": "gKurikingDownStartTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,15,24,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x02112464"
     },
     {
@@ -2830,9 +2830,9 @@
       "source": "0x02122e68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124c4",
+      "symbol": "gKurikingDownTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124c4"
     },
     {
@@ -2840,9 +2840,9 @@
       "source": "0x02122e64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112494",
+      "symbol": "gKurikingUnplayedTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x02112494"
     },
     {
@@ -2850,9 +2850,9 @@
       "source": "0x02122e60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_0211244c",
+      "symbol": "gKurikingDamageTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,24,32,33,35,36,43,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x0211244c"
     },
     {
@@ -2860,9 +2860,9 @@
       "source": "0x02122e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02112404",
+      "symbol": "gKurikingAngerTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,24,33,35,43,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x02112404"
     },
     {
@@ -2870,9 +2870,9 @@
       "source": "0x02122fc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -2890,9 +2890,9 @@
       "source": "0x02122fbc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02112404",
+      "symbol": "gKurikingAngerTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,24,33,35,43,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x02112404"
     },
     {
@@ -2910,9 +2910,9 @@
       "source": "0x02122fb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -2930,9 +2930,9 @@
       "source": "0x02122fa4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -2950,9 +2950,9 @@
       "source": "0x02122f98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -2970,9 +2970,9 @@
       "source": "0x02122f8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -2990,9 +2990,9 @@
       "source": "0x02122f80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124ac",
+      "symbol": "gKurikingWalkTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124ac"
     },
     {
@@ -3010,9 +3010,9 @@
       "source": "0x02122f74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02112434",
+      "symbol": "gKurikingSerchWaitTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,22,24,33,35,43,45,47,52,53,56,60)",
+      "target_module": "ov053",
       "target_address": "0x02112434"
     },
     {
@@ -3030,9 +3030,9 @@
       "source": "0x02122f68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_021124c4",
+      "symbol": "gKurikingDownTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,24,26,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x021124c4"
     },
     {
@@ -3050,9 +3050,9 @@
       "source": "0x02122f5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112464",
+      "symbol": "gKurikingDownStartTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(10,12,15,24,33,35,43,45,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x02112464"
     },
     {
@@ -3070,9 +3070,9 @@
       "source": "0x02122f50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_0211244c",
+      "symbol": "gKurikingDamageTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,24,32,33,35,36,43,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x0211244c"
     },
     {
@@ -3090,9 +3090,9 @@
       "source": "0x02122f44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_0211244c",
+      "symbol": "gKurikingDamageTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,24,32,33,35,36,43,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x0211244c"
     },
     {
@@ -3110,9 +3110,9 @@
       "source": "0x02122f38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02112404",
+      "symbol": "gKurikingAngerTexSrtAnimation",
       "addend": 0,
-      "target_module": "overlays(9,10,12,24,33,35,43,47,52,53,56)",
+      "target_module": "ov053",
       "target_address": "0x02112404"
     },
     {

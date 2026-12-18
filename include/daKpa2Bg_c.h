@@ -1,10 +1,10 @@
 /* MEASURED, from the cartridge -- this class's name is the ROM's own, not a coined one.
  *
- *   _ZTS  ov060 0x0211a87c  "10daKpa2Bg_c"
- *   _ZTI  ov060 0x0211a870  __si_class_type_info; +8 -> _ZTI10dBgActor_c (ov002
+ *   _ZTS  ov060  "10daKpa2Bg_c"
+ *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c (ov002
  *                           0x021089ec), so the DIRECT base is dBgActor_c and
  *                           nothing else.
- *   _ZTV  ov060 0x0211a8b0  the address point; 0x0211a8a8 holds the Itanium
+ *   _ZTV  ov060  the address point; 0x0211a8a8 holds the Itanium
  *                           preamble (0 offset-to-top, then &_ZTI).
  *   size  0x570             daKpa2Bg_c_classInit's own literal (1392).
  *
@@ -17,7 +17,7 @@
  * 0x0211a8b0 in ov060's symbols.txt.
  *
  * src/game/actors/d_a_kpa2_bg.cpp licenses 0x02117980..0x02117d1c (D1 through
- * InitResources, then daKpa2Bg_c_classInit at 0x02117cdc).
+ * InitResources, then daKpa2Bg_c_classInit).
  * InitResources' CLPS pointer is sKpa2BgClps: of the three daKpa_c level
  * overlays resident with ov060, only ov046's bytes there are a CLPS block
  * ('CLPS' and stride 8). ov044 holds billboard typeinfo and ov048 holds the
@@ -75,7 +75,7 @@ struct daKpa2Bg_c : dBgActor_c {
 
     /* --- vtable, in ROM order. Do not reorder. --- */
     /* Out of line in the cpp, under defer_codegen off: one definition emits
-       D1 (0x02117980) then D0 (0x021179d4). Do not also write an in-class
+       D1 then D0. Do not also write an in-class
        body. The homeless D2 is deadstripped. This declaration is the key
        function, so the TU emits _ZTV10daKpa2Bg_c. */
     virtual ~daKpa2Bg_c(); /* slots 16 (D1), 17 (D0) */

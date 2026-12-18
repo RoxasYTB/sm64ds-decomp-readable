@@ -7,7 +7,7 @@
 #include "dCcAcPos_c.h"
 #include "dBgCh_Actr.h"
 
-/* Big Boo's Haunt haunted chair. ROM RTTI ov020:0x021149d8 names the class
+/* Big Boo's Haunt haunted chair. ROM RTTI ov020 names the class
  * daChair_c; the debug table names CHAIR (326). One direct base, dActor_c at
  * offset zero. Slots 0, 3, 6, 9, 16 and 17 are the only overrides.
  *
@@ -37,8 +37,8 @@ struct daChair_c : dActor_c {
     s16 mTargetAngle;    /* 0x3a2 */
     s16 *mTrackedAngle;  /* 0x3a4 */
 
-    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 at 0x02112938 below
-       D0 at 0x02112980 and carries no D2, which is what mwccarm 2004/b56
+    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 below
+       D0 and carries no D2, which is what mwccarm 2004/b56
        emits for an in-class destructor. InitResources is then the first
        out-of-line virtual -- the key function -- so this TU emits the
        vtable. */

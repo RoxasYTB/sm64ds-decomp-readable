@@ -25,9 +25,9 @@
  * source-style names -- evidence-bounded proposals, not recovered SM64DS
  * symbols.
  *
- * daMenbo_c_classInit at 0x02132654 (historical alias Skeeter_Spawn)
+ * daMenbo_c_classInit (historical alias Skeeter_Spawn)
  * allocates 0x3b0 and installs this class's cartridge vtable. It backs the
- * MENBO registry profile, whose descriptor at 0x02134144 is reconstructed as
+ * MENBO registry profile, whose descriptor is reconstructed as
  * g_profile_MENBO.
  */
 

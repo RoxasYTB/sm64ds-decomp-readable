@@ -1,5 +1,5 @@
 //cpp
-/* dsmt_menu_effect -- ov007 unit 0x020b7658..0x020b797c: 11 functions, .text only.
+/* dsmt_menu_effect -- ov007 unit: 11 functions, .text only.
  *
  * The title menu's particle-effect module. ov007 is the title and
  * file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it has

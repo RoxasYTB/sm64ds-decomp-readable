@@ -1,5 +1,5 @@
 /* NitroSDK g3imm.c (pret pokediamond arm9/lib/NitroSDK/src/GX_g3imm.c),
- * .text 0x0205532c..0x020553c0: the immediate-mode matrix senders. Each
+ * .text: the immediate-mode matrix senders. Each
  * writes its geometry command to the FIFO port and streams the matrix after
  * it. mwccarm emits C in reverse, so these four run ROM-descending in the
  * SDK's own source order; G3_LoadMtx44, G3_MultMtx44 and G3_Shininess are

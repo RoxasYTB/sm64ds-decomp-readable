@@ -1,5 +1,5 @@
 //cpp
-/* Game-card pull-out detection (SDK card module), .text 0x020610ac..0x0206116c.
+/* Game-card pull-out detection (SDK card module), .text.
  * The card slot raises IE bit 20 (IREQ_MC) when the card is pulled. The
  * handler records the event, asks the game's callback whether to carry on,
  * and otherwise tells the ARM7 over PXI and stops.

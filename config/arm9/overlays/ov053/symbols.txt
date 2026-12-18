@@ -126,18 +126,18 @@ data_ov053_021123bc kind:data(any) addr:0x021123bc
 sExMarioAreas kind:data(any) addr:0x021123c8
 sExMarioArea0Objects kind:data(any) addr:0x021123d4
 sExMarioEntrances kind:data(any) addr:0x021123e4
-data_ov053_021123f4 kind:data(any) addr:0x021123f4 ambiguous
-data_ov053_02112404 kind:data(any) addr:0x02112404 ambiguous
+gKurikingMaterialAnimationFile kind:data(any) addr:0x021123f4 ambiguous
+gKurikingAngerTexSrtAnimation kind:data(any) addr:0x02112404 ambiguous
 sExMarioArea0TexAnim kind:data(any) addr:0x0211241c
 data_ov053_02112428 kind:data(any) addr:0x02112428 ambiguous
-data_ov053_02112434 kind:data(any) addr:0x02112434 ambiguous
+gKurikingSerchWaitTexSrtAnimation kind:data(any) addr:0x02112434 ambiguous
 data_ov053_02112438 kind:data(any) addr:0x02112438 ambiguous
-data_ov053_0211244c kind:data(any) addr:0x0211244c ambiguous
-data_ov053_02112464 kind:data(any) addr:0x02112464 ambiguous
+gKurikingDamageTexSrtAnimation kind:data(any) addr:0x0211244c ambiguous
+gKurikingDownStartTexSrtAnimation kind:data(any) addr:0x02112464 ambiguous
 sExMarioObjSubTables kind:data(any) addr:0x0211247c
-data_ov053_02112494 kind:data(any) addr:0x02112494 ambiguous
-data_ov053_021124ac kind:data(any) addr:0x021124ac ambiguous
-data_ov053_021124c4 kind:data(any) addr:0x021124c4 ambiguous
+gKurikingUnplayedTexSrtAnimation kind:data(any) addr:0x02112494 ambiguous
+gKurikingWalkTexSrtAnimation kind:data(any) addr:0x021124ac ambiguous
+gKurikingDownTexSrtAnimation kind:data(any) addr:0x021124c4 ambiguous
 data_ov053_021124d4 kind:data(any) addr:0x021124d4 ambiguous
 sExMarioViews kind:data(any) addr:0x021124dc
 data_ov053_021124ec kind:data(any) addr:0x021124ec ambiguous

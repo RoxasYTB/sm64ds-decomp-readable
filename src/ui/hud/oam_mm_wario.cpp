@@ -1,5 +1,5 @@
 //cpp
-/* Minimap Wario cap icons. ov001 .data 0x020ab8a0..0x020ab8e8.
+/* Minimap Wario cap icons. ov001 .data.
  * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"

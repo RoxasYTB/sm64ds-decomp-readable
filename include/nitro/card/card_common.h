@@ -64,7 +64,7 @@ typedef void (*CARDiTask)(struct CARDiCommon *);
 
 /* NitroSDK CARDiCommon (cardi_common, data_020a8180), this SDK's layout.
  * pret's revision adds request-type, retry and mode fields. The card
- * thread's 0x400-byte stack follows it, at 0x020a8360. */
+ * thread's 0x400-byte stack follows it. */
 typedef struct CARDiCommon {
     CARDiCommandArg *cmd;            /* 0x00 */
     s32 command;                     /* 0x04 -- the last CARD_REQ_* sent */

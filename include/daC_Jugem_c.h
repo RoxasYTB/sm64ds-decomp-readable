@@ -70,27 +70,27 @@ struct daC_Jugem_c : dEnemyBase_c {
     /* --- state machine --- */
     int SetState(StateFn *record);
 
-    int StateHoverInit();        /* record 0x021307d0: the ambient variant-0 state */
+    int StateHoverInit();        /* the ambient variant-0 state */
     int StateHoverMain();
-    int StateIntroInit();        /* record 0x021307a0: the camera sweep */
+    int StateIntroInit();        /* the camera sweep */
     int StateIntroMain();
-    int StateHiddenInit();       /* record 0x021307e0: hidden, waits for the player */
+    int StateHiddenInit();       /* hidden, waits for the player */
     int StateHiddenMain();
-    int StateFlyToPlayerInit();  /* record 0x02130800 */
+    int StateFlyToPlayerInit();  /* record */
     int StateFlyToPlayerMain();
-    int StateTalkInit();         /* record 0x02130810: the message 0x182 exchange */
+    int StateTalkInit();         /* the message 0x182 exchange */
     int StateTalkMain();
-    int StateLeaveInit();        /* record 0x02130830: flies off, destructs */
+    int StateLeaveInit();        /* flies off, destructs */
     int StateLeaveMain();
-    int StateArriveInit();       /* record 0x02130790: the variant-1 entry */
+    int StateArriveInit();       /* the variant-1 entry */
     int StateArriveMain();
-    int StateTurnInit();         /* record 0x021307b0 */
+    int StateTurnInit();         /* record */
     int StateTurnMain();
-    int StateGuideInit();        /* record 0x021307c0 */
+    int StateGuideInit();        /* record */
     int StateGuideMain();
-    int StateBobInit();          /* record 0x021307f0 */
+    int StateBobInit();          /* record */
     int StateBobMain();
-    int StateApproachInit();     /* record 0x02130820 */
+    int StateApproachInit();     /* record */
     int StateApproachMain();
 
     void UpdateShadow();         /* cutscene variant: one shadow at own position */
