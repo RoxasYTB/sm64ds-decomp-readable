@@ -15,7 +15,7 @@
  * DetectClsn(dBgCh_Lin&) declares its dBgPc and normal in the hit block and
  * pos in the result block, which is where the cartridge's frame puts them;
  * it declares the leaf pointer among the cell temps, and dots the edge normals
- * inline. The func_01ffb0* helpers stay address names.
+ * inline.
  */
 /* dBgW_Kc_itcm: the ITCM half of dBgW_Kc (static-mesh collider, vtable
  * _ZTV7dBgW_Kc). The cartridge keeps the hot collision-query code
@@ -25,9 +25,9 @@
  * class lives in src/engine/collision/d_bg_w_kc.cpp.
  *
  * Plain members land in reverse definition order, so the file defines
- * GetSurfaceInfo first and the 0x01ffb07c Vector3 copy last. The six
- * func_01ffb0* workers keep their func_ names: unmangled symbols called by raw
- * address from outside the class, not vtable slots.
+ * GetSurfaceInfo first and SetDepthDir, the Vector3 copy, last. The six
+ * accessors from GetFile to SetDepthDir are plain members, not vtable
+ * slots.
  */
 
 /* The ROM builds C++ with -Cpp_exceptions off (rombuild.CFLAGS); the verify
@@ -657,8 +657,8 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         cls = ClassifyNormalY(sn.y);
                         /* contactKind (sp+0xa8), seeded per prism, set
                            to 3 by the vertex tail and defaulted to 2 by the shared
-                           tail. The seed is sp+0x114, which 0x01ffba10 loads from
-                           sp+0x28 one instruction after 0x01ffb9c8 zeroed it -- so
+                           tail. The seed is sp+0x114, which DetectClsn+0x1e0 loads from
+                           sp+0x28 one instruction after DetectClsn+0x198 zeroed it -- so
                            it is the hoisted constant 0, not a value from anywhere. */
                         contactKind = k0;
                         if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, sphere,
@@ -821,10 +821,10 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
 
                            The slab is NOT symmetric: the bounds are
                            -(ext + radius) and (ext - radius), built at
-                           0x01ffcfa8 by `add r1,r6,r3` then `rsb r2,r1,#0` and
+                           DetectClsn+0x1778 by `add r1,r6,r3` then `rsb r2,r1,#0` and
                            then re-formed by `sub r1,r6,r3`. And the sense is
                            wholly-INSIDE rejects -- the last compare is
-                           `ble 0x1ffd314`, the reject -- so a triangle that
+                           a `ble` to the reject -- so a triangle that
                            escapes the slab in any component keeps its hit. */
                         if (sphere.mWallRejectHalfExtent > 0 && cls == 1 &&
                             !(tri->length & 0xf0000000)) {

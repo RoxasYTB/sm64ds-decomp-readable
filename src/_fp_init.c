@@ -12,7 +12,7 @@
 // and no handler installed.
 //
 // The name is from the call site. _start (src/_start.c), the ARM9 startup code, ends with
-// `bl 01ffafd4; bl NitroStartUp; bl __call_static_initializers`, then loads NitroMain and jumps
+// a `bl` to this function, then `bl NitroStartUp; bl __call_static_initializers`, then loads NitroMain and jumps
 // to it with lr = 0xffff0000. NitroSDK's crt0 ends `_start` with exactly that sequence:
 // `bl _fp_init; bl NitroStartUp; bl __call_static_initializers`, then `ldr r1, =NitroMain`
 // with lr = HW_RESET_VECTOR (the NitroSDK crt0.c in pret's pokediamond). The body

@@ -9,8 +9,8 @@
 /* The static-mesh collider, vtable _ZTV7dBgW_Kc.
  * Thirteen slots: it overrides Virtual08 and supplies the six collision
  * workers (the three pures at slots 3..5 and the DetectClsn triple at
- * 6..8) from ITCM - 0x01ffd920, 0x01ffd8d8, 0x01ffd890, 0x01ffd3f8,
- * 0x01ffb0fc, 0x01ffb830 - the six are defined in
+ * 6..8) from ITCM: GetSurfaceInfo, GetNormal, GetTriangleOrigin and
+ * DetectClsn for dBgCh_Gnd, dBgCh_Lin and dBgCh_SphCrr. The six are defined in
  * src/engine/collision/d_bg_w_kc_itcm.cpp. Slots 9..12 stay on the base
  * implementations.
  *
@@ -132,18 +132,18 @@ struct dBgW_Kc : dBgW {
     void SetFile(KCL_File *file, CLPS_Block &clps);
     /* Both ITCM, both reading kclFile->origin.y out of the file's 1/64 scale.
        GetUnkOctreeY adds the octree's Y extent, giving its far edge. */
-    fx32 GetOctreeOriginY() const; /* 0x01ffb0ec */
-    fx32 GetUnkOctreeY() const;    /* 0x01ffb0d0 */
+    fx32 GetOctreeOriginY() const;
+    fx32 GetUnkOctreeY() const;
     /* The ITCM accessors directly below GetUnkOctreeY:
        kclFile and the depth policy's switches and direction. Named for the
        fields they write; the callers are the derived colliders and the actors
        that aim the policy (daBtn_c, daObjBk_Dossunbar_c). */
-    KCL_File *GetFile() const;         /* 0x01ffb0c8 */
-    void SetShallowOnly();             /* 0x01ffb0bc */
-    void ClearShallowOnly();           /* 0x01ffb0b0 */
-    void SetDepthByDir();              /* 0x01ffb0a4 */
-    void ClearDepthByDir();            /* 0x01ffb098 */
-    void SetDepthDir(const Vector3 *); /* 0x01ffb07c */
+    KCL_File *GetFile() const;
+    void SetShallowOnly();
+    void ClearShallowOnly();
+    void SetDepthByDir();
+    void ClearDepthByDir();
+    void SetDepthDir(const Vector3 *);
 
     /* --- static --- */
     static KCL_File *LoadFile(SharedFilePtr &ptr);

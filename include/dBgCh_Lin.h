@@ -3,8 +3,8 @@
  * Offsets/widths are observed, not guessed. Gaps are explicit padding.
  * Field NAMES are placeholders - renaming cannot change codegen.
  *
- * HAND-EXTENDED 2026-08-06 from dBgW_Kc::DetectClsn(dBgCh_Lin&) at ITCM
- * 0x01ffb0fc. Do not regenerate over this. Two of the generated names were
+ * HAND-EXTENDED 2026-08-06 from dBgW_Kc::DetectClsn(dBgCh_Lin&) in ITCM.
+ * Do not regenerate over this. Two of the generated names were
  * contradicted by the ROM and are corrected below (mPosX was lineEnd.z, mPosY was
  * clsnDist); 0x50 is newly named. Widths are unchanged -- the three s32 at
  * 0x54..0x5c became one Vector3 covering the same twelve bytes, and the struct

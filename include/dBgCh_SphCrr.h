@@ -51,8 +51,8 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     dBgPi mClsnResult3; /* 0x0c4 */
     /* Wall-rejection half extent. When positive, dBgW_Kc's sphere query
        rejects a wall triangle whose three axis projections all lie within
-       [-(extent + radius), extent - radius] (the retail comparison at
-       0x01ffcfa8); zero, the constructor's value, disables the test.
+       [-(extent + radius), extent - radius] (the retail comparison in
+       dBgW_Kc::DetectClsn(dBgCh_SphCrr&)); zero, the constructor's value, disables the test.
        dBgW_KcMbg rescales it into the collider's frame with the radius. */
     s32 mWallRejectHalfExtent; /* 0x0ec */
     u8 pad_0f0[0xc];

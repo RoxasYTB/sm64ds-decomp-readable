@@ -7,8 +7,8 @@
  * functions this game never calls left out. mwccarm emits the bodies in
  * reverse, so MI_StopDma is lowest and MI_DmaFill32 highest.
  *
- * The SetParams functions live in ITCM: MIi_DmaSetParams (0x01ffde50) and
- * MIi_DmaSetParams_wait (0x01ffde00), which the synchronous copies call; both
+ * The SetParams functions live in ITCM: MIi_DmaSetParams and
+ * MIi_DmaSetParams_wait, which the synchronous copies call; both
  * mask interrupts, and _wait adds the two dummy DMA0SAD reads.
  *
  * This SDK is older than pret's: MI_WaitDma only spins on the enable bit,
