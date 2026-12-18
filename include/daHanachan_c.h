@@ -21,7 +21,7 @@
  *     u8[5]                        0x702 + 5*0x01 = 0x707  (1 byte pad)
  *     dBgCh_Actr                          at 0x708
  *
- * The Vector3s array is what named func_02011508 -- see the note on Vector3s in
+ * The Vector3s array is what named Vector3s::~Vector3s -- see the note on Vector3s in
  * include/types.h and src/runtime/actor/d_actor.cpp.
  *
  * SM64DS RTTI names the implementation daHanachan_c. The reconstructed factory

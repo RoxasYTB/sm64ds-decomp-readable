@@ -302,7 +302,7 @@ unsigned int gStarCameraSettings = 0x44444444;
 int gLevelMinY = (int)0x80000000;
 extern u16 *gButtonMapsByControlMode[];
 extern LevelInfo *gLevelInfoTable[];
-extern s32 data_0209cef0;
+extern s32 gStageResourcesReady;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
    the frame start (BeginFrame), GraphCallback1 before the frame wait
@@ -4654,7 +4654,7 @@ int dScStage_c::CleanupResources() {
 // restored it overshoots, so the plain spelling is the matching one.
 //   (2-arg, plain) = MATCH   (2-arg, widened) = 1   (1-arg, plain) = 0xa80   (1-arg, widened) = 3
 //
-// The two pairs of stores below (f284/f294 and gLevelClearStep/data_0209f20c) are in ROM statement order.
+// The two pairs of stores below (f284/f294 and gLevelClearStep/gLevelClearScreenActive) are in ROM statement order.
 // Swapping either pair is byte-identical -- the literal-pool words are relocations and
 // therefore wildcards to the byte gate -- but sends each address to the wrong pool slot.
 // match.py --strict-relocs is what distinguishes them; keep this order.
@@ -4931,7 +4931,7 @@ int dScStage_c::InitResources() {
         LoadFog();
         LoadTextureTransformers();
         LoadSkybox();
-        data_0209cef0 = 1;
+        gStageResourcesReady = 1;
         mParticle.Initialise();
 
         u8 f2fc = gPrevReturnState;

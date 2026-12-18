@@ -297,7 +297,7 @@ void MB_SendGameInfoBeacon(void) {
  * empty-list WM_SetGameInfo(NULL, bsendBuff, sizeof(MbBeacon),
  * MBi_GetGgid(), MBi_GetTgid(), WM_ATTR_FLAG_CS) that ntrtwl, Pokemon D/P
  * and HeartGold carry; this one only returns 0. Rev 1.13 (09/2004) already
- * latched seqNoVolat here, as this body does. Formerly func_02068398.
+ * latched seqNoVolat here, as this body does. Formerly MBi_ReadyBeaconSendStatus.
  *
  * The fallback is written as the `||` arm of an if/else. Both failed tests
  * then reach `res = sel`, a two-predecessor block that mwccarm will not

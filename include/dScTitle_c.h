@@ -23,7 +23,7 @@
  *
  * MEMBERS BELOW 0x50 are all inherited (dScene_c/dBase_c add none of their
  * own -- see dScene_c.h). The only own storage is a 2-byte repeat-delay
- * counter at 0x050, read/written by Behavior (func_ov003_020ad814) as
+ * counter at 0x050, read/written by dScTitle_c::Behavior as
  * `*(u16*)(c+0x50)` -- both as a "still held" guard on the confirm/select
  * buttons and as the argument to DecIfAbove0_Short at the end of every
  * call. 0x54 - 0x50 = 4 bytes allocated; the u16 declared below leaves the

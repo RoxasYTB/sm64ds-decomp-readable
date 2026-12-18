@@ -141,7 +141,7 @@ void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
    types.h's Vector3 -- which declares ~Vector3(){} and is therefore NOT a POD --
    for the local `v` costs nothing here, all 0x13c bytes reproduce, which is what
    lets dActor_c::Spawn take it by const reference as its real signature says. */
-extern const u16 data_ov002_020ff014[]; /* coin actor IDs: 0x120, 0x121, 0x122 */
+extern const u16 sEnemyCoinActorIds[]; /* coin actor IDs: 0x120, 0x121, 0x122 */
 
 void dEnemyBase_c::SpawnCoin()
 {
@@ -158,7 +158,7 @@ void dEnemyBase_c::SpawnCoin()
             mCoinType = 1;
         for (i = 0; i < mExtraCoinCount + 1; i++) {
             dActor_c *coin =
-                dActor_c::Spawn(data_ov002_020ff014[mCoinType - 1], 0xf2, v, 0, mAreaId, -1);
+                dActor_c::Spawn(sEnemyCoinActorIds[mCoinType - 1], 0xf2, v, 0, mAreaId, -1);
             if (coin != 0) {
                 u32 rnd1 = RandomIntInternal(&gActorRng.value);
                 u32 rnd2 = RandomIntInternal(&gActorRng.value);
@@ -673,7 +673,7 @@ void dEnemyBase_c::SpawnMegaCharParticles(dActor_c &other, char *p) {
    The third parameter is genuinely unused -- every caller materialises it and no
    body reads it. include/dEnemyBase_c.h carries the census that proves both the
    arity and this address's overlay; this member spent a long time spelled
-   func_ov002_020ada40 because the mangled name was sitting on ov004's unrelated
+   dEnemyBase_c::KillByInvincibleChar because the mangled name was sitting on ov004's unrelated
    function at the same address. */
 void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player, fx32) {
     mFlags &= ~0x10000001;
@@ -774,5 +774,5 @@ DeathPMF sEnemyDeathFuncs[8] = {
 };
 
 /* Initialized data this file is the only complete referrer for. */
-const unsigned short data_ov002_020ff014[4] = {288, 289, 290, 0};
+const unsigned short sEnemyCoinActorIds[4] = {288, 289, 290, 0};
 const unsigned short sPlayerKnockbackStrength[6] = {150, 150, 400, 80, 400, 0};

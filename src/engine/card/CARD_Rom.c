@@ -60,11 +60,11 @@ extern char ITCM_TEXT_START;
    page pointer and the page cache itself (CARDRomStat, card_rom.h). */
 CARDRomStat rom_stat;
 
-/* Whether [buf, buf + len) touches the ITCM (it ends) or the
- * DTCM. */
+/* Whether [buf, buf + len) touches the ITCM (from its first byte up to the
+ * start of main RAM) or the DTCM. */
 static inline int CARDi_IsInTcm(u32 buf, u32 len) {
     const u32 d = OS_GetDTCMAddress();
-    return (buf + len > (u32)&ITCM_TEXT_START && buf < 0x2000000) ||
+    return (buf + len > (u32)&ITCM_TEXT_START && buf < HW_MAIN_MEM) ||
            (d < buf + len && d + HW_DTCM_SIZE > buf);
 }
 

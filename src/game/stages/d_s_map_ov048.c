@@ -37,16 +37,16 @@ extern BMA_File sFRingMatAnim;
 extern BTA_File sFRingTexAnim;
 extern ObjSubTable sKoopa3BossObjSubTables[3];
 extern LevelRec sKoopa3BossLevelInfo;
-extern CLPS_Block data_ov048_02111640;
-extern CLPS_Block data_ov048_02111660;
-extern CLPS_Block data_ov048_02111680;
-extern CLPS_Block data_ov048_021116a0;
-extern CLPS_Block data_ov048_021116c0;
-extern CLPS_Block data_ov048_021116e0;
-extern CLPS_Block data_ov048_02111700;
-extern CLPS_Block data_ov048_02111720;
-extern CLPS_Block data_ov048_02111740;
-extern CLPS_Block data_ov048_02111760;
+extern CLPS_Block sKb3DClpsBlock;
+extern CLPS_Block sKb3JClpsBlock;
+extern CLPS_Block sKb3EClpsBlock;
+extern CLPS_Block sKb3HClpsBlock;
+extern CLPS_Block sKb3AClpsBlock;
+extern CLPS_Block sKb3FClpsBlock;
+extern CLPS_Block sKb3BClpsBlock;
+extern CLPS_Block sKb3GClpsBlock;
+extern CLPS_Block sKb3CClpsBlock;
+extern CLPS_Block sKb3IClpsBlock;
 extern CLPS_Block64 sKoopa3BossClps;
 extern StandardEntry sKoopa3BossEntrances[4];
 extern StandardEntry sKoopa3BossArea0Objects[16];
@@ -113,70 +113,70 @@ LevelRec sKoopa3BossLevelInfo = {(struct CLPS_Block *)&sKoopa3BossClps,
                                 0x0320,
                                 0x000000bf};
 
-CLPS_Block data_ov048_02111720 = {
+CLPS_Block sKb3GClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_02111740 = {
+CLPS_Block sKb3CClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_02111640 = {
+CLPS_Block sKb3DClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_02111660 = {
+CLPS_Block sKb3JClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_02111680 = {
+CLPS_Block sKb3EClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_021116a0 = {
+CLPS_Block sKb3HClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_021116c0 = {
+CLPS_Block sKb3AClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_021116e0 = {
+CLPS_Block sKb3FClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_02111700 = {
+CLPS_Block sKb3BClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov048_02111760 = {
+CLPS_Block sKb3IClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,

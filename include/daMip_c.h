@@ -51,7 +51,7 @@ struct daMip_c : dEnemyBase_c {
     /* The current animation-state descriptor. Behavior compares it by ADDRESS
        against four file-scope ov085 objects (0213068c / 021306ac / 021306bc /
        021306dc) and reads a pointer-to-member sequence out of it at +0x08, so it
-       is a pointer with no recovered type; func_ov085_0212bc78(this, record)
+       is a pointer with no recovered type; daMip_c::SetState(this, record)
        assigns it. */
     s32                          mState;                /* 0x364 */
     dExtShadowModel_c                  mShadowModel1;         /* 0x368 */

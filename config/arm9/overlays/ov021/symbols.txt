@@ -122,7 +122,7 @@ data_ov021_02113a50 kind:data(any) addr:0x02113a50 ambiguous
 sObjCvNewsLiftClps0 kind:data(any) addr:0x02113a60
 data_ov021_02113a74 kind:data(any) addr:0x02113a74 ambiguous
 sObjCvNewsLiftClps1 kind:data(any) addr:0x02113a80
-data_ov021_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
+sCvUdLiftClpsBlock kind:data(any) addr:0x02113aa0 ambiguous
 data_ov021_02113abc kind:data(any) addr:0x02113abc ambiguous
 sCaveArea5Star2Objects kind:data(any) addr:0x02113ac0
 sCaveArea0SimpleObjects kind:data(any) addr:0x02113ae0

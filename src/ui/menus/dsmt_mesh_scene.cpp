@@ -22,7 +22,7 @@
  * nothing else in the overlay; PickVertex references no data and
  * is called only by MeshScene_Poke. The previous function,
  * AimParticles, references no ov007 data and is called only from
- * PoseFigure; the next one, func_ov007_020bf690, starts the
+ * PoseFigure; the next one, ScreenFade_Update, starts the
  * screen-fade module (dsmt_screen_fade, bss 0x02104bd8).
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

@@ -12,11 +12,11 @@
 
 /* The TU's two Short2 statics come first: their registration is the first user
    of ~Short2(), so the destructor is the first function mwccarm
-   emits and the last in ROM order. data_020a0dbc is defined before
-   data_020a0db8 because the initializer stores them in that order (and the
+   emits and the last in ROM order. gShort2Zero is defined before
+   gShort2One because the initializer stores them in that order (and the
    .bss lays them out in reverse). */
-Short2 data_020a0dbc(0, 0);
-Short2 data_020a0db8(1, 1);
+Short2 gShort2Zero(0, 0);
+Short2 gShort2One(1, 1);
 
 /* *this = a - b: the touch point less a menu item's position in
    dScMgBase_c::UpdateMenu, and a stroke's end less its start in

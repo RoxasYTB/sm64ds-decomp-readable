@@ -39,7 +39,7 @@ extern BTA_File sKaizokuIrieArea0TexAnim;
 extern LevelRec sKaizokuIrieLevelInfo;
 extern CLPS_Block sObjKiFuneClps0;
 extern CLPS_Block sObjKiHasiraClps;
-extern CLPS_Block data_ov016_02113cec;
+extern CLPS_Block sKiHasiraDaiClpsBlock;
 extern CLPS_Block sSlideBoxClps;
 extern StandardEntry sKaizokuIrieArea0Star1Objects[2];
 extern CLPS_Block sObjKiItaClps;
@@ -47,7 +47,7 @@ extern StandardEntry sKaizokuIrieArea0Star3Objects[2];
 extern StandardEntry sKaizokuIrieArea0Star5Objects[2];
 extern CLPS_Block sObjKiFuneClps1;
 extern StandardEntry sKaizokuIrieArea0Star2Objects[2];
-extern CLPS_Block data_ov016_02113ccc;
+extern CLPS_Block sKiIwaClpsBlock;
 extern StandardEntry sKaizokuIrieEntrances[4];
 extern ObjSubTable sKaizokuIrieObjSubTables[8];
 extern ObjSubTable sKaizokuIrieArea0ObjSubTables[9];
@@ -161,7 +161,7 @@ CLPS_Block sObjKiHasiraClps = {
     {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov016_02113cec = {
+CLPS_Block sKiHasiraDaiClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -209,7 +209,7 @@ StandardEntry sKaizokuIrieArea0Star2Objects[2] = {
     {0x0014, (s16)0xec14, 0x044c, (s16)0xff06, 0x00ff, (s16)0xd556, 0x0000, 0x0b26},
 };
 
-CLPS_Block data_ov016_02113ccc = {
+CLPS_Block sKiIwaClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

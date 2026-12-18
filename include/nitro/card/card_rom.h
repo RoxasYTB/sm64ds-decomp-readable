@@ -97,7 +97,7 @@ static inline const CARDRomRegion *CARD_GetRomRegionOVT(MIProcessor target) {
                                                                    CARD_ROM_HEADER_OFFSET(sub_ovt));
 }
 
-/* NitroSDK CARDRomStat (rom_stat, data_020a8780). */
+/* NitroSDK CARDRomStat (rom_stat, rom_stat). */
 typedef struct CARDRomStat {
     void (*read_func)(struct CARDRomStat *); /* 0x00 -- CARD_Init installs CARDi_ReadCard */
     u32 ctrl;                                /* 0x04 -- the ROMCTRL value a read starts with */

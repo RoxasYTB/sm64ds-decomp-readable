@@ -189,7 +189,7 @@ extern void *LoadFile(int handle);
 #include "OAM.h"
 #include "nitro/mi/memory.h"
 
-/* Slot 0's nx/ny are gControllerInputsNx/data_0209f4a4. The record stride is 0x18. */
+/* Slot 0's nx/ny are gControllerInputsNx/gControllerInputsNy. The record stride is 0x18. */
 extern ControllerInput gControllerInputs[];
 }
 extern u8 NumStars(void);

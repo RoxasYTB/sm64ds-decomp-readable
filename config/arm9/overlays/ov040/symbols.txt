@@ -13,7 +13,7 @@ data_ov040_02111204 kind:data(any) addr:0x02111204 ambiguous
 sHorisokoPathNodes kind:data(any) addr:0x02111210
 data_ov040_02111218 kind:data(any) addr:0x02111218 ambiguous
 sHorisokoLevelInfo kind:data(any) addr:0x02111228 ambiguous
-data_ov040_02111244 kind:data(any) addr:0x02111244 ambiguous
+sHsUpdownLiftClpsBlock kind:data(any) addr:0x02111244 ambiguous
 sHorisokoViews kind:data(any) addr:0x02111264
 sHorisokoEntrances kind:data(any) addr:0x02111290
 data_ov040_021112b0 kind:data(any) addr:0x021112b0 ambiguous

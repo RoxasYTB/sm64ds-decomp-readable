@@ -37,15 +37,15 @@ extern LevelRec sKoopa3MapLevelInfo;
 extern CLPS_Block sObjKm3DorifuClps1;
 extern CLPS_Block sObjKm3DorifuClps2;
 extern CLPS_Block gKm3KurumaClps;
-extern CLPS_Block data_ov047_02111ad4;
-extern CLPS_Block data_ov047_02111af4;
-extern CLPS_Block data_ov047_02111b14;
-extern CLPS_Block data_ov047_02111b34;
+extern CLPS_Block sKm3ShisoClpsBlock;
+extern CLPS_Block sKm3RiftClpsBlock;
+extern CLPS_Block sKm3YokoshisoClpsBlock;
+extern CLPS_Block sKm3Deru01ClpsBlock;
 extern CLPS_Block gKm3KurumajikuClps;
-extern CLPS_Block data_ov047_02111b74;
-extern CLPS_Block data_ov047_02111b94;
+extern CLPS_Block sKm3Deru02ClpsBlock;
+extern CLPS_Block sKm3Dan3ClpsBlock;
 extern CLPS_Block sObjKm3DorifuClps0;
-extern CLPS_Block data_ov047_02111bd4;
+extern CLPS_Block sKm3Dan4ClpsBlock;
 extern CLPS_Block gKm3KaitendaiClps;
 extern ViewEntry sKoopa3MapViews[4];
 extern ObjSubTable sKoopa3MapObjSubTables[7];
@@ -106,7 +106,7 @@ CLPS_Block gKm3KurumajikuClps = {
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111b74 = {
+CLPS_Block sKm3Deru02ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -120,14 +120,14 @@ CLPS_Block sObjKm3DorifuClps0 = {
     {{0x00000fc0, 0x000000ff}, {0x00002fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111bd4 = {
+CLPS_Block sKm3Dan4ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00004fc0, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111ad4 = {
+CLPS_Block sKm3ShisoClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -148,28 +148,28 @@ CLPS_Block sObjKm3DorifuClps2 = {
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111af4 = {
+CLPS_Block sKm3RiftClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111b14 = {
+CLPS_Block sKm3YokoshisoClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111b34 = {
+CLPS_Block sKm3Deru01ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov047_02111b94 = {
+CLPS_Block sKm3Dan3ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,

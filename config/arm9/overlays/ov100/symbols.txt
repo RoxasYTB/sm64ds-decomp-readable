@@ -238,7 +238,7 @@ gWanwan2ModelFile kind:bss addr:0x021486bc
 @172 kind:bss addr:0x021486e8
 sWanwan2WalkState kind:bss addr:0x021486f4
 gDoorCharacterIntroActive kind:bss addr:0x02148704
-data_ov100_02148708 kind:bss addr:0x02148708
+sKuppaMsgBgmCountdown kind:bss addr:0x02148708
 _ZGVsEnterPos$1008 kind:bss addr:0x0214870c
 _ZGVsDoorOff$1180 kind:bss addr:0x02148710
 _ZGVsEnterNeg$1012 kind:bss addr:0x02148714

@@ -42,17 +42,17 @@ extern const BTAMaterialRecord sBattanKingMapArea0TexAnimMaterials[1];
 extern CLPS_Block sBtnClps;
 extern CLPS_Block sObjBkBotaosiClps;
 extern CLPS_Block sObjBkDossunbarClps0;
-extern CLPS_Block data_ov015_021135f4;
+extern CLPS_Block sBkFutaClpsBlock;
 extern CLPS_Block sObjBkUkisimaClps;
 extern CLPS_Block sObjBkDossunbarClps1;
 extern CLPS_Block sObjBkRotebarClps;
 extern StandardEntry sBattanKingMapArea0Star1Objects[2];
 extern StandardEntry sBattanKingMapArea0Star2Objects[2];
 extern CLPS_Block sObjBkFallBlockClps;
-extern CLPS_Block data_ov015_021136d4;
-extern CLPS_Block data_ov015_021136f4;
-extern CLPS_Block data_ov015_02113534;
-extern CLPS_Block data_ov015_02113554;
+extern CLPS_Block sBkKabe00ClpsBlock;
+extern CLPS_Block sBkTowerClpsBlock;
+extern CLPS_Block sBkKabe01ClpsBlock;
+extern CLPS_Block sBkTransbarClpsBlock;
 extern CLPS_Block sObjBkLiftClps;
 extern StandardEntry sBattanKingMapArea0Star5Objects[3];
 extern StandardEntry sBattanKingMapArea0Star6Objects[3];
@@ -193,7 +193,7 @@ CLPS_Block sObjBkDossunbarClps0 = {
     {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_021135f4 = {
+CLPS_Block sBkFutaClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -238,28 +238,28 @@ CLPS_Block sObjBkFallBlockClps = {
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_021136d4 = {
+CLPS_Block sBkKabe00ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_021136f4 = {
+CLPS_Block sBkTowerClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113534 = {
+CLPS_Block sBkKabe01ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov015_02113554 = {
+CLPS_Block sBkTransbarClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

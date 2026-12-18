@@ -35,10 +35,10 @@ extern char sExWarioArea0TexAnimMaterialName[14];
 extern StandardEntry sExWarioEntrances[1];
 extern BTA_File sExWarioArea0TexAnim;
 extern LevelRec sExWarioLevelInfo;
-extern CLPS_Block data_ov057_0211153c;
-extern CLPS_Block data_ov057_0211155c;
+extern CLPS_Block sEwbIceAClpsBlock;
+extern CLPS_Block sEwbIceBClpsBlock;
 extern CLPS_Block sExWarioClps;
-extern CLPS_Block data_ov057_0211159c;
+extern CLPS_Block sEwbIceCClpsBlock;
 extern ObjSubTable sExWarioObjSubTables[6];
 extern StandardEntry sExWarioArea0Objects[18];
 
@@ -106,14 +106,14 @@ LevelRec sExWarioLevelInfo = {(struct CLPS_Block *)&sExWarioClps,
                                 0x0708,
                                 0x0000004f};
 
-CLPS_Block data_ov057_0211153c = {
+CLPS_Block sEwbIceAClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x0003cfc7, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov057_0211155c = {
+CLPS_Block sEwbIceBClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -127,7 +127,7 @@ CLPS_Block sExWarioClps = {
     {{0x00080fc0, 0x000000ff}, {0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov057_0211159c = {
+CLPS_Block sEwbIceCClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

@@ -40,14 +40,14 @@ extern BTA_File sKoopa2MapArea0TexAnim;
 extern LevelRec sKoopa2MapLevelInfo;
 extern CLPS_Block sObjKm2GuraClps;
 extern CLPS_Block sObjKm2AmiBouClps;
-extern CLPS_Block data_ov045_02112530;
+extern CLPS_Block sKm2Rift01ClpsBlock;
 extern CLPS_Block sObjKm2UkishimaClps;
-extern CLPS_Block data_ov045_02112570;
-extern CLPS_Block data_ov045_02112590;
+extern CLPS_Block sKm2YokoshisoClpsBlock;
+extern CLPS_Block sKm2Rift02ClpsBlock;
 extern CLPS_Block sObjKm2NobiruClps;
 extern CLPS_Block sObjKm2AgaruClps;
 extern CLPS_Block sObjKm2FallBlockClps;
-extern CLPS_Block data_ov045_02112610;
+extern CLPS_Block sKm2SusumuClpsBlock;
 extern ViewEntry sKoopa2MapViews[3];
 extern ObjSubTable sKoopa2MapObjSubTables[7];
 extern PathNode sKoopa2MapPathNodes[10];
@@ -176,7 +176,7 @@ CLPS_Block sObjKm2AmiBouClps = {
     {{0x01880fcc, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov045_02112530 = {
+CLPS_Block sKm2Rift01ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -190,14 +190,14 @@ CLPS_Block sObjKm2UkishimaClps = {
     {{0x00000fc0, 0x000000ff}, {0x00002fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov045_02112570 = {
+CLPS_Block sKm2YokoshisoClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov045_02112590 = {
+CLPS_Block sKm2Rift02ClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -211,7 +211,7 @@ CLPS_Block sObjKm2NobiruClps = {
     {{0x00000fc0, 0x000000ff}, {0x01880fcc, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov045_02112610 = {
+CLPS_Block sKm2SusumuClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,

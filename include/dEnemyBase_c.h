@@ -93,7 +93,7 @@ struct dEnemyBase_c : dActor_c {
        on release. */
     u8 mEatenByYoshi;             /* 0x107 */
     /* The coin SpawnCoin drops: minus one, it indexes the actor IDs at
-       data_ov002_020ff014 (0x120 coin, 0x121 red, 0x122 blue); 0 drops none. */
+       sEnemyCoinActorIds (0x120 coin, 0x121 red, 0x122 blue); 0 drops none. */
     u8 mCoinType; /* 0x108 */
     u8  pad_109[0x1];
     /* SpawnCoin drops mExtraCoinCount + 1 coins, and the subclasses pay out

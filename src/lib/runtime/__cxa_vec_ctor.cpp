@@ -32,11 +32,11 @@
 // _ZN10dMgPsOpt_cC1Ev and _ZN17dMg3DEspAnimSet_cC1Ev, really do import __cxa_vec_ctor.
 // Until this file was enrolled, the only thing defining that name was the dsd gap object
 // covering 0x020733a8, which defined it because config/arm9/symbols.txt carried a size-0
-// alias row beside the sized func_020733a8 row. Enrolling the range as `complete` carves
+// alias row beside the sized __cxa_vec_ctor row. Enrolling the range as `complete` carves
 // it out of the gap, so the alias would have stopped being a definition and the link
 // would have failed on __cxa_vec_ctor exactly as it failed on __cxa_vec_cleanup. The fix
 // is the one 0x0207328c took: the sized row takes the compiler's spelling, the size-0 row
-// is deleted, and the file stem follows the symbol. The old spelling, func_020733a8, was
+// is deleted, and the file stem follows the symbol. The old spelling, __cxa_vec_ctor, was
 // only ever an address placeholder; MSL's own name for this entry is not recorded
 // anywhere in the cartridge.
 

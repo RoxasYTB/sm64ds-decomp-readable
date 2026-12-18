@@ -53,7 +53,7 @@
  * - the six door offsets are function-local static Vector3s: the player's
  *   front and back, the key spawn, the two enter offsets, and the spawn nudge.
  * - the state tables and the helpers that take one are declared
- *   daDoor_StateRecord; mState stays void * because func_ov100_021453d8
+ *   daDoor_StateRecord; mState stays void * because daDoor_c::SetState
  *   installs the record by address.
  */
 
@@ -187,12 +187,12 @@ extern DoorVariantInfo gDoorVariantTable[19];
 extern unsigned char gDoorCharacterIntroActive;
 /* The shared countdown: ticked by UpdateKuppaMsgBgm, started by
    StartKuppaMsgBgm. */
-extern unsigned short data_ov100_02148708[];
+extern unsigned short sKuppaMsgBgmCountdown[];
 /* The null member the initializer copies for the states that have no enter
    member. */
 extern daDoor_StatePmf __ptmf_null;
 
-/* Indexed by mKeyModelIdx - 1: the character func_ov100_02144528 switches the
+/* Indexed by mKeyModelIdx - 1: the character daDoor_c::St_CharChange_Main switches the
    player to. */
 unsigned char sKeyModelCharacters[4] = {0x00, 0x01, 0x02, 0x00};
 
@@ -680,7 +680,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
    0x7f000 (127.0 as fx32) and the sub-channel volume gSubVolume is
    zero. Was a C source. */
 int daDoor_c::IsKuppaMsgBgmOver() {
-    return *data_ov100_02148708 == 0 && gMusicVolume == 0x7f000 && gSubVolume == 0;
+    return *sKuppaMsgBgmCountdown == 0 && gMusicVolume == 0x7f000 && gSubVolume == 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -697,23 +697,23 @@ int daDoor_c::FadeOutKuppaMsgBgm() {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* Tick the shared countdown data_ov100_02148708 (DecIfAbove0_Short); while
+/* Tick the shared countdown sKuppaMsgBgmCountdown (DecIfAbove0_Short); while
    the ticked value is still nonzero, call Sound::PlaySub(0x24, 0x14, 0x7f,
    0x15666 = 21.4 as fx32, 0). Returns 1 once the countdown is zero. Was a C
    source. */
 int daDoor_c::UpdateKuppaMsgBgm() {
-    int r = DecIfAbove0_Short(data_ov100_02148708);
+    int r = DecIfAbove0_Short(sKuppaMsgBgmCountdown);
     if (r) {
         Sound::PlaySub(0x24, 0x14, 0x7f, 0x15666, 0);
     }
-    return data_ov100_02148708[0] == 0;
+    return sKuppaMsgBgmCountdown[0] == 0;
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Start the shared countdown at v. Was a C source. */
 void daDoor_c::StartKuppaMsgBgm(int v) {
-    data_ov100_02148708[0] = v;
+    sKuppaMsgBgmCountdown[0] = v;
 }
 
 /* -------------------------------------------------------------------------- */

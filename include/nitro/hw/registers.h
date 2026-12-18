@@ -147,6 +147,7 @@
 #define REG_TEXCOORD     (*(volatile u32 *)0x04000488)
 #define REG_VTX_16       (*(volatile u32 *)0x0400048c)
 #define REG_VTX_10       (*(volatile u32 *)0x04000490)
+#define REG_VTX_XY       (*(volatile u32 *)0x04000494)
 #define REG_VTX_XZ       (*(volatile u32 *)0x04000498)
 #define REG_VTX_YZ       (*(volatile u32 *)0x0400049c)
 #define REG_POLYGON_ATTR (*(volatile u32 *)0x040004a4)

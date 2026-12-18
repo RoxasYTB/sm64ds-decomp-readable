@@ -1516,9 +1516,9 @@
       "source": "0x0213502c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov008_02111be0",
+      "symbol": "sKm1DeruClpsBlock",
       "addend": 0,
-      "target_module": "overlays(8,12,13,17,23,24,33,35,41,43,47,53,54,56)",
+      "target_module": "ov043",
       "target_address": "0x02111be0"
     },
     {
@@ -1546,9 +1546,9 @@
       "source": "0x02135038",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov008_02111b34",
+      "symbol": "sKm3Deru01ClpsBlock",
       "addend": 0,
-      "target_module": "overlays(8,13,17,23,24,33,41,43,47,52,53,54,55,56)",
+      "target_module": "ov047",
       "target_address": "0x02111b34"
     },
     {
@@ -1576,9 +1576,9 @@
       "source": "0x02135044",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov008_02111b74",
+      "symbol": "sKm3Deru02ClpsBlock",
       "addend": 0,
-      "target_module": "overlays(8,13,17,23,24,33,41,43,47,53,54,55,56)",
+      "target_module": "ov047",
       "target_address": "0x02111b74"
     },
     {
@@ -1606,9 +1606,9 @@
       "source": "0x02135050",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov022_02112b08",
+      "symbol": "sRcRift01ClpsBlock",
       "addend": 0,
-      "target_module": "overlays(18,22,24,26,29,32,35,36,45,56)",
+      "target_module": "ov036",
       "target_address": "0x02112b08"
     },
     {
@@ -1636,9 +1636,9 @@
       "source": "0x0213505c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112530",
+      "symbol": "sKm2Rift01ClpsBlock",
       "addend": 0,
-      "target_module": "overlays(10,24,26,35,43,45,47,52,53,56)",
+      "target_module": "ov045",
       "target_address": "0x02112530"
     },
     {
@@ -1666,9 +1666,9 @@
       "source": "0x02135068",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112590",
+      "symbol": "sKm2Rift02ClpsBlock",
       "addend": 0,
-      "target_module": "overlays(10,22,24,26,35,43,45,47,52,56)",
+      "target_module": "ov045",
       "target_address": "0x02112590"
     },
     {
@@ -1696,9 +1696,9 @@
       "source": "0x02135074",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113554",
+      "symbol": "sBkTransbarClpsBlock",
       "addend": 0,
-      "target_module": "overlays(9,14,15,16,18,19,20,22,24,25,26,27,29,32,36)",
+      "target_module": "ov015",
       "target_address": "0x02113554"
     }
   ],

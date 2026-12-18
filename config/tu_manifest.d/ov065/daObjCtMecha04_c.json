@@ -474,9 +474,9 @@
       "source": "0x0211d16c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov056_0211208c",
+      "symbol": "sCtMecha04LTextureAnimation",
       "addend": 0,
-      "target_module": "overlays(12,13,23,24,33,35,43,45,47,52,53,56)",
+      "target_module": "ov035",
       "target_address": "0x0211208c"
     },
     {
@@ -484,9 +484,9 @@
       "source": "0x0211d170",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov056_021120a4",
+      "symbol": "sCtMecha04STextureAnimation",
       "addend": 0,
-      "target_module": "overlays(12,13,23,24,33,35,43,45,47,52,53,56)",
+      "target_module": "ov035",
       "target_address": "0x021120a4"
     }
   ],

@@ -186,12 +186,12 @@ _ZTV7daOts_c kind:data(any) addr:0x0211b768
 _ZTI11daDonketu_c kind:data(any) addr:0x0211b7fc
 _ZTS11daDonketu_c kind:data(any) addr:0x0211b808
 g_profile_DONKETU kind:data(any) addr:0x0211b818
-data_ov064_0211b834 kind:data(any) addr:0x0211b834
+sDonketuFileTable kind:data(any) addr:0x0211b834
 _ZTV11daDonketu_c kind:data(any) addr:0x0211b870
 _ZTI12daBDonketu_c kind:data(any) addr:0x0211b904
 _ZTS12daBDonketu_c kind:data(any) addr:0x0211b910
 g_profile_BOSS_DONKETU kind:data(any) addr:0x0211b920
-data_ov064_0211b93c kind:data(any) addr:0x0211b93c
+sBDonketuFileTable kind:data(any) addr:0x0211b93c
 _ZTV12daBDonketu_c kind:data(any) addr:0x0211b978
 sEmmYukaClpsBlock kind:data(any) addr:0x0211ba0c
 sEmmLogClpsBlock kind:data(any) addr:0x0211ba2c
@@ -272,7 +272,7 @@ sInitStateActivePmf kind:data(any) addr:0x0211c3b0
 sStatePassedPmf kind:data(any) addr:0x0211c3b8
 sInitStatePassedPmf kind:data(any) addr:0x0211c3c0
 sStateActivePmf kind:data(any) addr:0x0211c3c8
-data_ov064_0211c3d0 kind:data(any) addr:0x0211c3d0
+sWaterRingColliderOffset kind:data(any) addr:0x0211c3d0
 _ZTI14daWater_Ring_c kind:data(any) addr:0x0211c3dc
 _ZTS14daWater_Ring_c kind:data(any) addr:0x0211c3e8
 g_profile_WATER_RING kind:data(any) addr:0x0211c3fc

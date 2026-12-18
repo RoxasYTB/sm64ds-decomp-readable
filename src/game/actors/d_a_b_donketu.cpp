@@ -23,7 +23,7 @@ enum daBDonketu_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 
 /* The Big Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
-extern BullyResourceConfig data_ov064_0211b93c;
+extern BullyResourceConfig sBDonketuFileTable;
 
 /* Factory for the BOSS_DONKETU profile. Written first so it emits last. */
 daBDonketu_c *daBDonketu_c_classInit() {
@@ -37,7 +37,7 @@ daBDonketu_c *daBDonketu_c_classInit() {
 int daBDonketu_c::InitResources() {
     int result;
 
-    mFileTable = &data_ov064_0211b93c;
+    mFileTable = &sBDonketuFileTable;
     result = InitResourcesCommon();
     mStarID = param1 & 0xf;
     mTrackStarID = (s8)TrackStar(mStarID, 2);

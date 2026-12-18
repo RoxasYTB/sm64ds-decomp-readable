@@ -181,7 +181,7 @@ extern ModelFile gNumberModelFile;
 extern int gStarClsnOffset[3];
 extern StateHandler sPowerStarStates[];
 extern u8 gCurrentStarId;
-extern s32 data_0209cef0;
+extern s32 gStageResourcesReady;
 extern s32 gLevelMinY;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gSilverStarModelFile;
@@ -430,7 +430,7 @@ s32 daStar_c::InitResources()
     if (mKind == KIND_0 || mKind == KIND_5 || mKind == KIND_7 || mKind == KIND_1)
         MaybeAddStarMarker();
     ProbeGround();
-    if (data_0209cef0 == 0) {
+    if (gStageResourcesReady == 0) {
         Event::ClearBit(0x1e);
         Event::ClearBit(EVENT_COLLECTING_STAR);
         if (mKind != KIND_3) {

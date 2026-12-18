@@ -30,7 +30,7 @@
    single-handler constants it copies. */
 extern daWater_Ring_c::State sPassedState; /* passed */
 extern daWater_Ring_c::State sActiveState; /* active */
-extern Vector3 data_ov064_0211c3d0; /* the collider offset */
+extern Vector3 sWaterRingColliderOffset; /* the collider offset */
 extern BTA_File gWRingBta; /* the ring's BTA */
 
 /* local extern: no shared header declares these. */
@@ -51,7 +51,7 @@ void daWater_Ring_c::CheckPlayerPass() {
     u32 id;
 
     mTextureTransformer.speed = 0x1000;
-    offset = data_ov064_0211c3d0;
+    offset = sWaterRingColliderOffset;
     mdCcAcPos_c.SetPosRelativeToActor(offset);
     id = mdCcAcPos_c.otherOwner;
     if (id == 0)
@@ -216,7 +216,7 @@ int daWater_Ring_c::InitResources() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
 
-    Vector3 v = data_ov064_0211c3d0;
+    Vector3 v = sWaterRingColliderOffset;
     mdCcAcPos_c.Init(this, v, 0x88000, 0xe8000, 0x800006, 0);
 
     mOpacity = 0x1f;

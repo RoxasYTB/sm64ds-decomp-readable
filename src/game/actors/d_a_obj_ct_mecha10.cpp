@@ -42,7 +42,7 @@
 // shrinks InitResources). unk_326 is written with no reader in this TU.
 // DecIfAbove0_Short, RandomIntInternal, the data_ov035_* files/tables/CLPS
 // block, gLevelEntryBand, gActorRng keep linker names. The three
-// g_profile_* descriptors live outside this TU. func_ov035_0211168c is the
+// g_profile_* descriptors live outside this TU. daObjCtMecha10_c_classInit_CT_MECHA12L is the
 // historical alias of classInit_CT_MECHA12L, not a function defined here.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */

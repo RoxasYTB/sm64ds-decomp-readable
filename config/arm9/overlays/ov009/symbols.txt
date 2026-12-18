@@ -81,11 +81,11 @@ sMainCastleLevelInfo kind:data(any) addr:0x02112bdc ambiguous
 data_ov009_02112bec kind:data(any) addr:0x02112bec ambiguous
 sObjMcMetalnetClps kind:data(any) addr:0x02112bf8
 data_ov009_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov009_02112c18 kind:data(any) addr:0x02112c18 ambiguous
+sMcDodaiClpsBlock kind:data(any) addr:0x02112c18 ambiguous
 sObjMcWaterClps kind:data(any) addr:0x02112c38
 data_ov009_02112c44 kind:data(any) addr:0x02112c44 ambiguous
 data_ov009_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov009_02112c58 kind:data(any) addr:0x02112c58 ambiguous
+sMcHazadClpsBlock kind:data(any) addr:0x02112c58 ambiguous
 data_ov009_02112c68 kind:data(any) addr:0x02112c68 ambiguous
 sMainCastleDoors kind:data(any) addr:0x02112c78
 data_ov009_02112c88 kind:data(any) addr:0x02112c88 ambiguous

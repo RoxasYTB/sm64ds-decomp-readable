@@ -1460,14 +1460,14 @@
       "evidence": "four animation handles"
     },
     {
-      "symbol": "data_ov080_0212767c",
+      "symbol": "sChoropuLeapCylinderHeights",
       "address": "0x0212767c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
       "evidence": "leap cylinder heights in whole units, 18 frames"
     },
     {
-      "symbol": "data_ov080_021276c4",
+      "symbol": "sChoropuEmergeCylinderHeights",
       "address": "0x021276c4",
       "size": "0x50",
       "binding": "STB_GLOBAL",

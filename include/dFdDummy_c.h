@@ -7,8 +7,8 @@
  *
  * BASE. dFdColor_c, confirmed by the RTTI edge (dFdDummy_c
  * arm9:0x0208ea0c -> dFdColor_c arm9:0x0208ea00) and independently by the
- * vtable: data_0208ea6c (10 slots, matching dFdColor_c's own 10) overrides
- * exactly slots 0, 1, 2, 3, 4 against data_0208eb2c (dFdColor_c's table);
+ * vtable: _ZTV10dFdDummy_c (10 slots, matching dFdColor_c's own 10) overrides
+ * exactly slots 0, 1, 2, 3, 4 against _ZTV10dFdColor_c (dFdColor_c's table);
  * slots 5..9 are still whatever dFdColor_c/dFdBrightness_c holds there.
  * SetBackwardTime/SetForwardTime (slots 3/4) each write the interp-speed
  * field and then make a genuinely virtual call through their own `this` to
@@ -25,7 +25,7 @@
  * inherited fields (speed, currInterp, dFdColor_c's own u16 at 0xc) but
  * touches nothing past offset 0xc. dScDSMT_c's own destructor
  * (func_ov007_020cc03c / _020cc084) calls this class's base-object
- * destructor (func_02017254) at the same offset.
+ * destructor (dFdDummy_c::~dFdDummy_c) at the same offset.
  *
  * SIZE 0x10 -- identical to dFdColor_c's own sizeof, i.e. zero added fields.
  * Two independent witnesses agree exactly:
@@ -35,12 +35,12 @@
  *     (fBase_c::operator new(0x64) in its factory), the embedded
  *     dFdDummy_c sub-object starts at 0x54, and 0x64 - 0x54 == 0x10.
  *
- * VTABLE. data_0208ea6c and `_ZTV10dFdDummy_c` are two symbol views of the same
+ * VTABLE. _ZTV10dFdDummy_c and `_ZTV10dFdDummy_c` are two symbol views of the same
  * ROM-proven address point. The destructor pair, AdvanceFade, SetBackwardTime
  * and SetForwardTime are now real C++ member definitions, so mwcc owns all five
  * mangled names and emits the vtable relocation used by D0/D1. Enrollment keeps
  * the licensed function contribution, and the exact `_ZTV10dFdDummy_c` alias
- * binds that relocation back to data_0208ea6c.
+ * binds that relocation back to _ZTV10dFdDummy_c.
  *
  * Dtor-pair slot index confirmed 0/1 (D1/D0), matching the dFader_c-family
  * convention (see dWipe_c.h), not Platform's 16/17.

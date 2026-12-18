@@ -73,7 +73,7 @@ struct daPgDfdr_c : dBgActor_c {
     int StateTurn();          /* ov027 */
     int InitStateTurn();      /* ov027 */
 
-    /* slot 31 (Kill) is NOT overridden: vtable word at data_ov027_02113a90
+    /* slot 31 (Kill) is NOT overridden: vtable word at _ZTV10daPgDfdr_c
        + 0x7c is 0x020ee55c, identical to dBgActor_c's own slot 31. */
 };
 

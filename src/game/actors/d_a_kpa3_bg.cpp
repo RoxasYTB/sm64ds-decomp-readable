@@ -52,16 +52,16 @@ extern Matrix4x3 gViewMtx;
 extern SharedFilePtr *const sKpa3BgModelFiles[];
 extern SharedFilePtr *const sKpa3BgCollisionFiles[];
 extern CLPS_Block *sKpa3BgClpsBlocks[];
-extern CLPS_Block data_ov008_021116c0;
-extern CLPS_Block data_ov008_02111700;
-extern CLPS_Block data_ov008_02111740;
-extern CLPS_Block data_ov008_02111640;
-extern CLPS_Block data_ov008_02111680;
-extern CLPS_Block data_ov008_021116e0;
-extern CLPS_Block data_ov008_02111720;
-extern CLPS_Block data_ov008_021116a0;
-extern CLPS_Block data_ov008_02111760;
-extern CLPS_Block data_ov008_02111660;
+extern CLPS_Block sKb3AClpsBlock;
+extern CLPS_Block sKb3BClpsBlock;
+extern CLPS_Block sKb3CClpsBlock;
+extern CLPS_Block sKb3DClpsBlock;
+extern CLPS_Block sKb3EClpsBlock;
+extern CLPS_Block sKb3FClpsBlock;
+extern CLPS_Block sKb3GClpsBlock;
+extern CLPS_Block sKb3HClpsBlock;
+extern CLPS_Block sKb3IClpsBlock;
+extern CLPS_Block sKb3JClpsBlock;
 extern int gLoadTexturesOnRegister;
 
 typedef void (daKpa3Bg_c::*Handler)();
@@ -318,7 +318,7 @@ HandlerEntry sKpa3BgStates[3] = {
 /* One row per mVariant: the CLPS block of the course overlay that spawns
  * this platform. The block itself is shared with that course. */
 CLPS_Block *sKpa3BgClpsBlocks[10] = {
-    &data_ov008_021116c0, &data_ov008_02111700, &data_ov008_02111740, &data_ov008_02111640,
-    &data_ov008_02111680, &data_ov008_021116e0, &data_ov008_02111720, &data_ov008_021116a0,
-    &data_ov008_02111760, &data_ov008_02111660,
+    &sKb3AClpsBlock, &sKb3BClpsBlock, &sKb3CClpsBlock, &sKb3DClpsBlock,
+    &sKb3EClpsBlock, &sKb3FClpsBlock, &sKb3GClpsBlock, &sKb3HClpsBlock,
+    &sKb3IClpsBlock, &sKb3JClpsBlock,
 };

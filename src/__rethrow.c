@@ -3,7 +3,7 @@
 // symbol table carries __rethrow and the source never names it. The ROM's own rethrow
 // calls land here (notes/mwccarm-codegen.md 9a), and src/system/runtime/cxx/DestroyArrayElements.cpp,
 // src/lib/runtime/__cxa_vec_ctor.cpp and src/lib/runtime/__cxa_vec_new.cpp all branch to this address.
-// Was named for the old symbol func_020717c0. The file follows the symbol, the same
+// Was named for the old symbol __rethrow. The file follows the symbol, the same
 // move __end__catch needed: tools/srcpath.py keys a source to its file stem, so under
 // the old stem config declared a function that no source resolved to,
 // and tools/nearmiss_db.py resync-names would have relabelled the stored row to

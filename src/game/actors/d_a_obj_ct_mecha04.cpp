@@ -51,11 +51,11 @@ enum {
 /* One 2-row {model, collision, clps} table indexed by mVariant; the three
  * sCtMecha04*Column symbols name row 0's fields, so each column's decl strides by
  * the row size. */
-extern BTA_File data_ov056_0211208c;
-extern BTA_File data_ov056_021120a4;
+extern BTA_File sCtMecha04LTextureAnimation;
+extern BTA_File sCtMecha04STextureAnimation;
 BTA_File *sCtMecha04TextureAnimationFiles[2] = {
-    &data_ov056_0211208c,
-    &data_ov056_021120a4,
+    &sCtMecha04LTextureAnimation,
+    &sCtMecha04STextureAnimation,
 };
 extern SharedFilePtr *sCtMecha04ModelColumn[][3];
 extern SharedFilePtr *sCtMecha04CollisionColumn[][3];

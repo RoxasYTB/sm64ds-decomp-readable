@@ -8,7 +8,7 @@ extern "C" {
 
 extern unsigned char gAsyncJobRunning;
 extern void *gAsyncJobStack;
-extern OSThread data_0209d5b8;
+extern OSThread gAsyncJobThread;
 
 int AsyncJob_Start(AsyncJobCallback callback, int argument, int priority, void *stackBase,
                   int stackSize) {
@@ -26,10 +26,10 @@ int AsyncJob_Start(AsyncJobCallback callback, int argument, int priority, void *
         gAsyncJobStack = stack;
     }
     /* The job's int argument goes to the SDK as a pointer. */
-    OS_CreateThread(&data_0209d5b8, (void (*)(void *))callback, (void *)argument,
+    OS_CreateThread(&gAsyncJobThread, (void (*)(void *))callback, (void *)argument,
                     (u8 *)stack + size, size, priority);
-    OS_SetThreadStackWarningOffset(&data_0209d5b8, 0x400);
-    OS_WakeupThreadDirect(&data_0209d5b8);
+    OS_SetThreadStackWarningOffset(&gAsyncJobThread, 0x400);
+    OS_WakeupThreadDirect(&gAsyncJobThread);
     return 0;
 }
 }

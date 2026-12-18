@@ -59,7 +59,7 @@ extern BTA_File sCaveArea5TexAnim;
 extern const BTAMaterialRecord sCaveArea5TexAnimMaterials[1];
 extern CLPS_Block sObjCvNewsLiftClps0;
 extern CLPS_Block sObjCvNewsLiftClps1;
-extern CLPS_Block data_ov021_02113aa0;
+extern CLPS_Block sCvUdLiftClpsBlock;
 extern StandardEntry sCaveArea5Star2Objects[2];
 extern StandardEntry sCaveArea5Star3Objects[2];
 extern StandardEntry sCaveArea5Star4Objects[2];
@@ -254,7 +254,7 @@ CLPS_Block sObjCvNewsLiftClps1 = {
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov021_02113aa0 = {
+CLPS_Block sCvUdLiftClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

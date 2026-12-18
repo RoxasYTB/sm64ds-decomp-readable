@@ -120,12 +120,12 @@ extern ClsnFile gObjUpdnliftCollisionFile;
 extern ModelFile gHsUpdownLiftModelFile;
 extern ClsnFile gHsUpdownLiftCollisionFile;
 extern CLPS_Block gRotateUpdownLiftClps;
-extern CLPS_Block data_ov008_02111244;
+extern CLPS_Block sHsUpdownLiftClpsBlock;
 
 UpdownFileRow sRotateUpdownLiftFiles[3] = {
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
-    {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &data_ov008_02111244},
+    {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &sHsUpdownLiftClpsBlock},
 };
 
 /* Node 5's Y of each path is the watcher's spawn height. */

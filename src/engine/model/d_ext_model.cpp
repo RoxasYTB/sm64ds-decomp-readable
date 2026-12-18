@@ -78,7 +78,7 @@ extern "C" void Deallocate(void *ptr);
 /* local extern: no header declares it; CleanCommonModelDataArr clears it.
    int, not void *: the other readers declare int, and the store of 0 is
    the same word. */
-extern int data_0209cef0;
+extern int gStageResourcesReady;
 u32 TrimModelFile(void *ptr);
 /* int frame: a short parameter sign-extends PoseBoneFromOtherAnim and that function
    no longer reproduces. C linkage matches Model4.cpp. */
@@ -95,7 +95,7 @@ void Model_SetBlendBuffer(int *data, int buf);
 /* local extern: dExtShadowModel_c's live list head, and the flag RenderAll
    sets once it has drawn the list (InitModel stops linking until CleanAll) */
 /* sShadowModelList is defined with the common-model pool below.
-   sShadowModelsRendered stays extern: the shared word data_0209cef0 sits
+   sShadowModelsRendered stays extern: the shared word gStageResourcesReady sits
    between it and the pool, so one .bss claim cannot cover both. */
 extern u8 sShadowModelsRendered;
 /* The two shadow model files live in the shared overlay-0/1 region: arm9's own
@@ -250,7 +250,7 @@ extern "C" void CleanCommonModelDataArr(void) {
     }
 
     sNumCommonModelData = 0;
-    data_0209cef0 = 0;
+    gStageResourcesReady = 0;
 }
 
 /* One definition emits C1 and C2: the base-chain call to dExtModel_c::C2, the

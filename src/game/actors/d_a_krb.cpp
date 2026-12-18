@@ -1493,7 +1493,7 @@ int daKrb_c::Render()
 
 /* Per-frame update; always returns 1.
  *
- * In order: func_ov084_02129864 (claim the star slot) and UpdateChaseRadius
+ * In order: daKrb_c::TrackSilverStar (claim the star slot) and UpdateChaseRadius
  * (chase radius and unstick timer). GetCapState 0 ends the frame; 1 sets
  * mFlags bit 0x10000000 and poofs. A Goomba that is not a king minion,
  * tumbling, held by Yoshi or dying, and more than 1500.0 from the player, is

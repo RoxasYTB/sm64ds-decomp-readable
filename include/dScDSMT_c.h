@@ -31,8 +31,8 @@
  * the two members: mGraphCallback at 0x50 gets its base-then-derived vptr
  * pair (_ZTVN8dGraph_c10callback_cE, then _ZTVN9dScDSMT_c15graphCallback_cE)
  * inline, and fader at 0x54 gets a call to _ZN10dFdDummy_cC1Ev. The
- * destructor (func_ov007_020cc028 / _020cc070) tears down the same range
- * with func_02017254(t + 0x54) before calling fBase_c's D2.
+ * destructor (dScDSMT_c::~dScDSMT_c / _020cc070) tears down the same range
+ * with dFdDummy_c::~dFdDummy_c(t + 0x54) before calling fBase_c's D2.
  *
  * That range (0x50..0x64, the entire 0x14 bytes dScDSMT_c adds over
  * dScene_c's own 0x50) opens with the nested RTTI class the ROM's type

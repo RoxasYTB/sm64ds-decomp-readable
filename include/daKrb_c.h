@@ -214,7 +214,7 @@ struct daKrb_c : dCapEnemy_c {
     };
 
     /* mCoinType (dEnemyBase_c) is the kind of coin SpawnCoin drops: its value
-       minus one indexes the u16 table at data_ov002_020ff014 = {288 COIN,
+       minus one indexes the u16 table at sEnemyCoinActorIds = {288 COIN,
        289 RED_COIN, 290 BLUE_COIN}. 0 drops nothing. */
     enum CoinKind {
         COIN_NONE = 0,

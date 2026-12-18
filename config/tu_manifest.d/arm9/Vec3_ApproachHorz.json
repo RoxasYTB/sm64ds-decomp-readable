@@ -9,7 +9,7 @@
     "ApproachLinear(Vector3&, const Vector3&, Fix12i) at 0x0203b89c joins Vec3_ApproachHorz. The scalar ApproachLinear overloads are a different run.",
     "TOP EDGE: Vec3_HorzAngle ends at 0x0203b7dc and is the previous file.",
     "BOTTOM EDGE: RandomIntInternal begins at 0x0203b990 and is the next file. Short2::SetDiff (0x0203b958) and ~Short2() (0x0203b98c) are this TU's: the statics' registration is the first user of ~Short2(), so the destructor is the first function emitted and the last in ROM order.",
-    "INIT: __sinit_02075054 (0x02075054..0x020750b4) stores two short pairs, data_020a0dbc = (0, 0) then data_020a0db8 = (1, 1), and registers ~Short2() (0x0203b98c, this TU's own destructor) for each. This is the last arm9 C++ TU before that destructor, and it had no initializer. The trampoline scenes read data_020a0dbc as their touch origin."
+    "INIT: __sinit_02075054 (0x02075054..0x020750b4) stores two short pairs, gShort2Zero = (0, 0) then gShort2One = (1, 1), and registers ~Short2() (0x0203b98c, this TU's own destructor) for each. This is the last arm9 C++ TU before that destructor, and it had no initializer. The trampoline scenes read gShort2Zero as their touch origin."
   ],
   "sections": [
     {
@@ -66,14 +66,14 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_020a0db8",
+      "symbol": "gShort2One",
       "address": "0x020a0db8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "file-scope Short2 (1, 1). Retail __sinit_02075054 stores both halves and passes this address to the second __register_global_object."
     },
     {
-      "symbol": "data_020a0dbc",
+      "symbol": "gShort2Zero",
       "address": "0x020a0dbc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -84,14 +84,14 @@
       "address": "0x020a0dc0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for data_020a0dbc. mwcc emits @21, which is renamed to the unused same-length @20."
+      "evidence": "destructor-registration node for gShort2Zero. mwcc emits @21, which is renamed to the unused same-length @20."
     },
     {
       "symbol": "@19",
       "address": "0x020a0dcc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node for data_020a0db8. mwcc emits @22, which ov002 already defines, so it is renamed to the unused same-length @19. The next symbol is gTouchPoint."
+      "evidence": "destructor-registration node for gShort2One. mwcc emits @22, which ov002 already defines, so it is renamed to the unused same-length @19. The next symbol is gTouchPoint."
     }
   ],
   "init": [
@@ -152,7 +152,7 @@
     {
       "from": "@55",
       "to": "@20",
-      "evidence": "mwcc numbers data_020a0dbc's node @21, a name ov002 also defines (0x02109740). @20 is unused in every symbols.txt and the same length. @18 is the RNG fold's node. Re-keyed from @21 to @55 when the TU dropped its local POD Vector3 for types.h's and took its declarations from math/CalcLib.h (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "mwcc numbers gShort2Zero's node @21, a name ov002 also defines (0x02109740). @20 is unused in every symbols.txt and the same length. @18 is the RNG fold's node. Re-keyed from @21 to @55 when the TU dropped its local POD Vector3 for types.h's and took its declarations from math/CalcLib.h (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@56",
@@ -186,7 +186,7 @@
       "source": "0x020750a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020a0dbc",
+      "symbol": "gShort2Zero",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020a0dbc"
@@ -216,7 +216,7 @@
       "source": "0x020750ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020a0db8",
+      "symbol": "gShort2One",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020a0db8"
@@ -244,7 +244,7 @@
   ],
   "notes": [
     "Vec3_ApproachHorz matched as extern \"C\" inside this C++ file. ApproachLinear is a real C++ definition; its step is a scalar Fix12i (mangled i), not Fix12<int> (notes/mwccarm-codegen.md 6az).",
-    "Static initializer folded: data_020a0dbc (0, 0) and data_020a0db8 (1, 1) are file-scope Short2 values (include/Short2.h). mwcc emits __sinit_Vec3_ApproachHorz.cpp. ~Short2() is the empty inline destructor, emitted here at 0x0203b98c as _ZN6Short2D1Ev (formerly NoOpDestructor; dMgPsOpt_c's PsOptHalfSize and dScEntry_c's EntryPair, same {short, short} shape with a declared-only destructor, alias this body). Short2::SetDiff (formerly func_0203b958) joins the TU. The nodes move from @21 and @22 to @20 and @19."
+    "Static initializer folded: gShort2Zero (0, 0) and gShort2One (1, 1) are file-scope Short2 values (include/Short2.h). mwcc emits __sinit_Vec3_ApproachHorz.cpp. ~Short2() is the empty inline destructor, emitted here at 0x0203b98c as _ZN6Short2D1Ev (formerly NoOpDestructor; dMgPsOpt_c's PsOptHalfSize and dScEntry_c's EntryPair, same {short, short} shape with a declared-only destructor, alias this body). Short2::SetDiff (formerly func_0203b958) joins the TU. The nodes move from @21 and @22 to @20 and @19."
   ],
   "production_mode": "intact-object",
   "verification": {

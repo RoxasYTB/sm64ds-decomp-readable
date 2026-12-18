@@ -51,9 +51,9 @@ struct daSCoin_c : dActor_c {
 
     /* Readable inferred names, not ROM-authenticated original spellings.
      * Address evidence is recorded in symbols/actor_renames.tsv. */
-    void Collect();      /* was func_ov002_020f0438 */
-    void LinkToBlock();  /* was func_ov002_020f051c */
-    void SpawnStar();    /* was func_ov002_020f05f4 */
+    void Collect();      /* was daSCoin_c::Collect */
+    void LinkToBlock();  /* was daSCoin_c::LinkToBlock */
+    void SpawnStar();    /* was daSCoin_c::SpawnStar */
 };
 
 typedef char daSCoin_c_size_must_be_0x114[sizeof(daSCoin_c) == 0x114 ? 1 : -1];

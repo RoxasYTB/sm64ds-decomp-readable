@@ -9,9 +9,9 @@
  * the object is exactly a dFader_c with a different vtable.
  *
  * It is the only concrete implementation in the family: its vtable at
- * data_0208eacc fills all eight of the slots dFader_c leaves null, and both
- * data_0208eb2c (dFdColor_c's) and _ZTV9dFdWipe_c still point at these functions
- * for everything except AdvanceFade. `data_0208eacc` is the ROM-proven address
+ * _ZTV15dFdBrightness_c fills all eight of the slots dFader_c leaves null, and both
+ * _ZTV10dFdColor_c (dFdColor_c's) and _ZTV9dFdWipe_c still point at these functions
+ * for everything except AdvanceFade. `_ZTV15dFdBrightness_c` is the ROM-proven address
  * point of `_ZTV15dFdBrightness_c`, and the ROM's own RTTI record
  * (_ZTS15dFdBrightness_c) uses the same name.
  *

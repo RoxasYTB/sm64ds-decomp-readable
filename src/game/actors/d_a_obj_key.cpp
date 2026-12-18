@@ -177,7 +177,7 @@ extern Vector3 sKeyStarColliderOffset;
 extern VecFx32 sKeyColliderOffset;
 /* The power-star model file (0x8015). d_a_star.cpp defines it. */
 extern ModelFile gPowerStarModelFile;
-extern int data_0209cef0;
+extern int gStageResourcesReady;
 /* The collect animations, by mAnimID. */
 extern AnimFile *const sKeyAnimationFiles[];
 /* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
@@ -872,7 +872,7 @@ int daObjKey_c::InitResources()
     mAnimID = 0;
     mPlayer = 0;
     mParticleID[0] = mParticleID[1] = mParticleID[2] = 0;
-    if (data_0209cef0 == 0)
+    if (gStageResourcesReady == 0)
         Event::ClearBit(EVENT_KEY);
     return 1;
 }

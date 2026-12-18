@@ -132,7 +132,7 @@ unsigned int Sound_PlayBank3_2D(unsigned int a);
 extern dCamera_c *gCamera;
 extern void Sound_SetRange0(void);
 extern const s16 sKeyBooTalkMessages[4] = {223, 224, 225, 226};
-extern int data_ov008_02111b6c;
+extern int gMirrorLuigiFade;
 extern const s16 sKeyBooIntroMessages[4] = {219, 220, 221, 222};
 extern const s16 sKeyBooIntroMessagesAlt[4] = {235, 220, 221, 222};
 extern const s16 sKeyBooTurnSpeedByHitPoints[4] = {0x380, 0x240, 0x180, 0x0};
@@ -1066,7 +1066,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         return;
     case 5: {
         int v0;
-        if (data_ov008_02111b6c == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
+        if (gMirrorLuigiFade == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
             v0 = 1;
         } else {
             v0 = 0;

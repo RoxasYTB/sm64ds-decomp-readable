@@ -191,8 +191,8 @@ struct dBgCh_Actr : dBgCh {
     /* Both forward mSphereClsn's own accessor, which returns the dBgPi hit
        record, so they return it typed too. The return type is not in the
        mangled name and a pointer return is the same `bx lr` either way. */
-    dBgPi *GetFloorResult() const; /* func_02037938(&mSphereClsn) -- mClsnResult1 */
-    dBgPi *GetWallResult() const;  /* func_020378dc(&mSphereClsn) -- mClsnResult2 */
+    dBgPi *GetFloorResult() const; /* dBgCh_SphCrr::GetFloorResult(&mSphereClsn) -- mClsnResult1 */
+    dBgPi *GetWallResult() const;  /* dBgCh_SphCrr::GetWallResult(&mSphereClsn) -- mClsnResult2 */
     s32 TouchesWater() const;      /* SurfaceInfo flag 0x20 on mSphereClsn.surface */
     /* Snap the actor onto a nearby dBgCh_Gnd surface. */
     void SnapToGroundOnLanding();

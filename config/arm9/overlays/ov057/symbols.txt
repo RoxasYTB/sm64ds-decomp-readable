@@ -28,12 +28,12 @@ sExWarioEntrances kind:data(any) addr:0x021114f8
 sExWarioArea0TexAnim kind:data(any) addr:0x02111508
 data_ov057_0211150c kind:data(any) addr:0x0211150c ambiguous
 sExWarioLevelInfo kind:data(any) addr:0x02111520 ambiguous
-data_ov057_0211153c kind:data(any) addr:0x0211153c ambiguous
+sEwbIceAClpsBlock kind:data(any) addr:0x0211153c ambiguous
 data_ov057_02111548 kind:data(any) addr:0x02111548 ambiguous
-data_ov057_0211155c kind:data(any) addr:0x0211155c ambiguous
+sEwbIceBClpsBlock kind:data(any) addr:0x0211155c ambiguous
 data_ov057_02111560 kind:data(any) addr:0x02111560 ambiguous
 sExWarioClps kind:data(any) addr:0x0211157c
-data_ov057_0211159c kind:data(any) addr:0x0211159c ambiguous
+sEwbIceCClpsBlock kind:data(any) addr:0x0211159c ambiguous
 sExWarioObjSubTables kind:data(any) addr:0x021115bc
 data_ov057_021115e0 kind:data(any) addr:0x021115e0 ambiguous
 data_ov057_021115e4 kind:data(any) addr:0x021115e4 ambiguous

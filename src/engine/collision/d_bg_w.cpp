@@ -20,7 +20,7 @@ extern "C" {
 
 /* The default CLPS entry (gDefaultClps, 8 bytes) precedes the enabled
    colliders, one slot per dBgW instance (dBgW.h). The linker defines
-   data_020a0c80, inside this object's .bss run. */
+   gActiveMeshColliders, inside this object's .bss run. */
 u8 gDefaultClps[0x68];
 }
 extern int SurfaceInfo_TestFlag0x20(int *clpsWords);

@@ -60,7 +60,7 @@ Matrix4x3 sFlowerFaceInitialMatrix = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
 /* The scene-shared start position and rotation of the dealer and the walker. */
 extern Vector3 gZeroVector3;
-extern Vector3_16 data_020a0edc;
+extern Vector3_16 gZeroRotation;
 /* Per-record constants and tables in arm9. */
 extern Vector3 sPetalUpAxis;
 /* 20.12 point the paused walker aims at. */
@@ -908,9 +908,9 @@ int Dealer::Load() {
     mPos.x = gZeroVector3.x;
     mPos.y = gZeroVector3.y;
     mPos.z = gZeroVector3.z;
-    mRot[0] = data_020a0edc.x;
-    mRot[1] = data_020a0edc.y;
-    mRot[2] = data_020a0edc.z;
+    mRot[0] = gZeroRotation.x;
+    mRot[1] = gZeroRotation.y;
+    mRot[2] = gZeroRotation.z;
     mDealCounter = 0;
     mModel.HideMaterial(1, 0);
     PlayIdle();
@@ -1314,9 +1314,9 @@ void MascotWalker::Load() {
     mPos.x = gZeroVector3.x;
     mPos.y = gZeroVector3.y;
     mPos.z = gZeroVector3.z;
-    mAngleX = data_020a0edc.x;
-    mAngleY = data_020a0edc.y;
-    mAngleZ = data_020a0edc.z;
+    mAngleX = gZeroRotation.x;
+    mAngleY = gZeroRotation.y;
+    mAngleZ = gZeroRotation.z;
     StartNextPath();
 }
 

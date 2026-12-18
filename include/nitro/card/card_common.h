@@ -45,7 +45,7 @@ typedef void (*MIDmaCallback)(void *);
 #define CARD_REQ_PROGRAM_BACKUP 8
 #define CARD_REQ_VERIFY_BACKUP 9
 
-/* NitroSDK CARDiCommandArg (cardi_arg, data_020a8160), this SDK's layout:
+/* NitroSDK CARDiCommandArg (cardi_arg, cardi_arg), this SDK's layout:
  * the request block ARM7 reads and answers in. pret's revision appends the
  * backup device's spec. */
 typedef struct CARDiCommandArg {
@@ -62,7 +62,7 @@ struct CARDiCommon;
 /* A card-thread task: CARDi_SetTask hands it cardi_common. */
 typedef void (*CARDiTask)(struct CARDiCommon *);
 
-/* NitroSDK CARDiCommon (cardi_common, data_020a8180), this SDK's layout.
+/* NitroSDK CARDiCommon (cardi_common, cardi_common), this SDK's layout.
  * pret's revision adds request-type, retry and mode fields. The card
  * thread's 0x400-byte stack follows it. */
 typedef struct CARDiCommon {

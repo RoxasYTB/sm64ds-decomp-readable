@@ -26,7 +26,7 @@
  *   the callback table are arm9 Sound:: starters, not daSoundObj_c
  *   members, and the sinit fills the table as non-polymorphic {ptr,0}
  *   pairs, so the owner cannot be the polymorphic leaf.
- * Leftover: SoundObj_PlayRowSound/func_ov002_020f93a8 keep their linker names; the
+ * Leftover: SoundObj_PlayRowSound/SoundObj_PlayRowSoundLooped keep their linker names; the
  *   cartridge spells no member for them and both are table entries.
  * Leftover: the file-level #pragma opt_loop_invariants off is
  *   load-bearing for the FindWithActorID loop (dropping it un-matches

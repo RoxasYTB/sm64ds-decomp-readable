@@ -7,7 +7,7 @@
 
 /* StartMenu's second argument: dScDSMT_c's byte-packed
  * download-play table (gDsmtBootArgs). dScDSMT_c fills it before the menu
- * starts (func_ov007_020cc168, one save slot at a time) and reads bootFlags
+ * starts (DSMT_UpdateBootArgs, one save slot at a time) and reads bootFlags
  * back when it ends. */
 typedef struct Ov007BootArgs {
     /* 0x00: bit 0 picks the first figure, bits 1-2 and 3-4 the two stroke
@@ -16,7 +16,7 @@ typedef struct Ov007BootArgs {
     /* 0x04: dScDSMT_c::InitResources stores 1 here (when gSoftResetPending is
      * set), CleanupResources 2 */
     int status;
-    /* 0x08: the sound-mode option, 0..2; func_ov007_020cc168 maps
+    /* 0x08: the sound-mode option, 0..2; DSMT_UpdateBootArgs maps
      * GetSoundMode 0/1/2 to 1/2/0, Settings_StepSoundMode steps it and
      * DrawSoundAndBacklightText shows its message */
     u8 soundModeItem;
@@ -26,7 +26,7 @@ typedef struct Ov007BootArgs {
     char pad_0a;
     u8 fileUsed[3]; /* 0x0b: per save file, flags1 bit 0 */
     /* 0x0e: per save file, the highest unlocked character (of 0..2) + 1, 0
-     * when none is; func_ov007_020cc168's name */
+     * when none is; DSMT_UpdateBootArgs's name */
     u8 highestUnlockedPlusOne[3];
     /* 0x11: per save file and course, the displayed star count less star 0 */
     u8 otherStars[3][15];
@@ -57,7 +57,7 @@ typedef struct Ov007Settings {
      * (FileSelect_CountStars) */
     s16 starCounts[3];
     char pad_0a[0x2d];
-    /* 0x37 / 0x38: 1 when the owner's dispatcher (func_ov007_020cc600)
+    /* 0x37 / 0x38: 1 when the owner's dispatcher (DSMT_MenuCallback)
      * failed to read the save files (command 0x14) / the minigame data
      * (0x15), as Title_Enter stores them */
     u8 filesFailed;

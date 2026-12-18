@@ -6,7 +6,7 @@
  * spelling are Tier B reconstructions -- evidence-bounded proposals, not
  * recovered SM64DS symbols. Exact original spellings are not preserved.
  *
- *   dScMB_c -- dScMB_c_classInit (was func_020352b4), g_profile_MULTIBOOT (was data_0209435c)
+ *   dScMB_c -- dScMB_c_classInit, g_profile_MULTIBOOT
  */
 #include "dScene_c.h"
 #include "dFdColor_c.h"
@@ -32,12 +32,12 @@
  * spawn-flag bits at fBase_c's own 0x13, then placement-constructs a
  * dFdColor_c member at 0x50 (writes the dFader_c -> dFdBrightness_c ->
  * dFdColor_c vtable chain and dFdColor_c's own fields, touching nothing
- * past 0x60). dScMB_c::~dScMB_c (func_02034a78/func_02034ac0) destroys the
+ * past 0x60). dScMB_c::~dScMB_c destroys the
  * same dFdColor_c member before calling fBase_c's own D2 -- the standard
  * "most-derived vptr write, member dtor, base-subobject vptr writes, lowest
  * base dtor" sequence.
  *
- * InitResources (func_0203506c) separately registers a GLOBAL
+ * dScMB_c::InitResources separately registers a GLOBAL
  * dScMB_c::graphCallback_c object (sMBGraphCallback, set up by
  * sMBGraphCallback.Init(this)) with `this` as its context --
  * NOT an embedded member of dScMB_c. That callback's layout is declared

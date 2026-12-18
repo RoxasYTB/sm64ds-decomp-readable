@@ -4,7 +4,7 @@
 /* The FS library's ROM-archive statics and entry points, as NitroSDK's
  * private libraries/fs/include/rom.h declares them: fs_rom.c (FS_Rom.cpp)
  * defines them, and fs_overlay.c (FS_Overlay.c) and the game's copy of the
- * overlay loader (func_02018c00.c) read them. */
+ * overlay loader (myFS_LoadOverlayInfo.c) read them. */
 
 #include "types.h"
 #include "nitro/card/card_rom.h"

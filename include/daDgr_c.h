@@ -25,10 +25,10 @@
  * stores `_ZTV7daDgr_c`. No dedicated `daDgr_c()` body exists in the ROM.
  *
  * MEMBERS. dBgActor_c ends at 0x320; daDgr_c adds 0x14 more bytes and destructs
- * none of them (func_ov025_021111a0 tears down only dBgActor_c's own dExtSimpleModel_c and
+ * none of them (daDgr_c::~daDgr_c tears down only dBgActor_c's own dExtSimpleModel_c and
  * dBgW_KcMbg, then chains to dActor_c -- nothing at 0x320 or later).
  * That means everything from 0x320 to 0x334 is POD, read from InitResources
- * (func_ov025_021117dc) and Behavior (func_ov025_021113f0):
+ * (daDgr_c::InitResources) and daDgr_c::Behavior:
  *
  *   0x320  mBasePosY       -- InitResources copies mPos.y (dActor_c +0x60) here;
  *                              Behavior reads it back as the resting height a
@@ -56,9 +56,9 @@
  * notes/bgobject-provenance.md.
  *
  * SM64DS RTTI names the implementation daDgr_c. The reconstructed factory
- * daDgr_c_classInit (historical alias func_ov025_02111898) installs this class's
+ * daDgr_c_classInit installs this class's
  * cartridge vtable; the reconstructed profile global g_profile_DONGURU
- * (historical alias data_ov025_0211373c) is its registry descriptor.
+ * (historical alias g_profile_DONGURU) is its registry descriptor.
  */
 
 struct daDgr_c : dBgActor_c {
@@ -108,7 +108,7 @@ struct daDgr_c : dBgActor_c {
     void UpdateClsnMatrix();
     void UpdateModelMatrix();
 
-    /* slot 31 (Kill) is NOT overridden: the vtable word at data_ov025_02113760
+    /* slot 31 (Kill) is NOT overridden: the vtable word at _ZTV7daDgr_c
        + 0x7c is 0x020ee55c, identical to dBgActor_c's own slot 31 -- confirmed
        by reloc, not assumed. */
 };

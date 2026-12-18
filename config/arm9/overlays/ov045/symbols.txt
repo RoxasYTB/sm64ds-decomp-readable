@@ -86,15 +86,15 @@ sObjKm2GuraClps kind:data(any) addr:0x021124f0
 data_ov045_021124f8 kind:data(any) addr:0x021124f8 ambiguous
 data_ov045_021124fc kind:data(any) addr:0x021124fc ambiguous
 sObjKm2AmiBouClps kind:data(any) addr:0x02112510
-data_ov045_02112530 kind:data(any) addr:0x02112530 ambiguous
+sKm2Rift01ClpsBlock kind:data(any) addr:0x02112530 ambiguous
 sObjKm2UkishimaClps kind:data(any) addr:0x02112550
-data_ov045_02112570 kind:data(any) addr:0x02112570 ambiguous
-data_ov045_02112590 kind:data(any) addr:0x02112590 ambiguous
+sKm2YokoshisoClpsBlock kind:data(any) addr:0x02112570 ambiguous
+sKm2Rift02ClpsBlock kind:data(any) addr:0x02112590 ambiguous
 sObjKm2NobiruClps kind:data(any) addr:0x021125b0
 data_ov045_021125cc kind:data(any) addr:0x021125cc ambiguous
 sObjKm2AgaruClps kind:data(any) addr:0x021125d0
 sObjKm2FallBlockClps kind:data(any) addr:0x021125f0
-data_ov045_02112610 kind:data(any) addr:0x02112610 ambiguous
+sKm2SusumuClpsBlock kind:data(any) addr:0x02112610 ambiguous
 sKoopa2MapViews kind:data(any) addr:0x02112630
 sKoopa2MapObjSubTables kind:data(any) addr:0x0211265c
 sKoopa2MapPathNodes kind:data(any) addr:0x02112694

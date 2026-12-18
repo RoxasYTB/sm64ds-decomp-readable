@@ -7,8 +7,8 @@
    is coined (Vector2's pattern); the ROM records none.
 
    WHERE IT SHOWS. src/Vec3_ApproachHorz.cpp is the one translation unit that
-   builds Short2 objects: it owns the two statics data_020a0dbc = (0, 0) (the
-   trampoline scenes' touch origin) and data_020a0db8 = (1, 1), the
+   builds Short2 objects: it owns the two statics gShort2Zero = (0, 0) (the
+   trampoline scenes' touch origin) and gShort2One = (1, 1), the
    initializer that registers ~Short2() for each with __register_global_object,
    and the destructor itself, 0x0203b98c, emitted ahead of everything else the
    TU defines because the statics are its first use. SetDiff is

@@ -101,9 +101,9 @@ sObjKiFuneClps1 kind:data(any) addr:0x02113c4c
 sObjKiFuneClps0 kind:data(any) addr:0x02113c6c
 sKaizokuIrieArea0Star2Objects kind:data(any) addr:0x02113c8c
 sObjKiHasiraClps kind:data(any) addr:0x02113cac
-data_ov016_02113ccc kind:data(any) addr:0x02113ccc ambiguous
+sKiIwaClpsBlock kind:data(any) addr:0x02113ccc ambiguous
 data_ov016_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
-data_ov016_02113cec kind:data(any) addr:0x02113cec ambiguous
+sKiHasiraDaiClpsBlock kind:data(any) addr:0x02113cec ambiguous
 data_ov016_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
 sKaizokuIrieEntrances kind:data(any) addr:0x02113d0c
 data_ov016_02113d30 kind:data(any) addr:0x02113d30 ambiguous

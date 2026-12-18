@@ -47,9 +47,9 @@ data_ov043_02111b88 kind:data(any) addr:0x02111b88 ambiguous
 sKm1Dorifu2Clps kind:data(any) addr:0x02111ba0
 sObjKm1KurumajikuClps kind:data(any) addr:0x02111bc0
 data_ov043_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
-data_ov043_02111be0 kind:data(any) addr:0x02111be0 ambiguous
+sKm1DeruClpsBlock kind:data(any) addr:0x02111be0 ambiguous
 sObjKm1UkishimaClps kind:data(any) addr:0x02111c00
-data_ov043_02111c20 kind:data(any) addr:0x02111c20 ambiguous
+sKm1ShisoClpsBlock kind:data(any) addr:0x02111c20 ambiguous
 sKm1Dorifu0Clps kind:data(any) addr:0x02111c40
 data_ov043_02111c54 kind:data(any) addr:0x02111c54 ambiguous
 sKm1Dorifu4Clps kind:data(any) addr:0x02111c60

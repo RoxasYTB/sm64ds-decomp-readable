@@ -215,7 +215,7 @@ void TitlePrintString(signed char *s, int row, int col) {
 /* Reconstructed source-style name: SM64DS proves dScTitle_c through RTTI,
  * allocation size, vtable identity, and the TITLE registry profile; later
  * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: func_ov003_020adc10.
+ * Historical alias: dScTitle_c_classInit.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * loads 0x54 -- the class's own size -- into fBase_c::operator

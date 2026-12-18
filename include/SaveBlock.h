@@ -36,7 +36,7 @@ struct FileSaveData {
     s32 flags2;
     /* 0x00c -- one bit per minigame rabbit caught, bit (rabbit << 2) | b.
        daMip_c tests it with IsRabbitCaught(mRabbitId, player->param1), where
-       b < 0 asks for all four; func_02013868 sets it and unlocks the minigame
+       b < 0 asks for all four; CollectMinigameKey sets it and unlocks the minigame
        bit of the same index in MinigameSaveData. ReadFileData ANDs it with
        that unlock word when a file is loaded. */
     u32 minigameRabbits;
@@ -75,7 +75,7 @@ enum FileSaveFlags2 {
 struct MinigameSaveData {
     u32 magic5000; /* 0x00 (block 0x44) -- "5000", written by SetDefaultValuesMg */
     /* 0x04 (block 0x48) -- unlocked minigames, one bit each in bits 0..0x1b
-       (func_0201361c). Bit 31 is not a minigame: dScMiniGm_c's init
+       (UnlockMinigame). Bit 31 is not a minigame: dScMiniGm_c's init
        (d_s_mini_gm.cpp) sets it once it has written the default records. */
     u32 unlocked;
     u32 seenLo; /* 0x08 (block 0x4c) -- menu "seen" bits for minigames 0..0x1b */
@@ -85,7 +85,7 @@ struct MinigameSaveData {
 typedef char MinigameSaveData_size_must_be_0x2e4[sizeof(MinigameSaveData) == 0x2e4 ? 1 : -1];
 
 /* The live save block: the current file, the minigame block and
-   the active-file byte; func_02013e64 clears all 0x32c bytes. */
+   the active-file byte; ClearSaveBlock clears all 0x32c bytes. */
 struct SaveBlock {
     FileSaveData file;   /* 0x000 */
     MinigameSaveData mg; /* 0x044 */

@@ -2228,11 +2228,11 @@ dScEntry_c::icon_c::icon_c() {}
  * Five languages, so each pointer or id row is five words. The animation
  * pairs are the {frames, count} records Init copies. Definition order
  * inside one section is address order: equal sizes keep source order. */
-extern OamAttr data_02098be8[];
-extern OamAttr data_02098c98[];
-extern OamAttr data_02098dd8[];
-extern OamAttr data_02098ef8[];
-extern OamAttr data_020990f8[];
+extern OamAttr sRecruitTextSpritesEn[];
+extern OamAttr sRecruitTextSpritesFr[];
+extern OamAttr sRecruitTextSpritesDe[];
+extern OamAttr sRecruitTextSpritesIt[];
+extern OamAttr sRecruitTextSpritesEs[];
 extern OamAttr *gControllerModeTextsEs[];
 extern OamAttr *gControllerModeTextsIt[];
 extern OamAttr *gControllerModeTextsDe[];
@@ -2255,8 +2255,8 @@ OamAttr sSelectionCursorSprite[1] = {
     {0x00f8, 0x41f8, 0xf5d2, 0xffff},
 };
 
-OamAttr *sRecruitTextSpritesByLanguage[5] = {data_02098be8, data_02098c98, data_02098dd8, data_02098ef8,
-                                   data_020990f8};
+OamAttr *sRecruitTextSpritesByLanguage[5] = {sRecruitTextSpritesEn, sRecruitTextSpritesFr, sRecruitTextSpritesDe, sRecruitTextSpritesIt,
+                                   sRecruitTextSpritesEs};
 int sResultsBottomCharFiles[5] = {
     FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_ENG,
     FILE_D_2D_BATTLE_BTM_RESULTS_EU_NCG_BIN_FRA,

@@ -34,7 +34,7 @@
    "src/game/stages/d_s_entry.cpp": ["return:unsigned char"],
    "src/game/stages/d_s_entry_methods.cpp": ["return:unsigned char"]
   },
-  "data_0209d5b8": {
+  "gAsyncJobThread": {
    "src/system/thread/AsyncJob_IsDone.cpp": ["return:OSThread"],
    "src/system/thread/AsyncJob_Start.cpp": ["return:OSThread"]
   },
@@ -58,7 +58,7 @@
   "gDefaultClps": {
    "src/engine/collision/d_bg_ch_sph_crr_query.cpp": ["return:CLPS"]
   },
-  "data_020a0dbc": {
+  "gShort2Zero": {
    "src/minigames/d_s_mg_trampoline.cpp": ["return:Vec2s"],
    "src/minigames/d_s_mg_trampoline2.cpp": ["return:Vec2s"]
   },
@@ -74,7 +74,7 @@
    "src/minigames/d_mg_hosts.cpp": ["return:Vector3"],
    "src/minigames/d_mg_trmp_lines.cpp": ["return:Vector3"]
   },
-  "data_020a0edc": {
+  "gZeroRotation": {
    "src/game/actors/d_a_obj_hatena_block.cpp": ["return:char []"],
    "src/minigames/d_mg_hosts.cpp": ["return:Vector3_16"]
   },
