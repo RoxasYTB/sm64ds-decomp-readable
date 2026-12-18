@@ -6,14 +6,14 @@ extern u16 gReleasedKeys[4];
 extern u16 gPreviousKeys[4];
 extern PadData gPadData[4];
 
-extern u16 func_0203dae4(int idx);
+extern u16 Link_GetPlayerKeys(int idx);
 
 void UpdatePadData(void) {
     PadData *p = gPadData;
     int i;
     gSoftResetComboPressed = 0;
     for (i = 0; i < 4; i++) {
-        u16 keys = func_0203dae4(i);
+        u16 keys = Link_GetPlayerKeys(i);
         u16 old;
         int changed;
         if ((keys & 0x30) == 0x30)

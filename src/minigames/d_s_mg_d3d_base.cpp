@@ -65,7 +65,7 @@ unsigned int sD3DOptionNcgByLanguage[5] = {
 extern unsigned char gSubScreenLayers;
 extern unsigned char gMainScreenLayers;
 extern unsigned char data_0209e660;
-extern unsigned char data_0209f5f8;
+extern unsigned char gWipeMainScreenOnly;
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gGlobalTimer;
 extern int gFrameStep;
@@ -85,9 +85,9 @@ void Ov004_Deallocate(void *x);
 
 /* Defined below. */
 }
-int func_020126e8(int a);
-void func_020126ac(int a0, int a1, int a2, int a3, int s0);
-void func_020127ec(int a0, int a1, int a2, int a3, int a4, int a5);
+int ScreenXToPan(int a);
+void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
+void PlaySoundWithTrackParams(int a0, int a1, int a2, int a3, int a4, int a5);
 void D3D_InitDualScreen(void);
 void D3D_ClearCaptureTable(void);
 void D3D_DrawSpriteTable(void);
@@ -308,7 +308,7 @@ void dScMgD3DBase_c::AfterCleanupResources(unsigned int vfSuccess)
         Ov004_Deallocate(sD3DLanguageFile);
         Ov004_Deallocate(sD3DSubObjPalette);
     }
-    data_0209f5f8 = 0;
+    gWipeMainScreenOnly = 0;
     dScMgBase_c::AfterCleanupResources(vfSuccess);
 }
 
@@ -331,9 +331,9 @@ int dScMgD3DBase_c::OnGraphCallback2()
             D3D_CaptureToSub();
         } else {
             D3D_CaptureToMain();
-            if (data_0209f5f8 == 0) {
+            if (gWipeMainScreenOnly == 0) {
                 REG_DISPCNT_SUB &= ~0xe000;
-                data_0209f5f8 = 1;
+                gWipeMainScreenOnly = 1;
             }
         }
     }
@@ -353,23 +353,23 @@ int dScMgD3DBase_c::GetDisplayMode()
 }
 
 void D3D_PlaySeAtX(int a, int b) {
-    func_02012718(a, b + 0x80000);
+    PlayBank2AtScreenX(a, b + 0x80000);
 }
 
 void Sound_PlayBank1Panned(int a0, int a1, int a2) {
     a1 += sD3DSoundPanOffsets[a0];
     int pan = D3D_PanForX(a2);
-    func_020127ec(1, a1, 4, 0, 0, pan);
+    PlaySoundWithTrackParams(1, a1, 4, 0, 0, pan);
 }
 
 void D3D_PlaySePannedLoop(int a0, int a1, int a2) {
-    int pan = func_020126e8(a1 + 0x80000);
-    func_020126ac(a0, 6, 0, a2, pan);
+    int pan = ScreenXToPan(a1 + 0x80000);
+    PlayBank2WithTrackParams(a0, 6, 0, a2, pan);
 }
 
-/* Thunk: func_020126e8(a + 0x80000). */
+/* Thunk: ScreenXToPan(a + 0x80000). */
 int D3D_PanForX(int a) {
-    return func_020126e8(a + 0x80000);
+    return ScreenXToPan(a + 0x80000);
 }
 
 /* Slot 27: a long-branch veneer to the base. */
@@ -407,7 +407,7 @@ void dScMgD3DBase_c::RestoreScreenFromMenu()
         D3D_CaptureToSub();
     } else {
         D3D_CaptureToMain();
-        if (data_0209f5f8 == 0) data_0209f5f8 = 1;
+        if (gWipeMainScreenOnly == 0) gWipeMainScreenOnly = 1;
     }
 }
 

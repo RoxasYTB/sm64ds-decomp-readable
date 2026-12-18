@@ -3,7 +3,7 @@
 #include "Ov007Model.h"
 
 #include "Dst.h"
-void func_020462b4(int *model, int blendBuffer);
+void Model_SetBlendBuffer(int *model, int blendBuffer);
 extern "C" void Model_ResetPlacement(Ov007Model *model);
 
 /* Binds the model's file, loads its textures and palettes unless flags & 8,
@@ -16,9 +16,9 @@ extern "C" void Model_Init(Ov007Model *self) {
     if ((self->flags & 8) == 0) {
         dExtSimpleModel_c::LoadTexAndPal(*components->modelFile);
     }
-    ((RuntimeModel *)components)->func_020462d0((Desc *)components->modelFile, (ElemA *)self->transforms);
+    ((RuntimeModel *)components)->BuildFromBmd((Desc *)components->modelFile, (ElemA *)self->transforms);
     if ((self->flags & 4) != 0) {
-        func_020462b4((int *)components, (int)self->blendBuffer);
+        Model_SetBlendBuffer((int *)components, (int)self->blendBuffer);
     }
     Model_ResetPlacement(self);
 

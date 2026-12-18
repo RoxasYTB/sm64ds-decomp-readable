@@ -44,7 +44,7 @@ extern dFader_c *gSoftResetFader;
 /* Sound.cpp's sound-object registry; only its address is needed here.
    local extern: SndRegTable is Sound.cpp's own type, no header declares it. */
 struct SndRegTable;
-extern SndRegTable data_0209b53c;
+extern SndRegTable gSoundRegistry;
 
 extern u8 data_02092660;
 
@@ -62,14 +62,14 @@ extern void ClearSoftReset(void);
 
 u32 gNextSceneParam;
 
-extern int func_0203d9b4(void);
+extern int Link_IsHost(void);
 
 
 extern dFdBrightness_c *gActiveSceneFader;
 }
 extern void func_02011b7c(void);
-extern void func_02011974(void *object);
-extern int func_02013edc(s32 sceneID, s32 param, int a);
+extern void SndRegTable_UnlinkAll(void *object);
+extern int SpawnRoot(s32 sceneID, s32 param, int a);
 
 /* The scene's two global faders: the colour fade every scene change runs
    (SetAndStopColorFader, StartSceneFade) and the plain brightness fade
@@ -254,7 +254,7 @@ int dScene_c::BeforeCleanupResources()
 {
     if (!fBase_c::BeforeCleanupResources())
         return 0;
-    func_02011974(&data_0209b53c);
+    SndRegTable_UnlinkAll(&gSoundRegistry);
     return 1;
 }
 
@@ -347,7 +347,7 @@ void dScene_c::StartSceneFade(u32 sceneID, u32 param, u16 fadeColor)
 
 void dScene_c::PrepareToSpawnBoot()
 {
-    if (func_0203d9b4())
+    if (Link_IsHost())
         gNextSceneId = 0;
     else
         gNextSceneId = 0x168;
@@ -360,7 +360,7 @@ int dScene_c::SpawnIfNecessary()
     if (data_02092660 != 0 || (sceneID = gNextSceneId) == 0x187)
         return 0;
     {
-        int spawned = func_02013edc(sceneID, gNextSceneParam, 1);
+        int spawned = SpawnRoot(sceneID, gNextSceneParam, 1);
         if (spawned == 0)
             return 0;
         gNextSceneId = 0x187;

@@ -219,13 +219,13 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
     if (anim == 6) {
         if (frame == 4) {
-            func_02012718(0x1cf, mCup[cup].x);
+            PlayBank2AtScreenX(0x1cf, mCup[cup].x);
         } else if (frame == 5 || frame == 0xb) {
-            func_02012718(0x1d0, mCup[cup].x);
+            PlayBank2AtScreenX(0x1d0, mCup[cup].x);
         }
     }
     if (anim == 5 && frame == 6 && cup == mRevealCup) {
-        func_02012718(0x1ce, mCup[cup].x);
+        PlayBank2AtScreenX(0x1ce, mCup[cup].x);
     }
     if (anim != 1 && anim != 4)
         return;

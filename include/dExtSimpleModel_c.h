@@ -6,7 +6,7 @@
 #include "dExtModel_c.h"
 #include "math/Matrix.h"
 
-/* The concrete model class, vtable _ZTV17dExtSimpleModel_c at 0x0208e90c.
+/* The concrete model class, vtable _ZTV17dExtSimpleModel_c.
  *
  * VTABLE is read out of the ROM:
  *
@@ -42,12 +42,12 @@ struct SharedFilePtr;
 struct dExtSimpleModel_c : dExtModel_c {
     ModelComponents data;      /* 0x08 - embedded, unlike its pointer-holding siblings */
     Matrix4x3 mat4x3;          /* 0x1c */
-    void *transformsBuf;       /* 0x4c - owned; sized by func_02046564(file) */
+    void *transformsBuf;       /* 0x4c - owned; sized by BMD_GetTransformBufferSize(file) */
 
     /* DECLARED, NEVER DEFINED HERE, and that is the point. Left undeclared, the
        compiler synthesises a constructor and INLINES it into every class that
        holds a dExtSimpleModel_c, emitting the base-chain vtable stores straight into the
-       holder. The ROM calls _ZN17dExtSimpleModel_cC1Ev (0x02016d58) out of line instead, so
+       holder. The ROM calls _ZN17dExtSimpleModel_cC1Ev out of line instead, so
        the declaration is what makes a holder's constructor reproduce. */
     dExtSimpleModel_c();
 
@@ -68,11 +68,11 @@ struct dExtSimpleModel_c : dExtModel_c {
     void SetMaterialFlags(u32);
     void SetPolygonMode(int mode);
     void LoadAndSetFile(u16 ov0ID, int a, int b);
-    void func_02016aac(int, int);
-    void func_02016a14(int);
-    void func_02016a04(int);
-    void func_020169f4(int);
-    void func_020169d8(int, unsigned int);
+    void SetMaterialPolygonIdAt(int, int);
+    void SetDiffuseColor(int);
+    void SetAmbientColor(int);
+    void SetEmissionColor(int);
+    void SetMaterialEmissionColor(int, unsigned int);
 
     /* --- static --- */
     static BMD_File *LoadFile(SharedFilePtr &ptr);

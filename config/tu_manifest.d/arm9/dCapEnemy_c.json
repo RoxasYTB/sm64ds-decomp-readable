@@ -21,21 +21,21 @@
   ],
   "functions": [
     {
-      "symbol": "_ZN11dCapEnemy_c12Unk_02005d94Ev",
+      "symbol": "_ZN11dCapEnemy_c19RefreshCapOwnershipEv",
       "address": "0x02005d94",
       "size": "0x00000094",
       "legacy_source": "src/_ZN11dCapEnemy_c12Unk_02005d94Ev.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "_ZN11dCapEnemy_c13func_02005e28Ev",
+      "symbol": "_ZN11dCapEnemy_c20IsCapCharacterInPlayEv",
       "address": "0x02005e28",
       "size": "0x000000b0",
       "legacy_source": "src/func_02005e28.c",
       "ordinal": 1
     },
     {
-      "symbol": "_ZN11dCapEnemy_c13func_02005ed8Ev",
+      "symbol": "_ZN11dCapEnemy_c13UnlinkCapIconEv",
       "address": "0x02005ed8",
       "size": "0x00000034",
       "legacy_source": "src/func_02005ed8.c",

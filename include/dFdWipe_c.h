@@ -15,7 +15,7 @@
  * checkable now, and the answer is that everything up to 0x10 belongs to
  * dFdColor_c and its bases.
  *
- * DERIVATION. _ZN9dFdWipe_cC1Ev (0x02017480) writes four vtables into
+ * DERIVATION. _ZN9dFdWipe_cC1Ev writes four vtables into
  * [this+0x0] in chain order -- data_0208eafc, data_0208eacc,
  * data_0208eb2c, _ZTV9dFdWipe_c -- one per sub-object constructor. The ROM's
  * __si_class_type_info records say the same: dFdWipe_c's single base is
@@ -27,14 +27,14 @@
  * object is 0x10 + 0x50 = 0x60. dFdWipe_c::LoadAndSetFile confirms the offset
  * independently: it forwards to dExtSimpleModel_c::LoadAndSetFile on `this + 0x10`.
  *
- * VTABLE. _ZTV9dFdWipe_c (0x0208ea9c) is ten slots and overrides exactly one,
+ * VTABLE. _ZTV9dFdWipe_c is ten slots and overrides exactly one,
  * slot 2 -- AdvanceFade. Everything else is still dFdBrightness_c's.
  * LoadAndSetFile appears in no slot and is non-virtual.
  */
 struct dFdWipe_c : dFdColor_c {
     dExtSimpleModel_c model; /* 0x10 -- constructed last by dFdWipe_c::dFdWipe_c */
 
-    /* Out of line -- the ROM keeps it as a real call at 0x02017480, and its
+    /* Out of line -- the ROM keeps it as a real call, and its
        body is empty: every store it makes belongs to a base sub-object
        constructor or to dExtSimpleModel_c's. */
     dFdWipe_c();

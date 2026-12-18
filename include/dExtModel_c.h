@@ -5,20 +5,20 @@
 #include "BMD_File.h"
 #include "math/Matrix.h"
 
-/* The root of the model hierarchy, vtable at 0x0208e87c (_ZTV11dExtModel_c).
+/* The root of the model hierarchy, vtable (_ZTV11dExtModel_c).
  *
  * The chain is dExtModel_c -> dExtSimpleModel_c -> (the dExtAnmModel_c family), with dExtCommonModel_c
  * and dExtShadowModel_c as further dExtModel_c-derived siblings. dExtSimpleModel_c derives from
  * dExtModel_c DIRECTLY: dExtSimpleModel_c::C2 calls dExtModel_c::C2 and then stores its own
  * vptr, one intermediate store, no more.
  *
- * VTABLE is read out of the ROM at 0x0208e87c:
+ * VTABLE is read out of the ROM:
  *
  *   slot 0  0x02017120  ~dExtModel_c (D1)
  *   slot 1  0x020170e8  ~dExtModel_c (D0)
  *   slot 2  0x00000000  DoSetFile -- null, so it is pure virtual here
  *
- * Slot 2 being real is pinned by dExtModel_c::SetFile (0x02016fd4), which
+ * Slot 2 being real is pinned by dExtModel_c::SetFile, which
  * dispatches vtable+0x8 on a dExtModel_c*; every derived vtable (dExtCommonModel_c,
  * dExtSimpleModel_c) carries its DoSetFile override in that slot.
  *
@@ -63,8 +63,8 @@ struct BCA_File;
 
 /* One 0x34-byte runtime bone, the pose record ModelComponents::bones points
    at (one per BMD_Bone; BMD_File.h's 0x40-byte file record is a different
-   type). func_020462d0 builds each from its file bone, the BCA sampler
-   BCA_SampleBone overwrites the pose every frame, and func_02045074 turns it
+   type). BuildFromBmd builds each from its file bone, the BCA sampler
+   BCA_SampleBone overwrites the pose every frame, and ComposeBoneTree turns it
    into the bone's matrix. Visible to the C section below as well. */
 struct ModelBone {
     u8 pad_00[0xc];
@@ -73,11 +73,11 @@ struct ModelBone {
     s32 scaleY;
     s32 scaleZ;
     /* 0x18 - nonzero when this bone or an ancestor carries a scale.
-       func_020462d0 sets it from the file scale (any axis not 0x1000) and
+       BuildFromBmd sets it from the file scale (any axis not 0x1000) and
        BCA_SampleBone from the BCA's scale tracks; each pass then ORs in the
-       parent's (func_020462d0 itself, func_020453c0 after sampling).
-       func_02045074 builds the matrix without scale when it is 0, and
-       func_0204488c passes a scaled bone's matrix through Matrix3x3_NormalizeRows
+       parent's (BuildFromBmd itself, SampleBoneTree after sampling).
+       ComposeBoneTree builds the matrix without scale when it is 0, and
+       DrawDisplayList passes a scaled bone's matrix through Matrix3x3_NormalizeRows
        before drawing */
     u16 scaled;
     /* 0x1a - binary angles, the file bone's << 4; read with ldrh */
@@ -87,8 +87,8 @@ struct ModelBone {
     s32 transX; /* 0x20 */
     s32 transY; /* 0x24 */
     s32 transZ; /* 0x28 */
-    /* 0x2c/0x30 - an animation override, set by func_02045e2c: when anim is
-       non-null, func_020453c0 samples it at animFrame instead of the
+    /* 0x2c/0x30 - an animation override, set by ModelComponents_SetBoneAnimation: when anim is
+       non-null, SampleBoneTree samples it at animFrame instead of the
        model's own animation, and hands it on down the rest of its walk */
     struct BCA_File *anim;
     u16 animFrame;
@@ -101,14 +101,14 @@ typedef char ModelBone_size_must_be_0x34[sizeof(struct ModelBone) == 0x34 ? 1 : 
 
 /* 0x14 bytes, at +0x8 of a dExtSimpleModel_c (embedded) or behind +0x8 of a dExtCommonModel_c
    or dExtShadowModel_c (pointer to a pool entry from GetCommonModelComponents). The runtime
-   view of a loaded model: built from the BMD file by func_020462d0,
+   view of a loaded model: built from the BMD file by BuildFromBmd,
    rendered by 0x020443c8. */
 struct ModelComponents {
     BMD_File *modelFile;        /* 0x00 */
     BMD_Material *materials;    /* 0x04 - 0x30-byte records, flags at +0x24 */
     ModelBone *bones;           /* 0x08 - one per BMD_File bone */
     Matrix4x3 *transforms;      /* 0x0c - one per bone */
-    Matrix4x3 *blendTransforms; /* 0x10 - mBlendBuffer, func_0204531c's blend target */
+    Matrix4x3 *blendTransforms; /* 0x10 - mBlendBuffer, BlendBones's blend target */
 
     void UpdateVertsUsingBones();               /* 0x02044dcc */
     void UpdateBones(BCA_File *file, int frame);
@@ -118,11 +118,11 @@ struct ModelComponents {
        two bone-tree walks. Under melonDS each one's r0 is the ModelComponents
        its caller runs on: Render's, UpdateVertsUsingBones', UpdateBones'
        (or the walk's own, recursing). */
-    void func_02044534(int, Matrix4x3 *, const VecFx32 *);
-    void func_0204488c(int, const VecFx32 *);
-    void func_02044b30(int);
-    void func_02045074(BMD_Bone *);
-    void func_020453c0(BMD_Bone *, BCA_File *, int);
+    void DrawBillboardDisplayList(int, Matrix4x3 *, const VecFx32 *);
+    void DrawDisplayList(int, const VecFx32 *);
+    void BindMaterial(int);
+    void ComposeBoneTree(BMD_Bone *);
+    void SampleBoneTree(BMD_Bone *, BCA_File *, int);
 
     /* Material setters (src/engine/model/Model4.cpp). Set*(value) sets every
        material; SetMaterial*(value, index) sets one. BMD_Material::flags is
@@ -143,9 +143,9 @@ struct ModelComponents {
     void SetAmbient(unsigned int);
     void SetMaterialEmission(unsigned int, int);
     void SetEmission(unsigned int);
-    void func_02046208(unsigned int, int);
-    void func_02045e44(unsigned int, int);
-    void func_0204531c(int);
+    void SetMaterialAlpha(unsigned int, int);
+    void SetMaterialTexCoordGen(unsigned int, int);
+    void BlendBones(int);
 };
 
 struct dExtModel_c {
@@ -156,17 +156,17 @@ struct dExtModel_c {
        reasoning as dExtSimpleModel_c (include/dExtSimpleModel_c.h). Left undeclared, the compiler
        synthesises this constructor and INLINES it into every derived
        constructor, emitting the vptr store + zero of modelFile straight into
-       the caller. The ROM calls _ZN11dExtModel_cC2Ev (0x02017150) out of line
+       the caller. The ROM calls _ZN11dExtModel_cC2Ev out of line
        instead, so the declaration is what makes a derived constructor
        reproduce. */
     dExtModel_c();
 
-    /* --- vtable, in ROM order at 0x0208e87c. Do not reorder. --- */
+    /* --- vtable, in ROM order. Do not reorder. --- */
     virtual ~dExtModel_c(); /* slots 0 (D1), 1 (D0) */
     virtual int DoSetFile(char *file, int a, int b) = 0;  /* slot 2, null here */
 
     /* --- non-virtual --- */
-    /* RETURNS int, not void. The definition at 0x02016fd4 is eight
+    /* RETURNS int, not void. The definition is eight
        instructions: load the vtable, `blx` slot 2 (DoSetFile, which returns
        int), then the epilogue -- r0 is never touched after the call, so it
        flows straight out. Callers corroborate: daShl_c::InitResources tests

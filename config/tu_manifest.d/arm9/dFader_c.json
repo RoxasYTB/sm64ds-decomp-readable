@@ -292,7 +292,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_0209d3ac",
+      "symbol": "sFaderBlackBackdrop",
       "address": "0x0209d3ac",
       "size": "0x4",
       "binding": "STB_GLOBAL",

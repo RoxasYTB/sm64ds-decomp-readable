@@ -25,7 +25,7 @@
  * - gCurrentSublevel is the level id (a signed byte). The tests 6, 0x16,
  *   0x18 and 0x19 have no level names here, and neither do the distances,
  *   speeds and kill heights chosen from them.
- * - func_020383f0 and func_02038414 are the two probes picked by that
+ * - dBgCh_Actr_UpdateContinuousNoLava_Veneer and UpdateDiscreteNoLava2Veneer are the two probes picked by that
  *   level id. func_02012694 plays a bank-3 sound at a position.
  * - InitResources shifts param1 through GetParam1(); see the accessor.
  */
@@ -182,8 +182,8 @@ void daIbl_c::CheckContact() {
 }
 
 /* The wall and floor probe. mHitWall is cleared, the collision object is
-   updated (sublevel 0x19 runs func_020383f0, every other sublevel
-   func_02038414; both unidentified), and mHitWall is set when the ball touches
+   updated (sublevel 0x19 runs dBgCh_Actr_UpdateContinuousNoLava_Veneer, every other sublevel
+   UpdateDiscreteNoLava2Veneer; both unidentified), and mHitWall is set when the ball touches
    a wall and the angle between the ball's heading mPrevAngle.y and the wall
    normal's angle exceeds a quarter turn (0x4000), i.e. it is heading into
    the wall. On the ground it copies the floor normal to mFloorNormal and,
@@ -194,9 +194,9 @@ void daIbl_c::CheckContact() {
 void daIbl_c::UpdateWallAndFloor() {
     mHitWall = 0;
     if (gCurrentSublevel == 0x19)
-        func_020383f0(&mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&mWithMeshClsn);
     else
-        mWithMeshClsn.func_02038414();
+        mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     if (mWithMeshClsn.IsOnWall() != 0) {
         mWithMeshClsn.GetWallResult()->surface.CopyNormalTo(mWallNormal);
         short a = cstd::atan2(mWallNormal.x, mWallNormal.z);

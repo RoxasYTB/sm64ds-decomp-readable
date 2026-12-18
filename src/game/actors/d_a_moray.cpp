@@ -18,7 +18,7 @@
  * - UpdatePose walks mSegmentPos with a daMoray_c* advanced one Vector3 at
  *   a time beside the pos walker; see the note there.
  * - ModelComponents::UpdateBones grows Render. Render keeps
- *   func_020167a4, which is that wrapper.
+ *   UpdateBonesOnly, which is that wrapper.
  * - Sound::Play(3, 0xfa, pos) grows 02111860. func_02012694 is Play
  *   with bank 3.
  * - Deleting the dead mVariant == 0xff and mPathID < 0 tests, or the
@@ -582,7 +582,7 @@ s32 daMoray_c::Render()
     MorayRenderStep *step;
     ModelBone *bone;
 
-    mBlendAnmModel.func_020167a4();
+    mBlendAnmModel.UpdateBonesOnly();
     bone = mBlendAnmModel.data.bones + 1;
     step = data_ov016_02114908;
     for (i = 1; i < 7; i++) {
@@ -592,7 +592,7 @@ s32 daMoray_c::Render()
         step++;
         bone++;
     }
-    mBlendAnmModel.data.func_0204531c(mBlendAnmModel.blendWeight);
+    mBlendAnmModel.data.BlendBones(mBlendAnmModel.blendWeight);
     mBlendAnmModel.dExtSimpleModel_c::Render(0);
     return 1;
 }

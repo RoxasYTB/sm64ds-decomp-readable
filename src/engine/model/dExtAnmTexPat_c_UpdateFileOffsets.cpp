@@ -1,6 +1,6 @@
 //cpp
 /* dExtAnmTexPat_c::UpdateFileOffsets -- the BTP load-time fixup, arm9
- * 0x020468a0..0x020469ac. Every record table is stored file-relative; this
+ * Every record table is stored file-relative; this
  * walks the header in order, rebasing each table pointer and the name word
  * inside each record (the same words BTP_BindToModel later reads through
  * Prepare).

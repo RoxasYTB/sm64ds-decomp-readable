@@ -101,7 +101,7 @@
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_0209d4d4",
+      "symbol": "gBacklightsOffForLid",
       "address": "0x0209d4d4",
       "size": "0x54",
       "binding": "STB_GLOBAL",

@@ -144,7 +144,7 @@
       "ordinal": 9
     },
     {
-      "symbol": "func_02030a6c",
+      "symbol": "Link_ReleaseDownloadPlayWait_Veneer",
       "address": "0x02030a6c",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0203/func_02030a6c.c",

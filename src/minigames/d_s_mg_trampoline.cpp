@@ -89,7 +89,7 @@ extern unsigned char gMainScreenLayers;
 struct OamAttr;
 
 struct Matrix2x2;
-extern int func_020126e8(int a);
+extern int ScreenXToPan(int a);
 
 extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
 
@@ -130,7 +130,7 @@ extern "C" void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight);
 void TrmpFx_ClearAll(void);
 
 
-extern "C" void func_02012718(int, int);
+extern "C" void PlayBank2AtScreenX(int, int);
 void TrmpFx_UpdateAll(void);
 void TrmpFx_DrawAll(void);
 OamAttr data_ov006_02134ef8[1] = {{0x40fc, 0x01f8, 0x1078, 0xffff}};
@@ -442,7 +442,7 @@ void dScMgTrampoline_c::StateIntro() {
         }
 
         TrmpLine::CreateStartLineT1();
-        func_02012718(0x1af, 0x8000);
+        PlayBank2AtScreenX(0x1af, 0x8000);
         BeginPlay();
         return;
     }
@@ -470,7 +470,7 @@ void dScMgTrampoline_c::StateIntro() {
         Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(penX), 0, 0);
+            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(penX), 0, 0);
     }
 }
 
@@ -667,7 +667,7 @@ void dScMgTrampoline_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[slot].x;
         mTouch.y = gTouchInfo[slot].y;
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mTouch.x << 12), 0, 0);
+            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         edge = (gTouchInfo[slot].held == 0 && gTouchInfo[slot].edge != 0);
         if (edge != 0) {
@@ -807,7 +807,7 @@ int dScMgTrampoline_c::OnGraphCallback0() {
             from = mTouchStart;
             to = mTouch;
             if (TrmpLine::Create(&from.x, &to.x)) {
-                func_02012718(0x1af, (mTouchStart.x + mTouch.x) << 11);
+                PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
                 func_02012790(0xe);
             }

@@ -18,8 +18,8 @@
  * The helpers are members with coined names: icon_c::Place, the three
  *   graphCallback_c setters, RenderIcons, SetSlotBorderPalette and
  *   RenderPlayerScores. The cartridge keeps none of their spellings.
- * Leftover: func_0203d974 is still the arm9 vs/region gate
- *   (MB_IsMultiBootChild, else data_020a0f10). This TU's icon_c::Render
+ * Leftover: Link_IsNotHost is still the arm9 vs/region gate
+ *   (MB_IsMultiBootChild, else gLinkLocalPlayerId). This TU's icon_c::Render
  *   case 13. Naming belongs in arm9.
  * Leftover: ApproachLinear2 stays mangled. No header. This TU's
  *   icon_c::Behavior.
@@ -29,7 +29,7 @@
  *   width/height pairs (4-byte stride). Their BSS remains external. The
  *   sprite templates and pointer lists now have native definitions below;
  *   original artwork names are still unknown.
- * Leftover: data_0209b2e4 is still the linker name of the selected
+ * Leftover: gEntrySelectedCharacter is still the linker name of the selected
  *   character. This TU's icon_c::Behavior. Naming belongs in arm9.
  * Leftover: g_profile_ENTRY / g_profile_RESULT live outside this TU
  *   (S14). leftover return new belongs with the factories.
@@ -68,9 +68,9 @@ extern "C" {
 void DecompressLZ16(void *, void *);
 void Deallocate(void *);
 
-extern unsigned char data_0209b2e4;
+extern unsigned char gEntrySelectedCharacter;
 
-extern int func_0203d974(void);
+extern int Link_IsNotHost(void);
 
 int GetLanguageIndex(void);
 
@@ -192,7 +192,7 @@ void dScEntry_c::icon_c::Render() {
         break;
 
     case 13:
-        if (func_0203d974() != 0 && unk_020 >= 4)
+        if (Link_IsNotHost() != 0 && unk_020 >= 4)
             return;
         sprite = data_ov075_0211c954[unk_020];
         break;
@@ -209,11 +209,11 @@ void dScEntry_c::icon_c::Render() {
 
 void dScEntry_c::icon_c::Behavior() {
     if (unk_01c == 0xd) {
-        if (unk_020 == data_0209b2e4) {
+        if (unk_020 == gEntrySelectedCharacter) {
             ApproachLinear2(mY, 20, 8);
         } else {
             if (ApproachLinear2(mY, -36, 8) != 0)
-                unk_020 = data_0209b2e4;
+                unk_020 = gEntrySelectedCharacter;
         }
     }
     dThIcon_c::Behavior();

@@ -28,14 +28,14 @@
       "ordinal": 0
     },
     {
-      "symbol": "_Z13func_02014f44jP5dCc_c",
+      "symbol": "_Z22dCc_c_StartPlayerClimbjP5dCc_c",
       "address": "0x02014f44",
       "size": "0x00000018",
       "legacy_source": "src/func_02014f44.c",
       "ordinal": 1
     },
     {
-      "symbol": "_ZN5dCc_c13func_02014f5cEj",
+      "symbol": "_ZN5dCc_c16StartPlayerClimbEj",
       "address": "0x02014f5c",
       "size": "0x00000048",
       "legacy_source": "src/func_02014f5c.c",

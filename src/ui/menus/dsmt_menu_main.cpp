@@ -50,7 +50,7 @@
  * bring-up, the frame's logic and the teardown start */
 int sFrameReady;
 
-void func_02045d9c(void);
+void InitialiseRenderState(void);
 extern void Menu_UpdateScreens(void);
 extern void Cursor_Update(TPData *sample);
 extern void Cursor_Destroy(void);
@@ -100,7 +100,7 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     MenuGfx_InitMainEngine();
     MenuGfx_InitSubEngine();
     MenuGfx_SetBgMode(1);
-    func_02045d9c();
+    InitialiseRenderState();
     G2_SetBlendBrightness(0x3f, -16);
     G2S_SetBlendBrightness(0x3f, -16);
     GX_SetVisiblePlane(0);

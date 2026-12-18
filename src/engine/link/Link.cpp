@@ -36,34 +36,34 @@ static inline int FS_IsBusy(const FSFile *p_file) {
 }
 
 /* The link module and the wireless layer under it: the input record each
-   console samples every frame (data_020a1040), the four players' copies of
-   it (data_020a1154), the link's status and error bits (gLinkStatusFlags) and
-   their accessors, the per-frame step for each link mode (func_0203df40:
+   console samples every frame (gLocalInputRecord), the four players' copies of
+   it (gPlayerInputRecords), the link's status and error bits (gLinkStatusFlags) and
+   their accessors, the per-frame step for each link mode (Link_Step:
    local only, wireless, download-play parent), and below them the WM
    parent/child state machine, the measured-channel pick, data sharing, the
-   WBT file share and the child's "rom" archive over it. The name is coined
-   from the first address; no file name for it survives in the ROM.
+   WBT file share and the child's "rom" archive over it. No file name for it
+   survives in the ROM: Link.cpp is coined.
 
-   One translation unit, 0x0203d7b8..0x02042804, 121 functions:
-   - Start: cstd::sqrt (0x0203d744..0x0203d7b8) is its own unit with its
-     own .init and .ctors, and func_0203d7b8 is the first function after it.
-   - End: SaveData2 (0x02042804..0x02042fe4) is its own unit; its private
-     magic data_020a4b40 is used by its three functions and nothing else.
-   - Data: the bss run from 0x020a0ef0 (the status words, the send packet
-     data_020a1020, the two input records, the parent parameters
-     data_020a1064 and the download-play profiles data_020a10a4/10fc) is
-     used by the link half and the wireless half alike, their words
-     interleaved.
+   One translation unit, 121 functions:
+   - Start: cstd::sqrt is its own unit with its own .init and .ctors, and
+     Link_HasFileReadFailed is the first function after it.
+   - End: SaveData2 is its own unit; its private magic gSaveMagic is used
+     by its three functions and nothing else.
+   - Data: the bss run from gLinkInitialized (the status words, the send
+     packet gLinkSendPacket, the two input records, the parent parameters
+     gLinkParentParamTemplate and the profiles gPlayerProfiles and
+     gDownloadPlayProfiles) is used by the link half and the wireless half
+     alike, their words interleaved.
    - Static init: sEmptyInit's empty constructor gives the file its .init
-     (the bx lr at 0x02075150) and .ctors word (0x02086bb4). Both sit
-     directly after cstd::sqrt's (0x0207511c, 0x02086bb0), the unit before.
+     (a bx lr) and .ctors word. Both sit directly after cstd::sqrt's, the
+     unit before.
    - Order: mwccarm emits a file's functions in reverse source order, so
-     the file runs from the highest address (func_020427f8) down.
-     func_0203ea5c also carries ClearLinkErrors inlined, and only a
+     the file runs from the highest address (OS_InitTick_Veneer) down.
+     Link_StepWireless also carries ClearLinkErrors inlined, and only a
      function in the same file can be inlined.
 
    Everything here has C linkage; it is C++ for Memory::Allocate
-   (func_0203e20c, func_0203f604, func_020408b0) and the
+   (Link_StepDownloadPlayParent, Link_AllocateOrFree, Link_AllocateBuffers) and the
    file-scope object. */
 
 #define HW_SYSTEM_CLOCK 33514000
@@ -140,94 +140,94 @@ extern void WaitForVBlank(void);
 extern void ReadTouchPanel(TPData *out);
 extern WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param);
 
-extern const char data_02082158[32] = {0};
-u8 data_02099e18 = 1;
-u8 data_02099e1c __attribute__((aligned(4))) = 1;
-int data_02099e20 = 3;
+extern const char gWbtBlockUserData[32] = {0};
+u8 gLinkPresentPlayerCount = 1;
+u8 gLinkNeedsBuffers __attribute__((aligned(4))) = 1;
+int gChannelMeasureState = 3;
 /* \x0a, not \n: without -nomapcr, mwccarm compiles \n to 0x0d, and the
    ROM has 0x0a. */
-char data_02099e24[72] =
+char sForceWakeupCardMessage[72] =
     "WFSi_ForceWakeupCard() called! (unknown bug has been force-recovered)\x0a";
-char data_02099e6c[] = "rom";
-u8 data_020a0ef0;
-u8 data_020a0ef4;
+char sWfsRomArchiveName[] = "rom";
+u8 gLinkInitialized;
+u8 gChannelMeasureCandidateCount;
 u8 data_020a0ef8;
 u8 data_020a0efc;
-u8 data_020a0f00;
-u8 data_020a0f04;
-u8 data_020a0f08;
-unsigned char data_020a0f0c;
-u8 data_020a0f10;
+u8 gOwnerLanguage;
+u8 gLinkMode;
+u8 gLinkPostedPlayerCount;
+unsigned char gChannelMeasureDone;
+u8 gLinkLocalPlayerId;
 unsigned short data_020a0f14;
-s16 data_020a0f18;
+s16 gChannelMeasureOutcome;
 u16 gLinkStatusFlags;
-u16 data_020a0f20; /* 0x020a0f20 - counter */
-unsigned short data_020a0f24;
-unsigned short data_020a0f28;
-unsigned short data_020a0f2c;
-u16 data_020a0f30;
-unsigned short data_020a0f34;
+u16 gParentTgid;
+unsigned short gWirelessAid;
+unsigned short gLinkChannel;
+unsigned short gWirelessEntryOpen;
+u16 gLinkHandshakePassed;
+unsigned short gChannelMeasureBestRatio;
 int data_020a0f38;
-void *data_020a0f3c;
-s32 data_020a0f40;
+void *gMbWorkBuffer;
+s32 gDownloadPlayStopRequest;
 
-/* The WMParentParam func_0203fbc4 hands to WM_SetParentParameter. */
-WMParentParam *data_020a0f44;
+/* The WMParentParam Wireless_SetParentParameter hands to WM_SetParentParameter. */
+WMParentParam *gWirelessParentParam;
 
 void *data_020a0f48;
-void *data_020a0f4c;
+void *gWmSystemBuffer;
 s32 data_020a0f50;
-WMBssDesc *data_020a0f54;
-unsigned int data_020a0f58;
-int data_020a0f5c;
-void *data_020a0f60;
-unsigned int data_020a0f64;
-void *data_020a0f68;
+WMBssDesc *gParentBssDesc;
+unsigned int gMpSendBufferSize;
+int gWirelessTargetMode;
+void *gMpSendBuffer;
+unsigned int gMpRecvBufferSize;
+void *gMpRecvBuffer;
 s32 data_020a0f6c;
-int data_020a0f70;
-WMDataSharingInfo *data_020a0f74;
+int gDownloadPlayWaitReleased;
+WMDataSharingInfo *gDataSharingInfo;
 s32 data_020a0f78;
-void *data_020a0f7c;
-WMDataSet *data_020a0f80;
-int data_020a0f84;
+void *gMbSegmentBuffer;
+WMDataSet *gDataSharingSet;
+int gWfsInitialized;
 int data_020a0f88;
-int data_020a0f8c;
-ChannelMeasureCallback data_020a0f90;
-int data_020a0f94;
-int data_020a0f98;
-u8 data_020a0f9c[4]; /* slot 0 is unused; uses start at data_020a0f9d */
+int gWfsWakeupCardCounter;
+ChannelMeasureCallback gChannelMeasureCallback;
+int gWirelessStatus;
+int gPrevLinkMode;
+u8 gDownloadPlayChildAccepted[4]; /* slot 0 is unused; uses start at data_020a0f9d */
 extern u8 data_020a0f9d[];
-u16 data_020a0fa0[4][3];
-u16 data_020a0fb8[4][3];
+u16 gPlayerMacAddresses[4][3];
+u16 gDownloadPlayMacAddresses[4][3];
 extern u16 data_020a0fbe[][3];
-u16 data_020a0fd0[0xe];
-MBGameRegistry data_020a0fec;
+u16 gChannelMeasureCandidates[0xe];
+MBGameRegistry gLinkGameRegistry;
 
-/* data_020a1020 is the packet this console sends each frame, packed from
-   the local record and unpacked the same way into data_020a1154 below: +0x0
+/* gLinkSendPacket is the packet this console sends each frame, packed from
+   the local record and unpacked the same way into gPlayerInputRecords below: +0x0
    flags, +0x2 frame, +0x6 keys, +0x8/+0x9/+0xa touch x/y/touch (one byte
-   each), +0xb inputYaw, +0xd data_020a0f08, +0xe data_020a0f00, +0xf the
+   each), +0xb inputYaw, +0xd gLinkPostedPlayerCount, +0xe gOwnerLanguage, +0xf the
    0x11 bytes at the record's 0x12. While data_020a0ef8 counts down it
    carries instead a chunk index at +0x2 and one of the 0x16-byte chunks at
-   data_020a10a4 at +0x3. */
-u8 data_020a1020[0x20] __attribute__((aligned(32)));
+   gPlayerProfiles at +0x3. */
+u8 gLinkSendPacket[0x20] __attribute__((aligned(32)));
 
-/* The WMParentParam template func_0203db64 keeps. */
-WMParentParam data_020a1064;
+/* The WMParentParam template Link_Init keeps. */
+WMParentParam gLinkParentParamTemplate;
 
-/* A player's 0x16-byte profile as the link exchanges it (func_0203ea5c sends
+/* A player's 0x16-byte profile as the link exchanges it (Link_StepWireless sends
    them a chunk at a time): the owner's favourite colour and nickname.
-   data_020a10fc and data_020a10a4 are each a table of four (0x58 bytes,
-   cleared by func_0203db64); func_0203d8a0 hands out player i's from
-   data_020a10fc in link mode 3 and from data_020a10a4 otherwise. Off a
-   download-play child func_0203db64 fills in entry 0 of both from the owner
+   gDownloadPlayProfiles and gPlayerProfiles are each a table of four (0x58 bytes,
+   cleared by Link_Init); Link_GetPlayerProfile hands out player i's from
+   gDownloadPlayProfiles in link mode 3 and from gPlayerProfiles otherwise. Off a
+   download-play child Link_Init fills in entry 0 of both from the owner
    settings. Entries 1..3 of
-   data_020a10fc are the download-play children's, which func_0203e20c
+   gDownloadPlayProfiles are the download-play children's, which Link_StepDownloadPlayParent
    fills in as they connect. */
-MBUserInfo data_020a10a4[4];
-MBUserInfo data_020a10fc[4];
-PlayerInputRecord data_020a1040;
-PlayerInputRecord data_020a1154[4];
+MBUserInfo gPlayerProfiles[4];
+MBUserInfo gDownloadPlayProfiles[4];
+PlayerInputRecord gLocalInputRecord;
+PlayerInputRecord gPlayerInputRecords[4];
 char data_020a11e4[0x498];
 
 /* data_020a15e4 is the OSThread constructed at +0x400 in this task block. */
@@ -241,56 +241,56 @@ extern u8 data_020a2408[];
 extern u8 data_020a2409[];
 
 int Wireless_Reset(void);
-int func_0203d81c(void);
-void func_0203d854(void);
-int func_0203d8fc(void);
-void func_0203d918(void);
-void func_0203df40(void);
-void func_0203e0ac(void);
-void func_0203e20c(void);
-void func_0203e978(ChannelMeasureReply *reply);
-void func_0203e9a8(u16 aid, u32 status, void *arg);
-void func_0203ea5c(void);
-void *func_0203f604(void *arg, unsigned int size, void *ptr);
-void func_0203f644(int state);
-void func_0203f650(int x);
-void func_0203f6a4(int v);
-void func_0203f6b4(void);
-void func_0203f6e8(short v);
-int func_0203f818(u16 channel);
-void func_0203f8a4(void);
-void func_0203f920(void *arg);
-int func_0203fa50(void);
-int func_0203faa8(void);
-int func_0203fb5c(void);
-int func_0203fb98(void);
-int func_0203fbc4(void);
-int func_0203fc38(void);
-int func_0203fc74(void);
-int func_0203fcb0(void);
-int func_0203fcec(void);
-int func_0203fd28(void);
-int func_0203fd64(void);
-void func_0203fdac(void *arg);
-void func_0203fec4(void *arg);
-void func_02040014(void *arg);
-void func_020401e8(void *arg);
-void func_020402a0(void *arg);
-void func_02040384(void *arg);
-void func_02040388(void *arg);
-void func_02040408(void *arg);
-void func_02040504(void *arg);
-void func_020405b4(void *arg);
-void func_02040634(void *arg);
-void func_02040638(void);
-void *func_0204068c(unsigned short aid);
-int func_020406b4(unsigned char *sendData, unsigned short *out);
-int func_02040704(void);
-int func_02040714(void);
-void func_02040724(void);
-void func_02040790(void);
-void func_02040820(void);
-void func_020408b0(unsigned short arg);
+int Link_PollHandshake(void);
+void Link_ClearHandshakeLatch(void);
+int Link_IsLoadSignalRaised(void);
+void Link_RaiseLoadRequest(void);
+void Link_Step(void);
+void Link_StepLocal(void);
+void Link_StepDownloadPlayParent(void);
+void Link_OnChannelMeasured(ChannelMeasureReply *reply);
+void Link_OnParentStateChanged(u16 aid, u32 status, void *arg);
+void Link_StepWireless(void);
+void *Link_AllocateOrFree(void *arg, unsigned int size, void *ptr);
+void Link_OnWfsStateChanged(int state);
+void ChannelMeasure_Report(int x);
+void ChannelMeasure_SetState(int v);
+void ChannelMeasure_EndWm(void);
+void ChannelMeasure_Finish(short v);
+int ChannelMeasure_MeasureNext(u16 channel);
+void ChannelMeasure_Begin(void);
+void ChannelMeasure_WmCallback(void *arg);
+int Wireless_StartDataSharing(void);
+int Wireless_StartMP(void);
+int Wireless_StartConnect(void);
+int Wireless_StartParent(void);
+int Wireless_SetParentParameter(void);
+int Wireless_SetIndicationCallback(void);
+int Wireless_PowerOff(void);
+int Wireless_PowerOn(void);
+int Wireless_Disable(void);
+int Wireless_Enable(void);
+int Wireless_SetEntry(void);
+void Wireless_OnStartMP(void *arg);
+void Wireless_OnStartConnect(void *arg);
+void Wireless_OnStartParent(void *arg);
+void Wireless_OnSetParentParameter(void *arg);
+void Wireless_OnReset(void *arg);
+void Wireless_OnIndication(void *arg);
+void Wireless_OnPowerOff(void *arg);
+void Wireless_OnPowerOn(void *arg);
+void Wireless_OnDisable(void *arg);
+void Wireless_OnEnable(void *arg);
+void Wireless_OnSetEntry(void *arg);
+void Wireless_ReloadParentParam(void);
+void *Wireless_GetSharedData(unsigned short aid);
+int Wireless_StepDataSharing(unsigned char *sendData, unsigned short *out);
+int Wireless_GetAid(void);
+int Wireless_GetStatus(void);
+void Wireless_Shutdown(void);
+void Wireless_StartAsChild(void);
+void Wireless_StartAsParent(void);
+void Link_AllocateBuffers(unsigned short arg);
 void WFS_EnableSync(u32 val);
 int WFS_GetCurrentBitmap(void);
 int WFS_GetStatus(void);
@@ -324,21 +324,21 @@ void WFSi_LoadTables(void);
 int WFSi_RomArchiveProc(FSFile *self, int sel);
 int WFSi_WriteRomCallback(FSArchive *p_arc, const void *src, u32 pos, u32 size);
 int WFSi_ReadRomCallback(FSArchive *p_arc, void *dst, u32 pos, u32 size);
-int func_0204271c(unsigned short *o);
-int func_02042748(unsigned short *a, unsigned short *b);
-void func_02042778(void);
-u64 func_02042784(void);
-u64 func_020427c4(void);
-void func_020427f8(void);
+int MacAddress_IsZero(unsigned short *o);
+int MacAddress_Equals(unsigned short *a, unsigned short *b);
+void WaitForVBlank_Veneer(void);
+u64 Tick_GetMicroseconds(void);
+u64 Tick_GetMilliseconds(void);
+void OS_InitTick_Veneer(void);
 
-void func_02040c34(int isParent, int port, void (*stateCallback)(int),
+void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                    void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg);
 
-/* func_020427f8 @ 0x20427f8 (arm9) -- tail-call veneer to OS_InitTick (0x2059788).
- * ldr ip, [pc]; bx ip; .word 0x2059788
+/* OS_InitTick_Veneer -- tail-call veneer to OS_InitTick:
+ * ldr ip, [pc]; bx ip; then the target's address.
  */
 
-void func_020427f8(void) {
+void OS_InitTick_Veneer(void) {
     OS_InitTick();
 }
 
@@ -349,7 +349,7 @@ void func_020427f8(void) {
  * with the time template "99h59m59s999".
  * The quotient goes through _ll_udiv. */
 
-u64 func_020427c4(void) {
+u64 Tick_GetMilliseconds(void) {
     return OS_GetTick() * 64ULL / (HW_SYSTEM_CLOCK / 1000);
 }
 
@@ -358,22 +358,22 @@ u64 func_020427c4(void) {
  * 0 at prescaler 64), and HW_SYSTEM_CLOCK is the SDK's 33514000.
  * The quotient goes through _ll_udiv. */
 
-u64 func_02042784(void) {
+u64 Tick_GetMicroseconds(void) {
     return OS_GetTick() * 64000ULL / (HW_SYSTEM_CLOCK / 1000);
 }
 
-/* func_02042778 @ 0x2042778 (arm9) -- tail-call veneer to WaitForVBlank (0x201a4d0).
- * ldr ip, [pc]; bx ip; .word 0x201a4d0
+/* WaitForVBlank_Veneer -- tail-call veneer to WaitForVBlank:
+ * ldr ip, [pc]; bx ip; then the target's address.
  */
 
-void func_02042778(void) {
+void WaitForVBlank_Veneer(void) {
     WaitForVBlank();
 }
 
 /* 1 if two 6-byte MAC addresses (three halfwords each) are equal, else 0.
-   The parent's WM_StartParent callback (func_02040014) admits a child
-   with it, and func_0203ea5c matches addresses with it. */
-int func_02042748(unsigned short *a, unsigned short *b) {
+   The parent's WM_StartParent callback (Wireless_OnStartParent) admits a child
+   with it, and Link_StepWireless matches addresses with it. */
+int MacAddress_Equals(unsigned short *a, unsigned short *b) {
     int i;
     for (i = 0; i < 3; i++) {
         if (a[i] != b[i])
@@ -383,8 +383,8 @@ int func_02042748(unsigned short *a, unsigned short *b) {
 }
 
 /* 1 if a 6-byte MAC address (three halfwords) is all zero, else 0.
-   func_0203ea5c skips the empty entries of its address table with it. */
-int func_0204271c(unsigned short *o) {
+   Link_StepWireless skips the empty entries of its address table with it. */
+int MacAddress_IsZero(unsigned short *o) {
     int i;
     for (i = 0; i < 3; i++) {
         if (o[i] != 0)
@@ -437,7 +437,7 @@ int WFSi_RomArchiveProc(FSFile *self, int sel) {
  * leading word) and store it as table / table_size. The parent fills it from
  * the ROM archive: it reads each region, then sets the leading word to the
  * larger of the block size and the largest FAT file. The child only
- * allocates. Its caller func_02040c34 then registers the parent's block as
+ * allocates. Its caller WFS_Init then registers the parent's block as
  * region 0x20000, or on the child passes table_size to WFSi_ReallocBitmap to grow
  * the receive work. */
 void WFSi_LoadTables(void) {
@@ -471,7 +471,7 @@ void WFSi_LoadTables(void) {
         int roundedSize;
         int j;
 
-        sb = FS_FindArchive(data_02099e6c, 3);
+        sb = FS_FindArchive(sWfsRomArchiveName, 3);
         buf = (char *)&((WFSTableBlock *)fp)->fat;
         FS_InitFile(&file);
         j = 0;
@@ -537,7 +537,7 @@ int WFSi_ReplaceRomArchive(int *r6) {
     int r3;
     struct Pair arr[4];
 
-    h = FS_FindArchive(data_02099e6c, 3);
+    h = FS_FindArchive(sWfsRomArchiveName, 3);
     FS_UnloadArchive(h);
     FS_SetArchiveProc(h, &WFSi_RomArchiveProc, -1);
     r5 = *r6;
@@ -569,7 +569,7 @@ void WFSi_NotifyBusy(void) {
 void WFSi_TaskThread(void) {
     int i;
     WFSiFileList *node;
-    FSArchive *arc = FS_FindArchive(data_02099e6c, 3);
+    FSArchive *arc = FS_FindArchive(sWfsRomArchiveName, 3);
     WFSWork *work = &data_020a1fc0;
     char *base = data_020a2400;
 
@@ -790,7 +790,7 @@ void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int) {
         if (node->ref <= 0) {
             unsigned int diff = FS_GetLength(&node->file);
             int fileId = node->own_id;
-            WBT_RegisterBlock(&node->info, fileId, data_02082158,
+            WBT_RegisterBlock(&node->info, fileId, gWbtBlockUserData,
                               (diff <= 0x400) ? node->cache[0] : 0, diff, 0);
             WFSi_FromBusyToAlive((WFSParentContext *)r7, node);
         }
@@ -868,7 +868,7 @@ WFSiFileList *WFSi_FindAliveForID(WFSParentContext *area, int blockId) {
  *
  * The search never advances: the loop either unlinks the node from behind
  * the head or breaks. A node third in its list is left where it is, and
- * nothing is moved. That is the ROM's code (0x02041bf4..0x02041c14), not a
+ * nothing is moved. That is the ROM's code, not a
  * decompilation slip; with a pool of three nodes, a list can be three long. */
 void WFSi_MoveList(WFSiFileList **from, WFSiFileList **to, WFSiFileList *node) {
     OSIntrMode saved = OS_DisableInterrupts();
@@ -1044,14 +1044,14 @@ void WFSi_ForceWakeupCard(void) {
 
     if ((iflags & OS_IE_CARD_DATA) && !(ie & OS_IE_CARD_DATA)) {
         OS_EnableIrqMask(OS_IE_CARD_DATA);
-        OS_PutString(data_02099e24);
+        OS_PutString(sForceWakeupCardMessage);
         gGameCardSentinel = 0x80000000;
     }
 
     OS_RestoreInterrupts(state);
 }
 
-/* WFSi_OnParentSystemCallback @ 0x020412f0 (arm9, size 0x46c)   [mwccarm 2004/b56]
+/* WFSi_OnParentSystemCallback   [mwccarm 2004/b56]
  * Lever (notes 6y.1 refinement): the byte-triple store into data_020a2409 needs the
  * pooled base in r3 and the derived pointer (base + r6) in r2; every plain spelling
  * inverts them and stalls at 5 divergences. Three things must hold at once: the base
@@ -1175,10 +1175,10 @@ void WFSi_OnParentSystemCallback(void *arg) {
         int shortVal, p94, unk18v;
         int i;
 
-        data_020a0f8c += 1;
-        if (data_020a0f8c >= 0x3c) {
+        gWfsWakeupCardCounter += 1;
+        if (gWfsWakeupCardCounter >= 0x3c) {
             WFSi_ForceWakeupCard();
-            data_020a0f8c = 0;
+            gWfsWakeupCardCounter = 0;
         }
 
         n->data_ptr = 0;
@@ -1209,7 +1209,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
                     if (rem >= 0 && rem + shortVal <= 0x400) {
                         n->block_seq_no = p94;
                         n->data_ptr = p->cache[i] + rem;
-                        data_020a0f8c = 0;
+                        gWfsWakeupCardCounter = 0;
                         break;
                     }
                 }
@@ -1375,14 +1375,14 @@ static inline void FlushFileShareArea(char *base, unsigned int size) {
 }
 
 /* The other callees are C. */
-void func_02040c34(int isParent, int port, void (*stateCallback)(int),
+void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                    void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg) {
     WFSWork *G = &data_020a1fc0;
     OSIntrMode state = OS_DisableInterrupts();
-    if (data_020a0f84 != 0) {
+    if (gWfsInitialized != 0) {
         OS_RestoreInterrupts(state);
     } else {
-        data_020a0f84 = 1;
+        gWfsInitialized = 1;
         OS_RestoreInterrupts(state);
 
         G->is_parent = isParent;
@@ -1458,7 +1458,7 @@ void func_02040c34(int isParent, int port, void (*stateCallback)(int),
                 MI_CpuClear8(nd, FILE_SHARE_NODE_SIZE);
                 /* table_size is read through data_020a1fc0, not G, here and in the
                    child branch: the G-> spelling comes out 8 bytes short */
-                WBT_RegisterBlock(&nd->info, 0x20000, data_02082158, G->table,
+                WBT_RegisterBlock(&nd->info, 0x20000, gWbtBlockUserData, G->table,
                                   data_020a1fc0.table_size, 0);
                 nd->next = area->alive_list;
                 area->alive_list = nd;
@@ -1531,7 +1531,7 @@ void WFS_End(void) {
     WFSWork *work = &data_020a1fc0;
     OSIntrMode saved0 = OS_DisableInterrupts();
 
-    if (data_020a0f84 != 0) {
+    if (gWfsInitialized != 0) {
         void *table = work->table;
 
         if (table != 0) {
@@ -1556,14 +1556,14 @@ void WFS_End(void) {
         }
 
         WBT_End();
-        data_020a0f84 = 0;
+        gWfsInitialized = 0;
     }
 
     OS_RestoreInterrupts(saved0);
 }
 
 /* The file share's state: 2 once it is ready.
-   func_0203db64 waits for that before the download-play handshakes. */
+   Link_Init waits for that before the download-play handshakes. */
 int WFS_GetStatus(void) {
     return data_020a1fc0.state;
 }
@@ -1574,56 +1574,56 @@ int WFS_GetCurrentBitmap(void) {
 }
 
 /* Set the children the parent answers as one group (sync_bitmap), leaving
-   out bit 0, the parent itself, under the IRQ lock. Its one caller, func_0203ea5c, passes it WFS_GetCurrentBitmap's result
-   when there are more than two players (data_02099e18). */
+   out bit 0, the parent itself, under the IRQ lock. Its one caller, Link_StepWireless, passes it WFS_GetCurrentBitmap's result
+   when there are more than two players (gLinkPresentPlayerCount). */
 void WFS_EnableSync(u32 val) {
     OSIntrMode saved = OS_DisableInterrupts();
     data_020a1fc0.context.parent.sync_bitmap = val & ~1u;
     OS_RestoreInterrupts(saved);
 }
 
-/* Allocate the link's buffers. On a download-play child, rebuild the parent's WMBssDesc into data_020a0f54, keep its
-   channel in data_020a0f28 (and in data_020a1064's channel) and step its tgid. */
-void func_020408b0(unsigned short arg) {
+/* Allocate the link's buffers. On a download-play child, rebuild the parent's WMBssDesc into gParentBssDesc, keep its
+   channel in gLinkChannel (and in gLinkParentParamTemplate's channel) and step its tgid. */
+void Link_AllocateBuffers(unsigned short arg) {
     data_020a0f14 = arg;
-    data_020a0f94 = 0;
-    data_020a0f24 = 0;
-    data_020a0f2c = 1;
-    data_020a0f4c = Memory::Allocate(0x1300, 0x20);
-    data_020a0f44 = (WMParentParam *)Memory::Allocate(sizeof(WMParentParam), 0x20);
+    gWirelessStatus = 0;
+    gWirelessAid = 0;
+    gWirelessEntryOpen = 1;
+    gWmSystemBuffer = Memory::Allocate(0x1300, 0x20);
+    gWirelessParentParam = (WMParentParam *)Memory::Allocate(sizeof(WMParentParam), 0x20);
     data_020a0f48 = Memory::Allocate(0x20, 0x20);
-    data_020a0f54 = (WMBssDesc *)Memory::Allocate(sizeof(WMBssDesc), 0x20);
+    gParentBssDesc = (WMBssDesc *)Memory::Allocate(sizeof(WMBssDesc), 0x20);
     if (MB_IsMultiBootChild()) {
-        MB_ReadMultiBootParentBssDesc(data_020a0f54, 0x200, 0x20, 0, 1);
-        data_020a0f28 = data_020a0f54->channel;
-        ++data_020a0f54->gameInfo.tgid;
+        MB_ReadMultiBootParentBssDesc(gParentBssDesc, 0x200, 0x20, 0, 1);
+        gLinkChannel = gParentBssDesc->channel;
+        ++gParentBssDesc->gameInfo.tgid;
     }
-    data_020a0f74 = (WMDataSharingInfo *)Memory::Allocate(sizeof(WMDataSharingInfo), 0x20);
-    data_020a0f80 = (WMDataSet *)Memory::Allocate(sizeof(WMDataSet), 0x20);
-    data_020a0f58 = 0x220;
-    data_020a0f60 = Memory::Allocate(0x220, 0x20);
-    data_020a0f64 = 0x480;
-    data_020a0f68 = Memory::Allocate(0x480, 0x20);
-    data_020a1064.channel = data_020a0f28;
-    WM_Init(data_020a0f4c, 1);
+    gDataSharingInfo = (WMDataSharingInfo *)Memory::Allocate(sizeof(WMDataSharingInfo), 0x20);
+    gDataSharingSet = (WMDataSet *)Memory::Allocate(sizeof(WMDataSet), 0x20);
+    gMpSendBufferSize = 0x220;
+    gMpSendBuffer = Memory::Allocate(0x220, 0x20);
+    gMpRecvBufferSize = 0x480;
+    gMpRecvBuffer = Memory::Allocate(0x480, 0x20);
+    gLinkParentParamTemplate.channel = gLinkChannel;
+    WM_Init(gWmSystemBuffer, 1);
 }
 
-/* Start the link as the parent (target mode 3), as func_02040790 does
+/* Start the link as the parent (target mode 3), as Wireless_StartAsChild does
    for a child: from idle enable the hardware, while starting retarget,
-   while running as child retarget and reset. func_0203ea5c starts it
-   from idle when data_020a0f04 is 1. */
-void func_02040820(void) {
-    switch (data_020a0f94) {
+   while running as child retarget and reset. Link_StepWireless starts it
+   from idle when gLinkMode is 1. */
+void Wireless_StartAsParent(void) {
+    switch (gWirelessStatus) {
     case 0:
-        data_020a0f94 = 2;
-        data_020a0f5c = 3;
-        func_0203fd28();
+        gWirelessStatus = 2;
+        gWirelessTargetMode = 3;
+        Wireless_Enable();
         break;
     case 2:
-        data_020a0f5c = 3;
+        gWirelessTargetMode = 3;
         break;
     case 4:
-        data_020a0f5c = 3;
+        gWirelessTargetMode = 3;
         Wireless_Reset();
         break;
     case 1:
@@ -1633,22 +1633,22 @@ void func_02040820(void) {
 }
 
 /* Start the link as a child (target mode 4): from idle, mark it starting
-   (status 2) and enable the hardware (func_0203fd28); while starting,
+   (status 2) and enable the hardware (Wireless_Enable); while starting,
    just retarget; while running as parent, retarget and reset
-   (Wireless_Reset), which reconnects as a child. func_0203ea5c starts it
-   from idle when data_020a0f04 is 2. */
-void func_02040790(void) {
-    switch (data_020a0f94) {
+   (Wireless_Reset), which reconnects as a child. Link_StepWireless starts it
+   from idle when gLinkMode is 2. */
+void Wireless_StartAsChild(void) {
+    switch (gWirelessStatus) {
     case 0:
-        data_020a0f94 = 2;
-        data_020a0f5c = 4;
-        func_0203fd28();
+        gWirelessStatus = 2;
+        gWirelessTargetMode = 4;
+        Wireless_Enable();
         break;
     case 2:
-        data_020a0f5c = 4;
+        gWirelessTargetMode = 4;
         break;
     case 3:
-        data_020a0f5c = 4;
+        gWirelessTargetMode = 4;
         Wireless_Reset();
         break;
     case 1:
@@ -1657,259 +1657,259 @@ void func_02040790(void) {
     }
 }
 
-/* Shut the link down by its status data_020a0f94: while starting (2),
-   clear the target mode data_020a0f5c so the callback chain winds down;
+/* Shut the link down by its status gWirelessStatus: while starting (2),
+   clear the target mode gWirelessTargetMode so the callback chain winds down;
    while running (3 or 4), clear it and reset (Wireless_Reset). Idle or
-   error does nothing. func_0203db64 calls it when a handshake times out,
-   func_0203df40 when the link mode drops to 0, and the card pull-out
+   error does nothing. Link_Init calls it when a handshake times out,
+   Link_Step when the link mode drops to 0, and the card pull-out
    thread CardPulledOutThread until the status reads 0 or 1. */
-void func_02040724(void) {
-    switch (data_020a0f94) {
+void Wireless_Shutdown(void) {
+    switch (gWirelessStatus) {
     case 0:
         break;
     case 1:
         break;
     case 2:
-        data_020a0f5c = 0;
+        gWirelessTargetMode = 0;
         break;
     case 3:
     case 4:
-        data_020a0f5c = 0;
+        gWirelessTargetMode = 0;
         Wireless_Reset();
         break;
     }
 }
 
-/* The link status data_020a0f94: 0 idle, 1 error, 2 starting, 3 running
-   as parent, 4 running as child (func_0203fdac copies the target mode
+/* The link status gWirelessStatus: 0 idle, 1 error, 2 starting, 3 running
+   as parent, 4 running as child (Wireless_OnStartMP copies the target mode
    into it). */
-int func_02040714(void) {
-    return data_020a0f94;
+int Wireless_GetStatus(void) {
+    return gWirelessStatus;
 }
 
-/* This console's AID, data_020a0f24 (0 for the parent); func_0203fec4
-   keeps it once connected and func_020402a0 clears it on a reset. */
-int func_02040704(void) {
-    return data_020a0f24;
+/* This console's AID, gWirelessAid (0 for the parent); Wireless_OnStartConnect
+   keeps it once connected and Wireless_OnReset clears it on a reset. */
+int Wireless_GetAid(void) {
+    return gWirelessAid;
 }
 
 /* Step the data sharing: WM_StepDataSharing sends sendData and receives into
-   data_020a0f80.
+   gDataSharingSet.
    On success store the received set's receivedBitmap in *out and return 1;
    else 0. */
-int func_020406b4(unsigned char *sendData, unsigned short *out) {
-    if (WM_StepDataSharing(data_020a0f74, sendData, data_020a0f80) != WM_ERRCODE_SUCCESS)
+int Wireless_StepDataSharing(unsigned char *sendData, unsigned short *out) {
+    if (WM_StepDataSharing(gDataSharingInfo, sendData, gDataSharingSet) != WM_ERRCODE_SUCCESS)
         return 0;
-    *out = data_020a0f80->receivedBitmap;
+    *out = gDataSharingSet->receivedBitmap;
     return 1;
 }
 
 /* daPly_c aid's packet in the last shared-data step: WM_GetSharedDataAddress
-   on the sharing info data_020a0f74 and received set data_020a0f80.
-   func_0203ea5c unpacks each player's packet through it. */
-void *func_0204068c(unsigned short aid) {
-    return WM_GetSharedDataAddress(data_020a0f74, data_020a0f80, aid);
+   on the sharing info gDataSharingInfo and received set gDataSharingSet.
+   Link_StepWireless unpacks each player's packet through it. */
+void *Wireless_GetSharedData(unsigned short aid) {
+    return WM_GetSharedDataAddress(gDataSharingInfo, gDataSharingSet, aid);
 }
 
-/* Reload the parent parameters from the template at data_020a1064
+/* Reload the parent parameters from the template at gLinkParentParamTemplate
  * and give the session the next tgid. */
-void func_02040638(void) {
-    MI_CpuCopy32(&data_020a1064, data_020a0f44, sizeof(WMParentParam));
-    data_020a0f20 = data_020a0f20 + 1;
-    data_020a0f44->tgid = data_020a0f20;
+void Wireless_ReloadParentParam(void) {
+    MI_CpuCopy32(&gLinkParentParamTemplate, gWirelessParentParam, sizeof(WMParentParam));
+    gParentTgid = gParentTgid + 1;
+    gWirelessParentParam->tgid = gParentTgid;
 }
 
-/* Empty: the callback func_0203fd64 hands its open/close-entry request. */
-void func_02040634(void *arg) {}
+/* Empty: the callback Wireless_SetEntry hands its open/close-entry request. */
+void Wireless_OnSetEntry(void *arg) {}
 
-/* The callback func_0203fd28 hands WM_Enable. On success, for target mode data_020a0f5c 0 disable the
-   hardware again (func_0203fcec); for 3 or 4 power it on (func_0203fcb0).
-   An error sets the link status data_020a0f94 to 1. */
-void func_020405b4(void *arg) {
+/* The callback Wireless_Enable hands WM_Enable. On success, for target mode gWirelessTargetMode 0 disable the
+   hardware again (Wireless_Disable); for 3 or 4 power it on (Wireless_PowerOn).
+   An error sets the link status gWirelessStatus to 1. */
+void Wireless_OnEnable(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (data_020a0f5c) {
+        switch (gWirelessTargetMode) {
         case 0:
-            func_0203fcec();
+            Wireless_Disable();
             return;
         case 3:
         case 4:
-            func_0203fcb0();
+            Wireless_PowerOn();
             return;
         }
         return;
     }
-    data_020a0f94 = 1;
+    gWirelessStatus = 1;
 }
 
-/* The callback func_0203fcec hands WM_Disable. On success the link status data_020a0f94 drops to 0 (idle),
-   and a pending target mode data_020a0f5c starts the link again: 3 as
-   parent (func_02040820), 4 as child (func_02040790). An error sets the
+/* The callback Wireless_Disable hands WM_Disable. On success the link status gWirelessStatus drops to 0 (idle),
+   and a pending target mode gWirelessTargetMode starts the link again: 3 as
+   parent (Wireless_StartAsParent), 4 as child (Wireless_StartAsChild). An error sets the
    status to 1. */
-void func_02040504(void *arg) {
+void Wireless_OnDisable(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (data_020a0f5c) {
+        switch (gWirelessTargetMode) {
         case 0:
-            data_020a0f94 = 0;
+            gWirelessStatus = 0;
             break;
         case 3:
-            data_020a0f94 = 0;
-            func_02040820();
+            gWirelessStatus = 0;
+            Wireless_StartAsParent();
             break;
         case 4:
-            data_020a0f94 = 0;
-            func_02040790();
+            gWirelessStatus = 0;
+            Wireless_StartAsChild();
             break;
         }
     } else {
-        data_020a0f94 = 1;
+        gWirelessStatus = 1;
     }
 }
 
-/* The callback func_0203fcb0 hands WM_PowerOn. On success, for target mode data_020a0f5c 0 power off again
-   (func_0203fc74). For 3 (parent), install the indication callback
-   (func_0203fc38), then set the parent up (func_02040638,
-   func_0203fbc4); for 4 (child), install it and connect
-   (func_0203fb5c). A refused request clears the mode and resets
-   (Wireless_Reset). An error sets the link status data_020a0f94 to 1. */
-void func_02040408(void *arg) {
+/* The callback Wireless_PowerOn hands WM_PowerOn. On success, for target mode gWirelessTargetMode 0 power off again
+   (Wireless_PowerOff). For 3 (parent), install the indication callback
+   (Wireless_SetIndicationCallback), then set the parent up (Wireless_ReloadParentParam,
+   Wireless_SetParentParameter); for 4 (child), install it and connect
+   (Wireless_StartConnect). A refused request clears the mode and resets
+   (Wireless_Reset). An error sets the link status gWirelessStatus to 1. */
+void Wireless_OnPowerOn(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (data_020a0f5c) {
+        switch (gWirelessTargetMode) {
         case 0:
-            func_0203fc74();
+            Wireless_PowerOff();
             return;
         case 3:
-            if (func_0203fc38() == 0)
+            if (Wireless_SetIndicationCallback() == 0)
                 return;
-            func_02040638();
-            if (func_0203fbc4() != 0)
+            Wireless_ReloadParentParam();
+            if (Wireless_SetParentParameter() != 0)
                 return;
-            data_020a0f5c = 0;
+            gWirelessTargetMode = 0;
             Wireless_Reset();
             return;
         case 4:
-            if (func_0203fc38() != 1)
+            if (Wireless_SetIndicationCallback() != 1)
                 return;
-            if (func_0203fb5c() != 0)
+            if (Wireless_StartConnect() != 0)
                 return;
-            data_020a0f5c = 0;
+            gWirelessTargetMode = 0;
             Wireless_Reset();
             return;
         }
     } else {
-        data_020a0f94 = 1;
+        gWirelessStatus = 1;
     }
 }
 
-/* The callback func_0203fc74 hands WM_PowerOff. On success, for target mode data_020a0f5c 0 disable the
-   hardware (func_0203fcec); for 3 or 4 power it on again (func_0203fcb0).
-   An error sets the link status data_020a0f94 to 1. */
-void func_02040388(void *arg) {
+/* The callback Wireless_PowerOff hands WM_PowerOff. On success, for target mode gWirelessTargetMode 0 disable the
+   hardware (Wireless_Disable); for 3 or 4 power it on again (Wireless_PowerOn).
+   An error sets the link status gWirelessStatus to 1. */
+void Wireless_OnPowerOff(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
     int s;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        s = data_020a0f5c;
+        s = gWirelessTargetMode;
         switch (s) {
         case 0:
-            func_0203fcec();
+            Wireless_Disable();
             break;
         case 3:
         case 4:
-            func_0203fcb0();
+            Wireless_PowerOn();
             break;
         }
         return;
     }
-    data_020a0f94 = 1;
+    gWirelessStatus = 1;
 }
 
-/* Empty: the WM indication callback func_0203fc38 installs. */
-void func_02040384(void *arg) {}
+/* Empty: the WM indication callback Wireless_SetIndicationCallback installs. */
+void Wireless_OnIndication(void *arg) {}
 
 /* A file-scope object with an empty inline constructor. mwcc emits the
-   4-byte bx lr at 0x02075150. The object stays static so the linker drops
+   4-byte bx lr. The object stays static so the linker drops
    it: the cartridge has no storage for it, since this file's .bss run
-   starts at 0x020a0ef0, right after cstd_sqrt's. */
+   starts, right after cstd_sqrt's. */
 static EmptyInit sEmptyInit;
 
 /* The callback Wireless_Reset hands WM_Reset (command 1).
-   On success clear the AID data_020a0f24 and go on by target mode
-   data_020a0f5c: 0 powers off (func_0203fc74); 3 sets the parent up
-   again (func_02040638, then func_0203fbc4); 4 connects to the parent
-   again (func_0203fb5c). A refused request clears the mode and resets.
-   An error sets the link status data_020a0f94 to 1. */
-void func_020402a0(void *arg) {
+   On success clear the AID gWirelessAid and go on by target mode
+   gWirelessTargetMode: 0 powers off (Wireless_PowerOff); 3 sets the parent up
+   again (Wireless_ReloadParentParam, then Wireless_SetParentParameter); 4 connects to the parent
+   again (Wireless_StartConnect). A refused request clears the mode and resets.
+   An error sets the link status gWirelessStatus to 1. */
+void Wireless_OnReset(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
     int x;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        x = data_020a0f5c;
-        data_020a0f24 = 0;
+        x = gWirelessTargetMode;
+        gWirelessAid = 0;
         switch (x) {
         case 0:
-            func_0203fc74();
+            Wireless_PowerOff();
             return;
         case 3:
-            func_02040638();
-            if (func_0203fbc4() != 0)
+            Wireless_ReloadParentParam();
+            if (Wireless_SetParentParameter() != 0)
                 return;
-            data_020a0f5c = 0;
+            gWirelessTargetMode = 0;
             Wireless_Reset();
             return;
         case 4:
-            if (func_0203fb5c() != 0)
+            if (Wireless_StartConnect() != 0)
                 return;
-            data_020a0f5c = 0;
+            gWirelessTargetMode = 0;
             Wireless_Reset();
             return;
         }
     } else {
-        data_020a0f94 = 1;
+        gWirelessStatus = 1;
     }
 }
 
-/* The callback func_0203fbc4 hands WM_SetParentParameter. On success, for target mode data_020a0f5c 3 (parent) start
-   the parent (func_0203fb98); if that is refused, clear the mode and
+/* The callback Wireless_SetParentParameter hands WM_SetParentParameter. On success, for target mode gWirelessTargetMode 3 (parent) start
+   the parent (Wireless_StartParent); if that is refused, clear the mode and
    reset (Wireless_Reset). For 0 and 4 (child) just reset. An error
    clears the mode and resets. */
-void func_020401e8(void *arg) {
+void Wireless_OnSetParentParameter(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (data_020a0f5c) {
+        switch (gWirelessTargetMode) {
         case 0:
             Wireless_Reset();
             break;
         case 3:
-            if (func_0203fb98() != 0) {
+            if (Wireless_StartParent() != 0) {
                 return;
             }
-            data_020a0f5c = 0;
+            gWirelessTargetMode = 0;
             Wireless_Reset();
             break;
         case 4:
-            data_020a0f5c = 4;
+            gWirelessTargetMode = 4;
             Wireless_Reset();
             break;
         }
     } else {
-        data_020a0f5c = 0;
+        gWirelessTargetMode = 0;
         Wireless_Reset();
     }
 }
 
 /* The parent's WM_StartParent callback. A connecting child stays only when
  * its MAC address equals one of the three entries of data_020a0fbe whose
- * data_020a0f9d flag is set (func_02042748 compares the three halfwords);
- * data_020a0fa0[aid] then takes the address. Any other child is
+ * data_020a0f9d flag is set (MacAddress_Equals compares the three halfwords);
+ * gPlayerMacAddresses[aid] then takes the address. Any other child is
  * disconnected (WM_Disconnect). */
-void func_02040014(void *arg) {
+void Wireless_OnStartParent(void *arg) {
     WmStartParentCallback *cb = (WmStartParentCallback *)arg;
     int v;
 
@@ -1917,20 +1917,20 @@ void func_02040014(void *arg) {
         v = cb->state;
         switch (v) {
         case WM_STATECODE_PARENT_START: {
-            int sel = data_020a0f5c;
-            data_020a0f24 = 0;
+            int sel = gWirelessTargetMode;
+            gWirelessAid = 0;
             switch (sel) {
             case 0:
                 Wireless_Reset();
                 break;
             case 3:
-                if (func_0203faa8() != 0)
+                if (Wireless_StartMP() != 0)
                     return;
-                data_020a0f5c = 0;
+                gWirelessTargetMode = 0;
                 Wireless_Reset();
                 break;
             case 4:
-                data_020a0f5c = 4;
+                gWirelessTargetMode = 4;
                 Wireless_Reset();
                 break;
             }
@@ -1953,9 +1953,9 @@ void func_02040014(void *arg) {
             cnt = 1;
             do {
                 if (*flag_p != 0) {
-                    if (func_02042748(buf, item_p) != 0) {
+                    if (MacAddress_Equals(buf, item_p) != 0) {
                         u16 idx = cb->aid;
-                        MI_CpuCopy8(buf, data_020a0fa0[idx], 6);
+                        MI_CpuCopy8(buf, gPlayerMacAddresses[idx], 6);
                         matched = 1;
                         break;
                     }
@@ -1976,26 +1976,26 @@ void func_02040014(void *arg) {
             break;
         }
     } else {
-        data_020a0f5c = 0;
+        gWirelessTargetMode = 0;
         Wireless_Reset();
     }
 }
 
-/* The callback func_0203fb5c hands WM_StartConnect. An
-   error clears data_020a0f5c and resets the link (Wireless_Reset). On
-   success it resets when data_020a0f5c is 0 or 3, returns when it is
+/* The callback Wireless_StartConnect hands WM_StartConnect. An
+   error clears gWirelessTargetMode and resets the link (Wireless_Reset). On
+   success it resets when gWirelessTargetMode is 0 or 3, returns when it is
    anything but 4, and at 4 follows the state:
-     CONNECTED: keep the AID in data_020a0f24 (func_02040704 returns
-       it); unless data_020a0f94 is 4, start MP (func_0203faa8 returns 1
-       when WM_StartMP is accepted) and clear data_020a0f5c and reset if not.
-     DISCONNECTED: clear data_020a0f5c; reset unless data_020a0f94 is 2.
+     CONNECTED: keep the AID in gWirelessAid (Wireless_GetAid returns
+       it); unless gWirelessStatus is 4, start MP (Wireless_StartMP returns 1
+       when WM_StartMP is accepted) and clear gWirelessTargetMode and reset if not.
+     DISCONNECTED: clear gWirelessTargetMode; reset unless gWirelessStatus is 2.
      CONNECT_START, BEACON_LOST: nothing.
-     anything else: clear data_020a0f5c and reset. */
-void func_0203fec4(void *arg) {
+     anything else: clear gWirelessTargetMode and reset. */
+void Wireless_OnStartConnect(void *arg) {
     WmStartConnectCallback *p = (WmStartConnectCallback *)arg;
     int g;
     if (p->errcode == WM_ERRCODE_SUCCESS) {
-        g = data_020a0f5c;
+        g = gWirelessTargetMode;
         switch (g) {
         case 0:
         case 3:
@@ -2004,17 +2004,17 @@ void func_0203fec4(void *arg) {
         case 4:
             switch (p->state) {
             case WM_STATECODE_CONNECTED:
-                data_020a0f24 = p->aid;
-                if (data_020a0f94 == 4)
+                gWirelessAid = p->aid;
+                if (gWirelessStatus == 4)
                     return;
-                if (func_0203faa8() != 0)
+                if (Wireless_StartMP() != 0)
                     return;
-                data_020a0f5c = 0;
+                gWirelessTargetMode = 0;
                 Wireless_Reset();
                 return;
             case WM_STATECODE_DISCONNECTED:
-                data_020a0f5c = 0;
-                if (data_020a0f94 == 2)
+                gWirelessTargetMode = 0;
+                if (gWirelessStatus == 2)
                     return;
                 Wireless_Reset();
                 return;
@@ -2022,7 +2022,7 @@ void func_0203fec4(void *arg) {
             case WM_STATECODE_BEACON_LOST:
                 break;
             default:
-                data_020a0f5c = 0;
+                gWirelessTargetMode = 0;
                 Wireless_Reset();
                 return;
             }
@@ -2031,34 +2031,34 @@ void func_0203fec4(void *arg) {
             return;
         }
     } else {
-        data_020a0f5c = 0;
+        gWirelessTargetMode = 0;
         Wireless_Reset();
     }
 }
 
-/* The WM_StartMP callback func_0203faa8 installs. On MP_START: in link
+/* The WM_StartMP callback Wireless_StartMP installs. On MP_START: in link
    mode 0 reset; as parent (3) or child (4) start data sharing
-   (func_0203fa50), and if that fails clear the mode and reset, else copy
-   the mode into the link status data_020a0f94 and go on (WFS_Start).
+   (Wireless_StartDataSharing), and if that fails clear the mode and reset, else copy
+   the mode into the link status gWirelessStatus and go on (WFS_Start).
    TIMEOUT, INVALID_POLLBITMAP and SEND_FAILED are let pass; any other
    error clears the mode and resets. */
-void func_0203fdac(void *arg) {
+void Wireless_OnStartMP(void *arg) {
     WMStartMPCallback *cb = (WMStartMPCallback *)arg;
     unsigned short errcode = cb->errcode;
     if (errcode == WM_ERRCODE_SUCCESS) {
         switch (cb->state) {
         case WM_STATECODE_MP_START:
-            switch (data_020a0f5c) {
+            switch (gWirelessTargetMode) {
             case 0:
                 Wireless_Reset();
                 return;
             case 3:
             case 4:
-                if (func_0203fa50() == 0) {
-                    data_020a0f5c = 0;
+                if (Wireless_StartDataSharing() == 0) {
+                    gWirelessTargetMode = 0;
                     Wireless_Reset();
                 } else {
-                    data_020a0f94 = data_020a0f5c;
+                    gWirelessStatus = gWirelessTargetMode;
                     WFS_Start();
                 }
                 return;
@@ -2078,117 +2078,117 @@ void func_0203fdac(void *arg) {
         case WM_ERRCODE_SEND_FAILED:
             return;
         default:
-            data_020a0f5c = 0;
+            gWirelessTargetMode = 0;
             Wireless_Reset();
             return;
         }
     }
 }
 
-/* Open (data_020a0f2c 1) or close (0) the parent to new children:
+/* Open (gWirelessEntryOpen 1) or close (0) the parent to new children:
    WMi_SetMPParentFlag sends WM command 0x23 with that flag, MP-parent state only,
-   and func_02040634 (empty) as the callback. func_0203ea5c closes it when
+   and Wireless_OnSetEntry (empty) as the callback. Link_StepWireless closes it when
    every child slot is taken and reopens it when one frees, which is what
-   the SDK's WM_SetEntry does. As func_0203fc74 otherwise. */
-int func_0203fd64(void) {
-    if (WMi_SetMPParentFlag(func_02040634, data_020a0f2c) != WM_ERRCODE_OPERATING) {
-        data_020a0f94 = 1;
+   the SDK's WM_SetEntry does. As Wireless_PowerOff otherwise. */
+int Wireless_SetEntry(void) {
+    if (WMi_SetMPParentFlag(Wireless_OnSetEntry, gWirelessEntryOpen) != WM_ERRCODE_OPERATING) {
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
 /* Enable the wireless hardware: WM_Enable sends WM command 3 (the
-   SDK's WM_APIID_ENABLE, ready state only) with func_020405b4 as the
-   callback. As func_0203fc74 otherwise. */
-int func_0203fd28(void) {
-    if (WM_Enable(func_020405b4) != WM_ERRCODE_OPERATING) {
-        data_020a0f94 = 1;
+   SDK's WM_APIID_ENABLE, ready state only) with Wireless_OnEnable as the
+   callback. As Wireless_PowerOff otherwise. */
+int Wireless_Enable(void) {
+    if (WM_Enable(Wireless_OnEnable) != WM_ERRCODE_OPERATING) {
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
 /* Disable the wireless hardware: WM_Disable sends WM command 4 (the
-   SDK's WM_APIID_DISABLE, stop state only) with func_02040504 as the
-   callback. As func_0203fc74 otherwise. */
-int func_0203fcec(void) {
-    if (WM_Disable(func_02040504) != WM_ERRCODE_OPERATING) {
-        data_020a0f94 = 1;
+   SDK's WM_APIID_DISABLE, stop state only) with Wireless_OnDisable as the
+   callback. As Wireless_PowerOff otherwise. */
+int Wireless_Disable(void) {
+    if (WM_Disable(Wireless_OnDisable) != WM_ERRCODE_OPERATING) {
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
 /* Power the wireless hardware on: WM_PowerOn sends WM command 5 (the
-   SDK's WM_APIID_POWER_ON, stop state only) with func_02040408 as the
-   callback. As func_0203fc74 otherwise. */
-int func_0203fcb0(void) {
-    if (WM_PowerOn(func_02040408) != WM_ERRCODE_OPERATING) {
-        data_020a0f94 = 1;
+   SDK's WM_APIID_POWER_ON, stop state only) with Wireless_OnPowerOn as the
+   callback. As Wireless_PowerOff otherwise. */
+int Wireless_PowerOn(void) {
+    if (WM_PowerOn(Wireless_OnPowerOn) != WM_ERRCODE_OPERATING) {
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
 /* Power the wireless hardware off: WM_PowerOff sends WM command 6 (the
-   SDK's WM_APIID_POWER_OFF, idle state only) with func_02040388 as the
-   callback. A refusal sets the link status data_020a0f94 to 1 (error) and
-   returns 0; otherwise 1. func_0203fcb0, func_0203fcec, func_0203fd28
-   and func_0203fd64 are the same wrapper on other commands.
+   SDK's WM_APIID_POWER_OFF, idle state only) with Wireless_OnPowerOff as the
+   callback. A refusal sets the link status gWirelessStatus to 1 (error) and
+   returns 0; otherwise 1. Wireless_PowerOn, Wireless_Disable, Wireless_Enable
+   and Wireless_SetEntry are the same wrapper on other commands.
    Wireless_Reset is close: it sends WM command 1 (WM_Reset)
    but shuts the file share down (WFS_End) before it checks the
    result. */
-int func_0203fc74(void) {
-    if (WM_PowerOff(func_02040388) != WM_ERRCODE_OPERATING) {
-        data_020a0f94 = 1;
+int Wireless_PowerOff(void) {
+    if (WM_PowerOff(Wireless_OnPowerOff) != WM_ERRCODE_OPERATING) {
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
-/* Install func_02040384 as the WM indication callback. A refusal sets the link status data_020a0f94 to 1
+/* Install Wireless_OnIndication as the WM indication callback. A refusal sets the link status gWirelessStatus to 1
    (error). */
-int func_0203fc38(void) {
-    if (WM_SetIndCallback(func_02040384) != WM_ERRCODE_SUCCESS) {
-        data_020a0f94 = 1;
+int Wireless_SetIndicationCallback(void) {
+    if (WM_SetIndCallback(Wireless_OnIndication) != WM_ERRCODE_SUCCESS) {
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
 int Wireless_Reset(void) {
-    int r = WM_Reset(func_020402a0);
+    int r = WM_Reset(Wireless_OnReset);
     WFS_End();
     if (r != WM_ERRCODE_OPERATING) {
-        data_020a0f94 = 1;
+        gWirelessStatus = 1;
         return 0;
     }
     return 1;
 }
 
 /* Set the parent parameters: WM_SetParentParameter on the
-   WMParentParam in data_020a0f44, with func_020401e8 as the callback, which
-   starts the parent (func_0203fb98). 1 when the request is accepted (2). */
-int func_0203fbc4(void) {
-    return WM_SetParentParameter(func_020401e8, data_020a0f44) == WM_ERRCODE_OPERATING;
+   WMParentParam in gWirelessParentParam, with Wireless_OnSetParentParameter as the callback, which
+   starts the parent (Wireless_StartParent). 1 when the request is accepted (2). */
+int Wireless_SetParentParameter(void) {
+    return WM_SetParentParameter(Wireless_OnSetParentParameter, gWirelessParentParam) == WM_ERRCODE_OPERATING;
 }
 
 /* Start as parent: WM_StartParent sends WM command 8 (the SDK's
-   WM_APIID_START_PARENT) with func_02040014 as the callback. 1 when the
+   WM_APIID_START_PARENT) with Wireless_OnStartParent as the callback. 1 when the
    request is accepted (2). */
-int func_0203fb98(void) {
-    return WM_StartParent(func_02040014) == WM_ERRCODE_OPERATING;
+int Wireless_StartParent(void) {
+    return WM_StartParent(Wireless_OnStartParent) == WM_ERRCODE_OPERATING;
 }
 
 /* Connect to the chosen parent: WM_StartConnect on the
-   WMBssDesc in data_020a0f54, no SSID, with func_0203fec4 as the callback.
+   WMBssDesc in gParentBssDesc, no SSID, with Wireless_OnStartConnect as the callback.
    1 when the request is accepted (2). */
-int func_0203fb5c(void) {
-    return WM_StartConnect(func_0203fec4, data_020a0f54, 0) == WM_ERRCODE_OPERATING;
+int Wireless_StartConnect(void) {
+    return WM_StartConnect(Wireless_OnStartConnect, gParentBssDesc, 0) == WM_ERRCODE_OPERATING;
 }
 
-/* func_0203faa8 at 0x0203faa8 (arm9), size 0xb4
+/* Wireless_StartMP
  * Compiler mwccarm 1.2/sp2p3, flags:
  * -O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc
  * The ne-path must be textually first: plain ==/!= return spellings canonicalize to
@@ -2197,12 +2197,12 @@ int func_0203fb5c(void) {
 
 /* WM_StartMPEx's mpFreq (the sixth argument) is 1 unless the parent
  * parameters ask for continuous MP (CS_Flag). */
-int func_0203faa8(void) {
-    unsigned short flag = (unsigned short)(data_020a0f44->CS_Flag == 0 ? 1 : 0);
-    unsigned short s0 = (unsigned short)data_020a0f58;
+int Wireless_StartMP(void) {
+    unsigned short flag = (unsigned short)(gWirelessParentParam->CS_Flag == 0 ? 1 : 0);
+    unsigned short s0 = (unsigned short)gMpSendBufferSize;
 
-    int r = WM_StartMPEx(func_0203fdac, (u16 *)data_020a0f68, (unsigned short)data_020a0f64,
-                         (u16 *)data_020a0f60, s0, flag, 0, 0, 0, 0, 1);
+    int r = WM_StartMPEx(Wireless_OnStartMP, (u16 *)gMpRecvBuffer, (unsigned short)gMpRecvBufferSize,
+                         (u16 *)gMpSendBuffer, s0, flag, 0, 0, 0, 0, 1);
 
     if (r == WM_ERRCODE_OPERATING) {
     } else {
@@ -2212,63 +2212,63 @@ int func_0203faa8(void) {
 }
 
 /* Start data sharing once MP is running: WM_StartDataSharing
-   on the 0x420-byte WMDataSharingInfo func_020408b0 allocates
-   into data_020a0f74, port 0xc, the four AIDs 0..3 (0xf), 0x20 bytes per
-   station, and double mode when data_020a0f14 (func_020408b0's argument) is
+   on the 0x420-byte WMDataSharingInfo Link_AllocateBuffers allocates
+   into gDataSharingInfo, port 0xc, the four AIDs 0..3 (0xf), 0x20 bytes per
+   station, and double mode when data_020a0f14 (Link_AllocateBuffers's argument) is
    at most 1. 1 when it succeeds, 0 when it fails. */
-int func_0203fa50(void) {
+int Wireless_StartDataSharing(void) {
     int flag = (data_020a0f14 <= 1) ? 1 : 0;
-    if (WM_StartDataSharing(data_020a0f74, 0xc, 0xf, 0x20, flag) != WM_ERRCODE_SUCCESS)
+    if (WM_StartDataSharing(gDataSharingInfo, 0xc, 0xf, 0x20, flag) != WM_ERRCODE_SUCCESS)
         return 0;
     return 1;
 }
 
 /* Pick a quiet wireless channel. sysBuf is the WM system buffer
-   (func_0203e20c allocates 0xb000 bytes), callback the one that receives
-   the {result, channel} pair (func_0203e978). Refuse with -10 unless idle
+   (Link_StepDownloadPlayParent allocates 0xb000 bytes), callback the one that receives
+   the {result, channel} pair (Link_OnChannelMeasured). Refuse with -10 unless idle
    (state 3); then initialize WM (WM_Initialize, command 0, DMA 1) with
-   func_0203f920 as the callback: -1 if that is refused, else state 0.
+   ChannelMeasure_WmCallback as the callback: -1 if that is refused, else state 0.
    Every allowed channel is then measured and one of the least busy drawn
-   at random (func_0203f714), the shape of NitroSDK's wireless sample
+   at random (OnChannelMeasured), the shape of NitroSDK's wireless sample
    library's channel measurement. */
-void func_0203f9d4(void *sysBuf, ChannelMeasureCallback callback) {
-    data_020a0f90 = callback;
-    if (data_02099e20 != 3) {
-        func_0203f650(-10);
+void ChannelMeasure_Start(void *sysBuf, ChannelMeasureCallback callback) {
+    gChannelMeasureCallback = callback;
+    if (gChannelMeasureState != 3) {
+        ChannelMeasure_Report(-10);
         return;
     }
-    if (WM_Initialize(sysBuf, func_0203f920, 1) != WM_ERRCODE_OPERATING) {
-        func_0203f650(-1);
+    if (WM_Initialize(sysBuf, ChannelMeasure_WmCallback, 1) != WM_ERRCODE_OPERATING) {
+        ChannelMeasure_Report(-1);
         return;
     }
-    func_0203f6a4(0);
+    ChannelMeasure_SetState(0);
 }
 
 /* The WM callback for the channel measurement, by the API id of the
    result: WM_Initialize fails with -2 or starts measuring,
-   WM_MeasureChannel goes to func_0203f714, and WM_End returns to idle,
-   reports data_020a0f18 and drops the caller's callback. Anything else
+   WM_MeasureChannel goes to OnChannelMeasured, and WM_End returns to idle,
+   reports gChannelMeasureOutcome and drops the caller's callback. Anything else
    just reports. */
-void func_0203f920(void *arg) {
+void ChannelMeasure_WmCallback(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     switch (cb->apiid) {
     case WM_APIID_INITIALIZE:
         if (cb->errcode != WM_ERRCODE_SUCCESS)
-            func_0203f650(-2);
+            ChannelMeasure_Report(-2);
         else
-            func_0203f8a4();
+            ChannelMeasure_Begin();
         break;
     case WM_APIID_MEASURE_CHANNEL:
-        ((WMMeasureChannelCallback *)arg)->func_0203f714();
+        ((WMMeasureChannelCallback *)arg)->OnChannelMeasured();
         break;
     case WM_APIID_END:
-        func_0203f6a4(3);
-        func_0203f650(data_020a0f18);
-        data_020a0f90 = 0;
+        ChannelMeasure_SetState(3);
+        ChannelMeasure_Report(gChannelMeasureOutcome);
+        gChannelMeasureCallback = 0;
         break;
     default:
-        func_0203f650(data_020a0f18);
+        ChannelMeasure_Report(gChannelMeasureOutcome);
         break;
     }
 }
@@ -2277,17 +2277,17 @@ void func_0203f920(void *arg) {
    best busy ratio above any real one (0x65, past 100 percent) and measure
    from channel 1. No allowed channel ends with -9, a refused request with
    -3; otherwise enter state 1. */
-void func_0203f8a4(void) {
+void ChannelMeasure_Begin(void) {
     int r;
-    data_020a0f18 = 0;
-    data_020a0f34 = 0x65;
-    r = func_0203f818(1);
+    gChannelMeasureOutcome = 0;
+    gChannelMeasureBestRatio = 0x65;
+    r = ChannelMeasure_MeasureNext(1);
     if (r == 1) {
-        func_0203f6e8(-9);
+        ChannelMeasure_Finish(-9);
     } else if (r == 2) {
-        func_0203f6e8(-3);
+        ChannelMeasure_Finish(-3);
     } else {
-        func_0203f6a4(1);
+        ChannelMeasure_SetState(1);
     }
 }
 
@@ -2296,7 +2296,7 @@ void func_0203f8a4(void) {
    up to channel 14, 2 when the measure request (WM_MeasureChannel: WM command
    0x1e, the SDK's WM_APIID_MEASURE_CHANNEL, with ccaMode 3, edThreshold
    0x11 and a measure time of 0x1e) is refused, else 0. */
-int func_0203f818(u16 channel) {
+int ChannelMeasure_MeasureNext(u16 channel) {
     u16 n = channel;
     u16 mask = WM_GetAllowedChannel();
     while (((1 << (n - 1)) & mask) == 0) {
@@ -2304,79 +2304,79 @@ int func_0203f818(u16 channel) {
         if (n > 0xe)
             return 1;
     }
-    if (WM_MeasureChannel(func_0203f920, 3, 0x11, n, 0x1e) != WM_ERRCODE_OPERATING)
+    if (WM_MeasureChannel(ChannelMeasure_WmCallback, 3, 0x11, n, 0x1e) != WM_ERRCODE_OPERATING)
         return 2;
     return 0;
 }
 
 /* One channel measured: end with -4 if it failed. Otherwise keep the least
-   busy ratio in data_020a0f34 and the channels that share it in
-   data_020a0fd0 (data_020a0ef4 of them), then measure the next allowed
+   busy ratio in gChannelMeasureBestRatio and the channels that share it in
+   gChannelMeasureCandidates (gChannelMeasureCandidateCount of them), then measure the next allowed
    channel. Once none is left, draw one of the kept channels with
    OS_GetTickLo and finish with it; a refused request finishes with -3. */
-void WMMeasureChannelCallback::func_0203f714() {
+void WMMeasureChannelCallback::OnChannelMeasured() {
     u16 a, cur, v;
     int r;
     if (this->errcode != WM_ERRCODE_SUCCESS) {
-        func_0203f6e8(-4);
+        ChannelMeasure_Finish(-4);
         return;
     }
     a = this->ccaBusyRatio;
-    cur = data_020a0f34;
+    cur = gChannelMeasureBestRatio;
     v = this->channel;
     if (a < cur) {
-        data_020a0f34 = a;
-        data_020a0ef4 = 1;
-        data_020a0fd0[0] = v;
+        gChannelMeasureBestRatio = a;
+        gChannelMeasureCandidateCount = 1;
+        gChannelMeasureCandidates[0] = v;
     } else if (a == cur) {
-        data_020a0fd0[data_020a0ef4] = v;
-        data_020a0ef4++;
+        gChannelMeasureCandidates[gChannelMeasureCandidateCount] = v;
+        gChannelMeasureCandidateCount++;
     }
-    r = func_0203f818((u16)(v + 1));
+    r = ChannelMeasure_MeasureNext((u16)(v + 1));
     if (r == 1) {
         int n = OS_GetTickLo();
-        int idx = n % data_020a0ef4;
-        data_020a0f18 = data_020a0fd0[idx];
-        func_0203f6e8(data_020a0f18);
+        int idx = n % gChannelMeasureCandidateCount;
+        gChannelMeasureOutcome = gChannelMeasureCandidates[idx];
+        ChannelMeasure_Finish(gChannelMeasureOutcome);
     } else if (r == 2) {
-        func_0203f6e8(-3);
+        ChannelMeasure_Finish(-3);
     }
 }
 
 /* Finish a measurement with outcome v (a channel, or a negative error):
-   keep it in data_020a0f18 for the WM_End callback to report, start
+   keep it in gChannelMeasureOutcome for the WM_End callback to report, start
    WM_End and enter state 2. */
-void func_0203f6e8(short v) {
-    data_020a0f18 = v;
-    func_0203f6b4();
-    func_0203f6a4(2);
+void ChannelMeasure_Finish(short v) {
+    gChannelMeasureOutcome = v;
+    ChannelMeasure_EndWm();
+    ChannelMeasure_SetState(2);
 }
 
 /* Shut the wireless hardware down after a measurement: WM_End
    sends WM_APIID_END (2) through callback slot 2, with
-   func_0203f920 as the callback, and anything but 2 (the SDK's
+   ChannelMeasure_WmCallback as the callback, and anything but 2 (the SDK's
    WM_ERRCODE_OPERATING, "accepted") halts. */
-void func_0203f6b4(void) {
-    if (WM_End(func_0203f920) == WM_ERRCODE_OPERATING)
+void ChannelMeasure_EndWm(void) {
+    if (WM_End(ChannelMeasure_WmCallback) == WM_ERRCODE_OPERATING)
         return;
     OS_Terminate();
 }
 
 /* Set the channel measurement's state word. As the callers use it: 0
-   initializing WM (func_0203f9d4), 1 measuring (func_0203f8a4), 2 shutting
-   WM down (func_0203f6e8), 3 idle, set when WM_End completes
-   (func_0203f920). func_0203f9d4 refuses to start unless it reads 3. */
-void func_0203f6a4(int v) {
-    data_02099e20 = v;
+   initializing WM (ChannelMeasure_Start), 1 measuring (ChannelMeasure_Begin), 2 shutting
+   WM down (ChannelMeasure_Finish), 3 idle, set when WM_End completes
+   (ChannelMeasure_WmCallback). ChannelMeasure_Start refuses to start unless it reads 3. */
+void ChannelMeasure_SetState(int v) {
+    gChannelMeasureState = v;
 }
 
 /* Report the channel measurement's outcome to the caller's callback
-   (data_020a0f90, set by func_0203f9d4): a positive x is the chosen channel,
+   (gChannelMeasureCallback, set by ChannelMeasure_Start): a positive x is the chosen channel,
    sent with result 0; zero or a negative error code is sent as the result
    with channel 0. */
-void func_0203f650(int x) {
+void ChannelMeasure_Report(int x) {
     ChannelMeasureReply reply;
-    ChannelMeasureCallback fn = data_020a0f90;
+    ChannelMeasureCallback fn = gChannelMeasureCallback;
     if (fn == 0)
         return;
     if (x > 0) {
@@ -2389,38 +2389,32 @@ void func_0203f650(int x) {
     fn(&reply);
 }
 
-/* func_0203f644 @ 0x203f644 (arm9) -- tail-call veneer to WFS_GetStatus (0x2040a94).
- * ldr ip, [pc]; bx ip; .word 0x2040a94
+/* Link_OnWfsStateChanged -- the WFS state callback: a tail-call veneer to
+ * WFS_GetStatus (ldr ip, [pc]; bx ip; then the target's address). The
+ * state argument is unused.
  */
 
-void func_0203f644(int state) {
+void Link_OnWfsStateChanged(int state) {
     WFS_GetStatus();
 }
 
-/* func_0203f604 at 0x0203f604
- *
- * Combined allocate/free helper. r0 (first arg) is unused.
- *   if (ptr == 0) return Memory::Allocate(size, 0x20);
- *   Memory::Deallocate(ptr);
- *   return 0;
- *
- *   0x0203c1d8 = Memory::Allocate(u32 size, s32 align)
- *   0x0203c1b4 = Memory::Deallocate(void *ptr)
- */
+/* The allocator callback the link hands its users: allocate `size` bytes
+ * (32-byte aligned) when ptr is 0, else free ptr and return 0. The first
+ * argument is unused. */
 
-void *func_0203f604(void *arg, unsigned int size, void *ptr) {
+void *Link_AllocateOrFree(void *arg, unsigned int size, void *ptr) {
     if (ptr == 0)
         return Memory::Allocate(size, 0x20);
     Memory::Deallocate(ptr);
     return 0;
 }
 
-/* The link step for modes 1 and 2 (func_0203df40): pack the local input
-   record into the send packet (see data_020a1020), hand it to the link, and
-   unpack each player's received packet (func_0204068c, by player index) into
-   data_020a1154. The loop runs until the link reports the frame synced or
+/* The link step for modes 1 and 2 (Link_Step): pack the local input
+   record into the send packet (see gLinkSendPacket), hand it to the link, and
+   unpack each player's received packet (Wireless_GetSharedData, by player index) into
+   gPlayerInputRecords. The loop runs until the link reports the frame synced or
    the timeout (0x12C frames, 0x4B0 the first time) runs out. */
-void func_0203ea5c(void) {
+void Link_StepWireless(void) {
     /* Declared in the ROM's register-assignment order: grouping these by
        use moves 42 words. */
     s32 timeout;
@@ -2458,16 +2452,16 @@ void func_0203ea5c(void) {
     /* allReady, allIn, anyIn and allEnd stay 0/1 search flags: an inline
        AllPeersHave()/AnyPeerHas() predicate re-colours registers (13-17 insns).
        Their loops walk a PlayerInputRecord pointer beside the index; indexing
-       data_020a1154[i] directly changes the loop's codegen. */
-    if (data_02099e1c != 0) {
-        func_020408b0(2);
-        data_02099e1c = 0;
+       gPlayerInputRecords[i] directly changes the loop's codegen. */
+    if (gLinkNeedsBuffers != 0) {
+        Link_AllocateBuffers(2);
+        gLinkNeedsBuffers = 0;
     }
     synced = 0;
-    timeout = data_020a0ef0 != 0 ? 300 : 1200;
+    timeout = gLinkInitialized != 0 ? 300 : 1200;
     gLinkStatusFlags |= 0x2000;
     gLinkStatusFlags &= 0xF0FF;
-    gLinkStatusFlags |= (data_020a0f28 << 8) & 0xF00;
+    gLinkStatusFlags |= (gLinkChannel << 8) & 0xF00;
     while (!synced && timeout != 0) {
         if (data_020a0ef8 != 0) {
             if (gLinkStatusFlags & 0x4000) {
@@ -2479,35 +2473,35 @@ void func_0203ea5c(void) {
                 } else {
                     chunk = data_020a0ef8 - 1;
                 }
-                data_020a1040.flags |= 1;
-                MI_CpuCopy8(&data_020a1040.flags, data_020a1020, 2);
-                MI_CpuCopy8(&chunk, &data_020a1020[0x2], 1);
-                MI_CpuCopy8(&data_020a10a4[chunk], &data_020a1020[0x3], 0x16);
+                gLocalInputRecord.flags |= 1;
+                MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, 2);
+                MI_CpuCopy8(&chunk, &gLinkSendPacket[0x2], 1);
+                MI_CpuCopy8(&gPlayerProfiles[chunk], &gLinkSendPacket[0x3], 0x16);
             } else {
-                data_020a1040.flags &= 0xFFFE;
+                gLocalInputRecord.flags &= 0xFFFE;
             }
         }
         if (data_020a0ef8 == 0) {
-            MI_CpuCopy8(&data_020a1040.flags, data_020a1020, 2);
-            MI_CpuCopy8(&data_020a1040.frame, &data_020a1020[0x2], 4);
-            MI_CpuCopy8(&data_020a1040.keys, &data_020a1020[0x6], 2);
-            MI_CpuCopy8(&data_020a1040.touch.x, &data_020a1020[0x8], 1);
-            MI_CpuCopy8(&data_020a1040.touch.y, &data_020a1020[0x9], 1);
-            MI_CpuCopy8(&data_020a1040.touch.touch, &data_020a1020[0xa], 1);
-            MI_CpuCopy8(&data_020a1040.inputYaw, &data_020a1020[0xb], 2);
-            MI_CpuCopy8(&data_020a0f08, &data_020a1020[0xd], 1);
-            MI_CpuCopy8(&data_020a0f00, &data_020a1020[0xe], 1);
-            MI_CpuCopy8(data_020a1040.settings, &data_020a1020[0xf], 0x11);
+            MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, 2);
+            MI_CpuCopy8(&gLocalInputRecord.frame, &gLinkSendPacket[0x2], 4);
+            MI_CpuCopy8(&gLocalInputRecord.keys, &gLinkSendPacket[0x6], 2);
+            MI_CpuCopy8(&gLocalInputRecord.touch.x, &gLinkSendPacket[0x8], 1);
+            MI_CpuCopy8(&gLocalInputRecord.touch.y, &gLinkSendPacket[0x9], 1);
+            MI_CpuCopy8(&gLocalInputRecord.touch.touch, &gLinkSendPacket[0xa], 1);
+            MI_CpuCopy8(&gLocalInputRecord.inputYaw, &gLinkSendPacket[0xb], 2);
+            MI_CpuCopy8(&gLinkPostedPlayerCount, &gLinkSendPacket[0xd], 1);
+            MI_CpuCopy8(&gOwnerLanguage, &gLinkSendPacket[0xe], 1);
+            MI_CpuCopy8(gLocalInputRecord.settings, &gLinkSendPacket[0xf], 0x11);
         }
         gLinkStatusFlags &= 0xBFFF;
-        switch (func_02040714()) {
+        switch (Wireless_GetStatus()) {
         case 0:
-            if (data_020a0f04 == 1) {
-                func_02040820();
-                func_02040c34(1, 1, &func_0203f644, &func_0203f604, 0);
-            } else if (data_020a0f04 == 2) {
-                func_02040790();
-                func_02040c34(0, 1, &func_0203f644, &func_0203f604, 0);
+            if (gLinkMode == 1) {
+                Wireless_StartAsParent();
+                WFS_Init(1, 1, &Link_OnWfsStateChanged, &Link_AllocateOrFree, 0);
+            } else if (gLinkMode == 2) {
+                Wireless_StartAsChild();
+                WFS_Init(0, 1, &Link_OnWfsStateChanged, &Link_AllocateOrFree, 0);
             }
             synced = 0;
             break;
@@ -2518,23 +2512,23 @@ void func_0203ea5c(void) {
             synced = 0;
             break;
         case 3:
-            synced = func_020406b4(data_020a1020, &sendStatus);
+            synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
             if (synced != 0) {
                 gLinkStatusFlags |= 0xC000;
             }
-            if (data_020a1154[0].flags & 0x2000) {
+            if (gPlayerInputRecords[0].flags & 0x2000) {
                 synced = 1;
             }
             break;
         case 4:
-            if ((data_020a1040.flags & 0x4000) && (data_020a1154[0].flags & 0x2000)) {
+            if ((gLocalInputRecord.flags & 0x4000) && (gPlayerInputRecords[0].flags & 0x2000)) {
                 synced = 1;
             } else {
-                synced = func_020406b4(data_020a1020, &sendStatus);
+                synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
                 if (synced != 0) {
                     gLinkStatusFlags |= 0xC000;
                 }
-                if (data_020a1040.flags & 0x4000) {
+                if (gLocalInputRecord.flags & 0x4000) {
                     synced = 1;
                 }
             }
@@ -2544,68 +2538,68 @@ void func_0203ea5c(void) {
             break;
         }
         if (gLinkStatusFlags & 0x4000) {
-            data_020a0f10 = func_02040704();
-            data_02099e18 = 0;
+            gLinkLocalPlayerId = Wireless_GetAid();
+            gLinkPresentPlayerCount = 0;
             timeout = 300;
-            hostPkt = (u8 *)func_0204068c(0);
+            hostPkt = (u8 *)Wireless_GetSharedData(0);
             if (hostPkt != 0) {
-                MI_CpuCopy8(hostPkt, &data_020a1154[0].flags, 2);
-                if (data_020a1154[0].flags & 0x8000) {
-                    if (data_020a1154[0].flags & 1) {
-                        if (data_020a0f10 != 0) {
+                MI_CpuCopy8(hostPkt, &gPlayerInputRecords[0].flags, 2);
+                if (gPlayerInputRecords[0].flags & 0x8000) {
+                    if (gPlayerInputRecords[0].flags & 1) {
+                        if (gLinkLocalPlayerId != 0) {
                             MI_CpuCopy8(hostPkt + 2, &chunk, 1);
                             switch (chunk) {
                             default:
                                 break;
                             case 0:
-                                data_020a1040.flags &= 0xFFFE;
-                                MI_CpuClear8(&data_020a10a4[0], 0x16);
-                                MI_CpuCopy8(hostPkt + 3, &data_020a10a4[0], 0x16);
+                                gLocalInputRecord.flags &= 0xFFFE;
+                                MI_CpuClear8(&gPlayerProfiles[0], 0x16);
+                                MI_CpuCopy8(hostPkt + 3, &gPlayerProfiles[0], 0x16);
                                 break;
                             case 1:
-                                MI_CpuClear8(&data_020a10a4[1], 0x16);
-                                MI_CpuCopy8(hostPkt + 3, &data_020a10a4[1], 0x16);
+                                MI_CpuClear8(&gPlayerProfiles[1], 0x16);
+                                MI_CpuCopy8(hostPkt + 3, &gPlayerProfiles[1], 0x16);
                                 break;
                             case 2:
-                                MI_CpuClear8(&data_020a10a4[2], 0x16);
-                                MI_CpuCopy8(hostPkt + 3, &data_020a10a4[2], 0x16);
+                                MI_CpuClear8(&gPlayerProfiles[2], 0x16);
+                                MI_CpuCopy8(hostPkt + 3, &gPlayerProfiles[2], 0x16);
                                 break;
                             case 3:
-                                MI_CpuClear8(&data_020a10a4[3], 0x16);
-                                MI_CpuCopy8(hostPkt + 3, &data_020a10a4[3], 0x16);
+                                MI_CpuClear8(&gPlayerProfiles[3], 0x16);
+                                MI_CpuCopy8(hostPkt + 3, &gPlayerProfiles[3], 0x16);
                                 break;
                             }
                         }
                         synced = 0;
                     } else {
                         for (aid = 0; aid < 4; aid++) {
-                            pkt = (u8 *)func_0204068c(aid);
-                            MI_CpuClear8(&data_020a1154[aid], sizeof(PlayerInputRecord));
+                            pkt = (u8 *)Wireless_GetSharedData(aid);
+                            MI_CpuClear8(&gPlayerInputRecords[aid], sizeof(PlayerInputRecord));
                             if (pkt != 0) {
-                                MI_CpuCopy8(pkt, &data_020a1154[aid].flags, 2);
-                                if (data_020a1154[aid].flags & 0x8000) {
-                                    data_02099e18++;
-                                    MI_CpuCopy8(pkt + 2, &data_020a1154[aid].frame, 4);
-                                    MI_CpuCopy8(pkt + 6, &data_020a1154[aid].keys, 2);
-                                    MI_CpuCopy8(pkt + 8, &data_020a1154[aid].touch.x, 1);
-                                    MI_CpuCopy8(pkt + 9, &data_020a1154[aid].touch.y, 1);
-                                    MI_CpuCopy8(pkt + 0xA, &data_020a1154[aid].touch.touch, 1);
-                                    MI_CpuCopy8(pkt + 0xB, &data_020a1154[aid].inputYaw, 2);
-                                    MI_CpuCopy8(pkt + 0xF, data_020a1154[aid].settings, 0x11);
-                                    if ((data_020a0f10 != 0) && (aid == 0)) {
-                                        MI_CpuCopy8(pkt + 0xD, &data_020a0f08, 1);
-                                        MI_CpuCopy8(pkt + 0xE, &data_020a0f00, 1);
+                                MI_CpuCopy8(pkt, &gPlayerInputRecords[aid].flags, 2);
+                                if (gPlayerInputRecords[aid].flags & 0x8000) {
+                                    gLinkPresentPlayerCount++;
+                                    MI_CpuCopy8(pkt + 2, &gPlayerInputRecords[aid].frame, 4);
+                                    MI_CpuCopy8(pkt + 6, &gPlayerInputRecords[aid].keys, 2);
+                                    MI_CpuCopy8(pkt + 8, &gPlayerInputRecords[aid].touch.x, 1);
+                                    MI_CpuCopy8(pkt + 9, &gPlayerInputRecords[aid].touch.y, 1);
+                                    MI_CpuCopy8(pkt + 0xA, &gPlayerInputRecords[aid].touch.touch, 1);
+                                    MI_CpuCopy8(pkt + 0xB, &gPlayerInputRecords[aid].inputYaw, 2);
+                                    MI_CpuCopy8(pkt + 0xF, gPlayerInputRecords[aid].settings, 0x11);
+                                    if ((gLinkLocalPlayerId != 0) && (aid == 0)) {
+                                        MI_CpuCopy8(pkt + 0xD, &gLinkPostedPlayerCount, 1);
+                                        MI_CpuCopy8(pkt + 0xE, &gOwnerLanguage, 1);
                                     }
                                 }
                             }
                         }
-                        if (data_020a1154[data_020a0f10].flags & 0x8000) {
-                            if (data_020a0f10 == 0) {
+                        if (gPlayerInputRecords[gLinkLocalPlayerId].flags & 0x8000) {
+                            if (gLinkLocalPlayerId == 0) {
                                 if (data_020a0ef8 == 0) {
-                                    peers = data_02099e18;
+                                    peers = gLinkPresentPlayerCount;
                                     if (peers > 1) {
                                         allReady = 1;
-                                        for (rdyRec = &data_020a1154[1], rdyIdx = 1; rdyIdx < 4;
+                                        for (rdyRec = &gPlayerInputRecords[1], rdyIdx = 1; rdyIdx < 4;
                                              rdyRec++, rdyIdx++) {
                                             if ((rdyRec->flags & 0x8000) && !(rdyRec->flags & 1)) {
                                                 allReady = 0;
@@ -2614,14 +2608,14 @@ void func_0203ea5c(void) {
                                         }
                                         if ((allReady != 0) && (peers > 1)) {
                                             data_020a0ef8 = 5;
-                                            for (slot = 1, mac = &data_020a0fa0[1],
-                                                user = &data_020a10a4[1];
+                                            for (slot = 1, mac = &gPlayerMacAddresses[1],
+                                                user = &gPlayerProfiles[1];
                                                  slot < 4; mac++, user++, slot++) {
-                                                if (func_0204271c(*mac) == 0) {
+                                                if (MacAddress_IsZero(*mac) == 0) {
                                                     for (peerMac = data_020a0fbe,
-                                                        info = &data_020a10fc[1], peer = 1;
+                                                        info = &gDownloadPlayProfiles[1], peer = 1;
                                                          peer < 4; peerMac++, info++, peer++) {
-                                                        if (func_02042748(*mac, *peerMac) != 0) {
+                                                        if (MacAddress_Equals(*mac, *peerMac) != 0) {
                                                             MI_CpuCopy8(info, user, 0x16);
                                                         }
                                                     }
@@ -2630,47 +2624,47 @@ void func_0203ea5c(void) {
                                         }
                                     }
                                 }
-                                if (data_02099e18 > 1) {
+                                if (gLinkPresentPlayerCount > 1) {
                                     allIn = 1;
-                                    for (inRec = &data_020a1154[1], inIdx = 1; inIdx < 4;
+                                    for (inRec = &gPlayerInputRecords[1], inIdx = 1; inIdx < 4;
                                          inRec++, inIdx++) {
                                         if ((inRec->flags & 0x8000) && !(inRec->flags & 0x4000)) {
                                             allIn = 0;
                                             break;
                                         }
                                     }
-                                    if ((allIn != 0) && !(data_020a1154[0].flags & 0x2000) &&
-                                        !(data_020a1040.flags & 0x2000)) {
-                                        if (data_02099e18 > 2) {
+                                    if ((allIn != 0) && !(gPlayerInputRecords[0].flags & 0x2000) &&
+                                        !(gLocalInputRecord.flags & 0x2000)) {
+                                        if (gLinkPresentPlayerCount > 2) {
                                             WFS_EnableSync(WFS_GetCurrentBitmap());
                                         }
-                                        data_020a0f2c = 0;
-                                        while (func_0203fd64() != 1) {
+                                        gWirelessEntryOpen = 0;
+                                        while (Wireless_SetEntry() != 1) {
                                         }
-                                        data_020a1040.flags |= 0x2000;
+                                        gLocalInputRecord.flags |= 0x2000;
                                     }
                                     anyIn = 0;
-                                    for (anyRec = &data_020a1154[1], anyIdx = 1; anyIdx < 4;
+                                    for (anyRec = &gPlayerInputRecords[1], anyIdx = 1; anyIdx < 4;
                                          anyRec++, anyIdx++) {
                                         if ((anyRec->flags & 0x8000) && (anyRec->flags & 0x4000)) {
                                             anyIn = 1;
                                             break;
                                         }
                                     }
-                                    if ((anyIn == 0) && (data_020a1154[0].flags & 0x2000) &&
-                                        (data_020a1040.flags & 0x2000)) {
-                                        data_020a0f2c = 1;
-                                        while (func_0203fd64() != 1) {
+                                    if ((anyIn == 0) && (gPlayerInputRecords[0].flags & 0x2000) &&
+                                        (gLocalInputRecord.flags & 0x2000)) {
+                                        gWirelessEntryOpen = 1;
+                                        while (Wireless_SetEntry() != 1) {
                                         }
-                                        data_020a1040.flags &= 0xDFFF;
+                                        gLocalInputRecord.flags &= 0xDFFF;
                                     }
                                 }
                             }
-                            for (frameRec = data_020a1154, frameIdx = 0; frameIdx < 4;
+                            for (frameRec = gPlayerInputRecords, frameIdx = 0; frameIdx < 4;
                                  frameRec++, frameIdx++) {
                                 if ((frameRec->flags & 0x8000) &&
-                                    (frameRec->frame != data_020a1154[data_020a0f10].frame)) {
-                                    data_020a1040.frame = data_020a1154[0].frame;
+                                    (frameRec->frame != gPlayerInputRecords[gLinkLocalPlayerId].frame)) {
+                                    gLocalInputRecord.frame = gPlayerInputRecords[0].frame;
                                     gLinkStatusFlags |= 2;
                                     if (data_020a0efc == 0) {
                                         synced = 0;
@@ -2693,16 +2687,16 @@ void func_0203ea5c(void) {
             timeout--;
         }
         if (synced == 0) {
-            func_02042778();
+            WaitForVBlank_Veneer();
             if (gLinkStatusFlags & 0x4000) {
-                func_02042778();
+                WaitForVBlank_Veneer();
             }
         }
     }
     gLinkStatusFlags &= 0xDFFF;
     if (timeout != 0) {
-        own = &data_020a1154[data_020a0f10];
-        for (verIdx = 0, verRec = data_020a1154; verIdx < 4; verIdx++, verRec++) {
+        own = &gPlayerInputRecords[gLinkLocalPlayerId];
+        for (verIdx = 0, verRec = gPlayerInputRecords; verIdx < 4; verIdx++, verRec++) {
             if (verRec->flags & 0x8000) {
                 if (verRec->settings[LINK_BYTE_SYNC_POSITION] !=
                     own->settings[LINK_BYTE_SYNC_POSITION]) {
@@ -2717,47 +2711,47 @@ void func_0203ea5c(void) {
                 }
             }
         }
-        if ((data_020a1154[0].flags & 0x2000) || (data_020a1040.flags & 0x4000)) {
+        if ((gPlayerInputRecords[0].flags & 0x2000) || (gLocalInputRecord.flags & 0x4000)) {
             data_020a0efc = 3;
         }
         if (data_020a0efc != 0) {
             gLinkStatusFlags &= 0xFF60;
-            data_020a1040.settings[LINK_BYTE_SYNC_POSITION] = 0;
-            data_020a1040.settings[LINK_BYTE_SYNC_WINGS] = 0;
-            data_020a0f30 = 0;
-            data_020a1040.flags &= 0xEFFF;
+            gLocalInputRecord.settings[LINK_BYTE_SYNC_POSITION] = 0;
+            gLocalInputRecord.settings[LINK_BYTE_SYNC_WINGS] = 0;
+            gLinkHandshakePassed = 0;
+            gLocalInputRecord.flags &= 0xEFFF;
             data_020a0efc--;
         }
         if (data_020a0efc != 0) {
             return;
         }
         allEnd = 1;
-        for (endIdx = 0, endRec = data_020a1154; endIdx < 4; endIdx++, endRec++) {
+        for (endIdx = 0, endRec = gPlayerInputRecords; endIdx < 4; endIdx++, endRec++) {
             if ((endRec->flags & 0x8000) && !(endRec->flags & 0x1000)) {
                 allEnd = 0;
                 break;
             }
         }
-        if (!(data_020a1040.flags & 0x1000)) {
+        if (!(gLocalInputRecord.flags & 0x1000)) {
             return;
         }
         if (allEnd == 0) {
             return;
         }
-        data_020a1040.flags &= 0xEFFF;
-        data_020a0f30 = 1;
+        gLocalInputRecord.flags &= 0xEFFF;
+        gLinkHandshakePassed = 1;
         return;
     }
-    data_020a0f04 = 0;
+    gLinkMode = 0;
     gLinkStatusFlags |= 1;
 }
 
-/* The parent state callback func_0203e20c installs
+/* The parent state callback Link_StepDownloadPlayParent installs
    (MB_CommSetParentStateCallback). When child aid (0..3) connects it keeps
-   the child's MAC address in that slot of data_020a0fb8; on
-   MB_COMM_PSTATE_END it raises data_020a0f70, which func_0203e20c waits on.
+   the child's MAC address in that slot of gDownloadPlayMacAddresses; on
+   MB_COMM_PSTATE_END it raises gDownloadPlayWaitReleased, which Link_StepDownloadPlayParent waits on.
    The other states are ignored. */
-void func_0203e9a8(u16 aid, u32 status, void *arg) {
+void Link_OnParentStateChanged(u16 aid, u32 status, void *arg) {
     switch (status) {
     case MB_COMM_PSTATE_NONE:
     case MB_COMM_PSTATE_INIT_COMPLETE:
@@ -2767,7 +2761,7 @@ void func_0203e9a8(u16 aid, u32 status, void *arg) {
             return;
         if (arg == 0)
             return;
-        MI_CpuCopy8(((WmStartParentCallback *)arg)->macAddress, data_020a0fb8[aid], 6);
+        MI_CpuCopy8(((WmStartParentCallback *)arg)->macAddress, gDownloadPlayMacAddresses[aid], 6);
         break;
     case MB_COMM_PSTATE_DISCONNECTED:
     case MB_COMM_PSTATE_KICKED:
@@ -2780,7 +2774,7 @@ void func_0203e9a8(u16 aid, u32 status, void *arg) {
     case MB_COMM_PSTATE_MEMBER_FULL:
         break;
     case MB_COMM_PSTATE_END:
-        data_020a0f70 = 1;
+        gDownloadPlayWaitReleased = 1;
         break;
     case MB_COMM_PSTATE_ERROR:
     case MB_COMM_PSTATE_WAIT_TO_SEND:
@@ -2788,38 +2782,38 @@ void func_0203e9a8(u16 aid, u32 status, void *arg) {
     }
 }
 
-/* The callback func_0203e20c hands func_0203f9d4: on success, keep the
-   channel in data_020a0f28 (as func_020408b0 sets it from the parent's
-   WMBssDesc) and raise data_020a0f0c. */
-void func_0203e978(ChannelMeasureReply *reply) {
+/* The callback Link_StepDownloadPlayParent hands ChannelMeasure_Start: on success, keep the
+   channel in gLinkChannel (as Link_AllocateBuffers sets it from the parent's
+   WMBssDesc) and raise gChannelMeasureDone. */
+void Link_OnChannelMeasured(ChannelMeasureReply *reply) {
     if (reply->result != 0)
         return;
-    data_020a0f28 = reply->channel;
-    data_020a0f0c = 1;
+    gLinkChannel = reply->channel;
+    gChannelMeasureDone = 1;
 }
 
-/* Link mode 3's step (func_0203df40), a download-play parent by its
+/* Link mode 3's step (Link_Step), a download-play parent by its
    shape. Step 0 allocates 0xb000 bytes of work and picks a channel
-   (func_0203f9d4, with func_0203e978 keeping it). Step 2 starts the
-   parent with ids from data_020a1064 (the block func_0203db64 keeps),
-   this console's profile and func_0203e9a8 as the state callback. Step 3
+   (ChannelMeasure_Start, with Link_OnChannelMeasured keeping it). Step 2 starts the
+   parent with ids from gLinkParentParamTemplate (the block Link_Init keeps),
+   this console's profile and Link_OnParentStateChanged as the state callback. Step 3
    seats up to three children: a child in state 0xa is answered with 1,
-   one past the third with 0, and once data_020a0f70 is up and all are
+   one past the third with 0, and once gDownloadPlayWaitReleased is up and all are
    counted every child is answered with 2. Step 4 waits until each seated
    child is ready (MB_CommIsBootable), step 5 answers them with 3, and step 6
-   ends it. A stop request (data_020a0f40) in step 3, or a child lost in
+   ends it. A stop request (gDownloadPlayStopRequest) in step 3, or a child lost in
    steps 4 and 5, jumps to step 6; a lost child also sets link error bit
-   4. Every frame the local input record data_020a1040 is copied into all
-   four records of data_020a1154, and the channel goes into bits 8-11 of
+   4. Every frame the local input record gLocalInputRecord is copied into all
+   four records of gPlayerInputRecords, and the channel goes into bits 8-11 of
    gLinkStatusFlags. */
-void func_0203e20c(void) {
-    if (data_020a0f40 != 0 && data_020a0f50 == 3) {
+void Link_StepDownloadPlayParent(void) {
+    if (gDownloadPlayStopRequest != 0 && data_020a0f50 == 3) {
         data_020a0f50 = 6;
     }
     if (data_020a0f50 > 3 && data_020a0f50 < 6 &&
-        (data_020a0f08 != (u8)(MB_CommGetChildrenNumber() + 1) ||
+        (gLinkPostedPlayerCount != (u8)(MB_CommGetChildrenNumber() + 1) ||
          (u32)MB_CommGetChildrenNumber() < 1)) {
-        data_020a0f40 = 1;
+        gDownloadPlayStopRequest = 1;
         data_020a0f50 = 6;
         gLinkStatusFlags |= 4;
     }
@@ -2827,16 +2821,16 @@ void func_0203e20c(void) {
     switch (data_020a0f50) {
     case 0: {
         void *ptr = Memory::Allocate(0xB000, 0x20);
-        data_020a0f3c = ptr;
-        data_020a0f0c = 0;
-        func_0203f9d4(ptr, func_0203e978);
+        gMbWorkBuffer = ptr;
+        gChannelMeasureDone = 0;
+        ChannelMeasure_Start(ptr, Link_OnChannelMeasured);
         data_020a0f50 += 1;
         gLinkStatusFlags &= 0xFFFB;
         break;
     }
 
     case 1:
-        if (data_020a0f0c != 0) {
+        if (gChannelMeasureDone != 0) {
             data_020a0f50 += 1;
         }
         break;
@@ -2844,19 +2838,19 @@ void func_0203e20c(void) {
     case 2: {
         void *p;
         int size;
-        data_020a0f20 = (u16)OS_GetTickLo();
-        MB_Init(data_020a0f3c, data_020a10fc, data_020a1064.ggid[0], data_020a1064.ggid[1],
-                data_020a0f20, 1);
+        gParentTgid = (u16)OS_GetTickLo();
+        MB_Init(gMbWorkBuffer, gDownloadPlayProfiles, gLinkParentParamTemplate.ggid[0], gLinkParentParamTemplate.ggid[1],
+                gParentTgid, 1);
         MB_SetParentCommParam(0x1fe, 8, 3);
-        MB_CommSetParentStateCallback(func_0203e9a8);
-        MB_StartParent(data_020a0f28);
+        MB_CommSetParentStateCallback(Link_OnParentStateChanged);
+        MB_StartParent(gLinkChannel);
         size = MB_GetSegmentLength(0);
         p = Memory::Allocate(size, 0x20);
-        data_020a0f7c = p;
+        gMbSegmentBuffer = p;
         if (MB_ReadSegment(0, p, size) != 0) {
-            MB_RegisterFile(&data_020a0fec, data_020a0f7c);
+            MB_RegisterFile(&gLinkGameRegistry, gMbSegmentBuffer);
         }
-        data_020a0f70 = 0;
+        gDownloadPlayWaitReleased = 0;
         data_020a0f50 += 1;
         break;
     }
@@ -2876,10 +2870,10 @@ void func_0203e20c(void) {
         cnt2 = 1;
         i2 = cnt2;
         p9 = data_020a0f9d;
-        profile = &data_020a10fc[1];
+        profile = &gDownloadPlayProfiles[1];
 
         gLinkStatusFlags |= 0x9000;
-        data_020a0f08 = cnt2;
+        gLinkPostedPlayerCount = cnt2;
         do {
             *p9 = 0;
             MI_CpuClear8(profile, 0x16);
@@ -2891,7 +2885,7 @@ void func_0203e20c(void) {
         WM_ReadStatus(&data_020a1680);
 
         pIdx = data_020a0f9d;
-        childProfile = &data_020a10fc[1];
+        childProfile = &gDownloadPlayProfiles[1];
         idx = 1;
         sel1 = MB_COMM_RESPONSE_REQUEST_ACCEPT;
         oneVal = idx;
@@ -2906,7 +2900,7 @@ void func_0203e20c(void) {
                     }
                     *pIdx = oneVal;
                     MI_CpuCopy8(found, childProfile, 0x16);
-                    data_020a0f08 += 1;
+                    gLinkPostedPlayerCount += 1;
                 } else if (MB_CommGetParentState(idx) == MB_COMM_PSTATE_REQUESTED) {
                     MB_CommResponseRequest(idx, MB_COMM_RESPONSE_REQUEST_KICK);
                 }
@@ -2916,8 +2910,8 @@ void func_0203e20c(void) {
             childProfile++;
         } while (idx < 16);
 
-        if (data_020a0f70 != 0 && data_020a0f08 == cnt2) {
-            if ((u32)data_020a0f08 > 1U) {
+        if (gDownloadPlayWaitReleased != 0 && gLinkPostedPlayerCount == cnt2) {
+            if ((u32)gLinkPostedPlayerCount > 1U) {
                 u8 j;
                 u8 cnt;
                 int result;
@@ -2958,7 +2952,7 @@ void func_0203e20c(void) {
     }
 
     case 5:
-        if ((u32)data_020a0f08 > 1U) {
+        if ((u32)gLinkPostedPlayerCount > 1U) {
             int result;
             do {
                 u8 m;
@@ -2978,30 +2972,30 @@ void func_0203e20c(void) {
         break;
 
     case 6:
-        data_020a0f70 = 0;
+        gDownloadPlayWaitReleased = 0;
         gLinkStatusFlags &= 0x6FFF;
         MB_End();
         data_020a0f50 += 1;
         break;
 
     case 7:
-        if (data_020a0f70 != 0) {
+        if (gDownloadPlayWaitReleased != 0) {
             data_020a0f50 += 1;
         }
         break;
 
     default:
         data_020a0f50 = 0;
-        data_020a0f04 = 0;
-        Memory::Deallocate(data_020a0f3c);
-        Memory::Deallocate(data_020a0f7c);
-        if (data_020a0f40 != 0) {
+        gLinkMode = 0;
+        Memory::Deallocate(gMbWorkBuffer);
+        Memory::Deallocate(gMbSegmentBuffer);
+        if (gDownloadPlayStopRequest != 0) {
             u8 *p9d = data_020a0f9d;
-            MBUserInfo *profile = &data_020a10fc[1];
+            MBUserInfo *profile = &gDownloadPlayProfiles[1];
             u16(*pbe)[3] = data_020a0fbe;
             int sl;
-            data_020a0f40 = 0;
-            data_020a0f08 = 0;
+            gDownloadPlayStopRequest = 0;
+            gLinkPostedPlayerCount = 0;
             sl = 1;
             do {
                 *p9d = 0;
@@ -3016,24 +3010,24 @@ void func_0203e20c(void) {
         break;
     }
 
-    /* The same copy as func_0203e0ac, without clearing 0x8000. Here the
+    /* The same copy as Link_StepLocal, without clearing 0x8000. Here the
        settings bytes go through two walking byte pointers: an
        indexed settings[i] loop colours the registers differently. */
     {
-        u8 *src = (u8 *)&data_020a1040;
-        u8 *dst = (u8 *)data_020a1154;
+        u8 *src = (u8 *)&gLocalInputRecord;
+        u8 *dst = (u8 *)gPlayerInputRecords;
         int i;
 
         gLinkStatusFlags &= 0xF0FF;
-        gLinkStatusFlags |= (data_020a0f28 << 8) & 0xF00;
-        data_020a1154[0].flags = data_020a1154[1].flags = data_020a1154[2].flags =
-            data_020a1154[3].flags = data_020a1040.flags;
-        data_020a1154[0].keys = data_020a1154[1].keys = data_020a1154[2].keys =
-            data_020a1154[3].keys = data_020a1040.keys;
-        data_020a1154[0].touch = data_020a1154[1].touch = data_020a1154[2].touch =
-            data_020a1154[3].touch = data_020a1040.touch;
-        data_020a1154[0].inputYaw = data_020a1154[1].inputYaw = data_020a1154[2].inputYaw =
-            data_020a1154[3].inputYaw = data_020a1040.inputYaw;
+        gLinkStatusFlags |= (gLinkChannel << 8) & 0xF00;
+        gPlayerInputRecords[0].flags = gPlayerInputRecords[1].flags = gPlayerInputRecords[2].flags =
+            gPlayerInputRecords[3].flags = gLocalInputRecord.flags;
+        gPlayerInputRecords[0].keys = gPlayerInputRecords[1].keys = gPlayerInputRecords[2].keys =
+            gPlayerInputRecords[3].keys = gLocalInputRecord.keys;
+        gPlayerInputRecords[0].touch = gPlayerInputRecords[1].touch = gPlayerInputRecords[2].touch =
+            gPlayerInputRecords[3].touch = gLocalInputRecord.touch;
+        gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
+            gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
         for (i = 0; i < 17; i++) {
             dst[0x12] = dst[0x36] = dst[0x5a] = dst[0x7e] = src[0x12];
             src++;
@@ -3042,73 +3036,73 @@ void func_0203e20c(void) {
     }
 }
 
-/* The local-only link step (func_0203df40, mode 0): clear the record's 0x8000
-   flag and copy this frame's input record (data_020a1040) into all four
-   player records of data_020a1154. Each field is copied with one chained
+/* The local-only link step (Link_Step, mode 0): clear the record's 0x8000
+   flag and copy this frame's input record (gLocalInputRecord) into all four
+   player records of gPlayerInputRecords. Each field is copied with one chained
    assignment, record 3 first: the cartridge reads every record back before
    it stores the next, which is how mwccarm evaluates a = b = c, and takes
    the touch samples of records 3, 2 and 1 from their own addresses (the
    pool's 0x020a11c4, 0x020a11a0 and 0x020a117c). The byte loop runs 0x11
    times, over every settings byte. */
-void func_0203e0ac(void) {
+void Link_StepLocal(void) {
     int i;
 
-    data_020a1040.flags &= 0x7fff;
-    data_020a1154[0].flags = data_020a1154[1].flags = data_020a1154[2].flags =
-        data_020a1154[3].flags = data_020a1040.flags;
-    data_020a1154[0].keys = data_020a1154[1].keys = data_020a1154[2].keys = data_020a1154[3].keys =
-        data_020a1040.keys;
-    data_020a1154[0].touch = data_020a1154[1].touch = data_020a1154[2].touch =
-        data_020a1154[3].touch = data_020a1040.touch;
-    data_020a1154[0].inputYaw = data_020a1154[1].inputYaw = data_020a1154[2].inputYaw =
-        data_020a1154[3].inputYaw = data_020a1040.inputYaw;
+    gLocalInputRecord.flags &= 0x7fff;
+    gPlayerInputRecords[0].flags = gPlayerInputRecords[1].flags = gPlayerInputRecords[2].flags =
+        gPlayerInputRecords[3].flags = gLocalInputRecord.flags;
+    gPlayerInputRecords[0].keys = gPlayerInputRecords[1].keys = gPlayerInputRecords[2].keys = gPlayerInputRecords[3].keys =
+        gLocalInputRecord.keys;
+    gPlayerInputRecords[0].touch = gPlayerInputRecords[1].touch = gPlayerInputRecords[2].touch =
+        gPlayerInputRecords[3].touch = gLocalInputRecord.touch;
+    gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
+        gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
     for (i = 0; i < 17; i++) {
-        data_020a1154[0].settings[i] = data_020a1154[1].settings[i] = data_020a1154[2].settings[i] =
-            data_020a1154[3].settings[i] = data_020a1040.settings[i];
+        gPlayerInputRecords[0].settings[i] = gPlayerInputRecords[1].settings[i] = gPlayerInputRecords[2].settings[i] =
+            gPlayerInputRecords[3].settings[i] = gLocalInputRecord.settings[i];
     }
 }
 
-/* Sample this frame's local input into data_020a1040, the buttons and the
+/* Sample this frame's local input into gLocalInputRecord, the buttons and the
    calibrated touch point, then run the link step for the current mode
-   (data_020a0f04: 0 local only, func_0203e0ac; 1 and 2 func_0203ea5c; 3
-   func_0203e20c) and count the frame. When the mode has just dropped back to
-   0 from 1 or 2, it shuts the link down with func_02040724. */
-void func_0203df40(void) {
+   (gLinkMode: 0 local only, Link_StepLocal; 1 and 2 Link_StepWireless; 3
+   Link_StepDownloadPlayParent) and count the frame. When the mode has just dropped back to
+   0 from 1 or 2, it shuts the link down with Wireless_Shutdown. */
+void Link_Step(void) {
     TPData sample;
     u8 sel;
 
-    data_020a1040.keys = PAD_Read();
+    gLocalInputRecord.keys = PAD_Read();
 
     ReadTouchPanel(&sample);
 
-    data_020a1040.touch.x = sample.x;
-    data_020a1040.touch.y = sample.y;
-    data_020a1040.touch.touch = sample.touch;
-    data_020a1040.touch.validity = sample.validity;
-    data_020a1040.flags |= 0x8000;
+    gLocalInputRecord.touch.x = sample.x;
+    gLocalInputRecord.touch.y = sample.y;
+    gLocalInputRecord.touch.touch = sample.touch;
+    gLocalInputRecord.touch.validity = sample.validity;
+    gLocalInputRecord.flags |= 0x8000;
 
-    sel = data_020a0f04;
+    sel = gLinkMode;
     switch (sel) {
     case 1:
-        func_0203ea5c();
+        Link_StepWireless();
         break;
     case 2:
-        func_0203ea5c();
+        Link_StepWireless();
         break;
     case 3:
-        func_0203e20c();
+        Link_StepDownloadPlayParent();
         break;
     default:
-        data_020a0f04 = 0;
+        gLinkMode = 0;
     case 0:
-        func_0203e0ac();
+        Link_StepLocal();
         break;
     }
 
-    data_020a1040.frame += 1;
+    gLocalInputRecord.frame += 1;
 
-    if (data_020a0f04 == 0) {
-        switch (data_020a0f98) {
+    if (gLinkMode == 0) {
+        switch (gPrevLinkMode) {
         default:
         case 0:
         case 3:
@@ -3116,14 +3110,14 @@ void func_0203df40(void) {
         case 1:
         case 2:
             gLinkStatusFlags &= 0x7fff;
-            func_02040724();
-            data_02099e18 = 1;
-            data_020a0f10 = 0;
+            Wireless_Shutdown();
+            gLinkPresentPlayerCount = 1;
+            gLinkLocalPlayerId = 0;
             break;
         }
     }
 
-    data_020a0f98 = data_020a0f04;
+    gPrevLinkMode = gLinkMode;
 }
 
 /* The owner settings OS_GetOwnerInfo copies out of the firmware's user info at
@@ -3143,170 +3137,170 @@ typedef struct {
 /* Start the link (StartLink passes per-language data): keep the 0x40 and
    0x1c bytes it is given, clear the input records, profiles and link state.
    A download-play child (MB_IsMultiBootChild) takes mode 2 and runs the
-   link step (func_0203df40) until each of four handshake waits is met, 0x4b0
+   link step (Link_Step) until each of four handshake waits is met, 0x4b0
    frames for the first and 0x258 for the rest; a wait that runs out flags
    gLinkStatusFlags bit 0, shuts the link down and parks the thread. Otherwise
    this console fills in its own profile from the owner settings. */
-void func_0203db64(void *parentParam, const void *gameRegistry) {
+void Link_Init(void *parentParam, const void *gameRegistry) {
     OwnerInfo buf;
 
-    data_020a0ef0 = 0;
-    MI_CpuCopy8(parentParam, &data_020a1064, sizeof(WMParentParam));
-    MI_CpuCopy8(gameRegistry, &data_020a0fec, sizeof(MBGameRegistry));
-    MI_CpuClear8(&data_020a1040, 0x24);
-    MI_CpuClear8(data_020a0fb8, 0x18);
-    MI_CpuClear8(data_020a0fa0, 0x18);
-    MI_CpuClear8(data_020a10fc, 0x58);
-    MI_CpuClear8(data_020a10a4, 0x58);
-    MI_CpuClear8(data_020a1154, 0x90);
-    data_020a0f08 = 0;
+    gLinkInitialized = 0;
+    MI_CpuCopy8(parentParam, &gLinkParentParamTemplate, sizeof(WMParentParam));
+    MI_CpuCopy8(gameRegistry, &gLinkGameRegistry, sizeof(MBGameRegistry));
+    MI_CpuClear8(&gLocalInputRecord, 0x24);
+    MI_CpuClear8(gDownloadPlayMacAddresses, 0x18);
+    MI_CpuClear8(gPlayerMacAddresses, 0x18);
+    MI_CpuClear8(gDownloadPlayProfiles, 0x58);
+    MI_CpuClear8(gPlayerProfiles, 0x58);
+    MI_CpuClear8(gPlayerInputRecords, 0x90);
+    gLinkPostedPlayerCount = 0;
     gLinkStatusFlags = 0;
-    data_020a0f30 = 0;
-    data_020a0f28 = 0;
-    data_02099e18 = 1;
-    data_020a0f10 = 0;
-    data_020a0f04 = 0;
+    gLinkHandshakePassed = 0;
+    gLinkChannel = 0;
+    gLinkPresentPlayerCount = 1;
+    gLinkLocalPlayerId = 0;
+    gLinkMode = 0;
     if (MB_IsMultiBootChild()) {
         int count;
 
-        data_020a0f04 = 2;
+        gLinkMode = 2;
         count = 1200;
-        while (!(WFS_GetStatus() == 2 && data_02099e18 == data_020a0f08 && data_020a0f08 != 0) &&
+        while (!(WFS_GetStatus() == 2 && gLinkPresentPlayerCount == gLinkPostedPlayerCount && gLinkPostedPlayerCount != 0) &&
                count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
-            func_0203df40();
+            WaitForVBlank_Veneer();
+            Link_Step();
             count--;
         }
         if (count == 0) {
             gLinkStatusFlags |= 1;
-            func_02040724();
+            Wireless_Shutdown();
             OS_SleepThread(0);
         }
 
         count = 600;
-        data_020a1040.flags |= 1;
-        while ((data_020a1040.flags & 1) && count != 0) {
+        gLocalInputRecord.flags |= 1;
+        while ((gLocalInputRecord.flags & 1) && count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
-            func_0203df40();
+            WaitForVBlank_Veneer();
+            Link_Step();
             count--;
         }
         if (count == 0) {
             gLinkStatusFlags |= 1;
-            func_02040724();
+            Wireless_Shutdown();
             OS_SleepThread(0);
         }
 
-        func_0203d854();
+        Link_ClearHandshakeLatch();
         count = 600;
-        while (func_0203d81c() == 0 && count != 0) {
+        while (Link_PollHandshake() == 0 && count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
-            func_0203df40();
+            WaitForVBlank_Veneer();
+            Link_Step();
             count--;
         }
         if (count == 0) {
             gLinkStatusFlags |= 1;
-            func_02040724();
+            Wireless_Shutdown();
             OS_SleepThread(0);
         }
 
-        func_0203d918();
+        Link_RaiseLoadRequest();
         count = 600;
-        while (func_0203d8fc() == 0 && count != 0) {
+        while (Link_IsLoadSignalRaised() == 0 && count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
-            func_0203df40();
+            WaitForVBlank_Veneer();
+            Link_Step();
             count--;
         }
         if (count == 0) {
             gLinkStatusFlags |= 1;
-            func_02040724();
+            Wireless_Shutdown();
             OS_SleepThread(0);
         }
     } else {
         OS_GetOwnerInfo(&buf);
-        MI_CpuClear8(&data_020a10fc[0], 0x16);
-        data_020a10fc[0].favoriteColor = buf.favoriteColor;
-        data_020a10fc[0].nameLength = buf.nickNameLength;
-        data_020a10a4[0].favoriteColor = data_020a10fc[0].favoriteColor;
-        data_020a10fc[0].playerNo = 0;
-        data_020a10a4[0].playerNo = data_020a10fc[0].playerNo;
-        data_020a10a4[0].nameLength = data_020a10fc[0].nameLength;
-        MI_CpuCopy8(buf.nickName, data_020a10fc[0].name, buf.nickNameLength * 2);
-        MI_CpuCopy8(buf.nickName, data_020a10a4[0].name, buf.nickNameLength * 2);
-        data_020a0f00 = buf.language;
-        OS_GetMacAddress(data_020a0fb8[0]);
-        OS_GetMacAddress(data_020a0fa0);
+        MI_CpuClear8(&gDownloadPlayProfiles[0], 0x16);
+        gDownloadPlayProfiles[0].favoriteColor = buf.favoriteColor;
+        gDownloadPlayProfiles[0].nameLength = buf.nickNameLength;
+        gPlayerProfiles[0].favoriteColor = gDownloadPlayProfiles[0].favoriteColor;
+        gDownloadPlayProfiles[0].playerNo = 0;
+        gPlayerProfiles[0].playerNo = gDownloadPlayProfiles[0].playerNo;
+        gPlayerProfiles[0].nameLength = gDownloadPlayProfiles[0].nameLength;
+        MI_CpuCopy8(buf.nickName, gDownloadPlayProfiles[0].name, buf.nickNameLength * 2);
+        MI_CpuCopy8(buf.nickName, gPlayerProfiles[0].name, buf.nickNameLength * 2);
+        gOwnerLanguage = buf.language;
+        OS_GetMacAddress(gDownloadPlayMacAddresses[0]);
+        OS_GetMacAddress(gPlayerMacAddresses);
     }
-    data_020a0ef0 = 1;
+    gLinkInitialized = 1;
 }
 
-/* Settings byte `byte` of link player `player` (data_020a1154[player].
+/* Settings byte `byte` of link player `player` (gPlayerInputRecords[player].
    settings; a link player is one console, 0 the parent). SetLinkByte writes the same bytes in
-   this console's own record, data_020a1040. LinkSettings.h maps the bytes
+   this console's own record, gLocalInputRecord. LinkSettings.h maps the bytes
    and declares the accessors that give the bits their roles (ready, warp,
    go, course, session mask, controller mode). */
 unsigned char GetLinkByte(int player, int byte) {
-    return data_020a1154[player].settings[byte];
+    return gPlayerInputRecords[player].settings[byte];
 }
 
 /* Set link settings byte `byte` in this console's own input record
-   data_020a1040: the writer the LinkSettings.h accessors pair with
+   gLocalInputRecord: the writer the LinkSettings.h accessors pair with
    GetLinkByte. */
 void SetLinkByte(int byte, int value) {
-    data_020a1040.settings[byte] = value;
+    gLocalInputRecord.settings[byte] = value;
 }
 
-/* Player i's camera input yaw, as func_0203db0c stored it. The field is
+/* Player i's camera input yaw, as Link_SetPlayerInputYaw stored it. The field is
    unsigned (both record copies read it back with ldrh); returning it as a
    short is what gives this read its ldrsh. */
 short GetAngleToCamera(int i) {
-    return data_020a1154[i].inputYaw;
+    return gPlayerInputRecords[i].inputYaw;
 }
 
 /* Set player idx's input yaw (GetAngleToCamera reads it back). */
-void func_0203db0c(int idx, unsigned short val) {
-    data_020a1154[idx].inputYaw = val;
+void Link_SetPlayerInputYaw(int idx, unsigned short val) {
+    gPlayerInputRecords[idx].inputYaw = val;
 }
 
-/* Store the camera's input yaw in the input record (data_020a1040.inputYaw);
+/* Store the camera's input yaw in the input record (gLocalInputRecord.inputYaw);
    dCamera_c::Behavior passes mAngle.y + mInputYawLag. */
-void func_0203dafc(int v) {
-    data_020a1040.inputYaw = v;
+void Link_SetLocalInputYaw(int v) {
+    gLocalInputRecord.inputYaw = v;
 }
 
 /* daPly_c idx's held buttons (UpdatePadData and the DSMT scene read them). */
-unsigned short func_0203dae4(int idx) {
-    return data_020a1154[idx].keys;
+unsigned short Link_GetPlayerKeys(int idx) {
+    return gPlayerInputRecords[idx].keys;
 }
 
-/* The input record's frame counter (data_020a1040.frame, counted up by
-   func_0203df40). The VS stage seeds from it. */
-u32 func_0203dad4(void) {
-    return data_020a1040.frame;
+/* The input record's frame counter (gLocalInputRecord.frame, counted up by
+   Link_Step). The VS stage seeds from it. */
+u32 Link_GetFrameCounter(void) {
+    return gLocalInputRecord.frame;
 }
 
 /* daPly_c idx's touch sample (x, y, touch, validity at +0x4); UpdateTouchInfo
    and the DSMT scene read it. */
-TPData *func_0203dabc(int idx) {
-    return &data_020a1154[idx].touch;
+TPData *Link_GetPlayerTouch(int idx) {
+    return &gPlayerInputRecords[idx].touch;
 }
 
-/* How many players are present: func_0203ea5c counts the records whose
-   flag 0x8000 is set; it is 1 for local play (func_0203df40) and while
-   func_0203db64 starts the link. */
-int func_0203daac(void) {
-    return data_02099e18;
+/* How many players are present: Link_StepWireless counts the records whose
+   flag 0x8000 is set; it is 1 for local play (Link_Step) and while
+   Link_Init starts the link. */
+int Link_GetPresentPlayerCount(void) {
+    return gLinkPresentPlayerCount;
 }
 
-/* This console's player index on the link, data_020a0f10 (0 for the
-   parent): the AID func_0203ea5c takes from func_02040704. dScStage_c::
+/* This console's player index on the link, gLinkLocalPlayerId (0 for the
+   parent): the AID Link_StepWireless takes from Wireless_GetAid. dScStage_c::
    InitResources keeps it as gLocalPlayerId; the LinkSettings.h setters
    read this player's byte back before rewriting it. */
 int GetLocalPlayerId(void) {
-    return data_020a0f10;
+    return gLinkLocalPlayerId;
 }
 
 /* The link status bits of gLinkStatusFlags that mask selects.
@@ -3318,137 +3312,135 @@ unsigned short GetLinkStatus(unsigned short mask) {
 }
 
 /* Clear the link error bits 0x9f of gLinkStatusFlags and the two sync bytes of
-   the local input record data_020a1040 (one byte on the cartridge, cleared
+   the local input record gLocalInputRecord (one byte on the cartridge, cleared
    twice: see LINK_BYTE_SYNC_WINGS). Session_Start calls it when a session starts,
-   and dMeter_c when it sets up. func_0203ea5c runs the same three statements
+   and dMeter_c when it sets up. Link_StepWireless runs the same three statements
    inline in its error countdown, so the two shared a translation unit. */
 void ClearLinkErrors(void) {
     gLinkStatusFlags &= 0xff60;
-    data_020a1040.settings[LINK_BYTE_SYNC_POSITION] = 0;
-    data_020a1040.settings[LINK_BYTE_SYNC_WINGS] = 0;
+    gLocalInputRecord.settings[LINK_BYTE_SYNC_POSITION] = 0;
+    gLocalInputRecord.settings[LINK_BYTE_SYNC_WINGS] = 0;
 }
 
-/* The link mode data_020a0f04 that func_0203da2c sets (0 local only, 1 and 2
-   func_0203ea5c, 3 func_0203e20c). */
-int func_0203da3c(void) {
-    return data_020a0f04;
+/* The link mode gLinkMode that Link_SetMode sets (0 local only, 1 and 2
+   Link_StepWireless, 3 Link_StepDownloadPlayParent). */
+int Link_GetMode(void) {
+    return gLinkMode;
 }
 
-/* Set the link mode data_020a0f04 (func_0203df40 runs the link step for it:
-   0 local only, 1 and 2 func_0203ea5c, 3 func_0203e20c). */
-void func_0203da2c(int v) {
-    data_020a0f04 = v;
+/* Set the link mode gLinkMode (Link_Step runs the link step for it:
+   0 local only, 1 and 2 Link_StepWireless, 3 Link_StepDownloadPlayParent). */
+void Link_SetMode(int v) {
+    gLinkMode = v;
 }
 
-/* While link bit 0x8000 of gLinkStatusFlags is set (func_0203e20c sets it
+/* While link bit 0x8000 of gLinkStatusFlags is set (Link_StepDownloadPlayParent sets it
    with 0x1000), WM_GetLinkLevel's value, else 0. Session_DrawLinkIcon indexes its
    link icon table gLinkIconOamTable with it. */
-int func_0203d9f4(void) {
+int Link_GetSignalLevel(void) {
     if ((gLinkStatusFlags & 0x8000) == 0)
         return 0;
     return WM_GetLinkLevel();
 }
 
-/* This console's player index on the link (see func_0203d974.cpp). */
-
 /* Nonzero only on the host: not a download-play child
-   (MB_IsMultiBootChild) and player 0. The inverse of func_0203d974. */
-int func_0203d9b4(void) {
+   (MB_IsMultiBootChild) and player 0. The inverse of Link_IsNotHost. */
+int Link_IsHost(void) {
     if (MB_IsMultiBootChild())
         return 0;
-    return data_020a0f10 == 0;
+    return gLinkLocalPlayerId == 0;
 }
 
-/* data_020a0f10 is this console's player index on the link: the AID that
-   func_0203ea5c takes from func_02040704, 0 for the parent. */
+/* gLinkLocalPlayerId is this console's player index on the link: the AID that
+   Link_StepWireless takes from Wireless_GetAid, 0 for the parent. */
 
 /* Nonzero unless this console is the host: a download-play child
    (MB_IsMultiBootChild) or any player but 0.
-   func_0203d9b4 is the same test the other way round. */
-int func_0203d974(void) {
+   Link_IsHost is the same test the other way round. */
+int Link_IsNotHost(void) {
     if (MB_IsMultiBootChild())
         return 1;
-    return data_020a0f10 != 0;
+    return gLinkLocalPlayerId != 0;
 }
 
-/* Whether player i's record has flag 0x8000 (func_0203df40 sets it in each
- * frame's local record, data_020a1040). */
-int func_0203d950(int i) {
-    return (data_020a1154[i].flags & 0x8000) != 0;
+/* Whether player i's record has flag 0x8000 (Link_Step sets it in each
+ * frame's local record, gLocalInputRecord). */
+int Link_IsPlayerPresent(int i) {
+    return (gPlayerInputRecords[i].flags & 0x8000) != 0;
 }
 
 /* Drop the load request, flag 0x4000 of this console's input record
-   (func_0203d918), once the course resources are in (dScEntry_c, dScMB_c). */
-void func_0203d930(void) {
-    data_020a1040.flags &= 0xbfff;
+   (Link_RaiseLoadRequest), once the course resources are in (dScEntry_c, dScMB_c). */
+void Link_DropLoadRequest(void) {
+    gLocalInputRecord.flags &= 0xbfff;
 }
 
 /* Raise flag 0x4000 of this console's input record, the load request:
    once every present child has it, player 0 sets 0x2000 in its own record
-   (func_0203ea5c), which func_0203d8fc reads. dScEntry_c::EnterMatchLoading
-   and func_0203db64 raise it; func_0203d930 drops it. */
-void func_0203d918(void) {
-    data_020a1040.flags |= 0x4000;
+   (Link_StepWireless), which Link_IsLoadSignalRaised reads. dScEntry_c::EnterMatchLoading
+   and Link_Init raise it; Link_DropLoadRequest drops it. */
+void Link_RaiseLoadRequest(void) {
+    gLocalInputRecord.flags |= 0x4000;
 }
 
-/* Flag 0x2000 of player 0's input record (data_020a1154[0].flags): the load
+/* Flag 0x2000 of player 0's input record (gPlayerInputRecords[0].flags): the load
    signal player 0 raises once every present child has posted its load
-   request (func_0203d918), and drops when none has. */
-int func_0203d8fc(void) {
-    return (data_020a1154[0].flags & 0x2000) != 0;
+   request (Link_RaiseLoadRequest), and drops when none has. */
+int Link_IsLoadSignalRaised(void) {
+    return (gPlayerInputRecords[0].flags & 0x2000) != 0;
 }
 
-/* Raise data_020a0f70, the flag the mode-3 link step (func_0203e20c)
-   waits on in steps 3 and 7; func_0203e9a8 raises it on parent state 12.
-   dScEntry_c reaches it through the veneer func_02030a6c. */
-void func_0203d8e8(void) {
-    data_020a0f70 = 1;
+/* Raise gDownloadPlayWaitReleased, the flag the mode-3 link step (Link_StepDownloadPlayParent)
+   waits on in steps 3 and 7; Link_OnParentStateChanged raises it on parent state 12.
+   dScEntry_c reaches it through the veneer Link_ReleaseDownloadPlayWait_Veneer. */
+void Link_ReleaseDownloadPlayWait(void) {
+    gDownloadPlayWaitReleased = 1;
 }
 
-/* Raise data_020a0f40, which tells the mode-3 link step (func_0203e20c)
+/* Raise gDownloadPlayStopRequest, which tells the mode-3 link step (Link_StepDownloadPlayParent)
    to wind down. Session_Stop calls it. */
-void func_0203d8d4(void) {
-    data_020a0f40 = 1;
+void Link_RequestDownloadPlayStop(void) {
+    gDownloadPlayStopRequest = 1;
 }
 
-/* daPly_c idx's 0x16-byte profile: from data_020a10fc in link mode 3,
-   else from data_020a10a4 (four entries each; see func_0203db64). */
-MBUserInfo *func_0203d8a0(int idx) {
-    if (data_020a0f04 == 3)
-        return &data_020a10fc[idx];
-    return &data_020a10a4[idx];
+/* daPly_c idx's 0x16-byte profile: from gDownloadPlayProfiles in link mode 3,
+   else from gPlayerProfiles (four entries each; see Link_Init). */
+MBUserInfo *Link_GetPlayerProfile(int idx) {
+    if (gLinkMode == 3)
+        return &gDownloadPlayProfiles[idx];
+    return &gPlayerProfiles[idx];
 }
 
-/* data_020a0f08, the player count the parent posts: a child copies it from
-   byte 0xd of the parent's packet (func_0203ea5c), and func_0203db64 waits
-   until the counted players (func_0203daac) reach it. */
-int func_0203d890(void) {
-    return data_020a0f08;
+/* gLinkPostedPlayerCount, the player count the parent posts: a child copies it from
+   byte 0xd of the parent's packet (Link_StepWireless), and Link_Init waits
+   until the counted players (Link_GetPresentPlayerCount) reach it. */
+int Link_GetPostedPlayerCount(void) {
+    return gLinkPostedPlayerCount;
 }
 
 int GetOwnerLanguage(void) {
-    return data_020a0f00;
+    return gOwnerLanguage;
 }
 
 /* Raise the link handshake flag, 0x1000 of this console's input record
-   (Session_ArmHandshake; func_0203d81c polls it). */
-void func_0203d868(void) {
-    data_020a1040.flags |= 0x1000;
+   (Session_ArmHandshake; Link_PollHandshake polls it). */
+void Link_RaiseHandshakeFlag(void) {
+    gLocalInputRecord.flags |= 0x1000;
 }
 
 /* Clear the link handshake's passed latch (Session_ArmHandshake). */
-void func_0203d854(void) {
-    data_020a0f30 = 0;
+void Link_ClearHandshakeLatch(void) {
+    gLinkHandshakePassed = 0;
 }
 
 /* The link handshake's poll (Session_IsHandshakeDone): keep flag 0x1000 raised in this
-   console's input record (data_020a1040.flags) and return 1, clearing the
-   latch, once func_0203ea5c has set data_020a0f30 -- which it does when every
+   console's input record (gLocalInputRecord.flags) and return 1, clearing the
+   latch, once Link_StepWireless has set gLinkHandshakePassed -- which it does when every
    present player's record carries 0x1000. */
-int func_0203d81c(void) {
-    data_020a1040.flags |= 0x1000;
-    if (data_020a0f30 != 0) {
-        data_020a0f30 = 0;
+int Link_PollHandshake(void) {
+    gLocalInputRecord.flags |= 0x1000;
+    if (gLinkHandshakePassed != 0) {
+        gLinkHandshakePassed = 0;
         return 1;
     }
     return 0;
@@ -3457,8 +3449,8 @@ int func_0203d81c(void) {
 /* Check a file operation's result: nonzero passes (1). Zero sets link
    error bit 0x80 in gLinkStatusFlags and returns whether this is a
    download-play child (MB_IsMultiBootChild), which cannot read the
-   card again; func_02018e68 then sleeps the thread (see myFS_ReadFile.c). */
-int func_0203d7d4(int arg) {
+   card again; myFS_ReportFailure then sleeps the thread (see myFS_ReadFile.c). */
+int Link_CheckFileResult(int arg) {
     if (arg != 0)
         return 1;
     gLinkStatusFlags |= 0x80;
@@ -3466,9 +3458,9 @@ int func_0203d7d4(int arg) {
 }
 
 /* Whether a file read has failed (link error bit 0x80 of gLinkStatusFlags,
-   set by func_0203d7d4). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
+   set by Link_CheckFileResult). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
    then leave the overlay's RAM alone, and dScMb_c waits on it. */
-int func_0203d7b8(void) {
+int Link_HasFileReadFailed(void) {
     return (gLinkStatusFlags & 0x80) != 0;
 }
 

@@ -26,28 +26,28 @@
   ],
   "functions": [
     {
-      "symbol": "_ZN6TreeNd13func_0203b358Ev",
+      "symbol": "_ZN6TreeNd19GetTreeNextNotChildEv",
       "address": "0x0203b358",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0203/func_0203b358.c",
       "ordinal": 0
     },
     {
-      "symbol": "_ZN6TreeNd13func_0203b394Ev",
+      "symbol": "_ZN6TreeNd11GetTreeNextEv",
       "address": "0x0203b394",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0203/func_0203b394.c",
       "ordinal": 1
     },
     {
-      "symbol": "_ZN14Absorb0203b3c04Node13func_0203b3c0EPS0_",
+      "symbol": "_ZN14Absorb0203b3c04Node14RemoveTreeNodeEPS0_",
       "address": "0x0203b3c0",
       "size": "0x00000078",
       "legacy_source": "src/func_0203b3c0.c",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN14Absorb0203b4381N13func_0203b438EPS0_S1_",
+      "symbol": "_ZN14Absorb0203b4381N11AddTreeNodeEPS0_S1_",
       "address": "0x0203b438",
       "size": "0x00000074",
       "legacy_source": "src/func_0203b438.c",

@@ -18,10 +18,10 @@ extern "C" {
    documents it); d_bg_ch_sph_crr_query.cpp defines it with this
    signature. */
 
-/* The default CLPS entry (data_020a0c78, 8 bytes) precedes the enabled
+/* The default CLPS entry (gDefaultClps, 8 bytes) precedes the enabled
    colliders, one slot per dBgW instance (dBgW.h). The linker defines
-   data_020a0c80 at 0x020a0c80, inside this object's .bss run. */
-u8 data_020a0c78[0x68];
+   data_020a0c80, inside this object's .bss run. */
+u8 gDefaultClps[0x68];
 }
 extern int SurfaceInfo_TestFlag0x20(int *clpsWords);
 
@@ -85,7 +85,7 @@ bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, c
         if (query.IsDetectingWater() == 0)
             return true;
     }
-    if (func_02037e20(clpsWords)) {
+    if (CLPS_IsToxic(clpsWords)) {
         ruleApplies = true;
         if (query.IsDetectingToxic() == 0)
             return true;
@@ -253,7 +253,7 @@ void dBgW::UpdatePosWithVelocity(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Ve
     pos.z += velocity.z;
 }
 
-void func_02039218(void) {
+void ClearActiveMeshColliders(void) {
     int slot;
     for (slot = 0; slot < 24; slot++)
         gActiveMeshColliders[slot] = 0;

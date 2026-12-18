@@ -306,11 +306,11 @@
       "evidence": "the last file id any load touched; the crash printer reads it and SharedFilePtr shares it."
     },
     {
-      "symbol": "data_0209d3c0",
+      "symbol": "gFailedFileCallName",
       "address": "0x0209d3c0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "one word read by myFS_ReadFile's caller (func_02018e68)."
+      "evidence": "one word read by myFS_ReadFile's caller (myFS_ReportFailure)."
     },
     {
       "symbol": "gLoadedOverlays",
@@ -326,7 +326,7 @@
     "MakeRomFileID returns its FSFileID by value: the return-slot copy is the one place in the run where mwccarm keeps a fieldwise struct copy it would otherwise optimise away, which is how the ROM's shape pins the spelling.",
     "gLoadedOverlays carries an explicit zero initializer: without one mwccarm emits an empty __sinit_FileLoader.cpp/.ctor pair for the class-type array, while the retail .init/.ctor tables have no FileLoader slot.",
     "gAutoMountedArchive is the signed char defined in this file. gArchiveTable stays gap-owned: the following object is smaller, so the two are not one size-sorted cluster.",
-    "data_0209d3ac stays hole-owned: only the fader references it, so it is not this TU's to claim."
+    "sFaderBlackBackdrop stays hole-owned: only the fader references it, so it is not this TU's to claim."
   ],
   "production_mode": "intact-object",
   "verification": {

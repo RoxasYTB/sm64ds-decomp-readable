@@ -6,9 +6,9 @@
  * 19 class methods and the existing C bridge occupy ov002:0x020ef320..0x020effb8.
  * This contiguous range is packaging evidence, not proof of the original TU.
  *
- * The state table at 0x0210af2c is the file-scope PathLiftState array defined
+ * The state table is the file-scope PathLiftState array defined
  * at the bottom of this file; mwcc emits __sinit_d_path_lift_actor.cpp to copy
- * its six pointer-to-member descriptors. The scale triple data_ov002_0210af00
+ * its six pointer-to-member descriptors. The scale triple sPathModelScale
  * and the class metadata emit with it.
  *
  * Function order is the ROM's: the file compiles under `#pragma defer_codegen
@@ -65,9 +65,9 @@ extern "C" {
    BaseInitResources, which stores its address. */
 }
 void func_02012694(unsigned int id, const Vector3 *camSpacePos);
-void func_ov002_020eff90(dBgW *collider, dActor_c *lift, dActor_c *rider);
+void OnPathLiftStoodOn(dBgW *collider, dActor_c *lift, dActor_c *rider);
 
-extern PathLiftState data_ov002_0210af2c[];
+extern PathLiftState sPathLiftStates[];
 
 /* Which lift this is. An int-returning inline: the ROM materialises the 0/1
    result before it branches on it. */
@@ -99,19 +99,16 @@ void dPathLiftActor_c_EmitDestructor(dPathLiftActor_c *p)
     p->~dPathLiftActor_c();
 }
 
-// 0x020ef3ec (0x4)
 void dPathLiftActor_c::StateWait()
 {
 }
 
-// 0x020ef3f0 (0x18)
 void dPathLiftActor_c::StateWaitInit()
 {
     mTriggerDelay = 24;
     mWaitTimer = 300;
 }
 
-// 0x020ef408 (0x174)
 void dPathLiftActor_c::StateFall()
 {
     s16 raw;
@@ -148,7 +145,6 @@ void dPathLiftActor_c::StateFall()
     MarkForDestruction();
 }
 
-// 0x020ef57c (0xf4)
 void dPathLiftActor_c::StateFallInit() {
     if (IsActorID(this, 0x82)) {
         mVertAccel = -0x1000;
@@ -175,7 +171,6 @@ void dPathLiftActor_c::StateFallInit() {
         mHorzSpeed = Vec3_HorzDist(&mPos, &mPrevPos);
 }
 
-// 0x020ef670 (0x3d4)
 void dPathLiftActor_c::StatePath()
 {
     Vector3 destNode, srcNode, fromDest, segment, stepA, stepB;
@@ -288,28 +283,24 @@ void dPathLiftActor_c::StatePath()
     mPrevPathAngle.z = mAngle.z;
 }
 
-// 0x020efa44 (0x10)
 void dPathLiftActor_c::StatePathInit()
 {
     mWaitTimer = 300;
 }
 
-// 0x020efa54 (0x4c)
 void dPathLiftActor_c::SetState(int state) {
     mState = state;
     int next = mState;
-    (this->*data_ov002_0210af2c[next].init)();
+    (this->*sPathLiftStates[next].init)();
 }
 
-// 0x020efaa0 (0x50)
 void dPathLiftActor_c::BaseBehavior()
 {
-    PathLiftState &state = data_ov002_0210af2c[mState];
+    PathLiftState &state = sPathLiftStates[mState];
     (this->*state.behavior)();
     mAfterClsnRan = 0;
 }
 
-// 0x020efaf0 (0xec)
 void dPathLiftActor_c::BaseInitResources()
 {
     for (int i = 0; i < 3; i++)
@@ -328,10 +319,9 @@ void dPathLiftActor_c::BaseInitResources()
     mInitialAngle.x = mAngle.x;
     mInitialAngle.y = mAngle.y;
     mInitialAngle.z = mAngle.z;
-    mMeshCollider.SetStoodOnCallback(&func_ov002_020eff90);
+    mMeshCollider.SetStoodOnCallback(&OnPathLiftStoodOn);
 }
 
-// 0x020efbdc (0x98)
 void dPathLiftActor_c::ResetPath()
 {
     mPos.x = mInitialPos.x;
@@ -349,7 +339,6 @@ void dPathLiftActor_c::ResetPath()
     else SetState(1);
 }
 
-// 0x020efc74 (0x80)
 void dPathLiftActor_c::RenderPathModels()
 {
     if (Param12ModeIs1() == 0) return;
@@ -358,12 +347,11 @@ void dPathLiftActor_c::RenderPathModels()
         /* The ROM copy-initializes the scale with one ldm/stm block move,
            which only a POD VecFx32 gives (and keeps the global's literal in
            .data). */
-        VecFx32 local = data_ov002_0210af00;
+        VecFx32 local = sPathModelScale;
         mModels[i].Render(&local);
     }
 }
 
-// 0x020efcf4 (0x174)
 void dPathLiftActor_c::UpdatePathModels()
 {
     int idx;
@@ -420,27 +408,22 @@ void dPathLiftActor_c::UpdatePathModels()
     }
 }
 
-// 0x020efe68 (0x14)
 int dPathLiftActor_c::HasNonzeroAngleZ() const {
     return mAngle.z != 0;
 }
 
-// 0x020efe7c (0x20)
 int dPathLiftActor_c::Param10ModeIs1() const {
     return (unsigned char)((param1 >> 0xa) & 3) == 1;
 }
 
-// 0x020efe9c (0x20)
 int dPathLiftActor_c::Param12ModeIs1() const {
     return (unsigned char)((param1 >> 0xc) & 3) == 1;
 }
 
-// 0x020efebc (0x20)
 int dPathLiftActor_c::Param08ModeIs2() const {
     return (unsigned char)((param1 >> 8) & 3) == 2;
 }
 
-// 0x020efedc (0x28)
 int dPathLiftActor_c::Param08ModeIs1Or2() const
 {
     unsigned char v = (param1 >> 8) & 3;
@@ -450,7 +433,6 @@ int dPathLiftActor_c::Param08ModeIs1Or2() const
     return r;
 }
 
-// 0x020eff04 (0x14)
 /* The byte local is load-bearing: without it the TU's compiler-numbered
    objects come out one short of the @851..@861 the manifest renames. */
 int dPathLiftActor_c::IsUnk42cSet() const {
@@ -458,7 +440,6 @@ int dPathLiftActor_c::IsUnk42cSet() const {
     return respawn != 0;
 }
 
-// 0x020eff18 (0x78)
 void dPathLiftActor_c::AfterClsn(int)
 {
     if (Param08ModeIs1Or2() != 0 &&
@@ -471,10 +452,9 @@ void dPathLiftActor_c::AfterClsn(int)
     mAfterClsnRan = 1;
 }
 
-// 0x020eff90 (0x28)
 /* The mesh collider's stoodOnCallback: the actor that landed on the lift
    arrives as AfterClsn's word argument. */
-void func_ov002_020eff90(dBgW *collider, dActor_c *lift, dActor_c *rider) {
+void OnPathLiftStoodOn(dBgW *collider, dActor_c *lift, dActor_c *rider) {
     static_cast<dPathLiftActor_c *>(lift)->AfterClsn((int)rider);
 }
 
@@ -482,7 +462,7 @@ void func_ov002_020eff90(dBgW *collider, dActor_c *lift, dActor_c *rider) {
  * the repo's Vector3 declares an empty destructor, and a real Vector3 global
  * would make __sinit register it with __register_global_object, growing the
  * initializer past its retail 0xa4. */
-VecFx32 data_ov002_0210af00 = {0x2000, 0x2000, 0x2000};
+VecFx32 sPathModelScale = {0x2000, 0x2000, 0x2000};
 
 /* The state names sit in 8-byte slots ahead of the pointer-to-member
  * descriptors. */
@@ -493,7 +473,7 @@ static char s_fallName[8] = "FALL";
 /* The state table SetState and BaseBehavior index by mState. Its six
  * pointer-to-member descriptors are anonymous compiler objects; this
  * definition is what makes mwcc emit __sinit_d_path_lift_actor.cpp. */
-PathLiftState data_ov002_0210af2c[3] = {
+PathLiftState sPathLiftStates[3] = {
     { &dPathLiftActor_c::StateWaitInit, &dPathLiftActor_c::StateWait, s_waitName },
     { &dPathLiftActor_c::StatePathInit, &dPathLiftActor_c::StatePath, s_pathName },
     { &dPathLiftActor_c::StateFallInit, &dPathLiftActor_c::StateFall, s_fallName },

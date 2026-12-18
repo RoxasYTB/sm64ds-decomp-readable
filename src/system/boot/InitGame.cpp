@@ -20,8 +20,8 @@ static inline int OS_EnableIrq(void) {
     return prep;
 }
 
-extern "C" void func_020427f8(void);
-extern "C" u64 func_02042784(void);
+extern "C" void OS_InitTick_Veneer(void);
+extern "C" u64 Tick_GetMicroseconds(void);
 extern "C" {
 
 extern void PxiBootStub(void);
@@ -36,15 +36,15 @@ extern void InitTouchPanel(void);
 
 extern void TouchBootStub(void);
 extern void StartLink(void);
-extern void func_02042f68(int backupType, unsigned char *magic);
+extern void InitSaveCard(int backupType, unsigned char *magic);
 extern "C" {
 
 extern void InitFileSystem(void);
 }
 
-extern void func_0203ad84(void);
+extern void LoadBuildTimeString(void);
 extern void InitDisplayEngines(void);
-extern void func_020134c8(void);
+extern void InitSound(void);
 extern "C" {
 
 extern void ResetGlobalTimers(void);
@@ -56,7 +56,7 @@ extern void InstallSceneOverlayHooks(void);
 char sSaveMagic[12] = "ds mario";
 /* save magic, zero padded */
 extern char ACTOR_SPAWN_TABLE[];
-extern void *data_020a4bb8;
+extern void *gActorInfoTable;
 struct S0209ee90 {
     char pad[0x44];
     u32 f44;
@@ -66,16 +66,16 @@ extern struct S0209ee90 data_0209ee90;
 /* The game's start-up, run once from main before the frame loop
    (RunMainLoop). On a download-play child (MB_IsMultiBootChild) it
    leaves out StartLink (which reads the owner's language and starts the
-   link through func_0203db64), the file system (InitFileSystem) and
-   func_020134c8; the boot job RunBootJob runs those three later for a
-   child. The /BUILDTIME read (func_0203ad84) is the one step a child never
+   link through Link_Init), the file system (InitFileSystem) and
+   InitSound; the boot job RunBootJob runs those three later for a
+   child. The /BUILDTIME read (LoadBuildTimeString) is the one step a child never
    makes, and it masks the card IREQ interrupt (bit 20). Every console
-   calls the save setup (func_02042f68) and sets up the game heap, the
+   calls the save setup (InitSaveCard) and sets up the game heap, the
    display (InitDisplayEngines), the actor spawn table and the boot scene. */
 void InitGame(void) {
     int isChild = MB_IsMultiBootChild();
-    func_020427f8();
-    func_02042784();
+    OS_InitTick_Veneer();
+    Tick_GetMicroseconds();
     FX_Init();
     GX_Init();
     PXI_Init();
@@ -90,21 +90,21 @@ void InitGame(void) {
     TouchBootStub();
     if (!isChild)
         StartLink();
-    func_02042f68(0xd01, (unsigned char *)sSaveMagic); /* 0xd01: a 64-Kbit EEPROM */
+    InitSaveCard(0xd01, (unsigned char *)sSaveMagic); /* 0xd01: a 64-Kbit EEPROM */
     if (!isChild)
         InitFileSystem();
     if (isChild)
         OS_DisableIrqMask(OS_IE_CARD_IREQ);
     if (!isChild)
-        func_0203ad84();
+        LoadBuildTimeString();
     Watchdog_ResetBase(&gWatchdog);
     mHeap::Heap_t::InitializeGameHeap(0x3b000, 0);
     Watchdog_ResetBase(&gWatchdog);
     InitDisplayEngines();
     if (!isChild)
-        func_020134c8();
+        InitSound();
     ResetGlobalTimers();
-    data_020a4bb8 = ACTOR_SPAWN_TABLE;
+    gActorInfoTable = ACTOR_SPAWN_TABLE;
     DebugFontBootStub();
     dScene_c::PrepareToSpawnBoot();
     InitBacklightAndRandom();

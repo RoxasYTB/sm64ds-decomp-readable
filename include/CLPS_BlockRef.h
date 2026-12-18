@@ -4,7 +4,7 @@
 struct CLPS_Block;
 
 /* One-word value handle held by dBgW_Kc. Its constructor, assignment and
- * destructor shapes are all ROM-proven at 0x02038228, 0x0203821c and
+ * destructor shapes are all ROM-proven, 0x0203821c and
  * 0x02038224. The exact original wrapper spelling is not. */
 struct CLPS_BlockRef {
     CLPS_Block *ptr;

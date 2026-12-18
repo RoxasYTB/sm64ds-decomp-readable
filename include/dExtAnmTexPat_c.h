@@ -5,7 +5,7 @@
 #include "dExtFrameCtrl_c.h"
 #include "private/BTP_File.h"
 
-/* dExtFrameCtrl_c child that drives BTP-file playback, vtable _ZTV15dExtAnmTexPat_c at 0x0208e7d4:
+/* dExtFrameCtrl_c child that drives BTP-file playback, vtable _ZTV15dExtAnmTexPat_c:
  * two slots, the destructor pair, nothing else. Update is a plain method;
  * Prepare is static, for the reason set out below.
  *

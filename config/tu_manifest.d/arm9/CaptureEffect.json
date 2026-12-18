@@ -59,35 +59,35 @@
       "ordinal": 3
     },
     {
-      "symbol": "func_020497a0",
+      "symbol": "CaptureEffect_ApplyEcho",
       "address": "0x020497a0",
       "size": "0x0000021c",
       "legacy_source": "src/unnamed/arm9/0204/func_020497a0.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "func_020499bc",
+      "symbol": "CaptureEffect_ApplySurround",
       "address": "0x020499bc",
       "size": "0x000001ec",
       "legacy_source": "src/unnamed/arm9/0204/func_020499bc.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "func_02049ba8",
+      "symbol": "CaptureEffect_Callback",
       "address": "0x02049ba8",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0204/func_02049ba8.c",
       "ordinal": 6
     },
     {
-      "symbol": "_Z13func_02049c48i",
+      "symbol": "_Z21CaptureEffect_SetKindi",
       "address": "0x02049c48",
       "size": "0x00000090",
       "legacy_source": "src/unnamed/arm9/0204/func_02049c48.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "func_02049cd8",
+      "symbol": "CaptureEffect_Start",
       "address": "0x02049cd8",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0204/func_02049cd8.c",

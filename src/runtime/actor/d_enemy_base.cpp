@@ -13,7 +13,7 @@
  * decl_common.h is left out: its helper spellings disagree with this file.
  *
  * The out-of-line destructor is the class's key function. It emits D2, D0
- * and D1 in cartridge order (0x020aed18, 0x020aed3c, 0x020aed74), so this
+ * and D1 in cartridge order, so this
  * object carries _ZTV/_ZTI/_ZTS12dEnemyBase_c and the inherited RTTI. The
  * manifest's compiler_only_output licenses them.
  *
@@ -24,7 +24,7 @@
  * pointer-to-member descriptors. See notes/sinit-ownership-pilot-ov002.md.
  *
  * The name is the cartridge's: ov002 holds _ZTI12dEnemyBase_c/
- * _ZTS12dEnemyBase_c at 0x021081c0/0x021081cc, and da1up_c's
+ * _ZTS12dEnemyBase_c/0x021081cc, and da1up_c's
  * __si_class_type_info reaches them through its +8 word.
  *
  * leftovers:
@@ -36,14 +36,14 @@
  *   - FinishStompDeath keeps an int parameter it never reads: its caller
  *     passes one; the form without it comes out 0x50 against the ROM's
  *     0x5c (measured note in place).
- *   - func_ov002_020ae4cc passes its particle position as
+ *   - UpdateFireDeath passes its particle position as
  *     `*(int *)((char *)v + N)`; indexing v[] directly comes out 0xd4 against
  *     the ROM's 0xfc (measured). SpawnParticlesIfHitOtherObj keeps its
  *     coin tests as nested int compares: neither bool nor a single `&&`
  *     matches (the `&&` form is 0xa0 against 0xb8).
- *   - Death slots 4, 7 and 8 keep address-derived names: no hit that
- *     selects them was produced on the cartridge (see the table comment at
- *     the end of this file).
+ *   - Death slots 4 and 8 are named from the code that selects them; slot 7
+ *     keeps address-derived names, as nothing found sets it (see the table
+ *     comment at the end of this file).
  */
 #include "dEnemyBase_c.h"
 #include "Particle__System.h"
@@ -102,13 +102,13 @@ dEnemyBase_c::~dEnemyBase_c()
 void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
     switch (sel) {
     case 1:
-        func_020383f0(&clsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&clsn);
         break;
     case 2:
         dBgCh_Actr_UpdateDiscreteNoLava_veneer(&clsn);
         break;
     case 3:
-        clsn.func_02038414();
+        clsn.UpdateDiscreteNoLava2Veneer();
         break;
     default:
         dBgCh_Actr_UpdateContinuous_Veneer(&clsn);
@@ -195,9 +195,9 @@ void dEnemyBase_c::KillByAttack(dActor_c *a, dBgCh_Actr *b) {
     mFlags &= ~0x10000000;
 }
 
-void dEnemyBase_c::func_ov002_020aea2c(dActor_c *, dBgCh_Actr *) {}
+void dEnemyBase_c::StartInvincibleCharDeath(dActor_c *, dBgCh_Actr *) {}
 
-int dEnemyBase_c::func_ov002_020aea24(dBgCh_Actr &) {
+int dEnemyBase_c::UpdateInvincibleCharDeath(dBgCh_Actr &) {
     return 0;
 }
 
@@ -268,7 +268,7 @@ void dEnemyBase_c::StartKickDeath(dActor_c *a, dBgCh_Actr *) {
     Sound::PlayBank0(0xa, mCamSpacePos);
 }
 
-void dEnemyBase_c::func_ov002_020ae87c(dActor_c *a, dBgCh_Actr *) {
+void dEnemyBase_c::StartFireDeath(dActor_c *a, dBgCh_Actr *) {
     mPrevAngle.y = a->mAngle.y;
     SetHighKnockback(a);
 }
@@ -361,7 +361,7 @@ int dEnemyBase_c::FinishStompDeath(int x) {
     return 1;
 }
 
-int dEnemyBase_c::func_ov002_020ae4cc(dBgCh_Actr &clsn) {
+int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
     Vector3 v;
     int n = mScale.y;
     if (n == 0) {
@@ -753,21 +753,24 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
    breakdance, a slide kick or the third hit of the punch combo 3, a dive 5,
    and a thrown Bob-omb's blast 6. Other enemies pick the slot for a hit kind
    differently: daMenbo_c and daBasabasa_c send a dive or an egg to slot 2,
-   and daNknk_c sends a metal player's touch to slot 6. Slots 4 (fire in
-   daKrb_c, daMenbo_c and daBasabasa_c) and 7 were not produced, and slot 8
-   is empty. */
+   and daNknk_c sends a metal player's touch to slot 6. Slot 4 was not
+   produced on the cartridge; it is named from the code: daKrb_c, daMenbo_c,
+   daBasabasa_c, daHyuhyu_c and daYureiMucho_c send a fire hit (0x40000 in
+   the hit mask) there. Slot 8 is entered without its start handler:
+   KillByInvincibleChar and daFPknBall_c set mDeathState 8 and the launch
+   themselves, so that handler is empty. Nothing found selects slot 7. */
 DeathStartPMF sEnemyDeathStartFuncs[8] = {
     &dEnemyBase_c::StartStompDeath,     &dEnemyBase_c::StartPunchDeath,
-    &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::func_ov002_020ae87c,
+    &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::StartFireDeath,
     &dEnemyBase_c::StartDiveDeath,      &dEnemyBase_c::StartExplosionDeath,
-    &dEnemyBase_c::func_ov002_020ae73c, &dEnemyBase_c::func_ov002_020aea2c,
+    &dEnemyBase_c::func_ov002_020ae73c, &dEnemyBase_c::StartInvincibleCharDeath,
 };
 
 DeathPMF sEnemyDeathFuncs[8] = {
     &dEnemyBase_c::UpdateStompDeath,     &dEnemyBase_c::UpdateKnockbackDeath,
-    &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::func_ov002_020ae4cc,
+    &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateFireDeath,
     &dEnemyBase_c::UpdateKnockbackDeath, &dEnemyBase_c::UpdateKnockbackDeath,
-    &dEnemyBase_c::func_ov002_020ae454,  &dEnemyBase_c::func_ov002_020aea24,
+    &dEnemyBase_c::func_ov002_020ae454,  &dEnemyBase_c::UpdateInvincibleCharDeath,
 };
 
 /* Initialized data this file is the only complete referrer for. */

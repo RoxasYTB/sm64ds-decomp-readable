@@ -6,7 +6,7 @@
  * leftovers:
  * - defer_codegen is off for the whole file, so definitions run low
  *   address first.
- * - data_020a4b68 is the currently executing process node. It stays
+ * - gExecutingProcessNode is the currently executing process node. It stays
  *   void *: ActorBase.cpp and ShowCrashScreen.c spell it that way, and
  *   the fLiNdBa_c destructor's old fLiNdBa_c * spelling was a second claim
  *   on the same word. NSMBW's fManager_c has no such member, so it keeps
@@ -19,7 +19,7 @@
 
 #pragma defer_codegen off
 
-extern void *data_020a4b68;
+extern void *gExecutingProcessNode;
 
 /* The frame-loop phase names the crash screen prints ("LoopProc %1u:%s"),
    indexed by fManager_c::m_nowLoopProc. All of them are eight bytes;
@@ -39,19 +39,19 @@ extern const char *const sLoopProcNames[6] = {
 
 namespace Absorb02043fdc {
 struct ProcessListDescriptor {
-    void *func_02043fdc();
+    void *RunEachNode();
 };
 }
 
 /* If this node is the one currently executing, clear that pointer. */
 fLiNdBaPr_c::~fLiNdBaPr_c() {
-    if (data_020a4b68 == this)
-        data_020a4b68 = 0;
+    if (gExecutingProcessNode == this)
+        gExecutingProcessNode = 0;
 }
 
 fLiNdBa_c::~fLiNdBa_c() {
-    if (data_020a4b68 == this)
-        data_020a4b68 = 0;
+    if (gExecutingProcessNode == this)
+        gExecutingProcessNode = 0;
 }
 
 /* The process tree's sentinel: the root scene node, then the callback
@@ -90,13 +90,13 @@ ProcessList fManager_c::m_deleteManage(gDeleteProcessFunction);
  * while it runs. */
 void fManager_c::mainLoop() {
     m_nowLoopProc = DELETE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_deleteManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_deleteManage)->RunEachNode();
     m_nowLoopProc = CREATE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_createManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_createManage)->RunEachNode();
     m_nowLoopProc = EXECUTE;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_executeManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_executeManage)->RunEachNode();
     m_nowLoopProc = DRAW;
-    ((Absorb02043fdc::ProcessListDescriptor *)&m_drawManage)->func_02043fdc();
+    ((Absorb02043fdc::ProcessListDescriptor *)&m_drawManage)->RunEachNode();
     m_nowLoopProc = CONNECT;
     m_connectManage.RunCallbacks();
     m_nowLoopProc = NONE;
@@ -110,19 +110,19 @@ const char *ProcessList::GetLoopProcName(int i) {
 
 /* ActorBase_SceneNode.cpp defines the method. The return type is not in the mangled name. */
 struct TreeNd {
-    fBase_c::SceneNode *func_0203b394();
+    fBase_c::SceneNode *GetTreeNext();
 };
 
 namespace ProcessTree {
 /* Walk a tree list, calling the descriptor's callback on each owner.
- * Unlike func_02043fdc, it does not set data_020a4b68. */
+ * Unlike RunEachNode, it does not set gExecutingProcessNode. */
 int Thing::RunCallbacks() {
     fBase_c::SceneNode *node;
     if (callback == 0)
         return 1;
     node = head;
     while (node) {
-        fBase_c::SceneNode *next = ((TreeNd *)node)->func_0203b394();
+        fBase_c::SceneNode *next = ((TreeNd *)node)->GetTreeNext();
         (node->owner->*callback)();
         node = next;
     }

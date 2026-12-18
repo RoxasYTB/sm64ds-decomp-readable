@@ -458,7 +458,7 @@ void daBmb_c::State1() {
 
 /* ==========================================================================
  *
- * mState arm 2. It calls the inherited dActor_c::func_0200fc44 at this
+ * mState arm 2. It calls the inherited dActor_c::SpawnGroundPuff at this
  * Bob-omb's position.
  * ======================================================================== */
 
@@ -468,7 +468,7 @@ void daBmb_c::State2() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        func_0200fc44(&v, 1);
+        SpawnGroundPuff(&v, 1);
     }
     if (mWithMeshClsn.IsOnGround()) {
         if (mChasePlayer == 0) {
@@ -903,7 +903,7 @@ void daBmb_c::CheckInteractions() {
         mHorzSpeed = 0;
         return;
     }
-    t = (int)func_02010304(&mdCc_c);
+    t = (int)GetGrabbingPlayer(&mdCc_c);
     if (t) {
         PickUp(t);
         return;
@@ -1159,7 +1159,7 @@ int daBmb_c::UpdateInertVariant() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            func_0200fc44(&v, 1);
+            SpawnGroundPuff(&v, 1);
         }
         if (mWithMeshClsn.IsOnGround() == 0)
             return 1;

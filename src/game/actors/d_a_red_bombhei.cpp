@@ -103,7 +103,7 @@ extern u8 gCurrentStarId;
 extern u8 gShowTouchScreenArrows;
 extern u8 gShowRedCoinMarkers;
 extern u8  gMsgBoxOpen;               /* nonzero while a message box is open */
-extern u8  data_0209d6bc;               /* message box page state */
+extern u8  gMsgState;               /* message box page state */
 extern s16 gCurrentMsgId;               /* message on screen */
 
 /* -- other modules -- */
@@ -502,13 +502,13 @@ void daRedBombhei_c::UpdateTalk() {
     if (gMsgBoxOpen == 0)
         return;
 
-    if (data_0209d6bc == 9) {
+    if (gMsgState == 9) {
         if (IsRedCoinRole() != 0)
             gShowRedCoinMarkers = 0;
     }
 
     {
-        u8 pageState = data_0209d6bc;
+        u8 pageState = gMsgState;
         if (this->mPrevMsgPageState != pageState) {
             if (pageState == 3 || pageState == 9) {
                 this->mMsgPage++;
@@ -534,7 +534,7 @@ void daRedBombhei_c::UpdateTalk() {
     if (shownMsg == 0x8a) {
         if (this->mMsgPage == 1)
             gShowTouchScreenArrows = 1;
-        if (data_0209d6bc == 9)
+        if (gMsgState == 9)
             gShowTouchScreenArrows = 0;
     }
 
@@ -542,7 +542,7 @@ void daRedBombhei_c::UpdateTalk() {
         func_02012790(0x24);
 
     this->mMsgHint = gShowTouchScreenArrows;
-    this->mPrevMsgPageState = data_0209d6bc;
+    this->mPrevMsgPageState = gMsgState;
 }
 
 /* State 2 enter: find this level's closed cannon shutter. */

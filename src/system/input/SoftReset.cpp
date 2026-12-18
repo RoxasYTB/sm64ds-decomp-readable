@@ -9,9 +9,9 @@
 
 extern unsigned char data_0209b2fc;
 extern unsigned char gMgSaveDirty;
-extern void func_0202fd2c(void);
+extern void ClearKuppaScripts(void);
 extern void Wipe_Reset(void);
-extern void func_02011c8c(void);
+extern void RestoreSoundPlayerLimits(void);
 extern "C" {
 
 extern int GetSoundMode(void);
@@ -48,11 +48,11 @@ dFader_c *gSoftResetFader;
    calls it too. */
 extern "C" void ClearSoftReset(void) {
     gSoftResetPending = 0;
-    func_0202fd2c();
+    ClearKuppaScripts();
     data_0209b2fc = 0;
     gMgSaveDirty = 0;
     Wipe_Reset();
-    func_02011c8c();
+    RestoreSoundPlayerLimits();
     SetSoundMode(GetSoundMode());
 }
 

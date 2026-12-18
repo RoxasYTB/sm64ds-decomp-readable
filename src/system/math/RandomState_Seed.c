@@ -4,7 +4,7 @@
    gMinigameRng and gActorRng; d_a_ply_methods.cpp and InitBacklightAndRandom seed
    data_ov002_0210e160 and gMinigameRng with 1234; and d_s_stage_methods.cpp
    reseeds gActorRng from the input record's frame counter
-   (func_0203dad4). */
+   (Link_GetFrameCounter). */
 void RandomState_Seed(int *p, int v)
 {
     p[0] = v;

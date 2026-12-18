@@ -77,7 +77,7 @@ void RunSceneOverlayHooks(int t);
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
-extern struct OamAttr *data_0208a0f8[];
+extern struct OamAttr *gLanguageObjSprites[];
 
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
@@ -130,7 +130,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
 
     if (mEnabled != 0) {
         int language = GetLanguageIndex();
-        OamAttr *sprite = data_0208a0f8[language];
+        OamAttr *sprite = gLanguageObjSprites[language];
 
         if (mStillTimer == 0) {
             int spriteAngle = mSpinAngle;
@@ -202,10 +202,10 @@ s32 dScMB_c::Render() {
 s32 dScMB_c::Behavior() {
     switch (mStep) {
     case 0:
-        if (func_0203d8fc() == 0)
+        if (Link_IsLoadSignalRaised() == 0)
             break;
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2_GetOBJCharPtr());
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2S_GetOBJCharPtr());
         gMainScreenLayers = DISPLAY_LAYER_OBJ;
         gSubScreenLayers = 0x10;
         GX_SetVisiblePlane(DISPLAY_LAYER_OBJ);
@@ -237,11 +237,11 @@ s32 dScMB_c::Behavior() {
         mStep++;
         /* fallthrough */
     case 6:
-        if (func_0203d7b8() != 0)
+        if (Link_HasFileReadFailed() != 0)
             break;
         MultiplayerScreens_LoadSubGraphics();
         MultiplayerScreens_LoadMainGraphics();
-        func_0203d930();
+        Link_DropLoadRequest();
         Session_ArmHandshake();
         mStep++;
         /* fallthrough */

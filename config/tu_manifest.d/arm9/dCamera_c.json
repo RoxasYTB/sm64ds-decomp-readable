@@ -197,7 +197,7 @@
       "ordinal": 56
     },
     {
-      "symbol": "func_02007cec",
+      "symbol": "ApproachVec3fAsymptoticUniform",
       "address": "0x02007cec",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0200/func_02007cec.c",
@@ -421,7 +421,7 @@
       "ordinal": 88
     },
     {
-      "symbol": "func_020092c4",
+      "symbol": "Camera_EaseOutToward",
       "address": "0x020092c4",
       "size": "0x000000b0",
       "legacy_source": "src/unnamed/arm9/0200/func_020092c4.cpp",
@@ -1039,7 +1039,7 @@
   ],
   "data": [
     {
-      "symbol": "data_02086fcc",
+      "symbol": "sCameraModes",
       "address": "0x02086fcc",
       "size": "0x500",
       "evidence": "32 CamMode records; SetMode indexes the table by 0x28"
@@ -1061,133 +1061,133 @@
       "evidence": "guard word of RunCameraCommand's function-local static sScriptOps; mwcc emits the ands #1 test, the orr #1 store and the 39 copies ahead of the dispatch exactly as retail (0x020088d8)"
     },
     {
-      "symbol": "data_0209b008",
+      "symbol": "sCameraDefaultState",
       "address": "0x0209b008",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b018",
+      "symbol": "sCameraWaterSurfaceState",
       "address": "0x0209b018",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b028",
+      "symbol": "sCameraUnderwaterState",
       "address": "0x0209b028",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b038",
+      "symbol": "sCameraFlyState",
       "address": "0x0209b038",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b048",
+      "symbol": "sCameraCarriedState",
       "address": "0x0209b048",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b058",
+      "symbol": "sCameraSpinState",
       "address": "0x0209b058",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b068",
+      "symbol": "sCameraFloatState",
       "address": "0x0209b068",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b078",
+      "symbol": "sCameraClimbState",
       "address": "0x0209b078",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b088",
+      "symbol": "sCameraSlideState",
       "address": "0x0209b088",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b098",
+      "symbol": "sCameraCameraZoomState",
       "address": "0x0209b098",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0a8",
+      "symbol": "sCameraNoControlState",
       "address": "0x0209b0a8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0b8",
+      "symbol": "sCameraEnterCannonState",
       "address": "0x0209b0b8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0c8",
+      "symbol": "sCameraInsideCannonState",
       "address": "0x0209b0c8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0d8",
+      "symbol": "sCameraLookTargetState",
       "address": "0x0209b0d8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0e8",
+      "symbol": "sCameraBehindPlayerState",
       "address": "0x0209b0e8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0f8",
+      "symbol": "sCameraLookAtExitState",
       "address": "0x0209b0f8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b108",
+      "symbol": "sCameraTalkState",
       "address": "0x0209b108",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b118",
+      "symbol": "sCameraFocusPlayerState",
       "address": "0x0209b118",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b128",
+      "symbol": "sCameraGrabBowserTailState",
       "address": "0x0209b128",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1294,7 +1294,7 @@
       "source": "0x02073d90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b008",
+      "symbol": "sCameraDefaultState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b008"
@@ -1314,7 +1314,7 @@
       "source": "0x02073d98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b018",
+      "symbol": "sCameraWaterSurfaceState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b018"
@@ -1354,7 +1354,7 @@
       "source": "0x02073da8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b028",
+      "symbol": "sCameraUnderwaterState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b028"
@@ -1374,7 +1374,7 @@
       "source": "0x02073db0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b038",
+      "symbol": "sCameraFlyState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b038"
@@ -1424,7 +1424,7 @@
       "source": "0x02073dc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b048",
+      "symbol": "sCameraCarriedState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b048"
@@ -1444,7 +1444,7 @@
       "source": "0x02073dcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b058",
+      "symbol": "sCameraSpinState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b058"
@@ -1464,7 +1464,7 @@
       "source": "0x02073dd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b068",
+      "symbol": "sCameraFloatState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b068"
@@ -1504,7 +1504,7 @@
       "source": "0x02073de4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b078",
+      "symbol": "sCameraClimbState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b078"
@@ -1534,7 +1534,7 @@
       "source": "0x02073df0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b088",
+      "symbol": "sCameraSlideState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b088"
@@ -1564,7 +1564,7 @@
       "source": "0x02073dfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b098",
+      "symbol": "sCameraCameraZoomState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b098"
@@ -1584,7 +1584,7 @@
       "source": "0x02073e04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0a8",
+      "symbol": "sCameraNoControlState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0a8"
@@ -1614,7 +1614,7 @@
       "source": "0x02073e10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0b8",
+      "symbol": "sCameraEnterCannonState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0b8"
@@ -1644,7 +1644,7 @@
       "source": "0x02073e1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0c8",
+      "symbol": "sCameraInsideCannonState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0c8"
@@ -1694,7 +1694,7 @@
       "source": "0x02073e30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0d8",
+      "symbol": "sCameraLookTargetState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0d8"
@@ -1704,7 +1704,7 @@
       "source": "0x02073e34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0e8",
+      "symbol": "sCameraBehindPlayerState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0e8"
@@ -1804,7 +1804,7 @@
       "source": "0x02073e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0f8",
+      "symbol": "sCameraLookAtExitState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0f8"
@@ -1814,7 +1814,7 @@
       "source": "0x02073e60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b108",
+      "symbol": "sCameraTalkState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b108"
@@ -1824,7 +1824,7 @@
       "source": "0x02073e64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b118",
+      "symbol": "sCameraFocusPlayerState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b118"
@@ -1834,7 +1834,7 @@
       "source": "0x02073e68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b128",
+      "symbol": "sCameraGrabBowserTailState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b128"

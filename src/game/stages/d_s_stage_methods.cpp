@@ -228,7 +228,7 @@ extern s8 data_0207576a[];
 extern const OvTbl sActorBankOverlayIds[];
 extern const int sLevelOverlayIds[];
 extern const unsigned char sLevelActorBanks[][7];
-extern u8 gLocalPlayerCount;
+extern u8 gMatchPlayerCount;
 /* Where the stage goes next. Each destination is a sublevel, an entrance
    and a star; the crash screen prints the current three as "StageNo",
    "PlayerID" (the entrance) and "LayerNo" (the star), and gCurrentAreaId as
@@ -294,7 +294,7 @@ static u8 sNumEntranceObjs;
 /* Set when the pause was opened with SELECT rather than START. */
 static u8 sPausedWithSelect;
 /* How many players this stage runs with: InitResources copies it from
-   gLocalPlayerCount (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
+   gMatchPlayerCount (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
    the player loops run to it. */
 u8 gNumPlayers;
 u8 gCurrentStarId;
@@ -486,7 +486,7 @@ void *gUnusedType13Objs;
 dActor_c *gCastleKeyRabbit;
 static LevelInfo *sLevelInfo;
 /* The row of VS_STAR_SPAWN_ORDERS the stars appear in: InitResources picks
-   row func_0203dad4() % 6. */
+   row Link_GetFrameCounter() % 6. */
 u8 *gVsStarSpawnOrder;
 static short *sMinimapScaleObjs;
 static s32 sEventFlags;
@@ -563,7 +563,7 @@ static inline int IsTouchJustBegun(int slot) {
     return gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0;
 }
 
-extern u8 data_0209fcc8;
+extern u8 gVsMsgState;
 extern PadData gPadData[];
 extern u16 data_020a0e5a[];
 extern u16 gVsTimerTickTimer;
@@ -3968,7 +3968,7 @@ int dScStage_c::Render() {
     RenderModelTransparent();
     {
         if (IsVsMode()) {
-            if (data_0209fc9c == 0 && gGamePaused == 0) {
+            if (gVsMsgBoxOpen == 0 && gGamePaused == 0) {
                 RenderVsModeCountdown();
                 RenderVsModeNewStar();
                 if (gVsExitScreenActive != 0 && sVsExitScreenStep != 2)
@@ -4048,10 +4048,10 @@ int dScStage_c::Behavior() {
         if (!IsVsMode()) {
             UpdateMessage();
         } else {
-            u8 c9c = data_0209fc9c;
+            u8 c9c = gVsMsgBoxOpen;
             if (c9c != 0) {
                 Message::UpdateOpenMessageVS();
-                if (data_0209fcc8 >= 7u)
+                if (gVsMsgState >= 7u)
                     RunLinkErrorLoop();
                 return 1;
             }
@@ -4507,13 +4507,13 @@ void ResetInput(void);
 extern "C" int SublevelToLevel(int i);
 extern "C" void Initialise3dGraphics(int arg);
 extern "C" void InitialiseVramGlobals(void);
-void func_02039218(void);
+void ClearActiveMeshColliders(void);
 int GetSoundGroupID(int level, int mode);
 extern "C" void LoadDebugFont(void);
 int IsLevelInsideCastle(int level);
 int IsLevelTinyHugeIslandOutside(int level);
-extern "C" int func_0203da3c(void);
-extern "C" u32 func_0203dad4(void);
+extern "C" int Link_GetMode(void);
+extern "C" u32 Link_GetFrameCounter(void);
 extern "C" {
 
 void Enable3dEngines(void);
@@ -4535,7 +4535,7 @@ int dScStage_c::InitResources() {
         }
         dScene_c::Initialise3dGraphics();
         Enable3dEngines();
-        gNumPlayers = gLocalPlayerCount;
+        gNumPlayers = gMatchPlayerCount;
         gLocalPlayerId = GetLocalPlayerId();
         ResetInput();
         gGamePaused = 0;
@@ -4651,7 +4651,7 @@ int dScStage_c::InitResources() {
         data_0209f204 = 0;
         gGraphCallback = &sStageGraphCallback;
         gNextActorUpdateMask = 0;
-        func_02039218();
+        ClearActiveMeshColliders();
         KuppaScript::Reset();
 
         if (IsVsMode()) {
@@ -4766,7 +4766,7 @@ int dScStage_c::InitResources() {
             }
         }
 
-        if (func_0203da3c() != 2 && levelArchive != 0xBF) {
+        if (Link_GetMode() != 2 && levelArchive != 0xBF) {
             UnloadArchive(levelArchive);
         }
         LoadDebugFont();
@@ -4806,9 +4806,9 @@ int dScStage_c::InitResources() {
     }
 
     data_02092778 = 0;
-    RandomState_Seed(&gActorRng.value, func_0203dad4());
+    RandomState_Seed(&gActorRng.value, Link_GetFrameCounter());
     gNumVsStarsCollected = 0;
-    u32 idx = func_0203dad4() % 6;
+    u32 idx = Link_GetFrameCounter() % 6;
     gVsStarSpawnOrder = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
 
     return 1;

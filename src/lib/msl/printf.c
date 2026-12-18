@@ -44,7 +44,7 @@ enum {
 };
 
 extern void __num2dec(void *f, double x, void *d);
-extern int func_01ff9e2c(double a, double b);
+extern int _dls(double a, double b);
 extern double fabs(double x);
 extern const unsigned short __msl_ctype_map[132];
 extern char sNegInfUpperString[];
@@ -709,7 +709,7 @@ char *float2str(double x, char *buff_end, print_format format) {
         break;
 
     case 'I':
-        if (func_01ff9e2c(x, 0.0)) {
+        if (_dls(x, 0.0)) {
             p = (unsigned char *)buff_end - 5;
             if (ISUPPER(code))
                 strcpy((char *)p, sNegInfUpperString);

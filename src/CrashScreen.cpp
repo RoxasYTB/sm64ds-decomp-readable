@@ -20,9 +20,9 @@
 #include "nitro/mi/memory.h"
 #include "dScene_c.h"
 
-extern "C" void func_020147bc(unsigned short *dst, int glyph);
+extern "C" void PutPrintGlyph(unsigned short *dst, int glyph);
 extern "C" int vsnprintf(char *s, size_t n, const char *format, char *arg);
-extern "C" u64 func_020427c4(void);
+extern "C" u64 Tick_GetMilliseconds(void);
 extern "C" char *GetStageDebugName(void);
 extern "C" int GetActorDebugName(unsigned int i);
 
@@ -32,7 +32,7 @@ extern signed char gCurrentSublevel;
 extern u8 gCurrentEntranceId;
 extern u8 gCurrentStarId;
 extern signed char gCurrentAreaId;
-extern void *data_020a4b68;
+extern void *gExecutingProcessNode;
 extern u16 gCurrentSpawnID;
 extern u8 gBaseCreationState;
 extern unsigned int gLastUsedFileID;
@@ -58,16 +58,16 @@ extern Buf52 sCrashRegisterNames;
 
 u8 gCrashScreenUnlockStep;
 u8 gCrashScreenShown;
-char *data_0209cdd4;
-int data_0209cdd8;
+char *gCrashAssertMessage;
+int gCrashAssertLine;
 int *gSavedRegisterValues;
-int data_0209cde0;
+int gCrashAssertFile;
 u32 gCrashScreenPreviousKeys;
 char gCrashScreenPrintBuffer[0x100];
 
 extern "C" void nds_print(unsigned short *dst, const char *str) {
     while (*str != 0) {
-        func_020147bc(dst++, *str++);
+        PutPrintGlyph(dst++, *str++);
     }
 }
 
@@ -101,7 +101,7 @@ void nds_printt(unsigned short *dest, const char *str, int value) {
         } else {
             out = (int)(c);
         }
-        func_020147bc(p, (char)out);
+        PutPrintGlyph(p, (char)out);
     }
     if (len == 0)
         return;
@@ -111,7 +111,7 @@ void nds_printt(unsigned short *dest, const char *str, int value) {
         do {
             q--;
             len--;
-            func_020147bc(q, space);
+            PutPrintGlyph(q, space);
         } while (len != 0);
     }
 }
@@ -122,7 +122,7 @@ void ShowCrashScreen(void) {
     int rr;
     int cc;
 
-    nds_printt(scr + 0x2f4, sCrashTimeTemplate, (u32)func_020427c4());
+    nds_printt(scr + 0x2f4, sCrashTimeTemplate, (u32)Tick_GetMilliseconds());
     nds_print(scr, sCrashHeaderString);
     nds_print(scr + 3, gBuildTimeString);
     cc = gCurrentSublevel;
@@ -135,7 +135,7 @@ void ShowCrashScreen(void) {
     if (rr != 0 && rr < 6)
         nds_printf(scr + 0xc0, sCrashLoopProcFormat, rr, ProcessList::GetLoopProcName(rr));
 
-    hp = (data_020a4b68 != 0) ? ((fLiNdBaPr_c *)data_020a4b68)->owner->actorID : *&gCurrentSpawnID;
+    hp = (gExecutingProcessNode != 0) ? ((fLiNdBaPr_c *)gExecutingProcessNode)->owner->actorID : *&gCurrentSpawnID;
     if (hp != 0xffff) {
         int bb = gBaseCreationState;
         nds_printf(scr + 0xe0, sCrashProfNameFormat, hp, bb, GetActorDebugName(hp));
@@ -174,9 +174,9 @@ void ShowCrashScreen(void) {
         }
     }
 
-    if (data_0209cde0 != 0) {
-        nds_printf(scr + 0x1e0, sCrashNameValueFormat, data_0209cde0, data_0209cdd8);
-        nds_print(scr + 0x200, data_0209cdd4);
+    if (gCrashAssertFile != 0) {
+        nds_printf(scr + 0x1e0, sCrashNameValueFormat, gCrashAssertFile, gCrashAssertLine);
+        nds_print(scr + 0x200, gCrashAssertMessage);
     }
 
     if (Memory::rootHeapPtr->Intact()) {

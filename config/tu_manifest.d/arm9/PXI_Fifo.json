@@ -10,7 +10,7 @@
     "Every member touches the FIFO state: the SUBP_FIFO_CNT/SEND/RECV registers, the callback table FifoRecvCallbackTable, or the system work's pxiHandleChecker at 0x027fff88.",
     "TOP EDGE: FSi_CloseFileCommand (0x0205bbdc..0x0205bbe4, `return 0`) begins fs_command_default.c (arm9/FS_CommandDefault), none of which touches that state.",
     "BOTTOM EDGE: PXI_Init (0x0205b858..0x0205b864, src/PXI_Init.c) is pxi_init.c's tail call to PXI_InitFifo, a separate SDK file; below it are cache-flushing list helpers.",
-    "BSS: FifoCtrlInit (0x020a7fc4, u16 padded to 4) and FifoRecvCallbackTable (0x020a7fc8, PXI_MAX_FIFO_TAG pointers = 0x80 bytes) are pxi_fifo.c's two file-scope statics, read only by its functions. The table ends exactly where fs_archive.c's arc_list starts (0x020a8048); below FifoCtrlInit, data_020a7fc0 is not referenced from pxi_fifo.c."
+    "BSS: FifoCtrlInit (0x020a7fc4, u16 padded to 4) and FifoRecvCallbackTable (0x020a7fc8, PXI_MAX_FIFO_TAG pointers = 0x80 bytes) are pxi_fifo.c's two file-scope statics, read only by its functions. The table ends exactly where fs_archive.c's arc_list starts (0x020a8048); below FifoCtrlInit, SNDi_SharedWork is not referenced from pxi_fifo.c."
   ],
   "sections": [
     {

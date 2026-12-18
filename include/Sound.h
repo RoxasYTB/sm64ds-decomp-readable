@@ -130,9 +130,9 @@ void LoadAndSetMusic_Layer3(u32);
 void StopLoadedMusic_Layer3();
 
 /* func_02048fd4 wrappers, defined in src/engine/sound/Sound2.cpp. */
-void Func_02048eb4();
-void Func_02048ec4();
-void Func_02048ee4();
+void SetSoundRange0();
+void SetSoundRange7();
+void SetSoundRange5();
 
 /* The override layer daPly_c drives: SetMusic(playerNo, music) installs a track
    (Sound.cpp ignores any player but the local one), and Sound::EndMusic takes

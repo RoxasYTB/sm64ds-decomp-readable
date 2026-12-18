@@ -89,7 +89,7 @@ unsigned int func_0201277c(unsigned int soundID);
 /* Depth from mModelOffsetY, mPos.y, mSinkDepth and mGroundY; radius from that,
  * mIsBalloon, mIsMega and mScale.y. The definition takes char *. */
 
-void func_0203c178(Matrix4x3 *m, int sx, int sy, int sz);
+void MTX_Scale43_Veneer(Matrix4x3 *m, int sx, int sy, int sz);
 void MTX_Concat33(const int *a, const int *b, int *dst);
 }
 
@@ -192,7 +192,7 @@ int daLuigi_c::Render() {
     mat = &mAnmModel.mat4x3;
     *mat = body->mat4x3;
     mat->t.x = -mat->t.x;
-    func_0203c178(&gScratchMtx, kMirrorSx, kFxOne, kFxOne);
+    MTX_Scale43_Veneer(&gScratchMtx, kMirrorSx, kFxOne, kFxOne);
     MTX_Concat33((const int *)mat, (const int *)&gScratchMtx, (int *)mat);
     mModel.mat4x3 = *mat;
 

@@ -18,7 +18,7 @@
  *   form.
  * - The companion Spawn passes mPos itself (a real Vector3 local changes
  *   codegen, unlike the star Spawn's).
- * - Vec3_* helpers, func_020138dc / func_02013a44,
+ * - Vec3_* helpers, NumRabbitsCaught / IsCapHeldByToad,
  *   ObjectMessageIDToActualMessageID, IsStarCollectedInCurLevel,
  *   NumStars and gCurrentSublevel / gSaveBlock keep linker names; the
  *   ov002 file handles stay address-named.
@@ -77,10 +77,10 @@ extern s8 gCurrentSublevel;
 s32 AngleDiff(s32 a, s32 b);
 
 /* game state */
-int func_02013a44(void);
+int IsCapHeldByToad(void);
 int ObjectMessageIDToActualMessageID(s16 id);
 }
-int func_020138dc(void);
+int NumRabbitsCaught(void);
 int IsStarCollectedInCurLevel(int starID);
 u8 NumStars(void);
 
@@ -108,7 +108,7 @@ int daKinopio_c::GetMessageID() {
     u16 messageID = mMessageID;
 
     if (gCurrentSublevel == 0x32) {
-        int state = func_020138dc();
+        int state = NumRabbitsCaught();
         switch (state) {
         case 0x1c:
             return 0x134;
@@ -122,7 +122,7 @@ int daKinopio_c::GetMessageID() {
         }
     }
 
-    if (mVariant == 1 && func_02013a44() != 0) {
+    if (mVariant == 1 && IsCapHeldByToad() != 0) {
         int playerParam = player->param1;
         int message = 0xb0a;
         message += playerParam;
@@ -195,7 +195,7 @@ void daKinopio_c::St_Talk_Main()
         }
     }
 
-    if (mVariant == 1 && func_02013a44() != 0) {
+    if (mVariant == 1 && IsCapHeldByToad() != 0) {
         u32 id = mCapUniqueID;
         if (id != 0) {
             dActor_c *found = dActor_c::FindWithID(id);
@@ -476,7 +476,7 @@ int daKinopio_c::InitResources()
         dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
         dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
-        if (func_02013a44() != 0) {
+        if (IsCapHeldByToad() != 0) {
             daPly_c *player = ClosestPlayer();
             if (player != 0) {
                 u32 param = 0xd;

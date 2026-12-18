@@ -38,14 +38,14 @@
 #include "Ov007MenuMem.h"
 
 extern "C" void SPLManager_Update(Particle::Manager *);
-void func_02049ee8(Particle::Manager *, Matrix4x3 *);
-void func_02049d78(Particle::Manager *, Particle::System *);
+void ParticleManager_DrawAll(Particle::Manager *, Matrix4x3 *);
+void ParticleManager_FreeSystemParticles(Particle::Manager *, Particle::System *);
 extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *, u32 (*allocTexVram)(u32, u32));
 extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *, u32 (*allocPalVram)(u32, u32));
 extern "C" char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
 extern "C" void SPLManager_LoadResources(Particle::Manager *, char *);
-int func_02045d00(void);
-extern "C" int func_02045ce0(void);
+int Vram_GetTexEnd(void);
+extern "C" int Vram_GetPaletteEnd(void);
 
 extern int Texture_GetNextTextureSlot(void);
 extern int Texture_GetNextPaletteSlot(void);
@@ -115,9 +115,9 @@ void MenuEffect_Create(void) {
 /* Seeds the four VRAM bump counters, then uploads the manager's textures and palettes through them. */
 extern "C" void MenuEffect_UploadVram(void) {
     gMenuEffectTextureVramLow = Texture_GetNextTextureSlot();
-    gMenuEffectTextureVramHigh = func_02045d00();
+    gMenuEffectTextureVramHigh = Vram_GetTexEnd();
     gMenuEffectPaletteVramLow = Texture_GetNextPaletteSlot();
-    gMenuEffectPaletteVramHigh = func_02045ce0();
+    gMenuEffectPaletteVramHigh = Vram_GetPaletteEnd();
     SPLManager_UploadTexturesEx(gMenuEffectManager, MenuEffect_AllocTextureVram);
     SPLManager_UploadPalettesEx(gMenuEffectManager, MenuEffect_AllocPaletteVram);
 }
@@ -146,7 +146,7 @@ void MenuEffect_Remove(int c) {
     Particle::System *system = gMenuEffectSystems[c];
     if (!system)
         return;
-    func_02049d78(gMenuEffectManager, system);
+    ParticleManager_FreeSystemParticles(gMenuEffectManager, system);
     gMenuEffectSystems[c] = 0;
 }
 
@@ -168,7 +168,7 @@ void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update) {
     if (update) {
         SPLManager_Update(gMenuEffectManager);
     }
-    func_02049ee8(gMenuEffectManager, viewMatrix);
+    ParticleManager_DrawAll(gMenuEffectManager, viewMatrix);
 }
 
 char gMenuEffectHeapName[] = {'E', 'f', 'f', 'e', 'c', 't', 0, 0};

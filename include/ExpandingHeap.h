@@ -12,9 +12,9 @@
  *
  * The same defect include/SolidHeap.h carried, and the same evidence settles it:
  *
- *   - The RTTI record at 0x02099cec is kind `si' (single inheritance) with its
- *     base pointing at 0x02099ce4, which is Heap.
- *   - The vtable at 0x02099dd8 is a full sixteen slots shadowing Heap's sixteen
+ *   - The RTTI record is kind `si' (single inheritance) with its
+ *     base pointing, which is Heap.
+ *   - The vtable is a full sixteen slots shadowing Heap's sixteen
  *     one for one: D1, D0, then the fourteen V* in Heap's slot order. Heap's own
  *     2..15 are null, so Heap is abstract and these are its implementations.
  *   - The constructor _ZN5mHeap9ExpHeap_tC1EPvjPNS_6Heap_tEP15NNSiFndHeapHead

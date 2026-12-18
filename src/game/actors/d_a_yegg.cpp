@@ -125,7 +125,7 @@ extern const s16 data_ov002_021000a8[];
 /* local extern: math/MtxStack.h's spellings of the Matrix4x3_ calls below
    clash with these. */
 
-extern int func_02035638(dBgCh_Actr *clsn);
+extern int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
 extern ModelFile data_ov002_0210e7d8;
 extern ModelFile data_ov002_0210e3a0;
 extern SharedFilePtr *const data_ov002_021000a0[2];
@@ -461,7 +461,7 @@ void daYegg_c::SeekStraight() {
                 if (HandleCylinderHit() != 0)
                     return;
                 onwall = mWithMeshClsn.IsOnWall();
-                if ((onwall | func_02035638(&mWithMeshClsn)) != 0) {
+                if ((onwall | dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) != 0) {
                     this->func_ov002_020edca4();
                     return;
                 }
@@ -883,7 +883,7 @@ int daYegg_c::IsStalled() {
 /* Eases the X and Z tilt (mAngle.x, mAngle.z) toward a target pair, each by a
  * quarter of the remaining angle, at most 0x1000 (a 16th of a turn) a call
  * (UpdateAngle). On the ground the pair comes from the floor normal
- * (func_02010844 evaluated at the Y angle and at the Y angle minus 0x4000, a
+ * (GetPitchAlongHeading evaluated at the Y angle and at the Y angle minus 0x4000, a
  * quarter turn). In the air it is the daPly_c's own X and Z angles when mState
  * is 0 and there is a daPly_c, and 0 otherwise. */
 void daYegg_c::UpdateTilt() {
@@ -893,8 +893,8 @@ void daYegg_c::UpdateTilt() {
         struct Vector3 n;
         dBgPi *fr = mWithMeshClsn.GetFloorResult();
         fr->surface.CopyNormalTo(n);
-        e4 = func_02010844(&n, mAngle.y);
-        e6 = func_02010844(&n, (mAngle.y - 0x4000));
+        e4 = GetPitchAlongHeading(&n, mAngle.y);
+        e6 = GetPitchAlongHeading(&n, (mAngle.y - 0x4000));
     } else {
         if (mState == 0) {
             daPly_c *p = mPlayer;

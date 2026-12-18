@@ -5,7 +5,7 @@
 #include "dExtFrameCtrl_c.h"
 #include "private/BTA_File.h"
 
-/* dExtFrameCtrl_c child that drives BTA-file playback, vtable _ZTV15dExtAnmTexSRT_c at 0x0208e7c4:
+/* dExtFrameCtrl_c child that drives BTA-file playback, vtable _ZTV15dExtAnmTexSRT_c:
  * two slots, the destructor pair, nothing else. Update and Prepare are
  * plain methods.
  *
@@ -19,7 +19,7 @@
  * arguments and no this: the BMD's texture-name table and the BTA
  * object whose name entries it resolves against it. Every matched
  * caller (daTor_c, daWater_Tatumaki_c, the ov006 users, daObjMcWater_c) passes
- * exactly those two, and the sibling veneers at 0x0201577c
+ * exactly those two, and the sibling veneers
  * (dExtAnmMaterial_c) and 0x0201597c (dExtAnmTexPat_c) are called the
  * same way. Declared static below: a static member mangles identically.
  * SetFile is a real member under its scalar mangling: speed is an fx32

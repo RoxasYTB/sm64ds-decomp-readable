@@ -277,7 +277,7 @@ extern void DecompressLZ16(void *src, void *dst);
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 }
-extern int func_020126e8(int a);
+extern int ScreenXToPan(int a);
 extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
 
 /* Runtime asset handles resolved through the overlay 0 file table; the names
@@ -804,7 +804,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
 
     if (type != 3 && type != 0 && mSceneState != 3) {
         mBombs[index].sound = func_02012468(mBombs[index].sound, 2, 0x1db, 4, 0, 0,
-                               func_020126e8(mBombs[index].x), 0);
+                               ScreenXToPan(mBombs[index].x), 0);
     }
 
     if (mBombs[index].counter >= sBomroomBombFrameTimes[type][frame]) {
@@ -814,14 +814,14 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
         if (type != 3 && mBombs[index].state != 2 && (type != 0 || mBombs[index].state != 5)) {
             if (mBombs[index].active == 1 && mSceneState != 3) {
                 if (mBombs[index].color != 0) {
-                    func_02012718(0x1d9, mBombs[index].x);
+                    PlayBank2AtScreenX(0x1d9, mBombs[index].x);
                 } else {
-                    func_02012718(0x1da, mBombs[index].x);
+                    PlayBank2AtScreenX(0x1da, mBombs[index].x);
                 }
             }
         }
         if (type == 3 && frame == 1) {
-            func_02012718(0x1e1, mBombs[index].x);
+            PlayBank2AtScreenX(0x1e1, mBombs[index].x);
         }
     }
 
@@ -851,7 +851,7 @@ void dScMgBomroom_c::Bomb_CheckSorted(int index) {
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
         mBombs[index].speed = 0x999;
-        func_02012718(0x1dc, mBombs[index].x);
+        PlayBank2AtScreenX(0x1dc, mBombs[index].x);
     } else {
         if (x >= 0x40) return;
         if (y <= 0x40) return;
@@ -861,7 +861,7 @@ void dScMgBomroom_c::Bomb_CheckSorted(int index) {
         mBombs[index].frame = 0;
         mBombs[index].counter = 0;
         mBombs[index].speed = 0x999;
-        func_02012718(0x1dc, mBombs[index].x);
+        PlayBank2AtScreenX(0x1dc, mBombs[index].x);
     }
 }
 
@@ -928,7 +928,7 @@ void dScMgBomroom_c::Bomb_CheckGrab(int index) {
     mBombs[index].grabX = dx << 0xc;
     mBombs[index].grabY = dy << 0xc;
     mBombs[index].overPen = 0;
-    func_02012718(0x1d2, mBombs[index].x);
+    PlayBank2AtScreenX(0x1d2, mBombs[index].x);
 }
 
 void dScMgBomroom_c::Bomb_PushApart(int index) {
@@ -1188,9 +1188,9 @@ void dScMgBomroom_c::BombMarch_ToLine(int index) {
         if (targetX == curX && targetY == curY) {
             mBombs[index].substate = 4;
             if (mBombs[index].color != 0)
-                func_02012718(0x1d9, mBombs[index].x);
+                PlayBank2AtScreenX(0x1d9, mBombs[index].x);
             else
-                func_02012718(0x1da, mBombs[index].x);
+                PlayBank2AtScreenX(0x1da, mBombs[index].x);
             return;
         }
         if (targetY != curY) {
@@ -1406,11 +1406,11 @@ void dScMgBomroom_c::Bomb_StateHeld(int idx) {
         }
 
         if (was == 0 && mBombs[idx].overPen != 0) {
-            func_02012718(0x1e4, mBombs[idx].x);
+            PlayBank2AtScreenX(0x1e4, mBombs[idx].x);
         }
 
         mBombs[idx].dragSound = func_02012468(mBombs[idx].dragSound, 2, 0x1e5, 4, 0, 0,
-                                              func_020126e8(mBombs[idx].x), 0);
+                                              ScreenXToPan(mBombs[idx].x), 0);
         mBombs[idx].prevX = mBombs[idx].x;
         mBombs[idx].prevY = mBombs[idx].y;
     }

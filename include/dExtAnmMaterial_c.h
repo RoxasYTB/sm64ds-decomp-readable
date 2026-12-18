@@ -5,7 +5,7 @@
 #include "dExtFrameCtrl_c.h"
 #include "private/BMA_File.h"
 
-/* dExtFrameCtrl_c child that drives BMA-file playback, vtable _ZTV17dExtAnmMaterial_c at 0x0208e7f4:
+/* dExtFrameCtrl_c child that drives BMA-file playback, vtable _ZTV17dExtAnmMaterial_c:
  * two slots, the destructor pair, nothing else. Update is a plain method;
  * Prepare is static, for the reason set out below.
  *

@@ -63,7 +63,7 @@ extern int gSessionState;
 
 extern "C" void Enable3dEngines(void);
 extern "C" void MultiplayerScreens_SetUpDisplay(void);
-extern "C" int func_0203d9b4(void);
+extern "C" int Link_IsHost(void);
 extern "C" void LoadTextNarcs(void);
 extern "C" int LoadArchive(int idx);
 extern "C" void MultiplayerScreens_LoadSubGraphics(void);
@@ -75,7 +75,7 @@ extern "C" void SetSubBg0Offset(int a, int b);
 extern "C" void SetSubBg2Offset(int a, int b);
 extern "C" void SetSubBg3Offset(int a, int b);
 void LoadFont3D(void);
-extern "C" int func_0203da3c(void);
+extern "C" int Link_GetMode(void);
 extern "C" void UnloadArchive(int i);
 extern "C" void Session_Start(int arg);
 
@@ -104,8 +104,8 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
 
-extern "C" int func_0203d974(void);
-extern "C" int func_0203d890(void);
+extern "C" int Link_IsNotHost(void);
+extern "C" int Link_GetPostedPlayerCount(void);
 extern "C" u32 LoadCompressedFileAt(int, void *);
 int Sound_PlayIfNotActive(int, int, int, short);
 
@@ -113,11 +113,11 @@ void DisplayMessageVS(int, int, short, int);
 void DrawPlayerNameVS(int, int, int);
 extern "C" void Session_Stop(void);
 extern "C" void Session_Leave(void);
-extern "C" void func_02030a6c(void);
+extern "C" void Link_ReleaseDownloadPlayWait_Veneer(void);
 void DisplayRecruitTextVS(void);
 
-extern u8 data_0208f274;
-extern OamAttr *data_0208a0f8[];
+extern u8 gLinkedPlayerCount;
+extern OamAttr *gLanguageObjSprites[];
 extern dScEntry_c::StepSet data_ov075_0211d918;
 // Behavior slot of the player-sync step set, at data_ov075_0211d918 + 8.
 extern dScEntry_c::Step data_ov075_0211d920;
@@ -134,16 +134,16 @@ extern dScEntry_c::StepSet data_ov075_0211d8d0;
  * run in ROM order. The declarations below are the union of the six shards'
  * extern blocks, minus names this file already declares. */
 
-extern "C" int func_0203d8fc(void);
+extern "C" int Link_IsLoadSignalRaised(void);
 extern "C" int AsyncJob_IsDone(void);
-extern "C" void func_0203d930(void);
+extern "C" void Link_DropLoadRequest(void);
 extern unsigned char EntryCourseLoadStarted;
 void PreloadLevelOverlays(int level);
-extern "C" void func_0203d918();
-extern u8 gLocalPlayerCount;
+extern "C" void Link_RaiseLoadRequest();
+extern u8 gMatchPlayerCount;
 extern s8 data_ov075_0211c6ec[4];
 extern u8 gGameMode;
-extern u8 data_0209b2e4;
+extern u8 gEntrySelectedCharacter;
 
 extern dScEntry_c::StepSet data_ov075_0211d798;
 extern dScEntry_c::StepSet data_ov075_0211d7f8;
@@ -189,7 +189,7 @@ extern int data_ov075_0211cc44;
 extern int data_ov075_0211cc4c;
 extern int data_ov075_0211cc54;
 extern int data_ov075_0211cc5c;
-extern void *data_0208a0e4[];
+extern void *gLanguageObjGraphics[];
 extern fBase_c *gCurrentScene;
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
@@ -448,13 +448,13 @@ s32 dScEntry_c::InitEntryResources() {
     void *pltt;
     int mode;
 
-    if (param1 != 0 || func_0203d9b4() != 0) {
+    if (param1 != 0 || Link_IsHost() != 0) {
         MultiplayerScreens_LoadMainGraphics();
-        if (func_0203d9b4() != 0) {
+        if (Link_IsHost() != 0) {
             LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN,
                                  G2S_GetBG2ScrPtr());
         }
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2S_GetOBJCharPtr());
     }
     LoadCompressedFileAt(data_ov075_0211c9a4[GetLanguageIndex()], G2_GetOBJCharPtr());
 
@@ -470,7 +470,7 @@ s32 dScEntry_c::InitEntryResources() {
     mIconCount = 0;
 
     if (param1 == 0) {
-        if (func_0203da3c() == 0) {
+        if (Link_GetMode() == 0) {
             Session_Start(0);
             SetSteps(&data_ov075_0211d888);
         } else {
@@ -497,7 +497,7 @@ void dScEntry_c::LeaveSettings() {
 
 void dScEntry_c::StartMatch() {
     PrepareVsMode();
-    u8 course = data_0209b2e4;
+    u8 course = gEntrySelectedCharacter;
     LoadLevelNoReturn(data_ov075_0211c6ec[course], 0, 2, 0);
     Sound::StopLoadedMusic_Layer1(60);
     data_02092778 = 1;
@@ -555,7 +555,7 @@ void dScEntry_c::ResetMatchRecords() {
         data_0209b2f0[i] = 0;
         data_0209b2ec[i] = 0;
     }
-    data_0209b2e4 = 0;
+    gEntrySelectedCharacter = 0;
 }
 
 void dScEntry_c::UpdateSettingsSync() {
@@ -566,7 +566,7 @@ void dScEntry_c::UpdateSettingsSync() {
         ChangeStepsAfterDelay(&EntryCourseSelectSteps, 5);
         return;
     }
-    int a = func_0203d9b4();
+    int a = Link_IsHost();
     if (a == 0)
         return;
     int b = ArePlayersReady();
@@ -914,7 +914,7 @@ void dScEntry_c::UpdateQuitConfirm() {
     if (mIcons[0].TouchArea_Update(id) != 0 || (CheckMenuConfirm(id) != 0 && mSelectedIcon == 0)) {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
-        if (func_0203d9b4() != 0 && IsMode6(this)) {
+        if (Link_IsHost() != 0 && IsMode6(this)) {
             ChangeStepsAfterDelay(&data_ov075_0211d8e8, 20);
         } else {
             Session_Leave();
@@ -993,7 +993,7 @@ void dScEntry_c::UpdateRematchSync() {
         data_02092778 = 1;
         return;
     }
-    if (func_0203d9b4() == 0)
+    if (Link_IsHost() == 0)
         return;
     if (ArePlayersReadyForRematch() == 0)
         return;
@@ -1184,7 +1184,7 @@ void dScEntry_c::UpdateResults() {
         ChangeStepsAfterDelay(&data_ov075_0211d810, 5);
         func_02012790(0x124);
     } else {
-        if (func_0203d9b4() != 0) {
+        if (Link_IsHost() != 0) {
             /* mStepWork[3]: set once the mStepDelay countdown has run out
                and SetLocalPlayerReady has been sent; this step reads it back. */
             if (mStepWork[3] == 0) {
@@ -1287,26 +1287,26 @@ void dScEntry_c::func_ov075_02118a78() {
 
 void dScEntry_c::UpdateMatchLoading() {
     if (mSawLoadSignal == 0) {
-        if (func_0203d8fc() != 0)
+        if (Link_IsLoadSignalRaised() != 0)
             mSawLoadSignal = 1;
     }
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
         if (gSessionState != 0) {
             if (EntryCourseLoadStarted == 0) {
-                AsyncJob_Start(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
+                AsyncJob_Start(&dScEntry_c::LoadCourseResources, gEntrySelectedCharacter, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
             }
             if (EntryCourseLoadStarted != 0 && AsyncJob_IsDone() != 0) {
                 mStepPhase = MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR;
                 EntryCourseLoadStarted = 0;
-                func_0203d930();
+                Link_DropLoadRequest();
             }
         } else {
             mStepPhase = MATCH_LOAD_READY;
         }
     }
     if (mStepPhase == MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR && mSawLoadSignal != 0) {
-        if (func_0203d8fc() == 0)
+        if (Link_IsLoadSignalRaised() == 0)
             mStepPhase = MATCH_LOAD_READY;
     }
     if (mStepDelay > 0) {
@@ -1342,8 +1342,8 @@ void dScEntry_c::EnterMatchLoading() {
     mStepPhase = MATCH_LOAD_RESOURCES;
     mSawLoadSignal = 0;
     if (gSessionState != 0)
-        gLocalPlayerCount = 4;
-    func_0203d918();
+        gMatchPlayerCount = 4;
+    Link_RaiseLoadRequest();
 }
 
 void dScEntry_c::RenderCourseSelectTitle() {
@@ -1351,8 +1351,8 @@ void dScEntry_c::RenderCourseSelectTitle() {
 }
 
 void dScEntry_c::UpdateCourseSelect() {
-    if (func_0203d974() && GetParentCourseIndex() != data_0209b2e4) {
-        data_0209b2e4 = GetParentCourseIndex();
+    if (Link_IsNotHost() && GetParentCourseIndex() != gEntrySelectedCharacter) {
+        gEntrySelectedCharacter = GetParentCourseIndex();
     }
     if (IsGoSignalRaised()) {
         u8 action;
@@ -1361,11 +1361,11 @@ void dScEntry_c::UpdateCourseSelect() {
         action = GetCourseSelectAction();
         if (action == 0) {
             int index;
-            mIcons[data_0209b2e4].Press();
-            mIcons[data_0209b2e4].mReady = 0;
+            mIcons[gEntrySelectedCharacter].Press();
+            mIcons[gEntrySelectedCharacter].mReady = 0;
             index = 0;
             for (; index < 4; index++) {
-                if (index != data_0209b2e4)
+                if (index != gEntrySelectedCharacter)
                     mIcons[index].mOn = 0;
             }
             SetSteps(&EntryMatchLoadingSteps);
@@ -1382,7 +1382,7 @@ void dScEntry_c::UpdateCourseSelect() {
         func_02012790(0x9f);
         return;
     }
-    if (func_0203d9b4()) {
+    if (Link_IsHost()) {
         if (ArePlayersReady()) {
             bool touched;
             int index;
@@ -1392,7 +1392,7 @@ void dScEntry_c::UpdateCourseSelect() {
             for (; index < 4; index++) {
                 if (icon->TouchArea_Update(0)) {
                     touched = true;
-                    data_0209b2e4 = index;
+                    gEntrySelectedCharacter = index;
                     break;
                 }
                 ++icon;
@@ -1409,7 +1409,7 @@ void dScEntry_c::UpdateCourseSelect() {
                     RaiseGoSignal();
                 }
             }
-            SetParentCourseIndex(data_0209b2e4);
+            SetParentCourseIndex(gEntrySelectedCharacter);
         }
     }
     G2_BlendNone();
@@ -1429,7 +1429,7 @@ void dScEntry_c::EnterCourseSelect() {
     sEntryGraphCallback.QueueBg2Screen(LoadFile(0x8409));
     LoadCompressedFileAt(0x8407, G2S_GetBG3ScrPtr());
 
-    if (func_0203d9b4() != 0)
+    if (Link_IsHost() != 0)
         Message::DisplayMessageVS(0x205, 0xb0, 0x21, -1);
     else
         Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
@@ -1447,7 +1447,7 @@ void dScEntry_c::EnterCourseSelect() {
         ++icon;
     }
 
-    data_0209b2e4 = 4;
+    gEntrySelectedCharacter = 4;
     mIcons[4].Place(0xd, 4, 128, -20);
     mIconCount = 5;
     SetLocalPlayerReady();
@@ -1455,7 +1455,7 @@ void dScEntry_c::EnterCourseSelect() {
 }
 
 void dScEntry_c::UpdatePlayerSelectIntro() {
-    if (func_0203d974()) {
+    if (Link_IsNotHost()) {
         if (!mPlayerSelectReady) {
             mEntObj->func_ov075_02115134();
             if (mEntObj->func_ov075_02115098(GetLocalPlayerId()))
@@ -1479,7 +1479,7 @@ void dScEntry_c::UpdatePlayerSelectIntro() {
     if (!mStepPhase)
         return;
     SetLocalPlayerReady();
-    if (!func_0203d9b4())
+    if (!Link_IsHost())
         return;
     if (!ArePlayersReady())
         return;
@@ -1509,7 +1509,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     gSubScreenLayers |= 4;
     mIconCount = 0;
     mStepDelay = 180;
-    if (func_0203d974()) {
+    if (Link_IsNotHost()) {
         mStepPhase = 0;
         mPlayerSelectReady = 0;
         mWaiting.syncTicks = 0;
@@ -1525,7 +1525,7 @@ void dScEntry_c::UpdatePlayerSync() {
     switch (mStepPhase) {
     case 0: {
         u8 activePlayers = gSessionPlayerCount;
-        int sessionPlayers = func_0203d890();
+        int sessionPlayers = Link_GetPostedPlayerCount();
         if (activePlayers == sessionPlayers) {
             Session_ArmHandshake();
             ++mStepPhase;
@@ -1541,7 +1541,7 @@ void dScEntry_c::UpdatePlayerSync() {
             ++mStepPhase;
         break;
     case 2: {
-        int hostReady = func_0203d8fc();
+        int hostReady = Link_IsLoadSignalRaised();
         if (hostReady) {
             Session_ArmHandshake();
             ++mStepPhase;
@@ -1551,8 +1551,8 @@ void dScEntry_c::UpdatePlayerSync() {
     case 3:
         if (Session_IsHandshakeDone()) {
             ChangeStepsWithFade(&EntryPlayerSelectIntroSteps);
-            u8 observedPlayers = data_0208f274;
-            int sessionPlayers = func_0203d890();
+            u8 observedPlayers = gLinkedPlayerCount;
+            int sessionPlayers = Link_GetPostedPlayerCount();
             if (observedPlayers == sessionPlayers) {
                 func_02012790(0x11f);
                 return;
@@ -1570,7 +1570,7 @@ void dScEntry_c::UpdatePlayerSync() {
 
 void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
-    if (func_0203d974()) {
+    if (Link_IsNotHost()) {
         gSubScreenLayers &= ~5;
         void *screen = LoadFile(0x8409);
         sEntryGraphCallback.QueueBg2Screen(screen);
@@ -1586,7 +1586,7 @@ void dScEntry_c::EnterPlayerSync() {
 }
 
 void dScEntry_c::RenderWaitingText() {
-    OamAttr *glyph = data_0208a0f8[GetLanguageIndex()];
+    OamAttr *glyph = gLanguageObjSprites[GetLanguageIndex()];
 
     if (mWaiting.waveDelay <= 0) {
         int phase;
@@ -1624,7 +1624,7 @@ void dScEntry_c::RenderWaitingText() {
  * the scene starts in the recruit steps (data_ov075_0211d888) while link
  * mode 3 gathers players. The host's start button then leads to the solo
  * confirm steps (data_ov075_0211d8a0) when nobody joined, or closes
- * recruiting (func_02030a6c) and takes the session start steps
+ * recruiting (Link_ReleaseDownloadPlayWait_Veneer) and takes the session start steps
  * (data_ov075_0211d8d0). Both wait for the link mode to drop back to 0. The
  * solo path goes on to course select through data_ov075_0211d900; the session
  * path opens link mode 1 and goes on to player sync. */
@@ -1636,7 +1636,7 @@ void dScEntry_c::UpdateSessionStart() {
         mEntObj->func_ov075_02115134();
         mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
     }
-    if (func_0203da3c() != 0)
+    if (Link_GetMode() != 0)
         return;
     LoadTextNarcs();
     LoadArchive(0);
@@ -1663,7 +1663,7 @@ void dScEntry_c::EnterSessionStart() {
 
 /* Behavior of the solo start steps. */
 void dScEntry_c::UpdateSoloStart() {
-    int linkMode = func_0203da3c();
+    int linkMode = Link_GetMode();
     if (linkMode != 0)
         return;
     Deallocate(data_0209b2e8);
@@ -1793,7 +1793,7 @@ void dScEntry_c::UpdateRecruit() {
     if (playerCount <= 1) {
         ChangeStepsAfterDelay(&data_ov075_0211d8a0, 20);
     } else {
-        func_02030a6c();
+        Link_ReleaseDownloadPlayWait_Veneer();
         ChangeStepsAfterDelay(&data_ov075_0211d8d0, 20);
     }
     func_02012790(0x117);
@@ -1883,9 +1883,9 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         mEntObj->mSuspended = 1;
     } else {
         sEntryGraphCallback.SetBg2ScreenBase(6);
-        if ((func_0203d974() && gSessionSlotPresent[0] == 0) ||
-            (func_0203d9b4() && activePeerMask == 0)) {
-            if (func_0203d974())
+        if ((Link_IsNotHost() && gSessionSlotPresent[0] == 0) ||
+            (Link_IsHost() && activePeerMask == 0)) {
+            if (Link_IsNotHost())
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1b, 0);
             else
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
@@ -2010,7 +2010,7 @@ s32 dScEntry_c::InitResources() {
     MultiplayerScreens_SetUpDisplay();
 
     {
-        if (IsResultScene(this) || param1 != 0 || func_0203d9b4() != 0) {
+        if (IsResultScene(this) || param1 != 0 || Link_IsHost() != 0) {
             LoadTextNarcs();
             LoadArchive(0);
             LoadArchive(1);
@@ -2060,7 +2060,7 @@ s32 dScEntry_c::InitResources() {
         if (IsEntryScene(this)) {
             InitEntryResources();
             if (param1 == 0) {
-                if (func_0203da3c() == 0) {
+                if (Link_GetMode() == 0) {
                     data_0209b2e8 = LoadFile(0x8409);
                     UnloadArchive(0);
                     Session_Start(3);

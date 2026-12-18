@@ -3,16 +3,16 @@
 
 /* dGraph_c::callback_c -- the scene-graph callback base class.
  *
- * The ROM's own RTTI names it: _ZTIN8dGraph_c10callback_cE at 0x0208ee04
+ * The ROM's own RTTI names it: _ZTIN8dGraph_c10callback_cE
  * (a __class_type_info root), _ZTS bytes "N8dGraph_c10callback_cE", and its
- * vtable at 0x0208ee14 (_ZTVN8dGraph_c10callback_cE) with the canonical
+ * vtable (_ZTVN8dGraph_c10callback_cE) with the canonical
  * {offset-to-top 0, _ZTI} header. Five nested classes derive from it, one
  * per scene class: dScStage_c/dScMB_c/dScMgBase_c/dScDSMT_c/dScEntry_c
  * ::graphCallback_c, each _ZTI a __si_class_type_info whose one base edge
  * points here.
  *
  * The four methods below fill that vtable's four slots (slots 0..3, in
- * address-descending order 0x02018eb8..0x02018ea0), and they are VIRTUAL in
+ * address-descending order), and they are VIRTUAL in
  * the ROM: the dispatchers poll the registered object pointer gGraphCallback
  * (slot 0 BeginFrame, slot 1 RunGraphCallback1, slot 2 CommitDisplayState, slot 3
  * RunGraphCallback3) and call `ldr r1,[r0]; ldr r1,[r1,#slot*4]; blx r1` with

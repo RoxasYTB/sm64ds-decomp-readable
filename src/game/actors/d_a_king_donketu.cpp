@@ -563,10 +563,10 @@ int daKing_Donketu_c::UpdateDefeat() {
         pos.z = mSpawnPos.z;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_SetRange0();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         pos.y = pos.y + 0x190000;
-        func_0200fa8c(1);
+        SpawnBossLandingDustHere(1);
 
         /* Kept (#821 r20, measured against ov073 0x0211fa74, 0x178). rot is
            built and never read; the ROM still stores all four halfwords.
@@ -1408,7 +1408,7 @@ int daKing_Donketu_c::EnterChase() {
    672.0 (0x2a0000) in -z, from mPos moved 768.0 (0x300000) in -x, raised 32.0
    (0x20000), and moved in z by 0xffa34000, which as a signed word is -0x5cc000
    (-1484.0). When mTalkPlayer's talk state reads -1 camera flag 0x8 is
-   cleared, layer-3 music 0x2d is loaded and set, func_02011d08 is called and
+   cleared, layer-3 music 0x2d is loaded and set, Sound_SetRange7 is called and
    the state becomes ..3360. */
 int daKing_Donketu_c::UpdateIntroTalkEnd() {
     struct Vector3 la;
@@ -1438,7 +1438,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     if (player->GetTalkState() == -1) {
         cam->mFlags &= ~8;
         Sound::LoadAndSetMusic_Layer3(0x2d);
-        func_02011d08();
+        Sound_SetRange7();
         ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123360);
     }
     return 1;

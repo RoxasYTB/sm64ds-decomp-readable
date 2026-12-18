@@ -622,7 +622,7 @@ ALL EIGHTEEN ARE DECLARED (2026-08-31). This class and all 32 of
            differs only in X and in its own language table.  It installs this
            minigame's touch-screen background; it destroys nothing.
          WHEN IT RUNS.  BeforeInitResources (ov004:0x020b0930) calls slot 33 at
-           +0x84, zeroes data_0209d460 and data_0209d458 -- the main/sub pair
+           +0x84, zeroes gMainScreenWindows and gSubScreenWindows -- the main/sub pair
            slot 30 restores the DISPCNT layer bits from -- calls THIS slot last,
            and returns a literal 1 without touching the result.  Setup, at scene
            construction.

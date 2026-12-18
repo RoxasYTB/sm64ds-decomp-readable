@@ -1,16 +1,16 @@
 //cpp
 /* SoundEngine, the sequencer half of the sound module.
- * arm9 .text 0x0204eda4..0x020524e4: NitroSystem's sound library. Among
+ *: NitroSystem's sound library. Among
  * it are snd_main.c's NNS_SndInit and NNS_SndMain, all of
- * snd_player.c (0x0204f214..0x0204fce8, the 32-record player table
- * sPlayer), snd_arc.c (0x02050970..0x02050fb0, the current archive
- * sCurrent) and snd_heap.c (0x02050fb0..0x020513a8). Each named body
+ * snd_player.c (the 32-record player table
+ * sPlayer), snd_arc.c (the current archive
+ * sCurrent) and snd_heap.c. Each named body
  * matches pret/pokediamond's NNS_SND_player.s, NNS_SND_sndarc.s and
  * NNS_SND_heap.s and the Sonic Rush Adventure decomp's sources by field
  * offsets and callees; the bodies run in reverse source order. The
- * resource manager (0x0204f0b8..0x0204f214), the capture functions
- * (0x020501b8..0x02050970), NNSi_SndSeqArcGetSeqInfo (0x020523e0) and
- * the fader (0x02052420..0x020524e4) carry pret's names from
+ * resource manager, the capture functions
+ *, NNSi_SndSeqArcGetSeqInfo and
+ * the fader carry pret's names from
  * NNS_SND_resource_mgr.s, NNS_SND_capture.s, NNS_SND_seqdata.s and
  * NNS_SND_fader.s, matched body for body. NNSi_SndInitResourceMgr comes
  * last of its file here where pret's comes first, and the capture file
@@ -84,8 +84,8 @@ typedef int s32;
 typedef void (*FP)(void *, int, int *, int, int, int);
 typedef signed char s8;
 /* The Nitro binary file header every NARC, SDAT, SSEQ and SSAR file opens
-   with (func_0204ef9c checks a NARC's), and the header each of its blocks
-   starts with (func_0204ee40 walks a NARC's by kind and size). */
+   with (IsValidArchiveBinary checks a NARC's), and the header each of its blocks
+   starts with (NNS_FndMountArchive walks a NARC's by kind and size). */
 struct NitroFileHeader {
     u32 magic;      /* 0x00 */
     u16 byteOrder;  /* 0x04 */
@@ -277,7 +277,7 @@ struct E
 /* The sound archive embeds the shared NitroSDK FSArchive before its NARC view. */
 struct S82 {
     /* 0x00 */ FSArchive arc;
-    /* 0x50 */ char *narc;         /* the file func_0204ef9c checked for 'NARC' */
+    /* 0x50 */ char *narc;         /* the file IsValidArchiveBinary checked for 'NARC' */
     /* 0x54 */ NarcFatBlock *f54;  /* its FATB block */
     /* 0x58 */ unsigned char *f58; /* its FIMG data */
 };
@@ -394,12 +394,12 @@ extern void SND_DestroyBank(struct SNDBankData *bank);
 extern void SND_AssignWaveArc(struct SNDBankData *bank, int index, struct SNDWaveArc *waveArc);
 
 /* In-span forward declarations. */
-extern int func_0204eda4(FSFile *file, struct S82 *archive, u32 idx);
-extern int func_0204ee10(struct S82 *self);
-extern unsigned char *func_0204ede8(struct S82 *o, unsigned int i);
-extern int func_0204ee40(struct S82 *self, char *name, char *p);
-extern int func_0204ef9c(void* p);
-extern void func_0204efe0(void);
+extern int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, u32 idx);
+extern int NNS_FndUnmountArchive(struct S82 *self);
+extern unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *o, unsigned int i);
+extern int NNS_FndMountArchive(struct S82 *self, char *name, char *p);
+extern int IsValidArchiveBinary(void* p);
+extern void SoundEngine_EndSleep(void);
 extern void BeginSleep(void);
 extern void NNS_SndMain(void);
 extern void NNS_SndInit(void);
@@ -494,20 +494,20 @@ extern void *LoadSeqArc(u32 fileId, struct SndHeap *heap);
 extern void *LoadSeq(u32 fileId, struct SndHeap *heap);
 extern void *NNSi_SndArcLoadFile(u32 fileId, SndHeapDisposeCallback callback, u32 data1, u32 data2,
                                  struct SndHeap *heap);
-extern int func_020516d4(unsigned int id, int flags, struct SndHeap *heap);
-extern int func_0205179c(unsigned int id, int flags, struct SndHeap *heap);
-extern int func_020518a0(u32 id, struct SndHeap *heap);
-extern int func_020518dc(u32 id, struct SndHeap *heap);
-extern int func_02051918(unsigned int id, struct SndHeap *heap);
+extern int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap *heap);
+extern int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap *heap);
+extern int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap *heap);
+extern int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap *heap);
+extern int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
 extern struct SndHeap *func_02051a28(int playerNo, NNSSndSeqPlayer *player);
 extern void func_02051a48(void *mem, u32 size, u32 data1, u32 data2);
 extern void func_02051a68(void *mem, u32 size, u32 data1, u32 data2);
 extern void func_02051a88(void *mem, u32 size, u32 data1, u32 data2);
-extern int func_02051a98(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
+extern int SndArcPlayer_StartSeqArc(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
                          struct Elem *seq, struct ElemTable *arc, int seqArcNo, int index);
-extern int func_02051bd0(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
+extern int SndArcPlayer_StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
                          Sound::InfoSequenceEntry *info, int seqNo);
-extern int func_02051e60(NNSSndHandle *handle, int b, int c, int d, int arg5, int arg6);
+extern int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int b, int c, int d, int arg5, int arg6);
 extern int NNS_SndArcPlayerStartSeqArc(void *a0, u32 a1, int a2);
 extern int NNS_SndArcPlayerStartSeq(void *thiz, unsigned int id);
 extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);
@@ -713,7 +713,7 @@ extern "C" int NNS_SndArcPlayerStartSeq(void *handle, unsigned int seqNo) {
     Sound::InfoSequenceEntry *info = Sound::InfoSequenceEntry::GetWithID(seqNo);
     if (!info)
         return 0;
-    return func_02051bd0((NNSSndHandle *)handle, info->playerNumber, info->bankId,
+    return SndArcPlayer_StartSeq((NNSSndHandle *)handle, info->playerNumber, info->bankId,
                          info->playerPriority, info, seqNo);
 }
 
@@ -730,11 +730,11 @@ extern "C" int NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, int index
     seq = NNSi_SndSeqArcGetSeqInfo(arc, index);
     if (seq == 0)
         return 0;
-    return func_02051a98((NNSSndHandle *)handle, seq->playerNumber, seq->bankId,
+    return SndArcPlayer_StartSeqArc((NNSSndHandle *)handle, seq->playerNumber, seq->bankId,
                          seq->playerPriority, seq, arc, seqArcNo, index);
 }
 
-extern "C" int func_02051e60(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio,
+extern "C" int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio,
                              int seqArcNo, int index) {
     struct SndArchiveInfo *info;
     struct Elem *seq;
@@ -754,10 +754,10 @@ extern "C" int func_02051e60(NNSSndHandle *handle, int playerNo, int bankNo, int
         bankNo = seq->bankId;
     if (playerNo < 0)
         playerNo = seq->playerNumber;
-    return func_02051a98(handle, playerNo, bankNo, playerPrio, seq, arc, seqArcNo, index);
+    return SndArcPlayer_StartSeqArc(handle, playerNo, bankNo, playerPrio, seq, arc, seqArcNo, index);
 }
 
-extern "C" int func_02051bd0(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
+extern "C" int SndArcPlayer_StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
                              int playerPrio, Sound::InfoSequenceEntry *info, int seqNo) {
     Sound::InfoInstrumentBankEntry *bank;
     struct SndArchiveInfo *waveArcInfo;
@@ -840,7 +840,7 @@ extern "C" int func_02051bd0(NNSSndHandle *handle, int playerNo, unsigned int ba
     return 1;
 }
 
-extern "C" int func_02051a98(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
+extern "C" int SndArcPlayer_StartSeqArc(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
                              int playerPrio, struct Elem *seq, struct ElemTable *arc, int seqArcNo,
                              int index) {
     Sound::InfoInstrumentBankEntry *bank;
@@ -907,7 +907,7 @@ extern "C" struct SndHeap *func_02051a28(int playerNo, NNSSndSeqPlayer *player) 
     return heap;
 }
 
-extern "C" int func_02051918(unsigned int id, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap) {
     struct List *l;
     unsigned int i;
     struct Entry *e;
@@ -922,19 +922,19 @@ extern "C" int func_02051918(unsigned int id, struct SndHeap *heap) {
         do {
             switch (e->kind) {
             case 0:
-                if (func_0205179c(e->w, e->b1, heap) == 0)
+                if (NNS_SndArcLoadSeqEx(e->w, e->b1, heap) == 0)
                     return 0;
                 break;
             case 3:
-                if (func_020518dc(e->w, heap) == 0)
+                if (NNS_SndArcLoadSeqArc(e->w, heap) == 0)
                     return 0;
                 break;
             case 1:
-                if (func_020516d4(e->w, e->b1, heap) == 0)
+                if (NNS_SndArcLoadBankEx(e->w, e->b1, heap) == 0)
                     return 0;
                 break;
             case 2:
-                if (func_020518a0(e->w, heap) == 0)
+                if (NNS_SndArcLoadWaveArc(e->w, heap) == 0)
                     return 0;
                 break;
             }
@@ -946,21 +946,21 @@ extern "C" int func_02051918(unsigned int id, struct SndHeap *heap) {
     return 1;
 }
 
-extern "C" int func_020518dc(u32 id, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap *heap) {
     struct SndArchiveInfo *info = NNS_SndArcGetSeqArcInfo(id);
     if (info == 0)
         return 0;
     return LoadSeqArc(info->fileId, heap) != 0;
 }
 
-extern "C" int func_020518a0(u32 id, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap *heap) {
     struct SndArchiveInfo *info = NNS_SndArcGetWaveArcInfo(id);
     if (info == 0)
         return 0;
     return LoadWaveArc(info->fileId, heap) != 0;
 }
 
-extern "C" int func_0205179c(unsigned int id, int flags, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap *heap) {
     Sound::InfoSequenceEntry *seq;
     Sound::InfoInstrumentBankEntry *bank;
     void *bankData = 0;
@@ -1003,7 +1003,7 @@ extern "C" int func_0205179c(unsigned int id, int flags, struct SndHeap *heap) {
     return 1;
 }
 
-extern "C" int func_020516d4(unsigned int id, int flags, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap *heap) {
     Sound::InfoInstrumentBankEntry *entry;
     void *bankData;
     int i;
@@ -2348,12 +2348,12 @@ extern "C" void BeginSleep(void) {
     SND_WaitForCommandProc(p);
 }
 
-extern "C" void func_0204efe0(void) {
+extern "C" void SoundEngine_EndSleep(void) {
     NNSi_SndCaptureEndSleep();
     func_02052234();
 }
 
-extern "C" int func_0204ef9c(void *p) {
+extern "C" int IsValidArchiveBinary(void *p) {
     if (((struct NitroFileHeader *)p)->magic != 0x4352414e)
         return 0;
     if (((struct NitroFileHeader *)p)->byteOrder != 0xfffe)
@@ -2361,7 +2361,7 @@ extern "C" int func_0204ef9c(void *p) {
     return ((struct NitroFileHeader *)p)->version == 0x100;
 }
 
-extern "C" int func_0204ee40(struct S82 *self, char *name, char *p) {
+extern "C" int NNS_FndMountArchive(struct S82 *self, char *name, char *p) {
     char *fatb;
     char *fntb;
     char *fimg;
@@ -2374,7 +2374,7 @@ extern "C" int func_0204ee40(struct S82 *self, char *name, char *p) {
     fntb = 0;
     fimg = 0;
 
-    if (func_0204ef9c(p) == 0)
+    if (IsValidArchiveBinary(p) == 0)
         return 0;
 
     cur = p + ((struct NitroFileHeader *)p)->headerSize;
@@ -2420,14 +2420,14 @@ extern "C" int func_0204ee40(struct S82 *self, char *name, char *p) {
     return 0;
 }
 
-extern "C" int func_0204ee10(struct S82 *self) {
+extern "C" int NNS_FndUnmountArchive(struct S82 *self) {
     if (!FS_UnloadArchive(&self->arc))
         return 0;
     FS_ReleaseArchiveName(&self->arc);
     return 1;
 }
 
-extern "C" unsigned char *func_0204ede8(struct S82 *o, unsigned int i) {
+extern "C" unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *o, unsigned int i) {
     unsigned char *r = 0;
     if (i < o->f54->fileCount) {
         r = o->f58 + o->f54->files[i].start;
@@ -2435,7 +2435,7 @@ extern "C" unsigned char *func_0204ede8(struct S82 *o, unsigned int i) {
     return r;
 }
 
-extern "C" int func_0204eda4(FSFile *file, struct S82 *archive, u32 idx) {
+extern "C" int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, u32 idx) {
     int r = 0;
     if (idx < archive->f54->fileCount) {
         FSFileID id;

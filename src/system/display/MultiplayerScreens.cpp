@@ -57,13 +57,13 @@ enum MultiplayerScreensFile {
 
 /* Player count. Callers store one byte; the next object is word-aligned,
    so the three bytes after it stay 0. */
-unsigned char gLocalPlayerCount = 1;
+unsigned char gMatchPlayerCount = 1;
 
 /* Per-language file pointers, then OAM templates, indexed by GetLanguageIndex(). */
-void *data_0208a0e4[5] = {
+void *gLanguageObjGraphics[5] = {
     data_02096f08, data_02097230, data_020975d4, data_02097950, data_02097ca4,
 };
-struct OamAttr *data_0208a0f8[5] = {
+struct OamAttr *gLanguageObjSprites[5] = {
     data_02098b58, data_02098d20, data_02098e60, data_02098fa0, data_02099068,
 };
 
@@ -81,7 +81,7 @@ void DisplayInitHookStub(void) {}
 void FrameStartHookStub(void) {}
 
 void SetNumPlayers(int n) {
-    gLocalPlayerCount = n;
+    gMatchPlayerCount = n;
     Session_SeatLocalPlayers(n);
 }
 

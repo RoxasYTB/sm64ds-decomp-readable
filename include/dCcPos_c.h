@@ -5,7 +5,7 @@
 #include "dCc_c.h"
 
 /* A cylinder that carries its own position, vtable _ZTV8dCcPos_c
- * at 0x0208e6bc.
+ *.
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
@@ -14,7 +14,7 @@
  *   slot 2  0x02014820  GetPos()      - returns this->pos
  *   slot 3  0x02014818  GetOwnerID()  - `mov r0,#0; bx lr'
  *
- * Derives from dCc_c: its typeinfo at 0x0208e68c is the 12-byte
+ * Derives from dCc_c: its typeinfo is the 12-byte
  * __si_class_type_info kind whose base pointer resolves to dCc_c, and the
  * ROM's own name for this class is dCcPos_c. C1 confirms it from the other
  * side -- it calls dCc_c's C2 and then stores this vtable.

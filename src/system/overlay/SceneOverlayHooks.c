@@ -11,7 +11,7 @@ extern int OVERLAY_7_ID;
 extern int OVERLAY_75_ID;
 extern unsigned char gOverlay75Loaded;
 extern int gKeptSceneOverlay;
-extern int func_0203d7b8(void);
+extern int Link_HasFileReadFailed(void);
 
 int LoadSceneOverlayBeforeCreate(int actorID);
 void KeepSceneOverlayAfterDelete(int actorID);
@@ -70,10 +70,10 @@ void UnloadOverlayGroup(int id) {
 }
 
 /* The create hook InstallSceneOverlayHooks installs: before process id is created
-   (func_02043060), load its scene overlay (GetSceneOverlayID), unless it
+   (RunBeforeCreateHook), load its scene overlay (GetSceneOverlayID), unless it
    is the one the delete hook kept loaded, which is taken over instead.
    The overlay kept before it is unloaded. Id 6 also loads overlay 75
-   once. A failed load (func_0203d7b8) returns 3, which stops the create;
+   once. A failed load (Link_HasFileReadFailed) returns 3, which stops the create;
    else 2. */
 int LoadSceneOverlayBeforeCreate(int id) {
     int ov;
@@ -81,7 +81,7 @@ int LoadSceneOverlayBeforeCreate(int id) {
 
     if ((id == 6) && (gOverlay75Loaded == 0)) {
         LoadOverlayGroup((int)&OVERLAY_75_ID);
-        if (func_0203d7b8()) {
+        if (Link_HasFileReadFailed()) {
             return 3;
         }
         gOverlay75Loaded = 1;
@@ -97,7 +97,7 @@ int LoadSceneOverlayBeforeCreate(int id) {
                 gKeptSceneOverlay = -1;
             }
             LoadOverlayGroup(ov);
-            if (func_0203d7b8()) {
+            if (Link_HasFileReadFailed()) {
                 return 3;
             }
         }
@@ -105,7 +105,7 @@ int LoadSceneOverlayBeforeCreate(int id) {
     return 2;
 }
 
-/* The delete hook InstallSceneOverlayHooks installs (func_0204302c, after a process
+/* The delete hook InstallSceneOverlayHooks installs (RunAfterDeleteHook, after a process
    is cleaned up): keep the process's scene overlay loaded in gKeptSceneOverlay
    for the next create hook, unloading the one kept before. Deleting id 1
    also unloads overlay 75. */
@@ -131,8 +131,8 @@ void RunSceneOverlayHooks(int actorID) {
 }
 
 void InstallSceneOverlayHooks(void) {
-    extern int (*data_020a4b58)(int actorID);
-    extern void (*data_020a4b5c)(int actorID);
-    data_020a4b58 = LoadSceneOverlayBeforeCreate;
-    data_020a4b5c = KeepSceneOverlayAfterDelete;
+    extern int (*gBeforeCreateHook)(int actorID);
+    extern void (*gAfterDeleteHook)(int actorID);
+    gBeforeCreateHook = LoadSceneOverlayBeforeCreate;
+    gAfterDeleteHook = KeepSceneOverlayAfterDelete;
 }

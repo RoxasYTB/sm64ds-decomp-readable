@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* The cylinder-collision root, vtable _ZTV5dCc_c at 0x0208e6ec.
+/* The cylinder-collision root, vtable _ZTV5dCc_c.
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
@@ -12,7 +12,7 @@
  *   slot 2  0x00000000  null - pure; GetPos() in every derived table
  *   slot 3  0x00000000  null - pure; GetOwnerID() in every derived table
  *
- * A ROOT, not a derived class. Its typeinfo at 0x0208e660 is the 8-byte
+ * A ROOT, not a derived class. Its typeinfo is the 8-byte
  * __class_type_info kind, which carries no base pointer; the ROM's own name
  * for it is dCc_c. The three children are __si_class_type_info records
  * pointing back at it: dCcPos_c (dCcPos_c), dCcAc_c
@@ -25,7 +25,7 @@
  * The destructor body performs the intrusive-list unlink described below,
  * and D0 follows it with operator delete.
  *
- * Unlink (0x02014fa4) IS NOT A BASE DESTRUCTOR, whatever the old comments in
+ * Unlink IS NOT A BASE DESTRUCTOR, whatever the old comments in
  * the D1/D2 files said. There is no base. It is the intrusive-list unlink
  * that D0/D1/D2 all call, and its body says so:
  *
@@ -113,10 +113,10 @@ struct dCc_c {
     void Unlink();
     void Update();
     /* Offer the collider to the player when the hit owner is the player. */
-    void func_02014f5c(u32);
+    void StartPlayerClimb(u32);
     static void Process();
 
-    /* The head of the active collider list (arm9 .bss 0x0209cee8). Update()
+    /* The head of the active collider list. Update()
        pushes nodes on, Unlink() takes them off, Process() drains it every
        frame, and the stage clears it on scene start. Declared only: the TU
        owns no .bss, so the link resolves it to the ROM's word. The name is

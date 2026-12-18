@@ -134,10 +134,10 @@ extern ModelFile gCoinYellowPoly32ModelFile;
 /* File-local helpers and engine entry points, with the C-linkage spellings
  * these bodies were matched against. */
 extern "C" {
-int func_020092c4(void *cam, void *out, void *target);
+int Camera_EaseOutToward(void *cam, void *out, void *target);
 unsigned int func_0201277c(unsigned int a);
 extern dCamera_c *gCamera;
-extern void func_02011cfc(void);
+extern void Sound_SetRange0(void);
 extern const s16 data_ov063_0211e1c8[4] = {223, 224, 225, 226};
 extern int data_ov008_02111b6c;
 extern const s16 data_ov063_0211e1dc[4] = {219, 220, 221, 222};
@@ -151,7 +151,7 @@ extern TrsAngleTable sBooHitRotations;
 void func_02012694(unsigned int a, const Vector3 *p);
 
 #include "daLuigi_c.h"
-extern void func_02011d14(void);
+extern void Sound_SetRange6(void);
 
 /* Actor ids this file spawns, finds or compares (the names are the ones in
    symbols/actor_debug_names.tsv). */
@@ -305,7 +305,7 @@ void daTrs_c::UpdatePose() {
         Matrix4x3_FromTranslation(&gScratchMtx, t1.x, t1.y, t1.z);
         this->mAnmModel.mat4x3 = gScratchMtx;
         this->mAnmModel.ApplyOpacity((u8)(this->mOpacity >> 3), 1);
-        this->mAnmModel.func_020167a4();
+        this->mAnmModel.UpdateBonesOnly();
         {
             TrsBone *m = (TrsBone *)this->mAnmModel.data.bones;
             m->rotX = this->mAngle.x;
@@ -372,7 +372,7 @@ void daTrs_c::UpdateModelAndShadow() {
         Matrix4x3_FromTranslation(&gScratchMtx, t1.x, t1.y, t1.z);
         this->mAnmModel.mat4x3 = gScratchMtx;
         this->mAnmModel.ApplyOpacity((u8)(this->mOpacity >> 3), 1);
-        this->mAnmModel.func_020167a4();
+        this->mAnmModel.UpdateBonesOnly();
         {
             TrsBone *p = (TrsBone *)this->mAnmModel.data.bones;
             p->rotX = this->mAngle.x;
@@ -889,8 +889,8 @@ void daTrs_c::UpdateKeyBooHit() {
                     look.x = -0x76c000;
                 }
 
-                func_020092c4(cam, &cam->pos, &look);
-                func_020092c4(cam, &cam->lookAt, &mid);
+                Camera_EaseOutToward(cam, &cam->pos, &look);
+                Camera_EaseOutToward(cam, &cam->lookAt, &mid);
             }
         } else {
             this->mBooFlags.camHeld = 1;
@@ -974,7 +974,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         this->mState = 5;
         Sound::StopLoadedMusic_Layer3();
         Sound::ChangeMusicVolume(0x7f, 0x7222);
-        func_02011cfc();
+        Sound_SetRange0();
         this->mTrsFlags &= ~TRS_FLAG_CAM_HELD;
         {
             gCamera->mFlags &= ~8;
@@ -1044,8 +1044,8 @@ void daTrs_c::UpdateKeyBooIntro() {
         v[0] = q[0];
         v[1] = q[1];
         v[2] = q[2];
-        b = func_020092c4(cam, &cam->pos, &this->mTalkCamPos);
-        b = b & func_020092c4(cam, &cam->lookAt, &this->mTalkCamLook);
+        b = Camera_EaseOutToward(cam, &cam->pos, &this->mTalkCamPos);
+        b = b & Camera_EaseOutToward(cam, &cam->lookAt, &this->mTalkCamLook);
         if (ApproachLinear(v[1], ang, 0x200) != 0 && b != 0) {
             this->mSubState += 1;
             this->mStateTimer = 0;
@@ -1104,8 +1104,8 @@ void daTrs_c::UpdateKeyBooIntro() {
         return;
     case 7: {
         int t0;
-        t0 = func_020092c4(cam, &cam->pos, &this->mTalkCamPos);
-        if ((t0 & func_020092c4(cam, &cam->lookAt, &this->mTalkCamLook)) == 0) {
+        t0 = Camera_EaseOutToward(cam, &cam->pos, &this->mTalkCamPos);
+        if ((t0 & Camera_EaseOutToward(cam, &cam->lookAt, &this->mTalkCamLook)) == 0) {
             return;
         }
         this->mOpacity = 0;
@@ -1178,7 +1178,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         rr = RandomIntInternal(&gActorRng.value);
         this->mNextRelocateTimer = ((rr >> 0x10) % 150) + 300;
         Sound::LoadAndSetMusic_Layer3(0x2d);
-        func_02011d14();
+        Sound_SetRange6();
         return;
     }
     }
@@ -2617,7 +2617,7 @@ int daTrs_c::Behavior()
     s32 x;
     int d1;
 
-    func_0200f760(&mdCcAcPos_c);
+    MakeVanishLuigiWorkByPtr(&mdCcAcPos_c);
     if (mSpawnedActorID != 0) {
         mFoundActor = dActor_c::FindWithID(mSpawnedActorID);
         q = (char *)mFoundActor;
@@ -2694,7 +2694,7 @@ int daTrs_c::Behavior()
             return 1;
         }
     }
-    Unk_02005d94();
+    RefreshCapOwnership();
     t = UpdateYoshiEat(mWithMeshClsn);
     if (t != 0) {
         if (t == 1) {

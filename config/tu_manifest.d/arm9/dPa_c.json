@@ -68,7 +68,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "func_02022260",
+      "symbol": "ParticleTrack_ScreenProjection",
       "address": "0x02022260",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/arm9/0202/func_02022260.c",
@@ -399,7 +399,7 @@
     "dPa_c is the tree class name for this callback family per Juan 2026-10-11 (D06 new-file fold): the nested callback_c/simpleCallback_c/scaleCallback_c/edStarKiraCallback_c/checkYoganCallback_c/fitWaterSimpleCallback_c/fitWaterCallback_c/checkWaterCallback_c/bubbleCallback_c/splashCallback_c/clipCallback_c/cleanParticleCallback_c/checkWaterRippleCallback_c names are RTTI-backed (config/arm9/symbols.txt _ZTSN5dPa_c7level_c..._cE).",
     "mwccarm emits .text in reverse source order, so the file runs ROM-descending (callback_c pair first, cleanParticle last). No pragma: the shards carried none.",
     "One simpleCallback_c constructor definition emits the C1/C2 pair the ROM keeps adjacent at 0x02022680/0x020226a4; the edStarKira and scale C2 twins are homeless compiler copies and are deadstripped.",
-    "func_02022260 keeps its existing address name inside one extern \"C\" block at its address position; it compiles byte-identical as C++ (match.py 2004/b56).",
+    "ParticleTrack_ScreenProjection keeps its existing address name inside one extern \"C\" block at its address position; it compiles byte-identical as C++ (match.py 2004/b56).",
     "NewRipple keeps the definition-matching u32/Fix12i spelling (src/_ZN8Particle6System9NewRippleE5Fix12IiES2_S2_.c); Fix12i is s32, so the merged call sites are byte-identical.",
     "Text-only. The vtables, typeinfo and typeinfo names this TU's key functions emit are ROM data owned by other claims; the object carries no .data/.bss of its own."
   ],

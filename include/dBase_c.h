@@ -6,7 +6,7 @@
 /* The middle link of the actor hierarchy: fBase_c -> dBase_c -> dActor_c.
  * dActor_c is NOT a direct child of fBase_c. See notes/actor-vtables.md.
  *
- * _ZTV7dBase_c (0x0208e4b8) is fBase_c's 18-slot table with exactly one
+ * _ZTV7dBase_c is fBase_c's 18-slot table with exactly one
  * functional override -- slot 2, AfterInitResources -- plus its own D1/D0 at
  * slots 16/17. Every other slot still points at the fBase_c implementation.
  * The class therefore adds NO new virtuals, which has a useful consequence.
@@ -35,7 +35,7 @@
  *
  * There is no second destructor definition and no forcing function. The key
  * function's vtable references cause mwccarm to emit D1 then D0, with no D2,
- * exactly as the ROM records at 0x02013e80..0x02013edc.
+ * exactly as the ROM records.
  */
 struct dBase_c : fBase_c {
     /* Declared first, deliberately -- see KEY FUNCTION above. Overrides slots

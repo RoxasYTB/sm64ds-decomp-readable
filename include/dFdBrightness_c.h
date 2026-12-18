@@ -23,7 +23,7 @@
  */
 struct dFdBrightness_c : dFader_c {
     /* Inline, and this is where the interpolator's initial state is set. The
-       ROM's evidence is the order inside _ZN9dFdWipe_cC1Ev (0x02017480), the
+       ROM's evidence is the order inside _ZN9dFdWipe_cC1Ev, the
        chain's only surviving constructor: dFader_c's vtable, then THIS class's
        vtable, and only THEN `currInterp = 0x1000; speed = 0`. A field write
        that follows a sub-object's own vptr store belongs to that sub-object's
@@ -33,7 +33,7 @@ struct dFdBrightness_c : dFader_c {
        dFdWipe_c's.
 
        The initial value is a parameter: dWipe_c's complete-object ctor
-       (0x0202fc40) runs the same vptr/store/vptr/store chain but writes
+       runs the same vptr/store/vptr/store chain but writes
        `currInterp = 0`, so its constructor passes 0 where the fader leaves
        the default. */
     dFdBrightness_c(fx32 initial = 0x1000);

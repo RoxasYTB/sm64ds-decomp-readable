@@ -175,7 +175,7 @@ extern "C" void Mg_CommitRecords(void);
 extern "C" int GetGameLanguage(void);
 extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 extern "C" void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
-int func_020126e8(int a);
+int ScreenXToPan(int a);
 int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
 
 /* The three models, mTexAnim and mUnusedVec are all built before the
@@ -352,7 +352,7 @@ void dScMgTrampoline2_c::StateIntro() {
         }
 
         TrmpLine::CreateStartLineT2();
-        func_02012718(0x1af, 0x8000);
+        PlayBank2AtScreenX(0x1af, 0x8000);
         BeginPlay();
         return;
     }
@@ -378,7 +378,7 @@ void dScMgTrampoline2_c::StateIntro() {
         Mg_DrawLine(old9c, old9e, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mixRaw), 0, 0);
+            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mixRaw), 0, 0);
     }
 }
 
@@ -537,7 +537,7 @@ void dScMgTrampoline2_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[i].x;
         mTouch.y = gTouchInfo[i].y;
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mTouch.x << 12), 0, 0);
+            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         b = (gTouchInfo[i].held == 0 && gTouchInfo[i].edge != 0);
         if (b != 0) {
@@ -857,7 +857,7 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
             buf[3] = mTouch.x;
             buf[4] = mTouch.y;
             if (TrmpLine::Create(&buf[1], &buf[3])) {
-                func_02012718(0x1af, (mTouchStart.x + mTouch.x) << 11);
+                PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
                 func_02012790(0xe);
             }
@@ -1078,7 +1078,7 @@ void Trmp2Spinner_Init(void *r0, int value) {
     } else {
         idx = 3;
     }
-    spinner->mModel.func_020169f4(sTrmp2SpinnerColors[idx]);
+    spinner->mModel.SetEmissionColor(sTrmp2SpinnerColors[idx]);
     int scale = value * 0xA00;
     spinner->mLifeTimer = 240;
     if (scale > 0x4000) {
@@ -1097,8 +1097,8 @@ void Trmp2Spinner_Init(void *r0, int value) {
     spinner->mPos.x += (RAND_FX() - 0x800) * 0x40;
     spinner->mVel.x -= RAND_FX() >> 1;
     spinner->mVel.y -= RAND_FX() >> 1;
-    spinner->mModel.func_02016a14(0);
-    spinner->mModel.func_02016a04(0);
+    spinner->mModel.SetDiffuseColor(0);
+    spinner->mModel.SetAmbientColor(0);
 }
 
 void Trmp2Spinner_Update(char *raw) {

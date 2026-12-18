@@ -1,15 +1,15 @@
 //cpp
 /* arm9/SaveData2 -- the save-file manager's cart I/O, .text
- * 0x02042804..0x02042fe4. SaveData::SaveDataToCart writes a block with an
+ * SaveData::SaveDataToCart writes a block with an
  * 8-byte magic and a 16-bit rolling checksum to a primary and a mirror copy;
  * SaveData::ReadDataFromCart reads one back with the same checks, falling
- * back to the mirror. func_02042f68 sets the backup device up and stores the
+ * back to the mirror. InitSaveCard sets the backup device up and stores the
  * magic both of them use. mwccarm emits .text in reverse source order, so
  * the definitions below run ROM-descending; the roster reads ROM-ascending.
  *
  *   ReadDataFromCart 0x02042804
  *   SaveDataToCart   0x02042c3c
- *   func_02042f68    0x02042f68
+ *   InitSaveCard    0x02042f68
  */
 #include "types.h"
 #include "decl_common.h"
@@ -19,7 +19,7 @@
 #include "nitro/mi/memory.h"
 
 extern "C" {
-int func_0203da3c(void);
+int Link_GetMode(void);
 u32 CARD_GetBackupTotalSize(void);
 int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async);
 int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
@@ -31,28 +31,28 @@ void CARD_IdentifyBackup(int type);
 
 /* The 8-byte save-block magic this TU alone writes and reads ("ds mario",
    zero-padded). Nothing else in arm9 or the overlays touches it. */
-u8 data_020a4b40[8];
+u8 gSaveMagic[8];
 
-/* func_02042f68(type, magic) at 0x02042f68 -- the cart I/O pair's setup.
+/* InitSaveCard(type, magic) -- the cart I/O pair's setup.
  *
  * NitroSDK CARD_Init, then CARD_IdentifyBackup(type), then keep `magic` up to
- * its NUL or 8 bytes, zero-padded, in data_020a4b40: the 8-byte magic
+ * its NUL or 8 bytes, zero-padded, in gSaveMagic: the 8-byte magic
  * SaveDataToCart writes with each block and ReadDataFromCart checks. Nothing
- * else in arm9 or the overlays touches data_020a4b40. InitGame calls
+ * else in arm9 or the overlays touches gSaveMagic. InitGame calls
  * it at boot with 0xd01 (CARD_BACKUP_TYPE_EEPROM_64KBITS: device 1, 2^13
  * bytes) and "ds mario". It returns at once in link mode 2
- * (func_0203da3c), the mode func_0203db64 gives a download-play child, but
- * never does at that call site: data_020a0f04 is still 0 then.
+ * (Link_GetMode), the mode Link_Init gives a download-play child, but
+ * never does at that call site: gLinkMode is still 0 then.
  */
-void func_02042f68(int type, unsigned char *magic) {
+void InitSaveCard(int type, unsigned char *magic) {
     int i;
     unsigned char *d;
-    if (func_0203da3c() == 2)
+    if (Link_GetMode() == 2)
         return;
     CARD_Init();
     CARD_IdentifyBackup(type);
-    MI_CpuClear8(data_020a4b40, 8);
-    d = data_020a4b40;
+    MI_CpuClear8(gSaveMagic, 8);
+    d = gSaveMagic;
     for (i = 0; i < 8; i++) {
         unsigned char c = magic[i];
         if (c == 0)
@@ -61,7 +61,7 @@ void func_02042f68(int type, unsigned char *magic) {
     }
 }
 
-/* SaveData::SaveDataToCart(char* data, u32 size, u32 fileID) at 0x02042c3c -- static.
+/* SaveData::SaveDataToCart(char* data, u32 size, u32 fileID) -- static.
  *
  * Writes one block to the cart's backup memory with an 8-byte magic and a 16-bit
  * rolling checksum, to a primary and a mirror copy. Returns 0 on success -- the
@@ -80,7 +80,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     u32 hdrOff2, dataOff2;
     int retry2;
 
-    if (func_0203da3c() == 2)
+    if (Link_GetMode() == 2)
         return 1;
 
     freeVal = CARD_GetBackupTotalSize() >> 1;
@@ -94,7 +94,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     {
         int i = 0;
         u16 acc = 0;
-        const u8* t = data_020a4b40;
+        const u8* t = gSaveMagic;
         do {
             u8 c = *t;
             i++;
@@ -122,7 +122,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     hdrOff = need + 2;
     dataOff = need + 10;
     while (CARDi_WriteAndVerifyBackup(need, &sum, 2, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdrOff, data_020a4b40, 8, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(hdrOff, gSaveMagic, 8, 0, 0, 0) != 1 ||
            CARDi_WriteAndVerifyBackup(dataOff, data, size, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0) {
@@ -140,7 +140,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     hdrOff2 = newBase + 2;
     dataOff2 = newBase + 10;
     while (CARDi_WriteAndVerifyBackup(newBase, &sum, 2, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdrOff2, data_020a4b40, 8, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(hdrOff2, gSaveMagic, 8, 0, 0, 0) != 1 ||
            CARDi_WriteAndVerifyBackup(dataOff2, data, size, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
@@ -155,7 +155,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     return 0;
 }
 
-/* SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot) at 0x02042804 -- static.
+/* SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot) -- static.
  *
  * Reads a block from the cart's backup memory, checking an 8-byte magic and a
  * 16-bit rolling checksum, and falling back to the mirror copy at +half if the
@@ -184,7 +184,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     const u8* pm;
 
     crc = 0;
-    if (func_0203da3c() == 2)
+    if (Link_GetMode() == 2)
         return 1;
     half = CARD_GetBackupTotalSize() >> 1;
     off = slot << 7;
@@ -208,7 +208,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     CARD_UnlockBackup(lock);
     if (retry <= 0) {
         ok = 1;
-        pd = data_020a4b40;
+        pd = gSaveMagic;
         pm = magic;
         for (i = 0; i < 8; i++, pd++, pm++) {
             if (*pm != *pd) {
@@ -218,7 +218,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
         }
         if (ok == 1) {
             sum = 0;
-            pd = data_020a4b40;
+            pd = gSaveMagic;
             for (i = 0; i < 8; i++, pd++)
                 sum = sum + *pd;
             for (j = 0; j < len; j++) {
@@ -249,7 +249,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     }
     CARD_UnlockBackup(lock);
     OS_ReleaseLockID(lock);
-    pd = data_020a4b40;
+    pd = gSaveMagic;
     pm = magic;
     for (i = 0; i < 8; i++, pd++, pm++) {
         if (*pm != *pd)

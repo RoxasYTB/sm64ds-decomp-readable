@@ -75,7 +75,7 @@ struct WalkPath {
 
 /* local extern: address-named arm9 routines, no owning header. */
 
-unsigned int func_02012174(unsigned int, unsigned int);
+unsigned int PlayCharVoice2D(unsigned int, unsigned int);
 extern "C" {
 void Vec3_CrossInto(void *, void *, void *, void *);
 }
@@ -84,7 +84,7 @@ void Vec3_CrossInto(void *, void *, void *, void *);
 Matrix4x3 data_ov006_0213aee8 = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
 /* The scene-shared start position and rotation of the dealer and the walker. */
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern Vector3_16 data_020a0edc;
 /* Per-record constants and tables in arm9. */
 extern Vector3 sPetalUpAxis;
@@ -210,8 +210,8 @@ void FlowerFace::Draw() {
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
-    mModel.func_02016a14(0x2bff);
-    mModel.func_02016a04(0x1211);
+    mModel.SetDiffuseColor(0x2bff);
+    mModel.SetAmbientColor(0x1211);
 
     mModel.mat4x3 = data_ov006_0213aee8;
 
@@ -583,7 +583,7 @@ void Presenter::Draw() {
     fillLight.x = 0;
     fillLight.y = 0;
     fillLight.z = -0xff8;
-    mFace.func_02016a04(0x3d6d);
+    mFace.SetAmbientColor(0x3d6d);
     Vec3_RotateX(&keyLight, -0x2000);
     Vec3_RotateY(&keyLight, 0x2000);
     Vec3_RotateX(&fillLight, 0x4200);
@@ -656,7 +656,7 @@ void Presenter::StateIdle() {
 
 void Presenter::PlayMatch() {
     if (mQuiet == 0) {
-        func_02012174(0, 0x1c);
+        PlayCharVoice2D(0, 0x1c);
     }
     mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, 4, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mWinTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -687,7 +687,7 @@ void Presenter::StateMistake() {
 
 void Presenter::PlayCheer() {
     if ((mQuiet) == 0) {
-        func_02012174(0, 3);
+        PlayCharVoice2D(0, 3);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -728,7 +728,7 @@ void Presenter::StateLoseStart() {
 
 void Presenter::PlayCheerLoop() {
     if (mQuiet == 0) {
-        func_02012174(0, 3);
+        PlayCharVoice2D(0, 3);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -938,9 +938,9 @@ int Dealer::Load() {
     dExtFrameCtrl_c::LoadFile(mLoseAnim);
     mModel.SetAnim(*(BCA_File *)mWaitAnim.filePtr, 0, 0, 0x800, 0);
     ResetMatrices();
-    mPos.x = data_020a0ebc.x;
-    mPos.y = data_020a0ebc.y;
-    mPos.z = data_020a0ebc.z;
+    mPos.x = gZeroVector3.x;
+    mPos.y = gZeroVector3.y;
+    mPos.z = gZeroVector3.z;
     mRot[0] = data_020a0edc.x;
     mRot[1] = data_020a0edc.y;
     mRot[2] = data_020a0edc.z;
@@ -997,8 +997,8 @@ void Dealer::Draw() {
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
     G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
 
-    mModel.func_02016a14(0x7fff);
-    mModel.func_02016a04(0x4210);
+    mModel.SetDiffuseColor(0x7fff);
+    mModel.SetAmbientColor(0x4210);
 
     {
         short pattern = mLampPattern;
@@ -1014,9 +1014,9 @@ void Dealer::Draw() {
         }
     }
 
-    mTable.func_020169d8(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
-    mTable.func_020169d8(4, 0x6318);
-    mTable.func_020169d8(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
+    mTable.SetMaterialEmissionColor(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
+    mTable.SetMaterialEmissionColor(4, 0x6318);
+    mTable.SetMaterialEmissionColor(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
     mModel.Render(0);
     mWalker.Draw();
@@ -1346,9 +1346,9 @@ void MascotWalker::Load() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mPos.x = data_020a0ebc.x;
-    mPos.y = data_020a0ebc.y;
-    mPos.z = data_020a0ebc.z;
+    mPos.x = gZeroVector3.x;
+    mPos.y = gZeroVector3.y;
+    mPos.z = gZeroVector3.z;
     mAngleX = data_020a0edc.x;
     mAngleY = data_020a0edc.y;
     mAngleZ = data_020a0edc.z;

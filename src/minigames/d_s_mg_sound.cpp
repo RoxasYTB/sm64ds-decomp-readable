@@ -118,7 +118,7 @@ void DecompressLZ16(void *src, void *dst);
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 }
-unsigned int func_02012174(u32 bank, u32 id);
+unsigned int PlayCharVoice2D(u32 bank, u32 id);
 
 /* The note and pop dispatch tables belong to this scene. Declaration
  * order preserves the cartridge static-initialization sequence. */
@@ -641,7 +641,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
             if (sSoundNotePlaybackKinds[note] == 2) {
                 func_02012790(sSoundNoteSfx[note]);
             } else {
-                func_02012174(mBank, sSoundNoteSfx[note]);
+                PlayCharVoice2D(mBank, sSoundNoteSfx[note]);
             }
         } else if (pattern == 1) {
             int bankIndex = note - 0x1a;
@@ -650,7 +650,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
                 bankIndex -= 4;
                 soundGroup++;
             }
-            func_02012174(bankIndex, sSoundNoteSfx[0x1a + soundGroup * 4]);
+            PlayCharVoice2D(bankIndex, sSoundNoteSfx[0x1a + soundGroup * 4]);
         } else {
             Sound::PlayBank2_2D(sSoundNoteSfx[note]);
         }
@@ -659,12 +659,12 @@ void dScMgSound_c::Note_StateOpening(int idx) {
         if (pattern == 0 || pattern == 2) {
             func_02012790(sSoundNoteSfx[note]);
         } else if (pattern == 1) {
-            func_02012174(mBank, sSoundNoteSfx[note]);
+            PlayCharVoice2D(mBank, sSoundNoteSfx[note]);
         } else if (pattern == 4) {
             if (sSoundNotePlaybackKinds[note] == 2) {
                 Sound::PlayBank2_2D(sSoundNoteSfx[note]);
             } else {
-                func_02012174(mBank, sSoundNoteSfx[note]);
+                PlayCharVoice2D(mBank, sSoundNoteSfx[note]);
             }
         } else {
             Sound::PlayBank2_2D(sSoundNoteSfx[note]);

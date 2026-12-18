@@ -11,7 +11,7 @@
     "EMISSION ORDER: mwccarm 2004/b56 emits a TU's plain members in reverse source order and each lifecycle group in its fixed order, D2,D0,D1 for the destructor and C1,C2 for the constructor. The ROM holds _ZN10dBgW_KcMbgD2Ev (0x0203a420), D0 (0x0203a444), D1 (0x0203a470), then C1 (0x0203a494), C2 (0x0203a4b8) -- exactly that layout from one destructor and one constructor definition at the head of the file.",
     "HELPERS ARE THIS TU'S OWN: func_02039e18/30/48 transform a Vector3 by this collider's invRotMat/newScaledMat/invScaledMat (members at 0x84/0x134/0x168) and are called only from inside the run plus the derived class's mirror GetNormal/DetectClsn bodies; LocalToWorldDirection (0x02039db8) transforms by `mat` with the translation dropped, called only by the two GetNormals; SetFilterByMoveDir (0x020398fc) sets the collider's 0x130 filterByMoveDir byte and is called by actor TUs (daIwante_c's mMeshCollider2).",
     "NEIGHBOURS ARE OTHER SUBJECTS: below, _ZN7dBgW_KcC2Ev (0x020398c8..0x020398fc) is the BASE class dBgW_Kc's last constructor, a different TU's. Above, _ZN14dBgW_KcMbgSclY9GetNormalEsR7Vector3 (0x0203a4dc..) opens derived class dBgW_KcMbgSclY's own run (vtable _ZTV14dBgW_KcMbgSclY at 0x02099464, RTTI _ZTI14dBgW_KcMbgSclY at 0x02099444).",
-    "static initializer: __sinit_0207501c (.init 0x0207501c..0x02075054, .ctor word 0x02086b9c) constructs only data_020a0d0c, a dBgCh_Lin read by this TU's two DetectClsn overloads and by dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin&) in the next TU up. arm9 .init and .ctor run in .text TU order; this is the first initializer whose object a TU at or after 0x020398fc reads, and the one before it (0x02074fe4) builds a dBgPc for d_bg_ch_sph_crr_query.cpp below. The .bss claim 0x020a0d00..0x020a0d84 is the node plus the 0x78-byte object, ending at PATH_DEFS."
+    "static initializer: __sinit_0207501c (.init 0x0207501c..0x02075054, .ctor word 0x02086b9c) constructs only gKcMbgScratchLine, a dBgCh_Lin read by this TU's two DetectClsn overloads and by dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin&) in the next TU up. arm9 .init and .ctor run in .text TU order; this is the first initializer whose object a TU at or after 0x020398fc reads, and the one before it (0x02074fe4) builds a dBgPc for d_bg_ch_sph_crr_query.cpp below. The .bss claim 0x020a0d00..0x020a0d84 is the node plus the 0x78-byte object, ending at PATH_DEFS."
   ],
   "sections": [
     {
@@ -216,11 +216,11 @@
       "symbol": "@260",
       "address": "0x020a0d00",
       "size": "0xc",
-      "evidence": "compiler-generated destructor-registration node for data_020a0d0c; retail __sinit_0207501c passes it as the third __register_global_object argument",
+      "evidence": "compiler-generated destructor-registration node for gKcMbgScratchLine; retail __sinit_0207501c passes it as the third __register_global_object argument",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_020a0d0c",
+      "symbol": "gKcMbgScratchLine",
       "address": "0x020a0d0c",
       "size": "0x78",
       "evidence": "the namespace-scope dBgCh_Lin scratch line (sizeof 0x78); retail __sinit_0207501c calls _ZN9dBgCh_LinC1Ev on it and registers _ZN9dBgCh_LinD1Ev. Its readers are dBgW_KcMbg::DetectClsn (both overloads, this TU) and dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin&), the TU directly above. data_020a0d1c (its dBgPi base, +0x10) and data_020a0d60 (its lineEnd, +0x54) are interior address names both TUs still spell; the object ends at PATH_DEFS 0x020a0d84.",
@@ -233,7 +233,7 @@
     "The four func_0203* transform helpers keep their func_ names: they are workers called only inside this collider family, not vtable slots. func_020398fc became the member SetFilterByMoveDir, named for the one field it writes (symbols/actor_renames.tsv records the evidence); the ROM carries no symbol for it.",
     "SetFile now compiles as C++ with C linkage; 0x02039db8 is the member LocalToWorldDirection. Existing RawMatrix4x3 copies retain the retail block moves; SetFile names its two matrices and up vector in a local aggregate. It retains the scalar free entry for the shared Fix12<int>-by-value signature pending native ABI reconstruction. The qualified dBgW_Kc::SetFile call uses the existing header declaration.",
     "#pragma opt_common_subs off wraps DetectClsn(dBgCh_SphCrr&) and nothing else: the six FMULs against `scale` are deliberately not CSE'd, and the pragma is restored before DetectClsn(dBgCh_Lin&) which was compiled without it.",
-    "Static initializer folded: data_020a0d0c, the shared dBgCh_Lin scratch line, is now defined in this TU (it was an extern, built by the handwritten src/unnamed/arm9/0207/__sinit_0207501c.c). mwcc emits __sinit_d_bg_w_kc_mbg.cpp, its .ctor word and a registration node, which defined_symbol_renames pins as @260; all of it plus the object's .bss is byte- and relocation-identical to retail. The object keeps its address name because dBgW_KcMbgSclY declares it by that name; the interior names data_020a0d1c and data_020a0d60 stay as configured labels inside it.",
+    "Static initializer folded: gKcMbgScratchLine, the shared dBgCh_Lin scratch line, is now defined in this TU (it was an extern, built by the handwritten src/unnamed/arm9/0207/__sinit_0207501c.c). mwcc emits __sinit_d_bg_w_kc_mbg.cpp, its .ctor word and a registration node, which defined_symbol_renames pins as @260; all of it plus the object's .bss is byte- and relocation-identical to retail. The object keeps its address name because dBgW_KcMbgSclY declares it by that name; the interior names data_020a0d1c and data_020a0d60 stay as configured labels inside it.",
     "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (34 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "Moving-mesh coordinate members replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (34 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-transforms-1031.md.",
     "INTACT-OBJECT .data 0x02099410..0x02099468 is this key function own RTTI: _ZTI (0xc), _ZTS (0xd), and _ZTV (public 0x02099434, storage 0x0209942c, bias 8, size 0x3c). Base dBgW and dBgW_Kc records stay canonical-import."
@@ -431,7 +431,7 @@
       "address": "0x0207501c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated static initializer for data_020a0d0c is raw-byte-identical to retail __sinit_0207501c (0x38: ctor call, one registration, three pool words)"
+      "evidence": "compiler-generated static initializer for gKcMbgScratchLine is raw-byte-identical to retail __sinit_0207501c (0x38: ctor call, one registration, three pool words)"
     }
   ],
   "ctor": [
@@ -497,7 +497,7 @@
       "source": "0x02075048",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020a0d0c",
+      "symbol": "gKcMbgScratchLine",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020a0d0c"

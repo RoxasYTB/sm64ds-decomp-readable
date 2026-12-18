@@ -10,7 +10,7 @@
     "contiguous linker run: 0x02019584..0x02019664, 5 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start, all five marked `complete`).",
     "TOP EDGE: GetSoundMode (0x02019574..0x02019584) ends exactly where the run begins -- it is the tail of the Sound TU (SetSoundMode/GetSoundMode), not a Timer member. BOTTOM EDGE: TurnBacklightOff (0x02019664..0x02019698) opens the power-management/system run.",
     "CLASS COMPLETE: _ZN5Timer* names the whole class -- the cartridge has exactly these four methods plus Timer::Timer, the C1 constructor (calls ResetTimer, returns this; its only caller is __sinit_Timer.cpp on the singleton Timer). No RTTI/vtable for Timer (a plain struct, sizeof 0xc per the sizeof assert history on include/Timer.hpp). Every Timer:: symbol in config/arm9/symbols.txt is inside the run.",
-    "static initializer: __sinit_02074dc4 (.init 0x02074dc4..0x02074e0c, .ctor word 0x02086b78) seeds gMinigameRng to 1, registers func_0201973c on node data_0209d4bc, then calls Timer::Timer on gRaceTimer. arm9 .init and .ctor follow .text TU order: Sound.cpp's .ctor ends at 0x02086b70, and the two empty sinits at 0x02086b70 and 0x02086b74 sit between that TU and this one. The .bss run 0x0209d4b8..0x0209d4d4 is the seed, its node and the Timer, and data_0209d4d4 follows it."
+    "static initializer: __sinit_02074dc4 (.init 0x02074dc4..0x02074e0c, .ctor word 0x02086b78) seeds gMinigameRng to 1, registers func_0201973c on node data_0209d4bc, then calls Timer::Timer on gRaceTimer. arm9 .init and .ctor follow .text TU order: Sound.cpp's .ctor ends at 0x02086b70, and the two empty sinits at 0x02086b70 and 0x02086b74 sit between that TU and this one. The .bss run 0x0209d4b8..0x0209d4d4 is the seed, its node and the Timer, and gBacklightsOffForLid follows it."
   ],
   "sections": [
     {
@@ -91,7 +91,7 @@
       "symbol": "gRaceTimer",
       "address": "0x0209d4c8",
       "size": "0xc",
-      "evidence": "the namespace-scope Timer (sizeof 0xc). Retail __sinit_02074dc4 calls Timer::Timer on it and registers no destructor. The stage, the HUD and the player already declare it as Timer. data_0209d4d4 follows it.",
+      "evidence": "the namespace-scope Timer (sizeof 0xc). Retail __sinit_02074dc4 calls Timer::Timer on it and registers no destructor. The stage, the HUD and the player already declare it as Timer. gBacklightsOffForLid follows it.",
       "binding": "STB_GLOBAL"
     }
   ],

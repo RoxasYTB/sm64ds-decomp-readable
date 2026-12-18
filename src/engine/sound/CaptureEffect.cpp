@@ -18,16 +18,16 @@ int data_020a4c54[2];
 int data_020a4c5c[2];
 CaptureEffect gCaptureEffect;
 
-extern "C" void func_02049cd8(void *buffer, int size, int mode) {
+extern "C" void CaptureEffect_Start(void *buffer, int size, int mode) {
     volatile unsigned short fill = 0;
     MI_CpuFill16(&gCaptureEffect.work, fill, sizeof(gCaptureEffect.work));
     gCaptureEffect.kind = mode;
     if (mode == 1)
         SNDi_SetSurroundDecay(0x3000);
-    NNS_SndCaptureStartEffect(buffer, size, 0, 32000, 2, (void *)func_02049ba8, &gCaptureEffect);
+    NNS_SndCaptureStartEffect(buffer, size, 0, 32000, 2, (void *)CaptureEffect_Callback, &gCaptureEffect);
 }
 
-void func_02049c48(int kind) {
+void CaptureEffect_SetKind(int kind) {
     int current = gCaptureEffect.kind;
     volatile unsigned short fill;
     OSIntrMode savedIRQ;
@@ -46,7 +46,7 @@ void func_02049c48(int kind) {
     }
 }
 
-extern "C" void func_02049ba8(s16 *left, s16 *right, unsigned int len, int format,
+extern "C" void CaptureEffect_Callback(s16 *left, s16 *right, unsigned int len, int format,
                               CaptureEffect *ctx) {
     if (ctx->fn)
         ctx->fn(left, right, len, format, ctx->arg);
@@ -54,15 +54,15 @@ extern "C" void func_02049ba8(s16 *left, s16 *right, unsigned int len, int forma
     case 0:
         return;
     case 1:
-        func_020499bc(left, right, len, ctx);
+        CaptureEffect_ApplySurround(left, right, len, ctx);
         return;
     case 2:
-        func_020497a0(left, right, len, ctx);
+        CaptureEffect_ApplyEcho(left, right, len, ctx);
         return;
     }
 }
 
-extern "C" void func_020499bc(s16 *left, s16 *right, unsigned int len, CaptureEffect *ctx) {
+extern "C" void CaptureEffect_ApplySurround(s16 *left, s16 *right, unsigned int len, CaptureEffect *ctx) {
     s16 carry[2];
     int n = len >> 1;
     int i;
@@ -121,7 +121,7 @@ extern "C" void func_020499bc(s16 *left, s16 *right, unsigned int len, CaptureEf
     DC_FlushRange(right, len);
 }
 
-extern "C" void func_020497a0(s16 *p0, s16 *p1, u32 len, CaptureEffect *st) {
+extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect *st) {
     int n = len >> 1;
     int j;
     int pos = 0;

@@ -6,8 +6,8 @@
 
 /* The watchdog alarm's handler. While the time since base is under limit it
  * re-arms itself for the rest, provided the rest is at least a millisecond
- * (ticks * 64 / (HW_SYSTEM_CLOCK / 1000), as in func_020427c4). Once the
- * limit is used up it enters the fatal-error spin (func_02013f28), unless
+ * (ticks * 64 / (HW_SYSTEM_CLOCK / 1000), as in Tick_GetMilliseconds). Once the
+ * limit is used up it enters the fatal-error spin (SpinOnCrashScreen), unless
  * the link is busy (GetLinkStatus bit 0x2000, held while a link step waits
  * for the other consoles). */
 extern "C" void Watchdog_AlarmHandler(void *arg) {
@@ -20,6 +20,6 @@ extern "C" void Watchdog_AlarmHandler(void *arg) {
             SetAlarmIfAvailable(&w->alarm, rest, Watchdog_AlarmHandler, w);
     } else {
         if (GetLinkStatus(0x2000) == 0)
-            FatalSpin::func_02013f28();
+            FatalSpin::SpinOnCrashScreen();
     }
 }

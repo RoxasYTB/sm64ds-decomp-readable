@@ -51,7 +51,7 @@ struct dEnemyBase_c : dActor_c {
        dormant, and GetCapState restores them when the cap is released. */
     u32 mDormantFlags; /* 0x0f4 */
     /* Particle-system uniqueIDs for the death state that falls until it lands
-       (dEnemyBase_c::func_ov002_020ae4cc): each frame the stored ID is passed
+       (dEnemyBase_c::UpdateFireDeath): each frame the stored ID is passed
        back into System::New (effect 0x13a) and System::NewCleanParticle
        (effect 0x13b) and the returned ID is stored again. daEykn_c and
        daPropeller_Heyho_c spawn the same 0x13a/0x13b pair when defeated. */
@@ -105,7 +105,7 @@ struct dEnemyBase_c : dActor_c {
     /* DECLARED, NEVER DEFINED HERE. Without it the compiler synthesises a
        constructor and inlines it into every subclass that has one, turning a
        single `bl _ZN12dEnemyBase_cC2Ev` into the whole dActor_c/fBase_c vtable-store
-       chain written out in place. The ROM calls it at 0x020aed98. Same
+       chain written out in place. The ROM calls it. Same
        reasoning as the note on dExtSimpleModel_c(); see include/dExtSimpleModel_c.h. */
     dEnemyBase_c();
 
@@ -141,7 +141,7 @@ struct dEnemyBase_c : dActor_c {
     int SpawnParticlesIfHitOtherObj(dCc_c & clsn_);
     /* Its own file still builds this from a local `struct dEnemyBase_c { char pad[0x100]; }`
        shadow, but SpawnParticlesIfHitOtherObj -- which shares its translation unit,
-       ov002 0x020ad838..0x020aedbc -- calls it, so the merged TU needs the real
+       ov002 -- calls it, so the merged TU needs the real
        declaration. Non-virtual, so it cannot move a vtable slot or change which TU
        is dEnemyBase_c's key function; ~dEnemyBase_c is still the first virtual declared. The
        second parameter is the dCc_c the caller was handed, passed as raw
@@ -153,7 +153,7 @@ struct dEnemyBase_c : dActor_c {
 
        (1) WRONG ADDRESS. The name sat on ov004 0x020ada40, which reads only r0
            and range-checks it as a scalar -- it cannot be this method. ov002 and
-           ov004 are alternates in one overlay slot (both based at 0x020ad3e0),
+           ov004 are alternates in one overlay slot (both at the same base),
            which is why one address could carry two unrelated functions, and why
            every actor overlay's relocs.txt records this call as the ambiguous
            `module:overlays(2,4)`. What disambiguates it is not the config but the
@@ -165,7 +165,7 @@ struct dEnemyBase_c : dActor_c {
 
        (2) ARITY. Every `bl` to this address in the whole image was disassembled:
            19 of them, and the split is itself the proof of (1). The four inside
-           ov004 (0x020ad97c, 0x020ada10, 0x020adb70, 0x020adbac) leave r3 alone,
+           ov004 leave r3 alone,
            which is what a one-scalar-argument call looks like. All 15 outside it
            materialise a fourth argument in r3 -- the old note listed three. Most
            pass an fx32 constant (0x46000, 0x41000, 0x96000, 0x32000, 0);
@@ -192,16 +192,16 @@ struct dEnemyBase_c : dActor_c {
     void StartStompDeath(dActor_c *, dBgCh_Actr *);
     void StartPunchDeath(dActor_c *, dBgCh_Actr *);
     void StartKickDeath(dActor_c *, dBgCh_Actr *);
-    void func_ov002_020ae87c(dActor_c *, dBgCh_Actr *);
+    void StartFireDeath(dActor_c *, dBgCh_Actr *);
     void StartDiveDeath(dActor_c *, dBgCh_Actr *);
     void StartExplosionDeath(dActor_c *, dBgCh_Actr *);
     void func_ov002_020ae73c(dActor_c *, dBgCh_Actr *);
-    void func_ov002_020aea2c(dActor_c *, dBgCh_Actr *);
+    void StartInvincibleCharDeath(dActor_c *, dBgCh_Actr *);
     int UpdateStompDeath(dBgCh_Actr &);
     int UpdateKnockbackDeath(dBgCh_Actr &);
-    int func_ov002_020ae4cc(dBgCh_Actr &);
+    int UpdateFireDeath(dBgCh_Actr &);
     int func_ov002_020ae454(dBgCh_Actr &);
-    int func_ov002_020aea24(dBgCh_Actr &);
+    int UpdateInvincibleCharDeath(dBgCh_Actr &);
     /* Knock-back speeds from the attacker (a player's param1 indexes the
        strength table), shared by the death start handlers: the punch and
        dive starts use the low arc, the kick, slot-4 and explosion starts

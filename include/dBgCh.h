@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-/* The collision-query root, vtable _ZTV5dBgCh at 0x020991d8.
+/* The collision-query root, vtable _ZTV5dBgCh.
  *
  * VTABLE, 2 slots, read out of the ROM:
  *
@@ -16,7 +16,7 @@
  * derived destructors and present in no vtable -- the #774 shape. The
  * constructor (C2) is 0x02035514.
  *
- * A ROOT. Its typeinfo at 0x020991c8 is the 8-byte __class_type_info kind,
+ * A ROOT. Its typeinfo is the 8-byte __class_type_info kind,
  * which carries no base pointer, and the ROM's own name for the class is
  * dBgCh. dBgCh_Actr is the __si_class_type_info record based on it.
  *
@@ -34,7 +34,7 @@
  * mDetectFlags bits, as ShouldPassThroughImpl (src/engine/collision/d_bg_w.cpp)
  * reads them against a surface's CLPS: 1 = ordinary surfaces,
  * 2 = water (StartDetectingWater), 8 = toxic (StartDetectingToxic).
- * The camera setup at 0x0200897c sets 4: camera mode ignores CLPS bit 24
+ * The camera setup sets 4: camera mode ignores CLPS bit 24
  * surfaces and detects CLPS bit 26 surfaces. These names are inferred.
  *
  * 0x20 and 0x40 run the other way: SET, they let the query pass through a

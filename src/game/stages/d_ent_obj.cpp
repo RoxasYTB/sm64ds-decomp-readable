@@ -110,7 +110,7 @@ extern const int sVsPlayerExitX[16] = {0,       1843200, 1843200, 1843200, -2048
                                        1843200, 1843200, -368640, 0,       368640,  1843200,
                                        -491520, -163840, 163840,  491520};
 }
-unsigned int func_02012174(unsigned int a, unsigned int b);
+unsigned int PlayCharVoice2D(unsigned int a, unsigned int b);
 
 /* A pointer-to-member row: the two per-figure state tables are arrays of
  * these. __sinit_ov075_0211b5e0 fills them, which fixes each index:
@@ -239,7 +239,7 @@ void UnknownVsPlayer::MoveWaitForPoseSound() {
         mInAir = 1;
         return;
     }
-    func_02012174(mPlayerNo, 0x1c);
+    PlayCharVoice2D(mPlayerNo, 0x1c);
     mMoveState = MOVE_IDLE;
 }
 
@@ -481,9 +481,9 @@ void UnknownVsPlayer::Render() {
     BMD_File *file;
     BMD_Material *mat;
 
-    mModel.func_020167a4();
+    mModel.UpdateBonesOnly();
     RestoreBoneTranslations();
-    mModel.data.func_0204531c(mModel.blendWeight);
+    mModel.data.BlendBones(mModel.blendWeight);
 
     {
         ModelComponents *components = &mModel.data;
@@ -851,7 +851,7 @@ int dEntObj_c::InitResources() {
 
     mModel.SetFile((BMD_File *)data_ov075_0211d3fc.filePtr, 1, -1);
 
-    func_0203c178(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
+    MTX_Scale43_Veneer(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
     /* 0x888 is +0x1c inside the dExtSimpleModel_c at 0x86c -- its mat4x3. The cartridge's own
        ~dEntObj_c proves the extent; see tools/dtor_members.py. */
     mModel.mat4x3 = gScratchMtx;

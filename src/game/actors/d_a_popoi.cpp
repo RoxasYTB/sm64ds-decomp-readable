@@ -202,7 +202,7 @@ int daPopoi_c::Behavior()
     if (mWithMeshClsn.IsOnGround()) {
         dBgPi *floorResult = mWithMeshClsn.GetFloorResult();
         floorResult->surface.CopyNormalTo(floorNormal);
-        slope = func_02010844(&floorNormal, mAngle.y);
+        slope = GetPitchAlongHeading(&floorNormal, mAngle.y);
     }
 
     /* Roll back to last frame's position if this step would walk off a ledge,

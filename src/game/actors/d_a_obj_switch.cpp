@@ -50,7 +50,7 @@ extern ClsnFile data_ov002_0210dfbc;
 // committed experiment.
 extern void hold_d_a_obj_switch(void *self, void *file, const Matrix4x3 *matrix, int scale,
                                 s16 angle, void *clps);
-int func_02012310(int handle, int sound, short arg);
+int PlayBank2IfNotActive(int handle, int sound, short arg);
 }
 unsigned char IsAreaShowing(int area);
 void LoadSilverStarAndNumber();
@@ -351,9 +351,9 @@ void daObjSwitch_c::StateTickingMain() {
         if (diff == 45) {
             mTickSoundHandle = 0;
         } else if (diff < 45) {
-            mTickSoundHandle = func_02012310(mTickSoundHandle, 0x39, 0);
+            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, 0x39, 0);
         } else {
-            mTickSoundHandle = func_02012310(mTickSoundHandle, 0x38, 0);
+            mTickSoundHandle = PlayBank2IfNotActive(mTickSoundHandle, 0x38, 0);
         }
     }
     if (mTimer > mTimeLimit) {

@@ -2,7 +2,7 @@
 /* The sound driver's shared work block (the Nitro SDK's SND_work.c), arm9
  * .text 0x0205b554..0x0205b63c.
  *
- * SNDi_SharedWork (data_020a7fc0) points at the SNDSharedWork block the ARM7
+ * SNDi_SharedWork (SNDi_SharedWork) points at the SNDSharedWork block the ARM7
  * driver writes its status into. SND_CommandInit points it at
  * sSharedWork and SNDi_InitSharedWork clears it. The readers invalidate
  * the cache over the block before they read it.
@@ -40,16 +40,16 @@ typedef struct SNDSharedWork {
     s16 globalVariable[SND_GLOBAL_VARIABLE_COUNT]; /* 0x260 */
 } SNDSharedWork;
 
-extern SNDSharedWork *data_020a7fc0; /* SNDi_SharedWork */
+extern SNDSharedWork *SNDi_SharedWork; /* SNDi_SharedWork */
 
 u32 SND_GetPlayerStatus(void) {
-    DC_InvalidateRange(data_020a7fc0, sizeof(SNDSharedWork));
-    return data_020a7fc0->playerStatus;
+    DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));
+    return SNDi_SharedWork->playerStatus;
 }
 
 u32 SNDi_GetFinishedCommandTag(void) {
-    DC_InvalidateRange(data_020a7fc0, sizeof(SNDSharedWork));
-    return data_020a7fc0->finishCommandTag;
+    DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));
+    return SNDi_SharedWork->finishCommandTag;
 }
 
 void SNDi_InitSharedWork(SNDSharedWork *sw) {

@@ -75,21 +75,21 @@
   ],
   "data": [
     {
-      "symbol": "gLocalPlayerCount",
+      "symbol": "gMatchPlayerCount",
       "address": "0x0208a0e0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8: the player count SetNumPlayers writes, initialized to 1; dScStage_c copies it into gNumPlayers"
     },
     {
-      "symbol": "data_0208a0e4",
+      "symbol": "gLanguageObjGraphics",
       "address": "0x0208a0e4",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "void*[5]: per-language compressed OBJ graphics the entry and download-play scenes decompress, indexed by GetLanguageIndex"
     },
     {
-      "symbol": "data_0208a0f8",
+      "symbol": "gLanguageObjSprites",
       "address": "0x0208a0f8",
       "size": "0x14",
       "binding": "STB_GLOBAL",

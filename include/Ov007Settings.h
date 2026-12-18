@@ -6,7 +6,7 @@
 /* Reconstructed names and layout, not an original class identity. */
 
 /* StartMenu's second argument: dScDSMT_c's byte-packed
- * download-play table (data_0209b340). dScDSMT_c fills it before the menu
+ * download-play table (gDsmtBootArgs). dScDSMT_c fills it before the menu
  * starts (func_ov007_020cc168, one save slot at a time) and reads bootFlags
  * back when it ends. */
 typedef struct Ov007BootArgs {
@@ -44,7 +44,7 @@ typedef struct Ov007BootArgs {
 
 typedef char
     Ov007BootArgs_messages_must_be_at_0x9c[(int)&((Ov007BootArgs *)0)->messages == 0x9c ? 1 : -1];
-/* It lives at data_0209b340 (data_0209b34b, 0209b34e and 0209b3d8 are its
+/* It lives at gDsmtBootArgs (data_0209b34b, 0209b34e and 0209b3d8 are its
  * fileUsed, highestUnlockedPlusOne and level1dStars). The next symbol past
  * it is 0xac bytes in, but nothing in ov007 reads past messages. */
 typedef char Ov007BootArgs_size_must_be_0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 : -1];

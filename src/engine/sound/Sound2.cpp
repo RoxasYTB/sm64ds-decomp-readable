@@ -1,29 +1,30 @@
 //cpp
-/* arm9/Sound2 -- the positional sound helpers, .text 0x02048528..0x020490b0.
+/* arm9/Sound2 -- the positional sound helpers.
  *
  * Everything here works out how loud a positioned sound is and where it
  * pans, from its distance to the listener. Sound.cpp is the only caller.
  *
- *   func_02049018  a position's distance from the origin (y counted
+ *   Sound_DistanceTo  a position's distance from the origin (y counted
  *                  twice), through the hardware square-root unit
  *   SetSoundRange  load the near/far audible range for a sound mode
- *   func_02048f34  store the owner, clear the voice slots, select mode 0
- *   func_02048f24..func_02048eb4
- *                  eight tail-call thunks into SetSoundRange, r0 = 1..7, 0
+ *   Sound2_Init  store the owner, clear the voice slots, select mode 0
+ *   SetSoundRange1..SetSoundRange7, SetSoundRange0
+ *                  eight tail-call thunks into SetSoundRange
  *   func_02048e94 / e74 / e54
  *                  set the slot-9 voice count back to four
- *   func_02048d80, func_02048c30, func_02048af4, func_02048908,
- *   func_02048528, func_020485f0
+ *   Sound_SetVolumePanFromPos, Sound_SetVolumePanFromPosScaled,
+ *   Sound_SetVolumePanPitchFromPos, SoundSlot_SetVolumePanFromPos,
+ *   Sound_SetVolumePanShortRange, Sound_SetVolumePanLongRange
  *                  set a voice's volume from its distance (linear between
  *                  the near and far range, with per-sound overrides) and its
  *                  pan from the position's x
- *   func_02048a1c  is the sound inside its audible range?
+ *   Sound_IsInRange  is the sound inside its audible range?
  *   func_02048a18  returns its first argument unchanged
- *   func_02048720  pick a free (or the weakest) voice slot for a sound
+ *   Sound_PickVoiceSlot  pick a free (or the weakest) voice slot for a sound
  *
  * Edges: Matrix4x3_FromScaleRotationTranslation below is a matrix builder ModelComponents calls, and
  * func_020490b0 above starts the CP15/IRQ code. Folded from fourteen
- * shards; func_02049018 came from the root shard.
+ * shards; Sound_DistanceTo came from the root shard.
  *
  * The three Func_ wrappers are Sound:: entry points the compiler mangles
  * itself; the rest keep their ROM names under C linkage. mwccarm emits .text
@@ -37,27 +38,27 @@
 #include "private/sound_positional.h"
 
 /* A playing sound is an NNSSndHandle. Its NNSSndSeqPlayer carries the
-   (seqNo, seqArcIndex) pair Sound.cpp passes to func_02048a1c as (kind, id),
+   (seqNo, seqArcIndex) pair Sound.cpp passes to Sound_IsInRange as (kind, id),
    and the voice priority (prio). The voice slots are SoundSlots
    (private/sound_positional.h). */
 
 /* Pan channel mask, near range, far range, and the slot-9 voice count.
  * Retail stores them in .data, already set to the mode-0 pair. */
 #pragma cplusplus off
-u16 data_02099fa4 = 0xf;
-u32 data_02099fa8 = 90;
-u32 data_02099fac = 550;
-int data_02099fb0 = 4;
+u16 gPanTrackMask = 0xf;
+u32 gSoundNearRange = 90;
+u32 gSoundFarRange = 550;
+int gSeqPlayer9SlotCount = 4;
 #pragma cplusplus on
 /* Near/far range pairs for the sound modes SetSoundRange copies. */
-extern const u32 data_020821c0[16] = {
+extern const u32 sSoundRanges[16] = {
     90, 550, 200, 1500, 200, 750, 150, 400, 40, 400, 90, 1000, 50, 400, 200, 1500,
 };
 extern void *data_020a4bec;
 /* the registry owner */
-extern SoundSlot data_020a4c18[];
+extern SoundSlot gSeqPlayer9Slots[];
 extern SoundSlot data_020a4c08[];
-extern SoundSlot data_020a4bf8[];
+extern SoundSlot gSeqPlayer2Slots[];
 extern SoundSlot data_020a4bf0;
 
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int v);
@@ -65,7 +66,7 @@ extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
 extern "C" void NNS_SndHandleInit(NNSSndHandle *handle);
 extern "C" void *NNS_SndArcGetSeqArcParam(int kind, int id);
 
-extern "C" int func_02049018(const Vector3 *v) {
+extern "C" int Sound_DistanceTo(const Vector3 *v) {
     int tx = v->x >> 12;
     int ty = (v->y >> 12) * 2;
     int tz = v->z >> 12;
@@ -75,7 +76,7 @@ extern "C" int func_02049018(const Vector3 *v) {
     return CP_GetSqrtResult32();
 }
 
-/* Copies pair mode (0..8) from data_020821c0 into the near/far range. */
+/* Copies pair mode (0..8) from sSoundRanges into the near/far range. */
 void SetSoundRange(int mode) {
     const u32 *tbl;
     int j;
@@ -83,92 +84,92 @@ void SetSoundRange(int mode) {
         return;
     if (mode > 8)
         return;
-    tbl = data_020821c0;
+    tbl = sSoundRanges;
     j = mode * 2;
-    data_02099fa8 = tbl[j];
+    gSoundNearRange = tbl[j];
     j++;
-    data_02099fac = tbl[j];
+    gSoundFarRange = tbl[j];
 }
 
-extern "C" void func_02048f34(void *owner) {
+extern "C" void Sound2_Init(void *owner) {
     int i;
     data_020a4bec = owner;
     for (i = 0; i < 6; i++)
-        NNS_SndHandleInit(&data_020a4c18[i].handle);
+        NNS_SndHandleInit(&gSeqPlayer9Slots[i].handle);
     for (i = 0; i < 2; i++)
         NNS_SndHandleInit(&data_020a4c08[i].handle);
     for (i = 0; i < 2; i++)
-        NNS_SndHandleInit(&data_020a4bf8[i].handle);
+        NNS_SndHandleInit(&gSeqPlayer2Slots[i].handle);
     NNS_SndHandleInit(&data_020a4bf0.handle);
     SetSoundRange(0);
 }
 
-extern "C" void func_02048f24(void) {
+extern "C" void SetSoundRange1(void) {
     SetSoundRange(1);
 }
 
-extern "C" void func_02048f14(void) {
+extern "C" void SetSoundRange2(void) {
     SetSoundRange(2);
 }
 
-extern "C" void func_02048f04(void) {
+extern "C" void SetSoundRange3(void) {
     SetSoundRange(3);
 }
 
-extern "C" void func_02048ef4(void) {
+extern "C" void SetSoundRange4(void) {
     SetSoundRange(4);
 }
 
 namespace Sound {
 
-void Func_02048ee4() {
+void SetSoundRange5() {
     SetSoundRange(5);
 }
 
 }
 
-extern "C" void func_02048ed4(void) {
+extern "C" void SetSoundRange6(void) {
     SetSoundRange(6);
 }
 
 namespace Sound {
 
-void Func_02048ec4() {
+void SetSoundRange7() {
     SetSoundRange(7);
 }
 
-void Func_02048eb4() {
+void SetSoundRange0() {
     SetSoundRange(0);
 }
 
 }
 
 extern "C" void func_02048e94(void) {
-    data_02099fb0 = 4;
+    gSeqPlayer9SlotCount = 4;
     Sound::Player::SetPlayableSeqCount(9, 4);
 }
 
 extern "C" void func_02048e74(void) {
-    data_02099fb0 = 4;
+    gSeqPlayer9SlotCount = 4;
     Sound::Player::SetPlayableSeqCount(9, 4);
 }
 
 extern "C" void func_02048e54(void) {
-    data_02099fb0 = 4;
+    gSeqPlayer9SlotCount = 4;
     Sound::Player::SetPlayableSeqCount(9, 4);
 }
 
-extern "C" void func_02048d80(NNSSndHandle *handle, const Vector3 *p) {
+extern "C" void Sound_SetVolumePanFromPos(NNSSndHandle *handle, const Vector3 *p) {
     int pan = p->x >> 12;
-    int farRange = data_02099fac;
-    int nearRange = data_02099fa8;
+    int farRange = gSoundFarRange;
+    int nearRange = gSoundNearRange;
     int volume;
     int dist;
     if (handle == 0)
         return;
     if (handle->player == 0)
         return;
-    dist = func_02049018(p);
+    dist = Sound_DistanceTo(p);
     if ((unsigned)dist >= (unsigned)farRange)
         return;
     if ((unsigned)nearRange > (unsigned)dist)
@@ -181,10 +182,10 @@ extern "C" void func_02048d80(NNSSndHandle *handle, const Vector3 *p) {
         pan = 63;
     else if (pan < -64)
         pan = -64;
-    NNS_SndPlayerSetTrackPan(handle, data_02099fa4, pan);
+    NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, pan);
 }
 
-extern "C" void func_02048c30(NNSSndHandle *handle, const Vector3 *p, int q) {
+extern "C" void Sound_SetVolumePanFromPosScaled(NNSSndHandle *handle, const Vector3 *p, int q) {
     int t;
     int a;
     int b = q >> 12;
@@ -195,10 +196,10 @@ extern "C" void func_02048c30(NNSSndHandle *handle, const Vector3 *p, int q) {
         return;
     if (p != 0) {
         a = p->x >> 12;
-        n = func_02049018(p);
-        hi = data_02099fac;
+        n = Sound_DistanceTo(p);
+        hi = gSoundFarRange;
         if (n < hi) {
-            lo = data_02099fa8;
+            lo = gSoundNearRange;
             if (lo > n) {
                 t = 127;
             } else {
@@ -223,10 +224,10 @@ extern "C" void func_02048c30(NNSSndHandle *handle, const Vector3 *p, int q) {
     } else if (a < -64) {
         a = -64;
     }
-    NNS_SndPlayerSetTrackPan(handle, data_02099fa4, a);
+    NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, a);
 }
 
-extern "C" void func_02048af4(NNSSndHandle *handle, const Vector3 *p, int q) {
+extern "C" void Sound_SetVolumePanPitchFromPos(NNSSndHandle *handle, const Vector3 *p, int q) {
     int a = p->x >> 12;
     int b = q >> 12;
     unsigned int n, lo, hi;
@@ -235,10 +236,10 @@ extern "C" void func_02048af4(NNSSndHandle *handle, const Vector3 *p, int q) {
         return;
     if (handle->player == 0)
         return;
-    n = func_02049018(p);
-    hi = data_02099fac;
+    n = Sound_DistanceTo(p);
+    hi = gSoundFarRange;
     if (n < hi) {
-        lo = data_02099fa8;
+        lo = gSoundNearRange;
         if (lo > n) {
             t = 127;
         } else {
@@ -257,14 +258,14 @@ extern "C" void func_02048af4(NNSSndHandle *handle, const Vector3 *p, int q) {
         } else if (a < -64) {
             a = -64;
         }
-        NNS_SndPlayerSetTrackPan(handle, data_02099fa4, a);
+        NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, a);
         return;
     }
     NNS_SndPlayerStopSeq(handle, 0);
 }
 
-extern "C" int func_02048a1c(const Vector3 *pos, int kind, int id) {
-    u32 lim = data_02099fac;
+extern "C" int Sound_IsInRange(const Vector3 *pos, int kind, int id) {
+    u32 lim = gSoundFarRange;
     u32 dist;
     if (kind == 3) {
         if (id >= 0x100 && id <= 0x103) {
@@ -285,7 +286,7 @@ extern "C" int func_02048a1c(const Vector3 *pos, int kind, int id) {
             }
         }
     }
-    dist = func_02049018(pos);
+    dist = Sound_DistanceTo(pos);
     if (lim < dist) {
         return 0;
     }
@@ -301,9 +302,9 @@ extern "C" int func_02048a18(int a, int b) {
     return a;
 }
 
-extern "C" void func_02048908(SoundSlot *slot, const Vector3 *p) {
-    int num = data_02099fac;
-    int den = data_02099fa8;
+extern "C" void SoundSlot_SetVolumePanFromPos(SoundSlot *slot, const Vector3 *p) {
+    int num = gSoundFarRange;
+    int den = gSoundNearRange;
     int a = 127;
     int b = 0;
     NNSSndSeqPlayer *s;
@@ -349,10 +350,10 @@ extern "C" void func_02048908(SoundSlot *slot, const Vector3 *p) {
         half = 63;
     else if (half < -64)
         half = -64;
-    NNS_SndPlayerSetTrackPan(&slot->handle, data_02099fa4, half);
+    NNS_SndPlayerSetTrackPan(&slot->handle, gPanTrackMask, half);
 }
 
-extern "C" SoundSlot *func_02048720(const Vector3 *v, int kind, int id) {
+extern "C" SoundSlot *Sound_PickVoiceSlot(const Vector3 *v, int kind, int id) {
     u32 lim;
     void *elem;
     u8 typ;
@@ -367,7 +368,7 @@ extern "C" SoundSlot *func_02048720(const Vector3 *v, int kind, int id) {
     int count;
     SoundSlot *table;
 
-    lim = data_02099fac;
+    lim = gSoundFarRange;
     best_idx = -1;
     pick = best_idx;
     best_pri = 0xff;
@@ -384,17 +385,17 @@ extern "C" SoundSlot *func_02048720(const Vector3 *v, int kind, int id) {
     switch (typ) {
     case 2:
         count = 2;
-        table = data_020a4bf8;
+        table = gSeqPlayer2Slots;
         break;
     case 9:
-        count = data_02099fb0;
-        table = data_020a4c18;
+        count = gSeqPlayer9SlotCount;
+        table = gSeqPlayer9Slots;
         break;
     default:
         return 0;
     }
 
-    dist = func_02049018(v);
+    dist = Sound_DistanceTo(v);
 
     if (id >= 0x4b && id <= 0x4c) {
         lim = 900;
@@ -442,7 +443,7 @@ extern "C" SoundSlot *func_02048720(const Vector3 *v, int kind, int id) {
     return 0;
 }
 
-extern "C" void func_020485f0(NNSSndHandle *handle, const Vector3 *pos) {
+extern "C" void Sound_SetVolumePanLongRange(NNSSndHandle *handle, const Vector3 *pos) {
     int pan = pos->x >> 12;
     unsigned int dist;
     u16 id;
@@ -451,7 +452,7 @@ extern "C" void func_020485f0(NNSSndHandle *handle, const Vector3 *pos) {
         return;
     if (handle->player == 0)
         return;
-    dist = func_02049018(pos);
+    dist = Sound_DistanceTo(pos);
     id = handle->player->seqArcIndex;
     if (id == 0x81) {
         if (dist > 1200)
@@ -477,11 +478,11 @@ extern "C" void func_020485f0(NNSSndHandle *handle, const Vector3 *pos) {
     if (id == 0x103) {
         NNS_SndPlayerSetTrackPan(handle, 1, pan);
     } else {
-        NNS_SndPlayerSetTrackPan(handle, data_02099fa4, pan);
+        NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, pan);
     }
 }
 
-extern "C" void func_02048528(NNSSndHandle *handle, const Vector3 *pos) {
+extern "C" void Sound_SetVolumePanShortRange(NNSSndHandle *handle, const Vector3 *pos) {
     int pan = pos->x >> 12;
     unsigned int dist;
     int volume;
@@ -489,7 +490,7 @@ extern "C" void func_02048528(NNSSndHandle *handle, const Vector3 *pos) {
         return;
     if (handle->player == 0)
         return;
-    dist = func_02049018(pos);
+    dist = Sound_DistanceTo(pos);
     if (dist >= 500) {
         volume = 30;
     } else if (dist < 20) {
@@ -503,5 +504,5 @@ extern "C" void func_02048528(NNSSndHandle *handle, const Vector3 *pos) {
         pan = 63;
     else if (pan < -64)
         pan = -64;
-    NNS_SndPlayerSetTrackPan(handle, data_02099fa4, pan);
+    NNS_SndPlayerSetTrackPan(handle, gPanTrackMask, pan);
 }

@@ -1,10 +1,10 @@
 //cpp
 /* Sound -- the game's public sound API and the state block behind it.
  *
- * Run 0x02011654..0x02013548: the 16-bucket sound-object registry at
- * data_0209b53c (find/alloc/link/unlink/sweep), the voice-group loaders,
+ * Run: the 16-bucket sound-object registry at
+ * gSoundRegistry (find/alloc/link/unlink/sweep), the voice-group loaders,
  * the banked Play wrappers, the music-layer state machine, and the boot
- * init and per-frame update entry points func_020133bc/func_020132d8.
+ * init and per-frame update entry points Sound_InitArchive/func_020132d8.
  * include/Sound.h models the namespace.
  *
  * leftovers:
@@ -33,14 +33,14 @@ typedef void (*SndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 data2
 
 /* Foreign callees. */
 extern "C" int NNS_SndArcPlayerStartSeqArc(void *a, u32 b, int c);
-extern "C" int func_02051e60(NNSSndHandle *handle, int b, int c, int d, int e, int f);
+extern "C" int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int b, int c, int d, int e, int f);
 extern "C" u32 NNS_SndHeapGetFreeSize(struct SndHeap *heap);
 extern "C" void NNS_SndHeapLoadState(struct SndHeap *heap, int level);
 extern "C" void *NNS_SndHeapAlloc(struct SndHeap *heap, u32 size, SndHeapDisposeCallback callback,
                                   u32 data1, u32 data2);
-extern "C" int func_0203d974(void);
+extern "C" int Link_IsNotHost(void);
 extern "C" s32 NNS_SndHeapSaveState(struct SndHeap *heap);
-extern "C" int func_0203d7d4(int a);
+extern "C" int Link_CheckFileResult(int a);
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int a, int b);
 extern "C" void NNS_SndPlayerPauseByPlayerNo(int a, int b);
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int z);
@@ -54,10 +54,10 @@ extern "C" int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 extern "C" void func_020506fc(int arg);
 extern "C" {
 
-extern void func_02049cd8(void *a, int b, int mode);
+extern void CaptureEffect_Start(void *a, int b, int mode);
 }
 
-extern "C" int func_02051918(unsigned int id, struct SndHeap *heap);
+extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
 extern "C" int NNS_SndArcPlayerStartSeq(void *g, unsigned int x);
 extern "C" {
 
@@ -69,40 +69,40 @@ extern void func_020494cc(void *p, int s);
 extern void func_020490b0(NNSSndHandle *p);
 extern "C" void NNS_SndMain(void);
 extern "C" void *NNS_SndArcGetSeqArcParam(int a, int idx);
-extern void func_02049c48(int self);
-extern "C" void func_0204efe0(void);
+extern void CaptureEffect_SetKind(int self);
+extern "C" void SoundEngine_EndSleep(void);
 extern "C" void BeginSleep(void);
 
 /* In-TU functions, declared once so callers ahead of their definitions link. */
-extern void func_02013524(NNSSndHandle *handle, int vol, int mode);
-extern int func_020134d8(void *a, struct SndHeap *heap);
-extern void func_020133bc(void);
-extern int func_02013078(void);
-extern void func_02012d64(void);
-extern void func_02012860(NNSSndHandle *handle, int flags, int c, int d, int e);
-extern void func_020127ec(int a0, int a1, int a2, int a3, int a4, int a5);
-extern int func_020126e8(int a);
-extern void func_020123c8(NNSSndHandle *handle, int type, int code, const Vector3 *arg);
-extern int func_02011dcc(NNSSndHandle *handle, int x);
+extern void MoveVolumeUnlessMuted(NNSSndHandle *handle, int vol, int mode);
+extern int LoadSoundGroup(void *a, struct SndHeap *heap);
+extern void Sound_InitArchive(void);
+extern int ComputeMusicTrackMode(void);
+extern void UpdateMusicVolume(void);
+extern void SetTrackParams(NNSSndHandle *handle, int flags, int c, int d, int e);
+extern void PlaySoundWithTrackParams(int a0, int a1, int a2, int a3, int a4, int a5);
+extern int ScreenXToPan(int a);
+extern void Sound_ApplyPosition(NNSSndHandle *handle, int type, int code, const Vector3 *arg);
+extern int Sound_StartSeq(NNSSndHandle *handle, int x);
 extern void func_02011c54(void);
 extern void func_02011b7c(void);
 struct SndRegTable;
 struct SndRegEntry;
-extern void func_020119c8(void *base);
-extern void *func_02011934(SndRegTable *table, int id);
-extern void func_02011698(SndRegTable *table, SndRegEntry *n);
-extern int func_02011654(char *table, char *n);
+extern void SndRegTable_Sweep(void *base);
+extern void *SndRegTable_Find(SndRegTable *table, int id);
+extern void SndRegTable_Link(SndRegTable *table, SndRegEntry *n);
+extern int SndRegTable_Unlink(char *table, char *n);
 extern int Player_PlaySoundEffect(NNSSndHandle *handle, int seqArcNo, int index);
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 
 /* Module state. Volumes are 0..0x7f; the current ones are 20.12 fixed point
-   and ramp toward their targets by one shared step (func_02012d64,
-   func_020132d8). The "sub" channel is the second sequence Sound::PlaySub
+   and ramp toward their targets by one shared step (UpdateMusicVolume,
+   Sound_Update). The "sub" channel is the second sequence Sound::PlaySub
    starts on its own handle, ducking the music while it plays. */
 
-/* While no volumes are saved, -1. Sound::PauseMusic and func_02012e78 save
+/* While no volumes are saved, -1. Sound::PauseMusic and DuckMusicVolume save
    both targets here and duck them to 0x40; Sound::UnpauseMusic and
-   func_02012e1c put them back. */
+   RestoreMusicVolume put them back. */
 static signed char sSavedMusicVolume = -1;
 static signed char sSavedSubVolume = -1;
 
@@ -116,11 +116,11 @@ static signed char sMusicVolumeTarget = 0x7f;
    and daSoundObj_c read it. */
 int gSubSoundID = -1;
 
-/* While not -1, func_02013078 uses it as sublevel 8's track mode;
+/* While not -1, ComputeMusicTrackMode uses it as sublevel 8's track mode;
    daMugenBGM_c sets it. */
 int gMusicTrackModeOverride = -1;
 
-/* The track mode func_02013078 last picked for the music handle (the mode
+/* The track mode ComputeMusicTrackMode last picked for the music handle (the mode
    func_0204921c and func_020494cc take). */
 static int sMusicTrackMode = -1;
 
@@ -132,25 +132,25 @@ static int sLayer3Music = -1;
 static signed char sSubVolumeTarget;
 
 /* Raised and dropped again by the lid-close handler UpdateLidState. While it
-   is set, func_02013524 moves every volume to 0 at once. */
+   is set, MoveVolumeUnlessMuted moves every volume to 0 at once. */
 unsigned char gSoundMuted;
 
-/* The voice group func_02011f7c loaded, 0 when none. */
+/* The voice group Sound_LoadVoiceGroup loaded, 0 when none. */
 static unsigned char sPlayerVoiceGroup;
 
 /* The group Sound::LoadGroupAndSetBank loaded. */
 static unsigned char sLoadedGroup;
 
-/* Set once func_020133bc has brought sound up. */
+/* Set once Sound_InitArchive has brought sound up. */
 unsigned char gSoundInitialized;
 
-static int data_0209b484;
-static int data_0209b488;
+static int sHeapStateBeforeVoices;
+static int sHeapStateAfterVoices;
 static int data_0209b48c;
 int gMusicVolume;
 static int sVolumeRampStep;
 
-/* The sound heap func_020133bc carves out of a 0x100000-byte block. */
+/* The sound heap Sound_InitArchive carves out of a 0x100000-byte block. */
 static struct SndHeap *sSndHeap;
 
 int gSubVolume;
@@ -166,7 +166,7 @@ int gCurrentMusicID;
 
 static NNSSndHandle sSubHandle;
 
-/* The sound archive func_020133bc opens. */
+/* The sound archive Sound_InitArchive opens. */
 static char sSndArc[0x88];
 
 extern int data_0209baa0;
@@ -175,7 +175,7 @@ extern signed char gCurrentSublevel;
 extern daPly_c *gPlayers[];
 extern signed char gCurrentAreaId;
 /* Sound bank offsets, one byte per bank. */
-extern const unsigned char data_02075250[8] = {
+extern const unsigned char sVoiceBankOffsets[8] = {
     0, 64, 128, 192, 192, 0, 0, 0,
 };
 /* The eleven sound-player numbers func_02011c54 stops; the twelfth byte is
@@ -189,7 +189,7 @@ typedef struct {
     int maxSeq;
 } SoundPlayerDefault;
 
-/* What func_02011c8c restores and DisableSoundPlayersForCredits zeroes:
+/* What RestoreSoundPlayerLimits restores and DisableSoundPlayersForCredits zeroes:
    each sound player's playable sequence count. */
 static SoundPlayerDefault sPlayerSeqLimits[10] = {
     {9, 6}, {10, 3}, {15, 1}, {17, 5}, {18, 1}, {19, 1}, {28, 1}, {13, 3}, {2, 2}, {3, 1},
@@ -207,13 +207,13 @@ typedef struct SndRegEntry {
     struct SndRegEntry *prev; /* 0x0c - bucket chain, toward the head */
     struct SndRegEntry *next; /* 0x10 - bucket chain, away from the head */
 
-    void func_02011b38(int a1, int a2, int a3, short a5);
-    void func_02011af8(int a1, int a2, int a3, const Vector3 *s0, short s1);
-    void func_02011ac4(int a1, int a2, int a3, const Vector3 *s0, int s1, short s2);
-    int func_02011aa0();
+    void StartSound(int a1, int a2, int a3, short a5);
+    void StartSoundAt(int a1, int a2, int a3, const Vector3 *s0, short s1);
+    void StartSoundAtEx(int a1, int a2, int a3, const Vector3 *s0, int s1, short s2);
+    int StopSound();
 } SndRegEntry;
 
-void func_02011a5c(void *vc);
+void SndRegTable_Clear(void *vc);
 
 typedef struct SndRegTable {
     int counter;                 /* 0x00 - handed out as the unique id */
@@ -222,39 +222,39 @@ typedef struct SndRegTable {
     SndRegEntry entries[64];     /* 0x08 */
     SndRegEntry *buckets[16];    /* 0x508 - chain heads by id&0xf */
 
-    int func_0201179c(int a1, int a2, const Vector3 *a3, short s1);
-    int func_0201186c(int a1, int a2, short a3);
-    void func_02011a28();
-    int func_020116c4(int a1, int a2, const Vector3 *a3, int s0, short s1);
+    int AddSoundAt(int a1, int a2, const Vector3 *a3, short s1);
+    int AddSound(int a1, int a2, short a3);
+    void InitHandles();
+    int AddSoundAtEx(int a1, int a2, const Vector3 *a3, int s0, short s1);
 
     SndRegTable() {
-        func_02011a5c(this);
+        SndRegTable_Clear(this);
     }
 } SndRegTable;
 
-SndRegTable data_0209b53c;
+SndRegTable gSoundRegistry;
 
-void func_02013524(NNSSndHandle *handle, int b, int c) {
+void MoveVolumeUnlessMuted(NNSSndHandle *handle, int b, int c) {
     if (gSoundMuted != 0) {
         c = b = 0;
     }
     NNS_SndPlayerMoveVolume(handle, b, c);
 }
 
-int func_020134d8(void *a, struct SndHeap *heap) {
+int LoadSoundGroup(void *a, struct SndHeap *heap) {
     int s = Watchdog_Suspend(&gWatchdog);
-    int r = func_02051918((u32)a, heap);
+    int r = NNS_SndArcLoadGroup((u32)a, heap);
     Watchdog_ResetBase(&gWatchdog);
     Watchdog_SetSuspended(&gWatchdog, s);
     return r;
 }
 
-void func_020134c8(void) {
+void InitSound(void) {
     /* arity split (banked): caller passes 0, def is (void) */
-    ((void (*)(int))func_020133bc)(0);
+    ((void (*)(int))Sound_InitArchive)(0);
 }
 
-void func_020133bc(void) {
+void Sound_InitArchive(void) {
     const char *path;
     NNS_SndInit();
     sSndHeap = NNS_SndHeapCreate((u32)Memory::Allocate(0x100000), 0x100000);
@@ -262,41 +262,41 @@ void func_020133bc(void) {
     Watchdog_ResetBase(&gWatchdog);
     NNS_SndArcInit((data_020a5bb8_t *)&sSndArc, path, sSndHeap, 0);
     Watchdog_ResetBase(&gWatchdog);
-    NNS_SndArcPlayerSetup(func_0203d974() == 0 ? sSndHeap : 0);
-    if (func_0203d974() == 0) {
+    NNS_SndArcPlayerSetup(Link_IsNotHost() == 0 ? sSndHeap : 0);
+    if (Link_IsNotHost() == 0) {
         Watchdog_ResetBase(&gWatchdog);
-        func_020134d8((void *)1, sSndHeap);
+        LoadSoundGroup((void *)1, sSndHeap);
         Watchdog_ResetBase(&gWatchdog);
     }
     NNS_SndHandleInit(&sMusicHandle);
     NNS_SndHandleInit(&sSubHandle);
     NNS_SndHandleInit(&data_0209b4a4);
-    data_0209b53c.func_02011a28();
-    func_02048f34(&sSndArc);
+    gSoundRegistry.InitHandles();
+    Sound2_Init(&sSndArc);
     func_020506fc(2);
-    func_02049cd8(&data_0209baa0, 0x1000, 0);
+    CaptureEffect_Start(&data_0209baa0, 0x1000, 0);
     gSoundInitialized = 1;
 }
 
-extern "C" void func_020132d8(void) {
+extern "C" void Sound_Update(void) {
     if (gSoundInitialized == 0)
         return;
-    func_02012d64();
+    UpdateMusicVolume();
     if (gSubSoundID >= 0) {
         ApproachLinear(gSubVolume, sSubVolumeTarget << 0xc, sVolumeRampStep);
-        func_02013524(&sSubHandle, gSubVolume >> 0xc, 0);
+        MoveVolumeUnlessMuted(&sSubHandle, gSubVolume >> 0xc, 0);
         if (gSubVolume == 0) {
             gSubSoundID = -1;
             NNS_SndPlayerStopSeq(&sSubHandle, 0);
         }
     }
-    int s = func_02013078();
+    int s = ComputeMusicTrackMode();
     if (s >= 0) {
         func_020494cc(&sMusicHandle, s);
     }
     func_020490b0(&sMusicHandle);
     NNS_SndMain();
-    func_020119c8(&data_0209b53c);
+    SndRegTable_Sweep(&gSoundRegistry);
 }
 
 namespace Sound {
@@ -310,8 +310,8 @@ void LoadAndSetMusic_Layer1(int j)
         NNS_SndPlayerStopSeq(&sMusicHandle, 0);
     } else {
         if (!(gSubSoundID >= 0 && gCurrentMusicID >= 0 && sLayer1Music == j))
-            func_02011dcc(&sMusicHandle, j);
-        func_02013524(&sMusicHandle, 0x7f, 0);
+            Sound_StartSeq(&sMusicHandle, j);
+        MoveVolumeUnlessMuted(&sMusicHandle, 0x7f, 0);
         NNS_SndPlayerStopSeq(&sSubHandle, 0);
     }
     gCurrentMusicID = j;
@@ -321,7 +321,7 @@ void LoadAndSetMusic_Layer1(int j)
 
 }
 
-int func_02013078(void) {
+int ComputeMusicTrackMode(void) {
     daPly_c *player = gPlayers[gLocalPlayerId];
     int state;
     int flag;
@@ -408,7 +408,7 @@ void UnpauseMusic(void)
 
 }
 
-extern "C" void func_02012e78(void) {
+extern "C" void DuckMusicVolume(void) {
     if (sSavedMusicVolume >= 0)
         return;
     sSavedMusicVolume = sMusicVolumeTarget;
@@ -418,7 +418,7 @@ extern "C" void func_02012e78(void) {
     sVolumeRampStep = 0xc999;
 }
 
-void func_02012e1c(void) {
+void RestoreMusicVolume(void) {
     signed char v = sSavedMusicVolume;
     if (v < 0) return;
     sMusicVolumeTarget = v;
@@ -438,9 +438,9 @@ void func_02012dbc(int a) {
     NNS_SndPlayerStopSeqByPlayerNo(0xe, a);
 }
 
-void func_02012d64(void) {
+void UpdateMusicVolume(void) {
     ApproachLinear(gMusicVolume, sMusicVolumeTarget << 12, sVolumeRampStep);
-    func_02013524(&sMusicHandle, gMusicVolume >> 12, 0);
+    MoveVolumeUnlessMuted(&sMusicHandle, gMusicVolume >> 12, 0);
 }
 
 namespace Sound {
@@ -471,7 +471,7 @@ bool PlaySub(unsigned int a, unsigned int b, unsigned int c, int d, int e) {
                     if (a != 0x2e)
                         gSubVolume = c & 0xff;
                 }
-                func_02011dcc(&sSubHandle, a);
+                Sound_StartSeq(&sSubHandle, a);
             }
         } else if (x != a) {
             return false;
@@ -489,7 +489,7 @@ namespace Sound {
 void LoadAndSetMusic_Layer3(unsigned int musicId)
 {
     sLayer3Music = musicId;
-    func_02011dcc(&sMusicHandle, musicId);
+    Sound_StartSeq(&sMusicHandle, musicId);
 }
 
 void StopLoadedMusic_Layer3(void)
@@ -504,14 +504,14 @@ void StopLoadedMusic_Layer3(void)
     if (a == b) {
         int e440 = sLayer2Music;
         if (e440 >= 0) {
-            func_02011dcc(&sMusicHandle, e440);
+            Sound_StartSeq(&sMusicHandle, e440);
             return;
         }
     }
     if (a < 0 || b < 0)
         NNS_SndPlayerStopSeq(&sMusicHandle, 0);
     else
-        func_02011dcc(&sMusicHandle, a);
+        Sound_StartSeq(&sMusicHandle, a);
 }
 
 void SetMusic(unsigned int j1, unsigned int j2)
@@ -525,7 +525,7 @@ void SetMusic(unsigned int j1, unsigned int j2)
     int e = sLayer3Music;
     gCurrentMusicID = j2;
     if (e >= 0) return;
-    func_02011dcc(&sMusicHandle, j2);
+    Sound_StartSeq(&sMusicHandle, j2);
 }
 
 /* ONE parameter, although this symbol used to be spelled with two (`...Ejj`).
@@ -545,11 +545,11 @@ void EndMusic(unsigned int playerNo) {
     if (e444 >= 0) return;
     int e440 = sLayer2Music;
     if (e440 >= 0) {
-        func_02011dcc(&sMusicHandle, e440);
+        Sound_StartSeq(&sMusicHandle, e440);
         return;
     }
     if (e43c >= 0) {
-        func_02011dcc(&sMusicHandle, e43c);
+        Sound_StartSeq(&sMusicHandle, e43c);
         return;
     }
     NNS_SndPlayerStopSeq(&sMusicHandle, 0);
@@ -561,7 +561,7 @@ void LoadAndSetMusic_Layer2(unsigned int j)
     int b = sLayer1Music;
     sLayer2Music = j;
     if (a != b) return;
-    func_02011dcc(&sMusicHandle, j);
+    Sound_StartSeq(&sMusicHandle, j);
 }
 
 void StopLoadedMusic_Layer2(void)
@@ -576,12 +576,12 @@ void StopLoadedMusic_Layer2(void)
         NNS_SndPlayerStopSeq(&sMusicHandle, 0);
         return;
     }
-    func_02011dcc(&sMusicHandle, a);
+    Sound_StartSeq(&sMusicHandle, a);
 }
 
 }
 
-void func_02012860(NNSSndHandle *handle, int flags, int c, int d, int e) {
+void SetTrackParams(NNSSndHandle *handle, int flags, int c, int d, int e) {
     if (flags & 1)
         NNS_SndPlayerSetTrackVolume(handle, 0xffff, c);
     if (flags & 2)
@@ -597,12 +597,12 @@ unsigned int Play2D(unsigned int j1, unsigned int j2) {
 }
 }
 
-void func_020127ec(int a0, int a1, int a2, int a3, int a4, int a5) {
+void PlaySoundWithTrackParams(int a0, int a1, int a2, int a3, int a4, int a5) {
     Player_PlaySoundEffect(&data_0209b4a4, a0, a1);
-    func_02012860(&data_0209b4a4, a2, a3, a4, a5);
+    SetTrackParams(&data_0209b4a4, a2, a3, a4, a5);
 }
 
-void func_020127a4(int r0, int r1, int r2, int r3) {
+void PlaySoundWithTrackPan(int r0, int r1, int r2, int r3) {
     Player_PlaySoundEffect(&data_0209b4a4, r0, r1);
     NNS_SndPlayerSetTrackPan(&data_0209b4a4, r2, r3);
 }
@@ -629,19 +629,19 @@ unsigned int PlayBank2_2D(unsigned int a)
 
 }
 
-extern "C" void func_02012718(int a, int b) {
-    func_020127ec(2, a, 4, 0, 0, func_020126e8(b));
+extern "C" void PlayBank2AtScreenX(int a, int b) {
+    PlaySoundWithTrackParams(2, a, 4, 0, 0, ScreenXToPan(b));
 }
 
-int func_020126e8(int a) {
+int ScreenXToPan(int a) {
     int r = a * 0x4c / 0x100000 + 0x1a;
     if (r < 0x1a) return 0x1a;
     if (r > 0x66) return 0x66;
     return r;
 }
 
-void func_020126ac(int a0, int a1, int a2, int a3, int s0) {
-    func_020127ec(2, a0, a1, a2, a3, s0);
+void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0) {
+    PlaySoundWithTrackParams(2, a0, a1, a2, a3, s0);
 }
 
 void func_02012694(unsigned int id, const Vector3 *v) {
@@ -669,36 +669,36 @@ void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
     char *s = (char *)NNS_SndArcGetSeqArcParam(j1, j2);
     int t = (unsigned char)s[5];
     if (t == 9 || t == 2) {
-        SoundSlot *slot = func_02048720(&v, j1, j2);
+        SoundSlot *slot = Sound_PickVoiceSlot(&v, j1, j2);
         if (slot == 0)
             return;
         Player_PlaySoundEffect(&slot->handle, j1, j2);
-        func_02048908(slot, &v);
+        SoundSlot_SetVolumePanFromPos(slot, &v);
         return;
     }
-    if (func_02048a1c(&v, j1, j2) == 0)
+    if (Sound_IsInRange(&v, j1, j2) == 0)
         return;
     Player_PlaySoundEffect(&data_0209b4a4, j1, j2);
-    func_02048d80(&data_0209b4a4, &v);
+    Sound_SetVolumePanFromPos(&data_0209b4a4, &v);
 }
 
 }
 
 extern "C" void func_0201251c(int a, int b, const Vector3 *c, int d) {
     int r4 = func_02048a18(b, d);
-    if (func_02048a1c(c, a, r4) == 0)
+    if (Sound_IsInRange(c, a, r4) == 0)
         return;
     Player_PlaySoundEffect(&data_0209b4a4, a, r4);
-    func_02048af4(&data_0209b4a4, c, d);
+    Sound_SetVolumePanPitchFromPos(&data_0209b4a4, c, d);
 }
 
 int Sound_PlayIfNotActive(int a, int b, int c, short d) {
-    SndRegEntry *o = (SndRegEntry *)func_02011934(&data_0209b53c, a);
+    SndRegEntry *o = (SndRegEntry *)SndRegTable_Find(&gSoundRegistry, a);
     if (o) {
         o->inUse = 1;
         return o->id;
     }
-    return data_0209b53c.func_0201186c(b, c, d);
+    return gSoundRegistry.AddSound(b, c, d);
 }
 
 int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h) {
@@ -707,87 +707,87 @@ int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h) {
     SndRegEntry *p;
 
     x = Sound_PlayIfNotActive(a, b, c, h);
-    p = (SndRegEntry *)func_02011934(&data_0209b53c, x);
+    p = (SndRegEntry *)SndRegTable_Find(&gSoundRegistry, x);
     if (p != 0)
-        func_02012860(&p->handle, dd, e, f, g);
+        SetTrackParams(&p->handle, dd, e, f, g);
     return x;
 }
 
-void func_020123c8(NNSSndHandle *handle, int type, int code, const Vector3 *arg) {
+void Sound_ApplyPosition(NNSSndHandle *handle, int type, int code, const Vector3 *arg) {
     if (type == 3 && code >= 0x100 && code <= 0x103) {
-        func_020485f0(handle, arg);
+        Sound_SetVolumePanLongRange(handle, arg);
         return;
     }
     if (type == 3 && code == 0x18d) {
-        func_02048528(handle, arg);
+        Sound_SetVolumePanShortRange(handle, arg);
         return;
     }
     if (type == 3 && code == 0x81) {
-        func_020485f0(handle, arg);
+        Sound_SetVolumePanLongRange(handle, arg);
         return;
     }
-    func_02048d80(handle, arg);
+    Sound_SetVolumePanFromPos(handle, arg);
 }
 
 namespace Sound {
 
 int PlayLong(u32 handle, u32 a, u32 b, const Vector3 &pos, s16 e)
 {
-    if (func_02048a1c(&pos, a, b) == 0)
+    if (Sound_IsInRange(&pos, a, b) == 0)
         return 0;
 
-    SndRegEntry *slot = (SndRegEntry *)func_02011934(&data_0209b53c, handle);
+    SndRegEntry *slot = (SndRegEntry *)SndRegTable_Find(&gSoundRegistry, handle);
     if (slot) {
         slot->inUse = 1;
-        func_020123c8(&slot->handle, a, b, &pos);
+        Sound_ApplyPosition(&slot->handle, a, b, &pos);
         return slot->id;
     }
 
-    return data_0209b53c.func_0201179c(a, b, &pos, e);
+    return gSoundRegistry.AddSoundAt(a, b, &pos, e);
 }
 
 }
 
-extern "C" int func_02012310(int handle, int sound, short arg) {
+extern "C" int PlayBank2IfNotActive(int handle, int sound, short arg) {
     return Sound_PlayIfNotActive(handle, 2, sound, arg);
 }
 
 extern "C" int func_0201226c(int a0, int a1, int a2, const Vector3 *a3, int a4, short a5) {
     SndRegEntry *p;
-    if (func_02048a1c(a3, a1, a2) == 0)
+    if (Sound_IsInRange(a3, a1, a2) == 0)
         return 0;
-    p = (SndRegEntry *)func_02011934(&data_0209b53c, a0);
+    p = (SndRegEntry *)SndRegTable_Find(&gSoundRegistry, a0);
     if (p != 0) {
         p->inUse = 1;
-        func_02048c30(&p->handle, a3, a4);
+        Sound_SetVolumePanFromPosScaled(&p->handle, a3, a4);
         return p->id;
     }
-    return data_0209b53c.func_020116c4(a1, a2, a3, a4, a5);
+    return gSoundRegistry.AddSoundAtEx(a1, a2, a3, a4, a5);
 }
 
 extern "C" int func_02012194(int handle, int a1, int a2, int a3, int s0, const Vector3 *s1,
                              short s2) {
     SndRegEntry *e;
-    if (func_02048a1c(s1, a1, a2) == 0)
+    if (Sound_IsInRange(s1, a1, a2) == 0)
         return 0;
-    e = (SndRegEntry *)func_02011934(&data_0209b53c, handle);
+    e = (SndRegEntry *)SndRegTable_Find(&gSoundRegistry, handle);
     if (e != 0) {
         NNSSndHandle *slot = &e->handle;
         e->inUse = 1;
-        func_02048d80(slot, s1);
+        Sound_SetVolumePanFromPos(slot, s1);
         NNS_SndPlayerSetTrackPitch(slot, a3, s0);
         return e->id;
     } else {
-        int n = data_0209b53c.func_0201179c(a1, a2, s1, s2);
-        SndRegEntry *e2 = (SndRegEntry *)func_02011934(&data_0209b53c, n);
+        int n = gSoundRegistry.AddSoundAt(a1, a2, s1, s2);
+        SndRegEntry *e2 = (SndRegEntry *)SndRegTable_Find(&gSoundRegistry, n);
         if (e2 != 0)
             NNS_SndPlayerSetTrackPitch(&e2->handle, a3, s0);
         return n;
     }
 }
 
-unsigned int func_02012174(unsigned int a, unsigned int b) {
-    return Sound::Play2D(1, b + data_02075250[a]);
+unsigned int PlayCharVoice2D(unsigned int a, unsigned int b) {
+    return Sound::Play2D(1, b + sVoiceBankOffsets[a]);
 }
 
 namespace Sound {
@@ -795,13 +795,13 @@ namespace Sound {
 unsigned int PlayCharVoice(unsigned int a, unsigned int b, const Vector3 &v)
 {
     return ((unsigned int (*)(unsigned int, unsigned int, const Vector3 &))Play)(
-        1, b + data_02075250[a], v);
+        1, b + sVoiceBankOffsets[a], v);
 }
 
 }
 
-int func_02012120(unsigned int p0, unsigned int p1, unsigned int p2, const Vector3 *p3, short p4) {
-    p2 += data_02075250[p1];
+int PlayCharVoiceLong(unsigned int p0, unsigned int p1, unsigned int p2, const Vector3 *p3, short p4) {
+    p2 += sVoiceBankOffsets[p1];
     return Sound::PlayLong(p0, 1, p2, *p3, p4);
 }
 
@@ -809,20 +809,20 @@ namespace Sound {
 
 void LoadGroupAndSetBank(int a, int b)
 {
-    if (func_0203d974() != 0) {
+    if (Link_IsNotHost() != 0) {
         if (a != 0x2f) return;
-        func_0203d7d4(func_020134d8((void *)a, sSndHeap));
+        Link_CheckFileResult(LoadSoundGroup((void *)a, sSndHeap));
         sCurrentBank = b;
         sLoadedGroup = a;
         return;
     }
     if (a == 0) {
-        func_020134d8((void *)a, sSndHeap);
+        LoadSoundGroup((void *)a, sSndHeap);
         data_0209b4a8 = NNS_SndHeapSaveState(sSndHeap);
     } else if (sLoadedGroup != a) {
         NNS_SndHeapLoadState(sSndHeap, data_0209b4a8);
-        func_020134d8((void *)a, sSndHeap);
-        data_0209b484 = NNS_SndHeapSaveState(sSndHeap);
+        LoadSoundGroup((void *)a, sSndHeap);
+        sHeapStateBeforeVoices = NNS_SndHeapSaveState(sSndHeap);
     }
     sCurrentBank = b;
     sLoadedGroup = a;
@@ -841,11 +841,11 @@ void UnsetPlayerVoiceGroup(void)
 
 }
 
-void func_02011f7c(void *self) {
-    if (!func_0203d974()) {
-        NNS_SndHeapLoadState(sSndHeap, data_0209b484);
-        func_020134d8(self, sSndHeap);
-        data_0209b488 = NNS_SndHeapSaveState(sSndHeap);
+void Sound_LoadVoiceGroup(void *self) {
+    if (!Link_IsNotHost()) {
+        NNS_SndHeapLoadState(sSndHeap, sHeapStateBeforeVoices);
+        LoadSoundGroup(self, sSndHeap);
+        sHeapStateAfterVoices = NNS_SndHeapSaveState(sSndHeap);
     }
     sPlayerVoiceGroup = (unsigned char)(int)self;
 }
@@ -854,22 +854,22 @@ namespace Sound {
 
 void ResetPlayerVoiceGroup(void)
 {
-    if (func_0203d974() == 0) {
-        NNS_SndHeapLoadState(sSndHeap, data_0209b484);
+    if (Link_IsNotHost() == 0) {
+        NNS_SndHeapLoadState(sSndHeap, sHeapStateBeforeVoices);
     }
     sPlayerVoiceGroup = 0;
 }
 
 }
 
-int func_02011ee4(void *c) {
-    int x = func_0203d974();
+int Sound_LoadGroupAboveVoices(void *c) {
+    int x = Link_IsNotHost();
     if (x != 0) return x;
-    NNS_SndHeapLoadState(sSndHeap, data_0209b488);
-    return func_020134d8(c, sSndHeap);
+    NNS_SndHeapLoadState(sSndHeap, sHeapStateAfterVoices);
+    return LoadSoundGroup(c, sSndHeap);
 }
 
-void *func_02011e94(int *out) {
+void *Sound_AllocFreeHeap(int *out) {
     int r = NNS_SndHeapGetFreeSize(sSndHeap);
     void *block = NNS_SndHeapAlloc(sSndHeap, r, 0, 0, 0);
     if (out != 0)
@@ -882,14 +882,14 @@ int Player_PlaySoundEffect(NNSSndHandle *handle, int seqArcNo, int index) {
         return 1;
     if (seqArcNo != 3)
         return NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
-    return func_02051e60(handle, -1, sCurrentBank, -1, seqArcNo, index);
+    return NNS_SndArcPlayerStartSeqArcEx(handle, -1, sCurrentBank, -1, seqArcNo, index);
 }
 
-int func_02011dcc(NNSSndHandle *handle, int x) {
+int Sound_StartSeq(NNSSndHandle *handle, int x) {
     int r4 = NNS_SndArcPlayerStartSeq(handle, x);
     if (r4 != 0 && handle == &sMusicHandle) {
         func_02049764();
-        func_02013078();
+        ComputeMusicTrackMode();
         if (sMusicTrackMode >= 0) {
             func_0204921c(handle, sMusicTrackMode);
         }
@@ -897,15 +897,15 @@ int func_02011dcc(NNSSndHandle *handle, int x) {
     return r4;
 }
 
-extern "C" void func_02011dc0(void) {
+extern "C" void Sound_EnterSleep(void) {
     BeginSleep();
 }
 
-extern "C" void func_02011db4(void) {
-    func_0204efe0();
+extern "C" void Sound_LeaveSleep(void) {
+    SoundEngine_EndSleep();
 }
 
-extern "C" void func_02011d5c(int self) {
+extern "C" void Sound_SetOutputEffect(int self) {
     if (gSoundInitialized == 0)
         return;
     switch (self) {
@@ -913,39 +913,39 @@ extern "C" void func_02011d5c(int self) {
     case 2: func_02048e74(); break;
     default: func_02048e54(); break;
     }
-    func_02049c48(self);
+    CaptureEffect_SetKind(self);
 }
 
-extern "C" void func_02011d50(void) {
-    func_02048f24();
+extern "C" void Sound_SetRange1(void) {
+    SetSoundRange1();
 }
 
-extern "C" void func_02011d44(void) {
-    func_02048f14();
+extern "C" void Sound_SetRange2(void) {
+    SetSoundRange2();
 }
 
-void func_02011d38(void) {
-    func_02048f04();
+void Sound_SetRange3(void) {
+    SetSoundRange3();
 }
 
-extern "C" void func_02011d2c(void) {
-    func_02048ef4();
+extern "C" void Sound_SetRange4(void) {
+    SetSoundRange4();
 }
 
-void func_02011d20(void) {
-    Sound::Func_02048ee4();
+void Sound_SetRange5(void) {
+    Sound::SetSoundRange5();
 }
 
-void func_02011d14(void) {
-    func_02048ed4();
+void Sound_SetRange6(void) {
+    SetSoundRange6();
 }
 
-extern "C" void func_02011d08(void) {
-    Sound::Func_02048ec4();
+extern "C" void Sound_SetRange7(void) {
+    Sound::SetSoundRange7();
 }
 
-extern "C" void func_02011cfc(void) {
-    Sound::Func_02048eb4();
+extern "C" void Sound_SetRange0(void) {
+    Sound::SetSoundRange0();
 }
 
 void DisableSoundPlayersForCredits(void) {
@@ -956,7 +956,7 @@ void DisableSoundPlayersForCredits(void) {
         Sound::Player::SetPlayableSeqCount(sPlayerSeqLimits[i].playerID, zero);
 }
 
-void func_02011c8c(void) {
+void RestoreSoundPlayerLimits(void) {
     u32 i;
     for (i = 0; i < 10; i++)
         Sound::Player::SetPlayableSeqCount(sPlayerSeqLimits[i].playerID,
@@ -994,7 +994,7 @@ void func_02011b7c(void) {
     sSavedMusicVolume = -1;
 }
 
-void SndRegEntry::func_02011b38(int a1, int a2, int a3, short a5) {
+void SndRegEntry::StartSound(int a1, int a2, int a3, short a5) {
     id = a1;
     fadeFrames = a5;
     inUse = 1;
@@ -1003,23 +1003,23 @@ void SndRegEntry::func_02011b38(int a1, int a2, int a3, short a5) {
     Player_PlaySoundEffect(&handle, a2, a3);
 }
 
-void SndRegEntry::func_02011af8(int a1, int a2, int a3, const Vector3 *s0, short s1) {
-    func_02011b38(a1, a2, a3, s1);
-    func_020123c8(&handle, a2, a3, s0);
+void SndRegEntry::StartSoundAt(int a1, int a2, int a3, const Vector3 *s0, short s1) {
+    StartSound(a1, a2, a3, s1);
+    Sound_ApplyPosition(&handle, a2, a3, s0);
 }
 
-void SndRegEntry::func_02011ac4(int a1, int a2, int a3, const Vector3 *s0, int s1, short s2) {
-    func_02011b38(a1, a2, a3, s2);
-    func_02048c30(&handle, s0, s1);
+void SndRegEntry::StartSoundAtEx(int a1, int a2, int a3, const Vector3 *s0, int s1, short s2) {
+    StartSound(a1, a2, a3, s2);
+    Sound_SetVolumePanFromPosScaled(&handle, s0, s1);
 }
 
-int SndRegEntry::func_02011aa0() {
+int SndRegEntry::StopSound() {
     NNS_SndPlayerStopSeq(&handle, fadeFrames);
     id = 0;
     return 0;
 }
 
-void func_02011a5c(void *vc) {
+void SndRegTable_Clear(void *vc) {
     SndRegTable *c = (SndRegTable *)vc;
     int i;
     SndRegEntry *p = c->entries;
@@ -1032,7 +1032,7 @@ void func_02011a5c(void *vc) {
     for (i = 0; i < 16; i++) c->buckets[i] = 0;
 }
 
-void SndRegTable::func_02011a28() {
+void SndRegTable::InitHandles() {
     SndRegEntry *p = entries;
     int i;
     for (i = 0; i < 64; i++) {
@@ -1041,7 +1041,7 @@ void SndRegTable::func_02011a28() {
     }
 }
 
-void func_020119c8(void *vbase) {
+void SndRegTable_Sweep(void *vbase) {
     SndRegTable *base = (SndRegTable *)vbase;
     SndRegEntry *e = base->entries;
     int i;
@@ -1050,7 +1050,7 @@ void func_020119c8(void *vbase) {
             if (e->inUse == 1) {
                 e->inUse = 0;
             } else {
-                func_02011654((char *)base, (char *)e);
+                SndRegTable_Unlink((char *)base, (char *)e);
                 base->cursor = (unsigned char)i;
             }
         }
@@ -1058,21 +1058,21 @@ void func_020119c8(void *vbase) {
     }
 }
 
-void func_02011974(void *vbase) {
+void SndRegTable_UnlinkAll(void *vbase) {
     SndRegTable *base = (SndRegTable *)vbase;
     SndRegEntry *e = base->entries;
     int i;
     for (i = 0; i < 64; i++) {
         if (e->id) {
             e->inUse = 0;
-            func_02011654((char *)base, (char *)e);
+            SndRegTable_Unlink((char *)base, (char *)e);
             base->cursor = (unsigned char)i;
         }
         e++;
     }
 }
 
-void *func_02011934(SndRegTable *table, int id) {
+void *SndRegTable_Find(SndRegTable *table, int id) {
     if (id == 0) return 0;
     SndRegTable *reg = table;
     int idx = id & 0xf;
@@ -1085,7 +1085,7 @@ void *func_02011934(SndRegTable *table, int id) {
     return 0;
 }
 
-int SndRegTable::func_0201186c(int a1, int a2, short a3) {
+int SndRegTable::AddSound(int a1, int a2, short a3) {
     int i = 0;
     do {
         if (entries[cursor].id == 0) {
@@ -1093,8 +1093,8 @@ int SndRegTable::func_0201186c(int a1, int a2, short a3) {
             if (counter == 0) {
                 counter += 1;
             }
-            entries[cursor].func_02011b38(counter, a1, a2, a3);
-            func_02011698(this, &entries[cursor]);
+            entries[cursor].StartSound(counter, a1, a2, a3);
+            SndRegTable_Link(this, &entries[cursor]);
             return counter;
         }
         cursor = (cursor + 1) % 64;
@@ -1102,15 +1102,15 @@ int SndRegTable::func_0201186c(int a1, int a2, short a3) {
     return 0;
 }
 
-int SndRegTable::func_0201179c(int a1, int a2, const Vector3 *a3, short s1) {
+int SndRegTable::AddSoundAt(int a1, int a2, const Vector3 *a3, short s1) {
     int i;
     for (i = 0; i < 64; i++) {
         if (entries[cursor].id == 0) {
             counter += 1;
             if (counter == 0)
                 counter += 1;
-            entries[cursor].func_02011af8(counter, a1, a2, a3, s1);
-            func_02011698(this, &entries[cursor]);
+            entries[cursor].StartSoundAt(counter, a1, a2, a3, s1);
+            SndRegTable_Link(this, &entries[cursor]);
             return counter;
         }
         cursor = (cursor + 1) % 64;
@@ -1118,7 +1118,7 @@ int SndRegTable::func_0201179c(int a1, int a2, const Vector3 *a3, short s1) {
     return 0;
 }
 
-int SndRegTable::func_020116c4(int a1, int a2, const Vector3 *a3, int s0, short s1) {
+int SndRegTable::AddSoundAtEx(int a1, int a2, const Vector3 *a3, int s0, short s1) {
     SndRegTable *reg = this;
     int i;
     for (i = 0; i < 64; i++) {
@@ -1126,8 +1126,8 @@ int SndRegTable::func_020116c4(int a1, int a2, const Vector3 *a3, int s0, short 
             reg->counter = reg->counter + 1;
             if (reg->counter == 0)
                 reg->counter = reg->counter + 1;
-            reg->entries[reg->cursor].func_02011ac4(reg->counter, a1, a2, a3, s0, s1);
-            func_02011698(this, &reg->entries[reg->cursor]);
+            reg->entries[reg->cursor].StartSoundAtEx(reg->counter, a1, a2, a3, s0, s1);
+            SndRegTable_Link(this, &reg->entries[reg->cursor]);
             return reg->counter;
         }
         reg->cursor = (u8)((reg->cursor + 1) % 64);
@@ -1135,7 +1135,7 @@ int SndRegTable::func_020116c4(int a1, int a2, const Vector3 *a3, int s0, short 
     return 0;
 }
 
-void func_02011698(SndRegTable *table, SndRegEntry *n) {
+void SndRegTable_Link(SndRegTable *table, SndRegEntry *n) {
     SndRegTable *reg = table;
     SndRegEntry *e = n;
     int idx = e->id & 0xf;
@@ -1149,7 +1149,7 @@ void func_02011698(SndRegTable *table, SndRegEntry *n) {
     }
 }
 
-int func_02011654(char *table, char *n) {
+int SndRegTable_Unlink(char *table, char *n) {
     SndRegTable *reg = (SndRegTable *)table;
     SndRegEntry *e = (SndRegEntry *)n;
     SndRegEntry *prev = e->prev;
@@ -1163,7 +1163,7 @@ int func_02011654(char *table, char *n) {
     if (next) {
         next->prev = prev;
     }
-    return ((SndRegEntry *)n)->func_02011aa0();
+    return ((SndRegEntry *)n)->StopSound();
 }
 
 /* re-hosted arm9 data */

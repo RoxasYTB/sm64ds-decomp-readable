@@ -5,7 +5,7 @@
 #include "dCcAc_c.h"
 
 /* An dActor_c-attached cylinder that keeps its own position, vtable
- * _ZTV10dCcAcPos_c at 0x0208e704.
+ * _ZTV10dCcAcPos_c.
  *
  * VTABLE, 4 slots, read out of the ROM:
  *
@@ -15,13 +15,13 @@
  *   slot 3  0x02014a20  GetOwnerID() - the veneer, see below
  *
  * Derives from dCcAc_c, not from dCc_c directly: its
- * typeinfo at 0x0208e680 is the 12-byte __si_class_type_info kind whose base
+ * typeinfo is the 12-byte __si_class_type_info kind whose base
  * pointer resolves to dCcAc_c, and the ROM names this class dCcAcPos_c. C1
  * agrees -- it calls dCcAc_c's C2, then stores this vtable.
  *
  * SLOT 3 STAYS THE VENEER. The cartridge word is 0x02014a20, twelve bytes:
  * `ldr ip,[pc]; bx ip; .word _ZN7dCcAc_c10GetOwnerIDEv`. It is not the base
- * body at 0x0201493c. The definition is the qualified call; -interworking
+ * body. The definition is the qualified call; -interworking
  * lowers that call to the veneer, and declaring the override here is what
  * makes the key function's vtable bind the slot to the veneer. Leaving the
  * function inherited binds slot 3 to dCcAc_c::GetOwnerID and the emitted

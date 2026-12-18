@@ -914,3 +914,96 @@ main	0x0208a120	data_0208a120	gBattlePlayerSelectCharFiles	per-language d_2d_bat
 main	0x0208a134	data_0208a134	gBattleResultsBgCharFiles	per-language d_2d_battle_course_player_select_results_BG_ncg.bin (0x?004): sub BG3 characters
 main	0x0208a148	data_0208a148	gPlayModeSelectCharFiles	per-language d_2d_upr_play_mode_select_?_ncg.bin (0x?00f): main BG2 characters
 main	0x0208a15c	data_0208a15c	gTopScreenIconCharFiles	per-language d_2d_upr_icon_?_ncg.bin (0x?00e): main OBJ characters
+main	0x020a7fc0	data_020a7fc0	SNDi_SharedWork	NitroSDK SND_work.c name (pret); SND_Command/SND_Work already comment it so (handoff N9)
+main	0x0209d6bc	data_0209d6bc	gMsgState	the state Message::Update switches on (1 lay out, 2 draw, 3 scroll, 4-6 choices, 7 next page, 8 wait close, 9 closing); ResetGlobals sets 1
+main	0x0209d6ac	data_0209d6ac	gMsgStateAfterOpen	the state the box enters once UpdateWindow's opening wipe completes (saved by the display code)
+main	0x0209d6a0	data_0209d6a0	gMsgScrollStep	state 3 scrolls the text one step a frame and lays out the next line at 16
+main	0x0209d69c	data_0209d69c	gMsgPageScrolls	set when the player turns a page (state 7); from then line ends scroll (state 3) instead of drawing
+main	0x0209d6b4	data_0209d6b4	gMsgLineIndex	the line being laid out, compared with the entry's line count; AddChoice records it
+main	0x0209d694	data_0209d694	gMsgChoiceMode	AddChoice's mode: 1 horizontal (state 4), 2 two-line (state 6), 3 vertical (state 5)
+main	0x0209d6b8	data_0209d6b8	gMsgAppendToLine	when set LayoutLine keeps the glyphs already added (DrawCourseTitle's star prefix)
+main	0x0209d668	data_0209d668	gMsgDrawOnSubBg0	set by the static sub-screen texts (boot confirm, save status, game over, controller mode); DrawLine then writes sub BG0
+main	0x0209d690	data_0209d690	gMsgDrawingCredits	set by DisplayCreditText; DrawLine then writes sub BG0 at gMsgCreditLineTile
+main	0x0209d6e0	data_0209d6e0	gMsgCreditLineTile	DisplayCreditText: the first character tile of the credit line being drawn (0x40 per line)
+main	0x0209d6c0	data_0209d6c0	gMsgDrawnLines	incremented by every DrawLine; picks the tile row the next line goes to
+main	0x0209d6a8	data_0209d6a8	gMsgLineTiles	the tiles per box line DrawLine is given; the centred-text screens use it as their next free tile
+main	0x0209d674	data_0209d674	gMsgBg2NextTile	the next free main BG2 character tile Message_DrawLineBG2 lays a line into
+main	0x0209d678	data_0209d678	gMsgPenXInTile	the pen's pixel offset inside its tile: AddChar shifts the glyph by it and advances it by the width, mod 8
+main	0x0209d65c	data_0209d65c	gMsgLineIndent	the pixel offset a line starts at (centring); LayoutLine seeds gMsgPenXInTile from it
+main	0x0209d6b0	data_0209d6b0	gMsgLineWidth	the line width in pixels MeasureLine and AddChar sum from the glyph widths
+main	0x0209d6d8	data_0209d6d8	gMsgChoiceTouchAnchorY	state 6: the stylus y where the drag began, minus 8 per choice
+main	0x0209d6dc	data_0209d6dc	gMsgChoiceTouchDragY	state 6: stylus y minus the anchor, clamped to 0..16, picks the choice
+main	0x0209d700	data_0209d700	gMsgTextCodeIndex	LayoutLine stores the 0xfe text code's handler index before calling MSG_GEN_TEXT_FUNCS
+main	0x0208f074	data_0208f074	sSmallFontGlyphWidths	256 glyph widths (2-8 px) AddChar and MeasureLine(0) add up
+main	0x0208f174	data_0208f174	sLargeFontGlyphWidths	256 glyph widths (6-17 px), twice the small ones: MeasureLine(1) and DrawGlyphRun for the centred lines
+main	0x0209fc6c	data_0209fc6c	gVsMsgBoxLeft	the VS text code's twin of gMsgBoxLeft (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc70	data_0209fc70	gVsMsgScrollStep	the VS text code's twin of gMsgScrollStep (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc74	data_0209fc74	gVsMsgBoxWinTop	the VS text code's twin of gMsgBoxWinTop (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc78	data_0209fc78	gVsMsgLineTiles	the VS text code's twin of gMsgLineTiles (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc7c	data_0209fc7c	gVsMsgLineIndent	the VS text code's twin of gMsgLineIndent (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc80	data_0209fc80	gVsMsgChoiceLine	the VS text code's twin of gMsgChoiceLine (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc88	data_0209fc88	gVsMsgLineWidth	the VS text code's twin of gMsgLineWidth (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc8c	data_0209fc8c	gVsMsgBoxWinLeft	the VS text code's twin of gMsgBoxWinLeft (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc90	data_0209fc90	gVsMsgAppendToLine	the VS text code's twin of gMsgAppendToLine (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc94	data_0209fc94	gVsMsgDrawOnSubBg0	the VS text code's twin of gMsgDrawOnSubBg0 (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc98	data_0209fc98	gVsMsgChoiceResult	the VS text code's twin of gMsgChoiceResult (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc9c	data_0209fc9c	gVsMsgBoxOpen	the VS text code's twin of gMsgBoxOpen (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fca4	data_0209fca4	gVsMsgChoiceMode	the VS text code's twin of gMsgChoiceMode (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fca8	data_0209fca8	gVsLoadedFontKind	the VS text code's twin of gLoadedFontKind (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcac	data_0209fcac	gVsMsgOpenAnimStep	the VS text code's twin of gMsgOpenAnimStep (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcb0	data_0209fcb0	gVsMsgDrawnLines	the VS text code's twin of gMsgDrawnLines (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcb4	data_0209fcb4	gVsMsgStateAfterOpen	the VS text code's twin of gMsgStateAfterOpen (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcb8	data_0209fcb8	gVsMsgClosing	the VS text code's twin of gMsgClosing (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcbc	data_0209fcbc	gVsMsgLineIndex	the VS text code's twin of gMsgLineIndex (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcc0	data_0209fcc0	gVsMsgBoxCenterY	the VS text code's twin of gMsgBoxCenterY (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcc4	data_0209fcc4	gVsMsgPageScrolls	the VS text code's twin of gMsgPageScrolls (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcc8	data_0209fcc8	gVsMsgState	the VS text code's twin of gMsgState (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fccc	data_0209fccc	gVsMsgPenXInTile	the VS text code's twin of gMsgPenXInTile (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcd0	data_0209fcd0	gVsMsgChoiceIndex	the VS text code's twin of gMsgChoiceIndex (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcd4	data_0209fcd4	gVsMsgBoxStyle	the VS text code's twin of gMsgBoxStyle (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcd8	data_0209fcd8	gVsMsgCharCount	the VS text code's twin of gMsgCharCount (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcdc	data_0209fcdc	gVsMsgBg2NextTile	the VS text code's twin of gMsgBg2NextTile (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fce0	data_0209fce0	gVsMsgBoxTop	the VS text code's twin of gMsgBoxTop (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fce4	data_0209fce4	gVsMsgBoxCenterX	the VS text code's twin of gMsgBoxCenterX (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fce8	data_0209fce8	gVsCurrentMsgId	the VS text code's twin of gCurrentMsgId (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcec	data_0209fcec	gVsMsgChoiceTouchAnchorY	the VS text code's twin of gMsgChoiceTouchAnchorY (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcf0	data_0209fcf0	gVsMsgChoiceTouchDragY	the VS text code's twin of gMsgChoiceTouchDragY (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcf4	data_0209fcf4	gVsMsgChoicePositions	the VS text code's twin of gMsgChoicePositions (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcf8	data_0209fcf8	gVsMessageInfoSection	the VS text code's twin of gMessageInfoSection (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fcfc	data_0209fcfc	gVsMessageDataSection	the VS text code's twin of gMessageDataSection (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd00	data_0209fd00	gVsCurrentMsgEntry	the VS text code's twin of gCurrentMsgEntry (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd04	data_0209fd04	gVsMessageBankHeader	the VS text code's twin of gMessageBankHeader (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd08	data_0209fd08	gVsMessageEntries	the VS text code's twin of gMessageEntries (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd0c	data_0209fd0c	gVsMsgTextCursor	the VS text code's twin of gMsgTextCursor (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd10	data_0209fd10	gVsMsgFontWorkBuffer	the VS text code's twin of gMsgFontWorkBuffer (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd14	data_0209fd14	gVsMessageBankBase	the VS text code's twin of gMessageBankBase (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd18	data_0209fd18	gVsMsgTextCodeIndex	the VS text code's twin of gMsgTextCodeIndex (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd1c	data_0209fd1c	gVsMsgGlyphCount	the VS text code's twin of gMsgGlyphCount (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd20	data_0209fd20	gVsMsgCharWidths	the VS text code's twin of gMsgCharWidths (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fd5c	data_0209fd5c	gVsMsgGlyphBuffer	the VS text code's twin of gMsgGlyphBuffer (same use in the word-identical twin functions, e.g. ResetGlobalsVS / LayoutLineVS)
+main	0x0209fc84	data_0209fc84	gVsNamePlayerSlot	the player whose MBUserInfo name LoadPlayerNameVS reads (set by DisplayWinnerTextVS / DisplayPlayerNameVS)
+main	0x02092810	data_02092810	sVsStarGlyphPairs	twin of sStarGlyphPairs (same bytes)
+main	0x02092808	data_02092808	sVsDecimalPlaceValues	twin of sDecimalPlaceValues {100,10,1,0}
+main	0x02092824	data_02092824	sVsDigitGlyphs	twin of sDigitGlyphs
+main	0x02092830	data_02092830	MSG_GEN_TEXT_FUNCS_VS	the VS text-code handlers AddNumberVS/AddChoiceVS/AddCharPairVS
+main	0x0209283c	data_0209283c	sVsGlyphRowLowMasks	twin of sGlyphRowLowMasks
+main	0x0209285c	data_0209285c	sVsTextColorMasks	twin of sTextColorMasks, indexed by the box style
+main	0x0209287c	data_0209287c	sVsGlyphRowHighMasks	twin of sGlyphRowHighMasks
+main	0x0208a0e0	gLocalPlayerCount	gMatchPlayerCount	the player count of the next match (SetNumPlayers, 4 from dScEntry_c::EnterMatchLoading); dScStage_c::InitResources copies it into gNumPlayers
+main	0x0208f274	data_0208f274	gLinkedPlayerCount	LinkSettings/Session: the player count Link_RunFrame copies from Link_GetPresentPlayerCount each frame
+main	0x02030a6c	func_02030a6c	Link_ReleaseDownloadPlayWait_Veneer	Session: tail-call veneer to Link_ReleaseDownloadPlayWait; dScEntry_c calls it
+itcm	0x01ff98f4	func_01ff98f4	_fls	soft-float compare entry: float a < b (0 when unordered), same convention as _deq
+itcm	0x01ff99a4	func_01ff99a4	_fgr	soft-float compare entry: float a > b (0 when unordered)
+itcm	0x01ff9e2c	func_01ff9e2c	_dls	soft-float compare entry: double a < b (0 when unordered)
+main	0x02018e68	func_02018e68	myFS_ReportFailure	myFS wrappers: records the failing call's name, sleeps the thread while Link_CheckFileResult(0)
+main	0x0209d3c0	data_0209d3c0	gFailedFileCallName	myFS wrappers: the name myFS_ReportFailure records
+main	0x0209cde0	data_0209cde0	gCrashAssertFile	CrashScreen: printed with gCrashAssertLine through "%s:%u", then gCrashAssertMessage
+main	0x0209cdd8	data_0209cdd8	gCrashAssertLine	CrashScreen: the %u of the "%s:%u" line
+main	0x0209cdd4	data_0209cdd4	gCrashAssertMessage	CrashScreen: the text printed under the "%s:%u" line
+main	0x0209d4d4	data_0209d4d4	gBacklightsOffForLid	MainLoop: TurnBacklightsOffForLid ran and RestoreBacklights has not
+main	0x0209d4f4	data_0209d4f4	gSoundAsleepForLid	MainLoop: the lid check put sound to sleep
+main	0x0209d4d8	data_0209d4d8	gTerminateHandlerRan	OS_Terminate: the exception handler already ran once
+main	0x0209d460	data_0209d460	gMainScreenWindows	Display: the main engine's visible-window mask (GX_SetVisibleWnd)
+main	0x0209d458	data_0209d458	gSubScreenWindows	Display: the sub engine's visible-window mask (GXS_SetVisibleWnd)
+main	0x0208a0e4	data_0208a0e4	gLanguageObjGraphics	MultiplayerScreens: per-language LZ16 OBJ graphics, by GetLanguageIndex
+main	0x0208a0f8	data_0208a0f8	gLanguageObjSprites	MultiplayerScreens: per-language OAM templates, by GetLanguageIndex

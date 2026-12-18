@@ -68,7 +68,7 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->m70 = 0;
 }
 
-/* SPLEmitter_Update @ 0x0204a730 (arm9, size 0x6fc)   [mwccarm 2004/b56]
+/* SPLEmitter_Update   [mwccarm 2004/b56]
  * Particle system update: emit, run the per-particle animation and behavior
  * tables, integrate, spawn children and retire expired particles, then the
  * same for the child particles. The child loop's time byte is staged in an int
@@ -521,8 +521,8 @@ void SPLManager_DoDraw(void *self) {
     } while (n != 0);
 }
 
-/* SPLEmitter_Emit @ 0x204a5bc (arm9) -- tail-call veneer to SPLEmitter_EmitParticles (0x204c584).
- * ldr ip, [pc]; bx ip; .word 0x204c584
+/* SPLEmitter_Emit -- tail-call veneer to SPLEmitter_EmitParticles:
+ * ldr ip, [pc]; bx ip; then the target's address.
  *
  * Forwards both of its arguments in r0 and r1. A tail call leaves them alone,
  * so the old (void) spelling matched as well.

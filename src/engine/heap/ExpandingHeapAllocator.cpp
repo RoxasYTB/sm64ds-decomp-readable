@@ -1,6 +1,6 @@
 //cpp
 /* arm9/ExpandingHeapAllocator -- NitroSystem's expanding heap
- * (NNS_FND_expheap.c), .text 0x0204e084..0x0204e964.
+ * (NNS_FND_expheap.c).
  *
  * The bodies follow pret/pokediamond's arm9/lib/libnns NNS_FND_expheap.c,
  * which carries twelve of these twenty functions, and the Sonic Rush

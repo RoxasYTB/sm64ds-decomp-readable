@@ -13,7 +13,7 @@
  * SaveData is NOT polymorphic -- it has no RTTI record and no vtable -- so the
  * key-function rule (runbook section 7) does not apply and its methods can be
  * migrated to real C++ freely. They are all STATIC: the ROM functions take no
- * `this` and read the single save block at 0x0209caa0 directly. SaveData
+ * `this` and read the single save block directly. SaveData
  * carries no data of its own; the record type is FileSaveData, the name the
  * ROM's mangled signatures give it (`EP12FileSaveData`). */
 #ifndef SAVEDATA_H

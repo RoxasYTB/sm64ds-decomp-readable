@@ -16,12 +16,12 @@
 #include "nitro/hw/mmap_global.h"
 #include "nitro/mi/memory.h"
 
-extern "C" void func_02011d5c(int mode);
+extern "C" void Sound_SetOutputEffect(int mode);
 extern "C" void DisplayPowerOnStub(void);
 extern "C" void FrameStartHookStub(void);
 extern "C" void DisplayInitHookStub(void);
-extern void func_0200f4b4(void);
-extern void func_0200f4f4(void);
+extern void ResetMatrixStacks(void);
+extern void Initialise3dGraphicsAndView(void);
 extern void AdvanceTransitionFader(void);
 extern void AdvanceActiveSceneFader(void);
 extern void AdvanceSoftResetFader(void);
@@ -34,9 +34,9 @@ class dFdBrightness_c;
 u8 g3dEnginesPowered = 1;
 
 u8 gSubScreenLayers;
-u8 data_0209d458;
+u8 gSubScreenWindows;
 u8 gMainScreenLayers;
-u8 data_0209d460;
+u8 gMainScreenWindows;
 u8 g3dSwapPending;
 short gBg0HOffset;
 short gBg0VOffset;
@@ -71,13 +71,13 @@ extern "C" void SetSoundMode(int mode) {
     gSoundMode.byte = mode;
     switch (mode) {
     case 0:
-        func_02011d5c(1);
+        Sound_SetOutputEffect(1);
         break;
     case 1:
-        func_02011d5c(2);
+        Sound_SetOutputEffect(2);
         break;
     default:
-        func_02011d5c(0);
+        Sound_SetOutputEffect(0);
         break;
     }
 }
@@ -100,7 +100,7 @@ void InitDisplayEngines(void) {
     gGraphCallback = 0;
     gActiveSceneFader = 0;
     gTransitionFader = 0;
-    func_0200f4f4();
+    Initialise3dGraphicsAndView();
     DisplayInitHookStub();
 }
 
@@ -122,7 +122,7 @@ void BeginFrame(void) {
     }
     OAM::Reset();
     if (Are3dEnginesPowered() != 0) {
-        func_0200f4b4();
+        ResetMatrixStacks();
     }
     FrameStartHookStub();
     AdvanceSoftResetFader();

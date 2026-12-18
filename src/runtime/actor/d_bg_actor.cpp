@@ -8,13 +8,13 @@
  * KillByMegaChar/UpdateKillByMegaChar; IsClsnInRange* toggle the collider by
  * camera distance. Size is asserted in include/dBgActor_c.h (0x320).
  * The TU ends with the collision events a mover sends to the object whose
- * collider it hit (0x020eea84..0x020ef320, first in this file).
+ * collider it hit (first in this file).
  *
  * Written last-to-first: mwccarm emits one .text section per function in
  * reverse source order. Do not reorder.
  *
  * deslop leftovers:
- * - func_ov002_020ee5d0 keeps its ROM label: the mega-knockback model-matrix
+ * - UpdateModelMatrixAboutPivot keeps its ROM label: the mega-knockback model-matrix
  *   helper, called only from UpdateKillByMegaChar. It is a member: the ROM
  *   places it between Kill and UpdateKillByMegaChar.
  * - daPly_c is only forward-declared here, so the closest player's position
@@ -33,7 +33,7 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_trig.h"
 
-/* --- Collision events, 0x020eea84..0x020ef320. ------------------------------
+/* --- Collision events. ------------------------------
  *
  * The character side of a hit on a level object: given the mover's dBgCh_Actr
  * (its mesh collider checker) and the mover, find the actor that owns the
@@ -66,8 +66,8 @@
 extern "C" {
 /* dBgCh_Actr queries (src/engine/collision/d_bg_ch_actr.cpp), not yet
    declared in dBgCh_Actr.h. */
-int func_02035638(dBgCh_Actr *clsn); /* mSphereClsn.flags & 0x10: the ceiling bit */
-void *func_0203564c(void *clsn); /* mSphereClsn.GetUnderResult(): the ceiling hit */
+int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn); /* mSphereClsn.flags & 0x10: the ceiling bit */
+void *dBgCh_Actr_GetUnderResult(void *clsn); /* mSphereClsn.GetUnderResult(): the ceiling hit */
 /* d_a_ply_methods.cpp: sets 0x20 in daPly_c::mStateFlags. */
 void func_ov002_020d8838(daPly_c *player);
 }
@@ -226,7 +226,7 @@ int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dBgPi *hit;
     dActor_c *owner;
-    if (clsn->IsOnWall() || clsn->IsOnGround() || func_02035638(clsn)) {
+    if (clsn->IsOnWall() || clsn->IsOnGround() || dBgCh_Actr_IsOnCeiling(clsn)) {
         hit = clsn->GetSphereResult();
         if (hit->GetClsnID() != -1) {
             owner = dActor_c::FindWithID(hit->GetClsnID());
@@ -241,7 +241,7 @@ int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
 
 int BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (func_02035638(clsn)) {
+    if (dBgCh_Actr_IsOnCeiling(clsn)) {
         dBgPi *hit = clsn->GetSphereResult();
         if (hit->GetClsnID() != -1) {
             dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
@@ -269,8 +269,8 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
     if (!IsActorID(player, 0xbf))
         return 0;
 
-    if (func_02035638(clsn)) {
-        dBgPi hit(*(const dBgPi *)func_0203564c(clsn));
+    if (dBgCh_Actr_IsOnCeiling(clsn)) {
+        dBgPi hit(*(const dBgPi *)dBgCh_Actr_GetUnderResult(clsn));
         if (hit.GetClsnID() != -1) {
             owner = dActor_c::FindWithID(hit.GetClsnID());
             if (owner != 0 && IsActorID(owner, 0x3a)) {
@@ -430,13 +430,13 @@ int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, f
     UpdatePos(0);
     if (DecIfAbove0_Byte(&mMegaKnockbackTimer) == 0)
         Kill();
-    func_ov002_020ee5d0(pivotY);
+    UpdateModelMatrixAboutPivot(pivotY);
     return 1;
 }
 
 /* The mega-knockback model matrix: actor position at 1/8 scale, rotated about
  * a pivot pivotY above it (translate up, rotate, translate back). */
-void dBgActor_c::func_ov002_020ee5d0(int pivotY) {
+void dBgActor_c::UpdateModelMatrixAboutPivot(int pivotY) {
     Vector3 modelPos;
     Vec3_Asr(&modelPos, &mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, modelPos.x, modelPos.y, modelPos.z);

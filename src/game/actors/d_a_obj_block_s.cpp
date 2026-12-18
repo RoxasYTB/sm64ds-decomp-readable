@@ -43,7 +43,7 @@
  *   they are written as numbers and described by what reading them does.
  * Leftover: sound banks 0x41 / 0x51, the PlayLong id 0x93 and the particle ids
  *   0xe / 0x13a / 0x13b have no names in the tree.
- * Leftover: what func_02035638 tests beyond being a sibling of IsOnWall, what
+ * Leftover: what dBgCh_Actr_IsOnCeiling tests beyond being a sibling of IsOnWall, what
  *   NotifyWallAttacked1 computes, the result of
  *   Slope_GetSlideLossFactor (daPly_c.h names it a slide loss factor; the value
  *   is discarded here), the extra arguments of Math_Function_0203b14c and
@@ -574,15 +574,15 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Returns 1 when func_02035638 (a hit test on the crate's dBgCh_Actr, a
+/* Returns 1 when dBgCh_Actr_IsOnCeiling (a hit test on the crate's dBgCh_Actr, a
  * sibling of IsOnWall) holds and the actor owning the collision it reports is
  * a DOSUN, DONKAKU, DONGURU, BATAN or ONIMASU; STATE_IDLE kills the crate
- * on it. Which surface func_02035638 tests is not recovered here. */
+ * on it. Which surface dBgCh_Actr_IsOnCeiling tests is not recovered here. */
 int daObjBlockS_c::func_ov098_02138bfc()
 {
     dBgPi *r;
     dActor_c *a;
-    if (!func_02035638(&mWithMeshClsn))
+    if (!dBgCh_Actr_IsOnCeiling(&mWithMeshClsn))
         return 0;
     r = mWithMeshClsn.GetSphereResult();
     if (r->GetClsnID() == -1)
@@ -838,7 +838,7 @@ void daObjBlockS_c::HandleWallHit() {
  * 0 and is above 10 units (0xa000) the sliding-dust particle and the slide
  * sound (mSlideSoundHandle) run (the extra compare of mClsnYOffsetTarget
  * with 0xa0 is true for every value this file stores there). Finally mAngle.x / mAngle.z ease (a quarter of the
- * difference, at most 0x1000 per call) toward the angles func_02010844 gives
+ * difference, at most 0x1000 per call) toward the angles GetPitchAlongHeading gives
  * for the floor normal, the crate's yaw and the yaw minus a quarter turn. */
 int daObjBlockS_c::UpdateFloorContact() {
     dBgPi *fr;
@@ -943,8 +943,8 @@ int daObjBlockS_c::UpdateFloorContact() {
     }
 
     {
-        s16 r5 = func_02010844(&mFloorNormal, mAngle.y);
-        s16 r4 = func_02010844(&mFloorNormal, (s16)(mAngle.y - 0x4000));
+        s16 r5 = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
+        s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - 0x4000));
         UpdateAngle(mAngle.x, r5, 4, 0x1000);
         UpdateAngle(mAngle.z, r4, 4, 0x1000);
     }

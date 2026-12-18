@@ -8,7 +8,7 @@
  * contradicted by the ROM and are corrected below (mPosX was lineEnd.z, mPosY was
  * clsnDist); 0x50 is newly named. Widths are unchanged -- the three s32 at
  * 0x54..0x5c became one Vector3 covering the same twelve bytes, and the struct
- * still spans 0x68. Byte-gated: _ZN9dBgCh_LinD1Ev (0x02037764) still MATCHes.
+ * still spans 0x68. Byte-gated: _ZN9dBgCh_LinD1Ev still MATCHes.
  * The class family this belongs to is written up in
  * notes/collision-query-classes.md.
  *
@@ -58,7 +58,7 @@ struct dBgCh_Lin : dBgCh, dBgPi, dM3dGLin {
               relies on this, transforming 0x38 and 0x54 as the two endpoints.
 
          OUT  on a hit, SetClsnPos copies the winning position in over the
-              end point. dBgCh_Lin::GetClsnPos (0x020375d0) reads it back and
+              end point. dBgCh_Lin::GetClsnPos reads it back and
               calls it clsnPos, which is correct AFTER a hit and wrong before.
 
        So both names are right at different times. Keep `lineEnd', which is the

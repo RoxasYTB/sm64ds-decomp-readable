@@ -682,7 +682,7 @@ int daHolhei_c::ClassifyObstruction() {
     if (mMeshClsn.IsOnGround()) {
         dBgPi *floor = mMeshClsn.GetFloorResult();
         floor->surface.CopyNormalTo(v);
-        slope = func_02010844(&v, mAngle.y);
+        slope = GetPitchAlongHeading(&v, mAngle.y);
     }
     if (mMeshClsn.IsOnWall())
         return 1;

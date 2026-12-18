@@ -7,10 +7,10 @@
 
 extern u32 gSPLRandomState;
 
-/* The default projection for a tracked particle (func_0204dab4): the
+/* The default projection for a tracked particle (Particle_UpdateTracking): the
    screen x and y are the position's whole parts, y negated, and the
    weight is 0xfff. */
-void func_0204dcc0(int *src, short *o1, short *o2, int *o3) {
+void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3) {
     *o1 = (short)(src[0] >> 12);
     *o2 = (short)((-src[1]) >> 12);
     *o3 = 0xfff;
@@ -18,8 +18,8 @@ void func_0204dcc0(int *src, short *o1, short *o2, int *o3) {
 
 /* Clear one 0xc-byte particle tracking record (dPa_c's
  * edStarKiraCallback_c::trackingRecords, and the ov007 sprite list).
- * func_0204dab4 fills them: it binds a record to a particle, has the
- * projection callback (func_0204dcc0 by default) write the screen x / y,
+ * Particle_UpdateTracking fills them: it binds a record to a particle, has the
+ * projection callback (ParticleTrack_DefaultProjection by default) write the screen x / y,
  * stores the callback's weight scaled by the particle's remaining life in
  * fade, keeps the caller's mask in flags bits 0-1 and marks bit 2 for a
  * record it updated this frame. */
@@ -32,7 +32,7 @@ typedef struct ParticleTrack {
     void *particle; /* 0x08 */
 } ParticleTrack;
 
-void func_0204dc84(char *self) {
+void ParticleTrack_Clear(char *self) {
     ParticleTrack *rec = (ParticleTrack *)self;
     rec->flags &= ~3;
     rec->flags &= ~4;
@@ -66,9 +66,9 @@ struct TrackingRecord {
 typedef char ParticleElement_size_must_be_0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
 typedef char TrackingRecord_size_must_be_0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
-extern void func_0204dcc0(int *src, short *o1, short *o2, int *o3);
+extern void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3);
 
-void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask, void *cb) {
+void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask, void *cb) {
     int sp[4];
     int i;
     int j;
@@ -80,7 +80,7 @@ void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
     void (*fn)(int *, short *, short *, int *);
 
     if (cb == 0)
-        fn = func_0204dcc0;
+        fn = ParticleTrack_DefaultProjection;
     else
         fn = (void (*)(int *, short *, short *, int *))cb;
 

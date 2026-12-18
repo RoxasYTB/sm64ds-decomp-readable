@@ -28,7 +28,7 @@
 // leftovers: the DSMT_* helper and hook names are coined from their bodies
 // and from the Ov007MenuHooks fields (src/ui/menus/dsmt_menu_main.cpp); the
 // ROM keeps no names for them. They keep C linkage because the menu reaches
-// the six hooks through a function-pointer table. data_0209b340 is the
+// the six hooks through a function-pointer table. gDsmtBootArgs is the
 // Ov007BootArgs table (Ov007Settings.h); this TU is its only reader. The
 // dispatcher reads the save block's active-file byte
 // (SaveBlock::activeFile). The overlay operands
@@ -89,7 +89,7 @@ int IsStarCollected(int course, int star);
 void StartMinigameMenu(u8 returnToRecRoom);
 
 /* The download-play table, and the menu hooks InitResources hands it with. */
-extern Ov007BootArgs data_0209b340;
+extern Ov007BootArgs gDsmtBootArgs;
 extern Ov007MenuHooks data_ov007_02103290;
 
 /* Factory: the registry's spawn entry point. */
@@ -141,43 +141,43 @@ u8 DSMT_MenuCallback(s32 command) {
         TurnBacklightOff();
     } else if (command == 8) {
         SaveData::EraseSaveFile(0, (char *)DSMT_GetFileBuffer(0));
-        func_02013c84(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
+        CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
     } else if (command == 9) {
         SaveData::EraseSaveFile(1, (char *)DSMT_GetFileBuffer(1));
-        func_02013c84(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
+        CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == 10) {
         SaveData::EraseSaveFile(2, (char *)DSMT_GetFileBuffer(2));
-        func_02013c84(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
+        CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
     } else if (command == 11) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(0);
-        if (func_02013c84(0, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
+        if (CopyFileSaveData(0, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
             failed = 1;
-        func_02013c84(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
+        CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == 12) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(0);
-        if (func_02013c84(0, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
+        if (CopyFileSaveData(0, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
             failed = 1;
-        func_02013c84(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
+        CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
     } else if (command == 13) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(1);
-        if (func_02013c84(1, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
+        if (CopyFileSaveData(1, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
             failed = 1;
-        func_02013c84(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
+        CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
     } else if (command == 14) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(1);
-        if (func_02013c84(1, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
+        if (CopyFileSaveData(1, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
             failed = 1;
-        func_02013c84(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
+        CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
     } else if (command == 15) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(2);
-        if (func_02013c84(2, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
+        if (CopyFileSaveData(2, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
             failed = 1;
-        func_02013c84(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
+        CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
     } else if (command == 16) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(2);
-        if (func_02013c84(2, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
+        if (CopyFileSaveData(2, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
             failed = 1;
-        func_02013c84(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
+        CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == 17) {
         DSMT_SetPendingMusic(0x37, 8);
     } else if (command == 18) {
@@ -189,7 +189,7 @@ u8 DSMT_MenuCallback(s32 command) {
         for (saveSlot = 0; (s32)saveSlot < 3; saveSlot++, files++) {
             if (SaveData::ReadFileData(saveSlot, files) == 0)
                 failed = 1;
-            func_02013c84(saveSlot, files, -1, &gSaveBlock.file);
+            CopyFileSaveData(saveSlot, files, -1, &gSaveBlock.file);
             DSMT_UpdateBootArgs(saveSlot);
         }
     } else if (command == 21) {
@@ -214,7 +214,7 @@ u8 DSMT_MenuCallback(s32 command) {
 /* InitResources (key function): engines on, graph callback registered, session seeded. */
 s32 dScDSMT_c::InitResources() {
     if (gSoftResetPending != 0)
-        data_0209b340.status = 1;
+        gDsmtBootArgs.status = 1;
 
     ClearSoftReset();
     UnloadArchives();
@@ -224,7 +224,7 @@ s32 dScDSMT_c::InitResources() {
     if (gOverlayGapHeap != 0)
         DestroyOverlayGapHeap();
 
-    data_0209b340.messages = (void *)gMessageBankBase;
+    gDsmtBootArgs.messages = (void *)gMessageBankBase;
     GX_SetPower(GX_POWER_ALL);
     GX_DispOn();
     GXS_DispOn();
@@ -235,7 +235,7 @@ s32 dScDSMT_c::InitResources() {
     gFrameStep = 1;
     GX::DisableAllBanks();
     data_ov007_02103260 = -1;
-    data_ov007_02103290.StartMenu(&data_0209b340);
+    data_ov007_02103290.StartMenu(&gDsmtBootArgs);
     Menu_Update(0, 0, 0, 0, 0);
     Sound::LoadInitialGroup(2);
     return 1;
@@ -245,8 +245,8 @@ s32 dScDSMT_c::InitResources() {
 s32 dScDSMT_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
-    data_0209b340.bootFlags = Menu_Shutdown();
-    data_0209b340.status = 2;
+    gDsmtBootArgs.bootFlags = Menu_Shutdown();
+    gDsmtBootArgs.status = 2;
     Sound::UnsetPlayerVoiceGroup();
     ::operator delete[](data_0209b33c);
     data_0209b33c = 0;
@@ -263,9 +263,9 @@ s32 dScDSMT_c::Behavior() {
     }
 
     {
-        TPData *tp = func_0203dabc(GetLocalPlayerId());
+        TPData *tp = Link_GetPlayerTouch(GetLocalPlayerId());
         result = Menu_Update(tp->x, tp->y, tp->touch, tp->validity,
-                                     func_0203dae4(GetLocalPlayerId()));
+                                     Link_GetPlayerKeys(GetLocalPlayerId()));
     }
 
     if ((unsigned int)(result - 3) <= 2) {
@@ -275,7 +275,7 @@ s32 dScDSMT_c::Behavior() {
         } else if (result == 5) {
             saveSlot = 2;
         }
-        func_02013c84(saveSlot, data_0209b33c + saveSlot, -1, &gSaveBlock.file);
+        CopyFileSaveData(saveSlot, data_0209b33c + saveSlot, -1, &gSaveBlock.file);
         StartFile(1, 0);
     } else if (result == 6) {
         if (gOverlayGapHeap == 0) {
@@ -316,14 +316,14 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
     int course;
 
     if (GetSoundMode() == 0) {
-        data_0209b340.soundModeItem = 1;
+        gDsmtBootArgs.soundModeItem = 1;
     } else if (GetSoundMode() == 1) {
-        data_0209b340.soundModeItem = 2;
+        gDsmtBootArgs.soundModeItem = 2;
     } else if (GetSoundMode() == 2) {
-        data_0209b340.soundModeItem = 0;
+        gDsmtBootArgs.soundModeItem = 0;
     }
 
-    data_0209b340.backlightOn = gBacklightEnabled;
+    gDsmtBootArgs.backlightOn = gBacklightEnabled;
     data_0209b34b[saveSlot] = (gSaveBlock.file.flags1 & 1) != 0;
 
     highestUnlockedPlusOne = 3;
@@ -336,10 +336,10 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
     } while (character >= 0);
     data_0209b34e[saveSlot] = highestUnlockedPlusOne;
     for (course = 0; course < 0xf; course++) {
-        data_0209b340.firstStar[saveSlot][course] = IsStarCollected(course, 0) != 0;
-        data_0209b340.otherStars[saveSlot][course] =
-            CountStarsCollectedInLevelToDisplay(course) - data_0209b340.firstStar[saveSlot][course];
-        data_0209b340.coinRecords[saveSlot][course] = SaveData::GetCoinRecord(course);
+        gDsmtBootArgs.firstStar[saveSlot][course] = IsStarCollected(course, 0) != 0;
+        gDsmtBootArgs.otherStars[saveSlot][course] =
+            CountStarsCollectedInLevelToDisplay(course) - gDsmtBootArgs.firstStar[saveSlot][course];
+        gDsmtBootArgs.coinRecords[saveSlot][course] = SaveData::GetCoinRecord(course);
     }
 
     data_0209b3d8[saveSlot] = CountStarsCollectedInLevelToDisplay(0x1d);

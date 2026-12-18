@@ -41,7 +41,7 @@ extern signed char gCurrentAreaId;
 extern Fog *sEndlessStairsFog;
 extern u8 gLocalPlayerId;
 extern daPly_c *gPlayers[];
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern dCamera_c *gCamera;
 
 u8 NumStars(void);
@@ -96,7 +96,7 @@ int daMugenBGM_c::Behavior() {
     Vector3 rotated;
 
     Vec3_Sub(&diff, &gPlayers[gLocalPlayerId]->mPos, &mPos);
-    Vec3_RotateYAndTranslate(&rotated, &data_020a0ebc, mAngle.y, &diff);
+    Vec3_RotateYAndTranslate(&rotated, &gZeroVector3, mAngle.y, &diff);
 
     if (param1 == 1) {
         int z = rotated.z;

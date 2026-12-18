@@ -5,7 +5,7 @@
 
 /* The particle resource file's header, as far as its readers use it.
  * dPa_c::Initialise (Particle.cpp) checks the first four
- * bytes against the data_0208f668 magic to tell a raw file from an
+ * bytes against the sLz77Magic magic to tell a raw file from an
  * LZ-compressed one. SPLManager_LoadResources (Particle_Manager.cpp) reads the
  * counts; its definition records start right after this header and the
  * texture records follow them.

@@ -10,7 +10,7 @@
     "TOP EDGE: Message2.cpp ends where Message::SetTextGlobals begins at 0x0201cb2c. BOTTOM EDGE: Message::LoadText ends at 0x0201fec8, where func_0201fec8.cpp begins. SetTextGlobals, LoadFont and LoadText are no longer edge neighbours: they are members of this TU.",
     "CLASS-LOCAL COMPLETE: the run is every Message::* display entry point plus the message-window helpers they call (star-entry table walk, tile fill, BG clear), ending at the shared state reset ResetGlobals's consumers. DisplayText/Display self-calls resolve inside the TU.",
     "UPPER EXTENSION (0x0201cb7c..0x0201ce10): Message::DisplayBootConfirmText is a display entry of the same shape as DisplaySaveStatusText, which follows it. It clears the BG0 message planes and draws two lines through DrawCenteredLines and Message_DrawCenteredLine, both members of this run, after the ResetGlobals reset. dScStage_c::UpdateMessage drives the window from the stage's frame: Message::UpdateWindow/Update, and Message::DisplaySaving for the 0x295 save prompt. It sits in the gap between the two Message runs and has no other home.",
-    ".bss EDGES: 0x0209d64c..0x0209e64c is one size-sorted run. mwcc places a TU's .bss objects in ascending size (notes/mwccarm-codegen.md 6dg), and the run climbs without a drop: 34 u8 (0x0209d64c..0x0209d6d0), four 16-bit words (0x0209d6d4..0x0209d6e0), the u8[4] choice table gMsgChoicePositions, ten words and pointers (0x0209d6e8..0x0209d70c), u8[0x3c] (0x0209d710) and the 0xf00-byte buffer gMsgGlyphBuffer. BOTTOM: the 0x94-byte object at 0x0209d5b8 (read by AsyncJob_IsDone/func_0201a244) drops to the u8 at 0x0209d64c. TOP: 0x0209e64c is a u8 again (read by func_020197b8, func_0201fec8, func_0201ffcc, Session_EndOnError), the next TU's.",
+    ".bss EDGES: 0x0209d64c..0x0209e64c is one size-sorted run. mwcc places a TU's .bss objects in ascending size (notes/mwccarm-codegen.md 6dg), and the run climbs without a drop: 34 u8 (0x0209d64c..0x0209d6d0), four 16-bit words (0x0209d6d4..0x0209d6e0), the u8[4] choice table gMsgChoicePositions, ten words and pointers (0x0209d6e8..0x0209d70c), u8[0x3c] (0x0209d710) and the 0xf00-byte buffer gMsgGlyphBuffer. BOTTOM: the 0x94-byte object at 0x0209d5b8 (read by AsyncJob_IsDone/func_0201a244) drops to the u8 at 0x0209d64c. TOP: 0x0209e64c is a u8 again (read by func_020197b8, func_0201fec8, Link_RunFrame, Session_EndOnError), the next TU's.",
     "ONE ORIGINAL TU, FIVE TREE FILES: every arm9 .text reference into the run (config/arm9/relocs.txt) comes from 0x0201ab04..0x0201fec8, which the tree tiles with src/Message2.cpp, src/ui/messages/_ZN7Message14SetTextGlobalsEv.cpp, this file, src/LoadFont.cpp and src/ui/messages/_ZN7Message8LoadTextEv.cpp; the only other references are the stage (dScStage_c methods, KuppaScript) and overlays. A linker never interleaves two TUs' .bss, and data_0209d6e8/data_0209d6ec, written only by Message::SetTextGlobals, sit between data_0209d6e4 (Message2.cpp) and data_0209d6f0 (both message files) with no size drop at either side, so SetTextGlobals shares the original TU; LoadFont (gLoadedFontKind, gMsgFontWorkBuffer) and LoadText (data_0209d6fc) do too. The VS twin corroborates it: Message3.cpp, one tree TU, holds SetTextGlobalsVS, LoadFont3D and LoadTextVS beside the twins of Message2.cpp's functions, and its own .bss likewise ends in a u8[0x3c] (0x0209fd20) followed by a glyph buffer (0x0209fd5c), both referenced only from Message3.cpp. The whole run is claimed here, in the largest fragment, because the tree has not merged the five files."
   ],
   "sections": [
@@ -303,7 +303,7 @@
       "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, Message::OpenDemoMessage, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d65c",
+      "symbol": "gMsgLineIndent",
       "address": "0x0209d65c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -324,7 +324,7 @@
       "evidence": "u8. Referenced by Message::EndTalk, Message::PrepareTalk, ShouldLowerMusic. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d668",
+      "symbol": "gMsgDrawOnSubBg0",
       "address": "0x0209d668",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -345,14 +345,14 @@
       "evidence": "u8. Referenced by Message::Update, Message::UpdateWindow, dScStage_c::UpdateMessage, ResetGlobals. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d674",
+      "symbol": "gMsgBg2NextTile",
       "address": "0x0209d674",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by LoadControllerModeText, Message::DisplayControllerModeText, Message::DisplaySaveStatusText, Message_DrawLineBG2, Message::DrawGlyphRun, DisplayGameOverText. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d678",
+      "symbol": "gMsgPenXInTile",
       "address": "0x0209d678",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -394,14 +394,14 @@
       "evidence": "u8. Referenced by Message::AddChoice, Message::LayoutLine, Message::Update, ResetGlobals. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d690",
+      "symbol": "gMsgDrawingCredits",
       "address": "0x0209d690",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by DrawLine, ResetGlobals, DisplayCreditText. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d694",
+      "symbol": "gMsgChoiceMode",
       "address": "0x0209d694",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -415,14 +415,14 @@
       "evidence": "u8. Referenced by LoadFont, Message::AddChar, Message::UpdateWindow, ScrollText, DrawLine, OpenMessage. Global: also referenced from LoadFont.cpp, Message2.cpp."
     },
     {
-      "symbol": "data_0209d69c",
+      "symbol": "gMsgPageScrolls",
       "address": "0x0209d69c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::LayoutLine, Message::Update, ResetGlobals. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6a0",
+      "symbol": "gMsgScrollStep",
       "address": "0x0209d6a0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -436,49 +436,49 @@
       "evidence": "u8. Referenced by Message::AddChar, Message::LayoutLine, ScrollText, DrawLine, MeasureLine, DrawCourseTitle. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6a8",
+      "symbol": "gMsgLineTiles",
       "address": "0x0209d6a8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by LoadControllerModeText, Message::Display, Message::DisplayControllerModeText, Message::DisplayCourseNameForStarSelect, Message::DisplayDontSaveText, Message::DisplayOptionsMenuText, Message::DisplayPauseText, Message::DisplaySaveMenuText and 18 more. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6ac",
+      "symbol": "gMsgStateAfterOpen",
       "address": "0x0209d6ac",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::UpdateWindow, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6b0",
+      "symbol": "gMsgLineWidth",
       "address": "0x0209d6b0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by LoadControllerModeText, Message::AddChar, Message::AddChoice, Message::DisplayCourseNameForStarSelect, Message::DisplayStarNameForStarSelect, Message::DisplayText, Message::LayoutLine, Message::Update and 7 more. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6b4",
+      "symbol": "gMsgLineIndex",
       "address": "0x0209d6b4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::AddChoice, Message::LayoutLine, Message::Update, ResetGlobals. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6b8",
+      "symbol": "gMsgAppendToLine",
       "address": "0x0209d6b8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::LayoutLine, DrawCourseTitle, ResetGlobals. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6bc",
+      "symbol": "gMsgState",
       "address": "0x0209d6bc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::DisplaySaving, Message::LayoutLine, Message::Update, Message::UpdateWindow, daC_Jugem_c::StateTalkMain, daMip_c::StateCaughtMain, daObjTatefuda_c::Talk, daRedBombhei_c::UpdateTalk and 6 more. Global: also referenced from Message2.cpp, ov002, ov084, ov085."
     },
     {
-      "symbol": "data_0209d6c0",
+      "symbol": "gMsgDrawnLines",
       "address": "0x0209d6c0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -520,21 +520,21 @@
       "evidence": "s16. Referenced by LoadControllerModeText, LoadFont, Message::Display, Message::DisplayControllerModeText, Message::DisplayCourseNameForStarSelect, Message::DisplayDontSaveText, Message::DisplayLevelClearText, Message::DisplayOptionsMenuText and 19 more. Global: also referenced from LoadFont.cpp, ov084."
     },
     {
-      "symbol": "data_0209d6d8",
+      "symbol": "gMsgChoiceTouchAnchorY",
       "address": "0x0209d6d8",
       "size": "0x2",
       "binding": "STB_GLOBAL",
       "evidence": "s16. Referenced by Message::Update. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6dc",
+      "symbol": "gMsgChoiceTouchDragY",
       "address": "0x0209d6dc",
       "size": "0x2",
       "binding": "STB_GLOBAL",
       "evidence": "s16. Referenced by Message::Update. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6e0",
+      "symbol": "gMsgCreditLineTile",
       "address": "0x0209d6e0",
       "size": "0x2",
       "binding": "STB_GLOBAL",
@@ -590,7 +590,7 @@
       "evidence": "int. Referenced by Message::DisplayCourseNameForStarSelect, Message::DisplaySaving, Message::DisplayStarNameForStarSelect, Message::DisplayText, Message::LoadText, Message::SetTextGlobals, Message_DrawCenteredLine, Message_DrawLineBG2 and 6 more. Global: also referenced from _ZN7Message14SetTextGlobalsEv.cpp, _ZN7Message8LoadTextEv.cpp, ov007."
     },
     {
-      "symbol": "data_0209d700",
+      "symbol": "gMsgTextCodeIndex",
       "address": "0x0209d700",
       "size": "0x4",
       "binding": "STB_GLOBAL",

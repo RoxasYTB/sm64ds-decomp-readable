@@ -14,9 +14,9 @@
  * the allocator -- and listed its V* methods as ordinary non-virtual members.
  * Both halves were wrong, and the ROM is unambiguous on each:
  *
- *   - The RTTI record at 0x02099cf8 is kind `si' (single inheritance) with its
- *     base pointing at 0x02099ce4, which is Heap.
- *   - The vtable at 0x02099d48 is a full sixteen slots that shadow Heap's
+ *   - The RTTI record is kind `si' (single inheritance) with its
+ *     base pointing, which is Heap.
+ *   - The vtable is a full sixteen slots that shadow Heap's
  *     sixteen one for one: D1, D0, then the fourteen V* in Heap's slot order.
  *     Heap's own slots 2..15 are null, so Heap is abstract and these are its
  *     implementations, not incidental methods that happen to share names.
@@ -43,8 +43,8 @@
  *
  *   VAllocate  was (u32, u32) -- the symbol then read ...SolidHeap9VAllocateEjj.
  *              Slot 3 is shared with ExpandingHeap's VAllocate (u32, int), so they
- *              could not both be right. NNS_FndAllocFromFrmHeapEx
- *              (0x0204eb70), which this override tail-calls with r1/r2
+ *              could not both be right. NNS_FndAllocFromFrmHeapEx,
+ *              which this override tail-calls with r1/r2
  *              untouched, does `cmp r2,#0' then `blt' -- a SIGNED branch -- and
  *              negates with `rsb' to allocate backwards. A u32 alignment would
  *              compile to bcc/blo and make that path unreachable. The parameter

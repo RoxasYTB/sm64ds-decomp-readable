@@ -92,7 +92,7 @@ extern TexSeqFile *const data_ov034_0211384c[];
 extern AnimFile *const data_ov034_02113874[];
 extern unsigned char data_ov034_0211433c[];
 extern const s32 data_ov034_021138d8[];
-extern int func_020092c4(void *arg0, void *out, void *target);
+extern int Camera_EaseOutToward(void *arg0, void *out, void *target);
 extern const u32 data_ov034_02113828[];
 extern dCamera_c *gCamera;
 }
@@ -913,8 +913,8 @@ int daHanachan_c::Behavior() {
         MTX_MultVec43(&camB, &gScratchMtx, &scratch);
         Vec3_Add(&t1, &mPos, &scratch);
         camB = t1;
-        func_020092c4(cam, &cam->lookAt, &camA);
-        func_020092c4(cam, &cam->pos, &camB);
+        Camera_EaseOutToward(cam, &cam->lookAt, &camA);
+        Camera_EaseOutToward(cam, &cam->pos, &camB);
     }
 
     return 1;

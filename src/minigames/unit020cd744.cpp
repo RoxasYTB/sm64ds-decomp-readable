@@ -186,7 +186,7 @@ int sTrmpLineStrongPitchMid = 0x118;
 int sTrmpLinePushStrongPitchEnd = 0xfffffeca;
 int sTrmpLinePushWeakPitchMid = 0x118;
 int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
 extern Quaternion data_02092768; /* identity */
 extern int gGlobalTimer;
@@ -457,7 +457,7 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     position = jumper->GetPos();
     velocity = jumper->GetVelocity();
 
-    pushSum = data_020a0ebc;
+    pushSum = gZeroVector3;
     Vec3_Sub(&relativePosition, position, &mPos);
     positiveEndOffset = relativePosition;
     negativeEndOffset = relativePosition;
@@ -756,9 +756,9 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mModel = &mRingC;
         break;
     }
-    mScale.x = data_020a0ebc.x;
-    mScale.y = data_020a0ebc.y;
-    mScale.z = data_020a0ebc.z;
+    mScale.x = gZeroVector3.x;
+    mScale.y = gZeroVector3.y;
+    mScale.z = gZeroVector3.z;
     mAppearScale = 0;
     mUnusedInit = 0x5a;
     StartAppear();
@@ -1655,7 +1655,7 @@ void TrmpLine::ClearAll(u32) {
 
 void TrmpLine::LoadTextures() {
     sTrmpLineTexAddr = (void *)dExtSimpleModel_c::LoadTextureToVram(sTrmpLineTex, 0x400);
-    sTrmpLinePlttAddr = (void *)func_02045a50(sTrmpLinePltt, 0x20);
+    sTrmpLinePlttAddr = (void *)Vram_AllocPaletteFromEnd(sTrmpLinePltt, 0x20);
 }
 
 /* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */

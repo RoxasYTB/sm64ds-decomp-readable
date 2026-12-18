@@ -31,7 +31,7 @@ extern "C" void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, in
         if (rec->materialId == 0xffff)
             OS_Terminate();
         mat = &((struct MaterialState *)model->materials)[rec->materialId];
-        model->func_02045e44(1, rec->materialId);
+        model->SetMaterialTexCoordGen(1, rec->materialId);
         if (rec->scaleS.numKeys == 1)
             mat->texScaleS = file->keyScales[rec->scaleS.firstKey];
         else

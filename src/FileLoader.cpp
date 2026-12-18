@@ -29,17 +29,17 @@ struct OverlaySlot {
     int id, start, size;
 };
 
-extern int func_0203d7b8(void);
+extern int Link_HasFileReadFailed(void);
 extern int myFS_OpenFileFast(FSFile *p_file, FSFileID id);
 extern int myFS_OpenFile(FSFile *p_file, const char *path);
 extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
 extern int myFS_ConvertPathToFileID(FSFileID *p_file_id, const char *path);
 extern unsigned GetLZDecompressedSize(const void *p);
 extern void DecompressLZ16(void *src, void *dst);
-extern int func_0204eda4(FSFile *file, struct S82 *archive, unsigned int index);
-extern unsigned char *func_0204ede8(struct S82 *archive, unsigned int i);
-extern int func_0204ee10(struct S82 *archive);
-extern int func_0204ee40(struct S82 *archive, char *name, char *narc);
+extern int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, unsigned int index);
+extern unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *archive, unsigned int i);
+extern int NNS_FndUnmountArchive(struct S82 *archive);
+extern int NNS_FndMountArchive(struct S82 *archive, char *name, char *narc);
 extern s32 GetOwnerLanguage(void);
 extern int sLZ77Tag[];
 
@@ -56,7 +56,7 @@ int gAssetHandleCount;
 FSArchive *gLastPathArchive;
 unsigned short *gAssetHandleTable;
 unsigned int gLastUsedFileID;
-void *data_0209d3c0;
+void *gFailedFileCallName;
 struct OverlaySlot gLoadedOverlays[12] = {0};
 
 /* Allocate a zeroed asset handle table of n u16 file ids. Coined name. */
@@ -95,7 +95,7 @@ int ConvertPathToFileID(const char *path) {
 
 /* LoadArchive's loader: read the .narc at path whole into one heap block,
    after the head (the FSArchive and the NARC, FATB and FIMG pointers), and
-   mount it there under name (func_0204ee40). Returns the block, or 0
+   mount it there under name (NNS_FndMountArchive). Returns the block, or 0
    (freeing it) if the read or the mount fails. */
 enum { ARCHIVE_HEAD_SIZE = 0x60 };
 struct S82 *MountArchiveFromPath(char *name, char *path, void *heap) {
@@ -112,7 +112,7 @@ struct S82 *MountArchiveFromPath(char *name, char *path, void *heap) {
     ptr = (struct S82 *)((mHeap::Heap_t *)heap)->_Allocate(aligned + ARCHIVE_HEAD_SIZE, -0x10);
     p60 = (char *)ptr + ARCHIVE_HEAD_SIZE;
     DC_FlushRange(p60, aligned);
-    if (myFS_ReadFile(&file, p60, diff) == diff && func_0204ee40(ptr, name, p60)) {
+    if (myFS_ReadFile(&file, p60, diff) == diff && NNS_FndMountArchive(ptr, name, p60)) {
         result = ptr;
     } else {
         ((mHeap::Heap_t *)heap)->_Deallocate(ptr);
@@ -123,7 +123,7 @@ struct S82 *MountArchiveFromPath(char *name, char *path, void *heap) {
 
 /* Unmount the archive and give its block back to heap. */
 void UnmountArchive(struct S82 *archive, void *heap) {
-    func_0204ee10(archive);
+    NNS_FndUnmountArchive(archive);
     ((mHeap::Heap_t *)heap)->_Deallocate(archive);
 }
 
@@ -200,7 +200,7 @@ void UnloadAutoMountedArchive(void) {
 }
 
 /* The address of archived file val's bytes inside its mounted archive
-   (func_0204ede8), mounting the archive first if needed. 0 for a FAT id
+   (NNS_FndGetArchiveFileByIndex), mounting the archive first if needed. 0 for a FAT id
    (below 0x8000), which has no in-memory copy. */
 unsigned char *GetArchivedFileData(unsigned int val) {
     unsigned int i;
@@ -218,7 +218,7 @@ unsigned char *GetArchivedFileData(unsigned int val) {
                     return 0;
                 }
             }
-            return func_0204ede8(e->archive, val - e->firstFileId);
+            return NNS_FndGetArchiveFileByIndex(e->archive, val - e->firstFileId);
         }
         e++;
     }
@@ -252,7 +252,7 @@ int OpenGameFile(FSFile *file, unsigned int id) {
                         return 0;
                     }
                 }
-                result = func_0204eda4(file, e->archive, id - e->firstFileId);
+                result = NNS_FndOpenArchiveFileByIndex(file, e->archive, id - e->firstFileId);
                 break;
             }
             i++;
@@ -318,7 +318,7 @@ int ReadFileByID(FSFileID fileId, void *dst, int size) {
 }
 
 /* Read up to size bytes of the ROM file at path into dst (ReadFileByID).
-   func_0203ad84 reads "/BUILDTIME" this way. */
+   LoadBuildTimeString reads "/BUILDTIME" this way. */
 void ReadFileByPath(const char *path, void *dst, int size) {
     FSFileID fileId;
     myFS_ConvertPathToFileID(&fileId, path);
@@ -461,7 +461,7 @@ void LoadOverlay(int id) {
     struct OverlaySlot *r;
     u32 end;
     myFS_LoadOverlayInfo(&info, MI_PROCESSOR_ARM9, id);
-    if (func_0203d7b8() != 0) {
+    if (Link_HasFileReadFailed() != 0) {
         return;
     }
     pair = FS_GetOverlayFileID(&info);
@@ -485,7 +485,7 @@ void LoadOverlay(int id) {
         slot->size = total;
     }
     FS_LoadOverlay(MI_PROCESSOR_ARM9, id);
-    func_0203d7b8();
+    Link_HasFileReadFailed();
 }
 
 /* Poison an unloaded overlay's RAM (UnloadOverlay): invalidate both caches
@@ -527,13 +527,13 @@ void UnloadOverlay(int id) {
         OS_Terminate();
     FS_UnloadOverlay(MI_PROCESSOR_ARM9, id);
     myFS_LoadOverlayInfo(&info, 0, id);
-    if (func_0203d7b8() != 0)
+    if (Link_HasFileReadFailed() != 0)
         return;
     PoisonOverlayMemory(&info);
 }
 
 /* UnloadOverlay for an overlay that may not be loaded: free its slot, and if
-   it had one, unload ARM9 overlay `key` and, unless func_0203d7b8 says
+   it had one, unload ARM9 overlay `key` and, unless Link_HasFileReadFailed says
    otherwise, poison its RAM (PoisonOverlayMemory). Where UnloadOverlay crashes on
    an overlay with no slot, this returns. */
 void UnloadOverlayIfLoaded(int key) {
@@ -553,7 +553,7 @@ void UnloadOverlayIfLoaded(int key) {
         return;
     FS_UnloadOverlay(MI_PROCESSOR_ARM9, key);
     myFS_LoadOverlayInfo(&info, 0, key);
-    if (func_0203d7b8() != 0)
+    if (Link_HasFileReadFailed() != 0)
         return;
     PoisonOverlayMemory(&info);
 }

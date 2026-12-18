@@ -87,7 +87,7 @@ void SetSoundMode(int mode);
 }
 int RunCameraCommand(dCamera_c *camera, u8 *command, int first, int last);
 #include "Message.h"
-void func_02011c8c();
+void RestoreSoundPlayerLimits();
 void CollectStarInLevel(s8 levelID, s32 starID);
 void DisableSoundPlayersForCredits();
 u8 GetStarCameraSetting(s32 star);
@@ -4588,7 +4588,7 @@ void KuppaScript::End() {
     if (script == sCutsceneIntroPeachLetter) {
         Sound::UnsetPlayerVoiceGroup();
     } else if (script == sCutsceneEndWaving) {
-        func_02011c8c();
+        RestoreSoundPlayerLimits();
         SetSoundMode(GetSoundMode());
     }
 

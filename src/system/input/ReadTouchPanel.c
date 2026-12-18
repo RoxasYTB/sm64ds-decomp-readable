@@ -11,7 +11,7 @@ extern TPData gTouchPoint;
    calibrated into gTouchPoint (TP_GetCalibratedPoint); with no touch at
    all it becomes a release at (0xff, 0xff), and anything in between keeps
    the last point.
-   func_0203df40 copies the result into the local input record. */
+   Link_Step copies the result into the local input record. */
 void ReadTouchPanel(TPData *out) {
     TPData samples[4];
     int i;

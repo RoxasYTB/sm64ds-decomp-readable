@@ -10,7 +10,7 @@
  * hands that case straight back to the base class (a plain colour fade).
  *
  * A single global static (gSceneWipe), never spawned. Derivation, size and
- * vtable evidence: notes/scene-provenance.md. Its vtable storage at 0x020926f0
+ * vtable evidence: notes/scene-provenance.md. Its vtable storage
  * is named _ZTV7dWipe_c in config/arm9/symbols.txt, taken from the ROM's own
  * __si_class_type_info record for dWipe_c, so the destructors below can be real
  * C++ and still resolve at the link.

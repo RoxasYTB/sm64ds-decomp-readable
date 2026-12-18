@@ -521,7 +521,7 @@ int dMeter_c::Behavior() {
 /* ROM ordinal 16 -- dMeter_c::Render(), 0x020fd5e0, size 0x1c4 */
 int dMeter_c::Render() {
     if (IsVsMode()) {
-        if (data_0209fc9c == 0) {
+        if (gVsMsgBoxOpen == 0) {
             if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) == 0) {
                 RenderVsTimer();
                 RenderStarCount();

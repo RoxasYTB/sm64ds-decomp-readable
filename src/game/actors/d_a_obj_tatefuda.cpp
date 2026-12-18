@@ -39,7 +39,7 @@
  * - Unrecovered meanings: mFlags bits 0x100, 0x400, 0x2000, 0x4000 and
  *   0x4000000 as this class uses them, hit-flag bit 0x8000000 and bits
  *   0x2000/0x4000000 of mdCcAc_c.flags, the global words gNextActorUpdateMask,
- *   gMsgBoxOpen, data_0209d6bc and gShowTouchScreenArrows, the daPly_c::Hurt
+ *   gMsgBoxOpen, gMsgState and gShowTouchScreenArrows, the daPly_c::Hurt
  *   arguments after the first two, and what the player-side calls
  *   daPly_c::IsSignAnim and daPly_c::SetSignAnim test and start.
  * - SignPost_ClsnFile / SignPost_ModelFile keep their coined BSS names
@@ -114,7 +114,7 @@ extern const short data_ov002_020ff0d0[];
 extern const VecFx32 data_ov002_020ff0d4[];
 
 extern u8 gMsgBoxOpen;
-extern u8 data_0209d6bc;
+extern u8 gMsgState;
 extern u8 gShowTouchScreenArrows;
 extern unsigned int gNextActorUpdateMask;
 extern CLPS_Block data_ov002_0210d714;
@@ -579,8 +579,8 @@ void daObjTatefuda_c::InitTalk()
  *
  * The tail is a special case for message 0x74a (what it stands for is not
  * recovered): while gMsgBoxOpen is set and this sign carries that message,
- * data_0209d6bc == 3 sets the flag word gShowTouchScreenArrows to 1 and
- * data_0209d6bc == 9 clears it to 0. mFlagSeen holds the value this routine
+ * gMsgState == 3 sets the flag word gShowTouchScreenArrows to 1 and
+ * gMsgState == 9 clears it to 0. mFlagSeen holds the value this routine
  * last saw; sound 0x24 plays on a talk frame where the flag differs from it
  * and is non-zero.
  *
@@ -697,7 +697,7 @@ void daObjTatefuda_c::Talk()
     }
 
     if (gMsgBoxOpen != 0 && msgId == 0x74a) {
-        switch (data_0209d6bc) {
+        switch (gMsgState) {
         case 3:
             gShowTouchScreenArrows = 1;
             break;

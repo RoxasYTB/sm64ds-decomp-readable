@@ -36,10 +36,10 @@ unsigned char gLidSoundsEnabled = 1;
 extern unsigned char gLidState;
 extern unsigned char gSoundMuted;
 extern short gLidTimer;
-extern unsigned char data_0209d4f4;
+extern unsigned char gSoundAsleepForLid;
 extern u8 gGameMode;
 extern u8 gIsSleeping;
-extern unsigned char data_0209d4d4[];
+extern unsigned char gBacklightsOffForLid[];
 extern PMBackLightSwitch gSavedTopBacklight;
 extern PMBackLightSwitch gSavedBottomBacklight;
 
@@ -51,18 +51,18 @@ void UpdateLidState(void);
 void UpdateTouchInfo(void);
 void UpdatePadData(void);
 void SwapBuffers3d(void);
-void func_0201ffcc(void);
+void Link_RunFrame(void);
 int Session_Update(void);
-void func_020132d8(void);
-int func_0203da3c(void);
+void Sound_Update(void);
+int Link_GetMode(void);
 }
 extern "C" void TurnBacklightsOffForLid(void);
-extern "C" int func_0203d974(void);
+extern "C" int Link_IsNotHost(void);
 extern "C" unsigned int func_02012790(unsigned int n);
 extern "C" void RestoreBacklights(void);
-extern "C" void func_02011dc0(void);
+extern "C" void Sound_EnterSleep(void);
 extern "C" void SleepUntilLidOpens(void);
-extern "C" void func_02011db4(void);
+extern "C" void Sound_LeaveSleep(void);
 extern "C" void WaitForVBlank(void);
 extern "C" void Session_DrawStub(void);
 extern "C" void WaitForNextFrame(void);
@@ -89,29 +89,29 @@ void RegisterCardPulledOutCallback(void) {
 /* Turn both backlights off for a closed lid, once: keep their states
    (PM_GetBackLight into gSavedTopBacklight and gSavedBottomBacklight), then
    PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF), as
-   TurnBacklightOff does. data_0209d4d4 records it. The lid check
+   TurnBacklightOff does. gBacklightsOffForLid records it. The lid check
    UpdateLidState calls it when the lid closes. */
 void TurnBacklightsOffForLid(void) {
-    if (data_0209d4d4[0])
+    if (gBacklightsOffForLid[0])
         return;
     PM_GetBackLight(&gSavedTopBacklight, &gSavedBottomBacklight);
     PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF);
-    data_0209d4d4[0] = 1;
+    gBacklightsOffForLid[0] = 1;
 }
 
 /* Put the backlights back as TurnBacklightsOffForLid kept them: the top from
    gSavedTopBacklight, the bottom from gSavedBottomBacklight. The lid check
    UpdateLidState calls it when the lid opens again. */
 void RestoreBacklights(void) {
-    if (data_0209d4d4[0] == 0)
+    if (gBacklightsOffForLid[0] == 0)
         return;
     PM_SetBackLight(PM_LCD_TOP, gSavedTopBacklight);
     PM_SetBackLight(PM_LCD_BOTTOM, gSavedBottomBacklight);
-    data_0209d4d4[0] = 0;
+    gBacklightsOffForLid[0] = 0;
 }
 
 static inline int IsSkipRequested(void) {
-    return (func_0203da3c() != 0 || gSoftResetDisabled != 0) ? 1 : 0;
+    return (Link_GetMode() != 0 || gSoftResetDisabled != 0) ? 1 : 0;
 }
 
 void UpdateLidState(void) {
@@ -142,7 +142,7 @@ void UpdateLidState(void) {
         if (tv <= 0) {
             if (gLidSoundsEnabled != 0) {
                 int arg;
-                if (func_0203d974() != 0) {
+                if (Link_IsNotHost() != 0) {
                     gLidTimer = 60;
                     arg = 0x44;
                 } else {
@@ -165,9 +165,9 @@ void UpdateLidState(void) {
         } else {
             short tv = gLidTimer;
             if (tv <= 0) {
-                if (data_0209d4f4 == 0) {
-                    func_02011dc0();
-                    data_0209d4f4 = 1;
+                if (gSoundAsleepForLid == 0) {
+                    Sound_EnterSleep();
+                    gSoundAsleepForLid = 1;
                 }
                 if (skip != 0)
                     PM_SetLCDPower(PM_LCD_POWER_OFF);
@@ -188,9 +188,9 @@ void UpdateLidState(void) {
     }
     if (gLidState == 4) {
         if (PM_GetLCDPower() == PM_LCD_POWER_ON || PM_SetLCDPower(PM_LCD_POWER_ON) == true) {
-            if (data_0209d4f4 != 0) {
-                func_02011db4();
-                data_0209d4f4 = 0;
+            if (gSoundAsleepForLid != 0) {
+                Sound_LeaveSleep();
+                gSoundAsleepForLid = 0;
             }
             RestoreBacklights();
             gLidState = 5;
@@ -202,7 +202,7 @@ void UpdateLidState(void) {
         if (tv <= 0) {
             if (gLidSoundsEnabled != 0) {
                 int arg;
-                if (func_0203d974() != 0) {
+                if (Link_IsNotHost() != 0) {
                     gLidTimer = 60;
                     arg = 0x45;
                 } else {
@@ -234,9 +234,9 @@ void TurnScreensBackOn(void) {
         WaitForVBlank();
     }
 
-    if (data_0209d4f4 != 0) {
-        func_02011db4();
-        data_0209d4f4 = 0;
+    if (gSoundAsleepForLid != 0) {
+        Sound_LeaveSleep();
+        gSoundAsleepForLid = 0;
         WaitForVBlank();
     }
     gLidState = 7;
@@ -263,7 +263,7 @@ void RunLinkErrorLoop(void) {
         gWaitingForFrame = 0;
         gVBlanksThisFrame = 0;
         if (gSoundInitialized != 0)
-            func_020132d8();
+            Sound_Update();
     }
 }
 }
@@ -304,12 +304,12 @@ void RunMainLoop(void) {
         WaitForNextFrame();
         gWaitingForFrame = 0;
         gMainLoopStep = 0x15;
-        func_0201ffcc();
+        Link_RunFrame();
         if ((*(int *)(data_0209ee90 + 0x108) & 0x10) == 0)
             gVBlanksThisFrame = 0;
         gMainLoopStep = 9;
         if (gSoundInitialized != 0)
-            func_020132d8();
+            Sound_Update();
         if (gLinkStarted != 0 || GetLinkStatus(0x9d) != 0)
             Session_Update();
     } while (1);
@@ -317,4 +317,4 @@ void RunMainLoop(void) {
 
 /* Boot, lid, IRQ and main-loop state. Interior labels keep their configured
    addresses inside this one .bss run. */
-unsigned char data_0209d4d4[0x54];
+unsigned char gBacklightsOffForLid[0x54];

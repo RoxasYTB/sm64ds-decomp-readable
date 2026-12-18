@@ -1,29 +1,29 @@
 /* The game's checked wrappers around the NitroSDK FS calls. Each forwards its
  * arguments to the SDK function and, on failure, hands its own name string to
- * func_02018e68 and crashes. The names come from those strings:
+ * myFS_ReportFailure and crashes. The names come from those strings:
  *   0x0208eb8c "myFS_OpenFile"          0x0208ec74 "myFS_OpenFileFast"
  *   0x0208eb9c "myFS_ReadFile"          0x0208ecc4 "myFS_OpenFileDirect"
  *   0x0208ecd8 "myFS_ConvertPathToFileID"
- * func_02018e68 records the string in data_0209d3c0 and sleeps the thread
- * when func_0203d7d4(0) is nonzero. myFS_ReadFile treats a short read as a
+ * myFS_ReportFailure records the string in gFailedFileCallName and sleeps the thread
+ * when Link_CheckFileResult(0) is nonzero. myFS_ReadFile treats a short read as a
  * failure. */
 #include "types.h"
 #include "nitro/fs/file.h"
 #include "nitro/os/thread.h"
 #include "nitro/os/system.h"
 
-extern int func_0203d7d4(int);
-extern void *data_0209d3c0;
+extern int Link_CheckFileResult(int);
+extern void *gFailedFileCallName;
 char sMyFSOpenFileDirectName[20] = "myFS_OpenFileDirect";
 char sMyFSConvertPathToFileIDName[28] = "myFS_ConvertPathToFileID";
 extern char sMyFSOpenFileFastName;
 extern int sMyFSOpenFileName[];
 extern char sMyFSReadFileName;
 
-void func_02018e68(void *c) {
-    if (func_0203d7d4(0) == 0)
+void myFS_ReportFailure(void *c) {
+    if (Link_CheckFileResult(0) == 0)
         return;
-    data_0209d3c0 = c;
+    gFailedFileCallName = c;
     OS_SleepThread(0);
 }
 
@@ -34,7 +34,7 @@ void func_02018e68(void *c) {
 int myFS_ConvertPathToFileID(FSFileID *p_file_id, const char *path) {
     int r = FS_ConvertPathToFileID(p_file_id, path);
     if (!r) {
-        func_02018e68(sMyFSConvertPathToFileIDName);
+        myFS_ReportFailure(sMyFSConvertPathToFileIDName);
         OS_Terminate();
     }
     return r;
@@ -44,7 +44,7 @@ int myFS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 ima
                         u32 file_index) {
     int r = FS_OpenFileDirect(p_file, p_arc, image_top, image_bottom, file_index);
     if (r == 0) {
-        func_02018e68(&sMyFSOpenFileDirectName);
+        myFS_ReportFailure(&sMyFSOpenFileDirectName);
         OS_Terminate();
     }
     return r;
@@ -53,7 +53,7 @@ int myFS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 ima
 int myFS_OpenFileFast(FSFile *p_file, FSFileID id) {
     int r = FS_OpenFileFast(p_file, id);
     if (r == 0) {
-        func_02018e68(&sMyFSOpenFileFastName);
+        myFS_ReportFailure(&sMyFSOpenFileFastName);
         OS_Terminate();
     }
     return r;
@@ -65,7 +65,7 @@ int myFS_OpenFileFast(FSFile *p_file, FSFileID id) {
 int myFS_OpenFile(FSFile *p_file, const char *path) {
     int r = FS_OpenFile(p_file, path);
     if (!r) {
-        func_02018e68(sMyFSOpenFileName);
+        myFS_ReportFailure(sMyFSOpenFileName);
         OS_Terminate();
     }
     return r;
@@ -75,7 +75,7 @@ int myFS_ReadFile(FSFile *p_file, void *dst, int len) {
     char buf[256];
     int r = FS_ReadFile(p_file, dst, len);
     if (r != len) {
-        func_02018e68(&sMyFSReadFileName);
+        myFS_ReportFailure(&sMyFSReadFileName);
         FS_GetPathName(p_file, buf, 256);
         OS_Terminate();
     }

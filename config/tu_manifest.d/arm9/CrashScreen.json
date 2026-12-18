@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One contiguous crash-screen/print run, 0x02013f4c..0x020147bc: eight functions, gapless in config/arm9/delinks.txt between FatalSpin::func_02013f28 and func_020147bc. The run shares the crash-state words and the 0x100-byte print buffer at 0x0209cdcc..0x0209cee8.",
+    "One contiguous crash-screen/print run, 0x02013f4c..0x020147bc: eight functions, gapless in config/arm9/delinks.txt between FatalSpin::func_02013f28 and PutPrintGlyph. The run shares the crash-state words and the 0x100-byte print buffer at 0x0209cdcc..0x0209cee8.",
     "mwccarm emits deferred bodies in reverse source order; the unmangled C print helpers are first in source and highest in the ROM, while the C++ vblank/input monitor func_02013f4c is last in source and lowest in the ROM.",
     "The C++ bodies keep their configured mangled names; the three print helpers are extern \"C\" because their symbols are unmganged in symbols.txt."
   ],
@@ -153,18 +153,18 @@
       "evidence": "crash-screen shown/dirty byte, padded to the next word."
     },
     {
-      "symbol": "data_0209cdd4",
+      "symbol": "gCrashAssertMessage",
       "address": "0x0209cdd4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "crash extra-message pointer printed by ShowCrashScreen."
     },
     {
-      "symbol": "data_0209cdd8",
+      "symbol": "gCrashAssertLine",
       "address": "0x0209cdd8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "crash extra-message value printed beside data_0209cde0."
+      "evidence": "crash extra-message value printed beside gCrashAssertFile."
     },
     {
       "symbol": "gSavedRegisterValues",
@@ -174,7 +174,7 @@
       "evidence": "pointer to the exception register dump ShowCrashScreen prints."
     },
     {
-      "symbol": "data_0209cde0",
+      "symbol": "gCrashAssertFile",
       "address": "0x0209cde0",
       "size": "0x4",
       "binding": "STB_GLOBAL",

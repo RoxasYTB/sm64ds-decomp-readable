@@ -824,7 +824,7 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
         gFaceDemoBcaFiles[i] = FileCache_Get(setFiles[i]);
         gFaceDemoBtpFiles[i] = FileCache_Get(figureFiles[i]);
     }
-    ((BMD_File *)file)->func_02044efc();
+    ((BMD_File *)file)->BuildInverseBindMatrices();
     model = Model_Create(file, 6);
     Model_BindBoneAnims(model, gFaceDemoBcaFiles, 3);
     Model_BindTexPatternAnims(model, gFaceDemoBtpFiles, 3);

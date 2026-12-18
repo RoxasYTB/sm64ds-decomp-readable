@@ -1,6 +1,6 @@
 //cpp
 /* fBase_c::SceneNode -- the intrusive scene-graph node every actor carries
- * (arm9 0x0203b358..0x0203b4dc).
+ *.
  *
  * Six functions, written in descending address order because mwccarm emits
  * .text in reverse source order: the two members, the tree's add and remove,
@@ -20,8 +20,8 @@
  * and walk steps below are cTreeMg_c's and cTreeNd_c's.
  *
  * deslop leftovers: the two members are real and fully typed, but the
- * tree's add/remove (func_0203b438, func_0203b3c0) still work through
- * shadow structs and all four helpers keep their address names.
+ * tree's add/remove (AddTreeNode, RemoveTreeNode) still work through
+ * shadow structs.
  */
 #include "fBase_c.h"
 
@@ -34,8 +34,8 @@ struct TreeNd {
     TreeNd *next;
     fBase_c *owner;
 
-    TreeNd *func_0203b394();
-    TreeNd *func_0203b358();
+    TreeNd *GetTreeNext();
+    TreeNd *GetTreeNextNotChild();
 };
 
 /* Five words: parent, child, prev, next, owner. fBase_c.h asserts the whole
@@ -67,10 +67,10 @@ struct N {
     struct N *f8;   /* 0x8 */
     struct N *fc;   /* 0xc */
 
-    int func_0203b438(struct N *b, struct N *c);
+    int AddTreeNode(struct N *b, struct N *c);
 };
 
-int N::func_0203b438(struct N *b, struct N *c) {
+int N::AddTreeNode(struct N *b, struct N *c) {
     struct N *t;
     struct N *n;
     if (b != 0) {
@@ -109,10 +109,10 @@ struct Node {
     struct Node *f8;
     struct Node *fc;
 
-    int func_0203b3c0(struct Node *n);
+    int RemoveTreeNode(struct Node *n);
 };
 
-int Node::func_0203b3c0(struct Node *n) {
+int Node::RemoveTreeNode(struct Node *n) {
     if (n != 0) {
         if (n->f4 != 0)
             return 0;
@@ -132,7 +132,7 @@ int Node::func_0203b3c0(struct Node *n) {
         n->fc = 0;
         n->f0 = 0;
     } else {
-        /* Same layout as func_0203b438: return 0 sits before return 1. */
+        /* Same layout as AddTreeNode: return 0 sits before return 1. */
         return 0;
     }
     return 1;
@@ -145,21 +145,21 @@ int Node::func_0203b3c0(struct Node *n) {
  * cTreeNd_c::getTreeNext and getTreeNextNotChild with the same two bodies,
  * last in a file whose six functions (ctor, forcedClear, addTreeNode,
  * removeTreeNode, getTreeNext, getTreeNextNotChild) are this run in reverse
- * emission order; nothing in this ROM names them, so they keep their
- * address names. */
+ * emission order; nothing in this ROM names them, so they take cLib's
+ * names. */
 
 /* The pre-order successor of this node: its first child, else the first node
- * after its subtree (func_0203b358). */
-TreeNd *TreeNd::func_0203b394() {
+ * after its subtree (GetTreeNextNotChild). */
+TreeNd *TreeNd::GetTreeNext() {
     TreeNd *p = child;
     if (p == 0)
-        p = func_0203b358();
+        p = GetTreeNextNotChild();
     return p;
 }
 
 /* The first node after this node's subtree: its next sibling, else the next
  * sibling of the nearest ancestor that has one; 0 past the root. */
-TreeNd *TreeNd::func_0203b358() {
+TreeNd *TreeNd::GetTreeNextNotChild() {
     TreeNd *n;
     if (next)
         return next;

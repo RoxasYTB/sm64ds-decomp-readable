@@ -28,7 +28,7 @@ int data_0209fc60;
 s8 gSessionSlotRank[4];
 int gSessionState;
 
-extern void func_0203da2c(int v);
+extern void Link_SetMode(int v);
 extern u8 gSoftResetDisabled;
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
@@ -40,7 +40,7 @@ extern u8 data_02092778;
 extern int data_0209277c;
 extern u8 gLinkStarted;
 extern u8 gSoundInitialized;
-extern u8 data_0208f274;
+extern u8 gLinkedPlayerCount;
 extern struct OamAttr *gLinkIconOamTable[];
 extern void (*gSessionStateHandlers[])(void);
 
@@ -49,18 +49,18 @@ extern void DecompressLZ16(const void *src, void *dst);
 extern void SetBg1Offset(int a, int b);
 extern void SetSubBg1Offset(int a, int b);
 extern void TurnScreensBackOn(void);
-extern void func_020132d8(void);
-extern void func_0201ffcc(void);
+extern void Sound_Update(void);
+extern void Link_RunFrame(void);
 extern void RunLinkErrorLoop(void);
-extern int func_0203d81c(void);
-extern void func_0203d854(void);
-extern void func_0203d868(void);
-extern void func_0203d8d4(void);
-extern void func_0203d8e8(void);
-extern int func_0203d9b4(void);
-extern int func_0203d950(int i);
-extern int func_0203d890(void);
-extern s32 func_0203d9f4(void);
+extern int Link_PollHandshake(void);
+extern void Link_ClearHandshakeLatch(void);
+extern void Link_RaiseHandshakeFlag(void);
+extern void Link_RequestDownloadPlayStop(void);
+extern void Link_ReleaseDownloadPlayWait(void);
+extern int Link_IsHost(void);
+extern int Link_IsPlayerPresent(int i);
+extern int Link_GetPostedPlayerCount(void);
+extern s32 Link_GetSignalLevel(void);
 extern void Session_EndOnError(void);
 extern void Session_DrawStub(void);
 
@@ -86,7 +86,7 @@ int Session_Update(void) {
         }
         Session_EndOnError();
     } else if (gSessionState >= 3 && gSessionState < 5) {
-        if (func_0203d950(0) == 0 || gSessionAbortRequested != 0) {
+        if (Link_IsPlayerPresent(0) == 0 || gSessionAbortRequested != 0) {
             gSessionDisconnectBits |= 1;
             if (gSessionState < 4)
                 gSessionDisconnectBits |= 0x20;
@@ -102,10 +102,10 @@ int Session_Update(void) {
 }
 
 /* Session state 1's per-frame handler (gSessionStateHandlers[1]): seat the
-   players the parent posts (func_0203d890) in order, as Session_SeatLocalPlayers
+   players the parent posts (Link_GetPostedPlayerCount) in order, as Session_SeatLocalPlayers
    does for a local game. */
 void Session_SeatPostedPlayers(void) {
-    int n = func_0203d890();
+    int n = Link_GetPostedPlayerCount();
     int i;
     int j;
     for (i = 0; i < n; i++) {
@@ -120,10 +120,10 @@ void Session_SeatPostedPlayers(void) {
 }
 
 /* Session state 3's per-frame handler (gSessionStateHandlers[3]): mark the first
-   data_0208f274 slots present if the link reports them (func_0203d950).
+   gLinkedPlayerCount slots present if the link reports them (Link_IsPlayerPresent).
    An absent one clears slot 1, not its own slot, as the ROM does. Then
    rank the present slots, and once their count matches the player count
-   the parent posts (func_0203d890) move to state 4 and post their mask
+   the parent posts (Link_GetPostedPlayerCount) move to state 4 and post their mask
    (SetSessionPlayerMask). */
 void Session_GatherPresentPlayers(void) {
     int count;
@@ -133,9 +133,9 @@ void Session_GatherPresentPlayers(void) {
     unsigned char mask;
 
     GetLocalPlayerId();
-    count = data_0208f274;
+    count = gLinkedPlayerCount;
     for (i = 0; i < count; i++) {
-        if (func_0203d950(i))
+        if (Link_IsPlayerPresent(i))
             gSessionSlotPresent[i] = 1;
         else
             gSessionSlotPresent[1] = 0;
@@ -154,7 +154,7 @@ void Session_GatherPresentPlayers(void) {
     }
 
     gSessionPlayerCount = cnt;
-    if (gSessionPlayerCount != func_0203d890())
+    if (gSessionPlayerCount != Link_GetPostedPlayerCount())
         return;
     if (gSessionState != 0)
         gSessionState = 4;
@@ -162,14 +162,14 @@ void Session_GatherPresentPlayers(void) {
 }
 
 /* Session state 4's per-frame handler (gSessionStateHandlers[4]): a peer slot
-   (1..3) that is seated but no longer present on the link (func_0203d950)
+   (1..3) that is seated but no longer present on the link (Link_IsPlayerPresent)
    gets its disconnect bit in gSessionDisconnectBits and ends the session
    (Session_EndOnError). */
 void Session_CheckPeersPresent(void) {
     int i;
     unsigned char *p = gSessionSlotPresent + 1;
     for (i = 1; i < 4; i++) {
-        if (*p != 0 && func_0203d950(i) == 0) {
+        if (*p != 0 && Link_IsPlayerPresent(i) == 0) {
             gSessionDisconnectBits |= 1 << i;
             Session_EndOnError();
         }
@@ -178,18 +178,18 @@ void Session_CheckPeersPresent(void) {
 }
 
 /* Session state 5's per-frame handler (gSessionStateHandlers[5]). On the host
-   (func_0203d9b4), post a slot mask of the players present on the link
-   (func_0203d950) through SetSessionPlayerMask. A present slot whose bit the
+   (Link_IsHost), post a slot mask of the players present on the link
+   (Link_IsPlayerPresent) through SetSessionPlayerMask. A present slot whose bit the
    posted mask (IsPlayerInSession) no longer has is dropped and gets its
    disconnect bit in gSessionDisconnectBits. If slot 0 is still present but this
    console's own slot (GetLocalPlayerId) is not, flag all four and end the
    session (Session_EndOnError). */
 void Session_SyncHostPlayerMask(void) {
-    if (func_0203d9b4() != 0) {
+    if (Link_IsHost() != 0) {
         u8 flags = 0;
         int j;
         for (j = 0; j < 4; j++) {
-            if (func_0203d950(j) != 0)
+            if (Link_IsPlayerPresent(j) != 0)
                 flags = (u8)(flags | (1 << j));
         }
         SetSessionPlayerMask(flags);
@@ -211,7 +211,7 @@ void Session_SyncHostPlayerMask(void) {
     Session_EndOnError();
 }
 
-/* Start a session in link mode arg (func_0203da2c; d_s_entry_methods.cpp
+/* Start a session in link mode arg (Link_SetMode; d_s_entry_methods.cpp
    passes 0, 1 and 3, d_s_mb.cpp 2) and clear the link error bits
    (ClearLinkErrors). No slot is present yet and no disconnect bit is set.
    The session state gSessionState starts at 1 for mode 3 and at 3
@@ -219,7 +219,7 @@ void Session_SyncHostPlayerMask(void) {
    Session_Update calls it. The skip flag gSoftResetDisabled is raised. */
 void Session_Start(int arg) {
     int i;
-    func_0203da2c(arg);
+    Link_SetMode(arg);
     ClearLinkErrors();
     for (i = 0; i < 4; i++) {
         gSessionSlotPresent[i] = 0;
@@ -236,25 +236,25 @@ void Session_Start(int arg) {
     gSoftResetDisabled = 1;
 }
 
-/* Leave the session: local link mode (func_0203da2c(0)) and session state
+/* Leave the session: local link mode (Link_SetMode(0)) and session state
    0. dScEntry_c and dScStage_c call it once a disconnect is handled. */
 void Session_Leave(void) {
-    func_0203da2c(0);
+    Link_SetMode(0);
     gSessionState = 0;
 }
 
-/* func_02030a6c @ 0x2030a6c (arm9) -- tail-call veneer to func_0203d8e8 (0x203d8e8).
- * ldr ip, [pc]; bx ip; .word 0x203d8e8
+/* Link_ReleaseDownloadPlayWait_Veneer -- tail-call veneer to Link_ReleaseDownloadPlayWait:
+ * ldr ip, [pc]; bx ip; then the target's address.
  */
-void func_02030a6c(void) {
-    func_0203d8e8();
+void Link_ReleaseDownloadPlayWait_Veneer(void) {
+    Link_ReleaseDownloadPlayWait();
 }
 
-/* Ask the mode-3 link step to wind down (func_0203d8d4 sets
-   data_020a0f40, which func_0203e20c reads), then
+/* Ask the mode-3 link step to wind down (Link_RequestDownloadPlayStop sets
+   gDownloadPlayStopRequest, which Link_StepDownloadPlayParent reads), then
    clear the session state gSessionState and the skip flag gSoftResetDisabled. */
 void Session_Stop(void) {
-    func_0203d8d4();
+    Link_RequestDownloadPlayStop();
     gSessionState = 0;
     gSoftResetDisabled = 0;
 }
@@ -322,27 +322,27 @@ void Session_SeatLocalPlayers(int n) {
     }
 }
 
-/* Arm the link handshake: clear the passed latch data_020a0f30
-   (func_0203d854), then raise flag 0x1000 in this console's input record
-   (func_0203d868), which every console sees in its copy of the four
+/* Arm the link handshake: clear the passed latch gLinkHandshakePassed
+   (Link_ClearHandshakeLatch), then raise flag 0x1000 in this console's input record
+   (Link_RaiseHandshakeFlag), which every console sees in its copy of the four
    records. Session_IsHandshakeDone polls it. */
 void Session_ArmHandshake(void) {
-    func_0203d854();
-    func_0203d868();
+    Link_ClearHandshakeLatch();
+    Link_RaiseHandshakeFlag();
 }
 
-/* Poll the link handshake Session_ArmHandshake armed (func_0203d81c): 1 once
-   func_0203ea5c has seen flag 0x1000 in every present player's record. */
+/* Poll the link handshake Session_ArmHandshake armed (Link_PollHandshake): 1 once
+   Link_StepWireless has seen flag 0x1000 in every present player's record. */
 int Session_IsHandshakeDone(void) {
-    return func_0203d81c();
+    return Link_PollHandshake();
 }
 
 /* If gSessionState is non-null, looks up an OamAttr* in a table indexed by
-   func_0203d9f4(), then calls OAM::Render(false, oam, 8, 0xb8, ...).
+   Link_GetSignalLevel(), then calls OAM::Render(false, oam, 8, 0xb8, ...).
    Always calls empty stub Session_DrawStub at end. */
 void Session_DrawLinkIcon(void) {
     if (gSessionState != 0) {
-        struct OamAttr *oam = gLinkIconOamTable[func_0203d9f4()];
+        struct OamAttr *oam = gLinkIconOamTable[Link_GetSignalLevel()];
         OAM::Render(false, oam, 8, 184, -1, -1, 0x1000, 0x1000, 0, -1);
     }
     Session_DrawStub();
@@ -359,10 +359,10 @@ void ShowConnectionErrorScreen(void);
 /* End the VS session on an error: session state gSessionState becomes 6,
    which dScEntry_c::HandlePlayerDisconnect reads as a connection error. If
    a session was running (data_02092778, which d_s_entry_methods.cpp sets),
-   drop to local link mode (func_0203da2c(0)), put the BG1 picture up on
+   drop to local link mode (Link_SetMode(0)), put the BG1 picture up on
    both screens (ShowConnectionErrorScreen), and with the link started (gLinkStarted)
    and gSoundInitialized set, play sound 0x123 and stop the loaded music.
-   func_0201ffcc then runs one more link step with the watchdog held, and
+   Link_RunFrame then runs one more link step with the watchdog held, and
    RunLinkErrorLoop follows. The state handlers Session_SyncHostPlayerMask
    and Session_CheckPeersPresent and the error checks in Session_Update call it after
    setting their disconnect bits in gSessionDisconnectBits. */
@@ -370,16 +370,16 @@ extern "C" void Session_EndOnError(void) {
     gSessionState = 6;
     if (data_02092778 == 0)
         return;
-    func_0203da2c(0);
+    Link_SetMode(0);
     ShowConnectionErrorScreen();
     data_0209277c = 0;
     TurnScreensBackOn();
     if (gLinkStarted != 0 && gSoundInitialized != 0) {
         func_02012790(0x123);
         Sound::StopLoadedMusic_Layer1(4);
-        func_020132d8();
+        Sound_Update();
     }
-    func_0201ffcc();
+    Link_RunFrame();
     RunLinkErrorLoop();
 }
 

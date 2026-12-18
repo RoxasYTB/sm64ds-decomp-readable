@@ -3,9 +3,9 @@
 
 #include "types.h"
 
-/* The ROM's RTTI records at 0x0208f304 and 0x0208f360 prove both nested
+/* The ROM's RTTI records and 0x0208f360 prove both nested
  * class names and the single-inheritance edge below. Their address-point
- * vtables at 0x0208f3b4 and 0x0208f3c4 each contain two virtual slots.
+ * vtables and 0x0208f3c4 each contain two virtual slots.
  *
  * The callback bodies and dispatch ABI prove that their first explicit
  * parameter is a reference-sized Particle system object. `Particle::System`
@@ -176,7 +176,7 @@ struct dPa_c {
      * level_c at +0x8 and, from +0x750, the bank of level_c callbacks the
      * fixed-effect helpers pass to the level emitters, and its constructor,
      * destructor, Initialise and Update are in the same translation unit as
-     * level_c and the callbacks (arm9 0x02021a04..0x02023204). The tree
+     * level_c and the callbacks. The tree
      * called it Particle::SysTracker until notes/particle-dpa-naming.md.
      *
      *   0x000 mResourceFile: Initialise stores either data_02075f14 in place
@@ -198,7 +198,7 @@ struct dPa_c {
      * the ten ids 0x750..0x7c0; NewFlamethrowerBlueA and NewFlamethrowerBlueB
      * use 0x7d0 and 0x7e0 the same way without the constructor clearing
      * them. Each callback is constructed by storing callback_c's vtable
-     * (0x0208f3b4) and then the derived one. Field names cannot change
+     * and then the derived one. Field names cannot change
      * codegen. */
     void *mResourceFile;         /* 0x000 */
     Particle::Manager *mManager; /* 0x004 */

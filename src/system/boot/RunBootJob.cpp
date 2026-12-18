@@ -11,7 +11,7 @@ extern "C" {
 extern void InitFileSystem(void);
 }
 
-extern void func_020134c8(void);
+extern void InitSound(void);
 extern "C" {
 
 extern int GetSoundMode(void);
@@ -35,7 +35,7 @@ extern char sRomArchiveName[];
 /* The boot job (dScBoot_c and the download-play scene start it through
  * AsyncJob_Start). A download-play child first runs the start-up steps
  * InitGame left out: the link start (StartLink), the file system
- * (InitFileSystem) and func_020134c8, then reapplies the sound mode. A card
+ * (InitFileSystem) and InitSound, then reapplies the sound mode. A card
  * boot loads the FS table into a heap block for the duration. Overlay 0
  * builds the asset handle table and is unloaded again, and overlay 1 stays.
  * A child loads sound group 0x2f with bank 0x36 and no font; a card boot
@@ -46,7 +46,7 @@ extern "C" void RunBootJob(int unused) {
     if (isChild) {
         StartLink();
         InitFileSystem();
-        func_020134c8();
+        InitSound();
         SetSoundMode(GetSoundMode());
     }
     ptr = 0;
