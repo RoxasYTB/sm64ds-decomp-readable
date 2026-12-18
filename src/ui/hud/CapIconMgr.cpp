@@ -36,7 +36,7 @@
 
 /* Per cap slot: dMap_c::Render draws the slot's cap icon while it is set. */
 extern unsigned char gMapCapIconShown[];
-extern unsigned char data_0208a0e0;
+extern unsigned char gMatchPlayerCount;
 extern signed char gStarSelectPickedCharacter;
 extern int gMapCapIconOwners[];
 /* The daPly_c*[] array. The shards disagreed scalar-vs-array; the array
@@ -351,7 +351,7 @@ int CapIconMgr_ShouldCommitVs(int character, dCapIcon_c *best) {
     if (best->mIconKind == 3)
         return 1;
     int i = 0;
-    for (i = 0; i < data_0208a0e0; i++) {
+    for (i = 0; i < gMatchPlayerCount; i++) {
         daPly_c *player = gPlayers[i];
         if (player == 0)
             continue;
@@ -377,7 +377,7 @@ void CapIconMgr_Commit(int character, unsigned iconKind, dCapIcon_c *icon) {
         if (IsActorOnCurrentMinimap((int)icon->mOwner) == 0)
             return;
         gShowTouchScreenArrows = 1;
-        func_02012790(0x24);
+        Sound_PlayBank2_2D(0x24);
         icon->mFlashFrames = 60;
         gCapIconFlashTimer = icon->mFlashFrames;
         return;
@@ -481,7 +481,7 @@ extern "C" void CapIconMgr_DispatchVs(void) {
         if (bankSeen == 0)
             continue;
 
-        numPlayers = data_0208a0e0;
+        numPlayers = gMatchPlayerCount;
         for (idx = 0; idx < numPlayers; idx++) {
             player = gPlayers[idx];
             if (character == player->param1)

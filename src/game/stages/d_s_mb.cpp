@@ -72,31 +72,31 @@ u8 sMultibootObjPalette5[32] = {
 };
 void DecompressLZ16(void *src, void *dst);
 
-void func_020308b4(void);
+void Session_ArmHandshake(void);
 
-void func_0201a5f8(int t);
+void RunSceneOverlayHooks(int t);
 /* Linker-defined overlay IDs: the address is the overlay number. */
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
-extern struct OamAttr *data_0208a0f8[];
+extern struct OamAttr *gLanguageObjSprites[];
 
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
 }
-void *func_0201a3e4(void);
+void *CreateHeapInSoundMemory(void);
 
 /* Whether the loader job Behavior waits on has finished: InitResources seeds
-   it from func_0201a244's return value (1 when the job ran synchronously) and
-   Behavior's step 1 polls func_0201a1bc into it. It is this TU's .bss, sorted
+   it from AsyncJob_Start's return value (1 when the job ran synchronously) and
+   Behavior's step 1 polls AsyncJob_IsDone into it. It is this TU's .bss, sorted
    between LoadMultiBootResources's static and sMBGraphCallback. d_s_boot keeps
    the same flag for its own job as sBootJobDone. */
 int sMBJobDone;
@@ -134,7 +134,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
 
     if (mEnabled != 0) {
         int language = GetLanguageIndex();
-        OamAttr *sprite = data_0208a0f8[language];
+        OamAttr *sprite = gLanguageObjSprites[language];
 
         if (mStillTimer == 0) {
             int spriteAngle = mSpinAngle;
@@ -172,7 +172,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
         }
     }
 
-    func_0203083c();
+    Session_DrawLinkIcon();
     OAM::Flush();
     OAM::Load();
     return 1;
@@ -212,10 +212,10 @@ s32 dScMB_c::Render() {
 s32 dScMB_c::Behavior() {
     switch (mStep) {
     case 0:
-        if (func_0203d8fc() == 0)
+        if (Link_IsLoadSignalRaised() == 0)
             break;
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2_GetOBJCharPtr());
-        DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2_GetOBJCharPtr());
+        DecompressLZ16(gLanguageObjGraphics[GetLanguageIndex()], G2S_GetOBJCharPtr());
         gMainScreenLayers = DISPLAY_LAYER_OBJ;
         gSubScreenLayers = DISPLAY_LAYER_OBJ;
         GX_SetVisiblePlane(DISPLAY_LAYER_OBJ);
@@ -224,7 +224,7 @@ s32 dScMB_c::Behavior() {
         break;
 
     case 1: {
-        int done = func_0201a1bc();
+        int done = AsyncJob_IsDone();
         sMBJobDone = done;
         if (done == 0)
             break;
@@ -238,28 +238,28 @@ s32 dScMB_c::Behavior() {
         mStep++;
         /* fallthrough */
     case 4:
-        func_0201a244(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
+        AsyncJob_Start(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
         mStep++;
         /* fallthrough */
     case 5:
-        if (func_0201a1bc() == 0)
+        if (AsyncJob_IsDone() == 0)
             break;
         mStep++;
         /* fallthrough */
     case 6:
-        if (func_0203d7b8() != 0)
+        if (Link_HasFileReadFailed() != 0)
             break;
-        func_0200f220();
-        func_0200f13c();
-        func_0203d930();
-        func_020308b4();
+        MultiplayerScreens_LoadSubGraphics();
+        MultiplayerScreens_LoadMainGraphics();
+        Link_DropLoadRequest();
+        Session_ArmHandshake();
         mStep++;
         /* fallthrough */
     case 7:
-        if (func_020308a8() == 0)
+        if (Session_IsHandshakeDone() == 0)
             break;
         dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
-        func_02012790(0x11f);
+        Sound_PlayBank2_2D(0x11f);
         mStep++;
         break;
     }
@@ -267,7 +267,7 @@ s32 dScMB_c::Behavior() {
     if (mStep < 8) {
         mTimeout++;
         if (mTimeout >= 5400) {
-            data_0209fc54 = 1;
+            gSessionAbortRequested = 1;
         }
     }
 
@@ -277,16 +277,16 @@ s32 dScMB_c::Behavior() {
 /* The download job: the archives, the text, the VS overlays and their heaps. */
 void LoadMultiBootResources(int unused) {
     LoadArchive(0);
-    mHeap::Heap_t *heap = (mHeap::Heap_t *)func_0201a458();
+    mHeap::Heap_t *heap = (mHeap::Heap_t *)CreateOverlayGapHeap();
     /* The default heap to restore after each load. */
     static mHeap::Heap_t *sPrevHeap = heap->SetDefault();
     LoadTextNarcs();
     LoadArchive(1);
     sPrevHeap->SetDefault();
-    func_0201a5f8(6);
+    RunSceneOverlayHooks(6);
     LoadOverlay((int)&OVERLAY_100_ID);
     LoadOverlay((int)&OVERLAY_102_ID);
-    sPrevHeap = ((mHeap::Heap_t *)func_0201a3e4())->SetDefault();
+    sPrevHeap = ((mHeap::Heap_t *)CreateHeapInSoundMemory())->SetDefault();
     LoadArchive(7);
     sPrevHeap->SetDefault();
 }
@@ -298,10 +298,10 @@ s32 dScMB_c::InitResources() {
 
     GX_DispOff();
     GXS_DispOff();
-    func_02030aa4(2);
+    Session_Start(2);
 
     GX_SetPower(GX_POWER_ALL);
-    func_0200f2cc();
+    MultiplayerScreens_SetUpDisplay();
 
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3800,
                      GX_BG_CHARBASE_0x04000, GX_BG_EXTPLTT_01);
@@ -342,7 +342,7 @@ s32 dScMB_c::InitResources() {
 
     fader.color = 0x7fff;
     gFrameStep = 1;
-    sMBJobDone = func_0201a244(func_0201a2f8, 0, 0xf, 0, 0x1000);
+    sMBJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
 
     return 1;
 }

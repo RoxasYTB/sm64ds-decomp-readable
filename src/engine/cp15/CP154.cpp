@@ -2,7 +2,7 @@
 /* CP15 coprocessor primitives, 0x0206da64..0x0206dab4.
  * Second CP15 run: three unnamed p15 primitives plus the two MPU region-7
  * methods, not contiguous with the 0x02058bb0 body in CP15.cpp. The cstd tail
- * run begins at func_0206dab4, so this run is its own file. */
+ * run begins at AtomicSwap, so this run is its own file. */
 // The three primitives have no caller and no recovered SDK names; they are
 // named for what their body does. Every body is asm: mrc/mcr p15 is
 // unreachable from C, so the asm is the faithful source.

@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One contiguous crash-screen/print run, 0x02013f4c..0x020147bc: eight functions, gapless in config/arm9/delinks.txt between FatalSpin::func_02013f28 and func_020147bc. The run shares the crash-state words and the 0x100-byte print buffer at 0x0209cdcc..0x0209cee8.",
+    "One contiguous crash-screen/print run, 0x02013f4c..0x020147bc: eight functions, gapless in config/arm9/delinks.txt between FatalSpin::func_02013f28 and PutPrintGlyph. The run shares the crash-state words and the 0x100-byte print buffer at 0x0209cdcc..0x0209cee8.",
     "mwccarm emits deferred bodies in reverse source order; the unmangled C print helpers are first in source and highest in the ROM, while the C++ vblank/input monitor func_02013f4c is last in source and lowest in the ROM.",
     "The C++ bodies keep their configured mangled names; the three print helpers are extern \"C\" because their symbols are unmganged in symbols.txt."
   ],
@@ -29,7 +29,7 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_02013f4cv",
+      "symbol": "_Z19RunCrashScreenFramev",
       "address": "0x02013f4c",
       "size": "0x00000204",
       "legacy_source": "src/func_02013f4c.cpp",
@@ -87,49 +87,49 @@
   ],
   "data": [
     {
-      "symbol": "data_0208e548",
+      "symbol": "sCrashHeaderString",
       "address": "0x0208e548",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "short prefix ShowCrashScreen prints ahead of the stage line"
     },
     {
-      "symbol": "data_0208e54c",
+      "symbol": "sCrashStageNoFormat",
       "address": "0x0208e54c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "stage-number format string"
     },
     {
-      "symbol": "data_0208e55c",
+      "symbol": "sCrashPlayerIdFormat",
       "address": "0x0208e55c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "player-id format string"
     },
     {
-      "symbol": "data_0208e56c",
+      "symbol": "sCrashLayerNoFormat",
       "address": "0x0208e56c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "layer-number format string"
     },
     {
-      "symbol": "data_0208e57c",
+      "symbol": "sCrashRoomNoFormat",
       "address": "0x0208e57c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "room-number format string"
     },
     {
-      "symbol": "data_0208e58c",
+      "symbol": "sCrashLoopProcFormat",
       "address": "0x0208e58c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "loop-process format string"
     },
     {
-      "symbol": "data_0208e59c",
+      "symbol": "sCrashProfNameFormat",
       "address": "0x0208e59c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -139,32 +139,32 @@
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_0209cdcc",
+      "symbol": "gCrashScreenUnlockStep",
       "address": "0x0209cdcc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "crash-screen input state machine byte, padded to the next word."
     },
     {
-      "symbol": "data_0209cdd0",
+      "symbol": "gCrashScreenShown",
       "address": "0x0209cdd0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "crash-screen shown/dirty byte, padded to the next word."
     },
     {
-      "symbol": "data_0209cdd4",
+      "symbol": "gCrashAssertMessage",
       "address": "0x0209cdd4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "crash extra-message pointer printed by ShowCrashScreen."
     },
     {
-      "symbol": "data_0209cdd8",
+      "symbol": "gCrashAssertLine",
       "address": "0x0209cdd8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "crash extra-message value printed beside data_0209cde0."
+      "evidence": "crash extra-message value printed beside gCrashAssertFile."
     },
     {
       "symbol": "gSavedRegisterValues",
@@ -174,21 +174,21 @@
       "evidence": "pointer to the exception register dump ShowCrashScreen prints."
     },
     {
-      "symbol": "data_0209cde0",
+      "symbol": "gCrashAssertFile",
       "address": "0x0209cde0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "crash extra-message header value."
     },
     {
-      "symbol": "data_0209cde4",
+      "symbol": "gCrashScreenPreviousKeys",
       "address": "0x0209cde4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "previous keypad state used for edge detection by func_02013f4c."
     },
     {
-      "symbol": "data_0209cde8",
+      "symbol": "gCrashScreenPrintBuffer",
       "address": "0x0209cde8",
       "size": "0x100",
       "binding": "STB_GLOBAL",

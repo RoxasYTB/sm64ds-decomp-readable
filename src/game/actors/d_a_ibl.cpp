@@ -19,7 +19,7 @@
  * - gCurrentSublevel is the level id (a signed byte). The tests 6, 0x16,
  *   0x18 and 0x19 have no level names here, and neither do the distances,
  *   speeds and kill heights chosen from them.
- * - func_020383f0 and func_02038414 are the two probes picked by that
+ * - dBgCh_Actr_UpdateContinuousNoLava_Veneer and UpdateDiscreteNoLava2Veneer are the two probes picked by that
  *   level id. func_02012694 plays a bank-3 sound at a position.
  * - InitResources shifts param1 through GetParam1(); see the accessor.
  */
@@ -128,7 +128,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
    not vanished (mIsVanish), mdCcAc_c.hitFlags decides what happens:
      - the mega-character bit: the ball is lifted by OnAimedAtWithEgg's answer
        (130 units), handed to KillByInvincibleChar (which starts the
-       mDeathState 8 knock-away that func_ov002_020ad660 then steps), and its
+       mDeathState 8 knock-away that UpdateKillByWallOrGround then steps), and its
        ground flag is cleared;
      - an attack bit (punch, kick, breakdance, slide kick, per dCc_c.h's
        best-effort and unproven bit table): when the daPly_c's
@@ -182,8 +182,8 @@ void daIbl_c::CheckContact() {
 }
 
 /* The wall and floor probe. mHitWall is cleared, the collision object is
-   updated (sublevel 0x19 runs func_020383f0, every other sublevel
-   func_02038414; both unidentified), and mHitWall is set when the ball touches
+   updated (sublevel 0x19 runs dBgCh_Actr_UpdateContinuousNoLava_Veneer, every other sublevel
+   UpdateDiscreteNoLava2Veneer; both unidentified), and mHitWall is set when the ball touches
    a wall and the angle between the ball's heading mPrevAngle.y and the wall
    normal's angle exceeds a quarter turn (0x4000), i.e. it is heading into
    the wall. On the ground it copies the floor normal to mFloorNormal and,
@@ -194,9 +194,9 @@ void daIbl_c::CheckContact() {
 void daIbl_c::UpdateWallAndFloor() {
     mHitWall = 0;
     if (gCurrentSublevel == 0x19)
-        func_020383f0(&mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&mWithMeshClsn);
     else
-        mWithMeshClsn.func_02038414();
+        mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     if (mWithMeshClsn.IsOnWall() != 0) {
         mWithMeshClsn.GetWallResult()->surface.CopyNormalTo(mWallNormal);
         short a = cstd::atan2(mWallNormal.x, mWallNormal.z);
@@ -348,7 +348,7 @@ int daIbl_c::AdvancePath() {
 }
 
 /* Kinds 2 and 4, the path followers. First the knock-away death that
- * KillByInvincibleChar starts: func_ov002_020ad660 steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
+ * KillByInvincibleChar starts: UpdateKillByWallOrGround steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
  * the flags 3 passed here it also spawns the coin and calls
  * KillAndTrackInDeathTable itself before returning 2) and, on 2, the ball
  * puffs (a Particle) and plays the break sound. Then the contact check, and with mDeathState 8 the handler
@@ -370,7 +370,7 @@ void daIbl_c::PathBehavior() {
     int vy;
 
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByWallOrGround(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -445,7 +445,7 @@ void daIbl_c::RollOffBehavior() {
     int r;
 
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByWallOrGround(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -505,7 +505,7 @@ void daIbl_c::RollOffBehavior() {
 void daIbl_c::FreeRollBehavior() {
     int r;
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByWallOrGround(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;

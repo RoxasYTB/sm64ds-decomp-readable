@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _ffltu at 0x01ffa440 (ITCM), formerly catalogued as func_01ffa440 -- unsigned 32-bit integer to
+// _ffltu (ITCM), formerly catalogued as func_01ffa440 -- unsigned 32-bit integer to
 // float conversion. Toolchain runtime, shipped as assembly; there is no C source for it in
 // the game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(float)u` on
 // an unsigned (checked by compiling that expression).
@@ -10,7 +10,7 @@
 // value with the top bit set is already in range at the 0x9e exponent bias (127 + 31).
 // From there it runs the same tail its signed twin does: the eight bits shifted out of
 // the bottom are captured in r2, and if any of them are set the result is inexact, so it
-// reads the FP status word through func_0207322c, sets the inexact flag, and then picks a
+// reads the FP status word through __rt_fp_status_addr, sets the inexact flag, and then picks a
 // rounding direction from the mode bits -- round-to-nearest with ties to even (the
 // `ands r1, r2, #0x7f` / `andeqs r1, r0, #1` pair), toward +infinity, or toward zero.
 //
@@ -19,7 +19,7 @@
 // range on instructions that are unreachable from func_01ffa4bc's own entry: the
 // assembler laid this routine's two out-of-line tails out inside its neighbour.
 // 0x01ffa538 is the `add r0, r0, #1; bx lr` round-away-from-zero tail, and 0x01ffa558 is
-// the enabled-trap exit that leaves through func_0206ddcc with the packed exception code
+// the enabled-trap exit that leaves through SoftFp_TrapFloatUnary with the packed exception code
 // 0x40000308. No C construct expresses a jump into another function's interior, so both
 // are named by their addresses and branched to as externs -- the same idea `_fadd_core`
 // and `_fsub_core` use to tie _fadd and _fsub together, but without a
@@ -33,7 +33,7 @@
 // The argument registers are pushed across the call as they are in every other routine in
 // this block, which is the tell that these are one hand-written assembly file.
 
-extern unsigned int *func_0207322c(void);
+extern unsigned int *__rt_fp_status_addr(void);
 
 asm float _ffltu(unsigned int value)
 {
@@ -51,7 +51,7 @@ _L01c:
     orr r0, r0, r3, lsl #23
     bxeq lr
     stmdb sp!, {r0, r2, r3, ip, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r1, r0
     ldmia sp!, {r0, r2, r3, ip, lr}
     ldr r3, [r1]

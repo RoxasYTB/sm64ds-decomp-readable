@@ -18,8 +18,8 @@
  * The helpers are members with coined names: icon_c::Place, the three
  *   graphCallback_c setters, RenderIcons, SetSlotBorderPalette and
  *   RenderPlayerScores. The cartridge keeps none of their spellings.
- * Leftover: func_0203d974 is still the arm9 vs/region gate
- *   (MB_IsMultiBootChild, else data_020a0f10). This TU's icon_c::Render
+ * Leftover: Link_IsNotHost is still the arm9 vs/region gate
+ *   (MB_IsMultiBootChild, else gLinkLocalPlayerId). This TU's icon_c::Render
  *   case 13. Naming belongs in arm9.
  * Leftover: ApproachLinear2 stays mangled. No header. This TU's
  *   icon_c::Behavior.
@@ -29,7 +29,7 @@
  *   width/height pairs (4-byte stride). Their BSS remains external. The
  *   sprite templates and pointer lists now have native definitions below;
  *   original artwork names are still unknown.
- * Leftover: data_0209b2e4 is still the linker name of the selected
+ * Leftover: gVsCourseIndex is still the linker name of the selected
  *   character. This TU's icon_c::Behavior. Naming belongs in arm9.
  * Leftover: g_profile_ENTRY / g_profile_RESULT live outside this TU
  *   (S14). leftover return new belongs with the factories.
@@ -69,9 +69,9 @@ extern "C" {
 void DecompressLZ16(void *, void *);
 void Deallocate(void *);
 
-extern unsigned char data_0209b2e4;
+extern unsigned char gVsCourseIndex;
 
-extern int func_0203d974(void);
+extern int Link_IsNotHost(void);
 
 int GetLanguageIndex(void);
 
@@ -193,7 +193,7 @@ void dScEntry_c::icon_c::Render() {
         break;
 
     case ENTRY_ICON_COURSE_MARKER:
-        if (func_0203d974() != 0 && unk_020 >= 4)
+        if (Link_IsNotHost() != 0 && unk_020 >= 4)
             return;
         sprite = sCharacterIconSprites[unk_020];
         break;
@@ -212,11 +212,11 @@ void dScEntry_c::icon_c::Render() {
  * taking the new pick once out of sight. */
 void dScEntry_c::icon_c::Behavior() {
     if (unk_01c == ENTRY_ICON_COURSE_MARKER) {
-        if (unk_020 == data_0209b2e4) {
+        if (unk_020 == gVsCourseIndex) {
             ApproachLinear2(mY, 20, 8);
         } else {
             if (ApproachLinear2(mY, -36, 8) != 0)
-                unk_020 = data_0209b2e4;
+                unk_020 = gVsCourseIndex;
         }
     }
     dThIcon_c::Behavior();
@@ -311,9 +311,9 @@ void dScEntry_c::RenderIcons() {
 
 /* recovered: dScEntry_c recolours the border of one VS/wireless entry-menu slot box.
  *
- * G2_GetBG1ScrPtr gives the BG1 screen map and func_02030958 maps the slot index to
+ * G2_GetBG1ScrPtr gives the BG1 screen map and Session_GetSlotOfRank maps the slot index to
  * the entry's palette row. The box for `slot` starts at row 4 + 2n, column 4, with a
- * row pitch of 5 + n rows, where n = 4 - data_0209fc50 (the player count), so the
+ * row pitch of 5 + n rows, where n = 4 - gSessionPlayerCount (the player count), so the
  * entry offset is slot * (32n + 0xa0) + (64n + 0x84).
  *
  * The border is written as four single entries - the left and right columns of rows 1
@@ -331,9 +331,9 @@ void dScEntry_c::RenderIcons() {
 
 extern "C" {
 
-int func_02030958(int val);
+int Session_GetSlotOfRank(int val);
 }
-extern u8 data_0209fc50;
+extern u8 gSessionPlayerCount;
 
 static inline void SetPalette(u16 *entry, u16 pal) {
     *entry = (*entry & 0xfff) | (u16)(pal << 12);
@@ -341,9 +341,9 @@ static inline void SetPalette(u16 *entry, u16 pal) {
 
 /* Paints the border of player slot slot in its station's palette, dimmer when dim. */
 void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
-    int players = data_0209fc50;
+    int players = gSessionPlayerCount;
     u16 *map = (u16 *)G2_GetBG1ScrPtr();
-    u16 pal = func_02030958(slot) + 10;
+    u16 pal = Session_GetSlotOfRank(slot) + 10;
     u16 *p;
     int i;
     int n = 4 - players;
@@ -366,7 +366,7 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
 
 /* recovered: dScEntry_c draws the per-player rows of the VS/wireless entry menu.
  *
- * One row per joined player (data_0209fc50 of them). With d = 4 - players, the rows
+ * One row per joined player (gSessionPlayerCount of them). With d = 4 - players, the rows
  * start at x = sScoreRowStartX[d] and step by 16d + 0x38, which is how the layout
  * spreads two players wider apart than four.
  *
@@ -401,12 +401,12 @@ extern char data_0209ee90[];
 }
 
 static inline int EntryPlayerIndex(int slot) {
-    return func_02030958(slot);
+    return Session_GetSlotOfRank(slot);
 }
 
 /* Draws every player's icon and score below the figures. */
 void dScEntry_c::RenderPlayerScores() {
-    int count = data_0209fc50;
+    int count = gSessionPlayerCount;
     int stride;
     int tens;
     int hundreds;

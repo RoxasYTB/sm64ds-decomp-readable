@@ -1,5 +1,5 @@
 //cpp
-/* The dExt model family: one translation unit, arm9 .text 0x0201577c..0x020171c8.
+/* The dExt model family: one translation unit.
 
    Eleven classes, all under their cartridge RTTI names:
      dExtModel_c          the root (pure-virtual DoSetFile)
@@ -15,8 +15,8 @@
      dExtAnmMaterial_c    dExtFrameCtrl_c over a BMA file
 
    One object, from two independent pieces of evidence. The .text run tiles
-   from dClipper's C1 (ends 0x0201577c) to dFdDummy_c (0x020171c8) with no
-   foreign class between. And the .data block 0x0208e738..0x0208e9e0, between
+   from dClipper's C1 (ends 0x0201577c) to dFdDummy_c with no
+   foreign class between. And the .data block, between
    dClipper's vtable and dFader_c's typeinfo, holds every one of these
    classes' _ZTI, _ZTS and _ZTV records interleaved with one another, led by
    the textures-loaded flag AddToCommonModelDataArr reads -- one compiler
@@ -27,7 +27,7 @@
    The six _ZThn80_ destructor thunks are generated after every function, in
    the source order of the three multiply-inheriting destructors that need
    them (dExtAnmModel_c, dExtBlendAnmModel_c, dExtAnm2Model_c); that is the
-   block that closes the run at 0x02017168..0x020171c8.
+   block that closes the run.
 
    RTTI is on, as the cartridge was compiled: the records above are the
    compiler's own, and every type name the TU emits has its cartridge home
@@ -51,14 +51,14 @@
 #include "BCA_File.h"
 #include "nitro/fx/fx_cp.h"
 
-/* func_02046e28 uses these local C-layout views in its implementation TU. */
+/* BMA_ApplyFrame uses these local C-layout views in its implementation TU. */
 struct Model;
 struct MatAnimData;
 
 extern Matrix4x3 gViewMtx;
 /* local extern: the camera-space matrix the Render paths use */
 /* local extern: no header declares it; sizes the transforms buffer from the file */
-extern "C" int func_02046564(void *file);
+extern "C" int BMD_GetTransformBufferSize(void *file);
 #include "Dst.h"
 /* defined below; dExtCommonModel_c and dExtShadowModel_c take their pooled
    components from it */
@@ -67,9 +67,9 @@ extern "C" {
 /* local extern: LoadFile.c defines int(int); the file comes back as a
    pointer here (banked return row). */
 void *LoadFile(int ov0ID);
-/* local extern: func_020469e0.c defines int(int *). The caller's shard
+/* local extern: ModelFile_GetKeptSize.c defines int(int *). The caller's shard
    matched this spelling (banked rows). */
-int func_020469e0(void *ptr);
+int ModelFile_GetKeptSize(void *ptr);
 }
 
 /* local extern: no header declares it; dExtModel_c's destructor frees the file.
@@ -80,18 +80,18 @@ extern "C" void Deallocate(void *ptr);
    the same word. */
 extern int data_0209cef0;
 u32 TrimModelFile(void *ptr);
-/* int frame: a short parameter sign-extends func_020162a4 and that function
+/* int frame: a short parameter sign-extends PoseBoneFromOtherAnim and that function
    no longer reproduces. C linkage matches Model4.cpp. */
-extern "C" void func_02045e2c(int obj, int i, BCA_File *a, int b);
+extern "C" void ModelComponents_SetBoneAnimation(int obj, int i, BCA_File *a, int b);
 /* local extern: blends verts toward the old pose in Virtual10/UpdateVerts
    while blendWeight is still below 1.0. Definition takes char *. */
 
 /* local extern: no header declares it; sizes the mBlendBuffer blend buffer off the
    file: numBones matrices. */
-extern "C" int func_020462bc(void *file);
+extern "C" int BMD_GetBlendBufferSize(void *file);
 /* local extern: no header declares it; initializes ModelComponents' side of
-   the blend buffer. Spelled (int *, int) the way func_020462b4.c defines it */
-void func_020462b4(int *data, int buf);
+   the blend buffer. Spelled (int *, int) the way Model4.cpp defines it */
+void Model_SetBlendBuffer(int *data, int buf);
 /* local extern: dExtShadowModel_c's live list head, and the flag RenderAll
    sets once it has drawn the list (InitModel stops linking until CleanAll) */
 /* sShadowModelList is defined with the common-model pool below.
@@ -106,16 +106,16 @@ extern BMD_File gShadowCubeModel;
 extern BMD_File gShadowCylinderModel;
 extern "C" {
 /* local extern: no header declares it; the shadow scale matrix */
-void func_0203c178(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
+void MTX_Scale43_Veneer(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
 /* local extern: the texture-animation helpers. Each Prepare's ROM body is a
    0xc long-call veneer (ldr ip, [pc]; bx ip); the registers pass through
    untouched, so the helper's own two-argument signature is the call surface. */
-void func_02046d50(BMD_File *model, BTP_File *file);
-void func_02046bbc(ModelComponents *model, BTP_File *file, unsigned int frame);
-void func_02046b64(BMD_File *model, BTA_File *file);
-void func_020469e8(ModelComponents *model, BTA_File *file, int frame);
-void func_020470e8(BMD_File *model, BMA_File *file);
-void func_02046e28(ModelComponents *model, BMA_File *file, unsigned short frame);
+void BTP_BindToModel(BMD_File *model, BTP_File *file);
+void BTP_ApplyFrame(ModelComponents *model, BTP_File *file, unsigned int frame);
+void BTA_BindToModel(BMD_File *model, BTA_File *file);
+void BTA_ApplyFrame(ModelComponents *model, BTA_File *file, int frame);
+void BMA_BindToModel(BMD_File *model, BMA_File *file);
+void BMA_ApplyFrame(ModelComponents *model, BMA_File *file, unsigned short frame);
 }
 
 /* 0xc-byte records in the common model data array sCommonModelDataArr,
@@ -131,13 +131,13 @@ struct CommonModelData {
    The row array is C linkage: a C++ file-scope struct emits an empty __sinit. */
 dExtShadowModel_c *sShadowModelList;
 int sNumCommonModelData;
-int data_0208e738 = 1;
+int gLoadTexturesOnRegister = 1;
 #pragma cplusplus off
 struct CommonModelData sCommonModelDataArr[100];
 #pragma cplusplus on
 
 /* ---------------------------------------------------------------------------
-   dExtModel_c and dExtSimpleModel_c, 0x020169d8..0x02017168: the
+   dExtModel_c and dExtSimpleModel_c: the
    dExtSimpleModel_c run, the dExtModel_c edge interleaved with it, and the
    unnamed helpers between them.
    --------------------------------------------------------------------------- */
@@ -156,13 +156,13 @@ dExtModel_c::~dExtModel_c() {
 }
 
 /* Trims a set-up model file's allocation down to the size its header
-   reports (func_020469e0). Coined name. */
+   reports (ModelFile_GetKeptSize). Coined name. */
 u32 TrimModelFile(void *ptr) {
     if (!ptr)
         return 0;
     Heap *heap = Memory::defaultHeapPtr;
     heap->_Sizeof(ptr);
-    u32 newSize = func_020469e0(ptr);
+    u32 newSize = ModelFile_GetKeptSize(ptr);
     return heap->Reallocate(ptr, newSize);
 }
 
@@ -205,7 +205,7 @@ void *dExtSimpleModel_c::AddToCommonModelDataArr(BMD_File &file) {
     p->components = 0;
     p->buffer = 0;
     sNumCommonModelData = sNumCommonModelData + 1;
-    if (data_0208e738 == 0)
+    if (gLoadTexturesOnRegister == 0)
         return p;
     LoadTexAndPal(file);
     return p;
@@ -222,14 +222,14 @@ ModelComponents *GetCommonModelComponents(BMD_File *file) {
         e->components = (ModelComponents *)::operator new(0x14);
         if (e->components == 0)
             return 0;
-        e->buffer = ::operator new[](func_02046564(file));
+        e->buffer = ::operator new[](BMD_GetTransformBufferSize(file));
         b = e->buffer;
         if (b == 0) {
             ::operator delete(e->components);
             e->components = 0;
             return 0;
         }
-        ((RuntimeModel *)e->components)->func_020462d0((Desc *)file, (ElemA *)b);
+        ((RuntimeModel *)e->components)->BuildFromBmd((Desc *)file, (ElemA *)b);
     }
     return e->components;
 }
@@ -277,11 +277,11 @@ int dExtSimpleModel_c::DoSetFile(char *file_, int a, int b) {
     BMD_File *file = (BMD_File *)file_;
     void *buffer;
     AddToCommonModelDataArr(*file);
-    transformsBuf = ::operator new[](func_02046564(file));
+    transformsBuf = ::operator new[](BMD_GetTransformBufferSize(file));
     buffer = transformsBuf;
     if (buffer == 0)
         return 0;
-    ((RuntimeModel *)&data)->func_020462d0((Desc *)file, (ElemA *)buffer);
+    ((RuntimeModel *)&data)->BuildFromBmd((Desc *)file, (ElemA *)buffer);
     data.UpdateVertsUsingBones();
     if (a != 0)
         SetMaterialFlags(0x8000);
@@ -293,7 +293,7 @@ int dExtSimpleModel_c::DoSetFile(char *file_, int a, int b) {
 
 void dExtSimpleModel_c::Virtual10(Matrix4x3 &mat) {
     *data.transforms = mat;
-    data.func_02045074(data.modelFile->bones);
+    data.ComposeBoneTree(data.modelFile->bones);
 }
 
 void dExtSimpleModel_c::Render(const VecFx32 *scale) {
@@ -328,7 +328,7 @@ void dExtSimpleModel_c::SetPolygonID(int id) {
     data.SetPolygonID(id);
 }
 
-void dExtSimpleModel_c::func_02016aac(int id, int index) {
+void dExtSimpleModel_c::SetMaterialPolygonIdAt(int id, int index) {
     data.SetMaterialPolygonID(id, index);
 }
 
@@ -354,24 +354,24 @@ void dExtSimpleModel_c::ShowMaterial(int boneID, int listIdx) {
     mats[ids[listIdx]].flags &= 0x7fffffff;
 }
 
-void dExtSimpleModel_c::func_02016a14(int color) {
+void dExtSimpleModel_c::SetDiffuseColor(int color) {
     data.SetDiffuse(color);
 }
 
-void dExtSimpleModel_c::func_02016a04(int color) {
+void dExtSimpleModel_c::SetAmbientColor(int color) {
     data.SetAmbient(color);
 }
 
-void dExtSimpleModel_c::func_020169f4(int color) {
+void dExtSimpleModel_c::SetEmissionColor(int color) {
     data.SetEmission(color);
 }
 
-void dExtSimpleModel_c::func_020169d8(int index, unsigned int value) {
+void dExtSimpleModel_c::SetMaterialEmissionColor(int index, unsigned int value) {
     data.SetMaterialEmission(value, index);
 }
 
 /* ---------------------------------------------------------------------------
-   dExtAnmModel_c, 0x02016714..0x020169d8: the method run, then D2, D0, D1,
+   dExtAnmModel_c: the method run, then D2, D0, D1,
    C1 and C2.
    --------------------------------------------------------------------------- */
 
@@ -411,7 +411,7 @@ void dExtAnmModel_c::Virtual18(u32 mat, const Vector3 *scale) {
 
 /* Refresh bones without touching verts -- UpdateVerts' first half kept
    file-local; daMoray_c calls it on a dExtBlendAnmModel_c*. */
-void dExtAnmModel_c::func_020167a4() {
+void dExtAnmModel_c::UpdateBonesOnly() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
 }
@@ -438,7 +438,7 @@ void dExtAnmModel_c::Copy(const dExtAnmModel_c &src, char *newFile) {
 }
 
 /* ---------------------------------------------------------------------------
-   dExtBlendAnmModel_c, 0x020163e0..0x02016714: the method run, then D0, D1
+   dExtBlendAnmModel_c: the method run, then D0, D1
    and C1.
    --------------------------------------------------------------------------- */
 
@@ -464,14 +464,14 @@ int dExtBlendAnmModel_c::DoSetFile(char *file, int a, int b) {
 }
 
 /* DoSetFile's tail: allocates the mBlendBuffer blend buffer sized off the file and
-   hands it plus the ModelComponents member to func_020462b4. It sits between
+   hands it plus the ModelComponents member to Model_SetBlendBuffer. It sits between
    UpdateVerts and DoSetFile in the ROM. Coined name. */
 int dExtBlendAnmModel_c::InitBlendBuffer(char *file) {
-    mBlendBuffer = ::operator new[](func_020462bc(file));
+    mBlendBuffer = ::operator new[](BMD_GetBlendBufferSize(file));
     void *p = mBlendBuffer;
     if (p == 0)
         return 0;
-    func_020462b4((int *)&data, (int)p);
+    Model_SetBlendBuffer((int *)&data, (int)p);
     return 1;
 }
 
@@ -479,7 +479,7 @@ void dExtBlendAnmModel_c::UpdateVerts() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
     if (blendWeight < 0x1000) {
-        data.func_0204531c(blendWeight);
+        data.BlendBones(blendWeight);
     } else {
         data.UpdateVertsUsingBones();
     }
@@ -489,7 +489,7 @@ void dExtBlendAnmModel_c::Virtual10(Matrix4x3 &mat) {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
     if (blendWeight < 0x1000) {
-        data.func_0204531c(blendWeight);
+        data.BlendBones(blendWeight);
     } else {
         dExtSimpleModel_c::Virtual10(mat);
     }
@@ -531,7 +531,7 @@ void dExtBlendAnmModel_c::SetAnim(BCA_File &animFile, int numBlendFrames, int fl
 }
 
 /* ---------------------------------------------------------------------------
-   dExtAnm2Model_c, 0x02016254..0x020163e0: the method run, then D0, D1 and
+   dExtAnm2Model_c: the method run, then D0, D1 and
    C1. A dExtAnmModel_c that carries a second dExtFrameCtrl_c (otherAnim) and
    the BCA file it plays (otherFile).
    --------------------------------------------------------------------------- */
@@ -561,14 +561,14 @@ void dExtAnm2Model_c::Func_020162C4(BCA_File *animFile, int flags, fx32 speed, u
 /* Pose bone `bone` from the second animation at its current frame. daPly_c
    calls it on a body model with bone 8; the int `self` keeps daPly_c's
    declaration and this definition in agreement. */
-void dExtAnm2Model_c::func_020162a4(int bone) {
+void dExtAnm2Model_c::PoseBoneFromOtherAnim(int bone) {
     s32 frame = otherAnim.currFrame;
-    func_02045e2c((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
+    ModelComponents_SetBoneAnimation((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
 }
 
 /* Release bone `bone` back to the primary animation (no file, frame 0). */
-void dExtAnm2Model_c::func_0201628c(int bone) {
-    func_02045e2c((int)&data, bone, 0, 0);
+void dExtAnm2Model_c::ReleaseBoneToMainAnim(int bone) {
+    ModelComponents_SetBoneAnimation((int)&data, bone, 0, 0);
 }
 
 /* otherAnim.Copy(src) upcasts src to its dExtFrameCtrl_c BASE (+0x50): the
@@ -583,7 +583,7 @@ void dExtAnm2Model_c::Copy(const dExtAnm2Model_c &src, char *newFile, BCA_File *
 }
 
 /* ---------------------------------------------------------------------------
-   dExtCommonModel_c, 0x0201609c..0x02016254: the dExtModel_c sibling whose
+   dExtCommonModel_c: the dExtModel_c sibling whose
    rendering state is a POINTER into a pooled ModelComponents block
    (GetCommonModelComponents) rather than an in-place struct.
    --------------------------------------------------------------------------- */
@@ -636,7 +636,7 @@ void dExtCommonModel_c::SetPolygonID(u32 id) {
 }
 
 /* ---------------------------------------------------------------------------
-   dExtShadowModel_c, 0x02015d38..0x0201609c: the dExtModel_c sibling that
+   dExtShadowModel_c: the dExtModel_c sibling that
    draws an actor's ground shadow from a shared cylinder or cuboid BMD_File.
    Every live instance sits on a global intrusive doubly-linked list (head
    sShadowModelList): InitModel links in, the destructor unlinks, RenderAll
@@ -734,7 +734,7 @@ void dExtShadowModel_c::RenderAll() {
     if (node) {
         do {
             ModelComponents *model = node->data;
-            func_0203c178(&gScratchMtx, node->scale.x, node->scale.y, node->scale.z);
+            MTX_Scale43_Veneer(&gScratchMtx, node->scale.x, node->scale.y, node->scale.z);
             MTX_Concat43(&gScratchMtx, node->mat, &gScratchMtx);
             gScratchMtx.t.y += 0x2000;
             MTX_Concat43(&gScratchMtx, &gViewMtx, &gScratchMtx);
@@ -749,9 +749,9 @@ void dExtShadowModel_c::RenderAll() {
 }
 
 /* ---------------------------------------------------------------------------
-   dExtFrameCtrl_c, 0x02015a7c..0x02015d38: the animation-playback root, a
-   frame cursor the model and animation classes drive. LoadFile (0x0201794c)
-   and UpdateFileOffsets (0x020469ac) are statics of this class too, but they
+   dExtFrameCtrl_c: the animation-playback root, a
+   frame cursor the model and animation classes drive. LoadFile
+   and UpdateFileOffsets are statics of this class too, but they
    link in other translation units.
    --------------------------------------------------------------------------- */
 
@@ -855,7 +855,7 @@ void dExtFrameCtrl_c::Copy(const dExtFrameCtrl_c &anim) {
 }
 
 /* ---------------------------------------------------------------------------
-   dExtAnmTexPat_c, 0x0201597c..0x02015a7c: dExtFrameCtrl_c child driving
+   dExtAnmTexPat_c: dExtFrameCtrl_c child driving
    BTP-file playback.
    --------------------------------------------------------------------------- */
 
@@ -878,16 +878,16 @@ void dExtAnmTexPat_c::SetFile(BTP_File &animFile, int flags, fx32 speed, u16 sta
 }
 
 void dExtAnmTexPat_c::Update(ModelComponents &model) {
-    func_02046bbc(&model, file, (u16)((u32)currFrame >> 12));
+    BTP_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmTexPat_c::Prepare(BMD_File &model, BTP_File &animFile) {
-    func_02046d50(&model, &animFile);
+    BTP_BindToModel(&model, &animFile);
 }
 
 /* ---------------------------------------------------------------------------
-   dExtAnmTexSRT_c, 0x0201587c..0x0201597c: dExtFrameCtrl_c child driving
+   dExtAnmTexSRT_c: dExtFrameCtrl_c child driving
    BTA-file playback.
    --------------------------------------------------------------------------- */
 
@@ -908,16 +908,16 @@ void dExtAnmTexSRT_c::SetFile(BTA_File &animFile, int flags, fx32 speed, u16 sta
 }
 
 void dExtAnmTexSRT_c::Update(ModelComponents &model) {
-    func_020469e8(&model, file, (u16)((u32)currFrame >> 12));
+    BTA_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmTexSRT_c::Prepare(BMD_File &model, BTA_File &animFile) {
-    func_02046b64(&model, &animFile);
+    BTA_BindToModel(&model, &animFile);
 }
 
 /* ---------------------------------------------------------------------------
-   dExtAnmMaterial_c, 0x0201577c..0x0201587c: dExtFrameCtrl_c child driving
+   dExtAnmMaterial_c: dExtFrameCtrl_c child driving
    BMA-file playback. The lowest class in the object, so the last in source.
    --------------------------------------------------------------------------- */
 
@@ -938,10 +938,10 @@ void dExtAnmMaterial_c::SetFile(BMA_File &animFile, int flags, fx32 speed, u16 s
 }
 
 void dExtAnmMaterial_c::Update(ModelComponents &model) {
-    func_02046e28(&model, file, (u16)((u32)currFrame >> 12));
+    BMA_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmMaterial_c::Prepare(BMD_File &model, BMA_File &animFile) {
-    func_020470e8(&model, &animFile);
+    BMA_BindToModel(&model, &animFile);
 }

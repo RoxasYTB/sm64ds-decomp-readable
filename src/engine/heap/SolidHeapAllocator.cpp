@@ -1,6 +1,5 @@
 //cpp
-/* arm9/SolidHeapAllocator -- NitroSystem's frame heap (NNS_FND_frameheap.c),
- * .text 0x0204e964..0x0204eda4.
+/* arm9/SolidHeapAllocator -- NitroSystem's frame heap (NNS_FND_frameheap.c).
  *
  * The bodies follow the Sonic Rush Adventure decomp's
  * NitroSystem frameheap.c; pret has no copy of this file.

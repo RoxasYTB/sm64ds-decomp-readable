@@ -26,22 +26,22 @@
 struct dActor_c;
 
 /* Two of the arm9 bank-bound wrappers defined in src/engine/sound/Sound.cpp,
-   with their C names: func_0201267c is Sound::Play(3, id, *pos), and
-   func_02012790 is Sound::Play2D(2, id). */
+   with their C names: PlayBank3SoundAt is Sound::Play(3, id, *pos), and
+   Sound_PlayBank2_2D is Sound::Play2D(2, id). */
 extern "C" {
-void func_0201267c(unsigned int, const Vector3 *);
-unsigned int func_02012790(unsigned int);
+void PlayBank3SoundAt(unsigned int, const Vector3 *);
+unsigned int Sound_PlayBank2_2D(unsigned int);
 }
 
 /* Positioned sounds, defined in src/engine/sound/Sound.cpp. The position is
-   the sound's camera-space Vector3 (dActor_c::mCamSpacePos). func_0201251c
-   plays a one-shot; func_0201226c and func_02012194 keep a looping sound
+   the sound's camera-space Vector3 (dActor_c::mCamSpacePos). Sound_PlayAtWithPitch
+   plays a one-shot; Sound_KeepLoopingAtScaled and Sound_KeepLoopingAtWithPitch keep a looping sound
    going, taking the registry id it was given last time (0 for none) and
    returning the id now playing. */
 extern "C" {
-void func_0201251c(int, int, const Vector3 *, int);
-int func_0201226c(int, int, int, const Vector3 *, int, short);
-int func_02012194(int, int, int, int, int, const Vector3 *, short);
+void Sound_PlayAtWithPitch(int, int, const Vector3 *, int);
+int Sound_KeepLoopingAtScaled(int, int, int, const Vector3 *, int, short);
+int Sound_KeepLoopingAtWithPitch(int, int, int, int, int, const Vector3 *, short);
 }
 
 namespace Sound {
@@ -130,9 +130,9 @@ void LoadAndSetMusic_Layer3(u32);
 void StopLoadedMusic_Layer3();
 
 /* func_02048fd4 wrappers, defined in src/engine/sound/Sound2.cpp. */
-void Func_02048eb4();
-void Func_02048ec4();
-void Func_02048ee4();
+void SetSoundRange0();
+void SetSoundRange7();
+void SetSoundRange5();
 
 /* The override layer daPly_c drives: SetMusic(playerNo, music) installs a track
    (Sound.cpp ignores any player but the local one), and Sound::EndMusic takes

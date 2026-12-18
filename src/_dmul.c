@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _dmul at 0x01ff8708 (ITCM), also known as func_01ff8708 -- double-precision multiply.
+// _dmul (ITCM), also known as func_01ff8708 -- double-precision multiply.
 // The compiler emits a call to this for every `*` on a double; it is the toolchain's own
 // runtime, shipped as assembly, and there is no C source for it in the game.
 //
@@ -10,14 +10,14 @@
 // normalise-and-round step; the special cases (zero, denormal, infinity, NaN) are
 // straight-line tails rather than branches out of a compiled control-flow graph.
 //
-// Every exceptional path reads the FP status word through func_0207322c and, when the
-// matching trap is enabled, leaves through func_0206dd7c or func_0206dcd4 with a packed
+// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
+// matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
 // exception code. Those `bl` sites and the five pool words are its only references
 // outside the body. The six eors after the pool are the fallthrough into func_01ff8e10.
 
-extern unsigned int *func_0207322c(void);
-extern double func_0206dd7c(double a, int op);
-extern double func_0206dcd4(double a, double b, int op);
+extern unsigned int *__rt_fp_status_addr(void);
+extern double SoftFp_TrapDoubleUnary(double a, int op);
+extern double SoftFp_TrapDoubleDoubleResult(double a, double b, int op);
 
 asm double _dmul(double a, double b)
 {
@@ -80,7 +80,7 @@ _L0a0:
     ldmeqia sp!, {r4, r5, r6, r7, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -220,7 +220,7 @@ _L2bc:
     b _L054
 _L2dc:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r2, [r2]
@@ -255,7 +255,7 @@ _L2dc:
     ldmeqia sp!, {r4, r5, r6, r7, lr}
     bxeq lr
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -334,7 +334,7 @@ _L46c:
     ldmneia sp!, {r4, r5, r6, r7, lr}
     bxne lr
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -347,7 +347,7 @@ _L46c:
     bx lr
 _L4bc:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -366,7 +366,7 @@ _L4f4:
     mov r1, lr
     mov r0, #0
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -387,7 +387,7 @@ _L548:
     mov r1, lr
     mov r0, #0
     stmdb sp!, {r0, r1, r2, r3, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r12, r0
     ldmia sp!, {r0, r1, r2, r3, lr}
     ldr r3, [r12]
@@ -408,7 +408,7 @@ _L548:
     bx lr
 _L5a0:
     stmdb sp!, {r0, r1, r3, r12, lr}
-    bl func_0207322c
+    bl __rt_fp_status_addr
     mov r2, r0
     ldmia sp!, {r0, r1, r3, r12, lr}
     ldr r3, [r2]
@@ -452,7 +452,7 @@ _L63c:
     add sp, sp, #0x10
     sub r1, r1, #0x60000000
     ldr r2, [pc, #0x94]
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, r5, r6, r7, lr}
     bx lr
 _L654:
@@ -464,7 +464,7 @@ _L654:
     sub r12, r12, #0x600
     orr r1, r1, r12, lsl #20
     ldr r2, [pc, #0x68]
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, r5, r6, r7, lr}
     bx lr
 _L680:
@@ -476,21 +476,21 @@ _L680:
     add r12, r12, #0x600
     orr r1, r1, r12, lsl #20
     ldr r2, [pc, #0x40]
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, r5, r6, r7, lr}
     bx lr
 _L6ac:
     ldmia sp!, {r0, r1, r2, r3}
     ldr ip, [pc, #0x30]
     stmdb sp!, {r12}
-    bl func_0206dcd4
+    bl SoftFp_TrapDoubleDoubleResult
     add sp, sp, #4
     ldmia sp!, {r4, r5, r6, r7, lr}
     bx lr
 _L6c8:
     add sp, sp, #0x10
     ldr r2, [pc, #0x18]
-    bl func_0206dd7c
+    bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, r5, r6, r7, lr}
     bx lr
 _pool7ff00000:

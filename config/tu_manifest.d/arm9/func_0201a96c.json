@@ -1,14 +1,14 @@
 {
   "id": "arm9/func_0201a96c",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0201/func_0201a96c.cpp",
-  "promoted_source": "src/unnamed/arm9/0201/func_0201a96c.cpp",
+  "source": "src/system/watchdog/Watchdog_SetSuspended.cpp",
+  "promoted_source": "src/system/watchdog/Watchdog_SetSuspended.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "ONE FUNCTION. func_0201a96c is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: func_0201a8b4 ends at 0x0201a96c. BOTTOM EDGE: func_0201a9ec begins there.",
-    "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls func_0201aa18 on data_0209d574 and registers func_0201aaec on node data_0209d528. The 32-entry ring data_0209d534 sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. data_0209d5b8 follows it."
+    "ONE FUNCTION. Watchdog_SetSuspended is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: Watchdog_AlarmHandler ends at 0x0201a96c. BOTTOM EDGE: Watchdog_Suspend begins there.",
+    "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls func_0201aa18 on data_0209d574 and registers func_0201aaec on node data_0209d528. The 32-entry ring gHeldKeysHistory sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. data_0209d5b8 follows it."
   ],
   "sections": [
     {
@@ -34,10 +34,10 @@
   ],
   "functions": [
     {
-      "symbol": "func_0201a96c",
+      "symbol": "Watchdog_SetSuspended",
       "address": "0x0201a96c",
       "size": "0x80",
-      "legacy_source": "src/unnamed/arm9/0201/func_0201a96c.cpp",
+      "legacy_source": "src/system/watchdog/Watchdog_SetSuspended.cpp",
       "ordinal": 0
     }
   ],
@@ -51,7 +51,7 @@
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209d534",
+      "symbol": "gHeldKeysHistory",
       "address": "0x0209d534",
       "size": "0x40",
       "evidence": "the main loop's 32-entry button ring. It is not constructed here. It sits between the registration node and the alarm, and this TU's one .bss contribution has to be contiguous.",
@@ -69,17 +69,17 @@
       "address": "0x0209d5b8",
       "size": "0x94",
       "binding": "STB_GLOBAL",
-      "evidence": "The OSThread func_0201a1bc runs the card/IRQ work on, after this TU's watchdog state (data_0209d528..data_0209d5b8)."
+      "evidence": "The OSThread AsyncJob_IsDone runs the card/IRQ work on, after this TU's watchdog state (data_0209d528..data_0209d5b8)."
     }
   ],
   "compiler_only_output": [],
   "notes": [
-    "Folded __sinit_02074e0c into this TU. mwcc emits __sinit_func_0201a96c.cpp. The constructor calls func_0201aa18. ~WatchdogAlarm is not defined here; undefined_symbol_aliases maps it onto func_0201aaec, which stays in func_0201aaec.c. func_0201a96c stays the global definition it already was.",
+    "Folded __sinit_02074e0c into this TU. mwcc emits __sinit_Watchdog_SetSuspended.cpp. The constructor calls func_0201aa18. ~WatchdogAlarm is not defined here; undefined_symbol_aliases maps it onto func_0201aaec, which stays in func_0201aaec.c. Watchdog_SetSuspended stays the global definition it already was.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image, so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 while the recorded rom.sha256 is the fleet-canonical stock SHA-256. The divergent bytes are NDS container fields outside every module range. moduleSetSha256 matches the other intact entries."
   ],
   "init": [
     {
-      "symbol": "__sinit_func_0201a96c.cpp",
+      "symbol": "__sinit_Watchdog_SetSuspended.cpp",
       "address": "0x02074e0c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
@@ -88,7 +88,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_func_0201a96c.cpp",
+      "symbol": ".p__sinit_Watchdog_SetSuspended.cpp",
       "address": "0x02086b7c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -105,7 +105,7 @@
     },
     {
       "symbol": "_ZN13WatchdogAlarmD1Ev",
-      "canonical_symbol": "_Z13func_0201aaecP13WatchdogAlarm",
+      "canonical_symbol": "_Z17Watchdog_DestructP13WatchdogAlarm",
       "canonical_module": "arm9",
       "canonical_address": "0x0201aaec",
       "evidence": "~WatchdogAlarm is declared and not defined. The retail initializer registers func_0201aaec, which stays in func_0201aaec.c."
@@ -113,13 +113,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_func_0201a96c.cpp",
+      "symbol": "__sinit_Watchdog_SetSuspended.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_func_0201a96c.cpp",
+      "symbol": ".p__sinit_Watchdog_SetSuspended.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -144,7 +144,7 @@
       "source": "0x02074e18",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_Z13func_0201aa18P13WatchdogAlarm",
+      "symbol": "_Z18Watchdog_ConstructP13WatchdogAlarm",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201aa18"
@@ -174,7 +174,7 @@
       "source": "0x02074e3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z13func_0201aaecP13WatchdogAlarm",
+      "symbol": "_Z17Watchdog_DestructP13WatchdogAlarm",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0201aaec"
@@ -194,7 +194,7 @@
       "source": "0x02086b7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_func_0201a96c.cpp",
+      "symbol": "__sinit_Watchdog_SetSuspended.cpp",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02074e0c"
@@ -270,7 +270,7 @@
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
     "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
     "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
-    "object": "build/tu/arm9-func_0201a96c/func_0201a96c.o (gitignored)",
+    "object": "build/tu/arm9-Watchdog_SetSuspended/func_0201a96c.o (gitignored)",
     "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
     "functions_matched": 1,
     "functions_declared": 1,

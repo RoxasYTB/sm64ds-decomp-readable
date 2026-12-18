@@ -76,7 +76,7 @@ s32 daHuwa_c::OnAimedAtWithEgg() {
 }
 
 /* Poof, three coins, bone-1 particle, sound 0xd5, then the death table.
- * func_0201267c is Sound::Play(bank 3, id, pos). */
+ * PlayBank3SoundAt is Sound::Play(bank 3, id, pos). */
 void daHuwa_c::KillWithCoins() {
     Vector3 dust;
     Vector3 dustCopy;
@@ -105,7 +105,7 @@ void daHuwa_c::KillWithCoins() {
     VEC_Add(&dust, &mPos, &dust);
 
     Particle::System::NewSimple(kPtclHuwahuwaDefeat, dust.x, dust.y, dust.z);
-    func_0201267c(0xd5, &mCamSpacePos);
+    PlayBank3SoundAt(0xd5, &mCamSpacePos);
     KillAndTrackInDeathTable();
 }
 

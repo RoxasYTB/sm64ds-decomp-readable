@@ -121,7 +121,7 @@ void daBook_c::AimAtPlayer() {
  * 250 units to its -x or +x side (one random bit picks it), 65 units up,
  * at the touching player's depth and turned a quarter turn to cross it. */
 void daBook_c::SpawnShootBook() {
-    int bit = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 1;
+    int bit = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 1;
     if (mTouchedPlayer == 0)
         return;
     {
@@ -392,7 +392,7 @@ void daBook_c::StateSpawned() {
         mState = STATE_FLY;
         mHorzSpeed = kFlightSpeed;
         mdCcAcPos_c.flags &= ~1;
-        func_0201267c(kSfxTakeOff, &mCamSpacePos);
+        PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
     }
     ApproachLinear(mHorzSpeed, kFlightSpeed, 0x1000);
     UpdatePos(0);
@@ -412,7 +412,7 @@ void daBook_c::StateFly() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         mCoinType = 0;
         Die();
-        func_0201267c(kSfxImpact, &mCamSpacePos);
+        PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
         return;
     }
     if (mWithMeshClsn.IsOnWall() == 0)
@@ -427,7 +427,7 @@ void daBook_c::StateFly() {
     }
     mCoinType = 0;
     Die();
-    func_0201267c(kSfxImpact, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
 }
 
 /* STATE_WIND_UP, by frames of mStateTimer after the speed has ramped to 10
@@ -545,7 +545,7 @@ void daBook_c::StateWait() {
         u32 *p234 = &mdCcAcPos_c.flags;
         *p234 = *p234 & ~1;
     }
-    func_0201267c(kSfxTakeOff, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
 }
 
 /* The flying books' state machine; mState 6..10 belong to
@@ -633,7 +633,7 @@ int daBook_c::Render() {
 }
 
 int daBook_c::Behavior() {
-    func_0200f760(&mdCcAcPos_c);
+    MakeVanishLuigiWorkByPtr(&mdCcAcPos_c);
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
         /* Yoshi released the book (mEatenByYoshi, mSpitOutTimer == 5): save the
          * state, give it 0x8000 forward speed and let STATE_YOSHI_SKID bring

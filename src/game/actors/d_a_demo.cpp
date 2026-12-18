@@ -371,7 +371,7 @@ void daDemo_c::StepSprites() {
         if (mScroll->spriteActive[i] != 0) {
             if ((gGlobalTimer & 1) == 0) {
                 mScroll->spriteX[i] += mScroll->spriteVelX[i];
-                RandomIntInternal(&data_0209e650.value);
+                RandomIntInternal(&gActorRng.value);
                 if (mScroll->spriteVelX[i] >= 0) {
                     if (mScroll->spriteX[i] >= 0x140) {
                         mScroll->spriteActive[i] = 0;
@@ -406,7 +406,7 @@ void daDemo_c::RespawnSprites() {
             mScroll->spriteDelay[i] -= 1;
             if (mScroll->spriteDelay[i] == 0) {
                 if (mScroll->spriteActive[i] == 0) {
-                    unsigned int r = RandomIntInternal(&data_0209e650.value);
+                    unsigned int r = RandomIntInternal(&gActorRng.value);
                     if (r & 1) {
                         mScroll->spriteX[i] = -0x40;
                         mScroll->spriteVelX[i] = 1;
@@ -2646,7 +2646,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
     Vector3 v;
     if (first == gKuppaScriptFrame) {
         if ((*flag) != 0) {
-            int r = (inline_fn(RandomIntInternal(&data_0209e650.value)) >> 20) & 0xfff;
+            int r = (inline_fn(RandomIntInternal(&gActorRng.value)) >> 20) & 0xfff;
             int m = FX_MUL(r, 0xa000);
             this->mMagnitude = m + 0x19000;
         }
@@ -2655,7 +2655,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
             this->mPos.y -= 0x96000;
         }
         if (first != sLastCameraFlightSoundFrame) {
-            func_0201267c(0x6a, &this->mCamSpacePos);
+            PlayBank3SoundAt(0x6a, &this->mCamSpacePos);
             sLastCameraFlightSoundFrame = first;
         }
     }
@@ -2715,7 +2715,7 @@ int daDemo_c::PlaceFromRecord(unsigned char *p) {
     this->mScale.y = 0xb33;
     this->mScale.z = 0xb33;
     rv = mAnmModel->numFramesAndFlags;
-    u32 rnd = RandomIntInternal(&data_0209e650.value);
+    u32 rnd = RandomIntInternal(&gActorRng.value);
     mAnmModel->currFrame = ((unsigned short)(FX_MUL((int)((rnd >> 20) & 0xfff), rv) >> 12)) << 12;
     return 1;
 }
@@ -2827,12 +2827,12 @@ int daDemo_c::UpdateSpin() {
 int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     if (*flag != 0) {
         if (val == gKuppaScriptFrame)
-            func_02012790(0x17);
+            Sound_PlayBank2_2D(0x17);
         ApproachLinear(this->mPos.y, 0xfa000, 0xa000);
         this->mOpacity = 0x1f;
     } else {
         if (val == gKuppaScriptFrame)
-            func_02012790(0x16);
+            Sound_PlayBank2_2D(0x16);
         if (ApproachLinear(this->mPos.y, 0x32000, 0x5000) != 0)
             this->mOpacity = 0;
     }

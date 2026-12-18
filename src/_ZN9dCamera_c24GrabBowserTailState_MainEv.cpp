@@ -5,7 +5,7 @@
 extern struct CamMode data_020874cc;
 extern struct CamMode data_020874f4;
 
-/* Main of the state SetGrabBowserTailState enters (data_0209b128): while the
+/* Main of the state SetGrabBowserTailState enters (sCameraGrabBowserTailState): while the
  * mode is data_020874cc, ease mBaseAngleOffset (seeded by
  * GrabBowserTailState_Init) back to 0, and switch to data_020874f4 once it is
  * there. Then run the shared camera behaviour, UpdateDefaultCamera. */

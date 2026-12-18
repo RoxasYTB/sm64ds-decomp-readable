@@ -658,12 +658,12 @@
       "evidence": "The file's banner Leftover note and the comment on the declaration (#4326). Before #4326 the same calls spelled _ZN5Sound7PlaySubEjjj5Fix12IiEb, which the Fix12-by-value exemption covered."
     },
     {
-      "path": "src/unnamed/arm9/0201/func_02018c00.c",
+      "path": "src/system/file/myFS_LoadOverlayInfo.c",
       "rule": "raw-offset",
       "match": "(int*)(self+0x20",
       "count": 1,
-      "reason": "func_02018cbc moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
-      "evidence": "present on origin/main in src/unnamed/arm9/0201/func_02018cbc.c; folded into src/unnamed/arm9/0201/func_02018c00.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
+      "reason": "myFS_LoadOverlayInfoFromCard moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "evidence": "present on origin/main in src/unnamed/arm9/0201/func_02018cbc.c; folded into src/system/file/myFS_LoadOverlayInfo.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
     },
     {
       "path": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
@@ -878,7 +878,7 @@
       "rule": "handspelled-member",
       "match": "_ZN3IRQ11SetFIQStateEb",
       "count": 2,
-      "reason": "IRQ::SetFIQState(bool) and IRQ::SetIRQState(bool) are entry labels inside the hand-written func_0206d9cc and func_0206da18, and func_0206d868 passes them the saved word unnormalised. Declared in namespace IRQ with their bool parameter, the call adds the `!= 0` the ROM lacks; declared with int, the name mangles to a symbol the ROM does not have. The SDK primitives that shared the IRQ namespace now carry their NitroSDK names in nitro/os/system.h and nitro/os/interrupt.h; these two labels have no SDK counterpart, so no header declares them. Follow-up: give them a header once their primitives are reconstructed as C++.",
+      "reason": "IRQ::SetFIQState(bool) and IRQ::SetIRQState(bool) are entry labels inside the hand-written DisableFiqGetPrevious and DisableIrqGetPrevious, and func_0206d868 passes them the saved word unnormalised. Declared in namespace IRQ with their bool parameter, the call adds the `!= 0` the ROM lacks; declared with int, the name mangles to a symbol the ROM does not have. The SDK primitives that shared the IRQ namespace now carry their NitroSDK names in nitro/os/system.h and nitro/os/interrupt.h; these two labels have no SDK counterpart, so no header declares them. Follow-up: give them a header once their primitives are reconstructed as C++.",
       "evidence": "arm9/isdoverlay 6/6 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from src/unnamed/arm9/0206/func_0206d868.cpp on main, which this fold absorbs, with its `local extern:` note"
     },
     {
@@ -886,7 +886,7 @@
       "rule": "handspelled-member",
       "match": "_ZN3IRQ11SetIRQStateEb",
       "count": 2,
-      "reason": "IRQ::SetFIQState(bool) and IRQ::SetIRQState(bool) are entry labels inside the hand-written func_0206d9cc and func_0206da18, and func_0206d868 passes them the saved word unnormalised. Declared in namespace IRQ with their bool parameter, the call adds the `!= 0` the ROM lacks; declared with int, the name mangles to a symbol the ROM does not have. The SDK primitives that shared the IRQ namespace now carry their NitroSDK names in nitro/os/system.h and nitro/os/interrupt.h; these two labels have no SDK counterpart, so no header declares them. Follow-up: give them a header once their primitives are reconstructed as C++.",
+      "reason": "IRQ::SetFIQState(bool) and IRQ::SetIRQState(bool) are entry labels inside the hand-written DisableFiqGetPrevious and DisableIrqGetPrevious, and func_0206d868 passes them the saved word unnormalised. Declared in namespace IRQ with their bool parameter, the call adds the `!= 0` the ROM lacks; declared with int, the name mangles to a symbol the ROM does not have. The SDK primitives that shared the IRQ namespace now carry their NitroSDK names in nitro/os/system.h and nitro/os/interrupt.h; these two labels have no SDK counterpart, so no header declares them. Follow-up: give them a header once their primitives are reconstructed as C++.",
       "evidence": "arm9/isdoverlay 6/6 TEXT-VERIFIED (tools/tubuild.py verify); carried unchanged from src/unnamed/arm9/0206/func_0206d868.cpp on main, which this fold absorbs, with its `local extern:` note"
     },
     {
@@ -1234,7 +1234,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2S_GetBG2ScrPtr()+0x2000",
       "count": 1,
@@ -1242,7 +1242,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2S_GetBG2ScrPtr()+0x2800",
       "count": 1,
@@ -1250,7 +1250,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2S_GetBG2ScrPtr()+0x800",
       "count": 1,
@@ -1258,7 +1258,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2S_GetBG3CharPtr()+0x3000",
       "count": 1,
@@ -1266,7 +1266,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2S_GetBG3CharPtr()+0x6000",
       "count": 1,
@@ -1274,7 +1274,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2_GetBG2ScrPtr()+0x1000",
       "count": 1,
@@ -1282,7 +1282,7 @@
       "evidence": "src/engine/gx/GX_BgCnt.c defines the getter as `void *` returning a VRAM address (0x06000000/0x06200000 based), matching pret pokediamond GX_bgcnt.c; the call site's bytes are unchanged (rombuild --no-rom 106/106 exact)."
     },
     {
-      "path": "src/unnamed/arm9/0200/func_0200f13c.cpp",
+      "path": "src/system/display/MultiplayerScreens.cpp",
       "rule": "raw-offset",
       "match": "(char*)G2_GetBG2ScrPtr()+0x800",
       "count": 1,
@@ -1650,7 +1650,7 @@
       "evidence": "include/dScMgCurling2_c.h `u16 unk_55b0; /* 0x55b0, write-only: ResetGame zeroes it */`; fdiff _ZN15dScMgCurling2_c9ResetGameEv ov006 58/58 2004/b56"
     },
     {
-      "path": "src/unnamed/arm9/0201/func_02019dfc.cpp",
+      "path": "src/system/boot/MainLoop.cpp",
       "rule": "raw-offset",
       "match": "(int*)(data_0209ee90+0x108",
       "count": 1,

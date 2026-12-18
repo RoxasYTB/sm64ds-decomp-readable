@@ -1,6 +1,6 @@
 //cpp
 /* leftovers:
- * - func_02013c84 stays `extern "C"` under its cartridge name: callers in
+ * - CopyFileSaveData stays `extern "C"` under its cartridge name: callers in
  *   other TUs link it unmangled, and its body forwards to the member SaveFile.
  * - ClearSaveBlock likewise: the save-block wipe is a free function, kept C.
  * - MI_CpuFill8 and MI_CpuCopy8 are assembly
@@ -9,37 +9,37 @@
  */
 /* arm9/SaveData -- the save-file manager: coin and star records, cannons,
  * character intros, cap-loss flags, file slots and the minigame block,
- * folded at .text 0x02013568..0x02013e80. The span also carries the free
+ * in one .text run. The run also carries the free
  * functions that
- * share this TU's concern: func_02013c84 copies a file block and either
+ * share this TU's concern: CopyFileSaveData copies a file block and either
  * records the active file or forwards to SaveFile, ClearSaveBlock zeroes the
- * whole save block, and ClearCapHeldByToad..func_02013a88 are the cap-flag
+ * whole save block, and ClearCapHeldByToad..PlayerRegainCap are the cap-flag
  * helpers (clear/set/test the 0x8000000<<character and 0x1000000<<character
  * bits) around NumGlowingRabbitsFound. The 0x8000000<<character bit says a
  * castle Toad holds that character's lost cap: d_a_ply_methods.cpp sets it
- * (func_02013a00) when a player comes back to the castle capless, the
- * variant-1 Toad in d_a_kinopio.cpp tests it (func_02013a44) to wear the cap
- * and hand it back, and picking the cap up (func_02013a88, from
+ * (SetCapHeldByToad) when a player comes back to the castle capless, the
+ * variant-1 Toad in d_a_kinopio.cpp tests it (IsCapHeldByToad) to wear the cap
+ * and hand it back, and picking the cap up (PlayerRegainCap, from
  * d_a_obj_mario_cap.cpp) clears it with the lost-cap bit. mwccarm emits .text in reverse source order, so the
  * definitions below run ROM-descending; the roster reads ROM-ascending.
  *
- *   func_02013568..IsMinigameUnlocked -- minigame record tables, seen and unlock bits.
- *   SetCoinRecordIfHigher..func_02013944 -- coin and star records, cannons,
+ *   SetMinigameRecord..IsMinigameUnlocked -- minigame record tables, seen and unlock bits.
+ *   SetCoinRecordIfHigher..MarkGlowingRabbitFound -- coin and star records, cannons,
  *     minigame keys, character intros, the rabbit-count bit.
  *   NumGlowingRabbitsFound -- rabbit bits 20..27 of the flags word.
- *   ClearCapHeldByToad..func_02013a88 -- cap-flag clear/set/test helpers.
+ *   ClearCapHeldByToad..PlayerRegainCap -- cap-flag clear/set/test helpers.
  *   PlayerLoseCap..CanPlayerHaveCap -- cap-loss flags on the live block.
  *   SaveCurrentFile..SetDefaultValuesMg -- file and minigame writes.
- *   func_02013c84 -- block copy + active-file record / SaveFile forwarder.
+ *   CopyFileSaveData -- block copy + active-file record / SaveFile forwarder.
  *   EraseSaveFile..EraseAllSaveData -- slot and whole-block resets.
  *   ClearSaveBlock -- zero the save block.
  *
  * Every method is static: the ROM bodies take no `this` and reach the single
- * save block at 0x0209caa0 directly, declared here as a SaveBlock object
+ * save block directly, declared here as a SaveBlock object
  * (include/SaveBlock.h): the current file (FileSaveData, 0x44 bytes), the minigame block
  * (MinigameSaveData, 0x2e4 bytes, cart slot 3) and the active-file byte at
  * 0x328. The declaration form matters to the bytes: on an `int[]` view
- * mwccarm keeps the block address in one register across func_02013598's
+ * mwccarm keeps the block address in one register across MarkMinigameSeen's
  * branch, while the ROM reloads it per arm, which is what member access on a
  * struct object compiles to. The star bits (0x14), coin records (0x32) and
  * record tables (0x54) are reached through their own data_ symbols, as the
@@ -50,15 +50,15 @@
 #include "nitro/mi/memory.h"
 
 extern "C" {
-extern int data_0209caf4[][5];        /* the minigame record tables, at block + 0x54 */
+extern int gMinigameRecords[][5];        /* the minigame record tables, at block + 0x54 */
 extern u8 gGameMode;                  /* gate byte read by CanPlayerHaveCap */
-extern u8 data_0209cad2[];            /* coin records; local extern: no field on the byte array */
-extern unsigned char data_0209cab4[]; /* star bits per course */
+extern u8 gCourseCoinRecords[];            /* coin records; local extern: no field on the byte array */
+extern unsigned char gCourseStarBits[]; /* star bits per course */
 extern unsigned char gLastCollectedStarId;   /* last collected star id */
 /* local extern: no header declares it */
 extern int SublevelToLevel(int levelID);
 }
-extern void ClearCapHeldByToad(void); /* forward: called by func_02013a88 above its definition */
+extern void ClearCapHeldByToad(void); /* forward: called by PlayerRegainCap above its definition */
 extern void UnlockMinigame(int minigame); /* forward: defined at the end of this file */
 
 void ClearSaveBlock(void) {
@@ -108,7 +108,7 @@ int SaveData::EraseSaveFile(u32 fileID, char *saveArea) {
     return 0;
 }
 
-extern "C" int func_02013c84(int fileID, FileSaveData *src, s32 fileIndex, FileSaveData *dest) {
+extern "C" int CopyFileSaveData(int fileID, FileSaveData *src, s32 fileIndex, FileSaveData *dest) {
     MI_CpuCopy8(src, dest, 0x44);
     if (fileIndex < 0) {
         gSaveBlock.activeFile = fileID;
@@ -169,20 +169,20 @@ void SaveData::PlayerLoseCap() {
     gSaveBlock.file.flags1 |= (0x1000000u << gSaveBlock.file.mCharacter);
 }
 
-void func_02013a88(void) {
+void PlayerRegainCap(void) {
     if (!SaveData::CanPlayerHaveCap())
         return;
     gSaveBlock.file.flags1 &= ~(0x1000000u << gSaveBlock.file.mCharacter);
     ClearCapHeldByToad();
 }
 
-extern "C" int func_02013a44(void) {
+extern "C" int IsCapHeldByToad(void) {
     if (!SaveData::CanPlayerHaveCap())
         return 0;
     return gSaveBlock.file.flags1 & (0x8000000u << gSaveBlock.file.mCharacter);
 }
 
-void func_02013a00(void) {
+void SetCapHeldByToad(void) {
     if (!SaveData::CanPlayerHaveCap())
         return;
     gSaveBlock.file.flags1 |= (0x8000000u << gSaveBlock.file.mCharacter);
@@ -209,7 +209,7 @@ int SaveData::NumGlowingRabbitsFound() {
 }
 
 /* Sets flags2 bit (0x100000 << rabbit count). At 7 rabbits, also sets flags1 bit 0x80. */
-void func_02013944(void) {
+void MarkGlowingRabbitFound(void) {
     int count = SaveData::NumGlowingRabbitsFound();
     gSaveBlock.file.flags2 |= (0x100000u << count);
     if (count >= 7)
@@ -224,7 +224,7 @@ void SaveData::SetCharacterIntro(s32 character) {
     gSaveBlock.file.flags2 |= 1 << character;
 }
 
-int func_020138dc(void) {
+int NumRabbitsCaught(void) {
     int count = 0;
     int i;
     int f = gSaveBlock.file.minigameRabbits;
@@ -235,7 +235,7 @@ int func_020138dc(void) {
     return count;
 }
 
-extern "C" int func_02013890(int rabbit, int character) {
+extern "C" int IsRabbitCaught(int rabbit, int character) {
     if (character < 0) {
         int f = gSaveBlock.file.minigameRabbits;
         int m = 0xf << (rabbit * 4);
@@ -271,11 +271,11 @@ void OpenCannonInLevel(s8 levelID) {
 }
 
 int IsStarCollected(s32 courseID, s32 starID) {
-    return ((1 << starID) & data_0209cab4[courseID]) & 0xff;
+    return ((1 << starID) & gCourseStarBits[courseID]) & 0xff;
 }
 
 void CollectStar(int courseID, int starID) {
-    data_0209cab4[courseID] |= 1 << starID;
+    gCourseStarBits[courseID] |= 1 << starID;
     gLastCollectedStarId = starID;
 }
 
@@ -325,12 +325,12 @@ u8 NumStars(void) {
 }
 
 u8 SaveData::GetCoinRecord(u32 courseID) {
-    return data_0209cad2[courseID];
+    return gCourseCoinRecords[courseID];
 }
 
 void SaveData::SetCoinRecordIfHigher(int courseID, u8 coins) {
-    if (coins > data_0209cad2[courseID])
-        data_0209cad2[courseID] = coins;
+    if (coins > gCourseCoinRecords[courseID])
+        gCourseCoinRecords[courseID] = coins;
 }
 
 /* The minigame block's helpers, at the bottom of the TU's span. mg.unlocked
@@ -348,7 +348,7 @@ void UnlockMinigame(int minigame) {
     gSaveBlock.mg.unlocked |= 1 << minigame;
 }
 
-int func_020135d0(int minigame) {
+int IsMinigameUnseen(int minigame) {
     int res;
     if (minigame < 28) {
         res = !(gSaveBlock.mg.seenLo & (1 << minigame));
@@ -360,16 +360,16 @@ int func_020135d0(int minigame) {
 
 /* For minigame < 0x1c the byte store below shifts by a negative count, which
  * on ARM sets no bit; only the word store takes effect. */
-void func_02013598(int minigame) {
+void MarkMinigameSeen(int minigame) {
     if (minigame < 28)
         gSaveBlock.mg.seenLo |= 1 << minigame;
     gSaveBlock.mg.seenHi |= 1 << (minigame - 28);
 }
 
-int func_02013580(int table, int index) {
-    return data_0209caf4[table][index];
+int GetMinigameRecord(int table, int index) {
+    return gMinigameRecords[table][index];
 }
 
-void func_02013568(int table, int index, int value) {
-    data_0209caf4[table][index] = value;
+void SetMinigameRecord(int table, int index, int value) {
+    gMinigameRecords[table][index] = value;
 }

@@ -12,9 +12,9 @@
  *
  * What stays:
  * - gSilverNumberModelFile with gSNumberTextureSequenceFile (param1 bit
- *   4, the silver numbers), data_ov002_0210d9a8 with
+ *   4, the silver numbers), gNumberModelFile with
  *   gNumberTextureSequenceFile (the red ones): this TU consumes the four
- *   handles; ov002_handles.cpp owns them. data_ov002_0210d9a8 is named
+ *   handles; ov002_handles.cpp owns them. gNumberModelFile is named
  *   together with the player's handles, which share it.
  * - Particle::System::NewSimple(u32, const Vector3 &) is defined in this
  *   file, not in its header: Behavior's landing puff is its only user,
@@ -50,7 +50,7 @@ inline void *Particle::System::NewSimple(u32 id, const Vector3 &pos) {
 extern TexSeqFile gSNumberTextureSequenceFile;
 extern ModelFile gSilverNumberModelFile;
 extern TexSeqFile gNumberTextureSequenceFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 
 extern u32 gNextActorUpdateMask;
 
@@ -93,10 +93,10 @@ s32 daObjNumber_c::InitResources() {
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
     } else {
         dExtAnmTexPat_c::LoadFile(gNumberTextureSequenceFile);
-        BMD_File *m = dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+        BMD_File *m = dExtSimpleModel_c::LoadFile(gNumberModelFile);
         if (mModel.SetFile(m, 1, 1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210d9a8.filePtr,
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gNumberModelFile.filePtr,
                                  *(BTP_File *)gNumberTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, 0x40000000, 0, 0);
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
@@ -190,7 +190,7 @@ s32 daObjNumber_c::CleanupResources() {
         gSilverNumberModelFile.Release();
         gSNumberTextureSequenceFile.Release();
     } else {
-        data_ov002_0210d9a8.Release();
+        gNumberModelFile.Release();
         gNumberTextureSequenceFile.Release();
     }
     return 1;

@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_02019dfc",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0201/func_02019dfc.cpp",
-  "promoted_source": "src/unnamed/arm9/0201/func_02019dfc.cpp",
+  "source": "src/system/boot/MainLoop.cpp",
+  "promoted_source": "src/system/boot/MainLoop.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -33,42 +33,42 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_020197b8v",
+      "symbol": "_Z11RunMainLoopv",
       "address": "0x020197b8",
       "size": "0x000001ec",
       "legacy_source": "src/unnamed/arm9/0201/func_020197b8.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_020199a4",
+      "symbol": "RunLinkErrorLoop",
       "address": "0x020199a4",
       "size": "0x000000b4",
       "legacy_source": "src/unnamed/arm9/0201/func_020199a4.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_02019a58",
+      "symbol": "TurnScreensBackOn",
       "address": "0x02019a58",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/arm9/0201/func_020199a4.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_02019ac4",
+      "symbol": "UpdateLidState",
       "address": "0x02019ac4",
       "size": "0x00000338",
       "legacy_source": "src/unnamed/arm9/0201/func_020199a4.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_02019dfc",
+      "symbol": "RestoreBacklights",
       "address": "0x02019dfc",
       "size": "0x00000064",
       "legacy_source": "src/unnamed/arm9/0201/func_02019dfc.c",
       "ordinal": 4
     },
     {
-      "symbol": "func_02019e60",
+      "symbol": "TurnBacklightsOffForLid",
       "address": "0x02019e60",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/arm9/0201/func_02019dfc.c",
@@ -82,7 +82,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "func_02019ed0",
+      "symbol": "SleepUntilLidOpens",
       "address": "0x02019ed0",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/arm9/0201/func_02019ed0.c",
@@ -91,17 +91,17 @@
   ],
   "data": [
     {
-      "symbol": "data_0208ee48",
+      "symbol": "gLidSoundsEnabled",
       "address": "0x0208ee48",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "Byte cleared when data_0209fc68 is 6 and read by the fold path. Initial value is 1."
+      "evidence": "Byte cleared when gSessionState is 6 and read by the fold path. Initial value is 1."
     }
   ],
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_0209d4d4",
+      "symbol": "gBacklightsOffForLid",
       "address": "0x0209d4d4",
       "size": "0x54",
       "binding": "STB_GLOBAL",
@@ -118,7 +118,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "data-verified",
-      "scratch": "build/tu/arm9-func_02019dfc/link (gitignored)",
+      "scratch": "build/tu/arm9-RestoreBacklights/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

@@ -32,7 +32,7 @@
   ],
   "data": [
     {
-      "symbol": "data_02092654",
+      "symbol": "sStageDebugNameNotStage",
       "address": "0x02092654",
       "size": "0xc",
       "binding": "STB_GLOBAL",

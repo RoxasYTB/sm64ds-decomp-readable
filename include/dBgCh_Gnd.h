@@ -6,7 +6,7 @@
  *     dBgPi    @ 0x10   polymorphic   (secondary block VTable_dBgPi_dBgCh_GndThunk;
  *                                     this IS the hit record below)
  *
- * Layout evidence (dBgW_Kc::DetectClsn(dBgCh_Gnd&) at 0x01ffd3f8, and the
+ * Layout evidence (dBgW_Kc::DetectClsn(dBgCh_Gnd&), and the
  * KcMbg sibling): 0x38 = probe position, 0x44 = ray length in / hit height
  * out, 0x48 = has-collision byte, 0x4c = default probe height.
  */

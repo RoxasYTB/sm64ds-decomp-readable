@@ -2,7 +2,7 @@
  * replacing copies that were repeated in every file that called them. */
 #ifndef DECL_DCAPENEMY_C_H
 #define DECL_DCAPENEMY_C_H
-/* GetCapState, DestroyIfCapNotNeeded, AddCap, Unk_02005d94,
+/* GetCapState, DestroyIfCapNotNeeded, AddCap, RefreshCapOwnership,
    RenderCapModel and dCapEnemy_c() are the members in dCapEnemy_c.h.
    Nothing calls the Itanium spellings. */
 

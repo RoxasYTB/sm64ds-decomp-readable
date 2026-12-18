@@ -76,7 +76,7 @@
  *   takes C*. The sixteen state labels are descriptions; the sinit owns
  *   the records. The header's 0x504 size wrap stays.
  * - Vec3_* / Matrix4x3_* have no shared header this TU
- *   can include alone. gCamera, gScratchMtx and data_0209e650 are arm9
+ *   can include alone. gCamera, gScratchMtx and gActorRng are arm9
  *   globals. gScaleUpKinokoModelFile is ov002's; Cleanup only Releases it.
  *   g_profile_KING_DONKETU is outside this TU.
  * - Behavior's opt_propagation off is a push/pop around that function.
@@ -460,7 +460,7 @@ s32 daKing_Donketu_c::HandleHit() {
 
         mHitCooldown = 16;
         func_02012694(SND_HIT_REGISTERED, &mCamSpacePos);
-        rnd = RandomIntInternal(&data_0209e650.value);
+        rnd = RandomIntInternal(&gActorRng.value);
         if (((rnd >> 8) & 7) == 0) {
             v.x = mPos.x;
             v.y = mPos.y;
@@ -474,7 +474,7 @@ s32 daKing_Donketu_c::HandleHit() {
                 do {
                     dActor_c *actor = dActor_c::Spawn(ACTOR_COIN, 0, v, 0, mAreaId, -1);
                     if (actor != 0) {
-                        rnd = RandomIntInternal(&data_0209e650.value);
+                        rnd = RandomIntInternal(&gActorRng.value);
                         shortY = ((s32)((((u32)rnd >> 8) & 0xf) << 0x1c)) >> 0x10;
                         actor->mPrevAngle.x = 0;
                         actor->mPrevAngle.y = (s16)shortY;
@@ -561,10 +561,10 @@ int daKing_Donketu_c::UpdateDefeat() {
         pos.z = mSpawnPos.z;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_SetRange0();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         pos.y = pos.y + 0x190000;
-        func_0200fa8c(1);
+        SpawnBossLandingDustHere(1);
 
         /* Kept. rot is
            built and never read; the ROM still stores all four halfwords.
@@ -1312,7 +1312,7 @@ int daKing_Donketu_c::UpdateChase() {
             if (mStateScratch == 0) {
                 if (DistToCPlayer() < 0x1f4000) {
                     mStateScratch = 1;
-                    if ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x18) & 7) ==
+                    if ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x18) & 7) ==
                         0) {
                         mPhase = 3;
                         mHorzSpeed = 0;
@@ -1406,7 +1406,7 @@ int daKing_Donketu_c::EnterChase() {
    672.0 (0x2a0000) in -z, from mPos moved 768.0 (0x300000) in -x, raised 32.0
    (0x20000), and moved in z by 0xffa34000, which as a signed word is -0x5cc000
    (-1484.0). When mTalkPlayer's talk state reads -1 camera flag 0x8 is
-   cleared, layer-3 music 0x2d is loaded and set, func_02011d08 is called and
+   cleared, layer-3 music 0x2d is loaded and set, Sound_SetRange7 is called and
    the state becomes ..3360. */
 int daKing_Donketu_c::UpdateIntroTalkEnd() {
     struct Vector3 la;
@@ -1436,7 +1436,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     if (player->GetTalkState() == -1) {
         cam->mFlags &= ~8;
         Sound::LoadAndSetMusic_Layer3(0x2d);
-        func_02011d08();
+        Sound_SetRange7();
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
     }
     return 1;

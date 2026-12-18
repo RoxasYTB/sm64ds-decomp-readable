@@ -138,22 +138,22 @@ void daMky_c::PlayRunFootstepSound() {
         return;
     int v = (short)((unsigned int)this->mAnmModel.currFrame << 4 >> 16);
     if (v == 0xa || v == 0xc)
-        func_0201267c(0xea, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xea, &this->mCamSpacePos);
 }
 void daMky_c::PlayIdleSounds() {
     int frame = (short)(((unsigned)(this->mAnmModel.currFrame << 4)) >> 16);
 
     if (IsPlayingAnim(this, gMonkeyWait1AnimationFile)) {
         if (frame == 7 || frame == 0x28)
-            func_0201267c(0xeb, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xeb, &this->mCamSpacePos);
     } else if (IsPlayingAnim(this, gMonkeyWait2AnimationFile)) {
         if (frame == 1) {
-            func_0201267c(0xf1, &this->mCamSpacePos);
-            func_0201267c(0xe8, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xe8, &this->mCamSpacePos);
         }
     } else if (IsPlayingAnim(this, gMonkeyWait3AnimationFile)) {
         if (frame == 8)
-            func_0201267c(0xe9, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xe9, &this->mCamSpacePos);
     }
 }
 int daMky_c::CycleIdleAnimation() {
@@ -294,7 +294,7 @@ void daMky_c::UpdateFloorAndWalls(dBgCh_Actr *w) {
     if (IsFlagSet(this, 0x4000))
         return;
     if (IsUkikiThief(this) && this->mState != 9)
-        func_020383f0(&this->mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&this->mWithMeshClsn);
     else
         dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
     if (w->IsOnGround() != 0) {
@@ -472,7 +472,7 @@ int daMky_c::St_PushCage_Main() {
         if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait3AnimationFile.filePtr, 0, 0x1000, 0);
             this->mAnmModel.SetFlags(0);
-            func_0201267c(0xd1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
             this->mSubState++;
         }
         break;
@@ -491,7 +491,7 @@ int daMky_c::St_PushCage_Main() {
             this->mPrevAngle.y = this->mAngle.y;
             this->mHorzSpeed = 0xf000;
             this->mSpeed.y = 0x2f000;
-            func_0201267c(0xf1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
             this->mSubState++;
         }
         break;
@@ -652,7 +652,7 @@ int daMky_c::EnterState7()
  * here while IsBeingEaten. Message 0xc1 is a question: yes drops the Ukiki and
  * queues state 8, the cage. */
 int daMky_c::St_StarEaten_Main() {
-    extern u8 data_0209d684;
+    extern u8 gMsgChoiceResult;
     if (IsInYoshiMouth(this))
         mPos = mPlayer->mPos;
 
@@ -678,7 +678,7 @@ int daMky_c::St_StarEaten_Main() {
         if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 &&
             this->mPos.y > this->mPerchPos.y - 0x12c000) {
             if (this->mPlayer->ShowMessage(*this, 0xc1, 0, 0, 0) != 0) {
-                func_0201267c(0xd1, &this->mCamSpacePos);
+                PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
                 this->mSubState++;
             }
         }
@@ -687,7 +687,7 @@ int daMky_c::St_StarEaten_Main() {
         break;
     case 2:
         if (this->mPlayer->GetTalkState() == -1) {
-            u8 g = data_0209d684;
+            u8 g = gMsgChoiceResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
                 this->mPrevState = 8;
@@ -752,7 +752,7 @@ int daMky_c::St_ThiefEaten_Main() {
     case 1: {
         s16 msg = (this->mHasSpawnedCap != 0) ? 0xc2 : 0xc3;
         if (this->mPlayer->ShowMessage(*this, msg, 0, 0, 0) != 0) {
-            func_0201267c(0xd1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
             this->mSubState++;
         }
         if (IsFlagSet(this, 0x80000))
@@ -800,7 +800,7 @@ int daMky_c::EnterState5() {
 int daMky_c::St_StarGrabbed_Main() {
 
     extern dCamera_c *gCamera;
-    extern unsigned char data_0209d684;
+    extern unsigned char gMsgChoiceResult;
 
     this->mAngle.y = this->mPlayer->mAngle.y;
     this->mPrevAngle.y = this->mAngle.y;
@@ -853,7 +853,7 @@ int daMky_c::St_StarGrabbed_Main() {
                 msgPos.y = this->mPos.y + 0x64000;
 
                 if (this->mPlayer->ShowMessage(*this, 0xc0, &msgPos, 0, 2) != 0) {
-                    func_0201267c(0xd1, &this->mCamSpacePos);
+                    PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
                     this->mSubState++;
                 }
             }
@@ -862,7 +862,7 @@ int daMky_c::St_StarGrabbed_Main() {
         break;
     case 1:
         if (this->mPlayer->GetTalkState() == -1) {
-            unsigned char g = data_0209d684;
+            unsigned char g = gMsgChoiceResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
                 ChangeState(8);
@@ -941,7 +941,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             }
         } else {
             if (this->mPlayerWasOwnCharacter != 0)
-                func_02012790(0xa);
+                Sound_PlayBank2_2D(0xa);
         }
         this->mSubState++;
         /* fall through */
@@ -975,7 +975,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             msgPos.z = mz;
             msgPos.y = this->mPos.y + 0x64000;
             if (this->mPlayer->ShowMessage(*this, msgArg, &msgPos, 0, 2) != 0) {
-                func_0201267c(0xd1, &this->mCamSpacePos);
+                PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
                 this->mSubState++;
             }
         }
@@ -1106,8 +1106,8 @@ int daMky_c::EnterState2() {
 
     this->mWithMeshClsn.SetLimMovFlag();
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    func_0201267c(0xd1, &this->mCamSpacePos);
-    func_0201267c(0xf1, &this->mCamSpacePos);
+    PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+    PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
     this->mState = 2;
     return 1;
 }
@@ -1258,9 +1258,9 @@ extern ModelFile gMonkeyModelFile;
  * above are members of this class and are not redeclared. */
 extern "C" {
 
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern SharedFilePtr *data_ov030_02114824[10];
 }
 
@@ -1270,9 +1270,9 @@ extern SharedFilePtr *data_ov030_02114824[10];
 s32 daMky_c::CleanupResources()
 {
     int i;
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     gMonkeyModelFile.Release();
     for (i = 0; i < 10; i++)
         data_ov030_02114824[i]->Release();
@@ -1324,9 +1324,9 @@ s32 daMky_c::InitResources()
 {
     int i;
 
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMonkeyModelFile), 1, 1);
     for (i = 0; i < 10; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov030_02114824[i]);

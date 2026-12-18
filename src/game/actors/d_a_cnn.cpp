@@ -34,7 +34,7 @@
  *   ROM's 0x1c frame. The smoke rotation is read as three u16 words: copied
  *   as a Vector3_16 the compiler loads it with ldrsh, the ROM with ldrh.
  * Leftover: the water bomb's model file handles (gWaterBombModelFile,
- *   d_a_wbm.cpp's; data_ov002_0210da38, ov002's) and the particle rotation
+ *   d_a_wbm.cpp's; gAbukuModelFile, ov002's) and the particle rotation
  *   (data_ov098_0213c63c) are unnamed rows this TU does not own;
  *   Player_StartCannonAim / daPly_c::TryEnterCannonState is an unnamed
  *   daPly_c helper.
@@ -62,7 +62,7 @@ typedef void (daCnn_c::*State)();
 /* The two models the water bomb loads (d_a_wbm.cpp defines
    gWaterBombModelFile), which InitResources preloads for the bombs it fires. */
 extern ModelFile gWaterBombModelFile;
-extern ModelFile data_ov002_0210da38;
+extern ModelFile gAbukuModelFile;
 /* The smoke particles' base rotation, x/y/z. */
 extern u16 data_ov098_0213c63c[3];
 
@@ -141,7 +141,7 @@ int daCnn_c::InitResources() {
     }
 
     dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     return 1;
 }
 
@@ -170,7 +170,7 @@ int daCnn_c::Render() {
 int daCnn_c::CleanupResources() {
     gHoudaiModelFile.Release();
     gWaterBombModelFile.Release();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 
@@ -180,11 +180,11 @@ int daCnn_c::CleanupResources() {
    heading. */
 void daCnn_c::PickNextAim() {
     int angleY;
-    mTargetPitch = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16 & 0xfff) + 0x1000);
+    mTargetPitch = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) + 0x1000);
     angleY = mAngle.y;
     do {
         mTargetAngleY = (mHomeAngleY + 0xe000 +
-                         ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16 & 0x3fff));
+                         ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0x3fff));
     } while (AngleDiff(angleY, mTargetAngleY) < 0x800);
 }
 

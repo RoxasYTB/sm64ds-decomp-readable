@@ -150,7 +150,7 @@ void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
                 mParticles[i].drift = 0;
             } else {
                 mParticles[i].drift =
-                    ((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) << 1) >> 15;
+                    ((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) << 1) >> 15;
             }
             if (x >= 0x80000)
                 mParticles[i].vx = -0x100;
@@ -186,14 +186,14 @@ void dScMgPanel_c::Scroll_Update() {
         if (mScroll.spawnDelay != 0) {
             mScroll.spawnDelay -= 1;
         } else {
-            r = ((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff;
+            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff;
             x = ((r * 7) >> 15) * 5;
-            r = ((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff;
+            r = ((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff;
             y = ((r << 4) >> 15) + 0xb0;
             Particle_Spawn(x << 12, y << 12, 0);
 
-            r = RandomIntInternal(&data_0209d4b8.value);
-            r2 = RandomIntInternal(&data_0209d4b8.value);
+            r = RandomIntInternal(&gMinigameRng.value);
+            r2 = RandomIntInternal(&gMinigameRng.value);
             x = (((r >> 16 & 0x7fff) * 7) >> 15) * 5;
             y = ((((r2 >> 16) & 0x7fff) << 4) >> 15) + 0xb0;
             Particle_Spawn((0x100 - x) << 12, y << 12, 0);
@@ -222,9 +222,9 @@ void dScMgPanel_c::Scroll_Update() {
             else if (y >= 0x100)
                 y = (-0x20 - (y - 0x100)) << 12;
 
-            x = (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * 7) >> 15) * 5;
+            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 7) >> 15) * 5;
             Particle_Spawn(x << 12, y, 1);
-            x = (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * 7) >> 15) * 5;
+            x = (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 7) >> 15) * 5;
             Particle_Spawn((0x100 - x) << 12, y, 1);
             mScroll.spawnDelay = 2;
         }
@@ -277,7 +277,7 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         mShake[index].state = 0;
         SetSubBg0Offset(0, 0);
         gSubScreenLayers &= ~1;
-        func_02012790(0x12f);
+        Sound_PlayBank2_2D(0x12f);
         mCredits--;
         return;
     }
@@ -496,7 +496,7 @@ void dScMgPanel_c::StartSolveCheck() {
     if (mMovesUsed < mFlipCount)
         return;
 
-    func_02012790(0xe);
+    Sound_PlayBank2_2D(0xe);
     EnableOverlayLayer();
 
     if (mCredits > 1) {
@@ -1045,7 +1045,7 @@ void dScMgPanel_c::DealPuzzle() {
         }
         cnt2 = mFlips;
         for (j = 0; j < cnt2; j++) {
-            u32 rnd = RandomIntInternal(&data_0209d4b8.value);
+            u32 rnd = RandomIntInternal(&gMinigameRng.value);
             u32 s = (rnd >> 16) & 0x7fff;
             v = (cnt1 * s) >> 15;
             FlipAt(v);
@@ -1074,7 +1074,7 @@ void dScMgPanel_c::DealPuzzle() {
 }
 
 /* The 15-bit random draw, used a dozen times below. */
-#define PANEL_RAND ((((u32)RandomIntInternal(&data_0209d4b8.value)) >> 16) & 0x7fff)
+#define PANEL_RAND ((((u32)RandomIntInternal(&gMinigameRng.value)) >> 16) & 0x7fff)
 
 void dScMgPanel_c::ScramblePanels() {
     extern u8 sPanelScrambleFlipEnabled[];

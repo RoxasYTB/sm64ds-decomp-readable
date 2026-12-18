@@ -89,7 +89,7 @@ int daObjCtMecha09_c::Behavior() {
 
     if (setting == 2) {
         if (DecIfAbove0_Short(&mLegTimer) == 0) {
-            u16 rnd = (u32)RandomIntInternal(&data_0209e650.value) >> 16;
+            u16 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 16;
             if (rnd >= 0x7fff)
                 mDirection = 1;
             else

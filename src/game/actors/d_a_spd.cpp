@@ -226,7 +226,7 @@ int daSpd_c::St_Drop_Init() {
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.SetLimMovFlag();
-    func_0201267c(0xf1, &mCamSpacePos);
+    PlayBank3SoundAt(0xf1, &mCamSpacePos);
     mState = 1;
     return 1;
 }
@@ -275,7 +275,7 @@ int daSpd_c::St_Walk_Main() {
     mAnmModel.Advance();
     unsigned short f = (unsigned short)(mAnmModel.currFrame >> 12);
     if (f == 0 || f == 8 || f == 0x17 || f == 0x1f) {
-        func_0201267c(0xf0, &mCamSpacePos);
+        PlayBank3SoundAt(0xf0, &mCamSpacePos);
     }
     TryLeapAtPlayer();
     UpdatePos(&mdCcAc_c);
@@ -297,7 +297,7 @@ int daSpd_c::St_Leap_Init() {
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x2c00;
     mAnmModel.currFrame = 0;
-    func_0201267c(0xf1, &mCamSpacePos);
+    PlayBank3SoundAt(0xf1, &mCamSpacePos);
     mState = 3;
     return 1;
 }
@@ -317,7 +317,7 @@ int daSpd_c::St_Leap_Main() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         unsigned int t = (unsigned int)(mAnmModel.currFrame << 4) >> 0x10;
         if ((t <= 2) || (t >= 8 && t <= 0xa) || (t >= 0x18 && t <= 0x1a) || (t >= 0x20 && t <= 0x22)) {
-            func_0201267c(0xf0, &mCamSpacePos);
+            PlayBank3SoundAt(0xf0, &mCamSpacePos);
         }
     }
     return 1;
@@ -330,7 +330,7 @@ int daSpd_c::St_Recoil_Init() {
     mSpeed.y = 0x12000;
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x2c00;
-    func_0201267c(0xf1, &mCamSpacePos);
+    PlayBank3SoundAt(0xf1, &mCamSpacePos);
     mState = 4;
     return 1;
 }
@@ -374,7 +374,7 @@ int daSpd_c::St_Return_Main() {
     mdCcAc_c.Update();
     unsigned short v = (unsigned short)(mAnmModel.currFrame >> 0xc);
     if (v == 0 || v == 8 || v == 0x17 || v == 0x1f)
-        func_0201267c(0xf0, &mCamSpacePos);
+        PlayBank3SoundAt(0xf0, &mCamSpacePos);
     return 1;
 }
 

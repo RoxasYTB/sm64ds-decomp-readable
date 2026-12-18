@@ -236,7 +236,7 @@ s32 daJgm_c::UpdateThrowState()
     unsigned int frame = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
     if (frame == 0x3a) {
         dActor_c::Spawn(0x104, 0, mThrowPos, &mAngle, mAreaId, -1);
-        func_0201267c(0xd2, &mCamSpacePos);
+        PlayBank3SoundAt(0xd2, &mCamSpacePos);
     }
     if (mAnmModel.Finished())
         SetState(0);

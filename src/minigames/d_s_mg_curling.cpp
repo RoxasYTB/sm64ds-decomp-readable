@@ -44,7 +44,7 @@ typedef void (dScMgCurling_c::*PMF0)();
 
 /* A random integer in [0, n): the top 15 bits of the minigame generator,
    scaled. */
-#define CURL_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define CURL_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 /* Everything this file calls or reads. Class members cannot go inside an
  * `extern "C"` block, so the C-linkage names are collected here in one. */
@@ -55,7 +55,7 @@ extern void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
 extern void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
 extern void Mg_DrawNumberRotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 extern void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx);
-extern void func_02012718(int a, int b);
+extern void PlayBank2AtScreenX(int a, int b);
 struct Matrix2x2;
 extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 extern void RenderOamBothScreens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
@@ -104,9 +104,9 @@ extern PMF0 sCurlingSceneTable[];
 OamAttr sCurlingStoneLeftSprite = {0x00f0, 0x81f0, 0x2000, 0x0000};
 OamAttr sCurlingStoneLeftShadowSprite = {0x04f0, 0x81f0, 0x3404, 0x0000};
 
-extern int func_020126e8(int a);
-extern void func_020126ac(int a0, int a1, int a2, int a3, int s0);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int ScreenXToPan(int a);
+extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -549,7 +549,7 @@ void dScMgCurling_c::Aim_Swing() {
 
         diff = (mAimY - mAimHomeY) >> 12;
         if (mSwingState == 0) {
-            func_02012718(0x1d6, mAimX);
+            PlayBank2AtScreenX(0x1d6, mAimX);
             mSwingState = 2;
             mLastSwingDeltaY = (mAimY - mAimHomeY) >> 12;
             mAimHomeY = mAimY;
@@ -638,7 +638,7 @@ void dScMgCurling_c::Aim_WaitTouch() {
     mStylusHeld = 1;
     mSwingAng = 0xc000;
     if (mSwingTimer == 0) {
-        func_02012718(0x1d2, mAimX);
+        PlayBank2AtScreenX(0x1d2, mAimX);
         mSwingTimer = 6;
     }
     unk_4ecc = 0;
@@ -743,7 +743,7 @@ void dScMgCurling_c::SeparateStones(int stoneIndex) {
                     nextContactSin = FX_SinIdx(nextContactAngle >> 4);
                     nextSeparationY = FX_MUL(nextContactSin, 0x1a);
                     mStone[nextIndex].y = mStone[hitIndex].y + (nextSeparationY << 12);
-                    func_02012718(0xe8, mStone[stoneIndex].x);
+                    PlayBank2AtScreenX(0xe8, mStone[stoneIndex].x);
                     return;
                 }
             }
@@ -887,7 +887,7 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             } else {
                 mStone[hitIndex].fast = 0;
             }
-            func_02012718(0xe8, mStone[stoneIndex].x);
+            PlayBank2AtScreenX(0xe8, mStone[stoneIndex].x);
             return;
         }
     }
@@ -977,21 +977,21 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     if (xi + 0xc >= 0x100) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xf4000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     } else if (xi - 0xc < 0) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xc000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     }
 
     if (zi + 0xc > 0xc0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = 0xb4000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     } else if (zi - 0xc < -0xe0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = -0xd4000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     }
 
     zi = mStone[stoneIndex].speed;
@@ -1038,8 +1038,8 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     p = v >> 7;
     if (p >= 0x7f)
         p = 0x7f;
-    mStone[stoneIndex].slideSnd = func_02012468(mStone[stoneIndex].slideSnd, 2, 0xe7, 7, p, w,
-                                                func_020126e8(mStone[stoneIndex].x), 0);
+    mStone[stoneIndex].slideSnd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].slideSnd, 2, 0xe7, 7, p, w,
+                                                ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 
 /* Releases stone idx if the aimed stone (mAimX/mAimY) overlaps it: it takes
@@ -1090,7 +1090,7 @@ void dScMgCurling_c::Stone_WaitRelease(int idx) {
     vol = 0x7f;
     if (mStone[idx].fast == 0)
         vol = 0x3f;
-    func_020126ac(0x1d3, 5, vol, 0, func_020126e8(mStone[idx].x));
+    PlayBank2WithTrackParams(0x1d3, 5, vol, 0, ScreenXToPan(mStone[idx].x));
 }
 
 /* Brings out the next stone once the mStoneDelay delay has run down: it starts

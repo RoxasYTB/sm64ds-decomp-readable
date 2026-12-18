@@ -117,19 +117,19 @@
   ],
   "data": [
     {
-      "symbol": "data_0208ee64",
+      "symbol": "sDecimalPlaceValues",
       "address": "0x0208ee64",
       "size": "0x8",
       "evidence": "u16[4]: number-format place values 100, 10, 1; Message2.cpp divides by them at the %N state"
     },
     {
-      "symbol": "data_0208ee6c",
+      "symbol": "sStarGlyphPairs",
       "address": "0x0208ee6c",
       "size": "0x8",
       "evidence": "u8[8]: digit glyph bytes AddCharPair indexes for text code 3"
     },
     {
-      "symbol": "data_0208ee74",
+      "symbol": "sDigitGlyphs",
       "address": "0x0208ee74",
       "size": "0xc",
       "evidence": "u8[12]: decimal digit characters; Message2.cpp and Message.cpp AddChar them"
@@ -141,19 +141,19 @@
       "evidence": "Three Message text-code handlers."
     },
     {
-      "symbol": "data_0208ee8c",
+      "symbol": "sGlyphRowLowMasks",
       "address": "0x0208ee8c",
       "size": "0x20",
       "evidence": "Growing low-nibble masks the glyph blit indexes."
     },
     {
-      "symbol": "data_0208eeac",
+      "symbol": "sGlyphRowHighMasks",
       "address": "0x0208eeac",
       "size": "0x20",
       "evidence": "Complementary masks, high bits set."
     },
     {
-      "symbol": "data_0208eecc",
+      "symbol": "sTextColorMasks",
       "address": "0x0208eecc",
       "size": "0x20",
       "evidence": "Odd-nibble stripe masks."

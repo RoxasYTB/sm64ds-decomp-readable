@@ -174,7 +174,7 @@ void daGrock_c::HandleMeshCollision() {
                 mSpeed.y = -mSpeed.y * 6 / 10;
             pos.y += 0x3c000;
             Particle::System::NewSimple(kPtclBigSteelieBounce, pos.x, pos.y, pos.z);
-            func_0201267c(0x48, &mCamSpacePos);
+            PlayBank3SoundAt(0x48, &mCamSpacePos);
         } else {
             mDustParticleID = Particle::System::New(mDustParticleID, kPtclBigSteelieRollDust, pos.x,
                                                     pos.y, pos.z, 0, 0);
@@ -229,7 +229,7 @@ int daGrock_c::Render() {
 
 int daGrock_c::Behavior() {
     if (mType >= kGrockRolling) {
-        func_0200f760(&mdCcAcPos_c);
+        MakeVanishLuigiWorkByPtr(&mdCcAcPos_c);
         HandleCylinderHit();
         if (mDeathState == 8)
             return 1;
@@ -287,7 +287,7 @@ int daGrock_c::Behavior() {
                 mSpawnCount++;
                 mStateTimer = 0;
                 Vector3_16 rot = mPrevAngle;
-                rnd = RandomIntInternal(&data_0209e650.value);
+                rnd = RandomIntInternal(&gActorRng.value);
                 rot.y = rot.y + (rnd >> 16) % 0xc00;
                 if (mType == kGrockStarSpawner && mSpawnCount >= 5 && mStarRockOut == 0) {
                     daGrock_c *child;

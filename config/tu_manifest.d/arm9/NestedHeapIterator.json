@@ -119,7 +119,7 @@
       "address": "0x020a4d38",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "the NNSFndList of root heaps (head, tail, count, link offset). FindListContainHeap starts its search here. The next bss symbol is data_020a4d44."
+      "evidence": "the NNSFndList of root heaps (head, tail, count, link offset). FindListContainHeap starts its search here. The next bss symbol is sSoundLibraryInitialized."
     }
   ],
   "compiler_only_output": [],

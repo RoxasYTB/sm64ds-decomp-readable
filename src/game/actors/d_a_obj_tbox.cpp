@@ -9,9 +9,9 @@
  * Highest address first.
  */
 // Notes:
-// - func_02012790 (Sound.h) and func_02012694 keep their linker names. State0
+// - Sound_PlayBank2_2D (Sound.h) and func_02012694 keep their linker names. State0
 //   calls them with a sound id, and the second also takes a position.
-// - data_ov002_0210d9a8 and data_ov002_0210da38 are ov002 handles this TU
+// - gNumberModelFile and gAbukuModelFile are ov002 handles this TU
 //   borrows.
 // - g_profile_TREASURE_BOX stays, outside this text span.
 
@@ -41,8 +41,8 @@ void func_02012694(u32 code, const Vector3 *pos);
 extern daObjTbox_c::StateFunc sTboxStates[][2];
 extern ModelFile gTBoxModelFile;
 extern AnimFile gTBoxOpenAnimationFile;
-extern ModelFile data_ov002_0210d9a8;
-extern ModelFile data_ov002_0210da38;
+extern ModelFile gNumberModelFile;
+extern ModelFile gAbukuModelFile;
 
 /* TREASURE_BOX factory. */
 daObjTbox_c *daObjTbox_c_classInit() {
@@ -50,8 +50,8 @@ daObjTbox_c *daObjTbox_c_classInit() {
 }
 
 int daObjTbox_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTBoxModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), 0x40000000, 0x1000, 0);
     mCylinder.Init(this, 0x96000, 0x96000, 0x200004, 0);
@@ -82,8 +82,8 @@ int daObjTbox_c::Render() {
 int daObjTbox_c::CleanupResources() {
     gTBoxModelFile.Release();
     gTBoxOpenAnimationFile.Release();
-    data_ov002_0210d9a8.Release();
-    data_ov002_0210da38.Release();
+    gNumberModelFile.Release();
+    gAbukuModelFile.Release();
     return 1;
 }
 
@@ -106,7 +106,7 @@ void daObjTbox_c::State0() {
     DecIfAbove0_Short(&mStateTimer);
 
     if (mStateTimer == 88)
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
 
     u32 id = mCylinder.otherOwner;
     if (id == 0)
@@ -150,7 +150,7 @@ void daObjTbox_c::State0() {
                     SpawnSoundObj(0);
                     mIsLastChest = 1;
                 } else {
-                    func_02012790(0x26);
+                    Sound_PlayBank2_2D(0x26);
                 }
                 if (player->mIsUnderwater != 0)
                     func_02012694(0x22, &mCamSpacePos);

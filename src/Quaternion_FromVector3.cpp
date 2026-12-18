@@ -10,8 +10,8 @@ typedef struct {
     int x, y, z, w;
 } Quat;
 
-extern void func_0203cebc(Vector3 *out, Vector3 *p, Vector3 *q, Vector3 *r);
-extern const Quat data_02075b04 = {0, 0, 0, 0x1000};
+extern void Vec3_CrossInto(Vector3 *out, Vector3 *p, Vector3 *q, Vector3 *r);
+extern const Quat sIdentityQuat = {0, 0, 0, 0x1000};
 
 void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {
     Vector3 vb, va, vb2, vcross;
@@ -28,7 +28,7 @@ void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {
         vb2.x = vb.x;
         vb2.y = vb.y;
         vb2.z = vb.z;
-        func_0203cebc(&vcross, &vb, &va, &vb2);
+        Vec3_CrossInto(&vcross, &vb, &va, &vb2);
         vb.x = vcross.x;
         vb.y = vcross.y;
         vb.z = vcross.z;
@@ -41,15 +41,15 @@ void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {
             out->w = r4 >> 1;
             return;
         }
-        out->x = data_02075b04.x;
-        out->y = data_02075b04.y;
-        out->z = data_02075b04.z;
-        out->w = data_02075b04.w;
+        out->x = sIdentityQuat.x;
+        out->y = sIdentityQuat.y;
+        out->z = sIdentityQuat.z;
+        out->w = sIdentityQuat.w;
         return;
     }
-    out->x = data_02075b04.x;
-    out->y = data_02075b04.y;
-    out->z = data_02075b04.z;
-    out->w = data_02075b04.w;
+    out->x = sIdentityQuat.x;
+    out->y = sIdentityQuat.y;
+    out->z = sIdentityQuat.z;
+    out->w = sIdentityQuat.w;
 }
 }

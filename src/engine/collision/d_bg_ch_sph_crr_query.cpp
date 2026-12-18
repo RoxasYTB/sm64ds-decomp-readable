@@ -1,7 +1,7 @@
 //cpp
-/* Collision middle run, arm9 0x02037dc4..0x02039140.
- * func_02037dc4 opens it and dBgCh_Gnd::DetectClsn closes it.
- * dBgW::Disable at 0x02039140 starts the next file.
+/* Collision middle run.
+ * SurfaceInfo_GetNormal opens it and dBgCh_Gnd::DetectClsn closes it.
+ * dBgW::Disable starts the next file.
  * d_bg_ch_lin.cpp and d_bg_ch_sph_crr.cpp stay separate: their this-adjustment
  * thunks are anchored at the end of those files, and this stretch has none.
  *
@@ -28,7 +28,7 @@
 #include "math/CalcLib.h"
 
 extern "C" {
-extern CLPS data_020a0c78;
+extern CLPS gDefaultClps;
 }
 int dBgS_ChkPolySafe(dBgPi *hit);
 
@@ -384,39 +384,39 @@ int dBgCh_Lin::DetectClsnExceptSlot0() {
     return result;
 }
 
-/* dBgCh_Actr_UpdateDiscreteNoLava_veneer @ 0x2038420 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava (0x2037024).
+/* dBgCh_Actr_UpdateDiscreteNoLava_veneer -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava.
  * r0 (the dBgCh_Actr) passes straight through to the member. */
 extern "C" void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *self) {
     self->UpdateDiscreteNoLava();
 }
 
-/* func_02038414 @ 0x2038414 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava_2 (0x2036ee4).
+/* UpdateDiscreteNoLava2Veneer -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava_2.
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-void dBgCh_Actr::func_02038414() {
+void dBgCh_Actr::UpdateDiscreteNoLava2Veneer() {
     UpdateDiscreteNoLava_2();
 }
 
-/* func_02038408 @ 0x2038408 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuousExceptSlot0 (0x2036acc).
+/* dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer -- tail-call veneer to dBgCh_Actr::UpdateContinuousExceptSlot0.
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-void func_02038408(dBgCh_Actr *self) {
+void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousExceptSlot0();
 }
 
-/* dBgCh_Actr_UpdateContinuous_Veneer @ 0x20383fc (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuous (0x20366b4).
+/* dBgCh_Actr_UpdateContinuous_Veneer -- tail-call veneer to dBgCh_Actr::UpdateContinuous.
  * r0 (the dBgCh_Actr) passes straight through to the member. */
 extern "C" void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuous();
 }
 
-/* func_020383f0 @ 0x20383f0 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateContinuousNoLava (0x2036318).
+/* dBgCh_Actr_UpdateContinuousNoLava_Veneer -- tail-call veneer to dBgCh_Actr::UpdateContinuousNoLava.
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-extern "C" void func_020383f0(dBgCh_Actr *self) {
+extern "C" void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousNoLava();
 }
 
-/* func_020383e4 @ 0x20383e4 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateExtraContinous (0x20358ac).
+/* dBgCh_Actr_UpdateExtraContinous_Veneer -- tail-call veneer to dBgCh_Actr::UpdateExtraContinous.
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-extern "C" void func_020383e4(dBgCh_Actr *self) {
+extern "C" void dBgCh_Actr_UpdateExtraContinous_Veneer(dBgCh_Actr *self) {
     self->UpdateExtraContinous();
 }
 
@@ -492,14 +492,14 @@ CLPS_BlockRef &CLPS_BlockRef::operator=(CLPS_Block &block)
 }
 
 /* CLPS entry lookup: hands back entry idx of the block's 8-byte-entry
-   table, or the default entry data_020a0c78 (reset by CLPS::SetDefault) when
+   table, or the default entry gDefaultClps (reset by CLPS::SetDefault) when
    the block is missing or its entries are not 8 bytes. Written first to
    land last in the ROM (reverse emission). */
-void func_020381cc(void *block, int idx, void **out) {
+void CLPS_GetEntry(void *block, int idx, void **out) {
     unsigned char *table = *(unsigned char **)block;
     if (table == 0 || *(unsigned short *)(table + 4) != 8) {
-        data_020a0c78.SetDefault();
-        *out = &data_020a0c78;
+        gDefaultClps.SetDefault();
+        *out = &gDefaultClps;
         return;
     }
     *out = table + 8 + (idx << 3);
@@ -621,7 +621,7 @@ dBgPc::~dBgPc()
 
 /* Fill a SurfaceInfo from a CLPS entry, passed by value as its two words,
    and a face normal. Opens the dBgPc run. */
-void func_02037eb0(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
+void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
     info->clps.w0 = clps.w0;
     info->clps.w1 = clps.w1;
     info->normal.x = normal->x;
@@ -668,7 +668,7 @@ int CLPS::IsCameraPassThrough() const {
     return w0 & 0x1000000;
 }
 
-extern "C" int func_02037e20(int *p) {
+extern "C" int CLPS_IsToxic(int *p) {
     return p[0] & 0x2000000;
 }
 
@@ -698,6 +698,6 @@ void SurfaceInfo::CopyNormalTo(Vector3 &out) const
     out.z = normal.z;
 }
 
-int func_02037dc4(int p) {
+int SurfaceInfo_GetNormal(int p) {
     return p + 8;
 }

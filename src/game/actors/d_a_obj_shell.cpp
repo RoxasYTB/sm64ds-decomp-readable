@@ -30,7 +30,7 @@
  * first and emits no D2 body.
  *
  * What stays:
- * - func_0201267c is still a linker name; it is the positional-sound entry
+ * - PlayBank3SoundAt is still a linker name; it is the positional-sound entry
  *   point both state transitions use.
  * - the three file handles are defined at
  *   the end of this file. Their constructors are not written out here.
@@ -129,7 +129,7 @@ int daObjShell_c::Behavior() {
     switch (mState) {
     case STATE_SHUT:
         if (mAnmModel.WillHitFrame(0x19)) {
-            func_0201267c(0x27, &mCamSpacePos);
+            PlayBank3SoundAt(0x27, &mCamSpacePos);
             Vector3 shutPuff = mPos;
             shutPuff.y += 0x32000;
             Particle::System::NewSimple(kPtclClamShut, shutPuff.x, shutPuff.y, shutPuff.z);
@@ -138,7 +138,7 @@ int daObjShell_c::Behavior() {
             mdCcAc_c.flags &= ~1;
         } else {
             if (mStateTimer > 150 && DistToCPlayer() < 0x1f4000) {
-                func_0201267c(0x26, &mCamSpacePos);
+                PlayBank3SoundAt(0x26, &mCamSpacePos);
                 Vector3 lungePuff = mPos;
                 lungePuff.y += 0x32000;
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);

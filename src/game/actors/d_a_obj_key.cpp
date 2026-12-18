@@ -908,9 +908,9 @@ ObjKeyStateTable sKeyStates;
 
 /* Collect animations, models, and the extra-model row. Defined after the
    static-init objects so this file's @NNN numbers stay put. */
-extern "C" ModelFile data_ov002_0210da40;
-extern "C" ModelFile data_ov002_0210d9a0;
-extern "C" ModelFile data_ov002_0210d9c0;
+extern "C" ModelFile gMarioCapModelFile;
+extern "C" ModelFile gLuigiCapModelFile;
+extern "C" ModelFile gWarioCapModelFile;
 extern "C" ModelFile gMipKeyModelFile;
 extern AnimFile *const sKeyAnimationFiles[5] = {
     0,
@@ -924,5 +924,5 @@ ModelFile *gKeyModelFiles[8] = {
     &gWarioKeyModelFile, &gMipKeyModelFile, &gMipKeyModelFile, &gPowerStarModelFile,
 };
 extern ModelFile *const sKeyModelFiles[8] = {
-    0, 0, &data_ov002_0210da40, &data_ov002_0210d9a0, &data_ov002_0210d9c0, 0, 0, 0,
+    0, 0, &gMarioCapModelFile, &gLuigiCapModelFile, &gWarioCapModelFile, 0, 0, 0,
 };

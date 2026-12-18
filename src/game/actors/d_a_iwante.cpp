@@ -302,9 +302,9 @@ extern dCamera_c *gCamera;
 /* ---- arm9 helpers (unmangled ROM names) ---- */
 extern "C" int AngleDiff(int a, int b);
 extern "C" int ApproachAngle(s16 *angle, s16 target, int a, int b, int max);
-extern "C" int func_020092c4(void *cam, void *out, void *target);
-extern "C" void func_02011cfc(void);
-extern "C" void func_02011d2c(void);
+extern "C" int Camera_EaseOutToward(void *cam, void *out, void *target);
+extern "C" void Sound_SetRange0(void);
+extern "C" void Sound_SetRange4(void);
 void func_02012694(unsigned int a, const Vector3 *p);
 
 /* Unreferenced. */
@@ -481,7 +481,7 @@ void daIwante_c::UpdateTexturePattern() {
         else
             mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
-        mTexTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) * 2 + 50;
+        mTexTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) * 2 + 50;
     } else {
         if (mPartIdx == PART_HAND_2)
             mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000,
@@ -1751,7 +1751,7 @@ int daIwante_c::BodyPattern9Enter() {
 int daIwante_c::BodyPattern8Execute() {
     if (WaitForHandsReady() == 0)
         return 1;
-    if ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x1f) & 1) == 0)
+    if ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1f) & 1) == 0)
         sHandsReady = PART_HAND_2;
     else
         sHandsReady = PART_HAND_1;
@@ -1925,7 +1925,7 @@ int daIwante_c::BodyDecisionExecute() {
     if (p == 0 || mTimer2 != 0)
         return 1;
 
-    coinFlip = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 31) & 1;
+    coinFlip = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 31) & 1;
 
     sCompletionCount = 0;
     sHandsReady = 0;
@@ -1981,7 +1981,7 @@ int daIwante_c::BodyDecisionEnter() {
  * Waits for mTimer2. On the first frame it sets the camera flag
  * (dCamera_c::SetFlag_3), remembers the closest player in mTalkPlayer and locks it
  * with SetNoControlState(5, -1, 0). From then on the camera's look-at (+0x80) and
- * position (+0x8c) are moved (func_020092c4) to the body's position + (0,
+ * position (+0x8c) are moved (Camera_EaseOutToward) to the body's position + (0,
  * 0x100000, 0) = 256.0 up, and + (0x10000, 0x100000, 0x564000) = (16.0, 256.0,
  * 1380.0). With both hands alive it also waits for sHandsReady ==
  * HANDS_BOTH. mStateWork1 0: shows the message (MSG_BEFORE_FIGHT, or
@@ -2019,8 +2019,8 @@ int daIwante_c::BodyTalkExecute() {
         v2.x += 0x10000;
         v2.y += 0x100000;
         v2.z += 0x564000;
-        func_020092c4(cam, &cam->lookAt, &v1);
-        func_020092c4(cam, &cam->pos, &v2);
+        Camera_EaseOutToward(cam, &cam->lookAt, &v1);
+        Camera_EaseOutToward(cam, &cam->pos, &v2);
     }
 
     if (sHandsAlive == HANDS_BOTH) {
@@ -2061,12 +2061,12 @@ int daIwante_c::BodyTalkExecute() {
                 Message::EndTalk();
                 if (sHandsAlive == HANDS_BOTH) {
                     Sound::LoadAndSetMusic_Layer3(0x2d);
-                    func_02011d2c();
+                    Sound_SetRange4();
                     SetState(&sBodyDecisionState);
                 } else {
                     Sound::ChangeMusicVolume(0x7f, 0x15666);
                     Sound::StopLoadedMusic_Layer3();
-                    func_02011cfc();
+                    Sound_SetRange0();
                     star.x = 0;
                     star.y = -0x5dc000;
                     star.z = -0xe4c000;
@@ -2262,7 +2262,7 @@ int daIwante_c::Behavior() {
 
     if (mDustCounter != 0) {
         if ((mDustCounter & 1) == 0) {
-            int rnd = RandomIntInternal(&data_0209e650.value);
+            int rnd = RandomIntInternal(&gActorRng.value);
             int idx = mDustCounter >> 1;
             Vector3 vin;
             Vector3 vout;

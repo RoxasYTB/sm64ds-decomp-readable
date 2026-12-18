@@ -8,8 +8,8 @@ extern "C" void MTX_Identity43_(Matrix4x3 *matrix);
 
 /* The shared 0x80-byte view base used by dCamera_c.
  *
- * RTTI names the class: _ZTS7dView_c at 0x02086e48 reads "7dView_c" and
- * _ZTI7dView_c at 0x02086ecc is an __si_class_type_info on dBase_c. The
+ * RTTI names the class: _ZTS7dView_c reads "7dView_c" and
+ * _ZTI7dView_c is an __si_class_type_info on dBase_c. The
  * matched Render body pins the only added member: a Matrix4x3 at 0x50,
  * immediately after the 0x50-byte base. dView_c overrides fBase_c's Render
  * and destructor slots; it adds no virtual slots of its own.

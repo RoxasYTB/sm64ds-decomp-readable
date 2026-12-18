@@ -8,13 +8,13 @@
  * scalar fx32 the ROM symbols encode (notes/mwccarm-codegen.md 6az).
  */
 /* dCcAc_c -- collision cylinder attached to an dActor_c. Cartridge class:
-   _ZTV7dCcAc_c at 0x0208e6d4, _ZTS7dCcAc_c at 0x0208e668, _ZTI7dCcAc_c at
+   _ZTV7dCcAc_c, _ZTS7dCcAc_c, _ZTI7dCcAc_c at
    0x0208e698 (si_class, base dCc_c). The derived position-bearing class
-   dCcAcPos_c (_ZTV10dCcAcPos_c at 0x0208e704, si_class on this class) is
+   dCcAcPos_c (_ZTV10dCcAcPos_c, si_class on this class) is
    this same TU, lifecycle included. ~dCcAcPos_c() is the key function, so
    the vtable emits here; slot 3 is the veneer below, not
-   dCcAc_c::GetOwnerID(). D2 and C2 have no cartridge home. TU claims
-   0x0201489c..0x02014aa8. Written back-to-front: mwccarm emits .text in
+   dCcAc_c::GetOwnerID(). D2 and C2 have no cartridge home.
+   Written back-to-front: mwccarm emits .text in
    reverse source order under default deferred codegen. */
 #include "dCcAc_c.h"
 #include "dCcAcPos_c.h"
@@ -41,7 +41,7 @@ Vector3 &dCcAcPos_c::GetPos()
    base body: -interworking lowers it to the 12-byte veneer
    `ldr ip,[pc]; bx ip; .word <dCcAc_c::GetOwnerID()>`. Declaring the
    override is what makes the emitted vtable relocate this slot here.
-   Leaving it inherited would point the slot at 0x0201493c. */
+   Leaving it inherited would point the slot. */
 u32 dCcAcPos_c::GetOwnerID() {
     return dCcAc_c::GetOwnerID();
 }

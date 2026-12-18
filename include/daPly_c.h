@@ -857,7 +857,7 @@ struct daPly_c : dActor_c {
            exactly at mSleepBubbleModel; mAnimation2 at 0x1c4 was its dExtFrameCtrl_c base. */
         dExtAnmModel_c mAnmModel2; /* 0x174 */
         /* LoadModelsAndAnims news a 0x50-byte dExtSimpleModel_c here (_ZN17dExtSimpleModel_cC1Ev) and SetFiles it
-           from data_ov002_0210da38 (file 0x8004, the bubble d_a_pkn also sleeps
+           from gAbukuModelFile (file 0x8004, the bubble d_a_pkn also sleeps
            with); UpdatePlayerMatrices places it in front of the face, Render draws
            it at mSleepBubbleScale while HasSleepBubble (Yoshi, sleep stage 2)
            holds, and CleanupResources deletes it. */
@@ -934,7 +934,7 @@ struct daPly_c : dActor_c {
     /* Floor normal, fx12 (1.0 == 0x1000 -- already rescaled from KCL's 0x400).
      * Stored as three consecutive words by daPly_c::SetFloorSurfaceInfo,
      * sourced from SurfaceInfo::CopyNormalTo (func_02037dcc).
-     * mFloorNormal.y is the slope-test input: func_ov002_020f035c compares it
+     * mFloorNormal.y is the slope-test input: Slope_IsSteep compares it
      * against a per-floor-class cosine threshold. */
     Vector3 mFloorNormal; /* 0x554 */
     /* Wall normal, fx12, and the exact counterpart of the floor normal above.
@@ -1025,9 +1025,9 @@ struct daPly_c : dActor_c {
      * exact even where the meaning is not yet known.
      *
      * mFloorClass is the slipperiness class, 0..5. It drives five separate
-     * tables: the slope threshold (func_ov002_020f035c), slope accel
-     * (ApplySlopeAccel), slide accel (func_ov002_020f02c8), slide loss
-     * factor (func_ov002_020f030c) and slope decel (GetSlopeDecel).
+     * tables: the slope threshold (Slope_IsSteep), slope accel
+     * (ApplySlopeAccel), slide accel (Slope_GetSlideAccel), slide loss
+     * factor (Slope_GetSlideLossFactor) and slope decel (GetSlopeDecel).
      * It is the DS equivalent of N64's SURFACE_CLASS_*, but authored per
      * triangle in the collision data rather than derived from a surface ID.
      * NOTE the latch in SetFloorSurfaceInfo: if mFloorClass is already 1 the function

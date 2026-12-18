@@ -7,11 +7,11 @@
  *
  * deslop leftovers:
  * - daPly_c::Hurt stays a scalar extern; daPly_c.h does not declare it.
- * - func_0201267c is the bank-3 veneer around Sound::Play. Sound::Play(3,
+ * - PlayBank3SoundAt is the bank-3 veneer around Sound::Play. Sound::Play(3,
  *   id, Vector3 &) is +4 a call: St_Die_Init 0xd4->0xd8, St_Attack_Main
  *   0x314->0x318, St_Die_Main (two calls) 0x3dc->0x3e4. &mCamSpacePos
  *   does not bind to Vector3 &.
- * - dActor_c::func_0200f760 clears cylinder +0x18 bit 2 unless the closest
+ * - dActor_c::MakeVanishLuigiWorkByPtr clears cylinder +0x18 bit 2 unless the closest
  *   player's byte at +0x6fb is set. No recovered name.
  * - UpdateCircling `if (actorID == kBigMrI)` is 0x154->0x148, so it goes
  *   through IsActorID. CheckAttacks' egg test and its player test go
@@ -33,7 +33,7 @@
  *   eyekun_dead.bca. gEyknCloseTextureSequenceFile and
  *   gEyknOpenTextureSequenceFile load the close/open BTP animations.
  *   gEyknDeathAnimationFilePtr and gEyknTextureSequenceFiles hold the
- *   readonly resource pointers. data_ov002_0210da38 is ov002's shared
+ *   readonly resource pointers. gAbukuModelFile is ov002's shared
  *   sleep-bubble model.
  * - gCurrentSublevel is the current sublevel. 0x2e maps through
  *   SUBLEVEL_LEVEL_TABLE to course 19, which is not BBH's entrance
@@ -92,7 +92,7 @@ int AngleDiff(int a, int b);
 
 /* Sine and cosine pairs indexed by (angle >> 4) * 2. */
 extern s8 gCurrentSublevel; /* current sublevel id */
-extern ModelFile data_ov002_0210da38; /* sleep-bubble model, out of ov002 */
+extern ModelFile gAbukuModelFile; /* sleep-bubble model, out of ov002 */
 extern SharedFilePtr *const gEyknTextureSequenceFiles[2] = {&gEyknCloseTextureSequenceFile,
                                                             &gEyknOpenTextureSequenceFile};
 extern SharedFilePtr *const gEyknDeathAnimationFilePtr = &gEyknDeathAnimationFile;
@@ -322,7 +322,7 @@ int daEykn_c::St_Die_Main()
     mAngle.y = (mAngle.y + mHorzSpeed);
     mDeathSpinAngle += mHorzSpeed;
     if (mDeathSpinAngle / 131070 != 0) {
-        func_0201267c(0x119, &mCamSpacePos);
+        PlayBank3SoundAt(0x119, &mCamSpacePos);
     }
     mDeathSpinAngle %= 131070;
 
@@ -403,7 +403,7 @@ int daEykn_c::St_Die_Main()
                 Particle::System::NewSimple(kPtclTriplePoofC, mPos.x, mPos.y, mPos.z);
             }
         }
-        func_0201267c(0xc4, &mCamSpacePos);
+        PlayBank3SoundAt(0xc4, &mCamSpacePos);
         if (gCurrentSublevel == 0x2e) {
             KillAndTrackInDeathTable();
         } else {
@@ -431,7 +431,7 @@ int daEykn_c::St_Die_Init()
     mSubState = 0;
     mSubTimer = kCircleFrames;
     mWobblePhase = 0;
-    func_0201267c(0x119, &mCamSpacePos);
+    PlayBank3SoundAt(0x119, &mCamSpacePos);
     mFlags &= ~1;
     mStateID = 2;
     mWobbleAmp = 0x500;
@@ -532,7 +532,7 @@ int daEykn_c::St_Attack_Main()
             else
                 param = 0;
             Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
-            func_0201267c(0x165, &mCamSpacePos);
+            PlayBank3SoundAt(0x165, &mCamSpacePos);
             mCircleTimer = kCircleFrames;
             unk_212 = 0xf0;
             mShotTimer = 83;
@@ -623,7 +623,7 @@ void daEykn_c::SetState(int state)
 s32 daEykn_c::CleanupResources()
 {
     UnloadBlueCoinModel();
-    data_ov002_0210da38.Release();
+    gAbukuModelFile.Release();
     gEyknModelFile.Release();
     for (s32 i = 0; i < 2; ++i) {
         gEyknTextureSequenceFiles[i]->Release();
@@ -649,7 +649,7 @@ int daEykn_c::Render()
 int daEykn_c::Behavior()
 {
     RunState();
-    func_0200f760(&mdCcAcPos_c);
+    MakeVanishLuigiWorkByPtr(&mdCcAcPos_c);
     mTurnRefAngleY = mAngle.y;
     mdCcAcPos_c.Clear();
     mdCcAcPos_c.Update();
@@ -662,7 +662,7 @@ s32 daEykn_c::InitResources()
     BMD_File *bmd;
     LoadBlueCoinModel();
 
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
+    dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     bmd = dExtSimpleModel_c::LoadFile(gEyknModelFile);
     (&mAnmModel)->SetFile(bmd, 1, 1);
 

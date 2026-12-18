@@ -663,7 +663,7 @@ int MBi_IsCommSizeValid(int parentMaxSize, int childMaxSize, int maxEntry) {
 
 /* MB_SetParentCommParam: set the MP sizes and the parent's maxEntry. Refused
  * (0) once the wireless layer is initialized, or if MBi_IsCommSizeValid rejects
- * them. The game's link setup func_0203e20c passes (0x1fe, 8, 3). Lead: the
+ * them. The game's link setup Link_StepDownloadPlayParent passes (0x1fe, 8, 3). Lead: the
  * reconstruction's takes (sendSize, maxChildren), fixes the child size at 8
  * and disables interrupts around it; this one takes all three sizes and
  * disables nothing. */

@@ -8,7 +8,7 @@
    this header reaches 826 translation units. */
 struct dActor_c;
 
-/* An dActor_c's mesh-collision query, vtable at 0x02099204 (still unnamed in
+/* An dActor_c's mesh-collision query, vtable (still unnamed in
  * symbols.txt).
  *
  * VTABLE, 2 slots, read out of the ROM:
@@ -20,15 +20,15 @@ struct dActor_c;
  * third slot. C1, D1 and the D0 all store the same literal, 0x02099204, into
  * [this+0], and no other word in the image references that address.
  *
- * DERIVES FROM dBgCh. Its typeinfo at 0x020991e0 is the 12-byte
+ * DERIVES FROM dBgCh. Its typeinfo is the 12-byte
  * __si_class_type_info kind whose base pointer is 0x020991c8 -- dBgCh's root
  * record. The ROM names this class dBgCh_Actr and the base dBgCh. C1 agrees
- * from the other side: it calls dBgCh's constructor (0x02035514) before
- * storing this vtable, and D1/D0 call dBgCh's D2 (0x020354d0) after tearing
+ * from the other side: it calls dBgCh's constructor before
+ * storing this vtable, and D1/D0 call dBgCh's D2 after tearing
  * the members down.
  *
  * NOTHING DERIVES FROM THIS. An image-wide scan finds the only reference to
- * typeinfo 0x020991e0 at 0x02099200, its own vtable header -- which is why
+ * typeinfo 0x020991e0, its own vtable header -- which is why
  * no separate D2 was ever emitted.
  *
  * D1 and D0 are both enrolled from real empty-body C++ definitions. mwcc owns
@@ -92,10 +92,10 @@ struct dBgCh_Actr : dBgCh {
     dBgCh_SphCrr mSphereClsn;   /* 0x020 - spans [0x20,0x130) */
     Vector3_16 *mAngPtr;        /* 0x130 - Init stores its arg 5; dBgW::BeforeClsn's `ang` */
     dBgCh_Lin mRaycastLine;     /* 0x134 - spans [0x134,0x1ac) */
-    Vector3 mGroundNormal;      /* 0x1ac - func_02037318 copies mSphereClsn.mFloorNormal here
+    Vector3 mGroundNormal;      /* 0x1ac - dBgCh_Actr_LatchGroundNormal copies mSphereClsn.mFloorNormal here
                                    on a grounded frame. That payload is the floor normal with
                                    the largest y (dBgW_Kc's sphere query hands SetFloorNormal
-                                   `&sn` when sn.y beats it); func_020371fc snaps only when .y
+                                   `&sn` when sn.y beats it); SnapToGroundOnLanding snaps only when .y
                                    is under 0xf20, i.e. on a slope. */
     fx32 mMaxNormalY;           /* 0x1b8 - every Update* copies it into
                                    mSphereClsn.mMaxNormalY, the face-normal Y
@@ -134,8 +134,8 @@ struct dBgCh_Actr : dBgCh {
     void UpdateDiscreteNoLava();
     void UpdateDiscreteNoLava_2();
     void UpdateContinuousExceptSlot0(); /* 0x02036acc; coined */
-    void CommitFloorHit(s32); /* floor-result commit (0x020371b0); coined */
-    void Unk_0203589c(); /* mSphereClsn.ResetQuery() */
+    void CommitFloorHit(s32); /* floor-result commit; coined */
+    void ResetSphereQuery(); /* mSphereClsn.ResetQuery() */
 
     /* Flag helpers and the result accessor. Coined names: the ROM carries none
        for non-virtual members. Parameter-less on purpose; a named parameter in
@@ -164,7 +164,7 @@ struct dBgCh_Actr : dBgCh {
     void StartIgnoringType14Walls();
     void StopIgnoringType14Walls();
 
-    /* --- const accessors, 0x02035564..0x02035727. `const` is not a style
+    /* --- const accessors. `const` is not a style
            choice here: these mangle _ZNK, and without it the compiler emits
            _ZN and names symbols the ROM does not contain.
 
@@ -195,9 +195,9 @@ struct dBgCh_Actr : dBgCh {
     dBgPi *GetWallResult() const;  /* func_020378dc(&mSphereClsn) -- mClsnResult2 */
     s32 TouchesWater() const;      /* SurfaceInfo flag 0x20 on mSphereClsn.surface */
     /* Snap the actor onto a nearby dBgCh_Gnd surface. */
-    void func_020371fc();
+    void SnapToGroundOnLanding();
     /* Tail-call veneer to UpdateDiscreteNoLava_2. */
-    void func_02038414();
+    void UpdateDiscreteNoLava2Veneer();
 };
 
 typedef char dBgCh_Actr_size_must_be_0x1bc[
@@ -209,14 +209,14 @@ typedef char dBgCh_Actr_size_must_be_0x1bc[
    has to name the veneer or its relocation moves. */
 extern "C" {
 void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *);     /* UpdateContinuous */
-void func_020383f0(dBgCh_Actr *);                          /* UpdateContinuousNoLava */
-void func_020383e4(dBgCh_Actr *);                          /* UpdateExtraContinous */
+void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *);                          /* UpdateContinuousNoLava */
+void dBgCh_Actr_UpdateExtraContinous_Veneer(dBgCh_Actr *);                          /* UpdateExtraContinous */
 void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *); /* UpdateDiscreteNoLava */
 }
 
 /* The ground-normal latch and the ground snap the player runs on its mesh
    collision each frame, defined in src/engine/collision/d_bg_ch_actr.cpp;
    their method names are not recovered. */
-void func_02037318(dBgCh_Actr *);            /* latch mGroundNormal */
+void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *);            /* latch mGroundNormal */
 
 #endif /* DBGCH_ACTR_H */

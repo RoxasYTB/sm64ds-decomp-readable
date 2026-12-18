@@ -1,15 +1,14 @@
 //cpp
 /* dCamera_c, the main camera, with its states and script ops.
- * arm9 .text 0x020072c4..0x0200e494.
  *
- * _ZTS9dCamera_c is at 0x02086e6c, _ZTI9dCamera_c at 0x02086ee4,
- * _ZTV9dCamera_c at 0x02086f84. ChangeState's mangling names the
- * nested State. The D1/D0 pair is its own TU at 0x0200705c
+ * Its RTTI and vtable are _ZTS9dCamera_c, _ZTI9dCamera_c and
+ * _ZTV9dCamera_c. ChangeState's mangling names the
+ * nested State. The D1/D0 pair is its own TU
  * (src/engine/view/d_camera_dtor.cpp), outside this run.
  *
  * Below 0x0200bec4 sit the follow modes, states and script ops
  * (CutsceneGrandStarFlyMarioOffscreen..Mode8DirectionsCamera). They share this file's .data block
- * (0x02086bc0..0x0208747c: the script-op member-function constants, the
+ * (the script-op member-function constants, the
  * mode records and the offset triples) and the controller records at
  * 0x0209f498 with UpdateFollowLookAt and up.
  *
@@ -17,9 +16,10 @@
  * - The func_0200* handlers whose names are not recovered keep their
  *   addresses. The ones the header declares are dCamera_c members; the rest
  *   stay free functions because they are reached as 8-byte member-function
- *   pointers: the script ops through the ROM .data constants
- *   data_02086bc0..data_02086e38, the state entries and ticks through the
- *   nineteen State records at 0x0209b008. Those records name their symbol,
+ *   pointers: the script ops through the ROM .data constants named
+ *   sCamOp_<target>, the state entries and ticks through the
+ *   sCamera<State>Init/Main constants copied into the nineteen State
+ *   records. Those records name their symbol,
  *   so making one a method is a config/arm9/symbols.txt + relocs.txt re-key
  *   rather than a body edit; it is left for a separate pass.
  * - The PMF class is the CamPmfHost shadow below: it exists only to give
@@ -27,7 +27,7 @@
  * - UpdateDefaultCamera keeps r4..r7, fp and sb: each holds several unrelated
  *   values in turn, and that reuse is what places them in registers.
  * - The mode records are still compared by address; the SetMode numbers are
- *   their indices in the table at 0x02086fcc.
+ *   their indices in the table.
  * - The 0x0209b008 state table is nineteen dCamera_c::State records defined
  *   at the bottom of this file; __sinit_d_camera.cpp copies their PMFs.
  * - CleanupResources keeps both null checks. The second is the inlined
@@ -60,25 +60,25 @@
 #include "nitro/fx/fx_cp.h"
 
 /* Defined at the bottom of this file; every use here only takes the address. */
-extern dCamera_c::State data_0209b008;
-extern dCamera_c::State data_0209b018;
-extern dCamera_c::State data_0209b028;
-extern dCamera_c::State data_0209b038;
-extern dCamera_c::State data_0209b048;
-extern dCamera_c::State data_0209b058;
-extern dCamera_c::State data_0209b068;
-extern dCamera_c::State data_0209b078;
-extern dCamera_c::State data_0209b088;
-extern dCamera_c::State data_0209b098;
-extern dCamera_c::State data_0209b0a8;
-extern dCamera_c::State data_0209b0b8;
-extern dCamera_c::State data_0209b0c8;
-extern dCamera_c::State data_0209b0d8;
-extern dCamera_c::State data_0209b0e8;
-extern dCamera_c::State data_0209b0f8;
-extern dCamera_c::State data_0209b108;
-extern dCamera_c::State data_0209b118;
-extern dCamera_c::State data_0209b128;
+extern dCamera_c::State sCameraDefaultState;
+extern dCamera_c::State sCameraWaterSurfaceState;
+extern dCamera_c::State sCameraUnderwaterState;
+extern dCamera_c::State sCameraFlyState;
+extern dCamera_c::State sCameraCarriedState;
+extern dCamera_c::State sCameraSpinState;
+extern dCamera_c::State sCameraFloatState;
+extern dCamera_c::State sCameraClimbState;
+extern dCamera_c::State sCameraSlideState;
+extern dCamera_c::State sCameraCameraZoomState;
+extern dCamera_c::State sCameraNoControlState;
+extern dCamera_c::State sCameraEnterCannonState;
+extern dCamera_c::State sCameraInsideCannonState;
+extern dCamera_c::State sCameraLookTargetState;
+extern dCamera_c::State sCameraBehindPlayerState;
+extern dCamera_c::State sCameraLookAtExitState;
+extern dCamera_c::State sCameraTalkState;
+extern dCamera_c::State sCameraFocusPlayerState;
+extern dCamera_c::State sCameraGrabBowserTailState;
 extern Matrix4x3 gInvViewMtx;
 extern unsigned int gNextActorUpdateMask;
 
@@ -123,7 +123,7 @@ extern OamAttr *gCameraTurnArrows[2];
 
 extern "C" {
 /* Siblings below 0x0200bec4 (defined at the end of the file). */
-extern int func_020092c4(void *cam, Vector3 *out, const Vector3 *target);
+extern int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target);
 extern s32 Math_Function_0203b14c(s32 *p, s32 tgt, s32 rate, s32 lim, s32 step);
 }
 
@@ -173,7 +173,7 @@ typedef struct Entry3 {
 } Entry3; /* data_02086f58: max distance, max distance with mFlags 0xc00, fraction */
 extern Entry3 data_02086f58[];
 /* The 0x28-byte mode record dCamera_c::mMode and mAreaMode point at, entry N
-   of the table at 0x02086fcc (SetMode). UpdateDefaultCamera calls it CamMode.
+   of the table (SetMode). UpdateDefaultCamera calls it CamMode.
    Only the fields this file reads are named. */
 typedef struct CamMode {
     /* UpdateDefaultCamera: below nearDist (ScaleDistByFov-scaled) of horizontal
@@ -208,7 +208,7 @@ typedef struct CamMode {
        mAreaMode's bit 0 is set. */
     u16 flags; /* 0x26 */
 } CamMode;
-CamMode data_02086fcc[32] = {
+CamMode sCameraModes[32] = {
     {0x00000000, 0x07ffffff, 0xfffff0f7, 0x00000f09, 0x00060000, 0x00000000, 0x07ffffff, 0x000dfe60,
      0x00131d00, 0x105b, 0x00a2},
     {0x00000000, 0x07ffffff, 0x00000fc2, 0x00000400, 0x00094780, 0x0001b4e0, 0x07ffffff, 0x000dfe60,
@@ -301,7 +301,7 @@ struct CamPmfHost {
 };
 
 /* A camera state: two CamPmf (enter at +0, execute at +8), plain-copied
-   from the .data member-function constants (data_0209b008 and on, below). */
+   from the .data member-function constants (sCameraDefaultState and on, below). */
 struct dCamera_c::State {
     CamPmf enter;
     CamPmf exec;
@@ -379,7 +379,7 @@ int dCamera_c::InitResources()
     ChangeArea(this->mTargetPlayer->mAreaId);
     this->mFramedActor = 0;
     this->mFocusActor = 0;
-    ChangeState(&data_0209b008);
+    ChangeState(&sCameraDefaultState);
     ResetCamera();
     if (StartWithFarCamera() != 0)
         ZoomOut(gLocalPlayerId);
@@ -424,7 +424,7 @@ int dCamera_c::Behavior()
     if ((flags & CAM_FLAG_SCRIPT_HOLD) || IsKuppaScriptRunning()) {
         if (flags & (CAM_FLAG_TALK_SAVED | CAM_FLAG_TALK_RESTORE)) {
             mFlags &= ~(CAM_FLAG_TALK_SAVED | CAM_FLAG_TALK_RESTORE);
-            ChangeState(&data_0209b008);
+            ChangeState(&sCameraDefaultState);
         }
         mAngleY = Vec3_HorzAngle(&lookAt, &pos);
         mAngleX = Vec3_VertAngle(&lookAt, &pos);
@@ -501,7 +501,7 @@ int dCamera_c::Behavior()
         mFlags |= CAM_FLAG_SNAP_POS;
     }
     mFramedActor = 0;
-    func_0203dafc((short)(mAngleY + mInputYawLag));
+    Link_SetLocalInputYaw((short)(mAngleY + mInputYawLag));
     ApproachLinear2(mInputYawLag, 0, 0x400);
     return 1;
 }
@@ -708,37 +708,37 @@ void dCamera_c::Warp(const Vector3 *offset) {
 void dCamera_c::SetDefaultState(int playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b008);
+    ChangeState(&sCameraDefaultState);
 }
 
 void dCamera_c::SetCameraZoomState(int playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b098);
+    ChangeState(&sCameraCameraZoomState);
 }
 
-/* Enters data_0209b108, whose init saves the camera for the talk
+/* Enters sCameraTalkState, whose init saves the camera for the talk
  * (SaveCameraStateBeforeTalk); sole caller is daPly_c::St_Talk_Main (talk variant 1). */
 void dCamera_c::SetTalkState(u8 playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b108);
+    ChangeState(&sCameraTalkState);
 }
 
 void dCamera_c::SetWaterSurfaceState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b018);
+    ChangeState(&sCameraWaterSurfaceState);
 }
 
 void dCamera_c::SetUnderwaterState(unsigned char playerID) {
     if (playerID == gLocalPlayerId)
-        ChangeState(&data_0209b028);
+        ChangeState(&sCameraUnderwaterState);
 }
 
 void dCamera_c::SetFlyState(unsigned char playerID) {
     if (playerID == gLocalPlayerId) {
-        ChangeState(&data_0209b038);
+        ChangeState(&sCameraFlyState);
     }
 }
 
@@ -747,13 +747,13 @@ void dCamera_c::SetFlyState(unsigned char playerID) {
 void dCamera_c::SetCarriedState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b048);
+    ChangeState(&sCameraCarriedState);
 }
 
 void dCamera_c::SetSpinState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b058);
+    ChangeState(&sCameraSpinState);
 }
 
 /* Called by daPly_c::St_Balloon_Init and St_WindCarry_Init, when the player
@@ -761,14 +761,14 @@ void dCamera_c::SetSpinState(unsigned char playerID) {
 void dCamera_c::SetFloatState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b068);
+    ChangeState(&sCameraFloatState);
 }
 
 /* Called by daPly_c::St_Climb_Main while the player is below 0.7 of an
    unflagged pole's height: the climb state, but mode 5. */
 void dCamera_c::SetClimbLowState(int playerID) {
     if (playerID == gLocalPlayerId) {
-        ChangeState(&data_0209b078);
+        ChangeState(&sCameraClimbState);
         SetMode(5);
     }
 }
@@ -778,28 +778,28 @@ void dCamera_c::SetClimbLowState(int playerID) {
 void dCamera_c::SetClimbState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b078);
+    ChangeState(&sCameraClimbState);
 }
 
 void dCamera_c::SetHeadstandState(int playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b078);
+    ChangeState(&sCameraClimbState);
     SetMode(8);
 }
 
 void dCamera_c::SetSlideState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b088);
+    ChangeState(&sCameraSlideState);
 }
 
-/* Enters data_0209b0a8; sole caller is daPly_c::StartNoControlCamera, for every
+/* Enters sCameraNoControlState; sole caller is daPly_c::StartNoControlCamera, for every
  * no-control kind except the dance cutscenes. */
 void dCamera_c::SetNoControlState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b0a8);
+    ChangeState(&sCameraNoControlState);
 }
 
 void dCamera_c::StartDanceCutscene(unsigned int playerID, int setting) {
@@ -816,16 +816,16 @@ void dCamera_c::StartDanceCutscene(unsigned int playerID, int setting) {
 void dCamera_c::SetEnterCannonState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b0b8);
+    ChangeState(&sCameraEnterCannonState);
 }
 
 void dCamera_c::SetInsideCannonState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b0c8);
+    ChangeState(&sCameraInsideCannonState);
 }
 
-/* Stores the look target and enters data_0209b0d8, the follow state whose main aims at
+/* Stores the look target and enters sCameraLookTargetState, the follow state whose main aims at
  * the midpoint to mLookTarget. Callers are daPly_c::St_Talk_Main (variant 0, target
  * mStateTarget) and, with target 0 for the plain follow, daPly_c::UpdateEvent,
  * daPly_c::St_Owl_Main and daPly_c::UpdateCollectEnd. */
@@ -834,7 +834,7 @@ void dCamera_c::SetLookTargetState(unsigned char playerID, Vector3 *target) {
     if (playerID != localID)
         return;
     mLookTarget = target;
-    ChangeState(&data_0209b0d8);
+    ChangeState(&sCameraLookTargetState);
 }
 
 void dCamera_c::GoBehindPlayer(unsigned int j)
@@ -857,7 +857,7 @@ void dCamera_c::GoBehindPlayer(unsigned int j)
         return;
     if (slot4 == (int)&data_0208742c)
         return;
-    ChangeState(&data_0209b0e8);
+    ChangeState(&sCameraBehindPlayerState);
 }
 
 /* Put the camera behind the target player at once: lookAt ahead of the
@@ -906,22 +906,22 @@ void dCamera_c::LookAtExit(dActor_c &actor)
     mLookTarget = &actor.mPos;
     mLookTargetPos = *mLookTarget;
     mTargetAngleY = -actor.mAngle.y;
-    ChangeState(&data_0209b0f8);
+    ChangeState(&sCameraLookAtExitState);
     mFlags |= CAM_FLAG_STATE_LOCKED;
 }
 
-/* Enters data_0209b118, whose main sets mFocusActor to the target player; sole caller
+/* Enters sCameraFocusPlayerState, whose main sets mFocusActor to the target player; sole caller
  * is the daPly_c no-control step that stands the player still (StartCharacterIntro). */
 void dCamera_c::SetFocusPlayerState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b118);
+    ChangeState(&sCameraFocusPlayerState);
 }
 
 void dCamera_c::SetGrabBowserTailState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b128);
+    ChangeState(&sCameraGrabBowserTailState);
 }
 
 /* Zoom out to the far view (sound 7). Refused, with 0, where the area's mode
@@ -933,7 +933,7 @@ int dCamera_c::ZoomOut(unsigned int playerID) {
             return 0;
         }
         mFlags |= CAM_FLAG_ZOOMED_OUT;
-        func_02012790(7);
+        Sound_PlayBank2_2D(7);
     }
     return 1;
 }
@@ -942,7 +942,7 @@ int dCamera_c::ZoomOut(unsigned int playerID) {
 void dCamera_c::ZoomIn(unsigned char playerID) {
     if (playerID == gLocalPlayerId) {
         mFlags &= ~CAM_FLAG_ZOOMED_OUT;
-        func_02012790(6);
+        Sound_PlayBank2_2D(6);
     }
 }
 
@@ -1084,8 +1084,8 @@ void dCamera_c::SaveCameraStateBeforeTalk()
    the save flag 0x4000 into 0x8000, UpdateState calls this every frame to ease
    lookAt and pos back to the saved pair, clearing 0x8000 when both arrive. */
 void dCamera_c::RestoreCameraStateAfterTalk() {
-    int lookDone = func_020092c4(this, &lookAt, &savedLookAt);
-    int posDone = func_020092c4(this, &pos, &savedPos);
+    int lookDone = Camera_EaseOutToward(this, &lookAt, &savedLookAt);
+    int posDone = Camera_EaseOutToward(this, &pos, &savedPos);
 
     if (posDone != 0 && lookDone != 0) {
         mFlags &= ~CAM_FLAG_TALK_RESTORE;
@@ -1097,14 +1097,14 @@ void dCamera_c::RestoreCameraStateAfterTalk() {
 
 /* Swaps the state object; the PNS_5StateE mangling is the evidence for the
  * nested State. Flag 0x10 vetoes; a genuine change tears down the outgoing
- * state only when it is the one at data_0209b0c8; the tail dispatch runs
+ * state only when it is the one at sCameraInsideCannonState; the tail dispatch runs
  * regardless. */
 int dCamera_c::ChangeState(State * state)
 {
     if ((mFlags & CAM_FLAG_STATE_LOCKED) != 0)
         return 0;
     if (state != mState) {
-        if (mState == &data_0209b0c8) {
+        if (mState == &sCameraInsideCannonState) {
             EndCannonViewWipe();
             UpdateTargetPos();
         }
@@ -1116,7 +1116,7 @@ int dCamera_c::ChangeState(State * state)
 
 /* Point mMode at record `index` of the mode table. */
 void dCamera_c::SetMode(int index) {
-    mMode = (CamMode *)(index * 0x28 + (int)&data_02086fcc);
+    mMode = (CamMode *)(index * 0x28 + (int)&sCameraModes);
 }
 
 /* State dispatch: honors the deferred-change flags, then calls the state's
@@ -1476,7 +1476,7 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
 }
 
 /* ---------------------------------------------------------------------------
- * The camera's states and script ops, 0x020073a0..0x0200bec4.
+ * The camera's states and script ops.
  *
  * The states run through the State records in the 0x0209b008 table, and the
  * script ops through the member-function table RunCameraCommand builds from
@@ -1506,7 +1506,7 @@ extern void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *m, short angle);
 
 extern int NormalizeVec3IfNonZero(Vector3 *v);
 /* The 64-bit squared distance between two points. */
-extern long long func_0203cf94(int *a, int *b);
+extern long long Vec3_DistanceSquared(int *a, int *b);
 }
 
 extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2,
@@ -1514,7 +1514,7 @@ extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, V
 
 extern void StartCannonViewWipe(void);
 extern int Sound_PlayIfNotActive(int handle, int bank, int id, short arg);
-extern void func_020070e8(dCamera_c *cam, int distTarget, int distStep, short vertTarget,
+extern void Camera_ApproachOrbitAroundTarget(dCamera_c *cam, int distTarget, int distStep, short vertTarget,
                           short vertDiv, short horzTarget, short horzDiv);
 extern void StarDanceBoundYaw(dCamera_c *cam, short ang, int threshold);
 
@@ -1526,9 +1526,9 @@ extern u8 gLastCollectedStarId;
    and axes (nx, ny), and the control mode. */
 extern ControllerInput gControllerInputs[];
 extern u8 gGameMode;
-extern int data_02086cc8[2];
-extern int data_02086d50[2];
-extern Vector3 data_02086e84;
+extern int sCamRiseHeightAndSlope[2];
+extern int sCamZoomedOutRiseHeightAndSlope[2];
+extern Vector3 sSpiralStairsOffset;
 extern Vector3 data_02086e90;
 extern Vector3 data_02086e9c;
 extern Vector3 data_02086ea8;
@@ -1569,7 +1569,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
 
     if (behindHeld != 0 || mRecentering != 0) {
         if (gControllerInputs[gActivePlayerSlot].pressed & CAM_BUTTON_BEHIND) {
-            func_02012790(0x1a);
+            Sound_PlayBank2_2D(0x1a);
         }
         if (behindHeld != 0) {
             mBehindAngleY = (mTargetPlayer->mAngle.y + 0x8000);
@@ -1622,7 +1622,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
         ApproachLinear(mEasedAngleY, (mBaseAngleY + mBaseAngleOffset), 0x800);
     }
 
-    tbl = (mFlags & CAM_FLAG_ZOOMED_OUT) ? data_02086d50 : data_02086cc8;
+    tbl = (mFlags & CAM_FLAG_ZOOMED_OUT) ? sCamZoomedOutRiseHeightAndSlope : sCamRiseHeightAndSlope;
     riseSlope = tbl[1];
     ApplyRiseSlopeFlags(&riseSlope, &riseSlope);
     height = FX_MUL(tbl[0], riseSlope);
@@ -1783,14 +1783,14 @@ void dCamera_c::UpdateFixedCamera(CamViewObj *obj, int floorY) {
     if (mFlags & CAM_FLAG_SNAP_POS) {
         pos = v2;
     } else {
-        func_020092c4(this, &pos, &v2);
+        Camera_EaseOutToward(this, &pos, &v2);
     }
 
     mAngleY = Vec3_HorzAngle(&lookAt, &pos);
 }
 
 /* The view-object orbit (mode data_02087404), Super Mario 64's
-   update_spiral_stairs_camera: turn data_02086e84 by the yaw from the object
+   update_spiral_stairs_camera: turn sSpiralStairsOffset by the yaw from the object
    (the staircase centre) to the target, held within 0x4000 (90 degrees) of
    the yaw from the object to pos, probe the floor 0.7 (0xb33) of the way out
    from lookAt, and lift the result 125 (0x7d000) above the floor below it. */
@@ -1821,7 +1821,7 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
         diff = 0x4000;
     newAngle = (angle1 + diff);
 
-    base = data_02086e84;
+    base = sSpiralStairsOffset;
     Vec3_RotateYAndTranslate(&rotated, &v0, newAngle, &base);
     rotated.y = floorY;
 
@@ -1851,7 +1851,7 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
     if (mFlags & CAM_FLAG_SNAP_POS) {
         this->pos = rotated;
     } else {
-        func_020092c4(this, &this->pos, &rotated);
+        Camera_EaseOutToward(this, &this->pos, &rotated);
     }
 
     mAngleY = Vec3_HorzAngle(&lookAt, &this->pos);
@@ -2009,7 +2009,7 @@ void dCamera_c::UpdateParallelTrackingCamera(CamViewObj *obj, int floorY) {
     if (mFlags & CAM_FLAG_SNAP_POS) {
         pos = targetPos;
     } else {
-        func_020092c4(this, &pos, &targetPos);
+        Camera_EaseOutToward(this, &pos, &targetPos);
     }
 
     mAngleY = Vec3_HorzAngle(&lookAt, &pos);
@@ -2084,7 +2084,7 @@ void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
     mFlags &= ~CAM_FLAG_UNDERWATER;
 }
 
-/* Entry of the state SetDefaultState enters (data_0209b008): mode data_0208715c,
+/* Entry of the state SetDefaultState enters (sCameraDefaultState): mode data_0208715c,
  * the area-chosen mode. */
 int dCamera_c::DefaultState_Init() {
     mMode = &data_0208715c;
@@ -2143,7 +2143,7 @@ static inline s32 LimitMidpointCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 c
  * so the near limit reuses the mode-flags local and the far limit reuses the
  * rate/near-distance local; that reuse is what places them in fp and sl. */
 s32 dCamera_c::UpdateDefaultCamera() {
-    /* Last frame's turn buttons (turnInput at the bottom): func_02012790(0xe) fires
+    /* Last frame's turn buttons (turnInput at the bottom): Sound_PlayBank2_2D(0xe) fires
        only on the frame they go from released to held. */
     static s32 sPrevTurnInput;
     s32 lookAtGroundY;
@@ -2312,7 +2312,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                         Vector3 midAbove;
                         if (turnInput != 0) {
                             if (turnInput & CAM_BUTTON_BEHIND)
-                                func_02012790(0x1a);
+                                Sound_PlayBank2_2D(0x1a);
                             mTurningToTarget = 0;
                         } else {
                             if (mTurningToTarget == 0) {
@@ -2376,7 +2376,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
 
                             prevDist = dist;
                             if (dist > r4) {
-                                if (r7 != 0 && mode == data_02086fcc) {
+                                if (r7 != 0 && mode == sCameraModes) {
                                     sb = cstd::atan2(targetMove.y, Vec3_HorzLen(&targetMove));
                                     if (sb < -0x3f80)
                                         sb = -0x3f80;
@@ -2441,7 +2441,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                         ground.mProbeHeight = 0x5dc000;
                         PrepareBgCh(ground);
                         ground.SetObjAndPos(probe, 0);
-                        if (mode > data_02086fcc)
+                        if (mode > sCameraModes)
                             ground.StartDetectingWater();
                         sb = (ground.DetectClsn() != 0) ? ground.clsnY : y;
                         if (mode == &data_02086ff4) {
@@ -2498,7 +2498,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
         }
         if (turnInput != 0) {
             if (sPrevTurnInput == 0)
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             sPrevTurnInput = turnInput;
         } else {
             sPrevTurnInput = 0;
@@ -2513,56 +2513,56 @@ s32 dCamera_c::UpdateDefaultCamera() {
 
 /* The states' entry ops: each switches to mode record N of the table at
    0x02086fcc. This one is the entry of the state SetWaterSurfaceState enters
-   (data_0209b018). */
+   (sCameraWaterSurfaceState). */
 int dCamera_c::WaterSurfaceState_Init() {
     SetMode(1);
     return 1;
 }
 
-/* Entry of the state SetUnderwaterState enters (data_0209b028). */
+/* Entry of the state SetUnderwaterState enters (sCameraUnderwaterState). */
 int dCamera_c::UnderwaterState_Init() {
     this->SetMode(0);
     return 1;
 }
 
-/* Entry of the state SetFlyState enters (data_0209b038). */
+/* Entry of the state SetFlyState enters (sCameraFlyState). */
 int dCamera_c::FlyState_Init() {
     this->SetMode(6);
     return 1;
 }
 
-/* Entry of the state SetCarriedState enters (data_0209b048). */
+/* Entry of the state SetCarriedState enters (sCameraCarriedState). */
 int dCamera_c::CarriedState_Init() {
     this->SetMode(2);
     return 1;
 }
 
-/* Entry of the state SetSpinState enters (data_0209b058). */
+/* Entry of the state SetSpinState enters (sCameraSpinState). */
 int dCamera_c::SpinState_Init() {
     this->SetMode(3);
     return 1;
 }
 
-/* Entry of the state SetFloatState enters (data_0209b068). */
+/* Entry of the state SetFloatState enters (sCameraFloatState). */
 int dCamera_c::FloatState_Init() {
     this->SetMode(4);
     return 1;
 }
 
-/* Entry of the state SetClimbState enters (data_0209b078); SetClimbLowState
+/* Entry of the state SetClimbState enters (sCameraClimbState); SetClimbLowState
    and SetHeadstandState enter it too and then set mode 5 or 8. */
 int dCamera_c::ClimbState_Init() {
     this->SetMode(7);
     return 1;
 }
 
-/* Entry of the state SetSlideState enters (data_0209b088). */
+/* Entry of the state SetSlideState enters (sCameraSlideState). */
 int dCamera_c::SlideState_Init() {
     this->SetMode(0x10);
     return 1;
 }
 
-/* Entry of the camera-zoom state (data_0209b098), which daPly_c::St_CameraZoom_Init
+/* Entry of the camera-zoom state (sCameraCameraZoomState), which daPly_c::St_CameraZoom_Init
    enters after ZoomIn; TalkState_Init also runs it after saving the camera.
    Mode data_0208729c, turning to the yaw behind the target player. */
 int dCamera_c::CameraZoomState_Init() {
@@ -2654,13 +2654,13 @@ int dCamera_c::CameraZoomState_Main() {
     return 1;
 }
 
-/* Entry of the state SetTalkState enters (data_0209b108). */
+/* Entry of the state SetTalkState enters (sCameraTalkState). */
 int dCamera_c::TalkState_Init() {
     SaveCameraStateBeforeTalk();
     return CameraZoomState_Init();
 }
 
-/* The talk state (data_0209b108): turn to the point data_02086e9c off the
+/* The talk state (sCameraTalkState): turn to the point data_02086e9c off the
    player first, then let the stylus axes swing mAngleY up to 0x5000 off
    mTargetAngleY and the pitch up to 0x1c00. */
 int dCamera_c::TalkState_Main() {
@@ -2713,7 +2713,7 @@ int dCamera_c::TalkState_Main() {
     return 1;
 }
 
-/* Entry of the state SetNoControlState enters (data_0209b0a8): mode 0x13, and
+/* Entry of the state SetNoControlState enters (sCameraNoControlState): mode 0x13, and
    arm mStateTimer, which NoControlState_Main counts down. */
 int dCamera_c::NoControlState_Init() {
     this->SetMode(0x13);
@@ -2730,13 +2730,13 @@ void dCamera_c::NoControlState_Main() {
     this->UpdateDefaultCamera();
 }
 
-/* Entry of the state SetEnterCannonState enters (data_0209b0b8). */
+/* Entry of the state SetEnterCannonState enters (sCameraEnterCannonState). */
 int dCamera_c::EnterCannonState_Init() {
     this->SetMode(0x17);
     return 1;
 }
 
-/* Entry to the first-person cannon-aim state (data_0209b0c8): mode 0x18, pos
+/* Entry to the first-person cannon-aim state (sCameraInsideCannonState): mode 0x18, pos
    at the player, facing its way. */
 int dCamera_c::InsideCannonState_Init() {
     this->SetMode(0x18);
@@ -2801,7 +2801,7 @@ int dCamera_c::InsideCannonState_Main() {
     return 1;
 }
 
-/* Entry of the state LookAtExit enters (data_0209b0f8). */
+/* Entry of the state LookAtExit enters (sCameraLookAtExitState). */
 int dCamera_c::LookAtExitState_Init() {
     this->SetMode(0x1d);
     return 1;
@@ -2825,7 +2825,7 @@ int dCamera_c::LookAtExitState_Main() {
     return 1;
 }
 
-/* Entry of the state SetFocusPlayerState enters (data_0209b118): mode 0x1f, pos
+/* Entry of the state SetFocusPlayerState enters (sCameraFocusPlayerState): mode 0x1f, pos
  * at the offset data_02086eb4 from mTargetPos, turned by the player's yaw. */
 int dCamera_c::FocusPlayerState_Init() {
     this->SetMode(0x1f);
@@ -2898,7 +2898,7 @@ int dCamera_c::IsTargetNearStarMarker() {
     for (i = 0; i < 12; i++) {
         dActor_c *marker = STAR_MARKERS[i];
         if (marker != 0) {
-            if (func_0203cf94(&mTargetPos.x, &marker->mPos.x) < 0x40000000LL) {
+            if (Vec3_DistanceSquared(&mTargetPos.x, &marker->mPos.x) < 0x40000000LL) {
                 return 1;
             }
         }
@@ -2909,7 +2909,7 @@ int dCamera_c::IsTargetNearStarMarker() {
 /* Ease out toward target: shrink the distance from target to out with
    Math_Function_0203b14c and rebuild out along the same line. Returns 1 on
    arrival. */
-int func_020092c4(void *cam, Vector3 *out, const Vector3 *target) {
+int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target) {
     struct Vector3 offset;
     int len;
     int arrived;
@@ -2940,7 +2940,7 @@ void dCamera_c::UpdateAngles() {
 int dCamera_c::ApproachLookAtAndAngles(Vector3 *target, int angleY, int angleX) {
     int moving;
     int angleMoving;
-    moving = (func_020092c4(this, &lookAt, target) != 1);
+    moving = (Camera_EaseOutToward(this, &lookAt, target) != 1);
     UpdateAngles();
     angleMoving = ApproachAngle(&mAngleY, angleY, 8, 0x4000, 0x80);
     if (angleMoving != 0)
@@ -3215,25 +3215,25 @@ void dCamera_c::PrepareBgCh(dBgCh &bgCh) {
    member representation matters. */
 typedef int (CamPmfHost::*CamScriptOp)(unsigned char *, int, int);
 
-extern CamScriptOp data_02086c80, data_02086d80, data_02086c60, data_02086c90, data_02086bd8,
-    data_02086d18, data_02086d98, data_02086c88, data_02086d00, data_02086bc0, data_02086e30,
-    data_02086ce8, data_02086e38, data_02086e20, data_02086cd0, data_02086e08, data_02086df0,
-    data_02086cb8, data_02086dd8, data_02086dc0, data_02086c20, data_02086da0, data_02086d60,
-    data_02086d88, data_02086cf8, data_02086d68, data_02086c78, data_02086d40, data_02086d38,
-    data_02086d20, data_02086c50, data_02086d08, data_02086cf0, data_02086c38, data_02086cd8,
-    data_02086cc0, data_02086cb0, data_02086ca8, data_02086ca0;
+extern CamScriptOp sCamOp_SetLookAtFromRecord, sCamOp_SetPosFromRecord, sCamOp_SetLookAtAndPosFromRecord, sCamOp_SetFovFromRecord, sCamOp_ApproachFov,
+    sCamOp_ExpandViewport, sCamOp_FollowPaths, sCamOp_ClampLookAtAboveScriptPlayer, sCamOp_SetLookAtBehindScriptPlayer, sCamOp_ApproachHeightsAboveDemoActor, sCamOp_SetLookAtAboveDemoActor,
+    sCamOp_AddDemoActorHeightToPos, sCamOp_FollowPathsAboveDemoActor, sCamOp_SetScriptParam, sCamOp_ApproachScriptParam, sCamOp_ApproachLookAt, sCamOp_ApproachPos,
+    sCamOp_CutsceneDanceFlyAwayStart, sCamOp_ApproachLookAtFromPlayer, sCamOp_FocusInFrontOfMario, sCamOp_ApproachOrbit, sCamOp_CutscenePanCvar9, sCamOp_RotateAndMoveVec3f,
+    sCamOp_ApproachFovAngle, sCamOp_CutsceneDanceShakeFov, sCamOp_CutsceneDanceCloseupStart, sCamOp_CutsceneDanceCloseupFlyAbove, sCamOp_CutsceneKeyDanceJumpCvar, sCamOp_CutsceneGrandStarStart,
+    sCamOp_CutsceneGrandStarFrontOfMario, sCamOp_CutsceneGrandStarFocusMario, sCamOp_CutsceneGrandStarMarioJump, sCamOp_CutsceneGrandStarAccelCvar2, sCamOp_CutsceneGrandStarApproachMario, sCamOp_CutsceneGrandStarMoveCvar2,
+    sCamOp_CutsceneGrandStarFlyStart, sCamOp_CutsceneGrandStarFlyMoveToMario, sCamOp_CutsceneGrandStarFlyMarioOffscreen, sCamOp_CutsceneGrandStarFlyAppCvars;
 
 /* Run one camera script command: byte 6 picks the op, and the operands
    follow from byte 7. The table is built on first use. */
 int RunCameraCommand(dCamera_c *cam, u8 *command, int first, int last) {
     static CamScriptOp sScriptOps[39] = {
-        data_02086c80, data_02086d80, data_02086c60, data_02086c90, data_02086bd8, data_02086d18,
-        data_02086d98, data_02086c88, data_02086d00, data_02086bc0, data_02086e30, data_02086ce8,
-        data_02086e38, data_02086e20, data_02086cd0, data_02086e08, data_02086df0, data_02086cb8,
-        data_02086dd8, data_02086dc0, data_02086c20, data_02086da0, data_02086d60, data_02086d88,
-        data_02086cf8, data_02086d68, data_02086c78, data_02086d40, data_02086d38, data_02086d20,
-        data_02086c50, data_02086d08, data_02086cf0, data_02086c38, data_02086cd8, data_02086cc0,
-        data_02086cb0, data_02086ca8, data_02086ca0};
+        sCamOp_SetLookAtFromRecord, sCamOp_SetPosFromRecord, sCamOp_SetLookAtAndPosFromRecord, sCamOp_SetFovFromRecord, sCamOp_ApproachFov, sCamOp_ExpandViewport,
+        sCamOp_FollowPaths, sCamOp_ClampLookAtAboveScriptPlayer, sCamOp_SetLookAtBehindScriptPlayer, sCamOp_ApproachHeightsAboveDemoActor, sCamOp_SetLookAtAboveDemoActor, sCamOp_AddDemoActorHeightToPos,
+        sCamOp_FollowPathsAboveDemoActor, sCamOp_SetScriptParam, sCamOp_ApproachScriptParam, sCamOp_ApproachLookAt, sCamOp_ApproachPos, sCamOp_CutsceneDanceFlyAwayStart,
+        sCamOp_ApproachLookAtFromPlayer, sCamOp_FocusInFrontOfMario, sCamOp_ApproachOrbit, sCamOp_CutscenePanCvar9, sCamOp_RotateAndMoveVec3f, sCamOp_ApproachFovAngle,
+        sCamOp_CutsceneDanceShakeFov, sCamOp_CutsceneDanceCloseupStart, sCamOp_CutsceneDanceCloseupFlyAbove, sCamOp_CutsceneKeyDanceJumpCvar, sCamOp_CutsceneGrandStarStart, sCamOp_CutsceneGrandStarFrontOfMario,
+        sCamOp_CutsceneGrandStarFocusMario, sCamOp_CutsceneGrandStarMarioJump, sCamOp_CutsceneGrandStarAccelCvar2, sCamOp_CutsceneGrandStarApproachMario, sCamOp_CutsceneGrandStarMoveCvar2, sCamOp_CutsceneGrandStarFlyStart,
+        sCamOp_CutsceneGrandStarFlyMoveToMario, sCamOp_CutsceneGrandStarFlyMarioOffscreen, sCamOp_CutsceneGrandStarFlyAppCvars};
     return (((CamPmfHost *)cam)->*sScriptOps[command[6]])(command + 7, first, last);
 }
 
@@ -3465,7 +3465,7 @@ void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int stepX, int s
 /* The same with one rate for all three axes. Its callers' declaration
    says int, and the ROM hands back whatever ApproachVec3fAsymptotic left in r0, so
    there is no return statement. */
-extern "C" void func_02007cec(void *dest, const Vector3 *src, int step) {
+extern "C" void ApproachVec3fAsymptoticUniform(void *dest, const Vector3 *src, int step) {
     ApproachVec3fAsymptotic((Vector3 *)dest, src, step, step, step);
 }
 
@@ -3501,7 +3501,7 @@ int dCamera_c::ApproachLookAtFromPlayer(u8 *data) {
            ReadUnalignedShort(data + 4) << 12);
     b = data[6] << 4;
     VEC_Add(&v, &this->mTargetPlayer->mPos, &v);
-    func_02007cec(&this->lookAt, &v, b);
+    ApproachVec3fAsymptoticUniform(&this->lookAt, &v, b);
     return 1;
 }
 
@@ -3518,11 +3518,11 @@ int FocusInFrontOfMario(dCamera_c *cam, u8 *rec) {
     step = rec[6] << 4;
     owner = cam->mTargetPlayer;
     Vec3_RotateYAndTranslate(&res, &owner->mPos, owner->mAngle.y + 0x8000, &v);
-    func_02007cec(&cam->lookAt, &res, step);
+    ApproachVec3fAsymptoticUniform(&cam->lookAt, &res, step);
     return 1;
 }
 
-/* Script op: orbit pos around the target player (func_020070e8) toward the
+/* Script op: orbit pos around the target player (Camera_ApproachOrbitAroundTarget) toward the
    record's distance, pitch and yaw; a yaw of -1 means mOrbitTargetYaw. */
 int dCamera_c::ApproachOrbit(u8 *data) {
     fx32 distTarget = ReadUnalignedShort(data) << 12;
@@ -3532,7 +3532,7 @@ int dCamera_c::ApproachOrbit(u8 *data) {
     short horzTarget = ReadUnalignedShort(data + 6);
     if (horzTarget == -1)
         horzTarget = this->mOrbitTargetYaw;
-    func_020070e8(this, distTarget, distStep, vertTarget, vertDiv, horzTarget, data[8]);
+    Camera_ApproachOrbitAroundTarget(this, distTarget, distStep, vertTarget, vertDiv, horzTarget, data[8]);
     return 1;
 }
 
@@ -3616,7 +3616,7 @@ int CutsceneDanceCloseupFlyAbove(dCamera_c *cam) {
     int level = SublevelToLevel(gCurrentSublevel);
     if ((level == 9 && gLastCollectedStarId == 6) || (level == 0xd && gLastCollectedStarId == 4))
         amt = 0x800;
-    func_020070e8(cam, 0x320000, 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
+    Camera_ApproachOrbitAroundTarget(cam, 0x320000, 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
     return 1;
 }
 
@@ -3660,7 +3660,7 @@ int CutsceneGrandStarStart(dCamera_c *cam) {
 }
 
 /* Script op, Super Mario 64's cutscene_grand_star_front_of_mario: orbit pos
-   (func_020070e8) from the target player toward savedLookAt's distance and
+   (Camera_ApproachOrbitAroundTarget) from the target player toward savedLookAt's distance and
    angles, swung 0x1200 to the side. */
 int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
     int dist;
@@ -3668,7 +3668,7 @@ int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
     short horzAng;
 
     Vec3fGetDistAndAngle(&cam->mTargetPlayer->mPos, &cam->savedLookAt, &dist, &vertAng, &horzAng);
-    func_020070e8(cam, dist, 0x199, vertAng, 0x20, (horzAng + 0x1200), 0x14);
+    Camera_ApproachOrbitAroundTarget(cam, dist, 0x199, vertAng, 0x20, (horzAng + 0x1200), 0x14);
     return 1;
 }
 
@@ -3738,11 +3738,11 @@ int CutsceneGrandStarFlyStart(dCamera_c *cam) {
 
 /* Script op, Super Mario 64's cutscene_grand_star_fly_move_to_mario: step
    savedLookAt toward data_02086ed8 and ease savedPos's y to 0 and its z to
-   -0xc8000. Its member-function constant is data_02086cb0. */
+   -0xc8000. Its member-function constant is sCamOp_CutsceneGrandStarFlyMoveToMario. */
 int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
     Vector3 offset = data_02086ed8;
 
-    func_02007cec(&cam->savedLookAt, &offset, 0xcc);
+    ApproachVec3fAsymptoticUniform(&cam->savedLookAt, &offset, 0xcc);
     ApproachLinear(cam->savedPos.y, 0, 0x2000);
     ApproachLinear(cam->savedPos.z, -0xc8000, 0x6aaa);
     return 1;
@@ -3750,7 +3750,7 @@ int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
 
 /* Script op, Super Mario 64's cutscene_grand_star_fly_mario_offscreen: ramp
    mRampSpeed up to 0xf000 and ease savedLookAt and savedPos onto fixed targets,
-   paced by it. Its member-function constant is data_02086ca8. Defined last, so
+   paced by it. Its member-function constant is sCamOp_CutsceneGrandStarFlyMarioOffscreen. Defined last, so
    it lands at the run's low edge. */
 int CutsceneGrandStarFlyMarioOffscreen(dCamera_c *cam) {
     ApproachLinear(cam->mRampSpeed, 0xf000, 0x199);
@@ -3767,30 +3767,30 @@ int CutsceneGrandStarFlyMarioOffscreen(dCamera_c *cam) {
    mwcc emits __sinit_d_camera.cpp from these, which was the handwritten
    __sinit_02073a24. */
 
-extern CamPmf data_02086d28, data_02086c28, data_02086da8, data_02086c30, data_02086c48,
-    data_02086c40, data_02086c98, data_02086c58, data_02086c68, data_02086bf8, data_02086d58,
-    data_02086d48, data_02086c70, data_02086bf0, data_02086db8, data_02086d30, data_02086c10,
-    data_02086d90, data_02086be8, data_02086be0, data_02086d10, data_02086c00, data_02086c08,
-    data_02086bc8, data_02086c18, data_02086db0, data_02086bd0, data_02086e40, data_02086ce0,
-    data_02086e28, data_02086e18, data_02086e10, data_02086e00, data_02086df8, data_02086de8,
-    data_02086de0, data_02086dd0, data_02086dc8;
+extern CamPmf sCameraDefaultStateInit, sCameraDefaultStateMain, sCameraWaterSurfaceStateInit, sCameraWaterSurfaceStateMain, sCameraUnderwaterStateInit,
+    sCameraUnderwaterStateMain, sCameraFlyStateInit, sCameraFlyStateMain, sCameraCarriedStateInit, sCameraCarriedStateMain, sCameraSpinStateInit,
+    sCameraSpinStateMain, sCameraFloatStateInit, sCameraFloatStateMain, sCameraClimbStateInit, sCameraClimbStateMain, sCameraSlideStateInit,
+    sCameraSlideStateMain, sCameraCameraZoomStateInit, sCameraCameraZoomStateMain, sCameraNoControlStateInit, sCameraNoControlStateMain, sCameraEnterCannonStateInit,
+    sCameraEnterCannonStateMain, sCameraInsideCannonStateInit, sCameraInsideCannonStateMain, sCameraLookTargetStateInit, sCameraLookTargetStateMain, sCameraBehindPlayerStateInit,
+    sCameraBehindPlayerStateMain, sCameraLookAtExitStateInit, sCameraLookAtExitStateMain, sCameraTalkStateInit, sCameraTalkStateMain, sCameraFocusPlayerStateInit,
+    sCameraFocusPlayerStateMain, sCameraGrabBowserTailStateInit, sCameraGrabBowserTailStateMain;
 
-dCamera_c::State data_0209b008 = {data_02086d28, data_02086c28};
-dCamera_c::State data_0209b018 = {data_02086da8, data_02086c30};
-dCamera_c::State data_0209b028 = {data_02086c48, data_02086c40};
-dCamera_c::State data_0209b038 = {data_02086c98, data_02086c58};
-dCamera_c::State data_0209b048 = {data_02086c68, data_02086bf8};
-dCamera_c::State data_0209b058 = {data_02086d58, data_02086d48};
-dCamera_c::State data_0209b068 = {data_02086c70, data_02086bf0};
-dCamera_c::State data_0209b078 = {data_02086db8, data_02086d30};
-dCamera_c::State data_0209b088 = {data_02086c10, data_02086d90};
-dCamera_c::State data_0209b098 = {data_02086be8, data_02086be0};
-dCamera_c::State data_0209b0a8 = {data_02086d10, data_02086c00};
-dCamera_c::State data_0209b0b8 = {data_02086c08, data_02086bc8};
-dCamera_c::State data_0209b0c8 = {data_02086c18, data_02086db0};
-dCamera_c::State data_0209b0d8 = {data_02086bd0, data_02086e40};
-dCamera_c::State data_0209b0e8 = {data_02086ce0, data_02086e28};
-dCamera_c::State data_0209b0f8 = {data_02086e18, data_02086e10};
-dCamera_c::State data_0209b108 = {data_02086e00, data_02086df8};
-dCamera_c::State data_0209b118 = {data_02086de8, data_02086de0};
-dCamera_c::State data_0209b128 = {data_02086dd0, data_02086dc8};
+dCamera_c::State sCameraDefaultState = {sCameraDefaultStateInit, sCameraDefaultStateMain};
+dCamera_c::State sCameraWaterSurfaceState = {sCameraWaterSurfaceStateInit, sCameraWaterSurfaceStateMain};
+dCamera_c::State sCameraUnderwaterState = {sCameraUnderwaterStateInit, sCameraUnderwaterStateMain};
+dCamera_c::State sCameraFlyState = {sCameraFlyStateInit, sCameraFlyStateMain};
+dCamera_c::State sCameraCarriedState = {sCameraCarriedStateInit, sCameraCarriedStateMain};
+dCamera_c::State sCameraSpinState = {sCameraSpinStateInit, sCameraSpinStateMain};
+dCamera_c::State sCameraFloatState = {sCameraFloatStateInit, sCameraFloatStateMain};
+dCamera_c::State sCameraClimbState = {sCameraClimbStateInit, sCameraClimbStateMain};
+dCamera_c::State sCameraSlideState = {sCameraSlideStateInit, sCameraSlideStateMain};
+dCamera_c::State sCameraCameraZoomState = {sCameraCameraZoomStateInit, sCameraCameraZoomStateMain};
+dCamera_c::State sCameraNoControlState = {sCameraNoControlStateInit, sCameraNoControlStateMain};
+dCamera_c::State sCameraEnterCannonState = {sCameraEnterCannonStateInit, sCameraEnterCannonStateMain};
+dCamera_c::State sCameraInsideCannonState = {sCameraInsideCannonStateInit, sCameraInsideCannonStateMain};
+dCamera_c::State sCameraLookTargetState = {sCameraLookTargetStateInit, sCameraLookTargetStateMain};
+dCamera_c::State sCameraBehindPlayerState = {sCameraBehindPlayerStateInit, sCameraBehindPlayerStateMain};
+dCamera_c::State sCameraLookAtExitState = {sCameraLookAtExitStateInit, sCameraLookAtExitStateMain};
+dCamera_c::State sCameraTalkState = {sCameraTalkStateInit, sCameraTalkStateMain};
+dCamera_c::State sCameraFocusPlayerState = {sCameraFocusPlayerStateInit, sCameraFocusPlayerStateMain};
+dCamera_c::State sCameraGrabBowserTailState = {sCameraGrabBowserTailStateInit, sCameraGrabBowserTailStateMain};

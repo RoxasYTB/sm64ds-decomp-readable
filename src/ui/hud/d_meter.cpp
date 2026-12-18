@@ -107,7 +107,7 @@ extern dCamera_c *gCamera;
 extern ControllerInput gControllerInputs[];
 extern int gFrameStep;
 extern u32 gNextActorUpdateMask;
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern signed char gNumStageStars[];
 extern unsigned char gGameMode;
 extern unsigned char gPrevReturnState;
@@ -521,7 +521,7 @@ int dMeter_c::Behavior() {
 /* ROM ordinal 16 -- dMeter_c::Render(), 0x020fd5e0, size 0x1c4 */
 int dMeter_c::Render() {
     if (IsVsMode()) {
-        if (data_0209fc9c == 0) {
+        if (gVsMsgBoxOpen == 0) {
             if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) == 0) {
                 RenderVsTimer();
                 RenderStarCount();
@@ -626,12 +626,12 @@ void dMeter_c::UpdateHealthMeter() {
             if (cur < health) {
                 if ((int)(health - cur) > 1) {
                     gMeterShownHealth = cur + 1;
-                    func_02012790(0xd);
+                    Sound_PlayBank2_2D(0xd);
                     mHealthTickTimer = 16;
                     return;
                 }
                 gMeterShownHealth = health;
-                func_02012790(0xd);
+                Sound_PlayBank2_2D(0xd);
                 if (player->mIsUnderwater != 0)
                     return;
                 if (health != 8)
@@ -675,7 +675,7 @@ void dMeter_c::UpdateHealthMeter() {
         if (mHealthMeterHoldTimer != 0)
             return;
         GiveLives(-1);
-        func_02012790(0x40);
+        Sound_PlayBank2_2D(0x40);
         gMeterCounterSlideState = 5;
         mHealthMeterHoldTimer = 60;
         mHealthMeterState = 4;
@@ -743,11 +743,11 @@ void dMeter_c::UpdateVsTimer() {
         mVsTimer -= 1;
         v = mVsTimer;
         if (v <= 3 && v != 0)
-            func_02012790(0x28);
+            Sound_PlayBank2_2D(0x28);
         if (mVsTimer == 0) {
             gGameOverScreenActive = 1;
             gVsTimerTickTimer = 60;
-            func_02012790(0x29);
+            Sound_PlayBank2_2D(0x29);
             gSubScreenLayers &= ~4;
         }
     }
@@ -1030,7 +1030,7 @@ void dMeter_c::RenderCameraButtons() {
 
     if (mode == 0)
         return;
-    if (data_0209d660 != 0)
+    if (gMsgBoxOpen != 0)
         return;
 
     int y = (mode == 1) ? 0xa5 : 0x85;

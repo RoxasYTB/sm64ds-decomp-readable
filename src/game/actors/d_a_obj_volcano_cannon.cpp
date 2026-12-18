@@ -92,7 +92,7 @@ int daObj_volcanoCannon_c::ExecuteFly() {
  * Launches the flame: a 0x3c kill timer, a random heading, and randomised
  * horizontal and vertical speed in 12-bit fixed point, under a -4.0 gravity. */
 int daObj_volcanoCannon_c::EnterFly() {
-    unsigned int r = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 8;
+    unsigned int r = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
     mKillTimer = 60;
     mPrevAngle.y = (short)((r & 0xf) << 0xc);
     mHorzSpeed = (r & 0x1f) + 0x14;

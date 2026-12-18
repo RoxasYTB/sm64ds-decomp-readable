@@ -70,7 +70,7 @@ struct daObjCloset_c : dActor_c {
        clears it again when the talk ends. */
     daPly_c *mTalkingPlayer; /* 0x214 */
     /* Latch so the "menu" / "saving" jingle plays once per talk rather than
-       once per frame: set the frame func_02012790 is called, cleared with
+       once per frame: set the frame Sound_PlayBank2_2D is called, cleared with
        mTalkingPlayer. */
     u8 mSoundStarted; /* 0x218 */
     u8 pad_219[0x1];

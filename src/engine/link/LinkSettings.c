@@ -7,16 +7,16 @@
  * controller mode.
  *
  * mwcc emits C bodies in reverse source order, so the cartridge holds this
- * file backwards: func_0201ffcc at 0x0201ffcc, then PostControllerMode at
- * 0x02020028 up to IsPlayerWarping, which ends at 0x0202043c.
+ * file backwards: Link_RunFrame, then PostControllerMode
+ * up to IsPlayerWarping.
  */
 #include "LinkSettings.h"
 #include "private/watchdog_alarm.h"
 
-extern unsigned char data_0209e64c;
-extern unsigned char data_0208f274;
-extern void func_0203df40(void);
-extern int func_0203daac(void);
+extern unsigned char gLinkStarted;
+extern unsigned char gLinkedPlayerCount;
+extern void Link_Step(void);
+extern int Link_GetPresentPlayerCount(void);
 
 /* LINK_BYTE_PLAYER */
 
@@ -73,7 +73,7 @@ u8 GetParentCourseIndex(void) {
 }
 
 /* The parent only: post the course index. dScEntry_c::UpdateCourseSelect
-   posts the chosen course (data_0209b2e4); the other consoles copy
+   posts the chosen course (gVsCourseIndex); the other consoles copy
    GetParentCourseIndex into it. */
 void SetParentCourseIndex(u32 course) {
     int v;
@@ -94,9 +94,9 @@ u8 GetSessionPlayerMask(void) {
 }
 
 /* The parent only: post the session's player mask, one bit per player.
-   func_02030ca0 and func_02030b58 post the players func_0203d950 reports
-   present, and func_02030b58 moves a joined player whose bit is clear into
-   the dropped mask data_0209fc58. */
+   Session_GatherPresentPlayers and Session_SyncHostPlayerMask post the players Link_IsPlayerPresent reports
+   present, and Session_SyncHostPlayerMask moves a joined player whose bit is clear into
+   the dropped mask gSessionDisconnectBits. */
 void SetSessionPlayerMask(u32 mask) {
     int v;
     if (GetLocalPlayerId() != 0)
@@ -184,17 +184,17 @@ void PostControllerMode(int player, u8 mode) {
     SetLinkByte(LINK_BYTE_CONTROLLER, (u8)(mode | (v & ~LINK_CONTROLLER_MODE_MASK)));
 }
 
-/* The link step, once the link is started (data_0209e64c): run
-   func_0203df40 with the watchdog (gWatchdog) held, take the player
-   count (func_0203daac) into data_0208f274 and restart the watchdog's
-   count. The main loop (func_020197b8) runs it every frame. */
-void func_0201ffcc(void) {
+/* The link step, once the link is started (gLinkStarted): run
+   Link_Step with the watchdog (gWatchdog) held, take the player
+   count (Link_GetPresentPlayerCount) into gLinkedPlayerCount and restart the watchdog's
+   count. The main loop (RunMainLoop) runs it every frame. */
+void Link_RunFrame(void) {
     unsigned char saved;
-    if (data_0209e64c == 0)
+    if (gLinkStarted == 0)
         return;
-    saved = func_0201a9ec(&gWatchdog);
-    func_0203df40();
-    data_0208f274 = func_0203daac();
-    func_0201a9fc(&gWatchdog);
-    func_0201a96c(&gWatchdog, saved);
+    saved = Watchdog_Suspend(&gWatchdog);
+    Link_Step();
+    gLinkedPlayerCount = Link_GetPresentPlayerCount();
+    Watchdog_ResetBase(&gWatchdog);
+    Watchdog_SetSuspended(&gWatchdog, saved);
 }

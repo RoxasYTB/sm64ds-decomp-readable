@@ -165,11 +165,11 @@ s32 daChScene_c::Behavior() {
                                             o = dActor_c::FindWithActorID(0x12a, o);
                                         }
                                         if (o != 0) {
-                                            func_02012790(0x16);
+                                            Sound_PlayBank2_2D(0x16);
                                         } else if (gNextSublevel == 0xd) {
-                                            func_02012790(0x1e);
+                                            Sound_PlayBank2_2D(0x1e);
                                         } else {
-                                            func_02012790(0x19);
+                                            Sound_PlayBank2_2D(0x19);
                                         }
                                     } else {
                                         int t = (signed char)(int)((param1 >> 24));
@@ -180,7 +180,7 @@ s32 daChScene_c::Behavior() {
                                         }
                                         mHorzSpeed = out2.z;
                                         cam->LookAtExit(*this);
-                                        func_02012790(0x1e);
+                                        Sound_PlayBank2_2D(0x1e);
                                     }
                                 }
                             }

@@ -142,7 +142,7 @@ extern int gLevelMinY;
 }
 
 extern void func_02012694(unsigned int a, const Vector3 *p);
-extern "C" void func_02011cfc(void);
+extern "C" void Sound_SetRange0(void);
 
 /* `defer_codegen off` flips .text emission from reversed to source order,
  * which is why this file is written ROM-ASCENDING.
@@ -213,7 +213,7 @@ int daBombking_c::TickDefeated() {
     if (this->mMusicLayer3 == 1) {
         this->mMusicLayer3 = 0;
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_SetRange0();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
     }
     this->fBase_c::MarkForDestruction();
@@ -463,7 +463,7 @@ int daBombking_c::TickKnockback() {
             return 1;
         }
         if (Vec3_Dist(&mArenaPos, &mPos) < 0x258000) {
-            short d = (((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 12;
+            short d = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 12;
             if (d < -0x4000)
                 d = -0x4000;
             else if (d > 0x4000)
@@ -687,7 +687,7 @@ int daBombking_c::TickReturnHome() {
             this->mFlags = 0x10000002;
             func_02012694(0x12c, &this->mCamSpacePos);
             ShakeScreen(0xfa0000);
-            func_0200fa8c(1);
+            SpawnBossLandingDustHere(1);
             this->mActionStep = 2;
             this->mSpeed.x = 0;
             this->mSpeed.y = 0;
@@ -743,7 +743,7 @@ int daBombking_c::TickBounceOffHill() {
     if (this->mWithMeshClsn.IsOnGround() != 0) {
         if (this->mActionStep == 0) {
             ShakeScreen(0x7d0000);
-            func_0200fa8c(1);
+            SpawnBossLandingDustHere(1);
             func_02012694(0x128, &this->mCamSpacePos);
             this->mStateTimer = 5;
             this->mSpeed.y = 0x14000;
@@ -766,7 +766,7 @@ int daBombking_c::EnterBounceOffHill() {
     this->mStateTimer = 5;
     this->mFlags = 0x10000000;
     ShakeScreen(0xfa0000);
-    func_0200fa8c(1);
+    SpawnBossLandingDustHere(1);
     return 1;
 }
 
@@ -782,7 +782,7 @@ int daBombking_c::TickThrown() {
                 func_02012694(0x128, &this->mCamSpacePos);
                 func_02012694(0x12b, &this->mCamSpacePos);
                 ShakeScreen(0x7d0000);
-                func_0200fa8c(1);
+                SpawnBossLandingDustHere(1);
                 this->mActionStep = 1;
                 this->mHealth -= 1;
             }
@@ -1147,7 +1147,7 @@ int daBombking_c::TickIntroTalk() {
     this->mPrevAngle.y = this->mAngle.y;
     if (target->GetTalkState() == -1) {
         Message::EndTalk();
-        func_02011d44();
+        Sound_SetRange2();
         Sound::LoadAndSetMusic_Layer3(0x2d);
         KingBobOmb_SetState(&sActivateState);
     }
@@ -1175,7 +1175,7 @@ int daBombking_c::TickInactive() {
             this->mMusicLayer3Timer = 0;
             this->mHealth = 3;
             Sound::StopLoadedMusic_Layer3();
-            func_02011cfc();
+            Sound_SetRange0();
             this->mIntroTalked = 0;
         }
     }
@@ -1490,7 +1490,7 @@ int daBombking_c::InitResources()
         mSpawnedId[i] = 0;
         mSpawnedThrown[i] = 0;
     }
-    mPhase = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 0x1e) & 1;
+    mPhase = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1e) & 1;
     mPhase = mPhase + 1;
     mInitAngleY = mAngle.y;
     KingBobOmb_SetState(&sInactiveState);

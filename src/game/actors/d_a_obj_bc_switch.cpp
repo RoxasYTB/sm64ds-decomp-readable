@@ -271,9 +271,9 @@ s32 daObjBC_Switch_c::Behavior() {
                 if (t == 45)
                     mTickSound = 0;
                 else if (t < 45)
-                    mTickSound = func_02012310(mTickSound, 0x39, 0);
+                    mTickSound = PlayBank2IfNotActive(mTickSound, 0x39, 0);
                 else
-                    mTickSound = func_02012310(mTickSound, 0x38, 0);
+                    mTickSound = PlayBank2IfNotActive(mTickSound, 0x38, 0);
                 Sound::ChangeMusicVolume(64, 0xc999);
                 if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
                     mCoinTimer = 1;

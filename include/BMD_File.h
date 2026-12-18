@@ -37,7 +37,7 @@ struct BMD_Bone {
     u32 unk_00;
     void *unk_04;          /* 0x04 - file-relative, fixed up on load */
     u8 pad_08[0x1c];
-    /* 0x24 - rest-pose translation: func_020462d0 copies it into the runtime
+    /* 0x24 - rest-pose translation: BuildFromBmd copies it into the runtime
        ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
        UpdateBoneRotations copy it again to put animated bones back at rest */
     s32 transX;
@@ -52,8 +52,8 @@ struct BMD_Bone {
        ModelComponents::Render draws displayListGroups[displayListIds[j]]
        with materials[materialIds[j]] */
     u8 *displayListIds;
-    /* 0x3c - bit 0 sends the bone through func_02044534 instead of
-       func_0204488c (ModelComponents::Render; read with ldrh) */
+    /* 0x3c - bit 0 sends the bone through DrawBillboardDisplayList instead of
+       DrawDisplayList (ModelComponents::Render; read with ldrh) */
     u16 flags;
     u8 pad_3e[0x2];
 };
@@ -79,10 +79,10 @@ struct BMD_Material {
     u32 textureId;         /* 0x04 - index into BMD_File::textures */
     u32 paletteId;         /* 0x08 - index into BMD_File::palettes */
     u8 pad_0c[0x14];
-    u32 texImageParam;     /* 0x20 - ORed with the texture's flags by func_02046bbc */
+    u32 texImageParam;     /* 0x20 - ORed with the texture's flags by BTP_ApplyFrame */
     u32 flags;             /* 0x24 - bit 31 hides the material */
-    /* 0x28/0x2c - func_020462d0 copies both into the runtime record at the
-       same offsets, and func_02044b30 writes them to DIF_AMB (0x040004c0)
+    /* 0x28/0x2c - BuildFromBmd copies both into the runtime record at the
+       same offsets, and BindMaterial writes them to DIF_AMB (0x040004c0)
        and SPE_EMI (0x040004c4) */
     u32 diffuseAmbient;
     u32 specularEmission;
@@ -92,7 +92,7 @@ struct BMD_Texture {
     char *name;            /* 0x00 - file-relative, fixed up on load */
     char *data;            /* 0x04 */
     u32 size;              /* 0x08 */
-    /* 0x0c/0x0e - texels; func_02044b30 builds the texture matrix's
+    /* 0x0c/0x0e - texels; BindMaterial builds the texture matrix's
        aspect correction from width / height */
     u16 width;
     u16 height;
@@ -121,19 +121,19 @@ struct BMD_File {
     u32 numMaterials;          /* 0x24 */
     struct BMD_Material *materials; /* 0x28 */
     /* 0x2c - fixed up on load. Maps a display list's matrix slot to a bone:
-       ModelComponents::func_0204488c and func_02044534 read it with ldrh,
+       ModelComponents::DrawDisplayList and DrawBillboardDisplayList read it with ldrh,
        indexed by the slot byte of a display-list record, and index
        ModelComponents::transforms and bones with the result */
     u16 *transformBoneMap;
     /* 0x30 - matrices past numBones in ModelComponents::transforms:
-       func_02046564 sizes transforms as numBones + this, and func_02044dc4
+       BMD_GetTransformBufferSize sizes transforms as numBones + this, and ModelComponents_UpdateWeightedMatrices
        blends each one from bone matrices. Also guards the block below. */
     u32 numWeightedMatrices;
-    /* 0x34 - the four-pointer skinning block func_02044dc4/func_02044e50
+    /* 0x34 - the four-pointer skinning block ModelComponents_UpdateWeightedMatrices/ModelComponents_BlendWeightedMatrix
        read (struct Sub in ModelComponents.cpp); all four fixed up on load */
     void *skin;
 #ifdef __cplusplus
-    void func_02044efc();
+    void BuildInverseBindMatrices();
 #endif
 };
 

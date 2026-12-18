@@ -800,7 +800,7 @@
       "canonicalDuplicates": [
         {
           "symbol": "_ZN7Vector2C1Ev",
-          "canonicalSymbol": "func_0203d738",
+          "canonicalSymbol": "Vector2_EmptyConstructor",
           "module": "arm9",
           "address": "0x0203d738",
           "size": 4,
@@ -1437,10 +1437,10 @@
     {
       "symbol": "_ZN7Vector2C1Ev",
       "disposition": "deadstrip-duplicate",
-      "canonical_symbol": "func_0203d738",
+      "canonical_symbol": "Vector2_EmptyConstructor",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d738",
-      "reason": "mCup is a Vector2[3] built through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (ov006/dScMgAmida_c, dScMgBSC_c and dScMgSmartball_c do the same)."
+      "reason": "mCup is a Vector2[3] built through __cxa_vec_ctor with Vector2_EmptyConstructor as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (ov006/dScMgAmida_c, dScMgBSC_c and dScMgSmartball_c do the same)."
     },
     {
       "symbol": "_ZN7Vector2D1Ev",

@@ -1,6 +1,6 @@
 //cpp
-/* cstd6 -- the MSL C string band plus rand and raise, arm9
- * 0x02070348..0x020707a4, 7 functions: rand (MSL rand.c), raise (MSL
+/* cstd6 -- the MSL C string band plus rand and raise, arm9,
+ * 7 functions: rand (MSL rand.c), raise (MSL
  * signal.c), then MSL_Common string.c's strchr, strcmp, strncpy, strcpy and
  * strlen -- that file's order reversed, its unreferenced strcat, strncat and
  * strncmp dead-stripped, as pret pokediamond's arm9/asm/MSL_Common_string.s

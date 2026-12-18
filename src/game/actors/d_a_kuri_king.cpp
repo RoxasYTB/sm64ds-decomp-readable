@@ -96,7 +96,7 @@ namespace Sound {
 void StopLoadedMusic_Layer3();
 void LoadAndSetMusic_Layer3(unsigned int musicId);
 }
-extern "C" void func_02011cfc();
+extern "C" void Sound_SetRange0();
 namespace Sound {
 void ChangeMusicVolume(u32 a, int f);
 }
@@ -152,8 +152,8 @@ BTA_File *sKurikingTexSrtAnimations[7] = {
     &data_ov009_02112404, &data_ov009_0211244c, &data_ov010_02112494, &data_ov010_021124c4,
     &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
 };
-extern "C" int func_02037e20(int *p);
-extern "C" unsigned int func_0201277c(unsigned int a);
+extern "C" int CLPS_IsToxic(int *p);
+extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a);
 u8 sGoombasToSummonBySize[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gKuriboModelModelFile;
@@ -265,7 +265,7 @@ void daKuriKing_c::LaunchVanishCopies() {
         if (a != this) {
             daKuriKing_c *t = a;
             t->mVertAccel = -0xa000;
-            int rv = (unsigned int)RandomIntInternal(&data_0209e650.value) >> 8;
+            int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
             t->mTimer = 48;
             t->mHorzSpeed = ((rv & 0xf) << 0xc) + 0x16000;
             t->mSpeed.x = 0;
@@ -388,7 +388,7 @@ void daKuriKing_c::UpdateDefeat() {
             } else {
                 if (player->ShowMessage(*this, (s16)msgId, &vmsg, 1, 2) == 0)
                     return;
-                func_0201277c(0x15a);
+                Sound_PlayBank3_2D(0x15a);
                 return;
             }
         }
@@ -463,7 +463,7 @@ void daKuriKing_c::UpdateDefeat() {
         cam->mFlags &= ~8;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_SetRange0();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         this->mNoShadow = 1;
         this->mTimer = 15;
@@ -700,13 +700,13 @@ void daKuriKing_c::EnterWalk() {
     UpdateMaxWalkSpeed();
 }
 
-void func_02011d20(void);
+void Sound_SetRange5(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != -1)
         return;
     gCamera->mFlags &= ~8;
     Sound::LoadAndSetMusic_Layer3(0x2d);
-    func_02011d20();
+    Sound_SetRange5();
     Message::EndTalk();
     ChangeState(2);
 }
@@ -1721,7 +1721,7 @@ int daKuriKing_c::BehaviorVanish() {
     rg.StopDetectingOrdinary();
     rg.SetObjAndPos(pos, this);
 
-    if (rg.DetectClsn() != 0 && func_02037e20((int *)&rg.surface) != 0 &&
+    if (rg.DetectClsn() != 0 && CLPS_IsToxic((int *)&rg.surface) != 0 &&
         rg.clsnY != (int)0x80000000 && this->mPos.y < rg.clsnY) {
         this->PoofDust();
         this->MarkForDestruction();

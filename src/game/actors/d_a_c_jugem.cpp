@@ -95,8 +95,8 @@ void Player_WakeUpForOpening(daPly_c *player);
 
 /* globals */
 extern dCamera_c *gCamera;                  /* the camera object */
-extern u8             data_0209d66c;
-extern u8             data_0209d6bc;
+extern u8             gMsgScriptCloseRequest;
+extern u8             gMsgState;
 extern u8 gShowTouchScreenArrows;
 extern s8 gCurrentSublevel;
 
@@ -347,13 +347,13 @@ int daC_Jugem_c::StateGuideMain()
         (p)->StartOpeningWakeUp();
         break;
     case 40:
-        data_0209d66c = 1;
+        gMsgScriptCloseRequest = 1;
         break;
     case 140:
         Message::OpenMessage(3);
         break;
     case 238:
-        data_0209d66c = 1;
+        gMsgScriptCloseRequest = 1;
         break;
     case 240: {
         s16 a = mSavedAngleY;
@@ -456,7 +456,7 @@ int daC_Jugem_c::StateArriveMain()
         p->mMuteSleepVoice = 0;
         break;
     case 180:
-        data_0209d66c = 1;
+        gMsgScriptCloseRequest = 1;
         break;
     case 210:
         SetState(sTurnState);
@@ -538,17 +538,17 @@ int daC_Jugem_c::StateTalkMain()
         }
         break;
     case 1:
-        if (data_0209d6bc == 7) { mTalkStep += 1; }
+        if (gMsgState == 7) { mTalkStep += 1; }
         break;
     case 2:
-        if (data_0209d6bc == 7)
+        if (gMsgState == 7)
             break;
-        func_02012790(0x24);
+        Sound_PlayBank2_2D(0x24);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;
     case 3:
-        if (data_0209d6bc == 9) { mTalkStep += 1; }
+        if (gMsgState == 9) { mTalkStep += 1; }
         break;
     case 4:
         if (mTalkPlayer->GetTalkState() == 2)

@@ -181,7 +181,7 @@ int dScMgMCarlo2_c::CanEndState(int /* mode */)
         }
         if (found != 0) {
             short *p;
-            func_02012790(0x62);
+            Sound_PlayBank2_2D(0x62);
             mTimer = 30;
             dScMgMCarlo2_c::FlipDealtCards();
             p = &mRoundState;
@@ -459,7 +459,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
         }
         sMCarlo2FirstPick->mState = 2;
         sMCarlo2FirstPick = 0;
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         return;
     case 3:
         if (HitTest() == 0)

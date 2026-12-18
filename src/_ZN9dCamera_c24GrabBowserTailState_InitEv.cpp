@@ -4,7 +4,7 @@
 
 extern struct CamMode data_020874cc;
 
-/* Entry of the state SetGrabBowserTailState enters (data_0209b128): enter mode
+/* Entry of the state SetGrabBowserTailState enters (sCameraGrabBowserTailState): enter mode
  * data_020874cc with mBaseAngleOffset set to the yaw behind the target player
  * minus the current mAngleY, so the camera starts where it is;
  * GrabBowserTailState_Main then eases the offset back to 0. */

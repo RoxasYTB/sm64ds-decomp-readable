@@ -67,7 +67,7 @@ extern "C" {
  * ever read at [0]. */
 extern u32 gTitleCursor;
 extern dFdBrightness_c *gSceneFader;
-extern PadData data_020a0e58[];
+extern PadData gPadData[];
 extern u8 gGameMode;
 /* The scene-wide colour fader, dScene_c's dFdColor_c in
    src/game/stages/d_scene.cpp. */
@@ -239,7 +239,7 @@ s32 dScTitle_c::InitResources() {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
     GXS_DispOn();
-    func_020233f4();
+    ClearDebugFontLoaded();
     G2_SetBG0Priority(0);
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
@@ -281,10 +281,10 @@ s32 dScTitle_c::CleanupResources() {
  * cursor one entry (up adds 0x35) with the repeat delay at mRepeatDelay,
  * wrapping the index modulo 0x36. */
 s32 dScTitle_c::Behavior() {
-    if (gSceneFader->IsAtStart() && ((data_020a0e58[0].pressed & 9) | IsTouchStarted()) != 0) {
+    if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & 9) | IsTouchStarted()) != 0) {
         u32 i;
         s8 t;
-        func_02012790(1);
+        Sound_PlayBank2_2D(1);
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
         if (t == TITLE_ENTRY_MINIGAME || IsTouchStarted()) {
@@ -302,20 +302,20 @@ s32 dScTitle_c::Behavior() {
             gSceneColorFader.color = FADE_COLOR_WHITE;
         }
     } else {
-        u16 v = data_020a0e58[0].held;
+        u16 v = gPadData[0].held;
         if (v & 0x40) {
-            int h = data_020a0e58[0].pressed & 0x40;
+            int h = gPadData[0].pressed & 0x40;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += TITLE_LEVEL_COUNT - 1;
-                func_02012790(0);
+                Sound_PlayBank2_2D(0);
             }
         } else if (v & 0x80) {
-            int h = data_020a0e58[0].pressed & 0x80;
+            int h = gPadData[0].pressed & 0x80;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 1;
-                func_02012790(0);
+                Sound_PlayBank2_2D(0);
             }
         }
     }

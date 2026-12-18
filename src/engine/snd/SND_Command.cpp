@@ -71,7 +71,7 @@ SNDCommand sCommandArray[SND_CMD_COUNT];
 #pragma cplusplus on
 
 extern SNDCommand sCommandArrayLast;     /* sCommandArray[SND_CMD_COUNT - 1] */
-extern SNDSharedWork *data_020a7fc0; /* SNDi_SharedWork */
+extern SNDSharedWork *SNDi_SharedWork; /* SNDi_SharedWork */
 
 void SNDi_CallAlarmHandler(s32 idx);
 void SNDi_InitSharedWork(SNDSharedWork *sw);
@@ -110,15 +110,15 @@ void SND_CommandInit(void) {
     sCurrentTag = 1;
     sFinishedTag = 0;
 
-    data_020a7fc0 = &sSharedWork;
-    SNDi_InitSharedWork(data_020a7fc0);
+    SNDi_SharedWork = &sSharedWork;
+    SNDi_InitSharedWork(SNDi_SharedWork);
 
     cmd = SND_AllocCommand(SND_CMD_FLAG_BLOCK);
     if (cmd == 0)
         return;
 
     cmd->id = SND_CMD_SET_SHARED_WORK;
-    cmd->arg[0] = (u32)data_020a7fc0;
+    cmd->arg[0] = (u32)SNDi_SharedWork;
     SND_PushCommand(cmd);
     SND_FlushCommand(SND_CMD_FLAG_BLOCK);
 }

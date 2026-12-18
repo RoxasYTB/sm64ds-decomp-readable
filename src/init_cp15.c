@@ -1,4 +1,4 @@
-/* init_cp15 at 0x020049f0 -- NitroSDK crt0, the first call _start makes: the
+/* init_cp15 -- NitroSDK crt0, the first call _start makes: the
  * boot-time MPU and cache configuration, and the largest CP15 routine by an
  * order of magnitude.
  *

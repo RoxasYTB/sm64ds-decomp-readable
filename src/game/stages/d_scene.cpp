@@ -32,7 +32,7 @@
 namespace GX { void DisableAllBanks(); }
 
 extern "C" {
-extern Matrix2x2 data_02092668;
+extern Matrix2x2 sIdentityMatrix2x2;
 
 extern void Initialise3dGraphics(int arg);
 
@@ -45,7 +45,7 @@ extern dFader_c *gSoftResetFader;
 /* Sound.cpp's sound-object registry; only its address is needed here.
    local extern: SndRegTable is Sound.cpp's own type, no header declares it. */
 struct SndRegTable;
-extern SndRegTable data_0209b53c;
+extern SndRegTable gSoundRegistry;
 
 extern u8 data_02092660;
 
@@ -61,18 +61,18 @@ extern u16 gNextSceneId;
 /* One past the last profile id: no scene is queued. */
 #define NO_SCENE_PENDING PROFILE_COUNT
 
-extern void func_02023544(void);
+extern void ClearSoftReset(void);
 
 u32 gNextSceneParam;
 
-extern int func_0203d9b4(void);
+extern int Link_IsHost(void);
 
 
-extern dFdBrightness_c *data_0209d4ac;
+extern dFdBrightness_c *gActiveSceneFader;
 }
-extern void func_02011b7c(void);
-extern void func_02011974(void *object);
-extern int func_02013edc(s32 sceneID, s32 param, int a);
+extern void ResetMusicVolumes(void);
+extern void SndRegTable_UnlinkAll(void *object);
+extern int SpawnRoot(s32 sceneID, s32 param, int a);
 
 /* The scene's two global faders: the colour fade every scene change runs
    (SetAndStopColorFader, StartSceneFade) and the plain brightness fade
@@ -87,7 +87,7 @@ dFdBrightness_c gSoftResetBrightnessFader;
  * 2D mode, layers and blending cleared. */
 void dScene_c::ResetHardwareRegisters()
 {
-    Matrix2x2 m = data_02092668;
+    Matrix2x2 m = sIdentityMatrix2x2;
 
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_SetPower(GX_POWER_ALL);
@@ -241,7 +241,7 @@ bool dScene_c::ResetFadersAndSound()
         return 0;
     SetFaders(&gSceneColorFader);
     gSoftResetFader = 0;
-    func_02011b7c();
+    ResetMusicVolumes();
     return 1;
 }
 
@@ -260,12 +260,12 @@ void dScene_c::AfterInitResources(u32 vfSuccess)
     dBase_c::AfterInitResources(vfSuccess);
 }
 
-/* Before CleanupResources: the fBase_c checks, then func_02011974. */
+/* Before CleanupResources: the fBase_c checks, then SndRegTable_UnlinkAll. */
 int dScene_c::BeforeCleanupResources()
 {
     if (!fBase_c::BeforeCleanupResources())
         return 0;
-    func_02011974(&data_0209b53c);
+    SndRegTable_UnlinkAll(&gSoundRegistry);
     return 1;
 }
 
@@ -290,7 +290,7 @@ int dScene_c::BeforeBehavior()
 
     if (gSoftResetPending != 0) {
         if (IsActorID(gCurrentScene, PROFILE_BOOT)) {
-            func_02023544();
+            ClearSoftReset();
         } else {
             if (gSoftResetFader == 0) {
                 gSoftResetBrightnessFader.currInterp = 0;
@@ -364,10 +364,10 @@ void dScene_c::StartSceneFade(u32 sceneID, u32 param, u16 fadeColor)
         gSceneColorFader.color = fadeColor;
 }
 
-/* Queues the boot scene, or the multiboot scene when func_0203d9b4 is 0. */
+/* Queues the boot scene, or the multiboot scene when Link_IsHost is 0. */
 void dScene_c::PrepareToSpawnBoot()
 {
-    if (func_0203d9b4())
+    if (Link_IsHost())
         gNextSceneId = PROFILE_BOOT;
     else
         gNextSceneId = PROFILE_MULTIBOOT;
@@ -381,7 +381,7 @@ int dScene_c::SpawnIfNecessary()
     if (data_02092660 != 0 || (sceneID = gNextSceneId) == NO_SCENE_PENDING)
         return 0;
     {
-        int spawned = func_02013edc(sceneID, gNextSceneParam, 1);
+        int spawned = SpawnRoot(sceneID, gNextSceneParam, 1);
         if (spawned == 0)
             return 0;
         gNextSceneId = NO_SCENE_PENDING;
@@ -401,7 +401,7 @@ void dScene_c::SetFaders(dFdBrightness_c *fader)
         }
     }
     gSceneFader = fader;
-    data_0209d4ac = fader;
+    gActiveSceneFader = fader;
 }
 
 /* Installs the color fader, stopped. */

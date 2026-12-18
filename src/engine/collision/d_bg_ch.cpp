@@ -1,6 +1,6 @@
 //cpp
 /* dBgCh -- the collision-query root (ROM RTTI _ZTS5dBgCh). Owns the
- * contiguous .text run 0x02035354..0x0203553c, ending where
+ * contiguous .text run, ending where
  * d_bg_ch_actr.cpp begins. The lifecycle group is defined first: D2, D0, D1,
  * then C2 at the tail (C1 has no ROM counterpart and is deadstripped);
  * plain members follow in reverse ROM order, so the earliest (IsOwnedBy)

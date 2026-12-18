@@ -27,8 +27,8 @@ void CollectMinigameKey(int t, int x);
 void StartMinigameMenu(u8 a);
 
 extern dCamera_c *gCamera;
-extern u8 data_0209d660;
-extern u8 data_0209d684;
+extern u8 gMsgBoxOpen;
+extern u8 gMsgChoiceResult;
 /* MIPS's model-file handle, owned and constructed by d_a_mip.cpp's static
  * init. */
 extern ModelFile gMipKeyModelFile;
@@ -75,7 +75,7 @@ int daObj_Mip_Key_c::StateCarried() {
 
     mPos.x = v.x;
     mPos.z = v.z;
-    mode = data_0209d684;
+    mode = gMsgChoiceResult;
 
     switch (mTalkState) {
     case 0:
@@ -83,17 +83,17 @@ int daObj_Mip_Key_c::StateCarried() {
             break;
         mTalkState = 1;
     case 1:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             if (mode == 1) {
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 Message::DisplaySaving(0x295);
                 mTalkState = 2;
             } else if (mode == 2) {
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 Message::DisplaySaving(0x295);
                 mTalkState = 3;
             } else if (mode == 3) {
-                func_02012790(0x98);
+                Sound_PlayBank2_2D(0x98);
                 if (mWaitForTalk) {
                     mTalkState = 0xa;
                 } else {
@@ -103,7 +103,7 @@ int daObj_Mip_Key_c::StateCarried() {
         }
         break;
     case 2:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             if (mWaitForTalk) {
                 mTalkState = 0xa;
             } else {
@@ -112,7 +112,7 @@ int daObj_Mip_Key_c::StateCarried() {
         }
         break;
     case 3:
-        if (data_0209d660 == 0) {
+        if (gMsgBoxOpen == 0) {
             Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
@@ -129,13 +129,13 @@ int daObj_Mip_Key_c::StateCarried() {
     } break;
     case 6:
         if (Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0)) {
-            if (data_0209d660 == 0) {
+            if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
-                    func_02012790(0x5e);
+                    Sound_PlayBank2_2D(0x5e);
                     Message::DisplaySaving(0x295);
                     mTalkState = 2;
                 } else if (mode == 2) {
-                    func_02012790(0x98);
+                    Sound_PlayBank2_2D(0x98);
                     FinishConversation();
                 }
             }

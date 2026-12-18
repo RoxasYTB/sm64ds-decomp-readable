@@ -100,7 +100,7 @@ extern unsigned int LoadCompressedFileAt(int, void *);
 extern void *LoadFile(int);
 }
 int CupFx_FindFree(CupFx *fx, int kind, int x, int y);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 void CupFx_MoveForCup(CupFx *fx, int cup, int dx, int dy);
 int CupFx_Spawn(CupFx *fx, int kind, int x, int y, signed char cup);
 void CupFx_DrawForCup(CupFx *fx, int cup);
@@ -217,13 +217,13 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
     if (anim == 6) {
         if (frame == 4) {
-            func_02012718(0x1cf, mCup[cup].x);
+            PlayBank2AtScreenX(0x1cf, mCup[cup].x);
         } else if (frame == 5 || frame == 0xb) {
-            func_02012718(0x1d0, mCup[cup].x);
+            PlayBank2AtScreenX(0x1d0, mCup[cup].x);
         }
     }
     if (anim == 5 && frame == 6 && cup == mRevealCup) {
-        func_02012718(0x1ce, mCup[cup].x);
+        PlayBank2AtScreenX(0x1ce, mCup[cup].x);
     }
     if (anim != 1 && anim != 4)
         return;
@@ -278,7 +278,7 @@ void dScMgCup_c::UpdateAnim(int cupIndex) {
 }
 
 void dScMgCup_c::SetupSwap() {
-    u32 rnd = RandomIntInternal(&data_0209e650.value);
+    u32 rnd = RandomIntInternal(&gActorRng.value);
     u32 bits = rnd >> 0x10;
     int speedIndex;
     int swapPair;
@@ -305,7 +305,7 @@ void dScMgCup_c::SetupSwap() {
     mShuffleAngle = 0;
 
     if ((mRoundRow == 7 && mSwapsRemaining == mFakeOutAt) ||
-        (mRoundRow >= 7 && (((u32)RandomIntInternal(&data_0209e650.value) >> 0x10) & 7) == 0))
+        (mRoundRow >= 7 && (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 7) == 0))
         mFakeOut = 1;
     else
         mFakeOut = 0;
@@ -361,7 +361,7 @@ void dScMgCup_c::StateResult() {
             mTimer = 30;
             mModel.PlayLose();
         }
-        func_02012790(0x12f);
+        Sound_PlayBank2_2D(0x12f);
     }
     Mg_SubmitScore(score);
     mState = 6;
@@ -441,7 +441,7 @@ void dScMgCup_c::StateShuffle() {
         volume = (absoluteSpeed * 0x1f4) / 0x1000;
         if (volume >= 0x1f4)
             volume = 0x1f4;
-        mShuffleSound = func_02012468(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
+        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
     }
 
     mShuffleAngle += mShuffleSpeed;
@@ -505,7 +505,7 @@ void dScMgCup_c::StateShuffle() {
                 mTimer = 30;
                 mState = 3;
             } else {
-                u32 delayRoll = RandomIntInternal(&data_0209e650.value);
+                u32 delayRoll = RandomIntInternal(&gActorRng.value);
                 mTimer = (delayRoll >> 8) % 24 + 1;
                 mState = 1;
             }
@@ -607,7 +607,7 @@ void dScMgCup_c::StateSetup() {
     if (score < 0xa) {
         mRoundRow = (unsigned char)score;
     } else {
-        rnd = RandomIntInternal(&data_0209e650.value);
+        rnd = RandomIntInternal(&gActorRng.value);
         randomUpper = rnd >> 16;
         roundRow = (randomUpper % 5) + 5;
         mRoundRow = (unsigned char)roundRow;
@@ -616,7 +616,7 @@ void dScMgCup_c::StateSetup() {
     mSwapsRemaining = sCupRoundTable[mRoundRow].swaps;
 
     if (score > 3) {
-        rnd = RandomIntInternal(&data_0209e650.value);
+        rnd = RandomIntInternal(&gActorRng.value);
         if (rnd & 1) {
             mTargetContent = 1;
         } else {
@@ -634,7 +634,7 @@ void dScMgCup_c::StateSetup() {
     mShuffleSound = 0;
     FreeGfxSlotsById(0x1d);
 
-    rnd = RandomIntInternal(&data_0209e650.value);
+    rnd = RandomIntInternal(&gActorRng.value);
     fakeOutSwap = (rnd % 10) + 1;
     mFakeOutAt = (unsigned char)fakeOutSwap;
 

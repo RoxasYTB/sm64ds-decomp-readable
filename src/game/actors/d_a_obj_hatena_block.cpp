@@ -60,7 +60,7 @@
  *   spawn parameters handed to the prizes (STAR |0x40, COIN 2, BOMBHEI 4);
  *   what dBgActor_c::IsClsnInRange's two arguments and
  *   the two mesh-collider words poked in Behavior are; the files loaded at
- *   gFeatherModelFile and data_ov002_0210d9a0 / 0210d9c0 / 0210da40; why
+ *   gFeatherModelFile and gLuigiCapModelFile / 0210d9c0 / 0210da40; why
  *   the hitter's param1 picks the prize column (it is clamped to 0..3 and
  *   the table has no column names); and why a lost cap swaps the prize for a
  *   BOMBHEI.
@@ -80,7 +80,7 @@
  *   FX_SinCosTable_ -- NitroSDK's sin/cos table; the bounce squash indexes it
  *     by mBounceAng.
  *   gSaveBlock, gGameMode, gCurrentSublevel, gWaterHeight, gCamera,
- *     data_0209e650, data_020a0edc -- arm9 globals.
+ *     gActorRng, data_020a0edc -- arm9 globals.
  *
  * deslop leftovers:
  * - GetPrizeSpawnPos stays free: it writes the prize point into a
@@ -170,13 +170,13 @@ extern dCamera_c *gCamera;
 extern char data_020a0edc[];
 
 /* The ov002 model-file handles (src/ov002_handles.cpp defines all of them). */
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern ModelFile gOneUpMushroomModelFile;
 extern ModelFile gBombheiModelFile;
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gScaleUpKinokoModelFile;
-extern ModelFile data_ov002_0210da40;
+extern ModelFile gMarioCapModelFile;
 extern ModelFile gFeatherModelFile;
 extern ModelFile gPFlowerOpenModelFile;
 extern ModelFile gPFlowerCloseModelFile;
@@ -313,17 +313,17 @@ int daObjHatenaBlock_c::InitResources()
         break;
     case 3:   /* CAP_BLOCK_M */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxMModelFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
+        dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 5:   /* CAP_BLOCK_L */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxLModelFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
+        dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 4:   /* CAP_BLOCK_W */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxWModelFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+        dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     }
@@ -513,17 +513,17 @@ int daObjHatenaBlock_c::CleanupResources()
         break;
     case 3:   /* CAP_BLOCK_M */
         gObjCapBoxMModelFile.Release();
-        data_ov002_0210da40.Release();
+        gMarioCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
     case 5:   /* CAP_BLOCK_L */
         gObjCapBoxLModelFile.Release();
-        data_ov002_0210d9a0.Release();
+        gLuigiCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
     case 4:   /* CAP_BLOCK_W */
         gObjCapBoxWModelFile.Release();
-        data_ov002_0210d9c0.Release();
+        gWarioCapModelFile.Release();
         gBombheiModelFile.Release();
     }
     gHatenaBoxCollisionFile.Release();
@@ -891,7 +891,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     if (o == 0) return;
     g = gCamera;
     Vector3 vel(0, 0x11000, 0);
-    rnd = RandomIntInternal(&data_0209e650.value);
+    rnd = RandomIntInternal(&gActorRng.value);
     {
         int vsum = rnd + (g->mAngleY + 0x8000);
         o->mPrevAngle.x = 0;
@@ -1017,10 +1017,10 @@ void daObjHatenaBlock_c::SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed,
         a = dActor_c::Spawn(ACTOR_COIN, 2, *pos, 0, mAreaId, -1);
         if (a != 0) {
             do {
-                rnd = RandomIntInternal(&data_0209e650.value);
+                rnd = RandomIntInternal(&gActorRng.value);
                 dir = (int)((rnd >> 0x10) << 0x1b) >> 0x10;
             } while (dir == prevDir);
-            rnd = RandomIntInternal(&data_0209e650.value);
+            rnd = RandomIntInternal(&gActorRng.value);
             a->mPrevAngle.x = 0;
             q = rnd >> 0x10;
             speed = (speed * (q % 50 + 100)) / 100;

@@ -167,7 +167,7 @@ struct daTrs_c : dCapEnemy_c {
     Vector3 mClsnBase; /* 0x540 */
     /* Camera goals for variant 0xf's intro scene (02117cdc), built from the
        talking player's position in case 2 and moved in case 5:
-       func_020092c4 is handed dCamera_c::pos with mTalkCamPos and
+       Camera_EaseOutToward is handed dCamera_c::pos with mTalkCamPos and
        dCamera_c::lookAt with mTalkCamLook in cases 3 and 7. */
     Vector3 mTalkCamPos;  /* 0x54c */
     Vector3 mTalkCamLook; /* 0x558 */

@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "contiguous linker run: 0x0206ccd8..0x0206ce90, 4 function(s), gapless in config/arm9/delinks.txt (marked `complete`).",
     "TOP EDGE: ISDi_WriteToDebugRing (0x0206cbc0..0x0206ccd8) ends exactly where the run begins -- an unnamed helper the print helper stores as its callback; the grow stops before it. BOTTOM EDGE: an undelinked ROM gap begins at 0x0206ce90; the next delinked entry is CP15_EnableMPUGetPrev (0x0206da64..0x0206da94).",
-    "CLASS-LOCAL COMPLETE: the run is cstd::__assert plus the two card-wait register helpers func_0206cd9c/func_0206ce20 that share its 'struct S' state; the division-unit cstd TU (arm9/cstd) and square-root TU (arm9/cstd2) are not contiguous with it, so this is its own original file -- a TU claims one contiguous .text span."
+    "CLASS-LOCAL COMPLETE: the run is cstd::__assert plus the two card-wait register helpers Isd_EndBusAccess/func_0206ce20 that share its 'struct S' state; the division-unit cstd TU (arm9/cstd) and square-root TU (arm9/cstd2) are not contiguous with it, so this is its own original file -- a TU claims one contiguous .text span."
   ],
   "sections": [
     {
@@ -24,7 +24,7 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_0206ccd8PKcz",
+      "symbol": "_Z16Isd_AssertPrintfPKcz",
       "address": "0x0206ccd8",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/arm9/0206/func_0206ccd8.c",
@@ -38,14 +38,14 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_0206cd9c",
+      "symbol": "Isd_EndBusAccess",
       "address": "0x0206cd9c",
       "size": "0x00000084",
       "legacy_source": "src/unnamed/arm9/0206/func_0206cd9c.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_0206ce20",
+      "symbol": "Isd_BeginBusAccess",
       "address": "0x0206ce20",
       "size": "0x00000070",
       "legacy_source": "src/unnamed/arm9/0206/func_0206ce20.c",
@@ -55,14 +55,14 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_020868a0",
+      "symbol": "sAssertFailedFormat",
       "address": "0x020868a0",
       "size": "0x34",
       "binding": "STB_GLOBAL",
       "evidence": "The fatal cstd assert line, 52 bytes: \"ASSERTION FAILED  FILE=[%s] LINE=[%d]  EXP=[%s] \\n\". cstd::__assert passes it to func_0206ccd8 from its stop branch, which then traps forever."
     },
     {
-      "symbol": "data_020868d4",
+      "symbol": "sAssertWarningFormat",
       "address": "0x020868d4",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -74,11 +74,11 @@
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
     "cstd3 is the tree class name plus the numeric suffix for a third cstd run per Juan 2026-10-11 (E18 night-queue new-file fold, after arm9/cstd and arm9/cstd2).",
-    "Definitions are written in descending address order (func_0206ce20, func_0206cd9c, __assert) so mwccarm reverse-source emission lands the ROM-ascending run.",
-    "func_0206cd9c's opt_common_subs-off and optimize_for_size pragmas lead their own extern \"C\" blocks -- mwccarm binds such pragmas only at block lead (or file scope) and ignores them mid-block.",
+    "Definitions are written in descending address order (Isd_BeginBusAccess, Isd_EndBusAccess, __assert) so mwccarm reverse-source emission lands the ROM-ascending run.",
+    "Isd_EndBusAccess's opt_common_subs-off and optimize_for_size pragmas lead their own extern \"C\" blocks -- mwccarm binds such pragmas only at block lead (or file scope) and ignores them mid-block.",
     "func_0206ccd8 is declared (const char* first, ...): the callee's real definition is varargs, so the shard's 4-fixed-parameter spelling's banked arity disagreement resolves instead of re-keying.",
-    "The TU also emits its non-fatal assert line (data_020868d4, licensed as .rodata above); everything else it emits is text.",
-    "absorb/cstd3-grow extends the TU downward to 0x0206ccd8 (func_0206ccd8, the varargs print helper __assert calls; the file stays ROM-descending, so the new definition appends after __assert with the lowest address last). The shard's print-argument struct S would collide with the TU's register-helper struct S, so it goes function-local with identical layout; the shard's file-scope optimize_for_size pragma is scoped push/pop with opt_common_subs restored on, undoing the off state func_0206cd9c leaks."
+    "The TU also emits its non-fatal assert line (sAssertWarningFormat, licensed as .rodata above); everything else it emits is text.",
+    "absorb/cstd3-grow extends the TU downward to 0x0206ccd8 (func_0206ccd8, the varargs print helper __assert calls; the file stays ROM-descending, so the new definition appends after __assert with the lowest address last). The shard's print-argument struct S would collide with the TU's register-helper struct S, so it goes function-local with identical layout; the shard's file-scope optimize_for_size pragma is scoped push/pop with opt_common_subs restored on, undoing the off state Isd_EndBusAccess leaks."
   ],
   "verification": {
     "flags": "-O4,p -enum int -lang c99 -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",

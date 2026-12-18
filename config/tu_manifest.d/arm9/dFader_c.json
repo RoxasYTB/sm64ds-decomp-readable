@@ -292,11 +292,11 @@
   ],
   "bss": [
     {
-      "symbol": "data_0209d3ac",
+      "symbol": "sFaderBlackBackdrop",
       "address": "0x0209d3ac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "zero backdrop colour AdvanceFade reloads (GX_LoadBGPltt of the first halfword) once the fade passes full black. The symbol occupies four bytes up to FileLoader's data_0209d3b0."
+      "evidence": "zero backdrop colour AdvanceFade reloads (GX_LoadBGPltt of the first halfword) once the fade passes full black. The symbol occupies four bytes up to FileLoader's gAssetHandleCount."
     }
   ],
   "compiler_only_output": [

@@ -7,7 +7,7 @@
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "Contiguous linker run arm9:0x020458e0..0x020468a0.",
-    "TOP EDGE: func_020458a8 ends at 0x020458e0. BOTTOM EDGE: dExtAnmTexPat_c::UpdateFileOffsets begins at 0x020468a0 and is the next file, not this one.",
+    "TOP EDGE: Matrix3x3_NormalizeRows ends at 0x020458e0. BOTTOM EDGE: dExtAnmTexPat_c::UpdateFileOffsets begins at 0x020468a0 and is the next file, not this one.",
     "Separate from src/engine/model/d_ext_model.cpp (0x0201577c..0x020171c8): the two runs are not contiguous. The file name is the tree class dExtSimpleModel_c plus the numeric suffix already used for a second translation unit."
   ],
   "sections": [
@@ -26,14 +26,14 @@
       "ordinal": 0
     },
     {
-      "symbol": "_Z13func_02045a50PKvj",
+      "symbol": "_Z24Vram_AllocPaletteFromEndPKvj",
       "address": "0x02045a50",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0204/func_02045a50.c",
       "ordinal": 1
     },
     {
-      "symbol": "_Z13func_02045ad8PKvj",
+      "symbol": "_Z17Vram_AllocPalettePKvj",
       "address": "0x02045ad8",
       "size": "0x00000080",
       "legacy_source": "src/unnamed/arm9/0204/func_02045ad8.c",
@@ -61,28 +61,28 @@
       "ordinal": 5
     },
     {
-      "symbol": "func_02045ce0",
+      "symbol": "Vram_GetPaletteEnd",
       "address": "0x02045ce0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045ce0.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_02045cf0",
+      "symbol": "Vram_GetPaletteStart",
       "address": "0x02045cf0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045cf0.c",
       "ordinal": 7
     },
     {
-      "symbol": "_Z13func_02045d00v",
+      "symbol": "_Z14Vram_GetTexEndv",
       "address": "0x02045d00",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d00.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_02045d10",
+      "symbol": "Vram_GetTex4x4TexelDataStart",
       "address": "0x02045d10",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d10.c",
@@ -96,21 +96,21 @@
       "ordinal": 10
     },
     {
-      "symbol": "_Z13func_02045d9cv",
+      "symbol": "_Z21InitialiseRenderStatev",
       "address": "0x02045d9c",
       "size": "0x00000090",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d9c.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_02045e2c",
+      "symbol": "ModelComponents_SetBoneAnimation",
       "address": "0x02045e2c",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0204/func_02045e2c.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN15ModelComponents13func_02045e44Eji",
+      "symbol": "_ZN15ModelComponents22SetMaterialTexCoordGenEji",
       "address": "0x02045e44",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0204/func_02045e44.c",
@@ -194,7 +194,7 @@
       "ordinal": 24
     },
     {
-      "symbol": "_ZN15ModelComponents13func_02046208Eji",
+      "symbol": "_ZN15ModelComponents16SetMaterialAlphaEji",
       "address": "0x02046208",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0204/func_02046208.c",
@@ -215,35 +215,35 @@
       "ordinal": 27
     },
     {
-      "symbol": "_Z13func_020462b4Pii",
+      "symbol": "_Z20Model_SetBlendBufferPii",
       "address": "0x020462b4",
       "size": "0x00000008",
       "legacy_source": "src/unnamed/arm9/0204/func_020462b4.c",
       "ordinal": 28
     },
     {
-      "symbol": "func_020462bc",
+      "symbol": "BMD_GetBlendBufferSize",
       "address": "0x020462bc",
       "size": "0x00000014",
       "legacy_source": "src/unnamed/arm9/0204/func_020462bc.c",
       "ordinal": 29
     },
     {
-      "symbol": "_ZN12RuntimeModel13func_020462d0EP4DescP5ElemA",
+      "symbol": "_ZN12RuntimeModel12BuildFromBmdEP4DescP5ElemA",
       "address": "0x020462d0",
       "size": "0x00000294",
       "legacy_source": "src/func_020462d0.c",
       "ordinal": 30
     },
     {
-      "symbol": "func_02046564",
+      "symbol": "BMD_GetTransformBufferSize",
       "address": "0x02046564",
       "size": "0x0000002c",
       "legacy_source": "src/func_02046564.c",
       "ordinal": 31
     },
     {
-      "symbol": "func_02046590",
+      "symbol": "BMD_FindMaterial",
       "address": "0x02046590",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/arm9/0204/func_02046590.c",

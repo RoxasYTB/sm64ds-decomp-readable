@@ -106,7 +106,7 @@ int daObjCtMecha11_c::Behavior() {
     mPrevAngle.x = sTTCSpinnerSpeeds[idx];
     if (idx == 2) {
         if (DecIfAbove0_Short(&mRandTimer) == 0) {
-            int r = (unsigned short)((unsigned)RandomIntInternal(&data_0209e650.value) >> 16);
+            int r = (unsigned short)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
             if ((unsigned)r >= 0x7fff)
                 mRandDirection = 1;
             else

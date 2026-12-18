@@ -152,7 +152,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
         rc.StartDetectingToxic();
         rc.SetObjAndPos(pos, this);
         if (rc.DetectClsn()) {
-            if (func_02037e20((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
+            if (CLPS_IsToxic((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
                 this->PoofDust();
                 func_02012694(0xc4, &this->mCamSpacePos);
                 this->MarkForDestruction();
@@ -168,8 +168,8 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
                              normal.y) +
                       0x8000);
             }
-            this->mAngle.x = this->func_02010844(&normal, this->mAngle.y);
-            this->mAngle.z = this->func_02010844(&normal, (this->mAngle.y - 0x4000));
+            this->mAngle.x = this->GetPitchAlongHeading(&normal, this->mAngle.y);
+            this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - 0x4000));
         }
     }
     if (clsn->IsOnWall()) {
@@ -400,7 +400,7 @@ int daTgz_c::St_Spit_Main() {
             vec.y = y;
             vec.z = z;
             Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            func_0201267c(0x109, &mCamSpacePos);
+            PlayBank3SoundAt(0x109, &mCamSpacePos);
         } else {
             mSpeed.y = 0;
             mAngle.x = 0;
@@ -589,8 +589,8 @@ void daTgz_c::St_Walk_Init() {
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.SetHeight(0x28000);
     mHorzSpeed = 0x1b33;
-    mTurnTarget = RandomIntInternal(&data_0209e650.value);
-    mActionTimer = RandomIntInternal(&data_0209e650.value);
+    mTurnTarget = RandomIntInternal(&gActorRng.value);
+    mActionTimer = RandomIntInternal(&gActorRng.value);
     mState = 1;
 }
 
@@ -648,7 +648,7 @@ int daTgz_c::St_Spin_Main() {
             vec.y = y;
             vec.z = z;
             Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            func_0201267c(0x109, &mCamSpacePos);
+            PlayBank3SoundAt(0x109, &mCamSpacePos);
         }
     }
 

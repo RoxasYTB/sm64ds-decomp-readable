@@ -108,9 +108,9 @@ struct BCA_File;
 
 extern signed char gCurrentSublevel;
 void func_02012694(unsigned int, const Vector3 *);
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern daPly_c *gPlayers[];
 
 /* Actor ids (symbols/actor_debug_names.tsv). */
@@ -127,7 +127,7 @@ enum { SPAWN_ITEM_SILVER_STAR = 2 };
 enum { CARRIES_NO_STAR = 0, CARRIES_STAR = 1 };
 
 /* Sound ids, named by where they are played (the sounds themselves are not
-   identified): func_02012790(id) plays an id without a position, func_02012694(id,
+   identified): Sound_PlayBank2_2D(id) plays an id without a position, func_02012694(id,
    &camSpacePos) plays it at the actor's camera-space position. */
 enum {
     SND_HELD_RELEASED = 0xa,      /* the held actor was let go */
@@ -197,9 +197,9 @@ int daJango_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gJangoAttackAnimationFile);                   /* jango_attack.bca */
     dExtFrameCtrl_c::LoadFile(gJangoDamageAnimationFile);                   /* jango_damage.bca */
     dExtFrameCtrl_c::LoadFile(gJangoFlyAnimationFile);                   /* jango_fly.bca */
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
 
     mPathId = param1 & 0xff;
     mCarriedItem = (param1 >> 8) & 0xf;
@@ -343,13 +343,13 @@ int daJango_c::Behavior()
                 p->mPos.z = mHeldPos.z;
             } else {
                 mHeldActorID = 0;
-                ((void (*)(int, int))func_02012790)(SND_HELD_RELEASED, 0);
+                ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
                 mTimer = 30;
                 ChangeState(sCircleState);
             }
         } else {
             mHeldActorID = 0;
-            ((void (*)(int, int))func_02012790)(SND_HELD_RELEASED, 0);
+            ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
             mTimer = 30;
             ChangeState(sCircleState);
         }
@@ -399,9 +399,9 @@ void daJango_c::OnPendingDestroy()
  */
 int daJango_c::CleanupResources()
 {
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     gJangoModelFile.Release();
     gJangoAttackAnimationFile.Release();
     gJangoDamageAnimationFile.Release();
@@ -550,7 +550,7 @@ int daJango_c::UpdateFlyPathState() {
             if (mPathNodeIndex >= 4)
                 mPathNodeIndex = 0;
         } else if (ChangeTarget() == 0) {
-            u32 r = (u32)RandomIntInternal(&data_0209e650.value) >> 8 & 3;
+            u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8 & 3;
             if (mPathNodeIndex != r) {
                 mPathNodeIndex = r;
             } else {
@@ -601,7 +601,7 @@ int daJango_c::UpdateFlyPathState() {
 int daJango_c::EnterCircleState() {
     mTargetAngleY = mAngle.y;
     mStateParam = 0;
-    mStateTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 3) * 100 + 300;
+    mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 3) * 100 + 300;
     if (mHitPlayer == 1) {
         mStateTimer = 0;
         mHitPlayer = 0;
@@ -774,13 +774,13 @@ int daJango_c::EnterSwoopState() {
     if (gCurrentSublevel == 0x10) {
         mStateTimer = 50;
     } else {
-        mStateTimer = (((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) + 20;
+        mStateTimer = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) + 20;
     }
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
     func_02012694(SND_AT_SWOOP_ENTER, &mCamSpacePos);
-    mStateParam = ((((unsigned)RandomIntInternal(&data_0209e650.value) >> 8) & 3) << 8) + 0x300;
+    mStateParam = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 3) << 8) + 0x300;
     mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, 0, 0x1000, 0);
     return 1;
 }
@@ -880,7 +880,7 @@ int daJango_c::EnterHurtState() {
                 mCarriedItem = CARRIES_NO_STAR;
             }
         } else {
-            func_02012790(SND_HELD_RELEASED);
+            Sound_PlayBank2_2D(SND_HELD_RELEASED);
         }
         mStateParam = 0;
         mHeldActorID = 0;

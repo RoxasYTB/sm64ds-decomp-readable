@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
 //
-// _s32_div_f at 0x01ffabe4 (ITCM), also known as __aeabi_idiv -- the signed 32-bit
+// _s32_div_f (ITCM), also known as __aeabi_idiv -- the signed 32-bit
 // integer divide the compiler calls for `/` and `%` on ints. Toolchain runtime, shipped
 // as assembly; there is no C for it anywhere in the game's sources.
 //

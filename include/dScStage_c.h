@@ -152,9 +152,9 @@ struct dScStage_c : dScene_c {
        tools/opnew_sizes.py. */
     u8 pad_9c0[0x4];
     /* Latches the two-phase level load. InitResources runs its whole first
-       block only while this is zero, sets it when data_0209fc68 says a wait is
+       block only while this is zero, sets it when gSessionState says a wait is
        needed, and from then on returns -1 -- "call me again" -- until
-       func_020308a8 reports the load finished. */
+       Session_IsHandshakeDone reports the load finished. */
     s32 mWaitingForLoad; /* 0x9c4 */
 };
 

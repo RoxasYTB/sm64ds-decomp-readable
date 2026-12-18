@@ -188,9 +188,9 @@ extern u16 sOkBackButtonTileOffsets[];
 extern u16 sOptionsMenuButtonTileOffsets[];
 extern u16 sBacklightButtonTileOffsets[];
 extern s16 sCourseNameMessageIds[];
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 /* The main engine's enabled layers, the same byte for DISPCNT bits 8..12:
-   func_02019144 commits it every VBlank. BG0 is the 3D scene, BG3 the message
+   CommitDisplayState commits it every VBlank. BG0 is the 3D scene, BG3 the message
    text and OBJ the top-screen sprites. */
 extern u8 gMainScreenLayers;
 /* The sub engine's enabled layers, DISPCNT_SUB bits 8..12 shifted down to bit
@@ -199,7 +199,7 @@ extern u8 gMainScreenLayers;
    sprite. */
 extern u8 gSubScreenLayers;
 extern Timer gRaceTimer;
-extern int data_0209fc68;
+extern int gSessionState;
 extern int gGlobalTimer;
 extern u8 gVsExitingCourse;
 extern u8 gMeterCounterSlideState;
@@ -275,7 +275,7 @@ extern s8 sStageMusicIds[];
 extern const OvTbl sActorBankOverlayIds[];
 extern const int sLevelOverlayIds[];
 extern const unsigned char sLevelActorBanks[][7];
-extern u8 data_0208a0e0;
+extern u8 gMatchPlayerCount;
 /* Where the stage goes next. Each destination is a sublevel, an entrance
    and a star; the crash screen prints the current three as "StageNo",
    "PlayerID" (the entrance) and "LayerNo" (the star), and gCurrentAreaId as
@@ -300,14 +300,14 @@ int gLevelMaxY = 0x7fffffff;
 int sLoadedLevelOverlay = -1;
 unsigned int gStarCameraSettings = 0x44444444;
 int gLevelMinY = (int)0x80000000;
-extern u16 *data_0209214c[];
-extern LevelInfo *data_02092208[];
+extern u16 *gButtonMapsByControlMode[];
+extern LevelInfo *gLevelInfoTable[];
 extern s32 data_0209cef0;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 /* The stage's .bss: the pause, VS-exit and
@@ -341,7 +341,7 @@ static u8 sNumEntranceObjs;
 /* Set when the pause was opened with SELECT rather than START. */
 static u8 sPausedWithSelect;
 /* How many players this stage runs with: InitResources copies it from
-   data_0208a0e0 (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
+   gMatchPlayerCount (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
    the player loops run to it. */
 u8 gNumPlayers;
 u8 gCurrentStarId;
@@ -533,7 +533,7 @@ void *gUnusedType13Objs;
 dActor_c *gCastleKeyRabbit;
 static LevelInfo *sLevelInfo;
 /* The row of VS_STAR_SPAWN_ORDERS the stars appear in: InitResources picks
-   row func_0203dad4() % 6. */
+   row Link_GetFrameCounter() % 6. */
 u8 *gVsStarSpawnOrder;
 static short *sMinimapScaleObjs;
 static s32 sEventFlags;
@@ -611,8 +611,8 @@ static inline int IsTouchJustBegun(int slot) {
     return gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0;
 }
 
-extern u8 data_0209fcc8;
-extern PadData data_020a0e58[];
+extern u8 gVsMsgState;
+extern PadData gPadData[];
 extern u16 data_020a0e5a[];
 extern u16 gVsTimerTickTimer;
 }
@@ -749,7 +749,7 @@ void dScStage_c::VE_Update() {
             dScStage_c::UpdateMenuButtons(0);
             sVsExitScreenStep = 1;
             gVsExitingCourse = 1;
-            func_02012790(0x9a);
+            Sound_PlayBank2_2D(0x9a);
             if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                 return;
             return;
@@ -767,7 +767,7 @@ void dScStage_c::VE_Update() {
             sMenuWaitTimer = gFrameStep << 3;
             sVsExitScreenStep = 1;
             gVsExitingCourse = 1;
-            func_02012790(0x9b);
+            Sound_PlayBank2_2D(0x9b);
             if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                 return;
             return;
@@ -954,19 +954,19 @@ void dScStage_c::LC_Update() {
                         return;
                     SaveData::SetCoinRecordIfHigher(level, coins);
                     sLevelClearNewRecord = 1;
-                    func_02012790(0x22);
+                    Sound_PlayBank2_2D(0x22);
                     return;
                 }
                 if (level < COURSE_KOOPA1)
                     return;
                 if (level >= COURSE_PEACH_SLIDER)
                     return;
-                func_02012790(0x22);
+                Sound_PlayBank2_2D(0x22);
                 Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
                 sStopMusicDuringFade = 1;
                 return;
             }
-            func_02012790(0x15);
+            Sound_PlayBank2_2D(0x15);
             return;
         }
         if (sLevelClearCoinCount == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
@@ -1023,7 +1023,7 @@ void dScStage_c::LC_Update() {
                 sSelectedMenuButton = 0;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                func_02012790(0x57);
+                Sound_PlayBank2_2D(0x57);
                 gLevelClearStep = 4;
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
@@ -1039,7 +1039,7 @@ void dScStage_c::LC_Update() {
                 sSelectedMenuButton = 1;
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
-                func_02012790(0x58);
+                Sound_PlayBank2_2D(0x58);
                 gLevelClearStep = 4;
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
@@ -1056,7 +1056,7 @@ void dScStage_c::LC_Update() {
             sSelectedMenuButton = 2;
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
-            func_02012790(0x59);
+            Sound_PlayBank2_2D(0x59);
             gLevelClearStep = 6;
             if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                 return;
@@ -1123,7 +1123,7 @@ void dScStage_c::LC_Update() {
  * when no menu or screen is open. */
 void dScStage_c::CheckCameraInput() {
     ControllerInput *cam = gControllerInputs;
-    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 && data_0209d660 == 0) {
+    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 && gMsgBoxOpen == 0) {
         int i = 0;
         int n1 = gNumPlayers;
         if (n1 > 0) {
@@ -1242,7 +1242,7 @@ void dScStage_c::PS_Render() {
         dScStage_c::RenderBouncingArrows();
     }
 
-    if (IsVsMode() && data_0209fc68 == 0) {
+    if (IsVsMode() && gSessionState == 0) {
         OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
     } else if (sPauseState == 1 || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                                     (sPauseState < 7U || sPauseState > 8U))) {
@@ -1715,7 +1715,7 @@ void dScStage_c::PS_Update() {
                 sMenuWaitTimer = gFrameStep << 3;
                 dScStage_c::UpdateMenuButtons(0);
                 gGamePaused = 2;
-                func_02012790(3);
+                Sound_PlayBank2_2D(3);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                     return;
                 return;
@@ -1731,7 +1731,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 sNextPauseState = 7;
-                func_02012790(0x53);
+                Sound_PlayBank2_2D(0x53);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -1747,7 +1747,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 sNextPauseState = 9;
-                func_02012790(0x54);
+                Sound_PlayBank2_2D(0x54);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -1763,7 +1763,7 @@ void dScStage_c::PS_Update() {
                 sMenuWaitTimer = gFrameStep << 3;
                 dScStage_c::UpdateMenuButtons(0);
                 sNextPauseState = 0xc;
-                func_02012790(0x55);
+                Sound_PlayBank2_2D(0x55);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                     return;
                 return;
@@ -1820,9 +1820,9 @@ void dScStage_c::PS_Update() {
                     (CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse) != 0)) {
                     found = 1;
                     if (sPressedPauseArrow == 1) {
-                        func_02012790(0x51);
+                        Sound_PlayBank2_2D(0x51);
                     } else if (sPressedPauseArrow == 2) {
-                        func_02012790(0x52);
+                        Sound_PlayBank2_2D(0x52);
                     }
                 }
             } while (found == 0);
@@ -1885,7 +1885,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 gGamePaused = 2;
-                func_02012790(3);
+                Sound_PlayBank2_2D(3);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -1901,7 +1901,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 sNextPauseState = 7;
-                func_02012790(0x53);
+                Sound_PlayBank2_2D(0x53);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -1917,7 +1917,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 sNextPauseState = 9;
-                func_02012790(0x54);
+                Sound_PlayBank2_2D(0x54);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -1934,7 +1934,7 @@ void dScStage_c::PS_Update() {
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
             sNextPauseState = 0x13;
-            func_02012790(0x56);
+            Sound_PlayBank2_2D(0x56);
             return;
         }
     }
@@ -1989,7 +1989,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 gGamePaused = 2;
-                func_02012790(3);
+                Sound_PlayBank2_2D(3);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -2006,7 +2006,7 @@ void dScStage_c::PS_Update() {
                 sMenuWaitTimer = gFrameStep << 3;
                 sNextPauseState = 0x13;
                 gVsExitingCourse = 1;
-                func_02012790(0x56);
+                Sound_PlayBank2_2D(0x56);
                 return;
             }
         }
@@ -2022,7 +2022,7 @@ void dScStage_c::PS_Update() {
             sMenuWaitTimer = gFrameStep << 3;
             sNextPauseState = 6;
             gVsExitingCourse = 1;
-            func_02012790(0x55);
+            Sound_PlayBank2_2D(0x55);
             return;
         }
     }
@@ -2150,13 +2150,13 @@ void dScStage_c::PS_Update() {
                     sSelectedControllerMode = 0;
                     SetControllerMode(0);
                     sMenuWaitTimer = gFrameStep << 3;
-                    func_02012790(0x116);
+                    Sound_PlayBank2_2D(0x116);
                     gGamePaused = 2;
                 } else {
                     sSelectedControllerMode = 0;
                     sOkBackRowPressed = 0;
                     dScStage_c::PS_UpdateOkAndBackButtons(0);
-                    func_02012790(0x5b);
+                    Sound_PlayBank2_2D(0x5b);
                 }
                 sSelectedMenuButton = 0;
                 dScStage_c::UpdateMenuButtons(0);
@@ -2184,13 +2184,13 @@ void dScStage_c::PS_Update() {
                     sSelectedControllerMode = 1;
                     SetControllerMode(1);
                     sMenuWaitTimer = gFrameStep << 3;
-                    func_02012790(0x116);
+                    Sound_PlayBank2_2D(0x116);
                     gGamePaused = 2;
                 } else {
                     sSelectedControllerMode = 1;
                     sOkBackRowPressed = 0;
                     dScStage_c::PS_UpdateOkAndBackButtons(0);
-                    func_02012790(0x5b);
+                    Sound_PlayBank2_2D(0x5b);
                 }
                 sSelectedMenuButton = 1;
                 dScStage_c::UpdateMenuButtons(0);
@@ -2218,13 +2218,13 @@ void dScStage_c::PS_Update() {
                     sSelectedControllerMode = 2;
                     SetControllerMode(2);
                     sMenuWaitTimer = gFrameStep << 3;
-                    func_02012790(0x116);
+                    Sound_PlayBank2_2D(0x116);
                     gGamePaused = 2;
                 } else {
                     sSelectedControllerMode = 2;
                     sOkBackRowPressed = 0;
                     dScStage_c::PS_UpdateOkAndBackButtons(0);
-                    func_02012790(0x5b);
+                    Sound_PlayBank2_2D(0x5b);
                 }
                 sSelectedMenuButton = 2;
                 dScStage_c::UpdateMenuButtons(0);
@@ -2259,10 +2259,10 @@ void dScStage_c::PS_Update() {
                 sMenuWaitTimer = gFrameStep << 3;
                 if (sBackButtonSelected == 0) {
                     gGamePaused = 2;
-                    func_02012790(0x116);
+                    Sound_PlayBank2_2D(0x116);
                     return;
                 }
-                func_02012790(0x5c);
+                Sound_PlayBank2_2D(0x5c);
                 if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
                     sNextPauseState = 0;
                 } else {
@@ -2351,7 +2351,7 @@ void dScStage_c::PS_Update() {
                 sSoundBoxFlashTimer = 8;
                 dScStage_c::PS_UpdateOptionsMenu();
                 SetSoundMode(sSelectedSoundMode);
-                func_02012790(0x64);
+                Sound_PlayBank2_2D(0x64);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 92) < 16)
                     return;
                 return;
@@ -2385,7 +2385,7 @@ void dScStage_c::PS_Update() {
                 sPauseArrowPressTimer = gFrameStep * 3;
                 sSelectedMenuButton = 0;
                 SetSoundMode(sSelectedSoundMode);
-                func_02012790(0x64);
+                Sound_PlayBank2_2D(0x64);
                 sSoundBoxFlashTimer = 8;
                 dScStage_c::PS_UpdateOptionsMenu();
                 Message::DisplayOptionsMenuText(sSelectedSoundMode + 0x284);
@@ -2425,11 +2425,11 @@ void dScStage_c::PS_Update() {
                     }
                     sLastSmallButton = 3;
                     if (sSelectedBacklightButton != 0) {
-                        func_02012790(0x66);
+                        Sound_PlayBank2_2D(0x66);
                         TurnBacklightOn();
                     } else {
                         sBacklightFlashTimer = gFrameStep << 2;
-                        func_02012790(0x67);
+                        Sound_PlayBank2_2D(0x67);
                     }
                     sSelectedBacklightButton = 0;
                     sSelectedMenuButton = 1;
@@ -2459,11 +2459,11 @@ void dScStage_c::PS_Update() {
                     }
                     sLastSmallButton = 4;
                     if (sSelectedBacklightButton == 0) {
-                        func_02012790(0x66);
+                        Sound_PlayBank2_2D(0x66);
                         TurnBacklightOff();
                     } else {
                         sBacklightFlashTimer = gFrameStep << 2;
-                        func_02012790(0x67);
+                        Sound_PlayBank2_2D(0x67);
                     }
                     sSelectedBacklightButton = 1;
                     sSelectedMenuButton = 1;
@@ -2504,7 +2504,7 @@ void dScStage_c::PS_Update() {
                     }
                     sBacklightFlashTimer = gFrameStep << 2;
                     dScStage_c::PS_UpdateOptionsMenu();
-                    func_02012790(0x66);
+                    Sound_PlayBank2_2D(0x66);
                     return;
                 }
             }
@@ -2542,10 +2542,10 @@ void dScStage_c::PS_Update() {
                         data_0208ee40 = 0;
                     }
                     gGamePaused = 2;
-                    func_02012790(0x116);
+                    Sound_PlayBank2_2D(0x116);
                     return;
                 }
-                func_02012790(0x5d);
+                Sound_PlayBank2_2D(0x5d);
                 if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
                     sNextPauseState = 0;
                 } else {
@@ -2560,7 +2560,7 @@ void dScStage_c::PS_Update() {
             return;
         sMenuHighlightDelay = gFrameStep << 2;
         gGamePaused = 2;
-        func_02012790(3);
+        Sound_PlayBank2_2D(3);
         return;
     }
     case 0xc: {
@@ -2601,7 +2601,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 gGamePaused = 2;
-                func_02012790(3);
+                Sound_PlayBank2_2D(3);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -2617,7 +2617,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sMenuWaitTimer = gFrameStep << 3;
                 sNextPauseState = 0xe;
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                     return;
                 return;
@@ -2634,7 +2634,7 @@ void dScStage_c::PS_Update() {
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
             sNextPauseState = 0x10;
-            func_02012790(0x5f);
+            Sound_PlayBank2_2D(0x5f);
             if ((u8)(gTouchInfo[gActivePlayerSlot].x - 8) < 240)
                 return;
             return;
@@ -2709,9 +2709,9 @@ void dScStage_c::PS_Update() {
                     if ((u8)rel < 0x50 && (u8)rely < 0x20) {
                         sMenuWaitTimer = gFrameStep << 3;
                         sNextPauseState = 0x12;
-                        func_02012790(0x60);
+                        Sound_PlayBank2_2D(0x60);
                     } else {
-                        func_02012790(0x51);
+                        Sound_PlayBank2_2D(0x51);
                     }
                     sSelectedMenuButton = 0;
                     dScStage_c::PS_UpdateSaveMenu(0);
@@ -2731,9 +2731,9 @@ void dScStage_c::PS_Update() {
                     if ((u8)rel < 0x50 && (u8)rely < 0x20) {
                         sMenuWaitTimer = gFrameStep << 3;
                         sNextPauseState = 0x12;
-                        func_02012790(3);
+                        Sound_PlayBank2_2D(3);
                     } else {
-                        func_02012790(0x52);
+                        Sound_PlayBank2_2D(0x52);
                     }
                     sSelectedMenuButton = 1;
                     dScStage_c::PS_UpdateSaveMenu(0);
@@ -2755,7 +2755,7 @@ void dScStage_c::PS_Update() {
         return;
     }
     case 0x13: {
-        if (IsVsMode() && data_0209fc68 == 0) {
+        if (IsVsMode() && gSessionState == 0) {
             dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
             sStopMusicDuringFade = 1;
             dScStage_c::PS_Cleanup();
@@ -2831,7 +2831,7 @@ void dScStage_c::PS_Init() {
     } else {
         if (gGameMode == GAME_MODE_VS)
             isVsMode = 1;
-        if (isVsMode != 0 && data_0209fc68 == 0) {
+        if (isVsMode != 0 && gSessionState == 0) {
             sNextPauseState = 4;
         } else {
             if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
@@ -2891,7 +2891,7 @@ extern "C" int IsButtonInputValid(void) {
     }
     if (val & ~0xc) {
         if (sBuzzerSoundJustPlayed == 0) {
-            func_02012790(0xe);
+            Sound_PlayBank2_2D(0xe);
             sBuzzerSoundJustPlayed = 1;
         }
     } else {
@@ -2956,7 +2956,7 @@ extern "C" void StartExitFaderWipe(int index) {
 extern "C" void ReleaseTransitionFaderIfIdle(void) {
     dFdBrightness_c *o = gSceneFader;
     if (o->IsBetweenStartAndEnd() == 0) {
-        data_0209d4b0 = 0;
+        gTransitionFader = 0;
         G2_BlendNone();
     }
 }
@@ -2982,7 +2982,7 @@ extern "C" void OpenCircleWipe(void) {
         return;
     dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     WipeFader *o2 = (WipeFader *)wipe;
-    data_0209d4b0 = wipe;
+    gTransitionFader = wipe;
     o2->SetToEnd();
     o2->SetBackwardTime(30, 0);
 }
@@ -2993,15 +2993,15 @@ void CloseCircleWipe(void) {
         return;
     dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     WipeFader *o2 = (WipeFader *)wipe;
-    data_0209d4b0 = wipe;
+    gTransitionFader = wipe;
     o2->SetToStart();
     o2->SetForwardTime(30, 0);
 }
 
 /* Leaves the cannon view: drops the circle wipe if it is the active one. */
 extern "C" void EndCannonViewWipe(void) {
-    if (data_0209d4b0 == sWipes + WIPE_CIRCLE) {
-        data_0209d4b0 = 0;
+    if (gTransitionFader == sWipes + WIPE_CIRCLE) {
+        gTransitionFader = 0;
         G2_BlendNone();
     }
     gInCannonView = 0;
@@ -3021,7 +3021,7 @@ void StartCannonViewWipe(void) {
     dScene_c::SetAndStopColorFader();
     dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     entry = (WipeEntry *)wipe;
-    data_0209d4b0 = wipe;
+    gTransitionFader = wipe;
     entry->field4 = 0xc00;
     entry->field8 = 0;
     gInCannonView = 1;
@@ -3040,7 +3040,7 @@ extern "C" void KillPlayer(void) {
     else
         dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
     StartExitFaderWipe(WIPE_KOOPA);
-    func_02012790(0x18);
+    Sound_PlayBank2_2D(0x18);
 }
 
 /* The player hit a death plane: either restart (SetNextLevel) or trigger a
@@ -3193,7 +3193,7 @@ void dScStage_c::RenderVsModeNewStar() {
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
         if (sVsNewStarSoundPlayed != 0)
             return;
-        func_02012790(0x2c);
+        Sound_PlayBank2_2D(0x2c);
         sVsNewStarSoundPlayed = 1;
         return;
     }
@@ -3221,7 +3221,7 @@ void dScStage_c::RenderVsModeCountdown() {
     }
     if ((gSceneFader)->IsAtStart() == 0)
         return;
-    if (count < data_0209fc50)
+    if (count < gSessionPlayerCount)
         return;
     if (gVsCountdownNumber != 0) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
@@ -4067,7 +4067,7 @@ void dScStage_c::LoadFog() {
 int dScStage_c::CanPause() {
     if (!IsVsMode())
         return 1;
-    if (data_0209fc68 != 0)
+    if (gSessionState != 0)
         return 0;
     if (gVsCountdownNumber != 0 || (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0))
         return 0;
@@ -4085,7 +4085,7 @@ void dScStage_c::OnPendingDestroy() {
 }
 
 void func_020391f0(void);
-extern "C" void func_0203083c(void);
+extern "C" void Session_DrawLinkIcon(void);
 void CapIconMgr_Update(void);
 /* Draws the stage: area texture animations, particles, fog, skybox and level model. */
 int dScStage_c::Render() {
@@ -4116,13 +4116,13 @@ int dScStage_c::Render() {
     RenderModelTransparent();
     {
         if (IsVsMode()) {
-            if (data_0209fc9c == 0 && gGamePaused == 0) {
+            if (gVsMsgBoxOpen == 0 && gGamePaused == 0) {
                 RenderVsModeCountdown();
                 RenderVsModeNewStar();
                 if (gVsExitScreenActive != 0 && sVsExitScreenStep != 2)
                     RenderBouncingArrows();
             }
-            func_0203083c();
+            Session_DrawLinkIcon();
         }
     }
     dCc_c::Process();
@@ -4162,17 +4162,17 @@ int dScStage_c::Render() {
 }
 
 void UpdateOpenMessageVS();
-void func_02011c24();
+void PauseMusicImmediately();
 void OpenMessageVS(int a);
 extern "C" {
-void func_020199a4();
-void func_02019a58();
-void func_02030a78();
+void RunLinkErrorLoop();
+void TurnScreensBackOn();
+void Session_Leave();
 }
 
 /* State 6 is written by the wireless teardown path. */
 static inline int HasConnectionError() {
-    return data_0209fc68 == 6;
+    return gSessionState == 6;
 }
 
 static inline u32 MaskOff(u32 x, u32 m) {
@@ -4197,20 +4197,20 @@ int dScStage_c::Behavior() {
         if (!IsVsMode()) {
             UpdateMessage();
         } else {
-            u8 c9c = data_0209fc9c;
+            u8 c9c = gVsMsgBoxOpen;
             if (c9c != 0) {
                 Message::UpdateOpenMessageVS();
-                if (data_0209fcc8 >= 7u)
-                    func_020199a4();
+                if (gVsMsgState >= 7u)
+                    RunLinkErrorLoop();
                 return 1;
             }
-            if (data_0209fc68 != 0) {
+            if (gSessionState != 0) {
                 if (HasConnectionError()) {
                     if (c9c == 0) {
-                        func_02019a58();
-                        func_02012790(0x123);
-                        func_02011c24();
-                        func_02030a78();
+                        TurnScreensBackOn();
+                        Sound_PlayBank2_2D(0x123);
+                        PauseMusicImmediately();
+                        Session_Leave();
                         Message::OpenMessageVS(0x13);
                     }
                     return 1;
@@ -4226,9 +4226,9 @@ int dScStage_c::Behavior() {
                             cnt++;
                     }
                 }
-                if (cnt >= data_0209fc50) {
+                if (cnt >= gSessionPlayerCount) {
                     if (sVsCountdownTimer == 40 && gVsCountdownNumber == 3)
-                        func_02012790(0x2b);
+                        Sound_PlayBank2_2D(0x2b);
                     if (gGamePaused == 0) {
                         if (sVsCountdownTimer != 0 || gVsCountdownNumber != 0) {
                             sVsCountdownTimer -= gFrameStep;
@@ -4236,9 +4236,9 @@ int dScStage_c::Behavior() {
                                 gVsCountdownNumber -= 1;
                                 sVsCountdownTimer = 40;
                                 if (gVsCountdownNumber != 0) {
-                                    func_02012790(0x2b);
+                                    Sound_PlayBank2_2D(0x2b);
                                 } else {
-                                    func_02012790(0x2a);
+                                    Sound_PlayBank2_2D(0x2a);
                                     Sound::LoadAndSetMusic_Layer1(0x4d);
                                 }
                             }
@@ -4247,8 +4247,8 @@ int dScStage_c::Behavior() {
                 }
             }
             if (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0) {
-                if (data_0209fc68 == 0) {
-                    if (gNextSublevel < 0 && data_0209d4b0 == 0) {
+                if (gSessionState == 0) {
+                    if (gNextSublevel < 0 && gTransitionFader == 0) {
                         if (gVsExitScreenActive == 0 && sVsExitScreenStep == 0)
                             VE_Init();
                         else
@@ -4256,8 +4256,8 @@ int dScStage_c::Behavior() {
                     }
                 } else {
                     dScene_c::StartSceneFade(PROFILE_RESULT, 0, FADE_COLOR_BLACK);
-                    data_02092778 = 1;
-                    data_0209d4b0 = 0;
+                    gSessionActive = 1;
+                    gTransitionFader = 0;
                 }
                 Sound::StopLoadedMusic_Layer1(60);
             }
@@ -4286,29 +4286,29 @@ int dScStage_c::Behavior() {
         PS_Update();
     } else {
         u32 pi = gActivePlayerSlot;
-        u16 h1 = data_020a0e58[pi].held;
-        if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (data_020a0e58[pi].pressed & 8) == 0) &&
-            data_0209d660 == 0 && data_0209d4b0 == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
+        u16 h1 = gPadData[pi].held;
+        if ((((h1 & 0x200) == 0 && (h1 & 0x100) == 0) || (gPadData[pi].pressed & 8) == 0) &&
+            gMsgBoxOpen == 0 && gTransitionFader == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
             (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
             MaskOff(gNextActorUpdateMask, 0) == 0) {
             int isVsMode = IsVsMode();
-            if ((isVsMode && data_0209fc68 == 0) ||
+            if ((isVsMode && gSessionState == 0) ||
                 (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
                 if (!IsCastleFallCutsceneRunning()) {
                     if (!IsKuppaScriptRunning()) {
                         if (sPauseInputLockout == 0) {
                             u32 pj = gActivePlayerSlot;
-                            int h2 = data_020a0e58[pj].pressed;
+                            int h2 = gPadData[pj].pressed;
                             int t8 = h2 & 8;
-                            if ((t8 != 0 && (data_020a0e58[pj].held & 4) == 0) ||
+                            if ((t8 != 0 && (gPadData[pj].held & 4) == 0) ||
                                 (!isVsMode && t8 == 0 && (h2 & 4) != 0)) {
                                 gGamePaused = 1;
-                                func_02012790(2);
+                                Sound_PlayBank2_2D(2);
                                 if (gRaceTimer.mIsRunning != 0) {
                                     gRaceTimer.StopTimer();
                                     sPausedDuringTimer = 1;
                                 }
-                                if (data_020a0e58[gActivePlayerSlot].held & 4)
+                                if (gPadData[gActivePlayerSlot].held & 4)
                                     sPausedWithSelect = 1;
                                 else
                                     sPausedWithSelect = 0;
@@ -4333,7 +4333,7 @@ int dScStage_c::Behavior() {
 void dScStage_c::CheckInput() {
     if (!IsVsMode()) {
         if (IsCastleFallCutsceneRunning() || !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
-            (data_0209d660 == 0 && IsKuppaScriptRunning())) {
+            (gMsgBoxOpen == 0 && IsKuppaScriptRunning())) {
             {
                 ControllerInput *control = gControllerInputs;
                 int playerIndex;
@@ -4363,10 +4363,10 @@ void dScStage_c::CheckInput() {
         return;
     playerInputState = gCameraPressState;
     do {
-        u32 held = data_020a0e58[playerIndex].held;
-        u32 pressed = data_020a0e58[playerIndex].pressed;
+        u32 held = gPadData[playerIndex].held;
+        u32 pressed = gPadData[playerIndex].pressed;
         u8 touched = gTouchInfo[playerIndex].held;
-        if ((touched != 0 && data_0209d660 != 0) || (*playerInputState != 1 && touched != 0)) {
+        if ((touched != 0 && gMsgBoxOpen != 0) || (*playerInputState != 1 && touched != 0)) {
             control->touching = 1;
             DecIfAbove0_Byte(&control->cnt);
             {
@@ -4443,7 +4443,7 @@ void dScStage_c::CheckInput() {
             control->touching = 0;
             directionButtons = 0;
             if (control->mode == 0)
-                directionButtons = data_020a0e58[playerIndex].held & 0xf0;
+                directionButtons = gPadData[playerIndex].held & 0xf0;
             control->ang = sDPadAngles[directionButtons >> 4];
             if (directionButtons != 0) {
                 control->mag = 0x1000;
@@ -4457,7 +4457,7 @@ void dScStage_c::CheckInput() {
         }
         {
             if (!IsKuppaScriptRunning()) {
-                u16 *buttonMap = data_0209214c[control->mode];
+                u16 *buttonMap = gButtonMapsByControlMode[control->mode];
                 u32 buttonIndex = 0;
                 do {
                     if (held & 1)
@@ -4596,7 +4596,7 @@ int dScStage_c::CleanupResources() {
     sLevelModelData = 0;
     sStageAreas = 0;
     dScene_c::SetAndStopColorFader();
-    data_0209d4b0 = 0;
+    gTransitionFader = 0;
     delete[] sWipes;
     sWipes = 0;
     CleanCommonModelDataArr();
@@ -4662,21 +4662,21 @@ void ResetInput(void);
 extern "C" int SublevelToLevel(int i);
 extern "C" void Initialise3dGraphics(int arg);
 extern "C" void InitialiseVramGlobals(void);
-void func_02039218(void);
+void ClearActiveMeshColliders(void);
 int GetSoundGroupID(int level, int mode);
 extern "C" void LoadDebugFont(void);
 int IsLevelInsideCastle(int level);
 int IsLevelTinyHugeIslandOutside(int level);
-extern "C" int func_0203da3c(void);
-extern "C" u32 func_0203dad4(void);
+extern "C" int Link_GetMode(void);
+extern "C" u32 Link_GetFrameCounter(void);
 extern "C" {
 
 void Enable3dEngines(void);
 void UnloadArchive(int i);
 void LoadTextNarcs(void);
 int LoadArchive(int idx);
-int func_020308a8(void);
-void func_0203b9b4(int *p, int v);
+int Session_IsHandshakeDone(void);
+void RandomState_Seed(int *p, int v);
 }
 void CapIconMgr_ResetLists(void);
 
@@ -4691,7 +4691,7 @@ int dScStage_c::InitResources() {
         }
         dScene_c::Initialise3dGraphics();
         Enable3dEngines();
-        gNumPlayers = data_0208a0e0;
+        gNumPlayers = gMatchPlayerCount;
         gLocalPlayerId = GetLocalPlayerId();
         ResetInput();
         gGamePaused = 0;
@@ -4808,7 +4808,7 @@ int dScStage_c::InitResources() {
         gGameOverScreenActive = 0;
         gGraphCallback = &sStageGraphCallback;
         gNextActorUpdateMask = 0;
-        func_02039218();
+        ClearActiveMeshColliders();
         KuppaScript::Reset();
 
         if (IsVsMode()) {
@@ -4899,7 +4899,7 @@ int dScStage_c::InitResources() {
             faderOffset += 0x60;
         } while (faderIndex < 7);
 
-        sLevelInfo = data_02092208[gCurrentSublevel];
+        sLevelInfo = gLevelInfoTable[gCurrentSublevel];
         LoadModel();
         gFrameStep = 2;
         LVL_Overlay *level = (LVL_Overlay *)sLevelInfo;
@@ -4924,7 +4924,7 @@ int dScStage_c::InitResources() {
             }
         }
 
-        if (func_0203da3c() != 2 && levelArchive != 0xBF) {
+        if (Link_GetMode() != 2 && levelArchive != 0xBF) {
             UnloadArchive(levelArchive);
         }
         LoadDebugFont();
@@ -4953,20 +4953,20 @@ int dScStage_c::InitResources() {
         dExtShadowModel_c::CleanAll();
         gNextSublevel = -1;
 
-        if (data_0209fc68 != 0) {
+        if (gSessionState != 0) {
             mWaitingForLoad = 1;
         }
     }
 
     if (mWaitingForLoad != 0) {
-        if (func_020308a8() == 0)
+        if (Session_IsHandshakeDone() == 0)
             return -1;
     }
 
-    data_02092778 = 0;
-    func_0203b9b4(&data_0209e650.value, func_0203dad4());
+    gSessionActive = 0;
+    RandomState_Seed(&gActorRng.value, Link_GetFrameCounter());
     gNumVsStarsCollected = 0;
-    u32 idx = func_0203dad4() % 6;
+    u32 idx = Link_GetFrameCounter() % 6;
     gVsStarSpawnOrder = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
 
     return 1;
@@ -5128,7 +5128,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, subBg2Screen + 0x1000);
 
     if (vsMode != 0) {
-        if (data_0209fc68 != 0) {
+        if (gSessionState != 0) {
             return;
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
@@ -5306,27 +5306,27 @@ extern ModelFile gCoinYellowPoly4ModelFile;
 extern ModelFile gCoinYellowPoly32ModelFile;
 extern ModelFile gCoinRedPoly4ModelFile;
 extern ModelFile gCoinRedPoly32ModelFile;
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern ModelFile gYoshiEggModelFile;
 extern ModelFile gYoshiCubeEggModelFile;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern SharedFilePtr *const sStageCommonModelFiles[12] = {
     &gCoinYellowPoly4ModelFile,  // data/normal_obj/coin/coin_poly4.bmd
     &gCoinYellowPoly32ModelFile, // data/normal_obj/coin/coin_poly32.bmd
     &gCoinRedPoly4ModelFile,     // data/normal_obj/coin/coin_red_poly4.bmd
     &gCoinRedPoly32ModelFile,    // data/normal_obj/coin/coin_red_poly32.bmd
-    &data_ov002_0210da40,        // data/normal_obj/obj_mario_cap/mario_cap.bmd
-    &data_ov002_0210d9a0,        // data/normal_obj/obj_mario_cap/luigi_cap.bmd
-    &data_ov002_0210d9c0,        // data/normal_obj/obj_mario_cap/wario_cap.bmd
+    &gMarioCapModelFile,        // data/normal_obj/obj_mario_cap/mario_cap.bmd
+    &gLuigiCapModelFile,        // data/normal_obj/obj_mario_cap/luigi_cap.bmd
+    &gWarioCapModelFile,        // data/normal_obj/obj_mario_cap/wario_cap.bmd
     &gYoshiEggModelFile,        // data/player/yoshi_egg.bmd
     &gYoshiCubeEggModelFile,        // data/player/yoshi_cube_egg.bmd
     &gPowerStarModelFile,        // data/normal_obj/star/obj_star.bmd
     &gTransparentStarModelFile,  // data/normal_obj/star/obj_star_kara.bmd
-    &data_ov002_0210d9a8,        // data/normal_obj/number/number.bmd
+    &gNumberModelFile,        // data/normal_obj/number/number.bmd
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},

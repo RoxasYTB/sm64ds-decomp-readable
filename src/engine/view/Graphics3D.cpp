@@ -1,8 +1,8 @@
 //cpp
-/* 3D engine setup and the view matrix, .text 0x0200f470..0x0200f658.
+/* 3D engine setup and the view matrix.
  * Initialise3dGraphics brings the geometry engine up (display control,
- * clear colour, viewport, the default perspective), func_0200f4f4 adds the
- * texture banks and an identity view, func_0200f4b4 resets the matrix
+ * clear colour, viewport, the default perspective), Initialise3dGraphicsAndView adds the
+ * texture banks and an identity view, ResetMatrixStacks resets the matrix
  * stacks, and CopyToViewMat installs a camera matrix as the view.
  *
  * mwccarm emits .text in reverse source order, so the file reads from the
@@ -21,7 +21,7 @@
 
 extern Matrix4x3 gViewMtx;    /* the view matrix */
 extern Matrix4x3 gInvViewMtx; /* its inverse */
-void func_02045d9c(void);
+void InitialiseRenderState(void);
 
 #include "nitro/gx/g3_util.h"
 
@@ -42,18 +42,18 @@ extern "C" void Initialise3dGraphics(int arg) {
 }
 
 // Full 3D setup: engine state, texture banks, an identity view.
-void func_0200f4f4(void) {
+void Initialise3dGraphicsAndView(void) {
     Initialise3dGraphics(0);
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
-    func_02045d9c();
+    InitialiseRenderState();
     gViewMtx = IDENTITY_MATRIX4X3;
     MTX_Inverse43(&gViewMtx, &gInvViewMtx);
 }
 
 // Reset the matrix stacks: identity texture matrix, then back to
 // position-vector mode.
-void func_0200f4b4(void) {
+void ResetMatrixStacks(void) {
     G3X_Reset();
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();

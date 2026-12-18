@@ -90,7 +90,7 @@
  *   described above.
  *   Unrecovered meaning: most mType values (only 4, 6..9 and 19 are named in
  *   the header), what the animations behind the 0210de* handles contain (the
- *   file ids 0x8012 / 0x8013 and 0x476..0x480 are in __sinit_ov002_02101064), what func_ov002_020f030c's result (unused here) is, and the
+ *   file ids 0x8012 / 0x8013 and 0x476..0x480 are in __sinit_ov002_02101064), what Slope_GetSlideLossFactor's result (unused here) is, and the
  *   field unk_408, which is written and never read in this file (mTaken is
  *   likewise only written here; daJango_c reads it).
  *   mStateEntry stays an s32 because the member-pointer record is spelled by
@@ -233,9 +233,9 @@ extern SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[];
 extern SharedFilePtr *const sMarioCapModelFiles[];
 extern SharedFilePtr *const sMarioCapEndingCapOffAnimationFiles[];
 extern SharedFilePtr *const sMarioCapEndingCapOffWaitAnimationFiles[];
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 }
 
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. This int-returning
@@ -248,9 +248,9 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
 }
 
-void func_02013a88(void);
+void PlayerRegainCap(void);
 
-int func_ov002_020f030c(int x);
+int Slope_GetSlideLossFactor(int x);
 
 daObjMarioCap_c *daObjMarioCap_c_classInit(void) {
     return new daObjMarioCap_c();
@@ -527,7 +527,7 @@ int daObjMarioCap_c::Behavior()
     mAnmModel.Advance();
 
     if (mAnmModel.file != 0) {
-        mAnmModel.func_020167a4();
+        mAnmModel.UpdateBonesOnly();
         mAnmModel.UpdateVerts();
     }
 
@@ -900,7 +900,7 @@ int daObjMarioCap_c::InitSlide()
  * while the timer is under half of mStartTimer, bit 1 once it is under a
  * quarter. Type 18 then stops (speed 0). The rest slide: the floor surface
  * (CLPS::GetFloorClass on the floor result's surface info picks a push of
- * 0x5000..0xa000 (5..10 units a frame; func_ov002_020f02c8, which maps the
+ * 0x5000..0xa000 (5..10 units a frame; Slope_GetSlideAccel, which maps the
  * surface value to it), aimed along mSlopeAngle and scaled by the horizontal
  * length of the floor normal. That is added to the cap's own velocity
  * (mHorzSpeed along mPrevAngle.y) and the sum becomes the new heading and
@@ -957,8 +957,8 @@ int daObjMarioCap_c::Slide()
     fr->surface.CopyNormalTo(mFloorNormal);
     surface = fr->surface.clps.GetFloorClass();
     mSlopeAngle = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
-    slopePush = func_ov002_020f02c8(surface);
-    func_ov002_020f030c(surface);
+    slopePush = Slope_GetSlideAccel(surface);
+    Slope_GetSlideLossFactor(surface);
     spd = mHorzSpeed;
     s = FX_SinIdx((u16)mPrevAngle.y >> 4);
     co = FX_CosIdx((u16)mPrevAngle.y >> 4);
@@ -982,8 +982,8 @@ int daObjMarioCap_c::Slide()
     mSpeed.y = -(FX_Div(FX_MUL(mFloorNormal.x, mSpeed.x) + FX_MUL(mFloorNormal.z, mSpeed.z),
                         mFloorNormal.y) +
                  0x8000);
-    pitch = func_02010844(&mFloorNormal, mAngle.y);
-    roll = func_02010844(&mFloorNormal, mAngle.y - 0x4000);
+    pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
+    roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - 0x4000);
     UpdateAngle(mAngle.x, pitch, 4, 0x1000);
     UpdateAngle(mAngle.z, roll, 4, 0x1000);
     return 1;
@@ -1081,7 +1081,7 @@ int daObjMarioCap_c::Taken() {
     case 1:
         if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
-            func_02013a88();
+            PlayerRegainCap();
             mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mTakenStep = 2;
         }
@@ -1366,9 +1366,9 @@ SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[3] = {
     &gMarioCapWFirstChangeAnimationFile,
 };
 SharedFilePtr *const sMarioCapModelFiles[3] = {
-    &data_ov002_0210da40,
-    &data_ov002_0210d9a0,
-    &data_ov002_0210d9c0,
+    &gMarioCapModelFile,
+    &gLuigiCapModelFile,
+    &gWarioCapModelFile,
 };
 SharedFilePtr *const sMarioCapEndingCapOffAnimationFiles[3] = {
     &gMarioCapEdMCapOffAnimationFile,

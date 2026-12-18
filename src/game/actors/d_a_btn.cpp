@@ -93,8 +93,8 @@ void func_ov079_02123d4c(Vector3 *out, daBtn_c *self);
 }
 
 int IsStarCollectedInCurLevel(int a);
-extern "C" void func_02011cfc(void);
-void func_02011d38(void);
+extern "C" void Sound_SetRange0(void);
+void Sound_SetRange3(void);
 void func_02012694(unsigned int a, const Vector3 *p);
 extern "C" {
 /* ---- arm9 / ov002 ---- */
@@ -107,7 +107,7 @@ extern void hold_d_a_btn(void *mc, void *kcl, void *mtx, int fix, s16 s, void *c
 
 /* ---- data ---- */
 extern unsigned int gNextActorUpdateMask;
-extern u8 data_0209d660;
+extern u8 gMsgBoxOpen;
 extern u8 gNumPlayers;
 extern u8 gCurrentStarId;
 extern signed char gCurrentSublevel;
@@ -493,19 +493,19 @@ void daBtn_c::UpdateWaiting() {
                 if (mPlayers[mNearestPlayer]->ShowMessage(*this, 0xa4, &pos, 0, 0) != 0) {
                     mSubState++;
                     Message::PrepareTalk();
-                    func_0201267c(0x133, &mCamSpacePos);
+                    PlayBank3SoundAt(0x133, &mCamSpacePos);
                 }
             }
             break;
         case 3:
-            if (data_0209d660 != 0) {
+            if (gMsgBoxOpen != 0) {
                 mSubState++;
             }
             break;
         case 4:
-            if (data_0209d660 == 0) {
+            if (gMsgBoxOpen == 0) {
                 Sound::LoadAndSetMusic_Layer3(0x2d);
-                func_02011d38();
+                Sound_SetRange3();
                 Message::EndTalk();
                 mSubState++;
             }
@@ -598,7 +598,7 @@ void daBtn_c::UpdateWalking() {
             mHorzSpeed = 0;
             if (mStepPlayed == 0) {
                 mStepPlayed = 1;
-                func_0201267c(0xc5, &mCamSpacePos);
+                PlayBank3SoundAt(0xc5, &mCamSpacePos);
             }
         } else {
             mStepPlayed = 0;
@@ -662,7 +662,7 @@ void daBtn_c::UpdateKingWalking() {
         dExtAnmModel_c *ma;
 
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_SetRange0();
         mState = 0;
         mPos.x = mSpawnPos.x;
         mPos.y = mSpawnPos.y;
@@ -720,7 +720,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         if (mStepPlayed != 0)
             return;
         mStepPlayed = 1;
-        func_0201267c(0xc5, &mCamSpacePos);
+        PlayBank3SoundAt(0xc5, &mCamSpacePos);
 
         if ((gNextActorUpdateMask & 0x800000) == 0) {
             v[1].x = mPos.x;
@@ -793,7 +793,7 @@ void daBtn_c::UpdateFallingOnFace() {
         mPitchSpeed = 0;
         mAngle.x = 0x4000;
         mState = 5;
-        func_0201267c(0xc6, &mCamSpacePos);
+        PlayBank3SoundAt(0xc6, &mCamSpacePos);
     }
     if (mIsKing) {
         mTipLift = mAngle.x * 0x15;
@@ -832,7 +832,7 @@ void daBtn_c::UpdateSlammingDown() {
     mMovingMeshCollider.SetStoodOnCallback(daBtn_c::StoodOnCallback);
     if (mIsKing != 0) {
         func_ov079_02123d4c(&a, this);
-        func_0200fa04(&a, 0);
+        SpawnBossLandingDust(&a, 0);
     } else {
         func_ov079_02123d4c(&b, this);
         LandingDustAt(b, false);
@@ -1146,7 +1146,7 @@ void daBtn_c::UpdateDefeated() {
                 if (mPounder->ShowMessage(*this, 0xa5, &pos, 0, 0) == 0)
                     return;
                 mSubState++;
-                func_0201267c(0x133, &mCamSpacePos);
+                PlayBank3SoundAt(0x133, &mCamSpacePos);
             }
             return;
         case 2:
@@ -1158,9 +1158,9 @@ void daBtn_c::UpdateDefeated() {
             mState = 9;
             starPos = mPos;
             starPos.y += 0x64000;
-            func_0201267c(0xc6, &mCamSpacePos);
+            PlayBank3SoundAt(0xc6, &mCamSpacePos);
             Sound::StopLoadedMusic_Layer3();
-            func_02011cfc();
+            Sound_SetRange0();
             func_ov079_02123d4c(&v, this);
             v.y += 0x50000;
             dp = v;
@@ -1174,7 +1174,7 @@ void daBtn_c::UpdateDefeated() {
             return;
         }
     } else {
-        func_0201267c(0xc6, &mCamSpacePos);
+        PlayBank3SoundAt(0xc6, &mCamSpacePos);
         func_ov079_02123d4c(&v2, this);
         v2.y += 0x28000;
         dp2 = v2;
@@ -1225,7 +1225,7 @@ void daBtn_c::UpdateKnockedOver() {
             mPitchSpeed = 0;
             mAngle.x = 0x4000;
             mState = 5;
-            func_0201267c(0xc6, &mCamSpacePos);
+            PlayBank3SoundAt(0xc6, &mCamSpacePos);
         }
         if (mIsKing) {
             mTipLift = mAngle.x * 0x15;

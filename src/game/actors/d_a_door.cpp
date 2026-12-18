@@ -166,7 +166,7 @@ struct Vector3_16;
 /* Defined below, called before their definitions. These four are the shared
    countdown helpers -- free functions, not members: d_a_ply_methods.cpp, daMugenBGM_c
    and d_a_star_gate.cpp call them too, and none takes the door. */
-extern "C" unsigned int func_0201277c(unsigned int a);
+extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a);
 void func_02012694(unsigned int a, const Vector3 *b);
 unsigned char NumStars(void);
 extern "C" void ChangeArea(int areaID);
@@ -207,7 +207,7 @@ extern signed char gNextSublevel;
 /* The music and sub-channel volumes, both in fx32 (0x7f000 = 127.0). */
 extern int gMusicVolume;
 extern int gSubVolume;
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gKoopaKeyModelFile;
 /* ov089's key-model file table: eight ModelFile pointers in that overlay's
@@ -347,18 +347,18 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                 pl->SetRealCharacter(ch);
                 if (data_ov100_02148704 != 0) {
                     pl->mHasNoCap = 1;
-                    func_0201277c(0x7e);
+                    Sound_PlayBank3_2D(0x7e);
                     mTimer = 64;
                     Sound::ChangeMusicVolume(0, 0x19666); /* 25.4 as fx32 */
                 } else {
-                    func_0201277c(0x7f);
+                    Sound_PlayBank3_2D(0x7f);
                 }
             } else {
                 mTimer = 64;
                 if (data_ov100_02148704 != 0)
-                    func_02012790(0xa1);
+                    Sound_PlayBank2_2D(0xa1);
                 else
-                    func_02012790(0xa2);
+                    Sound_PlayBank2_2D(0xa2);
                 Sound::ChangeMusicVolume(0, 0x19666);
             }
             func_02012694(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END,
@@ -823,7 +823,7 @@ daPly_c *daDoor_c::CalculateRelativePlayerPos() {
     Vector3 v;
     daPly_c *r5 = gPlayers[gLocalPlayerId];
     Vec3_Sub(&v, &r5->mPos, &mPos);
-    Vec3_RotateYAndTranslate(&mScale, &data_020a0ebc, (-mAngle.y), &v);
+    Vec3_RotateYAndTranslate(&mScale, &gZeroVector3, (-mAngle.y), &v);
     return r5;
 }
 

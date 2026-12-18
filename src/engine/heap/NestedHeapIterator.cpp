@@ -1,6 +1,6 @@
 //cpp
 /* arm9/NestedHeapIterator -- NitroSystem's foundation list and heap-common
- * code (NNS_FND_list.c, NNS_FND_heapcommon.c), .text 0x0204dcfc..0x0204e084.
+ * code (NNS_FND_list.c, NNS_FND_heapcommon.c).
  *
  * The bodies are pret/pokediamond's arm9/lib/libnns sources as written,
  * and every one reproduces the ROM. mwccarm emits a file's functions in
@@ -17,8 +17,8 @@
  *   NNSi_FndFinalizeHeap -- unlinks a heap from that list.
  *
  * The two files are folded into one translation unit here. heapcommon.c's
- * root list is this TU's .bss: sRootListInitialized (4) then sRootList (12)
- * at 0x020a4d34, which is the size order mwccarm emits. pret's
+ * root list is this TU's .bss: sRootListInitialized (4) then sRootList (12),
+ * which is the size order mwccarm emits. pret's
  * FindContainHeap, FindListContainHeap and SetFirstObject are static; here
  * they have external linkage, as the FS_Archive TU's static helpers do,
  * because dsd cannot record a local symbol in symbols.txt.

@@ -538,7 +538,7 @@ void daWanwan_c::RestrictToChain() {
 
 /* Landing one-shot. Sound 0x39 at camera-space position, then the dust. */
 void daWanwan_c::PlayLandingEffects() {
-    func_0201267c(0x39, &mCamSpacePos);
+    PlayBank3SoundAt(0x39, &mCamSpacePos);
     HugeLandingDust(true);
 }
 
@@ -655,7 +655,7 @@ void daWanwan_c::StateAttackInit() {
     int v;
 
     mVertAccel = 0;
-    func_0201267c(0x3a, &mCamSpacePos);
+    PlayBank3SoundAt(0x3a, &mCamSpacePos);
     SetChompAnim(this, gWanwanAttackAnimationFile);
     player = ClosestPlayer();
 
@@ -822,7 +822,7 @@ void daWanwan_c::StateEscapeDemoMain() {
 
 /* State 4 enter: sound 0x3a and a hard upward speed. */
 void daWanwan_c::StateBombDamageInit() {
-    func_0201267c(0x3a, &mCamSpacePos);
+    PlayBank3SoundAt(0x3a, &mCamSpacePos);
     mSpeed.y = 0x12c000;
     mVertAccel = 0;
 }

@@ -74,7 +74,7 @@ extern AnimFile sTrmpMarioSdownAnimFile;
 /* One declaration per symbol for the whole unit. The tuning words and pools
  * are defined at the bottom of this file. */
 /* .data / .rodata owned by other units */
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern const VecFx32 sTrmp2MarioScale = {0x2000, 0x2000, 0x2000};
 extern const VecFx32 sTrmp3DMarioScale = {0x2000, 0x2000, 0x2000};
 extern MgCamera *sMgSubCamera;
@@ -709,9 +709,9 @@ void dMgTrmpln2Mario_c::EnterHidden() {
     mPos.y = 0;
     mPos.x = 0;
     mPos.z = 0;
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
     mGravityStep = 0;
     mWallBumpTimer = 0;
     mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
@@ -741,8 +741,8 @@ int dMgTrmpln2Mario_c::Load() {
     if (sMgMainCamera != 0)
         Camera_ProjectToScreen16(sMgMainCamera, &mPos, mScreenPos);
     mGravityStep = 0;
-    mAnmModel.func_02016a14(0x73ff);
-    mAnmModel.func_02016a04(0x3e52);
+    mAnmModel.SetDiffuseColor(0x73ff);
+    mAnmModel.SetAmbientColor(0x3e52);
     EnterHidden();
     return ret;
 }
@@ -851,13 +851,13 @@ void Trmp2Mario_DrawAll(void) {
     v.x = 0;
     v.y = 0;
     v.z = -0xff8;
-    func_0203cd80(&v, -0x2000);
-    func_0203ccd4(&v, -0x3000);
+    Vec3_RotateX(&v, -0x2000);
+    Vec3_RotateY(&v, -0x3000);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
     w.x = 0;
     w.y = 0;
     w.z = -0xff8;
-    func_0203cd80(&w, -0x2000);
+    Vec3_RotateX(&w, -0x2000);
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -1057,7 +1057,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     if (u <= 0x90000 && u >= -0x90000)
         return;
 
-    func_02012718(0x1be, 0x100000);
+    PlayBank2AtScreenX(0x1be, 0x100000);
     ApproachLinear(sTrmpComboCount, 0x270f, 1);
     sTrmpMariosInPlay -= 1;
     sTrmpMariosOnLedges -= 1;
@@ -1082,9 +1082,9 @@ void dMgTrmpln3DMario_c::StateGoal() {
         mPos.y = p->y;
         mPos.z = p->z;
     }
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
 
     EnterOffstage();
 }
@@ -1119,9 +1119,9 @@ void dMgTrmpln3DMario_c::StateLand() {
 }
 
 void dMgTrmpln3DMario_c::EnterLand() {
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
     mAnmModel.SetAnim(sTrmpAnimHangUp, 0x40000000, 0x800, 0);
     Sound_PlayBank1Panned(0, 0x17, mPos.x);
     mState = &dMgTrmpln3DMario_c::StateLand;
@@ -1236,7 +1236,7 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        func_02012718(0x1b3, mPos.x + 0x80000);
+        PlayBank2AtScreenX(0x1b3, mPos.x + 0x80000);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1400,7 +1400,7 @@ void dMgTrmpln3DMario_c::StateBounce() {
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        func_02012718(0x1b3, mPos.x + 0x80000);
+        PlayBank2AtScreenX(0x1b3, mPos.x + 0x80000);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1795,9 +1795,9 @@ void dMgTrmpln3DMario_c::EnterOffstage() {
     mPos.y = sTrmpRowHeights[0];
     mPos.x = -0x90000;
     mPos.z = 0;
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
     mGravityStep = 0;
     mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
     mState = &dMgTrmpln3DMario_c::StateOffstage;
@@ -1825,8 +1825,8 @@ int dMgTrmpln3DMario_c::Load() {
     if (sMgMainCamera != 0)
         Camera_ProjectToScreen16(sMgMainCamera, &mPos, mScreenPos);
     mGravityStep = 0;
-    mAnmModel.func_02016a14(0x6bff);
-    mAnmModel.func_02016a04(0x21d);
+    mAnmModel.SetDiffuseColor(0x6bff);
+    mAnmModel.SetAmbientColor(0x21d);
     EnterOffstage();
     return ret;
 }
@@ -1897,14 +1897,14 @@ void Trmp3DMario_DrawAll(void) {
     v.x = 0;
     v.y = 0;
     v.z = -0xff8;
-    func_0203cd80(&v, 0x2000);
-    func_0203ccd4(&v, 0);
+    Vec3_RotateX(&v, 0x2000);
+    Vec3_RotateY(&v, 0);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
 
     w.x = 0;
     w.y = 0;
     w.z = -0xff8;
-    func_0203cd80(&w, -0x2000);
+    Vec3_RotateX(&w, -0x2000);
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
 
     {

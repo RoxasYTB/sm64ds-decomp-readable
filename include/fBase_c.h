@@ -4,10 +4,10 @@
 #include "types.h"
 
 /* The root of the actor hierarchy. Its code is one contiguous run in arm9,
- * 0x02043444..0x02043f4c, 25 functions. The chain is fBase_c -> dBase_c ->
+ * 25 functions. The chain is fBase_c -> dBase_c ->
  * dActor_c; dActor_c is NOT a direct child of this class.
  *
- * DO NOT REORDER THE VIRTUALS -- _ZTV7fBase_c (0x02099edc) is 18 slots and slot
+ * DO NOT REORDER THE VIRTUALS -- _ZTV7fBase_c is 18 slots and slot
  * index follows declaration order. Two that are easy to get wrong: the
  * destructor is at 16/17, NOT 0/1, and vtable+0x40 (which AfterCleanupResources
  * dispatches through) is that D1 destructor, not OnPendingDestroy at slot 12.
@@ -21,7 +21,7 @@
  *               operator new (size 0x50, discussed further down this file).
  *               The old 0x02043494 began at OnHeapCreated and excluded it.
  *   0x02043f4c  is the real end -- the byte after _ZN7fBase_cC2Ev, and the
- *               address of func_02043f4c, the next unrelated function.
+ *               address of FindNextByActorID, the next unrelated function.
  *   0x02043e04  was not a function boundary at all. It falls 0x18 bytes INSIDE
  *               the constructor (_ZN7fBase_cC2Ev, 0x02043dec, size 0x160), so
  *               the old end cut that function in half.
@@ -170,7 +170,7 @@ struct fBase_c {
          above this one), or null at the root.
        connectProc and the four packs: the callbacks of the process tree and
          the four process lists. Each is stored as a ProcessFunction constant
-         in .data (data_02099f60, f70, f50, f48, f68), so each keeps int ().
+         in .data (gConnectProcessFunction, f70, f50, f48, f68), so each keeps int ().
          Each pack runs Process with one do/before/after slot triple: create
          = slots 0-2, delete = 3-5, execute = 6-8, draw = 9-11.
        runCreate: create, then queue a process that is still being created.
@@ -216,7 +216,7 @@ struct fBase_c {
     static void *operator new(size_t);
     /* CW builds D0 (slot 17) as "run the destructor, then call operator delete".
        The inline class overload selects the actor heap at GAME_HEAP_PTR. The
-       global operator delete (arm9 0x0203cbcc) frees to Memory::defaultHeapPtr. The
+       global operator delete frees to Memory::defaultHeapPtr. The
        deleting destructor additionally calls the actor-heap deallocator.
        This inline overload reaches only fBase_c and dBase_c --
        CW inlines it from the class itself or its IMMEDIATE base -- which is why

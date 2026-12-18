@@ -878,7 +878,7 @@ src/game/dsmt/g3d/Camera_PlaceEyeOnOrbit.c:
     .text start:0x020bffb8 end:0x020c0078
 
 
-src/func_ov007_020c0078.cpp:
+src/Camera_LoadProjection.cpp:
     complete
     .text start:0x020c0078 end:0x020c0128
 

@@ -5,7 +5,7 @@
 #include "dBgW_Kc.h"
 #include "math/Matrix.h"
 
-/* The moving-mesh collider, vtable _ZTV10dBgW_KcMbg at 0x02099434.
+/* The moving-mesh collider, vtable _ZTV10dBgW_KcMbg.
  * Derives from dBgW_Kc (SetFile chains to dBgW_Kc::SetFile and
  * the fields start at exactly 0x50); dBgW_KcMbgSclY derives from
  * this in turn. Overrides every slot except BeforeClsn (slot 9) and

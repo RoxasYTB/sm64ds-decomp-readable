@@ -9,7 +9,7 @@
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py does not segment the arm9 `main` module, so the boundary comes from the cartridge's own layout.",
     ".TEXT: 0x0201577c..0x020171c8 is one unbroken run of the eleven dExt model and animation classes -- dExtAnmMaterial_c, dExtAnmTexSRT_c, dExtAnmTexPat_c, dExtFrameCtrl_c, dExtShadowModel_c, dExtCommonModel_c, dExtAnm2Model_c, dExtBlendAnmModel_c, dExtAnmModel_c, dExtSimpleModel_c (with the dExtModel_c root at its top) -- and the six _ZThn80_ destructor thunks. dClipper's C1 ends at 0x0201577c and dFdDummy_c (src/runtime/graphics/fader/d_fader.cpp, arm9/dFader_c) starts at 0x020171c8; nothing foreign sits between.",
-    ".DATA: the block 0x0208e738..0x0208e9e0, between _ZTV8dClipper and _ZTI8dFader_c, holds all eleven classes' _ZTI, _ZTS and _ZTV records interleaved with one another (the _ZTI run 0x0208e73c..0x0208e7ac covers ten classes in one stretch; the _ZTS strings and vtables alternate after it). It opens with data_0208e738, the textures-loaded flag dExtSimpleModel_c::AddToCommonModelDataArr reads. Eleven separate TUs would each have laid down their own records contiguously; one interleaved pool is one compiler output.",
+    ".DATA: the block 0x0208e738..0x0208e9e0, between _ZTV8dClipper and _ZTI8dFader_c, holds all eleven classes' _ZTI, _ZTS and _ZTV records interleaved with one another (the _ZTI run 0x0208e73c..0x0208e7ac covers ten classes in one stretch; the _ZTS strings and vtables alternate after it). It opens with gLoadTexturesOnRegister, the textures-loaded flag dExtSimpleModel_c::AddToCommonModelDataArr reads. Eleven separate TUs would each have laid down their own records contiguously; one interleaved pool is one compiler output.",
     "THUNKS: the _ZThn80_ pairs sit after every function, in the order dExtAnmModel_c, dExtBlendAnmModel_c, dExtAnm2Model_c. mwccarm emits ordinary .text in reverse source order and the generated thunks at the end in destructor source order; a ROM-descending single source reproduces both, which is what the emission-order check measures (115/115 in ROM order).",
     "EXCLUDED: dExtFrameCtrl_c::LoadFile (0x0201794c) and the two UpdateFileOffsets statics (0x020468a0 dExtAnmTexPat_c, 0x020469ac dExtFrameCtrl_c) are outside the run, behind foreign classes, and keep their own manifests."
   ],
@@ -32,7 +32,7 @@
   ],
   "data": [
     {
-      "symbol": "data_0208e738",
+      "symbol": "gLoadTexturesOnRegister",
       "address": "0x0208e738",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -716,14 +716,14 @@
       "ordinal": 47
     },
     {
-      "symbol": "_ZN15dExtAnm2Model_c13func_0201628cEi",
+      "symbol": "_ZN15dExtAnm2Model_c21ReleaseBoneToMainAnimEi",
       "address": "0x0201628c",
       "size": "0x00000018",
       "legacy_source": "src/engine/model/d_ext_anm2_model.cpp",
       "ordinal": 48
     },
     {
-      "symbol": "_ZN15dExtAnm2Model_c13func_020162a4Ei",
+      "symbol": "_ZN15dExtAnm2Model_c21PoseBoneFromOtherAnimEi",
       "address": "0x020162a4",
       "size": "0x00000020",
       "legacy_source": "src/engine/model/d_ext_anm2_model.cpp",
@@ -849,7 +849,7 @@
       "ordinal": 66
     },
     {
-      "symbol": "_ZN14dExtAnmModel_c13func_020167a4Ev",
+      "symbol": "_ZN14dExtAnmModel_c15UpdateBonesOnlyEv",
       "address": "0x020167a4",
       "size": "0x00000020",
       "legacy_source": "src/engine/model/d_ext_anm_model.cpp",
@@ -919,28 +919,28 @@
       "ordinal": 76
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_020169d8Eij",
+      "symbol": "_ZN17dExtSimpleModel_c24SetMaterialEmissionColorEij",
       "address": "0x020169d8",
       "size": "0x0000001c",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
       "ordinal": 77
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_020169f4Ei",
+      "symbol": "_ZN17dExtSimpleModel_c16SetEmissionColorEi",
       "address": "0x020169f4",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
       "ordinal": 78
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_02016a04Ei",
+      "symbol": "_ZN17dExtSimpleModel_c15SetAmbientColorEi",
       "address": "0x02016a04",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
       "ordinal": 79
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_02016a14Ei",
+      "symbol": "_ZN17dExtSimpleModel_c15SetDiffuseColorEi",
       "address": "0x02016a14",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
@@ -975,7 +975,7 @@
       "ordinal": 84
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_02016aacEii",
+      "symbol": "_ZN17dExtSimpleModel_c22SetMaterialPolygonIdAtEii",
       "address": "0x02016aac",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",

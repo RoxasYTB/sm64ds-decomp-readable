@@ -1,8 +1,8 @@
 //cpp
-/* Model4 -- VRAM upload for a BMD model, 0x020458e0..0x020468a0.
+/* Model4 -- VRAM upload for a BMD model.
  *
- * Not part of src/engine/model/d_ext_model.cpp: func_020458a8 sits between that TU
- * and this run. dExtAnmTexPat_c::UpdateFileOffsets begins at 0x020468a0.
+ * Not part of src/engine/model/d_ext_model.cpp: Matrix3x3_NormalizeRows sits between that TU
+ * and this run; dExtAnmTexPat_c::UpdateFileOffsets follows it.
  * The name is the tree's dExtSimpleModel_c class plus the numeric suffix already used
  * for a second translation unit (Juan 2026-10-11).
  *
@@ -109,7 +109,7 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
 }
 #undef REBASE
 
-extern "C" int func_02046590(const void *tbl, const char *name) {
+extern "C" int BMD_FindMaterial(const void *tbl, const char *name) {
     const BMD_File *t = (const BMD_File *)tbl;
     u32 count = t->numMaterials;
     u32 i = 0;
@@ -129,7 +129,7 @@ extern "C" int func_02046590(const void *tbl, const char *name) {
     return -1;
 }
 
-extern "C" int func_02046564(void *p) {
+extern "C" int BMD_GetTransformBufferSize(void *p) {
     BMD_File *s = (BMD_File *)p;
     int a = s->numBones;
     int b = s->numWeightedMatrices;
@@ -189,7 +189,7 @@ typedef struct Desc {
     int f30;
 } Desc;
 
-void RuntimeModel::func_020462d0(Desc *h, ElemA *arr) {
+void RuntimeModel::BuildFromBmd(Desc *h, ElemA *arr) {
     u32 i;
     ElemA *p;
     SrcB *s2;
@@ -265,12 +265,12 @@ void RuntimeModel::func_020462d0(Desc *h, ElemA *arr) {
     }
 }
 
-extern "C" int func_020462bc(void *p) {
+extern "C" int BMD_GetBlendBufferSize(void *p) {
     BMD_File *s = (BMD_File *)p;
     return (int)&((Matrix4x3 *)0)[s->numBones];
 }
 
-void func_020462b4(int *p, int v) {
+void Model_SetBlendBuffer(int *p, int v) {
     p[4] = v;
 }
 
@@ -287,7 +287,7 @@ void ModelComponents::SetPolygonMode(int mode) {
         SetMaterialPolygonMode(mode, i);
 }
 
-void ModelComponents::func_02046208(unsigned int value, int index) {
+void ModelComponents::SetMaterialAlpha(unsigned int value, int index) {
     BMD_Material *e = &materials[index];
     e->flags &= ~0x1f0000;
     e->flags |= value << 16;
@@ -297,7 +297,7 @@ void ModelComponents::SetAlpha(unsigned int alpha) {
     int i;
     int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02046208(alpha, i);
+        SetMaterialAlpha(alpha, i);
 }
 
 /* The two passes dExtShadowModel_c::RenderAll draws each shadow volume with.
@@ -383,7 +383,7 @@ void ModelComponents::SetEmission(unsigned int color) {
         SetMaterialEmission(color, i);
 }
 
-void ModelComponents::func_02045e44(unsigned int value, int index) {
+void ModelComponents::SetMaterialTexCoordGen(unsigned int value, int index) {
     struct Element { char pad[0x1c]; unsigned int flags; char pad2[0x30 - 0x1c - 4]; };
     struct Obj { void *pad0; struct Element *arr; };
     struct Obj *obj = (struct Obj *)this;
@@ -393,13 +393,13 @@ void ModelComponents::func_02045e44(unsigned int value, int index) {
     *flags |= value << 30;
 }
 
-extern "C" void func_02045e2c(int obj, int i, BCA_File *a, short b) {
+extern "C" void ModelComponents_SetBoneAnimation(int obj, int i, BCA_File *a, short b) {
     ModelBone *e = &((ModelComponents *)obj)->bones[i];
     e->anim = a;
     e->animFrame = b;
 }
 
-void func_02045d9c(void) {
+void InitialiseRenderState(void) {
     OS_EnableDTCM();
     G3X_AlphaTest(true, 0);
     G3X_AlphaBlend(true);
@@ -424,19 +424,19 @@ extern "C" void InitialiseVramGlobals(void) {
     sVramPalStart = 0;
 }
 
-extern "C" int func_02045d10(void) {
+extern "C" int Vram_GetTex4x4TexelDataStart(void) {
     return sVramTex4x4TexelDataStart;
 }
 
-int func_02045d00(void) {
+int Vram_GetTexEnd(void) {
     return sVramTexEnd;
 }
 
-extern "C" int func_02045cf0(void) {
+extern "C" int Vram_GetPaletteStart(void) {
     return sVramPalStart;
 }
 
-extern "C" int func_02045ce0(void) {
+extern "C" int Vram_GetPaletteEnd(void) {
     return sVramPalEnd;
 }
 
@@ -481,8 +481,7 @@ u32 dExtSimpleModel_c::LoadCompressedTextureToVram(char *src, u32 size, char *ds
     return vramOffset;
 }
 
-// 0x02045ad8 (0x80)
-u32 func_02045ad8(const void *src, u32 size) {
+u32 Vram_AllocPalette(const void *src, u32 size) {
     u32 slot;
     u32 end;
 
@@ -502,8 +501,7 @@ u32 func_02045ad8(const void *src, u32 size) {
     return slot;
 }
 
-// 0x02045a50 (0x88)
-u32 func_02045a50(const void *src, u32 size) {
+u32 Vram_AllocPaletteFromEnd(const void *src, u32 size) {
     u32 slot;
     u32 end;
 
@@ -522,7 +520,6 @@ u32 func_02045a50(const void *src, u32 size) {
     return sVramPalEnd;
 }
 
-// 0x020458e0 (0x170)
 void dExtSimpleModel_c::LoadTexAndPal(BMD_File &file) {
     u32 i;
     u32 ret;

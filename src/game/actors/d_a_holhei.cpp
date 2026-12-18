@@ -334,9 +334,9 @@ int daHolhei_c::St_TurnHome_Main() {
 
 /* Pick a random facing and a random time on the walk animation. */
 int daHolhei_c::St_Walk_Init() {
-    mTargetAngY = (short)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
+    mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 0x64);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 0x64);
     mModel.speed = 0x1000;
     mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
     return 1;
@@ -588,8 +588,8 @@ int daHolhei_c::St_Lift_Main() {
 int daHolhei_c::St_LiftLoop_Init() {
     mModel.SetAnim((BCA_File *)(gHoruheiLiftLoopAnimationFile.filePtr), 0, 0x1000, 0);
     mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x1f) + 0x14);
-    mTargetAngY = (short)(((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 0x14);
+    mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     return 1;
 }
 
@@ -682,7 +682,7 @@ int daHolhei_c::ClassifyObstruction() {
     if (mMeshClsn.IsOnGround()) {
         dBgPi *floor = mMeshClsn.GetFloorResult();
         floor->surface.CopyNormalTo(v);
-        slope = func_02010844(&v, mAngle.y);
+        slope = GetPitchAlongHeading(&v, mAngle.y);
     }
     if (mMeshClsn.IsOnWall())
         return 1;

@@ -45,7 +45,7 @@ extern u8 gGameMode;
 extern dCamera_c *gCamera;
 extern void *gUnusedType13Objs;
 extern daPly_c *gPlayers[];
-extern u8 data_0209fc5c[];
+extern u8 gSessionSlotPresent[];
 extern unsigned int gStarCameraSettings;
 extern u8 gPlayerCharacters[];
 
@@ -525,7 +525,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
             (daPly_c *)dActor_c::Spawn(sObjToActorIdTable[entry->raw], spawnParam, pos,
                                        (const Vector3_16 *)&entry->rot, param & 7, -1);
 
-        if (data_0209fc5c[playerIndex] == 0)
+        if (gSessionSlotPresent[playerIndex] == 0)
             gPlayers[playerIndex] = 0;
         else
             gPlayers[playerIndex] = player;

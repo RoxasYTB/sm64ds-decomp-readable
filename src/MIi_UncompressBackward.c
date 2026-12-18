@@ -1,6 +1,6 @@
 // HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only runtime primitive).
 //
-// MIi_UncompressBackward at 0x020048d8 -- NitroSDK crt0. Decompresses an LZ-packed image
+// MIi_UncompressBackward -- NitroSDK crt0. Decompresses an LZ-packed image
 // in place, back to front: r0 is the end of the packed data, the two words below it give
 // the packed size (low 24 bits), the header length (top byte) and how far the output
 // grows past r0. A flag byte selects, bit by bit from the top, a literal byte or a

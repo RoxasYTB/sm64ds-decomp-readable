@@ -16,7 +16,7 @@
  *
  * What stays: gHatenaSwitchStaticClps / 0210d774 are CLPS blocks this TU does
  *   not own.
- * What stays: gSaveBlock / data_0209d684 / data_0209d660 are arm9
+ * What stays: gSaveBlock / gMsgChoiceResult / gMsgBoxOpen are arm9
  *   scratch/save globals.
  */
 
@@ -73,8 +73,8 @@ extern ClsnFile gHatenaSwitchStartCollisionFile;
 extern ClsnFile gHatenaSwitchEndCollisionFile;
 extern CLPS_Block gHatenaSwitchStaticClps;
 extern CLPS_Block gHatenaSwitchMovingClps;
-extern u8 data_0209d684;
-extern u8 data_0209d660;
+extern u8 gMsgChoiceResult;
+extern u8 gMsgBoxOpen;
 
 /*
  * Every instruction the cartridge has here falls out of the one `new`.
@@ -163,15 +163,15 @@ s32 daObjHatenaSwitch_c::Behavior() {
             case 1:
                 break;
             default:
-                if (data_0209d684 == 1) {
+                if (gMsgChoiceResult == 1) {
                     Message::DisplaySaving(0x295);
-                } else if (data_0209d684 == 2) {
+                } else if (gMsgChoiceResult == 2) {
                     if (player->HasFinishedTalking() != 0) {
                         Message::EndTalk();
                         mTalkingPlayer = 0;
                         mTalking = 0;
                     }
-                } else if (data_0209d660 == 0) {
+                } else if (gMsgBoxOpen == 0) {
                     if (player->HasFinishedTalking() != 0) {
                         Message::EndTalk();
                         mTalkingPlayer = 0;

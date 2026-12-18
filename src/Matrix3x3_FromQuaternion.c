@@ -1,7 +1,7 @@
 #include "nitro/fx/fx.h"
 #include "math/Matrix.h"
 #include "math/Quaternion.h"
-/* Matrix3x3_FromQuaternion @ 0x020301e8 (arm9, size 0x268)
+/* Matrix3x3_FromQuaternion
  * Builds a 3x3 fx32 rotation matrix from quaternion {x,y,z,w}.
  */
 

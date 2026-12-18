@@ -124,21 +124,21 @@
       "ordinal": 13
     },
     {
-      "symbol": "func_02035638",
+      "symbol": "dBgCh_Actr_IsOnCeiling",
       "address": "0x02035638",
       "size": "0x0000000c",
       "legacy_source": "src/func_02035638.c",
       "ordinal": 14
     },
     {
-      "symbol": "_Z13func_02035644Pii",
+      "symbol": "_Z37dBgCh_Actr_SetWallRejectionHalfExtentPii",
       "address": "0x02035644",
       "size": "0x00000008",
       "legacy_source": "src/func_02035644.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_0203564c",
+      "symbol": "dBgCh_Actr_GetUnderResult",
       "address": "0x0203564c",
       "size": "0x00000010",
       "legacy_source": "src/func_0203564c.c",
@@ -285,7 +285,7 @@
       "ordinal": 36
     },
     {
-      "symbol": "_Z13func_02035798P10dBgCh_Actri",
+      "symbol": "_Z24dBgCh_Actr_SetMaxNormalYP10dBgCh_Actri",
       "address": "0x02035798",
       "size": "0x00000008",
       "legacy_source": "src/func_02035798.c",
@@ -334,14 +334,14 @@
       "ordinal": 43
     },
     {
-      "symbol": "_Z13func_02035860P10dBgCh_ActrPK7Vector3",
+      "symbol": "_Z22dBgCh_Actr_SetActorPosP10dBgCh_ActrPK7Vector3",
       "address": "0x02035860",
       "size": "0x0000003c",
       "legacy_source": "src/func_02035860.c",
       "ordinal": 44
     },
     {
-      "symbol": "_ZN10dBgCh_Actr12Unk_0203589cEv",
+      "symbol": "_ZN10dBgCh_Actr16ResetSphereQueryEv",
       "address": "0x0203589c",
       "size": "0x00000010",
       "legacy_source": "src/_ZN10dBgCh_Actr12Unk_0203589cEv.cpp",
@@ -397,14 +397,14 @@
       "ordinal": 52
     },
     {
-      "symbol": "_ZN10dBgCh_Actr13func_020371fcEv",
+      "symbol": "_ZN10dBgCh_Actr21SnapToGroundOnLandingEv",
       "address": "0x020371fc",
       "size": "0x0000011c",
       "legacy_source": "src/func_020371fc.cpp",
       "ordinal": 53
     },
     {
-      "symbol": "_Z13func_02037318P10dBgCh_Actr",
+      "symbol": "_Z28dBgCh_Actr_LatchGroundNormalP10dBgCh_Actr",
       "address": "0x02037318",
       "size": "0x00000070",
       "legacy_source": "src/func_02037318.c",

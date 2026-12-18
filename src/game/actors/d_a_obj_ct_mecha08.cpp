@@ -16,7 +16,7 @@
  */
 
 // Notes: the sCtMecha08LiftMotions motion table, gClockTowerSetting clock byte,
-// data_0209e650 RNG, and the ov035 CLPS block stay linker-named.
+// gActorRng RNG, and the ov035 CLPS block stay linker-named.
 // g_profile_CT_MECHA08A/B live outside this TU.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -132,7 +132,7 @@ int daObjCtMecha08_c::Behavior() {
                 d = mMoveDir;
                 mSpeed.y = sCtMecha08LiftMotions[setting][d].vertSpeed;
                 if (gClockTowerSetting == CLOCK_SETTING_RANDOM) {
-                    u32 rnd = RandomIntInternal(&data_0209e650.value);
+                    u32 rnd = RandomIntInternal(&gActorRng.value);
                     mMoveTimer = (u16)((rnd % 6) * 20 + 10);
                 }
             }

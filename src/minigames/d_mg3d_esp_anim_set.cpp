@@ -77,7 +77,7 @@ extern ModelFileA gEspHamonModelFile;
 
 extern ModelFileA gEspIrieModelFile;
 
-int func_020179b4(SharedFilePtr *r0, dExtModel_c *r1, int r2);
+int SetModelFileOf(SharedFilePtr *r0, dExtModel_c *r1, int r2);
 extern "C" {
 void Mg_SetNextBanner(int);
 }
@@ -231,7 +231,7 @@ void dMg3DEspModel_c::Render()
     if (mState == &dMg3DEspModel_c::Idle)
         return;
 
-    mAnmModel.data.func_02046208(mPolygonID, 0);
+    mAnmModel.data.SetMaterialAlpha(mPolygonID, 0);
 
     mTextureSequence.currFrame = (unsigned)((mTextureFrame) << 0x11) >> 4;
     mTextureSequence.Update(mAnmModel.data);
@@ -337,7 +337,7 @@ void dMg3DEspModel_c::Reset()
 
 int dMg3DEspModel_c::InitResources()
 {
-    if (gEspCardModelFile.func_020179b4(&mAnmModel, 1) == 0)
+    if (gEspCardModelFile.SetModelFileOf(&mAnmModel, 1) == 0)
         return 0;
     dExtAnmTexPat_c::LoadFile(gEspCardTexSeqFile);
     dExtFrameCtrl_c::LoadFile(gEspCardStartAnimFile);
@@ -1064,7 +1064,7 @@ void dScMg3DEsp_c::Results() {
                 }
                 Sound::PlayBank2_2D(sEsp3DResultSfx[idx]);
             } else {
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
         }
         if ((s16)mTimer > 0)
@@ -1241,7 +1241,7 @@ s32 dScMg3DEsp_c::InitResources()
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
 
-    if (gEspIrieModelFile.func_020179b4(&mModel1, 1) == 0)
+    if (gEspIrieModelFile.SetModelFileOf(&mModel1, 1) == 0)
         return 0;
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gEspIrieModelFile.filePtr, sEsp3DTextureAnim);
@@ -1250,7 +1250,7 @@ s32 dScMg3DEsp_c::InitResources()
     if (mEspModel.InitResources() == 0)
         return 0;
 
-    if (gIrieBackModelFile.func_020179b4(&mModel2, 1) == 0)
+    if (gIrieBackModelFile.SetModelFileOf(&mModel2, 1) == 0)
         return 0;
 
     identity = sEsp3DIdentityMtx;

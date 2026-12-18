@@ -24,7 +24,7 @@
 
 extern "C" {
 /* local extern: no header in include/ declares it. */
-extern dBgCh_Lin data_020a0d0c; /* the scratch line, in collider space */
+extern dBgCh_Lin gKcMbgScratchLine; /* the scratch line, in collider space */
 }
 
 dBgW_KcMbgSclY::dBgW_KcMbgSclY() {}
@@ -184,18 +184,18 @@ int dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin &ray) {
     ToColliderSpace(&ray.lineEnd, &end);
 
     u8 hadClsn = ray.hasClsn;
-    data_020a0d0c.SetObjAndLine(start, end, 0);
+    gKcMbgScratchLine.SetObjAndLine(start, end, 0);
     if (hadClsn != 0)
-        data_020a0d0c.hasClsn = 1;
-    (dBgCh &)data_020a0d0c = ray;
+        gKcMbgScratchLine.hasClsn = 1;
+    (dBgCh &)gKcMbgScratchLine = ray;
 
-    int hit = dBgW_Kc::DetectClsn(data_020a0d0c);
+    int hit = dBgW_Kc::DetectClsn(gKcMbgScratchLine);
     if (hit != 0) {
-        fx32 dist = data_020a0d0c.clsnDist;
-        ToWorldSpace(&data_020a0d0c.lineEnd, &worldPos);
+        fx32 dist = gKcMbgScratchLine.clsnDist;
+        ToWorldSpace(&gKcMbgScratchLine.lineEnd, &worldPos);
         ray.SetClsnPos(worldPos);
         ray.clsnDist = dist;
-        (dBgPi &)ray = data_020a0d0c;
+        (dBgPi &)ray = gKcMbgScratchLine;
         ray.hasClsn = 1;
     }
     return hit;

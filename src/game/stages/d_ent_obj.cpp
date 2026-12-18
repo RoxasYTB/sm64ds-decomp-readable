@@ -88,8 +88,8 @@ int Math_Function_0203b14c(int *p, int target, int a, int b, int c);
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern short data_02082614[];
-extern u8 data_0209fc5c[];
-extern signed char data_0209fc64[];
+extern u8 gSessionSlotPresent[];
+extern signed char gSessionSlotRank[];
 
 /* The model, animation and texture-sequence handles; the loaded file sits
    at .filePtr. */
@@ -139,7 +139,7 @@ extern const int sVsPlayerExitX[16] = {0,       1843200, 1843200, 1843200, -2048
                                        1843200, 1843200, -368640, 0,       368640,  1843200,
                                        -491520, -163840, 163840,  491520};
 }
-unsigned int func_02012174(unsigned int a, unsigned int b);
+unsigned int PlayCharVoice2D(unsigned int a, unsigned int b);
 
 /* A pointer-to-member row: the two per-figure state tables are arrays of
  * these. __sinit_ov075_0211b5e0 fills them, which fixes each index:
@@ -190,7 +190,7 @@ void UnknownVsPlayer::AnimFastGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 4, the slow gait: the mirror of state 5, switching up to
@@ -207,7 +207,7 @@ void UnknownVsPlayer::AnimSlowGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 3: once the current animation finishes, switch to the
@@ -236,7 +236,7 @@ void UnknownVsPlayer::AnimWalkSounds() {
             return;
     }
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 void UnknownVsPlayer::AnimNone() {}
@@ -268,11 +268,11 @@ void UnknownVsPlayer::MoveWaitForPoseSound() {
         mInAir = 1;
         return;
     }
-    func_02012174(mPlayerNo, 0x1c);
+    PlayCharVoice2D(mPlayerNo, 0x1c);
     mMoveState = MOVE_IDLE;
 }
 
-/* Movement state 7: pick the pose. Characters flagged in data_0209b2f0 take
+/* Movement state 7: pick the pose. Characters flagged in gVsRoundWinners take
  * the one fixed animation and go to state 8; the rest draw two bits at a
  * time from a shared random pattern (refilled from sPosePatterns when
  * it runs out) and go to state 9. The texture sequence starts at a
@@ -281,9 +281,9 @@ void UnknownVsPlayer::MoveChoosePose() {
     BTP_File *textureFile;
     if (sPosePattern < 0) {
         sPosePattern =
-            sPosePatterns[((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) % 6];
+            sPosePatterns[((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 6];
     }
-    if (data_0209b2f0[mPlayerNo] != 0) {
+    if (gVsRoundWinners[mPlayerNo] != 0) {
         mModel.SetAnim(*(BCA_File *)sEntObjYVsWinWaitAnim.filePtr, 0, 0, 0x1000, 0);
         textureFile = (BTP_File *)sEntObjYTxWaitTexSeq.filePtr;
         mMoveState = MOVE_WAIT_FOR_POSE_SOUND;
@@ -296,7 +296,7 @@ void UnknownVsPlayer::MoveChoosePose() {
     dExtAnmTexPat_c::Prepare(*(BMD_File *)sEntObjYoshiHeadModel.filePtr, *textureFile);
     mTextureSequence.SetFile(*textureFile, 0, 0x1000, 0);
     {
-        unsigned int randomValue = RandomIntInternal(&data_0209e650.value);
+        unsigned int randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
         mTextureSequence.currFrame = (u16)((randomValue >> 16) % frameCount) << 12;
     }
@@ -339,7 +339,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
         if (mFellOff == 0) {
             mFellOff = 1;
             mFellOffThisFrame = 1;
-            func_02012790(0x121);
+            Sound_PlayBank2_2D(0x121);
         }
     }
 
@@ -415,7 +415,7 @@ int UnknownVsPlayer::IsAtExit() {
  * (movement state 2). */
 void UnknownVsPlayer::GoToExit(int exitX) {
     mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, 8, 0x40000000, 0x1000, 0);
-    mWaitTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) + 30) & 15;
+    mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + 30) & 15;
     mExitPos.x = exitX;
     mExitPos.y = 0;
     mExitPos.z = -0x3e8000;
@@ -510,9 +510,9 @@ void UnknownVsPlayer::Render() {
     BMD_File *file;
     BMD_Material *mat;
 
-    mModel.func_020167a4();
+    mModel.UpdateBonesOnly();
     RestoreBoneTranslations();
-    mModel.data.func_0204531c(mModel.blendWeight);
+    mModel.data.BlendBones(mModel.blendWeight);
 
     {
         ModelComponents *components = &mModel.data;
@@ -586,7 +586,7 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
     mTextureSequence.SetFile(*textureFile, 0, 0x1000, 0);
 
     {
-        unsigned randomValue = RandomIntInternal(&data_0209e650.value);
+        unsigned randomValue = RandomIntInternal(&gActorRng.value);
         int frameCount = mModel.GetFrameCount();
         mTextureSequence.currFrame = (((randomValue >> 16) % (unsigned)frameCount) << 16) >> 4;
     }
@@ -610,7 +610,7 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
  * camera follows: player 2, else 1, else 3, else 0. */
 void dEntObj_c::SendPlayersToExits() {
     int i;
-    unsigned char *present = data_0209fc5c;
+    unsigned char *present = gSessionSlotPresent;
     UnknownVsPlayer *player = mPlayers;
     for (i = 0; i < 4; i++) {
         if (*present != 0) {
@@ -621,11 +621,11 @@ void dEntObj_c::SendPlayersToExits() {
         player++;
     }
 
-    if (data_0209fc5c[2] != 0)
+    if (gSessionSlotPresent[2] != 0)
         mFocusedPlayer = 2;
-    else if (data_0209fc5c[1] != 0)
+    else if (gSessionSlotPresent[1] != 0)
         mFocusedPlayer = 1;
-    else if (data_0209fc5c[3] != 0)
+    else if (gSessionSlotPresent[3] != 0)
         mFocusedPlayer = 3;
     else
         mFocusedPlayer = 0;
@@ -675,12 +675,12 @@ void dEntObj_c::WalkPlayersToSlots() {
         player->WalkToSlot(GetStandingX(i));
         player++;
     }
-    playerCount = data_0209fc50;
+    playerCount = gSessionPlayerCount;
     previousCount = mPlayerCount;
     if (previousCount > playerCount)
-        func_02012790(0x12a);
+        Sound_PlayBank2_2D(0x12a);
     else if (previousCount < playerCount)
-        func_02012790(0x129);
+        Sound_PlayBank2_2D(0x129);
     mPlayerCount = playerCount;
 }
 
@@ -703,13 +703,13 @@ void dEntObj_c::SetMarkerPosition(int playerNo) {
  * count. The column-map byte is widened unsigned, unlike the standing table
  * lookup below, and the negative check never fires. */
 int dEntObj_c::GetExitX(int playerNo) {
-    unsigned int count = data_0209fc50;
+    unsigned int count = gSessionPlayerCount;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = (unsigned char)data_0209fc64[playerNo];
+        playerNo = (unsigned char)gSessionSlotRank[playerNo];
         if (playerNo < 0)
             playerNo = 3;
     }
@@ -720,13 +720,13 @@ int dEntObj_c::GetExitX(int playerNo) {
 /* The standing x for player slot playerNo, laid out the same way as the
  * exit table above. Here the signed column-map value -1 selects column 3. */
 int dEntObj_c::GetStandingX(int playerNo) {
-    u32 count = data_0209fc50;
+    u32 count = gSessionPlayerCount;
     int row;
     if (count <= 1) {
         row = 0;
     } else {
         row = count - 1;
-        playerNo = data_0209fc64[playerNo];
+        playerNo = gSessionSlotRank[playerNo];
         if (playerNo < 0)
             playerNo = 3;
     }
@@ -816,7 +816,7 @@ int dEntObj_c::Behavior() {
                 position.z = playerPosition->z;
                 mMesh.TouchAt(&position);
             }
-            if (data_0209fc5c[i]) {
+            if (gSessionSlotPresent[i]) {
                 if (player->IsAtExit() == 0)
                     allAtExit = 0;
             }
@@ -824,7 +824,7 @@ int dEntObj_c::Behavior() {
 
         if (mState == STATE_WAIT_FOR_EXIT && allAtExit != 0) {
             for (int j = 0; j < 4; j++) {
-                if (data_0209fc5c[j])
+                if (gSessionSlotPresent[j])
                     mPlayers[j].StartRunOffStage();
             }
             mState = STATE_RUN_OFF_STAGE;
@@ -886,7 +886,7 @@ int dEntObj_c::InitResources() {
 
     mModel.SetFile((BMD_File *)sE3StartMapR00Model.filePtr, 1, -1);
 
-    func_0203c178(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
+    MTX_Scale43_Veneer(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
     /* 0x888 is +0x1c inside the dExtSimpleModel_c at 0x86c -- its mat4x3. The cartridge's own
        ~dEntObj_c proves the extent; see tools/dtor_members.py. */
     mModel.mat4x3 = gScratchMtx;
@@ -930,7 +930,7 @@ int dEntObj_c::InitResources() {
     mSuspended = 0;
     mState = STATE_IDLE;
     mFocusedPlayer = 0;
-    mPlayerCount = data_0209fc50;
+    mPlayerCount = gSessionPlayerCount;
     if (mPlayerCount < 1)
         mPlayerCount = 1;
 

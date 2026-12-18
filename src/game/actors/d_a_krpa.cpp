@@ -295,7 +295,7 @@ int daKrpa_c::ExecuteSpit() {
         firePos.z = z;
         firePos.y = y;
         dActor_c::Spawn(0x10f, 0, firePos, &this->mAngle, this->mAreaId, -1);
-        func_0201267c(0x105, &this->mCamSpacePos);
+        PlayBank3SoundAt(0x105, &this->mCamSpacePos);
     }
     if (this->mFrameController.cursor == this->mFrameController.count)
         this->ChangeState(0);

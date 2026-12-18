@@ -13,7 +13,7 @@
  * sizeof(dExtSimpleModel_c), and the ROM's _ZThn80_ thunks (80 decimal = 0x50) adjust
  * this from the dExtFrameCtrl_c view back to the object start.
  *
- * Primary vtable _ZTV14dExtAnmModel_c at 0x0208e980:
+ * Primary vtable _ZTV14dExtAnmModel_c:
  *
  *   slot 0  0x0201691c  ~dExtAnmModel_c (D1)
  *   slot 1  0x020168d8  ~dExtAnmModel_c (D0)
@@ -86,7 +86,7 @@ struct dExtAnmModel_c : dExtSimpleModel_c, dExtFrameCtrl_c {
     dExtAnmModel_c();
     void SetAnim(BCA_File *animFile, int flags, fx32 speed, u16 startFrame);
     void Copy(const dExtAnmModel_c &src, char *newFile);
-    void func_020167a4();
+    void UpdateBonesOnly();
 };
 
 typedef char dExtAnmModel_c_size_must_be_0x64[sizeof(dExtAnmModel_c) == 0x64 ? 1 : -1];

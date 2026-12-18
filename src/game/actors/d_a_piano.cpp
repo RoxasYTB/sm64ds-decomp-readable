@@ -13,7 +13,7 @@
  * - Vec3_Sub stays a local extern: no shared header declares it.
  * - The CLPS payload and external g_profile_PIANO are not reconstructed
  *   here.
- * - func_0201267c is an enrolled Sound.cpp forwarder to Sound::Play;
+ * - PlayBank3SoundAt is an enrolled Sound.cpp forwarder to Sound::Play;
  *   this TU retains its existing free-function call.
  */
 #include "CLPS.h"
@@ -254,7 +254,7 @@ void daPiano_c::StateAttack() {
     }
 
     if ((u16)(this->mAnmModel.currFrame >> 12) == 0)
-        func_0201267c(0x106, &this->mCamSpacePos);
+        PlayBank3SoundAt(0x106, &this->mCamSpacePos);
 
     target = this->mTarget;
     if (target != 0) {

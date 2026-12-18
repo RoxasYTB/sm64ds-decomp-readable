@@ -43,8 +43,8 @@ extern "C" {
 void G3_LoadMtx43(void *);
 }
 /* local extern: the BMD texture and palette VRAM loaders. */
-unsigned int func_02045ad8(const void *, unsigned int);
-unsigned int func_02045a50(const void *, unsigned int);
+unsigned int Vram_AllocPalette(const void *, unsigned int);
+unsigned int Vram_AllocPaletteFromEnd(const void *, unsigned int);
 /* local extern: the camera matrix, declared per consumer (d_ext_model.cpp,
    d_ent_obj.cpp). */
 extern Matrix4x3 gViewMtx;
@@ -107,9 +107,9 @@ int EntryMesh::LoadTexture(BMD_File *file) {
         dExtSimpleModel_c::LoadCompressedTextureToVram(tex->data, tex->size, tex->data + tex->size);
     sz = pal->size;
     if (sz <= 8)
-        mMaterial.pltAddr = func_02045ad8(pal->data, sz);
+        mMaterial.pltAddr = Vram_AllocPalette(pal->data, sz);
     else
-        mMaterial.pltAddr = func_02045a50(pal->data, sz);
+        mMaterial.pltAddr = Vram_AllocPaletteFromEnd(pal->data, sz);
     /* d is the first BMD_Material. */
     mMaterial.difAmb = ((BMDMaterialColors *)d)->difAmb;
     mMaterial.speEmi = ((BMDMaterialColors *)d)->speEmi;
@@ -371,7 +371,7 @@ int EntryMesh::Init(const Vector3 *pos, int angleY) {
     mGridDim[1] = 20;
     mNumVertices = mGridDim[0] * mGridDim[1];
     mVertices = (EntryMeshVertex *)::operator new[](mNumVertices * sizeof(EntryMeshVertex));
-    LoadTexture((BMD_File *)EntryMeshTextureFile.func_0201787c());
+    LoadTexture((BMD_File *)EntryMeshTextureFile.LoadBmdRebased());
     EntryMeshTextureFile.Release();
     mState = EntryMeshHandlers;
     (this->*(*mState))();

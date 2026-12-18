@@ -34,56 +34,56 @@
   ],
   "data": [
     {
-      "symbol": "data_02092808",
+      "symbol": "sVsDecimalPlaceValues",
       "address": "0x02092808",
       "size": "0x8",
       "evidence": "Place values the VS decimal printer divides by.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_02092810",
+      "symbol": "sVsStarGlyphPairs",
       "address": "0x02092810",
       "size": "0x8",
       "evidence": "Star-glyph pairs AddCharPairVS emits.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_02092818",
+      "symbol": "gVsPlayerNameGlyphs",
       "address": "0x02092818",
       "size": "0xc",
       "evidence": "Twelve-byte fill row the VS text path indexes.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_02092824",
+      "symbol": "sVsDigitGlyphs",
       "address": "0x02092824",
       "size": "0xc",
       "evidence": "Decimal digit characters, ten digits and two pad bytes.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_02092830",
+      "symbol": "MSG_GEN_TEXT_FUNCS_VS",
       "address": "0x02092830",
       "size": "0xc",
       "evidence": "Three VS text-code handlers.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209283c",
+      "symbol": "sVsGlyphRowLowMasks",
       "address": "0x0209283c",
       "size": "0x20",
       "evidence": "Growing low-nibble masks.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209285c",
+      "symbol": "sVsTextColorMasks",
       "address": "0x0209285c",
       "size": "0x20",
       "evidence": "Odd-nibble stripe masks.",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209287c",
+      "symbol": "sVsGlyphRowHighMasks",
       "address": "0x0209287c",
       "size": "0x20",
       "evidence": "Complementary masks, high bits set.",
@@ -92,329 +92,329 @@
   ],
   "bss": [
     {
-      "symbol": "data_0209fc6c",
+      "symbol": "gVsMsgBoxLeft",
       "address": "0x0209fc6c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc70",
+      "symbol": "gVsMsgScrollStep",
       "address": "0x0209fc70",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc74",
+      "symbol": "gVsMsgBoxWinTop",
       "address": "0x0209fc74",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc78",
+      "symbol": "gVsMsgLineTiles",
       "address": "0x0209fc78",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc7c",
+      "symbol": "gVsMsgLineIndent",
       "address": "0x0209fc7c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc80",
+      "symbol": "gVsMsgChoiceLine",
       "address": "0x0209fc80",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc84",
+      "symbol": "gVsNamePlayerSlot",
       "address": "0x0209fc84",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc88",
+      "symbol": "gVsMsgLineWidth",
       "address": "0x0209fc88",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc8c",
+      "symbol": "gVsMsgBoxWinLeft",
       "address": "0x0209fc8c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc90",
+      "symbol": "gVsMsgAppendToLine",
       "address": "0x0209fc90",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc94",
+      "symbol": "gVsMsgDrawOnSubBg0",
       "address": "0x0209fc94",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc98",
+      "symbol": "gVsMsgChoiceResult",
       "address": "0x0209fc98",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fc9c",
+      "symbol": "gVsMsgBoxOpen",
       "address": "0x0209fc9c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fca0",
+      "symbol": "gVsPlayerNameLength",
       "address": "0x0209fca0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fca4",
+      "symbol": "gVsMsgChoiceMode",
       "address": "0x0209fca4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fca8",
+      "symbol": "gVsLoadedFontKind",
       "address": "0x0209fca8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcac",
+      "symbol": "gVsMsgOpenAnimStep",
       "address": "0x0209fcac",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcb0",
+      "symbol": "gVsMsgDrawnLines",
       "address": "0x0209fcb0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcb4",
+      "symbol": "gVsMsgStateAfterOpen",
       "address": "0x0209fcb4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcb8",
+      "symbol": "gVsMsgClosing",
       "address": "0x0209fcb8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcbc",
+      "symbol": "gVsMsgLineIndex",
       "address": "0x0209fcbc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcc0",
+      "symbol": "gVsMsgBoxCenterY",
       "address": "0x0209fcc0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcc4",
+      "symbol": "gVsMsgPageScrolls",
       "address": "0x0209fcc4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcc8",
+      "symbol": "gVsMsgState",
       "address": "0x0209fcc8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fccc",
+      "symbol": "gVsMsgPenXInTile",
       "address": "0x0209fccc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcd0",
+      "symbol": "gVsMsgChoiceIndex",
       "address": "0x0209fcd0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcd4",
+      "symbol": "gVsMsgBoxStyle",
       "address": "0x0209fcd4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcd8",
+      "symbol": "gVsMsgCharCount",
       "address": "0x0209fcd8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fcdc",
+      "symbol": "gVsMsgBg2NextTile",
       "address": "0x0209fcdc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fce0",
+      "symbol": "gVsMsgBoxTop",
       "address": "0x0209fce0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fce4",
+      "symbol": "gVsMsgBoxCenterX",
       "address": "0x0209fce4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "message renderer state byte (glyph count, column/row tracker, cursor or flag); all are this TU's state words"
     },
     {
-      "symbol": "data_0209fce8",
+      "symbol": "gVsCurrentMsgId",
       "address": "0x0209fce8",
       "size": "0x2",
       "binding": "STB_GLOBAL",
       "evidence": "s16 renderer state word"
     },
     {
-      "symbol": "data_0209fcec",
+      "symbol": "gVsMsgChoiceTouchAnchorY",
       "address": "0x0209fcec",
       "size": "0x2",
       "binding": "STB_GLOBAL",
       "evidence": "s16 renderer state word"
     },
     {
-      "symbol": "data_0209fcf0",
+      "symbol": "gVsMsgChoiceTouchDragY",
       "address": "0x0209fcf0",
       "size": "0x2",
       "binding": "STB_GLOBAL",
       "evidence": "s16 renderer state word"
     },
     {
-      "symbol": "data_0209fcf4",
+      "symbol": "gVsMsgChoicePositions",
       "address": "0x0209fcf4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "u8[4] per-slot scratch used by DrawLineVS and the glyph-width paths"
     },
     {
-      "symbol": "data_0209fcf8",
+      "symbol": "gVsMessageInfoSection",
       "address": "0x0209fcf8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int* pointer word"
     },
     {
-      "symbol": "data_0209fcfc",
+      "symbol": "gVsMessageDataSection",
       "address": "0x0209fcfc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd00",
+      "symbol": "gVsCurrentMsgEntry",
       "address": "0x0209fd00",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd04",
+      "symbol": "gVsMessageBankHeader",
       "address": "0x0209fd04",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd08",
+      "symbol": "gVsMessageEntries",
       "address": "0x0209fd08",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd0c",
+      "symbol": "gVsMsgTextCursor",
       "address": "0x0209fd0c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "u8* pointer word"
     },
     {
-      "symbol": "data_0209fd10",
+      "symbol": "gVsMsgFontWorkBuffer",
       "address": "0x0209fd10",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "void* pointer word"
     },
     {
-      "symbol": "data_0209fd14",
+      "symbol": "gVsMessageBankBase",
       "address": "0x0209fd14",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd18",
+      "symbol": "gVsMsgTextCodeIndex",
       "address": "0x0209fd18",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd1c",
+      "symbol": "gVsMsgGlyphCount",
       "address": "0x0209fd1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "int state word"
     },
     {
-      "symbol": "data_0209fd20",
+      "symbol": "gVsMsgCharWidths",
       "address": "0x0209fd20",
       "size": "0x3c",
       "binding": "STB_GLOBAL",
       "evidence": "per-glyph width/position table (u8[0x3c]); written by the layout loop, read by the compose pass"
     },
     {
-      "symbol": "data_0209fd5c",
+      "symbol": "gVsMsgGlyphBuffer",
       "address": "0x0209fd5c",
       "size": "0xf00",
       "binding": "STB_GLOBAL",
@@ -1070,13 +1070,13 @@
   "production_mode": "intact-object",
   "rodata": [
     {
-      "symbol": "data_02075b14",
+      "symbol": "sJapaneseGlyphToUnicode",
       "address": "0x02075b14",
       "size": "0x200",
       "evidence": "const u16[256]: VS-mode font character table (multi-byte set)"
     },
     {
-      "symbol": "data_02075d14",
+      "symbol": "sLatinGlyphToUnicode",
       "address": "0x02075d14",
       "size": "0x200",
       "evidence": "const u16[256]: VS-mode font character table (single-byte set)"

@@ -38,14 +38,14 @@
       "symbol": "_ZN7Vector26RotateEs",
       "address": "0x0203d388",
       "size": "0xac",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203d384.c",
+      "legacy_source": "src/system/math/Vector3_EmptyConstructor.c",
       "ordinal": 0
     },
     {
       "symbol": "_ZN7Vector29NormalizeEv",
       "address": "0x0203d434",
       "size": "0x48",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203d384.c",
+      "legacy_source": "src/system/math/Vector3_EmptyConstructor.c",
       "ordinal": 1
     },
     {

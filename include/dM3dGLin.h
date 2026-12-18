@@ -1,5 +1,5 @@
 /* The cartridge's own line segment primitive, named by the ROM's RTTI --
- * _ZTS8dM3dGLin at 0x02099284 -- and listed as a BASE of dBgCh_Lin at offset
+ * _ZTS8dM3dGLin -- and listed as a BASE of dBgCh_Lin at offset
  * 56 = 0x38 in that class's __vmi_class_type_info record.
  *
  * 0x18 BYTES, two Vector3, pinned by matched code:

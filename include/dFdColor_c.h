@@ -11,7 +11,7 @@
  * `unk_004` is currInterp and `pad_008` covered speed. Only the u16 at 0xc is
  * dFdColor_c's own.
  *
- * DERIVATION. _ZN9dFdWipe_cC1Ev (0x02017480) writes data_0208eafc, then
+ * DERIVATION. _ZN9dFdWipe_cC1Ev writes data_0208eafc, then
  * data_0208eacc, then data_0208eb2c, then _ZTV9dFdWipe_c, in that
  * order -- so dFdColor_c sits between dFdBrightness_c and dFdWipe_c. The ROM's
  * own __si_class_type_info records agree: dFdColor_c's single base is

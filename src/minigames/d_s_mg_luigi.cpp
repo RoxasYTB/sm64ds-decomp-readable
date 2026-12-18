@@ -54,7 +54,7 @@ enum dScMgLuigi_c_AssetId {
 #include "nitro/gx/gx_load.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
-#define LUIGI_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 typedef void (dScMgLuigi_c::*LuigiSlotHandler)(int);
 typedef void (dScMgLuigi_c::*LuigiStateHandler)();
@@ -98,7 +98,7 @@ extern void Hud_RenderSprite(OamAttr *sprite, int b, int c, int d, int e);
 extern void FreeGfxSlotsById(int arg);
 extern void Mg_SetSharedState(int c);
 }
-extern void func_020127a4(int a0, int a1, int a2, int a3);
+extern void PlaySoundWithTrackPan(int a0, int a1, int a2, int a3);
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 extern void Luigi_PrepareScanlines(void);
 extern void Luigi_PushScanlineRecord(void);
@@ -133,8 +133,8 @@ void dScMgLuigi_c::AfterCleanupResources(u32 vfSuccess) {
 /* The HBlank handler (OS_IE_H_BLANK) StartIris installs as a void(*)() callback.
  * It accesses shared scanline state and remains a free function. */
 void Luigi_PrepareScanlines(void) {
-    extern int data_0209f608;
-    extern int data_0209f648[][192];
+    extern int gWipeIrqTableIndex;
+    extern int gWipeScanlineTables[][192];
     int nextLine;
     OS_SetIrqCheckFlag(OS_IE_H_BLANK);
     nextLine = REG_VCOUNT + 1;
@@ -142,7 +142,7 @@ void Luigi_PrepareScanlines(void) {
         Luigi_PushScanlineRecord();
     } else if (nextLine <= 0xc0) {
         if (REG_DISPSTAT & DISPSTAT_HBLANK) {
-            MI_CpuCopy32(&data_0209f648[data_0209f608][nextLine], (int *)0x04000040, 4);
+            MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][nextLine], (int *)0x04000040, 4);
         }
     }
 }
@@ -150,25 +150,25 @@ void Luigi_PrepareScanlines(void) {
 /* Latches the pending table index and copies its first four-byte scanline
    entry to 0x04000040. The record type retains the table stride. */
 void Luigi_PushScanlineRecord(void) {
-    extern u32 data_0209f60c;
+    extern u32 gWipeFillTableIndex;
     /* Kept volatile, measured (#821 r49): the H-blank copy above reads it; as a
        plain u32 this function is 0x4c of 0x44. */
-    extern volatile u32 data_0209f608;
-    extern struct IrisScanlineTable data_0209f648[];
-    data_0209f608 = data_0209f60c;
-    MI_CpuCopy32(&data_0209f648[data_0209f608], (int *)0x04000040, 4);
+    extern volatile u32 gWipeIrqTableIndex;
+    extern struct IrisScanlineTable gWipeScanlineTables[];
+    gWipeIrqTableIndex = gWipeFillTableIndex;
+    MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex], (int *)0x04000040, 4);
 }
 
 void dScMgLuigi_c::BuildIrisTable(int irisIndex) {
-    extern int data_0209f608;
-    extern struct IrisScanline data_0209f648[][0xc0];
-    extern int data_0209f60c;
+    extern int gWipeIrqTableIndex;
+    extern struct IrisScanline gWipeScanlineTables[][0xc0];
+    extern int gWipeFillTableIndex;
     int writeBuffer;
     int radius;
     int scanline, sourceLine, mirrorLine;
     u8 mirroredLeft;
 
-    if (data_0209f608 == 0)
+    if (gWipeIrqTableIndex == 0)
         writeBuffer = 1;
     else
         writeBuffer = 0;
@@ -184,21 +184,21 @@ void dScMgLuigi_c::BuildIrisTable(int irisIndex) {
                 left = 0;
             if (right >= 255)
                 right = 255;
-            data_0209f648[writeBuffer][scanline].left = left;
-            data_0209f648[writeBuffer][scanline].right = right;
+            gWipeScanlineTables[writeBuffer][scanline].left = left;
+            gWipeScanlineTables[writeBuffer][scanline].right = right;
         } else {
-            data_0209f648[writeBuffer][scanline].right = 0;
-            data_0209f648[writeBuffer][scanline].left = 0;
+            gWipeScanlineTables[writeBuffer][scanline].right = 0;
+            gWipeScanlineTables[writeBuffer][scanline].left = 0;
         }
     }
     for (sourceLine = 95, mirrorLine = 0; mirrorLine < 96; mirrorLine++, sourceLine--) {
-        mirroredLeft = data_0209f648[writeBuffer][sourceLine].left;
-        data_0209f648[writeBuffer][mirrorLine + 96].left = mirroredLeft;
-        data_0209f648[writeBuffer][mirrorLine + 96].right =
-            data_0209f648[writeBuffer][sourceLine].right;
+        mirroredLeft = gWipeScanlineTables[writeBuffer][sourceLine].left;
+        gWipeScanlineTables[writeBuffer][mirrorLine + 96].left = mirroredLeft;
+        gWipeScanlineTables[writeBuffer][mirrorLine + 96].right =
+            gWipeScanlineTables[writeBuffer][sourceLine].right;
     }
-    DC_FlushRange(data_0209f648, 0x600);
-    data_0209f60c = writeBuffer;
+    DC_FlushRange(gWipeScanlineTables, 0x600);
+    gWipeFillTableIndex = writeBuffer;
 }
 
 extern "C" {
@@ -244,8 +244,8 @@ void dScMgLuigi_c::UpdateIris() {
 }
 
 void dScMgLuigi_c::StartIris() {
-    extern unsigned int data_0209f608;
-    extern unsigned char data_0209d460;
+    extern unsigned int gWipeIrqTableIndex;
+    extern unsigned char gMainScreenWindows;
     int enabled;
     mIris[0].active = 1;
     mIris[0].x = 0x80000;
@@ -253,18 +253,18 @@ void dScMgLuigi_c::StartIris() {
     mIris[0].state = IRIS_HOLD;
     mIris[0].radius = 0x40000;
     mIris[0].scale = 0x1000;
-    data_0209f608 = 0;
+    gWipeIrqTableIndex = 0;
     BuildIrisTable(0);
 
-    data_0209f608 = 1;
+    gWipeIrqTableIndex = 1;
     BuildIrisTable(0);
 
-    data_0209f608 = 0;
+    gWipeIrqTableIndex = 0;
     enabled = OS_DisableIrq();
     OS_SetIrqFunction(OS_IE_H_BLANK, Luigi_PrepareScanlines);
 
     GX_SetVisibleWnd(GX_WNDMASK_W0);
-    data_0209d460 = 1;
+    gMainScreenWindows = 1;
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ, 0);
     G2_SetWnd0Position(0, 0, 0, 0xc0);
@@ -587,7 +587,7 @@ void dScMgLuigi_c::CurtainUpdate(int i) {
 }
 
 void dScMgLuigi_c::CurtainStart(int curtainIndex) {
-    extern unsigned char data_0209d460;
+    extern unsigned char gMainScreenWindows;
     int roundInSet;
 
     if (mCurtain[curtainIndex].delay != 0) {
@@ -600,7 +600,7 @@ void dScMgLuigi_c::CurtainStart(int curtainIndex) {
     G2_SetWndOBJInsidePlane(GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ, 0);
     GX_SetVisibleWnd(GX_WNDMASK_OW);
-    data_0209d460 = 4;
+    gMainScreenWindows = 4;
 
     mCurtain[curtainIndex].x = sLuigiCurtainX[curtainIndex] << 12;
     mCurtain[curtainIndex].y = 0x60000;
@@ -676,7 +676,7 @@ void dScMgLuigi_c::TickTimer() {
         return;
     }
     Sound::PlayBank2_2D((mWanted << 3) + 0xc0);
-    func_02012790(0xe);
+    Sound_PlayBank2_2D(0xe);
     BeginCatch(0);
 }
 
@@ -1069,11 +1069,11 @@ void dScMgLuigi_c::CheckTouch() {
                 soundTier = 2;
             else if (level >= 5)
                 soundTier = 1;
-            func_02012790(0x26);
+            Sound_PlayBank2_2D(0x26);
 
             {
                 int soundBase = sLuigiTouchSfx[soundTier];
-                func_02012790(soundBase + (mWanted << 3));
+                Sound_PlayBank2_2D(soundBase + (mWanted << 3));
             }
             return;
         }
@@ -1097,8 +1097,8 @@ void dScMgLuigi_c::CheckTouch() {
                             pan = 0x30;
                         if (pan <= -0x30)
                             pan = -0x30;
-                        func_020127a4(2, (mWanted << 3) + 0xbf, 0xffff, pan);
-                        func_02012790(0xe);
+                        PlaySoundWithTrackPan(2, (mWanted << 3) + 0xbf, 0xffff, pan);
+                        Sound_PlayBank2_2D(0xe);
                     }
                     return;
                 }
@@ -1122,9 +1122,9 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int column;
         int firstCharacter;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         firstCharacter = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
         for (i = 0; i < 2; i++) {
             for (column = 0; column < 2; column++) {
@@ -1143,7 +1143,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int pictureIndex;
         int column;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = (((randomValue >> 16) & 0x7fff) * 16 >> 15) + 1;
         for (i = 0; i < 4; i++) {
             for (column = 0; column < 4; column++) {
@@ -1152,10 +1152,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 mPosY[pictureIndex] = (0x30 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
-                randomValue = RandomIntInternal(&data_0209d4b8.value);
+                randomValue = RandomIntInternal(&gMinigameRng.value);
                 mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
                 if (mWanted == mCharacter[pictureIndex]) {
-                    randomValue = RandomIntInternal(&data_0209d4b8.value);
+                    randomValue = RandomIntInternal(&gMinigameRng.value);
                     characterOffset = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
                     mCharacter[pictureIndex] += characterOffset + 1;
                     mCharacter[pictureIndex] &= 3;
@@ -1170,7 +1170,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int pictureIndex;
         int column;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = (((randomValue >> 16) & 0x7fff) * 0x30 >> 15) + 1;
         for (i = 0; i < 6; i++) {
             for (column = 0; column < 8; column++) {
@@ -1179,10 +1179,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 mPosY[pictureIndex] = (0x10 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
-                randomValue = RandomIntInternal(&data_0209d4b8.value);
+                randomValue = RandomIntInternal(&gMinigameRng.value);
                 mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
                 if (mWanted == mCharacter[pictureIndex]) {
-                    randomValue = RandomIntInternal(&data_0209d4b8.value);
+                    randomValue = RandomIntInternal(&gMinigameRng.value);
                     characterOffset = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
                     mCharacter[pictureIndex] += characterOffset + 1;
                     mCharacter[pictureIndex] &= 3;
@@ -1196,7 +1196,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int pictureIndex;
         int i;
         pictureIndex = 0;
-        randomValue = RandomIntInternal(&data_0209d4b8.value);
+        randomValue = RandomIntInternal(&gMinigameRng.value);
         mTarget = (((randomValue >> 16) & 0x7fff) * 8 >> 15) + 1;
         for (i = 0; i < 8; i++) {
             u8 characterOffset;
@@ -1204,10 +1204,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
             mPosY[pictureIndex] = -(5 << 12);
             mActive[pictureIndex] = 1;
             mKind[pictureIndex] = PICTURE_RESTART;
-            randomValue = RandomIntInternal(&data_0209d4b8.value);
+            randomValue = RandomIntInternal(&gMinigameRng.value);
             mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
             if (mWanted == mCharacter[pictureIndex]) {
-                randomValue = RandomIntInternal(&data_0209d4b8.value);
+                randomValue = RandomIntInternal(&gMinigameRng.value);
                 characterOffset = (((randomValue >> 16) & 0x7fff) * 2 >> 15) + 1;
                 mCharacter[pictureIndex] += characterOffset;
                 if (mCharacter[pictureIndex] >= 3)
@@ -1249,7 +1249,7 @@ void dScMgLuigi_c::PlaceNextPicture() {
     capacity = sLuigiPlaceLimits[boardIndex];
     pictureIndex = mTarget;
 
-    randomValue = RandomIntInternal(&data_0209d4b8.value);
+    randomValue = RandomIntInternal(&gMinigameRng.value);
     mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
     {
         u8 *character = &mCharacter[pictureIndex];

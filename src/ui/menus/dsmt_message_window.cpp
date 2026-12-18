@@ -17,7 +17,7 @@
  * centred or right-aligned, MenuText_DrawNumber draws a number of up to
  * three digits and MenuText_DrawSlotHeading a slot heading.
  * MenuText_MessageIDToIndex maps a message id to the bank's message index
- * through the arm9 range table at data_0208eeec. MenuText_Init binds the
+ * through the arm9 range table at sObjectMessageRanges. MenuText_Init binds the
  * bank, the glyph sheet and the planes and lays out the three BG screens
  * (gMenuTextSourceScreen / 02103f98 / 02104598, which MenuText_GetSourceScreen
  * / GetSubScreen / GetMainScreen hand out); MenuText_LoadFontPalette loads
@@ -81,14 +81,14 @@ typedef struct Ov007MessageWindow {
 
 typedef char Ov007MessageWindow_size_must_be_0x1c[sizeof(Ov007MessageWindow) == 0x1c ? 1 : -1];
 
-/* The range table at data_0208eeec: message ids from firstId on map to
+/* The range table at sObjectMessageRanges: message ids from firstId on map to
  * message indices from firstIndex on. A firstId of 0x1f40 or more ends it. */
 typedef struct Ov007MessageRange {
     u16 firstId;
     u16 firstIndex;
 } Ov007MessageRange;
 
-extern Ov007MessageRange data_0208eeec[];
+extern Ov007MessageRange sObjectMessageRanges[];
 
 extern s32 gMenuTextColor;                /* text colour: gTextColorMasks index */
 extern Ov007MessageWindow gMessageWindow; /* the window */
@@ -143,13 +143,13 @@ static inline int GlyphWidth(int glyph) {
 int MenuText_MessageIDToIndex(int id) {
     int i = 0;
     for (;;) {
-        int first = data_0208eeec[i].firstId;
-        int next = data_0208eeec[i + 1].firstId;
+        int first = sObjectMessageRanges[i].firstId;
+        int next = sObjectMessageRanges[i + 1].firstId;
         if (first <= id && id < next) {
-            return data_0208eeec[i].firstIndex + (id - first);
+            return sObjectMessageRanges[i].firstIndex + (id - first);
         }
         if (next >= 0x1f40) {
-            return data_0208eeec[i + 1].firstIndex + (id - next);
+            return sObjectMessageRanges[i + 1].firstIndex + (id - next);
         }
         i++;
     }

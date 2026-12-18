@@ -32,7 +32,7 @@
   ],
   "data": [
     {
-      "symbol": "data_020914a0",
+      "symbol": "sActorDebugNameError",
       "address": "0x020914a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",

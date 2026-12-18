@@ -191,14 +191,14 @@
   ],
   "data": [
     {
-      "symbol": "data_020926c8",
+      "symbol": "sStarWipeCloseColor",
       "address": "0x020926c8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "white backdrop colour the non-circle wipe loads; the first halfword is 0x7fff and the symbol runs to data_020926cc"
+      "evidence": "white backdrop colour the non-circle wipe loads; the first halfword is 0x7fff and the symbol runs to sStarWipeOpenColor"
     },
     {
-      "symbol": "data_020926cc",
+      "symbol": "sStarWipeOpenColor",
       "address": "0x020926cc",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -227,11 +227,11 @@
   ],
   "bss": [
     {
-      "symbol": "data_0209f5f8",
+      "symbol": "gWipeMainScreenOnly",
       "address": "0x0209f5f8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
-      "evidence": "display-engine flag, fresh-line flag and the two scanline-table cursors. data_0209f5fc, data_0209f600, data_0209f604, data_0209f608 and data_0209f60c are interior labels."
+      "evidence": "display-engine flag, fresh-line flag and the two scanline-table cursors. gWipeLineReady, sCircleWipeCloseColor, sCircleWipeOpenColor, gWipeIrqTableIndex and gWipeFillTableIndex are interior labels."
     },
     {
       "symbol": "@261",
@@ -248,7 +248,7 @@
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_0209f648",
+      "symbol": "gWipeScanlineTables",
       "address": "0x0209f648",
       "size": "0x600",
       "binding": "STB_GLOBAL",

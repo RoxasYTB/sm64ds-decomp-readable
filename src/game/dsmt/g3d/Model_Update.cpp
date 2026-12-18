@@ -6,7 +6,7 @@
 extern "C" void Model_BuildMatrix(Ov007Model *model, void *other);
 extern void Model_StepAnims(Ov007Model *self);
 extern void Model_BlendPose(Ov007Model *self);
-void func_02044dc4(struct ModelComponents *model);
+void ModelComponents_UpdateWeightedMatrices(struct ModelComponents *model);
 
 /* One frame of the model: builds its matrix against the view matrix
  * `other`, steps its animations and skins it; at half rate with flags & 2 the
@@ -62,7 +62,7 @@ void Model_Update(Ov007Model *self, void *other) {
         if (self->blendFrames > 0)
             Model_BlendPose(self);
         if (model->modelFile->numWeightedMatrices != 0)
-            func_02044dc4(model);
+            ModelComponents_UpdateWeightedMatrices(model);
     }
 
     {

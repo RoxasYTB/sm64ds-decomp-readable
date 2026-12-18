@@ -14,7 +14,7 @@
  * Leftover: UpdateDormant stores mPos into `d` and then overwrites all
  *   three fields. Dropping those three stores shrank the method from ROM
  *   0x12c to object 0x114. The stores stay.
- * Leftover: dBgCh_Actr::Unk_0203589c has no member declaration in a shared
+ * Leftover: dBgCh_Actr::ResetSphereQuery has no member declaration in a shared
  *   header.
  * Leftover: unk_3e8 is scratch that each state uses differently (fade phase,
  *   sound latch, bobbing phase). It stays unnamed.
@@ -228,10 +228,10 @@ int daOwl_c::UpdateCarrying() {
 
     ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
 
-    if (mWithMeshClsn.IsOnWall() != 0 || func_02035638(&mWithMeshClsn) != 0) {
+    if (mWithMeshClsn.IsOnWall() != 0 || dBgCh_Actr_IsOnCeiling(&mWithMeshClsn) != 0) {
         rider = mRider;
         if (rider != 0 && rider->ReleaseOwl() != 0) {
-            mWithMeshClsn.Unk_0203589c();
+            mWithMeshClsn.ResetSphereQuery();
             mRider = 0;
             unk_3e8 = 0;
             mStateTimer = 0;
@@ -289,8 +289,8 @@ int daOwl_c::UpdateHover() {
         mStateTimer = 50;
         mWanderAngleY = Vec3_HorzAngle(&mPos, &mAnchor);
     } else if (OWL_TIMER(this) == 0) {
-        mWanderAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) << 12);
-        mStateTimer = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 50;
+        mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 12);
+        mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
     }
 
     ApproachAngle(&mPrevAngle.y, mWanderAngleY, 0xa, 0x200, 0x100);
@@ -314,8 +314,8 @@ int daOwl_c::UpdateHover() {
  * 50..113 frame wander timer. */
 int daOwl_c::EnterHover() {
     mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
-    mWanderAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) << 0xc);
-    mStateTimer = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0x3f) + 50;
+    mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
+    mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
     mAnimSpeed = 0x1000;
     return 1;
 }
