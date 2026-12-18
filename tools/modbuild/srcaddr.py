@@ -20,7 +20,8 @@ The definitions themselves (include/nitro/hw/*.h: `#define REG_X (*(vu16 *)0x04.
 are where those names are made and are counted apart, as `defs`.
 
 Address-like numbers in comments are counted too (`comments`): a reader sees them,
-the build does not.
+the build does not. One is 8 hex digits in main RAM or ITCM, with or without 0x, outside
+an identifier; 0x02000000 itself and a value after `&` are masks and do not count.
 
     python3 tools/modbuild/srcaddr.py [--list CLASS] [--json out.json]
 """
@@ -38,7 +39,23 @@ OTHER_OWNER = ("src/unnamed/ov007/", "src/game/dsmt/")
 DEF_DIRS = ("include/nitro/hw/",)
 
 HEX = re.compile(r"(?<![\w.])0[xX]([0-9a-fA-F]{7,8})(?![\w.])")
-COMMENT_ADDR = re.compile(r"(?<![\w])0[xX]0?(?:2[0-3]|1[fF][fF])[0-9a-fA-F]{5}(?![\w])")
+# An address in a comment: 8 hex digits in main RAM (0x02000000..0x023fffff) or ITCM
+# (0x01ff8000..), with or without 0x, never inside an identifier (func_ov002_020c1e44 is
+# a name, counted as one). 7 digits (0x2000000) is a flag, and so is 0x02000000 itself
+# or any value after `&`: those are masks, not addresses.
+COMMENT_ADDR = re.compile(r"(?<![\w])(?:0[xX])?(02[0-3][0-9a-fA-F]{5}|01[fF][fF][89a-fA-F][0-9a-fA-F]{3})(?![\w])")
+MASK_ONLY = {0x02000000}
+
+
+def comment_addresses(com):
+    """The address-like numbers in comment text, by COMMENT_ADDR and its two exceptions."""
+    out = []
+    for m in COMMENT_ADDR.finditer(com):
+        v = int(m[1], 16)
+        if v in MASK_ONLY or com[:m.start()].rstrip(" \t(").endswith("&"):
+            continue
+        out.append(m)
+    return out
 
 
 def classify(v):
@@ -95,7 +112,7 @@ def scan(repo=REPO):
             text = p.read_text(encoding="utf-8", errors="replace")
             code, com = split_code_comments(text)
             owner = "N1" if rel.startswith(OTHER_OWNER) else "self"
-            comments[owner] += len(COMMENT_ADDR.findall(com))
+            comments[owner] += len(comment_addresses(com))
             lines = code.split("\n")
             for ln, line in enumerate(lines, 1):
                 for m in HEX.finditer(line):

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated": "2026-12-18T08:14:50+01:00",
+  "generated": "2026-12-18T13:26:48+01:00",
   "base": {
    "rev": "9453bca729ff0660a0051d42ea85e7679361eb60",
    "subject": "Import tangosdev/sm64ds-decomp @ d26f276 (MIT)",
@@ -8,11 +8,11 @@
    "same_tree_as_upstream": true
   },
   "head": {
-   "rev": "6d0568a4e1b3edfa7a5b0d8f916a6248c23304c9",
-   "subject": "Merge branch 'main' into docs/readme",
-   "date": "2026-12-18T07:50:24+01:00"
+   "rev": "eb022e27aecf54964c9c0da007da79d167e24e49",
+   "subject": "Merge clean/N12: comments say names, not addresses",
+   "date": "2026-12-18T11:52:55+01:00"
   },
-  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals other than 0 and 1 inside function bodies,\n               outside asm blocks (\"magic numbers\"); named constants are numeric\n               #defines, enumerators and file-scope const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments. The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
+  "method": "symbols      config/arm9/**/symbols.txt. A function or data symbol is a\n               placeholder when its name holds func_/data_/FUN_/DAT_/_dsd_gap,\n               i.e. it is named after its address.\n  ledger       symbols/renames/*.tsv: one row per rename tools/readable/rename.py\n               made (symbols), per file moved (\"move\"), per member renamed (\"type\").\n  identifiers  every identifier in src/ and include/ (comments and strings\n               removed), sorted by placeholder pattern: func_/data_ (address\n               names), unk_/field_ (unknown members), param_N/argN/spXX/varN/\n               temp_/rN outside asm (placeholder locals and parameters), and any\n               identifier that embeds a 7-8 digit hex address.\n  types        struct/class/union/enum definitions with a body; members are the\n               declarations inside a struct/class/union body (not methods).\n  lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any\n               non-comment text; asm-block lines counted apart), comment-only, blank.\n  constants    numeric literals other than 0 and 1 inside function bodies,\n               outside asm blocks (\"magic numbers\"); named constants are numeric\n               #defines, enumerators and file-scope const/constexpr scalars.\n  addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit\n               hex literals that point into RAM, TCM, the shared area, I/O or VRAM,\n               and address-like numbers in comments (8 hex digits in main RAM or\n               ITCM, with or without 0x, outside identifiers; 0x02000000 and a\n               value after `&` are masks, not counted). The lcf pins come from the\n               `./build.sh shift` log (--shift-log), which needs a full build.\n  duplicates   retail module bytes cut at each function symbol of head (size from\n               symbols.txt). Every word a relocation touches (calls, pointers) is\n               blanked. Same remaining bytes and same relocation targets:\n               \"identical\"; same bytes but other targets: \"same code, other\n               addresses\"; same length and >= 90% of words equal: \"near-identical\"."
  },
  "base": {
   "lines": {
@@ -27,14 +27,14 @@
   "identifiers": {
    "occurrences": {
     "member": 406,
-    "function": 6967,
+    "function": 6950,
     "embeds_address": 28654,
     "local": 2975,
     "data": 21545
    },
    "distinct": {
     "member": 146,
-    "function": 1241,
+    "function": 1237,
     "embeds_address": 6985,
     "local": 518,
     "data": 5731
@@ -118,7 +118,7 @@
     "defs": 133
    },
    "source_literals_total_excluding_defs": 224,
-   "address_comments": 5274
+   "address_comments": 5920
   },
   "files": {
    "src_include_files": 1811,
@@ -128,29 +128,27 @@
  "head": {
   "lines": {
    "files": 1815,
-   "total": 394560,
-   "comment": 62987,
-   "code": 289808,
-   "blank": 37147,
-   "comment_text": 64300,
+   "total": 394531,
+   "comment": 62960,
+   "code": 289807,
+   "blank": 37146,
+   "comment_text": 64271,
    "asm": 4618
   },
   "identifiers": {
    "occurrences": {
-    "member": 348,
+    "member": 336,
     "local": 2765,
-    "function": 413,
-    "embeds_address": 1555,
-    "data": 1051
+    "embeds_address": 494,
+    "data": 386
    },
    "distinct": {
-    "member": 134,
+    "member": 132,
     "local": 476,
-    "function": 27,
-    "embeds_address": 425,
-    "data": 396
+    "embeds_address": 200,
+    "data": 194
    },
-   "all_distinct": 36824
+   "all_distinct": 36792
   },
   "types": {
    "struct_class_union_definitions": 1468,
@@ -158,12 +156,12 @@
    "named_types": 1684,
    "placeholder_type_names": 6,
    "members_declared": 10126,
-   "members_placeholder": 153,
+   "members_placeholder": 150,
    "members_padding": 789
   },
   "constants": {
    "function_bodies": 11033,
-   "magic_literals_in_function_bodies": 46806,
+   "magic_literals_in_function_bodies": 46805,
    "named_defines": 897,
    "enumerators": 5321,
    "const_scalars": 24,
@@ -224,49 +222,49 @@
     "module": 6,
     "tcm": 0,
     "shared": 2,
-    "mmio": 71,
+    "mmio": 70,
     "hw": 91,
-    "defs": 146
+    "defs": 147
    },
-   "source_literals_total_excluding_defs": 170,
-   "address_comments": 588
+   "source_literals_total_excluding_defs": 169,
+   "address_comments": 32
   },
   "files": {
    "src_include_files": 1815,
-   "src_unnamed_files": 1
+   "src_unnamed_files": 0
   }
  },
  "symbols": {
   "before": {
-   "data_total": 19983,
-   "data_named": 6876,
    "functions_total": 11401,
    "functions_placeholder": 1240,
    "functions_named": 10161,
-   "data_placeholder": 13107
+   "data_total": 19983,
+   "data_placeholder": 13107,
+   "data_named": 6876
   },
   "after": {
+   "functions_total": 11393,
+   "functions_placeholder": 0,
+   "functions_named": 11393,
    "data_total": 19983,
-   "data_named": 16060,
-   "functions_total": 11401,
-   "functions_placeholder": 22,
-   "functions_named": 11379,
-   "data_placeholder": 3923
+   "data_placeholder": 3746,
+   "data_named": 16237
   },
   "renamed_same_address": {
-   "data": 9749,
-   "functions": 1250
+   "data": 9926,
+   "functions": 1256
   }
  },
  "identifier_diff": {
-  "function_names_gone": 1214,
-  "data_names_gone": 5335,
-  "identifiers_gone": 6734,
-  "identifiers_new": 9046,
+  "function_names_gone": 1237,
+  "data_names_gone": 5537,
+  "identifiers_gone": 6962,
+  "identifiers_new": 9242,
   "type_names_gone": 2,
   "type_names_new": 123,
-  "placeholder_members_gone": 12,
-  "members_renamed_in_place": 19,
+  "placeholder_members_gone": 14,
+  "members_renamed_in_place": 22,
   "members_compared": 9256
  },
  "ledger": {
@@ -281,6 +279,11 @@
    "N10": {
     "symbols": 1032,
     "moves": 99
+   },
+   "N11": {
+    "symbols": 202,
+    "moves": 1,
+    "members": 7
    },
    "N2": {
     "symbols": 1193
@@ -316,13 +319,13 @@
    }
   },
   "total": {
-   "symbols": 11034,
-   "moves": 441,
-   "members": 98
+   "symbols": 11236,
+   "moves": 442,
+   "members": 105
   }
  },
  "files": {
-  "moved_out_of_unnamed": 186,
+  "moved_out_of_unnamed": 185,
   "moved_to": [
    [
     "src/game/dsmt",
@@ -330,7 +333,7 @@
    ],
    [
     "src/system/runtime",
-    18
+    19
    ],
    [
     "src/system/model",
@@ -342,14 +345,10 @@
    ],
    [
     "src/system/watchdog",
-    6
+    5
    ],
    [
     "src/system/file",
-    4
-   ],
-   [
-    "src/system/oam",
     4
    ],
    [
@@ -358,6 +357,10 @@
    ],
    [
     "src/system/isd",
+    3
+   ],
+   [
+    "src/system/oam",
     3
    ],
    [
@@ -386,19 +389,19 @@
    ]
   ],
   "unnamed_before": 403,
-  "unnamed_after": 1
+  "unnamed_after": 0
  },
  "shift": {
-  "log": "/home/yohan/Projets/nuit-1812/gate-C1.log",
+  "log": "/home/yohan/Projets/nuit-1812/gate-N12.log",
   "pins_before": 2814,
   "pins_after": 0,
   "insertions": 267,
   "insertion_bytes": "0x40",
-  "address_words_moved": 46711,
+  "address_words_moved": 46783,
   "address_words_stuck": 0,
-  "pointers_at_risk": 74,
+  "pointers_at_risk": 2,
   "pointers_broken": 0,
-  "ambiguous_relocs": 28,
+  "ambiguous_relocs": 0,
   "bugs": [
    {
     "commit": "b9b3877",
@@ -3218,30 +3221,30 @@
  },
  "lines_saved": {
   "code_lines_before": 286641,
-  "code_lines_after": 289808,
-  "code_lines_saved": -3167,
+  "code_lines_after": 289807,
+  "code_lines_saved": -3166,
   "asm_lines_before": 4618,
   "asm_lines_after": 4618,
   "comment_lines_before": 65801,
-  "comment_lines_after": 62987,
+  "comment_lines_after": 62960,
   "total_lines_before": 393992,
-  "total_lines_after": 394560
+  "total_lines_after": 394531
  },
  "charts": [
   {
    "section": "Names",
    "label": "Functions with a real name",
    "before": 10161,
-   "after": 11379,
+   "after": 11393,
    "better": "higher",
    "unit": "",
-   "total": 11401
+   "total": 11393
   },
   {
    "section": "Names",
    "label": "Data symbols with a real name",
    "before": 6876,
-   "after": 16060,
+   "after": 16237,
    "better": "higher",
    "unit": "",
    "total": 19983
@@ -3249,8 +3252,8 @@
   {
    "section": "Names",
    "label": "func_ names in the source",
-   "before": 1241,
-   "after": 27,
+   "before": 1237,
+   "after": 0,
    "better": "lower",
    "unit": ""
   },
@@ -3258,7 +3261,7 @@
    "section": "Names",
    "label": "data_ names in the source",
    "before": 5731,
-   "after": 396,
+   "after": 194,
    "better": "lower",
    "unit": ""
   },
@@ -3266,7 +3269,7 @@
    "section": "Names",
    "label": "Unknown members (unk_)",
    "before": 158,
-   "after": 153,
+   "after": 150,
    "better": "lower",
    "unit": ""
   },
@@ -3274,7 +3277,7 @@
    "section": "Constants",
    "label": "Magic numbers in functions",
    "before": 48668,
-   "after": 46806,
+   "after": 46805,
    "better": "lower",
    "unit": ""
   },
@@ -3298,15 +3301,15 @@
    "section": "Addresses",
    "label": "Address literals in the code",
    "before": 224,
-   "after": 170,
+   "after": 169,
    "better": "lower",
    "unit": ""
   },
   {
    "section": "Addresses",
    "label": "Address comments",
-   "before": 5274,
-   "after": 588,
+   "before": 5920,
+   "after": 32,
    "better": "lower",
    "unit": ""
   },
@@ -3314,7 +3317,7 @@
    "section": "Addresses",
    "label": "Names that embed an address",
    "before": 6985,
-   "after": 425,
+   "after": 200,
    "better": "lower",
    "unit": ""
   },
@@ -3330,7 +3333,7 @@
    "section": "Files and lines",
    "label": "Files in src/unnamed",
    "before": 403,
-   "after": 1,
+   "after": 0,
    "better": "lower",
    "unit": ""
   },
@@ -3338,7 +3341,7 @@
    "section": "Files and lines",
    "label": "Lines of C/C++ code",
    "before": 286641,
-   "after": 289808,
+   "after": 289807,
    "better": "info",
    "unit": ""
   },
@@ -3346,7 +3349,7 @@
    "section": "Files and lines",
    "label": "Comment lines",
    "before": 65801,
-   "after": 62987,
+   "after": 62960,
    "better": "info",
    "unit": ""
   },
