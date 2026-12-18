@@ -36,7 +36,7 @@ struct daObjBkKillerdai_c : dBgActor_c {
     virtual s32 Render();                         /* slot  9 */
     virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
     /* dBgActor_c's own slot, overridden here: _ZTV18daObjBkKillerdai_c+0x7c relocates
-       to while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
+       to daObjBkKillerdai_c::Kill while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
        override, so it adds no slot and no field. */
     virtual void Kill(); /* slot 31 */
 };

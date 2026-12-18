@@ -48,7 +48,6 @@ static inline int IsOffScreen(dActor_c *actor) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjRc_Guruguru_c through
    RTTI, allocation size, vtable identity, and the RC_GURUGURU registry
    profile; later EAD lineage supplies classInit. Exact original spelling is
@@ -63,7 +62,6 @@ daObjRc_Guruguru_c *daObjRc_Guruguru_c_classInit() {
     return new daObjRc_Guruguru_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sRcGuruguruAssets.modelFile), 1, -1);
@@ -86,7 +84,6 @@ s32 daObjRc_Guruguru_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::Behavior() {
     /* `+=`, not `mAngle.y = mAngle.y + ...`: the compound form CSEs the field
        address into a register and reuses it for the load and the store, which
@@ -106,13 +103,11 @@ s32 daObjRc_Guruguru_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
@@ -123,7 +118,6 @@ s32 daObjRc_Guruguru_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjRc_Guruguru_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

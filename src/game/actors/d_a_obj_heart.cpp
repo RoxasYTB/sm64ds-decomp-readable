@@ -2,7 +2,7 @@
 /* Production translation unit for ov002/daObjHeart_c.
  * 8 function(s). The HEART healing pickup.
  *
- * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c"; _ZTI at
+ * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c";
  * _ZTI12daObjHeart_c reads [__si_class_type_info, that string, _ZTI8dActor_c]. The tree
  * previously called the class HealingHeart (coined; vtable address only).
  *
@@ -27,6 +27,11 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "Sound.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjHeart_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
 
 extern ModelFile gObjHeartModelFile;
 extern AnimFile gObjHeartWaitAnimationFile;
@@ -55,7 +60,7 @@ s32 daObjHeart_c::Render() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 s32 daObjHeart_c::Behavior() {

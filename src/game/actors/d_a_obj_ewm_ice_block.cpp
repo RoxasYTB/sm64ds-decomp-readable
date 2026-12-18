@@ -12,7 +12,7 @@
 
 // leftovers:
 // - q stays branch-scoped: hoisting it renumbers the static-init
-//   temporaries (@490/@491), which the manifest pins.
+//   temporaries, whose numbers the manifest pins.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjEwmIceBlock_c_AssetId {
@@ -147,12 +147,12 @@ daObjEwmIceBlock_c *daObjEwmIceBlock_c_classInit() {
 ModelFile gEwmIceBrockModelFile(ASSET_EWM_ICE_BROCK_BMD);    /* model */
 ClsnFile gEwmIceBrockCollisionFile(ASSET_EWM_ICE_BROCK_KCL); /* collision */
 
-extern CLPS_Block data_ov064_0211bbec;
+extern CLPS_Block sEwmIceBlockClpsBlock;
 
 EwmIceFileTable sEwmIceBlockFiles = {
     &gEwmIceBrockModelFile,
     &gEwmIceBrockCollisionFile,
-    &data_ov064_0211bbec,
+    &sEwmIceBlockClpsBlock,
 };
 
 extern "C" {

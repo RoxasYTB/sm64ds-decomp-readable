@@ -52,6 +52,11 @@
 #include "decl_Platform.h"
 #include "decl_ShadowModel.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjYajirusi_c_ActorId {
+    ACTOR_BOMBHEI = 206,
+};
+
 /* One row of the table, indexed by mVariant. */
 struct ArrowSignAssets {
     SharedFilePtr *modelFile;
@@ -137,7 +142,7 @@ void daObjYajirusi_c::OnHitByMegaChar(daPly_c &player) {
 /* Slot 22. A Bob-omb (actorID 0xce) breaks the sign. The slot's type is
  * int, and neither path returns a value. */
 void daObjYajirusi_c::OnAttacked1(dActor_c &other) {
-    unsigned r = (other.actorID == 0xce) ? 1u : 0u;
+    unsigned r = (other.actorID == ACTOR_BOMBHEI) ? 1u : 0u;
     if (r == 0)
         return;
     Kill();

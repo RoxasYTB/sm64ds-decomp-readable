@@ -122,7 +122,6 @@ extern CLPS_Block data_ov002_0210d714;
 extern void func_02012694(unsigned int a, const Vector3 *b);
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* recovered: vtable identified, globals resolved, declarations from a shared header */
 /* Reconstructed source-style name: SM64DS proves daObjTatefuda_c through RTTI,
  * allocation size, vtable identity, and the TATEFUDA registry profile;
@@ -381,7 +380,6 @@ void daObjTatefuda_c::InitCarried()
     mHorzSpeed = 0;
 }
 
-// Carried
 // Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov002).
 /* CARRIED, update. Leaves CARRIED according to three bits of mFlags (bits
  * this file only reads here; their meanings are not recovered): 0x400 set ->
@@ -908,7 +906,6 @@ void daObjTatefuda_c::OnAttacked1(dActor_c &other) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Put the sign on its holder (Behavior's step 2 and Render both call this).
  * `body` is the holder's current body dExtAnmModel_c, from the shared helper
  * daPly_c::GetBodyModel; its mat4x3 is copied out and the matrix of bone 14
@@ -968,7 +965,6 @@ void daObjTatefuda_c::AttachToHolder() {
     mModel.mat4x3 = gScratchMtx;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types */
 /* Rebuild the model matrix from the sign's own position and angles: a

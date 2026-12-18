@@ -26,12 +26,18 @@
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFire_c_ActorId {
+    ACTOR_PLAYER = 191,
+    ACTOR_OBJ_BLUE_FIRE = 317,
+};
+
 /* Actor ID 0x13d is BLUE_FLAME, 0xbf is PLAYER. dActor_c::mFlags bit
  * 0x20000 is the first of the two yoshi-mouth states, set while Yoshi is
  * eating the actor. These int-returning predicates are what make the ROM materialize 0/1 before
  * testing it. */
 static inline int IsBlueFlame(dActor_c *actor) {
-    return actor->actorID == 0x13d;
+    return actor->actorID == ACTOR_OBJ_BLUE_FIRE;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
@@ -39,7 +45,7 @@ static inline int IsBeingEaten(dActor_c *actor) {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 daObjFire_c *daObjFire_c_classInit_OBJ_RED_FIRE() {
@@ -145,13 +151,11 @@ int daObjFire_c::Behavior() {
     return 1;
 }
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Deleting destructor, vtable slot 17. No body here: the destructor is inline in
  * include/daObjFire_c.h, which is what makes mwccarm emit exactly the retail
  * D1/D0 pair in retail order and no D2. dActor_c's inline operator delete
  * supplies the actor-heap release after complete destruction. */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Complete destructor, vtable slot 16. No body here either -- same inline header
  * definition. The only member with a destructor is the dCcAc_c collider, and it

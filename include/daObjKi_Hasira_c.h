@@ -8,12 +8,11 @@
  * falling stone pillar, KI_HASIRA; `hasira` = pillar). Read out of
  * extracted/overlays/overlay_0016.bin (ov016 loads):
  *
- * _ZTV address point: word at -8 is 0 (offset-to-top), word at
- * -4 is -- the _ZTI below (ov016 relocs.txt
- * from: kind:load to:).
- * _ZTI: [__si_class_type_info+8,,
- * _ZTI10dBgActor_c] -- one base, dBgActor_c.
- * _ZTS: "16daObjKi_Hasira_c\0".
+ *   _ZTV address point: word at -8 is 0 (offset-to-top), word at
+ *       -4 is the _ZTI below (a load relocation in ov016 relocs.txt).
+ *   _ZTI: [__si_class_type_info+8, &_ZTS16daObjKi_Hasira_c,
+ *       _ZTI10dBgActor_c] -- one base, dBgActor_c.
+ *   _ZTS: "16daObjKi_Hasira_c\0".
  *
  * The tree called this class RockPillar until the vtable joined the _ZTI/_ZTS
  * pair under the ROM name. The 32-slot table is dBgActor_c's length, a second

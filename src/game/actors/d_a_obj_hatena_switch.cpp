@@ -41,6 +41,12 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_hatena_switch_ActorId {
+    ACTOR_PLAYER = 191,
+    ACTOR_BLOCK_S = 194,
+};
+
 /* Plain VecFx32 stack values avoid pulling unrelated Vector3 special
  * members into this TU while preserving their measured three-word ABI. */
 /* Actor ID 0xbf is PLAYER, 0xc2 is CRATE. dActor_c::mFlags bit 0x08 is
@@ -48,11 +54,11 @@ enum d_a_obj_hatena_switch_AssetId {
  * int-returning predicates are what make the ROM materialize 0/1 before
  * testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsCrateActor(dActor_c *actor) {
-    return actor->actorID == 0xc2;
+    return actor->actorID == ACTOR_BLOCK_S;
 }
 
 static inline int IsOffScreen(dActor_c *actor) {

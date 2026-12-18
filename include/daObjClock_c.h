@@ -8,8 +8,8 @@
 /* daObjClock_c -- the two rotating hands of the clock painting.
  *
  * THE NAME COMES OUT OF THE CARTRIDGE. The vtable header
- * is {0,}; that _ZTI is the three-word __si_class_type_info record
- * {,,} -- first word __si_class_type_info's
+ * is {0, &_ZTI12daObjClock_c}; that _ZTI is the three-word
+ * __si_class_type_info record -- first word __si_class_type_info's
  * vtable+8, second the length-prefixed string "12daObjClock_c",
  * third _ZTI8dActor_c in config/arm9/symbols.txt. So the ROM states the name
  * and the `: dActor_c` base. The file was ClockPaintingHandShort.h until that
@@ -54,10 +54,10 @@ struct daObjClock_c : dActor_c {
        inherited virtual signature already makes an override virtual without
        repeating the keyword. These explicit declarations document that role;
        the inline destructor and declaration order above control TU emission. --- */
-    virtual int InitResources();    /* slot 0 -- */
-    virtual int CleanupResources(); /* slot 3 -- */
-    virtual int Behavior();         /* slot 6 -- */
-    virtual int Render();           /* slot 9 -- */
+    virtual int InitResources();    /* slot 0 */
+    virtual int CleanupResources(); /* slot 3 */
+    virtual int Behavior();         /* slot 6 */
+    virtual int Render();           /* slot 9 */
 
     /* Rebuilds mModel.mat4x3 from the angles and position; daObjClock_c::UpdateModelTransform. */
     void UpdateModelTransform();

@@ -43,6 +43,11 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_c1_hikari_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* Defined at the end of this file so its constructor does not enter .text. */
 extern ModelFile gC1HikariModelFile;
 
@@ -82,7 +87,7 @@ int daObjC1Hikari_c::InitResources() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 int daObjC1Hikari_c::Behavior() {

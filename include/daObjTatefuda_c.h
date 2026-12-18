@@ -74,7 +74,7 @@ struct daObjTatefuda_c : dBgActor_c {
        index here and runs that state's ENTER routine; UpdateState runs
        the current state's UPDATE routine. Both go through the 5-row table
        sTatefudaStates, whose rows are {enter, update} pointer-to-member
-       pairs copied in by this overlay's static initializer (the ROM words at
+       pairs copied in by this overlay's static initializer (the ROM words
        are the ten functions); see State below.
        Behavior reads it back after the update to special-case THROWN and to
        decide whether the drop shadow is refreshed. It sat inside pad_354 until
@@ -131,7 +131,7 @@ struct daObjTatefuda_c : dBgActor_c {
        the ROM does not have -- but keeping it inline also keeps this class
        without a key function, so no translation unit that merely includes this
        header emits _ZTV15daObjTatefuda_c. The out-of-line D1 and D0
-       and are still C translation units defining extern "C" free
+       are still C translation units defining extern "C" free
        functions under the mangled names, exactly as include/dActor_c.h describes;
        neither defines daObjTatefuda_c::~daObjTatefuda_c. */
     virtual ~daObjTatefuda_c() {}

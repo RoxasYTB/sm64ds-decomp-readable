@@ -19,8 +19,7 @@
  * where the cartridge has it.
  *
  * What stays:
- * - gWcObj03ModelFile is the ModelFile, defined here; symbols.txt
- *   has no recovered name, so it is not coined.
+ * - gWcObj03ModelFile is the ModelFile, defined here.
  * - Address-valued `&mAngle.y` in Behavior: a named increment CSEs the field
  *   address. The cartridge keeps r1 as &mAngle.y for both the halfword load
  *   and store.
@@ -38,16 +37,21 @@ enum d_a_obj_wc_obj03_AssetId {
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_wc_obj03_ActorId {
+    ACTOR_WC_MIZU = 101,
+    ACTOR_PLAYER = 191,
+};
+
 /* This TU's file handle: the water-diamond model, file 0x6d0. InitResources
  * loads it, CleanupResources releases it. Defined at the end of this file so
  * the constructor does not enter .text. */
 extern ModelFile gWcObj03ModelFile;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Actor 0xbf is the player. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Historical alias: WaterDiamond_Spawn -- this entry point carried the
@@ -69,7 +73,6 @@ daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::InitResources()
 {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
@@ -81,7 +84,6 @@ int daObjWc_Obj03_c::InitResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::Behavior()
 {
@@ -109,14 +111,12 @@ int daObjWc_Obj03_c::Behavior()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::Render()
 {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* daObjWc_Obj03_c::CleanupResources -- vtable slot 3. Releases the one shared
  * file the class holds; it never touches `this`, which is why the legacy C form
@@ -128,7 +128,6 @@ int daObjWc_Obj03_c::CleanupResources()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::UpdateModelTransform()
 {
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
@@ -138,14 +137,13 @@ void daObjWc_Obj03_c::UpdateModelTransform()
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::SetWaterID()
 {
   dActor_c *water;
   if (mWaterID != 0) return;
   water = 0;
   for (;;) {
-    water = dActor_c::FindWithActorID(0x65, water);
+    water = dActor_c::FindWithActorID(ACTOR_WC_MIZU, water);
     if (water == 0)
         break;
     if (mWaterParam == ((daObjWc_Mizu_c *)water)->mUseSpawnPosY) {
@@ -157,7 +155,6 @@ void daObjWc_Obj03_c::SetWaterID()
   MarkForDestruction();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::CheckClsnWithPlayer()
 {
@@ -182,7 +179,6 @@ void daObjWc_Obj03_c::CheckClsnWithPlayer()
     Sound::PlayBank3(0x63, mCamSpacePos);
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjWc_Obj03_c.h and declared LAST. Two measurements force that:

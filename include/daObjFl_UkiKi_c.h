@@ -8,8 +8,8 @@
  * dBgActor_c whose Behavior drives mPos.y off the shared sine table and drags
  * the mesh collider along with it.
  *
- * NAME: daObjFl_UkiKi_c is the cartridge's own RTTI spelling -- _ZTS at ov022
- * is the byte string "15daObjFl_UkiKi_c", and _ZTI
+ * NAME: daObjFl_UkiKi_c is the cartridge's own RTTI spelling -- _ZTS15daObjFl_UkiKi_c (ov022)
+ * is the byte string "15daObjFl_UkiKi_c", and _ZTI15daObjFl_UkiKi_c
  * reads [__si_class_type_info+8, that string, _ZTI10dBgActor_c], so the ROM
  * also states the direct base.
  *

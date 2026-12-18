@@ -2,7 +2,7 @@
 // Timed floor switches and the switch which reveals a star.
 //
 // The state handlers and their helpers are daObjSwitch_c members, and the
-//.data records.. store {init, exec} pointer-to-member pairs
+// .data records store {init, exec} pointer-to-member pairs
 // over them (sSwitchStates). Reverse source order preserves the retail
 // text order.
 //
@@ -32,6 +32,14 @@ enum daObjSwitch_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSwitch_c_ActorId {
+    ACTOR_HANSWITCH = 11,
+    ACTOR_STAR_SWITCH = 12,
+    ACTOR_STAR = 178,
+    ACTOR_PLAYER = 191,
+};
 
 namespace Event { int ClearBit(unsigned int bit); void SetBit(unsigned int bit); }
 
@@ -69,11 +77,11 @@ void UnloadSilverStarAndNumber();
    HANSWITCH); 0xbf is PLAYER. These int-returning predicates are what make
    the ROM materialize 0/1 before testing it. */
 static inline int IsStarSwitch(dActor_c *actor) {
-    return actor->actorID == 0xc;
+    return actor->actorID == ACTOR_STAR_SWITCH;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjSwitch_c through RTTI,
@@ -291,20 +299,20 @@ void daObjSwitch_c::StateIdleInit() {
     mTimer = 0;
     mPressTimer = 5;
     mMusicFadeDone = 0;
-    p = dActor_c::FindWithActorID(0xb, 0);
+    p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, 0);
     while (p != 0) {
         if (p != this) {
             if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
         }
-        p = dActor_c::FindWithActorID(0xb, p);
+        p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, p);
     }
     if (ok != 0) {
-        p = dActor_c::FindWithActorID(0xc, 0);
+        p = dActor_c::FindWithActorID(ACTOR_STAR_SWITCH, 0);
         while (p != 0) {
             if (p != this) {
                 if (static_cast<daObjSwitch_c *>(p)->mState != SWITCH_STATE_IDLE) ok = 0;
             }
-            p = dActor_c::FindWithActorID(0xc, p);
+            p = dActor_c::FindWithActorID(ACTOR_STAR_SWITCH, p);
         }
     }
     if (ok != 0)
@@ -425,13 +433,13 @@ void daObjSwitch_c::UpdateClsnMatrix() {
 int daObjSwitch_c::FindTargetStar() {
     dActor_c *star;
     if (mTargetActorID) return 0;
-    star = dActor_c::FindWithActorID(0xb2, 0);
+    star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
     while (star) {
         if (mStarID == static_cast<daStar_c *>(star)->mStarID) {
             mTargetActorID = star->uniqueID;
             return 1;
         }
-        star = dActor_c::FindWithActorID(0xb2, star);
+        star = dActor_c::FindWithActorID(ACTOR_STAR, star);
     }
     return 0;
 }

@@ -33,11 +33,11 @@ struct ResourceDescriptor;
  * (daObjKaitendai_c::Behavior, now `_ZN16daObjKaitendai_c8BehaviorEv`) reads this+0x94,
  * which is dBgActor_c's mPrevAngle.y, and
  * otherwise only calls dBgActor_c::UpdateModelPosAndRotY and the guarded
- * UpdateClsnPosAndRot. Its own Render (`func_ov002_020b66f0`) dispatches through
+ * UpdateClsnPosAndRot. Its own Render (daObjKaitendai_c::Render) dispatches through
  * the dExtSimpleModel_c at 0xd4. Its own destructor destroys only dBgActor_c's two members. And
  * all five factories -- daObjBk_Ukisima_c_classInit, daObjFl_Koma_D_c_classInit,
  * daObjWc_Obj07_c_classInit, RotatingPlatformRr_Spawn and
- * daObjKm3_Kaitendai_c_classInit (historical alias func_ov047_021113bc),
+ * daObjKm3_Kaitendai_c_classInit,
  * which is daObjKm3_Kaitendai_c's real factory -- pass 800 = 0x320 to
  * fBase_c::operator new, which is sizeof(dBgActor_c) exactly. There is no room for
  * a field anywhere in this class or in any of the five leaves.
@@ -76,8 +76,8 @@ struct daObjKaitendai_c : dBgActor_c {
     s32 Behavior();
     s32 Render(); /* slot 9, daObjKaitendai_c::Render -- mModel.Render(0) */
     /* The shared halves of slots 0 and 3 that every leaf calls with its own
-       file table: daObjKaitendai_c::InitResourcesFrom (load, place, seed the spin step) and
-       (disable the mesh, release both files). */
+       file table: InitResourcesFrom (load, place, seed the spin step) and
+       CleanupResourcesFrom (disable the mesh, release both files). */
     int InitResourcesFrom(ResourceDescriptor *, s16);
     int CleanupResourcesFrom(ResourceDescriptor *);
     /* THE NULL SLOTS THE NOTE ABOVE ALREADY NAMES, SPELT SO THE COMPILER AGREES.

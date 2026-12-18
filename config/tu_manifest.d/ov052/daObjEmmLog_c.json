@@ -513,7 +513,7 @@
       "source": "0x021124dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211ba2c",
+      "symbol": "sEmmLogClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211ba2c"

@@ -27,8 +27,8 @@
  *   class RTTI/vtable without a forcing object.
  *
  * Known limits:
- *   gFmBattanModelFile / 02112080 are resource handles this TU's sinit
- *   owns; data_ov064_0211ba4c (CLPS) is overlay .data.
+ *   gFmBattanModelFile / gFmBattanCollisionFile are resource handles this
+ *   TU's sinit owns; sFmBattanClpsBlock (CLPS) is overlay .data.
  *   No daPly_c.h / dCamera_c.h.
  */
 
@@ -44,7 +44,7 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-extern CLPS_Block data_ov064_0211ba4c;
+extern CLPS_Block sFmBattanClpsBlock;
 
 /* The retail static initializer constructs these two 8-byte resource handles
  * in source order and lets the C++ runtime register their destructors. */
@@ -70,7 +70,7 @@ int daObjFm_Battan_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *file = dBgW_Kc::LoadFile(gFmBattanCollisionFile);
-    mMeshCollider.SetFile(file, mClsnMat, 0x1000, mAngle.y, data_ov064_0211ba4c);
+    mMeshCollider.SetFile(file, mClsnMat, 0x1000, mAngle.y, sFmBattanClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.Enable(this);
 

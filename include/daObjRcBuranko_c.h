@@ -43,10 +43,10 @@ struct daObjRcBuranko_c : dBgActor_c {
     virtual ~daObjRcBuranko_c() {} /* slots 16 (D1), 17 (D0) */
 
     /* declared in reverse of ROM address order, as the TU emits them */
-    int InitResources();    /* slot 0 -- */
-    int Behavior();         /* slot 6 -- */
-    int Render();           /* slot 9 -- */
-    int CleanupResources(); /* slot 3 -- */
+    int InitResources();    /* slot 0 */
+    int Behavior();         /* slot 6 */
+    int Render();           /* slot 9 */
+    int CleanupResources(); /* slot 3 */
 
     void UpdateModelMatrix();
 };

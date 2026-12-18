@@ -5,8 +5,7 @@
  * destructor pair, UpdateShadow, CleanupResources, Render, Behavior,
  * InitResources and the registry factory daObjCtMecha09_c_classInit. The
  * unit is bounded below by daObjCtMecha08_c's classInit pair (ending at
- * daObjCtMecha09_c::~daObjCtMecha09_c) and above by __sinit_ov065_0211c110 in.init;.text ends at
- * sPlatformBones.
+ * daObjCtMecha09_c::~daObjCtMecha09_c) and above by __sinit_ov065_0211c110 in .init.
  *
  * The out-of-line destructor is the key function, so this TU emits the
  * vtable and RTTI. Under `#pragma defer_codegen off` it comes out D1, D0,

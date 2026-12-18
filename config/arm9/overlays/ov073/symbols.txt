@@ -157,8 +157,8 @@ sDefeatCutscene2State kind:bss addr:0x021233e0
 sDefeatFallState kind:bss addr:0x021233f0
 sFirstWaypointHopState kind:bss addr:0x02123400
 sDefeatCutscene3State kind:bss addr:0x02123410
-data_ov073_02123420 kind:bss addr:0x02123420
-data_ov073_02123424 kind:bss addr:0x02123424
+sEwbIceCSpawnCount kind:bss addr:0x02123420
+sEwbIceBSpawnCount kind:bss addr:0x02123424
 gEwbIceAModelFile kind:bss addr:0x02123428
 gEwbIceBModelFile kind:bss addr:0x02123430
 gEwbIceCCollisionFile kind:bss addr:0x02123438

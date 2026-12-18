@@ -126,8 +126,8 @@ sBlockSUpdateBrokenPmf kind:data(any) addr:0x0213c4b8
 sBlockSEnterBrokenPmf kind:data(any) addr:0x0213c4c0
 sBlockSResources kind:data(any) addr:0x0213c4c8
 _ZTI13daObjBlockS_c kind:data(any) addr:0x0213c4d4
-data_ov098_0213c4e0 kind:data(any) addr:0x0213c4e0
-data_ov098_0213c4f0 kind:data(any) addr:0x0213c4f0
+sBlockSThrowHorzSpeeds kind:data(any) addr:0x0213c4e0
+sBlockSThrowVertSpeeds kind:data(any) addr:0x0213c4f0
 _ZTS13daObjBlockS_c kind:data(any) addr:0x0213c500
 g_profile_BLOCK_S kind:data(any) addr:0x0213c510 ambiguous
 _ZTV13daObjBlockS_c kind:data(any) addr:0x0213c534

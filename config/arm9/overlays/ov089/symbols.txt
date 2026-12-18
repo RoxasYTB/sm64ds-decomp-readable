@@ -31,7 +31,7 @@ __sinit_d_a_obj_key.cpp kind:function(arm,size=0x220) addr:0x021328d4
 @710 kind:data(any) addr:0x02132b38
 @724 kind:data(any) addr:0x02132b30
 @726 kind:data(any) addr:0x02132b28
-data_ov089_02132b40 kind:data(any) addr:0x02132b40
+sKeyStarColliderOffset kind:data(any) addr:0x02132b40
 _ZTI10daObjKey_c kind:data(any) addr:0x02132b4c
 _ZTS10daObjKey_c kind:data(any) addr:0x02132b58
 g_profile_OBJ_KEY kind:data(any) addr:0x02132b68

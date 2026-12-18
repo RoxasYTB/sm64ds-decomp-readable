@@ -1,5 +1,5 @@
 //cpp
-/* daObjFl_Amilift_c: a platform that rides a path,,
+/* daObjFl_Amilift_c: a platform that rides a path. ov064,
  * 14 functions. It walks between the nodes of a PathPtr, sinks a little while
  * the player stands on it and bobs on a sine table.
  *
@@ -9,9 +9,9 @@
  * daObjFl_Amilift_c_classInit.
  *
  * STATES: mState indexes a three-entry table of pointers-to-member at
- * sFlAmiliftStates, filled by ov064's __sinit from the constants at
- * @107, @108 and @109 (the ROM words are, in order,
- * daObjFl_Amilift_c::StateWait, daObjFl_Amilift_c::StateForward, daObjFl_Amilift_c::StateBackward):
+ * sFlAmiliftStates, filled by ov064's __sinit from three member-pointer
+ * constants (the ROM words are, in order, daObjFl_Amilift_c::StateWait,
+ * daObjFl_Amilift_c::StateForward, daObjFl_Amilift_c::StateBackward):
  *
  *     0  StateWait      wait for the player, 20 frames, then walk forward
  *     1  StateForward   walk forward; at the last node switch to 2
@@ -41,6 +41,11 @@ enum daObjFl_Amilift_c_AssetId { ASSET_FL_AMILIFT_BMD = 0x05ef, ASSET_FL_AMILIFT
 #include "cstd.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Amilift_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
 
 /* Lets Behavior call the state table's entries as members of the lift. */
 typedef void (daObjFl_Amilift_c::*LiftStateFn)();
@@ -289,7 +294,7 @@ LiftState sFlAmiliftStates[3] = {
 /* The player (actor 0xbf) touched the lift: raise mRiderOn, which Behavior
  * reads to sink the lift and clears every frame. */
 void daObjFl_Amilift_c::OnStoodOn(dActor_c *other) {
-    u8 isPlayer = other->actorID == 0xbf;
+    u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mRiderOn = 1;
 }

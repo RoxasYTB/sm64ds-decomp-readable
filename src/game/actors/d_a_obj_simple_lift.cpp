@@ -69,6 +69,17 @@ extern const u16 sSimpleLiftAngleOffsets[8] = {
 #include "dBgW.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSimpleLift_c_ActorId {
+    ACTOR_BK_TRANSBAR = 55,
+    ACTOR_RC_RIFT01 = 124,
+    ACTOR_KM1_DERU = 138,
+    ACTOR_KM2_RIFUT02 = 146,
+    ACTOR_KM2_RIFUT01 = 147,
+    ACTOR_KM3_DERU01 = 154,
+    ACTOR_KM3_DERU02 = 155,
+};
+
 /* Per-variant asset row: the model file, the collision file and the CLPS block,
  * indexed by mVariant. Heading offsets and travel times are sSimpleLiftAngleOffsets /
  * 02134504. */
@@ -154,25 +165,25 @@ int daObjSimpleLift_c::Behavior() {
 
 int daObjSimpleLift_c::InitResources() {
     switch (actorID) {
-    case 0x37:
+    case ACTOR_BK_TRANSBAR:
         mVariant = 6;
         break; /* BK_TRANSBAR */
-    case 0x7c:
+    case ACTOR_RC_RIFT01:
         mVariant = 3;
         break; /* RC_RIFT01 */
-    case 0x93:
+    case ACTOR_KM2_RIFUT01:
         mVariant = 4;
         break; /* KM2_RIFUT01 */
-    case 0x9b:
+    case ACTOR_KM3_DERU02:
         mVariant = 2;
         break; /* KM3_DERU02 */
-    case 0x8a:
+    case ACTOR_KM1_DERU:
         mVariant = 0;
         break; /* KM1_DERU */
-    case 0x9a:
+    case ACTOR_KM3_DERU01:
         mVariant = 1;
         break; /* KM3_DERU01 */
-    case 0x92:
+    case ACTOR_KM2_RIFUT02:
         mVariant = 5;
         break; /* KM2_RIFUT02 */
     }

@@ -115,8 +115,8 @@ _ZTS23daObjRotateUpdownLift_c kind:data(any) addr:0x02134bdc
 g_profile_UPDOWN_LIFT kind:data(any) addr:0x02134bf8 ambiguous
 g_profile_HS_UPDOWN_LIFT kind:data(any) addr:0x02134c14 ambiguous
 sRotateUpdownLiftFiles kind:data(any) addr:0x02134c30
-data_ov091_02134c34 kind:data(any) addr:0x02134c34
-data_ov091_02134c38 kind:data(any) addr:0x02134c38
+sRotateUpdownLiftCollisionColumn kind:data(any) addr:0x02134c34
+sRotateUpdownLiftClpsColumn kind:data(any) addr:0x02134c38
 _ZTV23daObjRotateUpdownLift_c kind:data(any) addr:0x02134c5c
 sUpdownPaths kind:data(any) addr:0x02134cdc
 data_ov091_02134d1c kind:data(any) addr:0x02134d1c

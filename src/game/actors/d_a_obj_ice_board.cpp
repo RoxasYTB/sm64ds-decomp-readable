@@ -43,7 +43,7 @@ extern CLPS_Block data_ov002_0210d754;
 
 /* Every instruction the cartridge has here falls out of the one `new`.
  * daObjIceBoard_c_classInit loads 0x320 -- the class's own size -- into the header's leaf
- * operator new; daObjIceBoard_c_classInit calls dBgActor_c's C2 and the store
+ * operator new, then calls dBgActor_c's C2 and the store
  * lays down this class's vptr. The null check is the one `new` itself emits.
  * The implicit constructor is what keeps the intervening dBgActor_c
  * construction inlined; declaring a constructor of our own would emit a `bl`

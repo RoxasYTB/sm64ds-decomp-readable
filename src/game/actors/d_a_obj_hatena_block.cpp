@@ -222,7 +222,7 @@ AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA *
 ClsnFile gHatenaBoxCollisionFile(ASSET_HATENA_BOX_KCL);                    /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables
-   below. Their complete.data contribution is. */
+   below. Their complete .data contribution is. */
 
 /* The three PMF tables, in static-initializer order: the mState {enter,
    update} rows, the per-content spawner grid (eight rows of four columns,

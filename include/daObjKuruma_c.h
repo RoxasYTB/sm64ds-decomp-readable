@@ -23,7 +23,7 @@
  * their own and _ZTV10dBgActor_c, which is the same fact the RTTI records.
  *
  * NO FIELDS OF ITS OWN, and that is measured rather than assumed. Its own
- * Behavior and Render (`func_ov002_020b68f8`) reach
+ * Behavior and Render reach
  * nothing above dBgActor_c -- Behavior is UpdateModelPosAndRotY plus the guarded
  * UpdateClsnPosAndRot, Render dispatches through the dExtSimpleModel_c at 0xd4. Its own
  * destructor destroys only dBgActor_c's two members. And both factories,
@@ -45,7 +45,7 @@ struct daObjKuruma_c : dBgActor_c {
 
     /* --- vtable --- */
     /* INLINE ON PURPOSE -- see include/dBgActor_c.h. The out-of-line copy is
-*/
+       daObjKuruma_c's D1 destructor. */
     virtual ~daObjKuruma_c() {}
 
     /* The two own overrides the banner above already lists, spelled WITHOUT the

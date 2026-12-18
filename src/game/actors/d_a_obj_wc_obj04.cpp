@@ -35,7 +35,6 @@ extern ClsnFile gWcObj04CollisionFile;
 extern CLPS_Block data_ov029_0211304c;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Historical alias: SwitchActivatedPlank_Spawn -- this entry point carried the
  * project's coined class name until the ROM's RTTI name was adopted.
  * The ROM proves the class through RTTI (_ZTS15daObjWc_Obj04_c at
@@ -44,7 +43,7 @@ extern CLPS_Block data_ov029_0211304c;
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjWc_Obj04_c_classInit loads 0x3a8 -- the class's own size -- into the header's leaf
- * operator new; daObjWc_Obj04_c_classInit calls dBgActor_c's C2, the store
+ * operator new, then calls dBgActor_c's C2, the store
  * lays down this class's vptr, and dExtSimpleModel_c's C1 at 0x320 follows. The null
  * check is the one `new` itself emits. The implicit constructor is what
  * keeps the intervening construction inlined; declaring a constructor of
@@ -53,7 +52,6 @@ daObjWc_Obj04_c *daObjWc_Obj04_c_classInit() {
     return new daObjWc_Obj04_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj04_c::InitResources() {
     mModel2.SetFile(dExtSimpleModel_c::LoadFile(gWcObj04ModelFile), 1, -1);
@@ -71,7 +69,6 @@ int daObjWc_Obj04_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj04_c::Behavior() {
     mMeshCollider.SetClipRadius(0x100000);
@@ -109,7 +106,6 @@ int daObjWc_Obj04_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj04_c::Render() {
     if (mVisible != 0) {
         mModel2.Render(0);
@@ -117,7 +113,6 @@ int daObjWc_Obj04_c::Render() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj04_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
@@ -129,7 +124,6 @@ int daObjWc_Obj04_c::CleanupResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The plank model's matrix: yaw plus position >> 3 (world fix12 to model units). */
 void daObjWc_Obj04_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mModel2.mat4x3, mAngle.y);
@@ -139,7 +133,6 @@ void daObjWc_Obj04_c::UpdateModelMatrix() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The plank collision matrix: yaw plus the world position. */
 void daObjWc_Obj04_c::UpdateClsnMatrix() {
     Matrix4x3_FromRotationY(&mClsnMat2, mAngle.y);
@@ -148,7 +141,6 @@ void daObjWc_Obj04_c::UpdateClsnMatrix() {
     mClsnMat2.t.z = mPos.z;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjWc_Obj04_c.h and declared LAST. Two measurements force that:

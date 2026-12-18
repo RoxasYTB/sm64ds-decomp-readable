@@ -10,7 +10,7 @@
  * this header used to gloss it with is gone. The ROM's
  * __si_class_type_info record gives it one direct base, dActor_c at offset
  * zero, and its 31-slot vtable has the same extent as that base. Slots 0, 3,
- * 6, 9, 16 and 17 are the only overrides. `_ZTV11daObjTbox_c` is that table,
+ * 6, 9, 16 and 17 are the only overrides. `_ZTV11daObjTbox_c` is that table.
  *
  * The state ownership is ROM-backed rather than inferred from adjacency. The
  * overlay initializer copies six PMF constants into the table at

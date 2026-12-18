@@ -6,14 +6,14 @@
 
 /* daObjCtRotateBlock_c -- the rotating cube on Tick Tock Clock.
  *
- * NAME: the cartridge spells this class daObjCtRotateBlock_c. The typeinfo
- * word of the vtable header, (address point - 4), is
- * That __si_class_type_info record reads [
- * (_ZTVN3abi20__si_class_type_infoE),,], and the string
- * is "20daObjCtRotateBlock_c". The tree previously called the
+ * NAME: the cartridge spells this class daObjCtRotateBlock_c. The typeinfo word of
+ * the vtable header (address point - 4) is _ZTI20daObjCtRotateBlock_c, an
+ * __si_class_type_info record whose name string is "20daObjCtRotateBlock_c".
+ * The tree previously called the
  * class TtcRotatingCube, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct, at offset zero -- the record's third word is
+ * _ZTI10dBgActor_c.
  *
  * MEMBERS: the factories construct a dExtSimpleModel_c at 0x320 and a dExtShadowModel_c at
  * 0x380; D1/D0 destroy them in reverse (_ZN17dExtShadowModel_cD1Ev at +0x380,

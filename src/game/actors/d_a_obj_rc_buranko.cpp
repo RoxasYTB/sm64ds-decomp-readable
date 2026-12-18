@@ -56,7 +56,6 @@ extern ModelFile gRcBurankoModelFile; /* the platform's BMD */
 extern CLPS_Block data_ov036_02112b68;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjRcBuranko_c through
    RTTI, allocation size, vtable identity, and the RC_BURANKO registry profile;
    later EAD lineage supplies classInit. Exact original spelling is not
@@ -65,7 +64,6 @@ daObjRcBuranko_c *daObjRcBuranko_c_classInit() {
     return new daObjRcBuranko_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gRcBurankoModelFile), 1, -1);
@@ -87,7 +85,6 @@ int daObjRcBuranko_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::Behavior() {
     /* The whole pendulum is these four lines: a constant 4-unit acceleration
        always pointed back at zero, integrated into the angle. There is no
@@ -107,13 +104,11 @@ int daObjRcBuranko_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
@@ -124,7 +119,6 @@ int daObjRcBuranko_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Private "put the model where the actor is" helper: rebuilds mModel.mat4x3
  * from the actor's three angles, then writes the actor position >> 3 into
@@ -137,7 +131,6 @@ void daObjRcBuranko_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjRcBuranko_c.h and declared FIRST. Two measurements force that:

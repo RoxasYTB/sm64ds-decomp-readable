@@ -47,7 +47,7 @@
  *
  * THE CLASS NAME IS THE CARTRIDGE'S, not coined. _ZTI13daObjWakame_c is a
  * __si_class_type_info whose _ZTS reads exactly `13daObjWakame_c`
- * and whose one base, at subobject offset 0, is = _ZTI8dActor_c.
+ * and whose one base, at subobject offset 0, is _ZTI8dActor_c.
  */
 struct daObjWakame_c : dActor_c {
     dExtAnmModel_c mAnmModel; /* 0x0d4 -- model and its animation */
@@ -55,10 +55,10 @@ struct daObjWakame_c : dActor_c {
     /* All four are overrides of fBase_c/dActor_c, not new members -- see the
        vtable diff above. `virtual` is redundant to the compiler and costs no
        codegen; it is written so a reader can tell these from a plain member. */
-    virtual s32 InitResources();    /* slot 0 -- */
-    virtual s32 CleanupResources(); /* slot 3 -- */
-    virtual s32 Behavior();         /* slot 6 -- */
-    virtual s32 Render();           /* slot 9 -- */
+    virtual s32 InitResources();    /* slot 0 */
+    virtual s32 CleanupResources(); /* slot 3 */
+    virtual s32 Behavior();         /* slot 6 */
+    virtual s32 Render();           /* slot 9 */
 
     void UpdateModelTransform();
 
@@ -70,8 +70,8 @@ struct daObjWakame_c : dActor_c {
        out in ROM order and there is no D2 at all.
 
        SAFE ONLY BECAUSE THIS CLASS IS A LEAF, and that is measured rather than
-       assumed: _ZTI13daObjWakame_c,, occurs exactly once as a
-       word anywhere under extracted/ -- at ov002 file offset 0x5c554, which is
+       assumed: _ZTI13daObjWakame_c occurs exactly once as a
+       word anywhere under extracted/, in ov002, at
        the typeinfo slot of its own vtable header at _ZTV-4 (the
        address point in symbols.txt is). The scan reports two hits
        because extracted/dsd/arm9_overlays/ov002.bin and

@@ -213,7 +213,7 @@ sTTCRotatingSolidInitialDelays kind:data(any) addr:0x0211cfa4
 sCtRotateBlockTurnSteps kind:data(any) addr:0x0211cfa8
 _ZTI20daObjCtRotateBlock_c kind:data(any) addr:0x0211cfac
 _ZTS20daObjCtRotateBlock_c kind:data(any) addr:0x0211cfb8
-data_ov065_0211cfd0 kind:data(any) addr:0x0211cfd0
+sCtRotateBlockFiles kind:data(any) addr:0x0211cfd0
 data_ov065_0211cfd4 kind:data(any) addr:0x0211cfd4
 data_ov065_0211cfd8 kind:data(any) addr:0x0211cfd8
 g_profile_CT_MECHA01 kind:data(any) addr:0x0211cfe8 ambiguous
@@ -226,9 +226,9 @@ _ZTV16daObjCtMecha03_c kind:data(any) addr:0x0211d0ec
 sCtMecha04TextureAnimationFiles kind:data(any) addr:0x0211d16c
 _ZTI16daObjCtMecha04_c kind:data(any) addr:0x0211d174
 _ZTS16daObjCtMecha04_c kind:data(any) addr:0x0211d180
-data_ov065_0211d194 kind:data(any) addr:0x0211d194
-data_ov065_0211d198 kind:data(any) addr:0x0211d198
-data_ov065_0211d19c kind:data(any) addr:0x0211d19c
+sCtMecha04ModelColumn kind:data(any) addr:0x0211d194
+sCtMecha04CollisionColumn kind:data(any) addr:0x0211d198
+sCtMecha04ClpsColumn kind:data(any) addr:0x0211d19c
 g_profile_CT_MECHA04S kind:data(any) addr:0x0211d1ac ambiguous
 g_profile_CT_MECHA04L kind:data(any) addr:0x0211d1c8 ambiguous
 _ZTV16daObjCtMecha04_c kind:data(any) addr:0x0211d1ec
@@ -240,7 +240,7 @@ _ZTV16daObjCtMecha05_c kind:data(any) addr:0x0211d2b4
 sTTCCogNormalSpeeds kind:data(any) addr:0x0211d334
 _ZTI18daObjCtKaitendai_c kind:data(any) addr:0x0211d338
 _ZTS18daObjCtKaitendai_c kind:data(any) addr:0x0211d344
-data_ov065_0211d35c kind:data(any) addr:0x0211d35c
+sCtKaitendaiResources kind:data(any) addr:0x0211d35c
 data_ov065_0211d360 kind:data(any) addr:0x0211d360
 data_ov065_0211d364 kind:data(any) addr:0x0211d364
 g_profile_CT_MECHA06 kind:data(any) addr:0x0211d374 ambiguous

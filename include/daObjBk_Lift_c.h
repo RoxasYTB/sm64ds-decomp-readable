@@ -50,7 +50,7 @@ struct daObjBk_Lift_c : dBgActor_c {
     void OnStoodOn(dActor_c *);
     virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
     /* dBgActor_c's own slot, overridden here: _ZTV14daObjBk_Lift_c+0x7c relocates to
-       while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
+       daObjBk_Lift_c::Kill while _ZTV10dBgActor_c+0x7c relocates to _ZN10dBgActor_c4KillEv. An
        override, so it adds no slot and no field. */
     virtual void Kill(); /* slot 31 */
 };

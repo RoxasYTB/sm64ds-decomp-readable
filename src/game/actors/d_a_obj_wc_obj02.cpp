@@ -26,6 +26,11 @@ enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL 
 #include "SharedFilePtr.h"
 #include "SpawnInfo.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_wc_obj02_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* local extern: no shared header declares these. */
 void func_02012694(unsigned int a, const Vector3 *p);
 
@@ -34,7 +39,6 @@ extern ClsnFile gWcObj02CollisionFile;
 extern CLPS_Block data_ov029_0211302c;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: ArrowLift_Spawn. Attribution stays on
  * daObjWc_Obj02_c_classInit. */
@@ -42,7 +46,6 @@ daObjWc_Obj02_c *daObjWc_Obj02_c_classInit() {
     return new daObjWc_Obj02_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* The mesh collider's stood-on callback gets three arguments; OnStoodOn
  * wants the last two. long_calls emits the pooled `ldr ip,[pc,#8]; bx ip`
@@ -54,16 +57,14 @@ void daObjWc_Obj02_c::StoodOnCallback(void *collider, daObjWc_Obj02_c *self, dAc
 #pragma long_calls off
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Arms mTriggered when the actor standing on the lift is the player (0xbf).
  * The unsigned char temporary is load-bearing. */
 void daObjWc_Obj02_c::OnStoodOn(dActor_c *other) {
-    unsigned char ok = other->actorID == 0xbf;
+    unsigned char ok = other->actorID == ACTOR_PLAYER;
     if (ok)
         mTriggered = 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj02_c::InitResources() {
     {
@@ -88,7 +89,6 @@ int daObjWc_Obj02_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj02_c::Behavior() {
     switch (mState) {
@@ -135,13 +135,11 @@ int daObjWc_Obj02_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj02_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj02_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {

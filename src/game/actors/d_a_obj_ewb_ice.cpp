@@ -126,8 +126,8 @@ void func_02012694(unsigned int id, const Vector3 *pos);
 extern int gLevelMinY;
 /* Per-variant spawn counters. The ROM gives each a four-byte slot even
  * though the code steps a byte. */
-u8 data_ov073_02123420[4];
-u8 data_ov073_02123424[4];
+u8 sEwbIceCSpawnCount[4];
+u8 sEwbIceBSpawnCount[4];
 extern char sEwbIceModelColumn[];
 extern char sEwbIceCollisionColumn[];
 extern char sEwbIceClpsColumn[];
@@ -324,14 +324,14 @@ int daObjEwbIce_c::InitResources() {
         break;
     case ACTOR_EWB_ICE_B:
         mTimer = kReportFrames;
-        mSpawnIndex = data_ov073_02123424[0];
-        data_ov073_02123424[0]++;
+        mSpawnIndex = sEwbIceBSpawnCount[0];
+        sEwbIceBSpawnCount[0]++;
         mVariant = 1;
         break;
     case ACTOR_EWB_ICE_C:
         mTimer = kReportFrames;
-        mSpawnIndex = data_ov073_02123420[0];
-        data_ov073_02123420[0]++;
+        mSpawnIndex = sEwbIceCSpawnCount[0];
+        sEwbIceCSpawnCount[0]++;
         mVariant = 2;
         break;
     }

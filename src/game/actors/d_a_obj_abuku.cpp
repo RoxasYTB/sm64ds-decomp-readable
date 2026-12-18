@@ -6,8 +6,9 @@
  *
  * mwccarm 2004/b56 emits one .text section per function in reverse source
  * order. Keep the ROM-high factory first. The inline destructor in
- * daObjAbuku_c.h emits retail D1 then D0 and no D2.
- *
+ * daObjAbuku_c.h emits retail D1 then D0 and no D2. ROM order:
+ *   D1, D0, Pop, IsNearWaterSurface, Behavior, InitResources,
+ *   daObjAbuku_c_classInit.
  *
  * Notes:
  * - The sway is FX_CosIdx((u16)mSwayAngle >> 4): an s16 angle, sign-extended
@@ -31,10 +32,14 @@
 #include "ParticleIds.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjAbuku_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* arm9 C helpers with no shared header. */
 int SurfaceInfo_TestFlag0x20(int *p);
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 daObjAbuku_c *daObjAbuku_c_classInit() {
     return new daObjAbuku_c();
@@ -44,7 +49,6 @@ extern "C" SpawnInfo<daObjAbuku_c> g_profile_OBJ_ABUKU = {
     daObjAbuku_c_classInit, 0x0123, 0x00a1, 0, 0x00060000, 0x00200000, 0x01000000, 0};
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjAbuku_c::InitResources() {
     mdCcAc_c.Init(this, 0x96000, 0x96000, 0x100002, 0);
     mLifeTimer = 300;
@@ -52,10 +56,9 @@ int daObjAbuku_c::InitResources() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::Behavior() {
     mSwayAngle += 0x400;
@@ -82,7 +85,6 @@ int daObjAbuku_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Water probe cast down from 500 units above the bubble: it hits only once
    the surface is within that reach, and the bubble pops there. */
 int daObjAbuku_c::IsNearWaterSurface() {
@@ -105,7 +107,6 @@ int daObjAbuku_c::IsNearWaterSurface() {
     return 0;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjAbuku_c::Pop() {
     Sound::PlayBank3(0xb, mCamSpacePos);

@@ -9,16 +9,17 @@
  * anything it touches carrying the player's actor ID is hurt for 2.
  *
  * What the cartridge proves:
- * _ZTS _ZTS12daObjShell_c "12daObjShell_c"
- * _ZTI _ZTI12daObjShell_c __si_class_type_info; one direct base, dActor_c
- * at offset zero
- * _ZTV _ZTV12daObjShell_c the address point; 31 slots, the same extent as
+ *   _ZTS  "12daObjShell_c"
+ *   _ZTI  __si_class_type_info; one direct base, dActor_c
+ *                           at offset zero
+ *   _ZTV  the address point; 31 slots, the same extent as
  *                           dActor_c, with 0, 3, 6, 9, 16 and 17 overridden
- * profile g_profile_OBJ_SHELL, whose factory word is
+ *   profile  g_profile_OBJ_SHELL, whose factory word is
+ *                           daObjShell_c_classInit
  *   size  0x174             the literal the factory hands operator new
  * The RTTI name is the ROM's own; no class name here is coined.
  *
- * The TU is the contiguous run ending this overlay's
+ * The TU is the contiguous run that ends this overlay's
  * .text: daObjTbox_c stops on its left edge, and every function inside is a
  * daObjShell_c member, its factory or its own unnamed helper.
  *

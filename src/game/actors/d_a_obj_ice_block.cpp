@@ -12,9 +12,9 @@
  * ICE_BLOCK_LL registry). Retail does not store that spelling.
  * Historical alias: IceBlock_Spawn.
  *
- * _ZTS15daObjIceBlock_c. _ZTI15daObjIceBlock_c.
- * _ZTV15daObjIceBlock_c. InitResources is the key function,
- * first non-inline virtual: D1, D0.
+ * The ROM carries _ZTS15daObjIceBlock_c, _ZTI15daObjIceBlock_c and
+ * _ZTV15daObjIceBlock_c. InitResources is the key function (the
+ * first non-inline virtual), and the destructors come out D1 then D0.
  *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
  * section per function in the reverse of source order.

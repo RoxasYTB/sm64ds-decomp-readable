@@ -7,8 +7,8 @@
  * `#pragma defer_codegen off`, ending with the shared setup helper
  * InitResourcesFrom; the discarded class metadata is recorded in the manifest.
  *
- * Note: sKurumajikuCartMountOffsets (the four rider mount offsets, defined below)
- * keeps its linker name.
+ * Note: sKurumajikuCartMountOffsets holds the four rider mount offsets
+ * (defined below).
  */
 
 #pragma defer_codegen off

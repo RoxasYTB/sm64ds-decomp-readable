@@ -12,21 +12,21 @@
  * (MEASURED 2026-09-04 by reading extracted/dsd/arm9_overlays/ov036.bin
  * directly; ov036 base, from extracted/dsd/arm9_overlays/overlays.yaml):
  *
- * _ZTS _ZTS14daObjRc_Hane_c "14daObjRc_Hane_c" (length-prefixed)
- * _ZTI _ZTI14daObjRc_Hane_c __si_class_type_info; +4 -> (the string
- * above), +8 -> = _ZTI8dActor_c, so the
+ *   _ZTS  "14daObjRc_Hane_c" (length-prefixed)
+ *   _ZTI  __si_class_type_info; +4 -> the string above,
+ *         +8 -> _ZTI8dActor_c, so the
  *                           DIRECT base is dActor_c and nothing else.
- * _ZTV _ZTV14daObjRc_Hane_c the ADDRESS POINT itself: V-8 is a zero
- * offset-to-top, V-4 is (&_ZTI), V+0 is
- * slot 0 = (InitResources).
+ *   _ZTV  the ADDRESS POINT itself: V-8 is a zero
+ *                           offset-to-top, V-4 is &_ZTI, V+0 is
+ *                           slot 0 (InitResources).
  *   size  0x11c             daObjRc_Hane_c_classInit's own literal (284).
  *
  * IT DERIVES FROM dActor_c, NOT dBgActor_c, AND THE TABLE LENGTH SAYS SO.
  * This vtable is 31 words, not 32: it runs, and
  * is already the next class's typeinfo record (_ZTI for
  * daObjRc_Tikuwa_c -- its first word is the __si_class_type_info vptr
- * and its +4 string reads "16daObjRc_Tikuwa_c"). _ZTV8dActor_c at
- * _ZTV8dActor_c is the same 31 words long, ending. Its
+ * and its +4 string reads "16daObjRc_Tikuwa_c"). _ZTV8dActor_c
+ * is the same 31 words long. Its
  * dBgActor_c-derived neighbours in this very overlay are 32 words and carry
  * Kill in slot 31 -- daObjRc_Kaitendai_c's table runs
  * and ends on exactly that word. There is no slot 31
@@ -57,8 +57,8 @@ struct daObjRc_Hane_c : dActor_c {
     /* --- vtable --- */
     /* MEASURED -- INLINE AND FIRST ON PURPOSE. This TU is the only place the
        two destructor variants are emitted; with the body out of line mwcc
-       emits D0 ahead of D1 and the cartridge has D1 first ( before
-       ), which rombuild refuses outright. An inline body also drops
+       emits D0 ahead of D1 and the cartridge has D1 first (D1 before
+       D0), which rombuild refuses outright. An inline body also drops
        the D2 base-object variant the cartridge never carried, and declaring
        it FIRST is what makes this TU the vtable's home, so _ZTV and the RTTI
        pair land here rather than in whichever other TU happens to name them.

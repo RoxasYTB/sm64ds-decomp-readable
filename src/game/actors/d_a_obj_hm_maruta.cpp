@@ -35,8 +35,8 @@
  *
  * Note: the ov080 helpers keep their linker names and C linkage. They are
  * defined in d_a_obj_maruta.cpp and shared with daObjFlMaruta_c, so they
- * become members together with both leaves. The two per-stage tables keep
- * data_ov030_* names.
+ * become members together with both leaves. The CLPS block is stage data
+ * (src/game/stages/d_s_map_ov030.c) and keeps its placeholder name there.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -49,7 +49,7 @@ enum daObjHmMaruta_c_AssetId { ASSET_HM_MARUTA_BMD = 0x061a, ASSET_HM_MARUTA_KCL
 
 /* The model/collision/CLPS triple InitResourcesFrom and CleanupResourcesFrom take.
  * ov030's copy: its three words relocate to gHmMarutaModelFile and gHmMarutaCollisionFile, this
- * overlay's model and collision SharedFilePtrs, and to the CLPS block at
+ * overlay's model and collision SharedFilePtrs, and to the stage's CLPS block.
  **/
 extern ResourceDescriptor sHmMarutaResources;
 extern struct CLPS_Block data_ov030_02114f24;
@@ -62,7 +62,7 @@ extern "C" {
 #pragma long_calls off
 }
 
-extern int data_ov030_021159f4;
+extern int sHmMarutaMaxRollDistance;
 
 /* Reconstructed source-style name: SM64DS proves daObjHmMaruta_c through
  * RTTI, allocation size, vtable identity, and the HM_MARUTA registry
@@ -85,7 +85,7 @@ int daObjHmMaruta_c::InitResources() {
 
 /* Vtable slot 6. The word handed over reads 0x412000 on the cartridge. */
 int daObjHmMaruta_c::Behavior() {
-    return this->UpdateRolling(&data_ov030_021159f4);
+    return this->UpdateRolling(&sHmMarutaMaxRollDistance);
 }
 
 /* Vtable slot 3. */

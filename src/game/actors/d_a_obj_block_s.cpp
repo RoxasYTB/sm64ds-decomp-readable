@@ -1,6 +1,6 @@
 //cpp
 /* daObjBlockS_c -- small breakable crate (BLOCK_S, ov098).
- * 37 functions,, ending with classInit.
+ * 37 functions, ending with classInit.
  * (registry profile BLOCK_S): it sits where it is placed, can be picked up
  * and thrown by a player, spat out or swallowed, slides and bounces on
  * the floor, sinks into quicksand, and breaks (paying out three coins once)
@@ -21,7 +21,7 @@
  *
  * STATES. mState (daObjBlockS_c::State) indexes the table at
  * sBlockSStates, built by __sinit_ov098_0213c058 from fourteen
- * member-pointer words in.data into seven
+ * member-pointer words in .data into seven
  * {enter, update} pairs. Rows read from the ROM:
  *   0 IDLE       enter 02138b18  update 021389f8
  *   1 CARRIED    enter 021389cc  update 021388bc
@@ -152,10 +152,10 @@ extern ClsnFile gBrokenBlockSCollisionFile;
    vertical, copied by value in EnterThrown. */
 /* Kept (#821 r72): copied element by element into u32[4] locals, EnterThrown
    is 0xc8 against 0xa4; u32[4] locals initialised in place match its code but
-   put the tables in.rodata, where the ROM has them in.data. */
+   put the tables in .rodata, where the ROM has them in .data. */
 struct BlockSW4 { u32 w[4]; };
-BlockSW4 data_ov098_0213c4e0 = {{0x28000, 0x28000, 0x50000, 0x1e000}};
-BlockSW4 data_ov098_0213c4f0 = {{0x14000, 0x14000, 0x14000, 0xf000}};
+BlockSW4 sBlockSThrowHorzSpeeds = {{0x28000, 0x28000, 0x50000, 0x1e000}};
+BlockSW4 sBlockSThrowVertSpeeds = {{0x14000, 0x14000, 0x14000, 0xf000}};
 
 #pragma defer_codegen off
 
@@ -412,8 +412,8 @@ void daObjBlockS_c::UpdateThrown() {
  * crate: the player in mHoldingPlayer picks an index (its param1, which
  * daMky_c compares with daPly_c::mCharacter, clamped to 4; 0 when nobody
  * holds the crate) into two four-word tables copied from
- * data_ov098_0213c4e0 (horizontal speed: 40, 40, 80, 30 units) and
- * data_ov098_0213c4f0 (vertical speed: 20, 20, 20, 15 units); an index of 4
+ * sBlockSThrowHorzSpeeds (horizontal speed: 40, 40, 80, 30 units) and
+ * sBlockSThrowVertSpeeds (vertical speed: 20, 20, 20, 15 units); an index of 4
  * would read one word past each copy. mHoldingPlayer moves to mPrevHolder
  * and is cleared, and dCc_c flags bit 0x2000 is set on the first cylinder. */
 void daObjBlockS_c::EnterThrown() {
@@ -425,8 +425,8 @@ void daObjBlockS_c::EnterThrown() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
 
-    arr1 = data_ov098_0213c4e0;
-    arr2 = data_ov098_0213c4f0;
+    arr1 = sBlockSThrowHorzSpeeds;
+    arr2 = sBlockSThrowVertSpeeds;
 
     p = mHoldingPlayer;
     idx = 0;

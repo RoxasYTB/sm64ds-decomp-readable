@@ -26,9 +26,9 @@ struct daObjWanwanShutter_c : dBgActor_c {
      * body it emits D1 then D0 and no D2, which is the ROM's own order.
      *
      * Safe here because the class is a LEAF. Scanning extracted/ for the LE
-     * word (_ZTI20daObjWanwanShutter_c) returns FOUR raw hits, and
+     * word &_ZTI20daObjWanwanShutter_c returns FOUR raw hits, and
      * a reader repeating that scan must not read the extra pair as a
-     * descendant: is this class's own vtable header, while
+     * descendant: the ov014 hit is this class's own vtable header, while
      * the ov015 hit is ov015's own vtable header pointing at
      * ov015's own typeinfo. ov015 loads at the same base as ov014
      * so the two overlays are alternatives and can never be
@@ -49,12 +49,12 @@ struct daObjWanwanShutter_c : dBgActor_c {
      * In ROM vtable order. Do not reorder, and do not drop the `virtual`:
      * an override that stops being declared virtual silently stops
      * overriding, and the vtable still links. */
-    virtual s32 InitResources();    /* slot 0 -- */
-    virtual s32 CleanupResources(); /* slot 3 -- */
-    virtual s32 Behavior();         /* slot 6 -- */
-    virtual s32 Render();           /* slot 9 -- */
+    virtual s32 InitResources();    /* slot 0 */
+    virtual s32 CleanupResources(); /* slot 3 */
+    virtual s32 Behavior();         /* slot 6 */
+    virtual s32 Render();           /* slot 9 */
 
-    void Break(); /* -- called by daWanwan_c */
+    void Break(); /* called by daWanwan_c */
 };
 
 typedef char

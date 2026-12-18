@@ -8,11 +8,11 @@
  * NAME. The cartridge spells this class daObjHmMaruta_c. Read straight out of
  * extracted/overlays/overlay_0030.bin (ov030 loads):
  *
- * _ZTV15daObjHmMaruta_c address point; storage starts at
- * = [0x00000000,]
- * _ZTI15daObjHmMaruta_c = [ __si_class_type_info,
- * _ZTI13daObjMaruta_c (ov022)]
- * _ZTS15daObjHmMaruta_c = "15daObjHmMaruta_c\0"
+ *   _ZTV15daObjHmMaruta_c  address point; the two words before it are
+ *                          [0 (offset-to-top), &_ZTI15daObjHmMaruta_c]
+ *   _ZTI15daObjHmMaruta_c  [__si_class_type_info, &_ZTS15daObjHmMaruta_c,
+ *                          _ZTI13daObjMaruta_c (ov022)]
+ *   _ZTS15daObjHmMaruta_c  "15daObjHmMaruta_c\0"
  *
  * So the vtable's typeinfo word names the same triple, and the tree's former
  * spelling, RollingLogTtm, was coined: it lived on the vtable and the five

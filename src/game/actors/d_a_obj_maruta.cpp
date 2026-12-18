@@ -2,7 +2,7 @@
 /* daObjMaruta_c -- the abstract base of the two rolling logs, and the shared
  * implementation both of them forward to.
  *
- * Licensed.text run:, the two destructor
+ * Licensed .text run:, the two destructor
  * variants and then eight methods.
  *
  * The file is in ROM order under `#pragma defer_codegen off`, with the two
@@ -37,6 +37,12 @@
 
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjMaruta_c_ActorId {
+    ACTOR_HM_MARUTA = 102,
+    ACTOR_PLAYER = 191,
+};
 
 void func_02012694(unsigned int a, const Vector3 *b);
 extern "C" int AngleDiff(int a, int b);
@@ -77,7 +83,6 @@ void daObjMaruta_c::OnHitByMegaChar(daPly_c &player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daObjMaruta_c::UpdateModelTransform() {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -85,7 +90,6 @@ void daObjMaruta_c::UpdateModelTransform() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjMaruta_c::CleanupResourcesFrom(ResourceDescriptor *arg) {
     if (mMeshCollider.IsEnabled())
@@ -107,7 +111,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     Vector3 offset;
@@ -198,7 +201,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     }
     UpdateModelTransform();
     {
-        if (IsActorID(this, 0x66)) {
+        if (IsActorID(this, ACTOR_HM_MARUTA)) {
             if (IsClsnInRangeOnScreen(0, 0) != 0)
                 UpdateClsnPosAndRot();
         } else {
@@ -210,7 +213,6 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjMaruta_c::InitResourcesFrom(ResourceDescriptor *arg) {
     struct Vector3 d;
@@ -231,10 +233,9 @@ int daObjMaruta_c::InitResourcesFrom(ResourceDescriptor *arg) {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* If the other actor's actorID is PLAYER (0xbf), copy its mPos into mHitPos,
    arm mHitByPlayer / mHitTimer, and shove that actor along mAngle.y by half
@@ -254,7 +255,6 @@ void daObjMaruta_c::HandlePlayerContact(dActor_c *other) {
     }
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Arg-shifting tail-call veneer, handed to the dBgW at mMeshCollider by
    InitResourcesFrom above. Drops the first argument and forwards the next

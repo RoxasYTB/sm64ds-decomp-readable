@@ -42,7 +42,6 @@ extern ModelFile gKm1UkishimaModelFile; /* the BMD  */
 extern CLPS_Block data_ov043_02111c00;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjKm1_Ukishima_c through
    RTTI, allocation size, vtable identity, and the KM1_UKISHIMA registry
    profile; later EAD lineage supplies classInit. Exact original spelling is
@@ -55,7 +54,6 @@ daObjKm1_Ukishima_c *daObjKm1_Ukishima_c_classInit() {
     return new daObjKm1_Ukishima_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm1UkishimaModelFile), 1, -1);
@@ -75,7 +73,6 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Behavior() {
     if (!DecIfAbove0_Byte(&mTurnTimer)) {
@@ -98,13 +95,11 @@ s32 daObjKm1_Ukishima_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
@@ -115,7 +110,6 @@ s32 daObjKm1_Ukishima_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjKm1_Ukishima_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

@@ -49,7 +49,7 @@ enum {
 };
 
 /* One 2-row {model, collision, clps} table indexed by mVariant; the three
- * data_ov065_* symbols name row 0's fields, so each column's decl strides by
+ * sCtMecha04*Column symbols name row 0's fields, so each column's decl strides by
  * the row size. */
 extern BTA_File data_ov056_0211208c;
 extern BTA_File data_ov056_021120a4;
@@ -57,9 +57,9 @@ BTA_File *sCtMecha04TextureAnimationFiles[2] = {
     &data_ov056_0211208c,
     &data_ov056_021120a4,
 };
-extern SharedFilePtr *data_ov065_0211d194[][3];
-extern SharedFilePtr *data_ov065_0211d198[][3];
-extern CLPS_Block *data_ov065_0211d19c[][3];
+extern SharedFilePtr *sCtMecha04ModelColumn[][3];
+extern SharedFilePtr *sCtMecha04CollisionColumn[][3];
+extern CLPS_Block *sCtMecha04ClpsColumn[][3];
 extern u8 data_0209f2c0;
 extern const int sCtMecha04BeltSpeeds[4] = {
     0x1000,
@@ -132,13 +132,13 @@ int daObjCtMecha04_c::InitResources() {
     }
 
     variant = mVariant;
-    modelFile = dExtSimpleModel_c::LoadFile(*data_ov065_0211d194[variant][0]);
+    modelFile = dExtSimpleModel_c::LoadFile(*sCtMecha04ModelColumn[variant][0]);
     mModel.SetFile((BMD_File *)modelFile, 1, -1);
 
     mShadowModel.InitCuboid();
 
     variant = mVariant;
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov065_0211d194[variant][0]->filePtr,
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)sCtMecha04ModelColumn[variant][0]->filePtr,
                              *animationFiles[variant]);
 
     mTextureTransformer.SetFile(*animationFiles[mVariant], 0, 0x1000, 0);
@@ -147,9 +147,9 @@ int daObjCtMecha04_c::InitResources() {
     UpdateClsnPosAndRot();
 
     variant = mVariant;
-    collisionFile = dBgW_Kc::LoadFile(*data_ov065_0211d198[variant][0]);
+    collisionFile = dBgW_Kc::LoadFile(*sCtMecha04CollisionColumn[variant][0]);
     mMeshCollider.SetFile((KCL_File *)collisionFile, mClsnMat, 0x199, mAngle.y,
-                          *data_ov065_0211d19c[variant][0]);
+                          *sCtMecha04ClpsColumn[variant][0]);
 
     mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
 
@@ -225,8 +225,8 @@ int daObjCtMecha04_c::Render() {
 int daObjCtMecha04_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211d194[mVariant][0]->Release();
-    data_ov065_0211d198[mVariant][0]->Release();
+    sCtMecha04ModelColumn[mVariant][0]->Release();
+    sCtMecha04CollisionColumn[mVariant][0]->Release();
     return 1;
 }
 

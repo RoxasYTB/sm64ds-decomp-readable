@@ -33,6 +33,12 @@ enum d_a_obj_c1_trap_AssetId { ASSET_C1_TRAP_BMD = 0x05af, ASSET_C1_TRAP_KCL = 0
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_c1_trap_ActorId {
+    ACTOR_C1_TRAP = 36,
+    ACTOR_PLAYER = 191,
+};
+
 typedef void (daObjC1_Trap_c::*TrapState)();
 
 struct TrapStateRec {
@@ -106,7 +112,7 @@ void daObjC1_Trap_c::OnCollision(dActor_c &other) {
     spawner = (daObjC1_Trap_c *)dActor_c::FindWithID(spawnerID);
     if (!spawner)
         return;
-    isPlayer = (other.actorID == 0xbf);
+    isPlayer = (other.actorID == ACTOR_PLAYER);
     if (!isPlayer)
         return;
 
@@ -151,7 +157,7 @@ int daObjC1_Trap_c::InitResources() {
         position.x = x;
         position.y = y;
         position.z = z;
-        spawned = (daObjC1_Trap_c *)dActor_c::Spawn(0x24, 0, position, &mAngle, mAreaId, -1);
+        spawned = (daObjC1_Trap_c *)dActor_c::Spawn(ACTOR_C1_TRAP, 0, position, &mAngle, mAreaId, -1);
         spawned->mSpawnerID = uniqueID;
 
         sinAngle = FX_SinIdx((u16)mAngle.y >> 4);
@@ -162,7 +168,7 @@ int daObjC1_Trap_c::InitResources() {
         position.x = x;
         position.y = y;
         position.z = z;
-        spawned = (daObjC1_Trap_c *)dActor_c::Spawn(0x24, 1, position, &mAngle, mAreaId, -1);
+        spawned = (daObjC1_Trap_c *)dActor_c::Spawn(ACTOR_C1_TRAP, 1, position, &mAngle, mAreaId, -1);
         spawned->mSpawnerID = uniqueID;
         return 1;
     }

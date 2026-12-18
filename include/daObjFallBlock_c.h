@@ -23,7 +23,7 @@
  * the shared behaviour survives a level change while each leaf sits in its own
  * level overlay. The relocations that reach the vtable carry the ambiguous tag
  * `overlays(6,98)` because that pair shares address space; the config settles it
- * from the other side by marking ov006's copy of `ambiguous` and
+ * from the other side by marking ov006's copy of the vtable `ambiguous` and
  * leaving ov098's as the definition.
  *
  * ABSTRACT. Slots 0 and 3 -- InitResources and CleanupResources -- are null. Its

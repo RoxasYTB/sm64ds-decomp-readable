@@ -9,8 +9,8 @@
  *
  * _ZTS21daObj_volcanoCannon_c. _ZTI21daObj_volcanoCannon_c
  * _ZTI21daObj_volcanoCannon_c. _ZTV21daObj_volcanoCannon_c.
- * Key function is the out-of-line destructor: D1, D0 at
- * daObj_volcanoCannon_c::~daObj_volcanoCannon_c, under defer_codegen off. D2 is not in the ROM.
+ * Key function is the out-of-line destructor: D1, D0
+ * (daObj_volcanoCannon_c::~daObj_volcanoCannon_c), under defer_codegen off. D2 is not in the ROM.
  */
 
 #include "SpawnInfo.h"
@@ -26,6 +26,11 @@
 #include "daObjFl_Ring_c.h"
 #include "daPly_c.h"
 #include "LevelRng.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObj_volcanoCannon_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
 
 extern "C" {
 
@@ -58,7 +63,7 @@ void daObj_volcanoCannon_c::CheckPlayerHit() {
     daPly_c *player = static_cast<daPly_c *>(dActor_c::FindWithID(mCylinderClsn.otherOwner));
     if (player == 0)
         return;
-    unsigned int isPlayer = ((dActor_c *)player)->actorID == 0xbf;
+    unsigned int isPlayer = ((dActor_c *)player)->actorID == ACTOR_PLAYER;
     if (isPlayer == 0)
         return;
     player->Burn();

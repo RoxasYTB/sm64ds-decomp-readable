@@ -8,8 +8,8 @@
  *
  * ROM class identity: _ZTI13daObjDorifu_c and
  * _ZTS13daObjDorifu_c ("13daObjDorifu_c"). The vtable
- * storage begins and its public address point is
- * _ZTV13daObjDorifu_c, 32 slots, running to _ZTI19daObjHatenaSwitch_c.
+ * storage begins two words before its public address point,
+ * _ZTV13daObjDorifu_c: 32 slots, running up to _ZTI19daObjHatenaSwitch_c.
  * Behavior is the key function (first non-pure, non-inline virtual), so
  * this TU owns the RTTI/type name/vtable as compiler-only deadstrip output.
  *
@@ -76,7 +76,7 @@ s32 daObjDorifu_c::CleanupResources(daObjDorifuResources *resources) {
 
 /* daObjDorifu_c::Render -- vtable slot 9.
  * reloc: _ZTV13daObjDorifu_c+0x24 -> daObjDorifu_c::Render, where
- * _ZTV10dBgActor_c+0x24 ->, so this is a real override.
+ * _ZTV10dBgActor_c+0x24 -> fBase_c::Render, so this is a real override.
  *
  * Indexes the dExtSimpleModel_c[5] at 0x320 with the byte at 0xdc8 and calls the element's
  * vtable slot 5 with a literal 0 -- dExtSimpleModel_c::Render(const VecFx32 *), NULL. */
@@ -85,7 +85,7 @@ s32 daObjDorifu_c::Render() {
     return 1;
 }
 
-/* daObjDorifu_c::Behavior -- vtable slot 6,, and this class's
+/* daObjDorifu_c::Behavior -- vtable slot 6, and this class's
  * key function: the first non-pure, non-inline virtual the header declares, so
  * this definition is what anchors _ZTV13daObjDorifu_c / _ZTI13daObjDorifu_c
  * into this translation unit.

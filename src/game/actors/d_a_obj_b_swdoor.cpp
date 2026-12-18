@@ -61,12 +61,10 @@ s32 daObjBSwdoor_c::CleanupResources() {
 }
 #pragma long_calls off
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* vtable: VT0 = _ZTV14daObjBSwdoor_c; VT1 = _ZTV13daObjSwdoor_c.
  * No definition here: the inline ~daObjBSwdoor_c() emits D0 and D1
  * together. */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* No definition here either: `virtual ~daObjBSwdoor_c() {}` is in
  * include/daObjBSwdoor_c.h. Defined out of line in this file, the pair came

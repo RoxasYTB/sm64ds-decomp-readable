@@ -35,6 +35,11 @@ enum daObjRc_Tikuwa_c_AssetId { ASSET_RC_TIKUWA_BMD = 0x06af, ASSET_RC_TIKUWA_KC
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjRc_Tikuwa_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 extern ModelFile gRcTikuwaModelFile;
 extern ClsnFile gRcTikuwaCollisionFile;
 
@@ -132,7 +137,7 @@ void daObjRc_Tikuwa_c::OnStoodOn(dActor_c *other) {
     /* The named local is load-bearing: folded into the `if`, mwcc drops the
      * store/reload pair and the function comes out 0x14. The cartridge's is
      * 0x20. */
-    unsigned char isPlayer = other->actorID == 0xbf;
+    unsigned char isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = 1;
 }

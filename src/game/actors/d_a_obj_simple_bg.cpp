@@ -29,7 +29,7 @@
  * which has no such pragma and so emits in the reverse of
  * source order -- its classInit block sits at the top of its file instead).
  *
- * The 0xc-stride asset rows are this TU's own.data;
+ * The 0xc-stride asset rows are this TU's own .data;
  * only this TU indexes them. The CLPS blocks they name are shared course
  * data in the co-resident overlays, so the pointers bind cross-module.
  *
@@ -55,6 +55,16 @@ enum daObjSimpleBg_c_AssetId {
 #include "decl_common.h"
 #include "daObjSimpleBg_c.h"
 #include "SharedFilePtr.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSimpleBg_c_ActorId {
+    ACTOR_BK_TOWER = 49,
+    ACTOR_KI_HASIRA_DAI = 59,
+    ACTOR_KI_IWA = 61,
+    ACTOR_DOKAN = 298,
+    ACTOR_MC_DODAI = 340,
+    ACTOR_MC_HAZAD = 341,
+};
 
 /* One row of the table, indexed by mVariant. */
 struct SimpleBgAssets {
@@ -89,7 +99,7 @@ int IsStarCollectedInCurLevel(int starID);
  * (symbols/verified.tsv). These int-returning predicates are what make the
  * ROM materialize 0/1 before testing it. */
 static inline int IsBkTower(dActor_c *actor) {
-    return actor->actorID == 0x31;
+    return actor->actorID == ACTOR_BK_TOWER;
 }
 
 static inline int IsGameMode(int mode) {
@@ -117,22 +127,22 @@ int daObjSimpleBg_c::Render() {
 int daObjSimpleBg_c::Behavior() {
     int range = 0;
     switch (actorID) {
-    case 0x31:
+    case ACTOR_BK_TOWER:
         range = 0x900000;
         break;
-    case 0x3b:
+    case ACTOR_KI_HASIRA_DAI:
         range = 0x600000;
         break;
-    case 0x3d:
+    case ACTOR_KI_IWA:
         range = 0x600000;
         break;
-    case 0x12a:
+    case ACTOR_DOKAN:
         range = 0x600000;
         break;
-    case 0x154:
+    case ACTOR_MC_DODAI:
         range = 0x300000;
         break;
-    case 0x155:
+    case ACTOR_MC_HAZAD:
         range = 0x300000;
         break;
     }
@@ -232,8 +242,8 @@ ClsnFile gMcDodaiCollisionFile(ASSET_MC_DODAI_KCL);
 ClsnFile gMcHazadCollisionFile(ASSET_MC_HAZAD_KCL);
 
 /* Per-variant asset rows, in registry order. The interior labels
-   data_ov102_0214e18c/0214e190 name the first row's collision and CLPS
-   words. */
+   sSimpleBgCollisionColumn and sSimpleBgClpsColumn name the first row's
+   collision and CLPS words. */
 SimpleBgAssets sSimpleBgAssets[6] = {
     {&gKiIwaModelFile, &gKiIwaCollisionFile, &data_ov009_02113ccc},
     {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &data_ov009_02113cec},

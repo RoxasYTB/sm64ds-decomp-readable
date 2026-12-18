@@ -33,6 +33,11 @@ enum d_a_obj_hm_bskt_AssetId { ASSET_HM_BASKET_BMD = 0x0618, ASSET_HM_BASKET_KCL
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_hm_bskt_ActorId {
+    ACTOR_STAR = 178,
+};
+
 struct KCL_File;
 /* This TU hands the stage map's two-entry collision-property block to
    SetFile. */
@@ -68,7 +73,7 @@ s32 daObjHmBskt_c::InitResources() {
     starPos.y = mPos.y;
     starPos.z = mPos.z;
     starPos.y += 0x3c000;
-    mStarActor = dActor_c::Spawn(0xb2, (u8)(param1 & 15) | 0x50, starPos, 0, mAreaId, -1);
+    mStarActor = dActor_c::Spawn(ACTOR_STAR, (u8)(param1 & 15) | 0x50, starPos, 0, mAreaId, -1);
 
     return 1;
 }
@@ -122,7 +127,7 @@ void daObjHmBskt_c::CheckLanding(dBgCh_Actr *clsn) {
     int pz = mPos.z;
     int py = mPos.y + 0x96000;
     Vector3 p(px, py, pz);
-    dActor_c::Spawn(0xb2, (unsigned char)(param1 & 15) | 0x20, p, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_STAR, (unsigned char)(param1 & 15) | 0x20, p, 0, mAreaId, -1);
     Particle::System::NewSimple(kPtclBlockBreakA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclBlockBreakB, mPos.x, mPos.y, mPos.z);
     MarkForDestruction();

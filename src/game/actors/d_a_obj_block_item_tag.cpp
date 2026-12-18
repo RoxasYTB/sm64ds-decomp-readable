@@ -30,6 +30,17 @@
 #include "daStarBase_c.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjBlockItemTag_c_ActorId {
+    ACTOR_BLOCK_L = 15,
+    ACTOR_DP_BLOCK_L = 16,
+    ACTOR_BLOCK_LL = 17,
+    ACTOR_BLK_OKINOKO_TAG = 321,
+    ACTOR_BLK_SKINOKO_TAG = 322,
+    ACTOR_BLK_GNSHELL_TAG = 323,
+    ACTOR_BLK_SLVSTAR_TAG = 324,
+};
+
 /* BSS file homes, one per item variant; Init loads them, Cleanup
  * releases them. */
 extern ModelFile gOneUpMushroomModelFile;
@@ -113,16 +124,16 @@ void daObjBlockItemTag_c::SpawnSilverStar() {
 
 int daObjBlockItemTag_c::CleanupResources() {
     switch (actorID) {
-    case 0x141:
+    case ACTOR_BLK_OKINOKO_TAG:
         gOneUpMushroomModelFile.Release();
         break;
-    case 0x142:
+    case ACTOR_BLK_SKINOKO_TAG:
         gScaleUpKinokoModelFile.Release();
         break;
-    case 0x143:
+    case ACTOR_BLK_GNSHELL_TAG:
         gShellGreenModelFile.Release();
         break;
-    case 0x144:
+    case ACTOR_BLK_SLVSTAR_TAG:
         UnloadSilverStarAndNumber();
         break;
     }
@@ -133,7 +144,7 @@ int daObjBlockItemTag_c::Behavior() {
     if (mIsAttached == 0) {
         dActor_c *block;
         for (block = dActor_c::Next(0); block != 0; block = dActor_c::Next(block)) {
-            if (IsActorID(block, 0x10) || IsActorID(block, 0x0f) || IsActorID(block, 0x11)) {
+            if (IsActorID(block, ACTOR_DP_BLOCK_L) || IsActorID(block, ACTOR_BLOCK_L) || IsActorID(block, ACTOR_BLOCK_LL)) {
                 if (Vec3_Dist(&mPos, &block->mPos) < 0x32000) {
                     ((daObjBlockL_c *)block)->mLinkedActor = this;
                     mIsAttached = 1;
@@ -163,19 +174,19 @@ int daObjBlockItemTag_c::InitResources() {
         mStarID = 0;
 
     switch (actorID) {
-    case 0x141:
+    case ACTOR_BLK_OKINOKO_TAG:
         mActionIndex = 0;
         dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
         break;
-    case 0x142:
+    case ACTOR_BLK_SKINOKO_TAG:
         mActionIndex = 1;
         dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
         break;
-    case 0x143:
+    case ACTOR_BLK_GNSHELL_TAG:
         mActionIndex = 2;
         dExtSimpleModel_c::LoadFile(gShellGreenModelFile);
         break;
-    case 0x144:
+    case ACTOR_BLK_SLVSTAR_TAG:
         mActionIndex = 3;
         /* TrackStar's star index is unsigned even though this stored byte is
          * signed at the other ROM load sites. The cast preserves the ldrb. */

@@ -9,8 +9,8 @@
  * collider at 0x124, clsn matrix at 0x2ec, all inherited. Layout evidence:
  * notes/platform-provenance.md.
  *
- * NAME: daObjFl_Block_c is the cartridge's own RTTI spelling. _ZTS at ov022
- * is the byte string "15daObjFl_Block_c", and _ZTI
+ * NAME: daObjFl_Block_c is the cartridge's own RTTI spelling. _ZTS15daObjFl_Block_c (ov022)
+ * is the byte string "15daObjFl_Block_c", and _ZTI15daObjFl_Block_c
  * points at that string and at _ZTI10dBgActor_c, so the ROM states the direct
  * base too. The vtable symbol ov022/symbols.txt spells _ZTV15daObjFl_Block_c
  * carries a relocation at its address point minus 4 -- ov022

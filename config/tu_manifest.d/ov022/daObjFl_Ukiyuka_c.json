@@ -603,7 +603,7 @@
       "source": "0x021140dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211baec",
+      "symbol": "sFlUkiYukaClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211baec"
@@ -633,7 +633,7 @@
       "source": "0x021140e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bacc",
+      "symbol": "sFlShisoClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bacc"

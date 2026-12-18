@@ -11,7 +11,7 @@
  * The class's .text, its .init/.ctor pair and the two resource handles'
  * .bss are owned here. ov015 delinks no .data for this class, so the
  * _ZTV / _ZTI / _ZTS group it names is compiler-only output, compared
- * against the cartridge's own copies /
+ * against the cartridge's own copies.
  *
  * SOURCE ORDER IS ROM ORDER. `#pragma defer_codegen off` makes mwccarm emit
  * each function as it is parsed, so this file is written ROM-ascending: the
@@ -92,7 +92,7 @@ void daObjBk_Botaosi_c::OnKicked(dActor_c &other) {
 
 /* -------------------------------------------------------------------------- */
 /* The helper is void; the override falls off its end so the call stays a
-   tail call, the shape func_ov015_021128e8 has in d_a_obj_bk_lift.cpp. */
+   tail call, the shape daObjBk_Lift_c::OnStoodOn has in d_a_obj_bk_lift.cpp. */
 #pragma long_calls on
 void daObjBk_Botaosi_c::OnAttacked2(dActor_c &other) {
     HandleHit(&other);

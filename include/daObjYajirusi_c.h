@@ -55,7 +55,7 @@ struct daObjYajirusi_c : dBgActor_c {
        and relocations are proven; the exact original spelling is not. */
     virtual void OnAttacked1(dActor_c &other);      /* slot 22 */
     virtual void OnHitByMegaChar(daPly_c &player);  /* slot 27 */
-    /* THE VTABLE SAYS SO. _ZTV15daObjYajirusi_c is and the word
+    /* THE VTABLE SAYS SO. _ZTV15daObjYajirusi_c lives in ov098 and the word
        at +0x7c relocates to daObjYajirusi_c::Kill, while _ZTV10dBgActor_c carries
        _ZN10dBgActor_c4KillEv at the same slot -- so this is this class's own
        override of dBgActor_c's Kill, not a new virtual. Slot 30 (+0x78) is still

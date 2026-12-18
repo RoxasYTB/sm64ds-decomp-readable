@@ -97,7 +97,7 @@
       "evidence": "model, collision, and CLPS"
     },
     {
-      "symbol": "data_ov063_0211ebd8",
+      "symbol": "sCasketClpsBlock",
       "address": "0x0211ebd8",
       "size": "0x20",
       "binding": "STB_GLOBAL",

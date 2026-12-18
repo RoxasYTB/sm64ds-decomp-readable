@@ -314,14 +314,14 @@
   ],
   "data": [
     {
-      "symbol": "data_ov098_0213c4e0",
+      "symbol": "sBlockSThrowHorzSpeeds",
       "address": "0x0213c4e0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "four 20.12 throw speeds {40, 40, 80, 30} for the four character weights, copied by value in func_ov098_02138818"
     },
     {
-      "symbol": "data_ov098_0213c4f0",
+      "symbol": "sBlockSThrowVertSpeeds",
       "address": "0x0213c4f0",
       "size": "0x10",
       "binding": "STB_GLOBAL",

@@ -1,7 +1,7 @@
 /* daObj_volcanoCannon_c, reconstructed from its factory, destructor pair, vtable/RTTI,
  * collision member, state dispatcher and five matched methods.
  *
- * The name is the cartridge's own: the ROM RTTI string
+ * The name is the cartridge's own: the ROM RTTI string (ov022)
  * spells 21daObj_volcanoCannon_c, and the class was carried under the coined
  * name VolcanoFire until that string settled it. The registry profile is
  * OBJ_VOLCANO_CANNON, whose descriptor sits.

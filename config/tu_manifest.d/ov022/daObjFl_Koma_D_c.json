@@ -640,7 +640,7 @@
       "source": "0x02113dac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bb4c",
+      "symbol": "sFlKomaDClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bb4c"

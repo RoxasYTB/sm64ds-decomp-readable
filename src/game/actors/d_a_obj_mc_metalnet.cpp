@@ -44,8 +44,8 @@ static inline int IsVsMode(void) {
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjMc_Metalnet_c_classInit loads 800 = 0x320 -- the class's own size -- into the header's
- * inline operator new; daObjMc_Metalnet_c_classInit calls dBgActor_c's C2 and the store at
- * daObjMc_Metalnet_c_classInit lays down this class's vptr. The null check is the one `new`
+ * inline operator new, then calls dBgActor_c's C2 and a store
+ * lays down this class's vptr. The null check is the one `new`
  * itself emits. */
 daObjMc_Metalnet_c *daObjMc_Metalnet_c_classInit(void) {
     return new daObjMc_Metalnet_c();

@@ -25,6 +25,12 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjTbox_c_ActorId {
+    ACTOR_TREASURE_BOX = 13,
+    ACTOR_OBJ_ABUKU = 291,
+};
+
 extern "C" {
 s32 AngleDiff(s32 a, s32 b);
 }
@@ -123,7 +129,7 @@ void daObjTbox_c::State0() {
         if (AngleDiff(Vec3_HorzAngle(&mPos, &playerPos), mAngle.y) < 0x4000) {
             int openCount = 0;
             int chestCount = 0;
-            dActor_c *chest = FindWithActorID(0xd, 0);
+            dActor_c *chest = FindWithActorID(ACTOR_TREASURE_BOX, 0);
             while (chest != 0) {
                 chestCount++;
                 if (chest != this) {
@@ -136,7 +142,7 @@ void daObjTbox_c::State0() {
                     if (isOpen != 0)
                         openCount++;
                 }
-                chest = FindWithActorID(0xd, chest);
+                chest = FindWithActorID(ACTOR_TREASURE_BOX, chest);
             }
 
             if (openCount + 1 == mOrder) {
@@ -159,7 +165,7 @@ void daObjTbox_c::State0() {
                     player->Shock(1);
 
                 for (;;) {
-                    chest = FindWithActorID(0xd, chest);
+                    chest = FindWithActorID(ACTOR_TREASURE_BOX, chest);
                     if (chest == 0)
                         break;
                     if (chest != this)
@@ -197,7 +203,7 @@ void daObjTbox_c::State1() {
         }
 
         if (player->mIsUnderwater != 0) {
-            dActor_c *bubble = dActor_c::Spawn(0x123, 0, spawnPos, 0, mAreaId, -1);
+            dActor_c *bubble = dActor_c::Spawn(ACTOR_OBJ_ABUKU, 0, spawnPos, 0, mAreaId, -1);
             bubble->mSpeed.x = 0;
             bubble->mSpeed.y = 0x800;
             bubble->mSpeed.z = 0;

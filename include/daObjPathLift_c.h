@@ -1,6 +1,6 @@
 /* Derives from dPathLiftActor_c (include/PathLift.h), which itself derives
  * from dBgActor_c. The base identity is ROM-proven by
- *
+ * _ZTI16dPathLiftActor_c and _ZTS16dPathLiftActor_c (ov002).
  *
  * overlay_actors maps ov100 profile 31 to PATH_LIFT. ov100 is mixed
  * (PATH_LIFT / ROLLING_IRON_BALL / BUTTERFLY / UNCHAINED_CHOMP / FISH /

@@ -11,10 +11,10 @@
  * RTTI names this class daObjMcWater_c; the debug table names CASTLE_WATER.
  * This is the water plane, not daObjMc_Metalnet_c / daMcFlag_c / daSBird_c.
  *
- * _ZTS _ZTS14daObjMcWater_c "14daObjMcWater_c"
- * _ZTI _ZTI14daObjMcWater_c __si_class_type_info; base dBgActor_c
- * _ZTV _ZTV14daObjMcWater_c address point
- * size 0x338 factory literal
+ *   _ZTS  "14daObjMcWater_c"
+ *   _ZTI  __si_class_type_info; base dBgActor_c
+ *   _ZTV  address point
+ *   size  0x338, daObjMcWater_c_classInit's literal
  *
  * Only slots 0, 3, 6, 9, 16 and 17 of the 32-word table point inside ov009;
  * every other slot still holds dBgActor_c's arm9 word, including slot 31

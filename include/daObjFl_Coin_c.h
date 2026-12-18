@@ -6,8 +6,8 @@
 
 /* Lethal Lava Land coin-puzzle manager (FL_COIN).
  *
- * _ZTI14daObjFl_Coin_c is and the name bytes at
- * say daObjFl_Coin_c. The vtable stores that
+ * _ZTI14daObjFl_Coin_c sits in ov064 and its name string
+ * _ZTS14daObjFl_Coin_c says daObjFl_Coin_c. The vtable stores that
  * typeinfo, and daObjFl_Coin_c_classInit writes the same vtable after
  * operator new(0xd8). Three byte fields sit at 0xd4. daObjFl_Puzzle_c pieces
  * (src/game/actors/d_a_obj_fl_coin.cpp) find the manager by actor ID, write the

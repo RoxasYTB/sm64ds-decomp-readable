@@ -302,7 +302,7 @@
       "evidence": "per-segment scale, 0x1000 + i * 0x745"
     },
     {
-      "symbol": "data_ov095_02136f98",
+      "symbol": "sFlamethrowerSegmentScalesB",
       "address": "0x02136f98",
       "size": "0x18",
       "binding": "STB_GLOBAL",

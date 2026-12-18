@@ -142,10 +142,10 @@ daObjEmmYuka_c *daObjEmmYuka_c_classInit() {
 ModelFile gEmmYukaModelFile(ASSET_EMM_YUKA_BMD);
 ClsnFile gEmmYukaCollisionFile(ASSET_EMM_YUKA_KCL);
 
-extern CLPS_Block data_ov064_0211ba0c;
+extern CLPS_Block sEmmYukaClpsBlock;
 
 EmmYukaFiles sEmmYukaResources = {
     &gEmmYukaModelFile,
     &gEmmYukaCollisionFile,
-    &data_ov064_0211ba0c,
+    &sEmmYukaClpsBlock,
 };

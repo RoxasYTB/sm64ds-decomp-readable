@@ -67,7 +67,7 @@ struct CtRotateBlockFiles {
     ClsnFile *collision;
     CLPS_Block *clps;
 };
-extern CtRotateBlockFiles data_ov065_0211cfd0[2];
+extern CtRotateBlockFiles sCtRotateBlockFiles[2];
 
 extern u8 data_0209f2c0;
 
@@ -125,8 +125,8 @@ int daObjCtRotateBlock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     sCtRotateBlockModelFiles[mVariant]->Release();
-    data_ov065_0211cfd0[mVariant].model->Release();
-    data_ov065_0211cfd0[mVariant].collision->Release();
+    sCtRotateBlockFiles[mVariant].model->Release();
+    sCtRotateBlockFiles[mVariant].collision->Release();
     return 1;
 }
 
@@ -196,7 +196,7 @@ int daObjCtRotateBlock_c::InitResources() {
 
     u8 idx = mVariant;
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*data_ov065_0211cfd0[idx].model);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sCtRotateBlockFiles[idx].model);
         mModel.SetFile(bmd, 1, -1);
     }
 
@@ -214,11 +214,11 @@ int daObjCtRotateBlock_c::InitResources() {
 
     idx = mVariant;
     if (idx == 0) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov065_0211cfd0[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov065_0211cfd0[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sCtRotateBlockFiles[idx].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov065_0211cfd0[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov065_0211cfd0[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sCtRotateBlockFiles[idx].clps);
     }
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);

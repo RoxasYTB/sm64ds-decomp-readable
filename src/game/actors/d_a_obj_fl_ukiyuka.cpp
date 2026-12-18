@@ -36,9 +36,15 @@ enum daObjFl_Ukiyuka_c_AssetId {
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Ukiyuka_c_ActorId {
+    ACTOR_FL_UKIYUKA = 75,
+    ACTOR_FL_UKIYUKA_L = 76,
+};
+
 extern "C" daObjUkiyuka_c::Resources sFlUkiyukaResources[];
-extern CLPS_Block data_ov064_0211baec;
-extern CLPS_Block data_ov064_0211bacc;
+extern CLPS_Block sFlUkiYukaClpsBlock;
+extern CLPS_Block sFlShisoClpsBlock;
 
 /* Emission order is ROM order: the destructor pair must stay first.
  * Do not reorder. */
@@ -61,11 +67,11 @@ enum { kBobAmplitude = 0x1051 };
 
 int daObjFl_Ukiyuka_c::InitResources() {
     switch (actorID) {
-    case 0x4b:
+    case ACTOR_FL_UKIYUKA:
         mVariant = 0;
         mMeshCollider.SetClipRadius(0x650000);
         break;
-    case 0x4c:
+    case ACTOR_FL_UKIYUKA_L:
         mVariant = 1;
         mMeshCollider.SetClipRadius(0x1000000);
         break;
@@ -82,9 +88,9 @@ ModelFile gdaObjFl_UkiyukaFlShisoModelFile(ASSET_FL_SHISO_BMD);
 ClsnFile gdaObjFl_UkiyukaFlShisoCollisionFile(ASSET_FL_SHISO_KCL);
 
 daObjUkiyuka_c::Resources sFlUkiyukaResources[2] = {
-    {&gFlUkiYukaModelFile, &gFlUkiYukaCollisionFile, &data_ov064_0211baec},
+    {&gFlUkiYukaModelFile, &gFlUkiYukaCollisionFile, &sFlUkiYukaClpsBlock},
     {&gdaObjFl_UkiyukaFlShisoModelFile, &gdaObjFl_UkiyukaFlShisoCollisionFile,
-     &data_ov064_0211bacc},
+     &sFlShisoClpsBlock},
 };
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Ukiyuka_c through RTTI,

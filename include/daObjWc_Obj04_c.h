@@ -9,8 +9,8 @@
 
 /* Wet-Dry World's switch-triggered wooden plank (SWITCH_ACTIVATED_PLANK 98).
  *
- * RTTI _ZTI15daObjWc_Obj04_c names `15daObjWc_Obj04_c`; the type string at
- * is that spelling, and the sole base is dBgActor_c
+ * RTTI _ZTI15daObjWc_Obj04_c names `15daObjWc_Obj04_c`; the type string
+ * _ZTS15daObjWc_Obj04_c is that spelling, and the sole base is dBgActor_c
  * The vtable address point is _ZTV15daObjWc_Obj04_c.
  * overlay_actors maps ov029 profile 98 to SWITCH_ACTIVATED_PLANK; the
  * registry descriptor is g_profile_WC_OBJ04. Ugly RTTI names are final --

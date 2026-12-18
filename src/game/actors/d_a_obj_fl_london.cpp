@@ -2,7 +2,7 @@
 /**
  * Lethal Lava Land lava bridge -- ov022/daObjFl_London_c (8 functions).
  *
- * ROM run, plus the class's.data run at
+ * One .text run, plus the class's .data run
  * (_ZTI, _ZTS, g_profile_FL_LONDON, _ZTV). The run
  * ends where _ZTI16daObjFl_Seesaw_c begins.
  *
@@ -13,8 +13,8 @@
  * LAVA_BRIDGE / FL_LONDON registry). Retail does not store that spelling.
  *
  * What stays, and why:
- * - gFlLondonModelFile / gFlLondonCollisionFile SharedFilePtr handles
- *   and data_ov064_0211bb2c CLPS; symbols.txt has no recovered names.
+ * - gFlLondonModelFile / gFlLondonCollisionFile are the SharedFilePtr
+ *   handles and sFlLondonClpsBlock the CLPS block.
  * - Behavior writes mPrevAngle.z through a short* (member assignment
  *   size-DIFFs).
  * - Inline destructor (out-of-line emits D0 before D1 plus a homeless D2).
@@ -43,7 +43,7 @@ enum daObjFl_London_c_AssetId {
 
 extern ModelFile gFlLondonModelFile;
 extern ClsnFile gFlLondonCollisionFile;
-extern CLPS_Block data_ov064_0211bb2c;
+extern CLPS_Block sFlLondonClpsBlock;
 
 daObjFl_London_c *daObjFl_London_c_classInit() {
     return new daObjFl_London_c();
@@ -68,7 +68,7 @@ s32 daObjFl_London_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(gFlLondonCollisionFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x1000, mAngle.y, data_ov064_0211bb2c);
+    mMeshCollider.SetFile(k, mClsnMat, 0x1000, mAngle.y, sFlLondonClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mFlag = 0;
     mCooldown = 15;

@@ -8,8 +8,8 @@
 
 /* Wet-Dry World's Arrow Lift (ARROW_LIFT 96).
  *
- * RTTI _ZTI15daObjWc_Obj02_c names `15daObjWc_Obj02_c`; the type string at
- * is that spelling, and the sole base is dBgActor_c
+ * RTTI _ZTI15daObjWc_Obj02_c names `15daObjWc_Obj02_c`; the type string
+ * _ZTS15daObjWc_Obj02_c is that spelling, and the sole base is dBgActor_c
  * The vtable address point is _ZTV15daObjWc_Obj02_c.
  * overlay_actors maps ov029 profile 96 to ARROW_LIFT; the registry
  * descriptor is g_profile_WC_OBJ02. Ugly RTTI names are final -- this is

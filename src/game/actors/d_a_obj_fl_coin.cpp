@@ -4,8 +4,7 @@
  * Two classes, one translation unit: their methods are interleaved in the
  * ROM, so one file has to emit both. daObjFl_Coin_c is the manager
  * (FL_COIN, 0xd8). daObjFl_Puzzle_c is a piece (FL_PUZZLE, 0x33c).
- * Typeinfo: _ZTI14daObjFl_Coin_c, _ZTI16daObjFl_Puzzle_c at
- * _ZTI16daObjFl_Puzzle_c. The run ends with the piece's touch helper
+ * Typeinfo: _ZTI14daObjFl_Coin_c and _ZTI16daObjFl_Puzzle_c. The run ends with the piece's touch helper
  * MarkTouchedByPlayer, its collision callback StoodOnCallback and the
  * two registry factories. g_profile_FL_PUZZLE and g_profile_FL_COIN are
  * defined with the step scripts they sit between.
@@ -71,6 +70,11 @@ enum daObjFl_Coin_c_AssetId {
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Coin_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* State table. Each entry is a pointer-to-member that Behavior
  * calls. The targets are the piece methods below. */
 typedef void (daObjFl_Puzzle_c::*PMF)();
@@ -89,7 +93,7 @@ extern SharedFilePtr *const sFlCoinModelFiles[];
 extern ClsnFile gFl1400CollisionFile;
 extern CLPS_Block sFlCoinClpsBlock;
 /* Per-type step scripts, indexed by mType (ov064 .data). */
-extern const s8 *data_ov064_0211c198[];
+extern const s8 *sFlPuzzleStepScripts[];
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Puzzle_c through RTTI,
  * allocation size, vtable identity, and the FL_PUZZLE registry profile; later
@@ -129,7 +133,7 @@ void daObjFl_Puzzle_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c
 
 /* The player (actor 0xbf) touched the piece: raise mHadClsn. */
 void daObjFl_Puzzle_c::MarkTouchedByPlayer(dActor_c *other) {
-    u8 isPlayer = other->actorID == 0xbf;
+    u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = 1;
 }
@@ -155,7 +159,7 @@ int daObjFl_Puzzle_c::InitResources() {
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(gFl1400CollisionFile), mClsnMat, 0x1000, mAngle.y,
                           sFlCoinClpsBlock);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
-    mStepScript = data_ov064_0211c198[mType];
+    mStepScript = sFlPuzzleStepScripts[mType];
     mStepIndex = 0;
     unk_32c = 0;
     mStepTimer = 0;

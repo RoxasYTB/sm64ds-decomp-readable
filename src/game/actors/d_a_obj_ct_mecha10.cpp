@@ -31,8 +31,7 @@
  *
  * daObjCtMecha10_c_classInit_CT_MECHA10/_CT_MECHA12L/_CT_MECHA12S are
  * reconstructed factory names (RTTI daObjCtMecha10_c, three registry
- * profiles); historical aliases: RotatingClockHand_Spawn (CT_MECHA10),
- * func_ov035_0211168c (CT_MECHA12L).
+ * profiles); historical alias: RotatingClockHand_Spawn (CT_MECHA10).
  */
 
 // Notes (each measured): the actorID tests go through IsActorID (testing

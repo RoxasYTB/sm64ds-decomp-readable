@@ -30,6 +30,11 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 #include "daObjTbox_c.h"
 #include "private/BTA_File.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_ks_water_ActorId {
+    ACTOR_TREASURE_BOX = 13,
+};
+
 struct BMD_File;
 struct KCL_File;
 
@@ -42,13 +47,12 @@ extern BTA_File data_ov017_02111a60;
 extern CLPS_Block data_ov017_02111a94;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: ShipWater_Spawn.
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjKsWater_c_classInit loads 0x340 -- the class's own size -- into the header's leaf
- * operator new; daObjKsWater_c_classInit calls dBgActor_c's C2, the store
+ * operator new, then calls dBgActor_c's C2, the store
  * lays down this class's vptr, and dExtAnmTexSRT_c C1 runs on the member
  * at 0x320. The null check is the one `new` itself emits. The implicit
  * constructor is what keeps the intervening construction inlined; declaring
@@ -57,7 +61,6 @@ daObjKsWater_c *daObjKsWater_c_classInit() {
     return new daObjKsWater_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjKsWater_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gKsMizuModelFile), 1, -1);
@@ -73,11 +76,10 @@ int daObjKsWater_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKsWater_c::Behavior() {
     if (mChestsOpen == 0) {
         int ok = 1;
-        dActor_c *p = dActor_c::FindWithActorID(0xd, 0);
+        dActor_c *p = dActor_c::FindWithActorID(ACTOR_TREASURE_BOX, 0);
         while (p != 0) {
             int state = ((daObjTbox_c *)p)->mState;
             int cond = 1;
@@ -87,7 +89,7 @@ int daObjKsWater_c::Behavior() {
             }
             if (cond == 0)
                 ok = 0;
-            p = dActor_c::FindWithActorID(0xd, p);
+            p = dActor_c::FindWithActorID(ACTOR_TREASURE_BOX, p);
         }
         if (ok != 0)
             mChestsOpen = 1;
@@ -108,14 +110,12 @@ int daObjKsWater_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjKsWater_c::Render() {
     mTextureTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjKsWater_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
@@ -126,7 +126,6 @@ int daObjKsWater_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjKsWater_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

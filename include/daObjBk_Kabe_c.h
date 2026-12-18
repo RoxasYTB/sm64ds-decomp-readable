@@ -50,7 +50,7 @@ struct daObjBk_Kabe_c : dBgActor_c {
     virtual int Render();                                  /* slot  9 */
     virtual void OnHitByCannonBlastedChar(dActor_c &other); /* slot 26 */
     /* dBgActor_c's own slot, overridden here: _ZTV14daObjBk_Kabe_c+0x7c holds
-       where _ZTV10dBgActor_c+0x7c holds _ZN10dBgActor_c4KillEv. An
+       daObjBk_Kabe_c::Kill where _ZTV10dBgActor_c+0x7c holds _ZN10dBgActor_c4KillEv. An
        override, so it adds no slot and no field. */
     virtual void Kill(); /* slot 31 */
 };

@@ -9,7 +9,7 @@
  *
  * THE CLASS IS NAMED FROM THE CARTRIDGE, not coined. _ZTI13daObjWakame_c is a
  * __si_class_type_info whose _ZTS reads exactly `13daObjWakame_c`,
- * and whose one base, at subobject offset 0, is -- _ZTI8dActor_c.
+ * and whose one base, at subobject offset 0, is _ZTI8dActor_c.
  * That is why the header says `struct daObjWakame_c : dActor_c` and why the RTTI
  * below has ROM homes to be compared against at all. Profile SEAWEED(296) in
  * symbols/overlay_actors.md.
@@ -46,7 +46,6 @@ extern ModelFile gObjWakameModelFile; /* BMD model */
 extern AnimFile gObjWakameWaitAnimationFile;  /* BCA animation */
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjWakame_c through RTTI,
  * allocation size, vtable identity, and the WAKAME registry profile;
  * later EAD lineage supplies classInit. Exact original spelling is not
@@ -54,8 +53,8 @@ extern AnimFile gObjWakameWaitAnimationFile;  /* BCA animation */
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjWakame_c_classInit loads 312 = 0x138 -- the class's own size -- into the header's
- * inline operator new; daObjWakame_c_classInit calls dActor_c's C2, the store at
- * daObjWakame_c_classInit lays down this class's vptr, and daObjWakame_c_classInit constructs
+ * inline operator new, then calls dActor_c's C2, a store
+ * lays down this class's vptr, and the constructor of
  * mAnmModel. The null check is the one `new` itself emits. */
 daObjWakame_c *daObjWakame_c_classInit(void) {
     return new daObjWakame_c();
@@ -73,7 +72,6 @@ extern "C" SpawnInfo<daObjWakame_c> g_profile_WAKAME = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjWakame_c::InitResources() {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gObjWakameModelFile);
     mAnmModel.SetFile(m, 1, -1);
@@ -84,7 +82,6 @@ s32 daObjWakame_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The ROM's `add r0, r0, #0x124` then `bl` is this call and the
    implicit conversion in front of it: Advance is dExtFrameCtrl_c's, dExtFrameCtrl_c sits at
    +0x50 inside a dExtAnmModel_c, and the member is at +0xd4. Nothing else happens --
@@ -94,7 +91,6 @@ s32 daObjWakame_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* A REAL VIRTUAL DISPATCH, and the ROM insists on it: `ldr r2,[r0,#0xd4]!` loads
    the member's own vptr, `ldr r2,[r2,#0x14]` picks slot 5 -- dExtSimpleModel_c::Render -- and
@@ -107,14 +103,12 @@ s32 daObjWakame_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjWakame_c::CleanupResources() {
     gObjWakameModelFile.Release();
     gObjWakameWaitAnimationFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Posts the actor's placement into the model's transform. Model matrices
    are in eighths of a unit, hence the >> 3. */
@@ -126,14 +120,12 @@ void daObjWakame_c::UpdateModelTransform() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* _ZN13daObjWakame_cD0Ev (vtable slot 17, the deleting destructor) is NOT
  * hand-written here. A hand-written mangled D0 next to a real out-of-line D1
  * ICEs mwccarm 2004/b56 (ELFgen.c:483); the compiler synthesizes D0 itself from
  * D1, and its tail -- `bl _ZN6Memory10DeallocateEPvPN5mHeap6Heap_tE` -- is
  * the inline operator delete, which is why nothing here mentions a heap. */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: real C++ destructor -- the compiler emits the whole body.
  * Vtable slot 16: one vptr store, the member destroyed, then the tail into

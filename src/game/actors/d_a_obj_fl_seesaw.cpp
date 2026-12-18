@@ -12,8 +12,8 @@
  *
  * Notes:
  * - gFlShisoModelFile (the seesaw BMD), gFlShisoCollisionFile (the KCL)
- *   and data_ov064_0211bacc (the CLPS row SetFile is handed) are unnamed
- *   data rows in their own modules.
+ *   and sFlShisoClpsBlock (the CLPS row SetFile is handed) are data rows
+ *   outside this TU.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -32,7 +32,7 @@ enum daObjFl_Seesaw_c_AssetId { ASSET_FL_SHISO_BMD = 0x0610, ASSET_FL_SHISO_KCL 
  * __sinit_d_a_obj_fl_seesaw.cpp from those definitions. */
 extern ModelFile gFlShisoModelFile;
 extern ClsnFile gFlShisoCollisionFile;
-extern CLPS_Block data_ov064_0211bacc;
+extern CLPS_Block sFlShisoClpsBlock;
 
 #pragma defer_codegen off
 
@@ -85,7 +85,7 @@ s32 daObjFl_Seesaw_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(gFlShisoCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov064_0211bacc);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sFlShisoClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mSwingStep = -0x10;
     return 1;

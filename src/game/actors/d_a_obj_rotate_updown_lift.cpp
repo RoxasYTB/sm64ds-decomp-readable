@@ -60,6 +60,12 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjRotateUpdownLift_c_ActorId {
+    ACTOR_UPDOWN_LIFT = 29,
+    ACTOR_HS_UPDOWN_LIFT = 30,
+};
+
 /* Ten nodes, 0x78 bytes. Three of these sit at sUpdownPaths. The nodes
    are the SDK's plain VecFx32 words: a Vector3 array would register an
    exit-time destructor the retail .init does not have, and MTX_MultVec43 and
@@ -97,8 +103,8 @@ VariantWords sRotateUpdownLiftClipHeights = {{0x200000, 0x200000, 0x500000}};
 VariantWords sRotateUpdownLiftShadowBaseY = {{0x3c000, 0x3c000, 0x78000}};
 VariantWords sRotateUpdownLiftShadowSizeZ = {{0x32000, 0x32000, 0x78000}};
 extern VariantWords sRotateUpdownLiftShadowSizeX;
-extern UpdownFileSlot data_ov091_02134c34[];
-extern UpdownClpsSlot data_ov091_02134c38[];
+extern UpdownFileSlot sRotateUpdownLiftCollisionColumn[];
+extern UpdownClpsSlot sRotateUpdownLiftClpsColumn[];
 
 /* The three file rows: the default and level-7 variants share the object
  * files, the HS variant has its own. The CLPS blocks are the course
@@ -221,7 +227,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 /* HS_UPDOWN_LIFT ignores the hit. The others count it, play 0x1e, and
    snap yaw back to the previous angle. */
 void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
-    if (IsActorID(this, 0x1e))
+    if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
         return;
     player.IncMegaKillCount();
     func_02012694(0x1e, &mCamSpacePos);
@@ -290,7 +296,7 @@ int daObjRotateUpdownLift_c::CleanupResources()
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     sRotateUpdownLiftFiles[mVariant].file->Release();
-    data_ov091_02134c34[mVariant].file->Release();
+    sRotateUpdownLiftCollisionColumn[mVariant].file->Release();
     return 1;
 }
 
@@ -335,7 +341,7 @@ int daObjRotateUpdownLift_c::Behavior()
             daObjRotateUpdownLift_c *platform1;
             if (mPlatform0 == 0 || mPlatform1 == 0) {
                 daObjRotateUpdownLift_c *nearby;
-                nearby = (daObjRotateUpdownLift_c *)FindWithActorID(0x1d, 0);
+                nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, 0);
                 if (nearby != 0) {
                     do {
                         if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < 0xa0000) {
@@ -344,7 +350,7 @@ int daObjRotateUpdownLift_c::Behavior()
                             else if (mPlatform1 == 0)
                                 mPlatform1 = nearby;
                         }
-                        nearby = (daObjRotateUpdownLift_c *)FindWithActorID(0x1d, nearby);
+                        nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, nearby);
                     } while (nearby != 0);
                 }
             }
@@ -471,7 +477,7 @@ int daObjRotateUpdownLift_c::InitResources()
 
     mVariant = 0;
     {
-        if (IsActorID(this, 0x1e))
+        if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
             mVariant = 2;
         else if (gCurrentSublevel == 7)
             mVariant = 1;
@@ -500,9 +506,9 @@ int daObjRotateUpdownLift_c::InitResources()
     UpdateClsnPosAndRot();
 
     variant = mVariant;
-    kcl = dBgW_Kc::LoadFile(*data_ov091_02134c34[variant].file);
+    kcl = dBgW_Kc::LoadFile(*sRotateUpdownLiftCollisionColumn[variant].file);
     mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y,
-                          *(data_ov091_02134c38[variant].clps));
+                          *(sRotateUpdownLiftClpsColumn[variant].clps));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
     {

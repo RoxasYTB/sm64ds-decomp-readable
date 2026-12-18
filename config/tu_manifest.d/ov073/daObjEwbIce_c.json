@@ -378,18 +378,18 @@
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x02123114 and 0x02123124 into it"
     },
     {
-      "symbol": "data_ov073_02123420",
+      "symbol": "sEwbIceCSpawnCount",
       "address": "0x02123420",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "per-variant spawn counter; the code steps one byte, retail reserves a four-byte slot"
     },
     {
-      "symbol": "data_ov073_02123424",
+      "symbol": "sEwbIceBSpawnCount",
       "address": "0x02123424",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "per-variant spawn counter, paired with data_ov073_02123420"
+      "evidence": "per-variant spawn counter, paired with sEwbIceCSpawnCount"
     }
   ],
   "symbol_binding_rewrites": [

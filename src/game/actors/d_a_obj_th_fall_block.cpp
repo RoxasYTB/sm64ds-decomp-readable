@@ -13,8 +13,9 @@
  * daObjTh_Fall_Block_c, TH_DOWN_B registry). Retail does not store
  * that spelling.
  *
- * This TU defines the resource descriptor sThFallBlockResources; the
- * CLPS_Block it points at is still data_ov063_*. g_profile_TH_DOWN_B
+ * This TU defines the resource descriptor sThFallBlockResources, the
+ * CLPS_Block it points at, and sCasketClpsBlock, which sits in this
+ * file's data run although only daObjCasket_c uses it. g_profile_TH_DOWN_B
  * lives outside this TU (S14).
  */
 
@@ -54,7 +55,7 @@ CLPS_Block sThFallBlockClpsBlock = {
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-CLPS_Block data_ov063_0211ebd8 = {
+CLPS_Block sCasketClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

@@ -6,7 +6,7 @@ enum d_a_obj_wc_mizu_AssetId { ASSET_WC_MIZU_BMD = 0x06ca, ASSET_WC_MIZU_KCL = 0
 /* PROMOTED translation unit -- ov029/daObjWc_Mizu_c (9 function(s)).
  *
  * WDW water (profile WDW_WATER 101). RTTI _ZTI14daObjWc_Mizu_c names
- * daObjWc_Mizu_c; g_profile_WC_MIZU is. ov029 is WDW
+ * daObjWc_Mizu_c; g_profile_WC_MIZU is its registry profile. ov029 is WDW
  * (ROTATING_PLATFORM_WDW .. WDW_WATER) -- this is the water plane, not
  * daObjWc_Obj02_c / daObjWc_Obj03_c.
  *
@@ -62,14 +62,12 @@ extern BTA_File data_ov029_02112fb8;
 extern CLPS_Block data_ov029_02112fec;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: WDW_Water_Spawn. */
 daObjWc_Mizu_c *daObjWc_Mizu_c_classInit() {
     return new daObjWc_Mizu_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::InitResources() {
     void *m;
@@ -104,7 +102,6 @@ int daObjWc_Mizu_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::Behavior() {
     int t;
@@ -150,14 +147,12 @@ int daObjWc_Mizu_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::Render() {
     mTextureTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjWc_Mizu_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
@@ -169,13 +164,11 @@ int daObjWc_Mizu_c::CleanupResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The water model sits at the bobbing surface height, in model eighths. */
 void daObjWc_Mizu_c::UpdateModelTransform() {
     Matrix4x3_FromTranslation(&mModel.mat4x3, mPos.x >> 3, mWaterHeight >> 3, mPos.z >> 3);
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* The collision mesh takes the model's rotation with a full-scale translation. */
 void daObjWc_Mizu_c::UpdateClsnTransform() {
@@ -186,7 +179,6 @@ void daObjWc_Mizu_c::UpdateClsnTransform() {
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjWc_Mizu_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

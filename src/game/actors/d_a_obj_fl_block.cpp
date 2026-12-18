@@ -23,7 +23,7 @@
 //   (`mMaxPosY - 0xc8000 > mPos.y`, `mMaxPosY < mPos.y`) keeps Behavior at
 //   0xa4 and changes its words. mPos.y on the left matches.
 // - g_profile_FL_BLOCK lives outside this TU.
-// - data_ov064_0211bb0c is an unnamed row in its own module.
+// - sFlBlockClpsBlock is a row outside this TU.
 // - The two file handles live at the bottom of this file; the compiler's
 //   __sinit_d_a_obj_fl_block.cpp constructs them at overlay load.
 
@@ -35,12 +35,17 @@ enum daObjFl_Block_c_AssetId { ASSET_FL_BLOCK_BMD = 0x05f1, ASSET_FL_BLOCK_KCL =
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Block_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* This TU's two file handles: the block model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
  * end of this file so the constructors do not enter .text. */
 extern ModelFile gFlBlockModelFile;
 extern ClsnFile gFlBlockCollisionFile;
-extern CLPS_Block data_ov064_0211bb0c;
+extern CLPS_Block sFlBlockClpsBlock;
 
 extern "C" {
 /* local extern: stores the callbacks at dBgW+0x18 and +0x1c. d_bg_w.cpp
@@ -72,7 +77,7 @@ void daObjFl_Block_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *
 /* The player (actor 0xbf) touched the block: raise mHadClsn, which Behavior
  * reads to decide whether to sink. */
 void daObjFl_Block_c::OnStoodOn(dActor_c *other) {
-    u8 isPlayer = other->actorID == 0xbf;
+    u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = 1;
 }
@@ -83,7 +88,7 @@ s32 daObjFl_Block_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gFlBlockCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov064_0211bb0c);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sFlBlockClpsBlock);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);

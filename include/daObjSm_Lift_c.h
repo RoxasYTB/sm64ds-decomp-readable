@@ -9,10 +9,9 @@
  * ends.
  *
  * NAME: the cartridge spells this class daObjSm_Lift_c. The typeinfo word of
- * the vtable header, (address point - 4), is.
- * That __si_class_type_info record reads [
- * (_ZTVN3abi20__si_class_type_infoE),,], and the string
- * is "14daObjSm_Lift_c". The tree previously called the class
+ * the vtable header (address point - 4) is _ZTI14daObjSm_Lift_c, an
+ * __si_class_type_info record whose name string is "14daObjSm_Lift_c".
+ * The tree previously called the class
  * SkiLift, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at

@@ -9,8 +9,8 @@
  *
  * _ZTS15daObjFlMaruta_c. _ZTI15daObjFlMaruta_c,
  * one base daObjMaruta_c. _ZTV15daObjFlMaruta_c.
- * Key function is the out-of-line destructor: D1, D0 at
- * daObjFlMaruta_c::~daObjFlMaruta_c, under defer_codegen off. D2 is not in the ROM.
+ * Key function is the out-of-line destructor: D1, D0
+ * (daObjFlMaruta_c::~daObjFlMaruta_c), under defer_codegen off. D2 is not in the ROM.
  */
 
 #include "SpawnInfo.h"
@@ -24,7 +24,7 @@
 #include "SharedFilePtr.h"
 #include "ResourceDescriptor.h"
 
-extern CLPS_Block data_ov064_0211bbcc;
+extern CLPS_Block sFlMarutaClpsBlock;
 extern "C" const int sFlMarutaMaxRollDistance[];
 extern "C" const ResourceDescriptor sFlMarutaResources;
 
@@ -69,7 +69,7 @@ ClsnFile gFlLogCollisionFile(ASSET_FL_LOG_KCL);
 extern "C" {
 extern const int sFlMarutaMaxRollDistance[1] = {0x7d0000};
 extern const ResourceDescriptor sFlMarutaResources = {&gFlLogModelFile, &gFlLogCollisionFile,
-                                                       &data_ov064_0211bbcc};
+                                                       &sFlMarutaClpsBlock};
 }
 
 extern "C" SpawnInfo<daObjFlMaruta_c> g_profile_FL_MARUTA = {

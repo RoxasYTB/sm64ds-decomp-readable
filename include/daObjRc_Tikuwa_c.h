@@ -5,11 +5,10 @@
 
 /* daObjRc_Tikuwa_c -- the RC_TIKUWA donut block that falls.
  *
- * NAME: the cartridge spells this class daObjRc_Tikuwa_c. The typeinfo word
- * of the vtable header, (address point - 4), is
- * That __si_class_type_info record reads [
- * (_ZTVN3abi20__si_class_type_infoE),,], and the string
- * is "16daObjRc_Tikuwa_c\0". The tree previously called the
+ * NAME: the cartridge spells this class daObjRc_Tikuwa_c. The typeinfo word of
+ * the vtable header (address point - 4) is _ZTI16daObjRc_Tikuwa_c, an
+ * __si_class_type_info record whose name string is "16daObjRc_Tikuwa_c".
+ * The tree previously called the
  * class DonutBlock, a coined name present only on the vtable address.
  *
  * BASE: dBgActor_c, direct -- the record's third word is _ZTI10dBgActor_c at

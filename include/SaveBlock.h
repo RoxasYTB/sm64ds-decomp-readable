@@ -55,7 +55,7 @@ struct FileSaveData {
 };
 typedef char FileSaveData_size_must_be_0x44[sizeof(FileSaveData) == 0x44 ? 1 : -1];
 
-/* Named bits of FileSaveData::flags2 (the live word is). */
+/* Named bits of FileSaveData::flags2. */
 enum FileSaveFlags2 {
     /* The opening camera sweep has played for this file. The only writer is
        the intro Lakitu: daC_Jugem_c::StateIntroMain sets it when the sweep

@@ -18,7 +18,7 @@ enum daObjFl_Koma_D_c_AssetId { ASSET_FL_KOMA_D_BMD = 0x05f5, ASSET_FL_KOMA_D_KC
  */
 
 // What stays:
-// - g_profile_FL_KOMA_D, the typeinfo, and the type name at
+// - g_profile_FL_KOMA_D, the typeinfo, and the type name
 //   _ZTS16daObjFl_Koma_D_c stay compiler-emitted. The model/collision/CLPS row between
 //   them is defined at the bottom of this file. The two handles it points
 //   at are this file's .bss; __sinit_d_a_obj_fl_koma_d.cpp constructs them.
@@ -66,14 +66,14 @@ daObjFl_Koma_D_c *daObjFl_Koma_D_c_classInit(void) {
 ModelFile gFlKomaDModelFile(ASSET_FL_KOMA_D_BMD);
 ClsnFile gFlKomaDCollisionFile(ASSET_FL_KOMA_D_KCL);
 
-/* Words and are the
+/* The record's second and third words are the
  * collision handle and the ov064 CLPS block; both are kind:load pointers. */
-extern CLPS_Block data_ov064_0211bb4c;
+extern CLPS_Block sFlKomaDClpsBlock;
 
 ResourceDescriptor sFlKomaDResources = {
     &gFlKomaDModelFile,
     &gFlKomaDCollisionFile,
-    &data_ov064_0211bb4c,
+    &sFlKomaDClpsBlock,
 };
 
 extern "C" SpawnInfo<daObjFl_Koma_D_c> g_profile_FL_KOMA_D = {daObjFl_Koma_D_c_classInit,

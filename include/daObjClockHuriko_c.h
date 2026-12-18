@@ -17,8 +17,8 @@
  * "18daObjClockHuriko_c" -- the ROM struct name (`huriko` is the ROM's own
  * word for pendulum) -- with ONE base, dActor_c, at subobject offset 0. Read
  * straight out of extracted/overlays/overlay_0013.bin, not inferred: the
- * _ZTI's three words are { __si_class_type_info+8, ->
- * the "18daObjClockHuriko_c" string, = _ZTI8dActor_c}, so the
+ * _ZTI's three words are {__si_class_type_info+8, a pointer to
+ * the "18daObjClockHuriko_c" string, _ZTI8dActor_c}, so the
  * cartridge names the base itself. It is a leaf: nothing in the image derives
  * from it. include/decl_common.h:649 has long carried
  * `extern int _ZTV18daObjClockHuriko_c[];`; that declaration was dangling

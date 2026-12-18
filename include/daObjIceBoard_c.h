@@ -7,12 +7,11 @@
  * ICE_BOARD, actor 295, ov018).
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- * _ZTS _ZTS15daObjIceBoard_c "15daObjIceBoard_c"
- * _ZTI _ZTI15daObjIceBoard_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
- * so the DIRECT base is
+ *   _ZTS  "15daObjIceBoard_c"
+ *   _ZTI  __si_class_type_info; +8 -> _ZTI10dBgActor_c, so the DIRECT base is
  *                           dBgActor_c and nothing else.
- * _ZTV _ZTV15daObjIceBoard_c the ADDRESS POINT itself: V-8 is a zero
- * offset-to-top and V-4 is &_ZTI.
+ *   _ZTV  _ZTV15daObjIceBoard_c, the ADDRESS POINT itself: V-8 is a zero
+ *                           offset-to-top and V-4 is &_ZTI.
  *                           32 slots; slot 31 is this class's own Kill.
  *   size  0x320             daObjIceBoard_c_classInit's own literal, which is
  *                           also dBgActor_c's own size: this class adds no

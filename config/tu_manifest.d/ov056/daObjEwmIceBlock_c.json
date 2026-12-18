@@ -550,7 +550,7 @@
       "source": "0x0211331c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bbec",
+      "symbol": "sEwmIceBlockClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bbec"

@@ -49,6 +49,11 @@
 #include "SaveBlock.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjBkKillerdai_c_ActorId {
+    ACTOR_KILLER = 222,
+};
+
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjBkKillerdai_c_AssetId {
     ASSET_KILLER_BODY_BMD = 0x0352,
@@ -154,7 +159,7 @@ s32 daObjBkKillerdai_c::Behavior() {
             pos.x = x;
             pos.z = z;
             pos.y = y;
-            dActor_c *spawned = dActor_c::Spawn(0xde, 0, pos, &mAngle, mAreaId, -1);
+            dActor_c *spawned = dActor_c::Spawn(ACTOR_KILLER, 0, pos, &mAngle, mAreaId, -1);
             mSpawnedUniqueID = spawned->uniqueID;
             static_cast<daKlr_c *>(spawned)->mLauncher = this;
         }

@@ -3,8 +3,8 @@
  *
  * _ZTS14daObj1UpLogo_c, _ZTI (base
  * _ZTI8dActor_c). The tree used to call this class OneUpLogo. The
- * out-of-line destructor is the key function: D1, D0 at
- * daObj1UpLogo_c::~daObj1UpLogo_c, then a D2 the cartridge does not keep. defer_codegen off
+ * out-of-line destructor is the key function: D1, D0
+ * (daObj1UpLogo_c::~daObj1UpLogo_c), then a D2 the cartridge does not keep. defer_codegen off
  * lays this file down in ROM order.
  *
  * Notes:

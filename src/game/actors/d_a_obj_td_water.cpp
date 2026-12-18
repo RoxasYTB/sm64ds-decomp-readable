@@ -4,7 +4,7 @@
  *
  * Huge water plane (profile HUGE_WATER / TD_WATER 107). ov032 also has
  * HUGE_COVER(106) / daObjTdFuta_c. RTTI _ZTI14daObjTdWater_c names
- * daObjTdWater_c; g_profile_TD_WATER is.
+ * daObjTdWater_c; g_profile_TD_WATER is its registry profile.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
  * _ZTS _ZTS14daObjTdWater_c "14daObjTdWater_c"
@@ -50,7 +50,6 @@ extern ClsnFile gTdObjWaterCollisionFile;  /* the collision KCL */
 extern BTA_File data_ov032_02112f64;
 extern CLPS_Block data_ov032_02112fb8;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name. Historical alias: HugeWater_Spawn.
  *

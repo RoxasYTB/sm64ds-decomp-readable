@@ -90,7 +90,8 @@ struct daObjRotateUpdownLift_c : dBgActor_c {
     void WriteModelMatrix();
 
     /* Slot 27, dActor_c's combat-callback override (include/dActor_c.h).
-       Attributed by the vtable: ->
+       Attributed by the vtable: slot 27 of _ZTV23daObjRotateUpdownLift_c
+       relocates to daObjRotateUpdownLift_c::OnHitByMegaChar
        (config/arm9/overlays/ov091/relocs.txt). */
     void OnHitByMegaChar(daPly_c &player); /* slot 27 */
 };

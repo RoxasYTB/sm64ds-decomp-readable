@@ -86,7 +86,7 @@ struct SeesawAssets {
     CLPS_Block *clps;
 };
 
-extern SeesawAssets data_ov095_021374a0[7];
+extern SeesawAssets sSeesawAssets[7];
 
 /* D1 stores this vtable, then dBgActor_c's (inlined), then destroys
  * mMeshCollider and mModel. D0 is that plus the inline operator delete.
@@ -164,8 +164,8 @@ void daObjSeesaw_c::UpdateModelMatrix() {
 int daObjSeesaw_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov095_021374a0[mVariant].modelFile->Release();
-    data_ov095_021374a0[mVariant].clsnFile->Release();
+    sSeesawAssets[mVariant].modelFile->Release();
+    sSeesawAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
@@ -233,15 +233,15 @@ int daObjSeesaw_c::InitResources() {
         mVariant = 6;
         break;
     }
-    f = dExtSimpleModel_c::LoadFile(*data_ov095_021374a0[mVariant].modelFile);
+    f = dExtSimpleModel_c::LoadFile(*sSeesawAssets[mVariant].modelFile);
     mModel.SetFile((BMD_File *)f, 1, -1);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     {
         int i = mVariant;
-        f = dBgW_Kc::LoadFile(*data_ov095_021374a0[i].clsnFile);
+        f = dBgW_Kc::LoadFile(*sSeesawAssets[i].clsnFile);
         mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x1000, mAngle.y,
-                              *data_ov095_021374a0[i].clps);
+                              *sSeesawAssets[i].clps);
     }
     /* dBgW::SetBeforeClsnCallback stores dBgW+0x18 (beforeClsnCallback). dBgW::SetStoodOnCallback
      * stores dBgW+0x1c, the stood-on callback: StoodOnCallback, the
@@ -323,7 +323,7 @@ daObjSeesaw_c *daObjSeesaw_c_classInit_SEESAW() {
 }
 
 /* Seven variants, each a model/collision handle pair, reached through the
- * SeesawAssets rows at data_ov095_021374a0. */
+ * SeesawAssets rows at sSeesawAssets. */
 ModelFile gObjSeesawModelFile(ASSET_OBJ_SEESAW_BMD);
 ModelFile gBSiSoModelFile(ASSET_B_SI_SO_BMD);
 ModelFile gKm1ShisoModelFile(ASSET_KM1_SHISO_BMD);

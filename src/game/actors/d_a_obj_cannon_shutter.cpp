@@ -37,6 +37,11 @@ enum d_a_obj_cannon_shutter_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_cannon_shutter_ActorId {
+    ACTOR_CANNON_SHUTTER = 14,
+};
+
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentStarId;
 
@@ -45,7 +50,6 @@ extern CLPS_Block data_ov002_0210d7f4;
 extern ModelFile gCannonShutterModelFile; /* the BMD model */
 extern ClsnFile gCannonShutterCollisionFile;  /* the KCL collision mesh */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjCannonShutter_c through
  * RTTI, allocation size, vtable identity, and the CANNON_SHUTTER registry
@@ -63,8 +67,7 @@ daObjCannonShutter_c *daObjCannonShutter_c_classInit() {
  * CANNON_SHUTTER registry ID, descriptor/factory relationship, and object
  * shape; later EAD lineage supplies the classInit/g_profile spelling prior.
  * Exact original SM64DS spellings are not preserved. Historical project
- * aliases: daObjCannonShutter_c_Spawn and daObjCannonShutter_c_SpawnInfo.
- * The descriptor is. */
+ * aliases: daObjCannonShutter_c_Spawn and daObjCannonShutter_c_SpawnInfo. */
 extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     daObjCannonShutter_c_classInit,
     0x000e,
@@ -75,7 +78,6 @@ extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     0x01000000,
     0x00000000};
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gCannonShutterModelFile), 1, -1);
@@ -95,7 +97,6 @@ int daObjCannonShutter_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Behavior() {
     if (mCannonOpen != 0) {
@@ -137,10 +138,10 @@ int daObjCannonShutter_c::Behavior() {
         }
         if (Vec3_HorzDist(&mHomePos, &mPos) > 0xc8000) {
             /* Past 200.0 out: the cannon is clear. Tell every shutter. */
-            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(0xe, 0);
+            daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, 0);
             while (other != 0) {
                 other->mCannonOpen = 1;
-                other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(0xe, other);
+                other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, other);
             }
         }
         UpdateModelPosAndRotY();
@@ -152,7 +153,6 @@ int daObjCannonShutter_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Render() {
     if (gCurrentSublevel == 6 && gCurrentStarId == 1 && (param1 & 0xff) == 1)
         return 1;
@@ -162,7 +162,6 @@ int daObjCannonShutter_c::Render() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
@@ -174,7 +173,6 @@ int daObjCannonShutter_c::CleanupResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Called from ov084's daRedBombhei_c cutscene: plays sound 0x47 and sets
    mOpening, which Behavior turns into the slide-down-then-forward motion. */
 void daObjCannonShutter_c::StartOpening() {
@@ -182,7 +180,6 @@ void daObjCannonShutter_c::StartOpening() {
     mOpening = 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjCannonShutter_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

@@ -6,7 +6,7 @@
  * This is the water plane, not daObjMc_Metalnet_c / daMcFlag_c / daSBird_c.
  *
  * This one file is the production source for the whole class. It licenses
- * the contiguous.text run in ov009
+ * the contiguous .text run in ov009
  * (config/tu_manifest.d/ov009/daObjMcWater_c.json).
  *
  * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
@@ -28,6 +28,11 @@
 #include "SaveBlock.h"
 #include "private/BTA_File.h"
 #include "SpawnInfo.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjMcWater_c_ActorId {
+    ACTOR_WATERFALL = 197,
+};
 
 struct BMD_File;
 struct KCL_File;
@@ -74,7 +79,6 @@ Vector3 sMcWaterVsWaterfallPositions[7] = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: CastleWater_Spawn. */
 daObjMcWater_c *daObjMcWater_c_classInit() {
@@ -85,7 +89,6 @@ static inline int IsVsMode(void) {
     return gGameMode == 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjMcWater_c::InitResources() {
     if (!IsVsMode()) {
@@ -116,7 +119,6 @@ int daObjMcWater_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Behavior() {
     mTexTransformer.speed = 0x1000;
     mTexTransformer.Advance();
@@ -124,14 +126,12 @@ int daObjMcWater_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Render() {
     mTexTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjMcWater_c::CleanupResources() {
     gMcWaterModelFile.Release();
@@ -141,7 +141,6 @@ int daObjMcWater_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 void daObjMcWater_c::SpawnWaterfalls() {
     Vector3 *vec;
@@ -154,11 +153,10 @@ void daObjMcWater_c::SpawnWaterfalls() {
         vec = (gSaveBlock.file.flags2 & 0x80000) ? sMcWaterLoweredWaterfallPositions : sMcWaterWaterfallPositions;
     }
     for (i = 0; i < 7; i++) {
-        dActor_c::Spawn(0xc5, 0, vec[i], 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_WATERFALL, 0, vec[i], 0, mAreaId, -1);
     }
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjMcWater_c() {}` in the
    header is the whole source of both variants: from an inline body mwcc emits

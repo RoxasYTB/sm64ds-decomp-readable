@@ -76,7 +76,7 @@ extern const s16 sFlamethrowerSegmentScales[12] = {
     0x1000, 0x1745, 0x1e8a, 0x25cf, 0x2d14, 0x3459, 0x3b9e, 0x42e3, 0x4a28, 0x516d, 0x58b2, 0x5ff7,
 };
 
-extern const s16 data_ov095_02136f98[12] = {
+extern const s16 sFlamethrowerSegmentScalesB[12] = {
     0x0e61, 0x14ea, 0x1b73, 0x21fc, 0x2885, 0x2f0e, 0x3597, 0x3c20, 0x42a9, 0x4932, 0x4fbb, 0x5644,
 };
 
@@ -239,12 +239,12 @@ int daObjFlamethrower_c::Behavior() {
                 ang = sFlamethrowerSegmentScales[i];
                 Particle::System::NewFlamethrowerBlueA(part.x, part.y, part.z, ang, 0);
                 Particle::System::NewFlamethrowerBlueB(part.x, part.y, part.z, ang,
-                                                       data_ov095_02136f98[i]);
+                                                       sFlamethrowerSegmentScalesB[i]);
             } else {
                 ang = sFlamethrowerSegmentScales[i];
                 Particle::System::NewFlamethrowerRedA(part.x, part.y, part.z, ang, 0);
                 Particle::System::NewFlamethrowerRedB(part.x, part.y, part.z, ang,
-                                                      data_ov095_02136f98[i]);
+                                                      sFlamethrowerSegmentScalesB[i]);
             }
         }
     }

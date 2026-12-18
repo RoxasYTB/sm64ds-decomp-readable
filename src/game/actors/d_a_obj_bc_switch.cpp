@@ -17,8 +17,8 @@
  * address. Profile BLUE_COIN_SWITCH(10) in symbols/overlay_actors.md.
  *
  * IT IS A LEAF. A byte scan of every file under extracted/ for the LE word
- * _ZTI16daObjBC_Switch_c finds exactly one logical hit -- file offset 0x5dc08 in both
- * ov002.bin and overlay_0002.bin, which is + 0x5dc08
+ * _ZTI16daObjBC_Switch_c finds exactly one logical hit (the same offset in both
+ * ov002.bin and overlay_0002.bin), and that hit is
  * this class's own _ZTV - 4. No other class's __si_class_type_info names it as
  * a base, so nothing in the ROM derives from it.
  *
@@ -81,7 +81,9 @@
  * - InitResources 0x32a: named mCoinTimerSeed CSE's the field address.
  *   Keep (u16*)(c+0x300)[0x15] / ((int)c+0x32a).
  *
- * Consolidated from these legacy one-function sources (ROM address order):
+ * Consolidated from the legacy one-function sources, in ROM order: D1, D0,
+ * CleanupResources, Render, Behavior, InitResources, OnStoodOn,
+ * StoodOnCallback, daObjBC_Switch_c_classInit.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -99,6 +101,12 @@ enum d_a_obj_bc_switch_AssetId {
 #include "Sound.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_bc_switch_ActorId {
+    ACTOR_PLAYER = 191,
+    ACTOR_BLUE_COIN = 290,
+};
+
 /* File 1084 / 1085 resource handles. The static initializer registers
  * their destructors. */
 extern ClsnFile daObjBC_Switch_c_ClsnFile;
@@ -110,10 +118,9 @@ extern u8 IsAreaShowing(s32 idx);
 /* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
  * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: the ROM proves daObjBC_Switch_c and the
  * BC_SWITCH profile relationship; later EAD lineage supplies classInit.
@@ -121,8 +128,8 @@ static inline int IsPlayerActor(dActor_c *actor) {
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjBC_Switch_c_classInit loads 816 = 0x330 -- the class's own size -- into the header's
- * inline operator new; daObjBC_Switch_c_classInit calls dBgActor_c's C2 and the store at
- * daObjBC_Switch_c_classInit lays down this class's vptr. The null check is the one `new`
+ * inline operator new, then calls dBgActor_c's C2 and a store
+ * lays down this class's vptr. The null check is the one `new`
  * itself emits. */
 daObjBC_Switch_c *daObjBC_Switch_c_classInit(void) {
     return new daObjBC_Switch_c();
@@ -140,14 +147,12 @@ extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_BC_SWITCH = {
 };
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* The callback InitResources installs: drops the collider argument and
    forwards (switch, other). */
 void daObjBC_Switch_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
     ((daObjBC_Switch_c *)self)->OnStoodOn(other);
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* A player standing on the switch presses it once daPly_c::IsGroundPounding
    accepts the contact. */
@@ -158,7 +163,6 @@ void daObjBC_Switch_c::OnStoodOn(dActor_c *other) {
         mPressed = 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method
  *
@@ -214,7 +218,6 @@ int daObjBC_Switch_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method
  *
@@ -272,7 +275,7 @@ s32 daObjBC_Switch_c::Behavior() {
                 else
                     mTickSound = func_02012310(mTickSound, 0x38, 0);
                 Sound::ChangeMusicVolume(64, 0xc999);
-                if (dActor_c::FindWithActorID(0x122, 0) == 0)
+                if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
                     mCoinTimer = 1;
             }
         }
@@ -283,7 +286,6 @@ s32 daObjBC_Switch_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method
  *
@@ -298,7 +300,6 @@ int daObjBC_Switch_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* recovered: named members + shared header, real C++ method
  *
  * Disables the collider if it is still enabled -- so a second cleanup is
@@ -312,7 +313,6 @@ int daObjBC_Switch_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: real C++ deleting destructor -- the compiler emits the whole body
  *
@@ -334,7 +334,6 @@ int daObjBC_Switch_c::CleanupResources() {
  * from it, byte-identical to the ROM.
  */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: real C++ destructor -- the compiler emits the whole body
  *

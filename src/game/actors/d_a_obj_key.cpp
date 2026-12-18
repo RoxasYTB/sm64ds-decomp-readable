@@ -4,7 +4,7 @@
  * the power-star model (gPowerStarModelFile, file 0x8015) and StateStarJump; 3
  * uses StateFlyToCenter; the other six kinds are StateDrop.
  *
- * The TU is the whole of ov089's: the destructor
+ * The TU is the whole of ov089's .text: the destructor
  * (key function) first, the helpers, the three states, the virtuals, then
  * both factories. __sinit_ov089_021328d4, which fills the state table, stays
  * its own .init file.
@@ -173,7 +173,7 @@ extern ModelFile gKoopaKeyModelFile;
 extern ModelFile gLuigiKeyModelFile;
 extern ModelFile gMarioKeyModelFile;
 extern ModelFile gWarioKeyModelFile;
-extern Vector3 data_ov089_02132b40;
+extern Vector3 sKeyStarColliderOffset;
 extern VecFx32 sKeyColliderOffset;
 /* The power-star model file (0x8015). d_a_star.cpp defines it. */
 extern ModelFile gPowerStarModelFile;
@@ -182,7 +182,7 @@ extern int data_0209cef0;
 extern AnimFile *const sKeyAnimationFiles[];
 /* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
    overlays, and ov055 is the one that names unambiguous kind:bss
-   (the func_ov002_020e3e00 precedent for its neighbours/6c). */
+   (the func_ov002_020e3e00 precedent for its two neighbours). */
 extern int data_ov055_02111b68;
 }
 extern void func_02012694(unsigned int id, const Vector3 *pos);
@@ -229,7 +229,7 @@ void daObjKey_c::AimArcTo(Vector3 *target, int height) {
     mPrevAngle.y = Vec3_HorzAngle(&mPos, target);
 }
 
-/* UnloadKeyModels, */
+/* UnloadKeyModels. */
 /* daDoor_c, daPly_c and the bosses that drop a key call these two by name. */
 void UnloadKeyModels(int kind) {
     if (kind >= 8)
@@ -240,7 +240,7 @@ void UnloadKeyModels(int kind) {
     sKeyModelFiles[kind]->Release();
 }
 
-/* LoadKeyModels, */
+/* LoadKeyModels. */
 void LoadKeyModels(int kind) {
     ModelFile *extra;
     if (kind >= 8)
@@ -793,9 +793,9 @@ int daObjKey_c::Behavior()
     UpdateModelTransform();
     mdCcAcPos_c.Clear();
     if (mState == KEY_KIND_STAR) {
-        offset7.x = data_ov089_02132b40.x;
-        offset7.y = data_ov089_02132b40.y;
-        offset7.z = data_ov089_02132b40.z;
+        offset7.x = sKeyStarColliderOffset.x;
+        offset7.y = sKeyStarColliderOffset.y;
+        offset7.z = sKeyStarColliderOffset.z;
         mdCcAcPos_c.SetPosRelativeToActor(offset7);
     } else {
         offset.x = sKeyColliderOffset.x;
@@ -823,9 +823,9 @@ int daObjKey_c::InitResources()
         mScale.x = SCALE_STAR;
         mScale.y = SCALE_STAR;
         mScale.z = SCALE_STAR;
-        offset7.x = data_ov089_02132b40.x;
-        offset7.y = data_ov089_02132b40.y;
-        offset7.z = data_ov089_02132b40.z;
+        offset7.x = sKeyStarColliderOffset.x;
+        offset7.y = sKeyStarColliderOffset.y;
+        offset7.z = sKeyStarColliderOffset.z;
         mdCcAcPos_c.Init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
         mWithMeshClsn.Init(this, STAR_CLSN_R, 0, 0, 0);
         mSpinSpeed = SPIN_FAST;

@@ -9,8 +9,8 @@
 
 /* Wet-Dry World's Cage Lift (CAGE_LIFT 99).
  *
- * RTTI _ZTI15daObjWc_Obj05_c names `15daObjWc_Obj05_c`; the type string at
- * is that spelling, and the sole base is dBgActor_c
+ * RTTI _ZTI15daObjWc_Obj05_c names `15daObjWc_Obj05_c`; the type string
+ * _ZTS15daObjWc_Obj05_c is that spelling, and the sole base is dBgActor_c
  * The vtable address point is _ZTV15daObjWc_Obj05_c.
  * overlay_actors maps ov029 profile 99 to CAGE_LIFT; the registry
  * descriptor is g_profile_WC_OBJ05. Ugly RTTI names are final -- this is
@@ -28,7 +28,7 @@
  *   0x32b  mPrevPlayerOnTop -- previous-frame copy of mPlayerOnTop
  *   0x32c  mState         -- 0 idle, 1 descend, 2 dwell+ascend, 3 locked
  *
- * LEAF: a scan of extracted/ for the word finds only this
+ * LEAF: a scan of extracted/ for the word &_ZTI15daObjWc_Obj05_c finds only this
  * class's own _ZTV-4. Nothing names it as a base, so `return new` is
  * legal and the inline destructor is safe.
  */

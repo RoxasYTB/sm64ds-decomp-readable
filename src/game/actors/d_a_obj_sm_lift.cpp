@@ -37,6 +37,11 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSm_Lift_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* CLPS block the lift hands to its collider; the stage-map TU owns it. */
 extern CLPS_Block data_ov018_02112f48;
 
@@ -222,7 +227,7 @@ s32 daObjSm_Lift_c::InitResources() {
    Behavior clears mTouchingPlayer again at the end of every frame. The
    comparison is materialised into an int before the test, as the ROM does. */
 void daObjSm_Lift_c::HandlePlayerContact(dActor_c *other) {
-    int isPlayer = other->actorID == 0xbf;
+    int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mTouchingPlayer = other;
 }

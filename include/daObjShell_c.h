@@ -31,7 +31,7 @@ struct daObjShell_c : dActor_c {
     u16 mShutTimer;  /* 0x170 */
 
     /* Inline empty body on purpose. From an inline destructor mwccarm emits D1
-     * and then D0 -- the cartridge's own order and --
+     * and then D0 -- the cartridge's own order --
      * and no leaf D2. Written out of line in the translation unit instead, the
      * same two bodies come out D0-before-D1 and the isolation step rejects the
      * object. Every instruction in both is compiler-generated: this class's

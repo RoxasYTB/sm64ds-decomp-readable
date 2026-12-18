@@ -27,7 +27,7 @@
  * that derived from dBgActor_c directly would store two vptrs, not three.
  *
  * THE FOUR IDs AT 0x320 ARE THIS CLASS'S, not a descendant's. They are read by
- * `func_ov002_020b6b38`, which is THIS CLASS'S OWN Behavior (vtable slot 6, and
+ * daObjKurumajiku_c::Behavior, which is THIS CLASS'S OWN Behavior (vtable slot 6, and
  * it lives in ov002 with the class, not in either child's overlay). A method can
  * reach its own members and its ancestors', never a descendant's. Behavior walks
  * the four, looks each up with dActor_c::FindWithID and writes the actor's position

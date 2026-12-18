@@ -1,5 +1,5 @@
 //cpp
-/* Production translation unit for ov012/daObjC0_Switch_c, 8 function(s),
+/* Production translation unit for ov012/daObjC0_Switch_c, 8 functions.
  *
  * Castle basement switch pillar (profile C0_SWITCH / SWITCH_PILLAR, actor 34).
  * ov012 also has BASEMENT_WATER(35); this class is the pillar, not the water.
@@ -41,6 +41,11 @@ enum d_a_obj_c0_switch_AssetId { ASSET_C0_SWITCH_BMD = 0x05a9, ASSET_C0_SWITCH_K
 #include "SharedFilePtr.h"
 #include "SaveBlock.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_c0_switch_ActorId {
+    ACTOR_C0_SWITCH = 34,
+};
+
 /* This TU's two file handles: the switch model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
  * end of this file so the constructors do not enter .text. */
@@ -51,7 +56,6 @@ extern ClsnFile gC0SwitchCollisionFile;
 extern CLPS_Block data_ov012_02111cd0;
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjC0_Switch_c through RTTI,
  * allocation size, vtable identity, and the C0_SWITCH registry profile;
  * later EAD lineage supplies classInit. Exact original spelling is not
@@ -59,8 +63,8 @@ extern CLPS_Block data_ov012_02111cd0;
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjC0_Switch_c_classInit loads 800 = 0x320 -- the class's own size -- into the inherited
- * fBase_c::operator new; daObjC0_Switch_c_classInit calls dBgActor_c's C2 and the store at
- * daObjC0_Switch_c_classInit lays down this class's vptr. The null check is the one `new`
+ * fBase_c::operator new, then calls dBgActor_c's C2 and a store
+ * lays down this class's vptr. The null check is the one `new`
  * itself emits. The implicit constructor is what keeps the intervening
  * dBgActor_c construction inlined; declaring a constructor of our own would
  * emit a `bl` the factory does not have. */
@@ -68,7 +72,6 @@ daObjC0_Switch_c *daObjC0_Switch_c_classInit() {
     return new daObjC0_Switch_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* daObjC0_Switch_c::InitResources -- vtable slot 0.
  *
@@ -95,20 +98,17 @@ int daObjC0_Switch_c::InitResources() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::Behavior() {
     IsClsnInRange(0, 0);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::CleanupResources() {
     mMeshCollider.Disable();
@@ -117,7 +117,6 @@ s32 daObjC0_Switch_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* daObjC0_Switch_c::OnGroundPounded -- vtable slot 21.
  *
@@ -134,8 +133,8 @@ void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mPressed = 1;
-    for (dActor_c *p = dActor_c::FindWithActorID(0x22, 0); p != 0;
-         p = dActor_c::FindWithActorID(0x22, p)) {
+    for (dActor_c *p = dActor_c::FindWithActorID(ACTOR_C0_SWITCH, 0); p != 0;
+         p = dActor_c::FindWithActorID(ACTOR_C0_SWITCH, p)) {
         if (p != this) {
             if (((daObjC0_Switch_c *)p)->mPressed) {
                 gSaveBlock.file.flags2 |= 0x80000;

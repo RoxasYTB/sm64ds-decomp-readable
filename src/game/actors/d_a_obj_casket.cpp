@@ -64,7 +64,7 @@ enum daObjCasket_c_State {
 extern ModelFile gCasketModelFile;
 extern ClsnFile gCasketCollisionFile;
 /* The CLPS block handed to dBgW_KcMbg::SetFile. */
-extern CLPS_Block data_ov063_0211ebd8;
+extern CLPS_Block sCasketClpsBlock;
 
 /* Reconstructed source-style name: SM64DS proves daObjCasket_c through RTTI,
  * allocation size, vtable identity, and the CASKET registry profile; later EAD
@@ -101,7 +101,7 @@ int daObjCasket_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCasketCollisionFile), mClsnMat, 0x199, mAngle.y,
-                          data_ov063_0211ebd8);
+                          sCasketClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;
 }

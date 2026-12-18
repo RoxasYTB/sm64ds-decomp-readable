@@ -28,8 +28,8 @@ extern CLPS_Block sWanwanShutterClpsBlock;
  *
  * Every instruction the cartridge has here falls out of the one `new`.
  * daObjWanwanShutter_c_classInit loads 800 = 0x320 -- the class's own size -- into the header's
- * inline operator new; daObjWanwanShutter_c_classInit calls dBgActor_c's C2 and the store at
- * daObjWanwanShutter_c_classInit lays down this class's vptr. The null check is the one `new`
+ * inline operator new, then calls dBgActor_c's C2 and a store
+ * lays down this class's vptr. The null check is the one `new`
  * itself emits. */
 daObjWanwanShutter_c *daObjWanwanShutter_c_classInit(void) {
     return new daObjWanwanShutter_c();

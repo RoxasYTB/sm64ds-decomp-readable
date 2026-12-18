@@ -27,6 +27,11 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjSlIceBlock_c_ActorId {
+    ACTOR_SL_ICEBLOCK_SHOT = 93,
+};
+
 /* The sliding ice block's collision-property block handed to dBgW_KcMbg::SetFile. */
 
 extern CLPS_Block data_ov027_02113108;
@@ -52,7 +57,7 @@ void daObjSlIceBlock_c::OnHitByMegaChar(daPly_c &player) {
 }
 
 int daObjSlIceBlock_c::CleanupResources() {
-    unsigned char ok = (actorID == 0x5d);
+    unsigned char ok = (actorID == ACTOR_SL_ICEBLOCK_SHOT);
     if (ok) {
         mMeshCollider.Disable();
     }
@@ -62,7 +67,7 @@ int daObjSlIceBlock_c::CleanupResources() {
 }
 
 int daObjSlIceBlock_c::Render() {
-    int x = actorID == 0x5d;
+    int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
@@ -76,7 +81,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 int daObjSlIceBlock_c::Behavior() {
-    if (IsActorID(this, 0x5d)) {
+    if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
         if (DecIfAbove0_Short(&mDelayTimer) == 0) {
             ApproachLinear(mHorzSpeed, 0, 0x3000);
             if (ApproachLinear(mPos.y, mMinPosY, 0xa000) != 0) {
@@ -100,7 +105,7 @@ int daObjSlIceBlock_c::Behavior() {
             }
             unsigned char cnt = mNumToBigIce;
             mDelayTimer = (cnt + 1) * 20;
-            dActor_c::Spawn(0x5d, spawnType, pos, &mAngle, mAreaId, -1);
+            dActor_c::Spawn(ACTOR_SL_ICEBLOCK_SHOT, spawnType, pos, &mAngle, mAreaId, -1);
         }
     }
     return 1;
@@ -110,7 +115,7 @@ int daObjSlIceBlock_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gSlIceBrockModelFile);
     dBgW_Kc::LoadFile(gSlIceBrockCollisionFile);
 
-    if (IsActorID(this, 0x5d)) {
+    if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
         if (mModel.SetFile((BMD_File *)gSlIceBrockModelFile.filePtr, 1, -1) == 0)
             return 0;
         UpdateModelPosAndRotY();

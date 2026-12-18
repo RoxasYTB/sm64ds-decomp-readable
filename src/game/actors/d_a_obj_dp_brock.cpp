@@ -1,6 +1,6 @@
 //cpp
 /* Production translation unit for ov025/daObjDpBrock_c.
- * 9 function(s),, the factory included.
+ * 9 functions, the factory included.
  *
  * DP_BROCK, a pyramid step block (ov025). It sinks 5 units a frame for 100
  * frames, rises for 100, and repeats; param1 & 3 picks the phase it starts in.

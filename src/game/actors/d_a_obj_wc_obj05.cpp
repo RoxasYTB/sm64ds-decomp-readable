@@ -28,11 +28,15 @@ enum d_a_obj_wc_obj05_AssetId { ASSET_WC_OBJ05_BMD = 0x06d3, ASSET_WC_OBJ05_KCL 
 #include "Sound.h"
 #include "SpawnInfo.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_wc_obj05_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 extern ModelFile gWcObj05ModelFile;
 extern ClsnFile gWcObj05CollisionFile;
 extern CLPS_Block data_ov029_0211306c;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name; exact original SM64DS spelling is not
  * preserved. Historical alias: CageLift_Spawn. Attribution stays on
@@ -41,7 +45,6 @@ daObjWc_Obj05_c *daObjWc_Obj05_c_classInit() {
     return new daObjWc_Obj05_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* The mesh collider's stood-on callback gets three arguments; OnStoodOn
  * wants the last two. long_calls emits the pooled `ldr ip,[pc,#8]; bx ip`
@@ -53,16 +56,14 @@ void daObjWc_Obj05_c::StoodOnCallback(void *collider, daObjWc_Obj05_c *self, dAc
 #pragma long_calls off
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Arms mPlayerOnTop when the actor standing on the cage is the player (0xbf).
  * The unsigned char temporary is load-bearing. */
 void daObjWc_Obj05_c::OnStoodOn(dActor_c *other) {
-    unsigned char ok = other->actorID == 0xbf;
+    unsigned char ok = other->actorID == ACTOR_PLAYER;
     if (ok)
         mPlayerOnTop = 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjWc_Obj05_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gWcObj05ModelFile);
@@ -84,7 +85,6 @@ s32 daObjWc_Obj05_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjWc_Obj05_c::Behavior() {
     mMeshCollider.SetClipRadius(0x250000);
@@ -140,13 +140,11 @@ s32 daObjWc_Obj05_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjWc_Obj05_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjWc_Obj05_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {

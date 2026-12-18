@@ -135,7 +135,8 @@ s32 daObjFloatBoard_c::Render() {
     return 1;
 }
 
-/* 
+/* Vtable slot 6.
+ *
  * TWO SPELLINGS OF mBobPhase ON PURPOSE: the store goes through `ctr` and the
  * reload two lines later goes through a separate `char *` base. Collapsing
  * them to one member access lets mwcc reuse the loaded value instead of

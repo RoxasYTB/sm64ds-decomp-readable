@@ -25,9 +25,8 @@
  * pair on its own.
  *
  * Notes:
- * - The three pointers this class's file table holds -- the ov022 .bss
- * SharedFilePtrs and gFlRingCollisionFile, and the ov064 CLPS block at
- * -- are unnamed rows in their modules' data. The two handles
+ * - The three pointers this class's file table holds: gFlRingModelFile,
+ *   gFlRingCollisionFile and sFlRingClpsBlock. The two handles
  *   are this TU's own .bss, defined at the bottom; the CLPS block is
  *   ov064's.
  * - The run ends with the trigger helper OnStoodOn, the collision callback
@@ -47,11 +46,14 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "Sound.h"
 #include "math/CalcLib.h"
 
-/* This class's own file table, ov022.data: the model and
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_Ring_c_ActorId {
+    ACTOR_OBJ_VOLCANO_CANNON = 243,
+};
+
+/* This class's own file table, ov022 .data: the model and
  * collision SharedFilePtrs (ov022, defined at
- * the bottom of this file) and the CLPS block SetFile is handed (ov064
- * ). All three targets are unnamed rows in their modules' symbol
- * tables, so the table keeps its address-derived name. */
+ * the bottom of this file) and the CLPS block SetFile is handed (ov064). */
 struct daObjFl_Ring_c_Files {
     SharedFilePtr *mModelFile;
     SharedFilePtr *mClsnFile;
@@ -158,7 +160,7 @@ s32 daObjFl_Ring_c::Behavior() {
             v[1] = mPos.y;
             v[2] = mPos.z;
             v[1] = mPos.y + 0x1f4000;
-            s = (daObj_volcanoCannon_c *)dActor_c::Spawn(0xf3, 0, *(Vector3 *)v, 0, mAreaId, -1);
+            s = (daObj_volcanoCannon_c *)dActor_c::Spawn(ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3 *)v, 0, mAreaId, -1);
             s->mSpawner = this;
             s->mKillPosY = mPos.y;
             mSpawnCount++;
@@ -205,10 +207,10 @@ extern "C" SpawnInfo<daObjFl_Ring_c> g_profile_FL_RING = {
 
 /* This class's own file table: the two SharedFilePtrs constructed below and
  * the ov064 collision-property block the mesh collider is handed. */
-extern "C" u32 data_ov064_0211bbac[];
+extern "C" u32 sFlRingClpsBlock[];
 
 daObjFl_Ring_c_Files sFlRingFiles = {
     &gFlRingModelFile,
     &gFlRingCollisionFile,
-    (CLPS_Block *)data_ov064_0211bbac,
+    (CLPS_Block *)sFlRingClpsBlock,
 };

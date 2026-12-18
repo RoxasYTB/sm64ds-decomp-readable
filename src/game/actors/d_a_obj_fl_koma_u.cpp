@@ -25,6 +25,11 @@ enum daObjFl_KomaU_c_AssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjFl_KomaU_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 #pragma defer_codegen off
 
 struct FileTable {
@@ -58,7 +63,7 @@ static inline int IsOffScreen(dActor_c *actor) {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 s32 daObjFl_KomaU_c::Behavior() {

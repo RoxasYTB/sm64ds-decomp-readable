@@ -35,10 +35,10 @@
  * chooses where the D1/D0 pair lands on its own.
  *
  * Notes:
- * - data_ov064_0211ba6c is the CLPS block, in overlay .data this TU does not
+ * - sFlUkiKiClpsBlock is the CLPS block, in overlay .data this TU does not
  *   own.
  * - g_profile_FL_UKI_KI, the FL_UKI_KI registry row that names this factory,
- * is ov022.data and lives outside this TU.
+ *   is ov022 .data and lives outside this TU.
  */
 
 #include "daObjFl_UkiKi_c.h"
@@ -57,7 +57,7 @@ enum daObjFl_UkiKi_c_AssetId { ASSET_FL_UKI_KI_BMD = 0x0612, ASSET_FL_UKI_KI_KCL
 ModelFile FloatingFloorLllBig_ModelFile(ASSET_FL_UKI_KI_BMD);
 ClsnFile FloatingFloorLllBig_ClsnFile(ASSET_FL_UKI_KI_KCL);
 
-extern CLPS_Block data_ov064_0211ba6c; /* the CLPS block SetFile is handed */
+extern CLPS_Block sFlUkiKiClpsBlock; /* the CLPS block SetFile is handed */
 
 /* The registry's allocator for FL_UKI_KI. The implicit default constructor is
    inlined into it at -O4: operator new, dBgActor_c's constructor, the vptr
@@ -72,7 +72,7 @@ s32 daObjFl_UkiKi_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(FloatingFloorLllBig_ClsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov064_0211ba6c);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sFlUkiKiClpsBlock);
 
     /* The platform carries the mesh along by velocity rather than by its
        transform -- it slides straight up and down. */

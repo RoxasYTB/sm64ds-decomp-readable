@@ -582,7 +582,7 @@
       "source": "0x02114284",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211ba8c",
+      "symbol": "sFlFallBlockClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211ba8c"

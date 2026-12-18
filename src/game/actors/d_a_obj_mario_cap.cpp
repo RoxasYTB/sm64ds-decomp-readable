@@ -143,7 +143,7 @@ enum daObjMarioCap_c_AssetId {
 
 /* A state record: the enter pointer-to-member at +0 (run by EnterState on
  * install) and the per-frame one at +8 (run by Behavior). The 18 source
- * records the initializer copies from are ov002.data;
+ * records the initializer copies from are ov002 .data;
  * a member-pointer initializer is not static here, so the nine state records
  * copy their bytes at load. */
 typedef int (daObjMarioCap_c::*McapStatePmf)();

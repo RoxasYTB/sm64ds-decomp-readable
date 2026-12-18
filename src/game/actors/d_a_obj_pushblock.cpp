@@ -42,10 +42,14 @@ enum daObjPushblock_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjPushblock_c_ActorId {
+    ACTOR_SECRET_COIN = 329,
+};
+
 extern ModelFile gObjPushblockModelFile;
 extern ClsnFile gObjPushblockCollisionFile;
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjPushblock_c through RTTI,
  * allocation size, vtable identity, and the PUSHBLOCK registry profile;
@@ -70,7 +74,6 @@ extern "C" SpawnInfo<daObjPushblock_c> g_profile_PUSHBLOCK = {
     0,
 };
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: vtable identified, shared common types, declarations from a shared header
  *
@@ -112,7 +115,6 @@ int daObjPushblock_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: renamed to Class_Method, RTTI class fields named, declarations from a shared header
  *
@@ -168,7 +170,7 @@ int daObjPushblock_c::Behavior() {
 
     if (Vec3_HorzDist(&mHomePos, &mPos) >= 0x12c000) {
         if (mLinkedActor != 0) {
-            if (mLinkedActor->actorID == 0x149) {
+            if (mLinkedActor->actorID == ACTOR_SECRET_COIN) {
                 const int homeX = mHomePos.x;
                 pos.x = homeX;
                 const int homeY = mHomePos.y;
@@ -191,7 +193,6 @@ int daObjPushblock_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* daObjPushblock_c::Render -- vtable slot 9. Attributed by the
  * vtable: _ZTV16daObjPushblock_c carries this address at slot 9, where
  * _ZTV10dBgActor_c carries fBase_c's generic.
@@ -206,7 +207,6 @@ int daObjPushblock_c::Render() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* recovered: real C++ method */
 /* daObjPushblock_c::CleanupResources() -- takes the block's dBgW collision out of the
  * world if it is still registered, then gives back the two shared files. */
@@ -219,7 +219,6 @@ int daObjPushblock_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* recovered: named members + real C++ method */
 /* daObjPushblock_c::OnPushed(dActor_c &) -- slot 25. Takes the pusher's facing as its
@@ -252,7 +251,6 @@ void daObjPushblock_c::OnPushed(dActor_c &other) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* daObjPushblock_c::OnHitByMegaChar -- vtable slot 27. Attributed by
  * the vtable: _ZTV16daObjPushblock_c carries daObjPushblock_c::OnHitByMegaChar at slot 27 -- vtable + 0x6c --
  * where _ZTV10dBgActor_c carries dActor_c's generic. Confirmed with
@@ -267,7 +265,6 @@ void daObjPushblock_c::OnHitByMegaChar(daPly_c &player) {
     Kill();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* daObjPushblock_c::Kill() -- vtable slot 31. Attributed by the
  * vtable: _ZTV16daObjPushblock_c carries this address at slot 31 -- vtable + 0x7c --

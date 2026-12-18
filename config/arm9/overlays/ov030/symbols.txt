@@ -106,7 +106,7 @@ _ZTI13daObjHmBskt_c kind:data(any) addr:0x02115934
 _ZTS13daObjHmBskt_c kind:data(any) addr:0x02115940
 g_profile_HM_BASKET kind:data(any) addr:0x02115950
 _ZTV13daObjHmBskt_c kind:data(any) addr:0x02115974
-data_ov030_021159f4 kind:data(any) addr:0x021159f4
+sHmMarutaMaxRollDistance kind:data(any) addr:0x021159f4
 _ZTI15daObjHmMaruta_c kind:data(any) addr:0x021159f8
 sHmMarutaResources kind:data(any) addr:0x02115a04
 _ZTS15daObjHmMaruta_c kind:data(any) addr:0x02115a10

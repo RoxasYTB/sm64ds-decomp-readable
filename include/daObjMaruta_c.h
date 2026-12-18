@@ -19,7 +19,7 @@
  * the same split daObjFallBlock_c has. Every one of this class's own slots
  * resolves to an ov080 function. The relocations that reach the vtable carry the
  * ambiguous tag `overlays(79,80)`; the config settles it from the other side by
- * marking ov079's copy of `kind:bss ambiguous`, which cannot hold a
+ * marking ov079's copy of the vtable `kind:bss ambiguous`, which cannot hold a
  * vtable, and leaving ov080's as the definition.
  *
  * ABSTRACT IN THREE SLOTS. 0 (InitResources), 3 (CleanupResources) and 6

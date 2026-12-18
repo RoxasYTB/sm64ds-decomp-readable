@@ -14,8 +14,7 @@
  * What stays, and why:
  * - dBgW::SetClipRadius is an 8-byte store into dBgW+0x0c. This TU calls it;
  *   naming belongs with dBgW in arm9.
- * - sEmmLogResources is this overlay's BMD/KCL/CLPS bundle;
- *   symbols.txt has no recovered name.
+ * - sEmmLogResources is this overlay's BMD/KCL/CLPS bundle.
  * - The bob reads the arm9 sine table, FX_SinCosTable_, through FX_SinIdx.
  * - Inline destructor (out-of-line emits D0 before D1 plus a homeless D2).
  * - g_profile_EMM_LOG lives outside this TU (S14).
@@ -97,10 +96,10 @@ s32 daObjEmmLog_c::CleanupResources() {
 ModelFile gEmmLogModelFile(ASSET_EMM_LOG_BMD);
 ClsnFile gEmmLogCollisionFile(ASSET_EMM_LOG_KCL);
 
-extern CLPS_Block data_ov064_0211ba2c;
+extern CLPS_Block sEmmLogClpsBlock;
 
 daObjEmmLog_c_Resources sEmmLogResources = {
     &gEmmLogModelFile,
     &gEmmLogCollisionFile,
-    &data_ov064_0211ba2c,
+    &sEmmLogClpsBlock,
 };

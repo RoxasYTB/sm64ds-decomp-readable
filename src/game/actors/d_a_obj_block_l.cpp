@@ -3,7 +3,7 @@
  * 0x13, 0x2e) -- item blocks, the star block, the switch-activated
  * block. Kill is a switchboard on actorID: coins, stars, particles,
  * then destroy, except the 0x13 block which the event bit re-enables.
- * The TU is, nineteen functions; it ends
+ * The TU is nineteen functions of ov002; it ends
  * with the five per-profile registry factories, each `new daObjBlockL_c()`.
  *
  * Notes:
@@ -29,6 +29,21 @@
 #include "daObjBlockItemTag_c.h"
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
+
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjBlockL_c_ActorId {
+    ACTOR_HANSWITCH = 11,
+    ACTOR_BLOCK_L = 15,
+    ACTOR_DP_BLOCK_L = 16,
+    ACTOR_BLOCK_LL = 17,
+    ACTOR_SW_BLOCK_L = 19,
+    ACTOR_BK_FUTA = 46,
+    ACTOR_RED_COIN = 289,
+    ACTOR_BLK_OKINOKO_TAG = 321,
+    ACTOR_BLK_SKINOKO_TAG = 322,
+    ACTOR_BLK_GNSHELL_TAG = 323,
+    ACTOR_BLK_SLVSTAR_TAG = 324,
+};
 
 /* One row of the table, indexed by mVariant: the model,
  * KCL and CLPS (see the header note above). */
@@ -85,17 +100,17 @@ void daObjBlockL_c::NotifyLinkedActor() {
         return;
 
     actorID = linkedActor->actorID;
-    if (actorID <= 0x121) {
-        if (actorID == 0x121)
+    if (actorID <= ACTOR_RED_COIN) {
+        if (actorID == ACTOR_RED_COIN)
             ((daCoin_c *)linkedActor)->mInBrickBlock = 0;
         return;
     }
 
     switch (actorID) {
-    case 0x141:
-    case 0x142:
-    case 0x143:
-    case 0x144:
+    case ACTOR_BLK_OKINOKO_TAG:
+    case ACTOR_BLK_SKINOKO_TAG:
+    case ACTOR_BLK_GNSHELL_TAG:
+    case ACTOR_BLK_SLVSTAR_TAG:
         ((daObjBlockItemTag_c *)linkedActor)->mActionPending = 1;
     }
 }
@@ -123,12 +138,12 @@ void daObjBlockL_c::OnHitByMegaChar(daPly_c &player) {
  * returning. */
 void daObjBlockL_c::OnKicked(dActor_c &other) {
     int p1;
-    if (IsActorID(this, 0x2e))
+    if (IsActorID(this, ACTOR_BK_FUTA))
         Kill();
     p1 = other.param1;
     if (p1 == 3)
         return;
-    if (IsActorID(this, 0x11)) {
+    if (IsActorID(this, ACTOR_BLOCK_LL)) {
         if (p1 != 2)
             return;
         Kill();
@@ -140,7 +155,7 @@ void daObjBlockL_c::OnKicked(dActor_c &other) {
 /* Vtable slot 23. Both branches call this class's own Kill (slot 31)
  * through an unqualified virtual call. */
 void daObjBlockL_c::OnAttacked2(dActor_c &other) {
-    if (IsActorID(this, 0x11)) {
+    if (IsActorID(this, ACTOR_BLOCK_LL)) {
         if (other.param1 != 2)
             return;
         Kill();
@@ -152,7 +167,7 @@ void daObjBlockL_c::OnAttacked2(dActor_c &other) {
 /* Vtable slot 22; `other` is never read. The single call is this class's
  * own Kill (slot 31) through an unqualified virtual call. */
 void daObjBlockL_c::OnAttacked1(dActor_c &other) {
-    if (IsActorID(this, 0x11))
+    if (IsActorID(this, ACTOR_BLOCK_LL))
         return;
     Kill();
 }
@@ -164,7 +179,7 @@ void daObjBlockL_c::OnAttacked1(dActor_c &other) {
 void daObjBlockL_c::OnGroundPounded(dActor_c &other) {
     if (other.param1 == 3)
         return;
-    if (IsActorID(this, 0x11)) {
+    if (IsActorID(this, ACTOR_BLOCK_LL)) {
         if (other.param1 != 2)
             return;
         Kill();
@@ -208,7 +223,7 @@ void daObjBlockL_c::Kill() {
     Vector3 coinPos;
     Vector3 dustPos;
 
-    int is11 = (actorID == 0x11);
+    int is11 = (actorID == ACTOR_BLOCK_LL);
     if (is11 && mStarID != 0) {
         starPos.x = mPos.x;
         starPos.y = mPos.y;
@@ -221,7 +236,7 @@ void daObjBlockL_c::Kill() {
             Spawn(0xb2, mStarID | 0x40, starPos, 0, mAreaId, -1);
         }
     } else {
-        int isF = (actorID == 0xf);
+        int isF = (actorID == ACTOR_BLOCK_L);
         if (isF || is11) {
             if (mLinkedActor == 0) {
                 coinPos.x = mPos.x;
@@ -242,11 +257,11 @@ void daObjBlockL_c::Kill() {
     }
 
     u32 kind = 0xa;
-    if (IsActorID(this, 0x11)) {
+    if (IsActorID(this, ACTOR_BLOCK_LL)) {
         pos.y = mPos.y + 0x96000;
         kind = 0xf;
     }
-    if (IsActorID(this, 0x2e)) {
+    if (IsActorID(this, ACTOR_BK_FUTA)) {
         kind = 0x48;
     }
     Particle::System::NewSimple(kind, pos.x, pos.y, pos.z);
@@ -260,7 +275,7 @@ void daObjBlockL_c::Kill() {
 
     NotifyLinkedActor();
 
-    if (IsActorID(this, 0x13)) {
+    if (IsActorID(this, ACTOR_SW_BLOCK_L)) {
         mBroken = 1;
         return;
     }
@@ -280,7 +295,7 @@ int daObjBlockL_c::CleanupResources() {
 }
 
 int daObjBlockL_c::Render() {
-    if (IsActorID(this, 0x13)) {
+    if (IsActorID(this, ACTOR_SW_BLOCK_L)) {
         if (!(Event::GetBit(mEventID) != 0 && mBroken == 0)) {
             return 1;
         } else {
@@ -293,7 +308,7 @@ int daObjBlockL_c::Render() {
             }
         }
     }
-    if (IsActorID(this, 0x10)) {
+    if (IsActorID(this, ACTOR_DP_BLOCK_L)) {
         /* The ROM copy-initializes the scale with one ldm/stm block move,
            which only a POD VecFx32 gives. A Vector3 built from the three
            fields grows Render 0xf8 -> 0x104. */
@@ -307,13 +322,13 @@ int daObjBlockL_c::Render() {
 
 /* Clip bounds use the out-of-line dBgW property setters. */
 int daObjBlockL_c::Behavior() {
-    if (IsActorID(this, 0x13)) {
+    if (IsActorID(this, ACTOR_SW_BLOCK_L)) {
         if (mPrevEventBit != Event::GetBit(mEventID))
             mBroken = 0;
 
         if (mSwitch == 0) {
             do {
-                mSwitch = (daObjSwitch_c *)FindWithActorID(0xb, mSwitch);
+                mSwitch = (daObjSwitch_c *)FindWithActorID(ACTOR_HANSWITCH, mSwitch);
             } while (mSwitch == 0 || mEventID != mSwitch->mEventBit);
         }
 
@@ -330,7 +345,7 @@ int daObjBlockL_c::Behavior() {
     } else {
         int clipRadius = 0x15e000;
         int clipOffsetY = 0x64000;
-        if (IsActorID(this, 0x10) || IsActorID(this, 0x11) || IsActorID(this, 0x2e)) {
+        if (IsActorID(this, ACTOR_DP_BLOCK_L) || IsActorID(this, ACTOR_BLOCK_LL) || IsActorID(this, ACTOR_BK_FUTA)) {
             clipRadius = 0x1c2000;
             clipOffsetY = 0x96000;
         }
@@ -381,7 +396,7 @@ int daObjBlockL_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    if (IsActorID(this, 0x11)) {
+    if (IsActorID(this, ACTOR_BLOCK_LL)) {
         int byte1;
         mStarID = param1;
         byte1 = (param1 >> 8) & 0xff;
@@ -393,7 +408,7 @@ int daObjBlockL_c::InitResources() {
 
     idx = mVariant;
     if (idx <= 1) {
-        if (IsActorID(this, 0x10)) {
+        if (IsActorID(this, ACTOR_DP_BLOCK_L)) {
             KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov002_02108ab0[idx].clsnFile);
             mMeshCollider.SetFile(kcl, mClsnMat, 0x1800, mAngle.y, *data_ov002_02108ab0[idx].clps);
         } else {
@@ -405,21 +420,21 @@ int daObjBlockL_c::InitResources() {
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov002_02108ab0[idx].clps);
     }
 
-    if (IsActorID(this, 0x13))
+    if (IsActorID(this, ACTOR_SW_BLOCK_L))
         mEventID = param1 & 15;
     mPrevEventBit = Event::GetBit(mEventID);
 
     {
         daPly_c *pl = ClosestPlayer();
         if (pl != 0 && pl->IsEnteringLevel() != 0) {
-            if (IsActorID(this, 0x11) && HasNonzeroAngleX()) {
+            if (IsActorID(this, ACTOR_BLOCK_LL) && HasNonzeroAngleX()) {
                 if (gCurrentSublevel == 1)
                     return 0;
             }
         }
     }
 
-    if (IsActorID(this, 0x2e) && gCurrentSublevel == 7) {
+    if (IsActorID(this, ACTOR_BK_FUTA) && gCurrentSublevel == 7) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             if (mPos.y >= 0xdac000)
                 return 0;

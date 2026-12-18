@@ -36,7 +36,7 @@ struct daObjKi_Fune_c : dBgActor_c {
 
     /* --- non-virtual --- */
     /* Builds mModel.mat4x3 from mAngle* and mPos* >> 3; the ROM records no
-       name for it, so it keeps its address-derived one. */
+       name for it, so UpdateModelMatrix is descriptive. */
     void UpdateModelMatrix();
 };
 

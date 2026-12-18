@@ -519,7 +519,7 @@
       "source": "0x021125a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211ba0c",
+      "symbol": "sEmmYukaClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211ba0c"

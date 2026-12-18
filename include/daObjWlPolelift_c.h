@@ -17,7 +17,7 @@
  * still whatever dActor_c's own table holds there.
  *
  * CONSTRUCTION. The reconstructed class initializer
- * daObjWlPolelift_c_classInit (historical placeholder func_ov026_02111678): it opens
+ * daObjWlPolelift_c_classInit: it opens
  * with `_ZN7fBase_cnwEm(484)`, i.e. fBase_c::operator new(0x1e4). SIZE
  * 0x1e4 is read directly off the allocator call. The same constructor
  * placement-constructs four sub-objects after installing the vtable chain:
@@ -28,13 +28,13 @@
  * dActor_c's own fields run to 0xd4 (dActor_c.h), where the dExtSimpleModel_c
  * sub-object starts.
  *
- * The destructor (func_ov026_021111a0 / _021111e0) tears down the same
+ * The destructor (D1 and D0) tears down the same
  * three sub-objects that have non-trivial destructors -- dExtShadowModel_c,
  * dCcAcPos_c, dExtSimpleModel_c -- in reverse-ish order (PathPtr has no
  * destructor call at all, consistent with it being POD).
  *
  * MEMBERS BETWEEN THE SUB-OBJECTS, read from InitResources/Behavior/Render
- * (func_ov026_02111598/_02111330/_02111308) -- everything else in 0xd4..0x1e4
+ * -- everything else in 0xd4..0x1e4
  * not covered by a sub-object above is left as opaque padding, pending a
  * members-focused pass:
  *   0x16c  s32  numNodes    -- PathPtr::NumNodes(), cached once by InitResources

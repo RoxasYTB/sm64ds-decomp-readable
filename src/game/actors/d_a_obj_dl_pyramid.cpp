@@ -44,6 +44,11 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjDlPyramid_c_ActorId {
+    ACTOR_DL_PYRAMID = 85,
+};
+
 struct BMD_File;
 struct KCL_File;
 
@@ -60,13 +65,11 @@ extern ClsnFile gDlPyramidCollisionFile;
 #pragma defer_codegen off
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 daObjDlPyramid_c::~daObjDlPyramid_c() {}
 
 /* The deleting destructor (D0) has no source of its own: the compiler emits
    it from the definition above. */
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c() {}
 
@@ -221,7 +224,7 @@ int daObjDlPyramid_c::InitResources() {
 
 /* Binds to the one pyramid top in the level, or removes itself. */
 s32 daObjDlPyramidDummy_c::InitResources() {
-    dActor_c *top = dActor_c::FindWithActorID(0x55, 0);
+    dActor_c *top = dActor_c::FindWithActorID(ACTOR_DL_PYRAMID, 0);
     if (top == 0) {
         MarkForDestruction();
         return 1;

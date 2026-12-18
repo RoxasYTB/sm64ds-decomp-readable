@@ -30,6 +30,14 @@ enum d_a_obj_hs_billboard_AssetId {
 #include "BMD_File.h"
 #include "math/MtxStack.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_hs_billboard_ActorId {
+    ACTOR_HS_MOON = 302,
+    ACTOR_HS_STAR = 303,
+    ACTOR_HS_Y_STAR = 304,
+    ACTOR_HS_B_STAR = 305,
+};
+
 /* The four model handles by mVariant; defined after the handles below. */
 extern SharedFilePtr *const sHsBillboardModelFiles[4];
 
@@ -53,16 +61,16 @@ daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_B_STAR() {
 
 int daObjHsBillboard_c::InitResources() {
     switch (actorID) {
-    case 0x12e:
+    case ACTOR_HS_MOON:
         mVariant = 0;
         break; /* HS_MOON */
-    case 0x12f:
+    case ACTOR_HS_STAR:
         mVariant = 1;
         break; /* HS_STAR */
-    case 0x130:
+    case ACTOR_HS_Y_STAR:
         mVariant = 2;
         break; /* HS_Y_STAR */
-    case 0x131:
+    case ACTOR_HS_B_STAR:
         mVariant = 3;
         break; /* HS_B_STAR */
     }

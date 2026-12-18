@@ -28,6 +28,11 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum daObjKanban_c_ActorId {
+    ACTOR_PLAYER = 191,
+};
+
 /* The sign model's shared file; Cleanup releases it, Init loads it. Defined
  * at the end of this file so the constructor does not enter .text. */
 extern ModelFile gObjKanbanModelFile;
@@ -125,7 +130,7 @@ int daObjKanban_c::Behavior() {
         if ((mdCcAcPos_c.hitFlags & 0x8000000) != 0) {
             other = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
             if (other != 0) {
-                isPlayer = (other->actorID == 0xbf);
+                isPlayer = (other->actorID == ACTOR_PLAYER);
                 if (isPlayer != 0) {
                     const Vector3 &plyPos = other->mPos;
                     opos = plyPos;

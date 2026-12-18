@@ -9,8 +9,8 @@
  * (OBJ_VOLCANO_CANNON, daObj_volcanoCannon_c), which keeps a pointer back to
  * the ring.
  *
- * NAME: daObjFl_Ring_c is the cartridge's own RTTI spelling. _ZTS at ov022
- * is the byte string "14daObjFl_Ring_c", and _ZTI
+ * NAME: daObjFl_Ring_c is the cartridge's own RTTI spelling. _ZTS14daObjFl_Ring_c (ov022)
+ * is the byte string "14daObjFl_Ring_c", and _ZTI14daObjFl_Ring_c
  * points at that string and at _ZTI10dBgActor_c, so the ROM states the direct
  * base too. The vtable symbol ov022/symbols.txt spells _ZTV14daObjFl_Ring_c
  * carries a relocation at its address point minus 4 -- ov022

@@ -20,7 +20,7 @@
  * model and KCL slots. Those three calls are the body in ov098, not
  * this leaf. sFlFallBlockResources is overlay .data this TU does not own.
  * It points at gFlKuzureModelFile (model), gFlKuzureCollisionFile (KCL)
- * and data_ov064_0211ba8c (CLPS). g_profile_FL_KUZURE lives outside
+ * and sFlFallBlockClpsBlock (CLPS). g_profile_FL_KUZURE lives outside
  * this TU.
  */
 
@@ -33,7 +33,7 @@ struct CLPS_Block;
 #include "ResourceDescriptor.h"
 
 extern "C" ResourceDescriptor sFlFallBlockResources;
-extern CLPS_Block data_ov064_0211ba8c;
+extern CLPS_Block sFlFallBlockClpsBlock;
 
 daObjFl_Fall_Block_c *daObjFl_Fall_Block_c_classInit() {
     return new daObjFl_Fall_Block_c();
@@ -61,7 +61,7 @@ ClsnFile gFlKuzureCollisionFile(ASSET_FL_KUZURE_KCL);
 ResourceDescriptor sFlFallBlockResources = {
     &gFlKuzureModelFile,
     &gFlKuzureCollisionFile,
-    &data_ov064_0211ba8c,
+    &sFlFallBlockClpsBlock,
 };
 
 extern "C" SpawnInfo<daObjFl_Fall_Block_c> g_profile_FL_KUZURE = {daObjFl_Fall_Block_c_classInit,

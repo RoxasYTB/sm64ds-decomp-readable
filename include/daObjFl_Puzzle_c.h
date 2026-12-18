@@ -21,8 +21,8 @@ enum {
 /* Lethal Lava Land puzzle piece (FL_PUZZLE). Each piece plays a byte script
  * of states, one step per run of mStepTimer up to 0x18, under an FL_COIN manager.
  *
- * _ZTI16daObjFl_Puzzle_c is and the name bytes at
- * say daObjFl_Puzzle_c. The vtable stores that
+ * _ZTI16daObjFl_Puzzle_c sits in ov064 and its name string
+ * _ZTS16daObjFl_Puzzle_c says daObjFl_Puzzle_c. The vtable stores that
  * typeinfo. The sole base is dBgActor_c: the destructor restores
  * _ZTV10dBgActor_c, destroys the moving-mesh member at 0x124 and dExtSimpleModel_c at
  * 0x0d4, then chains to dActor_c::~dActor_c.

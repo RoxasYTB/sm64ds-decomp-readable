@@ -26,6 +26,11 @@ enum d_a_obj_ki_fune_AssetId {
 #include "dBgW.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor IDs, named after the ROM debug name of their profile. */
+enum d_a_obj_ki_fune_ActorId {
+    ACTOR_KI_FUNE_UP = 57,
+};
+
 /* local extern: no shared header declares these. */
 extern "C" {
 
@@ -37,7 +42,7 @@ extern SharedFilePtr *const sKiFuneCollisionFiles[2];
 
 /* Actor 0x39 is the rocking hull, which uses model/collision index 0. */
 static inline int IsRockingHull(daObjKi_Fune_c *ship) {
-    return ship->actorID == 0x39;
+    return ship->actorID == ACTOR_KI_FUNE_UP;
 }
 
 daObjKi_Fune_c *daObjKi_Fune_c_classInit_KI_FUNE() {

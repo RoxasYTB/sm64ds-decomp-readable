@@ -13,10 +13,10 @@
  * SIZE IS THE OBSERVED FIELD SPAN, rounded up. It guards this declaration; it
  * is not independent evidence about the ROM.
  *
- * NAME. The cartridge names this class itself. ov065's vtable storage begins at
- * with an offset-to-top of 0 and a typeinfo word of; that
- * record is an __si_class_type_info whose name word points, where
- * the overlay reads the length-prefixed string "16daObjCtMecha08_c", and whose
+ * NAME. The cartridge names this class itself. ov065's vtable storage begins
+ * with an offset-to-top of 0 and a typeinfo word; that
+ * record is an __si_class_type_info whose name word points at
+ * the length-prefixed string "16daObjCtMecha08_c", and whose
  * base word points at _ZTI10dBgActor_c. The tree spelled the
  * class TtcRotatingGear until that reading was applied; that name was coined
  * and is retired. Two registry profiles share the class -- g_profile_CT_MECHA08A

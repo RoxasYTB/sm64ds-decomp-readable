@@ -41,8 +41,8 @@
  *
  *
  * Notes:
- * - gRcHaneModelFile keeps its linker name (the BMD handle is
- *   constructed by this TU's static initializer, file 1702)
+ * - gRcHaneModelFile is the BMD handle, constructed by this TU's static
+ *   initializer (file 1702).
  * - g_profile_RC_HANE stays outside the licensed .text
  */
 
@@ -73,7 +73,6 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 extern ModelFile gRcHaneModelFile; /* the wing's BMD */
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 /* Reconstructed source-style name: SM64DS proves daObjRc_Hane_c through RTTI,
    allocation size, vtable identity, and the RC_HANE registry profile; later
    EAD lineage supplies classInit. Exact original spelling is not preserved.
@@ -87,7 +86,6 @@ daObjRc_Hane_c *daObjRc_Hane_c_classInit() {
     return new daObjRc_Hane_c();
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gRcHaneModelFile);
@@ -114,7 +112,6 @@ s32 daObjRc_Hane_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::Behavior() {
     /* mFrame << 10 wraps the frame counter into a full 16-bit turn, and >> 4
@@ -151,13 +148,11 @@ s32 daObjRc_Hane_c::Behavior() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* This class's private "put the model where the actor is" helper, and the
  * reason the rocking is visible at all: it composes the actor's position and
@@ -180,13 +175,11 @@ void daObjRc_Hane_c::UpdateModelTransform() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::CleanupResources() {
     gRcHaneModelFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
  * include/daObjRc_Hane_c.h and declared FIRST. Two measurements force that:

@@ -9,12 +9,11 @@
  * class is the pillar, not the water.
  *
  * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- * _ZTS _ZTS16daObjC0_Switch_c "16daObjC0_Switch_c"
- * _ZTI _ZTI16daObjC0_Switch_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
- * so the DIRECT base is
+ *   _ZTS  "16daObjC0_Switch_c"
+ *   _ZTI  __si_class_type_info; +8 -> _ZTI10dBgActor_c, so the DIRECT base is
  *                           dBgActor_c and nothing else.
- * _ZTV _ZTV16daObjC0_Switch_c the ADDRESS POINT itself: V-8 is a zero
- * offset-to-top and V-4 is &_ZTI.
+ *   _ZTV  _ZTV16daObjC0_Switch_c, the ADDRESS POINT itself: V-8 is a zero
+ *                           offset-to-top and V-4 is &_ZTI.
  *   size  0x320             daObjC0_Switch_c_classInit's own literal, which
  *                           is also dBgActor_c's own size. mPressed sits at
  *                           0x31e, in the base's tail padding (same placement

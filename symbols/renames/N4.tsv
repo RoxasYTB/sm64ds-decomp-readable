@@ -369,3 +369,37 @@ ov102	0x0214e870	data_ov102_0214e870	sHatenaBlockVsPrizeSpawners	VS_ITEM_BLOCK s
 ov102	0x02149684	_Z19func_ov102_02149684P7Vector3P18daObjHatenaBlock_c	_Z16GetPrizeSpawnPosP7Vector3P18daObjHatenaBlock_c	writes the block's position 50 units up into dst
 ov064	0x0211c904	data_ov064_0211c904	sFlPuzzleStates	state table Behavior indexes by mState
 type	-	unk_19c	mKeyKind	param1 & 0xff, stored by the loose enter and read back as the key kind
+ov098	0x0213c4e0	data_ov098_0213c4e0	sBlockSThrowHorzSpeeds	copied in EnterThrown into mHorzSpeed, indexed by the holder character
+ov098	0x0213c4f0	data_ov098_0213c4f0	sBlockSThrowVertSpeeds	copied in EnterThrown into mSpeed.y, indexed by the holder character
+ov073	0x02123420	data_ov073_02123420	sEwbIceCSpawnCount	read into mSpawnIndex then incremented for ACTOR_EWB_ICE_C
+ov073	0x02123424	data_ov073_02123424	sEwbIceBSpawnCount	read into mSpawnIndex then incremented for ACTOR_EWB_ICE_B
+ov091	0x02134c34	data_ov091_02134c34	sRotateUpdownLiftCollisionColumn	collision field of sRotateUpdownLiftFiles rows, indexed by variant
+ov091	0x02134c38	data_ov091_02134c38	sRotateUpdownLiftClpsColumn	CLPS field of sRotateUpdownLiftFiles rows, indexed by variant
+ov064	0x0211ba0c	data_ov064_0211ba0c	sEmmYukaClpsBlock	CLPS row of the EMM_YUKA resource table
+ov064	0x0211ba2c	data_ov064_0211ba2c	sEmmLogClpsBlock	CLPS row of the EMM_LOG resource table
+ov064	0x0211ba4c	data_ov064_0211ba4c	sFmBattanClpsBlock	CLPS block daObjFmBattan_c hands mMeshCollider.SetFile
+ov064	0x0211ba6c	data_ov064_0211ba6c	sFlUkiKiClpsBlock	CLPS block daObjFl_UkiKi hands mMeshCollider.SetFile
+ov064	0x0211ba8c	data_ov064_0211ba8c	sFlFallBlockClpsBlock	CLPS row of the FL_FALL_BLOCK resource table
+ov064	0x0211bacc	data_ov064_0211bacc	sFlShisoClpsBlock	CLPS block of the FL_SHISO (seesaw) mesh: fl_seesaw SetFile and the shiso row of fl_ukiyuka
+ov064	0x0211baec	data_ov064_0211baec	sFlUkiYukaClpsBlock	CLPS block of the FL_UKI_YUKA row of sFlUkiyukaResources
+ov064	0x0211bb0c	data_ov064_0211bb0c	sFlBlockClpsBlock	CLPS block daObjFl_Block hands mMeshCollider.SetFile
+ov064	0x0211bb2c	data_ov064_0211bb2c	sFlLondonClpsBlock	CLPS block daObjFl_London hands mMeshCollider.SetFile
+ov064	0x0211bb4c	data_ov064_0211bb4c	sFlKomaDClpsBlock	CLPS row of the FL_KOMA_D resource table
+ov064	0x0211bbac	data_ov064_0211bbac	sFlRingClpsBlock	CLPS word of sFlRingFiles
+ov064	0x0211bbcc	data_ov064_0211bbcc	sFlMarutaClpsBlock	CLPS row of the FL_MARUTA resource table
+ov064	0x0211bbec	data_ov064_0211bbec	sEwmIceBlockClpsBlock	CLPS row of the EWM_ICE_BLOCK resource table
+ov065	0x0211cfd0	data_ov065_0211cfd0	sCtRotateBlockFiles	per-variant model/collision/CLPS records of ct_rotate_block
+ov065	0x0211d194	data_ov065_0211d194	sCtMecha04ModelColumn	model field of ct_mecha04's per-variant rows
+ov065	0x0211d198	data_ov065_0211d198	sCtMecha04CollisionColumn	collision field of ct_mecha04's per-variant rows
+ov065	0x0211d19c	data_ov065_0211d19c	sCtMecha04ClpsColumn	CLPS field of ct_mecha04's per-variant rows
+ov065	0x0211d35c	data_ov065_0211d35c	sCtKaitendaiResources	per-variant model/collision/CLPS records of ct_kaitendai
+ov089	0x02132b40	data_ov089_02132b40	sKeyStarColliderOffset	collider offset used instead of sKeyColliderOffset for KEY_KIND_STAR
+ov095	0x021374a0	data_ov095_021374a0	sSeesawAssets	per-variant model/collision/CLPS rows of seesaw
+ov095	0x021375a4	data_ov095_021375a4	sUdliftClpsBlocks	per-variant CLPS pointers, beside sUdliftCollisionFiles
+ov058	0x02111af4	data_ov058_02111af4	sKm3RiftClpsBlock	first entry of gLinelift2ClpsBlocks (the KM3_RIFT variant)
+ov030	0x021159f4	data_ov030_021159f4	sHmMarutaMaxRollDistance	passed to UpdateRolling(const int *maxDist), like sFlMarutaMaxRollDistance
+ov063	0x0211ebd8	data_ov063_0211ebd8	sCasketClpsBlock	the CLPS block daObjCasket_c hands mMeshCollider.SetFile; defined in the th_fall_block data run
+ov102	0x0214e18c	data_ov102_0214e18c	sSimpleBgCollisionColumn	interior label: collision field of sSimpleBgAssets rows
+ov102	0x0214e190	data_ov102_0214e190	sSimpleBgClpsColumn	interior label: CLPS field of sSimpleBgAssets rows
+ov064	0x0211c198	data_ov064_0211c198	sFlPuzzleStepScripts	per-type step scripts read into mStepScript by mType (param1 & 0xf), like sFlCoinModelFiles
+ov095	0x02136f98	data_ov095_02136f98	sFlamethrowerSegmentScalesB	per-segment last argument of the NewFlamethrower*B particle calls, beside sFlamethrowerSegmentScales

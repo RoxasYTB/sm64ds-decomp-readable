@@ -78,7 +78,7 @@ extern SharedFilePtr *const sUdliftCollisionFiles[3] = {
     &gCvUdLiftCollisionFile,
     &gRcRift02CollisionFile,
 };
-extern CLPS_Block *data_ov095_021375a4[];
+extern CLPS_Block *sUdliftClpsBlocks[];
 /* The state table, indexed by mState. */
 extern State sUdliftStates[];
 
@@ -131,7 +131,7 @@ int daUdlift_c::InitResources()
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sUdliftModelFiles[mVariant]), 1, -1);
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sUdliftCollisionFiles[mVariant]), mClsnMat, 0x199,
-                          mAngle.y, *data_ov095_021375a4[mVariant]);
+                          mAngle.y, *sUdliftClpsBlocks[mVariant]);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&daUdlift_c::OnMeshClsnTouch);
     mRider = 0;
