@@ -245,17 +245,17 @@ s32 dScTitle_c::Behavior() {
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
         if (t == -1 || IsTouchStarted()) {
-            dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_BLACK);
             Sound::StopLoadedMusic_Layer1(60);
         } else if (t == -2) {
-            dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_BLACK);
             Sound::StopLoadedMusic_Layer1(60);
         } else {
             gGameMode = GAME_MODE_ADVENTURE;
             LoadLevelNoReturn(t, sTitleLevelEntries[i].entranceID, 1, 0);
             SetPlayerGlobals();
             SetNumPlayers(1);
-            dScene_c::StartSceneFade(PROFILE_STAR_SELECT, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_STAR_SELECT, 0, FADE_COLOR_BLACK);
             gSceneColorFader.color = 0x7fff;
         }
     } else {

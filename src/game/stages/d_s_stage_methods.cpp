@@ -775,9 +775,9 @@ void dScStage_c::VE_Update() {
     }
     case 1: {
         if (sSelectedMenuButton == 0) {
-            dScene_c::StartSceneFade(PROFILE_ENTRY, 1, 0);
+            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
         } else {
-            dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         }
         sVsExitScreenStep = 2;
         gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
@@ -1094,7 +1094,7 @@ void dScStage_c::LC_Update() {
         if (sSelectedMenuButton != 1) {
             gMeterCounterSlideState = 5;
         } else {
-            dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
             gMeterCounterSlideState = 0;
             Sound::StopLoadedMusic_Layer1(10);
             {
@@ -2027,7 +2027,7 @@ void dScStage_c::PS_Update() {
         }
     }
     case 6: {
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
         sStopMusicDuringFade = 1;
@@ -2663,7 +2663,7 @@ void dScStage_c::PS_Update() {
             gGamePaused = 2;
             return;
         }
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         sStopMusicDuringFade = 1;
         dScStage_c::PS_Cleanup();
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -2747,7 +2747,7 @@ void dScStage_c::PS_Update() {
             gGamePaused = 2;
             return;
         }
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         sStopMusicDuringFade = 1;
         dScStage_c::PS_Cleanup();
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -2756,7 +2756,7 @@ void dScStage_c::PS_Update() {
     }
     case 0x13: {
         if (IsVsMode() && data_0209fc68 == 0) {
-            dScene_c::StartSceneFade(PROFILE_ENTRY, 1, 0);
+            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
             sStopMusicDuringFade = 1;
             dScStage_c::PS_Cleanup();
             gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -3038,7 +3038,7 @@ extern "C" void KillPlayer(void) {
     if (gNumLives != 0)
         SetNextLevel(LEVEL_RETURN_DEATH);
     else
-        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
     StartExitFaderWipe(WIPE_KOOPA);
     func_02012790(0x18);
 }
@@ -3049,7 +3049,7 @@ void HitDeathPlane(int returnState) {
     if (gNumLives != 0 || returnState == LEVEL_RETURN_NONE)
         SetNextLevel(returnState);
     else
-        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
     StartExitFaderWipe(WIPE_CIRCLE);
 }
 
@@ -3638,9 +3638,9 @@ extern "C" void ExitMinigameMenu(void) {
     if (sReturnToRecRoom) {
         LoadLevelNoReturn(SUBLEVEL_PLAYROOM, 4, 1, LEVEL_RETURN_NONE);
         gCurrentSublevel = SUBLEVEL_BOMBHEI_MAP;
-        dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
     } else {
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
     }
 }
 
@@ -3649,7 +3649,7 @@ extern "C" void ExitMinigameMenu(void) {
 void StartMinigameMenu(u8 returnToRecRoom) {
     sReturnToRecRoom = returnToRecRoom;
     dScene_c::SetAndStopColorFader();
-    dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, 0x7fff);
+    dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_WHITE);
 }
 
 /* Set up VS mode: mark the game mode, initialise the player globals, start
@@ -3657,7 +3657,7 @@ void StartMinigameMenu(u8 returnToRecRoom) {
 void PrepareVsMode(void) {
     gGameMode = GAME_MODE_VS;
     SetPlayerGlobals();
-    dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
+    dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
     SaveData::SetDefaultValues(&gSaveBlock.file);
 }
 
@@ -3677,7 +3677,7 @@ extern "C" void StartFile(s8 levelID, u8 entranceID) {
     SetNumPlayers(1);
     gLastCourseSublevel = SUBLEVEL_BOMBHEI_MAP;
     gCollectedStarId = 0;
-    dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
+    dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
 }
 
 /* Whether the level starts with the far camera (bit 0 of its camera flags). */
@@ -4255,7 +4255,7 @@ int dScStage_c::Behavior() {
                             VE_Update();
                     }
                 } else {
-                    dScene_c::StartSceneFade(PROFILE_RESULT, 0, 0);
+                    dScene_c::StartSceneFade(PROFILE_RESULT, 0, FADE_COLOR_BLACK);
                     data_02092778 = 1;
                     data_0209d4b0 = 0;
                 }

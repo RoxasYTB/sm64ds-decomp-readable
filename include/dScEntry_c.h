@@ -26,11 +26,6 @@ struct dEntObj_c;
 #define ENTRY_ICON_LEFT_BUTTON       12
 #define ENTRY_ICON_COURSE_MARKER     13 /* slides in over the picked course */
 
-/* The entry scene's spawn parameter (param1). */
-#define ENTRY_START_NEW         0 /* from the menus: recruit or pick players */
-#define ENTRY_START_FROM_COURSE 1 /* back from a VS course: pick the next one */
-#define ENTRY_START_REMATCH     2 /* rematch from the results: keep the music */
-
 
 /* Course-entry / results scene. ov075 hosts ENTRY(6) and RESULT(7); both
  * spawn dScEntry_c. Nested icon_c (dThIcon_c leaf) and graphCallback_c

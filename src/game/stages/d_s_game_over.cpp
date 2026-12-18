@@ -377,7 +377,7 @@ s32 dScGameOver_c::Behavior() {
                     if (mSelection == 0)
                         ContinueAfterGameOver();
                     else
-                        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+                        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
                     Sound::StopLoadedMusic_Layer1(60);
                 }
             }

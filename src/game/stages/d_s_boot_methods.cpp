@@ -14,6 +14,7 @@
 enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 
 #include "dScBoot_c.h"
+#include "ProfileId.h"
 #include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx_bgcnt.h"
@@ -208,7 +209,8 @@ s32 dScBoot_c::Behavior() {
             if (mFadeTimer != 0) {
                 mFadeTimer -= frameStep;
                 if (mFadeTimer == 0) {
-                    StartSceneFade(func_0203da3c() != 0 ? 6 : 1, 0, 0);
+                    StartSceneFade(func_0203da3c() != 0 ? PROFILE_ENTRY : PROFILE_DSMT, 0,
+                                   FADE_COLOR_BLACK);
                 } else if (mState == STATE_BOOT_WAIT &&
                            keysHeld == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y |
                                         PAD_BUTTON_L | PAD_BUTTON_R)) {

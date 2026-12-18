@@ -258,7 +258,7 @@ s32 dScMB_c::Behavior() {
     case 7:
         if (func_020308a8() == 0)
             break;
-        dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
         func_02012790(0x11f);
         mStep++;
         break;

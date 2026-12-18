@@ -969,7 +969,7 @@ void dScEntry_c::UpdateQuit() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
         return;
-    dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
+    dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
     Sound::StopLoadedMusic_Layer1(60);
     data_02092778 = 1;
 }
@@ -1073,7 +1073,7 @@ void dScEntry_c::UpdateRematchSync() {
             gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
         mDisconnectHideMask = 0;
         mRenderStep = 0;
-        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_REMATCH, 0);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_REMATCH, FADE_COLOR_BLACK);
         data_02092778 = 1;
         return;
     }

@@ -294,11 +294,11 @@ s32 dScDSMT_c::Behavior() {
             LoadOverlay((int)&OVERLAY_100_ID);
             LoadOverlay((int)&OVERLAY_102_ID);
         }
-        dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
     } else if (result == 7) {
         StartMinigameMenu(0);
     } else if (result == 2) {
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_WHITE);
     }
 
     dScene_c::SetFaders(&fader);

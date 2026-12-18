@@ -297,7 +297,7 @@ int dScene_c::BeforeBehavior()
                 gSoftResetBrightnessFader.dFdBrightness_c::SetForwardTime(16, 0);
                 gSoftResetFader = &gSoftResetBrightnessFader;
             } else if (gSoftResetBrightnessFader.dFdBrightness_c::IsAtEnd()) {
-                StartSceneFade(PROFILE_DSMT, 0, 0);
+                StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
                 gSceneColorFader.SetForwardTime(0, 0);
                 MarkForDestruction();
             }

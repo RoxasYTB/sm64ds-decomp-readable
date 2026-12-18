@@ -603,7 +603,7 @@ s32 dScStarSel_c::Behavior() {
             }
             if (mExitDelay == 0 ||
                 (SublevelToLevel(gNextSublevel) > 0xe && IsButtonInputValid() != 0)) {
-                StartSceneFade(PROFILE_STAGE, 0, 0);
+                StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_BLACK);
                 gSceneColorFader.color = 0x7fff;
                 if (SublevelToLevel(gNextSublevel) <= 0xe) {
                     gNextStarId = mSelectedPlate + 1;
