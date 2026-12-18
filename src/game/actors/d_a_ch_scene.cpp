@@ -147,7 +147,7 @@ s32 daChScene_c::Behavior() {
                                     mAngle.z = 1;
                                 }
                                 cam = gCamera;
-                                if (player->Unk_020c9e5c(7)) {
+                                if (player->IsInNoControlKind(7)) {
                                     LoadDestinationLevel();
                                     StartExitFaderWipe(6);
                                     cam->SetFlag_3();

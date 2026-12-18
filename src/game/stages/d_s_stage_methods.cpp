@@ -5136,8 +5136,8 @@ extern ModelFile gCoinRedPoly32ModelFile;
 extern ModelFile gMarioCapModelFile;
 extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
-extern ModelFile data_ov002_0210e7d8;
-extern ModelFile data_ov002_0210e3a0;
+extern ModelFile gYoshiEggModelFile;
+extern ModelFile gYoshiCubeEggModelFile;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
 extern ModelFile gNumberModelFile;
@@ -5149,8 +5149,8 @@ extern SharedFilePtr *const data_020756f0[12] = {
     &gMarioCapModelFile,        // 0x8011
     &gLuigiCapModelFile,        // 0x8010
     &gWarioCapModelFile,        // 0x8014
-    &data_ov002_0210e7d8,        // 0x80c1
-    &data_ov002_0210e3a0,        // 0x80c0
+    &gYoshiEggModelFile,        // 0x80c1
+    &gYoshiCubeEggModelFile,        // 0x80c0
     &gPowerStarModelFile,        // 0x8015
     &gTransparentStarModelFile,  // 0x8017
     &gNumberModelFile,        // 0x8009

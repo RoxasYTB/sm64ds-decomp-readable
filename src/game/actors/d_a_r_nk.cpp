@@ -3,7 +3,7 @@
 // - The six state handlers and DetectBowlingBall carry the SM64 koopa.inc.c
 //   names (koopa_the_quick_act_*); the State enum keeps its older names.
 //   FollowPath, BeginJump and PlayFootsteps are coined.
-// - daPly_c::Unk_020c4f40(0x5a), the 0x1f PlaySub pairs, sounds 0x4d and
+// - daPly_c::ReleaseFromTalk(0x5a), the 0x1f PlaySub pairs, sounds 0x4d and
 //   0xec, and DropShadowRadHeight's last argument 0xf are named only by
 //   when this TU uses them.
 // - unk_3aa is written and never read here.
@@ -408,7 +408,7 @@ void daRNk_c::StateShowInitText() {
 }
 
 /* STATE_RACE.
- *   step 0  wait for daPly_c::Unk_020c4f40(0x5a) to report non-zero
+ *   step 0  wait for daPly_c::ReleaseFromTalk(0x5a) to report non-zero
  *   step 1  two PlaySub calls (arguments unidentified) bracket a wait for the
  *           talk to finish (talk state -1); then the race starts: sound,
  *           race music, mIsRacing, the run-start animation, the course timer
@@ -431,7 +431,7 @@ void daRNk_c::StateRace() {
 
     switch (this->mStep) {
     case 0:
-        if (this->mPlayer->Unk_020c4f40(0x5a) != 0)
+        if (this->mPlayer->ReleaseFromTalk(0x5a) != 0)
             this->mStep++;
         return;
     case 1:

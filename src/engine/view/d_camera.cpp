@@ -119,7 +119,7 @@ extern dClipper gClipper;
 extern s32 gRunningKuppaScript;
 extern Matrix4x3 gScratchMtx;
 extern struct OamAttr data_ov002_0210c3b0;
-extern OamAttr *data_ov002_0210c3e0[2];
+extern OamAttr *gCameraTurnArrows[2];
 
 extern "C" {
 /* Siblings below 0x0200bec4 (defined at the end of the file). */
@@ -546,11 +546,11 @@ int dCamera_c::Render()
                 G2_SetBlendAlpha(0x10, 0x2f, 0xc, 6);
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {
-                    OAM::Render(0, data_ov002_0210c3e0[0], 0x14, 0x60, -1, -1, 0x1000, 0x1000, 0,
+                    OAM::Render(0, gCameraTurnArrows[0], 0x14, 0x60, -1, -1, 0x1000, 0x1000, 0,
                                 -1);
                 }
                 if (mFlags & CAM_FLAG_TURN_RIGHT) {
-                    OAM::Render(0, data_ov002_0210c3e0[1], 0xec, 0x60, -1, -1, 0x1000, 0x1000, 0,
+                    OAM::Render(0, gCameraTurnArrows[1], 0xec, 0x60, -1, -1, 0x1000, 0x1000, 0,
                                 -1);
                 }
             }
@@ -828,7 +828,7 @@ void dCamera_c::SetInsideCannonState(unsigned char playerID) {
 /* Stores the look target and enters sCameraLookTargetState, the follow state whose main aims at
  * the midpoint to mLookTarget. Callers are daPly_c::St_Talk_Main (variant 0, target
  * mStateTarget) and, with target 0 for the plain follow, daPly_c::UpdateEvent,
- * daPly_c::St_Owl_Main and daPly_c::func_ov002_020c92fc. */
+ * daPly_c::St_Owl_Main and daPly_c::UpdateCollectEnd. */
 void dCamera_c::SetLookTargetState(unsigned char playerID, Vector3 *target) {
     unsigned char localID = gLocalPlayerId;
     if (playerID != localID)
@@ -911,7 +911,7 @@ void dCamera_c::LookAtExit(dActor_c &actor)
 }
 
 /* Enters sCameraFocusPlayerState, whose main sets mFocusActor to the target player; sole caller
- * is the daPly_c no-control step that stands the player still (func_ov002_020c98a4). */
+ * is the daPly_c no-control step that stands the player still (StartCharacterIntro). */
 void dCamera_c::SetFocusPlayerState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;

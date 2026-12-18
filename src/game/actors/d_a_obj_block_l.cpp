@@ -42,7 +42,7 @@ struct BigBrickBlockAssets {
    Vector3, copy-init lowers memberwise; the ROM copy is the block move, so the
    local copy in Render is a VecFx32. */
 
-extern BigBrickBlockAssets data_ov002_02108ab0[];
+extern BigBrickBlockAssets gBigBrickBlockAssets[];
 /* Star-block (actor 0x10) render scale. */
 VecFx32 data_ov002_021089e0 = {0x1800, 0x1800, 0x1800};
 extern s8 gCurrentSublevel; /* current level */
@@ -274,8 +274,8 @@ void daObjBlockL_c::Kill() {
 int daObjBlockL_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov002_02108ab0[mVariant].modelFile->Release();
-    data_ov002_02108ab0[mVariant].clsnFile->Release();
+    gBigBrickBlockAssets[mVariant].modelFile->Release();
+    gBigBrickBlockAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
@@ -377,7 +377,7 @@ int daObjBlockL_c::InitResources() {
         break;
     }
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_02108ab0[mVariant].modelFile), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*gBigBrickBlockAssets[mVariant].modelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
@@ -394,15 +394,15 @@ int daObjBlockL_c::InitResources() {
     idx = mVariant;
     if (idx <= 1) {
         if (IsActorID(this, 0x10)) {
-            KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov002_02108ab0[idx].clsnFile);
-            mMeshCollider.SetFile(kcl, mClsnMat, 0x1800, mAngle.y, *data_ov002_02108ab0[idx].clps);
+            KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
+            mMeshCollider.SetFile(kcl, mClsnMat, 0x1800, mAngle.y, *gBigBrickBlockAssets[idx].clps);
         } else {
-            KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov002_02108ab0[idx].clsnFile);
-            mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov002_02108ab0[idx].clps);
+            KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
+            mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *gBigBrickBlockAssets[idx].clps);
         }
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov002_02108ab0[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov002_02108ab0[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *gBigBrickBlockAssets[idx].clps);
     }
 
     if (IsActorID(this, 0x13))

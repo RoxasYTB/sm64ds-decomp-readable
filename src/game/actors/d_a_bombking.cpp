@@ -484,7 +484,7 @@ int daBombking_c::TickKnockback() {
                     if (IsPlayerActor(a)) {
                         VecFx32 v = a->mPos;
                         if (mPos.y > v.y)
-                            a->Unk_020c6a10(1);
+                            a->CrushFromAbove(1);
                     }
                 }
             }

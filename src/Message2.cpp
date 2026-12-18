@@ -114,10 +114,10 @@ extern u8 gGameMode;
 extern ControllerInput data_0209f498[];
 extern u16 data_020a0e5a[];
 extern s32 gGlobalTimer;
-extern struct OamAttr data_ov002_0210c390;
-extern struct OamAttr data_ov002_0210c398;
-extern struct OamAttr data_ov002_0210c3a0;
-extern struct OamAttr data_ov002_0210c3a8;
+extern struct OamAttr gMessageWaitMarkerTinted;
+extern struct OamAttr gMessageWaitMarker;
+extern struct OamAttr gMessageChoiceCursor;
+extern struct OamAttr gMessageChoiceCursorBlink;
 extern int IsButtonInputValid(void);
 }
 extern u8 NumStars(void);
@@ -818,9 +818,9 @@ void Message::Update() {
             int r5 = gMsgChoicePositions[gMsgChoiceIndex] + gMsgBoxLeft + 12;
             int r4 = gMsgBoxTop + (gMsgChoiceLine * 16) + 14;
             if (gGlobalTimer & (0x10 / gFrameStep)) {
-                OAM::Render(0, &data_ov002_0210c3a8, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             } else {
-                OAM::Render(0, &data_ov002_0210c3a0, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             }
             return;
         }
@@ -852,9 +852,9 @@ void Message::Update() {
             int r5 = gMsgBoxLeft + 12;
             int r4 = gMsgBoxTop + (gMsgChoicePositions[gMsgChoiceIndex] * 16) + 14;
             if (gGlobalTimer & (0x10 / gFrameStep)) {
-                OAM::Render(0, &data_ov002_0210c3a8, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             } else {
-                OAM::Render(0, &data_ov002_0210c3a0, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             }
             return;
         }
@@ -932,9 +932,9 @@ void Message::Update() {
             int r5 = gMsgBoxLeft + 12;
             int r4 = gMsgBoxTop + (gMsgChoicePositions[gMsgChoiceIndex] * 16) + 14;
             if (gGlobalTimer & (0x10 / gFrameStep)) {
-                OAM::Render(0, &data_ov002_0210c3a8, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursorBlink, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             } else {
-                OAM::Render(0, &data_ov002_0210c3a0, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageChoiceCursor, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             }
             return;
         }
@@ -960,9 +960,9 @@ void Message::Update() {
                 return;
             }
             if (gMsgBoxStyle != 0) {
-                OAM::Render(0, &data_ov002_0210c390, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageWaitMarkerTinted, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             } else {
-                OAM::Render(0, &data_ov002_0210c398, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
+                OAM::Render(0, &gMessageWaitMarker, r5, r4, -1, -1, 0x1000, 0x1000, 0, -1);
             }
             return;
         }

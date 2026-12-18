@@ -14,7 +14,7 @@
  * D1-then-D0 pair with no D2.
  *
  * Notes:
- * - data_ov002_0210d7f4 is the CLPS block this TU passes to the mesh
+ * - gCannonShutterClps is the CLPS block this TU passes to the mesh
  *   collider; the overlay's .data owns it.
  * - StartOpening is called from ov084 (daRedBombhei_c) once the camera has
  *   panned to the shutter.
@@ -40,7 +40,7 @@ enum d_a_obj_cannon_shutter_AssetId {
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentStarId;
 
-extern CLPS_Block data_ov002_0210d7f4;
+extern CLPS_Block gCannonShutterClps;
 
 extern ModelFile data_ov002_0210e12c; /* the BMD model */
 extern ClsnFile data_ov002_0210e124;  /* the KCL collision mesh */
@@ -84,7 +84,7 @@ int daObjCannonShutter_c::InitResources() {
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(data_ov002_0210e124);
         /* 0x199 is 409/4096, i.e. a collider scale of 0.1. */
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov002_0210d7f4);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gCannonShutterClps);
     }
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

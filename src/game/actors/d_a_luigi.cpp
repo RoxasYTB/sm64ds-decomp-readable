@@ -54,7 +54,7 @@
  * the draw. b70 is the one state record this file defines; the compiler
  * copies its two pointer-to-member descriptors into it at overlay load.
  * a90 is written full on reset and b60 is cleared; neither has a matched
- * reader. func_ov002_020e3e00 reads b6c and b64. */
+ * reader. Player_RenderMirrorReflection reads b6c and b64. */
 int data_ov055_02111a90 = kFadeFull;
 extern int data_ov055_02111b60;
 extern int data_ov055_02111b64;
@@ -64,11 +64,11 @@ extern daLuigiState sMirrorState;
 
 /* Body model 0x8080, second model 0x807e, body anim 0x8029, texture
  * patterns 0x8022 (body) and 0x8025 (second model). */
-extern ModelFile data_ov002_0210ebb8;
-extern ModelFile data_ov002_0210eb20;
-extern AnimFile data_ov002_0210eaa0;
-extern TexSeqFile data_ov002_0210e8d0;
-extern TexSeqFile data_ov002_0210ebd8;
+extern ModelFile gLuigiModelFile;
+extern ModelFile gLuigiHeadCapModelFile;
+extern AnimFile gLWaitAnimationFile;
+extern TexSeqFile gLTxBodytransTexSeqFile;
+extern TexSeqFile gLTxHeadtransTexSeqFile;
 
 extern unsigned char gLocalPlayerId;
 extern daPly_c *gPlayers[];
@@ -93,24 +93,24 @@ daLuigi_c *daLuigi_c_classInit() {
 int daLuigi_c::InitResources() {
     Vector3 t;
 
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210ebb8), 1, -1);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gLuigiModelFile), 1, -1);
     mAnmModel.ClearMaterialFlags(kMatClear);
     mAnmModel.SetMaterialFlags(kMatSet);
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210eb20), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gLuigiHeadCapModelFile), 1, -1);
     mModel.ClearMaterialFlags(kMatClear);
     mModel.SetMaterialFlags(kMatSet);
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210ebb8.filePtr,
-                             *(BTP_File *)data_ov002_0210e8d0.filePtr);
-    mTextureSequences[0].SetFile(*(BTP_File *)data_ov002_0210e8d0.filePtr, 0, kFxOne, 0);
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_0210eb20.filePtr,
-                             *(BTP_File *)data_ov002_0210ebd8.filePtr);
-    mTextureSequences[1].SetFile(*(BTP_File *)data_ov002_0210ebd8.filePtr, 0, kFxOne, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelFile.filePtr,
+                             *(BTP_File *)gLTxBodytransTexSeqFile.filePtr);
+    mTextureSequences[0].SetFile(*(BTP_File *)gLTxBodytransTexSeqFile.filePtr, 0, kFxOne, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
+                             *(BTP_File *)gLTxHeadtransTexSeqFile.filePtr);
+    mTextureSequences[1].SetFile(*(BTP_File *)gLTxHeadtransTexSeqFile.filePtr, 0, kFxOne, 0);
 
     mShadowModel.InitCylinder();
 
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov002_0210eaa0), 0, kFxOne, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gLWaitAnimationFile), 0, kFxOne, 0);
 
     Vec3_Asr(&t, &mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
@@ -201,9 +201,9 @@ int daLuigi_c::Render() {
 void daLuigi_c::OnPendingDestroy() {}
 
 int daLuigi_c::CleanupResources() {
-    data_ov002_0210ebb8.Release();
-    data_ov002_0210eb20.Release();
-    data_ov002_0210eaa0.Release();
+    gLuigiModelFile.Release();
+    gLuigiHeadCapModelFile.Release();
+    gLWaitAnimationFile.Release();
     return 1;
 }
 

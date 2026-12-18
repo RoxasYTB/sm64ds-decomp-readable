@@ -1,0 +1,12 @@
+brief	owner	row (a rename.py batch row)
+N10	ov002	0x0210da40	gMarioCapModelFile	ModelFile(0x8011) = ARCHIVE/arc0.narc data/normal_obj/obj_mario_cap/mario_cap.bmd; daPly_c loads it for character 0 (LoadModelsAndAnims)
+N10	ov002	0x0210d9a0	gLuigiCapModelFile	ModelFile(0x8010) = arc0 data/normal_obj/obj_mario_cap/luigi_cap.bmd; daPly_c loads it for character 1
+N10	ov002	0x0210d9c0	gWarioCapModelFile	ModelFile(0x8014) = arc0 data/normal_obj/obj_mario_cap/wario_cap.bmd; daPly_c loads it for character 2
+N10	ov002	0x0210d9a8	gNumberModelFile	ModelFile(0x8009) = arc0 data/normal_obj/number/number.bmd (coin and star count numbers)
+N10	ov002	0x0210da38	gAbukuModelFile	ModelFile(0x8004) = arc0 data/enemy/water_bomb/abuku.bmd; daPly_c uses it as mSleepBubbleModel
+N4	ov002	0x02110aa4	gBig1upNumberModelFile	ModelFile(ASSET_BIG_1UP_NUMBER_BMD), defined in d_a_obj1up_logo.cpp; daPly_c loads and releases it outside VS mode
+N10	ov002	0x020f035c	IsSteepForFloorClass	returns normalY <= the floor class's cosine threshold, i.e. the floor is too steep for that class; daPly_c's slope tests call it with mFloorNormal.y
+N10	ov002	0x020f030c	GetSlideLossFactor	fx12 slide loss factor by floor class (daPly_c.h's CLPS note; daPly_c's slide update)
+N10	ov002	0x020f02c8	GetSlideAccel	slide acceleration by floor class (daPly_c.h's CLPS note; daPly_c's slide update)
+N3	ov002	0x020ed63c	SetEggState	installs an egg state and runs its enter handler; St_YoshiPower_Init calls it with 1 (home on a target)
+N3	ov002	0x020edca4	BurstEgg	bursts the egg and pays out coins, blue coin or star as param1 asks (d_a_yegg.cpp header); called on landing and by daPly_c

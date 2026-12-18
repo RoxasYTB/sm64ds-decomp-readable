@@ -14,7 +14,7 @@
  * HATENA_SWITCH registry). Retail does not store that spelling. Historical
  * alias QuestionSwitch_Spawn.
  *
- * What stays: data_ov002_0210d8b4 / 0210d774 are CLPS blocks this TU does
+ * What stays: gHatenaSwitchStaticClps / 0210d774 are CLPS blocks this TU does
  *   not own.
  * What stays: gSaveBlock / gMsgChoiceResult / gMsgBoxOpen are arm9
  *   scratch/save globals.
@@ -65,8 +65,8 @@ extern ModelFile data_ov002_0210dd60;
 extern AnimFile data_ov002_0210dd68;
 extern ClsnFile data_ov002_0210dd58;
 extern ClsnFile data_ov002_0210dd50;
-extern CLPS_Block data_ov002_0210d8b4;
-extern CLPS_Block data_ov002_0210d774;
+extern CLPS_Block gHatenaSwitchStaticClps;
+extern CLPS_Block gHatenaSwitchMovingClps;
 extern u8 gMsgChoiceResult;
 extern u8 gMsgBoxOpen;
 
@@ -114,10 +114,10 @@ s32 daObjHatenaSwitch_c::InitResources() {
     UpdateModelTransform();
 
     KCL_File *staticClsn = dBgW_Kc::LoadFile(data_ov002_0210dd58);
-    mStaticMeshCollider.SetFile(staticClsn, mClsnMat, 0x199, mAngle.y, data_ov002_0210d8b4);
+    mStaticMeshCollider.SetFile(staticClsn, mClsnMat, 0x199, mAngle.y, gHatenaSwitchStaticClps);
 
     KCL_File *movingClsn = dBgW_Kc::LoadFile(data_ov002_0210dd50);
-    mMovingMeshCollider.SetFile(movingClsn, mClsnMat, 0x199, mAngle.y, data_ov002_0210d774);
+    mMovingMeshCollider.SetFile(movingClsn, mClsnMat, 0x199, mAngle.y, gHatenaSwitchMovingClps);
 
     mStaticMeshCollider.SetStoodOnCallback(&daObjHatenaSwitch_c::AfterClsnCallback);
 

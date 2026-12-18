@@ -113,12 +113,12 @@ extern ModelFile gObjUpdnliftModelFile;
 extern ClsnFile gObjUpdnliftCollisionFile;
 extern ModelFile gHsUpdownLiftModelFile;
 extern ClsnFile gHsUpdownLiftCollisionFile;
-extern CLPS_Block data_ov002_0210d834;
+extern CLPS_Block gRotateUpdownLiftClps;
 extern CLPS_Block data_ov008_02111244;
 
 UpdownFileRow data_ov091_02134c30[3] = {
-    {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &data_ov002_0210d834},
-    {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &data_ov002_0210d834},
+    {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
+    {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &gRotateUpdownLiftClps},
     {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &data_ov008_02111244},
 };
 

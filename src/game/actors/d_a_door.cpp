@@ -176,7 +176,7 @@ void SetTouchScreenDelay(void);
 void LoadKeyModels(int idx);
 void UnloadKeyModels(int idx);
 extern "C" {
-int func_ov002_020ca78c(void *p);
+int TryStartCharacterIntro(void *p);
 int AngleDiff(int a, int b);
 }
 
@@ -485,11 +485,11 @@ int daDoor_c::St_OpenClose_Init(daPly_c *pl, int unused) {
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
-/* State sUnlockingWithKeyState, execute member. Once daPly_c::Unk_020ca488 returns 0, set
+/* State sUnlockingWithKeyState, execute member. Once daPly_c::IsUnlockingKeyDoor returns 0, set
    this door's DOOR_SAVE_KEY_UNLOCKED save-flag bit and go to state
    sStayClosedState. */
 int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
-    if (!a2->Unk_020ca488()) {
+    if (!a2->IsUnlockingKeyDoor()) {
         signed char sh =
             (((signed char *)data_ov100_02148204) +
              (param1
@@ -720,7 +720,7 @@ void daDoor_c::StartKuppaMsgBgm(int v) {
 /* -------------------------------------------------------------------------- */
 /* The exit timing, branching on the variant. Variant 0xd stores the 0/1
    result of daPly_c::TryExitWhiteDoorWithStar in mTimer. Every other variant
-   is timed on mTimer: while it is zero it waits for func_ov002_020ca78c(player) to
+   is timed on mTimer: while it is zero it waits for TryStartCharacterIntro(player) to
    report the player ready, then plays sound 0x2b through Sound::PlaySub and
    sets mTimer to 0x78 (120); it then counts that down, plays sound 0x2b again
    and bumps mTimer to 1 on the frame the player is let out. Returns 0 on that
@@ -729,7 +729,7 @@ void daDoor_c::StartKuppaMsgBgm(int v) {
 int daDoor_c::UpdateCharIntro(daPly_c *player) {
     if (param1 != DOOR_LAST_KEY_MODEL) {
         if (mTimer == 0) {
-            if ((player)->func_ov002_020ca78c() != 0) {
+            if ((player)->TryStartCharacterIntro() != 0) {
                 Sound::PlaySub(0x2b, 0, 0x7f, 0x15666, 0);
                 mTimer = 120;
             }

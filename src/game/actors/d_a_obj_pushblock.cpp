@@ -15,7 +15,7 @@
  * What stays:
  * - dBgCh_Actr_UpdateContinuous_Veneer: named UpdateContinuous misses the
  *   veneer dest (Behavior).
- * - data_ov002_0210d7b4 CLPS: this TU consumes it.
+ * - gPushblockClps CLPS: this TU consumes it.
  * - g_profile_PUSHBLOCK is the 0x1c actor descriptor for this class.
  * - daSCoin_c::Collect linked-actor helper (Behavior).
  * - OnPushed fall-off-the-end return: adding `return 0;` emits mov r0,#0
@@ -91,7 +91,7 @@ int daObjPushblock_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     kcl = dBgW_Kc::LoadFile(data_ov002_0210df94);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov002_0210d7b4);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gPushblockClps);
 
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;

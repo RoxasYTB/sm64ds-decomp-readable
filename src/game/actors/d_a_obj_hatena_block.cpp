@@ -178,7 +178,7 @@ extern ModelFile gFeatherModelFile;
 extern ModelFile gPFlowerOpenModelFile;
 extern ModelFile gPFlowerCloseModelFile;
 
-extern CLPS_Block data_ov002_0210d954;
+extern CLPS_Block gHatenaBlockClps;
 
 extern void hold_d_a_obj_hatena_block(void *thiz, void *kcl, void *mtx, int fix, short s,
                                       void *clps);
@@ -337,7 +337,7 @@ int daObjHatenaBlock_c::InitResources()
     mShadowMat = mModel.mat4x3;
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(data_ov102_0214e7d0);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov002_0210d954);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gHatenaBlockClps);
     }
     mHomePosY = mPos.y;
     mContentType = (unsigned char)param1;

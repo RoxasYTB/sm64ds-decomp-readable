@@ -69,7 +69,7 @@ extern "C" {
 int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn); /* mSphereClsn.flags & 0x10: the ceiling bit */
 void *dBgCh_Actr_GetUnderResult(void *clsn); /* mSphereClsn.GetUnderResult(): the ceiling hit */
 /* d_a_ply_methods.cpp: sets 0x20 in daPly_c::mStateFlags. */
-void func_ov002_020d8838(daPly_c *player);
+void MarkHitLevelObject(daPly_c *player);
 }
 
 /* Is this actor of the given kind? An int-returning inline: the ROM
@@ -136,7 +136,7 @@ int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
     line.SetObjAndLine(start, end, mover);
     if (line.DetectClsn()) {
         if (IsActorID(mover, 0xbf))
-            ((daPly_c *)mover)->func_ov002_020d8838();
+            ((daPly_c *)mover)->MarkHitLevelObject();
         dBgPi hit(line);
         if (hit.GetClsnID() != -1) {
             dActor_c *owner = dActor_c::FindWithID(hit.GetClsnID());
@@ -177,7 +177,7 @@ int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
 
     if (line.DetectClsn()) {
         if (IsActorID(mover, 0xbf))
-            ((daPly_c *)mover)->func_ov002_020d8838();
+            ((daPly_c *)mover)->MarkHitLevelObject();
 
         dBgPi hit(line);
         if (hit.GetClsnID() != -1) {

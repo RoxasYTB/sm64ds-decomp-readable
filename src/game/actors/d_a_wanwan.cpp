@@ -804,7 +804,7 @@ void daWanwan_c::StateEscapeDemoMain() {
     case 8:
         if (DecIfAbove0_Short(&mActionTimer) == 0) {
             camera->mFlags &= ~8u;
-            if (ClosestPlayer()->Unk_020ca150(4) != 0) {
+            if (ClosestPlayer()->EndWatchEvent(4) != 0) {
                 mReleaseStep++;
                 mActionTimer = 60;
             }

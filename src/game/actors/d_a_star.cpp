@@ -178,7 +178,7 @@ extern ModelFile gStarBaseModelFile;
 extern AnimFile gPowerStarSwimGetAnimationFile;
 extern AnimFile gPowerStarWaitAnimationFile;
 extern ModelFile gNumberModelFile;
-extern int data_ov002_0210aa0c[3];
+extern int gStarClsnOffset[3];
 extern StateHandler sPowerStarStates[];
 extern u8 gCurrentStarId;
 extern s32 data_0209cef0;
@@ -350,9 +350,9 @@ s32 daStar_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    v2.x = data_ov002_0210aa0c[0];
-    v2.y = data_ov002_0210aa0c[1];
-    v2.z = data_ov002_0210aa0c[2];
+    v2.x = gStarClsnOffset[0];
+    v2.y = gStarClsnOffset[1];
+    v2.z = gStarClsnOffset[2];
     mdCc_c.Init(this, v2, 0x64000, 0x96000, 0x100002, 0x8000);
     mWithMeshClsn.Init(this, 0x50000, 0, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
@@ -630,9 +630,9 @@ int daStar_c::Behavior()
     mdCc_c.Clear();
     {
         Vector3 v;
-        v.x = data_ov002_0210aa0c[0];
-        v.y = data_ov002_0210aa0c[1];
-        v.z = data_ov002_0210aa0c[2];
+        v.x = gStarClsnOffset[0];
+        v.y = gStarClsnOffset[1];
+        v.z = gStarClsnOffset[2];
         mdCc_c.SetPosRelativeToActor(v);
     }
     if (mInIceBlock == 0)
@@ -1096,7 +1096,7 @@ int daStar_c::PickCollectSoundID() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* STATE_COLLECT_BEGIN: the player has touched the star. PickTalkState
- * gives the talk state and daPly_c::Unk_020c9e5c asks whether the player is in
+ * gives the talk state and daPly_c::IsInNoControlKind asks whether the player is in
  * the no-control state of that kind. If it is, the sound object is spawned (mode 1 for talk states 1 and 2,
  * mode 2 for 0), the star jumps to 30.0 above the player, is shown at scale
  * 1.0 (3.0 for a mega player), and plays the pose animation (another one under
@@ -1111,7 +1111,7 @@ void daStar_c::StateCollectBegin() {
     common = mPlayer;
     state = PickTalkState();
 
-    if (common->Unk_020c9e5c(state)) {
+    if (common->IsInNoControlKind(state)) {
         if ((int)state == 1 || (int)state == 2) {
             SpawnCollectSoundObj(0x14);
             mSoundObjMode = 1;
@@ -1225,7 +1225,7 @@ void daStar_c::StateCollectHold() {
  * (ComputeStarCenter) and finishes the collection. For the Power Star
  * outside VS, star id 0, kind 9 and the levels IsCollectTalkLevel accepts
  * read the answer to the message into mBits.answer (sound 0x57 for answer 1,
- * 0x5c for 2) and, once daPly_c::Unk_020c9e5c no longer reports the player in
+ * 0x5c for 2) and, once daPly_c::IsInNoControlKind no longer reports the player in
  * that no-control state, move to STATE_SAVE_MESSAGE. Other stars only keep
  * advancing the animation here, except a marker-placed star (home state 9) and
  * star id 8, which call FinishCollection (it finishes once the animation
@@ -1308,7 +1308,7 @@ LA:
             }
         }
         mSeqTimer = 10;
-        if (mPlayer->Unk_020c9e5c(st2) == 0) {
+        if (mPlayer->IsInNoControlKind(st2) == 0) {
             mTalkStep = 2;
             mState = STATE_SAVE_MESSAGE;
             mSeqTimer = 0;
@@ -2827,9 +2827,9 @@ void daStar_c::InitKind8() {
     mKind = KIND_8;
     mAnmModel1.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mAnmModel2.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    v.x = data_ov002_0210aa0c[0];
-    v.y = data_ov002_0210aa0c[1];
-    v.z = data_ov002_0210aa0c[2];
+    v.x = gStarClsnOffset[0];
+    v.y = gStarClsnOffset[1];
+    v.z = gStarClsnOffset[2];
     mdCc_c.Init(this, v, 0x64000, 0x96000, 1, 0);
     mState = STATE_PLAY_AND_END;
     mBits.noSpin = 1;
@@ -2846,9 +2846,9 @@ void daStar_c::InitKind9() {
     mAnmModel2.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     {
         Vector3 v;
-        v.x = data_ov002_0210aa0c[0];
-        v.y = data_ov002_0210aa0c[1];
-        v.z = data_ov002_0210aa0c[2];
+        v.x = gStarClsnOffset[0];
+        v.y = gStarClsnOffset[1];
+        v.z = gStarClsnOffset[2];
         mdCc_c.Init(this, v, 0x64000, 0x96000, 1, 0);
     }
     mBits.noSpin = 1;

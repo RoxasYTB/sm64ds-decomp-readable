@@ -77,7 +77,7 @@
  * NO PRAGMAS. None of the nine legacy sources carried one.
  *
  * Notes:
- * - data_ov002_0210d6f4 CLPS handle: this TU claims .text only.
+ * - gBcSwitchClps CLPS handle: this TU claims .text only.
  * - InitResources 0x32a: named mCoinTimerSeed CSE's the field address.
  *   Keep (u16*)(c+0x300)[0x15] / ((int)c+0x32a).
  *
@@ -112,7 +112,7 @@ enum d_a_obj_bc_switch_AssetId {
  * their destructors. */
 extern ClsnFile daObjBC_Switch_c_ClsnFile;
 extern ModelFile daObjBC_Switch_c_ModelFile;
-extern CLPS_Block data_ov002_0210d6f4;
+extern CLPS_Block gBcSwitchClps;
 
 extern u8 IsAreaShowing(s32 idx);
 
@@ -205,7 +205,7 @@ int daObjBC_Switch_c::InitResources() {
 
     kcl = dBgW_Kc::LoadFile(daObjBC_Switch_c_ClsnFile);
     /* Collision scale 0x199 is 0.1 in 20.12. */
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y, data_ov002_0210d6f4);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y, gBcSwitchClps);
 
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 

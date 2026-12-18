@@ -187,7 +187,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern unsigned char gSubScreenLayers;
-extern OamAttr data_ov002_0210bddc;
+extern OamAttr gScrollCenterSprite;
 extern void SetSubBg0Offset(int a, int b);
 extern void SetSubBg1Offset(int a, int b);
 /* The scene fader: dScene_c::SetFaders(dFdBrightness_c *) assigns it. */
@@ -219,7 +219,7 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #include "Message.h"
 extern "C" {
 
-extern struct OamAttr *data_ov002_0210bba0[];
+extern struct OamAttr *gStaffRollDollSprites[];
 }
 
 extern "C" {
@@ -276,7 +276,7 @@ extern "C" {
 
 /* The animation table of the anmModel_c variants: handlers 6c34 and 7038
    start an entry, and Behavior chains through it. */
-extern daDemo_c::anmModel_c::AnimEntry data_ov002_0210bc88[];
+extern daDemo_c::anmModel_c::AnimEntry gDemoAnimEntries[];
 extern u16 gKuppaScriptFrame;
 extern dCamera_c *gCamera;
 extern VecFx32 sCameraFlightViewTarget;
@@ -364,7 +364,7 @@ void daDemo_c::StepFade() {
  * is clear, spriteX += spriteVelX and the RNG is stepped (result unused); a
  * slot that reaches x 0x140 moving right or x -0x40 moving left goes idle with
  * spriteDelay (slot + 1) << 5. Every active slot is drawn each frame. */
-extern "C" struct OamAttr *data_ov002_0210be1c[];
+extern "C" struct OamAttr *gScrollSprites[];
 
 void daDemo_c::StepSprites() {
     for (int i = 0; i < 3; i++) {
@@ -382,7 +382,7 @@ void daDemo_c::StepSprites() {
                     mScroll->spriteDelay[i] = (i + 1) << 5;
                 }
             }
-            OAM::RenderSub(data_ov002_0210be1c[i], mScroll->spriteX[i], mScroll->spriteY[i], -1, 2);
+            OAM::RenderSub(gScrollSprites[i], mScroll->spriteX[i], mScroll->spriteY[i], -1, 2);
         }
     }
 }
@@ -426,8 +426,8 @@ void daDemo_c::RespawnSprites() {
 /* Draw the two centre sprites at x 0x80. */
 
 void daDemo_c::DrawCenterSprites() {
-    OAM::RenderSub(&data_ov002_0210bddc, 0x80, mScroll->centerSpriteY[0]);
-    OAM::RenderSub(&data_ov002_0210bddc, 0x80, mScroll->centerSpriteY[1]);
+    OAM::RenderSub(&gScrollCenterSprite, 0x80, mScroll->centerSpriteY[0]);
+    OAM::RenderSub(&gScrollCenterSprite, 0x80, mScroll->centerSpriteY[1]);
 }
 
 /* Scroll the two sub-screen BG layers in opposite directions (bg1 x down
@@ -777,7 +777,7 @@ void StaffRoll::DrawDolls() {
     int i;
     for (i = 0; i < 5; i++) {
         if (dolls[i].visible != 0) {
-            OAM::RenderSub(data_ov002_0210bba0[dolls[i].frame], dolls[i].x >> 12, dolls[i].y >> 12,
+            OAM::RenderSub(gStaffRollDollSprites[dolls[i].frame], dolls[i].x >> 12, dolls[i].y >> 12,
                            -1, dolls[i].priority);
         }
     }
@@ -2631,7 +2631,7 @@ int daDemo_c::SetOpacity(unsigned char *src) {
 
 int daDemo_c::PlayAnimationEntry(unsigned char *src) {
     unsigned char v = *src;
-    ((anmModel_c *)this->mAnmModel)->SetAnimEntry(data_ov002_0210bc88, v);
+    ((anmModel_c *)this->mAnmModel)->SetAnimEntry(gDemoAnimEntries, v);
     return 1;
 }
 
@@ -2760,7 +2760,7 @@ int daDemo_c::UpdateDescent(int a, int arg) {
     {
         anmModel_c *obj = (anmModel_c *)this->mAnmModel;
         if (obj->mAnimEntry == 0 && (this->mGroundFlags & 1)) {
-            obj->SetAnimEntry(data_ov002_0210bc88, 1);
+            obj->SetAnimEntry(gDemoAnimEntries, 1);
         }
     }
     this->mPos.y -= FX_MUL(mRate, 0x199);
@@ -3261,7 +3261,7 @@ int daDemo_c::Behavior()
     }
     if (this->mAnmModel != 0) {
         this->mAnmModel->mat4x3 = gScratchMtx;
-        (((anmModel_c *)this->mAnmModel))->UpdateAnim(data_ov002_0210bc88);
+        (((anmModel_c *)this->mAnmModel))->UpdateAnim(gDemoAnimEntries);
         (((anmModel_c *)this->mAnmModel))->AdvanceTexSeq();
     }
     return 1;

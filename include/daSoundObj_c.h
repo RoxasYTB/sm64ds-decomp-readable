@@ -11,7 +11,7 @@
 #include "dActor_c.h"
 
 /* The fields are witnessed by InitResources, which loads all four from
- * one row of the 0xc-stride table at data_ov002_0210c080, and by the
+ * one row of the 0xc-stride table at gSoundObjRows, and by the
  * two starter callbacks, which read them back: mSoundID/mVolume go
  * straight to Sound::PlaySub as its soundID/vol arguments, mVolume's
  * complement drives the distance as (0x7f - vol) << 12, and mLoop is
