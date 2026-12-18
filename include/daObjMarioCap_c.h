@@ -49,7 +49,7 @@ struct daObjMarioCap_c : dEnemyBase_c {
        about Y, translation = position / 8) for DropShadowRadHeight. */
     Matrix4x3           mShadowMat;             /* 0x38c */
     /* The current state: a pointer to one of nine {enter, per-frame} records
-       in ov002 .bss (data_ov002_0210df04 .. df84), each a pair of 8-byte
+       in ov002 .bss (sMarioCapTouchWaitState .. df84), each a pair of 8-byte
        pointers-to-member filled in at static-init time by
        __sinit_ov002_02101064. EnterState
        stores a record here and runs its first member (the enter function);
@@ -76,7 +76,7 @@ struct daObjMarioCap_c : dEnemyBase_c {
     /* param1 & 0xff, with 0xff turned into 0: selects the behaviour; see Type. */
     s32 mType;                                  /* 0x3f0 */
     /* Which character's cap this is, 0..2 (param1 bits 8..11; 3 and up make
-       InitResources fail). Indexes the model table data_ov002_020ff0ac and the
+       InitResources fail). Indexes the model table sMarioCapModelFiles and the
        per-character cap-icon list, and is what the pickup hands to
        daPly_c::SetNewHatCharacter. */
     s32 mModelIndex;                            /* 0x3f4 */

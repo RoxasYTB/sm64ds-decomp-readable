@@ -129,14 +129,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov022_02112c98",
+      "symbol": "sFlMarutaMaxRollDistance",
       "address": "0x02112c98",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "one 20.12 value, 0x7d0000, read as a height or offset"
     },
     {
-      "symbol": "data_ov022_02112c9c",
+      "symbol": "sFlMarutaResources",
       "address": "0x02112c9c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -149,14 +149,14 @@
       "address": "0x02114668",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model file handle constructed with file ID 0x05fb; data_ov022_02112c9c points at it"
+      "evidence": "model file handle constructed with file ID 0x05fb; sFlMarutaResources points at it"
     },
     {
       "symbol": "gFlLogCollisionFile",
       "address": "0x02114670",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision file handle constructed with file ID 0x05fc; data_ov022_02112c9c points at it"
+      "evidence": "collision file handle constructed with file ID 0x05fc; sFlMarutaResources points at it"
     },
     {
       "symbol": "@415",

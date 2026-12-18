@@ -91,7 +91,7 @@ _ZTV21daObjKm3_Kurumajiku_c kind:data(any) addr:0x021122a0
 gKm3KaitendaiRotationIncrement kind:data(any) addr:0x02112320
 gKm3KaitendaiAlternateRotationIncrement kind:data(any) addr:0x02112324
 _ZTI20daObjKm3_Kaitendai_c kind:data(any) addr:0x02112328
-data_ov047_02112334 kind:data(any) addr:0x02112334
+sKm3KaitendaiResources kind:data(any) addr:0x02112334
 _ZTS20daObjKm3_Kaitendai_c kind:data(any) addr:0x02112340
 g_profile_KM3_KAITENDAI kind:data(any) addr:0x02112358
 _ZTV20daObjKm3_Kaitendai_c kind:data(any) addr:0x0211237c
@@ -106,7 +106,7 @@ _ZTS17daObjKm3_Dorifu_c kind:data(any) addr:0x021124d8
 g_profile_KM3_DORIFU kind:data(any) addr:0x021124ec ambiguous
 data_ov047_021124f8 kind:data(any) addr:0x021124f8 ambiguous
 data_ov047_021124fc kind:data(any) addr:0x021124fc ambiguous
-data_ov047_02112508 kind:data(any) addr:0x02112508
+sKm3DorifuResources kind:data(any) addr:0x02112508
 data_ov047_02112530 kind:data(any) addr:0x02112530 ambiguous
 _ZTV17daObjKm3_Dorifu_c kind:data(any) addr:0x0211254c
 data_ov047_02112570 kind:data(any) addr:0x02112570 ambiguous
@@ -116,8 +116,8 @@ gKm3KurumajikuCollisionFile kind:bss addr:0x021125e0
 gKm3KurumajikuModelFile kind:bss addr:0x021125e8
 @977 kind:bss addr:0x021125f0
 @980 kind:bss addr:0x021125fc
-data_ov047_02112608 kind:bss addr:0x02112608
-data_ov047_02112610 kind:bss addr:0x02112610
+gKm3KaitendaiCollisionFile kind:bss addr:0x02112608
+gKm3KaitendaiModelFile kind:bss addr:0x02112610
 @955 kind:bss addr:0x02112618
 @957 kind:bss addr:0x02112624
 gKm3KurumaCollisionFile kind:bss addr:0x02112630

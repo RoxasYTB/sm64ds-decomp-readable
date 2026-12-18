@@ -15,11 +15,11 @@
  */
 /* CleanupResources is a call to CleanupResourcesFrom. Retail
  * 0x02112434 is 0x14 bytes and only loads that symbol plus
- * data_ov022_0211427c. The callee calls dBgW::IsEnabled and
+ * sFlFallBlockResources. The callee calls dBgW::IsEnabled and
  * dBgW::Disable on mMeshCollider, then SharedFilePtr::Release on the
  * model and KCL slots. Those three calls are the body in ov098, not
- * this leaf. data_ov022_0211427c is overlay .data this TU does not own.
- * It points at data_ov022_02114648 (model), data_ov022_02114640 (KCL)
+ * this leaf. sFlFallBlockResources is overlay .data this TU does not own.
+ * It points at gFlKuzureModelFile (model), gFlKuzureCollisionFile (KCL)
  * and data_ov064_0211ba8c (CLPS). g_profile_FL_KUZURE lives outside
  * this TU.
  */
@@ -32,7 +32,7 @@ struct CLPS_Block;
 
 #include "ResourceDescriptor.h"
 
-extern "C" ResourceDescriptor data_ov022_0211427c;
+extern "C" ResourceDescriptor sFlFallBlockResources;
 extern CLPS_Block data_ov064_0211ba8c;
 
 daObjFl_Fall_Block_c *daObjFl_Fall_Block_c_classInit() {
@@ -40,21 +40,27 @@ daObjFl_Fall_Block_c *daObjFl_Fall_Block_c_classInit() {
 }
 
 int daObjFl_Fall_Block_c::InitResources() {
-    return InitResourcesFrom(&data_ov022_0211427c);
+    return InitResourcesFrom(&sFlFallBlockResources);
 }
 
 int daObjFl_Fall_Block_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov022_0211427c);
+    return CleanupResourcesFrom(&sFlFallBlockResources);
 }
 
 /* Static-init globals (was the handwritten __sinit_ov022_02112fe4 shard).
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x5f9), then the collision handle (file 0x5fa). */
-ModelFile data_ov022_02114648(0x5f9);
-ClsnFile data_ov022_02114640(0x5fa);
-ResourceDescriptor data_ov022_0211427c = {
-    &data_ov022_02114648,
-    &data_ov022_02114640,
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjFl_Fall_Block_c_AssetId {
+    ASSET_FL_KUZURE_BMD = 0x05f9,
+    ASSET_FL_KUZURE_KCL = 0x05fa
+};
+
+ModelFile gFlKuzureModelFile(ASSET_FL_KUZURE_BMD);
+ClsnFile gFlKuzureCollisionFile(ASSET_FL_KUZURE_KCL);
+ResourceDescriptor sFlFallBlockResources = {
+    &gFlKuzureModelFile,
+    &gFlKuzureCollisionFile,
     &data_ov064_0211ba8c,
 };
 

@@ -107,7 +107,7 @@ struct daObjBlockS_c : dBgActor_c {
     virtual void OnGroundPounded(dActor_c &other);      /* slot 21 */
     virtual void Kill();                                /* slot 31 */
 
-    /* The first argument is this crate. func_ov098_02138bfc keeps its address: what func_02035638 tests is not recovered. */
+    /* The first argument is this crate. IsTouchingCrusher keeps its address: what func_02035638 tests is not recovered. */
     void UpdateBroken();
     void EnterBroken();
     void UpdateInMouth();
@@ -125,7 +125,7 @@ struct daObjBlockS_c : dBgActor_c {
     void SetState(int state);
     void CallStateUpdate();
     int IsOnWaterFloor();
-    int func_ov098_02138bfc();
+    int IsTouchingCrusher();
     void ResetToHome();
     void SpawnBreakCoins();
     void HandleHits();
@@ -136,7 +136,7 @@ struct daObjBlockS_c : dBgActor_c {
     void UpdateModelMatrix();
 
     /* The values of mState: each indexes one {enter, update} pair in the table
-       at data_ov098_0213c878 (see src/game/actors/d_a_obj_block_s.cpp). The names
+       at sBlockSStates (see src/game/actors/d_a_obj_block_s.cpp). The names
        describe what the handlers do; the ROM stores none. */
     enum State {
         STATE_IDLE = 0,     /* sitting where it was placed or landed */

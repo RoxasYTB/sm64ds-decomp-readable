@@ -51,7 +51,7 @@ enum daObjHmMaruta_c_AssetId { ASSET_HM_MARUTA_BMD = 0x061a, ASSET_HM_MARUTA_KCL
  * ov030's copy: its three words relocate to 0x02115ca8 and 0x02115cb0, this
  * overlay's model and collision SharedFilePtrs, and to the CLPS block at
  * 0x02114f24. */
-extern ResourceDescriptor data_ov030_02115a04;
+extern ResourceDescriptor sHmMarutaResources;
 extern struct CLPS_Block data_ov030_02114f24;
 
 extern "C" {
@@ -80,17 +80,17 @@ daObjHmMaruta_c *daObjHmMaruta_c_classInit() {
 
 /* Vtable slot 0. */
 int daObjHmMaruta_c::InitResources() {
-    return this->InitResourcesFrom(&data_ov030_02115a04);
+    return this->InitResourcesFrom(&sHmMarutaResources);
 }
 
 /* Vtable slot 6. The word handed over reads 0x412000 on the cartridge. */
 int daObjHmMaruta_c::Behavior() {
-    return this->func_ov080_0212714c(&data_ov030_021159f4);
+    return this->UpdateRolling(&data_ov030_021159f4);
 }
 
 /* Vtable slot 3. */
 int daObjHmMaruta_c::CleanupResources() {
-    return this->CleanupResourcesFrom(&data_ov030_02115a04);
+    return this->CleanupResourcesFrom(&sHmMarutaResources);
 }
 
 /* Retail construction order: model 1562, then collision 1563.
@@ -98,7 +98,7 @@ int daObjHmMaruta_c::CleanupResources() {
 ModelFile gHmMarutaModelFile(ASSET_HM_MARUTA_BMD);
 ClsnFile gHmMarutaCollisionFile(ASSET_HM_MARUTA_KCL);
 
-ResourceDescriptor data_ov030_02115a04 = {
+ResourceDescriptor sHmMarutaResources = {
     &gHmMarutaModelFile,
     &gHmMarutaCollisionFile,
     &data_ov030_02114f24,

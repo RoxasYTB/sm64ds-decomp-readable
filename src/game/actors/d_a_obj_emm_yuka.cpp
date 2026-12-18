@@ -30,7 +30,7 @@ struct EmmYukaFiles {
 };
 
 extern "C" {
-extern EmmYukaFiles data_ov052_021125a0;
+extern EmmYukaFiles sEmmYukaResources;
 extern void hold_d_a_obj_emm_yuka(dBgW_KcMbg *self, KCL_File *kcl, const Matrix4x3 *mtx, int scale,
                                   s16 angleY, CLPS_Block *clps);
 }
@@ -45,8 +45,8 @@ int daObjEmmYuka_c::CleanupResources()
 {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov052_021125a0.model->Release();
-    data_ov052_021125a0.collision->Release();
+    sEmmYukaResources.model->Release();
+    sEmmYukaResources.collision->Release();
     return 1;
 }
 
@@ -117,11 +117,11 @@ int daObjEmmYuka_c::Behavior()
 
 int daObjEmmYuka_c::InitResources()
 {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov052_021125a0.model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sEmmYukaResources.model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov052_021125a0.collision), mClsnMat, 0x199,
-                          mAngle.y, *(data_ov052_021125a0.clps));
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEmmYukaResources.collision), mClsnMat, 0x199,
+                          mAngle.y, *(sEmmYukaResources.clps));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mPath.FromID(param1 & 0xff);
     mPathDir = 1;
@@ -137,14 +137,14 @@ daObjEmmYuka_c *daObjEmmYuka_c_classInit() {
     return new daObjEmmYuka_c();
 }
 
-/* The lift's model and collision file handles; data_ov052_021125a0.model
+/* The lift's model and collision file handles; sEmmYukaResources.model
  * and .collision point at them. */
 ModelFile gEmmYukaModelFile(ASSET_EMM_YUKA_BMD);
 ClsnFile gEmmYukaCollisionFile(ASSET_EMM_YUKA_KCL);
 
 extern CLPS_Block data_ov064_0211ba0c;
 
-EmmYukaFiles data_ov052_021125a0 = {
+EmmYukaFiles sEmmYukaResources = {
     &gEmmYukaModelFile,
     &gEmmYukaCollisionFile,
     &data_ov064_0211ba0c,

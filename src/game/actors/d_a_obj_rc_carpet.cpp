@@ -52,7 +52,7 @@ extern CLPS_Block data_ov036_02112b28;
 extern CLPS_Block data_ov036_02112ba8;
 
 /* Retail resource-pointer table at ov036:0x02113f58. */
-FlyingCarpetResources data_ov036_02113f58 = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
+FlyingCarpetResources sRcCarpetResources = {&gRcCarpetModelFile, &gRcCarpetCollisionFile,
                                              &data_ov036_02112b28};
 
 daObjRcCarpet_c *daObjRcCarpet_c_classInit() {
@@ -72,14 +72,14 @@ extern "C" SpawnInfo<daObjRcCarpet_c> g_profile_RC_CARPET = {
 
 int daObjRcCarpet_c::InitResources() {
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0);
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*data_ov036_02113f58.model);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*sRcCarpetResources.model);
     mAnmModel.SetFile(modelFile, 1, -1);
     dExtFrameCtrl_c::LoadFile(gRcCarpetWaitAnimationFile);
     mAnmModel.SetAnim((BCA_File *)gRcCarpetWaitAnimationFile.filePtr, 0, 0x1000, 0);
     UpdateModelTransform();
     UpdateClsnPosAndRot();
-    KCL_File *collisionFile = dBgW_Kc::LoadFile(*data_ov036_02113f58.collision);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *data_ov036_02113f58.clps);
+    KCL_File *collisionFile = dBgW_Kc::LoadFile(*sRcCarpetResources.collision);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *sRcCarpetResources.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = 0xa000;
     mHorzSpeed = mPathSpeed;
@@ -113,8 +113,8 @@ int daObjRcCarpet_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     data_ov002_0210d9f0.Release();
-    data_ov036_02113f58.model->Release();
-    data_ov036_02113f58.collision->Release();
+    sRcCarpetResources.model->Release();
+    sRcCarpetResources.collision->Release();
     gRcCarpetWaitAnimationFile.Release();
     return 1;
 }

@@ -7,7 +7,7 @@
  * `#pragma defer_codegen off`, ending with the shared setup helper
  * InitResourcesFrom; the discarded class metadata is recorded in the manifest.
  *
- * Note: data_ov002_0210ddd0 (the four rider mount offsets, defined below)
+ * Note: sKurumajikuCartMountOffsets (the four rider mount offsets, defined below)
  * keeps its linker name.
  */
 
@@ -23,7 +23,7 @@ typedef char AxleResources_size_must_be_0x0c[sizeof(daObjKurumajiku_c::Resources
 
 /* The four rider mount offsets, one per cart: +-0x190000 on y and on x,
    each 0x12c000 along z. */
-Vector3 data_ov002_0210ddd0[4] = {
+Vector3 sKurumajikuCartMountOffsets[4] = {
     Vector3(0, 0x190000, 0x12c000),
     Vector3(0, -0x190000, 0x12c000),
     Vector3(0x190000, 0, 0x12c000),
@@ -96,7 +96,7 @@ s32 daObjKurumajiku_c::Behavior() {
                 mid.y = 0;
                 mid.z = 0;
                 Matrix4x3_FromRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-                MTX_MultVec43(&data_ov002_0210ddd0[i], &gScratchMtx, &mid);
+                MTX_MultVec43(&sKurumajikuCartMountOffsets[i], &gScratchMtx, &mid);
                 Vec3_Add(&res, &mPos, &mid);
                 rider->mPos.x = res.x;
                 rider->mPos.y = res.y;

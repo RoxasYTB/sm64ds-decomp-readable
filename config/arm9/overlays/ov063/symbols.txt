@@ -187,7 +187,7 @@ g_profile_MERRYGOROUND kind:data(any) addr:0x0211ea48
 g_profile_TERESAPIT kind:data(any) addr:0x0211ea64
 _ZTV11daTrsTrap_c kind:data(any) addr:0x0211ea88
 _ZTI20daObjTh_Fall_Block_c kind:data(any) addr:0x0211eb04
-data_ov063_0211eb10 kind:data(any) addr:0x0211eb10
+sThFallBlockResources kind:data(any) addr:0x0211eb10
 _ZTS20daObjTh_Fall_Block_c kind:data(any) addr:0x0211eb1c
 g_profile_TH_DOWN_B kind:data(any) addr:0x0211eb34
 _ZTV20daObjTh_Fall_Block_c kind:data(any) addr:0x0211eb58
@@ -197,7 +197,7 @@ sThMeryGoClpsBlock kind:data(any) addr:0x0211ec18
 data_ov063_0211ec38 kind:data(any) addr:0x0211ec38
 sThKaidanClpsBlock kind:data(any) addr:0x0211ec58
 sThHondanaClpsBlock kind:data(any) addr:0x0211ec78
-data_ov063_0211ec98 kind:data(any) addr:0x0211ec98
+sThFallBlockClpsBlock kind:data(any) addr:0x0211ec98
 sPianoClpsBlock kind:data(any) addr:0x0211ecb8
 @796 kind:data(any) addr:0x0211ecd8
 @800 kind:data(any) addr:0x0211ece0

@@ -18,7 +18,7 @@
  *   mHandIndex before IsAreaShowing stays 0x100 and 5 words differ.
  * - UpdateModelTransform keeps the three translation-row stores: a
  *   Vector3 assignment there sized it 0x50 against 0x48.
- * - data_ov013_021116ac (per-hand speeds) and data_ov013_021116b0 (model
+ * - sClockHandSpeeds (per-hand speeds) and sClockHandModelFiles (model
  *   handles) keep linker names: this TU reads them; it does not own that
  *   .data. gNextSublevel (the pending level, -1 when none) and data_0209f2c0
  *   (the clock setting) are arm9's. The two factories stay CLOCK_SHORT / CLOCK_LONG, because one
@@ -36,14 +36,20 @@ u8 IsAreaShowing(int areaId);
 
 extern s8 gNextSublevel; /* hands advance while it is not positive */
 extern u8 data_0209f2c0; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
-extern ModelFile data_ov013_02112294;
-extern ModelFile data_ov013_0211229c;
+extern ModelFile gC2HariShortModelFile;
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjClock_c_AssetId {
+    ASSET_C2_HARI_LONG_BMD = 0x05b1,
+    ASSET_C2_HARI_SHORT_BMD = 0x05b2
+};
 
-extern const s16 data_ov013_021116ac[2] = {0xfe80, 0xffe0};
+extern ModelFile gC2HariLongModelFile;
 
-extern SharedFilePtr *const data_ov013_021116b0[2] = {
-    &data_ov013_0211229c,
-    &data_ov013_02112294,
+extern const s16 sClockHandSpeeds[2] = {0xfe80, 0xffe0};
+
+extern SharedFilePtr *const sClockHandModelFiles[2] = {
+    &gC2HariLongModelFile,
+    &gC2HariShortModelFile,
 };
 
 enum { ACTOR_CLOCK_SHORT = 0x124, ACTOR_CLOCK_LONG = 0x125 };
@@ -100,7 +106,7 @@ int daObjClock_c::InitResources() {
         mHandIndex = 0;
     else
         mHandIndex = 1;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov013_021116b0[mHandIndex]), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sClockHandModelFiles[mHandIndex]), 1, -1);
     UpdateModelTransform();
     return 1;
 }
@@ -114,7 +120,7 @@ int daObjClock_c::InitResources() {
  * Testing mHandIndex before IsAreaShowing is 5 words off. */
 int daObjClock_c::Behavior() {
     if (gNextSublevel <= 0) {
-        mAngle.z += data_ov013_021116ac[mHandIndex];
+        mAngle.z += sClockHandSpeeds[mHandIndex];
     } else if (IsAreaShowing(mAreaId) && mHandIndex == 0) {
         u16 angle = -mAngle.z;
         if (angle < 0x2000)
@@ -138,7 +144,7 @@ int daObjClock_c::Render() {
 }
 
 int daObjClock_c::CleanupResources() {
-    data_ov013_021116b0[mHandIndex]->Release();
+    sClockHandModelFiles[mHandIndex]->Release();
     return 1;
 }
 
@@ -161,8 +167,8 @@ void daObjClock_c::UpdateModelTransform() {
 /* File-scope objects: the short hand's model file (0x5b2) and the long
  * hand's model file (0x5b1); the two constructions
  * __sinit_d_a_obj_clock.cpp performs, in retail order. */
-ModelFile data_ov013_0211229c(0x5b1);
-ModelFile data_ov013_02112294(0x5b2);
+ModelFile gC2HariLongModelFile(ASSET_C2_HARI_LONG_BMD);
+ModelFile gC2HariShortModelFile(ASSET_C2_HARI_SHORT_BMD);
 
 extern "C" {
 u32 data_ov013_021122bc[1];

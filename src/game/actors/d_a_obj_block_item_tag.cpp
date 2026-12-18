@@ -13,8 +13,8 @@
  *   helpers defined outside this TU.
  * - Vec3_Dist keeps a local `const void *` spelling: its header copies
  *   take Vector3 * and live in unrelated leaf headers.
- * - data_ov002_020ff090 (spawn height offsets) and the
- *   data_ov002_0210dd30 PMF table keep linker names; the table is also
+ * - sBlockItemTagSpawnHeights (spawn height offsets) and the
+ *   sBlockItemTagActions PMF table keep linker names; the table is also
  *   referenced by the ov002 sinit.
  */
 
@@ -37,11 +37,11 @@ extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gShellGreenModelFile;
 
 /* Spawn heights above the tag, indexed by mActionIndex. */
-extern const s32 data_ov002_020ff090[4] = {0x64000, 0x64000, 0xa000, 0x64000};
+extern const s32 sBlockItemTagSpawnHeights[4] = {0x64000, 0x64000, 0xa000, 0x64000};
 
 /* PMF action table, indexed by mActionIndex. */
 typedef void (daObjBlockItemTag_c::*ItemTagAction)();
-extern ItemTagAction data_ov002_0210dd30[];
+extern ItemTagAction sBlockItemTagActions[];
 
 /* arm9 / ov002 C helpers with no shared header. */
 extern void LoadSilverStarAndNumber();
@@ -65,7 +65,7 @@ daObjBlockItemTag_c::~daObjBlockItemTag_c() {}
 void daObjBlockItemTag_c::GetSpawnPos(Vector3 &destination, daObjBlockItemTag_c &tag) {
     u8 index = tag.mActionIndex;
     s32 z = tag.mPos.z;
-    s32 y = tag.mPos.y + data_ov002_020ff090[index];
+    s32 y = tag.mPos.y + sBlockItemTagSpawnHeights[index];
     s32 x = tag.mPos.x;
 
     destination.x = x;
@@ -151,7 +151,7 @@ int daObjBlockItemTag_c::Behavior() {
 
     if (mActionPending != 0) {
         int index = mActionIndex;
-        (this->*data_ov002_0210dd30[index])();
+        (this->*sBlockItemTagActions[index])();
         MarkForDestruction();
     }
     return 1;
@@ -210,6 +210,6 @@ daObjBlockItemTag_c *daObjBlockItemTag_c_classInit_BLK_OKINOKO_TAG() {
     return new daObjBlockItemTag_c();
 }
 
-ItemTagAction data_ov002_0210dd30[4] = {
+ItemTagAction sBlockItemTagActions[4] = {
     &daObjBlockItemTag_c::SpawnOneUpMushroom, &daObjBlockItemTag_c::SpawnMegaMushroom,
     &daObjBlockItemTag_c::SpawnKoopaShell, &daObjBlockItemTag_c::SpawnSilverStar};

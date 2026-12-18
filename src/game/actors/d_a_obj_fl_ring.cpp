@@ -58,7 +58,7 @@ struct daObjFl_Ring_c_Files {
     CLPS_Block *mClps;
 };
 
-extern daObjFl_Ring_c_Files data_ov022_02113cc8;
+extern daObjFl_Ring_c_Files sFlRingFiles;
 extern ModelFile gFlRingModelFile;
 extern ClsnFile gFlRingCollisionFile;
 
@@ -102,13 +102,13 @@ void daObjFl_Ring_c::OnStoodOn(dActor_c *other) {
 }
 
 s32 daObjFl_Ring_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(*data_ov022_02113cc8.mModelFile);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(*sFlRingFiles.mModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *k = dBgW_Kc::LoadFile(*data_ov022_02113cc8.mClsnFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *data_ov022_02113cc8.mClps);
+    KCL_File *k = dBgW_Kc::LoadFile(*sFlRingFiles.mClsnFile);
+    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *sFlRingFiles.mClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)StoodOnCallback);
@@ -189,8 +189,8 @@ s32 daObjFl_Ring_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov022_02113cc8.mModelFile->Release();
-    data_ov022_02113cc8.mClsnFile->Release();
+    sFlRingFiles.mModelFile->Release();
+    sFlRingFiles.mClsnFile->Release();
     return 1;
 }
 
@@ -207,7 +207,7 @@ extern "C" SpawnInfo<daObjFl_Ring_c> g_profile_FL_RING = {
  * the ov064 collision-property block the mesh collider is handed. */
 extern "C" u32 data_ov064_0211bbac[];
 
-daObjFl_Ring_c_Files data_ov022_02113cc8 = {
+daObjFl_Ring_c_Files sFlRingFiles = {
     &gFlRingModelFile,
     &gFlRingCollisionFile,
     (CLPS_Block *)data_ov064_0211bbac,

@@ -208,7 +208,7 @@ data_ov021_02114898 kind:data(any) addr:0x02114898 ambiguous
 data_ov021_021148b4 kind:data(any) addr:0x021148b4 ambiguous
 data_ov021_021148b8 kind:data(any) addr:0x021148b8 ambiguous
 _ZTI16daObjCvShutter_c kind:data(any) addr:0x021148c4
-data_ov021_021148d0 kind:data(any) addr:0x021148d0
+sCvShutterResources kind:data(any) addr:0x021148d0
 _ZTS16daObjCvShutter_c kind:data(any) addr:0x021148dc
 data_ov021_021148e0 kind:data(any) addr:0x021148e0 ambiguous
 g_profile_CV_SHUTTER kind:data(any) addr:0x021148f0 ambiguous

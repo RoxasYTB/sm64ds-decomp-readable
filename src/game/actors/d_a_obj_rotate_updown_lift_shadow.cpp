@@ -3,4 +3,4 @@
    starts where this object ends, so it cannot live in the class file. */
 #include "daObjRotateUpdownLift_c.h"
 
-VariantWords data_ov091_02134bd0 = {{0xd2000, 0xd2000, 0x190000}};
+VariantWords sRotateUpdownLiftShadowSizeX = {{0xd2000, 0xd2000, 0x190000}};

@@ -1,7 +1,7 @@
 //cpp
 /* What stays:
  * - FX_SinCosTable_ is the sine table. gCurrentStarId is the star index.
- * - data_ov016_021136dc, 021136e4 and 021149d4 are the file and CLPS
+ * - sKiFuneCollisionFiles, 021136e4 and 021149d4 are the file and CLPS
  *   tables, indexed by mModelIndex.
  * - UpdateModelMatrix is a coined name; the ROM records none.
  *
@@ -32,8 +32,8 @@ extern "C" {
 extern unsigned char gCurrentStarId;
 }
 extern int IsStarCollected(int a, int b);
-extern SharedFilePtr *const data_ov016_021136e4[2];
-extern SharedFilePtr *const data_ov016_021136dc[2];
+extern SharedFilePtr *const sKiFuneModelFiles[2];
+extern SharedFilePtr *const sKiFuneCollisionFiles[2];
 
 /* Actor 0x39 is the rocking hull, which uses model/collision index 0. */
 static inline int IsRockingHull(daObjKi_Fune_c *ship) {
@@ -51,20 +51,20 @@ daObjKi_Fune_c *daObjKi_Fune_c_classInit_KI_FUNE_UP() {
 int daObjKi_Fune_c::InitResources() {
     void *clpsBlocks[2];
     unsigned int idx;
-    clpsBlocks[0] = data_ov016_021149d4[0];
-    clpsBlocks[1] = data_ov016_021149d4[1];
+    clpsBlocks[0] = sKiFuneClpsBlocks[0];
+    clpsBlocks[1] = sKiFuneClpsBlocks[1];
     if (IsRockingHull(this))
         mModelIndex = 0;
     else
         mModelIndex = 1;
     idx = mModelIndex;
-    SharedFilePtr *modelFile = data_ov016_021136e4[idx];
+    SharedFilePtr *modelFile = sKiFuneModelFiles[idx];
     BMD_File *model = dExtSimpleModel_c::LoadFile(*modelFile);
     mModel.SetFile(model, 1, -1);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     idx = mModelIndex;
-    SharedFilePtr *collisionFile = data_ov016_021136dc[idx];
+    SharedFilePtr *collisionFile = sKiFuneCollisionFiles[idx];
     KCL_File *collision = dBgW_Kc::LoadFile(*collisionFile);
     CLPS_Block *clps = (CLPS_Block *)clpsBlocks[idx];
     mMeshCollider.SetFile(collision, mClsnMat, 0x1000, mAngle.y, *clps);
@@ -108,8 +108,8 @@ int daObjKi_Fune_c::Render() {
 int daObjKi_Fune_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov016_021136e4[mModelIndex]->Release();
-    data_ov016_021136dc[mModelIndex]->Release();
+    sKiFuneModelFiles[mModelIndex]->Release();
+    sKiFuneCollisionFiles[mModelIndex]->Release();
     return 1;
 }
 
@@ -132,15 +132,15 @@ ClsnFile gKiFuneDownACollisionFile(ASSET_KI_FUNE_DOWN_A_KCL);
 extern struct CLPS_Block data_ov016_02113c4c;
 extern struct CLPS_Block data_ov016_02113c6c;
 
-void *data_ov016_021149d4[2] = {
+void *sKiFuneClpsBlocks[2] = {
     &data_ov016_02113c6c,
     &data_ov016_02113c4c,
 };
-extern SharedFilePtr *const data_ov016_021136e4[2] = {
+extern SharedFilePtr *const sKiFuneModelFiles[2] = {
     &gKiFuneUpModelFile,
     &gKiFuneDownAModelFile,
 };
-extern SharedFilePtr *const data_ov016_021136dc[2] = {
+extern SharedFilePtr *const sKiFuneCollisionFiles[2] = {
     &gKiFuneUpCollisionFile,
     &gKiFuneDownACollisionFile,
 };

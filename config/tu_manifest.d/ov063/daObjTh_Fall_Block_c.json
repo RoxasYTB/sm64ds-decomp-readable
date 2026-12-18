@@ -90,7 +90,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov063_0211eb10",
+      "symbol": "sThFallBlockResources",
       "address": "0x0211eb10",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -104,7 +104,7 @@
       "evidence": "CLPS block handed to dBgW_KcMbg::SetFile"
     },
     {
-      "symbol": "data_ov063_0211ec98",
+      "symbol": "sThFallBlockClpsBlock",
       "address": "0x0211ec98",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -691,7 +691,7 @@
       "source": "0x0211eb18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ec98",
+      "symbol": "sThFallBlockClpsBlock",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ec98"

@@ -85,7 +85,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov064_0211adb0",
+      "symbol": "sFlGuraResources",
       "address": "0x0211adb0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -94,7 +94,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov064_0211bb8c",
+      "symbol": "sFlGuraClpsBlock",
       "address": "0x0211bb8c",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -537,7 +537,7 @@
       "source": "0x0211adb8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bb8c",
+      "symbol": "sFlGuraClpsBlock",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bb8c"

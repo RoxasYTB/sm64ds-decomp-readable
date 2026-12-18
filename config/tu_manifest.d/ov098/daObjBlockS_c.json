@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "The whole daObjBlockS_c run of ov098 .text, 0x02138040..0x02139f70: from D1 (0x02138040) to daObjBlockS_c_classInit (0x02139f04, 0x6c). The previous delinks entry, src/game/actors/d_a_obj_yajirusi.cpp, ends at 0x02138040 and the next one, src/_ZN16daObjFallBlock_cD0Ev.cpp, starts at 0x02139f70, so the unit is bounded by two other classes on both sides.",
-    "Every helper between the destructors and the methods is reached only from this class: the state table at data_ov098_0213c878 (daObjBlockS_c::SetState and CallStateUpdate index it by mState) and the calls among the helpers themselves. No source outside this unit calls any of them.",
+    "Every helper between the destructors and the methods is reached only from this class: the state table at sBlockSStates (daObjBlockS_c::SetState and CallStateUpdate index it by mState) and the calls among the helpers themselves. No source outside this unit calls any of them.",
     "class label: daObjBlockS_c (_ZTI13daObjBlockS_c at 0x0213c4d4, name string 13daObjBlockS_c at 0x0213c500, pointed at from the word before _ZTV13daObjBlockS_c 0x0213c534).",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU)"
   ],
@@ -186,7 +186,7 @@
       "ordinal": 18
     },
     {
-      "symbol": "_ZN13daObjBlockS_c19func_ov098_02138bfcEv",
+      "symbol": "_ZN13daObjBlockS_c17IsTouchingCrusherEv",
       "address": "0x02138bfc",
       "size": "0x000000e4",
       "legacy_source": "src/func_ov098_02138bfc.c",
@@ -328,7 +328,7 @@
       "evidence": "four 20.12 vertical throw speeds {20, 20, 20, 15}, copied by value beside the horizontal table"
     },
     {
-      "symbol": "data_ov098_0213c4c8",
+      "symbol": "sBlockSResources",
       "address": "0x0213c4c8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -374,7 +374,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x459 collision handle"
     },
     {
-      "symbol": "data_ov098_0213c878",
+      "symbol": "sBlockSStates",
       "address": "0x0213c878",
       "size": "0x70",
       "binding": "STB_GLOBAL",
@@ -473,7 +473,7 @@
   "notes": [
     "@NNN re-key 2026-11-12: dActor_c's member declarations and the removed TU-local externs shifted this TU's compiler-local numbering by -3; defined_symbol_renames follows the compiled object.",
     "Widened from the seven-method span 0x02139a50..0x02139f04 to the whole unit. The folded files were _ZN13daObjBlockS_cD1Ev.cpp, _ZN13daObjBlockS_cD0Ev.cpp, the 25 func_ov098_* helpers from 0x0213814c to 0x02139850, Crate_SetState.cpp, _ZN13daObjBlockS_c4KillEv.cpp and d_a_obj_block_s.cpp (daObjBlockS_c_classInit); attribution.json keeps each one's credit through a path#symbol override.",
-    "The helpers keep their C names on a char pointer: they are reached through the state table at data_ov098_0213c878 or from each other, and include/decl_common.h declares func_ov098_02138b70, func_ov098_02138ce0 and func_ov098_02138e08 that way. Converting them to members is left for a later pass.",
+    "The helpers keep their C names on a char pointer: they are reached through the state table at sBlockSStates or from each other, and include/decl_common.h declares func_ov098_02138b70, func_ov098_02138ce0 and func_ov098_02138e08 that way. Converting them to members is left for a later pass.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (58 sections, 326 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
@@ -888,7 +888,7 @@
       "source": "0x213c1d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c4a8",
+      "symbol": "sBlockSEnterIdlePmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c4a8"
@@ -898,7 +898,7 @@
       "source": "0x213c1dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c488",
+      "symbol": "sBlockSUpdateIdlePmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c488"
@@ -908,7 +908,7 @@
       "source": "0x213c1e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c490",
+      "symbol": "sBlockSEnterCarriedPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c490"
@@ -918,7 +918,7 @@
       "source": "0x213c1e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c468",
+      "symbol": "sBlockSUpdateCarriedPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c468"
@@ -928,7 +928,7 @@
       "source": "0x213c1e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c498",
+      "symbol": "sBlockSEnterThrownPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c498"
@@ -938,7 +938,7 @@
       "source": "0x213c1ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c878",
+      "symbol": "sBlockSStates",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c878"
@@ -948,7 +948,7 @@
       "source": "0x213c1f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c470",
+      "symbol": "sBlockSUpdateThrownPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c470"
@@ -958,7 +958,7 @@
       "source": "0x213c1f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c4b0",
+      "symbol": "sBlockSEnterSpitOutPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c4b0"
@@ -968,7 +968,7 @@
       "source": "0x213c1f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c480",
+      "symbol": "sBlockSUpdateSpitOutPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c480"
@@ -978,7 +978,7 @@
       "source": "0x213c1fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c4a0",
+      "symbol": "sBlockSEnterBouncingPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c4a0"
@@ -988,7 +988,7 @@
       "source": "0x213c200",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c478",
+      "symbol": "sBlockSUpdateBouncingPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c478"
@@ -998,7 +998,7 @@
       "source": "0x213c204",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c458",
+      "symbol": "sBlockSEnterInMouthPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c458"
@@ -1008,7 +1008,7 @@
       "source": "0x213c208",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c460",
+      "symbol": "sBlockSUpdateInMouthPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c460"
@@ -1018,7 +1018,7 @@
       "source": "0x213c20c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c4c0",
+      "symbol": "sBlockSEnterBrokenPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c4c0"
@@ -1028,7 +1028,7 @@
       "source": "0x213c210",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c4b8",
+      "symbol": "sBlockSUpdateBrokenPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c4b8"

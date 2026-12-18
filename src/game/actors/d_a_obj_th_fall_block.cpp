@@ -13,7 +13,7 @@
  * daObjTh_Fall_Block_c, TH_DOWN_B registry). Retail does not store
  * that spelling.
  *
- * This TU defines the resource descriptor data_ov063_0211eb10; the
+ * This TU defines the resource descriptor sThFallBlockResources; the
  * CLPS_Block it points at is still data_ov063_*. g_profile_TH_DOWN_B
  * lives outside this TU (S14).
  */
@@ -30,25 +30,25 @@ enum d_a_obj_th_fall_block_AssetId { ASSET_TH_DOWN_B_BMD = 0x06b9, ASSET_TH_DOWN
 /* CLPS.h forward-declares the block; this overlay's copy is the same plain
    8-word layout. */
 
-extern ResourceDescriptor data_ov063_0211eb10;
+extern ResourceDescriptor sThFallBlockResources;
 
 daObjTh_Fall_Block_c *daObjTh_Fall_Block_c_classInit() {
     return new daObjTh_Fall_Block_c();
 }
 
 s32 daObjTh_Fall_Block_c::InitResources() {
-    return InitResourcesFrom(&data_ov063_0211eb10);
+    return InitResourcesFrom(&sThFallBlockResources);
 }
 
 s32 daObjTh_Fall_Block_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov063_0211eb10);
+    return CleanupResourcesFrom(&sThFallBlockResources);
 }
 
 /* The retail initializer constructs the model first, then the collision
  * file. */
 ModelFile gThDownBModelFile(ASSET_TH_DOWN_B_BMD);    /* model */
 ClsnFile gThDownBCollisionFile(ASSET_TH_DOWN_B_KCL); /* collision */
-CLPS_Block data_ov063_0211ec98 = {
+CLPS_Block sThFallBlockClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -60,8 +60,8 @@ CLPS_Block data_ov063_0211ebd8 = {
     0x0001,
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-ResourceDescriptor data_ov063_0211eb10 = {
+ResourceDescriptor sThFallBlockResources = {
     &gThDownBModelFile,
     &gThDownBCollisionFile,
-    &data_ov063_0211ec98,
+    &sThFallBlockClpsBlock,
 };

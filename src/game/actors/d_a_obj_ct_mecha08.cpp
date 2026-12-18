@@ -15,7 +15,7 @@
  * 0x0211d440).
  */
 
-// Notes: the data_ov065_0211c0d0 motion table, data_0209f2c0 clock byte,
+// Notes: the sCtMecha08LiftMotions motion table, data_0209f2c0 clock byte,
 // data_0209e650 RNG, and the ov035 CLPS block stay linker-named.
 // g_profile_CT_MECHA08A/B live outside this TU.
 
@@ -55,7 +55,7 @@ struct LiftMotion {
     s32 vertSpeed;
     u16 moveTimer;
 };
-extern const LiftMotion data_ov065_0211c0d0[4][2] = {
+extern const LiftMotion sCtMecha08LiftMotions[4][2] = {
     {{0xb000, 0x14}, {-0x9000, 0x1e}},
     {{0x12000, 0xf}, {-0xb000, 0xf}},
     {{0xb000, 0x14}, {-0x9000, 0x0}},
@@ -96,8 +96,8 @@ int daObjCtMecha08_c::InitResources() {
     mMoveDir = 0;
 
     u8 setting = data_0209f2c0;
-    mMoveTimer = data_ov065_0211c0d0[setting][mMoveDir].moveTimer;
-    mSpeed.y = data_ov065_0211c0d0[setting][mMoveDir].vertSpeed;
+    mMoveTimer = sCtMecha08LiftMotions[setting][mMoveDir].moveTimer;
+    mSpeed.y = sCtMecha08LiftMotions[setting][mMoveDir].vertSpeed;
     mTerminalVelocity = -0x3c000;
     return 1;
 }
@@ -128,9 +128,9 @@ int daObjCtMecha08_c::Behavior() {
 
                 int setting = data_0209f2c0;
                 u8 d = mMoveDir;
-                mMoveTimer = data_ov065_0211c0d0[setting][d].moveTimer;
+                mMoveTimer = sCtMecha08LiftMotions[setting][d].moveTimer;
                 d = mMoveDir;
-                mSpeed.y = data_ov065_0211c0d0[setting][d].vertSpeed;
+                mSpeed.y = sCtMecha08LiftMotions[setting][d].vertSpeed;
                 if (data_0209f2c0 == CLOCK_SETTING_RANDOM) {
                     u32 rnd = RandomIntInternal(&data_0209e650.value);
                     mMoveTimer = (u16)((rnd % 6) * 20 + 10);

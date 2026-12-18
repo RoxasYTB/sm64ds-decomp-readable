@@ -9,7 +9,7 @@
  * CleanupResources hands the same record to CleanupResourcesFrom.
  *
  * Notes:
- * - The file table is still data_ov022_021140d4 (two Resources rows,
+ * - The file table is still sFlUkiyukaResources (two Resources rows,
  *   indexed by mVariant). The four handles it points at are defined at the
  *   bottom of this file; __sinit_d_a_obj_fl_ukiyuka.cpp constructs them.
  * - dBgW::SetClipRadius is the out-of-line range setter both
@@ -36,7 +36,7 @@ enum daObjFl_Ukiyuka_c_AssetId {
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
-extern "C" daObjUkiyuka_c::Resources data_ov022_021140d4[];
+extern "C" daObjUkiyuka_c::Resources sFlUkiyukaResources[];
 extern CLPS_Block data_ov064_0211baec;
 extern CLPS_Block data_ov064_0211bacc;
 
@@ -53,7 +53,7 @@ daObjFl_Ukiyuka_c::~daObjFl_Ukiyuka_c() {}
 /* Indexes the ov022 parameter table with mVariant, the one field this
  * class adds. */
 int daObjFl_Ukiyuka_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov022_021140d4[mVariant]);
+    return CleanupResourcesFrom(&sFlUkiyukaResources[mVariant]);
 }
 
 /* 20.12 fixed-point amplitude InitResourcesFrom stores at mBobAmplitude. */
@@ -70,7 +70,7 @@ int daObjFl_Ukiyuka_c::InitResources() {
         mMeshCollider.SetClipRadius(0x1000000);
         break;
     }
-    return InitResourcesFrom(&data_ov022_021140d4[mVariant], kBobAmplitude);
+    return InitResourcesFrom(&sFlUkiyukaResources[mVariant], kBobAmplitude);
 }
 
 /* Source order is construction order. __sinit_d_a_obj_fl_ukiyuka.cpp emits
@@ -81,7 +81,7 @@ ClsnFile gFlUkiYukaCollisionFile(ASSET_FL_UKI_YUKA_KCL);
 ModelFile gdaObjFl_UkiyukaFlShisoModelFile(ASSET_FL_SHISO_BMD);
 ClsnFile gdaObjFl_UkiyukaFlShisoCollisionFile(ASSET_FL_SHISO_KCL);
 
-daObjUkiyuka_c::Resources data_ov022_021140d4[2] = {
+daObjUkiyuka_c::Resources sFlUkiyukaResources[2] = {
     {&gFlUkiYukaModelFile, &gFlUkiYukaCollisionFile, &data_ov064_0211baec},
     {&gdaObjFl_UkiyukaFlShisoModelFile, &gdaObjFl_UkiyukaFlShisoCollisionFile,
      &data_ov064_0211bacc},

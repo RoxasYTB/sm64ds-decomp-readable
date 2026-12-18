@@ -24,7 +24,7 @@
  * State machine: the sign runs a five-state machine on mState, driven by
  * the members SetState (switch state and run its enter routine) and
  * UpdateState (run the current state's update routine) through the
- * table data_ov002_0210e084. The rows are
+ * table sTatefudaStates. The rows are
  *   IDLE    enter InitIdle   update Idle (-> TryStartTalk, CheckGrabOrBreak)
  *   TALK    enter InitTalk   update Talk
  *   CARRIED enter InitCarried update Carried
@@ -110,8 +110,8 @@ enum {
 };
 
 extern "C" {
-extern const short data_ov002_020ff0d0[];
-extern const VecFx32 data_ov002_020ff0d4[];
+extern const short sTatefudaHeldPoseAnglesX[];
+extern const VecFx32 sTatefudaHeldPoseOffsets[];
 
 extern u8 data_0209d660;
 extern u8 data_0209d6bc;
@@ -365,16 +365,16 @@ int daObjTatefuda_c::CleanupResources()
 }
 
 /* Runs the current state's UPDATE routine: row mState of the table, member 1.
-   The rows are copied into data_ov002_0210e084 by this overlay's static
+   The rows are copied into sTatefudaStates by this overlay's static
    initializer. */
 typedef void (daObjTatefuda_c::*PMF)();
 struct Entry { PMF pmf[2]; };
-extern Entry data_ov002_0210e084[];
-void daObjTatefuda_c::UpdateState() { int j = mState; (this->*data_ov002_0210e084[j].pmf[1])(); }
+extern Entry sTatefudaStates[];
+void daObjTatefuda_c::UpdateState() { int j = mState; (this->*sTatefudaStates[j].pmf[1])(); }
 
 /* Switches to state `state` and runs that state's ENTER routine (row state,
    member 0). */
-void daObjTatefuda_c::SetState(int state) { mState = state; int j = mState; (this->*data_ov002_0210e084[j].pmf[0])(); }
+void daObjTatefuda_c::SetState(int state) { mState = state; int j = mState; (this->*sTatefudaStates[j].pmf[0])(); }
 
 /* CARRIED, enter: stop the sign's horizontal speed. */
 void daObjTatefuda_c::InitCarried()
@@ -917,11 +917,11 @@ void daObjTatefuda_c::OnAttacked1(dActor_c &other) {
  * (data.transforms[14]) is multiplied in. r4 picks a pose, 0 or 1: 1 when
  * the holder is front-sliding, or has lost its grabbed object while the body
  * animation's currFrame satisfies (frame << 4) >> 16 < 0xe. The X angle
- * approaches data_ov002_020ff0d0[r4] by 0x1000 per call;
+ * approaches sTatefudaHeldPoseAnglesX[r4] by 0x1000 per call;
  * the sign copies the holder's Y angle (into mAngle.y and mPrevAngle.y); the
  * matrix is built from a translation, a pivot offset of 0x8c00 up and back, the
  * sign's rotation (Matrix4x3_ApplyInPlaceToRotationXYZExt), and a per-pose offset from the
- * two-entry Vector3 table at data_ov002_020ff0d4 (the ROM's pool holds
+ * two-entry Vector3 table at sTatefudaHeldPoseOffsets (the ROM's pool holds
  * its .x/.y/.z addresses 0d4/0d8/0dc). The position is that
  * matrix's translation shifted left 3 (matrix units are position >> 3) and
  * the matrix itself is stored into mModel at 0xf0. */
@@ -939,7 +939,7 @@ void daObjTatefuda_c::AttachToHolder() {
             r4 = 1;
     }
 
-    ApproachLinear(mAngle.x, data_ov002_020ff0d0[r4], 0x1000);
+    ApproachLinear(mAngle.x, sTatefudaHeldPoseAnglesX[r4], 0x1000);
 
     v.x = 0;
     v.y = 0;
@@ -957,8 +957,8 @@ void daObjTatefuda_c::AttachToHolder() {
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x8c00, 0);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -0x8c00, 0);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, data_ov002_020ff0d4[r4].x,
-                                        data_ov002_020ff0d4[r4].y, data_ov002_020ff0d4[r4].z);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, sTatefudaHeldPoseOffsets[r4].x,
+                                        sTatefudaHeldPoseOffsets[r4].y, sTatefudaHeldPoseOffsets[r4].z);
 
     mPos.x = gScratchMtx.t.x;
     mPos.y = gScratchMtx.t.y;
@@ -1045,7 +1045,7 @@ void daObjTatefuda_c::Reset()
  * the {enter, update} state table SetState and UpdateState index by mState. */
 ModelFile SignPost_ModelFile(ASSET_OBJ_TATEFUDA_BMD);
 ClsnFile SignPost_ClsnFile(ASSET_OBJ_TATEFUDA_KCL);
-Entry data_ov002_0210e084[5] = {
+Entry sTatefudaStates[5] = {
     { &daObjTatefuda_c::InitIdle,    &daObjTatefuda_c::Idle    },
     { &daObjTatefuda_c::InitTalk,    &daObjTatefuda_c::Talk    },
     { &daObjTatefuda_c::InitCarried, &daObjTatefuda_c::Carried },
@@ -1054,10 +1054,10 @@ Entry data_ov002_0210e084[5] = {
 };
 
 /* Pose X angles for a held sign: upright, then the front-slide pose. */
-const short data_ov002_020ff0d0[2] = {(short)0x8000, (short)0xc000};
+const short sTatefudaHeldPoseAnglesX[2] = {(short)0x8000, (short)0xc000};
 
 /* Initialized data this file is the only complete referrer for. */
-const VecFx32 data_ov002_020ff0d4[2] = {
+const VecFx32 sTatefudaHeldPoseOffsets[2] = {
     {0x6000, 0xa00, 0x0},
     {0x6000, -0xa000, -0xa000},
 };

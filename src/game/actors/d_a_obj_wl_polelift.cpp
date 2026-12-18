@@ -2,7 +2,7 @@
 /* leftovers:
  * - The destructor stays inline. Out of line it emits D0 before D1,
  *   and a D2.
- * - data_ov026_02113ea0 is the BMD handle and data_ov026_02113a9c
+ * - gWlPoleLiftModelFile is the BMD handle and sWlPoleliftColliderOffset
  *   the collision offset. gSaveBlock is the save block.
  *
  * daObjWlPolelift_c, the Wet-Dry World pole lift. It rides the path
@@ -26,12 +26,12 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #include "nitro/fx/fx_cp.h"
 
 extern "C" {
-extern ModelFile data_ov026_02113ea0;
+extern ModelFile gWlPoleLiftModelFile;
 }
 
 /* Collider offset (0, 0x28000, 0), between this class's typeinfo and its
  * name. Three ints, not a Vector3: the C++ type would register ~Vector3. */
-extern "C" int data_ov026_02113a9c[3] = {0, 0x28000, 0};
+extern "C" int sWlPoleliftColliderOffset[3] = {0, 0x28000, 0};
 
 daObjWlPolelift_c *daObjWlPolelift_c_classInit() {
     return new daObjWlPolelift_c();
@@ -40,7 +40,7 @@ daObjWlPolelift_c *daObjWlPolelift_c_classInit() {
 /* Load the lift model, bind its path and collision state, and initialize the
  * actor-owned shadow and cylinder. */
 s32 daObjWlPolelift_c::InitResources() {
-    model.SetFile(dExtSimpleModel_c::LoadFile(data_ov026_02113ea0), 1, -1);
+    model.SetFile(dExtSimpleModel_c::LoadFile(gWlPoleLiftModelFile), 1, -1);
     if ((gSaveBlock.file.flags1 & 0x204) == 0)
         return 0;
 
@@ -50,9 +50,9 @@ s32 daObjWlPolelift_c::InitResources() {
     moveSpeed = 1;
 
     Vector3 offset;
-    offset.x = data_ov026_02113a9c[0];
-    offset.y = data_ov026_02113a9c[1];
-    offset.z = data_ov026_02113a9c[2];
+    offset.x = sWlPoleliftColliderOffset[0];
+    offset.y = sWlPoleliftColliderOffset[1];
+    offset.z = sWlPoleliftColliderOffset[2];
     clsn.Init(this, offset, 0x50000, 0x12c000, 0x80000c, 0);
     UpdateModelTransform();
     return 1;
@@ -137,9 +137,9 @@ s32 daObjWlPolelift_c::Behavior() {
         if (ray.DetectClsn())
             groundY = ray.clsnY;
 
-        clsnOffset.x = data_ov026_02113a9c[0];
-        clsnOffset.y = data_ov026_02113a9c[1];
-        clsnOffset.z = data_ov026_02113a9c[2];
+        clsnOffset.x = sWlPoleliftColliderOffset[0];
+        clsnOffset.y = sWlPoleliftColliderOffset[1];
+        clsnOffset.z = sWlPoleliftColliderOffset[2];
         clsn.SetPosRelativeToActor(clsnOffset);
         clsn.Update();
         UpdateModelTransform();
@@ -157,7 +157,7 @@ s32 daObjWlPolelift_c::Render() {
 /* Vtable slot 3. Releases the one shared file the class holds and reports
  * success; it never touches the object. */
 s32 daObjWlPolelift_c::CleanupResources() {
-    data_ov026_02113ea0.Release();
+    gWlPoleLiftModelFile.Release();
     return 1;
 }
 
@@ -184,7 +184,7 @@ void daObjWlPolelift_c::UpdateShadow() {
 
 /* Static-init global (was the handwritten __sinit_ov026_02112b7c shard):
  * the model handle (file 0x6db). */
-ModelFile data_ov026_02113ea0(ASSET_WL_POLE_LIFT_BMD);
+ModelFile gWlPoleLiftModelFile(ASSET_WL_POLE_LIFT_BMD);
 
 extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_WL_POLELIFT = {daObjWlPolelift_c_classInit,
                                                                  89,

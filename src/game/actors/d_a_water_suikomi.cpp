@@ -15,8 +15,8 @@
 
 /* The ROM member-function-pointer constants the state table copies from
  * (unlicensed .data). */
-extern daWater_Suikomi_c::StateFn data_ov026_02113dd8;
-extern daWater_Suikomi_c::StateFn data_ov026_02113dd0;
+extern daWater_Suikomi_c::StateFn sSuikomiInitState0Pmf;
+extern daWater_Suikomi_c::StateFn sSuikomiState0Pmf;
 
 struct SuikomiStateTable {
     daWater_Suikomi_c::State state;
@@ -112,7 +112,7 @@ daWater_Suikomi_c *daWater_Suikomi_c_classInit() {
 }
 
 SuikomiStateTable sSuikomiState = {
-    {data_ov026_02113dd8, data_ov026_02113dd0},
+    {sSuikomiInitState0Pmf, sSuikomiState0Pmf},
     {},
 };
 

@@ -15,7 +15,7 @@
  * store that spelling.
  *
  * Retail overlay data order is typeinfo, type-name, profile, five-entry
- * file table, vtable. This TU defines the file table (data_ov047_02112508)
+ * file table, vtable. This TU defines the file table (sKm3DorifuResources)
  * and its ten gKm3Dan* handles; g_profile_KM3_DORIFU and the three CLPS
  * blocks are overlay data defined outside it.
  */
@@ -42,18 +42,18 @@ extern CLPS_Block data_ov047_02111a94;
 extern CLPS_Block data_ov047_02111bb4;
 /* Forty bytes: three resource rows and the next row's model pointer.
    The following twenty bytes are the next symbol. */
-extern SharedFilePtr *data_ov047_02112508[10];
+extern SharedFilePtr *sKm3DorifuResources[10];
 
 daObjKm3_Dorifu_c *daObjKm3_Dorifu_c_classInit() {
     return new daObjKm3_Dorifu_c();
 }
 
 s32 daObjKm3_Dorifu_c::InitResources() {
-    return daObjDorifu_c::InitResources((daObjDorifuResources *)data_ov047_02112508);
+    return daObjDorifu_c::InitResources((daObjDorifuResources *)sKm3DorifuResources);
 }
 
 s32 daObjKm3_Dorifu_c::CleanupResources() {
-    return daObjDorifu_c::CleanupResources((daObjDorifuResources *)data_ov047_02112508);
+    return daObjDorifu_c::CleanupResources((daObjDorifuResources *)sKm3DorifuResources);
 }
 
 /* Retail construction order. mwcc emits __sinit_d_a_obj_km3_dorifu.cpp. */
@@ -68,7 +68,7 @@ ClsnFile gKm3Dan2CollisionFile(ASSET_KM3_DAN2_KCL);
 ClsnFile gKm3Dan3CollisionFile(ASSET_KM3_DAN3_KCL);
 ClsnFile gKm3Dan4CollisionFile(ASSET_KM3_DAN4_KCL);
 
-SharedFilePtr *data_ov047_02112508[10] = {
+SharedFilePtr *sKm3DorifuResources[10] = {
     &gKm3Dan0ModelFile, &gKm3Dan0CollisionFile, (SharedFilePtr *)&data_ov047_02111bb4,
     &gKm3Dan1ModelFile, &gKm3Dan1CollisionFile, (SharedFilePtr *)&data_ov047_02111a74,
     &gKm3Dan2ModelFile, &gKm3Dan2CollisionFile, (SharedFilePtr *)&data_ov047_02111a94,

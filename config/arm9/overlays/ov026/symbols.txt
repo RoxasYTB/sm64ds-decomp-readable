@@ -167,7 +167,7 @@ data_ov026_02113a00 kind:data(any) addr:0x02113a00 ambiguous
 data_ov026_02113a50 kind:data(any) addr:0x02113a50 ambiguous
 data_ov026_02113a74 kind:data(any) addr:0x02113a74 ambiguous
 _ZTI17daObjWlPolelift_c kind:data(any) addr:0x02113a90
-data_ov026_02113a9c kind:data(any) addr:0x02113a9c
+sWlPoleliftColliderOffset kind:data(any) addr:0x02113a9c
 data_ov026_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
 _ZTS17daObjWlPolelift_c kind:data(any) addr:0x02113aa8
 g_profile_WL_POLELIFT kind:data(any) addr:0x02113abc ambiguous
@@ -202,8 +202,8 @@ _ZTV18daWater_Tatumaki_c kind:data(any) addr:0x02113d54
 data_ov026_02113d90 kind:data(any) addr:0x02113d90 ambiguous
 data_ov026_02113da8 kind:data(any) addr:0x02113da8 ambiguous
 data_ov026_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
-data_ov026_02113dd0 kind:data(any) addr:0x02113dd0
-data_ov026_02113dd8 kind:data(any) addr:0x02113dd8
+sSuikomiState0Pmf kind:data(any) addr:0x02113dd0
+sSuikomiInitState0Pmf kind:data(any) addr:0x02113dd8
 _ZTI17daWater_Suikomi_c kind:data(any) addr:0x02113de0
 _ZTS17daWater_Suikomi_c kind:data(any) addr:0x02113dec
 g_profile_WATER_SUIKOMI kind:data(any) addr:0x02113e00 ambiguous
@@ -211,7 +211,7 @@ _ZTV17daWater_Suikomi_c kind:data(any) addr:0x02113e24
 data_ov026_02113e50 kind:data(any) addr:0x02113e50 ambiguous
 data_ov026_02113e6c kind:data(any) addr:0x02113e6c ambiguous
 data_ov026_02113e88 kind:data(any) addr:0x02113e88 ambiguous
-data_ov026_02113ea0 kind:bss addr:0x02113ea0
+gWlPoleLiftModelFile kind:bss addr:0x02113ea0
 @127 kind:bss addr:0x02113ea8
 BowserShutter_ClsnFile kind:bss addr:0x02113eb4
 BowserShutter_ModelFile kind:bss addr:0x02113ebc

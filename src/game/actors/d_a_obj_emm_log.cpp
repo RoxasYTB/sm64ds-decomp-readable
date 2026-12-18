@@ -14,7 +14,7 @@
  * What stays, and why:
  * - dBgW::SetClipRadius is an 8-byte store into dBgW+0x0c. This TU calls it;
  *   naming belongs with dBgW in arm9.
- * - data_ov052_021124d4 is this overlay's BMD/KCL/CLPS bundle;
+ * - sEmmLogResources is this overlay's BMD/KCL/CLPS bundle;
  *   symbols.txt has no recovered name.
  * - The bob reads the arm9 sine table, FX_SinCosTable_, through FX_SinIdx.
  * - Inline destructor (out-of-line emits D0 before D1 plus a homeless D2).
@@ -36,19 +36,19 @@ struct daObjEmmLog_c_Resources {
     CLPS_Block *clps;
 };
 
-extern daObjEmmLog_c_Resources data_ov052_021124d4; /* defined with the file handles */
+extern daObjEmmLog_c_Resources sEmmLogResources; /* defined with the file handles */
 
 daObjEmmLog_c *daObjEmmLog_c_classInit() {
     return new daObjEmmLog_c();
 }
 
 s32 daObjEmmLog_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov052_021124d4.model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sEmmLogResources.model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov052_021124d4.collision), mClsnMat, 0x1000,
-                          mAngle.y, *data_ov052_021124d4.clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEmmLogResources.collision), mClsnMat, 0x1000,
+                          mAngle.y, *sEmmLogResources.clps);
 
     mBasePosY = mPos.y;
     u8 amplitude = param1 & 0xff;
@@ -84,22 +84,22 @@ s32 daObjEmmLog_c::Render() {
 s32 daObjEmmLog_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov052_021124d4.model->Release();
-    data_ov052_021124d4.collision->Release();
+    sEmmLogResources.model->Release();
+    sEmmLogResources.collision->Release();
     return 1;
 }
 
 /* Both destructors are emitted from the INLINE `~daObjEmmLog_c() {}` in
  * include/daObjEmmLog_c.h -- there is deliberately no body here. */
 
-/* The log's model and collision file handles; data_ov052_021124d4.model
+/* The log's model and collision file handles; sEmmLogResources.model
  * and .collision point at them. */
 ModelFile gEmmLogModelFile(ASSET_EMM_LOG_BMD);
 ClsnFile gEmmLogCollisionFile(ASSET_EMM_LOG_KCL);
 
 extern CLPS_Block data_ov064_0211ba2c;
 
-daObjEmmLog_c_Resources data_ov052_021124d4 = {
+daObjEmmLog_c_Resources sEmmLogResources = {
     &gEmmLogModelFile,
     &gEmmLogCollisionFile,
     &data_ov064_0211ba2c,

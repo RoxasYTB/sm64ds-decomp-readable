@@ -26,7 +26,7 @@ enum d_a_obj_wc_mizu_AssetId { ASSET_WC_MIZU_BMD = 0x06ca, ASSET_WC_MIZU_KCL = 0
  * - The daObjWc_Obj07_c_* names are a stale symbols.txt attribution: this TU
  *   is the only consumer and defines both handles (obj07's own handles live
  *   at 0x021142d4/0x021142dc).
- * - data_ov029_02112b2c is this TU's water-level table. The texture keys,
+ * - sWcMizuWaterLevels is this TU's water-level table. The texture keys,
  *   the BTA and the CLPS block are stage data in d_s_map_ov029.c.
  * - S14: g_profile_WC_MIZU stays outside the licensed .text.
  * - UpdateModelTransform (0x021122b4) and UpdateClsnTransform (0x02112250)
@@ -48,7 +48,7 @@ u8 IsAreaShowing(int idx);
 
 extern ModelFile daObjWc_Obj07_c_ModelFile;
 extern ClsnFile daObjWc_Obj07_c_ClsnFile;
-extern const int data_ov029_02112b2c[3] = {
+extern const int sWcMizuWaterLevels[3] = {
     0x0002d000,
     0x003e8000,
     0x00abe000,
@@ -85,7 +85,7 @@ int daObjWc_Mizu_c::InitResources() {
         unsigned int idx = data_0209f2c0;
         if (idx >= 3)
             idx = 2;
-        mPos.y = data_ov029_02112b2c[idx];
+        mPos.y = sWcMizuWaterLevels[idx];
     }
     mTargetPosY = mPos.y;
     gWaterHeight = mPos.y;

@@ -29,7 +29,7 @@ _ZN13daObjBlockS_c9EnterIdleEv kind:function(arm,size=0x10) addr:0x02138b18
 _ZN13daObjBlockS_c8SetStateEi kind:function(arm,size=0x48) addr:0x02138b28
 _ZN13daObjBlockS_c15CallStateUpdateEv kind:function(arm,size=0x48) addr:0x02138b70
 _ZN13daObjBlockS_c14IsOnWaterFloorEv kind:function(arm,size=0x44) addr:0x02138bb8
-_ZN13daObjBlockS_c19func_ov098_02138bfcEv kind:function(arm,size=0xe4) addr:0x02138bfc
+_ZN13daObjBlockS_c17IsTouchingCrusherEv kind:function(arm,size=0xe4) addr:0x02138bfc
 _ZN13daObjBlockS_c11ResetToHomeEv kind:function(arm,size=0x128) addr:0x02138ce0
 _ZN13daObjBlockS_c15SpawnBreakCoinsEv kind:function(arm,size=0x64) addr:0x02138e08
 _ZN13daObjBlockS_c10HandleHitsEv kind:function(arm,size=0x204) addr:0x02138e6c
@@ -103,28 +103,28 @@ __sinit_d_a_wbm.cpp kind:function(arm,size=0x88) addr:0x0213c2b4
 .p__sinit_d_a_wbm.cpp kind:data(word) addr:0x0213c348
 _ZTI15daObjYajirusi_c kind:data(any) addr:0x0213c360
 _ZTS15daObjYajirusi_c kind:data(any) addr:0x0213c36c
-data_ov098_0213c380 kind:data(any) addr:0x0213c380
+sYajirusiAssets kind:data(any) addr:0x0213c380
 data_ov098_0213c384 kind:data(any) addr:0x0213c384
 data_ov098_0213c388 kind:data(any) addr:0x0213c388
 g_profile_YAJIRUSI_L kind:data(any) addr:0x0213c398 ambiguous
 g_profile_YAJIRUSI_R kind:data(any) addr:0x0213c3b4 ambiguous
 _ZTV15daObjYajirusi_c kind:data(any) addr:0x0213c3d8
 MgShellSmash_SpawnInfo kind:data(any) addr:0x0213c434 ambiguous
-data_ov098_0213c458 kind:data(any) addr:0x0213c458
-data_ov098_0213c460 kind:data(any) addr:0x0213c460
-data_ov098_0213c468 kind:data(any) addr:0x0213c468
-data_ov098_0213c470 kind:data(any) addr:0x0213c470
-data_ov098_0213c478 kind:data(any) addr:0x0213c478
-data_ov098_0213c480 kind:data(any) addr:0x0213c480
-data_ov098_0213c488 kind:data(any) addr:0x0213c488
-data_ov098_0213c490 kind:data(any) addr:0x0213c490
-data_ov098_0213c498 kind:data(any) addr:0x0213c498
-data_ov098_0213c4a0 kind:data(any) addr:0x0213c4a0
-data_ov098_0213c4a8 kind:data(any) addr:0x0213c4a8
-data_ov098_0213c4b0 kind:data(any) addr:0x0213c4b0
-data_ov098_0213c4b8 kind:data(any) addr:0x0213c4b8
-data_ov098_0213c4c0 kind:data(any) addr:0x0213c4c0
-data_ov098_0213c4c8 kind:data(any) addr:0x0213c4c8
+sBlockSEnterInMouthPmf kind:data(any) addr:0x0213c458
+sBlockSUpdateInMouthPmf kind:data(any) addr:0x0213c460
+sBlockSUpdateCarriedPmf kind:data(any) addr:0x0213c468
+sBlockSUpdateThrownPmf kind:data(any) addr:0x0213c470
+sBlockSUpdateBouncingPmf kind:data(any) addr:0x0213c478
+sBlockSUpdateSpitOutPmf kind:data(any) addr:0x0213c480
+sBlockSUpdateIdlePmf kind:data(any) addr:0x0213c488
+sBlockSEnterCarriedPmf kind:data(any) addr:0x0213c490
+sBlockSEnterThrownPmf kind:data(any) addr:0x0213c498
+sBlockSEnterBouncingPmf kind:data(any) addr:0x0213c4a0
+sBlockSEnterIdlePmf kind:data(any) addr:0x0213c4a8
+sBlockSEnterSpitOutPmf kind:data(any) addr:0x0213c4b0
+sBlockSUpdateBrokenPmf kind:data(any) addr:0x0213c4b8
+sBlockSEnterBrokenPmf kind:data(any) addr:0x0213c4c0
+sBlockSResources kind:data(any) addr:0x0213c4c8
 _ZTI13daObjBlockS_c kind:data(any) addr:0x0213c4d4
 data_ov098_0213c4e0 kind:data(any) addr:0x0213c4e0
 data_ov098_0213c4f0 kind:data(any) addr:0x0213c4f0
@@ -133,17 +133,17 @@ g_profile_BLOCK_S kind:data(any) addr:0x0213c510 ambiguous
 _ZTV13daObjBlockS_c kind:data(any) addr:0x0213c534
 _ZTV16daObjFallBlock_c kind:data(any) addr:0x0213c5bc
 data_ov098_0213c63c kind:data(any) addr:0x0213c63c
-data_ov098_0213c644 kind:data(any) addr:0x0213c644
-data_ov098_0213c64c kind:data(any) addr:0x0213c64c
-data_ov098_0213c654 kind:data(any) addr:0x0213c654
-data_ov098_0213c65c kind:data(any) addr:0x0213c65c
+sCnnStateLoadPmf kind:data(any) addr:0x0213c644
+sCnnStateAimPmf kind:data(any) addr:0x0213c64c
+sCnnStateWaitForRiderPmf kind:data(any) addr:0x0213c654
+sCnnStateFirePmf kind:data(any) addr:0x0213c65c
 _ZTS7daCnn_c kind:data(any) addr:0x0213c664
 _ZTI7daCnn_c kind:data(any) addr:0x0213c670
 g_profile_CANNON kind:data(any) addr:0x0213c67c ambiguous
 _ZTV7daCnn_c kind:data(any) addr:0x0213c6a0
-data_ov098_0213c71c kind:data(any) addr:0x0213c71c
-data_ov098_0213c724 kind:data(any) addr:0x0213c724
-data_ov098_0213c72c kind:data(any) addr:0x0213c72c
+sWbmStateBouncePmf kind:data(any) addr:0x0213c71c
+sWbmStateDropPmf kind:data(any) addr:0x0213c724
+sWbmStateFallPmf kind:data(any) addr:0x0213c72c
 _ZTS7daWbm_c kind:data(any) addr:0x0213c734
 _ZTI7daWbm_c kind:data(any) addr:0x0213c740
 g_profile_WATERBOMB kind:data(any) addr:0x0213c74c ambiguous
@@ -161,7 +161,7 @@ gBrokenBlockSModelFile kind:bss addr:0x0213c850
 gBrokenBlockSCollisionFile kind:bss addr:0x0213c858
 @1560 kind:bss addr:0x0213c860
 @1561 kind:bss addr:0x0213c86c
-data_ov098_0213c878 kind:bss addr:0x0213c878
+sBlockSStates kind:bss addr:0x0213c878
 gHoudaiModelFile kind:bss addr:0x0213c8e8
 @445 kind:bss addr:0x0213c8f0
 sCnnStates kind:bss addr:0x0213c8fc

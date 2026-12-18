@@ -60,14 +60,14 @@ enum daObjBkKillerdai_c_AssetId {
 /* This TU's statics, in the order the retail initializer (0x02127a10)
  * builds them: the bill's face and body models (d_a_klr.cpp reads both
  * through externs), then the launcher model and mesh. */
-ModelFile data_ov079_021282f0(ASSET_KILLER_FACE_BMD);
-ModelFile data_ov079_02128300(ASSET_KILLER_BODY_BMD);
+ModelFile gKillerFaceModelFile(ASSET_KILLER_FACE_BMD);
+ModelFile gKillerBodyModelFile(ASSET_KILLER_BODY_BMD);
 ModelFile gBkKillerDaiModelFile(ASSET_BK_KILLER_DAI_BMD);
 ClsnFile gBkKillerDaiCollisionFile(ASSET_BK_KILLER_DAI_KCL);
 
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with one
  * entry, then the default entries. */
-CLPS_Block data_ov079_02127e7c = {
+CLPS_Block sBkKillerDaiClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -80,10 +80,10 @@ struct BkKillerFiles {
     SharedFilePtr *collision;
     CLPS_Block *clps;
 };
-BkKillerFiles data_ov079_02127f64 = {
+BkKillerFiles sBkKillerDaiFiles = {
     &gBkKillerDaiModelFile,
     &gBkKillerDaiCollisionFile,
-    &data_ov079_02127e7c,
+    &sBkKillerDaiClpsBlock,
 };
 
 extern s8 gCurrentSublevel;
@@ -124,10 +124,10 @@ void daObjBkKillerdai_c::OnHitByMegaChar(daPly_c &player) {
 s32 daObjBkKillerdai_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov079_02127f64.model->Release();
-    data_ov079_02127f64.collision->Release();
-    data_ov079_02128300.Release();
-    data_ov079_021282f0.Release();
+    sBkKillerDaiFiles.model->Release();
+    sBkKillerDaiFiles.collision->Release();
+    gKillerBodyModelFile.Release();
+    gKillerFaceModelFile.Release();
     return 1;
 }
 
@@ -167,14 +167,14 @@ s32 daObjBkKillerdai_c::InitResources() {
     void *file;
     s8 course;
 
-    dExtSimpleModel_c::LoadFile(data_ov079_02128300);
-    dExtSimpleModel_c::LoadFile(data_ov079_021282f0);
-    file = dExtSimpleModel_c::LoadFile(*data_ov079_02127f64.model);
+    dExtSimpleModel_c::LoadFile(gKillerBodyModelFile);
+    dExtSimpleModel_c::LoadFile(gKillerFaceModelFile);
+    file = dExtSimpleModel_c::LoadFile(*sBkKillerDaiFiles.model);
     mModel.SetFile((BMD_File *)file, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    file = dBgW_Kc::LoadFile(*data_ov079_02127f64.collision);
-    mMeshCollider.SetFile((KCL_File *)(file), mClsnMat, 0x199, mAngle.y, *data_ov079_02127f64.clps);
+    file = dBgW_Kc::LoadFile(*sBkKillerDaiFiles.collision);
+    mMeshCollider.SetFile((KCL_File *)(file), mClsnMat, 0x199, mAngle.y, *sBkKillerDaiFiles.clps);
 
     mSpawnedUniqueID = 0;
 

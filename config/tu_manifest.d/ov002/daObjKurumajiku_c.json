@@ -143,7 +143,7 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov002_0210ddd0",
+      "symbol": "sKurumajikuCartMountOffsets",
       "address": "0x0210ddd0",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -615,7 +615,7 @@
       "source": "0x02101040",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210ddd0",
+      "symbol": "sKurumajikuCartMountOffsets",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210ddd0"
@@ -645,7 +645,7 @@
       "source": "0x0210104c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210ddd0",
+      "symbol": "sKurumajikuCartMountOffsets",
       "addend": 12,
       "target_module": "ov002",
       "target_address": "0x0210dddc"
@@ -665,7 +665,7 @@
       "source": "0x02101054",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210ddd0",
+      "symbol": "sKurumajikuCartMountOffsets",
       "addend": 24,
       "target_module": "ov002",
       "target_address": "0x0210dde8"
@@ -685,7 +685,7 @@
       "source": "0x0210105c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210ddd0",
+      "symbol": "sKurumajikuCartMountOffsets",
       "addend": 36,
       "target_module": "ov002",
       "target_address": "0x0210ddf4"

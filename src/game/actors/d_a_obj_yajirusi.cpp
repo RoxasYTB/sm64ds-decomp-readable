@@ -64,7 +64,7 @@ extern "C" void Matrix4x3_FromRotationY(void *mtx, int angle);
 void func_02012694(unsigned int id, const Vector3 *pos);
 
 /* The model, KCL and CLPS for each of the two variants. */
-extern "C" ArrowSignAssets data_ov098_0213c380[];
+extern "C" ArrowSignAssets sYajirusiAssets[];
 extern CLPS_Block data_ov002_0210d914;
 extern CLPS_Block data_ov002_0210d734;
 
@@ -94,7 +94,7 @@ int daObjYajirusi_c::InitResources() {
     }
 
     u32 modelIndex = mVariant;
-    BMD_File *model = dExtSimpleModel_c::LoadFile(*data_ov098_0213c380[modelIndex].modelFile);
+    BMD_File *model = dExtSimpleModel_c::LoadFile(*sYajirusiAssets[modelIndex].modelFile);
     mModel.dExtModel_c::SetFile(model, 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelPosAndRotY();
@@ -102,9 +102,9 @@ int daObjYajirusi_c::InitResources() {
     UpdateShadowMatrix();
 
     u32 collisionIndex = mVariant;
-    KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov098_0213c380[collisionIndex].clsnFile);
+    KCL_File *kcl = dBgW_Kc::LoadFile(*sYajirusiAssets[collisionIndex].clsnFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y,
-                          *data_ov098_0213c380[collisionIndex].clps);
+                          *sYajirusiAssets[collisionIndex].clps);
     return 1;
 }
 
@@ -129,8 +129,8 @@ int daObjYajirusi_c::Render() {
 int daObjYajirusi_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov098_0213c380[mVariant].modelFile->Release();
-    data_ov098_0213c380[mVariant].clsnFile->Release();
+    sYajirusiAssets[mVariant].modelFile->Release();
+    sYajirusiAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
@@ -203,11 +203,19 @@ void daObjYajirusi_c::UpdateShadowMatrix() {
  * operator delete. */
 
 /* Construction order follows the two models, then the two collision files. */
-ModelFile gYajirusiLModelFile(0x0497);
-ModelFile gYajirusiRModelFile(0x0499);
-ClsnFile gYajirusiLCollisionFile(0x0498);
-ClsnFile gYajirusiRCollisionFile(0x049a);
-ArrowSignAssets data_ov098_0213c380[2] = {
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjYajirusi_c_AssetId {
+    ASSET_YAJIRUSI_L_BMD = 0x0497,
+    ASSET_YAJIRUSI_L_KCL = 0x0498,
+    ASSET_YAJIRUSI_R_BMD = 0x0499,
+    ASSET_YAJIRUSI_R_KCL = 0x049a
+};
+
+ModelFile gYajirusiLModelFile(ASSET_YAJIRUSI_L_BMD);
+ModelFile gYajirusiRModelFile(ASSET_YAJIRUSI_R_BMD);
+ClsnFile gYajirusiLCollisionFile(ASSET_YAJIRUSI_L_KCL);
+ClsnFile gYajirusiRCollisionFile(ASSET_YAJIRUSI_R_KCL);
+ArrowSignAssets sYajirusiAssets[2] = {
     {&gYajirusiLModelFile, &gYajirusiLCollisionFile, &data_ov002_0210d914},
     {&gYajirusiRModelFile, &gYajirusiRCollisionFile, &data_ov002_0210d734},
 };

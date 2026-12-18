@@ -541,7 +541,7 @@
       "source": "0x0213c32c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c724",
+      "symbol": "sWbmStateDropPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c724"
@@ -551,7 +551,7 @@
       "source": "0x0213c330",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c72c",
+      "symbol": "sWbmStateFallPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c72c"
@@ -561,7 +561,7 @@
       "source": "0x0213c334",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c71c",
+      "symbol": "sWbmStateBouncePmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c71c"

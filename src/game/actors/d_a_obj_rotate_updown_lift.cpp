@@ -7,7 +7,7 @@
  * a 12-byte point) is rotated by mAngle.y and added to the spawn position.
  * Variant 0 is the default path, variant 1 when gCurrentSublevel (the level
  * id) is 7, variant 2 when the actor is HS_UPDOWN_LIFT. The step along
- * the path is data_ov091_021344e8[variant] (0x5000 for all three).
+ * the path is sRotateUpdownLiftStepLengths[variant] (0x5000 for all three).
  *
  * param1 0xffff is not a riding lift. InitResources spawns one of those
  * at node 2, at the path's first point plus the Y of node 5.
@@ -26,7 +26,7 @@
  * location.
  *
  * leftovers (member spellings measured and rejected on size):
- * - func_ov091_02131160: a Matrix4x3 * local for mShadowMat is +4
+ * - UpdateShadowAndClip: a Matrix4x3 * local for mShadowMat is +4
  *   (0x1e0 -> 0x1e4); the translation row is stored through `this`.
  * - Behavior: one this+0x3a2 halfword for the arrived pitch is
  *   -0xc (0x488 -> 0x47c); &mPitchBase is a pool add of 0x3a2 and the
@@ -85,7 +85,7 @@ struct UpdownClpsSlot {
 };
 
 extern UpdownPath sUpdownPaths[3];
-extern const s32 data_ov091_021344e8[3] = {
+extern const s32 sRotateUpdownLiftStepLengths[3] = {
     0x5000,
     0x5000,
     0x5000,
@@ -93,10 +93,10 @@ extern const s32 data_ov091_021344e8[3] = {
 /* Per-variant word triples copied onto the stack. The shadow-width
    triple lives in its own file: it sits between this class's typeinfo
    and its name. */
-VariantWords data_ov091_02134ba0 = {{0x200000, 0x200000, 0x500000}};
-VariantWords data_ov091_02134bac = {{0x3c000, 0x3c000, 0x78000}};
-VariantWords data_ov091_02134bb8 = {{0x32000, 0x32000, 0x78000}};
-extern VariantWords data_ov091_02134bd0;
+VariantWords sRotateUpdownLiftClipHeights = {{0x200000, 0x200000, 0x500000}};
+VariantWords sRotateUpdownLiftShadowBaseY = {{0x3c000, 0x3c000, 0x78000}};
+VariantWords sRotateUpdownLiftShadowSizeZ = {{0x32000, 0x32000, 0x78000}};
+extern VariantWords sRotateUpdownLiftShadowSizeX;
 extern UpdownFileSlot data_ov091_02134c34[];
 extern UpdownClpsSlot data_ov091_02134c38[];
 
@@ -116,7 +116,7 @@ extern ClsnFile gHsUpdownLiftCollisionFile;
 extern CLPS_Block data_ov002_0210d834;
 extern CLPS_Block data_ov008_02111244;
 
-UpdownFileRow data_ov091_02134c30[3] = {
+UpdownFileRow sRotateUpdownLiftFiles[3] = {
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &data_ov002_0210d834},
     {&gObjUpdnliftModelFile, &gObjUpdnliftCollisionFile, &data_ov002_0210d834},
     {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &data_ov008_02111244},
@@ -236,14 +236,14 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
 // 0x02131160 (0x1e0)
 /* Aim the cuboid shadow and the clip volume. Called every frame except
    for HS_UPDOWN_LIFT. */
-void daObjRotateUpdownLift_c::func_ov091_02131160() {
+void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
     /* Holding mShadowMat in a Matrix4x3 * local steals r4 from `this` and
        the function grows. The three translation words are stored from
        `this`, not from that pointer. */
-    VariantWords shadowBaseY = data_ov091_02134bac;
-    VariantWords shadowSizeX = data_ov091_02134bd0;
-    VariantWords shadowSizeZ = data_ov091_02134bb8;
-    VariantWords clipCap = data_ov091_02134ba0;
+    VariantWords shadowBaseY = sRotateUpdownLiftShadowBaseY;
+    VariantWords shadowSizeX = sRotateUpdownLiftShadowSizeX;
+    VariantWords shadowSizeZ = sRotateUpdownLiftShadowSizeZ;
+    VariantWords clipCap = sRotateUpdownLiftClipHeights;
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
@@ -281,7 +281,7 @@ void daObjRotateUpdownLift_c::func_ov091_02131160() {
 
 // 0x02131340 (0x48)
 /* Write the model matrix: full rotation, translation at 1/8 of position. */
-void daObjRotateUpdownLift_c::func_ov091_02131340()
+void daObjRotateUpdownLift_c::WriteModelMatrix()
 {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -296,7 +296,7 @@ int daObjRotateUpdownLift_c::CleanupResources()
         return 1;
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov091_02134c30[mVariant].file->Release();
+    sRotateUpdownLiftFiles[mVariant].file->Release();
     data_ov091_02134c34[mVariant].file->Release();
     return 1;
 }
@@ -400,7 +400,7 @@ int daObjRotateUpdownLift_c::Behavior()
         mGroundY = ground.clsnY;
 
     arrived = 0;
-    stepLen = data_ov091_021344e8[mVariant];
+    stepLen = sRotateUpdownLiftStepLengths[mVariant];
     prevIndex = mWaypointIndex - 1;
     if (prevIndex < 0)
         prevIndex = 9;
@@ -437,13 +437,13 @@ int daObjRotateUpdownLift_c::Behavior()
             mPitchStep = 0;
     }
 
-    func_ov091_02131340();
+    WriteModelMatrix();
 
     {
         int isHs = actorID;
         isHs = (isHs == 0x1e);
         if (isHs == 0) {
-            func_ov091_02131160();
+            UpdateShadowAndClip();
             mMeshCollider.SetClipRadius(0x150000);
             mMeshCollider.SetClipOffsetY(0x1000);
             if (IsClsnInRange(0x150000, 0x1000) != 0)
@@ -503,10 +503,10 @@ int daObjRotateUpdownLift_c::InitResources()
     mPos.z = placed.z;
 
     variant = mVariant;
-    bmd = dExtSimpleModel_c::LoadFile(*data_ov091_02134c30[variant].file);
+    bmd = dExtSimpleModel_c::LoadFile(*sRotateUpdownLiftFiles[variant].file);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    func_ov091_02131340();
+    WriteModelMatrix();
     UpdateClsnPosAndRot();
 
     variant = mVariant;
@@ -548,7 +548,7 @@ daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_UPDOWN_LIFT() {
 /* The four resource handles (model files 0x493/0x61f, collision files
  * 0x494/0x620), in the retail initializer's construction order: mwcc emits
  * __sinit_d_a_obj_rotate_updown_lift.cpp from these definitions. No
- * function uses them directly; the UpdownFileRow table data_ov091_02134c30
+ * function uses them directly; the UpdownFileRow table sRotateUpdownLiftFiles
  * points at them. */
 ModelFile gObjUpdnliftModelFile(ASSET_OBJ_UPDNLIFT_BMD);
 ClsnFile gObjUpdnliftCollisionFile(ASSET_OBJ_UPDNLIFT_KCL);

@@ -14,7 +14,7 @@
  * daObjKm1_Kurumajiku_c, KM1_KURUMAJIKU registry). Retail does not
  * store that spelling.
  *
- * data_ov043_02112344 sits between this class's typeinfo and its name.
+ * sKm1KurumajikuResources sits between this class's typeinfo and its name.
  * g_profile_KM1_KURUMAJIKU follows the name and precedes the vtable.
  */
 
@@ -28,7 +28,7 @@ enum d_a_obj_km1_kurumajiku_AssetId {
 #include "SpawnInfo.h"
 #include "SharedFilePtr.h"
 
-extern daObjKurumajiku_c::Resources data_ov043_02112344;
+extern daObjKurumajiku_c::Resources sKm1KurumajikuResources;
 
 /* The axle's floor entry; retail's slot is 0x14 bytes. */
 extern CLPS_Block data_ov043_02111bc0;
@@ -51,19 +51,19 @@ extern "C" SpawnInfo<daObjKm1_Kurumajiku_c> g_profile_KM1_KURUMAJIKU = {
     0};
 
 s32 daObjKm1_Kurumajiku_c::InitResources() {
-    return InitResourcesFrom(&data_ov043_02112344, kCartActorId);
+    return InitResourcesFrom(&sKm1KurumajikuResources, kCartActorId);
 }
 
 s32 daObjKm1_Kurumajiku_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov043_02112344);
+    return CleanupResourcesFrom(&sKm1KurumajikuResources);
 }
 
-/* The axle's model and collision file handles; data_ov043_02112344.model
+/* The axle's model and collision file handles; sKm1KurumajikuResources.model
  * and .kcl point at them. */
 ModelFile gKm1KurumajikuModelFile(ASSET_KM1_KURUMAJIKU_BMD);
 ClsnFile gKm1KurumajikuCollisionFile(ASSET_KM1_KURUMAJIKU_KCL);
 
-daObjKurumajiku_c::Resources data_ov043_02112344 = {
+daObjKurumajiku_c::Resources sKm1KurumajikuResources = {
     &gKm1KurumajikuModelFile,
     &gKm1KurumajikuCollisionFile,
     &data_ov043_02111bc0,

@@ -66,13 +66,13 @@ enum {
 
 extern signed char gCurrentSublevel;
 
-/* data_ov095_02136f80 is the per-segment scale, 0x1000 + i * 0x745:
+/* sFlamethrowerSegmentScales is the per-segment scale, 0x1000 + i * 0x745:
  * collision radius and height are that times 0x14 and 0x28, and the
- * particle call takes it too. data_ov095_02136fb0 is the local-Z
+ * particle call takes it too. sFlamethrowerSegmentOffsetsZ is the local-Z
  * placement, fx12, 0x28000 + i * 0x122c8, rotated by mTransform and
  * added to the previous
  * segment. */
-extern const s16 data_ov095_02136f80[12] = {
+extern const s16 sFlamethrowerSegmentScales[12] = {
     0x1000, 0x1745, 0x1e8a, 0x25cf, 0x2d14, 0x3459, 0x3b9e, 0x42e3, 0x4a28, 0x516d, 0x58b2, 0x5ff7,
 };
 
@@ -80,7 +80,7 @@ extern const s16 data_ov095_02136f98[12] = {
     0x0e61, 0x14ea, 0x1b73, 0x21fc, 0x2885, 0x2f0e, 0x3597, 0x3c20, 0x42a9, 0x4932, 0x4fbb, 0x5644,
 };
 
-extern const s32 data_ov095_02136fb0[12] = {
+extern const s32 sFlamethrowerSegmentOffsetsZ[12] = {
     0x28000, 0x3a2c8, 0x4c590, 0x5e858, 0x70b20, 0x82de8,
     0x950b0, 0xa7378, 0xb9640, 0xcb908, 0xddbd0, 0xefe98,
 };
@@ -113,7 +113,7 @@ int daObjFlamethrower_c::InitResources() {
         dst.x = 0;
         dst.y = 0;
         dst.z = 0;
-        offset.z = data_ov095_02136fb0[i];
+        offset.z = sFlamethrowerSegmentOffsetsZ[i];
         MTX_MultVec43(&offset, &mTransform, &dst);
         if (im1 < 0) {
             Vec3_Add(&firstPos, &mPos, &dst);
@@ -123,7 +123,7 @@ int daObjFlamethrower_c::InitResources() {
             mFlamePositions[i] = nextPos;
         }
         {
-            short segmentSize = data_ov095_02136f80[i];
+            short segmentSize = sFlamethrowerSegmentScales[i];
             mColliders[i].Init(mFlamePositions[i], segmentSize * kRadiusMul,
                                segmentSize * kHeightMul, kClsnFlags, 0);
         }
@@ -206,7 +206,7 @@ int daObjFlamethrower_c::Behavior() {
                 dst.x = 0;
                 dst.y = 0;
                 dst.z = 0;
-                in.z = data_ov095_02136fb0[i];
+                in.z = sFlamethrowerSegmentOffsetsZ[i];
                 MTX_MultVec43(&in, &mTransform, &dst);
                 if (im1 < 0) {
                     Vec3_Add(&firstPos, &mPos, &dst);
@@ -236,12 +236,12 @@ int daObjFlamethrower_c::Behavior() {
             part = mFlamePositions[i];
             part.y += kParticleLift;
             if ((param1 & 0xff) != kAltParam) {
-                ang = data_ov095_02136f80[i];
+                ang = sFlamethrowerSegmentScales[i];
                 Particle::System::NewFlamethrowerBlueA(part.x, part.y, part.z, ang, 0);
                 Particle::System::NewFlamethrowerBlueB(part.x, part.y, part.z, ang,
                                                        data_ov095_02136f98[i]);
             } else {
-                ang = data_ov095_02136f80[i];
+                ang = sFlamethrowerSegmentScales[i];
                 Particle::System::NewFlamethrowerRedA(part.x, part.y, part.z, ang, 0);
                 Particle::System::NewFlamethrowerRedB(part.x, part.y, part.z, ang,
                                                       data_ov095_02136f98[i]);

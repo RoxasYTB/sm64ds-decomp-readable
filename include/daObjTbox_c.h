@@ -15,7 +15,7 @@
  *
  * The state ownership is ROM-backed rather than inferred from adjacency. The
  * overlay initializer at 0x0211b65c copies six PMF constants into the table at
- * data_ov064_0211c98c in the exact pairs documented below. SetState indexes a
+ * sTboxStates in the exact pairs documented below. SetState indexes a
  * pair and invokes its first PMF; Behavior invokes the second. Descriptive
  * original names are absent, so the evidenced indices are retained.
  *

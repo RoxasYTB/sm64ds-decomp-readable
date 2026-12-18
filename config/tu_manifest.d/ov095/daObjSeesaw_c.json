@@ -177,7 +177,7 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_ov095_02136f58",
+      "symbol": "sSeesawWeightScales",
       "address": "0x02136f58",
       "size": "0x10",
       "binding": "STB_GLOBAL",

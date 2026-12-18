@@ -10,7 +10,7 @@
     "HISTORY: contiguous linker run: 0x2121f90..0x2122730, 16 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daObjEwbIce_c",
     "module sinit corroboration: 2 sinit(s) / 2 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "CLASSINIT TAIL FOLD (2026-10-10): the run 0x02122730..0x02122874 (func_ov073_02122730 0xa0, func_ov073_021227d0 0x14, daObjEwbIce_c_classInit_EWB_ICE_C/B/A 0x30 each) abuts this TU's old .text end (0x02122730) with no gap and is now inside it; it runs to the end of ov073 .text (0x02122874, where .init begins). Membership: the three factories allocate sizeof(daObjEwbIce_c) (0x33c), run dBgActor_c's base constructor and store _ZTV13daObjEwbIce_c (EWB_ICE_C/B/A registry profiles; InitResources dispatches on actor ids 0xac/0xab/0xaa). func_ov073_021227d0 is the mMeshCollider callback whose address only daObjEwbIce_c::InitResources takes; func_ov073_02122730 is referenced only by that callback, compares mState with this TU's initial state record data_ov073_021234b0, reads mSpawnIndex/mVariant and switches state through this TU's func_ov073_021223a4 to the records 021234c0/021234d0. Appended after InitResources (this TU emits .text in source order under #pragma defer_codegen off)."
+    "CLASSINIT TAIL FOLD (2026-10-10): the run 0x02122730..0x02122874 (func_ov073_02122730 0xa0, func_ov073_021227d0 0x14, daObjEwbIce_c_classInit_EWB_ICE_C/B/A 0x30 each) abuts this TU's old .text end (0x02122730) with no gap and is now inside it; it runs to the end of ov073 .text (0x02122874, where .init begins). Membership: the three factories allocate sizeof(daObjEwbIce_c) (0x33c), run dBgActor_c's base constructor and store _ZTV13daObjEwbIce_c (EWB_ICE_C/B/A registry profiles; InitResources dispatches on actor ids 0xac/0xab/0xaa). func_ov073_021227d0 is the mMeshCollider callback whose address only daObjEwbIce_c::InitResources takes; func_ov073_02122730 is referenced only by that callback, compares mState with this TU's initial state record sEwbIceReportState, reads mSpawnIndex/mVariant and switches state through this TU's func_ov073_021223a4 to the records 021234c0/021234d0. Appended after InitResources (this TU emits .text in source order under #pragma defer_codegen off)."
   ],
   "sections": [
     {
@@ -208,56 +208,56 @@
   ],
   "data": [
     {
-      "symbol": "data_ov073_0212310c",
+      "symbol": "sEwbIceStateSinkUpdatePmf",
       "address": "0x0212310c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateSink_Update; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_02123114",
+      "symbol": "sEwbIceStateArenaEnterPmf",
       "address": "0x02123114",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateArena_Enter; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_0212311c",
+      "symbol": "sEwbIceStateSinkEnterPmf",
       "address": "0x0212311c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateSink_Enter; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_02123124",
+      "symbol": "sEwbIceStateArenaUpdatePmf",
       "address": "0x02123124",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateArena_Update; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_0212312c",
+      "symbol": "sEwbIceStateReportUpdatePmf",
       "address": "0x0212312c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateReport_Update; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_02123134",
+      "symbol": "sEwbIceStateReportEnterPmf",
       "address": "0x02123134",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateReport_Enter; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_0212313c",
+      "symbol": "sEwbIceStateSettledUpdatePmf",
       "address": "0x0212313c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for StateSettled_Update; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov073_02123144",
+      "symbol": "sEwbIceStateSettledEnterPmf",
       "address": "0x02123144",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -350,28 +350,28 @@
       "evidence": "compiler-generated destructor-registration node for the 0x5e7 model handle"
     },
     {
-      "symbol": "data_ov073_021234a0",
+      "symbol": "sEwbIceSettledState",
       "address": "0x021234a0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x02123144 and 0x0212313c into it"
     },
     {
-      "symbol": "data_ov073_021234b0",
+      "symbol": "sEwbIceReportState",
       "address": "0x021234b0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x02123134 and 0x0212312c into it"
     },
     {
-      "symbol": "data_ov073_021234c0",
+      "symbol": "sEwbIceSinkState",
       "address": "0x021234c0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, update} state record; the initializer copies the .data PMF literals at 0x0212311c and 0x0212310c into it"
     },
     {
-      "symbol": "data_ov073_021234d0",
+      "symbol": "sEwbIceArenaState",
       "address": "0x021234d0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -442,49 +442,49 @@
       "evidence": "compiler-local collision registration node is a configured initializer relocation destination at 0x02123464"
     },
     {
-      "symbol": "data_ov073_0212310c",
+      "symbol": "sEwbIceStateSinkUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateSink_Update member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_02123114",
+      "symbol": "sEwbIceStateArenaEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateArena_Enter member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_0212311c",
+      "symbol": "sEwbIceStateSinkEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateSink_Enter member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_02123124",
+      "symbol": "sEwbIceStateArenaUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateArena_Update member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_0212312c",
+      "symbol": "sEwbIceStateReportUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateReport_Update member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_02123134",
+      "symbol": "sEwbIceStateReportEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateReport_Enter member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_0212313c",
+      "symbol": "sEwbIceStateSettledUpdatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateSettled_Update member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
-      "symbol": "data_ov073_02123144",
+      "symbol": "sEwbIceStateSettledEnterPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the StateSettled_Enter member-pointer constant local; the configured symbol is the global relocation destination"
@@ -493,43 +493,43 @@
   "defined_symbol_renames": [
     {
       "from": "@944",
-      "to": "data_ov073_0212310c",
-      "evidence": "compiler temp for the StateSink_Update member pointer; retail names that .data constant data_ov073_0212310c Re-keyed from @981 to @944 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateSinkUpdatePmf",
+      "evidence": "compiler temp for the StateSink_Update member pointer; retail names that .data constant sEwbIceStateSinkUpdatePmf Re-keyed from @981 to @944 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@946",
-      "to": "data_ov073_02123114",
-      "evidence": "compiler temp for the StateArena_Enter member pointer; retail names that .data constant data_ov073_02123114 Re-keyed from @983 to @946 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateArenaEnterPmf",
+      "evidence": "compiler temp for the StateArena_Enter member pointer; retail names that .data constant sEwbIceStateArenaEnterPmf Re-keyed from @983 to @946 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@942",
-      "to": "data_ov073_0212311c",
-      "evidence": "compiler temp for the StateSink_Enter member pointer; retail names that .data constant data_ov073_0212311c Re-keyed from @979 to @942 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateSinkEnterPmf",
+      "evidence": "compiler temp for the StateSink_Enter member pointer; retail names that .data constant sEwbIceStateSinkEnterPmf Re-keyed from @979 to @942 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@948",
-      "to": "data_ov073_02123124",
-      "evidence": "compiler temp for the StateArena_Update member pointer; retail names that .data constant data_ov073_02123124 Re-keyed from @985 to @948 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateArenaUpdatePmf",
+      "evidence": "compiler temp for the StateArena_Update member pointer; retail names that .data constant sEwbIceStateArenaUpdatePmf Re-keyed from @985 to @948 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@940",
-      "to": "data_ov073_0212312c",
-      "evidence": "compiler temp for the StateReport_Update member pointer; retail names that .data constant data_ov073_0212312c Re-keyed from @977 to @940 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateReportUpdatePmf",
+      "evidence": "compiler temp for the StateReport_Update member pointer; retail names that .data constant sEwbIceStateReportUpdatePmf Re-keyed from @977 to @940 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@938",
-      "to": "data_ov073_02123134",
-      "evidence": "compiler temp for the StateReport_Enter member pointer; retail names that .data constant data_ov073_02123134 Re-keyed from @975 to @938 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateReportEnterPmf",
+      "evidence": "compiler temp for the StateReport_Enter member pointer; retail names that .data constant sEwbIceStateReportEnterPmf Re-keyed from @975 to @938 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@952",
-      "to": "data_ov073_0212313c",
-      "evidence": "compiler temp for the StateSettled_Update member pointer; retail names that .data constant data_ov073_0212313c Re-keyed from @989 to @952 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateSettledUpdatePmf",
+      "evidence": "compiler temp for the StateSettled_Update member pointer; retail names that .data constant sEwbIceStateSettledUpdatePmf Re-keyed from @989 to @952 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@950",
-      "to": "data_ov073_02123144",
-      "evidence": "compiler temp for the StateSettled_Enter member pointer; retail names that .data constant data_ov073_02123144 Re-keyed from @987 to @950 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEwbIceStateSettledEnterPmf",
+      "evidence": "compiler temp for the StateSettled_Enter member pointer; retail names that .data constant sEwbIceStateSettledEnterPmf Re-keyed from @987 to @950 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@931",
@@ -828,7 +828,7 @@
       "source": "0x02122f04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234b0",
+      "symbol": "sEwbIceReportState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234b0"
@@ -838,7 +838,7 @@
       "source": "0x02122f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_02123134",
+      "symbol": "sEwbIceStateReportEnterPmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x02123134"
@@ -848,7 +848,7 @@
       "source": "0x02122f0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_0212312c",
+      "symbol": "sEwbIceStateReportUpdatePmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x0212312c"
@@ -858,7 +858,7 @@
       "source": "0x02122f10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234c0",
+      "symbol": "sEwbIceSinkState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234c0"
@@ -868,7 +868,7 @@
       "source": "0x02122f14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_0212311c",
+      "symbol": "sEwbIceStateSinkEnterPmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x0212311c"
@@ -878,7 +878,7 @@
       "source": "0x02122f18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_0212310c",
+      "symbol": "sEwbIceStateSinkUpdatePmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x0212310c"
@@ -888,7 +888,7 @@
       "source": "0x02122f1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234d0",
+      "symbol": "sEwbIceArenaState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234d0"
@@ -898,7 +898,7 @@
       "source": "0x02122f20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_02123114",
+      "symbol": "sEwbIceStateArenaEnterPmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x02123114"
@@ -908,7 +908,7 @@
       "source": "0x02122f24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_02123124",
+      "symbol": "sEwbIceStateArenaUpdatePmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x02123124"
@@ -918,7 +918,7 @@
       "source": "0x02122f28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_021234a0",
+      "symbol": "sEwbIceSettledState",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x021234a0"
@@ -928,7 +928,7 @@
       "source": "0x02122f2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_02123144",
+      "symbol": "sEwbIceStateSettledEnterPmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x02123144"
@@ -938,7 +938,7 @@
       "source": "0x02122f30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov073_0212313c",
+      "symbol": "sEwbIceStateSettledUpdatePmf",
       "addend": 0,
       "target_module": "ov073",
       "target_address": "0x0212313c"

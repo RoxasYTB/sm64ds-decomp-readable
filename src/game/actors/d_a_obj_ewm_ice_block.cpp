@@ -31,7 +31,7 @@ struct EwmIceFileTable {
     SharedFilePtr *collision;
     CLPS_Block *clps;
 };
-extern EwmIceFileTable data_ov056_02113314; /* defined with the file handles */
+extern EwmIceFileTable sEwmIceBlockFiles; /* defined with the file handles */
 extern "C" {
 extern void hold_d_a_obj_ewm_ice_block(dBgW_KcMbg *self, void *kcl, const Matrix4x3 *mtx, int scale,
                                        short angle, void *clps);
@@ -44,8 +44,8 @@ daObjEwmIceBlock_c::~daObjEwmIceBlock_c() {}
 int daObjEwmIceBlock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov056_02113314.model->Release();
-    data_ov056_02113314.collision->Release();
+    sEwmIceBlockFiles.model->Release();
+    sEwmIceBlockFiles.collision->Release();
     return 1;
 }
 
@@ -128,11 +128,11 @@ int daObjEwmIceBlock_c::Behavior() {
 }
 
 int daObjEwmIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov056_02113314.model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sEwmIceBlockFiles.model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov056_02113314.collision), mClsnMat, 0x199,
-                          mAngle.y, *data_ov056_02113314.clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEwmIceBlockFiles.collision), mClsnMat, 0x199,
+                          mAngle.y, *sEwmIceBlockFiles.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mPath.FromID(param1 & 0xff);
     mPathDir = 1;
@@ -149,7 +149,7 @@ ClsnFile gEwmIceBrockCollisionFile(ASSET_EWM_ICE_BROCK_KCL); /* collision */
 
 extern CLPS_Block data_ov064_0211bbec;
 
-EwmIceFileTable data_ov056_02113314 = {
+EwmIceFileTable sEwmIceBlockFiles = {
     &gEwmIceBrockModelFile,
     &gEwmIceBrockCollisionFile,
     &data_ov064_0211bbec,

@@ -19,7 +19,7 @@
  *
  * What stays: g_profile_OBJ_KUMO lives outside this TU (S14).
  * What stays: inline destructor (out-of-line emits D0 before D1).
- * What stays: data_ov039_021118e0 is this TU's own load-count int, kept as a
+ * What stays: sKumoLoadCount is this TU's own load-count int, kept as a
  *   plain definition below; gOV039ObjKumoModelFile is the model handle the
  *   compiler constructs at load (file ID 1141), so it is a ModelFile
  *   object, not an extern array.
@@ -36,7 +36,7 @@ enum d_a_obj_kumo_AssetId { ASSET_OBJ_KUMO_BMD = 0x0475 };
 #include "math/MtxStack.h"
 
 extern ModelFile gOV039ObjKumoModelFile;
-extern int data_ov039_021118e0;
+extern int sKumoLoadCount;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -55,7 +55,7 @@ int daObjKumo_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gOV039ObjKumoModelFile);
     mModel.SetFile(f, 1, 2);
     UpdateModelMatrix();
-    data_ov039_021118e0++;
+    sKumoLoadCount++;
     return 1;
 }
 
@@ -121,7 +121,7 @@ void daObjKumo_c::UpdateModelMatrix() {
  * the handle here lets the compiler emit __sinit_d_a_obj_kumo.cpp: it
  * constructs the handle with file ID 1141 and registers its destructor,
  * exactly the two calls the retired handwritten sinit transcribed. */
-int data_ov039_021118e0;
+int sKumoLoadCount;
 ModelFile gOV039ObjKumoModelFile(ASSET_OBJ_KUMO_BMD);
 
 /* Trailing .bss the module reserves but no relocation names. MEASURED: the

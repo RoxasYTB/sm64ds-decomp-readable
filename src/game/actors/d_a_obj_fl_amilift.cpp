@@ -9,7 +9,7 @@
  * daObjFl_Amilift_c_classInit.
  *
  * STATES: mState indexes a three-entry table of pointers-to-member at
- * data_ov064_0211c750, filled by ov064's __sinit from the constants at
+ * sFlAmiliftStates, filled by ov064's __sinit from the constants at
  * 0x0211bc0c, 0x0211bc14 and 0x0211bc1c (the ROM words are, in order,
  * 0x02117c24, 0x02117bdc, 0x02117b8c):
  *
@@ -51,7 +51,7 @@ struct LiftState {
 struct BMD_File;
 struct KCL_File;
 
-CLPS_Block data_ov064_0211bb6c = {
+CLPS_Block sFlAmiliftClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -62,9 +62,9 @@ extern "C" {
 /* local extern: d_bg_w.cpp defines these and no header declares them. */
 }
 
-extern LiftState data_ov064_0211c750[];
-extern ModelFile data_ov064_0211c730;
-extern ClsnFile data_ov064_0211c728;
+extern LiftState sFlAmiliftStates[];
+extern ModelFile gFlAmiliftModelFile;
+extern ClsnFile gFlAmiliftCollisionFile;
 
 /* Emission order is ROM order. Do not reorder. */
 #pragma defer_codegen off
@@ -183,8 +183,8 @@ void daObjFl_Amilift_c::StateWait() {
 
 s32 daObjFl_Amilift_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov064_0211c730.Release();
-    data_ov064_0211c728.Release();
+    gFlAmiliftModelFile.Release();
+    gFlAmiliftCollisionFile.Release();
     return 1;
 }
 
@@ -199,7 +199,7 @@ s32 daObjFl_Amilift_c::Render() {
  * the model and collider update and restored afterwards. */
 s32 daObjFl_Amilift_c::Behavior() {
     int idx = mState;
-    (this->*data_ov064_0211c750[idx].pmf)();
+    (this->*sFlAmiliftStates[idx].pmf)();
     mStateFrames++;
     if (idx != mState) {
         mStateFrames = 0;
@@ -226,7 +226,7 @@ s32 daObjFl_Amilift_c::InitResources() {
     Vector3 nodeB;
     unsigned char b;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov064_0211c730);
+    bmd = dExtSimpleModel_c::LoadFile(gFlAmiliftModelFile);
     mModel.SetFile(bmd, 1, -1);
 
     b = (param1 >> 8) & 1;
@@ -240,8 +240,8 @@ s32 daObjFl_Amilift_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    kcl = dBgW_Kc::LoadFile(data_ov064_0211c728);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov064_0211bb6c);
+    kcl = dBgW_Kc::LoadFile(gFlAmiliftCollisionFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sFlAmiliftClpsBlock);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
@@ -274,13 +274,13 @@ s32 daObjFl_Amilift_c::InitResources() {
 
 /* The two file-scope resource handles, in retail initializer order: the
  * model file, then the collision file. */
-ModelFile data_ov064_0211c730(ASSET_FL_AMILIFT_BMD);
-ClsnFile data_ov064_0211c728(ASSET_FL_AMILIFT_KCL);
+ModelFile gFlAmiliftModelFile(ASSET_FL_AMILIFT_BMD);
+ClsnFile gFlAmiliftCollisionFile(ASSET_FL_AMILIFT_KCL);
 
 /* The three-entry state dispatch table: wait, forward, backward. mwcc cannot
  * link-time-initialize pointer-to-member records, so the initializer copies
  * the descriptor records in. */
-LiftState data_ov064_0211c750[3] = {
+LiftState sFlAmiliftStates[3] = {
     {&daObjFl_Amilift_c::StateWait},
     {(LiftStateFn)&daObjFl_Amilift_c::StateForward},
     {&daObjFl_Amilift_c::StateBackward},

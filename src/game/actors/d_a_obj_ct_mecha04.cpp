@@ -53,7 +53,7 @@ enum {
  * the row size. */
 extern BTA_File data_ov056_0211208c;
 extern BTA_File data_ov056_021120a4;
-BTA_File *data_ov065_0211d16c[2] = {
+BTA_File *sCtMecha04TextureAnimationFiles[2] = {
     &data_ov056_0211208c,
     &data_ov056_021120a4,
 };
@@ -61,7 +61,7 @@ extern SharedFilePtr *data_ov065_0211d194[][3];
 extern SharedFilePtr *data_ov065_0211d198[][3];
 extern CLPS_Block *data_ov065_0211d19c[][3];
 extern u8 data_0209f2c0;
-extern const int data_ov065_0211c0b8[4] = {
+extern const int sCtMecha04BeltSpeeds[4] = {
     0x1000,
     0x2000,
     0x0,
@@ -121,8 +121,8 @@ int daObjCtMecha04_c::InitResources() {
     void *modelFile;
     void *collisionFile;
 
-    animationFiles[0] = data_ov065_0211d16c[0];
-    animationFiles[1] = data_ov065_0211d16c[1];
+    animationFiles[0] = sCtMecha04TextureAnimationFiles[0];
+    animationFiles[1] = sCtMecha04TextureAnimationFiles[1];
 
     if (actorID != ACTOR_CT_MECHA04L) {
         if (actorID == ACTOR_CT_MECHA04S)
@@ -153,7 +153,7 @@ int daObjCtMecha04_c::InitResources() {
 
     mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
 
-    mTargetBeltSpeed = data_ov065_0211c0b8[data_0209f2c0];
+    mTargetBeltSpeed = sCtMecha04BeltSpeeds[data_0209f2c0];
     mBeltSpeed = mTargetBeltSpeed;
     mTextureTransformer.speed = mBeltSpeed;
 
@@ -199,7 +199,7 @@ int daObjCtMecha04_c::Behavior() {
                     }
                 }
             } else {
-                mBeltSpeed = data_ov065_0211c0b8[data_0209f2c0];
+                mBeltSpeed = sCtMecha04BeltSpeeds[data_0209f2c0];
             }
 
             mTextureTransformer.speed = mBeltSpeed;

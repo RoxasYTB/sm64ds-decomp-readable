@@ -66,7 +66,7 @@ typedef char SimpleBgAssets_size_must_be_0xc[sizeof(SimpleBgAssets) == 0xc ? 1 :
 
 /* The model, KCL and CLPS for each variant. Retail order: KI_IWA,
  * KI_HASIRA_DAI, BK_TOWER, DOKAN, MC_DODAI, MC_HAZAD. */
-extern SimpleBgAssets data_ov102_0214e188[6];
+extern SimpleBgAssets sSimpleBgAssets[6];
 
 /* CLPS blocks the rows above name: shared course data, duplicated at the same
  * address in every overlay that uses the object, so these bind cross-module. */
@@ -104,8 +104,8 @@ daObjSimpleBg_c::~daObjSimpleBg_c() {}
 int daObjSimpleBg_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov102_0214e188[mVariant].modelFile->Release();
-    data_ov102_0214e188[mVariant].clsnFile->Release();
+    sSimpleBgAssets[mVariant].modelFile->Release();
+    sSimpleBgAssets[mVariant].clsnFile->Release();
     return 1;
 }
 
@@ -171,17 +171,17 @@ int daObjSimpleBg_c::InitResources() {
     }
 
     idx = mVariant;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov102_0214e188[idx].modelFile), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sSimpleBgAssets[idx].modelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     idx = mVariant;
     if (idx == 0 || idx == 2) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov102_0214e188[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov102_0214e188[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleBgAssets[idx].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sSimpleBgAssets[idx].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov102_0214e188[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *data_ov102_0214e188[idx].clps);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleBgAssets[idx].clsnFile);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleBgAssets[idx].clps);
     }
 
     if (IsBkTower(this) && gCurrentSublevel == 7) {
@@ -234,7 +234,7 @@ ClsnFile gMcHazadCollisionFile(ASSET_MC_HAZAD_KCL);
 /* Per-variant asset rows, in registry order. The interior labels
    data_ov102_0214e18c/0214e190 name the first row's collision and CLPS
    words. */
-SimpleBgAssets data_ov102_0214e188[6] = {
+SimpleBgAssets sSimpleBgAssets[6] = {
     {&gKiIwaModelFile, &gKiIwaCollisionFile, &data_ov009_02113ccc},
     {&gKiHasiraDaiModelFile, &gKiHasiraDaiCollisionFile, &data_ov009_02113cec},
     {&gBkTowerModelFile, &gBkTowerCollisionFile, &data_ov009_021136f4},

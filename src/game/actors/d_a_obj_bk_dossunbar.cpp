@@ -48,25 +48,25 @@ static inline int IsBigBar(dActor_c *actor) {
     return actor->actorID == kMovingBarBigActorId;
 }
 
-extern StateEntry data_ov015_021149ec[7];
-extern StateEntry data_ov015_02114a24[7];
-extern StateEntry data_ov015_02114500;
-extern StateEntry data_ov015_021144f0;
-extern StateEntry data_ov015_021144e0;
-extern StateEntry data_ov015_021144d0;
-extern StateEntry data_ov015_02114508;
-extern StateEntry data_ov015_021144d8;
-extern StateEntry data_ov015_021144e8;
-extern StateEntry data_ov015_021144b0;
-extern StateEntry data_ov015_021144f8;
-extern StateEntry data_ov015_021144c8;
-extern StateEntry data_ov015_021144c0;
-extern StateEntry data_ov015_021144a8;
-extern StateEntry data_ov015_021144b8;
-extern StateEntry data_ov015_021144a0;
+extern StateEntry sBkDossunbarExecuteStates[7];
+extern StateEntry sBkDossunbarEnterStates[7];
+extern StateEntry sBkDossunbarExecuteWaitOutPmf;
+extern StateEntry sBkDossunbarExecuteEaseToMidPmf;
+extern StateEntry sBkDossunbarExecuteWaitMidPmf;
+extern StateEntry sBkDossunbarExecuteEaseHomePmf;
+extern StateEntry sBkDossunbarExecuteCoastHomePmf;
+extern StateEntry sBkDossunbarExecuteWaitHomePmf;
+extern StateEntry sBkDossunbarExecuteTravelOutPmf;
+extern StateEntry sBkDossunbarEnterWaitOutPmf;
+extern StateEntry sBkDossunbarEnterEaseToMidPmf;
+extern StateEntry sBkDossunbarEnterWaitMidPmf;
+extern StateEntry sBkDossunbarEnterEaseHomePmf;
+extern StateEntry sBkDossunbarEnterCoastHomePmf;
+extern StateEntry sBkDossunbarEnterWaitHomePmf;
+extern StateEntry sBkDossunbarEnterTravelOutPmf;
 
 /* Six pointers, two rows of {model, KCL, CLPS}. */
-extern SharedFilePtr *data_ov015_02114534[6];
+extern SharedFilePtr *sBkDossunbarFiles[6];
 
 /* local extern: arm9 math and MeshCollider helpers with no shared header. */
 extern "C" {
@@ -91,17 +91,17 @@ s32 daObjBk_Dossunbar_c::InitResources() {
 
     int j0 = mVariant * 0xc;
     void *modelFile =
-        dExtSimpleModel_c::LoadFile(**(SharedFilePtr **)((char *)&data_ov015_02114534 + j0));
+        dExtSimpleModel_c::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles + j0));
     mModel.SetFile((BMD_File *)modelFile, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     int j = mVariant * 0xc;
     KCL_File *kclFile =
-        dBgW_Kc::LoadFile(**(SharedFilePtr **)((char *)&data_ov015_02114534[1] + j));
+        dBgW_Kc::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + j));
     (&mMeshCollider)
         ->dBgW_KcMbg::SetFile((kclFile), *(&mClsnMat), 0x1000, mAngle.y,
-                              *(CLPS_Block *)(*(void **)((char *)&data_ov015_02114534[2] + j)));
+                              *(CLPS_Block *)(*(void **)((char *)&sBkDossunbarFiles[2] + j)));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
 
     Vector3 depthDir;
@@ -120,7 +120,7 @@ s32 daObjBk_Dossunbar_c::InitResources() {
 }
 
 s32 daObjBk_Dossunbar_c::Behavior() {
-    (this->*(data_ov015_021149ec[mState].handler))();
+    (this->*(sBkDossunbarExecuteStates[mState].handler))();
     UpdateModelPosAndRotY();
     if (IsClsnInRange(0, 0))
         UpdateClsnPosAndRot();
@@ -135,14 +135,14 @@ s32 daObjBk_Dossunbar_c::Render() {
 s32 daObjBk_Dossunbar_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    (*(SharedFilePtr **)((char *)&data_ov015_02114534 + mVariant * 0xc))->Release();
-    (*(SharedFilePtr **)((char *)&data_ov015_02114534[1] + mVariant * 0xc))->Release();
+    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles + mVariant * 0xc))->Release();
+    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + mVariant * 0xc))->Release();
     return 1;
 }
 
 /* Install mState and run that state's enter function. */
 void daObjBk_Dossunbar_c::ChangeState(int idx) {
-    (this->*(data_ov015_02114a24[idx].handler))();
+    (this->*(sBkDossunbarEnterStates[idx].handler))();
     mState = idx;
 }
 
@@ -275,23 +275,31 @@ void daObjBk_Dossunbar_c::Kill() {
 
 /* Preserve the small/model, small/collision, large/model, large/collision
  * construction order before initializing the two dispatch tables. */
-ModelFile gBkDossunbarSModelFile(0x058d);
-ClsnFile gBkDossunbarSCollisionFile(0x058e);
-ModelFile gBkDossunbarLModelFile(0x058b);
-ClsnFile gBkDossunbarLCollisionFile(0x058c);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjBk_Dossunbar_c_AssetId {
+    ASSET_BK_DOSSUNBAR_L_BMD = 0x058b,
+    ASSET_BK_DOSSUNBAR_L_KCL = 0x058c,
+    ASSET_BK_DOSSUNBAR_S_BMD = 0x058d,
+    ASSET_BK_DOSSUNBAR_S_KCL = 0x058e
+};
+
+ModelFile gBkDossunbarSModelFile(ASSET_BK_DOSSUNBAR_S_BMD);
+ClsnFile gBkDossunbarSCollisionFile(ASSET_BK_DOSSUNBAR_S_KCL);
+ModelFile gBkDossunbarLModelFile(ASSET_BK_DOSSUNBAR_L_BMD);
+ClsnFile gBkDossunbarLCollisionFile(ASSET_BK_DOSSUNBAR_L_KCL);
 extern struct CLPS_Block data_ov015_021135b4;
 extern struct CLPS_Block data_ov015_02113634;
 
-SharedFilePtr *data_ov015_02114534[6] = {
+SharedFilePtr *sBkDossunbarFiles[6] = {
     &gBkDossunbarSModelFile, &gBkDossunbarSCollisionFile, (SharedFilePtr *)&data_ov015_021135b4,
     &gBkDossunbarLModelFile, &gBkDossunbarLCollisionFile, (SharedFilePtr *)&data_ov015_02113634,
 };
 
-StateEntry data_ov015_02114a24[7] = {
-    data_ov015_021144b0, data_ov015_021144f8, data_ov015_021144c8, data_ov015_021144c0,
-    data_ov015_021144a8, data_ov015_021144b8, data_ov015_021144a0,
+StateEntry sBkDossunbarEnterStates[7] = {
+    sBkDossunbarEnterWaitOutPmf, sBkDossunbarEnterEaseToMidPmf, sBkDossunbarEnterWaitMidPmf, sBkDossunbarEnterEaseHomePmf,
+    sBkDossunbarEnterCoastHomePmf, sBkDossunbarEnterWaitHomePmf, sBkDossunbarEnterTravelOutPmf,
 };
-StateEntry data_ov015_021149ec[7] = {
-    data_ov015_02114500, data_ov015_021144f0, data_ov015_021144e0, data_ov015_021144d0,
-    data_ov015_02114508, data_ov015_021144d8, data_ov015_021144e8,
+StateEntry sBkDossunbarExecuteStates[7] = {
+    sBkDossunbarExecuteWaitOutPmf, sBkDossunbarExecuteEaseToMidPmf, sBkDossunbarExecuteWaitMidPmf, sBkDossunbarExecuteEaseHomePmf,
+    sBkDossunbarExecuteCoastHomePmf, sBkDossunbarExecuteWaitHomePmf, sBkDossunbarExecuteTravelOutPmf,
 };

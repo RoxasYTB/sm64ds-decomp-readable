@@ -12,7 +12,7 @@
  *
  * Behavior turns the cog toward mTargetAngleY at a fixed 0xc8 per frame. When
  * it arrives and mStepTimer runs out, the target advances by mAngleYStep and
- * the timer is re-seeded from data_ov035_02111ef4[state][clock setting]. Under
+ * the timer is re-seeded from sCtMecha10StepTimers[state][clock setting]. Under
  * clock setting 2 the dwell is re-rolled instead, and every time mDirTimer
  * expires the step direction is re-picked at random (forward two times in
  * three, otherwise reversed). Setting 3 stops the
@@ -79,7 +79,7 @@ extern CLPS_Block data_ov035_021121d8;
 
 extern const s16 sTTC2DRotatorSpeeds[2] = {0xfbbc, 0xf334};
 
-extern const s16 data_ov035_02111ef4[2][4] = {
+extern const s16 sCtMecha10StepTimers[2][4] = {
     {20, 5, 5, 0},
     {20, 5, 5, 0},
 };
@@ -124,7 +124,7 @@ int daObjCtMecha10_c::InitResources() {
         mRotationState = 1;
     }
 
-    mStepTimer = data_ov035_02111ef4[mRotationState][data_0209f2c0];
+    mStepTimer = sCtMecha10StepTimers[mRotationState][data_0209f2c0];
     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
     unk_326 = sTTC2DRotatorSpeeds[mRotationState];
     return 1;
@@ -148,7 +148,7 @@ int daObjCtMecha10_c::Behavior() {
         mTargetAngleY += mAngleYStep;
 
         u8 setting = data_0209f2c0;
-        mStepTimer = data_ov035_02111ef4[mRotationState][setting];
+        mStepTimer = sCtMecha10StepTimers[mRotationState][setting];
         if (setting == CLOCK_SETTING_RANDOM) {
             u32 rnd = RandomIntInternal(&data_0209e650.value);
             if (DecIfAbove0_Short(&mDirTimer) == 0) {

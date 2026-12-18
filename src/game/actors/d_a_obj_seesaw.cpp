@@ -76,7 +76,7 @@ enum { kMegaPoundScale = 0x2000 };
 /* PlayLong bank-3 id while |mAngleXSpeed| > 0xa. */
 enum { kTiltSound = 0x8b };
 
-extern const int data_ov095_02136f58[4] = {0x1000, 0x800, 0x1800, 0x1000};
+extern const int sSeesawWeightScales[4] = {0x1000, 0x800, 0x1800, 0x1000};
 
 /* Per-variant asset row: the model file, the collision file and the CLPS block,
  * indexed by mVariant. */
@@ -93,12 +93,12 @@ extern SeesawAssets data_ov095_021374a0[7];
  * This class adds no member with a destructor. */
 daObjSeesaw_c::~daObjSeesaw_c() {}
 
-/* Weight of the actor that hit or stands on the seesaw. data_ov095_02136f58 is
+/* Weight of the actor that hit or stands on the seesaw. sSeesawWeightScales is
  * four fix12 weights indexed by param1 & 3 (the character on a player:
  * 0x1000, 0x800, 0x1800, 0x1000). A non-player keeps that weight. Mega
  * replaces it with kMegaPoundScale. */
 int daObjSeesaw_c::GetActorWeight(dActor_c *other) {
-    int scale = data_ov095_02136f58[other->param1 & 3];
+    int scale = sSeesawWeightScales[other->param1 & 3];
     unsigned isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return scale;

@@ -23,7 +23,7 @@
  * complete RTTI/vtable group, and no D2 is retained.
  *
  * STATES. InitResources' switch hands EnterState one of nine
- * {enter, per-frame} records (data_ov002_0210df04 .. df84, filled in by
+ * {enter, per-frame} records (sMarioCapTouchWaitState .. df84, filled in by
  * __sinit_ov002_02101064 from 8-byte member-pointer constants).
  * EnterState stores the record in mStateEntry and runs its enter
  * function; Behavior then runs the per-frame one.
@@ -100,7 +100,8 @@
  *   The carrier's matrix is dActor_c::mCarryMatrix; this file never sets it.
  */
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
+/* Runtime asset handles: below 0x8000 resolved through the overlay 0 file table,
+ * from 0x8000 file n of ARCHIVE/arc0.narc. */
 enum daObjMarioCap_c_AssetId {
     ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA = 0x0476,
     ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA = 0x0477,
@@ -112,7 +113,9 @@ enum daObjMarioCap_c_AssetId {
     ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA = 0x047d,
     ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA = 0x047e,
     ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA = 0x047f,
-    ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA = 0x0480
+    ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA = 0x0480,
+    ASSET_MARIO_CAP_PUTON_BCA = 0x8012,
+    ASSET_MARIO_CAP_PUTON_TRUE_BCA = 0x8013
 };
 
 #include "common.h"
@@ -210,26 +213,26 @@ extern "C" {
 extern int gLevelMinY;
 extern u8 gGameMode;
 
-extern AnimFile data_ov002_0210de00, data_ov002_0210de08;
-extern AnimFile data_ov002_0210de10, data_ov002_0210de18;
-extern AnimFile data_ov002_0210de20, data_ov002_0210de28;
-extern AnimFile data_ov002_0210de30, data_ov002_0210de38;
-extern AnimFile data_ov002_0210de40, data_ov002_0210de48;
-extern AnimFile data_ov002_0210de50, data_ov002_0210de58;
-extern AnimFile data_ov002_0210de60;
+extern AnimFile gMarioCapEdWCapOffWaitAnimationFile, gMarioCapEdLCapOffAnimationFile;
+extern AnimFile gMarioCapEdLCapOffWaitAnimationFile, gMarioCapEdMKissToPoseAnimationFile;
+extern AnimFile gMarioCapEdWCapOffAnimationFile, gMarioCapEdMCapOffAnimationFile;
+extern AnimFile gMarioCapPutonAnimationFile, gMarioCapPutonTrueAnimationFile;
+extern AnimFile gMarioCapEdMCapOffWaitAnimationFile, gMarioCapMFirstChangeAnimationFile;
+extern AnimFile gMarioCapWFirstChangeAnimationFile, gMarioCapEdMKissWaitAnimationFile;
+extern AnimFile gMarioCapLFirstChangeAnimationFile;
 
 /* The nine {enter, per-frame} state records EnterState is handed (their
    .bss is filled by this unit's own static initializer below). */
-extern McapStateRec data_ov002_0210df04, data_ov002_0210df14;
-extern McapStateRec data_ov002_0210df24, data_ov002_0210df34;
-extern McapStateRec data_ov002_0210df44, data_ov002_0210df54;
-extern McapStateRec data_ov002_0210df64, data_ov002_0210df74;
-extern McapStateRec data_ov002_0210df84;
+extern McapStateRec sMarioCapTouchWaitState, sMarioCapFallState;
+extern McapStateRec sMarioCapTimedWait2State, sMarioCapSlideState;
+extern McapStateRec sMarioCapDormantState, sMarioCapTakenState;
+extern McapStateRec sMarioCapWaitState, sMarioCapAnimState;
+extern McapStateRec sMarioCapTimedWaitState;
 
-extern SharedFilePtr *const data_ov002_020ff0a0[];
-extern SharedFilePtr *const data_ov002_020ff0ac[];
-extern SharedFilePtr *const data_ov002_020ff0b8[];
-extern SharedFilePtr *const data_ov002_020ff0c4[];
+extern SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[];
+extern SharedFilePtr *const sMarioCapModelFiles[];
+extern SharedFilePtr *const sMarioCapEndingCapOffAnimationFiles[];
+extern SharedFilePtr *const sMarioCapEndingCapOffWaitAnimationFiles[];
 extern ModelFile data_ov002_0210da40;
 extern ModelFile data_ov002_0210d9a0;
 extern ModelFile data_ov002_0210d9c0;
@@ -311,33 +314,33 @@ int daObjMarioCap_c::InitResources()
        pair at the bottom. */
     switch (mType) {
     case 0xf:
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de50);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de60);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de48);
+        dExtFrameCtrl_c::LoadFile(gMarioCapWFirstChangeAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapLFirstChangeAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapMFirstChangeAnimationFile);
         break;
     case 0x14:
     case 0x15:
     case 0x16:
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de28);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de08);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de20);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de40);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de10);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de00);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de58);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de18);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdMCapOffAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdLCapOffAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdWCapOffAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdMCapOffWaitAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdLCapOffWaitAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdWCapOffWaitAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdMKissWaitAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapEdMKissToPoseAnimationFile);
         break;
     case 0x10:
     case 0x11:
     case 0x12:
     case 0x13:
     default:
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de30);
-        dExtFrameCtrl_c::LoadFile(data_ov002_0210de38);
+        dExtFrameCtrl_c::LoadFile(gMarioCapPutonAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gMarioCapPutonTrueAnimationFile);
         break;
     }
 
-    SharedFilePtr *modelFile = data_ov002_020ff0ac[mModelIndex];
+    SharedFilePtr *modelFile = sMarioCapModelFiles[mModelIndex];
     if (mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(*modelFile), 1, -1) == 0)
         return 0;
 
@@ -369,25 +372,25 @@ int daObjMarioCap_c::InitResources()
     case 0:
         mdCcAc_c.vulnFlags |= 0x8000;
         mIconKind = 4;
-        EnterState(&data_ov002_0210df64);
+        EnterState(&sMarioCapWaitState);
         break;
     case 1:
         mIconKind = 0xff;
-        EnterState(&data_ov002_0210df84);
+        EnterState(&sMarioCapTimedWaitState);
         break;
     case 2:
         mdCcAc_c.vulnFlags |= 0x8000;
         mIconKind = 4;
-        EnterState(&data_ov002_0210df04);
+        EnterState(&sMarioCapTouchWaitState);
         break;
     case 3:
         mIconKind = 0xff;
-        EnterState(&data_ov002_0210df24);
+        EnterState(&sMarioCapTimedWait2State);
         break;
     case TYPE_START_TAKEN:
         mIconKind = 0xff;
         mPlayer = ClosestPlayer();
-        EnterState(&data_ov002_0210df54);
+        EnterState(&sMarioCapTakenState);
         mTakenStep = 1;
         break;
     case 20:
@@ -400,15 +403,15 @@ int daObjMarioCap_c::InitResources()
     case 10:
     case 15:
         mIconKind = 0xff;
-        EnterState(&data_ov002_0210df74);
+        EnterState(&sMarioCapAnimState);
         break;
     case 12:
         mIconKind = 4;
-        EnterState(&data_ov002_0210df14);
+        EnterState(&sMarioCapFallState);
         break;
     case 13:
         mIconKind = 4;
-        EnterState(&data_ov002_0210df44);
+        EnterState(&sMarioCapDormantState);
         break;
     case 14:
         mIconKind = 2;
@@ -416,13 +419,13 @@ int daObjMarioCap_c::InitResources()
         mdCcAc_c.height = kClsnSizeLarge;
         param1 = GetParam1() - 0xa; /* low byte 14 becomes 4, matching mType below */
         mType = TYPE_RESPAWNING;
-        EnterState(&data_ov002_0210df34);
+        EnterState(&sMarioCapSlideState);
         break;
     case 17:
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
         flag = 1;
-        EnterState(&data_ov002_0210df34);
+        EnterState(&sMarioCapSlideState);
         break;
     case TYPE_VANISH_LUIGI_A:
     case TYPE_VANISH_LUIGI_B:
@@ -431,7 +434,7 @@ int daObjMarioCap_c::InitResources()
         mIconKind = 0xff;
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
-        EnterState(&data_ov002_0210df34);
+        EnterState(&sMarioCapSlideState);
         break;
     case 5:
     case 11:
@@ -444,7 +447,7 @@ int daObjMarioCap_c::InitResources()
     case TYPE_RESPAWNING:
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
-        EnterState(&data_ov002_0210df34);
+        EnterState(&sMarioCapSlideState);
         break;
     }
 
@@ -561,7 +564,7 @@ int daObjMarioCap_c::Render()
 
     int t = mType;
     if (t == 4 || t == 17 || t == 5 || t == 18 || t == 16 || t == 11 || (unsigned)(t - 6) <= 3) {
-        if (!(mBlinkHidden & 1) || mStateEntry == (int)&data_ov002_0210df54) {
+        if (!(mBlinkHidden & 1) || mStateEntry == (int)&sMarioCapTakenState) {
             mAnmModel.dExtSimpleModel_c::Render(&mScale);
         }
     } else {
@@ -584,28 +587,28 @@ int daObjMarioCap_c::CleanupResources() {
     int i = mModelIndex;
     if (i >= 3)
         return 1;
-    data_ov002_020ff0ac[i]->Release();
+    sMarioCapModelFiles[i]->Release();
     switch (mType) {
     case 0xf:
-        data_ov002_0210de50.Release();
-        data_ov002_0210de60.Release();
-        data_ov002_0210de48.Release();
+        gMarioCapWFirstChangeAnimationFile.Release();
+        gMarioCapLFirstChangeAnimationFile.Release();
+        gMarioCapMFirstChangeAnimationFile.Release();
         break;
     case 0x14:
     case 0x15:
     case 0x16:
-        data_ov002_0210de28.Release();
-        data_ov002_0210de08.Release();
-        data_ov002_0210de20.Release();
-        data_ov002_0210de40.Release();
-        data_ov002_0210de10.Release();
-        data_ov002_0210de00.Release();
-        data_ov002_0210de58.Release();
-        data_ov002_0210de18.Release();
+        gMarioCapEdMCapOffAnimationFile.Release();
+        gMarioCapEdLCapOffAnimationFile.Release();
+        gMarioCapEdWCapOffAnimationFile.Release();
+        gMarioCapEdMCapOffWaitAnimationFile.Release();
+        gMarioCapEdLCapOffWaitAnimationFile.Release();
+        gMarioCapEdWCapOffWaitAnimationFile.Release();
+        gMarioCapEdMKissWaitAnimationFile.Release();
+        gMarioCapEdMKissToPoseAnimationFile.Release();
         break;
     default:
-        data_ov002_0210de30.Release();
-        data_ov002_0210de38.Release();
+        gMarioCapPutonAnimationFile.Release();
+        gMarioCapPutonTrueAnimationFile.Release();
         break;
     }
     return 1;
@@ -631,11 +634,11 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(8, -1, 0) == 1) {
         player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
-        mAnmModel.SetAnim((BCA_File *)data_ov002_0210de30.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mAnimStarted = 1;
     }
     mPlayer = &player;
-    EnterState(&data_ov002_0210df54);
+    EnterState(&sMarioCapTakenState);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -681,11 +684,11 @@ void daObjMarioCap_c::UpdateMatrix()
 
     {
         McapStateRec *s = (McapStateRec *)mStateEntry;
-        if (s == &data_ov002_0210df54)
+        if (s == &sMarioCapTakenState)
             return;
-        if (s == &data_ov002_0210df74)
+        if (s == &sMarioCapAnimState)
             return;
-        if (s == &data_ov002_0210df44)
+        if (s == &sMarioCapDormantState)
             return;
     }
 
@@ -1039,9 +1042,9 @@ int daObjMarioCap_c::InitTaken()
  * timer set by the enter function runs out; binds the nearest player if there
  * is none yet. Otherwise it copies the player's angles and position every
  * frame. mTakenStep 1: once daPly_c::SetNoControlState(0xf) succeeds, hands
- * the hat over (SetNewHatCharacter), plays the animation data_ov002_0210de38
+ * the hat over (SetNewHatCharacter), plays the animation gMarioCapPutonTrueAnimationFile
  * and moves to step 2; step 2: removes the cap when that animation has
- * finished. With mTakenStep 0: plays data_ov002_0210de30 when
+ * finished. With mTakenStep 0: plays gMarioCapPutonAnimationFile when
  * daPly_c::Unk_020c9e5c(8) says 1, and when it has finished removes the cap,
  * first spawning a new OBJ_MARIO_CAP at mHomePos if mType is 4. Returns 1. */
 int daObjMarioCap_c::Taken() {
@@ -1079,7 +1082,7 @@ int daObjMarioCap_c::Taken() {
         if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
             func_02013a88();
-            mAnmModel.SetAnim((BCA_File *)data_ov002_0210de38.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mTakenStep = 2;
         }
         break;
@@ -1096,7 +1099,7 @@ int daObjMarioCap_c::Taken() {
 
     if (mAnimStarted == 0) {
         if (mPlayer->Unk_020c9e5c(8) == 1) {
-            mAnmModel.SetAnim((BCA_File *)data_ov002_0210de30.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mAnimStarted = 1;
         }
     }
@@ -1145,21 +1148,21 @@ int daObjMarioCap_c::InitAnim()
 
     switch (mType) {
     case 0xa:
-        mAnmModel.SetAnim((BCA_File *)data_ov002_0210de30.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         break;
     case 0xf:
-        mAnmModel.SetAnim((BCA_File *)(data_ov002_020ff0a0[mModelIndex]->filePtr), 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), 0x40000000,
                           0x1000, 0);
         break;
     case 0x14:
-        mAnmModel.SetAnim((BCA_File *)(data_ov002_020ff0b8[mModelIndex]->filePtr), 0x40000000,
+        mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), 0x40000000,
                           0x1000, 0);
         break;
     case 0x15:
-        mAnmModel.SetAnim((BCA_File *)data_ov002_0210de58.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         break;
     case 0x16:
-        mAnmModel.SetAnim((BCA_File *)data_ov002_0210de18.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         break;
     }
 
@@ -1169,7 +1172,7 @@ int daObjMarioCap_c::InitAnim()
 /* df74's per-frame function. Types 10 and 15 copy the bound player's angles
  * and position onto the cap every frame. Once the animation has finished,
  * types 10, 15 and 22 remove the cap; type 21 does nothing more; type 20
- * starts its second animation (the file data_ov002_020ff0c4 holds) once, setting
+ * starts its second animation (the file sMarioCapEndingCapOffWaitAnimationFiles holds) once, setting
  * mAnimStarted. Returns 1. */
 int daObjMarioCap_c::Anim()
 {
@@ -1206,7 +1209,7 @@ int daObjMarioCap_c::Anim()
 
         case 0x14:
             if (mAnimStarted == 0) {
-                mAnmModel.SetAnim((BCA_File *)(data_ov002_020ff0c4[mModelIndex]->filePtr), 0,
+                mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffWaitAnimationFiles[mModelIndex]->filePtr), 0,
                                   0x1000, 0);
                 mAnimStarted = 1;
             }
@@ -1292,7 +1295,7 @@ void daObjMarioCap_c::CheckTouch()
     }
 
     if (SaveData::HasPlayerLostCap() != 0) {
-        EnterState(&data_ov002_0210df54);
+        EnterState(&sMarioCapTakenState);
         mTakenStep = 1;
         return;
     }
@@ -1320,7 +1323,7 @@ void daObjMarioCap_c::CheckTouch()
         mAngle.z = mPrevAngle.z;
     }
 
-    EnterState(&data_ov002_0210df54);
+    EnterState(&sMarioCapTakenState);
 }
 
 /* ---- the static initializer's objects. __sinit_d_a_obj_mario_cap.cpp, emitted
@@ -1330,50 +1333,50 @@ void daObjMarioCap_c::CheckTouch()
  * state records. The records and handles are in the initializer's own order. */
 
 /* The 13 file handles, in construct order. */
-AnimFile data_ov002_0210de30(0x8012);
-AnimFile data_ov002_0210de38(0x8013);
-AnimFile data_ov002_0210de50(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
-AnimFile data_ov002_0210de60(ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA);
-AnimFile data_ov002_0210de48(ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA);
-AnimFile data_ov002_0210de28(ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA);
-AnimFile data_ov002_0210de08(ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA);
-AnimFile data_ov002_0210de20(ASSET_MARIO_CAP_ED_W_CAP_OFF_BCA);
-AnimFile data_ov002_0210de40(ASSET_MARIO_CAP_ED_M_CAP_OFF_WAIT_BCA);
-AnimFile data_ov002_0210de10(ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA);
-AnimFile data_ov002_0210de00(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
-AnimFile data_ov002_0210de58(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
-AnimFile data_ov002_0210de18(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
+AnimFile gMarioCapPutonAnimationFile(ASSET_MARIO_CAP_PUTON_BCA);
+AnimFile gMarioCapPutonTrueAnimationFile(ASSET_MARIO_CAP_PUTON_TRUE_BCA);
+AnimFile gMarioCapWFirstChangeAnimationFile(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
+AnimFile gMarioCapLFirstChangeAnimationFile(ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA);
+AnimFile gMarioCapMFirstChangeAnimationFile(ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA);
+AnimFile gMarioCapEdMCapOffAnimationFile(ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA);
+AnimFile gMarioCapEdLCapOffAnimationFile(ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA);
+AnimFile gMarioCapEdWCapOffAnimationFile(ASSET_MARIO_CAP_ED_W_CAP_OFF_BCA);
+AnimFile gMarioCapEdMCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_M_CAP_OFF_WAIT_BCA);
+AnimFile gMarioCapEdLCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA);
+AnimFile gMarioCapEdWCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
+AnimFile gMarioCapEdMKissWaitAnimationFile(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
+AnimFile gMarioCapEdMKissToPoseAnimationFile(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
 
 /* The nine state records, in copy order: { enter, per-frame }.
    Each &member materializes its own 8-byte .data constant. */
-McapStateRec data_ov002_0210df64 = {&daObjMarioCap_c::InitWait, &daObjMarioCap_c::Wait};
-McapStateRec data_ov002_0210df84 = {&daObjMarioCap_c::InitTimedWait, &daObjMarioCap_c::TimedWait};
-McapStateRec data_ov002_0210df04 = {&daObjMarioCap_c::InitTouchWait, &daObjMarioCap_c::TouchWait};
-McapStateRec data_ov002_0210df24 = {&daObjMarioCap_c::InitTimedWait2, &daObjMarioCap_c::TimedWait2};
-McapStateRec data_ov002_0210df34 = {&daObjMarioCap_c::InitSlide, &daObjMarioCap_c::Slide};
-McapStateRec data_ov002_0210df54 = {&daObjMarioCap_c::InitTaken, &daObjMarioCap_c::Taken};
-McapStateRec data_ov002_0210df74 = {&daObjMarioCap_c::InitAnim, &daObjMarioCap_c::Anim};
-McapStateRec data_ov002_0210df14 = {&daObjMarioCap_c::InitFall, &daObjMarioCap_c::Fall};
-McapStateRec data_ov002_0210df44 = {&daObjMarioCap_c::InitDormant, &daObjMarioCap_c::Dormant};
+McapStateRec sMarioCapWaitState = {&daObjMarioCap_c::InitWait, &daObjMarioCap_c::Wait};
+McapStateRec sMarioCapTimedWaitState = {&daObjMarioCap_c::InitTimedWait, &daObjMarioCap_c::TimedWait};
+McapStateRec sMarioCapTouchWaitState = {&daObjMarioCap_c::InitTouchWait, &daObjMarioCap_c::TouchWait};
+McapStateRec sMarioCapTimedWait2State = {&daObjMarioCap_c::InitTimedWait2, &daObjMarioCap_c::TimedWait2};
+McapStateRec sMarioCapSlideState = {&daObjMarioCap_c::InitSlide, &daObjMarioCap_c::Slide};
+McapStateRec sMarioCapTakenState = {&daObjMarioCap_c::InitTaken, &daObjMarioCap_c::Taken};
+McapStateRec sMarioCapAnimState = {&daObjMarioCap_c::InitAnim, &daObjMarioCap_c::Anim};
+McapStateRec sMarioCapFallState = {&daObjMarioCap_c::InitFall, &daObjMarioCap_c::Fall};
+McapStateRec sMarioCapDormantState = {&daObjMarioCap_c::InitDormant, &daObjMarioCap_c::Dormant};
 
 /* Initialized data this file is the only complete referrer for. */
-SharedFilePtr *const data_ov002_020ff0a0[3] = {
-    &data_ov002_0210de48,
-    &data_ov002_0210de60,
-    &data_ov002_0210de50,
+SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[3] = {
+    &gMarioCapMFirstChangeAnimationFile,
+    &gMarioCapLFirstChangeAnimationFile,
+    &gMarioCapWFirstChangeAnimationFile,
 };
-SharedFilePtr *const data_ov002_020ff0ac[3] = {
+SharedFilePtr *const sMarioCapModelFiles[3] = {
     &data_ov002_0210da40,
     &data_ov002_0210d9a0,
     &data_ov002_0210d9c0,
 };
-SharedFilePtr *const data_ov002_020ff0b8[3] = {
-    &data_ov002_0210de28,
-    &data_ov002_0210de08,
-    &data_ov002_0210de20,
+SharedFilePtr *const sMarioCapEndingCapOffAnimationFiles[3] = {
+    &gMarioCapEdMCapOffAnimationFile,
+    &gMarioCapEdLCapOffAnimationFile,
+    &gMarioCapEdWCapOffAnimationFile,
 };
-SharedFilePtr *const data_ov002_020ff0c4[3] = {
-    &data_ov002_0210de40,
-    &data_ov002_0210de10,
-    &data_ov002_0210de00,
+SharedFilePtr *const sMarioCapEndingCapOffWaitAnimationFiles[3] = {
+    &gMarioCapEdMCapOffWaitAnimationFile,
+    &gMarioCapEdLCapOffWaitAnimationFile,
+    &gMarioCapEdWCapOffWaitAnimationFile,
 };

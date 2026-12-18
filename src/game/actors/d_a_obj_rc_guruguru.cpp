@@ -15,7 +15,7 @@
  * the highest-address ROM function is written FIRST here. Do not reorder.
  *
  * Notes:
- * - data_ov036_02113d78 is a three-word overlay table (BMD 0x021140ac,
+ * - sRcGuruguruAssets is a three-word overlay table (BMD 0x021140ac,
  *   KCL 0x021140b4, CLPS 0x02112ac8). Naming the three targets directly
  *   builds a different literal pool and moves every call site. The CLPS
  *   words at 0x02112aa8..0x02112ae8 are defined in this TU.
@@ -37,7 +37,7 @@ struct RcGuruguruAssets {
     SharedFilePtr *clsnFile;
     CLPS_Block *clps;
 };
-extern RcGuruguruAssets data_ov036_02113d78;
+extern RcGuruguruAssets sRcGuruguruAssets;
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
  * off screen. This int-returning predicate is what makes the ROM
@@ -66,12 +66,12 @@ daObjRc_Guruguru_c *daObjRc_Guruguru_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Guruguru_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov036_02113d78.modelFile), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sRcGuruguruAssets.modelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov036_02113d78.clsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *data_ov036_02113d78.clps);
+    KCL_File *kcl = dBgW_Kc::LoadFile(*sRcGuruguruAssets.clsnFile);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sRcGuruguruAssets.clps);
 
     /* The mesh follows the actor's position AND angles -- this platform turns,
        so the collision has to turn with it. */
@@ -118,8 +118,8 @@ s32 daObjRc_Guruguru_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov036_02113d78.modelFile->Release();
-    data_ov036_02113d78.clsnFile->Release();
+    sRcGuruguruAssets.modelFile->Release();
+    sRcGuruguruAssets.clsnFile->Release();
     return 1;
 }
 
@@ -139,7 +139,7 @@ ClsnFile gRcGuruguruCollisionFile(ASSET_RC_GURUGURU_KCL); /* collision */
 /* The guruguru's CLPS block lives in the stage-map TU. */
 extern CLPS_Block data_ov036_02112ac8;
 
-RcGuruguruAssets data_ov036_02113d78 = {
+RcGuruguruAssets sRcGuruguruAssets = {
     &gRcGuruguruModelFile,
     &gRcGuruguruCollisionFile,
     &data_ov036_02112ac8,

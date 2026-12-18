@@ -85,9 +85,9 @@ enum {
 };
 
 extern Entry data_ov064_0211c904[];
-extern SharedFilePtr *const data_ov064_0211adc8[];
-extern ClsnFile data_ov064_0211c800;
-extern CLPS_Block data_ov064_0211baac;
+extern SharedFilePtr *const sFlCoinModelFiles[];
+extern ClsnFile gFl1400CollisionFile;
+extern CLPS_Block sFlCoinClpsBlock;
 /* Per-type step scripts, indexed by mType (ov064 .data). */
 extern const s8 *data_ov064_0211c198[];
 
@@ -149,11 +149,11 @@ s32 daObjFl_Coin_c::InitResources() {
  * and the coin spawn still allowed. */
 int daObjFl_Puzzle_c::InitResources() {
     mType = param1 & 0xf;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov064_0211adc8[mType]), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlCoinModelFiles[mType]), 1, -1);
     UpdateModelMatrix();
     UpdateClsnMatrix();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov064_0211c800), mClsnMat, 0x1000, mAngle.y,
-                          data_ov064_0211baac);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gFl1400CollisionFile), mClsnMat, 0x1000, mAngle.y,
+                          sFlCoinClpsBlock);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mStepScript = data_ov064_0211c198[mType];
     mStepIndex = 0;
@@ -217,8 +217,8 @@ int daObjFl_Puzzle_c::CleanupResources() {
     unsigned char idx;
     mMeshCollider.Disable();
     idx = mType;
-    data_ov064_0211adc8[idx]->Release();
-    data_ov064_0211c800.Release();
+    sFlCoinModelFiles[idx]->Release();
+    gFl1400CollisionFile.Release();
     return 1;
 }
 
@@ -411,28 +411,28 @@ ModelFile gFl1410ModelFile(ASSET_FL_14_10_BMD);
 ModelFile gFl1411ModelFile(ASSET_FL_14_11_BMD);
 ModelFile gFl1412ModelFile(ASSET_FL_14_12_BMD);
 ModelFile gFl1413ModelFile(ASSET_FL_14_13_BMD);
-ClsnFile data_ov064_0211c800(ASSET_FL_14_00_KCL);
+ClsnFile gFl1400CollisionFile(ASSET_FL_14_00_KCL);
 
 extern "C" {
-extern Entry data_ov064_0211bf68;
-extern Entry data_ov064_0211bf70;
-extern Entry data_ov064_0211bf78;
-extern Entry data_ov064_0211bf80;
-extern Entry data_ov064_0211bf88;
-extern Entry data_ov064_0211bf90;
+extern Entry sFlPuzzleStateWaitPmf;
+extern Entry sFlPuzzleStateMovePosXPmf;
+extern Entry sFlPuzzleStateMovePosZPmf;
+extern Entry sFlPuzzleStateInitPmf;
+extern Entry sFlPuzzleStateMoveNegZPmf;
+extern Entry sFlPuzzleStateMoveNegXPmf;
 }
 Entry data_ov064_0211c904[6] = {
-    data_ov064_0211bf80, data_ov064_0211bf68, data_ov064_0211bf90,
-    data_ov064_0211bf70, data_ov064_0211bf88, data_ov064_0211bf78,
+    sFlPuzzleStateInitPmf, sFlPuzzleStateWaitPmf, sFlPuzzleStateMoveNegXPmf,
+    sFlPuzzleStateMovePosXPmf, sFlPuzzleStateMoveNegZPmf, sFlPuzzleStateMovePosZPmf,
 };
 
-extern SharedFilePtr *const data_ov064_0211adc8[] = {
+extern SharedFilePtr *const sFlCoinModelFiles[] = {
     &gFl1400ModelFile, &gFl1401ModelFile, &gFl1402ModelFile, &gFl1403ModelFile, &gFl1404ModelFile,
     &gFl1405ModelFile, &gFl1406ModelFile, &gFl1407ModelFile, &gFl1408ModelFile, &gFl1409ModelFile,
     &gFl1410ModelFile, &gFl1411ModelFile, &gFl1412ModelFile, &gFl1413ModelFile,
 };
 
-CLPS_Block data_ov064_0211baac = {
+CLPS_Block sFlCoinClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,

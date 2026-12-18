@@ -43,8 +43,14 @@ struct BMD_File;
 struct KCL_File;
 
 /* Defined at the end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov012_021124d0;
-extern ClsnFile data_ov012_021124c8;
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjC0Water_c_AssetId {
+    ASSET_C0_WATER_BMD = 0x05ab,
+    ASSET_C0_WATER_KCL = 0x05ac
+};
+
+extern ModelFile gC0WaterModelFile;
+extern ClsnFile gC0WaterCollisionFile;
 /* Stage data owned by d_s_map_ov012.c: the water texture animation and
  * collision properties. */
 extern BTA_File data_ov012_02111c24;
@@ -66,14 +72,14 @@ daObjC0Water_c *daObjC0Water_c_classInit() {
 }
 
 int daObjC0Water_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov012_021124d0);
-    dBgW_Kc::LoadFile(data_ov012_021124c8);
-    mModel.SetFile((BMD_File *)data_ov012_021124d0.filePtr, 1, 0x14);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov012_021124d0.filePtr, data_ov012_02111c24);
+    dExtSimpleModel_c::LoadFile(gC0WaterModelFile);
+    dBgW_Kc::LoadFile(gC0WaterCollisionFile);
+    mModel.SetFile((BMD_File *)gC0WaterModelFile.filePtr, 1, 0x14);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gC0WaterModelFile.filePtr, data_ov012_02111c24);
     mTextureTransformer.SetFile(data_ov012_02111c24, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile((KCL_File *)data_ov012_021124c8.filePtr, mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)gC0WaterCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
                           data_ov012_02111c90);
     mMeshCollider.Enable(this);
     mLoweredY = mPos.y - 0x4b0000;
@@ -115,16 +121,16 @@ int daObjC0Water_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov012_021124d0.Release();
-    data_ov012_021124c8.Release();
+    gC0WaterModelFile.Release();
+    gC0WaterCollisionFile.Release();
     return 1;
 }
 
 /* Source order is construction order: model file 1451, collision file 1452.
  * __sinit_d_a_obj_c0_water.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov012_021124d0(1451);
-ClsnFile data_ov012_021124c8(1452);
+ModelFile gC0WaterModelFile(ASSET_C0_WATER_BMD);
+ClsnFile gC0WaterCollisionFile(ASSET_C0_WATER_KCL);
 
 extern "C" {
 u32 data_ov012_021124f0[4];

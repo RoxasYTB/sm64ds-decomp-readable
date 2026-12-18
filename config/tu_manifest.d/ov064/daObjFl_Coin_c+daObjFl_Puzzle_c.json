@@ -229,7 +229,7 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov064_0211adc8",
+      "symbol": "sFlCoinModelFiles",
       "address": "0x0211adc8",
       "size": "0x38",
       "binding": "STB_GLOBAL",
@@ -350,7 +350,7 @@
       "evidence": "spawn profile for the puzzle coin"
     },
     {
-      "symbol": "data_ov064_0211baac",
+      "symbol": "sFlCoinClpsBlock",
       "address": "0x0211baac",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -394,7 +394,7 @@
       "evidence": "resource handle constructed with file ID 0x60b (model)"
     },
     {
-      "symbol": "data_ov064_0211c800",
+      "symbol": "gFl1400CollisionFile",
       "address": "0x0211c800",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -2055,7 +2055,7 @@
       "source": "0x0211b4b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c800",
+      "symbol": "gFl1400CollisionFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c800"
@@ -2095,7 +2095,7 @@
       "source": "0x0211b4c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf80",
+      "symbol": "sFlPuzzleStateInitPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf80"
@@ -2105,7 +2105,7 @@
       "source": "0x0211b4c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf68",
+      "symbol": "sFlPuzzleStateWaitPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf68"
@@ -2115,7 +2115,7 @@
       "source": "0x0211b4cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf90",
+      "symbol": "sFlPuzzleStateMoveNegXPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf90"
@@ -2125,7 +2125,7 @@
       "source": "0x0211b4d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf70",
+      "symbol": "sFlPuzzleStateMovePosXPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf70"
@@ -2135,7 +2135,7 @@
       "source": "0x0211b4d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf88",
+      "symbol": "sFlPuzzleStateMoveNegZPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf88"
@@ -2145,7 +2145,7 @@
       "source": "0x0211b4d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211bf78",
+      "symbol": "sFlPuzzleStateMovePosZPmf",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211bf78"

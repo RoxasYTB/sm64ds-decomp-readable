@@ -100,7 +100,7 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_ov065_0211c0d0",
+      "symbol": "sCtMecha08LiftMotions",
       "address": "0x0211c0d0",
       "size": "0x40",
       "binding": "STB_GLOBAL",

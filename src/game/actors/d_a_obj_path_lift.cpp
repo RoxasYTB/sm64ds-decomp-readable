@@ -39,8 +39,15 @@ extern unsigned char gGameMode;
 
 extern ModelFile data_ov002_0210d9f0;
 
-extern ModelFile data_ov100_02148a54;
-extern ClsnFile data_ov100_02148a5c;
+/* Runtime asset handles: below 0x8000 resolved through the overlay 0 file table,
+ * from 0x8000 file n of ARCHIVE/arc0.narc, from 0x9c00 file n of ARCHIVE/ar1.narc. */
+enum daObjPathLift_c_AssetId {
+    ASSET_OBJ_PATHLIFT_BMD = 0x9c0d,
+    ASSET_OBJ_PATHLIFT_KCL = 0x9c0e
+};
+
+extern ModelFile gObjPathliftModelFile;
+extern ClsnFile gObjPathliftCollisionFile;
 
 daObjPathLift_c *daObjPathLift_c_classInit() {
     return new daObjPathLift_c();
@@ -53,11 +60,11 @@ extern "C" SpawnInfo<daObjPathLift_c> g_profile_PATH_LIFT = {
 int daObjPathLift_c::InitResources() {
     Vector3 pos;
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0);
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_02148a54), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gObjPathliftModelFile), 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov100_02148a5c), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gObjPathliftCollisionFile), mClsnMat, 0x1000, mAngle.y,
                           data_ov002_0210d7d4);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = 0xa000;
@@ -126,8 +133,8 @@ int daObjPathLift_c::CleanupResources() {
         mMeshCollider.Disable();
     }
     data_ov002_0210d9f0.Release();
-    data_ov100_02148a54.Release();
-    data_ov100_02148a5c.Release();
+    gObjPathliftModelFile.Release();
+    gObjPathliftCollisionFile.Release();
     return 1;
 }
 
@@ -191,5 +198,5 @@ void daObjPathLift_c::UpdateShadow() {
 /* Static-init globals (was the handwritten __sinit_ov100_02147d7c shard).
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x9c0d), then the collision handle (file 0x9c0e). */
-ModelFile data_ov100_02148a54(0x9c0d);
-ClsnFile data_ov100_02148a5c(0x9c0e);
+ModelFile gObjPathliftModelFile(ASSET_OBJ_PATHLIFT_BMD);
+ClsnFile gObjPathliftCollisionFile(ASSET_OBJ_PATHLIFT_KCL);

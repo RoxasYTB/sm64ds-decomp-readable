@@ -10,7 +10,7 @@
  * first and emits no leaf D2 body.
  *
  * Notes:
- * - data_ov031_02111424 is the four-variant SharedFilePtr table
+ * - sHsBillboardModelFiles is the four-variant SharedFilePtr table
  *   InitResources indexes by mVariant. This TU defines it after the four
  *   gHs*ModelFile handles; the static initializer constructs those.
  * - The actorID switch stays defaultless in matched form; the registry
@@ -31,7 +31,7 @@ enum d_a_obj_hs_billboard_AssetId {
 #include "math/MtxStack.h"
 
 /* The four model handles by mVariant; defined after the handles below. */
-extern SharedFilePtr *const data_ov031_02111424[4];
+extern SharedFilePtr *const sHsBillboardModelFiles[4];
 
 /* Four C-linkage factories: one `new`, four names. The EAD classInit spelling
  * would collide, so each profile keeps its HS_* suffix. */
@@ -67,7 +67,7 @@ int daObjHsBillboard_c::InitResources() {
         break; /* HS_B_STAR */
     }
 
-    BMD_File *file = dExtSimpleModel_c::LoadFile(*data_ov031_02111424[mVariant]);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(*sHsBillboardModelFiles[mVariant]);
     mModel.SetFile(file, 1, -1);
     UpdateModelTransform();
     return 1;
@@ -79,7 +79,7 @@ int daObjHsBillboard_c::Render() {
 }
 
 int daObjHsBillboard_c::CleanupResources() {
-    data_ov031_02111424[mVariant]->Release();
+    sHsBillboardModelFiles[mVariant]->Release();
     return 1;
 }
 
@@ -107,7 +107,7 @@ ModelFile gHsStarModelFile(ASSET_HS_STAR_BMD);
 ModelFile gHsYStarModelFile(ASSET_HS_Y_STAR_BMD);
 ModelFile gHsBStarModelFile(ASSET_HS_B_STAR_BMD);
 
-extern SharedFilePtr *const data_ov031_02111424[4] = {
+extern SharedFilePtr *const sHsBillboardModelFiles[4] = {
     &gHsMoonModelFile,
     &gHsStarModelFile,
     &gHsYStarModelFile,

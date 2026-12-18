@@ -5,7 +5,7 @@
  * .text 0x021125e0..0x02112950, immediately after daObjFlMaruta_c.
  * CheckPlayerHit burns Mario; ExecuteFly and EnterFly are the one state's
  * behavior and init, bound by the member-pointer constants
- * data_ov022_02114424 and data_ov022_0211442c.
+ * sVolcanoCannonExecuteFlyPmf and sVolcanoCannonEnterFlyPmf.
  *
  * _ZTS21daObj_volcanoCannon_c 0x02114440. _ZTI21daObj_volcanoCannon_c
  * 0x02114434. _ZTV21daObj_volcanoCannon_c 0x0211447c.
@@ -31,9 +31,9 @@ extern "C" {
 
 /* The state table, ov022 .bss; the definition at the end of this file
  * fills it from the two .data handler constants. One State (init + behavior). */
-extern daObj_volcanoCannon_c::State data_ov022_02114690;
-extern daObj_volcanoCannon_c::StateFunc data_ov022_0211442c;
-extern daObj_volcanoCannon_c::StateFunc data_ov022_02114424;
+extern daObj_volcanoCannon_c::State sVolcanoCannonFlyState;
+extern daObj_volcanoCannon_c::StateFunc sVolcanoCannonEnterFlyPmf;
+extern daObj_volcanoCannon_c::StateFunc sVolcanoCannonExecuteFlyPmf;
 }
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
@@ -65,7 +65,7 @@ void daObj_volcanoCannon_c::CheckPlayerHit() {
     MarkForDestruction();
 }
 
-/* The state's behavior handler, bound through data_ov022_02114424.
+/* The state's behavior handler, bound through sVolcanoCannonExecuteFlyPmf.
  * The flame dies once it falls below mKillPosY or mKillTimer runs out. */
 int daObj_volcanoCannon_c::ExecuteFly() {
     int y = mPos.y;
@@ -83,7 +83,7 @@ int daObj_volcanoCannon_c::ExecuteFly() {
     return 1;
 }
 
-/* The state's init handler, bound through data_ov022_0211442c.
+/* The state's init handler, bound through sVolcanoCannonEnterFlyPmf.
  * Launches the flame: a 0x3c kill timer, a random heading, and randomised
  * horizontal and vertical speed in 12-bit fixed point, under a -4.0 gravity. */
 int daObj_volcanoCannon_c::EnterFly() {
@@ -133,7 +133,7 @@ int daObj_volcanoCannon_c::Behavior() {
 int daObj_volcanoCannon_c::InitResources() {
     mTerminalVelocity = -0xc8000;
     mCylinderClsn.Init(this, 0x1e000, 0x1e000, 0x200002, 0);
-    ChangeState(&data_ov022_02114690);
+    ChangeState(&sVolcanoCannonFlyState);
     return 1;
 }
 
@@ -143,7 +143,7 @@ daObj_volcanoCannon_c *daObj_volcanoCannon_c_classInit(void) {
 
 /* Static-init global (was the handwritten cannon initializer). The state
  * table is plain-copied from the ROM constants in retail order. */
-daObj_volcanoCannon_c::State data_ov022_02114690 = {data_ov022_0211442c, data_ov022_02114424};
+daObj_volcanoCannon_c::State sVolcanoCannonFlyState = {sVolcanoCannonEnterFlyPmf, sVolcanoCannonExecuteFlyPmf};
 
 extern "C" SpawnInfo<daObj_volcanoCannon_c> g_profile_OBJ_VOLCANO_CANNON = {
     daObj_volcanoCannon_c_classInit,

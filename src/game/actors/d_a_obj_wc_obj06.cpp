@@ -28,7 +28,7 @@ extern ClsnFile gWcObj06CollisionFile;
 
 extern CLPS_Block data_ov029_0211308c;
 
-daObjFloatBoard_c_Resources data_ov029_02113f00 = {
+daObjFloatBoard_c_Resources sWcObj06Resources = {
     &gWcObj06ModelFile,
     &gWcObj06CollisionFile,
     &data_ov029_0211308c,
@@ -47,7 +47,7 @@ int daObjWcObj06_c::InitResources() {
     int waterY;
     int x, y, z;
 
-    if (InitResourcesFrom(&data_ov029_02113f00) != 0) {
+    if (InitResourcesFrom(&sWcObj06Resources) != 0) {
         waterY = GetWaterHeightWDW();
         if (mPos.y > waterY) {
             dBgCh_Lin line;

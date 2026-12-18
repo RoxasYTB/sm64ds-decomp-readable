@@ -393,7 +393,7 @@
       "disposition": "deadstrip-data",
       "canonical_module": "ov098",
       "canonical_address": "0x0213c6a0",
-      "reason": "This class's own vtable, emitted here because the destructor is inline and the TU defines the class's out-of-line virtuals, making it the key-function TU. The cartridge's own copy lives outside the .text run this entry claims. MEASURED in extracted/overlays/overlay_0098.bin: 0x0213c6a0 IS the address point -- 0x0213c698 is the offset-to-top word 0 and 0x0213c69c is 0x0213c670 (&_ZTI7daCnn_c). Slots 0, 3, 6 and 9 hold 0x0213b2d4, 0x0213b1d8, 0x0213b26c and 0x0213b214 (InitResources, CleanupResources, Behavior, Render); slots 16 and 17 hold 0x0213a900 / 0x0213a938 (D1 then D0); every other slot is dActor_c's inherited word, and the table ends after 31 slots at 0x0213c71c where data_ov098_0213c71c (daWbm_c's state-table words) begins. The emitted object is 0x84 bytes: the two-word header plus 31 slots."
+      "reason": "This class's own vtable, emitted here because the destructor is inline and the TU defines the class's out-of-line virtuals, making it the key-function TU. The cartridge's own copy lives outside the .text run this entry claims. MEASURED in extracted/overlays/overlay_0098.bin: 0x0213c6a0 IS the address point -- 0x0213c698 is the offset-to-top word 0 and 0x0213c69c is 0x0213c670 (&_ZTI7daCnn_c). Slots 0, 3, 6 and 9 hold 0x0213b2d4, 0x0213b1d8, 0x0213b26c and 0x0213b214 (InitResources, CleanupResources, Behavior, Render); slots 16 and 17 hold 0x0213a900 / 0x0213a938 (D1 then D0); every other slot is dActor_c's inherited word, and the table ends after 31 slots at 0x0213c71c where sWbmStateBouncePmf (daWbm_c's state-table words) begins. The emitted object is 0x84 bytes: the two-word header plus 31 slots."
     }
   ],
   "init": [
@@ -470,7 +470,7 @@
       "source": "0x0213c2a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c64c",
+      "symbol": "sCnnStateAimPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c64c"
@@ -480,7 +480,7 @@
       "source": "0x0213c2a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c65c",
+      "symbol": "sCnnStateFirePmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c65c"
@@ -490,7 +490,7 @@
       "source": "0x0213c2a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c654",
+      "symbol": "sCnnStateWaitForRiderPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c654"
@@ -500,7 +500,7 @@
       "source": "0x0213c2ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c644",
+      "symbol": "sCnnStateLoadPmf",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c644"

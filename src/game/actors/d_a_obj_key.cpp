@@ -13,7 +13,7 @@
  * - StateDrop: mWithMeshClsn.UpdateContinuous() is the same size (0x2b4) but
  *   the reloc target is _ZN10dBgCh_Actr16UpdateContinuousEv. The ROM calls the
  *   veneer at arm9:0x020383fc.
- * - func_ov089_02131df4: one control arm (mState != 7) size 0x110 -> 0xe8
+ * - StartCollect: one control arm (mState != 7) size 0x110 -> 0xe8
  *   (-0x28). The ROM has both copies.
  * - LoadKeyModels / UnloadKeyModels are C by necessity: daDoor_c, daPly_c and the
  *   bosses call them by name.
@@ -26,12 +26,12 @@
  *   cast stays.
  *
  * leftovers:
- * - func_ov089_0213115c, func_ov089_02131dcc and func_ov089_02131df4 are
+ * - SetCollectAnim, CollectLastKey and StartCollect are
  *   members under those addresses; the cartridge records no names for them.
  * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
  *   kind, and daDoor_c, daPly_c and the bosses call them by name.
  * - StartEndingFly stays a call into ov002.
- * - The UpdateContinuous veneer, both control arms in func_ov089_02131df4,
+ * - The UpdateContinuous veneer, both control arms in StartCollect,
  *   the u16* state timer, the s32* position walks, v.y = v.y + Y_LOOK, and
  *   IsOnGround() == 0 stay as written. Each spelling was already measured;
  *   the other form moves bytes.
@@ -74,7 +74,7 @@ namespace Sound {
 void LoadAndSetMusic_Layer3(unsigned int musicId);
 }
 
-/* data_ov089_02132ca4 is a plain VecFx32 offset. A Vector3 static would
+/* sKeyColliderOffset is a plain VecFx32 offset. A Vector3 static would
  * register a destructor and grow __sinit, which the retail initializer
  * does not do; the zero-init here emits plain BSS. */
 enum {
@@ -156,13 +156,13 @@ struct ObjKeyStateTable {
     }
 };
 
-extern ObjKeyStateTable data_ov089_02132cec;
+extern ObjKeyStateTable sKeyStates;
 
 /* Data and helpers that no header declares. */
 extern "C" {
 extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
-extern ModelFile *const data_ov089_021328b4[];
+extern ModelFile *const sKeyModelFiles[];
 /* The star's idle animation. d_a_star.cpp defines it. */
 extern AnimFile gPowerStarWaitAnimationFile;
 extern AnimFile gKoopaKeyGetAnimationFile;
@@ -174,12 +174,12 @@ extern ModelFile gLuigiKeyModelFile;
 extern ModelFile gMarioKeyModelFile;
 extern ModelFile gWarioKeyModelFile;
 extern Vector3 data_ov089_02132b40;
-extern VecFx32 data_ov089_02132ca4;
+extern VecFx32 sKeyColliderOffset;
 /* The power-star model file (0x8015). d_a_star.cpp defines it. */
 extern ModelFile gPowerStarModelFile;
 extern int data_0209cef0;
 /* The collect animations, by mAnimID. */
-extern AnimFile *const data_ov089_02132880[];
+extern AnimFile *const sKeyAnimationFiles[];
 /* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
    overlays, and ov055 is the one that names 0x02111b68 unambiguous kind:bss
    (the func_ov002_020e3e00 precedent for its neighbours 0x02111b64/6c). */
@@ -235,9 +235,9 @@ void UnloadKeyModels(int kind) {
     if (kind >= 8)
         return;
     gKeyModelFiles[kind]->Release();
-    if (data_ov089_021328b4[kind] == 0)
+    if (sKeyModelFiles[kind] == 0)
         return;
-    data_ov089_021328b4[kind]->Release();
+    sKeyModelFiles[kind]->Release();
 }
 
 /* LoadKeyModels, 0x02131114 */
@@ -246,21 +246,21 @@ void LoadKeyModels(int kind) {
     if (kind >= 8)
         return;
     dExtSimpleModel_c::LoadFile(*gKeyModelFiles[kind]);
-    extra = data_ov089_021328b4[kind];
+    extra = sKeyModelFiles[kind];
     if (extra == 0)
         return;
     dExtSimpleModel_c::LoadFile(*extra);
 }
 
 /* Start collect animation `anim` (1..4); 0 or anything past 4 clears it. */
-void daObjKey_c::func_ov089_0213115c(int anim)
+void daObjKey_c::SetCollectAnim(int anim)
 {
     if (anim == 0 || anim >= 5) {
         mAnimID = 0;
         return;
     }
     mAnimID = anim;
-    mAnmModel.SetAnim((BCA_File *)(data_ov089_02132880[anim]->filePtr), ANIM_FLAGS, ANIM_SPEED, 0);
+    mAnmModel.SetAnim((BCA_File *)(sKeyAnimationFiles[anim]->filePtr), ANIM_FLAGS, ANIM_SPEED, 0);
 }
 
 /* Kind 3. Take the camera, fade the music, then fly toward the room's origin,
@@ -370,7 +370,7 @@ void daObjKey_c::StateFlyToCenter()
                 break;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 break;
-            func_ov089_02131dcc((daPly_c &)*found);
+            CollectLastKey((daPly_c &)*found);
             return;
         }
     }
@@ -521,7 +521,7 @@ void daObjKey_c::StateStarJump()
                 return;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 return;
-            func_ov089_02131df4((daPly_c &)*found);
+            StartCollect((daPly_c &)*found);
             mStep++;
             return;
         }
@@ -612,7 +612,7 @@ void daObjKey_c::StateDrop()
                 return;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 return;
-            func_ov089_02131df4((daPly_c &)*found);
+            StartCollect((daPly_c &)*found);
             mStep++;
             return;
         }
@@ -620,13 +620,13 @@ void daObjKey_c::StateDrop()
 }
 
 /* Last-star path. Hands the collector to ov002 and removes the star. */
-void daObjKey_c::func_ov089_02131dcc(daPly_c &player) {
+void daObjKey_c::CollectLastKey(daPly_c &player) {
     (&player)->StartEndingFly();
     Event::SetBit(EVENT_KEY);
     MarkForDestruction();
 }
 
-void daObjKey_c::func_ov089_02131df4(daPly_c &p) {
+void daObjKey_c::StartCollect(daPly_c &p) {
     daPly_c *player = &p;
 
     /* Word 1, bit (2 << kind): already collected. 1 asks dScStage_c/dMeter/daPly_c
@@ -646,7 +646,7 @@ void daObjKey_c::func_ov089_02131df4(daPly_c &p) {
         Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
     }
 
-    func_ov089_0213115c(ANIM_CARRY);
+    SetCollectAnim(ANIM_CARRY);
     mPlayer = player;
     {
         /* Through a pointer: mPlayer->mPos.x folds the offset into each load. */
@@ -664,8 +664,8 @@ void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
     /* The flag keeps the ROM's moveq and movne pair. */
     unsigned isKey = (actorID == ACTOR_OBJ_KEY);
     if (isKey)
-        return func_ov089_02131df4(player);
-    return func_ov089_02131dcc(player);
+        return StartCollect(player);
+    return CollectLastKey(player);
 }
 
 s32 daObjKey_c::OnYoshiTryEat() {
@@ -678,7 +678,7 @@ void daObjKey_c::UpdateModelTransform()
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    if (data_ov089_021328b4[mState] != 0 && mAnimID == 0) {
+    if (sKeyModelFiles[mState] != 0 && mAnimID == 0) {
         Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
         mModel.mat4x3.t.x = mPos.x >> 3;
         mModel.mat4x3.t.y = (mPos.y + Y_LOOK) >> 3;
@@ -717,7 +717,7 @@ int daObjKey_c::Render()
     } else {
         mAnmModel.Render(&mScale);
         /* mAnimID == 0 is already the else; the second test is in the ROM. */
-        if (data_ov089_021328b4[mState] != 0 && mAnimID == 0)
+        if (sKeyModelFiles[mState] != 0 && mAnimID == 0)
             mModel.Render(0);
     }
     return 1;
@@ -789,7 +789,7 @@ int daObjKey_c::Behavior()
         mSpinSpeed = SPIN_FAST;
     mAngle.y += mSpinSpeed;
     UpdatePos(0);
-    (this->*data_ov089_02132cec.slots[mState])();
+    (this->*sKeyStates.slots[mState])();
     UpdateModelTransform();
     mdCcAcPos_c.Clear();
     if (mState == KEY_KIND_STAR) {
@@ -798,9 +798,9 @@ int daObjKey_c::Behavior()
         offset7.z = data_ov089_02132b40.z;
         mdCcAcPos_c.SetPosRelativeToActor(offset7);
     } else {
-        offset.x = data_ov089_02132ca4.x;
-        offset.y = data_ov089_02132ca4.y;
-        offset.z = data_ov089_02132ca4.z;
+        offset.x = sKeyColliderOffset.x;
+        offset.y = sKeyColliderOffset.y;
+        offset.z = sKeyColliderOffset.z;
         mdCcAcPos_c.SetPosRelativeToActor(offset);
     }
     mdCcAcPos_c.Update();
@@ -839,7 +839,7 @@ int daObjKey_c::InitResources()
         if (mAnmModel.SetFile((BMD_File *)gKeyModelFiles[mState]->filePtr, 1, 1) == 0)
             return 0;
         {
-            ModelFile *extra = data_ov089_021328b4[mState];
+            ModelFile *extra = sKeyModelFiles[mState];
             if (extra != 0) {
                 if (mModel.SetFile((BMD_File *)extra->filePtr, 1, -1) == 0)
                     return 0;
@@ -850,9 +850,9 @@ int daObjKey_c::InitResources()
         mScale.y = SCALE_KEY;
         mScale.z = SCALE_KEY;
         mSpeed.y = POP_VY;
-        offset.x = data_ov089_02132ca4.x;
-        offset.y = data_ov089_02132ca4.y;
-        offset.z = data_ov089_02132ca4.z;
+        offset.x = sKeyColliderOffset.x;
+        offset.y = sKeyColliderOffset.y;
+        offset.z = sKeyColliderOffset.z;
         mdCcAcPos_c.Init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
         mWithMeshClsn.Init(this, KEY_CLSN_R, 0, 0, 0);
         mVertAccel = GRAVITY;
@@ -902,9 +902,9 @@ AnimFile gKoopaKeyGetDemoAnimationFile(ASSET_KOOPA_KEY_GET_DEMO_BCA);
 AnimFile gKoopaKeyOpenAnimationFile(ASSET_KOOPA_KEY_OPEN_BCA);
 AnimFile gKoopaKeyWGetAnimationFile(ASSET_KOOPA_KEY_W_GET_BCA);
 
-VecFx32 data_ov089_02132ca4;
+VecFx32 sKeyColliderOffset;
 
-ObjKeyStateTable data_ov089_02132cec;
+ObjKeyStateTable sKeyStates;
 
 /* Collect animations, models, and the extra-model row. Defined after the
    static-init objects so this file's @NNN numbers stay put. */
@@ -912,7 +912,7 @@ extern "C" ModelFile data_ov002_0210da40;
 extern "C" ModelFile data_ov002_0210d9a0;
 extern "C" ModelFile data_ov002_0210d9c0;
 extern "C" ModelFile gMipKeyModelFile;
-extern AnimFile *const data_ov089_02132880[5] = {
+extern AnimFile *const sKeyAnimationFiles[5] = {
     0,
     &gKoopaKeyGetAnimationFile,
     &gKoopaKeyOpenAnimationFile,
@@ -923,6 +923,6 @@ ModelFile *gKeyModelFiles[8] = {
     &gKoopaKeyModelFile, &gKoopaKeyModelFile,  &gMarioKeyModelFile,  &gLuigiKeyModelFile,
     &gWarioKeyModelFile, &gMipKeyModelFile, &gMipKeyModelFile, &gPowerStarModelFile,
 };
-extern ModelFile *const data_ov089_021328b4[8] = {
+extern ModelFile *const sKeyModelFiles[8] = {
     0, 0, &data_ov002_0210da40, &data_ov002_0210d9a0, &data_ov002_0210d9c0, 0, 0, 0,
 };

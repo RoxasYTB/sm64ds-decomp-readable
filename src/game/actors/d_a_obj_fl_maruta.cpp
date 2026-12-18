@@ -25,8 +25,8 @@
 #include "ResourceDescriptor.h"
 
 extern CLPS_Block data_ov064_0211bbcc;
-extern "C" const int data_ov022_02112c98[];
-extern "C" const ResourceDescriptor data_ov022_02112c9c;
+extern "C" const int sFlMarutaMaxRollDistance[];
+extern "C" const ResourceDescriptor sFlMarutaResources;
 
 #pragma defer_codegen off
 
@@ -39,18 +39,18 @@ daObjFlMaruta_c::~daObjFlMaruta_c()
 
 int daObjFlMaruta_c::CleanupResources()
 {
-    return this->CleanupResourcesFrom((ResourceDescriptor *)&data_ov022_02112c9c);
+    return this->CleanupResourcesFrom((ResourceDescriptor *)&sFlMarutaResources);
 }
 
 int daObjFlMaruta_c::Behavior()
 {
     mMeshCollider.SetClipRadius(0x500000);
-    return this->func_ov080_0212714c(data_ov022_02112c98) & 0xff;
+    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff;
 }
 
 int daObjFlMaruta_c::InitResources()
 {
-    return this->InitResourcesFrom((ResourceDescriptor *)&data_ov022_02112c9c);
+    return this->InitResourcesFrom((ResourceDescriptor *)&sFlMarutaResources);
 }
 
 daObjFlMaruta_c *daObjFlMaruta_c_classInit(void) {
@@ -58,11 +58,17 @@ daObjFlMaruta_c *daObjFlMaruta_c_classInit(void) {
 }
 
 /* Definition order is the retail initializer's construction order. */
-ModelFile gFlLogModelFile(0x05fb);
-ClsnFile gFlLogCollisionFile(0x05fc);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daObjFlMaruta_c_AssetId {
+    ASSET_FL_LOG_BMD = 0x05fb,
+    ASSET_FL_LOG_KCL = 0x05fc
+};
+
+ModelFile gFlLogModelFile(ASSET_FL_LOG_BMD);
+ClsnFile gFlLogCollisionFile(ASSET_FL_LOG_KCL);
 extern "C" {
-extern const int data_ov022_02112c98[1] = {0x7d0000};
-extern const ResourceDescriptor data_ov022_02112c9c = {&gFlLogModelFile, &gFlLogCollisionFile,
+extern const int sFlMarutaMaxRollDistance[1] = {0x7d0000};
+extern const ResourceDescriptor sFlMarutaResources = {&gFlLogModelFile, &gFlLogCollisionFile,
                                                        &data_ov064_0211bbcc};
 }
 

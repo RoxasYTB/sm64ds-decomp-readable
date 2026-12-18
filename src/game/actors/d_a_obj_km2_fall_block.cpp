@@ -31,7 +31,7 @@ extern ModelFile gKm2KuzureModelFile;
 extern ClsnFile gKm2KuzureCollisionFile;
 extern CLPS_Block data_ov045_021125f0;
 
-ResourceDescriptor data_ov045_021130ac = {
+ResourceDescriptor sKm2FallBlockResources = {
     &gKm2KuzureModelFile,
     &gKm2KuzureCollisionFile,
     &data_ov045_021125f0,
@@ -42,11 +42,11 @@ daObjKm2_Fall_Block_c *daObjKm2_Fall_Block_c_classInit() {
 }
 
 s32 daObjKm2_Fall_Block_c::InitResources() {
-    return InitResourcesFrom(&data_ov045_021130ac);
+    return InitResourcesFrom(&sKm2FallBlockResources);
 }
 
 s32 daObjKm2_Fall_Block_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov045_021130ac);
+    return CleanupResourcesFrom(&sKm2FallBlockResources);
 }
 
 /* Retail construction order: model 1633, then collision 1634.

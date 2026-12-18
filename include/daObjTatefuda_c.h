@@ -73,7 +73,7 @@ struct daObjTatefuda_c : dBgActor_c {
     /* The index of the state this sign is in. SetState stores a new
        index here and runs that state's ENTER routine; UpdateState runs
        the current state's UPDATE routine. Both go through the 5-row table
-       data_ov002_0210e084, whose rows are {enter, update} pointer-to-member
+       sTatefudaStates, whose rows are {enter, update} pointer-to-member
        pairs copied in by this overlay's static initializer (the ROM words at
        0x02109a64..0x02109ab3 are the ten functions); see State below.
        Behavior reads it back after the update to special-case THROWN and to
@@ -164,7 +164,7 @@ struct daObjTatefuda_c : dBgActor_c {
 
     /* The five-state machine on mState: SetState enters a state (mState =
        state, then runs the row's enter routine) and UpdateState runs the
-       current state's update routine through data_ov002_0210e084. The rest
+       current state's update routine through sTatefudaStates. The rest
        are the five enter/update pairs plus the two helpers IDLE's update
        calls, the respawn reset and the shadow-matrix rebuild.
        RebuildModelMatrix rebuilds the model matrix from the sign's own
@@ -184,7 +184,7 @@ struct daObjTatefuda_c : dBgActor_c {
     void RebuildModelMatrix();
     void AttachToHolder();
 
-    /* mState values, as the rows of data_ov002_0210e084 read. Each row is
+    /* mState values, as the rows of sTatefudaStates read. Each row is
        {enter, update}. */
     enum State {
         STATE_IDLE    = 0,   /* standing; polls for a talk or a grab */

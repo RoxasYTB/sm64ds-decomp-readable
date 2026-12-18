@@ -85,7 +85,7 @@
       "evidence": "compiler emission of the class key function"
     },
     {
-      "symbol": "data_ov043_02112344",
+      "symbol": "sKm1KurumajikuResources",
       "address": "0x02112344",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -118,14 +118,14 @@
       "address": "0x02112610",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 1621; dExtSimpleModel_c::LoadFile reaches it through data_ov043_02112344.model"
+      "evidence": "model resource handle constructed with file ID 1621; dExtSimpleModel_c::LoadFile reaches it through sKm1KurumajikuResources.model"
     },
     {
       "symbol": "gKm1KurumajikuCollisionFile",
       "address": "0x02112608",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1622; dBgW_Kc::LoadFile reaches it through data_ov043_02112344.kcl"
+      "evidence": "collision resource handle constructed with file ID 1622; dBgW_Kc::LoadFile reaches it through sKm1KurumajikuResources.kcl"
     },
     {
       "symbol": "@99",

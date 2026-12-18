@@ -36,16 +36,16 @@ enum daObjFl_Koma_D_c_AssetId { ASSET_FL_KOMA_D_BMD = 0x05f5, ASSET_FL_KOMA_D_KC
 
 /* This descriptor matches the shared helpers in d_a_obj_kaitendai.cpp.
  * Defined at the bottom, after the handles it points at. */
-extern "C" ResourceDescriptor data_ov022_02113da4;
+extern "C" ResourceDescriptor sFlKomaDResources;
 
 daObjFl_Koma_D_c::~daObjFl_Koma_D_c() {}
 
 int daObjFl_Koma_D_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov022_02113da4);
+    return CleanupResourcesFrom(&sFlKomaDResources);
 }
 
 int daObjFl_Koma_D_c::InitResources() {
-    return InitResourcesFrom(&data_ov022_02113da4, 0x100);
+    return InitResourcesFrom(&sFlKomaDResources, 0x100);
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Koma_D_c through
@@ -70,7 +70,7 @@ ClsnFile gFlKomaDCollisionFile(ASSET_FL_KOMA_D_KCL);
  * collision handle and the ov064 CLPS block; both are kind:load pointers. */
 extern CLPS_Block data_ov064_0211bb4c;
 
-ResourceDescriptor data_ov022_02113da4 = {
+ResourceDescriptor sFlKomaDResources = {
     &gFlKomaDModelFile,
     &gFlKomaDCollisionFile,
     &data_ov064_0211bb4c,

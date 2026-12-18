@@ -44,7 +44,7 @@ struct BigBrickBlockAssets {
 
 extern BigBrickBlockAssets data_ov002_02108ab0[];
 /* Star-block (actor 0x10) render scale. */
-VecFx32 data_ov002_021089e0 = {0x1800, 0x1800, 0x1800};
+VecFx32 sBlockLRenderScale = {0x1800, 0x1800, 0x1800};
 extern s8 gCurrentSublevel; /* current level */
 extern u8 gCurrentStarId;
 
@@ -297,7 +297,7 @@ int daObjBlockL_c::Render() {
         /* The ROM copy-initializes the scale with one ldm/stm block move,
            which only a POD VecFx32 gives. A Vector3 built from the three
            fields grows Render 0xf8 -> 0x104. */
-        VecFx32 v = data_ov002_021089e0;
+        VecFx32 v = sBlockLRenderScale;
         mModel.Render(&v);
     } else {
         mModel.Render(0);
@@ -457,9 +457,9 @@ daObjBlockL_c *daObjBlockL_c_classInit_BLOCK_L() {
 
 /* Retail initializer order. The handles themselves land in address order
  * because their names sort that way; these definitions are the call order. */
-extern "C" ModelFile data_ov002_0210dcc0(1108);
-extern "C" ClsnFile data_ov002_0210dcb8(1109);
-extern "C" ModelFile data_ov002_0210dce0(1110);
-extern "C" ClsnFile data_ov002_0210dcc8(1111);
-extern "C" ModelFile data_ov002_0210dcd0(1425);
-extern "C" ClsnFile data_ov002_0210dcd8(1426);
+extern "C" ModelFile gBrokenBlockLModelFile(1108);
+extern "C" ClsnFile gBrokenBlockLCollisionFile(1109);
+extern "C" ModelFile gBrokenBlockLlModelFile(1110);
+extern "C" ClsnFile gBrokenBlockLlCollisionFile(1111);
+extern "C" ModelFile gBkFutaModelFile(1425);
+extern "C" ClsnFile gBkFutaCollisionFile(1426);

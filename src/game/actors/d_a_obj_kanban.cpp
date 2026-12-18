@@ -30,7 +30,7 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 
 /* The sign model's shared file; Cleanup releases it, Init loads it. Defined
  * at the end of this file so the constructor does not enter .text. */
-extern ModelFile data_ov085_02130858;
+extern ModelFile gObjKanbanModelFile;
 
 /* Collider offset in .rodata: fx32 0, -40.0 (20.12), 0. A Vector3 global
  * would register ~Vector3() and leave the words for __sinit to store. */
@@ -39,7 +39,7 @@ typedef struct {
     fx32 y;
     fx32 z;
 } KanbanColliderOffset;
-extern const KanbanColliderOffset data_ov085_0212f29c = {0, -0x28000, 0};
+extern const KanbanColliderOffset sKanbanColliderOffset = {0, -0x28000, 0};
 
 /* local extern: no shared header declares these. */
 extern "C" {
@@ -58,7 +58,7 @@ daObjKanban_c::~daObjKanban_c() {}
 /* One release. A wall sign owns exactly one shared file -- the sign
  * model -- and gives it back on the way out. */
 int daObjKanban_c::CleanupResources() {
-    data_ov085_02130858.Release();
+    gObjKanbanModelFile.Release();
     return 1;
 }
 
@@ -144,12 +144,12 @@ int daObjKanban_c::Behavior() {
 
 int daObjKanban_c::InitResources() {
     struct Vector3 v;
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov085_02130858);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gObjKanbanModelFile);
     mModel.SetFile(file, 1, -1);
     UpdateModelPosAndRotY();
-    v.x = data_ov085_0212f29c.x;
-    v.y = data_ov085_0212f29c.y;
-    v.z = data_ov085_0212f29c.z;
+    v.x = sKanbanColliderOffset.x;
+    v.y = sKanbanColliderOffset.y;
+    v.z = sKanbanColliderOffset.z;
     mdCcAcPos_c.Init(this, v, 0x78000, 0x64000, 0x4800002, 0);
     return 1;
 }
@@ -168,4 +168,4 @@ daObjKanban_c *daObjKanban_c_classInit(void) {
 extern "C" SpawnInfo<daObjKanban_c> g_profile_KANBAN = {
     daObjKanban_c_classInit, 0x00b7, 0x00a6, 0x00000002, 0x00060000, 0x00300000, 0x01000000, 0};
 
-ModelFile data_ov085_02130858(ASSET_OBJ_KANBAN_BMD);
+ModelFile gObjKanbanModelFile(ASSET_OBJ_KANBAN_BMD);

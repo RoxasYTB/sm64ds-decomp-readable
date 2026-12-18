@@ -28,19 +28,19 @@
       "end": "0x021129e4"
     },
     {
-      "name": ".data.data_ov036_02113b18",
+      "name": ".data.sRcKaitendaiSpinStep",
       "input_section": ".data",
       "start": "0x02113b18",
       "end": "0x02113b1c"
     },
     {
-      "name": ".data.data_ov036_02113b1c",
+      "name": ".data.sRcKaitendaiReverseSpinStep",
       "input_section": ".data",
       "start": "0x02113b1c",
       "end": "0x02113b20"
     },
     {
-      "name": ".data.data_ov036_02113b2c",
+      "name": ".data.sRcKaitendaiResources",
       "input_section": ".data",
       "start": "0x02113b2c",
       "end": "0x02113b38"
@@ -90,21 +90,21 @@
   ],
   "data": [
     {
-      "symbol": "data_ov036_02113b2c",
+      "symbol": "sRcKaitendaiResources",
       "address": "0x02113b2c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "ResourceDescriptor {model, collision, CLPS} InitResourcesFrom and CleanupResourcesFrom take; the words relocate to 0x02114050, 0x02114048 and the CLPS block at 0x02112bc8"
     },
     {
-      "symbol": "data_ov036_02113b18",
+      "symbol": "sRcKaitendaiSpinStep",
       "address": "0x02113b18",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "default start angle in a 4-byte retail slot, 0x138 of a 0x10000-per-turn circle"
     },
     {
-      "symbol": "data_ov036_02113b1c",
+      "symbol": "sRcKaitendaiReverseSpinStep",
       "address": "0x02113b1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -271,21 +271,21 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov036_02113b18",
+          "section": ".data.sRcKaitendaiSpinStep",
           "start": "0x02113b18",
           "end": "0x02113b1c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov036_02113b1c",
+          "section": ".data.sRcKaitendaiReverseSpinStep",
           "start": "0x02113b1c",
           "end": "0x02113b20",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov036_02113b2c",
+          "section": ".data.sRcKaitendaiResources",
           "start": "0x02113b2c",
           "end": "0x02113b38",
           "differingBytes": 0,
@@ -336,7 +336,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02113b18",
+            "section": ".data.sRcKaitendaiSpinStep",
             "original": [
               6
             ],
@@ -345,7 +345,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02113b1c",
+            "section": ".data.sRcKaitendaiReverseSpinStep",
             "original": [
               5
             ],
@@ -354,7 +354,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02113b2c",
+            "section": ".data.sRcKaitendaiResources",
             "original": [
               22
             ],
@@ -693,7 +693,7 @@
       "target_address": "0x02114064"
     },
     {
-      "section": ".data.data_ov036_02113b2c",
+      "section": ".data.sRcKaitendaiResources",
       "source": "0x02113b2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -703,7 +703,7 @@
       "target_address": "0x02114050"
     },
     {
-      "section": ".data.data_ov036_02113b2c",
+      "section": ".data.sRcKaitendaiResources",
       "source": "0x02113b30",
       "type": "R_ARM_ABS32",
       "kind": "load",
@@ -713,7 +713,7 @@
       "target_address": "0x02114048"
     },
     {
-      "section": ".data.data_ov036_02113b2c",
+      "section": ".data.sRcKaitendaiResources",
       "source": "0x02113b34",
       "type": "R_ARM_ABS32",
       "kind": "load",

@@ -17,7 +17,7 @@
  *
  * The flower runs a three-state machine (mState 0..2). The per-state
  * enter/update pairs live in the pointer-to-member table
- * data_ov002_021097bc, defined at the bottom of the file; its PMF fields
+ * sPowerUpItemStates, defined at the bottom of the file; its PMF fields
  * are zero in the overlay image and filled at run time by this TU's
  * __sinit from six descriptor records.
  *
@@ -55,7 +55,7 @@
  * (pmf[1]) and a name literal. */
 typedef void (daObjPowerUpItem_c::*FlowerPMF)();
 struct FlowerEntry { FlowerPMF pmf[2]; const char *name; };
-extern FlowerEntry data_ov002_021097bc[3];
+extern FlowerEntry sPowerUpItemStates[3];
 
 /* Values of mState, by the transitions between the helpers below. */
 enum {
@@ -275,13 +275,13 @@ void daObjPowerUpItem_c::BeginLaunched()
 void daObjPowerUpItem_c::SetState(int i) {
   mState = i;
   int j = mState;
-  (this->*data_ov002_021097bc[j].pmf[0])();
+  (this->*sPowerUpItemStates[j].pmf[0])();
 }
 
 /* Runs the current state's per-frame update. */
 void daObjPowerUpItem_c::UpdateState() {
   int j = mState;
-  (this->*data_ov002_021097bc[j].pmf[1])();
+  (this->*sPowerUpItemStates[j].pmf[1])();
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -522,7 +522,7 @@ static char s_openWaitName[12] = "OPEN_WAIT";
  * descriptor objects mwccarm materializes for the PMF constants are numbered
  * clear of the anonymous objects earlier TUs already pinned (@NNN is a shared
  * namespace). */
-FlowerEntry data_ov002_021097bc[3] = {
+FlowerEntry sPowerUpItemStates[3] = {
     {&daObjPowerUpItem_c::BeginLaunched, &daObjPowerUpItem_c::StateLaunched, s_closeName},
     {&daObjPowerUpItem_c::BeginOpening,  &daObjPowerUpItem_c::StateOpening,  s_openName},
     {&daObjPowerUpItem_c::BeginResting,  &daObjPowerUpItem_c::StateResting,  s_openWaitName},

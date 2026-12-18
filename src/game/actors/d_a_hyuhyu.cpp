@@ -82,19 +82,19 @@ typedef int (daHyuhyu_c::*HyuhyuStateFn)();
 
 /* The six state member-pointer records live in .data; the static initializer copies them into the
  * three state records below, one {enter, execute} pair each. */
-extern HyuhyuStateFn data_ov091_02135364; /* StateWaitInit */
-extern HyuhyuStateFn data_ov091_0213535c; /* StateWaitMain */
-extern HyuhyuStateFn data_ov091_0213534c; /* StateBlowInit */
-extern HyuhyuStateFn data_ov091_02135354; /* StateBlowMain */
-extern HyuhyuStateFn data_ov091_02135344; /* StateGustFlyInit */
-extern HyuhyuStateFn data_ov091_0213533c; /* StateGustFlyMain */
+extern HyuhyuStateFn sHyuhyuWaitInitPmf; /* StateWaitInit */
+extern HyuhyuStateFn sHyuhyuWaitMainPmf; /* StateWaitMain */
+extern HyuhyuStateFn sHyuhyuBlowInitPmf; /* StateBlowInit */
+extern HyuhyuStateFn sHyuhyuBlowMainPmf; /* StateBlowMain */
+extern HyuhyuStateFn sHyuhyuGustFlyInitPmf; /* StateGustFlyInit */
+extern HyuhyuStateFn sHyuhyuGustFlyMainPmf; /* StateGustFlyMain */
 
-daHyuhyu_c_State sHyuhyuWaitState = {data_ov091_02135364,
-                                        data_ov091_0213535c}; /* cloud: waiting */
-daHyuhyu_c_State sHyuhyuBlowState = {data_ov091_0213534c,
-                                        data_ov091_02135354}; /* cloud: blowing */
-daHyuhyu_c_State sHyuhyuGustFlyState = {data_ov091_02135344,
-                                        data_ov091_0213533c}; /* gust: flying */
+daHyuhyu_c_State sHyuhyuWaitState = {sHyuhyuWaitInitPmf,
+                                        sHyuhyuWaitMainPmf}; /* cloud: waiting */
+daHyuhyu_c_State sHyuhyuBlowState = {sHyuhyuBlowInitPmf,
+                                        sHyuhyuBlowMainPmf}; /* cloud: blowing */
+daHyuhyu_c_State sHyuhyuGustFlyState = {sHyuhyuGustFlyInitPmf,
+                                        sHyuhyuGustFlyMainPmf}; /* gust: flying */
 
 /* The dEnemyBase_c C2, the vptr store and the dCcAc_c / dBgCh_Actr /
    dExtAnmModel_c C1s at 0x110 / 0x144 / 0x300 all fall out of the one `new`. */

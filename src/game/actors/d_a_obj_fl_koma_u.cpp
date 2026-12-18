@@ -33,15 +33,15 @@ struct FileTable {
     CLPS_Block *clps;
 };
 
-extern const FileTable data_ov064_0211adbc;
+extern const FileTable sFlKomaUFiles;
 
 daObjFl_KomaU_c::~daObjFl_KomaU_c() {}
 
 s32 daObjFl_KomaU_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov064_0211adbc.model->Release();
-    data_ov064_0211adbc.collision->Release();
+    sFlKomaUFiles.model->Release();
+    sFlKomaUFiles.collision->Release();
     return 1;
 }
 
@@ -120,13 +120,13 @@ s32 daObjFl_KomaU_c::Behavior() {
 s32 daObjFl_KomaU_c::InitResources() {
     int i;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov064_0211adbc.model), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlKomaUFiles.model), 1, -1);
     for (i = 0; i < 8; i++)
         mColliders[i].Init(mPos, 0x4b000, 0x96000, 0x200002, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov064_0211adbc.collision), mClsnMat, 0x199,
-                          mAngle.y, *data_ov064_0211adbc.clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sFlKomaUFiles.collision), mClsnMat, 0x199,
+                          mAngle.y, *sFlKomaUFiles.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     return 1;
 }
@@ -143,12 +143,12 @@ daObjFl_KomaU_c *daObjFl_KomaU_c_classInit() {
 ModelFile gFlKomaUModelFile(ASSET_FL_KOMA_U_BMD);
 ClsnFile gFlKomaUCollisionFile(ASSET_FL_KOMA_U_KCL);
 
-CLPS_Block data_ov064_0211bdac = {
+CLPS_Block sFlKomaUClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-extern const FileTable data_ov064_0211adbc = {&gFlKomaUModelFile, &gFlKomaUCollisionFile,
-                                              &data_ov064_0211bdac};
+extern const FileTable sFlKomaUFiles = {&gFlKomaUModelFile, &gFlKomaUCollisionFile,
+                                              &sFlKomaUClpsBlock};

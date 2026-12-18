@@ -235,8 +235,8 @@ data_ov009_02113e64 kind:bss addr:0x02113e64
 data_ov009_02113e6c kind:bss addr:0x02113e6c ambiguous
 data_ov009_02113e70 kind:bss addr:0x02113e70
 data_ov009_02113e7c kind:bss addr:0x02113e7c
-data_ov009_02113e88 kind:bss addr:0x02113e88
-data_ov009_02113e90 kind:bss addr:0x02113e90
+gMcMetalnetCollisionFile kind:bss addr:0x02113e88
+gMcMetalnetModelFile kind:bss addr:0x02113e90
 @401 kind:bss addr:0x02113e98
 @400 kind:bss addr:0x02113ea4
 gMcFlagWaitAnimationFile kind:bss addr:0x02113eb0

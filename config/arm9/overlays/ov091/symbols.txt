@@ -3,8 +3,8 @@ _ZN23daObjRotateUpdownLift_cD0Ev kind:function(arm,size=0x60) addr:0x02130f4c
 _ZN23daObjRotateUpdownLift_c11ResetToHomeEv kind:function(arm,size=0xc4) addr:0x02130fac
 _ZN23daObjRotateUpdownLift_c4KillEv kind:function(arm,size=0x8c) addr:0x02131070
 _ZN23daObjRotateUpdownLift_c15OnHitByMegaCharER7daPly_c kind:function(arm,size=0x64) addr:0x021310fc
-_ZN23daObjRotateUpdownLift_c19func_ov091_02131160Ev kind:function(arm,size=0x1e0) addr:0x02131160
-_ZN23daObjRotateUpdownLift_c19func_ov091_02131340Ev kind:function(arm,size=0x48) addr:0x02131340
+_ZN23daObjRotateUpdownLift_c19UpdateShadowAndClipEv kind:function(arm,size=0x1e0) addr:0x02131160
+_ZN23daObjRotateUpdownLift_c16WriteModelMatrixEv kind:function(arm,size=0x48) addr:0x02131340
 _ZN23daObjRotateUpdownLift_c16CleanupResourcesEv kind:function(arm,size=0x80) addr:0x02131388
 _ZN23daObjRotateUpdownLift_c6RenderEv kind:function(arm,size=0x60) addr:0x02131408
 _ZN23daObjRotateUpdownLift_c8BehaviorEv kind:function(arm,size=0x488) addr:0x02131468
@@ -89,11 +89,11 @@ _ZN10daHyuhyu_c16OnAimedAtWithEggEv kind:function(arm,size=0x8) addr:0x02134484
 _ZN10daHyuhyu_c13OnTurnIntoEggER7daPly_c kind:function(arm,size=0xc) addr:0x0213448c
 _ZN10daHyuhyu_c13OnYoshiTryEatEv kind:function(arm,size=0x8) addr:0x02134498
 _Z20daHyuhyu_c_classInitv kind:function(arm,size=0x48) addr:0x021344a0
-data_ov091_021344e8 kind:data(any) addr:0x021344e8
+sRotateUpdownLiftStepLengths kind:data(any) addr:0x021344e8
 gLinelift2CollisionFiles kind:data(any) addr:0x021344f4
 gLinelift2ModelFiles kind:data(any) addr:0x021344fc
-data_ov091_02134504 kind:data(any) addr:0x02134504
-data_ov091_02134514 kind:data(any) addr:0x02134514
+sSimpleLiftMoveTimers kind:data(any) addr:0x02134504
+sSimpleLiftAngleOffsets kind:data(any) addr:0x02134514
 __sinit_d_a_obj_rotate_updown_lift.cpp kind:function(arm,size=0xb8) addr:0x02134524
 __sinit_d_a_linelift2.cpp kind:function(arm,size=0x10c) addr:0x021345dc
 __sinit_d_a_obj_simple_lift.cpp kind:function(arm,size=0x248) addr:0x021346e8
@@ -106,15 +106,15 @@ __sinit_d_a_hyuhyu.cpp kind:function(arm,size=0x138) addr:0x02134a30
 .p__sinit_d_a_dsn.cpp kind:data(word) addr:0x02134b74
 .p__sinit_d_a_obj_pile.cpp kind:data(word) addr:0x02134b78
 .p__sinit_d_a_hyuhyu.cpp kind:data(word) addr:0x02134b7c
-data_ov091_02134ba0 kind:data(any) addr:0x02134ba0
-data_ov091_02134bac kind:data(any) addr:0x02134bac
-data_ov091_02134bb8 kind:data(any) addr:0x02134bb8
+sRotateUpdownLiftClipHeights kind:data(any) addr:0x02134ba0
+sRotateUpdownLiftShadowBaseY kind:data(any) addr:0x02134bac
+sRotateUpdownLiftShadowSizeZ kind:data(any) addr:0x02134bb8
 _ZTI23daObjRotateUpdownLift_c kind:data(any) addr:0x02134bc4
-data_ov091_02134bd0 kind:data(any) addr:0x02134bd0
+sRotateUpdownLiftShadowSizeX kind:data(any) addr:0x02134bd0
 _ZTS23daObjRotateUpdownLift_c kind:data(any) addr:0x02134bdc
 g_profile_UPDOWN_LIFT kind:data(any) addr:0x02134bf8 ambiguous
 g_profile_HS_UPDOWN_LIFT kind:data(any) addr:0x02134c14 ambiguous
-data_ov091_02134c30 kind:data(any) addr:0x02134c30
+sRotateUpdownLiftFiles kind:data(any) addr:0x02134c30
 data_ov091_02134c34 kind:data(any) addr:0x02134c34
 data_ov091_02134c38 kind:data(any) addr:0x02134c38
 _ZTV23daObjRotateUpdownLift_c kind:data(any) addr:0x02134c5c
@@ -138,7 +138,7 @@ g_profile_RC_RIFT01 kind:data(any) addr:0x02134fb4 ambiguous
 g_profile_KM2_RIFUT01 kind:data(any) addr:0x02134fd0 ambiguous
 g_profile_KM2_RIFUT02 kind:data(any) addr:0x02134fec ambiguous
 g_profile_BK_TRANSBAR kind:data(any) addr:0x02135008 ambiguous
-data_ov091_02135024 kind:data(any) addr:0x02135024
+sSimpleLiftAssets kind:data(any) addr:0x02135024
 data_ov091_02135028 kind:data(any) addr:0x02135028
 data_ov091_0213502c kind:data(any) addr:0x0213502c
 _ZTV17daObjSimpleLift_c kind:data(any) addr:0x02135080
@@ -153,12 +153,12 @@ _ZTI11daObjPile_c kind:data(any) addr:0x0213527c
 _ZTS11daObjPile_c kind:data(any) addr:0x02135288
 g_profile_PILE kind:data(any) addr:0x02135298 ambiguous
 _ZTV11daObjPile_c kind:data(any) addr:0x021352bc
-data_ov091_0213533c kind:data(any) addr:0x0213533c
-data_ov091_02135344 kind:data(any) addr:0x02135344
-data_ov091_0213534c kind:data(any) addr:0x0213534c
-data_ov091_02135354 kind:data(any) addr:0x02135354
-data_ov091_0213535c kind:data(any) addr:0x0213535c
-data_ov091_02135364 kind:data(any) addr:0x02135364
+sHyuhyuGustFlyMainPmf kind:data(any) addr:0x0213533c
+sHyuhyuGustFlyInitPmf kind:data(any) addr:0x02135344
+sHyuhyuBlowInitPmf kind:data(any) addr:0x0213534c
+sHyuhyuBlowMainPmf kind:data(any) addr:0x02135354
+sHyuhyuWaitMainPmf kind:data(any) addr:0x0213535c
+sHyuhyuWaitInitPmf kind:data(any) addr:0x02135364
 _ZTI10daHyuhyu_c kind:data(any) addr:0x0213536c
 _ZTS10daHyuhyu_c kind:data(any) addr:0x02135378
 g_profile_HYUHYU kind:data(any) addr:0x02135388 ambiguous

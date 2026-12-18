@@ -28,11 +28,11 @@ enum d_a_obj_km2_gura_AssetId { ASSET_KM2_GURA_BMD = 0x065f, ASSET_KM2_GURA_KCL 
 
 #include "ResourceDescriptor.h"
 
-extern ModelFile data_ov045_02113220;
-extern ClsnFile data_ov045_02113228;
+extern ModelFile gKm2GuraModelFile;
+extern ClsnFile gKm2GuraCollisionFile;
 extern CLPS_Block data_ov045_021124f0;
 
-extern "C" ResourceDescriptor data_ov045_02112fdc = {&data_ov045_02113220, &data_ov045_02113228,
+extern "C" ResourceDescriptor sKm2GuraResources = {&gKm2GuraModelFile, &gKm2GuraCollisionFile,
                                                      &data_ov045_021124f0};
 
 daObjKm2_Gura_c *daObjKm2_Gura_c_classInit() {
@@ -51,14 +51,14 @@ extern "C" SpawnInfo<daObjKm2_Gura_c> g_profile_KM2_GURA = {
 };
 
 s32 daObjKm2_Gura_c::InitResources() {
-    return InitResourcesFrom(&data_ov045_02112fdc);
+    return InitResourcesFrom(&sKm2GuraResources);
 }
 
 s32 daObjKm2_Gura_c::CleanupResources() {
-    return CleanupResourcesFrom(&data_ov045_02112fdc);
+    return CleanupResourcesFrom(&sKm2GuraResources);
 }
 
 /* Source order is construction order: model file 1631, then the collision
  * file 1632. The compiler registers each destructor beside the object. */
-ModelFile data_ov045_02113220(ASSET_KM2_GURA_BMD);
-ClsnFile data_ov045_02113228(ASSET_KM2_GURA_KCL);
+ModelFile gKm2GuraModelFile(ASSET_KM2_GURA_BMD);
+ClsnFile gKm2GuraCollisionFile(ASSET_KM2_GURA_KCL);
