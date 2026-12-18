@@ -37,6 +37,7 @@
 // do not link.
 
 #include "dScDSMT_c.h"
+#include "ProfileId.h"
 #include "SpawnInfo.h"
 #include "types.h"
 #include "Sound.h"
@@ -288,11 +289,11 @@ s32 dScDSMT_c::Behavior() {
             LoadOverlay((int)&OVERLAY_100_ID);
             LoadOverlay((int)&OVERLAY_102_ID);
         }
-        dScene_c::StartSceneFade(6, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0x7fff);
     } else if (result == 7) {
         StartMinigameMenu(0);
     } else if (result == 2) {
-        dScene_c::StartSceneFade(1, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0x7fff);
     }
 
     dScene_c::SetFaders(&fader);

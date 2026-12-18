@@ -43,6 +43,8 @@
 #pragma defer_codegen off
 
 #include "types.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "PlayerInput.h"
 #include "private/controller_input.h"
@@ -493,7 +495,7 @@ s32 dScEntry_c::InitResultResources() {
     }
 
     SetSteps(&sEntryResultsSteps);
-    mEntObj = (dEntObj_c *)dBase_c::Spawn(0x15a, gCurrentScene, 1, 0);
+    mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, 1, 0);
     return 1;
 }
 
@@ -539,7 +541,7 @@ s32 dScEntry_c::InitEntryResources() {
         mode = 2;
     }
 
-    mEntObj = (dEntObj_c *)dBase_c::Spawn(0x15a, gCurrentScene, mode, 0);
+    mEntObj = (dEntObj_c *)dBase_c::Spawn(PROFILE_ENTRY_OBJECT, gCurrentScene, mode, 0);
     return 1;
 }
 
@@ -945,7 +947,7 @@ void dScEntry_c::UpdateQuit() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
         return;
-    dScene_c::StartSceneFade(1, 0, 0);
+    dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
     Sound::StopLoadedMusic_Layer1(60);
     data_02092778 = 1;
 }
@@ -1045,7 +1047,7 @@ void dScEntry_c::UpdateRematchSync() {
             gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
         mDisconnectHideMask = 0;
         mRenderStep = 0;
-        dScene_c::StartSceneFade(6, 2, 0);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, 2, 0);
         data_02092778 = 1;
         return;
     }
@@ -1922,7 +1924,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         func_02030a78();
         {
             if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
-                if (GetOwnerLanguage() == 3)
+                if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
                     Message::DisplayMessageVS(0xa5, 0xb0, 0x15, -1);
                 else
                     Message::DisplayMessageVS(0xc5, 0xb0, 0x15, -1);

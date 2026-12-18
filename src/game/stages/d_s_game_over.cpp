@@ -40,6 +40,8 @@ enum dScGameOver_c_AssetId {
 };
 
 #include "dScGameOver_c.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx.h"
@@ -202,13 +204,13 @@ s32 dScGameOver_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
     SetBg2Offset(0, 0);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         f = LoadFile(FILE_D_2D_GAME_OVER_BG_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         f = LoadFile(FILE_D_2D_GAME_OVER_BG_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         f = LoadFile(FILE_D_2D_GAME_OVER_BG_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         f = LoadFile(FILE_D_2D_GAME_OVER_BG_F_NCG_BIN);
     } else {
         f = LoadFile(FILE_D_2D_GAME_OVER_BG_E_NCG_BIN);
@@ -256,13 +258,13 @@ s32 dScGameOver_c::InitResources() {
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     SetSubBg1Offset(0, 0);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN);
     } else {
         f = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN);
@@ -375,7 +377,7 @@ s32 dScGameOver_c::Behavior() {
                     if (mSelection == 0)
                         ContinueAfterGameOver();
                     else
-                        dScene_c::StartSceneFade(1, 0, 0);
+                        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
                     Sound::StopLoadedMusic_Layer1(60);
                 }
             }

@@ -18,6 +18,8 @@
  */
 #pragma defer_codegen off
 #include "common.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "Sublevel.h"
 #include "PlayerInput.h"
 #include "nitro/hw/registers.h"
@@ -599,7 +601,7 @@ s32 dScStarSel_c::Behavior() {
             }
             if (mExitDelay == 0 ||
                 (SublevelToLevel(gNextSublevel) > 0xe && IsButtonInputValid() != 0)) {
-                StartSceneFade(3, 0, 0);
+                StartSceneFade(PROFILE_STAGE, 0, 0);
                 gSceneColorFader.color = 0x7fff;
                 if (SublevelToLevel(gNextSublevel) <= 0xe) {
                     gNextStarId = mSelectedPlate + 1;
@@ -959,13 +961,13 @@ s32 dScStarSel_c::InitResources() {
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
                              GX_BG_CHARBASE_0x10000);
         G2_BG2Mosaic(0);
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_S_NCG_BIN);
-        } else if (GetOwnerLanguage() == 4) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
             file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_I_NCG_BIN);
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_G_NCG_BIN);
-        } else if (GetOwnerLanguage() == 2) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
             file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_F_NCG_BIN);
         } else {
             file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_NCG_BIN);
@@ -982,13 +984,13 @@ s32 dScStarSel_c::InitResources() {
         gMainScreenLayers |= DISPLAY_LAYER_BG2;
         GXS_LoadBGPltt(&sStarSelectSubBackdropColor, 0, 2);
     }
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         file = LoadFile(ASSET_D_2D_CMN_ICON_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         file = LoadFile(ASSET_D_2D_CMN_ICON_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         file = LoadFile(ASSET_D_2D_CMN_ICON_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         file = LoadFile(ASSET_D_2D_CMN_ICON_F_NCG_BIN);
     } else {
         file = LoadFile(ASSET_D_2D_CMN_ICON_E_NCG_BIN);
@@ -998,13 +1000,13 @@ s32 dScStarSel_c::InitResources() {
     file = LoadFile(ASSET_D_2D_BTM_ICON_NCG_BIN);
     DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + 0x2000);
     Deallocate(file);
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         file = LoadFile(0xB00A);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         file = LoadFile(0xAC0A);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         file = LoadFile(0xA80A);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         file = LoadFile(0xA40A);
     } else {
         file = LoadFile(0xA00A);
@@ -1014,13 +1016,13 @@ s32 dScStarSel_c::InitResources() {
     file = LoadFile(ASSET_D_2D_BTM_ICON_NCL_BIN);
     GX_LoadOBJPltt(file, 0x120, 0xE0);
     Deallocate(file);
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_F_NCG_BIN);
     } else {
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_NCG_BIN);

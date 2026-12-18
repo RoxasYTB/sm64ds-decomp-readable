@@ -25,6 +25,7 @@
  */
 
 #include "dScTitle_c.h"
+#include "ProfileId.h"
 #include "SpawnInfo.h"
 #include "decl_common.h"
 #include "Sound.h"
@@ -243,17 +244,17 @@ s32 dScTitle_c::Behavior() {
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
         if (t == -1 || IsTouchStarted()) {
-            dScene_c::StartSceneFade(5, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, 0);
             Sound::StopLoadedMusic_Layer1(60);
         } else if (t == -2) {
-            dScene_c::StartSceneFade(6, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0);
             Sound::StopLoadedMusic_Layer1(60);
         } else {
             gGameMode = 0;
             LoadLevelNoReturn(t, sTitleLevelEntries[i].entranceID, 1, 0);
             SetPlayerGlobals();
             SetNumPlayers(1);
-            dScene_c::StartSceneFade(4, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_STAR_SELECT, 0, 0);
             gSceneColorFader.color = 0x7fff;
         }
     } else {

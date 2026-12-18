@@ -38,6 +38,8 @@
 enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
 
 #include "KuppaScript.h"
+#include "ProfileId.h"
+#include "nitro/os/ownerInfo.h"
 #include "Sublevel.h"
 #include "types.h"
 #include "nitro/gx/gx_bgcnt.h"
@@ -770,9 +772,9 @@ void dScStage_c::VE_Update() {
     }
     case 1: {
         if (sSelectedMenuButton == 0) {
-            dScene_c::StartSceneFade(6, 1, 0);
+            dScene_c::StartSceneFade(PROFILE_ENTRY, 1, 0);
         } else {
-            dScene_c::StartSceneFade(1, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
         }
         sVsExitScreenStep = 2;
         gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
@@ -847,13 +849,13 @@ void dScStage_c::LC_Render() {
 
     if (SublevelToLevel(gLastCourseSublevel) >= 0xf &&
         SublevelToLevel(gLastCourseSublevel) < 0x15) {
-        if (GetOwnerLanguage() == 5)
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 4)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 3)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 2)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
         else
             OAM::Render(0, &OAM::LC_CONGRATULATIONS, 128, 56, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -861,24 +863,24 @@ void dScStage_c::LC_Render() {
 
     if (sLevelClearNewRecord != 0) {
         if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= 0xf) {
-            if (GetOwnerLanguage() == 5)
+            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
-            else if (GetOwnerLanguage() == 4)
+            else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
-            else if (GetOwnerLanguage() == 3)
+            else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
-            else if (GetOwnerLanguage() == 2)
+            else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
             else
                 OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 112, -1, -1, 0x1000, 0x1000, 0, -1);
         } else {
-            if (GetOwnerLanguage() == 5)
+            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
-            else if (GetOwnerLanguage() == 4)
+            else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
-            else if (GetOwnerLanguage() == 3)
+            else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
-            else if (GetOwnerLanguage() == 2)
+            else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
             else
                 OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 128, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -1084,7 +1086,7 @@ void dScStage_c::LC_Update() {
         if (sSelectedMenuButton != 1) {
             gMeterCounterSlideState = 5;
         } else {
-            dScene_c::StartSceneFade(1, 0, 0);
+            dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
             gMeterCounterSlideState = 0;
             Sound::StopLoadedMusic_Layer1(10);
             {
@@ -1310,10 +1312,10 @@ void dScStage_c::PS_Render() {
     if ((unsigned char)(f248b + 0xf9) <= 1) {
         if (sSelectedMenuButton == 3) {
             if (sBackButtonSelected == 0) {
-                if (GetOwnerLanguage() == 5) {
+                if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
                     OAM::Render(true, &OAM::TINY_STAR, 70, ((sSelectedMenuButton * 5) + 6) * 8, -1,
                                 -1, 0);
-                } else if (GetOwnerLanguage() == 3) {
+                } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
                     OAM::Render(true, &OAM::TINY_STAR, 78, ((sSelectedMenuButton * 5) + 6) * 8, -1,
                                 -1, 0);
                 } else {
@@ -1327,22 +1329,22 @@ void dScStage_c::PS_Render() {
         } else {
             OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0);
         }
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             OAM::Render(0, gControllerModeTextsEs[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
-        if (GetOwnerLanguage() == 4) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
             OAM::Render(0, gControllerModeTextsIt[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
-        if (GetOwnerLanguage() == 3) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             OAM::Render(0, gControllerModeTextsDe[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
         }
-        if (GetOwnerLanguage() == 2) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
             OAM::Render(0, gControllerModeTextsFr[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
                         0x1000, 0, -1);
             return;
@@ -1358,9 +1360,9 @@ void dScStage_c::PS_Render() {
 
     if (sSelectedMenuButton == 2) {
         if (sBackButtonSelected == 0) {
-            if (GetOwnerLanguage() == 5) {
+            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
                 OAM::Render(true, &OAM::TINY_STAR, 70, 168, -1, -1, 0);
-            } else if (GetOwnerLanguage() == 3) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
                 OAM::Render(true, &OAM::TINY_STAR, 78, 168, -1, -1, 0);
             } else {
                 OAM::Render(true, &OAM::TINY_STAR, 86, 168, -1, -1, 0);
@@ -1407,7 +1409,7 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
     int data_0x2000;
     int j;
 
-    if (GetOwnerLanguage() == 5 || GetOwnerLanguage() == 3)
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
         base = 2;
     else
         base = 0;
@@ -2009,7 +2011,7 @@ void dScStage_c::PS_Update() {
         }
     }
     case 6: {
-        dScene_c::StartSceneFade(1, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
         gActorUpdateMask = gNextActorUpdateMask;
         sStopMusicDuringFade = 1;
@@ -2020,16 +2022,16 @@ void dScStage_c::PS_Update() {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         if (sPausedWithSelect != 0) {
-            if (GetOwnerLanguage() == 5) {
+            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
                 LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == 4) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
                 LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == 3) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
                 LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == 2) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
                 LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
             } else {
@@ -2037,16 +2039,16 @@ void dScStage_c::PS_Update() {
                                      G2S_GetBG1ScrPtr());
             }
         } else {
-            if (GetOwnerLanguage() == 5) {
+            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
                 LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == 4) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
                 LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == 3) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
                 LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == 2) {
+            } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
                 LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
             } else {
@@ -2093,12 +2095,12 @@ void dScStage_c::PS_Update() {
             if (IsButtonInputValid() == 0)
                 return;
         }
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             slot = gActivePlayerSlot;
             firstw = 0x64;
             tx = gTouchInfo[slot].x;
             relx = (tx - 0x44);
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             slot = gActivePlayerSlot;
             firstw = 0x74;
             tx = gTouchInfo[slot].x;
@@ -2290,12 +2292,12 @@ void dScStage_c::PS_Update() {
             if (IsButtonInputValid() == 0)
                 return;
         }
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             slot = gActivePlayerSlot;
             firstw = 0x70;
             tx = gTouchInfo[slot].x;
             relx = (tx - 0x40);
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             slot = gActivePlayerSlot;
             firstw = 0x60;
             tx = gTouchInfo[slot].x;
@@ -2645,7 +2647,7 @@ void dScStage_c::PS_Update() {
             gGamePaused = 2;
             return;
         }
-        dScene_c::StartSceneFade(1, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
         sStopMusicDuringFade = 1;
         dScStage_c::PS_Cleanup();
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -2729,7 +2731,7 @@ void dScStage_c::PS_Update() {
             gGamePaused = 2;
             return;
         }
-        dScene_c::StartSceneFade(1, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
         sStopMusicDuringFade = 1;
         dScStage_c::PS_Cleanup();
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -2738,7 +2740,7 @@ void dScStage_c::PS_Update() {
     }
     case 0x13: {
         if (IsVsMode() && data_0209fc68 == 0) {
-            dScene_c::StartSceneFade(6, 1, 0);
+            dScene_c::StartSceneFade(PROFILE_ENTRY, 1, 0);
             sStopMusicDuringFade = 1;
             dScStage_c::PS_Cleanup();
             gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
@@ -3007,7 +3009,7 @@ extern "C" void KillPlayer(void) {
     if (gNumLives != 0)
         SetNextLevel(2);
     else
-        dScene_c::StartSceneFade(8, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, 0);
     StartExitFaderWipe(4);
     func_02012790(0x18);
 }
@@ -3018,7 +3020,7 @@ void HitDeathPlane(int arg) {
     if (gNumLives != 0 || arg == 0)
         SetNextLevel(arg);
     else
-        dScene_c::StartSceneFade(8, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, 0);
     StartExitFaderWipe(6);
 }
 
@@ -3140,13 +3142,13 @@ void dScStage_c::RenderVsModeNewStar() {
         return;
     sVsNewStarTimer = timer - gFrameStep;
     if (sVsNewStarTimer % 60 >= 10) {
-        if (GetOwnerLanguage() == 5)
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 4)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 3)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 2)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
         else
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -3180,13 +3182,13 @@ void dScStage_c::RenderVsModeCountdown() {
     if (count < data_0209fc50)
         return;
     if (gVsCountdownNumber != 0) {
-        if (GetOwnerLanguage() == 5)
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 4)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 3)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
-        else if (GetOwnerLanguage() == 2)
+        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
         else
             OAM::Render(0, &OAM::VS_GET_THE_STAR, 128, 48, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -3196,13 +3198,13 @@ void dScStage_c::RenderVsModeCountdown() {
     }
     if (sVsCountdownTimer == 0)
         return;
-    if (GetOwnerLanguage() == 5)
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
         OAM::Render(0, &OAM::VS_GO_ES, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
-    else if (GetOwnerLanguage() == 4)
+    else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
         OAM::Render(0, &OAM::VS_GO_IT, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
-    else if (GetOwnerLanguage() == 3)
+    else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
         OAM::Render(0, &OAM::VS_GO_DE, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
-    else if (GetOwnerLanguage() == 2)
+    else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
         OAM::Render(0, &OAM::VS_GO_FR, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
     else
         OAM::Render(0, &OAM::VS_GO, 128, 80, -1, -1, 0x1000, 0x1000, 0, -1);
@@ -3566,9 +3568,9 @@ extern "C" void ExitMinigameMenu(void) {
     if (sReturnToRecRoom) {
         LoadLevelNoReturn(SUBLEVEL_PLAYROOM, 4, 1, 0);
         gCurrentSublevel = SUBLEVEL_BOMBHEI_MAP;
-        dScene_c::StartSceneFade(3, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
     } else {
-        dScene_c::StartSceneFade(1, 0, 0);
+        dScene_c::StartSceneFade(PROFILE_DSMT, 0, 0);
     }
 }
 
@@ -3577,7 +3579,7 @@ extern "C" void ExitMinigameMenu(void) {
 void StartMinigameMenu(u8 returnToRecRoom) {
     sReturnToRecRoom = returnToRecRoom;
     dScene_c::SetAndStopColorFader();
-    dScene_c::StartSceneFade(5, 0, 0x7fff);
+    dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, 0x7fff);
 }
 
 /* Set up VS mode: mark the game mode, initialise the player globals, start
@@ -3585,7 +3587,7 @@ void StartMinigameMenu(u8 returnToRecRoom) {
 void PrepareVsMode(void) {
     gGameMode = 1;
     SetPlayerGlobals();
-    dScene_c::StartSceneFade(3, 0, 0x7fff);
+    dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
     SaveData::SetDefaultValues(&gSaveBlock.file);
 }
 
@@ -3604,7 +3606,7 @@ extern "C" void StartFile(s8 levelID, u8 entranceID) {
     SetNumPlayers(1);
     gLastCourseSublevel = 6;
     gCollectedStarId = 0;
-    dScene_c::StartSceneFade(3, 0, 0x7fff);
+    dScene_c::StartSceneFade(PROFILE_STAGE, 0, 0x7fff);
 }
 
 int StartWithFarCamera(void) {
@@ -4162,7 +4164,7 @@ int dScStage_c::Behavior() {
                             VE_Update();
                     }
                 } else {
-                    dScene_c::StartSceneFade(7, 0, 0);
+                    dScene_c::StartSceneFade(PROFILE_RESULT, 0, 0);
                     data_02092778 = 1;
                     data_0209d4b0 = 0;
                 }
@@ -4176,9 +4178,9 @@ int dScStage_c::Behavior() {
         if (!IsCastleFallCutsceneRunning() && lvl <= 0xe && lvl != lvl2 &&
             gCheckpointSublevel < 0 &&
             (gNextSublevel != SUBLEVEL_TERESA_HOUSE || sNextEntranceId != 4)) {
-            dScene_c::SetSceneToSpawn(4, 0);
+            dScene_c::SetSceneToSpawn(PROFILE_STAR_SELECT, 0);
         } else {
-            dScene_c::SetSceneToSpawn(3, 0);
+            dScene_c::SetSceneToSpawn(PROFILE_STAGE, 0);
         }
         if ((IsLevelInsideCastle(gCurrentSublevel) == 0 ||
              IsLevelInsideCastle(gNextSublevel) == 0) &&
@@ -4915,13 +4917,13 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
 
     if (vsMode == 0) {
         LoadFont(0);
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == 4) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == 2) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
         } else {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
@@ -4982,13 +4984,13 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                           GX_BG_CHARBASE_0x00000);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN, G2S_GetBG0CharPtr());
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN, G2S_GetBG0CharPtr());
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN, G2S_GetBG0CharPtr());
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN, G2S_GetBG0CharPtr());
     } else {
         LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN, G2S_GetBG0CharPtr());
@@ -4999,19 +5001,19 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screenMap + 0x800);
     LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screenMap + 0x1000);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
                              screenMap + 0x1800);
         LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screenMap + 0x2000);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
                              screenMap + 0x1800);
         LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screenMap + 0x2000);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
                              screenMap + 0x1800);
         LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screenMap + 0x2000);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
                              screenMap + 0x1800);
         LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screenMap + 0x2000);
@@ -5029,13 +5031,13 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         if (data_0209fc68 != 0) {
             return;
         }
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == 4) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == 2) {
+        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
         } else {
             LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());

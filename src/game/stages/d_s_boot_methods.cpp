@@ -14,6 +14,7 @@
 enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 
 #include "dScBoot_c.h"
+#include "nitro/os/ownerInfo.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx.h"
@@ -214,13 +215,13 @@ s32 dScBoot_c::Behavior() {
                     u16 langFileID;
                     void *palette;
 
-                    if (GetOwnerLanguage() == 5) {
+                    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
                         langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN;
-                    } else if (GetOwnerLanguage() == 4) {
+                    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
                         langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN;
-                    } else if (GetOwnerLanguage() == 3) {
+                    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
                         langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN;
-                    } else if (GetOwnerLanguage() == 2) {
+                    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
                         langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN;
                     } else {
                         langFileID = FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN;

@@ -15,6 +15,7 @@
 // - func_02053fxx and data_02092660/68 keep linker names: no header home
 //   proven for them yet.
 #include "dScene_c.h"
+#include "ProfileId.h"
 #include "dScStage_c.h"
 #include "dFdColor_c.h"
 #include "nitro/gx/gx.h"
@@ -283,7 +284,7 @@ int dScene_c::BeforeBehavior()
                 gSoftResetBrightnessFader.dFdBrightness_c::SetForwardTime(16, 0);
                 gSoftResetFader = &gSoftResetBrightnessFader;
             } else if (gSoftResetBrightnessFader.dFdBrightness_c::IsAtEnd()) {
-                StartSceneFade(1, 0, 0);
+                StartSceneFade(PROFILE_DSMT, 0, 0);
                 gSceneColorFader.SetForwardTime(0, 0);
                 MarkForDestruction();
             }

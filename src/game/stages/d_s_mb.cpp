@@ -20,6 +20,7 @@
 // parameter is measured (see the note on it below).
 // LoadMultiBootResources stays free (no receiver).
 #include "dScMB_c.h"
+#include "ProfileId.h"
 #include "nitro/hw/registers.h"
 #include "AsyncJob.h"
 #include "decl_common.h"
@@ -248,7 +249,7 @@ s32 dScMB_c::Behavior() {
     case 7:
         if (func_020308a8() == 0)
             break;
-        dScene_c::StartSceneFade(6, 0, 0x7fff);
+        dScene_c::StartSceneFade(PROFILE_ENTRY, 0, 0x7fff);
         func_02012790(0x11f);
         mStep++;
         break;
