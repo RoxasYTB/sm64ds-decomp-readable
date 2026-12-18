@@ -80,10 +80,6 @@ extern OamAttr *sChoiceIconSprites[];
 extern OamAttr sLeftArrowSprite[];
 extern OamAttr sRightArrowSprite[];
 extern OamAttr *sCharacterIconSprites[];
-extern short data_ov075_0211d72e[];
-extern short data_ov075_0211d742[];
-extern short data_ov075_0211d756[];
-extern short data_ov075_0211d94a[];
 }
 
 
@@ -393,9 +389,9 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
  */
 extern "C" {
 extern u8 sScoreRowStartX[4];
-extern OamAttr data_ov075_0211c7c0[];
+extern OamAttr sScoreStarIconSprite[];
 extern OamAttr sDigitSprite[];
-extern OamAttr data_ov075_0211c870[];
+extern OamAttr sScoreCoinIconSprite[];
 extern s8 gNumStageStars[];
 extern s16 gNumCoins[];
 extern char gDebugSettings[];
@@ -419,7 +415,7 @@ void dScEntry_c::RenderPlayerScores() {
     for (i = 0; i < count; i++) {
         int *p;
         int pid = EntryPlayerIndex(i);
-        OAM::Render(false, data_ov075_0211c7c0, xbase + i * stride, 152, -1, -1, 0x1000, 0x1000, 0,
+        OAM::Render(false, sScoreStarIconSprite, xbase + i * stride, 152, -1, -1, 0x1000, 0x1000, 0,
                     -1);
         p = (int *)OAM::Render(false, sDigitSprite, xbase + 28 + i * stride, 152, -1, -1,
                                0x1000, 0);
@@ -428,7 +424,7 @@ void dScEntry_c::RenderPlayerScores() {
             int val = *q;
             *q = (val & (~0x3ff)) | ((gNumStageStars[pid] + (((u32)(val << 22)) >> 22)) & 0x3ff);
         }
-        OAM::Render(false, data_ov075_0211c870, xbase + i * stride, 176, -1, -1, 0x1000, 0x1000, 0,
+        OAM::Render(false, sScoreCoinIconSprite, xbase + i * stride, 176, -1, -1, 0x1000, 0x1000, 0,
                     -1);
         {
             int n;
@@ -477,7 +473,7 @@ void dScEntry_c::RenderPlayerScores() {
  * Both entries are drawn; attr3 == 0xffff ends the list after its last sprite.
  * Original list identifiers and artwork roles remain unproven. */
 extern "C" {
-OamAttr data_ov075_0211c914[6] = {
+OamAttr sEntryAnimSprites[6] = {
     {0x8018, 0x0008, 0xe282, 0x0000},
     {0x0018, 0x41f8, 0xe280, 0xffff},
     {0x0010, 0x001d, 0xe11d, 0x0000},
@@ -494,10 +490,10 @@ OamAttr data_ov075_0211c914[6] = {
  * the five-pointer list includes the initial selection at index 4. */
 
 extern "C" {
-OamAttr data_ov075_0211c6f0[1] = {
+OamAttr sChoiceIcon3Sprite[1] = {
     {0x00e0, 0xc1e0, 0x8090, 0xffff},
 };
-OamAttr data_ov075_0211c708[1] = {
+OamAttr sChoiceIcon2Sprite[1] = {
     {0x00e0, 0xc1e0, 0x6080, 0xffff},
 };
 OamAttr sLeftArrowSprite[1] = {
@@ -506,19 +502,19 @@ OamAttr sLeftArrowSprite[1] = {
 OamAttr sRightArrowSprite[1] = {
     {0x00f8, 0x41f8, 0xf5d0, 0xffff},
 };
-OamAttr data_ov075_0211c778[1] = {
+OamAttr sChoiceIcon1Sprite[1] = {
     {0x00e0, 0xc1e0, 0x4090, 0xffff},
 };
-OamAttr data_ov075_0211c7c0[1] = {
+OamAttr sScoreStarIconSprite[1] = {
     {0x00f0, 0x81f0, 0x948a, 0xffff},
 };
-OamAttr data_ov075_0211c870[1] = {
+OamAttr sScoreCoinIconSprite[1] = {
     {0x00f8, 0x41f8, 0x049a, 0xffff},
 };
-OamAttr data_ov075_0211c890[1] = {
+OamAttr sChoiceIcon0Sprite[1] = {
     {0x00e0, 0xc1e0, 0x2080, 0xffff},
 };
-OamAttr data_ov075_0211cac4[16] = {
+OamAttr sCharacterIconSpriteSets[16] = {
     {0x40f0, 0xc180, 0xe200, 0x0000}, {0x40f0, 0xc1c0, 0xe208, 0x0000},
     {0x40f0, 0xc000, 0xe210, 0x0000}, {0x40f0, 0xc040, 0xe218, 0xffff},
     {0x40f0, 0xc180, 0xe280, 0x0000}, {0x40f0, 0xc1c0, 0xe288, 0x0000},
@@ -528,13 +524,13 @@ OamAttr data_ov075_0211cac4[16] = {
     {0x40f0, 0xc180, 0xe380, 0x0000}, {0x40f0, 0xc1c0, 0xe388, 0x0000},
     {0x40f0, 0xc000, 0xe390, 0x0000}, {0x40f0, 0xc040, 0xe398, 0xffff},
 };
-OamAttr data_ov075_0211d084[8] = {
+OamAttr sCharacterIconStartSprites[8] = {
     {0x40f8, 0x8180, 0x1040, 0x0000}, {0x40f8, 0x81a0, 0x1044, 0x0000},
     {0x40f8, 0x81c0, 0x1048, 0x0000}, {0x40f8, 0x81e0, 0x104c, 0x0000},
     {0x40f8, 0x8000, 0x1050, 0x0000}, {0x40f8, 0x8020, 0x1054, 0x0000},
     {0x40f8, 0x8040, 0x1058, 0x0000}, {0x40f8, 0x8060, 0x105c, 0xffff},
 };
-OamAttr data_ov075_0211d144[36] = {
+OamAttr sChoiceIconAltSprites[36] = {
     {0x00e0, 0xc1e0, 0x2088, 0x0000}, {0x40e8, 0x81e8, 0x3180, 0x0000},
     {0x00e8, 0x4008, 0x3184, 0x0000}, {0x40f8, 0x41e8, 0x31c0, 0x0000},
     {0x40f8, 0x0008, 0x31c4, 0x0000}, {0x4000, 0x81e8, 0x3186, 0x0000},
@@ -554,12 +550,12 @@ OamAttr data_ov075_0211d144[36] = {
     {0x4000, 0x81e8, 0x9194, 0x0000}, {0x0000, 0x4008, 0x9198, 0x0000},
     {0x4010, 0x41e8, 0x91d4, 0x0000}, {0x4010, 0x0008, 0x91d8, 0xffff},
 };
-OamAttr *sCharacterIconSprites[5] = {data_ov075_0211cac4, &data_ov075_0211cac4[4],
-                                   &data_ov075_0211cac4[8], &data_ov075_0211cac4[12],
-                                   data_ov075_0211d084};
+OamAttr *sCharacterIconSprites[5] = {sCharacterIconSpriteSets, &sCharacterIconSpriteSets[4],
+                                   &sCharacterIconSpriteSets[8], &sCharacterIconSpriteSets[12],
+                                   sCharacterIconStartSprites};
 OamAttr *sChoiceIconSprites[8] = {
-    data_ov075_0211c890, data_ov075_0211d144,      data_ov075_0211c778, &data_ov075_0211d144[9],
-    data_ov075_0211c708, &data_ov075_0211d144[18], data_ov075_0211c6f0, &data_ov075_0211d144[27]};
+    sChoiceIcon0Sprite, sChoiceIconAltSprites,      sChoiceIcon1Sprite, &sChoiceIconAltSprites[9],
+    sChoiceIcon2Sprite, &sChoiceIconAltSprites[18], sChoiceIcon3Sprite, &sChoiceIconAltSprites[27]};
 }
 
 #pragma defer_codegen on

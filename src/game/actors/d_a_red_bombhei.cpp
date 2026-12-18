@@ -29,6 +29,8 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 struct BCA_File;
 
@@ -98,7 +100,7 @@ void OpenCannonInCurLevel(void);
 int ObjectMessageIDToActualMessageID(s16);
 int SublevelToLevel(int sublevel);
 
-int Math_Function_0203b14c(int *value, int target, int a, int b, int c);
+int ApproachAsymptoticMinStep(int *value, int target, int a, int b, int c);
 }
 int  IsStarCollected(int level, int star);
 s8   NumRedCoins(void);
@@ -160,7 +162,7 @@ s32 daRedBombhei_c::InitResources()
             return 0;
     }
 
-    if (IsCannonRole() != 0 && gCurrentSublevel == 8 &&
+    if (IsCannonRole() != 0 && gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE &&
         (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0))
         return 0;
     return 1;
@@ -184,7 +186,7 @@ s32 daRedBombhei_c::Behavior()
     }
     mAnmModel.Advance();
     if ((unsigned short)(mAnmModel.currFrame >> 12) == 0)
-        PlayBank3SoundAtPosition(0xd7, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_RBM_WALK, &mCamSpacePos);
     UpdateModelTransform();
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
@@ -228,7 +230,7 @@ int daRedBombhei_c::StepCameraPoint(Vector3 *cur, Vector3 *target) {
     len = VEC_Mag(&delta);
     if (len == 0) return 1;
     newLen = len;
-    remaining = Math_Function_0203b14c(&newLen, 0, 0x400, 0x100000, 0x1000);
+    remaining = ApproachAsymptoticMinStep(&newLen, 0, 0x400, 0x100000, 0x1000);
     Vec3_MulScalarInPlace(&delta, FX_Div(newLen, len));
     {
         Vector3 next;
@@ -368,7 +370,7 @@ void daRedBombhei_c::ShowTalkMessage(int msgID, u8 msgFlag) {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    PlayBank3SoundAtPosition(0x108, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_RBM_MESSAGE, &this->mCamSpacePos);
     player->ShowMessage(*this, (s16)msgID, &pos, msgFlag, 0);
 }
 
@@ -459,12 +461,12 @@ void daRedBombhei_c::UpdateTalk() {
                 gShowRedCoinMarkers = 1;
             } else if (IsCannonRole() != 0 && IsCannonOpenInCurLevel() != 0) {
                 if (this->mCannonOpened == 0) {
-                    if (gCurrentSublevel == 6)
+                    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
                         msg = 0x8f;
                     else
                         msg = 0x14a;
                 } else {
-                    if (gCurrentSublevel == 6)
+                    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
                         msg = 0x90;
                     else
                         msg = 0x14b;
@@ -525,7 +527,7 @@ void daRedBombhei_c::UpdateTalk() {
     }
 
     if (this->mMsgHint != gShowTouchScreenArrows && gShowTouchScreenArrows != 0)
-        Sound_PlayBank2_2D(0x24);
+        Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
 
     this->mMsgHint = gShowTouchScreenArrows;
     this->mPrevMsgPageState = gMsgState;
@@ -567,7 +569,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
             int msg;
             if (ApproachLinear(this->mAngle.y, angle, 0x800) == 0)
                 return;
-            msg = gCurrentSublevel == 6 ? 0x8f : 0x14a;
+            msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x8f : 0x14a;
             if (this->mShutterID != 0)
                 ShowTalkMessage(msg, 1);
             else
@@ -629,7 +631,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
         if (talkState == 1)
             return;
         if (talkState == 2) {
-            int msg = gCurrentSublevel == 6 ? 0x90 : 0x14b;
+            int msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x90 : 0x14b;
             ShowTalkMessage(msg, 0);
             return;
         }

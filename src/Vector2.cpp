@@ -6,7 +6,7 @@
    per function in reverse definition order, so SetSum tops this file and
    Rotate ends it.
 
-   The TU also owns the one static it defines, data_020a0ec8, and the
+   The TU also owns the one static it defines, gVector2Zero, and the
    initializer mwccarm builds for it: __sinit stores both zero words and
    registers ~Vector2() with __register_global_object. ~Vector2() is emitted
    here, between Normalize and SetNormalized, because Normalize's local
@@ -104,4 +104,4 @@ void Vector2::Rotate(s16 angle) {
     y = FX_MUL(s, px) + FX_MUL(c, py);
 }
 
-Vector2 data_020a0ec8(0, 0);
+Vector2 gVector2Zero(0, 0);

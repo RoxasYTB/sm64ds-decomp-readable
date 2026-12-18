@@ -169,4 +169,4 @@ gBkKabe01CollisionFile kind:bss addr:0x02128358
 @882 kind:bss addr:0x0212836c
 @484 kind:bss addr:0x02128378
 @886 kind:bss addr:0x02128384
-data_ov079_02128390 kind:bss addr:0x02128390
+sBkKabeBssTail kind:bss addr:0x02128390

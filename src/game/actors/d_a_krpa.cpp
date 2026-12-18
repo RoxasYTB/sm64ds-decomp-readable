@@ -44,6 +44,7 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "ParticleIds.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 extern int gWaterHeight;
 
@@ -295,7 +296,7 @@ int daKrpa_c::ExecuteSpit() {
         firePos.z = z;
         firePos.y = y;
         dActor_c::Spawn(0x10f, 0, firePos, &this->mAngle, this->mAreaId, -1);
-        PlayBank3SoundAt(0x105, &this->mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_SPK_FIRE, &this->mCamSpacePos);
     }
     if (this->mFrameController.cursor == this->mFrameController.count)
         this->ChangeState(0);
@@ -328,7 +329,7 @@ int daKrpa_c::ExecuteEaten() {
     return 1;
 }
 int daKrpa_c::EnterKnockedAway() {
-    Sound::PlayBank0(9, this->mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, this->mCamSpacePos);
     this->mFlags &= ~1;
     this->mVertAccel = -0x2000;
     this->mTerminalVelocity = -0x3c000;

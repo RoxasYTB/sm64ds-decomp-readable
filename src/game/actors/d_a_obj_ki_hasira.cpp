@@ -61,6 +61,7 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 #include "Particle__System.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* This class's model and collision files (ov016 .bss) and the CLPS block
  * dBgW_KcMbg::SetFile is handed (ov016 .data). */
@@ -125,7 +126,7 @@ s32 daObjKi_Hasira_c::Behavior() {
             if (Vec3_Dist(&mPos, &targetPos) < 0x514000) {
                 mState++;
                 mTurnTimer = 10;
-                Sound::PlayBank3(0x56, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_PILLAR_MOVE, mCamSpacePos);
             }
         }
         break;
@@ -154,7 +155,7 @@ s32 daObjKi_Hasira_c::Behavior() {
             dustPos = crashPos;
             LandingDustAt(dustPos, true);
             gCamera->ShakeFromPoint(&mPos, 0x5dc000);
-            Sound::PlayBank3(0x41, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
             MarkForDestruction();
         }
         break;

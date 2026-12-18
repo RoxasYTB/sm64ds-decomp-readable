@@ -37,6 +37,7 @@
 
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjMaruta_c_ActorId {
@@ -78,7 +79,7 @@ void daObjMaruta_c_EmitDestructor(daObjMaruta_c *p) {
    direct `bl` the ROM has. */
 void daObjMaruta_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
     KillByMegaChar(player);
 }
 
@@ -193,7 +194,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     mAngle.x += mRollAngVel;
     if ((mAngle.x & 0x1fff) < 0x210 && mRollAngVel != 0) {
         if (mSoundTimer == 0) {
-            Sound::PlayBank3(0x25, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_LOGROLL, mCamSpacePos);
             mSoundTimer = 14;
         }
     } else {

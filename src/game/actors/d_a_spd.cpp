@@ -32,6 +32,7 @@ enum Scuttlebug_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* ------------------------------------------------------------------------
  * Local value shapes carried from the legacy one-function files.
@@ -226,7 +227,7 @@ int daSpd_c::St_Drop_Init() {
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.SetLimMovFlag();
-    PlayBank3SoundAt(0xf1, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
     mState = 1;
     return 1;
 }
@@ -275,7 +276,7 @@ int daSpd_c::St_Walk_Main() {
     mAnmModel.Advance();
     unsigned short f = (unsigned short)(mAnmModel.currFrame >> 12);
     if (f == 0 || f == 8 || f == 0x17 || f == 0x1f) {
-        PlayBank3SoundAt(0xf0, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_KMO_WALK, &mCamSpacePos);
     }
     TryLeapAtPlayer();
     UpdatePos(&mdCcAc_c);
@@ -297,7 +298,7 @@ int daSpd_c::St_Leap_Init() {
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x2c00;
     mAnmModel.currFrame = 0;
-    PlayBank3SoundAt(0xf1, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
     mState = 3;
     return 1;
 }
@@ -317,7 +318,7 @@ int daSpd_c::St_Leap_Main() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         unsigned int t = (unsigned int)(mAnmModel.currFrame << 4) >> 0x10;
         if ((t <= 2) || (t >= 8 && t <= 0xa) || (t >= 0x18 && t <= 0x1a) || (t >= 0x20 && t <= 0x22)) {
-            PlayBank3SoundAt(0xf0, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_KMO_WALK, &mCamSpacePos);
         }
     }
     return 1;
@@ -330,7 +331,7 @@ int daSpd_c::St_Recoil_Init() {
     mSpeed.y = 0x12000;
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x2c00;
-    PlayBank3SoundAt(0xf1, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
     mState = 4;
     return 1;
 }
@@ -374,7 +375,7 @@ int daSpd_c::St_Return_Main() {
     mdCcAc_c.Update();
     unsigned short v = (unsigned short)(mAnmModel.currFrame >> 0xc);
     if (v == 0 || v == 8 || v == 0x17 || v == 0x1f)
-        PlayBank3SoundAt(0xf0, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_KMO_WALK, &mCamSpacePos);
     return 1;
 }
 
@@ -454,7 +455,7 @@ int daSpd_c::St_Spit_Main() {
 }
 
 int daSpd_c::St_KnockedAway_Init() {
-    Sound::PlayBank0(9, mCamSpacePos);
+    Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     mFlags &= ~1;
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
@@ -515,7 +516,7 @@ void daSpd_c::KillWithCoins() {
     v.z = mPos.z;
     SpawnCoins(v, mCoinCount, 0xf000, 0);
     PoofDust();
-    PlayBank3SoundAtPosition(0xc4, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
     if (param1) {
         mCoinCount = 0;
         SetState(0);
@@ -529,7 +530,7 @@ void daSpd_c::CheckInteractions() {
     int b;
 
     if (FindEgg(mdCcAc_c) != 0) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         KillWithCoins();
         return;
     }
@@ -556,7 +557,7 @@ void daSpd_c::CheckInteractions() {
     if ((mdCcAc_c.hitFlags & 0x66fe0)
         || hitPlayer->IsOnShell() != 0
         || hitPlayer->mIsMetal != 0) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         KillWithCoins();
         return;
     }

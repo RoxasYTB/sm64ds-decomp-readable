@@ -54,6 +54,7 @@ enum daObjEwbIce_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 struct CLPS_Block;
 
@@ -158,7 +159,7 @@ int daObjEwbIce_c::StateSettled_Enter() {
     pos.y = y - kSplashDrop;
     Particle::System::NewSimple(kPtclEwbIceSettleA, pos.x, pos.y, pos.z);
     Particle::System::NewSimple(kPtclEwbIceSettleB, pos.x, pos.y, pos.z);
-    PlayBank3SoundAtPosition(0x172, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KID_STAGE_FALL, &mCamSpacePos);
     return 1;
 }
 
@@ -209,7 +210,7 @@ int daObjEwbIce_c::StateSink_Update() {
         mVertAccel = 0;
         mSpeed.y = 0;
         if (mTimer == kSinkSoundAt)
-            PlayBank3SoundAtPosition(0x171, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_KID_STAGE_CRUMBLE, &mCamSpacePos);
         if (mTimer < kSinkSoundAt) {
             mVertAccel = -kFallAccel;
             ApproachLinear(mAngle.x, kTiltTarget, kTiltStep);
@@ -286,7 +287,7 @@ void daObjEwbIce_c::Kill() {
     Particle::System::NewSimple(kPtclBgActorBreak, pos.x, pos.y, pos.z);
     dust = pos;
     PoofDustAt(dust);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
 }
 
 int daObjEwbIce_c::CleanupResources() {

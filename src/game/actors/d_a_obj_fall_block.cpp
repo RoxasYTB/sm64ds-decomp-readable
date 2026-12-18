@@ -43,6 +43,8 @@ enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 extern "C" {
 int AngleDiff(int a, int b);
@@ -104,7 +106,7 @@ void daObjFallBlock_c::LinkGroup() {
     mGroupLinked = 1;
 }
 
-/* unk_440 is daStar_c's state index into sPowerStarStates.
+/* mState is daStar_c's state index into sPowerStarStates.
    Slot 4 is StateIdle. Reaching it clears mSuppressed so
    this FL_KUZURE block renders and runs. A missing star destroys it. */
 void daObjFallBlock_c::PollLinkedStar() {
@@ -113,17 +115,17 @@ void daObjFallBlock_c::PollLinkedStar() {
         MarkForDestruction();
         return;
     }
-    if (static_cast<daStar_c *>(a)->unk_440 == 4)
+    if (static_cast<daStar_c *>(a)->mState == 4)
         mSuppressed = 0;
 }
 
-/* STAR whose unk_49d equals param1's low nibble. AddStarMarker passes
+/* STAR whose mStarID equals param1's low nibble. AddStarMarker passes
    that byte to IsStarCollectedInCurLevel, so it is the star index. */
 void daObjFallBlock_c::FindLinkedStar() {
     dActor_c *star;
     star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
     while (star) {
-        if (static_cast<daStar_c *>(star)->unk_49d == (param1 & 0xf)) {
+        if (static_cast<daStar_c *>(star)->mStarID == (param1 & 0xf)) {
             mLinkedStarID = star->uniqueID;
         }
         star = dActor_c::FindWithActorID(ACTOR_STAR, star);
@@ -171,7 +173,7 @@ void daObjFallBlock_c::Kill() {
     dustPos.y = pos.y;
     dustPos.z = pos.z;
     PoofDustAt(dustPos);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     mStateTimer = 30;
     mPos.x = mRestPos.x;
     mPos.y = mRestPos.y;
@@ -288,7 +290,7 @@ s32 daObjFallBlock_c::Behavior() {
     case 1:
         if (DecIfAbove0_Short(&mStateTimer) == 0) {
             mState++;
-            Sound::PlayBank3(0x2d, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_BRIDGEFALL, mCamSpacePos);
             mStateTimer = 90;
         } else {
             sinv = FX_SinIdx((u16)mBobPhase >> 4);
@@ -339,7 +341,7 @@ s32 daObjFallBlock_c::Behavior() {
             pl = ClosestPlayer();
             dist = Vec3_HorzDist(&mRestPos, &((dActor_c *)pl)->mPos);
             thresh = 0x28a000;
-            if (gCurrentSublevel == 0x2e)
+            if (gCurrentSublevel == SUBLEVEL_EX_L_MAP)
                 thresh = 0xa000;
             if (IsOffScreen(this) && dist > thresh)
                 mReady = 1;

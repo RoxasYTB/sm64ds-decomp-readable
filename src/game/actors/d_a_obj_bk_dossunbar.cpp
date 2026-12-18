@@ -23,8 +23,8 @@
  *   g_profile_BK_DOSSUNBAR_L / _S remain outside the owned ranges.
  * - dBgW_Kc::SetDepthByDir / SetDepthDir are the mesh collider's ITCM
  *   depth policy (flag +0x35 / vec at +0x38). dBgW::SetBeforeClsnCallback stores the BeforeClsn
- *   callback; dBgW_Kc::SetDepthDirMinDot and the Math_Function_0203b0fc /
- *   Math_Function_0203b14c names
+ *   callback; dBgW_Kc::SetDepthDirMinDot and the ApproachAsymptotic /
+ *   ApproachAsymptoticMinStep names
  *   belong with those callees.
  */
 
@@ -37,6 +37,7 @@
 #include "ParticleIds.h"
 
 #include "ResourceDescriptor.h"
+#include "sound_data.h"
 
 typedef void (daObjBk_Dossunbar_c::*PMF)();
 struct StateEntry {
@@ -82,8 +83,8 @@ extern SharedFilePtr *sBkDossunbarFiles[6];
 
 /* local extern: arm9 math and MeshCollider helpers with no shared header. */
 extern "C" {
-void Math_Function_0203b0fc(int *p, int target, int scale, int max);
-int Math_Function_0203b14c(int *p, int target, int scale, int max, int extra);
+void ApproachAsymptotic(int *p, int target, int scale, int max);
+int ApproachAsymptoticMinStep(int *p, int target, int scale, int max, int extra);
 }
 
 daObjBk_Dossunbar_c *daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_S() {
@@ -174,12 +175,12 @@ void daObjBk_Dossunbar_c::ExecuteWaitOut() {
 /* State 1 enter. */
 void daObjBk_Dossunbar_c::EnterEaseToMid() {
     mStateTimer = 10;
-    Sound::PlayBank3(0xc3, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
 /* State 1 body: ease X towards home minus 0x168000, then wait-mid. */
 void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
-    Math_Function_0203b0fc(&mPos.x, mHomePos.x - 0x168000, 0x800, 0x46000);
+    ApproachAsymptotic(&mPos.x, mHomePos.x - 0x168000, 0x800, 0x46000);
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
@@ -206,12 +207,12 @@ void daObjBk_Dossunbar_c::ExecuteWaitMid() {
 /* State 3 enter. */
 void daObjBk_Dossunbar_c::EnterEaseHome() {
     mStateTimer = 24;
-    Sound::PlayBank3(0xc3, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
 /* State 3 body: ease X back to home, then wait-home. */
 void daObjBk_Dossunbar_c::ExecuteEaseHome() {
-    Math_Function_0203b14c(&mPos.x, mHomePos.x, 0x800, 0xb4000, 0x28000);
+    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, 0x800, 0xb4000, 0x28000);
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
@@ -223,7 +224,7 @@ void daObjBk_Dossunbar_c::ExecuteEaseHome() {
    velocity X (with mSpeed.y / mSpeed.z). */
 void daObjBk_Dossunbar_c::EnterCoastHome() {
     mSpeed.x = 0xf000;
-    Sound::PlayBank3(0xc3, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
 /* State 4 body: coast until X reaches home, then wait-home. */
@@ -251,7 +252,7 @@ void daObjBk_Dossunbar_c::ExecuteWaitHome() {
 /* State 6 enter: X speed toward the out position. */
 void daObjBk_Dossunbar_c::EnterTravelOut() {
     mSpeed.x = -0x14000;
-    Sound::PlayBank3(0xc3, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
 /* State 6 body: travel until X is 0x1ea000 below home, then wait-out. */
@@ -281,7 +282,7 @@ void daObjBk_Dossunbar_c::Kill() {
     dustPos.y = pos.y;
     dustPos.z = pos.z;
     PoofDustAt(dustPos);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 

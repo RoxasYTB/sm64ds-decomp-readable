@@ -24,6 +24,7 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "Sound.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjTbox_c_ActorId {
@@ -106,7 +107,7 @@ void daObjTbox_c::State0() {
     DecIfAbove0_Short(&mStateTimer);
 
     if (mStateTimer == 88)
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
 
     u32 id = mCylinder.otherOwner;
     if (id == 0)
@@ -150,12 +151,12 @@ void daObjTbox_c::State0() {
                     SpawnSoundObj(0);
                     mIsLastChest = 1;
                 } else {
-                    Sound_PlayBank2_2D(0x26);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
                 }
                 if (player->mIsUnderwater != 0)
-                    PlayBank3SoundAtPosition(0x22, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(NCS_SE_SCT_BOXOPEN_WATER, &mCamSpacePos);
                 else
-                    PlayBank3SoundAtPosition(0x20, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(NCS_SE_SCT_BOXOPEN, &mCamSpacePos);
                 SetState(1);
             } else {
                 mStateTimer = 90;

@@ -199,4 +199,4 @@ gForExLuigiModelFile kind:bss addr:0x0212853c
 sStates kind:bss addr:0x02128628
 sPictureTextureRecords kind:bss addr:0x02128688
 sPictureTextureLoaded kind:bss addr:0x0212869c
-data_ov080_02128858 kind:bss addr:0x02128858 ambiguous
+sPicGateBssTail kind:bss addr:0x02128858 ambiguous

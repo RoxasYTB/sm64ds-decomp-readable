@@ -32,7 +32,7 @@
  *   off include/Sound.h renumbers @NNN in its consumers. The player-side views name the
  *   nnsys/snd types (NNSSndSeqPlayer, NNSSndHandle, NNSSndFader); the
  *   sound heap is the local struct SndHeap (Sound.cpp holds one opaque);
- *   HeapAllocator_205212c keeps its own local layout.
+ *   StreamCommand keeps its own local layout.
  * - OS_DisableInterrupts and OS_RestoreInterrupts stay namespace-scope externs so
  *   they mangle as the IRQ TU defines them.
  * - Channel and heap records stay address arithmetic. A guessed
@@ -54,9 +54,9 @@
 #include "nitro/os/system.h"
 #include "nitro/mi/memory.h"
 
-struct Elem_204f278;
-struct HeapAllocator_205212c;
-struct Obj_205212c;
+struct NNSSndPlayerHeap;
+struct StreamCommand;
+struct StreamPlayer;
 
 typedef short s16;
 /* A block NNS_SndHeapAlloc carves from a sound heap: its link in the heap's
@@ -150,7 +150,7 @@ struct List {
 /* The sound archive sCurrent points at, opened by NNS_SndArcInit.
    0x00..0x30 is the archive file's own header, read from offset 0; its
    (offset, size) pairs locate the blocks SndArc_LoadInfoTables loads. */
-struct data_020a5bb8_t {
+struct NNSSndArc {
     /* 0x00 */ NitroFileHeader fileHeader;
     /* 0x10 */ int symbolOffset; /* the SYMB block, loaded only on request */
     /* 0x14 */ int symbolSize;
@@ -167,7 +167,7 @@ struct data_020a5bb8_t {
     /* 0x80 */ void *symbols;           /* loaded only when SndArc_LoadInfoTables's flag is set */
     /* 0x84 */ void *info;              /* the Info*Entry::GetWithID tables */
 };
-/* The INFO block data_020a5bb8_t::info points at. After its 8-byte block
+/* The INFO block NNSSndArc::info points at. After its 8-byte block
    header come the offsets, from the block start, of its record tables; each
    lookup below reads one, bounds-checks the id against the table's count and
    returns the record at the id's offset (0 for none). */
@@ -282,13 +282,13 @@ struct S82 {
     /* 0x54 */ NarcFatBlock *f54;  /* its FATB block */
     /* 0x58 */ unsigned char *f58; /* its FIMG data */
 };
-struct HeapAllocator_205212c {
+struct StreamCommand {
     char pad0[8];
     void *owner_8;    
 };
 /* The 4 streams at sStreamPlayers (stride 0x12c), each a C (0x00..0x44)
    followed by its own state. */
-struct Obj_205212c : C {
+struct StreamPlayer : C {
     /* 0x044 */ FSFile file;
     /* 0x088 */ char pad1[0xc8 - 0x88];
     /* volume ramp StreamPlayers_Update steps; its value >> 8 indexes SNDi_DecibelTable */
@@ -314,7 +314,7 @@ struct Obj_205212c : C {
 /* A player heap: NNS_SndPlayerCreateHeap carves one per playable sequence and parks it
    on its sPlayer record's second list; NNSi_SndPlayerAllocHeap hands it to a
    sequence player, whose heap word points back here. */
-struct Elem_204f278 {
+struct NNSSndPlayerHeap {
     /* 0x00 */ NNSFndLink link;         /* the record's second list */
     /* 0x08 */ struct SndHeap *heap;    /* NNS_SndHeapCreate's heap, freed by NNS_SndHeapDestroy */
     /* 0x0c */ NNSSndSeqPlayer *player; /* claimant; its heap word points back here */
@@ -349,10 +349,10 @@ extern void *sCaptureQueueMessages[]; /* the message array of sCaptureQueue */
 extern struct T sCaptureStream;
 extern OSThread sCaptureThread;
 extern struct Q sCaptureMessages[];
-extern data_020a5bb8_t *sCurrent;
+extern NNSSndArc *sCurrent;
 extern NNSFndList sFreeCommandList;
 extern NNSFndList sStreamCommandList;
-extern struct Obj_205212c sStreamPlayers[];
+extern struct StreamPlayer sStreamPlayers[];
 extern void SND_Init(void);
 extern void SND_SetOutputSelector(s32 left, s32 right, s32 channel1, s32 channel3);
 extern void SND_InvalidateWaveData(const void *start, const void *end);
@@ -470,8 +470,8 @@ extern struct SndArchiveInfo *NNS_SndArcGetSeqArcInfo(int id);
 extern void *NNS_SndArcGetSeqArcParam(int a, int idx);
 extern int NNS_SndArcGetCurrent(void);
 extern int NNS_SndArcSetCurrent(int v);
-extern int SndArc_LoadInfoTables(data_020a5bb8_t *arc, struct SndHeap *heap, int loadSymbols);
-extern void NNS_SndArcInit(data_020a5bb8_t *arc, const char *path, struct SndHeap *heap,
+extern int SndArc_LoadInfoTables(NNSSndArc *arc, struct SndHeap *heap, int loadSymbols);
+extern void NNS_SndArcInit(NNSSndArc *arc, const char *path, struct SndHeap *heap,
                            int loadSymbols);
 extern void EraseSync(void);
 extern s32 NewSection(struct SndHeap *heap);
@@ -513,9 +513,9 @@ extern int NNS_SndArcPlayerStartSeqArc(void *a0, u32 a1, int a2);
 extern int NNS_SndArcPlayerStartSeq(void *thiz, unsigned int id);
 extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 extern void FreeCommandBuffer(void *node);
-extern void StreamPlayer_DropChannelUse(Obj_205212c *self);
-extern void StreamPlayer_Free(Obj_205212c *self);
-extern void StreamPlayer_Stop(Obj_205212c *stream);
+extern void StreamPlayer_DropChannelUse(StreamPlayer *self);
+extern void StreamPlayer_Free(StreamPlayer *self);
+extern void StreamPlayer_Stop(StreamPlayer *stream);
 extern void StreamPlayers_EndSleep(void);
 extern void StreamPlayers_BeginSleep(void);
 extern void StreamPlayers_Update(void);
@@ -576,7 +576,7 @@ extern "C" struct Elem *NNSi_SndSeqArcGetSeqInfo(struct ElemTable *obj, int idx)
 extern "C" void StreamPlayers_Update(void) {
     int i;
     int t1;
-    Obj_205212c *stream = sStreamPlayers;
+    StreamPlayer *stream = sStreamPlayers;
     for (i = 0; i < 4; i++) {
         int flags = stream->uf0;
         if ((flags << 31) >> 31) {
@@ -632,14 +632,14 @@ extern "C" void StreamPlayers_EndSleep(void) {
     }
 }
 
-extern "C" void StreamPlayer_Stop(Obj_205212c *stream) {
+extern "C" void StreamPlayer_Stop(StreamPlayer *stream) {
     int v = stream->uf0;
     if ((v << 30) >> 31)
         SoundStream_Stop(stream);
     StreamPlayer_Free(stream);
 }
 
-extern "C" void StreamPlayer_Free(Obj_205212c *self) {
+extern "C" void StreamPlayer_Free(StreamPlayer *self) {
     if (self->u114 != 0) {
         *self->u114 = 0;
         self->u114 = 0;
@@ -649,11 +649,11 @@ extern "C" void StreamPlayer_Free(Obj_205212c *self) {
         FS_CloseFile(&self->file);
     }
     OSIntrMode irq = OS_DisableInterrupts();
-    HeapAllocator_205212c *node =
-        (HeapAllocator_205212c *)NNS_FndGetNextListObject(&sStreamCommandList, 0);
+    StreamCommand *node =
+        (StreamCommand *)NNS_FndGetNextListObject(&sStreamCommandList, 0);
     while (node != 0) {
-        HeapAllocator_205212c *next =
-            (HeapAllocator_205212c *)NNS_FndGetNextListObject(&sStreamCommandList, node);
+        StreamCommand *next =
+            (StreamCommand *)NNS_FndGetNextListObject(&sStreamCommandList, node);
         if (node->owner_8 == self) {
             NNS_FndRemoveListObject(&sStreamCommandList, node);
             FreeCommandBuffer(node);
@@ -667,7 +667,7 @@ extern "C" void StreamPlayer_Free(Obj_205212c *self) {
     *p &= ~2u;
 }
 
-extern "C" void StreamPlayer_DropChannelUse(Obj_205212c *self) {
+extern "C" void StreamPlayer_DropChannelUse(StreamPlayer *self) {
     if (self->useCount == 0)
         return;
 
@@ -1278,7 +1278,7 @@ extern "C" void EraseSync(void) {
     SND_WaitForCommandProc(r);
 }
 
-extern "C" void NNS_SndArcInit(data_020a5bb8_t *arc, const char *path, struct SndHeap *heap,
+extern "C" void NNS_SndArcInit(NNSSndArc *arc, const char *path, struct SndHeap *heap,
                                int loadSymbols) {
     arc->info = 0;
     arc->fileTable = 0;
@@ -1292,7 +1292,7 @@ extern "C" void NNS_SndArcInit(data_020a5bb8_t *arc, const char *path, struct Sn
     sCurrent = arc;
 }
 
-extern "C" int SndArc_LoadInfoTables(data_020a5bb8_t *arc, struct SndHeap *heap, int loadSymbols) {
+extern "C" int SndArc_LoadInfoTables(NNSSndArc *arc, struct SndHeap *heap, int loadSymbols) {
     unsigned int sz;
     int r;
     arc->info = NNS_SndHeapAlloc(heap, arc->infoSize, InfoDisposeCallback, (u32)arc, 0);
@@ -1329,7 +1329,7 @@ extern "C" int SndArc_LoadInfoTables(data_020a5bb8_t *arc, struct SndHeap *heap,
 
 extern "C" int NNS_SndArcSetCurrent(int v) {
     int old = ((int)sCurrent);
-    sCurrent = (data_020a5bb8_t *)v;
+    sCurrent = (NNSSndArc *)v;
     return old;
 }
 
@@ -1355,7 +1355,7 @@ extern "C" void *NNS_SndArcGetSeqArcParam(int a, int idx) {
 }
 
 Sound::InfoSequenceEntry *Sound::InfoSequenceEntry::GetWithID(int id) {
-    data_020a5bb8_t *root = sCurrent;
+    NNSSndArc *root = sCurrent;
     char *sub = (char *)root->info;
     int off = ((struct SndInfoBlock *)sub)->seqTable;
     char* tbl = (off == 0) ? 0 : sub + off;
@@ -1371,7 +1371,7 @@ Sound::InfoSequenceEntry *Sound::InfoSequenceEntry::GetWithID(int id) {
 }
 
 extern "C" struct SndArchiveInfo *NNS_SndArcGetSeqArcInfo(int id) {
-    data_020a5bb8_t *root = sCurrent;
+    NNSSndArc *root = sCurrent;
     char *sub = (char *)root->info;
     int off = ((struct SndInfoBlock *)sub)->seqArcTable;
     char* tbl = (off == 0) ? 0 : sub + off;
@@ -1387,7 +1387,7 @@ extern "C" struct SndArchiveInfo *NNS_SndArcGetSeqArcInfo(int id) {
 }
 
 Sound::InfoInstrumentBankEntry *Sound::InfoInstrumentBankEntry::GetWithID(int id) {
-    data_020a5bb8_t *root = sCurrent;
+    NNSSndArc *root = sCurrent;
     char *sub = (char *)root->info;
     int off = ((struct SndInfoBlock *)sub)->bankTable;
     char* tbl = (off == 0) ? 0 : sub + off;
@@ -1403,7 +1403,7 @@ Sound::InfoInstrumentBankEntry *Sound::InfoInstrumentBankEntry::GetWithID(int id
 }
 
 extern "C" struct SndArchiveInfo *NNS_SndArcGetWaveArcInfo(int id) {
-    data_020a5bb8_t *root = sCurrent;
+    NNSSndArc *root = sCurrent;
     char *sub = (char *)root->info;
     int off = ((struct SndInfoBlock *)sub)->waveArcTable;
     char* tbl = (off == 0) ? 0 : sub + off;
@@ -1419,7 +1419,7 @@ extern "C" struct SndArchiveInfo *NNS_SndArcGetWaveArcInfo(int id) {
 }
 
 extern "C" struct SndPlayerInfo *NNS_SndArcGetPlayerInfo(int id) {
-    data_020a5bb8_t *root = sCurrent;
+    NNSSndArc *root = sCurrent;
     char *sub = (char *)root->info;
     int off = ((struct SndInfoBlock *)sub)->playerTable;
     char* tbl = (off == 0) ? 0 : sub + off;
@@ -1435,7 +1435,7 @@ extern "C" struct SndPlayerInfo *NNS_SndArcGetPlayerInfo(int id) {
 }
 
 extern "C" struct List *NNS_SndArcGetGroupInfo(int id) {
-    data_020a5bb8_t *root = sCurrent;
+    NNSSndArc *root = sCurrent;
     char *sub = (char *)root->info;
     int off = ((struct SndInfoBlock *)sub)->groupTable;
     char* tbl = (off == 0) ? 0 : sub + off;
@@ -1457,7 +1457,7 @@ extern "C" int NNS_SndArcGetFileSize(unsigned int i) {
 }
 
 extern "C" int NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset) {
-    data_020a5bb8_t *arc = sCurrent;
+    NNSSndArc *arc = sCurrent;
     struct Hdr84 *fat = arc->fileTable;
     struct FatEntry *entry;
     u32 avail;
@@ -1488,15 +1488,15 @@ extern "C" void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
 }
 
 extern "C" void InfoDisposeCallback(void *mem, u32 size, u32 arc, u32 data2) {
-    ((data_020a5bb8_t *)arc)->info = 0;
+    ((NNSSndArc *)arc)->info = 0;
 }
 
 extern "C" void FatDisposeCallback(void *mem, u32 size, u32 arc, u32 data2) {
-    ((data_020a5bb8_t *)arc)->fileTable = 0;
+    ((NNSSndArc *)arc)->fileTable = 0;
 }
 
 extern "C" void SymbolDisposeCallback(void *mem, u32 size, u32 arc, u32 data2) {
-    ((data_020a5bb8_t *)arc)->symbols = 0;
+    ((NNSSndArc *)arc)->symbols = 0;
 }
 
 extern "C" void NNSi_SndCaptureInit(void) {
@@ -1910,9 +1910,9 @@ void Sound::Player::SetPlayableSeqCount(int index, int count)
 }
 
 extern "C" int NNS_SndPlayerCreateHeap(int playerNo, struct SndHeap *heap, u32 size) {
-    Elem_204f278 *block;
+    NNSSndPlayerHeap *block;
     struct SndHeap *seqHeap;
-    block = (Elem_204f278 *)NNS_SndHeapAlloc(heap, size + sizeof(Elem_204f278),
+    block = (NNSSndPlayerHeap *)NNS_SndHeapAlloc(heap, size + sizeof(NNSSndPlayerHeap),
                                              PlayerHeapDisposeCallback, 0, 0);
     if (!block)
         return 0;
@@ -2148,7 +2148,7 @@ extern "C" void NNSi_SndPlayerPause(NNSSndSeqPlayer *player, int flag) {
 
 extern "C" struct SndHeap *NNSi_SndPlayerAllocHeap(int playerNo, NNSSndSeqPlayer *player) {
     SoundPlayerRecord *record = &sPlayer[playerNo];
-    Elem_204f278 *block = (Elem_204f278 *)NNS_FndGetNextListObject(&record->mLists[1], 0);
+    NNSSndPlayerHeap *block = (NNSSndPlayerHeap *)NNS_FndGetNextListObject(&record->mLists[1], 0);
     if (block == 0)
         return 0;
     NNS_FndRemoveListObject(&record->mLists[1], block);
@@ -2230,7 +2230,7 @@ extern "C" void ShutdownPlayer(NNSSndSeqPlayer *obj) {
     obj->player = 0;
     if (obj->heap != 0) {
         NNS_FndAppendListObject(&player->mLists[1], obj->heap);
-        ((Elem_204f278 *)obj->heap)->player = 0;
+        ((NNSSndPlayerHeap *)obj->heap)->player = 0;
         obj->heap = 0;
     }
     NNS_FndRemoveListObject(&sPrioList, obj);
@@ -2239,7 +2239,7 @@ extern "C" void ShutdownPlayer(NNSSndSeqPlayer *obj) {
 }
 
 extern "C" void PlayerHeapDisposeCallback(void *mem, u32 size, u32 data1, u32 data2) {
-    Elem_204f278 *ph = (Elem_204f278 *)mem;
+    NNSSndPlayerHeap *ph = (NNSSndPlayerHeap *)mem;
     struct SndHeap *heap = ph->heap;
     if (heap == 0)
         return;

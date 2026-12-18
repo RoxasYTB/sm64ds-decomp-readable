@@ -43,6 +43,7 @@ enum d_s_mg_jump2_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "SpawnInfo.h"
+extern const s16 FX_SinCosTable_[];
 
 typedef void (dScMgJump2_c::*dScMgJump2_cState)();
 
@@ -86,7 +87,6 @@ OamAttr **sJump2TextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSprites
 extern int Mg_GetTopScreenYOffset(void);
 extern int Jump3D_InitPool(void *base, int count);
 extern u8 gMainScreenLayers;
-extern s16 data_02082614[];
 }
 void Jump2Popup_UpdateAll(void);
 extern int Jump3D_AllIdle(void);
@@ -152,7 +152,7 @@ s32 dScMgJump2_c::InitResources() {
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, data_02082614[0]);
+    fov = FX_Div(0xc0000, FX_SinCosTable_[256 * 2]);
 
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -0x64000;
@@ -426,7 +426,7 @@ s32 dScMgJump2_c::CleanupResources() {
 void Jump2Popup_InitPool(int table, int count) {
     sJump2Popups = (struct Jump2Popup *)table;
     sJump2PopupCount = count;
-    data_ov006_021421b4 = 0;
+    sJump2PopupDigitBase = 0;
 }
 
 void Jump2Popup_Spawn(int x, int y, int number) {
@@ -514,7 +514,7 @@ void Jump2Popup::Tick() {
 void Jump2Popup::DrawNumber() {
     if (active == 0)
         return;
-    Mg_DrawBigNumber(x >> 12, y >> 12, number, -1, -1, 0, data_ov006_021421b4);
+    Mg_DrawBigNumber(x >> 12, y >> 12, number, -1, -1, 0, sJump2PopupDigitBase);
 }
 
 /* Empty and out of line, the partner of the constructor above. */

@@ -15,7 +15,7 @@
  * RTTI names this class daPgDfdr_c; the debug table names PENGUIN_DEFENDER.
  *
  * What stays:
- * - Sound::Play(3, 0xf3, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
+ * - Sound::Play(NCS_SEQARC_SCENE, 0xf3, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
  *   The ROM calls PlayBank3SoundAt.
  * - Assigning mMeshCollider.beforeClsnCallback is -4 bytes in
  *   InitResources (0x1c8 -> 0x1c4). The ROM calls dBgW::SetBeforeClsnCallback.
@@ -32,6 +32,7 @@ enum daPgDfdr_c_AssetId {
 };
 
 #include "CLPS.h"
+#include "sound_data.h"
 #include "common.h"
 #include "daPgDfdr_c.h"
 #include "daPly_c.h"
@@ -258,11 +259,11 @@ int daPgDfdr_c::StateWalk() {
         unsigned short frame = (unsigned short)(mAnmModel.currFrame >> 12);
         if (mAnmModel.file == (BCA_File *)gPenguinWalk2AnimationFile.filePtr) {
             if (frame == 10 || frame == 22) {
-                PlayBank3SoundAt(0xf3, &mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
             }
         } else if (mAnmModel.file == (BCA_File *)gPenguinBackAnimationFile.filePtr) {
             if (frame == 9 || frame == 22) {
-                PlayBank3SoundAt(0xf3, &mCamSpacePos);
+                PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
             }
         }
     }

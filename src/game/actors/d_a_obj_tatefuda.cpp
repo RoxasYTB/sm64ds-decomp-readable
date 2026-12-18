@@ -77,6 +77,7 @@ enum daObjTatefuda_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Local shadow declarations carried from the legacy files verbatim.
  * NOT reconciled against real project headers -- check include/*.h for
@@ -705,7 +706,7 @@ void daObjTatefuda_c::Talk()
     }
 
     if (mFlagSeen != gShowTouchScreenArrows && gShowTouchScreenArrows != 0) {
-        Sound_PlayBank2_2D(0x24);
+        Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
     }
     mFlagSeen = gShowTouchScreenArrows;
 }
@@ -824,7 +825,7 @@ void daObjTatefuda_c::Kill()
     dustPos.y = pos.y;
     dustPos.z = pos.z;
     DisappearPoofDustAt(dustPos);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     Reset();
 }
 
@@ -841,7 +842,7 @@ void daObjTatefuda_c::Kill()
  * dActor_c's own field pair (include/dActor_c.h, 0x08e/0x094). */
 void daObjTatefuda_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
     KillByMegaChar(player);
     mAngle.y = mPrevAngle.y;
 }
@@ -867,7 +868,7 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
 {
     if (mPoundsLeft == 0) return;
     if (mPoundCooldown != 0) return;
-    Sound::PlayBank3(0x62, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_PILE_HIT, mCamSpacePos);
     if (other.param1 == 2 || ((daPly_c &)other).mIsMega != 0) {
         mPos.y -= (mPoundsLeft * 0x2d) << 12;
         mPoundsLeft = 0;

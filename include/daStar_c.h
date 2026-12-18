@@ -144,6 +144,8 @@ struct daStar_c : dEnemyBase_c {
     /* Set by Collect, CollectNoPose and OnTurnIntoEgg. */
     daPly_c *mPlayer;             /* 0x438 -- the player that touched it */
     s32  mKind;                   /* 0x43c -- a Kind */
+    /* The three unions below stay: mwcc numbers each anonymous union from the
+       @NNN counter of every TU that includes this header. Use the first names. */
     union {
         s32  mState;              /* 0x440 -- a State */
         s32  unk_440;

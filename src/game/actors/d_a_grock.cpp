@@ -44,6 +44,7 @@ enum daGrock_c_AssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "LevelRng.h"
+#include "sound_data.h"
 
 /* Kind in param1's low nibble. */
 enum {
@@ -112,7 +113,7 @@ void daGrock_c::HandleCylinderHit() {
 
     hit = mdCcAcPos_c.hitFlags;
     if ((hit & 0x10) != 0) {
-        PlayBank3SoundAtPosition(0x17a, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
         ((daPly_c *)other)->IncMegaKillCount();
         TriplePoofDust();
         Particle::System::NewSimple(kPtclBigSteelieBreak, mPos.x, mPos.y, mPos.z);
@@ -129,14 +130,14 @@ void daGrock_c::HandleCylinderHit() {
 
     if ((hit & 0x3c0) != 0) {
         if (other->param1 == 2) {
-            PlayBank3SoundAtPosition(0x17a, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
             MarkForDestruction();
             TriplePoofDust();
             Particle::System::NewSimple(kPtclBigSteelieBreak, mPos.x, mPos.y, mPos.z);
             SpawnStar();
             return;
         }
-        Sound::PlayBank0(0xb5, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
         return;
     }
 
@@ -174,7 +175,7 @@ void daGrock_c::HandleMeshCollision() {
                 mSpeed.y = -mSpeed.y * 6 / 10;
             pos.y += 0x3c000;
             Particle::System::NewSimple(kPtclBigSteelieBounce, pos.x, pos.y, pos.z);
-            PlayBank3SoundAt(0x48, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_ROCKBOUND, &mCamSpacePos);
         } else {
             mDustParticleID = Particle::System::New(mDustParticleID, kPtclBigSteelieRollDust, pos.x,
                                                     pos.y, pos.z, 0, 0);
@@ -274,7 +275,7 @@ int daGrock_c::Behavior() {
                 UntrackStar(mTrackStarID);
                 TriplePoofDust();
                 Particle::System::NewSimple(kPtclBigSteelieBreak, mPos.x, mPos.y, mPos.z);
-                PlayBank3SoundAtPosition(0x17a, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_ROCK_BURST, &mCamSpacePos);
             }
         }
     } else {

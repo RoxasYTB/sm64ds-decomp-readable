@@ -32,6 +32,7 @@
 #include "math/CalcLib.h"
 
 #include "math/MtxStack.h"
+#include "sound_data.h"
 /* Kept for UpdateShoot's playerPos (measured r57): any Vector3 copy is
  * memberwise, and the ROM block-moves the player's position.
  * Kept: `playerPos = pl->mPos` gives UpdateShoot 0x220 (ROM 0x224);
@@ -411,7 +412,7 @@ int daYurei_Mucho_c::UpdateShoot() {
             void *spawned = dActor_c::Spawn(0xe9, 1, mShotPos, 0, mAreaId, -1);
             if (spawned != 0) {
                 dActor_c *shot = (dActor_c *)spawned;
-                PlayBank3SoundAtPosition(0xfb, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_MCH_SHOT, &mCamSpacePos);
                 shotSpeed.x = 0;
                 shotSpeed.y = 0;
                 shotSpeed.z = 0x1e000;
@@ -495,23 +496,23 @@ void daYurei_Mucho_c::HandleCollision() {
     if (flags & 0x40000) {
         mDeathState = 4;
         KillByAttack(p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x2400) {
         mDeathState = 2;
         KillByAttack(p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
         mDeathState = 3;
         KillByAttack(p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (BumpedUnderneathByPlayer(*p) == 1) {
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         ChangeState(&sBumpedState);
         return;
     }
@@ -520,19 +521,19 @@ void daYurei_Mucho_c::HandleCollision() {
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x40) {
         mDeathState = 2;
         KillByAttack(p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
         mDeathState = 1;
         KillByAttack(p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     {
@@ -547,7 +548,7 @@ void daYurei_Mucho_c::HandleCollision() {
         p->Bounce(0x28000);
         mDeathState = 1;
         KillByAttack(p, 0);
-        PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     hv.x = mPos.x;
@@ -566,7 +567,7 @@ void daYurei_Mucho_c::KillWithCoins() {
     v.z = mPos.z;
     SpawnCoins(v, mExtraCoinCount + 1, 0xa000, 0);
     KillAndTrackInDeathTable();
-    PlayBank3SoundAtPosition(0x11e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
 }
 
 /* -------------------------------------------------------------------------- */

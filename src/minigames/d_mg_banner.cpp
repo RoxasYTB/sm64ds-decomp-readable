@@ -28,6 +28,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "Matrix2x2.h"
+#include "sound_data.h"
 
 struct SlotCharNos {
     int v[3];
@@ -928,7 +929,7 @@ OamAttr *sMgMsgFullHouseSpritesGerman = sMgMsgFullHouseGermanSprite0;
 OamAttr *sMgMsgFiveCardSpritesFrench = sMgMsgFiveCardFrenchSprite0;
 }
 static EntryTable sMgBannerFileTemplate = {{{0, 0}, {0x140, &sMgMsgGiveUpSprites}}};
-extern OamAttr *data_ov006_021346bc;
+extern OamAttr *sMgButtonFrameSprites;
 extern int sMgTopScreenYOffset;
 extern int sMgBannerButtonsArmed;
 extern unsigned char sMgBannerGfxSlotUsed[];
@@ -1575,7 +1576,7 @@ void MgBanner::DrawPressed() {
     x = mFileIndex;
     if (x != 0 && x != 1 && x != 2)
         return;
-    Mg_RenderSpriteOn(data_ov006_021346bc, mX, mY, mScreen, mPriority);
+    Mg_RenderSpriteOn(sMgButtonFrameSprites, mX, mY, mScreen, mPriority);
 }
 
 void MgBanner::UpdatePressed() {
@@ -1586,11 +1587,11 @@ void Banner_Press(MgBanner *e) {
     sMgBannerButtonsArmed = 0;
     switch (e->mFileIndex) {
     case 0:
-        Sound_PlayBank2_2D(0x62);
+        Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
         break;
     case 1:
     case 2:
-        Sound_PlayBank2_2D(0x63);
+        Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
         break;
     }
     e->mTimer = 0;
@@ -1603,7 +1604,7 @@ void MgBanner::DrawPlain() {
     Mg_RenderSpriteOn((OamAttr *)mOam, mX, mY, mScreen, mPriority);
     if (mFileIndex != 0 && mFileIndex != 1 && mFileIndex != 2)
         return;
-    Mg_RenderSpriteOn(data_ov006_021346bc, mX, mY, mScreen, mPriority);
+    Mg_RenderSpriteOn(sMgButtonFrameSprites, mX, mY, mScreen, mPriority);
 }
 
 void MgBanner::SetupZoom() {

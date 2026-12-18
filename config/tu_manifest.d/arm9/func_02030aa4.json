@@ -44,7 +44,7 @@
       "evidence": "per-slot present flags (u8[4]); Session_Start zero-fills it, Session_RankPresentPlayers re-ranks against it; data_0209fc5d is an interior label"
     },
     {
-      "symbol": "data_0209fc60",
+      "symbol": "sSessionUnusedWord",
       "address": "0x0209fc60",
       "size": "0x4",
       "binding": "STB_GLOBAL",

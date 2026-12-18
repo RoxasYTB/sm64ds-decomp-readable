@@ -25,6 +25,8 @@
 #include "nitro/fx/fx.h"
 #include "LevelRng.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 struct BMD_File;
 struct BCA_File;
@@ -187,7 +189,7 @@ void daMenbo_c::HandleContact() {
         hv.y = 0;
         hv.z = 0;
         KillByInvincibleChar(hv, *(daPly_c *)p, 0);
-        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
@@ -218,7 +220,7 @@ void daMenbo_c::HandleContact() {
  * the skeeter is on the water: record that line, mark mOnWater, ripple.
  * A higher floor is the line instead, and either way Y is clamped up to it. */
 void daMenbo_c::UpdateSurfaceY() {
-    if (IsGameMode(2) && gCurrentSublevel == 0x12) {
+    if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
         this->UpdateLegRipples();
         return;
     }
@@ -322,7 +324,7 @@ int daMenbo_c::St_Patrol_Main() {
     dist = Vec3_Dist(&mPos, &mAnchorPos);
 
     if (((((u32)mAnmModel.currFrame) << 4) >> 0x10 & 0xf) == 0) {
-        PlayBank3SoundAtPosition(0xfc, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_AME_WALK_G, &mCamSpacePos);
     }
 
     angleSet = 0;
@@ -501,7 +503,7 @@ int daMenbo_c::St_WaterChase_Main() {
         mHorzSpeed = 0x19000;
 
     if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 == 4)
-        PlayBank3SoundAtPosition(0xfd, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_AME_WALK_W, &mCamSpacePos);
 
     if (mTurnTimer == 0 && mWithMeshClsn.IsOnWall() &&
         AngleDiff(mPrevAngle.y, mTargetAngleY) < 0x200) {
@@ -636,7 +638,7 @@ int daMenbo_c::Behavior()
         mHorzSpeed = 0;
         UpdatePos(&mdCcAcPos_c);
         UpdateSurfaceY();
-        if (gCurrentSublevel == 0x15 && mAreaId == 1) {
+        if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 1) {
             UpdateWMClsn(mWithMeshClsn, 2);
             if (dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
                 mVertAccel = 0;
@@ -661,7 +663,7 @@ int daMenbo_c::Behavior()
     UpdateWMClsn(mWithMeshClsn, 2);
     if (mPos.y <= mSurfaceY)
         mPos.y = mSurfaceY;
-    if (gCurrentSublevel == 0x15 && mAreaId == 1 && dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
+    if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 1 && dBgCh_Actr_IsOnCeiling(&mWithMeshClsn)) {
         mVertAccel = 0;
         mSpeed.x = 0;
         mSpeed.y = 0;
@@ -725,7 +727,7 @@ int daMenbo_c::InitResources()
     mExtraCoinCount = 2;
     mVertAccel = -0x3000;
 
-    if (IsGameMode(2) && gCurrentSublevel == 0x12) {
+    if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
         mSurfaceY = mPos.y;
         mAnchorPos.x = mPos.x;
         mAnchorPos.y = mPos.y;

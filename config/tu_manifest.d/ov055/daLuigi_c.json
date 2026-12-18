@@ -146,7 +146,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov055_02111a90",
+      "symbol": "gMirrorLuigiUnusedFade",
       "address": "0x02111a90",
       "size": "0x4",
       "binding": "STB_GLOBAL",

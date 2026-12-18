@@ -45,6 +45,7 @@
 #include "ParticleIds.h"
 #include "LevelRng.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs this TU compares. No header vocabulary exists (cleaned callers
  * pass raw hex), so they live here, cited to the ROM's own debug table. */
@@ -154,7 +155,7 @@ void daDsnBase_c::StateSlam() {
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;
     Earthquake(quakePos, 0x7d0000);
-    PlayBank3SoundAt(0xc7, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
 
 /* State 1, the hover. Spends the timer state 0 rolled, then drops to

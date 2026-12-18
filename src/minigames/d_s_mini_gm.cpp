@@ -38,6 +38,7 @@
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
 #include "PlayerInput.h"
+#include "sound_data.h"
 
 struct OamAttr;
 
@@ -456,7 +457,7 @@ s32 dScMiniGm_c::InitResources()
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
     gSubScreenLayers |= 0xc;
-    Sound::LoadAndSetMusic_Layer1(5);
+    Sound::LoadAndSetMusic_Layer1(NCS_BGM_PLAYROOM);
     return 1;
 }
 
@@ -618,7 +619,7 @@ s32 dScMiniGm_c::CleanupResources()
 s32 dScMiniGm_c::Behavior()
 {
     if ((gPadDataPressed[gActivePlayerSlot << 1] & 0xfff) != 0) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
     if (gMgSaveDirty == 1) {
         SaveIfDirty();
@@ -915,7 +916,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
                     if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
                         gMgGroupBase = e;
                         mGroupBase = e;
-                        Sound_PlayBank2_2D(0);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         LoadGroupIcons();
                         mScrollDelay = 30;
                     }
@@ -939,7 +940,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
                     TouchInfo *touch = &gTouchInfo[ix];
                     if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
                         mGroupBase = e;
-                        Sound_PlayBank2_2D(0);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         mScrollDelay = 30;
                     }
                 }
@@ -980,7 +981,7 @@ void dScMiniGm_c::UpdatePageArrows() {
                 return;
             if (gTouchInfo[idx].y > 0x80)
                 return;
-            Sound_PlayBank2_2D(0);
+            Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
             mNextPageTimer = 18;
             return;
         } else {
@@ -991,7 +992,7 @@ void dScMiniGm_c::UpdatePageArrows() {
                 return;
             if (gTouchInfo[idx].y > 0x80)
                 return;
-            Sound_PlayBank2_2D(0);
+            Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
             mPrevPageTimer = 18;
             return;
         }
@@ -1059,7 +1060,7 @@ void dScMiniGm_c::UpdateGameSelect()
         gMgMenuRow.level = src->level;
     }
     LoadIconPalette(sel);
-    Sound_PlayBank2_2D(0x1e);
+    Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
     dScene_c::SetFaders(&gSceneWipe);
     gSceneWipe.SetType(0);
     gMgMenuRow.level = mStartLevel;
@@ -1096,7 +1097,7 @@ void dScMiniGm_c::UpdateExitButton() {
     unsigned char y = gTouchInfo[i].y;
     if (y < 0x90) return;
     if (y > 0xb0) return;
-    Sound_PlayBank2_2D(0x63);
+    Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
     mExitTimer = 28;
 }
 

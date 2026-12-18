@@ -59,9 +59,9 @@ data_ov018_02112b84 kind:data(any) addr:0x02112b84 ambiguous
 data_ov018_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
 data_ov018_02112bdc kind:data(any) addr:0x02112bdc ambiguous
 data_ov018_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov018_02112c04 kind:data(any) addr:0x02112c04
+sPgMthrTexPatFiles kind:data(any) addr:0x02112c04
 data_ov018_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov018_02112c0c kind:data(any) addr:0x02112c0c
+sPgMthrAnimFiles kind:data(any) addr:0x02112c0c
 __sinit_d_a_obj_sm_lift.cpp kind:function(arm,size=0x6c) addr:0x02112c14
 __sinit_d_a_pg_mthr.cpp kind:function(arm,size=0x180) addr:0x02112c80
 __sinit_d_a_obj_ice_board.cpp kind:function(arm,size=0x6c) addr:0x02112e00

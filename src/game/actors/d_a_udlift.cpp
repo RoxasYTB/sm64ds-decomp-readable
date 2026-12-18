@@ -43,6 +43,7 @@ enum daUdlift_c_AssetId {
 #include "daPly_c.h"
 #include "Sound.h"
 #include "math/Approach.h"
+#include "sound_data.h"
 
 typedef void (daUdlift_c::*State)();
 
@@ -282,7 +283,7 @@ void daUdlift_c::StateMoveDown()
        Vector3& shared with PlayLong grows this function, so this call names
        mCamSpacePos again. */
     if (mStateTimer == 0 && IsActorID(this, UDLIFT))
-        Sound::PlayBank3(0x40, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
 
     ApproachLinear(mSpeed.y, -(10 << 12), -(2 << 12));
     mPos.y += mSpeed.y;
@@ -313,7 +314,7 @@ void daUdlift_c::StateStopAtBottom()
     mSpeed.y = 0;
     if (mStateTimer == 0) {
         Vector3 &camPos = mCamSpacePos;
-        Sound::PlayBank3(0x6b, camPos);
+        Sound::PlayBank3(NCS_SE_SCT_LIFT_STOP, camPos);
         /* memberwise stores: the (x,y,z) ctor form batches the loads */
         Vector3 pos;
         pos.x = mPos.x;
@@ -332,7 +333,7 @@ void daUdlift_c::StateStop()
     mSpeed.y = 0;
     if (mStateTimer == 0) {
         Vector3 &camPos = mCamSpacePos;
-        Sound::PlayBank3(0x6b, camPos);
+        Sound::PlayBank3(NCS_SE_SCT_LIFT_STOP, camPos);
         Vector3 pos;
         pos.x = mPos.x;
         pos.y = mPos.y;

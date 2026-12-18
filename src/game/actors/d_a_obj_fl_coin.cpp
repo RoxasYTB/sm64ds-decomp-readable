@@ -69,6 +69,7 @@ enum daObjFl_Coin_c_AssetId {
 #include "Sound.h"
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Coin_c_ActorId {
@@ -294,7 +295,7 @@ void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
 
     if (st == 20) {
         mShakeOffsetY = 0;
-        Sound::PlayBank3(0xe7, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_PUZZLE, mCamSpacePos);
     }
 
     if (mStepTimer >= slideTicks + 20) {
@@ -443,33 +444,33 @@ CLPS_Block sFlCoinClpsBlock = {
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-s8 data_ov064_0211bfd8[] = {1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern0[] = {1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, -1, 0};
-s8 data_ov064_0211bff4[] = {1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern1[] = {1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, -1, 0};
-s8 data_ov064_0211c010[] = {1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern2[] = {1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c02c[] = {1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern3[] = {1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c048[] = {1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern4[] = {1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c064[] = {1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern5[] = {1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c080[] = {1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern6[] = {1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c09c[] = {1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern7[] = {1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1,  1,
                             1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c0b8[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern8[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 1, 1,  1,
                             1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c0d4[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern9[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1,  1,
                             1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c0f0[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1,  1,
+s8 sFlPuzzleUnusedPattern10[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1,  1,
                             4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c10c[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2,  3,
+s8 sFlPuzzleUnusedPattern11[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2,  3,
                             1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c128[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern12[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
-s8 data_ov064_0211c144[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
+s8 sFlPuzzleUnusedPattern13[] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,
                             1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, 0};
 
 SpawnInfo<daObjFl_Puzzle_c> g_profile_FL_PUZZLE = {

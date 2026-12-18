@@ -22,8 +22,8 @@
  * - Render keeps its gotos, and mStateTimer keeps its (u16) casts.
  * - ComputeStarCenter stays a free function; its first parameter is the
  *   output vector, not the star.
- * - Still unnamed: the dActor_c word at +0xc8 and the halfword at
- *   data_02082714 + 0x56, which lands mid-word in an untyped arm9 table.
+ * - Still unnamed: the dActor_c word at +0xc8. The landing test compares the
+ *   floor normal with FX_CosIdx(341), the cosine of 30 degrees.
  * - The Kind names are numbers (KIND_n): only what the code evidences is
  *   said about each one.
  * Methods are named for what their bodies do (and, for the State handlers and the
@@ -75,6 +75,8 @@ enum daStar_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "KuppaScript.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* A state handler: sPowerStarStates holds one pointer-to-member per
    daStar_c::State. */
@@ -97,7 +99,6 @@ enum { CUTSCENE_FLAG = 0x4000000 };
 
 extern "C" {
 /* dExtAnmModel_c::SetAnim, called with a scalar speed. */
-extern char data_02082714[];
 extern int Vec3_NotEqual(struct Vector3*, struct Vector3*);
 }
 
@@ -448,19 +449,19 @@ s32 daStar_c::InitResources()
     sp = (char *)dActor_c::FindWithID(mMarkerID);
     if (sp != 0)
         ((daStarBase_c *)(sp))->LinkSilverStarAndStarMarker(this);
-    if (gCurrentSublevel == 8 && mStarID == 7) {
+    if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && mStarID == 7) {
         if (IsStarCollected(SublevelToLevel(8), 1) == 0 || gCurrentStarId == 1) {
             MarkForDestruction();
             return ret;
         }
     }
-    if (gCurrentSublevel == 7 && mStarID == 2) {
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && mStarID == 2) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             MarkForDestruction();
             return 0;
         }
     }
-    if (GetBitInDeathTable() != 0 && mStarID == 1 && gCurrentSublevel == 0x2e) {
+    if (GetBitInDeathTable() != 0 && mStarID == 1 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) {
         KillAndTrackInDeathTable();
         sp = (char *)dActor_c::FindWithID(mMarkerID);
         if (sp != 0)
@@ -822,7 +823,7 @@ void daStar_c::StateLaunch() {
     mFlags |= CUTSCENE_FLAG;
     gNextActorUpdateMask |= CUTSCENE_FLAG;
     mCamSeq = 0;
-    PlayBank3SoundAtPosition(0x57, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_STAR_FINISH, &mCamSpacePos);
     mSpeed.y = 0x20000;
     SetDefaultGravity();
     other = dActor_c::FindWithID(mMarkerID);
@@ -914,7 +915,7 @@ void daStar_c::StateFlyToMarker() {
         mPos.y += 0xc8000;
         mHorzSpeed = 0;
         mSpeed.y = 0x18000;
-        if (gCurrentSublevel == 0xb && mStarID == 3)
+        if (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER && mStarID == 3)
             mSpeed.y = 0x10000;
         else
             mSpeed.y = 0x18000;
@@ -1018,7 +1019,7 @@ void daStar_c::StateIdle() {
             if (mAppearTimer >= lim + 0xa &&
                 !mBits.appeared) {
                 mBits.appeared = 1;
-                Sound_PlayBank2_2D(0x41);
+                Sound_PlayBank2_2D(NCS_SE_SYS_STAR_APPEAR);
             }
             mStateTimer = 0;
         } else {
@@ -1028,7 +1029,7 @@ void daStar_c::StateIdle() {
             } else if (mScale.x != 0) {
                 int step2;
                 if (mStateTimer == 0)
-                    Sound_PlayBank2_2D(0x42);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_STAR_DISAPPEAR);
                 spd2 = mScale.x;
                 if (mStateTimer <= 15) {
                     mStateTimer += 1;
@@ -1299,11 +1300,11 @@ LA:
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
-                    Sound_PlayBank2_2D(0x57);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_SAVE);
                 } else if (b3 != 2) {
                     mBits.answer = 0;
                 } else {
-                    Sound_PlayBank2_2D(0x5c);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_KEY_BACK);
                 }
             }
         }
@@ -1446,7 +1447,7 @@ void daStar_c::StateWaitMarker() {
 
         mBits.visible = 1;
         MaybeAddStarMarker();
-        PlayBank3SoundAtPosition(0x54, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_STAR_APPEAR, &mCamSpacePos);
         return;
     }
 
@@ -1697,7 +1698,7 @@ int daStar_c::Collect(daPly_c *player) {
             mSeqTimer = 0;
             mParticle[1] = 0;
             mParticle[0] = mParticle[1];
-            Sound_PlayBank2_2D(0x2d);
+            Sound_PlayBank2_2D(NCS_SE_SYS_GET_STAR);
             mdCc_c.flags |= 1;
             mdCc_c.Clear();
             SpawnCollectSoundObj(0x14);
@@ -1772,7 +1773,7 @@ int daStar_c::Collect(daPly_c *player) {
         if (mHomeState == STATE_WAIT_MARKER) {
             gNumVsStarsCollected++;
         }
-        Sound_PlayBank2_2D(0x2d);
+        Sound_PlayBank2_2D(NCS_SE_SYS_GET_STAR);
         mState = STATE_COLLECT_BEGIN;
         mPlayer = player;
         {
@@ -1988,7 +1989,7 @@ void daStar_c::OnBounceLand() {
         mBits.noPickup = 0;
         mStateTimer = 0;
     }
-    PlayBank3SoundAtPosition(0x55, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_STAR_BOUND, &mCamSpacePos);
     if (mBits.water == WATER_IN) {
         mHorzSpeed = 0xc000;
         mSpeed.y = 0xe000;
@@ -2018,8 +2019,8 @@ void daStar_c::OnBounceLand() {
     }
     if (Vec3_Dist(&mPos, &v) < 0x4b0000) {
         mPrevAngle.y = Vec3_HorzAngle(&v, &mPos);
-        if (mFloorNormal.y >= *(short *)(data_02082714 + 0x56)) {
-            if (gCurrentSublevel != 0x1d)
+        if (mFloorNormal.y >= FX_SinCosTable_[341 * 2 + 1]) {
+            if (gCurrentSublevel != SUBLEVEL_PEACH_SLIDER)
                 return;
             if (mWithMeshClsn.GetFloorResult()->surface.clps.GetFloorClass() != 5)
                 return;
@@ -2366,7 +2367,7 @@ int daStar_c::RearmSoundObj6() {
  * hides it, clears its touch volume and bursts effects 0x12c, 0x12d and 0x12e. */
 void daStarBase_c::Collect()
 {
-    PlayBank3SoundAtPosition(0x53, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_GLASS_BROKEN, &mCamSpacePos);
     {
         mBits.hold = 1;
         mBits.visible = 0;
@@ -2780,7 +2781,7 @@ void daStar_c::CollectNoPose(daPly_c *arg) {
     mSoundObjMode = 1;
     StopMotion();
     CollectStarInCurLevel(mStarID);
-    Sound_PlayBank2_2D(0x2d);
+    Sound_PlayBank2_2D(NCS_SE_SYS_GET_STAR);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2876,7 +2877,7 @@ void force_daStarBase_c_dtor_order() {
     daStarBase_c *p = 0;
     delete p;
     p->~daStarBase_c();
-    Sound_PlayBank2_2D(0);
+    Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
 }
 
 /* The nine file-scope resource handles, in retail initializer order: five

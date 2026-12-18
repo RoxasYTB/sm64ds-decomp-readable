@@ -23,6 +23,7 @@
 #include "TrmpItem.h"
 #include "dMgTrmplnShared.h"
 #include "MgCamera.h"
+#include "sound_data.h"
 
 /* Typed view of a pool entry at a char* byte offset. Only the pool walkers
  * below use it; every other function is a member of one of the two classes. */
@@ -577,7 +578,7 @@ void dMgTrmpln2Mario_c::StateMissed() {
         Puff_Spawn(mScreenPos[0], 0xc0);
         sTrmp2MissTally = sTrmp2MissTally - 1;
         ApproachLinear(sTrmp2Lives, 0, 1);
-        Sound::PlayBank2_2D(0x130);
+        Sound::PlayBank2_2D(NCS_SE_MGM_HERU_MARIO);
         Clear();
         mWallBumpTimer = 0;
         EnterRespawnWait();
@@ -596,7 +597,7 @@ void dMgTrmpln2Mario_c::EnterMissed() {
     if (sTrmp2Lives > 1)
         D3D_PlaySeAtX(0x1ca, mPos.x);
     else
-        Sound::PlayBank2_2D(0x1c9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
     mTimer = 40;
     mState = &dMgTrmpln2Mario_c::StateMissed;
@@ -1017,7 +1018,7 @@ void dMgTrmpln3DMario_c::EnterByKind() {
     mGravityStep = 0x100;
     mVel.x = 0;
     mVel.y = 0x2000;
-    Sound::PlayBank2_2D(0x1c9);
+    Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
     mAnmModel.currFrame = 0;
     mState = &dMgTrmpln3DMario_c::StateKnockedOut;
@@ -1057,7 +1058,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     if (u <= 0x90000 && u >= -0x90000)
         return;
 
-    PlayBank2AtScreenX(0x1be, 0x100000);
+    PlayBank2AtScreenX(NCS_SE_MGS_GOLSTA, 0x100000);
     ApproachLinear(sTrmpComboCount, 0x270f, 1);
     sTrmpMariosInPlay -= 1;
     sTrmpMariosOnLedges -= 1;
@@ -1236,7 +1237,7 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        PlayBank2AtScreenX(0x1b3, mPos.x + 0x80000);
+        PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + 0x80000);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1400,7 +1401,7 @@ void dMgTrmpln3DMario_c::StateBounce() {
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        PlayBank2AtScreenX(0x1b3, mPos.x + 0x80000);
+        PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + 0x80000);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1523,7 +1524,7 @@ void dMgTrmpln3DMario_c::StateMissed() {
         Puff_Spawn(mScreenPos[0], 0xc0);
         sTrmpMariosInPlay -= 1;
         ApproachLinear(sTrmp3DLives, 0, 1);
-        Sound::PlayBank2_2D(0x130);
+        Sound::PlayBank2_2D(NCS_SE_MGM_HERU_MARIO);
         EnterOffstage();
         return;
     }
@@ -1543,7 +1544,7 @@ void dMgTrmpln3DMario_c::EnterMissed() {
     if (sTrmp3DLives > 1)
         D3D_PlaySeAtX(0x1ca, mPos.x);
     else
-        Sound::PlayBank2_2D(0x1c9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
     mTimer = 40;
     mState = &dMgTrmpln3DMario_c::StateMissed;

@@ -41,6 +41,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 static const int kWallX = 0x6c000;   /* mPos.x clamp: the arena walls */
 static const int kScreenYMax = 0xbc; /* past this mScreenY the Mario damps out */
@@ -445,7 +446,7 @@ void dMgJump3DMario_c::StateDamp()
     mTimer -= 1;
     if (mTimer == 0) {
         ApproachLinear(sJump3DMariosLeft, 0, 1);
-        Sound::PlayBank2_2D(0x130);
+        Sound::PlayBank2_2D(NCS_SE_MGM_HERU_MARIO);
         Puff_Spawn(mScreenX, 0xc0);
         EnterRespawn();
         return;
@@ -463,9 +464,9 @@ void dMgJump3DMario_c::StateDamp()
 void dMgJump3DMario_c::EnterDamp()
 {
     if (sJump3DMariosLeft > 1)
-        Sound::PlayBank2_2D(0x1ca);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL2);
     else
-        Sound::PlayBank2_2D(0x1c9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sJump3DAnimStruggle, 0, kAnimSpeed, 0);
     mTimer = 40;
     mState = &dMgJump3DMario_c::StateDamp;
@@ -609,7 +610,7 @@ void dMgJump3DMario_c::StateMove()
                     Particle::System::NewSimple(kPtclMgJump3DJumpB, v.x << 3, v.y << 3, v.z << 3);
                     Particle::System::NewSimple(kPtclMgJump3DJumpC, v.x << 3, v.y << 3, v.z << 3);
                     Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
-                    PlayBank2AtScreenX(0x1c6, mScreenX << 12);
+                    PlayBank2AtScreenX(NCS_SE_MGS_MPUSH, mScreenX << 12);
                     EnterBounce();
                 }
             }
@@ -673,7 +674,7 @@ void dMgJump3DMario_c::StartFallOut()
     } else {
         mVel.x = 0;
         mVel.y = 0x2000;
-        Sound::PlayBank2_2D(0x1c9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
         mAnmModel.SetAnim(sJump3DAnimStruggle, 0, kAnimSpeed, 0);
         mAnmModel.dExtFrameCtrl_c::currFrame = 0;
         mState = &dMgJump3DMario_c::StateFallOut;
@@ -701,8 +702,8 @@ void dMgJump3DMario_c::StartRiseOut()
     mVel.y = sJump3DRiseVy;
     mAnmModel.SetAnim(sJump3DAnimRollJump, 0x40000000, kAnimSpeed, 0);
     mAnmModel.dExtFrameCtrl_c::currFrame = 0;
-    Sound::PlayBank2_2D(0x10f);
-    PlayBank2AtScreenX(0x1b5, mScreenX << 12);
+    Sound::PlayBank2_2D(NCS_SE_MGH_YUPPI);
+    PlayBank2AtScreenX(NCS_SE_MGS_MJUMP1, mScreenX << 12);
     mState = &dMgJump3DMario_c::StateRiseOut;
 }
 
@@ -711,11 +712,11 @@ void dMgJump3DMario_c::EnterHit()
     mAnmModel.SetAnim(sJump3DAnimRollJump, 0x40000000, kAnimSpeed, 0);
     mAnmModel.dExtFrameCtrl_c::currFrame = 0;
     if (mState == &dMgJump3DMario_c::StateWindUp) {
-        PlayBank2AtScreenX(0x110, mScreenX << 12);
+        PlayBank2AtScreenX(NCS_SE_MGH_YAHHA, mScreenX << 12);
     } else {
         Sound_PlayBank1Panned(0, 4, mPos.x);
     }
-    PlayBank2AtScreenX(0x1b5, mScreenX << 12);
+    PlayBank2AtScreenX(NCS_SE_MGS_MJUMP1, mScreenX << 12);
     mState = &dMgJump3DMario_c::StateBounce;
 }
 

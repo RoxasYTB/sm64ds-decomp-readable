@@ -53,6 +53,7 @@ enum daWbm_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
 
 typedef void (daWbm_c::*State)();
 
@@ -285,7 +286,7 @@ void daWbm_c::StateDrop()
     spawnPos.z = z;
     dActor_c::Spawn(ACTOR_WATERBOMB, 1, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
     mStateTimer = 150;
-    PlayBank3SoundAt(0xd8, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_WAT_FALL, &mCamSpacePos);
 }
 
 /* State 2, after a landing. Phase 0 squashes, and on the third landing the
@@ -396,7 +397,7 @@ void daWbm_c::Burst()
         frag->mPrevAngle.y = sBurstFragmentAngles[i];
         frag->mPrevAngle.z = 0;
     }
-    PlayBank3SoundAt(0xda, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_WAT_SPLASH, &mCamSpacePos);
     MarkForDestruction();
 }
 
@@ -421,8 +422,8 @@ void daWbm_c::Land()
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mBouncePhase = 0;
-    PlayBank3SoundAt(0xd9, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_WAT_BOUND, &mCamSpacePos);
 }
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
-u8 data_ov098_0213c948[0x18];
+u8 sWbmBssTail[0x18];

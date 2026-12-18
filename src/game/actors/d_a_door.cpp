@@ -91,6 +91,7 @@ enum daDoor_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* The vector temps below are VecFx32: a stack Vector3 would run its destructor. */
 /* One entry of gDoorVariantTable, indexed by param1 (the variant). */
@@ -347,18 +348,18 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                 pl->SetRealCharacter(ch);
                 if (gDoorCharacterIntroActive != 0) {
                     pl->mHasNoCap = 1;
-                    Sound_PlayBank3_2D(0x7e);
+                    Sound_PlayBank3_2D(NCS_SE_SCT_ENTER_CHARROOM);
                     mTimer = 64;
                     Sound::ChangeMusicVolume(0, 0x19666); /* 25.4 as fx32 */
                 } else {
-                    Sound_PlayBank3_2D(0x7f);
+                    Sound_PlayBank3_2D(NCS_SE_SCT_ENTER_CHARROOM_1);
                 }
             } else {
                 mTimer = 64;
                 if (gDoorCharacterIntroActive != 0)
-                    Sound_PlayBank2_2D(0xa1);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_EMPTY_ROOM);
                 else
-                    Sound_PlayBank2_2D(0xa2);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_EMPTY_ROOM_1);
                 Sound::ChangeMusicVolume(0, 0x19666);
             }
             PlayBank3SoundAtPosition(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END,
@@ -586,7 +587,7 @@ int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
 /* State sTalkingToPlayerState, enter member. Play sound 0xb8 at the door and start the
    shared countdown at 0x87 (135). Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Init() {
-    PlayBank3SoundAtPosition(0xb8, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
     daDoor_c::StartKuppaMsgBgm(0x87);
     return 1;
 }

@@ -54,7 +54,7 @@ ResourceDescriptor sBkFallBlockResources = {
 };
 
 extern "C" {
-u32 data_ov015_02114afc[1];
+u32 sBkFallBlockBssTail[1];
 }
 
 /* The read-only table that begins where this class's code ends. */

@@ -22,8 +22,8 @@
  *    numbers where no name is proven.
  *  - Animation indices stay numbers (only the idle pose is named);
  *    Bowser_Anim lists where each one is used.
- *  - unk_420 and unk_422 are written here and never read, so they keep
- *    placeholder names.
+ *  - unk_420 and mAirborne are written here and never read; mAirborne is
+ *    named for when it is set (the hurt hop and the defeat launch).
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -94,6 +94,7 @@ enum daKpa_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Names for the numbers this file uses. A name describes what the value does
  * at its use sites here; it is not a recovered symbol. */
@@ -183,7 +184,7 @@ enum Bowser_ActorID {
 
 /* Sound IDs, named by where this file plays them. */
 enum Bowser_Sound {
-    BOWSER_SND_FOOTFALL = 0xb0, /* Sound::Play(3, ..) in the footfall window */
+    BOWSER_SND_FOOTFALL = 0xb0, /* Sound::Play(NCS_SEQARC_SCENE, ..) in the footfall window */
     BOWSER_SND_LEAP = 0xb1,     /* hop, jump, knockback, rise out of a fall */
     BOWSER_SND_GRABBED = 0xb2,  /* a daPly_c grabs the tail and starts swinging Bowser */
     BOWSER_SND_B5 =
@@ -240,7 +241,7 @@ extern int Camera_EaseOutToward(void *, void *, void *);
 extern AnimFile gKoopaDeadStAnimationFile;
 extern const unsigned char sHealthByVariant[];
 extern PmfEnt sBowserHoldStateTable[];
-/* Sound::Play(3, id, pos) (sound/Sound.cpp). The legacy shards passed a third
+/* Sound::Play(NCS_SEQARC_SCENE, id, pos) (sound/Sound.cpp). The legacy shards passed a third
  * argument the callee does not take; dropped rather than widening the
  * signature. */
 /* Veneer to dBgCh_Actr::UpdateContinuousExceptSlot0. */
@@ -292,8 +293,6 @@ extern AnimFile gKoopaStandUpAnimationFile;
  * symbols inside it. The linker aligns a section to 4, so those labels are
  * not their own objects. */
 extern const short sBowsertiltPlatformData[][3];
-extern const short data_ov060_02119296[];
-extern const short data_ov060_02119298[];
 /* Defined at the bottom of this file; read by the per-state ground check. */
 extern const unsigned char sStateKeepsOnStage[];
 }
@@ -1177,12 +1176,12 @@ void daKpa_c::ActIdle() {
 }
 
 /*
-State BOWSER_STATE_IDLE (0): clear unk_422, play the idle animation (0x10), zero
+State BOWSER_STATE_IDLE (0): clear mAirborne, play the idle animation (0x10), zero
 mSpinSpeed and both speeds, then let the variant pick the next state:
 BitdwActions (variant 0), BitfsActions (variant 1) or
 BitsActions (variant 2; variant 3 was folded into 0 at init). */
 void daKpa_c::ActDefault() {
-    this->unk_422 = 0;
+    this->mAirborne = 0;
     InitAnimation(BOWSER_ANIM_IDLE, 0);
     this->mSpinSpeed = 0;
     this->mHorzSpeed = 0;
@@ -1437,20 +1436,20 @@ void daKpa_c::ActSpitFireIntoSky() {
 State BOWSER_STATE_HURT_HOP (0xc), the knock-back after a bomb hit. On the first
 frame: mHorzSpeed -0x1c000 (-28.0), mSpeed.y 0x50000 (80.0), mAngle.y = angle to
 the centre + 0x8000 (so the negative speed carries him toward the centre),
-unk_422 = 1, mAngle.x = -0xc00 and sound 0xb1. On later frames mAngle.x drops by
+mAirborne = 1, mAngle.x = -0xc00 and sound 0xb1. On later frames mAngle.x drops by
 0xc00 (16.9 degrees) per frame, from its unsigned value 0xf400 (-0xc00): 20 drops,
 337.5 degrees in all, until that value is 0xc00 or less, then it is set to 0. By
 mStep: 0 plays animation 1 once and clears mStepCounter; 1 runs the landing-dust helper on mStepCounter, plays
 animation 2 once when the counter reaches 1 and, at 3, zeroes both speeds and
 advances; 2 waits for the last frame, then goes to BOWSER_STATE_PLAY_ANIM_0F when
-mHealth is 1 and to BOWSER_STATE_IDLE otherwise; unk_422 is cleared on every
+mHealth is 1 and to BOWSER_STATE_IDLE otherwise; mAirborne is cleared on every
 frame of step 2. */
 void daKpa_c::ActHitMine() {
     if (this->mTimer == 0) {
         this->mHorzSpeed = -0x1c000;
         this->mSpeed.y = 0x50000;
         this->mAngle.y = this->mAngleToCenter + 0x8000;
-        this->unk_422 = 1;
+        this->mAirborne = 1;
         this->mAngle.x = -0xc00;
         PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
     } else {
@@ -1483,7 +1482,7 @@ void daKpa_c::ActHitMine() {
             if (this->mHealth == 1) this->mState = BOWSER_STATE_PLAY_ANIM_0F;
             else this->mState = BOWSER_STATE_IDLE;
         }
-        this->unk_422 = 0;
+        this->mAirborne = 0;
     }
 }
 
@@ -2113,13 +2112,13 @@ void daKpa_c::FlyBackDead() {
 }
 
 /*
-Defeat step 1: airborne after the launch. Sets unk_422, runs the landing-dust
+Defeat step 1: airborne after the launch. Sets mAirborne, runs the landing-dust
 helper on mStepCounter; on a fresh ground hit it starts animation 5 once when the
 current animation is animation 0 (gKoopaDamageAnimationFile is entry 0 of the
 animation table) and halves mHorzSpeed; once on the ground without a fresh hit
 it zeroes the speed and advances. LoopLayDownAnimation runs every call. */
 void daKpa_c::DeadBounce() {
-    this->unk_422 = 1;
+    this->mAirborne = 1;
     BounceEffects(&this->mStepCounter);
     if (this->mWithMeshClsn.JustHitGround()) {
         if ((int)this->mAnmModel.file == (int)gKoopaDamageAnimationFile.filePtr) {
@@ -2713,7 +2712,7 @@ void daKpa_c::BowserLoop() {
 Fight-start values, called from InitResources: mPickToggle 1, fully opaque, variant
 3 treated as 0, mHealth from the byte table at sHealthByVariant (1, 1, 3 in the
 ROM, indexed by variant), state BOWSER_STATE_INTRO_WAIT, no hold, and unk_420 and
-unk_422 cleared. */
+mAirborne cleared. */
 void daKpa_c::InitFightState() {
     this->mPickToggle = 1;
     this->mOpacity = 0xff;
@@ -2723,7 +2722,7 @@ void daKpa_c::InitFightState() {
     this->mState = BOWSER_STATE_INTRO_WAIT;
     this->mHoldState = BOWSER_HOLD_NONE;
     this->unk_420 = 0;
-    this->unk_422 = 0;
+    this->mAirborne = 0;
 }
 
 /*
@@ -2988,7 +2987,7 @@ void daKpa_c::UpdateFootfalls() {
         Vector3 dust = this->mFootPosB;
         this->HugeLandingDustAt(dust, 0);
     }
-    Sound::Play(3, BOWSER_SND_FOOTFALL, this->mCamSpacePos);
+    Sound::Play(NCS_SEQARC_SCENE, BOWSER_SND_FOOTFALL, this->mCamSpacePos);
     {
         Vector3 quake;
         quake.x = this->mPos.x;

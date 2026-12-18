@@ -178,4 +178,4 @@ gKm2KuzureCollisionFile kind:bss addr:0x02113248
 gKm2KuzureModelFile kind:bss addr:0x02113250
 @617 kind:bss addr:0x02113258
 @616 kind:bss addr:0x02113264
-data_ov045_02113270 kind:bss addr:0x02113270
+sKm2FallBlockBssTail kind:bss addr:0x02113270

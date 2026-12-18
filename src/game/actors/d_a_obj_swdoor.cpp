@@ -26,6 +26,7 @@
 #include "math/CalcLib.h"
 
 #include "ResourceDescriptor.h"
+#include "sound_data.h"
 
 /* No source here: both destructor variants come from the ONE
  * inline body in include/daObjSwdoor_c.h, which the class's descendants need
@@ -82,7 +83,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
                 mTimer = 64;
                 mState++;
                 mFlags &= ~1;
-                Sound::PlayBank3(0x3f, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_METALGATE, mCamSpacePos);
             }
         }
         break;

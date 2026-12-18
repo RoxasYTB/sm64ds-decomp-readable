@@ -284,7 +284,7 @@
       "evidence": "compiler emission of the class key function"
     },
     {
-      "symbol": "data_ov016_021148fc",
+      "symbol": "sMorayZeroData",
       "address": "0x021148fc",
       "size": "0xc",
       "binding": "STB_GLOBAL",

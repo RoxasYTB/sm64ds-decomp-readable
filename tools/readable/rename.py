@@ -406,13 +406,14 @@ def ledger(plan, row):
     plan.put(plan.ledger, text + "\t".join(c.replace("\t", " ") for c in row) + "\n")
 
 
-# The last lot (docs/briefs/README.md, "N11") owns the whole tree: its renames are
-# checked and recorded like a brief's, in symbols/renames/N11.tsv.
-FINAL_LOT = "N11"
+# The last lots (docs/briefs/README.md, "N11", then the cleanup lots from "N14" on) own
+# the whole tree: their renames are checked and recorded like a brief's, in
+# symbols/renames/<lot>.tsv.
+FINAL_LOTS = ("N11", "N14")
 
 
 def check_owner(plan, what, owner):
-    if plan.owner is not None and plan.owner != FINAL_LOT and owner != plan.owner:
+    if plan.owner is not None and plan.owner not in FINAL_LOTS and owner != plan.owner:
         raise RenameError(f"{what} belongs to {owner or 'nobody'}, not {plan.owner} "
                           f"(tools/readable/owners.py): leave it to its owner")
 
@@ -528,7 +529,7 @@ def move_file(plan, src, dst):
             dst_owner = OWN.owner_of_path(rd)
         except SystemExit:
             dst_owner = None
-        if plan.owner is not None and plan.owner != FINAL_LOT and dst_owner != plan.owner:
+        if plan.owner is not None and plan.owner not in FINAL_LOTS and dst_owner != plan.owner:
             raise RenameError(f"{rd} would belong to {dst_owner or 'no brief'} "
                               f"(tools/readable/owners.py rules): pick a folder you own, "
                               f"or add the rule there first")
@@ -597,7 +598,7 @@ def main():
     ap.add_argument("--batch")
     ap.add_argument("--replay", metavar="LEDGER")
     ap.add_argument("--owner", default=os.environ.get("SM64DS_OWNER"),
-                    choices=OWN.BRIEFS + [FINAL_LOT])
+                    choices=OWN.BRIEFS + list(FINAL_LOTS))
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     plan = Plan(a.dry_run, a.owner)

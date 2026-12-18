@@ -1,5 +1,5 @@
 #include "nitro/fx/fx.h"
-int Math_Function_0203b14c(int *ptr, int target, int rate, int limit, int step)
+int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step)
 {
     int cur = *ptr;
     int v;

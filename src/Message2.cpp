@@ -129,6 +129,7 @@ struct OamAttr;
 #include "nitro/mi/memory.h"
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx.h"
+#include "sound_data.h"
 
 /* gGameMode (CURRENT_GAMEMODE) is 2 while the fall-in-front-of-castle
  * cutscene runs: ContinueKuppaScriptIfNecessary stores 2 only when the
@@ -801,18 +802,18 @@ void Message::Update() {
         t = gControllerInputs[gActivePlayerSlot].nx;
         if (t > 0x80) {
             if (gMsgChoiceIndex == 0) {
-                Sound_PlayBank2_2D(0x96);
+                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
             }
             gMsgChoiceIndex = 1;
         } else if (t < -0x80) {
             if (gMsgChoiceIndex != 0) {
-                Sound_PlayBank2_2D(0x96);
+                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
             }
             gMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
                    (*(u16 *)((u8 *)gPadDataPressed + gActivePlayerSlot * 4) & 0x30)) {
             gMsgChoiceIndex ^= 1;
-            Sound_PlayBank2_2D(0x96);
+            Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
         }
         {
             int r5 = gMsgChoicePositions[gMsgChoiceIndex] + gMsgBoxLeft + 12;
@@ -835,18 +836,18 @@ void Message::Update() {
         t = gControllerInputs[gActivePlayerSlot].ny;
         if (t > 0x80) {
             if (gMsgChoiceIndex == 0) {
-                Sound_PlayBank2_2D(0x96);
+                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
             }
             gMsgChoiceIndex = 1;
         } else if (t < -0x80) {
             if (gMsgChoiceIndex != 0) {
-                Sound_PlayBank2_2D(0x96);
+                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
             }
             gMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
                    (*(u16 *)((u8 *)gPadDataPressed + gActivePlayerSlot * 4) & 0xC0)) {
             gMsgChoiceIndex ^= 1;
-            Sound_PlayBank2_2D(0x96);
+            Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
         }
         {
             int r5 = gMsgBoxLeft + 12;
@@ -893,24 +894,24 @@ void Message::Update() {
             case 0:
                 if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY >= 8) {
                     gMsgChoiceIndex += 1;
-                    Sound_PlayBank2_2D(0x96);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                 }
                 break;
             case 1:
                 if (gMsgChoiceTouchDragY > 0) {
                     if (gMsgChoiceTouchDragY >= 16) {
                         gMsgChoiceIndex += 1;
-                        Sound_PlayBank2_2D(0x96);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                     } else if (gMsgChoiceTouchDragY <= 6) {
                         gMsgChoiceIndex -= 1;
-                        Sound_PlayBank2_2D(0x96);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                     }
                 }
                 break;
             case 2:
                 if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY <= 14) {
                     gMsgChoiceIndex -= 1;
-                    Sound_PlayBank2_2D(0x96);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                 }
                 break;
             }
@@ -924,7 +925,7 @@ void Message::Update() {
                     } else {
                         gMsgChoiceIndex -= 1;
                     }
-                    Sound_PlayBank2_2D(0x96);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                 }
             }
         }
@@ -948,7 +949,7 @@ void Message::Update() {
             gMsgLineIndex = 0;
             gMsgScriptCloseRequest = 0;
             gMsgState = 1;
-            Sound_PlayBank2_2D(0x14);
+            Sound_PlayBank2_2D(NCS_SE_SYS_MESSAGEPASS);
         }
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
             return;
@@ -978,10 +979,10 @@ void Message::Update() {
                 return;
             }
             if (gMsgBoxStyle != 0) {
-                Sound_PlayBank2_2D(0x21);
+                Sound_PlayBank2_2D(NCS_SE_SYS_KANBAN_CLOSE);
                 return;
             }
-            Sound_PlayBank2_2D(5);
+            Sound_PlayBank2_2D(NCS_SE_SYS_WIN_CLOSE);
         }
         return;
     }

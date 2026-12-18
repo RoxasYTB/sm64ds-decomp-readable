@@ -214,7 +214,7 @@ struct daTrs_c : dCapEnemy_c {
     /* Hurt damage passed to daPly_c::Hurt (sHurtDamageByVariant[mVariant]). */
     u32 mHurtDamage;           /* 0x5ac */
     s16 mAngleToPlayer;        /* 0x5b0 -- Vec3_HorzAngle each Behavior */
-    s16 unk_5b2;               /* 0x5b2 -- yaw snapshot, no reader recovered */
+    s16 mYawSnapshot;               /* 0x5b2 -- yaw snapshot, no reader recovered */
     /* Knockback headings: SetMoveYawForDuringHit saves mPrevAngle.y in the first and picks
        the push direction in the second: the player's yaw, or else by the
        sign of the cosine of (mPrevAngle.y - mAngleToPlayer) (SINE_TABLE

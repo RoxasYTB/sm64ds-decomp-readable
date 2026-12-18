@@ -182,4 +182,4 @@ gHanachanHeadTextureSequenceFile kind:bss addr:0x02114730
 @1645 kind:bss addr:0x021148b8 local
 @1646 kind:bss addr:0x021148c4 local
 @1614 kind:bss addr:0x021148d0 local
-data_ov034_021148dc kind:bss addr:0x021148dc ambiguous
+sHanachanBssTail kind:bss addr:0x021148dc ambiguous

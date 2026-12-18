@@ -106,6 +106,7 @@ extern dScMgLuigi_c *dScMgLuigi_c_classInit(void);
 #include "nitro/os/cache.h"
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 namespace cstd {
 int sqrt(unsigned long long x);
@@ -352,7 +353,7 @@ void dScMgLuigi_c::UpdateReward() {
         mReward.timer += 1;
         if (mReward.timer < 4)
             return;
-        Sound::PlayBank2_2D(0x1bc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
         mReward.timer = 0;
         mReward.sparks -= 1;
         mTime += 1;
@@ -441,7 +442,7 @@ void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
     int screenX;
     mCurtain[curtainIndex].count = mCurtain[curtainIndex].count + 1;
     if (mCurtain[curtainIndex].count == 0x1a)
-        Sound::PlayBank2_2D(0x1b9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_SNR1);
     mCurtain[curtainIndex].x += mCurtain[curtainIndex].velX;
     screenX = mCurtain[curtainIndex].x >> 12;
     if (curtainIndex == 0) {
@@ -481,13 +482,13 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
             mCurtain[curtainIndex].active = 0;
             mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
             if (curtainIndex == 0)
-                Sound::PlayBank2_2D(0x1b9);
+                Sound::PlayBank2_2D(NCS_SE_MGS_SNR1);
             return;
         }
         if (curtainIndex != 0)
             return;
         mCurtain[curtainIndex].sound =
-            Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, 2, 0x1b8, 0);
+            Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
     } else {
         mCurtain[curtainIndex].velX -= 0x140;
         if (screenX <= 0x80 && mCurtain[curtainIndex].velX < 0) {
@@ -496,13 +497,13 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
             mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
             if (curtainIndex != 0)
                 return;
-            Sound::PlayBank2_2D(0x1b9);
+            Sound::PlayBank2_2D(NCS_SE_MGS_SNR1);
             return;
         }
         if (curtainIndex != 0)
             return;
         mCurtain[curtainIndex].sound =
-            Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, 2, 0x1b8, 0);
+            Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
     }
 }
 
@@ -510,11 +511,11 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
     int screenX;
     mCurtain[curtainIndex].count = mCurtain[curtainIndex].count + 1;
     if (mCurtain[curtainIndex].count == 0x35)
-        Sound::PlayBank2_2D(0x1b9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_SNR1);
     if (curtainIndex == 0) {
         if (mCurtain[curtainIndex].count <= 0x35) {
             mCurtain[curtainIndex].sound =
-                Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, 2, 0x1b8, 0);
+                Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
         }
     }
     if (mCurtain[curtainIndex].delay != 0) {
@@ -577,7 +578,7 @@ void dScMgLuigi_c::CurtainStateBounce(int curtainIndex) {
     }
     if (curtainIndex == 0) {
         mCurtain[curtainIndex].sound =
-            Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, 2, 0x1b8, 0);
+            Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
     }
 }
 
@@ -669,14 +670,14 @@ void dScMgLuigi_c::TickTimer() {
         if ((s16)mTime <= 0)
             mTime = 0;
         if (mTime <= 2) {
-            Sound::PlayBank2_2D(0xa6);
+            Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
             return;
         }
-        Sound::PlayBank2_2D(0xa7);
+        Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
         return;
     }
     Sound::PlayBank2_2D((mWanted << 3) + 0xc0);
-    Sound_PlayBank2_2D(0xe);
+    Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     BeginCatch(0);
 }
 
@@ -1069,7 +1070,7 @@ void dScMgLuigi_c::CheckTouch() {
                 soundTier = 2;
             else if (level >= 5)
                 soundTier = 1;
-            Sound_PlayBank2_2D(0x26);
+            Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
 
             {
                 int soundBase = sLuigiTouchSfx[soundTier];
@@ -1097,8 +1098,8 @@ void dScMgLuigi_c::CheckTouch() {
                             pan = 0x30;
                         if (pan <= -0x30)
                             pan = -0x30;
-                        PlaySoundWithTrackPan(2, (mWanted << 3) + 0xbf, 0xffff, pan);
-                        Sound_PlayBank2_2D(0xe);
+                        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, (mWanted << 3) + 0xbf, 0xffff, pan);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
                     }
                     return;
                 }

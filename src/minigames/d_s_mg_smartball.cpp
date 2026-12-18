@@ -18,6 +18,7 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 //   addressing there.
 
 #include "dScMgSmartball_c.h"
+#include "sound_data.h"
 #include "nitro/hw/registers.h"
 #include "nitro/os/cache.h"
 #include "cMgSmartball_wing_c.h"
@@ -237,13 +238,13 @@ void cMgSmartball_wing_c::Trigger() {
         mTriggerTime = 0x14;
         mTriggerFlag = 1;
         mTriggerPhase = 0;
-        Sound::PlayBank2_2D(0x1a1);
+        Sound::PlayBank2_2D(NCS_SE_MGM_SLB_H_OPEN);
         return;
     }
     mTriggerTime = 0;
     mTriggerFlag = 1;
     mTriggerPhase = 0;
-    Sound::PlayBank2_2D(0x1a2);
+    Sound::PlayBank2_2D(NCS_SE_MGM_SLB_Y_OPEN);
 }
 
 void cMgSmartball_wing_c::RebuildVerts() {
@@ -448,7 +449,7 @@ int cMgSmartball_pushswitch_c::CheckBall(int *p) {
         mpManager->mpSlot->StartSpin();
         mTriggered = 1;
         mReleaseDelay = 10;
-        Sound::PlayBank2_2D(0x1a4);
+        Sound::PlayBank2_2D(NCS_SE_MGM_SLB_SWITCH);
     }
     return 1;
 }
@@ -757,7 +758,7 @@ void cMgSmartball_board_c::ClaimCell(int i) {
     b[0] = v;
     b[1] = 0x78000;
     PaintCell(i, b);
-    Sound::PlayBank2_2D(0x173);
+    Sound::PlayBank2_2D(NCS_SE_MGM_AB_P_TURN);
     count = 0;
     if (slot < 3) {
         if (mCells[slot + 3] == 1 && mCells[slot + 6] == 1) {
@@ -896,7 +897,7 @@ void cMgSmartball_board_c::ClaimCell(int i) {
     mpManager->EmitScore(&e, 0x2710, 0x3c, 1);
     mpManager->CountBingo();
     mpManager->EndRound();
-    Sound::PlayBank2_2D(0x174);
+    Sound::PlayBank2_2D(NCS_SE_MGM_AB_P_COMP);
 }
 
 /* Slot 0: spends the fanfare timer and replays its jingle, ages the eight
@@ -932,17 +933,17 @@ void cMgSmartball_board_c::SaveSnapshot() {
             switch (mLinesScored) {
             case 0:
             case 1:
-                Sound::PlayBank2_2D(0x176);
+                Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO1);
                 break;
             case 2:
-                Sound::PlayBank2_2D(0x177);
+                Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO2);
                 break;
             case 3:
-                Sound::PlayBank2_2D(0x178);
+                Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO3);
                 break;
             case 4:
             default:
-                Sound::PlayBank2_2D(0x179);
+                Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO4);
                 break;
             }
         }
@@ -972,11 +973,11 @@ void cMgSmartball_board_c::SaveSnapshot() {
                         mpManager->EmitSparks(&a, 0);
                         SetV2(&b, (j * 0x18 + 0x10) << 12, 0x78000);
                         mpManager->EmitSparks(&b, 0);
-                        PlayBank2AtScreenX(0x1be, j * 0x18000 + 0x10000);
+                        PlayBank2AtScreenX(NCS_SE_MGS_GOLSTA, j * 0x18000 + 0x10000);
                     } else {
                         SetV2(&d, (j * 0x18 + 0x10) << 12, 0x78000);
                         mpManager->EmitSparks(&d, 1);
-                        PlayBank2AtScreenX(0x17a, j * 0x18000 + 0x10000);
+                        PlayBank2AtScreenX(NCS_SE_MGM_AB_POCKET2, j * 0x18000 + 0x10000);
                     }
                     ClaimCell(j);
                     break;
@@ -1066,7 +1067,7 @@ void cMgSmartball_slot_c::StartSpin() {
     mIsSpeedingUp = 1;
     mIsSpinning = 1;
     mSpinTimer = 180;
-    Sound::PlayBank2_2D(0x160);
+    Sound::PlayBank2_2D(NCS_SE_MGM_SLOT_START);
 }
 
 void cMgSmartball_slot_c::UpdateSpin() {
@@ -1117,7 +1118,7 @@ void cMgSmartball_slot_c::UpdateSpin() {
                     if (mReelStopCount[ic] == 0) {
                         mReelVel[ic].y = 0;
                         mReelOffset[ic].y = (mReelOffset[ic].y / 0x10000) << 16;
-                        Sound::PlayBank2_2D(0x19e);
+                        Sound::PlayBank2_2D(NCS_SE_MGM_SLB_STOP);
                     }
                 }
             }
@@ -1126,7 +1127,7 @@ void cMgSmartball_slot_c::UpdateSpin() {
             mReelOffset[ic].y -= 0x30000;
     }
     if (ReelsStopped() == 0) {
-        mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x1a6, 0);
+        mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_SLB_SLOT, 0);
     } else {
         mSoundHandle = 0;
     }
@@ -1181,7 +1182,7 @@ void cMgSmartball_slot_c::UpdateSpin() {
                 break;
             }
             }
-            Sound::PlayBank2_2D(0x1a7);
+            Sound::PlayBank2_2D(NCS_SE_MGM_SLB_JACKPOT);
         }
     }
     mSpinCooldown = 0x3c;
@@ -1422,7 +1423,7 @@ void cMgSmartball_pakkun_c::SaveSnapshot() {
             mTriggered = 0;
             mpManager->mpWing->Trigger();
             GetObjPakkun(mpManager, i)->mIsActive = 0;
-            PlayBank2AtScreenX(0x1a0, mCurrent.x);
+            PlayBank2AtScreenX(NCS_SE_MGM_SLB_FLOWER, mCurrent.x);
             return;
         }
     }
@@ -1513,7 +1514,7 @@ void cMgSmartball_dokan_c::SaveSnapshot() {
         mpManager->EmitScore(&scorePos, 0xbb8, 0, 1);
         mpManager->CountDokan();
         GetObjDokan(mpManager, i)->mPipeUsed = 1;
-        Sound::PlayBank2_2D(0x16);
+        Sound::PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
     }
 }
 
@@ -1744,7 +1745,7 @@ void cMgSmartball_spring_c::SaveSnapshot() {
         mCurrent.y = mDriveNow - mDriveBase + 0xa0000;
         if (mSnapshot.y == mCurrent.y)
             return;
-        mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x16c, 0);
+        mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_AB_BANE, 0);
         return;
     }
 
@@ -1797,7 +1798,7 @@ void cMgSmartball_ana_c::Swallow() {
     scorePos.y = mCurrent.y;
     mpManager->EmitScore(&scorePos, 0x7d0, 0, 1);
     mpManager->CountAna();
-    PlayBank2AtScreenX(0xe0, mCurrent.x);
+    PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_OK, mCurrent.x);
 }
 
 /* Slot 1: draws the hole, with a warning sprite while it holds a ball. */
@@ -1891,7 +1892,7 @@ void cMgSmartball_kinoko_c::SaveSnapshot() {
             pair.y = mCurrent.y;
             mpManager->EmitScore(&pair, 0x12c, 0, 1);
             mpManager->CountKinoko();
-            PlayBank2AtScreenX(0x19f, mCurrent.x);
+            PlayBank2AtScreenX(NCS_SE_MGM_SLB_KINOKO, mCurrent.x);
         }
         mWasHit = 0;
         if (mVariant == 1)
@@ -2819,24 +2820,24 @@ void cMgSmartball_ball_c::UpdatePhysics() {
 
         if (soundTimer == 0) {
             if (mVel.y < -0x6000) {
-                PlayBank2AtScreenX(0x16d, mCurrent.x);
-                PlayBank2AtScreenX(0x16e, mCurrent.x);
+                PlayBank2AtScreenX(NCS_SE_MGM_AB_FLICK, mCurrent.x);
+                PlayBank2AtScreenX(NCS_SE_MGM_AB_ROLL, mCurrent.x);
             } else {
                 volume = (-mVel.y << 7) / 0x6000;
                 if (volume > 0x7f)
                     volume = 0x7f;
                 if (volume < 0)
                     volume = 0;
-                PlayBank2WithTrackParams(0x16d, 5, volume, 0, ScreenXToPan(mCurrent.x));
+                PlayBank2WithTrackParams(NCS_SE_MGM_AB_FLICK, 5, volume, 0, ScreenXToPan(mCurrent.x));
                 if (volume >= 0x40)
-                    PlayBank2WithTrackParams(0x16e, 5, volume, 0, ScreenXToPan(mCurrent.x));
+                    PlayBank2WithTrackParams(NCS_SE_MGM_AB_ROLL, 5, volume, 0, ScreenXToPan(mCurrent.x));
             }
             soundTimer = 5;
         }
         if (soundPlayed != 0)
             return;
         if (mVel.y < -0x6000)
-            PlayBank2AtScreenX(0x16e, mCurrent.x);
+            PlayBank2AtScreenX(NCS_SE_MGM_AB_ROLL, mCurrent.x);
         soundPlayed = 1;
         return;
     }
@@ -3435,7 +3436,7 @@ void dScMgSmartball_c::ServeNextBall() {
             continue;
         get(this, i)->PutInPlay();
         CopyObjectPos(t, get(this, i));
-        PlayBank2AtScreenX(0x1a5, t[0]);
+        PlayBank2AtScreenX(NCS_SE_MGM_SLB_1UP, t[0]);
         return;
     }
 }
@@ -4807,7 +4808,7 @@ s32 dScMgSmartball_c::Behavior() {
                         ((i >= 13) ? 0 : mpBalls[i])->Burst();
                         CopyObjectPos(&vec, (i >= 13) ? 0 : mpBalls[i]);
                         EmitScore(&vec, 0x7d0, 0, 1);
-                        Sound::PlayBank2_2D(0x175);
+                        Sound::PlayBank2_2D(NCS_SE_MGM_AB_BONUS);
                         CountOut();
                         found = 1;
                         break;
@@ -4845,7 +4846,7 @@ s32 dScMgSmartball_c::Behavior() {
                     }
                     Mg_SetSharedState(MG_STATE_RESULTS);
                     mPhase = 2;
-                    Sound_PlayBank2_2D(0x62);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
                 }
             }
         }

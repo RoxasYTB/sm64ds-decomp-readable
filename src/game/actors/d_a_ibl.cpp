@@ -44,6 +44,7 @@
 #include "Particle__System.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_cp.h"
+#include "Sublevel.h"
 
 /* The position overload reads mPos through its reference, so the break puff
    reloads mPos.y after the kill-height test (a scalar mPos.y reuses the test's
@@ -193,7 +194,7 @@ void daIbl_c::CheckContact() {
    keeps to the slope. */
 void daIbl_c::UpdateWallAndFloor() {
     mHitWall = 0;
-    if (gCurrentSublevel == 0x19)
+    if (gCurrentSublevel == SUBLEVEL_TIBI_DEKA_T)
         dBgCh_Actr_UpdateContinuousNoLava_Veneer(&mWithMeshClsn);
     else
         mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
@@ -581,7 +582,7 @@ void daIbl_c::SpawnerBehavior() {
         return;
     }
 
-    if (gCurrentSublevel == 6)
+    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
         r1 = 3;
     else
         r1 = 6;
@@ -613,7 +614,7 @@ void daIbl_c::SpawnerBehavior() {
         if (d > mMaxSpawnDist) return;
     }
 
-    if (gCurrentSublevel == 0x16) {
+    if (gCurrentSublevel == SUBLEVEL_HIGH_MT) {
         if (pos.y < -0x9c4000)
             return;
         mStateTimer = 63;

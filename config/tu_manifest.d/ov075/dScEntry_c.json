@@ -370,14 +370,14 @@
       "evidence": "course id started for each VS course slot"
     },
     {
-      "symbol": "data_ov075_0211c6f0",
+      "symbol": "sChoiceIcon3Sprite",
       "address": "0x211c6f0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c708",
+      "symbol": "sChoiceIcon2Sprite",
       "address": "0x211c708",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -398,28 +398,28 @@
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c778",
+      "symbol": "sChoiceIcon1Sprite",
       "address": "0x211c778",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c7c0",
+      "symbol": "sScoreStarIconSprite",
       "address": "0x211c7c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c870",
+      "symbol": "sScoreCoinIconSprite",
       "address": "0x211c870",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211c890",
+      "symbol": "sChoiceIcon0Sprite",
       "address": "0x211c890",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -446,7 +446,7 @@
       "size": "0xd"
     },
     {
-      "symbol": "data_ov075_0211c914",
+      "symbol": "sEntryAnimSprites",
       "address": "0x0211c914",
       "size": "0x30"
     },
@@ -479,7 +479,7 @@
       "address_point_bias": 8
     },
     {
-      "symbol": "data_ov075_0211cac4",
+      "symbol": "sCharacterIconSpriteSets",
       "address": "0x211cac4",
       "size": "0x80",
       "binding": "STB_GLOBAL",
@@ -498,14 +498,14 @@
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211d084",
+      "symbol": "sCharacterIconStartSprites",
       "address": "0x211d084",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "Native OamAttr list terminates after drawing the entry with attr3=0xffff, or pointer table with five/eight consumer-backed entries. Exact object extent and raw prior-definition proof in data-entry-sprites1018; original artwork identifiers remain unknown."
     },
     {
-      "symbol": "data_ov075_0211d144",
+      "symbol": "sChoiceIconAltSprites",
       "address": "0x211d144",
       "size": "0x120",
       "binding": "STB_GLOBAL",
@@ -886,7 +886,7 @@
       "source": "0x211c954",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211cac4",
+      "symbol": "sCharacterIconSpriteSets",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211cac4"
@@ -896,7 +896,7 @@
       "source": "0x211c958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211cac4",
+      "symbol": "sCharacterIconSpriteSets",
       "addend": 32,
       "target_module": "ov075",
       "target_address": "0x211cae4"
@@ -906,7 +906,7 @@
       "source": "0x211c95c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211cac4",
+      "symbol": "sCharacterIconSpriteSets",
       "addend": 64,
       "target_module": "ov075",
       "target_address": "0x211cb04"
@@ -916,7 +916,7 @@
       "source": "0x211c960",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211cac4",
+      "symbol": "sCharacterIconSpriteSets",
       "addend": 96,
       "target_module": "ov075",
       "target_address": "0x211cb24"
@@ -926,7 +926,7 @@
       "source": "0x211c964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d084",
+      "symbol": "sCharacterIconStartSprites",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211d084"
@@ -936,7 +936,7 @@
       "source": "0x211cb64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c890",
+      "symbol": "sChoiceIcon0Sprite",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211c890"
@@ -946,7 +946,7 @@
       "source": "0x211cb68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d144",
+      "symbol": "sChoiceIconAltSprites",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211d144"
@@ -956,7 +956,7 @@
       "source": "0x211cb6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c778",
+      "symbol": "sChoiceIcon1Sprite",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211c778"
@@ -966,7 +966,7 @@
       "source": "0x211cb70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d144",
+      "symbol": "sChoiceIconAltSprites",
       "addend": 72,
       "target_module": "ov075",
       "target_address": "0x211d18c"
@@ -976,7 +976,7 @@
       "source": "0x211cb74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c708",
+      "symbol": "sChoiceIcon2Sprite",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211c708"
@@ -986,7 +986,7 @@
       "source": "0x211cb78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d144",
+      "symbol": "sChoiceIconAltSprites",
       "addend": 144,
       "target_module": "ov075",
       "target_address": "0x211d1d4"
@@ -996,7 +996,7 @@
       "source": "0x211cb7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211c6f0",
+      "symbol": "sChoiceIcon3Sprite",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x211c6f0"
@@ -1006,7 +1006,7 @@
       "source": "0x211cb80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d144",
+      "symbol": "sChoiceIconAltSprites",
       "addend": 216,
       "target_module": "ov075",
       "target_address": "0x211d21c"

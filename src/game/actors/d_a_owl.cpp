@@ -16,8 +16,8 @@
  *   0x12c to object 0x114. The stores stay.
  * Leftover: dBgCh_Actr::ResetSphereQuery has no member declaration in a shared
  *   header.
- * Leftover: unk_3e8 is scratch that each state uses differently (fade phase,
- *   sound latch, bobbing phase). It stays unnamed.
+ * Leftover: mOwlScratch is scratch that each state uses differently (fade phase,
+ *   sound latch, bobbing phase).
  * Leftover: the rider matrix pointer at +0xc8, and the model matrix at +0x328
  *   and bone-matrix pointer at +0x320, stay raw offsets from the actor.
  *   Writing them as mAnmModel members hoists the base.
@@ -53,6 +53,8 @@ int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "math/CalcLib.h"
 #include "LevelRng.h"
 #include "Sound.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* One BSS state: two pointer-to-member constants, copied by the initializer. */
 struct OwlState {
@@ -141,7 +143,7 @@ void daOwl_c::TryPickUpRider() {
     st.y = 0;
     st.z = 0;
     st.y = 0x1838000;
-    if (gCurrentSublevel == 0x16)
+    if (gCurrentSublevel == SUBLEVEL_HIGH_MT)
         st.y = 0x1194000;
     mSpeed.x = 0;
     mSpeed.y = 0;
@@ -157,13 +159,13 @@ void daOwl_c::TryPickUpRider() {
  * once invisible it jumps to just above the anchor and starts phase 1, which
  * eases it onto the anchor while fading back in, then goes to hover. */
 int daOwl_c::UpdateReturn() {
-    if (unk_3e8 == 0) {
+    if (mOwlScratch == 0) {
         if (mOpacity != 0) {
             mOpacity--;
             mPrevAngle.x = 0;
             mSpeed.y = 0x14000;
         } else {
-            unk_3e8 = 1;
+            mOwlScratch = 1;
             mSpeed.x = 0;
             mSpeed.y = 0;
             mSpeed.z = 0;
@@ -187,7 +189,7 @@ int daOwl_c::UpdateReturn() {
 /* Enter of the return state: restart the fade and play the animation
  * gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterReturn() {
-    unk_3e8 = 0;
+    mOwlScratch = 0;
     mStateTimer = 0;
     mAnimSpeed = 0x2000;
     mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
@@ -211,12 +213,12 @@ int daOwl_c::UpdateCarrying() {
     }
 
     if (OWL_TIMER(this) != 0) {
-        if (unk_3e8 == 0 && OWL_FRAME(this) <= 2) {
-            PlayBank3SoundAtPosition(0x139, &mCamSpacePos);
-            unk_3e8 = 1;
+        if (mOwlScratch == 0 && OWL_FRAME(this) <= 2) {
+            PlayBank3SoundAtPosition(NCS_SE_SCT_OWL, &mCamSpacePos);
+            mOwlScratch = 1;
         } else {
             if (OWL_FRAME(this) > 2)
-                unk_3e8 = 0;
+                mOwlScratch = 0;
         }
     }
 
@@ -233,7 +235,7 @@ int daOwl_c::UpdateCarrying() {
         if (rider != 0 && rider->ReleaseOwl() != 0) {
             mWithMeshClsn.ResetSphereQuery();
             mRider = 0;
-            unk_3e8 = 0;
+            mOwlScratch = 0;
             mStateTimer = 0;
             ChangeState(OWL_STATE_RETURN);
             return 1;
@@ -244,7 +246,7 @@ int daOwl_c::UpdateCarrying() {
     /* The second null test is dead, but the ROM keeps it as a real cmp. */
     if (rider == 0 || (rider != 0 && (rider)->GetOwlGripState() < 0)) {
         mRider = 0;
-        unk_3e8 = 0;
+        mOwlScratch = 0;
         mStateTimer = 0;
         ChangeState(OWL_STATE_RETURN);
     }
@@ -254,7 +256,7 @@ int daOwl_c::UpdateCarrying() {
 /* Enter of the carry state: 30-frame timer, animation gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterCarrying() {
     mStateTimer = 30;
-    unk_3e8 = 0;
+    mOwlScratch = 0;
     mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnimSpeed = 0x2000;
     return 1;
@@ -274,7 +276,7 @@ int daOwl_c::UpdateHover() {
                 if (busy == 0) {
                     if (player->StartTalk(*this, 1) != 0) {
                         if (mTalkTarget->ShowMessage(*this, 0xa2, &mPos, 0, 0) == 1) {
-                            PlayBank3SoundAtPosition(0x176, &mCamSpacePos);
+                            PlayBank3SoundAtPosition(NCS_SE_OWL_VOICE, &mCamSpacePos);
                             mTalkState = TALK_TALKING;
                             ChangeState(OWL_STATE_TALK);
                             return 1;
@@ -302,8 +304,8 @@ int daOwl_c::UpdateHover() {
     Vector3 step(0, 0, 0x5000);
     Vector3 unused(0, 0, 0);
 
-    unk_3e8 += 0x200;
-    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)unk_3e8 >> 4), 0x64000), 0x3000);
+    mOwlScratch += 0x200;
+    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mOwlScratch >> 4), 0x64000), 0x3000);
 
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     MTX_MultVec43(&step, &gScratchMtx, &mSpeed);
@@ -490,7 +492,7 @@ int daOwl_c::Behavior()
         if ((m == OWL_STATE_TALK || m == OWL_STATE_HOVER ||
              m == OWL_STATE_RETURN) &&
             (unsigned short)(mAnmModel.currFrame >> 0xc) == 0) {
-            PlayBank3SoundAtPosition(0x139, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_OWL, &mCamSpacePos);
         }
     }
     /* The ROM tests this state twice; the else is unreachable. */
@@ -552,7 +554,7 @@ int daOwl_c::InitResources()
     mWithMeshClsn.Init(this, 0x50000, 0x64000, (Vector3_16 *)0, 0);
     ChangeState(OWL_STATE_DORMANT);
 
-    if (gCurrentSublevel == 7) {
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             MarkForDestruction();
             return 0;

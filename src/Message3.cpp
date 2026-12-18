@@ -108,11 +108,11 @@ extern struct OamAttr gMessageWaitMarkerTinted;
 extern struct OamAttr gMessageWaitMarker;
 extern struct OamAttr gMessageChoiceCursor;
 extern struct OamAttr gMessageChoiceCursorBlink;
-extern int data_0209289c[296];
-extern int data_02092d3c[328];
-extern int data_0209325c[344];
-extern int data_020937bc[368];
-extern int data_02093d7c[376];
+extern int sVsMessagesFrench[296];
+extern int sVsMessagesEnglish[328];
+extern int sVsMessagesItalian[344];
+extern int sVsMessagesSpanish[368];
+extern int sVsMessagesGerman[376];
 extern const u16 sJapaneseGlyphToUnicode[256] = {
     0xff10, 0xff11, 0xff12, 0xff13, 0xff14, 0xff15, 0xff16, 0xff17, 0xff18, 0xff19, 0xff21, 0xff22,
     0xff23, 0xff24, 0xff25, 0xff26, 0xff27, 0xff28, 0xff29, 0xff2a, 0xff2b, 0xff2c, 0xff2d, 0xff2e,
@@ -1951,15 +1951,15 @@ void LoadFont3D(void) {
  * everything else falls back to the last table. */
 void Message::LoadTextVS() {
     if (GetOwnerLanguage() == 5) {
-        gVsMessageBankBase = (int)&data_020937bc;
+        gVsMessageBankBase = (int)&sVsMessagesSpanish;
     } else if (GetOwnerLanguage() == 4) {
-        gVsMessageBankBase = (int)&data_0209325c;
+        gVsMessageBankBase = (int)&sVsMessagesItalian;
     } else if (GetOwnerLanguage() == 3) {
-        gVsMessageBankBase = (int)&data_02093d7c;
+        gVsMessageBankBase = (int)&sVsMessagesGerman;
     } else if (GetOwnerLanguage() == 2) {
-        gVsMessageBankBase = (int)&data_0209289c;
+        gVsMessageBankBase = (int)&sVsMessagesFrench;
     } else {
-        gVsMessageBankBase = (int)&data_02092d3c;
+        gVsMessageBankBase = (int)&sVsMessagesEnglish;
     }
     Message::SetTextGlobalsVS();
 }

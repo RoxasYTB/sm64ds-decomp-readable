@@ -16,7 +16,7 @@
  * is the current one.
  *
  * Notes:
- * - sEndlessStairsFogAreaId, data_ov002_02110af4 and sEndlessStairsFog are
+ * - sEndlessStairsFogAreaId, sEndlessStairsFogAngle and sEndlessStairsFog are
  *   this TU's stored area, angle and Fog instance; gLocalPlayerId, gPlayers, gZeroVector3, gSaveBlock,
  *   gCamera, gMusicTrackModeOverride and gCurrentAreaId are arm9 scene state this TU does
  *   not own.
@@ -73,7 +73,7 @@ int daMugenBGM_c::InitResources() {
     const daMugenBGM_c *ro = this;
     param1 = ro->param1 & 15;
     if (param1 != 1) {
-        data_ov002_02110af4 = mAngle.y;
+        sEndlessStairsFogAngle = mAngle.y;
         p = new Fog;
         sEndlessStairsFog = p;
         if (p != 0) {

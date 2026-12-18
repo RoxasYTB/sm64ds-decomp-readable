@@ -54,6 +54,7 @@ enum dScMgPanel_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
 #include "PlayerInput.h"
+#include "sound_data.h"
 
 /* Callees of the member helpers. Declared here, not in the bodies: a
    declaration inside a member body gets C++ linkage and names a symbol the ROM
@@ -247,7 +248,7 @@ void dScMgPanel_c::Scroll_Start() {
     mScroll.timer = 0;
     mScroll.spawnDelay = 0;
     mScroll.phase = 0;
-    Sound::PlayBank2_2D(0x1fd);
+    Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI2);
 }
 
 void dScMgPanel_c::Scroll_Stop() {
@@ -277,13 +278,13 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         mShake[index].state = 0;
         SetSubBg0Offset(0, 0);
         gSubScreenLayers &= ~1;
-        Sound_PlayBank2_2D(0x12f);
+        Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
         mCredits--;
         return;
     }
     mShake[index].offset = sPanelLoseShakeOffsets[mShake[index].timer >> 3];
     if (mShake[index].timer == 1 || mShake[index].timer == 17)
-        Sound::PlayBank2_2D(0x1fc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
     SetSubBg0Offset(0, mShake[index].offset);
 }
 
@@ -299,7 +300,7 @@ void dScMgPanel_c::Shake_StateShake(int index) {
     }
     mShake[index].offset = sPanelShakeOffsets[mShake[index].timer >> 3];
     if (mShake[index].timer == 1 || mShake[index].timer == 17)
-        Sound::PlayBank2_2D(0x1fc);
+        Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
     SetSubBg0Offset(0, mShake[index].offset);
 }
 
@@ -443,7 +444,7 @@ void dScMgPanel_c::IntroCard_StateSlideOut() {
     mSlideLeft = mFlipCount;
     mHold = 0;
     ShowAllPanels();
-    Sound::PlayBank2_2D(0x1fb);
+    Sound::PlayBank2_2D(NCS_SE_MGS_PNLBACK);
 }
 
 void dScMgPanel_c::IntroCard_StateHold() {
@@ -496,7 +497,7 @@ void dScMgPanel_c::StartSolveCheck() {
     if (mMovesUsed < mFlipCount)
         return;
 
-    Sound_PlayBank2_2D(0xe);
+    Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     EnableOverlayLayer();
 
     if (mCredits > 1) {
@@ -787,7 +788,7 @@ void dScMgPanel_c::UpdateMoves() {
             }
         }
         mFlipDelay[index] = 0;
-        Sound::PlayBank2_2D(0x1fb);
+        Sound::PlayBank2_2D(NCS_SE_MGS_PNLBACK);
     }
 }
 
@@ -885,7 +886,7 @@ void dScMgPanel_c::CheckSolved() {
     }
     if (found != 0)
         return;
-    Sound::PlayBank2_2D(0x1cd);
+    Sound::PlayBank2_2D(NCS_SE_MGS_SITAHIT);
 }
 
 /* Accept a new touch within 16 pixels of a panel centre, flip its clipped
@@ -957,7 +958,7 @@ void dScMgPanel_c::UpdateTouch() {
             mFlipDelay[i] = 0;
             mCheckDelay = 40;
             mMovesUsed++;
-            Sound::PlayBank2_2D(0x1fa);
+            Sound::PlayBank2_2D(NCS_SE_MGS_PNLTURN);
             TickSlideDelay();
             return;
         }

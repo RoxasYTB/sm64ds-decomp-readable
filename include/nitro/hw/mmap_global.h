@@ -36,6 +36,13 @@ extern u32 SDK_AUTOLOAD_DTCM_START[];
 
 /* All nine VRAM banks as the LCDC sees them while GX_SetBankForLCDC holds
    them: 656 KiB from 0x06800000. */
+/* The two engines' BG and OBJ character VRAM, under the SDK's memory-map
+ * names. */
+#define HW_BG_VRAM     0x06000000
+#define HW_DB_BG_VRAM  0x06200000
+#define HW_OBJ_VRAM    0x06400000
+#define HW_DB_OBJ_VRAM 0x06600000
+
 #define HW_LCDC_VRAM      0x06800000
 #define HW_LCDC_VRAM_SIZE 0xa4000
 

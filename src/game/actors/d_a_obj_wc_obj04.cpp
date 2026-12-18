@@ -166,5 +166,5 @@ ModelFile gWcObj04ModelFile(ASSET_WC_OBJ04_BMD);
 ClsnFile gWcObj04CollisionFile(ASSET_WC_OBJ04_KCL);
 
 extern "C" {
-u32 data_ov029_0211434c[5];
+u32 sWcObj04BssTail[5];
 }

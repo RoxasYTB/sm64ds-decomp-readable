@@ -34,6 +34,7 @@ enum dScBoot_c_AssetId { ASSET_D_2D_FRAMEWORK_INITIALIZE_NSC_BIN = 0x022d };
 #include "PlayerInput.h"
 #include "private/controller_input.h"
 #include "nitro/pad/pad.h"
+#include "sound_data.h"
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -116,9 +117,9 @@ s32 dScBoot_c::InitResources() {
     G2_BG0Mosaic(0);
     SetBg0Offset(0, 0);
 
-    DecompressLZ16(&data_020918c4, G2_GetBG0CharPtr());
-    GX_LoadBGPltt(&data_020914e0, 0x1c0, 0x40);
-    DecompressLZ16(&data_020916d8, G2_GetBG0ScrPtr());
+    DecompressLZ16(&sBootBgChars, G2_GetBG0CharPtr());
+    GX_LoadBGPltt(&sBootBgPalette, 0x1c0, 0x40);
+    DecompressLZ16(&sBootMainBgScreen, G2_GetBG0ScrPtr());
 
     G2_SetBG3Priority(0);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
@@ -142,10 +143,10 @@ s32 dScBoot_c::InitResources() {
                           GX_BG_CHARBASE_0x10000);
     SetSubBg2Offset(0, 0);
 
-    DecompressLZ16(&data_020918c4, G2S_GetBG2CharPtr());
-    GXS_LoadBGPltt(&data_020914e0, 0, 2);
-    GXS_LoadBGPltt(&data_020914e0, 0x1c0, 0x40);
-    DecompressLZ16(&data_02091570, G2S_GetBG2ScrPtr());
+    DecompressLZ16(&sBootBgChars, G2S_GetBG2CharPtr());
+    GXS_LoadBGPltt(&sBootBgPalette, 0, 2);
+    GXS_LoadBGPltt(&sBootBgPalette, 0x1c0, 0x40);
+    DecompressLZ16(&sBootSubBgScreen, G2S_GetBG2ScrPtr());
 
     gMainScreenLayers = DISPLAY_LAYER_BG0;
     gSubScreenLayers = DISPLAY_LAYER_BG2;
@@ -160,7 +161,7 @@ s32 dScBoot_c::InitResources() {
     ClearDebugFontLoaded();
 
     gSceneColorFader.color = 0x7fff;
-    Sound::Play2D(4, 0);
+    Sound::Play2D(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
     sBootJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
     return 1;
 }
@@ -273,7 +274,7 @@ s32 dScBoot_c::Behavior() {
                     }
                     mSelectedButton = 0;
                     UpdateButtonPalettes();
-                    Sound_PlayBank2_2D(0);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                     if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 80 &&
                         (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
                         mInputLockTimer = 32;
@@ -300,7 +301,7 @@ s32 dScBoot_c::Behavior() {
                         }
                         mSelectedButton = 1;
                         UpdateButtonPalettes();
-                        Sound_PlayBank2_2D(0);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         if ((u8)(gTouchInfo[gActivePlayerSlot].x - 136) < 80) {
                             if ((u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
                                 mInputLockTimer = 32;
@@ -311,7 +312,7 @@ s32 dScBoot_c::Behavior() {
                         mButtonFlashTimer = 16;
                         mInputLockTimer = 32;
                         UpdateButtonPalettes();
-                        Sound_PlayBank2_2D(0);
+                        Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         if (mSelectedButton == 0) {
                             if (mState == STATE_CONFIRM_ERASE) {
                                 mState = STATE_OPEN_FINAL_CONFIRM;

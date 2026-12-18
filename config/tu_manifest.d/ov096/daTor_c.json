@@ -144,7 +144,7 @@
       "evidence": "compiler-generated destructor-registration node for the animation handle"
     },
     {
-      "symbol": "data_ov096_02137bd0",
+      "symbol": "sTorBssTail",
       "address": "0x02137bd0",
       "size": "0x10",
       "binding": "STB_GLOBAL",

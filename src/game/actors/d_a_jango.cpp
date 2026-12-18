@@ -67,6 +67,7 @@ extern "C" int AngleDiff(int a, int b);
 #include "dExtFrameCtrl_c.h"
 #include "daObjMarioCap_c.h"
 #include "Sound.h"
+#include "Sublevel.h"
 
 /* Static-init ownership (was the handwritten __sinit_ov062_0211d6fc shard).
  * The file-scope objects at the end of this file construct the four
@@ -676,14 +677,14 @@ int daJango_c::UpdateCircleState() {
         angD = (s16)(AngleDiff(mTargetAngleY, mPrevAngle.y) / 3);
     }
 
-    if (gCurrentSublevel == 0x10) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
         ApproachAngle(&mPrevAngle.x, angV, 0xa, 0x400, 0x200);
     } else {
         ApproachLinear(mPrevAngle.x, angV, 0x300);
     }
     ApproachAngle(&mPrevAngle.z, angD, 0xa, 0x200, 0x100);
 
-    if (gCurrentSublevel == 0x10 || mSilverStarFlag == 2) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == 2) {
         mPrevAngle.y -= 0x200;
     } else {
         mPrevAngle.y -= 0x400;
@@ -744,7 +745,7 @@ int daJango_c::UpdateCircleState() {
         }
     }
 
-    if (mSilverStarFlag != 2 && gCurrentSublevel != 0x18 && gCurrentSublevel != 0x19 &&
+    if (mSilverStarFlag != 2 && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_D && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_T &&
         (mCarriedItem != CARRIES_NO_STAR || mHeldActorID != 0) && ChangeTarget() != 0 &&
         mStateTimer != 0) {
         mStateTimer = 0;
@@ -771,7 +772,7 @@ int daJango_c::UpdateCircleState() {
    the ApproachLinear step, and starts jango_attack.bca (4 blend frames, flags 0,
    speed 1.0). */
 int daJango_c::EnterSwoopState() {
-    if (gCurrentSublevel == 0x10) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
         mStateTimer = 50;
     } else {
         mStateTimer = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) + 20;
@@ -832,7 +833,7 @@ int daJango_c::UpdateSwoopState() {
         vv.x = tx; vv.y = ty; vv.z = tz;
         pitch = Vec3_VertAngle(&mPos, &vv);
     }
-    if (gCurrentSublevel == 0x10) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)mStateParam);
         ApproachLinear(mPrevAngle.x, pitch, (s16)mStateParam);
     } else {
@@ -1110,7 +1111,7 @@ int daJango_c::ChangeTarget() {
     if (Vec3_HorzDist(&best, &mPathNodePos) == 0)
         return 0;
 
-    if (gCurrentSublevel == 0x10) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
         mRiseToFarNode = 0;
         if (mPathNodeIndex == (bestIdx ^ 2))
             mRiseToFarNode = 1;

@@ -28,6 +28,7 @@ enum d_a_obj_ice_board_AssetId {
 #include "SharedFilePtr.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "sound_data.h"
 
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x472, collision file 0x473). mwcc emits
@@ -114,7 +115,7 @@ void daObjIceBoard_c::OnGroundPounded(dActor_c &other) {
  * reproduce; naming the fields at each call site is what asks for the loads
  * the cartridge has. */
 void daObjIceBoard_c::Kill() {
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     Particle::System::NewSimple(kPtclIceBreakA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclIceBreakB, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclIceBreakC, mPos.x, mPos.y, mPos.z);

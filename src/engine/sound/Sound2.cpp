@@ -58,9 +58,9 @@ extern const u32 sSoundRanges[16] = {
 extern void *gSound2SndArc;
 /* the registry owner */
 extern SoundSlot gSeqPlayer9Slots[];
-extern SoundSlot data_020a4c08[];
+extern SoundSlot gSeqPlayerUnusedSlots[];
 extern SoundSlot gSeqPlayer2Slots[];
-extern SoundSlot data_020a4bf0;
+extern SoundSlot gSeqPlayerUnusedSlot;
 
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int v);
 extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle *handle);
@@ -98,10 +98,10 @@ extern "C" void Sound2_Init(void *owner) {
     for (i = 0; i < 6; i++)
         NNS_SndHandleInit(&gSeqPlayer9Slots[i].handle);
     for (i = 0; i < 2; i++)
-        NNS_SndHandleInit(&data_020a4c08[i].handle);
+        NNS_SndHandleInit(&gSeqPlayerUnusedSlots[i].handle);
     for (i = 0; i < 2; i++)
         NNS_SndHandleInit(&gSeqPlayer2Slots[i].handle);
-    NNS_SndHandleInit(&data_020a4bf0.handle);
+    NNS_SndHandleInit(&gSeqPlayerUnusedSlot.handle);
     SetSoundRange(0);
 }
 

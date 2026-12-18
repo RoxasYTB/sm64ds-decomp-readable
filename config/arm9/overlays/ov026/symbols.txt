@@ -89,10 +89,10 @@ __sinit_d_a_water_suikomi.cpp kind:function(arm,size=0x3c) addr:0x02112d68
 sWaterLandMinimapTiles kind:data(any) addr:0x02112dc0
 sWaterLandStarCamera kind:data(any) addr:0x02112dc4
 sWaterLandObjTable kind:data(any) addr:0x02112dc8
-data_ov026_02112dd0 kind:data(any) addr:0x02112dd0
+sWhirlpoolMaterialName kind:data(any) addr:0x02112dd0
 sWaterLandArea1ObjTable kind:data(any) addr:0x02112dd8
 sWaterLandArea0ObjTable kind:data(any) addr:0x02112de0
-data_ov026_02112de8 kind:data(any) addr:0x02112de8
+sWhirlpool1MaterialName kind:data(any) addr:0x02112de8
 sWaterLandDoors kind:data(any) addr:0x02112df4
 sWaterLandExits kind:data(any) addr:0x02112e00
 sWaterLandViews kind:data(any) addr:0x02112e10

@@ -100,6 +100,7 @@ enum d_a_obj_bc_switch_AssetId {
 #include "Event.h"
 #include "Sound.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_bc_switch_ActorId {
@@ -271,9 +272,9 @@ s32 daObjBC_Switch_c::Behavior() {
                 if (t == 45)
                     mTickSound = 0;
                 else if (t < 45)
-                    mTickSound = PlayBank2IfNotActive(mTickSound, 0x39, 0);
+                    mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_FAST, 0);
                 else
-                    mTickSound = PlayBank2IfNotActive(mTickSound, 0x38, 0);
+                    mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_SLOW, 0);
                 Sound::ChangeMusicVolume(64, 0xc999);
                 if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
                     mCoinTimer = 1;

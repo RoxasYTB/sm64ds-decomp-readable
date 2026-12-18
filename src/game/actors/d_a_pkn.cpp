@@ -23,6 +23,7 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daPkn_c_AssetId {
@@ -73,7 +74,7 @@ SharedFilePtr *const sPknAnimFiles[6] = {
     &gPakkunSleepLoopAnimationFile, &gPakkunFireAnimationFile, &gPakkunFireEdAnimationFile,
 };
 extern const int sDieSlideCurve[5] = {0x78, 0x70, 0x40, 0x10, 0};
-extern const int data_ov084_02130320[5] = {-8, -0x20, -0x30, -0x40, -0x40};
+extern const int sDieUnusedCurve[5] = {-8, -0x20, -0x30, -0x40, -0x40};
 extern const int sDieRiseCurve[10] = {0x40, 0x80, 0xc0, 0xd0, 0xd0,
                                             0xd0, 0xd0, 0xc8, 0xc0, 0xc0};
 
@@ -278,7 +279,7 @@ void daPkn_c::StateSleep()
     if (mPlayerDist < thr && PlayerMovingFast()) {
         mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mState = 3;
-        PlayBank3SoundAtPosition(0x175, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
         Particle::System::NewSimple(kPtclPiranhaWakeA, mBubblePos.x, mBubblePos.y, mBubblePos.z);
         Particle::System::NewSimple(kPtclPiranhaWakeB, mBubblePos.x, mBubblePos.y, mBubblePos.z);
         return;
@@ -314,7 +315,7 @@ void daPkn_c::StateBite()
 
     if (mAnmModel.WillHitFrame(0x10) || mAnmModel.WillHitFrame(0x20) ||
         mAnmModel.WillHitFrame(0x34) || mAnmModel.WillHitFrame(0x4b)) {
-        PlayBank3SoundAt(0xc0, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_PKF_ATTACK, &mCamSpacePos);
     }
 
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
@@ -341,7 +342,7 @@ void daPkn_c::StateBite()
                 flags = mdCcAc_c1.hitFlags;
                 if (flags & 0x10) {
                     ((daPly_c *)actor)->IncMegaKillCount();
-                    PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     Die();
                     return;
                 }
@@ -377,7 +378,7 @@ void daPkn_c::StateBite()
             if (IsPlayerActor(actor)) {
                 if ((mdCcAc_c1.hitFlags & 0x10) != 0) {
                     ((daPly_c *)actor)->IncMegaKillCount();
-                    PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     Die();
                     return;
                 }
@@ -409,7 +410,7 @@ void daPkn_c::StateBite()
         return;
     if ((mdCcAcPos_c.hitFlags & 0x10) != 0) {
         ((daPly_c *)actor)->IncMegaKillCount();
-        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
         Die();
         return;
     }
@@ -484,7 +485,7 @@ void daPkn_c::StateShrink()
     mClsnEnabled = 0;
     scale = mScale.x;
     if (mStateTimer == 0) {
-        PlayBank3SoundAtPosition(0x11f, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_SMALL, &mCamSpacePos);
         scale = 0x1000;
     }
 
@@ -591,7 +592,7 @@ int daPkn_c::CheckHits()
                 if (flags != 0) {
                     if (flags & 0x10) {
                         actor->IncMegaKillCount();
-                        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+                        PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     }
                     PlayLandingSound(flags);
                     Die();
@@ -609,7 +610,7 @@ int daPkn_c::CheckHits()
                     mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0, 0x1000, 0);
                     mAnmModel.SetFlags(0x40000000);
                     mState = 3;
-                    PlayBank3SoundAtPosition(0x175, &mCamSpacePos);
+                    PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
                     return 0;
                 }
                 return 1;
@@ -631,7 +632,7 @@ int daPkn_c::CheckHits()
                 if (flags != 0) {
                     if (flags & 0x10) {
                         actor->IncMegaKillCount();
-                        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+                        PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     }
                     PlayLandingSound(flags);
                     Die();
@@ -746,11 +747,11 @@ void daPkn_c::EnterLunge(int frame)
 /* Kills the plant: death animation and state 5. */
 void daPkn_c::Die()
 {
-    PlayBank3SoundAt(0xc1, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_PKF_DOWN, &mCamSpacePos);
     mState = 5;
     mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
 }
 
 /* Six words of section-tail storage no function reads; the ROM keeps them
  * at the end of this TU's .bss run. */
-u32 data_ov084_02130ec8[6];
+u32 sPknBssTail[6];

@@ -56,6 +56,7 @@ enum daPopoi_c_AssetId {
 #include "math/CalcLib.h"
 #include "LevelRng.h"
 #include "math/MtxStack.h"
+#include "Sublevel.h"
 
 /* Static-init ownership (was the handwritten __sinit_ov077_021275fc shard).
  * The file-scope objects at the end of this file construct the four
@@ -593,7 +594,7 @@ void daPopoi_c::TryGrabPlayer() {
 int daPopoi_c::IsBlockedAhead() {
     int y;
 
-    if (gCurrentSublevel == 0x2a) {
+    if (gCurrentSublevel == SUBLEVEL_VS_CROSS) {
         dBgCh_Lin ray1;
         dBgCh_Lin ray2;
         Vector3 start;

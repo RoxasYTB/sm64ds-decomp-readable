@@ -21,7 +21,7 @@
  *   `(((unsigned)frame - 1) << 16) >> 4`.
  * - OnHitByMegaChar: `Vector3 poofPosCopy = poofPos` is ldm/stm and shrinks
  *   the function 0x9c to 0x94. The three field stores are the ROM copies.
- * - OnHitByMegaChar: Sound::Play(3, 0x1e, &mCamSpacePos) grows it 0x9c to
+ * - OnHitByMegaChar: Sound::Play(NCS_SEQARC_SCENE, 0x1e, &mCamSpacePos) grows it 0x9c to
  *   0xa0 and the reloc is _ZN5Sound4PlayEjjRK7Vector3, not PlayBank3SoundAtPosition.
  *   PlayBank3SoundAtPosition is the bank-3 veneer the ROM calls.
  * - The seven cycle helpers (StateRise .. StateRecover, UpdateDropShadow,
@@ -37,6 +37,7 @@ enum daDsn_c_AssetId {
 };
 
 #include "CLPS.h"
+#include "sound_data.h"
 #include "daDsn_c.h"
 #include "daPly_c.h"
 #include "SharedFilePtr.h"
@@ -194,7 +195,7 @@ void daDsn_c::OnHitByMegaChar(daPly_c &player) {
     poofPosCopy.z = poofPos.z;
     PoofDustAt(poofPosCopy);
     MarkForDestruction();
-    PlayBank3SoundAtPosition(0x1e, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
 }
 
 /* Vtable slot 29. Constant aim height, 206.0 in 20.12. */

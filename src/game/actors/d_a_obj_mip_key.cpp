@@ -22,6 +22,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "SaveBlock.h"
+#include "sound_data.h"
 
 void CollectMinigameKey(int t, int x);
 void StartMinigameMenu(u8 a);
@@ -85,15 +86,15 @@ int daObj_Mip_Key_c::StateCarried() {
     case 1:
         if (gMsgBoxOpen == 0) {
             if (mode == 1) {
-                Sound_PlayBank2_2D(0x5e);
+                Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
                 mTalkState = 2;
             } else if (mode == 2) {
-                Sound_PlayBank2_2D(0x5e);
+                Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
                 mTalkState = 3;
             } else if (mode == 3) {
-                Sound_PlayBank2_2D(0x98);
+                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 if (mWaitForTalk) {
                     mTalkState = 0xa;
                 } else {
@@ -131,11 +132,11 @@ int daObj_Mip_Key_c::StateCarried() {
         if (Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
-                    Sound_PlayBank2_2D(0x5e);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                     Message::DisplaySaving(0x295);
                     mTalkState = 2;
                 } else if (mode == 2) {
-                    Sound_PlayBank2_2D(0x98);
+                    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                     FinishConversation();
                 }
             }

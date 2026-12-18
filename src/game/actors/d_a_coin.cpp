@@ -42,6 +42,8 @@
 #include "daObjBC_Switch_c.h"
 #include "daObjFl_Coin_c.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 namespace Event { s32 GetBit(u32 bit); void SetBit(u32 bit); }
 
@@ -155,7 +157,7 @@ void daCoin_c::ProbeFloor() {
 
     if (((CoinFlagBits*)&mCoinFlags)->floorState != FLOOR_UNPROBED) return;
 
-    if (gCurrentSublevel == 0x1c || gCurrentSublevel == 0x27) {
+    if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE || gCurrentSublevel == SUBLEVEL_KOOPA3_MAP) {
         platform = dActor_c::Next(0);
         if (platform) {
             do {
@@ -275,7 +277,7 @@ void daCoin_c::Step() {
         return;
     if (mSpeed.y > 0)
         return;
-    PlayBank3SoundAtPosition(0xe2, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_DIVE, &mCamSpacePos);
     Particle::System::NewBigSplash(mPos.x, mPos.y, mPos.z);
     mHorzSpeed = 0;
     mVertAccel = -0x800;
@@ -332,7 +334,7 @@ void daCoin_c::UpdateModelMatrix() {
 void daCoin_c::CollectBlueCoin(daPly_c *player) {
     mDisappearTimer = 0;
     KillAndTrackInDeathTable();
-    PlayBank3SoundAtPosition(0x1c, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_BLUE_COIN, &mCamSpacePos);
     GiveCoins(player->mPlayerNo, 5);
     player->Heal(0x500);
 }
@@ -354,9 +356,9 @@ void daCoin_c::CollectRedCoin(daPly_c *player) {
     mDisappearTimer = 0;
     KillAndTrackInDeathTable();
     if (player->mIsUnderwater != 0)
-        Sound::PlayBank3(0x12, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_WATER, mCamSpacePos);
     else
-        Sound::PlayBank3(0x11, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
 
     filter = mSpawnFilter;
     if (filter != 0 && filter <= 7) {
@@ -393,9 +395,9 @@ void daCoin_c::CollectYellowCoin(daPly_c *player) {
     mDisappearTimer = 0;
     KillAndTrackInDeathTable();
     if (player->mIsUnderwater)
-        Sound::PlayBank3(0x12, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_WATER, mCamSpacePos);
     else
-        Sound::PlayBank3(0x11, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
     GiveCoins(player->mPlayerNo, 1);
     player->Heal(0x100);
 }
@@ -490,13 +492,13 @@ void daCoin_c::StateLaunchNearPlayer() {
     if (((CoinFlagBits *)&mCoinFlags)->bounces == 0) {
         player = ClosestPlayer();
         if (player == 0) return;
-        range = (gCurrentSublevel == 0xb) ? 0x258000 : 0x4b0000;
+        range = (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER) ? 0x258000 : 0x4b0000;
         if (Vec3_Dist(&mPos, &player->mPos) > range)
             return;
         speed = player->mHorzSpeed;
         if (speed < 0x14000) speed = 0x14000;
         else if (speed > 0x28000) speed = 0x28000;
-        if (gCurrentSublevel == 0xb)
+        if (gCurrentSublevel == SUBLEVEL_SNOW_SLIDER)
             speed <<= 1;
         mHorzSpeed = speed;
         mSpeed.y = 0x14000;
@@ -506,7 +508,7 @@ void daCoin_c::StateLaunchNearPlayer() {
     }
     if (mWithMeshClsn.JustHitGround()) {
         if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface) == 0) {
-            Sound::PlayBank3(0x52, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_COIN_BOUND, mCamSpacePos);
             mSpeed.y = 0x19000;
         }
     }
@@ -525,7 +527,7 @@ void daCoin_c::StateSlideAwayFromMario() {
     if (!mWithMeshClsn.JustHitGround()) return;
     if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface) != 0)
         return;
-    Sound::PlayBank3(0x52, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_COIN_BOUND, mCamSpacePos);
     if (mHorzSpeed == 0) {
         mHorzSpeed = 0x13000;
         mDisappearTimer = 300;
@@ -569,7 +571,7 @@ void daCoin_c::StateBounce() {
         if (isFlCoin != 0) {
             if (mPos.y <= flCoin->mPos.y) {
                 mPos.y = flCoin->mPos.y;
-                Sound::PlayBank3(0x52, mCamSpacePos);
+                Sound::PlayBank3(NCS_SE_SCT_COIN_BOUND, mCamSpacePos);
                 bits = (CoinFlagBits *)&mCoinFlags;
                 bits->bounces++;
                 bounces = ((CoinFlagBits *)&mCoinFlags)->bounces;
@@ -601,7 +603,7 @@ void daCoin_c::StateBounce() {
         if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface) == 0) {
             if (mDisappearTimer > 0xf000)
                 mDisappearTimer = 15;
-            Sound::PlayBank3(0x52, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_COIN_BOUND, mCamSpacePos);
             bits = (CoinFlagBits *)&mCoinFlags;
             bits->bounces++;
             bounces = ((CoinFlagBits *)&mCoinFlags)->bounces;
@@ -761,7 +763,7 @@ int daCoin_c::Behavior()
 
     if ((unsigned int)(mCoinFlags << 0x1e) >> 0x1f) {
         mCoinFlags &= ~2;
-        Sound::PlayBank3(0x30, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COINFLY, mCamSpacePos);
     }
     if (IsBlueCoin(this)) {
         if ((unsigned int)(mCoinFlags << 0x1f) >> 0x1f)

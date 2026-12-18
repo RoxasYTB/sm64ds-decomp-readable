@@ -31,6 +31,7 @@
 #include "math/Approach.h"
 #include "Particle__System.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 struct BMD_File;
 
@@ -96,10 +97,10 @@ s32 daKlr_c::Behavior() {
             ((daPly_c *)FindWithID(id))->IncMegaKillCount();
             Particle::System::NewSimple(kBurstParticle, mPos.x, mPos.y, mPos.z);
             MarkForDestruction();
-            PlayBank3SoundAtPosition(0x78, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_KILLER_BOMB, &mCamSpacePos);
         } else if (flags & 0x3c0) {
             mState = 1;
-            Sound::PlayBank0(0xb5, mCamSpacePos);
+            Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
         } else {
             dActor_c *o = FindWithID(id);
             if (o != 0) {
@@ -112,7 +113,7 @@ s32 daKlr_c::Behavior() {
                         pos.z = mPos.z;
                         ((daPly_c *)o)->Hurt(pos, 3, 0xc000, 1, 0, 1);
                         mState = 1;
-                        Sound::PlayBank0(0xb5, mCamSpacePos);
+                        Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
                     }
                 }
             }
@@ -179,7 +180,7 @@ void daKlr_c::StateFly() {
         ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0x200);
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
-        PlayBank3SoundAt(0xd4, &this->mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_TAIHOU, &this->mCamSpacePos);
         this->mCylClsn.flags &= ~1;
     }
     {
@@ -199,10 +200,10 @@ void daKlr_c::StateFly() {
             return;
     }
     if (this->mStateTimer > 150) {
-        PlayBank3SoundAtPosition(0x79, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_KILLER_DISAPPEAR, &this->mCamSpacePos);
         this->PoofDust();
     } else {
-        PlayBank3SoundAtPosition(0x78, &this->mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_KILLER_BOMB, &this->mCamSpacePos);
         Particle::System::NewSimple(kBurstParticle, nose.x, nose.y, nose.z);
     }
     this->MarkForDestruction();
@@ -219,7 +220,7 @@ void daKlr_c::StateShotDown() {
     if (this->mStateTimer <= 90)
         return;
     Particle::System::NewSimple(kBurstParticle, this->mPos.x, this->mPos.y, this->mPos.z);
-    PlayBank3SoundAtPosition(0x78, &this->mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_KILLER_BOMB, &this->mCamSpacePos);
     this->MarkForDestruction();
 }
 

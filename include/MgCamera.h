@@ -10,7 +10,7 @@
  * Camera_UpdateMatrices fixes the layout. It hands mPos to G3i_LookAt_ as the
  * camera position and mLookAt as the point looked at, with mViewMtx as the
  * output. It looks mFovAngle up in the sine/cosine table for
- * G3i_PerspectiveW_ and passes it to dClipper::Func_020156DC as the fov
+ * G3i_PerspectiveW_ and passes it to dClipper::SetProjection as the fov
  * angle. These are the same pair dCamera_c keeps as lookAt and pos. */
 #ifndef MGCAMERA_H
 #define MGCAMERA_H

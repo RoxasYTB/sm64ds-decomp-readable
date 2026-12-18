@@ -48,6 +48,7 @@
 #include "ParticleIds.h"
 #include "SaveBlock.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBkKillerdai_c_ActorId {
@@ -116,7 +117,7 @@ void daObjBkKillerdai_c::Kill() {
     dustPos.y = pos.y;
     dustPos.z = pos.z;
     PoofDustAt(dustPos);
-    Sound::PlayBank3(0xf, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_WALLCRASH, mCamSpacePos);
     MarkForDestruction();
 }
 

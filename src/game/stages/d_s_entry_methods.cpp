@@ -106,6 +106,7 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -185,7 +186,6 @@ extern dScEntry_c::StepSet sEntryQuitConfirmSteps;
 extern OamAttr *sRecruitTextSpritesByLanguage[];
 extern u8 gSessionDisconnectBits;
 extern u8 gSessionSlotPresent[];
-extern u8 data_0209fc5d[];
 extern dScEntry_c::StepSet sEntrySoloConfirmSteps;
 extern dScEntry_c::StepSet sEntrySessionStartSteps;
 
@@ -216,7 +216,6 @@ extern s8 gNumStageStars[];
 extern s16 gNumCoins[];
 extern u8 gVsRoundWinners[];
 extern u8 gVsRoundWins[];
-extern u8 data_0209b2ed[];
 extern u8 gSessionPlayerCount;
 extern u8 gSessionDisconnectBits;
 /* Raw on purpose: gDebugSettings (untyped arm9 .bss, 8 TUs) has no recovered layout. */
@@ -373,8 +372,8 @@ void dScEntry_c::TallyRoundWinners() {
     }
 
     b = gVsRoundWins[0];
-    pc = data_0209fc5d;
-    pb = data_0209b2ed;
+    pc = &gSessionSlotPresent[1];
+    pb = &gVsRoundWins[1];
     i = 1;
     do {
         if (*pc != 0) {
@@ -611,7 +610,7 @@ int dScEntry_c::CheckMenuConfirm(int player) {
     if (pressed != 0) {
         if (pressed & 0xc)
             return 1;
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
     return 0;
 }
@@ -653,7 +652,7 @@ void dScEntry_c::EnterSettingsSync() {
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     SetLocalPlayerReady();
-    Sound_PlayBank2_2D(0x120);
+    Sound_PlayBank2_2D(NCS_SE_BTL_ONE_MOMENT_PLEASE);
 }
 
 /* Draws the selection cursor and the bobbing arrows of the sound settings. */
@@ -690,7 +689,7 @@ void dScEntry_c::UpdateSoundSettings() {
         mIcons[5].Select();
         mSelectedIcon = 2;
         LeaveSettings();
-        Sound_PlayBank2_2D(0x11b);
+        Sound_PlayBank2_2D(NCS_SE_BTL_OPT_DECIDE);
     } else {
         dir = 0;
         if (mIcons[2].mReady != 0) {
@@ -726,7 +725,7 @@ void dScEntry_c::UpdateSoundSettings() {
                 SetSoundMode(newmode);
                 Message::DisplayOptionsMenuTextVS((GetSoundMode() + 9));
                 mIcons[2].Select();
-                Sound_PlayBank2_2D(100);
+                Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
             }
         }
         if (mIcons[3].mReady != 0 && mIcons[4].mReady != 0) {
@@ -742,13 +741,13 @@ void dScEntry_c::UpdateSoundSettings() {
                 mIcons[3].Select();
                 mIcons[4].mOn = 0;
                 mSelectedIcon = 1;
-                Sound_PlayBank2_2D(0x66);
+                Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
             } else if (mIcons[4].TouchArea_Update(-1) != 0 || (dir > 0 && mSelectedIcon == 1)) {
                 TurnBacklightOff();
                 mIcons[3].mOn = 0;
                 mIcons[4].Select();
                 mSelectedIcon = 1;
-                Sound_PlayBank2_2D(0x66);
+                Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
             }
         }
     }
@@ -845,7 +844,7 @@ void dScEntry_c::UpdateControlSettings() {
         mIcons[3].Select();
         mSelectedIcon = 3;
         LeaveSettings();
-        Sound_PlayBank2_2D(0x11a);
+        Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         return;
     }
 
@@ -855,13 +854,13 @@ void dScEntry_c::UpdateControlSettings() {
             SetControllerMode(0);
             PostControllerMode(w, 0);
             LeaveSettings();
-            Sound_PlayBank2_2D(0x11a);
+            Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
             mIcons[1].mOn = 0;
             mIcons[2].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(0, 0);
-            Sound_PlayBank2_2D(0x5b);
+            Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
         mIcons[0].Select();
         return;
@@ -873,13 +872,13 @@ void dScEntry_c::UpdateControlSettings() {
             SetControllerMode(1);
             PostControllerMode(w, 1);
             LeaveSettings();
-            Sound_PlayBank2_2D(0x11a);
+            Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
             mIcons[0].mOn = 0;
             mIcons[2].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(256, 0);
-            Sound_PlayBank2_2D(0x5b);
+            Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
         mIcons[1].Select();
         return;
@@ -891,13 +890,13 @@ void dScEntry_c::UpdateControlSettings() {
             SetControllerMode(2);
             PostControllerMode(w, 2);
             LeaveSettings();
-            Sound_PlayBank2_2D(0x11a);
+            Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
             mIcons[0].mOn = 0;
             mIcons[1].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(0, 256);
-            Sound_PlayBank2_2D(0x5b);
+            Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
         mIcons[2].Select();
         return;
@@ -1002,7 +1001,7 @@ void dScEntry_c::UpdateQuitConfirm() {
             Session_Leave();
             ChangeStepsAfterDelay(&sEntryQuitMessageSteps, 20);
         }
-        Sound_PlayBank2_2D(0x63);
+        Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
         return;
     }
     if (mIcons[1].TouchArea_Update(id) == 0) {
@@ -1019,7 +1018,7 @@ void dScEntry_c::UpdateQuitConfirm() {
     } else {
         ChangeStepsAfterDelay(&sEntryRematchPromptSteps, 20);
     }
-    Sound_PlayBank2_2D(0x98);
+    Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
 }
 
 /* The ENTRY scene (actorID 6) only has Message::DisplayDontSaveTextVS draw sub-screen
@@ -1095,7 +1094,7 @@ void dScEntry_c::EnterRematchSync() {
         SetLocalPlayerReadyForRematch();
     }
     ClearLocalPlayerReady();
-    Sound_PlayBank2_2D(0x120);
+    Sound_PlayBank2_2D(NCS_SE_BTL_ONE_MOMENT_PLEASE);
 }
 
 /* Renders each joined player's two-digit count (the shared base at
@@ -1170,7 +1169,7 @@ void dScEntry_c::UpdateRematchPrompt() {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
         ChangeStepsAfterDelay(&sEntryRematchSyncSteps, 20);
-        Sound_PlayBank2_2D(0x126);
+        Sound_PlayBank2_2D(NCS_SE_BTL_RESULT_CONTINUE);
         return;
     }
     if (mIcons[1].TouchArea_Update(id) == 0) {
@@ -1182,7 +1181,7 @@ void dScEntry_c::UpdateRematchPrompt() {
     mIcons[0].mOn = 0;
     mIcons[1].Select();
     ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, 20);
-    Sound_PlayBank2_2D(0x119);
+    Sound_PlayBank2_2D(NCS_SE_BTL_RTN);
 }
 
 /* Sets gMainScreenLayers bits 0xe and records them in mDisconnectHideMask; on
@@ -1209,8 +1208,8 @@ void dScEntry_c::EnterRematchPrompt() {
     ClearLocalPlayerReadyForRematch();
     mStepWork[0] = 0;
     mStepWork[1] = 0;
-    Sound_PlayBank2_2D(0x125);
-    Sound::LoadAndSetMusic_Layer1(0x4c);
+    Sound_PlayBank2_2D(NCS_SE_BTL_RESULT_MENU_LAUNCH);
+    Sound::LoadAndSetMusic_Layer1(NCS_BGM_VSSHIRO);
 }
 
 /* Draws the results: the title, every score and the win or lose text. */
@@ -1271,7 +1270,7 @@ void dScEntry_c::UpdateResults() {
         ClearLocalPlayerReady();
         ClearGoSignal();
         ChangeStepsAfterDelay(&sEntryRematchPromptSteps, 5);
-        Sound_PlayBank2_2D(0x124);
+        Sound_PlayBank2_2D(NCS_SE_BTL_RESULT_MENU_LAUNCH_USER);
     } else {
         if (Link_IsHost() != 0) {
             /* mStepWork[3]: set once the mStepDelay countdown has run out
@@ -1301,7 +1300,7 @@ void dScEntry_c::UpdateResults() {
             }
         }
         if ((gPadData[GetLocalPlayerId()].pressed & ~0xc) != 0)
-            Sound_PlayBank2_2D(0xe);
+            Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
 
     OamAnimation_Update(&mOamAnimations[0]);
@@ -1465,17 +1464,17 @@ void dScEntry_c::UpdateCourseSelect() {
                     mIcons[index].mOn = 0;
             }
             SetSteps(&EntryMatchLoadingSteps);
-            Sound_PlayBank2_2D(0xa0);
-            Sound_PlayBank2_2D(0x128);
+            Sound_PlayBank2_2D(NCS_SE_SYS_BATTLE_DECIDE);
+            Sound_PlayBank2_2D(NCS_SE_BTL_YOSHI_GO);
             return;
         }
         if (action == 1) {
             SetSteps(&sEntryControlSettingsSteps);
-            Sound_PlayBank2_2D(0x9e);
+            Sound_PlayBank2_2D(NCS_SE_SYS_BATTLE_KEY);
             return;
         }
         SetSteps(&sEntrySoundSettingsSteps);
-        Sound_PlayBank2_2D(0x9f);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BATTLE_OPTION);
         return;
     }
     if (Link_IsHost()) {
@@ -1510,7 +1509,7 @@ void dScEntry_c::UpdateCourseSelect() {
     }
     G2_BlendNone();
     if (gPadData[GetLocalPlayerId()].pressed & ~0xc) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
 }
 
@@ -1616,12 +1615,12 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     } else {
         mStepPhase = 1;
     }
-    Sound_PlayBank2_2D(0x122);
+    Sound_PlayBank2_2D(NCS_SE_BTL_YOU_ARE);
 }
 
 /* Per frame of the player sync: waits for every station, 900 frames at most. */
 void dScEntry_c::UpdatePlayerSync() {
-    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
+    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_DOWNLOADING, 0);
 
     switch (mStepPhase) {
     case 0: {
@@ -1655,7 +1654,7 @@ void dScEntry_c::UpdatePlayerSync() {
             u8 observedPlayers = gLinkedPlayerCount;
             int sessionPlayers = Link_GetPostedPlayerCount();
             if (observedPlayers == sessionPlayers) {
-                Sound_PlayBank2_2D(0x11f);
+                Sound_PlayBank2_2D(NCS_SE_BTL_FINISH_DOWNLOAD);
                 return;
             }
         }
@@ -1734,7 +1733,7 @@ void dScEntry_c::RenderWaitingText() {
 
 /* Behavior of the session start steps. */
 void dScEntry_c::UpdateSessionStart() {
-    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
+    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_DOWNLOADING, 0);
     if (mStepPhase == 0) {
         mEntObj->WalkPlayersToSlots();
         mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
@@ -1760,7 +1759,7 @@ void dScEntry_c::EnterSessionStart() {
     mIconCount = 0;
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
-    Sound_PlayBank2_2D(0x11e);
+    Sound_PlayBank2_2D(NCS_SE_BTL_START_DOWNLOAD);
     mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
 }
 
@@ -1794,7 +1793,7 @@ void dScEntry_c::UpdateSoloConfirm() {
         mIcons[0].Select();
         SetNumPlayers(1);
         ChangeStepsAfterDelay(&sEntrySoloStartSteps, 20);
-        Sound_PlayBank2_2D(0x118);
+        Sound_PlayBank2_2D(NCS_SE_BTL_BTN);
         return;
     }
     if (mIcons[1].TouchArea_Update(-1) == 0) {
@@ -1807,7 +1806,7 @@ void dScEntry_c::UpdateSoloConfirm() {
     mIcons[1].Select();
     ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, 20);
     mEntObj->StopSelectAnim();
-    Sound_PlayBank2_2D(0x119);
+    Sound_PlayBank2_2D(NCS_SE_BTL_RTN);
 }
 
 /* Enter step of the solo confirm steps: message 0x11 over a yes/no pair,
@@ -1883,7 +1882,7 @@ void dScEntry_c::UpdateRecruit() {
         Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
     mEntObj->WalkPlayersToSlots();
-    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11c, 0);
+    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_CONNECTING, 0);
     if (gSessionSlotPresent[localPlayer] == 0)
         return;
     if (playerCount < 4) {
@@ -1899,7 +1898,7 @@ void dScEntry_c::UpdateRecruit() {
         Link_ReleaseDownloadPlayWait_Veneer();
         ChangeStepsAfterDelay(&sEntrySessionStartSteps, 20);
     }
-    Sound_PlayBank2_2D(0x117);
+    Sound_PlayBank2_2D(NCS_SE_BTL_TOP_START_BUT);
 }
 
 /* Enter step of the recruit steps. */
@@ -1959,7 +1958,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
 
     gSubScreenLayers = gSubScreenLayers & ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
     activePeerMask = 0;
-    peerActive = data_0209fc5d;
+    peerActive = &gSessionSlotPresent[1];
     for (player = 1; player < 4; player++) {
         if (peerActive[0])
             activePeerMask = activePeerMask | (1 << player);
@@ -1986,7 +1985,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         G2_SetBlendBrightness(0x1f, -6);
         G2S_BlendNone();
         Sound::StopLoadedMusic_Layer1(4);
-        Sound_PlayBank2_2D(0x123);
+        Sound_PlayBank2_2D(NCS_SE_BTL_CONNECT_ERROR);
         mEntObj->mSuspended = 1;
     } else {
         sEntryGraphCallback.SetBg2ScreenBase(6);
@@ -2002,7 +2001,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             if (mDisconnectHideMask)
                 mRenderStep = 0;
             G2_SetBlendBrightness(0x1f, -6);
-            Sound_PlayBank2_2D(0x12a);
+            Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
         } else {
             for (player = 0; player < 4; player++) {
                 int bit = 1 << player;
@@ -2010,7 +2009,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
                     Message::DisplayMessageVS(0x125, 0xb0, 0x1c, (s8)(u8)player);
                     gSessionDisconnectBits = gSessionDisconnectBits & ~bit;
                     ChangeStepsAfterDelay(resumeSteps, 120);
-                    Sound_PlayBank2_2D(0x12a);
+                    Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
                     break;
                 }
             }
@@ -2192,13 +2191,13 @@ s32 dScEntry_c::InitResources() {
     {
         if (IsEntryScene(this)) {
             if (param1 < ENTRY_START_REMATCH) {
-                Sound::LoadAndSetMusic_Layer1(0x4c);
+                Sound::LoadAndSetMusic_Layer1(NCS_BGM_VSSHIRO);
             }
         } else {
             if (gVsRoundWinners[GetLocalPlayerId()] != 0) {
-                Sound::LoadAndSetMusic_Layer1(0x51);
+                Sound::LoadAndSetMusic_Layer1(NCS_BGM_VSWIN);
             } else {
-                Sound::LoadAndSetMusic_Layer1(0x52);
+                Sound::LoadAndSetMusic_Layer1(NCS_BGM_VSLOSE);
             }
         }
     }

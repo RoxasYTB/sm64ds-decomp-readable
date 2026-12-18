@@ -828,10 +828,10 @@
     {
       "path": "src/unnamed/arm9/0200/func_0200af20.cpp",
       "rule": "handspelled-member",
-      "match": "_ZN8dClipper13Func_020156DCEisii",
+      "match": "_ZN8dClipper13SetProjectionEisii",
       "count": 2,
       "reason": "Respelled by the dClipper::Func_020156DC parameter correction (u16 -> s16 fov angle; both ROM callers pass a short angle loaded with ldrsh and unconverted): src/unnamed/arm9/0200/func_0200af20.c on main carried the same 2 occurrence(s) as _ZN8dClipper13Func_020156DCEitii. The shard is C++ now, but the member takes a by-value Fix12<int> (the Fix12 wall), so the call keeps the scalar mangled spelling; see the file's local extern note.",
-      "evidence": "origin/main:src/unnamed/arm9/0200/func_0200af20.c 2x _ZN8dClipper13Func_020156DCEitii; head 2x _ZN8dClipper13Func_020156DCEisii; tools/source_style.py --base origin/main"
+      "evidence": "origin/main:src/unnamed/arm9/0200/func_0200af20.c 2x _ZN8dClipper13Func_020156DCEitii; head 2x _ZN8dClipper13SetProjectionEisii; tools/source_style.py --base origin/main"
     },
     {
       "path": "src/minigames/d_s_mg_m_carlo2.cpp",

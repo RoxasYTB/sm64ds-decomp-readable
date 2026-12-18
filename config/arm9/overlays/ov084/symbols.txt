@@ -121,7 +121,7 @@ sDeathBurstHeights kind:data(any) addr:0x021302c4
 sPoseBones kind:data(any) addr:0x021302ec
 sPknAnimFiles kind:data(any) addr:0x021302f4
 sDieSlideCurve kind:data(any) addr:0x0213030c
-data_ov084_02130320 kind:data(any) addr:0x02130320 ambiguous
+sDieUnusedCurve kind:data(any) addr:0x02130320 ambiguous
 sDieRiseCurve kind:data(any) addr:0x02130334
 __sinit_d_a_krb.cpp kind:function(arm,size=0x1fc) addr:0x0213035c
 __sinit_d_a_red_bombhei.cpp kind:function(arm,size=0xfc) addr:0x02130558
@@ -212,4 +212,4 @@ sPakkunSleepLoopAnimationFileDtorNode kind:bss addr:0x02130e5c
 sPakkunDeadAnimationFileDtorNode kind:bss addr:0x02130e68
 sPakkunSleepAnimationFileDtorNode kind:bss addr:0x02130e74
 sPknStates kind:bss addr:0x02130e80
-data_ov084_02130ec8 kind:bss addr:0x02130ec8
+sPknBssTail kind:bss addr:0x02130ec8

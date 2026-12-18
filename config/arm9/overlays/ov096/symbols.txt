@@ -79,4 +79,4 @@ gSandTornadoModelFile kind:bss addr:0x02137ba8
 gSandTornadoAnimationFile kind:bss addr:0x02137bb0
 @449 kind:bss addr:0x02137bb8
 @437 kind:bss addr:0x02137bc4
-data_ov096_02137bd0 kind:bss addr:0x02137bd0
+sTorBssTail kind:bss addr:0x02137bd0

@@ -35,6 +35,7 @@ enum daObjCasket_c_AssetId { ASSET_CASKET_BMD = 0x05b4, ASSET_CASKET_KCL = 0x05b
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 typedef void (daObjCasket_c::*StateFunc)();
 
@@ -188,7 +189,7 @@ void daObjCasket_c::St_Wait_Main() {
         dustPos.y = landWorld.y;
         dustPos.z = landWorld.z;
         LandingDustAt(dustPos, true);
-        Sound::PlayBank3(0x5a, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COFFIN_FALL, mCamSpacePos);
     } else {
         Vector3 *playerPosPtr;
         daPly_c *closest = ClosestPlayer();
@@ -220,7 +221,7 @@ void daObjCasket_c::St_Wait_Main() {
 void daObjCasket_c::St_StandUp_Init() {
     mAngleStep = 0;
     mStateTimer = 60;
-    Sound::PlayBank3(0x58, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_COFFIN_UP, mCamSpacePos);
 }
 
 /* State 1 exec, STANDUP. Swing mAngle.x up to 0x4000, gathering speed toward
@@ -242,7 +243,7 @@ void daObjCasket_c::St_StandUp_Main() {
     if (mStateTimer > 30)
         return;
     if (mBehaviorTimer % 4 == 0)
-        Sound::PlayBank3(0x59, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_COFFIN_DOWN, mCamSpacePos);
     mAngle.z = (mBehaviorTimer & 1) * 0x190 - 0xc8;
 }
 

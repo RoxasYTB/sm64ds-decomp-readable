@@ -26,6 +26,7 @@
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* By-value five-card ordering table. */
 typedef struct 
@@ -63,7 +64,7 @@ extern "C" OamAttr sCardHudSprite1[];
 OamAttr *sCardHudSprites[] = {sCardHudSprite0, sCardHudSprite1};
 extern int sCardSelectLocked[];
 extern int sCardSwapRequested;
-extern int data_ov006_02141770;
+extern int sCardUnusedFlag;
 extern const Five sCardHandOrder;
 extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern void Mg_DrawScoreTally(void *a0, int a1, int a2, int a3);
@@ -214,7 +215,7 @@ void dScMgCard_c::StartRound(int mode)
     gMgCoinsShowDelta = 1;
     sCardSwapRequested = 0;
     sCardSelectLocked[0] = 0;
-    data_ov006_02141770 = 0;
+    sCardUnusedFlag = 0;
     unk_539a = 0;
     sCardDrawsLeft = 1;
     mState = 1;
@@ -394,7 +395,7 @@ void dScMgCard_c::UpdateState()
                         sCardSelectLocked[0] = 1;
                         mState++;
                         sMgCoinsBetPlaced = 1;
-                        Sound::PlayBank2_2D(0x151);
+                        Sound::PlayBank2_2D(NCS_SE_MGM_C_CHANGE);
                         g = gMgScene;
                         a0 = g ? g->mCredits : 0;
                         a1 = g ? g->mHudScore : 0;
@@ -414,7 +415,7 @@ void dScMgCard_c::UpdateState()
                         sCardSelectLocked[0] = 1;
                         mState++;
                         sMgCoinsBetPlaced = 1;
-                        Sound::PlayBank2_2D(0x151);
+                        Sound::PlayBank2_2D(NCS_SE_MGM_C_CHANGE);
                         g = gMgScene;
                         a0 = g ? g->mCredits : 0;
                         a1 = g ? g->mHudScore : 0;
@@ -428,9 +429,9 @@ void dScMgCard_c::UpdateState()
                                 cnt3++;
                         } while (i < 5);
                         if (cnt3 < 2)
-                            Sound::PlayBank2_2D(0x144);
+                            Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ONLY);
                         else
-                            Sound::PlayBank2_2D(0x145);
+                            Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
                     }
                 }
             }
@@ -468,7 +469,7 @@ void dScMgCard_c::UpdateState()
                 mState = 4;
                 sCardSwapRequested = 0;
                 sCardSelectLocked[0] = 0;
-                data_ov006_02141770 = 0;
+                sCardUnusedFlag = 0;
             }
         } else if (mDealer.IsIdle() != 0) {
             r = dScMgCard_c::CountInState(mArray2, 6);
@@ -498,7 +499,7 @@ void dScMgCard_c::UpdateState()
         a = dScMgCard_c::ArrangeHand(mArray1);
         b = dScMgCard_c::ArrangeHand(mArray2);
         if (a != 0 || b != 0)
-            Sound::PlayBank2_2D(0x152);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_SORT);
         mState++;
         break;
     case 10:
@@ -518,7 +519,7 @@ void dScMgCard_c::UpdateState()
             } while (k < 5);
             dScMgCard_c::SettleHand(mArray1);
             dScMgCard_c::SettleHand(mArray2);
-            Sound::PlayBank2_2D(0x147);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_POKER);
             mStateTimer = 60;
             mState++;
         }
@@ -597,8 +598,8 @@ void dScMgCard_c::UpdateState()
                 Mg_SetSharedState(MG_STATE_WIN);
             } else {
                 Mg_SetSharedState(MG_STATE_DRAW);
-                Sound::PlayBank2_2D(0x140);
-                Sound::PlayBank2_2D(0x138);
+                Sound::PlayBank2_2D(NCS_SE_MGM_L_DRAW);
+                Sound::PlayBank2_2D(NCS_SE_MGM_CASINO_DRAW);
             }
             mPromptEnabled = 0;
             mStateTimer = 0;
@@ -709,7 +710,7 @@ s32 dScMgCard_c::CleanupResources()
 {
     sCardSwapRequested = 0;
     sCardSelectLocked[0] = 0;
-    data_ov006_02141770 = 0;
+    sCardUnusedFlag = 0;
     return 1;
 }
 
@@ -1218,7 +1219,7 @@ void dMgCardObj_c::Update()
         }
         yReached = ApproachLinear(mPos.y, mTarget.y, mStep.y);
         if (ApproachLinear(mPos.x, mTarget.x, mStep.x) != 0 && yReached != 0) {
-            Sound::PlayBank2_2D(0x144);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ONLY);
             mState = 2;
             mLiftFlag = 1;
         }
@@ -1236,7 +1237,7 @@ void dMgCardObj_c::Update()
         } else if (state == 5) {
             yReached = ApproachLinear(mPos.y, mTarget.y, mStep.y);
             if (ApproachLinear(mPos.x, mTarget.x, mStep.x) != 0 && yReached != 0) {
-                Sound::PlayBank2_2D(0x144);
+                Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ONLY);
                 mState = 2;
                 mLiftFlag = 1;
             }
@@ -1297,10 +1298,10 @@ void dMgCardObj_c::Update()
                 if (touchDeltaY >= 0x31)
                     return;
                 if (state == 2) {
-                    Sound_PlayBank2_2D(0x14f);
+                    Sound_PlayBank2_2D(NCS_SE_MGM_C_UP);
                     mState = 3;
                 } else {
-                    Sound_PlayBank2_2D(0x150);
+                    Sound_PlayBank2_2D(NCS_SE_MGM_C_DOWN);
                     mState = 2;
                 }
             }

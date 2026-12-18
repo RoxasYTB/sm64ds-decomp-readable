@@ -31,6 +31,7 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjAbuku_c_ActorId {
@@ -109,7 +110,7 @@ int daObjAbuku_c::IsNearWaterSurface() {
 
 /* -------------------------------------------------------------------------- */
 void daObjAbuku_c::Pop() {
-    Sound::PlayBank3(0xb, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BIGBUBBLE, mCamSpacePos);
     Particle::System::NewSimple(kPtclAbukuPop, mPos.x, mPos.y, mPos.z);
     MarkForDestruction();
 }

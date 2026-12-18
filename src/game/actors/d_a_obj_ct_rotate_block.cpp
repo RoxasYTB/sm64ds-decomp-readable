@@ -59,6 +59,7 @@ s16 sCtRotateBlockTurnSteps[2] = {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* One record per mVariant: the base model's and the collision mesh's file
  * handles, and the CLPS block SetFile gets with that mesh. */
@@ -149,7 +150,7 @@ int daObjCtRotateBlock_c::Behavior() {
         case 0:
             if (DecIfAbove0_Short(&mWaitTimer) != 0)
                 break;
-            Sound::PlayBank3(0x5b, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_CHAIR_DOWN, mCamSpacePos);
             mState++;
             mSpeed.y = -0x5000;
             break;
@@ -167,7 +168,7 @@ int daObjCtRotateBlock_c::Behavior() {
                 break;
             if (ApproachLinear(mAngle.z, mTargetAngleZ, 0x4b0) == 0)
                 break;
-            Sound::PlayBank3(0x40, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
             mState = 0;
             mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
             if (gLevelEntryBand == 2)

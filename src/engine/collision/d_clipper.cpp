@@ -2,7 +2,7 @@
 /* The view clipper: dClipper culls actor
  * positions against the camera frustum. The lone instance, gClipper in
  * bss, is a file-scope object of d_s_stage_methods.cpp; the camera setup path feeds it the
- * projection parameters through Func_020156DC, and dActor_c::BeforeBehavior
+ * projection parameters through SetProjection, and dActor_c::BeforeBehavior
  * queries it per actor.
  *
  * The file is in ROM order under `#pragma defer_codegen off`, which emits
@@ -160,7 +160,7 @@ void dClipper::UpdateFrustumPlanes() {
    fov angle is signed: both callers pass a short camera angle unconverted
    (Camera_UpdateMatrices loads it with ldrsh), which a u16 parameter would
    re-narrow; the body only stores it, so s16 and u16 compile alike here. */
-void dClipper::Func_020156DC(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 farZ) {
+void dClipper::SetProjection(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 farZ) {
     mAspectRatio = aspectRatio;
     mFovAngle = fovAngle;
     mNearZ = nearZ;
@@ -182,5 +182,5 @@ void dClipper_EmitDestructor(dClipper *p) {
  * the half-angle UpdateFrustumPlanes takes the tangent of), near plane 1.0 and
  * far plane 5000.0. */
 dClipper::dClipper() {
-    Func_020156DC(0x1555, 0xe38, 0x1000, 0x1388000);
+    SetProjection(0x1555, 0xe38, 0x1000, 0x1388000);
 }

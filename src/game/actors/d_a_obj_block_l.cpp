@@ -29,6 +29,8 @@
 #include "daObjBlockItemTag_c.h"
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockL_c_ActorId {
@@ -271,7 +273,7 @@ void daObjBlockL_c::Kill() {
     dustPos.z = pos.z;
     PoofDustAt(dustPos);
 
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
 
     NotifyLinkedActor();
 
@@ -428,13 +430,13 @@ int daObjBlockL_c::InitResources() {
         daPly_c *pl = ClosestPlayer();
         if (pl != 0 && pl->IsEnteringLevel() != 0) {
             if (IsActorID(this, ACTOR_BLOCK_LL) && HasNonzeroAngleX()) {
-                if (gCurrentSublevel == 1)
+                if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE)
                     return 0;
             }
         }
     }
 
-    if (IsActorID(this, ACTOR_BK_FUTA) && gCurrentSublevel == 7) {
+    if (IsActorID(this, ACTOR_BK_FUTA) && gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             if (mPos.y >= 0xdac000)
                 return 0;

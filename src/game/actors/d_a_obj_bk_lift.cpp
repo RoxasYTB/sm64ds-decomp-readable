@@ -54,6 +54,8 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "ParticleIds.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 extern ClsnFile gBkLift01CollisionFile;  /* collision KCL */
 extern ModelFile gBkLift01ModelFile; /* step BMD */
@@ -137,7 +139,7 @@ int daObjBk_Lift_c::InitResources() {
         mSpeed.y = 0xa000;
     }
 
-    if (gCurrentSublevel == 7 && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) &&
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) &&
         mPos.y >= 0xdac000)
         return 0;
 
@@ -247,7 +249,7 @@ void daObjBk_Lift_c::Kill() {
     dustPos.y = mPos.y;
     dustPos.z = mPos.z;
     PoofDustAt(dustPos);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 

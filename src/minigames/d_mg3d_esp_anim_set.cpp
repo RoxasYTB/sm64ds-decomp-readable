@@ -43,6 +43,7 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 extern "C" void Mg_ShowBanner(int, int, int, int, int, short);
 extern "C" void Mg_SetSharedState(s32);
 extern "C" void FreeGfxSlotsById(int);
@@ -269,14 +270,14 @@ void dMg3DEspModel_c::Hit()
         return;
     if (mMuted != 0)
         return;
-    Sound::PlayBank2_2D(0x18f);
+    Sound::PlayBank2_2D(NCS_SE_MGM_ESP_FLOAT);
 }
 
 void dMg3DEspModel_c::StartHit()
 {
     mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, 0x40000000, 0x800, 0);
     if (mMuted == 0)
-        Sound::PlayBank2_2D(0x191);
+        Sound::PlayBank2_2D(NCS_SE_MGM_ESP_ROLL);
     mState = &dMg3DEspModel_c::Hit;
 }
 
@@ -284,7 +285,7 @@ void dMg3DEspModel_c::Intro()
 {
     if (mAnmModel.Finished()) {
         if (mMuted == 0)
-            Sound::PlayBank2_2D(0x18f);
+            Sound::PlayBank2_2D(NCS_SE_MGM_ESP_FLOAT);
         StartWait();
         return;
     }
@@ -303,7 +304,7 @@ void dMg3DEspModel_c::StartIntro()
     mAnimSet.SetSpeed(0x1000);
     mAnimSet.SetRepeats(3);
     if (mMuted == 0)
-        Sound::PlayBank2_2D(0x18e);
+        Sound::PlayBank2_2D(NCS_SE_MGM_ESP_UP);
     mState = &dMg3DEspModel_c::Intro;
 }
 
@@ -315,7 +316,7 @@ void dMg3DEspModel_c::Wait()
         if (!mAnmModel.WillHitFrame(0x39))
             return;
     }
-    Sound::PlayBank2_2D(0x18f);
+    Sound::PlayBank2_2D(NCS_SE_MGM_ESP_FLOAT);
 }
 
 void dMg3DEspModel_c::StartWait()
@@ -859,7 +860,7 @@ void dScMg3DEsp_c::CardTouch(int idx) {
     mCards[idx].mAngle = cstd::atan2(dy, dx);
 
     SpawnRows(idx);
-    Sound::PlayBank2_2D(0x190);
+    Sound::PlayBank2_2D(NCS_SE_MGM_ESP_TOUCH);
 }
 
 void dScMg3DEsp_c::CardExit(int i) {
@@ -1064,7 +1065,7 @@ void dScMg3DEsp_c::Results() {
                 }
                 Sound::PlayBank2_2D(sEsp3DResultSfx[idx]);
             } else {
-                Sound_PlayBank2_2D(0xe);
+                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             }
         }
         if ((s16)mTimer > 0)

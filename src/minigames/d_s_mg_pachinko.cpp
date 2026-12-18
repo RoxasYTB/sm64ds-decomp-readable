@@ -100,6 +100,7 @@ struct OamAttr;
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
+#include "sound_data.h"
 extern void Mg_RenderSpriteBothPalMtx(OamAttr *sprite, int x, int y, int a3, Matrix2x2 *m);
 extern int Mg_RenderSpriteBothScaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
 extern void Mg_SetSharedState(int a);
@@ -389,14 +390,14 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
         mFlyer[idx].visible = 0;
         mFlyer[idx].active = 0;
         mFlyerOut = 0;
-        Sound::PlayBank2_2D(0x18a);
+        Sound::PlayBank2_2D(NCS_SE_MGM_JUGEM_DEAD);
         return;
     }
 }
 
 void dScMgPachinko_c::Flyer_StateLeave(int i) {
     mFlyer[i].sound =
-        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, 2, 0x189, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
+        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_MOVE, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     if ((mFlyer[i].x >> 12) >= 0x110 || (mFlyer[i].x >> 12) <= -0x10) {
         mFlyer[i].active = 0;
@@ -420,7 +421,7 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
     int x;
     u8 flag;
     mFlyer[i].sound =
-        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, 2, 0x189, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
+        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_MOVE, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     flag = mFlyer[i].facing;
     x = mFlyer[i].x >> 12;
@@ -483,7 +484,7 @@ void dScMgPachinko_c::Flyer_StateWaiting(int idx) {
             mFlyer[idx].delay = 0;
         return;
     }
-    Sound::PlayBank2_2D(0x188);
+    Sound::PlayBank2_2D(NCS_SE_MGM_JUGEM_APPEAR);
     mFlyer[idx].state = 1;
     side = PACHINKO_RAND(2);
     mFlyer[idx].facing = side;
@@ -1125,7 +1126,7 @@ void dScMgPachinko_c::Ball_CheckPipes(int idx) {
         mBall[idx].visible = 0;
         Fx_Spawn(mTarget[i].x, mTarget[i].y, 2, 0, i + 1);
         Pipe_SetAll(0);
-        PlayBank2AtScreenX(0x18c, mBall[idx].x);
+        PlayBank2AtScreenX(NCS_SE_MGM_KINO_DEAD, mBall[idx].x);
         return;
     }
 }
@@ -1219,7 +1220,7 @@ void dScMgPachinko_c::Ball_AimAtTarget(int i) {
         int fieldByte = ((dScMgPachinko_ball *)((char *)mBall + n))->level;
         int div40 = (fieldByte * 0x180) / 40;
         int e8ret = ScreenXToPan(*xBase);
-        PlayBank2WithTrackParams(0x186, 6, 0, div40 - 0x80, e8ret);
+        PlayBank2WithTrackParams(NCS_SE_MGM_BOMB_FALL, 6, 0, div40 - 0x80, e8ret);
         ((dScMgPachinko_ball *)((char *)mBall + n))->state = 4;
         ((dScMgPachinko_ball *)((char *)mBall + n))->target = (u8)idx;
     }
@@ -1232,7 +1233,7 @@ void dScMgPachinko_c::Ball_CheckFall(int idx) {
     if ((mBall[idx].y >> 0xc) < -0xf2)
         return;
     mBall[idx].fallPlayed++;
-    PlayBank2AtScreenX(0x184, mBall[idx].x);
+    PlayBank2AtScreenX(NCS_SE_MGM_BOMB_APPEAR, mBall[idx].x);
 }
 
 void dScMgPachinko_c::Ball_StatePop(int i) {
@@ -1241,7 +1242,7 @@ void dScMgPachinko_c::Ball_StatePop(int i) {
         if (mBall[i].timer != 0)
             return;
         Fx_Spawn(mBall[i].x, mBall[i].y, 2, sPachinkoPopScores[0], 0);
-        PlayBank2AtScreenX(0x18b, mBall[i].x);
+        PlayBank2AtScreenX(NCS_SE_MGM_BAKUHATSU, mBall[i].x);
         return;
     }
     mBall[i].active = 0;
@@ -1271,7 +1272,7 @@ void dScMgPachinko_c::Ball_StateSpinAway(int i) {
 
     x = (mBall[i].x + mBall[i].offX) >> 12;
     y = (mBall[i].y + mBall[i].offY) >> 12;
-    mBall[i].sound = Sound_PlayIfNotActive(mBall[i].sound, 2, 0x187, 0);
+    mBall[i].sound = Sound_PlayIfNotActive(mBall[i].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_BOMB_AWAY, 0);
     f = 0;
     if (x >= 0x130 || x <= -0x30) {
         f++;
@@ -1312,7 +1313,7 @@ void dScMgPachinko_c::Ball_StateDive(int i) {
     if (mBall[i].timer != 0) {
         (mBall[i].timer)--;
         if (mBall[i].timer == 0) {
-            PlayBank2AtScreenX(0x185, mBall[i].x);
+            PlayBank2AtScreenX(NCS_SE_MGM_BOMB_APPEAR2, mBall[i].x);
         }
     }
 
@@ -1763,10 +1764,10 @@ void dScMgPachinko_c::BobOmb_StateAim(int i) {
             if (dist > prev) {
                 if (dist > prev + 10)
                     *(s32 *)(c + SHOT_OFF(sound) + off) =
-                        Sound_PlayIfNotActive(*(s32 *)(c + SHOT_OFF(sound) + off), 2, 0x17b, 0);
+                        Sound_PlayIfNotActive(*(s32 *)(c + SHOT_OFF(sound) + off), NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_HIKU, 0);
                 else
                     *(s32 *)(c + SHOT_OFF(sound) + off) =
-                        Sound_PlayIfNotActive(*(s32 *)(c + SHOT_OFF(sound) + off), 2, 0x17c, 0);
+                        Sound_PlayIfNotActive(*(s32 *)(c + SHOT_OFF(sound) + off), NCS_SEQARC_SYSTEM, NCS_SE_MGM_PCH_TAME, 0);
             }
         }
     } else {
@@ -1804,9 +1805,9 @@ void dScMgPachinko_c::BobOmb_StateAim(int i) {
             }
             *(s16 *)(c + SHOT_OFF(timer) + off) = 0;
             if (dist >= 0x40)
-                Sound::PlayBank2_2D(0x17e);
+                Sound::PlayBank2_2D(NCS_SE_MGM_PCH_BALL2);
             else
-                Sound::PlayBank2_2D(0x17d);
+                Sound::PlayBank2_2D(NCS_SE_MGM_PCH_BALL1);
         } else {
             *(s32 *)(c + SHOT_OFF(x) + off) = 0x80000;
             *(s32 *)(c + SHOT_OFF(y) + off) = 0x28000;
@@ -1907,7 +1908,7 @@ void dScMgPachinko_c::UpdateNextBall() {
             mShot[i].dist = 4;
             mAimShot = i + 1;
             if (mBallsServed != 0) {
-                Sound::PlayBank2_2D(0x18d);
+                Sound::PlayBank2_2D(NCS_SE_MGM_BOMB_LOAD_BALL);
                 return;
             }
             mBallsServed++;

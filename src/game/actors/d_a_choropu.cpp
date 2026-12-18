@@ -48,6 +48,7 @@ enum daChoropu_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* daChoropu_c's state table: one pointer-to-member per state, indexed by
  * the state number at +0x17c. */
@@ -230,7 +231,7 @@ void daChoropu_c::UpdateThrowRock() {
         a->mSpeed.x = 0;
         a->mSpeed.y = (d << 2) / 100 + 0x4000;
         a->mSpeed.z = 0;
-        PlayBank3SoundAt(0xd2, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_THROW_S, &mCamSpacePos);
     }
 
     if (mAnmModel.Finished() == 0)
@@ -367,7 +368,7 @@ void daChoropu_c::UpdateHidden() {
             mPrevAngle.y = mAngle.y;
             *a = *a & ~daChoropu_CC_DISABLED;
             *b = *b | daChoropu_FLAG_EMERGED;
-            PlayBank3SoundAt(0x116, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_CHO_APPEAR, &mCamSpacePos);
         }
         return;
     }
@@ -441,7 +442,7 @@ void daChoropu_c::KnockUnderground() {
         *pb0 &= ~daChoropu_FLAG_EMERGED;
     }
 
-    PlayBank3SoundAt(0xd5, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_CHO_DOWN, &mCamSpacePos);
 
     v1.x = mPos.x;
     {
@@ -539,7 +540,7 @@ void daChoropu_c::HandleCollision() {
     }
 
     if ((mdCcAc_c.hitFlags & daChoropu_HIT_MEGA) != 0) {
-        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
         p->IncMegaKillCount();
         KnockUnderground();
         return;

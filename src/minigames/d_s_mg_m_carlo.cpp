@@ -28,6 +28,7 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "Vector2.h"
+#include "sound_data.h"
 extern "C" void FreeGfxSlotsById(int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" s32 GetGameLanguage(void);
@@ -559,19 +560,19 @@ void dMgMCarloCardObj_c::Update(int slot) {
         if (sMCarloFirstPick == 0) {
             sMCarloFirstPick = this;
             mState = CARD_SELECTED;
-            Sound::PlayBank2_2D(0x153);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_TOUCH);
             return;
         }
         if (IsPairWith(sMCarloFirstPick) != 0) {
             sMCarloSecondPick = this;
             sMCarloBoardDelay[0] = 32;
             mState = CARD_SELECTED;
-            Sound::PlayBank2_2D(0x154);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_SOROU);
             if (sMgCoinsBetPlaced == 0)
                 sMgCoinsBetPlaced = 1;
             return;
         }
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         {
             dMgMCarloCardObj_c *first = sMCarloFirstPick;
             first->mState = CARD_IDLE;
@@ -587,7 +588,7 @@ void dMgMCarloCardObj_c::Update(int slot) {
             return;
         if (sMCarloSecondPick != 0)
             return;
-        Sound::PlayBank2_2D(0x155);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_CANCEL);
         sMCarloFirstPick = 0;
         return;
 

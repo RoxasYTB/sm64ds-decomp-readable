@@ -39,6 +39,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "SharedFilePtr.h"
+#include "sound_data.h"
 
 typedef void (dPathLiftActor_c::*PathLiftStateFn)();
 
@@ -445,7 +446,7 @@ void dPathLiftActor_c::AfterClsn(int)
         mState == 0 &&
         DecIfAbove0_Byte(&mTriggerDelay) == 0) {
         if (IsActorID(this, 0x1f))
-            PlayBank3SoundAtPosition(0x6f, &mCamSpacePos);
+            PlayBank3SoundAtPosition(NCS_SE_SCT_PATHLIFT_START, &mCamSpacePos);
         SetState(1);
     }
     mAfterClsnRan = 1;

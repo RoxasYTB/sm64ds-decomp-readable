@@ -117,7 +117,7 @@
       "address_point_bias": "0x8"
     },
     {
-      "symbol": "data_ov032_02113a24",
+      "symbol": "sTdWaterZeroData",
       "address": "0x02113a24",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
@@ -154,7 +154,7 @@
       "evidence": "compiler-local destructor-registration node for gTdObjWaterModelFile"
     },
     {
-      "symbol": "data_ov032_02113b1c",
+      "symbol": "sTdWaterBssTail",
       "address": "0x02113b1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",

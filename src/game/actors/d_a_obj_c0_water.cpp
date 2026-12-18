@@ -133,5 +133,5 @@ ModelFile gC0WaterModelFile(ASSET_C0_WATER_BMD);
 ClsnFile gC0WaterCollisionFile(ASSET_C0_WATER_KCL);
 
 extern "C" {
-u32 data_ov012_021124f0[4];
+u32 sC0WaterBssTail[4];
 }

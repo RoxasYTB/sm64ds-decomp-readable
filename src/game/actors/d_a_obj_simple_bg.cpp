@@ -55,6 +55,7 @@ enum daObjSimpleBg_c_AssetId {
 #include "decl_common.h"
 #include "daObjSimpleBg_c.h"
 #include "SharedFilePtr.h"
+#include "Sublevel.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSimpleBg_c_ActorId {
@@ -194,7 +195,7 @@ int daObjSimpleBg_c::InitResources() {
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleBgAssets[idx].clps);
     }
 
-    if (IsBkTower(this) && gCurrentSublevel == 7) {
+    if (IsBkTower(this) && gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             if (mPos.y >= 0xdac000)
                 return 0;

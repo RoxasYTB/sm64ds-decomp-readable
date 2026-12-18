@@ -83,7 +83,7 @@ extern int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
 extern ModelFile gYoshiEggModelFile;
 extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const sEggModelFiles[2];
-extern int Math_Function_0203b14c(void *ptr, int target, int rate, int limit, int step);
+extern int ApproachAsymptoticMinStep(void *ptr, int target, int rate, int limit, int step);
 }
 
 /* One native destructor definition emits both ROM variants. D1 is one vtable
@@ -570,7 +570,7 @@ void daYegg_c::EnterSeek() {
  *    the goal Y angle becomes the direction from the daPly_c's previous to its
  *    current position when those are at least 0x5000 (5 units) apart
  *    horizontally;
- *  - eases mPos toward the hold target (Math_Function_0203b14c: a third of
+ *  - eases mPos toward the hold target (ApproachAsymptoticMinStep: a third of
  *    the remaining distance per call, at most 1000 units) and each eased
  *    angle toward its goal (ApproachAngle: an eighth of the remaining angle,
  *    at most 0x4000 a call, at least 0x100), then copies the eased Y angle
@@ -656,9 +656,9 @@ void daYegg_c::ExecuteFollowPlayer() {
     {
         /* 0x1000 / 0x3000 as fx32: a third. */
         int fd = FX_Div(0x1000, 0x3000);
-        Math_Function_0203b14c(&mPos.x, mHoldTarget.x, fd, 0x3e8000, 4);
-        Math_Function_0203b14c(&mPos.y, mHoldTarget.y, fd, 0x3e8000, 4);
-        Math_Function_0203b14c(&mPos.z, mHoldTarget.z, fd, 0x3e8000, 4);
+        ApproachAsymptoticMinStep(&mPos.x, mHoldTarget.x, fd, 0x3e8000, 4);
+        ApproachAsymptoticMinStep(&mPos.y, mHoldTarget.y, fd, 0x3e8000, 4);
+        ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, 0x3e8000, 4);
     }
 
     ApproachAngle(&mEasedAngleX, mGoalAngleX, 8, 0x4000, 0x100);

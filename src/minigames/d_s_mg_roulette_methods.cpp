@@ -44,6 +44,7 @@ enum dScMgRoulette_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 /* The scene's profile. Its factory follows this unit's .text in the ROM and
    is kept in d_s_mg_roulette.cpp, but the profile itself sits in this unit's
@@ -310,7 +311,7 @@ s32 dScMgRoulette_c::Behavior() {
                     mDealIndex += 1;
                     mPhaseTimer = 8;
                     Mg_LoseCredits(1);
-                    Sound::PlayBank2_2D(0x14d);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
                 } else {
                     for (int i = 0; i < mRacerCount; i++)
                         mRacers[i].state = 1;
@@ -318,7 +319,7 @@ s32 dScMgRoulette_c::Behavior() {
                     mDealer.PlayIdle();
                     mPhase += 1;
                     mDealIndex = 0;
-                    Sound::PlayBank2_2D(0x15b);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_APP);
                 }
             }
         }
@@ -326,7 +327,7 @@ s32 dScMgRoulette_c::Behavior() {
     case 2: {
         int timer = mPhaseTimer;
         if (timer % 60 == 0 && timer > 0 && timer <= 180) {
-            Sound::PlayBank2_2D(0xa6);
+            Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
         }
         mPhaseTimer -= 1;
         if (mPhaseTimer == 0) {
@@ -349,14 +350,14 @@ s32 dScMgRoulette_c::Behavior() {
             mPhase += 1;
             mBoard.mBraking = 1;
             mPhaseTimer = 1;
-            Sound::PlayBank2_2D(0x15a);
+            Sound::PlayBank2_2D(NCS_SE_MGM_RL_BELL);
             {
                 int sounded = 0;
                 for (int j = 0; j < mRacerCount; j++) {
                     if (mRacers[j].tile == 0x25) {
                         RouletteRacer_Init(&mRacers[j]);
                         if (sounded == 0) {
-                            Sound::PlayBank2_2D(0x15c);
+                            Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DAPP);
                             sounded = 1;
                         }
                     } else {
@@ -774,9 +775,9 @@ void RouletteRacer_Update(RouletteRacer *racer) {
                     RouletteRacer_SetVelocityToward(racer, &sRouletteTiles[type], 0x100);
                 else
                     RouletteRacer_MoveToTile(racer, type);
-                Sound::PlayBank2_2D(0x15e);
+                Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DROP_OK);
             } else {
-                Sound::PlayBank2_2D(0x15f);
+                Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DROP_NG);
                 RouletteRacer_Release(racer);
             }
             sRouletteLandedRacer = 0;
@@ -809,7 +810,7 @@ int RouletteRacer_CheckLandingA(RouletteRacer *racer) {
     dx = (racer->pos.x >> 0xc) - gTouchInfo[idx].x;
     dy = (racer->pos.y >> 0xc) - gTouchInfo[idx].y;
     if ((((dx >= (-8)) && (dx < 8)) && (dy >= (-8))) && (dy < 8)) {
-        Sound::PlayBank2_2D(0x15d);
+        Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DRAG);
         sRouletteLandedRacer = (void *)racer;
         racer->state = 2;
         racer->grabX = dx << 0xc;
@@ -853,7 +854,7 @@ void RouletteRacer_CheckLandingB(RouletteRacer *racer) {
         return;
     if (Roulette_TileAt(touchX, touchY) == 0x25)
         return;
-    Sound::PlayBank2_2D(0x15d);
+    Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DRAG);
     sRouletteLandedRacer = (void *)racer;
     racer->state = 2;
     racer->grabX = dx << 12;
@@ -1136,14 +1137,14 @@ void RouletteBoard::StateSlow() {
             mSpinSpeed = -FX_MUL(mSpinSpeed, 0xf00);
             ApproachLinear(mSpinSpeed, 0xfffff667, 0x30);
             if (mRollSound != 0) {
-                Sound::PlayBank2_2D(0x159);
+                Sound::PlayBank2_2D(NCS_SE_MGM_RL_STOP);
                 mRollSound = 0;
             }
         } else if (diff > 0x400 && (diff - mAngleStep) <= 0x400) {
             mOrbitAngle = (stops.v[idx] + 0x400) - mSlowBias;
             mSpinSpeed = -FX_MUL(mSpinSpeed, 0xe00);
             if (mRollSound != 0) {
-                Sound::PlayBank2_2D(0x159);
+                Sound::PlayBank2_2D(NCS_SE_MGM_RL_STOP);
                 mRollSound = 0;
             }
         } else {
@@ -1186,9 +1187,9 @@ void RouletteBoard_Update(RouletteBoard *c) {
         if (s == 0)
             return;
         if (s == 2)
-            c->mRollSoundHandle = Sound_PlayIfNotActive(c->mRollSoundHandle, 2, 0x158, 0);
+            c->mRollSoundHandle = Sound_PlayIfNotActive(c->mRollSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_RL_ROLL_LOW, 0);
         else
-            c->mRollSoundHandle = Sound_PlayIfNotActive(c->mRollSoundHandle, 2, 0x157, 0);
+            c->mRollSoundHandle = Sound_PlayIfNotActive(c->mRollSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_RL_ROLL, 0);
     }
 }
 
@@ -1284,7 +1285,7 @@ int RouletteResults_Tick(void) {
             idx = sRouletteResultIndex;
         }
         if (idx < 4) {
-            Sound_PlayBank2_2D(0x26);
+            Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
         }
     }
     return sRouletteResultIndex >= 4;

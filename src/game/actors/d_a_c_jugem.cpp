@@ -144,6 +144,8 @@ extern daC_Jugem_c::StateFn sStateIntroInitPmf;
 extern daC_Jugem_c::StateFn sStateIntroMainPmf;
 }
 #include "Message.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 #pragma defer_codegen off
 
@@ -543,7 +545,7 @@ int daC_Jugem_c::StateTalkMain()
     case 2:
         if (gMsgState == 7)
             break;
-        Sound_PlayBank2_2D(0x24);
+        Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;
@@ -665,7 +667,7 @@ int daC_Jugem_c::StateHoverMain()
     plpos.x = src->x;
     plpos.y = src->y;
     plpos.z = src->z;
-    if (gCurrentSublevel == 0x2f) {
+    if (gCurrentSublevel == SUBLEVEL_EX_LUIGI) {
         mPos.x = 0;
     } else {
         mPos.x = 0x1086000;
@@ -683,7 +685,7 @@ int daC_Jugem_c::StateHoverMain()
     Matrix4x3_FromRotationY(&gScratchMtx, ::Vec3_HorzAngle(&plpos, &mPos));
     MTX_MultVec43(&in, &gScratchMtx, &out);
     mPos.x += out.x;
-    if (gCurrentSublevel == 0x2f) {
+    if (gCurrentSublevel == SUBLEVEL_EX_LUIGI) {
         if (mPos.x > 0x79e000) {
             mPos.x = 0x79e000;
         }

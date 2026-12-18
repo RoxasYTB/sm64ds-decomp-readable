@@ -23,7 +23,7 @@
  *   plain definition below; gOV039ObjKumoModelFile is the model handle the
  *   compiler constructs at load (file ID 1141), so it is a ModelFile
  *   object, not an extern array.
- *   data_ov039_021118f8 pads the .bss claim to the section end; see the
+ *   sKumoBssTail pads the .bss claim to the section end; see the
  *   definition below for the measurement.
  */
 
@@ -130,4 +130,4 @@ ModelFile gOV039ObjKumoModelFile(ASSET_OBJ_KUMO_BMD);
  * the emissions do not tile, so the retail TU necessarily emitted these 8
  * bytes from an anonymous global of its own. This word pair reproduces
  * that layout and nothing else. */
-int data_ov039_021118f8[2];
+int sKumoBssTail[2];

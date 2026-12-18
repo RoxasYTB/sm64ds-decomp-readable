@@ -173,7 +173,7 @@ g_profile_ENTRY_OBJECT kind:data(any) addr:0x0211c610
 @1029 kind:data(any) addr:0x0211c638
 @1034 kind:data(any) addr:0x0211c640
 _ZTS9dEntObj_c kind:data(any) addr:0x0211c648
-data_ov075_0211c654 kind:data(any) addr:0x0211c654
+sEntryMeshPos kind:data(any) addr:0x0211c654
 sEntObjCameraUp kind:data(any) addr:0x0211c660
 _ZTI9dEntObj_c kind:data(any) addr:0x0211c66c
 sWaitAnimsByPlayer kind:data(any) addr:0x0211c678
@@ -181,10 +181,10 @@ sLosePoseAnims kind:data(any) addr:0x0211c688
 _ZTV9dEntObj_c kind:data(any) addr:0x0211c6a0
 sScoreRowStartX kind:data(any) addr:0x0211c6e8
 sVsCourseSublevels kind:data(any) addr:0x0211c6ec
-data_ov075_0211c6f0 kind:data(any) addr:0x0211c6f0
+sChoiceIcon3Sprite kind:data(any) addr:0x0211c6f0
 sEnterSoloConfirmStep kind:data(any) addr:0x0211c6f8
 sEnterStepFadeOutStep kind:data(any) addr:0x0211c700
-data_ov075_0211c708 kind:data(any) addr:0x0211c708
+sChoiceIcon2Sprite kind:data(any) addr:0x0211c708
 data_ov075_0211c710 kind:data(any) addr:0x0211c710
 sRenderWaitingTextStep kind:data(any) addr:0x0211c718
 sLeftArrowSprite kind:data(any) addr:0x0211c720
@@ -198,7 +198,7 @@ sEnterControlSettingsStep kind:data(any) addr:0x0211c758
 sUpdatePlayerSyncStep kind:data(any) addr:0x0211c760
 sEnterCourseSelectStep kind:data(any) addr:0x0211c768
 sUpdateRematchPromptStep kind:data(any) addr:0x0211c770
-data_ov075_0211c778 kind:data(any) addr:0x0211c778
+sChoiceIcon1Sprite kind:data(any) addr:0x0211c778
 sRenderWaitingTextStep2 kind:data(any) addr:0x0211c780
 g_profile_RESULT kind:data(any) addr:0x0211c788 ambiguous
 sSelectionCursorSprite kind:data(any) addr:0x0211c790
@@ -207,7 +207,7 @@ sRenderControlSettingsStep kind:data(any) addr:0x0211c7a0
 sEnterQuitConfirmStep kind:data(any) addr:0x0211c7a8
 sEnterSoloStartStep kind:data(any) addr:0x0211c7b0
 sArmLinkHandshakeStep kind:data(any) addr:0x0211c7b8
-data_ov075_0211c7c0 kind:data(any) addr:0x0211c7c0
+sScoreStarIconSprite kind:data(any) addr:0x0211c7c0
 sUpdateQuitConfirmStep kind:data(any) addr:0x0211c7c8
 data_ov075_0211c7d0 kind:data(any) addr:0x0211c7d0
 sUpdateSoloConfirmStep kind:data(any) addr:0x0211c7d8
@@ -229,11 +229,11 @@ sEnterRecruitStep kind:data(any) addr:0x0211c850
 sEnterRematchSyncStep kind:data(any) addr:0x0211c858
 sRenderResultsStep kind:data(any) addr:0x0211c860
 sEnterSoundSettingsStep kind:data(any) addr:0x0211c868
-data_ov075_0211c870 kind:data(any) addr:0x0211c870
+sScoreCoinIconSprite kind:data(any) addr:0x0211c870
 sEnterPlayerSyncStep kind:data(any) addr:0x0211c878
 g_profile_ENTRY kind:data(any) addr:0x0211c880 ambiguous
 sRenderWinCountsStep2 kind:data(any) addr:0x0211c888
-data_ov075_0211c890 kind:data(any) addr:0x0211c890
+sChoiceIcon0Sprite kind:data(any) addr:0x0211c890
 sUpdateCourseSelectStep kind:data(any) addr:0x0211c898
 sEnterQuitMessageStep kind:data(any) addr:0x0211c8a0
 sEnterMatchLoadingStep kind:data(any) addr:0x0211c8a8
@@ -247,7 +247,7 @@ _ZTIN10dScEntry_c6icon_cE kind:data(any) addr:0x0211c8e0
 _ZTIN10dScEntry_c15graphCallback_cE kind:data(any) addr:0x0211c8ec
 _ZTI10dScEntry_c kind:data(any) addr:0x0211c8f8
 _ZTS10dScEntry_c kind:data(any) addr:0x0211c904
-data_ov075_0211c914 kind:data(any) addr:0x0211c914
+sEntryAnimSprites kind:data(any) addr:0x0211c914
 data_ov075_0211c924 kind:data(any) addr:0x0211c924
 data_ov075_0211c934 kind:data(any) addr:0x0211c934
 _ZTVN10dScEntry_c6icon_cE kind:data(any) addr:0x0211c94c
@@ -270,7 +270,7 @@ sWinnerOamAnim2 kind:data(any) addr:0x0211ca74
 data_ov075_0211ca7c kind:data(any) addr:0x0211ca7c
 data_ov075_0211ca94 kind:data(any) addr:0x0211ca94
 data_ov075_0211caac kind:data(any) addr:0x0211caac
-data_ov075_0211cac4 kind:data(any) addr:0x0211cac4
+sCharacterIconSpriteSets kind:data(any) addr:0x0211cac4
 data_ov075_0211cae4 kind:data(any) addr:0x0211cae4
 data_ov075_0211cb04 kind:data(any) addr:0x0211cb04
 data_ov075_0211cb24 kind:data(any) addr:0x0211cb24
@@ -315,11 +315,11 @@ data_ov075_0211cfe8 kind:data(any) addr:0x0211cfe8 ambiguous
 data_ov075_0211d004 kind:data(any) addr:0x0211d004 ambiguous
 sWinTextSpritesFr kind:data(any) addr:0x0211d014
 sLoseTextSpritesFr kind:data(any) addr:0x0211d04c
-data_ov075_0211d084 kind:data(any) addr:0x0211d084
+sCharacterIconStartSprites kind:data(any) addr:0x0211d084
 sWinTextSpritesDe kind:data(any) addr:0x0211d0c4
 data_ov075_0211d0c8 kind:data(any) addr:0x0211d0c8 ambiguous
 sLoseTextSpritesDe kind:data(any) addr:0x0211d104
-data_ov075_0211d144 kind:data(any) addr:0x0211d144
+sChoiceIconAltSprites kind:data(any) addr:0x0211d144
 data_ov075_0211d18c kind:data(any) addr:0x0211d18c
 data_ov075_0211d1ac kind:data(any) addr:0x0211d1ac ambiguous
 data_ov075_0211d1c8 kind:data(any) addr:0x0211d1c8 ambiguous
@@ -471,5 +471,5 @@ data_ov075_0211d97c kind:bss(size=0x0) addr:0x0211d97c
 EntryMeshTextureFile kind:bss addr:0x0211d980
 @962 kind:bss addr:0x0211d988
 EntryMeshHandlers kind:bss addr:0x0211d994
-data_ov075_0211d9ac kind:bss addr:0x0211d9ac
+sEntryEntryBssTail kind:bss addr:0x0211d9ac
 data_ov075_0211d9bc kind:bss addr:0x0211d9bc ambiguous

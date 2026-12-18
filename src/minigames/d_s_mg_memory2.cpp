@@ -34,6 +34,7 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "PlayerInput.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
+#include "sound_data.h"
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -318,13 +319,13 @@ void dScMgMemory2_c::JudgePair() {
         mCards[first].visible = 0;
         mCards[second].active = 0;
         mCards[second].visible = 0;
-        Sound_PlayBank2_2D(0x26);
-        Sound::PlayBank2_2D(0x13d);
+        Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_PAIR);
         mPairsFound += 1;
         mSelectedCount = 0;
     } else {
-        Sound_PlayBank2_2D(0xe);
-        Sound::PlayBank2_2D(0x13e);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_NOPAIR);
         mMisses += 1;
         MgCoins_StartLoseOneMore();
         if (mMisses < mMaxMisses) {
@@ -487,7 +488,7 @@ void dScMgMemory2_c::CardSelect(int cardIndex) {
     mSelectedCards[mSelectedCount] = cardIndex;
     mSelectedCount++;
     mCards[cardIndex].state = CARD_FLIP_UP;
-    PlayBank2AtScreenX(0x143, mCards[cardIndex].x);
+    PlayBank2AtScreenX(NCS_SE_MGM_C_TURN, mCards[cardIndex].x);
 
     if (mInputSeen != 0)
         return;
@@ -551,7 +552,7 @@ void dScMgMemory2_c::ResultFinish() {
         return;
     }
 
-    Sound_PlayBank2_2D(0x62);
+    Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
 
     if (mCredits == 0) {
         for (int row = 0; row < sMemory2ResultRowsPerDifficulty[mDifficulty]; row++) {
@@ -594,9 +595,9 @@ void dScMgMemory2_c::ResultTurnCards() {
             }
         }
         if (cardsToReveal <= 2) {
-            Sound::PlayBank2_2D(0x145);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
         } else {
-            Sound::PlayBank2_2D(0x146);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
         }
     }
     mSubstate = RESULT_FINISH;
@@ -774,11 +775,11 @@ void dScMgMemory2_c::RoundShowCards() {
     }
 
     if (shown == 1)
-        Sound::PlayBank2_2D(0x148);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_LS);
     else if (shown == 2)
-        Sound::PlayBank2_2D(0x145);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
     else if (shown >= 3)
-        Sound::PlayBank2_2D(0x146);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
     if (queued != 0)
         return;
     mSubstate = ROUND_HIDE_CARDS;

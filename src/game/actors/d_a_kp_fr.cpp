@@ -39,6 +39,7 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 
 #include "decl_common.h"
 #include "dBgCh_Actr.h"
+#include "sound_data.h"
 
 int daKpFr_c::InitResources()
 {
@@ -214,7 +215,7 @@ void daKpFr_c::BurnTouchedPlayer(){
 
 void daKpFr_c::PutOut()
 {
-    PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
     SmallPoofDust();
     MarkForDestruction();
 }

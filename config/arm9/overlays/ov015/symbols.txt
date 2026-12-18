@@ -296,4 +296,4 @@ gBkDownBCollisionFile kind:bss addr:0x02114ad4
 gBkDownBModelFile kind:bss addr:0x02114adc
 @626 kind:bss addr:0x02114ae4
 @173 kind:bss addr:0x02114af0
-data_ov015_02114afc kind:bss addr:0x02114afc
+sBkFallBlockBssTail kind:bss addr:0x02114afc

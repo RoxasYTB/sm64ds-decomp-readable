@@ -17,11 +17,12 @@
  * Then the fireball flips its facing half a turn, stops its horizontal
  * motion and launches upward (mSpeed.y 0x1e000, mVertAccel -0x4000). Each burst
  * plays sound 0x166 through PlayBank3SoundAtPosition, which tail-calls
- * Sound::Play(3, id, pos).
+ * Sound::Play(NCS_SEQARC_SCENE, id, pos).
  */
 #pragma defer_codegen off
 
 #include "daPropeller_Heyho_Fire_c.h"
+#include "sound_data.h"
 #include "types.h"
 #include "common.h"
 #include "SharedFilePtr.h"
@@ -80,7 +81,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
            zeroing them stops the horizontal motion; the vertical speed
            becomes 0x1e000 up with -0x4000 acceleration. */
         mDeflected = 1;
-        Sound::Play(0, 0xa5, mCamSpacePos);
+        Sound::Play(NCS_SEQARC_PLAYER, 0xa5, mCamSpacePos);
         mPrevAngle.y -= 0x8000;
         mSpeed.x = 0;
         mSpeed.y = 0x1e000;
@@ -90,7 +91,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
     }
     flags = mdCcAc_c.hitFlags;
     SmallPoofDust();
-    PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+    PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
     MarkForDestruction();
     if ((flags & 0x10) != 0) {
         return;
@@ -106,7 +107,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
 int daPropeller_Heyho_Fire_c::State0() {
     if (mStateTimer == 0 || mWithMeshClsn.IsOnGround() || mWithMeshClsn.IsOnWall()) {
         SmallPoofDust();
-        PlayBank3SoundAtPosition(0x166, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
         return 1;
     }

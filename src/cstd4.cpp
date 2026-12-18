@@ -440,10 +440,10 @@ u32 wcstombs(char *dst, u16 *src, u32 max)
 
 #pragma push
 #pragma defer_codegen off
-extern void *data_0209a438[];
+extern void *_current_locale[];
 
 int wctomb(char *s, unsigned short wchar) {
-    void **p = (void **)data_0209a438[2];
+    void **p = (void **)_current_locale[2];
     return ((int (*)(char *, unsigned short))p[1])(s, wchar);
 }
 #pragma pop
@@ -573,8 +573,8 @@ extern char *double2hex(double x, char *buff_end, print_format format);
 extern char *longlong2str(long long num, char *buff_end, print_format format);
 extern char *long2str(long num, char *buff_end, print_format format);
 
-extern unsigned short data_0209a5e4[];
-extern char data_0209a5e8[];
+extern unsigned short sPrintfNullWideString[];
+extern char sPrintfNullString[];
 
 #pragma push
 #pragma defer_codegen off
@@ -808,7 +808,7 @@ int __pformatter(int (*WriteProc)(void *, const char *, size_t), void *WriteProc
             if (format.argument_options == wchar_argument) {
                 unsigned short *ws = va_arg(arg, unsigned short *);
                 if (ws == 0)
-                    ws = data_0209a5e4;
+                    ws = sPrintfNullWideString;
                 if ((int)wcstombs(conv_buff, ws, MAX_BUFF) < 0)
                     goto invalid_conversion;
                 buff_ptr = (unsigned char *)conv_buff;
@@ -816,7 +816,7 @@ int __pformatter(int (*WriteProc)(void *, const char *, size_t), void *WriteProc
                 buff_ptr = va_arg(arg, unsigned char *);
             }
             if (buff_ptr == 0)
-                buff_ptr = (unsigned char *)data_0209a5e8;
+                buff_ptr = (unsigned char *)sPrintfNullString;
             if (format.alternate_form) {
                 n = *buff_ptr++;
                 if (format.precision_specified && n > format.precision)

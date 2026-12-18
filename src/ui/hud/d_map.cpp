@@ -44,6 +44,7 @@
 #include "nitro/hw/registers.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
+#include "Sublevel.h"
 
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56. With it off, .text is
@@ -161,7 +162,7 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
 
     if (SublevelToLevel(gCurrentSublevel) != 0x1d)
         return;
-    if (gCurrentSublevel != 5)
+    if (gCurrentSublevel != SUBLEVEL_CASTLE_2F)
         return;
     if (gCurrentMinimapID != 2)
         return;
@@ -596,10 +597,10 @@ s32 dMap_c::Behavior() {
     }
 
     if (cam != 0) {
-        if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != 1 &&
-             gCurrentSublevel != 0x33 && gCurrentSublevel != 3) ||
+        if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+             gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
             SublevelToLevel(gCurrentSublevel) == 4 ||
-            (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == 0x2e) ||
+            (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
             (IsGameMode(0) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
              this->mInIntroCutscene == 0)) {
             this->mAngle = 0;
@@ -669,8 +670,8 @@ s32 dMap_c::Behavior() {
             /* The small clamp box. Unlike the other three copies of this level test, the ROM
              * branches on `!= 1` here, so the 0x1d arm passes for every sublevel. */
             if ((SublevelToLevel(gCurrentSublevel) == 0x1d &&
-                 (gCurrentSublevel != 1 || (gCurrentSublevel != 0x33 && gCurrentSublevel != 3))) ||
-                (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == 0x2e)) {
+                 (gCurrentSublevel != SUBLEVEL_MAIN_CASTLE || (gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN))) ||
+                (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP)) {
                 if (this->mPlayerIconX[p] < 0x60) {
                     miniPos.x = 0x60000;
                 } else if (this->mPlayerIconX[p] > 0xa0) {
@@ -786,10 +787,10 @@ s32 dMap_c::Behavior() {
         s32 id = GetMinimapID(focus, gCurrentMinimapID);
         if (id != gCurrentMinimapID && id < 0x10) {
             if (id >= 0) {
-                if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != 1 &&
-                     gCurrentSublevel != 0x33 && gCurrentSublevel != 3) ||
+                if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+                     gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
                     SublevelToLevel(gCurrentSublevel) == 4 ||
-                    (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == 0x2e) ||
+                    (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
                     SublevelToLevel(gCurrentSublevel) == -1)
                     REG_DB_BG3CNT = ((0x1f - id) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x4010);
                 else
@@ -882,10 +883,10 @@ int dMap_c::InitResources() {
     gCurrentMinimapID = GetMinimapID(gPlayers[gLocalPlayerId], -1);
 
     if (gCurrentMinimapID >= 0) {
-        if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != 1 &&
-             gCurrentSublevel != 0x33 && gCurrentSublevel != 3) ||
+        if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+             gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
             SublevelToLevel(gCurrentSublevel) == 4 ||
-            (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == 0x2e) ||
+            (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
             SublevelToLevel(gCurrentSublevel) == -1) {
             REG_DB_BG3CNT = (((0x1f - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x4010));
             mMapWidth = 256;
@@ -895,8 +896,8 @@ int dMap_c::InitResources() {
                 mMapOrigin.x = 0x258000;
                 mMapOrigin.y = 0;
                 mMapOrigin.z = 0x64000;
-            } else if (SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != 1 &&
-                       gCurrentSublevel != 0x33 && gCurrentSublevel != 3) {
+            } else if (SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+                       gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) {
                 mMapOrigin.x = -0x2bc000;
                 mMapOrigin.y = 0;
                 mMapOrigin.z = -0x2bc000;

@@ -1,0 +1,145 @@
+module	addr	old	new	evidence
+main	0x02086ff4	data_02086ff4	sCameraModeWaterSurface	sCameraModes[1]: WaterSurfaceState_Init SetMode(1); UpdateDefaultCamera keeps its goal above gWaterHeight
+main	0x0208706c	data_0208706c	sCameraModeFloat	sCameraModes[4]: FloatState_Init SetMode(4)
+main	0x02087094	data_02087094	sCameraModeClimbLow	sCameraModes[5]: SetClimbLowState SetMode(5)
+main	0x020870e4	data_020870e4	sCameraModeClimb	sCameraModes[7]: ClimbState_Init SetMode(7)
+main	0x0208710c	data_0208710c	sCameraModeHeadstand	sCameraModes[8]: SetHeadstandState SetMode(8)
+main	0x02087184	data_02087184	sCameraModeForArea6	sCameraModes[11]: ChooseModeForAreaType picks it for CLPS camera behaviour 6
+main	0x020871ac	data_020871ac	sCameraModeRadial	sCameraModes[12]: ChooseAreaMode, view object type 0; UpdateRadialCamera orbits the view object
+main	0x020871d4	data_020871d4	sCameraModeRadialFar	sCameraModes[13]: ChooseAreaMode, view object type 1; UpdateRadialCamera, farther posDist than sCameraModeRadial
+main	0x020871fc	data_020871fc	sCameraModeForAreaA	sCameraModes[14]: ChooseModeForAreaType picks it for CLPS camera behaviour 0xa
+main	0x02087224	data_02087224	sCameraModeForAreaB	sCameraModes[15]: ChooseModeForAreaType picks it for CLPS camera behaviour 0xb
+main	0x0208724c	data_0208724c	sCameraModeSlide	sCameraModes[16]: SlideState_Init SetMode(0x10)
+main	0x02087274	data_02087274	sCameraModeFrameTarget	sCameraModes[17]: ChooseModeForAreaType, behaviour 7 with an actor or view point to frame
+main	0x02087314	data_02087314	sCameraModeForArea2	sCameraModes[21]: ChooseModeForAreaType picks it for CLPS camera behaviour 2
+main	0x0208738c	data_0208738c	sCameraModeInsideCannon	sCameraModes[24]: InsideCannonState_Init SetMode(0x18); Render draws the cannon reticle in it
+main	0x020914e0	data_020914e0	sBootBgPalette	dScBoot_c::InitResources loads it into both screens' BG palette
+main	0x02091570	data_02091570	sBootSubBgScreen	dScBoot_c::InitResources decompresses it into the sub BG2 screen
+main	0x020916d8	data_020916d8	sBootMainBgScreen	dScBoot_c::InitResources decompresses it into the main BG0 screen
+main	0x020918c4	data_020918c4	sBootBgChars	dScBoot_c::InitResources decompresses it into the main BG0 and sub BG2 characters
+main	0x0209277c	data_0209277c	gSessionUnusedFlag	written once (Session_EndOnError clears it), never read
+main	0x020927c4	data_020927c4	sConnectionErrorScreens	the connection error screen map per language (Session.cpp)
+main	0x020927d8	data_020927d8	sConnectionLostScreens	the error screen map per language when gSessionDisconnectBits & 0x30
+main	0x02099f80	data_02099f80	sBcaTrackKeyStride	{1, 2, 4}: frames per key for BCA_InterpolateTrack's shift
+main	0x02099f84	data_02099f84	sBcaAngleKeyStride	{1, 2, 4}: frames per key for BCA_InterpolateAngle's shift
+main	0x0209a438	data_0209a438	_current_locale	MSL: wctomb calls its ctype component's encoder
+main	0x0209a5e4	data_0209a5e4	sPrintfNullWideString	MSL __pformatter: %ls of a null pointer prints this empty wide string
+main	0x0209a5e8	data_0209a5e8	sPrintfNullString	MSL __pformatter: %s of a null pointer prints this empty string
+main	0x0209b48c	data_0209b48c	sTeresaHouseAmbience	ComputeMusicTrackMode: the NCS_SE_SCL_TELESA handle outside Big Boo's Haunt
+main	0x0209ba84	data_0209ba84	gSoundAndSaveBss	one host for the sound mixer state, the save block and the save tables (interior labels in symbols.txt)
+main	0x0208ee40	data_0208ee40	gOptionsHiddenSetting	the pause options page copies it to sSelectedHiddenSetting on open and back on OK; no control changes it
+main	0x0209f1fc	data_0209f1fc	sSelectedHiddenSetting	the options page's copy of gOptionsHiddenSetting
+main	0x0209f230	data_0209f230	sPauseUnusedFlag	written once (PS_Init clears it), never read
+main	0x0209f23c	data_0209f23c	sOptionsRepaintTimer	PS_Update counts it down and repaints the options page at 0; nothing sets it
+main	0x0209f28c	data_0209f28c	gCameraZoomUnusedFlag	written once (daPly_c::St_CameraZoom_Init clears it), never read
+main	0x0209f3c8	data_0209f3c8	sStageGraphCallbackMatrix	the matrix inside sStageGraphCallback UpdateMinimap's copy points at (a dsd label)
+main	0x0209fc60	data_0209fc60	sSessionUnusedWord	written once (Session start clears it), never read
+main	0x020a0db4	data_020a0db4	gUnusedGlobalTimer	ResetGlobalTimers clears it with gGlobalTimer; nothing reads it
+main	0x020a0ec8	data_020a0ec8	gVector2Zero	the one Vector2 the TU defines, (0, 0), built by __sinit_Vector2.cpp
+main	0x020a0f48	data_020a0f48	gLinkUnusedBuffer	Link_AllocateBuffers allocates 0x20 bytes into it; nothing reads it
+main	0x020a0f6c	data_020a0f6c	gDownloadPlayUnusedStep	cleared when every child is bootable; nothing reads it
+main	0x020a0f78	data_020a0f78	gDownloadPlayAllBootable	set when every child is bootable; nothing reads it
+main	0x020a0f88	data_020a0f88	gWfsUnusedFlag	WFS init clears it; nothing reads it
+main	0x020a4bf0	data_020a4bf0	gSeqPlayerUnusedSlot	Sound2_Init only initialises its handle
+main	0x020a4c08	data_020a4c08	gSeqPlayerUnusedSlots	Sound2_Init only initialises their handles
+main	0x020a642c	data_020a642c	OSi_TimerReserved	NitroSDK: the reserved-timer mask OSi_SetTimerReserved sets
+ov002	0x0210c3b0	data_ov002_0210c3b0	sCannonReticleSprite	dCamera_c::Render draws it at the screen centre in sCameraModeInsideCannon
+ov002	0x02110af4	data_ov002_02110af4	sEndlessStairsFogAngle	daMugenBGM_c::InitResources stores its yaw here with the fog area
+ov006	0x021346bc	data_ov006_021346bc	sMgButtonFrameSprites	drawn over each minigame menu button and banner (DrawMenu, MgBanner::DrawPlain/DrawPressed)
+ov006	0x0213abe0	data_ov006_0213abe0	sFlowerPetalSprite	the petal's sprite template (dScMgFlower_c)
+ov006	0x021402fc	data_ov006_021402fc	sHeyhoSpawnOwner	Heyho_SpawnAll stores its first argument; nothing reads it
+ov006	0x02141770	data_ov006_02141770	sCardUnusedFlag	cleared with the card select flags; nothing reads it
+ov006	0x021421b4	data_ov006_021421b4	sJump2PopupDigitBase	Jump2Popup::DrawNumber passes it to Mg_DrawBigNumber as the digit sprite base (always 0)
+ov007	0x020d7c98	data_ov007_020d7c98	gMeshMaterialTextureIds	MeshScene: the menu texture each of the two mesh materials binds
+ov009	0x02113c1c	data_ov009_02113c1c	sMcFlagZeroData	section filler: four zero bytes the TU emits, no reader
+ov009	0x02113ed8	data_ov009_02113ed8	sMcFlagBssTail	the tail of the TU's .bss run, no reader
+ov010	0x02112ce4	data_ov010_02112ce4	sC1PeachZeroData	section filler: zero words the TU emits, no reader
+ov010	0x02112d78	data_ov010_02112d78	sC1PeachBssTail	the tail of the TU's .bss run, no reader
+ov012	0x021124f0	data_ov012_021124f0	sC0WaterBssTail	the tail of the TU's .bss run, no reader
+ov013	0x021122bc	data_ov013_021122bc	sClockBssTail	the tail of the TU's .bss run, no reader
+ov015	0x02114afc	data_ov015_02114afc	sBkFallBlockBssTail	the tail of the TU's .bss run, no reader
+ov016	0x021148fc	data_ov016_021148fc	sMorayZeroData	twelve zero bytes between the profile and the bend table
+ov016	0x02114e94	data_ov016_02114e94	sSlideBoxBssTail	the tail of the TU's .bss run, no reader
+ov018	0x02112c04	data_ov018_02112c04	sPgMthrTexPatFiles	daPgMthr_c::InitResources loads and prepares each BTP
+ov018	0x02112c0c	data_ov018_02112c0c	sPgMthrAnimFiles	daPgMthr_c::InitResources loads each animation
+ov020	0x02114a90	data_ov020_02114a90	sChairZeroData	section filler: zero words the TU emits, no reader
+ov020	0x02114b04	data_ov020_02114b04	sChairBssTail	the tail of the TU's .bss run, no reader
+ov021	0x02114a8c	data_ov021_02114a8c	sCvShutterBssTail	the tail of the TU's .bss run, no reader
+ov022	0x021144f8	data_ov022_021144f8	sVolcanoCannonZeroData	section filler: zero words the TU emits, no reader
+ov026	0x02112dd0	data_ov026_02112dd0	sWhirlpoolMaterialName	"uzumaki", the first BTA material sWhirlpoolBtaMaterials animates
+ov026	0x02112de8	data_ov026_02112de8	sWhirlpool1MaterialName	"uzumaki1", the second BTA material
+ov029	0x0211434c	data_ov029_0211434c	sWcObj04BssTail	the tail of the TU's .bss run, no reader
+ov030	0x02114824	data_ov030_02114824	sMonkeyAnimFiles	daMky_c::InitResources loads each animation
+ov030	0x02115bc8	data_ov030_02115bc8	sMonkeyIdleAnimFiles	CycleIdleAnimation picks one by mAnimIdx
+ov032	0x02113a24	data_ov032_02113a24	sTdWaterZeroData	section filler: zero words the TU emits, no reader
+ov032	0x02113b1c	data_ov032_02113b1c	sTdWaterBssTail	the tail of the TU's .bss run, no reader
+ov034	0x021148dc	data_ov034_021148dc	sHanachanBssTail	the tail of the TU's .bss run, no reader
+ov036	0x021141d8	data_ov036_021141d8	sRcCarpetBssTail	the tail of the TU's .bss run, no reader
+ov039	0x021118f8	data_ov039_021118f8	sKumoBssTail	the tail of the TU's .bss run, no reader
+ov045	0x02113270	data_ov045_02113270	sKm2FallBlockBssTail	the tail of the TU's .bss run, no reader
+ov055	0x02111a90	data_ov055_02111a90	gMirrorLuigiUnusedFade	set full on reset, never read
+ov055	0x02111b60	data_ov055_02111b60	gMirrorLuigiUnusedWord	cleared on reset, never read
+ov056	0x02113428	data_ov056_02113428	sEwmIceBlockBssTail	the tail of the TU's .bss run, no reader
+ov060	0x0211b234	data_ov060_0211b234	sFRingBssTail	the tail of the TU's .bss run, no reader
+ov063	0x0211ec38	data_ov063_0211ec38	sThUnusedClpsBlock	a fifth CLPS block the trap table does not list
+ov063	0x0211efdc	data_ov063_0211efdc	sPianoBssTail	the tail of the TU's .bss run, no reader
+ov064	0x0211bfd8	data_ov064_0211bfd8	sFlPuzzleUnusedPattern0	one of fourteen -1 terminated byte rows no code reads
+ov064	0x0211bff4	data_ov064_0211bff4	sFlPuzzleUnusedPattern1	see sFlPuzzleUnusedPattern0
+ov064	0x0211c010	data_ov064_0211c010	sFlPuzzleUnusedPattern2	see sFlPuzzleUnusedPattern0
+ov064	0x0211c02c	data_ov064_0211c02c	sFlPuzzleUnusedPattern3	see sFlPuzzleUnusedPattern0
+ov064	0x0211c048	data_ov064_0211c048	sFlPuzzleUnusedPattern4	see sFlPuzzleUnusedPattern0
+ov064	0x0211c064	data_ov064_0211c064	sFlPuzzleUnusedPattern5	see sFlPuzzleUnusedPattern0
+ov064	0x0211c080	data_ov064_0211c080	sFlPuzzleUnusedPattern6	see sFlPuzzleUnusedPattern0
+ov064	0x0211c09c	data_ov064_0211c09c	sFlPuzzleUnusedPattern7	see sFlPuzzleUnusedPattern0
+ov064	0x0211c0b8	data_ov064_0211c0b8	sFlPuzzleUnusedPattern8	see sFlPuzzleUnusedPattern0
+ov064	0x0211c0d4	data_ov064_0211c0d4	sFlPuzzleUnusedPattern9	see sFlPuzzleUnusedPattern0
+ov064	0x0211c0f0	data_ov064_0211c0f0	sFlPuzzleUnusedPattern10	see sFlPuzzleUnusedPattern0
+ov064	0x0211c10c	data_ov064_0211c10c	sFlPuzzleUnusedPattern11	see sFlPuzzleUnusedPattern0
+ov064	0x0211c128	data_ov064_0211c128	sFlPuzzleUnusedPattern12	see sFlPuzzleUnusedPattern0
+ov064	0x0211c144	data_ov064_0211c144	sFlPuzzleUnusedPattern13	see sFlPuzzleUnusedPattern0
+ov065	0x0211d9f4	data_ov065_0211d9f4	sCtMecha09BssTail	the tail of the TU's .bss run, no reader
+ov075	0x0211c654	data_ov075_0211c654	sEntryMeshPos	dEntObj_c::InitResources: EntryMesh::Init's position (0, 350, -800)
+ov075	0x0211c6f0	data_ov075_0211c6f0	sChoiceIcon3Sprite	sChoiceIconSprites[6], the fourth base choice
+ov075	0x0211c708	data_ov075_0211c708	sChoiceIcon2Sprite	sChoiceIconSprites[4], the third base choice
+ov075	0x0211c778	data_ov075_0211c778	sChoiceIcon1Sprite	sChoiceIconSprites[2], the second base choice
+ov075	0x0211c7c0	data_ov075_0211c7c0	sScoreStarIconSprite	RenderPlayerScores: the icon before each player's star count
+ov075	0x0211c870	data_ov075_0211c870	sScoreCoinIconSprite	RenderPlayerScores: the icon before each player's coin count
+ov075	0x0211c890	data_ov075_0211c890	sChoiceIcon0Sprite	sChoiceIconSprites[0], the first base choice
+ov075	0x0211c914	data_ov075_0211c914	sEntryAnimSprites	sprite lists the Entry animation tables reach
+ov075	0x0211cac4	data_ov075_0211cac4	sCharacterIconSpriteSets	sCharacterIconSprites[0..3], four sprites per character
+ov075	0x0211d084	data_ov075_0211d084	sCharacterIconStartSprites	sCharacterIconSprites[4], the initial selection
+ov075	0x0211d144	data_ov075_0211d144	sChoiceIconAltSprites	sChoiceIconSprites[1,3,5,7], nine sprites per alternate choice
+ov075	0x0211d9ac	data_ov075_0211d9ac	sEntryEntryBssTail	the tail of the TU's .bss run, no reader
+ov079	0x02128390	data_ov079_02128390	sBkKabeBssTail	the tail of the TU's .bss run, no reader
+ov080	0x02128858	data_ov080_02128858	sPicGateBssTail	the tail of the TU's .bss run, no reader
+ov081	0x02128ff8	data_ov081_02128ff8	sIceBlockBssTail	the tail of the TU's .bss run, no reader
+ov084	0x02130320	data_ov084_02130320	sDieUnusedCurve	a five-entry curve between sDieSlideCurve and sDieRiseCurve, no reader
+ov084	0x02130ec8	data_ov084_02130ec8	sPknBssTail	the tail of the TU's .bss run, no reader
+ov096	0x02137bd0	data_ov096_02137bd0	sTorBssTail	the tail of the TU's .bss run, no reader
+ov098	0x0213c63c	data_ov098_0213c63c	sCnnUpAxis	{0, 1.0, 0}: daCnn_c::StateFire's starting rotation axis
+ov098	0x0213c948	data_ov098_0213c948	sWbmBssTail	the tail of the TU's .bss run, no reader
+main	0x020156dc	_ZN8dClipper13Func_020156DCEisii	_ZN8dClipper13SetProjectionEisii	dClipper: stores aspect, fov angle, near and far, then UpdateFrustumPlanes
+main	0x020162c4	_ZN15dExtAnm2Model_c13Func_020162C4EP8BCA_Fileiit	_ZN15dExtAnm2Model_c12SetOtherAnimEP8BCA_Fileiit	dExtAnm2Model_c: SetAnim for the second animation (otherAnim)
+main	0x0203b0fc	Math_Function_0203b0fc	ApproachAsymptotic	moves *p by scale (fx) of the distance to target, clamped to max
+main	0x0203b14c	Math_Function_0203b14c	ApproachAsymptoticMinStep	ApproachAsymptotic with a minimum step; returns the distance left
+type	-	Elem_204f278	NNSSndPlayerHeap	NitroSystem snd_player.c's player heap record (link, heap, player, playerNo)
+type	-	HeapAllocator_205212c	StreamCommand	a queued stream command; StreamPlayer_Stop drops the ones owned by its player
+type	-	Obj_205212c	StreamPlayer	one of the four sStreamPlayers
+type	-	data_020a5bb8_t	NNSSndArc	NitroSystem snd_arc.c's sound archive (sCurrent)
+type	-	PMF_02129d94	SnowballBitStatePmf	member-function pointer of the snowball bits' A state table
+type	-	Entry_02129d94	SnowballBitStateEntry	a record of sSnowballBitAStateTable
+type	-	PMF_0212a224	SnowballBitBStatePmf	member-function pointer of sSnowballBitBStateTable
+type	-	PMF_0212a2e0	SnowballBitKindPmf	member-function pointer of sSnowballBitKindTable
+type	-	data_ov063_0211e7e0_typeinfo	daTrs_c_typeinfo	alias of _ZTI7daTrs_c, the pointer that ends sBooHitRotations
+move	-	src/Math_Function_0203b0fc.c	src/ApproachAsymptotic.c	
+move	-	src/Math_Function_0203b14c.c	src/ApproachAsymptoticMinStep.c	
+main	0x0208a178	data_0208a178	gDebugFontChars	LoadDebugFont and the crash screen load it into BG1 character memory (GX_LoadBG1Char)
+main	0x0209289c	data_0209289c	sVsMessagesFrench	Message::LoadTextVS, OS_LANGUAGE_FRENCH
+main	0x02092d3c	data_02092d3c	sVsMessagesEnglish	Message::LoadTextVS, the default language
+main	0x0209325c	data_0209325c	sVsMessagesItalian	Message::LoadTextVS, OS_LANGUAGE_ITALIAN
+main	0x020937bc	data_020937bc	sVsMessagesSpanish	Message::LoadTextVS, OS_LANGUAGE_SPANISH
+main	0x02093d7c	data_02093d7c	sVsMessagesGerman	Message::LoadTextVS, OS_LANGUAGE_GERMAN
+main	0x02075f14	data_02075f14	gEmbeddedParticleResource	the SPA particle resource arm9 embeds (dPa_c); ParticleIds.h indexes it
+type	-	unk_422	mAirborne	daKpa_c: set during the hurt hop and the defeat launch, cleared in the idle state
+type	-	unk_3e8	mOwlScratch	daOwl_c: scratch each state uses its own way (fade phase, hover angle)
+type	-	unk_5b2	mYawSnapshot	daTrs_c: a yaw snapshot, no reader recovered

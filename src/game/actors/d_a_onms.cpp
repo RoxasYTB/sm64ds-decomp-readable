@@ -20,6 +20,7 @@ enum daOnms_c_AssetId {
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 /* mMoveDir indexes the member-pointer table this file defines below. The
    compiler copies the nine pointer-to-member descriptors into it at
@@ -64,7 +65,7 @@ extern ModelFile gOnimasuModelFile;
 extern ClsnFile gOnimasuCollisionFile;
 extern daOnms_cStateEntry sOnmsStates[9];
 
-/* Sound::Play(3, id, pos). The overlay calls this wrapper, not Sound::Play. */
+/* Sound::Play(NCS_SEQARC_SCENE, id, pos). The overlay calls this wrapper, not Sound::Play. */
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
 /* Stores mRadius: p[6] = value, the word at dBgCh_Actr + 0x18. */
 extern "C" void hold_d_a_onms(dBgW_KcMbg *self, KCL_File *file, const Matrix4x3 *mat, int scale,
@@ -151,7 +152,7 @@ int daOnms_c::StateBounce()
     eq.y = mPos.y;
     eq.z = mPos.z;
     Earthquake(eq, 0x5dc000);
-    PlayBank3SoundAtPosition(0x46, CamPos(this));
+    PlayBank3SoundAtPosition(NCS_SE_SCT_METALBOX_ROLL, CamPos(this));
 
     /* dustPos is a dead copy the ROM keeps; building dust directly differs. */
     dustPos.x = mPos.x;
@@ -188,7 +189,7 @@ void daOnms_c::StateKnocked()
     if (mWithMeshClsn.IsOnWall() != 0) {
         TriplePoofDust();
         MarkForDestruction();
-        Sound::PlayBank3(0x41, *CamPos(this));
+        Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, *CamPos(this));
         return;
     }
 
@@ -205,7 +206,7 @@ void daOnms_c::StateKnocked()
         mMoveDir = kDirSink;
         mHorzSpeed = 0;
         mSpeed.y = 0;
-        PlayBank3SoundAtPosition(0x178, CamPos(this));
+        PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_LAND, CamPos(this));
     } else if (floor->surface.clps.GetSoundType() == 8) {
         /* The player's position is read through p: reading o->mPos.x
            directly changes the code. */
@@ -222,7 +223,7 @@ void daOnms_c::StateKnocked()
         mPos.x = saved.x;
         mPos.y = saved.y;
         mPos.z = saved.z;
-        PlayBank3SoundAtPosition(0x178, CamPos(this));
+        PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_LAND, CamPos(this));
     } else {
         dActor_c *o;
         int *p;
@@ -235,7 +236,7 @@ void daOnms_c::StateKnocked()
         v2.y = p[1];
         v2.z = p[2];
         Earthquake(v2, 0xff8000);
-        Sound::PlayBank3(0x41, *CamPos(this));
+        Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, *CamPos(this));
     }
     mPlayerActor = 0;
 }
@@ -303,7 +304,7 @@ void daOnms_c::StateLand()
         v.y = mPos.y;
         v.z = mPos.z;
         Earthquake(v, 0x860000);
-        PlayBank3SoundAtPosition(0x46, CamPos(this));
+        PlayBank3SoundAtPosition(NCS_SE_SCT_METALBOX_ROLL, CamPos(this));
     }
     mPos.y = mRestPos.y + 0x3000;
     StateSitStill();
@@ -400,7 +401,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     if ((t & 3) != 0) return;
     if ((player->param1 & 3) != 2) return;
     if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= 0xd2000) return;
-    PlayBank3SoundAtPosition(0x177, CamPos(this));
+    PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_JUMP, CamPos(this));
     mMoveDir = kDirKnocked;
     mVertAccel = -0xc000;
     mTerminalVelocity = -0x48000;

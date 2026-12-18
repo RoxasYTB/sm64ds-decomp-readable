@@ -327,7 +327,7 @@
       "evidence": "per-frame particle reach"
     },
     {
-      "symbol": "data_ov084_02130320",
+      "symbol": "sDieUnusedCurve",
       "address": "0x02130320",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -448,7 +448,7 @@
       "evidence": "nine state member pointers that the initializer fills from the nine literals; Behavior indexes it"
     },
     {
-      "symbol": "data_ov084_02130ec8",
+      "symbol": "sPknBssTail",
       "address": "0x02130ec8",
       "size": "0x18",
       "binding": "STB_GLOBAL",

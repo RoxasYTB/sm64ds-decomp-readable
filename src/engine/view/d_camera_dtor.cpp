@@ -35,7 +35,7 @@ extern void Vec3fGetDistAndAngle(const Vector3 *from, const Vector3 *to, int *ou
 extern void Vec3fSetDistAndAngle(Vector3 *res, const Vector3 *trans, int mag, short ang,
                                  short angY);
 extern void ApproachVec3fAsymptoticUniform(void *a, const Vector3 *b, int c);
-extern void Math_Function_0203b0fc(int *value, int target, int step, int max);
+extern void ApproachAsymptotic(int *value, int target, int step, int max);
 extern int AngleDiff(int a, int b);
 }
 extern void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int sx, int sy, int sz);
@@ -51,7 +51,7 @@ void Camera_ApproachOrbitAroundTarget(dCamera_c *cam, int distTarget, int distSt
     short horzAng;
     Vector3 *trans = &reinterpret_cast<dActor_c *>(cam->mTargetPlayer)->mPos;
     Vec3fGetDistAndAngle(trans, &cam->pos, &dist, &vertAng, &horzAng);
-    Math_Function_0203b0fc(&dist, distTarget, distStep, 0x7fffffff);
+    ApproachAsymptotic(&dist, distTarget, distStep, 0x7fffffff);
     if (vertDiv != 0)
         ApproachAngle(&vertAng, vertTarget, vertDiv, 0x4000, 0);
     if (horzDiv != 0)

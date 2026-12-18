@@ -227,4 +227,4 @@ gIceBlockLlCollisionFile kind:bss addr:0x02128fd0
 gIceBlockLlModelFile kind:bss addr:0x02128fd8
 @786 kind:bss addr:0x02128fe0
 @785 kind:bss addr:0x02128fec
-data_ov081_02128ff8 kind:bss addr:0x02128ff8
+sIceBlockBssTail kind:bss addr:0x02128ff8

@@ -22,6 +22,7 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "nitro/fx/fx.h"
+#include "sound_data.h"
 
 struct BMD_File;
 struct BTP_File;
@@ -113,7 +114,7 @@ int daBgSnmHed_c::State2() {
             pos.y = mPos.y;
             pos.z = mPos.z;
             Earthquake(pos, 0x5dc000);
-            PlayBank3SoundAt(0x115, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_GYK_LAND, &mCamSpacePos);
             Particle::System::NewSimple(kPtclBigSnowmanHeadLandA, mPos.x, mPos.y, mPos.z);
             Particle::System::NewSimple(kPtclBigSnowmanHeadLandB, mPos.x, mPos.y, mPos.z);
             Sound::PlaySub(0x20, 0x14, 0x7f, 0x15666, 0);

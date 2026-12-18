@@ -34,6 +34,7 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #include "math/Approach.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "sound_data.h"
 
 /* Grindel's file table (daDsnBase_c.h); overlay .data owns the bytes.
  * Sound.h declares PlayBank3SoundAt. */
@@ -139,7 +140,7 @@ void daDkk_c::StateFall() {
     v[0].z = mPos.z;
     v[0].y = v[0].y + 0x3c000;
     Particle::System::NewSimple(kPtclGrindelLanding, v[0].x, v[0].y, v[0].z);
-    PlayBank3SoundAt(0xc7, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
 
 /* mState 6, the pause after landing. Counts mTimer down; at zero it either
@@ -152,7 +153,7 @@ void daDkk_c::StateLandPause() {
     if (mLandCount != 4) {
         mState = 5;
         mSpeed.y = 0x3c000;
-        PlayBank3SoundAt(0xf4, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_ENEMY_JUMP, &mCamSpacePos);
         return;
     }
     mState = 7;

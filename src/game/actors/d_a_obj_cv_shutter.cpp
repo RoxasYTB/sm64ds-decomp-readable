@@ -77,5 +77,5 @@ ResourceDescriptor sCvShutterResources = {
 };
 
 extern "C" {
-u32 data_ov021_02114a8c[5];
+u32 sCvShutterBssTail[5];
 }

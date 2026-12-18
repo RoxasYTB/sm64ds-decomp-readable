@@ -7,7 +7,7 @@
  *
  * deslop leftovers:
  * - daPly_c::Hurt stays a scalar extern; daPly_c.h does not declare it.
- * - PlayBank3SoundAt is the bank-3 veneer around Sound::Play. Sound::Play(3,
+ * - PlayBank3SoundAt is the bank-3 veneer around Sound::Play. Sound::Play(NCS_SEQARC_SCENE,
  *   id, Vector3 &) is +4 a call: St_Die_Init 0xd4->0xd8, St_Attack_Main
  *   0x314->0x318, St_Die_Main (two calls) 0x3dc->0x3e4. &mCamSpacePos
  *   does not bind to Vector3 &.
@@ -57,6 +57,8 @@
 #pragma defer_codegen off
 
 #include "daEykn_c.h"
+#include "Sublevel.h"
+#include "sound_data.h"
 #include "ParticleIds.h"
 #include "common.h"
 #include "types.h"
@@ -270,7 +272,7 @@ void daEykn_c::CheckAttacks()
 {
     dActor_c *egg = FindEgg(mdCcAcPos_c);
     if ((egg != 0 && IsActorID(egg, kYoshiEgg)) || FindExplosionActor(mdCcAcPos_c) != 0) {
-        Sound::PlayBank0(9, mCamSpacePos);
+        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         SetState(2);
         return;
     }
@@ -322,7 +324,7 @@ int daEykn_c::St_Die_Main()
     mAngle.y = (mAngle.y + mHorzSpeed);
     mDeathSpinAngle += mHorzSpeed;
     if (mDeathSpinAngle / 131070 != 0) {
-        PlayBank3SoundAt(0x119, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
     }
     mDeathSpinAngle %= 131070;
 
@@ -403,8 +405,8 @@ int daEykn_c::St_Die_Main()
                 Particle::System::NewSimple(kPtclTriplePoofC, mPos.x, mPos.y, mPos.z);
             }
         }
-        PlayBank3SoundAt(0xc4, &mCamSpacePos);
-        if (gCurrentSublevel == 0x2e) {
+        PlayBank3SoundAt(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
+        if (gCurrentSublevel == SUBLEVEL_EX_L_MAP) {
             KillAndTrackInDeathTable();
         } else {
             MarkForDestruction();
@@ -431,7 +433,7 @@ int daEykn_c::St_Die_Init()
     mSubState = 0;
     mSubTimer = kCircleFrames;
     mWobblePhase = 0;
-    PlayBank3SoundAt(0x119, &mCamSpacePos);
+    PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
     mFlags &= ~1;
     mStateID = 2;
     mWobbleAmp = 0x500;
@@ -532,7 +534,7 @@ int daEykn_c::St_Attack_Main()
             else
                 param = 0;
             Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
-            PlayBank3SoundAt(0x165, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_EYE_SHOT, &mCamSpacePos);
             mCircleTimer = kCircleFrames;
             unk_212 = 0xf0;
             mShotTimer = 83;

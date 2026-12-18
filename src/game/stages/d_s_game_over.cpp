@@ -57,6 +57,7 @@ enum dScGameOver_c_AssetId {
 #include "PlayerInput.h"
 #include "dFdBrightness_c.h"
 #include "Sound.h"
+#include "sound_data.h"
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -310,7 +311,7 @@ s32 dScGameOver_c::InitResources() {
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
     gGameOverScreenActive = 1;
     Sound::LoadInitialGroup(2);
-    Sound::LoadAndSetMusic_Layer1(0x15);
+    Sound::LoadAndSetMusic_Layer1(NCS_BGM_GAMEOVER);
     gFrameStep = 1;
     return 1;
 }
@@ -347,7 +348,7 @@ s32 dScGameOver_c::Behavior() {
                 mSelection = 0;
                 UpdateButtonPalettes(0);
                 mCommitTimer = (gFrameStep << 4);
-                Sound_PlayBank2_2D(0x9a);
+                Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
                 mCursorState = 1;
                 break;
             }
@@ -360,7 +361,7 @@ s32 dScGameOver_c::Behavior() {
                 mSelection = 1;
                 UpdateButtonPalettes(0);
                 mCommitTimer = (gFrameStep << 4);
-                Sound_PlayBank2_2D(0x9b);
+                Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_QUIT);
                 mCursorState = 1;
             }
             break;

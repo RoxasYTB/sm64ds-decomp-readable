@@ -246,4 +246,4 @@ gRcCarpetCollisionFile kind:bss addr:0x021141ac
 @453 kind:bss addr:0x021141b4
 @455 kind:bss addr:0x021141c0
 @454 kind:bss addr:0x021141cc
-data_ov036_021141d8 kind:bss addr:0x021141d8
+sRcCarpetBssTail kind:bss addr:0x021141d8

@@ -50,6 +50,8 @@ enum d_s_mg_trampoline_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
+#include "sound_data.h"
+extern const s16 FX_SinCosTable_[];
 extern "C" void Mg_RenderSpriteBoth(OamAttr *a0, int, int, int, int);
 extern "C" void DrawOamSprite(OamAttr *attr, int, int, Matrix2x2 *mtx);
 extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
@@ -122,7 +124,6 @@ extern int sTrmpNcgByLanguage[];
 
 extern "C" void InitialiseVramGlobals(void);
 
-extern const s16 data_02082414[];
 extern "C" int Trmp3DMario_InitPool(unsigned char *a0, int a1);
 void TrmpFx_InitPool(TrmpScorePopup *records, int count);
 void TrmpLine_LoadTextures(void);
@@ -319,7 +320,7 @@ s32 dScMgTrampoline_c::InitResources() {
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, data_02082414[0]);
+    fov = FX_Div(0xc0000, FX_SinCosTable_[128 * 2]);
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -0x64000;
     this->mCameras[0].mLookAt.z = 0;
@@ -442,7 +443,7 @@ void dScMgTrampoline_c::StateIntro() {
         }
 
         TrmpLine::CreateStartLineT1();
-        PlayBank2AtScreenX(0x1af, 0x8000);
+        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, 0x8000);
         BeginPlay();
         return;
     }
@@ -470,7 +471,7 @@ void dScMgTrampoline_c::StateIntro() {
         Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(penX), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, 2, 0, ScreenXToPan(penX), 0, 0);
     }
 }
 
@@ -479,7 +480,7 @@ void dScMgTrampoline_c::BeginPlay() {
     mInputEnabled = 1;
     mDoorMark.Show(mDoorSide);
     mDragSoundHandle = 0;
-    Sound::PlayBank2_2D(0x1b6);
+    Sound::PlayBank2_2D(NCS_SE_MGS_GOLDOR);
     mState = &dScMgTrampoline_c::StatePlay;
 }
 
@@ -494,7 +495,7 @@ void dScMgTrampoline_c::UpdateScroll() {
             mLevel = 0x270e;
         if (mScrollTargetY < 0x50) {
             mScrollHoldTimer = 120;
-            Sound::PlayBank2_2D(0x1b2);
+            Sound::PlayBank2_2D(NCS_SE_MGS_TGRNDUP);
         }
     }
     if (ApproachLinear(mScrollHoldTimer, 0, 1) != 0) {
@@ -556,7 +557,7 @@ void dScMgTrampoline_c::StatePlay() {
                 SetDoorSide(1);
                 mDoorMark.Show(mDoorSide);
             }
-            Sound::PlayBank2_2D(0x1b6);
+            Sound::PlayBank2_2D(NCS_SE_MGS_GOLDOR);
             {
                 unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
                 int scaled = (rnd >> 19) * 0x2d0;
@@ -667,7 +668,7 @@ void dScMgTrampoline_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[slot].x;
         mTouch.y = gTouchInfo[slot].y;
         mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         edge = (gTouchInfo[slot].held == 0 && gTouchInfo[slot].edge != 0);
         if (edge != 0) {
@@ -802,14 +803,14 @@ int dScMgTrampoline_c::OnGraphCallback0() {
     if (mTouchReleased != 0) {
         startX = mTouchStart.x;
         if ((startX < 0x24 && mTouch.x < 0x24) || (startX > 0xd4 && mTouch.x > 0xd4)) {
-            Sound_PlayBank2_2D(0xe);
+            Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         } else {
             from = mTouchStart;
             to = mTouch;
             if (TrmpLine::Create(&from.x, &to.x)) {
-                PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
+                PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, (mTouchStart.x + mTouch.x) << 11);
             } else {
-                Sound_PlayBank2_2D(0xe);
+                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             }
         }
         dst = (int)G2_GetBG3CharPtr();
@@ -1052,7 +1053,7 @@ void dScMgTrampoline_DoorMark::Show(int side) {
     timer = 60;
     shown = 1;
     active = 1;
-    Sound::PlayBank2_2D(0x1B7);
+    Sound::PlayBank2_2D(NCS_SE_MGS_GOLSIG);
 }
 
 void dScMgTrampoline_DoorMark::Update() {

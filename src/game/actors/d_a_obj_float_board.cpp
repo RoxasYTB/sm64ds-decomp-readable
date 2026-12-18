@@ -33,6 +33,7 @@
 #include "cstd.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "Sublevel.h"
 
 /* local extern: no shared header declares these. */
 extern "C" {
@@ -70,7 +71,7 @@ void daObjFloatBoard_c_EmitDestructor(daObjFloatBoard_c *p) {
  * fallback level, otherwise from a downward water raycast. Reached only from
  * this TU's Behavior. */
 int daObjFloatBoard_c::UpdateWaterY() {
-    if (gCurrentSublevel == 0x15) {
+    if (gCurrentSublevel == SUBLEVEL_WATER_CITY) {
         s32 fallback = mFallbackWaterY;
         mWaterY = fallback;
         s32 tide = gWaterHeight;
@@ -227,7 +228,7 @@ int daObjFloatBoard_c::InitResourcesFrom(daObjFloatBoard_c_Resources *fp) {
     pad_340[0] = 0;
     mFallbackWaterY = mPos.y;
 
-    if (gCurrentSublevel == 0x15) {
+    if (gCurrentSublevel == SUBLEVEL_WATER_CITY) {
         dBgCh_Gnd rg;
         vy = mPos.y;
         vz = mPos.z;

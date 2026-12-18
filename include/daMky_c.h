@@ -103,7 +103,7 @@ struct daMky_c : dActor_c {
     u8 mSubState;           /* 0x3c7 -- this TU switches on it; not padding */
     u8  mHasSpawnedCap;     /* 0x3c8 */
     u8 mPlayerWasOwnCharacter; /* 0x3c9 -- St_ThiefGrabbed_Main: daPly_c mCharacter == param1 */
-    u8  mAnimIdx;           /* 0x3ca -- CycleIdleAnimation indexes data_ov030_02115bc8 */
+    u8  mAnimIdx;           /* 0x3ca -- CycleIdleAnimation indexes sMonkeyIdleAnimFiles */
     u8 mResetTimer;         /* 0x3cb -- counts down from 0x96 before perch-reset checks */
 
     /* The state machine.  Entered through ChangeState(this, N),

@@ -351,4 +351,4 @@ gCtMechaObj09CollisionFile kind:bss addr:0x0211d9cc
 gCtMechaObj09ModelFile kind:bss addr:0x0211d9d4
 @539 kind:bss addr:0x0211d9dc
 @537 kind:bss addr:0x0211d9e8
-data_ov065_0211d9f4 kind:bss addr:0x0211d9f4
+sCtMecha09BssTail kind:bss addr:0x0211d9f4

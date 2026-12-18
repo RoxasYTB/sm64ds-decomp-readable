@@ -62,7 +62,7 @@ dPa_c::~dPa_c() {
         ::operator delete[](sParticleHeapBase);
         sParticleHeapBase = 0;
     }
-    if (mResourceFile != (void *)data_02075f14) {
+    if (mResourceFile != (void *)gEmbeddedParticleResource) {
         Memory::Deallocate(mResourceFile);
     }
     gParticleControl = 0;
@@ -131,12 +131,12 @@ void dPa_c::Initialise() {
     mManager = (Particle::Manager *)SPLManager_New(Particle_AllocFromHeap, countA, countB, 0x1a, 0x3e);
     mManager->mPolygonAttr = 0x8000;
 
-    if (memcmp((u8 *)data_02075f14, sLz77Magic, 4) != 0) {
-        mResourceFile = (void *)data_02075f14;
+    if (memcmp((u8 *)gEmbeddedParticleResource, sLz77Magic, 4) != 0) {
+        mResourceFile = (void *)gEmbeddedParticleResource;
     } else {
         /* The compressed stream starts at +4; its header word carries the
            decompressed size in the upper 24 bits. */
-        char *file = (char *)data_02075f14;
+        char *file = (char *)gEmbeddedParticleResource;
         u32 size = *(u32 *)(file + 4) >> 8;
         void *dst = Memory::Allocate(size);
         DecompressLZ16(file + 4, dst);
@@ -148,7 +148,7 @@ void dPa_c::Initialise() {
     SPLManager_UploadTexturesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocTexVram);
     SPLManager_UploadPalettesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocPalVram);
 
-    if (mResourceFile != (void *)data_02075f14) {
+    if (mResourceFile != (void *)gEmbeddedParticleResource) {
         /* The textures are in VRAM now; keep only the resource's resident
            part. allocSize is reused for it: a fresh local takes r4 where the
            ROM has r5. */

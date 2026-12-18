@@ -60,6 +60,7 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Externs: the union of the legacy files', kept at their legacy spelling.
  *
@@ -138,7 +139,7 @@ s32 daObjRc_Hane_c::Behavior() {
        the low bits either way. */
     if (mPlaySound != 0) {
         if (mFrame == 64) {
-            Sound::PlayBank3(0x75, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_SHIP_ROW, mCamSpacePos);
             mFrame = 0;
         }
     }

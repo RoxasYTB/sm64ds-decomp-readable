@@ -43,6 +43,7 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 #include "nitro/fx/fx_trig.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 extern CLPS_Block sFmBattanClpsBlock;
 
@@ -85,7 +86,7 @@ int daObjFm_Battan_c::Behavior() {
     case 0:
         if (DistToCPlayer() < 0x3e8000) {
             mState++;
-            Sound::PlayBank3(0x43, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_WALL_DOWN, mCamSpacePos);
         }
         break;
 
@@ -105,7 +106,7 @@ int daObjFm_Battan_c::Behavior() {
 
             pos = mPos;
             Earthquake(pos, 0x04000000);
-            Sound::PlayBank3(0x44, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
 
             offset.x = FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), -0x190000);
             offset.z = FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), -0x190000);
@@ -123,7 +124,7 @@ int daObjFm_Battan_c::Behavior() {
         if (mStateTimer >= 60) {
             mAngVelX = 0x80;
             mState++;
-            Sound::PlayBank3(0x45, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_WALL_UP, mCamSpacePos);
         } else {
             mStateTimer++;
         }

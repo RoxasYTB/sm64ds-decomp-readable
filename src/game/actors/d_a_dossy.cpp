@@ -53,6 +53,7 @@ enum daDossy_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -424,7 +425,7 @@ void daDossy_c::UpdateSwim() {
         mCylClsn2.Clear();
         mStateTimer = 0;
         mPushDownHeight = mStateState = 0;
-        PlayBank3SoundAt(0xe6, &mCamSpacePos);
+        PlayBank3SoundAt(NCS_SE_SCT_DSY_VOICE, &mCamSpacePos);
     } else {
         s16 target;
         int speed;

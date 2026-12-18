@@ -26,6 +26,7 @@
 #include "nnsys/snd/player.h"
 #include "private/sound_positional.h"
 #include "daPly_c.h"
+#include "sound_data.h"
 
 /* SoundEngine's sound heap, opaque here. */
 struct SndHeap;
@@ -44,11 +45,11 @@ extern "C" int Link_CheckFileResult(int a);
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int a, int b);
 extern "C" void NNS_SndPlayerPauseByPlayerNo(int a, int b);
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int z);
-struct data_020a5bb8_t;
+struct NNSSndArc;
 extern "C" void NNS_SndHandleInit(NNSSndHandle *p);
 extern "C" void NNS_SndInit(void);
 extern "C" struct SndHeap *NNS_SndHeapCreate(u32 addr, u32 size);
-extern "C" void NNS_SndArcInit(data_020a5bb8_t *arc, const char *path, struct SndHeap *heap,
+extern "C" void NNS_SndArcInit(NNSSndArc *arc, const char *path, struct SndHeap *heap,
                                int loadSymbols);
 extern "C" int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 extern "C" void CaptureThread_Start(int arg);
@@ -146,7 +147,7 @@ unsigned char gSoundInitialized;
 
 static int sHeapStateBeforeVoices;
 static int sHeapStateAfterVoices;
-static int data_0209b48c;
+static int sTeresaHouseAmbience;
 int gMusicVolume;
 static int sVolumeRampStep;
 
@@ -260,7 +261,7 @@ void Sound_InitArchive(void) {
     sSndHeap = NNS_SndHeapCreate((u32)Memory::Allocate(0x100000), 0x100000);
     path = "/data/sound_data.sdat";
     Watchdog_ResetBase(&gWatchdog);
-    NNS_SndArcInit((data_020a5bb8_t *)&sSndArc, path, sSndHeap, 0);
+    NNS_SndArcInit((NNSSndArc *)&sSndArc, path, sSndHeap, 0);
     Watchdog_ResetBase(&gWatchdog);
     NNS_SndArcPlayerSetup(Link_IsNotHost() == 0 ? sSndHeap : 0);
     if (Link_IsNotHost() == 0) {
@@ -305,7 +306,7 @@ void LoadAndSetMusic_Layer1(int j)
 {
     sMusicTrackMode = -1;
     gMusicTrackModeOverride = -1;
-    data_0209b48c = 0;
+    sTeresaHouseAmbience = 0;
     if (j < 0) {
         NNS_SndPlayerStopSeq(&sMusicHandle, 0);
     } else {
@@ -349,7 +350,7 @@ int ComputeMusicTrackMode(void) {
             result = flag ? 0 : 2;
     } else if (state == 0xc) {
         if (gCurrentAreaId == 0)
-            data_0209b48c = Sound_PlayIfNotActive(data_0209b48c, 3, 0x18d, 0);
+            sTeresaHouseAmbience = Sound_PlayIfNotActive(sTeresaHouseAmbience, NCS_SEQARC_SCENE, NCS_SE_SCL_TELESA, 0);
         result = (gCurrentAreaId == 0) ? 4 : 3;
     } else if (state == 0xd) {
         result = (player->mPos.y < -0x1c2000) ? 5 : 6;
@@ -608,29 +609,29 @@ void PlaySoundWithTrackPan(int r0, int r1, int r2, int r3) {
 }
 
 extern "C" unsigned int Sound_PlayBank2_2D(unsigned int a) {
-    return Sound::Play2D(2, a);
+    return Sound::Play2D(NCS_SEQARC_SYSTEM, a);
 }
 
 extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a) {
-    return Sound::Play2D(3, a);
+    return Sound::Play2D(NCS_SEQARC_SCENE, a);
 }
 
 namespace Sound {
 
 unsigned int PlayBank3_2D(unsigned int a)
 {
-    return Play2D(3, a);
+    return Play2D(NCS_SEQARC_SCENE, a);
 }
 
 unsigned int PlayBank2_2D(unsigned int a)
 {
-    return Play2D(2, a);
+    return Play2D(NCS_SEQARC_SYSTEM, a);
 }
 
 }
 
 extern "C" void PlayBank2AtScreenX(int a, int b) {
-    PlaySoundWithTrackParams(2, a, 4, 0, 0, ScreenXToPan(b));
+    PlaySoundWithTrackParams(NCS_SEQARC_SYSTEM, a, 4, 0, 0, ScreenXToPan(b));
 }
 
 int ScreenXToPan(int a) {
@@ -641,27 +642,27 @@ int ScreenXToPan(int a) {
 }
 
 void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0) {
-    PlaySoundWithTrackParams(2, a0, a1, a2, a3, s0);
+    PlaySoundWithTrackParams(NCS_SEQARC_SYSTEM, a0, a1, a2, a3, s0);
 }
 
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v) {
-    Sound::Play(3, id, *v);
+    Sound::Play(NCS_SEQARC_SCENE, id, *v);
 }
 
 extern "C" void PlayBank3SoundAt(unsigned int id, const Vector3 *v) {
-    Sound::Play(3, id, *v);
+    Sound::Play(NCS_SEQARC_SCENE, id, *v);
 }
 
 namespace Sound {
 
 void PlayBank3(u32 id, const Vector3 &pos)
 {
-    Play(3, id, pos);
+    Play(NCS_SEQARC_SCENE, id, pos);
 }
 
 void PlayBank0(u32 id, const Vector3 &pos)
 {
-    Play(0, id, pos);
+    Play(NCS_SEQARC_PLAYER, id, pos);
 }
 
 void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
@@ -749,7 +750,7 @@ int PlayLong(u32 handle, u32 a, u32 b, const Vector3 &pos, s16 e)
 }
 
 extern "C" int PlayBank2IfNotActive(int handle, int sound, short arg) {
-    return Sound_PlayIfNotActive(handle, 2, sound, arg);
+    return Sound_PlayIfNotActive(handle, NCS_SEQARC_SYSTEM, sound, arg);
 }
 
 extern "C" int Sound_KeepLoopingAtScaled(int a0, int a1, int a2, const Vector3 *a3, int a4, short a5) {
@@ -787,7 +788,7 @@ extern "C" int Sound_KeepLoopingAtWithPitch(int handle, int a1, int a2, int a3, 
 }
 
 unsigned int PlayCharVoice2D(unsigned int a, unsigned int b) {
-    return Sound::Play2D(1, b + sVoiceBankOffsets[a]);
+    return Sound::Play2D(NCS_SEQARC_VOICE, b + sVoiceBankOffsets[a]);
 }
 
 namespace Sound {
@@ -1169,4 +1170,4 @@ int SndRegTable_Unlink(char *table, char *n) {
 /* re-hosted arm9 data */
 /* The sound driver's mixer state, SaveBlock and the save-file tables up to
    Timer's state; interior labels keep their symbols.txt addresses. */
-u8 data_0209ba84[0x1348];
+u8 gSoundAndSaveBss[0x1348];

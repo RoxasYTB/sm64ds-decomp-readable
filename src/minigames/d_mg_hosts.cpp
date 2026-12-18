@@ -34,6 +34,7 @@
 #include "MgCamera.h"
 #include "math/Quaternion.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
 
 struct Sound {
     static void PlayBank2_2D(unsigned int);
@@ -674,7 +675,7 @@ void Presenter::StateSurprisedThenSmile() {
     if (mFace.file != mSurprisedAnim.filePtr)
         return;
     if (mQuiet == 0)
-        Sound::PlayBank2_2D(0x1d1);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVKANKI);
     mFace.SetAnim(*(BCA_File *)mSmileAnim.filePtr, 8, 0, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSmileTexSeq.filePtr, 0, 0x800, 0);
     mTexAnim.SetFile(sPresenterSmileTexAnim, 0, 0x800, 0);
@@ -682,7 +683,7 @@ void Presenter::StateSurprisedThenSmile() {
 
 void Presenter::PlayLose() {
     if (mQuiet == 0)
-        Sound::PlayBank2_2D(0x1c9);
+        Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mFace.SetAnim(*(BCA_File *)mLoseStartAnim.filePtr, 0, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mLoseStartTexSeq.filePtr, 0x40000000, 0x800, 0);
     mTexAnim.SetFile(sPresenterLoseTexAnim, 0x40000000, 0x800, 0);
@@ -996,7 +997,7 @@ void Dealer::PlayIdle() {
     if (mHand == 1) {
         mModel.SetAnim(*(BCA_File *)mDealWaitAnim.filePtr, 0, 0, 0x800, 0);
         if (mDealSoundPlayed == 0) {
-            Sound::PlayBank2_2D(0x13a);
+            Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
             mDealSoundPlayed = 1;
         }
     } else {
@@ -1035,7 +1036,7 @@ void Dealer::StartShuffle(int, short count, s16 *counter) {
 
 void Dealer::StateShuffle() {
     if (mShuffleSoundPlayed == 0) {
-        Sound::PlayBank2_2D(0x139);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_START);
         mShuffleSoundPlayed = 1;
     }
 
@@ -1055,7 +1056,7 @@ void Dealer::StateShuffle() {
     if (!mModel.WillHitFrame(4))
         return;
 
-    Sound::PlayBank2_2D(0x141);
+    Sound::PlayBank2_2D(NCS_SE_MGM_C_SHUFFLE);
     if (mShuffleLeft == mDealDoneAt) {
         dScMgBase_c *scene = gMgScene;
         if (scene)
@@ -1100,14 +1101,14 @@ void Dealer::StateDeal() {
                     mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, 0x40000000, 0x800, 0);
                     if (mDealSoundPlayed != 0)
                         return;
-                    Sound::PlayBank2_2D(0x13a);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
                     mDealSoundPlayed = 1;
                     return;
                 } else if (state == 2) {
                     mModel.SetAnim(*(BCA_File *)mDealEnd2Anim.filePtr, 0, 0x40000000, 0x800, 0);
                     if (mDealSoundPlayed != 0)
                         return;
-                    Sound::PlayBank2_2D(0x13a);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
                     mDealSoundPlayed = 1;
                     return;
                 } else {
@@ -1121,7 +1122,7 @@ void Dealer::StateDeal() {
             return;
         if (!mModel.WillHitFrame(5))
             return;
-        Sound::PlayBank2_2D(0x142);
+        Sound::PlayBank2_2D(NCS_SE_MGM_C_KUBARU);
         *mDealCounter += 1;
         return;
     }
@@ -1151,14 +1152,14 @@ void Dealer::StateReveal() {
                     mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, 0x40000000, 0x800, 0);
                     if (mDealSoundPlayed != 0)
                         return;
-                    Sound::PlayBank2_2D(0x13a);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
                     mDealSoundPlayed = 1;
                     return;
                 } else if (hand == 2) {
                     mModel.SetAnim(*(BCA_File *)mDealEnd2Anim.filePtr, 0, 0x40000000, 0x800, 0);
                     if (mDealSoundPlayed != 0)
                         return;
-                    Sound::PlayBank2_2D(0x13a);
+                    Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
                     mDealSoundPlayed = 1;
                     return;
                 } else {
@@ -1169,7 +1170,7 @@ void Dealer::StateReveal() {
         }
 
         if (mDealCounter != 0 && mModel.WillHitFrame(5)) {
-            Sound::PlayBank2_2D(0x142);
+            Sound::PlayBank2_2D(NCS_SE_MGM_C_KUBARU);
             *mDealCounter += 1;
         }
         return;
@@ -1200,7 +1201,7 @@ void Dealer::StartSwap() {
 
 void Dealer::StateSwap() {
     if (mShuffleSoundPlayed == 0) {
-        Sound::PlayBank2_2D(0x139);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_START);
         mShuffleSoundPlayed = 1;
     }
     /* 0x6c is the dExtFrameCtrl_c inside mModel (its +0x50). */
@@ -1210,14 +1211,14 @@ void Dealer::StateSwap() {
         return;
     }
     if (mModel.WillHitFrame(0x14))
-        Sound::PlayBank2_2D(0x156);
+        Sound::PlayBank2_2D(NCS_SE_MGM_RL_THROW);
 }
 
 void Dealer::PlayLose() {
     if (mHand == 1) {
         mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, 0x40000000, 0x800, 0);
     } else {
-        Sound::PlayBank2_2D(0x13c);
+        Sound::PlayBank2_2D(NCS_SE_MGM_L_LOSE);
         mModel.SetAnim(*(BCA_File *)mLoseAnim.filePtr, 0, 0x40000000, 0x800, 0);
     }
     mState = &Dealer::StateLose;
@@ -1230,13 +1231,13 @@ void Dealer::StateLose() {
         PlayIdle();
         return;
     }
-    Sound::PlayBank2_2D(0x13c);
+    Sound::PlayBank2_2D(NCS_SE_MGM_L_LOSE);
     mHand = 0;
     mModel.SetAnim(*(BCA_File *)mLoseAnim.filePtr, 0, 0x40000000, 0x800, 0);
 }
 
 void Dealer::PlayWin() {
-    Sound::PlayBank2_2D(0x13b);
+    Sound::PlayBank2_2D(NCS_SE_MGM_L_CLAP);
     mModel.SetAnim(*(BCA_File *)mWinStartAnim.filePtr, 0, 0x40000000, 0x800, 0);
     mShuffleLeft = 5;
     mState = &Dealer::StateWin;
@@ -1519,7 +1520,7 @@ void Camera_UpdateMatrices(MgCamera *camera) {
 
     CopyToViewMat((Matrix4x3 *)&camera->mViewMtx);
 
-    gClipper.Func_020156DC(0x1555, camera->mFovAngle, 0x1000, 0x1388000);
+    gClipper.SetProjection(0x1555, camera->mFovAngle, 0x1000, 0x1388000);
 }
 
 

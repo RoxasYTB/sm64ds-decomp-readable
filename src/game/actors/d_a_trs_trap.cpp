@@ -69,6 +69,7 @@ enum d_a_trs_trap_AssetId {
 #include "daBook_c.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* CLPS.h forward-declares the block; these two tables are the plain 8-word
    layout every overlay uses. */
@@ -104,7 +105,7 @@ CLPS_Block sThHondanaClpsBlock = {
     0x0001,
     {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
-CLPS_Block data_ov063_0211ec38 = {
+CLPS_Block sThUnusedClpsBlock = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -273,10 +274,10 @@ void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
     unsigned char v = mBookFlags & 7;
     if (v != 1 && v != 3 && v != 7) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     }
-    Sound_PlayBank2_2D(0x26);
+    Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
 }
 
 /* Trapdoor state. While an actor stands on it, mAngVelX tilts toward the
@@ -347,7 +348,7 @@ void daTrsTrap_c::UpdateStaircase() {
         return;
     case 2:
         if (mStateTimer == 0)
-            Sound::PlayBank3(0x3d, mCamSpacePos);
+            Sound::PlayBank3(NCS_SE_SCT_WOODHIT, mCamSpacePos);
         if (SettleStaircase(mStateTimer) != 0)
             mState++;
         return;

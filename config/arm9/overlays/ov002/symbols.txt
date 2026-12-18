@@ -2451,7 +2451,7 @@ gMessageWaitMarkerTinted kind:data(any) addr:0x0210c390
 gMessageWaitMarker kind:data(any) addr:0x0210c398
 gMessageChoiceCursor kind:data(any) addr:0x0210c3a0
 gMessageChoiceCursorBlink kind:data(any) addr:0x0210c3a8
-data_ov002_0210c3b0 kind:data(any) addr:0x0210c3b0
+sCannonReticleSprite kind:data(any) addr:0x0210c3b0
 gCameraTurnRightArrow kind:data(any) addr:0x0210c3d0
 gCameraTurnLeftArrow kind:data(any) addr:0x0210c3d8
 gCameraTurnArrows kind:data(any) addr:0x0210c3e0
@@ -3697,7 +3697,7 @@ daObjBC_Switch_c_ModelFile kind:bss addr:0x02110acc
 @86 kind:bss addr:0x02110ae0
 gWaterfallSoundsDisabled kind:bss addr:0x02110aec
 sEndlessStairsFogAreaId kind:bss addr:0x02110af0
-data_ov002_02110af4 kind:bss addr:0x02110af4
+sEndlessStairsFogAngle kind:bss addr:0x02110af4
 sEndlessStairsFog kind:bss addr:0x02110af8
 _ZGVsViewEnd$3750 kind:bss addr:0x02110afc
 data_ov002_02110b00 kind:bss addr:0x02110b00

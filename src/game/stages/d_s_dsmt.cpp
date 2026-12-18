@@ -54,6 +54,7 @@
 #include "math/CalcLib.h"
 #include "Ov007Settings.h"
 #include "Ov007Item.h"
+#include "sound_data.h"
 
 extern "C" {
 extern FileSaveData *gDsmtSaveFiles;
@@ -185,9 +186,9 @@ u8 DSMT_MenuCallback(s32 command) {
             failed = 1;
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == 17) {
-        DSMT_SetPendingMusic(0x37, 8);
+        DSMT_SetPendingMusic(NCS_BGM_TITLE, 8);
     } else if (command == 18) {
-        DSMT_SetPendingMusic(0x38, 8);
+        DSMT_SetPendingMusic(NCS_BGM_SELECT, 8);
     } else if (command == 20) {
         FileSaveData *files = new FileSaveData[3];
         u32 saveSlot;

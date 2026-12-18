@@ -30,6 +30,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 struct BMD_File;
 struct KCL_File;
@@ -205,7 +206,7 @@ void daKpa3Bg_c::StateFall() {
         pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
         Vec3_AsrInPlace(&pos, 3);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
-        PlayBank3SoundAtPosition(0xbc, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_STAGE_CRUMBLE, &mCamSpacePos);
         mCamSpacePos = saved;
     }
 

@@ -179,7 +179,7 @@
       "address_point_bias": "0x8"
     },
     {
-      "symbol": "data_ov020_02114a90",
+      "symbol": "sChairZeroData",
       "address": "0x02114a90",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -202,7 +202,7 @@
       "evidence": "compiler-generated model destructor-registration node"
     },
     {
-      "symbol": "data_ov020_02114b04",
+      "symbol": "sChairBssTail",
       "address": "0x02114b04",
       "size": "0x1c",
       "binding": "STB_GLOBAL",

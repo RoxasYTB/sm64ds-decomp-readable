@@ -24,6 +24,7 @@ enum daKpa2Bg_c_AssetId { ASSET_KB2_STAGE_BMD = 0x0623, ASSET_KB2_STAGE_KCL = 0x
 #include "dBgW.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 struct CLPS_Block;
 
@@ -38,7 +39,7 @@ daKpa2Bg_c::~daKpa2Bg_c() {}
 /* Plays sound 0x95 through the handle kept in mSoundHandle. Bowser calls it
    on odd frames while he tilts the arena. */
 void daKpa2Bg_c::PlayTiltSound() {
-    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 3, 0x95, 0);
+    mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_STAGE_SLOPE, 0);
 }
 
 /* Rebuilds the collision matrix from the position and the X and Z angles,

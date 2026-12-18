@@ -2394,7 +2394,7 @@ sBomroomPenGateSprite9 kind:data(any) addr:0x021345ac
 sBomroomPenGateSprite2 kind:data(any) addr:0x021345ec
 sBomroomPenGateSprite7 kind:data(any) addr:0x0213462c
 sBomroomPenGateSprite1 kind:data(any) addr:0x0213466c
-data_ov006_021346bc kind:data(any) addr:0x021346bc
+sMgButtonFrameSprites kind:data(any) addr:0x021346bc
 data_ov006_021346c0 kind:data(any) addr:0x021346c0
 sMgMenuItem0SpritesSpanish kind:data(any) addr:0x021347c0
 sMgMenuItem0SpritesFrench kind:data(any) addr:0x021347c4
@@ -3202,7 +3202,7 @@ sLuigiPictureSprite1 kind:data(any) addr:0x0213abb8
 sLuigiPictureSprite0 kind:data(any) addr:0x0213abc0
 sLuigiPictureSprites kind:data(any) addr:0x0213abc8
 data_ov006_0213abd8 kind:data(any) addr:0x0213abd8
-data_ov006_0213abe0 kind:data(any) addr:0x0213abe0
+sFlowerPetalSprite kind:data(any) addr:0x0213abe0
 data_ov006_0213abec kind:data(any) addr:0x0213abec
 data_ov006_0213ac04 kind:data(any) addr:0x0213ac04
 sPachinkoDecoSprite kind:data(any) addr:0x0213ac24
@@ -4377,7 +4377,7 @@ sFlowerNclPath kind:data(any) addr:0x021402c4
 _ZGVsAxis$543 kind:bss addr:0x021402e0
 @546 kind:bss addr:0x021402e4
 sAxis$543 kind:bss addr:0x021402f0
-data_ov006_021402fc kind:bss addr:0x021402fc
+sHeyhoSpawnOwner kind:bss addr:0x021402fc
 _ZGVsHeyho_React_Left256$317 kind:bss addr:0x02140300
 sHeyhoUnsettledCount kind:bss addr:0x02140304
 sJumpComboCount kind:bss addr:0x02140308
@@ -4600,7 +4600,7 @@ sBomroomBombMarchTable kind:bss addr:0x02141708
 sBomroomBombStateTable kind:bss addr:0x02141730
 sCardSelectLocked kind:bss addr:0x02141768
 sCardSwapRequested kind:bss addr:0x0214176c
-data_ov006_02141770 kind:bss addr:0x02141770
+sCardUnusedFlag kind:bss addr:0x02141770
 sCardObjSprites kind:bss addr:0x02141774
 sCoinCoinStateTable kind:bss addr:0x021417b0
 sCoinBagStateTable kind:bss addr:0x021417c8
@@ -4677,7 +4677,7 @@ gJumpBack01ModelFile kind:bss addr:0x02142190
 @599 kind:bss addr:0x02142198
 @77 kind:bss addr:0x021421a4
 sJump2Popups kind:bss addr:0x021421b0
-data_ov006_021421b4 kind:bss addr:0x021421b4
+sJump2PopupDigitBase kind:bss addr:0x021421b4
 sJump2BackFile kind:bss addr:0x021421b8
 sJump2PopupCount kind:bss addr:0x021421bc
 sJump2PopupList kind:bss addr:0x021421c0

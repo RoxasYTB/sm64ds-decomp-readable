@@ -36,7 +36,7 @@ addr	state	modules	config_names	config_kinds	verified_name	verified_kind	verdict
 0x02075804	CONFIG-PLACEHOLDER	arm9	data_02075804	data	ACTOR_BANK_OVL_MAP	data	placeholder		
 0x020758c8	CONFIG-PLACEHOLDER	arm9	data_020758c8	data	LEVEL_OVL_MAP	data	placeholder		
 0x02075d14	CONFIG-PLACEHOLDER	arm9	data_02075d14	data	UTF16_TO_FONT_TABLE	data	placeholder		
-0x02075f14	CONFIG-PLACEHOLDER	arm9	data_02075f14	data	PARTICLE_ROM_EMBEDDED_FILE	data	placeholder		
+0x02075f14	CONFIG-PLACEHOLDER	arm9	gEmbeddedParticleResource	data	PARTICLE_ROM_EMBEDDED_FILE	data	placeholder		
 0x0207cd74	NO-SLOT	-	-	-	TEX_ROM_EMBEDDED_FILE	data	no-slot		
 0x02082128	DIVERGED	arm9	IDENTITY_MATRIX4X3	data	_ZN9Matrix3x38IDENTITYE	data	plain		
 0x02082214	CONFIG-PLACEHOLDER	arm9	data_02082214	data	SINE_TABLE	data	placeholder		
@@ -44,7 +44,7 @@ addr	state	modules	config_names	config_kinds	verified_name	verified_kind	verdict
 0x02087c00	CONFIG-PLACEHOLDER	arm9	data_02087c00	data	BOB_CREDITS_CUTSCENE	data	placeholder		
 0x020890a0	CONFIG-PLACEHOLDER	arm9	data_020890a0	data	INTRO_CUTSCENE	data	placeholder		
 0x02089608	CONFIG-PLACEHOLDER	arm9	data_02089608	data	FALL_IN_FRONT_OF_CASTLE_CUTSCENE	data	placeholder		
-0x0208a178	CONFIG-PLACEHOLDER	arm9	data_0208a178	data	font_2D_ncg_bin	data	placeholder		
+0x0208a178	CONFIG-PLACEHOLDER	arm9	gDebugFontChars	data	font_2D_ncg_bin	data	placeholder		
 0x0208c178	CONFIG-PLACEHOLDER	arm9	data_0208c178	data	font_2D_ncl_bin	data	placeholder		
 0x0208c378	CONFIG-PLACEHOLDER	arm9	data_0208c378	data	debug_level_select_arrow_ncg_bin	data	placeholder		
 0x0208e434	CONFIG-PLACEHOLDER	arm9	data_0208e434	data	JRB_SOUND_SPECIFICS	data	placeholder		

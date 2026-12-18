@@ -44,6 +44,7 @@ enum d_a_hyuhyu_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 struct BCA_File;
 struct BMD_File;
@@ -277,7 +278,7 @@ int daHyuhyu_c::StateBlowMain() {
 
     u16 frame = (u16)(mAnmModel.currFrame >> 12);
     if (frame == 31)
-        PlayBank3SoundAtPosition(0x164, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HYU_BREATH, &mCamSpacePos);
 
     if ((u16)(mAnmModel.currFrame >> 12) > 30) {
         rot.x = FX_SinIdx((u16)mAngle.y >> 4);
@@ -390,7 +391,7 @@ void daHyuhyu_c::HandleCylinderHit() {
         PoofDust();
         SpawnMegaCharParticles(*player, 0);
         player->IncMegaKillCount();
-        PlayBank3SoundAtPosition(0x1d, &mCamSpacePos);
+        PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
         MarkForDestruction();
         return;
     }

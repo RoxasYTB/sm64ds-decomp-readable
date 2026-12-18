@@ -238,98 +238,98 @@
   ],
   "data": [
     {
-      "symbol": "data_ov064_0211bfd8",
+      "symbol": "sFlPuzzleUnusedPattern0",
       "address": "0x0211bfd8",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211bff4",
+      "symbol": "sFlPuzzleUnusedPattern1",
       "address": "0x0211bff4",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c010",
+      "symbol": "sFlPuzzleUnusedPattern2",
       "address": "0x0211c010",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c02c",
+      "symbol": "sFlPuzzleUnusedPattern3",
       "address": "0x0211c02c",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c048",
+      "symbol": "sFlPuzzleUnusedPattern4",
       "address": "0x0211c048",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c064",
+      "symbol": "sFlPuzzleUnusedPattern5",
       "address": "0x0211c064",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c080",
+      "symbol": "sFlPuzzleUnusedPattern6",
       "address": "0x0211c080",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c09c",
+      "symbol": "sFlPuzzleUnusedPattern7",
       "address": "0x0211c09c",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c0b8",
+      "symbol": "sFlPuzzleUnusedPattern8",
       "address": "0x0211c0b8",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c0d4",
+      "symbol": "sFlPuzzleUnusedPattern9",
       "address": "0x0211c0d4",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c0f0",
+      "symbol": "sFlPuzzleUnusedPattern10",
       "address": "0x0211c0f0",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c10c",
+      "symbol": "sFlPuzzleUnusedPattern11",
       "address": "0x0211c10c",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c128",
+      "symbol": "sFlPuzzleUnusedPattern12",
       "address": "0x0211c128",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
       "evidence": "one puzzle step script, ended by -1, 0"
     },
     {
-      "symbol": "data_ov064_0211c144",
+      "symbol": "sFlPuzzleUnusedPattern13",
       "address": "0x0211c144",
       "size": "0x1c",
       "binding": "STB_GLOBAL",

@@ -17,6 +17,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 extern "C" {
 
@@ -197,7 +198,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     if (mAnmModel.file == (BCA_File *)gPenguinBabyWalkAnimationFile.filePtr) {
         frame = (((u32)mAnmModel.currFrame << 4) >> 16);
         if (frame == 9 || frame == 0x15) {
-            PlayBank3SoundAt(0xf3, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
         }
     }
     return 1;
@@ -284,7 +285,7 @@ int daPgBby_c::StateHeldUpdate() {
     if (param1 == 0) {
         u32 frame = (u32)(mAnmModel.currFrame << 4) >> 16;
         if (frame == 0x10 || frame == 0x25) {
-            PlayBank3SoundAt(0xf2, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
         }
     }
     return 1;
@@ -321,7 +322,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     {
         int frame = ((unsigned)(mAnmModel.currFrame << 4) >> 16);
         if (frame == 9 || frame == 0x15) {
-            PlayBank3SoundAt(0xf3, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
         }
     }
     return 1;
@@ -360,7 +361,7 @@ int daPgBby_c::StateEatenUpdate()
     case 1:
     {
         if (mCarrier->ShowMessage(*this, 0xb2, 0, 0, 0)) {
-            PlayBank3SoundAt(0xf2, &mCamSpacePos);
+            PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
             mSubState++;
         }
         int spat = (mFlags & 0x80000) != 0;

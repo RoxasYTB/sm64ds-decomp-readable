@@ -20,6 +20,7 @@
 #include "Sound.h"
 #include "math/Approach.h"
 #include "Vector2.h"
+#include "sound_data.h"
 
 /* One of the twenty records at sMgCoins. Positions are fx32
    screen pixels (Draw puts the sprite at mPos >> 12). */
@@ -251,7 +252,7 @@ void MgCoins_PlaceBet(int n) {
         v = n;
     gMgCoinsInPlay += v;
     sMgCoinsStep = MgCoins_StepLaunch;
-    Sound::PlayBank2_2D(0x14d);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
     sMgCoinsBetPlaced = 1;
 }
 
@@ -277,11 +278,11 @@ void MgCoins_AddBetCoin(void) {
         x = 0;
     }
     if (x == 0) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     }
     if (sMgCoinsBetPlaced != 0 || gMgCoinsInPlay >= sMgCoinsBetCap) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     }
     if (sMgCoinsLaunchPending != 0) {
@@ -290,7 +291,7 @@ void MgCoins_AddBetCoin(void) {
     sMgCoinsLaunchPending = 1;
     ApproachLinear(gMgCoinsInPlay, sMgCoinsBetCap, 1);
     sMgCoinsIndex = gMgCoinsInPlay - 1;
-    Sound::PlayBank2_2D(0x14e);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_BET);
     sMgCoinsStep = MgCoins_StepLaunchQuick;
 }
 
@@ -309,7 +310,7 @@ void MgCoins_StepLaunch(void) {
     in.x = (idx * 16 + 8) << 12;
     in.y = n;
     sMgCoins[idx].Launch(&in);
-    Sound::PlayBank2_2D(0x14d);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
     {
         int b = sMgCoinsIndex;
         if (b == gMgCoinsInPlay - 1) {
@@ -340,7 +341,7 @@ void MgCoins_StepLaunchQuick(void) {
             inA.y = v1;
         }
         sMgCoins[sMgCoinsIndex].Launch(&inA);
-        Sound::PlayBank2_2D(0x14d);
+        Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
         sMgCoinsWait = 0x18;
         if (sMgCoinsIndex == gMgCoinsInPlay - 1) {
             sMgCoinsLaunchPending = 0;
@@ -423,9 +424,9 @@ void MgCoins_StepLose(void) {
         if (sMgCoinsSoundPending != 0) {
             int t = gMgScene ? gMgScene->mCredits : 0;
             if (t != 0)
-                Sound::PlayBank2_2D(0x14b);
+                Sound::PlayBank2_2D(NCS_SE_MGM_COIN_HYUN);
             else
-                Sound::PlayBank2_2D(0x14c);
+                Sound::PlayBank2_2D(NCS_SE_MGM_COIN_HYUN2);
             sMgCoinsSoundPending = 0;
         }
         sMgCoinsLastLost = sMgCoinsIndex;
@@ -449,9 +450,9 @@ void MgCoins_StepLoseOneMore(void) {
         if (sMgCoinsSoundPending != 0) {
             int t = gMgScene ? gMgScene->mCredits : 0;
             if (t == 0 && sMgCoinsIndex == 0)
-                Sound::PlayBank2_2D(0x14c);
+                Sound::PlayBank2_2D(NCS_SE_MGM_COIN_HYUN2);
             else
-                Sound::PlayBank2_2D(0x14b);
+                Sound::PlayBank2_2D(NCS_SE_MGM_COIN_HYUN);
             sMgCoinsSoundPending = 0;
         }
         sMgCoinsLastLostAlt = sMgCoinsIndex;
@@ -485,9 +486,9 @@ void MgCoins_StepSpend(void) {
         if (sMgCoinsSoundPending != 0) {
             int t = gMgScene ? gMgScene->mCredits : 0;
             if (t <= sMgCoinsToStep)
-                Sound::PlayBank2_2D(0x14c);
+                Sound::PlayBank2_2D(NCS_SE_MGM_COIN_HYUN2);
             else
-                Sound::PlayBank2_2D(0x14b);
+                Sound::PlayBank2_2D(NCS_SE_MGM_COIN_HYUN);
             sMgCoinsSoundPending = 0;
         }
         sMgCoins[sMgCoinsIndex].Spend();
@@ -767,7 +768,7 @@ void Sprite::SendOff() {
         mStep.y = y;
     }
     mDelay = 20;
-    Sound::PlayBank2_2D(0x14a);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_LOST);
     mState = &Sprite::MoveThenRise;
 }
 
@@ -824,7 +825,7 @@ void Sprite::Spend() {
         mStep.y = y;
     }
     mDelay = 20;
-    Sound::PlayBank2_2D(0x14a);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_LOST);
     mState = &Sprite::MoveThenRiseSpent;
 }
 
@@ -934,7 +935,7 @@ void Sprite::FlyToCounter() {
         return;
     if (ApproachLinear2(mDelay, 0, 1) == 0)
         return;
-    Sound::PlayBank2_2D(0x149);
+    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_GET);
     Mg_GainCredits(1);
     ApproachLinear(sMgCoinsPayoutLeft, 0, 1);
     Reset();

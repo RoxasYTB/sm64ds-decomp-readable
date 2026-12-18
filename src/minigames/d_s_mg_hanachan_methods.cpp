@@ -57,6 +57,7 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
 
 int sHanaStartCredits = 10;
 int sHanaFieldWigglerCount = 3;
@@ -627,7 +628,7 @@ void dScMgHanachan_c::Wiggler::Update() {
         int *p = stretch;
         do {
             if (popCount > (5 - i) * 3)
-                Math_Function_0203b0fc(p, 0x9800, 0x400, max);
+                ApproachAsymptotic(p, 0x9800, 0x400, max);
             i++;
             max += 0x140;
             p++;
@@ -662,7 +663,7 @@ void dScMgHanachan_c::Wiggler::StateHold() {
     int *q = stretch;
     do {
         if (popCount > (5 - i) * 3) {
-            Math_Function_0203b0fc(q, 0x9800, 0x400, scale);
+            ApproachAsymptotic(q, 0x9800, 0x400, scale);
         }
         scale += 0x140;
         q += 1;
@@ -724,7 +725,7 @@ void dScMgHanachan_c::Wiggler::StateWait() {
     if (hold != 0x30)
         return;
     if (decoy == 0)
-        Sound::PlayBank2_2D(0x1ea);
+        Sound::PlayBank2_2D(NCS_SE_MGS_HGEKIDO);
     face = 3;
 }
 
@@ -773,9 +774,9 @@ void dScMgHanachan_c::Wiggler::UpdateSway() {
     if (state == &Wiggler::TurnTowardAim && decoy == 0) {
         short h = bob;
         if (h < 0 && (short)(h + bobRate) > 0) {
-            Sound::PlayBank2_2D(0x1e8);
+            Sound::PlayBank2_2D(NCS_SE_MGS_HANABUE);
         } else if (h > 0 && (short)(h + bobRate) < 0) {
-            Sound::PlayBank2_2D(0x1e7);
+            Sound::PlayBank2_2D(NCS_SE_MGS_IBIKIH);
         }
     }
     bob += bobRate;
@@ -807,7 +808,7 @@ void dScMgHanachan_c::Wiggler::Move() {
         v93 = 0;
         if (busy != 0)
             v93 = 0x1f4;
-        voice = Sound_KeepLoopingWithTrackParams(voice, 2, voiceId, 2, 0, v93, 0, 0);
+        voice = Sound_KeepLoopingWithTrackParams(voice, NCS_SEQARC_SYSTEM, voiceId, 2, 0, v93, 0, 0);
     } else {
         voice = 0;
     }
@@ -840,14 +841,14 @@ void dScMgHanachan_c::Wiggler::StopIfIdle() {
         busy = 0;
         timer = 96;
         if (decoy == 0) {
-            Sound::PlayBank2_2D(0x1e9);
+            Sound::PlayBank2_2D(NCS_SE_MGS_HAJIKE);
         }
         state = &Wiggler::StateMoveA;
     } else {
         if (state != &Wiggler::StateWait) {
             hold = 0x31;
             sub = saved;
-            Sound::PlayBank2_2D(0x1ed);
+            Sound::PlayBank2_2D(NCS_SE_MGS_HDAMAGE);
         }
         popCount = 0;
         state = &Wiggler::StateHold;
@@ -859,7 +860,7 @@ void dScMgHanachan_c::Wiggler::OnTouched() {
         busy = 0;
         timer = 96;
         if (decoy == 0)
-            Sound::PlayBank2_2D(0x1e9);
+            Sound::PlayBank2_2D(NCS_SE_MGS_HAJIKE);
         state = &Wiggler::StateMoveA;
     } else {
         face = 5;
@@ -891,7 +892,7 @@ void dScMgHanachan_c::Wiggler::Retarget(int v) {
             saved = sub;
         }
         if (decoy == 0) {
-            Sound::PlayBank2_2D(0x1e9);
+            Sound::PlayBank2_2D(NCS_SE_MGS_HAJIKE);
         }
         state = &Wiggler::StateMoveB;
     } else {
@@ -1656,13 +1657,13 @@ void dScMgHanachan_c::Phase_Play() {
 
         if (mTarget->IsStarVisible() != 0 && mTarget->HitTest(&a) != 0) {
             mHit = 1;
-            Sound_PlayBank2_2D(0x26);
+            Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
             p = mTarget;
             {
                 if (p->state == &Wiggler::TurnTowardAim)
-                    Sound::PlayBank2_2D(0x1ef);
+                    Sound::PlayBank2_2D(NCS_SE_MGS_HNIKO);
                 else
-                    Sound::PlayBank2_2D(0x1ee);
+                    Sound::PlayBank2_2D(NCS_SE_MGS_HNIKORI);
                 if (sHanaRoundPattern == 0)
                     vec.x -= 0x28000;
                 StarPopup_Start(vec.x, vec.y);
@@ -1694,9 +1695,9 @@ void dScMgHanachan_c::Phase_Play() {
                 Wiggler *sel = mWiggler + found;
                 {
                     if (sel->state == &Wiggler::TurnTowardAim)
-                        Sound::PlayBank2_2D(0x1eb);
+                        Sound::PlayBank2_2D(NCS_SE_MGS_HMEZAME);
                     else
-                        Sound::PlayBank2_2D(0x1ed);
+                        Sound::PlayBank2_2D(NCS_SE_MGS_HDAMAGE);
                 }
 
                 {
@@ -1714,7 +1715,7 @@ void dScMgHanachan_c::Phase_Play() {
                     }
                 }
 
-                Sound_PlayBank2_2D(0xe);
+                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
                 {
                     Vector2 *s3 = sel->seg;
                     popup.x = s3->x;
@@ -1739,14 +1740,14 @@ void dScMgHanachan_c::Phase_Play() {
 
     mTimeTick = 0x3c;
     if (ApproachLinear(mTimeLeft, 0, 1) != 0) {
-        Sound_PlayBank2_2D(0xe);
+        Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         BeginResult();
     }
 
     if (mTimeLeft > 2)
-        Sound::PlayBank2_2D(0xa7);
+        Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
     else
-        Sound::PlayBank2_2D(0xa6);
+        Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
 }
 
 void dScMgHanachan_c::BeginPlay() {

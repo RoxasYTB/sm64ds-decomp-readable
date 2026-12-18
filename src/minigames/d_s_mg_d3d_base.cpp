@@ -23,6 +23,7 @@
 #include "GX.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/os/cache.h"
+#include "sound_data.h"
 
 /* An OAM entry, with attributes 0 and 1 stored as one word the way this
  * code writes them. */
@@ -358,7 +359,7 @@ void D3D_PlaySeAtX(int a, int b) {
 void Sound_PlayBank1Panned(int a0, int a1, int a2) {
     a1 += sD3DSoundPanOffsets[a0];
     int pan = D3D_PanForX(a2);
-    PlaySoundWithTrackParams(1, a1, 4, 0, 0, pan);
+    PlaySoundWithTrackParams(NCS_SEQARC_VOICE, a1, 4, 0, 0, pan);
 }
 
 void D3D_PlaySePannedLoop(int a0, int a1, int a2) {

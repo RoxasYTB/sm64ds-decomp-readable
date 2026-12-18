@@ -49,6 +49,8 @@ enum daMip_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* ground probe / collision */
 int SurfaceInfo_TestFlag0x20(int *);
@@ -215,18 +217,18 @@ int daMip_c::StateSaveTalkMain()
     switch (state) {
     case 0:
         if (player->ShowMessage(*this, 0x148, &vec, 0, 0)) {
-            Sound_PlayBank2_2D(0xa);
+            Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
             mActionStep++;
         }
         break;
     case 1:
         if (gMsgBoxOpen == 0) {
             if (gb == 1) {
-                Sound_PlayBank2_2D(0x5e);
+                Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
                 mActionStep++;
             } else if (gb == 2) {
-                Sound_PlayBank2_2D(0x98);
+                Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 player->mStateFlags &= ~0x800;
                 Message::EndTalk();
                 SetState(&sReleasedState);
@@ -514,7 +516,7 @@ int daMip_c::StateCaughtMain()
             if (spawned != 0)
                 ((daObj_Mip_Key_c *)spawned)->mMipUniqueId = uniqueID;
         }
-        Sound_PlayBank2_2D(0xa);
+        Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
         mTalkState = 0;
         mTalkingPlayer = 0;
         SetState(&sReleasedState);
@@ -536,7 +538,7 @@ int daMip_c::StateCaughtMain()
                 if (spawned != 0)
                     ((daObj_Mip_Key_c *)spawned)->mMipUniqueId = uniqueID;
             }
-            Sound_PlayBank2_2D(0xa);
+            Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
             mTalkState = 0;
             pl->mStateFlags |= 0x800;
         }
@@ -617,10 +619,10 @@ int daMip_c::StateFleeMain() {
         u16 t = mAnmModel.currFrame >> 12;
         if (t == 0) {
             if (TestWaterBelow() == 1) {
-                PlayBank3SoundAtPosition(0x124, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_USA_JUMP_W, &mCamSpacePos);
                 Particle::System::NewSplash(mPos.x, mFloorY + 0x3000, mPos.z);
             } else {
-                PlayBank3SoundAtPosition(0x123, &mCamSpacePos);
+                PlayBank3SoundAtPosition(NCS_SE_SCT_USA_JUMP_F, &mCamSpacePos);
             }
         }
     }
@@ -979,7 +981,7 @@ int daMip_c::Render()
         }
     }
 
-    if (gCurrentSublevel == 5 && gCurrentAreaId == 3) {
+    if (gCurrentSublevel == SUBLEVEL_CASTLE_2F && gCurrentAreaId == 3) {
         RenderMirrorImage();
     }
 
@@ -1040,7 +1042,7 @@ int daMip_c::Behavior()
 
     daPly_c *player;
 
-    if (gCurrentSublevel != 0x32) {
+    if (gCurrentSublevel != SUBLEVEL_PLAYROOM) {
         if (mIsDisabled == 1) {
             if (gSaveBlock.file.flags2 & 0x20000)
                 mIsDisabled = 0;
@@ -1161,7 +1163,7 @@ int daMip_c::Behavior()
     else
         UpdateMatrixAndShadow();
 
-    if (gCurrentSublevel == 5 && gCurrentAreaId == 3)
+    if (gCurrentSublevel == SUBLEVEL_CASTLE_2F && gCurrentAreaId == 3)
         UpdateMirrorShadow();
 
     if (!IsFlagSet(this, 0x4000)) {
@@ -1265,7 +1267,7 @@ int daMip_c::InitResources()
         player = ClosestPlayer();
         if (player == 0)
             return 0;
-        if (gCurrentSublevel != 0x32) {
+        if (gCurrentSublevel != SUBLEVEL_PLAYROOM) {
             if (mCharacterId != ((daPly_c *)player)->mCharacter)
                 return 0;
         }
@@ -1282,7 +1284,7 @@ int daMip_c::InitResources()
         if (closest != 0) {
             int v;
             v = ((daPly_c *)closest)->param1;
-            if (gCurrentSublevel == 0x32)
+            if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
                 v = 1;
             if (IsRabbitCaught(mRabbitId, v) != 0 && sGlowingRabbitsFound < 8) {
                 u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
@@ -1311,7 +1313,7 @@ int daMip_c::InitResources()
         }
     }
 
-    if (gCurrentSublevel == 5) {
+    if (gCurrentSublevel == SUBLEVEL_CASTLE_2F) {
         if (mAreaId == 3)
             mFlags = 0x8280;
     }

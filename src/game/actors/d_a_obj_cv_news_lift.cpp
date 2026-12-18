@@ -49,6 +49,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/Quaternion.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjCvNewsLift_c_ActorId {
@@ -392,7 +393,7 @@ s32 daObjCvNewsLift_c::Behavior() {
     mPlayerOnMesh = 0;
     mHorzSpeed = 0;
     if (mPrevLoweredPlatform != mLoweredPlatform)
-        Sound::PlayBank3(0x3e, mCamSpacePos);
+        Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     mPrevLoweredPlatform = mLoweredPlatform;
     return 1;
 }

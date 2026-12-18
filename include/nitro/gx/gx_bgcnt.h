@@ -2,6 +2,7 @@
 #define NITRO_GX_GX_BGCNT_H
 
 #include "nitro/hw/registers.h"
+#include "nitro/hw/mmap_global.h"
 
 /* NitroSDK's OBJ character base getter (gx_bgcnt.h): a static inline that
  * returns the sub engine's OBJ VRAM. Read through the inline, the base is not
@@ -9,12 +10,7 @@
  * `mov #0x6600000 / add #0x2000` (StaffRoll::UpdateStarFrame) where a literal
  * address would load it from the pool. */
 
-/* The two engines' BG and OBJ character VRAM, under the SDK's memory-map
- * names. */
-#define HW_BG_VRAM     0x06000000
-#define HW_DB_BG_VRAM  0x06200000
-#define HW_OBJ_VRAM    0x06400000
-#define HW_DB_OBJ_VRAM 0x06600000
+/* HW_BG_VRAM, HW_DB_BG_VRAM, HW_OBJ_VRAM and HW_DB_OBJ_VRAM: nitro/hw/mmap_global.h. */
 
 /* The SDK's BGxCNT field setters, as macros rather than its static inlines:
  * a macro costs an includer no @NNN numbers. */

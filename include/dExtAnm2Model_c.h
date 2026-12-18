@@ -16,7 +16,7 @@
  * and emits the MI vtable group with its RTTI; the retail table stays
  * externalized. See include/dExtAnmModel_c.h for why the declaration stays first.
  *
- * Func_020162C4 keeps its placeholder name, but its body is SetAnim for
+ * SetOtherAnim keeps its placeholder name, but its body is SetAnim for
  * the second animation, fast path and all. It is a real member: speed is
  * the scalar fx32, so the symbol is _ZN15dExtAnm2Model_c13Func_020162C4EP8BCA_Fileiit,
  * as dExtAnmModel_c::SetAnim's is.
@@ -41,7 +41,7 @@ struct dExtAnm2Model_c : dExtAnmModel_c {
 
     /* --- non-virtual --- */
     void Copy(const dExtAnm2Model_c &src, char *newFile, BCA_File *newOtherFile);
-    void Func_020162C4(BCA_File *animFile, int flags, fx32 speed, u16 startFrame);
+    void SetOtherAnim(BCA_File *animFile, int flags, fx32 speed, u16 startFrame);
     void PoseBoneFromOtherAnim(int);
     void ReleaseBoneToMainAnim(int);
 };

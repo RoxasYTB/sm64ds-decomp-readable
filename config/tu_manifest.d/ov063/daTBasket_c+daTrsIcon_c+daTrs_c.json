@@ -1773,7 +1773,7 @@
   ],
   "undefined_symbol_aliases": [
     {
-      "symbol": "data_ov063_0211e7e0_typeinfo",
+      "symbol": "daTrs_c_typeinfo",
       "canonical_symbol": "_ZTI7daTrs_c",
       "canonical_module": "ov063",
       "canonical_address": "0x0211e738",

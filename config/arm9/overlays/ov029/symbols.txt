@@ -252,5 +252,5 @@ gWcObj04CollisionFile kind:bss addr:0x02114324
 gWcObj04ModelFile kind:bss addr:0x0211432c
 @403 kind:bss addr:0x02114334
 @402 kind:bss addr:0x02114340
-data_ov029_0211434c kind:bss addr:0x0211434c ambiguous
+sWcObj04BssTail kind:bss addr:0x0211434c ambiguous
 data_ov029_02114350 kind:bss addr:0x02114350 ambiguous

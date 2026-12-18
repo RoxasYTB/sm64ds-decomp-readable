@@ -64,6 +64,8 @@ enum d_s_mg_trampoline2_AssetId {
 #include "LevelRng.h"
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
+extern const s16 FX_SinCosTable_[];
 
 
 /* local: the ROM re-reads the slot byte at each use here, so keep the read volatile. */
@@ -239,7 +241,7 @@ s32 dScMgTrampoline2_c::InitResources() {
     G3X_AlphaBlend(true);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, data_02082414[0]);
+    fov = FX_Div(0xc0000, FX_SinCosTable_[128 * 2]);
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -0x64000;
     this->mCameras[0].mLookAt.z = 0;
@@ -262,7 +264,7 @@ s32 dScMgTrampoline2_c::InitResources() {
     TrmpLine::LoadTextures();
     TrmpItem::LoadAll((char *)mItems, 10);
     Jump2Popup_InitPool((int)mPopups, 10);
-    data_ov006_021421b4 = 0;
+    sJump2PopupDigitBase = 0;
     Trmp2Spinner_LoadAll((int)mSpinners, 0x14);
     Mg_SetTopScreenYOffset(0x10);
     StartRound(-1);
@@ -348,7 +350,7 @@ void dScMgTrampoline2_c::StateIntro() {
         }
 
         TrmpLine::CreateStartLineT2();
-        PlayBank2AtScreenX(0x1af, 0x8000);
+        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, 0x8000);
         BeginPlay();
         return;
     }
@@ -374,7 +376,7 @@ void dScMgTrampoline2_c::StateIntro() {
         Mg_DrawLine(old9c, old9e, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mixRaw), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, 2, 0, ScreenXToPan(mixRaw), 0, 0);
     }
 }
 
@@ -533,7 +535,7 @@ void dScMgTrampoline2_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[i].x;
         mTouch.y = gTouchInfo[i].y;
         mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         b = (gTouchInfo[i].held == 0 && gTouchInfo[i].edge != 0);
         if (b != 0) {
@@ -846,16 +848,16 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
     if (mTouchReleased != 0) {
         s16 a = PointX(&mTouchStart);
         if ((a < 0x18 && mTouch.x < 0x18) || (a > 0xe8 && mTouch.x > 0xe8)) {
-            Sound_PlayBank2_2D(0xe);
+            Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         } else {
             buf[1] = mTouchStart.x;
             buf[2] = mTouchStart.y;
             buf[3] = mTouch.x;
             buf[4] = mTouch.y;
             if (TrmpLine::Create(&buf[1], &buf[3])) {
-                PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
+                PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, (mTouchStart.x + mTouch.x) << 11);
             } else {
-                Sound_PlayBank2_2D(0xe);
+                Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             }
         }
         {

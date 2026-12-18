@@ -7,8 +7,8 @@
  * condition-flag, actor-ID, sound and collider-flag numbers are the enums at the
  * top of d_a_kpa.cpp. fx32 values read 0x1000 = 1.0; angles 0x10000 = a full turn.
  *
- * Leftover: unk_420 and unk_422 are written in d_a_kpa.cpp and never read, so they
- * keep placeholder names; the pad_ arrays are bytes nothing in that file reads
+ * Leftover: unk_420 and mAirborne are written in d_a_kpa.cpp and never read;
+ * mAirborne is named for when it is set. The pad_ arrays are bytes nothing in that file reads
  * or writes.
  *
  * Five sub-objects, and every one's asserted size closes EXACTLY on the next named
@@ -104,7 +104,7 @@ struct daKpa_c : dActor_c {
     s8  mHealth;              /* 0x41e -- hits left; set from a per-variant table (1, 1, 3) */
     u8  pad_41f[0x1];
     u16 unk_420;              /* 0x420 -- zeroed at init, never read in d_a_kpa.cpp */
-    u8  unk_422;              /* 0x422 -- set to 1 during the hurt hop and the defeat launch and cleared to 0 in the idle state; never read in d_a_kpa.cpp */
+    u8  mAirborne;              /* 0x422 -- set to 1 during the hurt hop and the defeat launch and cleared to 0 in the idle state; never read in d_a_kpa.cpp */
     u8  mStep;                /* 0x423 -- step within the current state; reset on every state change */
     u8 mTalkStep;             /* 0x424 -- step of the intro conversation (RunIntroTalk) */
     u8  mHoldStep;            /* 0x425 -- step of the held handler (mHoldState 1) */

@@ -79,6 +79,7 @@ static inline int IsActorID(const dActor_c *actor, int id) {
 }
 
 #include "BgChEvt.h"
+#include "sound_data.h"
 
 int BgChEvt::NotifyFloorGroundPounded(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
@@ -300,7 +301,7 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
                     hurtFrom2.z = from->z;
                 }
                 if (((daPly_c *)player)->Hurt(hurtFrom2, 1, 0xc000, 1, 0, 1) != 0)
-                    Sound::PlayBank0(0xb5, owner->mCamSpacePos);
+                    Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, owner->mCamSpacePos);
                 return 1;
             }
         }
@@ -468,7 +469,7 @@ void dBgActor_c::Kill()
     dustPos.y = pos.y;
     dustPos.z = pos.z;
     PoofDustAt(dustPos);
-    Sound::PlayBank3(0x41, mCamSpacePos);
+    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
 

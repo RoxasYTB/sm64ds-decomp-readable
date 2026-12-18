@@ -36,6 +36,8 @@ enum d_a_obj_cannon_shutter_AssetId {
 #include "decl_common.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
+#include "Sublevel.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_cannon_shutter_ActorId {
@@ -154,7 +156,7 @@ int daObjCannonShutter_c::Behavior() {
 
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Render() {
-    if (gCurrentSublevel == 6 && gCurrentStarId == 1 && (param1 & 0xff) == 1)
+    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 1 && (param1 & 0xff) == 1)
         return 1;
     if (mCannonOpen != 0)
         return 1;
@@ -176,7 +178,7 @@ int daObjCannonShutter_c::CleanupResources() {
 /* Called from ov084's daRedBombhei_c cutscene: plays sound 0x47 and sets
    mOpening, which Behavior turns into the slide-down-then-forward motion. */
 void daObjCannonShutter_c::StartOpening() {
-    Sound_PlayBank3_2D(0x47);
+    Sound_PlayBank3_2D(NCS_SE_SCT_TAIHOUCAP_OPEN);
     mOpening = 1;
 }
 
