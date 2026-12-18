@@ -653,7 +653,7 @@
       "source": "0x021149d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02113c6c",
+      "symbol": "sObjKiFuneClps0",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02113c6c"
@@ -663,7 +663,7 @@
       "source": "0x021149d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02113c4c",
+      "symbol": "sObjKiFuneClps1",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02113c4c"

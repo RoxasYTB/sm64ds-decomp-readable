@@ -18,7 +18,7 @@
  * Notes:
  * - Behavior's 16-byte frame is the Vector3 copy of mPos it raises
  *   before handing to the star; the copy itself is optimised away.
- * - data_ov030_02114ee4 is the CLPS block SetFile is handed, in overlay data
+ * - sObjHmBsktClps is the CLPS block SetFile is handed, in overlay data
  *   this TU does not own.
  * - g_profile_HM_BASKET lives outside this TU.
  * - The destructor is inline: out of line emits D0 before D1.
@@ -39,7 +39,7 @@ struct KCL_File;
 
 extern ClsnFile data_ov030_02115c80;  /* the KCL */
 extern ModelFile data_ov030_02115c88; /* the BMD */
-extern CLPS_Block data_ov030_02114ee4;
+extern CLPS_Block sObjHmBsktClps;
 
 daObjHmBskt_c *daObjHmBskt_c_classInit() {
     return new daObjHmBskt_c();
@@ -61,7 +61,7 @@ s32 daObjHmBskt_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *clsnFile = dBgW_Kc::LoadFile(data_ov030_02115c80);
-    mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, data_ov030_02114ee4);
+    mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, sObjHmBsktClps);
 
     Vector3 starPos;
     starPos.x = mPos.x;

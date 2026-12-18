@@ -15,7 +15,7 @@
  * ROM's disagree.
  *
  * What stays: data_ov043_021125e0 / 021125e8 are this overlay's KCL/BMD
- *   handles. data_ov043_02111c00 is the CLPS block in overlay .data this
+ *   handles. sObjKm1UkishimaClps is the CLPS block in overlay .data this
  *   TU does not own.
  * What stays: inline destructor (out-of-line emits D0 before D1).
  */
@@ -39,7 +39,7 @@ extern ClsnFile data_ov043_021125e0;  /* the KCL  */
 extern ModelFile data_ov043_021125e8; /* the BMD  */
 
 /* The island's floor and wall pair. */
-extern CLPS_Block data_ov043_02111c00;
+extern CLPS_Block sObjKm1UkishimaClps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -63,7 +63,7 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov043_021125e0);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov043_02111c00);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjKm1UkishimaClps);
 
     /* The mesh moves with the actor's velocity rather than its transform --
        the island slides, it does not carry a rotating platform's matrix. */

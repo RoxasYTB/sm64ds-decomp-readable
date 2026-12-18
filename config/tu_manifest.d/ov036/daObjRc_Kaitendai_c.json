@@ -327,7 +327,7 @@
             ]
           },
           {
-            "section": ".data.data_ov036_02112bc8",
+            "section": ".data.sObjRcKaitendaiClps",
             "original": [
               31
             ],
@@ -717,7 +717,7 @@
       "source": "0x02113b34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov036_02112bc8",
+      "symbol": "sObjRcKaitendaiClps",
       "addend": 0,
       "target_module": "ov036",
       "target_address": "0x02112bc8"

@@ -23,7 +23,7 @@
  *
  * The two resource handles below (model gDlPyramidModelFile, collision
  * gDlPyramidCollisionFile) are defined by this TU; mwcc builds
- * __sinit_d_a_obj_dl_pyramid.cpp from them. data_ov024_021129f0 is the
+ * __sinit_d_a_obj_dl_pyramid.cpp from them. sObjDlPyramidClps is the
  * stage collision-property block in d_s_map_ov024.c.
  */
 
@@ -47,7 +47,7 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 struct BMD_File;
 struct KCL_File;
 
-extern CLPS_Block data_ov024_021129f0;
+extern CLPS_Block sObjDlPyramidClps;
 
 /* The retail static initializer constructs these two 8-byte resource handles
  * in source order (model 1501, then collision 1502) and lets the C++ runtime
@@ -204,7 +204,7 @@ int daObjDlPyramid_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnMatrix();
     KCL_File *kcl = dBgW_Kc::LoadFile(gDlPyramidCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, data_ov024_021129f0);
+    mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, sObjDlPyramidClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.Enable(this);
     mHomePos.x = mPos.x;

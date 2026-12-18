@@ -1,3 +1,6 @@
+/* Stage data of level 13 (files data/stage/cave/: Hazy Maze Cave). The level record
+ * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
+ * its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -6,236 +9,236 @@
 
 /* Definition order is what makes the compiler's size sort match address order. */
 
-extern u16 data_ov021_02113764[2];
-extern const u16 data_ov021_02112f10[2];
-extern u32 data_ov021_02113760[1];
-extern const fx32 data_ov021_02112f18[1];
-extern const BTAMaterialRecord data_ov021_02112f20[1];
-extern LevelRec data_ov021_021138c4;
-extern const fx32 data_ov021_02112f58[181];
-extern const fx32 data_ov021_0211322c[181];
-extern const u16 data_ov021_02112f14[2];
-extern const fx32 data_ov021_02112f1c[1];
-extern ObjTable data_ov021_021137c8;
-extern ObjSubTable data_ov021_021137b0[1];
-extern SimpleEntry data_ov021_02113770[1];
-extern ObjTable data_ov021_021137a0;
-extern ObjTable data_ov021_02113778;
-extern char data_ov021_021137c0[8];
-extern FogEntry data_ov021_02113790[1];
-extern ObjTable data_ov021_021137b8;
-extern ObjTable data_ov021_02113780;
-extern ObjTable data_ov021_02113798;
-extern ObjTable data_ov021_021137a8;
-extern ObjTable data_ov021_021137d0;
-extern ObjTable data_ov021_021137d8;
-extern struct PathDef data_ov021_02113768[1];
-extern ObjSubTable data_ov021_02113788[1];
-extern char data_ov021_021137e0[12];
-extern ViewEntry data_ov021_021137fc[1];
-extern StandardEntry data_ov021_0211386c[1];
-extern StandardEntry data_ov021_0211380c[1];
-extern StandardEntry data_ov021_0211381c[1];
-extern ObjSubTable data_ov021_0211382c[2];
-extern ExitEntry data_ov021_021137ec[1];
-extern ObjSubTable data_ov021_0211383c[2];
-extern StandardEntry data_ov021_0211384c[1];
-extern ObjSubTable data_ov021_0211385c[2];
-extern ObjSubTable data_ov021_0211387c[3];
-extern BTA_File data_ov021_02113894;
-extern BTA_File data_ov021_021138ac;
-extern const BTAMaterialRecord data_ov021_02112f3c[1];
-extern CLPS_Block data_ov021_02113a60;
-extern CLPS_Block data_ov021_02113a80;
+extern u16 sCaveMinimapTiles[2];
+extern const u16 sCaveArea5TexAnimRotations[2];
+extern u32 sCaveStarCamera[1];
+extern const fx32 sCaveArea2TexAnimScales[1];
+extern const BTAMaterialRecord sCaveArea2TexAnimMaterials[1];
+extern LevelRec sCaveLevelInfo;
+extern const fx32 sCaveArea2TexAnimTranslations[181];
+extern const fx32 sCaveArea5TexAnimTranslations[181];
+extern const u16 sCaveArea2TexAnimRotations[2];
+extern const fx32 sCaveArea5TexAnimScales[1];
+extern ObjTable sCaveArea5ObjTable;
+extern ObjSubTable sCaveArea7ObjSubTables[1];
+extern SimpleEntry sCaveArea6SimpleObjects[1];
+extern ObjTable sCaveArea2ObjTable;
+extern ObjTable sCaveArea1ObjTable;
+extern char sCaveArea2TexAnimMaterialName[8];
+extern FogEntry sCaveFog[1];
+extern ObjTable sCaveArea4ObjTable;
+extern ObjTable sCaveArea3ObjTable;
+extern ObjTable sCaveObjTable;
+extern ObjTable sCaveArea7ObjTable;
+extern ObjTable sCaveArea6ObjTable;
+extern ObjTable sCaveArea0ObjTable;
+extern struct PathDef sCavePaths[1];
+extern ObjSubTable sCaveArea4ObjSubTables[1];
+extern char sCaveArea5TexAnimMaterialName[12];
+extern ViewEntry sCaveViews[1];
+extern StandardEntry sCaveArea4Objects[1];
+extern StandardEntry sCaveArea1Star2Objects[1];
+extern StandardEntry sCaveArea6Objects[1];
+extern ObjSubTable sCaveArea6ObjSubTables[2];
+extern ExitEntry sCaveExits[1];
+extern ObjSubTable sCaveArea2ObjSubTables[2];
+extern StandardEntry sCaveArea7Objects[1];
+extern ObjSubTable sCaveArea3ObjSubTables[2];
+extern ObjSubTable sCaveArea1ObjSubTables[3];
+extern BTA_File sCaveArea2TexAnim;
+extern BTA_File sCaveArea5TexAnim;
+extern const BTAMaterialRecord sCaveArea5TexAnimMaterials[1];
+extern CLPS_Block sObjCvNewsLiftClps0;
+extern CLPS_Block sObjCvNewsLiftClps1;
 extern CLPS_Block data_ov021_02113aa0;
-extern StandardEntry data_ov021_02113ac0[2];
-extern StandardEntry data_ov021_021138e0[2];
-extern StandardEntry data_ov021_02113900[2];
-extern StandardEntry data_ov021_02113920[2];
-extern StandardEntry data_ov021_02113940[2];
-extern StandardEntry data_ov021_02113960[2];
-extern StandardEntry data_ov021_02113980[2];
-extern StandardEntry data_ov021_021139a0[2];
-extern StandardEntry data_ov021_021139c0[2];
-extern StandardEntry data_ov021_021139e0[2];
-extern CLPS_Block data_ov021_02113a00;
-extern StandardEntry data_ov021_02113a20[2];
-extern StandardEntry data_ov021_02113a40[2];
-extern SimpleEntry data_ov021_02113ae0[5];
-extern StandardEntry data_ov021_02113b08[3];
-extern ObjSubTable data_ov021_02113b38[8];
-extern ObjSubTable data_ov021_02113bc0[9];
-extern ObjSubTable data_ov021_02113b78[9];
-extern StandardEntry data_ov021_02113c08[5];
-extern SimpleEntry data_ov021_02113c58[10];
-extern Area data_ov021_02113ca8[8];
-extern SimpleEntry data_ov021_02113d08[13];
-extern SimpleEntry data_ov021_02113d70[13];
-extern DoorEntry data_ov021_02113dd8[12];
-extern StandardEntry data_ov021_02113f08[10];
-extern StandardEntry data_ov021_02113e68[10];
-extern SimpleEntry data_ov021_02113fa8[24];
-extern CLPS_Block224 data_ov021_02114068;
-extern StandardEntry data_ov021_02114148[14];
-extern PathNode data_ov021_02114228[49];
-extern StandardEntry data_ov021_02114350[30];
-extern StandardEntry data_ov021_02114530[33];
+extern StandardEntry sCaveArea5Star2Objects[2];
+extern StandardEntry sCaveArea5Star3Objects[2];
+extern StandardEntry sCaveArea5Star4Objects[2];
+extern StandardEntry sCaveArea0Star2Objects[2];
+extern StandardEntry sCaveArea5Star5Objects[2];
+extern StandardEntry sCaveArea0Star5Objects[2];
+extern StandardEntry sCaveArea5Star6Objects[2];
+extern StandardEntry sCaveArea0Star4Objects[2];
+extern StandardEntry sCaveArea0Star7Objects[2];
+extern StandardEntry sCaveArea5Star7Objects[2];
+extern CLPS_Block sObjCvShutterClps;
+extern StandardEntry sCaveArea0Star3Objects[2];
+extern StandardEntry sCaveArea0Star6Objects[2];
+extern SimpleEntry sCaveArea0SimpleObjects[5];
+extern StandardEntry sCaveArea5Star1Objects[3];
+extern ObjSubTable sCaveArea0ObjSubTables[8];
+extern ObjSubTable sCaveArea5ObjSubTables[9];
+extern ObjSubTable sCaveObjSubTables[9];
+extern StandardEntry sCaveEntrances[5];
+extern SimpleEntry sCaveArea1SimpleObjects[10];
+extern Area sCaveAreas[8];
+extern SimpleEntry sCaveArea2SimpleObjects[13];
+extern SimpleEntry sCaveArea3SimpleObjects[13];
+extern DoorEntry sCaveDoors[12];
+extern StandardEntry sCaveArea3Objects[10];
+extern StandardEntry sCaveArea0Objects[10];
+extern SimpleEntry sCaveArea5SimpleObjects[24];
+extern CLPS_Block224 sCaveClps;
+extern StandardEntry sCaveArea5Objects[14];
+extern PathNode sCavePathNodes[49];
+extern StandardEntry sCaveArea2Objects[30];
+extern StandardEntry sCaveArea1Objects[33];
 
-const u16 data_ov021_02112f14[2] = {0x0000, 0x0000};
+const u16 sCaveArea2TexAnimRotations[2] = {0x0000, 0x0000};
 
-const fx32 data_ov021_02112f1c[1] = {0x00001000};
+const fx32 sCaveArea5TexAnimScales[1] = {0x00001000};
 
-const u16 data_ov021_02112f10[2] = {0x0000, 0x0000};
+const u16 sCaveArea5TexAnimRotations[2] = {0x0000, 0x0000};
 
-u16 data_ov021_02113764[2] = {0x0707, 0x0708};
+u16 sCaveMinimapTiles[2] = {0x0707, 0x0708};
 
-const fx32 data_ov021_02112f18[1] = {0x00001000};
+const fx32 sCaveArea2TexAnimScales[1] = {0x00001000};
 
-u32 data_ov021_02113760[1] = {0x00000004};
+u32 sCaveStarCamera[1] = {0x00000004};
 
-struct PathDef data_ov021_02113768[1] = {
+struct PathDef sCavePaths[1] = {
     {0x0000, 0x31, 0xff, 0xff, 0xff},
 };
 
-ObjTable data_ov021_02113780 = {0x0002, {0x00, 0x00}, (void *)&data_ov021_0211385c};
+ObjTable sCaveArea3ObjTable = {0x0002, {0x00, 0x00}, (void *)&sCaveArea3ObjSubTables};
 
-ObjSubTable data_ov021_02113788[1] = {
-    {0x00, 0x01, {0x00, 0x00}, (void *)&data_ov021_0211386c},
+ObjSubTable sCaveArea4ObjSubTables[1] = {
+    {0x00, 0x01, {0x00, 0x00}, (void *)&sCaveArea4Objects},
 };
 
-ObjTable data_ov021_02113778 = {0x0003, {0x00, 0x00}, (void *)&data_ov021_0211387c};
+ObjTable sCaveArea1ObjTable = {0x0003, {0x00, 0x00}, (void *)&sCaveArea1ObjSubTables};
 
-ObjTable data_ov021_021137d0 = {0x0002, {0x00, 0x00}, (void *)&data_ov021_0211382c};
+ObjTable sCaveArea6ObjTable = {0x0002, {0x00, 0x00}, (void *)&sCaveArea6ObjSubTables};
 
-ObjTable data_ov021_021137a0 = {0x0002, {0x00, 0x00}, (void *)&data_ov021_0211383c};
+ObjTable sCaveArea2ObjTable = {0x0002, {0x00, 0x00}, (void *)&sCaveArea2ObjSubTables};
 
-ObjTable data_ov021_02113798 = {0x0009, {0x00, 0x00}, (void *)&data_ov021_02113b78};
+ObjTable sCaveObjTable = {0x0009, {0x00, 0x00}, (void *)&sCaveObjSubTables};
 
-ObjSubTable data_ov021_021137b0[1] = {
-    {0x00, 0x01, {0x00, 0x00}, (void *)&data_ov021_0211384c},
+ObjSubTable sCaveArea7ObjSubTables[1] = {
+    {0x00, 0x01, {0x00, 0x00}, (void *)&sCaveArea7Objects},
 };
 
-FogEntry data_ov021_02113790[1] = {
+FogEntry sCaveFog[1] = {
     {0x01, {0x00, 0x00, 0x00}, 0x7e20, 0xc048},
 };
 
-ObjTable data_ov021_021137b8 = {0x0001, {0x00, 0x00}, (void *)&data_ov021_02113788};
+ObjTable sCaveArea4ObjTable = {0x0001, {0x00, 0x00}, (void *)&sCaveArea4ObjSubTables};
 
-ObjTable data_ov021_021137c8 = {0x0009, {0x00, 0x00}, (void *)&data_ov021_02113bc0};
+ObjTable sCaveArea5ObjTable = {0x0009, {0x00, 0x00}, (void *)&sCaveArea5ObjSubTables};
 
-ObjTable data_ov021_021137a8 = {0x0001, {0x00, 0x00}, (void *)&data_ov021_021137b0};
+ObjTable sCaveArea7ObjTable = {0x0001, {0x00, 0x00}, (void *)&sCaveArea7ObjSubTables};
 
-SimpleEntry data_ov021_02113770[1] = {
+SimpleEntry sCaveArea6SimpleObjects[1] = {
     {0x063d, 0x1806, (s16)0xef02, 0x08ca},
 };
 
-ObjTable data_ov021_021137d8 = {0x0008, {0x00, 0x00}, (void *)&data_ov021_02113b38};
+ObjTable sCaveArea0ObjTable = {0x0008, {0x00, 0x00}, (void *)&sCaveArea0ObjSubTables};
 
-char data_ov021_021137c0[8] = "mat_gas";
+char sCaveArea2TexAnimMaterialName[8] = "mat_gas";
 
-char data_ov021_021137e0[12] = "mat_zy_mizu";
+char sCaveArea5TexAnimMaterialName[12] = "mat_zy_mizu";
 
-ExitEntry data_ov021_021137ec[1] = {
+ExitEntry sCaveExits[1] = {
     {0x0cc6, (s16)0xee9e, 0x13c9, (s16)0xc000, 0x0000, {0x21, 0x00, 0xff, 0x77}},
 };
 
-ViewEntry data_ov021_021137fc[1] = {
+ViewEntry sCaveViews[1] = {
     {0x02, 0xff, (s16)0xe250, 0x0960, 0x1de2, {0x00, 0x00}, 0x6000, 0x0000},
 };
 
-StandardEntry data_ov021_0211380c[1] = {
+StandardEntry sCaveArea1Star2Objects[1] = {
     {0x0014, 0x02eb, 0x03e8, 0x1a05, 0x0003, 0x4000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_0211381c[1] = {
+StandardEntry sCaveArea6Objects[1] = {
     {0x0092, 0x0c4e, (s16)0xecdc, 0x08ca, 0x0000, (s16)0xc000, 0x0000, 0x0001},
 };
 
-ObjSubTable data_ov021_0211382c[2] = {
-    {0x00, 0x01, {0x00, 0x00}, (void *)&data_ov021_0211381c},
-    {0x05, 0x01, {0x00, 0x00}, (void *)&data_ov021_02113770},
+ObjSubTable sCaveArea6ObjSubTables[2] = {
+    {0x00, 0x01, {0x00, 0x00}, (void *)&sCaveArea6Objects},
+    {0x05, 0x01, {0x00, 0x00}, (void *)&sCaveArea6SimpleObjects},
 };
 
-StandardEntry data_ov021_0211386c[1] = {
+StandardEntry sCaveArea4Objects[1] = {
     {0x00e8, (s16)0xf542, 0x0897, (s16)0xf66e, 0x0a69, 0x0000, (s16)0xffff, 0x0000},
 };
 
-ObjSubTable data_ov021_0211383c[2] = {
-    {0x00, 0x1e, {0x00, 0x00}, (void *)&data_ov021_02114350},
-    {0x05, 0x0d, {0x00, 0x00}, (void *)&data_ov021_02113d08},
+ObjSubTable sCaveArea2ObjSubTables[2] = {
+    {0x00, 0x1e, {0x00, 0x00}, (void *)&sCaveArea2Objects},
+    {0x05, 0x0d, {0x00, 0x00}, (void *)&sCaveArea2SimpleObjects},
 };
 
-StandardEntry data_ov021_0211384c[1] = {
+StandardEntry sCaveArea7Objects[1] = {
     {0x002a, 0x0cc6, (s16)0xee9e, 0x1397, (s16)0xc000, 0x0000, 0x0000, 0x2466},
 };
 
-ObjSubTable data_ov021_0211385c[2] = {
-    {0x00, 0x0a, {0x00, 0x00}, (void *)&data_ov021_02113f08},
-    {0x05, 0x0d, {0x00, 0x00}, (void *)&data_ov021_02113d70},
+ObjSubTable sCaveArea3ObjSubTables[2] = {
+    {0x00, 0x0a, {0x00, 0x00}, (void *)&sCaveArea3Objects},
+    {0x05, 0x0d, {0x00, 0x00}, (void *)&sCaveArea3SimpleObjects},
 };
 
-ObjSubTable data_ov021_0211387c[3] = {
-    {0x00, 0x21, {0x00, 0x00}, (void *)&data_ov021_02114530},
-    {0x05, 0x0a, {0x00, 0x00}, (void *)&data_ov021_02113c58},
-    {0x40, 0x01, {0x00, 0x00}, (void *)&data_ov021_0211380c},
+ObjSubTable sCaveArea1ObjSubTables[3] = {
+    {0x00, 0x21, {0x00, 0x00}, (void *)&sCaveArea1Objects},
+    {0x05, 0x0a, {0x00, 0x00}, (void *)&sCaveArea1SimpleObjects},
+    {0x40, 0x01, {0x00, 0x00}, (void *)&sCaveArea1Star2Objects},
 };
 
-BTA_File data_ov021_02113894 = {0x00b5,
+BTA_File sCaveArea2TexAnim = {0x00b5,
                                 0,
-                                (fx32 *)&data_ov021_02112f18,
-                                (u16 *)&data_ov021_02112f14,
-                                (fx32 *)&data_ov021_02112f58,
+                                (fx32 *)&sCaveArea2TexAnimScales,
+                                (u16 *)&sCaveArea2TexAnimRotations,
+                                (fx32 *)&sCaveArea2TexAnimTranslations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov021_02112f20};
+                                (BTAMaterialRecord *)&sCaveArea2TexAnimMaterials};
 
-BTA_File data_ov021_021138ac = {0x00b5,
+BTA_File sCaveArea5TexAnim = {0x00b5,
                                 0,
-                                (fx32 *)&data_ov021_02112f1c,
-                                (u16 *)&data_ov021_02112f10,
-                                (fx32 *)&data_ov021_0211322c,
+                                (fx32 *)&sCaveArea5TexAnimScales,
+                                (u16 *)&sCaveArea5TexAnimRotations,
+                                (fx32 *)&sCaveArea5TexAnimTranslations,
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov021_02112f3c};
+                                (BTAMaterialRecord *)&sCaveArea5TexAnimMaterials};
 
-LevelRec data_ov021_021138c4 = {(struct CLPS_Block *)&data_ov021_02114068,
-                                (struct ObjTable *)&data_ov021_02113798,
+LevelRec sCaveLevelInfo = {(struct CLPS_Block *)&sCaveClps,
+                                (struct ObjTable *)&sCaveObjTable,
                                 0x0709,
                                 0x0706,
                                 0x070a,
                                 0x070b,
-                                (struct Area *)&data_ov021_02113ca8,
+                                (struct Area *)&sCaveAreas,
                                 0x08,
                                 0x00,
                                 0x0640,
                                 0x0000000f};
 
-const BTAMaterialRecord data_ov021_02112f20[1] = {
-    {0xffff, 0x0000, (char *)&data_ov021_021137c0, {1, 0}, {1, 0}, {1, 0}, {181, 0}, {181, 0}},
+const BTAMaterialRecord sCaveArea2TexAnimMaterials[1] = {
+    {0xffff, 0x0000, (char *)&sCaveArea2TexAnimMaterialName, {1, 0}, {1, 0}, {1, 0}, {181, 0}, {181, 0}},
 };
 
-const BTAMaterialRecord data_ov021_02112f3c[1] = {
-    {0xffff, 0x0000, (char *)&data_ov021_021137e0, {1, 0}, {1, 0}, {1, 0}, {181, 0}, {181, 0}},
+const BTAMaterialRecord sCaveArea5TexAnimMaterials[1] = {
+    {0xffff, 0x0000, (char *)&sCaveArea5TexAnimMaterialName, {1, 0}, {1, 0}, {1, 0}, {181, 0}, {181, 0}},
 };
 
-StandardEntry data_ov021_02113a20[2] = {
+StandardEntry sCaveArea0Star3Objects[2] = {
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2},
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-StandardEntry data_ov021_02113a40[2] = {
+StandardEntry sCaveArea0Star6Objects[2] = {
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2},
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-CLPS_Block data_ov021_02113a60 = {
+CLPS_Block sObjCvNewsLiftClps0 = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov021_02113a80 = {
+CLPS_Block sObjCvNewsLiftClps1 = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -249,111 +252,111 @@ CLPS_Block data_ov021_02113aa0 = {
     {{0x00058fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov021_02113ac0[2] = {
+StandardEntry sCaveArea5Star2Objects[2] = {
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_021138e0[2] = {
+StandardEntry sCaveArea5Star3Objects[2] = {
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_02113900[2] = {
+StandardEntry sCaveArea5Star4Objects[2] = {
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_02113920[2] = {
+StandardEntry sCaveArea0Star2Objects[2] = {
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2},
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-StandardEntry data_ov021_02113940[2] = {
+StandardEntry sCaveArea5Star5Objects[2] = {
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_02113960[2] = {
+StandardEntry sCaveArea0Star5Objects[2] = {
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2},
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-StandardEntry data_ov021_02113980[2] = {
+StandardEntry sCaveArea5Star6Objects[2] = {
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_021139a0[2] = {
+StandardEntry sCaveArea0Star4Objects[2] = {
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2},
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-StandardEntry data_ov021_021139c0[2] = {
+StandardEntry sCaveArea0Star7Objects[2] = {
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf2f2},
     {0x000f, (s16)0xf448, 0x07d0, 0x13ec, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-StandardEntry data_ov021_021139e0[2] = {
+StandardEntry sCaveArea5Star7Objects[2] = {
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-CLPS_Block data_ov021_02113a00 = {
+CLPS_Block sObjCvShutterClps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-SimpleEntry data_ov021_02113ae0[5] = {
+SimpleEntry sCaveArea0SimpleObjects[5] = {
     {0xe225, (s16)0xf66e, 0x07d0, 0x1216}, {0xe225, (s16)0xf704, 0x07d0, 0x1180},
     {0xe225, (s16)0xf79a, 0x07d0, 0x10ea}, {0xe225, (s16)0xf830, 0x07d0, 0x109a},
     {0xe225, (s16)0xf8c6, 0x07d0, 0x104a},
 };
 
-StandardEntry data_ov021_02113b08[3] = {
+StandardEntry sCaveArea5Star1Objects[3] = {
     {0x0014, (s16)0xf0a0, (s16)0xf63c, (s16)0xe51e, 0x00ff, 0x0000, 0x0000, 0x0b28},
     {0x0101, (s16)0xf286, (s16)0xeda4, 0x0dac, 0x0000, 0x0000, 0x0000, 0xff01},
     {0x000f, (s16)0xecd6, (s16)0xf0bc, (s16)0xf145, 0x0000, 0x0000, 0x0000, 0xf0f2},
 };
 
-ObjSubTable data_ov021_02113b38[8] = {
-    {0x00, 0x0a, {0x00, 0x00}, (void *)&data_ov021_02113e68},
-    {0x05, 0x05, {0x00, 0x00}, (void *)&data_ov021_02113ae0},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113920},
-    {0x60, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113a20},
-    {0x80, 0x02, {0x00, 0x00}, (void *)&data_ov021_021139a0},
-    {0xa0, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113960},
-    {0xc0, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113a40},
-    {0xe0, 0x02, {0x00, 0x00}, (void *)&data_ov021_021139c0},
+ObjSubTable sCaveArea0ObjSubTables[8] = {
+    {0x00, 0x0a, {0x00, 0x00}, (void *)&sCaveArea0Objects},
+    {0x05, 0x05, {0x00, 0x00}, (void *)&sCaveArea0SimpleObjects},
+    {0x40, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star2Objects},
+    {0x60, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star3Objects},
+    {0x80, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star4Objects},
+    {0xa0, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star5Objects},
+    {0xc0, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star6Objects},
+    {0xe0, 0x02, {0x00, 0x00}, (void *)&sCaveArea0Star7Objects},
 };
 
-ObjSubTable data_ov021_02113b78[9] = {
-    {0x02, 0x31, {0x00, 0x00}, (void *)&data_ov021_02114228},
-    {0x03, 0x01, {0x00, 0x00}, (void *)&data_ov021_02113768},
-    {0x04, 0x01, {0x00, 0x00}, (void *)&data_ov021_021137fc},
-    {0x0b, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113764},
-    {0x01, 0x05, {0x00, 0x00}, (void *)&data_ov021_02113c08},
-    {0x08, 0x01, {0x00, 0x00}, (void *)&data_ov021_02113790},
-    {0x09, 0x0c, {0x00, 0x00}, (void *)&data_ov021_02113dd8},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&data_ov021_02113760},
-    {0x0a, 0x01, {0x00, 0x00}, (void *)&data_ov021_021137ec},
+ObjSubTable sCaveObjSubTables[9] = {
+    {0x02, 0x31, {0x00, 0x00}, (void *)&sCavePathNodes},
+    {0x03, 0x01, {0x00, 0x00}, (void *)&sCavePaths},
+    {0x04, 0x01, {0x00, 0x00}, (void *)&sCaveViews},
+    {0x0b, 0x02, {0x00, 0x00}, (void *)&sCaveMinimapTiles},
+    {0x01, 0x05, {0x00, 0x00}, (void *)&sCaveEntrances},
+    {0x08, 0x01, {0x00, 0x00}, (void *)&sCaveFog},
+    {0x09, 0x0c, {0x00, 0x00}, (void *)&sCaveDoors},
+    {0x0e, 0x01, {0x00, 0x00}, (void *)&sCaveStarCamera},
+    {0x0a, 0x01, {0x00, 0x00}, (void *)&sCaveExits},
 };
 
-ObjSubTable data_ov021_02113bc0[9] = {
-    {0x00, 0x0e, {0x00, 0x00}, (void *)&data_ov021_02114148},
-    {0x05, 0x18, {0x00, 0x00}, (void *)&data_ov021_02113fa8},
-    {0x20, 0x03, {0x00, 0x00}, (void *)&data_ov021_02113b08},
-    {0x40, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113ac0},
-    {0x60, 0x02, {0x00, 0x00}, (void *)&data_ov021_021138e0},
-    {0x80, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113900},
-    {0xa0, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113940},
-    {0xc0, 0x02, {0x00, 0x00}, (void *)&data_ov021_02113980},
-    {0xe0, 0x02, {0x00, 0x00}, (void *)&data_ov021_021139e0},
+ObjSubTable sCaveArea5ObjSubTables[9] = {
+    {0x00, 0x0e, {0x00, 0x00}, (void *)&sCaveArea5Objects},
+    {0x05, 0x18, {0x00, 0x00}, (void *)&sCaveArea5SimpleObjects},
+    {0x20, 0x03, {0x00, 0x00}, (void *)&sCaveArea5Star1Objects},
+    {0x40, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star2Objects},
+    {0x60, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star3Objects},
+    {0x80, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star4Objects},
+    {0xa0, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star5Objects},
+    {0xc0, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star6Objects},
+    {0xe0, 0x02, {0x00, 0x00}, (void *)&sCaveArea5Star7Objects},
 };
 
-SimpleEntry data_ov021_02113c58[10] = {
+SimpleEntry sCaveArea1SimpleObjects[10] = {
     {0x043f, 0x0e9f, 0x0032, 0x12e0}, {0x4226, 0x1a2c, 0x03e8, 0x0c80},
     {0x4226, 0x15ff, 0x07d0, 0x16ac}, {0x4226, 0x0b22, 0x07d0, 0x1900},
     {0x4226, 0x0802, 0x07d0, 0x1900}, {0x4226, 0x1240, 0x0834, 0x0ee8},
@@ -361,7 +364,7 @@ SimpleEntry data_ov021_02113c58[10] = {
     {0x4e26, 0x1036, 0x044c, 0x157c}, {0xce3f, 0x047a, 0x04e2, 0x1098},
 };
 
-StandardEntry data_ov021_02113c08[5] = {
+StandardEntry sCaveEntrances[5] = {
     {0x0000, (s16)0xe428, 0x0ed8, 0x1bda, 0x0000, 0x6000, 0x0000, 0x0500},
     {0x0000, (s16)0xe318, 0x083e, 0x1b8a, 0x0000, 0x6000, 0x0000, 0x0000},
     {0x0000, (s16)0xe3e0, 0x083e, 0x1c20, 0x0000, 0x6000, 0x0000, 0x0000},
@@ -369,24 +372,24 @@ StandardEntry data_ov021_02113c08[5] = {
     {0x0000, (s16)0xe93c, 0x057a, (s16)0xf1cb, 0x0000, 0x0000, 0x0000, 0x007b},
 };
 
-Area data_ov021_02113ca8[8] = {
-    {(struct ObjTable *)&data_ov021_021137d8, 0, 0x01, {0x00, 0xb8, 0x0b}},
-    {(struct ObjTable *)&data_ov021_02113778, 0, 0x01, {0x00, 0xa0, 0x0f}},
-    {(struct ObjTable *)&data_ov021_021137a0,
-     (void *)&data_ov021_02113894,
+Area sCaveAreas[8] = {
+    {(struct ObjTable *)&sCaveArea0ObjTable, 0, 0x01, {0x00, 0xb8, 0x0b}},
+    {(struct ObjTable *)&sCaveArea1ObjTable, 0, 0x01, {0x00, 0xa0, 0x0f}},
+    {(struct ObjTable *)&sCaveArea2ObjTable,
+     (void *)&sCaveArea2TexAnim,
      0x01,
      {0x00, 0xe8, 0x03}},
-    {(struct ObjTable *)&data_ov021_02113780, 0, 0x01, {0x00, 0xd8, 0x0d}},
-    {(struct ObjTable *)&data_ov021_021137b8, 0, 0x01, {0x00, 0xe4, 0x0c}},
-    {(struct ObjTable *)&data_ov021_021137c8,
-     (void *)&data_ov021_021138ac,
+    {(struct ObjTable *)&sCaveArea3ObjTable, 0, 0x01, {0x00, 0xd8, 0x0d}},
+    {(struct ObjTable *)&sCaveArea4ObjTable, 0, 0x01, {0x00, 0xe4, 0x0c}},
+    {(struct ObjTable *)&sCaveArea5ObjTable,
+     (void *)&sCaveArea5TexAnim,
      0x00,
      {0x00, 0xf0, 0x0a}},
-    {(struct ObjTable *)&data_ov021_021137d0, 0, 0x00, {0x00, 0x04, 0xf2}},
-    {(struct ObjTable *)&data_ov021_021137a8, 0, 0x00, {0x00, 0x94, 0xf3}},
+    {(struct ObjTable *)&sCaveArea6ObjTable, 0, 0x00, {0x00, 0x04, 0xf2}},
+    {(struct ObjTable *)&sCaveArea7ObjTable, 0, 0x00, {0x00, 0x94, 0xf3}},
 };
 
-SimpleEntry data_ov021_02113d08[13] = {
+SimpleEntry sCaveArea2SimpleObjects[13] = {
     {0xe225, 0x0b86, 0x00c8, 0x01f4},           {0xe225, 0x0af0, 0x00c8, 0x01f4},
     {0xe225, 0x0a5a, 0x00c8, 0x01f4},           {0xe225, 0x09c4, 0x00c8, 0x01f4},
     {0xe225, 0x092e, 0x00c8, 0x01f4},           {0x0227, 0x0fa0, (s16)0xfc18, (s16)0xf510},
@@ -396,7 +399,7 @@ SimpleEntry data_ov021_02113d08[13] = {
     {0xff0e, 0x107d, (s16)0xfc18, (s16)0xf93f},
 };
 
-SimpleEntry data_ov021_02113d70[13] = {
+SimpleEntry sCaveArea3SimpleObjects[13] = {
     {0x0a3d, (s16)0xe732, 0x0a28, (s16)0xf9c0}, {0xe225, (s16)0xec46, 0x0a6e, (s16)0xf830},
     {0xe225, (s16)0xebe2, 0x0a6e, (s16)0xf8c6}, {0xe225, (s16)0xeb7e, 0x0a6e, (s16)0xf95c},
     {0xe225, (s16)0xeb1a, 0x0a6e, (s16)0xf9f2}, {0xe225, (s16)0xeab6, 0x0a6e, (s16)0xfa88},
@@ -406,7 +409,7 @@ SimpleEntry data_ov021_02113d70[13] = {
     {0x4c3f, (s16)0xe932, 0x073a, (s16)0xe5a4},
 };
 
-DoorEntry data_ov021_02113dd8[12] = {
+DoorEntry sCaveDoors[12] = {
     {0x015e, 0x07d0, 0x0dac, (s16)0xc000, 0x0100, 0x0011},
     {(s16)0xf20f, 0x05dc, 0x0299, 0x11c7, 0x1300, 0x000f},
     {0x0e44, 0x00c8, 0x0352, 0x0000, 0x1200, 0x000f},
@@ -421,7 +424,7 @@ DoorEntry data_ov021_02113dd8[12] = {
     {(s16)0xf222, 0x08fc, (s16)0xf5bf, 0x4000, 0x4300, 0x0010},
 };
 
-StandardEntry data_ov021_02113e68[10] = {
+StandardEntry sCaveArea0Objects[10] = {
     {0x004c, (s16)0xe8fb, 0x07d0, 0x16d6, (s16)0xffff, (s16)0xe000, 0x0000, 0x04e2},
     {0x004c, (s16)0xe651, 0x0712, 0x11af, (s16)0xffff, 0x0000, 0x0000, 0x073e},
     {0x0092, (s16)0xe796, 0x07d0, 0x19fa, 0x0000, 0x0000, 0x0000, 0x0000},
@@ -434,7 +437,7 @@ StandardEntry data_ov021_02113e68[10] = {
     {0x001c, (s16)0xe823, 0x07d0, 0x15f5, 0x0000, (s16)0xe000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_02113f08[10] = {
+StandardEntry sCaveArea3Objects[10] = {
     {0x000e, (s16)0xe958, 0x0b54, (s16)0xe188, 0x0000, 0x0000, 0x0000, 0x0601},
     {0x004c, (s16)0xf364, 0x05dc, 0x0106, (s16)0xffff, (s16)0xd112, 0x0000, 0x04e5},
     {0x004c, (s16)0xf043, 0x08fc, (s16)0xf823, (s16)0xffff, 0x6666, 0x0000, 0x073d},
@@ -447,7 +450,7 @@ StandardEntry data_ov021_02113f08[10] = {
     {0x0031, (s16)0xecdc, 0x0ab8, (s16)0xe5fc, 0x0000, 0x0000, 0x0000, 0x00f6},
 };
 
-SimpleEntry data_ov021_02113fa8[24] = {
+SimpleEntry sCaveArea5SimpleObjects[24] = {
     {0xe225, (s16)0xf60a, 0x0708, (s16)0xe606}, {0xe225, (s16)0xf542, 0x0708, (s16)0xe66a},
     {0xe225, (s16)0xf4de, 0x0708, (s16)0xe732}, {0xe225, (s16)0xf542, 0x0708, (s16)0xe7fa},
     {0xe225, (s16)0xf60a, 0x0708, (s16)0xe85e}, {0xe225, (s16)0xf6d2, 0x0708, (s16)0xe7fa},
@@ -462,7 +465,7 @@ SimpleEntry data_ov021_02113fa8[24] = {
     {0x423f, (s16)0xf27a, (s16)0xee6c, 0x0d9f}, {0xe3ff, (s16)0xf2c1, (s16)0xf9e7, (s16)0xe6ff},
 };
 
-CLPS_Block224 data_ov021_02114068 = {
+CLPS_Block224 sCaveClps = {
     0x53504c43,
     0x0008,
     0x0018,
@@ -477,7 +480,7 @@ CLPS_Block224 data_ov021_02114068 = {
      {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov021_02114148[14] = {
+StandardEntry sCaveArea5Objects[14] = {
     {0x002b, (s16)0xfec0, (s16)0xecf0, 0x099c, 0x0000, (s16)0xc000, 0x0000, 0xff08},
     {0x002e, 0x0258, (s16)0xee1c, 0x0753, 0x0000, (s16)0xc000, 0x0000, 0x0042},
     {0x002e, 0x0258, (s16)0xee1c, 0x0a73, 0x0000, 0x4000, 0x0000, 0x0043},
@@ -494,7 +497,7 @@ StandardEntry data_ov021_02114148[14] = {
     {0x000e, (s16)0xf287, (s16)0xef02, 0x0d83, 0x0000, 0x0000, 0x0000, 0x0104},
 };
 
-PathNode data_ov021_02114228[49] = {
+PathNode sCavePathNodes[49] = {
     {0x04e2, 0x07b7, 0x1388}, {0x04e2, 0x07b7, 0x11f0}, {0x04e2, 0x07af, 0x107f},
     {0x04e2, 0x07a7, 0x0ef3}, {0x04e2, 0x07a0, 0x0da4}, {0x052e, 0x079e, 0x0ca2},
     {0x05f9, 0x079e, 0x0bf4}, {0x0745, 0x079e, 0x0bb8}, {0x08c6, 0x079e, 0x0bb8},
@@ -514,7 +517,7 @@ PathNode data_ov021_02114228[49] = {
     {0x04e2, 0x07b4, 0x14e7},
 };
 
-StandardEntry data_ov021_02114350[30] = {
+StandardEntry sCaveArea2Objects[30] = {
     {0x004c, 0x0992, 0x00c8, (s16)0xffce, (s16)0xffff, 0x0000, 0x0000, 0x04e3},
     {0x004c, 0x0b54, 0x00c8, (s16)0xffce, (s16)0xffff, 0x0000, 0x0000, 0x04ea},
     {0x00f7, 0x0898, (s16)0xfd76, (s16)0xeb1a, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -547,7 +550,7 @@ StandardEntry data_ov021_02114350[30] = {
     {0x0017, 0x107d, (s16)0xfc18, (s16)0xf93f, 0x0000, 0x2000, 0x0000, 0xffff},
 };
 
-StandardEntry data_ov021_02114530[33] = {
+StandardEntry sCaveArea1Objects[33] = {
     {0x00e8, (s16)0xf3a1, 0x0578, 0x054e, 0x05b9, 0x12e4, (s16)0xffff, 0x0000},
     {0x002f, 0x044c, 0x03b6, 0x1838, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x004c, 0x0335, 0x07d0, 0x0dd9, (s16)0xffff, (s16)0xc0b7, 0x0000, 0x04e6},
@@ -583,7 +586,7 @@ StandardEntry data_ov021_02114530[33] = {
     {0x004c, 0x1869, 0x0001, 0x1b58, (s16)0xffff, (s16)0x8000, 0x0000, 0x074c},
 };
 
-const fx32 data_ov021_02112f58[181] = {
+const fx32 sCaveArea2TexAnimTranslations[181] = {
     0x00000000, 0x00000017, 0x0000002e, 0x00000044, 0x0000005b, 0x00000072, 0x00000089, 0x0000009f,
     0x000000b6, 0x000000cd, 0x000000e4, 0x000000fa, 0x00000111, 0x00000128, 0x0000013f, 0x00000155,
     0x0000016c, 0x00000183, 0x0000019a, 0x000001b0, 0x000001c7, 0x000001de, 0x000001f5, 0x0000020b,
@@ -608,7 +611,7 @@ const fx32 data_ov021_02112f58[181] = {
     0x00000eef, 0x00000f06, 0x00000f1c, 0x00000f33, 0x00000f4a, 0x00000f61, 0x00000f77, 0x00000f8e,
     0x00000fa5, 0x00000fbc, 0x00000fd2, 0x00000fe9, 0x00001000};
 
-const fx32 data_ov021_0211322c[181] = {
+const fx32 sCaveArea5TexAnimTranslations[181] = {
     0x00000000, 0x00000017, 0x0000002e, 0x00000044, 0x0000005b, 0x00000072, 0x00000089, 0x0000009f,
     0x000000b6, 0x000000cd, 0x000000e4, 0x000000fa, 0x00000111, 0x00000128, 0x0000013f, 0x00000155,
     0x0000016c, 0x00000183, 0x0000019a, 0x000001b0, 0x000001c7, 0x000001de, 0x000001f5, 0x0000020b,

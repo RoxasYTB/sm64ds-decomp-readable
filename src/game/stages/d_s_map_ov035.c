@@ -1,3 +1,6 @@
+/* Stage data of level 27 (files data/stage/clock_tower/: Tick Tock Clock). The level
+ * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
+ * blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -14,38 +17,38 @@ extern const BTAMaterialRecord data_ov035_02111be0[1];
 extern const BTAMaterialRecord data_ov035_02111bfc[1];
 extern const fx32 data_ov035_02111c18[91];
 extern const fx32 data_ov035_02111d84[91];
-extern u16 data_ov035_02112040[1];
-extern u16 data_ov035_02112044[1];
-extern u32 data_ov035_02112048[1];
-extern ObjTable data_ov035_0211204c;
-extern ObjTable data_ov035_02112054;
-extern FogEntry data_ov035_0211205c;
+extern u16 sClockTowerMinimapScales[1];
+extern u16 sClockTowerMinimapTiles[1];
+extern u32 sClockTowerStarCamera[1];
+extern ObjTable sClockTowerObjTable;
+extern ObjTable sClockTowerArea0ObjTable;
+extern FogEntry sClockTowerFog;
 extern char data_ov035_02112064[12];
-extern Area data_ov035_02112070;
-extern StandardEntry data_ov035_0211207c[1];
+extern Area sClockTowerAreas;
+extern StandardEntry sClockTowerArea0Star6Objects[1];
 extern BTA_File data_ov035_0211208c;
 extern BTA_File data_ov035_021120a4;
-extern LevelRec data_ov035_021120bc;
+extern LevelRec sClockTowerLevelInfo;
 extern CLPS_Block data_ov035_021120d8;
 extern CLPS_Block data_ov035_021120f8;
-extern CLPS_Block data_ov035_02112118;
+extern CLPS_Block sObjCtMecha09Clps;
 extern CLPS_Block data_ov035_02112138;
 extern CLPS_Block data_ov035_02112158;
 extern CLPS_Block data_ov035_02112178;
-extern CLPS_Block data_ov035_02112198;
-extern CLPS_Block data_ov035_021121b8;
-extern CLPS_Block data_ov035_021121d8;
+extern CLPS_Block sObjCtMecha03Clps;
+extern CLPS_Block sObjCtMecha08Clps;
+extern CLPS_Block sObjCtMecha10Clps;
 extern CLPS_Block data_ov035_021121f8;
-extern ObjSubTable data_ov035_02112218[4];
-extern CLPS_Block data_ov035_02112238;
-extern CLPS_Block data_ov035_02112258;
-extern ObjSubTable data_ov035_02112278[6];
-extern SimpleEntry data_ov035_021122a8[6];
-extern StandardEntry data_ov035_021122d8[4];
-extern ViewEntry data_ov035_02112318[6];
-extern CLPS_Block128 data_ov035_0211236c;
-extern SimpleEntry data_ov035_021123ec[31];
-extern StandardEntry data_ov035_021124e4[90];
+extern ObjSubTable sClockTowerArea0ObjSubTables[4];
+extern CLPS_Block sObjCtMecha11Clps;
+extern CLPS_Block sObjCtMecha05Clps;
+extern ObjSubTable sClockTowerObjSubTables[6];
+extern SimpleEntry sClockTowerArea0Star7SimpleObjects[6];
+extern StandardEntry sClockTowerEntrances[4];
+extern ViewEntry sClockTowerViews[6];
+extern CLPS_Block128 sClockTowerClps;
+extern SimpleEntry sClockTowerArea0SimpleObjects[31];
+extern StandardEntry sClockTowerArea0Objects[90];
 
 const u16 data_ov035_02111bd4[2] = {0x0000, 0x0000};
 
@@ -101,28 +104,28 @@ const fx32 data_ov035_02111d84[91] = {
     0xffffc71c, 0xffffc666, 0xffffc5b0, 0xffffc4fa, 0xffffc444, 0xffffc38e, 0xffffc2d8, 0xffffc222,
     0xffffc16c, 0xffffc0b6, 0xffffc000};
 
-u16 data_ov035_02112040[1] = {
+u16 sClockTowerMinimapScales[1] = {
     0x0a8c,
 };
 
-u16 data_ov035_02112044[1] = {
+u16 sClockTowerMinimapTiles[1] = {
     0x070d,
 };
 
-u32 data_ov035_02112048[1] = {0x00000004};
+u32 sClockTowerStarCamera[1] = {0x00000004};
 
-FogEntry data_ov035_0211205c = {0x01, {0xff, 0xff, 0xff}, 0x2710, 0x7530};
+FogEntry sClockTowerFog = {0x01, {0xff, 0xff, 0xff}, 0x2710, 0x7530};
 
-ObjTable data_ov035_0211204c = {0x0006, {0x00, 0x00}, &data_ov035_02112278};
+ObjTable sClockTowerObjTable = {0x0006, {0x00, 0x00}, &sClockTowerObjSubTables};
 
-ObjTable data_ov035_02112054 = {0x0004, {0x00, 0x00}, &data_ov035_02112218};
+ObjTable sClockTowerArea0ObjTable = {0x0004, {0x00, 0x00}, &sClockTowerArea0ObjSubTables};
 
-Area data_ov035_02112070 = {
-    (struct ObjTable *)&data_ov035_02112054, 0x0000, 0x00, {0x00, 0x40, 0x1f}};
+Area sClockTowerAreas = {
+    (struct ObjTable *)&sClockTowerArea0ObjTable, 0x0000, 0x00, {0x00, 0x40, 0x1f}};
 
 char data_ov035_02112064[12] = "mecha_conv";
 
-StandardEntry data_ov035_0211207c[1] = {
+StandardEntry sClockTowerArea0Star6Objects[1] = {
     {0x0014, 0x05dc, (s16)0xed9a, 0x04b0, 0x0003, (s16)0xa000, 0x0000, 0xffff},
 };
 
@@ -144,13 +147,13 @@ BTA_File data_ov035_021120a4 = {0x005b,
                                 0,
                                 (BTAMaterialRecord *)&data_ov035_02111be0};
 
-LevelRec data_ov035_021120bc = {(struct CLPS_Block *)&data_ov035_0211236c,
-                                (struct ObjTable *)&data_ov035_0211204c,
+LevelRec sClockTowerLevelInfo = {(struct CLPS_Block *)&sClockTowerClps,
+                                (struct ObjTable *)&sClockTowerObjTable,
                                 0x070e,
                                 0x070c,
                                 0x070f,
                                 0x0710,
-                                (struct Area *)&data_ov035_02112070,
+                                (struct Area *)&sClockTowerAreas,
                                 0x01,
                                 0x00,
                                 0x0258,
@@ -163,28 +166,28 @@ CLPS_Block data_ov035_02112178 = {
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_021121b8 = {
+CLPS_Block sObjCtMecha08Clps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_021121d8 = {
+CLPS_Block sObjCtMecha10Clps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable data_ov035_02112218[4] = {
-    {0x00, 0x5a, {0x00, 0x00}, &data_ov035_021124e4},
-    {0x05, 0x1f, {0x00, 0x00}, &data_ov035_021123ec},
-    {0xc0, 0x01, {0x00, 0x00}, &data_ov035_0211207c},
-    {0xe5, 0x06, {0x00, 0x00}, &data_ov035_021122a8},
+ObjSubTable sClockTowerArea0ObjSubTables[4] = {
+    {0x00, 0x5a, {0x00, 0x00}, &sClockTowerArea0Objects},
+    {0x05, 0x1f, {0x00, 0x00}, &sClockTowerArea0SimpleObjects},
+    {0xc0, 0x01, {0x00, 0x00}, &sClockTowerArea0Star6Objects},
+    {0xe5, 0x06, {0x00, 0x00}, &sClockTowerArea0Star7SimpleObjects},
 };
 
-CLPS_Block data_ov035_02112238 = {
+CLPS_Block sObjCtMecha11Clps = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -205,7 +208,7 @@ CLPS_Block data_ov035_021120f8 = {
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_02112118 = {
+CLPS_Block sObjCtMecha09Clps = {
     0x53504c43,
     0x0008,
     0x0001,
@@ -226,7 +229,7 @@ CLPS_Block data_ov035_02112158 = {
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_02112198 = {
+CLPS_Block sObjCtMecha03Clps = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -240,36 +243,36 @@ CLPS_Block data_ov035_021121f8 = {
     {{0x00001fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov035_02112258 = {
+CLPS_Block sObjCtMecha05Clps = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable data_ov035_02112278[6] = {
-    {0x04, 0x06, {0x00, 0x00}, &data_ov035_02112318},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov035_02112044},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov035_021122d8},
-    {0x08, 0x01, {0x00, 0x00}, &data_ov035_0211205c},
-    {0x0c, 0x01, {0x00, 0x00}, &data_ov035_02112040},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov035_02112048},
+ObjSubTable sClockTowerObjSubTables[6] = {
+    {0x04, 0x06, {0x00, 0x00}, &sClockTowerViews},
+    {0x0b, 0x01, {0x00, 0x00}, &sClockTowerMinimapTiles},
+    {0x01, 0x04, {0x00, 0x00}, &sClockTowerEntrances},
+    {0x08, 0x01, {0x00, 0x00}, &sClockTowerFog},
+    {0x0c, 0x01, {0x00, 0x00}, &sClockTowerMinimapScales},
+    {0x0e, 0x01, {0x00, 0x00}, &sClockTowerStarCamera},
 };
 
-SimpleEntry data_ov035_021122a8[6] = {
+SimpleEntry sClockTowerArea0Star7SimpleObjects[6] = {
     {0x2e3e, 0x044c, 0x20d0, 0x02bc},           {0x2e3e, 0x0000, 0x0fa0, 0x0000},
     {0x2e3e, 0x0578, 0x1770, 0x0000},           {0x2e3e, (s16)0xfe0c, 0x1d4c, (s16)0xfaec},
     {0x2e3e, (s16)0xfaec, 0x1388, (s16)0xfbb4}, {0xce3d, 0x0282, 0x05aa, 0x0728},
 };
 
-StandardEntry data_ov035_021122d8[4] = {
+StandardEntry sClockTowerEntrances[4] = {
     {0x0000, 0x05be, (s16)0xf43e, 0x0080, 0x0000, (s16)0x9c72, 0x0000, 0x0528},
     {0x0000, 0x06ea, (s16)0xf43e, 0x0080, 0x0000, (s16)0x9c72, 0x0000, 0x0528},
     {0x0000, 0x05be, (s16)0xf43e, 0x01ac, 0x0000, (s16)0x9c72, 0x0000, 0x0528},
     {0x0000, 0x06ea, (s16)0xf43e, 0x01ac, 0x0000, (s16)0x9c72, 0x0000, 0x0528},
 };
 
-ViewEntry data_ov035_02112318[6] = {
+ViewEntry sClockTowerViews[6] = {
     {0x01, 0xff, 0x0000, 0x1964, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xfb50, 0x0797, 0x0000, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x04e2, 0x0dac, 0x05dc, {0x00, 0x00}, (s16)0x8000, 0x0000},
@@ -278,7 +281,7 @@ ViewEntry data_ov035_02112318[6] = {
     {0x02, 0xff, 0x0578, (s16)0xef4c, 0x0320, {0x00, 0x00}, (s16)0x8000, 0x0000},
 };
 
-CLPS_Block128 data_ov035_0211236c = {
+CLPS_Block128 sClockTowerClps = {
     0x53504c43,
     0x0008,
     0x000c,
@@ -299,7 +302,7 @@ CLPS_Block128 data_ov035_0211236c = {
      {0xffffffff, 0xffffffff}},
 };
 
-SimpleEntry data_ov035_021123ec[31] = {
+SimpleEntry sClockTowerArea0SimpleObjects[31] = {
     {0xc43f, (s16)0xf8ee, 0x0082, (s16)0xfc9a},
     {0x0a3d, (s16)0xfbdc, 0x08b6, (s16)0xfca9},
     {0x083d, 0x092e, 0x1be9, 0x092e},
@@ -333,7 +336,7 @@ SimpleEntry data_ov035_021123ec[31] = {
     {0xe43c, (s16)0xfc4a, 0x00fa, (s16)0xffb0},
 };
 
-StandardEntry data_ov035_021124e4[90] = {
+StandardEntry sClockTowerArea0Objects[90] = {
     {0x0056, (s16)0xf8dd, 0x07e4, 0x0110, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x0056, (s16)0xfd26, (s16)0xeffc, (s16)0xfd26, 0x0000, 0x2000, 0x0000, 0xffff},
     {0x0056, (s16)0xfafe, (s16)0xf1eb, 0x02ff, 0x0000, (s16)0xe000, 0x0000, 0xffff},

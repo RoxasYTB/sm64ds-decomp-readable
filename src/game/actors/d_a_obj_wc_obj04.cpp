@@ -14,7 +14,7 @@
  *   mMeshCollider.
  * - dBgW::SetClipRadius: Behavior sets the collider range to 0x100000.
  * - data_ov029_0211432c / 02114324 are this TU's BMD/KCL file handles;
- *   data_ov029_0211304c, the CLPS block, is defined in the stage-map TU
+ *   sObjWcObj04Clps, the CLPS block, is defined in the stage-map TU
  *   (d_s_map_ov029.c).
  * - S14: g_profile_WC_OBJ04 stays outside the licensed .text.
  */
@@ -32,7 +32,7 @@ extern ModelFile data_ov029_0211432c;
 extern ClsnFile data_ov029_02114324;
 
 /* The float board's floor and wall pair; stage data in d_s_map_ov029.c. */
-extern CLPS_Block data_ov029_0211304c;
+extern CLPS_Block sObjWcObj04Clps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -61,7 +61,7 @@ int daObjWc_Obj04_c::InitResources() {
     UpdateClsnMatrix();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(data_ov029_02114324);
-        mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, data_ov029_0211304c);
+        mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, sObjWcObj04Clps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mState = 0;

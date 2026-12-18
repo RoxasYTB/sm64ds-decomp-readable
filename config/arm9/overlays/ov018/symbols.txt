@@ -46,10 +46,10 @@ _ZN15daObjIceBoard_c6RenderEv kind:function(arm,size=0x28) addr:0x02112968
 _ZN15daObjIceBoard_c8BehaviorEv kind:function(arm,size=0x30) addr:0x02112990
 _ZN15daObjIceBoard_c13InitResourcesEv kind:function(arm,size=0x84) addr:0x021129c0
 _Z25daObjIceBoard_c_classInitv kind:function(arm,size=0x30) addr:0x02112a44
-data_ov018_02112a74 kind:data(any) addr:0x02112a74
-data_ov018_02112a78 kind:data(any) addr:0x02112a78
-data_ov018_02112a7c kind:data(any) addr:0x02112a7c
-data_ov018_02112a98 kind:data(any) addr:0x02112a98
+sSnowMtArea0TexAnimRotations kind:data(any) addr:0x02112a74
+sSnowMtArea0TexAnimScales kind:data(any) addr:0x02112a78
+sSnowMtArea0TexAnimMaterials kind:data(any) addr:0x02112a7c
+sSnowMtArea0TexAnimTranslations kind:data(any) addr:0x02112a98
 data_ov018_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
 data_ov018_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
 data_ov018_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
@@ -68,50 +68,50 @@ __sinit_d_a_obj_ice_board.cpp kind:function(arm,size=0x6c) addr:0x02112e00
 .p__sinit_d_a_obj_sm_lift.cpp kind:data(word) addr:0x02112e6c
 .p__sinit_d_a_pg_mthr.cpp kind:data(word) addr:0x02112e70
 .p__sinit_d_a_obj_ice_board.cpp kind:data(word) addr:0x02112e74
-data_ov018_02112e80 kind:data(any) addr:0x02112e80
-data_ov018_02112e84 kind:data(any) addr:0x02112e84
-data_ov018_02112e88 kind:data(any) addr:0x02112e88
-data_ov018_02112e90 kind:data(any) addr:0x02112e90
-data_ov018_02112e98 kind:data(any) addr:0x02112e98
-data_ov018_02112ea0 kind:data(any) addr:0x02112ea0
-data_ov018_02112ea8 kind:data(any) addr:0x02112ea8
-data_ov018_02112eb4 kind:data(any) addr:0x02112eb4
-data_ov018_02112ec0 kind:data(any) addr:0x02112ec0
-data_ov018_02112ecc kind:data(any) addr:0x02112ecc
-data_ov018_02112edc kind:data(any) addr:0x02112edc
-data_ov018_02112eec kind:data(any) addr:0x02112eec
-data_ov018_02112efc kind:data(any) addr:0x02112efc
-data_ov018_02112f14 kind:data(any) addr:0x02112f14
-data_ov018_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov018_02112f48 kind:data(any) addr:0x02112f48
+sSnowMtMinimapTiles kind:data(any) addr:0x02112e80
+sSnowMtStarCamera kind:data(any) addr:0x02112e84
+sSnowMtArea0Star1SimpleObjects kind:data(any) addr:0x02112e88
+sSnowMtObjTable kind:data(any) addr:0x02112e90
+sSnowMtArea0Star5SimpleObjects kind:data(any) addr:0x02112e98
+sSnowMtArea0ObjTable kind:data(any) addr:0x02112ea0
+sSnowMtArea0TexAnimMaterialName kind:data(any) addr:0x02112ea8
+sSnowMtAreas kind:data(any) addr:0x02112eb4
+sSnowMtDoors kind:data(any) addr:0x02112ec0
+sSnowMtExits kind:data(any) addr:0x02112ecc
+sSnowMtTeleportSources kind:data(any) addr:0x02112edc
+sSnowMtTeleportDests kind:data(any) addr:0x02112eec
+sSnowMtArea0TexAnim kind:data(any) addr:0x02112efc
+sSnowMtPaths kind:data(any) addr:0x02112f14
+sSnowMtLevelInfo kind:data(any) addr:0x02112f2c ambiguous
+sObjSmLiftClps kind:data(any) addr:0x02112f48
 data_ov018_02112f58 kind:data(any) addr:0x02112f58 ambiguous
-data_ov018_02112f68 kind:data(any) addr:0x02112f68
+sSnowMtArea0Star3Objects kind:data(any) addr:0x02112f68
 data_ov018_02112f7c kind:data(any) addr:0x02112f7c ambiguous
-data_ov018_02112f88 kind:data(any) addr:0x02112f88
-data_ov018_02112fa8 kind:data(any) addr:0x02112fa8
-data_ov018_02112fc8 kind:data(any) addr:0x02112fc8
+sSnowMtArea0Star6Objects kind:data(any) addr:0x02112f88
+sSnowMtArea0Star7Objects kind:data(any) addr:0x02112fa8
+sSnowMtArea0Star1Objects kind:data(any) addr:0x02112fc8
 data_ov018_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
-data_ov018_02112ff8 kind:data(any) addr:0x02112ff8
+sSnowMtArea0Star4Objects kind:data(any) addr:0x02112ff8
 data_ov018_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov018_02113028 kind:data(any) addr:0x02113028
-data_ov018_02113058 kind:data(any) addr:0x02113058
-data_ov018_02113090 kind:data(any) addr:0x02113090
+sSnowMtArea0Star5Objects kind:data(any) addr:0x02113028
+sSnowMtViews kind:data(any) addr:0x02113058
+sSnowMtArea0Star2Objects kind:data(any) addr:0x02113090
 data_ov018_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov018_021130d0 kind:data(any) addr:0x021130d0
-data_ov018_02113120 kind:data(any) addr:0x02113120
-data_ov018_02113170 kind:data(any) addr:0x02113170
-data_ov018_021131c8 kind:data(any) addr:0x021131c8
+sSnowMtEntrances kind:data(any) addr:0x021130d0
+sSnowMtObjSubTables kind:data(any) addr:0x02113120
+sSnowMtArea0ObjSubTables kind:data(any) addr:0x02113170
+sSnowMtPathNodes kind:data(any) addr:0x021131c8
 data_ov018_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov018_02113270 kind:data(any) addr:0x02113270
+sSnowMtClps kind:data(any) addr:0x02113270
 data_ov018_021132ec kind:data(any) addr:0x021132ec ambiguous
 data_ov018_02113344 kind:data(any) addr:0x02113344 ambiguous
-data_ov018_02113390 kind:data(any) addr:0x02113390
+sSnowMtArea0SimpleObjects kind:data(any) addr:0x02113390
 data_ov018_021133a8 kind:data(any) addr:0x021133a8 ambiguous
 data_ov018_02113434 kind:data(any) addr:0x02113434 ambiguous
 data_ov018_02113518 kind:data(any) addr:0x02113518 ambiguous
 data_ov018_02113534 kind:data(any) addr:0x02113534 ambiguous
 data_ov018_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov018_02113588 kind:data(any) addr:0x02113588
+sSnowMtArea0Objects kind:data(any) addr:0x02113588
 data_ov018_021135d4 kind:data(any) addr:0x021135d4 ambiguous
 data_ov018_021135f4 kind:data(any) addr:0x021135f4 ambiguous
 data_ov018_021136d4 kind:data(any) addr:0x021136d4 ambiguous

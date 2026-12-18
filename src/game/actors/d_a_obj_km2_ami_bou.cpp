@@ -1,6 +1,6 @@
 //cpp
 /* What stays:
- * - data_ov045_02112510 is the CLPS block, outside this TU. The KCL
+ * - sObjKm2AmiBouClps is the CLPS block, outside this TU. The KCL
  *   and BMD handles are the file-scope objects at the bottom.
  * - The destructor stays inline so D1 stays above D0.
  *
@@ -33,7 +33,7 @@ enum {
 
 extern ClsnFile data_ov045_021131a8;  /* KCL */
 extern ModelFile data_ov045_021131b0; /* BMD */
-extern CLPS_Block data_ov045_02112510;
+extern CLPS_Block sObjKm2AmiBouClps;
 /* local extern: the shared arm9 sine table has no header. */
 
 daObjKm2_Ami_Bou_c *daObjKm2_Ami_Bou_c_classInit() {
@@ -58,7 +58,7 @@ s32 daObjKm2_Ami_Bou_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov045_021131a8);
-    mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, data_ov045_02112510);
+    mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, sObjKm2AmiBouClps);
     mdCcAc_c.Init(this, kCylinderRadius, kCylinderHeight, kClsnFlags, 0);
     return 1;
 }

@@ -1,3 +1,6 @@
+/* Stage data of level 31 (files data/stage/habatake/). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -6,39 +9,39 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov039_02111400[1];
-extern s16 data_ov039_02111404[1];
-extern u32 data_ov039_02111408[1];
-extern ObjTable data_ov039_0211140c;
-extern ObjTable data_ov039_02111414;
-extern Area data_ov039_0211141c[1];
-extern ObjSubTable data_ov039_02111428[2];
-extern LevelRec data_ov039_02111438;
-extern ViewEntry data_ov039_02111454[2];
-extern ObjSubTable data_ov039_02111470[5];
-extern StandardEntry data_ov039_02111498[4];
-extern CLPS_Block64 data_ov039_021114d8;
-extern StandardEntry data_ov039_02111518[20];
-extern SimpleEntry data_ov039_02111658[56];
+extern u16 sHabatakeMinimapTiles[1];
+extern s16 sHabatakeMinimapScales[1];
+extern u32 sHabatakeStarCamera[1];
+extern ObjTable sHabatakeObjTable;
+extern ObjTable sHabatakeArea0ObjTable;
+extern Area sHabatakeAreas[1];
+extern ObjSubTable sHabatakeArea0ObjSubTables[2];
+extern LevelRec sHabatakeLevelInfo;
+extern ViewEntry sHabatakeViews[2];
+extern ObjSubTable sHabatakeObjSubTables[5];
+extern StandardEntry sHabatakeEntrances[4];
+extern CLPS_Block64 sHabatakeClps;
+extern StandardEntry sHabatakeArea0Objects[20];
+extern SimpleEntry sHabatakeArea0SimpleObjects[56];
 
-s16 data_ov039_02111404[1] = {0x0ed8};
+s16 sHabatakeMinimapScales[1] = {0x0ed8};
 
-u16 data_ov039_02111400[1] = {0x074c};
+u16 sHabatakeMinimapTiles[1] = {0x074c};
 
-u32 data_ov039_02111408[1] = {0x00000014};
+u32 sHabatakeStarCamera[1] = {0x00000014};
 
-ObjTable data_ov039_0211140c = {0x0005, {0x0, 0x0}, (void *)&data_ov039_02111470[0]};
+ObjTable sHabatakeObjTable = {0x0005, {0x0, 0x0}, (void *)&sHabatakeObjSubTables[0]};
 
-ObjTable data_ov039_02111414 = {0x0002, {0x0, 0x0}, (void *)&data_ov039_02111428[0]};
+ObjTable sHabatakeArea0ObjTable = {0x0002, {0x0, 0x0}, (void *)&sHabatakeArea0ObjSubTables[0]};
 
-StandardEntry data_ov039_02111498[4] = {
+StandardEntry sHabatakeEntrances[4] = {
     {0x0000, (s16)0xf060, 0x0b32, 0x0000, 0x0000, 0x4000, 0x0000, 0x0100},
     {0x0000, 0x0226, (s16)0xf830, 0x00c8, 0x0000, (s16)0xc000, 0x0000, 0x0078},
     {0x0000, 0x0226, (s16)0xf830, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0x0078},
     {0x0000, 0x0226, (s16)0xf830, (s16)0xfda8, 0x0000, (s16)0xc000, 0x0000, 0x0078},
 };
 
-CLPS_Block64 data_ov039_021114d8 = {
+CLPS_Block64 sHabatakeClps = {
     0x53504c43,
     0x0008,
     0x0004,
@@ -51,41 +54,41 @@ CLPS_Block64 data_ov039_021114d8 = {
      {0xffffffff, 0xffffffff}},
 };
 
-Area data_ov039_0211141c[1] = {
-    {(struct ObjTable *)&data_ov039_02111414, 0, 0x00, {0x00, 0x58, 0x1b}},
+Area sHabatakeAreas[1] = {
+    {(struct ObjTable *)&sHabatakeArea0ObjTable, 0, 0x00, {0x00, 0x58, 0x1b}},
 };
 
-ObjSubTable data_ov039_02111428[2] = {
-    {0x00, 0x14, {0x00, 0x00}, (void *)&data_ov039_02111518[0]},
-    {0x05, 0x38, {0x00, 0x00}, (void *)&data_ov039_02111658[0]},
+ObjSubTable sHabatakeArea0ObjSubTables[2] = {
+    {0x00, 0x14, {0x00, 0x00}, (void *)&sHabatakeArea0Objects[0]},
+    {0x05, 0x38, {0x00, 0x00}, (void *)&sHabatakeArea0SimpleObjects[0]},
 };
 
-LevelRec data_ov039_02111438 = {(struct CLPS_Block *)&data_ov039_021114d8,
-                                (struct ObjTable *)&data_ov039_0211140c,
+LevelRec sHabatakeLevelInfo = {(struct CLPS_Block *)&sHabatakeClps,
+                                (struct ObjTable *)&sHabatakeObjTable,
                                 0x074d,
                                 0x074b,
                                 0x074e,
                                 0x074f,
-                                (struct Area *)&data_ov039_0211141c[0],
+                                (struct Area *)&sHabatakeAreas[0],
                                 0x01,
                                 0x00,
                                 0x03e8,
                                 0x0000002f};
 
-ViewEntry data_ov039_02111454[2] = {
+ViewEntry sHabatakeViews[2] = {
     {0x02, 0xff, (s16)0xec78, 0x0bb8, 0x0000, {0x00, 0x00}, 0x4000, 0x0000},
     {0x07, 0xff, 0x0000, (s16)0xff38, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-ObjSubTable data_ov039_02111470[5] = {
-    {0x04, 0x02, {0x00, 0x00}, (void *)&data_ov039_02111454[0]},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&data_ov039_02111400},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&data_ov039_02111498[0]},
-    {0x0c, 0x01, {0x00, 0x00}, (void *)&data_ov039_02111404},
-    {0x0e, 0x01, {0x00, 0x00}, (void *)&data_ov039_02111408[0]},
+ObjSubTable sHabatakeObjSubTables[5] = {
+    {0x04, 0x02, {0x00, 0x00}, (void *)&sHabatakeViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, (void *)&sHabatakeMinimapTiles},
+    {0x01, 0x04, {0x00, 0x00}, (void *)&sHabatakeEntrances[0]},
+    {0x0c, 0x01, {0x00, 0x00}, (void *)&sHabatakeMinimapScales},
+    {0x0e, 0x01, {0x00, 0x00}, (void *)&sHabatakeStarCamera[0]},
 };
 
-StandardEntry data_ov039_02111518[20] = {
+StandardEntry sHabatakeArea0Objects[20] = {
     {0x001e, 0x0000, (s16)0xf92a, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0xff05},
     {0x001b, 0x0000, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0106, (s16)0xea84, (s16)0xf8c6, 0x1770, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -108,7 +111,7 @@ StandardEntry data_ov039_02111518[20] = {
     {0x0014, (s16)0xfb50, (s16)0xf830, (s16)0xfe3e, 0x0003, 0x2aaa, 0x0000, 0xffff},
 };
 
-SimpleEntry data_ov039_02111658[56] = {
+SimpleEntry sHabatakeArea0SimpleObjects[56] = {
     {0x023f, 0x0320, (s16)0xf862, 0x0000},      {0xe225, 0x0e74, 0x0834, 0x0000},
     {0xe225, 0x0dac, 0x07d0, 0x0000},           {0xe225, 0x0d48, 0x0708, 0x0000},
     {0xe225, 0x0dac, 0x0640, 0x0000},           {0xe225, 0x0e74, 0x05dc, 0x0000},

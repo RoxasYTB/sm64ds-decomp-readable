@@ -1,3 +1,6 @@
+/* Stage data of level 43 (model and collision in the vs2 archive, /ARCHIVE/vs2.narc).
+ * The level record dScStage_c loads, its object tables (level-wide, per area, per
+ * star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -7,126 +10,126 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const u16 data_ov051_021111a0[2];
-extern const fx32 data_ov051_021111a4[1];
-extern const BTAMaterialRecord data_ov051_021111a8[1];
-extern const fx32 data_ov051_021111c4[181];
-extern s16 data_ov051_021114a0[1];
-extern u16 data_ov051_021114a4[1];
-extern u32 data_ov051_021114a8[1];
-extern struct PathDef data_ov051_021114ac[1];
-extern ObjTable data_ov051_021114b4;
-extern ObjTable data_ov051_021114bc;
-extern char data_ov051_021114c4[10];
-extern Area data_ov051_021114d0[1];
-extern BTA_File data_ov051_021114dc;
-extern PathNode data_ov051_021114f4[4];
-extern LevelRec data_ov051_0211150c;
-extern ObjSubTable data_ov051_02111528[5];
-extern ObjSubTable data_ov051_02111550[7];
-extern ViewEntry data_ov051_02111588[4];
-extern StandardEntry data_ov051_021115c0[4];
-extern StandardEntry data_ov051_02111600[5];
-extern CLPS_Block96 data_ov051_02111650;
-extern StandardEntry data_ov051_021116b0[7];
-extern SimpleEntry data_ov051_02111720[15];
-extern SimpleEntry data_ov051_02111798[18];
-extern StandardEntry data_ov051_02111828[10];
+extern const u16 sVs2Area0TexAnimRotations[2];
+extern const fx32 sVs2Area0TexAnimScales[1];
+extern const BTAMaterialRecord sVs2Area0TexAnimMaterials[1];
+extern const fx32 sVs2Area0TexAnimTranslations[181];
+extern s16 sVs2MinimapScales[1];
+extern u16 sVs2MinimapTiles[1];
+extern u32 sVs2StarCamera[1];
+extern struct PathDef sVs2Paths[1];
+extern ObjTable sVs2Area0ObjTable;
+extern ObjTable sVs2ObjTable;
+extern char sVs2Area0TexAnimMaterialName[10];
+extern Area sVs2Areas[1];
+extern BTA_File sVs2Area0TexAnim;
+extern PathNode sVs2PathNodes[4];
+extern LevelRec sVs2LevelInfo;
+extern ObjSubTable sVs2Area0ObjSubTables[5];
+extern ObjSubTable sVs2ObjSubTables[7];
+extern ViewEntry sVs2Views[4];
+extern StandardEntry sVs2Entrances[4];
+extern StandardEntry sVs2Area0Objects[5];
+extern CLPS_Block96 sVs2Clps;
+extern StandardEntry sVs2Area0Star2Objects[7];
+extern SimpleEntry sVs2Area0Star1SimpleObjects[15];
+extern SimpleEntry sVs2Area0Star2SimpleObjects[18];
+extern StandardEntry sVs2Area0Star1Objects[10];
 
-u16 data_ov051_021114a4[1] = {0x8c01};
+u16 sVs2MinimapTiles[1] = {0x8c01};
 
-s16 data_ov051_021114a0[1] = {0x08fc};
+s16 sVs2MinimapScales[1] = {0x08fc};
 
-u32 data_ov051_021114a8[1] = {0x00000014};
+u32 sVs2StarCamera[1] = {0x00000014};
 
-const fx32 data_ov051_021111a4[1] = {0x00001000};
+const fx32 sVs2Area0TexAnimScales[1] = {0x00001000};
 
-const u16 data_ov051_021111a0[2] = {
+const u16 sVs2Area0TexAnimRotations[2] = {
     0x0000,
     0x0000,
 };
 
-struct PathDef data_ov051_021114ac[1] = {{0x0000, 0x04, 0xff, 0xff, 0xff}};
+struct PathDef sVs2Paths[1] = {{0x0000, 0x04, 0xff, 0xff, 0xff}};
 
-ObjTable data_ov051_021114b4 = {0x0005, {0x00, 0x00}, &data_ov051_02111528[0]};
+ObjTable sVs2Area0ObjTable = {0x0005, {0x00, 0x00}, &sVs2Area0ObjSubTables[0]};
 
-ObjTable data_ov051_021114bc = {0x0007, {0x00, 0x00}, &data_ov051_02111550[0]};
+ObjTable sVs2ObjTable = {0x0007, {0x00, 0x00}, &sVs2ObjSubTables[0]};
 
-char data_ov051_021114c4[] = "water_mat";
+char sVs2Area0TexAnimMaterialName[] = "water_mat";
 
-Area data_ov051_021114d0[1] = {
-    {(struct ObjTable *)&data_ov051_021114b4, &data_ov051_021114dc, 0x00, {0x00, 0x40, 0x1f}}};
+Area sVs2Areas[1] = {
+    {(struct ObjTable *)&sVs2Area0ObjTable, &sVs2Area0TexAnim, 0x00, {0x00, 0x40, 0x1f}}};
 
-PathNode data_ov051_021114f4[4] = {
+PathNode sVs2PathNodes[4] = {
     {0x0556, 0x012c, (s16)0xf558},
     {(s16)0xfae2, 0x0640, (s16)0xf37f},
     {(s16)0xf612, 0x012c, 0x01be},
     {0x08d2, 0x012c, 0x03b4},
 };
 
-BTA_File data_ov051_021114dc = {0x00b5,
+BTA_File sVs2Area0TexAnim = {0x00b5,
                                 0,
-                                (fx32 *)&data_ov051_021111a4[0],
-                                (u16 *)&data_ov051_021111a0[0],
-                                (fx32 *)&data_ov051_021111c4[0],
+                                (fx32 *)&sVs2Area0TexAnimScales[0],
+                                (u16 *)&sVs2Area0TexAnimRotations[0],
+                                (fx32 *)&sVs2Area0TexAnimTranslations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov051_021111a8[0]};
+                                (BTAMaterialRecord *)&sVs2Area0TexAnimMaterials[0]};
 
-const BTAMaterialRecord data_ov051_021111a8[1] = {{0xffff,
+const BTAMaterialRecord sVs2Area0TexAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov051_021114c4[0],
+                                                   (char *)&sVs2Area0TexAnimMaterialName[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x00b5, 0x0000},
                                                    {0x00b5, 0x0000}}};
 
-LevelRec data_ov051_0211150c = {(struct CLPS_Block *)&data_ov051_02111650,
-                                (struct ObjTable *)&data_ov051_021114bc,
+LevelRec sVs2LevelInfo = {(struct CLPS_Block *)&sVs2Clps,
+                                (struct ObjTable *)&sVs2ObjTable,
                                 0x8c02,
                                 0x8c00,
                                 0x8c03,
                                 0x8c04,
-                                (struct Area *)&data_ov051_021114d0[0],
+                                (struct Area *)&sVs2Areas[0],
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000001f};
 
-ObjSubTable data_ov051_02111528[5] = {
-    {0x00, 0x05, {0x00, 0x00}, &data_ov051_02111600[0]},
-    {0x20, 0x0a, {0x00, 0x00}, &data_ov051_02111828[0]},
-    {0x25, 0x0f, {0x00, 0x00}, &data_ov051_02111720[0]},
-    {0x40, 0x07, {0x00, 0x00}, &data_ov051_021116b0[0]},
-    {0x45, 0x12, {0x00, 0x00}, &data_ov051_02111798[0]},
+ObjSubTable sVs2Area0ObjSubTables[5] = {
+    {0x00, 0x05, {0x00, 0x00}, &sVs2Area0Objects[0]},
+    {0x20, 0x0a, {0x00, 0x00}, &sVs2Area0Star1Objects[0]},
+    {0x25, 0x0f, {0x00, 0x00}, &sVs2Area0Star1SimpleObjects[0]},
+    {0x40, 0x07, {0x00, 0x00}, &sVs2Area0Star2Objects[0]},
+    {0x45, 0x12, {0x00, 0x00}, &sVs2Area0Star2SimpleObjects[0]},
 };
 
-ObjSubTable data_ov051_02111550[7] = {
-    {0x02, 0x04, {0x00, 0x00}, &data_ov051_021114f4[0]},
-    {0x03, 0x01, {0x00, 0x00}, &data_ov051_021114ac[0]},
-    {0x04, 0x04, {0x00, 0x00}, &data_ov051_02111588[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov051_021114a4[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov051_021115c0[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &data_ov051_021114a0[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov051_021114a8[0]},
+ObjSubTable sVs2ObjSubTables[7] = {
+    {0x02, 0x04, {0x00, 0x00}, &sVs2PathNodes[0]},
+    {0x03, 0x01, {0x00, 0x00}, &sVs2Paths[0]},
+    {0x04, 0x04, {0x00, 0x00}, &sVs2Views[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sVs2MinimapTiles[0]},
+    {0x01, 0x04, {0x00, 0x00}, &sVs2Entrances[0]},
+    {0x0c, 0x01, {0x00, 0x00}, &sVs2MinimapScales[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sVs2StarCamera[0]},
 };
 
-ViewEntry data_ov051_02111588[4] = {
+ViewEntry sVs2Views[4] = {
     {0x02, 0xff, 0x0ed8, 0x0190, 0x0514, {0x00, 0x00}, (s16)0xa000, 0x0000},
     {0x02, 0xff, 0x0fa0, 0x0190, 0x0190, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x0fa0, 0x0190, (s16)0xff9c, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x0e74, 0x0190, (s16)0xfce0, {0x00, 0x00}, (s16)0xd8e4, 0x0000},
 };
 
-StandardEntry data_ov051_021115c0[4] = {
+StandardEntry sVs2Entrances[4] = {
     {0x0000, 0x0c80, 0x0064, 0x0320, 0x0000, (s16)0xa38f, 0x0000, 0x0000},
     {0x0000, 0x0ce4, 0x0064, 0x01a4, 0x0000, (s16)0xc000, 0x0000, 0x0008},
     {0x0000, 0x0ce4, 0x0052, (s16)0xffce, 0x0000, (s16)0xc000, 0x0000, 0x0010},
     {0x0000, 0x0c80, 0x0046, (s16)0xfe0c, 0x0000, (s16)0xd556, 0x0000, 0x0018},
 };
 
-StandardEntry data_ov051_02111600[5] = {
+StandardEntry sVs2Area0Objects[5] = {
     {0x00f3, (s16)0xfcc5, 0x045a, (s16)0xf787, 0x0000, 0x0000, 0x0000, 0x0154},
     {0x00f3, (s16)0xf664, 0x019a, (s16)0xf4f2, 0x0000, 0x0000, 0x0000, 0x0149},
     {0x00f3, 0x00f0, 0x0064, 0x0d5c, 0x0000, 0x0000, 0x0000, 0x0145},
@@ -134,7 +137,7 @@ StandardEntry data_ov051_02111600[5] = {
     {0x00f3, 0x0d98, 0x0064, (s16)0xfee8, 0x0000, 0x0000, 0x0000, 0x0154},
 };
 
-CLPS_Block96 data_ov051_02111650 = {
+CLPS_Block96 sVs2Clps = {
     0x53504c43,
     0x0008,
     0x0009,
@@ -151,7 +154,7 @@ CLPS_Block96 data_ov051_02111650 = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov051_021116b0[7] = {
+StandardEntry sVs2Area0Star2Objects[7] = {
     {0x00fe, (s16)0xff9c, 0x034d, (s16)0xf894, 0x0000, 0x2000, 0x0000, 0x1204},
     {0x00fe, (s16)0xfc7c, 0x0246, (s16)0xfaec, 0x0000, (s16)0xa000, 0x0000, 0x1104},
     {0x00fe, 0x0155, 0x0164, (s16)0xfbae, 0x0000, (s16)0xc000, 0x0000, 0x1004},
@@ -161,7 +164,7 @@ StandardEntry data_ov051_021116b0[7] = {
     {0x0020, 0x050f, 0x0226, (s16)0xf25b, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-SimpleEntry data_ov051_02111720[15] = {
+SimpleEntry sVs2Area0Star1SimpleObjects[15] = {
     {0x1e3e, (s16)0xfcae, 0x0064, (s16)0xf704}, {0xc23d, 0x0dd5, 0x015e, 0x00c9},
     {0x1e3e, (s16)0xf574, 0x0190, 0x0834},      {0x1e3e, (s16)0xf664, 0x0546, (s16)0xf4f2},
     {0x1e3e, (s16)0xfd8e, 0x04b0, (s16)0xf860}, {0xe225, 0x0e2d, 0x0073, 0x0019},
@@ -172,7 +175,7 @@ SimpleEntry data_ov051_02111720[15] = {
     {0xe225, 0x0d0e, 0x0073, 0x00d5},
 };
 
-SimpleEntry data_ov051_02111798[18] = {
+SimpleEntry sVs2Area0Star2SimpleObjects[18] = {
     {0x623d, 0x02c1, 0x015e, 0x0cf1},           {0x643d, (s16)0xf574, 0x01c1, 0x0834},
     {0x663d, (s16)0xf510, 0x028a, (s16)0xf574}, {0x603d, 0x0000, 0x0253, (s16)0xfd44},
     {0x683d, (s16)0xfda8, 0x0554, (s16)0xf894}, {0x223f, 0x02c1, 0x015e, 0x0cf1},
@@ -184,7 +187,7 @@ SimpleEntry data_ov051_02111798[18] = {
     {0xe225, (s16)0xf4dd, 0x0120, 0x079c},      {0xe225, 0x0e6a, 0x0068, (s16)0xfee6},
 };
 
-StandardEntry data_ov051_02111828[10] = {
+StandardEntry sVs2Area0Star1Objects[10] = {
     {0x000f, (s16)0xff9c, 0x034d, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xf4ac, 0x019a, (s16)0xf5d8, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x004c, 0x0ce4, 0x0064, 0x01f4, (s16)0xffff, (s16)0xeaab, 0x0000, 0x074a},
@@ -197,7 +200,7 @@ StandardEntry data_ov051_02111828[10] = {
     {0x0031, 0x0d98, 0x044c, (s16)0xfee8, 0x0000, 0x0000, 0x0000, 0x00f3},
 };
 
-const fx32 data_ov051_021111c4[181] = {
+const fx32 sVs2Area0TexAnimTranslations[181] = {
     0x00000000, 0x00000002, 0x00000006, 0x0000000d, 0x00000018, 0x00000025, 0x00000034, 0x00000046,
     0x0000005b, 0x00000073, 0x0000008c, 0x000000a9, 0x000000c7, 0x000000e8, 0x0000010b, 0x0000012f,
     0x00000156, 0x0000017f, 0x000001aa, 0x000001d7, 0x00000205, 0x00000235, 0x00000267, 0x0000029a,

@@ -1,3 +1,6 @@
+/* Stage data of level 30 (files data/stage/suisou/: the Secret Aquarium). The level
+ * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
+ * blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -5,88 +8,88 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern s16 data_ov038_021111c0[1];
-extern u16 data_ov038_021111c4[1];
-extern u32 data_ov038_021111c8[1];
-extern ObjTable data_ov038_021111cc;
-extern ObjTable data_ov038_021111d4;
-extern Area data_ov038_021111dc[1];
-extern ViewEntry data_ov038_021111e8[1];
-extern u8 data_ov038_021111f8[16];
-extern ObjSubTable data_ov038_02111208[2];
-extern LevelRec data_ov038_02111218;
-extern StandardEntry data_ov038_02111234[2];
-extern CLPS_Block data_ov038_02111254;
-extern ObjSubTable data_ov038_02111274[6];
-extern StandardEntry data_ov038_021112a4[4];
-extern SimpleEntry data_ov038_021112e4[65];
+extern s16 sSuisouMinimapScales[1];
+extern u16 sSuisouMinimapTiles[1];
+extern u32 sSuisouStarCamera[1];
+extern ObjTable sSuisouArea0ObjTable;
+extern ObjTable sSuisouObjTable;
+extern Area sSuisouAreas[1];
+extern ViewEntry sSuisouViews[1];
+extern u8 sSuisouFog[16];
+extern ObjSubTable sSuisouArea0ObjSubTables[2];
+extern LevelRec sSuisouLevelInfo;
+extern StandardEntry sSuisouArea0Objects[2];
+extern CLPS_Block sSuisouClps;
+extern ObjSubTable sSuisouObjSubTables[6];
+extern StandardEntry sSuisouEntrances[4];
+extern SimpleEntry sSuisouArea0SimpleObjects[65];
 
-u16 data_ov038_021111c4[1] = {0x07c8};
+u16 sSuisouMinimapTiles[1] = {0x07c8};
 
-s16 data_ov038_021111c0[1] = {0x0c80};
+s16 sSuisouMinimapScales[1] = {0x0c80};
 
-u32 data_ov038_021111c8[1] = {0x00000004};
+u32 sSuisouStarCamera[1] = {0x00000004};
 
-ObjTable data_ov038_021111cc = {0x0002, {0x00, 0x00}, &data_ov038_02111208[0]};
+ObjTable sSuisouArea0ObjTable = {0x0002, {0x00, 0x00}, &sSuisouArea0ObjSubTables[0]};
 
-ObjTable data_ov038_021111d4 = {0x0006, {0x00, 0x00}, &data_ov038_02111274[0]};
+ObjTable sSuisouObjTable = {0x0006, {0x00, 0x00}, &sSuisouObjSubTables[0]};
 
-Area data_ov038_021111dc[1] = {
-    {(struct ObjTable *)&data_ov038_021111cc, 0, 0x00, {0x00, 0x0a, 0x00}}};
+Area sSuisouAreas[1] = {
+    {(struct ObjTable *)&sSuisouArea0ObjTable, 0, 0x00, {0x00, 0x0a, 0x00}}};
 
-ViewEntry data_ov038_021111e8[1] = {
+ViewEntry sSuisouViews[1] = {
     {0x02, 0xff, 0x0000, (s16)0xfed4, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-ObjSubTable data_ov038_02111208[2] = {
-    {0x00, 0x02, {0x00, 0x00}, &data_ov038_02111234[0]},
-    {0x05, 0x41, {0x00, 0x00}, &data_ov038_021112e4[0]},
+ObjSubTable sSuisouArea0ObjSubTables[2] = {
+    {0x00, 0x02, {0x00, 0x00}, &sSuisouArea0Objects[0]},
+    {0x05, 0x41, {0x00, 0x00}, &sSuisouArea0SimpleObjects[0]},
 };
 
-u8 data_ov038_021111f8[16] = {
+u8 sSuisouFog[16] = {
     0x00, 0xff, 0xff, 0xff, 0x10, 0x27, 0x20, 0x4e, 0x01, 0x00, 0x70, 0xc0, 0x00, 0x00, 0x70, 0x94,
 };
 
-LevelRec data_ov038_02111218 = {(struct CLPS_Block *)&data_ov038_02111254,
-                                (struct ObjTable *)&data_ov038_021111d4,
+LevelRec sSuisouLevelInfo = {(struct CLPS_Block *)&sSuisouClps,
+                                (struct ObjTable *)&sSuisouObjTable,
                                 0x07c9,
                                 0x07c7,
                                 0x07ca,
                                 0x07cb,
-                                (struct Area *)&data_ov038_021111dc[0],
+                                (struct Area *)&sSuisouAreas[0],
                                 0x01,
                                 0x00,
                                 0x0320,
                                 0x0000002f};
 
-StandardEntry data_ov038_02111234[2] = {
+StandardEntry sSuisouArea0Objects[2] = {
     {0x0031, 0x0000, (s16)0xf1f0, 0x0000, 0x0000, 0x0000, 0x0000, 0x00f8},
     {0x0031, 0x0000, (s16)0xf1f0, 0x0000, 0x0000, 0x0000, 0x0000, 0x0017},
 };
 
-CLPS_Block data_ov038_02111254 = {
+CLPS_Block sSuisouClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00040fc0, 0x000000ff}, {0x00040fe0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-ObjSubTable data_ov038_02111274[6] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov038_021111e8[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov038_021111c4[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov038_021112a4[0]},
-    {0x08, 0x02, {0x00, 0x00}, &data_ov038_021111f8[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &data_ov038_021111c0[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov038_021111c8[0]},
+ObjSubTable sSuisouObjSubTables[6] = {
+    {0x04, 0x01, {0x00, 0x00}, &sSuisouViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sSuisouMinimapTiles[0]},
+    {0x01, 0x04, {0x00, 0x00}, &sSuisouEntrances[0]},
+    {0x08, 0x02, {0x00, 0x00}, &sSuisouFog[0]},
+    {0x0c, 0x01, {0x00, 0x00}, &sSuisouMinimapScales[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sSuisouStarCamera[0]},
 };
 
-StandardEntry data_ov038_021112a4[4] = {
+StandardEntry sSuisouEntrances[4] = {
     {0x0000, 0x0000, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0x0000, 0x0080},
     {0x0000, (s16)0xfe0c, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0x0000, 0x0080},
     {0x0000, (s16)0xff38, (s16)0xfd44, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0080},
     {0x0000, 0x015e, (s16)0xfd44, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0080},
 };
 
-SimpleEntry data_ov038_021112e4[65] = {
+SimpleEntry sSuisouArea0SimpleObjects[65] = {
     {0x2226, (s16)0xf6a0, (s16)0xee6c, (s16)0xf6a0},
     {0x2226, (s16)0xf6a0, (s16)0xee6c, 0x08fc},
     {0x2226, 0x0960, (s16)0xee6c, 0x08fc},

@@ -7,10 +7,10 @@ _ZN16daObjFm_Battan_c6RenderEv kind:function(arm,size=0x28) addr:0x02111388
 _ZN16daObjFm_Battan_c8BehaviorEv kind:function(arm,size=0x2c0) addr:0x021113b0
 _ZN16daObjFm_Battan_c13InitResourcesEv kind:function(arm,size=0xb8) addr:0x02111670
 _Z26daObjFm_Battan_c_classInitv kind:function(arm,size=0x38) addr:0x02111728
-data_ov023_02111760 kind:data(any) addr:0x02111760
-data_ov023_02111764 kind:data(any) addr:0x02111764
-data_ov023_02111768 kind:data(any) addr:0x02111768
-data_ov023_02111784 kind:data(any) addr:0x02111784
+sFireMtArea0TexAnimRotations kind:data(any) addr:0x02111760
+sFireMtArea0TexAnimScales kind:data(any) addr:0x02111764
+sFireMtArea0TexAnimMaterials kind:data(any) addr:0x02111768
+sFireMtArea0TexAnimTranslations kind:data(any) addr:0x02111784
 data_ov023_02111834 kind:data(any) addr:0x02111834 ambiguous
 data_ov023_02111844 kind:data(any) addr:0x02111844 ambiguous
 data_ov023_0211190c kind:data(any) addr:0x0211190c ambiguous
@@ -24,35 +24,35 @@ data_ov023_02111a58 kind:data(any) addr:0x02111a58 ambiguous
 data_ov023_02111a78 kind:data(any) addr:0x02111a78 ambiguous
 __sinit_d_a_obj_fm_battan.cpp kind:function(arm,size=0x6c) addr:0x02111aa8
 .p__sinit_d_a_obj_fm_battan.cpp kind:data(word) addr:0x02111b14
-data_ov023_02111b20 kind:data(any) addr:0x02111b20
-data_ov023_02111b24 kind:data(any) addr:0x02111b24
-data_ov023_02111b28 kind:data(any) addr:0x02111b28
-data_ov023_02111b30 kind:data(any) addr:0x02111b30
+sFireMtMinimapTiles kind:data(any) addr:0x02111b20
+sFireMtStarCamera kind:data(any) addr:0x02111b24
+sFireMtArea0ObjTable kind:data(any) addr:0x02111b28
+sFireMtArea0TexAnimMaterialName kind:data(any) addr:0x02111b30
 data_ov023_02111b34 kind:data(any) addr:0x02111b34 ambiguous
-data_ov023_02111b38 kind:data(any) addr:0x02111b38
-data_ov023_02111b40 kind:data(any) addr:0x02111b40
+sFireMtObjTable kind:data(any) addr:0x02111b38
+sFireMtFog kind:data(any) addr:0x02111b40
 data_ov023_02111b44 kind:data(any) addr:0x02111b44 ambiguous
-data_ov023_02111b48 kind:data(any) addr:0x02111b48
-data_ov023_02111b54 kind:data(any) addr:0x02111b54
-data_ov023_02111b60 kind:data(any) addr:0x02111b60
+sFireMtAreas kind:data(any) addr:0x02111b48
+sFireMtPaths kind:data(any) addr:0x02111b54
+sFireMtArea0ObjSubTables kind:data(any) addr:0x02111b60
 data_ov023_02111b64 kind:data(any) addr:0x02111b64 ambiguous
 data_ov023_02111b68 kind:data(any) addr:0x02111b68 ambiguous
 data_ov023_02111b6c kind:data(any) addr:0x02111b6c ambiguous
-data_ov023_02111b70 kind:data(any) addr:0x02111b70
+sFireMtArea0TexAnim kind:data(any) addr:0x02111b70
 data_ov023_02111b74 kind:data(any) addr:0x02111b74 ambiguous
-data_ov023_02111b88 kind:data(any) addr:0x02111b88 ambiguous
-data_ov023_02111ba4 kind:data(any) addr:0x02111ba4
-data_ov023_02111bc0 kind:data(any) addr:0x02111bc0
+sFireMtLevelInfo kind:data(any) addr:0x02111b88 ambiguous
+sFireMtViews kind:data(any) addr:0x02111ba4
+sFireMtObjSubTables kind:data(any) addr:0x02111bc0
 data_ov023_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
 data_ov023_02111be0 kind:data(any) addr:0x02111be0 ambiguous
-data_ov023_02111bf8 kind:data(any) addr:0x02111bf8
+sFireMtEntrances kind:data(any) addr:0x02111bf8
 data_ov023_02111c20 kind:data(any) addr:0x02111c20 ambiguous
-data_ov023_02111c38 kind:data(any) addr:0x02111c38
+sFireMtClps kind:data(any) addr:0x02111c38
 data_ov023_02111c54 kind:data(any) addr:0x02111c54 ambiguous
-data_ov023_02111c98 kind:data(any) addr:0x02111c98
+sFireMtPathNodes kind:data(any) addr:0x02111c98
 data_ov023_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
-data_ov023_02111d30 kind:data(any) addr:0x02111d30
-data_ov023_02111e10 kind:data(any) addr:0x02111e10
+sFireMtArea0SimpleObjects kind:data(any) addr:0x02111d30
+sFireMtArea0Objects kind:data(any) addr:0x02111e10
 _ZTI16daObjFm_Battan_c kind:data(any) addr:0x02111fa0
 _ZTS16daObjFm_Battan_c kind:data(any) addr:0x02111fac
 g_profile_FM_BATTAN kind:data(any) addr:0x02111fc0 ambiguous

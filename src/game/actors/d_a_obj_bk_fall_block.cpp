@@ -45,12 +45,12 @@ s32 daObjBk_Fall_Block_c::CleanupResources() {
 ModelFile gBkDownBModelFile(ASSET_BK_DOWN_B_BMD);
 ClsnFile gBkDownBCollisionFile(ASSET_BK_DOWN_B_KCL);
 
-extern struct CLPS_Block data_ov015_021136b4;
+extern struct CLPS_Block sObjBkFallBlockClps;
 
 ResourceDescriptor data_ov015_02114880 = {
     &gBkDownBModelFile,
     &gBkDownBCollisionFile,
-    &data_ov015_021136b4,
+    &sObjBkFallBlockClps,
 };
 
 extern "C" {

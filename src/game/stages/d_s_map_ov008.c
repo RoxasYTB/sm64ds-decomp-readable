@@ -1,3 +1,6 @@
+/* Stage data of level 0 (files data/stage/test_map/: an unused test stage). The level
+ * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
+ * blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -6,146 +9,146 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov008_021111c0[1];
-extern u32 data_ov008_021111c4;
-extern SimpleEntry data_ov008_021111c8[1];
-extern ObjTable data_ov008_021111d0;
-extern ObjTable data_ov008_021111d8;
-extern Area data_ov008_021111e0;
-extern ViewEntry data_ov008_021111ec[1];
-extern struct PathDef data_ov008_021111fc[3];
-extern LevelRec data_ov008_02111210;
-extern TeleportSourceEntry data_ov008_0211122c[4];
-extern TeleportDest data_ov008_0211124c[4];
-extern SimpleEntry data_ov008_0211126c[4];
-extern SimpleEntry data_ov008_0211128c[4];
-extern PathNode data_ov008_021112ac[6];
-extern SimpleEntry data_ov008_021112d0[5];
-extern SimpleEntry data_ov008_021112f8[5];
-extern StandardEntry data_ov008_02111320[3];
-extern SimpleEntry data_ov008_02111350[6];
-extern ObjSubTable data_ov008_02111380[8];
-extern StandardEntry data_ov008_021113c0[4];
-extern StandardEntry data_ov008_02111400[5];
-extern ObjSubTable data_ov008_02111450[11];
-extern SimpleEntry data_ov008_021114a8[12];
-extern CLPS_Block192 data_ov008_02111508;
-extern StandardEntry data_ov008_021115c8[47];
-extern SimpleEntry data_ov008_021118b8[107];
+extern u16 sTestMapMinimapTiles[1];
+extern u32 sTestMapStarCamera;
+extern SimpleEntry sTestMapArea0Star1SimpleObjects[1];
+extern ObjTable sTestMapObjTable;
+extern ObjTable sTestMapArea0ObjTable;
+extern Area sTestMapAreas;
+extern ViewEntry sTestMapViews[1];
+extern struct PathDef sTestMapPaths[3];
+extern LevelRec sTestMapLevelInfo;
+extern TeleportSourceEntry sTestMapTeleportSources[4];
+extern TeleportDest sTestMapTeleportDests[4];
+extern SimpleEntry sTestMapArea0Star3SimpleObjects[4];
+extern SimpleEntry sTestMapArea0Star4SimpleObjects[4];
+extern PathNode sTestMapPathNodes[6];
+extern SimpleEntry sTestMapArea0SimpleObjects[5];
+extern SimpleEntry sTestMapArea0Star5SimpleObjects[5];
+extern StandardEntry sTestMapArea0Star1Objects[3];
+extern SimpleEntry sTestMapArea0Star6SimpleObjects[6];
+extern ObjSubTable sTestMapObjSubTables[8];
+extern StandardEntry sTestMapEntrances[4];
+extern StandardEntry sTestMapArea0Star3Objects[5];
+extern ObjSubTable sTestMapArea0ObjSubTables[11];
+extern SimpleEntry sTestMapArea0Star2SimpleObjects[12];
+extern CLPS_Block192 sTestMapClps;
+extern StandardEntry sTestMapArea0Objects[47];
+extern SimpleEntry sTestMapArea0Star7SimpleObjects[107];
 
-u16 data_ov008_021111c0[1] = {0x07d6};
+u16 sTestMapMinimapTiles[1] = {0x07d6};
 
-u32 data_ov008_021111c4 = 0x00000004;
+u32 sTestMapStarCamera = 0x00000004;
 
-ObjTable data_ov008_021111d8 = {0x000b, {0x00, 0x00}, &data_ov008_02111450[0]};
+ObjTable sTestMapArea0ObjTable = {0x000b, {0x00, 0x00}, &sTestMapArea0ObjSubTables[0]};
 
-SimpleEntry data_ov008_021111c8[1] = {
+SimpleEntry sTestMapArea0Star1SimpleObjects[1] = {
     {0xe225, 0x092e, 0x0000, 0x0578},
 };
 
-ObjTable data_ov008_021111d0 = {0x0008, {0x00, 0x00}, &data_ov008_02111380[0]};
+ObjTable sTestMapObjTable = {0x0008, {0x00, 0x00}, &sTestMapObjSubTables[0]};
 
-Area data_ov008_021111e0 = {&data_ov008_021111d8, 0, 0x00, {0x00, 0x40, 0x1f}};
+Area sTestMapAreas = {&sTestMapArea0ObjTable, 0, 0x00, {0x00, 0x40, 0x1f}};
 
-ViewEntry data_ov008_021111ec[1] = {
+ViewEntry sTestMapViews[1] = {
     {0x02, 0xff, 0x073a, 0x0258, 0x173e, {0x00, 0x00}, (s16)0x871d, 0x0000},
 };
 
-struct PathDef data_ov008_021111fc[3] = {
+struct PathDef sTestMapPaths[3] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f},
     {0x0002, 0x02, 0xff, 0xff, 0x7f},
     {0x0004, 0x02, 0xff, 0xff, 0x7f},
 };
 
-LevelRec data_ov008_02111210 = {(struct CLPS_Block *)&data_ov008_02111508,
-                                (struct ObjTable *)&data_ov008_021111d0,
+LevelRec sTestMapLevelInfo = {(struct CLPS_Block *)&sTestMapClps,
+                                (struct ObjTable *)&sTestMapObjTable,
                                 0x07d7,
                                 0x07d5,
                                 0x07d8,
                                 0x07d9,
-                                (struct Area *)&data_ov008_021111e0,
+                                (struct Area *)&sTestMapAreas,
                                 0x01,
                                 0x01,
                                 0x0640,
                                 0x0000002f};
 
-SimpleEntry data_ov008_0211126c[4] = {
+SimpleEntry sTestMapArea0Star3SimpleObjects[4] = {
     {0xc63d, 0x044c, 0x0032, (s16)0xef02},
     {0xe225, 0x0866, 0x0000, 0x0578},
     {0xe225, 0x0866, 0x0000, 0x0514},
     {0xe225, 0x0866, 0x0000, 0x04b0},
 };
 
-SimpleEntry data_ov008_0211128c[4] = {
+SimpleEntry sTestMapArea0Star4SimpleObjects[4] = {
     {0xe225, 0x0802, 0x0000, 0x0578},
     {0xe225, 0x0802, 0x0000, 0x0514},
     {0xe225, 0x0802, 0x0000, 0x04b0},
     {0xe225, 0x0802, 0x0000, 0x044c},
 };
 
-TeleportDest data_ov008_0211124c[4] = {
+TeleportDest sTestMapTeleportDests[4] = {
     {0x1a5e, 0x0000, 0x1a5e, 0x0000},
     {(s16)0xe5a2, 0x0000, (s16)0xe5a2, 0x0000},
     {(s16)0xe5a2, 0x0000, 0x1a5e, 0x0000},
     {0x1a5e, 0x0000, (s16)0xe5a2, 0x0000},
 };
 
-TeleportSourceEntry data_ov008_0211122c[4] = {
+TeleportSourceEntry sTestMapTeleportSources[4] = {
     {(s16)0xe5a2, 0x0000, (s16)0xe5a2, 0x0000},
     {0x1a5e, 0x0000, 0x1a5e, 0x1000},
     {0x1a5e, 0x0000, (s16)0xe5a2, 0x2000},
     {(s16)0xe5a2, 0x0000, 0x1a5e, 0x3000},
 };
 
-PathNode data_ov008_021112ac[6] = {
+PathNode sTestMapPathNodes[6] = {
     {(s16)0xec78, 0x0000, 0x12f2},      {(s16)0xec78, 0x0000, (s16)0xfce0},
     {(s16)0xe890, 0x0000, 0x12f2},      {(s16)0xe890, 0x0000, (s16)0xfce0},
     {(s16)0xe4a8, (s16)0xffe7, 0x12f2}, {(s16)0xe4a8, (s16)0xffe7, (s16)0xfce0},
 };
 
-SimpleEntry data_ov008_021112d0[5] = {
+SimpleEntry sTestMapArea0SimpleObjects[5] = {
     {0x0c3f, (s16)0xfd43, 0x0064, 0x0cde}, {0xff0d, 0x0a28, 0x0000, 0x0fa0},
     {0xff0e, 0x0b54, 0x0000, 0x0fa0},      {0xff0f, 0x0c80, 0x0000, 0x0fa0},
     {0xff10, 0x0dac, 0x0000, 0x0fa0},
 };
 
-SimpleEntry data_ov008_021112f8[5] = {
+SimpleEntry sTestMapArea0Star5SimpleObjects[5] = {
     {0xe225, 0x079e, 0x0000, 0x0578}, {0xe225, 0x079e, 0x0000, 0x0514},
     {0xe225, 0x079e, 0x0000, 0x04b0}, {0xe225, 0x079e, 0x0000, 0x044c},
     {0xe225, 0x079e, 0x0000, 0x03e8},
 };
 
-StandardEntry data_ov008_02111320[3] = {
+StandardEntry sTestMapArea0Star1Objects[3] = {
     {0x000f, 0x161a, 0x0000, 0x1969, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xfa36, 0x0000, 0x0aa4, 0x0000, 0x0000, 0x0000, 0xf12f},
     {0x004c, (s16)0xfce0, 0x0000, 0x15ae, (s16)0xffff, 0x4000, 0x0000, 0xffff},
 };
 
-SimpleEntry data_ov008_02111350[6] = {
+SimpleEntry sTestMapArea0Star6SimpleObjects[6] = {
     {0xe225, 0x073a, 0x0000, 0x0578}, {0xe225, 0x073a, 0x0000, 0x0514},
     {0xe225, 0x073a, 0x0000, 0x04b0}, {0xe225, 0x073a, 0x0000, 0x044c},
     {0xe225, 0x073a, 0x0000, 0x03e8}, {0xe225, 0x073a, 0x0000, 0x0384},
 };
 
-StandardEntry data_ov008_021113c0[4] = {
+StandardEntry sTestMapEntrances[4] = {
     {0x0000, 0x04e2, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0640, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0384, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x07d0, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
 };
 
-ObjSubTable data_ov008_02111380[8] = {
-    {0x02, 0x06, {0x00, 0x00}, &data_ov008_021112ac[0]},
-    {0x03, 0x03, {0x00, 0x00}, &data_ov008_021111fc},
-    {0x04, 0x01, {0x00, 0x00}, &data_ov008_021111ec},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov008_021111c0},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov008_021113c0[0]},
-    {0x06, 0x04, {0x00, 0x00}, &data_ov008_0211122c[0]},
-    {0x07, 0x04, {0x00, 0x00}, &data_ov008_0211124c[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov008_021111c4},
+ObjSubTable sTestMapObjSubTables[8] = {
+    {0x02, 0x06, {0x00, 0x00}, &sTestMapPathNodes[0]},
+    {0x03, 0x03, {0x00, 0x00}, &sTestMapPaths},
+    {0x04, 0x01, {0x00, 0x00}, &sTestMapViews},
+    {0x0b, 0x01, {0x00, 0x00}, &sTestMapMinimapTiles},
+    {0x01, 0x04, {0x00, 0x00}, &sTestMapEntrances[0]},
+    {0x06, 0x04, {0x00, 0x00}, &sTestMapTeleportSources[0]},
+    {0x07, 0x04, {0x00, 0x00}, &sTestMapTeleportDests[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sTestMapStarCamera},
 };
 
-StandardEntry data_ov008_02111400[5] = {
+StandardEntry sTestMapArea0Star3Objects[5] = {
     {0x000f, 0x09c4, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f},
     {0x000f, 0x07d0, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f},
     {0x000f, 0x05dc, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f},
@@ -153,21 +156,21 @@ StandardEntry data_ov008_02111400[5] = {
     {0x000f, 0x0190, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f},
 };
 
-ObjSubTable data_ov008_02111450[11] = {
-    {0x00, 0x2f, {0x00, 0x00}, &data_ov008_021115c8[0]},
-    {0x05, 0x05, {0x00, 0x00}, &data_ov008_021112d0[0]},
-    {0x20, 0x03, {0x00, 0x00}, &data_ov008_02111320[0]},
-    {0x25, 0x01, {0x00, 0x00}, &data_ov008_021111c8[0]},
-    {0x45, 0x0c, {0x00, 0x00}, &data_ov008_021114a8[0]},
-    {0x60, 0x05, {0x00, 0x00}, &data_ov008_02111400[0]},
-    {0x65, 0x04, {0x00, 0x00}, &data_ov008_0211126c[0]},
-    {0x85, 0x04, {0x00, 0x00}, &data_ov008_0211128c[0]},
-    {0xa5, 0x05, {0x00, 0x00}, &data_ov008_021112f8[0]},
-    {0xc5, 0x06, {0x00, 0x00}, &data_ov008_02111350[0]},
-    {0xe5, 0x6b, {0x00, 0x00}, &data_ov008_021118b8},
+ObjSubTable sTestMapArea0ObjSubTables[11] = {
+    {0x00, 0x2f, {0x00, 0x00}, &sTestMapArea0Objects[0]},
+    {0x05, 0x05, {0x00, 0x00}, &sTestMapArea0SimpleObjects[0]},
+    {0x20, 0x03, {0x00, 0x00}, &sTestMapArea0Star1Objects[0]},
+    {0x25, 0x01, {0x00, 0x00}, &sTestMapArea0Star1SimpleObjects[0]},
+    {0x45, 0x0c, {0x00, 0x00}, &sTestMapArea0Star2SimpleObjects[0]},
+    {0x60, 0x05, {0x00, 0x00}, &sTestMapArea0Star3Objects[0]},
+    {0x65, 0x04, {0x00, 0x00}, &sTestMapArea0Star3SimpleObjects[0]},
+    {0x85, 0x04, {0x00, 0x00}, &sTestMapArea0Star4SimpleObjects[0]},
+    {0xa5, 0x05, {0x00, 0x00}, &sTestMapArea0Star5SimpleObjects[0]},
+    {0xc5, 0x06, {0x00, 0x00}, &sTestMapArea0Star6SimpleObjects[0]},
+    {0xe5, 0x6b, {0x00, 0x00}, &sTestMapArea0Star7SimpleObjects},
 };
 
-SimpleEntry data_ov008_021114a8[12] = {
+SimpleEntry sTestMapArea0Star2SimpleObjects[12] = {
     {0x423f, 0x028a, 0x00fa, 0x0dac},      {0xc43d, 0x044c, 0x0032, (s16)0xef02},
     {0x603e, 0x028a, 0x0064, (s16)0xec14}, {0x643e, 0x044c, 0x0064, (s16)0xe926},
     {0x663e, 0x0640, 0x0064, (s16)0xec14}, {0x683e, 0x0834, 0x0064, (s16)0xe926},
@@ -176,7 +179,7 @@ SimpleEntry data_ov008_021114a8[12] = {
     {0xe225, 0x08ca, 0x0000, 0x0578},      {0xe225, 0x08ca, 0x0000, 0x0514},
 };
 
-CLPS_Block192 data_ov008_02111508 = {
+CLPS_Block192 sTestMapClps = {
     0x53504c43,
     8,
     21,
@@ -190,7 +193,7 @@ CLPS_Block192 data_ov008_02111508 = {
      {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov008_021115c8[47] = {
+StandardEntry sTestMapArea0Objects[47] = {
     {0x00f3, (s16)0xf5a6, 0x0000, 0x09f6, 0x0000, 0x0000, 0x0000, 0x0131},
     {0x0017, (s16)0xfc7c, 0x0000, 0x08fc, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0017, (s16)0xfe0c, 0x0000, 0x08fc, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -240,7 +243,7 @@ StandardEntry data_ov008_021115c8[47] = {
     {0x0017, 0x0dac, 0x0000, 0x0fa0, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-SimpleEntry data_ov008_021118b8[107] = {
+SimpleEntry sTestMapArea0Star7SimpleObjects[107] = {
     {0xe225, 0x0d48, 0x0000, 0x136a}, {0xe225, 0x0d48, 0x0000, 0x1306},
     {0xe225, 0x0d48, 0x0000, 0x12a2}, {0xe225, 0x0d48, 0x0000, 0x123e},
     {0xe225, 0x0d48, 0x0000, 0x11da}, {0xe225, 0x0d48, 0x0000, 0x155e},

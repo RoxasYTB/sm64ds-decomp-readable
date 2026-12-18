@@ -1,3 +1,6 @@
+/* Stage data of level 50 (files data/stage/playroom/). The level record dScStage_c
+ * loads, its object tables (level-wide, per area, per star) and the blocks its actors
+ * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -7,95 +10,95 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov058_02111700[1];
-extern struct PathDef data_ov058_02111704[1];
-extern ObjTable data_ov058_0211170c;
-extern ObjTable data_ov058_02111714;
-extern ObjSubTable data_ov058_0211171c[1];
-extern ObjSubTable data_ov058_02111724[1];
-extern ObjSubTable data_ov058_0211172c[1];
-extern ObjTable data_ov058_02111734;
-extern ObjTable data_ov058_0211173c;
-extern StandardEntry data_ov058_02111744[1];
-extern PathNode data_ov058_02111754[3];
-extern LevelRec data_ov058_02111768;
-extern StandardEntry data_ov058_02111784[2];
-extern Area data_ov058_021117a4[3];
-extern StandardEntry data_ov058_021117c8[3];
-extern ObjSubTable data_ov058_021117f8[7];
-extern ViewEntry data_ov058_02111830[5];
-extern ExitEntry data_ov058_02111878[5];
-extern StandardEntry data_ov058_021118c0[6];
-extern CLPS_Block128 data_ov058_02111920;
-extern DoorEntry data_ov058_021119a0[12];
+extern u16 sPlayroomMinimapTiles[1];
+extern struct PathDef sPlayroomPaths[1];
+extern ObjTable sPlayroomObjTable;
+extern ObjTable sPlayroomArea1ObjTable;
+extern ObjSubTable sPlayroomArea2ObjSubTables[1];
+extern ObjSubTable sPlayroomArea1ObjSubTables[1];
+extern ObjSubTable sPlayroomArea0ObjSubTables[1];
+extern ObjTable sPlayroomArea0ObjTable;
+extern ObjTable sPlayroomArea2ObjTable;
+extern StandardEntry sPlayroomArea0Objects[1];
+extern PathNode sPlayroomPathNodes[3];
+extern LevelRec sPlayroomLevelInfo;
+extern StandardEntry sPlayroomArea2Objects[2];
+extern Area sPlayroomAreas[3];
+extern StandardEntry sPlayroomArea1Objects[3];
+extern ObjSubTable sPlayroomObjSubTables[7];
+extern ViewEntry sPlayroomViews[5];
+extern ExitEntry sPlayroomExits[5];
+extern StandardEntry sPlayroomEntrances[6];
+extern CLPS_Block128 sPlayroomClps;
+extern DoorEntry sPlayroomDoors[12];
 
-u16 data_ov058_02111700[1] = {0x07a5};
+u16 sPlayroomMinimapTiles[1] = {0x07a5};
 
-ObjTable data_ov058_0211170c = {0x0007, {0x00, 0x00}, &data_ov058_021117f8[0]};
+ObjTable sPlayroomObjTable = {0x0007, {0x00, 0x00}, &sPlayroomObjSubTables[0]};
 
-ObjTable data_ov058_0211173c = {0x0001, {0x00, 0x00}, &data_ov058_0211171c[0]};
+ObjTable sPlayroomArea2ObjTable = {0x0001, {0x00, 0x00}, &sPlayroomArea2ObjSubTables[0]};
 
-ObjTable data_ov058_02111734 = {0x0001, {0x00, 0x00}, &data_ov058_0211172c[0]};
+ObjTable sPlayroomArea0ObjTable = {0x0001, {0x00, 0x00}, &sPlayroomArea0ObjSubTables[0]};
 
-ObjSubTable data_ov058_02111724[1] = {{0x00, 0x03, {0x00, 0x00}, &data_ov058_021117c8[0]}};
+ObjSubTable sPlayroomArea1ObjSubTables[1] = {{0x00, 0x03, {0x00, 0x00}, &sPlayroomArea1Objects[0]}};
 
-ObjSubTable data_ov058_0211171c[1] = {{0x00, 0x02, {0x00, 0x00}, &data_ov058_02111784[0]}};
+ObjSubTable sPlayroomArea2ObjSubTables[1] = {{0x00, 0x02, {0x00, 0x00}, &sPlayroomArea2Objects[0]}};
 
-ObjSubTable data_ov058_0211172c[1] = {{0x00, 0x01, {0x00, 0x00}, &data_ov058_02111744[0]}};
+ObjSubTable sPlayroomArea0ObjSubTables[1] = {{0x00, 0x01, {0x00, 0x00}, &sPlayroomArea0Objects[0]}};
 
-struct PathDef data_ov058_02111704[1] = {{0x0000, 0x03, 0xff, 0xff, 0xff}};
+struct PathDef sPlayroomPaths[1] = {{0x0000, 0x03, 0xff, 0xff, 0xff}};
 
-ObjTable data_ov058_02111714 = {0x0001, {0x00, 0x00}, &data_ov058_02111724[0]};
+ObjTable sPlayroomArea1ObjTable = {0x0001, {0x00, 0x00}, &sPlayroomArea1ObjSubTables[0]};
 
-StandardEntry data_ov058_02111744[1] = {
+StandardEntry sPlayroomArea0Objects[1] = {
     {0x004b, 0x0244, 0x02d5, (s16)0xf830, (s16)0xffff, 0x4e38, 0x0000, 0x070d}};
 
-PathNode data_ov058_02111754[3] = {
+PathNode sPlayroomPathNodes[3] = {
     {0x11e9, 0x0258, (s16)0xf049},
     {0x130e, 0x0258, (s16)0xedb5},
     {0x10ca, 0x0258, (s16)0xee06},
 };
 
-LevelRec data_ov058_02111768 = {(struct CLPS_Block *)&data_ov058_02111920,
-                                (struct ObjTable *)&data_ov058_0211170c,
+LevelRec sPlayroomLevelInfo = {(struct CLPS_Block *)&sPlayroomClps,
+                                (struct ObjTable *)&sPlayroomObjTable,
                                 0x07a6,
                                 0x07a4,
                                 0x07a7,
                                 0x07a8,
-                                (struct Area *)&data_ov058_021117a4[0],
+                                (struct Area *)&sPlayroomAreas[0],
                                 0x03,
                                 0x00,
                                 0x0640,
                                 0x0000000f};
 
-StandardEntry data_ov058_02111784[2] = {
+StandardEntry sPlayroomArea2Objects[2] = {
     {0x002a, 0x1372, 0x02bc, (s16)0xf002, 0x0000, (s16)0xa000, 0x0000, 0x0e22},
     {0x00ed, 0x1324, 0x0258, (s16)0xeda4, 0x0000, (s16)0xd556, 0x0000, 0x1200},
 };
 
-Area data_ov058_021117a4[3] = {
-    {(struct ObjTable *)&data_ov058_02111734, 0, 0x00, {0x01, 0x40, 0x06}},
-    {(struct ObjTable *)&data_ov058_02111714, 0, 0x00, {0x01, 0x40, 0x06}},
-    {(struct ObjTable *)&data_ov058_0211173c, 0, 0x00, {0x01, 0x40, 0x06}},
+Area sPlayroomAreas[3] = {
+    {(struct ObjTable *)&sPlayroomArea0ObjTable, 0, 0x00, {0x01, 0x40, 0x06}},
+    {(struct ObjTable *)&sPlayroomArea1ObjTable, 0, 0x00, {0x01, 0x40, 0x06}},
+    {(struct ObjTable *)&sPlayroomArea2ObjTable, 0, 0x00, {0x01, 0x40, 0x06}},
 };
 
-StandardEntry data_ov058_021117c8[3] = {
+StandardEntry sPlayroomArea1Objects[3] = {
     {0x0050, 0x0c1e, 0x0258, (s16)0xf0c4, (s16)0xffff, (s16)0xe000, 0x0000, 0x0b06},
     {0x004a, 0x0da8, 0x028a, (s16)0xef3d, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x002a, 0x09ee, 0x02bc, (s16)0xeea4, 0x0000, 0x2000, 0x0000, 0x1222},
 };
 
-ObjSubTable data_ov058_021117f8[7] = {
-    {0x02, 0x03, {0x00, 0x00}, &data_ov058_02111754[0]},
-    {0x03, 0x01, {0x00, 0x00}, &data_ov058_02111704[0]},
-    {0x04, 0x05, {0x00, 0x00}, &data_ov058_02111830[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov058_02111700[0]},
-    {0x01, 0x06, {0x00, 0x00}, &data_ov058_021118c0[0]},
-    {0x09, 0x0c, {0x00, 0x00}, &data_ov058_021119a0[0]},
-    {0x0a, 0x05, {0x00, 0x00}, &data_ov058_02111878[0]},
+ObjSubTable sPlayroomObjSubTables[7] = {
+    {0x02, 0x03, {0x00, 0x00}, &sPlayroomPathNodes[0]},
+    {0x03, 0x01, {0x00, 0x00}, &sPlayroomPaths[0]},
+    {0x04, 0x05, {0x00, 0x00}, &sPlayroomViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sPlayroomMinimapTiles[0]},
+    {0x01, 0x06, {0x00, 0x00}, &sPlayroomEntrances[0]},
+    {0x09, 0x0c, {0x00, 0x00}, &sPlayroomDoors[0]},
+    {0x0a, 0x05, {0x00, 0x00}, &sPlayroomExits[0]},
 };
 
-ViewEntry data_ov058_02111830[5] = {
+ViewEntry sPlayroomViews[5] = {
     {0x02, 0xff, 0x0357, 0x0320, (s16)0xf97b, {0x00, 0x00}, 0x6000, 0x0000},
     {0x04, 0x00, 0x0f19, 0x04e2, (s16)0xee82, {0x00, 0x00}, 0x4000, 0x0000},
     {0x04, 0x00, 0x0c12, 0x047e, (s16)0xf47a, {0x00, 0x00}, 0x6e38, 0x0000},
@@ -103,7 +106,7 @@ ViewEntry data_ov058_02111830[5] = {
     {0x02, 0xff, 0x0578, 0x02ee, (s16)0xf768, {0x00, 0x00}, 0x6000, 0x0000},
 };
 
-ExitEntry data_ov058_02111878[5] = {
+ExitEntry sPlayroomExits[5] = {
     {0x1372, 0x02bc, (s16)0xf002, 0x0000, (s16)0xa000, {0x2c, 0x00, 0x03, 0x22}},
     {0x08fc, 0x0302, (s16)0xfa24, 0x0000, (s16)0xa000, {0x1d, 0x04, 0x00, 0x32}},
     {0x0275, 0x0258, (s16)0xfa5f, 0x0000, 0x6000, {0x02, 0x0f, 0xff, 0x11}},
@@ -111,7 +114,7 @@ ExitEntry data_ov058_02111878[5] = {
     {0x09ee, 0x02bc, (s16)0xeea4, 0x0000, 0x2000, {0x2b, 0x00, 0x02, 0x22}},
 };
 
-StandardEntry data_ov058_021118c0[6] = {
+StandardEntry sPlayroomEntrances[6] = {
     {0x0000, 0x03b1, 0x0258, (s16)0xf92a, 0x0000, 0x6000, 0x0000, 0x0700},
     {0x0000, 0x01ee, 0x0352, (s16)0xf76d, 0x0000, 0x4e38, 0x0000, 0x05f8},
     {0x0000, 0x09ee, 0x0352, (s16)0xeea4, 0x0000, 0x2000, 0x0000, 0x05f9},
@@ -120,7 +123,7 @@ StandardEntry data_ov058_021118c0[6] = {
     {0x0000, 0x05d2, 0x0514, (s16)0xf6fa, 0x0000, (s16)0xe000, 0x0000, 0x0220},
 };
 
-CLPS_Block128 data_ov058_02111920 = {
+CLPS_Block128 sPlayroomClps = {
     0x53504c43,
     0x0008,
     0x000f,
@@ -141,7 +144,7 @@ CLPS_Block128 data_ov058_02111920 = {
      {0x00050fc1, 0x000000ff}},
 };
 
-DoorEntry data_ov058_021119a0[12] = {
+DoorEntry sPlayroomDoors[12] = {
     {0x0524, 0x0258, (s16)0xf257, 0x0000, 0x0000, 0x0014},
     {0x0650, 0x0258, (s16)0xf257, (s16)0x8000, 0x0000, 0x0014},
     {0x0704, 0x0258, (s16)0xf257, 0x0000, 0x0000, 0x0013},

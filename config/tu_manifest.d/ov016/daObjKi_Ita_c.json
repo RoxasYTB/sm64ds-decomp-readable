@@ -552,7 +552,7 @@
       "source": "0x02114b94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02113bec",
+      "symbol": "sObjKiItaClps",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02113bec"

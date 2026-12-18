@@ -34,18 +34,18 @@ _ZN10daMcFlag_c6RenderEv kind:function(arm,size=0x28) addr:0x0211211c
 _ZN10daMcFlag_c8BehaviorEv kind:function(arm,size=0x4c) addr:0x02112144
 _ZN10daMcFlag_c13InitResourcesEv kind:function(arm,size=0x60) addr:0x02112190
 _Z20daMcFlag_c_classInitv kind:function(arm,size=0x38) addr:0x021121f0
-data_ov009_02112228 kind:data(any) addr:0x02112228
-data_ov009_0211222c kind:data(any) addr:0x0211222c
-data_ov009_02112230 kind:data(any) addr:0x02112230
-data_ov009_02112234 kind:data(any) addr:0x02112234
-data_ov009_02112238 kind:data(any) addr:0x02112238
-data_ov009_02112254 kind:data(any) addr:0x02112254
+sMainCastleArea0TexAnimRotations kind:data(any) addr:0x02112228
+sObjMcWaterTexAnimRotations kind:data(any) addr:0x0211222c
+sMainCastleArea0TexAnimScales kind:data(any) addr:0x02112230
+sObjMcWaterTexAnimScales kind:data(any) addr:0x02112234
+sObjMcWaterTexAnimMaterials kind:data(any) addr:0x02112238
+sMainCastleArea0TexAnimMaterials kind:data(any) addr:0x02112254
 data_ov009_02112258 kind:data(any) addr:0x02112258 ambiguous
-data_ov009_02112270 kind:data(any) addr:0x02112270
+sMainCastleArea0TexAnimTranslations kind:data(any) addr:0x02112270
 data_ov009_0211227c kind:data(any) addr:0x0211227c ambiguous
 data_ov009_02112294 kind:data(any) addr:0x02112294 ambiguous
 data_ov009_0211229c kind:data(any) addr:0x0211229c ambiguous
-data_ov009_021122ec kind:data(any) addr:0x021122ec
+sObjMcWaterTexAnimTranslations kind:data(any) addr:0x021122ec
 data_ov009_02112320 kind:data(any) addr:0x02112320 ambiguous
 data_ov009_02112358 kind:data(any) addr:0x02112358 ambiguous
 data_ov009_02112368 kind:data(any) addr:0x02112368 ambiguous
@@ -65,60 +65,60 @@ __sinit_d_a_mc_flag.cpp kind:function(arm,size=0x6c) addr:0x02112ac8
 .p__sinit_d_a_obj_mc_water.cpp kind:data(word) addr:0x02112b38
 .p__sinit_d_a_obj_mc_metalnet.cpp kind:data(word) addr:0x02112b3c
 .p__sinit_d_a_mc_flag.cpp kind:data(word) addr:0x02112b40
-data_ov009_02112b60 kind:data(any) addr:0x02112b60
-data_ov009_02112b64 kind:data(any) addr:0x02112b64
-data_ov009_02112b68 kind:data(any) addr:0x02112b68
-data_ov009_02112b6c kind:data(any) addr:0x02112b6c
-data_ov009_02112b74 kind:data(any) addr:0x02112b74
-data_ov009_02112b7c kind:data(any) addr:0x02112b7c
+sMainCastleMinimapScales kind:data(any) addr:0x02112b60
+sMainCastleMinimapTiles kind:data(any) addr:0x02112b64
+sMainCastleStarCamera kind:data(any) addr:0x02112b68
+sMainCastleArea0ObjTable kind:data(any) addr:0x02112b6c
+sMainCastleObjTable kind:data(any) addr:0x02112b74
+sObjMcWaterTexAnimMaterialName kind:data(any) addr:0x02112b7c
 data_ov009_02112b84 kind:data(any) addr:0x02112b84 ambiguous
-data_ov009_02112b88 kind:data(any) addr:0x02112b88
-data_ov009_02112b94 kind:data(any) addr:0x02112b94
+sMainCastleAreas kind:data(any) addr:0x02112b88
+sMainCastleArea0Star1SimpleObjects kind:data(any) addr:0x02112b94
 data_ov009_02112ba8 kind:data(any) addr:0x02112ba8 ambiguous
-data_ov009_02112bac kind:data(any) addr:0x02112bac
-data_ov009_02112bc4 kind:data(any) addr:0x02112bc4
-data_ov009_02112bdc kind:data(any) addr:0x02112bdc ambiguous
+sMainCastleArea0TexAnim kind:data(any) addr:0x02112bac
+sObjMcWaterTexAnim kind:data(any) addr:0x02112bc4
+sMainCastleLevelInfo kind:data(any) addr:0x02112bdc ambiguous
 data_ov009_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov009_02112bf8 kind:data(any) addr:0x02112bf8
+sObjMcMetalnetClps kind:data(any) addr:0x02112bf8
 data_ov009_02112c08 kind:data(any) addr:0x02112c08 ambiguous
 data_ov009_02112c18 kind:data(any) addr:0x02112c18 ambiguous
-data_ov009_02112c38 kind:data(any) addr:0x02112c38
+sObjMcWaterClps kind:data(any) addr:0x02112c38
 data_ov009_02112c44 kind:data(any) addr:0x02112c44 ambiguous
 data_ov009_02112c4c kind:data(any) addr:0x02112c4c ambiguous
 data_ov009_02112c58 kind:data(any) addr:0x02112c58 ambiguous
 data_ov009_02112c68 kind:data(any) addr:0x02112c68 ambiguous
-data_ov009_02112c78 kind:data(any) addr:0x02112c78
+sMainCastleDoors kind:data(any) addr:0x02112c78
 data_ov009_02112c88 kind:data(any) addr:0x02112c88 ambiguous
-data_ov009_02112c9c kind:data(any) addr:0x02112c9c
+sMainCastleArea0ObjSubTables kind:data(any) addr:0x02112c9c
 data_ov009_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 data_ov009_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
-data_ov009_02112ccc kind:data(any) addr:0x02112ccc
+sMainCastleStar1Exits kind:data(any) addr:0x02112ccc
 data_ov009_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
-data_ov009_02112d04 kind:data(any) addr:0x02112d04
-data_ov009_02112d44 kind:data(any) addr:0x02112d44
+sMainCastleArea0Objects kind:data(any) addr:0x02112d04
+sMainCastleArea0Star2SimpleObjects kind:data(any) addr:0x02112d44
 data_ov009_02112d48 kind:data(any) addr:0x02112d48 ambiguous
-data_ov009_02112d84 kind:data(any) addr:0x02112d84
+sMainCastleViews kind:data(any) addr:0x02112d84
 data_ov009_02112d98 kind:data(any) addr:0x02112d98 ambiguous
-data_ov009_02112dcc kind:data(any) addr:0x02112dcc
-data_ov009_02112e14 kind:data(any) addr:0x02112e14
+sMainCastleObjSubTables kind:data(any) addr:0x02112dcc
+sMainCastlePaths kind:data(any) addr:0x02112e14
 data_ov009_02112e5c kind:data(any) addr:0x02112e5c ambiguous
-data_ov009_02112e7c kind:data(any) addr:0x02112e7c
+sMainCastleClps kind:data(any) addr:0x02112e7c
 data_ov009_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov009_02112f3c kind:data(any) addr:0x02112f3c
+sMainCastleEntrances kind:data(any) addr:0x02112f3c
 data_ov009_02112f58 kind:data(any) addr:0x02112f58 ambiguous
 data_ov009_02112f7c kind:data(any) addr:0x02112f7c ambiguous
 data_ov009_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
 data_ov009_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov009_0211301c kind:data(any) addr:0x0211301c
+sMainCastleArea0SimpleObjects kind:data(any) addr:0x0211301c
 data_ov009_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov009_021130d0 kind:data(any) addr:0x021130d0 ambiguous
-data_ov009_02113104 kind:data(any) addr:0x02113104
-data_ov009_02113214 kind:data(any) addr:0x02113214
+sMainCastleArea0Star2Objects kind:data(any) addr:0x02113104
+sMainCastleArea0Star1Objects kind:data(any) addr:0x02113214
 data_ov009_02113228 kind:data(any) addr:0x02113228 ambiguous
 data_ov009_021132ec kind:data(any) addr:0x021132ec ambiguous
 data_ov009_02113344 kind:data(any) addr:0x02113344 ambiguous
 data_ov009_021133a8 kind:data(any) addr:0x021133a8 ambiguous
-data_ov009_021133d4 kind:data(any) addr:0x021133d4
+sMainCastlePathNodes kind:data(any) addr:0x021133d4
 data_ov009_02113434 kind:data(any) addr:0x02113434 ambiguous
 data_ov009_02113518 kind:data(any) addr:0x02113518 ambiguous
 data_ov009_02113534 kind:data(any) addr:0x02113534 ambiguous

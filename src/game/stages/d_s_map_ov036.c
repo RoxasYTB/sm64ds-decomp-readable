@@ -1,3 +1,6 @@
+/* Stage data of level 28 (files data/stage/rainbow_cruise/: Rainbow Ride). The level
+ * record dScStage_c loads, its object tables (level-wide, per area, per star) and the
+ * blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -9,132 +12,132 @@
 /* The small actor blocks reserve three entry slots. Counts of one or two leave
  * the remaining slots as all-ones padding. */
 
-extern u16 data_ov036_02112a00[1];
-extern u32 data_ov036_02112a04[1];
-extern ObjTable data_ov036_02112a08;
-extern ObjTable data_ov036_02112a10;
-extern Area data_ov036_02112a18[1];
-extern TeleportSourceEntry data_ov036_02112a24[2];
-extern TeleportDest data_ov036_02112a34[2];
-extern StandardEntry data_ov036_02112a44[1];
-extern ObjSubTable data_ov036_02112a54[3];
-extern LevelRec data_ov036_02112a6c;
-extern CLPS_Block data_ov036_02112a88;
+extern u16 sRainbowCruiseMinimapTiles[1];
+extern u32 sRainbowCruiseStarCamera[1];
+extern ObjTable sRainbowCruiseArea0ObjTable;
+extern ObjTable sRainbowCruiseObjTable;
+extern Area sRainbowCruiseAreas[1];
+extern TeleportSourceEntry sRainbowCruiseTeleportSources[2];
+extern TeleportDest sRainbowCruiseTeleportDests[2];
+extern StandardEntry sRainbowCruiseArea0Star3Objects[1];
+extern ObjSubTable sRainbowCruiseArea0ObjSubTables[3];
+extern LevelRec sRainbowCruiseLevelInfo;
+extern CLPS_Block sObjRcDorifuClps2;
 extern CLPS_Block data_ov036_02112aa8;
-extern CLPS_Block data_ov036_02112ac8;
-extern CLPS_Block data_ov036_02112ae8;
+extern CLPS_Block sObjRcGuruguruClps;
+extern CLPS_Block sObjRcDorifuClps4;
 extern CLPS_Block data_ov036_02112b08;
-extern CLPS_Block data_ov036_02112b28;
-extern CLPS_Block data_ov036_02112b48;
-extern CLPS_Block data_ov036_02112b68;
-extern CLPS_Block data_ov036_02112b88;
-extern CLPS_Block data_ov036_02112ba8;
-extern CLPS_Block data_ov036_02112bc8;
-extern CLPS_Block data_ov036_02112be8;
-extern CLPS_Block data_ov036_02112c08;
-extern struct PathDef data_ov036_02112c28[7];
-extern StandardEntry data_ov036_02112c54[4];
-extern ObjSubTable data_ov036_02112c94[8];
-extern ViewEntry data_ov036_02112cd4[5];
-extern CLPS_Block224 data_ov036_02112d1c;
-extern PathNode data_ov036_02112dfc[104];
-extern SimpleEntry data_ov036_0211306c[99];
-extern StandardEntry data_ov036_02113384[109];
+extern CLPS_Block sObjRcCarpetClps0;
+extern CLPS_Block sObjRcTikuwaClps;
+extern CLPS_Block sObjRcBurankoClps;
+extern CLPS_Block sObjRcDorifuClps3;
+extern CLPS_Block sObjRcCarpetClps1;
+extern CLPS_Block sObjRcKaitendaiClps;
+extern CLPS_Block sObjRcDorifuClps0;
+extern CLPS_Block sObjRcDorifuClps1;
+extern struct PathDef sRainbowCruisePaths[7];
+extern StandardEntry sRainbowCruiseEntrances[4];
+extern ObjSubTable sRainbowCruiseObjSubTables[8];
+extern ViewEntry sRainbowCruiseViews[5];
+extern CLPS_Block224 sRainbowCruiseClps;
+extern PathNode sRainbowCruisePathNodes[104];
+extern SimpleEntry sRainbowCruiseArea0SimpleObjects[99];
+extern StandardEntry sRainbowCruiseArea0Objects[109];
 
-u16 data_ov036_02112a00[1] = {0x07aa};
+u16 sRainbowCruiseMinimapTiles[1] = {0x07aa};
 
-u32 data_ov036_02112a04[1] = {0x11111114};
+u32 sRainbowCruiseStarCamera[1] = {0x11111114};
 
-ObjTable data_ov036_02112a08 = {0x0003, {0x00, 0x00}, &data_ov036_02112a54[0]};
+ObjTable sRainbowCruiseArea0ObjTable = {0x0003, {0x00, 0x00}, &sRainbowCruiseArea0ObjSubTables[0]};
 
-ObjTable data_ov036_02112a10 = {0x0008, {0x00, 0x00}, &data_ov036_02112c94[0]};
+ObjTable sRainbowCruiseObjTable = {0x0008, {0x00, 0x00}, &sRainbowCruiseObjSubTables[0]};
 
-Area data_ov036_02112a18[1] = {{&data_ov036_02112a08, 0, 0x00, {0x00, 0x7b, 0x1b}}};
+Area sRainbowCruiseAreas[1] = {{&sRainbowCruiseArea0ObjTable, 0, 0x00, {0x00, 0x7b, 0x1b}}};
 
-TeleportSourceEntry data_ov036_02112a24[2] = {
+TeleportSourceEntry sRainbowCruiseTeleportSources[2] = {
     {(s16)0xeffc, 0x0ce4, (s16)0xf542, 0x1001},
     {(s16)0xe50c, 0x0905, (s16)0xff9c, 0x0001},
 };
 
-StandardEntry data_ov036_02112a44[1] = {
+StandardEntry sRainbowCruiseArea0Star3Objects[1] = {
     {0x0014, 0x0b22, (s16)0xf902, 0x05dc, 0x0003, (s16)0xeaab, 0x0000, 0xffff},
 };
 
-TeleportDest data_ov036_02112a34[2] = {
+TeleportDest sRainbowCruiseTeleportDests[2] = {
     {(s16)0xeffc, 0x0ce4, (s16)0xf542, 0x0080},
     {(s16)0xe50c, 0x0905, (s16)0xff9c, 0x0040},
 };
 
-ObjSubTable data_ov036_02112a54[3] = {
-    {0x00, 0x6d, {0x00, 0x00}, &data_ov036_02113384[0]},
-    {0x05, 0x63, {0x00, 0x00}, &data_ov036_0211306c[0]},
-    {0x60, 0x01, {0x00, 0x00}, &data_ov036_02112a44[0]},
+ObjSubTable sRainbowCruiseArea0ObjSubTables[3] = {
+    {0x00, 0x6d, {0x00, 0x00}, &sRainbowCruiseArea0Objects[0]},
+    {0x05, 0x63, {0x00, 0x00}, &sRainbowCruiseArea0SimpleObjects[0]},
+    {0x60, 0x01, {0x00, 0x00}, &sRainbowCruiseArea0Star3Objects[0]},
 };
 
-LevelRec data_ov036_02112a6c = {
-    (struct CLPS_Block *)&data_ov036_02112d1c,
-    &data_ov036_02112a10,
+LevelRec sRainbowCruiseLevelInfo = {
+    (struct CLPS_Block *)&sRainbowCruiseClps,
+    &sRainbowCruiseObjTable,
     0x07ab,
     0x07a9,
     0x07ac,
     0x07ad,
-    (struct Area *)&data_ov036_02112a18[0],
+    (struct Area *)&sRainbowCruiseAreas[0],
     0x01,
     0x01,
     0x0640,
     0x0000002f,
 };
 
-CLPS_Block data_ov036_02112ba8 = {
+CLPS_Block sObjRcCarpetClps1 = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112b28 = {
+CLPS_Block sObjRcCarpetClps0 = {
     0x53504c43,
     0x0008,
     0x0001,
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112b68 = {
+CLPS_Block sObjRcBurankoClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x01000fc0, 0x000000ff}, {0x01002fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112b88 = {
+CLPS_Block sObjRcDorifuClps3 = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112be8 = {
+CLPS_Block sObjRcDorifuClps0 = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00002fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112c08 = {
+CLPS_Block sObjRcDorifuClps1 = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112ae8 = {
+CLPS_Block sObjRcDorifuClps4 = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x00000fc0, 0x000000ff}, {0x00004fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112a88 = {
+CLPS_Block sObjRcDorifuClps2 = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -148,7 +151,7 @@ CLPS_Block data_ov036_02112aa8 = {
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112ac8 = {
+CLPS_Block sObjRcGuruguruClps = {
     0x53504c43,
     0x0008,
     0x0002,
@@ -162,46 +165,46 @@ CLPS_Block data_ov036_02112b08 = {
     {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112b48 = {
+CLPS_Block sObjRcTikuwaClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x01000fc0, 0x000000ff}, {0x01000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-CLPS_Block data_ov036_02112bc8 = {
+CLPS_Block sObjRcKaitendaiClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x01000fc0, 0x000000ff}, {0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-struct PathDef data_ov036_02112c28[7] = {
+struct PathDef sRainbowCruisePaths[7] = {
     {0x0000, 0x0d, 0xff, 0xff, 0x7f}, {0x000d, 0x18, 0xff, 0xff, 0x7f},
     {0x0025, 0x19, 0xff, 0xff, 0x7f}, {0x003e, 0x24, 0xff, 0xff, 0x7f},
     {0x0062, 0x02, 0xff, 0xff, 0x7f}, {0x0064, 0x02, 0xff, 0x03, 0x7f},
     {0x0066, 0x02, 0xff, 0x00, 0x7f},
 };
 
-StandardEntry data_ov036_02112c54[4] = {
+StandardEntry sRainbowCruiseEntrances[4] = {
     {0x0000, 0x09f6, (s16)0xffa6, 0x07d0, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, 0x08ca, (s16)0xf902, 0x0708, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, 0x08ca, (s16)0xf902, 0x0866, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, 0x09f6, (s16)0xf902, 0x0992, 0x0000, 0x4000, 0x0000, 0x0000},
 };
 
-ObjSubTable data_ov036_02112c94[8] = {
-    {0x02, 0x68, {0x00, 0x00}, &data_ov036_02112dfc[0]},
-    {0x03, 0x07, {0x00, 0x00}, &data_ov036_02112c28[0]},
-    {0x04, 0x05, {0x00, 0x00}, &data_ov036_02112cd4[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov036_02112a00[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov036_02112c54[0]},
-    {0x06, 0x02, {0x00, 0x00}, &data_ov036_02112a24[0]},
-    {0x07, 0x02, {0x00, 0x00}, &data_ov036_02112a34[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov036_02112a04[0]},
+ObjSubTable sRainbowCruiseObjSubTables[8] = {
+    {0x02, 0x68, {0x00, 0x00}, &sRainbowCruisePathNodes[0]},
+    {0x03, 0x07, {0x00, 0x00}, &sRainbowCruisePaths[0]},
+    {0x04, 0x05, {0x00, 0x00}, &sRainbowCruiseViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sRainbowCruiseMinimapTiles[0]},
+    {0x01, 0x04, {0x00, 0x00}, &sRainbowCruiseEntrances[0]},
+    {0x06, 0x02, {0x00, 0x00}, &sRainbowCruiseTeleportSources[0]},
+    {0x07, 0x02, {0x00, 0x00}, &sRainbowCruiseTeleportDests[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sRainbowCruiseStarCamera[0]},
 };
 
-ViewEntry data_ov036_02112cd4[5] = {
+ViewEntry sRainbowCruiseViews[5] = {
     {0x02, 0xff, 0x0672, (s16)0xfbb4, 0x0d48, {0x00, 0x00}, 0x6000, 0x0000},
     {0x07, 0xff, (s16)0xfce0, 0x026a, (s16)0xde04, {0x00, 0x00}, 0x0000, 0x0000},
     {0x04, 0x02, (s16)0xf4de, 0x0ed8, (s16)0xf0f6, {0x00, 0x00}, (s16)0xa000, 0x0000},
@@ -209,7 +212,7 @@ ViewEntry data_ov036_02112cd4[5] = {
     {0x02, 0x00, (s16)0xf1be, 0x198b, (s16)0xf02e, {0x00, 0x00}, (s16)0xa000, 0x0000},
 };
 
-CLPS_Block224 data_ov036_02112d1c = {
+CLPS_Block224 sRainbowCruiseClps = {
     0x53504c43,
     0x0008,
     0x0018,
@@ -224,7 +227,7 @@ CLPS_Block224 data_ov036_02112d1c = {
      {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-PathNode data_ov036_02112dfc[104] = {
+PathNode sRainbowCruisePathNodes[104] = {
     {0x1162, (s16)0xf92a, 0x07d0},      {0x143b, (s16)0xf8fd, 0x07d0},
     {0x14b9, (s16)0xf953, 0x07d0},      {0x153d, (s16)0xfa79, 0x07d0},
     {0x15e0, (s16)0xfac4, 0x07d0},      {0x193b, (s16)0xfac4, 0x07d0},
@@ -279,7 +282,7 @@ PathNode data_ov036_02112dfc[104] = {
     {(s16)0xfc18, 0x11d5, (s16)0xf5a6}, {(s16)0xfdda, 0x11d5, (s16)0xf5a6},
 };
 
-SimpleEntry data_ov036_0211306c[99] = {
+SimpleEntry sRainbowCruiseArea0SimpleObjects[99] = {
     {0x6226, (s16)0xf4ac, (s16)0xff38, (s16)0xffe7},
     {0x6226, (s16)0xf254, 0x0384, (s16)0xffe7},
     {0x6226, (s16)0xe9bc, 0x044c, (s16)0xffe7},
@@ -381,7 +384,7 @@ SimpleEntry data_ov036_0211306c[99] = {
     {0xce3f, (s16)0xeffc, 0x19c8, (s16)0xea52},
 };
 
-StandardEntry data_ov036_02113384[109] = {
+StandardEntry sRainbowCruiseArea0Objects[109] = {
     {0x006c, 0x165c, (s16)0xfadd, 0x190a, 0x0000, 0x0000, 0x0000, 0xff00},
     {0x006d, (s16)0xf5c3, (s16)0xfa92, (s16)0xffdd, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x006d, (s16)0xf39a, (s16)0xf83a, 0x190a, 0x0000, 0x0000, 0x0000, 0xffff},

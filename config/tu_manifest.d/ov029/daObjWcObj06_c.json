@@ -503,7 +503,7 @@
       "source": "0x02113f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_0211308c",
+      "symbol": "sObjWcObj06Clps",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x0211308c"

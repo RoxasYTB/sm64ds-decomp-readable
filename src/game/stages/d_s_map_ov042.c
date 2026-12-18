@@ -1,3 +1,6 @@
+/* Stage data of level 34 (files data/stage/rainbow_mario/: Wing Mario Over the
+ * Rainbow). The level record dScStage_c loads, its object tables (level-wide, per
+ * area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -5,75 +8,75 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern s16 data_ov042_021111c0[1];
-extern u16 data_ov042_021111c4[1];
-extern u32 data_ov042_021111c8[1];
-extern ObjTable data_ov042_021111cc;
-extern ObjTable data_ov042_021111d4;
-extern Area data_ov042_021111dc[1];
-extern ViewEntry data_ov042_021111e8[1];
-extern ExitEntry data_ov042_021111f8[1];
-extern ObjSubTable data_ov042_02111208[2];
-extern LevelRec data_ov042_02111218;
-extern ObjSubTable data_ov042_02111234[6];
-extern CLPS_Block64 data_ov042_02111264;
-extern StandardEntry data_ov042_021112a4[4];
-extern SimpleEntry data_ov042_021112e4[36];
-extern StandardEntry data_ov042_02111404[28];
+extern s16 sRainbowMarioMinimapScales[1];
+extern u16 sRainbowMarioMinimapTiles[1];
+extern u32 sRainbowMarioStarCamera[1];
+extern ObjTable sRainbowMarioArea0ObjTable;
+extern ObjTable sRainbowMarioObjTable;
+extern Area sRainbowMarioAreas[1];
+extern ViewEntry sRainbowMarioViews[1];
+extern ExitEntry sRainbowMarioExits[1];
+extern ObjSubTable sRainbowMarioArea0ObjSubTables[2];
+extern LevelRec sRainbowMarioLevelInfo;
+extern ObjSubTable sRainbowMarioObjSubTables[6];
+extern CLPS_Block64 sRainbowMarioClps;
+extern StandardEntry sRainbowMarioEntrances[4];
+extern SimpleEntry sRainbowMarioArea0SimpleObjects[36];
+extern StandardEntry sRainbowMarioArea0Objects[28];
 
-u16 data_ov042_021111c4[1] = {0x07af};
+u16 sRainbowMarioMinimapTiles[1] = {0x07af};
 
-s16 data_ov042_021111c0[1] = {0x0a28};
+s16 sRainbowMarioMinimapScales[1] = {0x0a28};
 
-u32 data_ov042_021111c8[1] = {0x00000114};
+u32 sRainbowMarioStarCamera[1] = {0x00000114};
 
-ObjTable data_ov042_021111cc = {0x0002, {0x00, 0x00}, &data_ov042_02111208[0]};
+ObjTable sRainbowMarioArea0ObjTable = {0x0002, {0x00, 0x00}, &sRainbowMarioArea0ObjSubTables[0]};
 
-ObjTable data_ov042_021111d4 = {0x0006, {0x00, 0x00}, &data_ov042_02111234[0]};
+ObjTable sRainbowMarioObjTable = {0x0006, {0x00, 0x00}, &sRainbowMarioObjSubTables[0]};
 
-Area data_ov042_021111dc[1] = {
-    {(struct ObjTable *)&data_ov042_021111cc, 0, 0x00, {0x00, 0x4e, 0x11}}};
+Area sRainbowMarioAreas[1] = {
+    {(struct ObjTable *)&sRainbowMarioArea0ObjTable, 0, 0x00, {0x00, 0x4e, 0x11}}};
 
-ViewEntry data_ov042_021111e8[1] = {
+ViewEntry sRainbowMarioViews[1] = {
     {0x07, 0xff, 0x0000, 0x0000, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-ExitEntry data_ov042_021111f8[1] = {
+ExitEntry sRainbowMarioExits[1] = {
     {0x0000, (s16)0xe2b4, 0x1f40, (s16)0xc000, 0x0000, {0x01, 0x0a, 0xff, 0x00}}};
 
-ObjSubTable data_ov042_02111208[2] = {
-    {0x00, 0x1c, {0x00, 0x00}, &data_ov042_02111404[0]},
-    {0x05, 0x24, {0x00, 0x00}, &data_ov042_021112e4[0]},
+ObjSubTable sRainbowMarioArea0ObjSubTables[2] = {
+    {0x00, 0x1c, {0x00, 0x00}, &sRainbowMarioArea0Objects[0]},
+    {0x05, 0x24, {0x00, 0x00}, &sRainbowMarioArea0SimpleObjects[0]},
 };
 
-LevelRec data_ov042_02111218 = {(struct CLPS_Block *)&data_ov042_02111264,
-                                (struct ObjTable *)&data_ov042_021111d4,
+LevelRec sRainbowMarioLevelInfo = {(struct CLPS_Block *)&sRainbowMarioClps,
+                                (struct ObjTable *)&sRainbowMarioObjTable,
                                 0x07b0,
                                 0x07ae,
                                 0x07b1,
                                 0x07b2,
-                                (struct Area *)&data_ov042_021111dc[0],
+                                (struct Area *)&sRainbowMarioAreas[0],
                                 0x01,
                                 0x00,
                                 0x0514,
                                 0x0000002f};
 
-ObjSubTable data_ov042_02111234[6] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov042_021111e8[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov042_021111c4[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov042_021112a4[0]},
-    {0x0c, 0x01, {0x00, 0x00}, &data_ov042_021111c0[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov042_021111c8[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &data_ov042_021111f8[0]},
+ObjSubTable sRainbowMarioObjSubTables[6] = {
+    {0x04, 0x01, {0x00, 0x00}, &sRainbowMarioViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sRainbowMarioMinimapTiles[0]},
+    {0x01, 0x04, {0x00, 0x00}, &sRainbowMarioEntrances[0]},
+    {0x0c, 0x01, {0x00, 0x00}, &sRainbowMarioMinimapScales[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sRainbowMarioStarCamera[0]},
+    {0x0a, 0x01, {0x00, 0x00}, &sRainbowMarioExits[0]},
 };
 
-StandardEntry data_ov042_021112a4[4] = {
+StandardEntry sRainbowMarioEntrances[4] = {
     {0x0000, 0x0000, 0x0abe, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, 0x0064, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, 0x0190, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, (s16)0xff38, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
 };
 
-CLPS_Block64 data_ov042_02111264 = {
+CLPS_Block64 sRainbowMarioClps = {
     0x53504c43,
     0x0008,
     0x0006,
@@ -86,7 +89,7 @@ CLPS_Block64 data_ov042_02111264 = {
      {0xffffffff, 0xffffffff}},
 };
 
-SimpleEntry data_ov042_021112e4[36] = {
+SimpleEntry sRainbowMarioArea0SimpleObjects[36] = {
     {0x2226, 0x0226, 0x06d6, 0x0020},           {0x2226, 0x1032, 0x00f0, (s16)0xfffd},
     {0x2226, (s16)0xf354, 0x1180, (s16)0xf012}, {0x2226, (s16)0xf66a, 0x1194, (s16)0xefb4},
     {0x2226, (s16)0xf4a2, 0x0f3c, (s16)0xefcc}, {0x2226, (s16)0xf4b0, 0x07e3, (s16)0xf012},
@@ -107,7 +110,7 @@ SimpleEntry data_ov042_021112e4[36] = {
     {0x443f, (s16)0xfd30, (s16)0xfae2, 0x1057}, {0xfe29, (s16)0xff72, (s16)0xfa9a, 0x10a5},
 };
 
-StandardEntry data_ov042_02111404[28] = {
+StandardEntry sRainbowMarioArea0Objects[28] = {
     {0x001e, (s16)0xfe70, 0x0758, 0x00c8, 0x0000, 0x0000, 0x0000, 0xff05},
     {0x001e, (s16)0xfc7c, (s16)0xfb94, 0x1194, 0x0000, 0x0000, 0x0000, 0xff05},
     {0x001e, (s16)0xf445, 0x08ab, (s16)0xf103, 0x0000, 0x0000, 0x0000, 0xff05},

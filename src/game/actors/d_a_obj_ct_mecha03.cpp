@@ -28,7 +28,7 @@
  *   mSwingAngle = mSwingAngle + mSwingSpeed sizes Behavior 0x190->0x184.
  *   if (vx * vy > 0) stays 0x190 and differs by 4 words. if (mSoundTimer != 0)
  *   stays 0x190 and differs by 1 word.
- * - The data_ov065_* handles, g_profile_CT_MECHA03, and data_ov035_02112198
+ * - The data_ov065_* handles, g_profile_CT_MECHA03, and sObjCtMecha03Clps
  *   are not this TU's data.
  */
 
@@ -59,7 +59,7 @@ extern const s16 sTTCPendulumInitialAccels[4] = {
 };
 extern ModelFile data_ov065_0211d88c;
 extern ClsnFile data_ov065_0211d894;
-extern CLPS_Block data_ov035_02112198;
+extern CLPS_Block sObjCtMecha03Clps;
 
 daObjCtMecha03_c *daObjCtMecha03_c_classInit() {
     return new daObjCtMecha03_c();
@@ -82,7 +82,7 @@ int daObjCtMecha03_c::InitResources() {
     UpdateClsnPosAndRot();
 
     kcl = dBgW_Kc::LoadFile(data_ov065_0211d894);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112198);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha03Clps);
 
     mMeshCollider.SetClipRadius(0x300000);
     mMeshCollider.SetClipOffsetY(-0x200000);

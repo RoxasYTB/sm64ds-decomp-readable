@@ -41,15 +41,15 @@ enum d_a_obj_rc_dorifu_AssetId {
 
 /* The five drifting-stair collision blocks; each pairs a floor entry with a
    wall entry under it. */
-extern CLPS_Block data_ov036_02112a88;
+extern CLPS_Block sObjRcDorifuClps2;
 
-extern CLPS_Block data_ov036_02112b88;
+extern CLPS_Block sObjRcDorifuClps3;
 
-extern CLPS_Block data_ov036_02112c08;
+extern CLPS_Block sObjRcDorifuClps1;
 
-extern CLPS_Block data_ov036_02112be8;
+extern CLPS_Block sObjRcDorifuClps0;
 
-extern CLPS_Block data_ov036_02112ae8;
+extern CLPS_Block sObjRcDorifuClps4;
 
 extern ModelFile data_ov036_0211411c;
 extern ClsnFile data_ov036_021140f4;
@@ -77,11 +77,11 @@ extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_RC_DORIFU = {
     0};
 
 daObjDorifuResources data_ov036_02113e88[5] = {
-    {&data_ov036_0211411c, &data_ov036_021140f4, &data_ov036_02112be8},
-    {&data_ov036_021140fc, &data_ov036_021140d4, &data_ov036_02112c08},
-    {&data_ov036_021140e4, &data_ov036_021140ec, &data_ov036_02112a88},
-    {&data_ov036_02114104, &data_ov036_02114114, &data_ov036_02112b88},
-    {&data_ov036_0211410c, &data_ov036_021140dc, &data_ov036_02112ae8}};
+    {&data_ov036_0211411c, &data_ov036_021140f4, &sObjRcDorifuClps0},
+    {&data_ov036_021140fc, &data_ov036_021140d4, &sObjRcDorifuClps1},
+    {&data_ov036_021140e4, &data_ov036_021140ec, &sObjRcDorifuClps2},
+    {&data_ov036_02114104, &data_ov036_02114114, &sObjRcDorifuClps3},
+    {&data_ov036_0211410c, &data_ov036_021140dc, &sObjRcDorifuClps4}};
 
 s32 daObjRc_Dorifu_c::InitResources() {
     return daObjDorifu_c::InitResources(data_ov036_02113e88);

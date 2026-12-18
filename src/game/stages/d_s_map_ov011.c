@@ -1,3 +1,6 @@
+/* Stage data of level 3 (files data/stage/main_garden/: the castle courtyard). The
+ * level record dScStage_c loads, its object tables (level-wide, per area, per star)
+ * and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -7,115 +10,115 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const u16 data_ov011_021111a0[2];
-extern const fx32 data_ov011_021111a4[1];
-extern const BTAMaterialRecord data_ov011_021111a8[1];
-extern const fx32 data_ov011_021111c4[91];
-extern u16 data_ov011_02111340[1];
-extern u32 data_ov011_02111344[1];
-extern char data_ov011_02111348[6];
-extern ObjTable data_ov011_02111350;
-extern ObjTable data_ov011_02111358;
-extern Area data_ov011_02111360[1];
-extern struct PathDef data_ov011_0211136c[2];
-extern DoorEntry data_ov011_02111378[1];
-extern ObjSubTable data_ov011_02111384[2];
-extern BTA_File data_ov011_02111394;
-extern LevelRec data_ov011_021113ac;
-extern ExitEntry data_ov011_021113c8[2];
-extern ViewEntry data_ov011_021113e4[3];
-extern ObjSubTable data_ov011_02111410[8];
-extern CLPS_Block64 data_ov011_02111450;
-extern PathNode data_ov011_02111490[12];
-extern StandardEntry data_ov011_021114d8[7];
-extern SimpleEntry data_ov011_02111548[27];
-extern StandardEntry data_ov011_02111620[19];
+extern const u16 sMainGardenArea0TexAnimRotations[2];
+extern const fx32 sMainGardenArea0TexAnimScales[1];
+extern const BTAMaterialRecord sMainGardenArea0TexAnimMaterials[1];
+extern const fx32 sMainGardenArea0TexAnimTranslations[91];
+extern u16 sMainGardenMinimapTiles[1];
+extern u32 sMainGardenStarCamera[1];
+extern char sMainGardenArea0TexAnimMaterialName[6];
+extern ObjTable sMainGardenArea0ObjTable;
+extern ObjTable sMainGardenObjTable;
+extern Area sMainGardenAreas[1];
+extern struct PathDef sMainGardenPaths[2];
+extern DoorEntry sMainGardenDoors[1];
+extern ObjSubTable sMainGardenArea0ObjSubTables[2];
+extern BTA_File sMainGardenArea0TexAnim;
+extern LevelRec sMainGardenLevelInfo;
+extern ExitEntry sMainGardenExits[2];
+extern ViewEntry sMainGardenViews[3];
+extern ObjSubTable sMainGardenObjSubTables[8];
+extern CLPS_Block64 sMainGardenClps;
+extern PathNode sMainGardenPathNodes[12];
+extern StandardEntry sMainGardenEntrances[7];
+extern SimpleEntry sMainGardenArea0SimpleObjects[27];
+extern StandardEntry sMainGardenArea0Objects[19];
 
-u16 data_ov011_02111340[1] = {0x079b};
+u16 sMainGardenMinimapTiles[1] = {0x079b};
 
-const fx32 data_ov011_021111a4[1] = {0x00001000};
+const fx32 sMainGardenArea0TexAnimScales[1] = {0x00001000};
 
-u32 data_ov011_02111344[1] = {0x44444444};
+u32 sMainGardenStarCamera[1] = {0x44444444};
 
-const u16 data_ov011_021111a0[2] = {
+const u16 sMainGardenArea0TexAnimRotations[2] = {
     0x0000,
     0x0000,
 };
 
-char data_ov011_02111348[] = "water";
+char sMainGardenArea0TexAnimMaterialName[] = "water";
 
-ObjTable data_ov011_02111350 = {0x0002, {0x00, 0x00}, &data_ov011_02111384[0]};
+ObjTable sMainGardenArea0ObjTable = {0x0002, {0x00, 0x00}, &sMainGardenArea0ObjSubTables[0]};
 
-ObjTable data_ov011_02111358 = {0x0008, {0x00, 0x00}, &data_ov011_02111410[0]};
+ObjTable sMainGardenObjTable = {0x0008, {0x00, 0x00}, &sMainGardenObjSubTables[0]};
 
-DoorEntry data_ov011_02111378[1] = {{0x004b, 0x0000, 0x01c2, (s16)0x8000, 0x0000, 0x000f}};
+DoorEntry sMainGardenDoors[1] = {{0x004b, 0x0000, 0x01c2, (s16)0x8000, 0x0000, 0x000f}};
 
-struct PathDef data_ov011_0211136c[2] = {
+struct PathDef sMainGardenPaths[2] = {
     {0x0000, 0x08, 0xff, 0xff, 0xff},
     {0x0008, 0x04, 0xff, 0xff, 0xff},
 };
 
-Area data_ov011_02111360[1] = {
-    {(struct ObjTable *)&data_ov011_02111350, &data_ov011_02111394, 0x00, {0x00, 0x28, 0x0a}}};
+Area sMainGardenAreas[1] = {
+    {(struct ObjTable *)&sMainGardenArea0ObjTable, &sMainGardenArea0TexAnim, 0x00, {0x00, 0x28, 0x0a}}};
 
-ObjSubTable data_ov011_02111384[2] = {
-    {0x00, 0x13, {0x00, 0x00}, &data_ov011_02111620[0]},
-    {0x05, 0x1b, {0x00, 0x00}, &data_ov011_02111548[0]},
+ObjSubTable sMainGardenArea0ObjSubTables[2] = {
+    {0x00, 0x13, {0x00, 0x00}, &sMainGardenArea0Objects[0]},
+    {0x05, 0x1b, {0x00, 0x00}, &sMainGardenArea0SimpleObjects[0]},
 };
 
-BTA_File data_ov011_02111394 = {0x005b,
+BTA_File sMainGardenArea0TexAnim = {0x005b,
                                 0,
-                                (fx32 *)&data_ov011_021111a4[0],
-                                (u16 *)&data_ov011_021111a0[0],
-                                (fx32 *)&data_ov011_021111c4[0],
+                                (fx32 *)&sMainGardenArea0TexAnimScales[0],
+                                (u16 *)&sMainGardenArea0TexAnimRotations[0],
+                                (fx32 *)&sMainGardenArea0TexAnimTranslations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov011_021111a8[0]};
+                                (BTAMaterialRecord *)&sMainGardenArea0TexAnimMaterials[0]};
 
-const BTAMaterialRecord data_ov011_021111a8[1] = {{0xffff,
+const BTAMaterialRecord sMainGardenArea0TexAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov011_02111348[0],
+                                                   (char *)&sMainGardenArea0TexAnimMaterialName[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-LevelRec data_ov011_021113ac = {(struct CLPS_Block *)&data_ov011_02111450,
-                                (struct ObjTable *)&data_ov011_02111358,
+LevelRec sMainGardenLevelInfo = {(struct CLPS_Block *)&sMainGardenClps,
+                                (struct ObjTable *)&sMainGardenObjTable,
                                 0x079c,
                                 0x079a,
                                 0x079d,
                                 0x079e,
-                                (struct Area *)&data_ov011_02111360[0],
+                                (struct Area *)&sMainGardenAreas[0],
                                 0x01,
                                 0x00,
                                 0x03e8,
                                 0x0000001f};
 
-ExitEntry data_ov011_021113c8[2] = {
+ExitEntry sMainGardenExits[2] = {
     {0x0000, 0x0000, 0x01c2, 0x0000, (s16)0x8000, {0x02, 0x05, 0xff, 0x10}},
     {0x0cb2, (s16)0xff38, (s16)0xf60a, (s16)0xc000, 0x0000, {0x2a, 0x00, 0x06, 0x22}},
 };
 
-ViewEntry data_ov011_021113e4[3] = {
+ViewEntry sMainGardenViews[3] = {
     {0x02, 0xff, 0x0000, 0x0185, (s16)0xfe0c, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xffa6, 0x0096, (s16)0xffe7, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x02, 0xff, 0x0af0, 0x00c8, (s16)0xf95c, {0x00, 0x00}, (s16)0x8000, 0x0000},
 };
 
-ObjSubTable data_ov011_02111410[8] = {
-    {0x02, 0x0c, {0x00, 0x00}, &data_ov011_02111490[0]},
-    {0x03, 0x02, {0x00, 0x00}, &data_ov011_0211136c[0]},
-    {0x04, 0x03, {0x00, 0x00}, &data_ov011_021113e4[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov011_02111340[0]},
-    {0x01, 0x07, {0x00, 0x00}, &data_ov011_021114d8[0]},
-    {0x09, 0x01, {0x00, 0x00}, &data_ov011_02111378[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov011_02111344[0]},
-    {0x0a, 0x02, {0x00, 0x00}, &data_ov011_021113c8[0]},
+ObjSubTable sMainGardenObjSubTables[8] = {
+    {0x02, 0x0c, {0x00, 0x00}, &sMainGardenPathNodes[0]},
+    {0x03, 0x02, {0x00, 0x00}, &sMainGardenPaths[0]},
+    {0x04, 0x03, {0x00, 0x00}, &sMainGardenViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sMainGardenMinimapTiles[0]},
+    {0x01, 0x07, {0x00, 0x00}, &sMainGardenEntrances[0]},
+    {0x09, 0x01, {0x00, 0x00}, &sMainGardenDoors[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sMainGardenStarCamera[0]},
+    {0x0a, 0x02, {0x00, 0x00}, &sMainGardenExits[0]},
 };
 
-CLPS_Block64 data_ov011_02111450 = {
+CLPS_Block64 sMainGardenClps = {
     0x53504c43,
     0x0008,
     0x0007,
@@ -128,7 +131,7 @@ CLPS_Block64 data_ov011_02111450 = {
      {0x01040fc0, 0x000000ff}},
 };
 
-PathNode data_ov011_02111490[12] = {
+PathNode sMainGardenPathNodes[12] = {
     {0x037f, 0x0000, (s16)0xf5d9},      {0x0000, 0x0000, (s16)0xf25a},
     {(s16)0xfc7b, 0x0000, (s16)0xf5d4}, {(s16)0xfa88, 0x0000, (s16)0xf962},
     {(s16)0xfcd9, 0x0000, (s16)0xfd4e}, {(s16)0xfffd, 0x0000, (s16)0xfe6d},
@@ -137,7 +140,7 @@ PathNode data_ov011_02111490[12] = {
     {(s16)0xff38, 0x03e8, 0x0320},      {0x00c8, 0x03e8, 0x0320},
 };
 
-StandardEntry data_ov011_021114d8[7] = {
+StandardEntry sMainGardenEntrances[7] = {
     {0x0000, 0x0000, 0x0096, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0408},
     {0x0000, (s16)0xff9c, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0064, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
@@ -147,7 +150,7 @@ StandardEntry data_ov011_021114d8[7] = {
     {0x0000, 0x0cb2, 0x01a4, (s16)0xf574, 0x0000, 0x0000, 0x0000, 0x0410},
 };
 
-SimpleEntry data_ov011_02111548[27] = {
+SimpleEntry sMainGardenArea0SimpleObjects[27] = {
     {0x3e29, 0x0320, 0x0001, 0x00c8},
     {0x3e29, (s16)0xfce0, 0x0001, 0x00c8},
     {0x3e29, 0x0320, 0x0001, (s16)0xf254},
@@ -177,7 +180,7 @@ SimpleEntry data_ov011_02111548[27] = {
     {0xe225, (s16)0xf31c, 0x0064, 0x00c8},
 };
 
-StandardEntry data_ov011_02111620[19] = {
+StandardEntry sMainGardenArea0Objects[19] = {
     {0x004c, (s16)0xfe70, 0x0000, (s16)0xf254, (s16)0xffff, 0x0000, 0x0000, 0x0746},
     {0x004c, 0x0190, 0x0000, (s16)0xf254, (s16)0xffff, 0x0000, 0x0000, 0x073a},
     {0x004c, 0x0bcc, 0x0014, 0x00dc, (s16)0xffff, (s16)0xa000, 0x0000, 0x0744},
@@ -199,7 +202,7 @@ StandardEntry data_ov011_02111620[19] = {
     {0x0043, (s16)0xfc55, 0x0064, (s16)0xfbd3, 0x0000, 0x2aaa, 0x0000, 0xff0a},
 };
 
-const fx32 data_ov011_021111c4[91] = {
+const fx32 sMainGardenArea0TexAnimTranslations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,

@@ -187,8 +187,8 @@ ClsnFile gDonkakuCollisionFile(ASSET_DONKAKU_KCL);
 
 /* Grindel's collision-property block and the resource table that names it. */
 
-extern CLPS_Block data_ov025_02112d28;
+extern CLPS_Block sDkkClps;
 
 DsnBaseFileTable data_ov025_02113814 = {
-    &gDonkakuModelFile, &gDonkakuCollisionFile, &data_ov025_02112d28, 0, 0x1a0000, 0x170000,
+    &gDonkakuModelFile, &gDonkakuCollisionFile, &sDkkClps, 0, 0x1a0000, 0x170000,
 };

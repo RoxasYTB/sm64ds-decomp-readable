@@ -1,3 +1,6 @@
+/* Stage data of level 20 (files data/stage/snow_kama/: the Snowman's Land igloo). The
+ * level record dScStage_c loads, its object tables (level-wide, per area, per star)
+ * and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
@@ -6,102 +9,102 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const u16 data_ov028_021111a0[2];
-extern const fx32 data_ov028_021111a4[1];
-extern const BTAMaterialRecord data_ov028_021111a8[1];
-extern const fx32 data_ov028_021111c4[91];
-extern u16 data_ov028_02111340[1];
-extern u32 data_ov028_02111344[1];
-extern ObjTable data_ov028_02111348;
-extern ObjTable data_ov028_02111350;
-extern char data_ov028_02111358[10];
-extern Area data_ov028_02111364[1];
-extern ViewEntry data_ov028_02111370[1];
-extern ExitEntry data_ov028_02111380[1];
-extern StandardEntry data_ov028_02111390[1];
-extern ObjSubTable data_ov028_021113a0[3];
-extern BTA_File data_ov028_021113b8;
-extern LevelRec data_ov028_021113d0;
-extern ObjSubTable data_ov028_021113ec[5];
-extern CLPS_Block64 data_ov028_02111414;
-extern StandardEntry data_ov028_02111454[4];
-extern SimpleEntry data_ov028_02111494[30];
-extern StandardEntry data_ov028_02111584[16];
+extern const u16 sSnowKamaArea0TexAnimRotations[2];
+extern const fx32 sSnowKamaArea0TexAnimScales[1];
+extern const BTAMaterialRecord sSnowKamaArea0TexAnimMaterials[1];
+extern const fx32 sSnowKamaArea0TexAnimTranslations[91];
+extern u16 sSnowKamaMinimapTiles[1];
+extern u32 sSnowKamaStarCamera[1];
+extern ObjTable sSnowKamaArea0ObjTable;
+extern ObjTable sSnowKamaObjTable;
+extern char sSnowKamaArea0TexAnimMaterialName[10];
+extern Area sSnowKamaAreas[1];
+extern ViewEntry sSnowKamaViews[1];
+extern ExitEntry sSnowKamaExits[1];
+extern StandardEntry sSnowKamaArea0Star7Objects[1];
+extern ObjSubTable sSnowKamaArea0ObjSubTables[3];
+extern BTA_File sSnowKamaArea0TexAnim;
+extern LevelRec sSnowKamaLevelInfo;
+extern ObjSubTable sSnowKamaObjSubTables[5];
+extern CLPS_Block64 sSnowKamaClps;
+extern StandardEntry sSnowKamaEntrances[4];
+extern SimpleEntry sSnowKamaArea0SimpleObjects[30];
+extern StandardEntry sSnowKamaArea0Objects[16];
 
-u16 data_ov028_02111340[1] = {0x07b4};
+u16 sSnowKamaMinimapTiles[1] = {0x07b4};
 
-const fx32 data_ov028_021111a4[1] = {0x00001000};
+const fx32 sSnowKamaArea0TexAnimScales[1] = {0x00001000};
 
-u32 data_ov028_02111344[1] = {0x00101024};
+u32 sSnowKamaStarCamera[1] = {0x00101024};
 
-const u16 data_ov028_021111a0[2] = {
+const u16 sSnowKamaArea0TexAnimRotations[2] = {
     0x0000,
     0x0000,
 };
 
-ObjTable data_ov028_02111348 = {0x0003, {0x00, 0x00}, &data_ov028_021113a0[0]};
+ObjTable sSnowKamaArea0ObjTable = {0x0003, {0x00, 0x00}, &sSnowKamaArea0ObjSubTables[0]};
 
-ObjTable data_ov028_02111350 = {0x0005, {0x00, 0x00}, &data_ov028_021113ec[0]};
+ObjTable sSnowKamaObjTable = {0x0005, {0x00, 0x00}, &sSnowKamaObjSubTables[0]};
 
-char data_ov028_02111358[] = "water_mat";
+char sSnowKamaArea0TexAnimMaterialName[] = "water_mat";
 
-Area data_ov028_02111364[1] = {
-    {(struct ObjTable *)&data_ov028_02111348, &data_ov028_021113b8, 0x00, {0x00, 0x58, 0x02}}};
+Area sSnowKamaAreas[1] = {
+    {(struct ObjTable *)&sSnowKamaArea0ObjTable, &sSnowKamaArea0TexAnim, 0x00, {0x00, 0x58, 0x02}}};
 
-ViewEntry data_ov028_02111370[1] = {
+ViewEntry sSnowKamaViews[1] = {
     {0x02, 0xff, 0x012c, 0x0096, 0x0834, {0x00, 0x00}, (s16)0xe889, 0x0000}};
 
-ExitEntry data_ov028_02111380[1] = {
+ExitEntry sSnowKamaExits[1] = {
     {0x0000, 0x0000, 0x0bb8, 0x0000, (s16)0x8000, {0x13, 0x04, 0xff, 0x23}}};
 
-StandardEntry data_ov028_02111390[1] = {
+StandardEntry sSnowKamaArea0Star7Objects[1] = {
     {0x0014, 0x04b0, 0x0000, 0x0802, 0x0003, (s16)0xa000, 0x0000, 0xffff}};
 
-ObjSubTable data_ov028_021113a0[3] = {
-    {0x00, 0x10, {0x00, 0x00}, &data_ov028_02111584[0]},
-    {0x05, 0x1e, {0x00, 0x00}, &data_ov028_02111494[0]},
-    {0xe0, 0x01, {0x00, 0x00}, &data_ov028_02111390[0]},
+ObjSubTable sSnowKamaArea0ObjSubTables[3] = {
+    {0x00, 0x10, {0x00, 0x00}, &sSnowKamaArea0Objects[0]},
+    {0x05, 0x1e, {0x00, 0x00}, &sSnowKamaArea0SimpleObjects[0]},
+    {0xe0, 0x01, {0x00, 0x00}, &sSnowKamaArea0Star7Objects[0]},
 };
 
-BTA_File data_ov028_021113b8 = {0x005b,
+BTA_File sSnowKamaArea0TexAnim = {0x005b,
                                 0,
-                                (fx32 *)&data_ov028_021111a4[0],
-                                (u16 *)&data_ov028_021111a0[0],
-                                (fx32 *)&data_ov028_021111c4[0],
+                                (fx32 *)&sSnowKamaArea0TexAnimScales[0],
+                                (u16 *)&sSnowKamaArea0TexAnimRotations[0],
+                                (fx32 *)&sSnowKamaArea0TexAnimTranslations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov028_021111a8[0]};
+                                (BTAMaterialRecord *)&sSnowKamaArea0TexAnimMaterials[0]};
 
-LevelRec data_ov028_021113d0 = {(struct CLPS_Block *)&data_ov028_02111414,
-                                (struct ObjTable *)&data_ov028_02111350,
+LevelRec sSnowKamaLevelInfo = {(struct CLPS_Block *)&sSnowKamaClps,
+                                (struct ObjTable *)&sSnowKamaObjTable,
                                 0x07b5,
                                 0x07b3,
                                 0x07b6,
                                 0x07b7,
-                                (struct Area *)&data_ov028_02111364[0],
+                                (struct Area *)&sSnowKamaAreas[0],
                                 0x01,
                                 0x00,
                                 0x02bc,
                                 0x0000000f};
 
-const BTAMaterialRecord data_ov028_021111a8[1] = {{0xffff,
+const BTAMaterialRecord sSnowKamaArea0TexAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov028_02111358[0],
+                                                   (char *)&sSnowKamaArea0TexAnimMaterialName[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-ObjSubTable data_ov028_021113ec[5] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov028_02111370[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov028_02111340[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov028_02111454[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov028_02111344[0]},
-    {0x0a, 0x01, {0x00, 0x00}, &data_ov028_02111380[0]},
+ObjSubTable sSnowKamaObjSubTables[5] = {
+    {0x04, 0x01, {0x00, 0x00}, &sSnowKamaViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sSnowKamaMinimapTiles[0]},
+    {0x01, 0x04, {0x00, 0x00}, &sSnowKamaEntrances[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sSnowKamaStarCamera[0]},
+    {0x0a, 0x01, {0x00, 0x00}, &sSnowKamaExits[0]},
 };
 
-CLPS_Block64 data_ov028_02111414 = {
+CLPS_Block64 sSnowKamaClps = {
     0x53504c43,
     0x0008,
     0x0005,
@@ -114,14 +117,14 @@ CLPS_Block64 data_ov028_02111414 = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov028_02111454[4] = {
+StandardEntry sSnowKamaEntrances[4] = {
     {0x0000, 0x0008, 0x0000, 0x0b10, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xff79, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0009, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0096, 0x0000, 0x0a8a, 0x0000, (s16)0x8000, 0x0000, 0x0000},
 };
 
-SimpleEntry data_ov028_02111494[30] = {
+SimpleEntry sSnowKamaArea0SimpleObjects[30] = {
     {0x0c3d, 0x00c8, (s16)0xff06, 0x0898},
     {0xe225, 0x015e, 0x0000, 0x0258},
     {0xe225, 0x015e, 0x0000, 0x0384},
@@ -154,7 +157,7 @@ SimpleEntry data_ov028_02111494[30] = {
     {0x0e3f, 0x0708, 0x0064, (s16)0xffce},
 };
 
-StandardEntry data_ov028_02111584[16] = {
+StandardEntry sSnowKamaArea0Objects[16] = {
     {0x0103, (s16)0xfbb4, 0x0064, 0x0096, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0103, 0x060e, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0103, 0x0000, 0x0064, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -173,7 +176,7 @@ StandardEntry data_ov028_02111584[16] = {
     {0x0103, 0x04b0, 0x0064, 0x0258, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 data_ov028_021111c4[91] = {
+const fx32 sSnowKamaArea0TexAnimTranslations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,

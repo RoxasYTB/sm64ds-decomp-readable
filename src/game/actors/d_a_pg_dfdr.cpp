@@ -50,7 +50,7 @@ struct BTP_File;
 
 /* Stage collision-property blocks are defined by d_s_map_ov027.c. */
 
-extern CLPS_Block data_ov027_021130e8;
+extern CLPS_Block sPgDfdrClps;
 
 enum {
     kStateTurn = 0,
@@ -115,7 +115,7 @@ s32 daPgDfdr_c::InitResources() {
     UpdateModelMatrix();
 
     file = dBgW_Kc::LoadFile(data_ov027_02113c6c);
-    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, 0x199, mAngle.y, data_ov027_021130e8);
+    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, 0x199, mAngle.y, sPgDfdrClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
     mVertAccel = 0;

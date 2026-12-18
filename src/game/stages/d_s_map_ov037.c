@@ -1,3 +1,6 @@
+/* Stage data of level 29 (model and collision in the vs3 archive, /ARCHIVE/vs3.narc).
+ * The level record dScStage_c loads, its object tables (level-wide, per area, per
+ * star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
@@ -5,66 +8,66 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov037_021111c0[1];
-extern u32 data_ov037_021111c4[1];
-extern ObjTable data_ov037_021111c8;
-extern ObjTable data_ov037_021111d0;
-extern u8 data_ov037_021111d8[8];
-extern Area data_ov037_021111e0[1];
-extern LevelRec data_ov037_021111ec;
-extern ObjSubTable data_ov037_02111208[4];
-extern ObjSubTable data_ov037_02111228[5];
-extern ViewEntry data_ov037_02111250[5];
-extern StandardEntry data_ov037_02111298[5];
-extern CLPS_Block96 data_ov037_021112e8;
-extern StandardEntry data_ov037_02111348[9];
-extern SimpleEntry data_ov037_021113d8[27];
-extern StandardEntry data_ov037_021114b0[15];
-extern SimpleEntry data_ov037_021115a0[58];
+extern u16 sVs3MinimapTiles[1];
+extern u32 sVs3StarCamera[1];
+extern ObjTable sVs3ObjTable;
+extern ObjTable sVs3Area0ObjTable;
+extern u8 sVs3Fog[8];
+extern Area sVs3Areas[1];
+extern LevelRec sVs3LevelInfo;
+extern ObjSubTable sVs3Area0ObjSubTables[4];
+extern ObjSubTable sVs3ObjSubTables[5];
+extern ViewEntry sVs3Views[5];
+extern StandardEntry sVs3Entrances[5];
+extern CLPS_Block96 sVs3Clps;
+extern StandardEntry sVs3Area0Star1Objects[9];
+extern SimpleEntry sVs3Area0Star2SimpleObjects[27];
+extern StandardEntry sVs3Area0Star2Objects[15];
+extern SimpleEntry sVs3Area0Star1SimpleObjects[58];
 
-u16 data_ov037_021111c0[1] = {0x9001};
+u16 sVs3MinimapTiles[1] = {0x9001};
 
-u32 data_ov037_021111c4[1] = {0x00000204};
+u32 sVs3StarCamera[1] = {0x00000204};
 
-u8 data_ov037_021111d8[8] = {
+u8 sVs3Fog[8] = {
     0x01, 0x00, 0x00, 0x00, 0x98, 0x3a, 0x30, 0x75,
 };
 
-ObjTable data_ov037_021111d0 = {0x0004, {0x00, 0x00}, &data_ov037_02111208[0]};
+ObjTable sVs3Area0ObjTable = {0x0004, {0x00, 0x00}, &sVs3Area0ObjSubTables[0]};
 
-ObjTable data_ov037_021111c8 = {0x0005, {0x00, 0x00}, &data_ov037_02111228[0]};
+ObjTable sVs3ObjTable = {0x0005, {0x00, 0x00}, &sVs3ObjSubTables[0]};
 
-Area data_ov037_021111e0[1] = {
-    {(struct ObjTable *)&data_ov037_021111d0, 0, 0x00, {0x00, 0x4c, 0x1d}}};
+Area sVs3Areas[1] = {
+    {(struct ObjTable *)&sVs3Area0ObjTable, 0, 0x00, {0x00, 0x4c, 0x1d}}};
 
-LevelRec data_ov037_021111ec = {(struct CLPS_Block *)&data_ov037_021112e8,
-                                (struct ObjTable *)&data_ov037_021111c8,
+LevelRec sVs3LevelInfo = {(struct CLPS_Block *)&sVs3Clps,
+                                (struct ObjTable *)&sVs3ObjTable,
                                 0x9002,
                                 0x9000,
                                 0x9003,
                                 0x9004,
-                                (struct Area *)&data_ov037_021111e0[0],
+                                (struct Area *)&sVs3Areas[0],
                                 0x01,
                                 0x00,
                                 0x05dc,
                                 0x0000000f};
 
-ObjSubTable data_ov037_02111208[4] = {
-    {0x20, 0x09, {0x00, 0x00}, &data_ov037_02111348[0]},
-    {0x25, 0x3a, {0x00, 0x00}, &data_ov037_021115a0[0]},
-    {0x40, 0x0f, {0x00, 0x00}, &data_ov037_021114b0[0]},
-    {0x45, 0x1b, {0x00, 0x00}, &data_ov037_021113d8[0]},
+ObjSubTable sVs3Area0ObjSubTables[4] = {
+    {0x20, 0x09, {0x00, 0x00}, &sVs3Area0Star1Objects[0]},
+    {0x25, 0x3a, {0x00, 0x00}, &sVs3Area0Star1SimpleObjects[0]},
+    {0x40, 0x0f, {0x00, 0x00}, &sVs3Area0Star2Objects[0]},
+    {0x45, 0x1b, {0x00, 0x00}, &sVs3Area0Star2SimpleObjects[0]},
 };
 
-ObjSubTable data_ov037_02111228[5] = {
-    {0x04, 0x05, {0x00, 0x00}, &data_ov037_02111250[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov037_021111c0[0]},
-    {0x01, 0x05, {0x00, 0x00}, &data_ov037_02111298[0]},
-    {0x08, 0x01, {0x00, 0x00}, &data_ov037_021111d8[0]},
-    {0x0e, 0x01, {0x00, 0x00}, &data_ov037_021111c4[0]},
+ObjSubTable sVs3ObjSubTables[5] = {
+    {0x04, 0x05, {0x00, 0x00}, &sVs3Views[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sVs3MinimapTiles[0]},
+    {0x01, 0x05, {0x00, 0x00}, &sVs3Entrances[0]},
+    {0x08, 0x01, {0x00, 0x00}, &sVs3Fog[0]},
+    {0x0e, 0x01, {0x00, 0x00}, &sVs3StarCamera[0]},
 };
 
-ViewEntry data_ov037_02111250[5] = {
+ViewEntry sVs3Views[5] = {
     {0x02, 0xff, 0x1644, 0x18ce, (s16)0xea84, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x170c, 0x1838, (s16)0xe9ee, {0x00, 0x00}, (s16)0xc000, 0x0000},
     {0x02, 0xff, 0x170c, 0x1838, (s16)0xeb1a, {0x00, 0x00}, (s16)0xc000, 0x0000},
@@ -72,7 +75,7 @@ ViewEntry data_ov037_02111250[5] = {
     {0x02, 0xff, 0x170c, 0x1838, (s16)0xec46, {0x00, 0x00}, (s16)0xc000, 0x0000},
 };
 
-StandardEntry data_ov037_02111298[5] = {
+StandardEntry sVs3Entrances[5] = {
     {0x0000, 0x157c, 0x1770, (s16)0xe9ee, 0x0000, (s16)0xc000, 0x0000, 0x0008},
     {0x0000, 0x157c, 0x1770, (s16)0xeb1a, 0x0000, (s16)0xc000, 0x00b6, 0x0010},
     {0x0000, 0x157c, 0x1770, (s16)0xe8c2, 0x0000, (s16)0xc000, 0x00b6, 0x0018},
@@ -80,7 +83,7 @@ StandardEntry data_ov037_02111298[5] = {
     {0x0000, 0x13ec, 0x1ce8, (s16)0xea84, 0x0000, (s16)0xc000, 0x0000, 0x0200},
 };
 
-CLPS_Block96 data_ov037_021112e8 = {
+CLPS_Block96 sVs3Clps = {
     0x53504c43,
     0x0008,
     0x0008,
@@ -97,7 +100,7 @@ CLPS_Block96 data_ov037_021112e8 = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov037_02111348[9] = {
+StandardEntry sVs3Area0Star1Objects[9] = {
     {0x001f, (s16)0xe7c8, (s16)0xefca, 0x15e0, 0x0000, 0x0000, 0x0000, 0x0101},
     {0x004c, 0x0cac, 0x1770, (s16)0xec8e, (s16)0xffff, 0x4000, 0x0000, 0x06d7},
     {0x0031, 0x06d6, (s16)0xfc4a, 0x0e10, 0x0000, (s16)0x8000, 0x0000, 0x00f2},
@@ -109,7 +112,7 @@ StandardEntry data_ov037_02111348[9] = {
     {0x0031, (s16)0xe7c8, (s16)0xee80, 0x183a, 0x0000, 0x0000, 0x0000, 0x00f6},
 };
 
-SimpleEntry data_ov037_021113d8[27] = {
+SimpleEntry sVs3Area0Star2SimpleObjects[27] = {
     {0x9a25, 0x0960, 0x16e3, (s16)0xea84},
     {0xfa25, (s16)0xe85e, 0x0fb9, (s16)0xf15a},
     {0x8a25, (s16)0xf1fd, 0x0b4a, 0x084c},
@@ -139,7 +142,7 @@ SimpleEntry data_ov037_021113d8[27] = {
     {0x083d, (s16)0xe3d6, (s16)0xefac, 0x182d},
 };
 
-StandardEntry data_ov037_021114b0[15] = {
+StandardEntry sVs3Area0Star2Objects[15] = {
     {0x00fe, 0x0ea6, 0x1770, (s16)0xe958, 0x0000, 0x4000, 0x0000, 0x1204},
     {0x00fe, 0x0ea6, 0x1770, (s16)0xebb0, 0x0000, 0x4000, 0x0000, 0x1104},
     {0x00fe, 0x0ea6, 0x1770, (s16)0xea84, 0x0000, 0x4000, 0x0000, 0x1004},
@@ -157,7 +160,7 @@ StandardEntry data_ov037_021114b0[15] = {
     {0x00fe, (s16)0xe6b4, (s16)0xeee4, 0x14dd, 0x0000, (s16)0x8000, 0x0000, 0x0004},
 };
 
-SimpleEntry data_ov037_021115a0[58] = {
+SimpleEntry sVs3Area0Star1SimpleObjects[58] = {
     {0xe225, 0x0ce4, 0x1770, (s16)0xea84},
     {0xe225, 0x0c1c, 0x1770, (s16)0xea84},
     {0xe225, 0x0b54, 0x1770, (s16)0xea84},

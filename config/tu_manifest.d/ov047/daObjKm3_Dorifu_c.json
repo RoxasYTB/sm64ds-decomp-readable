@@ -810,7 +810,7 @@
       "source": "0x02112510",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02111bb4",
+      "symbol": "sObjKm3DorifuClps0",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02111bb4"
@@ -840,7 +840,7 @@
       "source": "0x0211251c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02111a74",
+      "symbol": "sObjKm3DorifuClps1",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02111a74"
@@ -870,7 +870,7 @@
       "source": "0x02112528",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov047_02111a94",
+      "symbol": "sObjKm3DorifuClps2",
       "addend": 0,
       "target_module": "ov047",
       "target_address": "0x02111a94"

@@ -68,12 +68,12 @@ ModelFile gCvShutterModelFile(ASSET_CV_SHUTTER_BMD);
 ClsnFile gCvShutterCollisionFile(ASSET_CV_SHUTTER_KCL);
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with one
  * entry, then the default entries. */
-extern struct CLPS_Block data_ov021_02113a00;
+extern struct CLPS_Block sObjCvShutterClps;
 
 ResourceDescriptor data_ov021_021148d0 = {
     &gCvShutterModelFile,
     &gCvShutterCollisionFile,
-    &data_ov021_02113a00,
+    &sObjCvShutterClps,
 };
 
 extern "C" {

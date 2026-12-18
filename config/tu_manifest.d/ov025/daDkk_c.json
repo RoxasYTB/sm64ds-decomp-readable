@@ -697,7 +697,7 @@
       "source": "0x0211381c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov025_02112d28",
+      "symbol": "sDkkClps",
       "addend": 0,
       "target_module": "ov025",
       "target_address": "0x02112d28"

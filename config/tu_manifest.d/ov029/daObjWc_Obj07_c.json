@@ -683,7 +683,7 @@
       "source": "0x02113fdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_021130ac",
+      "symbol": "sObjWcObj07Clps",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x021130ac"

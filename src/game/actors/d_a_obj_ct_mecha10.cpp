@@ -75,7 +75,7 @@ extern ModelFile gCtMechaObj12sModelFile;   /* model of the fall-through profile
 extern ClsnFile gCtMechaObj10CollisionFile; /* collision KCL of the id 0x77 cog */
 extern ModelFile gCtMechaObj12lModelFile;   /* model of id 0x79 (CT_MECHA12L) */
 extern ModelFile gCtMechaObj10ModelFile;    /* model of id 0x77 (CT_MECHA10) */
-extern CLPS_Block data_ov035_021121d8;
+extern CLPS_Block sObjCtMecha10Clps;
 
 extern const s16 sTTC2DRotatorSpeeds[2] = {0xfbbc, 0xf334};
 
@@ -111,7 +111,7 @@ int daObjCtMecha10_c::InitResources() {
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
         mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, 0x1000,
-                              mAngle.y, data_ov035_021121d8);
+                              mAngle.y, sObjCtMecha10Clps);
         mMeshCollider.SetEdgeToleranceShift(0);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
         mRotationState = 0;

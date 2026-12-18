@@ -117,7 +117,7 @@ extern daPly_c *gPlayers[];
    relocation's target address is shared by 15 level overlays; residency
    leaves ov015 and ov026, and only ov015 holds a CLPS block there (ov026's
    words are mid-table), so the data settles it. */
-extern CLPS_Block data_ov015_021135d4;
+extern CLPS_Block sBtnClps;
 
 extern const int data_ov079_021275dc[2] = {0x00003000, 0x00002000};
 extern const int data_ov079_021275e4[2] = {0x00028000, 0x00046000};
@@ -267,7 +267,7 @@ int daBtn_c::InitResources() {
                                                 mMeshMatrix, 0x199, mAngle.y, data_ov079_02127ba0);
     } else {
         mMovingMeshCollider.dBgW_KcMbg::SetFile((KCL_File *)data_ov079_02127bf0[idx]->filePtr,
-                                                mMeshMatrix, 0x1000, mAngle.y, data_ov015_021135d4);
+                                                mMeshMatrix, 0x1000, mAngle.y, sBtnClps);
     }
 
     mMovingMeshCollider.SetShallowOnly();

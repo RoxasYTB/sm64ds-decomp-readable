@@ -18,7 +18,7 @@
  *
  * src/game/actors/d_a_kpa2_bg.cpp licenses 0x02117980..0x02117d1c (D1 through
  * InitResources, then daKpa2Bg_c_classInit at 0x02117cdc).
- * InitResources' CLPS pointer is data_ov046_021115bc: of the three daKpa_c level
+ * InitResources' CLPS pointer is sKpa2BgClps: of the three daKpa_c level
  * overlays resident with ov060, only ov046's bytes there are a CLPS block
  * ('CLPS' and stride 8). ov044 holds billboard typeinfo and ov048 holds the
  * shockwave string.

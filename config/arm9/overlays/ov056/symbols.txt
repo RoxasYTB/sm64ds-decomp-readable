@@ -5,12 +5,12 @@ _ZN18daObjEwmIceBlock_c6RenderEv kind:function(arm,size=0x28) addr:0x02111284
 _ZN18daObjEwmIceBlock_c8BehaviorEv kind:function(arm,size=0x234) addr:0x021112ac
 _ZN18daObjEwmIceBlock_c13InitResourcesEv kind:function(arm,size=0xb4) addr:0x021114e0
 _Z28daObjEwmIceBlock_c_classInitv kind:function(arm,size=0x38) addr:0x02111594
-data_ov056_021115cc kind:data(any) addr:0x021115cc
-data_ov056_021115d0 kind:data(any) addr:0x021115d0
+sExWMapArea0TexAnimScales kind:data(any) addr:0x021115cc
+sExWMapArea0TexAnimMaterials kind:data(any) addr:0x021115d0
 data_ov056_021115e0 kind:data(any) addr:0x021115e0 ambiguous
 data_ov056_021115e4 kind:data(any) addr:0x021115e4 ambiguous
 data_ov056_021115f4 kind:data(any) addr:0x021115f4 ambiguous
-data_ov056_02111624 kind:data(any) addr:0x02111624
+sExWMapArea0TexAnimRotations kind:data(any) addr:0x02111624
 data_ov056_02111640 kind:data(any) addr:0x02111640 ambiguous
 data_ov056_02111660 kind:data(any) addr:0x02111660 ambiguous
 data_ov056_02111680 kind:data(any) addr:0x02111680 ambiguous
@@ -32,7 +32,7 @@ data_ov056_02111960 kind:data(any) addr:0x02111960 ambiguous
 data_ov056_02111994 kind:data(any) addr:0x02111994 ambiguous
 data_ov056_02111a4c kind:data(any) addr:0x02111a4c ambiguous
 data_ov056_02111a58 kind:data(any) addr:0x02111a58 ambiguous
-data_ov056_02111a60 kind:data(any) addr:0x02111a60
+sExWMapArea0TexAnimTranslations kind:data(any) addr:0x02111a60
 data_ov056_02111a78 kind:data(any) addr:0x02111a78 ambiguous
 data_ov056_02111abc kind:data(any) addr:0x02111abc ambiguous
 data_ov056_02111ad4 kind:data(any) addr:0x02111ad4 ambiguous
@@ -104,43 +104,43 @@ data_ov056_02112adc kind:data(any) addr:0x02112adc ambiguous
 data_ov056_02112b08 kind:data(any) addr:0x02112b08 ambiguous
 __sinit_d_a_obj_ewm_ice_block.cpp kind:function(arm,size=0x6c) addr:0x02112b48
 .p__sinit_d_a_obj_ewm_ice_block.cpp kind:data(word) addr:0x02112bb4
-data_ov056_02112bc0 kind:data(any) addr:0x02112bc0
-data_ov056_02112bc4 kind:data(any) addr:0x02112bc4
-data_ov056_02112bc8 kind:data(any) addr:0x02112bc8
-data_ov056_02112bd0 kind:data(any) addr:0x02112bd0
-data_ov056_02112bd8 kind:data(any) addr:0x02112bd8
+sExWMapMinimapTiles kind:data(any) addr:0x02112bc0
+sExWMapStarCamera kind:data(any) addr:0x02112bc4
+sExWMapObjTable kind:data(any) addr:0x02112bc8
+sExWMapArea0ObjTable kind:data(any) addr:0x02112bd0
+sExWMapFog kind:data(any) addr:0x02112bd8
 data_ov056_02112bdc kind:data(any) addr:0x02112bdc ambiguous
-data_ov056_02112be0 kind:data(any) addr:0x02112be0
-data_ov056_02112bec kind:data(any) addr:0x02112bec
-data_ov056_02112bf8 kind:data(any) addr:0x02112bf8
-data_ov056_02112c04 kind:data(any) addr:0x02112c04
+sExWMapArea0TexAnimMaterialName0 kind:data(any) addr:0x02112be0
+sExWMapArea0TexAnimMaterialName1 kind:data(any) addr:0x02112bec
+sExWMapAreas kind:data(any) addr:0x02112bf8
+sExWMapExits kind:data(any) addr:0x02112c04
 data_ov056_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov056_02112c14 kind:data(any) addr:0x02112c14
+sExWMapArea0ObjSubTables kind:data(any) addr:0x02112c14
 data_ov056_02112c18 kind:data(any) addr:0x02112c18 ambiguous
-data_ov056_02112c24 kind:data(any) addr:0x02112c24
-data_ov056_02112c34 kind:data(any) addr:0x02112c34
+sExWMapArea0TexAnimMaterialName2 kind:data(any) addr:0x02112c24
+sExWMapArea0TexAnim kind:data(any) addr:0x02112c34
 data_ov056_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov056_02112c4c kind:data(any) addr:0x02112c4c ambiguous
+sExWMapLevelInfo kind:data(any) addr:0x02112c4c ambiguous
 data_ov056_02112c58 kind:data(any) addr:0x02112c58 ambiguous
-data_ov056_02112c68 kind:data(any) addr:0x02112c68
-data_ov056_02112c88 kind:data(any) addr:0x02112c88
+sExWMapEntrances kind:data(any) addr:0x02112c68
+sExWMapViews kind:data(any) addr:0x02112c88
 data_ov056_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
-data_ov056_02112cb4 kind:data(any) addr:0x02112cb4
+sExWMapObjSubTables kind:data(any) addr:0x02112cb4
 data_ov056_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
 data_ov056_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
-data_ov056_02112cf4 kind:data(any) addr:0x02112cf4
-data_ov056_02112d44 kind:data(any) addr:0x02112d44
+sExWMapPaths kind:data(any) addr:0x02112cf4
+sExWMapClps kind:data(any) addr:0x02112d44
 data_ov056_02112d48 kind:data(any) addr:0x02112d48 ambiguous
 data_ov056_02112d98 kind:data(any) addr:0x02112d98 ambiguous
-data_ov056_02112dc4 kind:data(any) addr:0x02112dc4
+sExWMapPathNodes kind:data(any) addr:0x02112dc4
 data_ov056_02112e5c kind:data(any) addr:0x02112e5c ambiguous
-data_ov056_02112e84 kind:data(any) addr:0x02112e84
+sExWMapArea0SimpleObjects kind:data(any) addr:0x02112e84
 data_ov056_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 data_ov056_02112f58 kind:data(any) addr:0x02112f58 ambiguous
 data_ov056_02112f7c kind:data(any) addr:0x02112f7c ambiguous
 data_ov056_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
 data_ov056_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov056_02113054 kind:data(any) addr:0x02113054
+sExWMapArea0Objects kind:data(any) addr:0x02113054
 data_ov056_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov056_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 data_ov056_02113228 kind:data(any) addr:0x02113228 ambiguous

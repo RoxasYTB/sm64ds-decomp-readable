@@ -52,7 +52,7 @@ enum daObjHmMaruta_c_AssetId { ASSET_HM_MARUTA_BMD = 0x061a, ASSET_HM_MARUTA_KCL
  * overlay's model and collision SharedFilePtrs, and to the CLPS block at
  * 0x02114f24. */
 extern ResourceDescriptor data_ov030_02115a04;
-extern struct CLPS_Block data_ov030_02114f24;
+extern struct CLPS_Block sObjHmMarutaClps;
 
 extern "C" {
 /* The helpers live in ov080, out of branch range of this overlay, so the ROM
@@ -101,5 +101,5 @@ ClsnFile gHmMarutaCollisionFile(ASSET_HM_MARUTA_KCL);
 ResourceDescriptor data_ov030_02115a04 = {
     &gHmMarutaModelFile,
     &gHmMarutaCollisionFile,
-    &data_ov030_02114f24,
+    &sObjHmMarutaClps,
 };

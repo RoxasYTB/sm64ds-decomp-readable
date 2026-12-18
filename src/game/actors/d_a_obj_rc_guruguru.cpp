@@ -137,12 +137,12 @@ ModelFile gRcGuruguruModelFile(ASSET_RC_GURUGURU_BMD);    /* model */
 ClsnFile gRcGuruguruCollisionFile(ASSET_RC_GURUGURU_KCL); /* collision */
 
 /* The guruguru's CLPS block lives in the stage-map TU. */
-extern CLPS_Block data_ov036_02112ac8;
+extern CLPS_Block sObjRcGuruguruClps;
 
 RcGuruguruAssets data_ov036_02113d78 = {
     &gRcGuruguruModelFile,
     &gRcGuruguruCollisionFile,
-    &data_ov036_02112ac8,
+    &sObjRcGuruguruClps,
 };
 
 extern "C" SpawnInfo<daObjRc_Guruguru_c> g_profile_RC_GURUGURU = {daObjRc_Guruguru_c_classInit,

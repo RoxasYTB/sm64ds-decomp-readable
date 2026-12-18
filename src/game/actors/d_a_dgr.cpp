@@ -55,7 +55,7 @@ enum {
 extern ModelFile data_ov025_02113a68;
 extern ClsnFile data_ov025_02113a60;
 
-extern CLPS_Block data_ov025_02112c28;
+extern CLPS_Block sDgrClps;
 
 /* local extern: arm9 C helpers with no shared header yet. */
 void func_02012694(unsigned int, const Vector3 *);
@@ -77,7 +77,7 @@ s32 daDgr_c::InitResources() {
     }
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(data_ov025_02113a60);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov025_02112c28);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sDgrClps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mAngle.y = 0;

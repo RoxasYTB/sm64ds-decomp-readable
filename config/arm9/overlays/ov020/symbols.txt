@@ -43,10 +43,10 @@ _ZN9daChair_c6RenderEv kind:function(arm,size=0x28) addr:0x021132fc
 _ZN9daChair_c8BehaviorEv kind:function(arm,size=0x8c) addr:0x02113324
 _ZN9daChair_c13InitResourcesEv kind:function(arm,size=0xe4) addr:0x021133b0
 _Z19daChair_c_classInitv kind:function(arm,size=0x50) addr:0x02113494
-data_ov020_021134e4 kind:data(any) addr:0x021134e4
-data_ov020_021134e8 kind:data(any) addr:0x021134e8
-data_ov020_021134ec kind:data(any) addr:0x021134ec
-data_ov020_02113508 kind:data(any) addr:0x02113508
+sTeresaHouseArea2TexAnimRotations kind:data(any) addr:0x021134e4
+sTeresaHouseArea2TexAnimScales kind:data(any) addr:0x021134e8
+sTeresaHouseArea2TexAnimMaterials kind:data(any) addr:0x021134ec
+sTeresaHouseArea2TexAnimTranslations kind:data(any) addr:0x02113508
 data_ov020_02113518 kind:data(any) addr:0x02113518 ambiguous
 data_ov020_02113534 kind:data(any) addr:0x02113534 ambiguous
 data_ov020_02113554 kind:data(any) addr:0x02113554 ambiguous
@@ -56,141 +56,141 @@ __sinit_d_a_book.cpp kind:function(arm,size=0xb8) addr:0x02113674
 __sinit_d_a_chair.cpp kind:function(arm,size=0x3c) addr:0x0211372c
 .p__sinit_d_a_book.cpp kind:data(word) addr:0x02113768
 .p__sinit_d_a_chair.cpp kind:data(word) addr:0x0211376c
-data_ov020_02113780 kind:data(any) addr:0x02113780
-data_ov020_02113784 kind:data(any) addr:0x02113784
-data_ov020_0211378c kind:data(any) addr:0x0211378c
-data_ov020_02113794 kind:data(any) addr:0x02113794
-data_ov020_0211379c kind:data(any) addr:0x0211379c
-data_ov020_021137a4 kind:data(any) addr:0x021137a4
-data_ov020_021137ac kind:data(any) addr:0x021137ac
-data_ov020_021137b4 kind:data(any) addr:0x021137b4
-data_ov020_021137bc kind:data(any) addr:0x021137bc
-data_ov020_021137c4 kind:data(any) addr:0x021137c4
-data_ov020_021137cc kind:data(any) addr:0x021137cc
-data_ov020_021137d8 kind:data(any) addr:0x021137d8
-data_ov020_021137e4 kind:data(any) addr:0x021137e4
-data_ov020_021137f0 kind:data(any) addr:0x021137f0
+sTeresaHouseStarCamera kind:data(any) addr:0x02113780
+sTeresaHousePaths kind:data(any) addr:0x02113784
+sTeresaHouseArea0ObjTable kind:data(any) addr:0x0211378c
+sTeresaHouseArea6ObjTable kind:data(any) addr:0x02113794
+sTeresaHouseArea1ObjTable kind:data(any) addr:0x0211379c
+sTeresaHouseArea3ObjTable kind:data(any) addr:0x021137a4
+sTeresaHouseArea5ObjTable kind:data(any) addr:0x021137ac
+sTeresaHouseObjTable kind:data(any) addr:0x021137b4
+sTeresaHouseArea2ObjTable kind:data(any) addr:0x021137bc
+sTeresaHouseArea4ObjTable kind:data(any) addr:0x021137c4
+sTeresaHouseArea2TexAnimMaterialName kind:data(any) addr:0x021137cc
+sTeresaHouseMinimapScales kind:data(any) addr:0x021137d8
+sTeresaHouseMinimapTiles kind:data(any) addr:0x021137e4
+sTeresaHousePathNodes kind:data(any) addr:0x021137f0
 data_ov020_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov020_021137fc kind:data(any) addr:0x021137fc
+sTeresaHouseExits kind:data(any) addr:0x021137fc
 data_ov020_02113800 kind:data(any) addr:0x02113800 ambiguous
 data_ov020_02113804 kind:data(any) addr:0x02113804 ambiguous
-data_ov020_0211380c kind:data(any) addr:0x0211380c
-data_ov020_0211381c kind:data(any) addr:0x0211381c
+sTeresaHouseArea5Star5Objects kind:data(any) addr:0x0211380c
+sTeresaHouseArea5Star6Objects kind:data(any) addr:0x0211381c
 data_ov020_02113820 kind:data(any) addr:0x02113820 ambiguous
-data_ov020_0211382c kind:data(any) addr:0x0211382c
-data_ov020_0211383c kind:data(any) addr:0x0211383c
-data_ov020_0211384c kind:data(any) addr:0x0211384c
-data_ov020_0211385c kind:data(any) addr:0x0211385c
-data_ov020_0211386c kind:data(any) addr:0x0211386c
-data_ov020_0211387c kind:data(any) addr:0x0211387c
-data_ov020_0211388c kind:data(any) addr:0x0211388c
-data_ov020_0211389c kind:data(any) addr:0x0211389c
+sTeresaHouseArea5Star7Objects kind:data(any) addr:0x0211382c
+sTeresaHouseArea5SimpleObjects kind:data(any) addr:0x0211383c
+sTeresaHouseArea5Star3Objects kind:data(any) addr:0x0211384c
+sTeresaHouseArea6SimpleObjects kind:data(any) addr:0x0211385c
+sTeresaHouseArea3ObjSubTables kind:data(any) addr:0x0211386c
+sTeresaHouseArea4ObjSubTables kind:data(any) addr:0x0211387c
+sTeresaHouseArea0ObjSubTables kind:data(any) addr:0x0211388c
+sTeresaHouseArea5Star4Objects kind:data(any) addr:0x0211389c
 data_ov020_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov020_021138ac kind:data(any) addr:0x021138ac
-data_ov020_021138bc kind:data(any) addr:0x021138bc
+sTeresaHouseArea5Star1Objects kind:data(any) addr:0x021138ac
+sTeresaHouseArea5Star2Objects kind:data(any) addr:0x021138bc
 data_ov020_021138c4 kind:data(any) addr:0x021138c4 ambiguous
-data_ov020_021138cc kind:data(any) addr:0x021138cc
+sTeresaHouseArea2TexAnim kind:data(any) addr:0x021138cc
 data_ov020_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov020_021138e4 kind:data(any) addr:0x021138e4
+sTeresaHouseArea3SimpleObjects kind:data(any) addr:0x021138e4
 data_ov020_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov020_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov020_02113918 kind:data(any) addr:0x02113918
+sTeresaHouseLevelInfo kind:data(any) addr:0x021138fc ambiguous
+sTeresaHouseArea1Star2Objects kind:data(any) addr:0x02113918
 data_ov020_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov020_02113938 kind:data(any) addr:0x02113938
-data_ov020_02113958 kind:data(any) addr:0x02113958
-data_ov020_02113978 kind:data(any) addr:0x02113978
+sTeresaHouseArea1Star4Objects kind:data(any) addr:0x02113938
+sTeresaHouseArea1Star6Objects kind:data(any) addr:0x02113958
+sTeresaHouseArea1Star7Objects kind:data(any) addr:0x02113978
 data_ov020_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov020_02113998 kind:data(any) addr:0x02113998
+sTeresaHouseArea2Star1Objects kind:data(any) addr:0x02113998
 data_ov020_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov020_021139b8 kind:data(any) addr:0x021139b8
-data_ov020_021139d8 kind:data(any) addr:0x021139d8
+sTeresaHouseArea1Star3Objects kind:data(any) addr:0x021139b8
+sTeresaHouseArea1Star1Objects kind:data(any) addr:0x021139d8
 data_ov020_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov020_021139f8 kind:data(any) addr:0x021139f8
+sTeresaHouseArea1Star5Objects kind:data(any) addr:0x021139f8
 data_ov020_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov020_02113a18 kind:data(any) addr:0x02113a18
-data_ov020_02113a38 kind:data(any) addr:0x02113a38
+sTeresaHouseArea6Star1Objects kind:data(any) addr:0x02113a18
+sTeresaHouseArea6Star2Objects kind:data(any) addr:0x02113a38
 data_ov020_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov020_02113a58 kind:data(any) addr:0x02113a58
+sTeresaHouseArea6Star3Objects kind:data(any) addr:0x02113a58
 data_ov020_02113a74 kind:data(any) addr:0x02113a74 ambiguous
-data_ov020_02113a78 kind:data(any) addr:0x02113a78
-data_ov020_02113a98 kind:data(any) addr:0x02113a98
+sTeresaHouseArea6Star4Objects kind:data(any) addr:0x02113a78
+sTeresaHouseArea5Objects kind:data(any) addr:0x02113a98
 data_ov020_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
-data_ov020_02113ab8 kind:data(any) addr:0x02113ab8
+sTeresaHouseArea6Star5Objects kind:data(any) addr:0x02113ab8
 data_ov020_02113abc kind:data(any) addr:0x02113abc ambiguous
-data_ov020_02113ad8 kind:data(any) addr:0x02113ad8
-data_ov020_02113af8 kind:data(any) addr:0x02113af8
+sTeresaHouseArea6Star6Objects kind:data(any) addr:0x02113ad8
+sTeresaHouseArea6Star7Objects kind:data(any) addr:0x02113af8
 data_ov020_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov020_02113b18 kind:data(any) addr:0x02113b18
+sTeresaHouseArea0SimpleObjects kind:data(any) addr:0x02113b18
 data_ov020_02113b2c kind:data(any) addr:0x02113b2c ambiguous
-data_ov020_02113b40 kind:data(any) addr:0x02113b40
+sTeresaHouseArea1SimpleObjects kind:data(any) addr:0x02113b40
 data_ov020_02113b50 kind:data(any) addr:0x02113b50 ambiguous
-data_ov020_02113b68 kind:data(any) addr:0x02113b68
+sTeresaHouseArea4SimpleObjects kind:data(any) addr:0x02113b68
 data_ov020_02113b7c kind:data(any) addr:0x02113b7c ambiguous
 data_ov020_02113b80 kind:data(any) addr:0x02113b80 ambiguous
 data_ov020_02113b90 kind:data(any) addr:0x02113b90 ambiguous
-data_ov020_02113b98 kind:data(any) addr:0x02113b98
-data_ov020_02113bd8 kind:data(any) addr:0x02113bd8
+sTeresaHouseArea2SimpleObjects kind:data(any) addr:0x02113b98
+sTeresaHouseArea6Objects kind:data(any) addr:0x02113bd8
 data_ov020_02113c08 kind:data(any) addr:0x02113c08 ambiguous
 data_ov020_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov020_02113c18 kind:data(any) addr:0x02113c18
+sTeresaHouseArea6ObjSubTables kind:data(any) addr:0x02113c18
 data_ov020_02113c20 kind:data(any) addr:0x02113c20 ambiguous
 data_ov020_02113c28 kind:data(any) addr:0x02113c28 ambiguous
 data_ov020_02113c48 kind:data(any) addr:0x02113c48 ambiguous
-data_ov020_02113c60 kind:data(any) addr:0x02113c60
-data_ov020_02113ca8 kind:data(any) addr:0x02113ca8
+sTeresaHouseArea1ObjSubTables kind:data(any) addr:0x02113c60
+sTeresaHouseArea5ObjSubTables kind:data(any) addr:0x02113ca8
 data_ov020_02113ccc kind:data(any) addr:0x02113ccc ambiguous
 data_ov020_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
 data_ov020_02113cec kind:data(any) addr:0x02113cec ambiguous
-data_ov020_02113cf0 kind:data(any) addr:0x02113cf0
+sTeresaHouseObjSubTables kind:data(any) addr:0x02113cf0
 data_ov020_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
 data_ov020_02113d30 kind:data(any) addr:0x02113d30 ambiguous
-data_ov020_02113d38 kind:data(any) addr:0x02113d38
-data_ov020_02113d80 kind:data(any) addr:0x02113d80
+sTeresaHouseArea2ObjSubTables kind:data(any) addr:0x02113d38
+sTeresaHouseArea2Star2Objects kind:data(any) addr:0x02113d80
 data_ov020_02113d90 kind:data(any) addr:0x02113d90 ambiguous
 data_ov020_02113da8 kind:data(any) addr:0x02113da8 ambiguous
 data_ov020_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
-data_ov020_02113dd0 kind:data(any) addr:0x02113dd0
+sTeresaHouseArea2Star3Objects kind:data(any) addr:0x02113dd0
 data_ov020_02113e00 kind:data(any) addr:0x02113e00 ambiguous
-data_ov020_02113e20 kind:data(any) addr:0x02113e20
+sTeresaHouseArea2Star5Objects kind:data(any) addr:0x02113e20
 data_ov020_02113e50 kind:data(any) addr:0x02113e50 ambiguous
 data_ov020_02113e6c kind:data(any) addr:0x02113e6c ambiguous
-data_ov020_02113e70 kind:data(any) addr:0x02113e70
+sTeresaHouseArea2Star6Objects kind:data(any) addr:0x02113e70
 data_ov020_02113e88 kind:data(any) addr:0x02113e88 ambiguous
-data_ov020_02113ec0 kind:data(any) addr:0x02113ec0
-data_ov020_02113f10 kind:data(any) addr:0x02113f10
+sTeresaHouseArea2Star7Objects kind:data(any) addr:0x02113ec0
+sTeresaHouseArea4Objects kind:data(any) addr:0x02113f10
 data_ov020_02113f20 kind:data(any) addr:0x02113f20 ambiguous
 data_ov020_02113f4c kind:data(any) addr:0x02113f4c ambiguous
-data_ov020_02113f60 kind:data(any) addr:0x02113f60
+sTeresaHouseEntrances kind:data(any) addr:0x02113f60
 data_ov020_02113f78 kind:data(any) addr:0x02113f78 ambiguous
-data_ov020_02113fb0 kind:data(any) addr:0x02113fb0
+sTeresaHouseAreas kind:data(any) addr:0x02113fb0
 data_ov020_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
-data_ov020_02114004 kind:data(any) addr:0x02114004
+sTeresaHouseArea2Star4Objects kind:data(any) addr:0x02114004
 data_ov020_02114010 kind:data(any) addr:0x02114010 ambiguous
-data_ov020_02114064 kind:data(any) addr:0x02114064
+sTeresaHouseArea3Objects kind:data(any) addr:0x02114064
 data_ov020_021140b8 kind:data(any) addr:0x021140b8 ambiguous
-data_ov020_021140d4 kind:data(any) addr:0x021140d4
+sTeresaHouseArea1Objects kind:data(any) addr:0x021140d4
 data_ov020_021140ec kind:data(any) addr:0x021140ec ambiguous
 data_ov020_021140f8 kind:data(any) addr:0x021140f8 ambiguous
 data_ov020_02114108 kind:data(any) addr:0x02114108 ambiguous
 data_ov020_0211417c kind:data(any) addr:0x0211417c ambiguous
-data_ov020_02114184 kind:data(any) addr:0x02114184
+sTeresaHouseViews kind:data(any) addr:0x02114184
 data_ov020_021141cc kind:data(any) addr:0x021141cc ambiguous
 data_ov020_021142a0 kind:data(any) addr:0x021142a0 ambiguous
-data_ov020_021142ac kind:data(any) addr:0x021142ac
+sTeresaHouseDoors kind:data(any) addr:0x021142ac
 data_ov020_0211433c kind:data(any) addr:0x0211433c ambiguous
 data_ov020_02114350 kind:data(any) addr:0x02114350 ambiguous
 data_ov020_02114380 kind:data(any) addr:0x02114380 ambiguous
-data_ov020_021143d8 kind:data(any) addr:0x021143d8
+sTeresaHouseArea0Objects kind:data(any) addr:0x021143d8
 data_ov020_021143fc kind:data(any) addr:0x021143fc ambiguous
 data_ov020_02114458 kind:data(any) addr:0x02114458 ambiguous
 data_ov020_02114498 kind:data(any) addr:0x02114498 ambiguous
-data_ov020_02114508 kind:data(any) addr:0x02114508
+sTeresaHouseArea2Objects kind:data(any) addr:0x02114508
 data_ov020_0211454c kind:data(any) addr:0x0211454c ambiguous
 data_ov020_02114568 kind:data(any) addr:0x02114568 ambiguous
 data_ov020_02114598 kind:data(any) addr:0x02114598 ambiguous
 data_ov020_021145e4 kind:data(any) addr:0x021145e4 ambiguous
 data_ov020_0211462c kind:data(any) addr:0x0211462c ambiguous
-data_ov020_02114668 kind:data(any) addr:0x02114668
+sTeresaHouseClps kind:data(any) addr:0x02114668
 data_ov020_021146f0 kind:data(any) addr:0x021146f0 ambiguous
 data_ov020_02114750 kind:data(any) addr:0x02114750 ambiguous
 data_ov020_02114768 kind:data(any) addr:0x02114768 ambiguous

@@ -560,7 +560,7 @@
       "source": "0x021148d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov021_02113a00",
+      "symbol": "sObjCvShutterClps",
       "addend": 0,
       "target_module": "ov021",
       "target_address": "0x02113a00"

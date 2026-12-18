@@ -1,3 +1,6 @@
+/* Stage data of level 36 (files data/stage/koopa1_boss/: the Bowser in the Dark World
+ * fight). The level record dScStage_c loads, its object tables (level-wide, per area,
+ * per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -6,69 +9,69 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern u16 data_ov044_02111360[1];
-extern ObjSubTable data_ov044_02111364[1];
-extern ObjTable data_ov044_0211136c;
-extern ObjTable data_ov044_02111374;
-extern Area data_ov044_0211137c[1];
-extern ViewEntry data_ov044_02111388[1];
-extern ObjSubTable data_ov044_02111398[3];
-extern LevelRec data_ov044_021113b0;
-extern CLPS_Block data_ov044_021113cc;
-extern StandardEntry data_ov044_021113ec[4];
-extern StandardEntry data_ov044_0211142c[25];
+extern u16 sKoopa1BossMinimapTiles[1];
+extern ObjSubTable sKoopa1BossArea0ObjSubTables[1];
+extern ObjTable sKoopa1BossArea0ObjTable;
+extern ObjTable sKoopa1BossObjTable;
+extern Area sKoopa1BossAreas[1];
+extern ViewEntry sKoopa1BossViews[1];
+extern ObjSubTable sKoopa1BossObjSubTables[3];
+extern LevelRec sKoopa1BossLevelInfo;
+extern CLPS_Block sKoopa1BossClps;
+extern StandardEntry sKoopa1BossEntrances[4];
+extern StandardEntry sKoopa1BossArea0Objects[25];
 
-ObjTable data_ov044_0211136c = {0x0001, {0x0, 0x0}, (void *)&data_ov044_02111364[0]};
+ObjTable sKoopa1BossArea0ObjTable = {0x0001, {0x0, 0x0}, (void *)&sKoopa1BossArea0ObjSubTables[0]};
 
-ObjSubTable data_ov044_02111364[1] = {
-    {0x00, 0x19, {0x00, 0x00}, (void *)&data_ov044_0211142c[0]},
+ObjSubTable sKoopa1BossArea0ObjSubTables[1] = {
+    {0x00, 0x19, {0x00, 0x00}, (void *)&sKoopa1BossArea0Objects[0]},
 };
 
-ObjTable data_ov044_02111374 = {0x0003, {0x0, 0x0}, (void *)&data_ov044_02111398[0]};
+ObjTable sKoopa1BossObjTable = {0x0003, {0x0, 0x0}, (void *)&sKoopa1BossObjSubTables[0]};
 
-u16 data_ov044_02111360[1] = {0x076a};
+u16 sKoopa1BossMinimapTiles[1] = {0x076a};
 
-Area data_ov044_0211137c[1] = {
-    {(struct ObjTable *)&data_ov044_0211136c, 0, 0x00, {0x00, 0x3e, 0x03}},
+Area sKoopa1BossAreas[1] = {
+    {(struct ObjTable *)&sKoopa1BossArea0ObjTable, 0, 0x00, {0x00, 0x3e, 0x03}},
 };
 
-ViewEntry data_ov044_02111388[1] = {
+ViewEntry sKoopa1BossViews[1] = {
     {0x07, 0xff, 0x0000, 0x012c, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-ObjSubTable data_ov044_02111398[3] = {
-    {0x04, 0x01, {0x00, 0x00}, (void *)&data_ov044_02111388},
-    {0x0b, 0x01, {0x00, 0x00}, (void *)&data_ov044_02111360},
-    {0x01, 0x04, {0x00, 0x00}, (void *)&data_ov044_021113ec[0]},
+ObjSubTable sKoopa1BossObjSubTables[3] = {
+    {0x04, 0x01, {0x00, 0x00}, (void *)&sKoopa1BossViews},
+    {0x0b, 0x01, {0x00, 0x00}, (void *)&sKoopa1BossMinimapTiles},
+    {0x01, 0x04, {0x00, 0x00}, (void *)&sKoopa1BossEntrances[0]},
 };
 
-LevelRec data_ov044_021113b0 = {(struct CLPS_Block *)&data_ov044_021113cc,
-                                (struct ObjTable *)&data_ov044_02111374,
+LevelRec sKoopa1BossLevelInfo = {(struct CLPS_Block *)&sKoopa1BossClps,
+                                (struct ObjTable *)&sKoopa1BossObjTable,
                                 0x076b,
                                 0x0769,
                                 0x076c,
                                 0x076d,
-                                (struct Area *)&data_ov044_0211137c[0],
+                                (struct Area *)&sKoopa1BossAreas[0],
                                 0x01,
                                 0x00,
                                 0x0320,
                                 0x000000af};
 
-CLPS_Block data_ov044_021113cc = {
+CLPS_Block sKoopa1BossClps = {
     0x53504c43,
     0x0008,
     0x0003,
     {{0x00038fc4, 0x000000ff}, {0x00238fc0, 0x000000ff}, {0x01038fc0, 0x000000ff}},
 };
 
-StandardEntry data_ov044_021113ec[4] = {
+StandardEntry sKoopa1BossEntrances[4] = {
     {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, (s16)0xfe70, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x012c, 0x0190, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0190, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
 };
 
-StandardEntry data_ov044_0211142c[25] = {
+StandardEntry sKoopa1BossArea0Objects[25] = {
     {0x0028, (s16)0xfff2, 0x012c, (s16)0xfa23, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x00ec, 0x0000, 0x0271, (s16)0xf3f8, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ec, 0x0c08, 0x0271, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},

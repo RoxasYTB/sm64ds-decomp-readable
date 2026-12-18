@@ -16,7 +16,7 @@
  * which dsd leaves ambiguous across eleven level overlays. Of those, overlay
  * residency (tools/overlay_residency.py) leaves only ov035, the level overlay
  * that also carries daObjCtMecha10_c, loadable beside ov065, so the reference
- * names data_ov035_02112118.
+ * names sObjCtMecha09Clps.
  */
 
 // Notes: the two file-scope handles keep data_ov065_* spellings (the only
@@ -48,7 +48,7 @@ s32 sTTCElevatorSpeeds[4] = {
     0x0,
 };
 
-extern CLPS_Block data_ov035_02112118;
+extern CLPS_Block sObjCtMecha09Clps;
 
 /* The compiler writes the body: this class's vtable, then dBgActor_c's
  * inlined destructor, then the mesh collider and the model. */
@@ -139,7 +139,7 @@ int daObjCtMecha09_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     kcl = dBgW_Kc::LoadFile(data_ov065_0211d9cc);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112118);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha09Clps);
 
     mStartPosY = mPos.y;
     {

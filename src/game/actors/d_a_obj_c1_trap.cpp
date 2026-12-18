@@ -16,7 +16,7 @@
  *   `mAngle.y += 0x8000` CSE/size-DIFFs)
  * - data_ov010_02112d08 / 02112d00 are this file's resource handles;
  *   data_ov010_02112d28 is the state record the compiler copies into .bss;
- *   data_ov010_021122f8 is CLPS
+ *   sObjC1TrapClps is CLPS
  * - StoodOnCallback three-argument C ABI collider adapter
  */
 
@@ -47,7 +47,7 @@ struct TrapStateRec {
    an eight-byte header whose halfword at +4 is the entry stride, then one
    eight-byte CLPS per collider class. */
 
-extern CLPS_Block data_ov010_021122f8;
+extern CLPS_Block sObjC1TrapClps;
 extern ModelFile data_ov010_02112d08;
 extern ClsnFile data_ov010_02112d00;
 extern TrapStateRec data_ov010_02112d28;
@@ -163,7 +163,7 @@ int daObjC1_Trap_c::InitResources() {
     UpdateModelTransform();
     UpdateCollisionTransform();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov010_02112d00), mDoorMat, 0x1000, mAngle.y,
-                          data_ov010_021122f8);
+                          sObjC1TrapClps);
     mMeshCollider.SetStoodOnCallback(daObjC1_Trap_c::StoodOnCallback);
     mMeshCollider.Enable(this);
     mOpenSpeed = 0;

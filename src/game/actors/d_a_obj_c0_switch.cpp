@@ -30,7 +30,7 @@
  * - dBgW_KcMbg::SetFile and dBgActor_c::IsClsnInRange are header member
  *   calls; their fixed-point parameters are fx32, a plain s32.
  * - data_ov012_021124a8 / 021124a0 are this overlay's BMD/KCL handles,
- *   defined here. data_ov012_02111cd0 is the CLPS block this TU does
+ *   defined here. sObjC0SwitchClps is the CLPS block this TU does
  *   not own. gSaveBlock is an arm9 shared-flags global.
  */
 
@@ -49,7 +49,7 @@ extern ModelFile data_ov012_021124a8;
 extern ClsnFile data_ov012_021124a0;
 
 /* Stage collision properties owned by d_s_map_ov012.c. */
-extern CLPS_Block data_ov012_02111cd0;
+extern CLPS_Block sObjC0SwitchClps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -91,7 +91,7 @@ int daObjC0_Switch_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov012_021124a0);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov012_02111cd0);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjC0SwitchClps);
     return 1;
 }
 

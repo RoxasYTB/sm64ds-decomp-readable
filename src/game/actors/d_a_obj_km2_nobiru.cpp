@@ -30,7 +30,7 @@ enum daObjKm2_Nobiru_c_AssetId { ASSET_KM2_NOBIRU_BMD = 0x0663, ASSET_KM2_NOBIRU
 
 extern ClsnFile PoleLift_ClsnFile;
 extern ModelFile PoleLift_ModelFile;
-extern CLPS_Block data_ov045_021125b0;
+extern CLPS_Block sObjKm2NobiruClps;
 
 daObjKm2_Nobiru_c::~daObjKm2_Nobiru_c() {}
 
@@ -92,7 +92,7 @@ int daObjKm2_Nobiru_c::InitResources() {
     /* dBgW_Kc::SetEdgeToleranceShift stays a call because the direct
      * mCollider.edgeToleranceShift = 4 store makes InitResources differ. */
     mCollider.SetFile(dBgW_Kc::LoadFile(PoleLift_ClsnFile), mColliderTransform, 0x1000, mAngle.y,
-                      data_ov045_021125b0);
+                      sObjKm2NobiruClps);
     mCollider.SetEdgeToleranceShift(4);
     mCollider.tolerantWallEdges = true;
     mCollider.Enable(this);

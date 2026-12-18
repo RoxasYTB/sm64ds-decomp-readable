@@ -49,7 +49,7 @@ enum {
     LIFT_TRAVEL = 0x14a000     /* height above mHomePos.y */
 };
 
-extern CLPS_Block data_ov035_021121b8;
+extern CLPS_Block sObjCtMecha08Clps;
 /* The lift's motion for one clock setting and direction. */
 struct LiftMotion {
     s32 vertSpeed;
@@ -88,7 +88,7 @@ int daObjCtMecha08_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj08aCollisionFile), mClsnMat, 0x199, mAngle.y,
-                          data_ov035_021121b8);
+                          sObjCtMecha08Clps);
 
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

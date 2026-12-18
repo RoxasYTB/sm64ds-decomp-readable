@@ -279,12 +279,12 @@ ModelFile gBkDossunbarSModelFile(0x058d);
 ClsnFile gBkDossunbarSCollisionFile(0x058e);
 ModelFile gBkDossunbarLModelFile(0x058b);
 ClsnFile gBkDossunbarLCollisionFile(0x058c);
-extern struct CLPS_Block data_ov015_021135b4;
-extern struct CLPS_Block data_ov015_02113634;
+extern struct CLPS_Block sObjBkDossunbarClps0;
+extern struct CLPS_Block sObjBkDossunbarClps1;
 
 SharedFilePtr *data_ov015_02114534[6] = {
-    &gBkDossunbarSModelFile, &gBkDossunbarSCollisionFile, (SharedFilePtr *)&data_ov015_021135b4,
-    &gBkDossunbarLModelFile, &gBkDossunbarLCollisionFile, (SharedFilePtr *)&data_ov015_02113634,
+    &gBkDossunbarSModelFile, &gBkDossunbarSCollisionFile, (SharedFilePtr *)&sObjBkDossunbarClps0,
+    &gBkDossunbarLModelFile, &gBkDossunbarLCollisionFile, (SharedFilePtr *)&sObjBkDossunbarClps1,
 };
 
 StateEntry data_ov015_02114a24[7] = {

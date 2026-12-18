@@ -525,7 +525,7 @@
     "note": "Believed to belong to this TU in the ROM. Not declared, not compiled from source, not verified. Listed so a later data phase has a starting inventory rather than a fresh search. After the 2026-10-01 profile fold, _ZTI/_ZTV are licensed data (in .data) and removed from this list.",
     "data": [
       {
-        "symbol": "data_ov045_02112510",
+        "symbol": "sObjKm2AmiBouClps",
         "address": "0x02112510",
         "note": "the CLPS_Block InitResources hands to dBgW_KcMbg::SetFile; ownership not established"
       }

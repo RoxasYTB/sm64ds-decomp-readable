@@ -1,3 +1,6 @@
+/* Stage data of level 40 (files data/stage/koopa3_boss/: the Bowser in the Sky fight).
+ * The level record dScStage_c loads, its object tables (level-wide, per area, per
+ * star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BMA_File.h"
@@ -7,23 +10,23 @@
 /* Definition order is what makes the compiler's size sort match address order.
  */
 
-extern const u16 data_ov048_021111a0[2];
-extern const BTAMaterialRecord data_ov048_021111a4[1];
-extern const BMAMaterialRecord data_ov048_021111c0[1];
-extern const u8 data_ov048_021111fc[104];
-extern const fx32 data_ov048_02111264[101];
-extern const fx32 data_ov048_021113f8[101];
-extern u16 data_ov048_021115a0[1];
-extern ObjSubTable data_ov048_021115a4[1];
-extern ObjTable data_ov048_021115ac;
-extern ObjTable data_ov048_021115b4;
-extern char data_ov048_021115bc[10];
-extern Area data_ov048_021115c8[1];
-extern ViewEntry data_ov048_021115d4[1];
-extern BMA_File data_ov048_021115e4;
-extern BTA_File data_ov048_021115f4;
-extern ObjSubTable data_ov048_0211160c[3];
-extern LevelRec data_ov048_02111624;
+extern const u16 sFRingTexAnimRotations[2];
+extern const BTAMaterialRecord sFRingTexAnimMaterials[1];
+extern const BMAMaterialRecord sFRingMatAnimMaterials[1];
+extern const u8 sFRingMatAnimKeyValues[104];
+extern const fx32 sFRingTexAnimScales[101];
+extern const fx32 sFRingTexAnimTranslations[101];
+extern u16 sKoopa3BossMinimapTiles[1];
+extern ObjSubTable sKoopa3BossArea0ObjSubTables[1];
+extern ObjTable sKoopa3BossObjTable;
+extern ObjTable sKoopa3BossArea0ObjTable;
+extern char sFRingTexAnimMaterialName[10];
+extern Area sKoopa3BossAreas[1];
+extern ViewEntry sKoopa3BossViews[1];
+extern BMA_File sFRingMatAnim;
+extern BTA_File sFRingTexAnim;
+extern ObjSubTable sKoopa3BossObjSubTables[3];
+extern LevelRec sKoopa3BossLevelInfo;
 extern CLPS_Block data_ov048_02111640;
 extern CLPS_Block data_ov048_02111660;
 extern CLPS_Block data_ov048_02111680;
@@ -34,65 +37,65 @@ extern CLPS_Block data_ov048_02111700;
 extern CLPS_Block data_ov048_02111720;
 extern CLPS_Block data_ov048_02111740;
 extern CLPS_Block data_ov048_02111760;
-extern CLPS_Block64 data_ov048_02111780;
-extern StandardEntry data_ov048_021117c0[4];
-extern StandardEntry data_ov048_02111800[16];
+extern CLPS_Block64 sKoopa3BossClps;
+extern StandardEntry sKoopa3BossEntrances[4];
+extern StandardEntry sKoopa3BossArea0Objects[16];
 
-u16 data_ov048_021115a0[1] = {0x0786};
+u16 sKoopa3BossMinimapTiles[1] = {0x0786};
 
-const u16 data_ov048_021111a0[2] = {
+const u16 sFRingTexAnimRotations[2] = {
     0x0000,
     0x0000,
 };
 
-ObjTable data_ov048_021115ac = {0x0003, {0x00, 0x00}, &data_ov048_0211160c[0]};
+ObjTable sKoopa3BossObjTable = {0x0003, {0x00, 0x00}, &sKoopa3BossObjSubTables[0]};
 
-ObjTable data_ov048_021115b4 = {0x0001, {0x00, 0x00}, &data_ov048_021115a4[0]};
+ObjTable sKoopa3BossArea0ObjTable = {0x0001, {0x00, 0x00}, &sKoopa3BossArea0ObjSubTables[0]};
 
-ObjSubTable data_ov048_021115a4[1] = {{0x00, 0x10, {0x00, 0x00}, &data_ov048_02111800[0]}};
+ObjSubTable sKoopa3BossArea0ObjSubTables[1] = {{0x00, 0x10, {0x00, 0x00}, &sKoopa3BossArea0Objects[0]}};
 
-char data_ov048_021115bc[] = "shockwave";
+char sFRingTexAnimMaterialName[] = "shockwave";
 
-Area data_ov048_021115c8[1] = {
-    {(struct ObjTable *)&data_ov048_021115b4, 0, 0x00, {0x00, 0x20, 0x03}}};
+Area sKoopa3BossAreas[1] = {
+    {(struct ObjTable *)&sKoopa3BossArea0ObjTable, 0, 0x00, {0x00, 0x20, 0x03}}};
 
-ViewEntry data_ov048_021115d4[1] = {
+ViewEntry sKoopa3BossViews[1] = {
     {0x07, 0xff, 0x0000, (s16)0xfa24, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-BMA_File data_ov048_021115e4 = {0x0064, 0, (u8 *)&data_ov048_021111fc[0],
-                                0x0001, 0, (BMAMaterialRecord *)&data_ov048_021111c0[0]};
+BMA_File sFRingMatAnim = {0x0064, 0, (u8 *)&sFRingMatAnimKeyValues[0],
+                                0x0001, 0, (BMAMaterialRecord *)&sFRingMatAnimMaterials[0]};
 
-BTA_File data_ov048_021115f4 = {0x0064,
+BTA_File sFRingTexAnim = {0x0064,
                                 0,
-                                (fx32 *)&data_ov048_02111264[0],
-                                (u16 *)&data_ov048_021111a0[0],
-                                (fx32 *)&data_ov048_021113f8[0],
+                                (fx32 *)&sFRingTexAnimScales[0],
+                                (u16 *)&sFRingTexAnimRotations[0],
+                                (fx32 *)&sFRingTexAnimTranslations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&data_ov048_021111a4[0]};
+                                (BTAMaterialRecord *)&sFRingTexAnimMaterials[0]};
 
-ObjSubTable data_ov048_0211160c[3] = {
-    {0x04, 0x01, {0x00, 0x00}, &data_ov048_021115d4[0]},
-    {0x0b, 0x01, {0x00, 0x00}, &data_ov048_021115a0[0]},
-    {0x01, 0x04, {0x00, 0x00}, &data_ov048_021117c0[0]},
+ObjSubTable sKoopa3BossObjSubTables[3] = {
+    {0x04, 0x01, {0x00, 0x00}, &sKoopa3BossViews[0]},
+    {0x0b, 0x01, {0x00, 0x00}, &sKoopa3BossMinimapTiles[0]},
+    {0x01, 0x04, {0x00, 0x00}, &sKoopa3BossEntrances[0]},
 };
 
-const BTAMaterialRecord data_ov048_021111a4[1] = {{0xffff,
+const BTAMaterialRecord sFRingTexAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov048_021115bc[0],
+                                                   (char *)&sFRingTexAnimMaterialName[0],
                                                    {0x0001, 0x0000},
                                                    {0x0064, 0x0001},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0064, 0x0001}}};
 
-LevelRec data_ov048_02111624 = {(struct CLPS_Block *)&data_ov048_02111780,
-                                (struct ObjTable *)&data_ov048_021115ac,
+LevelRec sKoopa3BossLevelInfo = {(struct CLPS_Block *)&sKoopa3BossClps,
+                                (struct ObjTable *)&sKoopa3BossObjTable,
                                 0x0787,
                                 0x0785,
                                 0x0788,
                                 0x0789,
-                                (struct Area *)&data_ov048_021115c8[0],
+                                (struct Area *)&sKoopa3BossAreas[0],
                                 0x01,
                                 0x00,
                                 0x0320,
@@ -168,9 +171,9 @@ CLPS_Block data_ov048_02111760 = {
     {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-const BMAMaterialRecord data_ov048_021111c0[1] = {{0xffff,
+const BMAMaterialRecord sFRingMatAnimMaterials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&data_ov048_021115bc[0],
+                                                   (char *)&sFRingTexAnimMaterialName[0],
                                                    {{0x01, 0x00, 0x0000},
                                                     {0x01, 0x00, 0x0000},
                                                     {0x01, 0x00, 0x0000},
@@ -185,7 +188,7 @@ const BMAMaterialRecord data_ov048_021111c0[1] = {{0xffff,
                                                     {0x01, 0x00, 0x0001},
                                                     {0x01, 0x01, 0x0002}}}};
 
-CLPS_Block64 data_ov048_02111780 = {
+CLPS_Block64 sKoopa3BossClps = {
     0x53504c43,
     0x0008,
     0x0004,
@@ -198,14 +201,14 @@ CLPS_Block64 data_ov048_02111780 = {
      {0xffffffff, 0xffffffff}},
 };
 
-StandardEntry data_ov048_021117c0[4] = {
+StandardEntry sKoopa3BossEntrances[4] = {
     {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, 0x0000, 0x012c, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, (s16)0xfed4, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x012c, (s16)0xfed4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
 };
 
-const u8 data_ov048_021111fc[104] = {
+const u8 sFRingMatAnimKeyValues[104] = {
     0x1f, 0x00, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
     0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
     0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
@@ -215,7 +218,7 @@ const u8 data_ov048_021111fc[104] = {
     0x12, 0x10, 0x0f, 0x0d, 0x0c, 0x0a, 0x09, 0x07, 0x06, 0x04, 0x03, 0x02, 0x00, 0x00,
 };
 
-StandardEntry data_ov048_02111800[16] = {
+StandardEntry sKoopa3BossArea0Objects[16] = {
     {0x0028, (s16)0xfffb, 0x012c, (s16)0xfc86, 0x0000, 0x0000, 0x0000, 0x0002},
     {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff00},
     {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff01},
@@ -234,7 +237,7 @@ StandardEntry data_ov048_02111800[16] = {
     {0x00ec, (s16)0xf7e7, 0x01f4, (s16)0xf4e4, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 data_ov048_02111264[101] = {
+const fx32 sFRingTexAnimScales[101] = {
     0x0000f000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000,
     0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000,
     0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001066, 0x000010cd, 0x00001133,
@@ -250,7 +253,7 @@ const fx32 data_ov048_02111264[101] = {
     0x00002e66, 0x00002ecd, 0x00002f33, 0x00002f9a, 0x00003000,
 };
 
-const fx32 data_ov048_021113f8[101] = {
+const fx32 sFRingTexAnimTranslations[101] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000004a, 0x00000093, 0x000000dd,

@@ -31,7 +31,7 @@ enum d_a_obj_km1_kurumajiku_AssetId {
 extern daObjKurumajiku_c::Resources data_ov043_02112344;
 
 /* The axle's floor entry; retail's slot is 0x14 bytes. */
-extern CLPS_Block data_ov043_02111bc0;
+extern CLPS_Block sObjKm1KurumajikuClps;
 
 /* KM1_KURUMA: the cart this axle drives. InitResourcesFrom spawns four. */
 enum { kCartActorId = 0x88 };
@@ -66,5 +66,5 @@ ClsnFile gKm1KurumajikuCollisionFile(ASSET_KM1_KURUMAJIKU_KCL);
 daObjKurumajiku_c::Resources data_ov043_02112344 = {
     &gKm1KurumajikuModelFile,
     &gKm1KurumajikuCollisionFile,
-    &data_ov043_02111bc0,
+    &sObjKm1KurumajikuClps,
 };

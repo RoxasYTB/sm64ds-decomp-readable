@@ -29,12 +29,12 @@ enum d_a_obj_km2_fall_block_AssetId {
 
 extern ModelFile gKm2KuzureModelFile;
 extern ClsnFile gKm2KuzureCollisionFile;
-extern CLPS_Block data_ov045_021125f0;
+extern CLPS_Block sObjKm2FallBlockClps;
 
 ResourceDescriptor data_ov045_021130ac = {
     &gKm2KuzureModelFile,
     &gKm2KuzureCollisionFile,
-    &data_ov045_021125f0,
+    &sObjKm2FallBlockClps,
 };
 
 daObjKm2_Fall_Block_c *daObjKm2_Fall_Block_c_classInit() {

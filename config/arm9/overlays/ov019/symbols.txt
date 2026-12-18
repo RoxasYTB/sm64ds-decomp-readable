@@ -39,50 +39,50 @@ __sinit_d_a_pg_rcer.cpp kind:function(arm,size=0x370) addr:0x021127a4
 __sinit_d_a_sld_mng.cpp kind:function(arm,size=0x50) addr:0x02112b14
 .p__sinit_d_a_pg_rcer.cpp kind:data(word) addr:0x02112b64
 .p__sinit_d_a_sld_mng.cpp kind:data(word) addr:0x02112b68
-data_ov019_02112b80 kind:data(any) addr:0x02112b80
-data_ov019_02112b84 kind:data(any) addr:0x02112b84
-data_ov019_02112b88 kind:data(any) addr:0x02112b88
-data_ov019_02112b90 kind:data(any) addr:0x02112b90
-data_ov019_02112b98 kind:data(any) addr:0x02112b98
-data_ov019_02112ba0 kind:data(any) addr:0x02112ba0
-data_ov019_02112ba8 kind:data(any) addr:0x02112ba8
-data_ov019_02112bb0 kind:data(any) addr:0x02112bb0
-data_ov019_02112bb8 kind:data(any) addr:0x02112bb8
-data_ov019_02112bc0 kind:data(any) addr:0x02112bc0
-data_ov019_02112bc8 kind:data(any) addr:0x02112bc8
-data_ov019_02112bd0 kind:data(any) addr:0x02112bd0
-data_ov019_02112bdc kind:data(any) addr:0x02112bdc
-data_ov019_02112be8 kind:data(any) addr:0x02112be8
+sSnowSliderMinimapTiles kind:data(any) addr:0x02112b80
+sSnowSliderStarCamera kind:data(any) addr:0x02112b84
+sSnowSliderPaths kind:data(any) addr:0x02112b88
+sSnowSliderArea0Star3SimpleObjects kind:data(any) addr:0x02112b90
+sSnowSliderArea0Star6SimpleObjects kind:data(any) addr:0x02112b98
+sSnowSliderArea0ObjTable kind:data(any) addr:0x02112ba0
+sSnowSliderObjTable kind:data(any) addr:0x02112ba8
+sSnowSliderArea0Star5SimpleObjects kind:data(any) addr:0x02112bb0
+sSnowSliderArea0Star7SimpleObjects kind:data(any) addr:0x02112bb8
+sSnowSliderArea0Star4SimpleObjects kind:data(any) addr:0x02112bc0
+sSnowSliderArea0Star2SimpleObjects kind:data(any) addr:0x02112bc8
+sSnowSliderAreas kind:data(any) addr:0x02112bd0
+sSnowSliderDoors kind:data(any) addr:0x02112bdc
+sSnowSliderViews kind:data(any) addr:0x02112be8
 data_ov019_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov019_02112bf8 kind:data(any) addr:0x02112bf8
-data_ov019_02112c08 kind:data(any) addr:0x02112c08
-data_ov019_02112c18 kind:data(any) addr:0x02112c18
-data_ov019_02112c28 kind:data(any) addr:0x02112c28
-data_ov019_02112c38 kind:data(any) addr:0x02112c38
+sSnowSliderExits kind:data(any) addr:0x02112bf8
+sSnowSliderArea0Star2Objects kind:data(any) addr:0x02112c08
+sSnowSliderArea0Star3Objects kind:data(any) addr:0x02112c18
+sSnowSliderArea0Star4Objects kind:data(any) addr:0x02112c28
+sSnowSliderArea0Star5Objects kind:data(any) addr:0x02112c38
 data_ov019_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov019_02112c48 kind:data(any) addr:0x02112c48
+sSnowSliderArea0Star6Objects kind:data(any) addr:0x02112c48
 data_ov019_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov019_02112c58 kind:data(any) addr:0x02112c58
-data_ov019_02112c68 kind:data(any) addr:0x02112c68 ambiguous
-data_ov019_02112c84 kind:data(any) addr:0x02112c84
+sSnowSliderArea0Star7Objects kind:data(any) addr:0x02112c58
+sSnowSliderLevelInfo kind:data(any) addr:0x02112c68 ambiguous
+sSnowSliderObjSubTables kind:data(any) addr:0x02112c84
 data_ov019_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 data_ov019_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
-data_ov019_02112cc4 kind:data(any) addr:0x02112cc4
+sSnowSliderEntrances kind:data(any) addr:0x02112cc4
 data_ov019_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
 data_ov019_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
-data_ov019_02112d04 kind:data(any) addr:0x02112d04
+sSnowSliderArea0Objects kind:data(any) addr:0x02112d04
 data_ov019_02112d48 kind:data(any) addr:0x02112d48 ambiguous
-data_ov019_02112d54 kind:data(any) addr:0x02112d54
+sSnowSliderClps kind:data(any) addr:0x02112d54
 data_ov019_02112d98 kind:data(any) addr:0x02112d98 ambiguous
-data_ov019_02112db4 kind:data(any) addr:0x02112db4
-data_ov019_02112e24 kind:data(any) addr:0x02112e24
+sSnowSliderArea0ObjSubTables kind:data(any) addr:0x02112db4
+sSnowSliderPathNodes kind:data(any) addr:0x02112e24
 data_ov019_02112e5c kind:data(any) addr:0x02112e5c ambiguous
 data_ov019_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 data_ov019_02112f58 kind:data(any) addr:0x02112f58 ambiguous
 data_ov019_02112f7c kind:data(any) addr:0x02112f7c ambiguous
 data_ov019_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
 data_ov019_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov019_02113028 kind:data(any) addr:0x02113028
+sSnowSliderArea0SimpleObjects kind:data(any) addr:0x02113028
 data_ov019_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov019_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 data_ov019_02113228 kind:data(any) addr:0x02113228 ambiguous

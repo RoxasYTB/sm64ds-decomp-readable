@@ -20,7 +20,7 @@
  *   declares both. The ROM mangle is RK7Vector3 (const Vector3 &); a pointer
  *   argument is byte-identical, so this caller alone does not prove the
  *   reference spelling -- the header's definition-side reading does.
- * - data_ov012_02111c24 / 02111c90 BTA / CLPS handles; this TU consumes
+ * - sObjC0WaterTexAnim / 02111c90 BTA / CLPS handles; this TU consumes
  *   them, overlay .data owns them. The 021124c8 / 021124d0 KCL / BMD
  *   handles are defined at the end of this file.
  * - gSaveBlock.file.flags2 & 0x80000 is the same group flag
@@ -47,8 +47,8 @@ extern ModelFile data_ov012_021124d0;
 extern ClsnFile data_ov012_021124c8;
 /* Stage data owned by d_s_map_ov012.c: the water texture animation and
  * collision properties. */
-extern BTA_File data_ov012_02111c24;
-extern CLPS_Block data_ov012_02111c90;
+extern BTA_File sObjC0WaterTexAnim;
+extern CLPS_Block sObjC0WaterClps;
 
 extern int gWaterHeight;
 
@@ -69,12 +69,12 @@ int daObjC0Water_c::InitResources() {
     dExtSimpleModel_c::LoadFile(data_ov012_021124d0);
     dBgW_Kc::LoadFile(data_ov012_021124c8);
     mModel.SetFile((BMD_File *)data_ov012_021124d0.filePtr, 1, 0x14);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov012_021124d0.filePtr, data_ov012_02111c24);
-    mTextureTransformer.SetFile(data_ov012_02111c24, 0, 0x1000, 0);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov012_021124d0.filePtr, sObjC0WaterTexAnim);
+    mTextureTransformer.SetFile(sObjC0WaterTexAnim, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile((KCL_File *)data_ov012_021124c8.filePtr, mClsnMat, 0x1000, mAngle.y,
-                          data_ov012_02111c90);
+                          sObjC0WaterClps);
     mMeshCollider.Enable(this);
     mLoweredY = mPos.y - 0x4b0000;
     if (gSaveBlock.file.flags2 & 0x80000) {

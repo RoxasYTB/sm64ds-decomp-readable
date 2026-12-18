@@ -13,7 +13,7 @@
  *   dBgW::UpdatePosWithTransform and &StoodOnCallback on mMeshCollider.
  * - func_02012694: Behavior plays 0x17b at mCamSpacePos.
  * - data_ov029_02114250 / 02114248 are this TU's BMD/KCL file handles;
- *   data_ov029_0211302c, the CLPS block, is defined in the stage-map TU
+ *   sObjWcObj02Clps, the CLPS block, is defined in the stage-map TU
  *   (d_s_map_ov029.c).
  */
 
@@ -31,7 +31,7 @@ void func_02012694(unsigned int a, const Vector3 *p);
 
 extern ModelFile data_ov029_02114250;
 extern ClsnFile data_ov029_02114248;
-extern CLPS_Block data_ov029_0211302c;
+extern CLPS_Block sObjWcObj02Clps;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -74,7 +74,7 @@ int daObjWc_Obj02_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(data_ov029_02114248);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov029_0211302c);
+        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjWcObj02Clps);
     }
     {
         mPrevAngle.y += 0x4000;

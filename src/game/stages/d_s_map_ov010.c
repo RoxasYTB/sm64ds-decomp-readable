@@ -1,3 +1,6 @@
+/* Stage data of level 2 (files data/stage/castle_1f/: the castle, ground floor). The
+ * level record dScStage_c loads, its object tables (level-wide, per area, per star)
+ * and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -6,170 +9,170 @@
 
 /* Definition order is what makes the compiler size sort match address order. */
 
-extern u32 data_ov010_021121c0[1];
-extern ObjTable data_ov010_021121c4;
-extern ObjTable data_ov010_021121cc;
-extern ObjSubTable data_ov010_021121d4[1];
-extern ObjTable data_ov010_021121dc;
-extern ObjSubTable data_ov010_021121e4[1];
-extern ObjTable data_ov010_021121ec;
-extern ObjSubTable data_ov010_021121f4[1];
-extern ObjTable data_ov010_021121fc;
-extern ObjTable data_ov010_02112204;
-extern ObjTable data_ov010_0211220c;
-extern ObjSubTable data_ov010_02112214[1];
-extern ObjTable data_ov010_0211221c;
-extern ObjSubTable data_ov010_02112224[1];
-extern ObjTable data_ov010_0211222c;
-extern ObjSubTable data_ov010_02112234[1];
-extern u16 data_ov010_0211223c[5];
-extern u16 data_ov010_02112248[7];
-extern StandardEntry data_ov010_02112258[1];
-extern ObjSubTable data_ov010_02112268[2];
-extern ObjSubTable data_ov010_02112278[2];
-extern struct PathDef data_ov010_02112288[3];
-extern LevelRec data_ov010_0211229c;
-extern StandardEntry data_ov010_021122b8[2];
-extern StandardEntry data_ov010_021122d8[2];
-extern CLPS_Block data_ov010_021122f8;
-extern SimpleEntry data_ov010_02112318[4];
-extern StandardEntry data_ov010_02112338[2];
-extern StandardEntry data_ov010_02112358[4];
-extern StandardEntry data_ov010_02112398[4];
-extern ObjSubTable data_ov010_021123d8[9];
-extern StandardEntry data_ov010_02112420[5];
-extern SimpleEntry data_ov010_02112470[10];
-extern Area data_ov010_021124c0[8];
-extern StandardEntry data_ov010_02112520[6];
-extern ViewEntry data_ov010_02112580[11];
-extern DoorEntry data_ov010_0211261c[15];
-extern CLPS_Block192 data_ov010_021126d0;
-extern ExitEntry data_ov010_02112790[15];
-extern PathNode data_ov010_02112864[38];
-extern StandardEntry data_ov010_02112948[19];
+extern u32 sCastle1fStarCamera[1];
+extern ObjTable sCastle1fArea1ObjTable;
+extern ObjTable sCastle1fArea0ObjTable;
+extern ObjSubTable sCastle1fArea4ObjSubTables[1];
+extern ObjTable sCastle1fArea4ObjTable;
+extern ObjSubTable sCastle1fArea5ObjSubTables[1];
+extern ObjTable sCastle1fObjTable;
+extern ObjSubTable sCastle1fArea2ObjSubTables[1];
+extern ObjTable sCastle1fArea3ObjTable;
+extern ObjTable sCastle1fArea5ObjTable;
+extern ObjTable sCastle1fArea7ObjTable;
+extern ObjSubTable sCastle1fArea1ObjSubTables[1];
+extern ObjTable sCastle1fArea2ObjTable;
+extern ObjSubTable sCastle1fArea6ObjSubTables[1];
+extern ObjTable sCastle1fArea6ObjTable;
+extern ObjSubTable sCastle1fArea3ObjSubTables[1];
+extern u16 sCastle1fMinimapTiles[5];
+extern u16 sCastle1fMinimapScales[7];
+extern StandardEntry sCastle1fArea6Objects[1];
+extern ObjSubTable sCastle1fArea0ObjSubTables[2];
+extern ObjSubTable sCastle1fArea7ObjSubTables[2];
+extern struct PathDef sCastle1fPaths[3];
+extern LevelRec sCastle1fLevelInfo;
+extern StandardEntry sCastle1fArea4Objects[2];
+extern StandardEntry sCastle1fArea0Objects[2];
+extern CLPS_Block sObjC1TrapClps;
+extern SimpleEntry sCastle1fArea0SimpleObjects[4];
+extern StandardEntry sCastle1fArea2Objects[2];
+extern StandardEntry sCastle1fArea3Objects[4];
+extern StandardEntry sCastle1fArea5Objects[4];
+extern ObjSubTable sCastle1fObjSubTables[9];
+extern StandardEntry sCastle1fArea1Objects[5];
+extern SimpleEntry sCastle1fArea7SimpleObjects[10];
+extern Area sCastle1fAreas[8];
+extern StandardEntry sCastle1fArea7Objects[6];
+extern ViewEntry sCastle1fViews[11];
+extern DoorEntry sCastle1fDoors[15];
+extern CLPS_Block192 sCastle1fClps;
+extern ExitEntry sCastle1fExits[15];
+extern PathNode sCastle1fPathNodes[38];
+extern StandardEntry sCastle1fEntrances[19];
 
-u32 data_ov010_021121c0[1] = {0x00000004};
+u32 sCastle1fStarCamera[1] = {0x00000004};
 
-ObjTable data_ov010_021121fc = {0x0001, {0x00, 0x00}, &data_ov010_02112234[0]};
+ObjTable sCastle1fArea3ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea3ObjSubTables[0]};
 
-ObjTable data_ov010_0211222c = {0x0001, {0x00, 0x00}, &data_ov010_02112224[0]};
+ObjTable sCastle1fArea6ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea6ObjSubTables[0]};
 
-ObjTable data_ov010_021121c4 = {0x0001, {0x00, 0x00}, &data_ov010_02112214[0]};
+ObjTable sCastle1fArea1ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea1ObjSubTables[0]};
 
-ObjTable data_ov010_0211221c = {0x0001, {0x00, 0x00}, &data_ov010_021121f4[0]};
+ObjTable sCastle1fArea2ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea2ObjSubTables[0]};
 
-ObjSubTable data_ov010_02112234[1] = {{0x0000, 0x0004, {0x00, 0x00}, &data_ov010_02112358[0]}};
+ObjSubTable sCastle1fArea3ObjSubTables[1] = {{0x0000, 0x0004, {0x00, 0x00}, &sCastle1fArea3Objects[0]}};
 
-ObjSubTable data_ov010_02112214[1] = {{0x0000, 0x0005, {0x00, 0x00}, &data_ov010_02112420[0]}};
+ObjSubTable sCastle1fArea1ObjSubTables[1] = {{0x0000, 0x0005, {0x00, 0x00}, &sCastle1fArea1Objects[0]}};
 
-ObjTable data_ov010_02112204 = {0x0001, {0x00, 0x00}, &data_ov010_021121e4[0]};
+ObjTable sCastle1fArea5ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea5ObjSubTables[0]};
 
-ObjSubTable data_ov010_021121d4[1] = {{0x0000, 0x0002, {0x00, 0x00}, &data_ov010_021122b8[0]}};
+ObjSubTable sCastle1fArea4ObjSubTables[1] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastle1fArea4Objects[0]}};
 
-ObjTable data_ov010_021121cc = {0x0002, {0x00, 0x00}, &data_ov010_02112268[0]};
+ObjTable sCastle1fArea0ObjTable = {0x0002, {0x00, 0x00}, &sCastle1fArea0ObjSubTables[0]};
 
-ObjTable data_ov010_0211220c = {0x0002, {0x00, 0x00}, &data_ov010_02112278[0]};
+ObjTable sCastle1fArea7ObjTable = {0x0002, {0x00, 0x00}, &sCastle1fArea7ObjSubTables[0]};
 
-ObjSubTable data_ov010_02112224[1] = {{0x0000, 0x0001, {0x00, 0x00}, &data_ov010_02112258[0]}};
+ObjSubTable sCastle1fArea6ObjSubTables[1] = {{0x0000, 0x0001, {0x00, 0x00}, &sCastle1fArea6Objects[0]}};
 
-ObjTable data_ov010_021121dc = {0x0001, {0x00, 0x00}, &data_ov010_021121d4[0]};
+ObjTable sCastle1fArea4ObjTable = {0x0001, {0x00, 0x00}, &sCastle1fArea4ObjSubTables[0]};
 
-ObjSubTable data_ov010_021121f4[1] = {{0x0000, 0x0002, {0x00, 0x00}, &data_ov010_02112338[0]}};
+ObjSubTable sCastle1fArea2ObjSubTables[1] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastle1fArea2Objects[0]}};
 
-ObjTable data_ov010_021121ec = {0x0009, {0x00, 0x00}, &data_ov010_021123d8[0]};
+ObjTable sCastle1fObjTable = {0x0009, {0x00, 0x00}, &sCastle1fObjSubTables[0]};
 
-ObjSubTable data_ov010_021121e4[1] = {{0x0000, 0x0004, {0x00, 0x00}, &data_ov010_02112398[0]}};
+ObjSubTable sCastle1fArea5ObjSubTables[1] = {{0x0000, 0x0004, {0x00, 0x00}, &sCastle1fArea5Objects[0]}};
 
-u16 data_ov010_0211223c[5] = {0x06e9, 0x0000, 0x06eb, 0x0000, 0x06ed};
+u16 sCastle1fMinimapTiles[5] = {0x06e9, 0x0000, 0x06eb, 0x0000, 0x06ed};
 
-u16 data_ov010_02112248[7] = {0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898};
+u16 sCastle1fMinimapScales[7] = {0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898, 0x0898};
 
-ObjSubTable data_ov010_02112278[2] = {{0x0000, 0x0006, {0x00, 0x00}, &data_ov010_02112520[0]},
-                                      {0x0005, 0x000a, {0x00, 0x00}, &data_ov010_02112470[0]}};
+ObjSubTable sCastle1fArea7ObjSubTables[2] = {{0x0000, 0x0006, {0x00, 0x00}, &sCastle1fArea7Objects[0]},
+                                      {0x0005, 0x000a, {0x00, 0x00}, &sCastle1fArea7SimpleObjects[0]}};
 
-StandardEntry data_ov010_02112258[1] = {
+StandardEntry sCastle1fArea6Objects[1] = {
     {0x004b, 0x047f, 0x02d5, (s16)0xf6b7, (s16)0xffff, 0x4000, 0x0000, 0x070d}};
 
-ObjSubTable data_ov010_02112268[2] = {{0x0000, 0x0002, {0x00, 0x00}, &data_ov010_021122d8[0]},
-                                      {0x0005, 0x0004, {0x00, 0x00}, &data_ov010_02112318[0]}};
+ObjSubTable sCastle1fArea0ObjSubTables[2] = {{0x0000, 0x0002, {0x00, 0x00}, &sCastle1fArea0Objects[0]},
+                                      {0x0005, 0x0004, {0x00, 0x00}, &sCastle1fArea0SimpleObjects[0]}};
 
-struct PathDef data_ov010_02112288[3] = {{0x0000, 0x000e, 0x00ff, 0x00ff, 0x00ff},
+struct PathDef sCastle1fPaths[3] = {{0x0000, 0x000e, 0x00ff, 0x00ff, 0x00ff},
                                          {0x000e, 0x000c, 0x00ff, 0x00ff, 0x00ff},
                                          {0x001a, 0x000c, 0x00ff, 0x00ff, 0x00ff}};
 
-LevelRec data_ov010_0211229c = {(struct CLPS_Block *)&data_ov010_021126d0,
-                                (struct ObjTable *)&data_ov010_021121ec,
+LevelRec sCastle1fLevelInfo = {(struct CLPS_Block *)&sCastle1fClps,
+                                (struct ObjTable *)&sCastle1fObjTable,
                                 0x06f0,
                                 0x06e8,
                                 0x06f1,
                                 0x06f2,
-                                (struct Area *)&data_ov010_021124c0[0],
+                                (struct Area *)&sCastle1fAreas[0],
                                 0x0008,
                                 0x0000,
                                 0x0640,
                                 0x0000000f};
 
-CLPS_Block data_ov010_021122f8 = {
+CLPS_Block sObjC1TrapClps = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x04000fc1, 0x000000ff}, {0x00000fc1, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
 
-SimpleEntry data_ov010_02112318[4] = {{0xfe25, (s16)0xfa88, 0x0177, (s16)0xfed4},
+SimpleEntry sCastle1fArea0SimpleObjects[4] = {{0xfe25, (s16)0xfa88, 0x0177, (s16)0xfed4},
                                       {0xfe25, (s16)0xfaec, 0x0177, (s16)0xfed4},
                                       {0xfe25, (s16)0xfd44, 0x0177, (s16)0xfed4},
                                       {0xfe25, (s16)0xfda8, 0x0177, (s16)0xfed4}};
 
-StandardEntry data_ov010_02112338[2] = {
+StandardEntry sCastle1fArea2Objects[2] = {
     {0x0111, (s16)0xeaf9, 0x02bc, (s16)0xef82, 0x0000, 0x2000, 0x0000, 0xffff},
     {0x0113, (s16)0xe4a9, 0x044c, (s16)0xe932, 0x0000, 0x2000, 0x0000, 0xffff}};
 
-StandardEntry data_ov010_021122b8[2] = {
+StandardEntry sCastle1fArea4Objects[2] = {
     {0x0043, (s16)0xfb82, 0x0000, (s16)0xf894, 0x0000, 0x0000, 0x0000, 0xff04},
     {0x0043, (s16)0xfb82, 0x0000, (s16)0xf894, 0x0000, 0x0000, 0x0000, 0xff0b}};
 
-StandardEntry data_ov010_021122d8[2] = {
+StandardEntry sCastle1fArea0Objects[2] = {
     {0x0050, (s16)0xf9a6, 0x0000, 0x04de, 0x01ff, 0x6000, 0x0000, 0x0af0},
     {0x0112, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff}};
 
-StandardEntry data_ov010_02112358[4] = {
+StandardEntry sCastle1fArea3Objects[4] = {
     {0x002a, (s16)0xf736, (s16)0xfed4, (s16)0xef66, 0x0000, 0x0000, 0x0000, 0x0355},
     {0x002a, (s16)0xf501, (s16)0xfed4, (s16)0xf0c4, 0x0000, 0x2aaa, 0x0000, 0x4355},
     {0x002a, (s16)0xf966, (s16)0xfed4, (s16)0xf0c4, 0x0000, (s16)0xd556, 0x0000, 0x4355},
     {0x004b, (s16)0xf74f, (s16)0xfeed, (s16)0xf48c, (s16)0xffff, (s16)0x8000, 0x0000, 0x070e}};
 
-StandardEntry data_ov010_02112398[4] = {
+StandardEntry sCastle1fArea5Objects[4] = {
     {0x002a, 0x00fa, (s16)0xff38, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0x0155},
     {0x0050, 0x0258, (s16)0xfed4, (s16)0xf5d8, (s16)0xffff, (s16)0x8000, 0x0000, 0x0af2},
     {0x004b, 0x01a9, 0x007d, (s16)0xfbaa, (s16)0xffff, (s16)0x8000, 0x0000, 0x070c},
     {0x00ed, (s16)0xfed4, (s16)0xff9c, (s16)0xf830, 0x0000, (s16)0x8000, 0x0000, 0x2102}};
 
-ObjSubTable data_ov010_021123d8[9] = {{0x0002, 0x0026, {0x00, 0x00}, &data_ov010_02112864[0]},
-                                      {0x0003, 0x0003, {0x00, 0x00}, &data_ov010_02112288[0]},
-                                      {0x0004, 0x000b, {0x00, 0x00}, &data_ov010_02112580[0]},
-                                      {0x000b, 0x0005, {0x00, 0x00}, &data_ov010_0211223c[0]},
-                                      {0x0001, 0x0013, {0x00, 0x00}, &data_ov010_02112948[0]},
-                                      {0x0009, 0x000f, {0x00, 0x00}, &data_ov010_0211261c[0]},
-                                      {0x000c, 0x0007, {0x00, 0x00}, &data_ov010_02112248[0]},
-                                      {0x000e, 0x0001, {0x00, 0x00}, &data_ov010_021121c0[0]},
-                                      {0x000a, 0x000f, {0x00, 0x00}, &data_ov010_02112790[0]}};
+ObjSubTable sCastle1fObjSubTables[9] = {{0x0002, 0x0026, {0x00, 0x00}, &sCastle1fPathNodes[0]},
+                                      {0x0003, 0x0003, {0x00, 0x00}, &sCastle1fPaths[0]},
+                                      {0x0004, 0x000b, {0x00, 0x00}, &sCastle1fViews[0]},
+                                      {0x000b, 0x0005, {0x00, 0x00}, &sCastle1fMinimapTiles[0]},
+                                      {0x0001, 0x0013, {0x00, 0x00}, &sCastle1fEntrances[0]},
+                                      {0x0009, 0x000f, {0x00, 0x00}, &sCastle1fDoors[0]},
+                                      {0x000c, 0x0007, {0x00, 0x00}, &sCastle1fMinimapScales[0]},
+                                      {0x000e, 0x0001, {0x00, 0x00}, &sCastle1fStarCamera[0]},
+                                      {0x000a, 0x000f, {0x00, 0x00}, &sCastle1fExits[0]}};
 
-StandardEntry data_ov010_02112420[5] = {
+StandardEntry sCastle1fArea1Objects[5] = {
     {0x002a, (s16)0xec14, 0x0190, (s16)0xfe3e, 0x0000, 0x4000, 0x0000, 0x0055},
     {0x004b, (s16)0xf3da, 0x0145, (s16)0xfe70, (s16)0xffff, (s16)0xc000, 0x0000, 0x070a},
     {0x004b, (s16)0xf3da, 0x0145, (s16)0xfffb, (s16)0xffff, (s16)0xc000, 0x0000, 0x070b},
     {0x0050, (s16)0xf376, 0x00c8, (s16)0xfc02, (s16)0xffff, (s16)0xc000, 0x0000, 0x0b12},
     {0x00ed, (s16)0xf254, 0x00c8, 0x0190, 0x0000, (s16)0x8000, 0x0000, 0x1301}};
 
-SimpleEntry data_ov010_02112470[10] = {
+SimpleEntry sCastle1fArea7SimpleObjects[10] = {
     {0x6a36, 0x09f6, 0x0226, (s16)0xf7cc}, {0xaa36, 0x0f3c, 0x0226, (s16)0xf9f2},
     {0x8a36, 0x10cc, 0x0226, 0x02ee},      {0x6a36, 0x09c4, 0x0226, 0x0672},
     {0x6a36, 0x0bea, 0x0226, (s16)0xf7cc}, {0xaa36, 0x0dde, 0x0226, (s16)0xf894},
     {0xaa36, 0x109a, 0x0226, (s16)0xfb50}, {0x8a36, 0x0f3c, 0x0226, 0x044c},
     {0x8a36, 0x0dde, 0x0226, 0x05aa},      {0x6a36, 0x0bea, 0x0226, 0x0672}};
 
-StandardEntry data_ov010_02112520[6] = {
+StandardEntry sCastle1fArea7Objects[6] = {
     {0x0031, 0x07d0, 0x0320, (s16)0xf9c0, 0x0000, 0x2000, 0x0000, 0x0017},
     {0x002a, 0x1068, 0x0190, (s16)0xff1f, 0x0000, (s16)0xc000, 0x0000, 0x0255},
     {0x0050, 0x0640, 0x012c, 0x01f4, (s16)0xffff, 0x6000, 0x0000, 0x0af1},
@@ -177,16 +180,16 @@ StandardEntry data_ov010_02112520[6] = {
     {0x0031, 0x07d0, 0x0320, (s16)0xf9c0, 0x0000, 0x2000, 0x0000, 0x00f8},
     {0x00ed, 0x0640, 0x012c, (s16)0xfce0, 0x0000, 0x2000, 0x0000, 0x0100}};
 
-Area data_ov010_021124c0[8] = {{&data_ov010_021121cc, 0, 0x0000, {0x0003, 0x00a4, 0x0006}},
-                               {&data_ov010_021121c4, 0, 0x0000, {0x0002, 0x0078, 0x0005}},
-                               {&data_ov010_0211221c, 0, 0x0002, {0x0001, 0x00dc, 0x0005}},
-                               {&data_ov010_021121fc, 0, 0x0000, {0x0002, 0x0090, 0x0001}},
-                               {&data_ov010_021121dc, 0, 0x0004, {0x0001, 0x0090, 0x0001}},
-                               {&data_ov010_02112204, 0, 0x0000, {0x0002, 0x008a, 0x0002}},
-                               {&data_ov010_0211222c, 0, 0x0000, {0x0003, 0x00b0, 0x0004}},
-                               {&data_ov010_0211220c, 0, 0x0000, {0x0003, 0x00b0, 0x0004}}};
+Area sCastle1fAreas[8] = {{&sCastle1fArea0ObjTable, 0, 0x0000, {0x0003, 0x00a4, 0x0006}},
+                               {&sCastle1fArea1ObjTable, 0, 0x0000, {0x0002, 0x0078, 0x0005}},
+                               {&sCastle1fArea2ObjTable, 0, 0x0002, {0x0001, 0x00dc, 0x0005}},
+                               {&sCastle1fArea3ObjTable, 0, 0x0000, {0x0002, 0x0090, 0x0001}},
+                               {&sCastle1fArea4ObjTable, 0, 0x0004, {0x0001, 0x0090, 0x0001}},
+                               {&sCastle1fArea5ObjTable, 0, 0x0000, {0x0002, 0x008a, 0x0002}},
+                               {&sCastle1fArea6ObjTable, 0, 0x0000, {0x0003, 0x00b0, 0x0004}},
+                               {&sCastle1fArea7ObjTable, 0, 0x0000, {0x0003, 0x00b0, 0x0004}}};
 
-ViewEntry data_ov010_02112580[11] = {
+ViewEntry sCastle1fViews[11] = {
     {0x0004, 0x00ff, (s16)0xfdda, 0x0190, 0x05dc, {0x0000, 0x0000}, (s16)0x8000, 0x0000},
     {0x0002, 0x00ff, (s16)0xfc18, 0x0064, (s16)0xecaa, {0x0000, 0x0000}, 0x0000, 0x0000},
     {0x0002, 0x00ff, (s16)0xfc18, (s16)0xfcae, 0x0320, {0x0000, 0x0000}, (s16)0x8000, 0x0000},
@@ -199,7 +202,7 @@ ViewEntry data_ov010_02112580[11] = {
     {0x0002, 0x00ff, (s16)0xee3a, 0x0384, (s16)0xf3e4, {0x0000, 0x0000}, (s16)0x9556, 0x0000},
     {0x0004, 0x00ff, (s16)0xfd44, 0x012c, 0x04b0, {0x0000, 0x0000}, 0x0000, 0x0000}};
 
-DoorEntry data_ov010_0211261c[15] = {
+DoorEntry sCastle1fDoors[15] = {
     {0x00af, 0x0000, (s16)0xfbe6, 0x0000, 0x0500, 0x0003},
     {0x023f, 0x0258, (s16)0xfa2a, (s16)0xe000, 0x0000, 0x000d},
     {(s16)0xf6eb, 0x0000, (s16)0xfbe6, 0x0000, 0x0300, 0x000e},
@@ -216,7 +219,7 @@ DoorEntry data_ov010_0211261c[15] = {
     {(s16)0xfb82, 0x01f4, (s16)0xfbe6, 0x0000, 0x0000, 0x0007},
     {(s16)0xfcae, 0x01f4, (s16)0xfbe6, (s16)0x8000, 0x0000, 0x0007}};
 
-CLPS_Block192 data_ov010_021126d0 = {
+CLPS_Block192 sCastle1fClps = {
     0x53504c43,
     0x0008,
     0x0015,
@@ -230,7 +233,7 @@ CLPS_Block192 data_ov010_021126d0 = {
      {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
 };
 
-ExitEntry data_ov010_02112790[15] = {
+ExitEntry sCastle1fExits[15] = {
     {(s16)0xec14, 0x0190, (s16)0xfe3e, 0x0000, 0x4000, {0x0006, 0x0000, 0x0008, 0x0055}},
     {0x1068, 0x0190, (s16)0xff1f, 0x0000, (s16)0xc000, {0x0008, 0x0000, 0x0009, 0x0055}},
     {(s16)0xf736, (s16)0xfed4, (s16)0xef66, 0x0000, 0x0000, {0x000a, 0x0000, 0x0006, 0x0055}},
@@ -247,7 +250,7 @@ ExitEntry data_ov010_02112790[15] = {
     {(s16)0xfc7c, 0x0000, 0x08ca, 0x0000, (s16)0x8000, {0x0001, 0x000c, 0x00ff, 0x0020}},
     {(s16)0xfc7c, (s16)0xfbe6, 0x03e8, 0x0000, (s16)0x8000, {0x0004, 0x000a, 0x00ff, 0x0020}}};
 
-PathNode data_ov010_02112864[38] = {{0x08fc, 0x012c, (s16)0xfa24},
+PathNode sCastle1fPathNodes[38] = {{0x08fc, 0x012c, (s16)0xfa24},
                                     {0x0640, 0x012c, (s16)0xfce0},
                                     {0x0960, 0x012c, (s16)0xfda8},
                                     {0x0960, 0x012c, 0x0064},
@@ -286,7 +289,7 @@ PathNode data_ov010_02112864[38] = {{0x08fc, 0x012c, (s16)0xfa24},
                                     {0x0384, (s16)0xfed4, (s16)0xeffc},
                                     {0x0320, (s16)0xff9c, (s16)0xf830}};
 
-StandardEntry data_ov010_02112948[19] = {
+StandardEntry sCastle1fEntrances[19] = {
     {0x0000, (s16)0xfc18, (s16)0xfff9, 0x02b4, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfb50, (s16)0xffce, 0x02bc, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfd12, (s16)0xffce, 0x02bc, 0x0000, (s16)0x8000, 0x0000, 0x0000},

@@ -43,7 +43,7 @@ extern ModelFile data_ov025_02113ae0;
 extern ModelFile data_ov002_0210d9f0;
 extern ClsnFile data_ov025_02113ad8;
 
-extern CLPS_Block data_ov025_02112d08;
+extern CLPS_Block sDpLiftClps;
 
 daDpLift_c::~daDpLift_c() {}
 
@@ -123,7 +123,7 @@ s32 daDpLift_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov025_02113ad8);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov025_02112d08);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sDpLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 

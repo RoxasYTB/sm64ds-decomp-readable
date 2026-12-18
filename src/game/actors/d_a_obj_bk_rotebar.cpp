@@ -14,7 +14,7 @@
  *
  * Notes:
  * - data_ov015_02114a84 / 02114a8c are this overlay's KCL/BMD handles.
- * - data_ov015_02113654 is the CLPS block in overlay .data this TU does
+ * - sObjBkRotebarClps is the CLPS block in overlay .data this TU does
  *   not own.
  * - g_profile_BK_ROTEBAR lives outside this TU (S14).
  */
@@ -33,7 +33,7 @@ struct CLPS_Block;
 
 extern ClsnFile data_ov015_02114a84;  /* collision KCL */
 extern ModelFile data_ov015_02114a8c; /* bar BMD */
-extern struct CLPS_Block data_ov015_02113654;
+extern struct CLPS_Block sObjBkRotebarClps;
 
 daObjBk_Rotebar_c *daObjBk_Rotebar_c_classInit() {
     return new daObjBk_Rotebar_c();
@@ -45,7 +45,7 @@ s32 daObjBk_Rotebar_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(data_ov015_02114a84);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov015_02113654);
+    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjBkRotebarClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
