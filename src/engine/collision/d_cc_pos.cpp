@@ -2,8 +2,8 @@
 /* leftovers:
  * PutPrintGlyph is a print helper shared with nds_print.c and
  * nds_printt.cpp, which keep their own declarations and call sites.
- * data_0208e500 keeps its address name: ROM data resolved from
- * config/arm9/symbols.txt, defined by no TU.
+ * sPrintGlyphTileBase is ROM data resolved from config/arm9/symbols.txt,
+ * defined by no TU.
  */
 /* Positional collision cylinders:
  * dCcPos_c, the dCc_c leaf that carries its own position -- a fixed
@@ -25,7 +25,7 @@
 extern "C" {
 /* local extern: ROM data no TU defines and no header declares -- the
    font-base halfword the absorbed print helper below adds the glyph index to. */
-extern unsigned short data_0208e500;
+extern unsigned short sPrintGlyphTileBase;
 }
 
 /* pos is left uninitialised: the body is empty and the compiler emits the
@@ -70,5 +70,5 @@ void dCcPos_c::Init(const Vector3 &pos, fx32 radius, fx32 height, u32 flags, u32
  * sites; only the definition moves. Body as recovered. */
 
 extern "C" void PutPrintGlyph(unsigned short *dst, int glyph) {
-    *dst = (data_0208e500 + glyph);
+    *dst = (sPrintGlyphTileBase + glyph);
 }

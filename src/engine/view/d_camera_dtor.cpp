@@ -1,6 +1,5 @@
 //cpp
 /* dCamera_c's destructors and the first three camera helpers.
- *.
  *
  *   ~dCamera_c     D1 then D0
  *   Camera_ApproachOrbitAroundTarget  orbit pos around the target player: ease the distance and

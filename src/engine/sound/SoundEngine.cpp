@@ -1,6 +1,6 @@
 //cpp
-/* SoundEngine, the sequencer half of the sound module.
- *: NitroSystem's sound library. Among
+/* SoundEngine, the sequencer half of the sound module:
+ * NitroSystem's sound library. Among
  * it are snd_main.c's NNS_SndInit and NNS_SndMain, all of
  * snd_player.c (the 32-record player table
  * sPlayer), snd_arc.c (the current archive
@@ -8,8 +8,8 @@
  * matches pret/pokediamond's NNS_SND_player.s, NNS_SND_sndarc.s and
  * NNS_SND_heap.s and the Sonic Rush Adventure decomp's sources by field
  * offsets and callees; the bodies run in reverse source order. The
- * resource manager, the capture functions
- *, NNSi_SndSeqArcGetSeqInfo and
+ * resource manager, the capture functions,
+ * NNSi_SndSeqArcGetSeqInfo and
  * the fader carry pret's names from
  * NNS_SND_resource_mgr.s, NNS_SND_capture.s, NNS_SND_seqdata.s and
  * NNS_SND_fader.s, matched body for body. NNSi_SndInitResourceMgr comes

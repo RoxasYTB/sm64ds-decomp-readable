@@ -1,6 +1,5 @@
 //cpp
-/* fBase_c::SceneNode -- the intrusive scene-graph node every actor carries
- *.
+/* fBase_c::SceneNode -- the intrusive scene-graph node every actor carries.
  *
  * Six functions, written in descending address order because mwccarm emits
  * .text in reverse source order: the two members, the tree's add and remove,

@@ -1007,3 +1007,107 @@ main	0x0209d460	data_0209d460	gMainScreenWindows	Display: the main engine's visi
 main	0x0209d458	data_0209d458	gSubScreenWindows	Display: the sub engine's visible-window mask (GXS_SetVisibleWnd)
 main	0x0208a0e4	data_0208a0e4	gLanguageObjGraphics	MultiplayerScreens: per-language LZ16 OBJ graphics, by GetLanguageIndex
 main	0x0208a0f8	data_0208a0f8	gLanguageObjSprites	MultiplayerScreens: per-language OAM templates, by GetLanguageIndex
+main	0x020752cc	data_020752cc	sDownloadPlayRegistries	StartLink: the five per-language MBGameRegistry records; the first is Italian (OS owner language 4)
+main	0x020752e8	data_020752e8	sDownloadPlayRegistryES	StartLink: the Spanish record (owner language 5)
+main	0x02075304	data_02075304	sDownloadPlayRegistryEN	StartLink: the English record, also the default
+main	0x02075320	data_02075320	sDownloadPlayRegistryFR	StartLink: the French record (owner language 2)
+main	0x0207533c	data_0207533c	sDownloadPlayRegistryDE	StartLink: the German record (owner language 3)
+main	0x02075358	data_02075358	sLinkParentParam	StartLink: the WMParentParam template Link_Init copies
+main	0x0208f278	data_0208f278	sDownloadPlayTitle	StartLink: the UTF-16 game title every registry names
+main	0x02075398	data_02075398	sDownloadPlayTextIT	StartLink: the Italian registry's introduction text
+main	0x020753f8	data_020753f8	sDownloadPlayTextES	StartLink: the Spanish registry's introduction text
+main	0x02075530	data_02075530	sDownloadPlayTextEN	StartLink: the English registry's introduction text
+main	0x020754c4	data_020754c4	sDownloadPlayTextFR	StartLink: the French registry's introduction text
+main	0x0207545c	data_0207545c	sDownloadPlayTextDE	StartLink: the German registry's introduction text
+main	0x02086d28	data_02086d28	sCameraDefaultStateInit	d_camera: sCameraDefaultState's init member-function pointer
+main	0x02086c28	data_02086c28	sCameraDefaultStateMain	d_camera: sCameraDefaultState's per-frame member-function pointer
+main	0x02086da8	data_02086da8	sCameraWaterSurfaceStateInit	d_camera: sCameraWaterSurfaceState's init member-function pointer
+main	0x02086c30	data_02086c30	sCameraWaterSurfaceStateMain	d_camera: sCameraWaterSurfaceState's per-frame member-function pointer
+main	0x02086c48	data_02086c48	sCameraUnderwaterStateInit	d_camera: sCameraUnderwaterState's init member-function pointer
+main	0x02086c40	data_02086c40	sCameraUnderwaterStateMain	d_camera: sCameraUnderwaterState's per-frame member-function pointer
+main	0x02086c98	data_02086c98	sCameraFlyStateInit	d_camera: sCameraFlyState's init member-function pointer
+main	0x02086c58	data_02086c58	sCameraFlyStateMain	d_camera: sCameraFlyState's per-frame member-function pointer
+main	0x02086c68	data_02086c68	sCameraCarriedStateInit	d_camera: sCameraCarriedState's init member-function pointer
+main	0x02086bf8	data_02086bf8	sCameraCarriedStateMain	d_camera: sCameraCarriedState's per-frame member-function pointer
+main	0x02086d58	data_02086d58	sCameraSpinStateInit	d_camera: sCameraSpinState's init member-function pointer
+main	0x02086d48	data_02086d48	sCameraSpinStateMain	d_camera: sCameraSpinState's per-frame member-function pointer
+main	0x02086c70	data_02086c70	sCameraFloatStateInit	d_camera: sCameraFloatState's init member-function pointer
+main	0x02086bf0	data_02086bf0	sCameraFloatStateMain	d_camera: sCameraFloatState's per-frame member-function pointer
+main	0x02086db8	data_02086db8	sCameraClimbStateInit	d_camera: sCameraClimbState's init member-function pointer
+main	0x02086d30	data_02086d30	sCameraClimbStateMain	d_camera: sCameraClimbState's per-frame member-function pointer
+main	0x02086c10	data_02086c10	sCameraSlideStateInit	d_camera: sCameraSlideState's init member-function pointer
+main	0x02086d90	data_02086d90	sCameraSlideStateMain	d_camera: sCameraSlideState's per-frame member-function pointer
+main	0x02086be8	data_02086be8	sCameraCameraZoomStateInit	d_camera: sCameraCameraZoomState's init member-function pointer
+main	0x02086be0	data_02086be0	sCameraCameraZoomStateMain	d_camera: sCameraCameraZoomState's per-frame member-function pointer
+main	0x02086d10	data_02086d10	sCameraNoControlStateInit	d_camera: sCameraNoControlState's init member-function pointer
+main	0x02086c00	data_02086c00	sCameraNoControlStateMain	d_camera: sCameraNoControlState's per-frame member-function pointer
+main	0x02086c08	data_02086c08	sCameraEnterCannonStateInit	d_camera: sCameraEnterCannonState's init member-function pointer
+main	0x02086bc8	data_02086bc8	sCameraEnterCannonStateMain	d_camera: sCameraEnterCannonState's per-frame member-function pointer
+main	0x02086c18	data_02086c18	sCameraInsideCannonStateInit	d_camera: sCameraInsideCannonState's init member-function pointer
+main	0x02086db0	data_02086db0	sCameraInsideCannonStateMain	d_camera: sCameraInsideCannonState's per-frame member-function pointer
+main	0x02086bd0	data_02086bd0	sCameraLookTargetStateInit	d_camera: sCameraLookTargetState's init member-function pointer
+main	0x02086e40	data_02086e40	sCameraLookTargetStateMain	d_camera: sCameraLookTargetState's per-frame member-function pointer
+main	0x02086ce0	data_02086ce0	sCameraBehindPlayerStateInit	d_camera: sCameraBehindPlayerState's init member-function pointer
+main	0x02086e28	data_02086e28	sCameraBehindPlayerStateMain	d_camera: sCameraBehindPlayerState's per-frame member-function pointer
+main	0x02086e18	data_02086e18	sCameraLookAtExitStateInit	d_camera: sCameraLookAtExitState's init member-function pointer
+main	0x02086e10	data_02086e10	sCameraLookAtExitStateMain	d_camera: sCameraLookAtExitState's per-frame member-function pointer
+main	0x02086e00	data_02086e00	sCameraTalkStateInit	d_camera: sCameraTalkState's init member-function pointer
+main	0x02086df8	data_02086df8	sCameraTalkStateMain	d_camera: sCameraTalkState's per-frame member-function pointer
+main	0x02086de8	data_02086de8	sCameraFocusPlayerStateInit	d_camera: sCameraFocusPlayerState's init member-function pointer
+main	0x02086de0	data_02086de0	sCameraFocusPlayerStateMain	d_camera: sCameraFocusPlayerState's per-frame member-function pointer
+main	0x02086dd0	data_02086dd0	sCameraGrabBowserTailStateInit	d_camera: sCameraGrabBowserTailState's init member-function pointer
+main	0x02086dc8	data_02086dc8	sCameraGrabBowserTailStateMain	d_camera: sCameraGrabBowserTailState's per-frame member-function pointer
+main	0x02086c80	data_02086c80	sCamOp_SetLookAtFromRecord	d_camera: script op 0, the member-function pointer to SetLookAtFromRecord
+main	0x02086d80	data_02086d80	sCamOp_SetPosFromRecord	d_camera: script op 1, the member-function pointer to SetPosFromRecord
+main	0x02086c60	data_02086c60	sCamOp_SetLookAtAndPosFromRecord	d_camera: script op 2, the member-function pointer to SetLookAtAndPosFromRecord
+main	0x02086c90	data_02086c90	sCamOp_SetFovFromRecord	d_camera: script op 3, the member-function pointer to SetFovFromRecord
+main	0x02086bd8	data_02086bd8	sCamOp_ApproachFov	d_camera: script op 4, the member-function pointer to ApproachFov
+main	0x02086d18	data_02086d18	sCamOp_ExpandViewport	d_camera: script op 5, the member-function pointer to ExpandViewport
+main	0x02086d98	data_02086d98	sCamOp_FollowPaths	d_camera: script op 6, the member-function pointer to FollowPaths
+main	0x02086c88	data_02086c88	sCamOp_ClampLookAtAboveScriptPlayer	d_camera: script op 7, the member-function pointer to ClampLookAtAboveScriptPlayer
+main	0x02086d00	data_02086d00	sCamOp_SetLookAtBehindScriptPlayer	d_camera: script op 8, the member-function pointer to SetLookAtBehindScriptPlayer
+main	0x02086bc0	data_02086bc0	sCamOp_ApproachHeightsAboveDemoActor	d_camera: script op 9, the member-function pointer to ApproachHeightsAboveDemoActor
+main	0x02086e30	data_02086e30	sCamOp_SetLookAtAboveDemoActor	d_camera: script op 10, the member-function pointer to SetLookAtAboveDemoActor
+main	0x02086ce8	data_02086ce8	sCamOp_AddDemoActorHeightToPos	d_camera: script op 11, the member-function pointer to AddDemoActorHeightToPos
+main	0x02086e38	data_02086e38	sCamOp_FollowPathsAboveDemoActor	d_camera: script op 12, the member-function pointer to FollowPathsAboveDemoActor
+main	0x02086e20	data_02086e20	sCamOp_SetScriptParam	d_camera: script op 13, the member-function pointer to SetScriptParam
+main	0x02086cd0	data_02086cd0	sCamOp_ApproachScriptParam	d_camera: script op 14, the member-function pointer to ApproachScriptParam
+main	0x02086e08	data_02086e08	sCamOp_ApproachLookAt	d_camera: script op 15, the member-function pointer to ApproachLookAt
+main	0x02086df0	data_02086df0	sCamOp_ApproachPos	d_camera: script op 16, the member-function pointer to ApproachPos
+main	0x02086cb8	data_02086cb8	sCamOp_CutsceneDanceFlyAwayStart	d_camera: script op 17, the member-function pointer to CutsceneDanceFlyAwayStart
+main	0x02086dd8	data_02086dd8	sCamOp_ApproachLookAtFromPlayer	d_camera: script op 18, the member-function pointer to ApproachLookAtFromPlayer
+main	0x02086dc0	data_02086dc0	sCamOp_FocusInFrontOfMario	d_camera: script op 19, the member-function pointer to FocusInFrontOfMario
+main	0x02086c20	data_02086c20	sCamOp_ApproachOrbit	d_camera: script op 20, the member-function pointer to ApproachOrbit
+main	0x02086da0	data_02086da0	sCamOp_CutscenePanCvar9	d_camera: script op 21, the member-function pointer to CutscenePanCvar9
+main	0x02086d60	data_02086d60	sCamOp_RotateAndMoveVec3f	d_camera: script op 22, the member-function pointer to RotateAndMoveVec3f
+main	0x02086d88	data_02086d88	sCamOp_ApproachFovAngle	d_camera: script op 23, the member-function pointer to ApproachFovAngle
+main	0x02086cf8	data_02086cf8	sCamOp_CutsceneDanceShakeFov	d_camera: script op 24, the member-function pointer to CutsceneDanceShakeFov
+main	0x02086d68	data_02086d68	sCamOp_CutsceneDanceCloseupStart	d_camera: script op 25, the member-function pointer to CutsceneDanceCloseupStart
+main	0x02086c78	data_02086c78	sCamOp_CutsceneDanceCloseupFlyAbove	d_camera: script op 26, the member-function pointer to CutsceneDanceCloseupFlyAbove
+main	0x02086d40	data_02086d40	sCamOp_CutsceneKeyDanceJumpCvar	d_camera: script op 27, the member-function pointer to CutsceneKeyDanceJumpCvar
+main	0x02086d38	data_02086d38	sCamOp_CutsceneGrandStarStart	d_camera: script op 28, the member-function pointer to CutsceneGrandStarStart
+main	0x02086d20	data_02086d20	sCamOp_CutsceneGrandStarFrontOfMario	d_camera: script op 29, the member-function pointer to CutsceneGrandStarFrontOfMario
+main	0x02086c50	data_02086c50	sCamOp_CutsceneGrandStarFocusMario	d_camera: script op 30, the member-function pointer to CutsceneGrandStarFocusMario
+main	0x02086d08	data_02086d08	sCamOp_CutsceneGrandStarMarioJump	d_camera: script op 31, the member-function pointer to CutsceneGrandStarMarioJump
+main	0x02086cf0	data_02086cf0	sCamOp_CutsceneGrandStarAccelCvar2	d_camera: script op 32, the member-function pointer to CutsceneGrandStarAccelCvar2
+main	0x02086c38	data_02086c38	sCamOp_CutsceneGrandStarApproachMario	d_camera: script op 33, the member-function pointer to CutsceneGrandStarApproachMario
+main	0x02086cd8	data_02086cd8	sCamOp_CutsceneGrandStarMoveCvar2	d_camera: script op 34, the member-function pointer to CutsceneGrandStarMoveCvar2
+main	0x02086cc0	data_02086cc0	sCamOp_CutsceneGrandStarFlyStart	d_camera: script op 35, the member-function pointer to CutsceneGrandStarFlyStart
+main	0x02086cb0	data_02086cb0	sCamOp_CutsceneGrandStarFlyMoveToMario	d_camera: script op 36, the member-function pointer to CutsceneGrandStarFlyMoveToMario
+main	0x02086ca8	data_02086ca8	sCamOp_CutsceneGrandStarFlyMarioOffscreen	d_camera: script op 37, the member-function pointer to CutsceneGrandStarFlyMarioOffscreen
+main	0x02086ca0	data_02086ca0	sCamOp_CutsceneGrandStarFlyAppCvars	d_camera: script op 38, the member-function pointer to CutsceneGrandStarFlyAppCvars
+main	0x02086cc8	data_02086cc8	sCamRiseHeightAndSlope	d_camera: the {height, rise slope} pair the default orbit uses
+main	0x02086d50	data_02086d50	sCamZoomedOutRiseHeightAndSlope	d_camera: the same pair while CAM_FLAG_ZOOMED_OUT is set
+main	0x02086e84	data_02086e84	sSpiralStairsOffset	d_camera: the offset the view-object orbit turns (SM64 update_spiral_stairs_camera)
+main	0x02092778	data_02092778	gSessionActive	Session: a VS session is running (d_s_entry_methods.cpp sets it); Session_EndOnError shows the error screen only then
+main	0x020927b0	data_020927b0	sConnectionErrorChars	Session: per-language LZ16 BG1 characters of the connection-error screen
+main	0x0209440c	data_0209440c	sConnectionErrorPalette	Session: the connection-error screen BG palette
+main	0x0208e500	data_0208e500	sPrintGlyphTileBase	print helper: the tile index PutPrintGlyph adds the glyph to
+main	0x020a644c	data_020a644c	OSi_UseVAlarm	NitroSDK OS_InitVAlarm's initialised flag
+main	0x020a6450	data_020a6450	OSi_VAlarmQueue	NitroSDK OS_InitVAlarm's alarm queue (head, tail)
+main	0x020a6480	data_020a6480	sSndInitialized	NitroSDK SND_Init's initialised flag
+main	0x020737a8	data_020737a8	gExceptionIndexTable	EH: the exception index table, up to the start of .init
+main	0x0208ee60	data_0208ee60	sStartupNewlines	PutStartupNewlines: the string it prints
+main	0x02092208	data_02092208	gLevelInfoTable	the LevelInfo record per sublevel, indexed by gCurrentSublevel
+main	0x0209214c	data_0209214c	gButtonMapsByControlMode	the button map per controller control mode
+main	0x02092768	data_02092768	gIdentityQuaternion	the identity quaternion (d_a_obj_guragura's rest pose)

@@ -11,7 +11,7 @@ unsigned char gLinkStarted;
 extern unsigned char gLinkedPlayerCount;
 /* The boot message block copied into the message tables: a 64-byte header,
    then the Italian and Spanish title messages as UTF-16. */
-extern const u8 data_02075358[584] = {
+extern const u8 sLinkParentParam[584] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x01, 0x00, 0x03, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0xc8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -50,22 +50,22 @@ extern const u8 data_02075358[584] = {
     0x70, 0x00, 0x20, 0x00, 0x79, 0x00, 0x6f, 0x00, 0x75, 0x00, 0x20, 0x00, 0x6f, 0x00, 0x75, 0x00,
     0x74, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-/* Owner-info records. data_020752e8, data_02075304, data_02075320 and
-   data_0207533c are the records at +28, +56, +84 and +112. The four pointers
+/* Owner-info records. sDownloadPlayRegistryES, sDownloadPlayRegistryEN, sDownloadPlayRegistryFR and
+   sDownloadPlayRegistryDE are the records at +28, +56, +84 and +112. The four pointers
    in each record are relocated. */
 /* UTF-16 title, then the two download asset paths the owner-info rows name.
    Sized arrays: the paths are shorter than 52 and the rest is zero. */
-char data_0208f278[36] = {
+char sDownloadPlayTitle[36] = {
     'S', 0, 'u', 0, 'p', 0, 'e', 0, 'r', 0, ' ', 0, 'M', 0, 'a', 0, 'r', 0,
     'i', 0, 'o', 0, ' ', 0, '6', 0, '4', 0, ' ', 0, 'D', 0, 'S', 0, 0,   0,
 };
 char sDownloadIconCharPath[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncg.bin";
 char sDownloadIconPalettePath[52] = "/data/2D_cad/d_2d_MARIO64DS_IPL_download_ncl.bin";
-extern const char data_02075398[];
-extern const char data_020753f8[];
-extern const char data_0207545c[];
-extern const char data_020754c4[];
-extern const char data_02075530[];
+extern const char sDownloadPlayTextIT[];
+extern const char sDownloadPlayTextES[];
+extern const char sDownloadPlayTextDE[];
+extern const char sDownloadPlayTextFR[];
+extern const char sDownloadPlayTextEN[];
 
 typedef struct OwnerInfo {
     u32 head;
@@ -77,17 +77,17 @@ typedef struct OwnerInfo {
     u32 count;
 } OwnerInfo;
 
-extern const char data_020752e8[28];
-extern const char data_02075304[28];
-extern const char data_02075320[28];
-extern const char data_0207533c[28];
+extern const char sDownloadPlayRegistryES[28];
+extern const char sDownloadPlayRegistryEN[28];
+extern const char sDownloadPlayRegistryFR[28];
+extern const char sDownloadPlayRegistryDE[28];
 
-extern const OwnerInfo data_020752cc[5] = {
-    {0, data_0208f278, data_02075398, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, data_0208f278, data_020753f8, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, data_0208f278, data_02075530, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, data_0208f278, data_020754c4, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
-    {0, data_0208f278, data_0207545c, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
+extern const OwnerInfo sDownloadPlayRegistries[5] = {
+    {0, sDownloadPlayTitle, sDownloadPlayTextIT, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
+    {0, sDownloadPlayTitle, sDownloadPlayTextES, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
+    {0, sDownloadPlayTitle, sDownloadPlayTextEN, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
+    {0, sDownloadPlayTitle, sDownloadPlayTextFR, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
+    {0, sDownloadPlayTitle, sDownloadPlayTextDE, sDownloadIconCharPath, sDownloadIconPalettePath, 0x00800000, 4},
 };
 extern "C" {
 extern void OS_GetOwnerInfo(unsigned char *dst);
@@ -105,19 +105,19 @@ void StartLink(void)
     OS_GetOwnerInfo(buf);
     switch (buf[0]) {
     case 2:
-        Link_Init((void *)data_02075358, data_02075320);
+        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryFR);
         break;
     case 3:
-        Link_Init((void *)data_02075358, data_0207533c);
+        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryDE);
         break;
     case 4:
-        Link_Init((void *)data_02075358, data_020752cc);
+        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistries);
         break;
     case 5:
-        Link_Init((void *)data_02075358, data_020752e8);
+        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryES);
         break;
     default:
-        Link_Init((void *)data_02075358, data_02075304);
+        Link_Init((void *)sLinkParentParam, sDownloadPlayRegistryEN);
         break;
     }
     gLinkedPlayerCount = Link_GetPresentPlayerCount();

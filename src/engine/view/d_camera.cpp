@@ -16,9 +16,10 @@
  * - The func_0200* handlers whose names are not recovered keep their
  *   addresses. The ones the header declares are dCamera_c members; the rest
  *   stay free functions because they are reached as 8-byte member-function
- *   pointers: the script ops through the ROM .data constants
- *   data_02086bc0..data_02086e38, the state entries and ticks through the
- *   nineteen State records. Those records name their symbol,
+ *   pointers: the script ops through the ROM .data constants named
+ *   sCamOp_<target>, the state entries and ticks through the
+ *   sCamera<State>Init/Main constants copied into the nineteen State
+ *   records. Those records name their symbol,
  *   so making one a method is a config/arm9/symbols.txt + relocs.txt re-key
  *   rather than a body edit; it is left for a separate pass.
  * - The PMF class is the CamPmfHost shadow below: it exists only to give
@@ -1525,9 +1526,9 @@ extern u8 data_0209f224;
    and axes (nx, ny), and the control mode. */
 extern ControllerInput data_0209f498[];
 extern u8 gGameMode;
-extern int data_02086cc8[2];
-extern int data_02086d50[2];
-extern Vector3 data_02086e84;
+extern int sCamRiseHeightAndSlope[2];
+extern int sCamZoomedOutRiseHeightAndSlope[2];
+extern Vector3 sSpiralStairsOffset;
 extern Vector3 data_02086e90;
 extern Vector3 data_02086e9c;
 extern Vector3 data_02086ea8;
@@ -1621,7 +1622,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
         ApproachLinear(mEasedAngleY, (mBaseAngleY + mBaseAngleOffset), 0x800);
     }
 
-    tbl = (mFlags & CAM_FLAG_ZOOMED_OUT) ? data_02086d50 : data_02086cc8;
+    tbl = (mFlags & CAM_FLAG_ZOOMED_OUT) ? sCamZoomedOutRiseHeightAndSlope : sCamRiseHeightAndSlope;
     riseSlope = tbl[1];
     ApplyRiseSlopeFlags(&riseSlope, &riseSlope);
     height = FX_MUL(tbl[0], riseSlope);
@@ -1789,7 +1790,7 @@ void dCamera_c::UpdateFixedCamera(CamViewObj *obj, int floorY) {
 }
 
 /* The view-object orbit (mode data_02087404), Super Mario 64's
-   update_spiral_stairs_camera: turn data_02086e84 by the yaw from the object
+   update_spiral_stairs_camera: turn sSpiralStairsOffset by the yaw from the object
    (the staircase centre) to the target, held within 0x4000 (90 degrees) of
    the yaw from the object to pos, probe the floor 0.7 (0xb33) of the way out
    from lookAt, and lift the result 125 (0x7d000) above the floor below it. */
@@ -1820,7 +1821,7 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
         diff = 0x4000;
     newAngle = (angle1 + diff);
 
-    base = data_02086e84;
+    base = sSpiralStairsOffset;
     Vec3_RotateYAndTranslate(&rotated, &v0, newAngle, &base);
     rotated.y = floorY;
 
@@ -3214,25 +3215,25 @@ void dCamera_c::PrepareBgCh(dBgCh &bgCh) {
    member representation matters. */
 typedef int (CamPmfHost::*CamScriptOp)(unsigned char *, int, int);
 
-extern CamScriptOp data_02086c80, data_02086d80, data_02086c60, data_02086c90, data_02086bd8,
-    data_02086d18, data_02086d98, data_02086c88, data_02086d00, data_02086bc0, data_02086e30,
-    data_02086ce8, data_02086e38, data_02086e20, data_02086cd0, data_02086e08, data_02086df0,
-    data_02086cb8, data_02086dd8, data_02086dc0, data_02086c20, data_02086da0, data_02086d60,
-    data_02086d88, data_02086cf8, data_02086d68, data_02086c78, data_02086d40, data_02086d38,
-    data_02086d20, data_02086c50, data_02086d08, data_02086cf0, data_02086c38, data_02086cd8,
-    data_02086cc0, data_02086cb0, data_02086ca8, data_02086ca0;
+extern CamScriptOp sCamOp_SetLookAtFromRecord, sCamOp_SetPosFromRecord, sCamOp_SetLookAtAndPosFromRecord, sCamOp_SetFovFromRecord, sCamOp_ApproachFov,
+    sCamOp_ExpandViewport, sCamOp_FollowPaths, sCamOp_ClampLookAtAboveScriptPlayer, sCamOp_SetLookAtBehindScriptPlayer, sCamOp_ApproachHeightsAboveDemoActor, sCamOp_SetLookAtAboveDemoActor,
+    sCamOp_AddDemoActorHeightToPos, sCamOp_FollowPathsAboveDemoActor, sCamOp_SetScriptParam, sCamOp_ApproachScriptParam, sCamOp_ApproachLookAt, sCamOp_ApproachPos,
+    sCamOp_CutsceneDanceFlyAwayStart, sCamOp_ApproachLookAtFromPlayer, sCamOp_FocusInFrontOfMario, sCamOp_ApproachOrbit, sCamOp_CutscenePanCvar9, sCamOp_RotateAndMoveVec3f,
+    sCamOp_ApproachFovAngle, sCamOp_CutsceneDanceShakeFov, sCamOp_CutsceneDanceCloseupStart, sCamOp_CutsceneDanceCloseupFlyAbove, sCamOp_CutsceneKeyDanceJumpCvar, sCamOp_CutsceneGrandStarStart,
+    sCamOp_CutsceneGrandStarFrontOfMario, sCamOp_CutsceneGrandStarFocusMario, sCamOp_CutsceneGrandStarMarioJump, sCamOp_CutsceneGrandStarAccelCvar2, sCamOp_CutsceneGrandStarApproachMario, sCamOp_CutsceneGrandStarMoveCvar2,
+    sCamOp_CutsceneGrandStarFlyStart, sCamOp_CutsceneGrandStarFlyMoveToMario, sCamOp_CutsceneGrandStarFlyMarioOffscreen, sCamOp_CutsceneGrandStarFlyAppCvars;
 
 /* Run one camera script command: byte 6 picks the op, and the operands
    follow from byte 7. The table is built on first use. */
 int RunCameraCommand(dCamera_c *cam, u8 *command, int first, int last) {
     static CamScriptOp sScriptOps[39] = {
-        data_02086c80, data_02086d80, data_02086c60, data_02086c90, data_02086bd8, data_02086d18,
-        data_02086d98, data_02086c88, data_02086d00, data_02086bc0, data_02086e30, data_02086ce8,
-        data_02086e38, data_02086e20, data_02086cd0, data_02086e08, data_02086df0, data_02086cb8,
-        data_02086dd8, data_02086dc0, data_02086c20, data_02086da0, data_02086d60, data_02086d88,
-        data_02086cf8, data_02086d68, data_02086c78, data_02086d40, data_02086d38, data_02086d20,
-        data_02086c50, data_02086d08, data_02086cf0, data_02086c38, data_02086cd8, data_02086cc0,
-        data_02086cb0, data_02086ca8, data_02086ca0};
+        sCamOp_SetLookAtFromRecord, sCamOp_SetPosFromRecord, sCamOp_SetLookAtAndPosFromRecord, sCamOp_SetFovFromRecord, sCamOp_ApproachFov, sCamOp_ExpandViewport,
+        sCamOp_FollowPaths, sCamOp_ClampLookAtAboveScriptPlayer, sCamOp_SetLookAtBehindScriptPlayer, sCamOp_ApproachHeightsAboveDemoActor, sCamOp_SetLookAtAboveDemoActor, sCamOp_AddDemoActorHeightToPos,
+        sCamOp_FollowPathsAboveDemoActor, sCamOp_SetScriptParam, sCamOp_ApproachScriptParam, sCamOp_ApproachLookAt, sCamOp_ApproachPos, sCamOp_CutsceneDanceFlyAwayStart,
+        sCamOp_ApproachLookAtFromPlayer, sCamOp_FocusInFrontOfMario, sCamOp_ApproachOrbit, sCamOp_CutscenePanCvar9, sCamOp_RotateAndMoveVec3f, sCamOp_ApproachFovAngle,
+        sCamOp_CutsceneDanceShakeFov, sCamOp_CutsceneDanceCloseupStart, sCamOp_CutsceneDanceCloseupFlyAbove, sCamOp_CutsceneKeyDanceJumpCvar, sCamOp_CutsceneGrandStarStart, sCamOp_CutsceneGrandStarFrontOfMario,
+        sCamOp_CutsceneGrandStarFocusMario, sCamOp_CutsceneGrandStarMarioJump, sCamOp_CutsceneGrandStarAccelCvar2, sCamOp_CutsceneGrandStarApproachMario, sCamOp_CutsceneGrandStarMoveCvar2, sCamOp_CutsceneGrandStarFlyStart,
+        sCamOp_CutsceneGrandStarFlyMoveToMario, sCamOp_CutsceneGrandStarFlyMarioOffscreen, sCamOp_CutsceneGrandStarFlyAppCvars};
     return (((CamPmfHost *)cam)->*sScriptOps[command[6]])(command + 7, first, last);
 }
 
@@ -3737,7 +3738,7 @@ int CutsceneGrandStarFlyStart(dCamera_c *cam) {
 
 /* Script op, Super Mario 64's cutscene_grand_star_fly_move_to_mario: step
    savedLookAt toward data_02086ed8 and ease savedPos's y to 0 and its z to
-   -0xc8000. Its member-function constant is data_02086cb0. */
+   -0xc8000. Its member-function constant is sCamOp_CutsceneGrandStarFlyMoveToMario. */
 int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
     Vector3 offset = data_02086ed8;
 
@@ -3749,7 +3750,7 @@ int CutsceneGrandStarFlyMoveToMario(dCamera_c *cam) {
 
 /* Script op, Super Mario 64's cutscene_grand_star_fly_mario_offscreen: ramp
    mRampSpeed up to 0xf000 and ease savedLookAt and savedPos onto fixed targets,
-   paced by it. Its member-function constant is data_02086ca8. Defined last, so
+   paced by it. Its member-function constant is sCamOp_CutsceneGrandStarFlyMarioOffscreen. Defined last, so
    it lands at the run's low edge. */
 int CutsceneGrandStarFlyMarioOffscreen(dCamera_c *cam) {
     ApproachLinear(cam->mRampSpeed, 0xf000, 0x199);
@@ -3766,30 +3767,30 @@ int CutsceneGrandStarFlyMarioOffscreen(dCamera_c *cam) {
    mwcc emits __sinit_d_camera.cpp from these, which was the handwritten
    __sinit_02073a24. */
 
-extern CamPmf data_02086d28, data_02086c28, data_02086da8, data_02086c30, data_02086c48,
-    data_02086c40, data_02086c98, data_02086c58, data_02086c68, data_02086bf8, data_02086d58,
-    data_02086d48, data_02086c70, data_02086bf0, data_02086db8, data_02086d30, data_02086c10,
-    data_02086d90, data_02086be8, data_02086be0, data_02086d10, data_02086c00, data_02086c08,
-    data_02086bc8, data_02086c18, data_02086db0, data_02086bd0, data_02086e40, data_02086ce0,
-    data_02086e28, data_02086e18, data_02086e10, data_02086e00, data_02086df8, data_02086de8,
-    data_02086de0, data_02086dd0, data_02086dc8;
+extern CamPmf sCameraDefaultStateInit, sCameraDefaultStateMain, sCameraWaterSurfaceStateInit, sCameraWaterSurfaceStateMain, sCameraUnderwaterStateInit,
+    sCameraUnderwaterStateMain, sCameraFlyStateInit, sCameraFlyStateMain, sCameraCarriedStateInit, sCameraCarriedStateMain, sCameraSpinStateInit,
+    sCameraSpinStateMain, sCameraFloatStateInit, sCameraFloatStateMain, sCameraClimbStateInit, sCameraClimbStateMain, sCameraSlideStateInit,
+    sCameraSlideStateMain, sCameraCameraZoomStateInit, sCameraCameraZoomStateMain, sCameraNoControlStateInit, sCameraNoControlStateMain, sCameraEnterCannonStateInit,
+    sCameraEnterCannonStateMain, sCameraInsideCannonStateInit, sCameraInsideCannonStateMain, sCameraLookTargetStateInit, sCameraLookTargetStateMain, sCameraBehindPlayerStateInit,
+    sCameraBehindPlayerStateMain, sCameraLookAtExitStateInit, sCameraLookAtExitStateMain, sCameraTalkStateInit, sCameraTalkStateMain, sCameraFocusPlayerStateInit,
+    sCameraFocusPlayerStateMain, sCameraGrabBowserTailStateInit, sCameraGrabBowserTailStateMain;
 
-dCamera_c::State sCameraDefaultState = {data_02086d28, data_02086c28};
-dCamera_c::State sCameraWaterSurfaceState = {data_02086da8, data_02086c30};
-dCamera_c::State sCameraUnderwaterState = {data_02086c48, data_02086c40};
-dCamera_c::State sCameraFlyState = {data_02086c98, data_02086c58};
-dCamera_c::State sCameraCarriedState = {data_02086c68, data_02086bf8};
-dCamera_c::State sCameraSpinState = {data_02086d58, data_02086d48};
-dCamera_c::State sCameraFloatState = {data_02086c70, data_02086bf0};
-dCamera_c::State sCameraClimbState = {data_02086db8, data_02086d30};
-dCamera_c::State sCameraSlideState = {data_02086c10, data_02086d90};
-dCamera_c::State sCameraCameraZoomState = {data_02086be8, data_02086be0};
-dCamera_c::State sCameraNoControlState = {data_02086d10, data_02086c00};
-dCamera_c::State sCameraEnterCannonState = {data_02086c08, data_02086bc8};
-dCamera_c::State sCameraInsideCannonState = {data_02086c18, data_02086db0};
-dCamera_c::State sCameraLookTargetState = {data_02086bd0, data_02086e40};
-dCamera_c::State sCameraBehindPlayerState = {data_02086ce0, data_02086e28};
-dCamera_c::State sCameraLookAtExitState = {data_02086e18, data_02086e10};
-dCamera_c::State sCameraTalkState = {data_02086e00, data_02086df8};
-dCamera_c::State sCameraFocusPlayerState = {data_02086de8, data_02086de0};
-dCamera_c::State sCameraGrabBowserTailState = {data_02086dd0, data_02086dc8};
+dCamera_c::State sCameraDefaultState = {sCameraDefaultStateInit, sCameraDefaultStateMain};
+dCamera_c::State sCameraWaterSurfaceState = {sCameraWaterSurfaceStateInit, sCameraWaterSurfaceStateMain};
+dCamera_c::State sCameraUnderwaterState = {sCameraUnderwaterStateInit, sCameraUnderwaterStateMain};
+dCamera_c::State sCameraFlyState = {sCameraFlyStateInit, sCameraFlyStateMain};
+dCamera_c::State sCameraCarriedState = {sCameraCarriedStateInit, sCameraCarriedStateMain};
+dCamera_c::State sCameraSpinState = {sCameraSpinStateInit, sCameraSpinStateMain};
+dCamera_c::State sCameraFloatState = {sCameraFloatStateInit, sCameraFloatStateMain};
+dCamera_c::State sCameraClimbState = {sCameraClimbStateInit, sCameraClimbStateMain};
+dCamera_c::State sCameraSlideState = {sCameraSlideStateInit, sCameraSlideStateMain};
+dCamera_c::State sCameraCameraZoomState = {sCameraCameraZoomStateInit, sCameraCameraZoomStateMain};
+dCamera_c::State sCameraNoControlState = {sCameraNoControlStateInit, sCameraNoControlStateMain};
+dCamera_c::State sCameraEnterCannonState = {sCameraEnterCannonStateInit, sCameraEnterCannonStateMain};
+dCamera_c::State sCameraInsideCannonState = {sCameraInsideCannonStateInit, sCameraInsideCannonStateMain};
+dCamera_c::State sCameraLookTargetState = {sCameraLookTargetStateInit, sCameraLookTargetStateMain};
+dCamera_c::State sCameraBehindPlayerState = {sCameraBehindPlayerStateInit, sCameraBehindPlayerStateMain};
+dCamera_c::State sCameraLookAtExitState = {sCameraLookAtExitStateInit, sCameraLookAtExitStateMain};
+dCamera_c::State sCameraTalkState = {sCameraTalkStateInit, sCameraTalkStateMain};
+dCamera_c::State sCameraFocusPlayerState = {sCameraFocusPlayerStateInit, sCameraFocusPlayerStateMain};
+dCamera_c::State sCameraGrabBowserTailState = {sCameraGrabBowserTailStateInit, sCameraGrabBowserTailStateMain};

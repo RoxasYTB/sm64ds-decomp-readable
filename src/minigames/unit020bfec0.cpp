@@ -130,7 +130,7 @@ VecFx32 data_ov006_0213ace0[3] = {
     {0xc000, 0, -0x11000},
     {0x27000, 0, -0x11000},
 };
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 extern dClipper gClipper;
 extern dFdBrightness_c *gSceneFader;
 /* The presenter's BTA images: each name starts a file the face plays. */
@@ -339,10 +339,10 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mAxis.y = sAxis.y;
     mAxis.z = sAxis.z;
     Vec3_RotateX(&mAxis, RandomIntInternal(&gActorRng.value));
-    mRot[0] = data_02092768.x;
-    mRot[1] = data_02092768.y;
-    mRot[2] = data_02092768.z;
-    mRot[3] = data_02092768.w;
+    mRot[0] = gIdentityQuaternion.x;
+    mRot[1] = gIdentityQuaternion.y;
+    mRot[2] = gIdentityQuaternion.z;
+    mRot[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mRot, &sAxis, &mAxis);
     mActive = 1;
 }
@@ -380,7 +380,7 @@ void FallingPetal::Update() {
     dir.z = flow.z;
     if (NormalizeVec3IfNonZero(&dir) == 0)
         return;
-    Quaternion turn = data_02092768;
+    Quaternion turn = gIdentityQuaternion;
     Quaternion_FromVector3(&target, &mAxis, &dir);
     Quaternion_SLerp((int *)&turn, (int *)&target, 0x200, (int *)&turn);
     Quaternion_Normalize((int *)&turn);

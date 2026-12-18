@@ -1,8 +1,7 @@
 //cpp
-/* arm9/cstd3 -- cstd::__assert plus the two card-wait register helpers at
- *. The run is bounded by ISDi_WriteToDebugRing ending
- * at 0x0206ccd8 below and an undelinked ROM gap starting
- * above; written in descending address order so reverse-source emission
+/* arm9/cstd3 -- cstd::__assert plus the two card-wait register helpers.
+ * The run is bounded by ISDi_WriteToDebugRing ending just below it and
+ * an undelinked ROM gap starting just above it; written in descending address order so reverse-source emission
  * lands the ROM-ascending run.
  *
  * leftovers:

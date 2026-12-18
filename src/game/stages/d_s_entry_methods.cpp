@@ -214,7 +214,7 @@ extern "C" void OamAnimation_Update(OamAnimation *anim);
 void DisplayPlayerNameVS(int a, int b, int c);
 void PrepareVsMode(void);
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode);
-extern u8 data_02092778;
+extern u8 gSessionActive;
 
 extern dScEntry_c::StepSet data_ov075_0211d7e0;
 extern dScEntry_c::StepSet data_ov075_0211d810;
@@ -500,7 +500,7 @@ void dScEntry_c::StartMatch() {
     u8 course = gEntrySelectedCharacter;
     LoadLevelNoReturn(data_ov075_0211c6ec[course], 0, 2, 0);
     Sound::StopLoadedMusic_Layer1(60);
-    data_02092778 = 1;
+    gSessionActive = 1;
 }
 
 /* ArePlayersReady's twin for the rematch handshake (coined name): every
@@ -891,7 +891,7 @@ void dScEntry_c::UpdateQuit() {
         return;
     dScene_c::StartSceneFade(1, 0, 0);
     Sound::StopLoadedMusic_Layer1(60);
-    data_02092778 = 1;
+    gSessionActive = 1;
 }
 
 void dScEntry_c::EnterQuit() {
@@ -990,7 +990,7 @@ void dScEntry_c::UpdateRematchSync() {
         mDisconnectHideMask = 0;
         mRenderStep = 0;
         dScene_c::StartSceneFade(6, 2, 0);
-        data_02092778 = 1;
+        gSessionActive = 1;
         return;
     }
     if (Link_IsHost() == 0)
@@ -2094,7 +2094,7 @@ s32 dScEntry_c::InitResources() {
     }
 
     gFrameStep = 2;
-    data_02092778 = 0;
+    gSessionActive = 0;
     return 1;
 }
 

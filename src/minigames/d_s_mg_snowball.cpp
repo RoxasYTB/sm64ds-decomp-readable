@@ -112,7 +112,7 @@ extern void SetBg2Offset(int, int);
 extern void SetBg3Offset(int, int);
 extern void SetSubBg2Offset(int, int);
 extern void SetSubBg3Offset(int, int);
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 void Mg_DrawNumberRotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 s32 GetGameLanguage(void);
@@ -1242,10 +1242,10 @@ void dScMgSnowball_c::ResetScene() {
     mSpinAxis = sUnitY;
     Vec3_NormalizeTo(&axis, &mSpinAxis);
 
-    mSpinQuat[0] = data_02092768.x;
-    mSpinQuat[1] = data_02092768.y;
-    mSpinQuat[2] = data_02092768.z;
-    mSpinQuat[3] = data_02092768.w;
+    mSpinQuat[0] = gIdentityQuaternion.x;
+    mSpinQuat[1] = gIdentityQuaternion.y;
+    mSpinQuat[2] = gIdentityQuaternion.z;
+    mSpinQuat[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mSpinQuat, &sUnitY, &mSpinAxis);
     Quaternion_Normalize(mSpinQuat);
 

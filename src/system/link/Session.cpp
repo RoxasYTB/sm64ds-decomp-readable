@@ -32,11 +32,11 @@ extern void Link_SetMode(int v);
 extern u8 gSoftResetDisabled;
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
-extern void *data_020927b0[];
+extern void *sConnectionErrorChars[];
 extern void *data_020927c4[];
 extern void *data_020927d8[];
-extern u8 data_0209440c;
-extern u8 data_02092778;
+extern u8 sConnectionErrorPalette;
+extern u8 gSessionActive;
 extern int data_0209277c;
 extern u8 gLinkStarted;
 extern u8 gSoundInitialized;
@@ -358,7 +358,7 @@ void ShowConnectionErrorScreen(void);
 
 /* End the VS session on an error: session state gSessionState becomes 6,
    which dScEntry_c::HandlePlayerDisconnect reads as a connection error. If
-   a session was running (data_02092778, which d_s_entry_methods.cpp sets),
+   a session was running (gSessionActive, which d_s_entry_methods.cpp sets),
    drop to local link mode (Link_SetMode(0)), put the BG1 picture up on
    both screens (ShowConnectionErrorScreen), and with the link started (gLinkStarted)
    and gSoundInitialized set, play sound 0x123 and stop the loaded music.
@@ -368,7 +368,7 @@ void ShowConnectionErrorScreen(void);
    setting their disconnect bits in gSessionDisconnectBits. */
 extern "C" void Session_EndOnError(void) {
     gSessionState = 6;
-    if (data_02092778 == 0)
+    if (gSessionActive == 0)
         return;
     Link_SetMode(0);
     ShowConnectionErrorScreen();
@@ -422,11 +422,11 @@ void ShowConnectionErrorScreen(void) {
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
     G2S_BG1Mosaic(0);
 
-    DecompressLZ16(data_020927b0[GetLanguageIndexVS()], G2_GetBG1CharPtr());
-    DecompressLZ16(data_020927b0[GetLanguageIndexVS()], G2S_GetBG1CharPtr());
+    DecompressLZ16(sConnectionErrorChars[GetLanguageIndexVS()], G2_GetBG1CharPtr());
+    DecompressLZ16(sConnectionErrorChars[GetLanguageIndexVS()], G2S_GetBG1CharPtr());
 
-    GX_LoadBGPltt(&data_0209440c, 0, 0x40);
-    GXS_LoadBGPltt(&data_0209440c, 0, 0x40);
+    GX_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
+    GXS_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
 
     if (gSessionDisconnectBits & 0x30) {
         p = data_020927d8[GetLanguageIndexVS()];

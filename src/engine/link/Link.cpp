@@ -151,7 +151,7 @@ char sForceWakeupCardMessage[72] =
 char sWfsRomArchiveName[] = "rom";
 u8 gLinkInitialized;
 u8 gChannelMeasureCandidateCount;
-u8 data_020a0ef8;
+u8 gProfileExchangeCountdown;
 u8 data_020a0efc;
 u8 gOwnerLanguage;
 u8 gLinkMode;
@@ -207,7 +207,7 @@ MBGameRegistry gLinkGameRegistry;
    the local record and unpacked the same way into gPlayerInputRecords below: +0x0
    flags, +0x2 frame, +0x6 keys, +0x8/+0x9/+0xa touch x/y/touch (one byte
    each), +0xb inputYaw, +0xd gLinkPostedPlayerCount, +0xe gOwnerLanguage, +0xf the
-   0x11 bytes at the record's 0x12. While data_020a0ef8 counts down it
+   0x11 bytes at the record's 0x12. While gProfileExchangeCountdown counts down it
    carries instead a chunk index at +0x2 and one of the 0x16-byte chunks at
    gPlayerProfiles at +0x3. */
 u8 gLinkSendPacket[0x20] __attribute__((aligned(32)));
@@ -228,13 +228,13 @@ MBUserInfo gPlayerProfiles[4];
 MBUserInfo gDownloadPlayProfiles[4];
 PlayerInputRecord gLocalInputRecord;
 PlayerInputRecord gPlayerInputRecords[4];
-char data_020a11e4[0x498];
+char gWfsTaskBlock[0x498];
 
-/* data_020a15e4 is the OSThread constructed at +0x400 in this task block. */
-extern OSThread data_020a15e4;
+/* gWfsTaskThread is the OSThread constructed at +0x400 in this task block. */
+extern OSThread gWfsTaskThread;
 
-WMStatus data_020a1680 __attribute__((aligned(32)));
-WFSWork data_020a1fc0 __attribute__((aligned(32)));
+WMStatus gWmStatus __attribute__((aligned(32)));
+WFSWork gWfsWork __attribute__((aligned(32)));
 extern char data_020a2400[];
 extern char data_020a2404[];
 extern u8 data_020a2408[];
@@ -419,7 +419,7 @@ int WFSi_WriteRomCallback(FSArchive *p_arc, const void *src, u32 pos, u32 size) 
 int WFSi_RomArchiveProc(FSFile *self, int sel) {
     switch (sel) {
     case 0:
-        if (data_020a1fc0.state != 2)
+        if (gWfsWork.state != 2)
             return 5;
         if (self->arg.readfile.len == 0)
             return 0;
@@ -465,7 +465,7 @@ void WFSi_LoadTables(void) {
 
     fp = WFSi_Alloc(sl);
 
-    if (data_020a1fc0.is_parent != 0) {
+    if (gWfsWork.is_parent != 0) {
         FSArchive *sb;
         char *buf;
         int roundedSize;
@@ -515,8 +515,8 @@ void WFSi_LoadTables(void) {
         DC_WaitWriteBufferEmpty();
     }
 
-    data_020a1fc0.table = fp;
-    data_020a1fc0.table_size = sl;
+    gWfsWork.table = fp;
+    gWfsWork.table_size = sl;
 }
 
 /* Child: mount the file-share table block (WFSi_LoadTables's layout: a
@@ -555,7 +555,7 @@ int WFSi_ReplaceRomArchive(int *r6) {
 }
 
 void WFSi_NotifyBusy(void) {
-    OS_WakeupThreadDirect(&data_020a15e4);
+    OS_WakeupThreadDirect(&gWfsTaskThread);
 }
 
 /* The parent's loader thread: while the share is up (state), take each node
@@ -570,7 +570,7 @@ void WFSi_TaskThread(void) {
     int i;
     WFSiFileList *node;
     FSArchive *arc = FS_FindArchive(sWfsRomArchiveName, 3);
-    WFSWork *work = &data_020a1fc0;
+    WFSWork *work = &gWfsWork;
     char *base = data_020a2400;
 
     while (1) {
@@ -620,7 +620,7 @@ void WFSi_TaskThread(void) {
    OS_CreateThread takes (thread, entry, argument, stack top, stack size,
    priority 15 here), and OS_WakeupThreadDirect then wakes the thread. */
 void WFSi_CreateTaskThread(void) {
-    WFSiTask *blk = (WFSiTask *)data_020a11e4;
+    WFSiTask *blk = (WFSiTask *)gWfsTaskBlock;
     blk->threadQueue = 0;
     OS_CreateThread(&blk->thread, (void (*)(void *))WFSi_TaskThread, blk,
                     blk->stack + sizeof(blk->stack), sizeof(blk->stack), 0xf);
@@ -632,7 +632,7 @@ void WFSi_CreateTaskThread(void) {
  * then join it (OS_JoinThread sleeps on its join queue). WFS_End calls
  * this at shutdown. */
 void WFSi_EndTaskThread(void) {
-    WFSiTask *blk = (WFSiTask *)data_020a11e4;
+    WFSiTask *blk = (WFSiTask *)gWfsTaskBlock;
     if (OS_IsThreadTerminated(&blk->thread))
         return;
     do {
@@ -646,7 +646,7 @@ void WFSi_EndTaskThread(void) {
  * running as the parent, clear msg_busy, which WFSi_SendAck set after
  * its send, and let it send the next reply. */
 void WFSi_OnSendMessageDone(void *arg) {
-    WFSWork *g = &data_020a1fc0;
+    WFSWork *g = &gWfsWork;
     if (g->state == 0)
         return;
     if (g->is_parent == 0)
@@ -663,7 +663,7 @@ void WFSi_SendAck(void) {
     WFSiMessage resizeMsg;
     WFSiMessage replyMsg;
 
-    if (data_020a1fc0.is_parent == 0) {
+    if (gWfsWork.is_parent == 0) {
         return;
     }
     if (area->msg_busy != 0) {
@@ -677,11 +677,11 @@ void WFSi_SendAck(void) {
 
     if (area->is_changing != 0 && area->busy_count == 0) {
         int newSize = area->new_packet_size;
-        int childSize = data_020a1fc0.child_packet_size;
+        int childSize = gWfsWork.child_packet_size;
         int children;
 
         area->is_changing = 0;
-        data_020a1fc0.parent_packet_size = newSize;
+        gWfsWork.parent_packet_size = newSize;
         WBT_SetPacketSize(newSize, childSize);
 
         children = area->deny_bitmap;
@@ -691,8 +691,8 @@ void WFSi_SendAck(void) {
         resizeMsg.type = 1;
         resizeMsg.flag = 0;
         resizeMsg.arg = 0;
-        resizeMsg.pck_h = (u8)(data_020a1fc0.parent_packet_size >> 8);
-        resizeMsg.pck_l = (u8)data_020a1fc0.parent_packet_size;
+        resizeMsg.pck_h = (u8)(gWfsWork.parent_packet_size >> 8);
+        resizeMsg.pck_l = (u8)gWfsWork.parent_packet_size;
         WBT_PutUserData(children, &resizeMsg, WBT_SIZE_USER_DATA, WFSi_OnSendMessageDone);
         area->msg_busy = 1;
         area->deny_bitmap = 0;
@@ -758,7 +758,7 @@ void WFSi_SendAck(void) {
 
         kind = first->type;
         fileId = first->arg;
-        packetSize = data_020a1fc0.parent_packet_size;
+        packetSize = gWfsWork.parent_packet_size;
         replyMsg.type = kind;
         replyMsg.flag = 1;
         replyMsg.arg = fileId;
@@ -781,7 +781,7 @@ void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int) {
     OSIntrMode saved = OS_DisableInterrupts();
     int mask;
 
-    if (data_020a1fc0.state != 0) {
+    if (gWfsWork.state != 0) {
         int bit;
         int *q = &((WFSParentContext *)r7)->ack_bitmap;
         mask = node->req_bitmap;
@@ -937,13 +937,13 @@ void WFSi_ReadRequest(FSFile *file) {
     int packetSize;
     int len;
     int pos;
-    WFSi_ReallocBitmap(&data_020a1fc0.context.child, file->arg.readfile.len);
-    data_020a1fc0.target_file = file;
+    WFSi_ReallocBitmap(&gWfsWork.context.child, file->arg.readfile.len);
+    gWfsWork.target_file = file;
     len = file->arg.readfile.len;
     pos = file->prop.file.pos;
     m.kind = 0;
     m.length = len;
-    packetSize = data_020a1fc0.parent_packet_size;
+    packetSize = gWfsWork.parent_packet_size;
     m.offset = pos;
     m.packetSizeHigh = (packetSize >> 8) & 0xff;
     m.packetSizeLow = (u8)packetSize;
@@ -955,7 +955,7 @@ void WFSi_ReadRequest(FSFile *file) {
  * that side's packet size as the limit, then WM_SetMPDataToPort sends it to AIDs
  * 0xffff with WFSi_OnSetMPDataDone as the callback. */
 void WFSi_SetMPData(void) {
-    WFSWork *work = &data_020a1fc0;
+    WFSWork *work = &gWfsWork;
     int f0 = work->is_parent;
     u16 a;
     u16 r;
@@ -975,14 +975,14 @@ void WFSi_SetMPData(void) {
                                               work->port, WM_PRIORITY_LOW) == WM_ERRCODE_OPERATING;
     }
     /* re-read through the symbol: `work->is_running` changes the .text bytes */
-    work->send_idle = data_020a1fc0.is_running == 0;
+    work->send_idle = gWfsWork.is_running == 0;
 }
 
 /* The send callback WFSi_SetMPData hands the port send: unless the file
    share is shut down (state 0), raise send_idle, run WFSi_SendAck
    and send the next packet (WFSi_SetMPData). */
 void WFSi_OnSetMPDataDone(void *arg) {
-    WFSWork *g = &data_020a1fc0;
+    WFSWork *g = &gWfsWork;
     if (g->state == 0)
         return;
     g->send_idle = 1;
@@ -1121,7 +1121,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
             u32 unk18v = m->w1;
             int val = (m->f4 << 8) | m->b8;
 
-            if (area->is_changing != 0 || val != data_020a1fc0.parent_packet_size) {
+            if (area->is_changing != 0 || val != gWfsWork.parent_packet_size) {
                 area->is_changing = 1;
                 area->deny_bitmap |= (1 << sb);
                 area->busy_bitmap |= (1 << sb);
@@ -1271,7 +1271,7 @@ void WFSi_ReallocBitmap(WFSChildContext *child, int n) {
     child->max_file_size = n;
     WFSi_Free(child->recv_pkt_bmp_buf);
     {
-        u32 payload = data_020a1fc0.parent_packet_size - 0xe;  /* bytes per packet */
+        u32 payload = gWfsWork.parent_packet_size - 0xe;  /* bytes per packet */
         size = (child->max_file_size + payload - 1) / payload; /* packets */
     }
     size = ((size + 0x1f) >> 2) << 4; /* packets, then the work's size in bytes */
@@ -1286,26 +1286,26 @@ void WFSi_ReallocBitmap(WFSChildContext *child, int n) {
 void WFSi_OnChildSystemCallback(void *arg) {
     WBTCommand *cmd = (WBTCommand *)arg;
     int aid = WBT_AidbitmapToAid(cmd->peer_bmp);
-    WFSChildContext *child = &data_020a1fc0.context.child;
+    WFSChildContext *child = &gWfsWork.context.child;
     switch (cmd->command) {
     case 2:
         if (cmd->target_bmp != 0) {
             return;
         }
-        data_020a1fc0.parent_packet_size = cmd->u.sync.peer_packet_size + 0xe;
-        data_020a1fc0.child_packet_size = cmd->u.sync.my_packet_size + 0xe;
-        if (data_020a1fc0.state != 2) {
+        gWfsWork.parent_packet_size = cmd->u.sync.peer_packet_size + 0xe;
+        gWfsWork.child_packet_size = cmd->u.sync.my_packet_size + 0xe;
+        if (gWfsWork.state != 2) {
             WBT_GetBlockInfo(1, 0, child->block_info_table, WFSi_OnChildSystemCallback);
             return;
         }
-        if (data_020a1fc0.target_file != 0) {
-            WFSi_ReadRequest(data_020a1fc0.target_file);
+        if (gWfsWork.target_file != 0) {
+            WFSi_ReadRequest(gWfsWork.target_file);
         }
         return;
 
     case 6:
-        child->recv_buf_table[aid] = data_020a1fc0.table;
-        WBT_GetBlock(1, 0x20000, child->recv_buf_table, data_020a1fc0.table_size,
+        child->recv_buf_table[aid] = gWfsWork.table;
+        WBT_GetBlock(1, 0x20000, child->recv_buf_table, gWfsWork.table_size,
                      child->recv_buf_packet_bmp_table, WFSi_OnChildSystemCallback);
         return;
 
@@ -1313,12 +1313,12 @@ void WFSi_OnChildSystemCallback(void *arg) {
         if (cmd->target_bmp != 0) {
             return;
         }
-        if (data_020a1fc0.state != 2) {
-            DC_FlushRange(data_020a1fc0.table, data_020a1fc0.table_size);
-            WFSi_ReplaceRomArchive((int *)data_020a1fc0.table);
-            data_020a1fc0.state = 2;
-            if (data_020a1fc0.state_func != 0) {
-                data_020a1fc0.state_func(0);
+        if (gWfsWork.state != 2) {
+            DC_FlushRange(gWfsWork.table, gWfsWork.table_size);
+            WFSi_ReplaceRomArchive((int *)gWfsWork.table);
+            gWfsWork.state = 2;
+            if (gWfsWork.state_func != 0) {
+                gWfsWork.state_func(0);
             }
             return;
         }
@@ -1328,7 +1328,7 @@ void WFSi_OnChildSystemCallback(void *arg) {
             int packetSize;
             msg.type = 2;
             msg.flag = 1;
-            packetSize = data_020a1fc0.parent_packet_size;
+            packetSize = gWfsWork.parent_packet_size;
             msg.arg = region;
             msg.pck_h = (u8)(packetSize >> 8);
             msg.pck_l = (u8)packetSize;
@@ -1349,16 +1349,16 @@ void WFSi_OnChildSystemCallback(void *arg) {
                 return;
             }
             child->block_id = m->arg;
-            child->recv_buf_table[aid] = data_020a1fc0.target_file->arg.readfile.dst;
+            child->recv_buf_table[aid] = gWfsWork.target_file->arg.readfile.dst;
             WBT_GetBlock(1, child->block_id, child->recv_buf_table,
-                         data_020a1fc0.target_file->arg.readfile.len,
+                         gWfsWork.target_file->arg.readfile.len,
                          child->recv_buf_packet_bmp_table, WFSi_OnChildSystemCallback);
             return;
 
         case 3: {
-            FSFile *p = data_020a1fc0.target_file;
+            FSFile *p = gWfsWork.target_file;
             FSArchive *arc = p->arc;
-            data_020a1fc0.target_file = 0;
+            gWfsWork.target_file = 0;
             p->prop.file.pos += p->arg.readfile.len;
             FS_NotifyArchiveAsyncEnd(arc, FS_RESULT_SUCCESS);
             return;
@@ -1377,7 +1377,7 @@ static inline void FlushFileShareArea(char *base, unsigned int size) {
 /* The other callees are C. */
 void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                    void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg) {
-    WFSWork *G = &data_020a1fc0;
+    WFSWork *G = &gWfsWork;
     OSIntrMode state = OS_DisableInterrupts();
     if (gWfsInitialized != 0) {
         OS_RestoreInterrupts(state);
@@ -1456,10 +1456,10 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 nd = area->free_list;
                 area->free_list = nd->next;
                 MI_CpuClear8(nd, FILE_SHARE_NODE_SIZE);
-                /* table_size is read through data_020a1fc0, not G, here and in the
+                /* table_size is read through gWfsWork, not G, here and in the
                    child branch: the G-> spelling comes out 8 bytes short */
                 WBT_RegisterBlock(&nd->info, 0x20000, gWbtBlockUserData, G->table,
-                                  data_020a1fc0.table_size, 0);
+                                  gWfsWork.table_size, 0);
                 nd->next = area->alive_list;
                 area->alive_list = nd;
                 nd->ref = 1;
@@ -1486,7 +1486,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
             WFSi_ReallocBitmap(arr, -1);
             G->parent_packet_size = 0;
             WFSi_LoadTables();
-            WFSi_ReallocBitmap(arr, data_020a1fc0.table_size);
+            WFSi_ReallocBitmap(arr, gWfsWork.table_size);
             FlushFileShareArea(base, sizeof(WFSChildContext));
             DC_WaitWriteBufferEmpty();
             WBT_InitChild(WFSi_OnChildSystemCallback);
@@ -1498,20 +1498,20 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
 void WFS_Start(void) {
     int old;
     data_020a0f38 = 1;
-    old = data_020a1fc0.is_parent;
-    data_020a1fc0.send_idle = 1;
+    old = gWfsWork.is_parent;
+    gWfsWork.send_idle = 1;
     if (old == 0) {
         /* WM_ReadStatus copies the WM status block into the child area's
            status (6 on a NULL buffer, then a cache-invalidated copy); its
            aid goes to WBT_SetOwnAid. */
-        WFSChildContext *child = &data_020a1fc0.context.child;
+        WFSChildContext *child = &gWfsWork.context.child;
         WM_ReadStatus(&child->status);
         WBT_SetOwnAid(child->status.aid);
         WBT_RequestSync(1, WFSi_OnChildSystemCallback);
     } else {
         void (*fn)(int);
-        data_020a1fc0.state = 2;
-        fn = data_020a1fc0.state_func;
+        gWfsWork.state = 2;
+        fn = gWfsWork.state_func;
         if (fn != 0) {
             fn(0);
         }
@@ -1524,11 +1524,11 @@ void WFS_Start(void) {
 
 /* Shut the file share down: free the card tables (table), and as a child
  * cancel the read in flight and free the receive work (recv_pkt_bmp_buf). The
- * is_parent read goes through data_020a1fc0, not work, as WFSi_Free's
+ * is_parent read goes through gWfsWork, not work, as WFSi_Free's
  * allocator reads do: the ROM reloads the block's address for it (through
  * work the function comes out shorter). */
 void WFS_End(void) {
-    WFSWork *work = &data_020a1fc0;
+    WFSWork *work = &gWfsWork;
     OSIntrMode saved0 = OS_DisableInterrupts();
 
     if (gWfsInitialized != 0) {
@@ -1542,7 +1542,7 @@ void WFS_End(void) {
 
         work->state = 0;
 
-        if (data_020a1fc0.is_parent == 0) {
+        if (gWfsWork.is_parent == 0) {
             FSFile *p = work->target_file;
             WFSChildContext *child = &work->context.child;
             if (p != 0) {
@@ -1565,12 +1565,12 @@ void WFS_End(void) {
 /* The file share's state: 2 once it is ready.
    Link_Init waits for that before the download-play handshakes. */
 int WFS_GetStatus(void) {
-    return data_020a1fc0.state;
+    return gWfsWork.state;
 }
 
 /* The parent's connected children, by AID bit (bit 0 is the parent). */
 int WFS_GetCurrentBitmap(void) {
-    return data_020a1fc0.context.parent.all_bitmap;
+    return gWfsWork.context.parent.all_bitmap;
 }
 
 /* Set the children the parent answers as one group (sync_bitmap), leaving
@@ -1578,7 +1578,7 @@ int WFS_GetCurrentBitmap(void) {
    when there are more than two players (gLinkPresentPlayerCount). */
 void WFS_EnableSync(u32 val) {
     OSIntrMode saved = OS_DisableInterrupts();
-    data_020a1fc0.context.parent.sync_bitmap = val & ~1u;
+    gWfsWork.context.parent.sync_bitmap = val & ~1u;
     OS_RestoreInterrupts(saved);
 }
 
@@ -2463,15 +2463,15 @@ void Link_StepWireless(void) {
     gLinkStatusFlags &= 0xF0FF;
     gLinkStatusFlags |= (gLinkChannel << 8) & 0xF00;
     while (!synced && timeout != 0) {
-        if (data_020a0ef8 != 0) {
+        if (gProfileExchangeCountdown != 0) {
             if (gLinkStatusFlags & 0x4000) {
-                data_020a0ef8--;
+                gProfileExchangeCountdown--;
             }
-            if (data_020a0ef8 != 0) {
-                if (data_020a0ef8 > 4) {
+            if (gProfileExchangeCountdown != 0) {
+                if (gProfileExchangeCountdown > 4) {
                     chunk = 3;
                 } else {
-                    chunk = data_020a0ef8 - 1;
+                    chunk = gProfileExchangeCountdown - 1;
                 }
                 gLocalInputRecord.flags |= 1;
                 MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, 2);
@@ -2481,7 +2481,7 @@ void Link_StepWireless(void) {
                 gLocalInputRecord.flags &= 0xFFFE;
             }
         }
-        if (data_020a0ef8 == 0) {
+        if (gProfileExchangeCountdown == 0) {
             MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, 2);
             MI_CpuCopy8(&gLocalInputRecord.frame, &gLinkSendPacket[0x2], 4);
             MI_CpuCopy8(&gLocalInputRecord.keys, &gLinkSendPacket[0x6], 2);
@@ -2595,7 +2595,7 @@ void Link_StepWireless(void) {
                         }
                         if (gPlayerInputRecords[gLinkLocalPlayerId].flags & 0x8000) {
                             if (gLinkLocalPlayerId == 0) {
-                                if (data_020a0ef8 == 0) {
+                                if (gProfileExchangeCountdown == 0) {
                                     peers = gLinkPresentPlayerCount;
                                     if (peers > 1) {
                                         allReady = 1;
@@ -2607,7 +2607,7 @@ void Link_StepWireless(void) {
                                             }
                                         }
                                         if ((allReady != 0) && (peers > 1)) {
-                                            data_020a0ef8 = 5;
+                                            gProfileExchangeCountdown = 5;
                                             for (slot = 1, mac = &gPlayerMacAddresses[1],
                                                 user = &gPlayerProfiles[1];
                                                  slot < 4; mac++, user++, slot++) {
@@ -2882,7 +2882,7 @@ void Link_StepDownloadPlayParent(void) {
             profile++;
         } while (i2 < 4);
 
-        WM_ReadStatus(&data_020a1680);
+        WM_ReadStatus(&gWmStatus);
 
         pIdx = data_020a0f9d;
         childProfile = &gDownloadPlayProfiles[1];
@@ -2891,7 +2891,7 @@ void Link_StepDownloadPlayParent(void) {
         oneVal = idx;
         do {
             found = MB_CommGetChildUser(idx);
-            if (found != 0 && ((data_020a1680.child_bitmap >> idx) & 1)) {
+            if (found != 0 && ((gWmStatus.child_bitmap >> idx) & 1)) {
                 if (idx < 4) {
                     if (MB_CommGetParentState(idx) == MB_COMM_PSTATE_REQUESTED) {
                         MB_CommResponseRequest(idx, sel1);

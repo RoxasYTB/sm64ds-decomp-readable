@@ -188,7 +188,7 @@ int sTrmpLinePushWeakPitchMid = 0x118;
 int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
 extern Vector3 gZeroVector3;
 extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 extern int gGlobalTimer;
 
 void TrmpItem::GrowScale() {
@@ -736,10 +736,10 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
     mPrevSide.x = mSide.x;
     mPrevSide.y = mSide.y;
     mPrevSide.z = mSide.z;
-    mRotation[0] = data_02092768.x;
-    mRotation[1] = data_02092768.y;
-    mRotation[2] = data_02092768.z;
-    mRotation[3] = data_02092768.w;
+    mRotation[0] = gIdentityQuaternion.x;
+    mRotation[1] = gIdentityQuaternion.y;
+    mRotation[2] = gIdentityQuaternion.z;
+    mRotation[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     mSizeIdx = itemType;
     mMotionKind = motion;

@@ -4,8 +4,7 @@
 #include "types.h"
 #include "dCc_c.h"
 
-/* A cylinder that carries its own position, vtable _ZTV8dCcPos_c
- *.
+/* A cylinder that carries its own position, vtable _ZTV8dCcPos_c.
  *
  * VTABLE, 4 slots, read out of the ROM:
  *

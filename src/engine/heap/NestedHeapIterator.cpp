@@ -17,8 +17,8 @@
  *   NNSi_FndFinalizeHeap -- unlinks a heap from that list.
  *
  * The two files are folded into one translation unit here. heapcommon.c's
- * root list is this TU's .bss: sRootListInitialized (4) then sRootList (12)
- *, which is the size order mwccarm emits. pret's
+ * root list is this TU's .bss: sRootListInitialized (4) then sRootList (12),
+ * which is the size order mwccarm emits. pret's
  * FindContainHeap, FindListContainHeap and SetFirstObject are static; here
  * they have external linkage, as the FS_Archive TU's static helpers do,
  * because dsd cannot record a local symbol in symbols.txt.

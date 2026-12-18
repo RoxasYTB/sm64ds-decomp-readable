@@ -950,7 +950,7 @@
       "evidence": "peer count byte; indexes the channel-measure table gChannelMeasureCandidates"
     },
     {
-      "symbol": "data_020a0ef8",
+      "symbol": "gProfileExchangeCountdown",
       "address": "0x020a0ef8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -1314,21 +1314,21 @@
       "evidence": "the four players' PlayerInputRecords, unpacked from the link frames"
     },
     {
-      "symbol": "data_020a11e4",
+      "symbol": "gWfsTaskBlock",
       "address": "0x020a11e4",
       "size": "0x498",
       "binding": "STB_GLOBAL",
-      "evidence": "backing storage for the file-share task: 0x400-byte stack, OSThread (data_020a15e4 at +0x400), thread queue"
+      "evidence": "backing storage for the file-share task: 0x400-byte stack, OSThread (gWfsTaskThread at +0x400), thread queue"
     },
     {
-      "symbol": "data_020a1680",
+      "symbol": "gWmStatus",
       "address": "0x020a1680",
       "size": "0x930",
       "binding": "STB_GLOBAL",
       "evidence": "the 32-byte-aligned WM_ReadStatus work area; data_020a1780 is an interior label at +0x100"
     },
     {
-      "symbol": "data_020a1fc0",
+      "symbol": "gWfsWork",
       "address": "0x020a1fc0",
       "size": "0x2b80",
       "binding": "STB_GLOBAL",

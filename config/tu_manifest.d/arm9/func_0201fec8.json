@@ -61,7 +61,7 @@
   ],
   "data": [
     {
-      "symbol": "data_0208f278",
+      "symbol": "sDownloadPlayTitle",
       "address": "0x0208f278",
       "size": "0x24",
       "binding": "STB_GLOBAL",
@@ -232,7 +232,7 @@
       "source": "0x020752d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0208f278",
+      "symbol": "sDownloadPlayTitle",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0208f278"
@@ -242,7 +242,7 @@
       "source": "0x020752d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02075398",
+      "symbol": "sDownloadPlayTextIT",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02075398"
@@ -272,7 +272,7 @@
       "source": "0x020752ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0208f278",
+      "symbol": "sDownloadPlayTitle",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0208f278"
@@ -282,7 +282,7 @@
       "source": "0x020752f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020753f8",
+      "symbol": "sDownloadPlayTextES",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020753f8"
@@ -312,7 +312,7 @@
       "source": "0x02075308",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0208f278",
+      "symbol": "sDownloadPlayTitle",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0208f278"
@@ -322,7 +322,7 @@
       "source": "0x0207530c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_02075530",
+      "symbol": "sDownloadPlayTextEN",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x02075530"
@@ -352,7 +352,7 @@
       "source": "0x02075324",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0208f278",
+      "symbol": "sDownloadPlayTitle",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0208f278"
@@ -362,7 +362,7 @@
       "source": "0x02075328",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020754c4",
+      "symbol": "sDownloadPlayTextFR",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020754c4"
@@ -392,7 +392,7 @@
       "source": "0x02075340",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0208f278",
+      "symbol": "sDownloadPlayTitle",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0208f278"
@@ -402,7 +402,7 @@
       "source": "0x02075344",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0207545c",
+      "symbol": "sDownloadPlayTextDE",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0207545c"
@@ -595,14 +595,14 @@
   },
   "rodata": [
     {
-      "symbol": "data_020752cc",
+      "symbol": "sDownloadPlayRegistries",
       "address": "0x020752cc",
       "size": "0x8c",
       "binding": "STB_GLOBAL",
-      "evidence": "Five 28-byte owner-info records. data_020752e8, data_02075304, data_02075320 and data_0207533c are the records at +28, +56, +84 and +112."
+      "evidence": "Five 28-byte owner-info records. sDownloadPlayRegistryES, sDownloadPlayRegistryEN, sDownloadPlayRegistryFR and sDownloadPlayRegistryDE are the records at +28, +56, +84 and +112."
     },
     {
-      "symbol": "data_02075358",
+      "symbol": "sLinkParentParam",
       "address": "0x02075358",
       "size": "0x248",
       "binding": "STB_GLOBAL",

@@ -32,8 +32,8 @@
  *   to the type it computes with.
  * - The ROM has no English name for these helpers. The named ones are
  *   read off their bodies and callers; the func_ ones have no evidence yet.
- * - Message::SetTextGlobals opens the file: it is first by address
- *  . dScStage_c::UpdateMessage, the stage's per-frame message
+ * - Message::SetTextGlobals opens the file: it is first by address.
+ *   dScStage_c::UpdateMessage, the stage's per-frame message
  *   driver, follows it.
  */
 

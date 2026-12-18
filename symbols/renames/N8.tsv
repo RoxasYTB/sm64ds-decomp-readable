@@ -425,3 +425,12 @@ main	0x020123c8	_Z13func_020123c8P12NNSSndHandleiiPK7Vector3	_Z19Sound_ApplyPosi
 main	0x020a4bf8	data_020a4bf8	gSeqPlayer2Slots	Sound2: the two voice slots for sounds on sequence player 2 (Sound_PickVoiceSlot)
 main	0x020a4c18	data_020a4c18	gSeqPlayer9Slots	Sound2: the voice slots for sounds on sequence player 9
 main	0x02099fb0	data_02099fb0	gSeqPlayer9SlotCount	Sound2: how many of gSeqPlayer9Slots are used (4)
+main	0x020a0ef8	data_020a0ef8	gProfileExchangeCountdown	Link: while nonzero the send packet carries a profile chunk instead of input; set to 5 when every peer is ready
+main	0x020a1680	data_020a1680	gWmStatus	Link: the WMStatus WM_ReadStatus fills
+main	0x020a1fc0	data_020a1fc0	gWfsWork	Link: the WFS file-share work block
+main	0x020a11e4	data_020a11e4	gWfsTaskBlock	Link: the WFSiTask block of the file-share loader thread (WFSi_CreateTaskThread)
+main	0x020a15e4	data_020a15e4	gWfsTaskThread	Link: the loader thread inside gWfsTaskBlock, at +0x400
+main	0x0209b33c	data_0209b33c	gDsmtSaveFiles	d_s_dsmt: the three save files read for the DS menu; CopyFileSaveData takes the chosen one
+main	0x0209b34b	data_0209b34b	gDsmtBootArgsFileUsed	inside gDsmtBootArgs: per save file, the file-used flag (Ov007BootArgs fileUsed)
+main	0x0209b34e	data_0209b34e	gDsmtBootArgsHighestUnlockedPlusOne	inside gDsmtBootArgs: per save file, highestUnlockedPlusOne
+main	0x0209b3d8	data_0209b3d8	gDsmtBootArgsLevel1dStars	inside gDsmtBootArgs: per save file, level1dStars (stars shown for level 0x1d)

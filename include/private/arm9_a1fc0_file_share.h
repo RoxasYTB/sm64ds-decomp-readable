@@ -3,7 +3,7 @@
 
 #include "private/fs_views.h"
 
-/* The WFS (wireless file system) work block at data_020a1fc0, used by the
+/* The WFS (wireless file system) work block at gWfsWork, used by the
  * link unit's file-share layer (WFS_EnableSync .. WFSi_ReadRomCallback). The
  * types and fields take the WFS spellings of the public Sonic Rush Adventure
  * decomp (RushRE, its wfs.h); this copy is older, and keeps its parent or
@@ -153,7 +153,7 @@ typedef struct WFSChildContext {
     int block_id;
 } WFSChildContext;
 
-/* The wireless file-sharing work block at data_020a1fc0. WFS_Init stores
+/* The wireless file-sharing work block at gWfsWork. WFS_Init stores
  * its five arguments in the fields whose comments name them. */
 typedef struct WFSWork {
     int is_parent;           /* 0x00 -- isParent; the parent builds the node pool at +0x440,
@@ -198,12 +198,12 @@ typedef char WFSWork_size_must_be_0x2b80[sizeof(WFSWork) == 0x2b80 ? 1 : -1];
 
 /* data_020a2400 (context) and data_020a3fc0 (block + 0x2000) are labels
  * inside the work block: dsd needs a symbol at every relocation target. */
-extern WFSWork data_020a1fc0;
+extern WFSWork gWfsWork;
 
-/* The block through a pointer cast. Read as data_020a1fc0.context, context's
- * address folds into a literal of its own (data_020a1fc0+0x440);
+/* The block through a pointer cast. Read as gWfsWork.context, context's
+ * address folds into a literal of its own (gWfsWork+0x440);
  * WFSi_PortCallback and WFSi_SendAck add 0x440 to the block's address instead,
  * which this spelling keeps. */
-#define FILE_SHARE_WORK ((WFSWork *)&data_020a1fc0)
+#define FILE_SHARE_WORK ((WFSWork *)&gWfsWork)
 
 #endif

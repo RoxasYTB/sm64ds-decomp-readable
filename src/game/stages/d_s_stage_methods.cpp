@@ -253,8 +253,8 @@ int gLevelMaxY = 0x7fffffff;
 int sLoadedLevelOverlay = -1;
 unsigned int gStarCameraSettings = 0x44444444;
 int gLevelMinY = (int)0x80000000;
-extern u16 *data_0209214c[];
-extern LevelInfo *data_02092208[];
+extern u16 *gButtonMapsByControlMode[];
+extern LevelInfo *gLevelInfoTable[];
 extern s32 data_0209cef0;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
@@ -4107,7 +4107,7 @@ int dScStage_c::Behavior() {
                     }
                 } else {
                     dScene_c::StartSceneFade(7, 0, 0);
-                    data_02092778 = 1;
+                    gSessionActive = 1;
                     gTransitionFader = 0;
                 }
                 Sound::StopLoadedMusic_Layer1(60);
@@ -4305,7 +4305,7 @@ void dScStage_c::CheckInput() {
         }
         {
             if (!IsKuppaScriptRunning()) {
-                u16 *buttonMap = data_0209214c[control->mode];
+                u16 *buttonMap = gButtonMapsByControlMode[control->mode];
                 u32 buttonIndex = 0;
                 do {
                     if (held & 1)
@@ -4742,7 +4742,7 @@ int dScStage_c::InitResources() {
             faderOffset += 0x60;
         } while (faderIndex < 7);
 
-        sLevelInfo = data_02092208[gCurrentSublevel];
+        sLevelInfo = gLevelInfoTable[gCurrentSublevel];
         LoadModel();
         gFrameStep = 2;
         LVL_Overlay *level = (LVL_Overlay *)sLevelInfo;
@@ -4805,7 +4805,7 @@ int dScStage_c::InitResources() {
             return -1;
     }
 
-    data_02092778 = 0;
+    gSessionActive = 0;
     RandomState_Seed(&gActorRng.value, Link_GetFrameCounter());
     gNumVsStarsCollected = 0;
     u32 idx = Link_GetFrameCounter() % 6;

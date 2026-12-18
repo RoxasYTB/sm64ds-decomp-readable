@@ -54,10 +54,10 @@
 #include "Ov007Item.h"
 
 extern "C" {
-extern FileSaveData *data_0209b33c;
-extern u8 data_0209b34b[];
-extern u8 data_0209b34e[];
-extern u8 data_0209b3d8[];
+extern FileSaveData *gDsmtSaveFiles;
+extern u8 gDsmtBootArgsFileUsed[];
+extern u8 gDsmtBootArgsHighestUnlockedPlusOne[];
+extern u8 gDsmtBootArgsLevel1dStars[];
 extern u8 gBacklightEnabled;
 extern MinigameSaveData data_0209cae4;
 extern u8 gSoftResetPending;
@@ -248,8 +248,8 @@ s32 dScDSMT_c::CleanupResources() {
     gDsmtBootArgs.bootFlags = Menu_Shutdown();
     gDsmtBootArgs.status = 2;
     Sound::UnsetPlayerVoiceGroup();
-    ::operator delete[](data_0209b33c);
-    data_0209b33c = 0;
+    ::operator delete[](gDsmtSaveFiles);
+    gDsmtSaveFiles = 0;
     return 1;
 }
 
@@ -275,7 +275,7 @@ s32 dScDSMT_c::Behavior() {
         } else if (result == 5) {
             saveSlot = 2;
         }
-        CopyFileSaveData(saveSlot, data_0209b33c + saveSlot, -1, &gSaveBlock.file);
+        CopyFileSaveData(saveSlot, gDsmtSaveFiles + saveSlot, -1, &gSaveBlock.file);
         StartFile(1, 0);
     } else if (result == 6) {
         if (gOverlayGapHeap == 0) {
@@ -324,7 +324,7 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
     }
 
     gDsmtBootArgs.backlightOn = gBacklightEnabled;
-    data_0209b34b[saveSlot] = (gSaveBlock.file.flags1 & 1) != 0;
+    gDsmtBootArgsFileUsed[saveSlot] = (gSaveBlock.file.flags1 & 1) != 0;
 
     highestUnlockedPlusOne = 3;
     character = 2;
@@ -334,7 +334,7 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
         highestUnlockedPlusOne--;
         character--;
     } while (character >= 0);
-    data_0209b34e[saveSlot] = highestUnlockedPlusOne;
+    gDsmtBootArgsHighestUnlockedPlusOne[saveSlot] = highestUnlockedPlusOne;
     for (course = 0; course < 0xf; course++) {
         gDsmtBootArgs.firstStar[saveSlot][course] = IsStarCollected(course, 0) != 0;
         gDsmtBootArgs.otherStars[saveSlot][course] =
@@ -342,7 +342,7 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
         gDsmtBootArgs.coinRecords[saveSlot][course] = SaveData::GetCoinRecord(course);
     }
 
-    data_0209b3d8[saveSlot] = CountStarsCollectedInLevelToDisplay(0x1d);
+    gDsmtBootArgsLevel1dStars[saveSlot] = CountStarsCollectedInLevelToDisplay(0x1d);
 }
 
 /* Arm the deferred music change Behavior commits. Declines if one is pending. */
@@ -369,12 +369,12 @@ int dScDSMT_c::graphCallback_c::GraphCallback2() {
 
 /* Install the three save-file buffers the callback reads and writes. */
 void DSMT_SetFileBuffers(FileSaveData *files) {
-    data_0209b33c = files;
+    gDsmtSaveFiles = files;
 }
 
 /* Address of save file `slot`'s buffer (0x44 stride is in the ROM's mla). */
 FileSaveData *DSMT_GetFileBuffer(int slot) {
-    return &data_0209b33c[slot];
+    return &gDsmtSaveFiles[slot];
 }
 
 extern "C" {
